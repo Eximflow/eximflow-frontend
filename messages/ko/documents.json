@@ -1688,8 +1688,8 @@
       "document_not_issued": "발행된 문서만 재발행할 수 있습니다. 대신 이 초안을 확정하세요.",
       "document_superseded": "이 문서의 더 새로운 버전이 있습니다. 최신 버전을 여세요.",
       "reissue_not_supported": "이 종류의 문서는 재발행할 수 없습니다.",
-      "unvalued_lines": "가격이 없는 줄이 있습니다. 주문에 가격을 추가한 뒤 재발행하세요.",
-      "forwarder_required": "먼저 선적에서 포워더를 선택한 뒤 재발행하세요."
+      "forwarder_required": "먼저 선적에서 포워더를 선택한 뒤 재발행하세요.",
+      "reissue_unchanged": "이 문서를 발행한 이후 바뀐 것이 없어 재발행할 내용이 없습니다."
     },
     "fields": {
       "consignee_lines": "수하인",
@@ -1722,7 +1722,45 @@
       "goods_description": "상품 설명",
       "vessel_name": "선박",
       "booking": "부킹",
-      "containers": "컨테이너"
+      "containers": "컨테이너",
+      "seller": "판매자",
+      "currency": "통화",
+      "pol": "선적항",
+      "pod": "양하항",
+      "place_of_receipt": "인수지",
+      "place_of_delivery": "인도지",
+      "totals": "합계",
+      "amount": "금액",
+      "bank": "은행 정보",
+      "signatory": "서명자",
+      "lc": "신용장",
+      "packages": "포장 수",
+      "packing": "포장",
+      "invoice_number": "송장 번호",
+      "invoice_date": "송장 날짜",
+      "pi_number": "프로포마 송장 번호",
+      "pi_date": "프로포마 송장 날짜",
+      "shipment_ref": "선적 참조 번호",
+      "latest_ship_date": "최종 선적일",
+      "doc_date": "문서 날짜",
+      "line1": "주소 1행",
+      "line2": "주소 2행",
+      "city": "시",
+      "region": "시도 또는 지역",
+      "postal_code": "우편번호",
+      "tax_ids": "세금 번호",
+      "etd": "출항 예정",
+      "eta": "입항 예정",
+      "voyage_no": "항차 번호",
+      "carrier": "운송사",
+      "forwarder": "포워더",
+      "number": "번호",
+      "seals": "봉인",
+      "size_type": "크기 및 유형"
+    },
+    "checkFailed": {
+      "title": "어떤 문서가 최신이 아닌지 확인하지 못했습니다",
+      "body": "잠시 후 다시 시도하세요."
     }
   }
 }

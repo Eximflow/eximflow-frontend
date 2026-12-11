@@ -1688,8 +1688,8 @@
       "document_not_issued": "再発行できるのは発行済みの書類のみです。この下書きを確定してください。",
       "document_superseded": "この書類には新しいバージョンがあります。最新のものを開いてください。",
       "reissue_not_supported": "この種類の書類は再発行できません。",
-      "unvalued_lines": "価格が未入力の明細があります。注文に価格を追加してから再発行してください。",
-      "forwarder_required": "先に出荷でフォワーダーを選択してから再発行してください。"
+      "forwarder_required": "先に出荷でフォワーダーを選択してから再発行してください。",
+      "reissue_unchanged": "この書類の発行後に変更はないため、再発行するものはありません。"
     },
     "fields": {
       "consignee_lines": "荷受人",
@@ -1722,7 +1722,45 @@
       "goods_description": "商品説明",
       "vessel_name": "本船",
       "booking": "ブッキング",
-      "containers": "コンテナ"
+      "containers": "コンテナ",
+      "seller": "売主",
+      "currency": "通貨",
+      "pol": "積込港",
+      "pod": "揚げ港",
+      "place_of_receipt": "受取地",
+      "place_of_delivery": "引渡地",
+      "totals": "合計",
+      "amount": "金額",
+      "bank": "銀行情報",
+      "signatory": "署名者",
+      "lc": "信用状",
+      "packages": "梱包数",
+      "packing": "荷造り",
+      "invoice_number": "インボイス番号",
+      "invoice_date": "インボイス日付",
+      "pi_number": "プロフォーマインボイス番号",
+      "pi_date": "プロフォーマインボイス日付",
+      "shipment_ref": "出荷参照番号",
+      "latest_ship_date": "最終出荷日",
+      "doc_date": "書類の日付",
+      "line1": "住所1行目",
+      "line2": "住所2行目",
+      "city": "市区町村",
+      "region": "都道府県・地域",
+      "postal_code": "郵便番号",
+      "tax_ids": "税務番号",
+      "etd": "出港予定",
+      "eta": "入港予定",
+      "voyage_no": "航海番号",
+      "carrier": "船会社",
+      "forwarder": "フォワーダー",
+      "number": "番号",
+      "seals": "シール",
+      "size_type": "サイズ・タイプ"
+    },
+    "checkFailed": {
+      "title": "どの書類が最新でないか確認できませんでした",
+      "body": "しばらくしてからもう一度お試しください。"
     }
   }
 }

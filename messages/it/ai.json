@@ -511,7 +511,8 @@
       "demotedToast": "{automation}: \"{action}\" ora chiederà sempre prima di inviare",
       "reported": "Grazie, segnalato come errato.",
       "demotedToastTo": "{automation}: \"{action}\" a {recipient} ora chiederà sempre prima di inviare"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# documento di un set allegato non è aggiornato} other {# documenti di un set allegato non sono aggiornati}}"
   },
   "runs": {
     "title": "Esecuzioni IA",

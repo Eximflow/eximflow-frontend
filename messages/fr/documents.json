@@ -1688,8 +1688,8 @@
       "document_not_issued": "Seul un document émis peut être réémis. Finalisez plutôt ce brouillon.",
       "document_superseded": "Une version plus récente de ce document existe. Ouvrez la dernière.",
       "reissue_not_supported": "Ce type de document ne peut pas être réémis.",
-      "unvalued_lines": "Certaines lignes n'ont pas encore de prix. Ajoutez les prix à la commande, puis réémettez.",
-      "forwarder_required": "Choisissez d'abord un transitaire sur l'expédition, puis réémettez."
+      "forwarder_required": "Choisissez d'abord un transitaire sur l'expédition, puis réémettez.",
+      "reissue_unchanged": "Rien n'a changé depuis l'émission de ce document : il n'y a rien à réémettre."
     },
     "fields": {
       "consignee_lines": "consignataire",
@@ -1722,7 +1722,45 @@
       "goods_description": "description des marchandises",
       "vessel_name": "navire",
       "booking": "réservation",
-      "containers": "conteneurs"
+      "containers": "conteneurs",
+      "seller": "vendeur",
+      "currency": "devise",
+      "pol": "port de chargement",
+      "pod": "port de déchargement",
+      "place_of_receipt": "lieu de prise en charge",
+      "place_of_delivery": "lieu de livraison",
+      "totals": "totaux",
+      "amount": "montant",
+      "bank": "coordonnées bancaires",
+      "signatory": "signataire",
+      "lc": "crédit documentaire",
+      "packages": "colis",
+      "packing": "emballage",
+      "invoice_number": "numéro de facture",
+      "invoice_date": "date de facture",
+      "pi_number": "numéro de facture proforma",
+      "pi_date": "date de facture proforma",
+      "shipment_ref": "référence de l'expédition",
+      "latest_ship_date": "date limite d'expédition",
+      "doc_date": "date du document",
+      "line1": "adresse, ligne 1",
+      "line2": "adresse, ligne 2",
+      "city": "ville",
+      "region": "état ou région",
+      "postal_code": "code postal",
+      "tax_ids": "identifiants fiscaux",
+      "etd": "départ estimé",
+      "eta": "arrivée estimée",
+      "voyage_no": "numéro de voyage",
+      "carrier": "transporteur",
+      "forwarder": "transitaire",
+      "number": "numéro",
+      "seals": "scellés",
+      "size_type": "taille et type"
+    },
+    "checkFailed": {
+      "title": "Impossible de vérifier quels documents sont obsolètes",
+      "body": "Réessayez dans un instant."
     }
   }
 }

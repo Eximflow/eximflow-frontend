@@ -511,7 +511,8 @@
       "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
       "reported": "Merci, signalé comme erreur.",
       "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# document d'un lot joint est obsolète} other {# documents d'un lot joint sont obsolètes}}"
   },
   "runs": {
     "title": "Exécutions de l’IA",

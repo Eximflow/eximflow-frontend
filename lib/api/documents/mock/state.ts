@@ -16,6 +16,7 @@ import { ROLE_PERMISSIONS, type Permission } from "@/lib/permissions-map";
 import { evaluate, matrix, reconcile, similarity, type CheckFinding, type CheckSource, type CheckValue } from "../logic/consistency";
 import { dispatchMoveProblem, trackingUrl, validateAwb, canArchiveDispatch } from "../logic/courier";
 import { canArchive, canReviewFields, canDecideDiscrepancy, canEditData, canEditMetadata, canExtract, canFinalize, canReview, canRevise, statusAfterConfirm, statusAfterCorrect, aiMayOverwrite, type Guard, GENERATED_FIXED_FIELDS, validateRevisionReason } from "../logic/guards";
+import { REISSUE_NOT_SUPPORTED } from "../logic/staleness";
 import { allFields, calibrate, summarize, validateThreshold } from "../logic/fields";
 import { apply as applyOverrides, carried, changes as overrideChanges, diff as dataDiff, jsonEqual, OverrideError, pathLabel, valueAt } from "../logic/overrides";
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
@@ -1267,11 +1268,14 @@ export function reissueGenerated(id: string, body: { doc_date?: string | null },
   require("documents:write", "reissue documents");
   return once(idempotencyKey, () => {
     const old = genRow(id);
-    checkIfMatch(old.gen.version, ifMatch);
     const doc = docOf(old.gen.document_id);
+    // as the backend: the document's state is checked before the precondition
     if (old.gen.status === "superseded" || !doc.is_current) throw mockError(409, "A newer version of this document exists. Open the latest one.", { code: "document_superseded" });
     if (old.gen.status !== "issued") throw mockError(409, "Only an issued document is reissued. Finalise this draft instead.", { code: "document_not_issued" });
-    if (old.gen.document_type_code === "LABELS") throw mockError(422, "This document type can't be reissued.", { code: "reissue_not_supported" });
+    if (REISSUE_NOT_SUPPORTED.has(old.gen.document_type_code)) throw mockError(422, "This document type can't be reissued.", { code: "reissue_not_supported" });
+    checkIfMatch(old.gen.version, ifMatch);
+    // as the backend: nothing changed since issue and nothing was edited by hand = nothing to reissue
+    if (!old.gen.out_of_date && Object.keys(old.overrides).length === 0) throw mockError(409, "Nothing has changed since this document was issued.", { code: "reissue_unchanged" });
     const at = now();
     const date = body.doc_date ?? at.slice(0, 10);
     const spec = old.gen.shipment_id ? shipmentSpec(old.gen.shipment_id) : SALES_ORDERS.find((o) => o.id === old.gen.sales_order_id)?.shipment;
@@ -1282,9 +1286,7 @@ export function reissueGenerated(id: string, body: { doc_date?: string | null },
     const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, locked_at: null, locked_by: null, status: "in_review", issued_on: null, revision_reason: null, created_at: at, created_by: actor(), updated_at: at, row_version: 1, sha256: sha(newDocId) };
     touch(doc, { is_current: false });
     state.docs.push(next);
-    old.gen.status = "superseded";
-    old.gen.out_of_date = false;
-    old.gen.changed_fields = [];
+    // as the backend: the old row stays issued (and flagged); only its Document stops being current
     const gen: GeneratedDocument = { ...structuredClone(old.gen), id: newId("generated"), document_id: newDocId, document_version: version, doc_date: date, status: "proposed", issued_at: null, findings: [], blocking_count: 0, approval_id: null, approval_status: null, created_at: at, ai_run_id: null, ai_explanation: null, out_of_date: false, changed_fields: [], staleness_checked_at: null, version: 1 };
     const row: GenRow = { gen, base, overrides: {}, data: structuredClone(base), history: [], source: old.source };
     state.gens.push(row);

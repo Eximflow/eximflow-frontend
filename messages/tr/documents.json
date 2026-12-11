@@ -1688,8 +1688,8 @@
       "document_not_issued": "Yalnızca düzenlenmiş bir belge yeniden düzenlenebilir. Bunun yerine bu taslağı kesinleştirin.",
       "document_superseded": "Bu belgenin daha yeni bir sürümü var. En son olanı açın.",
       "reissue_not_supported": "Bu belge türü yeniden düzenlenemez.",
-      "unvalued_lines": "Bazı satırların henüz fiyatı yok. Fiyatları siparişe ekleyin, sonra yeniden düzenleyin.",
-      "forwarder_required": "Önce sevkiyatta bir nakliyeci seçin, sonra yeniden düzenleyin."
+      "forwarder_required": "Önce sevkiyatta bir nakliyeci seçin, sonra yeniden düzenleyin.",
+      "reissue_unchanged": "Bu belge düzenlendiğinden beri hiçbir şey değişmedi; yeniden düzenlenecek bir şey yok."
     },
     "fields": {
       "consignee_lines": "mal alıcısı",
@@ -1722,7 +1722,45 @@
       "goods_description": "mal tanımı",
       "vessel_name": "gemi",
       "booking": "rezervasyon",
-      "containers": "konteynerler"
+      "containers": "konteynerler",
+      "seller": "satıcı",
+      "currency": "para birimi",
+      "pol": "yükleme limanı",
+      "pod": "boşaltma limanı",
+      "place_of_receipt": "teslim alma yeri",
+      "place_of_delivery": "teslim yeri",
+      "totals": "toplamlar",
+      "amount": "tutar",
+      "bank": "banka bilgileri",
+      "signatory": "imza yetkilisi",
+      "lc": "akreditif",
+      "packages": "koli",
+      "packing": "ambalaj",
+      "invoice_number": "fatura numarası",
+      "invoice_date": "fatura tarihi",
+      "pi_number": "proforma fatura numarası",
+      "pi_date": "proforma fatura tarihi",
+      "shipment_ref": "sevkiyat referansı",
+      "latest_ship_date": "son sevkiyat tarihi",
+      "doc_date": "belge tarihi",
+      "line1": "adres satırı 1",
+      "line2": "adres satırı 2",
+      "city": "şehir",
+      "region": "il veya bölge",
+      "postal_code": "posta kodu",
+      "tax_ids": "vergi numaraları",
+      "etd": "tahmini kalkış",
+      "eta": "tahmini varış",
+      "voyage_no": "sefer numarası",
+      "carrier": "taşıyıcı",
+      "forwarder": "nakliyeci",
+      "number": "numara",
+      "seals": "mühürler",
+      "size_type": "boyut ve tür"
+    },
+    "checkFailed": {
+      "title": "Hangi belgelerin güncel olmadığı kontrol edilemedi",
+      "body": "Biraz sonra yeniden deneyin."
     }
   }
 }

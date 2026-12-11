@@ -1688,8 +1688,8 @@
       "document_not_issued": "Hanya dokumen yang sudah diterbitkan yang dapat diterbitkan ulang. Finalkan draf ini saja.",
       "document_superseded": "Ada versi yang lebih baru dari dokumen ini. Buka versi terbaru.",
       "reissue_not_supported": "Jenis dokumen ini tidak dapat diterbitkan ulang.",
-      "unvalued_lines": "Beberapa baris belum memiliki harga. Tambahkan harga ke pesanan, lalu terbitkan ulang.",
-      "forwarder_required": "Pilih forwarder pada pengiriman terlebih dahulu, lalu terbitkan ulang."
+      "forwarder_required": "Pilih forwarder pada pengiriman terlebih dahulu, lalu terbitkan ulang.",
+      "reissue_unchanged": "Tidak ada yang berubah sejak dokumen ini diterbitkan, jadi tidak ada yang perlu diterbitkan ulang."
     },
     "fields": {
       "consignee_lines": "penerima barang",
@@ -1722,7 +1722,45 @@
       "goods_description": "deskripsi barang",
       "vessel_name": "kapal",
       "booking": "pemesanan",
-      "containers": "kontainer"
+      "containers": "kontainer",
+      "seller": "penjual",
+      "currency": "mata uang",
+      "pol": "pelabuhan muat",
+      "pod": "pelabuhan bongkar",
+      "place_of_receipt": "tempat penerimaan",
+      "place_of_delivery": "tempat pengantaran",
+      "totals": "total",
+      "amount": "jumlah",
+      "bank": "rincian bank",
+      "signatory": "penandatangan",
+      "lc": "surat kredit",
+      "packages": "kemasan",
+      "packing": "pengepakan",
+      "invoice_number": "nomor faktur",
+      "invoice_date": "tanggal faktur",
+      "pi_number": "nomor faktur proforma",
+      "pi_date": "tanggal faktur proforma",
+      "shipment_ref": "referensi pengiriman",
+      "latest_ship_date": "tanggal pengiriman terakhir",
+      "doc_date": "tanggal dokumen",
+      "line1": "alamat baris 1",
+      "line2": "alamat baris 2",
+      "city": "kota",
+      "region": "provinsi atau wilayah",
+      "postal_code": "kode pos",
+      "tax_ids": "nomor pajak",
+      "etd": "perkiraan keberangkatan",
+      "eta": "perkiraan kedatangan",
+      "voyage_no": "nomor pelayaran",
+      "carrier": "pengangkut",
+      "forwarder": "perusahaan ekspedisi",
+      "number": "nomor",
+      "seals": "segel",
+      "size_type": "ukuran dan tipe"
+    },
+    "checkFailed": {
+      "title": "Tidak dapat memeriksa dokumen mana yang tidak mutakhir",
+      "body": "Coba lagi sebentar lagi."
     }
   }
 }

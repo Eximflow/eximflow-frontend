@@ -131,7 +131,6 @@
     "more": "Más acciones de la conversación"
   },
   "thread": {
-    "outOfDateWhenSent": "Desactualizado al enviarse",
     "back": "Volver a la bandeja",
     "notFound": "Esta conversación no existe o se eliminó.",
     "loadFailed": "No se pudo cargar esta conversación. Inténtalo de nuevo.",

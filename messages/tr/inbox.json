@@ -131,7 +131,6 @@
     "more": "Diğer yazışma işlemleri"
   },
   "thread": {
-    "outOfDateWhenSent": "Gönderildiğinde güncel değildi",
     "back": "Gelen kutusuna dön",
     "notFound": "Bu yazışma mevcut değil ya da kaldırıldı.",
     "loadFailed": "Bu yazışma yüklenemedi. Yeniden deneyin.",

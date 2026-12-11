@@ -1688,8 +1688,8 @@
       "document_not_issued": "Só um documento emitido pode ser reemitido. Finalize este rascunho.",
       "document_superseded": "Existe uma versão mais nova deste documento. Abra a mais recente.",
       "reissue_not_supported": "Este tipo de documento não pode ser reemitido.",
-      "unvalued_lines": "Algumas linhas ainda não têm preço. Adicione os preços ao pedido e reemita.",
-      "forwarder_required": "Escolha primeiro um agente de carga no embarque e reemita."
+      "forwarder_required": "Escolha primeiro um agente de carga no embarque e reemita.",
+      "reissue_unchanged": "Nada mudou desde a emissão deste documento, então não há o que reemitir."
     },
     "fields": {
       "consignee_lines": "consignatário",
@@ -1722,7 +1722,45 @@
       "goods_description": "descrição da mercadoria",
       "vessel_name": "navio",
       "booking": "reserva",
-      "containers": "contêineres"
+      "containers": "contêineres",
+      "seller": "vendedor",
+      "currency": "moeda",
+      "pol": "porto de embarque",
+      "pod": "porto de descarga",
+      "place_of_receipt": "local de recebimento",
+      "place_of_delivery": "local de entrega",
+      "totals": "totais",
+      "amount": "valor",
+      "bank": "dados bancários",
+      "signatory": "signatário",
+      "lc": "carta de crédito",
+      "packages": "volumes",
+      "packing": "embalagem",
+      "invoice_number": "número da fatura",
+      "invoice_date": "data da fatura",
+      "pi_number": "número da fatura proforma",
+      "pi_date": "data da fatura proforma",
+      "shipment_ref": "referência do embarque",
+      "latest_ship_date": "data limite de embarque",
+      "doc_date": "data do documento",
+      "line1": "endereço, linha 1",
+      "line2": "endereço, linha 2",
+      "city": "cidade",
+      "region": "estado ou região",
+      "postal_code": "CEP",
+      "tax_ids": "identificações fiscais",
+      "etd": "partida estimada",
+      "eta": "chegada estimada",
+      "voyage_no": "número da viagem",
+      "carrier": "transportador",
+      "forwarder": "agente de carga",
+      "number": "número",
+      "seals": "lacres",
+      "size_type": "tamanho e tipo"
+    },
+    "checkFailed": {
+      "title": "Não foi possível verificar quais documentos estão desatualizados",
+      "body": "Tente de novo em instantes."
     }
   }
 }

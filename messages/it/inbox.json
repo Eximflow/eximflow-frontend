@@ -131,7 +131,6 @@
     "more": "Altre azioni sulla conversazione"
   },
   "thread": {
-    "outOfDateWhenSent": "Non aggiornato all'invio",
     "back": "Torna alla posta in arrivo",
     "notFound": "Questa conversazione non esiste o è stata rimossa.",
     "loadFailed": "Impossibile caricare questa conversazione. Riprovi.",

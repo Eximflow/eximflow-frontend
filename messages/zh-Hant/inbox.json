@@ -131,7 +131,6 @@
     "more": "更多對話操作"
   },
   "thread": {
-    "outOfDateWhenSent": "傳送時已過時",
     "back": "返回收件箱",
     "notFound": "此對話不存在，或已被移除。",
     "loadFailed": "無法載入此對話。請再試一次。",

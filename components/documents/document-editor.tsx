@@ -43,6 +43,7 @@ import { FinalizeDialog, ReviseDialog } from "./lifecycle-dialogs";
 import { GeneratedStatusText, HtmlSheet, docTitle, guardText, useDocT, useErrorCopy, usePerms, useTypeNames, VersionChip } from "./shared";
 import { VersionDiff, VersionHistory } from "./versions";
 // #229 out-of-date
+import { REISSUE_NOT_SUPPORTED } from "@/lib/api/documents/logic";
 import { DroppedChangesNote, OutOfDateBanner, ReissueDialog } from "./out-of-date";
 import { usePermission } from "@/lib/permissions";
 
@@ -181,7 +182,7 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
   // #229 out-of-date start: Reissue is for any issued, current version (not labels); the banner needs the flag
   const canWriteDocs = usePermission("documents:write");
   const g229 = generated.data;
-  const canReissue = canWriteDocs && !!g229 && g229.status === "issued" && doc.is_current && !doc.archived_at && g229.document_type_code !== "LABELS";
+  const canReissue = canWriteDocs && !!g229 && g229.status === "issued" && doc.is_current && !doc.archived_at && !REISSUE_NOT_SUPPORTED.has(g229.document_type_code);
   const outOfDate = !!g229 && g229.out_of_date && g229.status === "issued" && doc.is_current;
   // #229 out-of-date end
   const blocking = data.findings.filter((f) => f.severity === "blocking");

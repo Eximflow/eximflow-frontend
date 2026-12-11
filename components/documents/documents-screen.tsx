@@ -111,20 +111,22 @@ export function DocumentsScreen() {
   const docs = useDocuments({ shipment_id: shipmentFilter, include_archived: list.archived, include_superseded: showOlder }, { limit: 200 });
   // #229 out-of-date start: one extra query (generated documents flagged out of date); never blocks the list
   const canReadTrade = usePermission("trade:read");
-  const { flags, loading: flagsLoading } = useOutOfDateFlags(shipmentFilter, canReadTrade);
-  const staleOnly = params.get("stale") === "1";
+  const { flags, loading: flagsLoading, error: flagsError, refetch: refetchFlags } = useOutOfDateFlags(shipmentFilter, canReadTrade);
+  // without trade:read the flags can't be read: the filter is ignored (never an "empty" claim) and its chip is hidden
+  const staleOnly = canReadTrade && params.get("stale") === "1";
+  const staleFailed = staleOnly && !!flagsError;
   // #229 out-of-date end
 
   const rows = useMemo<DocRow[]>(
     () =>
       docs.items.map((d) => {
         const b: RecordBrief | undefined = d.shipment_id ? shipmentById.get(d.shipment_id) : undefined;
-        return { ...d, type_name: typeName(d.document_type_code), shipment_ref: b?.ref ?? null, party_name: b?.party_name ?? null, party_country: b?.party_country ?? null, out_of_date: flags.has(d.id) };
+        return { ...d, type_name: typeName(d.document_type_code), shipment_ref: b?.ref ?? null, party_name: b?.party_name ?? null, party_country: b?.party_country ?? null, out_of_date: d.is_current && flags.has(d.id) };
       }),
     [docs.items, shipmentById, typeName, flags],
   );
   const applied = useMemo(() => list.apply(rows, { search: (r) => [r.type_name, r.doc_number, r.original_filename, r.shipment_ref, r.party_name, r.issuer_name].filter(Boolean).join(" ") }), [list, rows]);
-  const visible = useMemo(() => (staleOnly ? applied.filter((r) => r.out_of_date) : applied), [applied, staleOnly]); // #229 out-of-date
+  const visible = useMemo(() => (staleFailed ? [] : staleOnly ? applied.filter((r) => r.out_of_date) : applied), [applied, staleOnly, staleFailed]); // #229 out-of-date
 
   const groups = useMemo<GroupDef<DocRow>[]>(
     () => [
@@ -246,12 +248,14 @@ export function DocumentsScreen() {
             </span>
           )
         }
-        loading={docs.query.isLoading || (staleOnly && flagsLoading)}
+        loading={docs.query.isLoading || (staleOnly && flagsLoading)} /* #229 out-of-date: the filter waits for its flags */
         error={docs.query.error}
         onRetry={() => docs.query.refetch()}
         isEmpty={visible.length === 0}
         empty={
-          staleOnly
+          staleFailed
+            ? { title: t("outOfDate.checkFailed.title"), body: t("outOfDate.checkFailed.body"), primary: { label: t("common.retry"), onClick: () => void refetchFlags() } } // #229 out-of-date
+            : staleOnly
             ? { title: t("outOfDate.empty.title"), body: t("outOfDate.empty.body"), primary: { label: t("outOfDate.showAll"), onClick: () => write({ stale: null }) } } // #229 out-of-date
             : {
                 title: t("list.empty.title"),
@@ -264,7 +268,7 @@ export function DocumentsScreen() {
           <div className="flex flex-col gap-4">
             {shipmentFilter && <ShipmentStrip shipmentId={shipmentFilter} brief={shipmentBrief} />}
             {/* #229 out-of-date */}
-            {(canReadTrade || staleOnly) && <OutOfDateChip active={staleOnly} onToggle={() => write({ stale: staleOnly ? null : "1" })} />}
+            {canReadTrade && <OutOfDateChip active={staleOnly} onToggle={() => write({ stale: staleOnly ? null : "1" })} />}
             {view === "board" ? (
               <DocumentsBoard rows={visible} canWrite={canWrite} perms={perms} />
             ) : (

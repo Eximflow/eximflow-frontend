@@ -8,7 +8,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
-import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { usePermissions } from "@/lib/permissions";
 import { StatusText, ErrorPanel } from "@/components/patterns";
@@ -98,20 +97,7 @@ export function useUrlDialogs() {
 }
 
 /** Error copy for a failed write: the server's words when written for people, else the catalogue's. */
-// #229 out-of-date: the reissue refusals (and the generate errors a reissue can hit) say the same plain sentence in every locale.
-const REISSUE_CODES = new Set(["document_not_issued", "document_superseded", "reissue_not_supported", "unvalued_lines", "forwarder_required"]);
-
-export function useErrorCopy(): (err: unknown) => string {
-  const base = useErrorText();
-  const t = useDocT();
-  return useCallback(
-    (err: unknown) => {
-      const code = err instanceof ApiError ? err.code : undefined;
-      return code && REISSUE_CODES.has(code) ? (t as unknown as (k: string) => string)(`outOfDate.errors.${code}`) : base(err);
-    },
-    [base, t],
-  );
-}
+export const useErrorCopy = useErrorText;
 
 /**
  * Clean document HTML for display: parsed inertly (nothing runs), then scripts, frames, embeds, base/meta tags,

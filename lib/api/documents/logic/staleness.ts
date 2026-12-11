@@ -59,3 +59,6 @@ export function outOfDateMap(items: readonly GeneratedDocument[] | null | undefi
   for (const g of items ?? []) if (g.out_of_date) map.set(g.document_id, g);
   return map;
 }
+
+/** Document types the backend refuses to reissue (`reissue_not_supported`): no Reissue button for them. */
+export const REISSUE_NOT_SUPPORTED: ReadonlySet<string> = new Set(["LABELS", "REALISATION_REQUEST"]);

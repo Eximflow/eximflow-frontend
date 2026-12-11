@@ -9,17 +9,20 @@ import { resetMockGates } from "@/lib/api/me/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { DOCUMENTS_MOCK_IDS as ids, documentsApi, mockDocumentsApi, resetDocumentsMock, type GeneratedDocument } from "@/lib/api/documents";
 import { messageOf } from "@/lib/api/approvals/logic";
-import { inboxMock } from "@/lib/api/inbox";
-import { threadsSeed } from "@/lib/api/inbox/seed";
 import { messagesApi } from "@/lib/api/messages";
 import { MessagePreview } from "@/components/ai-ops/approvals/preview";
-import { ThreadPane } from "@/components/inbox/thread-pane";
 import { Composer } from "@/components/messages/composer";
 import { DocumentEditorScreen } from "../document-editor";
 import { DocumentsScreen } from "../documents-screen";
-import { DroppedChangesNote, OutOfDateBanner, useOutOfDateFlags } from "../out-of-date";
+import { changedFieldLabel } from "@/lib/api/documents/logic";
+import { DroppedChangesNote, OutOfDateBanner, useChangedFieldWords, useOutOfDateFlags } from "../out-of-date";
 
 const nav = vi.hoisted(() => ({ search: "", push: vi.fn(), replace: vi.fn() }));
+const perm = vi.hoisted(() => ({ deny: new Set<string>() }));
+vi.mock("@/lib/permissions", async (orig) => {
+  const actual = await orig<typeof import("@/lib/permissions")>();
+  return { ...actual, usePermission: (p: Parameters<typeof actual.usePermission>[0]) => (perm.deny.has(p as string) ? false : actual.usePermission(p)) };
+});
 vi.mock("next/navigation", () => ({
   usePathname: () => "/documents",
   useRouter: () => ({ push: nav.push, replace: nav.replace, back: vi.fn(), prefetch: vi.fn() }),
@@ -35,6 +38,7 @@ beforeEach(() => {
   nav.push.mockClear();
   nav.replace.mockClear();
   window.sessionStorage.clear();
+  perm.deny.clear();
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -161,7 +165,9 @@ describe("reissue (#229)", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Reissue" }));
     await waitFor(() => expect(nav.push).toHaveBeenCalled());
     expect(spy.mock.calls[0][1]).toEqual({ doc_date: "2026-12-10" });
-    expect((await mockDocumentsApi.generated(spy.mock.calls[0][0])).status).toBe("superseded");
+    // as the backend: the old version's row stays issued, its Document stops being current
+    expect((await mockDocumentsApi.generated(spy.mock.calls[0][0])).status).toBe("issued");
+    expect((await mockDocumentsApi.get(docId("0415-ci"))).is_current).toBe(false);
   });
 
   it.each([
@@ -169,7 +175,7 @@ describe("reissue (#229)", () => {
     [409, "document_superseded", "A newer version of this document exists. Open the latest one."],
     [422, "reissue_not_supported", "This type of document can't be reissued."],
     [409, "forwarder_required", "Choose a forwarder on the shipment first, then reissue."],
-    [409, "unvalued_lines", "Some lines have no price yet. Add the prices to the order, then reissue."],
+    [409, "reissue_unchanged", "Nothing has changed since this document was issued, so there is nothing to reissue."],
   ])("ac4_reissue_errors: %s %s says the plain sentence and goes nowhere", async (status, code, sentence) => {
     vi.spyOn(mockDocumentsApi, "reissue").mockRejectedValue(mockError(status, "server words", { code }));
     renderEditor("0415-ci");
@@ -340,23 +346,6 @@ describe("sends (#229)", () => {
     expect(within(b).queryByText("Out of date")).toBeNull();
   });
 
-  it("ac5_sends_show_out_of_date: a sent attachment with out_of_date shows 'Out of date when sent'", async () => {
-    const seed = threadsSeed().find((th) => th.detail.messages.some((m) => m.attachments.length > 0))!;
-    const real = inboxMock.getThread.bind(inboxMock);
-    vi.spyOn(inboxMock, "getThread").mockImplementation(async (id, ...rest) => {
-      const d = await real(id, ...rest);
-      if (id !== seed.detail.id) return d;
-      return { ...d, messages: d.messages.map((m, i) => (i === d.messages.findIndex((x) => x.attachments.length > 0) ? { ...m, attachments: m.attachments.map((a, j) => (j === 0 ? { ...a, out_of_date: true } : a)) } : m)) } as typeof d;
-    });
-    render(
-      <Providers>
-        <ThreadPane id={seed.detail.id} linkLabel={new Map()} onBack={() => {}} onArchive={() => {}} onToggleRead={() => {}} onAssign={() => {}} onLink={() => {}} onReply={() => {}} onLog={() => {}} />
-      </Providers>,
-    );
-    expect(await screen.findByText("Out of date when sent")).toBeTruthy();
-    expect(screen.getAllByText("Out of date when sent")).toHaveLength(1);
-  });
-
   it("ac5_sends_show_out_of_date: the composer warns about a flagged attachment and Send stays enabled", async () => {
     const hex = (ns: string) => [...ns.slice(0, 4).padEnd(4, "-")].map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("").slice(0, 8);
     const SHIP = `${hex("shp")}-0000-4000-8000-${(418).toString(16).padStart(12, "0")}`; // the messages mock's EXP-0418
@@ -376,5 +365,100 @@ describe("sends (#229)", () => {
     const warn = await screen.findByTestId("composer-out-of-date");
     expect(warn.textContent).toContain(`${flagged.name} is out of date. Reissue it first, or send as is.`);
     expect(!(screen.getByRole("button", { name: /^Send/ }) as HTMLButtonElement).disabled).toBe(enabledBefore);
+  });
+});
+
+describe("review fixes (#229)", () => {
+  const renderList = () =>
+    render(
+      <Providers>
+        <DocumentsScreen />
+      </Providers>,
+    );
+
+  it("the generate dialog's refusals keep the generate copy (the reissue sentences are the reissue dialog's own)", async () => {
+    const { GenerateDialog } = await import("../generate-dialog");
+    vi.spyOn(mockDocumentsApi, "preview").mockRejectedValue(mockError(409, "Pick a forwarder on the shipment first.", { code: "forwarder_required" }));
+    render(
+      <Providers>
+        <GenerateDialog open onClose={() => {}} initial={{ type: "CI", recordId: ids.shipment("EXP-0409") }} />
+      </Providers>,
+    );
+    expect(await screen.findByText("Pick a forwarder on the shipment first.")).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/then reissue/i);
+  });
+
+  it("reissue_unchanged (the document hasn't changed) answers its own sentence from the mock", async () => {
+    const g = await mockDocumentsApi.generated(genOf("0409-si"));
+    await expect(mockDocumentsApi.reissue(g.id, {}, { ifMatch: `W/"${g.version}"` })).rejects.toMatchObject({ status: 409, code: "reissue_unchanged" });
+    // labels and realisation requests are never reissued
+    const { REISSUE_NOT_SUPPORTED } = await import("@/lib/api/documents/logic");
+    expect([...REISSUE_NOT_SUPPORTED].sort()).toEqual(["LABELS", "REALISATION_REQUEST"]);
+  });
+
+  it("with show-older on, the old version after a reissue shows no badge (only current documents are badged)", async () => {
+    const g = await mockDocumentsApi.generated(genOf("0415-ci"));
+    await mockDocumentsApi.reissue(g.id, {}, { ifMatch: `W/"${g.version}"` });
+    // the backend leaves the old row flagged: the list must not badge a version that is no longer current
+    expect((await mockDocumentsApi.generatedList({ out_of_date: true }, {})).items.some((x) => x.document_id === docId("0415-ci"))).toBe(true);
+    nav.search = "older=1";
+    renderList();
+    await waitFor(() => expect(screen.getAllByRole("row").some((r) => r.textContent?.includes("Commercial invoice") && r.textContent.includes("INV/0415/26"))).toBe(true));
+    await waitFor(() => expect(screen.getAllByTestId("out-of-date-badge").length).toBeGreaterThan(0)); // other flagged documents still show
+    const ci = screen.getAllByRole("row").filter((r) => r.textContent?.includes("Commercial invoice") && r.textContent.includes("INV/0415/26"));
+    expect(ci.length).toBeGreaterThan(1);
+    for (const row of ci) expect(within(row).queryByTestId("out-of-date-badge")).toBeNull();
+  });
+
+  it("ac6_states_and_permissions: without trade:read DOC-01 never asks for flags, hides the chip and ignores ?stale=1", async () => {
+    perm.deny.add("trade:read");
+    nav.search = "stale=1";
+    const spy = vi.spyOn(mockDocumentsApi, "generatedList");
+    renderList();
+    expect((await screen.findAllByText("PL/0409/26")).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: "Out of date" })).toBeNull();
+    expect(screen.queryByText("No out-of-date documents")).toBeNull();
+    expect(spy.mock.calls.some(([f]) => f.out_of_date === true)).toBe(false);
+  });
+
+  it("ac6_states_and_permissions: with ?stale=1 and a failed flag query the list says it couldn't check, and Retry asks again", async () => {
+    nav.search = "stale=1";
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const spy = vi.spyOn(mockDocumentsApi, "generatedList").mockRejectedValue(mockError(500, "boom"));
+    renderList();
+    expect(await screen.findByText("Couldn't check which documents are out of date")).toBeTruthy();
+    expect(screen.queryByText("No out-of-date documents")).toBeNull();
+    const before = spy.mock.calls.length;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(spy.mock.calls.length).toBeGreaterThan(before));
+  });
+
+  it("the dropped-changes note deletes its stored paths once read and keeps showing them", async () => {
+    window.sessionStorage.setItem("eximflow:reissue-dropped:doc-x", JSON.stringify(["master.lines.0.marks"]));
+    render(
+      <Providers>
+        <DroppedChangesNote key="doc-x" documentId="doc-x" />
+      </Providers>,
+    );
+    expect((await screen.findByTestId("dropped-changes-note")).textContent).toContain("Line 1 · marks");
+    await waitFor(() => expect(window.sessionStorage.getItem("eximflow:reissue-dropped:doc-x")).toBeNull());
+    expect(screen.getByTestId("dropped-changes-note")).toBeTruthy();
+  });
+
+  it("no snake_case reaches the screen for real backend paths", () => {
+    const sample = ["master.seller.name", "master.buyer.address.line1", "master.buyer.address.postal_code", "master.consignee_lines.1", "master.lines.3.hs_code", "master.lines.0.net_weight", "master.currency", "master.pol", "master.place_of_receipt", "master.totals.amount", "master.bank.name", "master.signatory.name", "master.lc.number", "master.packing.packages", "master.invoice_number", "master.invoice_date", "master.pi_number", "master.pi_date", "master.shipment_ref", "master.latest_ship_date", "doc_date", "master.booking.etd", "master.booking.eta", "master.booking.voyage_no", "master.booking.carrier", "master.booking.forwarder", "master.booking.vessel_name", "master.containers.0.number", "master.containers.0.seals", "master.containers.1.size_type", "master.buyer.tax_ids", "master.buyer.address.city", "master.buyer.address.region"];
+    function Probe() {
+      const words = useChangedFieldWords();
+      return <ul>{sample.map((p) => <li key={p}>{changedFieldLabel(p, words)}</li>)}</ul>;
+    }
+    render(
+      <Providers>
+        <Probe />
+      </Providers>,
+    );
+    const labels = screen.getAllByRole("listitem").map((li) => li.textContent ?? "");
+    expect(labels).toHaveLength(sample.length);
+    for (const l of labels) expect(l, l).not.toMatch(/[a-z]_[a-z]|\b(line1|line2|lc|pol|pod|etd|eta)\b/);
+    expect(labels[1]).toBe("Buyer · address · address line 1");
   });
 });

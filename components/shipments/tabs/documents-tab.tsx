@@ -225,7 +225,7 @@ export function DocumentsTab() {
                     {doc.doc_number ?? doc.original_filename}
                   </Link>
                   <span className="shrink-0 text-[12px] text-ink-4">v{doc.version}</span>
-                  {flags.has(doc.id) && <OutOfDateBadge />}
+                  {doc.is_current && flags.has(doc.id) && <OutOfDateBadge />}
                   <span className="w-24 shrink-0 truncate text-end text-[12px] text-ink-3">{l(`documents.docStatus.${doc.status}`, doc.status)}</span>
                 </li>
               ))}

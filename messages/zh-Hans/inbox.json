@@ -131,7 +131,6 @@
     "more": "更多会话操作"
   },
   "thread": {
-    "outOfDateWhenSent": "发送时已过时",
     "back": "返回收件箱",
     "notFound": "该会话不存在或已被删除。",
     "loadFailed": "无法加载此会话，请重试。",

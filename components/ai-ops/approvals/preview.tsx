@@ -55,6 +55,8 @@ export function MessagePreview({ approval, message, editing, draft, onDraft, cha
   // #229 out-of-date: the proposal's attachments whose document changed after issue (read defensively: the key is not in the typed payload)
   const staleIds = new Set(Array.isArray(approval.payload?.out_of_date_document_ids) ? (approval.payload.out_of_date_document_ids as unknown[]).filter((x): x is string => typeof x === "string") : []);
   const findings = approval.scan_findings;
+  // #229 out-of-date: flagged ids that are not attachments themselves (items inside an attached set)
+  const staleInSet = [...staleIds].filter((id) => !message.attachments.includes(id)).length;
   return (
     <div className="overflow-hidden rounded-control border border-hairline bg-subtle">
       <div className="flex flex-wrap items-center gap-2 border-b border-hairline px-3 py-2 text-[12px] text-ink-4">
@@ -107,6 +109,13 @@ export function MessagePreview({ approval, message, editing, draft, onDraft, cha
             </ul>
           )}
         </div>
+      )}
+      {/* #229 out-of-date */}
+      {staleInSet > 0 && (
+        <p role="status" className="m-0 flex items-center gap-1.5 border-t border-hairline px-3 py-2 text-[12.5px] text-warn-ink">
+          <IconAlert size={12} className="shrink-0" />
+          {t("approvals.outOfDateInSet", { count: staleInSet })}
+        </p>
       )}
       {findings.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-1 border-t border-block-line bg-block-tint px-3 py-2 text-[12.5px] text-block-ink">

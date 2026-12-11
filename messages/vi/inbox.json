@@ -131,7 +131,6 @@
   "more": "Thao tác khác với cuộc trò chuyện"
  },
  "thread": {
-   "outOfDateWhenSent": "Đã lỗi thời khi gửi",
   "back": "Về hộp thư đến",
   "notFound": "Cuộc trò chuyện này không tồn tại hoặc đã bị xóa.",
   "loadFailed": "Không tải được cuộc trò chuyện này. Thử lại.",

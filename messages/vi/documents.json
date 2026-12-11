@@ -1688,8 +1688,8 @@
       "document_not_issued": "Chỉ chứng từ đã phát hành mới được phát hành lại. Hãy hoàn tất bản nháp này thay vào đó.",
       "document_superseded": "Đã có phiên bản mới hơn của chứng từ này. Hãy mở phiên bản mới nhất.",
       "reissue_not_supported": "Loại chứng từ này không thể phát hành lại.",
-      "unvalued_lines": "Một số dòng chưa có giá. Hãy thêm giá vào đơn hàng rồi phát hành lại.",
-      "forwarder_required": "Hãy chọn đơn vị giao nhận cho lô hàng trước, rồi phát hành lại."
+      "forwarder_required": "Hãy chọn đơn vị giao nhận cho lô hàng trước, rồi phát hành lại.",
+      "reissue_unchanged": "Không có gì thay đổi kể từ khi chứng từ này được phát hành, nên không có gì để phát hành lại."
     },
     "fields": {
       "consignee_lines": "người nhận hàng",
@@ -1722,7 +1722,45 @@
       "goods_description": "mô tả hàng hóa",
       "vessel_name": "tàu",
       "booking": "đặt chỗ",
-      "containers": "các container"
+      "containers": "các container",
+      "seller": "người bán",
+      "currency": "tiền tệ",
+      "pol": "cảng xếp hàng",
+      "pod": "cảng dỡ hàng",
+      "place_of_receipt": "nơi nhận hàng",
+      "place_of_delivery": "nơi giao hàng",
+      "totals": "tổng",
+      "amount": "số tiền",
+      "bank": "thông tin ngân hàng",
+      "signatory": "người ký",
+      "lc": "thư tín dụng",
+      "packages": "kiện hàng",
+      "packing": "đóng gói",
+      "invoice_number": "số hóa đơn",
+      "invoice_date": "ngày hóa đơn",
+      "pi_number": "số hóa đơn chiếu lệ",
+      "pi_date": "ngày hóa đơn chiếu lệ",
+      "shipment_ref": "mã tham chiếu lô hàng",
+      "latest_ship_date": "ngày giao hàng muộn nhất",
+      "doc_date": "ngày chứng từ",
+      "line1": "địa chỉ dòng 1",
+      "line2": "địa chỉ dòng 2",
+      "city": "thành phố",
+      "region": "tỉnh hoặc vùng",
+      "postal_code": "mã bưu chính",
+      "tax_ids": "mã số thuế",
+      "etd": "dự kiến khởi hành",
+      "eta": "dự kiến đến",
+      "voyage_no": "số chuyến",
+      "carrier": "hãng vận chuyển",
+      "forwarder": "đơn vị giao nhận",
+      "number": "số",
+      "seals": "số niêm phong",
+      "size_type": "kích thước và loại"
+    },
+    "checkFailed": {
+      "title": "Không thể kiểm tra chứng từ nào đã lỗi thời",
+      "body": "Hãy thử lại sau giây lát."
     }
   }
 }

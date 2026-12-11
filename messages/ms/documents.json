@@ -1688,8 +1688,8 @@
       "document_not_issued": "Hanya dokumen yang telah dikeluarkan boleh dikeluarkan semula. Muktamadkan draf ini sebaliknya.",
       "document_superseded": "Versi yang lebih baharu bagi dokumen ini wujud. Buka yang terkini.",
       "reissue_not_supported": "Jenis dokumen ini tidak boleh dikeluarkan semula.",
-      "unvalued_lines": "Sesetengah baris belum mempunyai harga. Tambah harga pada pesanan, kemudian keluarkan semula.",
-      "forwarder_required": "Pilih penghantar kargo pada penghantaran dahulu, kemudian keluarkan semula."
+      "forwarder_required": "Pilih penghantar kargo pada penghantaran dahulu, kemudian keluarkan semula.",
+      "reissue_unchanged": "Tiada apa yang berubah sejak dokumen ini dikeluarkan, jadi tiada yang perlu dikeluarkan semula."
     },
     "fields": {
       "consignee_lines": "penerima",
@@ -1722,7 +1722,45 @@
       "goods_description": "penerangan barangan",
       "vessel_name": "kapal",
       "booking": "tempahan",
-      "containers": "kontena"
+      "containers": "kontena",
+      "seller": "penjual",
+      "currency": "mata wang",
+      "pol": "pelabuhan pemuatan",
+      "pod": "pelabuhan pelepasan",
+      "place_of_receipt": "tempat penerimaan",
+      "place_of_delivery": "tempat penghantaran",
+      "totals": "jumlah keseluruhan",
+      "amount": "jumlah",
+      "bank": "butiran bank",
+      "signatory": "penandatangan",
+      "lc": "surat kredit",
+      "packages": "bungkusan",
+      "packing": "pembungkusan",
+      "invoice_number": "nombor invois",
+      "invoice_date": "tarikh invois",
+      "pi_number": "nombor invois proforma",
+      "pi_date": "tarikh invois proforma",
+      "shipment_ref": "rujukan penghantaran",
+      "latest_ship_date": "tarikh penghantaran terakhir",
+      "doc_date": "tarikh dokumen",
+      "line1": "alamat baris 1",
+      "line2": "alamat baris 2",
+      "city": "bandar",
+      "region": "negeri atau wilayah",
+      "postal_code": "poskod",
+      "tax_ids": "nombor cukai",
+      "etd": "anggaran berlepas",
+      "eta": "anggaran tiba",
+      "voyage_no": "nombor pelayaran",
+      "carrier": "pembawa",
+      "forwarder": "penghantar kargo",
+      "number": "nombor",
+      "seals": "meterai",
+      "size_type": "saiz dan jenis"
+    },
+    "checkFailed": {
+      "title": "Tidak dapat menyemak dokumen mana yang tidak terkini",
+      "body": "Cuba lagi sebentar nanti."
     }
   }
 }

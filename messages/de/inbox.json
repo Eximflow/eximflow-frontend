@@ -131,7 +131,6 @@
     "more": "Weitere Unterhaltungsaktionen"
   },
   "thread": {
-    "outOfDateWhenSent": "Beim Versand veraltet",
     "back": "Zurück zum Posteingang",
     "notFound": "Diese Unterhaltung existiert nicht oder wurde entfernt.",
     "loadFailed": "Diese Unterhaltung konnte nicht geladen werden. Versuchen Sie es erneut.",

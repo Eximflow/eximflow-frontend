@@ -1688,8 +1688,8 @@
       "document_not_issued": "Only an issued document can be reissued. Finalise this draft instead.",
       "document_superseded": "A newer version of this document exists. Open the latest one.",
       "reissue_not_supported": "This type of document can't be reissued.",
-      "unvalued_lines": "Some lines have no price yet. Add the prices to the order, then reissue.",
-      "forwarder_required": "Choose a forwarder on the shipment first, then reissue."
+      "forwarder_required": "Choose a forwarder on the shipment first, then reissue.",
+      "reissue_unchanged": "Nothing has changed since this document was issued, so there is nothing to reissue."
     },
     "fields": {
       "consignee_lines": "consignee",
@@ -1722,7 +1722,45 @@
       "goods_description": "goods description",
       "vessel_name": "vessel",
       "booking": "booking",
-      "containers": "containers"
+      "containers": "containers",
+      "seller": "seller",
+      "currency": "currency",
+      "pol": "port of loading",
+      "pod": "port of discharge",
+      "place_of_receipt": "place of receipt",
+      "place_of_delivery": "place of delivery",
+      "totals": "totals",
+      "amount": "amount",
+      "bank": "bank details",
+      "signatory": "signatory",
+      "lc": "letter of credit",
+      "packages": "packages",
+      "packing": "packing",
+      "invoice_number": "invoice number",
+      "invoice_date": "invoice date",
+      "pi_number": "proforma invoice number",
+      "pi_date": "proforma invoice date",
+      "shipment_ref": "shipment reference",
+      "latest_ship_date": "latest shipment date",
+      "doc_date": "document date",
+      "line1": "address line 1",
+      "line2": "address line 2",
+      "city": "city",
+      "region": "state or region",
+      "postal_code": "postal code",
+      "tax_ids": "tax IDs",
+      "etd": "estimated departure",
+      "eta": "estimated arrival",
+      "voyage_no": "voyage number",
+      "carrier": "carrier",
+      "forwarder": "forwarder",
+      "number": "number",
+      "seals": "seals",
+      "size_type": "size and type"
+    },
+    "checkFailed": {
+      "title": "Couldn't check which documents are out of date",
+      "body": "Try again in a moment."
     }
   }
 }

@@ -6,18 +6,20 @@
 // consistent (~1.5 min), so nothing here ever says "up to date".
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { dayKey } from "@/lib/dates";
 import { formatRelative } from "@/lib/format";
 import { isApiError } from "@/lib/api/core/errors";
 import { useLocale } from "@/lib/i18n";
+import { useErrorText } from "@/lib/i18n/errors";
+import { ApiError } from "@/lib/api/core/errors";
 import { Button, DateInput, Dialog, Pill } from "@/components/ui";
 import { IconAlert, IconClose } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { documentsKeys, useOutOfDateDocuments, useReissueDocument, type GeneratedDocument } from "@/lib/api/documents";
 import { OUT_OF_DATE_VISIBLE, changedFieldLabels, type FieldWords } from "@/lib/api/documents/logic";
-import { useDocT, useErrorCopy } from "./shared";
+import { useDocT } from "./shared";
 
 /* ---------------- words ---------------- */
 
@@ -45,7 +47,7 @@ let loggedFailure = false;
 
 /**
  * The out-of-date map for a list (by document id). It never blocks the list: empty while loading, and empty (logged
- * once) when it fails: absence of a badge says nothing. `loading` is for the "Out of date" filter only.
+ * once) when it fails: absence of a badge says nothing. `loading`, `error` and `refetch` are for the "Out of date" filter only (it must not claim an empty list it could not check).
  */
 export function useOutOfDateFlags(shipmentId?: string | null, enabled = true) {
   const q = useOutOfDateDocuments(shipmentId, { enabled });
@@ -56,7 +58,7 @@ export function useOutOfDateFlags(shipmentId?: string | null, enabled = true) {
       console.warn("Out-of-date flags unavailable:", q.error);
     }
   }, [q.error]);
-  return { flags, loading: enabled && q.isLoading };
+  return { flags, loading: enabled && q.isLoading, error: enabled ? q.error : null, refetch: q.refetch };
 }
 
 /* ---------------- badge ---------------- */
@@ -64,9 +66,11 @@ export function useOutOfDateFlags(shipmentId?: string | null, enabled = true) {
 export function OutOfDateBadge({ className }: { className?: string }) {
   const t = useDocT();
   return (
-    <Pill tone="warn" className={cn("shrink-0", className)} icon={<IconAlert size={11} />}>
-      {t("outOfDate.badge")}
-    </Pill>
+    <span data-testid="out-of-date-badge" className={cn("inline-flex shrink-0", className)}>
+      <Pill tone="warn" icon={<IconAlert size={11} />}>
+        {t("outOfDate.badge")}
+      </Pill>
+    </span>
   );
 }
 
@@ -77,6 +81,7 @@ export function OutOfDateBanner({ generated, onReissue }: { generated: Pick<Gene
   const t = useDocT();
   const words = useChangedFieldWords();
   const [all, setAll] = useState(false);
+  const listId = useId();
   const labels = useMemo(() => changedFieldLabels(generated.changed_fields ?? [], words), [generated.changed_fields, words]);
   const shown = all ? labels : labels.slice(0, OUT_OF_DATE_VISIBLE);
   const hidden = labels.length - shown.length;
@@ -86,7 +91,7 @@ export function OutOfDateBanner({ generated, onReissue }: { generated: Pick<Gene
       <div className="flex min-w-0 flex-1 basis-64 flex-col gap-1">
         <span className="font-medium">{t("outOfDate.title")}</span>
         {labels.length > 0 && (
-          <span className="flex flex-wrap items-center gap-x-1.5 gap-y-1 leading-5 text-ink-2">
+          <span id={listId} className="flex flex-wrap items-center gap-x-1.5 gap-y-1 leading-5 text-ink-2">
             <span className="text-ink-3">{t("outOfDate.changed")}</span>
             {shown.map((l, i) => (
               <span key={l} className="inline-flex items-center rounded-full bg-panel px-2 text-[12.5px] ring-1 ring-inset ring-warn-line">
@@ -95,12 +100,12 @@ export function OutOfDateBanner({ generated, onReissue }: { generated: Pick<Gene
               </span>
             ))}
             {hidden > 0 && (
-              <button type="button" aria-expanded={false} onClick={() => setAll(true)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
+              <button type="button" aria-expanded={false} aria-controls={listId} onClick={() => setAll(true)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
                 {t("outOfDate.more", { count: hidden })}
               </button>
             )}
             {all && labels.length > OUT_OF_DATE_VISIBLE && (
-              <button type="button" aria-expanded onClick={() => setAll(false)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
+              <button type="button" aria-expanded aria-controls={listId} onClick={() => setAll(false)} className="inline-flex min-h-6 items-center font-medium text-action hover:underline touch:min-h-11">
                 {t("outOfDate.fewer")}
               </button>
             )}
@@ -140,14 +145,21 @@ function readDropped(documentId: string): string[] {
   }
 }
 
+/** The refusals a reissue can answer with a plain sentence of their own (the generate dialog keeps its own copy). */
+const REISSUE_CODES = new Set(["document_not_issued", "document_superseded", "reissue_not_supported", "reissue_unchanged", "forwarder_required"]);
+
 /** DOC-04 reissue: an optional document date, the plain consequence, and the API's refusals in plain sentences. */
 export function ReissueDialog({ generated, title, onClose }: { generated: Pick<GeneratedDocument, "id" | "version">; title: string; onClose: () => void }) {
   const t = useDocT();
   const router = useRouter();
   const toast = useToast();
   const qc = useQueryClient();
-  const errorText = useErrorCopy();
+  const baseErrorText = useErrorText();
   const reissue = useReissueDocument();
+  const errorText = (e: unknown) => {
+    const code = e instanceof ApiError ? e.code : undefined;
+    return code && REISSUE_CODES.has(code) ? (t as unknown as (k: string) => string)(`outOfDate.errors.${code}`) : baseErrorText(e);
+  };
   const [date, setDate] = useState<string | null>(() => dayKey(Date.now()));
   const [error, setError] = useState<{ text: string; stale: boolean } | null>(null);
 
@@ -215,17 +227,20 @@ export function ReissueDialog({ generated, title, onClose }: { generated: Pick<G
 export function DroppedChangesNote({ documentId }: { documentId: string }) {
   const t = useDocT();
   const words = useChangedFieldWords();
+  // Read in the initializer (the note is client-only: the editor renders after its data loads). The key is deleted
+  // right after the first commit, not in the initializer: React may call an initializer twice in development and
+  // would hand the second call an empty store. The paths live on in state, so the note survives re-renders.
   const [paths, setPaths] = useState<string[]>(() => readDropped(documentId));
-  if (paths.length === 0) return null;
-  const labels = changedFieldLabels(paths, words);
-  const dismiss = () => {
+  useEffect(() => {
     try {
       window.sessionStorage.removeItem(DROPPED_KEY(documentId));
     } catch {
       /* ignore */
     }
-    setPaths([]);
-  };
+  }, [documentId]);
+  if (paths.length === 0) return null;
+  const labels = changedFieldLabels(paths, words);
+  const dismiss = () => setPaths([]);
   return (
     <div role="status" data-testid="dropped-changes-note" className="flex items-start gap-3 border-b border-warn-line bg-warn-tint px-4 py-2.5 text-[13px] text-warn-ink md:px-5">
       <IconAlert size={14} className="mt-0.5 shrink-0" />

@@ -1688,8 +1688,8 @@
       "document_not_issued": "只有已簽發的文件才能重新簽發。請改為定稿此草稿。",
       "document_superseded": "此文件已有較新版本。請開啟最新版本。",
       "reissue_not_supported": "此類文件無法重新簽發。",
-      "unvalued_lines": "部分行尚無價格。請先在訂單中補上價格，再重新簽發。",
-      "forwarder_required": "請先在貨運中選擇貨運承攬人，再重新簽發。"
+      "forwarder_required": "請先在貨運中選擇貨運承攬人，再重新簽發。",
+      "reissue_unchanged": "此文件簽發後沒有任何變動，無需重新簽發。"
     },
     "fields": {
       "consignee_lines": "收貨人",
@@ -1722,7 +1722,45 @@
       "goods_description": "貨物說明",
       "vessel_name": "船舶",
       "booking": "訂艙",
-      "containers": "貨櫃"
+      "containers": "貨櫃",
+      "seller": "賣方",
+      "currency": "貨幣",
+      "pol": "裝貨港",
+      "pod": "卸貨港",
+      "place_of_receipt": "收貨地",
+      "place_of_delivery": "交貨地",
+      "totals": "合計",
+      "amount": "金額",
+      "bank": "銀行資訊",
+      "signatory": "簽署人",
+      "lc": "信用證",
+      "packages": "件數",
+      "packing": "包裝",
+      "invoice_number": "發票號",
+      "invoice_date": "發票日期",
+      "pi_number": "形式發票號",
+      "pi_date": "形式發票日期",
+      "shipment_ref": "貨運編號",
+      "latest_ship_date": "最遲裝運日",
+      "doc_date": "文件日期",
+      "line1": "地址第 1 行",
+      "line2": "地址第 2 行",
+      "city": "城市",
+      "region": "省/州或地區",
+      "postal_code": "郵遞區號",
+      "tax_ids": "稅號",
+      "etd": "預計離港",
+      "eta": "預計到港",
+      "voyage_no": "航次",
+      "carrier": "承運人",
+      "forwarder": "貨運承攬人",
+      "number": "編號",
+      "seals": "封條",
+      "size_type": "尺寸與類型"
+    },
+    "checkFailed": {
+      "title": "無法確認哪些文件已過時",
+      "body": "請稍後再試。"
     }
   }
 }

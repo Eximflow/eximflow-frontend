@@ -511,7 +511,8 @@
       "demotedToast": "{automation}: “{action}” จะถามก่อนส่งทุกครั้งจากนี้ไป",
       "reported": "ขอบคุณ แจ้งว่าผิดแล้ว",
       "demotedToastTo": "{automation}: “{action}” ถึง {recipient} จะถามก่อนส่งทุกครั้งจากนี้ไป"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {เอกสาร # ฉบับในชุดที่แนบมาล้าสมัย} other {เอกสาร # ฉบับในชุดที่แนบมาล้าสมัย}}"
   },
   "runs": {
     "title": "การทำงานของ AI",

@@ -122,8 +122,9 @@ function ComposerForm({
   const recipients = useRecipients(partyId);
   const attachments = useAttachmentOptions(filesFrom);
   // #229 out-of-date: the subject shipment's flagged documents (a warning only: sending is never blocked)
+  const canReadTrade = usePermission("trade:read");
   const staleShipment = filesFrom?.type === "shipment" ? filesFrom.id : null;
-  const { flags: staleDocs } = useOutOfDateFlags(staleShipment, !!staleShipment && canTrade);
+  const { flags: staleDocs } = useOutOfDateFlags(staleShipment, !!staleShipment && canReadTrade);
   const templates = useMessageTemplates({});
   const send = useSendMessage();
   const reply = useReplyToThread();
@@ -172,7 +173,7 @@ function ComposerForm({
 
   const issueText = (i: ComposerIssue): string => {
     const name = (id: string) => sorted.find((r) => r.id === id)?.name ?? "";
-    const doc = (id: string) => attachments.data?.find((a) => a.id === id)?.name ?? "";
+    const doc = (id: string) => (attachments.data?.find((a) => a.id === id)?.name || attachments.data?.find((a) => a.id === id)?.filename) ?? id;
     switch (i.code) {
       case "recipient_no_address":
         return t(channel === "email" ? "composer.issues.noEmail" : "composer.issues.noWhatsapp", { name: name(i.contactId) });
@@ -425,13 +426,13 @@ function ComposerForm({
         )}
         {/* #229 out-of-date start */}
         {docs.some((id) => staleDocs.has(id)) && (
-          <ul data-testid="composer-out-of-date" className="m-0 flex list-none flex-col gap-1 rounded-control border border-warn-line bg-warn-tint/60 p-3 text-[12.5px] text-warn-ink">
+          <ul data-testid="composer-out-of-date" role="status" className="m-0 flex list-none flex-col gap-1 rounded-control border border-warn-line bg-warn-tint/60 p-3 text-[12.5px] text-warn-ink">
             {docs
               .filter((id) => staleDocs.has(id))
               .map((id) => (
                 <li key={id} className="flex gap-1.5">
                   <IconAlert size={13} className="mt-0.5 shrink-0" />
-                  {t("composer.outOfDate", { name: attachments.data?.find((a) => a.id === id)?.name ?? "" })}
+                  {t("composer.outOfDate", { name: (attachments.data?.find((a) => a.id === id)?.name || attachments.data?.find((a) => a.id === id)?.filename) ?? id })}
                 </li>
               ))}
           </ul>

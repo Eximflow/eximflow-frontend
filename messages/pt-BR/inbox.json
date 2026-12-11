@@ -131,7 +131,6 @@
     "more": "Mais ações da conversa"
   },
   "thread": {
-    "outOfDateWhenSent": "Desatualizado no envio",
     "back": "Voltar para a caixa de entrada",
     "notFound": "Esta conversa não existe ou foi removida.",
     "loadFailed": "Não foi possível carregar esta conversa. Tente novamente.",

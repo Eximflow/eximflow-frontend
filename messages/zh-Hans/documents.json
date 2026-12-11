@@ -1688,8 +1688,8 @@
       "document_not_issued": "只有已签发的单证才能重新签发。请改为定稿此草稿。",
       "document_superseded": "此单证已有较新版本。请打开最新版本。",
       "reissue_not_supported": "此类单证无法重新签发。",
-      "unvalued_lines": "部分行尚无价格。请先在订单中补充价格，再重新签发。",
-      "forwarder_required": "请先在货运中选择货代，再重新签发。"
+      "forwarder_required": "请先在货运中选择货代，再重新签发。",
+      "reissue_unchanged": "此单证签发后没有任何变化，无需重新签发。"
     },
     "fields": {
       "consignee_lines": "收货人",
@@ -1722,7 +1722,45 @@
       "goods_description": "货物描述",
       "vessel_name": "船舶",
       "booking": "订舱",
-      "containers": "集装箱"
+      "containers": "集装箱",
+      "seller": "卖方",
+      "currency": "币种",
+      "pol": "装货港",
+      "pod": "卸货港",
+      "place_of_receipt": "收货地",
+      "place_of_delivery": "交货地",
+      "totals": "合计",
+      "amount": "金额",
+      "bank": "银行信息",
+      "signatory": "签署人",
+      "lc": "信用证",
+      "packages": "件数",
+      "packing": "包装",
+      "invoice_number": "发票号",
+      "invoice_date": "发票日期",
+      "pi_number": "形式发票号",
+      "pi_date": "形式发票日期",
+      "shipment_ref": "货运编号",
+      "latest_ship_date": "最迟装运日",
+      "doc_date": "单证日期",
+      "line1": "地址第 1 行",
+      "line2": "地址第 2 行",
+      "city": "城市",
+      "region": "省/州或地区",
+      "postal_code": "邮政编码",
+      "tax_ids": "税号",
+      "etd": "预计离港",
+      "eta": "预计到港",
+      "voyage_no": "航次",
+      "carrier": "承运人",
+      "forwarder": "货代",
+      "number": "编号",
+      "seals": "封条",
+      "size_type": "尺寸和类型"
+    },
+    "checkFailed": {
+      "title": "无法确认哪些单证已过时",
+      "body": "请稍后重试。"
     }
   }
 }

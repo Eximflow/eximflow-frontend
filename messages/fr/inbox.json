@@ -131,7 +131,6 @@
     "more": "Autres actions sur la conversation"
   },
   "thread": {
-    "outOfDateWhenSent": "Obsolète à l'envoi",
     "back": "Retour à la boîte de réception",
     "notFound": "Cette conversation n’existe pas ou a été supprimée.",
     "loadFailed": "Impossible de charger cette conversation. Réessayez.",

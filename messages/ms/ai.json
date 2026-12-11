@@ -511,7 +511,8 @@
       "demotedToast": "{automation}: “{action}” kini akan sentiasa bertanya sebelum menghantar",
       "reported": "Terima kasih, dilaporkan sebagai salah.",
       "demotedToastTo": "{automation}: “{action}” kepada {recipient} kini akan sentiasa bertanya sebelum menghantar"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# dokumen dalam set yang dilampirkan tidak terkini} other {# dokumen dalam set yang dilampirkan tidak terkini}}"
   },
   "runs": {
     "title": "Larian AI",

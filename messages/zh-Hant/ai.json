@@ -511,7 +511,8 @@
       "demotedToast": "{automation}：「{action}」現在發送前一律先詢問",
       "reported": "多謝你，已回報為有誤。",
       "demotedToastTo": "{automation}：發送予 {recipient} 的「{action}」現在發送前一律先詢問"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {所附套組中有 # 份文件已過時} other {所附套組中有 # 份文件已過時}}"
   },
   "runs": {
     "title": "人工智能執行記錄",

@@ -511,7 +511,8 @@
       "demotedToast": "{automation}: “{action}”은(는) 이제 발송 전에 항상 묻습니다",
       "reported": "감사합니다. 잘못된 것으로 신고되었습니다.",
       "demotedToastTo": "{automation}: {recipient}에게 보내는 “{action}”은(는) 이제 발송 전에 항상 묻습니다"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {첨부된 세트 안의 문서 #개가 최신이 아닙니다} other {첨부된 세트 안의 문서 #개가 최신이 아닙니다}}"
   },
   "runs": {
     "title": "AI 실행 내역",

@@ -511,7 +511,8 @@
       "demotedToast": "{automation}：「{action}」は送信前に常に確認されるようになりました",
       "reported": "ご報告ありがとうございます。誤りとして記録しました。",
       "demotedToastTo": "{automation}：{recipient}への「{action}」は送信前に常に確認されるようになりました"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {添付されたセットに含まれる書類#件が最新ではありません} other {添付されたセットに含まれる書類#件が最新ではありません}}"
   },
   "runs": {
     "title": "AIの実行履歴",

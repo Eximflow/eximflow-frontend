@@ -1643,8 +1643,8 @@
       "document_not_issued": "Solo un documento emesso può essere riemesso. Finalizzi invece questa bozza.",
       "document_superseded": "Esiste una versione più recente di questo documento. Apra l'ultima.",
       "reissue_not_supported": "Questo tipo di documento non può essere riemesso.",
-      "unvalued_lines": "Alcune righe non hanno ancora un prezzo. Aggiunga i prezzi all'ordine, poi riemetta.",
-      "forwarder_required": "Scelga prima uno spedizioniere sulla spedizione, poi riemetta."
+      "forwarder_required": "Scelga prima uno spedizioniere sulla spedizione, poi riemetta.",
+      "reissue_unchanged": "Nulla è cambiato dall'emissione di questo documento, quindi non c'è nulla da riemettere."
     },
     "fields": {
       "consignee_lines": "destinatario",
@@ -1677,7 +1677,45 @@
       "goods_description": "descrizione della merce",
       "vessel_name": "nave",
       "booking": "prenotazione",
-      "containers": "container"
+      "containers": "container",
+      "seller": "venditore",
+      "currency": "valuta",
+      "pol": "porto di carico",
+      "pod": "porto di scarico",
+      "place_of_receipt": "luogo di presa in carico",
+      "place_of_delivery": "luogo di consegna",
+      "totals": "totali",
+      "amount": "importo",
+      "bank": "coordinate bancarie",
+      "signatory": "firmatario",
+      "lc": "lettera di credito",
+      "packages": "colli",
+      "packing": "imballaggio",
+      "invoice_number": "numero di fattura",
+      "invoice_date": "data della fattura",
+      "pi_number": "numero di fattura proforma",
+      "pi_date": "data della fattura proforma",
+      "shipment_ref": "riferimento della spedizione",
+      "latest_ship_date": "data ultima di spedizione",
+      "doc_date": "data del documento",
+      "line1": "indirizzo, riga 1",
+      "line2": "indirizzo, riga 2",
+      "city": "città",
+      "region": "provincia o regione",
+      "postal_code": "codice postale",
+      "tax_ids": "codici fiscali",
+      "etd": "partenza stimata",
+      "eta": "arrivo stimato",
+      "voyage_no": "numero del viaggio",
+      "carrier": "vettore",
+      "forwarder": "spedizioniere",
+      "number": "numero",
+      "seals": "sigilli",
+      "size_type": "dimensione e tipo"
+    },
+    "checkFailed": {
+      "title": "Impossibile verificare quali documenti non sono aggiornati",
+      "body": "Riprovi tra un momento."
     }
   }
 }

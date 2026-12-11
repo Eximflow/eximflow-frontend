@@ -511,7 +511,8 @@
       "demotedToast": "{automation}: “{action}” artık göndermeden önce her zaman sorar",
       "reported": "Teşekkürler, yanlış olarak bildirildi.",
       "demotedToastTo": "{automation}: {recipient} alıcısına “{action}” artık göndermeden önce her zaman sorar"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {Ekli setteki # belge güncel değil} other {Ekli setteki # belge güncel değil}}"
   },
   "runs": {
     "title": "YZ çalıştırmaları",

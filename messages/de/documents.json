@@ -1688,8 +1688,8 @@
       "document_not_issued": "Nur ein ausgestelltes Dokument kann neu ausgestellt werden. Schließen Sie stattdessen diesen Entwurf ab.",
       "document_superseded": "Es gibt eine neuere Version dieses Dokuments. Öffnen Sie die aktuelle.",
       "reissue_not_supported": "Dieser Dokumenttyp kann nicht neu ausgestellt werden.",
-      "unvalued_lines": "Einigen Positionen fehlt noch ein Preis. Tragen Sie die Preise im Auftrag ein und stellen Sie dann neu aus.",
-      "forwarder_required": "Wählen Sie zuerst einen Spediteur für die Sendung aus und stellen Sie dann neu aus."
+      "forwarder_required": "Wählen Sie zuerst einen Spediteur für die Sendung aus und stellen Sie dann neu aus.",
+      "reissue_unchanged": "Seit der Ausstellung hat sich nichts geändert, es gibt also nichts neu auszustellen."
     },
     "fields": {
       "consignee_lines": "Empfänger",
@@ -1722,7 +1722,45 @@
       "goods_description": "Warenbeschreibung",
       "vessel_name": "Schiff",
       "booking": "Buchung",
-      "containers": "Container"
+      "containers": "Container",
+      "seller": "Verkäufer",
+      "currency": "Währung",
+      "pol": "Verladehafen",
+      "pod": "Entladehafen",
+      "place_of_receipt": "Übernahmeort",
+      "place_of_delivery": "Lieferort",
+      "totals": "Summen",
+      "amount": "Betrag",
+      "bank": "Bankverbindung",
+      "signatory": "Unterzeichner",
+      "lc": "Akkreditiv",
+      "packages": "Packstücke",
+      "packing": "Verpackung",
+      "invoice_number": "Rechnungsnummer",
+      "invoice_date": "Rechnungsdatum",
+      "pi_number": "Proforma-Rechnungsnummer",
+      "pi_date": "Proforma-Rechnungsdatum",
+      "shipment_ref": "Sendungsreferenz",
+      "latest_ship_date": "Letzter Verladetag",
+      "doc_date": "Dokumentdatum",
+      "line1": "Adresszeile 1",
+      "line2": "Adresszeile 2",
+      "city": "Ort",
+      "region": "Bundesland oder Region",
+      "postal_code": "Postleitzahl",
+      "tax_ids": "Steuernummern",
+      "etd": "Voraussichtliche Abfahrt",
+      "eta": "Voraussichtliche Ankunft",
+      "voyage_no": "Reisenummer",
+      "carrier": "Frachtführer",
+      "forwarder": "Spediteur",
+      "number": "Nummer",
+      "seals": "Plomben",
+      "size_type": "Größe und Typ"
+    },
+    "checkFailed": {
+      "title": "Konnte nicht prüfen, welche Dokumente veraltet sind",
+      "body": "Versuchen Sie es gleich noch einmal."
     }
   }
 }

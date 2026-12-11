@@ -40,7 +40,15 @@ test.describe("out-of-date documents", () => {
   test("badge, filter, banner in words, then reissue opens the new draft", async ({ page }) => {
     await page.goto("/documents", { timeout: 120_000 });
     await expect(page.getByText("INV/0415/26").first()).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText("Out of date", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
+    // the badge sits on the flagged invoice's row, and not on an issued document nobody changed
+    const rowOf = (type: string, number: string) => page.getByRole("row").filter({ hasText: type }).filter({ hasText: number });
+    if (test.info().project.name === "phone") {
+      // cards, not table rows, at phone width
+      await expect(page.getByTestId("out-of-date-badge").first()).toBeVisible({ timeout: 30_000 });
+    } else {
+      await expect(rowOf("Commercial invoice", "INV/0415/26").getByTestId("out-of-date-badge")).toBeVisible({ timeout: 30_000 });
+      await expect(rowOf("Shipping instruction", "SI/0409/26").getByTestId("out-of-date-badge")).toHaveCount(0);
+    }
     await noHorizontalScroll(page);
 
     await page.getByRole("button", { name: "Out of date", pressed: false }).click();
@@ -62,13 +70,15 @@ test.describe("out-of-date documents", () => {
     // the old document's own editor URL also matches the pattern: wait for the new draft's
     await expect(page).not.toHaveURL(new RegExp(oldId), { timeout: 30_000 });
     await expect(page).toHaveURL(/\/documents\/[0-9a-f-]{36}\/edit/);
+    // the new draft has loaded (a proposed version) before the banner's absence means anything
+    await expect(page.getByText("Ready to finalise", { exact: true }).first()).toBeVisible({ timeout: 30_000 });
     await expect(page.getByTestId("out-of-date-banner")).toHaveCount(0);
   });
 
   test("phone: the badge stays on the card, the banner wraps and Reissue is full width", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/documents", { timeout: 120_000 });
-    await expect(page.getByText("Out of date", { exact: true }).first()).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId("out-of-date-badge").first()).toBeVisible({ timeout: 60_000 });
     await noHorizontalScroll(page);
     await openFlaggedInvoice(page);
     const banner = page.getByTestId("out-of-date-banner");

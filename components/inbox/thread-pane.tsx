@@ -427,8 +427,6 @@ function AttachmentRow({ a, d }: { a: InboxAttachment; d: ThreadDetail }) {
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-ink-2">{a.filename}</span>
         <span className="text-[11.5px] text-ink-4">{[SIZE(a.size_bytes), blocked].filter(Boolean).join(" · ")}</span>
-        {/* #229 out-of-date: AttachmentRef.out_of_date as at send time (not in the typed AttachmentRead yet: read defensively) */}
-        {(a as { out_of_date?: boolean }).out_of_date === true && <span className="text-[11.5px] font-medium text-warn-ink">{t("thread.outOfDateWhenSent")}</span>}
       </span>
       {a.document_id ? (
         <Link href={`/documents/${a.document_id}`} className="inline-flex items-center gap-1 text-[12px] font-medium text-ok-ink">
