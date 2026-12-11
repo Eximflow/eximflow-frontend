@@ -228,7 +228,7 @@
       "year": "Tahun"
     },
     "errors": {
-      "needs": "Anda memerlukan finance:read atau trade:read untuk melihat halaman ini."
+      "needs": "Anda memerlukan {first} atau {second} untuk melihat halaman ini."
     },
     "figure": {
       "converted": "≈ {amount} dengan kurs terdaftar",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Kurs yang dipakai",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (per {date}, {basis})",
       "none": "Tidak perlu konversi; semua jumlah dalam {base}.",
       "missing": "Tidak ada kurs terdaftar untuk {currencies}: jumlah tersebut tidak dikonversi."
     }

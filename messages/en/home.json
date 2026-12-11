@@ -228,7 +228,7 @@
       "year": "Year"
     },
     "errors": {
-      "needs": "You need finance:read or trade:read to see this page."
+      "needs": "You need {first} or {second} to see this page."
     },
     "figure": {
       "converted": "≈ {amount} at listed rates",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Rates used",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (as of {date}, {basis})",
       "none": "No conversion was needed; every amount is in {base}.",
       "missing": "No listed rate for {currencies}: those amounts are not converted."
     }

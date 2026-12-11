@@ -228,7 +228,7 @@
       "year": "Anno"
     },
     "errors": {
-      "needs": "Per vedere questa pagina serve finance:read o trade:read."
+      "needs": "Per vedere questa pagina serve {first} o {second}."
     },
     "figure": {
       "converted": "≈ {amount} ai tassi di cambio registrati",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Tassi usati",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (al {date}, {basis})",
       "none": "Nessuna conversione necessaria; tutti gli importi sono in {base}.",
       "missing": "Nessun tasso registrato per {currencies}: questi importi non sono convertiti."
     }

@@ -228,7 +228,7 @@
       "year": "Tahun"
     },
     "errors": {
-      "needs": "Anda memerlukan finance:read atau trade:read untuk melihat halaman ini."
+      "needs": "Anda memerlukan {first} atau {second} untuk melihat halaman ini."
     },
     "figure": {
       "converted": "≈ {amount} pada kadar tersenarai",
@@ -257,7 +257,7 @@
       "title": "Insentif tertunggak",
       "view": "Lihat insentif",
       "empty": "Tiada insentif tertunggak",
-      "claims": "{count, plural, other {# tuntutan}}"
+      "claims": "{count, plural, one {# tuntutan} other {# tuntutan}}"
     },
     "pipeline": {
       "title": "Saluran jualan"
@@ -275,7 +275,7 @@
       "title": "Buku pesanan",
       "view": "Pesanan jualan",
       "empty": "Tiada pesanan terbuka",
-      "open": "{count, plural, other {# pesanan terbuka}}",
+      "open": "{count, plural, one {# pesanan terbuka} other {# pesanan terbuka}}",
       "delayed": "{count} lewat",
       "unpriced": "{count} belum berharga",
       "value": "Nilai pesanan",
@@ -295,8 +295,8 @@
       "title": "Lewat",
       "view": "Invois",
       "empty": "Tiada invois lewat",
-      "count": "{count, plural, other {# invois lewat}}",
-      "invoices": "{count, plural, other {# invois}}"
+      "count": "{count, plural, one {# invois lewat} other {# invois lewat}}",
+      "invoices": "{count, plural, one {# invois} other {# invois}}"
     },
     "proceeds": {
       "title": "Tarikh akhir hasil eksport",
@@ -304,8 +304,8 @@
       "empty": "Tiada tarikh akhir hasil eksport dalam {days} hari akan datang",
       "passed": "{count} melepasi tarikh akhir",
       "near": "{count} hampir tamat",
-      "overdue": "{count, plural, other {lewat # hari}}",
-      "left": "{count, plural, =0 {hari ini} other {dalam # hari}}"
+      "overdue": "{count, plural, one {lewat # hari} other {lewat # hari}}",
+      "left": "{count, plural, =0 {hari ini} one {dalam # hari} other {dalam # hari}}"
     },
     "atRisk": {
       "title": "Penghantaran berisiko",
@@ -318,7 +318,7 @@
       "title": "Kelulusan menunggu",
       "view": "Semak",
       "empty": "Tiada kelulusan menunggu",
-      "count": "{count, plural, other {# kelulusan}}",
+      "count": "{count, plural, one {# kelulusan} other {# kelulusan}}",
       "overDay": "{count} menunggu lebih sehari"
     },
     "alerts": {
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Kadar yang digunakan",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (setakat {date}, {basis})",
       "none": "Tiada penukaran diperlukan; semua jumlah dalam {base}.",
       "missing": "Tiada kadar tersenarai untuk {currencies}: jumlah itu tidak ditukar."
     }

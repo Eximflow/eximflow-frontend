@@ -228,7 +228,7 @@
       "year": "سنة"
     },
     "errors": {
-      "needs": "تحتاج إلى صلاحية finance:read أو trade:read لعرض هذه الصفحة."
+      "needs": "تحتاج إلى صلاحية {first} أو {second} لعرض هذه الصفحة."
     },
     "figure": {
       "converted": "≈ {amount} بأسعار الصرف المسجّلة",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "الأسعار المستخدمة",
-      "line": "{currency} {rate} ({date}، {basis})",
+      "line": "{currency} {rate} (بتاريخ {date}، {basis})",
       "none": "لم يلزم أي تحويل؛ كل المبالغ بعملة {base}.",
       "missing": "لا يوجد سعر صرف مسجّل لـ {currencies}: هذه المبالغ لم تُحوَّل."
     }

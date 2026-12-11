@@ -228,7 +228,7 @@
       "year": "Jahr"
     },
     "errors": {
-      "needs": "Für diese Seite benötigen Sie finance:read oder trade:read."
+      "needs": "Für diese Seite benötigen Sie {first} oder {second}."
     },
     "figure": {
       "converted": "≈ {amount} zu den hinterlegten Kursen",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Verwendete Kurse",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (Stand {date}, {basis})",
       "none": "Keine Umrechnung nötig; alle Beträge sind in {base}.",
       "missing": "Kein hinterlegter Kurs für {currencies}: Diese Beträge werden nicht umgerechnet."
     }

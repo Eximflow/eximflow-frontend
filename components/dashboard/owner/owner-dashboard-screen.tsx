@@ -44,7 +44,7 @@ export function OwnerDashboardScreen() {
           isApiError(q.error, "forbidden") ? (
             <div className="flex flex-col items-center">
               <NoAccess permission={null} />
-              <p className="m-0 -mt-10 mb-10 max-w-sm text-center text-[13px] text-ink-3">{t("errors.needs")}</p>
+              <p className="m-0 -mt-10 mb-10 max-w-sm text-center text-[13px] text-ink-3">{t("errors.needs", { first: "finance:read", second: "trade:read" })}</p>
             </div>
           ) : (
             <ErrorPanel error={q.error} onRetry={() => void q.refetch()} />

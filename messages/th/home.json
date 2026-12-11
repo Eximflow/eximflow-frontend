@@ -228,7 +228,7 @@
       "year": "ปี"
     },
     "errors": {
-      "needs": "คุณต้องมีสิทธิ์ finance:read หรือ trade:read จึงจะดูหน้านี้ได้"
+      "needs": "คุณต้องมีสิทธิ์ {first} หรือ {second} จึงจะดูหน้านี้ได้"
     },
     "figure": {
       "converted": "≈ {amount} ตามอัตราที่บันทึกไว้",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "อัตราที่ใช้",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (ณ วันที่ {date}, {basis})",
       "none": "ไม่ต้องแปลงค่า ทุกจำนวนเป็น {base}",
       "missing": "ไม่มีอัตราที่บันทึกไว้สำหรับ {currencies}: จำนวนเหล่านั้นจะไม่ถูกแปลงค่า"
     }

@@ -228,7 +228,7 @@
       "year": "Ano"
     },
     "errors": {
-      "needs": "Você precisa de finance:read ou trade:read para ver esta página."
+      "needs": "Você precisa de {first} ou {second} para ver esta página."
     },
     "figure": {
       "converted": "≈ {amount} às taxas cadastradas",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Taxas usadas",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (em {date}, {basis})",
       "none": "Nenhuma conversão foi necessária; todos os valores estão em {base}.",
       "missing": "Sem taxa cadastrada para {currencies}: esses valores não são convertidos."
     }

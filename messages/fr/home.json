@@ -228,7 +228,7 @@
       "year": "Année"
     },
     "errors": {
-      "needs": "Il vous faut finance:read ou trade:read pour voir cette page."
+      "needs": "Il vous faut {first} ou {second} pour voir cette page."
     },
     "figure": {
       "converted": "≈ {amount} aux taux enregistrés",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Taux utilisés",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (au {date}, {basis})",
       "none": "Aucune conversion nécessaire ; tous les montants sont en {base}.",
       "missing": "Aucun taux enregistré pour {currencies} : ces montants ne sont pas convertis."
     }

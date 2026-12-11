@@ -228,7 +228,7 @@
       "year": "Yıl"
     },
     "errors": {
-      "needs": "Bu sayfayı görmek için finance:read veya trade:read gerekir."
+      "needs": "Bu sayfayı görmek için {first} veya {second} gerekir."
     },
     "figure": {
       "converted": "≈ {amount} kayıtlı kurlarla",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Kullanılan kurlar",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} ({date} itibarıyla, {basis})",
       "none": "Çevirme gerekmedi; tüm tutarlar {base} cinsinden.",
       "missing": "{currencies} için kayıtlı kur yok: bu tutarlar çevrilmez."
     }

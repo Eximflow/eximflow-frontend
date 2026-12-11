@@ -228,7 +228,7 @@
       "year": "年"
     },
     "errors": {
-      "needs": "このページを表示するには finance:read または trade:read が必要です。"
+      "needs": "このページを表示するには {first} または {second} が必要です。"
     },
     "figure": {
       "converted": "≈ {amount}（登録レート換算）",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "使用レート",
-      "line": "{currency} {rate}（{date}、{basis}）",
+      "line": "{currency} {rate}（{date}時点、{basis}）",
       "none": "換算は不要でした。すべての金額が {base} です。",
       "missing": "{currencies} の登録レートがありません。これらの金額は換算されません。"
     }

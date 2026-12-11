@@ -228,7 +228,7 @@
       "year": "Año"
     },
     "errors": {
-      "needs": "Necesitas finance:read o trade:read para ver esta página."
+      "needs": "Necesitas {first} o {second} para ver esta página."
     },
     "figure": {
       "converted": "≈ {amount} a los tipos de cambio registrados",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "Tipos de cambio usados",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} (a {date}, {basis})",
       "none": "No hizo falta convertir; todos los importes están en {base}.",
       "missing": "No hay tipo de cambio registrado para {currencies}: esos importes no se convierten."
     }

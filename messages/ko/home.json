@@ -228,7 +228,7 @@
       "year": "연"
     },
     "errors": {
-      "needs": "이 페이지를 보려면 finance:read 또는 trade:read 권한이 필요합니다."
+      "needs": "이 페이지를 보려면 {first} 또는 {second} 권한이 필요합니다."
     },
     "figure": {
       "converted": "≈ {amount} (등록된 환율 기준)",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "사용한 환율",
-      "line": "{currency} {rate} ({date}, {basis})",
+      "line": "{currency} {rate} ({date} 기준, {basis})",
       "none": "환산이 필요하지 않았습니다. 모든 금액이 {base}입니다.",
       "missing": "{currencies}의 등록된 환율이 없습니다. 해당 금액은 환산되지 않습니다."
     }

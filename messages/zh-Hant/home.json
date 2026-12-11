@@ -228,7 +228,7 @@
       "year": "年"
     },
     "errors": {
-      "needs": "檢視此頁面需要 finance:read 或 trade:read 權限。"
+      "needs": "檢視此頁面需要 {first} 或 {second} 權限。"
     },
     "figure": {
       "converted": "≈ {amount}（按登記匯率）",
@@ -327,7 +327,7 @@
     },
     "rates": {
       "title": "使用的匯率",
-      "line": "{currency} {rate}（{date}，{basis}）",
+      "line": "{currency} {rate}（截至 {date}，{basis}）",
       "none": "無需折算；所有金額均為 {base}。",
       "missing": "{currencies} 沒有登記匯率：這些金額未折算。"
     }
