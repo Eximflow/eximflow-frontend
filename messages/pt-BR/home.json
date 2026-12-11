@@ -328,5 +328,38 @@
       "none": "Nenhuma conversão foi necessária; todos os valores estão em {base}.",
       "missing": "Sem taxa cadastrada para {currencies}: esses valores não são convertidos."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Dinheiro em risco",
+    "loading": "Carregando o dinheiro em risco",
+    "total": "Total em risco",
+    "totalSelected": "Total dos tipos selecionados",
+    "recovered": "Recuperado desde {date}",
+    "recoveredSelected": "Recuperado desde {date} (tipos selecionados)",
+    "recoveredCard": "Recuperado este ano",
+    "asOf": "Em {date}",
+    "lastChecked": "Última verificação {when}",
+    "items": "{count, plural, one {# item} other {# itens}}",
+    "seeAll": "Ver tudo",
+    "checkAgain": "Verificar novamente",
+    "checking": "Verificando…",
+    "checked": "Verificado novamente",
+    "kindsLabel": "Filtrar por tipo",
+    "kindsAll": "Todos",
+    "nothingTitle": "Nada em risco no momento",
+    "nothingBody": "Última verificação {when}.",
+    "nothingKindTitle": "Nada deste tipo",
+    "nothingKindClear": "Mostrar todos os tipos",
+    "due": {
+      "overdue": "{count, plural, one {# dia de atraso} other {# dias de atraso}}",
+      "today": "Vence hoje",
+      "upcoming": "{count, plural, one {Em # dia} other {Em # dias}}"
+    },
+    "firstFlagged": "Sinalizado pela primeira vez em {date}",
+    "next": "Próximo passo: {action}",
+    "notConverted": "Não convertido",
+    "record": "Abrir o registro",
+    "truncated": "Mostrando os {shown} maiores de {count} itens",
+    "listLabel": "Itens em risco"
   }
 }

@@ -1005,5 +1005,45 @@
     "exceedsLine": "Las asignaciones suman más que el importe de la línea.",
     "headerLocked": "Solo se pueden cambiar los datos de una factura en borrador. Aún puede cambiar a qué envíos se asigna cada cargo.",
     "reload": "Recargar"
+  },
+  "commissions": {
+    "title": "Comisiones por pagar",
+    "noun": "partidas de comisión",
+    "summaryTitle": "Comisión por representante de ventas",
+    "accrued": "Devengada",
+    "inSettlement": "En liquidación",
+    "settled": "Liquidada",
+    "order": "Pedido",
+    "invoice": "Factura",
+    "representative": "Representante de ventas",
+    "basis": "Importe base",
+    "commission": "Comisión",
+    "statusLabel": "Estado",
+    "created": "Creada",
+    "status": {
+      "accrued": "Devengada",
+      "in_settlement": "En liquidación",
+      "settled": "Liquidada",
+      "reversed": "Revertida"
+    },
+    "reversal": {
+      "credit_note": "Revertida por nota de crédito en la factura {invoice}",
+      "credit_note_changed": "Nota de crédito de la factura {invoice} modificada",
+      "invoice_cancelled": "Revertida: la factura {invoice} se anuló",
+      "allocation_reversed": "Revertida: se deshizo un cobro de la factura {invoice}",
+      "other": "Revertida"
+    },
+    "settle": "Liquidar",
+    "settleDisabled": {
+      "notOwed": "Solo se pueden liquidar las partidas devengadas. Desmarque las demás.",
+      "representative": "Seleccione partidas de un solo representante de ventas a la vez.",
+      "currency": "Seleccione partidas de una sola moneda a la vez.",
+      "total": "Estas partidas suman cero y no hay nada que pagar. Seleccione más partidas.",
+      "hidden": "Los importes están ocultos para su rol."
+    },
+    "drafted": "Pago en borrador a {name}: {amount}",
+    "viewPayments": "Ver pagos",
+    "emptyTitle": "Aún no hay comisiones",
+    "emptyBody": "Las comisiones aparecen aquí cuando se cobra o se finaliza una factura de un pedido con representante de ventas."
   }
 }

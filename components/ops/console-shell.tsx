@@ -22,6 +22,7 @@ type NavKey = "insights" | "credits" | "signups" | "workspaces";
 /** Console sections, in nav order. Add a row when its screen lands. */
 export const OPS_NAV: readonly { key: NavKey; href: string }[] = [
   { key: "insights", href: "/ops/insights" },
+  { key: "credits", href: "/ops/credits" },
   { key: "signups", href: "/ops/signups" },
 ];
 

@@ -8,6 +8,7 @@ import { ErrorPanel, NoAccess } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Segmented } from "@/components/ui";
 import { TileSkeleton } from "@/components/operations/shared";
+import { MoneyAtRiskCard } from "@/components/money-at-risk/money-at-risk-card";
 import { AlertsCard, ApprovalsCard, AtRiskCard, CashCard, OrderBookCard, OverdueCard, ProceedsCard, RatesFooter } from "./existing-blocks";
 import { AttentionRow, IncentivesCard, PipelineCard, TopBuyersCard, TurnoverCard } from "./new-blocks";
 import { useOwnerPeriod } from "./use-owner-period";
@@ -56,6 +57,7 @@ export function OwnerDashboardScreen() {
             <AttentionRow attention={data.attention} />
             {/* slot:top-alerts #244 */}
             {/* slot:money-at-risk #237 */}
+            <MoneyAtRiskCard block={data.money_at_risk} baseCurrency={data.base_currency} />
             {/* slot:owed-by-government #354 */}
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 wide:grid-cols-3">
               <TurnoverCard turnover={data.turnover} period={period} periodLabel={data.cash.period_label} baseCurrency={data.base_currency} />
