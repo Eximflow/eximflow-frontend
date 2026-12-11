@@ -49,7 +49,20 @@
     "counter": "{count} / 4,000",
     "hint": "按 Enter 提问 · 按 Shift+Enter 换行",
     "label": "您向 Purser 提出的问题",
-    "offline": "您已离线。请在恢复联网后再次提问。"
+    "offline": "您已离线。请在恢复联网后再次提问。",
+    "voice": {
+      "start": "语音提问",
+      "stop": "停止收听",
+      "listening": "正在收听",
+      "stopped": "已停止",
+      "blocked": "麦克风访问已被阻止。请在浏览器中允许后，再用语音提问。",
+      "failed": "没有听清。请重试，或直接输入问题。"
+    },
+    "language": {
+      "label": "回答语言",
+      "automatic": "自动",
+      "unsupported": "Purser 暂时还不能用该语言回答。"
+    }
   },
   "answer": {
     "thinking": "正在处理…",

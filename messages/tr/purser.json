@@ -49,7 +49,20 @@
     "counter": "{count} / 4.000",
     "hint": "Sormak için Enter · yeni satır için Shift+Enter",
     "label": "Purser’a sorunuz",
-    "offline": "Çevrimdışısınız. Yeniden çevrimiçi olduğunuzda tekrar sorun."
+    "offline": "Çevrimdışısınız. Yeniden çevrimiçi olduğunuzda tekrar sorun.",
+    "voice": {
+      "start": "Sorunuzu söyleyin",
+      "stop": "Dinlemeyi durdur",
+      "listening": "Dinleniyor",
+      "stopped": "Durduruldu",
+      "blocked": "Mikrofon erişimi engellendi. Sorunuzu sesli söylemek için tarayıcınızda izin verin.",
+      "failed": "Söylediğiniz anlaşılamadı. Yeniden deneyin ya da sorunuzu yazın."
+    },
+    "language": {
+      "label": "Yanıt dili",
+      "automatic": "Otomatik",
+      "unsupported": "Purser henüz bu dilde yanıt veremiyor."
+    }
   },
   "answer": {
     "thinking": "Üzerinde çalışılıyor…",

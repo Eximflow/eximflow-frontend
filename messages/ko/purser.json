@@ -49,7 +49,20 @@
     "counter": "{count} / 4,000",
     "hint": "Enter로 질문 · Shift+Enter로 줄바꿈",
     "label": "Purser에게 할 질문",
-    "offline": "오프라인 상태입니다. 다시 연결되면 질문하세요."
+    "offline": "오프라인 상태입니다. 다시 연결되면 질문하세요.",
+    "voice": {
+      "start": "음성으로 질문하기",
+      "stop": "음성 입력 중지",
+      "listening": "듣는 중",
+      "stopped": "중지됨",
+      "blocked": "마이크 접근이 차단되어 있습니다. 음성으로 질문하려면 브라우저에서 허용해 주세요.",
+      "failed": "잘 들리지 않았습니다. 다시 시도하거나 질문을 입력하세요."
+    },
+    "language": {
+      "label": "답변 언어",
+      "automatic": "자동",
+      "unsupported": "Purser는 아직 해당 언어로 답변할 수 없습니다."
+    }
   },
   "answer": {
     "thinking": "답변을 준비하는 중…",

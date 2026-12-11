@@ -49,7 +49,20 @@
     "counter": "{count} / 4,000",
     "hint": "Enterで質問 · Shift+Enterで改行",
     "label": "Purserへの質問",
-    "offline": "オフラインです。オンラインに戻ったら、もう一度質問してください。"
+    "offline": "オフラインです。オンラインに戻ったら、もう一度質問してください。",
+    "voice": {
+      "start": "音声で質問する",
+      "stop": "音声入力を停止",
+      "listening": "聞き取り中",
+      "stopped": "停止しました",
+      "blocked": "マイクへのアクセスがブロックされています。音声で質問するには、ブラウザーで許可してください。",
+      "failed": "聞き取れませんでした。もう一度試すか、質問を入力してください。"
+    },
+    "language": {
+      "label": "回答の言語",
+      "automatic": "自動",
+      "unsupported": "Purserはまだその言語で回答できません。"
+    }
   },
   "answer": {
     "thinking": "確認しています…",

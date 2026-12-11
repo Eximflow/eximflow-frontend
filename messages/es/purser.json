@@ -49,7 +49,20 @@
     "counter": "{count} / 4000",
     "hint": "Enter para preguntar · Mayús+Enter para una línea nueva",
     "label": "Tu pregunta para Purser",
-    "offline": "Estás sin conexión. Vuelve a preguntar cuando recuperes la conexión."
+    "offline": "Estás sin conexión. Vuelve a preguntar cuando recuperes la conexión.",
+    "voice": {
+      "start": "Di tu pregunta",
+      "stop": "Dejar de escuchar",
+      "listening": "Escuchando",
+      "stopped": "Detenido",
+      "blocked": "El acceso al micrófono está bloqueado. Permítelo en tu navegador para dictar tu pregunta.",
+      "failed": "No se te oyó bien. Inténtalo de nuevo o escribe tu pregunta."
+    },
+    "language": {
+      "label": "Responder en",
+      "automatic": "Automático",
+      "unsupported": "Purser aún no puede responder en ese idioma."
+    }
   },
   "answer": {
     "thinking": "Trabajando en ello…",
