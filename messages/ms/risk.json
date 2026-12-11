@@ -1,7 +1,7 @@
 {
   "screening": {
     "title": "Log saringan",
-    "subtitle": "Semakan sekatan dan pihak yang dinafikan merentasi pihak dan penghantaran",
+    "subtitle": "Semakan sekatan dan pihak yang dilarang merentasi rakan niaga dan penghantaran",
     "lists": {
       "us_csl": "Senarai Saringan Konsolidasi AS",
       "uk_sl": "Senarai Sekatan UK",
@@ -23,9 +23,9 @@
       "fake": "Ujian"
     },
     "trigger": {
-      "party_created": "Pihak ditambah",
-      "party_changed": "Pihak diubah",
-      "party_restored": "Pihak dipulihkan",
+      "party_created": "Rakan niaga ditambah",
+      "party_changed": "Rakan niaga diubah",
+      "party_restored": "Rakan niaga dipulihkan",
       "list_update": "Kemas kini senarai",
       "manual": "Disaring secara manual",
       "order_confirmation": "Pengesahan pesanan",
@@ -71,24 +71,24 @@
     "listVersion": "{list} · versi {version}",
     "actions": {
       "screenNow": "Saring sekarang",
-      "clear": "Bersihkan padanan",
+      "clear": "Tandakan bukan padanan",
       "confirm": "Sahkan padanan",
       "viewEntry": "Lihat senarai",
-      "screenParty": "Saring satu pihak",
+      "screenParty": "Saring satu rakan niaga",
       "authorise": "Beri kebenaran dagangan"
     },
     "decide": {
       "title": "Putuskan padanan ini",
       "reasonLabel": "Sebab",
       "reasonHelp": "Pemeriksa membaca ini kemudian. Nyatakan apa yang anda semak (nombor pendaftaran, alamat, pengarah).",
-      "clearHelp": "Bukan pihak yang disenaraikan. Pesanan dan dokumen bagi pihak ini boleh diteruskan.",
-      "confirmHelp": "Ini ialah pihak yang disenaraikan. Tiada apa dilaporkan atau ditolak secara automatik; anda memutuskan apa yang hendak dilakukan dengan dagangan itu.",
+      "clearHelp": "Bukan rakan niaga yang disenaraikan. Pesanan dan dokumen bagi rakan niaga ini boleh diteruskan.",
+      "confirmHelp": "Ini ialah rakan niaga yang disenaraikan. Tiada apa dilaporkan atau ditolak secara automatik; anda memutuskan apa yang hendak dilakukan dengan dagangan itu.",
       "clearTitle": "Bersihkan padanan ini",
       "confirmTitle": "Sahkan padanan ini",
       "clearedToast": "Padanan dibersihkan. {party} tidak lagi ditahan kerananya.",
       "confirmedToast": "Padanan disahkan bagi {party}. Putuskan apa yang berlaku kepada dagangan itu.",
       "authoriseTitle": "Beri kebenaran dagangan ini",
-      "authoriseHelp": "Ini ialah pihak yang disenaraikan, tetapi dagangan ini dibenarkan (lesen, lesen umum, atau barangan di luar langkah sekatan). Tahanan ke atas pihak ini dilepaskan.",
+      "authoriseHelp": "Ini ialah rakan niaga yang disenaraikan, tetapi dagangan ini dibenarkan (lesen, lesen umum, atau barangan di luar langkah sekatan). Tahanan ke atas rakan niaga ini dilepaskan.",
       "authorisedToast": "Dagangan diberi kebenaran bagi {party}. Tahanan dilepaskan.",
       "referenceLabel": "Lesen atau asas undang-undang",
       "referenceHelp": "Nombor lesen, lesen umum atau pendapat undang-undang yang membenarkan dagangan ini."
@@ -102,23 +102,23 @@
       "needsDecision": "Perlu keputusan",
       "all": "Semua saringan",
       "unresolved": "Belum diselesaikan",
-      "latestOnly": "Terkini bagi setiap pihak"
+      "latestOnly": "Terkini bagi setiap rakan niaga"
     },
     "summary": {
       "pending": "{count, plural, one {# padanan perlu keputusan} other {# padanan perlu keputusan}}",
-      "held": "{count, plural, one {# pihak ditahan} other {# pihak ditahan}}",
+      "held": "{count, plural, one {# rakan niaga ditahan} other {# rakan niaga ditahan}}",
       "pendingLabel": "Padanan yang perlu keputusan",
-      "pendingHint": "Pesanan dan dokumen bagi pihak-pihak ini ditahan",
+      "pendingHint": "Pesanan dan dokumen bagi rakan-rakan niaga ini ditahan",
       "noneHint": "Tiada apa ditahan",
-      "heldLabel": "Pihak yang ditahan",
+      "heldLabel": "Rakan niaga yang ditahan",
       "heldHint": "Sehingga setiap padanan dibersihkan atau disahkan",
       "monthLabel": "Saringan dalam 30 hari lalu",
       "monthHint": "{clear} bersih dalam log"
     },
-    "empty": "Belum ada saringan. Pihak disaring apabila ditambah dan setiap kali senarai dikemas kini.",
+    "empty": "Belum ada saringan. Rakan niaga disaring apabila ditambah dan setiap kali senarai dikemas kini.",
     "noPermission": "Hanya pemilik atau kakitangan kewangan boleh memutuskan padanan.",
     "issues": {
-      "decision_required": "Pilih sama ada ini ialah pihak yang disenaraikan.",
+      "decision_required": "Pilih sama ada ini ialah rakan niaga yang disenaraikan.",
       "reason_too_short": "Nyatakan sebabnya dalam sekurang-kurangnya 10 aksara, supaya pemeriksa dapat mengikutinya kemudian.",
       "already_decided": "Seseorang telah memutuskan padanan ini.",
       "authorisation_reference_required": "Masukkan lesen atau asas undang-undang yang membenarkan dagangan ini."
@@ -130,7 +130,7 @@
       "trigger": "Sebab ia dijalankan",
       "lists": "Senarai",
       "list": "Senarai",
-      "party": "Pihak",
+      "party": "Rakan niaga",
       "country": "Negara",
       "when": "Disaring",
       "matches": "Padanan",
@@ -143,25 +143,25 @@
     "pendingOf": "{pending} daripada {count} perlu keputusan",
     "allDecided": "{count, plural, one {# diputuskan} other {Semua # diputuskan}}",
     "system": "Sistem",
-    "paletteKeywords": "sekatan pihak dinafikan saringan semakan",
+    "paletteKeywords": "sekatan rakan niaga dilarang saringan semakan",
     "shortcuts": {
       "open": "Buka saringan"
     },
     "allClearTitle": "Tiada apa perlu keputusan",
-    "allClearBody": "Setiap padanan berpotensi telah dibersihkan atau disahkan. Padanan baharu muncul di sini apabila pihak ditambah atau senarai dikemas kini.",
+    "allClearBody": "Setiap padanan berpotensi telah dibersihkan atau disahkan. Padanan baharu muncul di sini apabila rakan niaga ditambah atau senarai dikemas kini.",
     "emptyFiltered": "Tiada saringan sepadan dengan penapis ini.",
     "listsUpdated": "Senarai dikemas kini kali terakhir",
     "screenDialog": {
-      "title": "Saring satu pihak",
-      "body": "Menyemak nama pihak dengan setiap senarai sekatan dan pihak yang dinafikan sekarang. Ambil sedikit masa.",
-      "partyRequired": "Pilih pihak untuk disaring.",
-      "placeholder": "Cari pihak",
+      "title": "Saring satu rakan niaga",
+      "body": "Menyemak nama rakan niaga dengan setiap senarai sekatan dan pihak yang dilarang sekarang. Ini mengambil sedikit masa.",
+      "partyRequired": "Pilih rakan niaga untuk disaring.",
+      "placeholder": "Cari rakan niaga",
       "clearToast": "{party} bersih pada setiap senarai",
       "matchToast": "{party}: {count, plural, =0 {padanan berpotensi, sudah diputuskan} one {# padanan perlu keputusan} other {# padanan perlu keputusan}}"
     },
     "matchLabel": "{name}, {score}% serupa",
     "compare": {
-      "ours": "Pihak kami"
+      "ours": "Rakan niaga kami"
     },
     "listedAs": "Disenaraikan sebagai {name}",
     "entityTypeLabel": "Disenaraikan sebagai",
@@ -198,7 +198,7 @@
     },
     "tab": {
       "title": "Saringan",
-      "empty": "Belum disaring. Pihak disaring apabila ditambah, apabila berubah dan setiap kali senarai dikemas kini.",
+      "empty": "Belum disaring. Rakan niaga disaring apabila ditambah, apabila berubah dan setiap kali senarai dikemas kini.",
       "latest": "Terkini",
       "open": "Buka saringan",
       "state": "Saringan",
@@ -348,7 +348,7 @@
       "currency": "Mata wang",
       "currencyLocked": "Mata wang kekal seperti semasa polisi ditambah.",
       "insurer": "Syarikat insurans",
-      "broker": "Broker",
+      "broker": "Broker insurans",
       "validFrom": "Bermula",
       "validTo": "Tamat",
       "dateRequired": "Masukkan tarikh.",
@@ -358,7 +358,7 @@
       "limits": "Had dan premium",
       "minPremium": "Premium minimum",
       "upliftHelp": "Ditambah kepada nilai CIF/CIP. Incoterms 2020 menetapkan 10% sebagai minimum.",
-      "dedAmount": "Jumlah",
+      "dedAmount": "Amaun",
       "dedPercent": "Peratus",
       "dedValue": "Nilai potongan",
       "declareWithin": "Isytihar dalam tempoh",
@@ -367,8 +367,8 @@
       "days": "hari",
       "creditTerms": "Terma kredit",
       "maxCreditDays": "Tempoh kredit terpanjang",
-      "notificationDays": "Maklumkan tertunggak dalam tempoh",
-      "notificationHelp": "Hari selepas tarikh tertunggak asal.",
+      "notificationDays": "Maklumkan lewat dalam tempoh",
+      "notificationHelp": "Hari selepas tarikh akhir bayaran asal.",
       "waitingDays": "Tempoh menunggu",
       "waitingHelp": "Hari selepas memaklumkan sebelum tuntutan boleh difailkan.",
       "buyerLimits": "Had pembeli",
@@ -581,7 +581,7 @@
         "survey_report_required": "Lampirkan laporan pemeriksaan.",
         "assessed_required": "Masukkan kerugian yang dinilai oleh pemeriksaan.",
         "agreed_required": "Masukkan jumlah yang dipersetujui.",
-        "agreed_above_claimed": "Jumlah yang dipersetujui tidak boleh lebih daripada jumlah yang dituntut, dalam mata wang yang sama.",
+        "agreed_above_claimed": "Amaun yang dipersetujui tidak boleh lebih daripada jumlah yang dituntut, dalam mata wang yang sama.",
         "root_cause_required": "Rekod punca utama sebelum menerima tuntutan pembeli.",
         "reason_required": "Nyatakan sebabnya dalam sekurang-kurangnya 10 aksara.",
         "settlement_pending": "Penyelesaian sedang menunggu kelulusan."
@@ -632,7 +632,7 @@
     "shipmentHelp": "Memautkan tuntutan kepada penghantaran, pesanan dan invoisnya.",
     "policyPlaceholder": "Pilih polisi",
     "policyHelp": "Diperlukan sebelum tuntutan insurans boleh diserahkan.",
-    "dueDateHelp": "Tarikh tertunggak asal invois yang belum dibayar. Menetapkan tarikh akhir pemberitahuan.",
+    "dueDateHelp": "Tarikh akhir bayaran asal invois yang belum dibayar. Menetapkan tarikh akhir pemberitahuan.",
     "conflict": "Seseorang telah mengubah tuntutan ini. Ia telah dimuat semula.",
     "moved": "Tuntutan dipindahkan kepada {status}",
     "toLodge": "Sebelum anda boleh menyerahkan tuntutan ini",
@@ -673,7 +673,7 @@
       "discovered": "Kerugian ditemui",
       "notified": "Kami maklumkan mereka",
       "notifiedUs": "Pembeli memberitahu kami",
-      "dueDate": "Tarikh tertunggak invois",
+      "dueDate": "Tarikh akhir bayaran invois",
       "description": "Perihal",
       "buyer": "Pembeli",
       "invoice": "Invois",
@@ -692,14 +692,14 @@
     },
     "agree": {
       "title": "Rekod persetujuan",
-      "body": "Jumlah yang dipersetujui oleh kedua-dua pihak, dalam mata wang tuntutan. Ia tidak boleh lebih daripada {claimed} yang dituntut."
+      "body": "Amaun yang dipersetujui oleh kedua-dua pihak, dalam mata wang tuntutan. Ia tidak boleh lebih daripada {claimed} yang dituntut."
     },
     "settle": {
       "title": "Rekod penyelesaian",
       "body": "Bagaimana jumlah yang dipersetujui diselesaikan.",
       "method": "Diselesaikan melalui",
-      "amount": "Jumlah",
-      "amountHelp": "Jumlah yang dipersetujui, dalam mata wang tuntutan.",
+      "amount": "Amaun",
+      "amountHelp": "Amaun yang dipersetujui, dalam mata wang tuntutan.",
       "date": "Diselesaikan pada",
       "reference": "Rujukan",
       "referenceCreditNote": "Nombor nota kredit",
@@ -709,7 +709,7 @@
       "proposedBy": "Direkodkan oleh",
       "approval": "Kelulusan",
       "decidedBy": "Diputuskan oleh",
-      "ready": "Jumlah telah dipersetujui. Rekodkan bagaimana ia diselesaikan.",
+      "ready": "Amaun telah dipersetujui. Rekodkan bagaimana ia diselesaikan.",
       "notYet": "Penyelesaian datang selepas jumlah dipersetujui."
     },
     "recovery": {
@@ -718,7 +718,7 @@
       "source": "Daripada",
       "from": "Siapa yang membayar",
       "fromRequired": "Nyatakan siapa yang membayar.",
-      "amount": "Jumlah",
+      "amount": "Amaun",
       "date": "Diterima pada",
       "help": "Wang yang dipulihkan daripada syarikat insurans, pengangkut atau pembekal. Ia mengurangkan kos bersih tuntutan.",
       "none": "Belum ada apa-apa dipulihkan."

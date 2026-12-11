@@ -9,7 +9,7 @@
     "inspection_agency": "Agensi pemeriksaan",
     "bank": "Bank",
     "insurer": "Syarikat insurans",
-    "notify_party": "Pihak pemberitahu",
+    "notify_party": "Pihak untuk dimaklumkan",
     "consignee": "Penerima barang",
     "trucker": "Pemandu lori",
     "other": "Lain-lain",
@@ -159,35 +159,35 @@
     "email_domain_invalid": "Ini bukan domain e-mel.",
     "website_invalid": "Ini bukan alamat laman web.",
     "language_invalid": "Pilih bahasa.",
-    "too_many_tax_ids": "Satu pihak boleh mempunyai sehingga 10 pendaftaran.",
-    "too_many_email_domains": "Satu pihak boleh mempunyai sehingga 20 domain e-mel."
+    "too_many_tax_ids": "Satu rakan niaga boleh mempunyai sehingga 10 pendaftaran.",
+    "too_many_email_domains": "Satu rakan niaga boleh mempunyai sehingga 20 domain e-mel."
   },
   "contacts": {
     "issues": {
-      "name_required": "Masukkan nama hubungan.",
+      "name_required": "Masukkan nama kenalan.",
       "email_invalid": "Alamat e-mel ini tidak sah.",
       "phone_invalid": "Masukkan nombor telefon dengan kod negaranya, seperti +49 40 1234567.",
       "whatsapp_invalid": "Masukkan nombor WhatsApp dengan kod negaranya, seperti +971 50 1234567.",
       "unreachable": "Tambah sekurang-kurangnya e-mel, telefon atau nombor WhatsApp.",
       "channel_without_value": "Tambah nombor atau alamat untuk saluran pilihan dahulu."
     },
-    "description": "Orang di pihak ini dan cara mereka mahu dihubungi. Seorang ialah utama.",
-    "add": "Tambah hubungan",
+    "description": "Orang di rakan niaga ini dan cara mereka mahu dihubungi. Seorang ialah utama.",
+    "add": "Tambah kenalan",
     "addAnother": "Tambah dan tambah lagi",
-    "addTitle": "Tambah hubungan",
+    "addTitle": "Tambah kenalan",
     "editTitle": "Sunting {name}",
     "drawerDescription": "Untuk {party}",
     "primary": "Utama",
     "preferred": "Pilihan",
     "noTitle": "Tiada peranan dinyatakan",
     "makePrimary": "Jadikan utama",
-    "madePrimary": "{name} kini hubungan utama",
-    "archive": "Arkibkan hubungan",
+    "madePrimary": "{name} kini kenalan utama",
+    "archive": "Arkibkan kenalan",
     "archived": "{name} diarkibkan",
     "actionsFor": "Tindakan untuk {name}",
     "added": "{name} ditambah",
     "saved": "{name} disimpan",
-    "emptyTitle": "Belum ada hubungan",
+    "emptyTitle": "Belum ada kenalan",
     "emptyBody": "Tambah orang yang anda berurusan dengan: perolehan, logistik, akaun.",
     "fields": {
       "name": "Nama",
@@ -199,7 +199,7 @@
       "channel": "Saluran pilihan",
       "language": "Bahasa",
       "notes": "Nota",
-      "primary": "Hubungan utama bagi pihak ini"
+      "primary": "Kenalan utama bagi rakan niaga ini"
     }
   },
   "addresses": {
@@ -223,7 +223,7 @@
     "added": "Alamat ditambah",
     "saved": "Alamat disimpan",
     "emptyTitle": "Belum ada alamat",
-    "emptyBody": "Tambah pejabat berdaftar dahulu; dokumen mencetaknya di bawah nama pihak.",
+    "emptyBody": "Tambah pejabat berdaftar dahulu; dokumen mencetaknya di bawah nama rakan niaga.",
     "fields": {
       "kind": "Jenis",
       "country": "Negara",
@@ -264,7 +264,7 @@
       "forwarder": "Pengurus penghantaran",
       "carrier": "Pengangkut",
       "broker": "Ejen kastam",
-      "authority": "Pihak berkuasa",
+      "authority": "Rakan niaga berkuasa",
       "inspection_agency": "Agensi pemeriksaan",
       "insurer": "Syarikat insurans",
       "bank": "Bank",
@@ -278,7 +278,7 @@
       "copies_range": "Salinan ialah 0 hingga 50.",
       "lead_time_range": "Masa pendahuluan ialah 0 hingga 365 hari.",
       "conditional_needs_conditions": "Nyatakan bila dokumen ini diperlukan, atau jadikannya wajib.",
-      "not_customer": "Peraturan dokumen disimpan untuk pelanggan (pihak yang mempunyai peranan pelanggan)."
+      "not_customer": "Peraturan dokumen disimpan untuk pelanggan (rakan niaga yang mempunyai peranan pelanggan)."
     },
     "description": "Apa yang pelanggan ini perlukan pada setiap penghantaran, atau hanya apabila syarat berlaku. Perubahan mengemas kini penghantaran terbuka mereka.",
     "add": "Tambah peraturan",
@@ -294,7 +294,7 @@
     "fromFact": "Daripada fakta yang dipelajari",
     "hasRule": "mempunyai peraturan",
     "emptyTitle": "Tiada peraturan dokumen",
-    "emptyBody": "Tambah apa yang pelanggan ini perlukan, contohnya sijil asal yang disahkan atau wording mereka pada invois.",
+    "emptyBody": "Tambah apa yang pelanggan ini perlukan, contohnya sijil asal yang disahkan atau teks mereka pada invois.",
     "originals": "{count, plural, one {# salinan asal} other {# salinan asal}}",
     "copies": "{count, plural, one {# salinan} other {# salinan}}",
     "leadTime": "{count, plural, one {# hari sebelum} other {# hari sebelum}}",
@@ -316,7 +316,7 @@
     "sections": {
       "document": "Dokumen",
       "when": "Bila",
-      "how": "Peringkat, pembekal dan set"
+      "how": "Peringkat, penyedia dan set"
     },
     "fields": {
       "document": "Dokumen",
@@ -355,7 +355,7 @@
     },
     "payments": {
       "advance": "Pendahuluan",
-      "lc_sight": "L/C pada penglihatan",
+      "lc_sight": "L/C atas unjuk",
       "lc_usance": "L/C bertempoh",
       "dp": "Dokumen terhadap bayaran",
       "da": "Dokumen terhadap penerimaan",
@@ -408,9 +408,9 @@
   },
   "merge": {
     "refusals": {
-      "same_party": "Pilih dua pihak yang berbeza untuk digabungkan.",
-      "archived": "Pulihkan pihak yang diarkibkan sebelum menggabungkannya.",
-      "no_permission": "Peranan anda tidak boleh menggabungkan pihak."
+      "same_party": "Pilih dua rakan niaga yang berbeza untuk digabungkan.",
+      "archived": "Pulihkan rakan niaga yang diarkibkan sebelum menggabungkannya.",
+      "no_permission": "Peranan anda tidak boleh menggabungkan rakan niaga."
     },
     "duplicateReasons": {
       "same_tax_id": "Nombor pendaftaran yang sama",
@@ -419,9 +419,9 @@
       "same_email_domain": "Domain e-mel yang sama"
     },
     "title": "Gabung pendua",
-    "description": "Simpan satu rekod. Hubungan, alamat, akaun bank dan kerja terbuka akan berpindah; yang satu lagi diarkibkan.",
+    "description": "Simpan satu rekod. Kenalan, alamat, akaun bank dan kerja terbuka akan berpindah; yang satu lagi diarkibkan.",
     "pickDuplicate": "Pendua untuk digabungkan",
-    "likely": "Kelihatan seperti pihak yang sama",
+    "likely": "Kelihatan seperti rakan niaga yang sama",
     "useThis": "Gabungkan yang ini",
     "keep": "Rekod yang kekal",
     "created": "ditambah {date}",
@@ -433,16 +433,16 @@
     "combined": "Selepas penggabungan",
     "combinedRoles": "Peranan: {roles}",
     "combinedIds": "Pendaftaran: {ids}",
-    "moves": "Hubungan, alamat, akaun bank dan kerja terbuka bagi {name} akan berpindah. Akaun bank mengekalkan pengesahan mereka.",
+    "moves": "Kenalan, alamat, akaun bank dan kerja terbuka bagi {name} akan berpindah. Akaun bank mengekalkan pengesahan mereka.",
     "taxClash": "Kedua-dua rekod mempunyai {types} yang berbeza. Semak yang mana betul sebelum menggabungkan.",
     "submit": "Gabungkan {from} ke dalam {into}",
     "submitEmpty": "Gabung",
-    "done": "Digabungkan. {contacts, plural, one {# hubungan} other {# hubungan}} dan {records, plural, one {# rekod} other {# rekod}} dipindahkan.",
+    "done": "Digabungkan. {contacts, plural, one {# kenalan} other {# kenalan}} dan {records, plural, one {# rekod} other {# rekod}} dipindahkan.",
     "movesTitle": "Perpindahan daripada {name}",
     "noMoves": "Tiada apa lagi yang berpindah.",
     "reverifyBank": "Sahkan semula {count, plural, one {akaun bank yang dipindahkan} other {# akaun bank yang dipindahkan}}",
     "doneMoved": "Digabungkan. {records, plural, one {# rekod} other {# rekod}} dipindahkan ke {name}.",
-    "irreversible": "Penggabungan tidak boleh dibatalkan. Pendua diarkibkan dan rekodnya berpindah kepada pihak yang kekal, selama-lamanya."
+    "irreversible": "Penggabungan tidak boleh dibatalkan. Pendua diarkibkan dan rekodnya berpindah kepada rakan niaga yang kekal, selama-lamanya."
   },
   "credit": {
     "sources": {
@@ -489,10 +489,10 @@
     "history": "Sejarah",
     "openEnded": "tiada tarikh tamat",
     "emptyTitle": "Tiada had kredit",
-    "emptyBody": "Pesanan bagi pihak ini tidak menyemak had.",
+    "emptyBody": "Pesanan bagi rakan niaga ini tidak menyemak had.",
     "saved": "Had kredit ditetapkan",
     "fields": {
-      "amount": "Jumlah",
+      "amount": "Amaun",
       "source": "Ditetapkan oleh",
       "provider": "Syarikat insurans, agensi atau bank",
       "providerHint": "Nama pada polisi",
@@ -512,16 +512,16 @@
     "archived": "Had kredit diarkibkan",
     "archiveLabel": "Arkibkan had {amount}",
     "archiveTitle": "Arkibkan had kredit ini?",
-    "archiveBody": "Had {amount} tidak lagi dikira bagi pihak ini.",
-    "overlap": "Pihak ini sudah mempunyai had aktif daripada sumber yang sama untuk tarikh tersebut. Tamatkan had semasa dahulu dengan menetapkan tarikh tamatnya, kemudian tetapkan yang baharu."
+    "archiveBody": "Had {amount} tidak lagi dikira bagi rakan niaga ini.",
+    "overlap": "Rakan niaga ini sudah mempunyai had aktif daripada sumber yang sama untuk tarikh tersebut. Tamatkan had semasa dahulu dengan menetapkan tarikh tamatnya, kemudian tetapkan yang baharu."
   },
   "list": {
-    "title": "Pihak",
-    "noun": "pihak",
+    "title": "Rakan niaga",
+    "noun": "rakan niaga",
     "meta": "Semua yang anda berniaga atau bekerja melaluinya",
-    "add": "Tambah pihak",
+    "add": "Tambah rakan niaga",
     "search": "Nama, ID cukai atau domain",
-    "boardLabel": "Pihak mengikut {group}",
+    "boardLabel": "Rakan niaga mengikut {group}",
     "moreRoles": "+{count}"
   },
   "quick": {
@@ -566,36 +566,36 @@
   "actions": {
     "open": "Buka",
     "edit": "Sunting butiran",
-    "contacts": "Lihat hubungan",
+    "contacts": "Lihat kenalan",
     "archive": "Arkibkan"
   },
   "bulk": {
     "setRole": "Tambah peranan",
     "roleToAdd": "Peranan untuk ditambah",
     "merge": "Gabung…",
-    "mergeNeedsTwo": "Pilih tepat dua pihak untuk digabungkan",
+    "mergeNeedsTwo": "Pilih tepat dua rakan niaga untuk digabungkan",
     "export": "Eksport yang dipilih",
     "archive": "Arkibkan",
     "alreadyArchived": "Sebahagian daripada ini sudah diarkibkan",
-    "archived": "{count, plural, =0 {Tiada apa diarkibkan} one {Mengarkibkan # pihak} other {Mengarkibkan # pihak}}",
+    "archived": "{count, plural, =0 {Tiada apa diarkibkan} one {Mengarkibkan # rakan niaga} other {Mengarkibkan # rakan niaga}}",
     "archiveBlocked": "Masih digunakan, jadi tidak diarkibkan: {names}. Buka setiap satu untuk melihat apa yang menggunakannya."
   },
   "board": {
-    "lockedRole": "Satu pihak boleh mempunyai beberapa peranan: tukar peranan pada rekod.",
+    "lockedRole": "Satu rakan niaga boleh mempunyai beberapa peranan: tukar peranan pada rekod.",
     "lockedCountry": "Menukar negara menyemak semula pendaftaran: tukarnya pada rekod.",
-    "useArchive": "Gunakan Arkib pada rekod untuk mengarkibkan pihak.",
-    "addIn": "Tambah pihak sebagai {group}",
-    "empty": "Tiada pihak di sini"
+    "useArchive": "Gunakan Arkib pada rekod untuk mengarkibkan rakan niaga.",
+    "addIn": "Tambah rakan niaga sebagai {group}",
+    "empty": "Tiada rakan niaga di sini"
   },
   "empty": {
     "title": "Semua yang anda berniaga, di satu tempat",
     "body": "Tambah pembeli, pembekal, pengurus penghantaran dan bank anda sekali sahaja; setiap sebut harga, pesanan dan dokumen mengambilnya dari sini.",
-    "filteredTitle": "Tiada pihak sepadan",
+    "filteredTitle": "Tiada rakan niaga sepadan",
     "filteredBody": "Cuba carian lain atau kosongkan penapis."
   },
   "archive": {
     "reasons": {
-      "duplicate": "Pendua bagi pihak lain",
+      "duplicate": "Pendua bagi rakan niaga lain",
       "stopped": "Kami berhenti berniaga dengan mereka",
       "closed": "Syarikat telah ditutup"
     },
@@ -605,7 +605,7 @@
     "sections": {
       "identity": "Identiti",
       "registrations": "Pendaftaran",
-      "contactPoints": "Titik hubungan",
+      "contactPoints": "Titik kenalan",
       "defaults": "Lalai"
     },
     "saveHint": "⌘↵ menyimpan",
@@ -621,12 +621,12 @@
     "displayName": "Nama pendek",
     "displayNameHelp": "Nama yang digunakan oleh pasukan anda.",
     "roles": "Peranan",
-    "rolesHelp": "Satu pihak boleh mempunyai beberapa peranan: pengurus penghantaran yang juga ejen kastam anda.",
+    "rolesHelp": "Satu rakan niaga boleh mempunyai beberapa peranan: pengurus penghantaran yang juga ejen kastam anda.",
     "rolesPlaceholder": "Pilih peranan",
     "country": "Negara",
     "website": "Laman web",
     "emailDomains": "Domain e-mel",
-    "emailDomainsHelp": "Mesej daripada domain ini dipautkan kepada pihak ini. Asingkan dengan koma.",
+    "emailDomainsHelp": "Mesej daripada domain ini dipautkan kepada rakan niaga ini. Asingkan dengan koma.",
     "currency": "Mata wang lalai",
     "paymentTerms": "Terma bayaran",
     "days": "hari",
@@ -642,16 +642,16 @@
     "active": "Aktif"
   },
   "create": {
-    "title": "Tambah pihak",
-    "description": "Pembeli, pembekal, pengurus penghantaran, broker, syarikat perkapalan, bank: sesiapa sahaja yang anda berniaga atau bekerja melaluinya.",
-    "intro": "Pendaftaran mengikut negara pihak.",
+    "title": "Tambah rakan niaga",
+    "description": "Pembeli, pembekal, pengurus penghantaran, ejen kastam, syarikat perkapalan, bank: sesiapa sahaja yang anda berniaga atau bekerja melaluinya.",
+    "intro": "Pendaftaran mengikut negara rakan niaga.",
     "fillFromDocument": "Isi daripada dokumen atau e-mel",
-    "submit": "Tambah pihak",
+    "submit": "Tambah rakan niaga",
     "another": "Tambah dan tambah lagi",
     "created": "{name} ditambah",
     "open": "Buka",
-    "duplicateTitle": "Kemungkinan pihak yang sama",
-    "similarTitle": "Pihak yang serupa sudah ada di sini",
+    "duplicateTitle": "Kemungkinan rakan niaga yang sama",
+    "similarTitle": "Rakan niaga yang serupa sudah ada di sini",
     "duplicateList": "Kemungkinan pendua",
     "openExisting": "Buka {name}",
     "addAnyway": "Tambah juga",
@@ -664,8 +664,8 @@
     "countryChanged": "Menukar negara menyemak semula pendaftaran mengikut peraturan negara baharu."
   },
   "record": {
-    "noun": "pihak",
-    "metaTitle": "Pihak",
+    "noun": "rakan niaga",
+    "metaTitle": "Rakan niaga",
     "newQuotation": "Sebut harga baharu",
     "newPurchaseOrder": "Pesanan belian baharu",
     "message": "Mesej",
@@ -675,7 +675,7 @@
     "merge": "Gabung dengan pendua…",
     "inactiveBanner": "Tidak aktif: disimpan untuk rekod lama dan masih boleh disunting, tetapi tidak ditawarkan pada sebut harga dan pesanan baharu.",
     "comments": "Ulasan",
-    "askPurser": "Tanya Purser tentang pihak ini"
+    "askPurser": "Tanya Purser tentang rakan niaga ini"
   },
   "keyFacts": {
     "currency": "Mata wang",
@@ -686,7 +686,7 @@
   },
   "tabs": {
     "overview": "Ringkasan",
-    "contacts": "Hubungan",
+    "contacts": "Kenalan",
     "addresses": "Alamat",
     "bank": "Bank",
     "bankUnverified": "Bank · perlu disahkan",
@@ -702,7 +702,7 @@
   "overview": {
     "attention": "Perlu perhatian",
     "unverifiedBank": "{count, plural, one {# akaun bank perlu} other {# akaun bank perlu}} seorang lagi orang untuk mengesahkan sebelum wang boleh dihantar kepada {count, plural, one {nya} other {mereka}}",
-    "overdueInvoices": "{count, plural, one {# invois telah} other {# invois telah}} melepasi tarikh tertunggak",
+    "overdueInvoices": "{count, plural, one {# invois telah} other {# invois telah}} lewat, melepasi tarikh akhir bayaran",
     "openQuotations": "Sebut harga terbuka",
     "openSalesOrders": "Pesanan jualan terbuka",
     "openPurchaseOrders": "Pesanan belian terbuka",
@@ -717,9 +717,9 @@
     "openOrderValue": "Nilai pesanan terbuka",
     "lastContact": "Hubungan terakhir",
     "nothingOwed": "Tiada yang terbuka",
-    "primaryContact": "Hubungan utama",
-    "allContacts": "{count, plural, =0 {Tambah hubungan} one {Lihat # hubungan} other {Lihat semua # hubungan}}",
-    "noContact": "Belum ada hubungan utama."
+    "primaryContact": "Kenalan utama",
+    "allContacts": "{count, plural, =0 {Tambah kenalan} one {Lihat # kenalan} other {Lihat semua # kenalan}}",
+    "noContact": "Belum ada kenalan utama."
   },
   "verify": {
     "title": "Sahkan {label}",
@@ -741,7 +741,7 @@
   },
   "terms": {
     "defaults": "Lalai",
-    "defaultsHelp": "Sebut harga, pesanan dan dokumen baharu untuk pihak ini bermula daripada ini."
+    "defaultsHelp": "Sebut harga, pesanan dan dokumen baharu untuk rakan niaga ini bermula daripada ini."
   },
   "activity": {
     "enquiries": "Pertanyaan",
@@ -775,13 +775,13 @@
     "write": "Tulis kepada mereka",
     "writeHelp": "Mesej mengikut peraturan kelulusan anda: tiada apa dihantar tanpanya.",
     "compose": "Mesej baharu",
-    "noRecipients": "Belum ada hubungan dengan e-mel atau telefon.",
+    "noRecipients": "Belum ada kenalan dengan e-mel atau telefon.",
     "log": "Log komunikasi",
     "received": "Diterima",
     "sent": "Dihantar",
     "more": "Tunjuk mesej yang lebih lama",
     "emptyTitle": "Belum ada mesej",
-    "emptyBody": "E-mel dan mesej WhatsApp dengan hubungan mereka dipaparkan di sini."
+    "emptyBody": "E-mel dan mesej WhatsApp dengan kenalan mereka dipaparkan di sini."
   },
   "documentTypes": {
     "PI": "Invois proforma",
@@ -822,17 +822,17 @@
     "HALAL": "Sijil halal",
     "KC_CERT": "Pengesahan keselamatan KC",
     "MILL_CERT": "Sijil ujian kilang (lebur dan tuang)",
-    "SHIPPING_ADVICE": "Nasihat penghantaran",
+    "SHIPPING_ADVICE": "Notis penghantaran",
     "OTHER": "Dokumen lain"
   },
   "palette": {
-    "addKeywords": "pihak baharu pelanggan pembekal pembeli pengurus penghantaran broker"
+    "addKeywords": "rakan niaga baharu pelanggan pembekal pembeli pengurus penghantaran broker"
   },
   "files": {
-    "description": "Sijil pendaftaran, lesen dan dokumen KYC bagi pihak ini."
+    "description": "Sijil pendaftaran, lesen dan dokumen KYC bagi rakan niaga ini."
   },
   "history": {
-    "description": "Setiap perubahan kepada pihak, hubungannya, alamatnya, akaun bank dan peraturan dokumen, serta siapa yang membuatnya."
+    "description": "Setiap perubahan kepada rakan niaga, kenalannya, alamatnya, akaun bank dan peraturan dokumen, serta siapa yang membuatnya."
   },
   "commission": {
     "title": "Perjanjian komisen",
@@ -883,7 +883,7 @@
       "namePlaceholder": "GCC 2027",
       "basis": "Asas komisen",
       "rate": "Kadar",
-      "amount": "Jumlah",
+      "amount": "Amaun",
       "currency": "Mata wang",
       "earnedOn": "Diperoleh",
       "validFrom": "Sah dari",
@@ -902,7 +902,7 @@
       "rate_required": "Masukkan kadar",
       "rate_range": "Kadar mesti melebihi 0 dan paling banyak 100",
       "amount_required": "Masukkan jumlah",
-      "amount_range": "Jumlah mesti melebihi 0",
+      "amount_range": "Amaun mesti melebihi 0",
       "currency_required": "Pilih mata wang",
       "country_invalid": "Guna kod negara dua huruf"
     },
