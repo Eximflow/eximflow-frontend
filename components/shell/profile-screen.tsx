@@ -364,14 +364,14 @@ function NotificationsSection() {
               <th scope="col" className="px-3.5 py-2 text-start font-medium">
                 {t("profile.notifyWhat")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center font-medium">
+              <th scope="col" className="w-20 min-w-[4.5rem] px-2 py-2 text-center font-medium">
                 {t("profile.inApp")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center font-medium">
+              <th scope="col" className="w-20 min-w-[4.5rem] px-2 py-2 text-center font-medium">
                 {t("profile.email")}
               </th>
               {prefs.push_available && (
-                <th scope="col" className="w-20 px-2 py-2 text-center font-medium">
+                <th scope="col" className="w-20 min-w-[4.5rem] px-2 py-2 text-center font-medium">
                   {t("profile.pushColumn")}
                 </th>
               )}
@@ -383,14 +383,14 @@ function NotificationsSection() {
                 <th scope="row" className="px-3.5 py-2.5 text-start font-normal text-ink-2">
                   {t(`profile.kinds.${k.kind}`)}
                 </th>
-                <td className="px-2 py-2.5 text-center">
+                <td className="min-w-[4.5rem] px-2 py-2.5 text-center">
                   <Switch checked={k.in_app} onChange={(v) => set(k.kind, "in_app", v)} label={t("profile.inAppFor", { what: t(`profile.kinds.${k.kind}`) })} />
                 </td>
-                <td className="px-2 py-2.5 text-center">
+                <td className="min-w-[4.5rem] px-2 py-2.5 text-center">
                   <Switch checked={k.email} disabled={!prefs.email_available} onChange={(v) => set(k.kind, "email", v)} label={t("profile.emailFor", { what: t(`profile.kinds.${k.kind}`) })} />
                 </td>
                 {prefs.push_available && (
-                  <td className="px-2 py-2.5 text-center">
+                  <td className="min-w-[4.5rem] px-2 py-2.5 text-center">
                     <Switch checked={k.push} onChange={(v) => set(k.kind, "push", v)} label={t("profile.pushFor", { what: t(`profile.kinds.${k.kind}`) })} />
                   </td>
                 )}
