@@ -32,6 +32,7 @@
       "settings": "Settings"
     },
     "operations": "Operations",
+    "ownerDashboard": "Owner dashboard",
     "tasks": "My tasks",
     "inbox": "Inbox",
     "cases": "Cases",

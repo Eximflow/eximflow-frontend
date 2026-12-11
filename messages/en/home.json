@@ -217,5 +217,116 @@
     "empty": "No calls or meetings logged",
     "emptyBody": "Calls and meetings you log on a record show up here.",
     "utcHint": "UTC day"
+  },
+  "owner": {
+    "title": "Owner dashboard",
+    "loading": "Loading the owner dashboard",
+    "period": {
+      "label": "Period",
+      "month": "Month",
+      "quarter": "Quarter",
+      "year": "Year"
+    },
+    "errors": {
+      "needs": "You need {first} or {second} to see this page."
+    },
+    "figure": {
+      "converted": "≈ {amount} at listed rates",
+      "notConverted": "Not converted: no rate for {currencies}",
+      "none": "None"
+    },
+    "turnover": {
+      "title": "Export turnover",
+      "fiscalYear": "Fiscal year from {date}",
+      "empty": {
+        "month": "No export invoices this month",
+        "quarter": "No export invoices this quarter",
+        "year": "No export invoices this financial year",
+        "fiscalYear": "No export invoices this fiscal year"
+      }
+    },
+    "buyers": {
+      "title": "Top buyers",
+      "empty": "No export invoices this fiscal year",
+      "share": "{pct}% of turnover"
+    },
+    "incentives": {
+      "title": "Incentives pending",
+      "view": "View incentives",
+      "empty": "No incentives pending",
+      "claims": "{count, plural, one {# claim} other {# claims}}"
+    },
+    "pipeline": {
+      "title": "Pipeline"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "none": "Nothing needs attention",
+      "critical": "{count} critical",
+      "warning": "{count} warning",
+      "info": "{count} info",
+      "assigned": "{count} assigned to you",
+      "view": "View alerts"
+    },
+    "orderBook": {
+      "title": "Order book",
+      "view": "Sales orders",
+      "empty": "No open orders",
+      "open": "{count, plural, one {# open order} other {# open orders}}",
+      "delayed": "{count} delayed",
+      "unpriced": "{count} unpriced",
+      "value": "Order value",
+      "invoiced": "Invoiced",
+      "balance": "Left to invoice"
+    },
+    "cash": {
+      "title": "Cash",
+      "view": "Receipts",
+      "empty": "No cash movement in this period",
+      "received": "Received",
+      "expected": "Expected in the next 30 days",
+      "advances": "Advances held",
+      "unmatched": "Unmatched receipts"
+    },
+    "overdue": {
+      "title": "Overdue",
+      "view": "Invoices",
+      "empty": "No overdue invoices",
+      "count": "{count, plural, one {# overdue invoice} other {# overdue invoices}}",
+      "invoices": "{count, plural, one {# invoice} other {# invoices}}"
+    },
+    "proceeds": {
+      "title": "Proceeds deadlines",
+      "view": "Realisation",
+      "empty": "No proceeds deadlines in the next {days} days",
+      "passed": "{count} past the deadline",
+      "near": "{count} due soon",
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "left": "{count, plural, =0 {today} one {in # day} other {in # days}}"
+    },
+    "atRisk": {
+      "title": "Shipments at risk",
+      "view": "Shipments",
+      "empty": "No shipments at risk",
+      "blocking": "{count} blocking",
+      "watch": "{count} to watch"
+    },
+    "approvals": {
+      "title": "Approvals waiting",
+      "view": "Review",
+      "empty": "No approvals waiting",
+      "count": "{count, plural, one {# approval} other {# approvals}}",
+      "overDay": "{count} waiting over a day"
+    },
+    "alerts": {
+      "title": "Alerts",
+      "empty": "No alerts"
+    },
+    "rates": {
+      "title": "Rates used",
+      "line": "{currency} {rate} (as of {date}, {basis})",
+      "none": "No conversion was needed; every amount is in {base}.",
+      "missing": "No listed rate for {currencies}: those amounts are not converted."
+    }
   }
 }
