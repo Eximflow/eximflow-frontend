@@ -1,0 +1,233 @@
+{
+  "title": "Siapkan {name}",
+  "subtitle": "Sekitar 15 menit",
+  "finishLater": "Selesaikan nanti",
+  "stepsLabel": "Langkah penyiapan",
+  "stepOf": "Langkah {n} dari {total}",
+  "percent": "{pct}% selesai",
+  "optional": "Opsional",
+  "required": "Diperlukan untuk dokumen",
+  "lastStep": "Semua siap",
+  "help": "Semua di sini dapat diubah nanti di Pengaturan.",
+  "loading": "Memuat",
+  "back": "Kembali",
+  "skip": "Lewati dulu",
+  "continue": "Lanjutkan",
+  "cancel": "Batal",
+  "stepDone": "Selesai",
+  "status": {
+    "done": "Selesai",
+    "skipped": "Dilewati",
+    "todo": "Belum dikerjakan"
+  },
+  "finishStep": "Selesaikan ini",
+  "checklistTitle": "Setelah Anda masuk",
+  "requiredLeft": "Data perusahaan dan rekening bank diperlukan sebelum Anda dapat menerbitkan dokumen.",
+  "open": "Buka ruang kerja saya",
+  "steps": {
+    "company": {
+      "short": "Data perusahaan",
+      "title": "Perusahaan Anda",
+      "body": "Fakta yang dicetak pada setiap dokumen: nama resmi, alamat, nomor identitas yang diminta negara Anda, serta cara uang dan waktu dihitung.",
+      "needed": "Simpan data perusahaan Anda terlebih dahulu."
+    },
+    "bank": {
+      "short": "Rekening bank",
+      "title": "Ke mana pembeli membayar",
+      "body": "Rekening yang tercetak pada proforma dan faktur. Tambahkan satu untuk setiap mata uang pembayaran.",
+      "needed": "Tambahkan rekening bank terlebih dahulu."
+    },
+    "team": {
+      "short": "Tim",
+      "title": "Undang tim Anda",
+      "body": "Setiap orang mendapat peran yang menentukan apa yang dapat mereka lihat dan setujui. Anda dapat melakukannya nanti.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Impor data",
+      "title": "Masukkan mitra dan produk Anda",
+      "body": "Unggah lembar yang sudah Anda simpan. Kolom dicocokkan untuk Anda; tidak ada yang dibuat sebelum Anda mengonfirmasi.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "Email dan WhatsApp",
+      "title": "Hubungkan tempat pengiriman berada",
+      "body": "Hubungkan kotak email dan WhatsApp Anda agar pesan masuk ke perdagangan yang tepat. Tidak ada yang dikirim tanpa persetujuan Anda.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Jalur perdagangan",
+      "title": "Apa yang Anda kirim, dan ke mana",
+      "body": "Produk dan tujuan utama Anda menentukan dokumen apa yang dibutuhkan setiap pengiriman dan paket negara mana yang diaktifkan.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Siap",
+      "title": "Anda sudah siap",
+      "body": "Berikut yang sudah disiapkan. Yang dilewati dapat diselesaikan dari Pengaturan.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Registrasi"
+    }
+  },
+  "company": {
+    "title": "Data perusahaan",
+    "legalName": "Nama resmi",
+    "legalNameHelp": "Persis seperti yang terdaftar; dicetak pada dokumen.",
+    "name": "Nama yang dikenal orang tentang Anda",
+    "tradeName": "Nama dagang",
+    "howYouTrade": "Cara Anda berdagang",
+    "roles": {
+      "exporter": "Eksportir",
+      "importer": "Importir",
+      "trader": "Pedagang"
+    },
+    "address": "Alamat terdaftar",
+    "country": "Negara",
+    "line1": "Alamat jalan",
+    "city": "Kota",
+    "postalCode": "Kode pos",
+    "moneyTime": "Uang dan waktu",
+    "baseCurrency": "Mata uang dasar",
+    "fyStart": "Tahun anggaran dimulai pada",
+    "timezone": "Zona waktu",
+    "badZone": "Pilih zona waktu dari daftar.",
+    "save": "Simpan data perusahaan",
+    "saved": "Data perusahaan disimpan",
+    "noPermission": "Pemilik dan admin mengisi data perusahaan. Anda dapat melihatnya, dan melanjutkan setelah mereka selesai.",
+    "preview": "Tampilan cetak",
+    "previewDoc": "Faktur proforma",
+    "previewFy": "Tahun anggaran {fy} · jumlah dalam {currency}",
+    "registrations": "Registrasi",
+    "registrationsMeta": "Yang diminta oleh paket {country}. Nomor diperiksa saat Anda mengetik.",
+    "saveRegistrations": "Simpan registrasi"
+  },
+  "bank": {
+    "added": "{count, plural, other {# rekening ditambahkan}}",
+    "default": "Utama",
+    "another": "Tambah mata uang lain",
+    "formTitle": "Rekening bank",
+    "formMeta": "Rekening pertama dalam suatu mata uang otomatis menjadi default.",
+    "save": "Tambahkan rekening bank",
+    "saved": "Rekening bank ditambahkan",
+    "noPermission": "Keuangan atau pemilik menambahkan rekening bank. Bagikan langkah ini kepada mereka: mereka dapat membuka Atur ruang kerja dari menu mereka."
+  },
+  "team": {
+    "invite": "Undang orang",
+    "inviteMeta": "Tempelkan alamat; pilih peran untuk mereka.",
+    "already": "{count, plural, other {# orang}} sejauh ini",
+    "invited": "Diundang",
+    "noPermission": "Pemilik dan admin mengundang orang."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Mitra",
+      "products": "Produk",
+      "contacts": "Kontak"
+    },
+    "kindHelp": {
+      "parties": "Pembeli, pemasok, forwarder, dan bank.",
+      "products": "SKU dengan kode HS, satuan, dan asal.",
+      "contacts": "Orang di mitra Anda, dengan email dan telepon."
+    },
+    "start": "Mulai impor",
+    "planned": "Segera hadir: {list}.",
+    "help": "Butuh bantuan? Tim kami dapat mengimpor data Anda untuk Anda.",
+    "done": "Sudah diimpor",
+    "plannedKinds": {
+      "price_lists": "daftar harga",
+      "open_orders": "pesanan terbuka",
+      "open_shipments": "pengiriman terbuka",
+      "open_invoices": "faktur terbuka",
+      "open_realisation_entries": "entri realisasi terbuka",
+      "open_lcs": "surat kredit (L/C) terbuka"
+    }
+  },
+  "connect": {
+    "note": "Setiap orang dapat menghubungkan kotak emailnya sendiri nanti dari Pengaturan. Menggunakan Tally?",
+    "tally": "Siapkan jembatan Tally",
+    "noPermission": "Pemilik dan admin menghubungkan layanan."
+  },
+  "lanes": {
+    "suggested": "Disarankan oleh AI",
+    "suggestedBody": "Dari pengiriman yang Anda impor. Ubah apa pun yang keliru.",
+    "product": "Produk",
+    "hs": "Bab HS",
+    "destination": "Tujuan",
+    "incoterm": "Incoterm",
+    "mode": "Moda angkut",
+    "remove": "Hapus jalur {n}",
+    "add": "Tambah jalur",
+    "save": "Simpan jalur",
+    "saveWithPacks": "{count, plural, other {Simpan jalur dan aktifkan # paket negara}}",
+    "saved": "{count, plural, =0 {Jalur disimpan} other {Jalur disimpan; # paket negara aktif}}",
+    "packs": "Paket negara yang dibutuhkan jalur ini:",
+    "categories": {
+      "chemicals": "Bahan kimia",
+      "pharma": "Farmasi",
+      "textiles": "Tekstil",
+      "agri": "Pertanian",
+      "food": "Pangan",
+      "engineering": "Rekayasa",
+      "ceramics": "Keramik",
+      "electronics": "Elektronik",
+      "other": "Lainnya"
+    },
+    "modes": {
+      "sea": "Laut",
+      "air": "Udara",
+      "road": "Darat",
+      "rail": "Kereta api"
+    },
+    "stages": {
+      "planning": "Perencanaan",
+      "booking": "Pemesanan",
+      "docs": "Dokumen",
+      "customs": "Bea cukai",
+      "at_sea": "Di laut",
+      "arrived": "Tiba",
+      "payment": "Pembayaran"
+    },
+    "errors": {
+      "hs": "2 sampai 8 digit.",
+      "destination": "Pilih tujuannya."
+    },
+    "previewTitle": "Dokumen yang dibutuhkan jalur ini",
+    "previewMeta": "{from} ke {to}",
+    "previewEmpty": "Pilih tujuan",
+    "pickDestination": "Pilih tujuan untuk melihat dokumennya.",
+    "previewFoot": "{count, plural, other {# dokumen}} dari {packs}",
+    "apply": "Aktifkan aturan untuk jalur ini",
+    "applyWithPacks": "{count, plural, other {Pasang aturan dan aktifkan # paket negara}}",
+    "applied": "{count, plural, =0 {Aturan dipasang} other {Aturan dipasang; # paket negara aktif}}",
+    "guide": "Jalur ini hanya panduan: menunjukkan dokumen yang dibutuhkan masing-masing. Jalur belum disimpan. Yang disimpan dan mengaktifkan aturan serta paket negara adalah aturannya."
+  },
+  "checklist": {
+    "title": "Memulai",
+    "progress": "{done} dari {total} selesai",
+    "dismiss": "Sembunyikan daftar periksa",
+    "resume": "Lanjutkan penyiapan",
+    "first_quote": "Kirim penawaran pertama Anda",
+    "first_shipment": "Buka pengiriman pertama Anda",
+    "first_document": "Buat dokumen pertama Anda",
+    "invite_team": "Undang tim Anda",
+    "showAgain": "Tampilkan daftar periksa memulai di Beranda",
+    "restored": "Daftar periksa kembali ke Beranda."
+  },
+  "requiredCompany": "Data perusahaan Anda diperlukan sebelum Anda dapat menerbitkan dokumen.",
+  "missing": {
+    "company": {
+      "legal_name": "Tambahkan nama resmi perusahaan.",
+      "address": "Tambahkan alamat terdaftar.",
+      "country": "Pilih negara perusahaan.",
+      "currency": "Pilih mata uang dasar."
+    },
+    "registrations": "Tambahkan setidaknya satu registrasi (nomor pajak, izin ekspor…).",
+    "bank": "Tambahkan rekening bank tempat pembeli membayar.",
+    "team": "Undang rekan kerja.",
+    "data_import": "Impor atau tambahkan mitra dan produk Anda.",
+    "channels": "Hubungkan akun email atau WhatsApp.",
+    "trade_lanes": "Pasang aturan dokumen untuk jalur perdagangan Anda."
+  }
+}
