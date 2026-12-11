@@ -289,7 +289,7 @@ function seedImportLcs(lcs: LcRecord[]): PresentationReceived[] {
     },
   });
   lcs.push({ lc: { ...lc, status_changed_at: created }, raw_text: null, scrutiny_version: 0, scrutiny: {} });
-  const base = { currency: "USD", letter_of_credit_id: IMPORT_LC_IDS.ningbo, lc_number: "HTB/ILC/26/00873", approval_id: null, decided_at: null, decision_reason: null, due_date: null, outgoing_payment_id: null, outgoing_payment_ref: null, version: 1 };
+  const base = { currency: "USD", letter_of_credit_id: IMPORT_LC_IDS.ningbo, lc_number: "HTB/ILC/26/00873", approval_id: null, available_balance: null, exceeds_available: false, decided_at: null, decision_reason: null, due_date: null, outgoing_payment_id: null, outgoing_payment_ref: null, version: 1 };
   const row = (key: string, r: Partial<PresentationReceived> & Pick<PresentationReceived, "reference" | "amount" | "discrepancies" | "documents" | "notified_on">): PresentationReceived => ({
     ...base,
     id: uid(`lcpr:${key}`),
