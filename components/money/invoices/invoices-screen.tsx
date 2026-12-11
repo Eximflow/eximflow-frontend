@@ -14,6 +14,9 @@ import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Amount, CurrencyStack, TableMoney, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
 import { NewInvoiceDrawer } from "./invoice-create";
+// BM-180 government files (#162) start
+import { useGovFilesBulk } from "@/components/gov-files";
+// #162 end
 
 const STATUSES: InvoiceStatus[] = ["draft", "open", "partially_paid", "paid", "credited", "cancelled"];
 
@@ -119,6 +122,9 @@ export function InvoicesScreen() {
     [t, today],
   );
 
+  // BM-180 government files (#162) start
+  const gov = useGovFilesBulk<Invoice>("invoice", canWrite);
+  // #162 end
   const bulk: BulkAction<Invoice>[] = canWrite
     ? [
         {
@@ -140,6 +146,8 @@ export function InvoicesScreen() {
             clear();
           },
         },
+        // #162 government files: one "Download <file>" per kind the workspace's packs define
+        ...gov.actions,
       ]
     : [];
   const fitted = useFittedColumns(columns, ["issue_date", "total"], bulk.length > 0);
@@ -262,6 +270,7 @@ export function InvoicesScreen() {
         }
       </ListPage>
       <NewInvoiceDrawer open={!!creating} salesOrderId={orderId} onClose={() => setParams({ new: null, order: null })} />
+      {gov.dialogs}
     </>
   );
 }

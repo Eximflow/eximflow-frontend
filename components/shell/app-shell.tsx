@@ -23,8 +23,9 @@ import { NoAccess, WorkspaceSuspended } from "./states";
 import { ConnectionBanner, UnsavedWorkKeeper } from "./system-banners";
 import { TopBar } from "./top-bar";
 import { useT } from "./i18n";
+import { HoldGate } from "./hold-gate";
 
-/** Routes a suspended workspace can still open (to fix billing or change your own settings). */
+/** Routes the demo billing/admin hold can still open (to fix billing or change your own settings). EximFlow's holds close every route. */
 const SUSPENDED_OK = ["/settings/billing", "/settings/profile"];
 
 function SkipLink() {
@@ -50,20 +51,21 @@ function useRecents() {
   }, [pathname, crumb]);
 }
 
-function Guard({ children }: { children: ReactNode }) {
+export function Guard({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const session = useSession();
   const needed = permissionForPath(pathname);
-  if (session.workspace.status === "suspended" && !SUSPENDED_OK.some((p) => pathname.startsWith(p))) return <WorkspaceSuspended />;
-  if (needed && !session.ready) return null;
-  if (needed && !session.can(needed)) return <NoAccess permission={needed} />;
-  return <>{children}</>;
+  let page: ReactNode = children;
+  if (session.workspace.status === "suspended" && !SUSPENDED_OK.some((p) => pathname.startsWith(p))) page = <WorkspaceSuspended />;
+  else if (needed && !session.ready) page = null;
+  else if (needed && !session.can(needed)) page = <NoAccess permission={needed} />;
+  // EximFlow's holds close every route (HoldGate); the demo billing hold keeps SUSPENDED_OK open.
+  return <HoldGate>{page}</HoldGate>;
 }
 
 function Chrome({ children }: { children: ReactNode }) {
   const shell = useShell();
   useShortcutListener();
-  useAiQueryParam();
   useRecents();
   return (
     <>
@@ -98,10 +100,18 @@ function Chrome({ children }: { children: ReactNode }) {
   );
 }
 
+/** Demo switches (`?ai=`, `?workspace=`) apply before the hold check, so `?workspace=active` can lift a demo hold. */
+function Frame({ children }: { children: ReactNode }) {
+  useAiQueryParam();
+  return <HoldGate>{children}</HoldGate>;
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <ShellContextProvider>
-      <Chrome>{children}</Chrome>
+      <Frame>
+        <Chrome>{children}</Chrome>
+      </Frame>
     </ShellContextProvider>
   );
 }

@@ -164,6 +164,7 @@ export function usageFixture(now = new Date(), overrides: UsageOverrides = {}, c
       status_label: status === "exhausted" ? "Used up" : status === "warning" ? "Nearly used up" : status === "within" ? "Within your plan" : "No limit",
       behaviour,
       behaviour_label: behaviour === "pause" ? "Pause AI at 100%" : "Keep going and bill the extra",
+      locked: false,
       paused: status === "exhausted" && behaviour === "pause",
       pauses: m.pauses,
       events: Math.round(Number(used)),

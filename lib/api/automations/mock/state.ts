@@ -27,6 +27,7 @@ const HISTORY: Record<AutomationKey, [number, number, number, number, number]> =
   logistics_desk: [0, 0, 0, 0, 0],
   collections_desk: [0, 0, 0, 0, 0],
   sales_desk: [0, 0, 0, 0, 0],
+  external_agents: [0, 0, 0, 0, 0],
 };
 
 export function listAutomations(): AutomationRead[] {

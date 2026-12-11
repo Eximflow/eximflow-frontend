@@ -8,7 +8,9 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, CountryPicker, CurrencyPicker, DateInput, Dialog, DialogBody, IconButton, IconClose, IconPlus, IncotermPicker, NumberInput, PortPicker, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { emptyEnquiryForm, toRequirementCreate, useCreateEnquiry, validateNewEnquiry, type NewEnquiryForm, type NewEnquiryLine } from "@/lib/api/enquiries";
 import { SALES_ROUTES } from "@/lib/api/sales";
+import { useMe } from "@/lib/api/me";
 import { CustomerPicker, ProductCombo } from "../pickers";
+import { OwnerField } from "./owner-field";
 import { useSalesT, useSalesTx } from "../shared";
 
 export const UNIT_CHOICES = ["pcs", "kg", "MT", "cartons", "bags", "drums", "sets", "m"] as const;
@@ -21,6 +23,7 @@ export function NewEnquiryDialog({ open, onClose }: { open: boolean; onClose: ()
   const toast = useToast();
   const errorText = useErrorText();
   const create = useCreateEnquiry();
+  const meId = useMe().data?.user_id ?? null;
   const [form, setForm] = useState<NewEnquiryForm>(emptyEnquiryForm);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [tried, setTried] = useState(false);
@@ -54,7 +57,7 @@ export function NewEnquiryDialog({ open, onClose }: { open: boolean; onClose: ()
       const created = await create.mutateAsync(toRequirementCreate(form));
       toast(t("enquiry.created", { ref: created.ref }), { tone: "ok", action: another ? { label: t("common.open"), onClick: () => router.push(SALES_ROUTES.enquiry(created.id)) } : undefined });
       if (another) {
-        setForm({ ...emptyEnquiryForm(), source_channel: form.source_channel, customer_id: form.customer_id, prospect_name: form.prospect_name });
+        setForm({ ...emptyEnquiryForm(), source_channel: form.source_channel, customer_id: form.customer_id, prospect_name: form.prospect_name, owner_user_id: form.owner_user_id });
         setTried(false);
         return;
       }
@@ -131,6 +134,7 @@ export function NewEnquiryDialog({ open, onClose }: { open: boolean; onClose: ()
               />
             )}
             <Select label={t("fields.source")} value={form.source_channel} onChange={(v) => set("source_channel", v as NewEnquiryForm["source_channel"])} options={SOURCES.map((s) => ({ value: s, label: tx(`source.${s}`) }))} />
+            <OwnerField loading={form.owner_user_id === undefined && !meId} value={form.owner_user_id === undefined ? meId : form.owner_user_id} onChange={(id) => set("owner_user_id", id)} hint={t("enquiry.owner.hint")} error={errors.owner_user_id} />
             <TextInput label={t("fields.introducedBy")} optional value={form.introduced_by} onChange={(v) => set("introduced_by", v)} hint={t("enquiry.introducedByHint")} />
             <CurrencyPicker label={t("fields.currency")} optional value={form.currency} onChange={(v) => set("currency", v)} error={errors.currency} />
           </div>

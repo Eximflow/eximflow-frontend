@@ -410,6 +410,24 @@
       "billing": "Update billing",
       "switch": "Switch workspace"
     },
+    "hold": {
+      "eyebrow": "Workspace on hold",
+      "email": "Email {email}",
+      "signOut": "Sign out",
+      "checkAgain": "Check again",
+      "pending_approval": {
+        "title": "We’re reviewing your sign-up",
+        "body": "Thanks for signing up. We’ll email you as soon as your workspace is ready, usually within one working day."
+      },
+      "suspended": {
+        "title": "This workspace is paused",
+        "body": "EximFlow has paused this workspace. Write to us and we’ll help you reopen it."
+      },
+      "declined": {
+        "title": "We couldn’t approve this sign-up",
+        "body": "We couldn’t approve this workspace. If you think this is a mistake, write to us and we’ll take another look."
+      }
+    },
     "requestsLimited": "You’ve sent several requests. Try again later."
   },
   "access": {
@@ -671,7 +689,9 @@
       "access_request": "Requests for access",
       "lead_received": "New leads",
       "automation_demoted": "Automations set back to always ask",
-      "autonomy_digest": "Summary of what ran on its own"
+      "autonomy_digest": "Summary of what ran on its own",
+      "enquiry_assigned": "Enquiries assigned to me",
+      "alert_assigned": "Alerts assigned to me"
     },
     "weekStart": "First day of the week",
     "weekStartWorkspace": "Workspace default ({day})",

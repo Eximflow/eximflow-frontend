@@ -19,7 +19,11 @@
     "adopt_rule": "إضافة قاعدة مستند مقترحة",
     "apply_record_change": "تحديث سجل بما قرأه الذكاء الاصطناعي",
     "submit_lc_application": "تقديم طلب اعتماد مستندي إلى البنك",
-    "save_to_drive": "حفظ المستندات في مساحة التخزين الخاصة بك"
+    "save_to_drive": "حفظ المستندات في مساحة التخزين الخاصة بك",
+    "accept_lc_discrepancies": "قبول مستندات بها اختلافات بموجب اعتماد مستندي",
+    "submit_booking_request": "إرسال طلب حجز إلى الذكاء الاصطناعي لدى شريك",
+    "verify_agent_endpoint": "التحقق من عنوان ذكاء اصطناعي مرتبط",
+    "approve_report_schedule": "الموافقة على جدول تقرير يُرسل إلى عنوان خارجي"
   },
   "recipientClasses": {
     "regular_forwarder": "وسطاء الشحن وشركاء اللوجستيات",
@@ -132,7 +136,8 @@
     "documentation_desk": "مكتب المستندات",
     "logistics_desk": "مكتب اللوجستيات",
     "collections_desk": "مكتب التحصيل",
-    "sales_desk": "مكتب المبيعات"
+    "sales_desk": "مكتب المبيعات",
+    "external_agents": "الذكاء الاصطناعي المرتبط"
   },
   "deskNames": {
     "documentation": "مكتب المستندات",

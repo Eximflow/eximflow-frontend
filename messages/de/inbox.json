@@ -23,7 +23,8 @@
     "label": "Kanal",
     "all": "Alle",
     "email": "E-Mail",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "a2a": "Assistent"
   },
   "row": {
     "unread": "Ungelesen",

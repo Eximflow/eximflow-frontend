@@ -28,7 +28,7 @@ export const salesOrdersHttp: SalesOrdersApi = {
   payments: async (id) => {
     // Neither list filters by order: read the buyer's invoices and the LCs, keep the ones on this order.
     const so = await callOp("get_sales_order", { path: path(id) });
-    const [inv, lcs] = await Promise.all([callOp("list_invoices", { query: { customer_id: so.customer_id, limit: 200 } }), callOp("list_letters_of_credit", { query: { limit: 200 } })]);
+    const [inv, lcs] = await Promise.all([callOp("list_invoices", { query: { customer_id: so.customer_id, limit: 200 } }), callOp("list_letters_of_credit", { query: { limit: 200, role: "beneficiary" } })]);
     const invoices = "items" in inv ? inv.items.filter((i) => i.sales_order_id === id) : [];
     const letters_of_credit = lcs.items.filter((l) => l.sales_order_id === id || (l.links ?? []).some((k) => k.subject_type === "sales_order" && k.subject_id === id));
     return { invoices, letters_of_credit };

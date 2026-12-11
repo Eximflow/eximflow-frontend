@@ -83,7 +83,7 @@ export type TransportMode = Schema<"app__core__shipment_constants__TransportMode
 // Pipeline, follow-ups, documents
 export type Pipeline = Schema<"Pipeline">;
 export type PipelineGroup = Schema<"PipelineGroup">;
-export type PipelineStage = Schema<"PipelineStage">;
+export type PipelineStage = Schema<"SalesPipelineStage">;
 export type Interaction = Schema<"InteractionRead">;
 export type InteractionCreate = Schema<"InteractionCreate">;
 export type InteractionKind = Schema<"InteractionKind">;

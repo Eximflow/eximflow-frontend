@@ -16,11 +16,13 @@ export const paymentsMock: PaymentsApi = {
   utiliseForward: (id, body, version) => mocked(() => m.utiliseForward(id, body, version)),
   rolloverForward: (id, body, version) => mocked(() => m.rolloverForward(id, body, version)),
   cancelForward: (id, body, version) => mocked(() => m.cancelForward(id, body, version)),
+  undoForwardUtilisation: (id, utilisationId, reason, version) => mocked(() => m.undoForwardUtilisation(id, utilisationId, reason, version)),
   vendorBills: (q) => mocked(() => m.listVendorBills(q)),
   vendorBill: (id) => mocked(() => m.getVendorBill(id)),
   createVendorBill: (body) => mocked(() => m.createVendorBill(body)),
   updateVendorBill: (id, body, version) => mocked(() => m.updateVendorBill(id, body, version)),
   archiveVendorBill: (id, version) => mocked(() => m.archiveVendorBill(id, version)),
+  transitionVendorBill: (id, body, version) => mocked(() => m.transitionVendorBill(id, body, version)),
   shipmentMargin: (id) => mocked(() => m.shipmentMargin(id)),
 };
 

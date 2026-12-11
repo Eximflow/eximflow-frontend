@@ -516,7 +516,7 @@
     "save": "Enregistrer le trajet",
     "created": "Trajet ajouté",
     "saved": "Trajet enregistré",
-    "empty": "Aucun camionnage prévu pour l’instant.",
+    "empty": "Aucun transport terrestre pour l'instant",
     "leg": "Segment",
     "legs": {
       "pre_carriage": "Vers le port (pré-acheminement)",
@@ -559,7 +559,11 @@
       "transporter_name": "Choisissez ou nommez le transporteur.",
       "from_place": "Où commence le trajet ?",
       "to_place": "Où se termine le trajet ?"
-    }
+    },
+    "cancelReason": "Motif de l'annulation",
+    "cancelReasonNeeded": "Indiquez pourquoi ce trajet est annulé.",
+    "conflict": "Quelqu'un d'autre a modifié ce trajet",
+    "conflictBody": "Rechargez pour voir ses modifications, puis réessayez."
   },
   "share": {
     "title": "Partager {ref}",
@@ -970,6 +974,8 @@
     "noCosts": "Aucun coût enregistré pour l’instant.",
     "notCosted": "Non chiffré",
     "notBilled": "Non facturé",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Certains montants n'ont pas de taux de change et ne figurent pas dans les totaux.",
     "over": "Au-dessus",
     "under": "En dessous",
     "same": "Comme prévu",
@@ -982,7 +988,10 @@
       "insurance": "Assurance",
       "inspection": "Inspection",
       "bank_charges": "Frais bancaires",
-      "other": "Autre"
+      "other": "Autre",
+      "port": "Frais portuaires",
+      "transport": "Transport",
+      "product_cost": "Coût du produit"
     },
     "marginCosted": "Marge prévisionnelle",
     "marginActual": "Marge à ce jour",

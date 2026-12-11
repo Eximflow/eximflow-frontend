@@ -4,21 +4,27 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArchiveDialog, DataTable, DateText, ErrorPanel, ListPage, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
-import { Button, Callout, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
-import { useArchiveVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
+import { Button, Callout, HiddenForRole, KeyValueList, MoneyInput, PartyChip, Segmented, Skeleton, useToast } from "@/components/ui";
+import { useArchiveVendorBill, useShipmentRefs, useTransitionVendorBill, useUpdateVendorBill, useVendorBill, useVendorBills, useVendors, type VendorBill, type VendorBillCategory, type VendorBillStatus } from "@/lib/api/payments";
+import { isApiError } from "@/lib/api/core/errors";
 import * as D from "@/lib/api/payments/decimal";
 import { getApiMode } from "@/lib/api/core/config";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Drawer, Amount, MoneyTabs, StatusPill, inValues, useMoneyAccess, useMoneyT, useSetParams, useUrlFlag, useFittedColumns } from "../shared";
-import { SupplierBillsScreen } from "./supplier-bills-screen";
+import { ReasonDialog, SupplierBillsScreen } from "./supplier-bills-screen";
 import { BILL_CATEGORIES, VendorBillDialog } from "./vendor-bill-dialog";
 
 // The real backend has no "disputed" bill status: the status and its quick filter exist in mock mode only.
 const STATUSES: VendorBillStatus[] = ["unpaid", "partly_paid", "paid", "disputed"];
 const tone = (s: VendorBillStatus) => (s === "paid" ? "ok" : s === "disputed" ? "block" : s === "partly_paid" ? "warn" : "neutral");
+// --- #79: on the real API a bill has the backend's own statuses (draft, approved, cancelled too).
+const apiTone = (s: NonNullable<VendorBill["api_status"]>) => (s === "paid" ? "ok" : s === "approved" ? "info" : s === "partially_paid" ? "warn" : s === "cancelled" ? "muted" : "neutral");
+/** What is still not charged to a shipment: the backend's figure, or the total less what is allocated (never compared as numbers). */
+const unallocatedOf = (b: VendorBill) => b.unallocated_amount ?? D.sub(b.total, b.allocated_amount);
+// --- end #79
 
-/** CST-01 hosts two segments: supplier bills against purchase orders (real API) and shipment costs (mock, E09). */
+/** CST-01 hosts two segments: supplier bills against purchase orders and shipment costs (service bills). */
 export function CostsScreen() {
   const t = useMoneyT();
   const [segment] = useUrlFlag("segment");
@@ -41,10 +47,11 @@ export function CostsScreen() {
   return active === "supplier" ? <SupplierBillsScreen meta={meta} /> : <ShipmentCosts meta={meta} />;
 }
 
-function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
+export function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   const t = useMoneyT();
   const { canWrite } = useMoneyAccess();
   const vendors = useVendors();
+  const shipmentRefs = useShipmentRefs();
   const [openId, setOpenId] = useUrlFlag("id");
   const [creating] = useUrlFlag("new");
   const setParams = useSetParams();
@@ -56,9 +63,10 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
       { id: "status", label: t("costs.statusLabel"), type: "enum", options: STATUSES.filter((s) => !hasDisputed || s !== "disputed").map((s) => ({ value: s, label: t(`costs.status.${s}`) })), value: (r) => r.status },
       { id: "vendor", label: t("costs.vendor"), type: "ref", param: "vendor_id", options: (vendors.data ?? []).map((v) => ({ value: v.id, label: v.name })), value: (r) => r.vendor_id },
       { id: "category", label: t("costs.category.label"), type: "enum", options: BILL_CATEGORIES.map((c) => ({ value: c, label: t(`costs.category.${c}`) })), value: (r) => (r.lines.length ? r.lines.map((l) => l.category) : r.listed_category ? [r.listed_category] : []), operators: ["in"] },
+      { id: "shipment", label: t("costs.shipment"), type: "ref", param: "shipment_id", options: (shipmentRefs.data ?? []).map((s) => ({ value: s.id, label: s.ref })), value: (r) => (r.allocations.length ? r.allocations.map((a) => a.shipment_id) : r.listed_shipment_id ? [r.listed_shipment_id] : []) },
       { id: "due_date", label: t("costs.dueDate"), type: "date", value: (r) => r.due_date },
     ],
-    [t, vendors.data, hasDisputed],
+    [t, vendors.data, shipmentRefs.data, hasDisputed],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
@@ -70,7 +78,8 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   const list = useListState<VendorBill>({ page: "vendor-bills", fields, quickFilters: quick, defaults: { sort: [{ id: "bill_date", desc: true }] } });
   // The backend filters by one cost category at a time.
   const category = inValues(list.clauses, "category")?.[0] as VendorBillCategory | undefined;
-  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], category, include_archived: list.archived, limit: 100 });
+  const bills = useVendorBills({ status: inValues(list.clauses, "status") as VendorBillStatus[] | undefined, vendor_id: inValues(list.clauses, "vendor")?.[0], category, shipment_id: inValues(list.clauses, "shipment")?.[0], kind: "service", include_archived: list.archived, limit: 100 });
+  const hidden = isApiError(bills.query.error, "costs_hidden");
   const rows = useMemo(() => list.apply(bills.items, { search: (r) => [r.bill_no, r.vendor_name, ...r.allocations.map((a) => a.shipment_ref)].join(" ") }), [list, bills.items]);
 
   const columns = useMemo<TableColumn<VendorBill>[]>(
@@ -95,7 +104,8 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
         },
         card: "hidden",
       },
-      { id: "status", width: 130, header: t("costs.statusLabel"), kind: "status", value: (r) => r.status, cell: (r) => <StatusPill tone={tone(r.status)}>{t(`costs.status.${r.status}`)}</StatusPill>, card: "badge" },
+      { id: "unallocated", width: 150, header: t("costBills.unallocated"), kind: "money", money: (r) => (r.amounts_visible ? { amount: unallocatedOf(r), currency: r.currency } : null), card: "hidden" },
+      { id: "status", width: 130, header: t("costs.statusLabel"), kind: "status", value: (r) => r.api_status ?? r.status, cell: (r) => <BillStatus bill={r} />, card: "badge" },
     ],
     [t],
   );
@@ -117,12 +127,19 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
           { id: "total", label: t("costs.total") },
         ]}
         loading={bills.query.isLoading}
-        error={bills.query.error}
+        error={hidden ? undefined : bills.query.error}
         onRetry={() => bills.query.refetch()}
-        isEmpty={rows.length === 0}
+        isEmpty={hidden ? false : rows.length === 0}
         empty={{ title: t("costs.emptyTitle"), body: t("costs.emptyBody"), primary: canWrite ? { label: t("costs.new"), onClick: () => setParams({ new: "1" }) } : null }}
       >
-        <DataTable label={t("costs.title")} list={list} rows={rows} columns={fitted} getRowId={(r) => r.id} sorting="client" onRowOpen={(r) => setOpenId(r.id)} rowMuted={(r) => !!r.archived_at} persistKey="money-vendor-bills" />
+        {hidden ? (
+          <div role="alert" className="flex flex-col items-center gap-2 px-6 py-16 text-center">
+            <HiddenForRole className="text-[15px]" />
+            <p className="m-0 max-w-sm text-[13px] text-ink-4">{t("supplierBills.hiddenBody")}</p>
+          </div>
+        ) : (
+          <DataTable label={t("costs.title")} list={list} rows={rows} columns={fitted} getRowId={(r) => r.id} sorting="client" onRowOpen={(r) => setOpenId(r.id)} rowMuted={(r) => !!r.archived_at || r.api_status === "cancelled"} persistKey="money-vendor-bills" />
+        )}
       </ListPage>
       <BillDrawer
         id={openId}
@@ -139,17 +156,27 @@ function ShipmentCosts({ meta }: { meta: React.ReactNode }) {
   );
 }
 
+function BillStatus({ bill }: { bill: VendorBill }) {
+  const t = useMoneyT();
+  return bill.api_status ? <StatusPill tone={apiTone(bill.api_status)}>{t(`supplierBills.status.${bill.api_status}`)}</StatusPill> : <StatusPill tone={tone(bill.status)}>{t(`costs.status.${bill.status}`)}</StatusPill>;
+}
+
 function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onClose: () => void; canWrite: boolean; onEdit: (b: VendorBill) => void }) {
   const t = useMoneyT();
   const q = useVendorBill(id);
   const b = q.data;
   const update = useUpdateVendorBill();
   const archive = useArchiveVendorBill();
+  const transition = useTransitionVendorBill();
   const toast = useToast();
   const errorText = useErrorText();
   const [paid, setPaid] = useState<string | null>(null);
   const [archiving, setArchiving] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Real bills have the backend's statuses and actions (approve, cancel); the demo's have dispute and record-paid.
+  const real = !!b?.api_status;
+  const open = !!b && canWrite && !b.archived_at && b.api_status !== "cancelled";
 
   const save = async (body: Parameters<typeof update.mutateAsync>[0]["body"], done: string) => {
     if (!b) return;
@@ -162,24 +189,55 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
       setError(errorText(e));
     }
   };
+  // `If-Match` is the bill's version: a 412 means someone else changed it, so show the standard message and load their version.
+  const move = async (to: "approved" | "cancelled", done: string, reason?: string) => {
+    if (!b) return;
+    setError(null);
+    try {
+      await transition.mutateAsync({ id: b.id, version: b.version, body: { to, reason: reason ?? null } });
+      toast(done, { tone: "ok" });
+      setCancelling(false);
+    } catch (e) {
+      if (isApiError(e, "precondition_failed")) void q.refetch();
+      setError(errorText(e));
+    }
+  };
 
   return (
     <>
       <Drawer
         open={!!id}
         onClose={onClose}
-        modal={!archiving}
+        modal={!archiving && !cancelling}
         size="md"
         title={b ? `${b.bill_no} · ${b.vendor_name ?? ""}` : t("costs.one")}
         actions={
-          b && canWrite && !b.archived_at ? (
+          b && open ? (
             <Button size="sm" variant="secondary" onClick={() => onEdit(b)}>
               {t("common.edit")}
             </Button>
           ) : undefined
         }
         footer={
-          b && canWrite && !b.archived_at ? (
+          b && open && real ? (
+            <div className="flex w-full flex-wrap justify-end gap-2 max-md:flex-col-reverse">
+              {b.api_status === "draft" && (
+                <Button variant="ghost" onClick={() => setArchiving(true)}>
+                  {t("costs.archive")}
+                </Button>
+              )}
+              {!D.isPositive(b.paid_amount) && (
+                <Button variant="ghost" onClick={() => (setError(null), setCancelling(true))}>
+                  {t("supplierBills.record.cancel")}
+                </Button>
+              )}
+              {b.api_status === "draft" && (
+                <Button variant="primary" loading={transition.isPending && !cancelling} onClick={() => move("approved", t("supplierBills.record.approved"))}>
+                  {t("supplierBills.record.approve")}
+                </Button>
+              )}
+            </div>
+          ) : b && open ? (
             <div className="flex w-full flex-wrap justify-end gap-2 max-md:flex-col-reverse">
               <Button variant="ghost" onClick={() => setArchiving(true)}>
                 {t("costs.archive")}
@@ -210,7 +268,7 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
                   {t("costs.total")} <Amount amount={b.total} currency={b.currency} visible={b.amounts_visible} className="text-[12.5px]" />
                 </div>
               </div>
-              <StatusPill tone={tone(b.status)}>{t(`costs.status.${b.status}`)}</StatusPill>
+              <BillStatus bill={b} />
             </div>
             {paid !== null && (
               <div className="flex flex-wrap items-end gap-2 rounded-card border border-line-soft p-3">
@@ -220,12 +278,13 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
                 </Button>
               </div>
             )}
-            {error && <Callout tone="block">{error}</Callout>}
+            {error && !cancelling && <Callout tone="block">{error}</Callout>}
             <KeyValueList
               items={[
                 { key: "date", label: t("costs.billDate"), value: <DateText value={b.bill_date} /> },
                 { key: "due", label: t("costs.dueDate"), value: <DateText value={b.due_date} /> },
                 { key: "paid", label: t("costs.paid"), value: <Amount amount={b.paid_amount} currency={b.currency} visible={b.amounts_visible} /> },
+                ...(real ? [{ key: "unallocated", label: t("costBills.unallocated"), value: <Amount amount={unallocatedOf(b)} currency={b.currency} visible={b.amounts_visible} /> }] : []),
                 ...(b.notes ? [{ key: "notes", label: t("costs.notes"), value: b.notes, wide: true }] : []),
               ]}
             />
@@ -239,6 +298,14 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
                     <span className="flex min-w-0 flex-col">
                       <span className="truncate font-medium">{l.description}</span>
                       <span className="text-[12px] text-ink-4">{t(`costs.category.${l.category}`)}</span>
+                      {l.allocations?.map((a) => (
+                        <span key={a.id} className="mt-0.5 flex items-center gap-2 text-[12px] text-ink-3">
+                          <Link href={`/shipments/${a.shipment_ref ?? a.shipment_id}`} className="mono text-action hover:underline">
+                            {a.shipment_ref ?? a.shipment_id.slice(0, 8)}
+                          </Link>
+                          <Amount amount={a.amount} currency={b.currency} visible={b.amounts_visible} className="text-[12px]" />
+                        </span>
+                      ))}
                     </span>
                     <span className="flex flex-col items-end">
                       <Amount amount={l.amount} currency={b.currency} visible={b.amounts_visible} />
@@ -252,6 +319,7 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
                 ))}
               </ul>
             </section>
+            {!real && (
             <section aria-labelledby="bill-allocs">
               <h3 id="bill-allocs" className="eyebrow m-0 mb-2">
                 {t("costs.allocate")}
@@ -271,9 +339,22 @@ function BillDrawer({ id, onClose, canWrite, onEdit }: { id: string | null; onCl
                 </ul>
               )}
             </section>
+            )}
           </div>
         ) : null}
       </Drawer>
+      {b && real && (
+        <ReasonDialog
+          open={cancelling}
+          title={t("supplierBills.record.cancelTitle", { ref: b.bill_no })}
+          body={t("supplierBills.record.cancelBody")}
+          confirmLabel={t("supplierBills.record.cancel")}
+          busy={transition.isPending}
+          error={error}
+          onClose={() => setCancelling(false)}
+          onConfirm={(reason) => move("cancelled", t("supplierBills.record.cancelled"), reason)}
+        />
+      )}
       {b && (
         <ArchiveDialog
           open={archiving}

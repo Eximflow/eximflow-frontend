@@ -204,11 +204,11 @@ export interface ShipmentsApi {
   merge(body: ShipmentMergeRequest, opts?: WriteOpts): Promise<ShipmentMergeResult>;
   /** MOCK: POST /shipments/{id}/duplicate (SHP-22). */
   duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<Shipment>;
-  /** MOCK: GET /shipments/{id}/trips (SHP-18). */
+  /** GET /shipments/{id}/trips (SHP-18). */
   listTrips(id: string, opts?: ReadOpts): Promise<InlandTrip[]>;
-  /** MOCK: POST /shipments/{id}/trips. */
+  /** POST /shipments/{id}/trips. */
   createTrip(id: string, body: InlandTripCreate, opts?: WriteOpts): Promise<InlandTrip>;
-  /** MOCK: PATCH /shipments/{id}/trips/{trip_id}. */
+  /** PATCH /shipments/{id}/trips/{trip_id}. */
   updateTrip(id: string, tripId: string, body: InlandTripUpdate, opts: WriteOpts): Promise<InlandTrip>;
   /** MOCK: GET /share-links?subject_type=shipment&subject_id= (SHP-21). */
   listShareLinks(id: string, opts?: ReadOpts): Promise<ShareLink[]>;
@@ -216,7 +216,7 @@ export interface ShipmentsApi {
   createShareLink(body: ShareLinkCreate, opts?: WriteOpts): Promise<ShareLink>;
   /** MOCK: DELETE /share-links/{id}. */
   revokeShareLink(linkId: string): Promise<void>;
-  /** MOCK: GET /shipments/{id}/costs (SHP-03i: costed vs actual). */
+  /** get_shipment_costs (SHP-03i: costed vs actual). */
   costs(id: string, opts?: ReadOpts): Promise<ShipmentCosts>;
 
   /* ---- related reads: records other modules own, filtered by shipment ---- */

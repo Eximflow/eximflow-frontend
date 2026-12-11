@@ -410,6 +410,24 @@
       "billing": "Actualizar facturación",
       "switch": "Cambiar de espacio de trabajo"
     },
+    "hold": {
+      "eyebrow": "Espacio de trabajo en pausa",
+      "email": "Escribir a {email}",
+      "signOut": "Cerrar sesión",
+      "checkAgain": "Comprobar de nuevo",
+      "pending_approval": {
+        "title": "Estamos revisando tu registro",
+        "body": "Gracias por registrarte. Te escribiremos en cuanto tu espacio de trabajo esté listo, normalmente en un día laborable."
+      },
+      "suspended": {
+        "title": "Este espacio de trabajo está en pausa",
+        "body": "EximFlow ha pausado este espacio de trabajo. Escríbenos y te ayudaremos a reabrirlo."
+      },
+      "declined": {
+        "title": "No hemos podido aprobar este registro",
+        "body": "No hemos podido aprobar este espacio de trabajo. Si crees que es un error, escríbenos y lo revisaremos de nuevo."
+      }
+    },
     "requestsLimited": "Has enviado varias solicitudes. Inténtalo de nuevo más tarde."
   },
   "access": {
@@ -671,7 +689,9 @@
       "access_request": "Solicitudes de acceso",
       "lead_received": "Nuevos clientes potenciales",
       "automation_demoted": "Automatizaciones devueltas a «preguntar siempre»",
-      "autonomy_digest": "Resumen de lo que se ejecutó solo"
+      "autonomy_digest": "Resumen de lo que se ejecutó solo",
+      "enquiry_assigned": "Consultas asignadas a mí",
+      "alert_assigned": "Alertas asignadas a mí"
     },
     "weekStart": "Primer día de la semana",
     "weekStartWorkspace": "Predeterminado del espacio de trabajo ({day})",

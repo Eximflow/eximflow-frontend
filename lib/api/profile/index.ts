@@ -34,6 +34,8 @@ const KIND_LABEL: Record<NotificationKind, string> = {
   lead_received: "New leads",
   automation_demoted: "Automations set back to always ask",
   autonomy_digest: "Summary of what ran on its own",
+  enquiry_assigned: "Enquiries assigned to me",
+  alert_assigned: "Alerts assigned to me",
 };
 
 function seedPrefs(): NotificationPreferences {

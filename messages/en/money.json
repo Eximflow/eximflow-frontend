@@ -269,7 +269,9 @@
     "undoTitle": "Undo the match to {invoice}?",
     "undoBody": "The invoice owes that amount again and the payment has it free to match. A realisation started by this match is cancelled.",
     "undoConfirm": "Undo match",
-    "undoneToast": "Match to {invoice} undone"
+    "undoneToast": "Match to {invoice} undone",
+    "forwardTitle": "Forward contract cover",
+    "forwardAtRate": "at {rate}"
   },
   "allocate": {
     "title": "Match payment",
@@ -444,6 +446,23 @@
       "utilise": "Utilise",
       "rollover": "Roll over",
       "cancel": "Cancel contract"
+    },
+    "bankRef": "Bank reference",
+    "receipt": "Receipt",
+    "receiptPlaceholder": "Search {currency} receipts",
+    "receiptNone": "No {currency} receipts found",
+    "gain": "Gain",
+    "loss": "Loss",
+    "undo": "Undo",
+    "undoTitle": "Undo the {amount} utilisation?",
+    "undoBody": "The amount goes back to the contract's balance and its gain or loss is taken off. The undo is recorded with your reason.",
+    "undoReason": "Why undo?",
+    "undoConfirm": "Undo utilisation",
+    "utilisedToast": "Utilised. {result}",
+    "errors": {
+      "exceeds_forward_balance": "That is more than is left on the contract.",
+      "payment_currency_mismatch": "That receipt is not in the currency this contract sells.",
+      "exceeds_payment": "That is more than the receipt has."
     }
   },
   "costs": {
@@ -633,6 +652,8 @@
     "forward_rollover_date": "Roll over to a date after the current maturity ({date}).",
     "forward_maturity_before_booking": "The maturity date can't be before the booking date.",
     "forward_payment_currency": "That payment is in {currency}; this contract sells {base}.",
+    "forward_utilisation_not_found": "We couldn't find that utilisation.",
+    "exceeds_payment": "That uses more than is left on the receipt ({amount}).",
     "vendor_bill_not_found": "We couldn't find that vendor bill.",
     "vendor_bill_duplicate": "Bill {bill_no} from this vendor is already recorded.",
     "vendor_bill_allocation_total": "Allocations add up to {allocated}; the bill is {total}.",
@@ -651,7 +672,11 @@
     "licence_not_found": "We couldn't find that licence.",
     "licence_link_duplicate": "This line is already linked to the licence.",
     "licence_link_exceeds": "That imports more than the licence allows ({remaining} left).",
-    "licence_expired": "The licence's import validity ended on {date}."
+    "licence_expired": "The licence's import validity ended on {date}.",
+    "fx_contract_dates": "The maturity date can't be before the booking date.",
+    "fx_contract_currencies": "Choose two different ISO 4217 currencies: the one sold forward and the one bought.",
+    "rollover_date": "Roll over to a date after the current maturity, {date}.",
+    "payment_currency_mismatch": "That payment is in {currency}; this contract sells {base}."
   },
   "common": {
     "cancel": "Cancel",
@@ -703,6 +728,83 @@
     "discountLine": "Transferred · discount {amount}",
     "transferredDiscount": "Scrip transferred · discount {amount}",
     "credited": "Credited from claims"
+  },
+  "licences": {
+    "new": "New licence",
+    "programme": "Programme",
+    "status": {
+      "active": "Active",
+      "obligation_fulfilled": "Obligation met",
+      "closure_applied": "Closure applied",
+      "closed": "Closed",
+      "expired": "Obligation period over"
+    },
+    "obligationProgress": "{done} of {required}",
+    "nextDue": {
+      "import_validity": "Next: import validity ends {date}",
+      "obligation_due": "Next: obligation due {date}",
+      "closing_due": "Next: closing due {date}"
+    },
+    "nextDueHeader": "Next due",
+    "nothingDue": "Nothing due",
+    "overEntitlement": "Over entitlement",
+    "dutySaved": "Duty saved",
+    "closingDue": "Closing due",
+    "source": {
+      "manual": "Added by hand",
+      "claim": "From claim",
+      "declaration": "From declaration"
+    },
+    "claimReadOnly": "This link follows its claim. Change it on the claim.",
+    "removeLink": {
+      "action": "Remove link",
+      "title": "Remove this link?",
+      "body": "{ref} line {line} stops counting against {number}.",
+      "confirm": "Remove link",
+      "removed": "Link removed"
+    },
+    "create": {
+      "description": "Record a duty-relief authorisation you hold. Programmes come from the countries you have switched on.",
+      "noProgrammes": "None of your countries has a duty-relief scheme yet.",
+      "closesWith": "Closes with: {closing}",
+      "number": "{label} number",
+      "items": "Items the licence covers",
+      "itemDescription": "Description",
+      "itemHs": "HS code",
+      "itemUnit": "Unit",
+      "addItem": "Add item",
+      "removeItem": "Remove item",
+      "confirm": "Create licence",
+      "created": "Licence recorded",
+      "eoRequired": "Export obligation (value)"
+    },
+    "fromDeclaration": {
+      "title": "Link from a customs declaration",
+      "description": "Lines of a filed declaration become links to {number}, each with its own value.",
+      "declaration": "Declaration",
+      "none": "No filed declarations to link.",
+      "lines": "Lines",
+      "allLines": "All lines",
+      "someLines": "{count, plural, one {# line chosen} other {# lines chosen}}",
+      "confirm": "Link lines",
+      "linked": "Declaration lines linked"
+    },
+    "closure": {
+      "apply": "Record closure application",
+      "close": "Record closure",
+      "applyTitle": "Record the closure application",
+      "closeTitle": "Record closure",
+      "description": "File it with the authority yourself, then record the reference and date here. Nothing is sent from EximFlow.",
+      "reference": "Reference",
+      "on": "Date",
+      "confirmApply": "Record application",
+      "confirmClose": "Record closure",
+      "appliedToast": "Closure application recorded",
+      "closedToast": "Closure recorded",
+      "closing": "Closing: {closing}",
+      "recorded": "Reference {ref}",
+      "closedOn": "Closed on {date}"
+    }
   },
   "supplierBills": {
     "segmentLabel": "Kind of bill",
@@ -874,5 +976,13 @@
     "endOfMonth": "moved to the end of that month",
     "dayOfMonth": "moved to day {day} of that month",
     "anyOf": "one of {sets}"
+  },
+  "costBills": {
+    "unallocated": "Unallocated",
+    "chargedTo": "Line {n}: charged to shipments",
+    "linesLocked": "A saved bill's charges can't be changed. You can change which shipments each charge is allocated to.",
+    "exceedsLine": "These allocations add up to more than the line's amount.",
+    "headerLocked": "Only a draft bill's details can be changed. You can still change which shipments each charge is allocated to.",
+    "reload": "Reload"
   }
 }

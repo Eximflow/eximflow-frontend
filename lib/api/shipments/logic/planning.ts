@@ -144,10 +144,12 @@ export function duplicateBody(s: Shipment, opts: { copy_parties?: boolean; copy_
 
 /* ---------------- inland trips ---------------- */
 
+// Mirrors the backend (trip_transition_allowed): forward only, a trip may skip ahead (recorded after the fact),
+// and it can be cancelled from any status that isn't final.
 export const TRIP_FLOW: Record<InlandTripStatus, readonly InlandTripStatus[]> = {
-  planned: ["dispatched", "cancelled"],
-  dispatched: ["in_transit", "cancelled"],
-  in_transit: ["delivered"],
+  planned: ["dispatched", "in_transit", "delivered", "cancelled"],
+  dispatched: ["in_transit", "delivered", "cancelled"],
+  in_transit: ["delivered", "cancelled"],
   delivered: [],
   cancelled: [],
 };

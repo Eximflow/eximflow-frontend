@@ -5,7 +5,7 @@ import { cellLock, neverAutomaticList } from "../logic/matrix";
 import { policyViolation } from "../logic/policy";
 
 /**
- * Checked-in copy of the backend's NEVER_AUTOMATIC (eximflow-backend app/core/approval_constants.py, dev 1f4e8037).
+ * Checked-in copy of the backend's NEVER_AUTOMATIC (eximflow-backend app/core/approval_constants.py, dev origin/dev at 2026-12-11).
  * The OpenAPI contract does not expose this set (only the ActionType enum), so it cannot be generated.
  * Keep in sync: any backend change to NEVER_AUTOMATIC needs a frontend ticket that updates this list and
  * catalogue.ts together; the contract-sync PR checks it (see the ticket's Decisions).
@@ -20,6 +20,10 @@ const BACKEND_NEVER_AUTOMATIC = [
   "confirm_memory",
   "adopt_rule",
   "submit_lc_application",
+  "accept_lc_discrepancies",
+  "submit_booking_request",
+  "verify_agent_endpoint",
+  "approve_report_schedule",
 ] as const satisfies readonly ActionType[];
 
 describe("NEVER_AUTOMATIC", () => {

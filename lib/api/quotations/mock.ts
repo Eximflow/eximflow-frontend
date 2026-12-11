@@ -257,7 +257,7 @@ function send(id: string, version: number, message: SendMessageInput | null): { 
     subject_id: q.id,
     subject: message.subject ?? `Quotation ${q.ref}`,
     body: message.body ?? "",
-    attachments: (message.document_ids ?? (q.document ? [q.document.document_id] : [])).map((docId) => ({ document_id: docId, document_type_code: "QUOTATION", filename: `${q.ref}-r${q.revision}.pdf` })),
+    attachments: (message.document_ids ?? (q.document ? [q.document.document_id] : [])).map((docId) => ({ document_id: docId, document_type_code: "QUOTATION", filename: `${q.ref}-r${q.revision}.pdf`, out_of_date: false })),
     template_id: message.template_id ?? null,
     whatsapp_template_name: null,
     thread_id: null,

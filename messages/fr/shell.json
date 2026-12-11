@@ -410,6 +410,24 @@
       "billing": "Mettre à jour la facturation",
       "switch": "Changer d’espace de travail"
     },
+    "hold": {
+      "eyebrow": "Espace de travail suspendu",
+      "email": "Écrire à {email}",
+      "signOut": "Se déconnecter",
+      "checkAgain": "Vérifier à nouveau",
+      "pending_approval": {
+        "title": "Nous examinons votre inscription",
+        "body": "Merci de votre inscription. Nous vous écrirons dès que votre espace de travail sera prêt, en général sous un jour ouvré."
+      },
+      "suspended": {
+        "title": "Cet espace de travail est en pause",
+        "body": "EximFlow a mis cet espace de travail en pause. Écrivez-nous et nous vous aiderons à le rouvrir."
+      },
+      "declined": {
+        "title": "Nous n’avons pas pu approuver cette inscription",
+        "body": "Nous n’avons pas pu approuver cet espace de travail. Si vous pensez qu’il s’agit d’une erreur, écrivez-nous et nous l’examinerons à nouveau."
+      }
+    },
     "requestsLimited": "Vous avez envoyé plusieurs demandes. Réessayez plus tard."
   },
   "access": {
@@ -671,7 +689,9 @@
       "access_request": "Demandes d’accès",
       "lead_received": "Nouveaux prospects",
       "automation_demoted": "Automatisations remises sur « toujours demander »",
-      "autonomy_digest": "Résumé de ce qui s’est exécuté seul"
+      "autonomy_digest": "Résumé de ce qui s’est exécuté seul",
+      "enquiry_assigned": "Demandes qui me sont attribuées",
+      "alert_assigned": "Alertes qui me sont attribuées"
     },
     "weekStart": "Premier jour de la semaine",
     "weekStartWorkspace": "Valeur par défaut de l’espace de travail ({day})",

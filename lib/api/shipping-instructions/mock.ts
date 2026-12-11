@@ -124,7 +124,7 @@ function message(s: OpsShipment, si: ShippingInstructions, forwarder: NonNullabl
     contacts,
     subject: body.template_id ? null : (body.subject ?? (channel === "email" ? defaultSubject(s.ref, si.booking_number) : null)),
     body: body.body ?? `Dear ${forwarder.name},\n\nPlease find attached the shipping instructions for ${s.ref}${si.booking_number ? ` (booking ${si.booking_number})` : ""}. Kindly confirm receipt and share the draft bill of lading.\n\nRegards`,
-    attachments: [{ document_id: si.document_id!, document_type_code: "SI", filename: `${(si.doc_number ?? "SI").replace(/\//g, "-")}.pdf` }],
+    attachments: [{ document_id: si.document_id!, document_type_code: "SI", filename: `${(si.doc_number ?? "SI").replace(/\//g, "-")}.pdf`, out_of_date: false }],
     template_id: body.template_id ?? null,
     whatsapp_template_name: null,
     send_at: sendAt,

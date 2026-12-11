@@ -238,6 +238,9 @@ export function generatedDocumentRead(shipmentId: string, rec: DocRecord): impor
     purchase_order_id: null,
     quotation_id: null,
     issued_at: null,
+    changed_fields: [],
+    out_of_date: false,
+    version: 1,
     created_at: rec.created_at,
   };
 }
