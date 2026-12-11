@@ -7,7 +7,8 @@
       "insights": "Indicadores",
       "credits": "Créditos",
       "signups": "Altas",
-      "workspaces": "Espacios de trabajo"
+      "workspaces": "Espacios de trabajo",
+      "signupsPending": "{count, plural, one {# alta en espera} other {# altas en espera}}"
     },
     "role": {
       "operator": "Operador",
@@ -136,5 +137,76 @@
       "external_agent_calls": "Llamadas de sistemas conectados",
       "tracked_containers": "Contenedores con seguimiento"
     }
+  },
+  "signups": {
+    "title": "Altas",
+    "intro": "Aprueba o rechaza los espacios de trabajo nuevos y decide si las altas nuevas necesitan tu aprobación.",
+    "cancel": "Cancelar",
+    "tabs": {
+      "label": "Estado de las altas",
+      "pending": "Pendientes",
+      "active": "Activas",
+      "declined": "Rechazadas"
+    },
+    "empty": {
+      "pending": "No hay altas en espera.",
+      "active": "No hay altas activas.",
+      "declined": "No hay altas rechazadas."
+    },
+    "error": "No se pudieron cargar las altas.",
+    "setting": {
+      "label": "Exigir aprobación para las altas nuevas",
+      "hint": "Desactivado por defecto: cualquiera puede darse de alta y empezar de inmediato.",
+      "on": "Activada",
+      "off": "Desactivada",
+      "changedBy": "Cambiado por {who} el {time}",
+      "changedAt": "Cambiado el {time}",
+      "error": "No se pudo cargar el ajuste de aprobación.",
+      "turnOnTitle": "¿Exigir aprobación para las altas nuevas?",
+      "turnOffTitle": "¿Dejar de exigir aprobación?",
+      "turnOn": "Exigir aprobación",
+      "turnOff": "Dejar de exigir aprobación",
+      "turnOnBody": "Las altas nuevas esperarán tu aprobación antes de poder usar EximFlow. Los espacios de trabajo que ya existen no se ven afectados.",
+      "turnOffBody": "Las altas nuevas podrán empezar de inmediato. Las altas que ya están en espera siguen pendientes hasta que las apruebes o las rechaces.",
+      "saveFailed": "No se pudo guardar el ajuste."
+    },
+    "table": {
+      "label": "Altas",
+      "workspace": "Espacio de trabajo",
+      "country": "País",
+      "roles": "Funciones comerciales",
+      "creator": "Creado por",
+      "created": "Creado",
+      "deletion": "Se elimina el",
+      "actions": "Acciones"
+    },
+    "role": {
+      "exporter": "Exportador",
+      "importer": "Importador",
+      "trader": "Comercializador"
+    },
+    "approve": {
+      "button": "Aprobar",
+      "open": "Aprobar {name}",
+      "title": "¿Aprobar {name}?",
+      "body": "Recibirán 1500 créditos de IA y un correo de bienvenida.",
+      "note": "Nota (opcional)",
+      "confirm": "Aprobar",
+      "done": "{name} aprobada."
+    },
+    "decline": {
+      "button": "Rechazar",
+      "open": "Rechazar {name}",
+      "title": "¿Rechazar {name}?",
+      "body": "Recibirán un correo con este motivo y el espacio de trabajo se cerrará al terminar el plazo de gracia.",
+      "reason": "Motivo",
+      "reasonRequired": "Escribe un motivo.",
+      "confirm": "Rechazar",
+      "done": "{name} rechazada."
+    },
+    "deletesOn": "Se elimina el {date}",
+    "reason": "Motivo: {reason}",
+    "alreadyDecided": "Esta alta ya se decidió.",
+    "decisionFailed": "No se pudo guardar la decisión."
   }
 }

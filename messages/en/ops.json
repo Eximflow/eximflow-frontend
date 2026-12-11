@@ -7,7 +7,8 @@
       "insights": "Insights",
       "credits": "Credits",
       "signups": "Sign-ups",
-      "workspaces": "Workspaces"
+      "workspaces": "Workspaces",
+      "signupsPending": "{count, plural, one {# sign-up waiting} other {# sign-ups waiting}}"
     },
     "role": {
       "operator": "Operator",
@@ -136,5 +137,76 @@
       "external_agent_calls": "Calls from connected systems",
       "tracked_containers": "Tracked containers"
     }
+  },
+  "signups": {
+    "title": "Sign-ups",
+    "intro": "Approve or decline new workspaces, and choose whether new sign-ups need your approval.",
+    "cancel": "Cancel",
+    "tabs": {
+      "label": "Sign-up status",
+      "pending": "Pending",
+      "active": "Active",
+      "declined": "Declined"
+    },
+    "empty": {
+      "pending": "No sign-ups waiting.",
+      "active": "No active sign-ups.",
+      "declined": "No declined sign-ups."
+    },
+    "error": "Couldn't load the sign-ups.",
+    "setting": {
+      "label": "Require approval for new sign-ups",
+      "hint": "Off by default: anyone can sign up and start straight away.",
+      "on": "On",
+      "off": "Off",
+      "changedBy": "Changed by {who} at {time}",
+      "changedAt": "Changed at {time}",
+      "error": "Couldn't load the approval setting.",
+      "turnOnTitle": "Require approval for new sign-ups?",
+      "turnOffTitle": "Stop requiring approval?",
+      "turnOn": "Require approval",
+      "turnOff": "Stop requiring approval",
+      "turnOnBody": "New sign-ups will wait for your approval before they can use EximFlow. Workspaces that already exist are not affected.",
+      "turnOffBody": "New sign-ups will be able to start straight away. Sign-ups already waiting stay pending until you approve or decline them.",
+      "saveFailed": "Couldn't save the setting."
+    },
+    "table": {
+      "label": "Sign-ups",
+      "workspace": "Workspace",
+      "country": "Country",
+      "roles": "Trade roles",
+      "creator": "Created by",
+      "created": "Created",
+      "deletion": "Deleted on",
+      "actions": "Actions"
+    },
+    "role": {
+      "exporter": "Exporter",
+      "importer": "Importer",
+      "trader": "Merchant trader"
+    },
+    "approve": {
+      "button": "Approve",
+      "open": "Approve {name}",
+      "title": "Approve {name}?",
+      "body": "They get 1,500 AI credits and a welcome email.",
+      "note": "Note (optional)",
+      "confirm": "Approve",
+      "done": "{name} approved."
+    },
+    "decline": {
+      "button": "Decline",
+      "open": "Decline {name}",
+      "title": "Decline {name}?",
+      "body": "They get an email with this reason, and the workspace is closed after the grace period.",
+      "reason": "Reason",
+      "reasonRequired": "Enter a reason.",
+      "confirm": "Decline",
+      "done": "{name} declined."
+    },
+    "deletesOn": "Deleted on {date}",
+    "reason": "Reason: {reason}",
+    "alreadyDecided": "This sign-up was already decided.",
+    "decisionFailed": "Couldn't save the decision."
   }
 }
