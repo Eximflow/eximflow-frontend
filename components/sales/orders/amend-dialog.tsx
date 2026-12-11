@@ -128,7 +128,9 @@ export function AmendDialog({ open, onClose, so, fulfilment }: { open: boolean; 
   };
 
   const set = (k: keyof typeof header, v: string) => setHeader((h) => ({ ...h, [k]: v }));
-  const lineErrors = Object.entries(errors).filter(([k]) => k.startsWith("lines.") || k.startsWith("removed."));
+  const lineErrors = Object.entries(errors)
+    .filter(([k]) => k.startsWith("lines.") || k.startsWith("removed."))
+    .map(([k, v]) => [k, k.endsWith(".tax_rate_pct") ? t("fields.taxRateRange") : v] as const);
 
   return (
     <Dialog

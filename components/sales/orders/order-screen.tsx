@@ -428,6 +428,12 @@ export function SalesOrderScreen({ id }: { id: string }) {
   );
 }
 
+function TaxRate({ value }: { value: string | null | undefined }) {
+  const t = useSalesT();
+  const text = taxRateText(value);
+  return text ? <span className="tabular-nums">{text}</span> : <span className="text-ink-4">{t("fields.taxRateNotStated")}</span>;
+}
+
 function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
   const t = useSalesT();
   return (
@@ -458,7 +464,7 @@ function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
               <td data-label={t("fields.unitPrice")} className="mono px-2 py-2.5 text-end">{l.unit_price ?? "—"}</td>
               {costs && <td data-label={t("fields.unitCost")} className="mono px-2 py-2.5 text-end text-ink-3">{l.unit_cost ?? "—"}</td>}
               <td data-label={t("fields.taxRate")} className="px-2 py-2.5 text-end">
-                {taxRateText(l.tax_rate_pct) ? <span className="tabular-nums">{taxRateText(l.tax_rate_pct)}</span> : <span className="text-ink-4">{t("fields.taxRateNotStated")}</span>}
+                <TaxRate value={l.tax_rate_pct} />
               </td>
               <td data-label={t("fields.lineTotal")} className="px-4 py-2.5 text-end md:pe-5">
                 <Amount amount={l.line_total} currency={so.currency} size="sm" />

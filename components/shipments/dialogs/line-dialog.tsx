@@ -5,7 +5,7 @@
 // with the server's rules (`validateLine`) before it is sent; the server's 409s (mixed currency, packed line) land
 // on the form.
 import { useEffect, useId, useMemo, useState } from "react";
-import { CountryPicker, Dialog, HSCodePicker, MoneyInput, NumberInput, PackagePicker, ProductPicker, TextInput, Textarea, UnitPicker, useToast } from "@/components/ui";
+import { CountryPicker, Dialog, HSCodePicker, MoneyInput, NumberInput, PackagePicker, PercentInput, ProductPicker, TextInput, Textarea, UnitPicker, useToast } from "@/components/ui";
 import { isApiError } from "@/lib/api/core/errors";
 import { useAddLine, useUpdateLine, type ShipmentLine, type ShipmentLineCreate } from "@/lib/api/shipments";
 import { decimalOrNull, validateLine, convertMass, type LineIssueCode } from "@/lib/api/shipments/logic";
@@ -189,7 +189,7 @@ export function LineDialog({ ctx, open, onClose, line }: { ctx: ShipmentRecordCt
             hint={lockedCurrency ? t("cargo.currencyLocked", { currency: lockedCurrency }) : undefined}
             error={msg("value_amount") ?? msg("value_currency")}
           />
-          <NumberInput label={t("cargo.taxRateLabel")} optional value={f.tax_rate_pct} onChange={(x) => set("tax_rate_pct", x)} suffix="%" hint={t("cargo.taxRateHint")} error={msg("tax_rate_pct")} />
+          <PercentInput label={t("cargo.taxRateLabel")} optional value={f.tax_rate_pct} onChange={(x) => set("tax_rate_pct", x)} scale={4} hint={t("cargo.taxRateHint")} error={msg("tax_rate_pct")} />
           <Textarea label={t("cargo.col.marks")} optional value={f.marks_and_numbers} onChange={(x) => set("marks_and_numbers", x)} rows={2} maxLength={500} />
         </div>
         <DialogError error={conflict409 ? null : error} />

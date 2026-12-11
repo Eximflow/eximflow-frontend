@@ -5,6 +5,9 @@
  */
 import type { ShipmentLine, ShipmentLineCreate, ShipmentLineUpdate } from "../types";
 import * as dec from "./decimal";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
+
+export { isTaxRate, taxRateText } from "@/lib/api/core/tax-rate";
 
 /* ---------------- units ---------------- */
 
@@ -181,18 +184,6 @@ export function validateLine(input: LineInput, others: readonly ShipmentLine[], 
   const rate = str(merged.tax_rate_pct);
   if (rate !== null && !isTaxRate(rate)) issues.push({ field: "tax_rate_pct", code: "tax_rate_range", message: "Enter a rate from 0 to 100 with up to 4 decimals." });
   return issues;
-}
-
-/** A tax rate the backend accepts: 0 to 100 with at most 4 decimals ("0" is a stated zero rate). */
-export function isTaxRate(v: string): boolean {
-  if (!/^\d{1,3}(\.\d{1,4})?$/.test(v.trim())) return false;
-  return !dec.gt(v, "100");
-}
-
-/** Display text for a line's tax rate: "18%", "5.5%", "0%", or null when not stated. */
-export function taxRateText(v: string | null | undefined): string | null {
-  if (v === null || v === undefined || v === "" || !dec.isDecimal(v)) return null;
-  return `${dec.normalize(v)}%`;
 }
 
 /** Next line number (backend `next_line_no`). */

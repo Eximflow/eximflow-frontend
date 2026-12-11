@@ -25,7 +25,10 @@ test.describe("tax rate on a cargo line", () => {
     await rate.fill("18");
     await dialog.getByRole("button", { name: "Save line" }).click();
     await expect(dialog).toBeHidden();
-    await expect(page.getByText("18%").first()).toBeVisible();
+    // The edited row (desktop) or card (phone) now shows the rate.
+    const edited = phone ? page.getByRole("list", { name: "Cargo" }).getByRole("listitem").first() : page.getByRole("row").nth(1);
+    await expect(edited).toContainText("18%");
+    await noPageScroll(page);
   });
 
   test("a rate above 100 is refused on the field", async ({ page }) => {
@@ -40,18 +43,40 @@ test.describe("tax rate on a cargo line", () => {
 });
 
 test.describe("tax rate on sales order lines", () => {
-  test("the amend dialog shows a Tax rate % column and the order's lines show the rate", async ({ page }) => {
+  test("change one line's rate in the amend dialog, amend, and the dialog shows the new rate when reopened", async ({ page }) => {
+    const phone = (page.viewportSize()?.width ?? 1280) < 900;
+    const dialog = page.getByRole("dialog");
+    const openAmend = async () => {
+      if (phone) {
+        await page.getByRole("button", { name: "More actions" }).first().click();
+        await page.getByRole("menuitem", { name: /^Amend/ }).click();
+      } else {
+        await page.getByRole("button", { name: /^Amend/ }).first().click();
+      }
+      await expect(dialog.getByText("Tax rate %").first()).toBeVisible();
+    };
     await page.goto(`/sales/orders/${SO_0038}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const phone = (page.viewportSize()?.width ?? 1280) < 900;
-    if (phone) {
-      await page.getByRole("button", { name: "More actions" }).first().click();
-      await page.getByRole("menuitem", { name: /^Amend/ }).click();
-    } else {
-      await page.getByRole("button", { name: /^Amend/ }).first().click();
-    }
-    const dialog = page.getByRole("dialog");
-    await expect(dialog.getByText("Tax rate %").first()).toBeVisible();
+    await openAmend();
     await noPageScroll(page);
+
+    if (phone) {
+      const rate = dialog.getByLabel(/Tax rate %/).first();
+      await expect(rate).toHaveValue("18");
+      await rate.fill("12");
+      await rate.press("Tab");
+    } else {
+      await dialog.locator('[role=gridcell][aria-colindex="7"]').first().dblclick();
+      const input = dialog.getByRole("textbox", { name: "Tax rate %" });
+      await input.fill("12");
+      await input.press("Enter");
+    }
+    await dialog.getByLabel(/^Reason/).fill("Buyer asked for a 12% line");
+    await dialog.getByRole("button", { name: "Amend order" }).click();
+    await expect(dialog).toBeHidden();
+
+    await openAmend();
+    if (phone) await expect(dialog.getByLabel(/Tax rate %/).first()).toHaveValue("12");
+    else await expect(dialog.locator('[role=gridcell][aria-colindex="7"]').first()).toContainText("12");
   });
 });

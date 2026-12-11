@@ -163,7 +163,7 @@
     "taxRate": "Tipo impositivo",
     "taxRatePct": "Tipo impositivo %",
     "taxRateNotStated": "No indicado",
-    "taxRateRange": "Introduzca un tipo de 0 a 100 con hasta 4 decimales"
+    "taxRateRange": "Introduce un tipo de 0 a 100 con hasta 4 decimales"
   },
   "tabs": {
     "overview": "Resumen",

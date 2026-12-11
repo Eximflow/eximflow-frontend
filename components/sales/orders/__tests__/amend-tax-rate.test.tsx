@@ -54,16 +54,37 @@ describe("amend dialog: tax rate", () => {
   });
 });
 
+describe("amend dialog: invalid rate", () => {
+  it("a rate of 150 is refused: the API is not called and the message shows", async () => {
+    const so = order();
+    const spy = vi.spyOn(salesOrdersMock, "amend");
+    renderWithProviders(<AmendDialog open onClose={vi.fn()} so={so} fulfilment={undefined} />);
+    const grid = await screen.findByRole("grid");
+    grid.focus();
+    for (let i = 0; i < TAX_COL; i++) fireEvent.keyDown(grid, { key: "ArrowRight" });
+    fireEvent.keyDown(grid, { key: "1" });
+    const input = screen.getByRole("textbox", { name: /Tax rate %/ });
+    fireEvent.change(input, { target: { value: "150" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    fireEvent.change(screen.getByLabelText(/^Reason/), { target: { value: "Bad rate" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Amend/ }));
+    expect(await screen.findAllByText("Enter a rate from 0 to 100 with up to 4 decimals")).not.toHaveLength(0);
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
 describe("order lines table: tax rate", () => {
   it("shows the rate per line and Not stated for none", async () => {
     const draft = salesDb().salesOrders.list({ filter: (o) => o.status === "draft" })[0];
-    const lines = draft.lines.map((l, i) => ({ ...l, tax_rate_pct: i === 0 ? "18.0000" : i === 1 ? "0.0000" : null }));
+    const base = [...draft.lines, { ...draft.lines[0], id: "extra-line", line_no: draft.lines.length + 1 }];
+    const lines = base.map((l, i) => ({ ...l, tax_rate_pct: i === 0 ? "18.0000" : i === 1 ? "0.0000" : null }));
     salesDb().salesOrders.update(draft.id, { lines } as never);
     const { SalesOrderScreen } = await import("../order-screen");
     renderWithProviders(<SalesOrderScreen id={draft.id} />);
     expect(await screen.findByText("Tax rate", undefined, { timeout: 4000 })).toBeTruthy();
     expect(screen.getAllByText("18%").length).toBeGreaterThan(0);
-    if (lines.length > 1) expect(screen.getAllByText("0%").length).toBeGreaterThan(0);
-    if (lines.some((l) => l.tax_rate_pct === null)) expect(screen.getAllByText("Not stated").length).toBeGreaterThan(0);
+    expect(lines.length).toBeGreaterThan(2);
+    expect(screen.getAllByText("0%").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Not stated").length).toBeGreaterThan(0);
   });
 });
