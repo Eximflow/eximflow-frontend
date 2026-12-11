@@ -395,5 +395,76 @@
     "egm_filed": "Đã khai rời cảng (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Đã hoàn tất thủ tục (OOC)"
+  },
+  "sbImport": {
+    "action": "Nhập {doc} đã nộp",
+    "title": "Nhập {doc} đã nộp",
+    "description": "Tải lên {doc} như đã nộp (PDF của đại lý hải quan hoặc bản in từ cổng hải quan). Chúng tôi đọc và đề xuất tờ khai. Không có gì được ghi nhận cho đến khi bạn lưu.",
+    "drop": "Kéo thả {doc} vào đây (PDF hoặc ảnh)",
+    "dropHint": "Tối đa 25 MB",
+    "uploading": "Đang tải lên {name}…",
+    "reading": "Đang đọc {doc}…",
+    "readingHint": "Việc này mất vài giây. Hãy giữ cửa sổ này mở, hoặc tự nhập các giá trị.",
+    "typeValues": "Tự nhập các giá trị",
+    "manualTitle": "Nhập các giá trị trên tài liệu, rồi quay lại để đề xuất",
+    "manualHint": "Tính năng đọc tài liệu đang tắt cho không gian làm việc này. Hãy mở tài liệu trong tab mới, nhập các trường của {doc}, rồi quay lại đây.",
+    "propose": "Đề xuất tờ khai",
+    "proposing": "Đang chuẩn bị đề xuất…",
+    "tryAgain": "Thử lại",
+    "chooseAnother": "Chọn tệp khác",
+    "stale": "Tờ khai đã thay đổi; hãy xem lại {doc}",
+    "bannerCreate": "Các giá trị đọc từ {doc}",
+    "bannerUpdate": "Thay đổi từ {doc}: {n, plural, one {# trường} other {# trường}}",
+    "bannerHint": "Hãy đối chiếu với bản đã nộp. Không có gì được ghi nhận cho đến khi bạn lưu.",
+    "errors": {
+      "document_not_export_declaration": "Tài liệu này không phải {doc} đã nộp. Hãy chọn {doc} như đã nộp.",
+      "document_without_shipment": "Tài liệu này chưa gắn với lô hàng nào. Hãy gắn vào lô hàng rồi đề xuất lại.",
+      "no_export_declaration_type": "Quốc gia xuất phát của lô hàng này chưa có loại tờ khai xuất khẩu trong EximFlow. Hãy ghi nhận tờ khai thủ công."
+    },
+    "sections": {
+      "values": "Giá trị đề xuất",
+      "items": "Mặt hàng",
+      "notRead": "Chưa đọc được",
+      "issues": "Kiểm tra theo {country}",
+      "mismatches": "So với hóa đơn"
+    },
+    "forDocument": "Đọc từ {name}",
+    "changesFor": "Thay đổi đối với tờ khai đã ghi nhận ({name})",
+    "was": "trước đó {value}",
+    "item": "Mặt hàng {n}",
+    "itemTitle": "Mặt hàng {n}: {description}",
+    "marker": {
+      "ai": "AI đã đọc",
+      "checked": "Đã kiểm tra"
+    },
+    "source": "Nguyên văn: “{quote}”",
+    "sourcePage": "trang {page}",
+    "notRead": "Chưa đọc được: {list}",
+    "nothingNotRead": "Đã đọc được mọi giá trị.",
+    "noIssues": "Không có gì cần sửa trước khi lưu.",
+    "issue": {
+      "error": "Sửa trước khi lưu",
+      "warning": "Cần kiểm tra"
+    },
+    "matches": "Khớp với hóa đơn",
+    "mismatchRow": "{label} — {doc} {declared} · Hóa đơn {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Chặn",
+      "check": "Cần kiểm tra"
+    },
+    "holdsIgst": "Làm chậm việc hoàn thuế IGST",
+    "noValue": "chưa nêu",
+    "nothingToChange": "{doc} đã ghi nhận đã khớp với tệp này",
+    "nothingToChangeHint": "Không có gì để lưu. Hãy đóng cửa sổ này hoặc chọn tệp khác.",
+    "record": "Kiểm tra và ghi nhận",
+    "recorded": "Đã ghi nhận {doc} {number}",
+    "recordedNoNumber": "Đã ghi nhận {doc}",
+    "incentives": "Các yêu cầu ưu đãi được cập nhật từ {doc} đã ghi nhận",
+    "seeIncentives": "Xem các yêu cầu ưu đãi",
+    "done": "Xong",
+    "documentLink": "Mở tài liệu",
+    "stillReading": "{doc} vẫn đang được đọc. Hãy thử lại sau giây lát.",
+    "useExisting": "Hoặc dùng {doc} đã tải lên",
+    "readFailed": "Chúng tôi không đọc được tệp này"
   }
 }

@@ -395,5 +395,76 @@
     "egm_filed": "반출 신고 완료(EGM)",
     "igst_status": "IGST",
     "ooc_granted": "세관 반출 허가"
+  },
+  "sbImport": {
+    "action": "제출한 {doc} 가져오기",
+    "title": "제출한 {doc} 가져오기",
+    "description": "제출된 그대로의 {doc}(통관사 PDF 또는 세관 포털 출력본)를 업로드하세요. 내용을 읽고 신고를 제안합니다. 저장하기 전에는 아무것도 기록되지 않습니다.",
+    "drop": "{doc}을(를) 여기에 끌어 놓으세요(PDF 또는 이미지)",
+    "dropHint": "최대 25 MB",
+    "uploading": "{name} 업로드 중…",
+    "reading": "{doc}을(를) 읽는 중…",
+    "readingHint": "몇 초 걸립니다. 이 창을 열어 두거나 값을 직접 입력하세요.",
+    "typeValues": "대신 값을 직접 입력하기",
+    "manualTitle": "문서에 값을 입력한 뒤 돌아와서 제안하세요",
+    "manualHint": "이 워크스페이스에서는 문서 읽기가 꺼져 있습니다. 문서를 새 탭에서 열어 {doc}의 항목을 입력한 뒤 여기로 돌아오세요.",
+    "propose": "신고 제안",
+    "proposing": "제안을 준비하는 중…",
+    "tryAgain": "다시 시도",
+    "chooseAnother": "다른 파일 선택",
+    "stale": "신고가 바뀌었습니다. {doc}을(를) 다시 검토하세요",
+    "bannerCreate": "{doc}에서 읽은 값",
+    "bannerUpdate": "{doc}에서 바뀐 내용: {n, plural, one {# 항목} other {# 항목}}",
+    "bannerHint": "제출본과 대조해 확인하세요. 저장하기 전에는 아무것도 기록되지 않습니다.",
+    "errors": {
+      "document_not_export_declaration": "이 문서는 제출한 {doc}이(가) 아닙니다. 제출한 {doc}을(를) 선택하세요.",
+      "document_without_shipment": "이 문서는 아직 선적에 연결되지 않았습니다. 선적에 연결한 뒤 다시 제안하세요.",
+      "no_export_declaration_type": "이 선적의 출발 국가에는 EximFlow에 아직 수출 신고 유형이 없습니다. 신고를 직접 기록하세요."
+    },
+    "sections": {
+      "values": "제안된 값",
+      "items": "품목",
+      "notRead": "읽지 못한 항목",
+      "issues": "{country} 점검",
+      "mismatches": "송장과 비교"
+    },
+    "forDocument": "{name}에서 읽음",
+    "changesFor": "기록된 신고의 변경 사항({name})",
+    "was": "이전 값 {value}",
+    "item": "품목 {n}",
+    "itemTitle": "품목 {n}: {description}",
+    "marker": {
+      "ai": "AI가 읽음",
+      "checked": "확인됨"
+    },
+    "source": "원문: “{quote}”",
+    "sourcePage": "{page}쪽",
+    "notRead": "읽지 못함: {list}",
+    "nothingNotRead": "모든 값을 읽었습니다.",
+    "noIssues": "저장하기 전에 고칠 내용이 없습니다.",
+    "issue": {
+      "error": "저장하기 전에 수정",
+      "warning": "확인 필요"
+    },
+    "matches": "송장과 일치합니다",
+    "mismatchRow": "{label} — {doc} {declared} · 송장 {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "차단",
+      "check": "확인 필요"
+    },
+    "holdsIgst": "IGST 환급을 지연시킴",
+    "noValue": "기재 없음",
+    "nothingToChange": "기록된 {doc}이(가) 이미 이 파일과 일치합니다",
+    "nothingToChangeHint": "저장할 내용이 없습니다. 닫거나 다른 파일을 선택하세요.",
+    "record": "확인하고 기록",
+    "recorded": "{doc} {number} 기록됨",
+    "recordedNoNumber": "{doc} 기록됨",
+    "incentives": "기록된 {doc}을(를) 바탕으로 인센티브 청구가 업데이트됩니다",
+    "seeIncentives": "인센티브 청구 보기",
+    "done": "완료",
+    "documentLink": "문서 열기",
+    "stillReading": "{doc}을(를) 아직 읽는 중입니다. 잠시 후 다시 시도하세요.",
+    "useExisting": "또는 이미 업로드한 {doc} 사용",
+    "readFailed": "이 파일을 읽지 못했습니다"
   }
 }
