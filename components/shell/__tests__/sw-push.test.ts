@@ -45,12 +45,18 @@ describe("service worker push", () => {
     expect(n.opts.data.url).toBe("/approvals/42");
   });
   it("only keeps in-app paths", async () => {
-    for (const bad of ["https://evil.example/x", "//evil.example", "/\\evil.example", "javascript:alert(1)", 5, undefined]) {
+    for (const bad of ["https://evil.example/x", "//evil", "//evil.example", "/\\evil", "/\\evil.example", "/\t/evil.example/x", "/\n/evil.example", "/\r\\evil.example", "javascript:alert(1)", "data:text/html,x", 5, undefined, null]) {
       expect((await pushed({ title: "t", url: bad })).opts.data.url).toBe("/");
     }
+  });
+  it("keeps same-origin absolute urls as paths and refuses other origins", async () => {
+    expect((await pushed({ title: "t", url: "https://app.example/approvals/42?tab=a#x" })).opts.data.url).toBe("/approvals/42?tab=a#x");
+    expect((await pushed({ title: "t", url: "https://app.example.evil.example/x" })).opts.data.url).toBe("/");
+    expect((await pushed({ title: "t", url: "http://app.example/x" })).opts.data.url).toBe("/");
   });
   it("a click opens the notification's url in the app, and never one outside it", async () => {
     expect(await clicked("/approvals/42")).toEqual(["/approvals/42"]);
     expect(await clicked("https://evil.example")).toEqual(["/"]);
+    expect(await clicked("/\t/evil.example/x")).toEqual(["/"]);
   });
 });

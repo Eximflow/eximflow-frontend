@@ -678,6 +678,7 @@
     "pushUnavailable": "Les notifications push ne sont pas encore disponibles pour cet espace de travail.",
     "pushColumn": "Push",
     "pushFor": "Push : {what}",
+    "pushStateError": "Votre navigateur a conservé un ancien abonnement push. Réessayez, ou réinitialisez les notifications dans les réglages du site.",
     "kinds": {
       "task_assigned": "Tâches qui me sont attribuées",
       "task_reminder": "Rappels de tâches",

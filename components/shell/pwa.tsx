@@ -9,7 +9,7 @@
  */
 import { useEffect } from "react";
 import { getApiMode } from "@/lib/api/core/config";
-import { getPushConfig, removePushSubscription, savePushSubscription, urlBase64ToUint8Array } from "@/lib/api/push/push";
+import { getPushConfig, removePushSubscription, savePushSubscription, urlBase64ToUint8Array, type PushConfig } from "@/lib/api/push/push";
 
 const SW_URL = "/sw.js";
 
@@ -26,6 +26,14 @@ export function PwaRegistrar() {
     });
   }, []);
   return null;
+}
+
+/** The browser holds a push subscription it will not let us replace (rare; the person can retry or reset site settings). */
+export class PushStateError extends Error {
+  constructor() {
+    super("The browser could not switch push subscriptions.");
+    this.name = "PushStateError";
+  }
 }
 
 export type PushState = "unsupported" | "denied" | "unavailable" | "off" | "on";
@@ -55,18 +63,50 @@ export async function getPushState(): Promise<PushState> {
   return sub ? "on" : "off";
 }
 
-export async function subscribeToPush(): Promise<PushState> {
+function sameKey(sub: PushSubscription, publicKey: string): boolean {
+  const have = sub.options?.applicationServerKey;
+  if (!have) return false;
+  const a = new Uint8Array(have);
+  const b = urlBase64ToUint8Array(publicKey);
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+/**
+ * Brings the browser's subscription and the server in line (http mode, push enabled). A subscription made with a
+ * different key (the server's key was rotated) is dropped on both sides and reads "off"; one with the current key is
+ * quietly stored again (idempotent; clears a server-side "disabled" mark).
+ */
+export async function syncPushSubscription(config: PushConfig): Promise<PushState> {
+  if (!pushSupported() || demoMode()) return getPushState();
+  const reg = await navigator.serviceWorker.getRegistration(SW_URL);
+  const sub = await reg?.pushManager.getSubscription();
+  if (!sub) return "off";
+  if (!config.enabled || !config.public_key) return "on";
+  if (!sameKey(sub, config.public_key)) {
+    await removePushSubscription(sub.endpoint).catch(() => undefined);
+    await sub.unsubscribe().catch(() => undefined);
+    return "off";
+  }
+  await savePushSubscription(sub.toJSON()).catch(() => undefined);
+  return "on";
+}
+
+/**
+ * Turns push on. Pass the config the screen already loaded so the permission prompt is the first thing awaited
+ * inside the click (Safari and iOS drop the prompt after a network wait); without it the config is fetched first.
+ */
+export async function subscribeToPush(loaded?: PushConfig): Promise<PushState> {
   if (!pushSupported()) return "unsupported";
   const demo = demoMode();
-  let key: string | null = null;
+  let config = loaded;
   if (!demo) {
-    // Ask the server first: when push is off for the workspace there is no permission prompt at all.
-    const config = await getPushConfig();
+    // When push is off for the workspace there is no permission prompt at all.
+    config ??= await getPushConfig();
     if (!config.enabled || !config.public_key) return "unavailable";
-    key = config.public_key;
   }
   const permission = await Notification.requestPermission();
   if (permission !== "granted") return permission === "denied" ? "denied" : "off";
+  const key = config?.public_key;
   if (demo || !key) {
     try {
       window.localStorage.setItem(DEMO_KEY, "on");
@@ -77,12 +117,27 @@ export async function subscribeToPush(): Promise<PushState> {
   }
   const reg = await navigator.serviceWorker.register(SW_URL, { scope: "/", updateViaCache: "none" });
   await navigator.serviceWorker.ready;
-  const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) });
+  let sub = await reg.pushManager.getSubscription();
+  if (sub && !sameKey(sub, key)) {
+    // Made with an older key: the browser refuses a second subscription with another key, so drop it first.
+    await removePushSubscription(sub.endpoint).catch(() => undefined);
+    await sub.unsubscribe();
+    sub = null;
+  }
+  const created = !sub;
+  if (!sub) {
+    try {
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(key) });
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "InvalidStateError") throw new PushStateError();
+      throw e;
+    }
+  }
   try {
     await savePushSubscription(sub.toJSON());
   } catch (e) {
-    // The server never learned of it; do not leave a browser subscription it cannot push to.
-    await sub.unsubscribe().catch(() => undefined);
+    // The server never learned of a new subscription; do not leave one it cannot push to.
+    if (created) await sub.unsubscribe().catch(() => undefined);
     throw e;
   }
   return "on";

@@ -60,10 +60,16 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
-/* Only paths inside the app may be opened from a notification: a pushed payload never sends people elsewhere. */
+/* Only addresses inside the app may be opened from a notification: a pushed payload never sends people elsewhere.
+ * The URL parser decides (it drops tabs and line breaks, so string checks on the first characters are not enough). */
 function inAppUrl(value) {
-  if (typeof value !== "string" || value[0] !== "/" || value[1] === "/" || value[1] === "\\") return "/";
-  return value;
+  if (typeof value !== "string") return "/";
+  try {
+    const u = new URL(value, self.location.origin);
+    return u.origin === self.location.origin ? u.pathname + u.search + u.hash : "/";
+  } catch (e) {
+    return "/";
+  }
 }
 
 self.addEventListener("push", (event) => {

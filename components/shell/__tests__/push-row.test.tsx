@@ -13,7 +13,7 @@ type Call = { url: string; method: string; body: unknown };
 let calls: Call[] = [];
 let config = { enabled: true, public_key: "AQID" as string | null };
 const requestPermission = vi.fn(async () => "granted");
-const sub = { endpoint: "https://push.example/abc", toJSON: () => ({ endpoint: "https://push.example/abc", keys: { p256dh: "P", auth: "A" } }), unsubscribe: vi.fn(async () => true) };
+const sub = { options: { applicationServerKey: new Uint8Array([1, 2, 3]).buffer }, endpoint: "https://push.example/abc", toJSON: () => ({ endpoint: "https://push.example/abc", keys: { p256dh: "P", auth: "A" } }), unsubscribe: vi.fn(async () => true) };
 let existing: typeof sub | null = null;
 const reg = { pushManager: { subscribe: vi.fn(async () => (existing = sub)), getSubscription: vi.fn(async () => existing) } };
 
@@ -69,5 +69,18 @@ describe("push switch (#27)", () => {
     expect(await screen.findByText("Push isn’t available for this workspace yet.")).toBeInTheDocument();
     expect(screen.getByRole("switch", { name: "Push notifications on this device" })).toBeDisabled();
     expect(requestPermission).not.toHaveBeenCalled();
+  });
+  it("a config that cannot be read counts as unavailable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ title: "Server error", status: 500 }), { status: 500, headers: { "content-type": "application/problem+json" } })));
+    renderWithProviders(<PushRow />);
+    expect(await screen.findByText("Push isn’t available for this workspace yet.")).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Push notifications on this device" })).toBeDisabled();
+  });
+  it("a subscription made with an old key reads off once the config is known", async () => {
+    existing = { ...sub, options: { applicationServerKey: new Uint8Array([7, 7]).buffer } };
+    renderWithProviders(<PushRow />);
+    const toggle = await screen.findByRole("switch", { name: "Push notifications on this device" });
+    await waitFor(() => expect(calls.some((c) => c.method === "DELETE")).toBe(true));
+    await waitFor(() => expect(toggle).toHaveAttribute("aria-checked", "false"));
   });
 });

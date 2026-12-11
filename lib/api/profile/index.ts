@@ -55,7 +55,7 @@ export function resetProfileMock(): void {
   signaturePreview = null;
 }
 
-const mock = getApiMode() === "mock";
+const isMock = () => getApiMode() === "mock";
 
 // ---------- hooks ----------
 
@@ -70,7 +70,7 @@ export function useUploadSignature() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: async (file: File): Promise<string | null> => {
-      if (mock) {
+      if (isMock()) {
         const url = await new Promise<string>((resolve, reject) => {
           const r = new FileReader();
           r.onload = () => resolve(String(r.result));
@@ -98,7 +98,7 @@ export function useNotificationPreferences() {
   return useQuery({
     queryKey: profileKeys.prefs,
     queryFn: async (): Promise<NotificationPreferences> => {
-      if (mock) return mockResponse((mockPrefs ??= seedPrefs()));
+      if (isMock()) return mockResponse((mockPrefs ??= seedPrefs()));
       return callOp("get_notification_preferences");
     },
   });
@@ -109,7 +109,7 @@ export function useSaveNotificationPreferences() {
   return useMutation({
     mutationFn: async (next: NotificationPreferences): Promise<NotificationPreferences> => {
       const channels = Object.fromEntries(next.kinds.map((k) => [k.kind, { in_app: k.in_app, email: k.email, ...(next.push_available ? { push: k.push } : {}) }]));
-      if (mock) {
+      if (isMock()) {
         mockPrefs = { ...next, version: next.version + 1 };
         return mockResponse(mockPrefs);
       }

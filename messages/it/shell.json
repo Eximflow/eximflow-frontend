@@ -678,6 +678,7 @@
     "pushUnavailable": "Le notifiche push non sono ancora disponibili per questo spazio di lavoro.",
     "pushColumn": "Push",
     "pushFor": "Push: {what}",
+    "pushStateError": "Il browser ha mantenuto una sottoscrizione push precedente. Riprova o reimposta le notifiche nelle impostazioni del sito.",
     "kinds": {
       "task_assigned": "Attività assegnate a me",
       "task_reminder": "Promemoria delle attività",

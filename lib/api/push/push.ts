@@ -59,7 +59,7 @@ let registered = false;
 export function registerPushMocks(): void {
   if (registered) return;
   registered = true;
-  defineMockOp("get_push_config", () => mockResponse({ enabled: true, public_key: "BDemoPublicKeyForMockModeOnly" }));
+  defineMockOp("get_push_config", () => mockResponse({ enabled: true, public_key: "BAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0-P0A" }));
   defineMockOp("create_push_subscription", ({ body }) => {
     mockSubscriptions.add(body!.endpoint);
     return mockResponse({ id: crypto.randomUUID() });

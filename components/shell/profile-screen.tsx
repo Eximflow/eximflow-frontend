@@ -16,7 +16,7 @@ import { timeZones } from "./access/geo";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
 import { PageBody, PageHeader } from "./panel";
 import { usePushConfig } from "@/lib/api/push/push";
-import { getPushState, subscribeToPush, unsubscribeFromPush, type PushState } from "./pwa";
+import { getPushState, PushStateError, subscribeToPush, syncPushSubscription, unsubscribeFromPush, type PushState } from "./pwa";
 import { useUnsavedWork } from "./system-banners";
 import { Avatar, LanguageOptions } from "./user-menu";
 import { useT } from "./i18n";
@@ -343,7 +343,7 @@ function AppearanceSection() {
   );
 }
 
-function NotificationsSection() {
+export function NotificationsSection() {
   const t = useT("shell");
   const toast = useToast();
   const q = useNotificationPreferences();
@@ -364,14 +364,14 @@ function NotificationsSection() {
               <th scope="col" className="px-3.5 py-2 text-start font-medium">
                 {t("profile.notifyWhat")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 font-medium">
+              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
                 {t("profile.inApp")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 font-medium">
+              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
                 {t("profile.email")}
               </th>
               {prefs.push_available && (
-                <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 font-medium">
+                <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
                   {t("profile.pushColumn")}
                 </th>
               )}
@@ -451,17 +451,26 @@ export function PushRow() {
       live = false;
     };
   }, []);
+  const synced = useRef(false);
+  const pushConfig = config.data;
+  // Once the server's config is known, a browser subscription made with an old key is dropped and a current one is re-stored.
+  useEffect(() => {
+    if (!pushConfig || state !== "on" || synced.current) return;
+    synced.current = true;
+    syncPushSubscription(pushConfig).then(setState, () => undefined);
+  }, [pushConfig, state]);
   if (state === null) return null;
-  // Push is off for this workspace (or the server could not say): the switch stays off and nothing is asked of the browser.
-  const unavailable = state === "unavailable" || (state !== "unsupported" && config.data?.enabled === false);
+  // Push is off for this workspace, or the server could not say: the switch stays off and nothing is asked of the browser.
+  const unavailable = state === "unavailable" || (state !== "unsupported" && (config.isError || config.data?.enabled === false));
   const toggle = async () => {
     setBusy(true);
     try {
-      const next = state === "on" ? await unsubscribeFromPush() : await subscribeToPush();
+      const next = state === "on" ? await unsubscribeFromPush() : await subscribeToPush(config.data);
+      synced.current = true; // just stored or removed here: nothing to bring in line
       setState(next);
       toast(next === "on" ? t("profile.pushOn") : next === "denied" ? t("profile.pushDenied") : next === "unavailable" ? t("profile.pushUnavailable") : t("profile.pushOff"), { tone: next === "denied" ? "block" : "ok" });
     } catch (e) {
-      toast(errorMessage(e), { tone: "block" });
+      toast(e instanceof PushStateError ? t("profile.pushStateError") : errorMessage(e), { tone: "block" });
     } finally {
       setBusy(false);
     }
