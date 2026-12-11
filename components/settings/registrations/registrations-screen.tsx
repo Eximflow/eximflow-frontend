@@ -330,7 +330,8 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
                 const country = entities.find((e) => e.id === v)?.country ?? home;
                 if (country !== String(p.values.country ?? "")) {
                   p.setValue("country", country);
-                  p.setValue("type_code", "");
+                  // a type the link asked for stays (the server refuses it for a country whose pack lacks it)
+                  if (String(p.values.type_code ?? "") !== prefill?.type) p.setValue("type_code", "");
                 }
               }}
               options={entities.map((e) => ({ value: e.id, label: e.legal_name, hint: e.code }))}
