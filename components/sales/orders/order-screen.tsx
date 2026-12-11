@@ -36,6 +36,7 @@ import {
 import { supplierName } from "@/lib/api/sales/directory";
 import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
 import { ExportControlPanel } from "./export-control-panel";
+import { AgentField } from "./agent-field"; // #143
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
 import { AmendDialog } from "./amend-dialog";
 import { ShipmentDialog } from "./shipment-dialog";
@@ -205,6 +206,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                   { label: t("fields.advance"), value: so.advance_amount ? <Amount amount={so.advance_amount} currency={so.currency} /> : <NotStated /> },
                   { label: t("fields.latestShipDate"), value: so.latest_ship_date ? <DateText value={so.latest_ship_date} /> : <NotStated /> },
                   { label: t("fields.paymentMethod"), value: so.payment_method ? tx(`paymentMethod.${so.payment_method}`) : <NotStated /> },
+                  { label: t("rep.label"), value: <AgentField so={so} /> }, // #143
                   ...(summary?.shippedShare !== undefined && summary?.shippedShare !== null ? [{ label: t("cols.shipped"), value: <ShippedBar share={summary.shippedShare} shipped={summary.shippedValue} balance={summary.balanceValue} className="w-36" /> }] : []),
                 ],
                 primary,

@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "儲存更改",
+    "saving": "正在儲存…",
+    "cancel": "取消",
+    "close": "關閉",
+    "back": "返回",
+    "edit": "編輯",
+    "create": "建立",
+    "archive": "封存",
+    "restore": "還原",
+    "delete": "刪除",
+    "retry": "再試一次",
+    "reload": "重新載入",
+    "copy": "複製",
+    "copied": "已複製",
+    "open": "開啟",
+    "more": "更多",
+    "showMore": "顯示更多",
+    "showLess": "顯示較少",
+    "loadMore": "載入更多",
+    "clearFilters": "清除篩選",
+    "discard": "捨棄更改",
+    "keepEditing": "繼續編輯",
+    "signOut": "登出"
+  },
+  "values": {
+    "notStated": "未有註明",
+    "hiddenForRole": "因你的身份而隱藏",
+    "none": "無",
+    "yes": "是",
+    "no": "否",
+    "unknown": "未知"
+  },
+  "states": {
+    "loading": "載入中…",
+    "empty": "暫時未有內容",
+    "noResults": "沒有符合這些篩選條件的結果",
+    "offline": "你已離線。重新連線後，更改會自動同步。",
+    "reconnecting": "正在重新連線…",
+    "live": "即時",
+    "archived": "已封存",
+    "aiOff": "此工作區已關閉人工智能功能"
+  },
+  "errors": {
+    "title": "發生錯誤",
+    "network": "無法連接 EximFlow。請檢查你的網絡連線，然後再試一次。",
+    "unauthenticated": "你的登入狀態已結束。請重新登入以繼續。",
+    "forbidden": "你的身份不獲准進行此操作。請向管理員申請權限。",
+    "costs_hidden": "你的身份無法查看供應商成本。",
+    "not_found": "此記錄不存在，或已被移除。",
+    "has_dependents": "此項目仍被進行中的工作使用。請先完成或轉移該工作。",
+    "archived": "此記錄已封存。請先還原才可更改。",
+    "ai_disabled": "此工作區已關閉此人工智能功能。",
+    "conflict": "此操作與記錄的現況有衝突。請重新載入後再試一次。",
+    "precondition_failed": "你編輯時，此內容已被他人更改。請檢視他人的版本，然後再儲存。",
+    "precondition_required": "更改此記錄前，請先重新載入。",
+    "validation": "部分欄位需要留意。",
+    "too_large": "此檔案太大。",
+    "rate_limited": "要求次數過多。請稍候再試。",
+    "unavailable": "已連接的服務暫時沒有回應。請於一分鐘後再試。",
+    "server": "EximFlow 那邊出現問題。請於一分鐘後再試。",
+    "unknown": "發生錯誤。請再試一次。",
+    "reference": "參考編號 {traceId}",
+    "conflictVersion": "版本 {version} 為最新版本。"
+  },
+  "time": {
+    "now": "現在",
+    "overdue": "已逾期",
+    "missed": "已逾時 {duration}",
+    "inDuration": "{duration}後",
+    "agoDuration": "{duration}前"
+  },
+  "count": {
+    "items": "{count, plural, =0 {沒有項目} other {# 項}}",
+    "selected": "{count, plural, other {已選取 # 項}}"
+  },
+  "theme": {
+    "label": "主題",
+    "system": "跟隨系統",
+    "light": "淺色",
+    "dark": "深色"
+  },
+  "density": {
+    "label": "列表密度",
+    "comfortable": "寬鬆",
+    "compact": "緊湊"
+  },
+  "language": {
+    "label": "語言"
+  },
+  "permission": {
+    "hidden": "因你的身份而隱藏",
+    "noAccess": "你無權存取此項",
+    "askAdmin": "請工作區管理員更改你的身份權限。"
+  },
+  "stream": {
+    "connected": "即時更新已開啟",
+    "connecting": "正在連線…",
+    "reconnecting": "正在重新連線…",
+    "offline": "即時更新已暫停",
+    "attention": {
+      "approval": "有新的審批待處理：{title}",
+      "approvalGeneric": "有新的審批待處理",
+      "reset": "即時更新已追上最新進度。頁面已重新載入。"
+    },
+    "view": "查看"
+  },
+  "format": {
+    "confident": "信心度 {percent}%",
+    "baseEquivalent": "{amount}，匯率 {rate}，日期 {date}",
+    "overdue": "逾期 {duration}",
+    "duration": {
+      "dh": "{d} 日 {h} 小時",
+      "d": "{d} 日",
+      "hm": "{h} 小時 {m} 分鐘",
+      "m": "{m} 分鐘"
+    },
+    "greeting": {
+      "morning": "早安",
+      "afternoon": "午安",
+      "evening": "晚安"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "你的時間 {time}",
+    "fiscalYear": "財政年度 {year}",
+    "fiscalYearSpan": "財政年度 {start}–{end}"
+  }
+}

@@ -60,6 +60,18 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+/* Only addresses inside the app may be opened from a notification: a pushed payload never sends people elsewhere.
+ * The URL parser decides (it drops tabs and line breaks, so string checks on the first characters are not enough). */
+function inAppUrl(value) {
+  if (typeof value !== "string") return "/";
+  try {
+    const u = new URL(value, self.location.origin);
+    return u.origin === self.location.origin ? u.pathname + u.search + u.hash : "/";
+  } catch (e) {
+    return "/";
+  }
+}
+
 self.addEventListener("push", (event) => {
   if (!event.data) return;
   let data = {};
@@ -74,14 +86,14 @@ self.addEventListener("push", (event) => {
       icon: "/icons/icon-192.png",
       badge: "/icons/badge-72.png",
       tag: data.tag,
-      data: { url: data.url || "/" },
+      data: { url: inAppUrl(data.url) },
     }),
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = (event.notification.data && event.notification.data.url) || "/";
+  const url = inAppUrl(event.notification.data && event.notification.data.url);
   event.waitUntil(
     self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((wins) => {
       for (const w of wins) {
