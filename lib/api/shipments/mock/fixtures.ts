@@ -1018,6 +1018,8 @@ function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] 
   ];
 }
 
+const COST_CATEGORY_LABELS = { product_cost: "Product cost", freight: "Freight", customs_broker: "Customs broker", transport: "Transport", inspection: "Inspection", bank_charges: "Bank charges", insurance: "Insurance", port: "Port charges", other: "Other" } as const;
+
 function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   if (spec.progress === "draft" || !lines.length) return [];
   const sea = spec.mode !== "air";
@@ -1025,6 +1027,8 @@ function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   const mk = (i: number, category: ShipmentCost["category"], description: string, costed: [string, string] | null, act: [string, string] | null, party: string | null, rate: string | null): ShipmentCost => ({
     id: uid(`cost:${spec.n}:${i}`),
     category,
+    category_label: COST_CATEGORY_LABELS[category as keyof typeof COST_CATEGORY_LABELS] ?? category,
+    vendor_bill_id: null,
     description,
     costed: costed ? { amount: costed[0], currency: costed[1] } : null,
     actual: actual && act ? { amount: act[0], currency: act[1] } : null,
@@ -1034,9 +1038,9 @@ function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   });
   return [
     mk(1, "freight", sea ? "Ocean freight and surcharges" : "Air freight", ["1850.00", "USD"], ["1985.00", "USD"], spec.forwarder ? PARTIES[spec.forwarder].name : PARTIES["oceanic-line"].name, "83.33"),
-    mk(2, "origin_charges", "Terminal handling and documentation", ["18500.00", "INR"], ["19240.00", "INR"], PARTIES["oceanic-line"].name, null),
+    mk(2, "port", "Terminal handling and documentation", ["18500.00", "INR"], ["19240.00", "INR"], PARTIES["oceanic-line"].name, null),
     mk(3, "customs_broker", "Customs clearance", ["8500.00", "INR"], ["8500.00", "INR"], PARTIES["mundra-cha"].name, null),
-    mk(4, "inland_transport", "Warehouse to port", ["14000.00", "INR"], ["15600.00", "INR"], PARTIES["mundra-cha"].name, null),
+    mk(4, "transport", "Warehouse to port", ["14000.00", "INR"], ["15600.00", "INR"], PARTIES["mundra-cha"].name, null),
     ...(spec.incoterm === "CIF" || spec.incoterm === "CIP" ? [mk(5, "insurance" as const, "Marine cargo insurance", ["210.00", "USD"], ["210.00", "USD"], PARTIES["lloyd-insure"].name, "83.33")] : []),
   ];
 }

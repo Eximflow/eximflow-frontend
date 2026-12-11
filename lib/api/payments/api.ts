@@ -16,6 +16,7 @@ import type {
   VendorBill,
   VendorBillCreate,
   VendorBillQuery,
+  VendorBillTransitionInput,
   VendorBillUpdate,
 } from "./types";
 
@@ -38,12 +39,15 @@ export interface PaymentsApi {
   cancelForward(id: string, body: ForwardCancel, version: number): Promise<ForwardContract>;
   /** Take a utilisation back (the amount returns to the contract's balance); the reason is required. */
   undoForwardUtilisation(id: string, utilisationId: string, reason: string, version: number): Promise<ForwardContract>;
-  // CST-01/02 `// MOCK: /vendor-bills`
+  // CST-01/02 `/vendor-bills` (create, update, archive and transition are real in http mode)
   vendorBills(query?: VendorBillQuery): Promise<Page<VendorBill>>;
   vendorBill(id: string): Promise<VendorBill>;
   createVendorBill(body: VendorBillCreate, opts?: WriteOptions): Promise<VendorBill>;
   updateVendorBill(id: string, body: VendorBillUpdate, version: number): Promise<VendorBill>;
   archiveVendorBill(id: string, version: number): Promise<VendorBill>;
+  // --- #79
+  transitionVendorBill(id: string, body: VendorBillTransitionInput, version: number): Promise<VendorBill>;
+  // --- end #79
   // MRG-01 `// MOCK: GET /shipments/{id}/margin`
   shipmentMargin(shipmentId: string): Promise<ShipmentMargin>;
 }

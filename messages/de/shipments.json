@@ -974,6 +974,8 @@
     "noCosts": "Noch keine Kosten erfasst.",
     "notCosted": "Nicht kalkuliert",
     "notBilled": "Nicht abgerechnet",
+    "totalsBase": "Summe in {currency}",
+    "unconverted": "Für einige Beträge liegt kein Wechselkurs vor; sie sind in den Summen nicht enthalten.",
     "over": "Über",
     "under": "Unter",
     "same": "Wie kalkuliert",
@@ -986,7 +988,10 @@
       "insurance": "Versicherung",
       "inspection": "Prüfung",
       "bank_charges": "Bankgebühren",
-      "other": "Sonstiges"
+      "other": "Sonstiges",
+      "port": "Hafengebühren",
+      "transport": "Transport",
+      "product_cost": "Produktkosten"
     },
     "marginCosted": "Marge wie kalkuliert",
     "marginActual": "Marge bisher",

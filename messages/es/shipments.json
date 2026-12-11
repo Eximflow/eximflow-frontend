@@ -974,6 +974,8 @@
     "noCosts": "Aún no hay costos registrados.",
     "notCosted": "Sin presupuestar",
     "notBilled": "Sin facturar",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Algunos importes no tienen tipo de cambio y no están incluidos en los totales.",
     "over": "Por encima",
     "under": "Por debajo",
     "same": "Según lo presupuestado",
@@ -986,7 +988,10 @@
       "insurance": "Seguro",
       "inspection": "Inspección",
       "bank_charges": "Gastos bancarios",
-      "other": "Otros"
+      "other": "Otros",
+      "port": "Gastos portuarios",
+      "transport": "Transporte",
+      "product_cost": "Costo del producto"
     },
     "marginCosted": "Margen presupuestado",
     "marginActual": "Margen hasta ahora",
