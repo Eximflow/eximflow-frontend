@@ -315,6 +315,7 @@
     "on": "Plans and proposes; anything outward waits for approval unless you allowed it."
   },
   "approvals": {
+    "outOfDate": "Out of date",
     "title": "Waiting for you",
     "empty": "Nothing is waiting for you.",
     "emptyHint": "New suggestions from AI appear here as they come in.",
@@ -510,7 +511,8 @@
       "demotedToast": "{automation}: \"{action}\" will now always ask before sending",
       "reported": "Thanks, reported as wrong.",
       "demotedToastTo": "{automation}: \"{action}\" to {recipient} will now always ask before sending"
-    }
+    },
+    "outOfDateInSet": "{count, plural, one {# document inside an attached set is out of date} other {# documents inside an attached set are out of date}}"
   },
   "runs": {
     "title": "AI runs",
