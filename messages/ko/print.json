@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "인쇄 양식",
+      "subtitle": "무역 문서 20종을 A4 또는 Letter 용지에 7개 언어로 인쇄할 수 있습니다.",
+      "search": "양식 또는 PRN 번호 검색",
+      "searchLabel": "양식 검색",
+      "previewIn": "미리보기 언어",
+      "all": "전체",
+      "count": "{count, plural, other {양식 #개}}",
+      "samples": "{count, plural, other {샘플 #개}}",
+      "open": "{title} 열기",
+      "emptyTitle": "“{query}”에 맞는 양식이 없습니다",
+      "emptyBody": "“송장”처럼 문서 이름을 입력하거나, PRN-04처럼 화면 번호 또는 국가를 입력해 보세요.",
+      "clear": "검색 지우기",
+      "pages": "페이지마다 머리글을 반복하고 합계를 이월합니다",
+      "back": "문서",
+      "groupLabel": "문서 그룹"
+    },
+    "group": {
+      "sales": "판매",
+      "shipping": "선적",
+      "bank": "은행",
+      "compliance": "규정 준수"
+    },
+    "preview": {
+      "back": "전체 양식",
+      "language": "문서 언어",
+      "paper": "용지",
+      "zoom": "확대/축소",
+      "zoomIn": "확대",
+      "zoomOut": "축소",
+      "fit": "너비에 맞추기",
+      "print": "인쇄 또는 PDF 저장",
+      "printShort": "인쇄",
+      "sample": "샘플",
+      "pages": "{count, plural, other {#페이지}}",
+      "buyerLanguage": "바이어 언어",
+      "loading": "문서를 준비하는 중…",
+      "notFoundTitle": "이 문서는 존재하지 않습니다",
+      "notFoundBody": "더 새로운 버전으로 교체되었을 수 있습니다. 양식 목록을 열어 다른 문서를 선택하세요.",
+      "forbiddenTitle": "역할에 따라 숨겨져 있습니다",
+      "forbiddenBody": "현재 역할로는 이 문서를 열 수 없습니다. 워크스페이스 관리자에게 문서 접근 권한을 요청하세요.",
+      "errorTitle": "문서를 불러올 수 없습니다",
+      "errorBody": "문서 서비스가 응답하지 않습니다. 연결 상태를 확인한 뒤 다시 시도하세요.",
+      "retry": "다시 시도",
+      "unknownKindTitle": "“{kind}”라는 인쇄 양식은 없습니다",
+      "shortcuts": "단축키: + 및 − 확대/축소, 0 너비에 맞춤, P 인쇄",
+      "rtl": "오른쪽에서 왼쪽으로"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter"
+    }
+  },
+  "kinds": {
+    "quotation": "견적서",
+    "proforma-invoice": "견적송장",
+    "purchase-order": "발주서",
+    "commercial-invoice": "상업송장",
+    "packing-list": "포장명세서",
+    "shipping-instructions": "선적지시서",
+    "vgm": "VGM 신고서",
+    "bill-of-exchange": "환어음",
+    "bank-covering-letter": "은행 송부장",
+    "beneficiary-certificate": "수익자 증명서",
+    "shipment-advice": "선적 통지서",
+    "certificate-of-origin": "원산지증명서 데이터",
+    "non-hazardous-declaration": "비위험물 신고서",
+    "cha-authority": "관세사 위임장",
+    "dg-declaration": "위험물 신고서",
+    "insurance-declaration": "보험 신고서",
+    "certificate-of-analysis": "분석성적서",
+    "customs-invoice": "세관송장",
+    "labels": "라벨 및 선적 화인",
+    "bank-letter": "은행 서신"
+  },
+  "doc": {
+    "page": "{pages}페이지 중 {page}페이지",
+    "yes": "예",
+    "no": "아니요",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "번호",
+      "date": "날짜",
+      "buyer": "바이어",
+      "supplier": "공급업체",
+      "consignee": "수하인",
+      "notify": "통지처",
+      "sameAsConsignee": "수하인과 동일",
+      "shipper": "송하인",
+      "preparedFor": "작성 대상",
+      "deliverTo": "배송지",
+      "deliveryDate": "납품일",
+      "vendor": "판매자(수출자)",
+      "purchaser": "구매자",
+      "terms": "조건",
+      "incoterm": "인코텀즈",
+      "payment": "결제 조건",
+      "validUntil": "유효 기한",
+      "leadTime": "리드타임",
+      "mode": "운송 방식",
+      "pol": "선적항",
+      "pod": "양하항",
+      "finalDestination": "최종 목적지",
+      "vessel": "선박 / 항차",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "선하증권",
+      "booking": "부킹 번호",
+      "carrier": "운송사",
+      "countryOfOrigin": "원산지국",
+      "countryOfDestination": "목적지국",
+      "currency": "통화",
+      "packages": "포장 수",
+      "netWeight": "순중량",
+      "grossWeight": "총중량",
+      "marks": "화인 및 번호",
+      "containers": "컨테이너",
+      "amount": "금액",
+      "amountInWords": "금액(문자)",
+      "bankDetails": "결제용 은행 정보",
+      "lcBeneficiary": "신용장 개설용",
+      "termsConditions": "거래 조건",
+      "declarations": "선언 사항"
+    },
+    "ref": {
+      "buyerPo": "바이어 주문서",
+      "enquiry": "귀사 문의",
+      "shippingBill": "수출신고서",
+      "lc": "신용장",
+      "policy": "포괄보험증권",
+      "supplierQuote": "귀사 견적",
+      "commercialInvoice": "상업송장",
+      "shipment": "선적"
+    },
+    "mode": {
+      "sea": "해상",
+      "air": "항공",
+      "road": "육상",
+      "rail": "철도"
+    },
+    "col": {
+      "description": "화물 설명",
+      "hs": "HS 코드",
+      "origin": "원산지",
+      "quantity": "수량",
+      "unitPrice": "단가 {currency}",
+      "amount": "금액 {currency}",
+      "packages": "포장 수",
+      "batch": "배치",
+      "netKg": "순중량 kg",
+      "grossKg": "총중량 kg",
+      "cbm": "CBM",
+      "container": "컨테이너",
+      "type": "유형",
+      "seal": "씰"
+    },
+    "table": {
+      "carriedForward": "이월",
+      "broughtForward": "전기 이월",
+      "continued": "계속",
+      "empty": "이 문서에는 품목이 없습니다"
+    },
+    "charge": {
+      "freight": "운임",
+      "insurance": "보험료",
+      "packing": "포장비",
+      "discount": "할인",
+      "handling": "취급료",
+      "tax": "세금",
+      "advance": "선지급액"
+    },
+    "total": {
+      "subtotal": "소계",
+      "total": "합계{incoterm}",
+      "balance": "선적 시 잔금",
+      "quantity": "총 수량"
+    },
+    "bank": {
+      "beneficiary": "수익자",
+      "bank": "은행",
+      "account": "계좌 번호",
+      "routing": "라우팅 코드",
+      "intermediary": "중개 은행",
+      "advisingBank": "통지은행"
+    },
+    "sign": {
+      "for": "{company} 대표",
+      "seal": "회사 직인",
+      "placeDate": "{place}, {date}",
+      "placeDateLabel": "작성 장소 및 날짜"
+    },
+    "note": {
+      "quotation": "이 견적서는 {date}까지 유효합니다. 가격은 위 조건을 따릅니다.",
+      "proforma": "선급금 지급과 수입 절차를 위한 견적송장입니다. {date}까지 유효합니다. 관세 납부 요청이 아닙니다.",
+      "purchaseOrder": "송장, 납품서 및 모든 포장에 {number}을(를) 기재하세요."
+    },
+    "letter": {
+      "to": "수신",
+      "attn": "담당: {name}",
+      "salutation": "존경하는 귀사 담당자님께,"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, other {#개 포장}}"
+    },
+    "si": {
+      "subtitle": "{carrier} 앞",
+      "blInstructions": "선하증권 발행 지시",
+      "blType": "문서",
+      "bl": {
+        "original": "선하증권 원본",
+        "seaway": "해상화물운송장",
+        "telex": "서렌더(Telex release)"
+      },
+      "originals": "원본 및 사본",
+      "originalsCopies": "원본 {originals}부, 사본 {copies}부",
+      "freight": "운임",
+      "freightPrepaid": "선불",
+      "freightCollect": "착불",
+      "payableAt": "지급 장소",
+      "goods": "포장 수와 종류, 화물 설명",
+      "special": "특별 지시 사항",
+      "note": "각 칸을 표시된 그대로 정확히 인쇄하세요. 원본을 발행하기 전에 선하증권 초안을 승인받으세요."
+    },
+    "vgm": {
+      "subtitle": "SOLAS 제VI장 규칙 2에 따른 검증 총중량",
+      "method": "계량 방법",
+      "method1": "방법 1",
+      "method2": "방법 2",
+      "method1Detail": "적입이 끝난 컨테이너를 교정된 장비로 계량했습니다.",
+      "method2Detail": "모든 포장과 화물의 무게를 재어 컨테이너 자중에 더했습니다.",
+      "cargo": "화물 kg",
+      "tare": "자중 kg",
+      "vgm": "VGM kg",
+      "maxGross": "최대 총중량 kg",
+      "weighbridge": "계량",
+      "station": "계량소",
+      "certificate": "계량 증명서",
+      "weighed": "계량일",
+      "statement": "{company}은(는) 위에 기재된 검증 총중량이 SOLAS 제VI장 규칙 2에 따라 산출되었으며 정확함을 선언합니다.",
+      "signatory": "송하인의 권한 있는 서명자"
+    },
+    "advice": {
+      "subject": "송장 {invoice}에 대한 선적 통지",
+      "subjectInsurer": "포괄보험증권 {policy}에 따른 선적 신고, 송장 {invoice}",
+      "body": "송장 {invoice}의 화물을 아래와 같이 선적했음을 알려드립니다. 선적서류는 합의된 경로로 이어서 보내드리겠습니다.",
+      "bodyInsurer": "포괄보험증권 {policy}에 따라 선적일부터 보험 적용을 받을 아래 선적을 신고합니다. 송장 {invoice}을(를) 첨부합니다.",
+      "goods": "화물",
+      "invoiceValue": "송장 금액",
+      "closing": "통관을 준비해 주시고, 도착 시 하자가 있으면 알려주세요. 거래해 주셔서 감사합니다."
+    },
+    "tenor": {
+      "sight": "일람출급",
+      "days-after-sight": "일람 후 {days}일",
+      "days-after-bl": "선하증권 일자 후 {days}일",
+      "days-after-invoice": "송장 일자 후 {days}일"
+    },
+    "boe": {
+      "first": "제1 환어음 (제2 환어음 미지급 시 유효)",
+      "second": "제2 환어음 (제1 환어음 미지급 시 유효)",
+      "firstOf": "제1 환어음",
+      "secondOf": "제2 환어음",
+      "exchangeFor": "환어음 금액",
+      "body": "{tenor} 본 {copy}에 대하여 {payee} 또는 그 지시인에게 {amount}을(를) 지급하여 주십시오.",
+      "value": "대가를 받았습니다.",
+      "drawnUnder": "{bank}이(가) 발행한 {date}자 신용장 {lc}에 따라 발행됨.",
+      "invoice": "송장 {invoice}에 대하여.",
+      "drawee": "지급인",
+      "tenor": "만기",
+      "drawer": "발행인: {company}",
+      "footnote": "두 장을 한 세트로 발행하며, 한 장만 지급합니다."
+    },
+    "collection": {
+      "lc": "신용장에 따른 매입",
+      "dp": "지급인도(D/P)",
+      "da": "인수인도(D/A)"
+    },
+    "cover": {
+      "subject": "{route}: 송장 {invoice} ({amount})",
+      "bodyLc": "신용장 {lc}에 따라 발행된 아래 서류를 동봉하오니, 매입하시고 지시에 따라 대금을 입금해 주시기 바랍니다.",
+      "bodyCollection": "{route} 방식의 추심을 위해 아래 서류를 동봉하오니, 이하 지시에 따라 추심은행에 송부해 주시기 바랍니다.",
+      "collectingBank": "추심은행",
+      "creditAccount": "입금 계좌",
+      "document": "서류",
+      "originals": "원본",
+      "copies": "사본",
+      "totalDocs": "{count, plural, other {서류 #건}}",
+      "instructions": "지시 사항",
+      "rules": "규칙",
+      "ucp": "신용장통일규칙(UCP, ICC 간행물 제600호)에 따릅니다.",
+      "urc": "추심통일규칙(URC, ICC 간행물 제522호)에 따릅니다."
+    },
+    "docs": {
+      "billOfExchange": "환어음",
+      "commercialInvoice": "상업송장",
+      "packingList": "포장명세서",
+      "billOfLading": "선하증권",
+      "certificateOfOrigin": "원산지증명서",
+      "insuranceCertificate": "보험증명서",
+      "beneficiaryCertificate": "수익자 증명서",
+      "certificateOfAnalysis": "분석성적서"
+    },
+    "instr": {
+      "negotiate": "신용장 조건에 따라 서류를 매입하고, 그 조건대로 상환을 청구하십시오.",
+      "discrepancies": "하자를 발견하면 서류를 보내기 전에 저희에게 연락하십시오. 저희 동의 없이 유보부로 매입하지 마십시오.",
+      "release-dp": "대금을 지급받은 후에만 지급인에게 서류를 인도하십시오.",
+      "protest-no": "미지급 시 거절 증서를 작성하지 마십시오. 사유와 함께 SWIFT로 알려주십시오.",
+      "advise-swift": "지급 또는 미지급 여부를 SWIFT로 알려주십시오.",
+      "storage": "도착 시 저희 지시 없이 화물을 창고에 보관하거나 보험에 가입하지 마십시오.",
+      "charges-drawee": "저희 국가 외에서 발생하는 비용은 지급인 부담입니다.",
+      "charges-drawer": "모든 비용은 저희가 부담합니다.",
+      "credit": "대금을 저희 계좌 {account}에 입금하십시오."
+    },
+    "cert": {
+      "heading": "수익자 증명서",
+      "intro": "신용장 {lc}의 수익자인 {company}은(는) 다음을 증명합니다:",
+      "applicant": "개설의뢰인",
+      "lcDate": "발행일",
+      "issuingBank": "개설은행",
+      "docs-sent": "선적 후 {days}일 이내에 비유통 선적서류 1부를 특송으로 {applicant}에게 발송하였습니다.",
+      "origin": "화물은 {country} 원산지입니다.",
+      "packing": "화물은 해상 운송에 적합한 새롭고 수출에 알맞은 포장재로 포장되어 있습니다.",
+      "advice-insurer": "선적 후 {days}일 이내에 선적 통지를 개설의뢰인의 보험사에 보냈습니다.",
+      "vessel-age": "운송 선박의 선령은 {years}년을 넘지 않습니다.",
+      "labels": "각 포장에는 주문 번호, 순중량 및 총중량이 표시되어 있습니다."
+    },
+    "bankLetter": {
+      "account": "저희 계좌",
+      "field": "항목",
+      "from": "현재 내용",
+      "to": "다음으로 정정 요청",
+      "enclosures": "첨부 서류",
+      "closing": "조속한 처리를 요청드리며, 협조에 감사드립니다.",
+      "realisation-extension": {
+        "title": "수출대금 수취 기간 연장 요청",
+        "ref": "수출신고서 및 송장",
+        "subject": "수출대금 수취 기간 연장: {sb}, 송장 {invoice}",
+        "body": "{sbDate}자 {sb}에 따른 수출대금 {amount}(송장 {invoice}, 바이어 {buyer})의 수취 기한은 {due}입니다. {newDate}까지 기간 연장을 요청드립니다.",
+        "reason": "바이어가 대금 지급을 확인했으나 목적지 항구의 지연으로 시간이 더 필요합니다. 바이어의 확인서를 첨부합니다.",
+        "enclosures": "수출신고서 및 송장 사본; 대금 지급을 확인하는 바이어의 서신; 미결제 내역서."
+      },
+      "write-off": {
+        "title": "미수취 금액 대손 처리 요청",
+        "ref": "수출신고서 및 송장",
+        "subject": "{sb}에 따른 미수취 금액 {amount}의 대손 처리, 송장 {invoice}",
+        "body": "{sbDate}자 {sb}에 따른 송장 {invoice}(총액 {total}) 중 바이어 {buyer}이(가) {amount}({percent}%)를 제외하고 지급했습니다. 이 금액의 대손 처리를 요청드립니다.",
+        "reason": "부족분은 바이어와 합의한 품질 클레임에서 발생했으며, 합의서와 증빙 문서를 첨부합니다.",
+        "enclosures": "수출신고서 및 송장 사본; 품질 클레임 및 합의서; 수취 금액에 대한 은행 수출대금 수취 증명서."
+      },
+      "lc-amendment": {
+        "title": "신용장 조건 변경 요청",
+        "ref": "신용장",
+        "subject": "신용장 {lc} 조건 변경, 개설의뢰인 {applicant}",
+        "body": "표에 나온 대로 신용장 {lc}의 조건을 변경하도록 개설은행에 요청해 주십시오. 그 밖의 조건은 변경 없이 유지됩니다.",
+        "reason": "선박 일정이 변경되어 개설의뢰인이 새 일정에 동의했습니다.",
+        "enclosures": "개설의뢰인의 변경 동의서; 변경된 선박 일정표."
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · {body} 신청용",
+      "exporter": "수출자",
+      "scheme": "제도",
+      "issuingBody": "발급 기관",
+      "criterion": "원산지 기준",
+      "invoice": "송장",
+      "declaration": "아래 서명인은 위에 기재된 화물이 {origin} 원산지이며, {destination} 수출에 필요한 원산지 요건을 충족함을 선언합니다.",
+      "note": "{body} 신청을 위한 데이터 시트입니다. 원산지증명서가 아닙니다."
+    },
+    "nonhaz": {
+      "intro": "{company}은(는) 아래 화물에 대해 다음을 선언합니다:",
+      "product": "제품",
+      "cas": "CAS 번호",
+      "packing": "포장",
+      "statement1": "이 화물은 IMDG 코드, IATA 위험물 규정 또는 ADR에 따른 위험물로 분류되지 않으며, 해당 규정의 적용을 받지 않습니다.",
+      "statement2": "이 화물은 인화성, 독성, 부식성, 방사성, 폭발성 또는 산화성이 없으며, 일반적인 취급과 운송에 안전합니다.",
+      "statement3": "안전보건자료는 요청 시 제공합니다. 이 선언에 대한 책임은 저희에게 있습니다."
+    },
+    "cha": {
+      "licence": "관세사 자격 번호",
+      "station": "세관 관할",
+      "subject": "선적 {shipment}의 통관 업무 위임",
+      "body": "저희 {company}은(는) {broker}이(가) 위 선적과 관련하여 {station} 세관 당국 앞에서 저희를 대신해 다음 업무를 수행하도록 위임합니다.",
+      "scope": "위임 업무",
+      "validity": "이 위임은 서면으로 먼저 철회하지 않는 한 {date}까지 유효합니다.",
+      "responsibility": "저희가 제공하는 문서와 정보가 사실이고 완전함을 확인하며, 이에 대한 책임은 저희에게 있습니다.",
+      "accepted": "{broker}이(가) 수락함",
+      "brokerSign": "관세사 서명 및 직인"
+    },
+    "scope": {
+      "file": "저희를 대신하여 수출신고서와 관련 문서를 신고합니다.",
+      "examine": "화물 검사에 참석하고 검사 보고서에 서명합니다.",
+      "duty": "관세, 부과금 및 비용을 납부하며, 저희가 영수증과 함께 상환합니다.",
+      "drawback": "관세 환급 및 수출 인센티브를 청구합니다.",
+      "liaise": "운송사, 터미널 및 항만 당국과 연락을 맡습니다.",
+      "collect": "수출신고필증 사본과 수출 허가(LEO) 지시서를 수령합니다."
+    },
+    "dg": {
+      "subtitle": "복합운송 위험물 신고서 (IMDG 코드 5.4)",
+      "un": "UN 번호",
+      "properName": "정식 운송명",
+      "class": "등급",
+      "pg": "포장등급(PG)",
+      "flashPoint": "인화점",
+      "weights": "순중량 / 총중량 kg",
+      "marinePollutant": "해양오염물질",
+      "limitedQuantity": "소량 위험물",
+      "emergency": "24시간 비상 연락처",
+      "shipperDeclaration": "송하인 선언",
+      "shipperText": "본 화물의 내용은 위에 정식 운송명으로 완전하고 정확하게 기재되어 있으며, 적용되는 국제 및 국내 정부 규정에 따라 분류, 포장, 표시 및 라벨링이 되어 있고 운송에 적합한 상태임을 선언합니다.",
+      "packingCertificate": "컨테이너 적입 증명서",
+      "packingText": "위에 기재된 화물은 IMDG 코드의 규정에 따라 컨테이너에 포장 또는 적재되었음을 선언합니다.",
+      "handling": "취급",
+      "handlingText": "열 및 발화원에서 멀리 두십시오. IMDG 분리 기준표에 따라 적재하십시오."
+    },
+    "ins": {
+      "subtitle": "포괄보험증권 {policy}에 따른 신고",
+      "insurer": "보험사",
+      "policy": "포괄보험증권",
+      "declaration": "신고 번호",
+      "insured": "피보험자",
+      "subject": "피보험 목적물",
+      "invoiceValue": "송장 금액",
+      "sumInsured": "보험금액(송장 금액 + {uplift}%)",
+      "clauses": "약관",
+      "claimsPayable": "보험금 지급지",
+      "statement": "이 신고는 포괄보험증권 {policy}에 따라 이루어지며, 그 약관의 적용을 받습니다."
+    },
+    "coa": {
+      "product": "제품",
+      "manufactured": "제조일",
+      "expiry": "재시험 / 유효기한",
+      "parameter": "항목",
+      "method": "시험 방법",
+      "unit": "단위",
+      "spec": "규격",
+      "result": "결과",
+      "verdict": "판정",
+      "pass": "적합",
+      "fail": "규격 이탈",
+      "conforms": "적합",
+      "deviates": "부적합",
+      "statement": "배치 {batch}은(는) 위 규격에 따라 시험되었으며 모든 면에서 적합합니다.",
+      "statementFail": "배치 {batch}은(는) 규격 이탈로 표시된 항목에서 규격에 적합하지 않습니다. 출고에는 바이어의 서면 승인이 필요합니다.",
+      "analyst": "분석자",
+      "qc": "품질관리",
+      "approved": "출고 승인"
+    },
+    "customs": {
+      "titleCA": "캐나다 세관송장",
+      "subtitle": "{country} 수입을 위한 가격 신고서",
+      "valuation": "과세 가격 평가",
+      "relatedParties": "판매자와 구매자가 특수관계인입니까?",
+      "includedInPrice": "지불된 가격에 포함됨",
+      "transport": "수입지까지의 운송비",
+      "insurance": "보험료",
+      "commissions": "구매 수수료 이외의 수수료",
+      "royalties": "로열티 및 라이선스 비용",
+      "certify": "이 송장이 실제 지불되었거나 지불될 가격을 나타내며, 모든 세부 사항이 사실이고 정확함을 증명합니다."
+    },
+    "labels": {
+      "subtitle": "화물 내 {count, plural, other {포장 #개}}",
+      "package": "포장",
+      "product": "제품",
+      "net": "순중량",
+      "gross": "총중량",
+      "dims": "치수",
+      "handling": {
+        "fragile": "깨지기 쉬움",
+        "this-way-up": "이 면을 위로",
+        "keep-dry": "습기 주의",
+        "no-hooks": "갈고리 사용 금지"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "이 송장이 기재된 화물의 실제 가격을 나타내며, 모든 세부 사항이 사실이고 정확함을 증명합니다."
+    },
+    "in": {
+      "lut": "보증서(LUT, ARN {arn}, {lutDate}자)에 따라 통합 세금(IGST)을 납부하지 않고 수출하는 공급입니다.",
+      "igst": "통합 세금(IGST)을 납부하고 수출하는 공급입니다. IGST 환급을 청구할 예정입니다.",
+      "rodtep": "수출 상품에 대한 관세 및 세금 환급(RoDTEP) 제도에 따라 보상을 청구할 예정입니다."
+    },
+    "eu": {
+      "vat-export": "지침 2006/112/EC 제146조에 따라 부가세가 면제되는 수출 공급입니다.",
+      "origin-rex": "이 문서가 다루는 제품의 등록 수출자(등록 번호 {rex})는, 별도로 명확히 표시된 경우를 제외하고, 이 제품들이 {origin} 특혜 원산지임을 선언합니다."
+    },
+    "us": {
+      "ear": "이 품목은 미국 정부의 통제를 받으며, 미국 법에 따라 최종 수하인이 사용할 최종 목적지 국가로만 수출이 허가되어 있습니다. 허가 없이 다른 국가나 제3자에게 재판매, 양도 또는 처분할 수 없습니다."
+    },
+    "ae": {
+      "zero-rated": "UAE 부가세법에 따른 재화의 영세율 수출입니다. 공급자 TRN {trn}."
+    },
+    "vn": {
+      "vat-zero": "부가세 0%가 적용되는 수출 화물입니다. 세무 코드(MST) {mst}."
+    },
+    "br": {
+      "export-exempt": "IPI, PIS 및 COFINS가 면제되는 수출 거래이며, ICMS 대상 밖입니다."
+    },
+    "ke": {
+      "zero-rated": "부가가치세법에 따른 영세율 수출 공급입니다. KRA PIN {pin}."
+    }
+  }
+}
