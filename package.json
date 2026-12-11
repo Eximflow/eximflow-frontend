@@ -40,6 +40,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
+    "@formatjs/icu-messageformat-parser": "3.5.23",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
