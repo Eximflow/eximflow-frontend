@@ -36,7 +36,7 @@ test("picks the preselected preferential form with a criterion and drafts the ce
   expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
   await noHorizontalScroll(page);
   await criterion.click();
-  await page.getByRole("option", { name: "WO" }).click();
+  await page.getByRole("option", { name: "WO", exact: true }).click();
   await drawer.getByRole("button", { name: "Create certificate" }).click();
 
   const row = section.getByTestId("origin-row").filter({ hasText: "India-Korea CEPA" });
