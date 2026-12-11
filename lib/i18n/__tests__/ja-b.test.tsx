@@ -355,6 +355,8 @@ describe("AC3 the parties list and the LC record headers render in Japanese", ()
 
 describe("AC4 the loader registry ships every ja namespace of part B", () => {
   it("LOADERS.ja has the nine trade namespaces", () => {
-    expect(Object.keys(LOADERS.ja ?? {}).sort()).toEqual([...NAMESPACES].sort());
+    // Other parts (A, C) also register ja namespaces; part B must ship all nine of its own.
+    const registered = Object.keys(LOADERS.ja ?? {});
+    for (const ns of NAMESPACES) expect(registered).toContain(ns);
   });
 });
