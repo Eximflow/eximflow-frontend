@@ -385,12 +385,4 @@ describe("fix round (review of #144)", () => {
     await userEvent.click(settleButton());
     await screen.findByText("Drafted payment to Sales representative: USD 475.00");
   });
-
-  it("mutes rows that are not owed", async () => {
-    serve([accrual(1), accrual(2, { status: "settled" })]);
-    render();
-    await screen.findByText("SO-26-0041");
-    expect(rowOf("SO-26-0042").className).toMatch(/text-ink-4/);
-    expect(rowOf("SO-26-0041").className).not.toMatch(/text-ink-4/);
-  });
 });

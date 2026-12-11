@@ -147,7 +147,6 @@ export function CommissionsScreen() {
         hasMore={accruals.hasMore}
         loadingMore={accruals.isLoadingMore}
         onLoadMore={accruals.loadMore}
-        rowMuted={(r) => r.status !== "accrued"}
         persistKey="money-commissions"
       />
     </ListPage>
