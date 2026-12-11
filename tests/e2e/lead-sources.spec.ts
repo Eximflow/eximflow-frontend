@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * LEAD-01 lead sources (#150), mock mode: list and states, add a source (token mode warns, the intake URL and the
  * signing secret are shown once), preset fills the field mapping, rotate shows a new secret once, edit, archive,
- * the viewer's no-access state, and the 390 px phone layout.
+ * a viewer blocked by the shell, and the 390 px phone layout.
  */
 
 /** DataTable shows cards, not rows, below the 900 px shell breakpoint. */
@@ -122,11 +122,13 @@ test.describe("Lead sources (LEAD-01)", () => {
     await expect(sourceRow(page, "Main website form")).toHaveCount(0);
   });
 
-  test("a viewer (no settings:manage) gets the no-access state", async ({ page }) => {
+  test("a viewer (no settings:manage) cannot open the page: the shell says so and offers no way in", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/settings/lead-sources");
-    await expect(screen(page).getByText("You don't have access to this")).toBeVisible();
-    await expect(screen(page).getByRole("table")).toHaveCount(0);
+    // The nav item needs settings:manage, so the shell blocks the route before the screen (its own no-access state,
+    // for a role that reaches it some other way, is covered by the unit test).
+    await expect(page.getByRole("heading", { level: 1, name: "Your role can’t open this page" })).toBeVisible();
+    await expect(screen(page)).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Add lead source" })).toHaveCount(0);
   });
 
