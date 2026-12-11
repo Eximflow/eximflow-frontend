@@ -7,8 +7,9 @@ import { ApiError } from "@/lib/api/core/errors";
 import { currentDemo } from "@/lib/auth/demo";
 import { MOCK_OPERATORS, OPS_WORKSPACES, dayOf, daysBetween, funnelOf, utcDay, type WorkspaceFixture } from "./fixtures";
 import { OPERATOR_ONLY, STEP_UP_REQUIRED, emitStepUpRequired } from "./http";
+import { creditAccountFixtures, creditRateFixtures, creditRequestFixtures } from "./credits-fixtures";
 import { signupFixtures } from "./signups-fixtures";
-import type { InsightsQuery, OperatorRole, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
+import type { CreditRequestStatus, InsightsQuery, OperatorRole, OpsCreditAccount, OpsCreditChange, OpsCreditEntry, OpsCreditRates, OpsCreditRequest, OpsInsightsDetail, OpsInsightsList, OpsInsightsRefreshed, OpsInsightsRow, OpsOperator, OpsSignup, SignupApprovalSetting, SignupFilter, WeekCount, WorkspaceInsightsQuery } from "./types";
 
 export type OpsMockMe = "auto" | OperatorRole | "operator_only" | "step_up";
 export interface OpsMockState {
@@ -280,5 +281,159 @@ export const signupsMock = {
     signupsUnavailable();
     signupsMockCalls.push({ op: "decline", tenantId, body: { reason } });
     return mockResponse(decide(tenantId, (r) => ({ ...r, status: "declined", decided_at: fromNow(0), decision_note: reason, deletion_scheduled_for: fromNow(14 * 24 * HOUR) })));
+  },
+};
+
+/* ------------------------------------------------------------------ credits (OPS-03 / OPS-04, #265) */
+
+export interface CreditsMockState {
+  /** "empty": no requests anywhere; "error": every credits call fails with a 503. */
+  list: "data" | "empty" | "error";
+}
+const CREDITS_DEFAULT: CreditsMockState = { list: "data" };
+let creditsState: CreditsMockState = { ...CREDITS_DEFAULT };
+let creditRequests: OpsCreditRequest[] = creditRequestFixtures();
+let creditAccounts: OpsCreditAccount[] = creditAccountFixtures();
+let changeEntries = new Map<string, OpsCreditEntry>();
+/** Every credits write the mock got, in order (tests assert what was sent). */
+export const creditsMockCalls: { op: "grant" | "decline" | "change"; tenantId: string; requestId?: string; ifMatch?: string; idempotencyKey?: string; body: unknown }[] = [];
+
+export function setCreditsMock(next: Partial<CreditsMockState>): void {
+  creditsState = { ...creditsState, ...next };
+}
+
+export function resetCreditsMock(): void {
+  creditsState = { ...CREDITS_DEFAULT };
+  creditRequests = creditRequestFixtures();
+  creditAccounts = creditAccountFixtures();
+  changeEntries = new Map();
+  creditsMockCalls.length = 0;
+}
+
+/** Someone else resolves this request first (tests of 409 `credit_request_closed`). */
+export function resolveCreditRequestBehindBack(requestId: string): void {
+  creditRequests = creditRequests.map((r) => (r.id === requestId ? { ...r, status: "declined", resolved_at: fromNow(0), resolved_by_label: "EximFlow team", resolution_note: "Handled elsewhere.", version: r.version + 1 } : r));
+}
+
+/** Someone else changes this request without closing it (tests of 412). */
+export function bumpCreditRequestVersion(requestId: string): void {
+  creditRequests = creditRequests.map((r) => (r.id === requestId ? { ...r, version: r.version + 1 } : r));
+}
+
+function creditsUnavailable(): void {
+  if (creditsState.list === "error") throw new ApiError({ title: "Service unavailable", status: 503, detail: null });
+}
+
+function requireOperator(): void {
+  if (currentRole() !== "operator") throw problem(403, "Your role doesn't allow this.", OPERATOR_ONLY);
+}
+
+/** Credit amounts are decimals with at most 4 places: work in ten-thousandths so sums stay exact. */
+const toUnits = (s: string | number) => Math.round(Number(s) * 10_000);
+const fromUnits = (n: number) => (n / 10_000).toString();
+
+function accountOf(tenantId: string): OpsCreditAccount {
+  const a = creditAccounts.find((x) => x.workspace.tenant_id === tenantId);
+  if (!a) throw problem(404, "This workspace doesn't exist.", "workspace_not_found");
+  return a;
+}
+
+function stateOf(balance: number, credited: number): OpsCreditAccount["state"] {
+  if (balance <= 0) return "exhausted";
+  return balance < credited * 0.2 ? "low" : "ok";
+}
+
+/** Money in the balance after `delta` ten-thousandths, rewriting the account (and its latest ledger entry). */
+function postEntry(tenantId: string, kind: OpsCreditEntry["kind"], delta: number, reason: string | null): OpsCreditEntry {
+  const account = accountOf(tenantId);
+  const before = toUnits(account.balance ?? 0);
+  const after = before + delta;
+  if (after < 0) throw new ApiError({ title: "That would take the balance below 0.", status: 409, detail: "That would take the balance below 0.", details: { code: "credits_would_go_negative", balance: fromUnits(before) } });
+  const entry: OpsCreditEntry = {
+    id: `0190f0d4-7c1a-7000-e000-${String(1000 + creditsMockCalls.length + account.entries.length).padStart(12, "0")}`,
+    created_at: fromNow(0),
+    kind,
+    amount: fromUnits(delta),
+    balance_after: fromUnits(after),
+    unfunded: "0",
+    meter: null,
+    quantity: null,
+    feature: null,
+    reason,
+    actor_label: "EximFlow team",
+  };
+  const credited = toUnits(account.cycle_credited ?? 0) + (delta > 0 ? delta : 0);
+  creditAccounts = creditAccounts.map((a) =>
+    a.workspace.tenant_id === tenantId
+      ? { ...a, balance: fromUnits(after), cycle_credited: fromUnits(credited), state: stateOf(after, credited), entries: [entry, ...a.entries] }
+      : a,
+  );
+  return entry;
+}
+
+/** The order the API checks in: the request exists, then closed (409), then stale (412). */
+function openRequest(tenantId: string, requestId: string, version: number): OpsCreditRequest {
+  accountOf(tenantId);
+  const row = creditRequests.find((r) => r.id === requestId && r.workspace.tenant_id === tenantId);
+  if (!row) throw problem(404, "This request doesn't exist.", "credit_request_not_found");
+  if (row.status !== "open") throw problem(409, "Someone already resolved this request.", "credit_request_closed");
+  if (row.version !== version) throw problem(412, "This request changed. Reload and try again.", "precondition_failed");
+  return row;
+}
+
+function resolveRequest(row: OpsCreditRequest, patch: Partial<OpsCreditRequest>): OpsCreditRequest {
+  const balance = creditAccounts.find((a) => a.workspace.tenant_id === row.workspace.tenant_id)?.balance ?? row.balance_now;
+  const next: OpsCreditRequest = { ...row, ...patch, balance_now: balance, resolved_at: fromNow(0), resolved_by_label: "EximFlow team", version: row.version + 1 };
+  creditRequests = creditRequests.map((r) => (r.id === row.id ? next : r));
+  return next;
+}
+
+export const creditsMock = {
+  async listRequests(status: CreditRequestStatus = "open"): Promise<OpsCreditRequest[]> {
+    currentRole();
+    creditsUnavailable();
+    const rows = creditsState.list === "empty" ? [] : creditRequests.filter((r) => r.status === status);
+    // open: oldest first; answered: newest first
+    const time = (r: OpsCreditRequest) => Date.parse(status === "open" ? r.created_at : (r.resolved_at ?? r.created_at));
+    return mockResponse([...rows].sort((a, b) => (status === "open" ? time(a) - time(b) : time(b) - time(a))));
+  },
+  async grant(tenantId: string, requestId: string, version: number, body: { amount: string; note: string | null }): Promise<OpsCreditRequest> {
+    requireOperator();
+    creditsUnavailable();
+    creditsMockCalls.push({ op: "grant", tenantId, requestId, ifMatch: `"${version}"`, body });
+    const row = openRequest(tenantId, requestId, version);
+    const amount = toUnits(body.amount);
+    if (!(amount > 0)) throw problem(422, "Enter an amount above 0.", "validation_error");
+    const entry = postEntry(tenantId, "top_up", amount, body.note || `Top-up for ${row.reference}`);
+    return mockResponse(resolveRequest(row, { status: "granted", granted_amount: entry.amount, resolution_note: body.note }));
+  },
+  async decline(tenantId: string, requestId: string, version: number, note: string): Promise<OpsCreditRequest> {
+    requireOperator();
+    creditsUnavailable();
+    creditsMockCalls.push({ op: "decline", tenantId, requestId, ifMatch: `"${version}"`, body: { note } });
+    const row = openRequest(tenantId, requestId, version);
+    return mockResponse(resolveRequest(row, { status: "declined", resolution_note: note }));
+  },
+  async getAccount(tenantId: string): Promise<OpsCreditAccount> {
+    currentRole();
+    creditsUnavailable();
+    return mockResponse(accountOf(tenantId));
+  },
+  async change(tenantId: string, body: OpsCreditChange, idempotencyKey: string): Promise<OpsCreditEntry> {
+    requireOperator();
+    creditsUnavailable();
+    creditsMockCalls.push({ op: "change", tenantId, idempotencyKey, body });
+    const seen = changeEntries.get(`${tenantId}:${idempotencyKey}`);
+    if (seen) return mockResponse(seen);
+    const amount = toUnits(body.amount);
+    if ((body.kind === "top_up" && !(amount > 0)) || (body.kind === "adjustment" && amount === 0)) throw problem(400, "Enter an amount.", "invalid_credit_amount");
+    const entry = postEntry(tenantId, body.kind, amount, body.reason);
+    changeEntries.set(`${tenantId}:${idempotencyKey}`, entry);
+    return mockResponse(entry);
+  },
+  async rates(): Promise<OpsCreditRates> {
+    currentRole();
+    creditsUnavailable();
+    return mockResponse(creditRateFixtures());
   },
 };

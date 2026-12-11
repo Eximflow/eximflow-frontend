@@ -208,5 +208,136 @@
     "reason": "Motivo: {reason}",
     "alreadyDecided": "Esta alta ya se decidió.",
     "decisionFailed": "No se pudo guardar la decisión."
+  },
+  "credits": {
+    "title": "Créditos",
+    "intro": "Solicitudes de recarga de los espacios de trabajo y el saldo de créditos de IA de cada uno.",
+    "ratesLink": "Cómo se cuentan los créditos",
+    "cancel": "Cancelar",
+    "tabs": {
+      "label": "Estado de la solicitud",
+      "open": "Abiertas",
+      "granted": "Concedidas",
+      "declined": "Rechazadas"
+    },
+    "empty": {
+      "open": "No hay solicitudes en espera.",
+      "granted": "No hay solicitudes concedidas.",
+      "declined": "No hay solicitudes rechazadas."
+    },
+    "error": "No se pudieron cargar las solicitudes de créditos.",
+    "table": {
+      "label": "Solicitudes de créditos",
+      "reference": "Referencia",
+      "workspace": "Espacio de trabajo",
+      "reason": "Motivo",
+      "balances": "Saldo entonces / ahora",
+      "requestedBy": "Solicitada por",
+      "when": "Solicitada",
+      "actions": "Acciones",
+      "resolution": "Resultado"
+    },
+    "balances": "{then} entonces / {now} ahora",
+    "outcome": {
+      "granted": "Concedidos {amount} el {date}",
+      "declined": "Rechazada el {date}",
+      "note": "Nota: {note}"
+    },
+    "grant": {
+      "button": "Conceder",
+      "open": "Conceder créditos a {name}",
+      "title": "¿Conceder créditos a {name}?",
+      "body": "Los créditos se suman al saldo de inmediato.",
+      "amount": "Cantidad",
+      "amountHint": "Hasta {max}, con hasta 4 decimales.",
+      "amountInvalid": "Escribe una cantidad mayor que 0, hasta {max}, con hasta 4 decimales.",
+      "note": "Nota (opcional)",
+      "confirm": "Conceder",
+      "done": "{count, plural, one {{amount} crédito añadido} other {{amount} créditos añadidos}} a {name}."
+    },
+    "decline": {
+      "button": "Rechazar",
+      "open": "Rechazar la solicitud de {name}",
+      "title": "¿Rechazar la solicitud de {name}?",
+      "body": "Tu nota se guarda con la solicitud.",
+      "note": "Nota",
+      "noteRequired": "Escribe una nota.",
+      "confirm": "Rechazar",
+      "done": "Solicitud {reference} de {name} rechazada."
+    },
+    "conflict": {
+      "closed": "Otra persona ya resolvió esta solicitud.",
+      "stale": "Esta solicitud cambió. Recarga e inténtalo de nuevo.",
+      "failed": "No se pudo guardar la decisión."
+    },
+    "workspace": {
+      "back": "Todas las solicitudes de créditos",
+      "title": "Créditos",
+      "balance": "Saldo",
+      "state": "Estado",
+      "cycle": "Este ciclo",
+      "cycleStarted": "Desde el {date}",
+      "credited": "Abonados",
+      "used": "Usados",
+      "add": "Añadir créditos",
+      "deduct": "Descontar créditos",
+      "ledger": "Últimos movimientos",
+      "ledgerEmpty": "Aún no hay movimientos de créditos.",
+      "notMetered": "Este espacio de trabajo aún no está medido, así que no tiene saldo.",
+      "notFound": "Este espacio de trabajo no existe o se eliminó.",
+      "error": "No se pudieron cargar los créditos de este espacio de trabajo.",
+      "table": {
+        "label": "Libro de créditos",
+        "when": "Cuándo",
+        "kind": "Movimiento",
+        "amount": "Créditos",
+        "balanceAfter": "Saldo después",
+        "detail": "Detalle",
+        "by": "Por"
+      },
+      "kind": {
+        "grant": "Abono mensual",
+        "top_up": "Recarga",
+        "usage": "Uso",
+        "adjustment": "Ajuste",
+        "expiry": "Caducidad"
+      },
+      "unfunded": "{amount} sin cubrir",
+      "system": "Sistema"
+    },
+    "state": {
+      "not_metered": "Sin medición",
+      "ok": "Con créditos",
+      "low": "Quedan pocos",
+      "exhausted": "Agotados"
+    },
+    "change": {
+      "addTitle": "Añadir créditos a {name}",
+      "deductTitle": "Descontar créditos a {name}",
+      "addBody": "Los créditos se suman al saldo de inmediato.",
+      "deductBody": "Los créditos se restan del saldo de inmediato. El saldo no puede bajar de 0.",
+      "amount": "Cantidad",
+      "amountInvalid": "Escribe una cantidad mayor que 0, con hasta 4 decimales.",
+      "reason": "Motivo",
+      "reasonRequired": "Escribe un motivo.",
+      "addConfirm": "Añadir créditos",
+      "deductConfirm": "Descontar créditos",
+      "negative": "Eso dejaría el saldo por debajo de 0.",
+      "failed": "No se pudieron cambiar los créditos.",
+      "added": "{count, plural, one {{amount} crédito añadido} other {{amount} créditos añadidos}} a {name}.",
+      "deducted": "{count, plural, one {{amount} crédito descontado} other {{amount} créditos descontados}} a {name}."
+    },
+    "rates": {
+      "title": "Cómo se cuentan los créditos",
+      "back": "Créditos",
+      "intro": "Cada acción de IA gasta créditos según su medidor. Aquí las tarifas son solo de lectura.",
+      "label": "Tarifas de créditos",
+      "meter": "Medidor",
+      "perUnit": "Créditos por unidad",
+      "effective": "En vigor desde",
+      "note": "Nota",
+      "error": "No se pudieron cargar las tarifas de créditos.",
+      "empty": "Aún no hay tarifas."
+    }
   }
 }
