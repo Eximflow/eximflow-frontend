@@ -306,7 +306,6 @@
       "declarations": "Déclarations"
     },
     "showArchived": "Afficher les archivées",
-    "readOnly": "Seul un propriétaire ou un administrateur peut ajouter ou modifier des polices.",
     "emptyTitle": "Aucune police pour l’instant",
     "added": "Police {no} ajoutée",
     "saved": "Police {no} enregistrée",
@@ -435,7 +434,32 @@
       "emptyTitle": "Aucune déclaration",
       "empty": "Déclarez vos expéditions sous votre police d’abonnement avant leur départ.",
       "emptyFiltered": "Aucune déclaration ne correspond à ces filtres."
-    }
+    },
+    "readOnlyFinance": "Seules les personnes ayant accès à la finance peuvent ajouter ou modifier des polices et des déclarations.",
+    "estimate": "Estimation",
+    "estimateNote": "Ceci est une estimation. Les chiffres d’EximFlow la remplacent à l’enregistrement.",
+    "restorePolicy": "Restaurer la police",
+    "restoredToast": "Police {no} restaurée",
+    "reload": "Recharger",
+    "staleNote": "Quelqu’un d’autre a modifié cette déclaration. Rechargez pour voir sa version.",
+    "errors": {
+      "policy_terms_mismatch": "Les conditions de garantie ne correspondent pas au type de police : une police maritime exige des conditions maritimes, une police crédit des conditions de crédit.",
+      "policy_currency_mismatch": "Utilisez la devise de la police.",
+      "policy_no_taken": "Une autre police utilise déjà ce numéro de police.",
+      "policy_in_use": "Des déclarations ou des sinistres ouverts utilisent encore cette police : elle ne peut pas être archivée.",
+      "declaration_exists": "Cette expédition est déjà déclarée sous cette police.",
+      "policy_not_marine": "Les déclarations se font sous une police d’abonnement maritime.",
+      "policy_not_valid_on_date": "La date de départ est hors de la période de la police.",
+      "freight_required": "Saisissez le fret : l’Incoterm ne l’inclut pas.",
+      "declaration_currency_mismatch": "Déclarez dans la devise de la police.",
+      "certificate_no_required": "Saisissez le numéro de certificat émis par l’assureur.",
+      "declaration_transition_invalid": "La déclaration ne peut pas passer à cet état d’ici."
+    },
+    "overLimit": {
+      "per_shipment": "Au-dessus de la limite par expédition",
+      "annual": "Au-dessus de la limite annuelle"
+    },
+    "stalePolicyNote": "Quelqu’un d’autre a modifié cette police. Rechargez pour voir sa version."
   },
   "claims": {
     "title": "Réclamations",

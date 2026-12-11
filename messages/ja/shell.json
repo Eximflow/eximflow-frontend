@@ -44,6 +44,7 @@
     "salesOrders": "受注",
     "returns": "返品",
     "purchaseOrders": "発注書",
+    "openDemand": "未充足の所要量",
     "goodsReceipts": "入荷",
     "jobWork": "外注加工",
     "rfqs": "仕入先への見積依頼",

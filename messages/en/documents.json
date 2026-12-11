@@ -1513,7 +1513,26 @@
       "agreement_on_non_preferential": "Agreement applies to preferential certificates only. Clear it or switch the kind.",
       "origin_country_required": "Every line needs its country of origin.",
       "issued_before_applied": "The issue date can't be before the application date.",
-      "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first."
+      "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first.",
+      "origin_criterion_unknown": "That criterion is not on this form. Pick one from the list.",
+      "origin_criterion_required": "Every line of a statement on origin needs its origin criterion.",
+      "rex_number_required": "Add the company's REX number before making a statement on origin."
+    },
+    "preferential": {
+      "statementGroup": "Statement on origin (REX)",
+      "printsOnInvoice": "Prints on the commercial invoice",
+      "draftInvoice": "Draft commercial invoice",
+      "draftCertificate": "Draft certificate",
+      "leaveForWorksheet": "Leave for the origin worksheet",
+      "chooseCriterion": "Choose a criterion",
+      "worksheetLink": "Origin worksheet",
+      "criterionAllowed": "Use one of: {allowed}",
+      "criterionRequired": "Choose the origin criterion for this line.",
+      "addRex": "Add the REX number",
+      "changed": "Someone else changed this certificate. Reload to see the latest version.",
+      "reload": "Reload certificate",
+      "hsHeading": "HS heading",
+      "criterionLine": "Criterion (line {no})"
     }
   },
   "signatures": {

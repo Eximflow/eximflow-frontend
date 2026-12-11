@@ -132,8 +132,8 @@
       "description": "2단계 로그인, 세션, 로그인 방법, 데이터 지역"
     },
     "billing": {
-      "label": "결제 및 요금제",
-      "description": "요금제, 좌석, 사용량 및 청구서"
+      "label": "사용량 및 크레딧",
+      "description": "AI 크레딧, 이번 달 사용량 및 요청"
     },
     "purchasing": {
       "label": "구매",
@@ -324,7 +324,8 @@
       "scope": "적용 대상",
       "valid": "유효 기간",
       "status": "상태",
-      "print": "문서 인쇄"
+      "print": "문서 인쇄",
+      "entity": "법인"
     },
     "status": {
       "active": "사용 중",
@@ -341,13 +342,15 @@
       "issuer": "발급 기관",
       "scope": "적용 대상",
       "print": "견적송장 및 송장에 인쇄",
-      "notes": "메모"
+      "notes": "메모",
+      "entity": "법인"
     },
     "help": {
       "country": "보통 본국입니다. 해외 지점이나 창고가 있다면 다른 국가를 추가하세요.",
       "number": "증명서에 적힌 그대로 입력하세요. 공백은 제거됩니다.",
       "scope": "회사 전체가 아니라면 항구, 지점 또는 제품 그룹을 입력하세요.",
-      "print": "유효한 동안 무역 문서의 판매자 정보란에 표시됩니다."
+      "print": "유효한 동안 무역 문서의 판매자 정보란에 표시됩니다.",
+      "entity": "이 등록 정보가 속한 회사입니다."
     },
     "placeholders": {
       "issuer": "DGFT, IRS, FTA…",
@@ -368,7 +371,8 @@
       "title": "아직 등록 정보가 없습니다",
       "body": "국가 팩은 {names} 같은 번호를 요구합니다. 추가하면 문서에 인쇄됩니다.",
       "yourIds": "세금 및 무역 식별 번호"
-    }
+    },
+    "addRex": "REX 번호 추가"
   },
   "bank": {
     "intro": "바이어가 대금을 입금하는 계좌입니다. 통화마다 기본 계좌가 하나씩 있으며, 해당 통화의 견적송장과 송장에 인쇄됩니다.",
@@ -2226,6 +2230,75 @@
       "enabled": "리드 출처를 켰습니다",
       "disabled": "리드 출처를 껐습니다",
       "archived": "리드 출처를 보관했습니다"
+    }
+  },
+  "credits": {
+    "intro": "이 워크스페이스의 AI 크레딧: 남은 양, 사용 내역, 추가 요청 방법을 확인합니다.",
+    "earlyAccess": "얼리 액세스 기간 무료",
+    "amount": "{count, plural, other {크레딧 {value}}}",
+    "balance": {
+      "title": "잔액",
+      "left": "{amount} 남음",
+      "cycle": "이번 달 {amount} 중 · {date}에 초기화"
+    },
+    "state": {
+      "ok": "충분히 남았습니다",
+      "low": "곧 소진됩니다",
+      "exhausted": "모두 사용했습니다: 크레딧이 추가될 때까지 AI가 일시 중지됩니다. 직접 작업은 계속할 수 있습니다.",
+      "exhaustedContinues": "모두 사용했습니다: AI는 계속 실행되지만 초과 사용분은 충당되지 않습니다. 충당하려면 크레딧을 추가로 요청하세요.",
+      "notMetered": "이 워크스페이스에서는 아직 크레딧이 켜져 있지 않습니다."
+    },
+    "request": {
+      "button": "크레딧 추가 요청",
+      "waiting": "요청 {reference} 검토 대기 중"
+    },
+    "usage": {
+      "title": "이번 달 사용량",
+      "used": "{amount} 사용",
+      "byFeature": "기능별",
+      "byMeter": "미터별",
+      "share": "사용량의 {percent}",
+      "colMeter": "미터",
+      "colUsed": "사용량",
+      "colCredits": "크레딧",
+      "empty": "이번 달에는 아직 AI 사용 내역이 없습니다.",
+      "unfunded": "{amount} 충당되지 않음"
+    },
+    "rates": {
+      "title": "크레딧 계산 방식",
+      "body": "AI 작업마다 다음 요율로 크레딧이 사용됩니다.",
+      "perUnit": {
+        "page": "페이지당 {amount}",
+        "message": "메시지당 {amount}",
+        "draft": "초안당 {amount}",
+        "action": "작업당 {amount}",
+        "question": "질문당 {amount}",
+        "minute": "분당 {amount}",
+        "record_month": "레코드당 월 {amount}",
+        "call": "호출당 {amount}",
+        "container_month": "컨테이너당 월 {amount}"
+      }
+    },
+    "history": {
+      "title": "내역",
+      "label": "크레딧 내역",
+      "colDate": "날짜",
+      "colWhat": "내용",
+      "colChange": "변동",
+      "colBalance": "변동 후 잔액",
+      "empty": "아직 크레딧 변동이 없습니다.",
+      "loadMore": "더 보기"
+    },
+    "dialog": {
+      "title": "크레딧 추가 요청",
+      "body": "크레딧이 필요한 이유를 EximFlow 팀에 알려 주세요. 팀이 요청을 검토한 후 이메일로 안내합니다.",
+      "reason": "크레딧이 필요한 이유는 무엇인가요?",
+      "send": "요청 보내기",
+      "cancel": "취소",
+      "sent": "요청을 보냈습니다. EximFlow 팀이 검토한 후 이메일로 안내합니다.",
+      "open": "검토를 기다리는 요청이 이미 있습니다.",
+      "notEnabled": "이 워크스페이스에서는 아직 크레딧이 켜져 있지 않습니다.",
+      "required": "크레딧이 필요한 이유를 알려 주세요."
     }
   }
 }

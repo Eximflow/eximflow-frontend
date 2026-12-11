@@ -340,6 +340,75 @@
         "expired": "备注已过期",
         "cancelled": "备注已撤销"
       }
+    },
+    "check": {
+      "loading": "正在检查核对清单",
+      "reading": {
+        "title": "仍在读取核对清单",
+        "body": "我们仍在读取该文件，请稍后重试。"
+      },
+      "retry": "重试",
+      "notCompared": "尚未比对",
+      "compareAgain": "重新比对",
+      "manualHint": "对未能读取的值，请输入核对清单上的内容；检查会重新运行。",
+      "viewOnly": "你可以查看此核对清单；由具有交易写入权限的人员作出决定。",
+      "empty": {
+        "title": "暂无可比对的内容",
+        "body": "核对清单中没有任何字段能与我方数据比对。"
+      },
+      "filterLabel": "显示",
+      "filterEmpty": "此筛选下没有内容。",
+      "filters": {
+        "needs": "需要决定",
+        "all": "全部",
+        "changes": "自第 {n} 版以来的变化"
+      },
+      "results": {
+        "match": "一致",
+        "blocking": "阻止",
+        "check": "建议核查",
+        "not_read": "未读取",
+        "no_reference": "无可比对"
+      },
+      "rounds": {
+        "fixed": "已修正",
+        "still_open": "已要求，仍未解决",
+        "changed_unasked": "未经要求而更改"
+      },
+      "since": "自第 {n} 版以来",
+      "sources": {
+        "CI": "发票",
+        "PL": "装箱单",
+        "MASTER": "货运",
+        "declaration": "申报",
+        "registration": "登记：{name}",
+        "incentive": "激励措施：{name}",
+        "rule": "规则"
+      },
+      "aiUnchecked": "AI 已读取，尚未核查",
+      "save": "保存",
+      "saved": "已保存",
+      "decide": "决定",
+      "decideFor": "决定{field}",
+      "actions": {
+        "ask_broker": "要求报关行更正",
+        "broker_right": "报关行正确",
+        "dismissed": "不重要"
+      },
+      "decisions": {
+        "ask_broker": "已向报关行要求更正",
+        "broker_right": "报关行正确",
+        "dismissed": "不重要"
+      },
+      "decisionNote": "备注",
+      "saveDecision": "保存决定",
+      "changed": "其他人已更改；请重新审核",
+      "errors": {
+        "finding_not_decidable": "只有阻止性差异或建议核查的值才能作出决定。",
+        "checklist_decided": "此版本已作出决定。"
+      },
+      "blocked": "{count, plural, other {仍有 # 处阻止性差异未处理：请先逐一作出决定}}",
+      "returnNone": "请先要求报关行更正至少一处差异"
     }
   },
   "errors": {

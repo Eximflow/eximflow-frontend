@@ -44,6 +44,7 @@
     "salesOrders": "Verkaufsaufträge",
     "returns": "Retouren",
     "purchaseOrders": "Bestellungen",
+    "openDemand": "Offener Bedarf",
     "goodsReceipts": "Wareneingänge",
     "jobWork": "Lohnfertigung",
     "rfqs": "Lieferantenanfragen",

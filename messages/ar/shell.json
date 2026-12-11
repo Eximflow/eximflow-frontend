@@ -44,6 +44,7 @@
     "salesOrders": "أوامر البيع",
     "returns": "المرتجعات",
     "purchaseOrders": "أوامر الشراء",
+    "openDemand": "الطلب المفتوح",
     "goodsReceipts": "استلام البضائع",
     "jobWork": "التصنيع للغير",
     "rfqs": "طلبات عروض الموردين",
