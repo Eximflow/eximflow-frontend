@@ -12,7 +12,7 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatMoney } from "@/lib/format";
 import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT } from "../shared";
 // --- #87 forward utilisations
-import { useForwardContract, formatRate, type ReceiptForwardUtilisation } from "@/lib/api/payments";
+import { formatRate, type ReceiptForwardUtilisation } from "@/lib/api/payments";
 import { GainLoss } from "../forwards/gain-loss";
 // --- end #87
 import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
@@ -191,12 +191,10 @@ function ForwardUtilisations({ p }: { p: PaymentDetail }) {
   );
 }
 
-/** The gain or loss is in the contract's quote currency; the utilisation does not say which, so read the contract (cached). */
+/** The gain or loss is in the utilisation's `quote` currency (the contract's). */
 function ForwardUtilisationRow({ u, currency }: { u: ReceiptForwardUtilisation; currency: string }) {
   const t = useMoneyT();
-  const contract = useForwardContract(u.fx_contract_id);
-  const quote = contract.data?.quote ?? null;
-  const rate = quote ? `${currency}/${quote} ${formatRate(u.rate)}` : formatRate(u.rate);
+  const rate = `${currency}/${u.quote} ${formatRate(u.rate)}`;
   return (
     <li className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
       <span className="flex min-w-0 flex-col gap-0.5">
@@ -205,7 +203,7 @@ function ForwardUtilisationRow({ u, currency }: { u: ReceiptForwardUtilisation; 
       </span>
       <span className="flex flex-col items-end">
         <Amount amount={u.amount} currency={currency} className="font-medium" />
-        <GainLoss amount={u.gain_loss} currency={quote} className="text-[12px]" />
+        <GainLoss amount={u.gain_loss} currency={u.quote} className="text-[12px]" />
       </span>
     </li>
   );

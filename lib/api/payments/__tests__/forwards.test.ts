@@ -153,7 +153,7 @@ describe("AC5: the receipt detail lists its forward utilisations", () => {
     const f = await paymentsApi.bookForward({ bank_name: "HDFC Bank", base: "USD", quote: "INR", amount: "100000", rate: "84.25", maturity_date: addDays(today(), 60) });
     const used = await paymentsApi.utiliseForward(f.id, { amount: "1000", spot_rate: "83.90", payment_id: usd.id }, f.version);
     const detail = await receiptsApi.get(usd.id);
-    expect(detail.forward_utilisations).toEqual([{ fx_contract_id: f.id, ref: f.ref, amount: "1000.00", rate: "83.9", gain_loss: "350.00" }]);
+    expect(detail.forward_utilisations).toEqual([{ fx_contract_id: f.id, ref: f.ref, amount: "1000.00", rate: "83.9", gain_loss: "350.00", quote: "INR" }]);
     await paymentsApi.undoForwardUtilisation(f.id, used.utilisations[0].id, "Wrong receipt", used.version);
     expect((await receiptsApi.get(usd.id)).forward_utilisations).toEqual([]);
   });

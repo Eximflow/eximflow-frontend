@@ -70,13 +70,6 @@ describe("gain or loss reads as words (colour is the meaning token only)", () =>
   });
 });
 
-describe("gain or loss before its currency is known", () => {
-  it("shows the plain amount, never a guessed currency", () => {
-    render(<GainLoss amount="350.00" currency={null} />, { wrapper: Providers });
-    expect(screen.getByText("350.00").parentElement?.textContent).toBe("Gain350.00");
-  });
-});
-
 describe("list and drawer (AC1, AC6)", () => {
   it("lists the contracts with their state and opens one", async () => {
     await bookOne();
@@ -195,14 +188,15 @@ describe("receipt detail (AC5)", () => {
     expect(screen.queryByText("Forward contract cover")).toBeNull();
     view.unmount();
 
-    const f = await bookOne();
+    // A quote that is not the workspace's base: the currency can only come from the API row.
+    const f = await paymentsApi.bookForward({ bank_name: "HDFC Bank", base: "USD", quote: "AED", amount: "100000", rate: "84.25", maturity_date: addDays(today(), 60) });
     await paymentsApi.utiliseForward(f.id, { amount: "1000", spot_rate: "83.90", payment_id: usd.id }, f.version);
     render(<ReceiptDrawer id={usd.id} onClose={() => {}} />, { wrapper: Providers });
     expect(await screen.findByText("Forward contract cover")).toBeTruthy();
     const link = screen.getByRole("link", { name: /FWD-2026-005/ });
     expect(link.getAttribute("href")).toBe(`/payments/forwards?id=${f.id}`);
-    // The rate carries its pair and two decimals; the gain is in the contract's quote currency (read from the contract).
-    expect(await screen.findByText("at USD/INR 83.90")).toBeTruthy();
-    await waitFor(() => expect(screen.getByText("Gain").parentElement?.textContent).toContain("INR"));
+    // The rate carries its pair and two decimals; the gain is in the utilisation's own quote currency.
+    expect(await screen.findByText("at USD/AED 83.90")).toBeTruthy();
+    expect(screen.getByText("Gain").parentElement?.textContent).toContain("AED");
   });
 });

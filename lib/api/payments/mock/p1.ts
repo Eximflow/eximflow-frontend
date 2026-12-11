@@ -252,7 +252,7 @@ function allUtilisations(): { payment_id: string | null; amount: string }[] {
 /** What the receipt detail (RCP-01) lists: the forward utilisations booked against one payment. */
 export function forwardUtilisationsOfPayment(paymentId: string): ReceiptForwardUtilisation[] {
   return s()
-    .forwards.flatMap((c) => c.utilisations.filter((u) => u.payment_id === paymentId).map((u) => ({ fx_contract_id: c.id, ref: c.ref, amount: u.amount, rate: u.spot_rate, gain_loss: u.gain_loss })))
+    .forwards.flatMap((c) => c.utilisations.filter((u) => u.payment_id === paymentId).map((u) => ({ fx_contract_id: c.id, ref: c.ref, amount: u.amount, rate: u.spot_rate, gain_loss: u.gain_loss, quote: c.quote })))
     .map((u) => structuredClone(u));
 }
 setForwardUtilisationLookup(forwardUtilisationsOfPayment);
