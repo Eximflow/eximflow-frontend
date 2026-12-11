@@ -1,0 +1,535 @@
+{
+  "field": {
+    "optional": "可选",
+    "hiddenForRole": "您的角色无法查看",
+    "notStated": "未填写"
+  },
+  "dialog": {
+    "close": "关闭",
+    "cancel": "取消"
+  },
+  "confirm": {
+    "typeToConfirm": "输入 {text} 以确认"
+  },
+  "button": {
+    "moreOptions": "更多选项"
+  },
+  "toast": {
+    "undo": "撤销",
+    "dismiss": "关闭"
+  },
+  "input": {
+    "clear": "清除",
+    "emailInvalid": "请输入类似 name@company.com 的邮箱地址",
+    "tooManyDecimals": "{scale, plural, =0 {仅限整数} other {最多 # 位小数}}",
+    "between": "请输入 {min} 至 {max} 之间的数值",
+    "atLeast": "请输入 {min} 或更大的数值",
+    "atMost": "请输入 {max} 或更小的数值",
+    "increase": "增加",
+    "decrease": "减少"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "置信度 {pct}%",
+    "checkThis": "请核查",
+    "page": "第 {page} 页",
+    "unverified": "未核实",
+    "openEvidence": "打开依据：{source}",
+    "why": "为什么？",
+    "whyTitle": "此值的依据",
+    "noReasoning": "未记录任何说明。",
+    "sources": "来源",
+    "details": "详情",
+    "model": "模型",
+    "prompt": "提示词",
+    "run": "运行",
+    "suggested": "AI 建议",
+    "suggestedValue": "AI 建议：{value}",
+    "editedSuggestion": "AI 建议，已编辑",
+    "accept": "采纳",
+    "reject": "拒绝",
+    "draft": {
+      "button": "由 AI 起草",
+      "drafting": "正在起草…",
+      "nothing": "无需添加：表单内容已与 AI 的识别结果一致",
+      "failed": "无法起草此表单",
+      "applied": "{count, plural, other {已由 AI 填写 # 个字段}}",
+      "reviewThenSave": "请检查表单，然后照常保存。",
+      "reviewTitle": "由 AI 起草",
+      "reviewDescription": "{count, plural, other {AI 建议填写 # 个字段。}}请选择要使用的内容；在您保存表单之前，不会保存任何内容。",
+      "nothingSaved": "在您保存表单之前，不会保存任何内容",
+      "discard": "放弃草稿",
+      "apply": "{count, plural, =0 {请选择要使用的字段} other {使用 # 个字段}}",
+      "selectAll": "全选",
+      "selected": "已选 {n}/{total}",
+      "useField": "使用建议的{label}",
+      "busy": "起草服务目前繁忙，请几分钟后再试。",
+      "unverifiedNote": "从扫描图像中读取，且未在单证文本中找到。使用前请与原始文件核对。",
+      "missing": {
+        "unsupported_fact": "已省略：其中提及的数字或链接不在原始资料中",
+        "invalid_value": "已找到，但不是有效值",
+        "no_catalogue_match": "产品目录中没有匹配的产品",
+        "no_list_price": "没有适用的标价",
+        "tax_id_invalid": "已找到，但未通过登记校验",
+        "supplier_required": "尚未选择供应商",
+        "no_cost_price": "销售订单上没有成本价"
+      },
+      "source": {
+        "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",
+        "label": "起草依据",
+        "enquiry": "询价 {ref}",
+        "message": "您正在回复的邮件",
+        "document": "一份单证",
+        "documentPlaceholder": "搜索单证",
+        "text": "粘贴的文本",
+        "textLabel": "用于起草的文本",
+        "textHint": "粘贴邮件、签名或订单。最多 20,000 个字符。",
+        "submit": "起草",
+        "cancel": "取消"
+      }
+    },
+    "autonomy": {
+      "always_ask": "始终询问",
+      "ask_if_unsure": "不确定时询问",
+      "act_then_tell": "先执行，再告知我",
+      "never": "从不自动执行",
+      "hint": {
+        "always_ask": "AI 准备此内容；每次都由人员批准。",
+        "ask_if_unsure": "AI 有把握时自行处理，没有把握时会询问。",
+        "act_then_tell": "AI 执行此操作，并在事后告知您。您可以撤销。",
+        "never": "始终由人员执行：付款、更改银行信息、首次联系、政府备案。"
+      }
+    },
+    "activity": {
+      "read": "已读取",
+      "checked": "已核查",
+      "decided": "已决定",
+      "proposed": "已提议",
+      "drafted": "已起草",
+      "acted": "已执行"
+    },
+    "outcome": {
+      "pending": "等待您处理",
+      "approved": "已批准",
+      "edited": "已编辑",
+      "rejected": "已拒绝",
+      "sent": "已代为发送",
+      "undone": "已撤销"
+    },
+    "outcomeBy": "{outcome}，操作人：{by}",
+    "approval": {
+      "to": "收件人",
+      "risks": "风险标记",
+      "approve": "批准并发送",
+      "edit": "编辑",
+      "reject": "拒绝",
+      "rejectConfirm": "拒绝建议",
+      "reasonLabel": "拒绝的原因是什么？",
+      "reasonPlaceholder": "例如：买方联系人有误，请使用汉堡办事处",
+      "reasonHint": "AI 会从您的原因中学习。",
+      "sendingIn": "将于 {time} 后发送",
+      "sent": "已代为发送",
+      "rejected": "已拒绝。AI 不会发送此内容。",
+      "risk": {
+        "first_contact": "首次联系",
+        "bank_change": "银行信息已变更",
+        "above_limit": "超出您的限额",
+        "new_recipient": "新收件人"
+      }
+    }
+  },
+  "party": {
+    "outside": "贵公司之外"
+  },
+  "route": {
+    "label": "{pol} 至 {pod}，航程 {pct}%"
+  },
+  "docs": {
+    "notStarted": "未开始",
+    "awaited": "待提供",
+    "verified": "已核验",
+    "mismatch": "不符"
+  },
+  "error": {
+    "title": "无法加载此内容",
+    "generic": "出错了，请稍后再试。",
+    "retry": "重试"
+  },
+  "combobox": {
+    "choose": "选择",
+    "loading": "加载中…",
+    "noMatches": "没有匹配项",
+    "nothingToChoose": "没有可选项",
+    "search": "搜索"
+  },
+  "multiselect": {
+    "more": "另外 {count} 项",
+    "remove": "删除 {label}"
+  },
+  "countdown": {
+    "dh": "{d} 天 {h} 小时",
+    "hm": "{h} 小时 {m} 分钟",
+    "m": "{m} 分钟",
+    "missed": "已错过 · {ago}",
+    "yourTime": "您当地时间"
+  },
+  "date": {
+    "anyDate": "任意日期",
+    "invalid": "请输入类似 2026 年 12 月 2 日的日期",
+    "invalidTime": "请输入类似 14:30 的时间",
+    "last7": "最近 7 天",
+    "last30": "最近 30 天",
+    "thisMonth": "本月",
+    "lastMonth": "上月",
+    "next14": "未来 14 天",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "openCalendar": "打开日历",
+    "outOfRange": "此日期不在允许的范围内",
+    "placeholder": "日期",
+    "time": "时间",
+    "timeZone": "时区",
+    "today": "今天",
+    "yourTime": "= 您当地时间 {time}，{date}"
+  },
+  "diff": {
+    "caption": "已更改的字段",
+    "field": "字段",
+    "before": "修改前",
+    "after": "修改后"
+  },
+  "files": {
+    "drop": "将文件拖放到此处，或",
+    "browse": "浏览",
+    "rejected": "{count, plural, other {无法添加 # 个文件：{names}}}。请检查文件类型和大小。",
+    "maxSize": "每个文件最大 {max}。"
+  },
+  "lanes": {
+    "ops": "运营",
+    "documents": "单证",
+    "money": "资金",
+    "regulatory": "监管",
+    "summary": "{name}：已完成 {steps} 个步骤中的 {done} 个。{status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency}，{date} 汇率 {rate}",
+    "currency": "货币",
+    "noNegative": "请输入零或更大的金额",
+    "tooPrecise": "{currency} 的小数位数为 {scale, plural, =0 {0} other {#}} 位。请删除多余的数字。"
+  },
+  "phone": {
+    "country": "国家区号",
+    "invalid": "请输入包含国家区号的完整号码，例如 +49 621 555 0142",
+    "placeholder": "电话号码"
+  },
+  "quantity": {
+    "converted": "由 {from} 换算",
+    "unit": "单位"
+  },
+  "ref": {
+    "copied": "已复制 {value}",
+    "copy": "复制",
+    "copyLabel": "复制 {value}",
+    "openLabel": "打开 {value}"
+  },
+  "slider": {
+    "min": "最小{label}",
+    "max": "最大{label}"
+  },
+  "phase": {
+    "planning": "计划中",
+    "pre_shipment": "发运前",
+    "in_transit": "运输中",
+    "post_shipment": "发运后",
+    "closed": "已关闭",
+    "on_hold": "暂停"
+  },
+  "unit": {
+    "XBX": "{count, plural, other {箱}}",
+    "XCT": "{count, plural, other {纸箱}}",
+    "XCS": "{count, plural, other {箱}}",
+    "XCR": "{count, plural, other {板条箱}}",
+    "XPK": "{count, plural, other {包}}",
+    "XPX": "{count, plural, other {托盘}}",
+    "XBG": "{count, plural, other {袋}}",
+    "XSA": "{count, plural, other {麻袋}}",
+    "XBA": "{count, plural, other {桶}}",
+    "XDR": "{count, plural, other {铁桶}}",
+    "XBE": "{count, plural, other {捆}}",
+    "XRO": "{count, plural, other {卷}}",
+    "NAR": "{count, plural, other {件}}",
+    "PR": "{count, plural, other {对}}",
+    "CEN": "{count, plural, other {百}}",
+    "MIL": "{count, plural, other {千}}",
+    "SET": "{count, plural, other {套}}"
+  },
+  "kbd": {
+    "then": "，然后 "
+  },
+  "pickers": {
+    "country": "国家/地区",
+    "currency": "货币",
+    "common": "常用",
+    "allCurrencies": "全部货币",
+    "minorUnits": "{n, plural, =0 {无小数位} other {# 位小数}}",
+    "port": "港口、城市或 UN/LOCODE",
+    "noPorts": "没有匹配的港口。请尝试城市名或 5 位 UN/LOCODE。",
+    "portFn": {
+      "seaport": "海港",
+      "rail": "铁路站",
+      "road": "公路站",
+      "airport": "机场",
+      "icd": "内陆堆场"
+    },
+    "incoterm": {
+      "placeholder": "贸易术语",
+      "risk": "风险转移：",
+      "cost": "费用承担：",
+      "seaOnly": "仅适用于海运和内河水运。集装箱运输通常更适合使用 FCA 或 CPT。",
+      "groupSea": "海运和内河水运",
+      "groupAny": "任何运输方式",
+      "place": {
+        "place_of_delivery": "指定交货地点",
+        "place_of_destination": "指定目的地",
+        "port_of_shipment": "指定装运港",
+        "port_of_destination": "指定目的港"
+      }
+    },
+    "hs": {
+      "placeholder": "HS 编码或描述",
+      "wco": "HS（WCO）",
+      "national": "{country} · {schedule}",
+      "unit": "计量单位 {unit}",
+      "level": {
+        "section": "类",
+        "chapter": "章",
+        "heading": "品目"
+      }
+    },
+    "unit": "计量单位",
+    "unitKind": {
+      "weight": "重量",
+      "volume": "体积",
+      "length": "长度",
+      "area": "面积",
+      "count": "数量",
+      "packaging": "包装"
+    },
+    "package": "包装类型",
+    "container": "集装箱类型",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "通用型",
+      "reefer": "冷藏箱",
+      "open_top": "开顶箱",
+      "flat_rack": "框架箱",
+      "tank": "罐箱",
+      "ventilated": "通风箱",
+      "bulk": "散货箱"
+    },
+    "paymentTerm": "付款条件",
+    "party": "按名称或税号搜索",
+    "createParty": "将“{name}”添加为{role}",
+    "role": {
+      "party": "往来单位",
+      "customer": "客户",
+      "supplier": "供应商",
+      "shipping_line": "船公司",
+      "freight_forwarder": "货运代理",
+      "customs_broker": "报关行",
+      "certifying_body": "认证机构",
+      "inspection_agency": "检验机构",
+      "bank": "银行",
+      "insurer": "保险公司",
+      "notify_party": "通知方",
+      "consignee": "收货人",
+      "trucker": "货车司机",
+      "other": "其他"
+    },
+    "newParty": {
+      "title": "新建往来单位",
+      "description": "先填写基本信息，税号和联系人可稍后补充。",
+      "create": "创建{name}",
+      "legalName": "法定名称",
+      "country": "国家/地区",
+      "role": "角色",
+      "nameRequired": "请输入法定名称",
+      "countryRequired": "请选择国家/地区"
+    },
+    "primary": "主要",
+    "contact": "联系人",
+    "contactNeedsParty": "请先选择往来单位",
+    "noContacts": "暂无联系人",
+    "product": "产品、SKU 或 HS 编码",
+    "dg": "危险品",
+    "user": "人员",
+    "users": "添加人员",
+    "memberRole": {
+      "owner": "所有者",
+      "admin": "管理员",
+      "sales": "销售",
+      "operations": "运营",
+      "purchasing": "采购",
+      "finance": "财务",
+      "viewer": "查看者"
+    },
+    "record": "编号或名称",
+    "recordHint": "输入类似 EXP-0418 的编号或名称"
+  },
+  "chart": {
+    "category": "类别",
+    "value": "数值",
+    "total": "合计",
+    "showTable": "显示表格",
+    "showChart": "显示图表"
+  },
+  "map": {
+    "keys": "方向键平移，加号和减号缩放，0 键复位。",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "reset": "适应标记点",
+    "port": "{name}（{code}）",
+    "vessel": "{name}，{from} 至 {to}，航程 {pct}%。{label}"
+  },
+  "pdf": {
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "pageOf": "第 {page} 页，共 {total} 页",
+    "zoomIn": "放大",
+    "zoomOut": "缩小",
+    "fitWidth": "适应宽度",
+    "fit": "适应页面",
+    "download": "下载 PDF",
+    "failed": "无法打开此 PDF。请下载后查看，或重试。",
+    "pageLabel": "第 {page} 页，共 {total} 页，{title}"
+  },
+  "paper": {
+    "draft": "草稿",
+    "billTo": "账单寄送至",
+    "date": "日期",
+    "description": "描述",
+    "hs": "HS 编码",
+    "qty": "数量",
+    "price": "单价",
+    "amount": "金额（{currency}）"
+  },
+  "fields": {
+    "title": "AI 识别",
+    "needReview": "{count, plural, other {# 项待复核}}",
+    "allGood": "所有字段均已核对无误",
+    "mismatch": "不一致",
+    "matches": "与记录一致",
+    "save": "保存",
+    "edit": "编辑{label}",
+    "expected": "记录显示 {value}"
+  },
+  "upload": {
+    "hint": "PDF、图片、Office 文件或邮件，每个最大 {max}",
+    "listLabel": "已上传文件",
+    "progress": "正在上传 {name}",
+    "failed": "上传失败。请检查网络后重试。",
+    "cancelled": "已取消上传",
+    "type": "类型",
+    "typeFor": "{name} 的单证类型",
+    "cancel": "取消上传 {name}",
+    "retry": "重试 {name}",
+    "remove": "删除 {name}",
+    "done": "已上传",
+    "kind": {
+      "commercial_invoice": "商业发票",
+      "packing_list": "装箱单",
+      "bill_of_lading": "提单",
+      "certificate_of_origin": "原产地证明",
+      "purchase_order": "采购订单",
+      "letter_of_credit": "信用证",
+      "insurance": "保险单",
+      "shipping_bill": "出口报关单",
+      "other": "其他单证"
+    }
+  },
+  "catalogue": {
+    "title": "组件目录",
+    "subtitle": "每个基础组件及其各种状态 · 可切换主题、密度、方向和 AI",
+    "theme": "主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统",
+    "density": "密度",
+    "comfortable": "宽松",
+    "compact": "紧凑",
+    "direction": "方向",
+    "ai": "开启 AI",
+    "jump": "跳转到分组",
+    "groupsNav": "分组",
+    "groups": {
+      "actions": "操作",
+      "inputs": "输入",
+      "pickers": "业务选择器",
+      "display": "展示",
+      "overlays": "浮层",
+      "charts": "图表",
+      "map": "地图",
+      "documents": "单证",
+      "ai": "AI"
+    },
+    "desc": {
+      "actions": "以动词开头、说明结果的标签。每个视图只有一个主要操作；AI 变体仅用于 AI 工作。",
+      "inputs": "精确的数值：金额和数量以十进制字符串表示，日期明确标注时区。",
+      "pickers": "来自 API 的参考数据（演示中为模拟数据集）：ISO 国家和货币代码、UN/LOCODE 港口、Incoterms 2020、HS、计量单位、ISO 6346 集装箱。",
+      "display": "颜色仅表示含义。缺失的值显示为“未填写”；受限的值显示为“您的角色无法查看”。",
+      "overlays": "按 Esc 关闭，焦点返回触发元素；手机上以全宽面板显示。",
+      "charts": "细线条，单一坐标轴，两个或更多系列时显示图例，每个图表都提供表格视图。延迟加载。",
+      "map": "在平静的点状世界地图上显示港口和船舶。延迟加载。",
+      "documents": "带依据框的单证阅读、白纸上的生成预览，以及带进度显示的上传。",
+      "ai": "渐变色仅标记 AI 工作。每个 AI 值都附有依据和置信度；不会自动保存或发送任何内容。"
+    },
+    "states": {
+      "variants": "变体",
+      "sizes": "尺寸",
+      "states": "状态"
+    },
+    "notes": {
+      "iconButton": "带标签和提示",
+      "split": "主操作 + 其他选项",
+      "buttonLink": "导航",
+      "kbd": "Mac 上为 ⌘，其他系统为 Ctrl",
+      "exact": "十进制字符串，从不使用浮点数",
+      "money": "ISO 4217 最小货币单位",
+      "quantity": "精确换算",
+      "dates": "键盘日历 · 时区",
+      "combobox": "输入以筛选 · 可新建",
+      "slider": "少用",
+      "fileDrop": "拖放、浏览或粘贴",
+      "party": "按名称或税号搜索 · 可就地新建",
+      "port": "约 300 个主要港口",
+      "incoterm": "风险和费用提示",
+      "hs": "WCO + 国家税则",
+      "tracks": "运营 · 单证 · 资金 · 监管",
+      "moneyText": "精确值，货币代码在其后以弱化色显示",
+      "countdown": "> 48 小时 正常 · ≤ 48 小时 警告 · ≤ 6 小时 阻断",
+      "kv": "未填写 · 您的角色无法查看",
+      "diff": "字段 旧值 → 新值",
+      "dialog": "不可撤销操作需输入确认",
+      "menus": "方向键、输入即搜、子菜单",
+      "toast": "带撤销倒计时",
+      "chartTable": "悬停、← → 键，或显示表格",
+      "map": "拖动，+/−，方向键",
+      "pdf": "点击字段或方框",
+      "paper": "始终为白色",
+      "uploader": "将文件名设为 *fail* 以查看错误",
+      "suggestion": "Tab 采纳 · Esc 拒绝",
+      "draft": "POST /ai/drafts · 不会自动保存",
+      "approval": "聚焦卡片：A · E · R"
+    }
+  },
+  "find": {
+    "search": "搜索",
+    "clear": "清除搜索",
+    "bar": "在此页面中查找",
+    "previous": "上一个匹配项",
+    "next": "下一个匹配项",
+    "close": "关闭查找",
+    "position": "第 {current} 个，共 {total} 个",
+    "none": "没有匹配项"
+  }
+}

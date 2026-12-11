@@ -1,0 +1,233 @@
+{
+  "title": "设置 {name}",
+  "subtitle": "约需 15 分钟",
+  "finishLater": "稍后完成",
+  "stepsLabel": "设置步骤",
+  "stepOf": "第 {n} 步，共 {total} 步",
+  "percent": "已完成 {pct}%",
+  "optional": "可选",
+  "required": "制单所需",
+  "lastStep": "已全部设置",
+  "help": "这里的所有内容都可以稍后在设置中更改。",
+  "loading": "加载中",
+  "back": "返回",
+  "skip": "暂时跳过",
+  "continue": "继续",
+  "cancel": "取消",
+  "stepDone": "已完成",
+  "status": {
+    "done": "已完成",
+    "skipped": "已跳过",
+    "todo": "待办"
+  },
+  "finishStep": "完成此步",
+  "checklistTitle": "进入之后",
+  "requiredLeft": "在开具单证之前，需要填写公司信息并添加银行账户。",
+  "open": "打开我的工作区",
+  "steps": {
+    "company": {
+      "short": "公司信息",
+      "title": "您的公司",
+      "body": "每份单证都会打印的基本信息：法定名称、地址、贵国要求的编号，以及货币和时间的计算方式。",
+      "needed": "请先保存您的公司信息。"
+    },
+    "bank": {
+      "short": "银行账户",
+      "title": "买方向您付款的账户",
+      "body": "形式发票和发票上打印的账户。每种收款币种各添加一个。",
+      "needed": "请先添加银行账户。"
+    },
+    "team": {
+      "short": "团队",
+      "title": "邀请您的团队",
+      "body": "每个人都会获得一个角色，决定其可查看和审批的内容。您也可以稍后再进行此步骤。",
+      "needed": ""
+    },
+    "import": {
+      "short": "导入数据",
+      "title": "导入您的往来单位和产品",
+      "body": "上传您已有的表格。系统会自动匹配列；在您确认之前，不会创建任何记录。",
+      "needed": ""
+    },
+    "connect": {
+      "short": "邮件和 WhatsApp",
+      "title": "连接货运相关的渠道",
+      "body": "连接您的邮箱和 WhatsApp，使消息进入正确的贸易业务。未经您批准，不会发送任何内容。",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "贸易线路",
+      "title": "您运输什么，运往哪里",
+      "body": "您的主要产品和目的地决定每票货运需要哪些单证，以及启用哪些国家规则包。",
+      "needed": ""
+    },
+    "ready": {
+      "short": "就绪",
+      "title": "您已准备就绪",
+      "body": "以下是已完成的设置。跳过的内容可以在设置中继续完成。",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "登记备案"
+    }
+  },
+  "company": {
+    "title": "公司信息",
+    "legalName": "法定名称",
+    "legalNameHelp": "须与注册信息完全一致，并会印在单证上。",
+    "name": "大家熟悉的名称",
+    "tradeName": "商号",
+    "howYouTrade": "您的经营方式",
+    "roles": {
+      "exporter": "出口商",
+      "importer": "进口商",
+      "trader": "贸易商"
+    },
+    "address": "注册地址",
+    "country": "国家/地区",
+    "line1": "街道地址",
+    "city": "城市",
+    "postalCode": "邮政编码",
+    "moneyTime": "货币与时间",
+    "baseCurrency": "本位币",
+    "fyStart": "财年起始月份",
+    "timezone": "时区",
+    "badZone": "请从列表中选择时区。",
+    "save": "保存公司信息",
+    "saved": "公司信息已保存",
+    "noPermission": "所有者和管理员负责填写公司信息。您可以查看，待其完成后即可继续。",
+    "preview": "打印效果",
+    "previewDoc": "形式发票",
+    "previewFy": "财年 {fy} · 金额以 {currency} 计",
+    "registrations": "登记备案",
+    "registrationsMeta": "{country} 规则包要求填写的内容。输入时会自动核验编号。",
+    "saveRegistrations": "保存登记备案信息"
+  },
+  "bank": {
+    "added": "{count, plural, other {已添加 # 个账户}}",
+    "default": "默认",
+    "another": "添加其他币种",
+    "formTitle": "银行账户",
+    "formMeta": "某币种的第一个账户会自动成为该币种的默认账户。",
+    "save": "添加银行账户",
+    "saved": "银行账户已添加",
+    "noPermission": "由财务或所有者添加银行账户。请将此步骤交给他们：他们可以从菜单中打开“设置工作区”。"
+  },
+  "team": {
+    "invite": "邀请成员",
+    "inviteMeta": "粘贴邮箱地址，并为其选择角色。",
+    "already": "目前共 {count, plural, other {# 人}}",
+    "invited": "已邀请",
+    "noPermission": "由所有者和管理员邀请成员。"
+  },
+  "import": {
+    "kinds": {
+      "parties": "往来单位",
+      "products": "产品",
+      "contacts": "联系人"
+    },
+    "kindHelp": {
+      "parties": "买方、供应商、货运代理和银行。",
+      "products": "带有 HS 编码、计量单位和原产地的 SKU。",
+      "contacts": "往来单位中的联系人，包含邮箱和电话。"
+    },
+    "start": "开始导入",
+    "planned": "即将推出：{list}。",
+    "help": "需要帮助？我们的团队可以替您导入数据。",
+    "done": "已导入",
+    "plannedKinds": {
+      "price_lists": "价目表",
+      "open_orders": "未完成订单",
+      "open_shipments": "未完成货运",
+      "open_invoices": "未结清发票",
+      "open_realisation_entries": "未完成的收汇记录",
+      "open_lcs": "未结信用证"
+    }
+  },
+  "connect": {
+    "note": "每个人稍后都可以在设置中连接各自的邮箱。是否使用 Tally？",
+    "tally": "设置 Tally 桥接程序",
+    "noPermission": "由所有者和管理员连接各项服务。"
+  },
+  "lanes": {
+    "suggested": "AI 建议",
+    "suggestedBody": "根据您导入的货运生成。如有错误，请进行更改。",
+    "product": "产品",
+    "hs": "HS 章",
+    "destination": "目的地",
+    "incoterm": "贸易术语",
+    "mode": "运输方式",
+    "remove": "删除线路 {n}",
+    "add": "添加线路",
+    "save": "保存线路",
+    "saveWithPacks": "{count, plural, other {保存线路并启用 # 个国家规则包}}",
+    "saved": "{count, plural, =0 {线路已保存} other {线路已保存；已启用 # 个国家规则包}}",
+    "packs": "这些线路需要的国家规则包：",
+    "categories": {
+      "chemicals": "化工",
+      "pharma": "医药",
+      "textiles": "纺织",
+      "agri": "农业",
+      "food": "食品",
+      "engineering": "工程机械",
+      "ceramics": "陶瓷",
+      "electronics": "电子",
+      "other": "其他"
+    },
+    "modes": {
+      "sea": "海运",
+      "air": "空运",
+      "road": "公路",
+      "rail": "铁路"
+    },
+    "stages": {
+      "planning": "计划",
+      "booking": "订舱",
+      "docs": "单证",
+      "customs": "报关",
+      "at_sea": "海上运输",
+      "arrived": "已到港",
+      "payment": "收款"
+    },
+    "errors": {
+      "hs": "2 至 8 位数字。",
+      "destination": "请选择目的地。"
+    },
+    "previewTitle": "该线路所需的单证",
+    "previewMeta": "{from} 至 {to}",
+    "previewEmpty": "请选择目的地",
+    "pickDestination": "选择目的地以查看所需单证。",
+    "previewFoot": "{count, plural, other {# 份单证}}，来自 {packs}",
+    "apply": "为这些线路启用规则",
+    "applyWithPacks": "{count, plural, other {安装规则并启用 # 个国家规则包}}",
+    "applied": "{count, plural, =0 {规则已安装} other {规则已安装；已启用 # 个国家规则包}}",
+    "guide": "这些线路仅作为参考：显示每条线路所需的单证。系统尚未保存它们。已启用的规则和国家规则包会被保留。"
+  },
+  "checklist": {
+    "title": "快速入门",
+    "progress": "已完成 {done}/{total}",
+    "dismiss": "隐藏清单",
+    "resume": "继续设置",
+    "first_quote": "发送您的第一份报价单",
+    "first_shipment": "创建您的第一票货运",
+    "first_document": "生成您的第一份单证",
+    "invite_team": "邀请您的团队",
+    "showAgain": "在首页显示快速入门清单",
+    "restored": "快速入门清单已在首页恢复显示。"
+  },
+  "requiredCompany": "开具单证之前，需要填写您的公司信息。",
+  "missing": {
+    "company": {
+      "legal_name": "请填写公司的法定名称。",
+      "address": "请填写注册地址。",
+      "country": "请选择公司所在国家/地区。",
+      "currency": "请选择本位币。"
+    },
+    "registrations": "请至少添加一项登记备案（税号、出口许可证等）。",
+    "bank": "请添加买方付款所用的银行账户。",
+    "team": "请邀请一位同事。",
+    "data_import": "请导入或添加您的往来单位和产品。",
+    "channels": "请连接一个邮箱或 WhatsApp 账户。",
+    "trade_lanes": "请为您的贸易线路安装单证规则。"
+  }
+}

@@ -232,7 +232,18 @@ export const LOADERS: Record<string, Partial<Record<string, CatalogueLoader>>> =
   vi: {
   },
   "zh-Hans": {
+    auth: () => import("@/messages/zh-Hans/auth.json"),
+    common: () => import("@/messages/zh-Hans/common.json"),
+    data: () => import("@/messages/zh-Hans/data.json"),
+    home: () => import("@/messages/zh-Hans/home.json"),
+    inbox: () => import("@/messages/zh-Hans/inbox.json"),
+    onboarding: () => import("@/messages/zh-Hans/onboarding.json"),
+    patterns: () => import("@/messages/zh-Hans/patterns.json"),
     print: () => import("@/messages/zh-Hans/print.json"),
+    settings: () => import("@/messages/zh-Hans/settings.json"),
+    shell: () => import("@/messages/zh-Hans/shell.json"),
+    tasks: () => import("@/messages/zh-Hans/tasks.json"),
+    ui: () => import("@/messages/zh-Hans/ui.json"),
   },
   "zh-Hant": {
   },
