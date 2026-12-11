@@ -44,6 +44,7 @@
     "salesOrders": "Sales orders",
     "purchaseOrders": "Purchase orders",
     "goodsReceipts": "Goods receipts",
+    "jobWork": "Job work",
     "rfqs": "Supplier RFQs",
     "stock": "Stock",
     "shipments": "Shipments",

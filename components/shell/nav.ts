@@ -66,6 +66,7 @@ export const NAV: NavGroup[] = [
     items: [
       { id: "purchaseOrders", href: "/purchasing/orders", icon: "po", permission: "trade:read", screens: ["PO-01"] },
       { id: "goodsReceipts", href: "/purchasing/receipts", icon: "receipt", permission: "trade:read", screens: ["GRN-01"] },
+      { id: "jobWork", href: "/purchasing/job-work", icon: "po", permission: "trade:read", screens: ["JW-01"] }, // #148
       { id: "rfqs", href: "/purchasing/rfqs", icon: "rfq", permission: "trade:read", screens: ["RFQ-01"] },
       { id: "stock", href: "/stock", icon: "stock", permission: "trade:read", screens: ["STK-01"] },
     ],
