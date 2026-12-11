@@ -35,6 +35,7 @@ import purchasingSettings from "./purchasing-settings.json"; // SET-01 Purchasin
 import entities from "./entities.json";
 import realisedFx from "./realised-fx.json"; // #169
 import govFiles from "./gov-files.json"; // BM-180 (#162)
+import ops from "./ops.json"; // OPS-01/OPS-02 platform console (#263)
 
 const en = {
   common,
@@ -71,6 +72,7 @@ const en = {
   entities,
   "realised-fx": realisedFx,
   "gov-files": govFiles, // BM-180 (#162)
+  ops, // OPS-01/OPS-02 platform console (#263)
 };
 
 export default en;

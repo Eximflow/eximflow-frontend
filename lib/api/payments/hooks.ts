@@ -58,7 +58,7 @@ export function useUpdatePaymentSettings() {
   });
 }
 
-// ---------------------------------------------------------------- FX-02 forward contracts (MOCK endpoints)
+// ---------------------------------------------------------------- FX-02 forward contracts (/fx-contracts)
 
 export function useForwardContracts(query: ForwardQuery = {}) {
   return useCursorList<ForwardContract, Page<ForwardContract>>({ queryKey: paymentKeys.forwards(query), fetchPage: (cursor) => paymentsApi.forwards({ ...query, cursor }) });
@@ -76,7 +76,7 @@ const forwardWrite = <B,>(fn: (id: string, body: B, version: number) => Promise<
   function useForwardWrite() {
     return useMoneyMutation<{ id: string; version: number; body: B }, ForwardContract>({
       mutationFn: ({ id, body, version }) => fn(id, body, version),
-      affects: ["p1"],
+      affects: ["p1", "payment"],
       onSuccess: (qc, c) => qc.setQueryData(paymentKeys.forward(c.id), c),
     });
   };
@@ -84,6 +84,7 @@ const forwardWrite = <B,>(fn: (id: string, body: B, version: number) => Promise<
 export const useUtiliseForward = forwardWrite<ForwardUtilise>((id, body, v) => paymentsApi.utiliseForward(id, body, v));
 export const useRolloverForward = forwardWrite<ForwardRolloverRequest>((id, body, v) => paymentsApi.rolloverForward(id, body, v));
 export const useCancelForward = forwardWrite<ForwardCancel>((id, body, v) => paymentsApi.cancelForward(id, body, v));
+export const useUndoForwardUtilisation = forwardWrite<{ utilisationId: string; reason: string }>((id, body, v) => paymentsApi.undoForwardUtilisation(id, body.utilisationId, body.reason, v));
 
 // ---------------------------------------------------------------- CST-01/02 vendor bills (MOCK endpoints)
 

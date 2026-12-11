@@ -516,7 +516,7 @@
     "save": "Enregistrer le trajet",
     "created": "Trajet ajouté",
     "saved": "Trajet enregistré",
-    "empty": "Aucun camionnage prévu pour l’instant.",
+    "empty": "Aucun transport terrestre pour l'instant",
     "leg": "Segment",
     "legs": {
       "pre_carriage": "Vers le port (pré-acheminement)",
@@ -559,7 +559,11 @@
       "transporter_name": "Choisissez ou nommez le transporteur.",
       "from_place": "Où commence le trajet ?",
       "to_place": "Où se termine le trajet ?"
-    }
+    },
+    "cancelReason": "Motif de l'annulation",
+    "cancelReasonNeeded": "Indiquez pourquoi ce trajet est annulé.",
+    "conflict": "Quelqu'un d'autre a modifié ce trajet",
+    "conflictBody": "Rechargez pour voir ses modifications, puis réessayez."
   },
   "share": {
     "title": "Partager {ref}",

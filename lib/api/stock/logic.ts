@@ -85,8 +85,8 @@ export function defaultLotNo(receiptRef: string, lineNo: number): string {
 
 /* ================================================================ lots */
 
-export function freeOf(lot: Pick<Lot, "quantity_on_hand" | "quantity_reserved">): Dec {
-  return max(sub(lot.quantity_on_hand, lot.quantity_reserved), 0);
+export function freeOf(lot: Pick<Lot, "on_hand_qty" | "allocated_qty">): Dec {
+  return max(sub(lot.on_hand_qty, lot.allocated_qty), 0);
 }
 
 export type ExpiryState = "none" | "ok" | "expiring" | "expired";
@@ -98,20 +98,20 @@ export function expiryState(expiry: string | null | undefined, today: string, wa
   return days <= warnDays ? "expiring" : "ok";
 }
 
-/** Only released lots can be reserved: passed QC, not expired, enough free. */
-export function allocationIssue(lot: Pick<Lot, "qc_status" | "expiry_date" | "quantity_on_hand" | "quantity_reserved">, quantity: DecInput, today: string): Issue | null {
+/** Only available lots can be reserved: not on hold or reversed, not expired, enough free. */
+export function allocationIssue(lot: Pick<Lot, "status" | "expires_on" | "on_hand_qty" | "allocated_qty">, quantity: DecInput, today: string): Issue | null {
   const q = tryDec(quantity);
   if (!q || cmp(q, 0) <= 0) return { code: "quantity_positive", field: "quantity" };
-  if (lot.qc_status !== "passed") return { code: "lot_not_released", params: { qc: lot.qc_status } };
-  if (expiryState(lot.expiry_date, today) === "expired") return { code: "lot_expired" };
+  if (lot.status !== "available") return { code: "lot_on_hold", params: { status: lot.status } };
+  if (expiryState(lot.expires_on, today) === "expired") return { code: "lot_expired" };
   const free = freeOf(lot);
   if (cmp(q, free) > 0) return { code: "insufficient_stock", field: "quantity", params: { free: toPlain(free) } };
   return null;
 }
 
-/** QC changes allowed while a lot is reserved: failing or holding it would strand the reservations. */
-export function qcChangeIssue(lot: Pick<Lot, "qc_status" | "quantity_reserved">, to: QcStatus): Issue | null {
-  if ((to === "failed" || to === "on_hold") && cmp(lot.quantity_reserved, 0) > 0) return { code: "lot_allocated", params: { reserved: toPlain(lot.quantity_reserved) } };
+/** Status changes allowed while a lot is reserved: failing or holding it would strand the reservations. */
+export function qcChangeIssue(lot: Pick<Lot, "allocated_qty">, to: QcStatus): Issue | null {
+  if ((to === "failed" || to === "on_hold") && cmp(lot.allocated_qty, 0) > 0) return { code: "lot_allocated", params: { reserved: toPlain(lot.allocated_qty) } };
   return null;
 }
 
@@ -122,52 +122,50 @@ export interface FefoPick {
 }
 
 /**
- * First-expiry-first-out suggestion for STK-03: released, unexpired lots of the product in expiry order (no
+ * First-expiry-first-out suggestion for STK-03: available, unexpired lots of the product in expiry order (no
  * expiry last, then oldest receipt), taking what's free until `quantity` is covered. `shortfall` > 0 when stock
  * isn't enough.
  */
-export function suggestFefo(lots: readonly Lot[], productId: string, quantity: DecInput, today: string, warehouseId?: string | null): { picks: FefoPick[]; shortfall: string } {
+export function suggestFefo(lots: readonly Lot[], productId: string, quantity: DecInput, today: string, locationId?: string | null): { picks: FefoPick[]; shortfall: string } {
   const eligible = lots
-    .filter((l) => l.product_id === productId && (!warehouseId || l.warehouse_id === warehouseId) && l.qc_status === "passed" && expiryState(l.expiry_date, today) !== "expired" && cmp(freeOf(l), 0) > 0)
-    .sort((a, b) => (a.expiry_date ?? "9999-12-31").localeCompare(b.expiry_date ?? "9999-12-31") || a.created_at.localeCompare(b.created_at));
+    .filter((l) => l.product_id === productId && (!locationId || l.location_id === locationId) && l.status === "available" && expiryState(l.expires_on, today) !== "expired" && cmp(freeOf(l), 0) > 0)
+    .sort((a, b) => (a.expires_on ?? "9999-12-31").localeCompare(b.expires_on ?? "9999-12-31") || a.created_at.localeCompare(b.created_at));
   let left = dec(quantity);
   const picks: FefoPick[] = [];
   for (const l of eligible) {
     if (cmp(left, 0) <= 0) break;
     const take = min(freeOf(l), left);
-    picks.push({ lot_id: l.id, lot_no: l.lot_no, quantity: toPlain(take) });
+    picks.push({ lot_id: l.id, lot_no: l.ref, quantity: toPlain(take) });
     left = sub(left, take);
   }
   return { picks, shortfall: toPlain(max(left, 0)) };
 }
 
-/** STK-01: one row per product over its lots. */
+/** STK-01: one row per product over its lots (the mock's `GET /stock`). `blocked` is stock on hold or past expiry. */
 export function stockByProduct(lots: readonly Lot[], today: string, includeEmpty = false): StockRow[] {
   const byProduct = new Map<string, Lot[]>();
   for (const l of lots) byProduct.set(l.product_id, [...(byProduct.get(l.product_id) ?? []), l]);
   const rows: StockRow[] = [];
   for (const [productId, ls] of byProduct) {
-    const live = ls.filter((l) => cmp(l.quantity_on_hand, 0) > 0);
+    const live = ls.filter((l) => cmp(l.on_hand_qty, 0) > 0);
     if (!live.length && !includeEmpty) continue;
-    const onHand = sum(live.map((l) => l.quantity_on_hand));
-    const reserved = sum(live.map((l) => l.quantity_reserved));
-    const expiries = live.map((l) => l.expiry_date).filter((e): e is string => !!e).sort();
+    const expiries = live.map((l) => l.expires_on).filter((e): e is string => !!e).sort();
+    const earliest = expiries[0] ?? null;
     rows.push({
       product_id: productId,
-      sku: ls[0].sku,
+      product_sku: ls[0].product_sku,
       product_name: ls[0].product_name,
       unit: ls[0].unit,
-      on_hand: toPlain(onHand),
-      reserved: toPlain(reserved),
-      free: toPlain(sum(live.map((l) => freeOf(l)))),
+      on_hand: toPlain(sum(live.map((l) => l.on_hand_qty))),
+      allocated: toPlain(sum(live.map((l) => l.allocated_qty))),
+      available: toPlain(sum(live.map((l) => l.available_qty))),
+      blocked: toPlain(sum(live.filter((l) => l.status !== "available" || expiryState(l.expires_on, today) === "expired").map((l) => l.on_hand_qty))),
       lots: live.length,
-      earliest_expiry: expiries[0] ?? null,
-      expired: toPlain(sum(live.filter((l) => expiryState(l.expiry_date, today) === "expired").map((l) => l.quantity_on_hand))),
-      not_released: toPlain(sum(live.filter((l) => l.qc_status !== "passed").map((l) => l.quantity_on_hand))),
-      warehouses: [...new Set(live.map((l) => l.warehouse_name))].sort(),
+      expires_on: earliest,
+      expiry_state: earliest ? (expiryState(earliest, today) as "ok" | "expiring" | "expired") : "no_expiry",
     });
   }
-  return rows.sort((a, b) => a.product_name.localeCompare(b.product_name));
+  return rows.sort((a, b) => (a.product_name ?? "").localeCompare(b.product_name ?? ""));
 }
 
 /* ================================================================ certificate of analysis (QC-02) */

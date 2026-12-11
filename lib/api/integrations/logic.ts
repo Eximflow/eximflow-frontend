@@ -17,8 +17,8 @@ export interface CatalogueEntry {
   key: string;
   label: string;
   category: CatalogueCategory;
-  /** Served by `/integrations` (email, WhatsApp), `/integrations/tally`, or not built yet. */
-  via: "integrations" | "tally" | "planned";
+  /** Served by `/integrations` (email, WhatsApp), `/integrations/tally`, `/integrations/accounting/<key>`, or not built yet. */
+  via: "integrations" | "tally" | "accounting" | "planned";
   href?: string;
 }
 
@@ -28,9 +28,9 @@ export const CATALOGUE: readonly CatalogueEntry[] = [
   { key: "outlook", label: "Outlook", category: "email", via: "integrations" },
   { key: "whatsapp", label: "WhatsApp Business", category: "messaging", via: "integrations" },
   { key: "tally", label: "Tally", category: "accounting", via: "tally", href: "/integrations/tally" },
-  { key: "quickbooks", label: "QuickBooks Online", category: "accounting", via: "planned" },
-  { key: "xero", label: "Xero", category: "accounting", via: "planned" },
-  { key: "zoho_books", label: "Zoho Books", category: "accounting", via: "planned" },
+  { key: "quickbooks", label: "QuickBooks Online", category: "accounting", via: "accounting", href: "/integrations/accounting/quickbooks" },
+  { key: "xero", label: "Xero", category: "accounting", via: "accounting", href: "/integrations/accounting/xero" },
+  { key: "zoho_books", label: "Zoho Books", category: "accounting", via: "accounting", href: "/integrations/accounting/zoho_books" },
   { key: "google_drive", label: "Google Drive", category: "storage", via: "planned" },
   { key: "carrier_tracking", label: "Carrier tracking", category: "carriers", via: "planned" },
 ];

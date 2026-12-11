@@ -12,7 +12,8 @@
       "expiring": "تنتهي قريبًا",
       "under_review": "قيد المراجعة",
       "ended": "منتهية",
-      "all": "الكل"
+      "all": "الكل",
+      "application": "الطلب"
     },
     "columns": {
       "number": "رقم الاعتماد",
@@ -26,7 +27,9 @@
       "status": "الحالة",
       "currency": "العملة",
       "links": "مرتبط بـ",
-      "phase": "المرحلة"
+      "phase": "المرحلة",
+      "beneficiary": "المستفيد (المورّد)",
+      "purchaseOrder": "أمر الشراء"
     },
     "attention": {
       "expiring": "ينتهي قريبًا",
@@ -49,7 +52,20 @@
       "review": "مستلمة وقيد المراجعة",
       "accepted": "مقبولة",
       "utilized": "مستخدمة",
-      "ended": "منتهية"
+      "ended": "منتهية",
+      "application": "الطلب",
+      "issued": "صادر",
+      "amendment_requested": "تعديل مطلوب"
+    },
+    "roles": {
+      "label": "طرف الاعتماد المستندي",
+      "export": "اعتمادات التصدير (نتلقاها)",
+      "import": "اعتمادات الاستيراد (نفتحها)"
+    },
+    "metaImport": "{expiring} تنتهي قريبًا · {review} قيد الطلب",
+    "emptyImport": {
+      "title": "لا توجد اعتمادات استيراد بعد",
+      "body": "افتح أمر شراء استيراد واختر طلب اعتماد مستندي، أو قدّم الطلب من هنا."
     }
   },
   "status": {
@@ -758,6 +774,96 @@
       "buyerCancelled": "ألغى المشتري الطلب",
       "replaced": "استُبدل باعتماد جديد",
       "notUsed": "لن يُستخدم"
+    }
+  },
+  "apply": {
+    "action": "طلب اعتماد مستندي",
+    "title": "طلب اعتماد مستندي",
+    "description": "اختر أمر شراء الاستيراد وتاريخ الانتهاء المطلوب. المبلغ والمورّد والبضاعة والموانئ تأتي من الأمر.",
+    "descriptionFor": "صياغة طلب الاعتماد المستندي للأمر {ref}. لن يُرسل شيء إلى البنك بعد.",
+    "save": "إنشاء الطلب",
+    "created": "تمت صياغة طلب الاعتماد",
+    "purchaseOrder": "أمر شراء الاستيراد",
+    "noImportOrders": "لا توجد أوامر شراء استيراد",
+    "required": "مطلوب",
+    "expiryDate": "تاريخ الانتهاء المطلوب",
+    "expiryPlace": "مكان الانتهاء",
+    "latestShipment": "آخر موعد للشحن",
+    "latestShipmentHint": "اختياري. في تاريخ الانتهاء أو قبله.",
+    "fromPo": "تؤخذ قيمة المبلغ والمورّد والبضاعة والموانئ من أمر الشراء.",
+    "latestAfterExpiry": "يجب أن يكون آخر موعد للشحن في تاريخ الانتهاء أو قبله.",
+    "refusals": {
+      "purchase_order_not_import": "طلب الاعتماد المستندي مخصص لأمر شراء استيراد فقط.",
+      "purchase_order_not_priced": "سعّر كل بند في أمر الشراء أولًا.",
+      "beneficiary_not_supplier": "لا يمكن أن يكون مورّد الأمر مستفيدًا بعد. تحقق من دوره في سجل الطرف."
+    }
+  },
+  "application": {
+    "submit": "إرسال الطلب",
+    "submitting": "جارٍ إرسال الطلب",
+    "sentForApproval": "أُرسل للموافقة",
+    "sentForApprovalBody": "يوافق عليه شخص قبل أن يذهب إلى البنك.",
+    "openApproval": "فتح الموافقة",
+    "recordIssued": "تسجيل الإصدار",
+    "recordIssuedBody": "أدخل رقم الاعتماد وتاريخ الإصدار اللذين قدمهما البنك.",
+    "recordIssuedSave": "تسجيل الإصدار",
+    "issueDetailsRequired": "يلزم أولًا رقم الاعتماد من البنك وتاريخ الإصدار.",
+    "required": "مطلوب"
+  },
+  "received": {
+    "title": "العروض المستلمة من المورّد",
+    "record": "تسجيل عرض",
+    "recordBody": "سجّل المستندات التي أبلغك بها البنك.",
+    "recordSave": "تسجيل العرض",
+    "none": "لم يُستلم أي عرض بموجب هذا الاعتماد بعد.",
+    "retry": "إعادة المحاولة",
+    "notified": "تم الإبلاغ في",
+    "discrepancies": "{count, plural, one {# مخالفة} other {# مخالفات}}",
+    "decideBy": "القرار قبل",
+    "payableOn": "مستحقة في",
+    "reason": "السبب: {reason}",
+    "waitingApproval": "بانتظار الموافقة",
+    "payment": "الدفعة {ref}",
+    "accept": "قبول المستندات",
+    "acceptDiscrepancies": "قبول المخالفات",
+    "refuse": "رفض المستندات",
+    "refuseTitle": "رفض المستندات",
+    "refuseBody": "ارفض مستندات {reference}. يُرسل السبب إلى البنك.",
+    "refuseReason": "سبب الرفض",
+    "makePayable": "تحديد كمستحقة الدفع",
+    "payableBody": "حدّد تاريخ استحقاق {reference}. تُصاغ دفعة للمورّد لتسجلها.",
+    "dueDate": "تاريخ الاستحقاق",
+    "reference": "مرجع البنك",
+    "amount": "المبلغ",
+    "notifiedOn": "تاريخ الإبلاغ",
+    "decisionDue": "القرار قبل",
+    "documents": "المستندات",
+    "documentsHint": "النوع والعدد، مثل CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "المخالفات",
+    "discrepanciesHint": "واحدة في كل سطر كما يسردها البنك.",
+    "required": "مطلوب",
+    "recorded": "تم تسجيل العرض",
+    "accepted": "تم قبول المستندات",
+    "refused": "تم رفض المستندات",
+    "madePayable": "تم التحديد كمستحقة؛ صيغت الدفعة",
+    "sentForApproval": "أُرسل للموافقة",
+    "sentForApprovalBody": "قبول المستندات المخالفة يتطلب دائمًا موافقة شخص.",
+    "openApproval": "فتح الموافقة",
+    "status": {
+      "received": "مستلمة",
+      "under_review": "بانتظار الموافقة",
+      "accepted": "مقبولة",
+      "refused": "مرفوضة",
+      "payable": "مستحقة الدفع",
+      "paid": "مدفوعة",
+      "cancelled": "ملغاة"
+    },
+    "refusals": {
+      "presentation_not_decidable": "تم البت في هذا العرض بالفعل.",
+      "reason_required": "اذكر سببًا لرفض المستندات.",
+      "supplier_required": "لا يوجد مورّد للدفع له في الاعتماد. تحقق من المستفيد.",
+      "presentation_not_payable": "يمكن تحديد المستندات المقبولة فقط كمستحقة الدفع.",
+      "due_date_required": "اختر تاريخ استحقاق الدفعة."
     }
   }
 }

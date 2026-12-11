@@ -1,6 +1,6 @@
 /**
- * Mock state for the P1 money resources that aren't in openapi.json yet (`// MOCK:` endpoints): forward contracts
- * (FX-02), vendor bills (CST-01/02), shipment margin (MRG-01), realisation requests (RLS-05), duty-credit scrips
+ * Mock state for the P1 money resources: forward contracts (FX-02, the contract's `/fx-contracts`), and those not in
+ * openapi.json yet (`// MOCK:` endpoints): vendor bills (CST-01/02), shipment margin (MRG-01), realisation requests (RLS-05), duty-credit scrips
  * (INC-03), licences (LIC-01…03) and the compliance calendar (CMP-01). Same rules as the contract resources:
  * versions (412), state checks (409), input checks (422), role checks (403), live events.
  */
@@ -9,6 +9,7 @@ import type { ApiError } from "@/lib/api/core/errors";
 import * as D from "../decimal";
 import { addDays, compareDates } from "../dates";
 import { conflict, notFound, unprocessable } from "../adapter";
+import type { MoneyCopyKey } from "../copy";
 import {
   FORWARD_STATUS_LABELS,
   VENDOR_BILL_STATUS_LABELS,
@@ -18,6 +19,7 @@ import {
   forwardRolloverProblem,
   forwardStatus,
   forwardUtiliseProblem,
+  fmtMoney,
   marginTotals,
   vendorBillProblem,
   vendorBillStatus,
@@ -33,6 +35,7 @@ import type {
   ForwardUtilise,
   MarginLine,
   Page,
+  ReceiptForwardUtilisation,
   ShipmentMargin,
   VendorBill,
   VendorBillCreate,
@@ -54,7 +57,7 @@ import {
   scripProblem,
   scripStatus,
 } from "@/lib/api/incentives/logic";
-import { amountsVisible, checkVersion, db, emit, invoiceRecs, incentiveRecs, newId, realisationRecs, requireRead, requireWrite, today } from "./db";
+import { amountsVisible, checkVersion, db, emit, invoiceRecs, incentiveRecs, newId, realisationRecs, requireRead, requireWrite, setForwardUtilisationLookup, today } from "./db";
 import { KIND, SHIPMENTS, VENDORS, WORKSPACE, shipment, uid } from "./directory";
 
 const day = (n: number) => dayFromNow(n);
@@ -80,9 +83,18 @@ function s(): P1State {
   return p1;
 }
 
+/** The rules' own keys to the backend's codes (ADR 0373); `forward_exceeds_balance` stays, an existing test asserts it. */
+const BACKEND_CODE: Partial<Record<RuleProblem["key"], MoneyCopyKey>> = {
+  fx_same_currency: "fx_contract_currencies",
+  forward_maturity_before_booking: "fx_contract_dates",
+  forward_rollover_date: "rollover_date",
+  forward_payment_currency: "payment_currency_mismatch",
+};
+
 function raise(p: RuleProblem): never {
-  if (p.status === 409) throw conflict(p.key, p.params);
-  throw unprocessable(p.key, p.params, p.field);
+  const key = BACKEND_CODE[p.key] ?? p.key;
+  if (p.status === 409) throw conflict(key, p.params);
+  throw unprocessable(key, p.params, p.field);
 }
 
 // ---------------------------------------------------------------- FX-02 forward contracts
@@ -110,7 +122,7 @@ export function listForwards(q: ForwardQuery = {}): Page<ForwardContract> {
   requireRead();
   const rows = s()
     .forwards.map(forwardRead)
-    .filter((c) => (!q.status?.length || q.status.includes(c.status)) && (!q.base || c.base === q.base))
+    .filter((c) => (!q.status?.length || q.status.includes(c.status)) && (!q.base || c.base === q.base) && (!q.maturity_before || compareDates(c.maturity_date, q.maturity_before) < 0) && (q.include_archived || !c.archived_at))
     .sort((a, b) => compareDates(a.maturity_date, b.maturity_date));
   return mockPage(rows, { cursor: q.cursor, limit: q.limit ?? 50 });
 }
@@ -126,8 +138,10 @@ export function bookForward(body: ForwardCreate): ForwardContract {
   if (p) raise(p);
   const c: ForwardContract = {
     id: newId(KIND.forward),
-    ref: body.ref ?? `FWD-2026-${String(s().forwards.length + 1).padStart(3, "0")}`,
+    ref: `FWD-2026-${String(s().forwards.length + 1).padStart(3, "0")}`,
     bank_name: body.bank_name,
+    bank_party_id: body.bank_party_id ?? null,
+    bank_ref: body.bank_ref ?? null,
     base: body.base,
     quote: body.quote,
     amount: D.roundMoney(body.amount, body.base),
@@ -142,6 +156,8 @@ export function bookForward(body: ForwardCreate): ForwardContract {
     rollovers: [],
     cancelled_on: null,
     cancel_reason: null,
+    cancel_spot_rate: null,
+    archived_at: null,
     gain_loss: D.roundMoney("0", body.quote),
     notes: body.notes ?? null,
     amounts_visible: true,
@@ -161,6 +177,10 @@ export function utiliseForward(id: string, body: ForwardUtilise, ifMatch?: strin
   if (body.payment_id && !payment) throw notFound("payment_not_found");
   const p = forwardUtiliseProblem(c, body, today(), payment?.currency);
   if (p) raise(p);
+  if (payment) {
+    const already = D.sum(allUtilisations().filter((u) => u.payment_id === payment.id).map((u) => u.amount));
+    if (D.gt(D.add(already, body.amount), payment.amount)) throw unprocessable("exceeds_payment", { amount: fmtMoney(D.sub(payment.amount, already), payment.currency) }, "amount");
+  }
   const gl = forwardGainLoss(body.amount, c.rate, body.spot_rate, c.quote);
   c.utilisations.push({
     id: newId(KIND.forward),
@@ -202,12 +222,40 @@ export function cancelForward(id: string, body: ForwardCancel, ifMatch?: string 
   // Cancelling the balance settles the difference to spot: the opposite of delivering it.
   c.gain_loss = D.roundMoney(D.add(c.gain_loss, forwardGainLoss(c.balance_amount, c.rate, body.spot_rate, c.quote)), c.quote);
   c.status = "cancelled";
-  c.cancelled_on = today();
+  c.cancelled_on = body.cancelled_on ?? today();
   c.cancel_reason = body.reason;
+  c.cancel_spot_rate = D.normalize(body.spot_rate);
   c.version += 1;
   emit("fx_contract.cancelled", "fx_contract", c.id);
   return forwardRead(c);
 }
+
+export function undoForwardUtilisation(id: string, utilisationId: string, reason: string, ifMatch?: string | number | null): ForwardContract {
+  requireWrite();
+  const c = refreshForward(findForward(id));
+  checkVersion(c.version, ifMatch, true);
+  const u = c.utilisations.find((x) => x.id === utilisationId);
+  if (!u) throw notFound("forward_utilisation_not_found");
+  if (!reason.trim()) throw unprocessable("cancel_reason_required", undefined, "reason");
+  c.utilisations = c.utilisations.filter((x) => x.id !== utilisationId);
+  c.utilised_amount = D.roundMoney(D.sub(c.utilised_amount, u.amount), c.base);
+  c.gain_loss = D.roundMoney(D.sub(c.gain_loss, u.gain_loss), c.quote);
+  c.version += 1;
+  emit("fx_contract.utilisation_undone", "fx_contract", c.id);
+  return forwardRead(c);
+}
+
+function allUtilisations(): { payment_id: string | null; amount: string }[] {
+  return s().forwards.flatMap((c) => c.utilisations);
+}
+
+/** What the receipt detail (RCP-01) lists: the forward utilisations booked against one payment. */
+export function forwardUtilisationsOfPayment(paymentId: string): ReceiptForwardUtilisation[] {
+  return s()
+    .forwards.flatMap((c) => c.utilisations.filter((u) => u.payment_id === paymentId).map((u) => ({ fx_contract_id: c.id, ref: c.ref, amount: u.amount, rate: u.spot_rate, gain_loss: u.gain_loss, quote: c.quote })))
+    .map((u) => structuredClone(u));
+}
+setForwardUtilisationLookup(forwardUtilisationsOfPayment);
 
 // ---------------------------------------------------------------- CST-01/02 vendor bills
 
@@ -830,6 +878,8 @@ function seedP1(): P1State {
       id: uid(KIND.forward, n),
       ref: `FWD-2026-${String(n).padStart(3, "0")}`,
       bank_name: bank,
+      bank_party_id: null,
+      bank_ref: null,
       base,
       quote: "INR",
       amount: D.roundMoney(amount, base),
@@ -844,6 +894,8 @@ function seedP1(): P1State {
       rollovers: [],
       cancelled_on: status ? day(-15) : null,
       cancel_reason: status ? "Order cancelled by the buyer" : null,
+      cancel_spot_rate: status ? "107.1000" : null,
+      archived_at: null,
       gain_loss: D.roundMoney(D.sum(utilisations.map((u) => u.gain_loss)), "INR"),
       notes: null,
       amounts_visible: true,

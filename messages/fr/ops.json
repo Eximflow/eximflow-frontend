@@ -1,0 +1,140 @@
+{
+  "console": {
+    "title": "Plateforme EximFlow",
+    "metaTitle": "Console de la plateforme",
+    "nav": {
+      "label": "Console de la plateforme",
+      "insights": "Indicateurs",
+      "credits": "Crédits",
+      "signups": "Inscriptions",
+      "workspaces": "Espaces de travail"
+    },
+    "role": {
+      "operator": "Opérateur",
+      "reviewer": "Relecteur"
+    },
+    "openApp": "Ouvrir l'application"
+  },
+  "gate": {
+    "checking": "Vérification de votre accès…",
+    "stepUp": {
+      "title": "Confirmez votre identité",
+      "body": "La console de la plateforme demande une vérification récente de votre second facteur.",
+      "confirm": "Confirmer avec votre second facteur",
+      "fallback": "Déconnectez-vous puis reconnectez-vous avec votre second facteur.",
+      "signOut": "Se déconnecter et se reconnecter"
+    },
+    "error": {
+      "title": "Impossible d'ouvrir la console de la plateforme",
+      "retry": "Réessayer"
+    }
+  },
+  "insights": {
+    "title": "Indicateurs",
+    "intro": "Activité, adoption, usage de l'IA et crédits de chaque espace de travail. Uniquement des nombres et des montants.",
+    "asOf": "Données du {time}",
+    "notComputed": "Pas encore calculé",
+    "refresh": "Actualiser maintenant",
+    "refreshed": "Actualisation : les chiffres seront à jour dans quelques minutes.",
+    "refreshFailed": "Impossible de lancer l'actualisation.",
+    "range": {
+      "label": "Période",
+      "d7": "7 jours",
+      "d30": "30 jours",
+      "d90": "90 jours",
+      "custom": "Personnalisée",
+      "customLabel": "Période personnalisée",
+      "days": "{from} – {to}, jours UTC",
+      "tooLong": "Choisissez au plus {max} jours."
+    },
+    "totals": {
+      "label": "Totaux",
+      "workspaces": "Espaces de travail",
+      "active7d": "Actifs sur 7 jours",
+      "signups": "Inscriptions sur la période",
+      "signupsByWeek": "Inscriptions par semaine",
+      "creditsUsed": "Crédits utilisés",
+      "aiCost": "Coût de l'IA (interne)"
+    },
+    "alerts": {
+      "label": "Filtrer par alerte",
+      "all": "Toutes",
+      "near_zero": "Presque à zéro",
+      "exhausted": "Épuisé",
+      "inactive_7d": "Inactif depuis 7 jours",
+      "stalled_onboarding": "Prise en main bloquée"
+    },
+    "table": {
+      "label": "Espaces de travail",
+      "workspace": "Espace de travail",
+      "created": "Créé",
+      "members": "Membres",
+      "membersValue": "{active}/{total} actifs",
+      "lastActive": "Dernière activité",
+      "never": "Jamais",
+      "funnel": "Entonnoir",
+      "funnelValue": "{n} sur 6",
+      "credits": "Crédits",
+      "used": "Utilisés sur la période",
+      "cost": "Coût de l'IA sur la période",
+      "alerts": "Alertes",
+      "noAlerts": "Aucune",
+      "sortBy": "Trier par {column}",
+      "open": "Ouvrir les indicateurs de {name}"
+    },
+    "credit": {
+      "balance": "{amount} crédits",
+      "state": {
+        "not_metered": "Non mesuré",
+        "ok": "Approvisionné",
+        "low": "Solde faible",
+        "exhausted": "Épuisé"
+      }
+    },
+    "empty": "Pas encore d'indicateurs : ils sont calculés chaque nuit.",
+    "emptyFilter": "Aucun espace de travail n'a cette alerte.",
+    "error": "Impossible de charger les indicateurs."
+  },
+  "workspace": {
+    "back": "Tous les espaces de travail",
+    "plan": "Formule : {plan}",
+    "noPlan": "Aucune formule",
+    "created": "Créé le {date}",
+    "funnel": "Entonnoir d'adoption",
+    "notYet": "Pas encore",
+    "step": {
+      "created": "Espace de travail créé",
+      "first_party": "Premier partenaire ajouté",
+      "first_shipment": "Premier envoi",
+      "first_document_issued": "Premier document émis",
+      "first_ai_use": "Premier usage de l'IA",
+      "first_approval": "Première approbation"
+    },
+    "daily": "Activité quotidienne",
+    "activity": "Membres actifs et événements IA par jour",
+    "creditsPerDay": "Crédits utilisés par jour",
+    "activeMembers": "Membres actifs",
+    "aiEvents": "Événements IA",
+    "creditsUsed": "Crédits utilisés",
+    "meters": "Compteurs ce mois-ci",
+    "meter": "Compteur",
+    "quantity": "Quantité",
+    "credits": "Crédits",
+    "cost": "Coût",
+    "total": "Total ce mois-ci",
+    "noMeters": "Aucun usage de l'IA ce mois-ci.",
+    "notFound": "Cet espace de travail n'existe pas ou a été supprimé.",
+    "error": "Impossible de charger les indicateurs de cet espace de travail.",
+    "meterName": {
+      "document_pages_read": "Pages de documents lues",
+      "messages_analysed": "Messages triés",
+      "ai_drafts": "Brouillons",
+      "autonomous_actions": "Actions faites pour vous",
+      "assistant_questions": "Questions à Purser",
+      "voice_minutes": "Minutes vocales",
+      "ai_managed_records": "Fiches suivies par l'IA",
+      "external_agent_calls": "Appels de systèmes connectés",
+      "tracked_containers": "Conteneurs suivis"
+    }
+  }
+}
