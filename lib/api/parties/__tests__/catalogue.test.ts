@@ -13,8 +13,7 @@ const keys = (o: object) => Object.keys(o).sort();
 
 describe("parties catalogue covers every code the logic returns", () => {
   it("enumerations", () => {
-    // `agent` (sales representative) has a label but is not yet a picker role: #143 adds it to PARTY_ROLES.
-    expect(keys(messages.roles).filter((r) => r !== "agent")).toEqual([...PARTY_ROLES].sort());
+    expect(keys(messages.roles)).toEqual([...PARTY_ROLES].sort());
     expect(keys(messages.addressKinds)).toEqual([...ADDRESS_KINDS].sort());
     expect(keys(messages.bank.methods)).toEqual([...VERIFICATION_METHODS].sort());
     expect(keys(messages.documentRules.stages)).toEqual([...STAGES].sort());
