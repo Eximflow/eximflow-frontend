@@ -372,6 +372,7 @@ const SHARED_WORDS: Record<string, string> = {
   "CMR": "road consignment note code",
   "CIM": "rail consignment code",
   "LR": "lorry receipt code",
+  "REX": "registered exporter number code",
   "CY": "container yard code",
   "HC": "high cube code",
   "ft": "unit of length",

@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "تنطبق الاتفاقية على الشهادات التفضيلية فقط. امسحها أو غيّر النوع.",
       "origin_country_required": "يحتاج كل بند إلى بلد المنشأ.",
       "issued_before_applied": "لا يمكن أن يسبق تاريخ الإصدار تاريخ تقديم الطلب.",
-      "exporting_country_required": "ليس للشحنة بلد مُصدِّر. حدده في الشحنة أولًا."
+      "exporting_country_required": "ليس للشحنة بلد مُصدِّر. حدده في الشحنة أولًا.",
+      "origin_criterion_unknown": "هذا المعيار غير موجود في هذا النموذج. اختر معيارًا من القائمة.",
+      "origin_criterion_required": "كل بند في إقرار المنشأ يحتاج إلى معيار المنشأ.",
+      "rex_number_required": "أضف رقم REX للشركة قبل إصدار إقرار المنشأ."
+    },
+    "preferential": {
+      "statementGroup": "إقرار المنشأ (REX)",
+      "printsOnInvoice": "يُطبع على الفاتورة التجارية",
+      "draftInvoice": "إعداد مسودة الفاتورة التجارية",
+      "draftCertificate": "إعداد مسودة الشهادة",
+      "leaveForWorksheet": "اتركه لورقة المنشأ",
+      "chooseCriterion": "اختر المعيار",
+      "worksheetLink": "ورقة المنشأ",
+      "criterionAllowed": "استخدم أحد المعايير التالية: {allowed}",
+      "criterionRequired": "اختر معيار المنشأ لهذا البند.",
+      "addRex": "أضف رقم REX",
+      "changed": "غيّر شخص آخر هذه الشهادة. أعد التحميل لعرض أحدث نسخة.",
+      "reload": "إعادة تحميل الشهادة"
     }
   },
   "signatures": {

@@ -406,7 +406,7 @@ function visibleText(value: string): string {
 }
 
 /** Words of three letters or more that stay Latin after the allow-lists above are removed. Small by design. */
-const TOKEN_ALLOW = new Set(["AI", "EximFlow", "Purser", "Tally", "WhatsApp", "Excel", "Esc", "else"]);
+const TOKEN_ALLOW = new Set(["AI", "EximFlow", "Purser", "Tally", "WhatsApp", "Excel", "Esc", "else", "REX"]);
 
 describe("AC2 no stray Latin words in the visible Thai text", () => {
   for (const ns of NAMESPACES) {

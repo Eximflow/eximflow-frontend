@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "Perjanjian hanya berlaku untuk sertifikat preferensial. Kosongkan atau ubah jenisnya.",
       "origin_country_required": "Setiap baris memerlukan negara asalnya.",
       "issued_before_applied": "Tanggal terbit tidak boleh sebelum tanggal pengajuan.",
-      "exporting_country_required": "Pengiriman tidak punya negara eksportir. Atur dulu di pengiriman."
+      "exporting_country_required": "Pengiriman tidak punya negara eksportir. Atur dulu di pengiriman.",
+      "origin_criterion_unknown": "Kriteria itu tidak ada di formulir ini. Pilih dari daftar.",
+      "origin_criterion_required": "Setiap baris pernyataan asal memerlukan kriteria asalnya.",
+      "rex_number_required": "Tambahkan nomor REX perusahaan sebelum membuat pernyataan asal."
+    },
+    "preferential": {
+      "statementGroup": "Pernyataan asal (REX)",
+      "printsOnInvoice": "Dicetak pada faktur komersial",
+      "draftInvoice": "Buat draf faktur komersial",
+      "draftCertificate": "Buat draf sertifikat",
+      "leaveForWorksheet": "Biarkan untuk lembar kerja asal barang",
+      "chooseCriterion": "Pilih kriteria",
+      "worksheetLink": "Lembar kerja asal barang",
+      "criterionAllowed": "Gunakan salah satu: {allowed}",
+      "criterionRequired": "Pilih kriteria asal untuk baris ini.",
+      "addRex": "Tambah nomor REX",
+      "changed": "Orang lain telah mengubah sertifikat ini. Muat ulang untuk melihat versi terbaru.",
+      "reload": "Muat ulang sertifikat"
     }
   },
   "signatures": {

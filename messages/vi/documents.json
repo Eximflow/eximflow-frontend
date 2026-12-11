@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "Hiệp định chỉ áp dụng cho giấy chứng nhận ưu đãi. Hãy xóa hoặc đổi loại.",
       "origin_country_required": "Mỗi dòng cần có nước xuất xứ.",
       "issued_before_applied": "Ngày cấp không thể trước ngày nộp đơn.",
-      "exporting_country_required": "Lô hàng chưa có nước xuất khẩu. Hãy đặt trên lô hàng trước."
+      "exporting_country_required": "Lô hàng chưa có nước xuất khẩu. Hãy đặt trên lô hàng trước.",
+      "origin_criterion_unknown": "Tiêu chí đó không có trong mẫu này. Chọn một tiêu chí trong danh sách.",
+      "origin_criterion_required": "Mỗi dòng của tuyên bố xuất xứ cần có tiêu chí xuất xứ.",
+      "rex_number_required": "Thêm số REX của công ty trước khi lập tuyên bố xuất xứ."
+    },
+    "preferential": {
+      "statementGroup": "Tuyên bố xuất xứ (REX)",
+      "printsOnInvoice": "In trên hóa đơn thương mại",
+      "draftInvoice": "Soạn nháp hóa đơn thương mại",
+      "draftCertificate": "Soạn nháp giấy chứng nhận",
+      "leaveForWorksheet": "Để cho bảng tính xuất xứ",
+      "chooseCriterion": "Chọn tiêu chí",
+      "worksheetLink": "Bảng tính xuất xứ",
+      "criterionAllowed": "Dùng một trong: {allowed}",
+      "criterionRequired": "Chọn tiêu chí xuất xứ cho dòng này.",
+      "addRex": "Thêm số REX",
+      "changed": "Người khác đã thay đổi giấy chứng nhận này. Hãy tải lại để xem phiên bản mới nhất.",
+      "reload": "Tải lại giấy chứng nhận"
     }
   },
   "signatures": {

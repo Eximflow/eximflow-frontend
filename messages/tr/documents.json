@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "Anlaşma yalnızca tercihli şahadetnameler için geçerli. Temizleyin ya da türünü değiştirin.",
       "origin_country_required": "Her kalemin menşe ülkesi gerekli.",
       "issued_before_applied": "Düzenlenme tarihi başvuru tarihinden önce olamaz.",
-      "exporting_country_required": "Sevkiyatın ihracat ülkesi yok. Önce sevkiyatta ayarlayın."
+      "exporting_country_required": "Sevkiyatın ihracat ülkesi yok. Önce sevkiyatta ayarlayın.",
+      "origin_criterion_unknown": "Bu kriter bu formda yok. Listeden birini seçin.",
+      "origin_criterion_required": "Menşe beyanındaki her satırın menşe kriteri olmalıdır.",
+      "rex_number_required": "Menşe beyanı vermeden önce şirketin REX numarasını ekleyin."
+    },
+    "preferential": {
+      "statementGroup": "Menşe beyanı (REX)",
+      "printsOnInvoice": "Ticari faturaya basılır",
+      "draftInvoice": "Ticari fatura taslağı hazırla",
+      "draftCertificate": "Şahadetname taslağı hazırla",
+      "leaveForWorksheet": "Menşe çalışma sayfasına bırak",
+      "chooseCriterion": "Bir kriter seçin",
+      "worksheetLink": "Menşe çalışma sayfası",
+      "criterionAllowed": "Şunlardan birini kullanın: {allowed}",
+      "criterionRequired": "Bu satır için menşe kriterini seçin.",
+      "addRex": "REX numarasını ekle",
+      "changed": "Başka biri bu şahadetnameyi değiştirdi. En son sürümü görmek için yeniden yükleyin.",
+      "reload": "Şahadetnameyi yeniden yükle"
     }
   },
   "signatures": {

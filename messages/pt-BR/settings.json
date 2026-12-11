@@ -324,7 +324,8 @@
       "scope": "Aplica-se a",
       "valid": "Válido",
       "status": "Situação",
-      "print": "Nos documentos"
+      "print": "Nos documentos",
+      "entity": "Entidade jurídica"
     },
     "status": {
       "active": "Ativo",
@@ -341,13 +342,15 @@
       "issuer": "Emitido por",
       "scope": "Aplica-se a",
       "print": "Imprimir em faturas proforma e faturas",
-      "notes": "Observações"
+      "notes": "Observações",
+      "entity": "Entidade jurídica"
     },
     "help": {
       "country": "Geralmente seu país de origem; adicione outros para filiais e armazéns no exterior.",
       "number": "Como aparece no certificado. Os espaços são removidos.",
       "scope": "Um porto, filial ou grupo de produtos, se não cobrir a empresa inteira.",
-      "print": "Exibido no bloco do vendedor dos documentos de comércio enquanto estiver válido."
+      "print": "Exibido no bloco do vendedor dos documentos de comércio enquanto estiver válido.",
+      "entity": "A empresa a que esta inscrição pertence."
     },
     "placeholders": {
       "issuer": "Receita Federal, SEFAZ…",
@@ -368,7 +371,8 @@
       "title": "Nenhuma inscrição ainda",
       "body": "O pacote de seu país pede números como {names}. Adicione-os para que os documentos os imprimam.",
       "yourIds": "seus números fiscais e de comércio"
-    }
+    },
+    "addRex": "Adicionar número REX"
   },
   "bank": {
     "intro": "Contas em que seus compradores pagam. Cada moeda tem uma conta padrão, impressa em faturas proforma e faturas nessa moeda.",

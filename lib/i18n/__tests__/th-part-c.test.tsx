@@ -79,6 +79,7 @@ const thai: Record<PartNs, Tree> = {
 /** Latin codes, keyboard keys and file-format or unit names that Thai trade text keeps everywhere. */
 const GLOBAL_LATIN = new Set<string>([
   "AI",
+  "REX",
   "ETD",
   "ETA",
   "VGM",

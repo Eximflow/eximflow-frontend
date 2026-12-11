@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "協定只適用於優惠證明書。請清除或更改類別。",
       "origin_country_required": "每個項目都需要其原產國。",
       "issued_before_applied": "簽發日期不可早於申請日期。",
-      "exporting_country_required": "此貨運沒有出口國。請先於貨運中設定。"
+      "exporting_country_required": "此貨運沒有出口國。請先於貨運中設定。",
+      "origin_criterion_unknown": "該標準不在此表格內。請從清單中選擇。",
+      "origin_criterion_required": "原產地聲明的每一行都需要原產地標準。",
+      "rex_number_required": "作出原產地聲明前，請先新增公司的 REX 編號。"
+    },
+    "preferential": {
+      "statementGroup": "原產地聲明（REX）",
+      "printsOnInvoice": "列印在商業發票上",
+      "draftInvoice": "草擬商業發票",
+      "draftCertificate": "草擬證明書",
+      "leaveForWorksheet": "留給原產地工作表",
+      "chooseCriterion": "選擇標準",
+      "worksheetLink": "原產地工作表",
+      "criterionAllowed": "請使用以下其中之一：{allowed}",
+      "criterionRequired": "請為此行選擇原產地標準。",
+      "addRex": "新增 REX 編號",
+      "changed": "其他人已變更此證明書。請重新載入以查看最新版本。",
+      "reload": "重新載入證明書"
     }
   },
   "signatures": {

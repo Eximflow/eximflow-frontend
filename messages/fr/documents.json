@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "L'accord ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
       "origin_country_required": "Chaque ligne doit avoir son pays d'origine.",
       "issued_before_applied": "La date d'émission ne peut pas précéder la date de la demande.",
-      "exporting_country_required": "L'envoi n'a pas de pays exportateur. Renseignez-le d'abord sur l'envoi."
+      "exporting_country_required": "L'envoi n'a pas de pays exportateur. Renseignez-le d'abord sur l'envoi.",
+      "origin_criterion_unknown": "Ce critère ne figure pas sur ce formulaire. Choisissez-en un dans la liste.",
+      "origin_criterion_required": "Chaque ligne d'une déclaration d'origine a besoin de son critère d'origine.",
+      "rex_number_required": "Ajoutez le numéro REX de l'entreprise avant de faire une déclaration d'origine."
+    },
+    "preferential": {
+      "statementGroup": "Déclaration d'origine (REX)",
+      "printsOnInvoice": "S'imprime sur la facture commerciale",
+      "draftInvoice": "Préparer la facture commerciale",
+      "draftCertificate": "Préparer le certificat",
+      "leaveForWorksheet": "Laisser pour la fiche d'origine",
+      "chooseCriterion": "Choisissez un critère",
+      "worksheetLink": "Fiche d'origine",
+      "criterionAllowed": "Utilisez l'un de ceux-ci : {allowed}",
+      "criterionRequired": "Choisissez le critère d'origine de cette ligne.",
+      "addRex": "Ajouter le numéro REX",
+      "changed": "Quelqu'un d'autre a modifié ce certificat. Rechargez pour voir la dernière version.",
+      "reload": "Recharger le certificat"
     }
   },
   "signatures": {

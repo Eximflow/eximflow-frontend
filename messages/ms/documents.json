@@ -1496,7 +1496,24 @@
       "agreement_on_non_preferential": "Perjanjian hanya terpakai untuk sijil asal pilihan. Kosongkannya atau tukar jenisnya.",
       "origin_country_required": "Setiap baris memerlukan negara asalnya.",
       "issued_before_applied": "Tarikh keluaran tidak boleh sebelum tarikh permohonan.",
-      "exporting_country_required": "Penghantaran tiada negara eksport. Tetapkannya pada penghantaran dahulu."
+      "exporting_country_required": "Penghantaran tiada negara eksport. Tetapkannya pada penghantaran dahulu.",
+      "origin_criterion_unknown": "Kriteria itu tiada pada borang ini. Pilih satu daripada senarai.",
+      "origin_criterion_required": "Setiap baris pernyataan asal memerlukan kriteria asalnya.",
+      "rex_number_required": "Tambah nombor REX syarikat sebelum membuat pernyataan asal."
+    },
+    "preferential": {
+      "statementGroup": "Pernyataan asal (REX)",
+      "printsOnInvoice": "Dicetak pada invois komersial",
+      "draftInvoice": "Sediakan draf invois komersial",
+      "draftCertificate": "Sediakan draf sijil",
+      "leaveForWorksheet": "Biarkan untuk lembaran kerja asal",
+      "chooseCriterion": "Pilih kriteria",
+      "worksheetLink": "Lembaran kerja asal",
+      "criterionAllowed": "Gunakan salah satu: {allowed}",
+      "criterionRequired": "Pilih kriteria asal untuk baris ini.",
+      "addRex": "Tambah nombor REX",
+      "changed": "Orang lain telah menukar sijil ini. Muat semula untuk melihat versi terkini.",
+      "reload": "Muat semula sijil"
     }
   },
   "signatures": {

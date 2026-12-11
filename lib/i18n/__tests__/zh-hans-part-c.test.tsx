@@ -247,7 +247,7 @@ const LATIN_ALLOWED = new Set([
   "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
   "SOLAS", "TEU", "UN", "VGM", "ARN", "CAS", "ADR", "IPI", "PIS", "COFINS", "ICMS", "MST", "RoDTEP", "RoSCTL",
   "EPCG", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
-  "Apostille", "MCP", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
+  "Apostille", "MCP", "REX", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
   // Products, brands and carriers
   "EximFlow", "Purser", "WhatsApp", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "SWIFT",
   "Excel", "Word", "Google",
