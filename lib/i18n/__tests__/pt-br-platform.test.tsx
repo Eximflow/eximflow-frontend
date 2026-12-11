@@ -5,12 +5,15 @@
  * real provider and useT with no "[i18n]" warning, and the shell navigation and the settings home render Portuguese.
  */
 import { cleanup, render, screen } from "@testing-library/react";
+import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
 import { createElement, type ComponentType, type ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { MobileNav } from "@/components/shell/mobile-nav";
 import { SettingsHome } from "@/components/settings/home/settings-home";
+import { SETTINGS_SECTIONS, searchSections } from "@/components/settings/sections";
 import { I18nProvider, useT } from "@/lib/i18n/provider";
+import { LOADERS } from "@/lib/i18n/loaders.gen";
 import type { Messages } from "@/lib/i18n/messages";
 import enAuth from "@/messages/en/auth.json";
 import enCommon from "@/messages/en/common.json";
@@ -34,6 +37,15 @@ import ptSettings from "@/messages/pt-BR/settings.json";
 import ptShell from "@/messages/pt-BR/shell.json";
 import ptTasks from "@/messages/pt-BR/tasks.json";
 import ptUi from "@/messages/pt-BR/ui.json";
+
+// Every permission the settings sections ask for, so the section list renders in full.
+vi.mock("@/lib/permissions", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/permissions")>()),
+  usePermissions: () => ({
+    permissions: ["audit:read", "finance:read", "settings:manage", "trade:read", "tenant:read", "integrations:manage", "workspace:data"],
+    ready: true,
+  }),
+}));
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -177,15 +189,80 @@ function isFormatOnly(value: string): boolean {
   return value.replace(/\{[^}]*\}|<[^>]*>|[\d\s\p{P}\p{S}]/gu, "") === "";
 }
 
+/** A parsed ICU element, as far as these checks need it (see @formatjs/icu-messageformat-parser). */
+type IcuNode = { type: number; options?: Record<string, { value: IcuNode[] }>; children?: IcuNode[] };
+
+/** Visits every element of a parsed message, including the ones inside plural, select and tag bodies. */
+function walkIcu(elements: IcuNode[], visit: (node: IcuNode) => void) {
+  for (const el of elements) {
+    visit(el);
+    for (const option of Object.values(el.options ?? {})) walkIcu(option.value, visit);
+    if (el.children) walkIcu(el.children, visit);
+  }
+}
+
 /**
- * The ICU structure a translation must keep: the exact `=N` selectors and the select case keys (both come from code).
- * Argument names and tags are checked by check-catalogues (samePlaceholders); plural categories may differ by language.
+ * The ICU structure a translation must keep, read from the parsed message: the exact `=N` selectors of plurals and the
+ * select case keys. Argument names and tags are checked by check-catalogues (samePlaceholders); plural categories
+ * (one/other) may differ by language.
  */
 function icuStructure(value: string): string {
-  const exact = [...value.matchAll(/=(\d+)\s*\{/g)].map((m) => `=${m[1]}`).sort();
-  const selects = [...value.matchAll(/,\s*select\s*,\s*([^}]*?)\{/g)].map((m) => m[1].trim()).sort();
-  return JSON.stringify({ exact, selects });
+  const ast = parse(value) as unknown as IcuNode[];
+  const exact: string[] = [];
+  const selects: string[] = [];
+  walkIcu(ast, (node) => {
+    for (const key of Object.keys(node.options ?? {})) {
+      if (node.type === TYPE.plural && key.startsWith("=")) exact.push(key);
+      if (node.type === TYPE.select) selects.push(key);
+    }
+  });
+  return JSON.stringify({ exact: exact.sort(), selects: selects.sort() });
 }
+
+/** For each plural in a message (in order), whether each of its options contains a `#` (the count). */
+function pluralPounds(value: string): Map<string, boolean>[] {
+  const plurals: Map<string, boolean>[] = [];
+  walkIcu(parse(value) as unknown as IcuNode[], (node) => {
+    if (node.type !== TYPE.plural) return;
+    const options = new Map<string, boolean>();
+    for (const [selector, option] of Object.entries(node.options ?? {})) {
+      let pound = false;
+      walkIcu(option.value, (inner) => {
+        if (inner.type === TYPE.pound) pound = true;
+      });
+      options.set(selector, pound);
+    }
+    plurals.push(options);
+  });
+  return plurals;
+}
+
+/** Words of four or more letters in the sentence text of a value. */
+function sharedWords(value: string): Set<string> {
+  return new Set((sentenceText(value).match(/\p{L}{4,}/gu) ?? []).map((w) => w.toLowerCase()));
+}
+
+/**
+ * Four-letter-plus words that a Portuguese value may share with its English value: brands, loanwords and codes that
+ * Brazilian copy uses unchanged. Anything else shared with the English value is a sign the value was left in English.
+ */
+const SHARED_WORD_ALLOWED = new Set([
+  // Brands, products and organisations
+  "eximflow", "purser", "tally", "whatsapp", "google", "microsoft", "webhooks", "indiamart", "packform", "drive", "drives",
+  "gmail", "outlook", "quickbooks", "xero", "zoho", "books", "alibaba", "marketplace", "meridian", "exports", "rhein",
+  "chemie", "handelsbank", "deutsche", "arjun", "sheva", "nhava",
+  // Loanwords Brazilian copy uses unchanged
+  "excel", "email", "link", "links", "lead", "leads", "base", "item", "total", "final", "normal", "volume", "prompt", "push",
+  "zoom", "agenda", "subtotal", "online", "offline", "office", "site", "menu", "menus", "submenus", "word", "editor", "post",
+  "drafts", "explore", "spam", "auditor", "local", "status", "real", "legal", "display", "download", "original", "back",
+  "enter", "zero", "token", "signature", "layout", "manual", "terminal", "global", "animal", "fiscal", "proforma", "pallet",
+  "pallets", "revise", "floats", "strings", "phishing", "incoterms", "multimodal", "flat", "rack", "trading", "swift",
+  "circular", "docs", "patterns", "idempotency", "currency", "country", "name", "sort", "code", "skus", "https", "json",
+  "xlsx", "ctrl",
+  // Codes, standards and identifiers
+  "gstin", "iban", "ifsc", "eefc", "citi", "locode", "jpeg", "pkcs", "saml", "hmac", "iana", "asean", "usmca", "agri",
+  "signature", "stock",
+]);
 
 const ptMessages = { ...portuguese } as unknown as Messages;
 const Provide = I18nProvider as unknown as ComponentType<{ locale: "pt-BR"; messages: Messages; children?: ReactNode }>;
@@ -297,6 +374,42 @@ describe("AC2 every Portuguese value is Portuguese, or an allowed identical valu
     });
   }
 
+  for (const ns of NAMESPACES) {
+    it(`${ns}: a plural option that shows the count in English shows it in Portuguese too (#)`, () => {
+      const en = new Map(leaves(english[ns]));
+      const offenders: string[] = [];
+      for (const [key, value] of leaves(portuguese[ns])) {
+        const enValue = String(en.get(key) ?? "");
+        if (!enValue.includes("plural")) continue;
+        const enPlurals = pluralPounds(enValue);
+        const ptPlurals = pluralPounds(value);
+        if (enPlurals.length !== ptPlurals.length) {
+          offenders.push(`${key}: ${enPlurals.length} plural(s) in English, ${ptPlurals.length} in Portuguese`);
+          continue;
+        }
+        enPlurals.forEach((options, i) => {
+          for (const [selector, pound] of options) {
+            if (pound && !ptPlurals[i].get(selector)) offenders.push(`${key}: option "${selector}" lost #`);
+          }
+        });
+      }
+      expect(offenders).toEqual([]);
+    });
+  }
+
+  for (const ns of NAMESPACES) {
+    it(`${ns}: a value that is not identical to English shares no 4+ letter word with its English value`, () => {
+      const en = new Map(leaves(english[ns]));
+      const offenders = leaves(portuguese[ns])
+        .filter(([key, value]) => value !== "" && value !== en.get(key))
+        .flatMap(([key, value]) => {
+          const shared = [...sharedWords(value)].filter((w) => sharedWords(String(en.get(key) ?? "")).has(w) && !SHARED_WORD_ALLOWED.has(w));
+          return shared.length ? [`${key}: ${shared.join(", ")}`] : [];
+        });
+      expect(offenders).toEqual([]);
+    });
+  }
+
   it("keeps English's intentionally empty keys empty", () => {
     for (const ns of NAMESPACES) {
       const enEmpty = leaves(english[ns]).filter(([, v]) => v === "").map(([k]) => k);
@@ -343,7 +456,9 @@ describe("AC3 the shell navigation and the settings home render Portuguese", () 
         </Provide>
       </Providers>,
     );
-    expect(screen.getByText("Mais")).toBeInTheDocument();
+    for (const label of ["Início", "Embarques", "Tarefas", "Caixa", "Mais"]) {
+      expect(screen.getByText(label), label).toBeInTheDocument();
+    }
     expect(container.textContent).not.toMatch(/\bnav\.[a-zA-Z]+/);
     expect(container.textContent).not.toMatch(/\btabMore\b/);
     expectNoEnglishText(container);
@@ -358,10 +473,29 @@ describe("AC3 the shell navigation and the settings home render Portuguese", () 
       </Providers>,
     );
     expect(screen.getByRole("heading", { name: "Configurações" })).toBeInTheDocument();
-    // The section list waits for the permission check, so assert the rendered intro and search copy instead.
-    expect(container.textContent).toContain("Tudo o que define como o seu espaço de trabalho funciona");
+    expect(container.textContent).toContain("Tudo o que define como seu espaço de trabalho funciona");
+    for (const label of ["Usuários", "Segurança", "Trilha de auditoria"]) {
+      expect(container.textContent, label).toContain(label);
+    }
     expect(screen.getByRole("textbox", { name: "Pesquisar configurações" })).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\bhome\.[a-zA-Z]+/);
     expectNoEnglishText(container);
   });
 });
+
+describe("settings search and loaders", () => {
+  it("suggests search terms that the Portuguese index matches", () => {
+    const placeholder = (ptSettings as unknown as { home: { searchPlaceholder: string } }).home.searchPlaceholder;
+    expect(placeholder).toContain("“gstin”");
+    expect(placeholder).toContain("“usuários”");
+    const sections = (ptSettings as unknown as { sections: Record<string, { label: string; description: string }> }).sections;
+    const localised = SETTINGS_SECTIONS.map((s) => ({ ...s, label: sections[s.key]?.label ?? s.label, description: sections[s.key]?.description ?? s.description }));
+    expect(searchSections(localised, "gstin").map((s) => s.key)).toContain("registrations");
+    expect(searchSections(localised, "usuários").map((s) => s.key)).toContain("users");
+  });
+
+  it("registers all eleven platform namespaces for pt-BR in the loaders", () => {
+    expect(Object.keys(LOADERS["pt-BR"] ?? {})).toEqual(expect.arrayContaining(NAMESPACES));
+  });
+});
+
