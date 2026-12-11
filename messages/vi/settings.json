@@ -65,7 +65,7 @@
     },
     "entities": {
       "label": "Pháp nhân",
-      "description": "Các công ty trong tập đoàn của bạn giao dịch: hồ sơ, đánh số, tổng quan nhóm"
+      "description": "Các công ty mà tập đoàn của bạn dùng để giao dịch: hồ sơ, đánh số, tổng quan nhóm"
     },
     "users": {
       "label": "Người dùng",
@@ -101,7 +101,7 @@
     },
     "country-packs": {
       "label": "Gói quốc gia",
-      "description": "Các quốc gia bạn dùng quy tắc của họ và các tham số có ngày hiệu lực"
+      "description": "Các quốc gia có quy tắc bạn đang áp dụng và tham số theo ngày hiệu lực"
     },
     "rule-packs": {
       "label": "Gói quy tắc",
