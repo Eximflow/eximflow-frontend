@@ -26,7 +26,7 @@
   },
   "values": {
     "notStated": "Não informado",
-    "hiddenForRole": "Oculto para o seu perfil",
+    "hiddenForRole": "Oculto para seu perfil",
     "none": "Nenhum",
     "yes": "Sim",
     "no": "Não",
@@ -51,7 +51,7 @@
     "not_found": "Este registro não existe ou foi removido.",
     "has_dependents": "Isto ainda é usado por trabalhos em aberto. Feche ou mova esse trabalho primeiro.",
     "archived": "Este registro está arquivado. Restaure-o para alterá-lo.",
-    "ai_disabled": "Este recurso de IA está desativado no seu espaço de trabalho.",
+    "ai_disabled": "Este recurso de IA está desativado em seu espaço de trabalho.",
     "conflict": "Isto conflita com o estado atual do registro. Recarregue e tente novamente.",
     "precondition_failed": "Outra pessoa alterou isto enquanto você editava. Revise a versão dela e salve novamente.",
     "precondition_required": "Recarregue o registro antes de alterá-lo.",
@@ -90,9 +90,9 @@
     "label": "Idioma"
   },
   "permission": {
-    "hidden": "Oculto para o seu perfil",
+    "hidden": "Oculto para seu perfil",
     "noAccess": "Você não tem acesso a isto",
-    "askAdmin": "Peça a um administrador do espaço de trabalho para alterar o seu perfil."
+    "askAdmin": "Peça a um administrador do espaço de trabalho para alterar seu perfil."
   },
   "stream": {
     "connected": "Atualizações ao vivo ativadas",
@@ -122,7 +122,7 @@
       "evening": "Boa noite"
     },
     "inZone": "{time} {zone}",
-    "yourTime": "{time} no seu horário",
+    "yourTime": "{time} em seu horário",
     "fiscalYear": "Exercício {year}",
     "fiscalYearSpan": "Exercício {start}–{end}"
   }

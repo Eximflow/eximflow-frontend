@@ -58,7 +58,7 @@
     "payments": "Pagamentos",
     "invoices": "Faturas",
     "receipts": "Recebimentos",
-    "proceeds": "Câmbio",
+    "proceeds": "Recebimentos de exportação",
     "incentives": "Incentivos",
     "costs": "Custos e contas a pagar",
     "forwards": "Contratos a termo",
@@ -76,7 +76,7 @@
     "settingsHome": "Configurações",
     "profile": "Perfil e preferências",
     "company": "Empresa",
-    "registrations": "Cadastros",
+    "registrations": "Inscrições",
     "bankAccounts": "Contas bancárias",
     "locations": "Filiais e locais",
     "users": "Usuários",
@@ -94,7 +94,7 @@
     "bankFacilities": "Linhas bancárias",
     "insurance": "Apólices de seguro",
     "data": "Importar e exportar",
-    "audit": "Registro de auditoria",
+    "audit": "Trilha de auditoria",
     "security": "Segurança",
     "billing": "Cobrança e plano",
     "search": "Pesquisar",
@@ -220,7 +220,7 @@
       "comments": "Comentários"
     },
     "purserTitle": "Purser",
-    "purserSub": "Respostas com base nos dados da sua empresa, com fontes",
+    "purserSub": "Respostas com base nos dados de sua empresa, com fontes",
     "tryAsking": "Experimente perguntar",
     "purserRule": "O Purser rascunha e explica. Ele nunca envia, paga, arquiva ou exclui: tudo o que sai da empresa aguarda a aprovação de uma pessoa.",
     "askLabel": "Perguntar ao Purser",
@@ -237,7 +237,7 @@
     "empty": {
       "activity": {
         "title": "Nenhuma atividade da IA aqui ainda",
-        "body": "Quando a IA ler, verificar ou rascunhar algo nesta página, cada etapa aparece aqui com a sua evidência."
+        "body": "Quando a IA ler, verificar ou rascunhar algo nesta página, cada etapa aparece aqui com sua evidência."
       },
       "suggestions": {
         "title": "Nenhuma sugestão aguardando",
@@ -260,7 +260,7 @@
     "intro": "Conte-nos o que aconteceu. Respondemos para {email}, normalmente em um dia útil.",
     "what": "Em que você precisa de ajuda?",
     "placeholder": "O que você estava fazendo e o que esperava que acontecesse?",
-    "privacy": "O suporte vê a sua mensagem e a página em que você estava, nunca os seus registros, a menos que você os compartilhe.",
+    "privacy": "O suporte vê sua mensagem e a página em que você estava, nunca seus registros, a menos que você os compartilhe.",
     "send": "Enviar ao suporte",
     "sending": "Enviando…",
     "sent": "Enviado ao suporte do EximFlow. Responderemos por e-mail.",
@@ -297,7 +297,7 @@
     "tenant_read": "Ver o espaço de trabalho",
     "tenant_manage": "Gerenciar o espaço de trabalho",
     "members_manage": "Gerenciar usuários e perfis",
-    "audit_read": "Ver o registro de auditoria",
+    "audit_read": "Ver a trilha de auditoria",
     "master_read": "Ver parceiros e produtos",
     "master_write": "Editar parceiros e produtos",
     "trade_read": "Ver registros de comércio",
@@ -378,7 +378,7 @@
     },
     "soon": {
       "title": "{page} está a caminho",
-      "body": "Esta parte do EximFlow está sendo construída e ainda não está aberta no seu espaço de trabalho. Todo o resto funciona normalmente."
+      "body": "Esta parte do EximFlow está sendo construída e ainda não está aberta em seu espaço de trabalho. Todo o resto funciona normalmente."
     },
     "error": {
       "eyebrow": "Algo deu errado",
@@ -420,8 +420,8 @@
       "signOut": "Sair",
       "checkAgain": "Verificar novamente",
       "pending_approval": {
-        "title": "Estamos analisando o seu cadastro",
-        "body": "Obrigado por se cadastrar. Enviaremos um e-mail assim que o seu espaço de trabalho estiver pronto, normalmente em até um dia útil."
+        "title": "Estamos analisando seu cadastro",
+        "body": "Obrigado por se cadastrar. Enviaremos um e-mail assim que seu espaço de trabalho estiver pronto, normalmente em até um dia útil."
       },
       "suspended": {
         "title": "Este espaço de trabalho está pausado",
@@ -438,16 +438,16 @@
     "meta": {
       "signIn": "Entrar",
       "signUp": "Crie seu espaço de trabalho",
-      "invite": "Entre para a sua equipe",
+      "invite": "Entre para sua equipe",
       "reset": "Redefinir sua senha"
     },
     "or": "ou",
     "aside": {
-      "title": "Todo comércio, da consulta ao recebimento, em um só lugar tranquilo.",
+      "title": "Toda operação, da consulta ao recebimento, em um só lugar tranquilo.",
       "approvalTitle": "Nada sai sem uma pessoa",
       "approvalBody": "A IA lê, verifica e rascunha. Você aprova tudo o que for enviado, arquivado ou pago.",
       "globalTitle": "Qualquer país, qualquer moeda",
-      "globalBody": "Os pacotes de país trazem os documentos e regras de cada mercado; o dinheiro permanece exato na sua própria moeda.",
+      "globalBody": "Os pacotes de país trazem os documentos e regras de cada mercado; o dinheiro permanece exato em sua própria moeda.",
       "historyTitle": "Cada alteração no registro",
       "historyBody": "Quem mudou o quê, quando e por quê, em cada embarque, documento e pagamento.",
       "footer": "Os dados de demonstração são fictícios. Nenhuma empresa ou pessoa real."
@@ -464,10 +464,10 @@
     },
     "signIn": {
       "title": "Entrar no EximFlow",
-      "sub": "Bem-vindo de volta. Continue de onde a sua equipe parou.",
+      "sub": "Bem-vindo de volta. Continue de onde sua equipe parou.",
       "continue": "Continuar com e-mail",
       "google": "Continuar com o Google",
-      "ssoHint": "O Google e o login único são ativados quando o seu espaço de trabalho os conecta.",
+      "ssoHint": "O Google e o login único são ativados quando seu espaço de trabalho os conecta.",
       "emailInvalid": "Digite um e-mail como nome@empresa.com.",
       "emailUnknown": "Não há conta com este e-mail neste espaço de trabalho. Confira a grafia ou escolha uma pessoa de demonstração abaixo.",
       "signedOut": "Você saiu. Até breve.",
@@ -486,14 +486,14 @@
       "sub": "Comece por você. Sua empresa vem em seguida.",
       "companyTitle": "Configure sua empresa",
       "addTitle": "Adicionar outra empresa",
-      "companySub": "O seu país define o pacote de país inicial: documentos, números de cadastro e regras. Você pode adicionar mais países depois.",
+      "companySub": "Seu país define o pacote de país inicial: documentos, números de cadastro e regras. Você pode adicionar mais países depois.",
       "continue": "Continuar",
       "terms": "Ao continuar, você concorda com os termos de uso e a política de privacidade do EximFlow.",
       "passwordHint": "Pelo menos 10 caracteres. Uma frase que você lembre funciona bem.",
       "passwordShort": "Use pelo menos 10 caracteres.",
-      "nameRequired": "Digite o seu nome.",
-      "companyRequired": "Digite o nome da sua empresa.",
-      "countryRequired": "Escolha o país em que a sua empresa está registrada.",
+      "nameRequired": "Digite seu nome.",
+      "companyRequired": "Digite o nome de sua empresa.",
+      "countryRequired": "Escolha o país em que sua empresa está registrada.",
       "countryPick": "Escolha um país",
       "countryHint": "Onde a empresa está registrada.",
       "currencyHint": "A moeda em que seus livros são mantidos. As operações podem usar qualquer moeda.",
@@ -502,9 +502,9 @@
       "role": {
         "exporter": "Exportação",
         "importer": "Importação",
-        "trader": "Intermediário comercial"
+        "trader": "Trading"
       },
-      "packNote": "O pacote de país {country} será ativado: seus documentos, cadastros e regras. Outros países podem ser adicionados em Configurações › Pacotes de países.",
+      "packNote": "O pacote de país {country} será ativado: seus documentos, inscrições e regras. Outros países podem ser adicionados em Configurações › Pacotes de países.",
       "create": "Criar {company}",
       "workspace": "espaço de trabalho",
       "creating": "Criando seu espaço de trabalho…",
@@ -565,7 +565,7 @@
       "back": "Voltar para o login",
       "chooseTitle": "Escolha uma nova senha",
       "chooseSub": "Use pelo menos 10 caracteres.",
-      "signedOutEverywhere": "Você será desconectado dos seus outros dispositivos.",
+      "signedOutEverywhere": "Você será desconectado de seus outros dispositivos.",
       "newPassword": "Nova senha",
       "confirm": "Confirmar nova senha",
       "mismatch": "As senhas não coincidem.",
@@ -617,17 +617,17 @@
     "payment": "Pagamentos",
     "message_thread": "Conversas",
     "task": "Tarefas",
-    "company_registration": "Cadastros",
+    "company_registration": "Inscrições",
     "invoice_note": "Notas de crédito e débito",
     "inward_remittance": "Remessas recebidas",
-    "realisation_certificate": "Certificados de câmbio",
+    "realisation_certificate": "Comprovantes de ingresso de divisas",
     "customs_declaration": "Declarações Únicas de Exportação (DU-E)",
     "bank_submission": "Apresentações ao banco",
     "price_list": "Tabelas de preços"
   },
   "profile": {
     "personal": "Dados pessoais",
-    "personalBody": "Como você aparece para a sua equipe e nos documentos que assina.",
+    "personalBody": "Como você aparece para sua equipe e nos documentos que assina.",
     "noName": "Seu nome",
     "emailHint": "Seu e-mail de login. Altere-o nas configurações de segurança da conta.",
     "phone": "Telefone",
@@ -649,7 +649,7 @@
     "signatureOnFile": "Há uma assinatura cadastrada",
     "signatureAlt": "Sua assinatura",
     "region": "Idioma e região",
-    "regionBody": "Datas e horários aparecem no seu fuso horário; os prazos também mostram o horário local do porto.",
+    "regionBody": "Datas e horários aparecem em seu fuso horário; os prazos também mostram o horário local do porto.",
     "languageHint": "Traduções ausentes aparecem em inglês.",
     "localTime": "São {time} em {zone}",
     "useDevice": "Usar o fuso deste dispositivo ({zone})",
@@ -692,7 +692,7 @@
       "shipment_alert": "Alertas de embarque",
       "export_ready": "Exportações prontas para baixar",
       "ai_allowance": "Limites de uso da IA",
-      "expiry_reminder": "Arquivos KYC e cadastros vencendo",
+      "expiry_reminder": "Arquivos KYC e inscrições vencendo",
       "integration_failed": "Integrações que pararam de funcionar",
       "access_request": "Pedidos de acesso",
       "lead_received": "Novos leads",

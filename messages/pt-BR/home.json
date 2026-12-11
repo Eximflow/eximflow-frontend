@@ -17,7 +17,7 @@
   "decisions": {
     "cta": "{count, plural, one {# decisão aguarda você} other {# decisões aguardam você}}",
     "line": "{count, plural, one {# decisão aguarda você.} other {# decisões aguardam você.}}",
-    "none": "Nada aguarda a sua decisão.",
+    "none": "Nada aguarda sua decisão.",
     "review": "Revisar",
     "oldest": "mais antiga"
   },
@@ -30,7 +30,7 @@
     "left": "{label}: faltam {time}",
     "calendar": "Todos os prazos",
     "none": "Nenhum prazo final se aproximando",
-    "noneBody": "Os prazos finais dos seus embarques aparecem aqui com contagem regressiva ao vivo."
+    "noneBody": "Os prazos finais de seus embarques aparecem aqui com contagem regressiva ao vivo."
   },
   "documents": {
     "title": "Documentos prontos para embarque",
@@ -48,12 +48,12 @@
     "unavailable": "Os recebíveis não estão disponíveis no momento.",
     "outstanding": "Recebíveis em aberto",
     "nothingOutstanding": "Nada em aberto.",
-    "hidden": "Oculto para o seu perfil",
+    "hidden": "Oculto para seu perfil",
     "invoices": "{count, plural, one {# fatura} other {# faturas}}",
     "overdue": "{count, plural, =0 {Nenhuma fatura atrasada} one {# fatura atrasada} other {# faturas atrasadas}}",
     "reminders": "{count, plural, =0 {Nenhum lembrete aguardando} one {# lembrete aguardando} other {# lembretes aguardando}}",
     "remindersHint": "Rascunhados, aguardando aprovação",
-    "realisation": "{count, plural, one {# exportação aguardando a internalização do câmbio} other {# exportações aguardando a internalização do câmbio}}"
+    "realisation": "{count, plural, one {# exportação aguardando o ingresso das divisas} other {# exportações aguardando o ingresso das divisas}}"
   },
   "atRisk": {
     "title": "Em risco",
@@ -169,7 +169,7 @@
   },
   "calendar": {
     "title": "Prazos",
-    "meta": "Prazos finais, embarques, datas de carta de crédito, pagamentos e vencimentos em um só calendário.",
+    "meta": "Prazos finais, saídas de navios, datas da L/C, pagamentos e vencimentos em um só calendário.",
     "viewLabel": "Visualização do calendário",
     "month": "Mês",
     "agenda": "Agenda",
@@ -183,7 +183,7 @@
     "dayPanel": "Prazos do dia selecionado",
     "closeDay": "Fechar",
     "allDay": "Dia inteiro",
-    "zones": "{place} · {viewer} no seu horário",
+    "zones": "{place} · {viewer} em seu horário",
     "nextWeek": "Próximos 7 dias",
     "nothingNextWeek": "Nenhum prazo nos próximos 7 dias.",
     "empty": "Nenhum prazo neste mês",
@@ -192,10 +192,10 @@
       "cutoff": "Prazos finais",
       "etd": "ETD",
       "eta": "ETA",
-      "lc_presentation": "Apresentação da carta de crédito",
-      "lc_expiry": "Vencimento da carta de crédito",
+      "lc_presentation": "Apresentação da L/C",
+      "lc_expiry": "Vencimento da L/C",
       "payment_due": "Pagamentos a vencer",
-      "realisation_due": "Internalização do câmbio a vencer",
+      "realisation_due": "Ingresso das divisas a vencer",
       "licence_expiry": "Vencimento da licença",
       "certificate_expiry": "Vencimento do certificado",
       "task_due": "Tarefas"

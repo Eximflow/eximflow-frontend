@@ -1,7 +1,7 @@
 {
   "tally": {
     "title": "Tally",
-    "intro": "Faturas, notas de crédito e recibos vão para o Tally pela ponte Tally, um pequeno programa instalado no computador que executa o Tally. Um registro entra na fila do Tally sozinho assim que estiver final.",
+    "intro": "Faturas, notas de crédito e recebimentos vão para o Tally pela ponte Tally, um pequeno programa instalado no computador que executa o Tally. Um registro entra na fila do Tally sozinho assim que for finalizado.",
     "readOnly": "Você pode ver a configuração do Tally. Alterar o mapeamento exige permissão para mudar as configurações financeiras.",
     "connection": {
       "not_set_up": "Não configurado",
@@ -35,7 +35,7 @@
       "sales_invoice": "Fatura comercial",
       "credit_note": "Nota de crédito",
       "debit_note": "Nota de débito",
-      "receipt": "Recibo",
+      "receipt": "Recebimento",
       "bank_charges": "Tarifas bancárias",
       "forex_gain_loss": "Ganho ou perda cambial",
       "ledger": "Conta",
@@ -88,7 +88,7 @@
         "rates": "Taxas de câmbio"
       },
       "enabled": "Enviar registros ao Tally",
-      "enabledHelp": "Faturas, notas e recibos finais entram na fila do Tally sozinhos.",
+      "enabledHelp": "Faturas, notas e recebimentos finais entram na fila do Tally sozinhos.",
       "company": "Empresa no Tally",
       "companyRequired": "Escolha a empresa no Tally antes de ativar o envio.",
       "syncFrom": "Enviar registros com data a partir de",
@@ -126,12 +126,12 @@
       "save": "Salvar mapeamento",
       "saved": "Mapeamento salvo",
       "discard": "Descartar alterações",
-      "conflict": "Outra pessoa alterou o mapeamento. Recarregue para ver e faça a sua alteração novamente.",
+      "conflict": "Outra pessoa alterou o mapeamento. Recarregue para ver e faça sua alteração novamente.",
       "reload": "Recarregar"
     },
     "keys": {
       "title": "Chaves da ponte",
-      "meta": "Cada ponte Tally entra com a sua própria chave",
+      "meta": "Cada ponte Tally entra com sua própria chave",
       "new": "Nova chave",
       "createTitle": "Nova chave da ponte",
       "label": "Nome",
@@ -175,7 +175,7 @@
     }
   },
   "title": "Importar e exportar",
-  "intro": "Traga dados das planilhas que você já usa e exporte-os quando quiser. Cada lista também tem o seu próprio Exportar.",
+  "intro": "Traga dados das planilhas que você já usa e exporte-os quando quiser. Cada lista também tem seu próprio Exportar.",
   "importButton": "Importar do Excel",
   "show": "Mostrar",
   "more": "Mostrar anteriores",
@@ -202,7 +202,7 @@
     "unavailable": "Ainda não disponível aqui",
     "empty": {
       "title": "Nenhuma importação ainda",
-      "body": "Traga parceiros e produtos das planilhas que você já usa. Baixe um modelo ou envie o seu próprio arquivo."
+      "body": "Traga parceiros e produtos das planilhas que você já usa. Baixe um modelo ou envie seu próprio arquivo."
     },
     "importFailedAgain": "{count, plural, one {Importe de novo a # linha que falhou} other {Importe de novo as # linhas que falharam}}"
   },
@@ -232,7 +232,7 @@
   "workspace": {
     "button": "Exportar tudo",
     "title": "Exportações do espaço de trabalho completo",
-    "meta": "Todos os registros, arquivos e o registro de auditoria",
+    "meta": "Todos os registros, arquivos e a trilha de auditoria",
     "requested": "Solicitado {when}",
     "status": {
       "queued": "Na fila",
@@ -248,7 +248,7 @@
     "download": "Baixar ({size})",
     "dialogTitle": "Exportar todo o espaço de trabalho",
     "dialogBody": "Um zip com tudo, enviado por e-mail a você quando estiver pronto.",
-    "point1": "Registros em CSV e JSON, arquivos no formato original e o registro de auditoria completo.",
+    "point1": "Registros em CSV e JSON, arquivos no formato original e a trilha de auditoria completa.",
     "point2": "O link de download é enviado por e-mail aos proprietários e vale por 7 dias.",
     "point3": "Espaços de trabalho grandes podem levar até uma hora.",
     "confirm": "Iniciar exportação completa",
@@ -258,12 +258,12 @@
     "listsLink": "Use Exportar nessa lista."
   },
   "accounting": {
-    "intro": "Faturas, notas de crédito, notas de débito, clientes e recibos são enviados ao {provider} quando estão finais. Tudo o que foi enviado aparece listado abaixo.",
+    "intro": "Faturas, notas de crédito, notas de débito, clientes e recebimentos são enviados ao {provider} assim que for finalizado. Tudo o que foi enviado aparece listado abaixo.",
     "readOnly": "Você pode ver como isto está configurado. Conectar, mapear e reenviar exigem permissão para gerenciar integrações.",
     "connect": "Conectar {provider}",
     "disconnect": "Desconectar",
     "disconnectTitle": "Desconectar {provider}?",
-    "disconnectBody": "A sincronização para e o acesso é esquecido. O registro de sincronização permanece, e o que já está nos seus livros não é alterado.",
+    "disconnectBody": "A sincronização para e o acesso é esquecido. O registro de sincronização permanece, e o que já está em seus livros não é alterado.",
     "disconnected": "{provider} desconectado",
     "state": {
       "not_connected": "Não conectado",
@@ -360,7 +360,7 @@
         "invoice": "Fatura",
         "credit_note": "Nota de crédito",
         "debit_note": "Nota de débito",
-        "payment": "Recibo"
+        "payment": "Recebimento"
       },
       "actions": {
         "create": "Criar",
@@ -377,7 +377,7 @@
       }
     },
     "card": {
-      "about": "Lance faturas, notas de crédito e recibos no {provider}.",
+      "about": "Lance faturas, notas de crédito e recebimentos no {provider}.",
       "setUp": "Configurar o {provider}",
       "open": "Abrir",
       "doneToday": "{count, plural, one {# sincronizado hoje} other {# sincronizados hoje}}",

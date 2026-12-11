@@ -152,7 +152,7 @@
   "empty": {
     "filtered": "Nenhuma tarefa corresponde a estes filtros",
     "mine": {
-      "title": "Nada na sua lista",
+      "title": "Nada em sua lista",
       "body": "As tarefas que você cria ou que são atribuídas a você aparecem aqui, ordenadas pela data de vencimento."
     },
     "team": {
@@ -204,7 +204,7 @@
   },
   "create": {
     "title": "Nova tarefa",
-    "titlePlaceholder": "Ligar para o comprador sobre a alteração da carta de crédito",
+    "titlePlaceholder": "Ligar para o comprador sobre a alteração da L/C",
     "recordPlaceholder": "Embarque, pedido, parceiro…",
     "checklistHint": "Um item por linha",
     "another": "Criar outra",
@@ -299,7 +299,7 @@
     "inPast": "Já passou",
     "whenKnown": "Quando {anchor} for conhecido",
     "summary": "{count, plural, =0 {Nenhuma tarefa pode ter data ainda.} one {# tarefa será criada.} other {# tarefas serão criadas.}}",
-    "waitingNote": "{count, plural, one {# aguarda a sua data.} other {# aguardam suas datas.}}",
+    "waitingNote": "{count, plural, one {# aguarda sua data.} other {# aguardam suas datas.}}",
     "alreadyNote": "{count, plural, one {# já foi aplicada.} other {# já foram aplicadas.}}",
     "pastNote": "Alguns vencimentos já passaram; eles aparecerão como atrasados.",
     "submit": "{count, plural, =0 {Criar tarefas} one {Criar # tarefa} other {Criar # tarefas}}",

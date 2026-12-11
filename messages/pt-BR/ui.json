@@ -1,7 +1,7 @@
 {
   "field": {
     "optional": "Opcional",
-    "hiddenForRole": "Oculto para o seu perfil",
+    "hiddenForRole": "Oculto para seu perfil",
     "notStated": "Não informado"
   },
   "dialog": {
@@ -68,9 +68,9 @@
       "missing": {
         "unsupported_fact": "Deixado de fora: mencionava um valor ou link que não está na fonte",
         "invalid_value": "Encontrado, mas não é um valor válido",
-        "no_catalogue_match": "Nenhum produto correspondente no seu catálogo",
+        "no_catalogue_match": "Nenhum produto correspondente em seu catálogo",
         "no_list_price": "Nenhum preço de tabela se aplica",
-        "tax_id_invalid": "Encontrado, mas não passa na verificação do cadastro",
+        "tax_id_invalid": "Encontrado, mas não passa na verificação da inscrição",
         "supplier_required": "Nenhum fornecedor escolhido ainda",
         "no_cost_price": "Nenhum preço de custo no pedido de venda"
       },
@@ -126,20 +126,20 @@
       "rejectConfirm": "Rejeitar sugestão",
       "reasonLabel": "Por que rejeitar isto?",
       "reasonPlaceholder": "Ex.: contato errado do comprador, use o escritório de Hamburgo",
-      "reasonHint": "A IA aprende com o seu motivo.",
+      "reasonHint": "A IA aprende com seu motivo.",
       "sendingIn": "Enviando em {time}",
       "sent": "Enviado por você",
       "rejected": "Rejeitado. A IA não vai enviar isto.",
       "risk": {
         "first_contact": "Primeiro contato",
         "bank_change": "Dados bancários alterados",
-        "above_limit": "Acima do seu limite",
+        "above_limit": "Acima de seu limite",
         "new_recipient": "Novo destinatário"
       }
     }
   },
   "party": {
-    "outside": "Fora da sua empresa"
+    "outside": "Fora de sua empresa"
   },
   "route": {
     "label": "{pol} para {pod}, {pct}% da viagem"
@@ -190,7 +190,7 @@
     "time": "Horário",
     "timeZone": "Fuso horário",
     "today": "Hoje",
-    "yourTime": "= {time} no seu horário, {date}"
+    "yourTime": "= {time} em seu horário, {date}"
   },
   "diff": {
     "caption": "Campos alterados",
@@ -296,7 +296,7 @@
       }
     },
     "hs": {
-      "placeholder": "Código NCM ou descrição",
+      "placeholder": "Código HS ou descrição",
       "wco": "HS (OMA)",
       "national": "{country} · {schedule}",
       "unit": "Unidade {unit}",
@@ -328,14 +328,14 @@
       "bulk": "Granel"
     },
     "paymentTerm": "Condições de pagamento",
-    "party": "Pesquisar por nome ou CNPJ",
+    "party": "Pesquisar por nome ou identificação fiscal",
     "createParty": "Adicionar “{name}” como {role}",
     "role": {
       "party": "parceiro",
       "customer": "Cliente",
       "supplier": "Fornecedor",
       "shipping_line": "Armador",
-      "freight_forwarder": "Agente de cargas",
+      "freight_forwarder": "Agente de carga",
       "customs_broker": "Despachante aduaneiro",
       "certifying_body": "Órgão certificador",
       "inspection_agency": "Agência de inspeção",
@@ -349,7 +349,7 @@
     },
     "newParty": {
       "title": "Novo parceiro",
-      "description": "Adicione os dados básicos agora; preencha CNPJ e contatos depois.",
+      "description": "Adicione os dados básicos agora; preencha identificações fiscais e contatos depois.",
       "create": "Criar {name}",
       "legalName": "Razão social",
       "country": "País",
@@ -361,7 +361,7 @@
     "contact": "Contato",
     "contactNeedsParty": "Escolha primeiro um parceiro",
     "noContacts": "Nenhum contato ainda",
-    "product": "Produto, SKU ou código NCM",
+    "product": "Produto, SKU ou código HS",
     "dg": "Mercadorias perigosas",
     "user": "Pessoa",
     "users": "Adicionar pessoas",
@@ -409,7 +409,7 @@
     "billTo": "Faturar para",
     "date": "Data",
     "description": "Descrição",
-    "hs": "Código NCM",
+    "hs": "Código HS",
     "qty": "Quantidade",
     "price": "Preço unitário",
     "amount": "Valor ({currency})"
@@ -475,9 +475,9 @@
     },
     "desc": {
       "actions": "Rótulos começando pelo verbo que nomeiam o resultado. Um principal por tela; a variante de IA somente para trabalho de IA.",
-      "inputs": "Valores exatos: dinheiro e quantidades são strings decimais; datas deixam explícito o seu fuso horário.",
-      "pickers": "Dados de referência da API (conjuntos de demonstração): países e moedas ISO, portos UN/LOCODE, Incoterms 2020, NCM, unidades, contêineres ISO 6346.",
-      "display": "A cor carrega somente significado. Valores ausentes aparecem como “Não informado”; os ocultados, como “Oculto para o seu perfil”.",
+      "inputs": "Valores exatos: dinheiro e quantidades são strings decimais; datas deixam explícito seu fuso horário.",
+      "pickers": "Dados de referência da API (conjuntos de demonstração): países e moedas ISO, portos UN/LOCODE, Incoterms 2020, HS, unidades, contêineres ISO 6346.",
+      "display": "A cor carrega somente significado. Valores ausentes aparecem como “Não informado”; os ocultados, como “Oculto para seu perfil”.",
       "overlays": "Esc fecha, o foco volta ao gatilho, e os celulares recebem folhas em largura total.",
       "charts": "Marcas finas, um eixo, uma legenda para duas ou mais séries e uma visualização em tabela para cada gráfico. Carregado sob demanda.",
       "map": "Portos e navios em um mundo pontilhado e sóbrio. Carregado sob demanda.",
@@ -501,14 +501,14 @@
       "combobox": "digite para filtrar · crie um novo",
       "slider": "raro",
       "fileDrop": "solte, escolha ou cole",
-      "party": "pesquisa por nome ou CNPJ · cria na hora",
+      "party": "pesquisa por nome ou identificação fiscal · cria na hora",
       "port": "cerca de 300 portos principais",
       "incoterm": "dica de risco e custo",
       "hs": "OMA + tarifa nacional",
       "tracks": "Operações · Documentos · Dinheiro · Regulatório",
       "moneyText": "exato, código em tom suave depois",
       "countdown": "> 48 h tinta · ≤ 48 h alerta · ≤ 6 h bloqueio",
-      "kv": "Não informado · Oculto para o seu perfil",
+      "kv": "Não informado · Oculto para seu perfil",
       "diff": "campo antigo → novo",
       "dialog": "confirmação digitada para ações irreversíveis",
       "menus": "setas, busca digitada, submenus",

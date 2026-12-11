@@ -3,7 +3,7 @@
     "copied": "{value} copiado",
     "copyValue": "Copiar {value}",
     "notStated": "Não informado",
-    "hiddenForRole": "Oculto para o seu perfil",
+    "hiddenForRole": "Oculto para seu perfil",
     "loading": "Carregando…",
     "cancel": "Cancelar",
     "close": "Fechar",
@@ -206,7 +206,7 @@
     "verbApprove": "aprovar",
     "verbArchive": "arquivar",
     "verbChange": "alterar",
-    "askAdmin": "Peça a um proprietário ou administrador do espaço de trabalho para alterar o seu perfil.",
+    "askAdmin": "Peça a um proprietário ou administrador do espaço de trabalho para alterar seu perfil.",
     "notFoundTitle": "Este registro não existe",
     "offlineTitle": "Não é possível acessar o EximFlow",
     "errorTitle": "Isto não carregou",
@@ -291,7 +291,7 @@
     "duplicated": "{ref} duplicado como novo rascunho",
     "simulateColleague": "Simular uma edição de colega",
     "simulated": "Arjun alterou este pedido em outra aba. Edite um campo para ver o diálogo de conflito.",
-    "viewerBanner": "Você está vendo como Visualizador: as alterações ficam ocultas para o seu perfil, e os custos também.",
+    "viewerBanner": "Você está vendo como Visualizador: as alterações ficam ocultas para seu perfil, e os custos também.",
     "tabs": {
       "overview": "Visão geral",
       "lines": "Itens",
@@ -307,7 +307,7 @@
     "pod": "Porto de descarga",
     "created": "Criado",
     "deadlinePi": "Enviar fatura proforma",
-    "deadlineLc": "Carta de crédito aberta pelo banco do comprador",
+    "deadlineLc": "L/C aberta pelo banco do comprador",
     "deadlineLcPlace": "Deutsche Handelsbank, Hamburgo",
     "deadlineCutoff": "Prazo final do porto, Nhava Sheva",
     "aiRead": "Leu o pedido de compra do comprador e preencheu 3 campos",
@@ -395,7 +395,7 @@
     "useTheirs": "Usar a versão deles",
     "mergedQuietly": "Outra pessoa também alterou este {noun}; sua edição não conflitou, então as duas foram mantidas.",
     "keptTheirs": "Mantida a versão deles do {noun}.",
-    "saved": "Salvo com as suas escolhas"
+    "saved": "Salvo com suas escolhas"
   },
   "record": {
     "save": "Salvar",
@@ -483,7 +483,7 @@
     "actions": "Ações do comentário",
     "edit": "Editar",
     "delete": "Excluir",
-    "empty": "Nenhum comentário ainda. As notas aqui são somente para a sua equipe.",
+    "empty": "Nenhum comentário ainda. As notas aqui são somente para sua equipe.",
     "earlier": "{count, plural, one {# comentário anterior} other {# comentários anteriores}}",
     "write": "Escreva um comentário",
     "placeholder": "Adicione uma nota… use @ para mencionar alguém",
@@ -574,7 +574,7 @@
     "createProduct": "Criar produto “{name}”",
     "creating": "Abrindo um novo produto para “{name}”…",
     "description": "Descrição",
-    "hs": "Código NCM",
+    "hs": "Código HS",
     "hsInvalid": "Use de 6 a 10 dígitos",
     "qty": "Quantidade",
     "unit": "Unidade",
@@ -603,7 +603,7 @@
     "draftSaved": "Rascunho salvo",
     "notSavedYet": "Ainda não salvo",
     "title": "Novo {noun}",
-    "createdRef": "{noun} {ref} criado",
+    "createdRef": "{noun} {ref}: criação concluída",
     "created": "{noun} criado",
     "open": "Abrir",
     "discardQuestion": "Descartar este novo {noun}?",
@@ -617,7 +617,7 @@
     "onePerLine": "Um por linha",
     "onDocuments": "Impresso em documentos de comércio",
     "format": "{value} não corresponde ao formato de {field} ({hint})",
-    "save": "Salvar cadastros",
+    "save": "Salvar inscrições",
     "nothing": "O pacote do país {country} não exige nada aqui."
   },
   "import": {
@@ -815,10 +815,10 @@
   },
   "formsDemo": {
     "title": "PackForm",
-    "intro": "Cadastros e números de identificação fiscal vêm do pacote do país: rótulos, ajuda, formatos e o que é obrigatório. Um novo país precisa de dados, não de código.",
+    "intro": "Inscrições e números de identificação fiscal vêm do pacote do país: rótulos, ajuda, formatos e o que é obrigatório. Um novo país precisa de dados, não de código.",
     "country": "País",
     "section": "Seção",
-    "registrations": "Cadastros",
+    "registrations": "Inscrições",
     "tax_ids": "Números fiscais",
     "saved": "Salvo"
   },
