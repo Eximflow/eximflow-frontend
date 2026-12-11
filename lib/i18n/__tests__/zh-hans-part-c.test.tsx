@@ -378,13 +378,19 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
   }
 });
 
+/** Words allowed in one key only. */
+const KEYED_LATIN: Record<string, string[]> = {
+  // India-only document name kept, TRANSLATION_GUIDE §7
+  "documents.errors.shipping_bill_required": ["Shipping", "Bill"],
+};
+
 describe("AC1 no Latin word outside the allow-list in any Simplified value", () => {
   for (const ns of NAMESPACES) {
     it(`${ns}: every Latin word of two or more letters is a code, brand or allowed name`, () => {
       for (const [key, value] of leaves(simplified[ns])) {
         // A template-syntax sample ({{ value }}, {% if %}) is code, not prose: it is shown as written.
         if (/\{\{|\{%/.test(value)) continue;
-        const stray = latinWords(value).filter((w) => !LATIN_ALLOWED.has(w));
+        const stray = latinWords(value).filter((w) => !LATIN_ALLOWED.has(w) && !KEYED_LATIN[`${ns}.${key}`]?.includes(w));
         expect(stray, `${key}: "${value}"`).toEqual([]);
       }
     });

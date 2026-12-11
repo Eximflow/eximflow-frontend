@@ -587,7 +587,8 @@
       "parties": "Buka mitra pengiriman",
       "cargo": "Buka kargo pengiriman",
       "customs": "Buka kepabeanan pengiriman",
-      "receipts": "Buka penerimaan"
+      "irm": "Buka remitansi masuk",
+      "dg": "Buka deklarasi barang berbahaya"
     },
     "preview": "Pratinjau",
     "previewLabel": "Pratinjau draf",
@@ -1674,13 +1675,13 @@
   },
   "errors": {
     "forwarder_required": "Pengiriman ini tidak punya forwarder maupun pengangkut yang sudah dipesan. Tambahkan salah satunya di mitra pengiriman, lalu buat draf surat lagi.",
-    "unvalued_lines": "Ada baris tanpa jumlah, sehingga faktur bea cukai tidak dapat dibuat. Isi jumlah di setiap baris, lalu buat drafnya lagi.",
-    "packing_material_required": "Bahan kemasan pengiriman belum diatur. Atur di kargo (kayu yang diberi perlakuan sesuai ISPM 15, atau tanpa kayu), lalu buat draf deklarasinya lagi.",
-    "dangerous_goods_present": "Ada baris pada pengiriman ini yang memuat data barang berbahaya, sehingga deklarasi kargo tidak berbahaya tidak dapat dibuat. Periksa baris kargo.",
+    "unvalued_lines": "Ada baris tanpa jumlah, sehingga dokumen ini tidak dapat dibuat. Isi jumlah di setiap baris, lalu buat drafnya lagi.",
+    "packing_material_required": "Bahan kemasan pengiriman belum diatur. Atur di mitra pengiriman (kayu yang diberi perlakuan sesuai ISPM 15, atau tanpa kayu), lalu buat draf deklarasinya lagi.",
+    "dangerous_goods_present": "Ada baris pada pengiriman ini yang memuat data barang berbahaya, sehingga deklarasi kargo tidak berbahaya tidak dapat dibuat. Buat draf deklarasi barang berbahaya sebagai gantinya.",
     "customs_broker_required": "Pengiriman ini tidak punya PPJK. Tambahkan di mitra pengiriman, lalu buat draf surat kuasa lagi.",
-    "shipping_bill_required": "Pengiriman ini belum punya nomor PEB. Isi di tab kepabeanan, lalu buat draf suratnya lagi.",
-    "no_remittance_allocated": "Belum ada remitansi masuk yang dialokasikan ke pengiriman ini. Alokasikan di penerimaan, lalu buat draf suratnya lagi.",
-    "doc_type_not_offered": "Dokumen ini tidak tersedia untuk negara perusahaan Anda.",
+    "shipping_bill_required": "Pengiriman ini belum punya nomor shipping bill. Isi di tab kepabeanan, lalu buat draf suratnya lagi.",
+    "no_remittance_allocated": "Belum ada remitansi masuk yang dialokasikan ke pengiriman ini. Alokasikan remitansi masuk ke pengiriman ini, lalu buat draf suratnya lagi.",
+    "doc_type_not_offered": "Dokumen ini hanya tersedia untuk perusahaan di beberapa negara, dan negara perusahaan Anda tidak termasuk.",
     "purpose_required": "Pilih untuk apa surat ini.",
     "purpose_unknown": "Tujuan itu tidak tersedia. Pilih salah satu dari daftar.",
     "purpose_not_supported": "Dokumen ini tidak punya tujuan. Pilih jenis dokumen lain atau muat ulang halaman."

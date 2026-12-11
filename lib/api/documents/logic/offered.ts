@@ -17,7 +17,8 @@ export function isPackDocType(type: string | null | undefined): boolean {
  * The compose types to offer. The types that predate the packs are always offered. A pack type is offered only
  * when the built-ins list it (an older backend leaves it out) and its `countries` is null (every country) or names
  * the workspace's home country. While the built-ins load or fail, or the home country is not known yet, nothing
- * country-bound is offered and nothing is guessed.
+ * country-bound is offered and nothing is guessed. `countries` holds pack codes, which are country codes today: a
+ * future pack named otherwise (say "EU") would not match a DE workspace here and would need the workspace's pack list.
  */
 export function offeredTypes<T extends { type: ComposeDocType }>(all: readonly T[], builtins: readonly BuiltinTemplate[] | null | undefined, country: string | null | undefined): T[] {
   const home = country?.trim().toUpperCase() || null;
@@ -49,17 +50,20 @@ export function purposeFor(type: ComposeDocType | string, purpose: string | null
 }
 
 /** Where a person fixes what a refusal names. */
-export type FixTarget = "parties" | "cargo" | "customs" | "receipts";
+export type FixTarget = "parties" | "cargo" | "customs" | "irm" | "dg";
 
 /** Refusals of drafting a pack document, by `body.code`, and the screen that fixes each one. */
 export const PACK_REFUSALS: Record<string, FixTarget | null> = {
   forwarder_required: "parties",
   customs_broker_required: "parties",
-  packing_material_required: "cargo",
-  dangerous_goods_present: "cargo",
+  // The shipment's packing material is edited with its parties and terms.
+  packing_material_required: "parties",
+  // A shipment with dangerous goods gets the dangerous goods declaration instead.
+  dangerous_goods_present: "dg",
   unvalued_lines: "cargo",
   shipping_bill_required: "customs",
-  no_remittance_allocated: "receipts",
+  // Inward remittances are allocated to shipments on the IRM mappings screen.
+  no_remittance_allocated: "irm",
   doc_type_not_offered: null,
   purpose_required: null,
   purpose_unknown: null,
@@ -67,5 +71,7 @@ export const PACK_REFUSALS: Record<string, FixTarget | null> = {
 };
 
 export function fixHref(target: FixTarget, shipmentId: string): string {
-  return target === "receipts" ? "/payments/receipts" : `/shipments/${encodeURIComponent(shipmentId)}/${target}`;
+  if (target === "irm") return "/payments/realisation/irm";
+  const id = encodeURIComponent(shipmentId);
+  return target === "dg" ? `/shipments/${id}/dg-declaration` : `/shipments/${id}/${target}`;
 }

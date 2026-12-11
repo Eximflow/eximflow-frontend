@@ -587,7 +587,8 @@
       "parties": "Buka pihak penghantaran",
       "cargo": "Buka kargo penghantaran",
       "customs": "Buka kastam penghantaran",
-      "receipts": "Buka penerimaan"
+      "irm": "Buka pindahan masuk",
+      "dg": "Buka perisytiharan barangan berbahaya"
     },
     "preview": "Pratonton",
     "previewLabel": "Pratonton draf",
@@ -1674,13 +1675,13 @@
   },
   "errors": {
     "forwarder_required": "Penghantaran ini tiada pengurus penghantaran mahupun pengangkut yang ditempah. Tambah salah satu dalam pihak penghantaran, kemudian gubal semula surat itu.",
-    "unvalued_lines": "Ada baris tanpa jumlah, jadi invois kastam tidak dapat digubal. Masukkan jumlah pada setiap baris, kemudian gubal semula.",
-    "packing_material_required": "Bahan pembungkusan penghantaran belum ditetapkan. Tetapkan dalam kargo (kayu yang dirawat mengikut ISPM 15, atau tanpa kayu), kemudian gubal semula perisytiharan itu.",
-    "dangerous_goods_present": "Satu baris pada penghantaran ini mempunyai data barangan berbahaya, jadi perisytiharan kargo tidak berbahaya tidak dapat digubal. Semak baris kargo.",
+    "unvalued_lines": "Ada baris tanpa jumlah, jadi dokumen ini tidak dapat digubal. Masukkan jumlah pada setiap baris, kemudian gubal semula.",
+    "packing_material_required": "Bahan pembungkusan penghantaran belum ditetapkan. Tetapkan dalam pihak penghantaran (kayu yang dirawat mengikut ISPM 15, atau tanpa kayu), kemudian gubal semula perisytiharan itu.",
+    "dangerous_goods_present": "Satu baris pada penghantaran ini mempunyai data barangan berbahaya, jadi perisytiharan kargo tidak berbahaya tidak dapat digubal. Gubal perisytiharan barangan berbahaya sebagai gantinya.",
     "customs_broker_required": "Penghantaran ini tiada ejen kastam. Tambah satu dalam pihak penghantaran, kemudian gubal semula surat kuasa.",
-    "shipping_bill_required": "Penghantaran ini belum mempunyai nombor bil pengapalan. Masukkannya dalam tab kastam, kemudian gubal semula surat itu.",
-    "no_remittance_allocated": "Belum ada pindahan masuk yang diperuntukkan kepada penghantaran ini. Peruntukkan satu dalam penerimaan, kemudian gubal semula surat itu.",
-    "doc_type_not_offered": "Dokumen ini tidak ditawarkan untuk negara syarikat anda.",
+    "shipping_bill_required": "Penghantaran ini belum mempunyai nombor bil penghantaran. Masukkannya dalam tab kastam, kemudian gubal semula surat itu.",
+    "no_remittance_allocated": "Belum ada pindahan masuk yang diperuntukkan kepada penghantaran ini. Peruntukkan pindahan masuk kepadanya, kemudian gubal semula surat itu.",
+    "doc_type_not_offered": "Dokumen ini hanya ditawarkan kepada syarikat di sesetengah negara, dan negara syarikat anda tidak termasuk.",
     "purpose_required": "Pilih untuk apa surat ini.",
     "purpose_unknown": "Tujuan itu tidak tersedia. Pilih satu daripada senarai.",
     "purpose_not_supported": "Dokumen ini tiada tujuan. Pilih jenis dokumen lain atau muat semula halaman."

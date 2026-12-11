@@ -104,7 +104,7 @@ export function useErrorCopy(): (err: unknown) => string {
   return useCallback(
     (err: unknown) => {
       // new document types: the pack documents' refusals read as one sentence that says what to fix
-      if (err instanceof ApiError && err.code && err.code in PACK_REFUSALS) return t(`errors.${err.code}` as "errors.forwarder_required");
+      if (err instanceof ApiError && err.code && Object.hasOwn(PACK_REFUSALS, err.code)) return t(`errors.${err.code}` as "errors.forwarder_required");
       return base(err);
     },
     [base, t],

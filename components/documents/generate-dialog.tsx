@@ -142,6 +142,8 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const preview = useDocumentPreview(debounced, { enabled: open && !!debounced });
   // What the preview says is missing shows until the person changes the request; a failed draft says why.
   const previewProblem = preview.error ? problemOf(preview.error, errorText) : null;
+  // A refused purpose in the preview also brings the API's own list.
+  if (previewProblem?.purposes && previewProblem.purposes.join() !== apiPurposes?.join()) setApiPurposes(previewProblem.purposes);
   const shown = problem ?? previewProblem;
   // The API's own list of purposes replaces ours, and the field says what is wrong.
   const purposeProblem = shown && (shown.code === "purpose_required" || shown.code === "purpose_unknown") ? shown : null;

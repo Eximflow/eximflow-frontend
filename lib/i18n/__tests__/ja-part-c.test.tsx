@@ -280,6 +280,12 @@ function icuParse(msg: string): { labels: string[]; hash: boolean; literal: stri
   return { labels: labels.sort(), hash: msg.includes("#"), literal: literal.join("").replace(/<\/?[A-Za-z_][\w-]*>/g, " ") };
 }
 
+/** Words allowed in one key only. */
+const KEYED_LATIN_WORDS: Record<string, string[]> = {
+  // India-only document name kept, TRANSLATION_GUIDE §7
+  "documents.errors.shipping_bill_required": ["Shipping"],
+};
+
 /** Latin words of 4 letters or more that a Japanese value may show: codes, brands, keyboard keys and expansions. */
 const ALLOWED_LATIN_WORDS = new Set<string>([
   "Purser",
@@ -413,7 +419,7 @@ describe("AC2 Latin words", () => {
     for (const ns of NAMESPACES) {
       for (const [key, value] of leaves(japanese[ns])) {
         for (const word of icuParse(value).literal.match(/[A-Za-z]{4,}/g) ?? []) {
-          if (!ALLOWED_LATIN_WORDS.has(word)) hits.push(`${ns}.${key}: ${word}`);
+          if (!ALLOWED_LATIN_WORDS.has(word) && !KEYED_LATIN_WORDS[`${ns}.${key}`]?.includes(word)) hits.push(`${ns}.${key}: ${word}`);
         }
       }
     }

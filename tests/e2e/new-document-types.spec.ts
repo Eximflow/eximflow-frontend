@@ -7,6 +7,8 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const SHIP_0409 = "a0f9a879-d440-4380-abb9-5c2bfa895b52";
+// The demo shipment ids are deterministic: DOCUMENTS_MOCK_IDS.shipment("EXP-0409" | "EXP-0430") in lib/api/documents/mock/ids.ts.
+// EXP-0430 is not booked yet (no carrier, no forwarder), so the shipper's letter of instruction is refused for it.
 const SHIP_0430 = "a1f76b75-cb39-4990-b4c0-ef9be98b7f26";
 
 test.setTimeout(180_000);

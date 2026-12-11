@@ -93,6 +93,8 @@ export interface LineSpec {
   origin: string;
   marks: string;
   sku: string;
+  /** new document types: dangerous goods data on the line (UN number); absent = not dangerous. */
+  dg?: { un: string };
 }
 
 export interface LcSpec {
@@ -142,6 +144,13 @@ export interface ShipmentSpec {
   freight: string | null;
   insurance: string | null;
   freight_terms: string;
+  /** new document types: what the shipment records for the pack documents. Absent = recorded; null = not recorded. */
+  forwarder?: string | null;
+  customs_broker?: string | null;
+  /** "wood_ispm15" | "no_wood" | "bulk"; null = not set. */
+  packing_material?: string | null;
+  shipping_bill?: string | null;
+  remittance_allocated?: boolean;
 }
 
 function ship(s: Omit<ShipmentSpec, "id" | "sales_order_id">): ShipmentSpec {
@@ -249,6 +258,9 @@ export const SHIPMENTS: ShipmentSpec[] = [
   ship({
     ref: "EXP-0418",
     direction: "export",
+    // new document types: not shipped yet, so no shipping bill, and no customs broker named
+    shipping_bill: null,
+    customs_broker: null,
     seller: MERIDIAN,
     buyer: PARTIES.paulista,
     consignee: ["Paulista Química Ltda", "Av. das Nações Unidas, 12901, 18º andar, São Paulo - SP, Brasil", "CNPJ 11.444.777/0001-61"],
@@ -285,6 +297,8 @@ export const SHIPMENTS: ShipmentSpec[] = [
   ship({
     ref: "EXP-0421",
     direction: "export",
+    // new document types: agricultural zinc sulphate is UN 3077 (environmentally hazardous), packed on ISPM 15 pallets
+    packing_material: "wood_ispm15",
     seller: MERIDIAN,
     buyer: PARTIES.savanna,
     consignee: ["Savanna Agro Supplies Ltd", "Mombasa Road, Godown 14, Syokimau, Nairobi, Kenya", "KRA PIN P051736284Q"],
@@ -299,7 +313,7 @@ export const SHIPMENTS: ShipmentSpec[] = [
     pod: "KEMBA",
     pol_name: "Chennai, India",
     pod_name: "Mombasa, Kenya",
-    lines: [L("Zinc sulphate monohydrate 33% Zn, agricultural grade, 50 kg bags", "2833.29", "24.000", "MT", 480, "bags", "24000.000", "24240.000", "26.00", "905.00", "21720.00", "SAS/MBA 1-480", "ZNSO4-33")],
+    lines: [{ ...L("Zinc sulphate monohydrate 33% Zn, agricultural grade, 50 kg bags", "2833.29", "24.000", "MT", 480, "bags", "24000.000", "24240.000", "26.00", "905.00", "21720.00", "SAS/MBA 1-480", "ZNSO4-33"), dg: { un: "3077" } }],
     containers: [{ number: container("MSCU", "557213"), size_type: "20GP", seals: ["MS-0091273"] }],
     carrier: "MSC",
     vessel: "MSC ARUSHA",
@@ -395,6 +409,9 @@ export const SHIPMENTS: ShipmentSpec[] = [
   ship({
     ref: "EXP-0430",
     direction: "export",
+    // new document types: not booked yet (no carrier, no forwarder), packing material not set, no remittance allocated
+    packing_material: null,
+    remittance_allocated: false,
     seller: MERIDIAN,
     buyer: PARTIES.andes,
     consignee: ["A LA ORDEN DE BANCO ANDINO DEL PERÚ", "LIMA, PERÚ"],
@@ -411,9 +428,9 @@ export const SHIPMENTS: ShipmentSpec[] = [
     pod_name: "Callao, Peru",
     lines: [L("Iron oxide red 130, 25 kg bags", "2821.10", "16.000", "MT", 640, "bags", "16000.000", "16320.000", "21.50", "1180.00", "18880.00", "AIS/CLL 1-640", "FE2O3-130")],
     containers: [{ number: container("EGLV", "091534"), size_type: "20GP", seals: ["EG-2213870"] }],
-    carrier: "Evergreen",
-    vessel: "EVER LIBRA",
-    voyage: "0632-061W",
+    carrier: null,
+    vessel: null,
+    voyage: null,
     bl_number: null,
     etd_days: 16,
     eta_days: 52,
@@ -536,7 +553,7 @@ const TYPE_ROWS: TypeRow[] = [
   ["CUSTOMS_INV", "Customs invoice", "customs", "seller", true, []],
   ["SLI", "Shipper's letter of instruction", "transport", "seller", true, []],
   ["NON_HAZ", "Non-hazardous cargo declaration", "transport", "seller", true, []],
-  ["NWPD", "Wood packaging declaration", "regulatory", "seller", true, []],
+  ["NWPD", "Wood packaging declaration", "regulatory", null, true, []],
   ["EVD", "Export value declaration", "customs", "seller", true, []],
   ["CB_AUTH", "Letter of authority to the customs broker", "customs", "seller", true, []],
   ["AD_LETTER", "Letter to the AD bank", "financial", "seller", true, []],

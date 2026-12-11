@@ -136,13 +136,13 @@ describe("generate dialog: the seven new documents", () => {
   it("ac3_error_sentences_and_links: each refusal reads as a sentence with its fix link, and the dialog stays open", async () => {
     const table: [number, string, RegExp, string | null, string | null][] = [
       [409, "forwarder_required", /neither a forwarder nor a booked carrier/, "Open the shipment's parties", `/shipments/${ship}/parties`],
-      [409, "unvalued_lines", /A line has no amount/, "Open the shipment's cargo", `/shipments/${ship}/cargo`],
-      [409, "packing_material_required", /packing material isn't set/, "Open the shipment's cargo", `/shipments/${ship}/cargo`],
-      [409, "dangerous_goods_present", /carries dangerous goods data/, "Open the shipment's cargo", `/shipments/${ship}/cargo`],
+      [409, "unvalued_lines", /A line has no amount, so this document can't be drafted/, "Open the shipment's cargo", `/shipments/${ship}/cargo`],
+      [409, "packing_material_required", /packing material isn't set/, "Open the shipment's parties", `/shipments/${ship}/parties`],
+      [409, "dangerous_goods_present", /Draft the dangerous goods declaration instead/, "Open the dangerous goods declaration", `/shipments/${ship}/dg-declaration`],
       [409, "customs_broker_required", /no customs broker/, "Open the shipment's parties", `/shipments/${ship}/parties`],
       [409, "shipping_bill_required", /no shipping bill number yet/, "Open the shipment's customs", `/shipments/${ship}/customs`],
-      [409, "no_remittance_allocated", /No inward remittance is allocated/, "Open receipts", "/payments/receipts"],
-      [422, "doc_type_not_offered", /isn't offered for your company's country/, null, null],
+      [409, "no_remittance_allocated", /No inward remittance is allocated/, "Open inward remittances", "/payments/realisation/irm"],
+      [422, "doc_type_not_offered", /offered only for companies in some countries/, null, null],
     ];
     const generate = vi.spyOn(documentsApi, "generate");
     const dialog = await open();
@@ -167,6 +167,18 @@ describe("generate dialog: the seven new documents", () => {
     expect(push).not.toHaveBeenCalled();
     expect(screen.queryByText(/^Drafted .* v\d+$/)).toBeNull();
     expect(screen.getByRole("dialog", { name: "Generate document" })).toBeTruthy();
+  });
+
+  it("ac3_error_sentences_and_links: an unvalued line without a code from the API shows the server's own sentence", async () => {
+    vi.spyOn(documentsApi, "generate").mockRejectedValueOnce(fail(409, {}));
+    const dialog = await open();
+    const draft = (await within(dialog).findByRole("button", { name: /^Draft Commercial invoice/ })) as HTMLButtonElement;
+    await waitFor(() => expect(draft.disabled).toBe(false));
+    fireEvent.click(draft);
+    const alert = (await within(dialog).findByText("server words")).closest('[role="alert"]') as HTMLElement;
+    // no code: the generic link to the shipment, not a specific fix
+    expect(within(alert).getByRole("link", { name: "Open the shipment" })).toBeTruthy();
+    expect(push).not.toHaveBeenCalled();
   });
 
   it("ac3_error_sentences_and_links: a preview refusal from a shipment that lacks something shows the same sentence", async () => {

@@ -549,6 +549,12 @@ const DEFECT_WORDS: string[] = [
   "rekaman",
 ];
 
+/** Words allowed in one key only. */
+const KEYED_OK: Record<string, string[]> = {
+  // India-only document name kept, TRANSLATION_GUIDE §7
+  "documents.errors.shipping_bill_required": ["shipping", "bill"],
+};
+
 const ALLOWED = new Set([...Object.keys(SHARED_WORDS), ...Object.keys(LOANWORDS)].map((w) => w.toLowerCase()));
 const PHRASE_RE = new RegExp(PHRASES.map((p) => `\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).join("|"), "g");
 
@@ -733,7 +739,7 @@ describe("(e) no English word is carried over from the English source", () => {
         if (source === value) continue;
         const englishWords = new Set(latinTokens(source));
         for (const word of latinTokens(value)) {
-          if (englishWords.has(word) && !ALLOWED.has(word.toLowerCase())) hits.push(`${ns}.${key}: ${word}`);
+          if (englishWords.has(word) && !ALLOWED.has(word.toLowerCase()) && !KEYED_OK[`${ns}.${key}`]?.includes(word.toLowerCase())) hits.push(`${ns}.${key}: ${word}`);
         }
       }
     }

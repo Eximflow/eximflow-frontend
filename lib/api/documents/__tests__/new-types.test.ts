@@ -4,7 +4,9 @@ import { resetMockGates } from "@/lib/api/me/mock";
 import { setMockHome } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { DOCUMENTS_MOCK_IDS as ids, documentsApi as api, resetDocumentsMock, type BuiltinTemplate } from "@/lib/api/documents";
-import { COMPOSE_TYPES, PACK_DOC_TYPES, composeSubject, fixHref, offeredTypes, purposeFor, typePurposes } from "@/lib/api/documents/logic";
+import { packRefusal } from "../mock/pack";
+import { SHIPMENTS } from "../mock/world";
+import { COMPOSE_TYPES, PACK_DOC_TYPES, PACK_REFUSALS, composeSubject, fixHref, offeredTypes, purposeFor, typePurposes } from "@/lib/api/documents/logic";
 
 const IN_ONLY = ["EVD", "CB_AUTH", "AD_LETTER"];
 const EVERYWHERE = ["CUSTOMS_INV", "SLI", "NON_HAZ", "NWPD"];
@@ -85,7 +87,10 @@ describe("the seven new shipment documents", () => {
     expect(fixHref("parties", "s 1")).toBe("/shipments/s%201/parties");
     expect(fixHref("cargo", "s1")).toBe("/shipments/s1/cargo");
     expect(fixHref("customs", "s1")).toBe("/shipments/s1/customs");
-    expect(fixHref("receipts", "s1")).toBe("/payments/receipts");
+    expect(fixHref("irm", "s1")).toBe("/payments/realisation/irm");
+    expect(fixHref("dg", "s1")).toBe("/shipments/s1/dg-declaration");
+    // where each refusal is fixed
+    expect(PACK_REFUSALS).toMatchObject({ packing_material_required: "parties", dangerous_goods_present: "dg", no_remittance_allocated: "irm", shipping_bill_required: "customs", forwarder_required: "parties", customs_broker_required: "parties" });
   });
 
   it("ac5_http_and_mock_agree: the http adapter sends purpose only when the request carries it", async () => {
@@ -138,18 +143,40 @@ describe("the seven new shipment documents", () => {
   it("ac3_error_sentences_and_links: the mock answers each refusal from a synthetic shipment", async () => {
     const draft = (type: string, ref: string, purpose?: string) => api.generate({ type: type as never, shipment_id: ids.shipment(ref), ...(purpose ? { purpose } : {}), ai_assist: false });
     expect((await fails(draft("SLI", "EXP-0430"))).code).toBe("forwarder_required");
-    expect((await fails(draft("CUSTOMS_INV", "EXP-0421"))).code).toBe("unvalued_lines");
     expect((await fails(draft("NWPD", "EXP-0430"))).code).toBe("packing_material_required");
-    expect((await fails(draft("NON_HAZ", "EXP-0430"))).code).toBe("dangerous_goods_present");
+    expect((await fails(draft("NON_HAZ", "EXP-0421"))).code).toBe("dangerous_goods_present");
     expect((await fails(draft("CB_AUTH", "EXP-0418"))).code).toBe("customs_broker_required");
     expect((await fails(draft("AD_LETTER", "EXP-0418", "bill_submission"))).code).toBe("shipping_bill_required");
     expect((await fails(draft("AD_LETTER", "EXP-0418", "edpms_closure"))).code).toBe("shipping_bill_required");
     expect((await fails(draft("AD_LETTER", "EXP-0430", "irm_realisation"))).code).toBe("no_remittance_allocated");
   });
 
-  it("a company outside India is refused the India-only documents", async () => {
+  it("ac3_error_sentences_and_links: the mock's refusals come from the shipment's own data", async () => {
+    const spec = (ref: string) => SHIPMENTS.find((s) => s.ref === ref)!;
+    // the demo shipments that lack nothing are drafted
+    for (const [type, ref] of [["SLI", "EXP-0409"], ["NWPD", "EXP-0421"], ["NON_HAZ", "EXP-0430"], ["CB_AUTH", "EXP-0409"], ["CUSTOMS_INV", "EXP-0430"]] as const) {
+      expect(packRefusal(spec(ref), type), `${type} ${ref}`).toBeNull();
+    }
+    expect(spec("EXP-0430")).toMatchObject({ carrier: null, packing_material: null });
+    expect(spec("EXP-0421").lines.some((l) => l.dg)).toBe(true);
+    expect(packRefusal(spec("EXP-0409"), "AD_LETTER", "bill_submission")).toBeNull();
+    expect(packRefusal(spec("EXP-0409"), "AD_LETTER", "irm_realisation")).toBeNull();
+    // a synthetic shipment that lacks each thing
+    const base = spec("EXP-0409");
+    expect(packRefusal({ ...base, carrier: null, forwarder: null }, "SLI")).toBe("forwarder_required");
+    expect(packRefusal({ ...base, carrier: null, forwarder: "Kuehne" }, "SLI")).toBeNull();
+    expect(packRefusal({ ...base, lines: [{ ...base.lines[0], amount: "" }] }, "CUSTOMS_INV")).toBe("unvalued_lines");
+    expect(packRefusal({ ...base, packing_material: "bulk" }, "NWPD")).toBe("packing_material_required");
+    expect(packRefusal({ ...base, customs_broker: null }, "CB_AUTH")).toBe("customs_broker_required");
+    expect(packRefusal({ ...base, shipping_bill: null }, "AD_LETTER", "edpms_closure")).toBe("shipping_bill_required");
+    expect(packRefusal({ ...base, remittance_allocated: false }, "AD_LETTER", "irm_realisation")).toBe("no_remittance_allocated");
+  });
+
+  it("a company outside India is refused the India-only documents, before anything about the purpose", async () => {
     setMockHome({ country: "DE" });
     const ship = ids.shipment("EXP-0409");
+    const e = await fails(api.generate({ type: "EVD", shipment_id: ship, purpose: "bill_submission", ai_assist: false }));
+    expect(e.code).toBe("doc_type_not_offered");
     for (const type of IN_ONLY) {
       const e = await fails(api.generate({ type: type as never, shipment_id: ship, ...(type === "AD_LETTER" ? { purpose: "bill_submission" } : {}), ai_assist: false }));
       expect(e).toMatchObject({ status: 422, code: "doc_type_not_offered" });

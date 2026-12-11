@@ -71,7 +71,7 @@ export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber:
       origin_country: l.origin,
       marks: l.marks,
       sku: l.sku,
-      dg: null,
+      dg: l.dg ? { un_number: l.dg.un, class: "9" } : null,
     })),
     containers: s.containers.map((c, i) => ({
       id: null,
