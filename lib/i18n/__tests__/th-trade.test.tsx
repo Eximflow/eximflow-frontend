@@ -241,6 +241,8 @@ const ALLOWED_LATIN = new Set(
     "THC", "TIFF", "UCP", "UN", "UN/ECE", "URDG", "USD", "UTR", "WCO", "WO", "WhatsApp", "GCC", "EXW", "EximFlow",
     "CIP", "SI", "ASTM", "PO-5521", "IN", "VN", "TR", "US", "UK", "EU", "CA", "AU", "CSL", "CH", "SECO", "Word",
     "SGS", "Intertek", "Veritas", "Bureau", "Purser", "Hamburg", "WCO", "EODC",
+    // IGST refund check (#355): the Indian return, tax registration, portal and file format names
+    "GSTR", "GSTR-1", "GSTIN", "GST", "JSON",
   ].map((w) => w.toLowerCase()),
 );
 
@@ -301,6 +303,8 @@ function literalWords(nodes: IcuNode[]): string[] {
 
 /** Keys whose Thai value is identical to English on purpose: codes, brands, placeholders, formats and official names. */
 const IDENTICAL_OK = new Set([
+  // IGST refund check (#355): the GSTIN label with its value, and two column heads that name a form and the product
+  "proceeds.igstCheck.gstin", "proceeds.igstCheck.diff.returnValue", "proceeds.igstCheck.diff.ourValue",
   // Brands, codes, standards and abbreviations the trade uses as-is
   "parties.channels.whatsapp", "parties.bank.fields.iban", "parties.bank.fields.swift", "parties.contacts.fields.whatsapp",
   "parties.documentRules.when.hs", "parties.documentRules.fields.incoterms", "parties.keyFacts.incoterm",
