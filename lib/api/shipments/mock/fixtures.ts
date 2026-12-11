@@ -18,6 +18,7 @@ import type {
   CustomsDeclaration,
   CustomsJob,
   ExceptionKind,
+  FreeTime,
   FreightQuote,
   Incentive,
   InlandTrip,
@@ -918,6 +919,58 @@ function trackingOf(spec: Spec, id: string, containers: Container[]): { subs: Tr
   return { subs: [sub], events: events.filter((e) => e.classifier !== "ACT" || Date.parse(e.event_at) <= Date.now()), positions };
 }
 
+/** One per-diem per shipment (the selected quote's rate in the backend); some shipments have none known. */
+const perDiemOf = (spec: Spec): FreeTime["per_diem"] => (spec.n % 2 === 1 ? { amount: "75.00", currency: "USD" } : null);
+const costOf = (perDiem: FreeTime["per_diem"], over: number): FreeTime["cost_so_far"] => (perDiem ? { amount: dec.mul(perDiem.amount, String(over)), currency: perDiem.currency } : null);
+
+/**
+ * Free-time clocks. Origin detention runs from empty pick-up while the cargo is being packed (cargo_ready) and stops
+ * once the box is gated in; the stopped origin clocks stay next to the destination clocks after arrival. Destination:
+ * one demurrage clock per container (the first expired, 3 days over) and, on shipment 3, an overlapping combined clock.
+ * days_left = last free day minus today (negative once expired); cost so far = per-diem x days over.
+ */
+function freeTimeOf(spec: Spec, containers: Container[]): FreeTime[] {
+  if (!containers.length || !reached(spec.progress, "cargo_ready")) return [];
+  const perDiem = perDiemOf(spec);
+  const out: FreeTime[] = [];
+  const stopped = reached(spec.progress, "gated_in");
+  containers.forEach((c, i) => {
+    const left = i === 0 ? 1 : 3;
+    out.push({
+      kind: "origin_detention",
+      container_number: c.container_number,
+      starts_at: iso(-5 * DAY),
+      expires_at: stopped ? iso(-HOUR) : iso(left * DAY),
+      last_free_day: stopped ? day(0) : day(left * DAY),
+      free_days: 4,
+      days_left: stopped ? 0 : left,
+      days_over: 0,
+      per_diem: perDiem,
+      cost_so_far: costOf(perDiem, 0),
+      running: !stopped,
+      stopped_at: stopped ? iso(-DAY) : null,
+    });
+  });
+  if (!reached(spec.progress, "arrived")) return out;
+  const delivered = reached(spec.progress, "delivered");
+  containers.forEach((c, i) => {
+    const expired = i === 0 && !delivered;
+    const left = expired ? -3 : Math.max(1, Math.ceil(spec.etd + spec.transit + 7));
+    const over = expired ? 3 : 0;
+    const base = {
+      container_number: c.container_number,
+      starts_at: at(spec.etd, spec.transit * 24 + 10),
+      per_diem: perDiem,
+      running: !delivered,
+      stopped_at: delivered ? at(spec.etd, spec.transit * 24 + 72) : null,
+    };
+    out.push({ ...base, kind: "demurrage", expires_at: iso(left * DAY), last_free_day: day(left * DAY), free_days: 7, days_left: left, days_over: over, cost_so_far: costOf(perDiem, over) });
+    if (spec.n === 3 && i === 0)
+      out.push({ ...base, kind: "combined", expires_at: iso(-2 * DAY), last_free_day: day(-2 * DAY), free_days: 9, days_left: -2, days_over: 2, cost_so_far: costOf(perDiem, 2) });
+  });
+  return out;
+}
+
 function exceptionOf(spec: Spec, id: string, value: string): ShipmentException[] {
   if (!spec.exception) return [];
   return [
@@ -1191,9 +1244,7 @@ function build(spec: Spec): Built {
     subscriptions: tracking.subs,
     tracking_events: tracking.events,
     positions: tracking.positions,
-    free_time: reached(spec.progress, "arrived") && containers.length
-      ? containers.map((c) => ({ kind: "demurrage" as const, container_number: c.container_number, starts_at: at(spec.etd, spec.transit * 24 + 10), expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24), last_free_day: day((spec.etd + spec.transit + 7) * DAY), days_left: Math.max(0, Math.ceil(spec.etd + spec.transit + 7)), days_over: 0, running: !reached(spec.progress, "delivered"), stopped_at: reached(spec.progress, "delivered") ? at(spec.etd, spec.transit * 24 + 72) : null }))
-      : [],
+    free_time: freeTimeOf(spec, containers),
     trips: tripsOf(spec, id, containers),
     costs: costsOf(spec, lines),
     flags: {
