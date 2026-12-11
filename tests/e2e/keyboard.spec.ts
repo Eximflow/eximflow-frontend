@@ -63,6 +63,7 @@ test("quotation builder: pick a product, move across cells, save with Ctrl/⌘+S
   const grid = page.getByRole("grid", { name: "Lines" });
   await expect(grid).toBeVisible({ timeout: 60_000 });
   await grid.focus();
+  await expect(grid).toBeFocused();
   // Product cell: Alt+↓ opens the combobox, ↓ moves, Enter picks.
   await page.keyboard.press("Alt+ArrowDown");
   const combo = page.getByRole("combobox", { name: "Product" });

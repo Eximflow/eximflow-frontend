@@ -5,6 +5,7 @@
  * PI as the one way to number a proforma, one PO per supplier, shipments only once confirmed.
  */
 import { defineMockOp } from "@/lib/api/core/ops";
+import { mockEnsureOrderClear } from "@/lib/api/export-controls/decisions-mock";
 import { dec, Dec, sum } from "@/lib/api/sales/decimal";
 import { mocked, switchable } from "@/lib/api/sales/adapter";
 import { registerSalesStream, withEvents } from "@/lib/api/sales/stream";
@@ -159,6 +160,7 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
   checkVersion(so.version, ifMatch);
   if (to === "pi_issued") return issueProforma(so, null);
   if (to === "confirmed" && so.status !== "confirmed") {
+    mockEnsureOrderClear(id); // 409 export_control_unresolved while a controlled line has no decision (BE #116)
     const held = creditHold(so);
     if (held) return d.salesOrders.update(id, { credit_hold: held } as Partial<SalesOrder>);
   }
