@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "変更を保存",
+    "saving": "保存中…",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "back": "戻る",
+    "edit": "編集",
+    "create": "作成",
+    "archive": "アーカイブ",
+    "restore": "復元",
+    "delete": "削除",
+    "retry": "再試行",
+    "reload": "再読み込み",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "open": "開く",
+    "more": "その他",
+    "showMore": "もっと見る",
+    "showLess": "表示を減らす",
+    "loadMore": "さらに読み込む",
+    "clearFilters": "絞り込みを解除",
+    "discard": "変更を破棄",
+    "keepEditing": "編集を続ける",
+    "signOut": "サインアウト"
+  },
+  "values": {
+    "notStated": "未記載",
+    "hiddenForRole": "役割により非表示",
+    "none": "なし",
+    "yes": "はい",
+    "no": "いいえ",
+    "unknown": "不明"
+  },
+  "states": {
+    "loading": "読み込み中…",
+    "empty": "まだ項目がありません",
+    "noResults": "条件に一致する結果がありません",
+    "offline": "オフラインです。再接続すると変更が同期されます。",
+    "reconnecting": "再接続中…",
+    "live": "リアルタイム",
+    "archived": "アーカイブ済み",
+    "aiOff": "このワークスペースではAIがオフになっています"
+  },
+  "errors": {
+    "title": "問題が発生しました",
+    "network": "EximFlowに接続できません。接続を確認して、もう一度お試しください。",
+    "unauthenticated": "セッションが終了しました。続けるにはもう一度サインインしてください。",
+    "forbidden": "お使いの役割ではこの操作はできません。管理者にアクセス権を依頼してください。",
+    "costs_hidden": "お使いの役割では仕入先の原価は表示できません。",
+    "not_found": "この記録は存在しないか、削除されています。",
+    "has_dependents": "この項目は未完了の作業で使用されています。先にその作業を完了するか移動してください。",
+    "archived": "この記録はアーカイブされています。変更するには復元してください。",
+    "ai_disabled": "このAI機能はお使いのワークスペースでオフになっています。",
+    "conflict": "記録の現在の状態と競合しています。再読み込みして、もう一度お試しください。",
+    "precondition_failed": "編集中に別の方が内容を変更しました。その変更を確認してから、もう一度保存してください。",
+    "precondition_required": "変更する前に記録を再読み込みしてください。",
+    "validation": "一部の項目を確認してください。",
+    "too_large": "ファイルのサイズが大きすぎます。",
+    "rate_limited": "リクエストが多すぎます。しばらく待ってから、もう一度お試しください。",
+    "unavailable": "接続中のサービスが応答していません。1分ほど待ってから、もう一度お試しください。",
+    "server": "EximFlow側で問題が発生しました。1分ほど待ってから、もう一度お試しください。",
+    "unknown": "問題が発生しました。もう一度お試しください。",
+    "reference": "参照番号 {traceId}",
+    "conflictVersion": "バージョン {version} が最新です。"
+  },
+  "time": {
+    "now": "たった今",
+    "overdue": "期限超過",
+    "missed": "{duration}遅れ",
+    "inDuration": "{duration}後",
+    "agoDuration": "{duration}前"
+  },
+  "count": {
+    "items": "{count, plural, =0 {項目はありません} other {# 件}}",
+    "selected": "{count, plural, other {# 件選択中}}"
+  },
+  "theme": {
+    "label": "テーマ",
+    "system": "システム設定",
+    "light": "ライト",
+    "dark": "ダーク"
+  },
+  "density": {
+    "label": "行の表示密度",
+    "comfortable": "ゆったり",
+    "compact": "コンパクト"
+  },
+  "language": {
+    "label": "言語"
+  },
+  "permission": {
+    "hidden": "お使いの役割では非表示",
+    "noAccess": "この機能へのアクセス権がありません",
+    "askAdmin": "役割の変更は、ワークスペースの管理者に依頼してください。"
+  },
+  "stream": {
+    "connected": "リアルタイム更新：オン",
+    "connecting": "接続中…",
+    "reconnecting": "再接続中…",
+    "offline": "リアルタイム更新は一時停止中です",
+    "attention": {
+      "approval": "承認待ちが1件あります：{title}",
+      "approvalGeneric": "新しい承認待ちがあります",
+      "reset": "リアルタイム更新で最新の状態になりました。ページを更新しました。"
+    },
+    "view": "表示"
+  },
+  "format": {
+    "confident": "確信度 {percent}%",
+    "baseEquivalent": "{date} のレート {rate} で {amount}",
+    "overdue": "{duration}超過",
+    "duration": {
+      "dh": "{d}日{h}時間",
+      "d": "{d}日",
+      "hm": "{h}時間{m}分",
+      "m": "{m}分"
+    },
+    "greeting": {
+      "morning": "おはようございます",
+      "afternoon": "こんにちは",
+      "evening": "こんばんは"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "お客様の時間で {time}",
+    "fiscalYear": "{year}年度",
+    "fiscalYearSpan": "{start}〜{end}年度"
+  }
+}
