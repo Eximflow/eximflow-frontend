@@ -558,12 +558,27 @@
     "permitNo": "{permit} numarası",
     "permitValid": "Geçerlilik sonu",
     "permitHint": "Kamyon yola çıkmadan önce gerekli.",
+    "toPostalCode": {
+      "default": "Varış posta kodu",
+      "IN": "Varış PIN kodu"
+    },
+    "toRegion": {
+      "default": "Varış bölgesi",
+      "IN": "Varış eyaleti"
+    },
+    "toRegionHint": "Ülke ve bölge kodu, örn. {example}",
+    "distanceKm": "Mesafe (km)",
+    "ewayInputsHint": "{permit} dosyası için gerekli",
+    "toPlace": "{place} yönüne",
     "permitNeeded": "Kamyon yola çıkmadan önce {permit} gerekli.",
     "move": "{status} olarak işaretle",
     "issue": {
       "transporter_name": "Taşıyıcıyı seçin ya da adını yazın.",
       "from_place": "Sefer nerede başlıyor?",
-      "to_place": "Sefer nerede bitiyor?"
+      "to_place": "Sefer nerede bitiyor?",
+      "to_postal_code": "Harf, rakam, boşluk veya tire kullanın, en fazla 16 karakter.",
+      "to_region": "{example} gibi ülke ve bölge kodunu kullanın.",
+      "distance_km": "0 ile 10000 arasında tam sayı olarak km girin."
     },
     "cancelReason": "İptal nedeni",
     "cancelReasonNeeded": "Bu seferin neden iptal edildiğini yazın.",

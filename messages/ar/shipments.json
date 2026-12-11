@@ -558,12 +558,27 @@
     "permitNo": "رقم {permit}",
     "permitValid": "صالح حتى",
     "permitHint": "مطلوب قبل مغادرة الشاحنة.",
+    "toPostalCode": {
+      "default": "الرمز البريدي للوجهة",
+      "IN": "رمز PIN للوجهة"
+    },
+    "toRegion": {
+      "default": "منطقة الوجهة",
+      "IN": "ولاية الوجهة"
+    },
+    "toRegionHint": "رمز الدولة والمنطقة، مثل {example}",
+    "distanceKm": "المسافة (كم)",
+    "ewayInputsHint": "مطلوب لملف {permit}",
+    "toPlace": "إلى {place}",
     "permitNeeded": "{permit} مطلوب قبل مغادرة الشاحنة.",
     "move": "علّمها {status}",
     "issue": {
       "transporter_name": "اختر الناقل البري أو سمِّه.",
       "from_place": "من أين تبدأ الرحلة؟",
-      "to_place": "أين تنتهي الرحلة؟"
+      "to_place": "أين تنتهي الرحلة؟",
+      "to_postal_code": "استخدم أحرفًا أو أرقامًا أو مسافات أو شرطات، بحد أقصى 16 حرفًا.",
+      "to_region": "استخدم رمز الدولة والمنطقة، مثل {example}.",
+      "distance_km": "أدخل عددًا صحيحًا من الكيلومترات بين 0 و10000."
     },
     "cancelReason": "سبب الإلغاء",
     "cancelReasonNeeded": "اذكر سبب إلغاء هذه الرحلة.",
