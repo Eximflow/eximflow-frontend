@@ -251,6 +251,8 @@ const SHARED_WORD_ALLOWED = new Set([
   "eximflow", "purser", "tally", "whatsapp", "google", "microsoft", "webhooks", "indiamart", "packform", "drive", "drives",
   "gmail", "outlook", "quickbooks", "xero", "zoho", "books", "alibaba", "marketplace", "meridian", "exports", "rhein",
   "chemie", "handelsbank", "deutsche", "arjun", "sheva", "nhava",
+  // GST tax-code acronyms, kept as the Indian tax law writes them (Input IGST, CGST and SGST ledger names in Tally)
+  "igst", "cgst", "sgst",
   // Loanwords Brazilian copy uses unchanged
   "excel", "email", "link", "links", "lead", "leads", "base", "item", "total", "final", "normal", "volume", "prompt", "push",
   "zoom", "agenda", "subtotal", "online", "offline", "office", "site", "menu", "menus", "submenus", "word", "editor", "post",

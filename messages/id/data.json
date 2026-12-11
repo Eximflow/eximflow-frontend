@@ -61,7 +61,9 @@
         "credit_note_voucher": "Voucher nota kredit",
         "debit_note_voucher": "Voucher nota debit",
         "cancel_voucher": "Pembatalan",
-        "export_masters": "Nama dari Tally"
+        "export_masters": "Nama dari Tally",
+        "purchase_voucher": "Voucher pembelian",
+        "payment_voucher": "Voucher pembayaran"
       },
       "empty": "Belum ada yang dikirim ke Tally",
       "emptyFiltered": "Tidak ada yang cocok dengan filter ini.",
@@ -127,7 +129,19 @@
       "saved": "Pemetaan disimpan",
       "discard": "Buang perubahan",
       "conflict": "Orang lain mengubah pemetaan. Muat ulang untuk melihatnya, lalu buat perubahan Anda lagi.",
-      "reload": "Muat ulang"
+      "reload": "Muat ulang",
+      "purchases": {
+        "title": "Pembelian dan pembayaran",
+        "purchaseLedger": "Buku besar pembelian",
+        "expenseLedger": "Buku besar biaya (tagihan jasa)",
+        "inputIgst": "Buku besar IGST masukan",
+        "inputCgst": "Buku besar CGST masukan",
+        "inputSgst": "Buku besar SGST masukan",
+        "inputTax": "Buku besar pajak masukan",
+        "supplierGroup": "Grup pemasok",
+        "purchaseVoucher": "Jenis voucher pembelian",
+        "paymentVoucher": "Jenis voucher pembayaran"
+      }
     },
     "keys": {
       "title": "Kunci jembatan",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, other {# perlu diperiksa}}"
+    },
+    "reviews": {
+      "title": "Kecocokan untuk ditinjau ({count})",
+      "heading": "Kecocokan untuk ditinjau",
+      "meta": "Nama Tally yang tidak bisa dicocokkan sendiri oleh EximFlow",
+      "showResolved": "Tampilkan yang sudah selesai",
+      "empty": "Tidak ada yang perlu ditinjau. Nama Tally cocok dengan data Anda.",
+      "more": "Muat lebih banyak",
+      "kind": {
+        "ledger": "Buku besar",
+        "stock_item": "Barang persediaan"
+      },
+      "reason": {
+        "ambiguous": "Beberapa kemungkinan kecocokan",
+        "missing": "Sudah tidak ada di Tally"
+      },
+      "status": {
+        "linked": "Tertaut",
+        "ignored": "Diabaikan"
+      },
+      "parent": "Di {group}",
+      "candidateCount": "{count, plural, other {# kandidat}}",
+      "ignoreOnly": "EximFlow belum bisa menampilkan daftar barang persediaan Tally Anda, jadi yang ini hanya bisa diabaikan.",
+      "link": "Tautkan",
+      "ignore": "Abaikan",
+      "cancel": "Batal",
+      "linkTitle": "Tautkan “{name}”",
+      "candidates": "Kemungkinan kecocokan",
+      "searchParty": "Atau cari pelanggan atau pemasok lain",
+      "searchProduct": "Atau cari produk lain",
+      "missingHelp": "Nama ini sudah tidak ada di Tally. Pilih nama yang sekarang dipakai di sana.",
+      "refreshFirst": "Segarkan nama dari Tally terlebih dahulu",
+      "tallyName": "Nama di Tally",
+      "linkedTo": "Ditautkan ke {name}",
+      "ignoredToast": "Diabaikan",
+      "errors": {
+        "noPermission": "Anda tidak memiliki izin untuk menautkan atau mengabaikan nama Tally.",
+        "closed": "Seseorang sudah menyelesaikan ini",
+        "alreadyLinked": "Data itu sudah tertaut ke nama Tally lain",
+        "nameTaken": "Nama Tally itu sudah tertaut ke data lain",
+        "nameUnknown": "Nama itu tidak ada di nama terbaru dari Tally: segarkan nama terlebih dahulu"
+      }
     }
   },
   "title": "Impor dan ekspor",

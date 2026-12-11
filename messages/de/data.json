@@ -61,7 +61,9 @@
         "credit_note_voucher": "Belege für Gutschriften",
         "debit_note_voucher": "Belege für Lastschriftanzeigen",
         "cancel_voucher": "Stornierungen",
-        "export_masters": "Namen aus Tally"
+        "export_masters": "Namen aus Tally",
+        "purchase_voucher": "Einkaufsbelege",
+        "payment_voucher": "Zahlungsbelege"
       },
       "empty": "Noch nichts an Tally gesendet",
       "emptyFiltered": "Keine Treffer für diese Filter.",
@@ -127,7 +129,19 @@
       "saved": "Zuordnung gespeichert",
       "discard": "Änderungen verwerfen",
       "conflict": "Jemand anderes hat die Zuordnung geändert. Laden Sie neu, um sie zu sehen, und nehmen Sie Ihre Änderung dann erneut vor.",
-      "reload": "Neu laden"
+      "reload": "Neu laden",
+      "purchases": {
+        "title": "Einkäufe und Zahlungen",
+        "purchaseLedger": "Einkaufskonto",
+        "expenseLedger": "Aufwandskonto (Dienstleistungsrechnungen)",
+        "inputIgst": "Vorsteuerkonto IGST",
+        "inputCgst": "Vorsteuerkonto CGST",
+        "inputSgst": "Vorsteuerkonto SGST",
+        "inputTax": "Vorsteuerkonto",
+        "supplierGroup": "Lieferantengruppe",
+        "purchaseVoucher": "Belegart Einkauf",
+        "paymentVoucher": "Belegart Zahlung"
+      }
     },
     "keys": {
       "title": "Bridge-Schlüssel",
@@ -172,6 +186,48 @@
     },
     "tile": {
       "attention": "{count, plural, one {# braucht einen Blick} other {# brauchen einen Blick}}"
+    },
+    "reviews": {
+      "title": "Zuordnungen prüfen ({count})",
+      "heading": "Zuordnungen prüfen",
+      "meta": "Tally-Namen, die EximFlow nicht selbst zuordnen konnte",
+      "showResolved": "Erledigte anzeigen",
+      "empty": "Nichts zu prüfen. Die Tally-Namen passen zu Ihren Datensätzen.",
+      "more": "Mehr laden",
+      "kind": {
+        "ledger": "Konto",
+        "stock_item": "Lagerartikel"
+      },
+      "reason": {
+        "ambiguous": "Mehrere mögliche Treffer",
+        "missing": "Nicht mehr in Tally"
+      },
+      "status": {
+        "linked": "Verknüpft",
+        "ignored": "Ignoriert"
+      },
+      "parent": "In {group}",
+      "candidateCount": "{count, plural, one {# Kandidat} other {# Kandidaten}}",
+      "ignoreOnly": "EximFlow kann Ihre Tally-Lagerartikel noch nicht auflisten, daher kann dieser nur ignoriert werden.",
+      "link": "Verknüpfen",
+      "ignore": "Ignorieren",
+      "cancel": "Abbrechen",
+      "linkTitle": "„{name}“ verknüpfen",
+      "candidates": "Mögliche Treffer",
+      "searchParty": "Oder nach einem anderen Kunden oder Lieferanten suchen",
+      "searchProduct": "Oder nach einem anderen Produkt suchen",
+      "missingHelp": "Dieser Name ist nicht mehr in Tally. Wählen Sie den Namen, den er dort jetzt hat.",
+      "refreshFirst": "Zuerst Namen aus Tally aktualisieren",
+      "tallyName": "Name in Tally",
+      "linkedTo": "Mit {name} verknüpft",
+      "ignoredToast": "Ignoriert",
+      "errors": {
+        "noPermission": "Sie haben keine Berechtigung, Tally-Namen zu verknüpfen oder zu ignorieren.",
+        "closed": "Das hat bereits jemand anderes erledigt",
+        "alreadyLinked": "Dieser Datensatz ist bereits mit einem anderen Tally-Namen verknüpft",
+        "nameTaken": "Dieser Tally-Name ist bereits mit einem anderen Datensatz verknüpft",
+        "nameUnknown": "Dieser Name steht nicht in den neuesten Namen aus Tally: Namen zuerst aktualisieren"
+      }
     }
   },
   "title": "Import und Export",
