@@ -56,16 +56,16 @@ test.describe("forward contracts (FX-02)", () => {
     await book.getByRole("textbox", { name: "Bank", exact: true }).fill("Emirates NBD");
     await typeAmount(book.getByRole("textbox", { name: "Booked", exact: true }), "30000");
     await book.getByRole("textbox", { name: "Forward rate" }).fill("84.9");
-    await book.getByRole("textbox", { name: /Bank's contract number/ }).fill("ENBD-FWD-E2E");
+    await book.getByRole("textbox", { name: "Bank reference" }).fill("ENBD-FWD-E2E");
     await book.getByRole("textbox", { name: "Maturity" }).fill("15 Mar 2027");
     await book.getByRole("textbox", { name: "Maturity" }).press("Tab");
     await book.getByRole("button", { name: "Book contract" }).click();
     await expect(book).toBeHidden();
     // The new contract opens in the drawer.
-    const booked = page.getByRole("dialog", { name: "ENBD-FWD-E2E" });
+    const booked = page.getByRole("dialog", { name: "FWD-2026-005" }); // EximFlow numbers the contract; ENBD-FWD-E2E is the bank's reference
     await expect(booked.getByText("30,000.00").first()).toBeVisible();
     await booked.getByRole("button", { name: "Close" }).click();
-    await expect(page.getByText("ENBD-FWD-E2E").first()).toBeVisible();
+    await expect(page.getByText("FWD-2026-005").first()).toBeVisible();
 
     await page.getByText("FWD-2026-001").first().click();
     const drawer = page.getByRole("dialog", { name: "FWD-2026-001" });

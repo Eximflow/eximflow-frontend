@@ -516,7 +516,7 @@
     "save": "Guardar viaje",
     "created": "Viaje añadido",
     "saved": "Viaje guardado",
-    "empty": "Todavía no hay transporte por carretera planificado.",
+    "empty": "Aún no hay viajes por tierra",
     "leg": "Tramo",
     "legs": {
       "pre_carriage": "Hasta el puerto (precarriage)",
@@ -559,7 +559,11 @@
       "transporter_name": "Elige o escribe el transportista.",
       "from_place": "¿Dónde empieza el viaje?",
       "to_place": "¿Dónde termina el viaje?"
-    }
+    },
+    "cancelReason": "Motivo de la cancelación",
+    "cancelReasonNeeded": "Indica por qué se cancela el viaje.",
+    "conflict": "Otra persona cambió este viaje",
+    "conflictBody": "Recarga para ver sus cambios y vuelve a intentarlo."
   },
   "share": {
     "title": "Compartir {ref}",
@@ -970,6 +974,8 @@
     "noCosts": "Aún no hay costos registrados.",
     "notCosted": "Sin presupuestar",
     "notBilled": "Sin facturar",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Algunos importes no tienen tipo de cambio y no están incluidos en los totales.",
     "over": "Por encima",
     "under": "Por debajo",
     "same": "Según lo presupuestado",
@@ -982,7 +988,10 @@
       "insurance": "Seguro",
       "inspection": "Inspección",
       "bank_charges": "Gastos bancarios",
-      "other": "Otros"
+      "other": "Otros",
+      "port": "Gastos portuarios",
+      "transport": "Transporte",
+      "product_cost": "Costo del producto"
     },
     "marginCosted": "Margen presupuestado",
     "marginActual": "Margen hasta ahora",

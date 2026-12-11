@@ -269,7 +269,9 @@
     "undoTitle": "Zuordnung zu {invoice} rückgängig machen?",
     "undoBody": "Die Rechnung schuldet diesen Betrag wieder, und die Zahlung ist wieder frei zum Zuordnen. Eine durch diese Zuordnung gestartete Realisierung wird storniert.",
     "undoConfirm": "Zuordnung rückgängig machen",
-    "undoneToast": "Zuordnung zu {invoice} rückgängig gemacht"
+    "undoneToast": "Zuordnung zu {invoice} rückgängig gemacht",
+    "forwardTitle": "Devisentermingeschäft",
+    "forwardAtRate": "zu {rate}"
   },
   "allocate": {
     "title": "Zahlung zuordnen",
@@ -444,6 +446,23 @@
       "utilise": "Verwenden",
       "rollover": "Prolongieren",
       "cancel": "Geschäft stornieren"
+    },
+    "bankRef": "Bankreferenz",
+    "receipt": "Zahlungseingang",
+    "receiptPlaceholder": "{currency}-Zahlungseingänge suchen",
+    "receiptNone": "Keine Zahlungseingänge in {currency} gefunden",
+    "gain": "Gewinn",
+    "loss": "Verlust",
+    "undo": "Rückgängig",
+    "undoTitle": "Verwendung von {amount} rückgängig machen?",
+    "undoBody": "Der Betrag geht zurück auf den Saldo des Geschäfts, Gewinn oder Verlust wird abgezogen. Die Rücknahme wird mit Ihrer Begründung gespeichert.",
+    "undoReason": "Warum rückgängig?",
+    "undoConfirm": "Verwendung rückgängig machen",
+    "utilisedToast": "Verwendet. {result}",
+    "errors": {
+      "exceeds_forward_balance": "Das ist mehr, als auf dem Geschäft übrig ist.",
+      "payment_currency_mismatch": "Dieser Zahlungseingang ist nicht in der Währung, die dieses Geschäft verkauft.",
+      "exceeds_payment": "Das ist mehr, als der Zahlungseingang hat."
     }
   },
   "costs": {
@@ -651,7 +670,13 @@
     "licence_not_found": "Diese Lizenz konnten wir nicht finden.",
     "licence_link_duplicate": "Diese Position ist bereits mit der Lizenz verknüpft.",
     "licence_link_exceeds": "Das importiert mehr, als die Lizenz erlaubt ({remaining} übrig).",
-    "licence_expired": "Die Gültigkeit der Einfuhr der Lizenz endete am {date}."
+    "licence_expired": "Die Gültigkeit der Einfuhr der Lizenz endete am {date}.",
+    "forward_utilisation_not_found": "Diese Verwendung haben wir nicht gefunden.",
+    "exceeds_payment": "Das verwendet mehr, als auf dem Zahlungseingang übrig ist ({amount}).",
+    "fx_contract_dates": "Das Fälligkeitsdatum darf nicht vor dem Buchungsdatum liegen.",
+    "fx_contract_currencies": "Wählen Sie zwei verschiedene ISO-4217-Währungen: die termin verkaufte und die gekaufte.",
+    "rollover_date": "Verlängern Sie auf ein Datum nach der aktuellen Fälligkeit, {date}.",
+    "payment_currency_mismatch": "Diese Zahlung ist in {currency}; dieses Geschäft verkauft {base}."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -874,5 +899,13 @@
     "endOfMonth": "auf das Monatsende verschoben",
     "dayOfMonth": "auf Tag {day} des Monats verschoben",
     "anyOf": "eines von {sets}"
+  },
+  "costBills": {
+    "unallocated": "Nicht zugeordnet",
+    "chargedTo": "Position {n}: den Sendungen zugeordnet",
+    "linesLocked": "Die Positionen einer gespeicherten Rechnung lassen sich nicht ändern. Sie können ändern, welchen Sendungen jede Position zugeordnet ist.",
+    "exceedsLine": "Die Zuordnungen ergeben mehr als den Betrag der Position.",
+    "headerLocked": "Nur die Angaben einer Entwurfsrechnung lassen sich ändern. Sie können weiterhin ändern, welchen Sendungen jede Position zugeordnet ist.",
+    "reload": "Neu laden"
   }
 }

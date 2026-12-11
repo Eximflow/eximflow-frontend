@@ -85,6 +85,7 @@ export const registrationsMock: RegistrationsApi = {
         document_id: body.document_id ?? null,
         notes: body.notes ?? null,
         print_on_documents: body.print_on_documents ?? type.on_trade_documents,
+        is_primary: body.is_primary ?? false,
         archived_at: null,
         warning: null,
         created_at: now,

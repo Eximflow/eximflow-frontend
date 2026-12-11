@@ -2,6 +2,7 @@
 import { etagFor } from "@/lib/api/core/etag";
 import { callOp } from "@/lib/api/core/ops";
 import type { LettersOfCreditApi } from "./api";
+import type { LCApplicationSubmitted } from "./types";
 
 const path = (letter_of_credit_id: string) => ({ letter_of_credit_id });
 
@@ -22,4 +23,11 @@ export const lcHttp: LettersOfCreditApi = {
     await callOp("unlink_letter_of_credit", { path: { letter_of_credit_id: id, link_id } });
   },
   utilisation: (id) => callOp("get_lc_utilisation", { path: path(id) }),
+  applyFromPurchaseOrder: (purchase_order_id, body, opts) => callOp("create_import_lc_from_po", { path: { purchase_order_id }, body, idempotencyKey: opts?.idempotencyKey }),
+  // `applied` answers 202 with the approval, which `callOp` returns as the body.
+  submitApplication: async (id, version) => (await callOp("transition_letter_of_credit", { path: path(id), body: { to: "applied" }, ifMatch: etagFor(version) })) as unknown as LCApplicationSubmitted,
+  presentationsReceived: (id) => callOp("list_lc_presentations_received", { path: path(id) }),
+  recordPresentationReceived: (id, body, opts) => callOp("create_lc_presentation_received", { path: path(id), body, idempotencyKey: opts?.idempotencyKey }),
+  decidePresentationReceived: (presentation_id, body, version) => callOp("decide_lc_presentation_received", { path: { presentation_id }, body, ifMatch: etagFor(version) }),
+  makePresentationPayable: (presentation_id, due_date, version) => callOp("set_lc_presentation_payable", { path: { presentation_id }, body: { due_date }, ifMatch: etagFor(version) }),
 };

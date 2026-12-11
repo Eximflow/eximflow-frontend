@@ -1,5 +1,5 @@
 import type { Tone } from "@/lib/api/core/types";
-import type { LCStatus } from "@/lib/api/lc";
+import type { LCStatus, PresentationReceivedStatus } from "@/lib/api/lc";
 import type { BankSubmissionStatus, Bucket } from "@/lib/api/bank-submissions";
 
 /** Colour = meaning: review states want attention, accepted and utilised are good, ended ones are quiet. */
@@ -34,3 +34,14 @@ export const BUCKET_TONE: Record<Bucket, Tone> = { draft: "neutral", with_bank: 
 export const DOC_TYPES = ["CI", "PL", "BL", "AWB", "COO", "COO_PREF", "INS", "INSP", "COA", "PHYTO", "FUMIG", "HEALTH", "HALAL", "DGD", "SDS", "DRAFT", "BC", "SHIPPING_ADVICE", "OTHER"] as const;
 export type DocType = (typeof DOC_TYPES)[number];
 export const isDocType = (code: string): code is DocType => (DOC_TYPES as readonly string[]).includes(code);
+
+/** Presentations received under an import LC: a decision is waiting (warn), accepted ones are good, refused ones block. */
+export const PRESENTATION_TONE: Record<PresentationReceivedStatus, Tone> = {
+  received: "warn",
+  under_review: "info",
+  accepted: "ok",
+  refused: "block",
+  payable: "info",
+  paid: "ok",
+  cancelled: "neutral",
+};

@@ -5,7 +5,7 @@
 import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import type { ShipmentsApi } from "./api";
-import type { FreightQuoteCreate, FreightQuoteInput, InlandTrip, ShareLink, ShipmentCosts, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
+import type { FreightQuoteCreate, FreightQuoteInput, ShareLink, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
 
 const enc = encodeURIComponent;
 
@@ -96,12 +96,9 @@ export const httpShipmentsApi: ShipmentsApi = {
   merge: (body, opts = {}) => request<ShipmentMergeResult>("/shipments/merge", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
   // MOCK: POST /shipments/{shipment_id}/duplicate not in openapi.json
   duplicate: (id, body, opts = {}) => request<Shipment>(`/shipments/${enc(id)}/duplicate`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: GET /shipments/{shipment_id}/trips not in openapi.json
-  listTrips: (id, opts = {}) => request<InlandTrip[]>(`/shipments/${enc(id)}/trips`, { signal: opts.signal }),
-  // MOCK: POST /shipments/{shipment_id}/trips not in openapi.json
-  createTrip: (id, body, opts = {}) => request<InlandTrip>(`/shipments/${enc(id)}/trips`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: PATCH /shipments/{shipment_id}/trips/{trip_id} not in openapi.json
-  updateTrip: (id, tripId, body, opts) => request<InlandTrip>(`/shipments/${enc(id)}/trips/${enc(tripId)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  listTrips: (id, opts = {}) => api.get("/shipments/{shipment_id}/trips", { path: S(id), signal: opts.signal }),
+  createTrip: (id, body, opts = {}) => api.post("/shipments/{shipment_id}/trips", { path: S(id), body, idempotencyKey: opts.idempotencyKey }),
+  updateTrip: (id, tripId, body, opts) => api.patch("/shipments/{shipment_id}/trips/{trip_id}", { path: { shipment_id: id, trip_id: tripId }, body, ifMatch: opts.ifMatch }),
   // MOCK: GET /share-links?subject_type=shipment&subject_id= not in openapi.json
   listShareLinks: (id, opts = {}) => request<ShareLink[]>("/share-links", { query: { subject_type: "shipment", subject_id: id }, signal: opts.signal }),
   // MOCK: POST /share-links not in openapi.json
@@ -110,8 +107,7 @@ export const httpShipmentsApi: ShipmentsApi = {
   revokeShareLink: async (linkId) => {
     await request<void>(`/share-links/${enc(linkId)}`, { method: "DELETE" });
   },
-  // MOCK: GET /shipments/{shipment_id}/costs not in openapi.json
-  costs: (id, opts = {}) => request<ShipmentCosts>(`/shipments/${enc(id)}/costs`, { signal: opts.signal }),
+  costs: (id, opts = {}) => api.get("/shipments/{shipment_id}/costs", { path: S(id), signal: opts.signal }),
 
   customsDeclarations: (id, opts = {}) => api.get("/customs-declarations", { query: { shipment_id: id }, signal: opts.signal }),
   customsJob: (id, opts = {}) => api.get("/shipments/{shipment_id}/customs-job", { path: S(id), signal: opts.signal }),

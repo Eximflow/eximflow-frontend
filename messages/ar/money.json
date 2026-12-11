@@ -269,7 +269,9 @@
     "undoTitle": "إلغاء المطابقة مع {invoice}؟",
     "undoBody": "تعود الفاتورة مدينة بهذا المبلغ ويصبح متاحًا للمطابقة في الدفعة. يُلغى أي تحصيل بدأته هذه المطابقة.",
     "undoConfirm": "ألغِ المطابقة",
-    "undoneToast": "أُلغيت المطابقة مع {invoice}"
+    "undoneToast": "أُلغيت المطابقة مع {invoice}",
+    "forwardTitle": "تغطية العقد الآجل",
+    "forwardAtRate": "بسعر {rate}"
   },
   "allocate": {
     "title": "طابق الدفعة",
@@ -444,6 +446,23 @@
       "utilise": "استخدم",
       "rollover": "مدّد",
       "cancel": "ألغِ العقد"
+    },
+    "bankRef": "مرجع البنك",
+    "receipt": "المقبوضات",
+    "receiptPlaceholder": "ابحث في مقبوضات {currency}",
+    "receiptNone": "لا توجد مقبوضات بعملة {currency}",
+    "gain": "ربح",
+    "loss": "خسارة",
+    "undo": "تراجع",
+    "undoTitle": "التراجع عن استخدام {amount}؟",
+    "undoBody": "يعود المبلغ إلى رصيد العقد ويُخصم ربحه أو خسارته. يُسجَّل التراجع مع السبب الذي تذكره.",
+    "undoReason": "لماذا التراجع؟",
+    "undoConfirm": "تراجع عن الاستخدام",
+    "utilisedToast": "تم الاستخدام. {result}",
+    "errors": {
+      "exceeds_forward_balance": "هذا أكثر مما تبقى في العقد.",
+      "payment_currency_mismatch": "هذه المقبوضات ليست بالعملة التي يبيعها هذا العقد.",
+      "exceeds_payment": "هذا أكثر مما تحتويه المقبوضات."
     }
   },
   "costs": {
@@ -651,7 +670,13 @@
     "licence_not_found": "تعذّر إيجاد ذلك الترخيص.",
     "licence_link_duplicate": "هذا البند مرتبط بالترخيص بالفعل.",
     "licence_link_exceeds": "هذا يستورد أكثر مما يسمح به الترخيص (المتبقي {remaining}).",
-    "licence_expired": "انتهت صلاحية الاستيراد للترخيص في {date}."
+    "licence_expired": "انتهت صلاحية الاستيراد للترخيص في {date}.",
+    "forward_utilisation_not_found": "لم نعثر على هذا الاستخدام.",
+    "exceeds_payment": "هذا يستخدم أكثر مما تبقى في المقبوضات ({amount}).",
+    "fx_contract_dates": "لا يمكن أن يسبق تاريخ الاستحقاق تاريخ الحجز.",
+    "fx_contract_currencies": "اختر عملتين مختلفتين وفق ISO 4217: المباعة آجلًا والمشتراة.",
+    "rollover_date": "مدّد إلى تاريخ بعد الاستحقاق الحالي، {date}.",
+    "payment_currency_mismatch": "هذه الدفعة بعملة {currency}؛ هذا العقد يبيع {base}."
   },
   "common": {
     "cancel": "إلغاء",
@@ -874,5 +899,13 @@
     "endOfMonth": "يُنقل إلى نهاية ذلك الشهر",
     "dayOfMonth": "يُنقل إلى اليوم {day} من ذلك الشهر",
     "anyOf": "أحد {sets}"
+  },
+  "costBills": {
+    "unallocated": "غير مخصص",
+    "chargedTo": "البند {n}: محمّل على الشحنات",
+    "linesLocked": "لا يمكن تغيير بنود فاتورة محفوظة. يمكنك تغيير الشحنات التي يُحمَّل عليها كل بند.",
+    "exceedsLine": "مجموع التخصيصات أكبر من مبلغ البند.",
+    "headerLocked": "يمكن تغيير تفاصيل الفاتورة المسودة فقط. ما زال بإمكانك تغيير الشحنات التي يُحمَّل عليها كل بند.",
+    "reload": "إعادة التحميل"
   }
 }

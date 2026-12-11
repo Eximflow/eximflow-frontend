@@ -6,12 +6,14 @@ import { useMemo, useState } from "react";
 import { Board, type BoardColumn } from "@/components/views";
 import { ListPage, DataTable, DateText, NotStated, useListState, type BulkAction, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { AiMark } from "@/components/ai";
-import { IconArchive, Tooltip, useToast } from "@/components/ui";
+import { Button, EmptyState, IconArchive, Tooltip, useToast } from "@/components/ui";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { useErrorText } from "@/lib/i18n/errors";
 import { REQUIREMENT_ARCHIVABLE, SALES_ROUTES, statusTone, type RequirementRow } from "@/lib/api/sales";
-import { useArchiveEnquiry, useEnquiries, useEnquiryBoard } from "@/lib/api/enquiries";
+import { ownerState, useArchiveEnquiry, useEnquiries, useEnquiryBoard } from "@/lib/api/enquiries";
+import { useMe } from "@/lib/api/me";
+import { useMembers } from "@/lib/api/reference";
 import { NewEnquiryDialog } from "./new-enquiry-dialog";
 import { loadBuyerOptions, serverQuery } from "../list-query";
 import { useStageMoves } from "../stage-moves";
@@ -28,6 +30,14 @@ export function aiState(r: Pick<RequirementRow, "analysis">): "none" | "read" | 
   return weak ? "review" : "read";
 }
 
+/** The one `owner` the server is asked for: "me", "none" (is empty) or a member's id (several choices filter the loaded rows only). */
+function ownerQuery(list: { clauses: { field: string; op: string; values: string[] }[] }): string | undefined {
+  const empty = list.clauses.find((x) => x.field === "owner" && x.op === "empty");
+  if (empty) return "none";
+  const c = list.clauses.find((x) => x.field === "owner" && (x.op === "in" || x.op === "eq"));
+  return c?.values.length === 1 ? c.values[0] : undefined;
+}
+
 export function EnquiriesScreen() {
   const t = useSalesT();
   const tx = useSalesTx();
@@ -40,11 +50,20 @@ export function EnquiriesScreen() {
   const moves = useStageMoves();
   const archive = useArchiveEnquiry();
   const aiOn = access.aiAnalysis.enabled;
+  const me = useMe();
+  const members = useMembers();
 
   const fields = useMemo<FilterField<RequirementRow>[]>(
     () => [
       { id: "status", label: t("cols.status"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: tx(`status.${s}`), tone: statusTone(s) })), value: (r) => r.status },
       { id: "buyer", label: t("fields.buyer"), type: "ref", param: "customer_id", loadOptions: loadBuyerOptions, value: (r) => r.customer_id },
+      {
+        id: "owner",
+        label: t("enquiry.owner.label"),
+        type: "user",
+        options: (members.data ?? []).filter((m) => m.status === "active").map((m) => ({ value: m.user_id, label: m.full_name })),
+        value: (r) => r.owner_user_id ?? null,
+      },
       { id: "source", label: t("fields.source"), type: "enum", options: SOURCES.map((s) => ({ value: s, label: tx(`source.${s}`) })), value: (r) => r.source_channel },
       { id: "ai", label: t("cols.ai"), type: "enum", options: [{ value: "review", label: t("ai.analysisNeedsReview") }, { value: "read", label: t("ai.readByAi") }, { value: "none", label: t("ai.notAnalysed") }], value: (r) => aiState(r) },
       { id: "received", label: t("cols.received"), type: "date", value: (r) => r.received_at.slice(0, 10), group: t("filters.dates") },
@@ -52,22 +71,28 @@ export function EnquiriesScreen() {
       { id: "incoterm", label: t("fields.incoterm"), type: "text", value: (r) => r.incoterm },
       { id: "destination", label: t("fields.destinationCountry"), type: "text", value: (r) => r.destination_country },
     ],
-    [t, tx],
+    [t, tx, members.data],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "new_today", label: t("quick.newToday"), clauses: [{ field: "received", op: "on", values: [today] }] },
       ...(aiOn ? [{ id: "needs_review", label: t("quick.needsReview"), clauses: [{ field: "ai", op: "in" as const, values: ["review"] }] }] : []),
       { id: "open", label: t("quick.open"), clauses: [{ field: "status", op: "in", values: ["new", "analysing", "quoted"] }] },
+      { id: "mine", label: t("enquiry.owner.mine"), clauses: [{ field: "owner", op: "in", values: ["me"] }] },
+      { id: "unassigned", label: t("enquiry.owner.unassigned"), clauses: [{ field: "owner", op: "empty", values: [] }] },
     ],
     [t, today, aiOn],
   );
   const list = useListState<RequirementRow>({ page: "sales-enquiries", fields, quickFilters: quick, defaults: { sort: [{ id: "received", desc: true }] }, sortToQuery: () => ({}) });
   const sq = serverQuery(list);
   const isBoard = list.view === "board";
-  const rows = useEnquiries({ ...sq, status: sq.status as RequirementRow["status"][] | undefined, customer_id: sq.customer_id ?? null, limit: 50 }, { enabled: !isBoard });
-  const board = useEnquiryBoard({ q: sq.q ?? null, customer_id: sq.customer_id ?? null, group_by: "stage", show_empty: true }, { enabled: isBoard });
+  const owner = ownerQuery(list);
+  const rows = useEnquiries({ ...sq, status: sq.status as RequirementRow["status"][] | undefined, customer_id: sq.customer_id ?? null, ...(owner ? { owner } : {}), limit: 50 }, { enabled: !isBoard });
+  const board = useEnquiryBoard({ q: sq.q ?? null, customer_id: sq.customer_id ?? null, ...(owner ? { owner } : {}), group_by: "stage", show_empty: true }, { enabled: isBoard });
   const shown = useMemo(() => list.apply(rows.items.filter((r) => !r.archived_at), { search: (r) => `${r.ref} ${r.customer_name ?? ""} ${r.notes ?? ""}` }), [rows.items, list]);
+
+  // Several owners can't go to the server (it takes one): the filter then only trims the rows already loaded.
+  const manyOwners = list.clauses.some((c) => c.field === "owner" && c.op !== "empty" && c.values.length > 1);
 
   const newEnquiry = () => setCreating(true);
   useShortcut(access.canWrite ? { id: "sales-new-enquiry", keys: "c", group: "lists", label: t("actions.newEnquiry"), run: newEnquiry } : null);
@@ -77,7 +102,18 @@ export function EnquiriesScreen() {
     { id: "ref", header: t("cols.ref"), kind: "ref", value: (r) => r.ref, cell: (r) => <span className="mono text-[12.5px] font-medium text-ink">{r.ref}</span>, card: "title", hideable: false },
     { id: "buyer", header: t("fields.buyer"), kind: "party", value: (r) => r.customer_name, cell: (r) => <BuyerChip id={r.customer_id} name={r.customer_name} size="sm" />, card: "subtitle" },
     { id: "status", header: t("cols.status"), kind: "status", value: (r) => r.status, cell: (r) => <SalesStatus status={r.status} />, card: "badge" },
-    { id: "source", header: t("fields.source"), value: (r) => r.source_channel, cell: (r) => <span className="text-[12.5px] text-ink-3">{tx(`source.${r.source_channel}`)}</span>, card: "meta" },
+    {
+      id: "owner",
+      header: t("enquiry.owner.label"),
+      kind: "party",
+      value: (r) => ownerState(r).name ?? "",
+      cell: (r) => {
+        const o = ownerState(r);
+        return o.kind === "member" ? <span className="text-[12.5px] text-ink-2">{o.name}</span> : <span className="text-[12.5px] text-ink-4">{o.kind === "former" ? t("enquiry.owner.former") : t("enquiry.owner.unassigned")}</span>;
+      },
+      card: "meta",
+    },
+    { id: "source", header: t("fields.source"), value: (r) => r.source_channel, cell: (r) => <span className="text-[12.5px] text-ink-3">{tx(`source.${r.source_channel}`)}</span>, card: "hidden" },
     { id: "received", header: t("cols.received"), kind: "date", value: (r) => r.received_at, cell: (r) => <DateText value={r.received_at} mode="relative" />, card: "meta" },
     { id: "terms", header: t("cols.terms"), value: (r) => r.incoterm, cell: (r) => (r.incoterm ? <span className="text-[12.5px]">{[r.incoterm, r.incoterm_place].filter(Boolean).join(" ")}</span> : <NotStated />), card: "hidden" },
     { id: "destination", header: t("fields.destinationCountry"), value: (r) => r.destination_port ?? r.destination_country, cell: (r) => <PlaceName port={r.destination_port} country={r.destination_country} className="text-[12.5px] text-ink-3" />, card: "hidden" },
@@ -144,8 +180,10 @@ export function EnquiriesScreen() {
     [board.data, list, tx, moves.nonce],
   );
 
-  const loading = isBoard ? board.isLoading : rows.query.isLoading;
+  const loading = isBoard ? board.isLoading : rows.query.isLoading || (list.quick.includes("mine") && me.isLoading);
   const error = isBoard ? board.error : rows.query.error;
+  // "My enquiries" with nothing in it: say so and offer the whole list (the generic empty state would say "no matches").
+  const noneMine = !isBoard && !loading && !error && shown.length === 0 && list.quick.includes("mine") && !list.q.trim() && list.clauses.length === 1;
 
   return (
     <>
@@ -168,7 +206,7 @@ export function EnquiriesScreen() {
         loading={loading}
         error={error}
         onRetry={() => (isBoard ? board.refetch() : rows.query.refetch())}
-        isEmpty={!loading && (isBoard ? (board.data?.groups.every((g) => g.count === 0) ?? false) : shown.length === 0)}
+        isEmpty={!noneMine && !loading && (isBoard ? (board.data?.groups.every((g) => g.count === 0) ?? false) : shown.length === 0)}
         empty={{ title: t("enquiry.emptyTitle"), body: t("empty.enquiries"), primary: access.canWrite ? { label: t("actions.newEnquiry"), onClick: newEnquiry } : null }}
       >
         {(view) =>
@@ -202,7 +240,21 @@ export function EnquiriesScreen() {
                 </>
               )}
             />
+          ) : noneMine ? (
+            <EmptyState
+              drawing="doc"
+              title={t("enquiry.owner.emptyTitle")}
+              action={
+                <Button size="sm" onClick={() => list.toggleQuick("mine")}>
+                  {t("enquiry.owner.showAll")}
+                </Button>
+              }
+            >
+              {t("enquiry.owner.emptyBody")}
+            </EmptyState>
           ) : (
+            <>
+              {manyOwners && <p className="m-0 px-4 pb-2 text-[12.5px] text-ink-4 md:px-6">{t("enquiry.owner.loadedOnly")}</p>}
             <DataTable
               label={t("titles.enquiries")}
               list={list}
@@ -223,6 +275,7 @@ export function EnquiriesScreen() {
               onLoadMore={() => void rows.loadMore()}
               persistKey="sales-enquiries"
             />
+            </>
           )
         }
       </ListPage>
