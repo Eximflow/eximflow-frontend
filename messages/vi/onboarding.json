@@ -1,0 +1,233 @@
+{
+  "title": "Thiết lập {name}",
+  "subtitle": "Khoảng 15 phút",
+  "finishLater": "Hoàn tất sau",
+  "stepsLabel": "Các bước thiết lập",
+  "stepOf": "Bước {n} / {total}",
+  "percent": "Đã hoàn thành {pct}%",
+  "optional": "Không bắt buộc",
+  "required": "Cần cho tài liệu",
+  "lastStep": "Đã sẵn sàng",
+  "help": "Mọi nội dung ở đây có thể thay đổi sau trong Cài đặt.",
+  "loading": "Đang tải",
+  "back": "Quay lại",
+  "skip": "Bỏ qua lúc này",
+  "continue": "Tiếp tục",
+  "cancel": "Hủy",
+  "stepDone": "Xong",
+  "status": {
+    "done": "Đã xong",
+    "skipped": "Đã bỏ qua",
+    "todo": "Chưa làm"
+  },
+  "finishStep": "Hoàn tất bước này",
+  "checklistTitle": "Khi bạn đã vào hệ thống",
+  "requiredLeft": "Cần có thông tin công ty và tài khoản ngân hàng trước khi bạn phát hành tài liệu.",
+  "open": "Mở không gian làm việc của tôi",
+  "steps": {
+    "company": {
+      "short": "Thông tin công ty",
+      "title": "Công ty của bạn",
+      "body": "Các thông tin mà mọi tài liệu đều in: tên pháp lý, địa chỉ, mã số mà quốc gia yêu cầu, và cách tính tiền và thời gian.",
+      "needed": "Hãy lưu thông tin công ty trước."
+    },
+    "bank": {
+      "short": "Tài khoản ngân hàng",
+      "title": "Nơi người mua thanh toán cho bạn",
+      "body": "Tài khoản in trên proforma và hóa đơn. Thêm một tài khoản cho mỗi loại tiền tệ bạn nhận.",
+      "needed": "Hãy thêm tài khoản ngân hàng trước."
+    },
+    "team": {
+      "short": "Nhóm",
+      "title": "Mời nhóm của bạn",
+      "body": "Mỗi người được cấp một vai trò quyết định họ được xem và phê duyệt những gì. Bạn có thể làm việc này sau.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Nhập dữ liệu",
+      "title": "Thêm đối tác và sản phẩm",
+      "body": "Tải lên các bảng bạn đang giữ. Các cột sẽ được ghép tự động; chưa có gì được tạo cho đến khi bạn xác nhận.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "Email và WhatsApp",
+      "title": "Kết nối nơi lô hàng phát sinh",
+      "body": "Kết nối hộp thư và WhatsApp để tin nhắn đi đúng giao dịch. Không có gì được gửi nếu chưa có phê duyệt của bạn.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Tuyến hàng",
+      "title": "Bạn xuất gì, đến đâu",
+      "body": "Sản phẩm và điểm đến chính quyết định mỗi lô hàng cần tài liệu nào và bật gói quốc gia nào.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Sẵn sàng",
+      "title": "Bạn đã sẵn sàng",
+      "body": "Đây là những gì đã được thiết lập. Mục nào bỏ qua có thể hoàn tất trong Cài đặt.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Đăng ký"
+    }
+  },
+  "company": {
+    "title": "Thông tin công ty",
+    "legalName": "Tên pháp lý",
+    "legalNameHelp": "Đúng như đã đăng ký; được in trên tài liệu.",
+    "name": "Tên người khác biết đến",
+    "tradeName": "Tên thương mại",
+    "howYouTrade": "Hình thức kinh doanh",
+    "roles": {
+      "exporter": "Nhà xuất khẩu",
+      "importer": "Nhà nhập khẩu",
+      "trader": "Thương nhân"
+    },
+    "address": "Địa chỉ đăng ký",
+    "country": "Quốc gia",
+    "line1": "Địa chỉ đường phố",
+    "city": "Thành phố",
+    "postalCode": "Mã bưu chính",
+    "moneyTime": "Tiền và thời gian",
+    "baseCurrency": "Tiền tệ cơ sở",
+    "fyStart": "Năm tài chính bắt đầu vào",
+    "timezone": "Múi giờ",
+    "badZone": "Chọn múi giờ từ danh sách.",
+    "save": "Lưu thông tin công ty",
+    "saved": "Đã lưu thông tin công ty",
+    "noPermission": "Chủ sở hữu và quản trị viên điền thông tin công ty. Bạn có thể xem và tiếp tục khi họ hoàn tất.",
+    "preview": "Cách in",
+    "previewDoc": "Hóa đơn proforma",
+    "previewFy": "Năm tài chính {fy} · số tiền bằng {currency}",
+    "registrations": "Đăng ký",
+    "registrationsMeta": "Những gì gói {country} yêu cầu. Số được kiểm tra khi bạn nhập.",
+    "saveRegistrations": "Lưu đăng ký"
+  },
+  "bank": {
+    "added": "{count, plural, one {# tài khoản đã thêm} other {# tài khoản đã thêm}}",
+    "default": "Mặc định",
+    "another": "Thêm loại tiền tệ khác",
+    "formTitle": "Tài khoản ngân hàng",
+    "formMeta": "Tài khoản đầu tiên của một loại tiền tệ sẽ tự động trở thành mặc định.",
+    "save": "Thêm tài khoản ngân hàng",
+    "saved": "Đã thêm tài khoản ngân hàng",
+    "noPermission": "Tài chính hoặc chủ sở hữu thêm tài khoản ngân hàng. Hãy chia sẻ bước này với họ: họ có thể mở Thiết lập không gian làm việc từ menu."
+  },
+  "team": {
+    "invite": "Mời người",
+    "inviteMeta": "Dán địa chỉ; chọn vai trò cho họ.",
+    "already": "{count, plural, one {# người} other {# người}} cho đến nay",
+    "invited": "Đã mời",
+    "noPermission": "Chủ sở hữu và quản trị viên mời người."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Đối tác",
+      "products": "Sản phẩm",
+      "contacts": "Liên hệ"
+    },
+    "kindHelp": {
+      "parties": "Người mua, nhà cung cấp, công ty giao nhận và ngân hàng.",
+      "products": "SKU kèm mã HS, đơn vị và xuất xứ.",
+      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại."
+    },
+    "start": "Bắt đầu nhập",
+    "planned": "Sắp có: {list}.",
+    "help": "Cần trợ giúp? Đội ngũ của chúng tôi có thể nhập dữ liệu cho bạn.",
+    "done": "Đã nhập cho đến nay",
+    "plannedKinds": {
+      "price_lists": "bảng giá",
+      "open_orders": "đơn hàng đang mở",
+      "open_shipments": "lô hàng đang mở",
+      "open_invoices": "hóa đơn đang mở",
+      "open_realisation_entries": "mục thu ngoại tệ đang mở",
+      "open_lcs": "thư tín dụng (L/C) đang mở"
+    }
+  },
+  "connect": {
+    "note": "Mỗi người có thể kết nối hộp thư riêng sau trong Cài đặt. Đang dùng Tally?",
+    "tally": "Thiết lập cầu nối Tally",
+    "noPermission": "Chủ sở hữu và quản trị viên kết nối các dịch vụ."
+  },
+  "lanes": {
+    "suggested": "AI gợi ý",
+    "suggestedBody": "Dựa trên các lô hàng bạn đã nhập. Thay đổi mục nào sai.",
+    "product": "Sản phẩm",
+    "hs": "Chương HS",
+    "destination": "Điểm đến",
+    "incoterm": "Incoterm",
+    "mode": "Vận chuyển",
+    "remove": "Xóa tuyến {n}",
+    "add": "Thêm tuyến",
+    "save": "Lưu tuyến hàng",
+    "saveWithPacks": "{count, plural, one {Lưu tuyến hàng và bật # gói quốc gia} other {Lưu tuyến hàng và bật # gói quốc gia}}",
+    "saved": "{count, plural, =0 {Đã lưu tuyến hàng} one {Đã lưu tuyến hàng; # gói quốc gia đang bật} other {Đã lưu tuyến hàng; # gói quốc gia đang bật}}",
+    "packs": "Các gói quốc gia mà tuyến này cần:",
+    "categories": {
+      "chemicals": "Hóa chất",
+      "pharma": "Dược phẩm",
+      "textiles": "Dệt may",
+      "agri": "Nông sản",
+      "food": "Thực phẩm",
+      "engineering": "Cơ khí",
+      "ceramics": "Gốm sứ",
+      "electronics": "Điện tử",
+      "other": "Khác"
+    },
+    "modes": {
+      "sea": "Đường biển",
+      "air": "Đường hàng không",
+      "road": "Đường bộ",
+      "rail": "Đường sắt"
+    },
+    "stages": {
+      "planning": "Lên kế hoạch",
+      "booking": "Đặt chỗ",
+      "docs": "Tài liệu",
+      "customs": "Hải quan",
+      "at_sea": "Trên biển",
+      "arrived": "Đã đến",
+      "payment": "Thanh toán"
+    },
+    "errors": {
+      "hs": "Từ 2 đến 8 chữ số.",
+      "destination": "Chọn nơi hàng đến."
+    },
+    "previewTitle": "Tài liệu tuyến này cần",
+    "previewMeta": "{from} đến {to}",
+    "previewEmpty": "Chọn điểm đến",
+    "pickDestination": "Chọn điểm đến để xem tài liệu.",
+    "previewFoot": "{count, plural, one {# tài liệu} other {# tài liệu}} từ {packs}",
+    "apply": "Bật quy tắc cho các tuyến này",
+    "applyWithPacks": "{count, plural, one {Cài đặt quy tắc và bật # gói quốc gia} other {Cài đặt quy tắc và bật # gói quốc gia}}",
+    "applied": "{count, plural, =0 {Đã cài đặt quy tắc} one {Đã cài đặt quy tắc; # gói quốc gia đang bật} other {Đã cài đặt quy tắc; # gói quốc gia đang bật}}",
+    "guide": "Các tuyến này chỉ mang tính hướng dẫn: chúng cho biết tài liệu mỗi tuyến cần. Chúng chưa được lưu. Quy tắc và gói quốc gia mà chúng bật thì đã được lưu."
+  },
+  "checklist": {
+    "title": "Bắt đầu",
+    "progress": "{done} / {total} đã xong",
+    "dismiss": "Ẩn danh sách",
+    "resume": "Tiếp tục thiết lập",
+    "first_quote": "Gửi báo giá đầu tiên",
+    "first_shipment": "Mở lô hàng đầu tiên",
+    "first_document": "Tạo tài liệu đầu tiên",
+    "invite_team": "Mời nhóm của bạn",
+    "showAgain": "Hiển thị danh sách bắt đầu trên Trang chủ",
+    "restored": "Danh sách đã hiển thị lại trên Trang chủ."
+  },
+  "requiredCompany": "Cần có thông tin công ty trước khi bạn phát hành tài liệu.",
+  "missing": {
+    "company": {
+      "legal_name": "Thêm tên pháp lý của công ty.",
+      "address": "Thêm địa chỉ đăng ký.",
+      "country": "Chọn quốc gia của công ty.",
+      "currency": "Chọn tiền tệ cơ sở."
+    },
+    "registrations": "Thêm ít nhất một đăng ký (mã số thuế, giấy phép xuất khẩu…).",
+    "bank": "Thêm tài khoản ngân hàng mà người mua sẽ thanh toán vào.",
+    "team": "Mời một đồng nghiệp.",
+    "data_import": "Nhập hoặc thêm đối tác và sản phẩm của bạn.",
+    "channels": "Kết nối tài khoản email hoặc WhatsApp.",
+    "trade_lanes": "Cài đặt quy tắc tài liệu cho các tuyến hàng của bạn."
+  }
+}
