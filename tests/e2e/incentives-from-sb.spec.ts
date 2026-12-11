@@ -1,4 +1,4 @@
-import { expect as baseExpect, test, type Page } from "@playwright/test";
+import { expect as baseExpect, test } from "@playwright/test";
 
 const expect = baseExpect.configure({ timeout: 15_000 });
 test.describe.configure({ timeout: 90_000 });
@@ -8,17 +8,22 @@ test.describe.configure({ timeout: 90_000 });
  * save keeps that source, and typing a new amount warns first. Runs on desktop and at 390 px (no sideways scroll).
  */
 
-const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 768;
-
 test("the claimed amount shows where it came from", async ({ page }) => {
   await page.goto("/payments/incentives");
   await expect(page.locator("[data-screen]").first()).toBeVisible();
   await expect(page.getByText(/^From shipping bill \d+/).first()).toBeVisible();
   await expect(page.getByText("Typed", { exact: true }).first()).toBeVisible();
-  if (isPhone(page)) {
+});
+
+test.describe("390 px", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("the card shows the source line without sideways scroll", async ({ page }) => {
+    await page.goto("/payments/incentives");
+    await expect(page.getByText(/^From shipping bill \d+/).first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(over).toBeLessThanOrEqual(1);
-  }
+  });
 });
 
 test("a status-only update keeps the source; typing an amount shows the hint first", async ({ page }) => {

@@ -314,9 +314,9 @@
       "drawback_sr_no": "Laufnummer der Zollrückvergütung"
     },
     "source": {
-      "declaration": "Aus Shipping Bill {ref}",
+      "declaration": "Aus der Ausfuhranmeldung (Shipping Bill) {ref}",
       "person": "Eingegeben",
-      "replaceHint": "Wenn Sie einen Betrag eingeben, ersetzt er den Betrag aus dem Shipping Bill ({amount}); spätere Änderungen am Shipping Bill aktualisieren ihn nicht."
+      "replaceHint": "Wenn Sie einen Betrag eingeben, ersetzt er den Betrag aus der Ausfuhranmeldung (Shipping Bill) ({amount}); spätere Änderungen an der Ausfuhranmeldung aktualisieren ihn nicht."
     }
   },
   "scrip": {

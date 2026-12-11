@@ -121,7 +121,7 @@ export function UpdateClaimDialog({ claim: c, readOnly, onClose }: { claim: Ince
             hint={!MANUAL_STATUSES.has(c.status) ? t("incentive.statusComputedHint") : undefined}
           />
           <DateInput label={t("incentive.claimDeadline")} value={deadline} onChange={setDeadline} />
-          <MoneyInput label={t("incentive.claimed")} optional currencyLocked value={{ amount: claimed, currency }} onChange={(m) => setClaimed(m.amount)} error={err("claimed_amount")} hint={fromShippingBill && claimedChanged ? t("incentive.source.replaceHint", { amount: formatMoney({ amount: c.claimed_amount!, currency }, { display: "code" }) }) : undefined} />
+          <MoneyInput label={t("incentive.claimed")} optional currencyLocked value={{ amount: claimed, currency }} onChange={(m) => setClaimed(m.amount)} error={err("claimed_amount")} hint={fromShippingBill && claimedChanged && claimed !== "" ? t("incentive.source.replaceHint", { amount: formatMoney({ amount: c.claimed_amount!, currency }, { display: "code" }) }) : undefined} />
           <MoneyInput label={t("incentive.receivedAmount")} optional currencyLocked value={{ amount: received, currency }} onChange={(m) => setReceived(m.amount)} error={err("received_amount")} hint={status === "received" ? t("incentive.receivedHint") : undefined} />
           <TextInput className="sm:col-span-2" label={t("incentive.scrip")} optional mono value={scrip} onChange={setScrip} />
         </fieldset>

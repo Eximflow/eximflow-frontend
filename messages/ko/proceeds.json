@@ -314,9 +314,9 @@
       "drawback_sr_no": "관세환급 일련번호"
     },
     "source": {
-      "declaration": "수출신고서 {ref}에서 가져옴",
+      "declaration": "수출신고 {ref}에서 가져옴",
       "person": "직접 입력",
-      "replaceHint": "금액을 입력하면 수출신고서의 금액({amount})이 대체되며, 이후 수출신고서가 변경되어도 업데이트되지 않습니다."
+      "replaceHint": "금액을 입력하면 수출신고의 금액({amount})이 대체되며, 이후 수출신고가 변경되어도 업데이트되지 않습니다."
     }
   },
   "scrip": {

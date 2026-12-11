@@ -314,9 +314,9 @@
       "drawback_sr_no": "関税の払戻し通し番号"
     },
     "source": {
-      "declaration": "輸出申告書 {ref} より",
+      "declaration": "輸出申告 {ref} より",
       "person": "手入力",
-      "replaceHint": "金額を入力すると、輸出申告書の金額（{amount}）が置き換えられます。以後の輸出申告書の変更では更新されません。"
+      "replaceHint": "金額を入力すると、輸出申告の金額（{amount}）が置き換えられます。以後の輸出申告の変更では更新されません。"
     }
   },
   "scrip": {

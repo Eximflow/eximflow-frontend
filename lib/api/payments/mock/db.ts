@@ -1692,6 +1692,12 @@ export function updateIncentive(id: string, body: IncentiveUpdate, ifMatch?: str
   }
   // A typed amount (or a clear) takes the source over; a body without the key leaves amount and source alone.
   if (body.claimed_amount !== undefined) next.claimed_amount_source = body.claimed_amount === null ? null : "person";
+  // Backend #703: a currency change on a claim whose amount came from the shipping bill drops that amount and its source
+  // (the copied value was in the old currency). A person's own amount in the same request wins, so it is left alone.
+  if (body.claimed_amount === undefined && body.currency !== undefined && body.currency !== c.currency && c.claimed_amount_source === "declaration") {
+    next.claimed_amount = null;
+    next.claimed_amount_source = null;
+  }
   if (body.declaration_data !== undefined && body.declaration_data !== null) next.declaration_data = { ...body.declaration_data } as Incentive["declaration_data"];
   const blockers = evaluateBlockers(programme, factsFor(next));
   const p = incentiveUpdateProblem(c, body, blockers);

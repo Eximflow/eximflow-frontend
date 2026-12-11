@@ -314,9 +314,9 @@
       "drawback_sr_no": "Drawback seri numarası"
     },
     "source": {
-      "declaration": "İhracat beyannamesi {ref} kaynaklı",
+      "declaration": "Shipping bill (SB) {ref} kaynaklı",
       "person": "Elle girildi",
-      "replaceHint": "Tutar girmek, ihracat beyannamesindeki tutarın ({amount}) yerine geçer; beyannamede sonradan yapılan değişiklikler bu tutarı güncellemez."
+      "replaceHint": "Tutar girmek, shipping bill (SB) tutarının ({amount}) yerine geçer; shipping bill'de sonradan yapılan değişiklikler bu tutarı güncellemez."
     }
   },
   "scrip": {

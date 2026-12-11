@@ -113,6 +113,7 @@ function Claims() {
             <ClaimSource claim={r} />
           </span>
         ),
+        sum: true,
         card: "subtitle",
       },
       { id: "received", width: 140, header: t("incentive.received"), kind: "money", money: (r) => (r.received_amount && r.currency && r.amounts_visible ? { amount: r.received_amount, currency: r.currency } : null), cell: (r) => <TableMoney amount={r.received_amount} currency={r.currency} visible={r.amounts_visible} />, sum: true, card: "hidden" },
