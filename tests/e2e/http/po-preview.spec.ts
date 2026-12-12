@@ -34,8 +34,8 @@ test("the owner's preview page shows the document and asks for it once", async (
   await signIn(page, { workspace: "meridian", person: "owner" });
   await page.goto(`/purchasing/orders/${order.id}/preview`);
   await expect(page.locator("iframe").filter({ visible: true }).first()).toBeVisible();
-  // The preview has arrived; wait for the network to go quiet so a late second request would show up.
-  await page.waitForLoadState("networkidle");
+  // "Up to date" shows once the debounced key has settled and nothing is in flight: a late second request would have started by now.
+  await expect(page.getByText("Preview up to date", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   expect(failed).toEqual([]);
   expect(posts).toHaveLength(1);
 });
