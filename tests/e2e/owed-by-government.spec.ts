@@ -54,7 +54,7 @@ test.describe("owed by the government", () => {
     // The switch goes back to #237's list and returns.
     await page.getByRole("tab", { name: "All money at risk", exact: true }).click();
     await expect(page).toHaveURL(/\/money-at-risk$/);
-    await expect(page.locator("[data-risk-row]")).toHaveCount(9);
+    await expect(page.locator("[data-risk-row]")).toHaveCount(11);
     await page.getByRole("tab", { name: "Owed by the government", exact: true }).click();
     await expect(page).toHaveURL(/\/money-at-risk\?view=government$/);
     await expect(rows(page)).toHaveCount(7);
