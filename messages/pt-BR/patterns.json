@@ -201,7 +201,7 @@
     "noMatchesBody": "Altere ou limpe os filtros para ver mais.",
     "noAccessTitle": "Você não tem acesso a isto",
     "noAccessGeneric": "Seu perfil não inclui isto.",
-    "noAccessCosts": "Seu perfil não pode ver os custos dos fornecedores.",
+    "noAccessCosts": "Seu perfil não pode ver custos e margens.",
     "noAccessNamed": "Seu perfil não pode {verb} {what}.",
     "verbSee": "ver",
     "verbApprove": "aprovar",

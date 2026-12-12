@@ -235,10 +235,13 @@ export async function previewHtml(request: GenerateRequest, signal?: AbortSignal
   return res.text();
 }
 
+/** The query key of one live preview (what `useDocumentPreview` caches under). */
+export const documentPreviewKey = (request: GenerateRequest, key: unknown) => ["documents", "preview", request, key] as const;
+
 /** Live preview HTML for a document being prepared (POST /documents/generate/preview), debounced by the caller. */
 export function useDocumentPreview(request: GenerateRequest, key: unknown, enabled = true) {
   return useQuery({
-    queryKey: ["documents", "preview", request, key],
+    queryKey: documentPreviewKey(request, key),
     queryFn: ({ signal }) => previewHtml(request, signal),
     enabled,
     placeholderData: (prev) => prev,

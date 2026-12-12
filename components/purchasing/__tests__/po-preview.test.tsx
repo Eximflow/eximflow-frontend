@@ -1,5 +1,5 @@
 import "@/components/ui/__tests__/helpers";
-import { cleanup, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
@@ -22,6 +22,7 @@ vi.mock("@/lib/api/core/ops", async (orig) => {
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/x", useSearchParams: () => new URLSearchParams() }));
 
 afterEach(() => {
+  vi.useRealTimers();
   cleanup();
   setApiMode(null);
   setCurrentDemo(null);
@@ -32,10 +33,11 @@ describe("PO-03 preview (FE #432)", () => {
   it("asks for the document preview once, not once per hook that wanted it", async () => {
     setApiMode("mock");
     setCurrentDemo("demo_owner");
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     renderWithProviders(<PurchaseOrderPreviewScreen id={poId(3)} />);
     await waitFor(() => expect(document.querySelector("iframe")).toBeTruthy(), { timeout: 5000 });
     // Past the surface's 450 ms debounce, so a late second request would also show up.
-    await new Promise((r) => setTimeout(r, 700));
+    await act(() => vi.advanceTimersByTimeAsync(500));
     expect(calls.ops.filter((n) => n === "preview_document")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Download" })).toBeTruthy();
   });
@@ -45,7 +47,7 @@ describe("PO-03 preview (FE #432)", () => {
     setCurrentDemo("demo_viewer");
     renderWithProviders(<PurchaseOrderPreviewScreen id={poId(3)} />);
     expect(await screen.findByText("You don't have access to this", {}, { timeout: 5000 })).toBeTruthy();
-    expect(screen.getByText("Your role can't see supplier costs.")).toBeTruthy();
+    expect(screen.getByText("Your role can't see costs and margins.")).toBeTruthy();
     expect(calls.ops.filter((n) => n === "preview_document")).toHaveLength(0);
   });
 });

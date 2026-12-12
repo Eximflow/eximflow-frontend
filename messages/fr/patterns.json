@@ -201,7 +201,7 @@
     "noMatchesBody": "Modifiez ou effacez les filtres pour en voir plus.",
     "noAccessTitle": "Vous n’avez pas accès à cet élément",
     "noAccessGeneric": "Votre rôle ne le permet pas.",
-    "noAccessCosts": "Votre rôle ne permet pas de voir les coûts fournisseurs.",
+    "noAccessCosts": "Votre rôle ne permet pas de voir les coûts et les marges.",
     "noAccessNamed": "Votre rôle ne permet pas de {verb} {what}.",
     "verbSee": "voir",
     "verbApprove": "approuver",

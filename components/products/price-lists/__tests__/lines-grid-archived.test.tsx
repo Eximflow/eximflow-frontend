@@ -9,10 +9,10 @@ import { mockProductsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { LinesGrid } from "../lines-grid";
 
-const who = vi.hoisted(() => ({ perms: [] as string[] }));
+const who = vi.hoisted(() => ({ perms: [] as string[], ready: true }));
 vi.mock("../../shared", async (orig) => {
   const m = await orig<typeof import("../../shared")>();
-  return { ...m, usePermSet: () => ({ perms: new Set<string>(who.perms), ready: true }) };
+  return { ...m, usePermSet: () => ({ perms: new Set<string>(who.perms), ready: who.ready }) };
 });
 
 afterEach(() => {
@@ -28,6 +28,7 @@ async function askedWhenOpenedBy(perms: string[]) {
   setCurrentDemo("demo_owner");
   const detail = await mockPriceListsApi.get(plId(1));
   who.perms = perms;
+  who.ready = true;
   const list = vi.spyOn(mockProductsApi, "list");
   const packings = vi.spyOn(mockProductsApi, "packings");
   renderWithProviders(<LinesGrid detail={detail} readOnly onDirtyChange={() => {}} />);
@@ -47,5 +48,19 @@ describe("PRL-02 grid facts and archived products (FE #432)", () => {
     const asked = await askedWhenOpenedBy(["master:read", "records:archived"]);
     expect(asked.catalogue.some((q) => q?.include_archived)).toBe(true);
     expect(asked.packings.every(Boolean)).toBe(true);
+  });
+
+  it("asks for nothing until /me has said who is looking (an admin is not asked twice)", async () => {
+    setApiMode("mock");
+    setCurrentDemo("demo_owner");
+    const detail = await mockPriceListsApi.get(plId(1));
+    who.perms = [];
+    who.ready = false;
+    const list = vi.spyOn(mockProductsApi, "list");
+    const packings = vi.spyOn(mockProductsApi, "packings");
+    renderWithProviders(<LinesGrid detail={detail} readOnly onDirtyChange={() => {}} />);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(list).not.toHaveBeenCalled();
+    expect(packings).not.toHaveBeenCalled();
   });
 });

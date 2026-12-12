@@ -2,8 +2,9 @@
 
 // PO-03 Purchase order preview
 import { useMemo, useState } from "react";
-import { GeneratedDocumentSurface, NoAccess } from "@/components/patterns";
-import { previewHtml } from "@/components/patterns/documents/data";
+import { GeneratedDocumentSurface } from "@/components/patterns";
+import { NoAccess } from "@/components/patterns/states/states";
+import { documentPreviewKey, previewHtml } from "@/components/patterns/documents/data";
 import { Button, Checkbox, ContactPicker, DateInput, Dialog, IconDownload, IconSend, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useAiEnabled } from "@/lib/api/me";
@@ -39,7 +40,7 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
   const client = useQueryClient();
   const errorText = useApiErrorText("purchasing");
   const ai = useAiEnabled();
-  const { perms, ready } = usePermSet();
+  const { perms } = usePermSet();
   const canWrite = perms.has("documents:write") || perms.has("trade:write");
   const [template, setTemplate] = useState("standard");
   const [docDate, setDocDate] = useState(today);
@@ -68,7 +69,8 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     setDownloading(true);
     let html: string;
     try {
-      html = await previewHtml(request);
+      // The surface already fetched this exact preview: reuse it, ask again only when it isn't there.
+      html = client.getQueryData<string>(documentPreviewKey(request, `${po.version}-${template}-${docDate}-${aiAssist}`)) ?? (await previewHtml(request));
     } catch (err) {
       toast(errorText(err), { tone: "block" });
       return;
@@ -83,12 +85,9 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  // The backend refuses the preview of a purchase order to roles that can't see supplier costs (403); say so
-  // instead of asking for it (FE #432). Same rule as the backend's `can_see_costs`: finance:read or trade:write.
-  if (!ready) return <div className="p-6"><FormSkeleton /></div>;
-  if (!(perms.has("finance:read") || perms.has("trade:write"))) {
-    return <NoAccess message={t("errors.costs_hidden")} className="flex-1" />;
-  }
+  // The backend refuses the preview of a purchase order to roles that can't see supplier costs (403). The order
+  // carries the server's own verdict (`costs_visible`, custom roles included): say so instead of asking (FE #432).
+  if (!po.costs_visible) return <NoAccess reason="costs" className="flex-1" />;
 
   return (
     <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-4 md:px-6 md:py-6">

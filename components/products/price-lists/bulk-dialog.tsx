@@ -9,6 +9,7 @@ import { useT } from "@/lib/i18n";
 import { changeSummary, difference, previewBulkUpdate, PRODUCT_CATEGORIES_FOR_BULK, type BulkUpdate, type PriceListDetail, type RoundingMode } from "./bulk-model";
 import { useApplyBulkUpdate, useBulkPricePreview } from "@/lib/api/price-lists/hooks";
 import { useProducts } from "@/lib/api/products/hooks";
+import { useCanSeeArchived } from "@/lib/permissions";
 import { useApiErrorText, useIssueText, useLooseT } from "../shared";
 
 const STEPS = ["", "0.01", "0.05", "1", "10", "custom"];
@@ -23,7 +24,8 @@ export function BulkPriceDialog({ detail: d, onClose }: { detail: PriceListDetai
   const issueText = useIssueText("products");
   const errorText = useApiErrorText("products");
   const toast = useToast();
-  const catalogue = useProducts({ include_archived: true }, { limit: 200 });
+  const canSeeArchived = useCanSeeArchived();
+  const catalogue = useProducts(canSeeArchived ? { include_archived: true } : {}, { limit: 200 });
   const apply = useApplyBulkUpdate(d.id);
   const [method, setMethod] = useState<"percent" | "amount">("percent");
   const [value, setValue] = useState("");

@@ -201,7 +201,7 @@
     "noMatchesBody": "Tukar atau kosongkan penapis untuk melihat lebih banyak.",
     "noAccessTitle": "Anda tidak mempunyai akses ke sini",
     "noAccessGeneric": "Peranan anda tidak merangkumi ini.",
-    "noAccessCosts": "Peranan anda tidak dapat melihat kos pembekal.",
+    "noAccessCosts": "Peranan anda tidak dapat melihat kos dan margin.",
     "noAccessNamed": "Peranan anda tidak boleh {verb} {what}.",
     "verbSee": "melihat",
     "verbApprove": "meluluskan",

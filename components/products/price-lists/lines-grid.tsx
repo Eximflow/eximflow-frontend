@@ -64,12 +64,12 @@ export function fromPlRows(rows: readonly PlRow[]): GridRow[] {
  * for only by people who may see them (`records:archived`, the workspace admins): the backend answers 403 to anyone
  * else, and that was the viewer's 403 on GET /products and /products/{id}/packings (FE #432).
  */
-function useGridFacts(productIds: string[], withArchived: boolean) {
+function useGridFacts(productIds: string[], withArchived: boolean, ready: boolean) {
   const ref = useUnitReference();
-  const catalogue = useProducts(withArchived ? { include_archived: true } : {}, { limit: 200 });
+  const catalogue = useProducts(withArchived ? { include_archived: true } : {}, { limit: 200, enabled: ready });
   const ids = useMemo(() => [...new Set(productIds)].sort(), [productIds]);
-  const units = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.units(id), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().units(id, signal), staleTime: 60_000 })) });
-  const packings = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.packings(id, withArchived), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().packings(id, withArchived, signal), staleTime: 60_000 })) });
+  const units = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.units(id), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().units(id, signal), staleTime: 60_000, enabled: ready })) });
+  const packings = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.packings(id, withArchived), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().packings(id, withArchived, signal), staleTime: 60_000, enabled: ready })) });
   const unitsKey = units.map((u) => u.dataUpdatedAt).join(",");
   const packKey = packings.map((u) => u.dataUpdatedAt).join(",");
   return useMemo(() => {
@@ -106,8 +106,9 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
   const [sourced, setSourced] = useState<Record<string, string>>({});
 
   const productIds = useMemo(() => rows.map((r) => r.product_id).filter((x): x is string => !!x), [rows]);
-  const { perms } = usePermSet();
-  const facts = useGridFacts(productIds, perms.has("records:archived"));
+  // Wait for /me: before it, an admin would ask once without archived and again with (FE #432).
+  const { perms, ready } = usePermSet();
+  const facts = useGridFacts(productIds, perms.has("records:archived"), ready);
 
   const dirty = JSON.stringify(rows.filter((r) => r.product_id || r.unit_price)) !== JSON.stringify(base.rows);
   useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange]);
@@ -151,7 +152,10 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
     const out = validateGrid(grid, {
       product: (id) => {
         const p = facts.products.get(id);
-        return p ? { archived: !!p.archived_at, converter: facts.converter(id), sku: p.sku } : undefined;
+        if (p) return { archived: !!p.archived_at, converter: facts.converter(id), sku: p.sku };
+        // Not in the catalogue because this role can't list archived products: a line that says it is archived is archived, not unknown.
+        const line = live.find((r) => r.product_id === id && r.product_archived);
+        return line ? { archived: true, converter: facts.converter(id), sku: line.sku } : undefined;
       },
       packing: (id) => {
         const k = facts.packingById.get(id);

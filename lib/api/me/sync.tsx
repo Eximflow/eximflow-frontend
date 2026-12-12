@@ -12,7 +12,7 @@ import { useMe } from "./index";
 import { readWeekStart } from "./preferences";
 
 /**
- * Applies /me to the app once it loads: the workspace the request layer sends (X-Tenant-Id), the user's and
+ * Applies /me to the app once it loads: the workspace the request layer sends (the workspace header, via `tenantHeaders()`, currently off), the user's and
  * workspace's time zones, the workspace's format locale, base currency and fiscal year, the person's week start, and — when the person set a
  * language in their profile and hasn't picked one in this browser — the UI language.
  */

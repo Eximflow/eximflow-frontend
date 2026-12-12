@@ -201,7 +201,7 @@
     "noMatchesBody": "غيّر عوامل التصفية أو امسحها لرؤية المزيد.",
     "noAccessTitle": "ليست لديك صلاحية الوصول إلى هذا",
     "noAccessGeneric": "دورك لا يشمل هذا.",
-    "noAccessCosts": "دورك لا يتيح رؤية تكاليف الموردين.",
+    "noAccessCosts": "دورك لا يتيح رؤية التكاليف والهوامش.",
     "noAccessNamed": "دورك لا يسمح بـ{verb} {what}.",
     "verbSee": "رؤية",
     "verbApprove": "الموافقة على",
