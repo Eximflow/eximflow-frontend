@@ -13,6 +13,9 @@ import { Dialog, Amount, useMoneyT, useRuleText, useWorkspaceDay } from "../shar
 
 type Kind = "credit" | "debit";
 
+/** The note form's own fields a draft may fill (the kind is always set by the host). */
+const NOTE_DRAFT_PATHS: readonly string[] = ["amount", "tax_amount", "reason", "note_date"];
+
 export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: { invoice: InvoiceDetail; kind: Kind; note?: InvoiceNote | null; open: boolean; onClose: () => void }) {
   const t = useMoneyT();
   const ruleText = useRuleText();
@@ -64,9 +67,10 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
     kind: "credit_note",
     subject: { type: "invoice", id: invoice.id },
     outcome,
+    only: (path) => NOTE_DRAFT_PATHS.includes(path),
     current: () => ({ kind, ...(amount ? { amount } : {}), ...(tax ? { tax_amount: tax } : {}), ...(reason.trim() ? { reason } : {}), ...(date && date !== today ? { note_date: date } : {}) }),
     apply: (picked) => {
-      const applied = picked.filter((f) => ["amount", "tax_amount", "reason", "note_date"].includes(f.path));
+      const applied = picked.filter((f) => NOTE_DRAFT_PATHS.includes(f.path));
       for (const f of applied) {
         if (f.path === "amount") setAmount(f.value);
         else if (f.path === "tax_amount") setTax(f.value);

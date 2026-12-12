@@ -129,7 +129,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
     kind: "price_list",
     outcome,
     only: isGridDraftPath,
-    current: () => priceListLinesCurrent(rows),
+    current: () => priceListLinesCurrent(detail.currency),
     apply: (picked) => {
       const r = applyPriceListLines(rows, picked, facts.products, blankPlRow);
       setRows(r.rows);
@@ -198,7 +198,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             const p = facts.bySku.get(text.trim().toLowerCase());
             return p ? { value: p.id, label: p.sku, data: p } : null;
           },
-          display: (r) => (r.product_id && r.sku ? `${r.sku}${r.product_archived ? ` (${t("grid.archived")})` : ""} · ${r.product_name}` : (r.product_id ?? r.sku)),
+          display: (r) => (r.product_id && r.sku ? `${r.sku}${r.product_archived ? ` (${t("grid.archived")})` : ""} · ${r.product_name}` : r.product_id ? r.product_name || r.product_id : r.sku),
         },
         validate: (_v, r) => cellIssue(r, "product"),
       },

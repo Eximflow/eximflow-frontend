@@ -51,27 +51,27 @@ test.describe("credit note dialog (INV-03)", () => {
     await page.goto("/payments/invoices?q=INV-2026-0149");
     await page.getByRole("link", { name: "INV-2026-0149" }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await page.getByRole("button", { name: "Credit note" }).first().click();
+    await page.getByRole("button", { name: "Credit note", exact: true }).first().click();
     const dialog = page.getByRole("dialog", { name: "Credit note", exact: true });
     await expect(dialog).toBeVisible();
     const review = await draftFromText(page, dialog.getByRole("button", { name: "Draft with AI", exact: true }), "Credit note: 1,240.50 incl. tax 198.00. 2 cartons not received.");
     const amount = review.getByRole("checkbox", { name: "Use the suggested Amount", exact: true });
     await expect(amount).not.toBeChecked();
-    await expect(review.getByText(FROM_SOURCE).first()).toBeVisible();
+    await expect(review.getByText(FROM_SOURCE, { exact: true }).first()).toBeVisible();
     await expect(review.getByRole("checkbox", { name: "Use the suggested Reason", exact: true })).toBeChecked();
     await amount.check();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
     await expect(dialog.getByLabel(/^Amount/).filter({ visible: true })).toHaveValue(/1,?240\.50/);
     await expect(dialog.getByLabel(/^Reason/).filter({ visible: true })).toHaveValue("Short shipment: 2 cartons not received");
-    await expect(dialog.getByText(FROM_SOURCE)).toBeVisible();
+    await expect(dialog.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true })).toBeVisible();
     await noHorizontalScroll(page);
     // Typing over the amount clears the mark.
     const field = dialog.getByLabel(/^Amount/).filter({ visible: true });
     await field.click();
     await field.press("ControlOrMeta+a");
     await field.pressSequentially("500");
-    await expect(dialog.getByText(FROM_SOURCE)).toBeHidden();
+    await expect(dialog.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true })).toBeHidden();
   });
 
   test("Sales has no credit note button at all, so no Draft with AI there", async ({ page }) => {
@@ -79,8 +79,8 @@ test.describe("credit note dialog (INV-03)", () => {
     await as(page, "demo_sales");
     await page.goto("/payments/invoices?q=INV-2026-0149");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Credit note" })).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Draft with AI" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Credit note", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Draft with AI", exact: true })).toHaveCount(0);
   });
 });
 
@@ -104,7 +104,7 @@ test.describe("price lists (PRL-01, PRL-02)", () => {
     await page.goto("/price-lists?new=1");
     const dialog = page.getByRole("dialog", { name: "New price list", exact: true });
     await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Draft lines e2e");
-    await dialog.getByRole("button", { name: "Create and add lines" }).click();
+    await dialog.getByRole("button", { name: "Create and add lines", exact: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Draft lines e2e" })).toBeVisible();
     const review = await draftFromText(page, page.getByRole("button", { name: "Draft with AI", exact: true }), "Black pepper 550 GL 6.20/kg MOQ 500; Green cardamom 8 mm 24.80/kg");
     const prices = review.getByRole("checkbox", { name: "Use the suggested Unit price", exact: true });
@@ -113,8 +113,9 @@ test.describe("price lists (PRL-01, PRL-02)", () => {
     await review.getByRole("checkbox", { name: "Select all", exact: true }).check();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByTestId("price-list-from-source")).toHaveText(FROM_SOURCE);
-    await expect(page.getByRole("grid", { name: "Price list lines" }).getByText(/SPC-BP-550/).first()).toBeVisible();
+    await expect(page.getByRole("grid", { name: "Price list lines" }).getByText(/Black pepper 550 GL/).first()).toBeVisible();
     // Drafting saves nothing: the grid is waiting for its own Save.
-    await expect(page.getByRole("button", { name: "Save", exact: false }).first()).toBeVisible();
+    await expect(page.getByText("Unsaved changes", { exact: true }).filter({ visible: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Discard", exact: true }).filter({ visible: true })).toBeEnabled();
   });
 });

@@ -23,34 +23,29 @@ describe("price list draft adapter", () => {
     expect(r.applied.map((x) => x.path)).toEqual(["name", "currency", "incoterm"]);
   });
 
-  it("describes only the live rows as the draft's current values", () => {
-    expect(priceListLinesCurrent([blankPlRow(), blankPlRow()])).toEqual({});
-    const row: PlRow = { ...blankPlRow(), product_id: "p4", sku: "SPC-BP-550", unit: "KGM", unit_price: "6.2" };
-    expect(priceListLinesCurrent([row, blankPlRow()])).toEqual({ lines: [{ product_id: "p4", unit: "KGM", unit_price: "6.2" }] });
+  it("sends the list's own currency and no lines as the draft's current values", () => {
+    expect(priceListLinesCurrent("usd")).toEqual({ currency: "USD" });
+    expect(priceListLinesCurrent(" ")).toEqual({});
   });
 
-  it("fills blank rows (a line past the live rows takes the next blank one), and remembers prices read from the source", () => {
-    const rows = [blankPlRow(), blankPlRow(), blankPlRow()];
-    const r = applyPriceListLines(rows, [f("lines.0.product_id", "p4"), f("lines.0.unit_price", "6.20", { from_source: true }), f("lines.0.moq", "500"), f("lines.3.unit_price", "9.10", { from_source: true }), f("lines.3.product_id", "unknown", { display: "SKU-9 · Nine" })], products, blankPlRow);
+  it("fills blank rows, adds new ones past them, and remembers prices read from the source", () => {
+    const rows = [blankPlRow(), blankPlRow()];
+    // The backend sends a product's name only as `display`.
+    const r = applyPriceListLines(rows, [f("lines.0.product_id", "p4"), f("lines.0.unit_price", "6.20", { from_source: true }), f("lines.0.moq", "500"), f("lines.2.unit_price", "9.10", { from_source: true }), f("lines.2.product_id", "unknown", { display: "Nine" })], products, blankPlRow);
     expect(r.applied).toHaveLength(5);
-    expect(r.rows).toHaveLength(3);
+    expect(r.rows).toHaveLength(2);
     expect(r.rows[0]).toMatchObject({ product_id: "p4", sku: "SPC-BP-550", unit: "KGM", unit_price: "6.20", moq: "500" });
-    expect(r.rows[1]).toMatchObject({ product_id: "unknown", sku: "SKU-9", product_name: "Nine", unit_price: "9.10" });
+    // A product the catalogue map doesn't hold keeps its id and the name; the SKU is empty.
+    expect(r.rows[1]).toMatchObject({ product_id: "unknown", sku: "", product_name: "Nine", unit_price: "9.10" });
     expect(Object.values(r.sourced).sort()).toEqual(["6.20", "9.10"]);
-    // The grid the caller held is not changed.
     expect(rows[0]!.unit_price).toBe("");
   });
 
-  it("adds a row when no blank one is left", () => {
-    const full: PlRow = { ...blankPlRow(), product_id: "p4", sku: "SPC-BP-550", unit_price: "1" };
-    const r = applyPriceListLines([full], [f("lines.1.unit_price", "2.5")], products, blankPlRow);
+  it("appends after the rows the person has: it never overlays a live row", () => {
+    const mine: PlRow = { ...blankPlRow(), product_id: "p4", sku: "SPC-BP-550", unit: "KGM", unit_price: "1", moq: "" };
+    const r = applyPriceListLines([mine], [f("lines.0.moq", "500"), f("lines.0.unit_price", "2.5")], products, blankPlRow);
     expect(r.rows).toHaveLength(2);
-    expect(r.rows[1]!.unit_price).toBe("2.5");
-  });
-
-  it("skips a product it cannot name", () => {
-    const r = applyPriceListLines([blankPlRow()], [f("lines.0.product_id", "unknown")], products, blankPlRow);
-    expect(r.applied).toEqual([]);
-    expect(r.rows[0]!.product_id).toBeNull();
+    expect(r.rows[0]).toMatchObject({ unit_price: "1", moq: "" });
+    expect(r.rows[1]).toMatchObject({ unit_price: "2.5", moq: "500" });
   });
 });

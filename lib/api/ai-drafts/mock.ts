@@ -6,7 +6,6 @@ import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { mockActor, requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
-import { pid } from "@/lib/api/products/fixtures";
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { addDays, dayKey } from "@/lib/dates";
 import { isFilledValue } from "./paths";
@@ -37,12 +36,18 @@ export const DRAFT_KIND_PERMISSION: Record<Schema<"DraftKind">, string> = {
   registration: "settings:manage",
   company_profile: "settings:manage",
 };
-/** The routes' gate: any one of these may ask for the list and draft (some kind). */
+/** The routes' gate: any one of these may ask for the list and draft (some kind). Keep in step with `DRAFT_PERMISSIONS` in form-drafts.ts (not imported: form-drafts.ts imports this file). */
 const ANY_DRAFT_PERMISSION = ["trade:write", "finance:write", "master:write", "settings:manage"];
 
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
 type Evidence = Field["evidence"][number];
+
+// The price list fixture's catalogue ids, written out so this file does not import the products fixtures (they would load with every
+// Draft with AI page). They equal pid(4) and pid(5) of lib/api/products/fixtures.ts: a test holds them to that. The backend sets a
+// product line's `display` to the product name only.
+export const PRICE_LIST_PRODUCT_1 = "00000011-0000-7000-8000-000000000004";
+export const PRICE_LIST_PRODUCT_2 = "00000011-0000-7000-8000-000000000005";
 
 const KINDS: OpResult<"list_ai_draft_kinds"> = [
   {
@@ -412,7 +417,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
       f("amount", "Amount", "1240.50", 0.7, "Credit amount: 1,240.50", { from_source: true }),
       f("tax_amount", "Tax amount", "198.00", 0.7, "of which tax 198.00", { from_source: true }),
       f("reason", "Reason", "Short shipment: 2 cartons not received", 0.9, "2 cartons not received"),
-      f("note_date", "Note date", new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10), 0.88, "Date: two days ago"),
+      f("note_date", "Note date", addDays(dayKey(Date.now()), -2), 0.88, "Date: two days ago"),
     ],
     missing: [],
   },
@@ -422,13 +427,13 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
       f("currency", "Currency", "USD", 0.93, "All prices in USD"),
       f("incoterm", "Incoterm", "FOB", 0.94, "FOB Mundra"),
       f("incoterm_place", "Named place", "Mundra", 0.94, "FOB Mundra"),
-      f("valid_from", "Valid from", new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10), 0.85, "valid from next week"),
-      f("lines.0.product_id", "Product", pid(4), 0.92, "Black pepper 550 GL", { display: "SPC-BP-550 \u00b7 Black pepper 550 GL" }),
+      f("valid_from", "Valid from", addDays(dayKey(Date.now()), 7), 0.85, "valid from next week"),
+      f("lines.0.product_id", "Product", PRICE_LIST_PRODUCT_1, 0.92, "Black pepper 550 GL", { display: "Black pepper 550 GL" }),
       f("lines.0.description", "Description", "Black pepper 550 GL", 0.92, "Black pepper 550 GL"),
       f("lines.0.unit", "Unit", "KGM", 0.9, "per kg"),
       f("lines.0.moq", "Minimum order", "500", 0.88, "MOQ 500 kg"),
       f("lines.0.unit_price", "Unit price", "6.20", 0.7, "6.20 / kg", { from_source: true }),
-      f("lines.1.product_id", "Product", pid(5), 0.9, "Green cardamom 8 mm", { display: "SPC-CRD-8MM \u00b7 Green cardamom 8 mm bold" }),
+      f("lines.1.product_id", "Product", PRICE_LIST_PRODUCT_2, 0.9, "Green cardamom 8 mm", { display: "Green cardamom 8 mm bold" }),
       f("lines.1.description", "Description", "Green cardamom 8 mm bold", 0.9, "Green cardamom 8 mm"),
       f("lines.1.unit", "Unit", "KGM", 0.9, "per kg"),
       f("lines.1.unit_price", "Unit price", "24.80", 0.7, "24.80 / kg", { from_source: true }),
@@ -632,7 +637,23 @@ function defineHandlers(): void {
     const line = b.kind === "packing_list" && b.subject ? (await import("@/lib/api/shipment-ops/context")).findShipmentContext(b.subject.id)?.lines[0] : undefined;
     if (line && !filled(current, "packages.0.shipment_line_id")) fields.unshift({ path: "packages.0.shipment_line_id", label: "Shipment line", value: line.id, confidence: 0.9, display: line.description, reasoning: null, from_source: false, evidence: [{ ...src.make(line.description), verified: true }] });
     // --- end 261
-    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
+    // --- 365 the backend's amount checks (#697 checks.py): a credit note amount whose number the pasted text doesn't write is left out
+    // (`amount_not_in_quote`); a price list price is left out when the person's currency differs from the sheet's (`currency_mismatch`).
+    const dropped: Missing[] = [];
+    const leaveOut = (reason: Missing["reason"], when: (x: Field) => boolean) => {
+      for (let i = fields.length - 1; i >= 0; i--) {
+        if (!when(fields[i]!)) continue;
+        const [x] = fields.splice(i, 1);
+        dropped.unshift({ path: x!.path, label: x!.label, reason });
+      }
+    };
+    if (b.kind === "credit_note" && s?.text) {
+      const written = new Set((s.text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => Number(n.replace(/,/g, ""))));
+      leaveOut("amount_not_in_quote", (x) => (x.path === "amount" || x.path === "tax_amount") && !written.has(Number(x.value)));
+    }
+    if (b.kind === "price_list" && typeof current.currency === "string" && current.currency.trim() && current.currency.trim().toUpperCase() !== "USD") leaveOut("currency_mismatch", (x) => /^lines\.\d+\.unit_price$/.test(x.path));
+    // --- end 365
+    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...dropped, ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false, kind: b.kind });
     return mockResponse({ draft_id: id, kind: b.kind, fields, missing, run: { id: newUuid(), model: "eximflow-drafts", prompt_version: `${b.kind}@1` } });

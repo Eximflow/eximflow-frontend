@@ -49,6 +49,7 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
   const gate = useAiFeature("form_drafts");
   // The kinds list is the single source of who sees the button: it holds only the kinds this role may draft (backend #879).
   const listed = useDraftKindAvailable(kind);
+  // Set when the backend refuses this kind (403 draft_kind_forbidden). It never resets for the life of the host: the form stays without the button until it is reopened.
   const [forbidden, setForbidden] = useState(false);
   const available = gate.enabled && listed && !forbidden;
 

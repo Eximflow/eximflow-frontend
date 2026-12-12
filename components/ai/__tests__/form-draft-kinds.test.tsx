@@ -171,6 +171,7 @@ describe("credit note draft (INV-03)", () => {
   it("highlights the amounts read from the source, leaves them unticked, and marks them in the form until retyped", async () => {
     as("demo_finance");
     const inv = await invoice();
+    const notesBefore = db().notes.length;
     render(<NoteDialog invoice={inv} kind="credit" open onClose={() => {}} />, { wrapper: Wrap });
     await draftFromText("Credit note: 1,240.50 incl. tax 198.00. 2 cartons not received.", "Draft with AI");
     const review = (await screen.findByRole("button", { name: /^(Use \d+ fields?|Choose fields to use)$/ })).closest("dialog") as HTMLElement;
@@ -187,8 +188,37 @@ describe("credit note draft (INV-03)", () => {
     // Typing over it clears the mark.
     fireEvent.change(screen.getByLabelText(/^Amount/), { target: { value: "1000" } });
     expect(screen.queryByText("An amount read from the source. Check it before you save.")).toBeNull();
-    // Nothing was saved by drafting.
+    // Nothing was saved by drafting: no AI outcome and no note on the invoice. The amount is in the invoice's currency.
     expect(mockDraftOutcomes()).toHaveLength(0);
+    expect(db().notes).toHaveLength(notesBefore);
+    expect(screen.getAllByText(inv.currency).length).toBeGreaterThan(0);
+  });
+
+  it("B2: an amount the pasted text doesn't write is left out with a reason that has copy", async () => {
+    as("demo_finance");
+    const inv = await invoice();
+    render(<NoteDialog invoice={inv} kind="credit" open onClose={() => {}} />, { wrapper: Wrap });
+    await draftFromText("Credit note: 1,240.50. 2 cartons not received.", "Draft with AI");
+    const review = (await screen.findByRole("button", { name: /^(Use \d+ fields?|Choose fields to use)$/ })).closest("dialog") as HTMLElement;
+    // The tax amount 198.00 is not in the text: the backend's amount_not_in_quote.
+    expect(within(review).getByText("The source doesn\u2019t state this amount")).toBeInTheDocument();
+    expect(within(review).queryByText(/amount not in quote/i)).toBeNull();
+    expect(within(review).queryByRole("checkbox", { name: "Use the suggested Tax amount" })).toBeNull();
+  });
+
+  it("S5: a 403 draft_kind_forbidden from the note dialog shows the sentence, hides its button and leaves the form empty", async () => {
+    as("demo_finance");
+    const inv = await invoice();
+    defineMockOp("create_ai_draft", () => {
+      throw mockError(403, "Your role can't fill this form.", { code: "draft_kind_forbidden" }, "Forbidden");
+    });
+    render(<NoteDialog invoice={inv} kind="credit" open onClose={() => {}} />, { wrapper: Wrap });
+    await draftFromText("Credit note: 1,240.50", "Draft with AI");
+    const source = (await screen.findByRole("alert")).closest("dialog") as HTMLElement;
+    expect(source).toHaveTextContent("Your role can't fill this form.");
+    await waitFor(() => expect(screen.queryAllByRole("button", { name: "Draft with AI" })).toHaveLength(0));
+    expect(screen.getByLabelText(/^Amount/)).toHaveValue("");
+    expect(screen.getByLabelText(/^Reason/)).toHaveValue("");
   });
 });
 
@@ -209,8 +239,40 @@ describe("price list draft (PRL-02 lines)", () => {
     await userEvent.setup().click(within(review).getByRole("checkbox", { name: "Select all" }));
     fireEvent.click(within(review).getByRole("button", { name: /^Use \d+ fields?$/ }));
     expect(await screen.findByTestId("price-list-from-source")).toHaveTextContent("An amount read from the source. Check it before you save.");
-    expect((await screen.findAllByText(/SPC-BP-550/)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/Black pepper 550 GL/)).length).toBeGreaterThan(0);
     expect(mockDraftOutcomes()).toHaveLength(0);
+    // Saved nothing: the stored list has the lines it had.
+    expect((await priceListsApi().get(list.id)).line_count).toBe(detail.line_count);
+  });
+
+  it("B1: the list's currency goes with the request; a sheet in another currency yields no prices and a reason", async () => {
+    as("demo_sales");
+    const list = (await priceListsApi().list({} as never)).items[0]!;
+    const detail = await priceListsApi().get(list.id);
+    render(<LinesGrid detail={{ ...detail, currency: "EUR", lines: [], line_count: 0 }} readOnly={false} />, { wrapper: Wrap });
+    // The mock answers `currency_mismatch` only when the request carries the list's currency (EUR) and the sheet is in USD.
+    await draftFromText("Black pepper 550 GL 6.20/kg MOQ 500", "Draft with AI");
+    const review = (await screen.findByRole("button", { name: /^(Use \d+ fields?|Choose fields to use)$/ })).closest("dialog") as HTMLElement;
+    expect(within(review).queryByRole("checkbox", { name: "Use the suggested Unit price" })).toBeNull();
+    expect(within(review).getAllByText("Written in a different currency than this form").length).toBeGreaterThan(0);
+  });
+});
+
+describe("draft mock fixtures", () => {
+  it("B3: the price list ids written out in the mock equal the products fixtures' pid(4) and pid(5)", async () => {
+    const { pid } = await import("@/lib/api/products/fixtures");
+    const m = await import("@/lib/api/ai-drafts/mock");
+    expect([m.PRICE_LIST_PRODUCT_1, m.PRICE_LIST_PRODUCT_2]).toEqual([pid(4), pid(5)]);
+  });
+
+  it("B4: the credit note date and the price list start are workspace days", async () => {
+    const { createFormDraft } = await import("@/lib/api/ai-drafts/form-drafts");
+    const { addDays, dayKey } = await import("@/lib/dates");
+    const note = await createFormDraft("credit_note", { kind: "text", text: "Credit note 1,240.50 incl. tax 198.00" }, {}, { type: "invoice", id: (await invoice()).id });
+    expect(note.fields.find((x) => x.path === "note_date")!.value).toBe(addDays(dayKey(Date.now()), -2));
+    const pl = await createFormDraft("price_list", { kind: "text", text: "List" }, {}, null);
+    expect(pl.fields.find((x) => x.path === "valid_from")!.value).toBe(addDays(dayKey(Date.now()), 7));
+    expect(pl.fields.find((x) => x.path === "lines.0.product_id")!.display).toBe("Black pepper 550 GL");
   });
 });
 
