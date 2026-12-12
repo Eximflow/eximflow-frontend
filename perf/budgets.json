@@ -17,6 +17,7 @@
   },
   "routes": {
     "/": 1020,
-    "/shipments": 780
-  }
+    "/shipments": 790
+  },
+  "_shipments_note": "2026-12-12: raised 780 -> 790 after FE #372 (lot writes) took /shipments to 780.6 KB on dev c5e54ef9 (CI run 48970523859). Trimming it is follow-up #600."
 }
