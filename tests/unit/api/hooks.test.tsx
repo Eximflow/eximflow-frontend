@@ -49,7 +49,7 @@ describe("operation hooks", () => {
       }),
     );
     const { result } = renderHook(() => useOpMutation("create_party"), { wrapper });
-    const body = { legal_name: "Veldhuis Pharma BV" } as never;
+    const body = { legal_name: "Demo Pharma BV" } as never;
     await act(async () => {
       await result.current.mutateAsync({ body }).catch(() => {});
     });

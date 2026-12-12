@@ -11,7 +11,7 @@ import { aiOff, api, dismissToasts, E2eApiError, expect, expectToast, headerActi
  * each step is checked through the API. The tests run in order and share that shipment, LC and bill on purpose (serial
  * mode): each step leaves the state the next one needs, as in the acceptance flow.
  *
- * The declaration type and its event kinds are read from the workspace's pack (`GET /customs-declaration-types`, Meridian
+ * The declaration type and its event kinds are read from the workspace's pack (`GET /customs-declaration-types`, Demo
  * is India: the shipping bill with LEO and EGM), never typed in as labels. The declaration date is typed as an ISO day (the
  * declaration editor is a generic RecordForm with a native date input, which takes no relative text); the maturity date
  * is typed relative to the workspace day ("+30"). Both are compared with what the API stored, never with the UTC day

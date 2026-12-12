@@ -129,8 +129,8 @@ describe("helpers", () => {
   });
 
   it("outcome_kept_changed_rules", () => {
-    const applied = { legal_name: "Harborline Imports Inc.", "lines.0.quantity": "18.400", website: "a.example", "tax_ids.0.value": "X" };
-    const saved = { legal_name: "Harborline Imports, Inc.", lines: [{ quantity: "18.4" }], website: " a.example " };
+    const applied = { legal_name: "Demo Harbor Imports Inc.", "lines.0.quantity": "18.400", website: "a.example", "tax_ids.0.value": "X" };
+    const saved = { legal_name: "Demo Harbor Imports, Inc.", lines: [{ quantity: "18.4" }], website: " a.example " };
     expect(computeOutcome(applied, saved)).toEqual({ kept: ["lines.0.quantity", "website"], changed: ["legal_name", "tax_ids.0.value"] });
     expect(computeOutcome({ p: "1" }, { p: "2" }, () => true)).toEqual({ kept: ["p"], changed: [] });
   });
@@ -166,7 +166,7 @@ describe("mock mode", () => {
     expect(await err(callOp("create_ai_draft", { body: { kind: "quotation", subject: { type: "quotation", id: DRAFT_ID } } }))).toMatchObject({ status: 422, code: "draft_source_required" });
     expect(await err(callOp("create_ai_draft", { body: { kind: "party", source: { text: "a", document_id: "d" } } }))).toMatchObject({ status: 422 });
     expect(await err(callOp("create_ai_draft", { body: { kind: "party", source: { text: "a" }, subject: { type: "shipment", id: DRAFT_ID } } }))).toMatchObject({ status: 422, code: "draft_subject_unsupported" });
-    const d = await createFormDraft("party", { kind: "text", text: "Harborline" }, { country: "GB", legal_name: "  " });
+    const d = await createFormDraft("party", { kind: "text", text: "Demo Harbor" }, { country: "GB", legal_name: "  " });
     expect(d.fields.map((f) => f.path)).not.toContain("country");
     expect(d.fields.map((f) => f.path)).toContain("legal_name");
     expect(d.fields.every((f) => f.evidence.length >= 1 && typeof f.value === "string")).toBe(true);

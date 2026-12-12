@@ -669,7 +669,7 @@
     "revoked": "{email} adresine davet iptal edildi",
     "noInvitations": "Henüz davet yok",
     "emails": "E-posta adresleri",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Virgül, boşluk ya da yeni satırla ayırın.",
     "roleLabel": "Rol",
     "parse": {

@@ -272,7 +272,7 @@ describe("generating documents (DOC-03)", () => {
   it("previews HTML without storing anything", async () => {
     const count = (await api.list({}, { limit: 200 })).items.length;
     const html = await api.preview({ type: "CI", shipment_id: S("EXP-0418") });
-    expect(html).toContain("Paulista Química Ltda");
+    expect(html).toContain("Demo Paulista Química Ltda");
     expect(html).toContain("Comprador");
     expect(html).toContain("DRAFT");
     expect((await api.list({}, { limit: 200 })).items.length).toBe(count);
@@ -475,7 +475,7 @@ describe("required documents (DOC-12)", () => {
 describe("templates (TPL-01, TPL-02)", () => {
   it("lists live templates per type, default first", async () => {
     const ci = (await api.templates("CI")).items;
-    expect(ci.map((t) => t.name)).toEqual(["Factura comercial (Español)", "Fatura comercial (Português)", "Meridian invoice", "Invoice with bank details"]);
+    expect(ci.map((t) => t.name)).toEqual(["Demo invoice", "Factura comercial (Español)", "Fatura comercial (Português)", "Invoice with bank details"]);
     expect(ci.some((t) => t.variant === "legacy")).toBe(false);
     expect((await api.builtinTemplates()).filter((b) => b.document_type_code === "CI").map((b) => b.locale)).toEqual(["en", "es", "pt", "fr", "de", "ar", "zh"]);
   });
@@ -510,8 +510,8 @@ describe("templates (TPL-01, TPL-02)", () => {
   });
 
   it("previews against sample data; only settings:manage edits", async () => {
-    const html = await api.previewTemplate({ document_type_code: "PL", source: (await api.template(ids.template("pl-en"))).source, letterhead_lines: ["Meridian Exports"] });
-    expect(html).toContain("Meridian Exports");
+    const html = await api.previewTemplate({ document_type_code: "PL", source: (await api.template(ids.template("pl-en"))).source, letterhead_lines: ["Demo Exports"] });
+    expect(html).toContain("Demo Exports");
     setCurrentDemo("demo_ops");
     expect((await fails(api.archiveTemplate(ids.template("pl-en"), { ifMatch: etagFor(2) }))).kind).toBe("forbidden");
   });
@@ -526,7 +526,7 @@ describe("templates (TPL-01, TPL-02)", () => {
 
 describe("buyer variants (TPL-03, MOCK)", () => {
   it("one per buyer and type, for a known party, versioned", async () => {
-    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Andes Industrial S.A.C.", "Paulista Química Ltda", "Rhein Chemie Handel GmbH"]);
+    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Demo Andes Industrial S.A.C.", "Demo Chemie Handel GmbH", "Demo Paulista Química Ltda"]);
     expect((await fails(api.createVariant("CI", { party_id: ids.party("paulista") }))).code).toBe("variant_exists");
     expect((await fails(api.createVariant("CI", { party_id: "nobody" }))).kind).toBe("validation");
     const v = await api.createVariant("PL", { party_id: ids.party("saigon") });

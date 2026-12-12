@@ -67,13 +67,13 @@ type Raw = {
 };
 
 const RAW: Raw[] = [
-  { ref: "RFQ-0231", stage: "requirement", party_id: "veldhuis-pharma", customer: "Veldhuis Pharma BV", product: "Paracetamol API EP", quantity: qty("10", "MT"), value: QUOTES["RFQ-0231"].total, value_estimated: true, status: { label: "Parsed · 1 gap", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "Read by AI", age: 2 * HOUR, d: { received: -2 / 24, delivery: 61 } },
-  { ref: "RFQ-0232", stage: "requirement", party_id: "al-noor-foodstuff", customer: "Al Noor Foodstuff LLC", product: "Cumin seeds 99%", quantity: qty("2", "× 20′"), value: QUOTES["RFQ-0232"].total, value_estimated: true, status: { label: "Parsed · ready", tone: "ok" }, next_step: "on_track", priority: "none", channel: "whatsapp", ai_note: "Read by AI", age: 5 * HOUR, d: { received: -5 / 24, delivery: 38 } },
-  { ref: "RFQ-0229", stage: "requirement", party_id: "savannah-auto-parts", customer: "Savannah Auto Parts Inc.", product: "Forged flanges, 4 sizes", quantity: qty("6400", "pcs"), value: QUOTES["RFQ-0229"].total, value_estimated: true, status: { label: "Drawing needs you", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "AI read drawing FL-2207", age: 1 * DAY, d: { received: -1, delivery: 75, follow: 1 } },
-  { ref: "QT-26-114", previous_refs: ["RFQ-0219"], stage: "quotation_sent", party_id: "nordtex", customer: "Nordtex GmbH", product: "Cotton yarn Ne 40/1", quantity: qty("3", "× 40′"), value: usd("118200.00"), status: { label: "Follow-up drafted", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "Follow-up waiting", age: 3 * DAY, d: { received: -16, sent: -9, valid: 5, delivery: 50, follow: 2 / 24 } },
+  { ref: "RFQ-0231", stage: "requirement", party_id: "veldhuis-pharma", customer: "Demo Pharma BV", product: "Paracetamol API EP", quantity: qty("10", "MT"), value: QUOTES["RFQ-0231"].total, value_estimated: true, status: { label: "Parsed · 1 gap", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "Read by AI", age: 2 * HOUR, d: { received: -2 / 24, delivery: 61 } },
+  { ref: "RFQ-0232", stage: "requirement", party_id: "al-noor-foodstuff", customer: "Demo Noor Foodstuff LLC", product: "Cumin seeds 99%", quantity: qty("2", "× 20′"), value: QUOTES["RFQ-0232"].total, value_estimated: true, status: { label: "Parsed · ready", tone: "ok" }, next_step: "on_track", priority: "none", channel: "whatsapp", ai_note: "Read by AI", age: 5 * HOUR, d: { received: -5 / 24, delivery: 38 } },
+  { ref: "RFQ-0229", stage: "requirement", party_id: "savannah-auto-parts", customer: "Demo Auto Parts Inc.", product: "Forged flanges, 4 sizes", quantity: qty("6400", "pcs"), value: QUOTES["RFQ-0229"].total, value_estimated: true, status: { label: "Drawing needs you", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "AI read drawing FL-2207", age: 1 * DAY, d: { received: -1, delivery: 75, follow: 1 } },
+  { ref: "QT-26-114", previous_refs: ["RFQ-0219"], stage: "quotation_sent", party_id: "nordtex", customer: "Demo Nordtex GmbH", product: "Cotton yarn Ne 40/1", quantity: qty("3", "× 40′"), value: usd("118200.00"), status: { label: "Follow-up drafted", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "Follow-up waiting", age: 3 * DAY, d: { received: -16, sent: -9, valid: 5, delivery: 50, follow: 2 / 24 } },
   { ref: "QT-26-111", previous_refs: ["RFQ-0216"], stage: "quotation_sent", party_id: "casa-nova", customer: "Casa Nova Revestimentos", product: "Porcelain tiles 600×600", quantity: qty("4", "× 20′"), value: usd("45900.00"), status: { label: "Viewed by buyer", tone: "ok" }, next_step: "on_track", priority: "none", channel: "email", age: 1 * DAY, d: { received: -12, sent: -6, valid: 8, delivery: 45, follow: 3 } },
-  { ref: "QT-26-109", previous_refs: ["RFQ-0211"], stage: "quotation_sent", party_id: "busan-textile", customer: "Busan Textile Co.", product: "Cotton yarn Ne 30/1", quantity: qty("2", "× 40′"), value: usd("71650.00"), status: { label: "Revised price sent", tone: "ok" }, next_step: "on_track", priority: "none", channel: "email", age: 4 * DAY, d: { received: -20, sent: -10, valid: 2, delivery: 40, follow: 1 } },
-  { ref: "PO 4500-8812", previous_refs: ["RFQ-0204", "QT-26-102"], stage: "po_received", party_id: "rhein-chemie", customer: "Rhein Chemie Handels GmbH", product: "Ethyl acetate, DG 3", quantity: qty("320", "drums"), value: usd("102340.00"), status: { label: "PI to issue", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "PI drafted", age: 2 * DAY, d: { received: -30, sent: -22, po: -2, delivery: 35, piDue: 1 } },
+  { ref: "QT-26-109", previous_refs: ["RFQ-0211"], stage: "quotation_sent", party_id: "busan-textile", customer: "Demo Textile Co.", product: "Cotton yarn Ne 30/1", quantity: qty("2", "× 40′"), value: usd("71650.00"), status: { label: "Revised price sent", tone: "ok" }, next_step: "on_track", priority: "none", channel: "email", age: 4 * DAY, d: { received: -20, sent: -10, valid: 2, delivery: 40, follow: 1 } },
+  { ref: "PO 4500-8812", previous_refs: ["RFQ-0204", "QT-26-102"], stage: "po_received", party_id: "rhein-chemie", customer: "Demo Chemie Handels GmbH", product: "Ethyl acetate, DG 3", quantity: qty("320", "drums"), value: usd("102340.00"), status: { label: "PI to issue", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "email", ai_note: "PI drafted", age: 2 * DAY, d: { received: -30, sent: -22, po: -2, delivery: 35, piDue: 1 } },
   { ref: "PO RS-2219", previous_refs: ["RFQ-0208", "QT-26-105"], stage: "po_received", party_id: "red-sea-trading", customer: "Red Sea Trading Est.", product: "Turmeric fingers", quantity: qty("1", "× 20′"), value: usd("32780.00"), status: { label: "PI to issue", tone: "warn" }, next_step: "needs_you", priority: "high", channel: "whatsapp", ai_note: "PI drafted", age: 1 * DAY, d: { received: -25, sent: -18, po: -1, delivery: 28, piDue: 2 } },
   { ref: "PI/26-27/088", previous_refs: ["RFQ-0198", "QT-26-097", "PO SC-7741"], stage: "pi_issued", party_id: "scheldt-chemicals", customer: "Scheldt Chemicals NV", product: "Isopropyl alcohol, DG 3", quantity: qty("4", "ISO tanks"), value: usd("86900.00"), status: { label: "30% advance awaited", tone: "neutral" }, next_step: "waiting_on_buyer", priority: "none", channel: "email", age: 5 * DAY, d: { received: -40, sent: -31, po: -12, pi: -5, delivery: 24, advance: 2 } },
 ];
@@ -129,7 +129,7 @@ type Requirement = { message: string; attachment?: { name: string; pages: number
 const REQUIREMENTS: Record<string, Requirement> = {
   "RFQ-0231": {
     message:
-      "Dear team,\nPlease quote for Paracetamol API, EP 10.0 grade, 10 MT in 25 kg fibre drums, delivery CIF Rotterdam by end of January. We need CoA per batch, GMP certificate and a DMF letter of access. Payment 60 days from BL.\nKindly also confirm the retest period.\n\nMarloes de Vries · Purchasing, Veldhuis Pharma BV",
+      "Dear team,\nPlease quote for Paracetamol API, EP 10.0 grade, 10 MT in 25 kg fibre drums, delivery CIF Rotterdam by end of January. We need CoA per batch, GMP certificate and a DMF letter of access. Payment 60 days from BL.\nKindly also confirm the retest period.\n\nMarloes de Vries · Purchasing, Demo Pharma BV",
     fields: [
       field("product", "Product", "Paracetamol API · HS 2924.29", 0.96, "Please quote for Paracetamol API"),
       field("grade", "Grade", "EP 10.0", 0.98, "EP 10.0 grade"),
@@ -152,7 +152,7 @@ const REQUIREMENTS: Record<string, Requirement> = {
   },
   "RFQ-0232": {
     message:
-      "Salam bhai, need cumin Singapore quality 99% purity, 2 container 20 feet, packing 25 kg PP bag. CNF Jebel Ali, shipment January first half. Send best price. LC at sight.\n\nYousef · Al Noor Foodstuff",
+      "Salam bhai, need cumin Singapore quality 99% purity, 2 container 20 feet, packing 25 kg PP bag. CNF Jebel Ali, shipment January first half. Send best price. LC at sight.\n\nYousef · Demo Noor Foodstuff",
     fields: [
       field("product", "Product", "Cumin seeds · HS 0909.31", 0.97, "need cumin", "WhatsApp message"),
       field("quality", "Quality", "Singapore quality, 99% purity", 0.95, "Singapore quality 99% purity", "WhatsApp message"),
@@ -172,7 +172,7 @@ const REQUIREMENTS: Record<string, Requirement> = {
   },
   "RFQ-0229": {
     message:
-      "Hi Meridian team,\nAttached is drawing FL-2207 rev C for four flange sizes (2″, 3″, 4″, 6″), ASTM A105, class 150 RF. Quantity 1,600 of each. Please quote FOB Mundra with lead time.\n\nDana Whitfield · Savannah Auto Parts",
+      "Hi Demo team,\nAttached is drawing FL-2207 rev C for four flange sizes (2″, 3″, 4″, 6″), ASTM A105, class 150 RF. Quantity 1,600 of each. Please quote FOB Mundra with lead time.\n\nDana Whitfield · Demo Auto Parts",
     attachment: { name: "FL-2207_revC.pdf", pages: 4 },
     fields: [
       field("product", "Product", "Forged flanges · HS 7307.91", 0.95, "four flange sizes (2″, 3″, 4″, 6″)"),

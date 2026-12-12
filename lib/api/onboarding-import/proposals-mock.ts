@@ -99,21 +99,21 @@ function generate(batchId: string, kind: ProposalKind, i: number): Row {
         source: "ai",
         confidence: 0.9,
         occurrences: 14,
-        values: { legal_name: "Northwind Trading GmbH", roles: "customer", country: "DE", city: "Hamburg", email: "orders@northwind.example", tax_id: "DE811234567", payment_terms_days: "60" },
+        values: { legal_name: "Demo Northwind GmbH", roles: "customer", country: "DE", city: "Hamburg", email: "orders@northwind.example", tax_id: "DE811234567", payment_terms_days: "60" },
         field_confidence: { legal_name: 0.96, country: 0.9, city: 0.5, payment_terms_days: 0.7 },
-        evidence: [...quote("legal_name", "Northwind Trading GmbH"), ...quote("city", "20457 Hamburg")],
+        evidence: [...quote("legal_name", "Demo Northwind GmbH"), ...quote("city", "20457 Hamburg")],
         warnings: [issue("payment_terms_days", "from_document_terms", "Taken from the payment terms printed on the invoices.")],
       });
     if (i === 1)
       return blank(batchId, kind, {
         occurrences: 9,
-        values: { legal_name: "Al Noor Trading LLC", roles: "customer", country: "AE", city: "Dubai" },
-        duplicate_of: { type: "party", id: fixtureId(58, 1), label: "Al Noor Trading L.L.C." },
+        values: { legal_name: "Demo Noor Trading LLC", roles: "customer", country: "AE", city: "Dubai" },
+        duplicate_of: { type: "party", id: fixtureId(58, 1), label: "Demo Noor Trading L.L.C." },
         duplicate_reason: "Same legal name and country",
-        evidence: quote("legal_name", "Al Noor Trading LLC"),
+        evidence: quote("legal_name", "Demo Noor Trading LLC"),
       });
     if (i === 2) return blank(batchId, kind, { occurrences: 7, values: { legal_name: "Sunrise Foods", roles: "supplier" }, evidence: quote("legal_name", "Sunrise Foods") });
-    if (i === 3) return blank(batchId, kind, { source: "rules", occurrences: 5, values: { legal_name: "Pacific Rim Imports", roles: "customer", country: "SG" }, evidence: quote("legal_name", "Pacific Rim Imports Pte Ltd") });
+    if (i === 3) return blank(batchId, kind, { source: "rules", occurrences: 5, values: { legal_name: "Demo Pacific Rim Imports", roles: "customer", country: "SG" }, evidence: quote("legal_name", "Demo Pacific Rim Imports Pte Ltd") });
     return blank(batchId, kind, { occurrences: Math.max(1, 5 - i), values: { legal_name: `Buyer ${i} Trading Co`, roles: "customer", country: "AE" } });
   }
   if (kind === "product") {
@@ -144,7 +144,7 @@ function generate(batchId: string, kind: ProposalKind, i: number): Row {
       source: "ai",
       confidence: 0.88,
       occurrences: 4,
-      values: { label: "Main account", currency: "USD", country: "IN", account_holder: "Meridian Exports Private Limited", bank_name: "HDFC Bank", account_number: "50100123453000", swift_bic: "HDFCINBB" },
+      values: { label: "Main account", currency: "USD", country: "IN", account_holder: "Demo Exports Private Limited", bank_name: "HDFC Bank", account_number: "50100123453000", swift_bic: "HDFCINBB" },
       evidence: quote("account_number", "A/c No. 50100123453000"),
     });
   return blank(batchId, kind, { source: "rules", occurrences: 2, values: { key: "invoice", template: "INV/{fy}/{seq:4}", reset: "fiscal_year", next_value: "1" }, evidence: quote("template", "INV/25-26/0001") });

@@ -28,8 +28,8 @@ describe("agrees (check operators)", () => {
     expect(agrees({ operator: "exact" }, "INV/1", "INV/1")).toBe(true);
     expect(agrees({ operator: "exact" }, "INV/1", "inv/1")).toBe(false);
     expect(agrees({ operator: "normalized_text" }, "TO THE ORDER OF\nNORDBANK AG", "To the order of Nordbank AG.")).toBe(true);
-    expect(agrees({ operator: "fuzzy_text" }, "Meridian Exports Private Limited", "Meridian Exports Limited Private")).toBe(true);
-    expect(agrees({ operator: "fuzzy_text" }, "Meridian Exports Private Limited", "Meridian Exports Pvt. Ltd.")).toBe(false);
+    expect(agrees({ operator: "fuzzy_text" }, "Demo Exports Private Limited", "Demo Exports Limited Private")).toBe(true);
+    expect(agrees({ operator: "fuzzy_text" }, "Demo Exports Private Limited", "Demo Exports Pvt. Ltd.")).toBe(false);
     expect(similarity("a b", "a b")).toBe(1);
   });
 
@@ -60,10 +60,10 @@ const src = (source: string, values: CheckSource["values"], document_id: string 
 
 describe("evaluate", () => {
   const sources = [
-    src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
-    src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
-    src("BL_DRAFT", { "consignee.text": "Rhein Chemie Handel GmbH", "goods.gross_weight_kg": "18590" }, "doc-bl"),
-    src("CI", { "consignee.text": "to order of Nordbank", "goods.gross_weight_kg": "18900" }, "doc-ci"),
+    src("MASTER", { "consignee.text": "TO ORDER OF DEMO NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
+    src("LC", { "consignee.text": "TO ORDER OF DEMO NORDBANK" }),
+    src("BL_DRAFT", { "consignee.text": "Demo Chemie Handel GmbH", "goods.gross_weight_kg": "18590" }, "doc-bl"),
+    src("CI", { "consignee.text": "to order of Demo Nordbank", "goods.gross_weight_kg": "18900" }, "doc-ci"),
   ];
 
   it("uses the LC rule where an LC exists and skips the order rule it replaces", () => {
@@ -78,9 +78,9 @@ describe("evaluate", () => {
       ["gross", "CI", "warning"],
       ["bl_number", "BL_DRAFT", "info"],
     ]);
-    expect(out[0]).toMatchObject({ fingerprint: fingerprint("consignee_lc", "consignee.text", "BL_DRAFT"), subject_document_id: "doc-bl", reference_value: "TO ORDER OF NORDBANK" });
+    expect(out[0]).toMatchObject({ fingerprint: fingerprint("consignee_lc", "consignee.text", "BL_DRAFT"), subject_document_id: "doc-bl", reference_value: "TO ORDER OF DEMO NORDBANK" });
     expect(out[0].explanation).toContain("BL draft");
-    expect(out[0].suggested_fix).toBe('Change it to "TO ORDER OF NORDBANK".');
+    expect(out[0].suggested_fix).toBe('Change it to "TO ORDER OF DEMO NORDBANK".');
     expect(out[2].explanation).toContain("missing");
     expect(humanSource("LC")).toBe("letter of credit");
   });
@@ -111,9 +111,9 @@ describe("matrix (DOC-09)", () => {
       { id: "shp", ref: "EXP-1" },
       rules,
       [
-        src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
-        src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
-        src("BL_DRAFT", { "consignee.text": "Rhein Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
+        src("MASTER", { "consignee.text": "TO ORDER OF DEMO NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
+        src("LC", { "consignee.text": "TO ORDER OF DEMO NORDBANK" }),
+        src("BL_DRAFT", { "consignee.text": "Demo Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
       ],
       discrepancies,
       { id: "run-1", at: "2026-12-02T00:00:00Z" },
@@ -144,7 +144,7 @@ describe("matrix (DOC-09)", () => {
     for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(m.columns.map((c) => c.source));
     const [consignee, gross, bl] = m.rows;
     const bld = consignee.cells[4];
-    expect(bld).toMatchObject({ status: "mismatch", value: "Rhein Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
+    expect(bld).toMatchObject({ status: "mismatch", value: "Demo Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
     expect(bld.flags).toEqual([expect.objectContaining({ role: "subject", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
     expect(consignee.cells[5].flags).toEqual([expect.objectContaining({ role: "reference", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
     expect(consignee.cells[5].status).toBe("ok");

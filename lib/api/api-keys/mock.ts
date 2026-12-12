@@ -1,5 +1,5 @@
 /**
- * Mock adapter for workspace API keys (SET-19): synthetic keys for Meridian, the backend's rules (permission,
+ * Mock adapter for workspace API keys (SET-19): synthetic keys for Demo, the backend's rules (permission,
  * If-Match on edits, rotation overlap, revoke is final) and a request log per key. Secrets are made fresh on
  * create and rotate, returned once and never kept: the table stores keys without them, like the server.
  * Every key route, reads included, needs `integrations:manage` (backend `api_keys.py`); scopes are `tenant:read`.
@@ -73,7 +73,7 @@ function row(n: number, keyId: string, name: string, member: number, scopes: Api
   };
 }
 
-/** Meridian's keys: an ERP link, a warehouse feed mid-rotation, an expired and a revoked key, one for a deactivated colleague. */
+/** Demo's keys: an ERP link, a warehouse feed mid-rotation, an expired and a revoked key, one for a deactivated colleague. */
 function fixtures(): Row[] {
   return [
     row(1, "q7mx2kdl4ar9wb3t", "ERP sync", 1, ["orders:read", "shipments:read"], { last_used_at: at(-12 * MIN), last_used_ip: "203.0.113.24", ip_allowlist: ["203.0.113.0/24"], rate_limit_per_minute: 120, created_at: at(-90 * DAY) }),

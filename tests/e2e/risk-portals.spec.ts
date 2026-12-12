@@ -56,11 +56,11 @@ test.describe("SCR-01 screening log", () => {
     await axe(page);
   });
 
-  test("finance clears Al Noor's strong match and the hold lifts", async ({ page }) => {
+  test("finance clears Demo Noor's strong match and the hold lifts", async ({ page }) => {
     test.skip(isPhone(page), "desktop flow");
     await as(page, { ef_demo_subject: "demo_finance" });
     await page.goto("/compliance/screening");
-    await page.getByText("Al Noor Polymers Trading LLC").first().click();
+    await page.getByText("Demo Noor Polymers Trading LLC").first().click();
     const drawer = page.getByRole("dialog");
     await expect(drawer.getByText("On hold for screening")).toBeVisible();
     await drawer.getByRole("button", { name: "Clear match" }).first().click();
@@ -85,9 +85,9 @@ test.describe("SCR-01 screening log", () => {
     await page.keyboard.press("s");
     const dialog = page.getByRole("dialog", { name: "Screen a party" });
     await dialog.getByRole("combobox", { name: /Party/ }).fill("Lakeshore");
-    await page.getByRole("option", { name: /Lakeshore Coatings/ }).click();
+    await page.getByRole("option", { name: /Demo Lakeshore Coatings/ }).click();
     await dialog.getByRole("button", { name: "Screen now" }).click();
-    await expect(page.getByText("Lakeshore Coatings Inc. is clear on every list")).toBeVisible();
+    await expect(page.getByText("Demo Lakeshore Coatings Inc. is clear on every list")).toBeVisible();
   });
 
   test("phone: cards, full-screen drawer, sticky decide buttons", async ({ page }) => {
@@ -136,7 +136,7 @@ test.describe("CLM-01 claims register", () => {
     const drawer = page.getByRole("dialog", { name: "New claim" });
     await drawer.getByRole("textbox", { name: /^Title/ }).fill("Two drums dented on arrival");
     await drawer.getByRole("combobox", { name: /Claim with/ }).fill("Savanna");
-    await page.getByRole("option", { name: /Savanna Agro Supplies/ }).click();
+    await page.getByRole("option", { name: /Demo Savanna Agro Supplies/ }).click();
     await drawer.getByRole("textbox", { name: /^Claimed/ }).fill("1250");
     await drawer.getByRole("button", { name: "Create claim" }).click();
     await expect(page).toHaveURL(/\/claims\/[0-9a-f-]+$/, { timeout: 15_000 });
@@ -206,7 +206,7 @@ test.describe("CLM-02 claim record", () => {
     await page.goto(`/claims/${CLAIM.c15}?tab=recoveries`);
     await page.getByRole("button", { name: "Record recovery" }).first().click();
     const dialog = page.getByRole("dialog", { name: "Record a recovery" });
-    await dialog.getByRole("textbox", { name: /Who paid/ }).fill("Harbourline Marine Insurance plc");
+    await dialog.getByRole("textbox", { name: /Who paid/ }).fill("Demo Harbour Marine Insurance plc");
     await dialog.getByRole("textbox", { name: /^Amount/ }).fill("9000");
     await dialog.getByRole("button", { name: "Record recovery" }).click();
     await expect(dialog.getByText("That would recover more than the loss.")).toBeVisible();
@@ -408,7 +408,7 @@ test.describe("Outside people and upload review", () => {
     await drawer.getByRole("textbox", { name: /Email/ }).fill("ops@nordsee-spedition.example");
     await drawer.getByRole("textbox", { name: /^Name/ }).fill("Lars Petersen");
     await drawer.getByRole("combobox", { name: /Company/ }).fill("Nordsee");
-    await page.getByRole("option", { name: /Nordsee Spedition/ }).click();
+    await page.getByRole("option", { name: /Demo Nordsee Spedition/ }).click();
     await drawer.getByRole("button", { name: "Send invitation" }).click();
     await expect(page.getByText("Invitation sent to ops@nordsee-spedition.example")).toBeVisible();
     await expect(page.getByText("Lars Petersen")).toBeVisible();

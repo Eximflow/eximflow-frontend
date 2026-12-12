@@ -28,7 +28,7 @@ function stubHttp(handler: (url: string) => Response | null) {
     vi.fn(async (u: string) => {
       urls.push(String(u));
       // Anything else (saved views, ...) answers with an empty list.
-      return handler(String(u)) ?? (/\/me(\?|$)/.test(String(u)) ? json({ user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Meridian", legal_name: "Meridian" } }) : String(u).includes("/locations") ? json({ items: [schemaLocation], next_cursor: null }) : json([]));
+      return handler(String(u)) ?? (/\/me(\?|$)/.test(String(u)) ? json({ user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Demo", legal_name: "Demo" } }) : String(u).includes("/locations") ? json({ items: [schemaLocation], next_cursor: null }) : json([]));
     }),
   );
 }

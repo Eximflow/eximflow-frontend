@@ -187,12 +187,12 @@ describe("orderPaymentsSummary (SO-02f)", () => {
 
 describe("bank details on the proforma (PI-01)", () => {
   const labels = { heading: "Bank details", bank: "Bank", holder: "Account holder", account: "Account", iban: "IBAN", swift: "SWIFT/BIC", routing: (t: string) => `${t} code`, intermediary: "Intermediary bank" };
-  const acct = { bank_name: "Konkan Commercial Bank Ltd", bank_address: "Mumbai, India", account_holder: "Meridian Exports Pvt Ltd", account_number: "001205009876", account_last4: "9876", masked: false, iban: null, swift_bic: "KNKBINBBXXX", routing_type: "IFSC", routing_code: "KNKB0000012", intermediary_bank: "Atlantic Clearing Bank, New York", intermediary_swift: "ATCBUS33XXX", currency: "USD" };
+  const acct = { bank_name: "Demo Konkan Commercial Bank Ltd", bank_address: "Mumbai, India", account_holder: "Demo Exports Pvt Ltd", account_number: "001205009876", account_last4: "9876", masked: false, iban: null, swift_bic: "KNKBINBBXXX", routing_type: "IFSC", routing_code: "KNKB0000012", intermediary_bank: "Atlantic Clearing Bank, New York", intermediary_swift: "ATCBUS33XXX", currency: "USD" };
   it("prints one field per line, the IBAN in place of the account number when there is one", () => {
     expect(bankDetailsText(acct, labels).split("\n")).toEqual([
       "Bank details (USD)",
-      "Bank: Konkan Commercial Bank Ltd, Mumbai, India",
-      "Account holder: Meridian Exports Pvt Ltd",
+      "Bank: Demo Konkan Commercial Bank Ltd, Mumbai, India",
+      "Account holder: Demo Exports Pvt Ltd",
       "Account: 001205009876",
       "SWIFT/BIC: KNKBINBBXXX",
       "IFSC code: KNKB0000012",
@@ -204,9 +204,9 @@ describe("bank details on the proforma (PI-01)", () => {
     expect(bankDetailsText({ ...acct, masked: true, account_number: null }, labels)).toContain("Account: •••• 9876");
   });
   it("replaces an earlier bank block instead of repeating it", () => {
-    const once = withBankDetails("Beneficiary: Meridian Exports", bankDetailsText(acct, labels), "Bank details");
+    const once = withBankDetails("Beneficiary: Demo Exports", bankDetailsText(acct, labels), "Bank details");
     const twice = withBankDetails(once, bankDetailsText({ ...acct, currency: "EUR" }, labels), "Bank details");
-    expect(twice.startsWith("Beneficiary: Meridian Exports\n\nBank details (EUR)")).toBe(true);
+    expect(twice.startsWith("Beneficiary: Demo Exports\n\nBank details (EUR)")).toBe(true);
     expect(twice.match(/Bank details \(/g)).toHaveLength(1);
   });
 });

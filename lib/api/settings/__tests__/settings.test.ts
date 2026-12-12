@@ -34,7 +34,7 @@ describe("numbering preview", () => {
 });
 
 describe("company validation follows the country pack", () => {
-  const base = { legal_name: "Meridian Exports Pvt Ltd", trading_name: "", address: "Guindy, Chennai 600032", main_ports: "inmaa, INNSA" };
+  const base = { legal_name: "Demo Exports Pvt Ltd", trading_name: "", address: "Guindy, Chennai 600032", main_ports: "inmaa, INNSA" };
 
   it("asks India for IEC + GSTIN and checks their format", () => {
     const s = companySchema(pack("IN"));
@@ -78,11 +78,11 @@ describe("settings mock adapter", () => {
 
   it("invites a teammate, then refuses a duplicate", async () => {
     expect(inviteSchema.safeParse({ email: "nope", role: "ops" }).success).toBe(false);
-    const u = await settingsApi.invite({ email: "Kiran@Meridian.example", role: "docs" });
+    const u = await settingsApi.invite({ email: "Kiran@demo-exports.example", role: "docs" });
     expect(u.status).toBe("invited");
-    expect(u.email).toBe("kiran@meridian.example");
+    expect(u.email).toBe("kiran@demo-exports.example");
     expect((await settingsApi.users()).items).toHaveLength(6);
-    await expect(settingsApi.invite({ email: "kiran@meridian.example", role: "ops" })).rejects.toBeInstanceOf(ApiError);
+    await expect(settingsApi.invite({ email: "kiran@demo-exports.example", role: "ops" })).rejects.toBeInstanceOf(ApiError);
   });
 
   it("changes a role but keeps at least one owner", async () => {
@@ -99,9 +99,9 @@ describe("settings mock adapter", () => {
     expect(second.items[0].id).not.toBe(first.items[0].id);
     const ai = await settingsApi.audit({ cursor: null, actor: "ai" });
     expect(ai.items.every((a) => a.actor === "ai")).toBe(true);
-    await settingsApi.updateTenant({ legal_name: "Meridian Exports Private Limited" });
+    await settingsApi.updateTenant({ legal_name: "Demo Exports Private Limited" });
     expect((await settingsApi.audit({ cursor: null })).items[0].action).toBe("Updated company details");
-    expect((await settingsApi.tenant()).legal_name).toBe("Meridian Exports Private Limited");
+    expect((await settingsApi.tenant()).legal_name).toBe("Demo Exports Private Limited");
   });
 
   it("saves approval limits and numbering series", async () => {
@@ -117,6 +117,6 @@ describe("settings mock adapter", () => {
   it("queues a data export", async () => {
     const r = await settingsApi.requestExport("everything");
     expect(r.status).toBe("queued");
-    expect(r.email).toBe("priya@meridian.example");
+    expect(r.email).toBe("priya@demo-exports.example");
   });
 });

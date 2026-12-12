@@ -103,7 +103,7 @@ describe("new shipment", () => {
   });
 
   it("creates a DG shipment whose document list matches the count shown in the form", async () => {
-    const input = { customer: "Nordtex GmbH", cargo: "Acetone, 40 drums", cargo_class: "Chemicals", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", payment_terms: "CAD", dg: { un: "1090", class: "3" } };
+    const input = { customer: "Demo Nordtex GmbH", cargo: "Acetone, 40 drums", cargo_class: "Chemicals", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", payment_terms: "CAD", dg: { un: "1090", class: "3" } };
     const s = await shipmentsApi.create(input);
     const file = await shipmentsApi.get(s.id);
     expect(file.dg_info).toMatchObject({ un: "1090", class: "3" });

@@ -1,5 +1,5 @@
 /**
- * Synthetic money at risk for Meridian (mock mode and tests): INR base, items in INR, USD and one in AED with no
+ * Synthetic money at risk for Demo (mock mode and tests): INR base, items in INR, USD and one in AED with no
  * listed rate (so "Not converted" shows), one per kind (all nine, plus the caution kind) and two caution lines for one bill (USD and EUR, BE #1058). Dates are relative to the workspace day (`dayKey`)
  * so countdowns stay live. Rate arithmetic happens here, in the fixture, the way the server does it; the screen
  * never adds money.
@@ -54,14 +54,14 @@ const CAUTION_RULE = "further exports only against full advance payment or an ir
 /** The backend's `proceeds_caution_risk` sentence: {amount} from {customer} ... from {date} ({when}) the limit applies: {rule}. */
 function cautionText(amount: string, days: number): string {
   const date = new Date(`${day(days)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  return `${amount} from Veldhuis Pharma B.V. is still not realised; from ${date} (in ${days} days) the regulator's limit applies: ${CAUTION_RULE}. Chase the buyer before then.`;
+  return `${amount} from Demo Pharma B.V. is still not realised; from ${date} (in ${days} days) the regulator's limit applies: ${CAUTION_RULE}. Chase the buyer before then.`;
 }
 
 const SEEDS: Seed[] = [
   { n: 1, kind: "incentive_unclaimed", currency: "INR", amount: 168500, due: 12, subject: ["shipping_bill", "SB-4821907", "/customs/shipping-bills"], code: "file_claim", text: "RoDTEP of INR 1,68,500.00 on shipping bill SB-4821907 is not claimed yet; the claim window closes soon.", seen: -20 },
   { n: 2, kind: "incentive_not_credited", currency: "INR", amount: 150000, due: null, subject: ["incentive_claim", "RODTEP-0092", "/payments/incentives"], code: "follow_up_claim", text: "INR 1,50,000.00 claimed 41 days ago has not been credited.", seen: -41 },
   { n: 3, kind: "scrip_expiring", currency: "INR", amount: 60000, due: 9, subject: ["scrip", "SCRIP-2210", "/payments/incentives"], code: "use_or_transfer_scrip", text: "A scrip worth INR 60,000.00 expires soon and is still unused.", seen: -6 },
-  { n: 4, kind: "proceeds_deadline", currency: "USD", amount: 40000, due: -9, subject: ["invoice", "INV-26-0141", "/payments/invoices/7d2f0000-0000-4000-8000-000000000141"], code: "request_extension", text: "USD 40,000.00 from Northwind Trading GmbH was due to be realised by the deadline; ask your bank to extend the period before it is reported.", seen: -38 },
+  { n: 4, kind: "proceeds_deadline", currency: "USD", amount: 40000, due: -9, subject: ["invoice", "INV-26-0141", "/payments/invoices/7d2f0000-0000-4000-8000-000000000141"], code: "request_extension", text: "USD 40,000.00 from Demo Northwind GmbH was due to be realised by the deadline; ask your bank to extend the period before it is reported.", seen: -38 },
   { n: 5, kind: "ebrc_missing", currency: "USD", amount: 6200, due: 0, subject: ["invoice", "INV-26-0133", "/payments/invoices/7d2f0000-0000-4000-8000-000000000133"], code: "chase_bank_certificate", text: "The bank certificate for USD 6,200.00 realised is still missing.", seen: -14 },
   { n: 6, kind: "forward_cover_unused", currency: "USD", amount: 4800, due: 30, subject: ["forward_contract", "FWD-0048", "/payments/forward-contracts"], code: "use_or_roll_over_cover", text: "A forward cover of USD 4,800.00 has no invoice against it.", seen: -3 },
   { n: 7, kind: "lc_presentation_closing", currency: "USD", amount: 1400, due: 4, subject: ["letter_of_credit", "LC-2026-019", "/letters-of-credit"], code: "present_documents", text: "Documents under LC-2026-019 (USD 1,400.00) must be presented within 4 days.", seen: -2 },

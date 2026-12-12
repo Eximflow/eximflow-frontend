@@ -301,10 +301,10 @@ describe("broker job and checklist (CUS-02/03)", () => {
     const rows = compareChecklist(
       [
         { field: "fob", label: "FOB value (USD)", value: "121800.00", decimal: true, tolerance: "0.01" },
-        { field: "consignee", label: "Consignee", value: "Al Noor Foodstuff Trading LLC" },
+        { field: "consignee", label: "Consignee", value: "Demo Noor Foodstuff Trading LLC" },
         { field: "hs", label: "Tariff code", value: "09093129" },
       ],
-      { fob: "126,450.00", consignee: "AL NOOR  FOODSTUFF TRADING LLC", hs: null },
+      { fob: "126,450.00", consignee: "DEMO NOOR  FOODSTUFF TRADING LLC", hs: null },
     );
     expect(rows.map((r) => r.match)).toEqual([false, true, false]);
     expect(correctionsFrom(rows, { fob: "Enter FOB, not CFR." })).toEqual([

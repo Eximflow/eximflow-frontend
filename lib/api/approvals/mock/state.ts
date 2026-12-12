@@ -134,7 +134,7 @@ function badRequest(detail: string, code: string): never {
 }
 
 /** Domains we and the recipient own: links to these are fine in messages. */
-const OWN_DOMAINS = ["meridian-exports.example", "eximflow.example"];
+const OWN_DOMAINS = ["demo-exports.example", "eximflow.example"];
 
 export function approve(id: string, body: ApproveRequest = { allow_similar: false }, opts: { ifMatch?: string | null } = {}): Approval {
   const actor = requirePermission("approvals:decide");

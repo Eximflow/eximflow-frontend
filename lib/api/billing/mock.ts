@@ -13,7 +13,7 @@ function overview(): BillingOverview {
     seats: { used, included: 10, price_per_extra: { amount: "29.00", currency: "USD" } },
     usage: { shipments_used: 38, shipments_included: 50, ai_runs_used: 4_210, ai_runs_included: 5_000, period_start: fromNow(-12 * DAY), period_end: fromNow(18 * DAY) },
     payment_method: { brand: "Visa", last4: "4242", expires: "08/28" },
-    billing_email: "accounts@meridian.example",
+    billing_email: "accounts@demo-exports.example",
   };
 }
 

@@ -41,7 +41,7 @@ const id = (n: number) => `0190f0d4-7c1a-7000-a000-${String(n).padStart(12, "0")
 export const OPS_WORKSPACES: readonly WorkspaceFixture[] = [
   {
     workspace_id: id(1),
-    name: "Meridian Exports Synthetic",
+    name: "Demo Exports Synthetic",
     slug: "meridian-exports-synthetic",
     country: "IN",
     plan_code: "growth",
@@ -66,7 +66,7 @@ export const OPS_WORKSPACES: readonly WorkspaceFixture[] = [
   },
   {
     workspace_id: id(2),
-    name: "Nordhafen Handel Synthetic",
+    name: "Demo Handel Synthetic",
     slug: "nordhafen-handel-synthetic",
     country: "DE",
     plan_code: "scale",

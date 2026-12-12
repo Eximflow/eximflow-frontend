@@ -7,7 +7,7 @@ import { bankAccountsHttp, bankAccountsMock as m } from "@/lib/api/bank-accounts
 // #367 AC1, AC3, AC7: the bank link on a company account. The mock answers like BE #883 (404-like `bank_party_not_found`,
 // then `bank_party_role`, null clears) and sends the same request shapes as the http adapter.
 
-const NEW = { label: "Standard Chartered (KES)", bank_name: "Standard Chartered Kenya", account_holder: "Meridian Exports Ltd", country: "KE", currency: "KES", account_number: "0102 0300 4567 00", swift_bic: "SCBLKENXXXX" };
+const NEW = { label: "Standard Chartered (KES)", bank_name: "Standard Chartered Kenya", account_holder: "Demo Exports Ltd", country: "KE", currency: "KES", account_number: "0102 0300 4567 00", swift_bic: "SCBLKENXXXX" };
 
 async function fails(p: Promise<unknown>): Promise<ApiError> {
   try {

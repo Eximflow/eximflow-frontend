@@ -6,7 +6,7 @@ import type { Connection, Integrations, Provider, ProviderStatus } from "./logic
 
 export const providersTable = mockTable(providerFixtures, "Integration", (p) => p.provider);
 
-const ADDRESS: Record<Provider, string> = { gmail: "sales@meridian.example", outlook: "accounts@meridian.example", whatsapp: "+91 22 4000 1801" };
+const ADDRESS: Record<Provider, string> = { gmail: "sales@demo-exports.example", outlook: "accounts@demo-exports.example", whatsapp: "+91 22 4000 1801" };
 
 function view(): Integrations {
   return { providers: providersTable.all().map((p) => ({ ...p, connected: p.connections.some((c) => c.status === "active") })) };
@@ -37,7 +37,7 @@ export const integrationsMock: IntegrationsApi = {
         if (c.status === "disconnected") return c;
         if (c.status === "pending") {
           const taken = new Set(p.connections.map((x) => x.account_address));
-          const address = taken.has(ADDRESS[key]) ? `ops+${p.connections.length}@meridian.example` : ADDRESS[key];
+          const address = taken.has(ADDRESS[key]) ? `ops+${p.connections.length}@demo-exports.example` : ADDRESS[key];
           audit({ subject_type: "integration", subject_id: c.id, action: "update", summary: `Connected ${p.label}` });
           return { ...c, status: "active" as const, health: "ok" as const, connected_at: now, last_sync_at: now, account_address: address };
         }

@@ -27,7 +27,7 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
   new Response(JSON.stringify(body), { status, headers: { "content-type": status >= 400 ? "application/problem+json" : "application/json", ...headers } });
 const problem = (status: number, code: string, detail: string) => json({ title: detail, status, detail, details: { code } }, status);
 
-const PARTY = { id: fixtureId(20, 7), legal_name: "Hanse Foods GmbH", display_name: null, country: "DE", roles: ["customer"], tax_ids: [], default_currency: null, language: null };
+const PARTY = { id: fixtureId(20, 7), legal_name: "Demo Hanse Foods GmbH", display_name: null, country: "DE", roles: ["customer"], tax_ids: [], default_currency: null, language: null };
 const PRODUCT = { id: fixtureId(21, 7), name: "Black Pepper 500g", sku: "BP-500", hs_code: null, unit: "kg", is_dg: false };
 
 /** The screen in http mode against a stubbed backend: Tally operations from the typed fixtures, reviews from `reviews`. */
@@ -296,11 +296,11 @@ describe("TLY-01 matches to review (AC3, AC4, AC5)", () => {
     fireEvent.click(within(rows.find((r) => within(r).queryByText("Patel Traders"))!).getByRole("button", { name: "Link" }));
     const dialog = await screen.findByRole("dialog");
     await userEvent.click(within(dialog).getByLabelText("Or search for another customer or supplier"));
-    await userEvent.click(await screen.findByRole("option", { name: /Hanse Foods GmbH/ }));
+    await userEvent.click(await screen.findByRole("option", { name: /Demo Hanse Foods GmbH/ }));
     fireEvent.click(within(dialog).getByRole("button", { name: "Link" }));
     await waitFor(() => expect(resolveCalls()).toHaveLength(1));
     expect(resolveCalls()[0].body).toEqual({ action: "link", party_id: PARTY.id });
-    await screen.findByText("Linked to Hanse Foods GmbH");
+    await screen.findByText("Linked to Demo Hanse Foods GmbH");
   });
 
   it("ac4 a missing ledger with no exported names can't be linked until names are refreshed", async () => {

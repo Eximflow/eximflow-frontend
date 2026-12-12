@@ -88,7 +88,7 @@ describe("report schedules (#158)", () => {
   });
 
   it("s2: editing sends only the changed fields", async () => {
-    const created = await reportsMockApi.createSchedule({ name: "To team", target: { kind: "report", report_key: "order-book" }, cadence: { frequency: "daily", time: "08:00", timezone: "UTC" }, format: "xlsx", recipients: [{ email: "asha@meridian-exports.example" }] });
+    const created = await reportsMockApi.createSchedule({ name: "To team", target: { kind: "report", report_key: "order-book" }, cadence: { frequency: "daily", time: "08:00", timezone: "UTC" }, format: "xlsx", recipients: [{ email: "asha@demo-exports.example" }] });
     const spy = vi.spyOn(reportsMockApi, "updateSchedule");
     render(
       <Providers>

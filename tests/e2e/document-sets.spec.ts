@@ -29,7 +29,7 @@ test.beforeEach(async ({ page }) => {
 test.describe("DOC-10 document set", () => {
   test("a bank set with a draft invoice can't merge; Alt+Down reorders from the keyboard; no sideways scroll", async ({ page }) => {
     await page.goto(`/document-sets/${SET_0409}`, { timeout: 120_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Nordbank" })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Demo Nordbank" })).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole("button", { name: "Merge into one PDF" })).toBeDisabled();
     await expect(page.getByRole("button", { name: /^Send set to/ })).toBeDisabled();
     const order = page.getByRole("list", { name: "Order in the merged PDF" });
@@ -88,8 +88,8 @@ test.describe("DOC-11 courier dispatch", () => {
     await expect(dialog.getByText("The check digit is wrong. Check it against the waybill.")).toBeVisible();
     await dialog.getByLabel("Waybill number").fill("1234567891");
     await expect(dialog.getByText("The check digit is right.")).toBeVisible();
-    await dialog.getByRole("combobox", { name: "Recipient" }).fill("Nordbank");
-    await page.getByRole("option", { name: /Nordbank/ }).first().click();
+    await dialog.getByRole("combobox", { name: "Recipient" }).fill("Demo Nordbank");
+    await page.getByRole("option", { name: /Demo Nordbank/ }).first().click();
     await dialog.getByRole("button", { name: "Record dispatch" }).click();
     await expect(dialog.getByText("Add at least one document or line to the dispatch.")).toBeVisible();
   });

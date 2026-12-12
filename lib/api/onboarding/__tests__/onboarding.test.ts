@@ -59,7 +59,7 @@ describe("onboarding", () => {
     s = await m.skip("bank");
     expect(stateOf(s, "bank")).toMatchObject({ state: "skipped", mark: "skipped" });
     expect(s.skipped).toBe(1);
-    await bankAccountsMock.create({ label: "Main", bank_name: "Banco Itaú", account_holder: "Meridian Exports Ltda", country: "BR", currency: "BRL", account_number: "1234567890" });
+    await bankAccountsMock.create({ label: "Main", bank_name: "Banco Itaú", account_holder: "Demo Exports Ltda", country: "BR", currency: "BRL", account_number: "1234567890" });
     s = await m.get();
     expect(stateOf(s, "bank")).toMatchObject({ state: "done", data_ready: true });
     s = await m.complete("bank");

@@ -286,9 +286,9 @@ describe("portal frame on the real API (#95)", () => {
     setPortalMockViewer(PORTAL_MOCK_SCENARIOS.severalWorkspaces);
     renderFrame(session({ kind: "demo" }));
     expect(await screen.findByRole("heading", { name: "Which company's portal?" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Nordhafen Handel \(demo\)/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Demo Handel \(demo\)/ }));
     expect(await screen.findByText("Portal content")).toBeTruthy();
-    expect(screen.getByText("Nordhafen Handel (demo)")).toBeTruthy();
+    expect(screen.getByText("Demo Handel (demo)")).toBeTruthy();
   });
 
   it("ac4_mock_not_invited_scenario", async () => {

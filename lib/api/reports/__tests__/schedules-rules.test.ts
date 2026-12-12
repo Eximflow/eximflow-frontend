@@ -85,7 +85,7 @@ describe("the mock follows the backend", () => {
     const s = await api.createSchedule(body());
     const rejected = await api.rejectSchedule(s, "No");
     expect(rejected.approval_id).toBe(s.approval_id);
-    const members = await api.updateSchedule(s.id, { recipients: [{ email: "asha@meridian-exports.example" }] }, etagFor(rejected.version));
+    const members = await api.updateSchedule(s.id, { recipients: [{ email: "asha@demo-exports.example" }] }, etagFor(rejected.version));
     expect(members).toMatchObject({ status: "active", approval_id: null, rejection_reason: null });
   });
 
@@ -103,7 +103,7 @@ describe("the mock follows the backend", () => {
   });
 
   it("an unknown saved view is 422 saved_view_mismatch with no field list", async () => {
-    const e = await fails(api.createSchedule(body({ recipients: [{ email: "asha@meridian-exports.example" }], target: { kind: "report", report_key: "export-register", saved_view_id: reportsMock.ids.view(1) } })));
+    const e = await fails(api.createSchedule(body({ recipients: [{ email: "asha@demo-exports.example" }], target: { kind: "report", report_key: "export-register", saved_view_id: reportsMock.ids.view(1) } })));
     expect(e).toMatchObject({ status: 422, code: "saved_view_mismatch" });
     expect(Object.keys(e.fieldErrors)).toEqual([]);
   });

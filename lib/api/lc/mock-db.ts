@@ -283,7 +283,7 @@ function seedImportLcs(lcs: LcRecord[]): PresentationReceived[] {
       amount: "48000.0000",
       presentation_days: 21,
       issuing_bank: "HARBOUR TRUST BANK\nMUMBAI, INDIA",
-      applicant: "MERIDIAN EXPORTS PRIVATE LIMITED\nNAVI MUMBAI, INDIA",
+      applicant: "DEMO EXPORTS PRIVATE LIMITED\nNAVI MUMBAI, INDIA",
       beneficiary: `${supplier.name}\nNINGBO, CHINA`,
       goods_description: "REACTIVE RED 195, 150 PCT, 25 KG CARTONS",
     },

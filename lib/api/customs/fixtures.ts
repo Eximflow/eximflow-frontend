@@ -224,7 +224,7 @@ export function declarationSeeds(): DeclarationSeed[] {
       lines: [{ description: "Isopropyl alcohol, 64 drums (UN 1219)", tariff_code: "2905120000", quantity: "12800", unit: "KG", value: "59800.00" }],
       events: [{ kind: "release", effect: "cleared", days: -2, ref: "ITN X20261128004417" }],
       createdDaysAgo: 3,
-      notes: "Filed by Gulfport Customs Brokerage through AESDirect.",
+      notes: "Filed by Demo Gulfport Customs Brokerage through AESDirect.",
     },
     {
       id: DECLARATION_IDS.mrn0012,

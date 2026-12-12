@@ -34,7 +34,7 @@ export interface CaseLinkOption {
   id: string;
   /** "EXP-0418", "SO-26-0231" */
   label: string;
-  /** "Rhein Chemie Handel GmbH" */
+  /** "Demo Chemie Handel GmbH" */
   line: string;
 }
 

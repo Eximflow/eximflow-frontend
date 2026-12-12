@@ -669,7 +669,7 @@
     "revoked": "{email}로 보낸 초대를 취소했습니다",
     "noInvitations": "아직 초대가 없습니다",
     "emails": "이메일 주소",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "쉼표, 공백 또는 줄바꿈으로 구분하세요.",
     "roleLabel": "역할",
     "parse": {

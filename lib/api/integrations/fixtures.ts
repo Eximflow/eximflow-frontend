@@ -20,7 +20,7 @@ const conn = (n: number, provider: Connection["provider"], c: Partial<Connection
 
 export function providerFixtures(): ProviderStatus[] {
   return [
-    { provider: "gmail", label: "Gmail", description: "Read and send email from a Google Workspace or Gmail mailbox.", available: true, connected: true, connections: [conn(1, "gmail", { account_address: "exports@meridian.example" }), conn(2, "gmail", { account_address: "docs@meridian.example", health: "degraded", error_count: 2, last_error: "Google asked to confirm access again.", last_sync_at: fromNow(-3 * HOUR) })] },
+    { provider: "gmail", label: "Gmail", description: "Read and send email from a Google Workspace or Gmail mailbox.", available: true, connected: true, connections: [conn(1, "gmail", { account_address: "exports@demo-exports.example" }), conn(2, "gmail", { account_address: "docs@demo-exports.example", health: "degraded", error_count: 2, last_error: "Google asked to confirm access again.", last_sync_at: fromNow(-3 * HOUR) })] },
     { provider: "outlook", label: "Outlook", description: "Read and send email from a Microsoft 365 or Outlook mailbox.", available: true, connected: false, connections: [] },
     { provider: "whatsapp", label: "WhatsApp Business", description: "Receive messages sent or forwarded to your business number. WhatsApp can't read personal chats or groups: forward what matters to the business number.", available: true, connected: true, connections: [conn(3, "whatsapp", { account_address: "+91 22 4000 1800", connected_at: fromNow(-30 * DAY) })] },
   ];

@@ -133,19 +133,19 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
 
     // A party by hand (keyboard: C opens, ⌘Enter adds), with the country pack's checks.
     await page.goto("/parties");
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Demo Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
     await focusPage(page);
     await page.keyboard.press("c");
     const drawer = page.getByRole("dialog", { name: "Add party" });
     await expect(drawer).toBeVisible();
-    await drawer.getByLabel("Legal name").fill("Harbour Lights Trading GmbH");
+    await drawer.getByLabel("Legal name").fill("Demo Harbour Lights Trading GmbH");
     await drawer.getByRole("combobox", { name: "Country" }).click();
     await page.keyboard.type("Germany");
     await page.keyboard.press("Enter");
     await drawer.getByLabel("Legal name").focus();
     await page.keyboard.press("ControlOrMeta+Enter");
     await expect(page).toHaveURL(/\/parties\/[0-9a-f-]{36}/, { timeout: 15_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "Harbour Lights Trading GmbH" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Harbour Lights Trading GmbH" })).toBeVisible();
 
     // A product (keyboard: N opens New product).
     if (noKeyboard(page)) return;
@@ -328,8 +328,8 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     await card.getByRole("button", { name: "Request correction" }).click();
     const dialog = page.getByRole("dialog", { name: "Request a corrected document" });
     await dialog.getByLabel("Ask").click();
-    await dialog.getByLabel("Ask").fill("Rhein");
-    await page.getByRole("option", { name: /Rhein Chemie/ }).click();
+    await dialog.getByLabel("Ask").fill("Chemie");
+    await page.getByRole("option", { name: /Demo Chemie/ }).click();
     await dialog.getByRole("button", { name: "Draft for approval" }).click();
     await expect(page.getByText("Correction request waiting in Approvals")).toBeVisible();
   });
@@ -409,7 +409,7 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     await expect(page.getByText("Invoice finalised")).toBeVisible();
     await page.getByRole("button", { name: "Record payment" }).click();
     const drawer = page.getByRole("dialog", { name: "Record payment" });
-    await expect(drawer.getByLabel("Payer")).toHaveValue(/Al Noor/);
+    await expect(drawer.getByLabel("Payer")).toHaveValue(/Demo Noor/);
     await drawer.getByRole("button", { name: /^Record .*AED/ }).click();
     const match = page.getByRole("dialog", { name: "Match payment" });
     await match.getByRole("button", { name: "Use this match" }).first().click();

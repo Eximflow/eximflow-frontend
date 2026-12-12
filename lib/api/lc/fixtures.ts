@@ -1,5 +1,5 @@
 /**
- * Synthetic letters of credit for the demo workspace (Meridian Exports, India pack), issued by fictional banks for
+ * Synthetic letters of credit for the demo workspace (Demo Exports, India pack), issued by fictional banks for
  * buyers in the UAE, Japan, Korea, the Netherlands, Germany, Brazil, Australia and Vietnam. Most arrive as pasted
  * MT700 text and are parsed exactly like the server does, so the clauses, flags and soft clauses are real
  * output of the parser. Dates are relative to today.
@@ -28,7 +28,7 @@ export const LC_IDS = {
   hanoi: uid("lc:hanoi:1"),
 } as const;
 
-const BENEFICIARY = "MERIDIAN EXPORTS PRIVATE LIMITED\nPLOT 14, MIDC TTC INDUSTRIAL AREA\nNAVI MUMBAI 400705, INDIA";
+const BENEFICIARY = "DEMO EXPORTS PRIVATE LIMITED\nPLOT 14, MIDC TTC INDUSTRIAL AREA\nNAVI MUMBAI 400705, INDIA";
 
 interface Mt700Spec {
   number: string;
@@ -124,7 +124,7 @@ export function lcSeeds(): LcSeed[] {
           expiryDays: 35,
           expiryPlace: "INDIA",
           issuingBank: "GPBKAEADXXX\nGULF PEARL BANK PJSC\nDUBAI, UNITED ARAB EMIRATES",
-          applicant: "AL NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
+          applicant: "DEMO NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
           amount: "180000,00",
           currency: "USD",
           tolerance: "05/05",
@@ -205,7 +205,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: 24,
         expiryPlace: "KOREA",
         issuingBank: "HSTBKRSEXXX\nHANSEONG TRADE BANK\nBUSAN, REPUBLIC OF KOREA",
-        applicant: "BUSAN TEXTILE CO., LTD.\n88 JUNGANG-DAERO, JUNG-GU\nBUSAN 48939, KOREA",
+        applicant: "DEMO TEXTILE CO., LTD.\n88 JUNGANG-DAERO, JUNG-GU\nBUSAN 48939, KOREA",
         amount: "82500,00",
         currency: "USD",
         availableWith: "HANSEONG TRADE BANK\nBY ACCEPTANCE",
@@ -252,7 +252,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: 20,
         expiryPlace: "NETHERLANDS",
         issuingBank: "RHHBNL2AXXX\nRIJNHAVEN HANDELSBANK N.V.\nROTTERDAM, NETHERLANDS",
-        applicant: "VELDHUIS PHARMA B.V.\nWESTERKADE 21\n3016 CM ROTTERDAM, NETHERLANDS",
+        applicant: "DEMO PHARMA B.V.\nWESTERKADE 21\n3016 CM ROTTERDAM, NETHERLANDS",
         amount: "193400,00",
         currency: "EUR",
         tolerance: "10/00",
@@ -290,10 +290,10 @@ export function lcSeeds(): LcSeed[] {
         amount: "108600.00",
         tolerance_plus_pct: "0",
         tolerance_minus_pct: "0",
-        issuing_bank: "RHEINLAND HANDELSBANK AG\nDÜSSELDORF, GERMANY",
-        applicant: "RHEIN CHEMIE HANDELS GMBH\nHAFENSTRASSE 40\n47119 DUISBURG, GERMANY",
+        issuing_bank: "DEMO RHEINLAND HANDELSBANK AG\nDÜSSELDORF, GERMANY",
+        applicant: "DEMO CHEMIE HANDELS GMBH\nHAFENSTRASSE 40\n47119 DUISBURG, GERMANY",
         beneficiary: BENEFICIARY,
-        available_with_by: "RHEINLAND HANDELSBANK AG BY PAYMENT",
+        available_with_by: "DEMO RHEINLAND HANDELSBANK AG BY PAYMENT",
         draft_terms: "AT SIGHT",
         partial_shipments: "not_allowed",
         partial_shipments_text: "NOT ALLOWED",
@@ -328,7 +328,7 @@ export function lcSeeds(): LcSeed[] {
         applicant: "COMERCIAL PAULISTA DE ESPECIARIAS LTDA.\nRUA DA CANTAREIRA 312\nSAO PAULO SP 01024-000, BRAZIL",
         amount: "72300,00",
         currency: "USD",
-        availableWith: "BANCO PAULISTA DE COMERCIO S.A.\nBY PAYMENT",
+        availableWith: "DEMO BANCO PAULISTA DE COMERCIO S.A.\nBY PAYMENT",
         drafts: "AT SIGHT",
         partial: "ALLOWED",
         tranship: "ALLOWED",
@@ -353,7 +353,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: -45,
         expiryPlace: "INDIA",
         issuingBank: "GPBKAEADXXX\nGULF PEARL BANK PJSC\nDUBAI, UNITED ARAB EMIRATES",
-        applicant: "AL NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
+        applicant: "DEMO NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
         amount: "94800,00",
         currency: "USD",
         availableWith: "ANY BANK IN INDIA\nBY NEGOTIATION",

@@ -37,7 +37,7 @@ const show = (type: "CI" | "PL" = "CI") =>
     </Providers>,
   );
 
-const seeded = async () => (await documentsApi.templates("CI")).items.find((x) => x.name === "Meridian invoice")!;
+const seeded = async () => (await documentsApi.templates("CI")).items.find((x) => x.name === "Demo invoice")!;
 const opened = async () => {
   const t = await seeded();
   query = `template=${t.id}`;
@@ -81,7 +81,7 @@ describe("TPL-04 designer in mock mode", () => {
     const title = body.layout!.blocks.find((b) => b.kind === "title")!;
     expect(title.options).toEqual({ text: "TAX INVOICE" });
     expect(body.layout!.blocks.find((b) => b.kind === "lines")!.items![0].key).toBe("line.description");
-    await screen.findByText(/Saved Meridian invoice/);
+    await screen.findByText(/Saved Demo invoice/);
     const stored = await documentsApi.template(t.id);
     expect(stored.layout!.blocks.find((b) => b.kind === "title")!.options).toMatchObject({ text: "TAX INVOICE" });
     expect(stored.source).toContain("TAX INVOICE");

@@ -669,7 +669,7 @@
     "revoked": "ยกเลิกคำเชิญไปยัง {email} แล้ว",
     "noInvitations": "ยังไม่มีคำเชิญ",
     "emails": "ที่อยู่อีเมล",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "คั่นด้วยเครื่องหมายจุลภาค เว้นวรรค หรือขึ้นบรรทัดใหม่",
     "roleLabel": "บทบาท",
     "parse": {

@@ -33,7 +33,7 @@ describe("purchase orders mock: reads", () => {
     expect((await api.list({ supplier_id: SUPPLIERS[1].id })).items).toHaveLength(2);
     expect((await api.list({ q: "pepper" })).items.map((p) => p.ref)).toEqual(["PO-26-0032"]);
     const acetic = await api.get(poId(10));
-    expect(acetic).toMatchObject({ pricing_status: "complete", subtotal_amount: "975000.00", discount_total: "9750.00", total_amount: "965250.00", minor_units: 2, supplier_name: "Narmada Solvents Pvt Ltd" });
+    expect(acetic).toMatchObject({ pricing_status: "complete", subtotal_amount: "975000.00", discount_total: "9750.00", total_amount: "965250.00", minor_units: 2, supplier_name: "Demo Narmada Solvents Pvt Ltd" });
     const dye = await api.get(poId(6));
     expect(dye).toMatchObject({ insurance_total: "12.02", total_amount: "7282.02" });
     expect(dye.lines[0]).toMatchObject({ line_no: 1, line_total: "6850.00" });

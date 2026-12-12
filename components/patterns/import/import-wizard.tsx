@@ -71,13 +71,13 @@ interface FixRow extends GridRow {
 /** The sample file the demo offers (synthetic; also a realistic test of synonyms, AI suggestions and errors). */
 async function sampleFile(): Promise<File> {
   const text = `Company,Nation,UST-IdNr,Kontakt E-Mail,Phone,City,Currency,Zahlungsziel,Notes
-Rhein Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,
-Gulf Polymers LLC,AE,100234567800003,buy@gulfpoly.example,+971 4 555 0101,Dubai,AED,45,
-Química São Paulo Ltda,Brasil,12.345.678/0001-95,compras@qsp.example,+55 11 4004 1234,São Paulo,BRL,60,
+Demo Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,
+Demo Gulf Polymers LLC,AE,100234567800003,buy@gulfpoly.example,+971 4 555 0101,Dubai,AED,45,
+Demo Química São Paulo Ltda,Brasil,12.345.678/0001-95,compras@qsp.example,+55 11 4004 1234,São Paulo,BRL,60,
 Nairobi Agro Supplies,KE,P051234567X,procure@nas.example,0722 123 456,Nairobi,USD,thirty,
 ,VN,0101234567,info@hanoidyes.example,+84 24 3936 1234,Hanoi,USD,30,
-Lakeside Coatings Inc.,US,12-3456789,ap@lakeside.example,+1 216 555 0142,Cleveland,USD,30,
-Maas Trading B.V.,NL,NL123456789B01,inkoop@maas.example,+31 10 555 0199,Rotterdam,EURO,30,
+Demo Lakeside Coatings Inc.,US,12-3456789,ap@lakeside.example,+1 216 555 0142,Cleveland,USD,30,
+Demo Maas Trading B.V.,NL,NL123456789B01,inkoop@maas.example,+31 10 555 0199,Rotterdam,EURO,30,
 Ege Kimya A.Ş.,TR,1234567890,satin@egekimya.example,+90 232 555 0100,Izmir,EUR,30,`;
   return new File([text], "buyers-from-crm.csv", { type: "text/csv" });
 }

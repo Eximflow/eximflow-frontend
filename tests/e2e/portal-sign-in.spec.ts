@@ -64,15 +64,15 @@ test.describe("#95 portal sign-in", () => {
     await expect(page.getByRole("heading", { name: "Which company's portal?" })).toBeVisible();
     await expect(page.getByRole("navigation")).toHaveCount(0);
     await noHorizontalScroll(page);
-    await page.getByRole("button", { name: /Nordhafen Handel \(demo\)/ }).click();
+    await page.getByRole("button", { name: /Demo Handel \(demo\)/ }).click();
     await expect(page.getByRole("heading", { name: "1 shipment" })).toBeVisible();
-    await expect(page.getByText("Nordhafen Handel (demo)").first()).toBeVisible();
+    await expect(page.getByText("Demo Handel (demo)").first()).toBeVisible();
     await page.reload();
     await expect(page.getByRole("heading", { name: "1 shipment" })).toBeVisible();
     await page.getByRole("button", { name: /^Account of / }).click();
     await page.getByRole("menuitem", { name: "Switch company" }).click();
     await expect(page.getByRole("heading", { name: "Which company's portal?" })).toBeVisible();
-    await page.getByRole("button", { name: /Meridian Exports \(demo\)/ }).click();
+    await page.getByRole("button", { name: /Demo Exports \(demo\)/ }).click();
     await expect(page.getByRole("heading", { name: "4 shipments" })).toBeVisible();
   });
 

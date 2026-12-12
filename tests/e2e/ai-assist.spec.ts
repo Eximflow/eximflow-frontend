@@ -72,7 +72,7 @@ test.describe("Purser (AI-01)", () => {
 
   test("a reminder becomes a draft waiting in Approvals", async ({ page }) => {
     await page.goto("/purser?c=new");
-    await composer(page).fill("Remind Al Noor about EXP-0421");
+    await composer(page).fill("Remind Demo Noor about EXP-0421");
     await composer(page).press("Enter");
     await expect(page.getByText("Waiting in Approvals").first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Review in Approvals/ }).first()).toHaveAttribute("href", /\/approvals\?id=/);
@@ -89,7 +89,7 @@ test.describe("Purser (AI-01)", () => {
 
   test("reading outside content stops further steps", async ({ page }) => {
     await page.goto("/purser?c=new");
-    await composer(page).fill("Draft a reply to the latest email from Al Noor");
+    await composer(page).fill("Draft a reply to the latest email from Demo Noor");
     await composer(page).press("Enter");
     await expect(page.getByText(/read messages or documents from outside the company/).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Review in Approvals/ })).toHaveCount(0);
@@ -100,10 +100,10 @@ test.describe("Purser (AI-01)", () => {
     await page.goto("/purser");
     await expect(composer(page)).toBeVisible();
     const history = await openHistory(page);
-    await expect(history.getByRole("link", { name: /Remind Al Noor about EXP-0421/ })).toBeVisible();
+    await expect(history.getByRole("link", { name: /Remind Demo Noor about EXP-0421/ })).toBeVisible();
     await page.getByRole("searchbox", { name: "Search conversations" }).first().fill("overdue");
     await expect(history.getByRole("link", { name: /Which invoices are overdue/ })).toBeVisible();
-    await expect(history.getByRole("link", { name: /Remind Al Noor/ })).toHaveCount(0);
+    await expect(history.getByRole("link", { name: /Remind Demo Noor/ })).toHaveCount(0);
     await history.getByRole("link", { name: /Which invoices are overdue/ }).click();
     await page.getByRole("button", { name: "Conversation actions" }).first().click();
     await page.getByRole("menuitem", { name: "Archive conversation" }).click();
@@ -116,7 +116,7 @@ test.describe("Purser (AI-01)", () => {
   test("phone: history is its own screen and a conversation opens full screen", async ({ page }) => {
     test.skip(!isPhone(page), "phone layout");
     await page.goto("/purser");
-    await page.getByRole("link", { name: /Remind Al Noor about EXP-0421/ }).click();
+    await page.getByRole("link", { name: /Remind Demo Noor about EXP-0421/ }).click();
     await expect(page).toHaveURL(/c=/);
     await expect(page.getByText("Waiting in Approvals").first()).toBeVisible();
     await expect(composer(page)).toBeVisible();
@@ -173,8 +173,8 @@ test.describe("Voice notes (AIA-02)", () => {
 
   test("a party's note proposes nothing; an owner's note with an open task can't be archived", async ({ page }) => {
     await page.goto("/ai/voice-notes");
-    await page.getByText("Al Noor Trading LLC").first().click();
-    const drawer = page.getByRole("dialog", { name: /Voice note from Al Noor/ });
+    await page.getByText("Demo Noor Trading LLC").first().click();
+    const drawer = page.getByRole("dialog", { name: /Voice note from Demo Noor/ });
     await expect(drawer.getByText(/goes through the inbox like any message/)).toBeVisible();
     await expect(drawer.getByRole("button", { name: "Create task" })).toHaveCount(0);
     await drawer.getByRole("button", { name: "Close" }).first().click();
@@ -290,7 +290,7 @@ test.describe("External systems (AIA-04)", () => {
 
   test("partners: re-approve a changed tool, write tools are never offered, disconnect is blocked by queued messages", async ({ page }) => {
     await page.goto("/settings/external-systems?tab=partners");
-    const atlas = page.getByRole("listitem").filter({ hasText: "Atlas Global Logistics" }).first();
+    const atlas = page.getByRole("listitem").filter({ hasText: "Demo Atlas Global Logistics" }).first();
     await expect(atlas.getByText("Needs review")).toBeVisible();
     await atlas.getByRole("button", { name: "Allow the change" }).click();
     await expect(atlas.getByText("Connected")).toBeVisible();
@@ -323,13 +323,13 @@ test.describe("External systems (AIA-04)", () => {
 
   test("assistants: verify Harbor Lane; Mekong and Sertão can't be verified; filter the log to failures", async ({ page }) => {
     await page.goto("/settings/external-systems?tab=assistants");
-    const harbor = page.getByRole("listitem").filter({ hasText: "Harbor Lane Foods Inc." });
+    const harbor = page.getByRole("listitem").filter({ hasText: "Demo Harbor Lane Foods Inc." });
     await harbor.getByRole("button", { name: "Verify" }).click();
     await expect(harbor.getByText("Verified").first()).toBeVisible();
     const mekong = page.getByRole("listitem").filter({ hasText: "Mekong Spice Co." });
     await expect(mekong.getByRole("button", { name: "Verify" })).toBeDisabled();
     await expect(mekong.getByText("The card isn't served from the party's domain.")).toBeVisible();
-    const sertao = page.getByRole("listitem").filter({ hasText: "Sertão Alimentos Ltda" });
+    const sertao = page.getByRole("listitem").filter({ hasText: "Demo Sertão Alimentos Ltda" });
     await expect(sertao.getByRole("button", { name: "Verify" })).toBeDisabled();
     await page.getByRole("tab", { name: "Activity" }).click();
     await page.getByRole("combobox", { name: "Result" }).click();

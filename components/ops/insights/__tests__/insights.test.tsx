@@ -91,17 +91,17 @@ describe("platform console insights (#263)", () => {
     // the row from the ticket's example: name, country, created, 3/4 active, last active, 5 of 6, credits, used, cost, alert
     const m = data.items.find((x) => x.workspace_id === MERIDIAN.workspace_id)!;
     const mRow = row(MERIDIAN.workspace_id).textContent!;
-    for (const text of ["Meridian Exports Synthetic", "IN", formatOpsDate(m.created_at), "3/4 active", formatOpsDate(m.last_active_at!), "5 of 6", "212.5 credits", "Running low", formatCredits(m.credits_used_range), formatUsd(m.cost_usd_range), "Near zero"])
+    for (const text of ["Demo Exports Synthetic", "IN", formatOpsDate(m.created_at), "3/4 active", formatOpsDate(m.last_active_at!), "5 of 6", "212.5 credits", "Running low", formatCredits(m.credits_used_range), formatUsd(m.cost_usd_range), "Near zero"])
       expect(mRow).toContain(text);
     expect(formatCredits("1287.50")).toBe("1,287.5");
 
     // default sort: last active, newest first; then by name A→Z and back
     expect(rowIds()).toEqual([NORDHAFEN.workspace_id, MERIDIAN.workspace_id, GULF.workspace_id]);
     await user.click(screen.getByRole("button", { name: "Sort by Workspace" }));
-    await waitFor(() => expect(rowIds()).toEqual([GULF.workspace_id, MERIDIAN.workspace_id, NORDHAFEN.workspace_id]));
+    await waitFor(() => expect(rowIds()).toEqual([MERIDIAN.workspace_id, NORDHAFEN.workspace_id, GULF.workspace_id]));
     expect(screen.getByRole("columnheader", { name: /Workspace/ }).getAttribute("aria-sort")).toBe("ascending");
     await user.click(screen.getByRole("button", { name: "Sort by Workspace" }));
-    await waitFor(() => expect(rowIds()).toEqual([NORDHAFEN.workspace_id, MERIDIAN.workspace_id, GULF.workspace_id]));
+    await waitFor(() => expect(rowIds()).toEqual([GULF.workspace_id, NORDHAFEN.workspace_id, MERIDIAN.workspace_id]));
     await user.click(screen.getByRole("button", { name: "Sort by AI cost in range" }));
     const byCost = [...data.items].sort((a, b) => Number(b.cost_usd_range) - Number(a.cost_usd_range)).map((x) => x.workspace_id);
     await waitFor(() => expect(rowIds()).toEqual(byCost));
@@ -134,11 +134,11 @@ describe("platform console insights (#263)", () => {
     await user.click(within(row(MERIDIAN.workspace_id)).getByText("5 of 6", { selector: "span" }));
     const href = `/ops/insights/${MERIDIAN.workspace_id}?from=${r30.from}&to=${r30.to}`;
     expect(push).toHaveBeenCalledWith(href);
-    expect(within(row(MERIDIAN.workspace_id)).getByRole("link", { name: "Open insights for Meridian Exports Synthetic" }).getAttribute("href")).toBe(href);
+    expect(within(row(MERIDIAN.workspace_id)).getByRole("link", { name: "Open insights for Demo Exports Synthetic" }).getAttribute("href")).toBe(href);
     list.unmount();
 
     inConsole(<WorkspaceInsightsScreen workspaceId={MERIDIAN.workspace_id} from={r30.from} to={r30.to} />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" })).toBeTruthy();
     const d = workspaceInsightsMock(MERIDIAN.workspace_id, { from: r30.from, to: r30.to });
     expect(screen.getByText("Plan: growth")).toBeTruthy();
     expect(screen.getByText(`Created ${formatOpsDate(d.workspace.created_at)}`)).toBeTruthy();

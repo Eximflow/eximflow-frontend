@@ -669,7 +669,7 @@
     "revoked": "已撤销发送至 {email} 的邀请",
     "noInvitations": "暂无邀请",
     "emails": "邮箱地址",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "请用逗号、空格或换行分隔。",
     "roleLabel": "角色",
     "parse": {

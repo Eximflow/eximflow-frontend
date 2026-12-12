@@ -30,7 +30,7 @@ function Host({ kind = "party", values = {} as Record<string, string>, onApply =
           return fields;
         }}
       />
-      <button type="button" onClick={() => outcome.saved({ legal_name: "Harborline Imports Inc." })}>
+      <button type="button" onClick={() => outcome.saved({ legal_name: "Demo Harbor Imports Inc." })}>
         save-form
       </button>
     </>
@@ -41,8 +41,8 @@ const draft = (over: object = {}) => ({
   draft_id: DRAFT_ID,
   kind: "party",
   fields: [
-    { path: "legal_name", label: "Legal name", value: "Harborline Imports Inc.", display: null, confidence: 0.97, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "Harborline Imports Inc. · Long Beach, CA", source_label: "Pasted text" }] },
-    { path: "website", label: "Website", value: "harborline.example", display: null, confidence: 0.7, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "www.harborline.example", source_label: "Pasted text" }] },
+    { path: "legal_name", label: "Legal name", value: "Demo Harbor Imports Inc.", display: null, confidence: 0.97, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "Demo Harbor Imports Inc. · Long Beach, CA", source_label: "Pasted text" }] },
+    { path: "website", label: "Website", value: "demo-harbor.example", display: null, confidence: 0.7, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "www.demo-harbor.example", source_label: "Pasted text" }] },
   ],
   missing: [
     { path: "display_name", label: "Display name", reason: "not_stated" },
@@ -69,7 +69,7 @@ async function reviewDialog() {
   return (await screen.findByRole("button", { name: /^(Use \d+ fields?|Choose fields to use)$/ })).closest("dialog") as HTMLElement;
 }
 
-async function draftFromText(text = "Harborline Imports Inc.", first = true) {
+async function draftFromText(text = "Demo Harbor Imports Inc.", first = true) {
   const user = userEvent.setup();
   fireEvent.click(await screen.findByRole("button", { name: "Fill from a document or email" }));
   const dlg = await screen.findByRole("dialog");
@@ -88,7 +88,7 @@ describe("review", () => {
     expect(within(review).getByText("Legal name")).toBeInTheDocument();
     expect(within(review).getByText("97% confident")).toBeInTheDocument();
     expect(within(review).getAllByText("Pasted text").length).toBeGreaterThan(0);
-    expect(within(review).getByText("Harborline Imports Inc. · Long Beach, CA")).toBeInTheDocument();
+    expect(within(review).getByText("Demo Harbor Imports Inc. · Long Beach, CA")).toBeInTheDocument();
     // Low confidence starts unticked.
     expect(within(review).getByRole("checkbox", { name: "Use the suggested Legal name" })).toBeChecked();
     expect(within(review).getByRole("checkbox", { name: "Use the suggested Website" })).not.toBeChecked();
@@ -265,7 +265,7 @@ describe("errors", () => {
     await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ["ai"] }));
     spy.mockClear();
     failWith(409, "ai_feature_disabled", "AI is off");
-    await draftFromText("Harborline Imports Inc.", false);
+    await draftFromText("Demo Harbor Imports Inc.", false);
     await waitFor(() => expect(spy).toHaveBeenCalledWith({ queryKey: ["ai"] }));
   });
 

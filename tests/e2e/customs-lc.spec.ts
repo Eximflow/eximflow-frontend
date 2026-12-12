@@ -137,7 +137,7 @@ test.describe("customs declarations (CUS-01)", () => {
 /* ------------------------------------------------------------------ letters of credit */
 
 test.describe("letters of credit (LC-01…LC-06)", () => {
-  test("register shows balance and countdowns; Al Noor's utilisation is exact", async ({ page }) => {
+  test("register shows balance and countdowns; Demo Noor's utilisation is exact", async ({ page }) => {
     await page.goto("/letters-of-credit");
     await expect(page.getByRole("heading", { name: "Letters of credit" })).toBeVisible();
     await expect(page.getByText("GPB/ILC/26/04417").first()).toBeVisible();
@@ -204,10 +204,10 @@ test.describe("letters of credit (LC-01…LC-06)", () => {
     await expect(page.getByText(/accepted; the terms are updated/)).toBeVisible();
   });
 
-  test("cancelling Al Noor's LC lists the bills drawn under it", async ({ page }) => {
+  test("cancelling Demo Noor's LC lists the bills drawn under it", async ({ page }) => {
     test.skip(isPhone(page), "more menu on desktop");
     await page.goto(`/letters-of-credit/${ID.lcAlNoor}`);
-    await expect(page.getByRole("heading", { name: /AL NOOR/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /DEMO NOOR/ })).toBeVisible();
     await page.getByRole("button", { name: "More actions" }).first().click();
     await page.getByRole("menuitem", { name: /Cancel letter of credit/ }).click();
     const dlg = page.getByRole("dialog", { name: /^Cancel GPB/ });
@@ -314,7 +314,7 @@ test.describe("states, roles and AI off (J, K)", () => {
     await expect(page.getByRole("heading", { name: "Letters of credit" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Add letter of credit" })).toHaveCount(0);
     await page.goto(`/letters-of-credit/${ID.lcAlNoor}`);
-    await expect(page.getByRole("heading", { name: /AL NOOR/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /DEMO NOOR/ })).toBeVisible();
     await expect(page.getByRole("button", { name: /New bank submission/ }).or(page.getByRole("link", { name: /New bank submission/ }))).toHaveCount(0);
     await page.goto("/bank-submissions");
     await expect(page.getByRole("heading", { name: "Bank submissions" })).toBeVisible();

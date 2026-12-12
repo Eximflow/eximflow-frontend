@@ -37,7 +37,7 @@ function cert(signatoryId: string, cn: string, opts: { from: number; to: number;
   serial += 1;
   return {
     signatory_id: signatoryId,
-    subject: `CN=${cn}, O=Meridian Exports Private Limited, C=IN`,
+    subject: `CN=${cn}, O=Demo Exports Private Limited, C=IN`,
     issuer: "CN=Synthetic Demo Signing CA, O=EximFlow Demo",
     serial: serial.toString(16).toUpperCase(),
     not_before: fromNow(opts.from),

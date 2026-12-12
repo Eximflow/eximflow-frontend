@@ -14,7 +14,7 @@ const base = () => test.info().project.use.baseURL ?? "http://localhost:3101";
 /**
  * Sign in as a demo person: the `ef_demo_subject` + `ef_demo_org` cookies (lib/auth/demo-subjects.ts), which the
  * demo session turns into the bearer `fake:<org>:<prefix><person>`. Call before the first `page.goto`.
- * Throws for a person the app would not sign in (today: anyone outside Meridian, until #60), rather than leaving the
+ * Throws for a person the app would not sign in (today: anyone outside Demo, until #60), rather than leaving the
  * test signed out.
  */
 export async function signIn(page: Page, who: { workspace: Workspace; person: Person }): Promise<void> {

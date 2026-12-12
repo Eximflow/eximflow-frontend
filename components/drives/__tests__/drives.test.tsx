@@ -302,15 +302,15 @@ describe("DOC-02 upload dialog: From drive", () => {
     await connectedDrive();
     const spy = vi.spyOn(drivesApi(), "importFile");
     const { onClose } = await openFromDrive();
-    await pick("Customers", "Meridian_PO_4471.pdf");
-    expect(await screen.findByText("Meridian_PO_4471.pdf")).toBeTruthy();
+    await pick("Customers", "Demo_PO_4471.pdf");
+    expect(await screen.findByText("Demo_PO_4471.pdf")).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/Number|number/), { target: { value: "PO-4471" } });
     await waitFor(() => expect((screen.getByRole("button", { name: /Upload|Add/ }) as HTMLButtonElement).disabled).toBe(false));
     fireEvent.click(screen.getAllByRole("button", { name: /^(Upload|Add document|Upload document)$/ }).at(-1)!);
     await waitFor(() => expect(spy).toHaveBeenCalled());
-    expect(spy.mock.calls[0]![0]).toMatchObject({ file_id: "file-po", file_name: "Meridian_PO_4471.pdf", doc_number: "PO-4471", shipment_id: expect.any(String) });
+    expect(spy.mock.calls[0]![0]).toMatchObject({ file_id: "file-po", file_name: "Demo_PO_4471.pdf", doc_number: "PO-4471", shipment_id: expect.any(String) });
     // The document is stored under the drive file's name (the backend would otherwise call it document.pdf).
-    await waitFor(async () => expect((await spy.mock.results[0]!.value).document.original_filename).toBe("Meridian_PO_4471.pdf"));
+    await waitFor(async () => expect((await spy.mock.results[0]!.value).document.original_filename).toBe("Demo_PO_4471.pdf"));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
   });
 

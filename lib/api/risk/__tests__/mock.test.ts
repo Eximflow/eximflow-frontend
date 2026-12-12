@@ -94,7 +94,7 @@ describe("screening mock", () => {
     const pid = PARTY_IDS["busan-textile"];
     expect((await riskApi.listPartyScreenings(pid)).items).toEqual([]);
     const res = await riskApi.runScreening(pid);
-    expect(res).toMatchObject({ party_id: pid, screened_names: ["Busan Textile Co., Ltd."], screened_country: "KR" });
+    expect(res).toMatchObject({ party_id: pid, screened_names: ["Demo Textile Co., Ltd."], screened_country: "KR" });
     expect((await riskApi.listPartyScreenings(pid)).items[0].id).toBe(res.id);
   });
 

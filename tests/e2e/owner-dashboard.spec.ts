@@ -22,7 +22,7 @@ test.describe("owner dashboard", () => {
     await expect(turnover.getByText("EUR 8,000.00", { exact: true })).toBeVisible();
     await expect(turnover.getByText("USD 24,000.00", { exact: true })).toBeVisible();
     await expect(turnover.getByText("≈ INR 27,84,000.00 at listed rates", { exact: true })).toBeVisible();
-    await expect(page.locator('[data-block="top-buyers"]').getByRole("link", { name: "Northwind Trading GmbH", exact: true })).toBeVisible();
+    await expect(page.locator('[data-block="top-buyers"]').getByRole("link", { name: "Demo Northwind GmbH", exact: true })).toBeVisible();
     await expect(page.locator('[data-block="pipeline"]').getByRole("link")).toHaveCount(5);
     await expect(page.locator('[data-block="rates"]').getByRole("heading", { name: "Rates used", exact: true })).toBeVisible();
     await noHorizontalScroll(page);

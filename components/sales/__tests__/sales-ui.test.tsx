@@ -62,7 +62,7 @@ describe("PI paper", () => {
   it("prints the advance from the percentage, rounded once in the order currency", async () => {
     const so = await salesOrdersApi.get("so000000-0000-4000-8000-000000000005");
     const form = { ...proformaForm(so), advance_mode: "pct" as const, advance_pct: "50" };
-    const paper = proformaPaper(so, form, { t, tx: (k) => k, company: { name: "Meridian Exports", country: "IN" } });
+    const paper = proformaPaper(so, form, { t, tx: (k) => k, company: { name: "Demo Exports", country: "IN" } });
     const advance = paper.totals.find((x) => x.label.startsWith("proforma.advancePct"));
     expect(so.total_amount).toBe("43590.00");
     expect(advance?.amount).toBe("21795.00");

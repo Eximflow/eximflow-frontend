@@ -8,7 +8,7 @@ import { aiOff, api, E2eApiError, expect, expectToast, headerAction, signIn, uni
  *
  * One fresh buyer, sales order and shipment per run, built with `api()`; the actions under test go through the UI.
  * Money is asserted as the decimal strings the API returns ("1234.5000"), never by float arithmetic. The proceeds steps
- * are the IN pack's (Meridian): remittance mapping, bank advice + e-BRC, RoDTEP credit. The tests run in order and share
+ * are the IN pack's (Demo): remittance mapping, bank advice + e-BRC, RoDTEP credit. The tests run in order and share
  * that one shipment on purpose (serial mode): each step leaves the state the next one needs, as in the acceptance flow.
  * Only the "close is refused" test builds its own shipment. Finance does the money; closing a shipment needs
  * trade:write, so the owner closes it.

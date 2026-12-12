@@ -165,7 +165,7 @@ function proformaDraft(id: string): AiDraft<ProformaDraftPayload> {
     fields.push({ path: "partial_shipment_allowed", label: "Partial shipments", value: true, current: null, confidence: "0.8", reason: "The order has more than one line and this buyer has accepted part shipments before.", sources: [] });
   }
   if (terms.method === "lc_sight" || terms.method === "lc_usance") {
-    const value = "Beneficiary: Meridian Exports, as on the letterhead. Documents per LC terms; LC to be advised through our bank's correspondent.";
+    const value = "Beneficiary: Demo Exports, as on the letterhead. Documents per LC terms; LC to be advised through our bank's correspondent.";
     payload.notes = so.notes ? `${so.notes}\n${value}` : value;
     fields.push({ path: "notes", label: "Beneficiary details for the LC", value: payload.notes, current: so.notes, confidence: "0.82", reason: "An LC needs the beneficiary exactly as the bank will see it.", sources: [{ label: "Company profile" }] });
   }

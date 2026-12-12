@@ -40,7 +40,7 @@ describe("workspace logic", () => {
     expect(companyGaps(t)).toEqual([]);
     expect(companyGaps({ ...t, legal_name: null, has_logo: false })).toEqual(["legal_name", "logo"]);
     expect(formatAddress(t.registered_address)).toBe("Unit 402, Trade Centre, Bandra Kurla Complex, Mumbai, Maharashtra, 400051, IN");
-    expect(tenantPatch(t, { name: "Meridian Exports", timezone: "Asia/Dubai" })).toEqual({ timezone: "Asia/Dubai" });
+    expect(tenantPatch(t, { name: "Demo Exports", timezone: "Asia/Dubai" })).toEqual({ timezone: "Asia/Dubai" });
   });
   it("checks brand files", () => {
     expect(checkBrandFile("logo", { size: 10, type: "image/gif" })).toMatch(/PNG or JPEG/);
@@ -82,12 +82,12 @@ describe("workspace mock adapter", () => {
   });
   it("schedules deletion after typed confirmation and cancels in the grace period", async () => {
     expect(await m.deletionRequest()).toBeNull();
-    expect((await fails(m.requestDeletion("meridian exports"))).code).toBe("confirmation_mismatch");
-    const d = await m.requestDeletion("Meridian Exports");
+    expect((await fails(m.requestDeletion("demo exports"))).code).toBe("confirmation_mismatch");
+    const d = await m.requestDeletion("Demo Exports");
     expect(d.status).toBe("scheduled");
     expect(graceDaysLeft(d)).toBe(30);
     expect(canCancelDeletion(d)).toBe(true);
-    expect((await fails(m.requestDeletion("Meridian Exports"))).code).toBe("delete_already_scheduled");
+    expect((await fails(m.requestDeletion("Demo Exports"))).code).toBe("delete_already_scheduled");
     expect((await m.cancelDeletion()).status).toBe("cancelled");
     expect(await m.deletionRequest()).toBeNull();
     expect((await fails(m.cancelDeletion())).status).toBe(404);

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * #247 DOC-10 "Reissue out-of-date documents" in mock mode: the seeded draft set "Documents for Al Noor Trading"
+ * #247 DOC-10 "Reissue out-of-date documents" in mock mode: the seeded draft set "Documents for Demo Noor Trading"
  * (EXP-0415) has an out-of-date invoice and packing list. Desktop and phone (390 px). Run through the cloud gate,
  * never on a laptop.
  */
@@ -32,7 +32,7 @@ test.describe("DOC-10 set: out-of-date items and reissue", () => {
     // AC5 asks for 390 px; the phone project is a Pixel 7 (412 px)
     if (test.info().project.name === "phone") await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`/document-sets/${SET_0415}`, { timeout: 120_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "Documents for Al Noor Trading", exact: true })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "Documents for Demo Noor Trading", exact: true })).toBeVisible({ timeout: 60_000 });
     const order = page.getByRole("list", { name: "Order in the merged PDF", exact: true });
     await expect(order).toContainText("Commercial invoice", { timeout: 30_000 });
 

@@ -83,7 +83,7 @@ export function packSeeds(): PackSeed[] {
     {
       id: fixtureId(47, 5),
       code: "meridian.chem-eu",
-      name: "Meridian: chemicals to Europe",
+      name: "Demo: chemicals to Europe",
       description: "Our buyers in Germany and the Netherlands ask for a CoA with every lot.",
       jurisdiction: "EU",
       origin: "custom",

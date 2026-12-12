@@ -167,7 +167,7 @@ describe("broker job and checklist (CUS-02/03)", () => {
     expect(empty).toMatchObject({ exists: false, version: 0, declarations: [] });
     expect((await fails(api.saveJob(sid("sh", 11), { broker_id: PARTY["elbe-forwarding"] }, 1))).kind).toBe("precondition_failed");
     const job = await api.saveJob(sid("sh", 11), { broker_id: PARTY["elbe-forwarding"], broker_job_ref: "ELF-1", charges: [{ description: "Agency", currency: "EUR", amount: 65, tax_amount: "12.35" }], documents_sent: [] }, 0);
-    expect(job).toMatchObject({ exists: true, version: 1, broker_name: "Elbe Logistics & Forwarding GmbH", charge_totals: [{ currency: "EUR", amount: "65.00", tax_amount: "12.35" }] });
+    expect(job).toMatchObject({ exists: true, version: 1, broker_name: "Demo Elbe Logistics & Forwarding GmbH", charge_totals: [{ currency: "EUR", amount: "65.00", tax_amount: "12.35" }] });
   });
 
   it("checks the broker and the documents", async () => {

@@ -101,10 +101,10 @@ test.describe("company and registrations (SET-02, SET-03)", () => {
     await legal.fill("");
     await page.getByRole("button", { name: /Save/ }).last().click();
     await expect(page.getByRole("alert").first()).toBeVisible();
-    await legal.fill("Meridian Exports Private Limited");
-    await page.getByRole("textbox", { name: /Trade name/ }).fill("Meridian Global");
+    await legal.fill("Demo Exports Private Limited");
+    await page.getByRole("textbox", { name: /Trade name/ }).fill("Demo Global");
     await page.keyboard.press("ControlOrMeta+Enter");
-    await expect(page.getByText("Meridian Global").first()).toBeVisible();
+    await expect(page.getByText("Demo Global").first()).toBeVisible();
   });
 
   test("checks registration numbers from the pack and fills in by pack", async ({ page }) => {
@@ -135,7 +135,7 @@ test.describe("bank accounts (SET-04)", () => {
     const d = page.getByRole("dialog", { name: "Add bank account" });
     await d.getByRole("textbox", { name: "Account name" }).fill("Emirates NBD AED");
     await d.getByRole("textbox", { name: "Bank", exact: true }).fill("Emirates NBD");
-    await d.getByRole("textbox", { name: "Account holder" }).fill("Meridian Exports FZE");
+    await d.getByRole("textbox", { name: "Account holder" }).fill("Demo Exports FZE");
     await d.getByRole("textbox", { name: "Account number" }).fill("12");
     await d.getByRole("button", { name: "Add account" }).click();
     await expect(d.getByRole("alert").first()).toBeVisible();
@@ -155,10 +155,10 @@ test.describe("users and roles (SET-06, SET-07, SET-08)", () => {
     await page.goto("/settings/users");
     await page.getByRole("button", { name: "Invite people" }).click();
     const d = page.getByRole("dialog", { name: "Invite people" });
-    await d.getByRole("textbox", { name: "Email addresses" }).fill("lena@rhein.example, rafael@santos.example; asha@meridian-exports.example\nnot-an-email");
+    await d.getByRole("textbox", { name: "Email addresses" }).fill("lena@rhein.example, rafael@santos.example; asha@demo-exports.example\nnot-an-email");
     await expect(d.getByText(/2 new addresses will be invited/)).toBeVisible();
     await expect(d.getByText(/Not email addresses: not-an-email/)).toBeVisible();
-    await expect(d.getByText(/Already members: asha@meridian-exports.example/)).toBeVisible();
+    await expect(d.getByText(/Already members: asha@demo-exports.example/)).toBeVisible();
     await d.getByRole("button", { name: "Send 2 invitations" }).click();
     await toast(page, /2 invitations sent/);
     await expect(page).toHaveURL(/tab=invitations/);
@@ -413,9 +413,9 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await page.getByRole("button", { name: "Delete this workspace" }).click();
     const d = page.getByRole("dialog", { name: "Delete this workspace" }).or(page.getByRole("alertdialog", { name: "Delete this workspace" }));
     const go = d.getByRole("button", { name: "Schedule deletion" });
-    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("meridian exports");
+    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("demo exports");
     await expect(go).toBeDisabled();
-    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("Meridian Exports");
+    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("Demo Exports");
     await expect(go).toBeEnabled();
     await page.keyboard.press("Escape");
   });

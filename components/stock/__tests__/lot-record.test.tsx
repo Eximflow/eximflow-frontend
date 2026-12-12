@@ -28,7 +28,7 @@ function stubHttp(detail: typeof schemaDetail) {
       const url = String(u);
       if (/\/lots\/[^/?]+(\?|$)/.test(url)) return json(detail);
       if (url.includes("/locations")) return json({ items: [schemaLocation], next_cursor: null });
-      if (/\/me(\?|$)/.test(url)) return json({ user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Meridian", legal_name: "Meridian" } });
+      if (/\/me(\?|$)/.test(url)) return json({ user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Demo", legal_name: "Demo" } });
       return json({ items: [], next_cursor: null });
     }),
   );

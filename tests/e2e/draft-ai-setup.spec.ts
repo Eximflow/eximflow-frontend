@@ -73,15 +73,15 @@ function suite(label: string) {
       await expect(drawer).toBeVisible();
       await drawer.getByRole("textbox", { name: /^Legal name/ }).fill("");
       await drawer.getByRole("textbox", { name: /^Trade name/ }).fill("");
-      const review = await draftFromText(page, drawer.getByRole("button", { name: "Draft with AI", exact: true }), "Harbour Spice Exports Private Limited, Plot 14, GIDC Estate, Vadodara 390010");
+      const review = await draftFromText(page, drawer.getByRole("button", { name: "Draft with AI", exact: true }), "Demo Harbour Spice Exports Private Limited, Plot 14, GIDC Estate, Vadodara 390010");
       await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
-      await expect(drawer.getByRole("textbox", { name: /^Legal name/ })).toHaveValue("Harbour Spice Exports Private Limited");
-      await expect(drawer.getByRole("textbox", { name: /^Trade name/ })).toHaveValue("Harbour Spice");
+      await expect(drawer.getByRole("textbox", { name: /^Legal name/ })).toHaveValue("Demo Harbour Spice Exports Private Limited");
+      await expect(drawer.getByRole("textbox", { name: /^Trade name/ })).toHaveValue("Demo Harbour Spice");
       await expect(drawer.getByText(/Suggested by AI/).first()).toBeVisible();
       await noHorizontalScroll(page);
       await drawer.getByRole("button", { name: "Save Edit identity", exact: true }).click();
       await expect(drawer).toBeHidden();
-      await expect(page.getByText("Harbour Spice Exports Private Limited").first()).toBeVisible();
+      await expect(page.getByText("Demo Harbour Spice Exports Private Limited").first()).toBeVisible();
     });
 
     test("Draft with AI in the address drawer fills the address parts", async ({ page }) => {

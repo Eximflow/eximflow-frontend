@@ -34,7 +34,7 @@ function renderProforma(v: FormValues, version: number, locked: boolean): string
   </style></head><body>
   <div class="stamp">${locked ? "FINAL" : "DRAFT"} · v${version}</div>
   <h1>PROFORMA INVOICE</h1><div class="muted">PI-26-0142 · ${esc(v.doc_date)}</div>
-  <div class="grid"><div><div class="k">Seller</div><b>Meridian Exports Pvt Ltd</b><br>Plot 14, MIDC, Navi Mumbai, India</div>
+  <div class="grid"><div><div class="k">Seller</div><b>Demo Exports Pvt Ltd</b><br>Plot 14, MIDC, Navi Mumbai, India</div>
   <div><div class="k">Buyer</div><b>${esc(v.buyer)}</b><br>${esc(v.buyer_address)}</div></div>
   <div class="grid"><div><div class="k">Terms</div>${esc(v.incoterm)} · ${esc(v.payment_terms)}</div><div><div class="k">Validity</div>${esc(v.valid_days)} days</div></div>
   <table><thead><tr><th>Description</th><th>HS</th><th class="r">Quantity</th><th class="r">Unit price</th><th class="r">Amount (USD)</th></tr></thead><tbody>
@@ -47,7 +47,7 @@ function renderProforma(v: FormValues, version: number, locked: boolean): string
 }
 
 const INITIAL: FormValues = {
-  buyer: "Rhein Chemie GmbH",
+  buyer: "Demo Chemie GmbH",
   buyer_address: "Am Sandtorkai 7, 20457 Hamburg, Germany",
   doc_date: "2026-12-02",
   incoterm: "CIF Hamburg",

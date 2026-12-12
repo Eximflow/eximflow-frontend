@@ -150,11 +150,11 @@ interface CdSeed {
 }
 
 const CD_SEEDS: CdSeed[] = [
-  { n: 1, bill: "4410275", billOffset: -300, customer: "rhein-chemie", name: "Rhein Chemie Handels GmbH", bank: "6390005000009", due: -276, basis: "invoice_date", amounts: [amt("USD", "18355.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 0 },
-  { n: 2, bill: "4410390", billOffset: -120, customer: "al-noor", name: "Al Noor Foodstuff Trading LLC", bank: "6390007000011", due: -45, basis: "extension", amounts: [amt("USD", "9400.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 2 },
-  { n: 3, bill: "4410560", billOffset: -80, customer: "veldhuis", name: "Veldhuis Pharma B.V.", bank: "6390005000009", due: 9, basis: "realisation_record", amounts: [amt("USD", "20000.0000", "12000.0000"), amt("EUR", "6500.0000", "0.0000")], steps: ["done", "done", "partial"], missing: "payment_received", next: "collect_payment", nextStage: null, rec: 1 },
-  { n: 4, bill: "4410981", billOffset: -50, customer: "rhein-chemie", name: "Rhein Chemie Handels GmbH", bank: "6390005000009", due: 221, basis: "invoice_date", amounts: [amt("USD", "12000.0000", "12000.0000", "12000.0000")], steps: ["done", "done", "done", "missing"], missing: "bank_advice", next: "get_bank_advice", nextStage: "bank_advice" },
-  { n: 5, bill: "4411002", billOffset: -3, customer: "al-noor", name: "Al Noor Foodstuff Trading LLC", bank: "6390007000011", due: null, basis: null, amounts: [], steps: ["done", "missing"], missing: "invoice", next: "add_invoice", nextStage: null },
+  { n: 1, bill: "4410275", billOffset: -300, customer: "rhein-chemie", name: "Demo Chemie Handels GmbH", bank: "6390005000009", due: -276, basis: "invoice_date", amounts: [amt("USD", "18355.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 0 },
+  { n: 2, bill: "4410390", billOffset: -120, customer: "al-noor", name: "Demo Noor Foodstuff Trading LLC", bank: "6390007000011", due: -45, basis: "extension", amounts: [amt("USD", "9400.0000", "0.0000")], steps: ["done", "done", "missing"], missing: "payment_received", next: "request_extension", nextStage: null, rec: 2 },
+  { n: 3, bill: "4410560", billOffset: -80, customer: "veldhuis", name: "Demo Pharma B.V.", bank: "6390005000009", due: 9, basis: "realisation_record", amounts: [amt("USD", "20000.0000", "12000.0000"), amt("EUR", "6500.0000", "0.0000")], steps: ["done", "done", "partial"], missing: "payment_received", next: "collect_payment", nextStage: null, rec: 1 },
+  { n: 4, bill: "4410981", billOffset: -50, customer: "rhein-chemie", name: "Demo Chemie Handels GmbH", bank: "6390005000009", due: 221, basis: "invoice_date", amounts: [amt("USD", "12000.0000", "12000.0000", "12000.0000")], steps: ["done", "done", "done", "missing"], missing: "bank_advice", next: "get_bank_advice", nextStage: "bank_advice" },
+  { n: 5, bill: "4411002", billOffset: -3, customer: "al-noor", name: "Demo Noor Foodstuff Trading LLC", bank: "6390007000011", due: null, basis: null, amounts: [], steps: ["done", "missing"], missing: "invoice", next: "add_invoice", nextStage: null },
 ];
 
 /** The money mock's open realisation records, in a fixed order: the backing for the drafts that can be created. */
@@ -314,7 +314,7 @@ function closedRow(today: string): ExportProceedsRow {
     bank_confirmation: null,
     shipment_id: cdId(62, 6),
     customer_id: PARTY_IDS["rhein-chemie"],
-    customer_name: "Rhein Chemie Handels GmbH",
+    customer_name: "Demo Chemie Handels GmbH",
     bank_code: "6390005000009",
     shared_shipment: false,
     open: false,

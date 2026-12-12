@@ -58,8 +58,8 @@ function answer(kind: string, fields: unknown[], missing: unknown[] = []): Req[]
 }
 
 const COMPANY_FIELDS = () => [
-  field("legal_name", "Legal name", "Harbour Spice Exports Private Limited", 0.97),
-  field("trade_name", "Trade name", "Harbour Spice", 0.93),
+  field("legal_name", "Legal name", "Demo Harbour Spice Exports Private Limited", 0.97),
+  field("trade_name", "Trade name", "Demo Harbour Spice", 0.93),
   field("registered_address.line1", "Address line 1", "Plot 14, GIDC Estate", 0.95),
   field("registered_address.city", "City", "Vadodara", 0.96),
 ];
@@ -68,7 +68,7 @@ async function sourceDialog(user = userEvent.setup()) {
   fireEvent.click(await screen.findByRole("button", { name: "Draft with AI" }));
   return { user, source: (await screen.findByText(/^Choose what to draft from/)).closest("dialog") as HTMLElement };
 }
-async function draftFromText(text = "Harbour Spice Exports Private Limited, Plot 14, GIDC Estate, Vadodara") {
+async function draftFromText(text = "Demo Harbour Spice Exports Private Limited, Plot 14, GIDC Estate, Vadodara") {
   const { user, source } = await sourceDialog();
   await user.click(within(source).getByRole("radio", { name: "Pasted text" }));
   fireEvent.change(within(source).getByLabelText("Text to draft from"), { target: { value: text } });
@@ -95,26 +95,26 @@ describe("company profile draft", () => {
     const use = await screen.findByRole("button", { name: /^Use \d+ fields?$/ });
     expect(seen).toHaveLength(1);
     // No subject; the pasted letterhead is the source; the address the company already has is sent so it isn't drafted again.
-    expect(seen[0]).toMatchObject({ kind: "company_profile", source: { text: expect.stringContaining("Harbour Spice") }, current: { registered_address: expect.objectContaining({ city: "Mumbai" }) } });
+    expect(seen[0]).toMatchObject({ kind: "company_profile", source: { text: expect.stringContaining("Demo Harbour Spice") }, current: { registered_address: expect.objectContaining({ city: "Mumbai" }) } });
     expect(seen[0].subject).toBeUndefined();
     expect(seen[0].current).not.toHaveProperty("legal_name");
     for (const never of ["name", "country", "base_currency", "timezone", "trade_roles", "signatories"]) expect(seen[0].current).not.toHaveProperty(never);
     fireEvent.click(use);
     // The identity form takes the two names; the address rows belong to the address drawer and are not applied here.
-    await waitFor(() => expect(legal()).toHaveValue("Harbour Spice Exports Private Limited"));
-    expect(trade()).toHaveValue("Harbour Spice");
+    await waitFor(() => expect(legal()).toHaveValue("Demo Harbour Spice Exports Private Limited"));
+    expect(trade()).toHaveValue("Demo Harbour Spice");
     expect(await screen.findByText("2 fields filled by AI")).toBeInTheDocument();
     expect(screen.getAllByText(/Suggested by AI/)).toHaveLength(2);
     // Retyping a drafted field takes its mark away.
     await user.type(trade(), "!");
     await waitFor(() => expect(screen.getAllByText(/Suggested by AI/)).toHaveLength(1));
-    expect((await workspaceApi().get()).legal_name).toBe("Meridian Exports Private Limited");
+    expect((await workspaceApi().get()).legal_name).toBe("Demo Exports Private Limited");
     expect(outcomes).toHaveLength(0);
     // Saving is the person's: it reports kept and changed.
     await user.type(legal(), " Ltd");
     await user.click(within(drawer).getByRole("button", { name: "Save Edit identity" }));
     await waitFor(() => expect(outcomes).toHaveLength(1));
-    expect((await workspaceApi().get()).legal_name).toBe("Harbour Spice Exports Private Limited Ltd");
+    expect((await workspaceApi().get()).legal_name).toBe("Demo Harbour Spice Exports Private Limited Ltd");
     expect(outcomes[0]).toMatchObject({ status: "saved", kept: [], changed: expect.arrayContaining(["legal_name", "trade_name"]) });
   });
 
@@ -147,7 +147,7 @@ describe("company profile draft", () => {
     expect(within(drawer).getByRole("textbox", { name: /^City/ })).toHaveValue("Vadodara");
     // The postal code the company already has is untouched, and the draft was told about it.
     expect(within(drawer).getByRole("textbox", { name: /^Postal code/ })).toHaveValue("400051");
-    expect(seen[0].current).toMatchObject({ registered_address: { postal_code: "400051", region: "Maharashtra" }, legal_name: "Meridian Exports Private Limited" });
+    expect(seen[0].current).toMatchObject({ registered_address: { postal_code: "400051", region: "Maharashtra" }, legal_name: "Demo Exports Private Limited" });
     expect(await screen.findByText("2 fields filled by AI")).toBeInTheDocument();
     // Closing the drawer without saving reports the draft as discarded.
     await user.click(within(drawer).getByRole("button", { name: "Cancel" }));
@@ -262,7 +262,7 @@ describe("gating and errors (company and registration)", () => {
     // A viewer can't edit the company and has no trade:write.
     setCurrentDemo("demo_viewer");
     const viewer = render(<CompanyScreen />, { wrapper: Providers });
-    await screen.findByText(/Meridian Exports Private Limited/);
+    await screen.findByText(/Demo Exports Private Limited/);
     expect(screen.queryByRole("button", { name: "Edit identity" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
     viewer.unmount();

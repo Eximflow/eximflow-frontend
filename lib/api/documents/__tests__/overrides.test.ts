@@ -7,7 +7,7 @@ const base: Record<string, Json> = {
   doc_number: "INV/0409/26",
   doc_date: "2026-12-01",
   master: {
-    consignee_lines: ["TO THE ORDER OF NORDBANK AG", "HAMBURG"],
+    consignee_lines: ["TO THE ORDER OF DEMO NORDBANK AG", "HAMBURG"],
     notify_lines: [],
     payment_terms: "LC at sight",
     customer_po_number: null,
@@ -89,9 +89,9 @@ describe("carried, changes, diff", () => {
 
   it("flattens to leaves (plain lists are one leaf) and diffs two versions field by field", () => {
     const flat = flatten(base);
-    expect(flat["master.consignee_lines"]).toEqual(["TO THE ORDER OF NORDBANK AG", "HAMBURG"]);
+    expect(flat["master.consignee_lines"]).toEqual(["TO THE ORDER OF DEMO NORDBANK AG", "HAMBURG"]);
     expect(flat["master.lines.1.description"]).toBe("Samples");
-    const after = apply(base, { "master.consignee_lines": ["RHEIN CHEMIE"], doc_date: "2026-12-02" });
+    const after = apply(base, { "master.consignee_lines": ["DEMO CHEMIE"], doc_date: "2026-12-02" });
     expect(diff(base, after).map((c) => c.path)).toEqual(["doc_date", "master.consignee_lines"]);
   });
 });

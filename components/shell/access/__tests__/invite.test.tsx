@@ -11,7 +11,7 @@ import { InviteScreen } from "../invite-screen";
 
 const ID = "0193f0c2-7d1e-7c55-9a10-2b7e5d4f8a11";
 const preview = (over: Record<string, unknown> = {}) => ({
-  workspace_name: "Meridian Exports",
+  workspace_name: "Demo Exports",
   workspace_initial: "M",
   workspace_country: "IN",
   role: "operations",
@@ -47,7 +47,7 @@ describe("invitation with Clerk (#10)", () => {
     // pending
     answer({ status: 200, body: preview() });
     let r = renderIn(signedOut(), <InviteScreen token={ID} />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Join Meridian Exports" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Join Demo Exports" })).toBeInTheDocument();
     expect(screen.getByText("As Operations · t***@l***.example")).toBeInTheDocument();
     expect(screen.getByText("Invited by Asha")).toBeInTheDocument();
     expect(screen.getByText(/^Expires /)).toBeInTheDocument();
@@ -189,12 +189,12 @@ describe("invitation when already signed in with Clerk (#10 review)", () => {
 
   it("ac4_signed_in_as_another_account_asks_to_sign_out", async () => {
     clerk.isSignedIn = true;
-    clerk.email = "priya@meridian-exports.example";
+    clerk.email = "priya@demo-exports.example";
     for (const status of ["pending", "accepted"]) {
       answer({ status: 200, body: preview({ status }) });
       nav.params = new URLSearchParams("__clerk_ticket=t&__clerk_status=sign_up");
       const r = renderIn(signedIn(), <InviteScreen token={ID} />);
-      expect(await screen.findByText("You’re signed in as p***@m***.example. This invitation is for t***@l***.example. Sign out to accept it.")).toBeInTheDocument();
+      expect(await screen.findByText("You’re signed in as p***@d***.example. This invitation is for t***@l***.example. Sign out to accept it.")).toBeInTheDocument();
       expect(screen.queryByTestId("clerk-sign-up")).toBeNull();
       await new Promise((ok) => setTimeout(ok, 20));
       expect(nav.router.replace).not.toHaveBeenCalled();
@@ -221,11 +221,11 @@ describe("invitation in demo (#10)", () => {
     stubFetch(() => undefined);
     const demo = session("demo", { status: "signed-out", subject: null });
     renderIn(demo, <InviteScreen token="demo" />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Join Meridian Exports" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { level: 1, name: "Join Demo Exports" })).toBeInTheDocument();
     expect(screen.getByText(/as Operations/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Full name"), { target: { value: "Tomás Ruiz" } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "another long phrase" } });
-    fireEvent.click(screen.getByRole("button", { name: "Join Meridian Exports" }));
+    fireEvent.click(screen.getByRole("button", { name: "Join Demo Exports" }));
     await waitFor(() => expect(nav.router.push).toHaveBeenCalledWith("/"), { timeout: 3000 });
     expect(demo.signInDemo).toHaveBeenCalledWith("demo_ops", "org_demo_meridian");
     expect(calls).toEqual([]);

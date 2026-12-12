@@ -43,7 +43,7 @@ function bill(o: Partial<BankSubmission> = {}): BankSubmission {
     bank_id: "bank",
     bank_name: "Harbour Bank",
     drawee_id: "d",
-    drawee_name: "Teintures de Lyon SAS",
+    drawee_name: "Demo Teintures SAS",
     credit_account_id: "acct",
     credit_account_label: null,
     counterparty_bank: null,
@@ -184,7 +184,7 @@ describe("new bill (BNK-02)", () => {
 
   it("writes the covering letter's content by route", () => {
     const letter = coveringLetter(bill());
-    expect(letter).toMatchObject({ heading: "collection", ref: "BS-26-0001", drawee: "Teintures de Lyon SAS", amount: { amount: "85600.00", currency: "EUR" }, shipments: ["EXP-0390"] });
+    expect(letter).toMatchObject({ heading: "collection", ref: "BS-26-0001", drawee: "Demo Teintures SAS", amount: { amount: "85600.00", currency: "EUR" }, shipments: ["EXP-0390"] });
     expect(letter.instructions).toEqual(["deliver_against_acceptance", "advise_acceptance_and_maturity", "send_by_courier", "charges_for_drawee", "protest_waived", "credit_account"]);
     expect(coveringLetter(bill({ route: "lc", lc_number: "LC-1", credit_account_id: null })).instructions).toEqual(["negotiate_under_lc", "send_by_courier"]);
   });

@@ -79,7 +79,7 @@ export function sortRiskFlags(flags: readonly RiskFlag[]): RiskFlag[] {
 }
 
 /** The other side of the conversation: the first participant that isn't one of our addresses. */
-export function counterpart(t: Pick<ThreadSummary, "participants" | "subject">, ourDomains: readonly string[] = ["meridian-exports.example"]): string {
+export function counterpart(t: Pick<ThreadSummary, "participants" | "subject">, ourDomains: readonly string[] = ["demo-exports.example"]): string {
   const theirs = t.participants.find((p) => !ourDomains.some((d) => p.toLowerCase().endsWith(`@${d}`)));
   return theirs ?? t.participants[0] ?? t.subject ?? "";
 }

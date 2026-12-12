@@ -72,7 +72,7 @@ describe("bank link on SET-04 (#367)", () => {
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByLabelText(/^Account name/), "Standard Chartered (KES)");
     await user.type(within(dialog).getByRole("textbox", { name: /^Bank\s*\*?$/ }), "Standard Chartered Kenya");
-    await user.type(within(dialog).getByLabelText(/^Account holder/), "Meridian Exports Ltd");
+    await user.type(within(dialog).getByLabelText(/^Account holder/), "Demo Exports Ltd");
     await user.type(within(dialog).getByLabelText(/^Account number/), "0102030045670");
     return dialog;
   }

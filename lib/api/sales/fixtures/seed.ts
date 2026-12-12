@@ -1,5 +1,5 @@
 /**
- * Synthetic sales fixtures for the demo workspace (Meridian Exports): enquiries from buyers in a
+ * Synthetic sales fixtures for the demo workspace (Demo Exports): enquiries from buyers in a
  * dozen countries, quotations at every status (with a revision chain, a counter-offer, a margin
  * below the floor, an incomplete CIF draft), and sales orders from draft to closed with proforma
  * invoices, amendments, a short-close, supplier POs and partial shipments. Times are relative to
@@ -167,7 +167,7 @@ const REQUIREMENTS: ReqSpec[] = [
     payment: "50% advance, 50% before shipment", docs: ["Phytosanitary certificate", "Certificate of origin", "Certificate of analysis"],
     notes: "Buyer asks for samples before confirming the cumin.",
     analysis: {
-      customer: ev("Savanna Fresh Foods, Nairobi"),
+      customer: ev("Demo Savanna Fresh Foods, Nairobi"),
       product: ev("turmeric powder and cumin seed"),
       quantity: ev("18 MT turmeric, 6 MT cumin", "0.93"),
       packing: ev("", null, "not_stated"),
@@ -228,7 +228,7 @@ const REQUIREMENTS: ReqSpec[] = [
     n: 13, customer: null, status: "new", source: "phone", receivedAgo: 3 * HOUR,
     lines: [{ product: 7, qty: "30000", unit: "pcs" }],
     incoterm: "CFR", place: "Apapa", currency: "USD", destination: ["NG", "NGAPP"],
-    notes: "Prospect: Lagos Prime Merchants (called in, not yet set up as a customer).",
+    notes: "Prospect: Demo Lagos Prime Merchants (called in, not yet set up as a customer).",
   },
   {
     owner: "demo_sales",
@@ -560,7 +560,7 @@ function analyses(): RequirementAnalysis[] {
       prompt_version: "rfq-analysis@7",
       reason: "Packing and delivery window are not stated; cumin has no target price.",
       fields: {
-        customer: fr("Savanna Fresh Foods Ltd", "0.98", "From: Peter Otieno, Savanna Fresh Foods, Nairobi"),
+        customer: fr("Demo Savanna Fresh Foods Ltd", "0.98", "From: Peter Otieno, Demo Savanna Fresh Foods, Nairobi"),
         product: fr("Turmeric powder; cumin seed", "0.95", "turmeric powder (curcumin 3% min) and machine-cleaned cumin seed"),
         grade: fr("Curcumin 3% min", "0.91", "curcumin 3% min"),
         quantity: fr("18,000 kg; 6,000 kg", "0.93", "18 MT turmeric and 6 MT cumin"),
@@ -637,7 +637,7 @@ function analyses(): RequirementAnalysis[] {
       prompt_version: "rfq-analysis@6",
       reason: null,
       fields: {
-        customer: fr("Rheinland Haustechnik GmbH", "0.99", "Rheinland Haustechnik GmbH, Einkauf"),
+        customer: fr("Demo Rheinland Haustechnik GmbH", "0.99", "Demo Rheinland Haustechnik GmbH, Einkauf"),
         product: fr("Mixing bowl 24 cm; sauté pan 28 cm", "0.94", "bowls 24 cm and sauté pans 28 cm"),
         quantity: fr("19,000 pcs; 4,000 pcs", "0.97", "19,000 pcs of the 24 cm bowl, 4,000 pans"),
         incoterm: fr("CIF Hamburg", "0.99", "CIF Hamburg please"),

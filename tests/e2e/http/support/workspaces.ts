@@ -2,7 +2,7 @@
  * Demo workspaces and people for the http e2e project, and the fake bearer the backend's fake auth accepts
  * (`fake:<org>:<prefix><person>`, backend `app/seed/demo.py` + `demo_eu.py`).
  *
- * Each seeded workspace names its people with its own subject prefix: Meridian `demo_`, Nordhafen `demo_eu_`.
+ * Each seeded workspace names its people with its own subject prefix: Demo `demo_`, Nordhafen `demo_eu_`.
  * When the app's `DEMO_WORKSPACES` carries the prefix (#60 adds it with the HK/US/AE workspaces), that wins;
  * until then the local table below answers.
  */
@@ -54,7 +54,7 @@ export function fakeToken(workspace: Workspace, person: Person): string {
 /**
  * The `ef_demo_subject` cookie value for a UI sign-in, or an error when the app would not accept it. The app checks
  * that cookie with `isDemoSubject` (proxy.ts, app/layout.tsx, lib/auth/demo-session.tsx), which today knows only
- * Meridian's `demo_<person>` subjects: with any other subject the proxy sends the page to /sign-in and the test would
+ * Demo's `demo_<person>` subjects: with any other subject the proxy sends the page to /sign-in and the test would
  * run signed out. Other workspaces sign in once #60 (or an app change) teaches the app their subjects.
  */
 export function signInSubject(workspace: Workspace, person: Person): string {
@@ -62,7 +62,7 @@ export function signInSubject(workspace: Workspace, person: Person): string {
   if (!isDemoSubject(subject)) {
     throw new Error(
       `signIn: the app does not accept the demo subject "${subject}" (isDemoSubject, lib/auth/demo-subjects.ts), so ` +
-        `it would redirect to /sign-in and the test would run signed out. Only Meridian people can sign in through the ` +
+        `it would redirect to /sign-in and the test would run signed out. Only Demo people can sign in through the ` +
         `UI until #60 adds the other workspaces' subjects; api("${workspace}", "${person}") works against the backend.`,
     );
   }

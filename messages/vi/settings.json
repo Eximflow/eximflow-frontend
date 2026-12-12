@@ -669,7 +669,7 @@
     "revoked": "Đã thu hồi lời mời tới {email}",
     "noInvitations": "Chưa có lời mời nào",
     "emails": "Địa chỉ email",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Phân cách bằng dấu phẩy, dấu cách hoặc xuống dòng.",
     "roleLabel": "Vai trò",
     "parse": {

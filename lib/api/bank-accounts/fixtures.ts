@@ -4,7 +4,7 @@ import type { BankAccount } from "./logic";
 
 const base = { archived_at: null, account_last4: null, bank_address: null, iban: null, intermediary_bank: null, intermediary_swift: null, ad_code: null, refund_account_status: "none", routing_code: null, routing_type: null, masked: false } as const;
 
-/** Meridian Exports' company accounts (synthetic): India home bank, plus accounts abroad. */
+/** Demo Exports' company accounts (synthetic): India home bank, plus accounts abroad. */
 export function bankAccountFixtures(): BankAccount[] {
   return [
     {
@@ -14,7 +14,7 @@ export function bankAccountFixtures(): BankAccount[] {
       kind: "current",
       bank_name: "HDFC Bank",
       bank_address: "Fort Branch, Mumbai 400001",
-      account_holder: "Meridian Exports Private Limited",
+      account_holder: "Demo Exports Private Limited",
       account_number: "50200012345678",
       account_last4: "5678",
       country: "IN",
@@ -34,7 +34,7 @@ export function bankAccountFixtures(): BankAccount[] {
       label: "HDFC EEFC (USD)",
       kind: "eefc",
       bank_name: "HDFC Bank",
-      account_holder: "Meridian Exports Private Limited",
+      account_holder: "Demo Exports Private Limited",
       account_number: "50200098764821",
       account_last4: "4821",
       country: "IN",
@@ -55,7 +55,7 @@ export function bankAccountFixtures(): BankAccount[] {
       kind: "foreign_currency",
       bank_name: "Deutsche Bank",
       bank_address: "Taunusanlage 12, 60325 Frankfurt am Main",
-      account_holder: "Meridian Exports Private Limited",
+      account_holder: "Demo Exports Private Limited",
       iban: "DE89370400440532013000",
       account_last4: "3000",
       account_number: null,
@@ -74,7 +74,7 @@ export function bankAccountFixtures(): BankAccount[] {
       kind: "current",
       bank_name: "Emirates NBD",
       bank_address: "Baniyas Road, Deira, Dubai",
-      account_holder: "Meridian Exports FZE",
+      account_holder: "Demo Exports FZE",
       iban: "AE630330000010123456789",
       account_last4: "6789",
       account_number: null,
@@ -93,7 +93,7 @@ export function bankAccountFixtures(): BankAccount[] {
       kind: "current",
       bank_name: "Citibank N.A.",
       bank_address: "388 Greenwich Street, New York, NY 10013",
-      account_holder: "Meridian Exports Inc.",
+      account_holder: "Demo Exports Inc.",
       account_number: "4930021187",
       account_last4: "1187",
       country: "US",
@@ -112,7 +112,7 @@ export function bankAccountFixtures(): BankAccount[] {
       label: "NatWest (GBP) — closed",
       kind: "current",
       bank_name: "NatWest",
-      account_holder: "Meridian Exports Private Limited",
+      account_holder: "Demo Exports Private Limited",
       iban: "GB29NWBK60161331926819",
       account_last4: "6819",
       account_number: null,

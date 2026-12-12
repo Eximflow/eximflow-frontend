@@ -14,7 +14,7 @@ export type MemorySource = Schema<"MemorySource">;
 export type MemoryDecision = Schema<"MemoryDecision">;
 
 export interface MemoryDisplayFields {
-  /** "Al Noor Foodstuff Trading LLC", "Cumin seeds 99%", "INNSA-DEHAM". */
+  /** "Demo Noor Foodstuff Trading LLC", "Cumin seeds 99%", "INNSA-DEHAM". */
   scope_label?: string | null;
 }
 export type Memory = MemoryRead & MemoryDisplayFields;

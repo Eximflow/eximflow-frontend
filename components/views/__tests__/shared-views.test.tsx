@@ -90,8 +90,8 @@ describe("Combobox", () => {
           value={v}
           onChange={setV}
           options={[
-            { value: "rhein", label: "Rhein Chemie Handel GmbH", hint: "DE" },
-            { value: "busan", label: "Busan Textile Co.", hint: "KR" },
+            { value: "rhein", label: "Demo Chemie Handel GmbH", hint: "DE" },
+            { value: "busan", label: "Demo Textile Co.", hint: "KR" },
           ]}
           create={onCreate ? { label: (q) => `Add “${q}”`, onCreate } : undefined}
         />
@@ -103,11 +103,11 @@ describe("Combobox", () => {
   it("filters as you type and picks with Enter", () => {
     render(<Harness />);
     const input = screen.getByRole("combobox", { name: "Customer" });
-    fireEvent.change(input, { target: { value: "busan" } });
+    fireEvent.change(input, { target: { value: "textile" } });
     expect(screen.getAllByRole("option")).toHaveLength(1);
     fireEvent.keyDown(input, { key: "Enter" });
     expect(screen.getByRole("status", { hidden: true })).toHaveTextContent("busan");
-    expect(input).toHaveValue("Busan Textile Co.");
+    expect(input).toHaveValue("Demo Textile Co.");
   });
 
   it("offers to add a name that isn't in the list", () => {

@@ -47,10 +47,10 @@ test.describe("Platform console workspaces (OPS-06, OPS-07)", () => {
     await expect(rows).toHaveCount(4);
 
     // open one
-    await page.getByRole("link", { name: "Open Meridian Exports Synthetic", exact: true }).click();
+    await page.getByRole("link", { name: "Open Demo Exports Synthetic", exact: true }).click();
     await expect(page).toHaveURL(/\/ops\/workspaces\/0190f0d4-7c1a-7000-a000-000000000001$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic", exact: true })).toBeVisible();
-    await expect(page.getByTestId("ops-workspace-members")).toContainText("anita@meridian.example");
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Exports Synthetic", exact: true })).toBeVisible();
+    await expect(page.getByTestId("ops-workspace-members")).toContainText("anita@demo-exports.example");
     await expect(page.getByTestId("ops-workspace-credits")).toContainText("212.5 credits");
     await expect(page.getByTestId("ops-workspace-cost")).toContainText("$14.21");
     await expect(page.getByRole("link", { name: "Manage credits", exact: true })).toHaveAttribute("href", /\/ops\/workspaces\/0190f0d4-7c1a-7000-a000-000000000001\/credits$/);
@@ -60,13 +60,13 @@ test.describe("Platform console workspaces (OPS-06, OPS-07)", () => {
     // "Manage credits" opens #265's page for the same workspace
     await page.getByRole("link", { name: "Manage credits", exact: true }).click();
     await expect(page).toHaveURL(/\/ops\/workspaces\/0190f0d4-7c1a-7000-a000-000000000001\/credits$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Exports Synthetic", exact: true })).toBeVisible();
   });
 
   test("an operator suspends and resumes, switches AI off and sets limits", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto("/ops/workspaces/0190f0d4-7c1a-7000-a000-000000000001");
-    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Exports Synthetic", exact: true })).toBeVisible();
 
     // suspend needs a reason
     await page.getByRole("button", { name: "Suspend", exact: true }).click();
@@ -76,14 +76,14 @@ test.describe("Platform console workspaces (OPS-06, OPS-07)", () => {
     await expect(dialog.getByText("Enter a reason.")).toBeVisible();
     await dialog.getByRole("textbox", { name: /^Reason \(internal\)/ }).fill("Chargeback dispute");
     await dialog.getByRole("button", { name: "Suspend", exact: true }).click();
-    await expect(page.getByText("Meridian Exports Synthetic suspended.")).toBeVisible();
+    await expect(page.getByText("Demo Exports Synthetic suspended.")).toBeVisible();
     await expect(page.getByTestId("ops-workspace-summary")).toContainText("Paused by EximFlow since");
     await expect(page.getByText("Reason (internal): Chargeback dispute")).toBeVisible();
 
     // resume
     await page.getByRole("button", { name: "Resume", exact: true }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Resume", exact: true }).click();
-    await expect(page.getByText("Meridian Exports Synthetic resumed.")).toBeVisible();
+    await expect(page.getByText("Demo Exports Synthetic resumed.")).toBeVisible();
     await expect(page.getByRole("button", { name: "Suspend", exact: true })).toBeVisible();
 
     // AI override: chosen features off

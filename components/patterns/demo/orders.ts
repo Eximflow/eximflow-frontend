@@ -2,7 +2,7 @@
 
 /**
  * Synthetic sales orders for the pattern demos (app/(dev)/ui/patterns). Buyers across many countries; the demo
- * company is Meridian Exports (base currency USD). Times are relative to now. Not used by product screens.
+ * company is Demo Exports (base currency USD). Times are relative to now. Not used by product screens.
  */
 import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { createMockStore, mockResponse, DAY, fromNow, dayFromNow, mockError } from "@/lib/api/core";
@@ -56,15 +56,15 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
 };
 
 export const BUYERS = [
-  { id: "pty_rhein", name: "Rhein Chemie GmbH", country: "DE", currency: "EUR", rate: "1.0840" },
-  { id: "pty_gulf", name: "Gulf Polymers LLC", country: "AE", currency: "AED", rate: "0.2723" },
-  { id: "pty_saopaulo", name: "Química São Paulo Ltda", country: "BR", currency: "BRL", rate: "0.1652" },
+  { id: "pty_rhein", name: "Demo Chemie GmbH", country: "DE", currency: "EUR", rate: "1.0840" },
+  { id: "pty_gulf", name: "Demo Gulf Polymers LLC", country: "AE", currency: "AED", rate: "0.2723" },
+  { id: "pty_saopaulo", name: "Demo Química São Paulo Ltda", country: "BR", currency: "BRL", rate: "0.1652" },
   { id: "pty_nairobi", name: "Nairobi Agro Supplies", country: "KE", currency: "USD", rate: "1" },
   { id: "pty_hanoi", name: "Hanoi Textile Dyes JSC", country: "VN", currency: "USD", rate: "1" },
-  { id: "pty_ohio", name: "Lakeside Coatings Inc.", country: "US", currency: "USD", rate: "1" },
-  { id: "pty_rotterdam", name: "Maas Trading B.V.", country: "NL", currency: "EUR", rate: "1.0840" },
+  { id: "pty_ohio", name: "Demo Lakeside Coatings Inc.", country: "US", currency: "USD", rate: "1" },
+  { id: "pty_rotterdam", name: "Demo Maas Trading B.V.", country: "NL", currency: "EUR", rate: "1.0840" },
   { id: "pty_osaka", name: "Kansai Fine Chemicals KK", country: "JP", currency: "JPY", rate: "0.0067" },
-  { id: "pty_lagos", name: "Lekki Industrial Ltd", country: "NG", currency: "USD", rate: "1" },
+  { id: "pty_lagos", name: "Demo Lekki Industrial Ltd", country: "NG", currency: "USD", rate: "1" },
   { id: "pty_izmir", name: "Ege Kimya A.Ş.", country: "TR", currency: "EUR", rate: "1.0840" },
 ] as const;
 

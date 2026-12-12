@@ -58,14 +58,14 @@ afterEach(() => {
 const input: PlanInput = {
   kind: "rolled_container",
   ref: "EXP-0421",
-  buyerName: "Al Noor Trading LLC",
+  buyerName: "Demo Noor Trading LLC",
   carrier: "Oceanic Line",
   plannedEtd: "2026-12-03T00:00:00Z",
   plannedEta: "2026-12-08T00:00:00Z",
   etd: "2026-12-03T00:00:00Z",
   eta: "2026-12-08T00:00:00Z",
   nextSailingEtd: "2026-12-10T00:00:00Z",
-  alternative: { quoteId: "q1", provider: "Kestrel Freight Forwarding", extraCost: "420.00", currency: "USD", delayDays: 2 },
+  alternative: { quoteId: "q1", provider: "Demo Kestrel Freight Forwarding", extraCost: "420.00", currency: "USD", delayDays: 2 },
 };
 
 describe("planner logic", () => {

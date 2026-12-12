@@ -23,22 +23,22 @@ export interface DemoIdentity {
 const uuid = (n: number) => `0190f0d4-7c1a-7000-8000-${String(n).padStart(12, "0")}`;
 
 export const DEMO_IDENTITIES: Record<DemoSubject, DemoIdentity> = {
-  demo_owner: { subject: "demo_owner", userId: uuid(1), name: "Asha Mehta", email: "asha@meridian-exports.example", role: "owner" },
-  demo_admin: { subject: "demo_admin", userId: uuid(2), name: "Vikram Rao", email: "vikram@meridian-exports.example", role: "admin" },
-  demo_ops: { subject: "demo_ops", userId: uuid(3), name: "Priya Nair", email: "priya@meridian-exports.example", role: "operations" },
-  demo_ops2: { subject: "demo_ops2", userId: uuid(4), name: "Rahul Desai", email: "rahul@meridian-exports.example", role: "operations" },
-  demo_sales: { subject: "demo_sales", userId: uuid(5), name: "Kiran Shah", email: "kiran@meridian-exports.example", role: "sales" },
-  demo_purchasing: { subject: "demo_purchasing", userId: uuid(6), name: "Arjun Pillai", email: "arjun@meridian-exports.example", role: "purchasing" },
-  demo_finance: { subject: "demo_finance", userId: uuid(7), name: "Meera Iyer", email: "meera@meridian-exports.example", role: "finance" },
-  demo_viewer: { subject: "demo_viewer", userId: uuid(8), name: "Neha Kulkarni", email: "neha@meridian-exports.example", role: "viewer" },
+  demo_owner: { subject: "demo_owner", userId: uuid(1), name: "Asha Mehta", email: "asha@demo-exports.example", role: "owner" },
+  demo_admin: { subject: "demo_admin", userId: uuid(2), name: "Vikram Rao", email: "vikram@demo-exports.example", role: "admin" },
+  demo_ops: { subject: "demo_ops", userId: uuid(3), name: "Priya Nair", email: "priya@demo-exports.example", role: "operations" },
+  demo_ops2: { subject: "demo_ops2", userId: uuid(4), name: "Rahul Desai", email: "rahul@demo-exports.example", role: "operations" },
+  demo_sales: { subject: "demo_sales", userId: uuid(5), name: "Kiran Shah", email: "kiran@demo-exports.example", role: "sales" },
+  demo_purchasing: { subject: "demo_purchasing", userId: uuid(6), name: "Arjun Pillai", email: "arjun@demo-exports.example", role: "purchasing" },
+  demo_finance: { subject: "demo_finance", userId: uuid(7), name: "Meera Iyer", email: "meera@demo-exports.example", role: "finance" },
+  demo_viewer: { subject: "demo_viewer", userId: uuid(8), name: "Neha Kulkarni", email: "neha@demo-exports.example", role: "viewer" },
 };
 
 export const DEMO_WORKSPACES = [
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, ...DEMO_WORKSPACE_ACCESS.org_demo_meridian, name: "Meridian Exports", legalName: "Meridian Exports Private Limited", fiscalYearStart: 4, tradeRoles: ["exporter"] as readonly string[], slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", ...DEMO_WORKSPACE_ACCESS.org_demo_nordhafen, name: "Nordhafen Handel", legalName: "Nordhafen Handel GmbH", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000003", org: "org_demo_harbourline", ...DEMO_WORKSPACE_ACCESS.org_demo_harbourline, name: "Harbourline Trading", legalName: "Harbourline Trading Ltd", fiscalYearStart: 4, tradeRoles: ["trader"] as readonly string[], slug: "harbourline-trading-demo", country: "HK", timezone: "Asia/Hong_Kong", currency: "HKD", locale: "en-HK" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000004", org: "org_demo_lakeshore", ...DEMO_WORKSPACE_ACCESS.org_demo_lakeshore, name: "Lakeshore Industrial Supply", legalName: "Lakeshore Industrial Supply Inc.", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "lakeshore-industrial-demo", country: "US", timezone: "America/Chicago", currency: "USD", locale: "en-US" },
-  { tenantId: "0190f0d4-7c1a-7000-9000-000000000005", org: "org_demo_gulfgate", ...DEMO_WORKSPACE_ACCESS.org_demo_gulfgate, name: "Gulfgate General Trading", legalName: "Gulfgate General Trading LLC", fiscalYearStart: 1, tradeRoles: ["exporter", "importer"] as readonly string[], slug: "gulfgate-trading-demo", country: "AE", timezone: "Asia/Dubai", currency: "AED", locale: "en-AE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000001", org: DEMO_ORG, ...DEMO_WORKSPACE_ACCESS.org_demo_meridian, name: "Demo Exports", legalName: "Demo Exports Private Limited", fiscalYearStart: 4, tradeRoles: ["exporter"] as readonly string[], slug: "meridian-exports-demo", country: "IN", timezone: "Asia/Kolkata", currency: "INR", locale: "en-IN" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000002", org: "org_demo_nordhafen", ...DEMO_WORKSPACE_ACCESS.org_demo_nordhafen, name: "Demo Handel", legalName: "Demo Handel GmbH", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "nordhafen-handel-demo", country: "DE", timezone: "Europe/Berlin", currency: "EUR", locale: "de-DE" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000003", org: "org_demo_harbourline", ...DEMO_WORKSPACE_ACCESS.org_demo_harbourline, name: "Demo Harbour Trading", legalName: "Demo Harbour Trading Ltd", fiscalYearStart: 4, tradeRoles: ["trader"] as readonly string[], slug: "harbourline-trading-demo", country: "HK", timezone: "Asia/Hong_Kong", currency: "HKD", locale: "en-HK" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000004", org: "org_demo_lakeshore", ...DEMO_WORKSPACE_ACCESS.org_demo_lakeshore, name: "Demo Industrial Supply", legalName: "Demo Industrial Supply Inc.", fiscalYearStart: 1, tradeRoles: ["importer"] as readonly string[], slug: "lakeshore-industrial-demo", country: "US", timezone: "America/Chicago", currency: "USD", locale: "en-US" },
+  { tenantId: "0190f0d4-7c1a-7000-9000-000000000005", org: "org_demo_gulfgate", ...DEMO_WORKSPACE_ACCESS.org_demo_gulfgate, name: "Demo Gulf General Trading", legalName: "Demo Gulf General Trading LLC", fiscalYearStart: 1, tradeRoles: ["exporter", "importer"] as readonly string[], slug: "gulfgate-trading-demo", country: "AE", timezone: "Asia/Dubai", currency: "AED", locale: "en-AE" },
 ] as const;
 
 

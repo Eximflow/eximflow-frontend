@@ -94,7 +94,7 @@ describe("TLY-01 status (AC1)", () => {
     expect(within(status).getByText("Bridge 1.4.2")).toBeTruthy();
     expect(within(status).getByText("TallyPrime 5.1")).toBeTruthy();
     expect(within(status).getAllByText("Online").length).toBeGreaterThan(0);
-    expect(within(status).getByText("Meridian Exports Pvt Ltd (2026-27)")).toBeTruthy();
+    expect(within(status).getByText("Demo Exports Pvt Ltd (2026-27)")).toBeTruthy();
     const fact = (label: string) => within(status).getByText(label).parentElement!.textContent;
     expect(fact("Waiting to send")).toBe("Waiting to send2"); // pending 1 + leased 1
     expect(fact("Needs attention")).toBe("Needs attention2");
@@ -195,7 +195,7 @@ describe("TLY-01 sync log (AC3)", () => {
     expect(within(log).getByText("Replaced by a newer version")).toBeTruthy();
     expect(within(log).getByText("Group 'Export Debtors ' does not exist")).toBeTruthy();
     const failed = rows[3];
-    expect(within(failed).getByRole("link", { name: "Hanseatic Chemie GmbH" }).getAttribute("href")).toContain(fixtures[3].source_id);
+    expect(within(failed).getByRole("link", { name: "Demo Hanseatic Chemie GmbH" }).getAttribute("href")).toContain(fixtures[3].source_id);
     fireEvent.click(within(failed).getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(requests.some((r) => r.method === "POST" && r.path.endsWith(`/sync-log/${fixtures[3].id}/retry`))).toBe(true));
     const retry = requests.find((r) => r.path.endsWith("/retry"))!;
@@ -284,7 +284,7 @@ describe("no access and the Integrations tile (AC5)", () => {
     renderWithProviders(<IntegrationsScreen />);
     const tile = await screen.findByRole("region", { name: "Tally" });
     await within(tile).findByText("Online");
-    expect(within(tile).getByText(/Meridian Exports Pvt Ltd \(2026-27\)/)).toBeTruthy();
+    expect(within(tile).getByText(/Demo Exports Pvt Ltd \(2026-27\)/)).toBeTruthy();
     expect(within(tile).getByText("1 failed")).toBeTruthy();
     expect(within(tile).getByText("2 need a look")).toBeTruthy();
     expect(within(tile).getByRole("link", { name: "Tally settings" }).getAttribute("href")).toBe("/integrations/tally");

@@ -121,7 +121,7 @@ const LATIN_ALLOWED = new Set([
   // Example addresses and placeholders
   "Thu USD – Citi",
   "ban@congty.com",
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   // Loanwords used as-is in Vietnamese UI labels (listed in PR.md glossary proposals)
   "Email",
   "email",

@@ -1,5 +1,5 @@
 /**
- * Mock adapter for outbound webhooks (SET-20, ADR 0147): synthetic subscriptions for Meridian (URLs on
+ * Mock adapter for outbound webhooks (SET-20, ADR 0147): synthetic subscriptions for Demo (URLs on
  * example.com), the backend's rules (permission, If-Match on edits, role within the creator's access, events the
  * role can read, archived/disabled guards, rotation overlap) and a delivery log with payloads and attempts. Secrets
  * are made fresh on create and rotate, returned once and never kept: the table stores only `secret_hint`, like the
@@ -31,7 +31,7 @@ const EVENTS: WebhookEventType[] = [
   { key: "payment.received", label: "A payment received was recorded", requires: "finance:read", sample: { object: obj("payment", "payments", 4), source: "bank_feed" } },
   { key: "approval.decided", label: "An approval was approved or rejected", requires: "trade:read", sample: { object: obj("approval", "approvals", 5), action_type: "send_email", automation: null, status: "approved", decision: "approved" } },
   { key: "goods_receipt.posted", label: "Goods were received against a purchase order", requires: "trade:read", sample: { object: obj("goods_receipt", "goods-receipts", 6), ref: "GRN-2026-0019", purchase_order_id: fixtureId(90, 7), lines: 3 } },
-  { key: "party.created", label: "A party was created", requires: "master:read", sample: { object: obj("party", "parties", 8), legal_name: "Harbourline Trading GmbH", roles: ["customer"] } },
+  { key: "party.created", label: "A party was created", requires: "master:read", sample: { object: obj("party", "parties", 8), legal_name: "Demo Harbour Trading GmbH", roles: ["customer"] } },
   { key: "party.updated", label: "A party was changed", requires: "master:read", sample: { object: obj("party", "parties", 8), fields: ["address", "contacts"] } },
   { key: "quotation.created", label: "A quotation was created", requires: "trade:read", sample: { object: obj("quotation", "quotations", 9), ref: "QT-2026-0231", revision: 1 } },
   { key: "sales_order.created", label: "A sales order was created", requires: "trade:read", sample: { object: obj("sales_order", "sales-orders", 10), ref: "SO-2026-0077" } },
@@ -85,7 +85,7 @@ function row(n: number, url: string, events: string[], actsAs: RoleRef, extra: P
   };
 }
 
-/** Meridian's subscriptions: an ERP feed mid-rotation, a finance feed that auto-disabled, one off by hand, a custom-role one and an archived one. */
+/** Demo's subscriptions: an ERP feed mid-rotation, a finance feed that auto-disabled, one off by hand, a custom-role one and an archived one. */
 function fixtures(): Row[] {
   return [
     row(1, "https://hooks.example.com/eximflow", ["shipment.created", "shipment.track_changed", "document.finalized"], fixedRef("operations"), {

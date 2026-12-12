@@ -30,7 +30,7 @@ export const REGISTRATION_TYPES: Record<string, RegistrationType[]> = {
 
 const base = { archived_at: null, document_id: null, issuer: null, notes: null, scope: null, valid_from: null, valid_to: null, warning: null } as const;
 
-/** Meridian Exports' registrations (synthetic numbers that pass the pack checks). */
+/** Demo Exports' registrations (synthetic numbers that pass the pack checks). */
 export function registrationFixtures(): Omit<Registration, "status" | "days_to_expiry">[] {
   const at = (n: number) => fromNow(-n * DAY);
   return [
@@ -42,7 +42,7 @@ export function registrationFixtures(): Omit<Registration, "status" | "days_to_e
     { ...base, id: fixtureId(41, 6), country: "IN", type_code: "RCMC", type_name: "Registration-cum-Membership Certificate", number: "CHEMEXCIL/RCMC/2024/1187", issuer: "CHEMEXCIL", valid_from: dayFromNow(-600), valid_to: dayFromNow(1225), print_on_documents: false, is_primary: false, created_at: at(600), updated_at: at(600), version: 1 },
     { ...base, id: fixtureId(41, 7), country: "IN", type_code: "AEO", type_name: "Authorised Economic Operator certificate", number: "INAAACM1234C1F201", issuer: "CBIC", scope: "AEO-T1", valid_from: dayFromNow(-1100), valid_to: dayFromNow(-10), print_on_documents: false, is_primary: false, created_at: at(1100), updated_at: at(1100), version: 1 },
     { ...base, id: fixtureId(41, 8), country: "DE", type_code: "EORI", type_name: "EORI number", number: "DE123456789012345", issuer: "Zoll (German customs)", scope: "EU warehouse, Hamburg", print_on_documents: true, is_primary: false, created_at: at(200), updated_at: at(200), version: 1 },
-    { ...base, id: fixtureId(41, 9), country: "AE", type_code: "TRN", type_name: "Tax Registration Number", number: "100123456700003", issuer: "Federal Tax Authority", scope: "Meridian Exports FZE", print_on_documents: true, is_primary: false, created_at: at(120), updated_at: at(120), version: 1 },
+    { ...base, id: fixtureId(41, 9), country: "AE", type_code: "TRN", type_name: "Tax Registration Number", number: "100123456700003", issuer: "Federal Tax Authority", scope: "Demo Exports FZE", print_on_documents: true, is_primary: false, created_at: at(120), updated_at: at(120), version: 1 },
     { ...base, id: fixtureId(41, 10), country: "IN", type_code: "OTHER", type_name: "Other registration", number: "APEDA/RC/2019/0456", issuer: "APEDA", valid_from: dayFromNow(-2000), valid_to: dayFromNow(-200), print_on_documents: false, is_primary: false, archived_at: at(150), created_at: at(2000), updated_at: at(150), version: 3 },
   ];
 }

@@ -4,14 +4,14 @@ import type { DataRequest, Tenant } from "./logic";
 
 export const WORKSPACE_ID = fixtureId(3, 1);
 
-/** Meridian Exports: an Indian specialty-chemicals exporter (synthetic). */
+/** Demo Exports: an Indian specialty-chemicals exporter (synthetic). */
 export function tenantFixture(): Tenant {
   return {
     id: WORKSPACE_ID,
     slug: "meridian-exports",
-    name: "Meridian Exports",
-    legal_name: "Meridian Exports Private Limited",
-    trade_name: "Meridian",
+    name: "Demo Exports",
+    legal_name: "Demo Exports Private Limited",
+    trade_name: "Demo",
     country: "IN",
     base_currency: "INR",
     fiscal_year_start_month: 4,

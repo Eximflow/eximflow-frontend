@@ -63,7 +63,7 @@ const fields: FilterField<R>[] = [
   { id: "owner", label: "Owner", type: "user", value: (r) => r.owner },
   { id: "name", label: "Name", type: "text", value: (r) => r.name },
 ];
-const row: R = { id: "1", status: "booked", value: { amount: "48250.00", currency: "USD" }, due: "2026-12-10", owner: "usr_a", name: "Rhein Chemie GmbH" };
+const row: R = { id: "1", status: "booked", value: { amount: "48250.00", currency: "USD" }, due: "2026-12-10", owner: "usr_a", name: "Demo Chemie GmbH" };
 
 describe("filters", () => {
   it("round-trips clauses through the URL, with awkward values", () => {
@@ -81,7 +81,7 @@ describe("filters", () => {
     expect(matchClause(row, { field: "value", op: "between", values: ["1000", "40000"] }, fields[1])).toBe(false);
     expect(matchClause(row, { field: "due", op: "before", values: ["2026-12-11"] }, fields[2])).toBe(true);
     expect(matchClause(row, { field: "due", op: "between", values: ["2026-12-01", "2026-12-10"] }, fields[2])).toBe(true);
-    expect(matchClause(row, { field: "name", op: "contains", values: ["rhein"] }, fields[4])).toBe(true);
+    expect(matchClause(row, { field: "name", op: "contains", values: ["chemie"] }, fields[4])).toBe(true);
     expect(matchClause({ ...row, due: null }, { field: "due", op: "empty", values: [] }, fields[2])).toBe(true);
   });
   it("resolves 'me' for person fields", () => {

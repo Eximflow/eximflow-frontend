@@ -87,7 +87,7 @@ describe("the dialog", () => {
       return createTemplateFromSample(init.body as never, init.idempotencyKey as string);
     });
     show(<FromSampleDialog type="CI" file={pdf()} pollMs={5} onClose={() => {}} />);
-    fireEvent.change(await screen.findByLabelText("Name (optional)"), { target: { value: "Al Noor invoice" } });
+    fireEvent.change(await screen.findByLabelText("Name (optional)"), { target: { value: "Demo Noor invoice" } });
     fireEvent.click(screen.getByRole("button", { name: "Create template" }));
     await waitFor(() => expect(push).toHaveBeenCalledTimes(1));
     expect(upload).toHaveBeenCalledTimes(1);
@@ -97,7 +97,7 @@ describe("the dialog", () => {
     expect(steps.map((s) => s.textContent)).toEqual(["Uploading", "Preparing pages", "Drafting from your sample"]);
     expect(calls).toHaveLength(1);
     expect(calls[0].key).toMatch(/\S{8,}/);
-    expect(calls[0].body).toMatchObject({ document_type_code: "CI", locale: "en", name: "Al Noor invoice" });
+    expect(calls[0].body).toMatchObject({ document_type_code: "CI", locale: "en", name: "Demo Noor invoice" });
     const url = String(push.mock.calls[0][0]);
     expect(url).toMatch(/^\/settings\/templates\/ci\/design\?template=[^&]+&sample_run=[^&]+$/);
   });
@@ -193,7 +193,7 @@ describe("the dialog", () => {
 describe("publishing a drafted template from the designer", () => {
   async function drafted() {
     const doc = await documentsApi.upload({ file: pdf(), source: "manual" });
-    const run = await createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Al Noor invoice" }, "k");
+    const run = await createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Demo Noor invoice" }, "k");
     query = `template=${run.template!.id}&sample_run=${run.id}`;
     show(<TemplateDesignerScreen type="CI" />);
     await screen.findByRole("button", { name: "Turn on" }, { timeout: 5000 });
@@ -248,7 +248,7 @@ describe("publishing a drafted template from the designer", () => {
     const create = vi.spyOn(documentsApi, "createVariant");
     fireEvent.click(screen.getByRole("button", { name: "Save as buyer variant" }));
     const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getByText("Al Noor invoice")).toBeTruthy();
+    expect(within(dialog).getByText("Demo Noor invoice")).toBeTruthy();
     fireEvent.click(within(dialog).getByRole("combobox", { name: "Buyer" }));
     fireEvent.click((await within(dialog).findAllByRole("option")).find((o) => !o.hasAttribute("aria-disabled") || o.getAttribute("aria-disabled") === "false")!);
     fireEvent.click(within(dialog).getByRole("button", { name: /^Add settings$|^Save settings$|Create/ }));

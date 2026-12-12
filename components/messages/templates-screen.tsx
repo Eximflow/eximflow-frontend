@@ -21,18 +21,18 @@ const RECORD_KINDS: SubjectType[] = ["shipment", "sales_order", "quotation", "in
 /** Synthetic example values for the live preview (one complete record, one with gaps). */
 const SAMPLE_FULL: MergeValues = {
   today: "2026-12-02",
-  company: { name: "Meridian Exports", country: "India" },
-  sender: { name: "Asha Mehta", email: "asha@meridian-exports.example" },
+  company: { name: "Demo Exports", country: "India" },
+  sender: { name: "Asha Mehta", email: "asha@demo-exports.example" },
   contact: { name: "Jonas Becker" },
-  party: { name: "Rhein Chemie Handel GmbH", country: "Germany" },
-  shipment: { ref: "EXP-0418", customer: "Rhein Chemie Handel GmbH", incoterm: "CIF", incoterm_place: "Hamburg", pol: "INNSA", pod: "DEHAM", booking_number: "HLCUBOM2611087", vessel: "Hapag Antwerp Express", voyage: "048W", etd: "2026-12-12", eta: "2027-01-04", containers: "2 × 40HC", bl_number: "HLCUBOM261108712" },
+  party: { name: "Demo Chemie Handel GmbH", country: "Germany" },
+  shipment: { ref: "EXP-0418", customer: "Demo Chemie Handel GmbH", incoterm: "CIF", incoterm_place: "Hamburg", pol: "INNSA", pod: "DEHAM", booking_number: "HLCUBOM2611087", vessel: "Hapag Antwerp Express", voyage: "048W", etd: "2026-12-12", eta: "2027-01-04", containers: "2 × 40HC", bl_number: "HLCUBOM261108712" },
   sales_order: { ref: "SO-26-0231", pi_number: "PI-26-0231", customer_po: "4500-2231", currency: "EUR", total: "48,260.00" },
   quotation: { ref: "QT-26-114", currency: "EUR", total: "51,900.00", valid_until: "2026-12-20" },
   invoice: { ref: "INV-26-0362", currency: "USD", total: "64,200.00", outstanding: "21,400.00", due_date: "2026-11-29" },
   letter_of_credit: { number: "LC-BR-77120", currency: "USD", amount: "186,000.00", expiry_date: "2027-01-31", latest_shipment_date: "2026-12-31" },
   document: { name: "Commercial invoice", number: "CI-26-0418", date: "2026-12-01" },
 };
-const SAMPLE_GAPS: MergeValues = { ...SAMPLE_FULL, shipment: { ref: "EXP-0421", customer: "Busan Textile Co.", pol: "INMAA", pod: "KRPUS" } };
+const SAMPLE_GAPS: MergeValues = { ...SAMPLE_FULL, shipment: { ref: "EXP-0421", customer: "Demo Textile Co.", pol: "INMAA", pod: "KRPUS" } };
 
 interface Draft {
   name: string;

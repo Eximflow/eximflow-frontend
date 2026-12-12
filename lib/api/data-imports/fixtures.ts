@@ -4,7 +4,7 @@ import { parseCsv, proposeMapping, type ImportRecordOfKind } from "./logic";
 
 /** Records that already exist in the demo workspace (duplicates on import). */
 export const EXISTING = {
-  parties: ["hanseatic chemie gmbh|DE", "gulf star trading llc|AE", "andes quimica ltda|BR", "nairobi agro supplies ltd|KE", "saigon pharma jsc|VN"],
+  parties: ["demo hanseatic chemie gmbh|DE", "demo gulf star trading llc|AE", "andes quimica ltda|BR", "nairobi agro supplies ltd|KE", "saigon pharma jsc|VN"],
   products: ["SB-FG-25", "CUM-99-25", "PEG-400-200"],
   contacts: ["katrin.vogel@hanseatic.example"],
 };
@@ -12,13 +12,13 @@ export const EXISTING = {
 /** A parties file in the shape exporters keep in Excel, with a few mistakes to fix (synthetic). */
 export const SAMPLE_PARTIES_CSV = [
   "Company Name,Type,Country,GSTIN / VAT,Contact Person,Email,Mobile,City,Currency,Credit Days",
-  "Rhein Pharma Handel GmbH,Customer,Germany,DE811234567,Jonas Weber,jonas.weber@rheinpharma.example,+49 211 555 0101,Düsseldorf,EUR,60",
-  "Hanseatic Chemie GmbH,Customer,DE,DE300112233,Katrin Vogel,katrin.vogel@hanseatic.example,+49 40 555 0199,Hamburg,EUR,45",
-  "Al Noor Foodstuff Trading LLC,Customer,UAE,100223344500003,Omar Haddad,omar@alnoor.example,+971 4 555 0123,Dubai,USD,30",
+  "Demo Rhein Pharma Handel GmbH,Customer,Germany,DE811234567,Jonas Weber,jonas.weber@rheinpharma.example,+49 211 555 0101,Düsseldorf,EUR,60",
+  "Demo Hanseatic Chemie GmbH,Customer,DE,DE300112233,Katrin Vogel,katrin.vogel@hanseatic.example,+49 40 555 0199,Hamburg,EUR,45",
+  "Demo Noor Foodstuff Trading LLC,Customer,UAE,100223344500003,Omar Haddad,omar@alnoor.example,+971 4 555 0123,Dubai,USD,30",
   "Fazenda Verde Alimentos,Customer,Brasil,,Camila Rocha,camila.rocha@fazendaverde,+55 11 5555 0142,São Paulo,USD,abc",
   "Mekong Packaging Co.,Supplier,Vietnam,0312345678,Tran Minh,minh.tran@mekongpack.example,+84 28 5555 0177,Ho Chi Minh City,VND,30",
   ",Customer,Kenya,P051234567X,Wanjiru Kamau,wanjiru@lakeside.example,+254 20 555 0155,Nairobi,KES,30",
-  "Lakeside Distributors Ltd,Distributor,Atlantis,,,,,,USD,",
+  "Demo Lakeside Distributors Ltd,Distributor,Atlantis,,,,,,USD,",
 ].join("\n");
 
 /** An upload someone left at "match columns" (Continue reopens it). */

@@ -58,9 +58,9 @@ test.describe("Platform console insights (OPS-01, OPS-02)", () => {
     await expect(page.locator('a[aria-label^="Open insights for"]:visible')).toHaveCount(3);
 
     // open a workspace
-    await page.locator('a[aria-label="Open insights for Meridian Exports Synthetic"]:visible').click();
+    await page.locator('a[aria-label="Open insights for Demo Exports Synthetic"]:visible').click();
     await expect(page).toHaveURL(/\/ops\/insights\/[0-9a-f-]+\?from=\d{4}-\d{2}-\d{2}&to=\d{4}-\d{2}-\d{2}$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Exports Synthetic" })).toBeVisible();
     await expect(page.getByTestId("ops-funnel").getByRole("listitem")).toHaveCount(6);
     await expect(page.getByTestId("ops-funnel")).toContainText("Not yet");
     await expect(page.getByTestId("ops-daily")).toContainText("Daily activity");

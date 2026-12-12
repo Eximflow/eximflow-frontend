@@ -53,7 +53,7 @@ describe("claims mock", () => {
   });
 
   it("creates a draft (idempotent), validates, checks the policy kind", async () => {
-    const body = { kind: "quality" as const, direction: "received" as const, title: "Caking in 6 bags", counterparty: { party_id: null, name: "Savanna Agro Supplies Ltd", country: "KE", role: "buyer" as const }, claimed: { amount: "720", currency: "USD" }, incident_date: "2026-11-30" };
+    const body = { kind: "quality" as const, direction: "received" as const, title: "Caking in 6 bags", counterparty: { party_id: null, name: "Demo Savanna Agro Supplies Ltd", country: "KE", role: "buyer" as const }, claimed: { amount: "720", currency: "USD" }, incident_date: "2026-11-30" };
     const a = await claimsApi.create(body, { idempotencyKey: "c-1" });
     const b = await claimsApi.create(body, { idempotencyKey: "c-1" });
     expect(a.id).toBe(b.id);
@@ -134,7 +134,7 @@ describe("claims mock", () => {
   it("records recoveries up to what was paid", async () => {
     const id = ref("CLM-2026-0015");
     expect((await fails(claimsApi.addRecovery(id, { source: "insurer", from_name: "X", amount: { amount: "2500", currency: "USD" }, received_on: "2026-11-01" }))).code).toBe("over_recovery");
-    const r = await claimsApi.addRecovery(id, { source: "insurer", from_name: "Harbourline", amount: { amount: "2400", currency: "USD" }, received_on: "2026-11-01" }, { idempotencyKey: "r1" });
+    const r = await claimsApi.addRecovery(id, { source: "insurer", from_name: "Demo Harbour", amount: { amount: "2400", currency: "USD" }, received_on: "2026-11-01" }, { idempotencyKey: "r1" });
     expect(r.net).toEqual({ amount: "0.00", currency: "USD" });
   });
 

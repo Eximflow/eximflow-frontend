@@ -669,7 +669,7 @@
     "revoked": "Invito a {email} revocato",
     "noInvitations": "Nessun invito ancora",
     "emails": "Indirizzi e-mail",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Separi con virgole, spazi o a capo.",
     "roleLabel": "Ruolo",
     "parse": {

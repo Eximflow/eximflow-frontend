@@ -133,7 +133,7 @@ export function priceListFixtures(): StoredList[] {
     ),
     list(
       8,
-      { name: "Al Noor rice programme", status: "active", currency: "USD", incoterm: "CFR", incoterm_place: "Jebel Ali", valid_from: dayFromNow(-10), valid_to: dayFromNow(80), buyer_ids: [alNoor.id], countries: [] },
+      { name: "Demo Noor rice programme", status: "active", currency: "USD", incoterm: "CFR", incoterm_place: "Jebel Ali", valid_from: dayFromNow(-10), valid_to: dayFromNow(80), buyer_ids: [alNoor.id], countries: [] },
       [line(6, "1.1700", { packing_id: packId(8), moq: "50000" })],
       12,
     ),

@@ -102,7 +102,7 @@ describe("inbox rules (pure)", () => {
     expect(riskTone("lookalike_domain")).toBe("block");
     const row = toRowView(T(5).detail);
     expect(row).toMatchObject({ held: true, risk: { flag: "bank_detail_change", tone: "block" }, link: "needs_linking", from: "financeiro@portosantos-bombas.example" });
-    expect(counterpart({ participants: ["asha@meridian-exports.example", "x@buyer.example"], subject: null })).toBe("x@buyer.example");
+    expect(counterpart({ participants: ["asha@demo-exports.example", "x@buyer.example"], subject: null })).toBe("x@buyer.example");
   });
 
   it("guards links, replies and AI drafts", () => {
@@ -214,7 +214,7 @@ describe("inbox (mock adapter)", () => {
     expect((await inboxApi.analysis(id)).link_status).toBe("linked");
     const ignored = await inboxApi.linkThread(id, { ignore: true });
     expect(ignored).toMatchObject({ link_status: "ignored", order_id: null });
-    expect((await inboxApi.linkTargets("busan")).map((x) => x.label)).toEqual(["EXP-0409"]);
+    expect((await inboxApi.linkTargets("demo textile")).map((x) => x.label)).toEqual(["EXP-0409"]);
   });
 
   it("serves the smart-inbox card only with the feature on, and 404 before AI read it", async () => {

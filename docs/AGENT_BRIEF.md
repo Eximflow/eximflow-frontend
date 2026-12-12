@@ -29,6 +29,7 @@ You build ONE GitHub issue (written to `docs/agents/TICKET_STANDARD.md`). The is
 - Vitest + Testing Library in `__tests__/`: adapters (http + mock agree), logic, hooks, screen states. Name tests after the ACs.
 - Add the Playwright spec your ticket names and run it through the cloud gate (`scripts/agents/cloud-gate.sh "<vitest paths>" "<spec>"`), never locally (one Playwright run at a time on this machine).
 - Synthetic data only. Relative times (`fromNow`) in fixtures; never a fixed "now" against relative fixtures.
+- Fixture names (#442): company names in mock worlds and fixtures must be obviously synthetic, never real-looking. Use a "Demo" or "Synthetic" prefix (`Demo Exports Pvt Ltd`, `Demo Chemie GmbH`) or a "(demo)" suffix. Rename only display names: ids, slugs and org keys (`org_demo_meridian`, `rhein-chemie`) stay stable. Real carriers and banks may appear only as reference data, not as demo customers. Tests assert the same names, so rename them together (grep `lib`, `components`, `tests/e2e`, `messages`).
 
 ## What CI runs (#270)
 

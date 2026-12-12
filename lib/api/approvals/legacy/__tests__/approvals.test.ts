@@ -65,14 +65,14 @@ describe("approvals mock", () => {
       document_reference: "EGLV 0904 1187 2215",
       next_version_label: "v3",
       shipment_ref: "EXP-0409",
-      recipient: { name: "BlueWave Logistics", short_name: "BlueWave Logistics", recipient_class: "forwarder" },
+      recipient: { name: "Demo BlueWave Logistics", short_name: "Demo BlueWave Logistics", recipient_class: "forwarder" },
       source_line: "BL draft v2 arrived from Evergreen via BlueWave at 09:12.",
-      corrections: ["Consignee: BUSAN TEXTILE CO., LTD.", "HS code: 5205.23 (not 5205.24)"],
+      corrections: ["Consignee: DEMO TEXTILE CO., LTD.", "HS code: 5205.23 (not 5205.24)"],
       accepted: ["Notify party: HANJIN CUSTOMS SERVICE, BUSAN"],
       dismissed: [],
       confidence: 0.98,
       sender_name: "Priya",
-      company_name: "Meridian Exports",
+      company_name: "Demo Exports",
     };
     const a = createCorrectionRequestMock(input);
     const items = listApprovalsMock().items;
@@ -82,7 +82,7 @@ describe("approvals mock", () => {
     expect(a.title).toBe("Request 2 corrections");
     expect(a.payload).toMatchObject({ kind: "message", subject: "EXP-0409 · BL draft v2 · 2 corrections" });
     if (a.payload.kind === "message") {
-      expect(a.payload.body).toContain("1. Consignee: BUSAN TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)");
+      expect(a.payload.body).toContain("1. Consignee: DEMO TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)");
       expect(a.payload.body).not.toContain("HANJIN");
     }
     expect(a.reasoning.reasoning).toBe("You reviewed the findings: 2 to correct, 1 accepted as is.");

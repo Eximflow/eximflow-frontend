@@ -132,7 +132,7 @@ describe("scrip dialogs in mock mode", () => {
     const onClose = vi.fn();
     render(<ScripActionDialog scrip={s} kind="transfer" onClose={onClose} />, { wrapper: Providers });
     fireEvent.change(screen.getByLabelText(/^Amount/), { target: { value: "10000" } });
-    fireEvent.change(screen.getByLabelText(/^Sold to/), { target: { value: "Coastal Polymers" } });
+    fireEvent.change(screen.getByLabelText(/^Sold to/), { target: { value: "Demo Coastal Polymers" } });
     fireEvent.change(screen.getByLabelText(/^Price received/), { target: { value: "9850" } });
     expect(screen.getByText(/discount 150\.00/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Transfer" }));

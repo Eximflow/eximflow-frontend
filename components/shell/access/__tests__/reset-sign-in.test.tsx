@@ -41,7 +41,7 @@ describe("reset and sign-in continuation with Clerk (#10)", () => {
 
   it("ac6_reset_demo_form_unchanged_and_makes_no_request", async () => {
     renderIn(session("demo", { status: "signed-out", subject: null }), <ResetScreen />);
-    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "asha@meridian-exports.example" } });
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "asha@demo-exports.example" } });
     fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
     expect(await screen.findByRole("heading", { name: "Check your inbox" }, { timeout: 3000 })).toBeInTheDocument();
     expect(calls.some((c) => c.url.includes("/auth/password-resets"))).toBe(false);

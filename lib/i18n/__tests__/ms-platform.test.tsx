@@ -137,10 +137,10 @@ const SAME_ALLOWED = new Set([
   "Xero",
   "Zoho Books",
   "Nhava Sheva",
-  "Rhein Chemie",
+  "Demo Chemie",
   "Arjun",
   // Example addresses in placeholders
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
   "PNG",
   "JPEG",

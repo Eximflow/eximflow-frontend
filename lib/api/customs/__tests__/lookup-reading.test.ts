@@ -11,7 +11,7 @@ const LABELS = { value: "Invoice value", currency: "Currency", port: "Port code"
 
 describe("lookups (mock mode)", () => {
   it("searches shipments by ref or buyer, filtered by direction", async () => {
-    const exports = await searchShipments("al noor", "export");
+    const exports = await searchShipments("demo noor", "export");
     expect(exports.map((s) => s.ref)).toContain("EXP-0418");
     expect(exports.every((s) => s.direction === "export")).toBe(true);
     const imports = await searchShipments("", "import");

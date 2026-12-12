@@ -83,7 +83,7 @@ export const OPEN_TASK_IDS = [fixtureUuid("7a", 501)];
 
 export function voiceNotesFixture(): VoiceNote[] {
   pid = 0;
-  const t1 = "Container two on EXP-0421 was rolled, call Oceanic Line tomorrow morning about the next vessel. Also, Al Noor wants a sortex report on every cumin order from now on. Note for the file: the buyer agreed to a two day delay.";
+  const t1 = "Container two on EXP-0421 was rolled, call Oceanic Line tomorrow morning about the next vessel. Also, Demo Noor wants a sortex report on every cumin order from now on. Note for the file: the buyer agreed to a two day delay.";
   const t2 = "Rheinfeld wale BL draft aaj bhej do, unko Friday tak chahiye. Aur Sahyadri se cargo ready date confirm karo.";
   const t2en = "Send the BL draft to Rheinfeld today, they need it by Friday. And confirm the cargo-ready date with Sahyadri.";
   const t4 = "السلام عليكم، نرجو تأجيل الشحنة EXP-0421 إلى السفينة التالية وإرسال تقرير الفرز.";
@@ -100,7 +100,7 @@ export function voiceNotesFixture(): VoiceNote[] {
       transcript: transcript(t1, 48.6),
       proposals: [
         proposal("task", "Call Oceanic Line about the next vessel for EXP-0421", { due_at: tomorrowMorning(), subject: ship("EXP-0421"), assignee: PEOPLE[0], quote: "call Oceanic Line tomorrow morning about the next vessel", at: [0, 14_000] }),
-        proposal("memory", "Al Noor Trading wants a sortex report on every cumin order", { subject: partyRef(1), confidence: 0.86, quote: "Al Noor wants a sortex report on every cumin order", at: [14_000, 31_000] }),
+        proposal("memory", "Demo Noor Trading wants a sortex report on every cumin order", { subject: partyRef(1), confidence: 0.86, quote: "Demo Noor wants a sortex report on every cumin order", at: [14_000, 31_000] }),
         proposal("record_note", "The buyer agreed to a two-day delay", { subject: ship("EXP-0421"), quote: "the buyer agreed to a two day delay", at: [31_000, 48_600] }),
       ],
     }, 35 * MIN),
@@ -113,8 +113,8 @@ export function voiceNotesFixture(): VoiceNote[] {
       version: 3,
       transcript: transcript(t2, 72.3, { confidence: 0.78, translated_text: t2en }),
       proposals: [
-        proposal("reply_draft", "Email Rheinfeld Chemie the BL draft for EXP-0418 today", { subject: ship("EXP-0418"), quote: "Rheinfeld wale BL draft aaj bhej do", at: [0, 30_000], status: "rejected", decided_at: fromNow(-20 * HOUR), reject_reason: "Already sent from the shipment file." }),
-        proposal("task", "Confirm the cargo-ready date with Sahyadri Agro Producers", { due_at: fromNow(1 * DAY), subject: partyRef(9), assignee: PEOPLE[1], quote: "Sahyadri se cargo ready date confirm karo", at: [30_000, 72_300], status: "accepted", decided_at: fromNow(-20 * HOUR), result: { type: "task", id: OPEN_TASK_IDS[0], label: "Confirm cargo-ready date" } }),
+        proposal("reply_draft", "Email Demo Rheinfeld Chemie the BL draft for EXP-0418 today", { subject: ship("EXP-0418"), quote: "Rheinfeld wale BL draft aaj bhej do", at: [0, 30_000], status: "rejected", decided_at: fromNow(-20 * HOUR), reject_reason: "Already sent from the shipment file." }),
+        proposal("task", "Confirm the cargo-ready date with Demo Sahyadri Agro Producers", { due_at: fromNow(1 * DAY), subject: partyRef(9), assignee: PEOPLE[1], quote: "Sahyadri se cargo ready date confirm karo", at: [30_000, 72_300], status: "accepted", decided_at: fromNow(-20 * HOUR), result: { type: "task", id: OPEN_TASK_IDS[0], label: "Confirm cargo-ready date" } }),
       ],
     }, 22 * HOUR),
     note(3, { origin: "app", language: "es-MX", duration_seconds: "31.0", recorded_by: PEOPLE[2], status: "uploaded", mime_type: "audio/mp4" }, 3 * HOUR),
@@ -148,7 +148,7 @@ export function voiceNotesFixture(): VoiceNote[] {
       subject: partyRef(3),
       status: "reviewed",
       archived_at: fromNow(-10 * DAY),
-      transcript: transcript("Savannah Fresh confirmed the avocado volumes for January. Nothing else to follow up.", 96.2),
+      transcript: transcript("Demo Savannah Fresh confirmed the avocado volumes for January. Nothing else to follow up.", 96.2),
     }, 14 * DAY),
   ];
 }

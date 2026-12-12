@@ -30,7 +30,7 @@ function stub(listed: string[]) {
         const margin = SERVER.find((d) => d.key === "margin")!;
         const values: Record<string, unknown> = {
           shipment: "SHP-2026-0042",
-          buyer: "Hamburg Spice GmbH",
+          buyer: "Demo Hamburg Spice GmbH",
           revenue_base: "120000.00",
           costed_cost_base: "90000.00",
           costed_margin: "25.00",
@@ -101,7 +101,7 @@ describe("P1 routes over the report engine (#159)", () => {
       </Providers>,
     );
     expect((await screen.findAllByText("SHP-2026-0042")).length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Hamburg Spice GmbH").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Demo Hamburg Spice GmbH").length).toBeGreaterThan(0);
     expect(calls.some((p) => p.endsWith("/reports/margin"))).toBe(true);
     expect(screen.queryByText(/columns? hidden for your role/)).not.toBeInTheDocument();
   });

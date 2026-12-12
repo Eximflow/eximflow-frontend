@@ -669,7 +669,7 @@
     "revoked": "Undangan ke {email} dicabut",
     "noInvitations": "Belum ada undangan",
     "emails": "Alamat email",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Pisahkan dengan koma, spasi, atau baris baru.",
     "roleLabel": "Peran",
     "parse": {

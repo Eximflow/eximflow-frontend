@@ -127,7 +127,7 @@ export function mockDraftBody(d: ThreadDetail, instruction: string, signer: stri
   const core = instruction.trim().replace(/\s+/g, " ");
   const sentence = core ? core[0].toUpperCase() + core.slice(1) + (/[.!?]$/.test(core) ? "" : ".") : "Thank you for your message. We will come back to you shortly.";
   if (d.channel === "whatsapp" || d.channel === "whatsapp_member") return `${first ? `Hi ${first}, ` : ""}${sentence}`;
-  return `${first ? `Dear ${first},` : "Hello,"}\n\n${sentence}\n\nBest regards,\n${signer}\nMeridian Exports`;
+  return `${first ? `Dear ${first},` : "Hello,"}\n\n${sentence}\n\nBest regards,\n${signer}\nDemo Exports`;
 }
 
 export const inboxMock: InboxApi = {

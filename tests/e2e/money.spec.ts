@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Money (group L) and proceeds, refunds and incentives (group M) in mock mode. Every page load starts from the
- * same synthetic workspace (Meridian Exports, India pack, buyers in DE, AE, BR, KE, VN, US, GB, JP), so each
+ * same synthetic workspace (Demo Exports, India pack, buyers in DE, AE, BR, KE, VN, US, GB, JP), so each
  * test drives its own flow. Desktop covers the acceptance flows (keyboard for the main actions); phone checks
  * cards, sheets and overflow.
  */
@@ -82,7 +82,7 @@ test.describe("invoices (INV-01…03)", () => {
 
     await page.getByRole("button", { name: "Record payment" }).click();
     const drawer = page.getByRole("dialog", { name: "Record payment" });
-    await expect(drawer.getByLabel("Payer")).toHaveValue(/Al Noor/);
+    await expect(drawer.getByLabel("Payer")).toHaveValue(/Demo Noor/);
     await drawer.getByRole("button", { name: /^Record .*AED/ }).click();
     const match = page.getByRole("dialog", { name: "Match payment" });
     await expect(match).toBeVisible();
@@ -165,7 +165,7 @@ test.describe("receipts (RCP-01…03)", () => {
   test("undo a match restores the receipt", async ({ page }) => {
     test.skip(isPhone(page), "desktop flow");
     await page.goto("/payments/receipts");
-    await page.getByText("Great Lakes Industrial Supply Inc.").first().click();
+    await page.getByText("Demo Great Lakes Industrial Supply Inc.").first().click();
     const drawer = page.getByRole("dialog").filter({ hasText: "Matched to" });
     await drawer.getByRole("button", { name: "Undo" }).first().click();
     await page.getByRole("dialog", { name: /Undo the match/ }).getByRole("button", { name: "Undo match" }).click();
@@ -190,7 +190,7 @@ test.describe("ageing and reminders (AGE-01, REM-01)", () => {
   test("ageing shows invoice currency with the base line and the rates used", async ({ page }) => {
     await page.goto("/payments/ageing");
     await expect(page.getByRole("heading", { level: 1, name: "Receivables ageing" })).toBeAttached();
-    await expect(page.getByText("Al Noor Trading LLC").filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText("Demo Noor Trading LLC").filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText("INR").filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Rates used" })).toBeVisible();
     await noHorizontalScroll(page);

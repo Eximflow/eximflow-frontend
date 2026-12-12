@@ -79,23 +79,23 @@ describe("IMX-05 review: list (AC1)", () => {
     expect(screen.getByRole("tab", { name: "Registrations 1 to review" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Number series 1 to review" })).toBeInTheDocument();
     // the order: most seen first
-    expect(rows()[0]).toHaveTextContent("Northwind Trading GmbH");
-    const north = rowOf("Northwind Trading GmbH");
+    expect(rows()[0]).toHaveTextContent("Demo Northwind GmbH");
+    const north = rowOf("Demo Northwind GmbH");
     expect(north).toHaveTextContent("Seen in 14 files");
     expect(north).toHaveTextContent("Hamburg, Germany");
     expect(north.querySelector("[data-ai-mark]")).toBeTruthy();
     expect(north).toHaveTextContent("90% confident");
     expect(north).toHaveTextContent("1 warning");
-    const alNoor = rowOf("Al Noor Trading LLC");
+    const alNoor = rowOf("Demo Noor Trading LLC");
     expect(alNoor).toHaveTextContent("From your Tally export");
     expect(alNoor.querySelector("[data-ai-mark]")).toBeNull();
     expect(alNoor).toHaveTextContent("Possible duplicate");
     // the backend names the existing record (BE #1044): its name shows after the colon
-    expect(alNoor).toHaveTextContent("Already in EximFlow: Al Noor Trading L.L.C.");
+    expect(alNoor).toHaveTextContent("Already in EximFlow: Demo Noor Trading L.L.C.");
     expect(alNoor).not.toHaveTextContent("Unnamed record");
     expect(within(alNoor).getByRole("link", { name: "Open record" }).getAttribute("href")).toMatch(/^\/parties\//);
     expect(rowOf("Sunrise Foods")).toHaveTextContent("1 error");
-    expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Read from the document text");
+    expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent("Read from the document text");
     // other kind, other query
     fireEvent.click(kindTab(/Products 4/));
     await screen.findByRole("button", { name: "Review Cotton T-shirts" });
@@ -109,7 +109,7 @@ describe("IMX-05 review: list (AC1)", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: rv.filter.errors }));
     fireEvent.click(screen.getByRole("checkbox", { name: rv.filter.duplicates }));
     await waitFor(() => expect(rows()).toHaveLength(1));
-    expect(rows()[0]).toHaveTextContent("Al Noor Trading LLC");
+    expect(rows()[0]).toHaveTextContent("Demo Noor Trading LLC");
     fireEvent.change(screen.getByLabelText(rv.filter.status), { target: { value: "created" } });
     expect(await screen.findByText(rv.emptyFiltered)).toBeInTheDocument();
   });
@@ -142,7 +142,7 @@ describe("IMX-05 review: list (AC1)", () => {
     const retry = await screen.findByRole("button", { name: "Try again" });
     fail = false;
     fireEvent.click(retry);
-    await screen.findByRole("button", { name: "Review Northwind Trading GmbH" });
+    await screen.findByRole("button", { name: "Review Demo Northwind GmbH" });
   });
 });
 
@@ -163,11 +163,11 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
   it("ac2_detail_fields_and_evidence: every field of the kind with its value, field confidence, issues beside their fields and the quotes with Open file", async () => {
     await readEverything();
     renderWithProviders(<Harness />);
-    const sheet = await openRow("Northwind Trading GmbH");
+    const sheet = await openRow("Demo Northwind GmbH");
     for (const f of ["legal_name", "display_name", "roles", "country", "tax_id", "email", "city", "payment_terms_days", "default_incoterm_place", "notes"]) {
       expect(within(sheet).getByLabelText(rv.fields[f as keyof typeof rv.fields])).toBeInTheDocument();
     }
-    expect(within(sheet).getByLabelText("Legal name")).toHaveValue("Northwind Trading GmbH");
+    expect(within(sheet).getByLabelText("Legal name")).toHaveValue("Demo Northwind GmbH");
     expect(within(sheet).getByLabelText("City")).toHaveValue("Hamburg");
     // 0.5 is under the 0.6 vision cap: highlighted
     expect(within(sheet).getByLabelText("City")).toHaveAttribute("data-low-confidence", "true");
@@ -179,7 +179,7 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
     const quotes = within(sheet).getAllByTestId("proposal-evidence");
     expect(quotes).toHaveLength(2);
     expect(quotes[0]).toHaveTextContent("INV-2025-118.pdf · page 1");
-    expect(quotes[0]).toHaveTextContent("Northwind Trading GmbH");
+    expect(quotes[0]).toHaveTextContent("Demo Northwind GmbH");
     fireEvent.click(within(quotes[0]!).getByRole("button", { name: "Open file" }));
     await waitFor(() => expect(URL.createObjectURL).toHaveBeenCalled());
     // a field in error shows its message beside it
@@ -201,12 +201,12 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
       return proposalsMock.edit(init.path!.onboarding_import_id, init.path!.proposal_id, init.body?.values, init.ifMatch);
     });
     renderWithProviders(<Harness />);
-    const sheet = await openRow("Northwind Trading GmbH");
+    const sheet = await openRow("Demo Northwind GmbH");
     const save = within(sheet).getByRole("button", { name: "Save changes" });
     expect(save).toBeDisabled();
     fireEvent.change(within(sheet).getByLabelText("City"), { target: { value: "Bremen" } });
     fireEvent.change(within(sheet).getByLabelText("Email"), { target: { value: "" } });
-    expect(within(sheet).getByRole("button", { name: "Accept Northwind Trading GmbH" })).toBeDisabled();
+    expect(within(sheet).getByRole("button", { name: "Accept Demo Northwind GmbH" })).toBeDisabled();
     expect(sheet).toHaveTextContent(rv.saveFirst);
     expect(screen.queryByText(rv.action.saved)).toBeNull();
     fireEvent.click(save);
@@ -220,9 +220,9 @@ describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     // the row behind shows the saved value
-    expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Bremen, Germany");
+    expect(rowOf("Demo Northwind GmbH")).toHaveTextContent("Bremen, Germany");
 
-    await openRow("Northwind Trading GmbH");
+    await openRow("Demo Northwind GmbH");
     const refusals: [ReturnType<typeof problem>, string][] = [
       [problem(422, "x", { code: "field_unknown", details: { field: "colour" } }), rv.errors.field_unknown],
       [problem(422, "x", { code: "value_too_long", details: { field: "city" } }), rv.errors.value_too_long],
@@ -274,25 +274,25 @@ describe("IMX-05 review: accept, link, reject (AC4, AC5)", () => {
       return proposalsMock.accept(init.path!.onboarding_import_id, init.path!.proposal_id, init.body?.as_new, init.ifMatch);
     });
     renderWithProviders(<Harness />);
-    await screen.findByRole("button", { name: "Review Northwind Trading GmbH" });
+    await screen.findByRole("button", { name: "Review Demo Northwind GmbH" });
     // plain accept
-    fireEvent.click(within(rowOf("Northwind Trading GmbH")).getByRole("button", { name: "Accept Northwind Trading GmbH" }));
-    await waitFor(() => expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Created"));
-    const link = within(rowOf("Northwind Trading GmbH")).getByRole("link", { name: "Open record" });
+    fireEvent.click(within(rowOf("Demo Northwind GmbH")).getByRole("button", { name: "Accept Demo Northwind GmbH" }));
+    await waitFor(() => expect(rowOf("Demo Northwind GmbH")).toHaveTextContent("Created"));
+    const link = within(rowOf("Demo Northwind GmbH")).getByRole("link", { name: "Open record" });
     expect(link.getAttribute("href")).toMatch(/^\/parties\//);
-    expect(within(rowOf("Northwind Trading GmbH")).queryByRole("button", { name: /Accept|Reject/ })).toBeNull();
+    expect(within(rowOf("Demo Northwind GmbH")).queryByRole("button", { name: /Accept|Reject/ })).toBeNull();
     // duplicate: link
-    const dup = rowOf("Al Noor Trading LLC");
-    expect(within(dup).queryByRole("button", { name: "Accept Al Noor Trading LLC" })).toBeNull();
-    fireEvent.click(within(dup).getByRole("button", { name: "Link Al Noor Trading LLC to the existing record" }));
-    await waitFor(() => expect(rowOf("Al Noor Trading LLC")).toHaveTextContent("Linked"));
+    const dup = rowOf("Demo Noor Trading LLC");
+    expect(within(dup).queryByRole("button", { name: "Accept Demo Noor Trading LLC" })).toBeNull();
+    fireEvent.click(within(dup).getByRole("button", { name: "Link Demo Noor Trading LLC to the existing record" }));
+    await waitFor(() => expect(rowOf("Demo Noor Trading LLC")).toHaveTextContent("Linked"));
     // duplicate: add as new
-    const [seeded] = await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Al Noor Trading FZE", country: "AE" }, duplicate_of: { type: "party", id: "00000058-0000-4000-8000-000000000001", label: "Al Noor Trading LLC" }, occurrences: 6 }]);
+    const [seeded] = await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Demo Noor Trading FZE", country: "AE" }, duplicate_of: { type: "party", id: "00000058-0000-4000-8000-000000000001", label: "Demo Noor Trading LLC" }, occurrences: 6 }]);
     expect(seeded).toBeDefined();
     fireEvent.click(kindTab(/Products/));
     fireEvent.click(await screen.findByRole("tab", { name: /Parties/ }));
-    fireEvent.click(await screen.findByRole("button", { name: "Add Al Noor Trading FZE as new" }));
-    await waitFor(() => expect(rowOf("Al Noor Trading FZE")).toHaveTextContent("Created"));
+    fireEvent.click(await screen.findByRole("button", { name: "Add Demo Noor Trading FZE as new" }));
+    await waitFor(() => expect(rowOf("Demo Noor Trading FZE")).toHaveTextContent("Created"));
     expect(asNew).toEqual([false, false, true]);
     // invalid
     fireEvent.click(within(rowOf("Sunrise Foods")).getByRole("button", { name: "Accept Sunrise Foods" }));
@@ -326,8 +326,8 @@ describe("IMX-05 review: accept, link, reject (AC4, AC5)", () => {
     expect(screen.getByRole("button", { name: "Accept invoice" })).toBeDisabled();
     expect(screen.getByText("Accepting number series needs settings access")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("tab", { name: /Parties/ }));
-    await screen.findByRole("button", { name: "Review Northwind Trading GmbH" });
-    expect(screen.getByRole("button", { name: "Accept Northwind Trading GmbH" })).toBeEnabled();
+    await screen.findByRole("button", { name: "Review Demo Northwind GmbH" });
+    expect(screen.getByRole("button", { name: "Accept Demo Northwind GmbH" })).toBeEnabled();
     cleanup();
 
     // the UI thinks the person may, the server says no: the same sentence
@@ -355,8 +355,8 @@ describe("IMX-05 review: refusals in words", () => {
       throw problem(422, "The existing record this matches isn't available any more.", { code: "duplicate_not_found" });
     });
     renderWithProviders(<Harness />);
-    fireEvent.click(await screen.findByRole("button", { name: "Link Al Noor Trading LLC to the existing record" }));
-    await waitFor(() => expect(rowOf("Al Noor Trading LLC")).toHaveTextContent(rv.errors.duplicate_not_found));
+    fireEvent.click(await screen.findByRole("button", { name: "Link Demo Noor Trading LLC to the existing record" }));
+    await waitFor(() => expect(rowOf("Demo Noor Trading LLC")).toHaveTextContent(rv.errors.duplicate_not_found));
     cleanup();
     // files still being read, one record proposed, a filter that matches nothing: no reading note under the empty list
     resetSetupMocks();
@@ -380,8 +380,8 @@ describe("IMX-05 review: bulk (AC6)", () => {
       return proposalsMock.decide(path!.onboarding_import_id, body);
     });
     renderWithProviders(<Harness />);
-    await screen.findByRole("button", { name: "Review Northwind Trading GmbH" });
-    for (const name of ["Northwind Trading GmbH", "Al Noor Trading LLC", "Sunrise Foods"]) fireEvent.click(screen.getByRole("checkbox", { name: `Select ${name}` }));
+    await screen.findByRole("button", { name: "Review Demo Northwind GmbH" });
+    for (const name of ["Demo Northwind GmbH", "Demo Noor Trading LLC", "Sunrise Foods"]) fireEvent.click(screen.getByRole("checkbox", { name: `Select ${name}` }));
     const bar = screen.getByTestId("bulk-bar");
     expect(bar).toHaveTextContent("3 selected");
     fireEvent.click(within(bar).getByRole("button", { name: "Accept selected" }));
@@ -391,8 +391,8 @@ describe("IMX-05 review: bulk (AC6)", () => {
     expect(calls[0]!.decision).toBe("accept");
     expect(calls[0]!.as_new).toBe(false);
     expect(calls[0]!.ids).toHaveLength(3);
-    expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Created");
-    expect(rowOf("Al Noor Trading LLC")).toHaveTextContent("Linked");
+    expect(rowOf("Demo Northwind GmbH")).toHaveTextContent("Created");
+    expect(rowOf("Demo Noor Trading LLC")).toHaveTextContent("Linked");
     // the failed row keeps its checkbox, its selection and its error
     const failed = rowOf("Sunrise Foods");
     expect(failed).toHaveTextContent("Country is missing.");
@@ -408,13 +408,13 @@ describe("IMX-05 review: bulk (AC6)", () => {
   it("ac6_bulk_partial_results: a row someone else already decided shows its decided state and leaves the selection", async () => {
     await readEverything();
     renderWithProviders(<Harness />);
-    await screen.findByRole("button", { name: "Review Pacific Rim Imports" });
-    const p = (await callOp("list_onboarding_proposals", { path: { onboarding_import_id: OPEN_BATCH_ID }, query: { kind: "party" } })).items.find((x) => x.values.legal_name === "Pacific Rim Imports")!;
+    await screen.findByRole("button", { name: "Review Demo Pacific Rim Imports" });
+    const p = (await callOp("list_onboarding_proposals", { path: { onboarding_import_id: OPEN_BATCH_ID }, query: { kind: "party" } })).items.find((x) => x.values.legal_name === "Demo Pacific Rim Imports")!;
     await callOp("reject_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: p.id }, ifMatch: 'W/"1"' });
-    fireEvent.click(screen.getByRole("checkbox", { name: "Select Pacific Rim Imports" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Demo Pacific Rim Imports" }));
     fireEvent.click(within(screen.getByTestId("bulk-bar")).getByRole("button", { name: "Accept selected" }));
-    await waitFor(() => expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Rejected"));
-    expect(rowOf("Pacific Rim Imports")).toHaveTextContent(rv.errors.proposal_decided);
+    await waitFor(() => expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent("Rejected"));
+    expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent(rv.errors.proposal_decided);
     expect(screen.getByTestId("bulk-summary")).toHaveTextContent("0 created · 0 linked · 1 need fixing");
     await waitFor(() => expect(screen.getByTestId("bulk-bar")).not.toHaveTextContent("selected"));
   });
@@ -477,13 +477,13 @@ describe("IMX-05 review: finished import (AC7)", () => {
     // finished while the screen was open: the 409 says so and the controls go away
     await resetAndRead();
     renderWithProviders(<Harness />);
-    await screen.findByRole("button", { name: "Review Northwind Trading GmbH" });
+    await screen.findByRole("button", { name: "Review Demo Northwind GmbH" });
     const open = await callOp("get_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID } });
     await callOp("close_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID }, ifMatch: `W/"${open.version}"` });
     await act(async () => {
-      fireEvent.click(within(rowOf("Northwind Trading GmbH")).getByRole("button", { name: "Accept Northwind Trading GmbH" }));
+      fireEvent.click(within(rowOf("Demo Northwind GmbH")).getByRole("button", { name: "Accept Demo Northwind GmbH" }));
     });
-    await waitFor(() => expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("This import is finished"));
+    await waitFor(() => expect(rowOf("Demo Northwind GmbH")).toHaveTextContent("This import is finished"));
     await waitFor(() => expect(screen.queryByRole("button", { name: /^Accept / })).toBeNull());
   });
 });

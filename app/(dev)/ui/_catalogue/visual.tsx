@@ -93,7 +93,7 @@ export function MapSection() {
           title="Vessels and ports this week"
           ports={PORTS}
           vessels={[
-            { id: "v1", name: "Azure Meridian", from: "INNSA", to: "DEHAM", progress: 0.42, label: "EXP-0418" },
+            { id: "v1", name: "Azure Demo", from: "INNSA", to: "DEHAM", progress: 0.42, label: "EXP-0418" },
             { id: "v2", name: "Kestrel Bay", from: "INMUN", to: "AEJEA", progress: 0.8, label: "EXP-0421" },
             { id: "v3", name: "Santos Star", from: "BRSSZ", to: "USLGB", progress: 0.3, label: "IMP-0433", tone: "block" },
             { id: "v4", name: "Coral Wind", from: "SGSIN", to: "KEMBA", progress: 0.6, label: "EXP-0440" },
@@ -128,7 +128,7 @@ export function DocumentsSection() {
   const [active, setActive] = useState<string | null>("incoterm");
   const [fields, setFields] = useState<ExtractedField[]>([
     { key: "number", label: "Invoice number", value: "INV-26-0091", confidence: 0.99, status: "ok", boxId: "number", mono: true },
-    { key: "buyer", label: "Buyer", value: "Rheinfeld Chemie GmbH", confidence: 0.98, status: "ok", boxId: "buyer" },
+    { key: "buyer", label: "Buyer", value: "Demo Rheinfeld Chemie GmbH", confidence: 0.98, status: "ok", boxId: "buyer" },
     { key: "incoterm", label: "Incoterm", value: "CIF Hamburg", confidence: 0.95, status: "ok", boxId: "incoterm" },
     { key: "qty", label: "Net quantity", value: "18.400 MT", confidence: 0.82, boxId: "qty" },
     { key: "total", label: "Total", value: "44,354.00 EUR", confidence: 0.97, status: "mismatch", expected: "42,504.00 EUR (order SO-26-0112)", boxId: "total" },
@@ -147,8 +147,8 @@ export function DocumentsSection() {
           number="INV-26-0091"
           date="28 Nov 2026"
           draft
-          from={{ name: "Meridian Exports Pvt Ltd", lines: ["Plot 14, Sector 5", "Navi Mumbai 400703"], country: "IN" }}
-          to={{ name: "Rheinfeld Chemie GmbH", lines: ["Industriestrasse 22", "68169 Mannheim"], country: "DE" }}
+          from={{ name: "Demo Exports Pvt Ltd", lines: ["Plot 14, Sector 5", "Navi Mumbai 400703"], country: "IN" }}
+          to={{ name: "Demo Rheinfeld Chemie GmbH", lines: ["Industriestrasse 22", "68169 Mannheim"], country: "DE" }}
           meta={[
             { label: "Incoterm", value: "CIF Hamburg" },
             { label: "Ports", value: "INNSA → DEHAM" },

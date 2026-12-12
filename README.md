@@ -10,7 +10,7 @@ cp .env.example .env.local     # mock data by default
 pnpm dev                       # http://localhost:3000
 ```
 
-Node 23+, pnpm 11. You land on Operations as the demo user (Priya Kapoor, owner at Meridian Exports, Asia/Kolkata).
+Node 23+, pnpm 11. You land on Operations as the demo user (Priya Kapoor, owner at Demo Exports, Asia/Kolkata).
 
 | Env var | Default | |
 |---|---|---|

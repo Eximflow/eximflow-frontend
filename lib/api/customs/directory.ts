@@ -74,22 +74,22 @@ const S = (n: number, o: Omit<DirectoryShipment, "id">): DirectoryShipment => ({
 
 /** Shipments other modules own; the mocks here only read them. */
 export const SHIPMENTS: readonly DirectoryShipment[] = [
-  S(1, { ref: "EXP-0418", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Al Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "126450.00", cargo: "Whole cumin seeds, 40 MT", shipped_on: dayFromNow(-6), sales_order_id: sid("so", 2) }),
-  S(2, { ref: "EXP-0431", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Al Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "63225.00", cargo: "Whole cumin seeds, 20 MT", shipped_on: null, sales_order_id: sid("so", 2) }),
-  S(3, { ref: "EXP-0402", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "JP", counterparty: "Naniwa Seimitsu Kabushiki Kaisha", counterparty_country: "JP", port_of_loading: "INNSA", port_of_discharge: "JPUKB", incoterm: "CIF", currency: "JPY", value: "14820000", cargo: "Machined valve bodies, 36 crates", shipped_on: dayFromNow(-24), sales_order_id: sid("so", 3) }),
-  S(4, { ref: "EXP-0377", status: "closed", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Al Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "94800.00", cargo: "Fennel seeds, 30 MT", shipped_on: dayFromNow(-78), sales_order_id: sid("so", 6) }),
-  S(5, { ref: "EXP-0427", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AU", counterparty: "Southern Cross Homewares Pty Ltd", counterparty_country: "AU", port_of_loading: "INNSA", port_of_discharge: "AUMEL", incoterm: "CIF", currency: "AUD", value: "48210.00", cargo: "Cotton terry towels, 9,000 pcs", shipped_on: null, sales_order_id: sid("so", 8) }),
-  S(6, { ref: "EXP-0409", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "KR", counterparty: "Busan Textile Co., Ltd.", counterparty_country: "KR", port_of_loading: "INMAA", port_of_discharge: "KRPUS", incoterm: "CFR", currency: "USD", value: "82500.00", cargo: "Combed cotton yarn 30s, 760 cartons", shipped_on: null, sales_order_id: null }),
-  S(7, { ref: "EXP-0412", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Al Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "47000.00", cargo: "Cumin seeds, machine-cleaned, 15 MT", shipped_on: null, sales_order_id: null }),
-  S(8, { ref: "EXP-0415", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "NL", counterparty: "Veldhuis Pharma B.V.", counterparty_country: "NL", port_of_loading: "INNSA", port_of_discharge: "NLRTM", incoterm: "CIF", currency: "EUR", value: "193400.00", cargo: "Paracetamol API, 12 MT", shipped_on: null, sales_order_id: null }),
-  S(9, { ref: "EXP-0390", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "FR", counterparty: "Teintures de Lyon SAS", counterparty_country: "FR", port_of_loading: "INNSA", port_of_discharge: "FRFOS", incoterm: "CIF", currency: "EUR", value: "85600.00", cargo: "Cotton twill fabric, 310 rolls", shipped_on: dayFromNow(-8), sales_order_id: null }),
-  S(10, { ref: "EXP-0421", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "US", counterparty: "Savannah Auto Parts Inc.", counterparty_country: "US", port_of_loading: "INMUN", port_of_discharge: "USSAV", incoterm: "FOB", currency: "USD", value: "148000.00", cargo: "Forged crankshafts, 32 pallets", shipped_on: dayFromNow(-3), sales_order_id: null }),
-  S(11, { ref: "EXP-0425", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "DE", counterparty: "Rhein Chemie Handels GmbH", counterparty_country: "DE", port_of_loading: "INNSA", port_of_discharge: "DEHAM", incoterm: "FOB", currency: "EUR", value: "108600.00", cargo: "Ethyl acetate, 80 drums (UN 1173)", shipped_on: null, sales_order_id: sid("so", 1) }),
-  S(12, { ref: "IMP-0031", status: "open", trade_direction: "import", origin_country: "CN", destination_country: "IN", counterparty: "Ningbo Haishu Packaging Co., Ltd.", counterparty_country: "CN", port_of_loading: "CNNGB", port_of_discharge: "INNSA", incoterm: "CIF", currency: "USD", value: "18640.00", cargo: "HDPE drums and closures, 2,400 pcs", shipped_on: dayFromNow(-19), sales_order_id: null }),
-  S(13, { ref: "USX-0007", status: "open", trade_direction: "export", origin_country: "US", destination_country: "MX", counterparty: "Distribuidora Química del Valle S.A. de C.V.", counterparty_country: "MX", port_of_loading: "USHOU", port_of_discharge: "MXVER", incoterm: "FCA", currency: "USD", value: "61200.00", cargo: "Isopropyl alcohol, 64 drums (UN 1219)", shipped_on: dayFromNow(-2), sales_order_id: null }),
-  S(14, { ref: "EUX-0012", status: "open", trade_direction: "export", origin_country: "DE", destination_country: "KE", counterparty: "Savanna Fresh Produce Ltd", counterparty_country: "KE", port_of_loading: "DEHAM", port_of_discharge: "KEMBA", incoterm: "CIP", currency: "EUR", value: "39850.00", cargo: "Cold-chain packaging film, 18 pallets", shipped_on: null, sales_order_id: null }),
-  S(15, { ref: "EXP-0435", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "BR", counterparty: "Comercial Paulista de Especiarias Ltda.", counterparty_country: "BR", port_of_loading: "INCOK", port_of_discharge: "BRSSZ", incoterm: "CFR", currency: "USD", value: "72300.00", cargo: "Black pepper, 12 MT", shipped_on: null, sales_order_id: null }),
-  S(17, { ref: "EXP-0351", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "FR", counterparty: "Teintures de Lyon SAS", counterparty_country: "FR", port_of_loading: "INNSA", port_of_discharge: "FRFOS", incoterm: "CIF", currency: "EUR", value: "64250.00", cargo: "Reactive dyes, 9.6 MT", shipped_on: dayFromNow(-72), sales_order_id: null }),
+  S(1, { ref: "EXP-0418", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Demo Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "126450.00", cargo: "Whole cumin seeds, 40 MT", shipped_on: dayFromNow(-6), sales_order_id: sid("so", 2) }),
+  S(2, { ref: "EXP-0431", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Demo Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "63225.00", cargo: "Whole cumin seeds, 20 MT", shipped_on: null, sales_order_id: sid("so", 2) }),
+  S(3, { ref: "EXP-0402", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "JP", counterparty: "Demo Seimitsu Kabushiki Kaisha", counterparty_country: "JP", port_of_loading: "INNSA", port_of_discharge: "JPUKB", incoterm: "CIF", currency: "JPY", value: "14820000", cargo: "Machined valve bodies, 36 crates", shipped_on: dayFromNow(-24), sales_order_id: sid("so", 3) }),
+  S(4, { ref: "EXP-0377", status: "closed", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Demo Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "94800.00", cargo: "Fennel seeds, 30 MT", shipped_on: dayFromNow(-78), sales_order_id: sid("so", 6) }),
+  S(5, { ref: "EXP-0427", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AU", counterparty: "Demo Southern Cross Homewares Pty Ltd", counterparty_country: "AU", port_of_loading: "INNSA", port_of_discharge: "AUMEL", incoterm: "CIF", currency: "AUD", value: "48210.00", cargo: "Cotton terry towels, 9,000 pcs", shipped_on: null, sales_order_id: sid("so", 8) }),
+  S(6, { ref: "EXP-0409", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "KR", counterparty: "Demo Textile Co., Ltd.", counterparty_country: "KR", port_of_loading: "INMAA", port_of_discharge: "KRPUS", incoterm: "CFR", currency: "USD", value: "82500.00", cargo: "Combed cotton yarn 30s, 760 cartons", shipped_on: null, sales_order_id: null }),
+  S(7, { ref: "EXP-0412", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "AE", counterparty: "Demo Noor Foodstuff Trading LLC", counterparty_country: "AE", port_of_loading: "INMUN", port_of_discharge: "AEJEA", incoterm: "CFR", currency: "USD", value: "47000.00", cargo: "Cumin seeds, machine-cleaned, 15 MT", shipped_on: null, sales_order_id: null }),
+  S(8, { ref: "EXP-0415", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "NL", counterparty: "Demo Pharma B.V.", counterparty_country: "NL", port_of_loading: "INNSA", port_of_discharge: "NLRTM", incoterm: "CIF", currency: "EUR", value: "193400.00", cargo: "Paracetamol API, 12 MT", shipped_on: null, sales_order_id: null }),
+  S(9, { ref: "EXP-0390", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "FR", counterparty: "Demo Teintures SAS", counterparty_country: "FR", port_of_loading: "INNSA", port_of_discharge: "FRFOS", incoterm: "CIF", currency: "EUR", value: "85600.00", cargo: "Cotton twill fabric, 310 rolls", shipped_on: dayFromNow(-8), sales_order_id: null }),
+  S(10, { ref: "EXP-0421", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "US", counterparty: "Demo Auto Parts Inc.", counterparty_country: "US", port_of_loading: "INMUN", port_of_discharge: "USSAV", incoterm: "FOB", currency: "USD", value: "148000.00", cargo: "Forged crankshafts, 32 pallets", shipped_on: dayFromNow(-3), sales_order_id: null }),
+  S(11, { ref: "EXP-0425", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "DE", counterparty: "Demo Chemie Handels GmbH", counterparty_country: "DE", port_of_loading: "INNSA", port_of_discharge: "DEHAM", incoterm: "FOB", currency: "EUR", value: "108600.00", cargo: "Ethyl acetate, 80 drums (UN 1173)", shipped_on: null, sales_order_id: sid("so", 1) }),
+  S(12, { ref: "IMP-0031", status: "open", trade_direction: "import", origin_country: "CN", destination_country: "IN", counterparty: "Demo Packaging Co., Ltd.", counterparty_country: "CN", port_of_loading: "CNNGB", port_of_discharge: "INNSA", incoterm: "CIF", currency: "USD", value: "18640.00", cargo: "HDPE drums and closures, 2,400 pcs", shipped_on: dayFromNow(-19), sales_order_id: null }),
+  S(13, { ref: "USX-0007", status: "open", trade_direction: "export", origin_country: "US", destination_country: "MX", counterparty: "Demo Distribuidora Química S.A. de C.V.", counterparty_country: "MX", port_of_loading: "USHOU", port_of_discharge: "MXVER", incoterm: "FCA", currency: "USD", value: "61200.00", cargo: "Isopropyl alcohol, 64 drums (UN 1219)", shipped_on: dayFromNow(-2), sales_order_id: null }),
+  S(14, { ref: "EUX-0012", status: "open", trade_direction: "export", origin_country: "DE", destination_country: "KE", counterparty: "Demo Fresh Produce Ltd", counterparty_country: "KE", port_of_loading: "DEHAM", port_of_discharge: "KEMBA", incoterm: "CIP", currency: "EUR", value: "39850.00", cargo: "Cold-chain packaging film, 18 pallets", shipped_on: null, sales_order_id: null }),
+  S(15, { ref: "EXP-0435", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "BR", counterparty: "Demo Comercial de Especiarias Ltda.", counterparty_country: "BR", port_of_loading: "INCOK", port_of_discharge: "BRSSZ", incoterm: "CFR", currency: "USD", value: "72300.00", cargo: "Black pepper, 12 MT", shipped_on: null, sales_order_id: null }),
+  S(17, { ref: "EXP-0351", status: "open", trade_direction: "export", origin_country: "IN", destination_country: "FR", counterparty: "Demo Teintures SAS", counterparty_country: "FR", port_of_loading: "INNSA", port_of_discharge: "FRFOS", incoterm: "CIF", currency: "EUR", value: "64250.00", cargo: "Reactive dyes, 9.6 MT", shipped_on: dayFromNow(-72), sales_order_id: null }),
   S(16, { ref: "EXP-0380", status: "cancelled", trade_direction: "export", origin_country: "IN", destination_country: "VN", counterparty: "Hanoi Garments", counterparty_country: "VN", port_of_loading: "INMAA", port_of_discharge: "VNHPH", incoterm: "CFR", currency: "USD", value: "25400.00", cargo: "Polyester yarn 150D", shipped_on: null, sales_order_id: null }),
 ];
 
@@ -117,13 +117,13 @@ export function onShipmentFactsChanged(shipmentId: string, reason: string): void
 /* ------------------------------------------------------------------ */
 
 export const SALES_ORDERS: readonly { id: string; ref: string; customer: string }[] = [
-  { id: sid("so", 1), ref: "SO-26-0042", customer: "Rhein Chemie Handels GmbH" },
-  { id: sid("so", 2), ref: "SO-26-0038", customer: "Al Noor Foodstuff Trading LLC" },
-  { id: sid("so", 3), ref: "SO-26-0031", customer: "Naniwa Seimitsu Kabushiki Kaisha" },
-  { id: sid("so", 6), ref: "SO-26-0029", customer: "Al Noor Foodstuff Trading LLC" },
-  { id: sid("so", 8), ref: "SO-26-0040", customer: "Southern Cross Homewares Pty Ltd" },
-  { id: sid("so", 9), ref: "SO-26-0047", customer: "Busan Textile Co., Ltd." },
-  { id: sid("so", 10), ref: "SO-26-0049", customer: "Veldhuis Pharma B.V." },
+  { id: sid("so", 1), ref: "SO-26-0042", customer: "Demo Chemie Handels GmbH" },
+  { id: sid("so", 2), ref: "SO-26-0038", customer: "Demo Noor Foodstuff Trading LLC" },
+  { id: sid("so", 3), ref: "SO-26-0031", customer: "Demo Seimitsu Kabushiki Kaisha" },
+  { id: sid("so", 6), ref: "SO-26-0029", customer: "Demo Noor Foodstuff Trading LLC" },
+  { id: sid("so", 8), ref: "SO-26-0040", customer: "Demo Southern Cross Homewares Pty Ltd" },
+  { id: sid("so", 9), ref: "SO-26-0047", customer: "Demo Textile Co., Ltd." },
+  { id: sid("so", 10), ref: "SO-26-0049", customer: "Demo Pharma B.V." },
 ];
 
 export const salesOrderRef = (id: string) => SALES_ORDERS.find((o) => o.id === id)?.ref ?? null;
@@ -146,22 +146,22 @@ export interface DirectoryParty {
 const P = (key: string, name: string, country: string, roles: DirectoryRole[], archived = false): DirectoryParty => ({ id: partyId(key), key, name, country, roles, archived });
 
 export const PARTIES: readonly DirectoryParty[] = [
-  P("mundra-cha", "Kutch Customs Clearing Agency Private Limited", "IN", ["customs_broker"]),
+  P("mundra-cha", "Demo Customs Clearing Agency Private Limited", "IN", ["customs_broker"]),
   P("shah-cha", "Shah & Co. Customs Brokers", "IN", ["customs_broker"]),
-  P("elbe-forwarding", "Elbe Logistics & Forwarding GmbH", "DE", ["freight_forwarder", "customs_broker"]),
-  P("gulfport-broker", "Gulfport Customs Brokerage LLC", "US", ["customs_broker"]),
-  P("gulf-cargo", "Gulf Bridge Cargo Services FZE", "AE", ["freight_forwarder"]),
+  P("elbe-forwarding", "Demo Elbe Logistics & Forwarding GmbH", "DE", ["freight_forwarder", "customs_broker"]),
+  P("gulfport-broker", "Demo Gulfport Customs Brokerage LLC", "US", ["customs_broker"]),
+  P("gulf-cargo", "Demo Bridge Cargo Services FZE", "AE", ["freight_forwarder"]),
   P("old-cha", "Konkan Clearing House (closed)", "IN", ["customs_broker"], true),
-  P("harbour-bank", "Harbour Bank Ltd, Fort branch, Mumbai", "IN", ["bank"]),
+  P("harbour-bank", "Demo Harbour Bank Ltd, Fort branch, Mumbai", "IN", ["bank"]),
   P("coromandel-bank", "Coromandel Commercial Bank, Chennai", "IN", ["bank"]),
-  P("hansa-bank", "Hansa Handelsbank AG, Hamburg", "DE", ["bank"]),
-  P("al-noor", "Al Noor Foodstuff Trading LLC", "AE", ["customer"]),
-  P("savannah", "Savannah Auto Parts Inc.", "US", ["customer"]),
-  P("lyon", "Teintures de Lyon SAS", "FR", ["customer"]),
-  P("osaka", "Naniwa Seimitsu Kabushiki Kaisha", "JP", ["customer"]),
-  P("busan-textile", "Busan Textile Co., Ltd.", "KR", ["customer"]),
-  P("veldhuis", "Veldhuis Pharma B.V.", "NL", ["customer"]),
-  P("sao-paulo", "Comercial Paulista de Especiarias Ltda.", "BR", ["customer"]),
+  P("hansa-bank", "Demo Hansa Handelsbank AG, Hamburg", "DE", ["bank"]),
+  P("al-noor", "Demo Noor Foodstuff Trading LLC", "AE", ["customer"]),
+  P("savannah", "Demo Auto Parts Inc.", "US", ["customer"]),
+  P("lyon", "Demo Teintures SAS", "FR", ["customer"]),
+  P("osaka", "Demo Seimitsu Kabushiki Kaisha", "JP", ["customer"]),
+  P("busan-textile", "Demo Textile Co., Ltd.", "KR", ["customer"]),
+  P("veldhuis", "Demo Pharma B.V.", "NL", ["customer"]),
+  P("sao-paulo", "Demo Comercial de Especiarias Ltda.", "BR", ["customer"]),
 ];
 
 export const partyById = (id: string | null | undefined) => (id ? (PARTIES.find((p) => p.id === id) ?? null) : null);

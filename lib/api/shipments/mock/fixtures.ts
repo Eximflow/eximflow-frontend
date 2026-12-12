@@ -1,5 +1,5 @@
 /**
- * Synthetic shipments for the demo workspace (Meridian Exports, India pack) — exports to buyers on every
+ * Synthetic shipments for the demo workspace (Demo Exports, India pack) — exports to buyers on every
  * continent and imports from suppliers in China and Poland. Synthetic data only (CLAUDE.md rule 5): every
  * company, person, vessel and number is invented. Times are relative to now.
  *
@@ -120,28 +120,28 @@ export const DOCUMENT_TYPES: Record<string, string> = {
 
 /** Parties the shipments use (ids match the parties fixtures). */
 const PARTIES: Record<string, { name: string; country: string; currency: string }> = {
-  "rhein-chemie": { name: "Rhein Chemie Handels GmbH", country: "DE", currency: "EUR" },
-  veldhuis: { name: "Veldhuis Pharma B.V.", country: "NL", currency: "EUR" },
-  "busan-textile": { name: "Busan Textile Co., Ltd.", country: "KR", currency: "USD" },
-  "al-noor": { name: "Al Noor Foodstuff Trading LLC", country: "AE", currency: "USD" },
-  savannah: { name: "Savannah Auto Parts Inc.", country: "US", currency: "USD" },
-  "sao-paulo": { name: "Comercial Paulista de Especiarias Ltda.", country: "BR", currency: "USD" },
-  nairobi: { name: "Savanna Fresh Produce Ltd", country: "KE", currency: "USD" },
-  hanoi: { name: "Công ty TNHH Dệt May Hà Nội", country: "VN", currency: "USD" },
-  osaka: { name: "Naniwa Seimitsu Kabushiki Kaisha", country: "JP", currency: "JPY" },
-  lyon: { name: "Teintures de Lyon SAS", country: "FR", currency: "EUR" },
-  milano: { name: "Tessitura Lombarda S.p.A.", country: "IT", currency: "EUR" },
-  valencia: { name: "Cerámicas del Turia S.L.", country: "ES", currency: "EUR" },
-  manchester: { name: "Pennine Engineering Supplies Ltd", country: "GB", currency: "GBP" },
-  cdmx: { name: "Distribuidora Química del Valle S.A. de C.V.", country: "MX", currency: "USD" },
-  durban: { name: "Umhlanga Agri Imports (Pty) Ltd", country: "ZA", currency: "USD" },
-  ningbo: { name: "Ningbo Haishu Packaging Co., Ltd.", country: "CN", currency: "USD" },
-  krakow: { name: "Polchem Surowce Sp. z o.o.", country: "PL", currency: "EUR" },
-  "elbe-forwarding": { name: "Elbe Logistics & Forwarding GmbH", country: "DE", currency: "EUR" },
-  "gulf-cargo": { name: "Gulf Bridge Cargo Services FZE", country: "AE", currency: "USD" },
-  "mundra-cha": { name: "Kutch Customs Clearing Agency Private Limited", country: "IN", currency: "INR" },
-  "oceanic-line": { name: "Oceanic Meridian Container Line S.A.", country: "CH", currency: "USD" },
-  "lloyd-insure": { name: "Harbourside Marine Insurance plc", country: "GB", currency: "GBP" },
+  "rhein-chemie": { name: "Demo Chemie Handels GmbH", country: "DE", currency: "EUR" },
+  veldhuis: { name: "Demo Pharma B.V.", country: "NL", currency: "EUR" },
+  "busan-textile": { name: "Demo Textile Co., Ltd.", country: "KR", currency: "USD" },
+  "al-noor": { name: "Demo Noor Foodstuff Trading LLC", country: "AE", currency: "USD" },
+  savannah: { name: "Demo Auto Parts Inc.", country: "US", currency: "USD" },
+  "sao-paulo": { name: "Demo Comercial de Especiarias Ltda.", country: "BR", currency: "USD" },
+  nairobi: { name: "Demo Fresh Produce Ltd", country: "KE", currency: "USD" },
+  hanoi: { name: "Công ty TNHH Dệt May Demo", country: "VN", currency: "USD" },
+  osaka: { name: "Demo Seimitsu Kabushiki Kaisha", country: "JP", currency: "JPY" },
+  lyon: { name: "Demo Teintures SAS", country: "FR", currency: "EUR" },
+  milano: { name: "Demo Tessitura S.p.A.", country: "IT", currency: "EUR" },
+  valencia: { name: "Demo Cerámicas S.L.", country: "ES", currency: "EUR" },
+  manchester: { name: "Demo Engineering Supplies Ltd", country: "GB", currency: "GBP" },
+  cdmx: { name: "Demo Distribuidora Química S.A. de C.V.", country: "MX", currency: "USD" },
+  durban: { name: "Demo Agri Imports (Pty) Ltd", country: "ZA", currency: "USD" },
+  ningbo: { name: "Demo Packaging Co., Ltd.", country: "CN", currency: "USD" },
+  krakow: { name: "Demo Surowce Sp. z o.o.", country: "PL", currency: "EUR" },
+  "elbe-forwarding": { name: "Demo Elbe Logistics & Forwarding GmbH", country: "DE", currency: "EUR" },
+  "gulf-cargo": { name: "Demo Bridge Cargo Services FZE", country: "AE", currency: "USD" },
+  "mundra-cha": { name: "Demo Customs Clearing Agency Private Limited", country: "IN", currency: "INR" },
+  "oceanic-line": { name: "Oceanic Demo Container Line S.A.", country: "CH", currency: "USD" },
+  "lloyd-insure": { name: "Demo Marine Insurance plc", country: "GB", currency: "GBP" },
 };
 
 export const CUSTOMER_NAMES: Record<string, string> = Object.fromEntries(Object.entries(PARTIES).map(([k, v]) => [partyId(k), v.name]));
@@ -238,7 +238,7 @@ interface Spec {
 
 const SPECS: Spec[] = [
   { n: 1, ref: "EXP-0418", party: "rhein-chemie", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", place: "Hamburg", pay: "lc_sight", currency: "EUR", etd: -9, transit: 24, progress: "sailed", lines: [["acetate", 80, "1.42"], ["dye", 240, "8.95"]], owner: "demo_ops", forwarder: "elbe-forwarding", cha: "mundra-cha", vessel: ["Northern Lark", "0471W", "9784512"], salesOrder: 2, incentive: "eligible" },
-  { n: 2, ref: "EXP-0431", party: "rhein-chemie", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", place: "Hamburg", pay: "lc_sight", currency: "EUR", etd: 11, transit: 24, progress: "booked", lines: [["dye", 160, "8.95"]], owner: "demo_ops", forwarder: "elbe-forwarding", cha: "mundra-cha", vessel: ["Baltic Meridian", "0476W", "9812044"], salesOrder: 2 },
+  { n: 2, ref: "EXP-0431", party: "rhein-chemie", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", place: "Hamburg", pay: "lc_sight", currency: "EUR", etd: 11, transit: 24, progress: "booked", lines: [["dye", 160, "8.95"]], owner: "demo_ops", forwarder: "elbe-forwarding", cha: "mundra-cha", vessel: ["Baltic Demo", "0476W", "9812044"], salesOrder: 2 },
   { n: 3, ref: "EXP-0402", party: "al-noor", pol: "INMUN", pod: "AEJEA", incoterm: "CFR", place: "Jebel Ali", pay: "cad", currency: "USD", etd: -8, transit: 5, progress: "arrived", lines: [["rice", 960, "1.18"], ["cumin", 400, "3.40"]], owner: "demo_ops2", forwarder: "gulf-cargo", cha: "mundra-cha", vessel: ["Gulf Sentinel", "112E", "9655120"], incentive: "eligible" },
   { n: 4, ref: "EXP-0377", party: "busan-textile", pol: "INNSA", pod: "KRPUS", incoterm: "FOB", place: "Nhava Sheva", pay: "lc_usance", days: 60, currency: "USD", etd: -70, transit: 19, progress: "complete", lines: [["yarn", 520, "3.05"]], owner: "demo_ops", cha: "mundra-cha", vessel: ["Han River Star", "028E", "9723301"], status: { to: "closed" }, realisationStage: "complete", incentive: "received" },
   { n: 5, ref: "EXP-0427", party: "savannah", pol: "INMUN", pod: "USSAV", incoterm: "FOB", place: "Mundra", pay: "open_account", days: 45, currency: "USD", etd: 6, transit: 31, progress: "cargo_ready", lines: [["castings", 18, "86.50"], ["flanges", 10, "41.20"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Atlantic Harmony", "035W", "9801177"] },
@@ -309,7 +309,7 @@ function milestonesOf(spec: Spec, id: string, dg: boolean): Milestone[] {
   if (spec.progress === "draft") return out;
   const pol = PORTS[spec.pol]?.name ?? spec.pol;
   const pod = PORTS[spec.pod]?.name ?? spec.pod;
-  add("CARGO_READY", -6 * 24, "cargo_ready", exp ? "Meridian Exports, Bhiwandi warehouse" : null);
+  add("CARGO_READY", -6 * 24, "cargo_ready", exp ? "Demo Exports, Bhiwandi warehouse" : null);
   if (!air) {
     add("EMPTY_PICKUP", -5 * 24 - 6, "cargo_ready", `${pol} CFS`);
     add("STUFFED", -5 * 24, "cargo_ready");
@@ -326,7 +326,7 @@ function milestonesOf(spec: Spec, id: string, dg: boolean): Milestone[] {
   add("ARRIVED", spec.transit * 24, "arrived", pod, "carrier_api");
   if (!air) add("DISCHARGED", spec.transit * 24 + 10, "arrived", pod, "carrier_api");
   if (!exp) add("IMPORT_CLEARED", spec.transit * 24 + 52, "delivered", pod);
-  add("DELIVERED", spec.transit * 24 + 3 * 24, "delivered", exp ? `${PARTIES[spec.party].name.split(" ")[0]} warehouse` : "Meridian Exports, Bhiwandi warehouse");
+  add("DELIVERED", spec.transit * 24 + 3 * 24, "delivered", exp ? `${PARTIES[spec.party].name.split(" ")[0]} warehouse` : "Demo Exports, Bhiwandi warehouse");
   if (exp && (spec.pay === "lc_sight" || spec.pay === "lc_usance" || spec.pay === "cad" || spec.pay === "dp" || spec.pay === "da")) add("DOCS_TO_BANK", 3 * 24, "sailed");
   if (spec.etaSlipHours) {
     const arrived = out.find((m) => m.code === "ARRIVED")!;
@@ -344,7 +344,7 @@ function milestonesOf(spec: Spec, id: string, dg: boolean): Milestone[] {
 
 function bookingOf(spec: Spec, id: string, dg: boolean): Booking[] {
   if (!reached(spec.progress, "booked") || spec.mode === "air") return [];
-  const [vessel, voyage, imo] = spec.vessel ?? ["Oceanic Meridian 1", "001W", "9700001"];
+  const [vessel, voyage, imo] = spec.vessel ?? ["Oceanic Demo 1", "001W", "9700001"];
   const cy = spec.cyCutoffIn !== undefined ? iso(spec.cyCutoffIn * HOUR) : at(spec.etd, -36);
   return [
     {
@@ -579,7 +579,7 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
         has_text_layer: true,
         is_current: true,
         issued_on: issued.slice(0, 10),
-        issuer_name: d.provider === "us" ? "Meridian Exports" : null,
+        issuer_name: d.provider === "us" ? "Demo Exports" : null,
         issuer_party_id: null,
         received_at: d.provider === "us" ? null : issued,
         received_via_message_id: null,
@@ -1067,7 +1067,7 @@ function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] 
       transport_permit_no: `${331_000_000_000 + spec.n * 101}`,
       transport_permit_valid_until: at(spec.etd, 24),
       container_ids: containers.map((c) => c.id),
-      from_place: "Meridian Exports, Bhiwandi warehouse",
+      from_place: "Demo Exports, Bhiwandi warehouse",
       to_place: `${PORTS[spec.pol]?.name ?? spec.pol} terminal`,
       planned_departure_at: at(spec.etd, -48),
       departed_at: delivered ? at(spec.etd, -48) : null,
@@ -1118,7 +1118,7 @@ function quote(n: number, i: number, shipment: string | null, provider: string, 
     shipment_id: shipment,
     provider_party_id: partyId(provider),
     provider_name: PARTIES[provider]?.name ?? provider,
-    carrier_name: "Oceanic Meridian Line",
+    carrier_name: "Oceanic Demo Line",
     origin: lane[0],
     destination: lane[1],
     equipment,
@@ -1205,7 +1205,7 @@ function build(spec: Spec): Built {
     packing_material: spec.lines.some(([k]) => P[k].package === "Wooden case" || P[k].package === "Pallet") ? "wood_ispm15" : "non_wood",
     shipper_id: exp ? null : partyId(spec.party),
     consignee_id: exp ? partyId(spec.party) : null,
-    consignee_text: exp ? null : "Meridian Exports Private Limited, Bhiwandi, Maharashtra, India",
+    consignee_text: exp ? null : "Demo Exports Private Limited, Bhiwandi, Maharashtra, India",
     notify_party_id: null,
     notify_text: exp ? "Same as consignee" : null,
     forwarder_id: spec.forwarder ? partyId(spec.forwarder) : null,
@@ -1306,7 +1306,7 @@ export function seedShipments(): Seed {
       show_amounts: false,
       url: "https://share.eximflow.example/s/7Kq2-demo-0418",
       token_hint: "7Kq2…0418",
-      label: "Rhein Chemie logistics",
+      label: "Demo Chemie logistics",
       expires_at: iso(9 * DAY),
       revoked_at: null,
       created_at: iso(-5 * DAY),

@@ -12,13 +12,13 @@ describe("members logic", () => {
   it("parses a pasted invite list", async () => {
     const members = await m.list();
     const invitations = (await m.invitations()).items;
-    const r = parseInviteList("New.Person@meridian.example, asha@meridian-exports.example; chen.wei@meridian.example\nnot-an-email new.person@meridian.example", { members, invitations });
-    expect(r).toEqual({ valid: ["new.person@meridian.example"], invalid: ["not-an-email"], members: ["asha@meridian-exports.example"], invited: ["chen.wei@meridian.example"] });
+    const r = parseInviteList("New.Person@demo-exports.example, asha@demo-exports.example; chen.wei@demo-exports.example\nnot-an-email new.person@demo-exports.example", { members, invitations });
+    expect(r).toEqual({ valid: ["new.person@demo-exports.example"], invalid: ["not-an-email"], members: ["asha@demo-exports.example"], invited: ["chen.wei@demo-exports.example"] });
   });
   it("shows lapsed invitations as expired, makes initials, searches", () => {
     expect(shownInvitationStatus({ status: "sent", expires_at: "2000-01-01T00:00:00Z" })).toBe("expired");
     expect(initials("Nguyen Thi Lan")).toBe("NL");
-    expect(initials("fatima@meridian.example")).toBe("FA");
+    expect(initials("fatima@demo-exports.example")).toBe("FA");
     expect(matchesMember({ full_name: "Fatima Al-Hashimi", email: "fatima@x", role: "finance" }, "fin fat")).toBe(true);
   });
   it("counts active people per role and explains role changes", async () => {
@@ -54,19 +54,19 @@ describe("members mock adapter", () => {
     expect((await m.list()).some((x) => x.membership_id === ARJUN)).toBe(false);
   });
   it("invites once per email and revokes open invitations only", async () => {
-    const i = await m.invite({ email: " Kwame.Mensah@Meridian.example ", role: "operations" });
-    expect(i).toMatchObject({ email: "kwame.mensah@meridian.example", status: "sent" });
-    expect((await fails(m.invite({ email: "kwame.mensah@meridian.example", role: "sales" }))).code).toBe("invitation_open");
-    expect((await fails(m.invite({ email: "rahul@meridian-exports.example", role: "sales" }))).code).toBe("already_member");
+    const i = await m.invite({ email: " Kwame.Mensah@demo-exports.example ", role: "operations" });
+    expect(i).toMatchObject({ email: "kwame.mensah@demo-exports.example", status: "sent" });
+    expect((await fails(m.invite({ email: "kwame.mensah@demo-exports.example", role: "sales" }))).code).toBe("invitation_open");
+    expect((await fails(m.invite({ email: "rahul@demo-exports.example", role: "sales" }))).code).toBe("already_member");
     setMockActor({ role: "admin" });
     expect((await fails(m.invite({ email: "x@y.example", role: "owner" }))).status).toBe(403);
     setMockActor(null);
     expect((await m.revoke(i.id)).status).toBe("revoked");
     expect((await fails(m.revoke(i.id))).code).toBe("invitation_closed");
     // the lapsed one can be re-sent
-    expect((await m.invite({ email: "jonas.berg@meridian.example", role: "sales" })).status).toBe("sent");
+    expect((await m.invite({ email: "jonas.berg@demo-exports.example", role: "sales" })).status).toBe("sent");
   });
   it("filters invitations by status", async () => {
-    expect((await m.invitations({ status: ["failed"] })).items.map((i) => i.email)).toEqual(["amara.diallo@meridian.example"]);
+    expect((await m.invitations({ status: ["failed"] })).items.map((i) => i.email)).toEqual(["amara.diallo@demo-exports.example"]);
   });
 });

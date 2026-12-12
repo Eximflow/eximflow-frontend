@@ -31,7 +31,7 @@ describe("demo workspaces (#60)", () => {
   it("ac1_eu_prefix: Nordhafen owner signs in as demo_eu_owner", () => {
     expect(demoToken("demo_owner", "org_demo_nordhafen")).toBe("fake:org_demo_nordhafen:demo_eu_owner");
     expect(demoToken("demo_ops", "org_demo_nordhafen")).toBe("fake:org_demo_nordhafen:demo_eu_ops");
-    // Meridian keeps its plain prefix.
+    // Demo keeps its plain prefix.
     expect(demoToken("demo_ops2")).toBe("fake:org_demo_meridian:demo_ops2");
     setCurrentDemo("demo_owner", "org_demo_nordhafen");
     expect(currentDemo()?.token).toBe("fake:org_demo_nordhafen:demo_eu_owner");
@@ -102,11 +102,11 @@ describe("demo workspaces (#60)", () => {
       return [t.legal_name, t.fiscal_year_start_month];
     });
     expect(got).toEqual([
-      ["Meridian Exports Private Limited", 4],
-      ["Nordhafen Handel GmbH", 1],
-      ["Harbourline Trading Ltd", 4],
-      ["Lakeshore Industrial Supply Inc.", 1],
-      ["Gulfgate General Trading LLC", 1],
+      ["Demo Exports Private Limited", 4],
+      ["Demo Handel GmbH", 1],
+      ["Demo Harbour Trading Ltd", 4],
+      ["Demo Industrial Supply Inc.", 1],
+      ["Demo Gulf General Trading LLC", 1],
     ]);
   });
 

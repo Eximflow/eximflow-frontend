@@ -5,7 +5,7 @@ import { autoApplyEligible, dedupeKey, leftAfter, matchedShare, parseStatementCs
 const T = "2026-12-02";
 const settings: MatchSettings = { charges_tolerance_pct: "5", charges_caps: {}, auto_apply_min_confidence: "0.95", auto_apply_max_amount: null, auto_apply_currency: null };
 const rates: RateRow[] = [{ id: "r1", base: "EUR", quote: "GBP", rate: "0.8420", rate_date: "2026-11-29", source: "bank" }];
-const inv = (o: Partial<AllocInvoice>): AllocInvoice => ({ id: "i", ref: "INV-2026-0144", status: "open", currency: "USD", outstanding: "18900.00", customer_id: "c4", customer_name: "Savannah Agro Supplies Ltd", due_date: "2026-08-14", ...o });
+const inv = (o: Partial<AllocInvoice>): AllocInvoice => ({ id: "i", ref: "INV-2026-0144", status: "open", currency: "USD", outstanding: "18900.00", customer_id: "c4", customer_name: "Demo Savannah Agro Supplies Ltd", due_date: "2026-08-14", ...o });
 
 describe("record receipt checks", () => {
   const base = { amount: "63955.00", currency: "USD", value_date: T, source: "manual" as const };
@@ -104,7 +104,7 @@ describe("match suggestions", () => {
   });
 
   it("finds several invoices of one customer that add up", () => {
-    const s = suggestMatches({ ...pay, amount: "30000.00", remitter_text: "AL NOOR", payer_party_id: "c2" }, [inv({ id: "1", ref: "INV-1", customer_id: "c2", outstanding: "10000.00", due_date: "2026-10-01" }), inv({ id: "2", ref: "INV-2", customer_id: "c2", outstanding: "20000.00", due_date: "2026-11-01" })], rates, settings);
+    const s = suggestMatches({ ...pay, amount: "30000.00", remitter_text: "DEMO NOOR", payer_party_id: "c2" }, [inv({ id: "1", ref: "INV-1", customer_id: "c2", outstanding: "10000.00", due_date: "2026-10-01" }), inv({ id: "2", ref: "INV-2", customer_id: "c2", outstanding: "20000.00", due_date: "2026-11-01" })], rates, settings);
     const multi = s.find((x) => x.kind === "multi_invoice");
     expect(multi?.lines.map((l) => l.invoice_ref)).toEqual(["INV-1", "INV-2"]);
     expect(multi?.reasons[0].label).toBe("Covers 2 invoices");

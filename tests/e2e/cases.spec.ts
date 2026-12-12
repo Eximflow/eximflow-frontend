@@ -9,8 +9,8 @@ import { expect, test } from "@playwright/test";
 
 const uid = (ns: string, n: number) =>
   `${[...ns.slice(0, 4).padEnd(4, "-")].map((c) => c.charCodeAt(0).toString(16).padStart(2, "0")).join("").slice(0, 8)}-0000-4000-8000-${n.toString(16).padStart(12, "0")}`;
-const THREAD_PO = uid("thr", 1); // Rhein Chemie, no case yet
-const THREAD_BL = uid("thr", 3); // Busan Textile, CASE-26-0001
+const THREAD_PO = uid("thr", 1); // Demo Chemie, no case yet
+const THREAD_BL = uid("thr", 3); // Demo Textile, CASE-26-0001
 
 test.describe("cases", () => {
   test("a conversation becomes a case in one click and the thread then shows the case", async ({ page }) => {

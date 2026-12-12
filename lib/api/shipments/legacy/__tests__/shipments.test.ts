@@ -82,7 +82,7 @@ describe("logic", () => {
     expect(risk.map((g) => [g.key, g.count])).toEqual([["blocking", 3], ["watch", 6], ["on_track", 29]]);
     const cust = groupShipments(rows, "customer");
     expect(cust.reduce((n, g) => n + g.count, 0)).toBe(38);
-    expect(cust.find((g) => g.key === "Rhein Chemie Handel GmbH")!.count).toBe(2);
+    expect(cust.find((g) => g.key === "Demo Chemie Handel GmbH")!.count).toBe(2);
   });
 
   it("sums money exactly", () => {
@@ -121,11 +121,11 @@ describe("mock adapter", () => {
   });
 
   it("creates a shipment that can be opened", async () => {
-    const s = await shipmentsApi.create({ customer: "Nordtex GmbH", cargo: "Cotton yarn", cargo_class: "Textiles", pol: "INNSA", pod: "DEHAM", incoterm: "FOB", payment_terms: "CAD", value: { amount: "50000", currency: "USD" } });
+    const s = await shipmentsApi.create({ customer: "Demo Nordtex GmbH", cargo: "Cotton yarn", cargo_class: "Textiles", pol: "INNSA", pod: "DEHAM", incoterm: "FOB", payment_terms: "CAD", value: { amount: "50000", currency: "USD" } });
     expect(s.ref).toBe("EXP-0430");
     expect(s.stage).toBe("planning");
     const d = await shipmentsApi.get("EXP-0430");
-    expect(d.customer).toBe("Nordtex GmbH");
+    expect(d.customer).toBe("Demo Nordtex GmbH");
     expect((await shipmentsApi.list({}, "stage")).total).toBe(39);
   });
 

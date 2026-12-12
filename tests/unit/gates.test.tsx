@@ -70,7 +70,7 @@ describe("/me in mock mode", () => {
     expect(me.full_name).toBe("Meera Iyer");
     expect(me.role).toBe("finance");
     expect(me.permissions).toContain("finance:write");
-    expect(me.tenant.name).toBe("Meridian Exports");
+    expect(me.tenant.name).toBe("Demo Exports");
   });
   it("refuses with 401 when nobody is signed in", async () => {
     setCurrentDemo(null);
@@ -84,7 +84,7 @@ describe("/me in mock mode", () => {
   });
   it("lists workspaces with the current one marked", async () => {
     const ws = await callOp("list_my_workspaces");
-    expect(ws.map((w) => w.name)).toEqual(["Meridian Exports", "Nordhafen Handel", "Harbourline Trading", "Lakeshore Industrial Supply", "Gulfgate General Trading"]);
+    expect(ws.map((w) => w.name)).toEqual(["Demo Exports", "Demo Handel", "Demo Harbour Trading", "Demo Industrial Supply", "Demo Gulf General Trading"]);
     expect(ws[0].is_current).toBe(true);
   });
   it("loads through useMe", async () => {

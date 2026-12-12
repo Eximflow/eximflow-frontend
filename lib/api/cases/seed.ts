@@ -9,11 +9,11 @@ export const CASE_REF = (n: number) => `CASE-26-${String(n).padStart(4, "0")}`;
 export const SEED_THREAD = { bl: uid("thr", 3), reclamo: uid("thr", 11) } as const;
 
 const PARTY_NAME: Record<string, string> = {
-  [PARTY.busan]: "Busan Textile Co.",
+  [PARTY.busan]: "Demo Textile Co.",
   [PARTY.monterrey]: "Distribuidora Monterrey SA de CV",
-  [PARTY.rhein]: "Rhein Chemie Handel GmbH",
-  [PARTY.alSafa]: "Al Safa Foodstuff",
-  [PARTY.porto]: "Porto Santos Bombas Ltda",
+  [PARTY.rhein]: "Demo Chemie Handel GmbH",
+  [PARTY.alSafa]: "Demo Al Safa Foodstuff",
+  [PARTY.porto]: "Demo Porto Santos Bombas Ltda",
   [PARTY.osaka]: "Osaka Fine Foods KK",
 };
 export const partyOptionsSeed = () => Object.entries(PARTY_NAME).map(([value, label]) => ({ value, label }));

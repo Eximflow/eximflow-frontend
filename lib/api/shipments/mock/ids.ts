@@ -1,7 +1,7 @@
 /**
  * Stable synthetic identifiers for the shipments demo, shared with the other modules' mocks so links land:
  * - shipments use the sales fixtures' scheme (`sid("sh", n)`, SO fulfilment links EXP-0418 → sh 1),
- * - parties use the parties fixtures' scheme (`uid("party:<key>")`, Rhein Chemie, Veldhuis Pharma…),
+ * - parties use the parties fixtures' scheme (`uid("party:<key>")`, Demo Chemie, Demo Pharma…),
  * - people are the demo workspace members (lib/auth/demo.ts).
  */
 

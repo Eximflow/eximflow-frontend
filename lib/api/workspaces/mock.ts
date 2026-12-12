@@ -1,6 +1,6 @@
 /**
  * Workspaces in mock mode. Demo invitation tokens (ACC-03): `missing` or shorter than 3 characters → not found,
- * `expired`, `used` → accepted, `revoked`, anything else → pending (Meridian Exports, Operations). A created
+ * `expired`, `used` → accepted, `revoked`, anything else → pending (Demo Exports, Operations). A created
  * workspace is built from the body; the same Idempotency-Key returns the same workspace.
  */
 import { mockResponse } from "@/lib/api/core";
@@ -24,13 +24,13 @@ function slugOf(name: string): string {
 export function demoInvitation(token: string): InvitationPreview | null {
   if (token === "missing" || token.length < 3) return null;
   const base: InvitationPreview = {
-    workspace_name: "Meridian Exports",
+    workspace_name: "Demo Exports",
     workspace_initial: "M",
     workspace_country: "IN",
     role: "operations",
     role_label: "Operations",
     invited_by: "Asha",
-    email_masked: "n***@m***.example",
+    email_masked: "n***@d***.example",
     status: "pending",
     expires_at: new Date(Date.now() + 6 * DAY).toISOString(),
   };

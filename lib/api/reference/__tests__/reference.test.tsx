@@ -91,7 +91,7 @@ describe("reference datasets (mock adapter)", () => {
 describe("picker hooks", () => {
   it("search parties by name, tax id and role", async () => {
     const { result } = renderHook(() => usePartySearch("811 204", {}), { wrapper });
-    await waitFor(() => expect(result.current.data?.[0]?.legal_name).toBe("Rheinfeld Chemie GmbH"));
+    await waitFor(() => expect(result.current.data?.[0]?.legal_name).toBe("Demo Rheinfeld Chemie GmbH"));
     const { result: banks } = renderHook(() => usePartySearch("", { role: "bank" }), { wrapper });
     await waitFor(() => expect(banks.current.data?.every((p) => p.roles.includes("bank"))).toBe(true));
   });

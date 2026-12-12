@@ -35,7 +35,7 @@ async function draftAndUse(onClose = vi.fn()) {
   fireEvent.click(await screen.findByRole("button", { name: "Fill from a document or email" }));
   const source = (await screen.findByText(/^Choose what to draft from/)).closest("dialog") as HTMLElement;
   await user.click(within(source).getByRole("radio", { name: "Pasted text" }));
-  fireEvent.change(within(source).getByLabelText("Text to draft from"), { target: { value: "Harborline Imports Inc.\nLong Beach, CA" } });
+  fireEvent.change(within(source).getByLabelText("Text to draft from"), { target: { value: "Demo Harbor Imports Inc.\nLong Beach, CA" } });
   fireEvent.click(within(source).getByRole("button", { name: "Draft" }));
   fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields$/ }));
   return { user, onClose };
@@ -45,10 +45,10 @@ describe("party drafting", () => {
   it("apply_fills_form_and_creates_nothing", async () => {
     const before = await count();
     await draftAndUse();
-    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Harborline Imports Inc."));
+    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Demo Harbor Imports Inc."));
     // Low-confidence fields (website, registration) start unticked, so they stay empty.
     expect(screen.getByLabelText(/Website/)).toHaveValue("");
-    expect(screen.getByLabelText(/Email domains/)).toHaveValue("harborline.example");
+    expect(screen.getByLabelText(/Email domains/)).toHaveValue("demo-harbor.example");
     expect(await screen.findByText("3 fields filled by AI")).toBeInTheDocument();
     expect(await count()).toBe(before);
     expect(mockDraftOutcomes()).toHaveLength(0);
@@ -58,9 +58,9 @@ describe("party drafting", () => {
     const before = await count();
     const { user } = await draftAndUse();
     const name = await screen.findByLabelText(/Legal name/);
-    await waitFor(() => expect(name).toHaveValue("Harborline Imports Inc."));
+    await waitFor(() => expect(name).toHaveValue("Demo Harbor Imports Inc."));
     await user.clear(name);
-    await user.type(name, "Harborline Imports, Inc.");
+    await user.type(name, "Demo Harbor Imports, Inc.");
     fireEvent.click(screen.getAllByRole("button", { name: "Add party" }).at(-1)!);
     await waitFor(() => expect(mockDraftOutcomes()).toHaveLength(1));
     expect(await count()).toBe(before + 1);
@@ -73,7 +73,7 @@ describe("party drafting", () => {
   it("a failed save posts nothing", async () => {
     const spy = vi.spyOn(partiesApi, "create").mockRejectedValue(new Error("boom"));
     await draftAndUse();
-    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Harborline Imports Inc."));
+    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Demo Harbor Imports Inc."));
     fireEvent.click(screen.getAllByRole("button", { name: "Add party" }).at(-1)!);
     await waitFor(() => expect(spy).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 50));
@@ -84,7 +84,7 @@ describe("party drafting", () => {
   it("close_posts_discarded", async () => {
     const onClose = vi.fn();
     const { user } = await draftAndUse(onClose);
-    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Harborline Imports Inc."));
+    await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Demo Harbor Imports Inc."));
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
     const closeBtn = screen.queryByRole("button", { name: /^close$/i });
     if (closeBtn) await user.click(closeBtn);
@@ -105,18 +105,18 @@ describe("party adapters", () => {
     const { applyPartyDraft, partyOutcomeNormaliser } = await import("../draft-adapters");
     const form = fakeForm({ email_domains: "acme.example" });
     const setCountry = vi.fn();
-    const fields = [f("country", "US"), f("tax_ids.0.type", "EIN"), f("tax_ids.0.value", "84-2219031"), f("email_domains.0", "Harborline.example"), f("email_domains.1", "acme.example")];
+    const fields = [f("country", "US"), f("tax_ids.0.type", "EIN"), f("tax_ids.0.value", "84-2219031"), f("email_domains.0", "Demo-Harbor.example"), f("email_domains.1", "acme.example")];
     const applied = applyPartyDraft(form, fields, setCountry);
     expect(setCountry).toHaveBeenCalledWith("US");
-    expect(form.values).toMatchObject({ country: "US", "tax:EIN": "84-2219031", email_domains: "acme.example, harborline.example" });
+    expect(form.values).toMatchObject({ country: "US", "tax:EIN": "84-2219031", email_domains: "acme.example, demo-harbor.example" });
     expect(applied.map((x) => x.path)).toEqual(["country", "tax_ids.0.value", "tax_ids.0.type", "email_domains.0", "email_domains.1"]);
 
     // Outcome: list paths compare at any index.
-    const saved = { tax_ids: [{ type: "VAT", value: "X1" }, { type: "EIN", value: "842219031" }], email_domains: ["acme.example", "harborline.example"] };
+    const saved = { tax_ids: [{ type: "VAT", value: "X1" }, { type: "EIN", value: "842219031" }], email_domains: ["acme.example", "demo-harbor.example"] };
     const asMap = Object.fromEntries(applied.map((x) => [x.path, x.value]));
     expect(partyOutcomeNormaliser("tax_ids.0.value", "84-2219031", saved, asMap)).toBe(true);
     expect(partyOutcomeNormaliser("tax_ids.0.type", "EIN", saved, asMap)).toBe(true);
-    expect(partyOutcomeNormaliser("email_domains.0", "Harborline.example", saved, asMap)).toBe(true);
+    expect(partyOutcomeNormaliser("email_domains.0", "Demo-Harbor.example", saved, asMap)).toBe(true);
     expect(partyOutcomeNormaliser("email_domains.0", "other.example", saved, asMap)).toBe(false);
     expect(partyOutcomeNormaliser("legal_name", "A", saved, asMap)).toBeNull();
   });

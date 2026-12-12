@@ -292,7 +292,7 @@ export const MOCK_ENABLED_PACKS = ["IN", "US", "EU", "GB", "AE"];
 /** Packs each demo workspace starts with: its home pack plus the markets it trades with. */
 const DEFAULT_ENABLED: Record<string, readonly string[]> = { IN: MOCK_ENABLED_PACKS, EU: ["EU", "GB", "US", "TR", "CN"] };
 
-/** The signed-in demo workspace's home pack (Meridian Exports → IN, Nordhafen Handel → EU). */
+/** The signed-in demo workspace's home pack (Demo Exports → IN, Demo Handel → EU). */
 export function mockHomePack(): string {
   const org = currentDemo()?.org;
   const ws = DEMO_WORKSPACES.find((w) => w.org === org) ?? DEMO_WORKSPACES[0];

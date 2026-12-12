@@ -64,10 +64,10 @@ describe("platform console workspaces (#267)", () => {
     expect(quickRow).toHaveTextContent("Early access");
     expect(quickRow).toHaveTextContent("Paused by EximFlow");
     expect(quickRow).toHaveTextContent("1,500 credits");
-    expect(screen.getByRole("link", { name: "Open Meridian Exports Synthetic" }).closest("li")).toHaveTextContent("Running low");
+    expect(screen.getByRole("link", { name: "Open Demo Exports Synthetic" }).closest("li")).toHaveTextContent("Running low");
 
     // search by name (server side, after a pause in typing)
-    await user.type(screen.getByRole("searchbox", { name: "Search by name" }), "nord");
+    await user.type(screen.getByRole("searchbox", { name: "Search by name" }), "handel");
     await waitFor(() => expect(rowIds()).toEqual([WS_NORDHAFEN]));
 
     // hold filter
@@ -85,7 +85,7 @@ describe("platform console workspaces (#267)", () => {
 
   it("detail sections", async () => {
     detail(WS_MERIDIAN);
-    expect(await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" })).toBeVisible();
     expect(screen.getByTestId("ops-workspace-summary")).toHaveTextContent("Growth");
     expect(screen.getByTestId("ops-workspace-summary")).toHaveTextContent("Active");
     expect(screen.getByTestId("ops-workspace-status")).toHaveTextContent("India");
@@ -94,7 +94,7 @@ describe("platform console workspaces (#267)", () => {
     const members = within(screen.getByRole("list", { name: "Members of this workspace" })).getAllByRole("listitem");
     expect(members).toHaveLength(3);
     expect(members[0]).toHaveTextContent("Anita Rao");
-    expect(members[0]).toHaveTextContent("anita@meridian.example");
+    expect(members[0]).toHaveTextContent("anita@demo-exports.example");
     expect(members[0]).toHaveTextContent("Owner");
     expect(members[1]).toHaveTextContent("Operations");
 
@@ -125,12 +125,12 @@ describe("platform console workspaces (#267)", () => {
   it("suspend and resume", async () => {
     const user = userEvent.setup();
     detail(WS_MERIDIAN);
-    await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" });
     expect(screen.queryByRole("button", { name: "Resume" })).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Suspend" }));
     let dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveTextContent("Suspend Meridian Exports Synthetic?");
+    expect(dialog).toHaveTextContent("Suspend Demo Exports Synthetic?");
     expect(dialog).toHaveTextContent("Its people can sign in but can't use EximFlow until you resume it. Their data is kept.");
     // the reason is required
     await user.click(within(dialog).getByRole("button", { name: "Suspend" }));
@@ -138,7 +138,7 @@ describe("platform console workspaces (#267)", () => {
     expect(workspacesMockCalls).toEqual([]);
     await user.type(within(dialog).getByRole("textbox", { name: /Reason/ }), "  Chargeback dispute  ");
     await user.click(within(dialog).getByRole("button", { name: "Suspend" }));
-    expect(await screen.findByText("Meridian Exports Synthetic suspended.")).toBeVisible();
+    expect(await screen.findByText("Demo Exports Synthetic suspended.")).toBeVisible();
     expect(workspacesMockCalls).toEqual([{ op: "suspend", tenantId: WS_MERIDIAN, body: { reason: "Chargeback dispute" } }]);
     // the hold badge, since-date and the reason show; Suspend became Resume
     await waitFor(() => expect(screen.getByTestId("ops-workspace-summary")).toHaveTextContent("Paused by EximFlow since"));
@@ -148,10 +148,10 @@ describe("platform console workspaces (#267)", () => {
     // resume with a note
     await user.click(screen.getByRole("button", { name: "Resume" }));
     dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveTextContent("Resume Meridian Exports Synthetic?");
+    expect(dialog).toHaveTextContent("Resume Demo Exports Synthetic?");
     await user.type(within(dialog).getByRole("textbox", { name: /Note/ }), "Dispute settled");
     await user.click(within(dialog).getByRole("button", { name: "Resume" }));
-    expect(await screen.findByText("Meridian Exports Synthetic resumed.")).toBeVisible();
+    expect(await screen.findByText("Demo Exports Synthetic resumed.")).toBeVisible();
     expect(workspacesMockCalls.at(-1)).toEqual({ op: "resume", tenantId: WS_MERIDIAN, body: { note: "Dispute settled" } });
     await waitFor(() => expect(screen.queryByText(/^Reason \(internal\): /)).toBeNull());
     expect(screen.getByRole("button", { name: "Suspend" })).toBeVisible();
@@ -160,7 +160,7 @@ describe("platform console workspaces (#267)", () => {
   it("status conflict", async () => {
     const user = userEvent.setup();
     detail(WS_MERIDIAN);
-    await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" });
     holdWorkspaceBehindBack(WS_MERIDIAN, "suspended"); // someone else suspended it first
     await user.click(screen.getByRole("button", { name: "Suspend" }));
     const dialog = await screen.findByRole("dialog");
@@ -189,7 +189,7 @@ describe("platform console workspaces (#267)", () => {
   it("ai override modes", async () => {
     const user = userEvent.setup();
     detail(WS_MERIDIAN);
-    await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" });
     const card = screen.getByTestId("ops-ai-override");
     const modes = within(card).getByRole("tablist", { name: "AI override mode" });
     expect(within(modes).getByRole("tab", { name: "No override", selected: true })).toBeVisible();
@@ -230,7 +230,7 @@ describe("platform console workspaces (#267)", () => {
 
   it("an existing override shows on open", async () => {
     detail(WS_NORDHAFEN);
-    await screen.findByRole("heading", { level: 1, name: "Nordhafen Handel Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Handel Synthetic" });
     const card = screen.getByTestId("ops-ai-override");
     expect(within(card).getByRole("tab", { name: "Chosen features off", selected: true })).toBeVisible();
     expect(within(card).getByRole("checkbox", { name: "Voice notes" })).toBeChecked();
@@ -242,7 +242,7 @@ describe("platform console workspaces (#267)", () => {
   it("limits save and clear", async () => {
     const user = userEvent.setup();
     detail(WS_MERIDIAN);
-    await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" });
     await waitFor(() => expect(screen.getByTestId("ops-limits").querySelectorAll("li[data-limit]")).toHaveLength(10));
     const questions = within(limitRow("assistant_questions")).getByRole("textbox", { name: "Limit for Questions to Purser" });
     const voice = within(limitRow("voice_minutes")).getByRole("textbox", { name: "Limit for Voice minutes" });
@@ -305,7 +305,7 @@ describe("platform console workspaces (#267)", () => {
   it("reviewer read only", async () => {
     setOpsMock({ me: "reviewer" });
     detail(WS_NORDHAFEN);
-    await screen.findByRole("heading", { level: 1, name: "Nordhafen Handel Synthetic" });
+    await screen.findByRole("heading", { level: 1, name: "Demo Handel Synthetic" });
     await waitFor(() => expect(screen.getByTestId("ops-limits").querySelectorAll("li[data-limit]")).toHaveLength(10));
     // sees everything, changes nothing
     expect(screen.getByTestId("ops-ai-override-readonly")).toHaveTextContent("Chosen features off");

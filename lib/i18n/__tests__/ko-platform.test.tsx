@@ -119,7 +119,7 @@ const LATIN_ALLOWED = new Set([
   "Google",
   "Microsoft",
   // Example addresses in placeholders
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
 ]);
 

@@ -1,4 +1,4 @@
-// Synthetic demo data only (CLAUDE.md rule 5). Times are relative to now. Meridian Exports ships to buyers in
+// Synthetic demo data only (CLAUDE.md rule 5). Times are relative to now. Demo Exports ships to buyers in
 // Germany, the USA, the Netherlands, Korea, the UAE, Brazil, Belgium, Kenya, Mexico and Japan.
 import { DAY, HOUR, MIN, fromNow } from "@/lib/api/core/mock";
 import type { SubjectType } from "@/lib/api/core";
@@ -33,8 +33,8 @@ const LABEL: Record<string, string> = {
   [SUBJECT.so0231]: "SO-26-0231",
   [SUBJECT.qt0114]: "QT-26-114",
   [SUBJECT.inv0362]: "INV-26-0362",
-  [PARTY.nairobi]: "Nairobi Agro Imports Ltd",
-  [PARTY.rhein]: "Rhein Chemie Handel GmbH",
+  [PARTY.nairobi]: "Demo Nairobi Agro Imports Ltd",
+  [PARTY.rhein]: "Demo Chemie Handel GmbH",
   [uid("lc", 77120)]: "LC-BR-77120",
 };
 
@@ -161,16 +161,16 @@ export function activitySeed(): ActivityEvent[] {
   return [
     e("document.data_changed", "document", uid("doc", 4), "Filed 3 VGM slips to EXP-0418 containers", 1 * HOUR + 23 * MIN, "ai", null, { shipment_ref: "EXP-0418" }),
     e("message.queued", "shipment", SHIPMENT.exp0418, "Sent routine SI reminder to BlueWave Forwarding", 1 * HOUR + 45 * MIN, "ai", null, { ref: "EXP-0418" }),
-    e("payment.matched", "invoice", SUBJECT.inv0362, "Matched USD 42,800.00 from Savannah Auto Parts to INV-26-0362", 2 * HOUR + 6 * MIN, "ai", null, { amount: "42800.00", currency: "USD", ref: "INV-26-0362" }),
-    e("inbox.thread_linked", "message_thread", uid("thr", 1), "Linked PO 4500-2231 from Rhein Chemie to SO-26-0231", 3 * HOUR, "ai", null),
+    e("payment.matched", "invoice", SUBJECT.inv0362, "Matched USD 42,800.00 from Demo Auto Parts to INV-26-0362", 2 * HOUR + 6 * MIN, "ai", null, { amount: "42800.00", currency: "USD", ref: "INV-26-0362" }),
+    e("inbox.thread_linked", "message_thread", uid("thr", 1), "Linked PO 4500-2231 from Demo Chemie to SO-26-0231", 3 * HOUR, "ai", null),
     e("task.updated", "task", uid("tsk", 3), "Rahul completed “Check COA against spec”", 3 * HOUR + 40 * MIN, "human", rahul.id),
     e("shipment.milestone_recorded", "shipment", SHIPMENT.exp0402, "EXP-0402 arrived at Jebel Ali", 5 * HOUR, "system", null, { ref: "EXP-0402" }),
     e("shipment.booking_confirmed", "shipment", SHIPMENT.exp0421, "Priya recorded booking 26MUN-118204", 7 * HOUR, "human", priya.id, { ref: "EXP-0421" }),
-    e("inbox.thread_held", "message_thread", uid("thr", 5), "Held an email asking to change Porto Santos Bombas' bank details", 5 * HOUR + 2 * MIN, "ai", null),
+    e("inbox.thread_held", "message_thread", uid("thr", 5), "Held an email asking to change Demo Porto Santos Bombas' bank details", 5 * HOUR + 2 * MIN, "ai", null),
     e("document.approved", "document", uid("doc", 1), "Asha approved the commercial invoice for EXP-0418", 20 * HOUR, "human", asha.id),
-    e("quotation.sent", "quotation", SUBJECT.qt0114, "Kiran sent QT-26-114 to Nairobi Agro Imports", 26 * HOUR, "human", kiran.id, { ref: "QT-26-114" }),
+    e("quotation.sent", "quotation", SUBJECT.qt0114, "Kiran sent QT-26-114 to Demo Nairobi Agro Imports", 26 * HOUR, "human", kiran.id, { ref: "QT-26-114" }),
     e("shipment.status_changed", "shipment", SHIPMENT.exp0397, "EXP-0397 sailed from Nhava Sheva on Maersk Kalmar", 12 * DAY, "system", null, { ref: "EXP-0397" }),
-    e("interaction.logged", "party", PARTY.nairobi, "Kiran logged a call with Nairobi Agro Imports", 2 * DAY, "human", kiran.id),
+    e("interaction.logged", "party", PARTY.nairobi, "Kiran logged a call with Demo Nairobi Agro Imports", 2 * DAY, "human", kiran.id),
     e("sales_order.confirmed", "sales_order", SUBJECT.so0231, "Arjun confirmed SO-26-0231", 2 * DAY + 3 * HOUR, "human", arjun.id, { ref: "SO-26-0231" }),
     e("document.data_changed", "document", uid("doc", 409), "Read BL draft v2 for EXP-0409: 2 differences from the invoice", 26 * HOUR, "ai", null),
   ];
@@ -225,17 +225,17 @@ export function tasksSeed(): Task[] {
     t("File DG declaration for EXP-0418", "shipment", SHIPMENT.exp0418, 12 * HOUR, { priority: "urgent", status: "in_progress", source: "timer", checklist: [["MSDS from supplier", true], ["UN1173 packing group II confirmed", true], ["Submit on carrier portal", false]] }),
     t("Approve BL draft v2 corrections", "shipment", SHIPMENT.exp0409, 20 * HOUR, { priority: "high", assignee_user_id: rahul.id, status: "blocked", detail: "Waiting for the carrier to fix the consignee name." }),
     t("Check COA against spec", "shipment", SHIPMENT.exp0415, -6 * HOUR, { status: "done", assignee_user_id: rahul.id }),
-    t("Chase certificate of origin from Anand Organics", "shipment", SHIPMENT.exp0415, 16 * HOUR, { source: "ai", assignee_user_id: rahul.id, status: "waiting_external" }),
+    t("Chase certificate of origin from Demo Anand Organics", "shipment", SHIPMENT.exp0415, 16 * HOUR, { source: "ai", assignee_user_id: rahul.id, status: "waiting_external" }),
     t("Send SI to BlueWave", "shipment", SHIPMENT.exp0418, 17 * HOUR, { priority: "high", checklist: [["Container numbers", true], ["Seal numbers", false], ["HS codes per line", true]] }),
     t("Confirm booking with CMA CGM", "shipment", SHIPMENT.exp0421, -4 * HOUR, { priority: "high", assignee_user_id: priya.id }),
     t("Courier original documents to Al Safa", "shipment", SHIPMENT.exp0402, -1 * DAY, { assignee_user_id: priya.id }),
     t("Present documents to bank under LC-BR-77120", "shipment", SHIPMENT.exp0397, 2 * DAY, { priority: "urgent", assignee_user_id: asha.id, remind_at: fromNow(1 * DAY) }),
-    t("Call Savannah Auto Parts about balance USD 21,400.00", "invoice", SUBJECT.inv0362, 3 * HOUR, { source: "ai", assignee_user_id: asha.id }),
+    t("Call Demo Auto Parts about balance USD 21,400.00", "invoice", SUBJECT.inv0362, 3 * HOUR, { source: "ai", assignee_user_id: asha.id }),
     t("Send quotation QT-26-114", "quotation", SUBJECT.qt0114, 1 * DAY, { assignee_user_id: kiran.id }),
     t("Issue proforma for SO-26-0231", "sales_order", SUBJECT.so0231, 2 * DAY + 4 * HOUR, { assignee_user_id: arjun.id }),
     t("Book survey for damp cumin claim", "sales_order", uid("so", 244), 5 * DAY, { assignee_user_id: arjun.id, priority: "low" }),
-    t("Update Nairobi Agro Imports KYC", "party", PARTY.nairobi, 9 * DAY, { assignee_user_id: null }),
-    t("Review Q1 volumes with Rhein Chemie", "party", PARTY.rhein, null, { assignee_user_id: kiran.id, priority: "low" }),
+    t("Update Demo Nairobi Agro Imports KYC", "party", PARTY.nairobi, 9 * DAY, { assignee_user_id: null }),
+    t("Review Q1 volumes with Demo Chemie", "party", PARTY.rhein, null, { assignee_user_id: kiran.id, priority: "low" }),
     t("Arrange pre-shipment inspection", "shipment", SHIPMENT.imp0012, 4 * DAY, { assignee_user_id: null, status: "open" }),
     t("Old: re-weigh container", "shipment", SHIPMENT.exp0391, -10 * DAY, { status: "cancelled", assignee_user_id: priya.id }),
     t("Archived: duplicate VGM task", "shipment", SHIPMENT.exp0418, 1 * DAY, { archived_at: fromNow(-1 * DAY) }),
@@ -261,10 +261,10 @@ export function notificationsSeed(): Notification[] {
   });
   return [
     x("cutoff_near", "Cut-offs coming up", "DG declaration cut-off for EXP-0418 in 14 h", "Hapag-Lloyd, Nhava Sheva", 20 * MIN, "shipment", SHIPMENT.exp0418),
-    x("approval_waiting", "Approvals waiting for you", "Reply to Rhein Chemie is waiting for you", "Drafted by AI from the PO thread", 45 * MIN, "approval", uid("apr", 901)),
+    x("approval_waiting", "Approvals waiting for you", "Reply to Demo Chemie is waiting for you", "Drafted by AI from the PO thread", 45 * MIN, "approval", uid("apr", 901)),
     x("task_assigned", "Task assigned to you", "Priya assigned you “Present documents to bank under LC-BR-77120”", null, 2 * HOUR, "task", uid("tsk", 8), false, priya.id),
     x("mention", "Mentions", "Rahul mentioned you on EXP-0409", "“@Asha can you approve the corrected BL today?”", 3 * HOUR, "shipment", SHIPMENT.exp0409, false, rahul.id),
-    x("payment_overdue", "Overdue payments", "INV-26-0362 is 3 days overdue", "Savannah Auto Parts · USD 21,400.00", 6 * HOUR, "invoice", SUBJECT.inv0362, true),
+    x("payment_overdue", "Overdue payments", "INV-26-0362 is 3 days overdue", "Demo Auto Parts · USD 21,400.00", 6 * HOUR, "invoice", SUBJECT.inv0362, true),
     x("shipment_alert", "Shipment alerts", "EXP-0402 arrived at Jebel Ali", null, 5 * HOUR, "shipment", SHIPMENT.exp0402, true),
     x("task_reminder", "Task reminders", "Reminder: Send SI to BlueWave", "Due tomorrow 10:00", 26 * HOUR, "task", uid("tsk", 5), true),
     x("export_ready", "Exports ready", "Your export “Open shipments” is ready", "XLSX · 38 rows", 2 * DAY, null, null, true),
@@ -299,12 +299,12 @@ export function calendarSeed(): CalendarEvent[] {
     c("eta", "ETA", 4 * DAY, "shipment", SHIPMENT.exp0402, "Jebel Ali", { tz: "Asia/Dubai" }),
     c("eta", "ETA", 26 * DAY, "shipment", SHIPMENT.exp0397, "Santos", { tz: "America/Sao_Paulo" }),
     c("eta", "ETA", 1 * DAY, "shipment", SHIPMENT.exp0391, "Antwerp", { tz: "Europe/Brussels" }),
-    c("lc_presentation", "Present documents (LC)", 2 * DAY, "letter_of_credit", uid("lc", 77120), "Porto Santos Bombas · 21 days after BL", { allDay: true, ref: "LC-BR-77120" }),
+    c("lc_presentation", "Present documents (LC)", 2 * DAY, "letter_of_credit", uid("lc", 77120), "Demo Porto Santos Bombas · 21 days after BL", { allDay: true, ref: "LC-BR-77120" }),
     c("lc_expiry", "LC expiry", 60 * DAY, "letter_of_credit", uid("lc", 77120), "Banco Exemplo, São Paulo", { allDay: true, ref: "LC-BR-77120" }),
-    c("payment_due", "Balance due", -3 * DAY, "invoice", SUBJECT.inv0362, "Savannah Auto Parts · USD 21,400.00", { allDay: true }),
+    c("payment_due", "Balance due", -3 * DAY, "invoice", SUBJECT.inv0362, "Demo Auto Parts · USD 21,400.00", { allDay: true }),
     c("realisation_due", "Realisation due", 45 * DAY, "invoice", uid("inv", 384), "EXP-0384 · India pack: 9 months from export", { allDay: true, ref: "INV-26-0384" }),
-    c("certificate_expiry", "Halal certificate expires", 20 * DAY, "party", PARTY.rhein, "Supplier certificate on file", { allDay: true, ref: "Rhein Chemie Handel GmbH" }),
-    c("licence_expiry", "Export licence expires", 75 * DAY, "party", PARTY.nairobi, "Kenya import permit (buyer)", { allDay: true, ref: "Nairobi Agro Imports Ltd" }),
+    c("certificate_expiry", "Halal certificate expires", 20 * DAY, "party", PARTY.rhein, "Supplier certificate on file", { allDay: true, ref: "Demo Chemie Handel GmbH" }),
+    c("licence_expiry", "Export licence expires", 75 * DAY, "party", PARTY.nairobi, "Kenya import permit (buyer)", { allDay: true, ref: "Demo Nairobi Agro Imports Ltd" }),
     c("task_due", "Send SI to BlueWave", 17 * HOUR, "task", uid("tsk", 5), "Task on EXP-0418", { ref: "EXP-0418" }),
     c("cutoff", "SI cut-off", -2 * DAY, "shipment", SHIPMENT.exp0402, "MSC · Mundra", { done: true, tz: "Asia/Kolkata" }),
   ];

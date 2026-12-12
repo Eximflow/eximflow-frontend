@@ -111,7 +111,7 @@ export function contactFromLead(emailRaw: string | null | undefined, phoneRaw: s
   return { email, phone, dropped: (!!e && !email) || (!!ph && !phone) };
 }
 
-/** "rhein-chemie.example" → "https://rhein-chemie.example"; null when it can't be a URL. */
+/** "demo-chemie.example" → "https://demo-chemie.example"; null when it can't be a URL. */
 export function normalizeWebsite(raw: string): string | null {
   const v = raw.trim();
   if (!v) return null;

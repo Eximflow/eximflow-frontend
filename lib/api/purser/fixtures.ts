@@ -139,8 +139,8 @@ export const SCENARIOS: Scenario[] = [
     match: /^(note:|remember)\b/i,
     build: (ctx) => {
       const t = new Toolbox(ctx);
-      t.run("get_party", { name: "Al Noor" }, { records: [R.alNoor] });
-      const fact = ctx.question.replace(/^(note:|remember( that)?)\s*/i, "").trim() || "Al Noor wants a sortex report on every cumin order";
+      t.run("get_party", { name: "Demo Noor" }, { records: [R.alNoor] });
+      const fact = ctx.question.replace(/^(note:|remember( that)?)\s*/i, "").trim() || "Demo Noor wants a sortex report on every cumin order";
       const s = t.run("propose_memory", { scope: "party", party_id: R.alNoor.id, text: fact }, { draft: true, message: `Suggested for your team to confirm: ${fact}` });
       return s === "ok"
         ? t.plan(`Here is what I understood about ${m(R.alNoor)}: "${fact}". It's waiting for your team to confirm; AI won't use it until then.`)
@@ -152,7 +152,7 @@ export const SCENARIOS: Scenario[] = [
     match: /\b(email|e-mail|message|whatsapp|wrote|said)\b/i,
     build: (ctx) => {
       const t = new Toolbox(ctx);
-      t.run("search_messages", { party: "Al Noor", limit: 5 }, { records: [R.thread1, R.alNoor] });
+      t.run("search_messages", { party: "Demo Noor", limit: 5 }, { records: [R.thread1, R.alNoor] });
       if (/\b(draft|reply|answer)\b/i.test(ctx.question)) t.run("draft_message", { to: R.alNoor.id, topic: "reply" }, { draft: true });
       const blocked = t.calls.some((c) => c.status === "blocked_untrusted");
       return t.plan(
@@ -165,8 +165,8 @@ export const SCENARIOS: Scenario[] = [
     match: /\brule\b/i,
     build: (ctx) => {
       const t = new Toolbox(ctx);
-      const s = t.run("propose_rule", { pack: "Buyer requirements", title: "Sortex report on every cumin order for Al Noor" }, { draft: true, message: "Suggested rule waiting in Approvals: Sortex report on every cumin order for Al Noor" });
-      return s === "ok" ? t.plan("I suggested a rule: every cumin order for Al Noor Trading needs a sortex report. It's waiting in Approvals and lands in a draft of the rule pack once approved.") : t.plan("Suggesting rules needs settings access. Ask an owner or admin.");
+      const s = t.run("propose_rule", { pack: "Buyer requirements", title: "Sortex report on every cumin order for Demo Noor" }, { draft: true, message: "Suggested rule waiting in Approvals: Sortex report on every cumin order for Demo Noor" });
+      return s === "ok" ? t.plan("I suggested a rule: every cumin order for Demo Noor Trading needs a sortex report. It's waiting in Approvals and lands in a draft of the rule pack once approved.") : t.plan("Suggesting rules needs settings access. Ask an owner or admin.");
     },
   },
   {
@@ -175,7 +175,7 @@ export const SCENARIOS: Scenario[] = [
     build: (ctx) => {
       const t = new Toolbox(ctx);
       t.run("get_party", { name: "Harbor Lane" }, { records: [R.harborLane] });
-      const s = t.run("draft_quotation", { party_id: R.harborLane.id, based_on: "last order" }, { draft: true, records: [R.qt117], message: "Drafted and waiting in Approvals: Quotation for Harbor Lane Foods Inc. (USD 41,280.00, FOB Nhava Sheva)" });
+      const s = t.run("draft_quotation", { party_id: R.harborLane.id, based_on: "last order" }, { draft: true, records: [R.qt117], message: "Drafted and waiting in Approvals: Quotation for Demo Harbor Lane Foods Inc. (USD 41,280.00, FOB Nhava Sheva)" });
       return s === "ok"
         ? t.plan(`I drafted ${m(R.qt117)} for ${m(R.harborLane)} using prices from their last order. Open it to check quantities and validity; it's issued only after you approve it.`)
         : t.plan(`Your role can't draft quotations. Ask someone in Sales.`);
@@ -187,7 +187,7 @@ export const SCENARIOS: Scenario[] = [
     build: (ctx) => {
       const t = new Toolbox(ctx);
       t.run("get_shipment", { ref: "EXP-0421" }, { records: [R.exp421, R.alNoor] });
-      const s = t.run("draft_message", { party_id: R.alNoor.id, contact: "primary", topic: "buyer_update", shipment_id: R.exp421.id }, { draft: true, message: "Drafted and waiting in Approvals: Buyer update to Al Noor Trading LLC about EXP-0421" });
+      const s = t.run("draft_message", { party_id: R.alNoor.id, contact: "primary", topic: "buyer_update", shipment_id: R.exp421.id }, { draft: true, message: "Drafted and waiting in Approvals: Buyer update to Demo Noor Trading LLC about EXP-0421" });
       return s === "ok"
         ? t.plan(`I drafted an update to ${m(R.alNoor)} about ${m(R.exp421)}: the SI is in, the phytosanitary certificate is expected tomorrow. It's waiting in Approvals; nothing is sent until you approve it.`)
         : t.plan(`I can't draft messages with your role. You can still see ${m(R.exp421)} and ask someone in Operations to send the update.`);
@@ -292,8 +292,8 @@ function seedConversation(n: number, o: { question: string; ageMs: number; statu
 export function conversationsFixture(): ConversationDetail[] {
   return [
     seedConversation(1, { question: "What could miss the vessel this week?", ageMs: 40 * MIN }),
-    seedConversation(2, { question: "Remind Al Noor about EXP-0421", ageMs: DAY + 2 * HOUR }),
-    seedConversation(3, { question: "Summarise the latest email from Al Noor", ageMs: 3 * DAY }),
+    seedConversation(2, { question: "Remind Demo Noor about EXP-0421", ageMs: DAY + 2 * HOUR }),
+    seedConversation(3, { question: "Summarise the latest email from Demo Noor", ageMs: 3 * DAY }),
     seedConversation(4, { question: "Draft a quotation for Harbor Lane like their last order", ageMs: 9 * DAY }),
     seedConversation(5, { question: "Which invoices are overdue?", ageMs: 12 * DAY }),
     seedConversation(6, { question: "What's urgent today?", ageMs: 2 * DAY, skillId: SKILL_IDS.ownerBrief, title: "Owner brief · what's urgent", allowlist: ["list_cutoffs", "search_shipments", "get_shipment", "search_messages", "query_metrics", "get_receivables"] }),

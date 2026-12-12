@@ -1,5 +1,5 @@
 /**
- * Synthetic approvals for the demo workspace (Meridian Exports, selling and buying worldwide): what each desk is
+ * Synthetic approvals for the demo workspace (Demo Exports, selling and buying worldwide): what each desk is
  * waiting on, plus decided history (approved, edited, rejected, undone, expired, done automatically).
  * Times are relative to now so countdowns stay live. Ids are stable for deep links and tests.
  */
@@ -178,9 +178,9 @@ function pending(): Seed[] {
   return [
     {
       id: A.blCorrection, automation: "document_check", action: "request_amendment", desk: "documentation", subject: shipment("EXP-0418"), party: P.blueWave,
-      summary: "Request BL corrections for EXP-0418 from BlueWave Logistics",
-      payload: { subject: "EXP-0418 · draft BL corrections before release", body: "Hi Ravi,\n\nPlease correct the draft BL for EXP-0418 before release:\n1. Consignee: Al Noor Foodstuff Trading LLC (not “Al-Noor Trading”), as in LC-26-0012.\n2. Gross weight: 18,400.000 kg (packing list), not 18,040.\n3. Add the LC number in the description of goods.\n\nThanks,\nPriya", attachments: [], template: "bl_correction" },
-      reasoning: { trigger: "Draft BL received from BlueWave Logistics", reasoning: "Three fields on the draft BL differ from the LC and the packing list; the bank will refuse the documents if the consignee name differs.", if_approved: "Emails the correction request to Ravi Menon at BlueWave Logistics.", evidence: [ev("Draft BL, page 1", { document_id: fixtureId(0xf0, 1), page: 1, quote: "Consignee: Al-Noor Trading" }), ev("LC-26-0012, field 59", { document_id: fixtureId(0xf0, 2), page: 2 })] },
+      summary: "Request BL corrections for EXP-0418 from Demo BlueWave Logistics",
+      payload: { subject: "EXP-0418 · draft BL corrections before release", body: "Hi Ravi,\n\nPlease correct the draft BL for EXP-0418 before release:\n1. Consignee: Demo Noor Foodstuff Trading LLC (not “Al-Noor Trading”), as in LC-26-0012.\n2. Gross weight: 18,400.000 kg (packing list), not 18,040.\n3. Add the LC number in the description of goods.\n\nThanks,\nPriya", attachments: [], template: "bl_correction" },
+      reasoning: { trigger: "Draft BL received from Demo BlueWave Logistics", reasoning: "Three fields on the draft BL differ from the LC and the packing list; the bank will refuse the documents if the consignee name differs.", if_approved: "Emails the correction request to Ravi Menon at Demo BlueWave Logistics.", evidence: [ev("Draft BL, page 1", { document_id: fixtureId(0xf0, 1), page: 1, quote: "Consignee: Al-Noor Trading" }), ev("LC-26-0012, field 59", { document_id: fixtureId(0xf0, 2), page: 2 })] },
       confidence: "0.9400", expiresIn: 5 * HOUR, createdAgo: 40 * MIN, reason: "always_ask", policyId: POLICY_IDS.amendmentsForwarders, trigger: "external_system",
     },
     {
@@ -193,40 +193,40 @@ function pending(): Seed[] {
     {
       id: A.cargoReady, automation: "follow_ups", action: "send_reminder", desk: "logistics", subject: { type: "purchase_order", id: OTHER_SUBJECT_IDS["PO-26-0033"], ref: "PO-26-0033" }, party: P.hcmSpice,
       summary: "Ask Ho Chi Minh Spice Co. for the cargo-ready date on PO-26-0033",
-      payload: { subject: "PO-26-0033 · cargo-ready date", body: "Dear Ms Lan,\n\nCould you confirm the cargo-ready date for PO-26-0033 (black pepper 550 g/l, 18 MT)? We need it to book space on the 18 Dec sailing.\n\nBest regards,\nMeridian Exports", template: "cargo_ready_request" },
+      payload: { subject: "PO-26-0033 · cargo-ready date", body: "Dear Ms Lan,\n\nCould you confirm the cargo-ready date for PO-26-0033 (black pepper 550 g/l, 18 MT)? We need it to book space on the 18 Dec sailing.\n\nBest regards,\nDemo Exports", template: "cargo_ready_request" },
       reasoning: { trigger: "No cargo-ready date 10 days before the planned booking", reasoning: "Supplier reminders run on their own above 92% confidence; this one is at 88% because the PO was amended yesterday.", if_approved: "Emails Nguyen Thi Lan at Ho Chi Minh Spice Co." },
       confidence: "0.8800", expiresIn: 40 * HOUR, createdAgo: 3 * HOUR, reason: "low_confidence", policyId: POLICY_IDS.remindersSuppliers, trigger: "deterministic",
     },
     {
       id: A.phyto, automation: "follow_ups", action: "send_reminder", desk: "documentation", subject: shipment("EXP-0419"), party: P.mombasaInspect,
       summary: "Chase the phytosanitary certificate for EXP-0419 from Mombasa Agro Inspect",
-      payload: { subject: "EXP-0419 · phytosanitary certificate", body: "Dear Peter,\n\nA reminder that the phytosanitary certificate for EXP-0419 (avocados, 2 × 40' reefer) is needed two days before loading, on Thursday. Please share the scanned copy when ready.\n\nKind regards,\nMeridian Exports", template: "document_request" },
+      payload: { subject: "EXP-0419 · phytosanitary certificate", body: "Dear Peter,\n\nA reminder that the phytosanitary certificate for EXP-0419 (avocados, 2 × 40' reefer) is needed two days before loading, on Thursday. Please share the scanned copy when ready.\n\nKind regards,\nDemo Exports", template: "document_request" },
       reasoning: { trigger: "Certificate due in 2 days; not received", reasoning: "You asked to approve reminders to inspection agencies yourself.", if_approved: "Emails Peter Otieno at Mombasa Agro Inspect." },
       confidence: "0.9600", expiresIn: 30 * HOUR, createdAgo: 5 * HOUR, reason: "always_ask", policyId: POLICY_IDS.remindersOther, trigger: "deterministic",
     },
     {
       id: A.etaPaulista, automation: "live_tracking", action: "send_buyer_update", desk: "logistics", subject: shipment("EXP-0431"), party: P.paulista,
-      summary: "Tell Paulista Importadora the ETA for EXP-0431 moved to 19 Dec",
-      payload: { subject: "EXP-0431 · nova previsão de chegada", body: "Prezada Camila,\n\nO navio do embarque EXP-0431 atrasou em Colombo. A nova previsão de chegada em Santos é 19 de dezembro (antes: 16 de dezembro).\n\nAtenciosamente,\nMeridian Exports", template: "eta_update", language: "pt-BR" },
-      reasoning: { trigger: "Carrier ETA moved by 3 days (vessel delayed in Colombo)", reasoning: "Buyer updates run on their own only for Rhein Chemie Handel and Lakeshore Gourmet.", if_approved: "Emails Camila Souza at Paulista Importadora in Portuguese.", evidence: [ev("Carrier event 2 Dec, 06:10 UTC", { quote: "ETA SSZ 19-DEC" })] },
+      summary: "Tell Demo Paulista Importadora the ETA for EXP-0431 moved to 19 Dec",
+      payload: { subject: "EXP-0431 · nova previsão de chegada", body: "Prezada Camila,\n\nO navio do embarque EXP-0431 atrasou em Colombo. A nova previsão de chegada em Santos é 19 de dezembro (antes: 16 de dezembro).\n\nAtenciosamente,\nDemo Exports", template: "eta_update", language: "pt-BR" },
+      reasoning: { trigger: "Carrier ETA moved by 3 days (vessel delayed in Colombo)", reasoning: "Buyer updates run on their own only for Demo Chemie Handel and Demo Lakeshore Gourmet.", if_approved: "Emails Camila Souza at Demo Paulista Importadora in Portuguese.", evidence: [ev("Carrier event 2 Dec, 06:10 UTC", { quote: "ETA SSZ 19-DEC" })] },
       confidence: "0.9800", expiresIn: null, createdAgo: 1 * HOUR, reason: "conditions_not_met", policyId: POLICY_IDS.buyerUpdates, trigger: "external_system",
     },
     {
       id: A.freightQuote, automation: "freight_quotes", action: "select_freight_quote", desk: "logistics", subject: shipment("EXP-0425"), party: P.blueWave,
       summary: "Choose a freight quote for EXP-0425, Mundra to Savannah",
       payload: { options: [
-        { provider: "BlueWave Logistics", price: { amount: "2350.00", currency: "USD" }, basis: "per 40' HC", transit_days: 31, free_days: 14, valid_until: fromNow(4 * DAY), recommended: true },
+        { provider: "Demo BlueWave Logistics", price: { amount: "2350.00", currency: "USD" }, basis: "per 40' HC", transit_days: 31, free_days: 14, valid_until: fromNow(4 * DAY), recommended: true },
         { provider: "Gulf Line Agencies", price: { amount: "2180.00", currency: "USD" }, basis: "per 40' HC", transit_days: 38, free_days: 7, valid_until: fromNow(2 * DAY), recommended: false },
         { provider: "Hamburg Süd Agency Services", price: { amount: "2490.00", currency: "USD" }, basis: "per 40' HC", transit_days: 29, free_days: 10, valid_until: fromNow(5 * DAY), recommended: false },
       ] },
-      reasoning: { trigger: "Three quotes received for INMUN → USSAV", reasoning: "BlueWave is USD 170 more than the cheapest but 7 days faster with 14 free days; the buyer's LC expires 12 Jan.", if_approved: "Books BlueWave Logistics at USD 2,350.00 per 40' HC." },
+      reasoning: { trigger: "Three quotes received for INMUN → USSAV", reasoning: "BlueWave is USD 170 more than the cheapest but 7 days faster with 14 free days; the buyer's LC expires 12 Jan.", if_approved: "Books Demo BlueWave Logistics at USD 2,350.00 per 40' HC." },
       confidence: "0.8200", money: { amount: "2350.00", currency: "USD" }, expiresIn: 2 * DAY, createdAgo: 4 * HOUR, reason: "always_ask", policyId: POLICY_IDS.freightChoice, trigger: "ai_trusted_input",
     },
     {
       id: A.paymentReminder, automation: "collections", action: "send_payment_reminder", desk: "collections", subject: invoice("INV-26-0091"), party: P.alNoor,
-      summary: "Send a payment reminder for INV-26-0091 to Al Noor Foodstuff Trading",
-      payload: { subject: "INV-26-0091 · payment reminder", body: "Dear Fatima,\n\nOur invoice INV-26-0091 for USD 48,200.00 was due on 27 Nov. Could you let us know when the payment is scheduled?\n\nKind regards,\nMeridian Exports", template: "payment_reminder_1" },
-      reasoning: { trigger: "Invoice 5 days overdue", reasoning: "Payment reminders run on their own only up to USD 25,000.", if_approved: "Emails Fatima Al Mansoori at Al Noor Foodstuff Trading (first reminder)." },
+      summary: "Send a payment reminder for INV-26-0091 to Demo Noor Foodstuff Trading",
+      payload: { subject: "INV-26-0091 · payment reminder", body: "Dear Fatima,\n\nOur invoice INV-26-0091 for USD 48,200.00 was due on 27 Nov. Could you let us know when the payment is scheduled?\n\nKind regards,\nDemo Exports", template: "payment_reminder_1" },
+      reasoning: { trigger: "Invoice 5 days overdue", reasoning: "Payment reminders run on their own only up to USD 25,000.", if_approved: "Emails Fatima Al Mansoori at Demo Noor Foodstuff Trading (first reminder)." },
       confidence: "0.9500", money: { amount: "48200.00", currency: "USD" }, expiresIn: 3 * DAY, createdAgo: 6 * HOUR, reason: "conditions_not_met", policyId: POLICY_IDS.paymentReminders, trigger: "deterministic",
     },
     {
@@ -238,22 +238,22 @@ function pending(): Seed[] {
     },
     {
       id: A.invoiceGerman, automation: "document_drafting", action: "send_document", desk: "documentation", subject: shipment("EXP-0409"), party: P.rhein,
-      summary: "Send the commercial invoice and packing list for EXP-0409 to Rhein Chemie Handel",
-      payload: { subject: "EXP-0409 · Handelsrechnung und Packliste", body: "Sehr geehrter Herr Weber,\n\nanbei die Handelsrechnung und die Packliste für EXP-0409. Die Originale gehen heute per Kurier an Ihre Bank.\n\nMit freundlichen Grüßen\nMeridian Exports", attachments: [fixtureId(0xf0, 11), fixtureId(0xf0, 12)], attachment_names: ["CI_EXP-0409.pdf", "PL_EXP-0409.pdf"], language: "de", out_of_date_document_ids: [fixtureId(0xf0, 12)] },
+      summary: "Send the commercial invoice and packing list for EXP-0409 to Demo Chemie Handel",
+      payload: { subject: "EXP-0409 · Handelsrechnung und Packliste", body: "Sehr geehrter Herr Weber,\n\nanbei die Handelsrechnung und die Packliste für EXP-0409. Die Originale gehen heute per Kurier an Ihre Bank.\n\nMit freundlichen Grüßen\nDemo Exports", attachments: [fixtureId(0xf0, 11), fixtureId(0xf0, 12)], attachment_names: ["CI_EXP-0409.pdf", "PL_EXP-0409.pdf"], language: "de", out_of_date_document_ids: [fixtureId(0xf0, 12)] },
       reasoning: { trigger: "Documents finalized", reasoning: "Documents to customers always need your approval. Written in German from a learned preference.", if_approved: "Emails Jonas Weber with both PDFs attached." },
       confidence: "0.9300", expiresIn: 2 * DAY, createdAgo: 30 * MIN, reason: "always_ask", policyId: POLICY_IDS.documentsToCustomers, trigger: "deterministic", content: "ai_text", risk: ["ai_free_text"],
     },
     {
       id: A.rfqAndes, automation: "smart_inbox", action: "send_message", desk: null, subject: { type: "requirement", id: OTHER_SUBJECT_IDS["ENQ-26-0144"], ref: "ENQ-26-0144" }, party: P.andesFoods, firstContact: true,
-      summary: "Reply to Andes Foods' enquiry for cumin and black pepper",
-      payload: { subject: "RE: Cotización comino y pimienta negra", body: "Estimada Lucía,\n\nGracias por su consulta. Para preparar la cotización necesitamos confirmar: cantidad por embarque, puerto de destino (¿Callao?) e Incoterm preferido.\n\nSaludos cordiales,\nMeridian Exports", language: "es" },
+      summary: "Reply to Demo Andes Foods' enquiry for cumin and black pepper",
+      payload: { subject: "RE: Cotización comino y pimienta negra", body: "Estimada Lucía,\n\nGracias por su consulta. Para preparar la cotización necesitamos confirmar: cantidad por embarque, puerto de destino (¿Callao?) e Incoterm preferido.\n\nSaludos cordiales,\nDemo Exports", language: "es" },
       reasoning: { trigger: "New enquiry by email from lucia.paredes@andes-foods.example", reasoning: "First message to this contact; the enquiry leaves out quantity and port.", if_approved: "Emails Lucía Paredes in Spanish." },
       confidence: "0.9000", expiresIn: 3 * DAY, createdAgo: 50 * MIN, reason: "first_contact", trigger: "ai_untrusted_input", content: "ai_text_untrusted_context", risk: ["untrusted_context"],
     },
     {
       id: A.osakaLink, automation: "smart_inbox", action: "send_message", desk: null, subject: { type: "message_thread", id: OTHER_SUBJECT_IDS["THR-0931"], ref: "THR-0931" }, party: P.osakaTrading,
       summary: "Reply to Osaka Kitchen Trading about the sample shipment",
-      payload: { subject: "RE: Samples for January", body: "Dear Mr Sato,\n\nThe samples left Nhava Sheva today. You can track them at https://track-parcel-now.example/7781 and we will confirm arrival.\n\nBest regards,\nMeridian Exports" },
+      payload: { subject: "RE: Samples for January", body: "Dear Mr Sato,\n\nThe samples left Nhava Sheva today. You can track them at https://track-parcel-now.example/7781 and we will confirm arrival.\n\nBest regards,\nDemo Exports" },
       reasoning: { trigger: "Buyer asked for the sample tracking link", reasoning: "Drafted from the buyer's email; the link came from that email.", if_approved: "Emails Haruto Sato." },
       confidence: "0.8400", expiresIn: 26 * HOUR, createdAgo: 70 * MIN, reason: "risk_flags", trigger: "ai_untrusted_input", content: "ai_text_untrusted_context",
       risk: ["scan_blocked"], findings: [{ code: "unexpected_link", label: RISK_FLAG_LABELS.unexpected_link, excerpt: "https://track-parcel-now.example/7781" }],
@@ -268,21 +268,21 @@ function pending(): Seed[] {
     {
       id: A.bankChange, automation: "smart_inbox", action: "change_bank_details", desk: null, party: P.hamburgAgency, rc: "regular_forwarder",
       summary: "Change Hamburg Süd Agency Services' bank account",
-      payload: { party_bank_account: { iban_last4: "9921", bank: "Nordbank Kiel", country: "DE" }, from_message: "Email 2 Dec, 07:42" },
+      payload: { party_bank_account: { iban_last4: "9921", bank: "Demo Nordbank Kiel", country: "DE" }, from_message: "Email 2 Dec, 07:42" },
       reasoning: { trigger: "Email asking to pay into a new account from now on", reasoning: "The sender's domain is one letter off the agency's usual domain and the email asks for urgency.", if_approved: "Marks the new account verified for payments. A second person must confirm." },
       confidence: "0.4100", expiresIn: 5 * DAY, createdAgo: 90 * MIN, reason: "never_automatic", trigger: "ai_untrusted_input", risk: ["bank_detail_change", "lookalike_domain", "urgency_pressure"],
     },
     {
-      id: A.memorySortex, automation: "smart_inbox", action: "confirm_memory", desk: null, subject: { type: "memory", id: MEMORY_IDS.alNoorSortex, ref: "Al Noor · Sortex report" }, party: P.alNoor, rc: "other",
-      summary: "Remember: Al Noor Foodstuff Trading wants a Sortex report with every cumin shipment",
-      payload: { memory_id: MEMORY_IDS.alNoorSortex }, reasoning: { trigger: "Learned from three corrections", reasoning: "You added the Sortex report to three correction requests for this buyer.", if_approved: "Adds it to what the AI knows about Al Noor Foodstuff Trading." },
+      id: A.memorySortex, automation: "smart_inbox", action: "confirm_memory", desk: null, subject: { type: "memory", id: MEMORY_IDS.alNoorSortex, ref: "Demo Noor · Sortex report" }, party: P.alNoor, rc: "other",
+      summary: "Remember: Demo Noor Foodstuff Trading wants a Sortex report with every cumin shipment",
+      payload: { memory_id: MEMORY_IDS.alNoorSortex }, reasoning: { trigger: "Learned from three corrections", reasoning: "You added the Sortex report to three correction requests for this buyer.", if_approved: "Adds it to what the AI knows about Demo Noor Foodstuff Trading." },
       confidence: "0.8800", expiresIn: null, createdAgo: 5 * HOUR, reason: "never_automatic",
     },
     {
       id: A.ruleSortex, automation: "document_check", action: "adopt_rule", desk: "documentation", party: P.alNoor, rc: "other",
-      summary: "Add a document rule: Sortex report for Al Noor cumin orders",
+      summary: "Add a document rule: Sortex report for Demo Noor cumin orders",
       payload: { rule: { party_id: P.alNoor.id, document_type: "SORTEX_REPORT", product: "cumin", level: "mandatory" } },
-      reasoning: { trigger: "Same correction made on three shipments", reasoning: "A rule would make Document check expect it on every cumin shipment to this buyer.", if_approved: "Adds the rule to Al Noor's document rules." },
+      reasoning: { trigger: "Same correction made on three shipments", reasoning: "A rule would make Document check expect it on every cumin shipment to this buyer.", if_approved: "Adds the rule to Demo Noor's document rules." },
       confidence: "0.8000", expiresIn: null, createdAgo: 4 * HOUR, reason: "never_automatic",
     },
     {
@@ -302,7 +302,7 @@ function pending(): Seed[] {
     {
       id: A.siGulf, automation: "document_drafting", action: "submit_shipping_instructions", desk: "logistics", subject: shipment("EXP-0422"), party: P.gulfLine,
       summary: "Submit shipping instructions for EXP-0422 to Gulf Line Agencies",
-      payload: { subject: "EXP-0422 · shipping instructions", body: "Dear Imran,\n\nPlease find the shipping instructions for EXP-0422 attached. Consignee and notify party as per LC-26-0019.\n\nRegards,\nMeridian Exports", attachments: [fixtureId(0xf0, 22)], attachment_names: ["SI_EXP-0422.pdf"], template: "si_cover" },
+      payload: { subject: "EXP-0422 · shipping instructions", body: "Dear Imran,\n\nPlease find the shipping instructions for EXP-0422 attached. Consignee and notify party as per LC-26-0019.\n\nRegards,\nDemo Exports", attachments: [fixtureId(0xf0, 22)], attachment_names: ["SI_EXP-0422.pdf"], template: "si_cover" },
       reasoning: { trigger: "Booking confirmed; SI cut-off in 3 days", reasoning: "Shipping instructions went back to asking first after a wrong consignee 3 days ago.", if_approved: "Emails the SI to Imran Qureshi." },
       confidence: "0.9500", expiresIn: 3 * DAY, createdAgo: 3 * HOUR, reason: "always_ask", policyId: POLICY_IDS.shippingInstructions, trigger: "deterministic",
     },
@@ -310,7 +310,7 @@ function pending(): Seed[] {
     {
       id: A.bankAdvice, automation: "collections", action: "send_message", desk: "collections", subject: { type: "invoice", id: BANK_CHASE_INVOICE_ID, ref: "INV-2026-0144" }, party: P.harbourBank,
       summary: "Ask Harbour Trade Bank for the inward remittance message (IRM) for INV-2026-0144",
-      payload: { subject: "INV-2026-0144 · inward remittance message (IRM)", body: "Dear Trade services desk,\n\nWe received a payment of USD 18,900.00 against invoice INV-2026-0144 but the inward remittance message (IRM) has not reached us. Could you please send it so we can complete the export realisation?\n\nKind regards,\nMeridian Exports" },
+      payload: { subject: "INV-2026-0144 · inward remittance message (IRM)", body: "Dear Trade services desk,\n\nWe received a payment of USD 18,900.00 against invoice INV-2026-0144 but the inward remittance message (IRM) has not reached us. Could you please send it so we can complete the export realisation?\n\nKind regards,\nDemo Exports" },
       reasoning: { trigger: "USD 18,900.00 was received and the inward remittance message (IRM) is not mapped yet.", reasoning: "The bank issues the message for a payment it received; the export realisation waits for it.", if_approved: "Emails the Trade services desk at Harbour Trade Bank (first reminder)." },
       confidence: "0.9400", money: { amount: "18900.00", currency: "USD" }, expiresIn: 3 * DAY, createdAgo: 2 * HOUR, reason: "always_ask", trigger: "deterministic",
     },
@@ -322,8 +322,8 @@ function decidedSeeds(): Seed[] {
   return [
     {
       id: A.autoOpen, automation: "follow_ups", action: "send_reminder", desk: "logistics", subject: shipment("EXP-0418"), party: P.blueWave,
-      summary: "Reminder to BlueWave Logistics: SI for EXP-0418 due in 30 h",
-      payload: { subject: "EXP-0418 · shipping instructions due", body: "Hi Ravi, a reminder that the SI for EXP-0418 is due by tomorrow 18:00 IST. Thanks, Meridian Exports", template: "si_reminder" },
+      summary: "Reminder to Demo BlueWave Logistics: SI for EXP-0418 due in 30 h",
+      payload: { subject: "EXP-0418 · shipping instructions due", body: "Hi Ravi, a reminder that the SI for EXP-0418 is due by tomorrow 18:00 IST. Thanks, Demo Exports", template: "si_reminder" },
       reasoning: { trigger: "SI cut-off in 30 h", reasoning: "Reminders to forwarders by email run on their own.", if_approved: "Emails Ravi Menon." },
       confidence: "0.9800", createdAgo: 15 * 1000, route: "auto_with_undo", reason: "policy_allows", policyId: POLICY_IDS.remindersForwarders, trigger: "deterministic",
       status: "approved", decidedBy: null, decidedAgo: 15 * 1000, byPolicy: true, outboxId: fixtureId(0xa2, 31), outboxHoldMs: 25 * 1000,
@@ -338,14 +338,14 @@ function decidedSeeds(): Seed[] {
     },
     {
       id: A.approvedPriya, automation: "document_check", action: "request_amendment", desk: "documentation", subject: shipment("EXP-0419"), party: P.nairobi,
-      summary: "Request a corrected certificate of origin from Nairobi Fresh Produce",
+      summary: "Request a corrected certificate of origin from Demo Nairobi Fresh Produce",
       payload: { subject: "EXP-0419 · certificate of origin", body: "Dear Wanjiru, the certificate of origin shows 1,180 cartons; the packing list has 1,200. Could you issue a corrected one?" },
       reasoning: { trigger: "Certificate of origin read", reasoning: "Carton count differs from the packing list.", if_approved: "Emails Wanjiru Kamau." },
       confidence: "0.9500", createdAgo: 5 * HOUR, reason: "always_ask", policyId: POLICY_IDS.amendmentsSuppliers, status: "approved", decidedBy: PRIYA, decidedAgo: 1 * HOUR, outboxId: fixtureId(0xa2, 33), outboxHoldMs: -HOUR,
     },
     {
       id: A.editedAsha, automation: "live_tracking", action: "send_buyer_update", desk: "logistics", subject: shipment("EXP-0412"), party: P.lakeshore,
-      summary: "Tell Lakeshore Gourmet the vessel for EXP-0412 departed",
+      summary: "Tell Demo Lakeshore Gourmet the vessel for EXP-0412 departed",
       payload: { subject: "EXP-0412 departed", body: "Dear Ethan, the vessel carrying EXP-0412 departed Nhava Sheva today. ETA Savannah 6 Jan." },
       finalPayload: { subject: "EXP-0412 departed Nhava Sheva", body: "Dear Ethan, the vessel carrying EXP-0412 departed Nhava Sheva today. ETA Savannah 6 Jan; we will send the original BL by courier on Friday." },
       editDiff: { subject: { from: "EXP-0412 departed", to: "EXP-0412 departed Nhava Sheva" }, body: { added: "we will send the original BL by courier on Friday." } },
@@ -354,7 +354,7 @@ function decidedSeeds(): Seed[] {
     },
     {
       id: A.rejected, automation: "collections", action: "send_payment_reminder", desk: "collections", subject: invoice("INV-26-0084"), party: P.paulista,
-      summary: "Send a second payment reminder for INV-26-0084 to Paulista Importadora",
+      summary: "Send a second payment reminder for INV-26-0084 to Demo Paulista Importadora",
       payload: { body: "Dear Camila, our invoice INV-26-0084 is now 18 days overdue. Please arrange payment." },
       reasoning: { trigger: "Invoice 18 days overdue", reasoning: "Second rung of the reminder ladder.", if_approved: "Emails Camila Souza." },
       confidence: "0.9300", money: { amount: "26450.00", currency: "USD" }, createdAgo: 22 * HOUR, reason: "conditions_not_met", policyId: POLICY_IDS.paymentReminders,

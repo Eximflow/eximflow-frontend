@@ -25,7 +25,7 @@ export function useRecordOptions(kind: RecordKind | null, q = "", options: { ena
   });
 }
 
-/** One record's reference and party (labels on documents: "EXP-0409 · Rhein Chemie"). */
+/** One record's reference and party (labels on documents: "EXP-0409 · Demo Chemie"). */
 export function useRecordBrief(kind: RecordKind, id: string | null | undefined) {
   return useQuery({
     queryKey: [DOMAIN[kind], "documents-brief", kind, id],

@@ -1,5 +1,5 @@
 /**
- * Synthetic "owed by the government" for Meridian (mock mode and tests): INR base, items in INR, USD and one in AED
+ * Synthetic "owed by the government" for Demo (mock mode and tests): INR base, items in INR, USD and one in AED
  * with no listed rate (so "Not converted" shows), in the groups RODTEP, IGST_REFUND, DRAWBACK, ROSCTL and SCRIPS
  * (the pack's programme names; the screen never hard-codes them). Dates are relative to the workspace day (`dayKey`).
  * Totals are worked out here the way the server does (per currency, base only when every currency has a rate).

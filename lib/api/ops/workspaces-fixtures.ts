@@ -6,7 +6,7 @@ import { signupFixtures } from "./signups-fixtures";
 import type { LimitKey, OpsAIOverride, OpsLimit, OpsLimits, OpsMember, OpsWorkspaceDetail } from "./types";
 import { LIMIT_KEYS } from "./types";
 
-/** The same synthetic company has the same id on every console screen: Insights' ids for Meridian and Nordhafen, Sign-ups' for the other two. */
+/** The same synthetic company has the same id on every console screen: Insights' ids for Demo and Nordhafen, Sign-ups' for the other two. */
 const insightsId = (slug: string) => OPS_WORKSPACES.find((w) => w.slug === slug)!.workspace_id;
 const signupId = (name: string) => signupFixtures().find((s) => s.name === name)!.tenant_id;
 
@@ -63,7 +63,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
     {
       ...base,
       tenant_id: WS_MERIDIAN,
-      name: "Meridian Exports Synthetic",
+      name: "Demo Exports Synthetic",
       slug: "meridian-exports-synthetic",
       country: "IN",
       base_currency: "INR",
@@ -82,7 +82,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
       credits_used_cycle: "1287.5",
       open_credit_request_reference: "CRQ-0007",
       trade_roles: ["exporter"],
-      members_list: [member(3, "Anita Rao", "anita@meridian.example", "owner", 40, 3), member(4, "Vikram Shah", "vikram@meridian.example", "operations", 38, 20), member(5, "Neha Jain", "neha@meridian.example", "finance", 30, 400)],
+      members_list: [member(3, "Anita Rao", "anita@demo-exports.example", "owner", 40, 3), member(4, "Vikram Shah", "vikram@demo-exports.example", "operations", 38, 20), member(5, "Neha Jain", "neha@demo-exports.example", "finance", 30, 400)],
       usage: [
         { meter: "document_pages_read", quantity: "412", credits: "412" },
         { meter: "assistant_questions", quantity: "38", credits: "38" },
@@ -94,7 +94,7 @@ export function workspaceFixtures(): OpsWorkspaceDetail[] {
     {
       ...base,
       tenant_id: WS_NORDHAFEN,
-      name: "Nordhafen Handel Synthetic",
+      name: "Demo Handel Synthetic",
       slug: "nordhafen-handel-synthetic",
       country: "DE",
       base_currency: "EUR",

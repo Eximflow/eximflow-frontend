@@ -44,7 +44,7 @@ describe("TSK-04 shipment plan", () => {
 describe("messages: party and record party", () => {
   it("names the party and finds a record's party", async () => {
     const p = await messagesApi.party(PARTY.rhein);
-    expect(p).toMatchObject({ name: "Rhein Chemie Handel GmbH", country: "DE" });
+    expect(p).toMatchObject({ name: "Demo Chemie Handel GmbH", country: "DE" });
     expect(await messagesApi.recordParty({ type: "party", id: PARTY.porto })).toBe(PARTY.porto);
     expect(await messagesApi.recordParty({ type: "shipment", id: SUBJECT.exp0418 })).toBeTruthy();
     expect(await messagesApi.recordParty({ type: "shipment", id: "unknown" })).toBeNull();

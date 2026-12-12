@@ -1856,7 +1856,7 @@
     "dropHint": "A PDF, a photo or scan, a Word file (.docx) or an Excel file (.xlsx), up to 25 MB.",
     "language": "Language of the template",
     "name": "Name (optional)",
-    "namePlaceholder": "For example, Al Noor Trading invoice",
+    "namePlaceholder": "For example, Demo Noor Trading invoice",
     "start": "Create template",
     "tryAgain": "Try again",
     "chooseAnother": "Choose another file",

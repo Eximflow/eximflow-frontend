@@ -99,7 +99,7 @@ export interface PortalMilestone {
   planned_at: string | null;
   actual_at: string | null;
   location: string | null;
-  /** "Meridian Exports" or the outside company that recorded it. */
+  /** "Demo Exports" or the outside company that recorded it. */
   recorded_by: string | null;
   note: string | null;
 }

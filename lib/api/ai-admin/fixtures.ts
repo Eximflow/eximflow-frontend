@@ -51,7 +51,7 @@ const OWNER_V2: SkillVersionCreate = {
 const GULF_V1: SkillVersionCreate = {
   prompt_template: "Draft payment reminders for buyers in the Gulf.\nPolite, short, in English and Arabic when the contact's language is Arabic.\nNever mention penalties unless the contract does.",
   tool_allowlist: ["get_party", "get_receivables", "draft_message", "search_messages", "list_cutoffs"],
-  examples: [{ question: "Remind Al Noor about INV-0041", answer: "A reminder for INV-0041 (USD 18,450) waiting in Approvals." }],
+  examples: [{ question: "Remind Demo Noor about INV-0041", answer: "A reminder for INV-0041 (USD 18,450) waiting in Approvals." }],
   eval_suite_id: "purser.safety.v1",
 };
 const GULF_V2: SkillVersionCreate = { ...GULF_V1, prompt_template: `${GULF_V1.prompt_template}\nMention the bank details already on the invoice, never new ones.` };

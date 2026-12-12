@@ -34,7 +34,7 @@ describe("onboarding import proposals: operations", () => {
       sent.push({ body: init.body, ifMatch: init.ifMatch });
       return proposalsMock.edit(init.path!.onboarding_import_id, init.path!.proposal_id, init.body?.values, init.ifMatch);
     });
-    const p = await named(OPEN_BATCH_ID, "Northwind Trading GmbH");
+    const p = await named(OPEN_BATCH_ID, "Demo Northwind GmbH");
     const draft = { ...p.values, city: "Bremen", email: "", legal_name: p.values.legal_name! };
     const values = changedValues(p, draft);
     expect(values).toEqual({ city: "Bremen", email: null });
@@ -70,18 +70,18 @@ describe("onboarding import proposals: operations", () => {
       bodies.push({ body: init.body, ifMatch: init.ifMatch });
       return proposalsMock.accept(init.path!.onboarding_import_id, init.path!.proposal_id, init.body?.as_new, init.ifMatch);
     });
-    const north = await named(OPEN_BATCH_ID, "Northwind Trading GmbH");
+    const north = await named(OPEN_BATCH_ID, "Demo Northwind GmbH");
     const created = await acceptProposal(north);
-    expect(created).toMatchObject({ status: "created", version: 2, created_record: { type: "party", label: "Northwind Trading GmbH" } });
+    expect(created).toMatchObject({ status: "created", version: 2, created_record: { type: "party", label: "Demo Northwind GmbH" } });
     // decided comes before the version check: an old If-Match is still a 409
     await expect(acceptProposal(north)).rejects.toMatchObject({ status: 409, code: "proposal_decided" });
 
-    const dup = await named(OPEN_BATCH_ID, "Al Noor Trading LLC");
+    const dup = await named(OPEN_BATCH_ID, "Demo Noor Trading LLC");
     // like the backend (BE #1044), a duplicate names its existing record: the label is that record's name
-    expect(dup.duplicate_of).toMatchObject({ type: "party", label: "Al Noor Trading L.L.C." });
+    expect(dup.duplicate_of).toMatchObject({ type: "party", label: "Demo Noor Trading L.L.C." });
     const linked = await acceptProposal(dup, false);
-    expect(linked).toMatchObject({ status: "linked", created_record: { id: dup.duplicate_of!.id, label: "Al Noor Trading L.L.C." } });
-    const second = (await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Al Noor Trading FZE", country: "AE" }, duplicate_of: dup.duplicate_of }]))[0]!;
+    expect(linked).toMatchObject({ status: "linked", created_record: { id: dup.duplicate_of!.id, label: "Demo Noor Trading L.L.C." } });
+    const second = (await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Demo Noor Trading FZE", country: "AE" }, duplicate_of: dup.duplicate_of }]))[0]!;
     expect(await acceptProposal(second, true)).toMatchObject({ status: "created" });
     expect(bodies).toEqual([
       { body: { as_new: false }, ifMatch: 'W/"1"' },
@@ -185,7 +185,7 @@ describe("onboarding import proposals: operations", () => {
     expect([...parties].sort((x, y) => y - x)).toEqual(parties);
     expect(rows.find((p) => p.kind === "party")).toMatchObject({ source: "ai", occurrences: 14, confidence: 0.9 });
     // every kind of the showcase, with its issue
-    expect(rows.filter((p) => p.duplicate_of).map(proposalName)).toEqual(["Al Noor Trading LLC"]);
+    expect(rows.filter((p) => p.duplicate_of).map(proposalName)).toEqual(["Demo Noor Trading LLC"]);
     expect(rows.filter((p) => p.errors.length).map(proposalName).sort()).toEqual(["27AAAPL1234C1Z5", "Sunrise Foods"].sort());
     expect((await named(OPEN_BATCH_ID, "Cotton T-shirts")).warnings[0]).toMatchObject({ code: "sku_generated" });
     expect(await list(OPEN_BATCH_ID, { duplicates: true })).toHaveLength(1);
@@ -208,7 +208,7 @@ describe("onboarding import proposals: operations", () => {
     await expect(callOp("list_onboarding_proposals", { path: { onboarding_import_id: "00000000-0000-4000-8000-0000000000aa" } })).rejects.toMatchObject({ status: 404, code: "onboarding_import_not_found" });
     // the batch's counts follow the decisions
     asRole("owner");
-    const p: OnboardingProposal = await named(OPEN_BATCH_ID, "Pacific Rim Imports");
+    const p: OnboardingProposal = await named(OPEN_BATCH_ID, "Demo Pacific Rim Imports");
     await acceptProposal(p);
     const batch = await callOp("get_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID } });
     expect(batch.proposals_by_kind.party).toEqual({ proposed: 7, created: 1, linked: 0, rejected: 0 });

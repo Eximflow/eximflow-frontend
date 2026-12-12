@@ -110,7 +110,7 @@ const ALLOWED_IDENTICAL = new Set([
   "UN/LOCODE",
   "VGM",
   "WhatsApp",
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
   "{code}",
   "{country} · {schedule}",

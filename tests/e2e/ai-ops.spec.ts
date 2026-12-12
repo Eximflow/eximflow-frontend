@@ -73,7 +73,7 @@ test.describe("Approvals 2.0 (desktop)", () => {
     await page.keyboard.press("e");
     const body = page.locator("#approval-edit-body");
     await expect(body).toBeFocused();
-    await body.fill("Dear Mr Sato,\n\nThe samples left Nhava Sheva today. We will send the courier's tracking number separately.\n\nBest regards,\nMeridian Exports");
+    await body.fill("Dear Mr Sato,\n\nThe samples left Nhava Sheva today. We will send the courier's tracking number separately.\n\nBest regards,\nDemo Exports");
     await page.keyboard.press("ControlOrMeta+Enter");
     await expect(page.locator("[data-undo-tray]").first()).toContainText(/Sending in|Sent for you/);
     await page.getByRole("link", { name: "Decided" }).click();
@@ -222,7 +222,7 @@ test.describe("Automations and learned facts", () => {
     await fact.getByRole("button", { name: "Confirm" }).click();
     await expect(page.locator("[data-memory]").filter({ hasText: "Sortex" })).toHaveCount(0);
     await page.getByRole("navigation").getByRole("link", { name: /Approvals|Waiting for you/ }).first().click();
-    await expect(queue(page).getByRole("button", { name: /Remember: Al Noor Foodstuff Trading wants a Sortex report/ })).toHaveCount(0);
+    await expect(queue(page).getByRole("button", { name: /Remember: Demo Noor Foodstuff Trading wants a Sortex report/ })).toHaveCount(0);
   });
 
   test("finance reads learned facts without buttons", async ({ page }) => {

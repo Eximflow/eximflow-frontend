@@ -21,13 +21,13 @@ function party(name: string, country: string, rc: RecipientClass, ...contacts: s
 }
 
 export const AI_PARTIES = {
-  rhein: party("Rhein Chemie Handel GmbH", "DE", "customer", "Jonas Weber"),
-  alNoor: party("Al Noor Foodstuff Trading LLC", "AE", "customer", "Fatima Al Mansoori", "Omar Haddad"),
-  paulista: party("Paulista Importadora Ltda", "BR", "customer", "Camila Souza"),
-  lakeshore: party("Lakeshore Gourmet Inc.", "US", "customer", "Ethan Brooks"),
-  nairobi: party("Nairobi Fresh Produce Ltd", "KE", "supplier", "Wanjiru Kamau"),
+  rhein: party("Demo Chemie Handel GmbH", "DE", "customer", "Jonas Weber"),
+  alNoor: party("Demo Noor Foodstuff Trading LLC", "AE", "customer", "Fatima Al Mansoori", "Omar Haddad"),
+  paulista: party("Demo Paulista Importadora Ltda", "BR", "customer", "Camila Souza"),
+  lakeshore: party("Demo Lakeshore Gourmet Inc.", "US", "customer", "Ethan Brooks"),
+  nairobi: party("Demo Nairobi Fresh Produce Ltd", "KE", "supplier", "Wanjiru Kamau"),
   hcmSpice: party("Ho Chi Minh Spice Co.", "VN", "supplier", "Nguyen Thi Lan"),
-  blueWave: party("BlueWave Logistics", "IN", "regular_forwarder", "Ravi Menon"),
+  blueWave: party("Demo BlueWave Logistics", "IN", "regular_forwarder", "Ravi Menon"),
   gulfLine: party("Gulf Line Agencies", "AE", "regular_forwarder", "Imran Qureshi"),
   saigonCargo: party("Saigon Cargo Partners", "VN", "regular_forwarder", "Tran Van Minh"),
   hamburgAgency: party("Hamburg Süd Agency Services", "DE", "regular_forwarder", "Lena Fischer"),
@@ -35,7 +35,7 @@ export const AI_PARTIES = {
   santosBroker: party("Santos Customs Brokers", "BR", "other", "Rafael Lima"),
   harbourBank: party("Harbour Trade Bank", "SG", "bank", "Trade services desk"),
   osakaTrading: party("Osaka Kitchen Trading K.K.", "JP", "customer", "Haruto Sato"),
-  andesFoods: party("Andes Foods S.A.C.", "PE", "customer", "Lucía Paredes"),
+  andesFoods: party("Demo Andes Foods S.A.C.", "PE", "customer", "Lucía Paredes"),
 } as const;
 
 export type MockPartyKey = keyof typeof AI_PARTIES;

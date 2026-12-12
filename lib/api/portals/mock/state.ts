@@ -106,8 +106,8 @@ export const PORTAL_MOCK_SCENARIOS = { severalWorkspaces: "several_workspaces", 
 
 /** The two demo workspaces of `several_workspaces`, and the existing account each one answers as. */
 export const PORTAL_MOCK_WORKSPACES = [
-  { id: "0190f0d4-9300-7000-9000-000000000001", name: "Meridian Exports (demo)", as: PORTAL_DEMO_VIEWERS.forwarder },
-  { id: "0190f0d4-9300-7000-9000-000000000002", name: "Nordhafen Handel (demo)", as: EXTERNAL_USER_IDS.forwarderDe },
+  { id: "0190f0d4-9300-7000-9000-000000000001", name: "Demo Exports (demo)", as: PORTAL_DEMO_VIEWERS.forwarder },
+  { id: "0190f0d4-9300-7000-9000-000000000002", name: "Demo Handel (demo)", as: EXTERNAL_USER_IDS.forwarderDe },
 ] as const;
 
 function notInvited(): never {

@@ -669,7 +669,7 @@
     "revoked": "Se revocó la invitación a {email}",
     "noInvitations": "Aún no hay invitaciones",
     "emails": "Direcciones de correo",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Sepáralas con comas, espacios o saltos de línea.",
     "roleLabel": "Rol",
     "parse": {

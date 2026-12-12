@@ -5,9 +5,9 @@ import { etagFor } from "@/lib/api/core/etag";
 
 type Row = { id: string; name: string; country: string; version?: number; archived_at?: string | null };
 const seed: Row[] = [
-  { id: "p1", name: "Rhein Chemie Handel GmbH", country: "DE", version: 1 },
-  { id: "p2", name: "Al Noor Foodstuff LLC", country: "AE", version: 3 },
-  { id: "p3", name: "Savannah Auto Parts Inc.", country: "US", version: 1 },
+  { id: "p1", name: "Demo Chemie Handel GmbH", country: "DE", version: 1 },
+  { id: "p2", name: "Demo Noor Foodstuff LLC", country: "AE", version: 3 },
+  { id: "p3", name: "Demo Auto Parts Inc.", country: "US", version: 1 },
 ];
 
 describe("mock helpers", () => {
@@ -39,10 +39,10 @@ describe("createMockStore", () => {
 
   it("creates, updates with versions and rejects stale If-Match with a 412", () => {
     const s = createMockStore(seed, { idPrefix: "pty" });
-    const created = s.create({ name: "Veldhuis Pharma BV", country: "NL" });
+    const created = s.create({ name: "Demo Pharma BV", country: "NL" });
     expect(created.id).toMatch(/^pty_mock_/);
     expect(created.version).toBe(1);
-    const updated = s.update("p2", { name: "Al Noor Foodstuff Trading LLC" }, etagFor(3));
+    const updated = s.update("p2", { name: "Demo Noor Foodstuff Trading LLC" }, etagFor(3));
     expect(updated.version).toBe(4);
     let err: unknown;
     try {

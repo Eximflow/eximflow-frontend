@@ -39,14 +39,14 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   await expect(page.getByTestId("review-row")).toHaveCount(8);
 
   // the AI reading and the duplicate are marked
-  const north = row(page, "Northwind Trading GmbH");
+  const north = row(page, "Demo Northwind GmbH");
   await expect(north).toContainText("Seen in 14 files");
   await expect(north).toContainText("90% confident");
-  await expect(row(page, "Al Noor Trading LLC")).toContainText("Already in EximFlow: Al Noor Trading L.L.C.");
+  await expect(row(page, "Demo Noor Trading LLC")).toContainText("Already in EximFlow: Demo Noor Trading L.L.C.");
   if (phone) await noSidewaysScroll(page);
 
   // edit: open the sheet, change the city, save, then accept
-  await north.getByRole("button", { name: "Review Northwind Trading GmbH", exact: true }).click();
+  await north.getByRole("button", { name: "Review Demo Northwind GmbH", exact: true }).click();
   const sheet = page.getByRole("dialog");
   await expect(sheet.getByTestId("proposal-evidence").first()).toContainText("INV-2025-118.pdf · page 1");
   if (phone) {
@@ -58,26 +58,26 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   await sheet.getByRole("button", { name: "Save changes", exact: true }).click();
   await expect(page.getByText("Changes saved", { exact: true })).toBeVisible();
   await expect(sheet.getByLabel("City", { exact: true })).toHaveValue("Bremen");
-  await sheet.getByRole("button", { name: "Accept Northwind Trading GmbH", exact: true }).click();
+  await sheet.getByRole("button", { name: "Accept Demo Northwind GmbH", exact: true }).click();
   await expect(sheet.getByText("Created", { exact: true })).toBeVisible();
   await sheet.getByRole("button", { name: "Close", exact: true }).click();
   await expect(sheet).toHaveCount(0);
-  await expect(row(page, "Northwind Trading GmbH")).toContainText("Created");
-  await expect(row(page, "Northwind Trading GmbH")).toContainText("Bremen");
-  await expect(row(page, "Northwind Trading GmbH").getByRole("link", { name: "Open record", exact: true })).toBeVisible();
+  await expect(row(page, "Demo Northwind GmbH")).toContainText("Created");
+  await expect(row(page, "Demo Northwind GmbH")).toContainText("Bremen");
+  await expect(row(page, "Demo Northwind GmbH").getByRole("link", { name: "Open record", exact: true })).toBeVisible();
 
   // link the duplicate to the existing party
-  const alNoor = row(page, "Al Noor Trading LLC");
+  const alNoor = row(page, "Demo Noor Trading LLC");
   if (phone) {
-    const box = await alNoor.getByRole("button", { name: "Link Al Noor Trading LLC to the existing record", exact: true }).boundingBox();
+    const box = await alNoor.getByRole("button", { name: "Link Demo Noor Trading LLC to the existing record", exact: true }).boundingBox();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
-  await alNoor.getByRole("button", { name: "Link Al Noor Trading LLC to the existing record", exact: true }).click();
+  await alNoor.getByRole("button", { name: "Link Demo Noor Trading LLC to the existing record", exact: true }).click();
   await expect(alNoor).toContainText("Linked");
   await expect(kind(page, "Parties 6 to review")).toBeVisible();
 
   // bulk reject two buyers
-  await page.getByRole("checkbox", { name: "Select Pacific Rim Imports", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Select Demo Pacific Rim Imports", exact: true }).click();
   await page.getByRole("checkbox", { name: "Select Buyer 4 Trading Co", exact: true }).click();
   const bar = page.getByTestId("bulk-bar");
   await expect(bar).toContainText("2 selected");
@@ -97,7 +97,7 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   }
   await reject.click();
   await expect(page.getByTestId("bulk-summary")).toHaveText("2 rejected · 0 need fixing");
-  await expect(row(page, "Pacific Rim Imports")).toContainText("Rejected");
+  await expect(row(page, "Demo Pacific Rim Imports")).toContainText("Rejected");
   await expect(row(page, "Buyer 4 Trading Co")).toContainText("Rejected");
   await expect(kind(page, "Parties 4 to review")).toBeVisible();
   if (phone) await noSidewaysScroll(page);

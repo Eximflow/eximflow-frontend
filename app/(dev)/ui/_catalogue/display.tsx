@@ -139,8 +139,8 @@ export function DisplaySection() {
           <RefChip value="SB 7338701" size="sm" />
         </Row>
         <Row>
-          <PartyChip name="Rheinfeld Chemie" country="DE" role="Customer" href="#display" />
-          <PartyChip name="Noor Al Khaleej" country="AE" role="Consignee" outside />
+          <PartyChip name="Demo Rheinfeld Chemie" country="DE" role="Customer" href="#display" />
+          <PartyChip name="Demo Noor Al Khaleej" country="AE" role="Consignee" outside />
           <PartyChip name="Vale Verde" country="BR" size="sm" />
         </Row>
         <Row>
@@ -159,7 +159,7 @@ export function DisplaySection() {
       <Specimen title="KeyValueList" note={t("catalogue.notes.kv")}>
         <KeyValueList
           items={[
-            { key: "buyer", label: "Buyer", value: <PartyChip name="Rheinfeld Chemie" country="DE" size="sm" /> },
+            { key: "buyer", label: "Buyer", value: <PartyChip name="Demo Rheinfeld Chemie" country="DE" size="sm" /> },
             { key: "inco", label: "Incoterm", value: "CIF Hamburg" },
             { key: "bl", label: "BL number", value: "MEDU8812345", mono: true },
             { key: "lc", label: "LC number", value: null },

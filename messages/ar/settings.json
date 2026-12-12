@@ -669,7 +669,7 @@
     "revoked": "أُلغيت الدعوة إلى {email}",
     "noInvitations": "لا توجد دعوات بعد",
     "emails": "عناوين البريد الإلكتروني",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "افصل بينها بفواصل أو مسافات أو أسطر جديدة.",
     "roleLabel": "الدور",
     "parse": {

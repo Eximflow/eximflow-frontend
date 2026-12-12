@@ -12,7 +12,7 @@ afterEach(() => setApiMode(null));
 describe("risk lookups (mock world)", () => {
   it("filters parties by role and text", async () => {
     const brokers = await searchParties("", "customs_broker");
-    expect(brokers.map((p) => p.name)).toEqual(["Portline Customs Services LLP", "Creekside Clearing Agency LLC"]);
+    expect(brokers.map((p) => p.name)).toEqual(["Portline Customs Services LLP", "Demo Creekside Clearing Agency LLC"]);
     const found = await searchParties("baltica");
     expect(found).toHaveLength(1);
     expect(found[0].country).toBe("EE");
@@ -21,7 +21,7 @@ describe("risk lookups (mock world)", () => {
   it("finds shipments by ref or buyer and carries what the forms prefill", async () => {
     const [s] = await searchShipments("0418");
     expect(s.ref).toBe("EXP-2026-0418");
-    expect(s.buyer_name).toBe("Al Noor Polymers Trading LLC");
+    expect(s.buyer_name).toBe("Demo Noor Polymers Trading LLC");
     expect(s.sales_order_ref).toMatch(/^SO-/);
     expect((await searchShipments("Mekong")).map((x) => x.ref)).toEqual(["EXP-2026-0388"]);
     expect(worldShipmentOption(s.id)?.ref).toBe("EXP-2026-0418");

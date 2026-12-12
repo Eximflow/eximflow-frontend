@@ -317,7 +317,7 @@ test.describe("SHP-11 Packing list builder", () => {
 test.describe("SHP-13 Shipping instructions", () => {
   test("EXP-0415 (LC): to-order consignee, LC originals, preview", async ({ page }) => {
     await ready(page, "/shipments/EXP-0415/si", "Ready to send?");
-    await expect(page.getByRole("textbox", { name: "Consignee" })).toHaveValue(/To the order of Nordbank Hamburg AG/);
+    await expect(page.getByRole("textbox", { name: "Consignee" })).toHaveValue(/To the order of Demo Nordbank Hamburg AG/);
     await expect(page.getByText("The LC asks for 3.")).toBeVisible();
     if (!isPhone(page)) await expect(page.getByTestId("si-paper")).toContainText("Shipping instructions");
     await noHorizontalScroll(page);

@@ -55,7 +55,7 @@ describe("enquiries mock: reads", () => {
 
   it("returns the record with its quotation revisions", async () => {
     const r = await enquiriesApi.get(R(3));
-    expect(r.customer_name).toBe("Casa Verde Distribuidora Ltda");
+    expect(r.customer_name).toBe("Demo Casa Verde Distribuidora Ltda");
     expect(r.quotations.map((q) => [q.revision, q.status])).toEqual([
       [1, "superseded"],
       [2, "sent"],

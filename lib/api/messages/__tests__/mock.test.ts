@@ -47,7 +47,7 @@ afterEach(() => {
 describe("sending from a record (mock adapter)", () => {
   it("queues the message with an undo window, logs it, and is idempotent per key", async () => {
     const m = await messagesApi.send(email(), { idempotencyKey: "k1" });
-    expect(m).toMatchObject({ status: "queued", status_label: "Waiting to send", party_name: "Rhein Chemie Handel GmbH", subject: "Booking update" });
+    expect(m).toMatchObject({ status: "queued", status_label: "Waiting to send", party_name: "Demo Chemie Handel GmbH", subject: "Booking update" });
     expect(Date.parse(m.undo_until!) - Date.parse(m.created_at)).toBeGreaterThanOrEqual(29_000);
     expect((await messagesApi.send(email(), { idempotencyKey: "k1" })).id).toBe(m.id);
     const log = await messagesApi.communicationLog({ subject_type: "shipment", subject_id: SUBJECT.exp0418 });

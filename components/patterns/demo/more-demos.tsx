@@ -96,7 +96,7 @@ export function CreateDemo() {
         open={drawer}
         onClose={() => setDrawer(false)}
         noun={t("createDemo.contact")}
-        intro={<p className="m-0 text-[13px] text-ink-3">{t("createDemo.forParty", { party: "Rhein Chemie GmbH" })}</p>}
+        intro={<p className="m-0 text-[13px] text-ink-3">{t("createDemo.forParty", { party: "Demo Chemie GmbH" })}</p>}
         fields={contactFields}
         initial={{ party_id: "pty_rhein" }}
         keepOnAnother={["party_id"]}

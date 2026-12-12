@@ -34,15 +34,15 @@ describe("parties list and board", () => {
     const names = first.items.map((p) => p.legal_name);
     expect([...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))).toEqual(names);
     const all = await api.list({}, { limit: 200 });
-    expect(all.items.some((p) => p.legal_name.startsWith("Cerámicas"))).toBe(false); // archived
-    expect(all.items.some((p) => p.legal_name.startsWith("Tessitura"))).toBe(false); // inactive
-    expect((await api.list({ include_inactive: true }, { limit: 200 })).items.some((p) => p.legal_name.startsWith("Tessitura"))).toBe(true);
+    expect(all.items.some((p) => p.legal_name.startsWith("Demo Cerámicas"))).toBe(false); // archived
+    expect(all.items.some((p) => p.legal_name.startsWith("Demo Tessitura"))).toBe(false); // inactive
+    expect((await api.list({ include_inactive: true }, { limit: 200 })).items.some((p) => p.legal_name.startsWith("Demo Tessitura"))).toBe(true);
   });
 
   it("filters by role, country and search (tax id too)", async () => {
     expect((await api.list({ role: "supplier" })).items.every((p) => p.roles.includes("supplier"))).toBe(true);
     expect((await api.list({ country: "in" })).items.map((p) => p.country)).toEqual(expect.arrayContaining(["IN"]));
-    expect((await api.list({ q: "AAKCG4821Q" })).items[0].legal_name).toBe("Gujarat Dyestuff Industries Private Limited");
+    expect((await api.list({ q: "AAKCG4821Q" })).items[0].legal_name).toBe("Demo Gujarat Dyestuff Industries Private Limited");
   });
 
   it("archived records are for owners and admins only", async () => {
@@ -70,12 +70,12 @@ describe("parties list and board", () => {
   });
 
   it("is reachable through the generic typed operations in mock mode", async () => {
-    const page = await callOp("list_parties", { query: { q: "rhein", limit: 10 } });
+    const page = await callOp("list_parties", { query: { q: "chemie", limit: 10 } });
     expect("items" in page && page.items.length).toBeGreaterThan(0);
     const party = await callOp("get_party", { path: { party_id: id("al-noor") } });
     expect(party.contacts[0].name).toBe("Yousef Haddad");
     // The mode-switching adapter goes to the mock too.
-    expect((await partiesApi.get(id("al-noor"))).legal_name).toBe("Al Noor Foodstuff Trading LLC");
+    expect((await partiesApi.get(id("al-noor"))).legal_name).toBe("Demo Noor Foodstuff Trading LLC");
   });
 });
 
@@ -84,7 +84,7 @@ describe("party writes", () => {
     const err = await rejects(api.create({ legal_name: "Buyer", roles: ["customer"], country: "DE", tax_ids: [{ type: "VAT", value: "DE136695988" }] }));
     expect(err.kind).toBe("validation");
     expect(err.fieldErrors["tax_ids.0.value"]).toMatch(/check digit/);
-    const body = { legal_name: "Nordlicht Handel GmbH", roles: ["customer" as const], country: "DE", tax_ids: [{ type: "VAT", value: deVat("12345678") }] };
+    const body = { legal_name: "Demo Nordlicht Handel GmbH", roles: ["customer" as const], country: "DE", tax_ids: [{ type: "VAT", value: deVat("12345678") }] };
     const a = await api.create(body, { idempotencyKey: "k1" });
     const b = await api.create(body, { idempotencyKey: "k1" });
     expect(b.id).toBe(a.id);
@@ -145,7 +145,7 @@ describe("party writes", () => {
 describe("contacts and addresses", () => {
   it("one primary contact: a new primary clears the old; archiving clears the flag; admins restore", async () => {
     const pid = id("rhein-chemie");
-    const added = await api.addContact(pid, { name: "Lea Braun", email: "l.braun@rhein-chemie.example", is_primary: true });
+    const added = await api.addContact(pid, { name: "Lea Braun", email: "l.braun@demo-chemie.example", is_primary: true });
     const list = await api.listContacts(pid);
     expect(list.filter((c) => c.is_primary).map((c) => c.id)).toEqual([added.id]);
     expect(list[0].id).toBe(added.id);

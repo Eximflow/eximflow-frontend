@@ -41,12 +41,12 @@ export function summaryFixture(): OperationsSummary {
 type Raw = [string, string, string, string, string, string, number, ShipmentRow["stage"], string, ShipmentRow["stage_tone"], string, number, ShipmentRow["next_deadline"]["tone"], ShipmentRow["doc_pips"], number, number, string, string];
 
 const RAW: Raw[] = [
-  ["EXP-0418", "Rhein Chemie Handel GmbH", "Ethyl acetate, 80 drums", "Chemicals · DG 3", "INNSA", "DEHAM", 0.1, "booked", "Booked", "info", "DG declaration", 14 * HOUR + 10 * MIN, "block", [2, 2, 2, 1, 0, 0], 9, 14, "Forwarder", "PK"],
-  ["EXP-0421", "Savannah Auto Parts LLC", "Forged crankshafts", "Engineering", "INMUN", "USSAV", 0.05, "booking", "Booking", "warn", "Booking confirmation", 28 * HOUR, "warn", [2, 2, 1, 0, 0, 0], 6, 12, "Carrier", "AR"],
-  ["EXP-0415", "Hanseatic Pharma Trading", "Paracetamol API, 12 MT", "Pharma", "INNSA", "NLRTM", 0, "docs_pending", "Docs pending", "warn", "COA + CoO from supplier", 33 * HOUR, "warn", [2, 2, 2, 2, 1, 0], 11, 15, "Supplier", "PK"],
-  ["EXP-0409", "Busan Textile Co.", "Combed cotton yarn 30s", "Textiles", "INMAA", "KRPUS", 0, "mismatch", "Mismatch", "block", "BL draft approval", 2 * DAY, "block", [2, 2, 2, 3, 1, 0], 10, 13, "Us", "NS"],
-  ["EXP-0402", "Al Safa Foodstuff", "Whole cumin, 18 MT", "Spices · phyto", "INMUN", "AEJEA", 0.62, "at_sea", "At sea", "ok", "ETA Jebel Ali", 4 * DAY, "neutral", [2, 2, 2, 2, 2, 1], 12, 13, "—", "AR"],
-  ["EXP-0397", "Porto Santos Bombas", "Centrifugal pumps", "Engineering", "INNSA", "BRSSZ", 0.34, "at_sea", "At sea", "ok", "Docs to bank (CAD)", 2 * DAY, "warn", [2, 2, 2, 2, 2, 0], 13, 14, "Us", "PK"],
+  ["EXP-0418", "Demo Chemie Handel GmbH", "Ethyl acetate, 80 drums", "Chemicals · DG 3", "INNSA", "DEHAM", 0.1, "booked", "Booked", "info", "DG declaration", 14 * HOUR + 10 * MIN, "block", [2, 2, 2, 1, 0, 0], 9, 14, "Forwarder", "PK"],
+  ["EXP-0421", "Demo Auto Parts LLC", "Forged crankshafts", "Engineering", "INMUN", "USSAV", 0.05, "booking", "Booking", "warn", "Booking confirmation", 28 * HOUR, "warn", [2, 2, 1, 0, 0, 0], 6, 12, "Carrier", "AR"],
+  ["EXP-0415", "Demo Hanseatic Pharma Trading", "Paracetamol API, 12 MT", "Pharma", "INNSA", "NLRTM", 0, "docs_pending", "Docs pending", "warn", "COA + CoO from supplier", 33 * HOUR, "warn", [2, 2, 2, 2, 1, 0], 11, 15, "Supplier", "PK"],
+  ["EXP-0409", "Demo Textile Co.", "Combed cotton yarn 30s", "Textiles", "INMAA", "KRPUS", 0, "mismatch", "Mismatch", "block", "BL draft approval", 2 * DAY, "block", [2, 2, 2, 3, 1, 0], 10, 13, "Us", "NS"],
+  ["EXP-0402", "Demo Al Safa Foodstuff", "Whole cumin, 18 MT", "Spices · phyto", "INMUN", "AEJEA", 0.62, "at_sea", "At sea", "ok", "ETA Jebel Ali", 4 * DAY, "neutral", [2, 2, 2, 2, 2, 1], 12, 13, "—", "AR"],
+  ["EXP-0397", "Demo Porto Santos Bombas", "Centrifugal pumps", "Engineering", "INNSA", "BRSSZ", 0.34, "at_sea", "At sea", "ok", "Docs to bank (CAD)", 2 * DAY, "warn", [2, 2, 2, 2, 2, 0], 13, 14, "Us", "PK"],
   ["EXP-0391", "Antwerp Polymers NV", "PVC resin, 4 × 40′", "Chemicals", "INPAV", "BEANR", 0.88, "arriving", "Arriving", "ok", "ETA Antwerp", 1 * DAY, "neutral", [2, 2, 2, 2, 2, 2], 14, 14, "—", "NS"],
   ["EXP-0384", "Jeddah Home Décor", "Glazed ceramic tiles", "Building materials", "INMUN", "SAJED", 1, "delivered", "Delivered", "neutral", "Balance payment", -3 * DAY, "block", [2, 2, 2, 2, 2, 2], 12, 12, "Customer", "AR"],
 ];

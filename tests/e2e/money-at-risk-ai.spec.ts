@@ -110,7 +110,7 @@ test.describe("money at risk: AI order and draft next step", () => {
   test("contacts follow the channel: the party's preferred channel starts, a contact is picked, switching channel clears it", async ({ page }) => {
     await page.goto("/money-at-risk");
     await expect(rows(page)).toHaveCount(11);
-    // Noor Al Khaleej prefers WhatsApp.
+    // Demo Noor Al Khaleej prefers WhatsApp.
     await row(page, "forward_cover_unused").getByRole("button", { name: "Draft next step", exact: true }).click();
     let dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveAttribute("aria-selected", "true");

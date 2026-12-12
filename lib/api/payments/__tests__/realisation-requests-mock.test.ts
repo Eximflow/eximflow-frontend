@@ -33,7 +33,7 @@ async function draft() {
   const rec = open();
   return proceedsApi.createRequest({ kind: "extension", invoice_ids: [rec.invoice_id], realisation_ids: [rec.id], reason: "Buyer's bank is reconciling", requested_date: "2031-12-30" });
 }
-const bank = () => partiesApi.create({ legal_name: "Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: `bank-${Math.random()}` });
+const bank = () => partiesApi.create({ legal_name: "Demo Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: `bank-${Math.random()}` });
 
 describe("realisation requests in mock mode", () => {
   it("one request is already sent to the bank, so the bank's decision can be recorded", async () => {

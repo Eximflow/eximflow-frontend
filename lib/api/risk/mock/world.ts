@@ -1,7 +1,7 @@
 /**
- * The synthetic world the risk, claims, share-link and portal mocks share: Meridian Exports' counterparties
+ * The synthetic world the risk, claims, share-link and portal mocks share: Demo Exports' counterparties
  * (buyers, suppliers, forwarders, customs brokers, insurers) in many countries, and a handful of shipments.
- * Every name is invented. Nothing assumes India: Meridian is one workspace on the India pack among many.
+ * Every name is invented. Nothing assumes India: Demo is one workspace on the India pack among many.
  */
 import { DAY, dayFromNow, fromNow } from "@/lib/api/core/mock";
 
@@ -18,22 +18,22 @@ const sid = (n: number) => `0190f0d4-2000-7000-9000-${String(n).padStart(12, "0"
 
 export const PARTIES = {
   rhein: { id: pid(1), name: "Rheinwerk Chemiehandel GmbH", country: "DE", role: "customer" },
-  noor: { id: pid(2), name: "Al Noor Polymers Trading LLC", country: "AE", role: "customer" },
-  verde: { id: pid(3), name: "Verde Campo Insumos Ltda", country: "BR", role: "customer" },
-  savanna: { id: pid(4), name: "Savanna Agro Supplies Ltd", country: "KE", role: "customer" },
+  noor: { id: pid(2), name: "Demo Noor Polymers Trading LLC", country: "AE", role: "customer" },
+  verde: { id: pid(3), name: "Demo Verde Campo Insumos Ltda", country: "BR", role: "customer" },
+  savanna: { id: pid(4), name: "Demo Savanna Agro Supplies Ltd", country: "KE", role: "customer" },
   mekong: { id: pid(5), name: "Mekong Textile Materials JSC", country: "VN", role: "customer" },
-  lakeshore: { id: pid(6), name: "Lakeshore Coatings Inc.", country: "US", role: "customer" },
+  lakeshore: { id: pid(6), name: "Demo Lakeshore Coatings Inc.", country: "US", role: "customer" },
   baltic: { id: pid(7), name: "Baltica Petrotrade OÜ", country: "EE", role: "customer", former_names: ["Petrotrade Baltic OU"] },
   anatolia: { id: pid(8), name: "Anadolu Kimya Dış Ticaret A.Ş.", country: "TR", role: "customer" },
   sunda: { id: pid(9), name: "PT Sunda Resin Nusantara", country: "ID", role: "customer" },
-  gujarat: { id: pid(10), name: "Saurashtra Intermediates Pvt Ltd", country: "IN", role: "supplier" },
-  jiangsu: { id: pid(11), name: "Jiangsu Huaxin Fine Chemical Co., Ltd.", country: "CN", role: "supplier" },
-  andes: { id: pid(12), name: "Química Andina S.A.C.", country: "PE", role: "supplier" },
-  blueharbour: { id: pid(13), name: "Blue Harbour Logistics Pte. Ltd.", country: "SG", role: "freight_forwarder" },
-  northsea: { id: pid(14), name: "Nordsee Spedition GmbH", country: "DE", role: "freight_forwarder" },
+  gujarat: { id: pid(10), name: "Demo Saurashtra Intermediates Pvt Ltd", country: "IN", role: "supplier" },
+  jiangsu: { id: pid(11), name: "Demo Jiangsu Huaxin Fine Chemical Co., Ltd.", country: "CN", role: "supplier" },
+  andes: { id: pid(12), name: "Demo Química Andina S.A.C.", country: "PE", role: "supplier" },
+  blueharbour: { id: pid(13), name: "Demo Blue Harbour Logistics Pte. Ltd.", country: "SG", role: "freight_forwarder" },
+  northsea: { id: pid(14), name: "Demo Nordsee Spedition GmbH", country: "DE", role: "freight_forwarder" },
   portline: { id: pid(15), name: "Portline Customs Services LLP", country: "IN", role: "customs_broker" },
-  dubaicb: { id: pid(16), name: "Creekside Clearing Agency LLC", country: "AE", role: "customs_broker" },
-  harbourline: { id: pid(17), name: "Harbourline Marine Insurance plc", country: "GB", role: "insurer" },
+  dubaicb: { id: pid(16), name: "Demo Creekside Clearing Agency LLC", country: "AE", role: "customs_broker" },
+  harbourline: { id: pid(17), name: "Demo Harbour Marine Insurance plc", country: "GB", role: "insurer" },
   northstar: { id: pid(18), name: "Northstar Credit Assurance SA", country: "FR", role: "insurer" },
   oceanic: { id: pid(19), name: "Oceanic Container Line", country: "DK", role: "shipping_line" },
   caspian: { id: pid(20), name: "Kaspian Petro Shipping Holding", country: "AZ", role: "customer" },
@@ -86,7 +86,7 @@ export const SHIPMENTS: WorldShipment[] = [
     id: sid(2), ref: "EXP-2026-0418", buyer: "noor", forwarder: "blueharbour", cha: "portline", mode: "sea",
     origin: MUN, destination: { code: "AEJEA", name: "Jebel Ali", country: "AE" }, incoterm: "CFR",
     etd: dayFromNow(3), eta: dayFromNow(8), atd: null, ata: null, phase: "pre_shipment",
-    vessel: "Gulf Meridian", voyage: "118E", carrier: "Oceanic Container Line", buyer_po_ref: "ANP/2026/0447", sales_order_ref: "SO-2026-0325", invoice_ref: "INV-2026-0409",
+    vessel: "Gulf Demo", voyage: "118E", carrier: "Oceanic Container Line", buyer_po_ref: "ANP/2026/0447", sales_order_ref: "SO-2026-0325", invoice_ref: "INV-2026-0409",
     goods: "Polypropylene homopolymer granules", containers: [{ no: "OCLU 512004 1", type: "40HC", seal: null }],
   },
   {
@@ -130,4 +130,4 @@ export function shipmentByRef(ref: string): WorldShipment | undefined {
 export { DAY, dayFromNow, fromNow };
 
 /** The demo workspace as outside parties see it. */
-export const WORKSPACE = { name: "Meridian Exports", country: "IN", logo_url: null as string | null, base_currency: "INR" };
+export const WORKSPACE = { name: "Demo Exports", country: "IN", logo_url: null as string | null, base_currency: "INR" };

@@ -59,7 +59,7 @@ describe("QC-02 transitional CoA", () => {
         const body = /\/lots\/[^/?]+(\?|$)/.test(url)
           ? schemaDetail
           : /\/me(\?|$)/.test(url)
-            ? { user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Meridian", legal_name: "Meridian" } }
+            ? { user_id: "u1", full_name: "Demo Owner", permissions: ["trade:read", "trade:write"], tenant: { timezone: "UTC", name: "Demo", legal_name: "Demo" } }
             : { items: [], next_cursor: null };
         return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
       }),

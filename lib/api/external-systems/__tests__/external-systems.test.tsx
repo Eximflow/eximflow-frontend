@@ -136,7 +136,7 @@ describe("MCP grants", () => {
 
 describe("partner connections", () => {
   it("connects public https servers for partners only, then discovers tools", async () => {
-    const forwarder = PARTIES.find((p) => p.name.startsWith("Atlas"))!;
+    const forwarder = PARTIES.find((p) => p.name.startsWith("Demo Atlas"))!;
     const buyer = PARTIES[0];
     const carrier = PARTIES.find((p) => p.role === "carrier")!;
     expect((await failure(externalSystemsApi.connectPartner({ party_id: buyer.id, server_url: "https://x.example" }))).fieldErrors).toHaveProperty("party_id");
@@ -185,7 +185,7 @@ describe("agent endpoints and log", () => {
     expect(all.items).toHaveLength(10);
     expect(all.next_cursor).toBe("10");
     const errors = await externalSystemsApi.logs({ status: "blocked" });
-    expect(errors.items.map((l) => l.connector_label)).toEqual(["Atlas Global Logistics"]);
+    expect(errors.items.map((l) => l.connector_label)).toEqual(["Demo Atlas Global Logistics"]);
     const { result } = renderHook(() => useExternalLogs({ connector_type: "partner" }), { wrapper: makeWrapper() });
     await waitFor(() => expect(result.current.items.length).toBe(9));
     expect(result.current.summary.counts.error).toBe(1);

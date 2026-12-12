@@ -60,7 +60,7 @@ export function memberMembershipId(n: number): string {
 }
 
 const owner = DEMO_IDENTITIES.demo_owner;
-/** Asha, the demo owner of Meridian Exports (synthetic; F0 core's `demo_owner`). */
+/** Asha, the demo owner of Demo Exports (synthetic; F0 core's `demo_owner`). */
 export const DEFAULT_ACTOR: MockActor = { user_id: owner.userId, membership_id: membershipIdFor(owner.userId), full_name: owner.name, email: owner.email, role: owner.role };
 
 let override: Partial<MockActor> | null = null;
@@ -301,7 +301,7 @@ export function checkIncludeArchived(include: boolean | null | undefined): void 
 
 /* ---------------------------------------------------------------- workspace facts other mocks read */
 
-let home = { country: "IN", base_currency: "INR", fiscal_year_start_month: 4, timezone: "Asia/Kolkata", name: "Meridian Exports" };
+let home = { country: "IN", base_currency: "INR", fiscal_year_start_month: 4, timezone: "Asia/Kolkata", name: "Demo Exports" };
 const HOME_DEFAULT = { ...home };
 
 /** The demo workspace's home facts (the workspace mock keeps them in sync with `PATCH /workspace`). */

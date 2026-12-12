@@ -192,7 +192,7 @@ describe("Money at risk: AI order and drafting", () => {
 
   it("ac2_preferred_channel: a party that prefers WhatsApp starts on WhatsApp, and a chosen contact without the address gets the contact wording", async () => {
     renderWithProviders(<MoneyAtRiskScreen />);
-    const dialog = await open("forward_cover_unused"); // Noor Al Khaleej, prefers WhatsApp
+    const dialog = await open("forward_cover_unused"); // Demo Noor Al Khaleej, prefers WhatsApp
     await waitFor(() => expect(within(dialog).getByRole("tab", { name: "WhatsApp" })).toHaveAttribute("aria-selected", "true"));
     submit(dialog);
     await waitFor(() => expect(drafted).toHaveLength(1));

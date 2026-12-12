@@ -240,7 +240,7 @@ test.describe("keyboard", () => {
   test("sign in with the keyboard only", async ({ page }) => {
     await open(page, "/sign-in");
     await tabTo(page, (el) => el.tag === "input" && /email/i.test(el.label));
-    await page.keyboard.type("neha@meridian-exports.example");
+    await page.keyboard.type("neha@demo-exports.example");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/$/);
   });

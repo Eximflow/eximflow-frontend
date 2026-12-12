@@ -127,8 +127,8 @@ test.describe("SHP-03 Shipment file", () => {
   test("parties show names on a cold load, and the message log is there (SHP-03b, 03l)", async ({ page }) => {
     await openRecord(page, "EXP-0418", "parties");
     const parties = page.locator('[data-screen="SHP-03b"]');
-    await expect(parties.getByText("Kutch Customs Clearing Agency", { exact: false }).first()).toBeVisible({ timeout: 15_000 });
-    await expect(parties.getByText("Oceanic Meridian Container Line", { exact: false }).first()).toBeVisible();
+    await expect(parties.getByText("Demo Customs Clearing Agency", { exact: false }).first()).toBeVisible({ timeout: 15_000 });
+    await expect(parties.getByText("Oceanic Demo Container Line", { exact: false }).first()).toBeVisible();
     await page.goto("/shipments/EXP-0418/messages");
     await expect(page.getByText("EXP-0418 — please confirm ETD", { exact: true })).toBeVisible({ timeout: 30_000 });
   });

@@ -92,9 +92,9 @@ describe("bank-charges band", () => {
 
 describe("ageing report", () => {
   const items: AgeingItem[] = [
-    { customer_id: "c1", customer_name: "Rhein Chemie", currency: "EUR", outstanding: "10000", due_date: "2026-12-10", secured: false },
-    { customer_id: "c1", customer_name: "Rhein Chemie", currency: "EUR", outstanding: "2500.50", due_date: "2026-11-20", secured: true },
-    { customer_id: "c2", customer_name: "Al Noor", currency: "USD", outstanding: "16600", due_date: "2026-11-12", secured: false },
+    { customer_id: "c1", customer_name: "Demo Chemie", currency: "EUR", outstanding: "10000", due_date: "2026-12-10", secured: false },
+    { customer_id: "c1", customer_name: "Demo Chemie", currency: "EUR", outstanding: "2500.50", due_date: "2026-11-20", secured: true },
+    { customer_id: "c2", customer_name: "Demo Noor", currency: "USD", outstanding: "16600", due_date: "2026-11-12", secured: false },
     { customer_id: "c3", customer_name: "Hokuto", currency: "JPY", outstanding: "4860000", due_date: "2026-09-20", secured: false },
     { customer_id: "c4", customer_name: "Zero", currency: "USD", outstanding: "0", due_date: "2026-11-12", secured: false },
   ];
@@ -127,10 +127,10 @@ describe("ageing report", () => {
 
   it("groups by buyer with a base line per group", () => {
     const r = buildAgeingReport(items, { today: T, baseCurrency: "INR", rates, visible: true, groupBy: "buyer" });
-    expect(r.groups.map((g) => g.label)).toEqual(["Al Noor", "Hokuto", "Rhein Chemie"]);
-    expect(r.groups[0].base?.total).toBe("1396475.00");
+    expect(r.groups.map((g) => g.label)).toEqual(["Demo Chemie", "Demo Noor", "Hokuto"]);
+    expect(r.groups[1].base?.total).toBe("1396475.00");
     const rows = ageingRows(r);
-    expect(rows[2].shares?.current).toBe("80.0");
+    expect(rows[0].shares?.current).toBe("80.0");
   });
 
   it("hides amounts but keeps counts for roles without finance:read", () => {

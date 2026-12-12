@@ -20,7 +20,7 @@ export interface DraftField {
   label: string;
   /** Suggested value as the form stores it (string for text/decimal fields, id for pickers). */
   value: string;
-  /** Human-readable value when `value` is an id ("Rheinfeld Chemie"). */
+  /** Human-readable value when `value` is an id ("Demo Rheinfeld Chemie"). */
   display?: string;
   confidence: number;
   evidence: Evidence[];
@@ -62,7 +62,7 @@ const ev = (source_label: string, quote: string, page = 1, bbox?: [number, numbe
 
 registerDraftFixture("quotation", () => ({
   fields: [
-    { path: "buyer_id", label: "Buyer", value: "pty_rheinfeld", display: "Rheinfeld Chemie GmbH", confidence: 0.98, evidence: [ev("RFQ email, 28 Nov", "Rheinfeld Chemie GmbH, Mannheim")], reasoning: "The enquiry came from rheinfeld.example, which belongs to this customer." },
+    { path: "buyer_id", label: "Buyer", value: "pty_rheinfeld", display: "Demo Rheinfeld Chemie GmbH", confidence: 0.98, evidence: [ev("RFQ email, 28 Nov", "Demo Rheinfeld Chemie GmbH, Mannheim")], reasoning: "The enquiry came from rheinfeld.example, which belongs to this customer." },
     { path: "incoterm", label: "Incoterm", value: "CIF", display: "CIF — Cost, Insurance and Freight", confidence: 0.94, evidence: [ev("RFQ email, 28 Nov", "please quote CIF Hamburg", 1, [0.12, 0.41, 0.58, 0.45])], reasoning: "The buyer asked for CIF Hamburg in the second paragraph." },
     { path: "pod", label: "Port of discharge", value: "DEHAM", display: "Hamburg (DEHAM)", confidence: 0.96, evidence: [ev("RFQ email, 28 Nov", "CIF Hamburg", 1, [0.42, 0.41, 0.58, 0.45])] },
     { path: "quantity", label: "Quantity", value: "18.4", display: "18.400 MT", confidence: 0.91, evidence: [ev("RFQ email, 28 Nov", "1 × 20' FCL, approx. 18.4 MT net", 1, [0.12, 0.47, 0.7, 0.51])] },
@@ -74,10 +74,10 @@ registerDraftFixture("quotation", () => ({
 
 registerDraftFixture("party", () => ({
   fields: [
-    { path: "legal_name", label: "Legal name", value: "Harborline Imports Inc.", confidence: 0.99, evidence: [ev("Email signature, 30 Nov", "Harborline Imports Inc. · Long Beach, CA", 1, undefined, "msg_harbor")] },
+    { path: "legal_name", label: "Legal name", value: "Demo Harbor Imports Inc.", confidence: 0.99, evidence: [ev("Email signature, 30 Nov", "Demo Harbor Imports Inc. · Long Beach, CA", 1, undefined, "msg_harbor")] },
     { path: "country", label: "Country", value: "US", display: "United States", confidence: 0.97, evidence: [ev("Email signature, 30 Nov", "Long Beach, CA 90802", 1, undefined, "msg_harbor")] },
     { path: "tax_id", label: "Tax ID (EIN)", value: "84-2219031", confidence: 0.86, evidence: [ev("Purchase order PDF", "EIN 84-2219031", 1, [0.08, 0.12, 0.34, 0.15], "doc_po_harbor")] },
-    { path: "email", label: "Email", value: "dana@harborline.example", confidence: 0.99, evidence: [ev("Email header", "From: Dana Whitfield <dana@harborline.example>", 1, undefined, "msg_harbor")] },
+    { path: "email", label: "Email", value: "dana@demo-harbor.example", confidence: 0.99, evidence: [ev("Email header", "From: Dana Whitfield <dana@demo-harbor.example>", 1, undefined, "msg_harbor")] },
   ],
   missing: [{ path: "payment_terms", label: "Payment terms" }],
 }));

@@ -18,7 +18,7 @@ export function approvalsFixture(): Approval[] {
       deadline_label: "BL draft approval with Evergreen",
       tone: "block",
       filter: "deadline",
-      target: { name: "BlueWave Logistics", short_name: "BlueWave Logistics", channel: "email", recipient_class: "forwarder" },
+      target: { name: "Demo BlueWave Logistics", short_name: "Demo BlueWave Logistics", channel: "email", recipient_class: "forwarder" },
       shipment_ref: "EXP-0409",
       document_id: "doc-bl-0409",
       reasoning: {
@@ -30,7 +30,7 @@ export function approvalsFixture(): Approval[] {
         kind: "message",
         subject: "EXP-0409 · BL draft v2 · 3 corrections",
         body:
-          "Hi team,\n\nPlease amend BL draft EGLV 0904 1187 2215 and share v3:\n\n1. Consignee: BUSAN TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)\n3. Notify party: HANJIN CUSTOMS SERVICE, BUSAN\n\nEverything else matches. Thanks,\nPriya · Meridian Exports",
+          "Hi team,\n\nPlease amend BL draft EGLV 0904 1187 2215 and share v3:\n\n1. Consignee: DEMO TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)\n3. Notify party: HANJIN CUSTOMS SERVICE, BUSAN\n\nEverything else matches. Thanks,\nPriya · Demo Exports",
       },
       risk_flags: [],
       cta: "Approve & send",
@@ -48,7 +48,7 @@ export function approvalsFixture(): Approval[] {
       deadline_label: "Hapag-Lloyd DG cut-off",
       tone: "block",
       filter: "deadline",
-      target: { name: "Ravi · BlueWave", short_name: "BlueWave Logistics", channel: "whatsapp", recipient_class: "forwarder" },
+      target: { name: "Ravi · BlueWave", short_name: "Demo BlueWave Logistics", channel: "whatsapp", recipient_class: "forwarder" },
       shipment_ref: "EXP-0418",
       reasoning: {
         trigger: "Hapag-Lloyd DG cut-off in 14 h; no confirmation since the 07:52 reminder.",
@@ -86,7 +86,7 @@ export function approvalsFixture(): Approval[] {
         kind: "message",
         subject: "PCM-2611 · COA and CoO needed by 2 Dec",
         body:
-          "Dear QA team,\n\nPlease share the certificate of analysis and certificate of origin for batch PCM-2611 (12 MT paracetamol API) by 2 Dec. Our buyer needs both before loading.\n\nRegards,\nMeridian Exports",
+          "Dear QA team,\n\nPlease share the certificate of analysis and certificate of origin for batch PCM-2611 (12 MT paracetamol API) by 2 Dec. Our buyer needs both before loading.\n\nRegards,\nDemo Exports",
       },
       risk_flags: [],
       cta: "Approve & send",
@@ -147,7 +147,7 @@ export function approvalsFixture(): Approval[] {
         kind: "message",
         subject: "EXP-0384 · balance payment overdue",
         body:
-          "Dear team,\n\nThe balance of USD 86,450 against invoice CI-0384 was due on 28 Nov. Please share remittance details at the earliest.\n\nKind regards,\nMeridian Exports",
+          "Dear team,\n\nThe balance of USD 86,450 against invoice CI-0384 was due on 28 Nov. Please share remittance details at the earliest.\n\nKind regards,\nDemo Exports",
       },
       risk_flags: ["money"],
       cta: "Approve & send",

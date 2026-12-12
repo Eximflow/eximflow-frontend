@@ -188,7 +188,7 @@ export interface CreateDrawerProps extends CreateFlowOptions {
   addAnother?: boolean;
   /** Called after each successful create. */
   onCreated?: (r: CreateResult) => void;
-  /** Extra content above the fields (context: "For Rhein Chemie GmbH"). */
+  /** Extra content above the fields (context: "For Demo Chemie GmbH"). */
   intro?: ReactNode;
   width?: number;
 }

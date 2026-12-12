@@ -1,6 +1,6 @@
 /**
  * Synthetic risk fixtures: the seven official screening lists with current versions, invented listed entries
- * (no real sanctioned party appears here), screenings across Meridian's counterparties with pending, cleared and
+ * (no real sanctioned party appears here), screenings across Demo's counterparties with pending, cleared and
  * confirmed matches, insurance policies (marine open cover, single voyage, credit) and declarations. Times are
  * relative to now.
  */
@@ -98,12 +98,12 @@ export interface EntrySeed {
 
 /** Invented listed parties for the demo matcher. None is a real listing. */
 export const ENTRIES: EntrySeed[] = [
-  { entry_ref: "SYN-40117", list_code: "us_csl", primary_name: "Kaspian Petroleum Shipping Holding", names: [{ name: "Kaspian Petroleum Shipping Holding", kind: "primary" }, { name: "KPS Holding", kind: "alias", strength: "weak" }], entity_type: "entity", sub_list: "Entity List (synthetic)", programmes: ["Synthetic programme A (demo)"], countries: ["AZ", "AE"], listed_on: dayFromNow(-420) },
+  { entry_ref: "SYN-40117", list_code: "us_csl", primary_name: "Kaspian Petroleum Shipping Holding", names: [{ name: "Kaspian Petroleum Shipping Holding", kind: "primary" }, { name: "Demo KPS Holding", kind: "alias", strength: "weak" }], entity_type: "entity", sub_list: "Entity List (synthetic)", programmes: ["Synthetic programme A (demo)"], countries: ["AZ", "AE"], listed_on: dayFromNow(-420) },
   { entry_ref: "SYN-RUS0981", list_code: "uk_sl", primary_name: "Baltic Petro Logistics", names: [{ name: "Baltic Petro Logistics", kind: "primary" }, { name: "Petrotrade Baltic OU", kind: "former" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime B (demo)"], countries: ["EE", "LV"], listed_on: dayFromNow(-160) },
   { entry_ref: "SYN-EU-22841", list_code: "eu_fsf", primary_name: "Al-Noor Polymer Trading Company", names: [{ name: "Al-Noor Polymer Trading Company", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime C (demo)"], countries: ["SY"], listed_on: dayFromNow(-900) },
-  { entry_ref: "SYN-QDe.311", list_code: "un_sc", primary_name: "Savanna Agro Supplies Network", names: [{ name: "Savanna Agro Supplies Network", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic committee D (demo)"], countries: ["SO"], listed_on: dayFromNow(-2100) },
+  { entry_ref: "SYN-QDe.311", list_code: "un_sc", primary_name: "Demo Savanna Agro Supplies Network", names: [{ name: "Demo Savanna Agro Supplies Network", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic committee D (demo)"], countries: ["SO"], listed_on: dayFromNow(-2100) },
   { entry_ref: "SYN-7731", list_code: "ca_sema", primary_name: "Anadolu Kimya Sanayi Holding", names: [{ name: "Anadolu Kimya Sanayi Holding", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic measure E (demo)"], countries: ["TR"], listed_on: dayFromNow(-75) },
-  { entry_ref: "SYN-1290", list_code: "au_dfat", primary_name: "Mekong Strategic Materials Corporation", names: [{ name: "Mekong Strategic Materials Corporation", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime F (demo)"], countries: ["KP"], listed_on: dayFromNow(-1300) },
+  { entry_ref: "SYN-1290", list_code: "au_dfat", primary_name: "Demo Mekong Strategic Materials Corporation", names: [{ name: "Demo Mekong Strategic Materials Corporation", kind: "primary" }], entity_type: "entity", sub_list: null, programmes: ["Synthetic regime F (demo)"], countries: ["KP"], listed_on: dayFromNow(-1300) },
   { entry_ref: "SYN-55102", list_code: "ch_seco", primary_name: "Viktor Andrejevich Stolnik", names: [{ name: "Viktor Andrejevich Stolnik", kind: "primary" }, { name: "Виктор Андреевич Стольник", kind: "original_script" }], entity_type: "individual", sub_list: null, programmes: ["Synthetic ordinance G (demo)"], countries: ["BY"], listed_on: dayFromNow(-500) },
 ];
 
@@ -217,7 +217,7 @@ export function screeningsSeed(lists: readonly ScreeningList[] = listsSeed()): S
   add("noor", "party_changed", 44, {
     previous: true,
     by: ops,
-    hits: [{ entry: 2, score: "0.95", type: "strong", status: "cleared", by: owner, reason: "Not the listed company: the listed entity is registered in Syria; Al Noor Polymers is a Dubai free-zone company (licence 4471029) we have traded with since 2023." }],
+    hits: [{ entry: 2, score: "0.95", type: "strong", status: "cleared", by: owner, reason: "Not the listed company: the listed entity is registered in Syria; Demo Noor Polymers is a Dubai free-zone company (licence 4471029) we have traded with since 2023." }],
   });
   add("rhein", "manual", 30, { by: owner });
   // List updates re-screen every live party against the current versions.

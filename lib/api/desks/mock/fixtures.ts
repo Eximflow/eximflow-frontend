@@ -1,5 +1,5 @@
 /**
- * Synthetic desk cases and turns: what each desk is working on for Meridian Exports' shipments, invoices and
+ * Synthetic desk cases and turns: what each desk is working on for Demo Exports' shipments, invoices and
  * enquiries worldwide. Plan items link to the approvals mock, so approving there moves the plan here.
  */
 import { DAY, HOUR, MIN, dayFromNow, fromNow } from "@/lib/api/core/mock";
@@ -58,18 +58,18 @@ function seeds(): CaseSeed[] {
   const asha = DEMO_IDENTITIES.demo_owner.name;
   return [
     {
-      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0418"], ref: "EXP-0418", label: "Cumin seeds to Al Noor Foodstuff Trading, Jebel Ali (LC at sight)",
+      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0418"], ref: "EXP-0418", label: "Cumin seeds to Demo Noor Foodstuff Trading, Jebel Ali (LC at sight)",
       links: [link("sales_order", fixtureId(0xd6, 112), "SO-26-0112", "sales_order"), link("letter_of_credit", OTHER_SUBJECT_IDS["LC-26-0012"], "LC-26-0012", "letter_of_credit")],
       items: [
         item("invoice_final", "Commercial invoice finalized", "done", { proposed_by_desk: true, decided_by_name: priya }),
-        item("bl_draft_check", "Draft BL differs from the LC in 3 fields", "waiting_for_you", { approval_id: A.blCorrection, dueIn: 5 * HOUR, next: ["propose_approval", "Request BL corrections from BlueWave Logistics"] }),
-        item("bl_final", "Final BL from BlueWave Logistics", "scheduled", { dueIn: 2 * DAY, scheduled_for: fromNow(26 * HOUR), next: ["wait", "Chase if not received by tomorrow 18:00"] }),
+        item("bl_draft_check", "Draft BL differs from the LC in 3 fields", "waiting_for_you", { approval_id: A.blCorrection, dueIn: 5 * HOUR, next: ["propose_approval", "Request BL corrections from Demo BlueWave Logistics"] }),
+        item("bl_final", "Final BL from Demo BlueWave Logistics", "scheduled", { dueIn: 2 * DAY, scheduled_for: fromNow(26 * HOUR), next: ["wait", "Chase if not received by tomorrow 18:00"] }),
         item("lc_presentation", "Present documents to Harbour Trade Bank within 21 days of shipment", "open", { dueIn: 19 * DAY, next: ["start_job", "Run the LC presentation check"] }),
       ],
       spent: "0.21", turnsToday: 3, nextWakeIn: 26 * HOUR, ageDays: 12,
     },
     {
-      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0419"], ref: "EXP-0419", label: "Avocados from Nairobi Fresh Produce, 2 × 40' reefer",
+      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0419"], ref: "EXP-0419", label: "Avocados from Demo Nairobi Fresh Produce, 2 × 40' reefer",
       items: [
         item("coo_check", "Certificate of origin: carton count corrected", "done", { proposed_by_desk: true, decided_by_name: priya }),
         item("phyto_missing", "Phytosanitary certificate not received; loading Thursday", "waiting_for_you", { approval_id: A.phyto, dueIn: 30 * HOUR, next: ["propose_approval", "Chase Mombasa Agro Inspect"] }),
@@ -95,15 +95,15 @@ function seeds(): CaseSeed[] {
       spent: "0.18", turnsToday: 4, nextWakeIn: 3 * HOUR, ageDays: 9,
     },
     {
-      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0425"], ref: "EXP-0425", label: "Turmeric to Lakeshore Gourmet, Savannah",
+      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0425"], ref: "EXP-0425", label: "Turmeric to Demo Lakeshore Gourmet, Savannah",
       items: [
-        item("freight_quotes", "Three freight quotes in; choose one", "waiting_for_you", { approval_id: A.freightQuote, dueIn: 2 * DAY, next: ["propose_approval", "Book BlueWave Logistics"] }),
+        item("freight_quotes", "Three freight quotes in; choose one", "waiting_for_you", { approval_id: A.freightQuote, dueIn: 2 * DAY, next: ["propose_approval", "Book Demo BlueWave Logistics"] }),
         item("cargo_ready", "Cargo-ready date from the packer", "scheduled", { scheduled_for: fromNow(20 * HOUR), next: ["wait", "Ask the packer tomorrow morning"] }),
       ],
       spent: "0.09", turnsToday: 1, nextWakeIn: 20 * HOUR, ageDays: 5,
     },
     {
-      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0431"], ref: "EXP-0431", label: "Cumin to Paulista Importadora, Santos",
+      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0431"], ref: "EXP-0431", label: "Cumin to Demo Paulista Importadora, Santos",
       items: [
         item("eta_slip", "ETA moved 3 days (vessel delayed in Colombo)", "waiting_for_you", { approval_id: A.etaPaulista, next: ["propose_approval", "Tell the buyer"] }),
         item("lc_expiry_check", "LC expiry still covers the new arrival", "done", { proposed_by_desk: true, decided_by_name: null }),
@@ -116,13 +116,13 @@ function seeds(): CaseSeed[] {
       spent: "0.03", turnsToday: 0, nextWakeIn: 40 * HOUR, ageDays: 3,
     },
     {
-      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0409"], ref: "EXP-0409", label: "Chemicals to Rhein Chemie Handel, Hamburg",
+      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0409"], ref: "EXP-0409", label: "Chemicals to Demo Chemie Handel, Hamburg",
       status: "paused", pausedBy: asha,
       items: [item("reefer_plug", "Reefer plug-in confirmation at the terminal", "open", { next: ["propose_approval", "Ask Hamburg Süd Agency Services"] })],
       spent: "0.50", turnsToday: 0, nextWakeIn: null, ageDays: 20,
     },
     {
-      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0091"], ref: "INV-26-0091", label: "USD 48,200.00 from Al Noor Foodstuff Trading, 5 days overdue",
+      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0091"], ref: "INV-26-0091", label: "USD 48,200.00 from Demo Noor Foodstuff Trading, 5 days overdue",
       links: [link("shipment", SHIPMENT_IDS["EXP-0402"], "EXP-0402", "shipment")],
       items: [
         item("overdue_rung1", "Invoice 5 days overdue: first reminder", "waiting_for_you", { approval_id: A.paymentReminder, dueIn: 3 * DAY, next: ["propose_approval", "Send the first reminder"] }),
@@ -131,7 +131,7 @@ function seeds(): CaseSeed[] {
       spent: "0.04", turnsToday: 1, nextWakeIn: 7 * DAY, ageDays: 5,
     },
     {
-      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0084"], ref: "INV-26-0084", label: "USD 26,450.00 from Paulista Importadora, 18 days overdue",
+      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0084"], ref: "INV-26-0084", label: "USD 26,450.00 from Demo Paulista Importadora, 18 days overdue",
       items: [
         item("dispute_open", "Dispute open about short shipment: reminders on hold", "blocked", { next: ["ask_person", "Ask finance when the dispute is settled"] }),
       ],
@@ -147,7 +147,7 @@ function seeds(): CaseSeed[] {
     },
     // --- end #367
     {
-      desk: "sales", subjectType: "requirement", subjectId: OTHER_SUBJECT_IDS["ENQ-26-0144"], ref: "ENQ-26-0144", label: "Enquiry from Andes Foods, Callao: cumin and black pepper",
+      desk: "sales", subjectType: "requirement", subjectId: OTHER_SUBJECT_IDS["ENQ-26-0144"], ref: "ENQ-26-0144", label: "Enquiry from Demo Andes Foods, Callao: cumin and black pepper",
       items: [
         item("rfq_missing_info", "Quantity, port and Incoterm not stated", "open", { dueIn: 3 * DAY, next: ["propose_approval", "Would ask the buyer (shadow mode: nothing sent)"] }),
         item("quote_draft", "Draft the quotation", "blocked", { next: ["start_job", "Waits for the buyer's answer"] }),

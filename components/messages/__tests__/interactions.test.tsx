@@ -141,14 +141,14 @@ describe("interactions", () => {
     nav.params = new URLSearchParams("tab=calls");
     render(<ActivityScreen />, { wrapper: Providers });
     expect(await screen.findByText(/Discussed sesame seed specs/)).toBeInTheDocument();
-    expect(screen.getByText(/Quarterly review with Rhein Chemie/)).toBeInTheDocument();
+    expect(screen.getByText(/Quarterly review with Demo Chemie/)).toBeInTheDocument();
     expect(screen.getByText(/Omar confirmed balance payment/)).toBeInTheDocument();
     expect(screen.getAllByRole("link", { name: /^Open the .+ for the .+ from/ }).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByRole("tab", { name: "My calls and meetings" })).toHaveAttribute("aria-selected", "true");
     await user.click(screen.getByRole("combobox", { name: "Kind" }));
     await user.click(await screen.findByRole("option", { name: "Meeting" }));
     await waitFor(() => expect(screen.queryByText(/Discussed sesame seed specs/)).toBeNull());
-    expect(screen.getByText(/Quarterly review with Rhein Chemie/)).toBeInTheDocument();
+    expect(screen.getByText(/Quarterly review with Demo Chemie/)).toBeInTheDocument();
     const list = vi.spyOn(messagesMock, "listInteractions");
     await user.type(screen.getByLabelText("From"), "tomorrow{Enter}");
     await waitFor(() => expect(list).toHaveBeenCalled());

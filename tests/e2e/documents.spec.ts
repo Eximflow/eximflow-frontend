@@ -234,8 +234,8 @@ test.describe("DOC-09 consistency", () => {
     await card.getByRole("button", { name: "Request correction" }).click();
     const dialog = page.getByRole("dialog", { name: "Request a corrected document" });
     await dialog.getByLabel("Ask").click();
-    await dialog.getByLabel("Ask").fill("Rhein");
-    await page.getByRole("option", { name: /Rhein Chemie/ }).click();
+    await dialog.getByLabel("Ask").fill("Chemie");
+    await page.getByRole("option", { name: /Demo Chemie/ }).click();
     await dialog.getByRole("button", { name: "Draft for approval" }).click();
     await expect(page.getByText("Correction request waiting in Approvals")).toBeVisible({ timeout: 15_000 });
     await noHorizontalScroll(page);
@@ -245,7 +245,7 @@ test.describe("DOC-09 consistency", () => {
 test.describe("DOC-10 document set and DOC-11 courier", () => {
   test("can't merge with a draft invoice; ⌥↓ reorders from the keyboard", async ({ page }) => {
     await open(page, `/document-sets/${SET_0409}`);
-    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Nordbank" })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Demo Nordbank" })).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole("button", { name: "Merge into one PDF" })).toBeDisabled();
     await expect(page.getByText("Every document must be final before merging:")).toBeVisible();
     const order = page.getByRole("list", { name: "Order in the merged PDF" });
@@ -305,8 +305,8 @@ test.describe("TPL-01 / TPL-02 / TPL-03 templates", () => {
   test("a buyer variant prints in the buyer's language", async ({ page }) => {
     test.skip(narrow(page), "Variant preview is beside the form from 1024 px");
     await open(page, "/settings/templates/CI");
-    await page.getByRole("button", { name: /Paulista Química/ }).click({ timeout: 60_000 });
-    const dialog = page.getByRole("dialog", { name: /Paulista Química Ltda's settings/ });
+    await page.getByRole("button", { name: /Demo Paulista Química/ }).click({ timeout: 60_000 });
+    const dialog = page.getByRole("dialog", { name: /Demo Paulista Química Ltda's settings/ });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(/Prints in Portuguese/)).toBeVisible();
   });
@@ -336,7 +336,7 @@ test.describe("TPL-04 template designer", () => {
     await page.getByLabel("Footer text").fill("Registered in Mumbai · CIN U51909MH2014PTC000000");
     await expect(page.getByText("Renders on the sample shipment · not saved yet")).toBeVisible();
     await page.getByRole("button", { name: "Save layout" }).click();
-    await expect(page.getByText("Saved Meridian invoice")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Saved Demo invoice")).toBeVisible({ timeout: 20_000 });
     await page.getByRole("link", { name: "Back" }).first().click();
     await expect(page.getByLabel("Footer", { exact: true })).toHaveValue("Registered in Mumbai · CIN U51909MH2014PTC000000", { timeout: 60_000 });
     await expect(page.getByRole("switch", { name: /Space for a stamp/ })).toBeChecked();

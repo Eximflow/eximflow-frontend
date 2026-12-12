@@ -1,5 +1,5 @@
 /**
- * Mock adapter for lead sources (LEAD-01, backend #316): synthetic sources for Meridian (a website form, IndiaMART,
+ * Mock adapter for lead sources (LEAD-01, backend #316): synthetic sources for Demo (a website form, IndiaMART,
  * an Alibaba one that is switched off, an archived one) and the backend's rules (`settings:manage` for everything,
  * If-Match on edits, unique names, marketplace only on the marketplace kind, a default owner who is a member, no
  * edits or rotation once archived). Secrets are made fresh on create and rotate, returned once and never kept.

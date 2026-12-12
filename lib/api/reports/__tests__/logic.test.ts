@@ -385,7 +385,7 @@ describe("schedules", () => {
     target: { kind: "report", report_key: "order-book" },
     cadence: { frequency: "weekly", weekdays: [1], time: "08:00", timezone: "Asia/Kolkata" },
     format: "xlsx",
-    recipients: [{ email: "asha@meridian-exports.example" }],
+    recipients: [{ email: "asha@demo-exports.example" }],
   };
 
   it("validates every field with the API's paths", () => {
@@ -405,10 +405,10 @@ describe("schedules", () => {
   });
 
   it("marks outside recipients, which need an approval (nothing leaves without one)", () => {
-    const members = [{ id: "u1", email: "asha@meridian-exports.example", name: "Asha" }];
-    const r = classifyRecipients([{ email: "ASHA@meridian-exports.example" }, { email: "ledger@harbourview.example" }], members);
+    const members = [{ id: "u1", email: "asha@demo-exports.example", name: "Asha" }];
+    const r = classifyRecipients([{ email: "ASHA@demo-exports.example" }, { email: "ledger@harbourview.example" }], members);
     expect(r).toEqual([
-      { user_id: "u1", email: "asha@meridian-exports.example", name: "Asha", external: false },
+      { user_id: "u1", email: "asha@demo-exports.example", name: "Asha", external: false },
       { user_id: null, email: "ledger@harbourview.example", name: null, external: true },
     ]);
     expect(needsApproval(r)).toBe(true);

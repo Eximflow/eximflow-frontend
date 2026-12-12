@@ -64,7 +64,7 @@ describe("memory logic", () => {
     const groups = groupForReview(all);
     expect(groups[0].scope).toBe("party");
     expect(groups.map((g) => g.scope).filter((s, i, a) => a.indexOf(s) === i)).toEqual(["party", "product", "lane", "tenant", "user"]);
-    const rhein = groups.find((g) => g.label === "Rhein Chemie Handel GmbH")!;
+    const rhein = groups.find((g) => g.label === "Demo Chemie Handel GmbH")!;
     expect(rhein.items[0].id).toBe(MEMORY_IDS.rheinGerman);
     expect(rhein.waiting).toBe(1);
     expect([...all].sort(reviewOrder)[0].needs_review).toBe(true);

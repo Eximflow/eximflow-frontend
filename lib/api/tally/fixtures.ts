@@ -1,14 +1,14 @@
-/** Synthetic Tally fixtures (Meridian Exports, the demo workspace), typed as the schema shapes. */
+/** Synthetic Tally fixtures (Demo Exports, the demo workspace), typed as the schema shapes. */
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
 import type { BridgeKey, MappingsRead, SyncItem, TallyReview, TallyStatus } from "./api";
 
-const COMPANY = "Meridian Exports Pvt Ltd (2026-27)";
+const COMPANY = "Demo Exports Pvt Ltd (2026-27)";
 
 export function bridgesFixture(): TallyStatus["bridges"] {
   return [
-    { id: fixtureId(51, 1), machine_name: "ACCOUNTS-PC-02", bridge_version: "1.4.2", tally_version: "TallyPrime 5.1", companies: [COMPANY, "Meridian Exports Pvt Ltd (2025-26)"], registered_at: fromNow(-18 * DAY), last_seen_at: fromNow(-1 * MIN), company_open: true },
-    { id: fixtureId(51, 2), machine_name: "CA-LAPTOP", bridge_version: "1.3.0", tally_version: null, companies: ["Meridian Exports (old)", "meridian exports pvt ltd (2026-27)"], registered_at: fromNow(-60 * DAY), last_seen_at: fromNow(-6 * DAY), company_open: false },
+    { id: fixtureId(51, 1), machine_name: "ACCOUNTS-PC-02", bridge_version: "1.4.2", tally_version: "TallyPrime 5.1", companies: [COMPANY, "Demo Exports Pvt Ltd (2025-26)"], registered_at: fromNow(-18 * DAY), last_seen_at: fromNow(-1 * MIN), company_open: true },
+    { id: fixtureId(51, 2), machine_name: "CA-LAPTOP", bridge_version: "1.3.0", tally_version: null, companies: ["Demo Exports (old)", "demo exports pvt ltd (2026-27)"], registered_at: fromNow(-60 * DAY), last_seen_at: fromNow(-6 * DAY), company_open: false },
   ];
 }
 
@@ -47,7 +47,7 @@ export function mappingsFixture(): MappingsRead {
     debit_note_voucher_type: "Debit Note",
     party_ledger_template: "{legal_name}",
     customer_group: "Sundry Debtors",
-    party_ledgers: { [fixtureId(20, 1)]: "Hanseatic Chemie GmbH", [fixtureId(20, 2)]: "Gulf Star Trading LLC", [fixtureId(20, 3)]: "Pacific Rim Imports" },
+    party_ledgers: { [fixtureId(20, 1)]: "Demo Hanseatic Chemie GmbH", [fixtureId(20, 2)]: "Demo Gulf Star Trading LLC", [fixtureId(20, 3)]: "Demo Pacific Rim Imports" },
     currency_mode: "base",
     rate_source: "any",
     rate_max_age_days: 31,
@@ -107,7 +107,7 @@ export function syncLogFixtures(): SyncItem[] {
     item(1, { kind: "sales_voucher", kind_label: "Sales voucher", source_type: "invoice", source_ref: "INV/26-27/0212", status: "succeeded", status_label: "In Tally", voucher_type: "Sales", voucher_number: "INV/26-27/0212", voucher_date: "2026-12-07", tally_id: "1201", succeeded_at: fromNow(-14 * MIN) }, 14 * MIN),
     item(2, { kind: "receipt_voucher", kind_label: "Receipt voucher", source_type: "payment_allocation", source_ref: "RCP-0233", status: "pending", status_label: "Waiting", attempts: 0, voucher_type: "Receipt" }, 5 * MIN),
     item(3, { kind: "credit_note_voucher", kind_label: "Credit note voucher", source_type: "invoice_note", source_ref: "CN/26-27/0007", status: "leased", status_label: "Sending", voucher_type: "Credit Note" }, 2 * MIN),
-    item(4, { kind: "ledger", kind_label: "Customer ledger", source_type: "party", source_ref: "Hanseatic Chemie GmbH", status: "failed", status_label: "Failed", attempts: 5, error_code: "tally_rejected", error_message: "Tally refused this: the group “Export Debtors ” doesn't exist.", tally_errors: ["Group 'Export Debtors ' does not exist"], can_retry: true }, 2 * HOUR),
+    item(4, { kind: "ledger", kind_label: "Customer ledger", source_type: "party", source_ref: "Demo Hanseatic Chemie GmbH", status: "failed", status_label: "Failed", attempts: 5, error_code: "tally_rejected", error_message: "Tally refused this: the group “Export Debtors ” doesn't exist.", tally_errors: ["Group 'Export Debtors ' does not exist"], can_retry: true }, 2 * HOUR),
     item(5, { kind: "sales_voucher", kind_label: "Sales voucher", source_type: "invoice", source_ref: "INV/26-27/0211", status: "needs_attention", status_label: "Needs attention", error_code: "in_doubt", error_message: "The bridge sent INV/26-27/0211 to Tally but never got an answer. Look for it in Tally's Day Book: if it's there, mark it as already in Tally; if not, retry.", voucher_type: "Sales", voucher_number: "INV/26-27/0211", voucher_date: "2026-12-06", can_retry: true }, 3 * HOUR),
     item(6, { kind: "receipt_voucher", kind_label: "Receipt voucher", source_type: "payment_allocation", source_ref: "RCP-0229", status: "needs_attention", status_label: "Needs attention", error_code: "mapping_missing", error_message: "Choose the bank charges ledger in Tally settings, then this is sent by itself.", voucher_type: "Receipt", can_retry: false }, 5 * HOUR),
     item(7, { kind: "sales_voucher", kind_label: "Sales voucher", source_type: "invoice", source_ref: "INV/26-27/0205", status: "cancelled", status_label: "Cancelled", voucher_type: "Sales" }, 2 * DAY),
@@ -142,7 +142,7 @@ export function reviewFixtures(): TallyReview[] {
   return [
     review(1, { kind: "ledger", reason: "ambiguous", tally_name: "Patel Traders", tally_parent: "Sundry Debtors", candidates: [{ id: fixtureId(20, 4), name: "Patel Traders" }, { id: fixtureId(20, 5), name: "PATEL TRADERS" }] }),
     review(2, { kind: "stock_item", reason: "missing", tally_name: "Cumin Seed 1kg", tally_parent: "Spices", product_id: fixtureId(21, 3) }),
-    review(3, { kind: "ledger", reason: "ambiguous", tally_name: "Gulf Star", tally_parent: "Sundry Debtors", candidates: [{ id: fixtureId(20, 2), name: "Gulf Star Trading LLC" }], status: "linked", party_id: fixtureId(20, 2), resolved_by: fixtureId(1, 1), resolved_at: fromNow(-1 * HOUR) }),
+    review(3, { kind: "ledger", reason: "ambiguous", tally_name: "Gulf Star", tally_parent: "Sundry Debtors", candidates: [{ id: fixtureId(20, 2), name: "Demo Gulf Star Trading LLC" }], status: "linked", party_id: fixtureId(20, 2), resolved_by: fixtureId(1, 1), resolved_at: fromNow(-1 * HOUR) }),
   ];
 }
 

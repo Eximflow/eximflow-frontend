@@ -1,5 +1,5 @@
 /**
- * Synthetic parties for the demo workspace (Meridian Exports, India pack) — buyers, suppliers and service
+ * Synthetic parties for the demo workspace (Demo Exports, India pack) — buyers, suppliers and service
  * providers on every continent. Synthetic data only (CLAUDE.md rule 5): names, numbers, emails and bank
  * details are invented; every identifier is computed to pass its check digits. Times are relative to now.
  */
@@ -100,14 +100,14 @@ const dep = (subject_type: string, label: string, refs: string[]): Dependent => 
 
 const SPECS: Spec[] = [
   {
-    key: "rhein-chemie", legal: "Rhein Chemie Handels GmbH", display: "Rhein Chemie", roles: ["customer"], country: "DE",
-    taxIds: [{ type: "VAT", value: deVat("81120455") }, { type: "EORI", value: "DE4471120098" }], domains: ["rhein-chemie.example"], website: "https://rhein-chemie.example",
+    key: "rhein-chemie", legal: "Demo Chemie Handels GmbH", display: "Demo Chemie", roles: ["customer"], country: "DE",
+    taxIds: [{ type: "VAT", value: deVat("81120455") }, { type: "EORI", value: "DE4471120098" }], domains: ["demo-chemie.example"], website: "https://demo-chemie.example",
     currency: "EUR", incoterm: ["CIF", "Hamburg"], terms: 60, limit: ["750000.00", "EUR"], channel: "email", language: "de", createdDaysAgo: 640,
     notes: "Buys dye intermediates for their Ludwigshafen plant. Sends POs on the 1st and 15th.",
     contacts: [
-      ["Jonas Albrecht", "Head of purchasing", "j.albrecht@rhein-chemie.example", "+494030901122", null, "email", "de", true],
-      ["Katrin Weiss", "Logistics", "k.weiss@rhein-chemie.example", "+494030901140", "+4915112345678", "whatsapp", "de"],
-      ["Mehmet Yilmaz", "Accounts payable", "ap@rhein-chemie.example", null, null, "email", "de"],
+      ["Jonas Albrecht", "Head of purchasing", "j.albrecht@demo-chemie.example", "+494030901122", null, "email", "de", true],
+      ["Katrin Weiss", "Logistics", "k.weiss@demo-chemie.example", "+494030901140", "+4915112345678", "whatsapp", "de"],
+      ["Mehmet Yilmaz", "Accounts payable", "ap@demo-chemie.example", null, null, "email", "de"],
     ],
     addresses: [
       ["registered", "Speicherstadt 14", null, "Hamburg", null, "20457", true],
@@ -118,7 +118,7 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0418", "EXP-0421"]), dep("sales_order", "Sales orders", ["SO-0233", "SO-0240", "SO-0244"])],
   },
   {
-    key: "veldhuis", legal: "Veldhuis Pharma B.V.", display: "Veldhuis Pharma", roles: ["customer", "consignee"], country: "NL",
+    key: "veldhuis", legal: "Demo Pharma B.V.", display: "Demo Pharma", roles: ["customer", "consignee"], country: "NL",
     taxIds: [{ type: "VAT", value: nlVat("85901233") }], domains: ["veldhuis-pharma.example"], currency: "EUR", incoterm: ["FCA", "Nhava Sheva"], terms: 45, limit: ["400000.00", "EUR"],
     channel: "email", language: "en", createdDaysAgo: 410,
     contacts: [
@@ -130,7 +130,7 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0409"])],
   },
   {
-    key: "busan-textile", legal: "Busan Textile Co., Ltd.", display: "Busan Textile", roles: ["customer"], country: "KR",
+    key: "busan-textile", legal: "Demo Textile Co., Ltd.", display: "Demo Textile", roles: ["customer"], country: "KR",
     taxIds: [{ type: "BRN", value: "6028144120" }], domains: ["busantextile.example"], currency: "USD", incoterm: ["CFR", "Busan"], terms: 30, limit: ["300000.00", "USD"],
     channel: "email", language: "ko", createdDaysAgo: 520,
     contacts: [["Park Min-jun", "Import manager", "mj.park@busantextile.example", "+82517001234", null, "email", "ko", true], ["Lee Seo-yeon", "Finance", "sy.lee@busantextile.example", "+82517001250", null, "email", "ko"]],
@@ -139,7 +139,7 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0377", "EXP-0391"])],
   },
   {
-    key: "al-noor", legal: "Al Noor Foodstuff Trading LLC", display: "Al Noor Foodstuff", roles: ["customer", "consignee"], country: "AE",
+    key: "al-noor", legal: "Demo Noor Foodstuff Trading LLC", display: "Demo Noor Foodstuff", roles: ["customer", "consignee"], country: "AE",
     taxIds: [{ type: "TRN", value: "100244781900003" }], domains: ["alnoorfoods.example"], currency: "USD", incoterm: ["CIF", "Jebel Ali"], channel: "whatsapp", language: "ar", createdDaysAgo: 300,
     notes: "Pays by LC at sight. Requirements usually arrive as WhatsApp voice notes.",
     contacts: [["Yousef Haddad", "Owner", "yousef@alnoorfoods.example", "+97142345678", "+971501234567", "whatsapp", "ar", true], ["Fatima Al Zaabi", "Documentation", "docs@alnoorfoods.example", null, null, "email", "en"]],
@@ -148,7 +148,7 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0415"]), dep("requirement", "Enquiries", ["ENQ-0081", "ENQ-0084"])],
   },
   {
-    key: "savannah", legal: "Savannah Auto Parts Inc.", roles: ["customer"], country: "US",
+    key: "savannah", legal: "Demo Auto Parts Inc.", roles: ["customer"], country: "US",
     taxIds: [{ type: "EIN", value: "582201947" }], domains: ["savannahparts.example"], website: "https://savannahparts.example", currency: "USD", incoterm: ["FOB", "Mundra"], terms: 45, limit: ["250000.00", "USD"],
     channel: "email", language: "en", createdDaysAgo: 220,
     contacts: [["Dana Whitfield", "Sourcing lead", "d.whitfield@savannahparts.example", "+19125550142", null, "email", "en", true], ["Marcus Bell", "Customs broker liaison", "m.bell@savannahparts.example", "+19125550177", null, "phone", "en"]],
@@ -157,14 +157,14 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0402"])],
   },
   {
-    key: "sao-paulo", legal: "Comercial Paulista de Especiarias Ltda.", display: "Paulista Especiarias", roles: ["customer"], country: "BR",
+    key: "sao-paulo", legal: "Demo Comercial de Especiarias Ltda.", display: "Paulista Especiarias", roles: ["customer"], country: "BR",
     taxIds: [{ type: "CNPJ", value: "12345678000195" }], domains: ["paulista-especiarias.example"], currency: "USD", incoterm: ["CFR", "Santos"], terms: 90, channel: "email", language: "pt-BR", createdDaysAgo: 150,
     contacts: [["Beatriz Almeida", "Compras", "beatriz@paulista-especiarias.example", "+551130551234", "+5511987654321", "whatsapp", "pt", true]],
     addresses: [["registered", "Rua da Mooca, 1450", "Conjunto 32", "São Paulo", "SP", "03104-002", true]],
     figures: { open_quotations: 1, receivables: [total("USD", "36900.00", 1)], open_invoices: 1, last_contact_at: fromNow(-9 * DAY) },
   },
   {
-    key: "nairobi", legal: "Savanna Fresh Produce Ltd", roles: ["customer"], country: "KE",
+    key: "nairobi", legal: "Demo Fresh Produce Ltd", roles: ["customer"], country: "KE",
     taxIds: [{ type: "PIN", value: "P051234567X" }], domains: ["savannafresh.example"], currency: "USD", incoterm: ["CIF", "Mombasa"], terms: 30, limit: ["80000.00", "USD"],
     channel: "whatsapp", language: "en", createdDaysAgo: 95,
     contacts: [["Wanjiru Kamau", "Managing director", "wanjiru@savannafresh.example", "+254202345678", "+254712345678", "whatsapp", "sw", true]],
@@ -173,14 +173,14 @@ const SPECS: Spec[] = [
     dependents: [dep("sales_order", "Sales orders", ["SO-0251"])],
   },
   {
-    key: "hanoi", legal: "Công ty TNHH Dệt May Hà Nội", display: "Hanoi Garments", roles: ["customer"], country: "VN",
+    key: "hanoi", legal: "Công ty TNHH Dệt May Demo", display: "Hanoi Garments", roles: ["customer"], country: "VN",
     taxIds: [{ type: "MST", value: mst("010123456") }], domains: ["hanoigarments.example"], currency: "USD", incoterm: ["CFR", "Hai Phong"], terms: 30, channel: "email", language: "vi", createdDaysAgo: 60,
     contacts: [["Nguyễn Thị Lan", "Purchasing", "lan.nguyen@hanoigarments.example", "+842438251234", null, "email", "vi", true]],
     addresses: [["registered", "Số 18 Phố Lý Thường Kiệt", "Quận Hoàn Kiếm", "Hà Nội", null, "100000", true]],
     figures: { open_quotations: 1, last_contact_at: fromNow(-1 * DAY) },
   },
   {
-    key: "osaka", legal: "Naniwa Seimitsu Kabushiki Kaisha", display: "Naniwa Seimitsu", roles: ["customer"], country: "JP",
+    key: "osaka", legal: "Demo Seimitsu Kabushiki Kaisha", display: "Demo Seimitsu", roles: ["customer"], country: "JP",
     taxIds: [{ type: "CORPORATE_NUMBER", value: jpCorporate("120001077358") }], domains: ["naniwa-seimitsu.example"], currency: "JPY", incoterm: ["CIF", "Osaka"], terms: 60, limit: ["30000000", "JPY"],
     channel: "email", language: "ja", createdDaysAgo: 400,
     contacts: [["Sato Haruka", "Procurement", "h.sato@naniwa-seimitsu.example", "+81662012345", null, "email", "ja", true]],
@@ -189,14 +189,14 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0425"])],
   },
   {
-    key: "lyon", legal: "Teintures de Lyon SAS", display: "Teintures de Lyon", roles: ["customer"], country: "FR",
+    key: "lyon", legal: "Demo Teintures SAS", display: "Demo Teintures", roles: ["customer"], country: "FR",
     taxIds: [{ type: "VAT", value: frVat("552081317") }], domains: ["teintures-lyon.example"], currency: "EUR", incoterm: ["DAP", "Lyon"], terms: 60, channel: "email", language: "fr", createdDaysAgo: 30,
     contacts: [["Camille Laurent", "Achats", "c.laurent@teintures-lyon.example", "+33478123456", null, "email", "fr", true]],
     addresses: [["registered", "12 Quai Saint-Antoine", null, "Lyon", null, "69002", true]],
     figures: { open_quotations: 1, last_contact_at: fromNow(-20 * HOUR) },
   },
   {
-    key: "milano", legal: "Tessitura Lombarda S.p.A.", display: "Tessitura Lombarda", roles: ["customer"], country: "IT",
+    key: "milano", legal: "Demo Tessitura S.p.A.", display: "Demo Tessitura", roles: ["customer"], country: "IT",
     taxIds: [{ type: "VAT", value: itVat("0123456") }], domains: ["tessituralombarda.example"], currency: "EUR", incoterm: ["CIF", "Genoa"], terms: 90, channel: "email", language: "it", createdDaysAgo: 700, inactive: true,
     notes: "No orders since last season; kept for the price history.",
     contacts: [["Giulia Ferrari", "Ufficio acquisti", "g.ferrari@tessituralombarda.example", "+390212345678", null, "email", "it", true]],
@@ -204,13 +204,13 @@ const SPECS: Spec[] = [
     figures: { last_contact_at: fromNow(-140 * DAY) },
   },
   {
-    key: "valencia", legal: "Cerámicas del Turia S.L.", display: "Cerámicas del Turia", roles: ["customer"], country: "ES",
+    key: "valencia", legal: "Demo Cerámicas S.L.", display: "Demo Cerámicas", roles: ["customer"], country: "ES",
     taxIds: [{ type: "VAT", value: esVat("B", "4612345") }], domains: ["ceramicasturia.example"], currency: "EUR", incoterm: ["FOB", "Mundra"], terms: 45, channel: "email", language: "es", createdDaysAgo: 380, archivedDaysAgo: 40,
     contacts: [["Javier Moreno", "Compras", "javier@ceramicasturia.example", "+34961234567", null, "email", "es", true]],
     addresses: [["registered", "Avenida del Puerto 210", null, "València", "Valencia", "46023", true]],
   },
   {
-    key: "manchester", legal: "Pennine Engineering Supplies Ltd", display: "Pennine Engineering", roles: ["customer"], country: "GB",
+    key: "manchester", legal: "Demo Engineering Supplies Ltd", display: "Pennine Engineering", roles: ["customer"], country: "GB",
     taxIds: [{ type: "VAT", value: "GB123456782" }, { type: "EORI", value: "GB123456782000" }], domains: ["pennine-eng.example"], currency: "GBP", incoterm: ["DAP", "Manchester"], terms: 30, limit: ["120000.00", "GBP"],
     channel: "email", language: "en", createdDaysAgo: 260,
     contacts: [["Oliver Hughes", "Buyer", "o.hughes@pennine-eng.example", "+441612345678", null, "email", "en", true]],
@@ -219,14 +219,14 @@ const SPECS: Spec[] = [
     dependents: [dep("sales_order", "Sales orders", ["SO-0248"])],
   },
   {
-    key: "cdmx", legal: "Distribuidora Química del Valle S.A. de C.V.", display: "Química del Valle", roles: ["customer"], country: "MX",
+    key: "cdmx", legal: "Demo Distribuidora Química S.A. de C.V.", display: "Química del Valle", roles: ["customer"], country: "MX",
     taxIds: [{ type: "RFC", value: "DQV0601154K2" }], domains: ["quimicavalle.example"], currency: "USD", incoterm: ["CIF", "Manzanillo"], terms: 60, channel: "email", language: "es-MX", createdDaysAgo: 180,
     contacts: [["Alejandro Ríos", "Gerente de compras", "a.rios@quimicavalle.example", "+525512345678", "+525512345679", "email", "es", true]],
     addresses: [["registered", "Av. Insurgentes Sur 1602", "Piso 9", "Ciudad de México", "CDMX", "03940", true]],
     figures: { open_quotations: 1, receivables: [total("USD", "57000.00", 1)], open_invoices: 1, last_contact_at: fromNow(-7 * DAY) },
   },
   {
-    key: "durban", legal: "Umhlanga Agri Imports (Pty) Ltd", display: "Umhlanga Agri", roles: ["customer"], country: "ZA",
+    key: "durban", legal: "Demo Agri Imports (Pty) Ltd", display: "Umhlanga Agri", roles: ["customer"], country: "ZA",
     taxIds: [{ type: "VAT", value: "4123456789" }], domains: ["umhlanga-agri.example"], currency: "USD", incoterm: ["CFR", "Durban"], terms: 45, channel: "email", language: "en", createdDaysAgo: 75,
     contacts: [["Thandi Nkosi", "Import coordinator", "thandi@umhlanga-agri.example", "+27315551234", null, "email", "zu", true]],
     addresses: [["registered", "18 Umhlanga Rocks Drive", null, "Durban", "KwaZulu-Natal", "4320", true]],
@@ -234,7 +234,7 @@ const SPECS: Spec[] = [
   },
   // ---- suppliers
   {
-    key: "gujarat-dyes", legal: "Gujarat Dyestuff Industries Private Limited", display: "Gujarat Dyestuff", roles: ["supplier"], country: "IN",
+    key: "gujarat-dyes", legal: "Demo Gujarat Dyestuff Industries Private Limited", display: "Gujarat Dyestuff", roles: ["supplier"], country: "IN",
     taxIds: [{ type: "GSTIN", value: gstin("24", "AAKCG4821Q") }, { type: "PAN", value: "AAKCG4821Q" }], domains: ["gujaratdyes.example"], currency: "INR", terms: 30, channel: "whatsapp", language: "gu", createdDaysAgo: 900,
     contacts: [["Hitesh Patel", "Sales", "hitesh@gujaratdyes.example", "+917926401234", "+919825012345", "whatsapp", "gu", true], ["Nirali Shah", "Accounts", "accounts@gujaratdyes.example", "+917926401250", null, "email", "en"]],
     addresses: [["registered", "Plot 2204, GIDC Phase IV", "Vatva", "Ahmedabad", "Gujarat", "382445", true], ["pickup", "Plot 2210, GIDC Phase IV", "Vatva", "Ahmedabad", "Gujarat", "382445", true]],
@@ -242,7 +242,7 @@ const SPECS: Spec[] = [
     dependents: [dep("purchase_order", "Purchase orders", ["PO-0117", "PO-0121"])],
   },
   {
-    key: "pune-castings", legal: "Deccan Precision Castings LLP", display: "Deccan Castings", roles: ["supplier"], country: "IN",
+    key: "pune-castings", legal: "Demo Deccan Precision Castings LLP", display: "Deccan Castings", roles: ["supplier"], country: "IN",
     taxIds: [{ type: "GSTIN", value: gstin("27", "AAFFD7310K") }, { type: "IEC", value: "AAFFD7310K" }], domains: ["deccancastings.example"], currency: "INR", terms: 45, channel: "email", language: "mr", createdDaysAgo: 330,
     contacts: [["Rohan Kulkarni", "Partner", "rohan@deccancastings.example", "+912027101234", "+919822012345", "phone", "mr", true]],
     addresses: [["registered", "Gat No. 418, Chakan MIDC", "Phase II", "Pune", "Maharashtra", "410501", true]],
@@ -250,7 +250,7 @@ const SPECS: Spec[] = [
     dependents: [dep("purchase_order", "Purchase orders", ["PO-0124"])],
   },
   {
-    key: "ningbo", legal: "Ningbo Haishu Packaging Co., Ltd.", display: "Ningbo Packaging", roles: ["supplier"], country: "CN",
+    key: "ningbo", legal: "Demo Packaging Co., Ltd.", display: "Ningbo Packaging", roles: ["supplier"], country: "CN",
     taxIds: [{ type: "USCC", value: uscc("91330203MA2H4K7L1") }], domains: ["nbhs-pack.example"], currency: "USD", incoterm: ["FOB", "Ningbo"], terms: 30, channel: "email", language: "zh", createdDaysAgo: 120,
     contacts: [["Chen Wei", "Export sales", "chen.wei@nbhs-pack.example", "+8657487651234", null, "email", "zh", true]],
     addresses: [["registered", "No. 88 Yinxian Avenue", "Haishu District", "Ningbo", "Zhejiang", "315000", true]],
@@ -264,14 +264,14 @@ const SPECS: Spec[] = [
     figures: { open_purchase_orders: 1, last_contact_at: fromNow(-26 * HOUR) },
   },
   {
-    key: "krakow", legal: "Polchem Surowce Sp. z o.o.", display: "Polchem Surowce", roles: ["supplier"], country: "PL",
+    key: "krakow", legal: "Demo Surowce Sp. z o.o.", display: "Demo Surowce", roles: ["supplier"], country: "PL",
     taxIds: [{ type: "VAT", value: plVat("677123456") }], domains: ["polchem.example"], currency: "EUR", terms: 30, channel: "email", language: "pl", createdDaysAgo: 45,
     contacts: [["Agnieszka Nowak", "Sprzedaż", "a.nowak@polchem.example", "+48123456789", null, "email", "pl", true]],
     addresses: [["registered", "ul. Półłanki 64", null, "Kraków", "Małopolskie", "30-740", true]],
   },
   // ---- service providers
   {
-    key: "elbe-forwarding", legal: "Elbe Logistics & Forwarding GmbH", display: "Elbe Forwarding", roles: ["freight_forwarder", "customs_broker"], country: "DE",
+    key: "elbe-forwarding", legal: "Demo Elbe Logistics & Forwarding GmbH", display: "Elbe Forwarding", roles: ["freight_forwarder", "customs_broker"], country: "DE",
     taxIds: [{ type: "VAT", value: deVat("29455117") }, { type: "EORI", value: "DE2945511700001" }], domains: ["elbe-forwarding.example"], currency: "EUR", terms: 30, channel: "email", language: "en", createdDaysAgo: 600,
     contacts: [["Sven Petersen", "Ocean export desk", "ocean@elbe-forwarding.example", "+494035521100", null, "email", "de", true]],
     addresses: [["registered", "Am Sandtorkai 41", null, "Hamburg", null, "20457", true]],
@@ -279,14 +279,14 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0418", "EXP-0421", "EXP-0409"])],
   },
   {
-    key: "gulf-cargo", legal: "Gulf Bridge Cargo Services FZE", display: "Gulf Bridge Cargo", roles: ["freight_forwarder"], country: "AE",
+    key: "gulf-cargo", legal: "Demo Bridge Cargo Services FZE", display: "Gulf Bridge Cargo", roles: ["freight_forwarder"], country: "AE",
     taxIds: [{ type: "TRN", value: "100398765400003" }], domains: ["gulfbridgecargo.example"], currency: "USD", terms: 15, channel: "whatsapp", language: "en", createdDaysAgo: 280,
     contacts: [["Imran Qureshi", "Operations", "ops@gulfbridgecargo.example", "+97148812345", "+971552345678", "whatsapp", "en", true]],
     addresses: [["registered", "Office 1204, JAFZA One", "Jebel Ali Free Zone", "Dubai", "Dubai", null, true]],
     figures: { active_shipments: 1, last_contact_at: fromNow(-2 * HOUR) },
   },
   {
-    key: "mundra-cha", legal: "Kutch Customs Clearing Agency Private Limited", display: "Kutch Clearing", roles: ["customs_broker", "trucker"], country: "IN",
+    key: "mundra-cha", legal: "Demo Customs Clearing Agency Private Limited", display: "Kutch Clearing", roles: ["customs_broker", "trucker"], country: "IN",
     taxIds: [{ type: "GSTIN", value: gstin("24", "AABCK5512M") }], domains: ["kutchclearing.example"], currency: "INR", terms: 7, channel: "whatsapp", language: "hi", createdDaysAgo: 800,
     contacts: [["Mahesh Thakkar", "Partner", "mahesh@kutchclearing.example", "+912838255123", "+919879012345", "whatsapp", "gu", true]],
     addresses: [["registered", "Office 14, Port User Building", "Mundra Port", "Mundra", "Gujarat", "370421", true]],
@@ -294,20 +294,20 @@ const SPECS: Spec[] = [
     dependents: [dep("shipment", "Shipments", ["EXP-0415", "EXP-0418", "EXP-0421", "EXP-0425"])],
   },
   {
-    key: "oceanic-line", legal: "Oceanic Meridian Container Line S.A.", display: "Oceanic Meridian Line", roles: ["shipping_line"], country: "CH",
+    key: "oceanic-line", legal: "Oceanic Demo Container Line S.A.", display: "Oceanic Demo Line", roles: ["shipping_line"], country: "CH",
     taxIds: [], domains: ["omcl.example"], currency: "USD", channel: "portal", language: "en", createdDaysAgo: 1000,
     contacts: [["Booking desk India", null, "bookings.in@omcl.example", "+41227001234", null, "email", "en", true]],
     addresses: [["registered", "Chemin de la Mousse 46", null, "Genève", null, "1225", true]],
     figures: { active_shipments: 3, shipments_in_transit: 2 },
   },
   {
-    key: "lloyd-insure", legal: "Harbourside Marine Insurance plc", display: "Harbourside Marine", roles: ["insurer"], country: "GB",
+    key: "lloyd-insure", legal: "Demo Marine Insurance plc", display: "Harbourside Marine", roles: ["insurer"], country: "GB",
     taxIds: [], domains: ["harbourside-marine.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 500,
     contacts: [["Claims and certificates", null, "certs@harbourside-marine.example", "+442071234567", null, "email", "en", true]],
     addresses: [["registered", "1 Lime Street Passage", null, "London", null, "EC3M 7HA", true]],
   },
   {
-    key: "pvoc-kenya", legal: "East Africa Conformity Inspection Services Ltd", display: "EACIS", roles: ["inspection_agency"], country: "KE",
+    key: "pvoc-kenya", legal: "East Demo Africa Conformity Inspection Services Ltd", display: "EACIS", roles: ["inspection_agency"], country: "KE",
     taxIds: [{ type: "PIN", value: "P052345678Y" }], domains: ["eacis.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 90,
     contacts: [["Certificates desk", null, "coc@eacis.example", "+254207654321", null, "email", "en", true]],
     addresses: [["registered", "Upper Hill Road, Block C", null, "Nairobi", "Nairobi", "00100", true]],
@@ -325,10 +325,10 @@ const SPECS: Spec[] = [
     addresses: [["registered", "Sample Tower, Office 1", null, "Dubai", null, "00000", true]],
   },
   {
-    key: "dup-rhein", legal: "Rhein-Chemie Handels GmbH", roles: ["customer"], country: "DE",
-    taxIds: [{ type: "EORI", value: "DE4471120098" }], domains: ["rhein-chemie.example"], currency: "EUR", channel: "email", language: "de", createdDaysAgo: 4,
-    notes: "Created from an inbound email. Looks like a duplicate of Rhein Chemie Handels GmbH.",
-    contacts: [["Katrin Weiss", "Logistics", "k.weiss@rhein-chemie.example", null, null, "email", "de", true]],
+    key: "dup-rhein", legal: "Demo-Chemie Handels GmbH", roles: ["customer"], country: "DE",
+    taxIds: [{ type: "EORI", value: "DE4471120098" }], domains: ["demo-chemie.example"], currency: "EUR", channel: "email", language: "de", createdDaysAgo: 4,
+    notes: "Created from an inbound email. Looks like a duplicate of Demo Chemie Handels GmbH.",
+    contacts: [["Katrin Weiss", "Logistics", "k.weiss@demo-chemie.example", null, null, "email", "de", true]],
     addresses: [["shipping", "Industriestraße 88", null, "Ludwigshafen", "Rheinland-Pfalz", "67063", true]],
   },
 ];
@@ -434,25 +434,25 @@ interface BankSpec {
 
 const BANKS: BankSpec[] = [
   {
-    party: "rhein-chemie", label: "EUR refunds", currency: "EUR", country: "DE", holder: "Rhein Chemie Handels GmbH", bank: "Hanse Handelsbank AG", bankAddress: "Ballindamm 7, 20095 Hamburg",
+    party: "rhein-chemie", label: "EUR refunds", currency: "EUR", country: "DE", holder: "Demo Chemie Handels GmbH", bank: "Demo Hanse Handelsbank AG", bankAddress: "Ballindamm 7, 20095 Hamburg",
     iban: iban("DE", "200400600123456700"), swift: "HHBKDEHHXXX", isDefault: true, createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 300,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 299, method: "call_back", note: "Called Mehmet Yilmaz (AP) on +49 40 30901100 from their website; confirmed IBAN." },
   },
   {
-    party: "gujarat-dyes", label: "INR current account", currency: "INR", country: "IN", holder: "Gujarat Dyestuff Industries Private Limited", bank: "Sabarmati Co-operative Bank", bankAddress: "Ashram Road, Ahmedabad 380009",
+    party: "gujarat-dyes", label: "INR current account", currency: "INR", country: "IN", holder: "Demo Gujarat Dyestuff Industries Private Limited", bank: "Sabarmati Co-operative Bank", bankAddress: "Ashram Road, Ahmedabad 380009",
     account: "50200012345678", routing: ["IFSC", "SBCB0001234"], swift: "SBCBINBBXXX", isDefault: true, createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 24 * 400,
     verified: { by: MEMBERS.finance.userId, hoursAgo: 24 * 399, method: "bank_letter", note: "Cancelled cheque and bank letter on file; matched with GST certificate name." },
   },
   {
-    party: "gujarat-dyes", label: "New INR account (changed)", currency: "INR", country: "IN", holder: "Gujarat Dyestuff Industries Pvt Ltd", bank: "Narmada Commercial Bank", bankAddress: "CG Road, Ahmedabad 380006",
+    party: "gujarat-dyes", label: "New INR account (changed)", currency: "INR", country: "IN", holder: "Demo Gujarat Dyestuff Industries Pvt Ltd", bank: "Narmada Commercial Bank", bankAddress: "CG Road, Ahmedabad 380006",
     account: "91802004567812", routing: ["IFSC", "NCBK0000456"], createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 20,
   },
   {
-    party: "pune-castings", label: "INR collections", currency: "INR", country: "IN", holder: "Deccan Precision Castings LLP", bank: "Sahyadri Bank", account: "001234567890", routing: ["IFSC", "SHYB0000418"],
+    party: "pune-castings", label: "INR collections", currency: "INR", country: "IN", holder: "Demo Deccan Precision Castings LLP", bank: "Sahyadri Bank", account: "001234567890", routing: ["IFSC", "SHYB0000418"],
     isDefault: true, createdBy: MEMBERS.owner.userId, changedHoursAgo: 30,
   },
   {
-    party: "ningbo", label: "USD export proceeds", currency: "USD", country: "CN", holder: "Ningbo Haishu Packaging Co., Ltd.", bank: "Yongjiang Commercial Bank", bankAddress: "Zhongshan East Road, Ningbo",
+    party: "ningbo", label: "USD export proceeds", currency: "USD", country: "CN", holder: "Demo Packaging Co., Ltd.", bank: "Yongjiang Commercial Bank", bankAddress: "Zhongshan East Road, Ningbo",
     account: "3901234500012345", swift: "YJCBCNSHNBO", intermediary: ["Pacific Clearing Bank, New York", "PCBKUS33XXX"], isDefault: true, createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 24 * 60,
     verified: { by: MEMBERS.finance.userId, hoursAgo: 24 * 59, method: "video_call", note: "Video call with Chen Wei and their finance head; account letter shown on screen." },
   },
@@ -462,31 +462,31 @@ const BANKS: BankSpec[] = [
     verified: { by: MEMBERS.finance.userId, hoursAgo: 6, method: "call_back", note: "Called Elif Demir on the number in our 2025 contract, not the one in the email." },
   },
   {
-    party: "krakow", label: "EUR account", currency: "EUR", country: "PL", holder: "Polchem Surowce Sp. z o.o.", bank: "Wiślany Bank Spółdzielczy", iban: iban("PL", "109010140000071219812874"), swift: "WBSPPLPPXXX",
+    party: "krakow", label: "EUR account", currency: "EUR", country: "PL", holder: "Demo Surowce Sp. z o.o.", bank: "Wiślany Bank Spółdzielczy", iban: iban("PL", "109010140000071219812874"), swift: "WBSPPLPPXXX",
     isDefault: true, createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 24 * 40,
   },
   {
-    party: "elbe-forwarding", label: "EUR freight payments", currency: "EUR", country: "DE", holder: "Elbe Logistics & Forwarding GmbH", bank: "Alster Volksbank eG", iban: iban("DE", "200905000987654321"), swift: "ALVBDEHHXXX",
+    party: "elbe-forwarding", label: "EUR freight payments", currency: "EUR", country: "DE", holder: "Demo Elbe Logistics & Forwarding GmbH", bank: "Alster Volksbank eG", iban: iban("DE", "200905000987654321"), swift: "ALVBDEHHXXX",
     isDefault: true, createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 500,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 499, method: "in_person", note: "Confirmed at their Hamburg office visit, signed bank confirmation." },
   },
   {
-    party: "elbe-forwarding", label: "Old EUR account", currency: "EUR", country: "DE", holder: "Elbe Logistics & Forwarding GmbH", bank: "Hanse Handelsbank AG", iban: iban("DE", "200400600765432100"), swift: "HHBKDEHHXXX",
+    party: "elbe-forwarding", label: "Old EUR account", currency: "EUR", country: "DE", holder: "Demo Elbe Logistics & Forwarding GmbH", bank: "Demo Hanse Handelsbank AG", iban: iban("DE", "200400600765432100"), swift: "HHBKDEHHXXX",
     createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 900, archivedDaysAgo: 200,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 899, method: "call_back", note: "Verified at onboarding." },
   },
   {
-    party: "gulf-cargo", label: "USD account", currency: "USD", country: "AE", holder: "Gulf Bridge Cargo Services FZE", bank: "Creek National Bank", iban: iban("AE", "0330000012345678901"), swift: "CRNBAEADXXX",
+    party: "gulf-cargo", label: "USD account", currency: "USD", country: "AE", holder: "Demo Bridge Cargo Services FZE", bank: "Creek National Bank", iban: iban("AE", "0330000012345678901"), swift: "CRNBAEADXXX",
     isDefault: true, createdBy: MEMBERS.ops.userId, changedHoursAgo: 24 * 100,
     verified: { by: MEMBERS.finance.userId, hoursAgo: 24 * 99, method: "call_back", note: "Called Imran Qureshi on the JAFZA landline." },
   },
   {
-    party: "savannah", label: "USD refunds", currency: "USD", country: "US", holder: "Savannah Auto Parts Inc.", bank: "Low Country Bank & Trust", account: "004512398765", routing: ["ABA", "061000227"], swift: "LCBTUS44XXX",
+    party: "savannah", label: "USD refunds", currency: "USD", country: "US", holder: "Demo Auto Parts Inc.", bank: "Low Country Bank & Trust", account: "004512398765", routing: ["ABA", "061000227"], swift: "LCBTUS44XXX",
     isDefault: true, createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 150,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 149, method: "call_back", note: "Called Dana Whitfield on the main switchboard." },
   },
   {
-    party: "mundra-cha", label: "INR account", currency: "INR", country: "IN", holder: "Kutch Customs Clearing Agency Pvt Ltd", bank: "Kutch Mercantile Bank", account: "11223344556677", routing: ["IFSC", "KMBK0000221"],
+    party: "mundra-cha", label: "INR account", currency: "INR", country: "IN", holder: "Demo Customs Clearing Agency Pvt Ltd", bank: "Kutch Mercantile Bank", account: "11223344556677", routing: ["IFSC", "KMBK0000221"],
     isDefault: true, createdBy: MEMBERS.ops.userId, changedHoursAgo: 24 * 220,
     verified: { by: MEMBERS.finance.userId, hoursAgo: 24 * 219, method: "bank_letter", note: "Bank letter on letterhead, matched GSTIN name." },
   },
@@ -614,7 +614,7 @@ interface FactSpec {
 
 const FACTS: FactSpec[] = [
   { party: "rhein-chemie", text: "Wants all documents as one combined PDF.", kind: "preference", status: "confirmed", confidence: "0.97", evidence: [{ label: "Buyer email", ref: "Re: EXP-0352 documents", subject_type: "message_thread" }], daysAgo: 20 },
-  { party: "rhein-chemie", text: "Their customs broker, Elbe Logistics & Forwarding, goes as notify party on every bill of lading.", status: "proposed", confidence: "0.91", source: "learning", evidence: [{ label: "Your correction", ref: "EXP-0352", subject_type: "shipment" }, { label: "Your correction", ref: "EXP-0371", subject_type: "shipment" }, { label: "Your correction", ref: "EXP-0384", subject_type: "shipment" }], daysAgo: 2, rule: { document_type_code: "BL_DRAFT", notes: "Notify party: Elbe Logistics & Forwarding GmbH." } },
+  { party: "rhein-chemie", text: "Their customs broker, Demo Elbe Logistics & Forwarding, goes as notify party on every bill of lading.", status: "proposed", confidence: "0.91", source: "learning", evidence: [{ label: "Your correction", ref: "EXP-0352", subject_type: "shipment" }, { label: "Your correction", ref: "EXP-0371", subject_type: "shipment" }, { label: "Your correction", ref: "EXP-0384", subject_type: "shipment" }], daysAgo: 2, rule: { document_type_code: "BL_DRAFT", notes: "Notify party: Demo Elbe Logistics & Forwarding GmbH." } },
   { party: "rhein-chemie", text: "Usually pays 4 days after the due date.", status: "proposed", confidence: "0.88", source: "learning", evidence: [{ label: "11 matched receipts since March" }], daysAgo: 5 },
   { party: "rhein-chemie", text: "Katrin Weiss answers faster on WhatsApp than on email.", kind: "preference", status: "confirmed", confidence: "0.93", evidence: [{ label: "Reply times on 14 threads" }], daysAgo: 40 },
   { party: "rhein-chemie", text: "Prefers invoices in German.", kind: "preference", status: "rejected", confidence: "0.62", evidence: [{ label: "One German email", ref: "Rechnung SO-0201", subject_type: "message_thread" }], daysAgo: 70 },
@@ -727,7 +727,7 @@ const EMPTY_FIGURES: Figures = {
 /** A fresh copy of the whole seed (times computed from now). */
 export function partiesSeed(): PartiesSeed {
   const facts = FACTS.map(buildFact);
-  // The halal fact repeats a rule Al Noor already has: shown as a conflict to review.
+  // The halal fact repeats a rule Demo Noor already has: shown as a conflict to review.
   const halal = facts.find((f) => f.text.startsWith("Needs a halal"));
   const halalRule = RULES.findIndex((r) => r.party === "al-noor" && r.code === "HALAL");
   if (halal && halalRule >= 0) halal.conflicts_with_ids = [uid(`rule:al-noor:HALAL:${halalRule}`)];

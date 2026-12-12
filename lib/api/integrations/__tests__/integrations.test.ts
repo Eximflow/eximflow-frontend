@@ -11,7 +11,7 @@ describe("integrations", () => {
     const by = Object.fromEntries(i.providers.map((p) => [p.provider, providerState(p)]));
     expect(by).toEqual({ gmail: "needs_attention", outlook: "not_connected", whatsapp: "connected" });
     expect(stateTone("needs_attention")).toBe("block");
-    expect(sendFromAddresses(i).map((a) => a.address)).toEqual(["exports@meridian.example", "docs@meridian.example", "+91 22 4000 1800"]);
+    expect(sendFromAddresses(i).map((a) => a.address)).toEqual(["exports@demo-exports.example", "docs@demo-exports.example", "+91 22 4000 1800"]);
     expect(hasEmail(i)).toBe(false);
     expect(minutesSince(new Date(Date.now() - 4 * 60_000).toISOString())).toBe(4);
     expect(CATALOGUE.find((c) => c.key === "tally")?.href).toBe("/integrations/tally");
@@ -24,7 +24,7 @@ describe("integrations", () => {
     const after = await m.sync("outlook");
     const outlook = after.providers.find((p) => p.provider === "outlook")!;
     expect(outlook).toMatchObject({ connected: true });
-    expect(outlook.connections[0].account_address).toBe("accounts@meridian.example");
+    expect(outlook.connections[0].account_address).toBe("accounts@demo-exports.example");
     expect(hasEmail(after)).toBe(true);
   });
   it("disconnects every live connection; needs integrations:manage", async () => {

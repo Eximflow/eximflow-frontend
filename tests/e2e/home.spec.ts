@@ -83,11 +83,11 @@ test.describe("operations home", () => {
   test("completing a due task removes it from the tile at once", async ({ page }) => {
     await page.goto("/");
     const tile = page.locator("section", { has: page.getByRole("heading", { name: "My tasks due" }) });
-    const box = tile.getByRole("checkbox", { name: /^Complete “Call Savannah Auto Parts/ });
+    const box = tile.getByRole("checkbox", { name: /^Complete “Call Demo Auto Parts/ });
     await expect(box).toBeVisible();
     await box.click();
-    await expect(tile.getByRole("checkbox", { name: /^Complete “Call Savannah Auto Parts/ })).toHaveCount(0);
-    await expect(page.getByText(/Completed “Call Savannah Auto Parts/)).toBeVisible();
+    await expect(tile.getByRole("checkbox", { name: /^Complete “Call Demo Auto Parts/ })).toHaveCount(0);
+    await expect(page.getByText(/Completed “Call Demo Auto Parts/)).toBeVisible();
   });
 
   test("a role without finance access sees counts, not amounts", async ({ page }) => {

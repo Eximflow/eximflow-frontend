@@ -32,7 +32,7 @@ describe("template from a sample (operations)", () => {
         return new Response(JSON.stringify({ id: "run-1", status: "drafted", unmapped: [] }), { status: 201, headers: { "Content-Type": "application/json" } });
       }),
     );
-    const body = { document_id: "0f3e0000-0000-4000-8000-000000000001", document_type_code: "CI" as const, locale: "en", name: "Al Noor Trading invoice format" };
+    const body = { document_id: "0f3e0000-0000-4000-8000-000000000001", document_type_code: "CI" as const, locale: "en", name: "Demo Noor Trading invoice format" };
     await createTemplateFromSample(body, "key-123");
     await getTemplateSampleRun("run-1");
     expect(seen[0].method).toBe("POST");
@@ -47,10 +47,10 @@ describe("template from a sample (operations)", () => {
     setApiMode("mock");
     const doc = await sampleDoc();
     const before = (await documentsApi.templates("CI")).items.length;
-    const run = await createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Al Noor invoice" }, "k1");
+    const run = await createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Demo Noor invoice" }, "k1");
     expect(run).toMatchObject({ status: "drafted", document_id: doc.id, document_type_code: "CI", locale: "en", error_code: null, escalated: false });
     expect(["vision", "text"]).toContain(run.source_mode);
-    expect(run.template).toMatchObject({ name: "Al Noor invoice", is_active: false, is_default: false, version: 1 });
+    expect(run.template).toMatchObject({ name: "Demo Noor invoice", is_active: false, is_default: false, version: 1 });
     expect(run.template?.variant).toMatch(/^sample-[0-9a-f]{6}$/);
     expect(run.template?.layout?.blocks.length).toBeGreaterThan(0);
     expect(run.unmapped).toHaveLength(2);

@@ -75,13 +75,13 @@ export function buildMoneySeed(): MoneyState {
 
       // ---------------------------------------------------------------- receipts and allocations
       const p1 = recordPayment(
-        { amount: "48600.00", currency: "EUR", value_date: day(-28), payer_party_id: i141.customer_id, bank_reference: "SWIFT 2611RCH4471", remitter_text: "RHEIN CHEMIE HANDEL GMBH INV-2026-0141", source: "manual" },
+        { amount: "48600.00", currency: "EUR", value_date: day(-28), payer_party_id: i141.customer_id, bank_reference: "SWIFT 2611RCH4471", remitter_text: "DEMO CHEMIE HANDEL GMBH INV-2026-0141", source: "manual" },
         at(-28),
       );
       allocatePayment(p1.id, { confidence: "0.99", lines: [{ invoice_id: i141.id, amount: "48600.00", bank_charges: "0" }] }, null, at(-28));
 
       const p2 = recordPayment(
-        { amount: "20000.00", currency: "USD", value_date: day(-12), payer_party_id: i142.customer_id, bank_reference: "FT26318AN0921", remitter_text: "AL NOOR TRADING LLC PART PAYMENT", source: "advice_email" },
+        { amount: "20000.00", currency: "USD", value_date: day(-12), payer_party_id: i142.customer_id, bank_reference: "FT26318AN0921", remitter_text: "DEMO NOOR TRADING LLC PART PAYMENT", source: "advice_email" },
         at(-12),
       );
       allocatePayment(p2.id, { lines: [{ invoice_id: i142.id, amount: "20000.00", bank_charges: "0" }] }, null, at(-12));
@@ -149,21 +149,21 @@ export function buildMoneySeed(): MoneyState {
 
       // ---------------------------------------------------------------- inward remittances
       const irm1 = createIrm(
-        { reference: "IRM0026118871", amount: "48600.00", currency: "EUR", remittance_date: day(-27), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Rhein Chemie Handel GmbH", remitter_country: "DE", payment_id: p1.id },
+        { reference: "IRM0026118871", amount: "48600.00", currency: "EUR", remittance_date: day(-27), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Demo Chemie Handel GmbH", remitter_country: "DE", payment_id: p1.id },
         at(-27),
       );
       allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, undefined, at(-26));
       createIrm(
-        { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
+        { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Demo Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
         at(-2),
       );
       const irm3 = createIrm(
-        { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
+        { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Demo Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
         at(-168),
       );
       allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, undefined, at(-166));
       const irm4 = createIrm(
-        { reference: "IRM0026129977", amount: "20000.00", currency: "USD", remittance_date: day(-11), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Al Noor Trading LLC", remitter_country: "AE", payment_id: p2.id },
+        { reference: "IRM0026129977", amount: "20000.00", currency: "USD", remittance_date: day(-11), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Demo Noor Trading LLC", remitter_country: "AE", payment_id: p2.id },
         at(-11),
       );
       allocateIrm(irm4.id, { lines: [{ invoice_id: i142.id, amount: "12000.00" }] }, undefined, at(-10));

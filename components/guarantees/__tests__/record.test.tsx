@@ -187,7 +187,7 @@ describe("GTE-01 create drawer maps server errors to fields (#146)", () => {
       await user.click(await screen.findByRole("option", { name: new RegExp(option) }));
     };
     await pick(/Applicant \(us\)/, "Synthetic Exports");
-    await pick(/^Beneficiary/, "Savannah");
+    await pick(/^Beneficiary/, "Demo Auto");
     await pick(/Issuing bank/, "Harbour");
     if (withLink) {
       await pick(/Secures/, "Letter of credit");

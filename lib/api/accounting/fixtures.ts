@@ -1,4 +1,4 @@
-/** Synthetic accounting fixtures (Meridian Exports, the demo workspace), typed as the schema shapes. */
+/** Synthetic accounting fixtures (Demo Exports, the demo workspace), typed as the schema shapes. */
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
 import type { AccountingMappings, AccountingOptions, AccountingProvider, AccountingSyncItem } from "./logic";
@@ -12,13 +12,13 @@ export interface ConnectionFixture {
 /** Xero is the workspace's books; the other two are not connected. */
 export function connectionFixtures(): Record<AccountingProvider, ConnectionFixture> {
   return {
-    xero: { status: "connected", external_org_name: "Meridian Exports Ltd", connected_at: fromNow(-20 * DAY) },
+    xero: { status: "connected", external_org_name: "Demo Exports Ltd", connected_at: fromNow(-20 * DAY) },
     quickbooks: { status: "not_connected", external_org_name: null, connected_at: null },
     zoho_books: { status: "not_connected", external_org_name: null, connected_at: null },
   };
 }
 
-const ORG: Record<AccountingProvider, string> = { xero: "Meridian Exports Ltd", quickbooks: "Meridian Exports Inc (sandbox)", zoho_books: "Meridian Exports Pvt Ltd" };
+const ORG: Record<AccountingProvider, string> = { xero: "Demo Exports Ltd", quickbooks: "Demo Exports Inc (sandbox)", zoho_books: "Demo Exports Pvt Ltd" };
 export const orgNameFor = (p: AccountingProvider) => ORG[p];
 
 export function optionsFixture(p: AccountingProvider): AccountingOptions {
@@ -83,7 +83,7 @@ export function syncLogFixtures(): AccountingSyncItem[] {
     row(1, { record_ref: "INV/26-27/0212", status: "done" }, 14 * MIN),
     row(2, { record_ref: "RCP-0233", record_type: "payment", status: "pending", external_id: null, done_at: null, attempts: 0, next_attempt_at: fromNow(2 * MIN) }, 5 * MIN),
     row(3, { record_ref: "CN/26-27/0007", record_type: "credit_note", status: "waiting", external_id: null, done_at: null, attempts: 0, error_code: "mapping_missing", error_message: "Map the 'credit_notes' account to a Xero account." }, 40 * MIN),
-    row(4, { record_ref: "Hanseatic Chemie GmbH", record_type: "contact", status: "failed", external_id: null, done_at: null, attempts: 5, error_code: "provider_rejected", error_message: "Xero refused this: the contact name already exists." }, 2 * HOUR),
+    row(4, { record_ref: "Demo Hanseatic Chemie GmbH", record_type: "contact", status: "failed", external_id: null, done_at: null, attempts: 5, error_code: "provider_rejected", error_message: "Xero refused this: the contact name already exists." }, 2 * HOUR),
     row(5, { record_ref: "INV/26-27/0205", status: "cancelled", external_id: null, done_at: null, attempts: 0, error_code: "cancelled_before_sent", error_message: "Invoice INV/26-27/0205 was cancelled in EximFlow before it reached Xero; nothing was sent." }, 2 * DAY),
     row(6, { record_ref: "INV/26-27/0209", status: "done", action: "update" }, 1 * DAY),
     row(7, { record_ref: "INV/26-27/0210", status: "done" }, 30 * MIN),

@@ -114,7 +114,7 @@ const ALLOW_WITHOUT_CJK = new Set([
   "UN/LOCODE",
   "VGM",
   "WhatsApp",
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
   "{code}",
   "{column}：{reason}",

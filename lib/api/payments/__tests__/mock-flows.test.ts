@@ -76,7 +76,7 @@ describe("seed", () => {
 
 describe("invoices", () => {
   it("drafts, edits, finalises and locks", async () => {
-    const order = SALES_ORDERS[1]; // Al Noor, USD 36,250, fully invoiced
+    const order = SALES_ORDERS[1]; // Demo Noor, USD 36,250, fully invoiced
     expect(await code(invoicesApi.create({ sales_order_id: order.id, amount: "1.00", kind: "commercial", draft: false }))).toBe("422 over_invoiced");
     const so = SALES_ORDERS[5]; // Great Lakes, 73,500: 64,000 + 9,500 cancelled → 9,500 left
     const draft = await invoicesApi.create({ sales_order_id: so.id, kind: "commercial", draft: true, issue_date: today() });
@@ -145,14 +145,14 @@ describe("invoices", () => {
     expect(late.items.map((i) => i.ref)).toEqual(["INV-2026-0144"]);
     expect(late.totals).toEqual([{ currency: "USD", count: 1, amount: "18900.00" }]);
     const byCustomer = await invoicesApi.board({ group_by: "customer" });
-    const sabor = byCustomer.groups.find((g) => g.label === "Sabor do Campo Alimentos Ltda")!;
+    const sabor = byCustomer.groups.find((g) => g.label === "Sabor do Demo Campo Alimentos Ltda")!;
     expect(sabor.payment_pattern?.label).toBe("Usually pays 12 days late");
   });
 
   it("filters the list by status, bucket, customer and search", async () => {
     expect((await invoicesApi.list({ status: ["draft"] })).items).toHaveLength(1);
     expect((await invoicesApi.list({ bucket: "61_90" })).items.map((i) => i.currency)).toEqual(["JPY"]);
-    expect((await invoicesApi.list({ q: "rhein" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149", "INV-26-0115", "INV-26-0118"]); // the two open commission invoices (#539) are Rhein Chemie's too
+    expect((await invoicesApi.list({ q: "chemie" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149", "INV-26-0115", "INV-26-0118"]); // the two open commission invoices (#539) are Demo Chemie's too
     const page = await invoicesApi.list({ limit: 5 });
     expect(page.items).toHaveLength(5);
     expect(page.next_cursor).toBe("5");
@@ -192,7 +192,7 @@ describe("reminders", () => {
 
 describe("receipts and allocation", () => {
   it("records, suggests, allocates with bank charges, and starts realisation", async () => {
-    const pay = await receiptsApi.record({ source: "manual", amount: "16550.00", currency: "USD", value_date: today(), payer_party_id: byRef("INV-2026-0142").customer_id, bank_reference: "FT26336AN1188", remitter_text: "AL NOOR INV-2026-0142 BALANCE" });
+    const pay = await receiptsApi.record({ source: "manual", amount: "16550.00", currency: "USD", value_date: today(), payer_party_id: byRef("INV-2026-0142").customer_id, bank_reference: "FT26336AN1188", remitter_text: "DEMO NOOR INV-2026-0142 BALANCE" });
     expect(pay).toMatchObject({ status: "unallocated", unallocated_amount: "16550.00", status_label: "Not matched yet" });
     const s = await receiptsApi.suggestions(pay.id);
     expect(s.suggestions[0]).toMatchObject({ kind: "bank_charges", allocatable: true });
@@ -443,7 +443,7 @@ describe("P1 resources (MOCK endpoints)", () => {
     expect(req.approval_id).toBeNull();
     const drafted = await proceedsApi.draftRequestLetter(req.id);
     expect(drafted.letter_document_id).not.toBeNull();
-    const bank = await partiesApi.create({ legal_name: "Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: "rrq-bank" });
+    const bank = await partiesApi.create({ legal_name: "Demo Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: "rrq-bank" });
     const proposed = await proceedsApi.sendRequest(req.id, { bank_party_id: bank.id, contact_ids: ["c-1"] }, drafted.version);
     expect(proposed.approval_id).not.toBeNull();
     expect(proposed.status).toBe("draft");
