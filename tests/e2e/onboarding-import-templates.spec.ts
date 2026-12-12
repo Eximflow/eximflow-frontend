@@ -44,9 +44,10 @@ test("a read batch suggests templates; Make a template from this opens template 
   await expect(rows.nth(0)).toContainText("2 files look like this");
   await expect(rows.nth(0)).toContainText("INV-2025-118.pdf");
   await expect(rows.nth(1)).toContainText("Packing list");
-  await expect(rows.nth(1)).toContainText("PL-2025-118.pdf");
+  // Equal proposals (2 each): the file read last is the sample, like the backend.
+  await expect(rows.nth(1)).toContainText("PL-2025-119.pdf");
 
-  const make = rows.nth(1).getByRole("button", { name: "Make a Packing list template from PL-2025-118.pdf", exact: true });
+  const make = rows.nth(1).getByRole("button", { name: "Make a Packing list template from PL-2025-119.pdf", exact: true });
   if (phone) {
     await noSidewaysScroll(page);
     const box = await make.boundingBox();
@@ -55,7 +56,7 @@ test("a read batch suggests templates; Make a template from this opens template 
   await make.click();
   const dialog = page.getByRole("dialog", { name: "Create a template from a sample", exact: true });
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("PL-2025-118.pdf");
+  await expect(dialog).toContainText("PL-2025-119.pdf");
   if (phone) await noSidewaysScroll(page);
 });
 
