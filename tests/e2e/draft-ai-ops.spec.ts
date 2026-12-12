@@ -58,7 +58,7 @@ function suite(label: string) {
       const drawer = page.getByRole("dialog", { name: "Record booking", exact: true });
       await expect(drawer).toBeVisible();
       const review = await draftFromText(page, drawer.getByRole("button", { name: "Draft with AI", exact: true }), "Booking 4471209 MV NORTHERN JADE V. 612E ETD 14-Dec 18:00 SI cut-off 12 Dec 12:00 VGM 13/12 10:00");
-      await expect(review.getByText("Left out: the port’s time zone isn’t known", { exact: true })).toBeVisible();
+      await expect(review.getByText("Left out: the date could be read more than one way", { exact: true })).toBeVisible();
       await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
       await expect(drawer.getByRole("textbox", { name: /^Booking number/ })).toHaveValue("4471209");
       await expect(drawer.getByRole("textbox", { name: /^Vessel/ })).toHaveValue("NORTHERN JADE");
@@ -83,10 +83,15 @@ function suite(label: string) {
       await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
       await expect(page.getByTestId("packing-draft-suggested")).toContainText("Suggested by AI: 2 rows added");
       // The grid adds up the rows itself: 20 x 25 = 500.00 and 10 x 12.5 = 125.00 kg net. The 600 kg the source states is not used.
-      const grid = page.getByRole("grid");
-      await expect(grid).toContainText("500.00");
-      await expect(grid).toContainText("125.00");
-      await expect(grid).not.toContainText("600");
+      if (page.viewportSize()!.width < 768) {
+        // Phone: rows are cards; the sticky total bar adds the rows up: 500 + 125 = 625 kg net.
+        await expect(page.locator("main")).toContainText("625");
+      } else {
+        const grid = page.getByRole("grid");
+        await expect(grid).toContainText("500.00");
+        await expect(grid).toContainText("125.00");
+        await expect(grid).not.toContainText("600");
+      }
       await noHorizontalScroll(page);
     });
   });
