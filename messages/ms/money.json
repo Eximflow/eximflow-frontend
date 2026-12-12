@@ -308,6 +308,11 @@
         "reference_long": "Gunakan paling banyak 120 aksara.",
         "notes_long": "Gunakan paling banyak 500 aksara."
       }
+    },
+    "draft": {
+      "button": "Draf nota kredit",
+      "nothingOutstanding": "Invois ini tiada baki tertunggak, jadi tiada bayaran singkat untuk dikreditkan.",
+      "openMatching": "Buka pemadanan resit"
     }
   },
   "allocate": {

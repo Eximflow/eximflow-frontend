@@ -308,6 +308,11 @@
         "reference_long": "Gunakan paling banyak 120 karakter.",
         "notes_long": "Gunakan paling banyak 500 karakter."
       }
+    },
+    "draft": {
+      "button": "Susun nota kredit",
+      "nothingOutstanding": "Faktur ini tidak memiliki sisa tagihan, jadi tidak ada kekurangan bayar yang perlu dikreditkan.",
+      "openMatching": "Buka pencocokan penerimaan pembayaran"
     }
   },
   "allocate": {

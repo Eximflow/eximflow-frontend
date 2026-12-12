@@ -119,12 +119,9 @@
     "received_on_future": "La date de réception ne peut pas être dans le futur.",
     "warehouse_unknown": "Choisissez un entrepôt.",
     "receipt_reversed": "Cette réception a été contrepassée.",
-    "lot_no_required": "Saisissez le numéro de lot.",
-    "lot_no_taken": "Ce numéro de lot est déjà utilisé pour ce produit.",
     "quantity_positive": "Saisissez une quantité supérieure à zéro.",
-    "lot_not_released": "Ce lot n’est pas encore libéré.",
     "lot_expired": "Ce lot a dépassé sa date de péremption.",
-    "insufficient_stock": "Seulement {free} est disponible dans ce lot.",
+    "insufficient_stock": "Seulement {available} {unit} est disponible dans ce lot.",
     "lot_allocated": "{reserved} est réservé sur ce lot. Libérez d’abord les réservations.",
     "subject_unknown": "Choisissez une commande client ou une expédition ouverte.",
     "agency_required": "Indiquez la société d’inspection.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "C'est plus que le reste à payer ({left}).",
     "payee_not_supplier": "Le bénéficiaire doit être le fournisseur de cette commande.",
     "outgoing_payment_locked": "Un paiement enregistré n'accepte que les notes et les références. Annulez-le et enregistrez-le à nouveau.",
-    "lot_on_hold": "Ce lot est en suspens : il ne peut pas être réservé."
+    "lot_on_hold": "Ce lot est en suspens : il ne peut pas être réservé.",
+    "over_allocation": "La ligne demande {needed} {unit} et {allocated} {unit} sont déjà réservés.",
+    "hold_reason": "Indiquez pourquoi le lot est en suspens.",
+    "order_not_open": "Le stock ne peut être réservé que pour des commandes ouvertes, pas expédiées, clôturées ou annulées.",
+    "product_mismatch": "Ce lot concerne un autre produit que la ligne."
   },
   "common": {
     "cancel": "Annuler",
@@ -428,7 +429,6 @@
     "accepted": "Accepté",
     "rejected": "Refusé",
     "rejectionReason": "Motif du refus",
-    "lotNo": "N° de lot",
     "lotAuto": "Généré",
     "batchNo": "N° de fabrication",
     "mfg": "Fabriqué le",
@@ -484,7 +484,6 @@
     "warehouse": "Entrepôt",
     "mfg": "Fabriqué",
     "expiry": "Péremption",
-    "qc": "Contrôle qualité",
     "receipt": "Réception",
     "openLot": "Ouvrir le lot",
     "showLots": "Afficher les lots",
@@ -532,7 +531,10 @@
     "files": "Fichiers",
     "receipt": "Réception de marchandises",
     "unitCost": "Coût unitaire",
-    "received": "Reçu"
+    "received": "Reçu",
+    "holdReason": "Motif de la suspension",
+    "holdReasonRequired": "Indiquez pourquoi le lot est en suspens.",
+    "releaseReason": "Motif"
   },
   "allocate": {
     "title": "Réserver du stock",
@@ -549,7 +551,12 @@
     "reserve": "Réserver",
     "reserveFrom": "Réserver sur {lot}",
     "confirm": "{count, plural, =0 {Réserver} one {Réserver sur # lot} other {Réserver sur # lots}}",
-    "done": "{count, plural, one {Réservé sur # lot} other {Réservé sur # lots}} pour {ref}"
+    "done": "{count, plural, one {Réservé sur # lot} other {Réservé sur # lots}} pour {ref}",
+    "line": "Ligne",
+    "pickLine": "Choisir une ligne",
+    "noLine": "Aucune ligne de cette commande ou expédition ne concerne ce produit.",
+    "noOrders": "Aucune commande ouverte.",
+    "noShipments": "Aucune expédition en cours."
   },
   "opening": {
     "title": "Ajouter un stock d’ouverture",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Choisissez l’entrepôt",
     "quantity": "Quantité ({unit})",
     "confirm": "Ajouter le lot",
-    "done": "Lot {lot} ajouté"
+    "done": "Lot {lot} ajouté",
+    "reason": "Motif",
+    "reasonRequired": "Indiquez pourquoi vous ajoutez ce stock.",
+    "lotAssigned": "Le numéro de lot est attribué à l’ajout du lot."
   },
   "inspect": {
     "title": "Enregistrer une inspection",

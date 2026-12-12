@@ -308,6 +308,11 @@
         "reference_long": "Dùng tối đa 120 ký tự.",
         "notes_long": "Dùng tối đa 500 ký tự."
       }
+    },
+    "draft": {
+      "button": "Soạn giấy báo có",
+      "nothingOutstanding": "Hóa đơn này không còn khoản nào chưa thu, nên không có khoản thanh toán thiếu để ghi có.",
+      "openMatching": "Mở phần khớp phiếu thu"
     }
   },
   "allocate": {

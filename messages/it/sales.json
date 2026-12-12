@@ -801,6 +801,9 @@
       "capPer": "per {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} resta sul tasso del pacchetto paese, e il foglio lo mantiene al salvataggio."
+    },
+    "draft": {
+      "pickLine": "Scegli la riga del preventivo"
     }
   },
   "marginDialog": {

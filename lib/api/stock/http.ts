@@ -1,7 +1,7 @@
 /**
- * HTTP adapter for stock. Goods receipts and lot and stock reads (GET /stock, /lots, /lots/{id}) use the typed client and return the
- * backend's schema types as they are. Lot writes and inspections are still MOCK (not wired to the
- * contract yet): the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
+ * HTTP adapter for stock. Goods receipts, lot and stock reads and lot writes (create, update, allocate, release) use the typed
+ * client and return the backend's schema types as they are. Inspections are still MOCK (not wired to the contract yet):
+ * the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
  */
 import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
@@ -9,9 +9,7 @@ import { api } from "@/lib/api/core/typed";
 import { ApiError } from "@/lib/api/core/errors";
 import type { StockApi } from "./api";
 import { locationNames, type LocationNames, warehouseFromApi, type RealLocation } from "./real";
-import type { Inspection, LotCoa, LotDetail } from "./types";
-
-const enc = encodeURIComponent;
+import type { Inspection, LotCoa } from "./types";
 
 /** Warehouses for the filter: a role that may not read locations (403) or a workspace without any (404) gets none; any other failure is reported. */
 const loadWarehouses = (signal?: AbortSignal) =>
@@ -68,14 +66,15 @@ export const httpStockApi: StockApi = {
   lot: (lot_id, signal) => api.get("/lots/{lot_id}", { path: { lot_id }, signal }),
   // TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections, so the lot has none.
   lotCoa: async (lotId): Promise<LotCoa> => ({ lot_id: lotId, results: [], coa_document_id: null }),
-  // MOCK: POST /lots not in openapi.json
-  createLot: (body, opts) => request<LotDetail>("/lots", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /lots/{id} not in openapi.json
-  updateLot: (id, body, version) => request<LotDetail>(`/lots/${enc(id)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /lots/{id}/allocations not in openapi.json
-  allocate: (lotId, body, opts) => request<LotDetail>(`/lots/${enc(lotId)}/allocations`, { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: DELETE /lots/{id}/allocations/{alloc_id} not in openapi.json
-  deallocate: (lotId, allocationId) => request<LotDetail>(`/lots/${enc(lotId)}/allocations/${enc(allocationId)}`, { method: "DELETE" }),
+  createLot: (body, opts) => api.post("/lots", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
+  updateLot: (lot_id, body, version) => api.patch("/lots/{lot_id}", { path: { lot_id }, body, ifMatch: etagFor(version) }),
+  // allocate_lot has If-Match only: a retry would reserve twice, so no Idempotency-Key is sent.
+  allocate: (lot_id, body, version) => api.post("/lots/{lot_id}/allocations", { path: { lot_id }, body, ifMatch: etagFor(version), idempotencyKey: false }),
+  deallocate: (lot_id, allocation_id, reason, version) =>
+    api.delete("/lots/{lot_id}/allocations/{allocation_id}", { path: { lot_id, allocation_id }, query: { reason: reason || undefined }, ifMatch: etagFor(version) }),
+  suggestFefo: (query, signal) => api.get("/stock/fefo-suggestion", { query, signal }),
+  // TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections: the CoA screen is read-only here, so nothing is sent.
+  saveLotCoa: async (lotId): Promise<LotCoa> => ({ lot_id: lotId, results: [], coa_document_id: null }),
   // MOCK: GET /inspections not in openapi.json
   inspections: (query = {}, signal) => request<{ items: Inspection[] }>("/inspections", { query: { ...query }, signal }).then((p) => p.items),
   // MOCK: POST /inspections not in openapi.json

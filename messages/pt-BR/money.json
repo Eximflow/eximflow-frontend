@@ -308,6 +308,11 @@
         "reference_long": "Use no máximo 120 caracteres.",
         "notes_long": "Use no máximo 500 caracteres."
       }
+    },
+    "draft": {
+      "button": "Rascunhar nota de crédito",
+      "nothingOutstanding": "Esta fatura não tem saldo em aberto, então não há pagamento a menor para creditar.",
+      "openMatching": "Abrir a vinculação do recebimento"
     }
   },
   "allocate": {
