@@ -423,7 +423,10 @@
     "create": "新增包裝",
     "saved": "已儲存 {name}",
     "created": "已新增 {name}",
-    "conflict": "其他人已更改此包裝。請關閉後重新開啟，以查看其版本。"
+    "conflict": "其他人已更改此包裝。請關閉後重新開啟，以查看其版本。",
+    "fromType": "儲存時將依{name}填入：{values}",
+    "fromTypeTare": "皮重 {value} kg",
+    "fromTypeSize": "尺寸 {size} cm"
   },
   "plan": {
     "title": "計算數量的包裝",
@@ -461,7 +464,6 @@
     "addTitle": "危險貨品詳情",
     "editTitle": "編輯危險貨品詳情",
     "formHint": "與安全資料表第 14 節所載相同。",
-    "readSds": "從安全資料表讀取",
     "psn": "正式運輸品名",
     "pickClass": "選擇類別",
     "pgNone": "無",

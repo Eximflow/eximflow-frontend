@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Kein gültiger HS-Code gefunden",
         "hs_suggest_unavailable": "HS-Vorschlag derzeit nicht verfügbar",
         "registration_type_unknown": "Registrierungsart für dieses Land nicht erkannt",
-        "registration_invalid": "Gefunden, aber die Nummer besteht die Prüfung des Landes nicht"
+        "registration_invalid": "Gefunden, aber die Nummer besteht die Prüfung des Landes nicht",
+        "port_timezone_unknown": "Ausgelassen: Die Zeitzone des Hafens ist nicht bekannt",
+        "ambiguous_date": "Ausgelassen: Das Datum lässt sich auf mehrere Arten lesen",
+        "no_shipment_line": "Keine passende Ladungsposition: bitte selbst wählen",
+        "un_number_unknown": "UN-Nummer nicht in der Gefahrgutliste gefunden",
+        "document_type_unknown": "Dokumenttyp nicht erkannt"
       },
       "source": {
         "description": "Wählen Sie, woraus entworfen werden soll. Nur leere Felder werden ausgefüllt; nichts wird gespeichert, bevor Sie das Formular speichern.",
@@ -379,7 +384,28 @@
       "viewer": "Betrachter"
     },
     "record": "Referenz oder Name",
-    "recordHint": "Geben Sie eine Referenz wie EXP-0418 oder einen Namen ein"
+    "recordHint": "Geben Sie eine Referenz wie EXP-0418 oder einen Namen ein",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Ihre Verpackungsarten"
+    },
+    "packageArchived": "Archivierte Verpackungsart",
+    "packageTooLong": "Zu lang für Datensätze",
+    "place": {
+      "placeholder": "Ort suchen oder eintippen",
+      "empty": "Kein Ort gefunden",
+      "error": "Die Ortssuche hat nicht geklappt. Sie können den Ort trotzdem eintippen.",
+      "groupCustom": "Ihre Orte",
+      "groupUnlocode": "UN/LOCODE-Orte",
+      "use": "„{text}“ verwenden",
+      "kind": {
+        "icd": "Binnencontainerdepot",
+        "cfs": "Container-Freight-Station",
+        "terminal": "Privatterminal oder Anlegestelle",
+        "warehouse": "Zolllager",
+        "border": "Grenzübergang"
+      }
+    }
   },
   "chart": {
     "category": "Kategorie",

@@ -318,10 +318,6 @@
       "count": "{count, plural, other {# persetujuan}}",
       "overDay": "{count} menunggu lebih dari sehari"
     },
-    "alerts": {
-      "title": "Peringatan",
-      "empty": "Tidak ada peringatan"
-    },
     "rates": {
       "title": "Kurs yang dipakai",
       "line": "{currency} {rate} (per {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Pertama kali ditandai {date}",
     "next": "Langkah berikutnya: {action}",
     "notConverted": "Belum dikonversi",
+    "alreadyCounted": "Sudah dihitung di atas",
+    "openCountdown": "Buka hitung mundur",
     "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terbesar dari {count} item",
     "listLabel": "Item yang berisiko",

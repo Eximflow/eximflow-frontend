@@ -213,7 +213,7 @@ describe("Money at risk: AI order and drafting", () => {
     setCurrentDemo("demo_admin"); // finance:read only
     renderWithProviders(<MoneyAtRiskScreen />);
     await screen.findByRole("heading", { name: "Rates used" });
-    expect(rows()).toHaveLength(9);
+    expect(rows()).toHaveLength(11);
     expect(screen.queryByRole("button", { name: "Draft next step" })).toBeNull();
   });
 
@@ -245,6 +245,6 @@ describe("Money at risk: AI order and drafting", () => {
     await screen.findByRole("heading", { name: "Rates used" });
     expect(screen.queryByRole("tablist", { name: "Order" })).toBeNull();
     expect(document.querySelector("[data-ai-sentence]")).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Draft next step" })).toHaveLength(9);
+    expect(screen.getAllByRole("button", { name: "Draft next step" })).toHaveLength(11);
   });
 });

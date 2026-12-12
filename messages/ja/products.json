@@ -423,7 +423,10 @@
     "create": "梱包を追加",
     "saved": "{name}を保存しました",
     "created": "{name}を追加しました",
-    "conflict": "他のユーザーがこの梱包を変更しました。閉じてから開き直すと、相手の版を確認できます。"
+    "conflict": "他のユーザーがこの梱包を変更しました。閉じてから開き直すと、相手の版を確認できます。",
+    "fromType": "保存時に{name}から入力されます：{values}",
+    "fromTypeTare": "風袋 {value} kg",
+    "fromTypeSize": "寸法 {size} cm"
   },
   "plan": {
     "title": "数量の計画",
@@ -461,7 +464,6 @@
     "addTitle": "危険物の詳細",
     "editTitle": "危険物の詳細を編集",
     "formHint": "安全データシートの第14項と同じ内容を入力してください。",
-    "readSds": "SDSから読み取る",
     "psn": "正式輸送名",
     "pickClass": "クラスを選択",
     "pgNone": "なし",

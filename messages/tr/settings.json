@@ -960,7 +960,9 @@
         "dimension_positive": "Sıfırdan büyük bir sayı girin ya da boş bırakın.",
         "country_required": "Ülkeyi seçin.",
         "place_kind_required": "Yerin ne tür bir yer olduğunu seçin.",
-        "nearest_port_format": "Limanın UN/LOCODE'unu kullanın, ör. INNSA."
+        "nearest_port_format": "Limanın UN/LOCODE'unu kullanın, ör. INNSA.",
+        "package_code_format": "2 ila 8 büyük harf, rakam, _ ya da - kullanın; harf ya da rakamla başlasın.",
+        "package_code_too_long": "Bir ambalaj türü kodu en fazla 8 karakter olabilir."
       },
       "units": {
         "ownTitle": "Kendi birimleriniz",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {Henüz yok} one {# ambalaj türü} other {# ambalaj türü}} · çeki listeleri için boyut ve boş ağırlıkla",
         "add": "Ambalaj türü ekle",
         "addConfirm": "Ambalaj türü ekle",
-        "codeHelp": "2 ila 6 büyük harf ya da rakam; standart bir kod olmasın.",
+        "codeHelp": "2 ila 8 büyük harf, rakam, _ ya da -; standart bir kod olmasın.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Avrupa paleti, ısıl işlemli",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "UN/LOCODE listesinde aramak için en az iki harf yazın.",
         "noPort": "Eşleşen liman yok. Yukarıda kendi yeriniz olarak ekleyin."
       },
-      "showMore": "{count} tane daha göster"
+      "showMore": "{count} tane daha göster",
+      "inUseArchiveHint": "Bu kayıtlar bittikten sonra arşivleyin ya da kullanımda bırakıp yeni bir girdi ekleyin.",
+      "inUseEdit": "{count, plural, one {# kayıt {code} kodunu kullanıyor, bu yüzden kodu ve dönüşümü değiştirilemez. Bunun yerine yeni bir girdi ekleyin.} other {# kayıt {code} kodunu kullanıyor, bu yüzden kodu ve dönüşümü değiştirilemez. Bunun yerine yeni bir girdi ekleyin.}}",
+      "inUseField": "Kayıtlar tarafından kullanılıyor. Bunun yerine yeni bir girdi ekleyin.",
+      "tooLong": "Kayıtlarda kullanılamayacak kadar uzun"
     }
   },
   "fx": {

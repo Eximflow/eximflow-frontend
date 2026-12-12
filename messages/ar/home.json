@@ -318,10 +318,6 @@
       "count": "{count, plural, one {موافقة واحدة} two {موافقتان} few {# موافقات} many {# موافقة} other {# موافقة}}",
       "overDay": "{count} تنتظر أكثر من يوم"
     },
-    "alerts": {
-      "title": "التنبيهات",
-      "empty": "لا تنبيهات"
-    },
     "rates": {
       "title": "الأسعار المستخدمة",
       "line": "{currency} {rate} (بتاريخ {date}، {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "أُشير إليه أول مرة في {date}",
     "next": "الخطوة التالية: {action}",
     "notConverted": "غير محوَّل",
+    "alreadyCounted": "محتسب أعلاه بالفعل",
+    "openCountdown": "فتح العدّ التنازلي",
     "record": "فتح السجل",
     "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
     "listLabel": "عناصر معرّضة للخطر",

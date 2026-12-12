@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { formatFigureAmount } from "@/components/dashboard/owner/money-figure";
 import { dayText } from "@/components/dashboard/owner/shared";
-import { dueState, showsBase, type MoneyAtRiskLine } from "@/lib/api/money-at-risk";
+import { countdownHref, dueState, showsBase, type MoneyAtRiskLine } from "@/lib/api/money-at-risk";
 import { useMoneyT, type MoneyT } from "./use-money-t";
 
 /** "9 days overdue" / "Due today" / "In 12 days"; nothing when the item has no due date. */
@@ -69,7 +69,14 @@ export function RiskRow({ line, baseCurrency, actions, aside }: { line: MoneyAtR
       <p className="m-0 text-[13.5px] leading-5 text-ink-2">{line.explanation}</p>
       {aside}
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <p data-next="" className="m-0 text-[13px] text-ink">{t("next", { action: line.suggested_action.label })}</p>
+        <p data-next="" className="m-0 flex flex-wrap items-center gap-x-3 text-[13px] text-ink">
+          {t("next", { action: line.suggested_action.label })}
+          {line.suggested_action.code === "chase_buyer_before_limit" && (
+            <Link data-countdown-link="" href={countdownHref(line.subject.id)} className="hit inline-flex items-center font-medium touch:min-h-11">
+              {t("openCountdown")}
+            </Link>
+          )}
+        </p>
         {actions}
       </div>
       <p className="m-0 text-[12.5px] text-ink-4">{t("firstFlagged", { date: dayText(line.first_seen_on) })}</p>

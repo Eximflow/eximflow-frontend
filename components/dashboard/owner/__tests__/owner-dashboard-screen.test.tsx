@@ -181,17 +181,8 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect(within(risk).getByRole("link", { name: /EXP-0409/ })).toHaveAttribute("href", `/shipments/${d.shipments_at_risk.items[0].id}`);
     expect(within(block("approvals")).getByText("3 approvals")).toBeInTheDocument();
     expect(within(block("approvals")).getByText("1 waiting over a day")).toBeInTheDocument();
-    const alerts = block("alerts");
-    for (const a of d.alerts) {
-      const row = within(alerts).getByRole("link", { name: new RegExp(a.title) });
-      expect(row).toHaveAttribute("href", a.link.href);
-      expect(row.textContent).toContain(String(a.count));
-      expect(row.textContent).toContain(a.severity_label);
-    }
-    // Critical reads as block tone, warning as warn tone.
-    const critical = within(alerts).getByRole("link", { name: /overdue by more than 90 days/ });
-    expect(critical.querySelector(".text-block-ink")).not.toBeNull();
-    expect(within(alerts).getByRole("link", { name: /Approvals waiting/ }).querySelector(".text-warn-ink")).not.toBeNull();
+    // The old Alerts card is retired: Top alerts (#244) is the only alerts block on the page.
+    expect(document.querySelector('[data-block="alerts"]')).toBeNull();
 
     // Rates used footer.
     expect(within(block("rates")).getByText(/^USD 84\.0000 \(/)).toBeInTheDocument();
@@ -267,7 +258,6 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect(within(block("proceeds")).getByText("No proceeds deadlines in the next 30 days")).toBeInTheDocument();
     expect(within(block("at-risk")).getByText("No shipments at risk")).toBeInTheDocument();
     expect(within(block("approvals")).getByText("No approvals waiting")).toBeInTheDocument();
-    expect(within(block("alerts")).getByText("No alerts")).toBeInTheDocument();
     expect(within(block("attention")).getByText("Nothing needs attention")).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/0\.00/);
     expect(within(block("rates")).getByText("No conversion was needed; every amount is in INR.")).toBeInTheDocument();
@@ -283,26 +273,38 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
-  it("sf1_alert_rows_with_the_same_code_each_render (one per blocked shipment)", async () => {
-    answer = (p) => {
-      const d = ownerDashboardFixture(p);
-      const a = d.alerts[0];
-      return { ...d, alerts: [{ ...a, code: "shipment_blocking", link: { href: "/shipments/s1", subject_type: "shipment", subject_id: "s1" } }, { ...a, code: "shipment_blocking", link: { href: "/shipments/s2", subject_type: "shipment", subject_id: "s2" } }] };
-    };
-    const err = vi.spyOn(console, "error").mockImplementation(() => {});
-    renderWithProviders(<OwnerDashboardScreen />);
-    await screen.findByRole("heading", { name: "Alerts" });
-    expect(within(block("alerts")).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/shipments/s1", "/shipments/s2"]);
-    expect(err.mock.calls.flat().join(" ")).not.toContain("same key");
-    err.mockRestore();
-  });
-
   it("sf2_sf4_turnover_label_comes_from_the_api; the overdue tile links to the ageing report", async () => {
     answer = (p) => ({ ...ownerDashboardFixture(p), cash: { ...ownerDashboardFixture(p).cash, period_label: "Label from the API" } });
     renderWithProviders(<OwnerDashboardScreen />);
     await screen.findByRole("heading", { name: "Export turnover" });
     expect(within(block("turnover")).getByText("Label from the API")).toBeInTheDocument();
     expect(within(block("overdue")).getByRole("link", { name: "Invoices" })).toHaveAttribute("href", "/payments/ageing");
+    // The 90+ day bucket keeps the critical tone and deep link the old Alerts card gave it.
+    const over90 = within(block("overdue")).getByRole("link", { name: "Over 90 days" });
+    expect(over90).toHaveAttribute("href", "/payments/ageing?bucket=90_plus");
+    expect(over90.querySelector(".text-block-ink")).not.toBeNull();
+  });
+
+  it("531_signals_the_old_alerts_card_showed_live_on_in_the_other_blocks", async () => {
+    answer = (p) => {
+      const d = ownerDashboardFixture(p);
+      const adv = { code: "advance_on_closed_order" as const, severity: "warning" as const, severity_label: "Warning", title: "2 advances held on closed or cancelled orders", count: 2, link: { href: "/payments/receipts", subject_type: null, subject_id: null } };
+      return { ...d, alerts: [...d.alerts, adv] };
+    };
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("at-risk")).getByText("1 blocking")).toBeInTheDocument();
+    expect(within(block("approvals")).getByText("1 waiting over a day")).toBeInTheDocument();
+    expect(within(block("rates")).getByText(/No listed rate for AED/)).toBeInTheDocument();
+    const adv = within(block("cash")).getByRole("link", { name: "2 advances held on closed or cancelled orders" });
+    expect(adv).toHaveAttribute("href", "/payments/receipts");
+    expect(adv.querySelector(".text-warn-ink") ?? adv.closest(".text-warn-ink")).not.toBeNull();
+  });
+
+  it("531_no_closed_order_advance_line_without_the_alert", async () => {
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("cash")).queryByText(/closed or cancelled orders/)).toBeNull();
   });
 
   it("sf6_no_access_names_both_permissions_in_normal_flow", async () => {
@@ -322,7 +324,6 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     renderWithProviders(<OwnerDashboardScreen />);
     await screen.findByRole("heading", { name: "Export turnover" });
     expect(within(block("pipeline")).getByRole("link", { name: "Quoted: 12" })).toBeInTheDocument();
-    expect(within(block("alerts")).getByRole("link", { name: /overdue by more than 90 days 1$/ })).toBeInTheDocument();
     expect(within(block("proceeds")).queryByText(/past the deadline/)).toBeNull();
     expect(within(block("at-risk")).queryByText(/to watch/)).toBeNull();
     expect(within(block("top-buyers")).getByText("26.51% of turnover")).toBeInTheDocument();

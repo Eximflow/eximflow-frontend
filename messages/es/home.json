@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# aprobación} other {# aprobaciones}}",
       "overDay": "{count} esperan más de un día"
     },
-    "alerts": {
-      "title": "Alertas",
-      "empty": "No hay alertas"
-    },
     "rates": {
       "title": "Tipos de cambio usados",
       "line": "{currency} {rate} (a {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Detectado por primera vez el {date}",
     "next": "Siguiente paso: {action}",
     "notConverted": "Sin convertir",
+    "alreadyCounted": "Ya incluido arriba",
+    "openCountdown": "Abrir la cuenta atrás",
     "record": "Abrir el registro",
     "truncated": "Se muestran las {shown} partidas más grandes de {count}",
     "listLabel": "Partidas en riesgo",

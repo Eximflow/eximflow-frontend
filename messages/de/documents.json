@@ -1144,9 +1144,17 @@
       "byHand": "Diese Vorlage wurde von Hand geschrieben: Ändern Sie ihren Wortlaut im Quelltext unten oder legen Sie das Layout mit Blöcken an.",
       "edited": "Der Quelltext wurde nach dem Speichern im Designer von Hand bearbeitet: Ändern Sie ihn unten oder öffnen Sie das Layout erneut.",
       "standard": "Diese Vorlage ist das EximFlow-Standardlayout: Ändern Sie ihren Wortlaut im Quelltext unten oder legen Sie das Layout mit Blöcken an.",
-      "empty": "Schreiben Sie die Vorlage unten oder legen Sie die Seite mit Blöcken an."
+      "empty": "Schreiben Sie die Vorlage unten oder legen Sie die Seite mit Blöcken an.",
+      "legacy": "Diese Vorlage wurde im früheren Designer gestaltet. Öffnen Sie sie im Designer, um sie in eine Designer-Vorlage umzuwandeln."
     },
-    "checkedByPreview": "Diese Vorlage nutzt Funktionen, die der Editor hier nicht prüfen kann. Die Vorschau unten zeigt das Ergebnis."
+    "checkedByPreview": "Diese Vorlage nutzt Funktionen, die der Editor hier nicht prüfen kann. Die Vorschau unten zeigt das Ergebnis.",
+    "designed": "Im Designer gestaltet",
+    "handEdit": {
+      "title": "Gestaltetes Layout durch Ihre Änderungen ersetzen?",
+      "body": "Diese Vorlage wurde im Designer gestaltet. Wenn Sie einen von Hand geschriebenen Quelltext speichern, geht dieses Layout verloren; der Designer bietet dann an, mit den Standardblöcken neu zu beginnen.",
+      "confirm": "Speichern und Layout verwerfen"
+    },
+    "sourceChangedElsewhere": "Diese Vorlage wurde nach dem Öffnen anderswo geändert. Ihre Änderungen am Quelltext bleiben erhalten; beim Speichern müssen Sie eventuell zuerst neu laden."
   },
   "variants": {
     "title": "Varianten je Käufer",
@@ -1418,7 +1426,19 @@
       "keepSource": "Quelltext behalten und zurückgehen",
       "footnote": "Nichts ändert sich, bis Sie speichern. Die Vorlageneinstellungen behalten den Quelltext-Editor für Wortlaut, den der Designer nicht abbilden kann."
     },
-    "saveShort": "Speichern"
+    "saveShort": "Speichern",
+    "convert": {
+      "note": "Diese Vorlage wurde mit dem früheren Designer gespeichert; ihr Layout steckt im Quelltext. Wandeln Sie sie in eine Designer-Vorlage um, damit das Layout als Daten gespeichert wird.",
+      "action": "In Designer-Vorlage umwandeln"
+    },
+    "unknown": {
+      "badge": "Nicht mehr verfügbar",
+      "hint": "EximFlow druckt diesen Wert nicht mehr. Er wird beim Speichern entfernt.",
+      "status": "{count, plural, one {# Wert ist nicht mehr verfügbar und wird} other {# Werte sind nicht mehr verfügbar und werden}} beim Speichern entfernt",
+      "confirmTitle": "Nicht mehr verfügbare Werte entfernen?",
+      "confirmBody": "Diese Werte können nicht mehr gedruckt werden und werden beim Speichern aus dem Layout entfernt: {names}.",
+      "confirm": "Entfernen und speichern"
+    }
   },
   "origin": {
     "title": "Ursprungszeugnisse",

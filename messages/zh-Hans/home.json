@@ -318,10 +318,6 @@
       "count": "{count, plural, other {# 项审批}}",
       "overDay": "{count} 项已等待超过一天"
     },
-    "alerts": {
-      "title": "提醒",
-      "empty": "没有提醒"
-    },
     "rates": {
       "title": "使用的汇率",
       "line": "{currency} {rate}（截至 {date}，{basis}）",
@@ -378,6 +374,8 @@
     "firstFlagged": "首次标记于 {date}",
     "next": "下一步：{action}",
     "notConverted": "未换算",
+    "alreadyCounted": "已计入上方合计",
+    "openCountdown": "打开倒计时",
     "record": "打开记录",
     "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
     "listLabel": "风险项目",

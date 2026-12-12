@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# phê duyệt} other {# phê duyệt}}",
       "overDay": "{count} đã chờ hơn một ngày"
     },
-    "alerts": {
-      "title": "Cảnh báo",
-      "empty": "Không có cảnh báo"
-    },
     "rates": {
       "title": "Tỷ giá đã dùng",
       "line": "{currency} {rate} (tính đến {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Được đánh dấu lần đầu {date}",
     "next": "Bước tiếp theo: {action}",
     "notConverted": "Chưa quy đổi",
+    "alreadyCounted": "Đã tính ở trên",
+    "openCountdown": "Mở đếm ngược",
     "record": "Mở bản ghi",
     "truncated": "Đang hiển thị {shown} mục lớn nhất trong {count} mục",
     "listLabel": "Các mục có rủi ro",

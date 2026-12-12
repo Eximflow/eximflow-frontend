@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# aprovação} other {# aprovações}}",
       "overDay": "{count} aguardando há mais de um dia"
     },
-    "alerts": {
-      "title": "Alertas",
-      "empty": "Nenhum alerta"
-    },
     "rates": {
       "title": "Taxas usadas",
       "line": "{currency} {rate} (em {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Sinalizado pela primeira vez em {date}",
     "next": "Próximo passo: {action}",
     "notConverted": "Não convertido",
+    "alreadyCounted": "Já contado acima",
+    "openCountdown": "Abrir a contagem regressiva",
     "record": "Abrir o registro",
     "truncated": "Mostrando os {shown} maiores de {count} itens",
     "listLabel": "Itens em risco",

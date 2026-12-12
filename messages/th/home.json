@@ -318,10 +318,6 @@
       "count": "{count, plural, other {รออนุมัติ # รายการ}}",
       "overDay": "รอมานานกว่าหนึ่งวัน {count}"
     },
-    "alerts": {
-      "title": "การแจ้งเตือน",
-      "empty": "ไม่มีการแจ้งเตือน"
-    },
     "rates": {
       "title": "อัตราที่ใช้",
       "line": "{currency} {rate} (ณ วันที่ {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "ถูกระบุครั้งแรกเมื่อ {date}",
     "next": "ขั้นตอนถัดไป: {action}",
     "notConverted": "ยังไม่แปลงค่า",
+    "alreadyCounted": "นับรวมไว้ข้างบนแล้ว",
+    "openCountdown": "เปิดการนับถอยหลัง",
     "record": "เปิดระเบียน",
     "truncated": "แสดง {shown} รายการที่มีมูลค่าสูงสุดจากทั้งหมด {count} รายการ",
     "listLabel": "รายการที่มีความเสี่ยง",

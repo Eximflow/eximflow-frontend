@@ -130,6 +130,7 @@ export function ownerDashboardFixture(period: DashboardPeriod = "month", visible
     proceeds: { applies: true, window_days: 30, passed: 1, near: 1, items: proceeds },
     shipments_at_risk: { count: 2, blocking: 1, watch: 1, items: shipments },
     approvals: { count: 3, waiting_over_a_day: 1, oldest_at: fromNow(-30 * 60 * 60 * 1000) },
+    // Contract-only: the OwnerDashboard schema still requires `alerts`. The UI reads just advance_on_closed_order (cash card); do not drop the rows.
     alerts: [
       { code: "overdue_90_plus", severity: "critical", severity_label: "Critical", title: "Invoices overdue by more than 90 days", count: 1, link: { href: "/payments/ageing?bucket=90_plus", subject_type: null, subject_id: null } },
       { code: "proceeds_deadline_passed", severity: "critical", severity_label: "Critical", title: "Export proceeds deadline passed", count: 1, link: { href: "/payments/realisation", subject_type: null, subject_id: null } },

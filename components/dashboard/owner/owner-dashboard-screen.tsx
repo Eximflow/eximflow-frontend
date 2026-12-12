@@ -11,7 +11,7 @@ import { TileSkeleton } from "@/components/operations/shared";
 import { MoneyAtRiskCard } from "@/components/money-at-risk/money-at-risk-card";
 import { GovernmentOwedCard } from "@/components/money-at-risk/government/government-owed-card"; // #354
 import { TopAlertsCard } from "@/components/alerts/top-alerts-card";
-import { AlertsCard, ApprovalsCard, AtRiskCard, CashCard, OrderBookCard, OverdueCard, ProceedsCard, RatesFooter } from "./existing-blocks";
+import { ApprovalsCard, AtRiskCard, CashCard, OrderBookCard, OverdueCard, ProceedsCard, RatesFooter } from "./existing-blocks";
 import { AttentionRow, IncentivesCard, PipelineCard, TopBuyersCard, TurnoverCard } from "./new-blocks";
 import { ProfitCard } from "./profit-card";
 import { useOwnerPeriod } from "./use-owner-period";
@@ -79,7 +79,6 @@ export function OwnerDashboardScreen() {
               <ProceedsCard d={data} />
               <AtRiskCard d={data} />
               <ApprovalsCard d={data} />
-              <AlertsCard d={data} className="md:col-span-2 wide:col-span-3" />
             </div>
             <RatesFooter d={data} />
           </>

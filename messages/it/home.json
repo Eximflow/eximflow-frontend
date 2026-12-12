@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# approvazione} other {# approvazioni}}",
       "overDay": "{count} in attesa da più di un giorno"
     },
-    "alerts": {
-      "title": "Avvisi",
-      "empty": "Nessun avviso"
-    },
     "rates": {
       "title": "Tassi usati",
       "line": "{currency} {rate} (al {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Segnalato per la prima volta il {date}",
     "next": "Prossimo passo: {action}",
     "notConverted": "Non convertito",
+    "alreadyCounted": "Già conteggiato sopra",
+    "openCountdown": "Apri il conto alla rovescia",
     "record": "Apri il record",
     "truncated": "Vengono mostrate le {shown} voci più grandi su {count}",
     "listLabel": "Voci a rischio",

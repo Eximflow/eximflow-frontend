@@ -76,7 +76,12 @@
         "no_valid_hs_code": "未找到有效的 HS 编码",
         "hs_suggest_unavailable": "暂时无法提供 HS 编码建议",
         "registration_type_unknown": "该国家不识别此登记类型",
-        "registration_invalid": "已找到，但号码未通过该国家的校验"
+        "registration_invalid": "已找到，但号码未通过该国家的校验",
+        "port_timezone_unknown": "已忽略：不清楚港口所在的时区",
+        "ambiguous_date": "已忽略：该日期有多种读法",
+        "no_shipment_line": "没有匹配的货物行：请自行选择",
+        "un_number_unknown": "危险品清单中找不到该 UN 编号",
+        "document_type_unknown": "无法识别单证类型"
       },
       "source": {
         "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",
@@ -379,7 +384,28 @@
       "viewer": "查看者"
     },
     "record": "编号或名称",
-    "recordHint": "输入类似 EXP-0418 的编号或名称"
+    "recordHint": "输入类似 EXP-0418 的编号或名称",
+    "packageGroup": {
+      "standard": "标准",
+      "custom": "您的包装类型"
+    },
+    "packageArchived": "已归档的包装类型",
+    "packageTooLong": "太长，无法用于记录",
+    "place": {
+      "placeholder": "搜索地点，或直接输入",
+      "empty": "未找到地点",
+      "error": "无法搜索地点。您仍可直接输入地点。",
+      "groupCustom": "您的地点",
+      "groupUnlocode": "UN/LOCODE 地点",
+      "use": "使用“{text}”",
+      "kind": {
+        "icd": "内陆集装箱堆场",
+        "cfs": "集装箱货运站",
+        "terminal": "专用码头或栈桥",
+        "warehouse": "保税仓库",
+        "border": "陆路口岸"
+      }
+    }
   },
   "chart": {
     "category": "类别",

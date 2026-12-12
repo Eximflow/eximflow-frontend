@@ -409,7 +409,10 @@
     "create": "Aggiungi imballaggio",
     "saved": "{name} salvato",
     "created": "{name} aggiunto",
-    "conflict": "Qualcun altro ha modificato questo imballaggio. Chiuda e riapra per vedere la sua versione."
+    "conflict": "Qualcun altro ha modificato questo imballaggio. Chiuda e riapra per vedere la sua versione.",
+    "fromType": "Compilato da {name} al salvataggio: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "dimensioni {size} cm"
   },
   "plan": {
     "title": "Pianifica una quantità",
@@ -447,7 +450,6 @@
     "addTitle": "Dati sulle merci pericolose",
     "editTitle": "Modifica dati sulle merci pericolose",
     "formHint": "Come nella sezione 14 della scheda di sicurezza.",
-    "readSds": "Leggi dalla SDS",
     "psn": "Denominazione tecnica di trasporto",
     "pickClass": "Scelga una classe",
     "pgNone": "Nessuno",

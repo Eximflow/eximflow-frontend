@@ -704,7 +704,6 @@
     "titleFor": "Daftar kemasan · {ref}"
   },
   "ai": {
-    "readConfirmation": "Isi dari konfirmasi",
     "readContainer": "Baca surat perintah pengambilan kontainer",
     "readTicket": "Baca tiket jembatan timbang",
     "readBlDraft": "Baca draf BL",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Revisi",
     "revised": "Daftar kemasan kembali menjadi draf",
     "revisedBecause": "Direvisi: {reason}",
+    "draftRows": "Disarankan oleh AI: {count, plural, one {# baris ditambahkan} other {# baris ditambahkan}}. Periksa baris kargo untuk setiap baris, lalu simpan.",
     "finalTitle": "Sudah final · revisi {revision}",
     "finalBody": "Dokumen daftar kemasan disusun dari versi ini. Revisi dengan alasan untuk mengubahnya.",
     "newTitle": "Daftar kemasan baru",

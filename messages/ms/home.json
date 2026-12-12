@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# kelulusan} other {# kelulusan}}",
       "overDay": "{count} menunggu lebih sehari"
     },
-    "alerts": {
-      "title": "Amaran",
-      "empty": "Tiada amaran"
-    },
     "rates": {
       "title": "Kadar yang digunakan",
       "line": "{currency} {rate} (setakat {date}, {basis})",
@@ -378,6 +374,8 @@
     "firstFlagged": "Mula-mula ditandakan {date}",
     "next": "Langkah seterusnya: {action}",
     "notConverted": "Belum ditukar",
+    "alreadyCounted": "Sudah dikira di atas",
+    "openCountdown": "Buka kira detik",
     "record": "Buka rekod",
     "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
     "listLabel": "Item yang berisiko",

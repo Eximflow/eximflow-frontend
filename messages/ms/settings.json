@@ -960,7 +960,9 @@
         "dimension_positive": "Masukkan nombor lebih daripada sifar, atau biarkan kosong.",
         "country_required": "Pilih negara.",
         "place_kind_required": "Pilih jenis tempat ini.",
-        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA."
+        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA.",
+        "package_code_format": "Gunakan 2 hingga 8 huruf besar, digit, _ atau -, bermula dengan huruf atau digit.",
+        "package_code_too_long": "Kod jenis bungkusan paling banyak 8 aksara."
       },
       "units": {
         "ownTitle": "Unit anda",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {Belum ada lagi} one {# jenis bungkusan} other {# jenis bungkusan}} · dengan saiz dan berat kosong untuk senarai pembungkusan",
         "add": "Tambah jenis bungkusan",
         "addConfirm": "Tambah jenis bungkusan",
-        "codeHelp": "2 hingga 6 huruf besar atau digit, bukan kod standard.",
+        "codeHelp": "2 hingga 8 huruf besar, digit, _ atau -, bukan kod standard.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Palet Euro, dirawat haba",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "Taip sekurang-kurangnya dua huruf untuk mencari dalam senarai UN/LOCODE.",
         "noPort": "Tiada pelabuhan yang sepadan. Tambahkannya sebagai tempat anda sendiri di atas."
       },
-      "showMore": "Tunjuk {count} lagi"
+      "showMore": "Tunjuk {count} lagi",
+      "inUseArchiveHint": "Arkibkannya selepas rekod itu selesai, atau biarkan ia digunakan dan tambah entri baharu.",
+      "inUseEdit": "{count, plural, one {# rekod menggunakan {code}, jadi kod dan penukarannya tidak boleh diubah. Tambah entri baharu sebagai gantinya.} other {# rekod menggunakan {code}, jadi kod dan penukarannya tidak boleh diubah. Tambah entri baharu sebagai gantinya.}}",
+      "inUseField": "Digunakan oleh rekod. Tambah entri baharu sebagai gantinya.",
+      "tooLong": "Terlalu panjang untuk digunakan pada rekod"
     }
   },
   "fx": {
