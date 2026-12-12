@@ -293,7 +293,8 @@
       "declaration": "Dalla dichiarazione di esportazione (SB) {ref}",
       "person": "Inserito a mano",
       "replaceHint": "Inserendo un importo si sostituisce quello della dichiarazione di esportazione (SB) ({amount}); le modifiche successive alla dichiarazione non lo aggiorneranno."
-    }
+    },
+    "fixIt": "Risolvi"
   },
   "scrip": {
     "title": "Scrip",
@@ -642,5 +643,11 @@
       "filter": "Diverso dalla banca"
     },
     "unavailable": "Questo elemento non è più disponibile."
+  },
+  "refundBanner": {
+    "open": "Apri i conti bancari",
+    "warn": "Nessun conto bancario è convalidato per i rimborsi IGST. La dogana paga i rimborsi solo su un conto convalidato su ICEGATE.",
+    "blockTitle": "Il tuo conto per i rimborsi non è convalidato",
+    "blockBody": "La dogana non può accreditarvi i rimborsi IGST. Dove verificare: {where}"
   }
 }

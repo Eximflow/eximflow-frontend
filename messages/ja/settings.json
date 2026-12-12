@@ -437,6 +437,34 @@
       "routing": "インドはIFSC、米国はABA、英国はソートコード。",
       "adCode": "税関向けに、取引銀行から発行されたADコードです。",
       "isDefault": "通貨ごとに最初に追加した口座は、自動的に既定になります。"
+    },
+    "refund": {
+      "action": "還付ステータスを設定",
+      "actionFor": "{name}の還付ステータスを設定",
+      "title": "{name}の還付ステータス",
+      "status": "ステータス",
+      "option": {
+        "none": "未設定",
+        "registered": "登録済み",
+        "validated": "検証済み",
+        "not_validated": "未検証"
+      },
+      "chip": {
+        "none": "{label}は未設定",
+        "registered": "登録済み(未確認)",
+        "validated": "検証済み",
+        "not_validated": "未検証"
+      },
+      "checkedOn": "確認日",
+      "note": "メモ",
+      "noteHint": "500文字まで。",
+      "whereToCheck": "確認先:",
+      "sources": "出典",
+      "unverified": "専門家による確認はまだです",
+      "save": "ステータスを保存",
+      "saved": "{name}の還付ステータスを保存しました",
+      "changed": "この口座は変更されました。再読み込みしてもう一度お試しください。",
+      "recheck": "{name}の情報が変更されました。還付ステータスをもう一度確認してください。"
     }
   },
   "roleNames": {

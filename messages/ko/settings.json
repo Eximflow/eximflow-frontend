@@ -437,6 +437,34 @@
       "routing": "인도는 IFSC, 미국은 ABA, 영국은 소트 코드(sort code)입니다.",
       "adCode": "세관용으로 은행이 발급한 외국환은행 코드입니다.",
       "isDefault": "통화별로 처음 추가한 계좌가 자동으로 기본 계좌가 됩니다."
+    },
+    "refund": {
+      "action": "환급 상태 설정",
+      "actionFor": "{name} 환급 상태 설정",
+      "title": "{name}의 환급 상태",
+      "status": "상태",
+      "option": {
+        "none": "설정 안 함",
+        "registered": "등록됨",
+        "validated": "검증됨",
+        "not_validated": "검증 안 됨"
+      },
+      "chip": {
+        "none": "{label} 미설정",
+        "registered": "등록됨, 확인 전",
+        "validated": "검증됨",
+        "not_validated": "검증 안 됨"
+      },
+      "checkedOn": "확인일",
+      "note": "메모",
+      "noteHint": "최대 500자.",
+      "whereToCheck": "확인 위치:",
+      "sources": "출처",
+      "unverified": "아직 전문가가 확인하지 않음",
+      "save": "상태 저장",
+      "saved": "{name}의 환급 상태를 저장했습니다",
+      "changed": "이 계좌가 변경되었습니다. 새로 고침한 뒤 다시 시도하세요.",
+      "recheck": "{name}의 정보가 변경되었습니다. 환급 상태를 다시 확인하세요."
     }
   },
   "roleNames": {

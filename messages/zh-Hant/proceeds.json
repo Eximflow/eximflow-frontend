@@ -319,7 +319,8 @@
       "declaration": "來自出口報關單 {ref}",
       "person": "手動輸入",
       "replaceHint": "輸入金額將取代報關單上的金額（{amount}）；報關單日後的變更不會更新此金額。"
-    }
+    },
+    "fixIt": "前往處理"
   },
   "scrip": {
     "title": "關稅抵免憑證",
@@ -668,5 +669,11 @@
       "filter": "與銀行不一致"
     },
     "unavailable": "此記錄已不可用。"
+  },
+  "refundBanner": {
+    "open": "開啟銀行帳戶",
+    "warn": "沒有為 IGST 退稅驗證過的銀行帳戶。海關只會把退稅款付到已在 ICEGATE 驗證的帳戶。",
+    "blockTitle": "您的退稅銀行帳戶未通過驗證",
+    "blockBody": "海關無法把 IGST 退稅款付到該帳戶。查看位置：{where}"
   }
 }

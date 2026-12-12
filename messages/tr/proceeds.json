@@ -319,7 +319,8 @@
       "declaration": "Shipping bill (SB) {ref} kaynaklı",
       "person": "Elle girildi",
       "replaceHint": "Tutar girmek, shipping bill (SB) tutarının ({amount}) yerine geçer; shipping bill'de sonradan yapılan değişiklikler bu tutarı güncellemez."
-    }
+    },
+    "fixIt": "Düzelt"
   },
   "scrip": {
     "title": "Scrip'ler",
@@ -668,5 +669,11 @@
       "filter": "Bankadan farklı olanlar"
     },
     "unavailable": "Bu kayıt artık kullanılamıyor."
+  },
+  "refundBanner": {
+    "open": "Banka hesaplarını aç",
+    "warn": "IGST iadeleri için doğrulanmış banka hesabı yok. Gümrük iadeleri yalnızca ICEGATE'te doğrulanmış bir hesaba öder.",
+    "blockTitle": "İade banka hesabınız doğrulanmadı",
+    "blockBody": "Gümrük IGST iadelerini bu hesaba ödeyemez. Nereden kontrol edilir: {where}"
   }
 }

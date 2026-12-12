@@ -319,7 +319,8 @@
       "declaration": "Từ tờ khai hải quan xuất khẩu {ref}",
       "person": "Nhập tay",
       "replaceHint": "Nhập số tiền sẽ thay thế số tiền từ tờ khai hải quan xuất khẩu ({amount}); các thay đổi sau này của tờ khai sẽ không cập nhật số tiền này."
-    }
+    },
+    "fixIt": "Khắc phục"
   },
   "scrip": {
     "title": "Chứng từ scrip",
@@ -668,5 +669,11 @@
       "filter": "Khác với ngân hàng"
     },
     "unavailable": "Bản ghi này không còn khả dụng."
+  },
+  "refundBanner": {
+    "open": "Mở tài khoản ngân hàng",
+    "warn": "Chưa có tài khoản ngân hàng nào được xác thực để hoàn thuế IGST. Hải quan chỉ hoàn thuế vào tài khoản đã được xác thực trên ICEGATE.",
+    "blockTitle": "Tài khoản nhận hoàn thuế của bạn chưa được xác thực",
+    "blockBody": "Hải quan không thể hoàn thuế IGST vào tài khoản này. Nơi kiểm tra: {where}"
   }
 }

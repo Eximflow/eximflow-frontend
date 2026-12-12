@@ -437,6 +437,34 @@
       "routing": "IFSC in Indien, ABA in den USA, Sort Code im Vereinigten Königreich.",
       "adCode": "Der Code des autorisierten Devisenhändlers, den Ihre Bank Ihnen für den Zoll gegeben hat.",
       "isDefault": "Das erste Konto einer Währung wird automatisch ihr Standard."
+    },
+    "refund": {
+      "action": "Erstattungsstatus festlegen",
+      "actionFor": "Erstattungsstatus für {name} festlegen",
+      "title": "Erstattungsstatus von {name}",
+      "status": "Status",
+      "option": {
+        "none": "Nicht eingerichtet",
+        "registered": "Registriert",
+        "validated": "Validiert",
+        "not_validated": "Nicht validiert"
+      },
+      "chip": {
+        "none": "Nicht eingerichtet für {label}",
+        "registered": "Registriert, nicht geprüft",
+        "validated": "Validiert",
+        "not_validated": "Nicht validiert"
+      },
+      "checkedOn": "Geprüft am",
+      "note": "Notiz",
+      "noteHint": "Bis zu 500 Zeichen.",
+      "whereToCheck": "Wo prüfen:",
+      "sources": "Quellen",
+      "unverified": "Noch nicht von einer Fachperson bestätigt",
+      "save": "Status speichern",
+      "saved": "Erstattungsstatus von {name} gespeichert",
+      "changed": "Dieses Konto wurde geändert. Neu laden und erneut versuchen.",
+      "recheck": "Die Angaben von {name} wurden geändert. Prüfen Sie den Erstattungsstatus erneut."
     }
   },
   "roleNames": {

@@ -437,6 +437,34 @@
       "routing": "印度為 IFSC，美國為 ABA，英國為 sort code（分行編號）。",
       "adCode": "銀行為你提供、用於報關的授權交易商編號。",
       "isDefault": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。"
+    },
+    "refund": {
+      "action": "設定退稅狀態",
+      "actionFor": "設定{name}的退稅狀態",
+      "title": "{name}的退稅狀態",
+      "status": "狀態",
+      "option": {
+        "none": "未設定",
+        "registered": "已登記",
+        "validated": "已驗證",
+        "not_validated": "未通過驗證"
+      },
+      "chip": {
+        "none": "未設定{label}",
+        "registered": "已登記，未查核",
+        "validated": "已驗證",
+        "not_validated": "未通過驗證"
+      },
+      "checkedOn": "查核日期",
+      "note": "備註",
+      "noteHint": "最多 500 個字元。",
+      "whereToCheck": "查看位置：",
+      "sources": "來源",
+      "unverified": "尚未經專家確認",
+      "save": "儲存狀態",
+      "saved": "已儲存{name}的退稅狀態",
+      "changed": "此帳戶已變更。請重新載入後再試。",
+      "recheck": "{name}的資料已變更。請重新查核退稅狀態。"
     }
   },
   "roleNames": {

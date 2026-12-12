@@ -319,7 +319,8 @@
       "declaration": "Daripada bil pengapalan {ref}",
       "person": "Ditaip",
       "replaceHint": "Menaip jumlah akan menggantikan jumlah bil pengapalan ({amount}); perubahan bil pengapalan kemudian tidak akan mengemas kininya."
-    }
+    },
+    "fixIt": "Betulkan"
   },
   "scrip": {
     "title": "Skrip",
@@ -668,5 +669,11 @@
       "filter": "Berbeza daripada bank"
     },
     "unavailable": "Rekod ini tidak lagi tersedia."
+  },
+  "refundBanner": {
+    "open": "Buka akaun bank",
+    "warn": "Tiada akaun bank yang disahkan untuk bayaran balik IGST. Kastam hanya membayar bayaran balik ke akaun yang disahkan di ICEGATE.",
+    "blockTitle": "Akaun bank bayaran balik anda tidak disahkan",
+    "blockBody": "Kastam tidak dapat membayar bayaran balik IGST ke akaun ini. Tempat menyemak: {where}"
   }
 }

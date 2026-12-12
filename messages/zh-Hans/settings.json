@@ -437,6 +437,34 @@
       "routing": "印度为 IFSC，美国为 ABA，英国为银行分类代码（sort code）。",
       "adCode": "您的授权经销商银行为海关提供的代码。",
       "isDefault": "某货币的第一个账户将自动成为其默认账户。"
+    },
+    "refund": {
+      "action": "设置退税状态",
+      "actionFor": "设置{name}的退税状态",
+      "title": "{name}的退税状态",
+      "status": "状态",
+      "option": {
+        "none": "未设置",
+        "registered": "已登记",
+        "validated": "已验证",
+        "not_validated": "未通过验证"
+      },
+      "chip": {
+        "none": "未设置{label}",
+        "registered": "已登记，未核查",
+        "validated": "已验证",
+        "not_validated": "未通过验证"
+      },
+      "checkedOn": "核查日期",
+      "note": "备注",
+      "noteHint": "最多 500 个字符。",
+      "whereToCheck": "查看位置：",
+      "sources": "来源",
+      "unverified": "尚未经专家确认",
+      "save": "保存状态",
+      "saved": "已保存{name}的退税状态",
+      "changed": "此账户已更改。请重新加载后再试。",
+      "recheck": "{name}的信息已更改。请重新核查退税状态。"
     }
   },
   "roleNames": {

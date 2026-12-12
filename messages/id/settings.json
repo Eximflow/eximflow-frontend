@@ -437,6 +437,34 @@
       "routing": "IFSC di India, ABA di AS, sort code di Inggris.",
       "adCode": "Kode dealer resmi yang diberikan bank Anda untuk bea cukai.",
       "isDefault": "Rekening pertama dalam suatu mata uang otomatis menjadi defaultnya."
+    },
+    "refund": {
+      "action": "Atur status pengembalian",
+      "actionFor": "Atur status pengembalian untuk {name}",
+      "title": "Status pengembalian {name}",
+      "status": "Status",
+      "option": {
+        "none": "Belum diatur",
+        "registered": "Terdaftar",
+        "validated": "Tervalidasi",
+        "not_validated": "Belum tervalidasi"
+      },
+      "chip": {
+        "none": "Belum diatur untuk {label}",
+        "registered": "Terdaftar, belum diperiksa",
+        "validated": "Tervalidasi",
+        "not_validated": "Belum tervalidasi"
+      },
+      "checkedOn": "Diperiksa pada",
+      "note": "Catatan",
+      "noteHint": "Maksimal 500 karakter.",
+      "whereToCheck": "Tempat memeriksa:",
+      "sources": "Sumber",
+      "unverified": "Belum dikonfirmasi oleh pakar",
+      "save": "Simpan status",
+      "saved": "Status pengembalian {name} disimpan",
+      "changed": "Rekening ini berubah. Muat ulang lalu coba lagi.",
+      "recheck": "Data {name} berubah. Periksa lagi status pengembaliannya."
     }
   },
   "roleNames": {

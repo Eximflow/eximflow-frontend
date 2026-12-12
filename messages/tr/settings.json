@@ -437,6 +437,34 @@
       "routing": "Hindistan'da IFSC, ABD'de ABA, İngiltere'de sort code.",
       "adCode": "Gümrük için bankanızın size verdiği yetkili banka (AD) kodu.",
       "isDefault": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur."
+    },
+    "refund": {
+      "action": "İade durumunu ayarla",
+      "actionFor": "{name} için iade durumunu ayarla",
+      "title": "{name} iade durumu",
+      "status": "Durum",
+      "option": {
+        "none": "Kurulmadı",
+        "registered": "Kayıtlı",
+        "validated": "Doğrulandı",
+        "not_validated": "Doğrulanmadı"
+      },
+      "chip": {
+        "none": "{label} için kurulmadı",
+        "registered": "Kayıtlı, kontrol edilmedi",
+        "validated": "Doğrulandı",
+        "not_validated": "Doğrulanmadı"
+      },
+      "checkedOn": "Kontrol tarihi",
+      "note": "Not",
+      "noteHint": "En fazla 500 karakter.",
+      "whereToCheck": "Nereden kontrol edilir:",
+      "sources": "Kaynaklar",
+      "unverified": "Henüz bir uzman tarafından onaylanmadı",
+      "save": "Durumu kaydet",
+      "saved": "{name} iade durumu kaydedildi",
+      "changed": "Bu hesap değişti. Sayfayı yenileyip tekrar deneyin.",
+      "recheck": "{name} bilgileri değişti. İade durumunu yeniden kontrol edin."
     }
   },
   "roleNames": {

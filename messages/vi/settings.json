@@ -437,6 +437,34 @@
       "routing": "IFSC ở Ấn Độ, ABA ở Mỹ, sort code ở Anh.",
       "adCode": "Mã đại lý được ủy quyền mà ngân hàng cấp cho bạn để làm thủ tục hải quan.",
       "isDefault": "Tài khoản đầu tiên của một loại tiền tệ tự động trở thành mặc định."
+    },
+    "refund": {
+      "action": "Đặt trạng thái hoàn thuế",
+      "actionFor": "Đặt trạng thái hoàn thuế cho {name}",
+      "title": "Trạng thái hoàn thuế của {name}",
+      "status": "Trạng thái",
+      "option": {
+        "none": "Chưa thiết lập",
+        "registered": "Đã đăng ký",
+        "validated": "Đã xác thực",
+        "not_validated": "Chưa xác thực"
+      },
+      "chip": {
+        "none": "Chưa thiết lập cho {label}",
+        "registered": "Đã đăng ký, chưa kiểm tra",
+        "validated": "Đã xác thực",
+        "not_validated": "Chưa xác thực"
+      },
+      "checkedOn": "Kiểm tra ngày",
+      "note": "Ghi chú",
+      "noteHint": "Tối đa 500 ký tự.",
+      "whereToCheck": "Nơi kiểm tra:",
+      "sources": "Nguồn",
+      "unverified": "Chưa được chuyên gia xác nhận",
+      "save": "Lưu trạng thái",
+      "saved": "Đã lưu trạng thái hoàn thuế của {name}",
+      "changed": "Tài khoản này đã thay đổi. Hãy tải lại và thử lại.",
+      "recheck": "Thông tin của {name} đã thay đổi. Hãy kiểm tra lại trạng thái hoàn thuế."
     }
   },
   "roleNames": {
