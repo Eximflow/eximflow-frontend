@@ -943,6 +943,9 @@ export function paymentDetail(p: PaymentRec): PaymentDetail {
     forward_utilisations: forwardLookup?.(p.id) ?? [],
     allocations: all.filter((a) => !a.reversed_at).map(allocationRead),
     reversed_allocations: all.filter((a) => a.reversed_at).map(allocationRead),
+    // BE #910: the mock seeds no scrip sales; the backend default is 0 and an empty list (FE #563 builds the real ones).
+    scrip_sale_uses: [],
+    scrip_sales_amount: "0.0000",
   };
 }
 

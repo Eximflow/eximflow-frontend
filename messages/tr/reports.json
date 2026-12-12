@@ -187,7 +187,8 @@
       "latest_shipment": "En geç yükleme",
       "expiry": "Son geçerlilik (tarihi)",
       "presentation_days": "İbraz günleri",
-      "status": "Durum"
+      "status": "Durum",
+      "currency": "Para birimi"
     },
     "sales": {
       "dimension": "Ad",
@@ -196,7 +197,9 @@
       "value_base": "Değer (temel)",
       "previous_base": "Önceki dönem",
       "change": "Değişim",
-      "share": "Pay"
+      "share": "Pay",
+      "last_order": "Son sipariş",
+      "unit": "Birim"
     },
     "margin": {
       "shipment": "Sevkiyat",
@@ -427,22 +430,29 @@
     "claimed": "Talep edildi",
     "sanctioned": "Onaylandı",
     "credited": "Hesaba geçti",
-    "advised": "Bildirildi",
-    "partly_utilised": "Kısmen kullanıldı",
-    "fully_utilised": "Tamamen kullanıldı",
     "expired": "Süresi doldu",
-    "eo_fulfilled": "Yükümlülük karşılandı",
-    "redeemed": "Kullanıldı",
-    "lapsed": "Süresi doldu",
     "sea_fcl": "Deniz, tam konteyner (FCL)",
     "sea_lcl": "Deniz, paylaşımlı konteyner (LCL)",
     "air": "Hava",
     "freight": "Navlun",
     "purchase": "Satın alma maliyeti",
     "fx": "Döviz kuru",
-    "duties": "Gümrük vergileri",
     "other": "Diğer",
-    "none": "Değişiklik yok"
+    "none": "Değişiklik yok",
+    "received": "Alındı",
+    "accepted": "Kabul edildi",
+    "utilized": "Kullanıldı",
+    "draft_received": "Taslak alındı",
+    "under_review": "İncelemede",
+    "amendment_requested": "Değişiklik istendi",
+    "cancelled": "İptal edildi",
+    "application_draft": "Başvuru taslağı",
+    "applied": "Bankaya başvuruldu",
+    "issued": "Düzenlendi",
+    "active": "Aktif",
+    "obligation_fulfilled": "Yükümlülük yerine getirildi",
+    "closure_applied": "Kapatma talep edildi",
+    "local": "Yerel masraflar"
   },
   "documents": {
     "commercial_invoice": "Ticari fatura",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU / SEZ programları"
   },
   "buckets": {
     "current": "Vadesi gelmemiş",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Bu rapor, rolünüzün sahip olmadığı bir yetki gerektirir.",
       "pack": "Bu rapor yalnızca {packs} için geçerlidir.",
-      "packTitle": "Bu çalışma alanında kullanılmıyor"
+      "packTitle": "Bu çalışma alanında kullanılmıyor",
+      "packNone": "Bu rapor çalışma alanınızın ülkesi için kullanılamıyor."
     },
     "openRecord": "{ref} aç",
     "days": "{count, plural, one {# gün} other {# gün}}",
@@ -977,10 +989,13 @@
     "search": "Raporda ara"
   },
   "productCategories": {
-    "spices": "Baharatlar",
     "food": "Gıda",
     "textiles": "Tekstil",
     "chemicals": "Kimyasallar",
-    "engineering": "Mühendislik ürünleri"
+    "engineering": "Mühendislik ürünleri",
+    "agri": "Tarım ürünleri",
+    "pharma": "İlaç",
+    "ceramics": "Seramik",
+    "electronics": "Elektronik"
   }
 }
