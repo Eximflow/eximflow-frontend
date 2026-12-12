@@ -618,6 +618,29 @@
     "completeStage": "Completa: {stage}",
     "invoiceDraftNote": "{count, plural, one {Questa bozza riguarda # fattura della pratica.} other {Questa bozza riguarda # fatture della pratica.}}",
     "missingStepSr": "Prossimo passo mancante",
-    "applyFilters": "Applica i filtri"
+    "applyFilters": "Applica i filtri",
+    "bankView": {
+      "title": "Vista della banca",
+      "notChecked": "Non verificato con la banca",
+      "shownOpen": "La banca lo mostra aperto, verificato il {date}",
+      "shownClosed": "La banca lo mostra chiuso, verificato il {date}",
+      "differs": "Diverso dai nostri registri",
+      "closedButBankOpen": "Per noi è chiuso; la banca lo mostra ancora aperto.",
+      "record": "Registra la vista della banca",
+      "description": "Cosa mostra il monitoraggio export della banca per {number}.",
+      "statusLabel": "Cosa mostra la banca",
+      "statusOpen": "La banca lo mostra aperto",
+      "statusClosed": "La banca lo mostra chiuso",
+      "checkedOn": "Verificato il",
+      "note": "Nota",
+      "history": "Per cambiarla, registra una nuova risposta; quelle precedenti restano nella cronologia.",
+      "save": "Salva la vista della banca",
+      "saved": "Vista della banca salvata per {number}",
+      "dateRequired": "Scegli la data della verifica.",
+      "futureDate": "La data non può essere futura.",
+      "changed": "Qualcosa è cambiato. Vedi la versione più recente: controllala e salva di nuovo.",
+      "unavailable": "Questo elemento non è più disponibile.",
+      "filter": "Diverso dalla banca"
+    }
   }
 }

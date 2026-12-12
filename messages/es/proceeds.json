@@ -644,6 +644,29 @@
     "completeStage": "Completar {stage}",
     "invoiceDraftNote": "{count, plural, one {Este borrador cubre # factura del documento.} other {Este borrador cubre # facturas del documento.}}",
     "missingStepSr": "Siguiente paso que falta",
-    "applyFilters": "Aplicar filtros"
+    "applyFilters": "Aplicar filtros",
+    "bankView": {
+      "title": "Vista del banco",
+      "notChecked": "No comprobado con el banco",
+      "shownOpen": "El banco lo muestra abierto, comprobado el {date}",
+      "shownClosed": "El banco lo muestra cerrado, comprobado el {date}",
+      "differs": "Difiere de nuestros registros",
+      "closedButBankOpen": "Nosotros lo mostramos cerrado; el banco aún lo muestra abierto.",
+      "record": "Registrar la vista del banco",
+      "description": "Lo que muestra el seguimiento de exportaciones del banco para {number}.",
+      "statusLabel": "Lo que muestra el banco",
+      "statusOpen": "El banco lo muestra abierto",
+      "statusClosed": "El banco lo muestra cerrado",
+      "checkedOn": "Comprobado el",
+      "note": "Nota",
+      "history": "Para cambiarlo, registra una respuesta nueva; las anteriores quedan en el historial.",
+      "save": "Guardar la vista del banco",
+      "saved": "Vista del banco guardada para {number}",
+      "dateRequired": "Elige la fecha en que lo comprobaste.",
+      "futureDate": "La fecha no puede ser futura.",
+      "changed": "Esto ha cambiado. Se muestra lo más reciente; revísalo y vuelve a guardar.",
+      "unavailable": "Este registro ya no está disponible.",
+      "filter": "Difiere del banco"
+    }
   }
 }

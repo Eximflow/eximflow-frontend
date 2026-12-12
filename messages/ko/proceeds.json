@@ -644,6 +644,29 @@
     "completeStage": "{stage} 완료",
     "invoiceDraftNote": "{count, plural, other {이 초안은 서류의 송장 #건을 다룹니다.}}",
     "missingStepSr": "다음으로 누락된 단계",
-    "applyFilters": "필터 적용"
+    "applyFilters": "필터 적용",
+    "bankView": {
+      "title": "은행 확인 내용",
+      "notChecked": "은행에 확인하지 않음",
+      "shownOpen": "은행에서 미결로 표시, {date} 확인",
+      "shownClosed": "은행에서 종결로 표시, {date} 확인",
+      "differs": "당사 기록과 다름",
+      "closedButBankOpen": "당사에서는 종결로 표시하지만 은행에서는 아직 미결로 표시됩니다.",
+      "record": "은행 확인 내용 기록",
+      "description": "{number}에 대해 은행의 수출 추적에 표시된 내용입니다.",
+      "statusLabel": "은행에 표시된 내용",
+      "statusOpen": "은행에서 미결로 표시",
+      "statusClosed": "은행에서 종결로 표시",
+      "checkedOn": "확인일",
+      "note": "메모",
+      "history": "변경하려면 새 답변을 기록하세요. 이전 답변은 이력에 남습니다.",
+      "save": "은행 확인 내용 저장",
+      "saved": "{number}의 은행 확인 내용을 저장했습니다",
+      "dateRequired": "확인한 날짜를 선택하세요.",
+      "futureDate": "날짜는 미래일 수 없습니다.",
+      "changed": "내용이 변경되었습니다. 최신 내용을 표시했으니 확인한 후 다시 저장하세요.",
+      "unavailable": "이 기록은 더 이상 사용할 수 없습니다.",
+      "filter": "은행과 다른 항목"
+    }
   }
 }

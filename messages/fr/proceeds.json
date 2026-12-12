@@ -644,6 +644,29 @@
     "completeStage": "Terminer : {stage}",
     "invoiceDraftNote": "{count, plural, one {Ce brouillon couvre # facture du dossier.} other {Ce brouillon couvre # factures du dossier.}}",
     "missingStepSr": "Prochaine étape manquante",
-    "applyFilters": "Appliquer les filtres"
+    "applyFilters": "Appliquer les filtres",
+    "bankView": {
+      "title": "Vue de la banque",
+      "notChecked": "Non vérifié auprès de la banque",
+      "shownOpen": "La banque l'affiche ouvert, vérifié le {date}",
+      "shownClosed": "La banque l'affiche clos, vérifié le {date}",
+      "differs": "Diffère de nos enregistrements",
+      "closedButBankOpen": "Chez nous, il est clos ; la banque l'affiche encore ouvert.",
+      "record": "Enregistrer la vue de la banque",
+      "description": "Ce que le suivi des exportations de la banque affiche pour {number}.",
+      "statusLabel": "Ce qu'affiche la banque",
+      "statusOpen": "La banque l'affiche ouvert",
+      "statusClosed": "La banque l'affiche clos",
+      "checkedOn": "Vérifié le",
+      "note": "Note",
+      "history": "Pour la modifier, enregistrez une nouvelle réponse ; les précédentes restent dans l'historique.",
+      "save": "Enregistrer la vue de la banque",
+      "saved": "Vue de la banque enregistrée pour {number}",
+      "dateRequired": "Choisissez la date de vérification.",
+      "futureDate": "La date ne peut pas être dans le futur.",
+      "changed": "Ceci a changé. La dernière version est affichée ; vérifiez-la puis enregistrez à nouveau.",
+      "unavailable": "Cet élément n'est plus disponible.",
+      "filter": "Diffère de la banque"
+    }
   }
 }

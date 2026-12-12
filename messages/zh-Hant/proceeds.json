@@ -644,6 +644,29 @@
     "completeStage": "完成{stage}",
     "invoiceDraftNote": "{count, plural, other {此草稿涉及該單據的 # 張發票。}}",
     "missingStepSr": "下一個缺少的步驟",
-    "applyFilters": "套用篩選"
+    "applyFilters": "套用篩選",
+    "bankView": {
+      "title": "銀行記錄",
+      "notChecked": "尚未與銀行核對",
+      "shownOpen": "銀行顯示未結，核對於{date}",
+      "shownClosed": "銀行顯示已結，核對於{date}",
+      "differs": "與我們的記錄不一致",
+      "closedButBankOpen": "我們這邊顯示已結清，但銀行仍顯示未結。",
+      "record": "記錄銀行的情況",
+      "description": "銀行出口追蹤系統中{number}的顯示情況。",
+      "statusLabel": "銀行顯示的情況",
+      "statusOpen": "銀行顯示未結",
+      "statusClosed": "銀行顯示已結",
+      "checkedOn": "核對日期",
+      "note": "備註",
+      "history": "如需更改，請記錄新的回覆；先前的回覆會保留在歷史記錄中。",
+      "save": "儲存銀行的情況",
+      "saved": "已儲存{number}的銀行情況",
+      "dateRequired": "請選擇核對日期。",
+      "futureDate": "日期不能晚於今天。",
+      "changed": "此內容已被更改。現在顯示的是最新內容，請核對後再次儲存。",
+      "unavailable": "此記錄已不可用。",
+      "filter": "與銀行不一致"
+    }
   }
 }
