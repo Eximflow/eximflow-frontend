@@ -119,6 +119,22 @@
       "label": "웹훅",
       "description": "자체 시스템으로 이벤트 전송: 구독, 서명 비밀값, 전송 기록"
     },
+    "lead-sources": {
+      "label": "리드 출처",
+      "description": "새 리드를 가져오는 웹 양식 등 채널: 키와 교체"
+    },
+    "external-systems": {
+      "label": "외부 시스템",
+      "description": "작업 공간에서 읽기나 초안 작성을 허용한 외부 AI 도구: 접근 권한과 활동"
+    },
+    "insurance": {
+      "label": "보험 증권",
+      "description": "적하 보험 등 증권: 보장, 만료, 보험금 청구"
+    },
+    "bank-facilities": {
+      "label": "은행 여신",
+      "description": "거래 은행의 여신 한도와 사용 현황"
+    },
     "data": {
       "label": "가져오기 및 내보내기",
       "description": "Excel에서 데이터 가져오기, 이전 가져오기 및 내보내기 기록"

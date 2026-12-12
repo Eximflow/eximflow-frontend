@@ -119,6 +119,22 @@
       "label": "Webhooks",
       "description": "Send events to your own systems: subscriptions, signing secret, deliveries"
     },
+    "lead-sources": {
+      "label": "Lead sources",
+      "description": "Web forms and other channels that bring in new leads, with keys and rotation"
+    },
+    "external-systems": {
+      "label": "External systems",
+      "description": "Outside AI tools you let read or draft in your workspace: access and activity"
+    },
+    "insurance": {
+      "label": "Insurance policies",
+      "description": "Cargo and other policies: cover, expiry and claims"
+    },
+    "bank-facilities": {
+      "label": "Bank facilities",
+      "description": "Credit lines and limits with your banks, and how much is used"
+    },
     "data": {
       "label": "Import and export",
       "description": "Bring data in from Excel; past imports and exports"

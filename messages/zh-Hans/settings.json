@@ -119,6 +119,22 @@
       "label": "Webhook 回调",
       "description": "将事件发送到您自有系统：订阅、签名密钥、投递记录"
     },
+    "lead-sources": {
+      "label": "线索来源",
+      "description": "带来新线索的网页表单和其他渠道：密钥与轮换"
+    },
+    "external-systems": {
+      "label": "外部系统",
+      "description": "您允许在工作区内读取或起草的外部 AI 工具：访问权限与活动"
+    },
+    "insurance": {
+      "label": "保险单",
+      "description": "货运险等保单：保障范围、到期日与理赔"
+    },
+    "bank-facilities": {
+      "label": "银行授信",
+      "description": "在各银行的授信额度和上限，以及已使用的部分"
+    },
     "data": {
       "label": "导入和导出",
       "description": "从 Excel 导入数据；查看过往的导入和导出"

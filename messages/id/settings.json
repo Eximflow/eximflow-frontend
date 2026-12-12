@@ -119,6 +119,22 @@
       "label": "Webhook",
       "description": "Kirim peristiwa ke sistem Anda sendiri: langganan, rahasia penandatanganan, pengiriman"
     },
+    "lead-sources": {
+      "label": "Sumber prospek",
+      "description": "Formulir web dan saluran lain yang membawa prospek baru, lengkap dengan kunci dan rotasinya"
+    },
+    "external-systems": {
+      "label": "Sistem eksternal",
+      "description": "Alat AI dari luar yang Anda izinkan membaca atau menyusun draf di ruang kerja Anda: akses dan aktivitas"
+    },
+    "insurance": {
+      "label": "Polis asuransi",
+      "description": "Polis kargo dan lainnya: pertanggungan, masa berlaku, dan klaim"
+    },
+    "bank-facilities": {
+      "label": "Fasilitas bank",
+      "description": "Fasilitas kredit dan batas di bank Anda, serta berapa yang sudah terpakai"
+    },
     "data": {
       "label": "Impor dan ekspor",
       "description": "Masukkan data dari Excel; impor dan ekspor sebelumnya"

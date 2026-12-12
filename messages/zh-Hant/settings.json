@@ -119,6 +119,22 @@
       "label": "Webhook",
       "description": "將事件發送至你自己的系統：訂閱、簽署密鑰、傳送紀錄"
     },
+    "lead-sources": {
+      "label": "潛在客戶來源",
+      "description": "帶來新潛在客戶的網頁表單與其他管道：金鑰與輪替"
+    },
+    "external-systems": {
+      "label": "外部系統",
+      "description": "您允許在工作區內讀取或起草的外部 AI 工具：存取權限與活動"
+    },
+    "insurance": {
+      "label": "保險單",
+      "description": "貨運險等保單：保障範圍、到期日與理賠"
+    },
+    "bank-facilities": {
+      "label": "銀行信貸",
+      "description": "在各銀行的信貸額度與上限，以及已使用的部分"
+    },
     "data": {
       "label": "匯入及匯出",
       "description": "從 Excel 匯入數據；過往的匯入及匯出紀錄"

@@ -119,6 +119,22 @@
       "label": "Webhook",
       "description": "Gửi sự kiện tới hệ thống của bạn: đăng ký, khóa ký, các lần gửi"
     },
+    "lead-sources": {
+      "label": "Nguồn khách hàng tiềm năng",
+      "description": "Biểu mẫu web và các kênh khác đưa khách hàng tiềm năng mới vào, kèm khóa và việc đổi khóa"
+    },
+    "external-systems": {
+      "label": "Hệ thống bên ngoài",
+      "description": "Công cụ AI bên ngoài mà bạn cho phép đọc hoặc soạn nháp trong không gian làm việc: quyền truy cập và hoạt động"
+    },
+    "insurance": {
+      "label": "Hợp đồng bảo hiểm",
+      "description": "Hợp đồng bảo hiểm hàng hóa và loại khác: phạm vi bảo hiểm, ngày hết hạn và bồi thường"
+    },
+    "bank-facilities": {
+      "label": "Hạn mức tín dụng ngân hàng",
+      "description": "Hạn mức tín dụng với các ngân hàng của bạn và mức đã sử dụng"
+    },
     "data": {
       "label": "Nhập và xuất dữ liệu",
       "description": "Nhập dữ liệu từ Excel; các lần nhập và xuất trước đó"

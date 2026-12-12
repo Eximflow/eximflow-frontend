@@ -119,6 +119,22 @@
       "label": "Webhooks",
       "description": "Envía eventos a tus propios sistemas: suscripciones, secreto de firma, entregas"
     },
+    "lead-sources": {
+      "label": "Fuentes de leads",
+      "description": "Formularios web y otros canales que traen nuevos leads, con claves y rotación"
+    },
+    "external-systems": {
+      "label": "Sistemas externos",
+      "description": "Herramientas de IA externas que dejas leer o redactar en tu espacio: acceso y actividad"
+    },
+    "insurance": {
+      "label": "Pólizas de seguro",
+      "description": "Pólizas de carga y otras: cobertura, vencimiento y siniestros"
+    },
+    "bank-facilities": {
+      "label": "Líneas bancarias",
+      "description": "Líneas de crédito y límites con tus bancos, y cuánto se ha usado"
+    },
     "data": {
       "label": "Importar y exportar",
       "description": "Trae datos desde Excel; importaciones y exportaciones anteriores"
