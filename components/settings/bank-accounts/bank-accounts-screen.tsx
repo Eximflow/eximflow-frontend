@@ -15,6 +15,7 @@ import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from 
 import { bankBody, bankInitial, bankPartyError, bankPartyPatch, useBankFields } from "./fields";
 import { RefundStatusDialog } from "./refund-status-dialog"; // #366
 import { useParty } from "@/lib/api/parties/hooks"; // #367
+import { TariffsSheet } from "./tariffs"; // #364
 
 export function BankAccountsScreen() {
   const { t } = useSettingsT();
@@ -30,6 +31,9 @@ export function BankAccountsScreen() {
   const fields = useBankFields();
   const [editing, setEditing] = useState<BankAccount | "new" | null>(null);
   const [archiving, setArchiving] = useState<BankAccount | null>(null);
+  // --- #364 agreed bank charges
+  const [tariffsFor, setTariffsFor] = useState<BankAccount | null>(null);
+  // --- end #364
   // --- #366 refund account status: nothing shows in a country whose pack has no such rule
   const toast = useToast();
   const { rulesFor } = useRefundRulesFor(q.data);
@@ -83,6 +87,8 @@ export function BankAccountsScreen() {
                 rule={ruleForAccount(rulesFor(a), a)} // #366
                 onRefund={() => setRefunding(a)} // #366
                 onArchive={() => setArchiving(a)}
+                canReadTariffs={has("finance:read")} // #364
+                onTariffs={() => setTariffsFor(a)} // #364
                 onDefault={() => run(() => update.mutateAsync({ account: a, patch: { is_default: true } }), { success: t("bank.nowDefault", { name: a.label, currency: a.currency }) })}
               />
             </li>
@@ -118,6 +124,9 @@ export function BankAccountsScreen() {
             });
         }}
       />
+      {/* --- #364 agreed bank charges */}
+      <TariffsSheet account={tariffsFor} onClose={() => setTariffsFor(null)} />
+      {/* --- end #364 */}
       {/* #366 */}
       {refunding && ruleForAccount(rulesFor(refunding), refunding) && <RefundStatusDialog key={refunding.id} account={refunding} rule={ruleForAccount(rulesFor(refunding), refunding)!} onClose={() => setRefunding(null)} />}
       {/* end #366 */}
@@ -140,7 +149,7 @@ export function BankAccountsScreen() {
   );
 }
 
-function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault, rule, onRefund }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void; rule?: RefundAccountRule | null; onRefund?: () => void }) {
+function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault, rule, onRefund, canReadTariffs, onTariffs }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void; rule?: RefundAccountRule | null; onRefund?: () => void; canReadTariffs: boolean; onTariffs: () => void }) {
   const { t, tx } = useSettingsT();
   const [shown, setShown] = useState(false);
   const number = a.iban ?? a.account_number;
@@ -232,6 +241,15 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
       {rule && !a.archived_at && <RefundStatusRow account={a} rule={rule} canWrite={canWrite} onRefund={onRefund} />}
       {/* end #366 */}
       {a.is_default && <p className="m-0 mt-auto text-[12px] text-ink-4">{t("bank.printsOn", { currency: a.currency })}</p>}
+      {/* --- #364 agreed bank charges */}
+      {canReadTariffs && (
+        <div className={cn(!a.is_default && "mt-auto")}>
+          <Button variant="secondary" size="sm" className="max-md:min-h-11" aria-label={t("bank.tariffs.openFor", { name: a.label })} onClick={onTariffs}>
+            {t("bank.tariffs.open")}
+          </Button>
+        </div>
+      )}
+      {/* --- end #364 */}
     </Panel>
   );
 }

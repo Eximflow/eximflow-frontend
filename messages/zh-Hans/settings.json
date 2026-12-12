@@ -471,6 +471,58 @@
       "saved": "已保存{name}的退税状态",
       "changed": "此账户已更改。请重新加载后再试。",
       "recheck": "{name}的信息已更改。请重新核查退税状态。"
+    },
+    "tariffs": {
+      "open": "约定的银行费用",
+      "openFor": "{name}的约定银行费用",
+      "title": "{label}：约定的银行费用",
+      "intro": "银行同意从该账户收到的汇款中扣除的费用。“面临风险的资金”会把每笔收款的费用与此对比。",
+      "empty": "还没有约定费用。请按银行的收费表添加费率，超收的费用就会显示在“面临风险的资金”中。",
+      "readOnly": "约定费用由财务和所有者修改。你可以在这里查看。",
+      "archivedAccount": "该银行账户已归档，因此不能修改其费率。",
+      "add": "添加费率",
+      "archive": "归档",
+      "archiveFor": "归档自{date}起的{currency}费率",
+      "archiveTitle": "归档这条费率？",
+      "archiveBody": "“面临风险的资金”将改用上一条费率。",
+      "archiveConfirm": "归档费率",
+      "archived": "费率已归档",
+      "added": "费率已添加",
+      "from": "自{date}起",
+      "inEffect": "生效中",
+      "starts": "{date}开始",
+      "terms": {
+        "flat": "固定{amount}",
+        "percent": "汇款金额的{percent}%",
+        "join": "{first}加{second}",
+        "min": "最低{amount}",
+        "max": "最高{amount}",
+        "tax": "另加{percent}%税",
+        "none": "无费用"
+      },
+      "form": {
+        "title": "添加费率",
+        "currency": "货币",
+        "flat": "固定金额",
+        "percent": "占汇款金额的百分比",
+        "min": "最低额",
+        "max": "最高额",
+        "tax": "税率（%）",
+        "from": "生效日期",
+        "notes": "备注",
+        "example": "收到{amount}的汇款时，银行最多可扣{fee}。"
+      },
+      "issue": {
+        "required": "此项必填。",
+        "number": "请输入数字。",
+        "negative": "请输入0或更大的数。",
+        "decimals": "最多保留4位小数。",
+        "percent_range": "请输入0到100之间的百分比。",
+        "tax_decimals": "最多保留2位小数。",
+        "min_above_max": "最低额不能高于最高额。",
+        "start_after": "请在{date}之后开始，这是{currency}最新一条费率的日期。",
+        "notes_long": "最多500个字符。"
+      }
     }
   },
   "roleNames": {

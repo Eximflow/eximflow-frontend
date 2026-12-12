@@ -471,6 +471,58 @@
       "saved": "Stato del rimborso di {name} salvato",
       "changed": "Questo conto è cambiato. Ricarica e riprova.",
       "recheck": "I dati di {name} sono cambiati. Verifica di nuovo il suo stato di rimborso."
+    },
+    "tariffs": {
+      "open": "Spese bancarie concordate",
+      "openFor": "Spese bancarie concordate per {name}",
+      "title": "{label}: spese bancarie concordate",
+      "intro": "Ciò che la banca ha concordato di trattenere su un bonifico in entrata su questo conto. «Denaro a rischio» confronta con queste le spese di ogni incasso.",
+      "empty": "Nessuna spesa concordata finora. Aggiungi la tariffa dal tariffario della tua banca, così le spese eccessive compaiono in «Denaro a rischio».",
+      "readOnly": "Finanza e il titolare modificano le spese concordate. Qui puoi consultarle.",
+      "archivedAccount": "Questo conto bancario è archiviato, quindi le sue tariffe non si possono modificare.",
+      "add": "Aggiungi tariffa",
+      "archive": "Archivia",
+      "archiveFor": "Archivia la tariffa in {currency} dal {date}",
+      "archiveTitle": "Archiviare questa tariffa?",
+      "archiveBody": "«Denaro a rischio» userà quella precedente.",
+      "archiveConfirm": "Archivia tariffa",
+      "archived": "Tariffa archiviata",
+      "added": "Tariffa aggiunta",
+      "from": "Dal {date}",
+      "inEffect": "In vigore",
+      "starts": "Inizia il {date}",
+      "terms": {
+        "flat": "{amount} fissi",
+        "percent": "{percent}% della somma rimessa",
+        "join": "{first} + {second}",
+        "min": "almeno {amount}",
+        "max": "al massimo {amount}",
+        "tax": "più {percent}% di imposta",
+        "none": "Nessuna spesa"
+      },
+      "form": {
+        "title": "Aggiungi una tariffa",
+        "currency": "Valuta",
+        "flat": "Importo fisso",
+        "percent": "Percentuale della somma rimessa",
+        "min": "Minimo",
+        "max": "Massimo",
+        "tax": "Percentuale di imposta",
+        "from": "In vigore dal",
+        "notes": "Note",
+        "example": "Su una rimessa di {amount} la banca può trattenere {fee}."
+      },
+      "issue": {
+        "required": "Questo campo è obbligatorio.",
+        "number": "Inserisci un numero.",
+        "negative": "Inserisci 0 o più.",
+        "decimals": "Usa al massimo 4 decimali.",
+        "percent_range": "Inserisci una percentuale da 0 a 100.",
+        "tax_decimals": "Usa al massimo 2 decimali.",
+        "min_above_max": "Il minimo non può superare il massimo.",
+        "start_after": "Inizia dopo il {date}, l'ultima tariffa in {currency}.",
+        "notes_long": "Usa al massimo 500 caratteri."
+      }
     }
   },
   "roleNames": {

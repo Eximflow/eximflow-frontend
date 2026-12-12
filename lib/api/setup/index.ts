@@ -8,6 +8,7 @@
 import "@/lib/api/workspace/mock";
 import "@/lib/api/registrations/mock";
 import "@/lib/api/bank-accounts/mock";
+import "@/lib/api/bank-accounts/tariffs"; // SET-04 agreed bank charges (#364)
 import "@/lib/api/members/mock";
 import "@/lib/api/roles/mock";
 import "@/lib/api/approval-limits/mock";
