@@ -75826,7 +75826,8 @@
           "forward_cover_unused",
           "lc_presentation_closing",
           "refund_held",
-          "bank_overcharge"
+          "bank_overcharge",
+          "proceeds_caution_risk"
         ],
         "title": "MoneyAtRiskKind",
         "type": "string"
@@ -75836,6 +75837,10 @@
           "count": {
             "title": "Count",
             "type": "integer"
+          },
+          "in_grand_total": {
+            "title": "In Grand Total",
+            "type": "boolean"
           },
           "kind": {
             "$ref": "#/components/schemas/MoneyAtRiskKind"
@@ -75852,7 +75857,8 @@
           "kind",
           "label",
           "count",
-          "total"
+          "total",
+          "in_grand_total"
         ],
         "title": "MoneyAtRiskKindTotal",
         "type": "object"
@@ -132007,7 +132013,8 @@
           "use_or_roll_over_cover",
           "present_documents",
           "follow_up_refund",
-          "dispute_bank_charges"
+          "dispute_bank_charges",
+          "chase_buyer_before_limit"
         ],
         "title": "SuggestedActionCode",
         "type": "string"

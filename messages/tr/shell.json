@@ -33,6 +33,7 @@
     },
     "operations": "Operasyon",
     "ownerDashboard": "Sahip panosu",
+    "alerts": "Uyarılar",
     "tasks": "Görevlerim",
     "inbox": "Gelen kutusu",
     "cases": "Destek kayıtları",
@@ -355,6 +356,18 @@
     "seeUsage": "Kullanımı gör",
     "askMore": "Daha fazlasını iste",
     "paused": "Yapay zekâ duraklatıldı: bu ayın kredileri tükendi. Elle çalışmaya devam edebilirsiniz.",
+    "pausedFor": {
+      "allowance_exhausted": "Bazı yapay zekâ özellikleri duraklatıldı: bunlar için bu ay dahil olan hak tükendi. Elle çalışmaya devam edebilirsiniz.",
+      "credits_cap_reached": "Yapay zekâ duraklatıldı: çalışma alanınız aylık kredi sınırına ulaştı. Elle çalışmaya devam edebilirsiniz.",
+      "ai_off_for_deployment": "Yapay zekâ bu EximFlow kurulumu için kapalı. Elle çalışmaya devam edebilirsiniz.",
+      "feature_off_for_deployment": "Bu yapay zekâ özelliği bu EximFlow kurulumu için kapalı. Elle çalışmaya devam edebilirsiniz.",
+      "ai_off_for_workspace": "Yapay zekâ bu çalışma alanı için kapalı. Elle çalışmaya devam edebilirsiniz.",
+      "feature_off_for_workspace": "Bu yapay zekâ özelliği bu çalışma alanı için kapalı. Elle çalışmaya devam edebilirsiniz.",
+      "shadow_for_deployment": "Yapay zekâ şimdilik yalnızca arka planda çalışıyor; sonuçları henüz gösterilmiyor. Elle çalışmaya devam edebilirsiniz.",
+      "shadow_for_workspace": "Yapay zekâ şimdilik yalnızca arka planda çalışıyor; sonuçları henüz gösterilmiyor. Elle çalışmaya devam edebilirsiniz.",
+      "shadow_unsupported": "Yapay zekâ duraklatıldı: bu özellik henüz yalnızca izleme modunda çalışamıyor. Elle çalışmaya devam edebilirsiniz.",
+      "platform_override": "Yapay zekâ bu çalışma alanı için EximFlow ekibi tarafından duraklatıldı. Elle çalışmaya devam edebilirsiniz."
+    },
     "requestMore": "Daha fazla kredi iste",
     "requestSent": "İstek gönderildi, inceleme bekleniyor",
     "dismiss": "Bu iletiyi kapat"

@@ -9,6 +9,7 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Segmented } from "@/components/ui";
 import { TileSkeleton } from "@/components/operations/shared";
 import { MoneyAtRiskCard } from "@/components/money-at-risk/money-at-risk-card";
+import { TopAlertsCard } from "@/components/alerts/top-alerts-card";
 import { AlertsCard, ApprovalsCard, AtRiskCard, CashCard, OrderBookCard, OverdueCard, ProceedsCard, RatesFooter } from "./existing-blocks";
 import { AttentionRow, IncentivesCard, PipelineCard, TopBuyersCard, TurnoverCard } from "./new-blocks";
 import { ProfitCard } from "./profit-card";
@@ -57,6 +58,7 @@ export function OwnerDashboardScreen() {
           <>
             <AttentionRow attention={data.attention} />
             {/* slot:top-alerts #244 */}
+            <TopAlertsCard />
             {/* slot:money-at-risk #237 */}
             <MoneyAtRiskCard block={data.money_at_risk} baseCurrency={data.base_currency} />
             {/* slot:owed-by-government #354 */}

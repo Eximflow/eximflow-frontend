@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Đã hoàn lại do giấy báo có trên hóa đơn {invoice}",
+      "credit_note_ref": "Đã hoàn lại do giấy báo có {number}",
       "credit_note_changed": "Giấy báo có trên hóa đơn {invoice} đã thay đổi",
       "invoice_cancelled": "Đã hoàn lại: hóa đơn {invoice} đã bị hủy",
       "allocation_reversed": "Đã hoàn lại: một khoản thu trên hóa đơn {invoice} đã được hoàn tác",

@@ -558,12 +558,27 @@
     "permitNo": "Nummer {permit}",
     "permitValid": "Gültig bis",
     "permitHint": "Wird benötigt, bevor der Lkw abfährt.",
+    "toPostalCode": {
+      "default": "Postleitzahl des Ziels",
+      "IN": "PIN-Code des Ziels"
+    },
+    "toRegion": {
+      "default": "Zielregion",
+      "IN": "Zielbundesstaat"
+    },
+    "toRegionHint": "Länder- und Regionscode, z. B. {example}",
+    "distanceKm": "Entfernung (km)",
+    "ewayInputsHint": "Wird für die {permit}-Datei benötigt",
+    "toPlace": "nach {place}",
     "permitNeeded": "{permit} wird benötigt, bevor der Lkw abfährt.",
     "move": "Als {status} markieren",
     "issue": {
       "transporter_name": "Wählen oder benennen Sie das Transportunternehmen.",
       "from_place": "Wo beginnt die Fahrt?",
-      "to_place": "Wo endet die Fahrt?"
+      "to_place": "Wo endet die Fahrt?",
+      "to_postal_code": "Buchstaben, Ziffern, Leerzeichen oder Bindestriche, höchstens 16 Zeichen.",
+      "to_region": "Länder- und Regionscode verwenden, z. B. {example}.",
+      "distance_km": "Eine ganze Zahl in km von 0 bis 10000 eingeben."
     },
     "cancelReason": "Grund der Stornierung",
     "cancelReasonNeeded": "Geben Sie an, warum die Fahrt storniert wird.",
