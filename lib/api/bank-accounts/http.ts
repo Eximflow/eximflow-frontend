@@ -9,4 +9,8 @@ export const bankAccountsHttp: BankAccountsApi = {
   archive: async (id, ifMatch) => {
     await api.delete("/bank-accounts/{bank_account_id}", { path: { bank_account_id: id }, ifMatch });
   },
+  // --- #366 refund account status
+  setRefundStatus: (id, body, ifMatch) => api.put("/bank-accounts/{bank_account_id}/refund-status", { path: { bank_account_id: id }, body, ifMatch }),
+  refundRules: (entityId) => api.get("/refund-account-rules", { query: entityId ? { entity_id: entityId } : undefined }),
+  // --- end #366
 };

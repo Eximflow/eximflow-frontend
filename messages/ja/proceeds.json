@@ -319,7 +319,8 @@
       "declaration": "輸出申告 {ref} より",
       "person": "手入力",
       "replaceHint": "金額を入力すると、輸出申告の金額（{amount}）が置き換えられます。以後の輸出申告の変更では更新されません。"
-    }
+    },
+    "fixIt": "修正する"
   },
   "scrip": {
     "title": "スクリップ",
@@ -669,5 +670,11 @@
     },
     "unavailable": "この記録は利用できなくなりました。",
     "seeBankChase": "銀行への催促を見る"
+  },
+  "refundBanner": {
+    "open": "銀行口座を開く",
+    "warn": "IGST還付用に検証済みの銀行口座がありません。税関は、ICEGATEで検証済みの口座にのみ還付金を支払います。",
+    "blockTitle": "還付用の銀行口座が未検証です",
+    "blockBody": "税関はこの口座にIGST還付金を支払えません。確認先: {where}"
   }
 }

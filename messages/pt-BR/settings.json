@@ -443,6 +443,34 @@
     },
     "errors": {
       "bankParty": "Escolha um parceiro com a função Banco."
+    },
+    "refund": {
+      "action": "Definir status do reembolso",
+      "actionFor": "Definir o status do reembolso de {name}",
+      "title": "Status do reembolso de {name}",
+      "status": "Situação",
+      "option": {
+        "none": "Não configurada",
+        "registered": "Registrada",
+        "validated": "Validada",
+        "not_validated": "Não validada"
+      },
+      "chip": {
+        "none": "Não configurada para {label}",
+        "registered": "Registrada, não conferida",
+        "validated": "Validada",
+        "not_validated": "Não validada"
+      },
+      "checkedOn": "Conferida em",
+      "note": "Observação",
+      "noteHint": "Até 500 caracteres.",
+      "whereToCheck": "Onde conferir:",
+      "sources": "Fontes",
+      "unverified": "Ainda não confirmado por um especialista",
+      "save": "Salvar status",
+      "saved": "Status do reembolso de {name} salvo",
+      "changed": "Esta conta foi alterada. Recarregue e tente de novo.",
+      "recheck": "Os dados de {name} mudaram. Confira o status do reembolso de novo."
     }
   },
   "roleNames": {

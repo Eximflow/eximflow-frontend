@@ -81,9 +81,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   list_charge_tariffs: BANK_TARIFF,
   create_charge_tariff: BANK_TARIFF,
   archive_charge_tariff: BANK_TARIFF,
-  // TODO(sync): BE #880 ICEGATE refund-account validation status: no screen or mock yet
-  list_refund_account_rules: UNTRACKED,
-  set_bank_account_refund_status: UNTRACKED,
 };
 
 function screenTagged(): OperationId[] {

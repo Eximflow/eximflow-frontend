@@ -443,6 +443,34 @@
     },
     "errors": {
       "bankParty": "Scelga un soggetto con il ruolo Banca."
+    },
+    "refund": {
+      "action": "Imposta stato del rimborso",
+      "actionFor": "Imposta lo stato del rimborso di {name}",
+      "title": "Stato del rimborso di {name}",
+      "status": "Stato",
+      "option": {
+        "none": "Non configurato",
+        "registered": "Registrato",
+        "validated": "Convalidato",
+        "not_validated": "Non convalidato"
+      },
+      "chip": {
+        "none": "Non configurato per {label}",
+        "registered": "Registrato, non verificato",
+        "validated": "Convalidato",
+        "not_validated": "Non convalidato"
+      },
+      "checkedOn": "Verificato il",
+      "note": "Nota",
+      "noteHint": "Fino a 500 caratteri.",
+      "whereToCheck": "Dove verificare:",
+      "sources": "Fonti",
+      "unverified": "Non ancora confermato da un esperto",
+      "save": "Salva stato",
+      "saved": "Stato del rimborso di {name} salvato",
+      "changed": "Questo conto è cambiato. Ricarica e riprova.",
+      "recheck": "I dati di {name} sono cambiati. Verifica di nuovo il suo stato di rimborso."
     }
   },
   "roleNames": {

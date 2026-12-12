@@ -319,7 +319,8 @@
       "declaration": "수출신고 {ref}에서 가져옴",
       "person": "직접 입력",
       "replaceHint": "금액을 입력하면 수출신고의 금액({amount})이 대체되며, 이후 수출신고가 변경되어도 업데이트되지 않습니다."
-    }
+    },
+    "fixIt": "해결하기"
   },
   "scrip": {
     "title": "스크립",
@@ -669,5 +670,11 @@
     },
     "unavailable": "이 기록은 더 이상 사용할 수 없습니다.",
     "seeBankChase": "은행 독촉 내역 보기"
+  },
+  "refundBanner": {
+    "open": "은행 계좌 열기",
+    "warn": "IGST 환급용으로 검증된 은행 계좌가 없습니다. 세관은 ICEGATE에서 검증된 계좌로만 환급금을 지급합니다.",
+    "blockTitle": "환급용 은행 계좌가 검증되지 않았습니다",
+    "blockBody": "세관이 이 계좌로 IGST 환급금을 지급할 수 없습니다. 확인 위치: {where}"
   }
 }

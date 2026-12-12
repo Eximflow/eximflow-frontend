@@ -319,7 +319,8 @@
       "declaration": "D'après le shipping bill {ref}",
       "person": "Saisi",
       "replaceHint": "Saisir un montant remplace celui du shipping bill ({amount}) ; les modifications ultérieures du shipping bill ne le mettront pas à jour."
-    }
+    },
+    "fixIt": "Corriger"
   },
   "scrip": {
     "title": "Titres de crédit",
@@ -669,5 +670,11 @@
     },
     "unavailable": "Cet élément n'est plus disponible.",
     "seeBankChase": "Voir la relance de la banque"
+  },
+  "refundBanner": {
+    "open": "Ouvrir les comptes bancaires",
+    "warn": "Aucun compte bancaire n'est validé pour les remboursements d'IGST. La douane ne verse les remboursements que sur un compte validé sur ICEGATE.",
+    "blockTitle": "Votre compte de remboursement n'est pas validé",
+    "blockBody": "La douane ne peut pas y verser les remboursements d'IGST. Où vérifier : {where}"
   }
 }

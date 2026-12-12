@@ -443,6 +443,34 @@
     },
     "errors": {
       "bankParty": "Choose a party with the Bank role."
+    },
+    "refund": {
+      "action": "Set refund status",
+      "actionFor": "Set refund status for {name}",
+      "title": "Refund status of {name}",
+      "status": "Status",
+      "option": {
+        "none": "Not set up",
+        "registered": "Registered",
+        "validated": "Validated",
+        "not_validated": "Not validated"
+      },
+      "chip": {
+        "none": "Not set up for {label}",
+        "registered": "Registered, not checked",
+        "validated": "Validated",
+        "not_validated": "Not validated"
+      },
+      "checkedOn": "Checked on",
+      "note": "Note",
+      "noteHint": "Up to 500 characters.",
+      "whereToCheck": "Where to check:",
+      "sources": "Sources",
+      "unverified": "Not yet confirmed by an expert",
+      "save": "Save status",
+      "saved": "Refund status of {name} saved",
+      "changed": "This account changed. Reload and try again.",
+      "recheck": "The details of {name} changed. Check its refund status again."
     }
   },
   "roleNames": {

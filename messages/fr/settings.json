@@ -443,6 +443,34 @@
     },
     "errors": {
       "bankParty": "Choisissez un tiers ayant le rôle Banque."
+    },
+    "refund": {
+      "action": "Définir le statut de remboursement",
+      "actionFor": "Définir le statut de remboursement de {name}",
+      "title": "Statut de remboursement de {name}",
+      "status": "Statut",
+      "option": {
+        "none": "Non configuré",
+        "registered": "Enregistré",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "chip": {
+        "none": "Non configuré pour {label}",
+        "registered": "Enregistré, non vérifié",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "checkedOn": "Vérifié le",
+      "note": "Note",
+      "noteHint": "500 caractères maximum.",
+      "whereToCheck": "Où vérifier :",
+      "sources": "Sources",
+      "unverified": "Pas encore confirmé par un expert",
+      "save": "Enregistrer le statut",
+      "saved": "Statut de remboursement de {name} enregistré",
+      "changed": "Ce compte a changé. Rechargez et réessayez.",
+      "recheck": "Les coordonnées de {name} ont changé. Vérifiez à nouveau son statut de remboursement."
     }
   },
   "roleNames": {
