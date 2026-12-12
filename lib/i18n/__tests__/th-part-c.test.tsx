@@ -144,6 +144,8 @@ const GLOBAL_LATIN = new Set<string>([
   "RoDTEP",
   "RoSCTL",
   "EPCG",
+  "EOU",
+  "SEZ",
   "MCP",
   "KYC",
   "CMR",

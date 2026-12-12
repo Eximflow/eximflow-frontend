@@ -39,6 +39,10 @@ export interface OpenItem {
   /** Attribution once done: "Proposed by Logistics desk · approved by Priya". */
   proposed_by_desk: boolean;
   decided_by_name: string | null;
+  // --- #367 waiting on the bank
+  /** Who the item waits on, as the server names it ("bank"); absent on most items. */
+  waiting_on?: string | null;
+  // --- end #367
 }
 
 export type DeskCaseStatus = "active" | "paused" | "closed";

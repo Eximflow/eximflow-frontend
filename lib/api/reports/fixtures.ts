@@ -84,9 +84,9 @@ export interface FxProduct {
 }
 
 export const PRODUCTS: FxProduct[] = [
-  ["TUR-P-01", "Turmeric powder, 3% curcumin", "0910.30", "MT", "spices", "2150.00", "142000.00", "18.400", "0.013"],
-  ["PEP-B-550", "Black pepper 550 GL", "0904.11", "MT", "spices", "6400.00", "468000.00", "12.000", "0.010"],
-  ["CUM-S-99", "Cumin seeds, 99% purity", "0909.31", "MT", "spices", "3900.00", "276000.00", "15.600", "0.012"],
+  ["TUR-P-01", "Turmeric powder, 3% curcumin", "0910.30", "MT", "agri", "2150.00", "142000.00", "18.400", "0.013"],
+  ["PEP-B-550", "Black pepper 550 GL", "0904.11", "MT", "agri", "6400.00", "468000.00", "12.000", "0.010"],
+  ["CUM-S-99", "Cumin seeds, 99% purity", "0909.31", "MT", "agri", "3900.00", "276000.00", "15.600", "0.012"],
   ["RIC-B-1121", "Basmati rice 1121, steam", "1006.30", "MT", "food", "1180.00", "79500.00", "24.000", null],
   ["YRN-C-30", "Cotton yarn 30s combed", "5205.23", "MT", "textiles", "3050.00", "221000.00", "20.000", "0.021"],
   ["GUA-P-200", "Guar gum powder, 200 mesh", "1302.32", "MT", "chemicals", "1650.00", "112000.00", "21.000", "0.008"],
@@ -261,18 +261,18 @@ export interface FxLc {
   latest_shipment: string;
   expiry: string;
   presentation_days: number;
-  status: "advised" | "confirmed" | "partly_utilised" | "fully_utilised" | "expired";
+  status: "received" | "accepted" | "utilized" | "closed" | "expired";
 }
 
 export interface FxLicence {
   id: string;
   number: string;
-  type: "advance_authorisation" | "epcg";
+  type: "ADVANCE_AUTHORISATION" | "EPCG";
   issued: string;
   eo_required_inr: string;
   eo_fulfilled_inr: string;
   eo_deadline: string;
-  status: "open" | "eo_fulfilled" | "redeemed" | "lapsed";
+  status: "active" | "obligation_fulfilled" | "closed" | "expired";
 }
 
 export interface FxDataset {
@@ -476,7 +476,7 @@ function documentsFor(s: FxShipment, now: number, n: number): FxDocument[] {
       (s.phase === "in_transit" && !["certificate_of_origin", "bill_of_lading", "insurance_certificate"].includes(type)) ||
       (s.phase === "pre_shipment" && (k + n) % 3 === 0);
     if (done) return;
-    if (type === "phytosanitary" && !s.order.lines.some((l) => ["spices", "food"].includes(l.product.category))) return;
+    if (type === "phytosanitary" && !s.order.lines.some((l) => ["agri", "food"].includes(l.product.category))) return;
     const status = (["missing", "draft", "in_review", "rejected"] as const)[(k + n) % 4];
     out.push({
       id: uid("doc", n * 20 + k),
@@ -529,12 +529,12 @@ function incentivesFor(inv: FxInvoice, now: number, n: number): FxIncentive[] {
 function lcsFor(now: number): FxLc[] {
   const rows: [number, string, number, number, number, number, FxLc["status"]][] = [
     // buyer index, amount, utilised share, latest shipment offset, expiry offset, presentation days, status
-    [2, "486000.00", 0.4, 21, 42, 21, "partly_utilised"],
-    [1, "310500.00", 0, 9, 30, 21, "confirmed"],
-    [0, "228400.00", 1, -20, 12, 21, "fully_utilised"],
-    [3, "142800.00", 0.5, 5, 19, 15, "partly_utilised"],
-    [10, "265000.00", 0, 40, 61, 21, "advised"],
-    [11, "198750.00", 0.25, 2, 16, 14, "partly_utilised"],
+    [2, "486000.00", 0.4, 21, 42, 21, "utilized"],
+    [1, "310500.00", 0, 9, 30, 21, "accepted"],
+    [0, "228400.00", 1, -20, 12, 21, "closed"],
+    [3, "142800.00", 0.5, 5, 19, 15, "utilized"],
+    [10, "265000.00", 0, 40, 61, 21, "received"],
+    [11, "198750.00", 0.25, 2, 16, 14, "utilized"],
     [4, "174300.00", 0.6, -12, -2, 21, "expired"],
   ];
   return rows.map(([b, amount, share, ls, exp, pres, status], i) => {
@@ -557,15 +557,15 @@ function lcsFor(now: number): FxLc[] {
 
 function licencesFor(now: number): FxLicence[] {
   const rows: [FxLicence["type"], number, string, string, number, FxLicence["status"]][] = [
-    ["advance_authorisation", -210, "84000000.00", "61320000.00", 155, "open"],
-    ["advance_authorisation", -400, "52500000.00", "52500000.00", -35, "eo_fulfilled"],
-    ["epcg", -900, "126000000.00", "48300000.00", 1290, "open"],
-    ["advance_authorisation", -520, "38800000.00", "21900000.00", 18, "open"],
-    ["epcg", -2100, "94500000.00", "94500000.00", -60, "redeemed"],
+    ["ADVANCE_AUTHORISATION", -210, "84000000.00", "61320000.00", 155, "active"],
+    ["ADVANCE_AUTHORISATION", -400, "52500000.00", "52500000.00", -35, "obligation_fulfilled"],
+    ["EPCG", -900, "126000000.00", "48300000.00", 1290, "active"],
+    ["ADVANCE_AUTHORISATION", -520, "38800000.00", "21900000.00", 18, "active"],
+    ["EPCG", -2100, "94500000.00", "94500000.00", -60, "closed"],
   ];
   return rows.map(([type, issued, req, ful, deadline, status], i) => ({
     id: uid("lic", i + 1),
-    number: `${type === "epcg" ? "EPCG" : "AA"}-0310${String(4512 + i * 97)}`,
+    number: `${type === "EPCG" ? "EPCG" : "AA"}-0310${String(4512 + i * 97)}`,
     type,
     issued: day(now, issued),
     eo_required_inr: req,

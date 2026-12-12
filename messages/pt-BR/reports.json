@@ -187,7 +187,8 @@
       "latest_shipment": "Embarque até",
       "expiry": "Validade",
       "presentation_days": "Dias para apresentação",
-      "status": "Situação"
+      "status": "Situação",
+      "currency": "Moeda"
     },
     "sales": {
       "dimension": "Nome",
@@ -196,7 +197,9 @@
       "value_base": "Valor (base)",
       "previous_base": "Período anterior",
       "change": "Variação",
-      "share": "Participação"
+      "share": "Participação",
+      "last_order": "Último pedido",
+      "unit": "Unidade"
     },
     "margin": {
       "shipment": "Embarque",
@@ -427,22 +430,29 @@
     "claimed": "Pleiteado",
     "sanctioned": "Deferido",
     "credited": "Creditado",
-    "advised": "Avisado",
-    "partly_utilised": "Parcialmente sacada",
-    "fully_utilised": "Totalmente sacada",
     "expired": "Vencida",
-    "eo_fulfilled": "Obrigação cumprida",
-    "redeemed": "Resgatado",
-    "lapsed": "Caducado",
     "sea_fcl": "Marítimo, FCL",
     "sea_lcl": "Marítimo, LCL",
     "air": "Aéreo",
     "freight": "Frete",
     "purchase": "Custo de compra",
     "fx": "Taxa de câmbio",
-    "duties": "Tributos",
     "other": "Outro",
-    "none": "Sem alteração"
+    "none": "Sem alteração",
+    "received": "Recebida",
+    "accepted": "Aceita",
+    "utilized": "Utilizada",
+    "draft_received": "Rascunho recebido",
+    "under_review": "Em análise",
+    "amendment_requested": "Alteração solicitada",
+    "cancelled": "Cancelada",
+    "application_draft": "Rascunho de solicitação",
+    "applied": "Solicitada ao banco",
+    "issued": "Emitida",
+    "active": "Ativa",
+    "obligation_fulfilled": "Obrigação cumprida",
+    "closure_applied": "Encerramento solicitado",
+    "local": "Despesas locais"
   },
   "documents": {
     "commercial_invoice": "Fatura comercial",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "Regimes EOU / SEZ"
   },
   "buckets": {
     "current": "A vencer",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Este relatório exige uma permissão que seu perfil não tem.",
       "pack": "Este relatório se aplica somente a {packs}.",
-      "packTitle": "Não usado neste espaço de trabalho"
+      "packTitle": "Não usado neste espaço de trabalho",
+      "packNone": "Este relatório não está disponível para o país do seu espaço de trabalho."
     },
     "openRecord": "Abrir {ref}",
     "days": "{count, plural, one {# dia} other {# dias}}",
@@ -977,10 +989,13 @@
     "search": "Pesquisar o relatório"
   },
   "productCategories": {
-    "spices": "Especiarias",
     "food": "Alimentos",
     "textiles": "Têxteis",
     "chemicals": "Químicos",
-    "engineering": "Produtos de engenharia"
+    "engineering": "Produtos de engenharia",
+    "agri": "Produtos agrícolas",
+    "pharma": "Produtos farmacêuticos",
+    "ceramics": "Cerâmica",
+    "electronics": "Eletrônicos"
   }
 }

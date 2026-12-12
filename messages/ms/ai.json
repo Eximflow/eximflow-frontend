@@ -265,7 +265,14 @@
     "resumedToast": "Pelan disambung semula.",
     "ran": "Sedang berjalan sekarang.",
     "ranShadow": "Sedang berjalan dalam mod bayang sekarang: tiada apa-apa dihantar.",
-    "nothingNext": "Tiada yang perlu dilakukan seterusnya."
+    "nothingNext": "Tiada yang perlu dilakukan seterusnya.",
+    "waitingOn": {
+      "bank": "Menunggu bank",
+      "person": "Menunggu seseorang",
+      "forwarder": "Menunggu penghantar kargo",
+      "buyer": "Menunggu pembeli",
+      "supplier": "Menunggu pembekal"
+    }
   },
   "risks": {
     "first_contact": "Mesej pertama kepada penerima ini",

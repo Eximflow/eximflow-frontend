@@ -187,7 +187,8 @@
       "latest_shipment": "最迟装运日期",
       "expiry": "到期日",
       "presentation_days": "交单天数",
-      "status": "状态"
+      "status": "状态",
+      "currency": "币种"
     },
     "sales": {
       "dimension": "名称",
@@ -196,7 +197,9 @@
       "value_base": "金额（本位币）",
       "previous_base": "上一期间（本位币）",
       "change": "变化",
-      "share": "占比"
+      "share": "占比",
+      "last_order": "最近订单",
+      "unit": "单位"
     },
     "margin": {
       "shipment": "货运",
@@ -427,22 +430,29 @@
     "claimed": "已申请",
     "sanctioned": "已批准",
     "credited": "已到账",
-    "advised": "已通知",
-    "partly_utilised": "部分已使用",
-    "fully_utilised": "已全部使用",
     "expired": "已过期",
-    "eo_fulfilled": "义务已履行",
-    "redeemed": "已核销",
-    "lapsed": "已失效",
     "sea_fcl": "海运整箱",
     "sea_lcl": "海运拼箱",
     "air": "空运",
     "freight": "运费",
     "purchase": "采购成本",
     "fx": "汇率",
-    "duties": "关税",
     "other": "其他",
-    "none": "无变化"
+    "none": "无变化",
+    "received": "已收到",
+    "accepted": "已接受",
+    "utilized": "已使用",
+    "draft_received": "已收到草稿",
+    "under_review": "审核中",
+    "amendment_requested": "已申请修改",
+    "cancelled": "已取消",
+    "application_draft": "申请草稿",
+    "applied": "已向银行申请",
+    "issued": "已开立",
+    "active": "有效",
+    "obligation_fulfilled": "义务已履行",
+    "closure_applied": "已申请结案",
+    "local": "当地费用"
   },
   "documents": {
     "commercial_invoice": "商业发票",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "预先授权（Advance Authorisation）",
-    "epcg": "EPCG（出口促进资本货物计划）"
+    "epcg": "EPCG（出口促进资本货物计划）",
+    "eou_sez": "EOU / SEZ 计划"
   },
   "buckets": {
     "current": "未到期",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "此报表需要您的角色没有的权限。",
       "pack": "此报表仅适用于{packs}。",
-      "packTitle": "此工作区未使用"
+      "packTitle": "此工作区未使用",
+      "packNone": "此报表不适用于您工作区所在的国家/地区。"
     },
     "openRecord": "打开{ref}",
     "days": "{count, plural, other {# 天}}",
@@ -977,10 +989,13 @@
     "search": "搜索报表"
   },
   "productCategories": {
-    "spices": "香料",
     "food": "食品",
     "textiles": "纺织品",
     "chemicals": "化工品",
-    "engineering": "工程机械"
+    "engineering": "工程机械",
+    "agri": "农产品",
+    "pharma": "医药品",
+    "ceramics": "陶瓷",
+    "electronics": "电子产品"
   }
 }

@@ -3,7 +3,7 @@
 // AI-10 Next steps — a record's plan from its desk (shipment, invoice, enquiry), for the record page's right rail.
 // With the desk off it is the same list as a by-hand checklist (the manual twin).
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { orderItems, useNextSteps } from "@/lib/api/desks";
 import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
@@ -22,8 +22,15 @@ export function NextStepsPanel({ subjectType, subjectId, limit = 6, className }:
   const desks = new Set((q.data?.items ?? []).map((i) => i.desk));
   const title = !q.data ? t("desks.nextSteps") : !q.data.ai_planning ? t("desks.nextStepsManual") : desks.size === 1 ? t("desks.plannedBy", { desk: deskName([...desks][0]) }) : t("desks.plannedByDesks");
   const open = items.filter((i) => i.state !== "done");
+  // --- #367 the panel mounts after the invoice loads, so the browser's own jump to #next-steps has already missed it
+  const ref = useRef<HTMLElement>(null);
+  const loaded = !!q.data;
+  useEffect(() => {
+    if (subjectType === "invoice" && loaded && window.location.hash === "#next-steps") ref.current?.scrollIntoView({ block: "start" });
+  }, [subjectType, loaded]);
+  // --- end #367
   return (
-    <section aria-labelledby={`next-steps-${subjectId}`} className={cn("flex flex-col", className)} data-next-steps={q.data?.ai_planning ? "ai" : "manual"}>
+    <section ref={ref} aria-labelledby={`next-steps-${subjectId}`} id={subjectType === "invoice" ? "next-steps" : undefined} className={cn("flex flex-col scroll-mt-20", className)} data-next-steps={q.data?.ai_planning ? "ai" : "manual"}>
       <h2 id={`next-steps-${subjectId}`} className="m-0 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
         {q.data?.ai_planning && <AiMark size={12} />}
         {title}

@@ -187,7 +187,8 @@
       "latest_shipment": "آخر موعد للشحن",
       "expiry": "الانتهاء",
       "presentation_days": "أيام التقديم",
-      "status": "الحالة"
+      "status": "الحالة",
+      "currency": "العملة"
     },
     "sales": {
       "dimension": "الاسم",
@@ -196,7 +197,9 @@
       "value_base": "القيمة (الأساسية)",
       "previous_base": "الفترة السابقة",
       "change": "التغيّر",
-      "share": "الحصة"
+      "share": "الحصة",
+      "last_order": "آخر طلب",
+      "unit": "الوحدة"
     },
     "margin": {
       "shipment": "الشحنة",
@@ -427,22 +430,29 @@
     "claimed": "مُطالب به",
     "sanctioned": "معتمد",
     "credited": "مقيَّد",
-    "advised": "مُبلَّغ",
-    "partly_utilised": "مسحوب جزئيًا",
-    "fully_utilised": "مسحوب بالكامل",
     "expired": "منتهي الصلاحية",
-    "eo_fulfilled": "استُوفي الالتزام",
-    "redeemed": "مُسترد",
-    "lapsed": "سقط",
     "sea_fcl": "بحري، حاوية كاملة",
     "sea_lcl": "بحري، حاوية مشتركة",
     "air": "جوي",
     "freight": "الشحن",
     "purchase": "تكلفة الشراء",
     "fx": "سعر الصرف",
-    "duties": "الرسوم",
     "other": "أخرى",
-    "none": "لا تغيير"
+    "none": "لا تغيير",
+    "received": "تم الاستلام",
+    "accepted": "مقبول",
+    "utilized": "مستخدم",
+    "draft_received": "مسودة مستلمة",
+    "under_review": "قيد المراجعة",
+    "amendment_requested": "طُلب تعديل",
+    "cancelled": "ملغى",
+    "application_draft": "مسودة طلب",
+    "applied": "قُدّم إلى البنك",
+    "issued": "صادر",
+    "active": "نشط",
+    "obligation_fulfilled": "الالتزام مُنجز",
+    "closure_applied": "طُلب الإغلاق",
+    "local": "رسوم محلية"
   },
   "documents": {
     "commercial_invoice": "فاتورة تجارية",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "برامج EOU / SEZ"
   },
   "buckets": {
     "current": "غير مستحقة",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "يحتاج هذا التقرير إلى صلاحية ليست لدى دورك.",
       "pack": "ينطبق هذا التقرير على {packs} فقط.",
-      "packTitle": "غير مستخدم في مساحة العمل هذه"
+      "packTitle": "غير مستخدم في مساحة العمل هذه",
+      "packNone": "هذا التقرير غير متاح لدولة مساحة عملك."
     },
     "openRecord": "افتح {ref}",
     "days": "{count, plural, one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
@@ -977,10 +989,13 @@
     "search": "ابحث في التقرير"
   },
   "productCategories": {
-    "spices": "التوابل",
     "food": "الأغذية",
     "textiles": "المنسوجات",
     "chemicals": "الكيماويات",
-    "engineering": "السلع الهندسية"
+    "engineering": "السلع الهندسية",
+    "agri": "المنتجات الزراعية",
+    "pharma": "الأدوية",
+    "ceramics": "السيراميك",
+    "electronics": "الإلكترونيات"
   }
 }

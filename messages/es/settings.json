@@ -423,7 +423,9 @@
       "bankAddress": "Dirección del banco",
       "intermediaryBank": "Banco intermediario",
       "intermediarySwift": "SWIFT del intermediario",
-      "isDefault": "Cuenta predeterminada para esta moneda"
+      "isDefault": "Cuenta predeterminada para esta moneda",
+      "bankParty": "Banco (para reclamar el aviso de pago)",
+      "bankPartyShort": "Banco para el aviso de pago"
     },
     "placeholders": {
       "label": "Cobros USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 u 11 caracteres; debe coincidir con el país del banco.",
       "routing": "IFSC en India, ABA en EE. UU., sort code en el Reino Unido.",
       "adCode": "El código de banco autorizado que te dio tu banco para la aduana.",
-      "isDefault": "La primera cuenta en una moneda pasa a ser su predeterminada automáticamente."
+      "isDefault": "La primera cuenta en una moneda pasa a ser su predeterminada automáticamente.",
+      "bankParty": "EximFlow usa este contacto para pedirle al banco el aviso de pago cuando llega un cobro de exportación sin él."
+    },
+    "errors": {
+      "bankParty": "Elige una contraparte con el rol Banco."
     }
   },
   "roleNames": {
