@@ -31,7 +31,7 @@ afterEach(() => setApiMode(null));
 
 describe("sales orders mock: reads", () => {
   it("lists and boards with per-currency totals", async () => {
-    expect((await salesOrdersApi.list({})).items).toHaveLength(9);
+    expect((await salesOrdersApi.list({})).items).toHaveLength(10);
     expect((await salesOrdersApi.list({ q: "ANT/PO" })).items.map((s) => s.ref)).toEqual(["SO-26-0042", "SO-26-0029"]);
     const b = await salesOrdersApi.board({ group_by: "stage" });
     expect(b.groups.map((g) => g.key)).toEqual(["draft", "pi_issued", "confirmed", "partially_shipped", "shipped", "closed", "cancelled"]);

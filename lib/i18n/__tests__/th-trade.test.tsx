@@ -320,7 +320,7 @@ const IDENTICAL_OK = new Set([
   "products.origin.rules.WO", "products.origin.screen.subtitle", "products.origin.result.rvcOnly",
   "products.origin.result.inputLine", "products.exportControl.listLine",
   "purchasing.movement.qc", "purchasing.terms.incoterm", "purchasing.docs.version", "purchasing.stock.sku",
-  "purchasing.stock.qc", "purchasing.lot.qcTab", "purchasing.inspect.agencyPlaceholder", "purchasing.send.whatsapp",
+  "purchasing.lot.qcTab", "purchasing.inspect.agencyPlaceholder", "purchasing.send.whatsapp",
   "purchasing.rfq.ref", "purchasing.jobWork.transition.title", "purchasing.jobWork.issue.lotOption",
   "sales.source.whatsapp", "sales.fields.incoterm", "sales.send.whatsapp", "sales.analysis.fields.incoterm",
   "sales.chain.proforma", "sales.chain.purchase_order", "sales.cols.ai", "sales.followUp.kinds.whatsapp",

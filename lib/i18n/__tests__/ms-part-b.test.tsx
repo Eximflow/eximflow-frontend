@@ -176,7 +176,6 @@ const IDENTICAL: Record<string, string> = {
   "purchasing.grnList.status": "Status",
   "purchasing.stock.sku": "SKU",
   "purchasing.stock.lot": "Lot",
-  "purchasing.stock.qc": "QC",
   "purchasing.stock.status": "Status",
   "purchasing.lot.noun": "lot",
   "purchasing.lot.nounTitle": "Lot",

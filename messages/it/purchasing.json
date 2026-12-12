@@ -119,12 +119,9 @@
     "received_on_future": "La data di ricevimento non può essere futura.",
     "warehouse_unknown": "Scelga un magazzino.",
     "receipt_reversed": "Questo ricevimento è stato stornato.",
-    "lot_no_required": "Inserisca il numero di lotto.",
-    "lot_no_taken": "Questo numero di lotto è già usato per il prodotto.",
     "quantity_positive": "Inserisca una quantità maggiore di zero.",
-    "lot_not_released": "Questo lotto non è ancora rilasciato per l'uso.",
     "lot_expired": "Questo lotto è oltre la data di scadenza.",
-    "insufficient_stock": "In questo lotto è libero solo {free}.",
+    "insufficient_stock": "In questo lotto è libero solo {available} {unit}.",
     "lot_allocated": "Da questo lotto sono riservati {reserved}. Prima rilasci le riserve.",
     "subject_unknown": "Scelga un ordine di vendita o una spedizione aperti.",
     "agency_required": "Indichi l'ente di ispezione.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "È più di quanto resta da pagare ({left}).",
     "payee_not_supplier": "Il beneficiario deve essere il fornitore di questo ordine.",
     "outgoing_payment_locked": "Un pagamento registrato accetta solo note e riferimenti. Lo annulli e lo registri di nuovo.",
-    "lot_on_hold": "Questo lotto è in sospeso, quindi non può essere riservato."
+    "lot_on_hold": "Questo lotto è in sospeso, quindi non può essere riservato.",
+    "over_allocation": "La riga richiede {needed} {unit} e {allocated} {unit} sono già riservati.",
+    "hold_reason": "Indichi perché il lotto è in sospeso.",
+    "order_not_open": "La giacenza si può riservare solo per ordini aperti, non spediti, chiusi o annullati.",
+    "product_mismatch": "Questo lotto è di un prodotto diverso da quello della riga."
   },
   "common": {
     "cancel": "Annulla",
@@ -427,7 +428,6 @@
     "accepted": "Accettato",
     "rejected": "Respinto",
     "rejectionReason": "Motivo del rifiuto",
-    "lotNo": "N. lotto",
     "lotAuto": "Generato",
     "batchNo": "N. partita",
     "mfg": "Prodotto il",
@@ -477,7 +477,6 @@
     "warehouse": "Magazzino",
     "mfg": "Prodotto",
     "expiry": "Scadenza",
-    "qc": "QC",
     "receipt": "Ricevimento",
     "openLot": "Apri lotto",
     "showLots": "Mostra lotti",
@@ -525,7 +524,10 @@
     "files": "File",
     "receipt": "Ricevimento merce",
     "unitCost": "Costo unitario",
-    "received": "Ricevuto"
+    "received": "Ricevuto",
+    "holdReason": "Motivo per cui è in sospeso",
+    "holdReasonRequired": "Indichi perché il lotto è in sospeso.",
+    "releaseReason": "Motivo"
   },
   "allocate": {
     "title": "Riserva giacenza",
@@ -542,7 +544,12 @@
     "reserve": "Riserva",
     "reserveFrom": "Riserva dal lotto {lot}",
     "confirm": "{count, plural, =0 {Riserva} one {Riserva dal lotto #} other {Riserva dai lotti #}}",
-    "done": "{count, plural, one {Riservato dal lotto #} other {Riservato dai lotti #}} per {ref}"
+    "done": "{count, plural, one {Riservato dal lotto #} other {Riservato dai lotti #}} per {ref}",
+    "line": "Riga",
+    "pickLine": "Scelga una riga",
+    "noLine": "Nessuna riga di questo ordine o di questa spedizione riguarda questo prodotto.",
+    "noOrders": "Nessun ordine aperto.",
+    "noShipments": "Nessuna spedizione in corso."
   },
   "opening": {
     "title": "Aggiungi giacenza iniziale",
@@ -551,7 +558,10 @@
     "warehouseRequired": "Scelga il magazzino",
     "quantity": "Quantità ({unit})",
     "confirm": "Aggiungi lotto",
-    "done": "Lotto {lot} aggiunto"
+    "done": "Lotto {lot} aggiunto",
+    "reason": "Motivo",
+    "reasonRequired": "Indichi perché aggiunge questa giacenza.",
+    "lotAssigned": "Il numero di lotto viene assegnato quando aggiunge il lotto."
   },
   "inspect": {
     "title": "Registra ispezione",

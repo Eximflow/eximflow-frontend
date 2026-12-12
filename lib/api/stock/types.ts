@@ -1,7 +1,7 @@
 /**
  * Goods receipts, stock, lots, allocations, inspections and certificates of analysis (GRN-01, STK-01…03,
- * QC-01, QC-02). Receipts, lots and stock reads are the backend's schema types; inspections and the lot write
- * bodies are still hand-written and MOCK (follow-up tickets move them). Quantities are decimal strings with a unit.
+ * QC-01, QC-02). Receipts, lots, stock reads and lot writes are the backend's schema types; inspections are still
+ * hand-written and MOCK (a follow-up ticket moves them). Quantities are decimal strings with a unit.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
@@ -63,34 +63,13 @@ export interface LotCoa {
   coa_document_id: string | null;
 }
 
-export type AllocationSubject = "sales_order" | "shipment";
-
-export interface LotCreate {
-  product_id: string;
-  warehouse_id: string;
-  lot_no: string;
-  batch_no?: string | null;
-  quantity: string;
-  unit?: string | null;
-  mfg_date?: string | null;
-  expiry_date?: string | null;
-  qc_status?: QcStatus;
-}
-
-export interface LotUpdate {
-  batch_no?: string | null;
-  mfg_date?: string | null;
-  expiry_date?: string | null;
-  qc_status?: QcStatus;
-  coa_document_id?: string | null;
-  results?: CoaResult[];
-}
-
-export interface AllocationCreate {
-  subject_type: AllocationSubject;
-  subject_id: string;
-  quantity: string;
-}
+/** Lot writes are the backend's request bodies (ADR 0140): opening stock, edit or hold, and a reservation against one order or shipment line. */
+export type LotCreate = Schema<"LotCreate">;
+export type LotUpdate = Schema<"LotUpdate">;
+export type AllocationCreate = Schema<"LotAllocationCreate">;
+export type FefoSuggestion = Schema<"FefoSuggestion">;
+/** `GET /stock/fefo-suggestion` query: what to take, of which product, from where. */
+export type FefoQuery = QueryOf<"/stock/fefo-suggestion">;
 
 export type InspectionResult = "passed" | "failed" | "conditional";
 
