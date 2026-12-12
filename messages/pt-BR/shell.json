@@ -726,7 +726,8 @@
       "automation_demoted": "Automações voltaram a perguntar sempre",
       "autonomy_digest": "Resumo do que rodou sozinho",
       "enquiry_assigned": "Consultas atribuídas a mim",
-      "alert_assigned": "Alertas atribuídos a mim"
+      "alert_assigned": "Alertas atribuídos a mim",
+      "report_schedule_problem": "Agendamentos de relatórios que falharam ou foram pausados"
     },
     "weekStart": "Primeiro dia da semana",
     "weekStartWorkspace": "Padrão do espaço de trabalho ({day})",

@@ -726,7 +726,8 @@
       "automation_demoted": "Automasi yang ditukar kembali kepada sentiasa tanya",
       "autonomy_digest": "Ringkasan apa yang berjalan sendiri",
       "enquiry_assigned": "Pertanyaan yang diberikan kepada saya",
-      "alert_assigned": "Amaran yang diberikan kepada saya"
+      "alert_assigned": "Amaran yang diberikan kepada saya",
+      "report_schedule_problem": "Jadual laporan yang gagal atau dijeda"
     },
     "weekStart": "Hari pertama dalam minggu",
     "weekStartWorkspace": "Lalai ruang kerja ({day})",

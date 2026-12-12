@@ -13257,6 +13257,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/shipments/{shipment_id}/landed-cost": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Landed cost of an import shipment, per line
+         * @description Goods value + duty + non-recoverable tax + freight + insurance + broker and port charges
+         *     (+ bank and other), in the workspace's base currency, spread over the lines by `basis` so
+         *     each line ties exactly to the totals. Recoverable import tax is shown apart. Costs with no
+         *     record are listed in `missing`; amounts without a recorded exchange rate in `unconverted`
+         *     (left out of the totals), and possible double counting in `warnings`. 409
+         *     `landed_cost_not_import`; 422 `landed_cost_basis_missing`, `landed_cost_mixed_units`; 403
+         *     `costs_hidden`.
+         */
+        get: operations["get_shipment_landed_cost"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/shipments/{shipment_id}/legalisations": {
         parameters: {
             query?: never;
@@ -35336,6 +35362,218 @@ export interface components {
             /** Selected */
             selected: boolean;
         };
+        /**
+         * LandedCostAmounts
+         * @description The cost components of a line or of the whole shipment, in the landed-cost currency.
+         */
+        LandedCostAmounts: {
+            /** Bank */
+            bank: string;
+            /** Broker */
+            broker: string;
+            /** Duty */
+            duty: string;
+            /** Freight */
+            freight: string;
+            /** Goods Value */
+            goods_value: string;
+            /** Insurance */
+            insurance: string;
+            /** Landed Total */
+            landed_total: string;
+            /** Non Recoverable Tax */
+            non_recoverable_tax: string;
+            /** Other */
+            other: string;
+            /** Port */
+            port: string;
+        };
+        /** LandedCostLine */
+        LandedCostLine: {
+            /** Bank */
+            bank: string;
+            /** Broker */
+            broker: string;
+            /** Description */
+            description: string;
+            /** Duty */
+            duty: string;
+            /** Freight */
+            freight: string;
+            /** Goods Value */
+            goods_value: string;
+            /** Insurance */
+            insurance: string;
+            /** Landed Total */
+            landed_total: string;
+            /** Landed Unit Cost */
+            landed_unit_cost: string | null;
+            /**
+             * Line Id
+             * Format: uuid
+             */
+            line_id: string;
+            /** Non Recoverable Tax */
+            non_recoverable_tax: string;
+            /** Other */
+            other: string;
+            /** Port */
+            port: string;
+            /** Unit */
+            unit: string | null;
+        };
+        /**
+         * LandedCostRead
+         * @description What the goods of an import shipment cost landed: computed on read, never stored. Shipment
+         *     costs are spread over the lines by `basis`. Recoverable tax is shown apart: it is not a
+         *     cost.
+         * @example {
+         *       "basis": "value",
+         *       "currency": "INR",
+         *       "flags": [],
+         *       "lines": [
+         *         {
+         *           "bank": "2500.0000",
+         *           "broker": "8000.0000",
+         *           "description": "Synthetic resin, 25 kg bags",
+         *           "duty": "75000.0000",
+         *           "freight": "42000.0000",
+         *           "goods_value": "1000000.0000",
+         *           "insurance": "1500.0000",
+         *           "landed_total": "1142500.0000",
+         *           "landed_unit_cost": "57.1250",
+         *           "line_id": "0193a7c2-6f00-7000-8000-0000000000e1",
+         *           "non_recoverable_tax": "7500.0000",
+         *           "other": "0.0000",
+         *           "port": "6000.0000",
+         *           "unit": "KGM"
+         *         }
+         *       ],
+         *       "missing": [],
+         *       "recoverable_tax": "194850.0000",
+         *       "shipment_id": "0193a7c2-6f00-7000-8000-000000000001",
+         *       "sources": [
+         *         {
+         *           "amount": "8000.0000",
+         *           "component": "broker",
+         *           "id": "0193a7c2-6f00-7000-8000-0000000000f1",
+         *           "kind": "customs_job_charge",
+         *           "rate": "1"
+         *         },
+         *         {
+         *           "amount": "42000.0000",
+         *           "component": "freight",
+         *           "id": "0193a7c2-6f00-7000-8000-0000000000f2",
+         *           "kind": "vendor_bill",
+         *           "rate": "83.25",
+         *           "rate_date": "2026-11-28"
+         *         }
+         *       ],
+         *       "totals": {
+         *         "bank": "2500.0000",
+         *         "broker": "8000.0000",
+         *         "duty": "75000.0000",
+         *         "freight": "42000.0000",
+         *         "goods_value": "1000000.0000",
+         *         "insurance": "1500.0000",
+         *         "landed_total": "1142500.0000",
+         *         "non_recoverable_tax": "7500.0000",
+         *         "other": "0.0000",
+         *         "port": "6000.0000"
+         *       },
+         *       "unconverted": [
+         *         {
+         *           "amount": "150.0000",
+         *           "component": "port",
+         *           "currency": "AED",
+         *           "id": "0193a7c2-6f00-7000-8000-0000000000f3",
+         *           "kind": "customs_job_charge"
+         *         }
+         *       ],
+         *       "warnings": [
+         *         "freight_in_goods_value"
+         *       ]
+         *     }
+         */
+        LandedCostRead: {
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "value" | "weight" | "quantity";
+            /** Currency */
+            currency: string;
+            /** Flags */
+            flags?: "recoverability_unknown"[];
+            /** Lines */
+            lines: components["schemas"]["LandedCostLine"][];
+            /** Missing */
+            missing?: ("goods_value" | "duty" | "freight" | "insurance" | "bank")[];
+            /** Recoverable Tax */
+            recoverable_tax: string;
+            /**
+             * Shipment Id
+             * Format: uuid
+             */
+            shipment_id: string;
+            /** Sources */
+            sources: components["schemas"]["LandedCostSource"][];
+            totals: components["schemas"]["LandedCostAmounts"];
+            /** Unconverted */
+            unconverted?: components["schemas"]["LandedCostUnconverted"][];
+            /** Warnings */
+            warnings?: ("freight_in_goods_value" | "insurance_in_goods_value" | "destination_charges_overlap")[];
+        };
+        /**
+         * LandedCostSource
+         * @description A record a cost came from, so a person can open it.
+         */
+        LandedCostSource: {
+            /** Amount */
+            amount: string;
+            /** Component */
+            component?: ("goods_value" | "duty" | "non_recoverable_tax" | "recoverable_tax" | "freight" | "insurance" | "broker" | "port" | "bank" | "other") | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "customs_job_charge" | "freight_quote" | "vendor_bill" | "outgoing_payment" | "shipment_line" | "customs_duty_line" | "customs_declaration";
+            /** Rate */
+            rate?: string | null;
+            /** Rate Date */
+            rate_date?: string | null;
+        };
+        /**
+         * LandedCostUnconverted
+         * @description #103: an amount with no recorded rate to the landed-cost currency: listed, left out of
+         *     every total, never guessed.
+         */
+        LandedCostUnconverted: {
+            /** Amount */
+            amount: string;
+            /**
+             * Component
+             * @enum {string}
+             */
+            component: "goods_value" | "duty" | "non_recoverable_tax" | "recoverable_tax" | "freight" | "insurance" | "broker" | "port" | "bank" | "other";
+            /** Currency */
+            currency: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "customs_job_charge" | "freight_quote" | "vendor_bill" | "outgoing_payment" | "shipment_line" | "customs_duty_line" | "customs_declaration";
+        };
         /** Lane */
         Lane: {
             /** Destination */
@@ -38991,7 +39229,7 @@ export interface components {
          * @description What a notification is about; preferences are kept per kind.
          * @enum {string}
          */
-        NotificationKind: "task_assigned" | "task_reminder" | "mention" | "approval_waiting" | "cutoff_near" | "payment_overdue" | "shipment_alert" | "export_ready" | "ai_allowance" | "expiry_reminder" | "integration_failed" | "access_request" | "lead_received" | "automation_demoted" | "autonomy_digest" | "enquiry_assigned" | "alert_assigned";
+        NotificationKind: "task_assigned" | "task_reminder" | "mention" | "approval_waiting" | "cutoff_near" | "payment_overdue" | "shipment_alert" | "export_ready" | "ai_allowance" | "expiry_reminder" | "integration_failed" | "access_request" | "lead_received" | "automation_demoted" | "autonomy_digest" | "enquiry_assigned" | "alert_assigned" | "report_schedule_problem";
         /** NotificationPage */
         NotificationPage: {
             /** Items */
@@ -40291,6 +40529,10 @@ export interface components {
             hs_edition: components["schemas"]["HsEdition"];
             /** Name */
             name: string;
+            /** Pair Entry Into Force */
+            pair_entry_into_force: {
+                [key: string]: string | null;
+            };
             /** Parties */
             parties: string[];
             /** Party Countries */
@@ -131326,6 +131568,85 @@ export interface operations {
             };
             /** @description Send `If-Match` with the version you loaded. */
             428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_shipment_landed_cost: {
+        parameters: {
+            query?: {
+                /** @description Spread shipment costs by line value, gross weight or quantity */
+                basis?: "value" | "weight" | "quantity";
+            };
+            header?: never;
+            path: {
+                shipment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LandedCostRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -36,6 +36,7 @@ const KIND_LABEL: Record<NotificationKind, string> = {
   autonomy_digest: "Summary of what ran on its own",
   enquiry_assigned: "Enquiries assigned to me",
   alert_assigned: "Alerts assigned to me",
+  report_schedule_problem: "Report schedules that failed or were paused",
 };
 
 function seedPrefs(): NotificationPreferences {

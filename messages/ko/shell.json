@@ -726,7 +726,8 @@
       "automation_demoted": "항상 확인으로 되돌려진 자동화",
       "autonomy_digest": "자동으로 실행된 작업 요약",
       "enquiry_assigned": "나에게 배정된 문의",
-      "alert_assigned": "나에게 배정된 경보"
+      "alert_assigned": "나에게 배정된 경보",
+      "report_schedule_problem": "실패했거나 일시 중지된 보고서 일정"
     },
     "weekStart": "주의 시작 요일",
     "weekStartWorkspace": "워크스페이스 기본값 ({day})",

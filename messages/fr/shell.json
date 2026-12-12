@@ -726,7 +726,8 @@
       "automation_demoted": "Automatisations remises sur « toujours demander »",
       "autonomy_digest": "Résumé de ce qui s’est exécuté seul",
       "enquiry_assigned": "Demandes qui me sont attribuées",
-      "alert_assigned": "Alertes qui me sont attribuées"
+      "alert_assigned": "Alertes qui me sont attribuées",
+      "report_schedule_problem": "Planifications de rapports en échec ou mises en pause"
     },
     "weekStart": "Premier jour de la semaine",
     "weekStartWorkspace": "Valeur par défaut de l’espace de travail ({day})",

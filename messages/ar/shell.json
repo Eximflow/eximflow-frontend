@@ -726,7 +726,8 @@
       "automation_demoted": "أتمتة أُعيدت إلى «اسأل دائمًا»",
       "autonomy_digest": "ملخص ما نُفّذ تلقائيًا",
       "enquiry_assigned": "الاستفسارات المسندة إليّ",
-      "alert_assigned": "التنبيهات المسندة إليّ"
+      "alert_assigned": "التنبيهات المسندة إليّ",
+      "report_schedule_problem": "جداول التقارير التي فشلت أو أُوقفت مؤقتًا"
     },
     "weekStart": "أول يوم في الأسبوع",
     "weekStartWorkspace": "الافتراضي لمساحة العمل ({day})",

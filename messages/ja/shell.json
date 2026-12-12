@@ -726,7 +726,8 @@
       "automation_demoted": "常に確認に戻された自動処理",
       "autonomy_digest": "自動で実行された内容の要約",
       "enquiry_assigned": "自分に割り当てられた問い合わせ",
-      "alert_assigned": "自分に割り当てられたアラート"
+      "alert_assigned": "自分に割り当てられたアラート",
+      "report_schedule_problem": "失敗または一時停止したレポートのスケジュール"
     },
     "weekStart": "週の始まり",
     "weekStartWorkspace": "ワークスペースの既定（{day}）",
