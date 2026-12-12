@@ -1254,11 +1254,12 @@
     "stale": "Alguém alterou esta consulta. Recarregue e tente de novo.",
     "reload": "Recarregar",
     "confirmTitle": "Confira os dados do lead",
-    "confirmBody": "Nada é copiado para o novo parceiro, exceto o nome da empresa como ponto de partida. Confira cada dado abaixo e digite você mesmo os que confia.",
+    "confirmBody": "O novo parceiro começa com o nome da empresa e o país do interessado, e o e-mail e o telefone do interessado são salvos como seu primeiro contato. Confira você mesmo cada detalhe abaixo antes de continuar.",
     "confirmCheck": "Eu mesmo conferi estes dados",
     "confirmOpen": "Abrir o formulário do novo parceiro",
     "confirmCancel": "Cancelar",
-    "linkedPlain": "Comprador definido"
+    "linkedPlain": "Comprador definido",
+    "linkedNotSet": "{name} foi adicionado, mas não foi definido como comprador porque alguém alterou esta consulta. Use Definir comprador para escolhê-lo."
   },
   "rep": {
     "label": "Representante de vendas",
