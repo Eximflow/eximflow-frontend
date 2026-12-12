@@ -70,8 +70,27 @@ function searchable(row: EngineRow): string {
     .toLowerCase();
 }
 
+/** Filters whose meaning rests on a column (the server drops them with that column: margin's `below_costed` needs the variance). */
+const FILTER_NEEDS: Record<string, string> = { below_costed: "variance_base" };
+
+/**
+ * The definition as one person gets it: like the server's `visible()`, a filter or group-by that rests on a column
+ * they can't see is dropped with the column (so a viewer can't group margin by its cost driver).
+ */
+export function gateDefinition<T extends Pick<ReportDefinition, "columns" | "filters" | "group_by">>(def: T, permissions: readonly (Permission | string)[]): T {
+  const { hidden } = splitColumns(def as unknown as ReportDefinition, permissions);
+  if (!hidden.length) return def;
+  const gone = new Set(hidden);
+  return {
+    ...def,
+    filters: def.filters.filter((f) => !gone.has(f.key) && !gone.has(FILTER_NEEDS[f.key] ?? "")),
+    group_by: def.group_by.filter((g) => !gone.has(g.key)),
+  };
+}
+
 /** Filter, search, sort, group, total and page a report's rows for one person. */
-export function runPipeline(def: ReportDefinition, input: readonly EngineRow[], query: ReportQuery, ctx: PipelineContext): ReportResult {
+export function runPipeline(fullDef: ReportDefinition, input: readonly EngineRow[], query: ReportQuery, ctx: PipelineContext): ReportResult {
+  const def = gateDefinition(fullDef, ctx.permissions);
   const filters = normaliseFilters(def, query.filters);
   let rows = input.filter((r) => Object.entries(filters).every(([k, v]) => matchesFilter(def, k, v, r)));
   const q = query.q?.trim().toLowerCase();

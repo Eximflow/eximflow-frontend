@@ -330,6 +330,8 @@ const SHARED_WORDS: Record<string, string> = {
   "RoDTEP": "export scheme code",
   "RoSCTL": "export scheme code",
   "EPCG": "licence code",
+  "EOU": "licence scheme code (EOU / SEZ schemes)",
+  "SEZ": "licence scheme code (EOU / SEZ schemes)",
   "IGST": "tax code",
   "COFINS": "tax code",
   "ICMS": "tax code",

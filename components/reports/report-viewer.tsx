@@ -255,9 +255,11 @@ function PackNote({
         </ButtonLink>
       }
     >
-      {tl("viewer.notAvailable.pack", {
-        packs: (entry.packs ?? []).map((p) => tl(`packs.${p}`)).join(", "),
-      })}
+      {entry.packs?.length
+        ? tl("viewer.notAvailable.pack", {
+            packs: entry.packs.map((p) => tl(`packs.${p}`)).join(", "),
+          })
+        : tl("viewer.notAvailable.packNone")}
     </StateScreen>
   );
 }

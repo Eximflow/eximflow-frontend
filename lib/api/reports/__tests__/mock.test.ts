@@ -43,8 +43,11 @@ describe("catalogue and running reports", () => {
     expect(de.items.filter((r) => !r.available).map((r) => [r.key, r.unavailable_reason])).toEqual([
       ["realisation", "pack_not_enabled"],
       ["incentives", "pack_not_enabled"],
-      ["licences", "pack_not_enabled"],
     ]);
+    // ... but the EU pack has duty-relief programmes, so the licences report is there, with the EU programmes as its types.
+    const licences = de.items.find((r) => r.key === "licences")!;
+    expect(licences.available).toBe(true);
+    expect(licences.columns.find((c) => c.key === "type")!.options).toEqual(["INWARD_PROCESSING", "OUTWARD_PROCESSING", "CUSTOMS_WAREHOUSING", "END_USE", "TEMPORARY_ADMISSION", "FREE_ZONE"]);
   });
 
   it("runs a report, and refuses what the role or packs don't allow", async () => {
@@ -54,8 +57,12 @@ describe("catalogue and running reports", () => {
 
     reportsMock.configure({ permissions: ["tenant:read"] });
     expect((await fails(api.run("order-book", {}))).kind).toBe("forbidden");
-    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["US"] });
+    // The licences report follows the home pack alone: Hong Kong has no duty-relief programmes, whatever packs are enabled.
+    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["IN", "US", "EU"] });
+    setCurrentDemo("demo_owner", "org_demo_harbourline");
     expect((await fails(api.run("licences", {}))).kind).toBe("not_found");
+    const hk = await api.catalogue();
+    expect(hk.items.find((r) => r.key === "licences")).toMatchObject({ available: false, unavailable_reason: "pack_not_enabled" });
   });
 
   it("answers questions and summarises only while AI is on", async () => {
