@@ -167,7 +167,7 @@ function Countdown() {
         card: "meta",
       },
       // --- bank view (#488)
-      { id: "bankView", header: t("countdown.bankView.title"), width: 200, value: (r) => r.bank_confirmation?.bank_status ?? "", cell: (r) => <BankViewCell row={r} />, card: "meta" },
+      { id: "bankView", header: t("countdown.bankView.title"), width: 200, value: (r) => r.bank_confirmation?.bank_status ?? "", cell: (r) => <BankViewCell row={r} />, card: "subtitle" },
       // --- end bank view
       { id: "band", header: t("countdown.risk"), kind: "status", width: 150, value: (r) => r.band, cell: (r) => <StatusPill tone={bandTone(r.band)}>{t(`countdown.${bandKey(r.band)}`)}</StatusPill>, card: "badge" },
     ],
