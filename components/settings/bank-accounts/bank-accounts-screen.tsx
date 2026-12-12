@@ -10,7 +10,8 @@ import { Button, Callout, ConfirmDialog, DropdownMenu, Flag, Pill, IconButton } 
 import { IconPlus, IconMore, IconEye, IconEyeOff, IconLock } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
-import { bankBody, bankInitial, useBankFields } from "./fields";
+import { bankBody, bankInitial, bankPartyError, bankPartyPatch, useBankFields } from "./fields";
+import { useParty } from "@/lib/api/parties/hooks"; // #367
 
 export function BankAccountsScreen() {
   const { t } = useSettingsT();
@@ -92,8 +93,13 @@ export function BankAccountsScreen() {
           if (r) {
             const body = bankBody({ ...v, iban: v.iban || (r.masked ? r.iban : null), account_number: v.account_number || (r.masked ? r.account_number : null) });
             const patch = Object.fromEntries(Object.entries(body).filter(([k, val]) => (r as unknown as Record<string, unknown>)[k] !== val && !(r.masked && (k === "iban" || k === "account_number")) && k !== "country"));
-            await update.mutateAsync({ account: r, patch });
-          } else await create.mutateAsync(bankBody(v));
+            await update.mutateAsync({ account: r, patch: { ...patch, ...bankPartyPatch(v, r) } }).catch((e) => {
+              throw bankPartyError(e, t("bank.errors.bankParty")); // #367
+            });
+          } else
+            await create.mutateAsync(bankBody(v)).catch((e) => {
+              throw bankPartyError(e, t("bank.errors.bankParty")); // #367
+            });
         }}
       />
       <ConfirmDialog
@@ -183,6 +189,16 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
             <dd className="mono m-0 text-ink-2">{a.ad_code}</dd>
           </>
         )}
+        {/* --- #367 bank advice chase */}
+        {a.bank_party_id && (
+          <>
+            <dt className="text-ink-4">{t("bank.fields.bankPartyShort")}</dt>
+            <dd className="m-0 truncate text-ink-2" data-bank-party={a.bank_party_id}>
+              <BankPartyName id={a.bank_party_id} />
+            </dd>
+          </>
+        )}
+        {/* --- end #367 */}
         {a.intermediary_bank && (
           <>
             <dt className="text-ink-4">{t("bank.fields.intermediaryBank")}</dt>
@@ -196,3 +212,13 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
     </Panel>
   );
 }
+
+// --- #367 bank advice chase
+/** The linked bank's name; one cached party read per bank (cards with the same bank share it). */
+function BankPartyName({ id }: { id: string }) {
+  const { t } = useSettingsT();
+  const q = useParty(id);
+  const p = q.data;
+  return <>{p ? (p.display_name ?? p.legal_name) : q.isError ? t("common.notStated") : null}</>;
+}
+// --- end #367

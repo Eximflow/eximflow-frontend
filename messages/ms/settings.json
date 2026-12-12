@@ -423,7 +423,9 @@
       "bankAddress": "Alamat bank",
       "intermediaryBank": "Bank perantara",
       "intermediarySwift": "SWIFT perantara",
-      "isDefault": "Akaun lalai untuk mata wang ini"
+      "isDefault": "Akaun lalai untuk mata wang ini",
+      "bankParty": "Bank (untuk menjejak notis pembayaran)",
+      "bankPartyShort": "Bank untuk notis pembayaran"
     },
     "placeholders": {
       "label": "Kutipan USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 atau 11 aksara; mesti sepadan dengan negara bank.",
       "routing": "IFSC di India, ABA di Amerika Syarikat, sort code di United Kingdom.",
       "adCode": "Kod pedagang diberi kuasa yang diberikan oleh bank anda untuk kastam.",
-      "isDefault": "Akaun pertama dalam sesuatu mata wang menjadi lalainya secara automatik."
+      "isDefault": "Akaun pertama dalam sesuatu mata wang menjadi lalainya secara automatik.",
+      "bankParty": "EximFlow menggunakan kenalan ini untuk meminta notis pembayaran daripada bank apabila bayaran eksport tiba tanpa notis."
+    },
+    "errors": {
+      "bankParty": "Pilih rakan niaga yang mempunyai peranan Bank."
     }
   },
   "roleNames": {

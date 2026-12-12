@@ -667,6 +667,7 @@
       "changed": "Das wurde zwischenzeitlich geändert. Der aktuelle Stand wird angezeigt; prüfen Sie ihn und speichern Sie erneut.",
       "filter": "Weicht von der Bank ab"
     },
-    "unavailable": "Dieser Eintrag ist nicht mehr verfügbar."
+    "unavailable": "Dieser Eintrag ist nicht mehr verfügbar.",
+    "seeBankChase": "Nachfassen bei der Bank ansehen"
   }
 }
