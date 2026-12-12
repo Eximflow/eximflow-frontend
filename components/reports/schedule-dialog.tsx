@@ -22,7 +22,8 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { formatInZones } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import {
-  addsExternalRecipient,
+  asksApprovalAgain,
+  scheduleChanges,
   classifyRecipients,
   needsApproval,
   nextRunAt,
@@ -131,14 +132,29 @@ function initialDraft(
   };
 }
 
+/** A stored schedule as a create body, to see what the person changed. */
+function scheduleAsBody(s: ReportSchedule): ReportScheduleCreate {
+  return { name: s.name, target: s.target, cadence: s.cadence, format: s.format, recipients: s.recipients, subject: s.subject, message: s.message, skip_if_empty: s.skip_if_empty };
+}
+
 const CODE_FIELDS: Record<string, string> = {
   format_not_supported: "format",
   target_not_readable: "target",
   unknown_report: "target",
+  saved_view_mismatch: "target.saved_view_id",
   dashboard_not_found: "target.dashboard_id",
   recipient_not_member: "recipients",
-  cadence_invalid: "cadence.time",
+  recipient_needs_address: "recipients",
 };
+
+/** The field a backend code concerns; `cadence_invalid` names its own (`details.field`: weekdays, day_of_month, timezone, time). */
+function codeField(e: ApiError): string | undefined {
+  if (e.code === "cadence_invalid") {
+    const f = e.problem.details?.field;
+    return `cadence.${typeof f === "string" && ["weekdays", "day_of_month", "timezone", "time"].includes(f) ? f : "time"}`;
+  }
+  return CODE_FIELDS[e.code ?? ""];
+}
 
 export function ScheduleDialog({
   open,
@@ -213,11 +229,9 @@ export function ScheduleDialog({
     [draft.recipients, members.data],
   );
   const outside = needsApproval(recipients);
-  const reopens =
-    !!schedule &&
-    schedule.status !== "pending_approval" &&
-    addsExternalRecipient(schedule.recipients, recipients);
-
+  // A new schedule follows the report's formats (a dashboard can't be CSV). An existing one keeps its own format:
+  // changing it silently would ask for approval again, so a format the report no longer takes shows as an error.
+  const shownFormat = !schedule && !formats.includes(draft.format) ? formats[0] : draft.format;
   const body: ReportScheduleCreate = {
     name: draft.name.trim(),
     target: draft.target as ScheduleTarget,
@@ -230,7 +244,7 @@ export function ScheduleDialog({
           ? draft.cadence.day_of_month
           : null,
     },
-    format: formats.includes(draft.format) ? draft.format : formats[0],
+    format: shownFormat,
     recipients: recipients.map((r) => ({
       user_id: r.user_id ?? null,
       email: r.email,
@@ -240,6 +254,17 @@ export function ScheduleDialog({
     message: draft.message.trim() || null,
     skip_if_empty: draft.skip_if_empty,
   };
+  // The backend's rule (shared with the mock): a change to what was approved sends the schedule back for approval.
+  const reopens =
+    !!schedule &&
+    asksApprovalAgain(schedule, {
+      target: body.target,
+      format: body.format,
+      recipients,
+      subject: body.subject,
+      message: body.message,
+      cadence: body.cadence,
+    });
   const clientErrors = validateSchedule(
     { ...body, target: draft.target ?? undefined },
     { reportFormats: formats },
@@ -345,15 +370,15 @@ export function ScheduleDialog({
     };
     const fail = (e: unknown) => {
       // The codes the backend raises for a schedule, each shown on the field it concerns.
-      const field = e instanceof ApiError ? CODE_FIELDS[e.code ?? ""] : undefined;
+      const field = e instanceof ApiError ? codeField(e) : undefined;
       if (e instanceof ApiError && field) setServerErrors({ [field]: errorText(e) });
-      else if (e instanceof ApiError && e.kind === "validation")
+      else if (e instanceof ApiError && e.kind === "validation" && Object.keys(e.fieldErrors).length)
         setServerErrors(e.fieldErrors);
       else setFormError(errorText(e));
     };
     if (schedule)
       update.mutate(
-        { schedule, body: finalBody },
+        { schedule, body: scheduleChanges(scheduleAsBody(schedule), finalBody) },
         { onSuccess: done, onError: fail },
       );
     else create.mutate(finalBody, { onSuccess: done, onError: fail });
@@ -673,7 +698,7 @@ export function ScheduleDialog({
             className={PHONE_SEGMENTED}
             size="sm"
             label={tl("schedule.format")}
-            value={formats.includes(draft.format) ? draft.format : formats[0]}
+            value={shownFormat}
             onChange={(k) => patch({ format: k })}
             items={formats.map((f) => ({
               key: f,

@@ -47,7 +47,6 @@ function toDashboardBody(body: DashboardCreate | DashboardUpdate) {
   return { ...rest, ...(widgets ? { widgets: widgets.map(toWriteWidget) } : {}) };
 }
 
-
 /** A schedule from the backend: the report key mapped to the frontend's (an unknown key is kept; the row then reads "not available"). */
 export function toSchedule(s: Schema<"ReportScheduleRead">): ReportSchedule {
   const target: ScheduleTarget = s.target.kind === "report" ? { kind: "report", report_key: (fromBackendKey(s.target.report_key) ?? s.target.report_key) as ReportKey, saved_view_id: s.target.saved_view_id ?? null } : { kind: "dashboard", dashboard_id: s.target.dashboard_id };
@@ -109,7 +108,7 @@ export const reportsHttp: ReportsApi = {
   archiveSchedule: async (id, ifMatch) => {
     await callOp("archive_report_schedule", { path: { report_schedule_id: id }, ifMatch });
   },
-  restoreSchedule: async (id, ifMatch) => toSchedule(await callOp("restore_report_schedule", { path: { report_schedule_id: id }, ifMatch: ifMatch ?? "" })),
+  restoreSchedule: async (id, ifMatch) => toSchedule(await callOp("restore_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
   listScheduleRuns: async (id, q, signal) => {
     const page = await callOp("list_report_schedule_runs", { path: { report_schedule_id: id }, query: { cursor: q.cursor, limit: q.limit }, signal });
     return { items: page.items, next_cursor: page.next_cursor ?? null };

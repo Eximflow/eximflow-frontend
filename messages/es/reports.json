@@ -702,6 +702,7 @@
       "manual": "Enviado a mano"
     },
     "sent": "Enviado a {count, plural, one {# persona} other {# personas}}",
+    "skippedEmpty": "No se envió nada: el informe no tiene filas.",
     "errors": {
       "nameRequired": "Ponle nombre",
       "nameTooLong": "Acorta el nombre",
@@ -760,7 +761,7 @@
       "7": "Dom"
     },
     "defaultView": "El informe tal como se abre",
-    "editAndAsk": "Editar y volver a pedir",
+    "editAndAsk": "Editar programación",
     "help": "El informe sale como archivo con los filtros de la vista que elijas.",
     "insideOnly": "Solo lo reciben personas de tu espacio de trabajo.",
     "listMeta": "Informes y paneles enviados por correo según una programación",
@@ -783,8 +784,8 @@
     "rejected": "Programación rechazada",
     "rejectedBanner": "Rechazada: {reason}",
     "removeRecipient": "Quitar {name}",
-    "reopens": "Añadiste una dirección externa a la empresa. La programación vuelve a esperar una aprobación antes de enviarse.",
-    "restored": "Programación restaurada. Está en pausa hasta que la reanudes.",
+    "reopens": "Este cambio necesita una aprobación de nuevo. La programación espera una antes de enviar.",
+    "restored": "Programación restaurada.",
     "resumed": "Programación reanudada",
     "saveForApproval": "Guardar y pedir aprobación",
     "saved": "Informe programado",

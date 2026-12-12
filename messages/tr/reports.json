@@ -702,6 +702,7 @@
       "manual": "Elle gönderildi"
     },
     "sent": "{count, plural, one {# kişiye} other {# kişiye}} gönderildi",
+    "skippedEmpty": "Hiçbir şey gönderilmedi: raporda satır yok.",
     "errors": {
       "nameRequired": "Bir ad verin",
       "nameTooLong": "Adı kısaltın",
@@ -760,7 +761,7 @@
       "7": "Paz"
     },
     "defaultView": "Rapor açıldığı gibi",
-    "editAndAsk": "Düzenle ve yeniden iste",
+    "editAndAsk": "Zamanlamayı düzenle",
     "help": "Rapor, seçtiğiniz görünümün filtreleriyle bir dosya olarak gönderilir.",
     "insideOnly": "Yalnızca çalışma alanınızdaki kişiler alır.",
     "listMeta": "Zamanlanarak e-postayla gönderilen raporlar ve panolar",
@@ -783,8 +784,8 @@
     "rejected": "Zamanlama reddedildi",
     "rejectedBanner": "Reddedildi: {reason}",
     "removeRecipient": "{name} kaldır",
-    "reopens": "Şirket dışından bir adres eklediniz. Zamanlama, göndermeden önce yeniden onay bekler.",
-    "restored": "Zamanlama geri yüklendi. Devam ettirene kadar duraklatılmış kalır.",
+    "reopens": "Bu değişiklik yeniden onay gerektiriyor. Zamanlama, göndermeden önce bir onay bekler.",
+    "restored": "Zamanlama geri yüklendi.",
     "resumed": "Zamanlama devam ettirildi",
     "saveForApproval": "Kaydet ve onay iste",
     "saved": "Rapor zamanlandı",

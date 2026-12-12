@@ -702,6 +702,7 @@
       "manual": "Von Hand gesendet"
     },
     "sent": "Gesendet an {count, plural, one {# Person} other {# Personen}}",
+    "skippedEmpty": "Nichts gesendet: Der Bericht hat keine Zeilen.",
     "errors": {
       "nameRequired": "Benennen Sie ihn",
       "nameTooLong": "Halten Sie den Namen kürzer",
@@ -760,7 +761,7 @@
       "7": "So"
     },
     "defaultView": "Der Bericht, wie er sich öffnet",
-    "editAndAsk": "Bearbeiten und erneut anfragen",
+    "editAndAsk": "Zeitplan bearbeiten",
     "help": "Der Bericht wird als Datei mit den Filtern der gewählten Ansicht versendet.",
     "insideOnly": "Nur Personen in Ihrem Workspace erhalten ihn.",
     "listMeta": "Berichte und Dashboards, die nach Zeitplan per E-Mail versendet werden",
@@ -783,8 +784,8 @@
     "rejected": "Zeitplan abgelehnt",
     "rejectedBanner": "Abgelehnt: {reason}",
     "removeRecipient": "{name} entfernen",
-    "reopens": "Sie haben eine Adresse außerhalb des Unternehmens hinzugefügt. Der Zeitplan wartet vor dem Versand erneut auf eine Freigabe.",
-    "restored": "Zeitplan wiederhergestellt. Er ist pausiert, bis Sie ihn fortsetzen.",
+    "reopens": "Diese Änderung braucht erneut eine Freigabe. Der Zeitplan wartet darauf, bevor er sendet.",
+    "restored": "Zeitplan wiederhergestellt.",
     "resumed": "Zeitplan fortgesetzt",
     "saveForApproval": "Speichern und Freigabe anfordern",
     "saved": "Bericht geplant",

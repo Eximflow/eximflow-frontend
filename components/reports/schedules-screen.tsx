@@ -81,15 +81,25 @@ function ApprovalLink({ s }: { s: ReportSchedule }) {
   const { tl } = useReportsT();
   if (s.archived_at || s.status !== "pending_approval" || !s.approval_id) return null;
   return (
-    <Link href={`/approvals?id=${encodeURIComponent(s.approval_id)}`} className="text-[12px] text-action" onClick={(e) => e.stopPropagation()}>
+    <Link href={`/approvals?id=${encodeURIComponent(s.approval_id)}`} className="inline-flex items-center text-[12px] text-action touch:min-h-11" onClick={(e) => e.stopPropagation()}>
       {tl("schedule.viewApproval")}
     </Link>
   );
 }
 
+/** The words for a run's error code (an unknown or missing code reads as "didn't complete"). */
+function runErrorText(tl: ReturnType<typeof useReportsT>["tl"], error: string | null | undefined): string {
+  return error && RUN_ERRORS.has(error) ? tl(`schedule.runError.${error as RunErrorCode}`) : tl("schedule.runError.unknown");
+}
+
 const RUN_ERROR_CODES = ["creator_no_access", "saved_view_unavailable", "report_unavailable", "too_many_rows", "target_not_supported", "external_not_sent", "render_failed"] as const;
 type RunErrorCode = (typeof RUN_ERROR_CODES)[number];
 const RUN_ERRORS: ReadonlySet<string> = new Set(RUN_ERROR_CODES);
+
+/** A time in the schedule's own zone with its abbreviation ("Mon 8 Dec, 08:00 IST"). */
+function inZone(iso: string, s: Pick<ReportSchedule, "cadence">): string {
+  return formatDateTime(iso, { timeZone: s.cadence.timezone, zone: true });
+}
 
 function statusTone(s: ScheduleStatus) {
   return s === "pending_approval"
@@ -191,7 +201,7 @@ export function SchedulesScreen() {
   const archive = useArchiveSchedule();
   const restore = useRestoreSchedule();
   const canDecide = ws.permissions.includes("approvals:decide");
-  const manage = ws.permissions.includes("tenant:manage");
+  const manage = ws.permissions.includes("settings:manage");
 
   const targetName = (s: ReportSchedule) =>
     s.target.kind === "report"
@@ -234,7 +244,7 @@ export function SchedulesScreen() {
               key: "restore",
               label: tl("schedule.restore"),
               onSelect: () =>
-                restore.mutate(s.id, {
+                restore.mutate(s, {
                   onSuccess: () =>
                     toast(tl("schedule.restored"), { tone: "ok" }),
                   onError: fail,
@@ -287,20 +297,30 @@ export function SchedulesScreen() {
           }),
       });
     const sendable = !!scheduleTransition(s.status, "send_now");
-    out.push({
-      key: "send",
-      label: tl("schedule.sendNow"),
-      disabled: !sendable,
-      hint: sendable ? undefined : tl("schedule.sendBlocked"),
-      onSelect: () =>
-        sendNow.mutate(s.id, {
-          onSuccess: (r) =>
-            toast(tl("schedule.sent", { count: r.recipient_count }), {
-              tone: "ok",
-            }),
-          onError: fail,
-        }),
-    });
+    if (canEdit(s))
+      out.push({
+        key: "send",
+        label: tl("schedule.sendNow"),
+        disabled: !sendable,
+        hint: sendable ? undefined : tl("schedule.sendBlocked"),
+        onSelect: () =>
+          sendNow.mutate(s.id, {
+            onSuccess: (r) => {
+              // The run answers in the request: it can have failed or found nothing to send.
+              if (r.status === "failed")
+                toast(runErrorText(tl, r.error), { tone: "block" });
+              else if (r.status === "skipped_empty")
+                toast(tl("schedule.skippedEmpty"), { tone: "info" });
+              else
+                toast(tl("schedule.sent", { count: r.recipient_count }), {
+                  tone: r.error ? "warn" : "ok",
+                  description: r.error ? runErrorText(tl, r.error) : undefined,
+                });
+              setOpen(s.id);
+            },
+            onError: fail,
+          }),
+      });
     if (canEdit(s)) {
       out.push({ kind: "separator", key: "s1" });
       out.push({
@@ -312,7 +332,16 @@ export function SchedulesScreen() {
             onSuccess: () =>
               toast(tl("schedule.archived"), {
                 tone: "ok",
-                undo: () => restore.mutate(s.id),
+                undo: () =>
+                  restore.mutate(
+                    // Archiving moved the version on by one.
+                    { id: s.id, version: s.version + 1 },
+                    {
+                      onSuccess: () =>
+                        toast(tl("schedule.restored"), { tone: "ok" }),
+                      onError: fail,
+                    },
+                  ),
               }),
             onError: fail,
           }),
@@ -495,9 +524,7 @@ export function SchedulesScreen() {
                 </div>
                 {s.next_run_at && (
                   <p className="m-0 mt-1.5 text-[12px] text-ink-4">
-                    {tl("schedule.nextRun", {
-                      when: formatRelative(s.next_run_at),
-                    })}
+                    {tl("schedule.nextRun", { when: inZone(s.next_run_at, s) })}
                   </p>
                 )}
               </li>
@@ -562,10 +589,8 @@ export function SchedulesScreen() {
                     </td>
                     <td className="border-b border-hairline px-3 tabular-nums text-ink-3">
                       {s.next_run_at ? (
-                        <span
-                          title={formatDateTime(s.next_run_at, { zone: true })}
-                        >
-                          {formatRelative(s.next_run_at)}
+                        <span title={formatRelative(s.next_run_at)}>
+                          {inZone(s.next_run_at, s)}
                         </span>
                       ) : (
                         <span className="text-ink-4">—</span>
@@ -573,10 +598,8 @@ export function SchedulesScreen() {
                     </td>
                     <td className="border-b border-hairline px-3 text-ink-3">
                       {s.last_run_at ? (
-                        <span
-                          title={formatDateTime(s.last_run_at, { zone: true })}
-                        >
-                          {formatRelative(s.last_run_at)}
+                        <span title={formatRelative(s.last_run_at)}>
+                          {inZone(s.last_run_at, s)}
                           {s.last_run_status &&
                             s.last_run_status !== "sent" && (
                               <span className="block max-w-[180px] truncate text-[12px] text-warn-ink">
@@ -771,6 +794,10 @@ function ScheduleDrawer({
                 "—"
               )}
             </dd>
+            <dt className="text-ink-4">{tl("schedule.cols.last")}</dt>
+            <dd className="m-0 text-ink-2">
+              {s.last_run_at ? inZone(s.last_run_at, s) : tl("schedule.never")}
+            </dd>
             <dt className="text-ink-4">{tl("schedule.format")}</dt>
             <dd className="m-0 text-ink-2">
               {tl(`export.format.${s.format}`)}
@@ -867,9 +894,7 @@ function ScheduleDrawer({
                     )}
                     {r.error && (
                       <span className="text-[12px] text-block-ink">
-                        {RUN_ERRORS.has(r.error)
-                          ? tl(`schedule.runError.${r.error as RunErrorCode}`)
-                          : tl("schedule.runError.unknown")}
+                        {runErrorText(tl, r.error)}
                       </span>
                     )}
                   </li>
@@ -878,7 +903,7 @@ function ScheduleDrawer({
             )}
             {runs.hasMore && (
               <div>
-                <Button size="sm" variant="ghost" onClick={() => runs.loadMore()} disabled={runs.isLoadingMore}>
+                <Button size="sm" variant="ghost" className="touch:h-11" onClick={() => runs.loadMore()} disabled={runs.isLoadingMore}>
                   {tl("schedule.runsMore")}
                 </Button>
               </div>

@@ -4,6 +4,7 @@ import { setApiMode } from "@/lib/api/core/config";
 import { ApiError } from "@/lib/api/core/errors";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { reportsHttp } from "../http";
+import { scheduleChanges } from "../logic";
 
 type Call = { url: string; method: string; body: unknown; headers: Headers };
 
@@ -22,6 +23,8 @@ function stubFetch(respond: (c: Call) => { status?: number; body?: unknown }) {
   );
   return calls;
 }
+
+const path = (c: Call) => new URL(c.url, "http://x").pathname;
 
 const schedule = (over: Record<string, unknown> = {}) => ({
   id: "s1", name: "Weekly ageing to bank", target: { kind: "report", report_key: "receivables-ageing", saved_view_id: null },
@@ -68,7 +71,7 @@ describe("report schedules over HTTP", () => {
     );
     const created = calls[1];
     expect(created).toMatchObject({ method: "POST" });
-    expect(created.url).toContain("/report-schedules");
+    expect(path(created)).toBe("/api/v1/report-schedules");
     expect(created.headers.get("idempotency-key")).toBe("idem-1");
     const sent = created.body as { target: unknown; recipients: unknown[] };
     expect(sent.target).toMatchObject({ kind: "report", report_key: "receivables-ageing" });
@@ -77,21 +80,21 @@ describe("report schedules over HTTP", () => {
 
     await reportsHttp.updateSchedule("s1", { name: "Renamed" }, '"1"');
     expect(calls[2]).toMatchObject({ method: "PATCH", body: { name: "Renamed" } });
-    expect(calls[2].url).toContain("/report-schedules/s1");
+    expect(path(calls[2])).toBe("/api/v1/report-schedules/s1");
     expect(calls[2].headers.get("if-match")).toBe('"1"');
 
     await reportsHttp.pauseSchedule("s1", '"2"');
     await reportsHttp.resumeSchedule("s1", '"3"');
     expect(calls[3]).toMatchObject({ method: "POST" });
-    expect(calls[3].url).toContain("/report-schedules/s1/pause");
+    expect(path(calls[3])).toBe("/api/v1/report-schedules/s1/pause");
     expect(calls[3].headers.get("if-match")).toBe('"2"');
-    expect(calls[4].url).toContain("/report-schedules/s1/resume");
+    expect(path(calls[4])).toBe("/api/v1/report-schedules/s1/resume");
 
     await reportsHttp.archiveSchedule("s1", '"4"');
     expect(calls[5]).toMatchObject({ method: "DELETE" });
     expect(calls[5].headers.get("if-match")).toBe('"4"');
     await reportsHttp.restoreSchedule("s1", '"5"');
-    expect(calls[6].url).toContain("/report-schedules/s1/restore");
+    expect(path(calls[6])).toBe("/api/v1/report-schedules/s1/restore");
     expect(calls[6].headers.get("if-match")).toBe('"5"');
     await reportsHttp.getSchedule("s1");
     expect(calls[7]).toMatchObject({ method: "GET" });
@@ -108,20 +111,33 @@ describe("report schedules over HTTP", () => {
     let n = 0;
     const calls = stubFetch(() => {
       n += 1;
-      if (n === 1) return { status: 201, body: run({ trigger: "manual" }) };
+      if (n === 1) return { status: 202, body: run({ trigger: "manual" }) };
       if (n === 2) return problem(409, "schedule_not_sendable", "This schedule can't be sent now.");
       return problem(429, "send_now_limited", "Try again in 10 min.");
     });
     const r = await reportsHttp.sendScheduleNow("s1", { idempotencyKey: "k" });
     expect(r.trigger).toBe("manual");
     expect(calls[0]).toMatchObject({ method: "POST" });
-    expect(calls[0].url).toContain("/report-schedules/s1/send-now");
+    expect(path(calls[0])).toBe("/api/v1/report-schedules/s1/send-now");
     expect(calls[0].headers.get("idempotency-key")).toBe("k");
     const busy = await reportsHttp.sendScheduleNow("s1").catch((e) => e);
     expect(busy).toBeInstanceOf(ApiError);
     expect(busy).toMatchObject({ status: 409, code: "schedule_not_sendable", kind: "conflict" });
     const limited = await reportsHttp.sendScheduleNow("s1").catch((e) => e);
     expect(limited).toMatchObject({ status: 429, code: "send_now_limited", kind: "rate_limited" });
+  });
+
+  it("restore sends the version it is given (required)", async () => {
+    const calls = stubFetch(() => ({ body: schedule({ version: 6 }) }));
+    await reportsHttp.restoreSchedule("s1", '"5"');
+    expect(calls[0].headers.get("if-match")).toBe('"5"');
+  });
+
+  it("s2_edit_sends_only_changed_fields: a rename does not re-send the target", async () => {
+    const before = { name: "A", target: { kind: "report" as const, report_key: "ageing" as const, saved_view_id: null }, cadence: { frequency: "daily" as const, time: "08:00", timezone: "UTC", weekdays: null, day_of_month: null }, format: "xlsx" as const, recipients: [{ email: "x@y.example", user_id: null }], subject: null, message: null, skip_if_empty: false };
+    expect(scheduleChanges(before, { ...before, name: "B" })).toEqual({ name: "B" });
+    expect(scheduleChanges(before, { ...before, format: "pdf", subject: "Hi" })).toEqual({ format: "pdf", subject: "Hi" });
+    expect(scheduleChanges(before, before)).toEqual({});
   });
 
   it("a stale version (412) is a precondition_failed error", async () => {
@@ -138,7 +154,7 @@ describe("report schedules over HTTP", () => {
     const second = await reportsHttp.listScheduleRuns("s1", { cursor: "c2", limit: 20 });
     expect(second.items[0].id).toBe("r2");
     expect(second.next_cursor).toBeNull();
-    expect(calls[0].url).toContain("/report-schedules/s1/runs");
+    expect(path(calls[0])).toBe("/api/v1/report-schedules/s1/runs");
   });
 });
 

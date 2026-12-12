@@ -702,6 +702,7 @@
       "manual": "Sent by hand"
     },
     "sent": "Sent to {count, plural, one {# person} other {# people}}",
+    "skippedEmpty": "Nothing sent: the report has no rows.",
     "errors": {
       "nameRequired": "Name it",
       "nameTooLong": "Keep the name shorter",
@@ -760,7 +761,7 @@
       "7": "Sun"
     },
     "defaultView": "The report as it opens",
-    "editAndAsk": "Edit and ask again",
+    "editAndAsk": "Edit schedule",
     "help": "The report goes out as a file with the filters of the view you pick.",
     "insideOnly": "Only people in your workspace get it.",
     "listMeta": "Reports and dashboards emailed on a schedule",
@@ -783,8 +784,8 @@
     "rejected": "Schedule rejected",
     "rejectedBanner": "Rejected: {reason}",
     "removeRecipient": "Remove {name}",
-    "reopens": "You added an address outside the company. The schedule waits for an approval again before it sends.",
-    "restored": "Schedule restored. It's paused until you resume it.",
+    "reopens": "This change needs an approval again. The schedule waits for one before it sends.",
+    "restored": "Schedule restored.",
     "resumed": "Schedule resumed",
     "saveForApproval": "Save and ask for approval",
     "saved": "Report scheduled",

@@ -352,11 +352,11 @@ export function useArchiveSchedule() {
   });
 }
 
+/** Restore needs the version the person last saw (archiving moved it on by one: Undo passes `version + 1`). */
 export function useRestoreSchedule() {
   const settled = useScheduleSettled();
   return useMutation({
-    // Reads the schedule first: the version after an archive is not the one the list last saw (and Undo has only the id).
-    mutationFn: async (id: string) => reportsApi.restoreSchedule(id, etagFor((await reportsApi.getSchedule(id)).version)),
+    mutationFn: (s: Pick<ReportSchedule, "id" | "version">) => reportsApi.restoreSchedule(s.id, etagFor(s.version)),
     onSettled: settled,
   });
 }
