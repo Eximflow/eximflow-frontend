@@ -44,5 +44,6 @@ test("a viewer's preview page says they have no access, not that it failed", asy
   await signIn(page, { workspace: "meridian", person: "viewer" });
   await page.goto(`/purchasing/orders/${order.id}/preview`);
   await expect(page.getByText("You don't have access to this").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText("Your role can't see supplier costs.").filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText("This didn't load")).toHaveCount(0);
 });

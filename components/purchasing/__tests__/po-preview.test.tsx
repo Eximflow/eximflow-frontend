@@ -39,4 +39,13 @@ describe("PO-03 preview (FE #432)", () => {
     expect(calls.ops.filter((n) => n === "preview_document")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Download" })).toBeTruthy();
   });
+
+  it("tells a role that can't see supplier costs so, and does not ask for the preview", async () => {
+    setApiMode("mock");
+    setCurrentDemo("demo_viewer");
+    renderWithProviders(<PurchaseOrderPreviewScreen id={poId(3)} />);
+    expect(await screen.findByText("You don't have access to this", {}, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getByText("Your role can't see supplier costs.")).toBeTruthy();
+    expect(calls.ops.filter((n) => n === "preview_document")).toHaveLength(0);
+  });
 });
