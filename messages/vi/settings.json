@@ -71,6 +71,10 @@
       "label": "Người dùng",
       "description": "Mời người, đổi vai trò và hạn mức phê duyệt, vô hiệu hóa"
     },
+    "outside-people": {
+      "label": "Người bên ngoài",
+      "description": "Đại lý hải quan, đơn vị giao nhận, người mua và nhà cung cấp có quyền vào cổng thông tin, cùng các tệp tải lên cần xem xét"
+    },
     "roles": {
       "label": "Vai trò và quyền",
       "description": "Mỗi vai trò được xem và làm được những gì"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Mua hàng",
       "description": "Ngưỡng đối chiếu, cảnh báo nhận vượt và hết hạn"
+    },
+    "playbooks": {
+      "label": "Bộ mẫu công việc",
+      "description": "Mẫu công việc thêm cùng các bước vào mọi lô hàng phù hợp"
     },
     "holidays": {
       "label": "Ngày làm việc và ngày nghỉ",

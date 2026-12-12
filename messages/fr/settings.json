@@ -71,6 +71,10 @@
       "label": "Utilisateurs",
       "description": "Inviter des personnes, changer les rôles et plafonds de validation, désactiver"
     },
+    "outside-people": {
+      "label": "Personnes extérieures",
+      "description": "Courtiers, transitaires, acheteurs et fournisseurs ayant accès au portail, et leurs envois à vérifier"
+    },
     "roles": {
       "label": "Rôles et autorisations",
       "description": "Ce que chaque rôle peut voir et faire"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Achats",
       "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
+    "playbooks": {
+      "label": "Procédures types",
+      "description": "Modèles de tâches qui ajoutent les mêmes étapes à chaque expédition concernée"
     },
     "holidays": {
       "label": "Jours ouvrés et jours fériés",

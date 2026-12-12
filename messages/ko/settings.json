@@ -71,6 +71,10 @@
       "label": "사용자",
       "description": "사람 초대, 역할 및 승인 한도 변경, 비활성화"
     },
+    "outside-people": {
+      "label": "외부 사용자",
+      "description": "포털에 접근하는 관세사, 포워더, 바이어, 공급업체와 검토할 업로드"
+    },
     "roles": {
       "label": "역할 및 권한",
       "description": "각 역할이 볼 수 있고 할 수 있는 작업"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "구매",
       "description": "대조 허용 오차, 초과 입고 및 만료 알림"
+    },
+    "playbooks": {
+      "label": "플레이북",
+      "description": "해당하는 모든 선적에 같은 단계를 추가하는 작업 템플릿"
     },
     "holidays": {
       "label": "영업일 및 공휴일",

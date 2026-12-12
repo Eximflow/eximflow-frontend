@@ -71,6 +71,10 @@
       "label": "用戶",
       "description": "邀請人員、更改身份及審批限額、停用"
     },
+    "outside-people": {
+      "label": "外部人士",
+      "description": "可存取入口網站的報關行、貨代、買家與供應商，以及待審核的上傳檔案"
+    },
     "roles": {
       "label": "身份及權限",
       "description": "每個身份可查看及執行的內容"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "採購",
       "description": "配對容差、超額收貨及到期提示"
+    },
+    "playbooks": {
+      "label": "作業手冊",
+      "description": "為每筆適用的貨運加入相同步驟的任務範本"
     },
     "holidays": {
       "label": "營業日及假期",

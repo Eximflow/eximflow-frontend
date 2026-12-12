@@ -71,6 +71,10 @@
       "label": "Users",
       "description": "Invite people, change roles and approval limits, deactivate"
     },
+    "outside-people": {
+      "label": "Outside people",
+      "description": "Brokers, forwarders, buyers and suppliers with portal access, and their uploads to review"
+    },
     "roles": {
       "label": "Roles and permissions",
       "description": "What each role can see and do"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Purchasing",
       "description": "Matching tolerances, over-receipt and expiry alerts"
+    },
+    "playbooks": {
+      "label": "Playbooks",
+      "description": "Task templates that add the same steps to every shipment they fit"
     },
     "holidays": {
       "label": "Business days and holidays",

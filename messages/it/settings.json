@@ -71,6 +71,10 @@
       "label": "Utenti",
       "description": "Inviti persone, modifichi ruoli e limiti di approvazione, disattivi"
     },
+    "outside-people": {
+      "label": "Persone esterne",
+      "description": "Spedizionieri doganali, trasportatori, acquirenti e fornitori con accesso al portale, e i loro caricamenti da rivedere"
+    },
     "roles": {
       "label": "Ruoli e permessi",
       "description": "Cosa può vedere e fare ogni ruolo"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Acquisti",
       "description": "Tolleranze di abbinamento, eccedenze di ricevimento e avvisi di scadenza"
+    },
+    "playbooks": {
+      "label": "Playbook",
+      "description": "Modelli di attività che aggiungono gli stessi passaggi a ogni spedizione adatta"
     },
     "holidays": {
       "label": "Giorni lavorativi e festivi",

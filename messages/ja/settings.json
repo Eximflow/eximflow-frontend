@@ -71,6 +71,10 @@
       "label": "ユーザー",
       "description": "メンバーの招待、役割と承認上限の変更、無効化"
     },
+    "outside-people": {
+      "label": "社外の担当者",
+      "description": "ポータルを使う通関業者、フォワーダー、バイヤー、サプライヤーと、確認待ちのアップロード"
+    },
     "roles": {
       "label": "役割と権限",
       "description": "各役割が閲覧と操作できる内容"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "購買",
       "description": "照合の許容範囲、過剰受領と期限切れの通知"
+    },
+    "playbooks": {
+      "label": "プレイブック",
+      "description": "対象の出荷すべてに同じ手順を追加するタスクのテンプレート"
     },
     "holidays": {
       "label": "営業日と休日",

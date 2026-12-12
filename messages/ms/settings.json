@@ -71,6 +71,10 @@
       "label": "Pengguna",
       "description": "Jemput orang, tukar peranan dan had kelulusan, nyahaktifkan"
     },
+    "outside-people": {
+      "label": "Orang luar",
+      "description": "Broker, penghantar kargo, pembeli dan pembekal yang mempunyai akses portal, serta muat naik mereka untuk disemak"
+    },
     "roles": {
       "label": "Peranan dan kebenaran",
       "description": "Apa yang boleh dilihat dan dilakukan oleh setiap peranan"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Perolehan",
       "description": "Toleransi padanan, amaran lebihan terima dan tarikh luput"
+    },
+    "playbooks": {
+      "label": "Pelan tindakan",
+      "description": "Templat tugas yang menambah langkah yang sama pada setiap penghantaran yang sesuai"
     },
     "holidays": {
       "label": "Hari perniagaan dan cuti",

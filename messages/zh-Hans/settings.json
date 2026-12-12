@@ -71,6 +71,10 @@
       "label": "用户",
       "description": "邀请人员、更改角色和审批限额、停用账户"
     },
+    "outside-people": {
+      "label": "外部人员",
+      "description": "可访问门户的报关行、货代、买家和供应商，以及待审核的上传文件"
+    },
     "roles": {
       "label": "角色与权限",
       "description": "每个角色可以查看和执行的内容"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "采购",
       "description": "匹配容差、超收和到期提醒"
+    },
+    "playbooks": {
+      "label": "操作手册",
+      "description": "为每个适用的货运添加相同步骤的任务模板"
     },
     "holidays": {
       "label": "工作日与节假日",

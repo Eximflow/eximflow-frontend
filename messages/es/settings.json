@@ -71,6 +71,10 @@
       "label": "Usuarios",
       "description": "Invita a personas, cambia roles y límites de aprobación, desactiva"
     },
+    "outside-people": {
+      "label": "Personas externas",
+      "description": "Despachantes de aduana, transitarios, compradores y proveedores con acceso al portal, y sus archivos por revisar"
+    },
     "roles": {
       "label": "Roles y permisos",
       "description": "Qué puede ver y hacer cada rol"
@@ -154,6 +158,10 @@
     "purchasing": {
       "label": "Compras",
       "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
+    "playbooks": {
+      "label": "Procedimientos",
+      "description": "Plantillas de tareas que añaden los mismos pasos a cada envío que corresponda"
     },
     "holidays": {
       "label": "Días hábiles y festivos",
