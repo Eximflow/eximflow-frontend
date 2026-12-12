@@ -318,10 +318,6 @@
       "count": "{count, plural, other {승인 #건}}",
       "overDay": "하루 이상 대기 {count}건"
     },
-    "alerts": {
-      "title": "알림",
-      "empty": "알림이 없습니다"
-    },
     "rates": {
       "title": "사용한 환율",
       "line": "{currency} {rate} ({date} 기준, {basis})",

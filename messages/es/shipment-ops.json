@@ -704,7 +704,6 @@
     "titleFor": "Lista de empaque · {ref}"
   },
   "ai": {
-    "readConfirmation": "Completar desde la confirmación",
     "readContainer": "Leer la orden de liberación",
     "readTicket": "Leer el ticket de báscula",
     "readBlDraft": "Leer el borrador de BL",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Revisar",
     "revised": "La lista de empaque volvió a borrador",
     "revisedBecause": "Revisada: {reason}",
+    "draftRows": "Sugerido por IA: {count, plural, one {# fila añadida} other {# filas añadidas}}. Revisa la línea de carga de cada fila y guarda.",
     "finalTitle": "Final · revisión {revision}",
     "finalBody": "El documento de la lista de empaque se redactó a partir de esta versión. Revísala con un motivo para modificarla.",
     "newTitle": "Una lista de empaque nueva",

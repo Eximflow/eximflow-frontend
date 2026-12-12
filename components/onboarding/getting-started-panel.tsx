@@ -8,8 +8,8 @@ import { useOnboarding, useSetChecklistDismissed } from "@/lib/api/onboarding/ho
 import { Button, IconButton } from "@/components/ui";
 import { IconCheck, IconClose, IconChevronRight } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
-import { useRun } from "@/components/settings/kit";
-import { useOnbT } from "./onboarding-screen";
+import { useRun } from "@/components/settings/use-run";
+import { useOnbT } from "./use-onb-t";
 
 export function GettingStartedPanel({ className, force }: { className?: string; force?: boolean }) {
   const { t, tx } = useOnbT();

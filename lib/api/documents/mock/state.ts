@@ -89,6 +89,7 @@ import type {
   ThresholdSet,
   UploadDocumentInput,
 } from "../types";
+import { checkLayoutShape, layoutAndSource, layoutOrSource, mockLayoutSchema, renderLayout } from "./layout";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
@@ -1752,7 +1753,13 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     if (!body.name?.trim()) throw mockError(422, "Give the template a name.", { field: "name" });
-    checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
+    // #333: the request shape is checked before anything else (the backend validates the body first); a layout writes the source, both or neither is refused.
+    checkLayoutShape(body.layout);
+    if (body.layout != null && body.source != null) throw layoutAndSource();
+    if (body.layout == null && body.source == null) throw layoutOrSource();
+    const made = body.layout != null ? renderLayout(body.layout, body.locale ?? "en") : null;
+    const source = made?.source ?? body.source ?? "";
+    checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
     const t: DocumentTemplate = {
       id: newId("template"),
       document_type_code: body.document_type_code,
@@ -1764,8 +1771,10 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
       is_active: body.is_active ?? true,
       letterhead_lines: body.letterhead_lines ?? [],
       logo_document_id: body.logo_document_id ?? null,
-      source: body.source ?? "",
-      source_generated: false,
+      source,
+      layout: made?.layout ?? null,
+      layout_version: made ? 1 : null,
+      source_generated: !!made,
       version: 1,
       created_at: now(),
       updated_at: now(),
@@ -1781,10 +1790,20 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
 
 export function updateTemplate(id: string, body: DocumentTemplateUpdate, ifMatch?: string): DocumentTemplate {
   require("settings:manage", "change templates");
+  checkLayoutShape(body.layout);
   const t = templateOf(id);
   checkIfMatch(t.version, ifMatch);
-  if (body.source !== undefined || body.letterhead_lines !== undefined) checkSource(t.document_type_code, body.source ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
-  for (const [k, v] of Object.entries(body)) {
+  // #333: a layout writes the source; a hand-written source (or `layout: null`) drops the layout.
+  const changes: Record<string, unknown> = { ...body };
+  if (body.layout != null) {
+    if (body.source != null) throw layoutAndSource();
+    const made = renderLayout(body.layout, t.locale);
+    Object.assign(changes, { source: made.source, layout: made.layout, layout_version: 1, source_generated: true });
+  } else if (body.source != null || "layout" in body) {
+    Object.assign(changes, { layout: null, layout_version: null, source_generated: false });
+  }
+  if (changes.source != null || body.letterhead_lines !== undefined) checkSource(t.document_type_code, (changes.source as string | undefined) ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
+  for (const [k, v] of Object.entries(changes)) {
     if (v === null && ["name", "source", "is_default", "is_active"].includes(k)) continue;
     if (v !== undefined) (t as unknown as Record<string, unknown>)[k] = v;
   }
@@ -1813,12 +1832,18 @@ export function restoreTemplate(id: string): DocumentTemplate {
   return structuredClone(t);
 }
 
+export const templateLayoutSchema = () => mockLayoutSchema();
+
 export function previewTemplate(body: TemplatePreviewRequest): string {
-  checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
+  checkLayoutShape(body.layout);
+  if (body.layout != null && body.source != null) throw layoutAndSource();
+  if (body.layout == null && body.source == null) throw layoutOrSource();
+  const source = body.layout != null ? renderLayout(body.layout, body.locale ?? "en").source : (body.source ?? "");
+  checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
   try {
-    return documentHtml(body.source ?? "", ctx, { draft: true });
+    return documentHtml(source, ctx, { draft: true });
   } catch (e) {
     // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
     // the mock shows a placeholder instead of an error the backend would not give.
@@ -1957,7 +1982,7 @@ export function listSets(shipmentId: string | null, cursor?: string | null, limi
 
 /** Item finality follows the documents (a document finalised after the set was saved counts as final). */
 function refreshSet(s: DocumentSet): DocumentSet {
-  // set reissue start: the flags come from itemFlags (it was `out_of_date: i.out_of_date ?? false`)
+  // set reissue start: the flags come from itemFlags
   s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at, ...itemFlags(i) }));
   // set reissue end
   return s;
@@ -1965,20 +1990,14 @@ function refreshSet(s: DocumentSet): DocumentSet {
 
 // set reissue start
 /**
- * MOCK divergence (declared): the backend derives `out_of_date` / `changed_fields` from the generated document on every
- * read (repositories/document_set.py). The mock stores the flag on the item when a seeded set is built and only
- * confirms it against the document, because deriving it for every set would flag the already-stale 0409-pl (draft set
- * 0409-lc) and 0402-ci (sent set 0402-lc) and change existing set tests. So those two stale documents are NOT badged
- * inside their sets here, and a stale document added to a new set is not badged either. Follow-up: derive, and update
- * the 0409/0402 expectations.
- *
- * An item is out of date only while it was saved that way (flags are set when a seeded set is built) and its issued,
- * current document still is: a reissued or edited-away document drops the flag. Uploaded documents never carry it.
+ * Item flags, derived the backend way (repositories/document_set.py `staleness_flags`, BE #1045): on every read an item is
+ * out of date only when its generated document is issued, current and itself out of date, and `changed_fields` is the
+ * document's list then and [] otherwise. Uploaded documents (no generated row) are never out of date.
  */
 function itemFlags(i: DocumentSetItem): { out_of_date: boolean; changed_fields: string[] } {
   const row = genOfDoc(i.document_id);
   const doc = state.docs.find((d) => d.id === i.document_id);
-  const out = !!i.out_of_date && !!row && row.gen.status === "issued" && !!row.gen.out_of_date && !!doc?.is_current;
+  const out = !!row && row.gen.status === "issued" && !!row.gen.out_of_date && !!doc?.is_current;
   return { out_of_date: out, changed_fields: out ? [...row!.gen.changed_fields] : [] };
 }
 
@@ -2048,7 +2067,7 @@ export function createSet(body: DocumentSetCreate, idempotencyKey?: string): Doc
     };
     state.sets.push(s);
     emit("document_set.created", "shipment", s.shipment_id, { document_set_id: s.id });
-    return structuredClone(s);
+    return structuredClone(refreshSet(s));
   });
 }
 
@@ -2061,13 +2080,7 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   // What the merged file shows: the name, purpose, LC and items. Changing any of them means merging again.
   let coverChanged = false;
   if (body.items) {
-    // set reissue start: an edit that keeps an item keeps its stored flag (see itemFlags)
-    const before = s.items;
-    s.items = itemsFrom(body.items, s.shipment_id).map((i) => {
-      const was = before.find((b) => b.document_id === i.document_id);
-      return was?.out_of_date ? { ...i, out_of_date: true } : i;
-    });
-    // set reissue end
+    s.items = itemsFrom(body.items, s.shipment_id);
     coverChanged = true;
   }
   if (body.name !== undefined && body.name.trim() && body.name.trim() !== s.name) coverChanged = true;
@@ -2086,7 +2099,7 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   s.version += 1;
   s.updated_at = now();
   emit("document_set.updated", "shipment", s.shipment_id, { document_set_id: s.id });
-  return structuredClone(s);
+  return structuredClone(refreshSet(s));
 }
 
 export function mergeSet(id: string, ifMatch?: string): DocumentSet {

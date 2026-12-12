@@ -32,7 +32,7 @@ async function makeSet(merge: boolean): Promise<DocumentSet> {
     shipment_id: ids.shipment("EXP-0421"),
     purpose: "buyer",
     recipient_party_id: ids.party("savanna"),
-    items: [{ document_id: ids.document("0421-ci"), originals: 3, copies: 1 }, { document_id: ids.document("0421-bl"), originals: 3 }, { document_id: ids.document("0421-pl"), copies: 2 }],
+    items: [{ document_id: ids.document("0421-ci"), originals: 3, copies: 1 }, { document_id: ids.document("0421-bl"), originals: 3 }, { document_id: ids.document("0421-sb"), copies: 2 }],
   });
   return merge ? documentsApi.mergeDocumentSet(set.id, { ifMatch: etagFor(set.version) }) : set;
 }

@@ -77,7 +77,12 @@
         "no_valid_hs_code": "Không tìm thấy mã HS hợp lệ",
         "hs_suggest_unavailable": "Hiện chưa thể gợi ý mã HS",
         "registration_type_unknown": "Không nhận ra loại đăng ký này cho quốc gia này",
-        "registration_invalid": "Đã tìm thấy, nhưng số không qua kiểm tra của quốc gia"
+        "registration_invalid": "Đã tìm thấy, nhưng số không qua kiểm tra của quốc gia",
+        "port_timezone_unknown": "Đã bỏ qua: chưa biết múi giờ của cảng",
+        "ambiguous_date": "Đã bỏ qua: ngày có thể đọc theo nhiều cách",
+        "no_shipment_line": "Không có dòng hàng khớp: hãy tự chọn",
+        "un_number_unknown": "Không tìm thấy số UN trong danh sách hàng nguy hiểm",
+        "document_type_unknown": "Không nhận ra loại chứng từ"
       },
       "source": {
         "description": "Chọn nguồn để soạn. Chỉ các trường trống được điền, và chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",
@@ -380,7 +385,28 @@
    "viewer": "Người xem"
   },
   "record": "Mã tham chiếu hoặc tên",
-  "recordHint": "Nhập mã tham chiếu như EXP-0418 hoặc một tên"
+  "recordHint": "Nhập mã tham chiếu như EXP-0418 hoặc một tên",
+  "packageGroup": {
+   "standard": "Chuẩn",
+   "custom": "Loại bao bì của bạn"
+  },
+  "packageArchived": "Loại bao bì đã lưu trữ",
+  "packageTooLong": "Quá dài để dùng trên bản ghi",
+  "place": {
+   "placeholder": "Tìm một địa điểm, hoặc tự nhập",
+   "empty": "Không tìm thấy địa điểm",
+   "error": "Không tìm được địa điểm. Bạn vẫn có thể tự nhập địa điểm.",
+   "groupCustom": "Địa điểm của bạn",
+   "groupUnlocode": "Địa điểm UN/LOCODE",
+   "use": "Dùng \"{text}\"",
+   "kind": {
+    "icd": "Cảng cạn (ICD)",
+    "cfs": "Trạm gom hàng container (CFS)",
+    "terminal": "Bến cảng tư nhân hoặc cầu tàu",
+    "warehouse": "Kho ngoại quan",
+    "border": "Cửa khẩu đường bộ"
+   }
+  }
  },
  "chart": {
   "category": "Danh mục",

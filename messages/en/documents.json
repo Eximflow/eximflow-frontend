@@ -1144,9 +1144,17 @@
       "byHand": "This template is written by hand: change its wording in the source below, or lay it out with blocks.",
       "edited": "The source was edited by hand after the designer saved it: change it below, or reopen the layout.",
       "standard": "This template is the EximFlow standard layout: change its wording in the source below, or lay it out with blocks.",
-      "empty": "Write the template below, or lay the page out with blocks."
+      "empty": "Write the template below, or lay the page out with blocks.",
+      "legacy": "This template was laid out in the earlier designer. Open it in the designer to convert it to a designer template."
     },
-    "checkedByPreview": "This template uses features the editor can’t check here. The preview below shows the result."
+    "checkedByPreview": "This template uses features the editor can’t check here. The preview below shows the result.",
+    "designed": "Designed",
+    "handEdit": {
+      "title": "Replace the designed layout with your edits?",
+      "body": "This template was laid out in the designer. Saving a hand-written source discards that layout, and the designer will offer to start again from the standard blocks.",
+      "confirm": "Save and discard the layout"
+    },
+    "sourceChangedElsewhere": "This template was changed elsewhere after you opened it. Your edits to the source are kept; saving may ask you to reload first."
   },
   "variants": {
     "title": "Buyer variants",
@@ -1418,7 +1426,19 @@
       "keepSource": "Keep the source and go back",
       "footnote": "Nothing changes until you save. Template settings keep the source editor for wording the designer can't express."
     },
-    "saveShort": "Save"
+    "saveShort": "Save",
+    "convert": {
+      "note": "This template was saved with the earlier designer, with its layout stored inside the source. Convert it to a designer template to keep the layout as data.",
+      "action": "Convert to a designer template"
+    },
+    "unknown": {
+      "badge": "No longer available",
+      "hint": "EximFlow no longer prints this value. It is removed when you save.",
+      "status": "{count, plural, one {# value is no longer available and will be removed} other {# values are no longer available and will be removed}} when you save",
+      "confirmTitle": "Remove values that are no longer available?",
+      "confirmBody": "These values can't be printed any more and are removed from the layout when you save: {names}.",
+      "confirm": "Remove and save"
+    }
   },
   "origin": {
     "title": "Certificates of origin",

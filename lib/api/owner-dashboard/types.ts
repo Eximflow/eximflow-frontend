@@ -19,7 +19,6 @@ export type ProceedsItem = Schema<"ProceedsItem">;
 export type ShipmentsAtRisk = Schema<"ShipmentsAtRisk">;
 export type AtRiskShipment = Schema<"AtRiskShipment">;
 export type ApprovalsBlock = Schema<"ApprovalsBlock">;
-export type DashboardAlert = Schema<"Alert">;
 export type FxRateUsed = Schema<"FxRateUsed">;
 
 export const PERIODS: readonly DashboardPeriod[] = ["month", "quarter", "year"];

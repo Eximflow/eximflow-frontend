@@ -6,9 +6,11 @@
   "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route.",
   "_portal_me": "/portal, /portal/purchase-orders/[id], /portal/shipments/[id] (demo_owner, demo_viewer): backend #834 (BE #182) added GET /portal/me for outside people; the smoke signs in as staff, so it answers 403 instead of the old 404. Expected until the smoke signs in as a portal person.",
   "_cases": "/cases/[id] (demo_owner, demo_viewer): new in FE #149; the demo seed has no cases yet, so the smoke has no sample and skips the route. Drop @skipped once the backend demo seed adds a case.",
-  "_ops_console": "/ops, /ops/insights, /ops/insights/[workspaceId] (demo_owner, demo_viewer): the platform console is EximFlow-staff only. The smoke backend has no staff organisation (STAFF_ORG_ID unset), so GET /ops/v1/me answers 403 operator_only and the gate shows the not-found page (@error); expected by design (FE #263, #426). The workspace id is a fixed sample: no workspace can be listed without staff. Covered with a staff session by tests/e2e/ops-insights.spec.ts (mock mode).",
+  "_ops_console": "/ops, /ops/insights, /ops/insights/[workspaceId], /ops/credits, /ops/credits/rates, /ops/signups, /ops/workspaces (demo_owner, demo_viewer): the platform console is EximFlow-staff only. The smoke signs in as workspace users and the smoke backend has no staff organisation, so GET /ops/v1/me answers 403 operator_only (backend resolve_operator: staff org, an active platform_operators row and a fresh step-up are all required) and the gate shows the not-found page (@error); expected by design (FE #263, #426; confirmed by the backend s18, 2026-12-12). /ops/workspaces/[workspaceId] and /ops/workspaces/[workspaceId]/credits are @skipped: no workspace can be listed without staff. Covered with a staff session by the ops e2e specs (mock mode). Smoke-testing them for real needs a seeded operator identity (env/seed task).",
   "_bom_dg": "/products/[id]/bom (demo_owner, demo_viewer): the demo seed has no bill of materials or dangerous-goods data, so GET /products/{id}/bom and /dangerous-goods answer a handled 404 (the adapters read it as 'none yet'); new in FE #43 (PRD-03). Expected until the seed adds them.",
   "_new_detail_routes": "/guarantees/[id], /returns/[id], /purchasing/job-work/[id] (demo_owner, demo_viewer): new in FE #146/#147/#148; the backend demo seed has no guarantee, return or job-work order yet (backend #979/#981 pending), so the smoke has no sample and skips the route. The viewer reads these lists fine (GET /bank-guarantees, /returns, /job-work-orders answer 200, empty), it is the empty seed, not a permission. Drop @skipped once the seed adds one.",
+  "_mcp_grants": "/settings/external-systems (demo_owner, demo_viewer where listed): GET /external-systems/mcp-grants is a // MOCK: endpoint not yet in openapi.json (lib/api/external-systems/api.ts), so the real backend answers 404. Remove the line when the backend adds it.",
+  "_onboarding_import": "/settings/data/onboarding-import/[id] (demo_owner, demo_viewer): the demo seed has no onboarding import, so the smoke has no sample and skips the route. Drop @skipped once the seed adds one.",
   "demo_owner": {
     "/ai/activity/[runId]": [
       "GET /api/v1/ai/runs/{id} 404"
@@ -48,6 +50,14 @@
       "GET /ops/v1/me 403",
       "@error"
     ],
+    "/ops/credits": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits/rates": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
     "/ops/insights": [
       "GET /ops/v1/me 403",
       "@error"
@@ -55,6 +65,20 @@
     "/ops/insights/[workspaceId]": [
       "GET /ops/v1/me 403",
       "@error"
+    ],
+    "/ops/signups": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces/[workspaceId]": [
+      "@skipped"
+    ],
+    "/ops/workspaces/[workspaceId]/credits": [
+      "@skipped"
     ],
     "/portal": [
       "GET /api/v1/portal/me 403"
@@ -117,9 +141,11 @@
     "/settings": [
       "GET /api/v1/workspace/deletion-request 404"
     ],
-    "/settings/billing": [
-      "GET /api/v1/billing 404",
-      "GET /api/v1/billing/invoices 404"
+    "/settings/data/onboarding-import/[id]": [
+      "@skipped"
+    ],
+    "/settings/external-systems": [
+      "GET /api/v1/external-systems/mcp-grants 404"
     ],
     "/settings/outside-people": [
       "GET /api/v1/portal-uploads 404"
@@ -179,6 +205,14 @@
       "GET /ops/v1/me 403",
       "@error"
     ],
+    "/ops/credits": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits/rates": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
     "/ops/insights": [
       "GET /ops/v1/me 403",
       "@error"
@@ -186,6 +220,20 @@
     "/ops/insights/[workspaceId]": [
       "GET /ops/v1/me 403",
       "@error"
+    ],
+    "/ops/signups": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces/[workspaceId]": [
+      "@skipped"
+    ],
+    "/ops/workspaces/[workspaceId]/credits": [
+      "@skipped"
     ],
     "/portal": [
       "GET /api/v1/portal/me 403"
@@ -255,6 +303,9 @@
     ],
     "/settings/data/import": [
       "GET /api/v1/imports/templates/parties 403"
+    ],
+    "/settings/data/onboarding-import/[id]": [
+      "@skipped"
     ],
     "/settings/templates/[type]/design": [
       "GET /api/v1/document-templates 403",

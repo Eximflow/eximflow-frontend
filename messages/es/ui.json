@@ -77,7 +77,12 @@
         "no_valid_hs_code": "No se encontró un código HS válido",
         "hs_suggest_unavailable": "La sugerencia de código HS no está disponible ahora",
         "registration_type_unknown": "Tipo de registro no reconocido para este país",
-        "registration_invalid": "Encontrado, pero el número no supera la comprobación del país"
+        "registration_invalid": "Encontrado, pero el número no supera la comprobación del país",
+        "port_timezone_unknown": "Omitido: se desconoce la zona horaria del puerto",
+        "ambiguous_date": "Omitido: la fecha se puede interpretar de más de una forma",
+        "no_shipment_line": "Ninguna línea de carga coincide: elige una tú",
+        "un_number_unknown": "Número ONU no encontrado en la lista de mercancías peligrosas",
+        "document_type_unknown": "Tipo de documento no reconocido"
       },
       "source": {
         "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",
@@ -380,7 +385,28 @@
       "viewer": "Lector"
     },
     "record": "Referencia o nombre",
-    "recordHint": "Escribe una referencia como EXP-0418 o un nombre"
+    "recordHint": "Escribe una referencia como EXP-0418 o un nombre",
+    "packageGroup": {
+      "standard": "Estándar",
+      "custom": "Tus tipos de bulto"
+    },
+    "packageArchived": "Tipo de bulto archivado",
+    "packageTooLong": "Demasiado largo para usarlo en registros",
+    "place": {
+      "placeholder": "Busca un lugar o escríbelo",
+      "empty": "No se encontró ningún lugar",
+      "error": "No se pudo buscar lugares. Aun así puedes escribir el lugar.",
+      "groupCustom": "Tus lugares",
+      "groupUnlocode": "Ubicaciones UN/LOCODE",
+      "use": "Usar «{text}»",
+      "kind": {
+        "icd": "Depósito interior de contenedores",
+        "cfs": "Estación de carga de contenedores",
+        "terminal": "Terminal o muelle privado",
+        "warehouse": "Depósito aduanero",
+        "border": "Paso fronterizo terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Categoría",

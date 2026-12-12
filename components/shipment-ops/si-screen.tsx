@@ -31,7 +31,7 @@ import { BL_FORMS } from "@/lib/api/transport-documents";
 import { FocusBar, type SaveState } from "@/components/shell/focus-shell";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { ErrorPanel, FormSkeleton } from "@/components/patterns";
-import { Button, Callout, Checkbox, DateTimeInput, Drawer, NumberInput, Segmented, Select, TextInput, Textarea, Tooltip, useToast } from "@/components/ui";
+import { Button, Callout, Checkbox, DateTimeInput, Drawer, NumberInput, PlacePicker, Segmented, Select, TextInput, Textarea, Tooltip, useToast } from "@/components/ui";
 import paper from "@/components/ui/documents/paper.module.css";
 import { IconLock, IconSend } from "@/components/ui/icons";
 import { ZonedTime, errorCode, errorDetails, useOpsErrorText, useOpsT, type OpsT, qty, trimZeros, useOpsCanWrite, isShipmentClosed, ClosedNotice } from "./shared";
@@ -276,8 +276,8 @@ function Si({ facts }: { facts: ShipmentFacts }) {
                     <Fact label={t("si.pod")} value={si.port_of_discharge} />
                   </dl>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <TextInput label={t("si.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} error={fieldErrors.place_of_receipt} disabled={readOnly} optional />
-                    <TextInput label={t("si.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} error={fieldErrors.place_of_delivery} disabled={readOnly} optional />
+                    <PlacePicker label={t("si.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} error={fieldErrors.place_of_receipt} disabled={readOnly} optional />
+                    <PlacePicker label={t("si.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} error={fieldErrors.place_of_delivery} disabled={readOnly} optional />
                   </div>
                 </Section>
 

@@ -292,6 +292,8 @@
     "actionsFor": "Acciones de {name}",
     "showArchived": "Mostrar archivadas",
     "fromFact": "De un dato aprendido",
+    "draftTooLong": "Más largo de lo que admite el campo ({max} caracteres), por eso no está marcado. Acórtalo antes de guardar.",
+    "draftOverLimit": "Supera el límite de {max}, por eso no está marcado. Revísalo antes de guardar.",
     "hasRule": "tiene una regla",
     "emptyTitle": "No hay reglas de documentos",
     "emptyBody": "Añade lo que necesita este cliente, por ejemplo un certificado de origen legalizado o su redacción en la factura.",

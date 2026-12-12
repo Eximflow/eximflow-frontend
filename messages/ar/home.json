@@ -318,10 +318,6 @@
       "count": "{count, plural, one {موافقة واحدة} two {موافقتان} few {# موافقات} many {# موافقة} other {# موافقة}}",
       "overDay": "{count} تنتظر أكثر من يوم"
     },
-    "alerts": {
-      "title": "التنبيهات",
-      "empty": "لا تنبيهات"
-    },
     "rates": {
       "title": "الأسعار المستخدمة",
       "line": "{currency} {rate} (بتاريخ {date}، {basis})",
