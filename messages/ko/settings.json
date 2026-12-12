@@ -193,6 +193,7 @@
     "address": "등록 주소",
     "addressMeta": "모든 문서에 인쇄됨",
     "editAddress": "등록 주소 수정",
+    "draftElsewhere": "{fields}: 여기에는 적용되지 않았습니다. “{where}”을(를) 열어 거기서 초안을 작성하세요.",
     "money": "금액 및 시간",
     "moneyMeta": "기준 통화, 회계연도, 시간대",
     "editMoney": "금액 및 시간 수정",

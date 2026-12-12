@@ -193,6 +193,7 @@
     "address": "Domicilio social",
     "addressMeta": "Se imprime en todos los documentos",
     "editAddress": "Editar domicilio social",
+    "draftElsewhere": "{fields}: no se aplicó aquí. Abre «{where}» y redacta allí.",
     "money": "Dinero y tiempo",
     "moneyMeta": "Moneda base, ejercicio fiscal, zona horaria",
     "editMoney": "Editar dinero y tiempo",

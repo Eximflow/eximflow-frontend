@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/core/errors";
 import { callOp, hasMockOp } from "@/lib/api/core/ops";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
-import { formatChange, formatCredits, pluralCount, resetDate, setCreditsScenario, shareOf } from "@/lib/api/credits";
+import { formatChange, formatCredits, pausedReasonKey, pluralCount, resetDate, setCreditsScenario, shareOf } from "@/lib/api/credits";
 
 const OPS = ["get_credits", "list_credit_ledger", "get_credit_status", "request_credits", "get_credit_request"] as const;
 
@@ -138,5 +138,28 @@ describe("credits mock handlers", () => {
     const credits = o.by_feature.map((f) => Number(f.credits));
     expect(credits).toEqual([...credits].sort((x, y) => y - x));
     expect(o.rates.find((r) => r.meter === "document_pages_read")?.unit_label).toBe("page");
+  });
+});
+
+describe("paused reason (#529)", () => {
+  const REASONS = ["allowance_exhausted", "credits_exhausted", "credits_cap_reached", "ai_off_for_deployment", "feature_off_for_deployment", "ai_off_for_workspace", "feature_off_for_workspace", "shadow_for_deployment", "shadow_for_workspace", "shadow_unsupported", "platform_override"];
+  it("maps every reason to its own key; on, null and unknown have none", () => {
+    expect(new Set(REASONS.map(pausedReasonKey)).size).toBe(REASONS.length);
+    for (const r of REASONS) expect(pausedReasonKey(r)).toBe(r === "credits_exhausted" ? "credits.paused" : `credits.pausedFor.${r}`);
+    for (const r of ["on", null, undefined, "", "brand_new"]) expect(pausedReasonKey(r)).toBeNull();
+  });
+  it("mock sends a reason only on the paused demo state", async () => {
+    setCreditsScenario("exhausted");
+    expect((await callOp("get_credit_status")).paused_reason).toBe("credits_exhausted");
+    expect((await callOp("get_credits")).paused_reason).toBe("credits_exhausted");
+    for (const s of ["ok", "low", "exhausted_continues", "not_metered"] as const) {
+      setCreditsScenario(s);
+      expect((await callOp("get_credit_status")).paused_reason).toBeNull();
+    }
+  });
+  it("http passes the field through unchanged, like the mock", async () => {
+    setApiMode("http");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ state: "exhausted", balance: "0.0000", cycle_started_at: null, cycle_credited: null, open_request: null, pauses_at_zero: true, paused_reason: "credits_cap_reached" }), { status: 200, headers: { "content-type": "application/json" } })));
+    expect((await callOp("get_credit_status")).paused_reason).toBe("credits_cap_reached");
   });
 });

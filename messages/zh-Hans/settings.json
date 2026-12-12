@@ -193,6 +193,7 @@
     "address": "注册地址",
     "addressMeta": "印在每份单证上",
     "editAddress": "编辑注册地址",
+    "draftElsewhere": "{fields}：未应用到此处。请打开“{where}”，在那里起草。",
     "money": "货币与时间",
     "moneyMeta": "本位币、财年、时区",
     "editMoney": "编辑货币与时间",

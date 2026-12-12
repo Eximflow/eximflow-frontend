@@ -46,7 +46,7 @@ export function rateCard(): Overview["rates"] {
 
 export function overviewFor(s: CreditsScenario, open: Schema<"CreditRequestSummary"> | null): Overview {
   if (s === "not_metered") {
-    return { state: "not_metered", balance: null, cycle_started_at: null, cycle_credited: null, open_request: null, pauses_at_zero: false, used_this_cycle: d4(0), unfunded_this_cycle: d4(0), by_meter: [], by_feature: [], rates: rateCard() };
+    return { state: "not_metered", balance: null, cycle_started_at: null, cycle_credited: null, open_request: null, pauses_at_zero: false, paused_reason: null, used_this_cycle: d4(0), unfunded_this_cycle: d4(0), by_meter: [], by_feature: [], rates: rateCard() };
   }
   const used = USED[s];
   const k = used / BASE_USED;
@@ -59,6 +59,8 @@ export function overviewFor(s: CreditsScenario, open: Schema<"CreditRequestSumma
     cycle_credited: d4(MONTHLY_GRANT),
     open_request: open,
     pauses_at_zero: s !== "exhausted_continues",
+    // Paused for credits on the demo exhausted state; `exhausted_continues` keeps running, so nothing is paused.
+    paused_reason: s === "exhausted" ? "credits_exhausted" : null,
     used_this_cycle: d4(used),
     unfunded_this_cycle: d4(0),
     by_meter,

@@ -72,7 +72,11 @@
         "no_list_price": "Nessun prezzo di listino applicabile",
         "tax_id_invalid": "Trovato, ma non supera il controllo dell'iscrizione",
         "supplier_required": "Nessun fornitore ancora scelto",
-        "no_cost_price": "Nessun prezzo di costo sull’ordine di vendita"
+        "no_cost_price": "Nessun prezzo di costo sull’ordine di vendita",
+        "no_valid_hs_code": "Nessun codice HS valido trovato",
+        "hs_suggest_unavailable": "Suggerimento del codice HS non disponibile al momento",
+        "registration_type_unknown": "Tipo di iscrizione non riconosciuto per questo paese",
+        "registration_invalid": "Trovato, ma il numero non supera il controllo del paese"
       },
       "source": {
         "description": "Scelga da cosa redigere. Vengono compilati solo i campi vuoti, e non si salva nulla finché non salva il modulo.",

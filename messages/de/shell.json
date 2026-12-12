@@ -356,6 +356,18 @@
     "seeUsage": "Nutzung ansehen",
     "askMore": "Mehr anfragen",
     "paused": "Die KI pausiert: Die Credits dieses Monats sind aufgebraucht. Sie können von Hand weiterarbeiten.",
+    "pausedFor": {
+      "allowance_exhausted": "Einige KI-Funktionen pausieren: Das in diesem Monat dafür enthaltene Kontingent ist aufgebraucht. Sie können von Hand weiterarbeiten.",
+      "credits_cap_reached": "Die KI pausiert: Ihr Workspace hat sein monatliches Credit-Limit erreicht. Sie können von Hand weiterarbeiten.",
+      "ai_off_for_deployment": "Die KI ist für diese EximFlow-Installation ausgeschaltet. Sie können von Hand weiterarbeiten.",
+      "feature_off_for_deployment": "Diese KI-Funktion ist für diese EximFlow-Installation ausgeschaltet. Sie können von Hand weiterarbeiten.",
+      "ai_off_for_workspace": "Die KI ist für diesen Workspace ausgeschaltet. Sie können von Hand weiterarbeiten.",
+      "feature_off_for_workspace": "Diese KI-Funktion ist für diesen Workspace ausgeschaltet. Sie können von Hand weiterarbeiten.",
+      "shadow_for_deployment": "Die KI läuft vorerst nur im Hintergrund; ihre Ergebnisse werden noch nicht angezeigt. Sie können von Hand weiterarbeiten.",
+      "shadow_for_workspace": "Die KI läuft vorerst nur im Hintergrund; ihre Ergebnisse werden noch nicht angezeigt. Sie können von Hand weiterarbeiten.",
+      "shadow_unsupported": "Die KI pausiert: Diese Funktion kann noch nicht im reinen Beobachtungsmodus laufen. Sie können von Hand weiterarbeiten.",
+      "platform_override": "Die KI wurde für diesen Workspace vom EximFlow-Team pausiert. Sie können von Hand weiterarbeiten."
+    },
     "requestMore": "Mehr Credits anfragen",
     "requestSent": "Anfrage gesendet, wartet auf Prüfung",
     "dismiss": "Diesen Hinweis schließen"

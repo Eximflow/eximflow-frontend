@@ -193,6 +193,7 @@
     "address": "Sede legale",
     "addressMeta": "Riportata su ogni documento",
     "editAddress": "Modifica sede legale",
+    "draftElsewhere": "{fields}: non applicato qui. Apri «{where}» e redigi lì.",
     "money": "Denaro e tempo",
     "moneyMeta": "Valuta di base, esercizio finanziario, fuso orario",
     "editMoney": "Modifica denaro e tempo",

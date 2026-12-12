@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "عُكست بإشعار دائن على الفاتورة {invoice}",
+      "credit_note_ref": "عُكست بإشعار دائن {number}",
       "credit_note_changed": "تغيّر الإشعار الدائن على الفاتورة {invoice}",
       "invoice_cancelled": "عُكست: أُلغيت الفاتورة {invoice}",
       "allocation_reversed": "عُكست: جرى التراجع عن إيصال على الفاتورة {invoice}",

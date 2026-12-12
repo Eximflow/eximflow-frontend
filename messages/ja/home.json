@@ -327,6 +327,26 @@
       "line": "{currency} {rate}（{date}時点、{basis}）",
       "none": "換算は不要でした。すべての金額が {base} です。",
       "missing": "{currencies} の登録レートがありません。これらの金額は換算されません。"
+    },
+    "profit": {
+      "title": "出荷ごとの利益",
+      "loading": "出荷ごとの利益を読み込み中",
+      "revenue": "売上",
+      "margin": "実績の利益率",
+      "marginPct": "利益率 %",
+      "counts": "{shipments, plural, other {# 件の出荷}} · 暫定 {provisional} 件",
+      "provisional": "暫定",
+      "best": "利益が大きい出荷",
+      "worst": "利益が小さい出荷",
+      "hiddenList": "出荷の金額はあなたの権限では表示されません",
+      "excluded": "{count} 件は対象外（売上が未計上、またはレートがありません）",
+      "truncated": "直近200件の出荷を表示しています",
+      "shipments": "{shipments, plural, other {# 件の出荷}}",
+      "empty": {
+        "month": "今月に請求済みの出荷はありません",
+        "quarter": "今四半期に請求済みの出荷はありません",
+        "year": "今年度に請求済みの出荷はありません"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,7 +380,37 @@
     "notConverted": "未換算",
     "record": "レコードを開く",
     "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
-    "listLabel": "危険にさらされている項目"
+    "listLabel": "危険にさらされている項目",
+    "ai": {
+      "orderLabel": "並び順",
+      "orderDefault": "金額の大きい順",
+      "orderAi": "重要度の高い順",
+      "rankedBy": "AIが並べ替え {when}",
+      "suggestedBy": "AIの提案",
+      "fromTemplate": "テンプレートから作成",
+      "draftNext": "次の対応を下書き",
+      "draftTitle": "次の対応を下書きする",
+      "draftDescription": "EximFlowがメッセージを作成します。メッセージは承認で待機し、誰かが承認するまで何も送信されません。",
+      "recipient": "送付先",
+      "recipientPlaceholder": "宛先を選択",
+      "channel": "チャネル",
+      "channelEmail": "メール",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "連絡先",
+      "contactAny": "このチャネルの最初の連絡先",
+      "note": "メッセージへのメモ",
+      "noteCount": "{max}文字中{count}文字",
+      "submit": "承認用に下書き",
+      "cancel": "キャンセル",
+      "drafted": "承認で下書きを待機中",
+      "openApprovals": "開く",
+      "noContact": "この取引先には{channel}の連絡先がありません",
+      "noContactAddress": "この連絡先には{channel}のアドレスがありません",
+      "partyUnavailable": "この取引先は下書きに使えません。別の取引先を選んでください。",
+      "noLongerAtRisk": "この項目はもうリスクの対象ではありません",
+      "noPermission": "次の対応を下書きするには、財務記録を編集する権限が必要です。",
+      "failed": "下書きを作成できませんでした。もう一度お試しください。"
+    }
   },
   "alerts": {
     "title": "アラート",

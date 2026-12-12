@@ -72,7 +72,11 @@
         "no_list_price": "No se aplica ningún precio de lista",
         "tax_id_invalid": "Encontrado, pero no supera la comprobación del registro",
         "supplier_required": "Aún no se ha elegido un proveedor",
-        "no_cost_price": "El pedido de venta no tiene precio de costo"
+        "no_cost_price": "El pedido de venta no tiene precio de costo",
+        "no_valid_hs_code": "No se encontró un código HS válido",
+        "hs_suggest_unavailable": "La sugerencia de código HS no está disponible ahora",
+        "registration_type_unknown": "Tipo de registro no reconocido para este país",
+        "registration_invalid": "Encontrado, pero el número no supera la comprobación del país"
       },
       "source": {
         "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",

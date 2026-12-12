@@ -72,7 +72,11 @@
         "no_list_price": "No list price applies",
         "tax_id_invalid": "Found, but it fails the registration check",
         "supplier_required": "No supplier chosen yet",
-        "no_cost_price": "No cost price on the sales order"
+        "no_cost_price": "No cost price on the sales order",
+        "no_valid_hs_code": "No valid HS code found",
+        "hs_suggest_unavailable": "HS suggestion unavailable right now",
+        "registration_type_unknown": "Registration type not recognised for this country",
+        "registration_invalid": "Found, but the number fails the country’s check"
       },
       "source": {
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",

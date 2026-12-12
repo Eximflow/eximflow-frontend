@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "กลับรายการด้วยใบลดหนี้ของใบแจ้งหนี้ {invoice}",
+      "credit_note_ref": "กลับรายการด้วยใบลดหนี้ {number}",
       "credit_note_changed": "ใบลดหนี้ของใบแจ้งหนี้ {invoice} มีการเปลี่ยนแปลง",
       "invoice_cancelled": "กลับรายการ: ใบแจ้งหนี้ {invoice} ถูกยกเลิก",
       "allocation_reversed": "กลับรายการ: การรับเงินของใบแจ้งหนี้ {invoice} ถูกย้อนกลับ",

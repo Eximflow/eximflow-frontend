@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (بتاريخ {date}، {basis})",
       "none": "لم يلزم أي تحويل؛ كل المبالغ بعملة {base}.",
       "missing": "لا يوجد سعر صرف مسجّل لـ {currencies}: هذه المبالغ لم تُحوَّل."
+    },
+    "profit": {
+      "title": "ربح الشحنات",
+      "loading": "جارٍ تحميل ربح الشحنات",
+      "revenue": "الإيرادات",
+      "margin": "الهامش الفعلي",
+      "marginPct": "الهامش %",
+      "counts": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}} · {provisional} مؤقتة",
+      "provisional": "مؤقت",
+      "best": "أفضل الشحنات",
+      "worst": "أضعف الشحنات",
+      "hiddenList": "مبالغ الشحنات مخفية عن دورك",
+      "excluded": "{count} مستبعدة (لا إيرادات بعد أو سعر صرف ناقص)",
+      "truncated": "عرض أحدث 200 شحنة",
+      "shipments": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}}",
+      "empty": {
+        "month": "لا توجد شحنات مفوترة هذا الشهر",
+        "quarter": "لا توجد شحنات مفوترة هذا الربع",
+        "year": "لا توجد شحنات مفوترة هذه السنة المالية"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,7 +380,37 @@
     "notConverted": "غير محوَّل",
     "record": "فتح السجل",
     "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
-    "listLabel": "عناصر معرّضة للخطر"
+    "listLabel": "عناصر معرّضة للخطر",
+    "ai": {
+      "orderLabel": "الترتيب",
+      "orderDefault": "الأكبر مبلغًا أولًا",
+      "orderAi": "الأهم أولًا",
+      "rankedBy": "رتّبه الذكاء الاصطناعي {when}",
+      "suggestedBy": "اقتراح من الذكاء الاصطناعي",
+      "fromTemplate": "صيغت من قالب",
+      "draftNext": "صياغة الخطوة التالية",
+      "draftTitle": "صياغة الخطوة التالية",
+      "draftDescription": "يكتب EximFlow الرسالة. تنتظر في الموافقات ولا يُرسَل شيء حتى يوافق عليها شخص ما.",
+      "recipient": "المستلم",
+      "recipientPlaceholder": "اختر الجهة التي ستصلها الرسالة",
+      "channel": "القناة",
+      "channelEmail": "البريد الإلكتروني",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "جهة الاتصال",
+      "contactAny": "أول جهة اتصال بهذه القناة",
+      "note": "ملاحظة للرسالة",
+      "noteCount": "{count} من {max} حرفًا",
+      "submit": "صياغة للموافقة",
+      "cancel": "إلغاء",
+      "drafted": "المسودة بانتظار الموافقات",
+      "openApprovals": "افتح",
+      "noContact": "ليس لهذا الطرف جهة اتصال عبر {channel}",
+      "noContactAddress": "ليس لجهة الاتصال هذه عنوان {channel}",
+      "partyUnavailable": "لا يمكن استخدام هذا الطرف للمسودة. اختر طرفًا آخر.",
+      "noLongerAtRisk": "لم يعد هذا البند معرّضًا للخطر",
+      "noPermission": "تحتاج إلى صلاحية تعديل السجلات المالية لصياغة الخطوة التالية.",
+      "failed": "تعذّرت صياغة المسودة. حاول مرة أخرى."
+    }
   },
   "alerts": {
     "title": "التنبيهات",
