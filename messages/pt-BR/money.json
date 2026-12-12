@@ -271,7 +271,12 @@
     "undoConfirm": "Desfazer vínculo",
     "undoneToast": "Vínculo com {invoice} desfeito",
     "forwardTitle": "Cobertura por contrato a termo",
-    "forwardAtRate": "à taxa de {rate}"
+    "forwardAtRate": "à taxa de {rate}",
+    "draft": {
+      "button": "Rascunhar nota de crédito",
+      "nothingOutstanding": "Esta fatura não tem saldo em aberto, então não há pagamento a menor para creditar.",
+      "openMatching": "Abrir a vinculação do recebimento"
+    }
   },
   "allocate": {
     "title": "Vincular pagamento",

@@ -271,7 +271,12 @@
     "undoConfirm": "Eşleştirmeyi geri al",
     "undoneToast": "{invoice} eşleştirmesi geri alındı",
     "forwardTitle": "Vadeli döviz teminatı",
-    "forwardAtRate": "{rate} kurundan"
+    "forwardAtRate": "{rate} kurundan",
+    "draft": {
+      "button": "Alacak dekontu taslağı hazırla",
+      "nothingOutstanding": "Bu faturada ödenmemiş tutar yok, bu yüzden alacak kaydedilecek eksik ödeme bulunmuyor.",
+      "openMatching": "Tahsilat eşleştirmesini aç"
+    }
   },
   "allocate": {
     "title": "Ödemeyi eşleştir",

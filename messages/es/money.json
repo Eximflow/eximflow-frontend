@@ -271,7 +271,12 @@
     "undoConfirm": "Deshacer conciliación",
     "undoneToast": "Se deshizo la conciliación con {invoice}",
     "forwardTitle": "Cobertura de contratos a plazo",
-    "forwardAtRate": "a {rate}"
+    "forwardAtRate": "a {rate}",
+    "draft": {
+      "button": "Redactar nota de crédito",
+      "nothingOutstanding": "Esta factura no tiene saldo pendiente, así que no hay pago corto que acreditar.",
+      "openMatching": "Abrir la conciliación del cobro"
+    }
   },
   "allocate": {
     "title": "Conciliar cobro",

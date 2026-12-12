@@ -271,7 +271,12 @@
     "undoConfirm": "照合を取り消す",
     "undoneToast": "{invoice}への照合を取り消しました",
     "forwardTitle": "為替予約によるカバー",
-    "forwardAtRate": "レート {rate}"
+    "forwardAtRate": "レート {rate}",
+    "draft": {
+      "button": "クレジットノートを下書き",
+      "nothingOutstanding": "この請求書には未収額がないため、クレジットの対象となる不足入金はありません。",
+      "openMatching": "入金の照合を開く"
+    }
   },
   "allocate": {
     "title": "入金を照合",

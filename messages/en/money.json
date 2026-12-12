@@ -271,7 +271,12 @@
     "undoConfirm": "Undo match",
     "undoneToast": "Match to {invoice} undone",
     "forwardTitle": "Forward contract cover",
-    "forwardAtRate": "at {rate}"
+    "forwardAtRate": "at {rate}",
+    "draft": {
+      "button": "Draft credit note",
+      "nothingOutstanding": "This invoice has nothing outstanding, so there is no short payment to credit.",
+      "openMatching": "Open receipt matching"
+    }
   },
   "allocate": {
     "title": "Match payment",

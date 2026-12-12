@@ -3,6 +3,12 @@
 // QUO-03 Cost sheet — cost each line, add cost elements by basis, FX and the pack's incentives, see the Incoterm
 // ladder EXW → DDP live (exact port of the server's costing), solve the price from a margin, apply to the draft.
 import { useMemo, useState } from "react";
+// --- draft with AI part 2
+import { useFormDraft } from "@/components/ai";
+import { useUiT } from "@/components/ui/i18n";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { applyCostSheetDraft, costSheetCurrent } from "./cost-sheet-draft";
+// --- end draft with AI part 2
 import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -154,10 +160,40 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
   const setEl = (k: string, patch: Partial<ElementState>) => setSt((x) => ({ ...x, elements: x.elements.map((e) => (e.key === k ? { ...e, ...patch } : e)) }));
   const used = new Set(st.elements.map((e) => e.code));
 
+  // --- draft with AI part 2
+  const ui = useUiT();
+  const draftOutcome = useDraftOutcome();
+  // Rows the draft could not match to a quotation line, and costs it read from the source: marked until the person edits them.
+  const [pick, setPick] = useState<readonly number[]>([]);
+  const [sourced, setSourced] = useState<readonly string[]>([]);
+  const draft = useFormDraft({
+    kind: "cost_sheet",
+    subject: { type: "quotation", id: q.id },
+    outcome: draftOutcome,
+    current: () => costSheetCurrent(st),
+    apply: (fields, d) => {
+      const r = applyCostSheetDraft(st, fields, d);
+      if (r.applied.length) {
+        setSt(r.state);
+        setPick((p) => [...new Set([...p, ...r.marks.pick])]);
+        setSourced((p) => [...new Set([...p, ...r.marks.fromSource])]);
+      }
+      return r.applied;
+    },
+  });
+  const edited = (i: number, field: string) => {
+    setPick((p) => p.filter((x) => x !== i));
+    setSourced((p) => p.filter((x) => x !== `${i}.${field}`));
+  };
+  const fromSource = (i: number, field: string) => (sourced.includes(`${i}.${field}`) ? <span className="text-warn-ink">{ui("ai.draft.fromSourceNote")}</span> : undefined);
+  // --- end draft with AI part 2
+
   const run = async (apply: boolean) => {
     setError(null);
     try {
-      const saved = await save.mutateAsync({ body: toPut(st, apply), sheetVersion: version });
+      const body = toPut(st, apply);
+      const saved = await save.mutateAsync({ body, sheetVersion: version });
+      draftOutcome.saved(body); // draft with AI part 2
       setVersion(saved.version);
       toast(apply ? t("costing.applied", { ref: q.ref }) : t("costing.saved"), { tone: "ok" });
     } catch (err) {
@@ -170,12 +206,19 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
 
   return (
     <div className="flex flex-col gap-5" data-testid="cost-sheet">
+      {draft.element /* draft with AI part 2 */}
       {!sheet.exists && <Banner tone="info">{t("empty.costSheet")}</Banner>}
       <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-5">
           <section className="rounded-card border border-hairline bg-panel">
-            <header className="border-b border-line-soft px-4 py-2.5 md:px-5">
+            <header className="flex flex-wrap items-center justify-between gap-2 border-b border-line-soft px-4 py-2.5 md:px-5">
               <h2 className="m-0 text-[14px] font-semibold">{t("costing.lineCosts")}</h2>
+              {/* draft with AI part 2 */}
+              {editable && draft.available && (
+                <Button variant="ai" size="sm" className="max-md:min-h-11" onClick={draft.open} loading={draft.pending}>
+                  {ui("ai.draft.button")}
+                </Button>
+              )}
             </header>
             <ol className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
               {st.lines.map((l, i) => (
@@ -183,10 +226,16 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
                   <span className="text-[13px] font-medium">
                     {l.line_no}. {l.description} <span className="font-normal text-ink-4">· {l.quantity} {l.unit}</span>
                   </span>
+                  {/* draft with AI part 2 */}
+                  {pick.includes(i) && (
+                    <p role="note" className="m-0 text-[12.5px] text-warn-ink">
+                      {t("costing.draft.pickLine")}
+                    </p>
+                  )}
                   <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-                    <NumberInput label={t("costing.unitCost")} value={l.unit_cost} onChange={(v) => setLine(i, { unit_cost: v })} scale={4} min="0" disabled={!editable} suffix={l.cost_currency || currency} />
-                    <TextInput label={t("costing.costCurrency")} value={l.cost_currency} onChange={(v) => setLine(i, { cost_currency: v.toUpperCase().slice(0, 3) })} placeholder={currency} disabled={!editable} mono />
-                    <NumberInput label={t("costing.packingPerUnit")} value={l.packing_cost} onChange={(v) => setLine(i, { packing_cost: v })} scale={4} min="0" disabled={!editable} />
+                    <NumberInput label={t("costing.unitCost")} value={l.unit_cost} onChange={(v) => { edited(i, "unit_cost"); setLine(i, { unit_cost: v }); }} scale={4} min="0" disabled={!editable} suffix={l.cost_currency || currency} hint={fromSource(i, "unit_cost")} />
+                    <TextInput label={t("costing.costCurrency")} value={l.cost_currency} onChange={(v) => { edited(i, "cost_currency"); setLine(i, { cost_currency: v.toUpperCase().slice(0, 3) }); }} placeholder={currency} disabled={!editable} mono />
+                    <NumberInput label={t("costing.packingPerUnit")} value={l.packing_cost} onChange={(v) => { edited(i, "packing_cost"); setLine(i, { packing_cost: v }); }} scale={4} min="0" disabled={!editable} hint={fromSource(i, "packing_cost")} />
                     <NumberInput label={t("costing.targetPrice")} value={l.target_unit_price} onChange={(v) => setLine(i, { target_unit_price: v })} scale={4} min="0" disabled={!editable} suffix={currency} />
                   </div>
                 </li>

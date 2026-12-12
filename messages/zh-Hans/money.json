@@ -271,7 +271,12 @@
     "undoConfirm": "撤销匹配",
     "undoneToast": "已撤销与 {invoice} 的匹配",
     "forwardTitle": "远期合约覆盖",
-    "forwardAtRate": "汇率 {rate}"
+    "forwardAtRate": "汇率 {rate}",
+    "draft": {
+      "button": "起草贷项通知单",
+      "nothingOutstanding": "该发票没有未收款项，因此没有可冲减的少付款。",
+      "openMatching": "打开收款匹配"
+    }
   },
   "allocate": {
     "title": "匹配付款",

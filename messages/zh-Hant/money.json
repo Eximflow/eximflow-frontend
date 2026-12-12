@@ -271,7 +271,12 @@
     "undoConfirm": "撤銷配對",
     "undoneToast": "已撤銷與{invoice}的配對",
     "forwardTitle": "遠期合約保障",
-    "forwardAtRate": "以 {rate}"
+    "forwardAtRate": "以 {rate}",
+    "draft": {
+      "button": "擬稿貸項通知書",
+      "nothingOutstanding": "該發票沒有未收款項，因此沒有可沖減的短付款。",
+      "openMatching": "開啟收款配對"
+    }
   },
   "allocate": {
     "title": "配對付款",

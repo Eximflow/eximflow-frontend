@@ -271,7 +271,12 @@
     "undoConfirm": "Zuordnung rückgängig machen",
     "undoneToast": "Zuordnung zu {invoice} rückgängig gemacht",
     "forwardTitle": "Devisentermingeschäft",
-    "forwardAtRate": "zu {rate}"
+    "forwardAtRate": "zu {rate}",
+    "draft": {
+      "button": "Gutschriftanzeige entwerfen",
+      "nothingOutstanding": "Auf dieser Rechnung ist nichts offen, daher gibt es keine Minderzahlung gutzuschreiben.",
+      "openMatching": "Zuordnung des Zahlungseingangs öffnen"
+    }
   },
   "allocate": {
     "title": "Zahlung zuordnen",

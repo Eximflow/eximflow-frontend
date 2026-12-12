@@ -269,7 +269,12 @@
     "undoTitle": "Annullare l'abbinamento a {invoice}?",
     "undoBody": "La fattura torna a dovere quell'importo e il pagamento è di nuovo libero da abbinare. Un incasso valutario avviato da questo abbinamento viene annullato.",
     "undoConfirm": "Annulla abbinamento",
-    "undoneToast": "Abbinamento a {invoice} annullato"
+    "undoneToast": "Abbinamento a {invoice} annullato",
+    "draft": {
+      "button": "Redigi nota di credito",
+      "nothingOutstanding": "Questa fattura non ha importi da incassare, quindi non c'è alcun pagamento parziale da accreditare.",
+      "openMatching": "Apri l'abbinamento del pagamento ricevuto"
+    }
   },
   "allocate": {
     "title": "Abbina pagamento",

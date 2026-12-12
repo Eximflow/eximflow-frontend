@@ -271,7 +271,12 @@
     "undoConfirm": "ألغِ المطابقة",
     "undoneToast": "أُلغيت المطابقة مع {invoice}",
     "forwardTitle": "تغطية العقد الآجل",
-    "forwardAtRate": "بسعر {rate}"
+    "forwardAtRate": "بسعر {rate}",
+    "draft": {
+      "button": "صُغ إشعار دائن",
+      "nothingOutstanding": "لا يوجد مبلغ مستحق على هذه الفاتورة، ولذلك لا يوجد نقص في الدفع لإصدار إشعار دائن عنه.",
+      "openMatching": "افتح مطابقة المقبوض"
+    }
   },
   "allocate": {
     "title": "طابق الدفعة",

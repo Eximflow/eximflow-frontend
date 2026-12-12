@@ -5,12 +5,12 @@
 import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
-import { mockActor, requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
+import { mockActor, requireAi, requireCostAccess, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { addDays, dayKey } from "@/lib/dates";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "credit_note" | "price_list" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements";
+type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "credit_note" | "price_list" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements" | "cost_sheet" | "counter_offer";
 
 /**
  * The permission that saves each kind's form, and so the one that drafts it (backend #879, `KindSpec.permission`).
@@ -299,6 +299,32 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
     ],
   },
   // --- end 261
+  // --- 485 cost_sheet (lines only: never margin, incoterm, elements, FX, incentives or target price) and counter_offer (never the received date or channel)
+  {
+    kind: "cost_sheet",
+    label: "Cost sheet",
+    fields: [
+      { path: "lines.*.quotation_line_id", label: "Quotation line" },
+      { path: "lines.*.description", label: "Description" },
+      { path: "lines.*.unit_cost", label: "Unit cost" },
+      { path: "lines.*.packing_cost", label: "Packing cost" },
+      { path: "lines.*.cost_currency", label: "Cost currency" },
+    ],
+  },
+  {
+    kind: "counter_offer",
+    label: "Buyer response",
+    fields: [
+      { path: "note", label: "Note" },
+      { path: "lines.*.line_id", label: "Quotation line" },
+      { path: "lines.*.description", label: "Description" },
+      { path: "lines.*.decision", label: "Decision" },
+      { path: "lines.*.counter_unit_price", label: "Counter price" },
+      { path: "lines.*.counter_quantity", label: "Counter quantity" },
+      { path: "lines.*.note", label: "Line note" },
+    ],
+  },
+  // --- end 485
 ];
 
 type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
@@ -499,6 +525,10 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     missing: [{ path: "labelling", label: "Labelling", reason: "not_stated" }],
   },
   // --- end 261
+  // --- 485 drafted from the subject quotation's own lines by the handler (the line ids are real records)
+  cost_sheet: { fields: [], missing: [] },
+  counter_offer: { fields: [], missing: [] },
+  // --- end 485
 };
 
 interface Offered {
@@ -549,6 +579,10 @@ KIND_SUBJECTS.packing_list = new Set(["shipment"]);
 KIND_SUBJECTS.product_dg = new Set(["product"]);
 KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
 // --- end 261
+// --- 485 a cost sheet or a buyer response starts from the quotation or a document; a credit note from a receipt too (`payment`, backend #878)
+KIND_SUBJECTS.cost_sheet = new Set(["quotation", "document"]);
+KIND_SUBJECTS.counter_offer = new Set(["quotation", "document"]);
+// --- end 485
 
 /** The permissions the mock caller holds that open the kinds route; none: 403 `forbidden`. */
 function requireDraftAccess(): readonly string[] {
@@ -562,6 +596,9 @@ function requireKind(kind: string): void {
   const need = DRAFT_KIND_PERMISSION[kind as Schema<"DraftKind">];
   if (!need || !requireDraftAccess().includes(need)) throw mockError(403, "Your role can't fill this form.", { code: "draft_kind_forbidden" }, "Forbidden");
 }
+
+/** The cost sheet is listed only for roles that see supplier costs (backend `require_cost_access`). */
+const canSeeCostsMock = (have: readonly string[]) => have.includes("finance:read") || have.includes("trade:write");
 
 const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
 
@@ -584,6 +621,93 @@ async function subjectExists(type: string, id: string): Promise<boolean> {
   return true;
 }
 
+// --- 485 drafts built from the subject records (the ids must be real). The record mocks load lazily, as for 261.
+type Drafted = ReturnType<typeof f> & { record?: Evidence };
+type Built = { fields: Drafted[]; missing: Missing[] };
+
+/** A quotation's lines, or none when the draft has no quotation subject (a document source). */
+async function quotationLines(subject: { type: string; id: string } | null | undefined): Promise<{ ref: string; currency: string; lines: { id: string; line_no: number; description: string }[] } | null> {
+  if (subject?.type !== "quotation") return null;
+  const q = (await import("@/lib/api/sales/mock/records")).requireQuotation(subject.id);
+  return { ref: q.ref, currency: q.currency, lines: q.lines.map((l) => ({ id: l.id, line_no: l.line_no, description: l.description })) };
+}
+
+const lineRecord = (quotationId: string, ref: string, no: number): Evidence => ({ kind: "record", record_type: "quotation", record_id: quotationId, source_label: `Quotation ${ref}, line ${no}`, verified: true });
+
+/** Two synthetic supplier costs; a pasted text with "other item" in it names a line the quotation does not have. */
+async function costSheetDraft(subject: { type: string; id: string } | null | undefined, text: string): Promise<Built> {
+  const q = await quotationLines(subject);
+  const costs = [
+    { unit: "412.50", pack: "4.50", unitQuote: "unit cost 412.50", packQuote: "packing 4.50" },
+    { unit: "96.00", pack: "1.20", unitQuote: "unit cost 96.00", packQuote: "packing 1.20" },
+  ];
+  const fields: Drafted[] = [];
+  const missing: Missing[] = [];
+  const count = q ? Math.min(2, q.lines.length) : 2;
+  for (let i = 0; i < count; i++) {
+    const ql = q?.lines[i];
+    const unmatched = !ql || (i === count - 1 && /other item/i.test(text));
+    if (ql && !unmatched) fields.push({ ...f(`lines.${i}.quotation_line_id`, "Quotation line", ql.id, 1, ql.description, { display: `${ql.line_no}. ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
+    else missing.push({ path: `lines.${i}.quotation_line_id`, label: "Quotation line", reason: "no_quotation_line" });
+    fields.push(f(`lines.${i}.description`, "Description", ql && !unmatched ? ql.description : `Other item ${i + 1}`, 0.9, ql && !unmatched ? ql.description : "other item"));
+    fields.push(f(`lines.${i}.unit_cost`, "Unit cost", costs[i]!.unit, 0.7, costs[i]!.unitQuote, { from_source: true }));
+    fields.push(f(`lines.${i}.packing_cost`, "Packing cost", costs[i]!.pack, 0.7, costs[i]!.packQuote, { from_source: true }));
+    fields.push(f(`lines.${i}.cost_currency`, "Cost currency", "USD", 0.9, "prices in USD"));
+  }
+  return { fields, missing };
+}
+
+/** Line 1 accepted, line 2 countered; the counter reads "<qty> MT at USD <price>" from the text when it says so. A EUR price on a USD quotation is left out. */
+async function counterOfferDraft(subject: { type: string; id: string } | null | undefined, text: string): Promise<Built> {
+  const q = await quotationLines(subject);
+  const m = /(\d+(?:\.\d+)?)\s*MT\s+at\s+(?:USD\s*)?(\d+(?:\.\d+)?)/i.exec(text);
+  const qty = m?.[1] ?? "15";
+  const price = m?.[2] ?? "720";
+  const quote = m?.[0] ?? "15 MT at USD 720";
+  const wrongCurrency = /\bEUR\b|€/i.test(text);
+  const fields: Drafted[] = [f("note", "Note", "Accepted line 1; countered line 2", 0.8, text.trim().slice(0, 60) || "Line 1 OK")];
+  const missing: Missing[] = [];
+  const count = q ? Math.min(2, q.lines.length) : 2;
+  for (let i = 0; i < count; i++) {
+    const ql = q?.lines[i];
+    if (ql) fields.push({ ...f(`lines.${i}.line_id`, "Quotation line", ql.id, 1, ql.description, { display: `${ql.line_no}. ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
+    else missing.push({ path: `lines.${i}.line_id`, label: "Quotation line", reason: "no_quotation_line" });
+    fields.push(f(`lines.${i}.description`, "Description", ql?.description ?? `Item ${i + 1}`, 0.9, ql?.description ?? `Line ${i + 1}`));
+    if (i === 0) fields.push(f("lines.0.decision", "Decision", "accepted", 0.9, "Line 1 OK", { display: "Accepted" }));
+    else {
+      fields.push(f(`lines.${i}.decision`, "Decision", "counter", 0.85, quote, { display: "Counter" }));
+      if (wrongCurrency) missing.push({ path: `lines.${i}.counter_unit_price`, label: "Counter price", reason: "currency_mismatch" });
+      else fields.push(f(`lines.${i}.counter_unit_price`, "Counter price", price, 0.7, quote, { from_source: true }));
+      fields.push(f(`lines.${i}.counter_quantity`, "Counter quantity", qty, 0.8, quote));
+    }
+  }
+  return { fields, missing };
+}
+
+/**
+ * A credit note from a receipt (`subject: { type: "payment" }`, backend #878): the amount is what is still outstanding on the one
+ * invoice the receipt is matched to, from the record and never from the text; `tax_amount` is never drafted on this path.
+ */
+async function receiptCreditNoteDraft(paymentId: string, text: string): Promise<Built> {
+  const { db } = await import("@/lib/api/payments/mock/db");
+  const { outstandingOf } = await import("@/lib/api/invoices/logic");
+  const d = db();
+  if (!d.payments.some((p) => p.id === paymentId)) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
+  const invoiceIds = [...new Set(d.allocations.filter((a) => a.payment_id === paymentId && !a.reversed_at).map((a) => a.invoice_id))];
+  if (invoiceIds.length !== 1) throw mockError(422, "Draft the credit note from a receipt matched to exactly one invoice, or from the invoice.", { code: "receipt_needs_one_invoice" }, "Unprocessable");
+  const inv = d.invoices.find((i) => i.id === invoiceIds[0])!;
+  const outstanding = outstandingOf({ total: inv.total, debited: inv.debited, credited: inv.credited, settled: inv.settled });
+  const said = text.trim().slice(0, 80) || "short payment";
+  const fields: Drafted[] = [f("kind", "Kind", "credit", 0.95, said, { display: "Credit note" })];
+  const missing: Missing[] = [];
+  if (Number(outstanding) > 0) fields.push({ ...f("amount", "Amount", outstanding, 1, "", { display: `${inv.currency} ${outstanding}` }), record: { kind: "record", record_type: "invoice", record_id: inv.id, source_label: `Outstanding on invoice ${inv.ref}`, verified: true } });
+  else missing.push({ path: "amount", label: "Amount", reason: "no_short_payment" });
+  fields.push(f("reason", "Reason", "Short payment: deduction stated by the buyer", 0.85, said));
+  fields.push(f("note_date", "Note date", dayKey(Date.now()), 0.8, said));
+  return { fields, missing };
+}
+// --- end 485
+
 let registered = false;
 export function registerDraftMocks(): void {
   if (registered) return;
@@ -594,7 +718,7 @@ export function registerDraftMocks(): void {
 function defineHandlers(): void {
   defineMockOp("list_ai_draft_kinds", () => {
     const have = requireDraftAccess();
-    return mockResponse(KINDS.filter((k) => have.includes(DRAFT_KIND_PERMISSION[k.kind])));
+    return mockResponse(KINDS.filter((k) => have.includes(DRAFT_KIND_PERMISSION[k.kind]) && (k.kind !== "cost_sheet" || canSeeCostsMock(have))));
   });
 
   defineMockOp("create_ai_draft", async ({ body }) => {
@@ -602,6 +726,7 @@ function defineHandlers(): void {
     requireAi("form_drafts");
     const b = body!;
     requireKind(b.kind);
+    if (b.kind === "cost_sheet") requireCostAccess();
     if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     // --- 261 an unknown record is a 404, as in the backend (only the 261 kinds look their subject up)
     if (b.subject && KIND_261.has(b.kind as Kind) && !(await subjectExists(b.subject.type, b.subject.id))) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
@@ -623,13 +748,24 @@ function defineHandlers(): void {
     // The mock drafts the kinds it lists.
     if (!(b.kind in FIXTURES)) throw mockError(422, "This kind of record can't be drafted yet.", { code: "draft_kind_unsupported" }, "Unprocessable");
     const fx = FIXTURES[b.kind as Kind];
+    // --- 485 drafts built from the subject records
+    const built: Built | null =
+      b.kind === "cost_sheet"
+        ? await costSheetDraft(b.subject, s?.text ?? "")
+        : b.kind === "counter_offer"
+          ? await counterOfferDraft(b.subject, s?.text ?? "")
+          : b.kind === "credit_note" && b.subject?.type === "payment"
+            ? await receiptCreditNoteDraft(b.subject.id, s?.text ?? "")
+            : null;
+    const offered: Drafted[] = built ? built.fields : fx.fields;
+    // --- end 485
     // A message is email only (no subject on WhatsApp). When the source asks for a price the backend drops the whole
     // text (`unsupported_fact`): the mock does the same when the pasted text says "price".
     const whatsapp = b.kind === "message" && current.channel === "whatsapp";
     const unsupported = b.kind === "message" && /price/i.test(s?.text ?? "");
-    const fields: Field[] = fx.fields
+    const fields: Field[] = offered
       .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject") && !(unsupported && x.path === "body"))
-      .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: true }] }));
+      .map(({ quote, record, ...rest }) => ({ ...rest, evidence: [record ?? { ...src.make(quote), verified: true }] }));
     // --- 260 a registration keeps its source certificate; a pasted text has none
     if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, from_source: false, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
     // --- end 260
@@ -647,13 +783,13 @@ function defineHandlers(): void {
         dropped.unshift({ path: x!.path, label: x!.label, reason });
       }
     };
-    if (b.kind === "credit_note" && s?.text) {
+    if (b.kind === "credit_note" && s?.text && !built) {
       const written = new Set((s.text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => Number(n.replace(/,/g, ""))));
       leaveOut("amount_not_in_quote", (x) => (x.path === "amount" || x.path === "tax_amount") && !written.has(Number(x.value)));
     }
     if (b.kind === "price_list" && typeof current.currency === "string" && current.currency.trim() && current.currency.trim().toUpperCase() !== "USD") leaveOut("currency_mismatch", (x) => /^lines\.\d+\.unit_price$/.test(x.path));
     // --- end 365
-    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...dropped, ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
+    const missing = [...(built ? built.missing : fx.missing).filter((m) => !filled(current, m.path)), ...dropped, ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false, kind: b.kind });
     return mockResponse({ draft_id: id, kind: b.kind, fields, missing, run: { id: newUuid(), model: "eximflow-drafts", prompt_version: `${b.kind}@1` } });

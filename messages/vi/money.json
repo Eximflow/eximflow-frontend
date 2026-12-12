@@ -271,7 +271,12 @@
     "undoConfirm": "Hoàn tác khớp",
     "undoneToast": "Đã hoàn tác khớp với {invoice}",
     "forwardTitle": "Bảo hiểm theo hợp đồng kỳ hạn",
-    "forwardAtRate": "theo tỷ giá {rate}"
+    "forwardAtRate": "theo tỷ giá {rate}",
+    "draft": {
+      "button": "Soạn giấy báo có",
+      "nothingOutstanding": "Hóa đơn này không còn khoản nào chưa thu, nên không có khoản thanh toán thiếu để ghi có.",
+      "openMatching": "Mở phần khớp phiếu thu"
+    }
   },
   "allocate": {
     "title": "Khớp thanh toán",

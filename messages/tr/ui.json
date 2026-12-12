@@ -84,7 +84,9 @@
         "un_number_unknown": "UN numarası tehlikeli madde listesinde bulunamadı",
         "document_type_unknown": "Belge türü tanınmadı",
         "amount_not_in_quote": "Kaynak bu tutarı belirtmiyor",
-        "currency_mismatch": "Bu formdan farklı bir para biriminde yazılmış"
+        "currency_mismatch": "Bu formdan farklı bir para biriminde yazılmış",
+        "no_quotation_line": "Teklifte eşleşen satır yok: kendiniz seçin",
+        "no_short_payment": "Faturada ödenmemiş tutar yok"
       },
       "source": {
         "description": "Neyden taslak hazırlanacağını seçin. Yalnızca boş alanlar doldurulur; formu kaydedene kadar hiçbir şey kaydedilmez.",

@@ -271,7 +271,12 @@
     "undoConfirm": "Batalkan pencocokan",
     "undoneToast": "Pencocokan dengan {invoice} dibatalkan",
     "forwardTitle": "Cakupan kontrak forward",
-    "forwardAtRate": "pada kurs {rate}"
+    "forwardAtRate": "pada kurs {rate}",
+    "draft": {
+      "button": "Susun nota kredit",
+      "nothingOutstanding": "Faktur ini tidak memiliki sisa tagihan, jadi tidak ada kekurangan bayar yang perlu dikreditkan.",
+      "openMatching": "Buka pencocokan penerimaan pembayaran"
+    }
   },
   "allocate": {
     "title": "Cocokkan pembayaran",

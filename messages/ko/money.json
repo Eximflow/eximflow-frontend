@@ -271,7 +271,12 @@
     "undoConfirm": "대조 취소",
     "undoneToast": "{invoice}과의 대조가 취소됨",
     "forwardTitle": "선물환 계약 보장",
-    "forwardAtRate": "{rate} 기준"
+    "forwardAtRate": "{rate} 기준",
+    "draft": {
+      "button": "신용메모 초안 작성",
+      "nothingOutstanding": "이 송장에는 미수금이 없어 신용 처리할 부족 입금이 없습니다.",
+      "openMatching": "수금 대조 열기"
+    }
   },
   "allocate": {
     "title": "수금 대조",

@@ -271,7 +271,12 @@
     "undoConfirm": "Batalkan padanan",
     "undoneToast": "Padanan kepada {invoice} dibatalkan",
     "forwardTitle": "Perlindungan kontrak hadapan",
-    "forwardAtRate": "pada {rate}"
+    "forwardAtRate": "pada {rate}",
+    "draft": {
+      "button": "Draf nota kredit",
+      "nothingOutstanding": "Invois ini tiada baki tertunggak, jadi tiada bayaran singkat untuk dikreditkan.",
+      "openMatching": "Buka pemadanan resit"
+    }
   },
   "allocate": {
     "title": "Padankan bayaran",
