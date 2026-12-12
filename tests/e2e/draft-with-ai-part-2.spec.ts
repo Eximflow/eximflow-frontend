@@ -12,6 +12,7 @@ test.describe.configure({ timeout: 120_000 });
 const QT0125 = "q0000000-0000-4000-8000-000000000005";
 const QT0118 = "q0000000-0000-4000-8000-000000000001";
 const RECEIPT_SHORT = "00000000-0000-4000-8005-000000005002"; // matched to INV-2026-0142, 16,600.00 outstanding
+const RECEIPT_UNMATCHED = "00000000-0000-4000-8005-000000005004";
 const RECEIPT_PAID = "00000000-0000-4000-8005-000000005001"; // matched to INV-2026-0141, nothing outstanding
 const FROM_SOURCE = "An amount read from the source. Check it before you save.";
 
@@ -77,6 +78,10 @@ test.describe("cost sheet (QUO-03)", () => {
     await field.press("ControlOrMeta+a");
     await field.pressSequentially("400");
     await expect(marks).toHaveCount(before - 1);
+    // Nothing was saved: a reload shows the stored sheet again.
+    await page.reload();
+    await expect(page.getByTestId("cost-sheet")).toBeVisible();
+    await expect(page.getByLabel(/^Unit cost/).filter({ visible: true }).first()).not.toHaveValue("400");
   });
 });
 
@@ -87,7 +92,11 @@ test.describe("buyer response (QUO-08)", () => {
     const dialog = page.getByRole("dialog", { name: /Record the buyer's response/ });
     await expect(dialog).toBeVisible();
     await draftFromText(page, dialog.getByRole("button", { name: "Draft with AI", exact: true }), "Line 1 OK. Line 2: 15 MT at USD 720");
-    await expect(dialog.getByRole("tab", { name: "Accept", exact: true }).first()).toHaveAttribute("aria-selected", "true");
+    await expect(dialog.getByRole("tablist", { name: "Decision for line 1" }).getByRole("tab", { name: "Accept", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(dialog.getByRole("tablist", { name: "Decision for line 2" }).getByRole("tab", { name: "Counter", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(dialog.getByLabel(/^Counter price/).filter({ visible: true })).toHaveValue("720");
+    await expect(dialog.getByLabel(/^Counter quantity/).filter({ visible: true })).toHaveValue("15");
+    await expect(dialog.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true })).toHaveCount(1);
     await expect(dialog.getByRole("textbox", { name: /^Note/ })).toHaveValue("Accepted line 1; countered line 2");
     await noHorizontalScroll(page);
   });
@@ -100,9 +109,20 @@ test.describe("credit note from a receipt (RCP-01)", () => {
     await draftFromText(page, page.getByRole("button", { name: "Draft credit note", exact: true }).filter({ visible: true }), "We deducted 250 for the late delivery, as agreed");
     const note = page.getByRole("dialog", { name: "Credit note", exact: true });
     await expect(note).toBeVisible();
-    await expect(note.getByLabel(/^Amount/).filter({ visible: true })).toHaveValue(/16,?600/);
+    await expect(note.getByLabel(/^Amount/).filter({ visible: true })).toHaveValue("16600");
     await expect(note.getByLabel(/^Reason/).filter({ visible: true })).toHaveValue("Short payment: deduction stated by the buyer");
     await expect(note.getByText(FROM_SOURCE, { exact: true })).toHaveCount(0);
+    await noHorizontalScroll(page);
+  });
+
+  test("a receipt matched to two invoices shows the sentence and links to matching", async ({ page }) => {
+    await as(page, "demo_finance");
+    // The unmatched receipt has no invoice at all: the backend answers receipt_needs_one_invoice.
+    await page.goto(`/payments/receipts?id=${RECEIPT_UNMATCHED}`);
+    const source = await draftFromText(page, page.getByRole("button", { name: "Draft credit note", exact: true }).filter({ visible: true }), "short payment", false);
+    await expect(source.getByText("Draft the credit note from a receipt matched to exactly one invoice, or from the invoice.")).toBeVisible();
+    await source.getByRole("button", { name: "Open receipt matching" }).click();
+    await expect(page.getByRole("dialog", { name: "Match payment" })).toBeVisible();
     await noHorizontalScroll(page);
   });
 

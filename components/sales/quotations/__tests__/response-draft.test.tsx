@@ -7,10 +7,17 @@ import { sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock } from "@/lib/api/sales";
 import { quotationsApi } from "@/lib/api/quotations";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me";
+import { createFormDraft, draftRequestBody } from "@/lib/api/ai-drafts/form-drafts";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { ResponseDialog } from "../quote-dialogs";
 import { applyResponseDraft, responseCurrent } from "../response-draft";
+
+// The real request the screen sends is read from the calls to `createFormDraft` (the mock still answers).
+vi.mock("@/lib/api/ai-drafts/form-drafts", async (orig) => {
+  const m = await orig<typeof import("@/lib/api/ai-drafts/form-drafts")>();
+  return { ...m, createFormDraft: vi.fn(m.createFormDraft) };
+});
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(""),
@@ -25,6 +32,7 @@ beforeEach(() => {
   setCurrentDemo("demo_owner");
 });
 afterEach(() => {
+  vi.mocked(createFormDraft).mockClear();
   vi.restoreAllMocks();
   resetDraftMock();
   resetMockGates();
@@ -101,20 +109,73 @@ describe("QUO-08 Draft with AI on the buyer response", () => {
   it("never_overwrites_what_the_person_set", () => {
     const q = { lines: [{ line_id: "a", decision: "rejected" as const, counter_unit_price: "", counter_quantity: "", note: "mine" }, { line_id: "b", decision: "accepted" as const, counter_unit_price: "", counter_quantity: "", note: "" }], note: "typed" };
     const f = (path: string, value: string, from_source = false) => ({ path, label: path, value, confidence: 0.9, evidence: [], from_source });
-    const fields = [f("note", "x"), f("lines.0.line_id", "a"), f("lines.0.decision", "accepted"), f("lines.0.note", "x"), f("lines.1.line_id", "b"), f("lines.1.decision", "counter"), f("lines.1.counter_unit_price", "9", true), f("lines.2.decision", "counter")];
+    const fields = [f("note", "x"), f("lines.0.line_id", "a"), f("lines.0.decision", "accepted"), f("lines.0.note", "x"), f("lines.1.line_id", "b"), f("lines.1.decision", "counter"), f("lines.1.counter_unit_price", "9", true)];
     const r = applyResponseDraft(q, fields, { fields });
     expect(r.state.note).toBe("typed");
     expect(r.state.lines[0]).toMatchObject({ decision: "rejected", note: "mine" });
     expect(r.state.lines[1]).toMatchObject({ decision: "counter", counter_unit_price: "9" });
     expect(r.fromSource).toEqual(["1.counter_unit_price"]);
-    expect(responseCurrent(r.state)).toEqual({ note: "typed", lines: [{ decision: "rejected", note: "mine" }, { decision: "counter", counter_unit_price: "9" }] });
+    expect(responseCurrent(r.state)).toEqual({ note: "typed" });
+  });
+
+  it("s1_no_counter_amounts_on_a_row_that_is_not_a_counter", () => {
+    const q = { lines: [{ line_id: "a", decision: "rejected" as const, counter_unit_price: "", counter_quantity: "", note: "" }], note: "" };
+    const f = (path: string, value: string, from_source = false) => ({ path, label: path, value, confidence: 0.9, evidence: [], from_source });
+    const fields = [f("lines.0.line_id", "a"), f("lines.0.counter_unit_price", "9", true), f("lines.0.counter_quantity", "3")];
+    const r = applyResponseDraft(q, fields, { fields });
+    expect(r.state.lines[0]).toMatchObject({ decision: "rejected", counter_unit_price: "", counter_quantity: "" });
+    expect(r.fromSource).toEqual([]);
+  });
+
+  it("b1_out_of_order_lands_on_the_named_row", () => {
+    // The email answers only the quotation's second line (the draft's line 0); row "a" was set to rejected.
+    const q = { lines: [{ line_id: "a", decision: "rejected" as const, counter_unit_price: "", counter_quantity: "", note: "" }, { line_id: "b", decision: "accepted" as const, counter_unit_price: "", counter_quantity: "", note: "" }], note: "" };
+    const f = (path: string, value: string, from_source = false) => ({ path, label: path, value, confidence: 0.9, evidence: [], from_source });
+    const fields = [f("lines.0.line_id", "b"), f("lines.0.decision", "counter"), f("lines.0.counter_unit_price", "720", true), f("lines.0.counter_quantity", "15")];
+    const r = applyResponseDraft(q, fields, { fields });
+    expect(r.state.lines.map((l) => [l.decision, l.counter_unit_price, l.counter_quantity])).toEqual([["rejected", "", ""], ["counter", "720", "15"]]);
+    expect(r.applied.map((x) => x.path)).toContain("lines.1.counter_unit_price");
+    expect(r.pick).toEqual([]);
+  });
+
+  it("s2_a_line_without_an_id_goes_to_the_first_untouched_row_and_is_marked", () => {
+    const row = (id: string, decision: "accepted" | "rejected") => ({ line_id: id, decision, counter_unit_price: "", counter_quantity: "", note: "" });
+    const f = (path: string, value: string) => ({ path, label: path, value, confidence: 0.9, evidence: [] });
+    const fields = [f("lines.0.decision", "counter"), f("lines.0.counter_quantity", "4")];
+    const r = applyResponseDraft({ lines: [row("a", "rejected"), row("b", "accepted")], note: "" }, fields, { fields });
+    expect(r.state.lines.map((l) => [l.decision, l.counter_quantity])).toEqual([["rejected", ""], ["counter", "4"]]);
+    expect(r.pick).toEqual([1]);
+  });
+
+  it("b1_screen_email_naming_only_line_2", async () => {
+    await open();
+    const user = userEvent.setup();
+    await user.click(decision(0, "Reject"));
+    await draftFrom("Hello, line 2 only: 15 MT at USD 720");
+    await waitFor(() => expect(decision(1, "Counter")).toHaveAttribute("aria-selected", "true"));
+    expect(decision(0, "Reject")).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByLabelText(/^Counter price/)).toHaveValue("720");
+    expect(screen.queryByText("Pick the quotation line")).toBeNull();
+  });
+
+  it("ac8_request_shape_matches", async () => {
+    const q = await open();
+    await draftFrom("Line 1 OK. Line 2: 15 MT at USD 720");
+    const [kind, source, current, subject] = vi.mocked(createFormDraft).mock.calls[0]!;
+    expect(current).toEqual({});
+    expect(draftRequestBody(kind, source, current, subject)).toMatchObject({ kind: "counter_offer", subject: { type: "quotation", id: q.id }, source: { text: "Line 1 OK. Line 2: 15 MT at USD 720" } });
   });
 
   it("hidden_when_ai_is_off", async () => {
-    setMockWorkspaceAi(false);
+    // Positive control: AI on shows the button on the same dialog.
     await open();
+    expect(await screen.findByRole("button", { name: "Draft with AI" })).toBeInTheDocument();
+    document.body.innerHTML = "";
+    setMockWorkspaceAi(false);
+    const q = await quotation();
+    const off = renderWithProviders(<ResponseDialog open onClose={() => {}} q={q} />);
     await screen.findByRole("button", { name: "Save response" });
-    await new Promise((r) => setTimeout(r, 300));
+    await waitFor(() => expect(off.client.isFetching()).toBe(0));
     expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
   });
 

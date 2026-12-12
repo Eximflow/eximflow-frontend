@@ -313,7 +313,7 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
   },
   {
     kind: "counter_offer",
-    label: "Buyer response",
+    label: "Buyer's response",
     fields: [
       { path: "note", label: "Note" },
       { path: "lines.*.line_id", label: "Quotation line" },
@@ -579,7 +579,7 @@ KIND_SUBJECTS.packing_list = new Set(["shipment"]);
 KIND_SUBJECTS.product_dg = new Set(["product"]);
 KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
 // --- end 261
-// --- 485 a cost sheet or a buyer response starts from the quotation or a document; a credit note from a receipt too (`payment`, backend #878)
+// --- 485 a cost sheet or a buyer response starts from the quotation or a document (a credit note from a receipt, `payment`, is in its own list above)
 KIND_SUBJECTS.cost_sheet = new Set(["quotation", "document"]);
 KIND_SUBJECTS.counter_offer = new Set(["quotation", "document"]);
 // --- end 485
@@ -596,9 +596,6 @@ function requireKind(kind: string): void {
   const need = DRAFT_KIND_PERMISSION[kind as Schema<"DraftKind">];
   if (!need || !requireDraftAccess().includes(need)) throw mockError(403, "Your role can't fill this form.", { code: "draft_kind_forbidden" }, "Forbidden");
 }
-
-/** The cost sheet is listed only for roles that see supplier costs (backend `require_cost_access`). */
-const canSeeCostsMock = (have: readonly string[]) => have.includes("finance:read") || have.includes("trade:write");
 
 const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
 
@@ -643,15 +640,17 @@ async function costSheetDraft(subject: { type: string; id: string } | null | und
   ];
   const fields: Drafted[] = [];
   const missing: Missing[] = [];
-  const count = q ? Math.min(2, q.lines.length) : 2;
+  // "item 2 only": a source that covers only the quotation's second line, which the draft numbers 0 (its own order, not the sheet's).
+  const second = /item 2 only/i.test(text);
+  const count = second ? 1 : q ? Math.min(2, q.lines.length) : 2;
   for (let i = 0; i < count; i++) {
-    const ql = q?.lines[i];
+    const ql = q?.lines[second ? 1 : i];
     const unmatched = !ql || (i === count - 1 && /other item/i.test(text));
-    if (ql && !unmatched) fields.push({ ...f(`lines.${i}.quotation_line_id`, "Quotation line", ql.id, 1, ql.description, { display: `${ql.line_no}. ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
+    if (ql && !unmatched) fields.push({ ...f(`lines.${i}.quotation_line_id`, "Quotation line", ql.id, 1, ql.description, { display: `Line ${ql.line_no}: ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
     else missing.push({ path: `lines.${i}.quotation_line_id`, label: "Quotation line", reason: "no_quotation_line" });
-    fields.push(f(`lines.${i}.description`, "Description", ql && !unmatched ? ql.description : `Other item ${i + 1}`, 0.9, ql && !unmatched ? ql.description : "other item"));
-    fields.push(f(`lines.${i}.unit_cost`, "Unit cost", costs[i]!.unit, 0.7, costs[i]!.unitQuote, { from_source: true }));
-    fields.push(f(`lines.${i}.packing_cost`, "Packing cost", costs[i]!.pack, 0.7, costs[i]!.packQuote, { from_source: true }));
+    fields.push(f(`lines.${i}.description`, "Description", ql && !unmatched ? ql.description : `Other item ${(second ? 1 : i) + 1}`, 0.9, ql && !unmatched ? ql.description : "other item"));
+    fields.push(f(`lines.${i}.unit_cost`, "Unit cost", costs[second ? 1 : i]!.unit, 0.7, costs[second ? 1 : i]!.unitQuote, { from_source: true }));
+    fields.push(f(`lines.${i}.packing_cost`, "Packing cost", costs[second ? 1 : i]!.pack, 0.7, costs[second ? 1 : i]!.packQuote, { from_source: true }));
     fields.push(f(`lines.${i}.cost_currency`, "Cost currency", "USD", 0.9, "prices in USD"));
   }
   return { fields, missing };
@@ -667,13 +666,15 @@ async function counterOfferDraft(subject: { type: string; id: string } | null | 
   const wrongCurrency = /\bEUR\b|€/i.test(text);
   const fields: Drafted[] = [f("note", "Note", "Accepted line 1; countered line 2", 0.8, text.trim().slice(0, 60) || "Line 1 OK")];
   const missing: Missing[] = [];
-  const count = q ? Math.min(2, q.lines.length) : 2;
+  // "line 2 only": the email answers only the quotation's second line, which the draft numbers 0.
+  const second = /line 2 only/i.test(text);
+  const count = second ? 1 : q ? Math.min(2, q.lines.length) : 2;
   for (let i = 0; i < count; i++) {
-    const ql = q?.lines[i];
-    if (ql) fields.push({ ...f(`lines.${i}.line_id`, "Quotation line", ql.id, 1, ql.description, { display: `${ql.line_no}. ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
+    const ql = q?.lines[second ? 1 : i];
+    if (ql) fields.push({ ...f(`lines.${i}.line_id`, "Quotation line", ql.id, 1, ql.description, { display: `Line ${ql.line_no}: ${ql.description}` }), record: lineRecord(subject!.id, q!.ref, ql.line_no) });
     else missing.push({ path: `lines.${i}.line_id`, label: "Quotation line", reason: "no_quotation_line" });
-    fields.push(f(`lines.${i}.description`, "Description", ql?.description ?? `Item ${i + 1}`, 0.9, ql?.description ?? `Line ${i + 1}`));
-    if (i === 0) fields.push(f("lines.0.decision", "Decision", "accepted", 0.9, "Line 1 OK", { display: "Accepted" }));
+    fields.push(f(`lines.${i}.description`, "Description", ql?.description ?? `Item ${(second ? 1 : i) + 1}`, 0.9, ql?.description ?? `Line ${i + 1}`));
+    if (i === 0 && !second) fields.push(f("lines.0.decision", "Decision", "accepted", 0.9, "Line 1 OK", { display: "Accepted" }));
     else {
       fields.push(f(`lines.${i}.decision`, "Decision", "counter", 0.85, quote, { display: "Counter" }));
       if (wrongCurrency) missing.push({ path: `lines.${i}.counter_unit_price`, label: "Counter price", reason: "currency_mismatch" });
@@ -698,7 +699,7 @@ async function receiptCreditNoteDraft(paymentId: string, text: string): Promise<
   const inv = d.invoices.find((i) => i.id === invoiceIds[0])!;
   const outstanding = outstandingOf({ total: inv.total, debited: inv.debited, credited: inv.credited, settled: inv.settled });
   const said = text.trim().slice(0, 80) || "short payment";
-  const fields: Drafted[] = [f("kind", "Kind", "credit", 0.95, said, { display: "Credit note" })];
+  const fields: Drafted[] = [{ ...f("kind", "Kind", "credit", 0.95, said, { display: "Credit note" }), record: { kind: "record", record_type: "invoice", record_id: inv.id, source_label: `Outstanding on invoice ${inv.ref}`, verified: true } }];
   const missing: Missing[] = [];
   if (Number(outstanding) > 0) fields.push({ ...f("amount", "Amount", outstanding, 1, "", { display: `${inv.currency} ${outstanding}` }), record: { kind: "record", record_type: "invoice", record_id: inv.id, source_label: `Outstanding on invoice ${inv.ref}`, verified: true } });
   else missing.push({ path: "amount", label: "Amount", reason: "no_short_payment" });
@@ -718,7 +719,7 @@ export function registerDraftMocks(): void {
 function defineHandlers(): void {
   defineMockOp("list_ai_draft_kinds", () => {
     const have = requireDraftAccess();
-    return mockResponse(KINDS.filter((k) => have.includes(DRAFT_KIND_PERMISSION[k.kind]) && (k.kind !== "cost_sheet" || canSeeCostsMock(have))));
+    return mockResponse(KINDS.filter((k) => have.includes(DRAFT_KIND_PERMISSION[k.kind])));
   });
 
   defineMockOp("create_ai_draft", async ({ body }) => {

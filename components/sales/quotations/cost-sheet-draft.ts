@@ -1,5 +1,5 @@
-// The cost sheet's side of "Draft with AI" (backend kind `cost_sheet`): the costs the person has typed go out in
-// `current`, and the chosen fields come back into the line rows. Form state only; nothing here saves.
+// The cost sheet's side of "Draft with AI" (backend kind `cost_sheet`): the chosen fields come back into the line rows.
+// Form state only; nothing here saves.
 import type { AiDraft, DraftField } from "@/lib/api/ai-drafts";
 
 /** The part of a cost sheet row a draft reads and fills. */
@@ -23,31 +23,32 @@ type CostField = (typeof COST_FIELDS)[number];
 
 const filled = (v: string) => v.trim().length > 0;
 
-/** The costs already typed, per row in sheet order (`lines.N` is the N-th row). Blank costs are left out. */
-export function costSheetCurrent(state: { lines: readonly CostLine[] }): Record<string, unknown> {
-  return {
-    lines: state.lines.map((l) => ({
-      ...(filled(l.unit_cost) ? { unit_cost: l.unit_cost } : {}),
-      ...(filled(l.packing_cost) ? { packing_cost: l.packing_cost } : {}),
-      ...(filled(l.cost_currency) ? { cost_currency: l.cost_currency } : {}),
-    })),
-  };
+/**
+ * What goes out as `current`: nothing. The backend reads `lines.N` as the draft's own line N (the order of the source),
+ * not as the sheet's row N, so per-row values would hide the wrong lines. What the person typed is kept by
+ * `applyCostSheetDraft`, which works by quotation line id.
+ */
+export function costSheetCurrent(): Record<string, unknown> {
+  return {};
 }
 
 /**
  * Put the chosen fields into the rows. A drafted line goes to the row with its `quotation_line_id`; a line the draft could
  * not name (`no_quotation_line`) goes to the first row that has no cost yet and no draft, and that row is marked "pick the
- * quotation line". A cost the person already typed is never overwritten. The applied paths are rewritten to the row they
- * landed on, so the outcome compares like with like.
+ * quotation line" once a cost landed on it. A cost the person already typed is never overwritten. The cost currency is only
+ * put on a row whose amounts were both blank (it would change what a typed amount means); a line in another currency than the
+ * one the person typed on that row is left out. The applied paths are rewritten to the row they landed on.
  */
 export function applyCostSheetDraft<S extends { lines: CostLine[] }>(state: S, fields: readonly DraftField[], draft: Pick<AiDraft, "fields" | "missing">): { state: S; applied: DraftField[]; marks: CostDraftMarks } {
   const lines = state.lines.map((l) => ({ ...l }));
+  const before = state.lines;
   const applied: DraftField[] = [];
   const marks: CostDraftMarks = { pick: [], fromSource: [] };
   const drafted = [...new Set(fields.map((f) => /^lines\.(\d+)\./.exec(f.path)?.[1]).filter((n): n is string => n !== undefined))].sort((a, b) => Number(a) - Number(b));
 
   // Rows first by their line id, so a line without one never takes a row a later line names.
   const rowOf = new Map<string, number>();
+  const byFallback = new Set<number>();
   const claimed = new Set<number>();
   for (const n of drafted) {
     const id = draft.fields.find((f) => f.path === `lines.${n}.quotation_line_id`)?.value;
@@ -63,9 +64,10 @@ export function applyCostSheetDraft<S extends { lines: CostLine[] }>(state: S, f
     if (i < 0) continue;
     rowOf.set(n, i);
     claimed.add(i);
-    marks.pick.push(i);
+    byFallback.add(i);
   }
 
+  const landed = new Set<number>();
   for (const f of fields) {
     const m = /^lines\.(\d+)\.(\w+)$/.exec(f.path);
     if (!m) continue;
@@ -73,17 +75,22 @@ export function applyCostSheetDraft<S extends { lines: CostLine[] }>(state: S, f
     if (i === undefined) continue;
     const field = m[2] as string;
     const path = `lines.${i}.${field}`;
+    const was = before[i]!;
+    const drafted = draft.fields.find((x) => x.path === `lines.${m[1]}.cost_currency`)?.value.toUpperCase().slice(0, 3);
+    // The person typed that row in another currency: this line's amounts would mean something else there.
+    if (filled(was.cost_currency) && drafted && drafted !== was.cost_currency.toUpperCase()) continue;
     if (field === "quotation_line_id") {
-      // The row is already that line: nothing to put in, but it is applied (the draft's pointer was used).
-      if (lines[i]!.quotation_line_id === f.value) applied.push({ ...f, path });
+      if (was.quotation_line_id === f.value) applied.push({ ...f, path });
     } else if ((COST_FIELDS as readonly string[]).includes(field)) {
       const key = field as CostField;
-      if (filled(lines[i]![key])) continue;
+      if (filled(was[key])) continue;
+      if (key === "cost_currency" && (filled(was.unit_cost) || filled(was.packing_cost))) continue;
       lines[i]![key] = key === "cost_currency" ? f.value.toUpperCase().slice(0, 3) : f.value;
       applied.push({ ...f, path });
+      landed.add(i);
       if (f.from_source) marks.fromSource.push(`${i}.${key}`);
     }
   }
-  marks.pick.sort((a, b) => a - b);
+  marks.pick = [...byFallback].filter((i) => landed.has(i)).sort((a, b) => a - b);
   return { state: { ...state, lines }, applied, marks };
 }

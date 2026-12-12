@@ -9,11 +9,20 @@ import { sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock } from "@/lib/api/sales";
 import { quotationsApi } from "@/lib/api/quotations";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me";
-import { draftRequestBody } from "@/lib/api/ai-drafts/form-drafts";
+import { createFormDraft, draftRequestBody } from "@/lib/api/ai-drafts/form-drafts";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { CostSheetTab } from "../cost-sheet";
 import { applyCostSheetDraft, costSheetCurrent, type CostLine } from "../cost-sheet-draft";
+
+const f = (path: string, value: string, from_source = false) => ({ path, label: path, value, confidence: 0.8, evidence: [], from_source });
+const row = (id: string, over: Partial<CostLine> = {}): CostLine => ({ quotation_line_id: id, unit_cost: "", cost_currency: "", packing_cost: "", ...over });
+
+// The real request the screen sends is read from the calls to `createFormDraft` (the mock still answers).
+vi.mock("@/lib/api/ai-drafts/form-drafts", async (orig) => {
+  const m = await orig<typeof import("@/lib/api/ai-drafts/form-drafts")>();
+  return { ...m, createFormDraft: vi.fn(m.createFormDraft) };
+});
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(""),
@@ -29,6 +38,7 @@ beforeEach(() => {
   as("demo_owner");
 });
 afterEach(() => {
+  vi.mocked(createFormDraft).mockClear();
   vi.restoreAllMocks();
   resetDraftMock();
   resetMockGates();
@@ -73,9 +83,18 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
     expect(pack(1).value).toBe("1.2");
     expect(screen.getAllByLabelText("Cost currency").map((i) => (i as HTMLInputElement).value)).toEqual(["USD", "USD"]);
     // The amounts read from the source are marked; nothing was saved.
-    expect(screen.getAllByText("An amount read from the source. Check it before you save.").length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("An amount read from the source. Check it before you save.")).toHaveLength(4);
     const q = await quotation();
     expect((await quotationsApi.costSheet(q.id)).exists).toBe(false);
+  });
+
+  it("ac8_request_shape_matches", async () => {
+    const q = await open();
+    await draftFrom("unit cost 5");
+    const [kind, source, current, subject] = vi.mocked(createFormDraft).mock.calls[0]!;
+    // Per-row values never go out: the backend reads lines.N as the draft's own line N.
+    expect(current).toEqual({});
+    expect(draftRequestBody(kind, source, current, subject)).toMatchObject({ kind: "cost_sheet", subject: { type: "quotation", id: q.id }, source: { text: "unit cost 5" } });
   });
 
   it("ac1_never_overwrites_filled_values", async () => {
@@ -89,11 +108,7 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
   });
 
   it("ac2_no_quotation_line", async () => {
-    const lines: CostLine[] = [
-      { quotation_line_id: "a", unit_cost: "", cost_currency: "", packing_cost: "" },
-      { quotation_line_id: "b", unit_cost: "", cost_currency: "", packing_cost: "" },
-    ];
-    const f = (path: string, value: string, from_source = false) => ({ path, label: path, value, confidence: 0.8, evidence: [], from_source });
+    const lines: CostLine[] = [row("a"), row("b")];
     const fields = [f("lines.0.quotation_line_id", "b"), f("lines.0.unit_cost", "9", true), f("lines.1.unit_cost", "5", true), f("lines.1.packing_cost", "1")];
     const draft = { fields, missing: [{ path: "lines.1.quotation_line_id", label: "Quotation line", reason: "no_quotation_line" }] };
     const r = applyCostSheetDraft({ lines }, fields, draft);
@@ -101,7 +116,9 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
     expect(r.state.lines.map((l) => [l.unit_cost, l.packing_cost])).toEqual([["5", "1"], ["9", ""]]);
     expect(r.marks.pick).toEqual([0]);
     expect(r.marks.fromSource.sort()).toEqual(["0.unit_cost", "1.unit_cost"]);
-    expect(costSheetCurrent(r.state)).toEqual({ lines: [{ unit_cost: "5", packing_cost: "1" }, { unit_cost: "9" }] });
+    expect(costSheetCurrent()).toEqual({});
+    // Only description ticked: nothing landed, so nothing is marked.
+    expect(applyCostSheetDraft({ lines }, [f("lines.0.description", "x")], { fields: [f("lines.0.description", "x")], missing: [] }).marks.pick).toEqual([]);
 
     // In the screen: the second drafted item is not on the quotation, so its costs go to the first untouched row, marked.
     await open();
@@ -111,19 +128,56 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
     expect(screen.getAllByText("Pick the quotation line")).toHaveLength(1);
   });
 
+  it("b1_out_of_order_lands_on_the_named_row", () => {
+    // The source covers only the quotation's second line, so the draft numbers it 0; row "a" is already costed.
+    const lines = [row("a", { unit_cost: "7" }), row("b")];
+    const fields = [f("lines.0.quotation_line_id", "b"), f("lines.0.unit_cost", "96", true), f("lines.0.packing_cost", "1.2"), f("lines.0.cost_currency", "USD")];
+    const r = applyCostSheetDraft({ lines }, fields, { fields, missing: [] });
+    expect(r.state.lines.map((l) => [l.unit_cost, l.packing_cost, l.cost_currency])).toEqual([["7", "", ""], ["96", "1.2", "USD"]]);
+    expect(r.applied.map((x) => x.path)).toEqual(["lines.1.quotation_line_id", "lines.1.unit_cost", "lines.1.packing_cost", "lines.1.cost_currency"]);
+    expect(r.marks.pick).toEqual([]);
+  });
+
+  it("b1_screen_source_naming_only_line_2", async () => {
+    await open();
+    const user = userEvent.setup();
+    await user.type(unit(0), "55");
+    await draftFrom("Supplier B quote, item 2 only: unit cost 96.00 packing 1.20");
+    await waitFor(() => expect(unit(1).value).toBe("96"));
+    expect(unit(0).value).toBe("55");
+    expect(pack(1).value).toBe("1.2");
+    expect(pack(0).value).toBe("");
+    expect(screen.queryByText("Pick the quotation line")).toBeNull();
+  });
+
+  it("s1_currency_never_changes_what_a_typed_amount_means", () => {
+    const fields = [f("lines.0.quotation_line_id", "a"), f("lines.0.unit_cost", "9"), f("lines.0.cost_currency", "EUR")];
+    const typedAmount = applyCostSheetDraft({ lines: [row("a", { unit_cost: "55" })] }, fields, { fields, missing: [] });
+    expect(typedAmount.state.lines[0]).toMatchObject({ unit_cost: "55", cost_currency: "" });
+    // A row the person costed in another currency takes none of this line's amounts.
+    const typedCurrency = applyCostSheetDraft({ lines: [row("a", { cost_currency: "GBP" })] }, fields, { fields, missing: [] });
+    expect(typedCurrency.state.lines[0]).toMatchObject({ unit_cost: "", cost_currency: "GBP" });
+    expect(typedCurrency.applied).toEqual([]);
+  });
+
   it("ac3_hidden_for_roles_and_ai_off", async () => {
+    // Positive control: the same screen shows the button for the owner.
+    const owner = await open();
+    expect(await screen.findByRole("button", { name: "Draft with AI" })).toBeInTheDocument();
+    document.body.innerHTML = "";
     // A role without trade:write: the kind is not listed.
     as("demo_viewer");
-    await open();
-    await new Promise((r) => setTimeout(r, 300));
+    const viewer = renderWithProviders(<CostSheetTab q={owner} canEdit />);
+    await screen.findByTestId("cost-sheet");
+    await waitFor(() => expect(viewer.client.isFetching()).toBe(0));
     expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
     document.body.innerHTML = "";
     // AI off.
     as("demo_owner");
     setMockWorkspaceAi(false);
-    renderWithProviders(<CostSheetTab q={await quotation()} canEdit />);
+    const off = renderWithProviders(<CostSheetTab q={owner} canEdit />);
     await screen.findByTestId("cost-sheet");
-    await new Promise((r) => setTimeout(r, 300));
+    await waitFor(() => expect(off.client.isFetching()).toBe(0));
     expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
   });
 
@@ -156,10 +210,5 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
     expect(o.status).toBe("saved");
     expect(o.kept).toContain("lines.0.unit_cost");
     expect(o.changed).toEqual(["lines.1.packing_cost"]);
-  });
-
-  it("ac8_request_shape_matches", () => {
-    const body = draftRequestBody("cost_sheet", { kind: "text", text: "unit cost 5" }, { lines: [{ unit_cost: "7" }] }, { type: "quotation", id: sid("q", 1) });
-    expect(body).toMatchObject({ kind: "cost_sheet", subject: { type: "quotation", id: sid("q", 1) }, source: { text: "unit cost 5" }, current: { lines: [{ unit_cost: "7" }] } });
   });
 });

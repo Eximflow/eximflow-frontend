@@ -170,7 +170,9 @@ function CostSheetEditor({ q, sheet, canEdit }: { q: Quotation; sheet: CostSheet
     kind: "cost_sheet",
     subject: { type: "quotation", id: q.id },
     outcome: draftOutcome,
-    current: () => costSheetCurrent(st),
+    // The description is context for the review: the sheet has no field for it.
+    only: (path) => !/^lines\.\d+\.description$/.test(path),
+    current: () => costSheetCurrent(),
     apply: (fields, d) => {
       const r = applyCostSheetDraft(st, fields, d);
       if (r.applied.length) {

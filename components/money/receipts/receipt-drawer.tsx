@@ -21,7 +21,12 @@ import { useCreditNoteDraft } from "./credit-note-draft"; // draft with AI part 
 
 export const receiptTone = (s: string) => (s === "allocated" ? "ok" : s === "partially_allocated" ? "warn" : "info");
 
-export function ReceiptDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
+/** Everything the drawer holds (the match and undo dialogs, a Draft credit note in progress) starts over for another receipt. */
+export function ReceiptDrawer(props: { id: string | null; onClose: () => void }) {
+  return <ReceiptDrawerFor key={props.id ?? "none"} {...props} />;
+}
+
+function ReceiptDrawerFor({ id, onClose }: { id: string | null; onClose: () => void }) {
   const t = useMoneyT();
   const q = useReceipt(id);
   const p = q.data;
