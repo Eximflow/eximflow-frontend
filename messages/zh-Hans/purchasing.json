@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "投入品",
-      "capital_goods": "资本货物"
+      "capital_goods": "资本货物",
+      "tools": "模具、夹具和工具"
     },
     "basis": {
       "per_unit": "按产出单位计",

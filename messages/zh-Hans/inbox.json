@@ -24,7 +24,8 @@
     "all": "全部",
     "email": "邮件",
     "whatsapp": "WhatsApp",
-    "a2a": "助手"
+    "a2a": "助手",
+    "whatsapp_member": "WhatsApp(成员转发)"
   },
   "row": {
     "unread": "未读",

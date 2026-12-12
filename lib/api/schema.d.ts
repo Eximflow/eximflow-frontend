@@ -33918,11 +33918,12 @@ export interface components {
         };
         /**
          * JobWorkGoodsClass
-         * @description What was sent: inputs (raw material) or capital goods (moulds, dies, jigs). Packs give each
-         *     class its own return period (ADR 0414).
+         * @description What was sent: inputs (raw material, semi-finished goods), capital goods (machinery), or
+         *     moulds, dies, jigs, fixtures and tools. Packs give each class its own return period, or none
+         *     (ADR 0414).
          * @enum {string}
          */
-        JobWorkGoodsClass: "input" | "capital_goods";
+        JobWorkGoodsClass: "input" | "capital_goods" | "tools";
         /**
          * JobWorkIssueCreate
          * @description Material sent to the job worker: from a lot (stock leaves it) or not tracked in stock.
@@ -38258,6 +38259,8 @@ export interface components {
             risk_flags: components["schemas"]["RiskFlag"][];
             /** Sent At */
             sent_at: string | null;
+            /** Sent By User Id */
+            sent_by_user_id: string | null;
             /** Subject */
             subject: string | null;
             /** To */
@@ -38639,7 +38642,7 @@ export interface components {
          * @description In this order everywhere (the `kinds` totals of the response).
          * @enum {string}
          */
-        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge" | "proceeds_caution_risk";
+        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge" | "proceeds_caution_risk" | "scrip_sale_unpaid";
         /** MoneyAtRiskKindTotal */
         MoneyAtRiskKindTotal: {
             /** Count */
@@ -54679,7 +54682,7 @@ export interface components {
          * SuggestedActionCode
          * @enum {string}
          */
-        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges" | "chase_buyer_before_limit";
+        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges" | "chase_buyer_before_limit" | "chase_scrip_buyer";
         /**
          * SuggestedActionKind
          * @enum {string}
@@ -56579,7 +56582,7 @@ export interface components {
          * ThreadChannel
          * @enum {string}
          */
-        ThreadChannel: "email" | "whatsapp" | "a2a";
+        ThreadChannel: "email" | "whatsapp" | "a2a" | "whatsapp_member";
         /** ThreadDetail */
         ThreadDetail: {
             /**

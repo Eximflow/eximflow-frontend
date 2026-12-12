@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Input",
-      "capital_goods": "Barangan modal"
+      "capital_goods": "Barangan modal",
+      "tools": "Acuan, die dan alatan"
     },
     "basis": {
       "per_unit": "Setiap unit keluaran",

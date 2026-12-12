@@ -24,7 +24,8 @@
     "all": "Semua",
     "email": "Email",
     "whatsapp": "WhatsApp",
-    "a2a": "Asisten"
+    "a2a": "Asisten",
+    "whatsapp_member": "WhatsApp (diteruskan anggota)"
   },
   "row": {
     "unread": "Belum dibaca",

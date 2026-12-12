@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "투입재",
-      "capital_goods": "자본재"
+      "capital_goods": "자본재",
+      "tools": "금형, 지그 및 공구"
     },
     "basis": {
       "per_unit": "산출 단위당",
