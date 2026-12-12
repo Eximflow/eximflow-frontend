@@ -442,7 +442,7 @@
       "action": "Definir status do reembolso",
       "actionFor": "Definir o status do reembolso de {name}",
       "title": "Status do reembolso de {name}",
-      "status": "Status",
+      "status": "Situação",
       "option": {
         "none": "Não configurada",
         "registered": "Registrada",

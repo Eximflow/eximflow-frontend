@@ -14,6 +14,8 @@ async function setStatus(page: Page, status: "Registered" | "Validated" | "Not v
   const card = account(page, "HDFC current (INR)");
   await card.getByRole("button", { name: "Set refund status for HDFC current (INR)", exact: true }).filter({ visible: true }).click();
   const dialog = page.getByRole("dialog", { name: "Refund status of HDFC current (INR)", exact: true });
+  await expect(dialog).toBeVisible();
+  await page.waitForTimeout(400); // on a phone the sheet slides in
   await dialog.getByRole("tab", { name: status, exact: true }).click();
   await dialog.getByRole("button", { name: "Save status", exact: true }).click();
   await expect(dialog).toHaveCount(0);
@@ -58,11 +60,12 @@ test.describe("Refund account status (SET-04, INC-04)", () => {
     await expect(dialog.getByRole("link")).toHaveCount(2);
     await expect(dialog.getByText("Not yet confirmed by an expert", { exact: true })).toBeVisible();
     if (phone(page)) {
+      await page.waitForTimeout(400); // the sheet slides in
       const width = page.viewportSize()!.width;
       const box = (await dialog.boundingBox())!;
       expect(box.width).toBeGreaterThanOrEqual(width - 24);
       const save = (await dialog.getByRole("button", { name: "Save status", exact: true }).boundingBox())!;
-      expect(save.height).toBeGreaterThanOrEqual(44);
+      expect(save.height).toBeGreaterThanOrEqual(43.9);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });

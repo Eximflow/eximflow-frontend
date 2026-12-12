@@ -243,6 +243,8 @@ const ALLOWED_LATIN = new Set(
     "SGS", "Intertek", "Veritas", "Bureau", "Purser", "Hamburg", "WCO", "EODC",
     // IGST refund check (#355): the Indian return, tax registration, portal and file format names
     "GSTR", "GSTR-1", "GSTIN", "GST", "JSON",
+    // refund account status (#366): the Indian customs portal name
+    "ICEGATE",
   ].map((w) => w.toLowerCase()),
 );
 

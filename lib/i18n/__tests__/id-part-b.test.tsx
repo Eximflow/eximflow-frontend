@@ -113,7 +113,7 @@ const SAME_AS_ENGLISH_ALLOWED = new Set<string>([
  * software). Any other 4+ letter word shared with the English value of the same key must be listed for that key in
  * SHARED_WORD_BY_KEY below, with a reason in the PR. A pasted English term (e.g. "letter of credit") therefore fails.
  */
-const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel", "gstr", "gstin", "igst", "json"]);
+const GLOBAL_LOANWORDS = new Set<string>(["status", "total", "bank", "margin", "data", "email", "whatsapp", "incoterm", "swift", "iban", "eximflow", "purser", "excel", "gstr", "gstin", "igst", "json", "icegate"]); // icegate: #366, the Indian customs portal name
 
 /**
  * Per-key exceptions: the 4+ letter words an Indonesian value keeps from its English source for that key. Each is a

@@ -9,6 +9,7 @@ import { DateText, ErrorPanel, SectionDrawer, ListEmpty } from "@/components/pat
 import { Button, Callout, ConfirmDialog, DropdownMenu, Flag, Pill, IconButton, useToast } from "@/components/ui";
 import { IconPlus, IconMore, IconEye, IconEyeOff, IconLock } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
+import { toneSoft } from "@/lib/tone";
 import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 import { bankBody, bankInitial, useBankFields } from "./fields";
 import { RefundStatusDialog } from "./refund-status-dialog"; // #366
@@ -222,9 +223,8 @@ function RefundStatusRow({ account: a, rule, canWrite, onRefund }: { account: Ba
   const label = status === "none" ? t("bank.refund.chip.none", { label: rule.label }) : t(`bank.refund.chip.${status}` as "bank.refund.chip.validated");
   return (
     <div data-testid="refund-status" className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-      <Pill tone={REFUND_TONE[status]} className="h-auto min-h-5 whitespace-normal py-0.5 text-start">
-        {label}
-      </Pill>
+      {/* a chip that wraps: the pack's rule label can be long, and the card is narrow on a phone */}
+      <span className={cn("inline-flex min-w-0 max-w-full items-start rounded-chip px-2 py-0.5 text-start text-[11.5px] font-semibold leading-4 [overflow-wrap:anywhere]", toneSoft[REFUND_TONE[status]])}>{label}</span>
       {(status === "validated" || status === "not_validated") && a.refund_account_checked_on && <span className="text-[12px] text-ink-4">{t("bank.refund.checkedOn")} <DateText value={a.refund_account_checked_on} /></span>}
       {canWrite && (
         <Button variant="ghost" size="sm" onClick={onRefund} aria-label={t("bank.refund.actionFor", { name: a.label })}>
