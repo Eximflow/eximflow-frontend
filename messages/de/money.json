@@ -308,6 +308,11 @@
         "reference_long": "Höchstens 120 Zeichen.",
         "notes_long": "Höchstens 500 Zeichen."
       }
+    },
+    "draft": {
+      "button": "Gutschriftanzeige entwerfen",
+      "nothingOutstanding": "Auf dieser Rechnung ist nichts offen, daher gibt es keine Minderzahlung gutzuschreiben.",
+      "openMatching": "Zuordnung des Zahlungseingangs öffnen"
     }
   },
   "allocate": {

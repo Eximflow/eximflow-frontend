@@ -817,6 +817,9 @@
       "capPer": "por {unit}",
       "rate": "{rate} %",
       "packKept": "{programme} sigue con la tasa del paquete de tu país y la hoja de costes la mantiene al guardar."
+    },
+    "draft": {
+      "pickLine": "Elige la línea de la cotización"
     }
   },
   "marginDialog": {

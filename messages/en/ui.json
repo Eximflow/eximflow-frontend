@@ -84,7 +84,9 @@
         "un_number_unknown": "UN number not found in the dangerous goods list",
         "document_type_unknown": "Document type not recognised",
         "amount_not_in_quote": "The source doesn’t state this amount",
-        "currency_mismatch": "Written in a different currency than this form"
+        "currency_mismatch": "Written in a different currency than this form",
+        "no_quotation_line": "No line of the quotation matches: choose it yourself",
+        "no_short_payment": "The invoice has nothing outstanding"
       },
       "source": {
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",

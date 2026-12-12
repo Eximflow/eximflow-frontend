@@ -119,12 +119,9 @@
     "received_on_future": "收货日期不能是未来日期。",
     "warehouse_unknown": "请选择仓库。",
     "receipt_reversed": "此收货已冲销。",
-    "lot_no_required": "请输入批次号。",
-    "lot_no_taken": "此批次号已被该产品使用。",
     "quantity_positive": "请输入大于零的数量。",
-    "lot_not_released": "此批次尚未放行，不能使用。",
     "lot_expired": "此批次已超过有效期。",
-    "insufficient_stock": "此批次仅剩 {free} 可用。",
+    "insufficient_stock": "此批次仅剩 {available} {unit} 可用。",
     "lot_allocated": "此批次已预留 {reserved}。请先释放预留。",
     "subject_unknown": "请选择一个未完成的销售订单或货运。",
     "agency_required": "请填写检验机构名称。",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "超出剩余应付金额（{left}）。",
     "payee_not_supplier": "收款人必须是此订单的供应商。",
     "outgoing_payment_locked": "已记录的付款只能修改备注和参考编号。请将其取消后重新记录。",
-    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。"
+    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。",
+    "over_allocation": "该行需要 {needed} {unit}，已预留 {allocated} {unit}。",
+    "hold_reason": "请说明批次暂扣的原因。",
+    "order_not_open": "库存只能预留给未结订单，不能预留给已发运、已关闭或已取消的订单。",
+    "product_mismatch": "此批次与该行不是同一产品。"
   },
   "common": {
     "cancel": "取消",
@@ -428,7 +429,6 @@
     "accepted": "合格",
     "rejected": "拒收",
     "rejectionReason": "拒收原因",
-    "lotNo": "批次号",
     "lotAuto": "自动生成",
     "batchNo": "生产批号",
     "mfg": "生产日期",
@@ -484,7 +484,6 @@
     "warehouse": "仓库",
     "mfg": "生产",
     "expiry": "有效期",
-    "qc": "质量控制",
     "receipt": "收货单",
     "openLot": "打开批次",
     "showLots": "显示批次",
@@ -532,7 +531,10 @@
     "files": "文件",
     "receipt": "收货单",
     "unitCost": "单位成本",
-    "received": "已收"
+    "received": "已收",
+    "holdReason": "暂扣原因",
+    "holdReasonRequired": "请说明批次暂扣的原因。",
+    "releaseReason": "原因"
   },
   "allocate": {
     "title": "预留库存",
@@ -549,7 +551,12 @@
     "reserve": "预留",
     "reserveFrom": "从 {lot} 预留",
     "confirm": "{count, plural, =0 {预留} other {从 # 个批次预留}}",
-    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留"
+    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留",
+    "line": "行",
+    "pickLine": "选择行",
+    "noLine": "此订单或货运中没有此产品的行。",
+    "noOrders": "没有未结订单。",
+    "noShipments": "没有进行中的货运。"
   },
   "opening": {
     "title": "添加期初库存",
@@ -558,7 +565,10 @@
     "warehouseRequired": "请选择仓库",
     "quantity": "数量（{unit}）",
     "confirm": "添加批次",
-    "done": "已添加批次 {lot}"
+    "done": "已添加批次 {lot}",
+    "reason": "原因",
+    "reasonRequired": "请说明添加此库存的原因。",
+    "lotAssigned": "批次号在添加批次时分配。"
   },
   "inspect": {
     "title": "记录检验",

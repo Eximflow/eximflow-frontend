@@ -204,7 +204,6 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
   "purchasing.movement.qc",
   "purchasing.record.total",
   "purchasing.send.whatsapp",
-  "purchasing.stock.qc",
   "purchasing.stock.sku",
   "purchasing.terms.incoterm",
   "risk.claims.history.moved",

@@ -817,6 +817,9 @@
       "capPer": "por {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} continua na taxa do seu pacote de país, e a planilha a mantém ao salvar."
+    },
+    "draft": {
+      "pickLine": "Escolha a linha da cotação"
     }
   },
   "marginDialog": {

@@ -308,6 +308,11 @@
         "reference_long": "Use at most 120 characters.",
         "notes_long": "Use at most 500 characters."
       }
+    },
+    "draft": {
+      "button": "Draft credit note",
+      "nothingOutstanding": "This invoice has nothing outstanding, so there is no short payment to credit.",
+      "openMatching": "Open receipt matching"
     }
   },
   "allocate": {

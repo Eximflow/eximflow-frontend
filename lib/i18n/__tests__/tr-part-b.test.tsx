@@ -164,7 +164,6 @@ const IDENTICAL_OK = new Map<string, string>([
   ["purchasing.terms.incoterm", "Incoterm, the trade term used as written"],
   ["purchasing.docs.version", "v and version argument, a version format"],
   ["purchasing.stock.sku", "SKU, the stock keeping unit code"],
-  ["purchasing.stock.qc", "QC, the quality control code"],
   ["purchasing.lot.qcTab", "QC, the quality control code"],
   ["purchasing.inspect.agencyPlaceholder", "SGS, Intertek and Bureau Veritas, inspection agency names"],
   ["purchasing.send.whatsapp", "WhatsApp product name"],

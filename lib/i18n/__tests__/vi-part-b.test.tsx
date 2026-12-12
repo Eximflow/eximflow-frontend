@@ -145,7 +145,6 @@ const IDENTICAL_ALLOW: Record<string, string> = {
   "purchasing.terms.incoterm": "trade term, product or brand name kept Latin",
   "purchasing.docs.version": "code, abbreviation or unit symbol kept Latin",
   "purchasing.stock.sku": "code, abbreviation or unit symbol kept Latin",
-  "purchasing.stock.qc": "code, abbreviation or unit symbol kept Latin",
   "purchasing.lot.qcTab": "code, abbreviation or unit symbol kept Latin",
   "purchasing.inspect.agencyPlaceholder": "trade term, product or brand name kept Latin",
   "purchasing.send.whatsapp": "trade term, product or brand name kept Latin",

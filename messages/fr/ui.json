@@ -84,7 +84,9 @@
         "un_number_unknown": "Numéro ONU introuvable dans la liste des marchandises dangereuses",
         "document_type_unknown": "Type de document non reconnu",
         "amount_not_in_quote": "La source n’indique pas ce montant",
-        "currency_mismatch": "Exprimé dans une autre devise que celle de ce formulaire"
+        "currency_mismatch": "Exprimé dans une autre devise que celle de ce formulaire",
+        "no_quotation_line": "Aucune ligne du devis correspondante : choisissez-la vous-même",
+        "no_short_payment": "La facture n’a aucun solde dû"
       },
       "source": {
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",

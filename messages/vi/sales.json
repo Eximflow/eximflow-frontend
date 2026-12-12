@@ -817,6 +817,9 @@
       "capPer": "mỗi {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} giữ theo tỷ lệ trong gói quốc gia của bạn, và bảng chi phí sẽ giữ nguyên khi bạn lưu."
+    },
+    "draft": {
+      "pickLine": "Chọn dòng báo giá"
     }
   },
   "marginDialog": {

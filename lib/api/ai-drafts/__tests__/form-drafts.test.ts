@@ -159,9 +159,9 @@ describe("mock mode", () => {
   const err = (p: Promise<unknown>) => p.then(() => null, (e) => e as { status: number; code?: string });
 
   it("mock_ops_match_backend_rules", async () => {
-    // The kinds (FE #259 sales_order and purchase_order, FE #260 product, company_profile and registration, FE #365 credit_note and price_list, FE #261 shipment_booking, packing_list, product_dg and party_document_requirements), the source rules and the filled-path rule.
+    // The kinds (FE #259 sales_order and purchase_order, FE #260 product, company_profile and registration, FE #365 credit_note and price_list, FE #261 shipment_booking, packing_list, product_dg and party_document_requirements, FE #485 cost_sheet and counter_offer), the source rules and the filled-path rule.
     const kinds = await callOp("list_ai_draft_kinds");
-    expect(kinds.map((k) => k.kind)).toEqual(["quotation", "party", "contact", "message", "sales_order", "purchase_order", "product", "company_profile", "registration", "credit_note", "price_list", "shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
+    expect(kinds.map((k) => k.kind)).toEqual(["quotation", "party", "contact", "message", "sales_order", "purchase_order", "product", "company_profile", "registration", "credit_note", "price_list", "shipment_booking", "packing_list", "product_dg", "party_document_requirements", "cost_sheet", "counter_offer"]);
     expect(await err(createFormDraft("quotation", { kind: "text", text: "x" }, {}, null).then(() => callOp("create_ai_draft", { body: { kind: "quotation" } })))).toMatchObject({ status: 422, code: "draft_source_required" });
     expect(await err(callOp("create_ai_draft", { body: { kind: "quotation", subject: { type: "quotation", id: DRAFT_ID } } }))).toMatchObject({ status: 422, code: "draft_source_required" });
     expect(await err(callOp("create_ai_draft", { body: { kind: "party", source: { text: "a", document_id: "d" } } }))).toMatchObject({ status: 422 });
