@@ -29,6 +29,7 @@ export function toOpenItem(i: S["DeskPlanItemRead"]): OpenItem {
     next_action: i.next_action ? { kind: i.next_action.kind, label: i.next_action.label } : null,
     proposed_by_desk: i.proposed_by_desk,
     decided_by_name: i.decided_by_name,
+    waiting_on: i.waiting_on ?? null, // #367
   };
 }
 
@@ -72,6 +73,7 @@ export function toNextStepItem(i: S["NextStepItemRead"]): NextSteps["items"][num
     next_action: i.next_action ? { kind: i.next_action.kind, label: i.next_action.label } : null,
     proposed_by_desk: i.proposed_by_desk,
     decided_by_name: i.decided_by_name,
+    waiting_on: i.waiting_on ?? null, // #367
     desk: i.desk,
   };
 }

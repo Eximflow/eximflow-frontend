@@ -667,6 +667,7 @@
       "changed": "Isto mudou. A versão mais recente está aparecendo; confira e salve de novo.",
       "filter": "Difere do banco"
     },
-    "unavailable": "Este registro não está mais disponível."
+    "unavailable": "Este registro não está mais disponível.",
+    "seeBankChase": "Ver a cobrança ao banco"
   }
 }

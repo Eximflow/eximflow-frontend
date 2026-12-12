@@ -265,7 +265,14 @@
     "resumedToast": "Plan repris.",
     "ran": "Exécution en cours.",
     "ranShadow": "Exécution en cours en mode fantôme : rien n’est envoyé.",
-    "nothingNext": "Rien à faire ensuite."
+    "nothingNext": "Rien à faire ensuite.",
+    "waitingOn": {
+      "bank": "En attente de la banque",
+      "person": "En attente d'une personne",
+      "forwarder": "En attente du transitaire",
+      "buyer": "En attente de l'acheteur",
+      "supplier": "En attente du fournisseur"
+    }
   },
   "risks": {
     "first_contact": "Premier message à ce destinataire",
