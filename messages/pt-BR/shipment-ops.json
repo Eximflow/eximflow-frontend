@@ -725,6 +725,7 @@
     "reviseConfirm": "Revisar",
     "revised": "Romaneio de embarque de volta ao rascunho",
     "revisedBecause": "Revisado: {reason}",
+    "draftRows": "Sugerido pela IA: {count, plural, one {# linha adicionada} other {# linhas adicionadas}}. Confira a linha de carga de cada uma e salve.",
     "finalTitle": "Final · revisão {revision}",
     "finalBody": "O documento do romaneio de embarque foi rascunhado a partir desta versão. Revise-o com um motivo para alterá-lo.",
     "newTitle": "Um novo romaneio de embarque",

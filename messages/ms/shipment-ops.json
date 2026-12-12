@@ -725,6 +725,7 @@
     "reviseConfirm": "Semak semula",
     "revised": "Senarai pembungkusan kembali ke draf",
     "revisedBecause": "Disemak semula: {reason}",
+    "draftRows": "Dicadangkan oleh AI: {count, plural, one {# baris ditambah} other {# baris ditambah}}. Semak baris kargo bagi setiap baris, kemudian simpan.",
     "finalTitle": "Muktamad · semakan {revision}",
     "finalBody": "Dokumen senarai pembungkusan digubal daripada versi ini. Semak semulanya dengan sebab untuk menukarnya.",
     "newTitle": "Senarai pembungkusan baharu",

@@ -725,6 +725,7 @@
     "reviseConfirm": "개정",
     "revised": "포장명세서를 초안 상태로 되돌렸습니다",
     "revisedBecause": "개정됨: {reason}",
+    "draftRows": "AI 추천: {count, plural, other {#행이 추가되었습니다}}. 각 행의 화물 품목을 확인한 뒤 저장하세요.",
     "finalTitle": "확정 · 개정 {revision}",
     "finalBody": "이 버전으로 포장명세서 문서를 작성했습니다. 변경하려면 사유와 함께 개정하세요.",
     "newTitle": "새 포장명세서",

@@ -725,6 +725,7 @@
     "reviseConfirm": "修訂",
     "revised": "裝箱單已退回草稿",
     "revisedBecause": "已修訂：{reason}",
+    "draftRows": "人工智能建議：已新增 {count, plural, other {# 列}}。請核對每列所屬的貨物項目，然後儲存。",
     "finalTitle": "已定稿 · 修訂 {revision}",
     "finalBody": "裝箱單文件是根據此版本草擬的。如需更改，請註明原因後修訂。",
     "newTitle": "新增裝箱單",

@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Nenhum código HS válido encontrado",
         "hs_suggest_unavailable": "Sugestão de código HS indisponível no momento",
         "registration_type_unknown": "Tipo de inscrição não reconhecido para este país",
-        "registration_invalid": "Encontrado, mas o número não passa na verificação do país"
+        "registration_invalid": "Encontrado, mas o número não passa na verificação do país",
+        "port_timezone_unknown": "Omitido: o fuso horário do porto não é conhecido",
+        "ambiguous_date": "Omitida: a data pode ser lida de mais de uma forma",
+        "no_shipment_line": "Nenhuma linha de carga corresponde: escolha você mesmo",
+        "un_number_unknown": "Número UN não encontrado na lista de cargas perigosas",
+        "document_type_unknown": "Tipo de documento não reconhecido"
       },
       "source": {
         "description": "Escolha a partir do que rascunhar. Somente campos vazios são preenchidos, e nada é salvo até você salvar o formulário.",

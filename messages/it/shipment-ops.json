@@ -725,6 +725,7 @@
     "reviseConfirm": "Rivedi",
     "revised": "Packing list tornata in bozza",
     "revisedBecause": "Rivista: {reason}",
+    "draftRows": "Suggerito dall'IA: {count, plural, one {# riga aggiunta} other {# righe aggiunte}}. Controlla la riga di merce di ciascuna, poi salva.",
     "finalTitle": "Definitiva · revisione {revision}",
     "finalBody": "Il documento packing list è stato redatto da questa versione. Lo riveda con una motivazione per modificarlo.",
     "newTitle": "Una nuova packing list",

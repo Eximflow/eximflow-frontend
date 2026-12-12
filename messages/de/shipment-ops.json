@@ -725,6 +725,7 @@
     "reviseConfirm": "Überarbeiten",
     "revised": "Packliste zurück im Entwurf",
     "revisedBecause": "Überarbeitet: {reason}",
+    "draftRows": "Von KI vorgeschlagen: {count, plural, one {# Zeile} other {# Zeilen}} hinzugefügt. Ladungsposition je Zeile prüfen, dann speichern.",
     "finalTitle": "Endgültig · Revision {revision}",
     "finalBody": "Das Dokument der Packliste wurde aus dieser Fassung entworfen. Überarbeiten Sie es mit einer Begründung, um es zu ändern.",
     "newTitle": "Eine neue Packliste",

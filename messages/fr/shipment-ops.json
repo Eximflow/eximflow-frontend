@@ -725,6 +725,7 @@
     "reviseConfirm": "Réviser",
     "revised": "Liste de colisage repassée en brouillon",
     "revisedBecause": "Révisée : {reason}",
+    "draftRows": "Suggéré par l’IA : {count, plural, one {# ligne ajoutée} other {# lignes ajoutées}}. Vérifiez la ligne de marchandise de chacune, puis enregistrez.",
     "finalTitle": "Définitive · révision {revision}",
     "finalBody": "Le document de liste de colisage a été rédigé à partir de cette version. Révisez-la avec un motif pour la modifier.",
     "newTitle": "Une nouvelle liste de colisage",
