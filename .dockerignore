@@ -1,0 +1,28 @@
+# Only what `next build` needs goes into the build context. Tests, docs, agent files and git
+# history never reach an image.
+.git
+.github
+.claude
+.next
+node_modules
+coverage
+playwright-report
+test-results
+tests
+**/__tests__
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+docs
+perf
+*.md
+!README.md
+.env
+.env.*
+Dockerfile
+.dockerignore
+lighthouserc.json
+playwright.config.ts
+vitest.config.mts
+**/.DS_Store
