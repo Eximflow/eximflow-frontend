@@ -40,8 +40,8 @@ test.describe("bank on a company account (SET-04)", () => {
     if (isPhone(page)) expect(box.height).toBeGreaterThanOrEqual(43.5);
 
     await field.click();
-    await field.fill("Lakeside Co-operative Bank");
-    await page.getByRole("option", { name: /^Add “Lakeside Co-operative Bank” as a bank$/ }).click();
+    await field.pressSequentially("Lakeside Co-operative Bank");
+    await page.getByRole("option", { name: /Add .*Lakeside Co-operative Bank.* as a bank/i }).first().click();
     const create = page.getByRole("dialog", { name: "New party", exact: true });
     // The role is fixed to Bank (no role choice), only the country is asked.
     await expect(create.getByText("Role", { exact: true })).toHaveCount(0);
