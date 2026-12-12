@@ -36,7 +36,7 @@ export function registerCreditMockOps(force = false): void {
   defineMockOp("get_credit_status", () =>
     act(() => {
       const o = overviewFor(scenario, open());
-      return { state: o.state, balance: o.balance, cycle_started_at: o.cycle_started_at, cycle_credited: o.cycle_credited, open_request: o.open_request, pauses_at_zero: o.pauses_at_zero };
+      return { state: o.state, balance: o.balance, cycle_started_at: o.cycle_started_at, cycle_credited: o.cycle_credited, open_request: o.open_request, pauses_at_zero: o.pauses_at_zero, paused_reason: o.paused_reason };
     }),
   );
   defineMockOp("get_credits", () =>

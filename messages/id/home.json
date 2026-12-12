@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (per {date}, {basis})",
       "none": "Tidak perlu konversi; semua jumlah dalam {base}.",
       "missing": "Tidak ada kurs terdaftar untuk {currencies}: jumlah tersebut tidak dikonversi."
+    },
+    "profit": {
+      "title": "Laba pengiriman",
+      "loading": "Memuat laba pengiriman",
+      "revenue": "Pendapatan",
+      "margin": "Margin aktual",
+      "marginPct": "Persentase margin",
+      "counts": "{shipments, plural, other {# pengiriman}} · {provisional} sementara",
+      "provisional": "Sementara",
+      "best": "Pengiriman terbaik",
+      "worst": "Pengiriman terlemah",
+      "hiddenList": "Nilai pengiriman disembunyikan untuk peran Anda",
+      "excluded": "{count} tidak dihitung (belum ada pendapatan atau kurs belum ada)",
+      "truncated": "Menampilkan 200 pengiriman terbaru",
+      "shipments": "{shipments, plural, other {# pengiriman}}",
+      "empty": {
+        "month": "Tidak ada pengiriman yang difakturkan bulan ini",
+        "quarter": "Tidak ada pengiriman yang difakturkan kuartal ini",
+        "year": "Tidak ada pengiriman yang difakturkan tahun keuangan ini"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "Belum dikonversi",
     "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terbesar dari {count} item",
-    "listLabel": "Item yang berisiko"
+    "listLabel": "Item yang berisiko",
+    "ai": {
+      "orderLabel": "Urutan",
+      "orderDefault": "Jumlah terbesar dulu",
+      "orderAi": "Paling penting dulu",
+      "rankedBy": "Diurutkan oleh AI {when}",
+      "suggestedBy": "Disarankan oleh AI",
+      "fromTemplate": "Dibuat dari templat",
+      "draftNext": "Buat draf langkah berikutnya",
+      "draftTitle": "Buat draf langkah berikutnya",
+      "draftDescription": "EximFlow menulis pesannya. Pesan menunggu di Persetujuan dan tidak ada yang dikirim sampai seseorang menyetujuinya.",
+      "recipient": "Penerima",
+      "recipientPlaceholder": "Pilih penerimanya",
+      "channel": "Saluran",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kontak",
+      "contactAny": "Kontak pertama untuk saluran ini",
+      "note": "Catatan untuk pesan",
+      "noteCount": "{count} dari {max} karakter",
+      "submit": "Buat draf untuk persetujuan",
+      "cancel": "Batal",
+      "drafted": "Draf menunggu di Persetujuan",
+      "openApprovals": "Buka",
+      "noContact": "Pihak ini tidak punya kontak {channel}",
+      "noContactAddress": "Kontak ini tidak punya alamat {channel}",
+      "partyUnavailable": "Pihak ini tidak bisa dipakai untuk draf. Pilih pihak lain.",
+      "noLongerAtRisk": "Item ini tidak lagi berisiko",
+      "noPermission": "Anda perlu izin mengedit catatan keuangan untuk membuat draf langkah berikutnya.",
+      "failed": "Draf tidak bisa dibuat. Coba lagi."
+    }
   }
 }

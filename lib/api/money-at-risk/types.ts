@@ -14,3 +14,9 @@ export interface MoneyAtRiskParams {
   kinds?: readonly MoneyAtRiskKind[];
   order?: MoneyAtRiskOrder;
 }
+
+// --- #248 AI order and "Draft next step" (marked block) ---
+export type MoneyAtRiskAI = Schema<"MoneyAtRiskAI">;
+export type MoneyAtRiskDraftBody = Schema<"MoneyAtRiskDraftRequest">;
+export type MoneyAtRiskDraftResult = Schema<"MoneyAtRiskDraftResult">;
+export type MoneyAtRiskDraftChannel = NonNullable<MoneyAtRiskDraftBody["channel"]>;

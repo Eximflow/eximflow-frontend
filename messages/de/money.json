@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Durch Gutschrift zur Rechnung {invoice} storniert",
+      "credit_note_ref": "Durch Gutschrift {number} storniert",
       "credit_note_changed": "Gutschrift zur Rechnung {invoice} geändert",
       "invoice_cancelled": "Storniert: Rechnung {invoice} wurde annulliert",
       "allocation_reversed": "Storniert: Ein Zahlungseingang zur Rechnung {invoice} wurde rückgängig gemacht",

@@ -53,7 +53,7 @@ export function commissionAccrualFixtures(): CommissionAccrual[] {
     row(3, { ...gulf, amount: "120.0000", currency: "EUR", order_ref: "SO-26-0044", invoice_number: "INV-26-0112", status: "accrued" }),
     row(4, { ...nile, amount: "300.0000", currency: "EUR", order_ref: "SO-26-0045", invoice_number: "INV-26-0115", status: "accrued", source_event: "invoice_finalised" }),
     row(5, { ...nile, amount: "200.0000", currency: "EUR", order_ref: "SO-26-0046", invoice_number: "INV-26-0118", status: "accrued", source_event: "invoice_finalised" }),
-    row(6, { ...nile, amount: "-80.0000", currency: "EUR", order_ref: "SO-26-0045", invoice_number: "INV-26-0115", status: "accrued", source_event: "credit_note", invoice_id: fixtureId(64, 4), sales_order_id: fixtureId(65, 4) }),
+    row(6, { ...nile, amount: "-80.0000", currency: "EUR", order_ref: "SO-26-0045", invoice_number: "INV-26-0115", status: "accrued", source_event: "credit_note", invoice_id: fixtureId(64, 4), sales_order_id: fixtureId(65, 4), reversed_by_note_id: fixtureId(67, 1), reversed_by_note_number: "CN-26-0004" }),
     row(7, { ...gulf, amount: "475.0000", currency: "USD", order_ref: "SO-26-0031", invoice_number: "INV-26-0071", status: "settled", outgoing_payment_id: fixtureId(66, 1) }),
     row(8, { ...gulf, amount: "475.0000", currency: "USD", order_ref: "SO-26-0032", invoice_number: "INV-26-0075", status: "settled", outgoing_payment_id: fixtureId(66, 1) }),
     row(9, { ...gulf, amount: "475.0000", currency: "USD", order_ref: "SO-26-0033", invoice_number: "INV-26-0079", status: "settled", outgoing_payment_id: fixtureId(66, 1) }),

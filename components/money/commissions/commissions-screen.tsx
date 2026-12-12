@@ -1,12 +1,13 @@
 "use client";
 
 // AGT-02 Commissions payable — what each sales representative has earned, per order and invoice, and settling it as one drafted payment.
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import { DataTable, DateText, ErrorPanel, ListPage, useListState, type BulkAction, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { Skeleton, useToast } from "@/components/ui";
 import { useCommissionAccruals, useCommissionSummary, useSettleCommissions } from "@/lib/api/commissions/hooks";
-import { reversalReason, settleBlock, settleTotal } from "@/lib/api/commissions/logic";
+import { reversalReason, reversingNote, settleBlock, settleTotal } from "@/lib/api/commissions/logic";
 import { ACCRUAL_STATUSES, type CommissionAccrual, type CommissionAccrualStatus, type CommissionSummaryRow } from "@/lib/api/commissions/types";
 import { isApiError } from "@/lib/api/core/errors";
 import { formatMoney } from "@/lib/format";
@@ -153,14 +154,30 @@ export function CommissionsScreen() {
   );
 }
 
-/** The commission, with the reason under a negative item ("Reversed by credit note on invoice INV-…"). */
+/** The commission, with the reason under a negative item ("Reversed by credit note CN-26-0004", a link when the person can open it). */
 function CommissionCell({ row }: { row: CommissionAccrual }) {
   const t = useMoneyT();
+  const { canRead } = useMoneyAccess();
   const reason = reversalReason(row);
+  const note = reason === "credit_note" ? reversingNote(row, canRead) : null;
+  const noteLabel = note ? t("commissions.reversal.credit_note_ref", { number: note.number }) : null;
   return (
     <span className="flex flex-col items-end gap-0.5">
       <Amount amount={row.amount} currency={row.currency} visible={row.costs_visible} />
-      {reason && <span className="text-[12px] text-ink-4">{t(`commissions.reversal.${reason}`, { invoice: row.invoice_number ?? "" })}</span>}
+      {reason &&
+        (note ? (
+          <span className="text-[12px] text-ink-3">
+            {note.href ? (
+              <Link href={note.href} className="text-action hover:underline relative max-md:after:absolute max-md:after:-inset-x-1 max-md:after:top-1/2 max-md:after:h-11 max-md:after:-translate-y-1/2 max-md:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-['']">
+                {noteLabel}
+              </Link>
+            ) : (
+              noteLabel
+            )}
+          </span>
+        ) : (
+          <span className="text-[12px] text-ink-3">{t(`commissions.reversal.${reason}`, { invoice: row.invoice_number ?? "" })}</span>
+        ))}
     </span>
   );
 }

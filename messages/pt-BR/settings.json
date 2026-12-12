@@ -193,6 +193,7 @@
     "address": "Endereço cadastrado",
     "addressMeta": "Impresso em todos os documentos",
     "editAddress": "Editar endereço cadastrado",
+    "draftElsewhere": "{fields}: não aplicado aqui. Abra “{where}” e rascunhe lá.",
     "money": "Dinheiro e tempo",
     "moneyMeta": "Moeda base, exercício fiscal, fuso horário",
     "editMoney": "Editar dinheiro e tempo",

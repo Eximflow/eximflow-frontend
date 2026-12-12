@@ -23,6 +23,10 @@ import { Button, Callout, ConfirmDialog, CountryPicker, Drawer, Select, Switch, 
 import { countryName } from "@/components/ui/display";
 import { IconPlus, IconEdit, IconArchive } from "@/components/ui/icons";
 import { formatDate } from "@/lib/format";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { DraftMarksSync, withMarks, type DraftMarks } from "../draft-marks";
+import { applyRegistrationDraft, filledStrings, putValues } from "../draft-adapters";
 import { EInvoicingSection } from "./e-invoicing-section";
 import { DATE_Y, DrawerBody, Panel, ReadOnlyNote, SettingsPage, str, throwIfErrors, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
 
@@ -344,7 +348,58 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
     : [];
   // END #227 REX
 
+  // Draft with AI (New registration only): the certificate fills type, number, country, issuer and dates; the drawer keeps the
+  // certificate's document id so the saved registration has it attached. Nothing is saved until "Add registration".
+  const outcome = useDraftOutcome();
+  const [documentId, setDocumentId] = useState<string | null>(null);
+  const [marks, setMarks] = useState<DraftMarks>({});
+  const startCountry = (multi && startEntity?.country) || home;
+  const forgetDraft = () => {
+    setDocumentId(null);
+    setMarks({});
+  };
+  const draftRow: FieldSpec[] = isNew
+    ? [
+        {
+          name: "_draft",
+          label: "",
+          type: "custom",
+          span: 2,
+          // A custom field is the only way to reach the drawer's form values from here: SectionDrawer (components/patterns,
+          // do not touch) has no slot above its fields. Follow-up: give it an `intro` slot like the create drawers have.
+          render: (p) => (
+            <>
+            <FormDraftButton
+              kind="registration"
+              className="max-md:min-h-11 max-md:w-full md:self-start"
+              outcome={outcome}
+              // The country the drawer opened with is a default, not something the person filled in.
+              current={() => {
+                const filled = filledStrings(p.values, ["type_code", "number", "country", "issuer", "valid_from", "valid_to"]);
+                if (filled.country === startCountry) delete filled.country;
+                return { ...filled, ...(documentId ? { document_id: documentId } : {}) };
+              }}
+              apply={(picked) => {
+                const r = applyRegistrationDraft(picked);
+                putValues(p.setValue, r.values);
+                // A new country with no type from the draft: the old type may not exist there (the country picker clears it the
+                // same way). A type the link asked for stays when the country is the one the drawer opened with.
+                const moved = r.values.country && r.values.country !== String(p.values.country ?? "");
+                if (moved && !r.values.type_code) p.setValue("type_code", r.values.country === startCountry && prefill?.type ? prefill.type : "");
+                if (r.documentId) setDocumentId(r.documentId);
+                setMarks((prev) => ({ ...prev, ...Object.fromEntries(r.applied.filter((f) => f.path !== "document_id").map((f) => [f.path, { confidence: f.confidence, value: r.values[f.path] }])) }));
+                return r.applied;
+              }}
+            />
+            <DraftMarksSync values={p.values} marks={marks} onChange={setMarks} />
+            </>
+          ),
+        },
+      ]
+    : [];
+
   const fields: FieldSpec[] = [
+    ...draftRow,
     // BEGIN #227 REX
     ...entityField,
     // END #227 REX
@@ -431,10 +486,14 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
     <SectionDrawer
       key={isNew ? "new" : (r?.id ?? "none")}
       open={!!editing}
-      onClose={onClose}
+      onClose={() => {
+        outcome.discarded();
+        forgetDraft();
+        onClose();
+      }}
       title={isNew ? t("registrations.add") : t("registrations.editTitle", { name: r?.type_name ?? "" })}
       saveLabel={isNew ? t("registrations.addConfirm") : t("common.save")}
-      fields={fields}
+      fields={withMarks(fields, marks)}
       initial={
         r
           ? {
@@ -476,6 +535,7 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
           scope: str(v.scope) || null,
           notes: str(v.notes) || null,
           print_on_documents: v.print_on_documents === true,
+          ...(isNew && documentId ? { document_id: documentId } : {}),
         };
         const types = await client.ensureQueryData({
           queryKey: registrationKeys.types(country),
@@ -495,6 +555,8 @@ function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }:
           void _e; // #227 REX
           await update.mutateAsync({ registration: r, patch });
         } else await create.mutateAsync(body);
+        outcome.saved(body);
+        forgetDraft();
         // BEGIN #227 REX: the entity detail lists its registrations ("Add REX number" goes away once one is live)
         void client.invalidateQueries({ queryKey: ["entities"] });
         // END #227 REX

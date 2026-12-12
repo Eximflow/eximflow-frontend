@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Revertida por nota de crédito en la factura {invoice}",
+      "credit_note_ref": "Revertida por nota de crédito {number}",
       "credit_note_changed": "Nota de crédito de la factura {invoice} modificada",
       "invoice_cancelled": "Revertida: la factura {invoice} se anuló",
       "allocation_reversed": "Revertida: se deshizo un cobro de la factura {invoice}",

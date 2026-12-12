@@ -193,6 +193,7 @@
     "address": "Registered address",
     "addressMeta": "Printed on every document",
     "editAddress": "Edit registered address",
+    "draftElsewhere": "{fields}: not applied here. Open “{where}” and draft there.",
     "money": "Money and time",
     "moneyMeta": "Base currency, financial year, time zone",
     "editMoney": "Edit money and time",

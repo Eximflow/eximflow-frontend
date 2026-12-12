@@ -350,6 +350,27 @@ describe("fix round (review of #144)", () => {
     expect(within(rowOf("SO-26-0041")).getByText("Credit note on invoice INV-26-0101 changed")).toBeTruthy();
   });
 
+  it("names the credit note and links to it on its invoice", async () => {
+    const note = { source_event: "credit_note", amount: "-80.0000", reversed_by_note_id: "00000000-0000-4000-8000-00000000f001", reversed_by_note_number: "CN-26-0004" };
+    serve([accrual(1, note)]);
+    render();
+    await screen.findByText("SO-26-0041");
+    const link = within(rowOf("SO-26-0041")).getByRole("link", { name: "Reversed by credit note CN-26-0004" });
+    expect(link.getAttribute("href")).toBe("/payments/invoices/00000000-0000-4000-8000-00000000d001?tab=notes");
+  });
+
+  it("shows the credit note number without a link when the id is null, and the invoice wording when both are null", async () => {
+    serve([accrual(1, { source_event: "credit_note", amount: "-80.0000", reversed_by_note_id: null, reversed_by_note_number: "CN-26-0004" }), accrual(2, { source_event: "credit_note", amount: "-80.0000", reversed_by_note_id: null, reversed_by_note_number: null })]);
+    render();
+    await screen.findByText("SO-26-0041");
+    const first = within(rowOf("SO-26-0041"));
+    expect(first.getByText("Reversed by credit note CN-26-0004")).toBeTruthy();
+    expect(first.queryByRole("link", { name: /credit note/ })).toBeNull();
+    const second = within(rowOf("SO-26-0042"));
+    expect(second.getByText("Reversed by credit note on invoice INV-26-0102")).toBeTruthy();
+    expect(second.queryByRole("link", { name: /credit note/ })).toBeNull();
+  });
+
   it("sends the filter to the API only when one value is chosen", async () => {
     const NILE_ROW = accrual(2, { agent_id: NILE, agent_name: "Nile Valley Sales Synthetic" });
     serve([accrual(1), NILE_ROW, accrual(3, { status: "settled" })], [summaryRow(), summaryRow({ agent_id: NILE, agent_name: "Nile Valley Sales Synthetic" })]);

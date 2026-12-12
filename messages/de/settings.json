@@ -193,6 +193,7 @@
     "address": "Firmenanschrift",
     "addressMeta": "Wird auf jedem Dokument gedruckt",
     "editAddress": "Firmenanschrift bearbeiten",
+    "draftElsewhere": "{fields}: hier nicht übernommen. Öffnen Sie „{where}“ und entwerfen Sie dort.",
     "money": "Geld und Zeit",
     "moneyMeta": "Basiswährung, Geschäftsjahr, Zeitzone",
     "editMoney": "Geld und Zeit bearbeiten",

@@ -120,6 +120,20 @@ export function reversalReason(a: Pick<CommissionAccrual, "amount" | "status" | 
   return "other";
 }
 
+/**
+ * The credit note that took an item back (BE #1032): its number, and where to open it. Credit notes have no screen of
+ * their own, they sit on the invoice's Notes tab, so the link goes there. `href` is null when the id or the invoice is
+ * unknown or the person can't open invoices (`finance:read`); the whole result is null when the backend names no credit note.
+ */
+export function reversingNote(
+  a: Pick<CommissionAccrual, "invoice_id" | "reversed_by_note_id" | "reversed_by_note_number">,
+  canOpen: boolean,
+): { number: string; href: string | null } | null {
+  const number = a.reversed_by_note_number?.trim();
+  if (!number) return null;
+  return { number, href: canOpen && a.reversed_by_note_id && a.invoice_id ? `/payments/invoices/${a.invoice_id}?tab=notes` : null };
+}
+
 export type SettleBlock = "hidden" | "notOwed" | "representative" | "currency" | "total";
 
 /**

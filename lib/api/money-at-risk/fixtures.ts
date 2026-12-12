@@ -4,13 +4,13 @@
  * so countdowns stay live. Rate arithmetic happens here, in the fixture, the way the server does it; the screen
  * never adds money.
  */
-import { DAY } from "@/lib/api/core/mock";
+import { DAY, HOUR } from "@/lib/api/core/mock"; // #248 (HOUR)
 import type { Schema } from "@/lib/api/core/typed";
 import { dayKey } from "@/lib/dates";
 import { MONEY_AT_RISK_KINDS } from "./logic";
 type MoneyFigure = Schema<"MoneyFigure">;
 type FxRateUsed = Schema<"FxRateUsed">;
-import type { MoneyAtRisk, MoneyAtRiskBlock, MoneyAtRiskKind, MoneyAtRiskLine, SuggestedActionCode } from "./types";
+import type { MoneyAtRisk, MoneyAtRiskBlock, MoneyAtRiskKind, MoneyAtRiskLine, MoneyAtRiskOrder, SuggestedActionCode } from "./types"; // #248 (MoneyAtRiskOrder)
 
 const USD_INR = 84.1;
 const dec = (n: number) => n.toFixed(4);
@@ -57,6 +57,21 @@ const SEEDS: Seed[] = [
   { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.00 more than the agreed tariff.", seen: -8 },
 ];
 
+// --- #248 (marked block) ---
+/** Which items the AI ranked (seed number, rank, sentence); the others stay unranked and come after, in the default order. */
+const AI_RANKING: readonly { n: number; rank: number; text: string }[] = [
+  { n: 2, rank: 1, text: "Claimed 41 days ago: a follow-up now is most likely to get it credited this month." },
+  { n: 1, rank: 2, text: "The claim window is closing and nothing blocks the claim, so filing it today is easy money." },
+  { n: 4, rank: 3, text: "The largest amount, 9 days past the deadline: an extension request is the only way to avoid a report." },
+  { n: 3, rank: 4, text: "The scrip is small but expires in 9 days; selling it is quick." },
+  { n: 5, rank: 5, text: "Due today; the bank usually issues the certificate within a day once asked." },
+  { n: 7, rank: 6, text: "Presentation closes in 4 days; the documents are ready." },
+  { n: 8, rank: 7, text: "Held since filing; a status request may release it." },
+];
+/** Who the next step goes to (the picker's demo parties); items without one start with an empty recipient. */
+export const SUGGESTED_PARTY: Readonly<Record<number, string>> = { 1: "pty_atlas", 2: "pty_atlas", 4: "pty_coastal", 5: "pty_coastal", 6: "pty_noor", 7: "pty_rheinfeld", 9: "pty_coastal" };
+const AI_RUN_ID = "a1000000-0000-4000-8000-000000000248";
+
 const baseOf = (currency: string, amount: number): number | null => (currency === "INR" ? amount : currency === "USD" ? amount * USD_INR : null);
 
 function line(s: Seed): MoneyAtRiskLine {
@@ -74,6 +89,10 @@ function line(s: Seed): MoneyAtRiskLine {
     explanation: s.text,
     suggested_action: { code: s.code, label: ACTION_LABELS[s.code] },
     first_seen_on: day(s.seen),
+    // --- #248 (marked block): the AI's rank and sentence for the items it ranked; the party the next step goes to.
+    ai_rank: AI_RANKING.find((r) => r.n === s.n)?.rank ?? null,
+    ai_explanation: AI_RANKING.find((r) => r.n === s.n)?.text ?? null,
+    suggested_party_id: SUGGESTED_PARTY[s.n] ?? null,
   };
 }
 
@@ -112,8 +131,10 @@ const RECOVERED = { currency: "INR", amount: "50000.0000", base_amount: "50000.0
  * Like the server: `kinds` filters the items, and `kinds[]`, `total`, `recovered` and `missing_rates` are all worked
  * out over the filtered items (an unselected kind comes back with count 0 and an empty total).
  */
-export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], generatedAt: string = new Date().toISOString()): MoneyAtRisk {
+export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], generatedAt: string = new Date().toISOString(), order: MoneyAtRiskOrder = "default"): MoneyAtRisk { // #248 (order)
   const all = SEEDS.map(line).sort(byRisk);
+  // --- #248 (marked block): `order=ai` puts the ranked items first by rank (stable: the others keep the default order).
+  if (order === "ai") all.sort((a, b) => (a.ai_rank ?? 1e9) - (b.ai_rank ?? 1e9));
   const items = kinds.length ? all.filter((l) => kinds.includes(l.kind)) : all;
   const recovered = !kinds.length || kinds.includes(RECOVERED_KIND) ? [RECOVERED] : [];
   return {
@@ -131,6 +152,7 @@ export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], gener
     }),
     items,
     truncated: false,
+    ai: { ranked_at: new Date(Date.parse(generatedAt) - HOUR).toISOString(), run_id: AI_RUN_ID, items_ranked: AI_RANKING.length }, // #248
   };
 }
 
