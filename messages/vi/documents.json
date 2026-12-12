@@ -1144,9 +1144,17 @@
       "byHand": "Mẫu này được viết tay: đổi nội dung trong nguồn bên dưới, hoặc sắp xếp bằng các khối.",
       "edited": "Nguồn đã được sửa tay sau khi trình thiết kế lưu: hãy sửa bên dưới, hoặc mở lại bố cục.",
       "standard": "Mẫu này là bố cục chuẩn EximFlow: đổi nội dung trong nguồn bên dưới, hoặc sắp xếp bằng các khối.",
-      "empty": "Viết mẫu bên dưới, hoặc sắp xếp trang bằng các khối."
+      "empty": "Viết mẫu bên dưới, hoặc sắp xếp trang bằng các khối.",
+      "legacy": "Mẫu này được dàn trang bằng trình thiết kế cũ. Hãy mở trong trình thiết kế để chuyển thành mẫu của trình thiết kế."
     },
-    "checkedByPreview": "Mẫu này dùng tính năng mà trình sửa không kiểm tra được ở đây. Bản xem trước bên dưới cho thấy kết quả."
+    "checkedByPreview": "Mẫu này dùng tính năng mà trình sửa không kiểm tra được ở đây. Bản xem trước bên dưới cho thấy kết quả.",
+    "designed": "Đã thiết kế",
+    "handEdit": {
+      "title": "Thay bố cục đã thiết kế bằng các chỉnh sửa của bạn?",
+      "body": "Mẫu này được dàn trang trong trình thiết kế. Lưu một nguồn viết tay sẽ bỏ bố cục đó, và trình thiết kế sẽ đề nghị bắt đầu lại từ các khối chuẩn.",
+      "confirm": "Lưu và bỏ bố cục"
+    },
+    "sourceChangedElsewhere": "Mẫu này đã được thay đổi ở nơi khác sau khi bạn mở. Các chỉnh sửa của bạn trong nguồn vẫn được giữ; khi lưu, bạn có thể phải tải lại trước."
   },
   "variants": {
     "title": "Thiết lập theo người mua",
@@ -1418,7 +1426,19 @@
       "keepSource": "Giữ nguồn và quay lại",
       "footnote": "Không có gì thay đổi cho đến khi bạn lưu. Thiết lập mẫu giữ trình sửa nguồn cho những nội dung mà trình thiết kế không biểu đạt được."
     },
-    "saveShort": "Lưu"
+    "saveShort": "Lưu",
+    "convert": {
+      "note": "Mẫu này được lưu bằng trình thiết kế cũ, bố cục nằm trong nguồn. Hãy chuyển nó thành mẫu của trình thiết kế để bố cục được lưu dưới dạng dữ liệu.",
+      "action": "Chuyển thành mẫu của trình thiết kế"
+    },
+    "unknown": {
+      "badge": "Không còn khả dụng",
+      "hint": "EximFlow không còn in giá trị này. Giá trị sẽ bị gỡ khi bạn lưu.",
+      "status": "{count, plural, one {# giá trị không còn khả dụng và sẽ bị gỡ} other {# giá trị không còn khả dụng và sẽ bị gỡ}} khi lưu",
+      "confirmTitle": "Gỡ các giá trị không còn khả dụng?",
+      "confirmBody": "Các giá trị này không thể in nữa và sẽ bị gỡ khỏi bố cục khi bạn lưu: {names}.",
+      "confirm": "Gỡ và lưu"
+    }
   },
   "origin": {
     "title": "Giấy chứng nhận xuất xứ (C/O)",
