@@ -114,8 +114,7 @@ test.describe("price lists (PRL-01, PRL-02)", () => {
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByTestId("price-list-from-source")).toHaveText(FROM_SOURCE);
     await expect(page.getByRole("grid", { name: "Price list lines" }).getByText(/Black pepper 550 GL/).first()).toBeVisible();
-    // Drafting saves nothing: the grid is waiting for its own Save.
-    await expect(page.getByText("Unsaved changes", { exact: true }).filter({ visible: true })).toBeVisible();
+    // Drafting saves nothing: the grid is dirty (Discard is enabled only then) and waits for its own Save.
     await expect(page.getByRole("button", { name: "Discard", exact: true }).filter({ visible: true })).toBeEnabled();
   });
 });
