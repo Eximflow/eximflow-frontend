@@ -938,10 +938,46 @@
       "origin_hs_code_required": "Das Arbeitsblatt braucht den HS-Code des Produkts. Erfassen Sie ihn zuerst am Produkt.",
       "origin_agreement_not_in_force": "Dieses Abkommen ist am Gültigkeitsbeginn nicht in Kraft.",
       "origin_validity_order": "Das Gültig-bis-Datum darf nicht vor dem Gültig-ab-Datum liegen.",
-      "origin_currency_invalid": "Das ist kein Währungscode."
+      "origin_currency_invalid": "Das ist kein Währungscode.",
+      "origin_price_basis_not_accepted": "{agreement} misst den Wert am Preis {accepted}. Geben Sie den Preis auf dieser Basis an.",
+      "origin_country_not_party": "{country} ist kein Mitglied von {agreement}.",
+      "origin_trading_parties_required": "{agreement} ist für verschiedene Länder zu unterschiedlichen Zeitpunkten in Kraft getreten. Wählen Sie Ausfuhr- und Einfuhrland.",
+      "origin_party_not_in_force": "{agreement} ist für {country} nicht in Kraft. Dafür kann keine Präferenz beansprucht werden.",
+      "origin_agreement_not_in_force_from": "{agreement} gilt ab {date}.",
+      "origin_hs_edition_changed": "Der HS-Code {hs_code} wurde nach {edition} geändert, der Ausgabe, in der die Regeln von {agreement} verfasst sind. Er kann daher nicht automatisch geprüft werden. Lassen Sie diese Berechnung von einem Zollbeauftragten prüfen.",
+      "origin_hs_edition_changed_input": "Eingangsware {n}: Der HS-Code {hs_code} wurde nach {edition} geändert, der Ausgabe, in der die Regeln von {agreement} verfasst sind. Er kann daher nicht automatisch geprüft werden. Lassen Sie diese Berechnung von einem Zollbeauftragten prüfen."
     },
     "confirmedBy": "Bestätigt am {date} von {name}",
-    "useCurrency": "{currency} für alle Eingangswaren verwenden"
+    "useCurrency": "{currency} für alle Eingangswaren verwenden",
+    "pair": {
+      "exporting": "Ausfuhrland",
+      "importing": "Einfuhrland",
+      "choose": "Land wählen",
+      "chooseAgreement": "Zuerst ein Abkommen wählen",
+      "validFrom": "Gültig ab",
+      "inForce": "In Kraft ab {date} für {country}",
+      "notInForce": "{agreement} ist für {country} nicht in Kraft.",
+      "basisOnly": "{agreement} misst den Wert am Preis {basis}.",
+      "fobUplift": "Bei einem FOB-Preis gelten für den Wertanteil Regeln, die {pct} Prozentpunkte strenger sind.",
+      "basisChanged": "Preisbasis für {agreement} auf {basis} geändert.",
+      "useBasis": "{basis} verwenden",
+      "basisWord": {
+        "EXW": "ab Werk",
+        "FOB": "frei an Bord (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Die Produktregeln von {agreement} sind in {edition} verfasst. Bei Produkten, deren Code sich seither geändert hat, muss ein Zollbeauftragter prüfen."
+    },
+    "textile": {
+      "note": "{agreement} gewährt Waren aus Kapitel {chapter} keine Werttoleranz, daher muss bei jeder nicht ursprungsbegründenden Vorleistung die Tarifebene wechseln ({level}).",
+      "none": "Keine Toleranz",
+      "level": {
+        "heading": "Position",
+        "subheading": "Unterposition",
+        "chapter": "Kapitel"
+      }
+    }
   },
   "exportControl": {
     "title": "Ausfuhrkontrolle",
