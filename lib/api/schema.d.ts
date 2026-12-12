@@ -38139,11 +38139,13 @@ export interface components {
          * @description In this order everywhere (the `kinds` totals of the response).
          * @enum {string}
          */
-        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge";
+        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge" | "proceeds_caution_risk";
         /** MoneyAtRiskKindTotal */
         MoneyAtRiskKindTotal: {
             /** Count */
             count: number;
+            /** In Grand Total */
+            in_grand_total: boolean;
             kind: components["schemas"]["MoneyAtRiskKind"];
             /** Label */
             label: string;
@@ -53961,7 +53963,7 @@ export interface components {
          * SuggestedActionCode
          * @enum {string}
          */
-        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges";
+        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges" | "chase_buyer_before_limit";
         /**
          * SuggestedActionKind
          * @enum {string}
