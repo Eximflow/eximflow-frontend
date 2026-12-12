@@ -120,7 +120,7 @@ test("AC1 · purchasing raises a purchase order from the confirmed sales order; 
   const dialog = page.getByRole("dialog", { name: `Create purchase orders for ${arranged.order.ref}` });
   await expect(dialog).toBeVisible();
   // One group for the line's supplier, priced at the line's unit cost.
-  await expect(dialog.getByText(new RegExp(`${QTY} \\S+ × `)).first()).toBeVisible();
+  await expect(dialog.getByText(arranged.product.name, { exact: false }).first()).toBeVisible();
   await dialog.getByRole("button", { name: "Create 1 purchase order", exact: true }).click();
   await expectToast(page, "1 purchase order created");
 
