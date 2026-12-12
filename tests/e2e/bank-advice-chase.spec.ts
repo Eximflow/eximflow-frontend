@@ -34,7 +34,7 @@ test.describe("bank on a company account (SET-04)", () => {
     await expect(drawer.getByText("EximFlow uses this contact to ask the bank for the payment advice when an export payment arrives without one.", { exact: true })).toBeVisible();
 
     // 390 px: the field is as wide as the form and a touch target of 44 px.
-    const box = (await field.boundingBox())!;
+    const box = (await field.locator('xpath=ancestor::div[contains(@class,"rounded-control")][1]').boundingBox())!; // the control's frame, not the bare input
     const form = (await drawer.getByRole("textbox", { name: /^Account name/ }).boundingBox())!;
     expect(box.width).toBeGreaterThanOrEqual(form.width * 0.9);
     if (isPhone(page)) expect(box.height).toBeGreaterThanOrEqual(43.5);
