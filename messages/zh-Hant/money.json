@@ -308,6 +308,11 @@
         "reference_long": "最多120個字元。",
         "notes_long": "最多500個字元。"
       }
+    },
+    "draft": {
+      "button": "擬稿貸項通知書",
+      "nothingOutstanding": "該發票沒有未收款項，因此沒有可沖減的短付款。",
+      "openMatching": "開啟收款配對"
     }
   },
   "allocate": {

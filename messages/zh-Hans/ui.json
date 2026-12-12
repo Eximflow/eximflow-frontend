@@ -84,7 +84,9 @@
         "un_number_unknown": "危险品清单中找不到该 UN 编号",
         "document_type_unknown": "无法识别单证类型",
         "amount_not_in_quote": "来源中未注明此金额",
-        "currency_mismatch": "所用币种与此表单不同"
+        "currency_mismatch": "所用币种与此表单不同",
+        "no_quotation_line": "没有匹配的报价行：请自行选择",
+        "no_short_payment": "该发票没有未收款项"
       },
       "source": {
         "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",

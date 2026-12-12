@@ -84,7 +84,9 @@
         "un_number_unknown": "Número ONU no encontrado en la lista de mercancías peligrosas",
         "document_type_unknown": "Tipo de documento no reconocido",
         "amount_not_in_quote": "La fuente no indica este importe",
-        "currency_mismatch": "Está en una moneda distinta a la de este formulario"
+        "currency_mismatch": "Está en una moneda distinta a la de este formulario",
+        "no_quotation_line": "Ninguna línea de la cotización coincide: elige una tú",
+        "no_short_payment": "La factura no tiene saldo pendiente"
       },
       "source": {
         "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",

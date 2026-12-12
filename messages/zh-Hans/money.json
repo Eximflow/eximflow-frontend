@@ -308,6 +308,11 @@
         "reference_long": "最多120个字符。",
         "notes_long": "最多500个字符。"
       }
+    },
+    "draft": {
+      "button": "起草贷项通知单",
+      "nothingOutstanding": "该发票没有未收款项，因此没有可冲减的少付款。",
+      "openMatching": "打开收款匹配"
     }
   },
   "allocate": {

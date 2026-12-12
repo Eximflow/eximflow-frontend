@@ -308,6 +308,11 @@
         "reference_long": "En fazla 120 karakter kullanın.",
         "notes_long": "En fazla 500 karakter kullanın."
       }
+    },
+    "draft": {
+      "button": "Alacak dekontu taslağı hazırla",
+      "nothingOutstanding": "Bu faturada ödenmemiş tutar yok, bu yüzden alacak kaydedilecek eksik ödeme bulunmuyor.",
+      "openMatching": "Tahsilat eşleştirmesini aç"
     }
   },
   "allocate": {
