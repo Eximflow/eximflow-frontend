@@ -72,7 +72,11 @@
         "no_list_price": "Tiada harga senarai yang terpakai",
         "tax_id_invalid": "Dijumpai, tetapi gagal semakan pendaftaran",
         "supplier_required": "Belum ada pembekal dipilih",
-        "no_cost_price": "Tiada harga kos pada pesanan jualan"
+        "no_cost_price": "Tiada harga kos pada pesanan jualan",
+        "no_valid_hs_code": "Tiada kod HS yang sah ditemui",
+        "hs_suggest_unavailable": "Cadangan kod HS tidak tersedia buat masa ini",
+        "registration_type_unknown": "Jenis pendaftaran tidak dikenali untuk negara ini",
+        "registration_invalid": "Dijumpai, tetapi nombor gagal semakan negara"
       },
       "source": {
         "description": "Pilih apa yang hendak dijadikan draf. Hanya medan kosong diisi, dan tiada apa disimpan sehingga anda menyimpan borang.",

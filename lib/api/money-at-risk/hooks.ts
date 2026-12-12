@@ -1,8 +1,12 @@
 "use client";
 
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query"; // #248
+import { getApiMode } from "@/lib/api/core/config"; // #248
 import { useOp, useOpMutation } from "@/lib/api/core/hooks";
+import { callOp } from "@/lib/api/core/ops"; // #248
 import "./mock"; // registers the mock handlers: screens reach the domain through its hooks only
+import { mockDraftRecipient } from "./mock"; // #248
 import { moneyAtRiskKeys, moneyAtRiskQuery } from "./keys";
 import type { MoneyAtRiskKind, MoneyAtRiskParams } from "./types";
 
@@ -32,5 +36,31 @@ export function useRefreshMoneyAtRisk() {
         client.invalidateQueries({ queryKey: ["dashboards"] }),
       ]);
     },
+  });
+}
+
+// --- #248 (marked block) ---
+/**
+ * "Draft next step": the answer is an approval waiting in Approvals, nothing is sent. The list stays as it is (the
+ * item is still at risk); Approvals and the dashboard refetch.
+ */
+export function useDraftMoneyAtRisk() {
+  return useOpMutation("draft_money_at_risk", { invalidate: [["approvals"], ["dashboards"]], retry: false });
+}
+
+/**
+ * The recipient of a draft: the party's preferred channel and its contacts with their email and WhatsApp (`ContactRead`).
+ * In http it is `get_party` + `list_contacts`; in mock mode it serves the demo parties the `PartyPicker` offers.
+ */
+export function useDraftRecipient(partyId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["money-at-risk", "draft-recipient", partyId ?? ""],
+    queryFn: async ({ signal }) => {
+      if (getApiMode() === "mock") return mockDraftRecipient(partyId as string);
+      const [party, contacts] = await Promise.all([callOp("get_party", { path: { party_id: partyId as string }, signal }), callOp("list_contacts", { path: { party_id: partyId as string }, signal })]);
+      return { preferred_channel: party.preferred_channel ?? null, contacts: contacts as ReturnType<typeof mockDraftRecipient>["contacts"] };
+    },
+    enabled: !!partyId,
+    staleTime: 60_000,
   });
 }

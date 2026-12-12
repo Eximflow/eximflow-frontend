@@ -72,7 +72,11 @@
         "no_list_price": "Tidak ada harga daftar yang berlaku",
         "tax_id_invalid": "Ditemukan, tetapi gagal pemeriksaan registrasi",
         "supplier_required": "Belum ada pemasok yang dipilih",
-        "no_cost_price": "Tidak ada harga pokok pada pesanan penjualan"
+        "no_cost_price": "Tidak ada harga pokok pada pesanan penjualan",
+        "no_valid_hs_code": "Kode HS yang valid tidak ditemukan",
+        "hs_suggest_unavailable": "Saran kode HS tidak tersedia saat ini",
+        "registration_type_unknown": "Jenis registrasi tidak dikenali untuk negara ini",
+        "registration_invalid": "Ditemukan, tetapi nomornya gagal pemeriksaan negara"
       },
       "source": {
         "description": "Pilih dari apa penyusunan dibuat. Hanya kolom kosong yang diisi, dan tidak ada yang disimpan sampai Anda menyimpan formulir.",

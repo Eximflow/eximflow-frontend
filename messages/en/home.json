@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (as of {date}, {basis})",
       "none": "No conversion was needed; every amount is in {base}.",
       "missing": "No listed rate for {currencies}: those amounts are not converted."
+    },
+    "profit": {
+      "title": "Shipment profit",
+      "loading": "Loading shipment profit",
+      "revenue": "Revenue",
+      "margin": "Actual margin",
+      "marginPct": "Margin %",
+      "counts": "{shipments, plural, one {# shipment} other {# shipments}} · {provisional} provisional",
+      "provisional": "Provisional",
+      "best": "Best shipments",
+      "worst": "Worst shipments",
+      "hiddenList": "Shipment amounts are hidden for your role",
+      "excluded": "{count} left out (no revenue yet or a missing rate)",
+      "truncated": "Showing the 200 most recent shipments",
+      "shipments": "{shipments, plural, one {# shipment} other {# shipments}}",
+      "empty": {
+        "month": "No shipments invoiced this month",
+        "quarter": "No shipments invoiced this quarter",
+        "year": "No shipments invoiced this financial year"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "Not converted",
     "record": "Open record",
     "truncated": "Showing the {shown} largest of {count} items",
-    "listLabel": "Items at risk"
+    "listLabel": "Items at risk",
+    "ai": {
+      "orderLabel": "Order",
+      "orderDefault": "Largest amount first",
+      "orderAi": "Most important first",
+      "rankedBy": "Ranked by AI {when}",
+      "suggestedBy": "Suggested by AI",
+      "fromTemplate": "Drafted from a template",
+      "draftNext": "Draft next step",
+      "draftTitle": "Draft the next step",
+      "draftDescription": "EximFlow writes the message. It waits in Approvals and nothing is sent until someone approves it.",
+      "recipient": "Recipient",
+      "recipientPlaceholder": "Choose who it goes to",
+      "channel": "Channel",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contact",
+      "contactAny": "First contact with this channel",
+      "note": "Note for the message",
+      "noteCount": "{count} of {max} characters",
+      "submit": "Draft for approval",
+      "cancel": "Cancel",
+      "drafted": "Draft waiting in Approvals",
+      "openApprovals": "Open",
+      "noContact": "This party has no {channel} contact",
+      "noContactAddress": "This contact has no {channel} address",
+      "partyUnavailable": "This party can't be used for a draft. Choose another one.",
+      "noLongerAtRisk": "This item is no longer at risk",
+      "noPermission": "You need permission to edit finance records to draft a next step.",
+      "failed": "The draft could not be made. Try again."
+    }
   }
 }

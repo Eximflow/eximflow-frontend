@@ -72,7 +72,11 @@
         "no_list_price": "Geçerli bir liste fiyatı yok",
         "tax_id_invalid": "Bulundu, ama kayıt denetimini geçemedi",
         "supplier_required": "Henüz bir tedarikçi seçilmedi",
-        "no_cost_price": "Satış siparişinde maliyet fiyatı yok"
+        "no_cost_price": "Satış siparişinde maliyet fiyatı yok",
+        "no_valid_hs_code": "Geçerli bir HS kodu bulunamadı",
+        "hs_suggest_unavailable": "HS kodu önerisi şu anda kullanılamıyor",
+        "registration_type_unknown": "Bu ülke için kayıt türü tanınmadı",
+        "registration_invalid": "Bulundu, ama numara ülkenin denetimini geçemedi"
       },
       "source": {
         "description": "Neyden taslak hazırlanacağını seçin. Yalnızca boş alanlar doldurulur; formu kaydedene kadar hiçbir şey kaydedilmez.",

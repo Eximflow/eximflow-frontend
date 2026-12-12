@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (al {date}, {basis})",
       "none": "Nessuna conversione necessaria; tutti gli importi sono in {base}.",
       "missing": "Nessun tasso registrato per {currencies}: questi importi non sono convertiti."
+    },
+    "profit": {
+      "title": "Utile per spedizione",
+      "loading": "Caricamento dell’utile per spedizione",
+      "revenue": "Ricavi",
+      "margin": "Margine effettivo",
+      "marginPct": "Margine %",
+      "counts": "{shipments, plural, one {# spedizione} other {# spedizioni}} · {provisional} provvisorie",
+      "provisional": "Provvisorio",
+      "best": "Spedizioni migliori",
+      "worst": "Spedizioni peggiori",
+      "hiddenList": "Gli importi delle spedizioni sono nascosti per il tuo ruolo",
+      "excluded": "{count} escluse (ancora nessun ricavo o tasso mancante)",
+      "truncated": "Sono mostrate le 200 spedizioni più recenti",
+      "shipments": "{shipments, plural, one {# spedizione} other {# spedizioni}}",
+      "empty": {
+        "month": "Nessuna spedizione fatturata questo mese",
+        "quarter": "Nessuna spedizione fatturata questo trimestre",
+        "year": "Nessuna spedizione fatturata in questo esercizio"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "Non convertito",
     "record": "Apri il record",
     "truncated": "Vengono mostrate le {shown} voci più grandi su {count}",
-    "listLabel": "Voci a rischio"
+    "listLabel": "Voci a rischio",
+    "ai": {
+      "orderLabel": "Ordine",
+      "orderDefault": "Importo maggiore per primo",
+      "orderAi": "Più importante per primo",
+      "rankedBy": "Ordinato dall’IA {when}",
+      "suggestedBy": "Suggerito dall'IA",
+      "fromTemplate": "Redatto da un modello",
+      "draftNext": "Prepara il prossimo passo",
+      "draftTitle": "Prepara il prossimo passo",
+      "draftDescription": "EximFlow scrive il messaggio. Resta in Approvazioni e non viene inviato nulla finché qualcuno non lo approva.",
+      "recipient": "Destinatario",
+      "recipientPlaceholder": "Scegli a chi va indirizzato",
+      "channel": "Canale",
+      "channelEmail": "E-mail",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contatto",
+      "contactAny": "Primo contatto con questo canale",
+      "note": "Nota per il messaggio",
+      "noteCount": "{count} di {max} caratteri",
+      "submit": "Prepara per l’approvazione",
+      "cancel": "Annulla",
+      "drafted": "Bozza in attesa in Approvazioni",
+      "openApprovals": "Apri",
+      "noContact": "Questa controparte non ha un contatto {channel}",
+      "noContactAddress": "Questo contatto non ha un indirizzo {channel}",
+      "partyUnavailable": "Questa controparte non può essere usata per una bozza. Scegline un’altra.",
+      "noLongerAtRisk": "Questa voce non è più a rischio",
+      "noPermission": "Serve il permesso di modificare i dati finanziari per preparare il prossimo passo.",
+      "failed": "Non è stato possibile creare la bozza. Riprova."
+    }
   }
 }

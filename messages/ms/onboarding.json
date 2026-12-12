@@ -340,8 +340,7 @@
       "unknown": "Fail ini tidak dapat dibaca"
     },
     "review": {
-      "empty": "Belum ada apa-apa untuk disemak.",
-      "reading": "Semakan dibuka apabila pembacaan tamat.",
+      "reading": "Rekod baharu muncul di sini apabila setiap fail dibaca.",
       "line": "{kind}: {count} untuk disemak",
       "kind": {
         "party": "Rakan niaga",
@@ -349,7 +348,150 @@
         "company_registration": "Pendaftaran",
         "company_bank_account": "Akaun bank",
         "numbering_series": "Siri penomboran"
-      }
+      },
+      "filter": {
+        "label": "Penapis",
+        "status": "Status",
+        "errors": "Ada ralat",
+        "duplicates": "Kemungkinan pendua"
+      },
+      "status": {
+        "proposed": "Perlu disemak",
+        "all": "Semua",
+        "created": "Dicipta",
+        "linked": "Dipautkan",
+        "rejected": "Ditolak"
+      },
+      "kindsLabel": "Jenis rekod",
+      "listLabel": "Rekod yang dicadangkan",
+      "untitled": "Rekod tanpa nama",
+      "seen": "{count, plural, one {Dilihat dalam # fail} other {Dilihat dalam # fail}}",
+      "source": {
+        "tally": "Daripada eksport Tally anda",
+        "rules": "Dibaca daripada teks dokumen"
+      },
+      "errorsCount": "{count, plural, one {# ralat} other {# ralat}}",
+      "warningsCount": "{count, plural, one {# amaran} other {# amaran}}",
+      "duplicate": "Kemungkinan pendua",
+      "alreadyHave": "Sudah ada dalam EximFlow: {label}",
+      "openRecord": "Buka rekod",
+      "emptyDone": "Tiada lagi yang perlu disemak",
+      "emptyReading": "Belum ada cadangan — fail masih dibaca",
+      "emptyFiltered": "Tiada rekod sepadan dengan penapis ini",
+      "loading": "Memuatkan rekod yang dicadangkan",
+      "action": {
+        "review": "Semak",
+        "accept": "Terima",
+        "reject": "Tolak",
+        "linkExisting": "Pautkan kepada yang sedia ada",
+        "addNew": "Tambah sebagai baharu",
+        "save": "Simpan perubahan",
+        "saved": "Perubahan disimpan"
+      },
+      "named": {
+        "review": "Semak {name}",
+        "accept": "Terima {name}",
+        "reject": "Tolak {name}",
+        "link": "Pautkan {name} kepada rekod sedia ada",
+        "addNew": "Tambah {name} sebagai baharu",
+        "select": "Pilih {name}"
+      },
+      "saveFirst": "Simpan perubahan anda dahulu",
+      "edited": "Disunting",
+      "issue": {
+        "from_document_terms": "Dicadangkan daripada terma dalam dokumen anda",
+        "sku_generated": "Cadangan: tiada SKU ditemui, jadi satu SKU dijana",
+        "hs_not_in_home_schedule": "Kod HS ini tiada dalam tarif negara anda",
+        "registration_invalid": "Nombor pendaftaran ini nampaknya tidak betul",
+        "registration_valid_to_required": "Tambah tarikh sah sehingga",
+        "required": "Medan ini diperlukan"
+      },
+      "sheet": {
+        "details": "Butiran",
+        "evidence": "Asal maklumat",
+        "noEvidence": "Tiada petikan disimpan untuk rekod ini.",
+        "evidencePage": "{file} · halaman {page}",
+        "openFile": "Buka fail",
+        "fixes": "Betulkan sebelum menerima",
+        "masked": "Disembunyikan untuk peranan anda"
+      },
+      "needs": {
+        "company_bank_account": "Menerima akaun bank memerlukan akses kewangan",
+        "company_registration": "Menerima pendaftaran memerlukan akses tetapan",
+        "numbering_series": "Menerima siri penomboran memerlukan akses tetapan"
+      },
+      "bulk": {
+        "label": "Tindakan pukal",
+        "selected": "{count, plural, one {# dipilih} other {# dipilih}}",
+        "accept": "Terima yang dipilih",
+        "reject": "Tolak yang dipilih",
+        "selectAll": "Pilih semua pada halaman ini",
+        "clear": "Kosongkan pilihan",
+        "limit": "Sehingga 200 pada satu masa",
+        "summaryAccept": "{created} dicipta · {linked} dipautkan · {failed} perlu dibetulkan",
+        "summaryReject": "{rejected} ditolak · {failed} perlu dibetulkan"
+      },
+      "errors": {
+        "proposal_decided": "Seseorang sudah membuat keputusan untuk rekod ini",
+        "onboarding_import_closed": "Import ini telah selesai",
+        "field_unknown": "Medan ini tidak boleh ditetapkan di sini",
+        "value_too_long": "Kekalkan di bawah 2,000 aksara",
+        "proposal_invalid": "{count, plural, one {Betulkan # medan sebelum menerima} other {Betulkan # medan sebelum menerima}}",
+        "changed": "Diubah oleh orang lain — muat semula",
+        "reload": "Muat semula",
+        "duplicate_not_found": "Rekod sedia ada tidak lagi tersedia. Tambah yang ini sebagai baharu atau tolak."
+      },
+      "fields": {
+        "legal_name": "Nama sah",
+        "display_name": "Nama paparan",
+        "roles": "Peranan",
+        "country": "Negara",
+        "tax_id": "ID cukai",
+        "email": "E-mel",
+        "website": "Laman web",
+        "phone": "Telefon",
+        "whatsapp": "WhatsApp",
+        "contact_name": "Orang untuk dihubungi",
+        "address_line1": "Alamat baris 1",
+        "address_line2": "Alamat baris 2",
+        "city": "Bandar",
+        "region": "Negeri atau wilayah",
+        "postal_code": "Poskod",
+        "default_currency": "Mata wang lalai",
+        "payment_terms_days": "Tempoh bayaran (hari)",
+        "default_incoterm": "Incoterm lalai",
+        "default_incoterm_place": "Tempat Incoterm",
+        "notes": "Nota",
+        "sku": "Kod SKU",
+        "name": "Nama",
+        "description": "Penerangan",
+        "hs_code": "Kod HS",
+        "unit": "Unit",
+        "origin_country": "Negara asal",
+        "default_packing": "Pembungkusan lalai",
+        "net_weight_per_unit": "Berat bersih setiap unit",
+        "weight_unit": "Unit berat",
+        "type_code": "Jenis pendaftaran",
+        "number": "Nombor",
+        "issuer": "Dikeluarkan oleh",
+        "valid_to": "Sah sehingga",
+        "label": "Label akaun",
+        "currency": "Mata wang",
+        "account_holder": "Pemegang akaun",
+        "bank_name": "Nama bank",
+        "bank_address": "Alamat bank",
+        "account_number": "Nombor akaun",
+        "iban": "IBAN",
+        "swift_bic": "Kod SWIFT/BIC",
+        "routing_code": "Kod penghalaan",
+        "routing_type": "Jenis kod penghalaan",
+        "ad_code": "Kod AD",
+        "key": "Siri",
+        "template": "Format nombor",
+        "reset": "Ditetapkan semula",
+        "next_value": "Nombor seterusnya"
+      },
+      "alreadyHaveShort": "Sudah ada dalam EximFlow"
     }
   }
 }
