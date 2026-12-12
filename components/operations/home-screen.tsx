@@ -37,7 +37,7 @@ import { useActivity, useOperationsSummary, useTasks, useToggleTaskDone, useWork
 import { TaskRow } from "@/components/tasks/task-row";
 import { ActivityRow } from "./activity-row";
 import { useHomeAttention } from "./attention";
-import { Tile, TileSkeleton, When, tracksToLanes } from "./shared";
+import { HOME_TILE_MIN_H, Tile, TileSkeleton, When, tracksToLanes } from "./shared";
 
 export function HomeScreen() {
   const t = useT("home");
@@ -106,19 +106,19 @@ export function HomeScreen() {
                 </>
               ) : (
                 <>
-                  <TileSkeleton className="h-[236px]" />
-                  <TileSkeleton className="h-[236px]" />
-                  <TileSkeleton className="h-[236px] md:col-span-2 wide:col-span-1" />
+                  <TileSkeleton className={HOME_TILE_MIN_H.hero} />
+                  <TileSkeleton className={HOME_TILE_MIN_H.hero} />
+                  <TileSkeleton className={cn(HOME_TILE_MIN_H.hero, "md:col-span-2 wide:col-span-1")} />
                 </>
               )}
             </div>
             <div className="grid grid-cols-1 gap-3.5 max-md:contents wide:grid-cols-3">
-              {s ? <AtRiskTile s={s} className="max-md:order-2 wide:col-span-2" /> : <TileSkeleton className="h-[300px] wide:col-span-2" lines={5} />}
+              {s ? <AtRiskTile s={s} className="max-md:order-2 wide:col-span-2" /> : <TileSkeleton className={cn(HOME_TILE_MIN_H.risk, "wide:col-span-2")} lines={5} />}
               <TasksDueTile className="max-md:order-3" />
             </div>
             <div className="grid grid-cols-1 gap-3.5 max-md:order-6 md:grid-cols-2 wide:grid-cols-3">
-              {s ? <PhasesTile s={s} /> : <TileSkeleton className="h-[200px]" />}
-              {ai.enabled && (s ? <AiTile s={s} /> : <TileSkeleton className="h-[200px]" />)}
+              {s ? <PhasesTile s={s} /> : <TileSkeleton className={HOME_TILE_MIN_H.lower} />}
+              {ai.enabled && (s ? <AiTile s={s} /> : <TileSkeleton className={HOME_TILE_MIN_H.lower} />)}
               <ActivityTile className={cn(!ai.enabled && "wide:col-span-2")} />
             </div>
           </>
@@ -189,7 +189,7 @@ function CutoffTile({ s }: { s: OperationsSummary }) {
     .filter((c) => !c.passed && c !== next && !(next && c.at === next.at && c.ref === next.ref && c.kind === next.kind))
     .slice(0, 3);
   return (
-    <Tile title={t("cutoff.title")} aria-label={t("cutoff.title")} delay={1} aside={next && next.tone === "block" ? <span className="size-2 animate-live rounded-full bg-block" aria-hidden="true" /> : null}>
+    <Tile title={t("cutoff.title")} aria-label={t("cutoff.title")} delay={1} className={HOME_TILE_MIN_H.hero} aside={next && next.tone === "block" ? <span className="size-2 animate-live rounded-full bg-block" aria-hidden="true" /> : null}>
       {next ? (
         <>
           <div className={cn("mono text-[34px] font-medium leading-[40px] tracking-[-0.02em]", next.tone === "block" ? "text-block-ink" : next.tone === "warn" ? "text-warn-ink" : "text-ink")} suppressHydrationWarning role="timer" aria-label={t("cutoff.left", { label: next.label, time: formatDuration(next.msLeft) })}>
@@ -248,7 +248,7 @@ function DocumentsTile({ s, className }: { s: OperationsSummary; className?: str
   ];
   const dot = { block: "bg-block", warn: "bg-warn", info: "bg-action", ok: "bg-ok" };
   return (
-    <Tile title={t("documents.title")} delay={2} className={className} href="/documents" hrefLabel={t("documents.all")}>
+    <Tile title={t("documents.title")} delay={2} className={cn(HOME_TILE_MIN_H.hero, className)} href="/documents" hrefLabel={t("documents.all")}>
       <div className="flex items-center gap-5">
         <Ring pct={pct} label={t("documents.ringLabel", { pct })} size={84} tone={d.mismatches > 0 ? "warn" : "ok"} />
         <ul className="m-0 flex min-w-0 flex-1 list-none flex-col gap-1 p-0">
@@ -283,7 +283,7 @@ function MoneyTile({ s, className }: { s: OperationsSummary; className?: string 
   const outstanding = moneyLines(r.outstanding);
   const overdue = moneyLines(r.overdue);
   return (
-    <Tile title={t("money.title")} delay={3} className={className} href={canFinance ? "/payments" : null} hrefLabel={t("money.all")}>
+    <Tile title={t("money.title")} delay={3} className={cn(HOME_TILE_MIN_H.hero, className)} href={canFinance ? "/payments" : null} hrefLabel={t("money.all")}>
       {state === "unavailable" ? (
         <p className="m-0 text-[13px] text-ink-3">{r.message || t("money.unavailable")}</p>
       ) : (
@@ -340,7 +340,7 @@ function AtRiskTile({ s, className }: { s: OperationsSummary; className?: string
   return (
     <Tile
       title={t("atRisk.title")}
-      className={className}
+      className={cn(HOME_TILE_MIN_H.risk, className)}
       delay={4}
       aside={s.at_risk.count > 0 ? <span className="mono rounded-full bg-canvas px-2 py-0.5 text-[11.5px] text-ink-3">{s.at_risk.count}</span> : null}
       href="/shipments?risk=at_risk"
@@ -415,7 +415,7 @@ function TasksDueTile({ className }: { className?: string }) {
     <Tile
       title={t("tasks.title")}
       delay={5}
-      className={className}
+      className={cn(HOME_TILE_MIN_H.risk, className)}
       aside={total > 0 ? <span className="mono rounded-full bg-canvas px-2 py-0.5 text-[11.5px] text-ink-3">{total}</span> : null}
       href="/tasks"
       hrefLabel={t("tasks.all")}
@@ -487,7 +487,7 @@ function PhasesTile({ s }: { s: OperationsSummary }) {
   const total = s.phases.reduce((n, p) => n + p.count, 0);
   const max = Math.max(1, ...s.phases.map((p) => p.count));
   return (
-    <Tile title={t("phases.title")} delay={6} href="/shipments" hrefLabel={t("phases.all", { count: total })}>
+    <Tile title={t("phases.title")} delay={6} className={HOME_TILE_MIN_H.lower} href="/shipments" hrefLabel={t("phases.all", { count: total })}>
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {s.phases.map((p) => (
           <li key={p.phase}>
@@ -518,6 +518,7 @@ function AiTile({ s }: { s: OperationsSummary }) {
         </span>
       }
       delay={7}
+      className={HOME_TILE_MIN_H.lower}
       href="/ai/activity"
       hrefLabel={t("ai.all")}
     >
@@ -558,7 +559,7 @@ function ActivityTile({ className }: { className?: string }) {
   const now = useNow(30_000);
   const items = list.items.filter((e) => ai.enabled || !isAiEvent(e)).slice(0, 6);
   return (
-    <Tile title={t("activity.title")} delay={8} className={className} href="/activity" hrefLabel={t("activity.all")}>
+    <Tile title={t("activity.title")} delay={8} className={cn(HOME_TILE_MIN_H.lower, className)} href="/activity" hrefLabel={t("activity.all")}>
       {list.query.isLoading ? (
         <div className="flex flex-col gap-3" aria-hidden="true">
           {[0, 1, 2, 3].map((i) => (

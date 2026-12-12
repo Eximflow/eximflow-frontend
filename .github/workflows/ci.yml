@@ -6,7 +6,7 @@ name: CI
 #   label ci:full  the full suite on a PR (adding the label re-runs CI: .github/workflows/ci-full-label.yml).
 #   push dev/main, merge queue, nightly, manual: the full suite (every spec, desktop + phone, smoke).
 # So each merged ticket gets one full run (on its push to dev), not two.
-#   perf (#137)    every run that is not docs-only: per-route JS budget (blocking); full runs also Lighthouse (advisory).
+#   perf (#137)    every run that is not docs-only: per-route JS budget (blocking); full runs also Lighthouse (blocking, #425).
 on:
   push:
     branches: [main, dev]
@@ -324,8 +324,8 @@ jobs:
 
   # Performance budgets (#137): per-route JavaScript against perf/budgets.json (scripts/check-bundle.mjs, deterministic,
   # blocking), then Lighthouse CI on five key screens (lighthouserc.json) on full runs. Reuses the e2e build artifact
-  # when e2e-build ran (same env), and builds itself otherwise. The Lighthouse step is advisory (continue-on-error)
-  # until the dashboard layout shift is fixed (#425 makes it blocking).
+  # when e2e-build ran (same env), and builds itself otherwise. The Lighthouse step is blocking (#425 fixed the
+  # dashboard layout shift).
   perf:
     needs: [changes, check, e2e-build]
     if: ${{ !cancelled() && needs.changes.outputs.mode != 'none' && needs.check.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.e2e-build.result) }}
@@ -359,7 +359,6 @@ jobs:
         run: pnpm check:bundle
       - name: Lighthouse CI (LCP, CLS, TBT on five screens)
         if: needs.changes.outputs.full_run == 'true'
-        continue-on-error: true
         run: pnpm lhci
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && needs.changes.outputs.full_run == 'true' }}

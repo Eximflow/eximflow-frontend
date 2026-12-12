@@ -45,3 +45,24 @@ describe("HomeScreen (HOM-01)", () => {
     for (const box of within(tile).queryAllByRole("checkbox")) expect(box).toBeDisabled();
   });
 });
+
+// #425: the loading skeletons and the loaded tiles share one minimum height, so the dashboard does not shift when data arrives.
+describe("HomeScreen layout stability (#425)", () => {
+  const minH = (el: Element | null) => /min-h-\[\d+px\]/.exec(el?.className ?? "")?.[0];
+
+  it("each loading skeleton has the same min height as the tile that replaces it", async () => {
+    perms.granted = new Set(["trade:read", "trade:write", "finance:read"]);
+    const { container } = renderWithProviders(<HomeScreen />);
+    const skeletons = Array.from(container.querySelectorAll('[aria-hidden="true"].rounded-card')).filter((el) => minH(el));
+    expect(skeletons.length).toBeGreaterThanOrEqual(4);
+    const loading = skeletons.map(minH);
+    await screen.findByRole("heading", { name: "At risk" });
+    const heading = (name: string) => minH(screen.getByRole("heading", { name }).closest("section"));
+    expect(heading("At risk")).toBe("min-h-[300px]");
+    expect(heading("My tasks due")).toBe("min-h-[300px]");
+    expect(heading("Recent activity")).toBe("min-h-[200px]");
+    expect(loading).toContain("min-h-[236px]");
+    expect(loading).toContain("min-h-[300px]");
+    expect(loading).toContain("min-h-[200px]");
+  });
+});
