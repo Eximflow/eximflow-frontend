@@ -41,7 +41,7 @@ test.describe("bank on a company account (SET-04)", () => {
 
     await field.click();
     await field.pressSequentially("Lakeside Co-operative Bank");
-    await page.getByRole("option", { name: "Add \u201CLakeside Co-operative Bank\u201D as a bank", exact: true }).click();
+    await page.getByRole("option").filter({ hasText: /Add \W?Lakeside Co-operative Bank\W? as a bank/ }).click();
     const create = page.getByRole("dialog", { name: "New party", exact: true });
     // The role is fixed to Bank (no role choice), only the country is asked.
     await expect(create.getByText("Role", { exact: true })).toHaveCount(0);
