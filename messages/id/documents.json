@@ -1153,7 +1153,8 @@
       "title": "Ganti tata letak rancangan dengan perubahan Anda?",
       "body": "Templat ini ditata di desainer. Menyimpan sumber yang ditulis manual akan membuang tata letak itu, lalu desainer akan menawarkan untuk mulai lagi dari blok standar.",
       "confirm": "Simpan dan buang tata letak"
-    }
+    },
+    "sourceChangedElsewhere": "Templat ini diubah di tempat lain setelah Anda membukanya. Perubahan Anda pada sumber tetap disimpan; saat menyimpan, Anda mungkin diminta memuat ulang dulu."
   },
   "variants": {
     "title": "Varian pembeli",

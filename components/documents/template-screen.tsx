@@ -33,8 +33,9 @@ import {
   type BuiltinTemplate,
   type ComposeDocType,
   type DocumentTemplate,
+  type TemplateLayoutSchema,
 } from "@/lib/api/documents";
-import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, catalogueOf, defaultCatalogue, layoutOfTemplate, readLayout, sameLayout, templateErrorLine, toWire, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout, type LayoutCatalogue } from "@/lib/api/documents/logic";
+import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, catalogueOf, defaultCatalogue, layoutOfTemplate, readLayout, sameLayout, templateErrorLine, toWire, unknownItems, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout, type LayoutCatalogue } from "@/lib/api/documents/logic";
 import { sampleContext, templateView } from "@/lib/api/documents/mock/compose";
 import { SHIPMENTS } from "@/lib/api/documents/mock/world";
 import { useLanguageName } from "./generate-dialog";
@@ -184,7 +185,14 @@ function ExistingTemplate({ id, type, all }: { id: string; type: ComposeDocType;
 }
 
 /** The template form, source editor and live preview (TPL-02, TPL-04). */
-export function TemplateEditor({ type, template, builtin, all, onCreated, tall }: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean }) {
+export function TemplateEditor(props: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean }) {
+  // The layout is read with what the API says each block can print, so the form waits for that (a failed read falls back to the built-in list).
+  const schema = useTemplateLayoutSchema();
+  if (!schema.data && !schema.error) return <span className="skeleton h-[480px] rounded-card" />;
+  return <TemplateForm {...props} schema={schema.data ?? null} />;
+}
+
+function TemplateForm({ type, template, builtin, all, onCreated, tall, schema }: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean; schema: TemplateLayoutSchema | null }) {
   const t = useDocT();
   const toast = useToast();
   const router = useRouter();
@@ -210,17 +218,22 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   const [lines, setLines] = useState((template?.letterhead_lines ?? []).join("\n"));
   const [source, setSource] = useState(template?.source ?? builtin?.source ?? "");
   // A designed template keeps its layout as data; the source is what the server wrote from it (#333).
-  const schema = useTemplateLayoutSchema();
-  const cat = useMemo(() => (schema.data ? catalogueOf(schema.data) : defaultCatalogue()), [schema.data]);
+  const cat = useMemo(() => (schema ? catalogueOf(schema) : defaultCatalogue()), [schema]);
   const stored = useMemo(() => (template?.layout ? layoutOfTemplate(template.layout, template.locale, cat) : null), [template, cat]);
   const [layout, setLayout] = useState<Layout | null>(stored);
   const [discarding, setDiscarding] = useState(false);
   // The server rewrites a designed template's source when its layout is saved: show that source, not the one typed over.
+  // Typed source is never overwritten: if the template changed elsewhere meanwhile, the person's text stays and a note says so.
   const [serverSource, setServerSource] = useState(template?.source);
+  const [changedElsewhere, setChangedElsewhere] = useState(false);
   if (template?.source !== serverSource) {
     setServerSource(template?.source);
-    setSource(template?.source ?? "");
+    if (source === serverSource) {
+      setSource(template?.source ?? "");
+      setChangedElsewhere(false);
+    } else setChangedElsewhere(true);
   }
+  const [dropping, setDropping] = useState(false);
   const [serverError, setServerError] = useState<{ text: string; line: number | null } | null>(null);
   const [archiving, setArchiving] = useState(false);
   const readOnly = !canManage || !!template?.archived_at;
@@ -256,13 +269,15 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   const clash = all.find((x) => x.id !== template?.id && x.document_type_code === type && x.variant === variant && baseLanguage(x.locale) === baseLanguage(locale));
 
 
-  const save = async (discard = false) => {
+  const save = async (discard = false, drop = false) => {
     setServerError(null);
     if (!name.trim()) return setServerError({ text: t("templates.nameRequired"), line: null });
     if (lhProblem) return setServerError({ text: t("templates.letterheadProblem"), line: null });
     if (!check.ok) return setServerError({ text: check.error!.message, line: check.error!.line });
     // A hand-written source replaces the designed layout: say so before it goes (#333).
     if (handEdited && !discard) return setDiscarding(true);
+    // Values the API no longer prints go from the layout only after the person has seen which.
+    if (layoutChanged && layout && !drop && unknownItems(layout).length) return setDropping(true);
     try {
       if (template) {
         // A designed template is saved by its layout, or by its source once that was hand-edited; never both (the API refuses both).
@@ -319,6 +334,11 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
           />
           <BrandImages brand={brand.data ?? null} readOnly={readOnly} onLogo={(f) => logo.mutate(f, { onSuccess: () => toast(t("templates.logoSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} onLetterhead={(f) => letterhead.mutate(f, { onSuccess: () => toast(t("templates.letterheadSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} busy={logo.isPending || letterhead.isPending} />
           <LayoutWording layout={stored && !handEdited ? layout : null} cat={cat} source={source} handEdited={handEdited} type={type} standard={!!builtinSources?.includes(source)} readOnly={readOnly} designHref={`/settings/templates/${type.toLowerCase()}/design${template ? `?template=${template.id}` : ""}`} onChange={(l) => (setLayout(l), setServerError(null))} />
+          {changedElsewhere && !!template && source !== template.source && (
+            <p role="status" className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[12.5px] text-warn-ink">
+              {t("templates.sourceChangedElsewhere")}
+            </p>
+          )}
           <SourceEditor value={source} onChange={(v) => (setSource(v), setServerError(null))} readOnly={readOnly} errorLine={errorLine} />
           <TemplateStatus check={check} serverError={serverError} previewProblem={previewProblem} />
           {!readOnly && (
@@ -334,11 +354,23 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
         </div>
       </div>
       <ConfirmDialog
+        open={dropping}
+        onClose={() => setDropping(false)}
+        onConfirm={() => {
+          setDropping(false);
+          void save(false, true);
+        }}
+        title={t("designer.unknown.confirmTitle")}
+        confirmLabel={t("designer.unknown.confirm")}
+      >
+        <p className="m-0 text-[13px] text-ink-3">{t("designer.unknown.confirmBody", { names: (layout ? unknownItems(layout) : []).map((g) => g.label).join(", ") })}</p>
+      </ConfirmDialog>
+      <ConfirmDialog
         open={discarding}
         onClose={() => setDiscarding(false)}
         onConfirm={() => {
           setDiscarding(false);
-          void save(true);
+          void save(true, false);
         }}
         title={t("templates.handEdit.title")}
         confirmLabel={t("templates.handEdit.confirm")}

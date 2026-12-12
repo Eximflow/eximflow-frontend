@@ -1153,7 +1153,8 @@
       "title": "Substituir o layout pelas suas edições?",
       "body": "Este modelo foi montado no editor. Salvar uma fonte escrita à mão descarta esse layout, e o editor vai oferecer recomeçar a partir dos blocos padrão.",
       "confirm": "Salvar e descartar o layout"
-    }
+    },
+    "sourceChangedElsewhere": "Este modelo foi alterado em outro lugar depois que você o abriu. Suas edições na fonte foram mantidas; ao salvar, pode ser preciso recarregar antes."
   },
   "variants": {
     "title": "Variantes por comprador",

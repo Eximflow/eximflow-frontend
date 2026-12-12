@@ -1153,7 +1153,8 @@
       "title": "Tasarlanan düzen yaptığınız düzenlemelerle değiştirilsin mi?",
       "body": "Bu şablon tasarımcıda düzenlendi. Elle yazılmış bir kaynağı kaydetmek bu düzeni siler; tasarımcı da standart bloklardan yeniden başlamayı önerir.",
       "confirm": "Kaydet ve düzeni sil"
-    }
+    },
+    "sourceChangedElsewhere": "Bu şablon siz açtıktan sonra başka bir yerde değiştirildi. Kaynakta yaptığınız düzenlemeler korunur; kaydederken önce yeniden yüklemeniz istenebilir."
   },
   "variants": {
     "title": "Alıcı varyantları",

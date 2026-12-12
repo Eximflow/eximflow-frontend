@@ -380,21 +380,21 @@ test.describe("TPL-04 template designer", () => {
     await open(page, "/settings/templates/CI");
     const source = page.locator("#template-source");
     await expect(source).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText("Wording on the page")).toBeVisible();
+    await expect(page.getByText("Wording on the page", { exact: true }).filter({ visible: true })).toBeVisible();
     const text = await source.inputValue();
     await source.fill(text.replace("</article>", "<p>Hand-written line</p>\n</article>"));
-    await page.getByRole("button", { name: "Save template" }).click();
+    await page.getByRole("button", { name: "Save template", exact: true }).filter({ visible: true }).click();
     // Saving a source discards the visual layout: say so first (the layout is not sent with it).
-    const warning = page.getByRole("dialog", { name: "Replace the designed layout with your edits?" });
+    const warning = page.getByRole("dialog", { name: "Replace the designed layout with your edits?", exact: true }).filter({ visible: true });
     await expect(warning).toBeVisible();
-    await warning.getByRole("button", { name: "Save and discard the layout" }).click();
-    await expect(page.getByText(/^Saved /)).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText(/This template is written by hand/)).toBeVisible();
-    await page.getByRole("link", { name: "Open the designer" }).first().click();
-    await expect(page.getByRole("heading", { name: "This template was written by hand" })).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Start from the standard layout" }).click();
+    await warning.getByRole("button", { name: "Save and discard the layout", exact: true }).filter({ visible: true }).click();
+    await expect(page.getByText(/^Saved /).filter({ visible: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/This template is written by hand/).filter({ visible: true })).toBeVisible();
+    await page.getByRole("link", { name: "Open the designer", exact: true }).filter({ visible: true }).first().click();
+    await expect(page.getByRole("heading", { name: "This template was written by hand", exact: true }).filter({ visible: true })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: "Start from the standard layout", exact: true }).filter({ visible: true }).click();
     await expect(blocks(page).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Save layout" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Save layout", exact: true }).filter({ visible: true })).toBeEnabled();
   });
 
   test("phone: page, block and preview tabs; add a block from the sheet", async ({ page }) => {

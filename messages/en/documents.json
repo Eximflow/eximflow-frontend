@@ -1153,7 +1153,8 @@
       "title": "Replace the designed layout with your edits?",
       "body": "This template was laid out in the designer. Saving a hand-written source discards that layout, and the designer will offer to start again from the standard blocks.",
       "confirm": "Save and discard the layout"
-    }
+    },
+    "sourceChangedElsewhere": "This template was changed elsewhere after you opened it. Your edits to the source are kept; saving may ask you to reload first."
   },
   "variants": {
     "title": "Buyer variants",

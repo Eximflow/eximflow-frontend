@@ -1153,7 +1153,8 @@
       "title": "Gestaltetes Layout durch Ihre Änderungen ersetzen?",
       "body": "Diese Vorlage wurde im Designer gestaltet. Wenn Sie einen von Hand geschriebenen Quelltext speichern, geht dieses Layout verloren; der Designer bietet dann an, mit den Standardblöcken neu zu beginnen.",
       "confirm": "Speichern und Layout verwerfen"
-    }
+    },
+    "sourceChangedElsewhere": "Diese Vorlage wurde nach dem Öffnen anderswo geändert. Ihre Änderungen am Quelltext bleiben erhalten; beim Speichern müssen Sie eventuell zuerst neu laden."
   },
   "variants": {
     "title": "Varianten je Käufer",

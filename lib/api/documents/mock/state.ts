@@ -89,7 +89,7 @@ import type {
   ThresholdSet,
   UploadDocumentInput,
 } from "../types";
-import { layoutAndSource, layoutOrSource, mockLayoutSchema, renderLayout } from "./layout";
+import { checkLayoutShape, layoutAndSource, layoutOrSource, mockLayoutSchema, renderLayout } from "./layout";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
@@ -1753,7 +1753,8 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     if (!body.name?.trim()) throw mockError(422, "Give the template a name.", { field: "name" });
-    // #333: a layout writes the source; both, or neither, is refused.
+    // #333: the request shape is checked before anything else (the backend validates the body first); a layout writes the source, both or neither is refused.
+    checkLayoutShape(body.layout);
     if (body.layout != null && body.source != null) throw layoutAndSource();
     if (body.layout == null && body.source == null) throw layoutOrSource();
     const made = body.layout != null ? renderLayout(body.layout, body.locale ?? "en") : null;
@@ -1789,6 +1790,7 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
 
 export function updateTemplate(id: string, body: DocumentTemplateUpdate, ifMatch?: string): DocumentTemplate {
   require("settings:manage", "change templates");
+  checkLayoutShape(body.layout);
   const t = templateOf(id);
   checkIfMatch(t.version, ifMatch);
   // #333: a layout writes the source; a hand-written source (or `layout: null`) drops the layout.
@@ -1833,6 +1835,7 @@ export function restoreTemplate(id: string): DocumentTemplate {
 export const templateLayoutSchema = () => mockLayoutSchema();
 
 export function previewTemplate(body: TemplatePreviewRequest): string {
+  checkLayoutShape(body.layout);
   if (body.layout != null && body.source != null) throw layoutAndSource();
   if (body.layout == null && body.source == null) throw layoutOrSource();
   const source = body.layout != null ? renderLayout(body.layout, body.locale ?? "en").source : (body.source ?? "");

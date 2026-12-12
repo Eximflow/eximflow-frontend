@@ -1153,7 +1153,8 @@
       "title": "¿Reemplazar el diseño por tus cambios?",
       "body": "Esta plantilla se diseñó en el diseñador. Al guardar un código escrito a mano se descarta ese diseño, y el diseñador te ofrecerá empezar de nuevo con los bloques estándar.",
       "confirm": "Guardar y descartar el diseño"
-    }
+    },
+    "sourceChangedElsewhere": "Esta plantilla se cambió en otro sitio después de que la abrieras. Tus cambios en el código se conservan; al guardar puede que te pida recargar antes."
   },
   "variants": {
     "title": "Variantes por comprador",

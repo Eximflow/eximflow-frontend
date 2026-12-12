@@ -164,12 +164,60 @@ describe("TPL-04 designer in mock mode", () => {
     vi.spyOn(documentsApi, "updateTemplate").mockRejectedValue(
       apiErrorFrom({ title: "Validation failed", status: 422, detail: null, errors: [{ loc: ["body", "layout", "blocks", index, "options", "bogus"], msg: "Extra inputs are not permitted" }] }),
     );
+    // Nothing is picked when the save is refused: the block it is about must be found by the mapping alone.
+    fireEvent.click(await screen.findByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByLabelText("Title on the page")).toBeNull());
     fireEvent.click(saveButton());
-    const alerts = await screen.findAllByRole("alert");
-    expect(alerts.some((a) => /Extra inputs are not permitted/.test(a.textContent ?? ""))).toBe(true);
-    // The block it is about is the one picked, and what was typed is still there.
-    expect(((await screen.findByLabelText("Title on the page")) as HTMLInputElement).value).toBe("MY EDIT");
+    // The Title block gets picked, its inspector holding the issue with the typed text still in place...
+    const field = (await screen.findByLabelText("Title on the page")) as HTMLInputElement;
+    expect(field.value).toBe("MY EDIT");
+    const inspector = field.closest("section") ?? field.closest("div[class*='flex-col']")!.parentElement!;
+    expect(within(inspector as HTMLElement).getAllByRole("alert").some((a) => /Extra inputs are not permitted/.test(a.textContent ?? ""))).toBe(true);
     expect(saveButton().disabled).toBe(false);
+    // ...and the page shows it on the Title block itself.
+    fireEvent.click(screen.getByRole("tab", { name: /Page/ }));
+    expect(within(block("Title").closest("li")!).getByRole("alert").textContent).toMatch(/Extra inputs are not permitted/);
+  });
+
+  it("a layout read in the backend's exact shape (null align, every option present) opens clean", async () => {
+    const t = await seeded();
+    const layout = structuredClone(t.layout!) as { blocks: { align?: string | null; options?: Record<string, unknown> }[] };
+    for (const b of layout.blocks) {
+      b.align = b.align ?? null;
+      b.options = { heading: null, text: null, stamp: null, columns: null, ...b.options };
+    }
+    vi.spyOn(documentsApi, "template").mockResolvedValue({ ...t, layout } as unknown as DocumentTemplate);
+    query = `template=${t.id}`;
+    show();
+    await screen.findByText(/\d+ blocks/, undefined, { timeout: 5000 });
+    await screen.findByRole("button", { name: /^Save( layout)?$/ });
+    expect(saveButton().disabled).toBe(true);
+  });
+
+  it("a layout_key_unknown refusal reads the layout schema again", async () => {
+    const schema = vi.spyOn(documentsApi, "templateLayoutSchema");
+    const t = await opened();
+    const before = schema.mock.calls.length;
+    await retitle("X");
+    const meta = (await documentsApi.template(t.id)).layout!.blocks.find((b) => b.kind === "meta")!;
+    vi.spyOn(documentsApi, "updateTemplate").mockRejectedValue(
+      apiErrorFrom({ title: "Validation failed", status: 422, detail: "'doc.date' is not a value the meta block can print.", details: { code: "layout_key_unknown", key: "doc.date", block: meta.id, kind: "meta" } }),
+    );
+    fireEvent.click(saveButton());
+    await waitFor(() => expect(schema.mock.calls.length).toBeGreaterThan(before));
+  });
+
+  it("a layout_invalid that names a unique block's kind lands on that block", async () => {
+    await opened();
+    await retitle("Y");
+    vi.spyOn(documentsApi, "updateTemplate").mockRejectedValue(
+      apiErrorFrom({ title: "Validation failed", status: 422, detail: "The layout can't be used: the title block can't be aligned", details: { code: "layout_invalid", reason: "reason_no_align" } }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(saveButton());
+    await screen.findByLabelText("Title on the page");
+    fireEvent.click(screen.getByRole("tab", { name: /Page/ }));
+    expect(within(block("Title").closest("li")!).getByRole("alert").textContent).toMatch(/can't be aligned/);
   });
 
   it("AC5: undo and redo still work, and unsaved work is kept for a session that ends", async () => {

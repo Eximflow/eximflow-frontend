@@ -659,6 +659,13 @@ export function layoutIssues(problem: ProblemLike, layout: Layout, cat: LayoutCa
     if (rest[0] === "items" && typeof rest[1] === "number" && block) item = (block.items ?? []).filter((i) => !i.unknown)[rest[1]]?.key ?? null;
     out.push({ blockId: block?.id ?? null, field: rest.length ? rest.join(".") : null, item, message: e.msg });
   }
+  // `layout_invalid` names no block, but its reason names the kind ("the meta block takes no 'text' option"): when
+  // the layout has one block of that kind, the issue is about that block.
+  if (!out.length && d.code === "layout_invalid" && problem.detail) {
+    const kind = BLOCK_KINDS.find((k) => new RegExp(`\\b${k} block\\b`).test(problem.detail!));
+    const hits = kind ? layout.blocks.filter((b) => b.kind === kind) : [];
+    if (hits.length === 1) out.push({ blockId: hits[0].id, field: null, item: null, message: problem.detail });
+  }
   if (!out.length && (d.code === "layout_invalid" || d.code === "layout_and_source" || d.code === "layout_or_source") && problem.detail) out.push({ blockId: null, field: null, item: null, message: problem.detail });
   return out;
 }

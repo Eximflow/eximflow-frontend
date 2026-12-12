@@ -1108,7 +1108,8 @@
       "title": "Sostituire il layout con le Sue modifiche?",
       "body": "Questo modello è stato impostato nel designer. Salvando un sorgente scritto a mano, quel layout viene scartato e il designer proporrà di ripartire dai blocchi standard.",
       "confirm": "Salva e scarta il layout"
-    }
+    },
+    "sourceChangedElsewhere": "Questo modello è stato modificato altrove dopo che lo ha aperto. Le Sue modifiche al sorgente sono conservate; il salvataggio potrebbe chiedere prima di ricaricare."
   },
   "variants": {
     "title": "Varianti per acquirente",

@@ -9,6 +9,7 @@ import { resetMockGates } from "@/lib/api/me/mock";
 import { documentsApi, resetDocumentsMock } from "@/lib/api/documents";
 import { usePermissions } from "@/lib/permissions";
 import { TemplateTypeScreen } from "../template-screen";
+import { TemplatesScreen } from "../templates-screen";
 
 let query = "";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/settings/templates/CI", useSearchParams: () => new URLSearchParams(query) }));
@@ -141,5 +142,52 @@ describe("a designed template (#333): saved by its layout, its source is the ser
     await waitFor(() => expect(update).toHaveBeenCalledTimes(1));
     expect(screen.queryByRole("dialog", { name: "Replace the designed layout with your edits?" })).toBeNull();
     expect(update.mock.calls[0][1].source).toContain("<p>x</p>");
+  });
+
+  it("SF1: a refetch that brings a new source never overwrites what was typed; a note says so", async () => {
+    const t = await open();
+    const source = document.getElementById("template-source") as HTMLTextAreaElement;
+    fireEvent.change(source, { target: { value: `${source.value}\n<p>my typing</p>` } });
+    // Someone else saves the layout meanwhile; this window refetches on focus.
+    const next = { ...t, source: `${t.source}\n<!-- elsewhere -->` };
+    vi.spyOn(documentsApi, "template").mockResolvedValue(next as typeof t);
+    window.dispatchEvent(new Event("focus"));
+    window.dispatchEvent(new Event("visibilitychange"));
+    expect(await screen.findByText(/was changed elsewhere after you opened it/, undefined, { timeout: 4000 })).toBeTruthy();
+    expect((document.getElementById("template-source") as HTMLTextAreaElement).value).toContain("my typing");
+  });
+
+  it("SF3: wording saved from a layout that holds a value the API no longer prints asks first", async () => {
+    const t = await designed();
+    const layout = structuredClone(t.layout!);
+    layout.blocks.find((b) => b.kind === "meta")!.items!.push({ key: "doc.secret", label: "Secret ref", on: true });
+    vi.spyOn(documentsApi, "template").mockResolvedValue({ ...t, layout } as typeof t);
+    setCurrentDemo("demo_owner");
+    query = `template=${t.id}`;
+    show();
+    await screen.findByTestId("permissions-ready");
+    const footer = await screen.findByLabelText("Footer", { exact: true });
+    const update = vi.spyOn(documentsApi, "updateTemplate");
+    fireEvent.change(footer, { target: { value: "Edited footer" } });
+    fireEvent.click(save());
+    const dialog = await screen.findByRole("dialog", { name: "Remove values that are no longer available?" });
+    expect(update).not.toHaveBeenCalled();
+    expect(within(dialog).getByText(/Secret ref/)).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Remove and save" }));
+    await waitFor(() => expect(update).toHaveBeenCalledTimes(1));
+    expect(update.mock.calls[0][1].layout!.blocks.find((b) => b.kind === "meta")!.items!.map((i) => i.key)).toEqual(["doc.number", "doc.date"]);
+  });
+});
+
+describe("TPL-01 list", () => {
+  it("SF7: says in visible text which document types have designed templates", async () => {
+    setCurrentDemo("demo_owner");
+    render(
+      <Providers>
+        <TemplatesScreen />
+      </Providers>,
+    );
+    expect(await screen.findByText("Designed", undefined, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getAllByText("Designed")).toHaveLength(1);
   });
 });

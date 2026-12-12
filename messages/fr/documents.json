@@ -1153,7 +1153,8 @@
       "title": "Remplacer la mise en page par vos modifications ?",
       "body": "Ce modèle a été mis en page dans le concepteur. Enregistrer une source écrite à la main supprime cette mise en page ; le concepteur proposera alors de repartir des blocs standard.",
       "confirm": "Enregistrer et supprimer la mise en page"
-    }
+    },
+    "sourceChangedElsewhere": "Ce modèle a été modifié ailleurs après son ouverture. Vos modifications de la source sont conservées ; l’enregistrement peut demander de recharger d’abord."
   },
   "variants": {
     "title": "Variantes acheteurs",

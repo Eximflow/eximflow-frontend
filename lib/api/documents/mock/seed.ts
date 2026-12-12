@@ -6,6 +6,7 @@
 import { etagFor } from "@/lib/api/core/etag";
 import { dhlValid } from "../logic/courier";
 import { addBlock, defaultLayout, toWire, updateBlock, type Layout } from "../logic/layout";
+import { normaliseLayout } from "./layout";
 import { generateSource } from "../logic/layout-source";
 import { apply as applyOverrides } from "../logic/overrides";
 import type {
@@ -234,7 +235,7 @@ function meridianInvoiceLayout(): Layout {
 
 function designed(layout: Layout, locale: string) {
   const l = { ...layout, lang: locale };
-  return { source: generateSource(l), layout: toWire(l), layout_version: 1, source_generated: true };
+  return { source: generateSource(l), layout: normaliseLayout(toWire(l)), layout_version: 1, source_generated: true };
 }
 
 const TEMPLATES: TplSpec[] = [

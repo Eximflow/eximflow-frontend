@@ -37,7 +37,8 @@ import {
   IconUndo,
 } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
-import { useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
+import { useQueryClient } from "@tanstack/react-query";
+import { documentsKeys, useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
 import {
   BLOCK_GROUPS,
   BLOCK_KINDS,
@@ -190,6 +191,7 @@ function Designer({
   const t = useDocT();
   const toast = useToast();
   const router = useRouter();
+  const qc = useQueryClient();
   const errorText = useErrorCopy();
   const typeName = useTypeNames();
   const languageName = useLanguageName();
@@ -264,6 +266,8 @@ function Designer({
 
   /** The layout the server refused: its issues on the blocks they are about, the edits kept. */
   const refused = (e: unknown) => {
+    // The server doesn't know a value we offered: our copy of the schema is out of date, so read it again.
+    if (isApiError(e) && e.code === "layout_key_unknown") void qc.invalidateQueries({ queryKey: documentsKeys.templateLayoutSchema });
     const found = isApiError(e) && e.status === 422 && layout ? layoutIssues(e.problem, layout, cat) : [];
     setIssues(found);
     const first = found.find((i) => i.blockId);
@@ -332,7 +336,7 @@ function Designer({
               <IconButton label={t("designer.undo")} shortcut="mod+z" icon={<IconUndo size={15} />} onClick={() => dispatch({ kind: "undo" })} disabled={!history.past.length} />
               <IconButton label={t("designer.redo")} shortcut="mod+shift+z" icon={<IconRedo size={15} />} onClick={() => dispatch({ kind: "redo" })} disabled={!history.future.length} />
             </span>
-            <Button variant="action" onClick={() => void save()} loading={busy} disabled={!dirty} className="touch:h-11">
+            <Button variant="action" onClick={() => void save()} loading={busy} disabled={!dirty || busy} className="touch:h-11">
               {phone ? t("designer.saveShort") : template ? t("designer.save") : t("designer.saveNew")}
             </Button>
           </>
@@ -388,7 +392,7 @@ function Designer({
       )}
       {legacy && !readOnly && (
         <p role="note" className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
-          <IconAlert size={13} className="shrink-0 text-ink-4" />
+          <IconAlert size={13} className="shrink-0 text-ink-3" />
           <span className="min-w-0 flex-1">{t("designer.convert.note")}</span>
           <Button size="sm" variant="secondary" onClick={() => void save()} loading={busy} className="touch:h-11">
             {t("designer.convert.action")}

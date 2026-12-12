@@ -108,6 +108,7 @@ function LanguageChips({ row }: { row: Row }) {
         );
       })}
       {langs.length > 7 && <span className="text-[11.5px] text-ink-4">+{langs.length - 7}</span>}
+      {row.templates.some((x) => x.source_generated) && <span className="text-[11.5px] text-ink-3">{t("templates.designed")}</span>}
     </span>
   );
 }

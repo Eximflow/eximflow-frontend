@@ -93,10 +93,16 @@ function shapeIssues(layout: unknown): Issue[] {
   return out;
 }
 
-/** The layout checked against the allow-list with defaults filled in (the backend's `normalise`). */
-export function normaliseLayout(layout: TemplateLayoutWire): TemplateLayoutWire {
+/** The request-shape check of a layout, run first like the backend's body validation (a no-op when there is none). */
+export function checkLayoutShape(layout: unknown): void {
+  if (layout == null) return;
   const issues = shapeIssues(layout);
   if (issues.length) throw unprocessable(null, null, issues);
+}
+
+/** The layout checked against the allow-list with defaults filled in (the backend's `normalise`). */
+export function normaliseLayout(layout: TemplateLayoutWire): TemplateLayoutWire {
+  checkLayoutShape(layout);
   const cat = defaultCatalogue();
   const ids = new Set<string>();
   const kinds = new Set<string>();
@@ -117,7 +123,8 @@ export function normaliseLayout(layout: TemplateLayoutWire): TemplateLayoutWire 
       if (items.some((i) => i.key === found.key)) throw invalid("reason_duplicate_item", { kind: block.kind, key: found.key });
       items.push({ key: found.key, label: item.label, on: item.on ?? true });
     }
-    return { id: block.id, kind: block.kind, align: block.align ?? kc.defaultAlign ?? undefined, items, options: given };
+    // Stored and read back the way the backend does (`model_dump`): an unset align or option is null, not absent.
+    return { id: block.id, kind: block.kind, align: block.align ?? kc.defaultAlign ?? null, items, options: { heading: null, text: null, stamp: null, columns: null, ...given } } as Block;
   });
   return { version: 1, page: { size: layout.page?.size ?? "A4", margins_mm: layout.page?.margins_mm ?? 15 }, blocks };
 }

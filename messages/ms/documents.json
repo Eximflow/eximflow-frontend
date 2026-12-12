@@ -1153,7 +1153,8 @@
       "title": "Gantikan susun atur reka bentuk dengan suntingan anda?",
       "body": "Templat ini disusun dalam pereka. Menyimpan sumber yang ditulis dengan tangan akan membuang susun atur itu, dan pereka akan menawarkan untuk bermula semula daripada blok standard.",
       "confirm": "Simpan dan buang susun atur"
-    }
+    },
+    "sourceChangedElsewhere": "Templat ini diubah di tempat lain selepas anda membukanya. Suntingan anda pada sumber dikekalkan; semasa menyimpan, anda mungkin diminta memuat semula dahulu."
   },
   "variants": {
     "title": "Varian pembeli",

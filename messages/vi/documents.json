@@ -1153,7 +1153,8 @@
       "title": "Thay bố cục đã thiết kế bằng các chỉnh sửa của bạn?",
       "body": "Mẫu này được dàn trang trong trình thiết kế. Lưu một nguồn viết tay sẽ bỏ bố cục đó, và trình thiết kế sẽ đề nghị bắt đầu lại từ các khối chuẩn.",
       "confirm": "Lưu và bỏ bố cục"
-    }
+    },
+    "sourceChangedElsewhere": "Mẫu này đã được thay đổi ở nơi khác sau khi bạn mở. Các chỉnh sửa của bạn trong nguồn vẫn được giữ; khi lưu, bạn có thể phải tải lại trước."
   },
   "variants": {
     "title": "Thiết lập theo người mua",
