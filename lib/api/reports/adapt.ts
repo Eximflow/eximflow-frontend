@@ -51,6 +51,9 @@ const BACKEND_KEYS: readonly BackendKey[] = [
   "export-register",
   "lc",
   "sales",
+  "margin",
+  "freight",
+  "licences",
 ];
 
 /** Frontend report key → the backend's. Keys without a mapping are the same on both sides. */
@@ -97,6 +100,10 @@ export const RESTRICTED: Partial<Record<BackendKey, string[]>> = {
   "export-register": ["invoice_value", "realised"],
   lc: ["amount", "utilised", "balance", "balance_base"],
   sales: ["value_base", "previous_base", "change", "share"],
+  // Cost columns follow the caller's cost visibility (ADR 0110); revenue and obligation figures follow amounts.
+  margin: ["revenue_base", "costed_cost_base", "costed_margin", "actual_cost_base", "actual_margin", "variance_base", "variance_driver"],
+  freight: ["freight_base", "local_base", "per_teu_base"],
+  licences: ["eo_required_base", "eo_fulfilled_base", "eo_balance_base"],
 };
 
 /* ------------------------------------------------------------------ presentation */
@@ -221,6 +228,39 @@ export const PRESENTATION: Partial<Record<ReportKey, Presentation>> = {
       dimension: "dimension",
       top: 10,
     },
+  },
+  margin: {
+    category: "money",
+    phase: "P1",
+    group: null,
+    pin: "shipment",
+    show: words(
+      "shipment buyer revenue_base costed_cost_base costed_margin actual_cost_base actual_margin variance_base variance_driver",
+    ),
+    chart: {
+      kind: "diverging_bar",
+      measure: "variance_base",
+      dimension: "shipment",
+      top: 12,
+    },
+  },
+  freight: {
+    category: "shipments",
+    phase: "P1",
+    group: null,
+    pin: "shipment",
+    show: words(
+      "shipment lane carrier forwarder teu freight_base local_base per_teu_base transit_days on_time",
+    ),
+    chart: { kind: "hbar", measure: "per_teu_base", dimension: "lane", top: 8 },
+  },
+  licences: {
+    category: "compliance",
+    phase: "P1",
+    group: null,
+    pin: "licence",
+    show: null,
+    chart: { kind: "meter_list", measure: "fulfilled", dimension: "licence" },
   },
 };
 
@@ -384,7 +424,7 @@ export function toCatalogue(c: Schema<"ReportCatalogue">): ReportCatalogue {
 /* ------------------------------------------------------------------ query */
 
 /** Reports without a `q` filter (backend `app/core/reports.py`); only receivables-ageing has `rate_source`. */
-const NO_SEARCH: ReadonlySet<BackendKey> = new Set(["lc", "sales"]);
+const NO_SEARCH: ReadonlySet<BackendKey> = new Set(["lc", "sales", "margin", "freight", "licences"]);
 
 /** The set filters as the JSON object the backend takes (`q` and `rate_source` ride along when set). */
 export function toBackendFilters(

@@ -33,7 +33,7 @@ const answered = (over: Record<string, unknown> = {}) => ({
   confidence: 0.9,
   alternatives: [
     { report_key: "realisation-pending", title: "Realisation pending", explanation: "Proceeds not yet realised." },
-    { report_key: "margin", title: "Margin", explanation: "A report the frontend lacks." },
+    { report_key: "tariff-lookup", title: "Tariff lookup", explanation: "A report the frontend lacks." },
   ],
   dropped: [{ key: "sort", reason: "unknown_sort" }],
   ...over,
@@ -79,7 +79,7 @@ describe("ask in words (#55)", () => {
   });
 
   it("ac1_unknown_backend_key_becomes_unsupported", () => {
-    const r = toAskResult(answered({ report_key: "margin", title: "Margin" }) as never);
+    const r = toAskResult(answered({ report_key: "tariff-lookup", title: "Tariff lookup" }) as never);
     expect(r.status).toBe("unsupported");
     expect(r.report_key).toBeNull();
     expect(r.title).toBeNull();

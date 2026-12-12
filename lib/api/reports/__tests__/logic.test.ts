@@ -148,8 +148,8 @@ describe("columns and permissions", () => {
     expect(canSeeColumn({ sensitivity: "cost" }, ROLE_PERMISSIONS.sales)).toBe(true);
     expect(canSeeColumn({ sensitivity: "cost" }, ROLE_PERMISSIONS.viewer)).toBe(false);
     const { visible, hidden } = splitColumns(def("margin"), ROLE_PERMISSIONS.viewer);
-    expect(hidden).toEqual(["costed_cost_base", "costed_margin", "actual_cost_base", "actual_margin", "variance_base", "variance_driver"]);
-    expect(visible.map((c) => c.key)).toContain("revenue_base");
+    expect(hidden).toEqual(["revenue_base", "costed_cost_base", "costed_margin", "actual_cost_base", "actual_margin", "variance_base", "variance_driver"]);
+    expect(visible.map((c) => c.key)).toContain("etd");
   });
 
   it("says why a report isn't available", () => {
