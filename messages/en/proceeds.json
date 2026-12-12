@@ -644,6 +644,29 @@
     "completeStage": "Complete {stage}",
     "invoiceDraftNote": "{count, plural, one {This draft covers # invoice of the bill.} other {This draft covers # invoices of the bill.}}",
     "missingStepSr": "Next missing step",
-    "applyFilters": "Apply filters"
+    "applyFilters": "Apply filters",
+    "bankView": {
+      "title": "Bank view",
+      "notChecked": "Not checked with the bank",
+      "shownOpen": "Bank shows open, checked {date}",
+      "shownClosed": "Bank shows closed, checked {date}",
+      "differs": "Differs from our records",
+      "closedButBankOpen": "We show this closed; the bank still shows it open.",
+      "record": "Record the bank's view",
+      "description": "What the bank's export tracking shows for {number}.",
+      "statusLabel": "What the bank shows",
+      "statusOpen": "Bank shows open",
+      "statusClosed": "Bank shows closed",
+      "checkedOn": "Checked on",
+      "note": "Note",
+      "history": "To change it, record a new answer; earlier answers stay in the history.",
+      "save": "Save the bank's view",
+      "saved": "Bank's view saved for {number}",
+      "dateRequired": "Choose the date you checked.",
+      "futureDate": "The date can't be in the future.",
+      "changed": "This changed. The latest is shown, check it and save again.",
+      "unavailable": "This record is no longer available.",
+      "filter": "Differs from the bank"
+    }
   }
 }

@@ -12,6 +12,10 @@ import { useExportProceedsDetail } from "@/lib/api/proceeds/hooks";
 import { bandKey, bandTone, dueBasisKey, nextActionKey, stepTone } from "@/lib/api/proceeds/logic";
 import { cn } from "@/lib/cn";
 import { Drawer, TableMoney, useProceedsT } from "../shared";
+// --- bank view (#488) (imports)
+import { ApiError } from "@/lib/api/core/errors";
+import { BankViewSection } from "./bank-view";
+// --- end bank view
 
 /** Inline links: 44 px tall on phones. */
 export const linkCls = "inline-flex items-center text-action hover:underline max-md:min-h-11";
@@ -58,6 +62,7 @@ export function CountdownDrawer({
   canWrite,
   onClose,
   onDraft,
+  onRecord, // bank view
 }: {
   declarationId: string | null;
   row: ExportProceedsRow | null;
@@ -69,6 +74,8 @@ export function CountdownDrawer({
   canWrite: boolean;
   onClose: () => void;
   onDraft: (draft: RequestDraft) => void;
+  /** Open the "Record the bank's view" dialog for this bill. */
+  onRecord: (row: ExportProceedsRow) => void; // bank view
 }) {
   const t = useProceedsT();
   const detail = useExportProceedsDetail(declarationId);
@@ -78,7 +85,9 @@ export function CountdownDrawer({
   const term = declarationTerm.toLowerCase();
 
   const body = !r ? (
-    detail.error ? (
+    detail.error instanceof ApiError && detail.error.status === 404 ? (
+      <Callout tone="warn">{t("countdown.bankView.unavailable")}</Callout> // bank view (#488): a bill that is gone (alert link)
+    ) : detail.error ? (
       <ErrorPanel error={detail.error} onRetry={() => detail.refetch()} compact />
     ) : (
       <Skeleton className="h-64 w-full" />
@@ -113,6 +122,10 @@ export function CountdownDrawer({
           </div>
         ))}
       </dl>
+
+      {/* --- bank view (#488) */}
+      <BankViewSection row={r} canWrite={canWrite} onRecord={() => onRecord(r)} />
+      {/* --- end bank view */}
 
       {r.next_action === "get_bank_advice" && (
         <Callout tone="info">

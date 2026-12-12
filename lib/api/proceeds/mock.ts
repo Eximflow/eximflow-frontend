@@ -12,6 +12,9 @@ import * as D from "@/lib/api/payments/decimal";
 import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
 import type { ExportProceedsDetail, ExportProceedsPage, ExportProceedsQuery, ExportProceedsRow, ProceedsBand, RealisationRequest, RealisationRequestCreate } from "./api";
 // --- end #353
+// --- bank view (#488) (imports)
+import type { ProceedsBankConfirmation, ProceedsBankConfirmationWrite } from "./api";
+// --- end bank view
 import { proceedsHttp } from "./http";
 
 export const proceedsMock: ProceedsApi = {
@@ -39,6 +42,10 @@ export const proceedsMock: ProceedsApi = {
   exportProceeds: (q) => mocked(() => listExportProceeds(q)),
   exportProceedsDetail: (id) => mocked(() => getExportProceeds(id)),
   // --- end #353
+  // --- bank view (#488)
+  bankConfirmation: (id) => mocked(() => getBankConfirmation(id)),
+  putBankConfirmation: (id, body, version) => mocked(() => putBankConfirmation(id, body, version)),
+  // --- end bank view
 };
 
 /** 422 `bank_party_role`: the party chosen must have the bank role (read through the parties adapter, loaded on demand). */
@@ -76,6 +83,10 @@ export function registerProceedsMockOps(): void {
   defineMockOp("list_export_proceeds", ({ query }) => mocked(() => listExportProceeds(query)));
   defineMockOp("get_export_proceeds", ({ path }) => mocked(() => getExportProceeds(path!.declaration_id)));
   // --- end #353
+  // --- bank view (#488)
+  defineMockOp("get_proceeds_bank_confirmation", ({ path }) => mocked(() => getBankConfirmation(path!.declaration_id)));
+  defineMockOp("put_proceeds_bank_confirmation", ({ path, body, ifMatch }) => mocked(() => putBankConfirmation(path!.declaration_id, body!, ifMatch)));
+  // --- end bank view
   // Approvals decides the letter's approval: approved sends the email (the request becomes `sent`).
   onApprovalChanged((a, change) => {
     if (change === "approved" || change === "rejected") m.settleRequestApproval(a.id, change);
@@ -231,7 +242,7 @@ function cdRows(today: string): ExportProceedsRow[] {
 export function listExportProceeds(q: ExportProceedsQuery = {}): ExportProceedsPage {
   m.requireRead();
   const today = dayKey(Date.now());
-  const base = cdRows(today).filter((r) => (!q.customer_id || r.customer_id === q.customer_id) && (!q.bank_code || r.bank_code === q.bank_code) && (!q.shipment_id || r.shipment_id === q.shipment_id));
+  const base = bankRows(today).filter((r) => !q.differs || r.differs_from_records).filter((r) => (!q.customer_id || r.customer_id === q.customer_id) && (!q.bank_code || r.bank_code === q.bank_code) && (!q.shipment_id || r.shipment_id === q.shipment_id));
   const bands = q.band ?? [];
   const items = bands.length ? base.filter((r) => bands.includes(r.band)) : base;
   const totals = (["caution", "overdue", "due_soon", "ok", "no_due_date"] as const)
@@ -258,8 +269,9 @@ export function listExportProceeds(q: ExportProceedsQuery = {}): ExportProceedsP
 export function getExportProceeds(declarationId: string): ExportProceedsDetail {
   m.requireRead();
   const today = dayKey(Date.now());
-  const row = cdRows(today).find((r) => r.declaration_id === declarationId);
+  const row = bankRows(today).find((r) => r.declaration_id === declarationId) ?? (declarationId === CLOSED_ID ? closedRow(today) : undefined);
   if (!row) throw mockError(404, "Shipping bill was not found", { code: "shipping_bill_not_found" }, "Not found");
+  if (row.declaration_id === CLOSED_ID) return { ...row, invoices: [], realisations: [], remittance_allocations: [], requests: [] }; // bank view
   const sd = CD_SEEDS.find((x) => cdId(61, x.n) === declarationId)!;
   const invoices = row.amounts.map((a, i) => ({ id: cdInvoiceId(sd.n * 10 + i), ref: `INV-${sd.bill.slice(-4)}${row.amounts.length > 1 ? `-${i + 1}` : ""}`, currency: a.currency, issue_date: row.shipping_bill_date ?? today, due_date: row.due_date, due_date_basis: row.due_date_basis, status: D.isZero(a.received) ? "issued" : "partly_paid", total_amount: a.invoiced, outstanding_amount: a.outstanding }));
   const received = row.amounts.map((a, i) => ({ a, i })).filter(({ a }) => !D.isZero(a.received));
@@ -272,3 +284,87 @@ export function getExportProceeds(declarationId: string): ExportProceedsDetail {
   };
 }
 // --- end #353
+
+// --- bank view (#488)
+// The bank's view per shipping bill, in the backend's order (`proceeds_bank_confirmation_service.put`): the bill must be one the
+// detail route shows (404 `shipping_bill_not_found`), a date after the workspace day is refused (422 `bank_confirmation_date`),
+// then, when one is recorded, If-Match is required (428) and must match (412); the same answer again writes nothing.
+// One extra bill is closed in our books: it joins the list only while the bank is recorded as showing it open.
+const CLOSED_ID = cdId(61, 6);
+const bankStore = new Map<string, ProceedsBankConfirmation>();
+
+/** Tests: forget every recorded bank view. */
+export function resetBankConfirmations(): void {
+  bankStore.clear();
+}
+
+function closedRow(today: string): ExportProceedsRow {
+  const a = amt("USD", "5000.0000", "5000.0000");
+  return {
+    declaration_id: CLOSED_ID,
+    shipping_bill_number: "4409800",
+    shipping_bill_date: addDays(today, -140),
+    port_code: "INMUN1",
+    differs_from_records: false,
+    shipment_id: cdId(62, 6),
+    customer_id: PARTY_IDS["rhein-chemie"],
+    customer_name: "Rhein Chemie Handels GmbH",
+    bank_code: "6390005000009",
+    shared_shipment: false,
+    open: false,
+    amounts: [a],
+    due_date: null,
+    due_date_basis: null,
+    days_left: null,
+    band: "ok",
+    steps: cdSteps(["done", "done", "done", "done", "done", "done"]),
+    missing_step: null,
+    next_action: "none",
+    next_stage: null,
+    open_requests: [],
+    request_drafts: [],
+  };
+}
+
+/** The countdown rows with the recorded bank view; a closed bill the bank still shows open is listed. */
+function bankRows(today: string): ExportProceedsRow[] {
+  const rows = [...cdRows(today)];
+  if (bankStore.get(CLOSED_ID)?.bank_status === "open") rows.push(closedRow(today));
+  return rows.map((r) => {
+    const c = bankStore.get(r.declaration_id) ?? null;
+    return { ...r, bank_confirmation: c, differs_from_records: !!c && (c.bank_status === "open") !== r.open };
+  });
+}
+
+function requireBill(id: string): void {
+  const today = dayKey(Date.now());
+  if (id !== CLOSED_ID && !cdRows(today).some((r) => r.declaration_id === id)) throw mockError(404, "Shipping bill was not found", { code: "shipping_bill_not_found" }, "Not found");
+}
+
+function getBankConfirmation(id: string): ProceedsBankConfirmation {
+  m.requireRead();
+  requireBill(id);
+  const c = bankStore.get(id);
+  if (!c) throw mockError(404, "No bank view is recorded for this shipping bill", { code: "bank_confirmation_not_found" }, "Not found");
+  return { ...c };
+}
+
+function putBankConfirmation(id: string, body: ProceedsBankConfirmationWrite, ifMatch?: number | string | null): ProceedsBankConfirmation {
+  m.requireWrite();
+  requireBill(id);
+  const today = dayKey(Date.now());
+  if (body.confirmed_on > today) throw mockError(422, "The date can't be in the future.", { code: "bank_confirmation_date", today }, "Unprocessable");
+  const note = body.note ?? null;
+  const current = bankStore.get(id);
+  if (!current) {
+    const made: ProceedsBankConfirmation = { declaration_id: id, bank_status: body.bank_status, confirmed_on: body.confirmed_on, note, version: 1, updated_at: new Date().toISOString(), updated_by: cdId(67, 1) };
+    bankStore.set(id, made);
+    return { ...made };
+  }
+  m.checkVersion(current.version, ifMatch, true);
+  if (current.bank_status === body.bank_status && current.confirmed_on === body.confirmed_on && current.note === note) return { ...current };
+  const next: ProceedsBankConfirmation = { ...current, bank_status: body.bank_status, confirmed_on: body.confirmed_on, note, version: current.version + 1, updated_at: new Date().toISOString(), updated_by: cdId(67, 1) };
+  bankStore.set(id, next);
+  return { ...next };
+}
+// --- end bank view
