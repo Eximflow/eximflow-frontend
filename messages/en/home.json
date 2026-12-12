@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# approval} other {# approvals}}",
       "overDay": "{count} waiting over a day"
     },
-    "alerts": {
-      "title": "Alerts",
-      "empty": "No alerts"
-    },
     "rates": {
       "title": "Rates used",
       "line": "{currency} {rate} (as of {date}, {basis})",

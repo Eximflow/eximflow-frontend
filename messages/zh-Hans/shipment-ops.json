@@ -704,7 +704,6 @@
     "titleFor": "装箱单 · {ref}"
   },
   "ai": {
-    "readConfirmation": "根据确认函填写",
     "readContainer": "读取放行令",
     "readTicket": "读取地磅票",
     "readBlDraft": "读取提单草稿",
@@ -725,6 +724,7 @@
     "reviseConfirm": "修订",
     "revised": "装箱单已退回草稿",
     "revisedBecause": "修订原因：{reason}",
+    "draftRows": "AI 建议：已添加 {count, plural, other {# 行}}。请核对每一行所属的货物行，然后保存。",
     "finalTitle": "定稿 · 修订 {revision}",
     "finalBody": "装箱单单证已依据此版本起草。如需修改，请说明原因后修订。",
     "newTitle": "新建装箱单",

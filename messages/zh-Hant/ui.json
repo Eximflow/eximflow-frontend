@@ -76,7 +76,12 @@
         "no_valid_hs_code": "找不到有效的 HS 編碼",
         "hs_suggest_unavailable": "目前無法提供 HS 編碼建議",
         "registration_type_unknown": "此國家不識別這個登記類型",
-        "registration_invalid": "已找到，但號碼未能通過該國家的核對"
+        "registration_invalid": "已找到，但號碼未能通過該國家的核對",
+        "port_timezone_unknown": "已略過：不清楚港口所在的時區",
+        "ambiguous_date": "已略過：此日期有多種讀法",
+        "no_shipment_line": "沒有相符的貨物項目：請自行選擇",
+        "un_number_unknown": "危險品清單中找不到此 UN 編號",
+        "document_type_unknown": "無法識別文件類型"
       },
       "source": {
         "description": "請選擇擬稿的依據。只會填寫空白欄位，在你儲存表格前不會儲存任何內容。",

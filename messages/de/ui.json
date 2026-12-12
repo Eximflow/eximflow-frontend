@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Kein gültiger HS-Code gefunden",
         "hs_suggest_unavailable": "HS-Vorschlag derzeit nicht verfügbar",
         "registration_type_unknown": "Registrierungsart für dieses Land nicht erkannt",
-        "registration_invalid": "Gefunden, aber die Nummer besteht die Prüfung des Landes nicht"
+        "registration_invalid": "Gefunden, aber die Nummer besteht die Prüfung des Landes nicht",
+        "port_timezone_unknown": "Ausgelassen: Die Zeitzone des Hafens ist nicht bekannt",
+        "ambiguous_date": "Ausgelassen: Das Datum lässt sich auf mehrere Arten lesen",
+        "no_shipment_line": "Keine passende Ladungsposition: bitte selbst wählen",
+        "un_number_unknown": "UN-Nummer nicht in der Gefahrgutliste gefunden",
+        "document_type_unknown": "Dokumenttyp nicht erkannt"
       },
       "source": {
         "description": "Wählen Sie, woraus entworfen werden soll. Nur leere Felder werden ausgefüllt; nichts wird gespeichert, bevor Sie das Formular speichern.",

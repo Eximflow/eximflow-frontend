@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Aucun code SH valide trouvé",
         "hs_suggest_unavailable": "Suggestion de code SH indisponible pour le moment",
         "registration_type_unknown": "Type d’enregistrement non reconnu pour ce pays",
-        "registration_invalid": "Trouvé, mais le numéro échoue au contrôle du pays"
+        "registration_invalid": "Trouvé, mais le numéro échoue au contrôle du pays",
+        "port_timezone_unknown": "Omis : le fuseau horaire du port est inconnu",
+        "ambiguous_date": "Omis : la date peut être lue de plusieurs façons",
+        "no_shipment_line": "Aucune ligne de marchandise correspondante : choisissez-la vous-même",
+        "un_number_unknown": "Numéro ONU introuvable dans la liste des marchandises dangereuses",
+        "document_type_unknown": "Type de document non reconnu"
       },
       "source": {
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",

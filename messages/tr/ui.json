@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Geçerli bir HS kodu bulunamadı",
         "hs_suggest_unavailable": "HS kodu önerisi şu anda kullanılamıyor",
         "registration_type_unknown": "Bu ülke için kayıt türü tanınmadı",
-        "registration_invalid": "Bulundu, ama numara ülkenin denetimini geçemedi"
+        "registration_invalid": "Bulundu, ama numara ülkenin denetimini geçemedi",
+        "port_timezone_unknown": "Atlandı: limanın saat dilimi bilinmiyor",
+        "ambiguous_date": "Atlandı: tarih birden fazla şekilde okunabilir",
+        "no_shipment_line": "Eşleşen yük satırı yok: kendiniz seçin",
+        "un_number_unknown": "UN numarası tehlikeli madde listesinde bulunamadı",
+        "document_type_unknown": "Belge türü tanınmadı"
       },
       "source": {
         "description": "Neyden taslak hazırlanacağını seçin. Yalnızca boş alanlar doldurulur; formu kaydedene kadar hiçbir şey kaydedilmez.",

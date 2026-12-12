@@ -464,7 +464,6 @@
     "addTitle": "危险品详情",
     "editTitle": "编辑危险品详情",
     "formHint": "与安全数据表第 14 节一致。",
-    "readSds": "从 SDS 读取",
     "psn": "正确运输名称",
     "pickClass": "选择类别",
     "pgNone": "无",
