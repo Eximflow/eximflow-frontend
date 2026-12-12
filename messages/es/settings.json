@@ -443,6 +443,58 @@
     },
     "errors": {
       "bankParty": "Elige una contraparte con el rol Banco."
+    },
+    "tariffs": {
+      "open": "Gastos bancarios acordados",
+      "openFor": "Gastos bancarios acordados de {name}",
+      "title": "{label}: gastos bancarios acordados",
+      "intro": "Lo que el banco acordó descontar de una remesa recibida en esta cuenta. «Dinero en riesgo» compara con esto los gastos de cada cobro.",
+      "empty": "Aún no hay gastos acordados. Añada la tarifa del listado de comisiones de su banco para que los cobros excesivos aparezcan en «Dinero en riesgo».",
+      "readOnly": "Finanzas y el propietario cambian los gastos acordados. Aquí puede verlos.",
+      "archivedAccount": "Esta cuenta bancaria está archivada, así que sus tarifas no se pueden cambiar.",
+      "add": "Añadir tarifa",
+      "archive": "Archivar",
+      "archiveFor": "Archivar la tarifa en {currency} desde el {date}",
+      "archiveTitle": "¿Archivar esta tarifa?",
+      "archiveBody": "«Dinero en riesgo» usará la anterior.",
+      "archiveConfirm": "Archivar tarifa",
+      "archived": "Tarifa archivada",
+      "from": "Desde el {date}",
+      "inEffect": "En vigor",
+      "starts": "Empieza el {date}",
+      "terms": {
+        "flat": "{amount} fijos",
+        "percent": "{percent} % de la suma remitida",
+        "join": "{first} + {second}",
+        "min": "mínimo {amount}",
+        "max": "máximo {amount}",
+        "tax": "más {percent} % de impuesto",
+        "sep": ", ",
+        "none": "Sin gastos"
+      },
+      "form": {
+        "title": "Añadir una tarifa",
+        "currency": "Moneda",
+        "flat": "Importe fijo",
+        "percent": "Porcentaje de la suma remitida",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "tax": "Porcentaje de impuesto",
+        "from": "En vigor desde",
+        "notes": "Notas",
+        "example": "Con una remesa de {amount}, el banco puede quedarse {fee}."
+      },
+      "issue": {
+        "required": "Este campo es obligatorio.",
+        "number": "Introduzca un número.",
+        "negative": "Introduzca 0 o más.",
+        "decimals": "Use como máximo 4 decimales.",
+        "percent_range": "Introduzca un porcentaje de 0 a 100.",
+        "tax_decimals": "Use como máximo 2 decimales.",
+        "min_above_max": "El mínimo no puede ser mayor que el máximo.",
+        "start_after": "Empiece después del {date}, la última tarifa en {currency}.",
+        "notes_long": "Use como máximo 500 caracteres."
+      }
     }
   },
   "roleNames": {

@@ -443,6 +443,58 @@
     },
     "errors": {
       "bankParty": "Pilih mitra dengan peran Bank."
+    },
+    "tariffs": {
+      "open": "Biaya bank yang disepakati",
+      "openFor": "Biaya bank yang disepakati untuk {name}",
+      "title": "{label}: biaya bank yang disepakati",
+      "intro": "Biaya yang disepakati bank untuk dipotong dari remitansi masuk di rekening ini. Uang yang berisiko membandingkan biaya setiap penerimaan dengan tarif ini.",
+      "empty": "Belum ada biaya yang disepakati. Tambahkan tarif dari daftar biaya bank Anda agar kelebihan biaya muncul di Uang yang berisiko.",
+      "readOnly": "Keuangan dan pemilik mengubah biaya yang disepakati. Anda dapat melihatnya di sini.",
+      "archivedAccount": "Rekening bank ini diarsipkan, jadi tarifnya tidak dapat diubah.",
+      "add": "Tambah tarif",
+      "archive": "Arsipkan",
+      "archiveFor": "Arsipkan tarif {currency} sejak {date}",
+      "archiveTitle": "Arsipkan tarif ini?",
+      "archiveBody": "Uang yang berisiko akan memakai tarif sebelumnya.",
+      "archiveConfirm": "Arsipkan tarif",
+      "archived": "Tarif diarsipkan",
+      "from": "Mulai {date}",
+      "inEffect": "Berlaku",
+      "starts": "Mulai {date}",
+      "terms": {
+        "flat": "{amount} tetap",
+        "percent": "{percent}% dari jumlah yang dikirim",
+        "join": "{first} + {second}",
+        "min": "minimal {amount}",
+        "max": "maksimal {amount}",
+        "tax": "ditambah pajak {percent}%",
+        "sep": ", ",
+        "none": "Tanpa biaya"
+      },
+      "form": {
+        "title": "Tambah tarif",
+        "currency": "Mata uang",
+        "flat": "Jumlah tetap",
+        "percent": "Persen dari jumlah yang dikirim",
+        "min": "Minimum",
+        "max": "Maksimum",
+        "tax": "Persen pajak",
+        "from": "Berlaku mulai",
+        "notes": "Catatan",
+        "example": "Pada remitansi {amount}, bank boleh menahan {fee}."
+      },
+      "issue": {
+        "required": "Kolom ini wajib diisi.",
+        "number": "Masukkan angka.",
+        "negative": "Masukkan 0 atau lebih.",
+        "decimals": "Gunakan paling banyak 4 angka desimal.",
+        "percent_range": "Masukkan persen dari 0 sampai 100.",
+        "tax_decimals": "Gunakan paling banyak 2 angka desimal.",
+        "min_above_max": "Minimum tidak boleh lebih besar dari maksimum.",
+        "start_after": "Mulai setelah {date}, tarif terakhir untuk {currency}.",
+        "notes_long": "Gunakan paling banyak 500 karakter."
+      }
     }
   },
   "roleNames": {

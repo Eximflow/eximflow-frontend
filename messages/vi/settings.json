@@ -443,6 +443,58 @@
     },
     "errors": {
       "bankParty": "Chọn một đối tác có vai trò Ngân hàng."
+    },
+    "tariffs": {
+      "open": "Phí ngân hàng đã thỏa thuận",
+      "openFor": "Phí ngân hàng đã thỏa thuận của {name}",
+      "title": "{label}: phí ngân hàng đã thỏa thuận",
+      "intro": "Khoản ngân hàng đã thỏa thuận được trừ khỏi tiền chuyển đến tài khoản này. Tiền đang có rủi ro so sánh phí của từng khoản thu với biểu phí này.",
+      "empty": "Chưa có phí đã thỏa thuận. Hãy thêm biểu phí từ bảng phí của ngân hàng để các khoản thu phí vượt hiện trong Tiền đang có rủi ro.",
+      "readOnly": "Bộ phận tài chính và chủ sở hữu thay đổi phí đã thỏa thuận. Bạn có thể xem tại đây.",
+      "archivedAccount": "Tài khoản ngân hàng này đã được lưu trữ nên không thể đổi biểu phí.",
+      "add": "Thêm biểu phí",
+      "archive": "Lưu trữ",
+      "archiveFor": "Lưu trữ biểu phí {currency} từ {date}",
+      "archiveTitle": "Lưu trữ biểu phí này?",
+      "archiveBody": "Tiền đang có rủi ro sẽ dùng biểu phí trước đó.",
+      "archiveConfirm": "Lưu trữ biểu phí",
+      "archived": "Đã lưu trữ biểu phí",
+      "from": "Từ {date}",
+      "inEffect": "Đang áp dụng",
+      "starts": "Bắt đầu {date}",
+      "terms": {
+        "flat": "{amount} cố định",
+        "percent": "{percent}% số tiền chuyển",
+        "join": "{first} + {second}",
+        "min": "tối thiểu {amount}",
+        "max": "tối đa {amount}",
+        "tax": "cộng thuế {percent}%",
+        "sep": ", ",
+        "none": "Không có phí"
+      },
+      "form": {
+        "title": "Thêm biểu phí",
+        "currency": "Tiền tệ",
+        "flat": "Số tiền cố định",
+        "percent": "Phần trăm số tiền chuyển",
+        "min": "Tối thiểu",
+        "max": "Tối đa",
+        "tax": "Phần trăm thuế",
+        "from": "Áp dụng từ",
+        "notes": "Ghi chú",
+        "example": "Với khoản chuyển {amount}, ngân hàng có thể giữ {fee}."
+      },
+      "issue": {
+        "required": "Cần nhập trường này.",
+        "number": "Nhập một số.",
+        "negative": "Nhập 0 hoặc lớn hơn.",
+        "decimals": "Dùng tối đa 4 chữ số thập phân.",
+        "percent_range": "Nhập phần trăm từ 0 đến 100.",
+        "tax_decimals": "Dùng tối đa 2 chữ số thập phân.",
+        "min_above_max": "Mức tối thiểu không được lớn hơn mức tối đa.",
+        "start_after": "Bắt đầu sau {date}, ngày của biểu phí mới nhất cho {currency}.",
+        "notes_long": "Dùng tối đa 500 ký tự."
+      }
     }
   },
   "roleNames": {

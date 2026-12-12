@@ -443,6 +443,58 @@
     },
     "errors": {
       "bankParty": "Banka rolü olan bir cari seçin."
+    },
+    "tariffs": {
+      "open": "Anlaşılan banka masrafları",
+      "openFor": "{name} için anlaşılan banka masrafları",
+      "title": "{label}: anlaşılan banka masrafları",
+      "intro": "Bankanın bu hesaba gelen havaleden kesmeyi kabul ettiği tutarlar. “Risk altındaki para” her tahsilatın masraflarını bununla karşılaştırır.",
+      "empty": "Henüz anlaşılan masraf yok. Fazla masrafların “Risk altındaki para” bölümünde görünmesi için bankanızın masraf tarifesini ekleyin.",
+      "readOnly": "Anlaşılan masrafları finans ve hesap sahibi değiştirir. Burada yalnızca görebilirsiniz.",
+      "archivedAccount": "Bu banka hesabı arşivlendiği için tarifeleri değiştirilemez.",
+      "add": "Tarife ekle",
+      "archive": "Arşivle",
+      "archiveFor": "{date} tarihli {currency} tarifesini arşivle",
+      "archiveTitle": "Bu tarife arşivlensin mi?",
+      "archiveBody": "“Risk altındaki para” bir önceki tarifeyi kullanacak.",
+      "archiveConfirm": "Tarifeyi arşivle",
+      "archived": "Tarife arşivlendi",
+      "from": "{date} tarihinden",
+      "inEffect": "Yürürlükte",
+      "starts": "{date} tarihinde başlar",
+      "terms": {
+        "flat": "{amount} sabit",
+        "percent": "gönderilen tutar üzerinden %{percent}",
+        "join": "{first} + {second}",
+        "min": "en az {amount}",
+        "max": "en çok {amount}",
+        "tax": "artı %{percent} vergi",
+        "sep": ", ",
+        "none": "Masraf yok"
+      },
+      "form": {
+        "title": "Tarife ekle",
+        "currency": "Para birimi",
+        "flat": "Sabit tutar",
+        "percent": "Gönderilen tutarın yüzdesi",
+        "min": "Asgari",
+        "max": "Azami",
+        "tax": "Vergi yüzdesi",
+        "from": "Yürürlük başlangıcı",
+        "notes": "Notlar",
+        "example": "{amount} tutarındaki bir havalede banka {fee} tutarını alıkoyabilir."
+      },
+      "issue": {
+        "required": "Bu alan zorunludur.",
+        "number": "Bir sayı girin.",
+        "negative": "0 veya daha büyük bir değer girin.",
+        "decimals": "En fazla 4 ondalık basamak kullanın.",
+        "percent_range": "0 ile 100 arasında bir yüzde girin.",
+        "tax_decimals": "En fazla 2 ondalık basamak kullanın.",
+        "min_above_max": "Asgari tutar azami tutardan büyük olamaz.",
+        "start_after": "{date} tarihinden sonra başlatın; bu, {currency} için son tarifenin tarihidir.",
+        "notes_long": "En fazla 500 karakter kullanın."
+      }
     }
   },
   "roleNames": {
