@@ -1,7 +1,7 @@
 // SHP-11 Packing list builder
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/core/errors";
 import { cn } from "@/lib/cn";
@@ -204,6 +204,8 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const [draftedMarks, setDraftedMarks] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
+  // Counts edits: a save whose refetch settles late must not wipe what was typed meanwhile.
+  const edits = useRef(0);
   const [labelsOpen, setLabelsOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [serverRows, setServerRows] = useState<Record<string, Record<string, string>>>({});
@@ -256,6 +258,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const invalidRows = rowIssues.filter((e) => Object.keys(e).length).length;
 
   const update = (patch: Partial<Draft>) => {
+    edits.current += 1;
     setDraft((d) => (d ? { ...d, ...patch } : d));
     setDirty(true);
   };
@@ -268,16 +271,20 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         setListError(listIssues.length ? t(`packingForm.list.${listIssues[0].code}`, listIssues[0].code === "ranges_overlap" ? { a: listIssues[0].a, b: listIssues[0].b } : {}) : t("packingForm.fixRows", { count: invalidRows }));
         return false;
       }
+      const editsAtSave = edits.current;
       try {
         const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }));
         if (!r) return false;
         outcome.saved({ ...body, ...extra });
-        setDraftedIds([]);
-        setDraftedMarks(null);
-        setServerRows({});
-        setDirty(false);
         setSavedAt(Date.now());
-        setDraft(draftFrom(r.data));
+        // mutateAsync settles after the post-save refetch: an edit made meanwhile stays in the grid, unsaved.
+        if (edits.current === editsAtSave) {
+          setDraftedIds([]);
+          setDraftedMarks(null);
+          setServerRows({});
+          setDirty(false);
+          setDraft(draftFrom(r.data));
+        }
         return true;
       } catch (e) {
         if (e instanceof ApiError && e.kind === "validation") {
