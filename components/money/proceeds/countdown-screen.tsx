@@ -18,9 +18,14 @@ import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { packTerm } from "@/lib/packs";
 import { usePermissions } from "@/lib/permissions";
-import { ProceedsTabs, StatusPill, TableMoney, moneyLabel, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useUrlFlag } from "../shared";
+import { ProceedsTabs, StatusPill, TableMoney, moneyLabel, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useUrlFlag } from "../shared";
 import { CountdownDrawer, DaysText, draftLabel, linkCls, nextText } from "./countdown-drawer";
 import { NoScheme } from "./realisation-screen";
+// --- bank view (#488) (imports)
+import { BankViewCell } from "./bank-view";
+import { BankViewDialog, type BankViewTarget } from "./bank-view-dialog";
+// --- end bank view
+
 import { NewRequestDialog } from "./request-dialogs";
 
 const BANDS: readonly ProceedsBand[] = PROCEEDS_BANDS;
@@ -65,15 +70,23 @@ function Countdown() {
     setSeenBank(bank);
     setBankDraft(bank);
   }
-  const [openId, setOpenId] = useUrlFlag("id");
+  const [idParam, setOpenId] = useUrlFlag("id"); // bank view (#488): idParam
+  // --- bank view (#488): the alert link opens one bill by id (`declaration_id`), even when its row is not on the loaded page
+  const declarationParam = params.get("declaration_id");
+  const openId = declarationParam ?? idParam;
+  const setParams = useSetParams();
+  const closeDrawer = () => setParams({ id: null, declaration_id: null });
+  const differs = params.get("differs") === "1";
+  const [recording, setRecording] = useState<BankViewTarget | null>(null);
+  // --- end bank view
   const [drafting, setDrafting] = useState<RequestDraft | null>(null);
 
-  const query: ExportProceedsQuery = { ...(bands.length ? { band: bands } : {}), ...(customer ? { customer_id: customer } : {}), ...(bank ? { bank_code: bank } : {}), limit: 100 };
+  const query: ExportProceedsQuery = { ...(bands.length ? { band: bands } : {}), ...(customer ? { customer_id: customer } : {}), ...(bank ? { bank_code: bank } : {}), ...(differs ? { differs: true } : {}), limit: 100 }; // bank view: differs
   const list = useExportProceeds(query, { enabled: canRead });
   const first = list.first;
   const rows = list.items;
 
-  function setFilters(next: { band?: ProceedsBand[]; customer_id?: string; bank_code?: string }) {
+  function setFilters(next: { band?: ProceedsBand[]; customer_id?: string; bank_code?: string; differs?: boolean }) {
     const sp = new URLSearchParams(typeof window === "undefined" ? params.toString() : window.location.search);
     if (next.band) {
       sp.delete("band");
@@ -84,6 +97,12 @@ function Countdown() {
       if (next[k]) sp.set(k, next[k]);
       else sp.delete(k);
     }
+    // --- bank view (#488)
+    if (next.differs !== undefined) {
+      if (next.differs) sp.set("differs", "1");
+      else sp.delete("differs");
+    }
+    // --- end bank view
     const qs = sp.toString();
     router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
   }
@@ -91,7 +110,7 @@ function Countdown() {
     const now = new URLSearchParams(window.location.search).getAll("band").filter((x): x is ProceedsBand => (BANDS as readonly string[]).includes(x));
     setFilters({ band: now.includes(b) ? now.filter((x) => x !== b) : [...now, b] });
   };
-  const filtered = bands.length > 0 || !!customer || !!bank;
+  const filtered = bands.length > 0 || !!customer || !!bank || differs; // bank view (#488)
   const termLower = packTerm(pack.code, "exportDeclaration", pack.pack).toLowerCase();
   const adviceTerm = pack.remittance?.short_name ?? t("countdown.bankAdvice");
   const bankLabel = pack.remittance?.branch_code_label ?? t("countdown.bankCode");
@@ -147,6 +166,9 @@ function Countdown() {
         },
         card: "meta",
       },
+      // --- bank view (#488)
+      { id: "bankView", header: t("countdown.bankView.title"), width: 200, value: (r) => r.bank_confirmation?.bank_status ?? "", cell: (r) => <BankViewCell row={r} />, card: "subtitle" },
+      // --- end bank view
       { id: "band", header: t("countdown.risk"), kind: "status", width: 150, value: (r) => r.band, cell: (r) => <StatusPill tone={bandTone(r.band)}>{t(`countdown.${bandKey(r.band)}`)}</StatusPill>, card: "badge" },
     ],
     [t, declaration, bankLabel, first],
@@ -177,7 +199,7 @@ function Countdown() {
 
   return (
     <div data-screen="RLS-01" className="flex min-w-0 flex-col">
-      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: formatDate(first.as_of, { day: "numeric", month: "short", year: "numeric" }) })}</span> : null} />
+      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: formatDate(first.as_of, { day: "numeric", month: "short", year: "numeric" }, "UTC") })}</span> : null} />
       <div className="border-b border-line-soft px-4 py-1.5 md:px-6">
         <ProceedsTabs />
       </div>
@@ -228,6 +250,19 @@ function Countdown() {
             })}
           </div>
 
+          {/* --- bank view (#488) */}
+          <div className="flex">
+            <button
+              type="button"
+              aria-pressed={differs}
+              onClick={() => setFilters({ differs: !differs })}
+              className={cn("min-h-11 rounded-card border px-3 py-1.5 text-[12.5px] font-medium transition-colors md:min-h-0", differs ? "border-action bg-action-soft" : "border-line-soft hover:bg-hover")}
+            >
+              {t("countdown.bankView.filter")}
+            </button>
+          </div>
+          {/* --- end bank view */}
+
           <form
             className="flex flex-wrap items-end gap-3"
             onSubmit={(e: FormEvent) => {
@@ -245,7 +280,7 @@ function Countdown() {
               {t("countdown.applyFilters")}
             </button>
             {filtered && (
-              <Button variant="ghost" onClick={() => setFilters({ band: [], customer_id: "", bank_code: "" })}>
+              <Button variant="ghost" onClick={() => setFilters({ band: [], customer_id: "", bank_code: "", differs: false /* bank view (#488) */ })}>
                 {t("countdown.clearFilters")}
               </Button>
             )}
@@ -272,6 +307,7 @@ function Countdown() {
                 { id: "open", label: t("countdown.openDetails"), onSelect: () => setOpenId(r.declaration_id) },
                 ...(r.next_action === "get_bank_advice" ? [{ id: "map", label: t("countdown.mapAdvice", { advice: adviceTerm, term: termLower }), href: "/payments/realisation/irm?new=1" }] : []),
                 ...r.open_requests.map((q, i) => ({ id: `request-${q.id}`, label: t("countdown.openRequest", { ref: q.ref }), href: `/payments/realisation/requests?id=${q.id}`, separator: i === 0 })),
+                ...(canWrite ? [{ id: "bank-view", label: t("countdown.bankView.record"), onSelect: () => setRecording(r) }] : []), // bank view
                 ...(canWrite ? r.request_drafts.map((d, i) => ({ id: `draft-${d.kind}-${d.currency}-${i}`, label: draftLabel(t, r, d), separator: i === 0 && !r.open_requests.length, onSelect: () => setDrafting(d) })) : []),
               ]}
               hasMore={list.hasMore}
@@ -290,12 +326,17 @@ function Countdown() {
         adviceTerm={adviceTerm}
         hasRemittance={!!pack.remittance}
         canWrite={canWrite}
-        onClose={() => setOpenId(null)}
+        onClose={closeDrawer} // bank view (#488)
+        onRecord={(r) => {
+          closeDrawer(); // bank view: one dialog at a time, as for the drafts
+          setRecording(r);
+        }}
         onDraft={(draft) => {
-          setOpenId(null);
+          closeDrawer(); // bank view (#488)
           setDrafting(draft);
         }}
       />
+      <BankViewDialog target={recording} onClose={() => setRecording(null)} /> {/* bank view (#488) */}
       <NewRequestDialog open={!!drafting} prefill={drafting?.body ?? null} prefillCurrency={drafting?.currency} onClose={() => setDrafting(null)} onCreated={onCreated} />
     </div>
   );

@@ -644,6 +644,29 @@
     "completeStage": "{stage} adımını tamamla",
     "invoiceDraftNote": "{count, plural, one {Bu taslak belgenin # faturasını kapsar.} other {Bu taslak belgenin # faturasını kapsar.}}",
     "missingStepSr": "Sonraki eksik adım",
-    "applyFilters": "Süzgeçleri uygula"
+    "applyFilters": "Süzgeçleri uygula",
+    "bankView": {
+      "title": "Bankanın görünümü",
+      "notChecked": "Bankayla kontrol edilmedi",
+      "shownOpen": "Banka açık gösteriyor, {date} tarihinde kontrol edildi",
+      "shownClosed": "Banka kapalı gösteriyor, {date} tarihinde kontrol edildi",
+      "differs": "Kayıtlarımızdan farklı",
+      "closedButBankOpen": "Biz bunu kapalı gösteriyoruz; banka hâlâ açık gösteriyor.",
+      "record": "Bankanın görünümünü kaydet",
+      "description": "Bankanın ihracat takibinin {number} için gösterdiği.",
+      "statusLabel": "Bankanın gösterdiği",
+      "statusOpen": "Banka açık gösteriyor",
+      "statusClosed": "Banka kapalı gösteriyor",
+      "checkedOn": "Kontrol tarihi",
+      "note": "Not",
+      "history": "Değiştirmek için yeni bir yanıt kaydedin; önceki yanıtlar geçmişte kalır.",
+      "save": "Bankanın görünümünü kaydet",
+      "saved": "{number} için bankanın görünümü kaydedildi",
+      "dateRequired": "Kontrol ettiğiniz tarihi seçin.",
+      "futureDate": "Tarih gelecekte olamaz.",
+      "changed": "Bu değişti. En son hali gösteriliyor; kontrol edip yeniden kaydedin.",
+      "filter": "Bankadan farklı olanlar"
+    },
+    "unavailable": "Bu kayıt artık kullanılamıyor."
   }
 }

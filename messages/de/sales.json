@@ -1285,9 +1285,7 @@
     "open": "Offen",
     "needBy": "Benötigt bis",
     "noShipDate": "Kein Versanddatum",
-    "line": "Auftragsposition {n}",
     "rows": "Komponentenzeilen",
-    "markReviewed": "Als geprüft markieren",
-    "componentFor": "Komponente für {sku}"
+    "markReviewed": "Als geprüft markieren"
   }
 }
