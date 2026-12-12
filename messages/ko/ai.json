@@ -265,7 +265,11 @@
     "resumedToast": "계획을 재개했습니다.",
     "ran": "지금 실행 중입니다.",
     "ranShadow": "섀도 모드로 지금 실행 중입니다. 아무것도 보내지 않습니다.",
-    "nothingNext": "다음에 할 일이 없습니다."
+    "nothingNext": "다음에 할 일이 없습니다.",
+    "waitingOn": {
+      "bank": "은행 답변 대기 중"
+    },
+    "waitingOnOther": "{who} 대기 중"
   },
   "risks": {
     "first_contact": "이 수신자에게 보내는 첫 메시지",

@@ -423,7 +423,9 @@
       "bankAddress": "은행 주소",
       "intermediaryBank": "중개은행",
       "intermediarySwift": "중개은행 SWIFT",
-      "isDefault": "이 통화의 기본 계좌"
+      "isDefault": "이 통화의 기본 계좌",
+      "bankParty": "은행(결제 통지 확인용)",
+      "bankPartyShort": "결제 통지 확인용 은행"
     },
     "placeholders": {
       "label": "USD 수금 – Citi",
@@ -436,7 +438,11 @@
       "swift": "8자 또는 11자이며, 은행 소재 국가와 일치해야 합니다.",
       "routing": "인도는 IFSC, 미국은 ABA, 영국은 소트 코드(sort code)입니다.",
       "adCode": "세관용으로 은행이 발급한 외국환은행 코드입니다.",
-      "isDefault": "통화별로 처음 추가한 계좌가 자동으로 기본 계좌가 됩니다."
+      "isDefault": "통화별로 처음 추가한 계좌가 자동으로 기본 계좌가 됩니다.",
+      "bankParty": "수출 대금이 결제 통지 없이 입금되면 EximFlow가 이 연락처로 은행에 결제 통지를 요청합니다."
+    },
+    "errors": {
+      "bankParty": "은행 역할을 가진 거래처를 선택하세요."
     }
   },
   "roleNames": {

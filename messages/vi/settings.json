@@ -423,7 +423,9 @@
       "bankAddress": "Địa chỉ ngân hàng",
       "intermediaryBank": "Ngân hàng trung gian",
       "intermediarySwift": "SWIFT trung gian",
-      "isDefault": "Tài khoản mặc định cho tiền tệ này"
+      "isDefault": "Tài khoản mặc định cho tiền tệ này",
+      "bankParty": "Ngân hàng (để đòi thông báo thanh toán)",
+      "bankPartyShort": "Ngân hàng cho thông báo thanh toán"
     },
     "placeholders": {
       "label": "Thu USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 hoặc 11 ký tự; phải khớp với quốc gia của ngân hàng.",
       "routing": "IFSC ở Ấn Độ, ABA ở Mỹ, sort code ở Anh.",
       "adCode": "Mã đại lý được ủy quyền mà ngân hàng cấp cho bạn để làm thủ tục hải quan.",
-      "isDefault": "Tài khoản đầu tiên của một loại tiền tệ tự động trở thành mặc định."
+      "isDefault": "Tài khoản đầu tiên của một loại tiền tệ tự động trở thành mặc định.",
+      "bankParty": "EximFlow dùng liên hệ này để hỏi ngân hàng thông báo thanh toán khi khoản thanh toán xuất khẩu về mà không có thông báo."
+    },
+    "errors": {
+      "bankParty": "Chọn một đối tác có vai trò Ngân hàng."
     }
   },
   "roleNames": {

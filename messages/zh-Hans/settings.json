@@ -423,7 +423,9 @@
       "bankAddress": "银行地址",
       "intermediaryBank": "中间行",
       "intermediarySwift": "中间行 SWIFT",
-      "isDefault": "该货币的默认账户"
+      "isDefault": "该货币的默认账户",
+      "bankParty": "银行（用于催收付款通知）",
+      "bankPartyShort": "付款通知银行"
     },
     "placeholders": {
       "label": "美元收款 – 花旗",
@@ -436,7 +438,11 @@
       "swift": "8 或 11 个字符；须与银行所在国家一致。",
       "routing": "印度为 IFSC，美国为 ABA，英国为银行分类代码（sort code）。",
       "adCode": "您的授权经销商银行为海关提供的代码。",
-      "isDefault": "某货币的第一个账户将自动成为其默认账户。"
+      "isDefault": "某货币的第一个账户将自动成为其默认账户。",
+      "bankParty": "出口货款到账却没有付款通知时，EximFlow 会通过此联系人向银行索取付款通知。"
+    },
+    "errors": {
+      "bankParty": "请选择具有“银行”角色的往来单位。"
     }
   },
   "roleNames": {

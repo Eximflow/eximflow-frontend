@@ -265,7 +265,11 @@
     "resumedToast": "Plan devam ettirildi.",
     "ran": "Şimdi çalışıyor.",
     "ranShadow": "Şimdi gölge modunda çalışıyor: hiçbir şey gönderilmiyor.",
-    "nothingNext": "Sonra yapılacak bir şey yok."
+    "nothingNext": "Sonra yapılacak bir şey yok.",
+    "waitingOn": {
+      "bank": "Bankayı bekliyor"
+    },
+    "waitingOnOther": "{who} bekleniyor"
   },
   "risks": {
     "first_contact": "Bu alıcıya giden ilk mesaj",

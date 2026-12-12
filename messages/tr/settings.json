@@ -423,7 +423,9 @@
       "bankAddress": "Banka adresi",
       "intermediaryBank": "Aracı banka",
       "intermediarySwift": "Aracı SWIFT",
-      "isDefault": "Bu para birimi için varsayılan hesap"
+      "isDefault": "Bu para birimi için varsayılan hesap",
+      "bankParty": "Banka (ödeme bildirimini takip etmek için)",
+      "bankPartyShort": "Ödeme bildirimi için banka"
     },
     "placeholders": {
       "label": "USD tahsilatları – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 ya da 11 karakter; bankanın ülkesiyle eşleşmeli.",
       "routing": "Hindistan'da IFSC, ABD'de ABA, İngiltere'de sort code.",
       "adCode": "Gümrük için bankanızın size verdiği yetkili banka (AD) kodu.",
-      "isDefault": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur."
+      "isDefault": "Bir para birimindeki ilk hesap otomatik olarak varsayılan olur.",
+      "bankParty": "EximFlow, bir ihracat ödemesi bildirimsiz geldiğinde bankadan ödeme bildirimini istemek için bu kişiyi kullanır."
+    },
+    "errors": {
+      "bankParty": "Banka rolü olan bir cari seçin."
     }
   },
   "roleNames": {

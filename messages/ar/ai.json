@@ -265,7 +265,11 @@
     "resumedToast": "استُؤنفت الخطة.",
     "ran": "يعمل الآن.",
     "ranShadow": "يعمل الآن في وضع الظل: لا يُرسل شيء.",
-    "nothingNext": "لا شيء للقيام به بعد ذلك."
+    "nothingNext": "لا شيء للقيام به بعد ذلك.",
+    "waitingOn": {
+      "bank": "بانتظار البنك"
+    },
+    "waitingOnOther": "بانتظار {who}"
   },
   "risks": {
     "first_contact": "أول رسالة إلى هذا المستلم",

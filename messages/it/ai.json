@@ -265,7 +265,11 @@
     "resumedToast": "Piano ripreso.",
     "ran": "In esecuzione ora.",
     "ranShadow": "In esecuzione ora in modalità ombra: non viene inviato nulla.",
-    "nothingNext": "Nulla da fare dopo."
+    "nothingNext": "Nulla da fare dopo.",
+    "waitingOn": {
+      "bank": "In attesa della banca"
+    },
+    "waitingOnOther": "In attesa di {who}"
   },
   "risks": {
     "first_contact": "Primo messaggio a questo destinatario",

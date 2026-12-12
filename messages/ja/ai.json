@@ -265,7 +265,11 @@
     "resumedToast": "計画を再開しました。",
     "ran": "実行中です。",
     "ranShadow": "シャドウモードで実行中です。何も送信されません。",
-    "nothingNext": "次に行う作業はありません。"
+    "nothingNext": "次に行う作業はありません。",
+    "waitingOn": {
+      "bank": "銀行の回答待ち"
+    },
+    "waitingOnOther": "{who}待ち"
   },
   "risks": {
     "first_contact": "この送付先への最初のメッセージ",

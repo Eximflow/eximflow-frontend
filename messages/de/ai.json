@@ -265,7 +265,11 @@
     "resumedToast": "Plan fortgesetzt.",
     "ran": "Läuft jetzt.",
     "ranShadow": "Läuft jetzt im Schattenmodus: nichts wird gesendet.",
-    "nothingNext": "Als Nächstes ist nichts zu tun."
+    "nothingNext": "Als Nächstes ist nichts zu tun.",
+    "waitingOn": {
+      "bank": "Wartet auf die Bank"
+    },
+    "waitingOnOther": "Wartet auf {who}"
   },
   "risks": {
     "first_contact": "Erste Nachricht an diesen Empfänger",

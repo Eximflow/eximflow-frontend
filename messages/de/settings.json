@@ -423,7 +423,9 @@
       "bankAddress": "Bankanschrift",
       "intermediaryBank": "Zwischengeschaltete Bank",
       "intermediarySwift": "SWIFT der zwischengeschalteten Bank",
-      "isDefault": "Standardkonto für diese Währung"
+      "isDefault": "Standardkonto für diese Währung",
+      "bankParty": "Bank (zum Nachfassen des Zahlungsavis)",
+      "bankPartyShort": "Bank für das Zahlungsavis"
     },
     "placeholders": {
       "label": "USD-Eingänge – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 oder 11 Zeichen; muss zum Land der Bank passen.",
       "routing": "IFSC in Indien, ABA in den USA, Sort Code im Vereinigten Königreich.",
       "adCode": "Der Code des autorisierten Devisenhändlers, den Ihre Bank Ihnen für den Zoll gegeben hat.",
-      "isDefault": "Das erste Konto einer Währung wird automatisch ihr Standard."
+      "isDefault": "Das erste Konto einer Währung wird automatisch ihr Standard.",
+      "bankParty": "EximFlow nutzt diesen Kontakt, um bei der Bank das Zahlungsavis anzufordern, wenn eine Exportzahlung ohne Avis eingeht."
+    },
+    "errors": {
+      "bankParty": "Wählen Sie einen Geschäftspartner mit der Rolle „Bank“."
     }
   },
   "roleNames": {
