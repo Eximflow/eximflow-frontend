@@ -3,7 +3,7 @@
 import type { FormState } from "@/components/patterns";
 import type { DraftField } from "@/lib/api/ai-drafts";
 import { lookupPath, type OutcomeNormaliser } from "@/lib/api/ai-drafts/form-drafts";
-import { normalizeEmailDomain, normalizeTaxId } from "@/lib/api/parties/logic";
+import { DOCUMENT_TYPES, LEGALISATIONS, normalizeEmailDomain, normalizeTaxId } from "@/lib/api/parties/logic";
 import { valuesFromTaxIds } from "./registrations";
 
 const SIMPLE_PARTY = new Set(["legal_name", "display_name", "website"]);
@@ -73,3 +73,52 @@ export const partyOutcomeNormaliser: OutcomeNormaliser = (path, drafted, saved, 
   }
   return null;
 };
+
+/* ------------------------------------------------------------------ buyer document requirement (backend kind `party_document_requirements`) */
+
+/** The rule drawer's fields a draft may fill. `level`, `needed_by_stage`, `provider`, `conditions` and `is_active` are never offered. */
+export const RULE_DRAFT_PATHS = ["document_type_code", "originals", "copies", "legalisation", "wording", "labelling", "lead_time_days", "notes"] as const;
+
+/** Every filled drafted field of the drawer. A document type that is still the drawer's own starting choice isn't the person's: it stays open to the draft. */
+export function ruleDraftCurrent(values: Record<string, string | boolean | null | undefined>, startingType: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const k of RULE_DRAFT_PATHS) {
+    const v = values[k];
+    if (typeof v !== "string" || !v.trim()) continue;
+    if (k === "document_type_code" && v === startingType) continue;
+    out[k] = v.trim();
+  }
+  return out;
+}
+
+const WHOLE: Record<string, number> = { originals: 20, copies: 50, lead_time_days: 365 };
+
+/** The rule form takes the drafted values as they are, when each is one the form can hold. Returns the fields used. */
+export function applyDocumentRequirementDraft(form: FormState, fields: readonly DraftField[]): DraftField[] {
+  const applied: DraftField[] = [];
+  const next: Record<string, string> = {};
+  for (const f of fields) {
+    const value = f.value.trim();
+    if (!value) continue;
+    if (f.path === "document_type_code") {
+      const code = value.toUpperCase();
+      if (!(code in DOCUMENT_TYPES)) continue;
+      next[f.path] = code;
+    } else if (f.path in WHOLE) {
+      if (!/^\d+$/.test(value) || Number(value) > WHOLE[f.path]) continue;
+      next[f.path] = String(Number(value));
+    } else if (f.path === "legalisation") {
+      if (!(LEGALISATIONS as readonly string[]).includes(value)) continue;
+      next[f.path] = value;
+    } else if (f.path === "wording" || f.path === "labelling" || f.path === "notes") next[f.path] = value.slice(0, 1000);
+    else continue;
+    applied.push(f);
+  }
+  if (applied.length) form.setValues({ ...form.values, ...next });
+  return applied;
+}
+
+/** The value a drafted field puts in the rule form (what the "Suggested by AI" mark compares against). */
+export function ruleDraftedValue(f: DraftField): string {
+  return f.path === "document_type_code" ? f.value.trim().toUpperCase() : f.path in WHOLE ? String(Number(f.value.trim())) : f.value.trim();
+}

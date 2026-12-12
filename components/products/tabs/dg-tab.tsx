@@ -2,14 +2,17 @@
 
 // PRD-03d Dangerous goods
 import { useMemo, useState } from "react";
-import { DraftWithAiButton } from "@/components/ai";
+import { FormDraftButton } from "@/components/ai";
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { useUiT } from "@/components/ui/i18n";
 import { Button, Checkbox, ConfirmDialog, IconAlert, IconShield, MultiSelect, NumberInput, Pill, Segmented, Select, Skeleton, TextInput, useToast } from "@/components/ui";
 import { useOp } from "@/lib/api/core/hooks";
 import { useT } from "@/lib/i18n";
 import { checkDangerousGoods, dgWrite, usesPackingGroup, type DGInfoRead, type ImdgClassRead, type ProductDetail } from "@/lib/api/products";
 import { useDangerousGoods, useSaveDangerousGoods, useUpdateProduct } from "@/lib/api/products/hooks";
 import { useApiFieldErrors, issuesByField, Section, useApiErrorText, useIssueText } from "../shared";
-import "../ai-fixtures";
+import { applyDgDraft, dgDraftCurrent, dgOutcomeNormaliser, stillSuggestedDg } from "../draft-adapters";
 
 interface Form {
   un_number: string;
@@ -137,6 +140,9 @@ function DgForm({ product: p, initial, onDone }: { product: ProductDetail; initi
   const errorText = useApiErrorText("products");
   const fieldErrorsOf = useApiFieldErrors("products");
   const toast = useToast();
+  const ui = useUiT();
+  const outcome = useDraftOutcome(dgOutcomeNormaliser);
+  const [drafted, setDrafted] = useState<DraftField[]>([]);
   const save = useSaveDangerousGoods(p.id);
   const classes = useOp("list_imdg_classes" as never) as { data?: ImdgClassRead[] | { items: ImdgClassRead[] } };
   const classList = useMemo(() => {
@@ -160,7 +166,9 @@ function DgForm({ product: p, initial, onDone }: { product: ProductDetail; initi
     setFormError(null);
     if (check.errors.length) return;
     try {
-      await save.mutateAsync(dgWrite({ un_number: f.un_number, proper_shipping_name: f.proper_shipping_name.trim(), imdg_class: f.imdg_class, subsidiary_risks: f.subsidiary_risks, packing_group: f.packing_group || null, flash_point_c: f.flash_point_c || null, ems: f.ems.trim() || null, marine_pollutant: f.marine_pollutant }));
+      const body = dgWrite({ un_number: f.un_number, proper_shipping_name: f.proper_shipping_name.trim(), imdg_class: f.imdg_class, subsidiary_risks: f.subsidiary_risks, packing_group: f.packing_group || null, flash_point_c: f.flash_point_c || null, ems: f.ems.trim() || null, marine_pollutant: f.marine_pollutant });
+      await save.mutateAsync(body);
+      outcome.saved(body);
       toast(t("dgTab.saved"), { tone: "ok" });
       onDone();
     } catch (err) {
@@ -176,18 +184,18 @@ function DgForm({ product: p, initial, onDone }: { product: ProductDetail; initi
       title={initial ? t("dgTab.editTitle") : t("dgTab.addTitle")}
       description={t("dgTab.formHint")}
       actions={
-        <DraftWithAiButton
-          formKind="product_dg_from_sds"
-          feature="document_reading"
-          size="sm"
-          label={t("dgTab.readSds")}
+        <FormDraftButton
+          kind="product_dg"
           subject={{ type: "product", id: p.id }}
-          current={{ ...f, subsidiary_risks: f.subsidiary_risks.join(",") }}
-          onApply={(values) => {
-            setF((x) => ({
-              ...x,
-              ...Object.fromEntries(Object.entries(values).filter(([k]) => k in x && k !== "subsidiary_risks" && k !== "marine_pollutant")),
-            }));
+          outcome={outcome}
+          size="sm"
+          className="max-md:min-h-11 max-md:w-full"
+          current={() => dgDraftCurrent(f)}
+          apply={(picked) => {
+            const r = applyDgDraft(picked, f);
+            setF((x) => ({ ...x, ...r.patch }));
+            setDrafted((prev) => [...prev.filter((x) => !r.applied.some((a) => a.path === x.path)), ...r.applied]);
+            return r.applied;
           }}
         />
       }
@@ -200,6 +208,11 @@ function DgForm({ product: p, initial, onDone }: { product: ProductDetail; initi
         }}
         className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5"
       >
+        {stillSuggestedDg(drafted, f).length > 0 && (
+          <p data-testid="dg-draft-suggested" className="col-span-full m-0 text-[12.5px] text-ink-3">
+            {ui("ai.suggestedValue", { value: [...new Set(stillSuggestedDg(drafted, f).map((d) => d.label))].join(", ") })}
+          </p>
+        )}
         {formError && (
           <p role="alert" className="col-span-full m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
             {formError}
