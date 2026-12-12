@@ -5,6 +5,7 @@ import type { GovernmentOwedBlock } from "@/lib/api/government-owed/types";
 import { MoneyFigureText } from "@/components/dashboard/owner/money-figure";
 import { Fact } from "@/components/dashboard/owner/shared";
 import { Tile } from "@/components/operations/shared";
+import { useMoneyT } from "../use-money-t";
 import { useGovernmentT } from "./use-government-t";
 
 /**
@@ -14,6 +15,7 @@ import { useGovernmentT } from "./use-government-t";
  */
 export function GovernmentOwedCard({ block, baseCurrency, className }: { block?: GovernmentOwedBlock | null; baseCurrency: string; className?: string }) {
   const t = useGovernmentT();
+  const money = useMoneyT();
   if (!block) return null;
   const oldest = block.oldest;
   return (
@@ -33,7 +35,7 @@ export function GovernmentOwedCard({ block, baseCurrency, className }: { block?:
               <span>{t("cardOldest", { group: oldest.group_label })}</span>
               {" · "}
               <Link href={oldest.subject.href} className="hit inline-flex min-w-0 items-center touch:min-h-11 font-medium">
-                <span className="mono break-words">{oldest.subject.ref ?? t("record")}</span>
+                <span className="mono break-words">{oldest.subject.ref ?? money("record")}</span>
               </Link>
               {" · "}
               <span>{t("cardWaiting", { count: oldest.days_waiting })}</span>

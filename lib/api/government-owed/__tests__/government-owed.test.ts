@@ -114,6 +114,13 @@ describe("owed by the government: mock", () => {
     expect(fromMock.as_of).toBe(dayKey(Date.now()));
     for (const i of fromMock.items) expect(Math.round((Date.parse(fromMock.as_of) - Date.parse(i.waiting_since)) / 86_400_000)).toBe(i.days_waiting);
     for (const i of fromMock.items) if (i.due_on) expect(Math.round((Date.parse(i.due_on) - Date.parse(fromMock.as_of)) / 86_400_000)).toBe(i.days_left);
+    // Like the backend's figures: currencies in code order, in the total and in every group; groups by base total (no base last), items as above.
+    const sorted = (xs: string[]) => [...xs].sort();
+    expect(fromMock.total.amounts.map((a) => a.currency)).toEqual(sorted(fromMock.total.amounts.map((a) => a.currency)));
+    for (const g of fromMock.groups) expect(g.total.amounts.map((a) => a.currency)).toEqual(sorted(g.total.amounts.map((a) => a.currency)));
+    const gb = fromMock.groups.map((g) => (g.total.base === null ? -1 : Number(g.total.base)));
+    expect(gb).toEqual([...gb].sort((a, b) => b - a));
+    expect(fromMock.groups.at(-1)!.group).toBe("ROSCTL"); // the group with a currency without a rate comes last
     // Per-currency totals are sums of that currency's items, never mixed.
     const inr = fromMock.items.filter((i) => i.currency === "INR").reduce((s, i) => s + Number(i.amount), 0);
     expect(Number(fromMock.total.amounts.find((a) => a.currency === "INR")!.amount)).toBeCloseTo(inr);

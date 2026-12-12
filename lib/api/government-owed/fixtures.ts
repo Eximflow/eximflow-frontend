@@ -99,6 +99,12 @@ function byWaiting(a: GovernmentOwedLine, b: GovernmentOwedLine): number {
   return a.key.localeCompare(b.key);
 }
 
+/** `figureOf` (#237) with the currencies in code order, as the backend's `Figures.make` sends them. */
+function figure(lines: readonly GovernmentOwedLine[]) {
+  const f = figureOf(lines);
+  return { ...f, amounts: [...f.amounts].sort((a, b) => (a.currency < b.currency ? -1 : 1)), missing_rates: [...(f.missing_rates ?? [])].sort() };
+}
+
 const RATES = (): FxRateUsed[] => [{ currency: "USD", base_currency: "INR", rate: "84.100000", rate_date: day(-1), basis: "rate_table", basis_label: "Listed rate", inverse: false, fx_rate_id: null, source: "reference" }];
 
 /** The groups with items, whatever the filter: base total (largest first, no base last), then the group code. */
@@ -106,7 +112,7 @@ function groupsOf(all: readonly GovernmentOwedLine[]): GovernmentOwedGroup[] {
   const codes = [...new Set(all.map((l) => l.group))];
   const rows = codes.map((code) => {
     const members = all.filter((l) => l.group === code);
-    const total = figureOf(members);
+    const total = figure(members);
     const raw = members.reduce((s, l) => s + Number(l.amount), 0);
     const row: GovernmentOwedGroup = { group: code, label: members[0].group_label, programme_kind: GROUPS[code]?.kind ?? "other", count: members.length, total, oldest_days: Math.max(...members.map((l) => l.days_waiting)) };
     return { row, raw };
@@ -135,7 +141,7 @@ export function governmentOwedFixture(groups: readonly string[] = [], generatedA
     base_currency: "INR",
     rates: RATES(),
     missing_rates: [...new Set(all.filter((l) => l.base_amount === null).map((l) => l.currency))],
-    total: figureOf(shown),
+    total: figure(shown),
     count: shown.length,
     oldest: shown[0] ?? null,
     groups: groupsOf(all),

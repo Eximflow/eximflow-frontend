@@ -430,8 +430,6 @@
     "since": "Từ {date}",
     "status": "Trạng thái: {status}",
     "next": "Bước tiếp theo: {action}",
-    "notConverted": "Chưa quy đổi",
-    "record": "Mở bản ghi",
     "truncated": "Đang hiển thị {shown} mục lâu nhất",
     "nothingTitle": "Hiện nhà nước không nợ khoản nào",
     "nothingBody": "Kiểm tra lần cuối {when}.",

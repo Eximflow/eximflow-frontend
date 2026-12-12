@@ -430,8 +430,6 @@
     "since": "منذ {date}",
     "status": "الحالة: {status}",
     "next": "الخطوة التالية: {action}",
-    "notConverted": "غير محوَّل",
-    "record": "فتح السجل",
     "truncated": "عرض أقدم {shown} عنصرًا",
     "nothingTitle": "لا شيء مستحق لدى الحكومة الآن",
     "nothingBody": "آخر فحص {when}.",

@@ -430,8 +430,6 @@
     "since": "Depuis le {date}",
     "status": "Statut : {status}",
     "next": "Prochaine étape : {action}",
-    "notConverted": "Non converti",
-    "record": "Ouvrir la fiche",
     "truncated": "Affichage des {shown} éléments les plus anciens",
     "nothingTitle": "L’État ne doit rien pour le moment",
     "nothingBody": "Dernière vérification {when}.",

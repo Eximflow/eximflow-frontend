@@ -65,7 +65,7 @@ export function GovernmentOwedScreen() {
       <>
         <section aria-label={t("total")} data-block="totals" className="grid grid-cols-1 gap-4 rounded-card border border-hairline bg-panel p-4 shadow-raise md:grid-cols-2 md:px-[18px]">
           <Fact label={t(filtered ? "totalSelected" : "total")}>
-            <MoneyFigureText figure={data.total} baseCurrency={data.base_currency} size="lg" empty={t("nothingTitle")} />
+            <MoneyFigureText figure={data.total} baseCurrency={data.base_currency} size="lg" empty={filtered ? "—" : t("nothingTitle")} />
           </Fact>
           <Fact label={t("listLabel")}>
             <span data-count="" className="text-[13px] text-ink-3">{t("items", { count: data.count })}</span>

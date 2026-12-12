@@ -430,8 +430,6 @@
     "since": "Seit {date}",
     "status": "Status: {status}",
     "next": "Nächster Schritt: {action}",
-    "notConverted": "Nicht umgerechnet",
-    "record": "Datensatz öffnen",
     "truncated": "Die {shown} ältesten Posten werden angezeigt",
     "nothingTitle": "Der Staat schuldet derzeit nichts",
     "nothingBody": "Zuletzt geprüft {when}.",

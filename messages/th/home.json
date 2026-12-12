@@ -430,8 +430,6 @@
     "since": "ตั้งแต่ {date}",
     "status": "สถานะ: {status}",
     "next": "ขั้นตอนถัดไป: {action}",
-    "notConverted": "ยังไม่แปลงค่า",
-    "record": "เปิดระเบียน",
     "truncated": "แสดง {shown} รายการที่เก่าที่สุด",
     "nothingTitle": "ขณะนี้รัฐไม่มียอดค้างจ่าย",
     "nothingBody": "ตรวจล่าสุด {when}",

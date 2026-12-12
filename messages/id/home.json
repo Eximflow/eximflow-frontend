@@ -430,8 +430,6 @@
     "since": "Sejak {date}",
     "status": "Status saat ini: {status}",
     "next": "Langkah berikutnya: {action}",
-    "notConverted": "Belum dikonversi",
-    "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terlama",
     "nothingTitle": "Saat ini pemerintah tidak berutang apa pun",
     "nothingBody": "Terakhir diperiksa {when}.",

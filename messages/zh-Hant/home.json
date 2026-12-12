@@ -430,8 +430,6 @@
     "since": "自 {date} 起",
     "status": "狀態：{status}",
     "next": "下一步：{action}",
-    "notConverted": "未換算",
-    "record": "開啟記錄",
     "truncated": "顯示最久的 {shown} 項",
     "nothingTitle": "目前政府沒有欠付的款項",
     "nothingBody": "上次檢查 {when}。",

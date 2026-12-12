@@ -430,8 +430,6 @@
     "since": "Since {date}",
     "status": "Status: {status}",
     "next": "Next step: {action}",
-    "notConverted": "Not converted",
-    "record": "Open record",
     "truncated": "Showing the {shown} oldest items",
     "nothingTitle": "Nothing owed by the government right now",
     "nothingBody": "Last checked {when}.",

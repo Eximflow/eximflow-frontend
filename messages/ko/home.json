@@ -430,8 +430,6 @@
     "since": "{date}부터",
     "status": "상태: {status}",
     "next": "다음 단계: {action}",
-    "notConverted": "환산되지 않음",
-    "record": "레코드 열기",
     "truncated": "가장 오래된 {shown}건을 표시합니다",
     "nothingTitle": "현재 정부로부터 받을 금액이 없습니다",
     "nothingBody": "마지막 확인 {when}.",

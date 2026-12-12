@@ -430,8 +430,6 @@
     "since": "Dal {date}",
     "status": "Stato: {status}",
     "next": "Prossimo passo: {action}",
-    "notConverted": "Non convertito",
-    "record": "Apri il record",
     "truncated": "Vengono mostrate le {shown} voci più vecchie",
     "nothingTitle": "Al momento lo Stato non deve nulla",
     "nothingBody": "Ultimo controllo {when}.",

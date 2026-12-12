@@ -430,8 +430,6 @@
     "since": "{date} tarihinden beri",
     "status": "Durum: {status}",
     "next": "Sonraki adım: {action}",
-    "notConverted": "Çevrilmedi",
-    "record": "Kaydı aç",
     "truncated": "En eski {shown} kalem gösteriliyor",
     "nothingTitle": "Şu anda devletten alacak yok",
     "nothingBody": "Son kontrol {when}.",

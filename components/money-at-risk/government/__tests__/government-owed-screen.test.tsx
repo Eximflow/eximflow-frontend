@@ -155,7 +155,7 @@ describe("GovernmentOwedScreen", () => {
     expect(p.querySelector("[data-base]")!.textContent).toBe("≈ INR 1,68,200.00");
     expect(within(p).getByText("Waiting 90 days")).toBeInTheDocument();
     expect(p.querySelector("[data-waiting]")).toHaveAttribute("title", expect.stringMatching(/^\d{1,2} \w+ \d{4}$/));
-    expect(within(p).getByText(/^Since \d{1,2} \w+ \d{4}$/)).toBeInTheDocument();
+    expect(p.querySelector("[data-since]")!.textContent).toMatch(/^Since \d{1,2} \w+ \d{4}$/);
     expect(within(p).getByText("Status: Claimed")).toBeInTheDocument();
     expect(within(p).getByText(igst.explanation)).toBeInTheDocument();
     expect(within(p).getByText("Next step: Follow up the refund")).toBeInTheDocument();
@@ -209,6 +209,10 @@ describe("GovernmentOwedScreen", () => {
     nav.params = new URLSearchParams("view=government&group=NOPE");
     const none = renderWithProviders(<GovernmentOwedScreen />);
     expect(await screen.findByText("Nothing in this group")).toBeInTheDocument();
+    // The totals box never claims the government owes nothing while other groups are still owed.
+    const filteredTotals = document.querySelector('[data-block="totals"]') as HTMLElement;
+    expect(within(filteredTotals).getByText("—")).toBeInTheDocument();
+    expect(within(filteredTotals).queryByText("Nothing owed by the government right now")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Show all groups" }));
     expect(nav.replace).toHaveBeenLastCalledWith("/money-at-risk?view=government", { scroll: false });
     none.unmount();

@@ -1,5 +1,3 @@
-import type { GovernmentOwedLine } from "./types";
-
 /** `?group=a&group=b` as a list in the URL's order; blanks and repeats are dropped. Unknown codes stay (they filter to nothing). */
 export function groupsFromParams(params: { getAll(name: string): string[] }): string[] {
   return [...new Set(params.getAll("group").filter((g) => g.trim() !== ""))];
@@ -30,5 +28,3 @@ export function viewFromParams(params: { get(name: string): string | null }): "a
   return params.get("view") === "government" ? "government" : "all";
 }
 
-/** Whether to show "Waiting since today" (the server's `days_waiting` is never negative). */
-export const waitingToday = (line: Pick<GovernmentOwedLine, "days_waiting">): boolean => line.days_waiting <= 0;

@@ -430,8 +430,6 @@
     "since": "Desde el {date}",
     "status": "Estado: {status}",
     "next": "Siguiente paso: {action}",
-    "notConverted": "Sin convertir",
-    "record": "Abrir el registro",
     "truncated": "Se muestran las {shown} partidas más antiguas",
     "nothingTitle": "El Gobierno no debe nada por ahora",
     "nothingBody": "Última comprobación {when}.",

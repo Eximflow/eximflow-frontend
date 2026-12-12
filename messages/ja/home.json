@@ -430,8 +430,6 @@
     "since": "{date} から",
     "status": "ステータス: {status}",
     "next": "次の対応: {action}",
-    "notConverted": "未換算",
-    "record": "レコードを開く",
     "truncated": "古い順に上位 {shown} 件を表示しています",
     "nothingTitle": "現在、政府からの未収金はありません",
     "nothingBody": "最終確認 {when}。",
