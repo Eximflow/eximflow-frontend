@@ -239,7 +239,7 @@ function pending(): Seed[] {
     {
       id: A.invoiceGerman, automation: "document_drafting", action: "send_document", desk: "documentation", subject: shipment("EXP-0409"), party: P.rhein,
       summary: "Send the commercial invoice and packing list for EXP-0409 to Rhein Chemie Handel",
-      payload: { subject: "EXP-0409 · Handelsrechnung und Packliste", body: "Sehr geehrter Herr Weber,\n\nanbei die Handelsrechnung und die Packliste für EXP-0409. Die Originale gehen heute per Kurier an Ihre Bank.\n\nMit freundlichen Grüßen\nMeridian Exports", attachments: [fixtureId(0xf0, 11), fixtureId(0xf0, 12)], attachment_names: ["CI_EXP-0409.pdf", "PL_EXP-0409.pdf"], language: "de" },
+      payload: { subject: "EXP-0409 · Handelsrechnung und Packliste", body: "Sehr geehrter Herr Weber,\n\nanbei die Handelsrechnung und die Packliste für EXP-0409. Die Originale gehen heute per Kurier an Ihre Bank.\n\nMit freundlichen Grüßen\nMeridian Exports", attachments: [fixtureId(0xf0, 11), fixtureId(0xf0, 12)], attachment_names: ["CI_EXP-0409.pdf", "PL_EXP-0409.pdf"], language: "de", out_of_date_document_ids: [fixtureId(0xf0, 12)] },
       reasoning: { trigger: "Documents finalized", reasoning: "Documents to customers always need your approval. Written in German from a learned preference.", if_approved: "Emails Jonas Weber with both PDFs attached." },
       confidence: "0.9300", expiresIn: 2 * DAY, createdAgo: 30 * MIN, reason: "always_ask", policyId: POLICY_IDS.documentsToCustomers, trigger: "deterministic", content: "ai_text", risk: ["ai_free_text"],
     },

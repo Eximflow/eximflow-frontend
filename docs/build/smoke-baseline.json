@@ -309,7 +309,8 @@
     ],
     "/settings/templates/[type]/design": [
       "GET /api/v1/document-templates 403",
-      "GET /api/v1/document-templates/builtin 403"
+      "GET /api/v1/document-templates/builtin 403",
+      "GET /api/v1/document-templates/layout-schema 403"
     ],
     "/shipments/[id]": [
       "GET /api/v1/shipments/{id}/exceptions 403"

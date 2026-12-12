@@ -16,7 +16,7 @@ export function dueText(t: MoneyT, line: Pick<MoneyAtRiskLine, "days_left">): st
 }
 
 /** The item's amount in its own currency, then "≈ base" in another currency, or "Not converted" without a rate. */
-export function RiskAmount({ line, baseCurrency, className }: { line: MoneyAtRiskLine; baseCurrency: string; className?: string }) {
+export function RiskAmount({ line, baseCurrency, className }: { line: Pick<MoneyAtRiskLine, "currency" | "amount" | "base_amount">; baseCurrency: string; className?: string }) {
   const t = useMoneyT();
   return (
     <div className={cn("flex min-w-0 flex-col gap-0.5", className)} data-amount="">
@@ -32,7 +32,7 @@ export function RiskAmount({ line, baseCurrency, className }: { line: MoneyAtRis
 }
 
 /** The record the item is about: its reference as a link (at least 44 px tall on a phone). */
-export function SubjectLink({ line, className }: { line: MoneyAtRiskLine; className?: string }) {
+export function SubjectLink({ line, className }: { line: Pick<MoneyAtRiskLine, "subject">; className?: string }) {
   const t = useMoneyT();
   return (
     <Link href={line.subject.href} className={cn("hit inline-flex min-w-0 items-center text-[13.5px] touch:min-h-11 font-medium", className)}>
