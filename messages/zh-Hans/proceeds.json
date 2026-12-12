@@ -667,6 +667,7 @@
       "changed": "此内容已被更改。现在显示的是最新内容，请核对后再次保存。",
       "filter": "与银行不一致"
     },
-    "unavailable": "此记录已不可用。"
+    "unavailable": "此记录已不可用。",
+    "seeBankChase": "查看银行跟进"
   }
 }

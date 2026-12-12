@@ -3,6 +3,7 @@ import { defineMockOp } from "@/lib/api/core/ops";
 import { fileText, mocked, switchable, unprocessable } from "@/lib/api/payments/adapter";
 import * as m from "@/lib/api/payments/mock";
 import { onApprovalChanged } from "@/lib/api/approvals/mock/state";
+import { BANK_CHASE_INVOICE_ID } from "@/lib/api/approvals/mock/fixtures"; // #367
 import type { ProceedsApi } from "./api";
 // --- #353 countdown (imports)
 import { mockError, mockPage } from "@/lib/api/core/mock";
@@ -112,7 +113,8 @@ const CD_STEPS = Object.keys(CD_STEP_LABELS);
 export const DRAFT_EXTENSION_DAYS = 90;
 const NEAR_DAYS = 30;
 const cdId = (kind: number, n: number) => `00000000-0000-4000-8${String(kind).padStart(3, "0")}-${String(n).padStart(12, "0")}`;
-const cdInvoiceId = (n: number) => cdId(64, n);
+// #367: the bill waiting for its bank advice (seed 4, first line) stands in for the money mock's invoice that has a bank chase.
+const cdInvoiceId = (n: number) => (n === 40 ? BANK_CHASE_INVOICE_ID : cdId(64, n));
 
 type StepState = "done" | "partial" | "missing" | "not_yet";
 type Amt = { currency: string; invoiced: string; received: string; outstanding: string; awaiting_proof: string };

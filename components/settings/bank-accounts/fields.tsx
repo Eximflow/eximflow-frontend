@@ -3,15 +3,16 @@
 // Bank account form (SET-04, ONB-02): fields follow the bank's country (IBAN first, the local routing code, AD code in India).
 import { ROUTING_TYPES, usesIban, validateBankAccountForm, type BankAccount, type BankAccountCreate, type BankAccountKind } from "@/lib/api/bank-accounts";
 import type { FieldSpec, FormValues } from "@/components/patterns";
-import { CountryPicker, CurrencyPicker } from "@/components/ui";
-import { str, throwIfErrors, useSettingsT } from "../kit";
+import { CountryPicker, CurrencyPicker, PartyPicker } from "@/components/ui";
+import { ApiError } from "@/lib/api/core/errors"; // #367
+import { fieldError, str, throwIfErrors, useSettingsT } from "../kit";
 
 const KINDS: BankAccountKind[] = ["current", "savings", "foreign_currency", "eefc", "other"];
 
-export function useBankFields(): FieldSpec[] {
+export function useBankFields({ bankParty = true }: { bankParty?: boolean } = {}): FieldSpec[] { // #367: onboarding passes false (no bank picker there)
   const { t, tx } = useSettingsT();
   const country = (v: FormValues) => String(v.country ?? "");
-  return [
+  const fields: FieldSpec[] = [
     { name: "label", label: t("bank.fields.label"), type: "text", required: true, placeholder: t("bank.placeholders.label"), help: t("bank.help.label"), span: 2 },
     {
       name: "country",
@@ -46,6 +47,20 @@ export function useBankFields(): FieldSpec[] {
     { name: "intermediary_swift", label: t("bank.fields.intermediarySwift"), type: "text", section: t("bank.sections.more") },
     { name: "is_default", label: t("bank.fields.isDefault"), type: "checkbox", span: 2, help: t("bank.help.isDefault") },
   ];
+  // --- #367 bank advice chase
+  if (!bankParty) return fields;
+  const party: FieldSpec = {
+    name: "bank_party_id",
+    label: t("bank.fields.bankParty"),
+    type: "custom",
+    span: 2,
+    section: t("bank.sections.more"),
+    help: t("bank.help.bankParty"),
+    render: (p) => <PartyPicker id={p.id} role="bank" value={p.value} onChange={(v) => p.onChange(v)} invalid={p.invalid} disabled={p.disabled} />,
+  };
+  fields.splice(fields.findIndex((f) => f.name === "is_default"), 0, party);
+  return fields;
+  // --- end #367
 }
 
 export function bankInitial(a: BankAccount | null, defaults: { country: string; currency: string }): FormValues {
@@ -66,6 +81,7 @@ export function bankInitial(a: BankAccount | null, defaults: { country: string; 
     intermediary_bank: a.intermediary_bank ?? "",
     intermediary_swift: a.intermediary_swift ?? "",
     is_default: a.is_default,
+    bank_party_id: a.bank_party_id ?? "", // #367
   };
 }
 
@@ -91,6 +107,23 @@ export function bankBody(v: FormValues): BankAccountCreate {
     intermediary_swift: str(v.intermediary_swift) || null,
     is_default: v.is_default === true,
   };
+  // --- #367 bank advice chase: sent only when a bank is chosen (an edit clears it with an explicit null, see `bankPartyPatch`)
+  if (str(v.bank_party_id)) body.bank_party_id = str(v.bank_party_id);
+  // --- end #367
   throwIfErrors(validateBankAccountForm(body));
   return body;
 }
+
+// --- #367 bank advice chase
+/** On edit: the bank link as the patch needs it. Nothing when unchanged, the id when chosen, `null` when cleared. */
+export function bankPartyPatch(v: FormValues, current: BankAccount): { bank_party_id?: string | null } {
+  const next = str(v.bank_party_id) || null;
+  return next === (current.bank_party_id ?? null) ? {} : { bank_party_id: next };
+}
+
+/** The two 422s of the bank link, shown on the field ("Choose a party with the Bank role."). Other errors pass through. */
+export function bankPartyError(err: unknown, message: string): unknown {
+  const code = err instanceof ApiError ? err.code : undefined;
+  return code === "bank_party_not_found" || code === "bank_party_role" ? fieldError("bank_party_id", message) : err;
+}
+// --- end #367
