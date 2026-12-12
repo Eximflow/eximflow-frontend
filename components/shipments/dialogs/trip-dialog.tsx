@@ -7,8 +7,9 @@
 // statuses; cancelling asks for a reason, kept in the notes.
 import { useEffect, useId, useState } from "react";
 import { Button, Callout, Checkbox, DateTimeInput, Dialog, PartyPicker, PhoneInput, Select, TextInput, Textarea, useToast } from "@/components/ui";
+import { useQuery } from "@tanstack/react-query";
+import { callOp, opKey } from "@/lib/api/core";
 import { isApiError } from "@/lib/api/core/errors";
-import { usePort } from "@/lib/api/reference";
 import { useCreateTrip, useShipmentTrips, useUpdateTrip, type InlandTrip, type InlandTripLeg, type InlandTripStatus } from "@/lib/api/shipments";
 import { inlandPaperwork, portTimeZone, TRIP_FLOW, validateTrip } from "@/lib/api/shipments/logic";
 import { looseT, useShipT } from "../i18n";
@@ -44,7 +45,8 @@ function initForm(trip: InlandTrip): Form {
 /** The distance as typed: blank is none; anything that is not a plain number stays NaN so validation catches it. */
 function distanceOf(v: string): number | null {
   const s = v.trim();
-  return s ? Number(s) : null;
+  if (!s) return null;
+  return /^\d+$/.test(s) ? Number(s) : Number.NaN;
 }
 
 /** The request fields of a form (what create sends, and what an update is compared on). */
@@ -62,7 +64,7 @@ function toBody(f: Form) {
     container_ids: f.container_ids,
     from_place: f.from_place,
     to_place: f.to_place,
-    to_postal_code: f.to_postal_code.trim() || null,
+    to_postal_code: f.to_postal_code.trim().toUpperCase() || null,
     to_region: (f.to_region ?? "").trim().toUpperCase() || null,
     distance_km: distanceOf(f.distance_km),
     planned_departure_at: f.planned_departure_at,
@@ -109,9 +111,21 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
 
   // A new pre-carriage trip of an export shipment starts with the port of loading's region (editable, shown until the
   // person types); never the postal code or distance.
-  const port = usePort(open && !trip && exportSide ? d.pol : null);
+  // The port query reuses the reference cache key; the reference module loads lazily (it registers the mock get_port).
+  const pol = open && !trip && exportSide ? d.pol : null;
+  const port = useQuery({
+    queryKey: opKey("get_port", { path: { unlocode: pol ?? "" } }),
+    queryFn: async ({ signal }) => {
+      await import("@/lib/api/reference");
+      return callOp("get_port", { path: { unlocode: pol! }, signal });
+    },
+    enabled: !!pol,
+    staleTime: Infinity,
+  });
   const subdivision = port.data?.subdivision;
-  const prefill = !trip && exportSide && f.leg === "pre_carriage" && d.pol && subdivision ? `${d.pol.slice(0, 2)}-${subdivision}` : "";
+  const candidate = subdivision && port.data?.country_code ? `${port.data.country_code}-${subdivision}` : "";
+  // Only a value the region rule accepts: a stale port subdivision must not block Save on text nobody typed.
+  const prefill = !trip && exportSide && f.leg === "pre_carriage" && /^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(candidate) ? candidate : "";
   const region = f.to_region ?? prefill;
   const values: Form = { ...f, to_region: region };
 
@@ -183,7 +197,7 @@ export function TripDialog({ ctx, open, onClose, trip }: { ctx: ShipmentRecordCt
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <TextInput label={indian ? t("trip.toPostalCode.IN") : t("trip.toPostalCode.default")} value={f.to_postal_code} onChange={(x) => set("to_postal_code", x)} mono autoComplete="postal-code" optional hint={indian ? t("trip.ewayInputsHint", { permit: permitLabel }) : undefined} error={err("to_postal_code")} />
-          <TextInput label={indian ? t("trip.toRegion.IN") : t("trip.toRegion.default")} value={region} onChange={(x) => set("to_region", x.toUpperCase())} mono optional hint={t("trip.toRegionHint", { example: REGION_EXAMPLE })} error={err("to_region")} />
+          <TextInput label={indian ? t("trip.toRegion.IN") : t("trip.toRegion.default")} value={region} onChange={(x) => set("to_region", x)} onBlur={() => set("to_region", region.toUpperCase())} mono optional hint={t("trip.toRegionHint", { example: REGION_EXAMPLE })} error={err("to_region")} />
           <TextInput label={t("trip.distanceKm")} value={f.distance_km} onChange={(x) => set("distance_km", x)} inputMode="numeric" mono optional error={err("distance_km")} />
         </div>
         {paper.permitKey && (

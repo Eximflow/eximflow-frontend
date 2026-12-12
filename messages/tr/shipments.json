@@ -569,7 +569,7 @@
     "toRegionHint": "Ülke ve bölge kodu, örn. {example}",
     "distanceKm": "Mesafe (km)",
     "ewayInputsHint": "{permit} dosyası için gerekli",
-    "toPlace": "{place} yönüne",
+    "toPlace": "Varış: {place}",
     "permitNeeded": "Kamyon yola çıkmadan önce {permit} gerekli.",
     "move": "{status} olarak işaretle",
     "issue": {

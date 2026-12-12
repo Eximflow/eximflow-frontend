@@ -146,6 +146,9 @@ describe("trip destination in the plan tab", () => {
 
   it("ac5_read_only: without write access the fields show and there is no edit control", async () => {
     await shipmentsApi.createTrip(S8, { leg: "pre_carriage", from_place: "Works", to_place: "Mundra terminal", transporter_name: "K", to_postal_code: "361008", to_region: "IN-GJ", distance_km: 312 });
+    const { unmount } = section();
+    expect(await screen.findByRole("button", { name: "Edit" })).toBeTruthy();
+    unmount();
     section(ctxOf({ canWrite: false }));
     const row = (await screen.findByText(/Mundra terminal/)).closest("li")!;
     expect(within(row).getByText(/to 361008, IN-GJ · 312 km/)).toBeTruthy();
