@@ -26,6 +26,7 @@ export function MeSync() {
   const router = useRouter();
   const switched = useRef(false);
 
+  // Hidden on portal paths (even when cached from a member page) so the effect below never re-applies member settings there.
   const data = onPortal ? undefined : me.data;
   useEffect(() => {
     if (!data) return;
