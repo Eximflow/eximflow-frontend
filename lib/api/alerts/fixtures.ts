@@ -4,6 +4,7 @@
  * midnight in any zone. `actions` here is the full set; the mock trims snooze and assign for people who may not write.
  */
 import { addDays, dayKey } from "@/lib/dates";
+import { CAUTION_BILL_REF, CAUTION_DAYS, CAUTION_RULE, cautionDate } from "@/lib/api/proceeds/caution";
 import type { Permission } from "@/lib/permissions";
 import type { AlertItem, AlertKind, AlertSeverity } from "./types";
 
@@ -21,10 +22,12 @@ interface Spec {
   title: (ref: string, due: string) => string;
   message: string | null;
   amount: { currency: string; amount: string } | null;
+  /** The backend's own day format for this kind's title (default `dueText`). */
+  date?: (iso: string) => string;
 }
 
 /** The server's own wording (`ALERT_SEVERITY_LABELS`); the screen shows its catalogue's instead, so labels never decide anything. */
-const SEVERITY_LABELS: Record<AlertSeverity, string> = { critical: "Act now", warning: "Needs attention", info: "For information" };
+export const SEVERITY_LABELS: Record<AlertSeverity, string> = { critical: "Act now", warning: "Needs attention", info: "For information" };
 
 const SPECS: Spec[] = [
   { kind: "proceeds_deadline_passed", label: "Proceeds deadline passed", severity: "critical", subject: "invoice", ref: "INV-26-0141", href: (i) => `/payments/invoices/${i}`, in: -9, title: (r, d) => `Proceeds of ${r} were due by ${d}`, message: "Northwind Trading GmbH · USD 12,400.00 not yet realised", amount: { currency: "USD", amount: "12400.0000" } },
@@ -40,7 +43,7 @@ const SPECS: Spec[] = [
   { kind: "lc_amendment_pending", label: "LC amendment pending", severity: "info", subject: "lc", ref: "LC-0009", href: (i) => `/letters-of-credit/${i}`, in: null, title: (r) => `An amendment to ${r} is waiting for your answer`, message: "Raised by the issuing bank", amount: null },
   { kind: "quotation_below_margin_floor", label: "Quotation below margin floor", severity: "info", subject: "quotation", ref: "QUO-26-0204", href: (i) => `/sales/quotations/${i}`, in: null, title: (r) => `Quotation ${r} is below the margin floor`, message: "Margin 4.1% against a floor of 8%", amount: { currency: "USD", amount: "18200.0000" } },
   { kind: "documents_incomplete", label: "Documents incomplete", severity: "info", subject: "shipment", ref: "SHP-26-0087", href: (i) => `/shipments/${i}`, in: 4, title: (r) => `Documents for ${r} are incomplete`, message: "2 of 9 documents missing", amount: null },
-  { kind: "proceeds_caution_risk", label: "Unrealised proceeds near the regulator's limit", severity: "warning", subject: "shipping_bill", ref: "SB-2026-0377", href: (i) => `/payments/realisation/countdown?declaration_id=${i}`, in: 12, title: (r, d) => `Proceeds of shipping bill ${r}: caution listing from ${d}`, message: "Northwind Trading GmbH · USD 9,600.00 not yet realised", amount: { currency: "USD", amount: "9600.0000" } },
+  { kind: "proceeds_caution_risk", label: "Unrealised proceeds near the regulator's limit", severity: "warning", subject: "customs_declaration", ref: CAUTION_BILL_REF, href: (i) => `/payments/realisation/countdown?declaration_id=${i}`, in: CAUTION_DAYS, title: (r, d) => `Proceeds of shipping bill ${r}: ${CAUTION_RULE} from ${d}`, message: "Veldhuis Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised", amount: { currency: "USD", amount: "8000.0000" }, date: cautionDate },
   { kind: "incentive_unclaimed", label: "Incentive not claimed", severity: "info", subject: "shipping_bill", ref: "SB-2026-0402", href: (i) => `/customs/${i}`, in: 30, title: (r) => `Incentive on ${r} is not claimed`, message: "Claim window closes in 30 days", amount: { currency: "INR", amount: "41250.0000" } },
 ];
 
@@ -79,7 +82,7 @@ export function alertFixtures(now = Date.now(), caution?: AlertItem): AlertItem[
       kind_label: s.label,
       severity: s.severity,
       severity_label: SEVERITY_LABELS[s.severity],
-      title: s.title(s.ref, due ? dueText(due) : ""),
+      title: s.title(s.ref, due ? (s.date ?? dueText)(due) : ""),
       message: s.message,
       due_on: due,
       days_left: s.in,

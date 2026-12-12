@@ -5,6 +5,7 @@ import * as m from "@/lib/api/payments/mock";
 import { onApprovalChanged } from "@/lib/api/approvals/mock/state";
 import { BANK_CHASE_INVOICE_ID } from "@/lib/api/approvals/mock/fixtures"; // #367
 import type { ProceedsApi } from "./api";
+import { CAUTION_BILL_N, CAUTION_DAYS, CAUTION_RULE, cautionDate } from "./caution";
 // --- #353 countdown (imports)
 import { mockError, mockPage } from "@/lib/api/core/mock";
 import { dayKey } from "@/lib/dates";
@@ -382,34 +383,42 @@ function putBankConfirmation(id: string, body: ProceedsBankConfirmationWrite, if
   return { ...next };
 }
 /**
- * The `proceeds_caution_risk` alerts the feed carries (BE #885): the text comes from the API; the link opens the countdown with the bill's drawer.
- * Built from the countdown seeds (bill, customer, outstanding amount), so the feed and the countdown cannot drift.
+ * The `proceeds_caution_risk` alerts the feed carries (BE #885, `alerts/sources/proceeds_caution.py`): the text comes from the API;
+ * the link opens the countdown with the bill's drawer. Built from the countdown seeds (bill, customer, every owed currency), so the
+ * feed and the countdown cannot drift. The warning is the shared caution bill (limit within 30 days); the critical one has passed its limit.
  */
-export function cautionRiskAlerts(): AlertItem[] {
-  const today = dayKey(Date.now());
-  const mk = (n: number, severity: AlertItem["severity"], severity_label: string, days: number): AlertItem => {
+export function cautionRiskAlerts(now = Date.now()): AlertItem[] {
+  const today = dayKey(now);
+  const mk = (n: number, severity: AlertItem["severity"], days: number): AlertItem => {
     const sd = CD_SEEDS.find((x) => x.n === n)!;
-    const a = sd.amounts[0];
+    const owed = sd.amounts.filter((a) => !D.isZero(a.outstanding));
+    const money = (a: Amt) => `${a.currency} ${Number(a.outstanding).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     const id = cdId(61, n);
     const href = `/payments/realisation/countdown?declaration_id=${id}`;
+    const limit = addDays(today, days);
     return {
       key: `proceeds_caution_risk:customs_declaration:${id}`,
       kind: "proceeds_caution_risk",
       kind_label: "Unrealised proceeds near the regulator's limit",
       severity,
-      severity_label,
-      title: `Proceeds of shipping bill ${sd.bill}: further exports only against full advance payment or an irrevocable letter of credit from ${addDays(today, days)}`,
-      message: `${sd.name} · ${a.currency} ${Number(a.outstanding).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} not yet realised`,
-      due_on: addDays(today, days),
+      severity_label: severity === "critical" ? "Act now" : "Needs attention", // ALERT_SEVERITY_LABELS
+      title: `Proceeds of shipping bill ${sd.bill}: ${CAUTION_RULE} from ${cautionDate(limit)}`,
+      message: `${sd.name} · ${owed.map(money).join(" and ")} not yet realised`,
+      due_on: limit,
       days_left: days,
-      amount: { amount: a.outstanding, currency: a.currency },
+      amount: { amount: owed[0].outstanding, currency: owed[0].currency }, // the first currency owed
       assignee_user_id: null,
       assignee_name: null,
       snoozed_until: null,
       subject: { type: "customs_declaration", id, ref: sd.bill, href },
-      actions: [{ code: "open", label: "Open", href }],
+      // open always; snooze and assign for finance:write (the alerts mock trims them for people without it)
+      actions: [
+        { code: "open", label: "Open", href },
+        { code: "snooze", label: "Snooze", href: null },
+        { code: "assign", label: "Assign", href: null },
+      ],
     };
   };
-  return [mk(1, "critical", "Critical", 10), mk(2, "warning", "Warning", 40)];
+  return [mk(1, "critical", -5), mk(CAUTION_BILL_N, "warning", CAUTION_DAYS)];
 }
 // --- end bank view

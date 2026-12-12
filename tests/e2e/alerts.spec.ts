@@ -136,10 +136,11 @@ test.describe("alerts", () => {
     const row = page.locator('[data-alert-row][data-kind="proceeds_caution_risk"]');
     await expect(row).toHaveCount(1);
     await expect(row.getByText("Unrealised proceeds near the regulator's limit", { exact: true })).toBeVisible();
-    await expect(row.locator("[data-severity-label]")).toHaveAttribute("data-tone", "warn");
+    await expect(row.locator('[data-tone="warn"]:has([data-severity-label])')).toHaveCount(1);
+    await expect(row.getByRole("button", { name: "Snooze", exact: true }).or(row.getByRole("button", { name: "More actions", exact: true })).filter({ visible: true })).toHaveCount(1);
     await row.getByRole("link", { name: "Open", exact: true }).click();
-    await expect(page).toHaveURL(/\/payments\/realisation\/countdown\?declaration_id=00000000-0000-4000-8061-000000000002$/);
-    await expect(page.getByRole("dialog").getByText("Shipping bill 4410390 details", { exact: true })).toBeVisible();
+    await expect(page).toHaveURL(/\/payments\/realisation\/countdown\?declaration_id=00000000-0000-4000-8061-000000000003$/);
+    await expect(page.getByRole("dialog").getByText("Shipping bill 4410560 details", { exact: true })).toBeVisible();
     await noHorizontalScroll(page);
   });
 

@@ -24,7 +24,8 @@ let base: AlertItem[] | null = null;
 async function load(): Promise<void> {
   if (base) return;
   const { cautionRiskAlerts } = await import("@/lib/api/proceeds/mock");
-  base ??= alertFixtures(Date.now(), cautionRiskAlerts().find((a) => a.severity === "warning"));
+  const now = Date.now();
+  base ??= alertFixtures(now, cautionRiskAlerts(now).find((a) => a.severity === "warning"));
 }
 const actL = async <T,>(fn: () => T): Promise<T> => {
   await load();
@@ -32,7 +33,7 @@ const actL = async <T,>(fn: () => T): Promise<T> => {
 };
 /** Alerts as the person sees them today: fixtures with the snoozes and assignees applied. */
 function all(): AlertItem[] {
-  base ??= alertFixtures(); // load() fills it with the countdown's alert first; this keeps sync callers safe
+  if (!base) throw new Error("The alerts feed is not loaded: go through actL(), which loads the countdown's caution alert first");
   const money = actorCan("finance:read");
   return base
     .filter((a) => actorCan(ALERT_PERMISSIONS[a.kind].read))

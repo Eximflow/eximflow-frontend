@@ -7,6 +7,7 @@
 import { DAY, HOUR } from "@/lib/api/core/mock"; // #248 (HOUR)
 import type { Schema } from "@/lib/api/core/typed";
 import { dayKey } from "@/lib/dates";
+import { CAUTION_BILL_ID, CAUTION_BILL_REF, CAUTION_DAYS } from "@/lib/api/proceeds/caution";
 import { countdownHref, MONEY_AT_RISK_KINDS } from "./logic";
 type MoneyFigure = Schema<"MoneyFigure">;
 type FxRateUsed = Schema<"FxRateUsed">;
@@ -47,7 +48,6 @@ const ACTION_LABELS: Record<SuggestedActionCode, string> = {
 
 type Seed = { n: number; keySuffix?: string; subjectId?: string; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
 
-const CAUTION_BILL_ID = "00000000-0000-4000-8061-000000000003"; // lib/api/proceeds/mock.ts cdId(61, 3): Veldhuis Pharma B.V.
 const CAUTION_RULE = "further exports only against full advance payment or an irrevocable letter of credit";
 /** The backend's `proceeds_caution_risk` sentence: {amount} from {customer} ... from {date} ({when}) the limit applies: {rule}. */
 function cautionText(amount: string, days: number): string {
@@ -66,8 +66,8 @@ const SEEDS: Seed[] = [
   { n: 8, kind: "refund_held", currency: "INR", amount: 91000, due: null, subject: ["refund", "RFD-0007", "/payments/incentives"], code: "follow_up_refund", text: "An IGST refund of INR 91,000.00 has been held since filing.", seen: -52 },
   { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.00 more than the agreed tariff.", seen: -8 },
   // --- BE #998/#1058: one caution line per bill and currency; the key ends in ":<CURRENCY>". The bill is one the proceeds mock serves (shipping bill 4410560, declaration cdId(61,3)), so the countdown link opens its drawer.
-  { n: 10, keySuffix: "USD", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "USD", amount: 8000, due: 9, subject: ["customs_declaration", "4410560", countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("USD 8,000.00", 9), seen: -5 },
-  { n: 10, keySuffix: "EUR", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "EUR", amount: 6500, due: 9, subject: ["customs_declaration", "4410560", countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("EUR 6,500.00", 9), seen: -5 },
+  { n: 10, keySuffix: "USD", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "USD", amount: 8000, due: CAUTION_DAYS, subject: ["customs_declaration", CAUTION_BILL_REF, countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("USD 8,000.00", CAUTION_DAYS), seen: -5 },
+  { n: 10, keySuffix: "EUR", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "EUR", amount: 6500, due: CAUTION_DAYS, subject: ["customs_declaration", CAUTION_BILL_REF, countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("EUR 6,500.00", CAUTION_DAYS), seen: -5 },
 ];
 
 /** The backend's grand-total rule: the caution kind's money is listed under proceeds deadline too, so it is never added. */

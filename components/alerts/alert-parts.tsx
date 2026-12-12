@@ -24,7 +24,7 @@ export function SeverityLabel({ item }: { item: Pick<AlertItem, "severity" | "se
   const known = item.severity in SEVERITY_TONE;
   return (
     <StatusLabel tone={SEVERITY_TONE[item.severity]} className="shrink-0 !text-ink-2">
-      <span data-severity-label="" data-tone={SEVERITY_TONE[item.severity]}>{known ? t(`severity.${item.severity}`) : item.severity_label}</span>
+      <span data-severity-label="">{known ? t(`severity.${item.severity}`) : item.severity_label}</span>
     </StatusLabel>
   );
 }
