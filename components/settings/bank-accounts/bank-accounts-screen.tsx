@@ -221,7 +221,7 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
       {/* --- #364 agreed bank charges */}
       {canReadTariffs && (
         <div className={cn(!a.is_default && "mt-auto")}>
-          <Button variant="secondary" size="sm" aria-label={t("bank.tariffs.openFor", { name: a.label })} onClick={onTariffs}>
+          <Button variant="secondary" size="sm" className="max-md:min-h-11" aria-label={t("bank.tariffs.openFor", { name: a.label })} onClick={onTariffs}>
             {t("bank.tariffs.open")}
           </Button>
         </div>

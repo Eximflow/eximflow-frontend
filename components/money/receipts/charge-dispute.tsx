@@ -53,7 +53,7 @@ export function ChargeDisputeSection({ payment }: { payment: PaymentDetail }) {
                 : t("receipt.dispute.declined", { date: formatAbsolute(live.answered_on, false) })}
             </Pill>
             {canWrite && (
-              <Button size="sm" variant="ghost" onClick={() => setWithdrawing(live)}>
+              <Button size="sm" variant="ghost" className="max-md:min-h-11" onClick={() => setWithdrawing(live)}>
                 {t("receipt.dispute.withdraw")}
               </Button>
             )}
@@ -69,7 +69,7 @@ export function ChargeDisputeSection({ payment }: { payment: PaymentDetail }) {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="m-0 text-[13px] text-ink-4">{t("receipt.dispute.empty")}</p>
           {canWrite && (
-            <Button size="sm" onClick={() => setRecording(true)}>
+            <Button size="sm" className="max-md:min-h-11" onClick={() => setRecording(true)}>
               {t("receipt.dispute.record")}
             </Button>
           )}
@@ -151,10 +151,10 @@ function RecordAnswerDialog({ payment, charges, onClose, onStale }: { payment: P
       description={t("receipt.dispute.dialogBody")}
       footer={
         <div className="flex w-full items-center justify-end gap-2 max-md:flex-col-reverse max-md:items-stretch">
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="ghost" className="max-md:min-h-11" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" loading={create.isPending} onClick={() => void submit()}>
+          <Button variant="primary" className="max-md:min-h-11" loading={create.isPending} onClick={() => void submit()}>
             {t("receipt.dispute.submit")}
           </Button>
         </div>

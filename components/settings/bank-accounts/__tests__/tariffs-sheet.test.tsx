@@ -1,11 +1,13 @@
 import "@/components/ui/__tests__/helpers";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
 import { tariffsMock } from "@/lib/api/bank-accounts";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
+import { moneyAtRiskKeys } from "@/lib/api/money-at-risk/keys";
 import { setCurrentDemo } from "@/lib/auth/demo";
 
 // #364 SET-04: the agreed bank charges sheet on an account card.
@@ -15,6 +17,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: 
 const { BankAccountsScreen } = await import("../bank-accounts-screen");
 
 const USD = "HDFC EEFC (USD)";
+const touchesMoneyAtRisk = (spy: { mock: { calls: unknown[][] } }) => spy.mock.calls.some(([f]) => JSON.stringify((f as { queryKey?: unknown }).queryKey) === JSON.stringify(moneyAtRiskKeys.all));
 const OPEN = (label: string) => `Agreed bank charges for ${label}`;
 
 function renderScreen() {
@@ -88,6 +91,7 @@ describe("agreed bank charges sheet", () => {
   it("ac2_add_body_and_errors", async () => {
     const user = userEvent.setup();
     const create = vi.spyOn(tariffsMock, "create");
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
     renderScreen();
     const sheet = await openSheet(user);
     await user.click(await within(sheet).findByRole("button", { name: "Add tariff" }));
@@ -124,6 +128,9 @@ describe("agreed bank charges sheet", () => {
     // The list refetches and shows the new row.
     expect(await within(sheet).findByText("Schedule of charges, Oct 2026")).toBeTruthy();
     expect(within(sheet).getByText("0.125% of the remitted sum, at least 10.00, at most 50.00, plus 18% tax")).toBeTruthy();
+    // A new tariff changes what counts as an overcharge; the add is announced.
+    expect(touchesMoneyAtRisk(invalidate)).toBe(true);
+    expect(await screen.findByText("Tariff added")).toBeTruthy();
   });
 
   it("ac2 a 409 tariff_not_latest from the server lands on the date field", async () => {
@@ -144,6 +151,7 @@ describe("agreed bank charges sheet", () => {
   it("ac3_archive_if_match_and_read_only", async () => {
     const user = userEvent.setup();
     const archive = vi.spyOn(tariffsMock, "archive");
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
     renderScreen();
     const sheet = await openSheet(user);
     await user.click(await within(sheet).findByRole("button", { name: "Archive the USD tariff from 1 Apr 2026" }));
@@ -154,6 +162,7 @@ describe("agreed bank charges sheet", () => {
     expect(archive.mock.calls[0][2]).toBe('W/"1"');
     await waitFor(() => expect(within(sheet).queryByText("15.00 USD flat")).toBeNull());
     expect(await within(sheet).findByText(/No agreed charges yet/)).toBeTruthy();
+    expect(touchesMoneyAtRisk(invalidate)).toBe(true);
   });
 
   it("ac3 a 412 says the record changed and the list refetches; 409 already_archived is silent", async () => {

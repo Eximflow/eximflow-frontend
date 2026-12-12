@@ -92,7 +92,7 @@ describe("mock", () => {
     // 422 before the account lookup.
     const bad = await fails(m.create(NIL, { ...body, min_amount: "60" }));
     expect(bad.status).toBe(422);
-    expect(bad.fieldErrors).toHaveProperty("max_amount");
+    expect(bad.fieldErrors).toHaveProperty("body"); // the model validator reports min above max on the body, not on a field
     // 404 account.
     expect((await fails(m.create(NIL, body))).status).toBe(404);
     // 409 tariff_not_latest (the seed starts on 2026-04-01; same day or earlier is refused).

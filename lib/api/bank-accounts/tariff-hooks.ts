@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { etagOf } from "@/lib/api/core/etag";
 import { opKey } from "@/lib/api/core/ops";
+import { moneyAtRiskKeys } from "@/lib/api/money-at-risk/keys";
 import { removeFrom, useSetupMutation } from "@/lib/api/setup/query";
 import { tariffsApi, type BankChargeTariff, type BankChargeTariffCreate } from "./tariffs";
 
@@ -22,7 +23,7 @@ export function useChargeTariffs(accountId: string | null | undefined, options: 
 export function useCreateChargeTariff(accountId: string) {
   return useSetupMutation({
     mutationFn: (body: BankChargeTariffCreate) => tariffsApi().create(accountId, body),
-    invalidate: () => [tariffKeys.list(accountId)],
+    invalidate: () => [tariffKeys.list(accountId), moneyAtRiskKeys.all],
   });
 }
 
@@ -30,6 +31,6 @@ export function useArchiveChargeTariff(accountId: string) {
   return useSetupMutation({
     mutationFn: (tariff: BankChargeTariff) => tariffsApi().archive(accountId, tariff.id, etagOf(tariff)),
     optimistic: [{ key: tariffKeys.list(accountId), update: (old, tariff) => removeFrom<BankChargeTariff>(old, tariff.id) }],
-    invalidate: () => [tariffKeys.list(accountId)],
+    invalidate: () => [tariffKeys.list(accountId), moneyAtRiskKeys.all],
   });
 }

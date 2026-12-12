@@ -11,10 +11,18 @@ import type { BankAccount } from "@/lib/api/bank-accounts";
 import { useArchiveChargeTariff, useCreateChargeTariff, useChargeTariffs } from "@/lib/api/bank-accounts/tariff-hooks";
 import { agreedCharge, groupTariffs, tariffBody, tariffInEffect, tariffIssues, tariffParts, termsOfForm, type BankChargeTariff, type TariffField, type TariffFormValues } from "@/lib/api/bank-accounts/tariffs";
 import { dayKey } from "@/lib/dates";
-import { formatMoney } from "@/lib/format";
+import { formatDecimal, formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
 import { getLocaleContext } from "@/lib/locale-context";
 import { ReadOnlyNote, useHas, useSettingsT } from "../kit";
+
+const listFormats = new Map<string, Intl.ListFormat>();
+function joinParts(parts: string[]): string {
+  const locale = getLocaleContext().uiLocale;
+  let f = listFormats.get(locale);
+  if (!f) listFormats.set(locale, (f = new Intl.ListFormat(locale, { type: "unit", style: "long" })));
+  return f.format(parts);
+}
 
 /** One tariff as a sentence: "15.00 USD flat + 0.125% of the remitted sum, at least 10.00, at most 50.00, plus 18% tax". */
 export function useTariffText() {
@@ -22,10 +30,10 @@ export function useTariffText() {
   return (tariff: Pick<BankChargeTariff, "currency" | "flat_amount" | "percent" | "min_amount" | "max_amount" | "tax_percent">): string => {
     const p = tariffParts(tariff);
     const money = (v: string, display: "code" | "none") => formatMoney({ amount: v, currency: tariff.currency }, { display });
-    const head = [p.flat ? t("bank.tariffs.terms.flat", { amount: money(p.flat, "code") }) : null, p.percent ? t("bank.tariffs.terms.percent", { percent: p.percent }) : null].filter((x): x is string => !!x);
+    const head = [p.flat ? t("bank.tariffs.terms.flat", { amount: money(p.flat, "code") }) : null, p.percent ? t("bank.tariffs.terms.percent", { percent: formatDecimal(p.percent, undefined, getLocaleContext().formatLocale) }) : null].filter((x): x is string => !!x);
     const first = head.length === 2 ? t("bank.tariffs.terms.join", { first: head[0], second: head[1] }) : (head[0] ?? null);
-    const parts = [first, p.min ? t("bank.tariffs.terms.min", { amount: money(p.min, "none") }) : null, p.max ? t("bank.tariffs.terms.max", { amount: money(p.max, "none") }) : null, p.tax ? t("bank.tariffs.terms.tax", { percent: p.tax }) : null].filter((x): x is string => !!x);
-    return parts.length ? new Intl.ListFormat(getLocaleContext().uiLocale, { type: "unit", style: "long" }).format(parts) : t("bank.tariffs.terms.none");
+    const parts = [first, p.min ? t("bank.tariffs.terms.min", { amount: money(p.min, "none") }) : null, p.max ? t("bank.tariffs.terms.max", { amount: money(p.max, "none") }) : null, p.tax ? t("bank.tariffs.terms.tax", { percent: formatDecimal(p.tax, undefined, getLocaleContext().formatLocale) }) : null].filter((x): x is string => !!x);
+    return parts.length ? joinParts(parts) : t("bank.tariffs.terms.none");
   };
 }
 
@@ -67,7 +75,7 @@ export function TariffsSheet({ account, onClose }: { account: BankAccount | null
             <>
               {canWrite && !adding && (
                 <div>
-                  <Button variant="primary" size="sm" icon={<IconPlus size={13} />} onClick={() => setAdding(true)}>
+                  <Button variant="primary" size="sm" className="max-md:min-h-11" icon={<IconPlus size={13} />} onClick={() => setAdding(true)}>
                     {t("bank.tariffs.add")}
                   </Button>
                 </div>
@@ -93,7 +101,7 @@ export function TariffsSheet({ account, onClose }: { account: BankAccount | null
                               {tariff.notes && <span className="text-[12.5px] text-ink-3">{tariff.notes}</span>}
                             </div>
                             {canWrite && (
-                              <Button size="sm" variant="ghost" aria-label={t("bank.tariffs.archiveFor", { currency, date: formatAbsolute(tariff.effective_from, false) })} onClick={() => setArchiving(tariff)}>
+                              <Button size="sm" variant="ghost" className="max-md:min-h-11" aria-label={t("bank.tariffs.archiveFor", { currency, date: formatAbsolute(tariff.effective_from, false) })} onClick={() => setArchiving(tariff)}>
                                 {t("bank.tariffs.archive")}
                               </Button>
                             )}
@@ -139,6 +147,7 @@ export function TariffForm({ account, live, onDone }: { account: BankAccount; li
   const { t, tx } = useSettingsT();
   const create = useCreateChargeTariff(account.id);
   const errorText = useErrorText();
+  const toast = useToast();
   const [v, setV] = useState<TariffFormValues>(() => blank(account.currency));
   const [touched, setTouched] = useState(false);
   const [server, setServer] = useState<Partial<Record<TariffField, string>>>({});
@@ -154,19 +163,19 @@ export function TariffForm({ account, live, onDone }: { account: BankAccount; li
     const i = touched ? issues.find((x) => x.field === field) : undefined;
     return i ? tx(`bank.tariffs.issue.${i.key}`, { date: i.date ? formatAbsolute(i.date, false) : "", currency: v.currency.toUpperCase() }) : undefined;
   };
-  const example = useMemo(() => {
-    if (issues.some((i) => i.field !== "effective_from" && i.field !== "notes")) return null;
+  let example: string | null = null;
+  if (!issues.some((i) => i.field !== "effective_from" && i.field !== "notes")) {
     const fee = agreedCharge(termsOfForm(v), "10000", "45");
     const cur = v.currency.trim().toUpperCase();
-    return t("bank.tariffs.form.example", { amount: formatMoney({ amount: "10000", currency: cur }, { display: "code" }), fee: formatMoney({ amount: fee, currency: cur }, { display: "code" }) });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [v, issues.length]);
+    example = t("bank.tariffs.form.example", { amount: formatMoney({ amount: "10000", currency: cur }, { display: "code" }), fee: formatMoney({ amount: fee, currency: cur }, { display: "code" }) });
+  }
 
   async function submit() {
     setTouched(true);
     if (issues.length) return;
     try {
       await create.mutateAsync(tariffBody(v));
+      toast(t("bank.tariffs.added"), { tone: "ok" });
       onDone();
     } catch (e) {
       if (e instanceof ApiError && e.code === "tariff_not_latest") setServer({ effective_from: errorText(e) });
@@ -203,10 +212,10 @@ export function TariffForm({ account, live, onDone }: { account: BankAccount; li
       <Textarea label={t("bank.tariffs.form.notes")} optional value={v.notes} onChange={(x) => set({ notes: x })} maxLength={500} error={err("notes")} />
       {example && <p className="m-0 text-[12.5px] text-ink-3">{example}</p>}
       <div className="flex items-center justify-end gap-2 max-md:flex-col-reverse max-md:items-stretch">
-        <Button variant="ghost" onClick={onDone}>
+        <Button variant="ghost" className="max-md:min-h-11" onClick={onDone}>
           {t("common.cancel")}
         </Button>
-        <Button variant="primary" type="submit" loading={create.isPending}>
+        <Button variant="primary" type="submit" className="max-md:min-h-11" loading={create.isPending}>
           {t("bank.tariffs.add")}
         </Button>
       </div>

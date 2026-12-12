@@ -82,19 +82,23 @@ export const disputesHttp: DisputesApi = {
 
 export const disputesTable = mockTable<BankChargeDispute>(() => [], "Answer");
 
+/** The backend's copy (`app/core/copy/bank_charge_disputes.py`), word for word. */
 const TEXT = {
   amount_required: "Enter the amount the bank refunded.",
   declined_amount: "A declined dispute has no refunded amount.",
   no_bank_charges: "This receipt has no bank charges to dispute.",
-  refund_above_charges: "The refund can't be more than the receipt's bank charges.",
-  dispute_exists: "The bank's answer is already recorded for this receipt. Withdraw it first to record a different one.",
-  already_archived: "This answer is already withdrawn.",
+  refund_above_charges: "The refund is more than the bank charges on this receipt.",
+  dispute_exists: "The bank's answer is already recorded for this receipt. Archive it first to record a different one.",
+  already_archived: "This answer is already archived.",
+  not_found: "We couldn't find that answer from the bank.",
+  if_match_missing: "Send the If-Match header from your last read.",
+  if_match_malformed: "If-Match must be an ETag returned by this API.",
 } as const;
 
 /** The endpoint parses If-Match before the service runs: missing is 428, malformed 412. */
 function checkIfMatchHeader(ifMatch: string): void {
-  if (!ifMatch) checkIfMatch(0, ifMatch);
-  else if (!/^(?:W\/)?"\d+"$/.test(ifMatch)) throw problem(412, "That version isn't valid. Reload and try again.", { code: "version_mismatch" });
+  if (!ifMatch.trim()) throw problem(428, TEXT.if_match_missing);
+  if (!/^(?:W\/)?"\d+"$/.test(ifMatch.trim())) throw problem(412, TEXT.if_match_malformed);
 }
 
 function bodyError(msg: string) {
@@ -121,8 +125,8 @@ function checkBody(body: BankChargeDisputeCreate): void {
 
 export const disputesMock: DisputesApi = {
   async list(paymentId, opts) {
-    checkIncludeArchived(opts?.includeArchived);
     requirePermission("finance:read");
+    checkIncludeArchived(opts?.includeArchived);
     getPayment(paymentId);
     const rows = disputesTable
       .all()
@@ -139,7 +143,7 @@ export const disputesMock: DisputesApi = {
       if (charges === null || !D.isPositive(charges)) throw problem(409, TEXT.no_bank_charges, { code: "no_bank_charges" });
       const refunded = body.outcome === "refunded" ? String(body.refunded_amount) : null;
       if (refunded !== null && D.cmp(refunded, charges) > 0) throw problem(409, TEXT.refund_above_charges, { code: "refund_above_charges" });
-      if (refunded !== null && !D.fitsMinorUnit(refunded, payment.currency)) throw problem(422, `${payment.currency} amounts can't have that many decimal places.`, { code: "amount_precision", details: { field: "refunded_amount" }, errors: [{ loc: ["body", "refunded_amount"], msg: `${payment.currency} amounts can't have that many decimal places.`, type: "amount_precision" }] });
+      if (refunded !== null && !D.fitsMinorUnit(refunded, payment.currency)) throw problem(422, `${payment.currency} amounts can't have that many decimal places.`, { code: "amount_precision" });
       if (disputesTable.all().some((d) => d.payment_id === paymentId && !d.archived_at)) throw problem(409, TEXT.dispute_exists, { code: "dispute_exists" });
       const row: BankChargeDispute = {
         id: mockUuid(),
@@ -163,7 +167,7 @@ export const disputesMock: DisputesApi = {
       checkIfMatchHeader(ifMatch);
       getPayment(paymentId);
       const row = disputesTable.maybe(disputeId);
-      if (!row || row.payment_id !== paymentId) throw problem(404, "Answer not found.");
+      if (!row || row.payment_id !== paymentId) throw problem(404, TEXT.not_found);
       if (row.archived_at) throw problem(409, TEXT.already_archived, { code: "already_archived" });
       checkIfMatch(row.version, ifMatch);
       disputesTable.put({ ...row, archived_at: nowIso(), version: row.version + 1 });

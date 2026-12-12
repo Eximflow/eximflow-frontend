@@ -38,10 +38,10 @@ export interface TariffTerms {
  */
 export function agreedCharge(tariff: TariffTerms, amount: string, charges: string): string {
   let fee = D.normalize(tariff.flat_amount);
-  if (tariff.percent !== null) fee = D.add(fee, D.div(D.mul(tariff.percent, D.add(amount, charges)), 100, 12));
+  if (tariff.percent !== null) fee = D.add(fee, D.mul(D.div(tariff.percent, 100, 6), D.add(amount, charges))); // percent has at most 4 decimals: exact
   if (tariff.min_amount !== null && D.cmp(fee, tariff.min_amount) < 0) fee = D.normalize(tariff.min_amount);
   if (tariff.max_amount !== null && D.cmp(fee, tariff.max_amount) > 0) fee = D.normalize(tariff.max_amount);
-  fee = D.div(D.mul(fee, D.add(100, tariff.tax_percent)), 100, 12);
+  fee = D.mul(fee, D.add(1, D.div(tariff.tax_percent, 100, 4))); // tax has at most 2 decimals: exact
   return D.round(fee, 2);
 }
 
@@ -194,10 +194,14 @@ function tariffFixtures(): BankChargeTariff[] {
 
 export const tariffsTable = mockTable(tariffFixtures, "Tariff");
 
+/** The backend's copy (`app/core/copy/bank_charge_tariffs.py`), word for word. */
 const MESSAGES = {
-  account_archived: "This bank account is archived. Restore it before adding a tariff.",
-  not_latest: "A live tariff for this currency already starts on or after that date. Start the new one later, or archive the old one.",
+  account_archived: "This bank account is archived.",
+  not_latest: "A tariff for this account and currency already starts on or after that date. Add a later one, or archive it first.",
   already_archived: "This tariff is already archived.",
+  not_found: "Bank charge tariff not found.",
+  if_match_missing: "Send the If-Match header from your last read.",
+  if_match_malformed: "If-Match must be an ETag returned by this API.",
 } as const;
 
 const ISSUE_TEXT: Record<TariffIssueKey, string> = {
@@ -226,13 +230,18 @@ function checkBody(body: BankChargeTariffCreate): void {
     notes: str(body.notes),
   };
   const [issue] = tariffIssues(form, []);
+  // The model validator reports min above max on the body as a whole, not on a field.
+  if (issue?.key === "min_above_max") {
+    const msg = "Value error, min_amount must not be above max_amount";
+    throw problem(422, msg, { code: "invalid", errors: [{ loc: ["body"], msg, type: "value_error" }] });
+  }
   if (issue) throw invalidField(issue.field, ISSUE_TEXT[issue.key], "invalid");
 }
 
 export const tariffsMock: TariffsApi = {
   async list(accountId, opts) {
-    checkIncludeArchived(opts?.includeArchived);
     requirePermission("finance:read");
+    checkIncludeArchived(opts?.includeArchived);
     bankAccountsTable.find(accountId);
     const rows = tariffsTable.all().filter((t) => t.bank_account_id === accountId && (opts?.includeArchived || !t.archived_at));
     return respond(groupTariffs(rows).flatMap(([, list]) => list));
@@ -269,11 +278,11 @@ export const tariffsMock: TariffsApi = {
     act(() => {
       requirePermission("finance:write");
       // The endpoint parses If-Match before the service runs: missing is 428, malformed is 412.
-      if (!ifMatch) checkIfMatch(0, ifMatch);
-      else if (!/^(?:W\/)?"\d+"$/.test(ifMatch)) throw problem(412, "That version isn't valid. Reload and try again.", { code: "version_mismatch" });
+      if (!ifMatch.trim()) throw problem(428, MESSAGES.if_match_missing);
+      if (!/^(?:W\/)?"\d+"$/.test(ifMatch.trim())) throw problem(412, MESSAGES.if_match_malformed);
       bankAccountsTable.find(accountId);
       const row = tariffsTable.maybe(tariffId);
-      if (!row || row.bank_account_id !== accountId) throw problem(404, "Tariff not found.");
+      if (!row || row.bank_account_id !== accountId) throw problem(404, MESSAGES.not_found);
       if (row.archived_at) throw problem(409, MESSAGES.already_archived, { code: "already_archived" });
       checkIfMatch(row.version, ifMatch);
       tariffsTable.put({ ...row, archived_at: nowIso(), version: row.version + 1 });

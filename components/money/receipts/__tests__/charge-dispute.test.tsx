@@ -1,12 +1,14 @@
 import "@/components/ui/__tests__/helpers";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { QueryClient } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { disputesMock, receiptsMock, type PaymentDetail } from "@/lib/api/receipts";
 import { problem, resetSetupMocks } from "@/lib/api/setup/mock-kit";
+import { moneyAtRiskKeys } from "@/lib/api/money-at-risk/keys";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { ChargeDisputeSection } from "../charge-dispute";
 
@@ -99,6 +101,7 @@ describe("bank charge dispute on a receipt", () => {
 
   it("ac6_record_refunded", async () => {
     const user = userEvent.setup();
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
     const p = await withCharges();
     const create = vi.spyOn(disputesMock, "create");
     renderSection(p);
@@ -129,6 +132,8 @@ describe("bank charge dispute on a receipt", () => {
     expect(create.mock.calls[0][1]).toEqual({ outcome: "refunded", refunded_amount: "21.35", answered_on: "2026-12-05", bank_reference: "REF-88123" });
     expect(await screen.findByText("Refunded 21.35 USD on 5 Dec 2026")).toBeTruthy();
     expect(screen.getByText("Bank reference REF-88123")).toBeTruthy();
+    // Money at risk drops the overcharge once the bank has answered.
+    expect(invalidate.mock.calls.some(([f]) => JSON.stringify((f as { queryKey?: unknown }).queryKey) === JSON.stringify(moneyAtRiskKeys.all))).toBe(true);
   });
 
   it("ac6 a 409 refund_above_charges that still arrives shows on the amount field; dispute_exists shows its sentence and refetches", async () => {
@@ -170,6 +175,7 @@ describe("bank charge dispute on a receipt", () => {
     const p = await withCharges();
     const row = await disputesMock.create(p.id, { outcome: "refunded", refunded_amount: "21.35", answered_on: "2026-12-05" });
     const archive = vi.spyOn(disputesMock, "archive");
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
     renderSection(p);
     await user.click(await screen.findByRole("button", { name: "Withdraw answer" }));
     const confirm = await screen.findByRole("dialog", { name: "Withdraw the bank's answer?" });
@@ -180,6 +186,8 @@ describe("bank charge dispute on a receipt", () => {
     expect(archive.mock.calls[0][2]).toBe('W/"1"');
     // The section offers to record an answer again.
     expect(await screen.findByRole("button", { name: "Record the bank's answer" })).toBeTruthy();
+    // Withdrawing lists the overcharge again.
+    expect(invalidate.mock.calls.some(([f]) => JSON.stringify((f as { queryKey?: unknown }).queryKey) === JSON.stringify(moneyAtRiskKeys.all))).toBe(true);
   });
 
   it("ac8 a 412 shows the reload message and the section refetches", async () => {
