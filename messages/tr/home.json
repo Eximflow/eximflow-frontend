@@ -374,6 +374,8 @@
     "firstFlagged": "İlk işaretlenme: {date}",
     "next": "Sonraki adım: {action}",
     "notConverted": "Çevrilmedi",
+    "alreadyCounted": "Yukarıda zaten sayıldı",
+    "openCountdown": "Geri sayımı aç",
     "record": "Kaydı aç",
     "truncated": "{count} kalemden en büyük {shown} tanesi gösteriliyor",
     "listLabel": "Risk altındaki kalemler",

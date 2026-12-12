@@ -374,6 +374,8 @@
     "firstFlagged": "Segnalato per la prima volta il {date}",
     "next": "Prossimo passo: {action}",
     "notConverted": "Non convertito",
+    "alreadyCounted": "Già conteggiato sopra",
+    "openCountdown": "Apri il conto alla rovescia",
     "record": "Apri il record",
     "truncated": "Vengono mostrate le {shown} voci più grandi su {count}",
     "listLabel": "Voci a rischio",

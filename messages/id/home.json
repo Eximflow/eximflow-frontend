@@ -374,6 +374,8 @@
     "firstFlagged": "Pertama kali ditandai {date}",
     "next": "Langkah berikutnya: {action}",
     "notConverted": "Belum dikonversi",
+    "alreadyCounted": "Sudah dihitung di atas",
+    "openCountdown": "Buka hitung mundur",
     "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terbesar dari {count} item",
     "listLabel": "Item yang berisiko",

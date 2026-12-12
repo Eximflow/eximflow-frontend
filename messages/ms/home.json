@@ -374,6 +374,8 @@
     "firstFlagged": "Mula-mula ditandakan {date}",
     "next": "Langkah seterusnya: {action}",
     "notConverted": "Belum ditukar",
+    "alreadyCounted": "Sudah dikira di atas",
+    "openCountdown": "Buka kira detik",
     "record": "Buka rekod",
     "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
     "listLabel": "Item yang berisiko",

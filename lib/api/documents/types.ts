@@ -159,6 +159,10 @@ export type DocumentTemplatePage = Schema<"DocumentTemplatePage">;
 export type DocumentTemplateCreate = WithDefaults<Schema<"DocumentTemplateCreate">, "is_active" | "is_default" | "letterhead_lines" | "locale" | "variant">;
 export type DocumentTemplateUpdate = Schema<"DocumentTemplateUpdate">;
 export type BuiltinTemplate = Schema<"BuiltinTemplateRead">;
+/** The designer layout as the API stores it (#333). */
+export type TemplateLayoutWire = Schema<"TemplateLayout">;
+/** get_template_layout_schema: every block kind with the item keys and options it takes. */
+export type TemplateLayoutSchema = Schema<"TemplateLayoutSchemaRead">;
 export type TemplatePreviewRequest = WithDefaults<Schema<"TemplatePreviewRequest">, "letterhead_lines" | "locale">;
 export type Brand = Schema<"BrandRead">;
 export type BrandImage = Schema<"BrandImageRead">;

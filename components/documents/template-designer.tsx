@@ -4,9 +4,11 @@
 // Lay a document out from blocks: drag blocks from the palette onto the page, drag them into order (or ⌥↑/⌥↓, or the
 // arrow buttons), pick one to change what it prints, its labels in the template's language, alignment, a
 // declaration, a stamp box or a footer. The live preview renders the template the layout writes on sample data,
-// with the picked block outlined. Saving writes an ordinary template source (update_template / create_template), so
-// generated documents and the API need nothing new. A template written by hand opens with a choice instead of
-// being overwritten silently. Blocks that print what the document type must print can't be removed.
+// with the picked block outlined. Saving sends the layout as data (update_template / create_template `layout`); the
+// server writes the template source from it (#333), and what each block may print comes from the layout schema it
+// publishes. A template saved by the old designer (layout in a source comment) opens as a layout with an offer to
+// convert it; a template written by hand opens with a choice instead of being overwritten silently. Blocks that
+// print what the document type must print can't be removed.
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useReducer, useRef, useState, type DragEvent, type KeyboardEvent, type ReactNode } from "react";
@@ -35,7 +37,8 @@ import {
   IconUndo,
 } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
-import { useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
+import { useQueryClient } from "@tanstack/react-query";
+import { documentsKeys, useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
 import {
   BLOCK_GROUPS,
   BLOCK_KINDS,
@@ -45,23 +48,29 @@ import {
   baseLanguage,
   canHideItem,
   canRemoveBlock,
+  catalogueOf,
   defaultLayout,
-  layoutSource,
+  layoutIssues,
+  layoutOfTemplate,
+  missingRequired,
   moveBlock,
   moveLayoutItem,
+  offeredKinds,
   readLayout,
   removeBlock,
+  sameLayout,
   shownItems,
+  toWire,
+  unknownItems,
   updateBlock,
-  validateTemplate,
   type Align,
   type BlockKind,
   type Layout,
   type LayoutBlock,
+  type LayoutCatalogue,
+  type LayoutIssue,
   type LayoutItem,
 } from "@/lib/api/documents/logic";
-import { sampleContext, templateView } from "@/lib/api/documents/mock/compose";
-import { SHIPMENTS } from "@/lib/api/documents/mock/world";
 import { useLanguageName } from "./generate-dialog";
 import { HtmlSheet, useDocT, useErrorCopy, useTypeNames, type DocT } from "./shared";
 
@@ -81,11 +90,13 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
   // The English default first: other languages are one pick away in template settings.
   const id = search.get("template") ?? list.find((x) => x.is_default && baseLanguage(x.locale) === "en")?.id ?? list.find((x) => x.is_default)?.id ?? list[0]?.id ?? null;
   const tpl = useTemplate(id);
+  const schema = useTemplateLayoutSchema();
+  const cat = useMemo(() => (schema.data ? catalogueOf(schema.data) : null), [schema.data]);
   const typeBuiltins = (builtins.data ?? []).filter((b) => b.document_type_code === type);
   const lang = search.get("lang");
   const builtin = typeBuiltins.find((b) => lang && baseLanguage(b.locale) === baseLanguage(lang)) ?? typeBuiltins.find((b) => b.locale === "en") ?? typeBuiltins[0] ?? null;
-  const loading = templates.query.isLoading || (id ? !tpl.data && !tpl.error : !builtins.data && !builtins.error);
-  const error = tpl.error ?? (id ? null : builtins.error);
+  const loading = templates.query.isLoading || (!cat && !schema.error) || (id ? !tpl.data && !tpl.error : !builtins.data && !builtins.error);
+  const error = schema.error ?? tpl.error ?? (id ? null : builtins.error);
   const backHref = `/settings/templates/${type.toLowerCase()}${id ? `?template=${id}` : ""}`;
 
   return (
@@ -94,7 +105,7 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
         <>
           <FocusBar title={t("designer.title", { type: typeName(type) })} doneHref={backHref} />
           <main className="p-4">
-            <ErrorPanel error={error} onRetry={() => (id ? tpl.refetch() : builtins.refetch())} />
+            <ErrorPanel error={error} onRetry={() => (schema.error ? schema.refetch() : id ? tpl.refetch() : builtins.refetch())} />
           </main>
         </>
       ) : loading ? (
@@ -110,6 +121,7 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
         <Designer
           key={tpl.data ? `${tpl.data.id}` : `std:${builtin?.ref ?? "none"}`}
           type={type}
+          cat={cat!}
           template={tpl.data ?? null}
           builtin={tpl.data ? null : builtin}
           standardSources={typeBuiltins.map((b) => b.source)}
@@ -157,6 +169,7 @@ type Pane = "page" | "block" | "preview";
 
 function Designer({
   type,
+  cat,
   template,
   builtin,
   standardSources,
@@ -165,6 +178,8 @@ function Designer({
   subtitle,
 }: {
   type: ComposeDocType;
+  /** What each block may print, from the layout schema the API publishes. */
+  cat: LayoutCatalogue;
   template: DocumentTemplate | null;
   builtin: BuiltinTemplate | null;
   /** The EximFlow standard sources of this type: a template still on one of them has no hand edits to lose. */
@@ -176,6 +191,7 @@ function Designer({
   const t = useDocT();
   const toast = useToast();
   const router = useRouter();
+  const qc = useQueryClient();
   const errorText = useErrorCopy();
   const typeName = useTypeNames();
   const languageName = useLanguageName();
@@ -184,35 +200,45 @@ function Designer({
   const update = useUpdateTemplate(template?.id ?? "");
   const readOnly = !canManage || !!template?.archived_at;
   const locale = template?.locale ?? builtin?.locale ?? "en";
-  const savedSource = template?.source ?? null;
 
-  const opened = useMemo(() => readLayout(template?.source ?? builtin?.source ?? "", type), [template?.source, builtin?.source, type]);
+  // The stored layout when there is one; otherwise an old save (layout in a source comment) is read once, for conversion.
+  const saved = useMemo(() => (template?.layout ? layoutOfTemplate(template.layout, locale, cat) : null), [template, locale, cat]);
+  const opened = useMemo(() => (saved ? ({ state: "layout", layout: saved } as const) : readLayout(template?.source ?? builtin?.source ?? "", type, cat)), [saved, template, builtin, type, cat]);
+  const legacy = !!template && !saved && opened.state === "layout";
   // The EximFlow standard has no layout in it, but the default layout is the same page: start there.
   const onStandard = !template || standardSources.includes(template.source);
-  const initial = opened.state === "layout" ? opened.layout : opened.state === "none" && onStandard ? defaultLayout(type, locale) : null;
+  const initial = opened.state === "layout" ? opened.layout : opened.state === "none" && onStandard ? defaultLayout(type, locale, cat) : null;
   const [history, dispatch] = useReducer(historyReducer, { past: [], present: initial, future: [], mergeKey: null });
   const layout = history.present;
   const [selected, setSelected] = useState<string | null>(null);
   const [pane, setPane] = useState<Pane>("page");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [restart, setRestart] = useState(false);
+  const [dropOpen, setDropOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const wide = useMediaQuery("(min-width: 64rem)");
   const ultra = useMediaQuery("(min-width: 105rem)");
   // Phones: the bar keeps the title; the Save button alone says whether there is something to save.
   const phone = useMediaQuery("(max-width: 47.99rem)");
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [issues, setIssues] = useState<LayoutIssue[]>([]);
 
-  const source = useMemo(() => (layout ? layoutSource(layout) : null), [layout]);
-  const dirty = !!source && source !== savedSource;
-  const sample = useMemo(() => templateView(sampleContext(type, SHIPMENTS[0])) as Record<string, unknown>, [type]);
-  const check = useMemo(() => (source ? validateTemplate(type, source, sample) : null), [type, source, sample]);
-  const debounced = useDebounced(source, 250);
-  const preview = useTemplatePreview(debounced ? { document_type_code: type, source: debounced, letterhead_lines: template?.letterhead_lines ?? [] } : null);
-  useUnsavedWork(`template-layout-${template?.id ?? builtin?.ref ?? type}`, dirty ? layout : null);
+  const gone = useMemo(() => (layout ? unknownItems(layout) : []), [layout]);
+  const missing = useMemo(() => (layout ? missingRequired(layout, type) : []), [layout, type]);
+  // Not saved as this layout yet: no stored layout (a new or old-format template), values to drop, or an edit.
+  const dirty = !!layout && (!saved || gone.length > 0 || !sameLayout(layout, saved, cat));
+  // What the server is asked to render: the layout itself (the preview endpoint takes it), no source.
+  const wire = useMemo(() => (layout ? JSON.stringify(toWire(layout, cat)) : null), [layout, cat]);
+  const debounced = useDebounced(wire, 250);
+  const letterhead = template?.letterhead_lines;
+  const previewRequest = useMemo(() => (debounced ? { document_type_code: type, layout: JSON.parse(debounced) as ReturnType<typeof toWire>, letterhead_lines: letterhead ?? [], locale } : null), [debounced, type, letterhead, locale]);
+  const preview = useTemplatePreview(previewRequest);
+  // Opening an old-format template is not work to lose; changing it is.
+  useUnsavedWork(`template-layout-${template?.id ?? builtin?.ref ?? type}`, dirty && (!legacy || history.past.length > 0) ? layout : null);
 
   const set = useCallback((next: Layout, mergeKey?: string) => {
     setSaveError(null);
+    setIssues([]);
     dispatch({ kind: "set", layout: next, mergeKey });
   }, []);
   const block = layout?.blocks.find((b) => b.id === selected) ?? null;
@@ -222,7 +248,7 @@ function Designer({
   const add = (kind: BlockKind, at?: number) => {
     if (!layout || readOnly) return;
     const index = at ?? (block ? layout.blocks.indexOf(block) + 1 : layout.blocks.length);
-    const r = addBlock(layout, kind, index, type);
+    const r = addBlock(layout, kind, index, type, cat);
     set(r.layout);
     setSelected(r.id);
     setPaletteOpen(false);
@@ -238,13 +264,33 @@ function Designer({
     toast(t("designer.removed", { block: t(`designer.blocks.${b.kind}.name`) }), { action: { label: t("designer.undo"), onClick: () => dispatch({ kind: "undo" }) } });
   };
 
-  const save = async () => {
-    if (!layout || !source || readOnly || !dirty) return;
+  /** The layout the server refused: its issues on the blocks they are about, the edits kept. */
+  const refused = (e: unknown) => {
+    // The server doesn't know a value we offered: our copy of the schema is out of date, so read it again.
+    if (isApiError(e) && e.code === "layout_key_unknown") void qc.invalidateQueries({ queryKey: documentsKeys.templateLayoutSchema });
+    const found = isApiError(e) && e.status === 422 && layout ? layoutIssues(e.problem, layout, cat) : [];
+    setIssues(found);
+    const first = found.find((i) => i.blockId);
+    if (first?.blockId) {
+      setSelected(first.blockId);
+      if (!wide) setPane("block");
+    }
+    setSaveError(found.length ? found.map((i) => i.message).join(" · ") : errorText(e));
+  };
+
+  const save = async (dropGone = false) => {
+    if (!layout || readOnly || !dirty) return;
     setSaveError(null);
-    if (check && !check.ok) return setSaveError(check.error!.kind === "agreement" ? t("templates.mustPrint", { fields: check.error!.fields.join(", ") }) : check.error!.message);
+    setIssues([]);
+    if (missing.length) return setSaveError(t("templates.mustPrint", { fields: missing.join(", ") }));
+    // Values the server no longer prints go only after the person has seen which.
+    if (gone.length && !dropGone) return setDropOpen(true);
+    const body = toWire(layout, cat);
     try {
       if (template) {
-        await update.mutateAsync({ body: { source }, version: template.version });
+        const next = await update.mutateAsync({ body: { layout: body }, version: template.version });
+        // What is stored no longer holds the dropped values: show that, not the edits that held them.
+        if (gone.length && next.layout) dispatch({ kind: "reset", layout: layoutOfTemplate(next.layout, locale, cat) });
         toast(t("templates.saved", { name: template.name }), { tone: "ok" });
       } else {
         const lang = baseLanguage(locale);
@@ -257,7 +303,7 @@ function Designer({
           is_default: !all.some((x) => baseLanguage(x.locale) === lang && x.is_default),
           is_active: true,
           letterhead_lines: [],
-          source,
+          layout: body,
           logo_document_id: null,
         });
         toast(t("templates.created", { name: created.name }), { tone: "ok" });
@@ -265,8 +311,7 @@ function Designer({
       }
       setSavedAt(Date.now());
     } catch (e) {
-      const line = isApiError(e) ? ((e.problem.details?.line as number | null | undefined) ?? null) : null;
-      setSaveError(line ? t("templates.errorAtLine", { line, message: errorText(e) }) : errorText(e));
+      refused(e);
     }
   };
 
@@ -291,7 +336,7 @@ function Designer({
               <IconButton label={t("designer.undo")} shortcut="mod+z" icon={<IconUndo size={15} />} onClick={() => dispatch({ kind: "undo" })} disabled={!history.past.length} />
               <IconButton label={t("designer.redo")} shortcut="mod+shift+z" icon={<IconRedo size={15} />} onClick={() => dispatch({ kind: "redo" })} disabled={!history.future.length} />
             </span>
-            <Button variant="action" onClick={save} loading={busy} disabled={!dirty} className="touch:h-11">
+            <Button variant="action" onClick={() => void save()} loading={busy} disabled={!dirty || busy} className="touch:h-11">
               {phone ? t("designer.saveShort") : template ? t("designer.save") : t("designer.saveNew")}
             </Button>
           </>
@@ -309,17 +354,17 @@ function Designer({
           readOnly={readOnly}
           settingsHref={backHref}
           onOpenLayout={opened.state === "edited" ? () => dispatch({ kind: "reset", layout: opened.layout }) : undefined}
-          onStandard={() => dispatch({ kind: "reset", layout: defaultLayout(type, locale) })}
+          onStandard={() => dispatch({ kind: "reset", layout: defaultLayout(type, locale, cat) })}
           source={template?.source ?? ""}
         />
       </>
     );
   }
 
-  const status = <DesignStatus check={check} saveError={saveError} dirty={dirty} />;
-  const palette = <Palette layout={layout} readOnly={readOnly} onAdd={(k) => add(k)} />;
+  const status = <DesignStatus missing={missing} gone={gone.length} saveError={saveError} dirty={dirty} />;
+  const palette = <Palette layout={layout} cat={cat} readOnly={readOnly} onAdd={(k) => add(k)} />;
   const inspector = block ? (
-    <Inspector key={block.id} block={block} type={type} readOnly={readOnly} settingsHref={backHref} onChange={(patch, mergeKey) => set(updateBlock(layout, block.id, patch), mergeKey)} onRemove={() => remove(block)} onClose={() => setSelected(null)} />
+    <Inspector key={block.id} block={block} type={type} cat={cat} issues={issues.filter((i) => i.blockId === block.id)} readOnly={readOnly} settingsHref={backHref} onChange={(patch, mergeKey) => set(updateBlock(layout, block.id, patch), mergeKey)} onRemove={() => remove(block)} onClose={() => setSelected(null)} />
   ) : (
     <PageSummary layout={layout} type={type} locale={locale} readOnly={readOnly} onRestart={() => setRestart(true)} />
   );
@@ -328,7 +373,7 @@ function Designer({
       title={t("templates.previewTitle")}
       html={previewHtml}
       loading={preview.isFetching}
-      stale={preview.isFetching || debounced !== source}
+      stale={preview.isFetching || debounced !== wire}
       error={preview.error}
       onRetry={() => preview.refetch()}
       status={t("designer.previewStatus")}
@@ -343,6 +388,15 @@ function Designer({
         <p role="note" className="m-0 flex items-center gap-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
           <IconLock size={13} className="shrink-0 text-ink-4" />
           {template?.archived_at ? t("designer.archivedNote") : t("designer.readOnlyNote")}
+        </p>
+      )}
+      {legacy && !readOnly && (
+        <p role="note" className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
+          <IconAlert size={13} className="shrink-0 text-ink-3" />
+          <span className="min-w-0 flex-1">{t("designer.convert.note")}</span>
+          <Button size="sm" variant="secondary" onClick={() => void save()} loading={busy} className="touch:h-11">
+            {t("designer.convert.action")}
+          </Button>
         </p>
       )}
       {/* Phones and tablets: one pane at a time. */}
@@ -378,7 +432,7 @@ function Designer({
               <span className="text-[12px] text-ink-4">{t("designer.blockCount", { count: layout.blocks.length })}</span>
               <span className="ms-auto min-w-0 max-w-full">{status}</span>
             </div>
-            <Canvas layout={layout} type={type} selected={selected} readOnly={readOnly} onSelect={(id) => (select(id), !wide && id && setPane("block"))} onChange={(l) => set(l)} onAdd={add} onRemove={remove} />
+            <Canvas layout={layout} type={type} issues={issues} selected={selected} readOnly={readOnly} onSelect={(id) => (select(id), !wide && id && setPane("block"))} onChange={(l) => set(l)} onAdd={add} onRemove={remove} />
           </section>
         )}
         {ultra ? (
@@ -402,10 +456,22 @@ function Designer({
         {palette}
       </Sheet>
       <ConfirmDialog
+        open={dropOpen}
+        onClose={() => setDropOpen(false)}
+        onConfirm={() => {
+          setDropOpen(false);
+          void save(true);
+        }}
+        title={t("designer.unknown.confirmTitle")}
+        confirmLabel={t("designer.unknown.confirm")}
+      >
+        <p className="m-0 text-[13px] text-ink-3">{t("designer.unknown.confirmBody", { names: gone.map((g) => g.label).join(", ") })}</p>
+      </ConfirmDialog>
+      <ConfirmDialog
         open={restart}
         onClose={() => setRestart(false)}
         onConfirm={() => {
-          dispatch({ kind: "reset", layout: defaultLayout(type, locale) });
+          dispatch({ kind: "reset", layout: defaultLayout(type, locale, cat) });
           setSelected(null);
           setRestart(false);
         }}
@@ -483,7 +549,7 @@ function StartChoice({ state, readOnly, settingsHref, onOpenLayout, onStandard, 
 
 /* ---------------- status ---------------- */
 
-function DesignStatus({ check, saveError, dirty }: { check: ReturnType<typeof validateTemplate> | null; saveError: string | null; dirty: boolean }) {
+function DesignStatus({ missing, gone, saveError, dirty }: { missing: string[]; gone: number; saveError: string | null; dirty: boolean }) {
   const t = useDocT();
   if (saveError)
     return (
@@ -492,11 +558,18 @@ function DesignStatus({ check, saveError, dirty }: { check: ReturnType<typeof va
         <span className="truncate">{saveError}</span>
       </span>
     );
-  if (check && !check.ok)
+  if (missing.length)
     return (
       <span role="status" className="flex items-center gap-1.5 text-[12.5px] text-warn-ink">
         <IconAlert size={13} className="shrink-0" />
-        <span className="truncate">{check.error!.kind === "agreement" ? t("templates.mustPrint", { fields: check.error!.fields.join(", ") }) : check.error!.message}</span>
+        <span className="truncate">{t("templates.mustPrint", { fields: missing.join(", ") })}</span>
+      </span>
+    );
+  if (gone)
+    return (
+      <span role="status" className="flex items-center gap-1.5 text-[12.5px] text-warn-ink">
+        <IconAlert size={13} className="shrink-0" />
+        <span className="truncate">{t("designer.unknown.status", { count: gone })}</span>
       </span>
     );
   return (
@@ -509,9 +582,10 @@ function DesignStatus({ check, saveError, dirty }: { check: ReturnType<typeof va
 
 /* ---------------- palette ---------------- */
 
-function Palette({ layout, readOnly, onAdd }: { layout: Layout; readOnly: boolean; onAdd: (k: BlockKind) => void }) {
+function Palette({ layout, cat, readOnly, onAdd }: { layout: Layout; cat: LayoutCatalogue; readOnly: boolean; onAdd: (k: BlockKind) => void }) {
   const t = useDocT();
-  const free = new Set(availableKinds(layout));
+  const free = new Set(availableKinds(layout, cat));
+  const offered = offeredKinds(cat);
   return (
     <div className="flex flex-col gap-4 p-3">
       <p className="m-0 px-1 text-[12px] leading-[17px] text-ink-4">{readOnly ? t("designer.paletteReadOnly") : t("designer.paletteHint")}</p>
@@ -519,7 +593,7 @@ function Palette({ layout, readOnly, onAdd }: { layout: Layout; readOnly: boolea
         <div key={g} className="flex flex-col gap-1">
           <h3 className="m-0 px-1 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t(`designer.groups.${g}`)}</h3>
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {BLOCK_KINDS.filter((k) => BLOCK_SPECS[k].group === g).map((k) => {
+            {offered.filter((k) => BLOCK_SPECS[k].group === g).map((k) => {
               const on = !free.has(k);
               const disabled = readOnly || on;
               return (
@@ -651,6 +725,7 @@ function BlockGlyph({ kind }: { kind: BlockKind }) {
 function Canvas({
   layout,
   type,
+  issues,
   selected,
   readOnly,
   onSelect,
@@ -660,6 +735,7 @@ function Canvas({
 }: {
   layout: Layout;
   type: ComposeDocType;
+  issues: LayoutIssue[];
   selected: string | null;
   readOnly: boolean;
   onSelect: (id: string | null) => void;
@@ -743,6 +819,7 @@ function Canvas({
               const removable = canRemoveBlock(b, type);
               const on = selected === b.id;
               const name = t(`designer.blocks.${b.kind}.name`);
+              const problems = issues.filter((x) => x.blockId === b.id);
               return (
                 <li
                   key={b.id}
@@ -760,7 +837,7 @@ function Canvas({
                   <div
                     className={cn(
                       "group relative flex items-stretch rounded-[6px] border transition-[border-color,box-shadow,opacity] duration-150 ease-out-expo",
-                      on ? "border-action shadow-[0_0_0_3px_var(--color-action-tint)]" : "border-transparent hover:border-hairline",
+                      problems.length ? "border-block-line bg-block-tint" : on ? "border-action shadow-[0_0_0_3px_var(--color-action-tint)]" : "border-transparent hover:border-hairline",
                       dragging === b.id && "opacity-40",
                     )}
                   >
@@ -797,6 +874,12 @@ function Canvas({
                       </span>
                     )}
                   </div>
+                  {problems.map((x, k) => (
+                    <p key={k} role="alert" className="m-0 flex items-start gap-1.5 px-2 pb-1 pt-1.5 text-[12px] leading-4 text-block-ink">
+                      <IconAlert size={12} className="mt-px shrink-0" />
+                      {x.message}
+                    </p>
+                  ))}
                   {dropAt === n && i === n - 1 && <DropLine bottom />}
                 </li>
               );
@@ -962,6 +1045,8 @@ function Sketch({ block: b, typeName }: { block: LayoutBlock; typeName: string }
 function Inspector({
   block: b,
   type,
+  cat,
+  issues,
   readOnly,
   settingsHref,
   onChange,
@@ -970,6 +1055,9 @@ function Inspector({
 }: {
   block: LayoutBlock;
   type: ComposeDocType;
+  cat: LayoutCatalogue;
+  /** What the server refused about this block. */
+  issues: LayoutIssue[];
   readOnly: boolean;
   settingsHref: string;
   onChange: (patch: Partial<LayoutBlock>, mergeKey?: string) => void;
@@ -977,7 +1065,8 @@ function Inspector({
   onClose: () => void;
 }) {
   const t = useDocT();
-  const spec = BLOCK_SPECS[b.kind];
+  const kc = cat.kinds[b.kind];
+  const takes = (option: string) => !!kc?.options.includes(option);
   const removable = canRemoveBlock(b, type);
   const name = t(`designer.blocks.${b.kind}.name`);
   return (
@@ -993,6 +1082,16 @@ function Inspector({
         </Button>
       </header>
       <div className="flex flex-col gap-4 p-4">
+        {issues.length > 0 && (
+          <ul role="alert" className="m-0 flex list-none flex-col gap-1 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[12.5px] leading-[18px] text-block-ink">
+            {issues.map((x, n) => (
+              <li key={n} className="flex items-start gap-1.5">
+                <IconAlert size={13} className="mt-0.5 shrink-0" />
+                {x.message}
+              </li>
+            ))}
+          </ul>
+        )}
         {b.kind === "letterhead" && (
           <p className="m-0 rounded-control bg-subtle px-3 py-2 text-[12.5px] leading-[18px] text-ink-3">
             {t("designer.letterheadNote")}{" "}
@@ -1003,8 +1102,8 @@ function Inspector({
         )}
         {b.kind === "goods" && <p className="m-0 rounded-control bg-subtle px-3 py-2 text-[12.5px] leading-[18px] text-ink-3">{t("designer.goodsNote")}</p>}
         {b.kind === "title" && <TextInput label={t("designer.fields.title")} value={b.text ?? ""} onChange={(v) => onChange({ text: v }, `${b.id}.text`)} hint={t("designer.fields.titleHint")} disabled={readOnly} maxLength={80} />}
-        {spec.heading && <TextInput label={b.kind === "signature" ? t("designer.fields.signedFor") : t("designer.fields.heading")} value={b.heading ?? ""} onChange={(v) => onChange({ heading: v }, `${b.id}.heading`)} disabled={readOnly} maxLength={80} />}
-        {spec.text && b.kind !== "title" && (
+        {takes("heading") && <TextInput label={b.kind === "signature" ? t("designer.fields.signedFor") : t("designer.fields.heading")} value={b.heading ?? ""} onChange={(v) => onChange({ heading: v }, `${b.id}.heading`)} disabled={readOnly} maxLength={80} />}
+        {takes("text") && b.kind !== "title" && (
           <Textarea
             label={b.kind === "footer" ? t("designer.fields.footer") : t("designer.fields.text")}
             value={b.text ?? ""}
@@ -1015,21 +1114,21 @@ function Inspector({
             disabled={readOnly}
           />
         )}
-        {spec.align && (
+        {!!kc?.aligns.length && (
           <div className="flex flex-col gap-1.5">
             <span id={`${b.id}-align`} className="text-[13px] font-medium text-ink-2">
               {t("designer.fields.align")}
             </span>
             <Segmented
               label={t("designer.fields.align")}
-              value={b.align ?? spec.align}
+              value={b.align ?? kc?.defaultAlign ?? "start"}
               onChange={(v: Align) => !readOnly && onChange({ align: v })}
-              items={(["start", "center", "end"] as const).map((a) => ({ key: a, label: t(`designer.align.${a}`), disabled: readOnly }))}
+              items={(kc?.aligns ?? []).map((a) => ({ key: a, label: t(`designer.align.${a}`), disabled: readOnly }))}
               className="self-start"
             />
           </div>
         )}
-        {spec.columns && (
+        {takes("columns") && (
           <div className="flex flex-col gap-1.5">
             <span className="text-[13px] font-medium text-ink-2">{t("designer.fields.columns")}</span>
             <Segmented
@@ -1044,8 +1143,8 @@ function Inspector({
             />
           </div>
         )}
-        {spec.stamp && <Switch checked={!!b.stamp} onChange={(v) => onChange({ stamp: v })} disabled={readOnly} label={t("designer.fields.stamp")} description={t("designer.fields.stampHint")} />}
-        {b.items && <ItemsEditor block={b} type={type} readOnly={readOnly} onChange={(items, mergeKey) => onChange({ items }, mergeKey)} />}
+        {takes("stamp") && <Switch checked={!!b.stamp} onChange={(v) => onChange({ stamp: v })} disabled={readOnly} label={t("designer.fields.stamp")} description={t("designer.fields.stampHint")} />}
+        {b.items && <ItemsEditor block={b} type={type} issues={issues} readOnly={readOnly} onChange={(items, mergeKey) => onChange({ items }, mergeKey)} />}
         {!readOnly && (
           <div className="flex items-center justify-between gap-3 border-t border-line-soft pt-3">
             {removable.ok ? (
@@ -1065,7 +1164,7 @@ function Inspector({
   );
 }
 
-function ItemsEditor({ block: b, type, readOnly, onChange }: { block: LayoutBlock; type: ComposeDocType; readOnly: boolean; onChange: (items: LayoutItem[], mergeKey?: string) => void }) {
+function ItemsEditor({ block: b, type, issues, readOnly, onChange }: { block: LayoutBlock; type: ComposeDocType; issues: LayoutIssue[]; readOnly: boolean; onChange: (items: LayoutItem[], mergeKey?: string) => void }) {
   const t = useDocT();
   const items = b.items ?? [];
   const [dragging, setDragging] = useState<number | null>(null);
@@ -1079,8 +1178,21 @@ function ItemsEditor({ block: b, type, readOnly, onChange }: { block: LayoutBloc
       </legend>
       <ol className="m-0 flex list-none flex-col gap-1 p-0">
         {items.map((it, i) => {
+          if (it.unknown)
+            return (
+              <li key={it.key} className="flex items-center gap-2 rounded-control border border-dashed border-warn-line bg-warn-tint px-2 py-1.5 text-[12.5px] text-warn-ink">
+                <IconAlert size={13} className="shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-medium">{it.label}</span>
+                  <span className="block text-[11.5px]">
+                    {t("designer.unknown.badge")} · {t("designer.unknown.hint")}
+                  </span>
+                </span>
+              </li>
+            );
           const locked = !canHideItem(b.kind, it.key, type);
           const name = itemName(t, it.key);
+          const problem = issues.find((x) => x.item === it.key);
           return (
             <li
               key={it.key}
@@ -1099,7 +1211,7 @@ function ItemsEditor({ block: b, type, readOnly, onChange }: { block: LayoutBloc
                 }
               }}
               onDragEnd={() => setDragging(null)}
-              className={cn("flex items-center gap-2 rounded-control border bg-panel px-2 py-1.5 transition-shadow", dragging === i ? "border-action shadow-lift" : "border-hairline", !it.on && "bg-subtle")}
+              className={cn("flex flex-wrap items-center gap-2 rounded-control border bg-panel px-2 py-1.5 transition-shadow", problem ? "border-block-line" : dragging === i ? "border-action shadow-lift" : "border-hairline", !it.on && "bg-subtle")}
             >
               {!readOnly && <IconDrag size={13} className="shrink-0 cursor-grab text-ink-5 max-md:hidden" aria-hidden="true" />}
               {locked ? (
@@ -1121,6 +1233,7 @@ function ItemsEditor({ block: b, type, readOnly, onChange }: { block: LayoutBloc
                   maxLength={60}
                   boxClassName="h-7 touch:h-11"
                 />
+                {problem && <span className="mt-1 block text-[11.5px] text-block-ink">{problem.message}</span>}
               </div>
               {!readOnly && (
                 <span className="flex shrink-0 items-center">

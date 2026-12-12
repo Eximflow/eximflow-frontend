@@ -16,16 +16,14 @@ import { Button, Callout } from "@/components/ui";
 import { IconCheck, IconMinus, IconArrowRight } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { usePermissions } from "@/lib/permissions";
-import { useRun, type Tx, StatusLabel } from "@/components/settings/kit";
+import { useRun, StatusLabel } from "@/components/settings/kit";
 import { BankStep, CompanyStep, ConnectStep, ImportStep, LanesStep, TeamStep } from "./steps";
+import { useOnbT } from "./use-onb-t";
 
 type Step = StepKey | "ready";
 const ORDER: Step[] = [...STEPS.map((s) => s.key), "ready"];
 
-export function useOnbT() {
-  const t = useT("onboarding");
-  return { t, tx: t as unknown as Tx };
-}
+export { useOnbT };
 
 const STEP_NAMESPACES = ["onboarding", "settings"] as const;
 

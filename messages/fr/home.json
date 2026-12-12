@@ -374,6 +374,8 @@
     "firstFlagged": "Signalé pour la première fois le {date}",
     "next": "Prochaine étape : {action}",
     "notConverted": "Non converti",
+    "alreadyCounted": "Déjà compté ci-dessus",
+    "openCountdown": "Ouvrir le compte à rebours",
     "record": "Ouvrir la fiche",
     "truncated": "Affichage des {shown} plus gros éléments sur {count}",
     "listLabel": "Éléments à risque",

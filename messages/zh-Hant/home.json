@@ -374,6 +374,8 @@
     "firstFlagged": "首次標記於 {date}",
     "next": "下一步：{action}",
     "notConverted": "未換算",
+    "alreadyCounted": "已計入上方合計",
+    "openCountdown": "開啟倒數",
     "record": "開啟記錄",
     "truncated": "共 {count} 項，顯示金額最大的 {shown} 項",
     "listLabel": "風險項目",

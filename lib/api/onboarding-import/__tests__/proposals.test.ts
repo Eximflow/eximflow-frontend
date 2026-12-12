@@ -77,10 +77,10 @@ describe("onboarding import proposals: operations", () => {
     await expect(acceptProposal(north)).rejects.toMatchObject({ status: 409, code: "proposal_decided" });
 
     const dup = await named(OPEN_BATCH_ID, "Al Noor Trading LLC");
-    // like the backend, a duplicate names its record by type and id only
-    expect(dup.duplicate_of).toMatchObject({ type: "party", label: null });
+    // like the backend (BE #1044), a duplicate names its existing record: the label is that record's name
+    expect(dup.duplicate_of).toMatchObject({ type: "party", label: "Al Noor Trading L.L.C." });
     const linked = await acceptProposal(dup, false);
-    expect(linked).toMatchObject({ status: "linked", created_record: { id: dup.duplicate_of!.id } });
+    expect(linked).toMatchObject({ status: "linked", created_record: { id: dup.duplicate_of!.id, label: "Al Noor Trading L.L.C." } });
     const second = (await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Al Noor Trading FZE", country: "AE" }, duplicate_of: dup.duplicate_of }]))[0]!;
     expect(await acceptProposal(second, true)).toMatchObject({ status: "created" });
     expect(bodies).toEqual([

@@ -108,7 +108,7 @@ function generate(batchId: string, kind: ProposalKind, i: number): Row {
       return blank(batchId, kind, {
         occurrences: 9,
         values: { legal_name: "Al Noor Trading LLC", roles: "customer", country: "AE", city: "Dubai" },
-        duplicate_of: { type: "party", id: fixtureId(58, 1), label: null },
+        duplicate_of: { type: "party", id: fixtureId(58, 1), label: "Al Noor Trading L.L.C." },
         duplicate_reason: "Same legal name and country",
         evidence: quote("legal_name", "Al Noor Trading LLC"),
       });

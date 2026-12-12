@@ -374,6 +374,8 @@
     "firstFlagged": "Zuerst markiert am {date}",
     "next": "Nächster Schritt: {action}",
     "notConverted": "Nicht umgerechnet",
+    "alreadyCounted": "Oben bereits mitgezählt",
+    "openCountdown": "Countdown öffnen",
     "record": "Datensatz öffnen",
     "truncated": "Die {shown} größten von {count} Posten werden angezeigt",
     "listLabel": "Gefährdete Posten",
