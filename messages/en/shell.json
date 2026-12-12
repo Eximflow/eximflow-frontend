@@ -33,6 +33,7 @@
     },
     "operations": "Operations",
     "ownerDashboard": "Owner dashboard",
+    "alerts": "Alerts",
     "tasks": "My tasks",
     "inbox": "Inbox",
     "cases": "Cases",
@@ -355,6 +356,18 @@
     "seeUsage": "See usage",
     "askMore": "Ask for more",
     "paused": "AI is paused: this month’s credits are used up. You can keep working by hand.",
+    "pausedFor": {
+      "allowance_exhausted": "Some AI features are paused: this month’s included allowance for them is used up. You can keep working by hand.",
+      "credits_cap_reached": "AI is paused: your workspace has reached its monthly credit limit. You can keep working by hand.",
+      "ai_off_for_deployment": "AI is switched off for this EximFlow installation. You can keep working by hand.",
+      "feature_off_for_deployment": "This AI feature is switched off for this EximFlow installation. You can keep working by hand.",
+      "ai_off_for_workspace": "AI is switched off for this workspace. You can keep working by hand.",
+      "feature_off_for_workspace": "This AI feature is switched off for this workspace. You can keep working by hand.",
+      "shadow_for_deployment": "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
+      "shadow_for_workspace": "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
+      "shadow_unsupported": "AI is paused: this feature can’t run in watch-only mode yet. You can keep working by hand.",
+      "platform_override": "AI is paused for this workspace by the EximFlow team. You can keep working by hand."
+    },
     "requestMore": "Request more credits",
     "requestSent": "Request sent, waiting for review",
     "dismiss": "Dismiss this message"

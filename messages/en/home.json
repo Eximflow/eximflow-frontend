@@ -411,5 +411,108 @@
       "noPermission": "You need permission to edit finance records to draft a next step.",
       "failed": "The draft could not be made. Try again."
     }
+  },
+  "alerts": {
+    "title": "Alerts",
+    "loading": "Loading alerts",
+    "listLabel": "Alerts that need attention",
+    "counts": {
+      "label": "Alert counts",
+      "critical": "{count} critical",
+      "warning": "{count} warning",
+      "info": "{count} info",
+      "assignedToYou": "{count} assigned to you",
+      "snoozed": "{count} snoozed"
+    },
+    "filters": {
+      "open": "Filters",
+      "title": "Filter alerts",
+      "kind": "Kind",
+      "kindAll": "All kinds",
+      "severity": "Severity",
+      "severityAll": "All severities",
+      "assignee": "Assigned to",
+      "anyone": "Anyone",
+      "me": "Me",
+      "nobody": "Nobody",
+      "dueBefore": "Due on or before",
+      "showSnoozed": "Show snoozed",
+      "clear": "Clear filters",
+      "show": "Show alerts"
+    },
+    "severity": {
+      "critical": "Critical",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Proceeds deadline passed",
+      "proceeds_deadline_near": "Proceeds deadline near",
+      "lot_expiring_unallocated": "Lot expiring with stock free",
+      "registration_expiring": "Registration expiring",
+      "ebrc_missing": "e-BRC missing",
+      "lc_shipment_date_near": "LC shipment date near",
+      "lc_presentation_closing": "LC presentation window closing",
+      "lc_amendment_pending": "LC amendment pending",
+      "forward_cover_maturing": "Forward cover maturing",
+      "incentive_not_credited": "Incentive not credited",
+      "quotation_below_margin_floor": "Quotation below margin floor",
+      "documents_incomplete": "Documents incomplete",
+      "scrip_expiring": "Scrip expiring",
+      "incentive_unclaimed": "Incentive not claimed",
+      "proceeds_caution_risk": "Unrealised proceeds near the regulator's limit"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "today": "Due today",
+      "upcoming": "{count, plural, one {In # day} other {In # days}}"
+    },
+    "assignedTo": "Assigned to {name}",
+    "unassigned": "Unassigned",
+    "snoozedUntil": "Snoozed until {date}",
+    "record": "Open record",
+    "cancel": "Cancel",
+    "actions": {
+      "open": "Open",
+      "snooze": "Snooze",
+      "assign": "Assign",
+      "more": "More actions"
+    },
+    "snooze": {
+      "day1": "1 day",
+      "days3": "3 days",
+      "week1": "1 week",
+      "until": "Until…",
+      "untilTitle": "Snooze until",
+      "untilDate": "Day",
+      "untilHint": "The alert comes back at 9:00 on this day.",
+      "confirm": "Snooze",
+      "tooSoon": "Pick a day that is at least an hour away.",
+      "tooFar": "Pick a day within 90 days.",
+      "invalid": "Pick a day.",
+      "done": "Snoozed until {date}",
+      "undone": "Snooze undone"
+    },
+    "assign": {
+      "title": "Assign alert",
+      "member": "Member",
+      "placeholder": "Choose a member",
+      "unassign": "Unassign",
+      "confirm": "Assign",
+      "done": "Assigned to {name}",
+      "cleared": "Alert unassigned"
+    },
+    "gone": "This alert no longer applies",
+    "forbidden": "Your role can't change this alert.",
+    "empty": {
+      "title": "Nothing needs attention right now",
+      "filtered": "No alerts match these filters"
+    },
+    "more": "Show more",
+    "card": {
+      "title": "Top alerts",
+      "viewAll": "View all {total}",
+      "loading": "Loading top alerts"
+    }
   }
 }

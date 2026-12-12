@@ -558,12 +558,27 @@
     "permitNo": "{permit}番号",
     "permitValid": "有効期限",
     "permitHint": "トラックが出発する前に必要です。",
+    "toPostalCode": {
+      "default": "到着地の郵便番号",
+      "IN": "到着地のPINコード"
+    },
+    "toRegion": {
+      "default": "到着地の地域",
+      "IN": "到着地の州"
+    },
+    "toRegionHint": "国コードと地域コード（例：{example}）",
+    "distanceKm": "距離（km）",
+    "ewayInputsHint": "{permit}ファイルに必要です",
+    "toPlace": "{place}まで",
     "permitNeeded": "トラックが出発する前に{permit}が必要です。",
     "move": "{status}に変更",
     "issue": {
       "transporter_name": "運送業者を選択するか、名称を入力してください。",
       "from_place": "輸送の出発地はどこですか？",
-      "to_place": "輸送の到着地はどこですか？"
+      "to_place": "輸送の到着地はどこですか？",
+      "to_postal_code": "英数字、スペース、ハイフンが使えます（最大16文字）。",
+      "to_region": "{example}のように、国コードと地域コードを入力してください。",
+      "distance_km": "0〜10000の整数でkmを入力してください。"
     },
     "cancelReason": "キャンセルの理由",
     "cancelReasonNeeded": "この輸送をキャンセルする理由を入力してください。",

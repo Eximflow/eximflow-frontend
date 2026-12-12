@@ -1041,6 +1041,11 @@ function exceptionOf(spec: Spec, id: string, value: string): ShipmentException[]
   ];
 }
 
+const PRE_CARRIAGE_END: Record<string, { pin: string; region: string; km: number }> = {
+  INMUN: { pin: "370421", region: "IN-GJ", km: 312 },
+  INNSA: { pin: "400707", region: "IN-MH", km: 48 },
+};
+
 function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] {
   if (!reached(spec.progress, "cargo_ready") || spec.dir === "import" || spec.mode === "air") return [];
   const delivered = reached(spec.progress, "gated_in");
@@ -1049,9 +1054,10 @@ function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] 
       id: uid(`trip:${spec.n}`),
       shipment_id: id,
       leg: "pre_carriage",
-      distance_km: null,
-      to_postal_code: null,
-      to_region: null,
+      // The port of exit's PIN, state and the road distance, for the e-way bill file.
+      distance_km: PRE_CARRIAGE_END[spec.pol]?.km ?? null,
+      to_postal_code: PRE_CARRIAGE_END[spec.pol]?.pin ?? null,
+      to_region: PRE_CARRIAGE_END[spec.pol]?.region ?? null,
       transporter_party_id: partyId("mundra-cha"),
       transporter_name: PARTIES["mundra-cha"].name,
       vehicle_number: `MH 04 KT ${4100 + spec.n}`,

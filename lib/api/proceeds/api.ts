@@ -64,6 +64,12 @@ export type CautionRule = Schema<"CautionRuleRead">;
 export type ExportProceedsQuery = QueryOf<"/export-proceeds">;
 // --- end #353
 
+// --- bank view (#488)
+export type ProceedsBankConfirmation = Schema<"ProceedsBankConfirmationRead">;
+export type ProceedsBankConfirmationWrite = Schema<"ProceedsBankConfirmationWrite">;
+export type BankProceedsStatus = Schema<"BankProceedsStatus">;
+// --- end bank view
+
 export interface WriteOptions {
   idempotencyKey?: string;
 }
@@ -94,4 +100,10 @@ export interface ProceedsApi {
   exportProceeds(query?: ExportProceedsQuery): Promise<ExportProceedsPage>;
   exportProceedsDetail(declarationId: string): Promise<ExportProceedsDetail>;
   // --- end #353
+  // --- bank view (#488)
+  /** The bank's view recorded for a shipping bill; 404 `bank_confirmation_not_found` when none is recorded. */
+  bankConfirmation(declarationId: string): Promise<ProceedsBankConfirmation>;
+  /** Record the bank's view: no `version` creates it (201); the recorded `version` replaces it (If-Match). */
+  putBankConfirmation(declarationId: string, body: ProceedsBankConfirmationWrite, version?: number): Promise<ProceedsBankConfirmation>;
+  // --- end bank view
 }

@@ -558,12 +558,27 @@
     "permitNo": "{permit} number",
     "permitValid": "Valid until",
     "permitHint": "Needed before the truck leaves.",
+    "toPostalCode": {
+      "default": "Destination postal code",
+      "IN": "Destination PIN code"
+    },
+    "toRegion": {
+      "default": "Destination region",
+      "IN": "Destination state"
+    },
+    "toRegionHint": "Country and region code, e.g. {example}",
+    "distanceKm": "Distance (km)",
+    "ewayInputsHint": "Needed for the {permit} file",
+    "toPlace": "to {place}",
     "permitNeeded": "{permit} is needed before the truck leaves.",
     "move": "Mark {status}",
     "issue": {
       "transporter_name": "Choose or name the transporter.",
       "from_place": "Where does the trip start?",
-      "to_place": "Where does the trip end?"
+      "to_place": "Where does the trip end?",
+      "to_postal_code": "Use letters, digits, spaces or hyphens, up to 16 characters.",
+      "to_region": "Use the country and region code, like {example}.",
+      "distance_km": "Enter a whole number of km from 0 to 10000."
     },
     "cancelReason": "Reason for cancelling",
     "cancelReasonNeeded": "Say why this trip is cancelled.",

@@ -1285,9 +1285,7 @@
     "open": "Terbuka",
     "needBy": "Diperlukan pada",
     "noShipDate": "Tiada tarikh penghantaran",
-    "line": "Baris pesanan {n}",
     "rows": "Baris komponen",
-    "markReviewed": "Tandakan telah disemak",
-    "componentFor": "Komponen untuk {sku}"
+    "markReviewed": "Tandakan telah disemak"
   }
 }
