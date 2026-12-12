@@ -46,7 +46,8 @@ test.describe("bank guarantees", () => {
     await expect(page.getByText("Cancelled").first()).toBeVisible();
   });
 
-  test("a draft's terms are edited and an active guarantee keeps its amount fixed", async ({ page }) => {
+  // Mock state lives in the page's memory, so each test starts from the seeded guarantees (no cleanup needed).
+  test("a draft's terms are edited", async ({ page }) => {
     await page.goto("/guarantees");
     await page.getByText("BG-CUS-0001").first().click();
     await expect(page).toHaveURL(/\/guarantees\//);
@@ -58,7 +59,9 @@ test.describe("bank guarantees", () => {
     await drawer.getByRole("button", { name: "Save changes", exact: true }).click();
     await expect(drawer).toHaveCount(0);
     await expect(page.getByText(/3,00,000/).first()).toBeVisible();
+  });
 
+  test("an active guarantee keeps its amount fixed", async ({ page }) => {
     await page.goto("/guarantees");
     await page.getByText("BG-ADV-0007").first().click();
     await page.getByRole("button", { name: "Edit terms", exact: true }).filter({ visible: true }).first().click();

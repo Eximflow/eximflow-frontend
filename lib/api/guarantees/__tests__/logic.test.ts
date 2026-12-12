@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BankGuarantee, GuaranteeEvent } from "../types";
-import { allowedEventKinds, pendingClaims, allowedTransitions, countdownTone, createIssues, editDraftOf, linkFields, updateBody, transitionNeedsReason } from "../logic";
+import { allowedEventKinds, pendingClaims, allowedTransitions, countdownTone, createIssues, decimalKey, editDraftOf, linkFields, updateBody, transitionNeedsReason } from "../logic";
 
 describe("guarantee logic", () => {
   it("tones the countdown: warn within 30 days, block within 7, only while in force", () => {
@@ -74,4 +74,13 @@ describe("editing a guarantee's terms (#429)", () => {
     const base = g({ claim_period_end: "2027-01-31" });
     expect(updateBody(base, { ...editDraftOf(base), beneficiary_id: "b2", claim_period_end: null })).toEqual({ beneficiary_id: "b2", claim_period_end: null });
   });
+
+  it("compares amounts as decimals, keeping every digit of a large amount", () => {
+    expect(decimalKey("1000.00")).toBe("1000");
+    expect(decimalKey("0010.50")).toBe("10.5");
+    expect(updateBody(g(), { ...editDraftOf(g()), amount: "1000" })).toEqual({});
+    const big = g({ amount: "123456789012345.0000" });
+    expect(updateBody(big, { ...editDraftOf(big), amount: "123456789012345.0001" })).toEqual({ amount: "123456789012345.0001" });
+  });
+
 });

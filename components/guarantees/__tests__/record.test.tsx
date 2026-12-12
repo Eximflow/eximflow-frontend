@@ -334,8 +334,12 @@ describe("GTE-02 edit a guarantee's terms (#429)", () => {
     const expiry = within(dlg).getByLabelText(/^Expiry date/);
     await user.clear(expiry);
     await user.type(expiry, "2030-01-31");
+    const get = vi.spyOn(guaranteesMock, "get");
+    const before = get.mock.calls.length;
     await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
     expect(await screen.findByText(/This guarantee changed/)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit terms" })).toBeNull());
+    await waitFor(() => expect(get.mock.calls.length).toBeGreaterThan(before));
   });
 
   it("ac1_other_statuses_cannot_be_edited_and_say_why", async () => {
@@ -343,8 +347,94 @@ describe("GTE-02 edit a guarantee's terms (#429)", () => {
     await screen.findAllByText("BG-PAY-0009");
     const btn = screen.getAllByRole("button", { name: "Edit terms" })[0]!;
     expect((btn as HTMLButtonElement).disabled || btn.getAttribute("aria-disabled") === "true").toBe(true);
-    expect(btn.getAttribute("title")).toBe("Only draft and active guarantees can be edited.");
+    expect(btn.getAttribute("aria-describedby")).toBe("guarantee-edit-blocked");
+    expect(document.getElementById("guarantee-edit-blocked")?.textContent).toBe("Only draft and active guarantees can be edited.");
     expect(screen.getByText("Only draft and active guarantees can be edited.")).toBeTruthy();
+  });
+
+  it("b1_a_change_made_while_the_drawer_is_open_is_a_412_not_a_silent_overwrite", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg, id } = await openEdit("BG-CUS-0001");
+    // Someone else moves the expiry and the record refetches under the open drawer.
+    await guaranteesMock.update(id, { expiry_date: "2032-05-05" }, 1);
+    const get = vi.spyOn(guaranteesMock, "get");
+    window.dispatchEvent(new Event("visibilitychange"));
+    await waitFor(() => expect(get).toHaveBeenCalled());
+    const claim = within(dlg).getByLabelText(/Claim period ends/);
+    await user.type(claim, "2033-01-31");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await screen.findByText(/This guarantee changed/)).toBeTruthy();
+    // It sent the version the drawer opened on and only what the person changed (the other expiry is not written back).
+    const call = update.mock.calls.at(-1)!;
+    expect(call[2]).toBe(1);
+    expect(call[1]).toEqual({ claim_period_end: "2033-01-31" });
+    expect(screen.queryByText("Guarantee updated")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit terms" })).toBeNull());
+  });
+
+  it.each([
+    ["linked_record_invalid", /Linked record/, "Pick a real record to link."],
+    ["bank_not_found", /Issuing bank/, "We couldn't find that bank."],
+    ["amount_precision", /Amount/, "USD amounts can't have that many decimal places."],
+  ])("ac1_server_code_%s_lands_on_its_field", async (code, label, text) => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(422, code, text));
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-01-31");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    const msg = await within(dlg).findByText(text);
+    expect(screen.getByRole("dialog", { name: "Edit terms" })).toBeTruthy();
+    const field = within(dlg).getAllByLabelText(label)[0]!;
+    expect(field.getAttribute("aria-describedby") ?? "").toContain(msg.id);
+  });
+
+  it("ac1_an_unmapped_server_code_shows_as_a_message_on_the_form", async () => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(422, "something_new", "The bank refused that change."));
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-01-31");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await within(dlg).findByText("The bank refused that change.")).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "Edit terms" })).toBeTruthy();
+  });
+
+  it("s3_a_party_error_lands_on_the_beneficiary_when_that_is_what_changed", async () => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(422, "party_not_found", "We couldn't find that party in this workspace."));
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    await user.click(within(dlg).getByRole("combobox", { name: /^Beneficiary/ }));
+    await user.click(await screen.findByRole("option", { name: /Savannah/ }));
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    const msg = await within(dlg).findByText("We couldn't find that party in this workspace.");
+    expect(within(dlg).getByRole("combobox", { name: /^Beneficiary/ }).getAttribute("aria-describedby") ?? "").toContain(msg.id);
+    expect(within(dlg).getByRole("combobox", { name: /^Applicant/ }).getAttribute("aria-describedby") ?? "").not.toContain(msg.id);
+  });
+
+  it("n2_switching_the_link_type_away_and_back_restores_the_original_link", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const linked = () => (within(dlg).getByRole("combobox", { name: /Linked record/ }) as HTMLInputElement).value;
+    const original = linked();
+    expect(original).toBeTruthy();
+    await user.click(within(dlg).getByRole("combobox", { name: /Secures/ }));
+    await user.click(await screen.findByRole("option", { name: "Letter of credit" }));
+    expect(linked()).toBe("");
+    await user.click(within(dlg).getByRole("combobox", { name: /Secures/ }));
+    await user.click(await screen.findByRole("option", { name: "Customs declaration" }));
+    expect(linked()).toBe(original);
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit terms" })).toBeNull());
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("s5_a_role_without_finance_write_sees_no_edit_terms", async () => {
+    const id = await idOf("BG-CUS-0001");
+    vi.spyOn(guaranteesMock, "get").mockResolvedValueOnce(await guaranteesMock.get(id));
+    setCurrentDemo("demo_sales");
+    render(<Providers><GuaranteeRecord id={id} /></Providers>);
+    await screen.findAllByText("BG-CUS-0001");
+    expect(screen.queryByRole("button", { name: "Edit terms" })).toBeNull();
   });
 
 });

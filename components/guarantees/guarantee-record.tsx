@@ -197,7 +197,7 @@ function Overview({ g, ro, write, kinds, canWrite, onAdd, onEdit }: { g: BankGua
         bodyClassName="px-4 py-1 md:px-5"
         actions={
           canWrite ? (
-            <Button size="sm" variant="secondary" onClick={onEdit} disabled={!isEditable(g.status)} title={isEditable(g.status) ? undefined : t("guarantees.record.editBlocked")}>
+            <Button size="sm" variant="secondary" onClick={onEdit} disabled={!isEditable(g.status)} aria-describedby={isEditable(g.status) ? undefined : "guarantee-edit-blocked"}>
               {t("guarantees.record.edit")}
             </Button>
           ) : null
@@ -222,7 +222,7 @@ function Overview({ g, ro, write, kinds, canWrite, onAdd, onEdit }: { g: BankGua
             { key: "bank", label: t("guarantees.create.bank"), value: g.issuing_bank_name },
           ])}
         />
-        {canWrite && !isEditable(g.status) && <p className="m-0 py-3 text-[12px] text-ink-4">{t("guarantees.record.editBlocked")}</p>}
+        {canWrite && !isEditable(g.status) && <p id="guarantee-edit-blocked" className="m-0 py-3 text-[12px] text-ink-4">{t("guarantees.record.editBlocked")}</p>}
         {!ro && g.status === "active" && <p className="m-0 py-3 text-[12px] text-ink-4">{t("guarantees.record.activeLocked")}</p>}
       </Panel>
       <div className="flex flex-col gap-5">

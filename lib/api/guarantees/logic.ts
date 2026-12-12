@@ -147,6 +147,14 @@ export function linkFields(kind: LinkKind | null, id: string): Partial<Record<Li
   return Object.fromEntries(LINK_KINDS.map((k) => [k, k === kind && id ? id : null])) as Partial<Record<LinkKind, string | null>>;
 }
 
+/** A decimal string without trailing zeros, so "1000.00" and "1000" compare equal and long amounts keep every digit. */
+export function decimalKey(v: string): string {
+  const [int = "", frac = ""] = v.trim().replace(/,/g, "").split(".");
+  const i = int.replace(/^(-?)0+(?=\d)/, "$1") || "0";
+  const f = frac.replace(/0+$/, "");
+  return f ? `${i}.${f}` : i;
+}
+
 /** Where the edit form starts: the guarantee as recorded. */
 export function editDraftOf(g: BankGuarantee): CreateDraft {
   const kind = linkKindOf(g);
@@ -171,7 +179,7 @@ export function editDraftOf(g: BankGuarantee): CreateDraft {
 export function updateBody(g: BankGuarantee, d: CreateDraft): BankGuaranteeUpdate {
   const body: BankGuaranteeUpdate = {};
   const open = g.status === "draft";
-  if (open && Number(d.amount) !== Number(g.amount)) body.amount = d.amount;
+  if (open && decimalKey(d.amount) !== decimalKey(g.amount)) body.amount = d.amount;
   if (open && d.currency !== g.currency) body.currency = d.currency;
   if (open && d.issue_date && d.issue_date !== g.issue_date) body.issue_date = d.issue_date;
   if (d.expiry_date && d.expiry_date !== g.expiry_date) body.expiry_date = d.expiry_date;
