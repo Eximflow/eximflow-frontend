@@ -5,6 +5,8 @@
  */
 import { callOp, etagFor, mockError, mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
 import { badRequest, byNewest, checkIfMatch, conflict, emitMock, invalid, memberById, mockSession, newUid, notFound, pageOf, requirePermission } from "@/lib/api/operations/mock-kit";
+import { chainSources, outOfDateDocumentIds, type StaleSource } from "@/lib/api/documents/mock-out-of-date";
+import { documentsStaleSource } from "@/lib/api/documents/mock/state";
 import type { MessagesApi, WriteOpts } from "./api";
 import { INTERACTION_EDIT_DAYS, MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
 import { baseValues, documentsSeed, interactionsSeed, partiesSeed, receivedSeed, sentSeed, subjectsSeed, templatesSeed, type SeedContact, type SeedDocument, type SeedParty, type SeedSubject } from "./seed";
@@ -59,6 +61,26 @@ function seed(): State {
 }
 
 let state: State = seed();
+
+/** This mock's documents for the send-time out-of-date rule (#551), then the documents mock's generated rows. */
+function ownStaleSource(): StaleSource {
+  const own: StaleSource = {
+    fact: (id) => {
+      const d = state.documents.find((x) => x.id === id);
+      return d?.generated ? { ...d.generated, is_current: d.is_current } : undefined;
+    },
+    setItems: (id) => state.documents.find((x) => x.id === id)?.set_item_ids ?? [],
+  };
+  return chainSources(own, documentsStaleSource);
+}
+
+/** Test hook (#551): make a seeded document a generated one (issued, flagged out of date or not), or a merged set file. */
+export function setMockDocumentGenerated(id: string, generated: { status: string; out_of_date: boolean } | undefined, setItemIds?: string[]): void {
+  const d = state.documents.find((x) => x.id === id);
+  if (!d) throw new Error(`no seeded document ${id}`);
+  d.generated = generated;
+  d.set_item_ids = setItemIds;
+}
 
 export function resetMessagesMock(): void {
   state = seed();
@@ -267,6 +289,7 @@ export function mockSend(body: MessageCreate, opts: WriteOpts = {}, thread?: { i
   }
   for (const c of contacts) c.written_before = true;
   const created = new Date(now).toISOString();
+  const staleIds = outOfDateDocumentIds(docs.map((d) => d.id), ownStaleSource());
   const scheduled = !!body.send_at && Date.parse(body.send_at) > now;
   const message: OutboundMessage = {
     id: newUid("out"),
@@ -280,7 +303,7 @@ export function mockSend(body: MessageCreate, opts: WriteOpts = {}, thread?: { i
     contacts: contacts.map((c) => ({ id: c.id, name: c.name })),
     subject: body.channel === "email" ? subjectLine : null,
     body: text,
-    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename, out_of_date: false })),
+    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename, out_of_date: staleIds.includes(d.id) })),
     template_id: template?.id ?? null,
     whatsapp_template_name: whatsappTemplateName,
     thread_id: thread?.id ?? null,

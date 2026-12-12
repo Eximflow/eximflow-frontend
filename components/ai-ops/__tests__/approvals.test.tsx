@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@/components/ui/__tests__/helpers";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { APPROVAL_IDS } from "@/lib/api/approvals";
@@ -127,5 +127,15 @@ describe("AI activity in the assist panel", () => {
     expect(subjectFromPath("/payments/invoices/inv_1/edit")).toEqual({ type: "invoice", id: "inv_1" });
     expect(subjectFromPath("/sales/quotations/new")).toBeNull();
     expect(subjectFromPath("/approvals")).toBeNull();
+  });
+});
+
+describe("#551 out-of-date attachments in the approval preview", () => {
+  it("marks the seeded stale attachment and only that one", () => {
+    renderDetail(APPROVAL_IDS.invoiceGerman, actor("owner"));
+    const stale = screen.getByText("PL_EXP-0409.pdf").closest("li") as HTMLElement;
+    const fresh = screen.getByText("CI_EXP-0409.pdf").closest("li") as HTMLElement;
+    expect(within(stale).getByText("Out of date")).toBeInTheDocument();
+    expect(within(fresh).queryByText("Out of date")).toBeNull();
   });
 });
