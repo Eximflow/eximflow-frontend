@@ -411,5 +411,108 @@
       "noPermission": "다음 단계 초안을 작성하려면 재무 기록을 편집할 권한이 필요합니다.",
       "failed": "초안을 만들지 못했습니다. 다시 시도하세요."
     }
+  },
+  "alerts": {
+    "title": "알림",
+    "loading": "알림 불러오는 중",
+    "listLabel": "확인이 필요한 알림",
+    "counts": {
+      "label": "알림 건수",
+      "critical": "중대 {count}건",
+      "warning": "주의 {count}건",
+      "info": "정보 {count}건",
+      "assignedToYou": "나에게 배정된 알림 {count}건",
+      "snoozed": "미룬 알림 {count}건"
+    },
+    "filters": {
+      "open": "필터",
+      "title": "알림 필터",
+      "kind": "종류",
+      "kindAll": "모든 종류",
+      "severity": "중요도",
+      "severityAll": "모든 중요도",
+      "assignee": "담당자",
+      "anyone": "모두",
+      "me": "나",
+      "nobody": "담당자 없음",
+      "dueBefore": "기한이 이 날짜 이내",
+      "showSnoozed": "미룬 알림 표시",
+      "clear": "필터 지우기",
+      "show": "알림 표시"
+    },
+    "severity": {
+      "critical": "중대",
+      "warning": "주의",
+      "info": "정보"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "대금 회수 기한 경과",
+      "proceeds_deadline_near": "대금 회수 기한 임박",
+      "lot_expiring_unallocated": "만료 임박한 미배정 로트",
+      "registration_expiring": "등록 만료 임박",
+      "ebrc_missing": "실현 증명서 누락",
+      "lc_shipment_date_near": "신용장 선적 기한 임박",
+      "lc_presentation_closing": "신용장 서류 제시 마감 임박",
+      "lc_amendment_pending": "신용장 조건 변경 대기 중",
+      "forward_cover_maturing": "선물환 만기 임박",
+      "incentive_not_credited": "인센티브 미입금",
+      "quotation_below_margin_floor": "견적이 최소 마진 미만",
+      "documents_incomplete": "서류 미완비",
+      "scrip_expiring": "스크립 만료 임박",
+      "incentive_unclaimed": "인센티브 미청구",
+      "proceeds_caution_risk": "규제 한도에 가까운 미회수 대금"
+    },
+    "due": {
+      "overdue": "{count, plural, other {#일 지연}}",
+      "today": "오늘 마감",
+      "upcoming": "{count, plural, other {#일 후}}"
+    },
+    "assignedTo": "담당: {name}",
+    "unassigned": "담당자 없음",
+    "snoozedUntil": "{date}까지 미룸",
+    "record": "레코드 열기",
+    "cancel": "취소",
+    "actions": {
+      "open": "열기",
+      "snooze": "미루기",
+      "assign": "배정",
+      "more": "기타 작업"
+    },
+    "snooze": {
+      "day1": "1일",
+      "days3": "3일",
+      "week1": "1주",
+      "until": "날짜 지정…",
+      "untilTitle": "미룰 기한",
+      "untilDate": "날짜",
+      "untilHint": "이 날 오전 9:00에 알림이 다시 표시됩니다.",
+      "confirm": "미루기",
+      "tooSoon": "지금부터 1시간 이상 뒤의 날짜를 선택하세요.",
+      "tooFar": "90일 이내의 날짜를 선택하세요.",
+      "invalid": "날짜를 선택하세요.",
+      "done": "{date}까지 미뤘습니다",
+      "undone": "미루기를 취소했습니다"
+    },
+    "assign": {
+      "title": "알림 배정",
+      "member": "멤버",
+      "placeholder": "멤버 선택",
+      "unassign": "배정 해제",
+      "confirm": "배정",
+      "done": "{name}님에게 배정했습니다",
+      "cleared": "배정을 해제했습니다"
+    },
+    "gone": "이 알림은 더 이상 해당되지 않습니다",
+    "forbidden": "이 역할로는 이 알림을 변경할 수 없습니다.",
+    "empty": {
+      "title": "지금은 확인할 항목이 없습니다",
+      "filtered": "이 필터와 일치하는 알림이 없습니다"
+    },
+    "more": "더 보기",
+    "card": {
+      "title": "주요 알림",
+      "viewAll": "전체 보기 ({total})",
+      "loading": "주요 알림 불러오는 중"
+    }
   }
 }

@@ -937,10 +937,46 @@
       "origin_hs_code_required": "산출표에는 제품의 HS 코드가 필요합니다. 먼저 제품에 추가하세요.",
       "origin_agreement_not_in_force": "그 협정은 적용 시작일에 효력이 없습니다.",
       "origin_validity_order": "유효 종료일은 유효 시작일보다 앞설 수 없습니다.",
-      "origin_currency_invalid": "통화 코드가 아닙니다."
+      "origin_currency_invalid": "통화 코드가 아닙니다.",
+      "origin_price_basis_not_accepted": "{agreement}은(는) {accepted} 가격을 기준으로 가치를 계산합니다. 그 기준으로 가격을 입력하세요.",
+      "origin_country_not_party": "{country}은(는) {agreement}의 당사국이 아닙니다.",
+      "origin_trading_parties_required": "{agreement}은(는) 국가마다 발효일이 다릅니다. 수출국과 수입국을 선택하세요.",
+      "origin_party_not_in_force": "{agreement}은(는) {country}에서 발효되지 않았습니다. 이 거래에는 이 협정의 특혜를 청구할 수 없습니다.",
+      "origin_agreement_not_in_force_from": "{agreement}은(는) {date}부터 유효합니다.",
+      "origin_hs_edition_changed": "HS 코드 {hs_code}이(가) {agreement}의 규정이 작성된 개정판({edition}) 이후 바뀌어 자동으로 확인할 수 없습니다. 관세사에게 이 워크시트 확인을 요청하세요.",
+      "origin_hs_edition_changed_input": "투입물 {n}: HS 코드 {hs_code}이(가) {agreement}의 규정이 작성된 개정판({edition}) 이후 바뀌어 자동으로 확인할 수 없습니다. 관세사에게 이 워크시트 확인을 요청하세요."
     },
     "confirmedBy": "{date}에 {name} 확정",
-    "useCurrency": "모든 투입물에 {currency} 사용"
+    "useCurrency": "모든 투입물에 {currency} 사용",
+    "pair": {
+      "exporting": "수출국",
+      "importing": "수입국",
+      "choose": "국가 선택",
+      "chooseAgreement": "먼저 협정을 선택하세요",
+      "validFrom": "유효 시작일",
+      "inForce": "{country}에는 {date}부터 발효",
+      "notInForce": "{agreement}은(는) {country}에서 발효되지 않았습니다.",
+      "basisOnly": "{agreement}은(는) {basis} 가격을 기준으로 가치를 계산합니다.",
+      "fobUplift": "FOB 가격에서는 가치 규정이 {pct}%p 더 엄격합니다.",
+      "basisChanged": "{agreement}에 맞춰 가격 기준을 {basis}(으)로 바꿨습니다.",
+      "useBasis": "{basis} 사용",
+      "basisWord": {
+        "EXW": "공장 인도",
+        "FOB": "본선 인도(FOB)"
+      }
+    },
+    "edition": {
+      "note": "{agreement}의 품목별 규정은 {edition} 기준으로 작성되어 있습니다. 그 이후 코드가 바뀐 제품은 관세사의 확인이 필요합니다."
+    },
+    "textile": {
+      "note": "{agreement}은(는) 제{chapter}류 제품에 가치 허용 기준을 두지 않으므로, 원산지가 아닌 모든 투입물은 {level} 변경이 필요합니다.",
+      "none": "허용 없음",
+      "level": {
+        "heading": "호",
+        "subheading": "소호",
+        "chapter": "류"
+      }
+    }
   },
   "exportControl": {
     "title": "수출 통제",

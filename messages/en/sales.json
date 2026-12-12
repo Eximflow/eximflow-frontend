@@ -1285,9 +1285,7 @@
     "open": "Open",
     "needBy": "Need by",
     "noShipDate": "No ship date",
-    "line": "Order line {n}",
     "rows": "Component rows",
-    "markReviewed": "Mark reviewed",
-    "componentFor": "Component for {sku}"
+    "markReviewed": "Mark reviewed"
   }
 }

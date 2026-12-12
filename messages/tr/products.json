@@ -937,10 +937,46 @@
       "origin_hs_code_required": "Çalışma sayfası ürünün HS kodunu gerektirir. Önce ürüne ekleyin.",
       "origin_agreement_not_in_force": "Bu anlaşma, geçerlilik başlangıç tarihinde yürürlükte değil.",
       "origin_validity_order": "Geçerlilik bitişi, geçerlilik başlangıcından önce olamaz.",
-      "origin_currency_invalid": "Bu bir para birimi kodu değil."
+      "origin_currency_invalid": "Bu bir para birimi kodu değil.",
+      "origin_price_basis_not_accepted": "{agreement}, değeri {accepted} fiyatı üzerinden ölçer. Fiyatı bu esasa göre girin.",
+      "origin_country_not_party": "{country}, {agreement} anlaşmasının tarafı değil.",
+      "origin_trading_parties_required": "{agreement}, ülkelere göre farklı tarihlerde yürürlüğe girdi. İhracatçı ve ithalatçı ülkeyi seçin.",
+      "origin_party_not_in_force": "{agreement}, {country} için yürürlükte değil. Bu ticaret için onunla tercih talep edilemez.",
+      "origin_agreement_not_in_force_from": "{agreement} {date} tarihinden itibaren yürürlüktedir.",
+      "origin_hs_edition_changed": "{hs_code} HS kodu, {agreement} kurallarının yazıldığı sürüm olan {edition} sürümünden sonra değişti; bu yüzden otomatik kontrol edilemez. Bu çalışma sayfasını bir gümrük müşavirine kontrol ettirin.",
+      "origin_hs_edition_changed_input": "Girdi {n}: {hs_code} HS kodu, {agreement} kurallarının yazıldığı sürüm olan {edition} sürümünden sonra değişti; bu yüzden otomatik kontrol edilemez. Bu çalışma sayfasını bir gümrük müşavirine kontrol ettirin."
     },
     "confirmedBy": "{date} tarihinde {name} tarafından onaylandı",
-    "useCurrency": "Tüm girdiler için {currency} kullan"
+    "useCurrency": "Tüm girdiler için {currency} kullan",
+    "pair": {
+      "exporting": "İhracatçı ülke",
+      "importing": "İthalatçı ülke",
+      "choose": "Ülke seçin",
+      "chooseAgreement": "Önce bir anlaşma seçin",
+      "validFrom": "Geçerlilik başlangıcı",
+      "inForce": "{country} için {date} tarihinden beri yürürlükte",
+      "notInForce": "{agreement}, {country} için yürürlükte değil.",
+      "basisOnly": "{agreement}, değeri {basis} fiyatı üzerinden ölçer.",
+      "fobUplift": "FOB fiyatta değer kuralları {pct} puan daha sıkıdır.",
+      "basisChanged": "{agreement} için fiyat esası {basis} olarak değiştirildi.",
+      "useBasis": "{basis} kullan",
+      "basisWord": {
+        "EXW": "fabrika teslim",
+        "FOB": "gemi üstü teslim (FOB)"
+      }
+    },
+    "edition": {
+      "note": "{agreement} anlaşmasının ürün kuralları {edition} sürümüne göre yazılmıştır. Kodu o tarihten sonra değişen ürünleri bir gümrük müşaviri kontrol etmelidir."
+    },
+    "textile": {
+      "note": "{agreement}, {chapter}. fasıl ürünlerine değer toleransı tanımaz; bu yüzden menşeli olmayan her girdinin {level} değişmesi gerekir.",
+      "none": "Tolerans yok",
+      "level": {
+        "heading": "pozisyonu",
+        "subheading": "alt pozisyonu",
+        "chapter": "faslı"
+      }
+    }
   },
   "exportControl": {
     "title": "İhracat kontrolü",

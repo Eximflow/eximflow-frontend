@@ -937,10 +937,46 @@
       "origin_hs_code_required": "La hoja necesita el código SA del producto. Añádalo primero al producto.",
       "origin_agreement_not_in_force": "Ese acuerdo no está en vigor en la fecha de inicio de validez.",
       "origin_validity_order": "La validez no puede terminar antes de empezar.",
-      "origin_currency_invalid": "Eso no es un código de moneda."
+      "origin_currency_invalid": "Eso no es un código de moneda.",
+      "origin_price_basis_not_accepted": "{agreement} mide el valor sobre el precio {accepted}. Introduce el precio con esa base.",
+      "origin_country_not_party": "{country} no es parte de {agreement}.",
+      "origin_trading_parties_required": "{agreement} entró en vigor en fechas distintas para cada país. Elige el país exportador y el importador.",
+      "origin_party_not_in_force": "{agreement} no está en vigor para {country}. No se puede reclamar una preferencia con él para este comercio.",
+      "origin_agreement_not_in_force_from": "{agreement} está en vigor desde el {date}.",
+      "origin_hs_edition_changed": "El código SA {hs_code} cambió después de {edition}, la edición en la que están escritas las reglas de {agreement}, así que no se puede comprobar automáticamente. Pide a un despachante de aduanas que revise esta hoja.",
+      "origin_hs_edition_changed_input": "Insumo {n}: el código SA {hs_code} cambió después de {edition}, la edición en la que están escritas las reglas de {agreement}, así que no se puede comprobar automáticamente. Pide a un despachante de aduanas que revise esta hoja."
     },
     "confirmedBy": "Confirmada el {date} por {name}",
-    "useCurrency": "Usar {currency} en todos los insumos"
+    "useCurrency": "Usar {currency} en todos los insumos",
+    "pair": {
+      "exporting": "País exportador",
+      "importing": "País importador",
+      "choose": "Elegir un país",
+      "chooseAgreement": "Elige primero un acuerdo",
+      "validFrom": "Válido desde",
+      "inForce": "En vigor desde el {date} para {country}",
+      "notInForce": "{agreement} no está en vigor para {country}.",
+      "basisOnly": "{agreement} mide el valor sobre el precio {basis}.",
+      "fobUplift": "Con un precio FOB, las reglas de valor son {pct} puntos más estrictas.",
+      "basisChanged": "Base del precio cambiada a {basis} para {agreement}.",
+      "useBasis": "Usar {basis}",
+      "basisWord": {
+        "EXW": "en fábrica",
+        "FOB": "franco a bordo (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Las reglas de producto de {agreement} están escritas en {edition}. Los productos cuyo código cambió desde entonces necesitan la revisión de un despachante de aduanas."
+    },
+    "textile": {
+      "note": "{agreement} no da tolerancia de valor a los productos del capítulo {chapter}, así que cada insumo no originario debe cambiar de {level}.",
+      "none": "Sin tolerancia",
+      "level": {
+        "heading": "partida",
+        "subheading": "subpartida",
+        "chapter": "capítulo"
+      }
+    }
   },
   "exportControl": {
     "title": "Control de exportación",
