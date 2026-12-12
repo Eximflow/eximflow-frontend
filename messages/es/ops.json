@@ -536,7 +536,8 @@
       "translation": "Traducción",
       "external_agents": "IA conectada",
       "onboarding_import": "Importación inicial",
-      "compliance_assist": "Ayuda de cumplimiento"
+      "compliance_assist": "Ayuda de cumplimiento",
+      "regulatory_watch": "Vigilancia regulatoria"
     }
   }
 }
