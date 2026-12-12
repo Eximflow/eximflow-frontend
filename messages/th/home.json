@@ -318,10 +318,6 @@
       "count": "{count, plural, other {รออนุมัติ # รายการ}}",
       "overDay": "รอมานานกว่าหนึ่งวัน {count}"
     },
-    "alerts": {
-      "title": "การแจ้งเตือน",
-      "empty": "ไม่มีการแจ้งเตือน"
-    },
     "rates": {
       "title": "อัตราที่ใช้",
       "line": "{currency} {rate} (ณ วันที่ {date}, {basis})",
