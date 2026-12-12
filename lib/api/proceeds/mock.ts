@@ -14,6 +14,8 @@ import type { ExportProceedsDetail, ExportProceedsPage, ExportProceedsQuery, Exp
 // --- end #353
 // --- bank view (#488) (imports)
 import type { ProceedsBankConfirmation, ProceedsBankConfirmationWrite } from "./api";
+import type { Schema } from "@/lib/api/core/typed";
+type AlertItem = Schema<"AlertItem">;
 // --- end bank view
 import { proceedsHttp } from "./http";
 
@@ -366,5 +368,27 @@ function putBankConfirmation(id: string, body: ProceedsBankConfirmationWrite, if
   const next: ProceedsBankConfirmation = { ...current, bank_status: body.bank_status, confirmed_on: body.confirmed_on, note, version: current.version + 1, updated_at: new Date().toISOString(), updated_by: cdId(67, 1) };
   bankStore.set(id, next);
   return { ...next };
+}
+/** The `proceeds_caution_risk` alerts the feed carries (BE #885): the text comes from the API; the link opens the countdown with the bill's drawer. */
+export function cautionRiskAlerts(): AlertItem[] {
+  const today = dayKey(Date.now());
+  const mk = (n: number, severity: AlertItem["severity"], severity_label: string, bill: string, days: number, customer: string): AlertItem => ({
+    key: `proceeds_caution_risk:${cdId(61, n)}`,
+    kind: "proceeds_caution_risk",
+    kind_label: "Unrealised proceeds near the regulator's limit",
+    severity,
+    severity_label,
+    title: `Proceeds of shipping bill ${bill}: further exports only against full advance payment or an irrevocable letter of credit from ${addDays(today, days)}`,
+    message: `${customer} · USD 18,355.00 not yet realised`,
+    due_on: addDays(today, days),
+    days_left: days,
+    amount: { amount: "18355.0000", currency: "USD" },
+    assignee_user_id: null,
+    assignee_name: null,
+    snoozed_until: null,
+    subject: { type: "customs_declaration", id: cdId(61, n), ref: bill, href: `/payments/realisation/countdown?declaration_id=${cdId(61, n)}` },
+    actions: [{ code: "open", label: "Open", href: `/payments/realisation/countdown?declaration_id=${cdId(61, n)}` }],
+  });
+  return [mk(1, "critical", "Critical", "4410275", 10, "Rhein Chemie Handels GmbH"), mk(2, "warning", "Warning", "4410390", 40, "Al Noor Foodstuff Trading LLC")];
 }
 // --- end bank view

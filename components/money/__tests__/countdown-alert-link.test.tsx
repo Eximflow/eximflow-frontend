@@ -7,7 +7,7 @@ import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { mockError } from "@/lib/api/core/mock";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
-import { proceedsMock, resetBankConfirmations } from "@/lib/api/proceeds/mock";
+import { cautionRiskAlerts, proceedsMock, resetBankConfirmations } from "@/lib/api/proceeds/mock";
 import { dayKey } from "@/lib/dates";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { CountdownScreen } from "../proceeds/countdown-screen";
@@ -81,5 +81,25 @@ describe("deep link", () => {
     expect(await within(drawer).findByText("This record is no longer available.")).toBeTruthy();
     // The list behind it still works.
     expect((await screen.findAllByText("4410275")).length).toBeGreaterThan(0);
+  });
+});
+
+describe("caution-risk alert", () => {
+  it("ac6_feed_renders_caution_alert: the alert's text, severities and link open the countdown on that bill", async () => {
+    const alerts = cautionRiskAlerts();
+    expect(alerts.map((a) => a.severity)).toEqual(["critical", "warning"]);
+    for (const a of alerts) {
+      expect(a.kind).toBe("proceeds_caution_risk");
+      expect(a.title).toMatch(/^Proceeds of shipping bill \d+: /);
+      expect(a.message).toMatch(/not yet realised$/);
+      expect(a.actions[0].href).toBe(a.subject.href);
+      expect(new URL(a.subject.href, "http://x").pathname).toBe("/payments/realisation/countdown");
+    }
+    // Following the first alert's link opens that bill's drawer.
+    const link = new URL(alerts[0].subject.href, "http://x");
+    setSearch(link.searchParams);
+    renderWithProviders(<CountdownScreen />);
+    const drawer = await screen.findByRole("dialog");
+    expect(await within(drawer).findByText("Shipping bill 4410275 details")).toBeTruthy();
   });
 });
