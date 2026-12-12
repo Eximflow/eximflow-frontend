@@ -201,6 +201,7 @@
   "noMatchesBody": "Thay đổi hoặc xóa bộ lọc để xem thêm.",
   "noAccessTitle": "Bạn không có quyền truy cập mục này",
   "noAccessGeneric": "Vai trò của bạn không bao gồm mục này.",
+  "noAccessCosts": "Vai trò của bạn không xem được chi phí và biên lợi nhuận.",
   "noAccessNamed": "Vai trò của bạn không thể {verb} {what}.",
   "verbSee": "xem",
   "verbApprove": "phê duyệt",

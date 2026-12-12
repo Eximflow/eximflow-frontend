@@ -26,12 +26,6 @@
     "posted": "مُرحَّل",
     "reversed": "مُعكوس"
   },
-  "qc": {
-    "pending": "بانتظار مراقبة الجودة",
-    "passed": "مُفرج عنه",
-    "failed": "لم يجتز مراقبة الجودة",
-    "on_hold": "معلّق"
-  },
   "expiry": {
     "none": "بلا انتهاء صلاحية",
     "ok": "تنتهي {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "كل النتائج ضمن المواصفات",
     "verdictFail": "بعض النتائج خارج المواصفات",
     "verdictIncomplete": "نتائج ناقصة"
-  },
-  "inspection": {
-    "passed": "ناجح",
-    "failed": "راسب",
-    "conditional": "مشروط"
   },
   "guards": {
     "archived": "أمر الشراء هذا مؤرشف. استعده لتتمكن من تغييره.",
@@ -124,9 +113,7 @@
     "insufficient_stock": "المتاح في هذه الدفعة {available} {unit} فقط.",
     "lot_allocated": "{reserved} محجوزة من هذه الدفعة. ألغِ الحجوزات أولًا.",
     "subject_unknown": "اختر أمر بيع أو شحنة مفتوحة.",
-    "agency_required": "سمِّ جهة الفحص.",
     "date_future": "لا يمكن أن يكون التاريخ في المستقبل.",
-    "lots_required": "اختر دفعة واحدة على الأقل.",
     "has_dependents": "ما زالت سجلات أخرى تستخدم هذا السجل.",
     "supplier_not_invited": "لم يُطلب من هذا المورّد تقديم عرض.",
     "exceeds_purchase_order": "هذا أكثر من المتبقي للدفع ({left}).",
@@ -136,7 +123,16 @@
     "over_allocation": "يحتاج البند إلى {needed} {unit}، وقد حُجز {allocated} {unit} بالفعل.",
     "hold_reason": "اذكر سبب تعليق الدفعة.",
     "order_not_open": "لا يُحجز المخزون إلا للأوامر المفتوحة، لا المشحونة أو المغلقة أو الملغاة.",
-    "product_mismatch": "هذه الدفعة لمنتج مختلف عن منتج البند."
+    "product_mismatch": "هذه الدفعة لمنتج مختلف عن منتج البند.",
+    "concession_reason_required": "قبول بضاعة لم تجتز الفحص يتطلب سببًا.",
+    "inspection_no_results": "أدخل النتائج قبل إنهاء الفحص.",
+    "results_need_review": "ما زالت بعض النتائج المأخوذة من مستند تحتاج إلى مراجعة شخص قبل إنهاء الفحص.",
+    "inspection_closed": "هذا الفحص مكتمل أو ملغى ولا يمكن تغييره.",
+    "spec_none_on_date": "لا توجد مواصفات لهذا المنتج سارية في تاريخ الفحص.",
+    "spec_choose": "تسري عدة درجات في هذا التاريخ. اختر المواصفات.",
+    "parameter_unknown": "توجد نتيجة لمعامل ليس في نسخة المواصفات هذه. أعد فتح النموذج وحاول مرة أخرى.",
+    "inspection_spec_change": "لا يمكن تغيير المواصفات إلا ما دامت لم تُدخل أي نتائج.",
+    "quantity_unit": "أدخل الكمية مع وحدتها."
   },
   "common": {
     "cancel": "إلغاء",
@@ -572,19 +568,56 @@
   },
   "inspect": {
     "title": "سجّل فحصًا",
-    "description": "تحدد النتيجة حالة مراقبة الجودة لكل دفعة.",
+    "description": "أدخل ما أظهره الاختبار. يحكم النظام على كل نتيجة وفق المواصفات.",
     "agency": "جهة الفحص",
     "date": "تاريخ الفحص",
-    "lots": "الدفعات",
-    "result": "النتيجة",
-    "sets": "تصبح الدفعات: {status}",
-    "report": "أضف تقرير الفحص",
-    "reportHint": "PDF أو صورة",
-    "reportLabel": "تقرير الفحص · {agency}",
     "notes": "ملاحظات",
     "confirm": "احفظ الفحص",
-    "done": "تم حفظ {ref} · الدفعات {status}",
-    "agencyPlaceholder": "SGS، Intertek، Bureau Veritas…"
+    "agencyPlaceholder": "SGS، Intertek، Bureau Veritas…",
+    "lot": "التشغيلة",
+    "type": "نوع الفحص",
+    "types": {
+      "incoming": "بضاعة واردة",
+      "pre_shipment": "قبل الشحن",
+      "production": "الإنتاج",
+      "retest": "إعادة اختبار"
+    },
+    "spec": "المواصفات",
+    "specInForce": "النسخة السارية في تاريخ الفحص",
+    "specVersion": "{grade} · النسخة {revision}",
+    "inspector": "المفتش",
+    "sample": "مرجع العيّنة",
+    "quantity": "الكمية المختبَرة",
+    "results": "النتائج",
+    "resultsHint": "اترك المعامل فارغًا إن لم يُختبر.",
+    "limit": "الحد",
+    "resultFor": "نتيجة {name}",
+    "remarksFor": "ملاحظات {name}",
+    "noSpec": "لا توجد مواصفات لهذا المنتج سارية في ذلك التاريخ. أضف مواصفات ضمن مواصفات المنتج.",
+    "chooseSpec": "تسري عدة درجات في هذا التاريخ. اختر المواصفات.",
+    "saved": "حُفظ {ref} · {outcome}",
+    "open": "فتح",
+    "outcome": "الخلاصة",
+    "complete": "إنهاء الفحص",
+    "completeHint": "الإنهاء يقفل النتائج.",
+    "completed": "اكتمل {ref}",
+    "saveResults": "حفظ النتائج",
+    "resultsSaved": "حُفظت النتائج",
+    "disposition": "القرار بشأن البضاعة",
+    "dispositions": {
+      "accepted": "مقبولة",
+      "rejected": "مرفوضة",
+      "on_hold": "معلّقة"
+    },
+    "dispositionReason": "السبب",
+    "concessionHint": "قبول بضاعة لم تجتز الفحص يتطلب سببًا (استثناء).",
+    "saveDisposition": "حفظ القرار",
+    "dispositionSaved": "حُفظ القرار",
+    "needsReview": "تحتاج إلى مراجعة",
+    "notTested": "لم يُختبر",
+    "close": "إغلاق",
+    "reportOnly": "للإبلاغ فقط",
+    "openRef": "فتح {ref}"
   },
   "coaScreen": {
     "title": "شهادة التحليل · {lot}",

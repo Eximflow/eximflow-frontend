@@ -1,7 +1,6 @@
 {
   "_generate": "Run the three smokes (docs/build/HTTP_SMOKE.md, CI section), then: node scripts/smoke-compare.mjs --init smoke-owner.json docs/build/smoke-baseline.json demo_owner && node scripts/smoke-compare.mjs --init smoke-writes.json docs/build/smoke-baseline.json demo_owner && node scripts/smoke-compare.mjs --init smoke-viewer.json docs/build/smoke-baseline.json demo_viewer",
   "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
-  "_seed_432": "/purchasing/orders/[id]/preview (demo_owner: POST /documents/generate/preview is blocked, status 0, and the screen shows its error state; demo_viewer: the same call answers 403 or is blocked (status 0) from run to run, so both are listed) and /price-lists/[id] (demo_viewer: GET /products and /products/{id}/packings answer 403): the backend seed gave these routes samples and these calls still fail; tracked in FE #432, remove these entries with its fix.",
   "_origin_worksheets": "/products/[id]/origin/[worksheetId] (demo_owner, demo_viewer): new in FE #43; the demo seed has no origin worksheets, so the smoke opens a sample id and get_origin_worksheet answers a handled 404.",
   "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route.",
   "_portal_me": "/portal, /portal/purchase-orders/[id], /portal/shipments/[id] (demo_owner, demo_viewer): backend #834 (BE #182) added GET /portal/me for outside people; the smoke signs in as staff, so it answers 403 instead of the old 404. Expected until the smoke signs in as a portal person.",
@@ -125,10 +124,6 @@
     "/purchasing/job-work/[id]": [
       "@skipped"
     ],
-    "/purchasing/orders/[id]/preview": [
-      "POST /api/v1/documents/generate/preview 0",
-      "@error"
-    ],
     "/reports/dashboards/[id]": [
       "GET /api/v1/dashboards/{id} 404"
     ],
@@ -246,10 +241,6 @@
       "GET /api/v1/portal/me 403",
       "GET /api/v1/portal/shipments/{id} 404"
     ],
-    "/price-lists/[id]": [
-      "GET /api/v1/products 403",
-      "GET /api/v1/products/{id}/packings 403"
-    ],
     "/products/[id]": [
       "GET /api/v1/products/{id}/dangerous-goods 404"
     ],
@@ -283,11 +274,6 @@
     ],
     "/purchasing/job-work/[id]": [
       "@skipped"
-    ],
-    "/purchasing/orders/[id]/preview": [
-      "POST /api/v1/documents/generate/preview 0",
-      "POST /api/v1/documents/generate/preview 403",
-      "@error"
     ],
     "/reports/dashboards/[id]": [
       "GET /api/v1/dashboards/{id} 404"

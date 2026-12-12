@@ -52,6 +52,14 @@ export function usePermissions(): { permissions: readonly Permission[]; role: Ro
   return { permissions: (me.data?.permissions ?? []) as readonly Permission[], role: (me.data?.role as Role | undefined) ?? null, ready: me.isSuccess };
 }
 
+/**
+ * Whether this person may ask for archived records (`?include_archived=true`): owners and admins (`records:archived`).
+ * The backend answers 403 to anyone else, so never send the flag without it (FE #432).
+ */
+export function useCanSeeArchived(): boolean {
+  return usePermission("records:archived");
+}
+
 /** Whether the signed-in person holds a permission (all of them, for an array). */
 export function usePermission(permission: Permission | readonly Permission[]): boolean {
   const { permissions } = usePermissions();

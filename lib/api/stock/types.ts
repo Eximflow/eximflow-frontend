@@ -1,7 +1,7 @@
 /**
  * Goods receipts, stock, lots, allocations, inspections and certificates of analysis (GRN-01, STK-01…03,
- * QC-01, QC-02). Receipts, lots, stock reads and lot writes are the backend's schema types; inspections are still
- * hand-written and MOCK (a follow-up ticket moves them). Quantities are decimal strings with a unit.
+ * QC-01, QC-02). Receipts, lots, stock reads, lot writes and inspections are the backend's schema types (only the
+ * transitional CoA results are hand-written until QC-02). Quantities are decimal strings with a unit.
  */
 import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
@@ -36,8 +36,6 @@ export interface ReceiptLineForm {
   expiry_date?: string | null;
 }
 
-export type QcStatus = "pending" | "passed" | "failed" | "on_hold";
-
 /** A test result against a product specification (QC-02). */
 export interface CoaResult {
   spec_id: string;
@@ -71,30 +69,25 @@ export type FefoSuggestion = Schema<"FefoSuggestion">;
 /** `GET /stock/fefo-suggestion` query: what to take, of which product, from where. */
 export type FefoQuery = QueryOf<"/stock/fefo-suggestion">;
 
-export type InspectionResult = "passed" | "failed" | "conditional";
-
-export interface Inspection {
-  id: string;
-  ref: string;
-  agency: string;
-  inspected_on: string;
-  lot_ids: string[];
-  lot_nos: string[];
-  result: InspectionResult;
-  report_document_id: string | null;
-  notes: string | null;
-  version: number;
-  created_at: string;
-}
-
-export interface InspectionCreate {
-  agency: string;
-  inspected_on: string;
-  lot_ids: string[];
-  result: InspectionResult;
-  report_document_id?: string | null;
-  notes?: string | null;
-}
+/**
+ * Quality checks (QC-01, ADR 0135) are the backend's shapes. The person enters the results; the backend judges each
+ * result and the inspection (`outcome`, `outcome_label`), so there is no pass/fail input. A lot's `status` is availability.
+ */
+export type InspectionType = Schema<"InspectionType">;
+export type InspectionStatus = Schema<"InspectionStatus">;
+export type InspectionOutcome = Schema<"InspectionOutcome">;
+export type Disposition = Schema<"Disposition">;
+export type ResultOutcome = Schema<"ResultOutcome">;
+export type ResultsSource = Schema<"ResultsSource">;
+/** The list row (`GET /inspections`) and the full record (`GET /inspections/{id}`: header, one result per spec parameter). */
+export type InspectionSummary = Schema<"InspectionSummary">;
+export type Inspection = Schema<"InspectionRead">;
+export type InspectionResultRead = Schema<"ResultRead">;
+export type InspectionResultIn = Schema<"ResultIn">;
+export type InspectionCreate = Schema<"InspectionCreate">;
+export type InspectionUpdate = Schema<"InspectionUpdate">;
+/** `GET /inspections` query: status, outcome, product_id, spec_id, lot_id, purchase_order_id, … cursor, limit. */
+export type InspectionQuery = QueryOf<"/inspections">;
 
 export interface Page<T> {
   items: T[];

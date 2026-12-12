@@ -3,6 +3,7 @@
 /** TanStack Query hooks for origin worksheets (ORG-01). */
 import { useQuery } from "@tanstack/react-query";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
+import { useCanSeeArchived } from "@/lib/permissions";
 import { originApi, originKeys } from "./index";
 import type { OriginAgreement, OriginWorksheet, OriginWorksheetCreate, OriginWorksheetUpdate } from "./types";
 
@@ -13,7 +14,8 @@ export function useOriginAgreements() {
 
 /** A product's worksheets, newest first, archived versions included (the tab shows the history). */
 export function useOriginWorksheets(productId: string | null | undefined) {
-  const q = { include_archived: true, limit: 100 };
+  const canSeeArchived = useCanSeeArchived();
+  const q = { ...(canSeeArchived ? { include_archived: true } : {}), limit: 100 };
   return useQuery({ queryKey: originKeys.list(productId ?? "", q), queryFn: ({ signal }) => originApi().list(productId!, q, signal), enabled: !!productId });
 }
 

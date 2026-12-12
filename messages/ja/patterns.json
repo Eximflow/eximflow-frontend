@@ -201,6 +201,7 @@
     "noMatchesBody": "絞り込みを変更するか解除すると、より多くの項目が表示されます。",
     "noAccessTitle": "この内容を閲覧する権限がありません",
     "noAccessGeneric": "お使いの役割には、この内容は含まれていません。",
+    "noAccessCosts": "お使いの役割では原価とマージンは表示できません。",
     "noAccessNamed": "お使いの役割では{what}を{verb}できません。",
     "verbSee": "閲覧",
     "verbApprove": "承認",

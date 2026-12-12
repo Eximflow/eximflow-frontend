@@ -15,6 +15,7 @@ import { Section, useApiErrorText, useLooseT, usePermSet } from "@/components/pr
 import { ExpiryText, LotStatusPill, Qty, qtyText } from "./common";
 import { AllocateDialog } from "./allocate-dialog";
 import { InspectionDialog } from "./inspection-dialog";
+import { InspectionDetailDialog } from "./inspection-detail-dialog";
 
 export function LotScreen({ id }: { id: string }) {
   const t = useT("purchasing");
@@ -26,7 +27,7 @@ export function LotScreen({ id }: { id: string }) {
   const coaData = useLotCoa(id);
   const inspections = useInspections(id);
   const specs = useProductSpecs(l?.product_id ?? null);
-  const [dialog, setDialog] = useState<null | "allocate" | "inspect" | { to: "available" | "on_hold" } | { release: string }>(null);
+  const [dialog, setDialog] = useState<null | "allocate" | "inspect" | { open: string } | { to: "available" | "on_hold" } | { release: string }>(null);
   useBreadcrumb(l ? `${l.ref} · ${l.product_sku ?? ""}` : null);
 
   if (!l) return <RecordPage screen="STK-02" noun={t("lot.noun")} loading={lot.isLoading} error={lot.error} onRetry={() => void lot.refetch()} back={{ label: t("stock.title"), href: "/stock?by=lot" }} header={{ ref: "", title: "" }} tabs={[]} />;
@@ -188,13 +189,16 @@ export function LotScreen({ id }: { id: string }) {
                           <span className="flex flex-col">
                             <span className="flex items-center gap-2">
                               <span className="mono text-[13px] text-ink">{i.ref}</span>
-                              <StatusText tone={i.result === "passed" ? "ok" : i.result === "failed" ? "block" : "warn"}>{lt(`inspection.${i.result}`)}</StatusText>
+                              <StatusText tone={i.outcome === "pass" ? "ok" : i.outcome === "fail" ? "block" : "warn"}>{i.outcome_label}</StatusText>
                             </span>
                             <span className="text-[12.5px] text-ink-4">
-                              {i.agency} · <DateText value={i.inspected_on} /> · {i.lot_nos.join(", ")}
+                              {i.status_label}
+                              {i.disposition ? ` · ${lt(`inspect.dispositions.${i.disposition}`)}` : ""} · <DateText value={i.inspected_on} />
                             </span>
                           </span>
-                          {i.notes && <span className="max-w-md text-[12.5px] text-ink-3">{i.notes}</span>}
+                          <Button size="sm" variant="ghost" aria-label={t("inspect.openRef", { ref: i.ref })} onClick={() => setDialog({ open: i.id })}>
+                            {t("inspect.open")}
+                          </Button>
                         </li>
                       ))}
                     </ul>
@@ -243,7 +247,8 @@ export function LotScreen({ id }: { id: string }) {
         }}
       />
       {dialog === "allocate" && <AllocateDialog lotId={id} productId={l.product_id} onClose={() => setDialog(null)} />}
-      {dialog === "inspect" && <InspectionDialog lotIds={[id]} onClose={() => setDialog(null)} />}
+      {dialog === "inspect" && <InspectionDialog lotId={id} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === "object" && "open" in dialog && <InspectionDetailDialog id={dialog.open} onClose={() => setDialog(null)} />}
       {dialog && typeof dialog === "object" && "to" in dialog && <StatusDialog lot={l} to={dialog.to} onClose={() => setDialog(null)} />}
       {dialog && typeof dialog === "object" && "release" in dialog && <ReleaseDialog lot={l} allocationId={dialog.release} onClose={() => setDialog(null)} />}
     </>
