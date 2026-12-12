@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Kode HS yang valid tidak ditemukan",
         "hs_suggest_unavailable": "Saran kode HS tidak tersedia saat ini",
         "registration_type_unknown": "Jenis registrasi tidak dikenali untuk negara ini",
-        "registration_invalid": "Ditemukan, tetapi nomornya gagal pemeriksaan negara"
+        "registration_invalid": "Ditemukan, tetapi nomornya gagal pemeriksaan negara",
+        "port_timezone_unknown": "Dilewati: zona waktu pelabuhan tidak diketahui",
+        "ambiguous_date": "Dilewati: tanggal bisa dibaca lebih dari satu cara",
+        "no_shipment_line": "Tidak ada baris kargo yang cocok: pilih sendiri",
+        "un_number_unknown": "Nomor UN tidak ada di daftar barang berbahaya",
+        "document_type_unknown": "Jenis dokumen tidak dikenali"
       },
       "source": {
         "description": "Pilih dari apa penyusunan dibuat. Hanya kolom kosong yang diisi, dan tidak ada yang disimpan sampai Anda menyimpan formulir.",
@@ -379,7 +384,28 @@
       "viewer": "Pengamat"
     },
     "record": "Referensi atau nama",
-    "recordHint": "Ketik referensi seperti EXP-0418 atau nama"
+    "recordHint": "Ketik referensi seperti EXP-0418 atau nama",
+    "packageGroup": {
+      "standard": "Standar",
+      "custom": "Jenis kemasan Anda"
+    },
+    "packageArchived": "Jenis kemasan yang diarsipkan",
+    "packageTooLong": "Terlalu panjang untuk dipakai di data",
+    "place": {
+      "placeholder": "Cari tempat, atau ketik sendiri",
+      "empty": "Tempat tidak ditemukan",
+      "error": "Pencarian tempat gagal. Anda tetap bisa mengetik tempatnya.",
+      "groupCustom": "Tempat Anda",
+      "groupUnlocode": "Lokasi UN/LOCODE",
+      "use": "Pakai \"{text}\"",
+      "kind": {
+        "icd": "Depo kontainer darat",
+        "cfs": "Container freight station (CFS)",
+        "terminal": "Terminal atau dermaga pribadi",
+        "warehouse": "Gudang berikat",
+        "border": "Pos perbatasan darat"
+      }
+    }
   },
   "chart": {
     "category": "Kategori",

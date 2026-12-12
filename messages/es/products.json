@@ -423,7 +423,10 @@
     "create": "Añadir embalaje",
     "saved": "Se guardó {name}",
     "created": "Se añadió {name}",
-    "conflict": "Otra persona modificó este embalaje. Ciérralo y vuelve a abrirlo para ver su versión."
+    "conflict": "Otra persona modificó este embalaje. Ciérralo y vuelve a abrirlo para ver su versión.",
+    "fromType": "Se rellenará desde {name} al guardar: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "tamaño {size} cm"
   },
   "plan": {
     "title": "Planificar una cantidad",
@@ -461,7 +464,6 @@
     "addTitle": "Datos de mercancía peligrosa",
     "editTitle": "Editar datos de mercancía peligrosa",
     "formHint": "Como en la sección 14 de la ficha de datos de seguridad.",
-    "readSds": "Leer de la FDS",
     "psn": "Designación oficial de transporte",
     "pickClass": "Elige una clase",
     "pgNone": "Ninguno",

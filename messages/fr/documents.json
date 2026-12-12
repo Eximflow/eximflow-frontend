@@ -1144,9 +1144,17 @@
       "byHand": "Ce modèle est écrit à la main : modifiez ses formulations dans la source ci-dessous, ou mettez-le en page avec des blocs.",
       "edited": "La source a été modifiée à la main après l’enregistrement par le concepteur : modifiez-la ci-dessous, ou rouvrez la mise en page.",
       "standard": "Ce modèle est la mise en page standard EximFlow : modifiez ses formulations dans la source ci-dessous, ou mettez-le en page avec des blocs.",
-      "empty": "Écrivez le modèle ci-dessous, ou mettez la page en forme avec des blocs."
+      "empty": "Écrivez le modèle ci-dessous, ou mettez la page en forme avec des blocs.",
+      "legacy": "Ce modèle a été mis en page avec l’ancien concepteur. Ouvrez-le dans le concepteur pour le convertir en modèle du concepteur."
     },
-    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat."
+    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat.",
+    "designed": "Conçu",
+    "handEdit": {
+      "title": "Remplacer la mise en page par vos modifications ?",
+      "body": "Ce modèle a été mis en page dans le concepteur. Enregistrer une source écrite à la main supprime cette mise en page ; le concepteur proposera alors de repartir des blocs standard.",
+      "confirm": "Enregistrer et supprimer la mise en page"
+    },
+    "sourceChangedElsewhere": "Ce modèle a été modifié ailleurs après son ouverture. Vos modifications de la source sont conservées ; l’enregistrement peut demander de recharger d’abord."
   },
   "variants": {
     "title": "Variantes acheteurs",
@@ -1418,7 +1426,19 @@
       "keepSource": "Garder la source et revenir",
       "footnote": "Rien ne change tant que vous n’enregistrez pas. Les paramètres du modèle conservent l’éditeur de source pour les formulations que le concepteur ne peut pas exprimer."
     },
-    "saveShort": "Enregistrer"
+    "saveShort": "Enregistrer",
+    "convert": {
+      "note": "Ce modèle a été enregistré avec l’ancien concepteur, sa mise en page étant stockée dans la source. Convertissez-le en modèle du concepteur pour conserver la mise en page comme données.",
+      "action": "Convertir en modèle du concepteur"
+    },
+    "unknown": {
+      "badge": "Plus disponible",
+      "hint": "EximFlow n’imprime plus cette valeur. Elle est retirée à l’enregistrement.",
+      "status": "{count, plural, one {# valeur n’est plus disponible et sera retirée} other {# valeurs ne sont plus disponibles et seront retirées}} à l’enregistrement",
+      "confirmTitle": "Retirer les valeurs qui ne sont plus disponibles ?",
+      "confirmBody": "Ces valeurs ne peuvent plus être imprimées et sont retirées de la mise en page à l’enregistrement : {names}.",
+      "confirm": "Retirer et enregistrer"
+    }
   },
   "origin": {
     "title": "Certificats d'origine",

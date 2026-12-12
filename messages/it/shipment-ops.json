@@ -704,7 +704,6 @@
     "titleFor": "Packing list · {ref}"
   },
   "ai": {
-    "readConfirmation": "Compila dalla conferma",
     "readContainer": "Leggi l'ordine di rilascio",
     "readTicket": "Leggi il biglietto della pesa",
     "readBlDraft": "Leggi la bozza B/L",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Rivedi",
     "revised": "Packing list tornata in bozza",
     "revisedBecause": "Rivista: {reason}",
+    "draftRows": "Suggerito dall'IA: {count, plural, one {# riga aggiunta} other {# righe aggiunte}}. Controlla la riga di merce di ciascuna, poi salva.",
     "finalTitle": "Definitiva · revisione {revision}",
     "finalBody": "Il documento packing list è stato redatto da questa versione. Lo riveda con una motivazione per modificarlo.",
     "newTitle": "Una nuova packing list",

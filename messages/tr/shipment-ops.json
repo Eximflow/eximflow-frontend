@@ -704,7 +704,6 @@
     "titleFor": "Çeki listesi · {ref}"
   },
   "ai": {
-    "readConfirmation": "Onaydan doldur",
     "readContainer": "Serbest bırakma emrini oku",
     "readTicket": "Kantar fişini oku",
     "readBlDraft": "BL taslağını oku",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Revize et",
     "revised": "Çeki listesi taslağa döndü",
     "revisedBecause": "Revize edildi: {reason}",
+    "draftRows": "Yapay zekâ önerisi: {count, plural, one {# satır eklendi} other {# satır eklendi}}. Her satırdaki yük satırını kontrol edin, sonra kaydedin.",
     "finalTitle": "Kesinleşti · revizyon {revision}",
     "finalBody": "Çeki listesi belgesi bu sürümden taslak olarak hazırlandı. Değiştirmek için bir nedenle revize edin.",
     "newTitle": "Yeni bir çeki listesi",

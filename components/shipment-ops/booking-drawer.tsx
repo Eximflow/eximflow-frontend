@@ -18,8 +18,12 @@ import {
   type BookingCreate,
   type BookingFormErrors,
 } from "@/lib/api/bookings";
-import { DraftWithAiButton } from "@/components/ai";
+import { FormDraftButton } from "@/components/ai";
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { useUiT } from "@/components/ui/i18n";
 import { Button, Callout, Combobox, DateTimeInput, Dialog, Drawer, Flag, NumberInput, PartyPicker, RadioGroup, TextInput, Textarea, useToast } from "@/components/ui";
+import { applyBookingDraft, bookingDraftCurrent, bookingOutcomeNormaliser, stillSuggestedBooking } from "./draft-adapters";
 import { cutoffLabel, errorCode, useOpsErrorText, useOpsT, useOpsWrite, type OpsT } from "./shared";
 
 export type BookingDrawerMode = "create" | "confirm" | "edit";
@@ -68,9 +72,12 @@ function errorFor(t: OpsT, code: string | undefined): string | undefined {
 
 export function BookingDrawer({ facts, booking, mode, onClose }: { facts: ShipmentFacts; booking: Booking | null; mode: BookingDrawerMode; onClose: () => void }) {
   const t = useOpsT();
+  const ui = useUiT();
   const toast = useToast();
   const errorText = useOpsErrorText();
   const write = useOpsWrite(facts);
+  const outcome = useDraftOutcome(bookingOutcomeNormaliser);
+  const [drafted, setDrafted] = useState<DraftField[]>([]);
   const create = useCreateBooking(facts.id);
   const confirm = useConfirmBooking(facts.id);
   const update = useUpdateBooking(facts.id);
@@ -104,6 +111,7 @@ export function BookingDrawer({ facts, booking, mode, onClose }: { facts: Shipme
         return update.mutateAsync({ bookingId: booking!.id, body: bookingPatch(booking!, v as never), opts: { ifMatch } });
       });
       if (done) {
+        outcome.saved(v);
         toast(mode === "create" ? t("bookingForm.created") : mode === "confirm" ? t("bookingForm.confirmed", { number: v.booking_number ?? "" }) : t("bookingForm.saved"), { tone: "ok" });
         onClose();
       }
@@ -128,20 +136,19 @@ export function BookingDrawer({ facts, booking, mode, onClose }: { facts: Shipme
       description={facts.ref}
       actions={
         mode !== "edit" ? (
-          <DraftWithAiButton
-            formKind="booking_confirmation"
-            feature="document_reading"
+          <FormDraftButton
+            kind="shipment_booking"
             subject={{ type: "shipment", id: facts.id }}
-            current={v as Record<string, unknown>}
+            outcome={outcome}
             size="sm"
-            label={t("ai.readConfirmation")}
-            onApply={(vals) =>
-              setV((p) => {
-                const next: Values = { ...p };
-                for (const [k, x] of Object.entries(vals)) (next as Record<string, unknown>)[k] = k.startsWith("free_days") ? Number(x) : x;
-                return next;
-              })
-            }
+            className="max-md:min-h-11"
+            current={() => bookingDraftCurrent(v)}
+            apply={(picked) => {
+              const r = applyBookingDraft(picked);
+              setV((p) => ({ ...p, ...r.patch }));
+              setDrafted((prev) => [...prev.filter((x) => !r.applied.some((a) => a.path === x.path)), ...r.applied]);
+              return r.applied;
+            }}
           />
         ) : undefined
       }
@@ -170,6 +177,11 @@ export function BookingDrawer({ facts, booking, mode, onClose }: { facts: Shipme
           }
         }}
       >
+        {stillSuggestedBooking(drafted, v).length > 0 && (
+          <p data-testid="booking-draft-suggested" className="m-0 text-[12.5px] text-ink-3">
+            {ui("ai.suggestedValue", { value: stillSuggestedBooking(drafted, v).map((f) => f.label).join(", ") })}
+          </p>
+        )}
         {server.dead && (
           <Callout tone="block" title={t("errors.booking_cancelled")}>
             {t("bookingForm.recordNew")}

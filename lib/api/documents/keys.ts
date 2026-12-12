@@ -21,6 +21,8 @@ export const documentsKeys = {
   part: (id: string, part: DocumentPart, params?: Record<string, unknown>) => (params ? ["documents", "detail", id, part, params] : ["documents", "detail", id, part]) as readonly unknown[],
   preview: (req: GenerateRequest) => ["documents", "preview", req] as const,
   types: ["document-types"] as const,
+  /** Outside `templates.all` on purpose: saving a template must not refetch what only a release changes. */
+  templateLayoutSchema: ["document-template-layout-schema"] as const,
   canonicalFields: ["canonical-fields"] as const,
   thresholds: ["extraction", "thresholds"] as const,
 

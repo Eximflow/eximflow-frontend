@@ -6,9 +6,10 @@ import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
+import { addDays, dayKey } from "@/lib/dates";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration";
+type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements";
 
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
@@ -159,6 +160,81 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
     ],
   },
   // --- end 260
+  // --- 261 shipment_booking, packing_list, product_dg, party_document_requirements (the totals, marine pollutant, level, stage, provider and conditions are never offered)
+  {
+    kind: "shipment_booking",
+    label: "Shipment booking",
+    fields: [
+      { path: "booking_number", label: "Booking number" },
+      { path: "booking_request_ref", label: "Booking request reference" },
+      { path: "vessel_name", label: "Vessel" },
+      { path: "vessel_imo", label: "IMO number" },
+      { path: "voyage_no", label: "Voyage" },
+      { path: "service_code", label: "Service" },
+      { path: "etd", label: "ETD" },
+      { path: "eta", label: "ETA" },
+      { path: "si_cutoff", label: "SI cut-off" },
+      { path: "vgm_cutoff", label: "VGM cut-off" },
+      { path: "doc_cutoff", label: "Document cut-off" },
+      { path: "cy_cutoff", label: "CY cut-off" },
+      { path: "dg_cutoff", label: "DG cut-off" },
+      { path: "empty_pickup_depot", label: "Empty pick-up depot" },
+      { path: "free_days_origin", label: "Free days at origin" },
+      { path: "free_days_destination", label: "Free days at destination" },
+      { path: "carrier_id", label: "Carrier" },
+      { path: "forwarder_id", label: "Forwarder" },
+    ],
+  },
+  {
+    kind: "packing_list",
+    label: "Packing list",
+    fields: [
+      { path: "packages.*.shipment_line_id", label: "Shipment line" },
+      { path: "packages.*.package_from", label: "Packages from" },
+      { path: "packages.*.package_to", label: "Packages to" },
+      { path: "packages.*.package_type", label: "Package type" },
+      { path: "packages.*.marks", label: "Marks" },
+      { path: "packages.*.batch", label: "Batch" },
+      { path: "packages.*.quantity_per_package", label: "Quantity per package" },
+      { path: "packages.*.quantity_unit", label: "Quantity unit" },
+      { path: "packages.*.net_weight_per_package", label: "Net weight per package" },
+      { path: "packages.*.gross_weight_per_package", label: "Gross weight per package" },
+      { path: "packages.*.weight_unit", label: "Weight unit" },
+      { path: "packages.*.length", label: "Length" },
+      { path: "packages.*.width", label: "Width" },
+      { path: "packages.*.height", label: "Height" },
+      { path: "packages.*.dimension_unit", label: "Dimension unit" },
+      { path: "shipping_marks", label: "Shipping marks" },
+    ],
+  },
+  {
+    kind: "product_dg",
+    label: "Dangerous goods",
+    fields: [
+      { path: "un_number", label: "UN number" },
+      { path: "proper_shipping_name", label: "Proper shipping name" },
+      { path: "imdg_class", label: "IMDG class" },
+      { path: "subsidiary_risks.*", label: "Subsidiary risk" },
+      { path: "packing_group", label: "Packing group" },
+      { path: "flash_point_c", label: "Flash point (\u00b0C)" },
+      { path: "ems", label: "EmS" },
+    ],
+  },
+  {
+    kind: "party_document_requirements",
+    label: "Document requirement",
+    fields: [
+      { path: "document_type_code", label: "Document" },
+      { path: "originals", label: "Originals" },
+      { path: "copies", label: "Copies" },
+      { path: "legalisation", label: "Legalisation" },
+      { path: "wording", label: "Required wording" },
+      { path: "labelling", label: "Labelling" },
+      { path: "lead_time_days", label: "Lead time (days)" },
+      { path: "notes", label: "Notes" },
+    ],
+  },
+  // --- end 261
 ];
 
 type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
@@ -269,6 +345,64 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     missing: [{ path: "valid_to", label: "Valid to", reason: "not_stated" }],
   },
   // --- end 260
+  // --- 261 synthetic. Cut-offs are UTC (the server read them in the port's zone: Nhava Sheva is +05:30). The packing rows
+  // disagree with the total the source states (600 kg); the editor computes its own totals. A packing row's shipment line is
+  // filled from the subject shipment by the handler (row 0 only: row 1 has none). A flash point in \u00b0F arrives converted.
+  shipment_booking: {
+    fields: [
+      f("booking_number", "Booking number", "4471209", 0.98, "Booking 4471209"),
+      f("vessel_name", "Vessel", "NORTHERN JADE", 0.96, "MV NORTHERN JADE"),
+      f("voyage_no", "Voyage", "612E", 0.95, "V. 612E"),
+      // Relative to the workspace day, at fixed UTC times: 06:30Z is 12:00 and 04:30Z is 10:00 at Nhava Sheva (+05:30).
+      f("etd", "ETD", `${addDays(dayKey(Date.now()), 5)}T12:30:00Z`, 0.9, "ETD 18:00"),
+      f("si_cutoff", "SI cut-off", `${addDays(dayKey(Date.now()), 2)}T06:30:00Z`, 0.92, "SI cut-off 12:00"),
+      f("vgm_cutoff", "VGM cut-off", `${addDays(dayKey(Date.now()), 3)}T04:30:00Z`, 0.92, "VGM 10:00"),
+    ],
+    missing: [
+      { path: "doc_cutoff", label: "Document cut-off", reason: "ambiguous_date" },
+      { path: "vessel_imo", label: "IMO number", reason: "not_stated" },
+    ],
+  },
+  packing_list: {
+    fields: [
+      f("packages.0.package_from", "Packages from", "1", 0.95, "Cartons 1-20"),
+      f("packages.0.package_to", "Packages to", "20", 0.95, "Cartons 1-20"),
+      f("packages.0.package_type", "Package type", "BX", 0.93, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.net_weight_per_package", "Net weight per package", "25", 0.94, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.gross_weight_per_package", "Gross weight per package", "26", 0.94, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.weight_unit", "Weight unit", "KGM", 0.9, "25 kg net"),
+      f("packages.1.package_from", "Packages from", "21", 0.9, "Cartons 21-30"),
+      f("packages.1.package_to", "Packages to", "30", 0.9, "Cartons 21-30"),
+      f("packages.1.package_type", "Package type", "BX", 0.9, "Cartons 21-30"),
+      f("packages.1.net_weight_per_package", "Net weight per package", "12.5", 0.9, "10 BX x 12.5 kg net"),
+      f("packages.1.gross_weight_per_package", "Gross weight per package", "13", 0.9, "10 BX x 12.5 kg net"),
+      f("shipping_marks", "Shipping marks", "MERIDIAN / HAMBURG / 1-30", 0.9, "Marks: MERIDIAN / HAMBURG / 1-30"),
+    ],
+    missing: [{ path: "packages.1.shipment_line_id", label: "Shipment line", reason: "no_shipment_line" }],
+  },
+  product_dg: {
+    fields: [
+      f("un_number", "UN number", "1219", 0.98, "UN 1219"),
+      f("proper_shipping_name", "Proper shipping name", "ISOPROPANOL", 0.96, "ISOPROPANOL (ISOPROPYL ALCOHOL)"),
+      f("imdg_class", "IMDG class", "3", 0.97, "Class 3"),
+      f("packing_group", "Packing group", "II", 0.95, "Packing group II"),
+      f("flash_point_c", "Flash point (\u00b0C)", "22.8", 0.88, "Flash point: 73 \u00b0F (closed cup)", { reasoning: "Converted from 73 \u00b0F." }),
+      f("ems", "EmS", "F-E, S-D", 0.84, "EmS F-E, S-D"),
+    ],
+    missing: [{ path: "subsidiary_risks.0", label: "Subsidiary risk", reason: "not_stated" }],
+  },
+  party_document_requirements: {
+    fields: [
+      f("document_type_code", "Document", "COO", 0.93, "Certificate of origin, 3 originals legalised by chamber", { display: "Certificate of origin (COO)" }),
+      f("originals", "Originals", "3", 0.95, "3 originals"),
+      f("copies", "Copies", "2", 0.9, "plus 2 copies"),
+      f("legalisation", "Legalisation", "chamber_of_commerce", 0.9, "legalised by chamber"),
+      f("wording", "Required wording", "Goods are of Indian origin", 0.86, "stating \u201cGoods are of Indian origin\u201d"),
+      f("lead_time_days", "Lead time (days)", "5", 0.8, "allow 5 days"),
+    ],
+    missing: [{ path: "labelling", label: "Labelling", reason: "not_stated" }],
+  },
+  // --- end 261
 };
 
 interface Offered {
@@ -308,7 +442,34 @@ KIND_SUBJECTS.product = new Set(["document"]);
 KIND_SUBJECTS.registration = new Set(["document"]);
 KIND_SUBJECTS.company_profile = new Set();
 // --- end 260
+// --- 261 the subject type is fixed per kind (the backend does not require one)
+KIND_SUBJECTS.shipment_booking = new Set(["shipment"]);
+KIND_SUBJECTS.packing_list = new Set(["shipment"]);
+KIND_SUBJECTS.product_dg = new Set(["product"]);
+KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
+// --- end 261
 
+
+const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
+
+/**
+ * Whether a shipment, product or party exists in the mocks. The record mocks load lazily: a static import would put
+ * the products, parties and shipment mocks in every page that uses AI drafts (the /shipments budget, #261).
+ */
+async function subjectExists(type: string, id: string): Promise<boolean> {
+  if (type === "shipment") return !!(await import("@/lib/api/shipment-ops/context")).findShipmentContext(id);
+  if (type === "product") return !!(await import("@/lib/api/products/mock")).mockProduct(id);
+  if (type === "party") {
+    const { getParty } = await import("@/lib/api/parties/mock/state");
+    try {
+      getParty(id);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
 
 let registered = false;
 export function registerDraftMocks(): void {
@@ -328,6 +489,9 @@ function defineHandlers(): void {
     requireAi("form_drafts");
     const b = body!;
     if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
+    // --- 261 an unknown record is a 404, as in the backend (only the 261 kinds look their subject up)
+    if (b.subject && KIND_261.has(b.kind as Kind) && !(await subjectExists(b.subject.type, b.subject.id))) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
+    // --- end 261
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;
     if (s && given !== 1) throw validationError({ source: "Give exactly one of message_id, document_id or text." });
@@ -355,6 +519,10 @@ function defineHandlers(): void {
     // --- 260 a registration keeps its source certificate; a pasted text has none
     if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, from_source: false, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
     // --- end 260
+    // --- 261 the first packing row belongs to the shipment's first line
+    const line = b.kind === "packing_list" && b.subject ? (await import("@/lib/api/shipment-ops/context")).findShipmentContext(b.subject.id)?.lines[0] : undefined;
+    if (line && !filled(current, "packages.0.shipment_line_id")) fields.unshift({ path: "packages.0.shipment_line_id", label: "Shipment line", value: line.id, confidence: 0.9, display: line.description, reasoning: null, from_source: false, evidence: [{ ...src.make(line.description), verified: true }] });
+    // --- end 261
     const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false });

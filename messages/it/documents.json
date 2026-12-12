@@ -1099,9 +1099,17 @@
       "byHand": "Questo modello è scritto a mano: ne modifichi il testo nel sorgente qui sotto, oppure lo impagini con blocchi.",
       "edited": "Il sorgente è stato modificato a mano dopo il salvataggio nel designer: lo modifichi qui sotto, oppure riapra il layout.",
       "standard": "Questo modello è il layout standard EximFlow: ne modifichi il testo nel sorgente qui sotto, oppure lo impagini con blocchi.",
-      "empty": "Scriva il modello qui sotto, oppure impagini la pagina con blocchi."
+      "empty": "Scriva il modello qui sotto, oppure impagini la pagina con blocchi.",
+      "legacy": "Questo modello è stato impostato con il designer precedente. Lo apra nel designer per convertirlo in un modello del designer."
     },
-    "checkedByPreview": "Questo modello usa funzioni che l'editor non può verificare qui. L'anteprima qui sotto mostra il risultato."
+    "checkedByPreview": "Questo modello usa funzioni che l'editor non può verificare qui. L'anteprima qui sotto mostra il risultato.",
+    "designed": "Progettato",
+    "handEdit": {
+      "title": "Sostituire il layout con le Sue modifiche?",
+      "body": "Questo modello è stato impostato nel designer. Salvando un sorgente scritto a mano, quel layout viene scartato e il designer proporrà di ripartire dai blocchi standard.",
+      "confirm": "Salva e scarta il layout"
+    },
+    "sourceChangedElsewhere": "Questo modello è stato modificato altrove dopo che lo ha aperto. Le Sue modifiche al sorgente sono conservate; il salvataggio potrebbe chiedere prima di ricaricare."
   },
   "variants": {
     "title": "Varianti per acquirente",
@@ -1373,7 +1381,19 @@
       "keepSource": "Mantieni il sorgente e torna indietro",
       "footnote": "Nulla cambia finché non salva. Le impostazioni del modello mantengono l'editor del sorgente per il testo che il designer non può esprimere."
     },
-    "saveShort": "Salva"
+    "saveShort": "Salva",
+    "convert": {
+      "note": "Questo modello è stato salvato con il designer precedente, con il layout memorizzato nel sorgente. Lo converta in un modello del designer per conservare il layout come dati.",
+      "action": "Converti in modello del designer"
+    },
+    "unknown": {
+      "badge": "Non più disponibile",
+      "hint": "EximFlow non stampa più questo valore. Viene rimosso al salvataggio.",
+      "status": "{count, plural, one {# valore non è più disponibile e verrà rimosso} other {# valori non sono più disponibili e verranno rimossi}} al salvataggio",
+      "confirmTitle": "Rimuovere i valori non più disponibili?",
+      "confirmBody": "Questi valori non possono più essere stampati e vengono rimossi dal layout al salvataggio: {names}.",
+      "confirm": "Rimuovi e salva"
+    }
   },
   "origin": {
     "title": "Certificati di origine",

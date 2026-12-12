@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Tiada kod HS yang sah ditemui",
         "hs_suggest_unavailable": "Cadangan kod HS tidak tersedia buat masa ini",
         "registration_type_unknown": "Jenis pendaftaran tidak dikenali untuk negara ini",
-        "registration_invalid": "Dijumpai, tetapi nombor gagal semakan negara"
+        "registration_invalid": "Dijumpai, tetapi nombor gagal semakan negara",
+        "port_timezone_unknown": "Dilangkau: zon waktu pelabuhan tidak diketahui",
+        "ambiguous_date": "Dilangkau: tarikh boleh dibaca dengan lebih daripada satu cara",
+        "no_shipment_line": "Tiada baris kargo yang sepadan: pilih sendiri",
+        "un_number_unknown": "Nombor UN tiada dalam senarai barang berbahaya",
+        "document_type_unknown": "Jenis dokumen tidak dikenali"
       },
       "source": {
         "description": "Pilih apa yang hendak dijadikan draf. Hanya medan kosong diisi, dan tiada apa disimpan sehingga anda menyimpan borang.",
@@ -379,7 +384,28 @@
       "viewer": "Pemerhati"
     },
     "record": "Rujukan atau nama",
-    "recordHint": "Taip rujukan seperti EXP-0418 atau nama"
+    "recordHint": "Taip rujukan seperti EXP-0418 atau nama",
+    "packageGroup": {
+      "standard": "Senarai standard",
+      "custom": "Jenis bungkusan anda"
+    },
+    "packageArchived": "Jenis bungkusan diarkibkan",
+    "packageTooLong": "Terlalu panjang untuk digunakan pada rekod",
+    "place": {
+      "placeholder": "Cari tempat, atau taip sendiri",
+      "empty": "Tiada tempat ditemui",
+      "error": "Carian tempat gagal. Anda masih boleh menaip tempat itu.",
+      "groupCustom": "Tempat anda",
+      "groupUnlocode": "Lokasi UN/LOCODE",
+      "use": "Guna \"{text}\"",
+      "kind": {
+        "icd": "Depoh kontena pedalaman",
+        "cfs": "Stesen kargo kontena",
+        "terminal": "Terminal atau jeti persendirian",
+        "warehouse": "Gudang berlesen",
+        "border": "Pos sempadan darat"
+      }
+    }
   },
   "chart": {
     "category": "Kategori",

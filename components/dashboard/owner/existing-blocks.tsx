@@ -4,12 +4,10 @@ import { cn } from "@/lib/cn";
 import type { Tone } from "@/lib/api/core/types";
 import { HiddenForRole } from "@/components/patterns";
 import { Tile } from "@/components/operations/shared";
-import type { DashboardAlert, OwnerDashboard, ProceedsItem } from "@/lib/api/owner-dashboard/types";
+import type { OwnerDashboard, ProceedsItem } from "@/lib/api/owner-dashboard/types";
 import { MoneyFigureText, formatFigureAmount } from "./money-figure";
 import { EmptyLine, Fact, RowLink, ToneDot, dayText, hasAmounts, toneInk } from "./shared";
 import { useOwnerT } from "./use-owner-t";
-
-const SEVERITY_TONE: Record<DashboardAlert["severity"], Tone> = { critical: "block", warning: "warn", info: "info" };
 
 /** Open orders: value, invoiced and what is left to invoice, with the counts that need a look. */
 export function OrderBookCard({ d, className }: { d: OwnerDashboard; className?: string }) {
@@ -47,6 +45,8 @@ export function CashCard({ d, className }: { d: OwnerDashboard; className?: stri
   const t = useOwnerT();
   const c = d.cash;
   const empty = [c.received, c.expected_next_30_days, c.advances_held, c.unmatched_receipts].every((f) => !hasAmounts(f));
+  // The server's warning for advances held against closed or cancelled orders (not a Top alerts kind), shown as the server words it.
+  const closedAdvance = d.alerts.find((a) => a.code === "advance_on_closed_order");
   return (
     <Tile title={t("cash.title")} aside={<span className="text-[12.5px] text-ink-4">{c.period_label}</span>} href="/payments/receipts" hrefLabel={t("cash.view")} className={className} data-block="cash">
       {empty ? (
@@ -61,6 +61,14 @@ export function CashCard({ d, className }: { d: OwnerDashboard; className?: stri
           </Fact>
           <Fact label={t("cash.advances")}>
             <MoneyFigureText figure={c.advances_held} baseCurrency={d.base_currency} empty={t("figure.none")} />
+            {closedAdvance && (
+              <RowLink href={closedAdvance.link.href} className="text-[12.5px]">
+                <span className={cn("inline-flex items-center gap-1.5", toneInk.warn)} data-alert="advance_on_closed_order">
+                  <ToneDot tone="warn" />
+                  {closedAdvance.title}
+                </span>
+              </RowLink>
+            )}
           </Fact>
           <Fact label={t("cash.unmatched")}>
             <MoneyFigureText figure={c.unmatched_receipts} baseCurrency={d.base_currency} empty={t("figure.none")} />
@@ -91,7 +99,16 @@ export function OverdueCard({ d, className }: { d: OwnerDashboard; className?: s
               .map((b) => (
                 <li key={b.bucket} data-bucket={b.bucket} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-control border border-hairline px-3 py-2">
                   <div className="min-w-0">
-                    <div className="text-[13.5px] font-medium">{b.label}</div>
+                    {b.bucket === "90_plus" ? (
+                      <RowLink href="/payments/ageing?bucket=90_plus" className="min-h-0 justify-start py-0">
+                        <span className={cn("inline-flex items-center gap-1.5 text-[13.5px] font-medium", toneInk.block)} data-tone="block">
+                          <ToneDot tone="block" />
+                          {b.label}
+                        </span>
+                      </RowLink>
+                    ) : (
+                      <div className="text-[13.5px] font-medium">{b.label}</div>
+                    )}
                     <div className="text-[12.5px] text-ink-4">{t("overdue.invoices", { count: b.count })}</div>
                   </div>
                   <MoneyFigureText figure={b.figure} baseCurrency={d.base_currency} className="items-end max-md:items-start" />
@@ -207,36 +224,6 @@ export function ApprovalsCard({ d, className }: { d: OwnerDashboard; className?:
           <span className="tabular text-[22px] font-semibold leading-7">{t("approvals.count", { count: a.count })}</span>
           {a.waiting_over_a_day > 0 && <span className={cn("text-[13px]", toneInk.warn)}>{t("approvals.overDay", { count: a.waiting_over_a_day })}</span>}
         </div>
-      )}
-    </Tile>
-  );
-}
-
-/** The alerts the server raised: severity tone, title, how many, and where to go. */
-export function AlertsCard({ d, className }: { d: OwnerDashboard; className?: string }) {
-  const t = useOwnerT();
-  return (
-    <Tile title={t("alerts.title")} className={className} data-block="alerts">
-      {d.alerts.length === 0 ? (
-        <EmptyLine>{t("alerts.empty")}</EmptyLine>
-      ) : (
-        <ul className="m-0 flex list-none flex-col p-0">
-          {d.alerts.map((a, i) => {
-            const tone = SEVERITY_TONE[a.severity];
-            return (
-              <li key={`${a.code}-${a.link.subject_id ?? i}`} className="border-b border-hairline last:border-b-0">
-                <RowLink href={a.link.href}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <ToneDot tone={tone} />
-                    <span className="sr-only">{`${a.severity_label}: `}</span>
-                    <span className="break-words text-[13.5px]">{a.title}</span>
-                  </span>
-                  <span className={cn("tabular text-[13px] font-medium", toneInk[tone])}>{` ${a.count}`}</span>
-                </RowLink>
-              </li>
-            );
-          })}
-        </ul>
       )}
     </Tile>
   );

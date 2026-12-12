@@ -3,7 +3,11 @@
 // PTY-03f Document requirements — what this customer needs on every shipment (or only when…), by stage, and who
 // provides it. Every change re-plans the customer's open shipments. PTY-08 Document rule.
 import { useMemo, useState } from "react";
-import { AiMark } from "@/components/ai";
+import { AiMark, FormDraftButton, LOW_CONFIDENCE } from "@/components/ai";
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { DraftMarksSync, withMarks, type DraftMarks } from "@/components/settings/draft-marks";
+import { applyDocumentRequirementDraft, ruleDraftCurrent, ruleDraftedValue, ruleDraftOverLimit } from "./draft-adapters";
 import { Button, DropdownMenu, EmptyState, IconButton, MultiSelect, Skeleton, Switch, countryName, useToast } from "@/components/ui";
 import { IconMore, IconPlus } from "@/components/ui/icons";
 import { ErrorPanel, type FieldSpec, type FormValues } from "@/components/patterns";
@@ -187,6 +191,9 @@ export function RuleDrawer({ party, rule, live, open, onClose }: { party: PartyD
   const create = useCreateDocumentRequirement(party.id);
   const update = useUpdateDocumentRequirement(party.id);
   const countries = useCountries();
+  // Draft with AI (a new rule only): what the draft put in the drawer shows "Suggested by AI" until it is saved.
+  const outcome = useDraftOutcome();
+  const [marks, setMarks] = useState<DraftMarks>({});
   const countryOptions = useMemo(() => (countries.data ?? []).map((c) => ({ value: c.iso2, label: countryName(c.iso2) })).sort((a, b) => a.label.localeCompare(b.label)), [countries.data]);
   const typeOptions = useMemo(() => {
     const free = new Set(availableTypes(live));
@@ -294,20 +301,55 @@ export function RuleDrawer({ party, rule, live, open, onClose }: { party: PartyD
   return (
     <FormDrawer
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        outcome.discarded();
+        setMarks({});
+        onClose();
+      }}
       screen="PTY-08"
       size="md"
       title={rule ? t("documentRules.editTitle", { name: documentName(t, rule.document_type_code, rule.name) }) : t("documentRules.addTitle")}
       description={t("documentRules.drawerDescription", { party: party.display_name ?? party.legal_name })}
-      fields={fields}
+      fields={withMarks(fields, marks)}
       initial={initial}
       submitLabel={rule ? t("form.saveChanges") : t("documentRules.add")}
+      intro={
+        rule
+          ? undefined
+          : (form) => (
+              <div className="flex flex-wrap items-center gap-2 empty:hidden">
+                <FormDraftButton
+                  kind="party_document_requirements"
+                  subject={{ type: "party", id: party.id }}
+                  outcome={outcome}
+                  size="sm"
+                  className="max-md:min-h-11 max-md:w-full"
+                  prepare={(d) => ({
+                    ...d,
+                    // Text longer than its field and counts past their limit are not ticked for you: the note says why, and the form's own check shows the error if you use them.
+                    fields: d.fields.map((f) => {
+                      const over = ruleDraftOverLimit(f);
+                      return over ? { ...f, confidence: Math.min(f.confidence, LOW_CONFIDENCE - 0.01), reasoning: t(over.kind === "text" ? "documentRules.draftTooLong" : "documentRules.draftOverLimit", { max: over.max }) } : f;
+                    }),
+                  })}
+                  current={() => ruleDraftCurrent(form.values, String(initial.document_type_code ?? ""))}
+                  apply={(picked) => {
+                    const applied = applyDocumentRequirementDraft(form, picked);
+                    setMarks((prev) => ({ ...prev, ...Object.fromEntries(applied.map((f: DraftField) => [f.path, { confidence: f.confidence, value: ruleDraftedValue(f) }])) }));
+                    return applied;
+                  }}
+                />
+                <DraftMarksSync values={form.values} marks={marks} onChange={setMarks} />
+              </div>
+            )
+      }
       check={(v) => issuesToErrors(validateRule(body(v), live, rule?.id), (i) => t(`documentRules.issues.${i.code}`), { conditions: "incoterms" })}
       onSubmit={async (v) => {
         const b = body(v);
         const patch: Partial<DocumentRequirementCreate> = { ...b };
         delete patch.document_type_code;
         const res = rule ? await update.mutateAsync({ rule, patch }) : await create.mutateAsync(b);
+        outcome.saved(b);
         const refreshed = "shipments_refreshed" in res ? (res as { shipments_refreshed: number }).shipments_refreshed : 0;
         toast(rule ? t("documentRules.saved") : t("documentRules.added"), { tone: "ok", description: t("documentRules.refreshed", { count: refreshed }) });
       }}

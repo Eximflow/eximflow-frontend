@@ -292,6 +292,8 @@
     "actionsFor": "Tindakan untuk {name}",
     "showArchived": "Tampilkan yang diarsipkan",
     "fromFact": "Dari fakta yang dipelajari",
+    "draftTooLong": "Lebih panjang dari yang diizinkan kolom ({max} karakter), jadi tidak dicentang. Persingkat sebelum menyimpan.",
+    "draftOverLimit": "Melebihi batas {max}, jadi tidak dicentang. Periksa sebelum menyimpan.",
     "hasRule": "sudah memiliki aturan",
     "emptyTitle": "Belum ada aturan dokumen",
     "emptyBody": "Tambahkan yang dibutuhkan pelanggan ini, misalnya SKA yang dilegalisasi atau redaksi mereka pada faktur.",
