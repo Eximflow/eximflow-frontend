@@ -1,6 +1,7 @@
 "use client";
 
 // ORG-01 new worksheet: the agreement and the price; the bill of materials is filled on the worksheet page.
+import { ErrorPanel } from "@/components/patterns";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button, Callout, CurrencyPicker, Dialog, minorUnits, NumberInput, Select, useToast } from "@/components/ui";
@@ -75,6 +76,7 @@ export function NewWorksheetDialog({ productId, onClose }: { productId: string; 
       }
     >
       <div className="flex flex-col gap-4 px-5 py-4">
+        {agreements.isError && <ErrorPanel compact error={agreements.error} onRetry={() => void agreements.refetch()} />}
         <Select
           label={t("origin.fields.agreement")}
           value={agreement}

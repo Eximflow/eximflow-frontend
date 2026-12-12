@@ -10,8 +10,9 @@ import { useLooseT, usePermSet } from "@/components/products/shared";
 import { memberName, useMembers } from "@/lib/api/comments";
 import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
-import { blankInputRow, changeAgreement, pairBody, pairOf, rowsReady, toInputs, toRows, trimDecimal, type InputRow, type OriginWorksheet, type PriceBasis, type TradingPair } from "@/lib/api/origin";
+import { acceptedBases, blankInputRow, changeAgreement, pairBody, pairOf, rowsReady, toInputs, toRows, trimDecimal, type InputRow, type OriginWorksheet, type PriceBasis, type TradingPair } from "@/lib/api/origin";
 import { useConfirmOriginWorksheet, useOriginAgreements, useOriginWorksheet, useUpdateOriginWorksheet } from "@/lib/api/origin/hooks";
+import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { useProduct } from "@/lib/api/products/hooks";
 import { InputsGrid } from "./inputs-grid";
 import { ResultPanel } from "./result-panel";
@@ -87,9 +88,11 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const toast = useToast();
   const problemOf = useOriginProblem();
   const agreements = useOriginAgreements();
+  const home = useWorkspace().data?.country;
   const update = useUpdateOriginWorksheet(w.id);
   const confirm = useConfirmOriginWorksheet(w.id);
-  const [draft, setDraft] = useState<Draft>(() => draftOf(w));
+  const [stored, setDraft] = useState<Draft>(() => draftOf(w));
+  const agreementsList = agreements.data;
   const [editingLocked, setEditingLocked] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState<OriginProblem | null>(null);
@@ -98,6 +101,10 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const [failedKey, setFailedKey] = useState<string | null>(null);
   const [savedAt, setSavedAt] = useState<number | null>(null);
 
+  // A stored worksheet whose basis the agreement no longer accepts is shown, and saved, with the basis it does accept.
+  const storedAgreement = agreementsList?.find((a) => a.code === stored.agreement);
+  const needBasis = storedAgreement && !acceptedBases(storedAgreement).includes(stored.basis) ? acceptedBases(storedAgreement)[0] : null;
+  const draft: Draft = needBasis && canWrite ? { ...stored, basis: needBasis } : stored;
   const archived = !!w.archived_at;
   const readOnly = !canWrite || archived || (w.locked && !editingLocked);
   const dirty = signature(draft) !== signature(draftOf(w));
@@ -150,7 +157,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const fieldErrors: PairErrors = error?.field ? { [error.field]: error.text } : {};
   const chooseAgreement = (code: string) => {
     const next = (agreements.data ?? []).find((a) => a.code === code);
-    const r = changeAgreement(next, { basis: draft.basis, pair: draft.pair });
+    const r = changeAgreement(next, { basis: draft.basis, pair: draft.pair }, home ?? null);
     setDraft((d) => ({ ...d, agreement: code, basis: r.basis, pair: r.pair }));
     setBasisNote(r.basisChanged && next ? t("origin.pair.basisChanged", { basis: t(`origin.pair.basisWord.${r.basis}`), agreement: next.name }) : null);
     setError(null);
@@ -200,7 +207,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
         {archived && <Callout tone="warn">{t("origin.replaced")}</Callout>}
         {error && (
           <Callout
-            tone="block"
+            tone={error.code === "origin_hs_edition_changed" ? "warn" : "block"}
             action={
               error.useBasis && !readOnly ? (
                 <Button
@@ -239,10 +246,10 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
           <div className="flex min-w-0 flex-col gap-3 sm:col-span-2">
             <Select label={t("origin.fields.agreement")} value={draft.agreement} onChange={chooseAgreement} options={agreementOptions} disabled={readOnly} />
             <EditionNote agreement={picked} />
-            <TradingPairFields agreement={picked} pair={draft.pair} onPair={(p) => { set("pair", p); setError(null); }} validFrom={draft.validFrom} onValidFrom={(d) => d && set("validFrom", d)} disabled={readOnly} showRequired errors={fieldErrors} />
+            <TradingPairFields agreement={picked} pair={draft.pair} onPair={(p) => { set("pair", p); setError(null); }} validFrom={draft.validFrom} onValidFrom={(d) => set("validFrom", d ?? w.valid_from)} validFromRequired disabled={readOnly} showRequired errors={fieldErrors} />
           </div>
           <div className="sm:col-span-2">
-            <BasisField agreement={picked} basis={draft.basis} onBasis={(v) => set("basis", v)} disabled={readOnly} changedNote={basisNote} />
+            <BasisField agreement={picked} basis={draft.basis} onBasis={(v) => set("basis", v)} disabled={readOnly} changedNote={basisNote ?? (needBasis && canWrite && picked ? t("origin.pair.basisChanged", { basis: t(`origin.pair.basisWord.${needBasis}`), agreement: picked.name }) : null)} />
           </div>
           <NumberInput label={t("origin.fields.price")} value={draft.price} onChange={(v) => set("price", v)} scale={scale} min="0" disabled={readOnly} />
           <CurrencyPicker label={t("origin.fields.currency")} value={draft.currency} onChange={(v) => set("currency", v)} disabled={readOnly} />

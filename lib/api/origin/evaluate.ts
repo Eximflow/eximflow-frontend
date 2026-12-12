@@ -33,6 +33,11 @@ export const MOCK_AGREEMENTS: OriginAgreement[] = [
   { code: "SYN-EU", name: "Synthetic regional agreement (heading shift, HS 2007)", parties: ["EU", "KR"], party_countries: ["DE", "ES", "FR", "IT", "KR", "NL"], cumulation: ["NO"], effective_from: "2011-07-01", de_minimis_pct: "10", rvc_method: "build_down", status: "verified", price_bases: ["EXW"], fob_rvc_uplift_pct: "0", de_minimis_excluded_chapters: TEXTILE_CHAPTERS, hs_edition: "HS2007", party_entry_into_force: {} },
 ];
 
+/** Inputs from these countries originate: the agreement's parties (regions expanded) and its cumulation countries. */
+export function originatingCountries(a: Pick<OriginAgreement, "party_countries" | "cumulation">): string[] {
+  return [...a.party_countries, ...a.cumulation.map((c) => c.toUpperCase())];
+}
+
 /** The first input (or the product, index `null`) whose HS code the mock treats as amended after the agreement's edition. */
 export function changedAfterEdition(agreement: OriginAgreement, productHs: string, inputs: readonly OriginInput[]): { hs: string; index: number | null } | null {
   const changed = MOCK_CHANGED_HS[agreement.hs_edition];
@@ -41,7 +46,7 @@ export function changedAfterEdition(agreement: OriginAgreement, productHs: strin
   if (hit(productHs)) return { hs: productHs, index: null };
   const { rule } = MOCK_RULES[agreement.code] ?? { rule: "CTH" as OriginRule };
   if (rule === "RVC") return null;
-  const i = inputs.findIndex((x) => !(x.origin && agreement.party_countries.includes(x.origin.toUpperCase())) && hit(x.hs_code));
+  const i = inputs.findIndex((x) => !(x.origin && originatingCountries(agreement).includes(x.origin.toUpperCase())) && hit(x.hs_code));
   return i >= 0 ? { hs: inputs[i].hs_code, index: i } : null;
 }
 
@@ -53,7 +58,7 @@ export function changedAfterEdition(agreement: OriginAgreement, productHs: strin
 export function evaluateOrigin(agreement: OriginAgreement, productHs: string, price: string, inputs: readonly OriginInput[]): OriginResult {
   const { rule, threshold } = MOCK_RULES[agreement.code] ?? { rule: "CTH" as OriginRule, threshold: null };
   const productHeading = heading(productHs);
-  const live = inputs.map((i) => ({ i, originating: !!i.origin && agreement.party_countries.includes(i.origin.toUpperCase()) }));
+  const live = inputs.map((i) => ({ i, originating: !!i.origin && originatingCountries(agreement).includes(i.origin.toUpperCase()) }));
   const originatingValue = sum(live.filter((x) => x.originating).map((x) => x.i.value as string));
   const nonOriginatingValue = sum(live.filter((x) => !x.originating).map((x) => x.i.value as string));
   const base = tryDec(price);

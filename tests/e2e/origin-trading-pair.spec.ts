@@ -36,13 +36,13 @@ async function openDialog(page: Page, productId: string) {
 async function chooseAgreement(page: Page, name: RegExp) {
   const dialog = page.getByRole("dialog", { name: "New origin worksheet" });
   await dialog.getByRole("combobox", { name: "Trade agreement" }).click();
-  await page.getByRole("option", { name }).click();
+  await page.getByRole("option", { name }).filter({ visible: true }).first().click();
 }
 
 async function chooseCountry(page: Page, label: string, country: string) {
   const dialog = page.getByRole("dialog", { name: "New origin worksheet" });
   await dialog.getByRole("combobox", { name: new RegExp(`^${label}`) }).filter({ visible: true }).click();
-  await page.getByRole("option", { name: new RegExp(country) }).first().click();
+  await page.getByRole("option", { name: new RegExp(country) }).filter({ visible: true }).first().click();
 }
 
 test.describe("ORG-01 trading pair", () => {
@@ -55,7 +55,7 @@ test.describe("ORG-01 trading pair", () => {
     await expect(dialog.getByRole("button", { name: "Create worksheet" })).toBeDisabled();
     await chooseCountry(page, "Importing country", "Philippines");
     await expect(dialog.getByTestId("origin-in-force").filter({ hasText: "In force from 2 Jun 2023" })).toBeVisible();
-    await expect(dialog.getByTestId("origin-basis-hint").first()).toBeVisible();
+    await expect(dialog.getByTestId("origin-basis-hint").filter({ visible: true }).first()).toBeVisible();
     await dialog.getByLabel("Price", { exact: true }).fill("500");
     if (isPhone(page)) await noHorizontalScroll(page);
     await dialog.getByRole("button", { name: "Create worksheet" }).click();
@@ -69,7 +69,7 @@ test.describe("ORG-01 trading pair", () => {
     const dialog = await openDialog(page, TOWEL);
     await chooseAgreement(page, /regional agreement/);
     await expect(dialog.getByTestId("origin-edition-note")).toContainText("HS 2007");
-    await expect(dialog.getByTestId("origin-basis-hint").first()).toContainText("ex-works");
+    await expect(dialog.getByTestId("origin-basis-hint").filter({ visible: true }).first()).toContainText("ex-works");
     await chooseCountry(page, "Exporting country", "Korea");
     await chooseCountry(page, "Importing country", "Germany");
     await dialog.getByLabel("Price", { exact: true }).fill("1000");

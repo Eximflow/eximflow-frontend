@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 /** The seeded worksheet on the page, with the next save refused by the server. */
-async function refused(err: Error, pair?: { exporting_country: string | null; importing_country?: string | null }) {
+async function refused(err: Error, pair?: { exporting_country: string | null; importing_country?: string | null; agreement_code?: string }) {
   let [seed] = (await mockOriginApi.list(IPA)).items;
   if (pair) seed = await mockOriginApi.update(seed.id, pair, seed.version);
   vi.spyOn(mockOriginApi, "update").mockRejectedValue(err);
@@ -43,6 +43,13 @@ describe("origin refusals", () => {
   it("ac4_party_and_date_errors", async () => {
     await refused(unprocessable("origin_party_not_in_force", "x", { country: "MM", agreement_code: "SYN-PARTY" }));
     expect(screen.getByTestId("origin-error").textContent).toMatch(/^Synthetic agreement with party dates \(CTH or RVC 40 %\) isn't in force for Myanmar.* A preference can't be claimed under it for this trade\.$/);
+  });
+
+  it("ac4_party_not_in_force_sits_on_the_country_field", async () => {
+    await refused(unprocessable("origin_party_not_in_force", "x", { country: "PH", agreement_code: "SYN-PARTY" }), { agreement_code: "SYN-PARTY", exporting_country: "IN", importing_country: "PH" });
+    const text = "Synthetic agreement with party dates (CTH or RVC 40 %) isn't in force for Philippines. A preference can't be claimed under it for this trade.";
+    // Once in the callout, once on the importing country field.
+    expect(screen.getAllByText(text)).toHaveLength(2);
   });
 
   it("ac4_agreement_date_error_sits_on_valid_from", async () => {
@@ -70,5 +77,36 @@ describe("origin refusals", () => {
   it("ac7_hs_edition_changed_names_the_input", async () => {
     await refused(unprocessable("origin_hs_edition_changed", "x", { agreement_code: "SYN-EU", index: 1 }));
     expect(screen.getByTestId("origin-error").textContent).toMatch(/^Input 2: HS 38151200 changed after HS 2007/);
+  });
+});
+
+describe("origin confirm refusal", () => {
+  it("ac7_a_confirm_refused_for_a_changed_hs_code_stays_unconfirmed", async () => {
+    const [seed] = (await mockOriginApi.list(IPA)).items;
+    vi.spyOn(mockOriginApi, "confirm").mockRejectedValue(unprocessable("origin_hs_edition_changed", "x", { agreement_code: "SYN-EU" }));
+    render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
+    fireEvent.click(await screen.findByRole("button", { name: "Confirm worksheet" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Confirm" }));
+    expect((await screen.findByTestId("origin-error")).textContent).toMatch(/changed after HS 2007/);
+    expect((screen.getByRole("button", { name: "Confirm worksheet" }) as HTMLButtonElement).disabled).toBe(true);
+  });
+});
+
+describe("origin header defaults", () => {
+  it("changing_the_agreement_defaults_the_exporter_and_a_refused_stored_basis_is_switched", async () => {
+    const [seed] = (await mockOriginApi.list(IPA)).items;
+    render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
+    const exporting = (await screen.findByRole("combobox", { name: /Exporting country/ })) as HTMLInputElement;
+    expect(exporting.value).toBe("");
+    fireEvent.click(await screen.findByRole("combobox", { name: /Trade agreement/ }));
+    fireEvent.click(await screen.findByRole("option", { name: /heading-shift/ }));
+    await waitFor(() => expect(exporting.value).toBe("India"));
+  });
+
+  it("sf5_a_stored_basis_the_agreement_refuses_is_shown_switched", async () => {
+    const [seed] = (await mockOriginApi.list(IPA)).items;
+    vi.spyOn(mockOriginApi, "get").mockResolvedValue({ ...seed, agreement_code: "SYN-EU", price_basis: "FOB" } as typeof seed);
+    render(<Providers><OriginWorksheetScreen productId={IPA} worksheetId={seed.id} /></Providers>);
+    expect((await screen.findByTestId("origin-basis-changed")).textContent).toMatch(/Price basis changed to ex-works/);
   });
 });

@@ -45,10 +45,12 @@ export interface TradingPairFieldsProps {
   /** Show the "choose both countries" sentence now (the dialog waits for the first attempt). */
   showRequired: boolean;
   errors?: PairErrors;
+  /** The header always has a date: no "optional" marker. */
+  validFromRequired?: boolean;
 }
 
 /** Exporting and importing country (the agreement's parties), "In force from" per country, and the valid-from date. */
-export function TradingPairFields({ agreement, pair, onPair, validFrom, onValidFrom, disabled, showRequired, errors = {} }: TradingPairFieldsProps) {
+export function TradingPairFields({ agreement, pair, onPair, validFrom, onValidFrom, disabled, showRequired, errors = {}, validFromRequired }: TradingPairFieldsProps) {
   const t = useT("products");
   const block = usePairBlock(agreement, pair);
   const only = useMemo(() => pairCountries(agreement), [agreement]);
@@ -75,7 +77,7 @@ export function TradingPairFields({ agreement, pair, onPair, validFrom, onValidF
             </p>
           ),
         )}
-      <DateInput label={t("origin.pair.validFrom")} value={validFrom} onChange={onValidFrom} min={min} disabled={disabled} optional error={errors.valid_from} />
+      <DateInput label={t("origin.pair.validFrom")} value={validFrom} onChange={onValidFrom} min={min} disabled={disabled} optional={!validFromRequired} error={errors.valid_from} />
     </div>
   );
 }
@@ -94,22 +96,22 @@ export function BasisField({ agreement, basis, onBasis, disabled, changedNote }:
   const t = useT("products");
   const bases = acceptedBases(agreement);
   const only = agreement && bases.length === 1 ? bases[0] : null;
-  const uplift = agreement && bases.length > 1 && Number(agreement.fob_rvc_uplift_pct) > 0 ? agreement.fob_rvc_uplift_pct : null;
+  const uplift = agreement && bases.includes("FOB") && Number(agreement.fob_rvc_uplift_pct) > 0 ? agreement.fob_rvc_uplift_pct : null;
   return (
     <div className="flex min-w-0 flex-col gap-1.5">
-      <Segmented label={t("origin.fields.basis")} value={bases.includes(basis) ? basis : bases[0]} onChange={(v) => !disabled && onBasis(v)} items={bases.map((b) => ({ key: b, label: t(`origin.basis.${b}`), disabled }))} />
+      <Segmented label={t("origin.fields.basis")} value={basis} onChange={(v) => !disabled && onBasis(v)} items={bases.map((b) => ({ key: b, label: t(`origin.basis.${b}`), disabled }))} />
       {agreement && only && (
         <p className="m-0 text-[12.5px] text-ink-3" data-testid="origin-basis-hint">
           {t("origin.pair.basisOnly", { agreement: agreement.name, basis: t(`origin.pair.basisWord.${only}`) })}
         </p>
       )}
-      {uplift && basis === "FOB" && (
+      {uplift && (
         <p className="m-0 text-[12.5px] text-ink-3" data-testid="origin-basis-hint">
           {t("origin.pair.fobUplift", { pct: trimDecimal(uplift) })}
         </p>
       )}
       {changedNote && (
-        <p className="m-0 text-[12.5px] text-action" role="status" data-testid="origin-basis-changed">
+        <p className="m-0 text-[12.5px] text-ink-3" role="status" data-testid="origin-basis-changed">
           {changedNote}
         </p>
       )}

@@ -963,7 +963,7 @@
       "useBasis": "Pakai {basis}",
       "basisWord": {
         "EXW": "franko pabrik",
-        "FOB": "Bebas di atas kapal (FOB)"
+        "FOB": "bebas di atas kapal (FOB)"
       }
     },
     "edition": {

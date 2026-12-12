@@ -95,7 +95,6 @@ describe("trading pair in the new worksheet dialog", () => {
     await pickAgreement(/party dates/);
     expect(screen.getByText("Ex works (EXW)")).toBeTruthy();
     expect(screen.getByText("Free on board (FOB)")).toBeTruthy();
-    fireEvent.click(screen.getByText("Free on board (FOB)"));
     expect(screen.getAllByTestId("origin-basis-hint")[0].textContent).toBe("On an FOB price the value rules are 5 points stricter.");
   });
 
@@ -109,6 +108,24 @@ describe("trading pair in the new worksheet dialog", () => {
     await pickCountry(/Importing country/, /Myanmar/);
     expect((await screen.findByTestId("origin-not-in-force")).textContent).toMatch(/isn't in force for Myanmar/);
     expect((screen.getByRole("button", { name: "Create worksheet" }) as HTMLButtonElement).disabled).toBe(true);
+    // The valid-from date can't be earlier than the latest in-force date (2 Jun 2023 for the Philippines).
+    await pickCountry(/Importing country/, /Philippines/);
+    const date = screen.getByLabelText(/^Valid from/);
+    fireEvent.change(date, { target: { value: "1 Jan 2023" } });
+    fireEvent.blur(date);
+    expect(await screen.findByText("This date is outside the allowed range")).toBeTruthy();
+    fireEvent.change(date, { target: { value: "2 Jun 2023" } });
+    fireEvent.blur(date);
+    await waitFor(() => expect(screen.queryByText("This date is outside the allowed range")).toBeNull());
+  });
+
+  it("ac9_the_agreement_list_failing_shows_a_retry", async () => {
+    vi.spyOn(mockOriginApi, "agreements").mockRejectedValueOnce(new Error("offline"));
+    open();
+    const retry = await screen.findByRole("button", { name: /retry|try again/i });
+    fireEvent.click(retry);
+    await pickAgreement(/heading-shift/);
+    await waitFor(() => expect(field(/Exporting country/).value).toBe("India"));
   });
 
   it("ac6_eu_expanded", async () => {

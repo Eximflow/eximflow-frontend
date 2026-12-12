@@ -15,10 +15,8 @@ export function ResultPanel({ worksheet: w, busy, stale }: { worksheet: OriginWo
   const r = w.result;
   const agreement = useOriginAgreements().data?.find((a) => a.code === w.agreement_code);
   const excluded = isExcludedChapter(agreement, w.hs_code);
-  // The API's own sentence when the result carries it, else the same words from here.
-  const own = /[^.·]*no value tolerance[^.]*\./.exec(r.explanation ?? "")?.[0].trim();
   const level = lt(`origin.textile.level.${r.rule === "CC" ? "chapter" : r.rule === "CTSH" ? "subheading" : "heading"}`);
-  const textile = own ?? t("origin.textile.note", { agreement: w.agreement_name ?? w.agreement_code, chapter: chapterOf(w.hs_code), level });
+  const textile = t("origin.textile.note", { agreement: w.agreement_name ?? w.agreement_code, chapter: chapterOf(w.hs_code), level });
   const pass = r.status === "pass";
   const rule = lt(`origin.rules.${r.rule}`);
   const hasRvc = r.rvc_pct !== null && r.rvc_pct !== undefined;

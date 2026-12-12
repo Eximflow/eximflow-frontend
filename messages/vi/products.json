@@ -963,7 +963,7 @@
       "useBasis": "Dùng {basis}",
       "basisWord": {
         "EXW": "giao tại xưởng",
-        "FOB": "Giao lên tàu (FOB)"
+        "FOB": "giao lên tàu (FOB)"
       }
     },
     "edition": {

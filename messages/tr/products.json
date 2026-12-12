@@ -963,7 +963,7 @@
       "useBasis": "{basis} kullan",
       "basisWord": {
         "EXW": "fabrika teslim",
-        "FOB": "Gemi üstü teslim (FOB)"
+        "FOB": "gemi üstü teslim (FOB)"
       }
     },
     "edition": {

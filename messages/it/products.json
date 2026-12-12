@@ -949,7 +949,7 @@
       "useBasis": "Usa {basis}",
       "basisWord": {
         "EXW": "franco fabbrica",
-        "FOB": "Franco a bordo (FOB)"
+        "FOB": "franco a bordo (FOB)"
       }
     },
     "edition": {

@@ -84,7 +84,7 @@ describe("mock checks follow the server's order and codes", () => {
     expect(await code(() => mockOriginApi.create(IPA, { agreement_code: "SYN-EU", ...body, price_basis: "FOB" }))).toEqual({ code: "origin_price_basis_not_accepted", details: { code: "origin_price_basis_not_accepted", agreement_code: "SYN-EU" } });
     expect(await run({ exporting_country: "IN", importing_country: "DE" })).toEqual({ code: "origin_country_not_party", details: { code: "origin_country_not_party", field: "importing_country", agreement_code: "SYN-PARTY" } });
     expect(await run({ exporting_country: "IN" })).toMatchObject({ code: "origin_trading_parties_required", details: { field: "importing_country" } });
-    expect(await run({})).toMatchObject({ code: "origin_trading_parties_required", details: { field: "exporting_country" } });
+    expect(await run({ exporting_country: null })).toMatchObject({ code: "origin_trading_parties_required", details: { field: "exporting_country" } });
     expect(await run({ exporting_country: "IN", importing_country: "MM" })).toMatchObject({ code: "origin_party_not_in_force", details: { country: "MM" } });
     expect(await run({ exporting_country: "IN", importing_country: "PH", valid_from: "2023-01-01" })).toMatchObject({ code: "origin_agreement_not_in_force", details: { agreement_code: "SYN-PARTY" } });
     // Price basis is checked before the countries; the countries before the dates.
@@ -94,5 +94,12 @@ describe("mock checks follow the server's order and codes", () => {
     expect(await edition("630260")).toEqual({ code: "origin_hs_edition_changed", details: { code: "origin_hs_edition_changed", agreement_code: "SYN-EU" } });
     expect(await edition("520831", [{ description: "a", hs_code: "520100", origin: "IN", value: "1" }, { description: "b", hs_code: "999901", origin: "IN", value: "1" }])).toMatchObject({ code: "origin_hs_edition_changed", details: { index: 1 } });
     expect(await edition("520831")).toBeNull();
+    // Cumulation countries (NO) originate, as on the server: their input is not checked against the edition.
+    expect(await edition("520831", [{ description: "c", hs_code: "999901", origin: "NO", value: "1" }])).toBeNull();
+    // The workspace country is the default exporter only when the field is left out; null means none.
+    const d = await mockOriginApi.create(IPA, { agreement_code: "SYN-FTA", price_basis: "FOB", price_amount: "10", price_currency: "USD", inputs: [] });
+    expect(d.exporting_country).toBe("IN");
+    const n = await mockOriginApi.create(IPA, { agreement_code: "SYN-FTA", price_basis: "FOB", price_amount: "10", price_currency: "USD", inputs: [], exporting_country: null, importing_country: "sg" });
+    expect([n.exporting_country, n.importing_country]).toEqual([null, "SG"]);
   });
 });

@@ -7,7 +7,7 @@
  */
 import { mockResponse } from "@/lib/api/core/mock";
 import { minorUnits } from "@/components/ui";
-import { mockActor } from "@/lib/api/setup/mock-kit";
+import { mockActor, mockHome } from "@/lib/api/setup/mock-kit";
 import { checkVersion, conflict, fieldError, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
 import { changedAfterEdition, evaluateOrigin, MOCK_AGREEMENTS } from "./evaluate";
@@ -51,6 +51,15 @@ function agreementOf(code: string) {
   const a = MOCK_AGREEMENTS.find((x) => x.code === code);
   if (!a) throw unprocessable("origin_agreement_unknown", `${code} isn't a trade agreement we know.`, { agreement_code: code });
   return a;
+}
+
+const upper = (c: string | null | undefined): string | null => (c ? c.toUpperCase() : null);
+
+/** The workspace's country when the agreement has it as a party (an unknown agreement fails later). */
+function defaultExporter(agreementCode: string): string | null {
+  const a = MOCK_AGREEMENTS.find((x) => x.code === agreementCode);
+  const home = mockHome().country.toUpperCase();
+  return a && a.party_countries.includes(home) ? home : null;
 }
 
 function checkCurrencies(inputs: readonly OriginInput[], currency: string): void {
@@ -171,8 +180,9 @@ export const mockOriginApi: OriginApi = {
       inputs: body.inputs ?? [],
       valid_from: body.valid_from ?? todayIso(),
       valid_to: body.valid_to ?? null,
-      exporting_country: body.exporting_country ?? null,
-      importing_country: body.importing_country ?? null,
+      // Left out: the workspace's own country when it is a party (the server's default); sent as null: none.
+      exporting_country: upper("exporting_country" in body ? body.exporting_country : defaultExporter(body.agreement_code)),
+      importing_country: upper(body.importing_country),
       created_at: nowIso(),
     });
     store = [w, ...store];
@@ -194,8 +204,8 @@ export const mockOriginApi: OriginApi = {
       inputs: body.inputs ?? asInputs(w),
       valid_from: body.valid_from ?? w.valid_from,
       valid_to: body.valid_to === undefined ? w.valid_to : body.valid_to,
-      exporting_country: body.exporting_country === undefined ? w.exporting_country : body.exporting_country,
-      importing_country: body.importing_country === undefined ? w.importing_country : body.importing_country,
+      exporting_country: body.exporting_country === undefined ? w.exporting_country : upper(body.exporting_country),
+      importing_country: body.importing_country === undefined ? w.importing_country : upper(body.importing_country),
       created_at: w.created_at,
     };
     if (w.locked) {
