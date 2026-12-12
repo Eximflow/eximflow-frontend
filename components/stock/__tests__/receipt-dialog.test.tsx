@@ -71,4 +71,35 @@ describe("GRN-01 Receive goods dialog", () => {
     expect(await screen.findByText(/Goods can be received only against an issued, open purchase order\./)).toBeTruthy();
     expect(screen.queryByText(/Line 1: 16900 kg/)).toBeNull();
   });
+
+  it("ac3_line_number_counts_posted_lines_not_unticked_ones", async () => {
+    vi.spyOn(mockStockApi, "createReceipt").mockRejectedValueOnce(conflict("over_receipt", "Line 1: too much on the white poplin.", { line: 1, received: "9000", ordered: "8000", unit: "MTR" }));
+    const user = userEvent.setup();
+    renderWithProviders(<ReceiptDialog purchaseOrderId={poId(3)} onClose={vi.fn()} />);
+    await user.click(await screen.findByRole("combobox", { name: /Warehouse/ }));
+    await user.click(await screen.findByRole("option", { name: /Kochi spice store/ }));
+    const boxes = screen.getAllByRole("checkbox");
+    expect(boxes).toHaveLength(2);
+    await user.click(boxes[0]);
+    await user.click(screen.getByRole("button", { name: /Post receipt/ }));
+    const sentence = await screen.findByText(/Line 1: too much on the white poplin/);
+    expect(sentence.closest("li")).toBe(boxes[1].closest("li"));
+  });
+
+  it("s2_problems_no_input_shows_go_to_the_callout", async () => {
+    vi.spyOn(mockStockApi, "createReceipt").mockRejectedValueOnce(fieldError([], "Choose one place for the goods.", "value_error"));
+    const { user } = await openAndPickWarehouse();
+    await user.click(screen.getByRole("button", { name: /Post receipt/ }));
+    expect(await screen.findByText(/Choose one place for the goods/)).toBeTruthy();
+    vi.spyOn(mockStockApi, "createReceipt").mockRejectedValueOnce(fieldError(["lines", 0, "lot"], "Manufactured date must not be after the expiry date.", "value_error"));
+    await user.click(screen.getByRole("button", { name: /Post receipt/ }));
+    expect(await screen.findByText(/Manufactured date must not be after the expiry date/)).toBeTruthy();
+  });
+
+  it("s1_unreadable_receipts_stop_the_form_with_a_retry", async () => {
+    vi.spyOn(mockStockApi, "receipt").mockRejectedValue(new Error("boom"));
+    renderWithProviders(<ReceiptDialog purchaseOrderId={poId(7)} onClose={vi.fn()} />);
+    expect(await screen.findByRole("button", { name: "Try again" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Post receipt/ })).toBeNull();
+  });
 });

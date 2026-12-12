@@ -12,6 +12,10 @@ import { issuesByField, useApiErrorText, useApiFieldErrors, useIssueText, useLoo
 
 const RECEIVABLE = ["issued", "acknowledged", "in_production", "ready", "dispatched"] as const;
 
+/** The fields the form shows an error under; any other problem the backend reports is written out, not dropped. */
+const LINE_FIELDS: ReadonlySet<string> = new Set(["received_qty", "accepted_qty", "rejected_qty", "rejection_reason", "lot.batch_number", "lot.manufactured_on", "lot.expires_on"]);
+const HEADER_FIELDS: ReadonlySet<string> = new Set(["received_on", "location_id", "location_label", "notes"]);
+
 /** True when the typed rejected quantity is above zero (compared as a decimal, never as text). */
 const hasRejects = (v: string | null | undefined): boolean => {
   const d = tryDec(v || "0");
@@ -53,6 +57,7 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
   const errorText = useApiErrorText("purchasing");
   const fieldErrorsOf = useApiFieldErrors("purchasing");
   const lt = useLooseT("purchasing");
+  const common = useT("common");
   const toast = useToast();
   const today = useToday();
   const po = usePurchaseOrder(purchaseOrderId);
@@ -75,7 +80,7 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
   const [serverLines, setServerLines] = useState<Record<number, { field?: string; message: string }>>({});
   const [error, setError] = useState<string | null>(null);
 
-  const ready = po.data && !receipts.query.isLoading && !detailQueries.isLoading;
+  const ready = po.data && !receipts.query.isLoading && !detailQueries.isLoading && !detailQueries.error;
   if (ready && lines === null) {
     const draft = receiptDraft(progress);
     const byLine = new Map(draft.map((d) => [d.purchase_order_line_id, d]));
@@ -89,11 +94,11 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
   });
   if (submitted && !warehouse) issues.push({ code: "warehouse_unknown", field: "location_id" });
   if (receivedOn > today) issues.push({ code: "received_on_future", field: "received_on" });
-  const lineSentence = (i: number) => (submitted && serverLines[i] && !serverLines[i].field ? serverLines[i].message : undefined);
+  const lineSentence = (i: number) => (submitted && serverLines[i] && !(serverLines[i].field && LINE_FIELDS.has(serverLines[i].field!)) ? serverLines[i].message : undefined);
   const errs = {
     ...issuesByField(issues, issueText),
     ...server,
-    ...Object.fromEntries(Object.entries(serverLines).flatMap(([i, e]) => (e.field ? [[`lines.${i}.${e.field}`, e.message]] : []))),
+    ...Object.fromEntries(Object.entries(serverLines).flatMap(([i, e]) => (e.field && LINE_FIELDS.has(e.field) ? [[`lines.${i}.${e.field}`, e.message]] : []))),
   };
   const show = (k: string) => (submitted ? errs[k] : undefined);
   const setLine = (i: number, patch: Partial<LineForm>) => setLines((ls) => ls!.map((l, j) => (j === i ? { ...l, ...patch } : l)));
@@ -122,10 +127,25 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
       const fields = Object.fromEntries(Object.entries(fieldErrorsOf(err)).filter(([k]) => !k.startsWith("lines.")));
       setServer(fields);
       setServerLines(onLines);
-      setError(Object.keys(fields).length || Object.keys(onLines).length ? null : errorText(err));
+      // Problems no input shows (a rule on the whole body, a field the form doesn't have) go to the callout.
+      const unshown = Object.entries(fields).filter(([k]) => !HEADER_FIELDS.has(k)).map(([, m]) => m);
+      setError(unshown.length ? unshown.join(" ") : Object.keys(fields).length || Object.keys(onLines).length ? null : errorText(err));
     }
   };
 
+  // A receipt whose lines couldn't be read would make the form offer the whole order again: stop and say so.
+  if (detailQueries.error && lines === null) {
+    return (
+      <div className="flex flex-col items-start gap-3 px-5 py-4">
+        <p role="alert" className="m-0 text-[13px] text-block-ink">
+          {errorText(detailQueries.error)}
+        </p>
+        <Button variant="ghost" onClick={detailQueries.retry}>
+          {common("actions.retry")}
+        </Button>
+      </div>
+    );
+  }
   if (!ready || !lines) return <div className="m-5 h-48 rounded-card skeleton" aria-busy="true" />;
   const d = po.data!;
 
@@ -144,7 +164,7 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
           <Select label={t("grn.warehouse")} required value={warehouse} onChange={setWarehouse} options={(warehouses.data ?? []).map((w) => ({ value: w.id, label: `${w.name} · ${w.city}` }))} placeholder={t("grn.pickWarehouse")} error={show("location_id")} />
           <TextInput label={t("grn.bin")} value={bin} onChange={setBin} error={show("location_label")} optional />
           <DateInput label={t("grn.receivedOn")} required value={receivedOn} onChange={(v) => setReceivedOn(v ?? today)} error={errs.received_on} />
-          <Textarea label={t("grn.notes")} value={notes} onChange={setNotes} rows={1} optional />
+          <Textarea label={t("grn.notes")} value={notes} onChange={setNotes} rows={1} optional error={show("notes")} />
         </div>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {lines.map((l, i) => {

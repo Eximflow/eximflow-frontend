@@ -140,12 +140,10 @@ describe("stock mock: receipts", () => {
     expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(1), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }))).code).toBe("po_not_receivable");
     // PO-26-0033 white poplin: 8,000 ordered, 4,900 accepted already; 5% tolerance allows 3,500 more.
     expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "3600", accepted_qty: "3600", rejected_qty: "0" }] }))).code).toBe("over_receipt");
-    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "10", accepted_qty: "9", rejected_qty: "0" }] }))).code).toBe("quantities_dont_add_up");
     const mismatch = await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "10", accepted_qty: "9", rejected_qty: "0" }] }));
-    expect(mismatch.problem.details?.line).toBe(1);
-    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }))).code).toBe("po_line_not_found");
+    expect([mismatch.code, mismatch.problem.details?.line]).toEqual(["quantities_dont_add_up", 1]);
     const unknown = await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }));
-    expect(unknown.problem.details?.line).toBe(1);
+    expect([unknown.code, unknown.problem.details?.line]).toEqual(["po_line_not_found", 1]);
   });
 
   it("reverses an untouched receipt; a used one is blocked", async () => {

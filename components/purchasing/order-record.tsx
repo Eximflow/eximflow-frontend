@@ -306,6 +306,8 @@ export function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { 
   const detailQueries = useGoodsReceiptDetails(receipts.map((r) => r.id));
   const detailOf = new Map(detailQueries.details.flatMap((d) => (d ? [[d.id, d] as const] : [])));
   const progress = receiptProgress(po.lines, [...detailOf.values()]);
+  const errorText = useApiErrorText("purchasing");
+  const common = useT("common");
   const [reversingId, setReversingId] = useState<string | null>(null);
   // The row is looked up again so that a refetch (after a 412) gives the dialog the current version.
   const reversing = receipts.find((r) => r.id === reversingId) ?? null;
@@ -321,6 +323,15 @@ export function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { 
           ) : undefined
         }
       >
+        {detailQueries.error ? (
+          // Without every receipt's lines the progress would read as "nothing received": say so instead of showing it.
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-5">
+            <Callout tone="block">{errorText(detailQueries.error)}</Callout>
+            <Button size="sm" variant="ghost" onClick={detailQueries.retry}>
+              {common("actions.retry")}
+            </Button>
+          </div>
+        ) : (
         <div className="overflow-x-auto">
           <table className="table-stack w-full min-w-[640px] border-collapse text-[13px]">
             <thead>
@@ -357,6 +368,7 @@ export function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { 
             </tbody>
           </table>
         </div>
+        )}
       </Section>
       <Section title={t("receipts.title")}>
         {loading ? (
@@ -384,7 +396,7 @@ export function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { 
                   {(detailOf.get(r.id)?.lines ?? [])
                     .filter((l) => l.lot_id)
                     .map((l) => (
-                      <Link key={l.id} href={`/stock/lots/${l.lot_id}`} className="mono rounded-chip border border-hairline bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-2 hover:border-line hover:text-ink">
+                      <Link key={l.id} href={`/stock/lots/${l.lot_id}`} className="mono inline-flex items-center rounded-chip border border-hairline bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-2 hover:border-line hover:text-ink max-md:min-h-11 max-md:px-3">
                         {l.lot_ref}
                       </Link>
                     ))}

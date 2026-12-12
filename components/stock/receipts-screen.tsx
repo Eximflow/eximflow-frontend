@@ -31,7 +31,7 @@ export function GoodsReceiptsScreen() {
   );
   const list = useListState<GoodsReceipt>({ page: "goods-receipts", fields, defaults: { sort: [{ id: "received_on", desc: true }] }, sortToQuery: () => ({}) });
   const statusClause = list.clauses.find((c) => c.field === "status" && c.op === "in");
-  const receipts = useGoodsReceipts({ status: statusClause?.values as GoodsReceiptStatus[] | undefined, q: list.q || undefined });
+  const receipts = useGoodsReceipts({ status: statusClause?.values as GoodsReceiptStatus[] | undefined, q: list.q.trim().slice(0, 100) || undefined });
   // The server's search covers the receipt number and the delivery reference only.
   const rows = useMemo(() => list.apply(receipts.items, { search: (r) => `${r.ref} ${r.delivery_reference ?? ""}` }), [list, receipts.items]);
   useShortcut(canWrite ? { id: "grn-new", keys: "n", group: "lists", label: t("grnList.new"), run: () => setReceiving(true) } : null);
@@ -40,7 +40,7 @@ export function GoodsReceiptsScreen() {
     () => [
       { id: "ref", header: t("grnList.ref"), kind: "ref", width: 140, hideable: false, value: (r) => r.ref, cell: (r) => <span className="mono text-[13px] font-medium text-ink">{r.ref}</span>, card: "title" },
       { id: "received_on", header: t("grn.receivedOn"), kind: "date", width: 130, value: (r) => r.received_on, cell: (r) => <DateText value={r.received_on} />, card: "meta" },
-      { id: "po", header: t("grnList.po"), width: 140, value: (r) => r.purchase_order_ref, cell: (r) => <RefChip value={r.purchase_order_ref ?? ""} href={`/purchasing/orders/${r.purchase_order_id}?tab=receipts`} size="sm" />, card: "subtitle" },
+      { id: "po", header: t("grnList.po"), width: 140, value: (r) => r.purchase_order_ref, cell: (r) => (r.purchase_order_ref ? <RefChip value={r.purchase_order_ref} href={`/purchasing/orders/${r.purchase_order_id}?tab=receipts`} size="sm" /> : <span className="text-ink-5">—</span>), card: "subtitle" },
       { id: "supplier", header: t("list.supplier"), minWidth: 200, value: (r) => r.supplier_name, cell: (r) => r.supplier_name ?? <span className="text-ink-5">—</span>, card: "subtitle" },
       { id: "place", header: t("grnList.place"), width: 200, value: (r) => place(r), cell: (r) => place(r) || <span className="text-ink-5">—</span>, card: "hidden" },
       { id: "status", header: t("grnList.status"), width: 110, value: (r) => r.status, cell: (r) => (

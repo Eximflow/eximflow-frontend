@@ -9,6 +9,7 @@
 import { mockResponse } from "@/lib/api/core/mock";
 import { add, cmp, mul, sub, sum, toPlain, tryDec, type Dec } from "@/lib/api/products/decimal";
 import { checkVersion, conflict, fieldError, matchesQuery, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
+import { mockActor } from "@/lib/api/setup/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
 import { partyById } from "@/lib/api/products/parties";
 import { mockPurchaseOrder, registerPurchaseOrderDependents } from "@/lib/api/purchasing/mock";
@@ -96,7 +97,7 @@ function requireReceipt(id: string): GoodsReceiptDetail {
 
 /** Request validation (the backend's 422 with `errors[]`): the shapes `GoodsReceiptCreate` allows. */
 function validateReceiptBody(body: GoodsReceiptCreate): void {
-  if (body.destination !== "container" && !body.location_id) throw fieldError("location_id", "A warehouse is required.", "value_error");
+  if (body.destination !== "container" && !body.location_id) throw fieldError([], "A warehouse is required.", "value_error");
   if (!body.lines.length) throw fieldError("lines", "List should have at least 1 item.", "too_short");
   body.lines.forEach((l, i) => {
     const q = (k: "received_qty" | "accepted_qty" | "rejected_qty") => tryDec(String(l[k] ?? "0"));
@@ -106,7 +107,7 @@ function validateReceiptBody(body: GoodsReceiptCreate): void {
     if (!received || cmp(received, 0) <= 0) throw fieldError(["lines", i, "received_qty"], "Input should be greater than 0", "greater_than");
     if (!accepted || cmp(accepted, 0) < 0) throw fieldError(["lines", i, "accepted_qty"], "Input should be greater than or equal to 0", "greater_than_equal");
     if (!rejected || cmp(rejected, 0) < 0) throw fieldError(["lines", i, "rejected_qty"], "Input should be greater than or equal to 0", "greater_than_equal");
-    if (l.lot?.manufactured_on && l.lot.expires_on && l.lot.expires_on < l.lot.manufactured_on) throw fieldError(["lines", i, "lot", "expires_on"], "Manufactured date must not be after the expiry date.", "value_error");
+    if (l.lot?.manufactured_on && l.lot.expires_on && l.lot.expires_on < l.lot.manufactured_on) throw fieldError(["lines", i, "lot"], "Manufactured date must not be after the expiry date.", "value_error");
   });
 }
 
@@ -193,7 +194,7 @@ export const mockStockApi: StockApi = {
       let lotRef: string | null = null;
       if (cmp(accepted, 0) > 0) {
         lotSeq += 1;
-        lotRef = `LOT-26-${String(lotSeq).padStart(4, "0")}`;
+        lotRef = `LOT-${receivedOn.slice(2, 4)}-${String(lotSeq).padStart(4, "0")}`;
         lotIdValue = newId(ST.lot);
         newLots.push(
           deriveLot(
@@ -294,7 +295,7 @@ export const mockStockApi: StockApi = {
   // 404, then reversed (409), then If-Match (428 / 412).
   async updateReceipt(id, body, version) {
     requirePermission("trade:write");
-    if (!Object.values(body).some((v) => v !== undefined)) throw unprocessable("empty_update", "Say what changes.");
+    if (!Object.values(body).some((v) => v !== undefined)) throw fieldError([], "Say what changes.", "value_error");
     const r = requireReceipt(id);
     if (r.status === "reversed") throw conflict("receipt_reversed", "This receipt was reversed.");
     checkVersion(r.version, version);
@@ -325,7 +326,7 @@ export const mockStockApi: StockApi = {
     }
     const now = nowIso();
     lots = lots.map((l) => (l.goods_receipt_id === id ? deriveLot({ ...l, on_hand_qty: "0", status: "reversed", hold_reason: null, movements: [...l.movements, movement("receipt_reversal", `-${l.on_hand_qty}`, "0", l.unit, r.ref, reason.trim(), id)], version: l.version + 1, updated_at: now }, todayIso()) : l));
-    const next: GoodsReceiptDetail = { ...r, status: "reversed", reversal_reason: reason.trim(), reversed_at: now, reversed_by: null, version: r.version + 1, updated_at: now };
+    const next: GoodsReceiptDetail = { ...r, status: "reversed", reversal_reason: reason.trim(), reversed_at: now, reversed_by: mockActor().user_id, version: r.version + 1, updated_at: now };
     receipts = receipts.map((x) => (x.id === id ? next : x));
     return mockResponse(next);
   },

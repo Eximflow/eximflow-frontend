@@ -3,11 +3,13 @@ import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
+import { forbidden } from "@/lib/api/products/mock-kit";
 import { mockStockApi, resetStockMock } from "@/lib/api/stock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { GoodsReceiptsScreen } from "../receipts-screen";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/purchasing/receipts", useSearchParams: () => new URLSearchParams() }));
+const url = vi.hoisted(() => ({ qs: "" }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/purchasing/receipts", useSearchParams: () => new URLSearchParams(url.qs) }));
 
 const row = (over: Record<string, unknown> = {}) => ({
   id: "g-1", ref: "GRN-2026-0001", status: "posted", purchase_order_id: "po-1", purchase_order_ref: "PO-2026-0007", supplier_id: "s-1", supplier_name: "Gujarat Agro Mills", received_on: "2026-12-08",
@@ -16,6 +18,7 @@ const row = (over: Record<string, unknown> = {}) => ({
 });
 
 afterEach(() => {
+  url.qs = "";
   cleanup();
   vi.restoreAllMocks();
   setApiMode(null);
@@ -65,5 +68,37 @@ describe("GRN-01 list on the real API", () => {
     renderWithProviders(<GoodsReceiptsScreen />);
     const r = (await screen.findAllByText("GRN-26-0011"))[0].closest<HTMLElement>("[role=row], tr, li")!;
     await waitFor(() => expect(within(r).getByText("Kochi spice store")).toBeTruthy());
+  });
+
+  it("ac1_filters_reach_the_query", async () => {
+    url.qs = "f=status%3Ain%3Areversed&q=GRN-26";
+    const spy = serve([]);
+    renderWithProviders(<GoodsReceiptsScreen />);
+    await waitFor(() => expect(spy).toHaveBeenCalled());
+    expect(spy.mock.calls[0][0]).toMatchObject({ status: ["reversed"], q: "GRN-26" });
+    expect(spy.mock.calls[0][0]).not.toHaveProperty("location_id");
+  });
+
+  it("ac1_a_long_search_is_trimmed_and_capped_at_100", async () => {
+    url.qs = `q=${encodeURIComponent(`  ${"x".repeat(130)}  `)}`;
+    const spy = serve([]);
+    renderWithProviders(<GoodsReceiptsScreen />);
+    await waitFor(() => expect(spy).toHaveBeenCalled());
+    expect(spy.mock.calls[0][0]?.q).toBe("x".repeat(100));
+  });
+
+  it("ac1_no_access_state_on_403", async () => {
+    serve(forbidden("Your role can't read receipts.", "forbidden"));
+    renderWithProviders(<GoodsReceiptsScreen />);
+    expect(await screen.findByText("You don't have access to this")).toBeTruthy();
+  });
+
+  it("ac1_a_row_without_a_purchase_order_ref_shows_a_dash_and_the_card_shows_place_and_reason", async () => {
+    serve([row({ purchase_order_ref: null, status: "reversed", reversal_reason: "Wrong PO" })]);
+    renderWithProviders(<GoodsReceiptsScreen />);
+    const cell = (await screen.findAllByText("GRN-2026-0001"))[0].closest<HTMLElement>("[role=row], tr, li")!;
+    expect(within(cell).getAllByText("—").length).toBeGreaterThan(0);
+    // The phone card lists the place and the reason as one line.
+    await waitFor(() => expect(screen.getAllByText(/Mundra warehouse · Bay 3 · Wrong PO|Wrong PO/).length).toBeGreaterThan(0));
   });
 });

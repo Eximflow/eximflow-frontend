@@ -35,7 +35,7 @@ describe("goods receipts mock follows the backend", () => {
     setMockPermissions(["trade:read"]);
     expect((await err(post(3, [ok(4)]))).status).toBe(403);
     setMockPermissions(null);
-    expect((await err(post(3, [ok(4)], { location_id: null }))).fieldErrors).toHaveProperty("location_id");
+    expect((await err(post(3, [ok(4)], { location_id: null }))).fieldErrors).toHaveProperty("body");
     expect((await err(post(3, [ok(4, "0")]))).fieldErrors).toHaveProperty("lines.0.received_qty");
     expect((await err(post(3, [ok(4, "5", { accepted_qty: "-1" })]))).fieldErrors).toHaveProperty("lines.0.accepted_qty");
     // 1. the purchase order: missing or archived (PO-11), then 2. not receivable.
@@ -56,7 +56,7 @@ describe("goods receipts mock follows the backend", () => {
     expect([c.code, c.problem.details?.line]).toEqual(["rejection_reason", 2]);
     const d = await err(post(3, [ok(4, "10", { lot: { expires_on: "2020-01-01" } })]));
     expect([d.code, d.problem.details?.line]).toEqual(["expired_on_receipt", 1]);
-    expect((await err(post(3, [ok(4, "10", { lot: { manufactured_on: "2026-02-01", expires_on: "2026-01-01" } })]))).fieldErrors).toHaveProperty("lines.0.lot.expires_on");
+    expect((await err(post(3, [ok(4, "10", { lot: { manufactured_on: "2026-02-01", expires_on: "2026-01-01" } })]))).fieldErrors).toHaveProperty("lines.0.lot");
     // 6. over-receipt is a 409 and is checked after every line passed step 5 (PO-26-0033 white poplin: 8,000 ordered, 4,900 accepted, up to 8,400).
     const over = await err(post(3, [ok(4, "3600"), ok(1, "1")]));
     expect(over.code).toBe("po_line_not_found");
@@ -71,6 +71,7 @@ describe("goods receipts mock follows the backend", () => {
     // Accepted goods become available lots numbered LOT-yy-nnnn; a rejected-only line has no lot.
     const rejOnly = await post(2, [ok(2, "50", { accepted_qty: "0", rejected_qty: "50", rejection_reason: "Wet" }), ok(2, "10", { lot: { batch_number: "B-1", expires_on: "2999-01-01" }, unit: undefined })]);
     expect(rejOnly.lines[0].lot_id).toBeNull();
+    expect(rejOnly.lines[1].lot_ref).toBe(`LOT-${today.slice(2, 4)}-${rejOnly.lines[1].lot_ref!.slice(7)}`);
     expect(rejOnly.lines[1].lot_ref).toMatch(/^LOT-\d{2}-\d{4}$/);
     expect(await api.lot(rejOnly.lines[1].lot_id!)).toMatchObject({ status: "available", source: "receipt", batch_number: "B-1", on_hand_qty: "10", goods_receipt_id: rejOnly.id });
   });
@@ -94,6 +95,7 @@ describe("goods receipts mock follows the backend", () => {
     const rev = await api.reverseReceipt(fresh.id, " Wrong warehouse ", fresh.version);
     expect(rev).toMatchObject({ status: "reversed", reversal_reason: "Wrong warehouse", version: 2 });
     expect(rev.reversed_at).not.toBeNull();
+    expect(rev.reversed_by).toEqual(expect.any(String));
     expect((await api.lot(fresh.lines[0].lot_id!)).status).toBe("reversed");
     expect((await err(api.reverseReceipt(fresh.id, "again", 1))).status).toBe(412);
     expect((await err(api.reverseReceipt(fresh.id, "again", 2))).code).toBe("already_reversed");
@@ -101,6 +103,7 @@ describe("goods receipts mock follows the backend", () => {
     expect((await err(api.updateReceipt(fresh.id, { notes: "n" }, 99))).code).toBe("receipt_reversed");
     expect((await err(api.updateReceipt(used.id, { notes: "n" }, 99))).status).toBe(412);
     expect((await err(api.updateReceipt(used.id, {}, 1))).status).toBe(422);
+    expect((await err(api.updateReceipt(used.id, {}, 1))).fieldErrors).toHaveProperty("body");
     expect(await api.updateReceipt(used.id, { delivery_reference: "DN-9", location_label: "Bay 2" }, 1)).toMatchObject({ delivery_reference: "DN-9", location_label: "Bay 2", version: 2, received_on: used.received_on });
   });
 
