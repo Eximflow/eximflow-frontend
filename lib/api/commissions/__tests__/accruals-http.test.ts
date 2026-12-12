@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
-import { commissionsHttp, commissionsMock as m, reversalReason, settleBlock } from "../index";
+import { commissionsHttp, commissionsMock as m, reversalReason, reversingNote, settleBlock } from "../index";
 import { commissionAccrualsTable } from "../mock";
 import { commissionAccrualFixtures, REP_PARTY_ID } from "../fixtures";
 import type { CommissionAccrual } from "../types";
@@ -146,5 +146,34 @@ describe("logic", () => {
     expect(reversalReason(hidden("payment_allocated", "reversed"))).toBe("other");
     expect(reversalReason({ amount: "30.0000", status: "accrued", source_event: "credit_note_adjusted" })).toBe("credit_note_changed");
     expect(reversalReason({ amount: "3.0000", status: "accrued", source_event: "payment_allocated" })).toBeNull();
+  });
+
+  it("reversingNote links to the invoice's notes only when the person can open it and the id is known", () => {
+    const n = by(5);
+    expect(n.reversed_by_note_number).toBe("CN-26-0004");
+    expect(reversingNote(n, true)).toEqual({ number: "CN-26-0004", href: `/payments/invoices/${n.invoice_id}?tab=notes` });
+    expect(reversingNote(n, false)).toEqual({ number: "CN-26-0004", href: null });
+    expect(reversingNote({ ...n, reversed_by_note_id: null }, true)).toEqual({ number: "CN-26-0004", href: null });
+    expect(reversingNote({ ...n, reversed_by_note_id: null, reversed_by_note_number: null }, true)).toBeNull();
+    expect(reversingNote(by(0), true)).toBeNull();
+  });
+});
+
+describe("mock and http agree on the credit note that reversed an item", () => {
+  it("both return the same reversed_by_note fields on the credit-note item", async () => {
+    resetSetupMocks();
+    setApiMode("mock");
+    setCurrentDemo("demo_owner");
+    const fromMock = (await m.listAccruals({ limit: 200 })).items.find((i) => i.source_event === "credit_note")!;
+    expect(fromMock.reversed_by_note_id).toBeTruthy();
+    expect(fromMock.reversed_by_note_number).toBe("CN-26-0004");
+    setApiMode("http");
+    stubFetch(() => ({ items: [fromMock], next_cursor: null }));
+    const fromHttp = (await commissionsHttp.listAccruals({})).items[0]!;
+    expect(fromHttp.reversed_by_note_id).toBe(fromMock.reversed_by_note_id);
+    expect(fromHttp.reversed_by_note_number).toBe(fromMock.reversed_by_note_number);
+    // the others carry none
+    const others = (await commissionAccrualsTable.all()).filter((i) => i.source_event !== "credit_note");
+    expect(others.every((i) => !i.reversed_by_note_id && !i.reversed_by_note_number)).toBe(true);
   });
 });

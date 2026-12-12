@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Reversed by credit note on invoice {invoice}",
+      "credit_note_ref": "Reversed by credit note {number}",
       "credit_note_changed": "Credit note on invoice {invoice} changed",
       "invoice_cancelled": "Reversed: invoice {invoice} was cancelled",
       "allocation_reversed": "Reversed: a receipt on invoice {invoice} was undone",

@@ -327,6 +327,26 @@
       "line": "{currency} {rate} ({date} 기준, {basis})",
       "none": "환산이 필요하지 않았습니다. 모든 금액이 {base}입니다.",
       "missing": "{currencies}의 등록된 환율이 없습니다. 해당 금액은 환산되지 않습니다."
+    },
+    "profit": {
+      "title": "선적별 이익",
+      "loading": "선적별 이익을 불러오는 중",
+      "revenue": "매출",
+      "margin": "실제 마진",
+      "marginPct": "마진 %",
+      "counts": "{shipments, plural, other {선적 #건}} · 잠정 {provisional}건",
+      "provisional": "잠정",
+      "best": "이익이 큰 선적",
+      "worst": "이익이 작은 선적",
+      "hiddenList": "선적 금액은 내 역할에서는 표시되지 않습니다",
+      "excluded": "{count}건 제외됨(아직 매출이 없거나 환율이 없음)",
+      "truncated": "최근 선적 200건을 표시합니다",
+      "shipments": "{shipments, plural, other {선적 #건}}",
+      "empty": {
+        "month": "이번 달에 송장 발행된 선적이 없습니다",
+        "quarter": "이번 분기에 송장 발행된 선적이 없습니다",
+        "year": "이번 회계연도에 송장 발행된 선적이 없습니다"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "환산되지 않음",
     "record": "레코드 열기",
     "truncated": "{count}건 중 금액이 큰 상위 {shown}건을 표시합니다",
-    "listLabel": "위험 항목"
+    "listLabel": "위험 항목",
+    "ai": {
+      "orderLabel": "정렬",
+      "orderDefault": "금액이 큰 순",
+      "orderAi": "중요한 순",
+      "rankedBy": "AI가 정렬함 {when}",
+      "suggestedBy": "AI 제안",
+      "fromTemplate": "템플릿으로 작성됨",
+      "draftNext": "다음 단계 초안 작성",
+      "draftTitle": "다음 단계 초안 작성",
+      "draftDescription": "EximFlow가 메시지를 작성합니다. 메시지는 승인에서 대기하며, 누군가 승인하기 전에는 아무것도 발송되지 않습니다.",
+      "recipient": "받는 사람",
+      "recipientPlaceholder": "받는 사람을 선택하세요",
+      "channel": "채널",
+      "channelEmail": "이메일",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "연락처",
+      "contactAny": "이 채널의 첫 번째 연락처",
+      "note": "메시지 메모",
+      "noteCount": "{max}자 중 {count}자",
+      "submit": "승인용 초안 작성",
+      "cancel": "취소",
+      "drafted": "승인에서 초안 대기 중",
+      "openApprovals": "열기",
+      "noContact": "이 거래처에는 {channel} 연락처가 없습니다",
+      "noContactAddress": "이 연락처에는 {channel} 주소가 없습니다",
+      "partyUnavailable": "이 거래처는 초안에 사용할 수 없습니다. 다른 거래처를 선택하세요.",
+      "noLongerAtRisk": "이 항목은 더 이상 위험하지 않습니다",
+      "noPermission": "다음 단계 초안을 작성하려면 재무 기록을 편집할 권한이 필요합니다.",
+      "failed": "초안을 만들지 못했습니다. 다시 시도하세요."
+    }
   }
 }

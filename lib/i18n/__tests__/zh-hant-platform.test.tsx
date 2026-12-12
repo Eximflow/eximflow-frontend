@@ -157,6 +157,7 @@ const ALLOWED_NON_CJK = new Set<string>([
   "ui.pickers.hs.national",
   "ui.map.port",
   "inbox.channels.whatsapp",
+  "home.moneyAtRisk.ai.channelWhatsapp", // brand name of the messaging service (TRANSLATION_GUIDE §3)
   "inbox.composer.size",
   "shell.nav.purser",
   "shell.palette.esc",

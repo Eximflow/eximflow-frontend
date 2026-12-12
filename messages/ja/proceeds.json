@@ -644,6 +644,29 @@
     "completeStage": "{stage}を完了する",
     "invoiceDraftNote": "{count, plural, other {この下書きは、書類の請求書 # 件が対象です。}}",
     "missingStepSr": "次に不足している手順",
-    "applyFilters": "絞り込みを適用"
+    "applyFilters": "絞り込みを適用",
+    "bankView": {
+      "title": "銀行の表示",
+      "notChecked": "銀行に確認していません",
+      "shownOpen": "銀行では未了と表示、{date}に確認",
+      "shownClosed": "銀行では完了と表示、{date}に確認",
+      "differs": "当社の記録と異なります",
+      "closedButBankOpen": "当社では完了としていますが、銀行ではまだ未了と表示されています。",
+      "record": "銀行の表示を記録",
+      "description": "{number}について銀行の輸出管理に表示されている内容です。",
+      "statusLabel": "銀行の表示",
+      "statusOpen": "銀行では未了",
+      "statusClosed": "銀行では完了",
+      "checkedOn": "確認日",
+      "note": "メモ",
+      "history": "変更するには、新しい回答を記録してください。以前の回答は履歴に残ります。",
+      "save": "銀行の表示を保存",
+      "saved": "{number}の銀行の表示を保存しました",
+      "dateRequired": "確認した日付を選んでください。",
+      "futureDate": "未来の日付は指定できません。",
+      "changed": "内容が変更されました。最新の内容を表示しています。確認のうえ、もう一度保存してください。",
+      "filter": "銀行と異なるもの"
+    },
+    "unavailable": "この記録は利用できなくなりました。"
   }
 }

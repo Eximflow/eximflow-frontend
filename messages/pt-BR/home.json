@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (em {date}, {basis})",
       "none": "Nenhuma conversão foi necessária; todos os valores estão em {base}.",
       "missing": "Sem taxa cadastrada para {currencies}: esses valores não são convertidos."
+    },
+    "profit": {
+      "title": "Lucro por embarque",
+      "loading": "Carregando o lucro por embarque",
+      "revenue": "Receita",
+      "margin": "Margem real",
+      "marginPct": "Margem %",
+      "counts": "{shipments, plural, one {# embarque} other {# embarques}} · {provisional} provisórios",
+      "provisional": "Provisório",
+      "best": "Melhores embarques",
+      "worst": "Piores embarques",
+      "hiddenList": "Os valores dos embarques estão ocultos para o seu perfil",
+      "excluded": "{count} de fora (ainda sem receita ou taxa ausente)",
+      "truncated": "Mostrando os 200 embarques mais recentes",
+      "shipments": "{shipments, plural, one {# embarque} other {# embarques}}",
+      "empty": {
+        "month": "Nenhum embarque faturado neste mês",
+        "quarter": "Nenhum embarque faturado neste trimestre",
+        "year": "Nenhum embarque faturado neste exercício"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "Não convertido",
     "record": "Abrir o registro",
     "truncated": "Mostrando os {shown} maiores de {count} itens",
-    "listLabel": "Itens em risco"
+    "listLabel": "Itens em risco",
+    "ai": {
+      "orderLabel": "Ordem",
+      "orderDefault": "Maior valor primeiro",
+      "orderAi": "Mais importante primeiro",
+      "rankedBy": "Ordenado pela IA {when}",
+      "suggestedBy": "Sugerido pela IA",
+      "fromTemplate": "Redigido a partir de um modelo",
+      "draftNext": "Rascunhar próximo passo",
+      "draftTitle": "Rascunhar o próximo passo",
+      "draftDescription": "O EximFlow escreve a mensagem. Ela fica em Aprovações e nada é enviado até que alguém a aprove.",
+      "recipient": "Destinatário",
+      "recipientPlaceholder": "Escolha quem recebe",
+      "channel": "Canal",
+      "channelEmail": "E-mail",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contato",
+      "contactAny": "Primeiro contato com este canal",
+      "note": "Observação para a mensagem",
+      "noteCount": "{count} de {max} caracteres",
+      "submit": "Rascunhar para aprovação",
+      "cancel": "Cancelar",
+      "drafted": "Rascunho aguardando em Aprovações",
+      "openApprovals": "Abrir",
+      "noContact": "Esta parte não tem contato de {channel}",
+      "noContactAddress": "Este contato não tem endereço de {channel}",
+      "partyUnavailable": "Esta parte não pode ser usada para um rascunho. Escolha outra.",
+      "noLongerAtRisk": "Este item não está mais em risco",
+      "noPermission": "Você precisa de permissão para editar registros financeiros para rascunhar o próximo passo.",
+      "failed": "Não foi possível criar o rascunho. Tente novamente."
+    }
   }
 }

@@ -327,6 +327,26 @@
       "line": "{currency} {rate}（截至 {date}，{basis}）",
       "none": "无需折算；所有金额均为 {base}。",
       "missing": "{currencies} 没有登记汇率：这些金额未折算。"
+    },
+    "profit": {
+      "title": "货运利润",
+      "loading": "正在加载货运利润",
+      "revenue": "收入",
+      "margin": "实际利润率",
+      "marginPct": "利润率 %",
+      "counts": "{shipments, plural, other {# 票货运}} · {provisional} 票暂定",
+      "provisional": "暂定",
+      "best": "利润最高的货运",
+      "worst": "利润最低的货运",
+      "hiddenList": "货运金额对你的角色不可见",
+      "excluded": "{count} 票未计入（尚无收入或缺少汇率）",
+      "truncated": "显示最近的 200 票货运",
+      "shipments": "{shipments, plural, other {# 票货运}}",
+      "empty": {
+        "month": "本月没有已开票的货运",
+        "quarter": "本季度没有已开票的货运",
+        "year": "本财年没有已开票的货运"
+      }
     }
   },
   "moneyAtRisk": {
@@ -360,6 +380,36 @@
     "notConverted": "未换算",
     "record": "打开记录",
     "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
-    "listLabel": "风险项目"
+    "listLabel": "风险项目",
+    "ai": {
+      "orderLabel": "排序",
+      "orderDefault": "金额最大的优先",
+      "orderAi": "最重要的优先",
+      "rankedBy": "AI 排序于 {when}",
+      "suggestedBy": "AI 建议",
+      "fromTemplate": "根据模板起草",
+      "draftNext": "起草下一步",
+      "draftTitle": "起草下一步",
+      "draftDescription": "EximFlow 会撰写消息。消息会在审批中等待，在有人批准之前不会发送任何内容。",
+      "recipient": "收件方",
+      "recipientPlaceholder": "选择发送给谁",
+      "channel": "渠道",
+      "channelEmail": "邮箱",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "联系人",
+      "contactAny": "该渠道的第一位联系人",
+      "note": "给消息的备注",
+      "noteCount": "{max} 个字符中已用 {count} 个",
+      "submit": "起草并提交审批",
+      "cancel": "取消",
+      "drafted": "草稿正在审批中等待",
+      "openApprovals": "打开",
+      "noContact": "该往来方没有 {channel} 联系人",
+      "noContactAddress": "该联系人没有 {channel} 地址",
+      "partyUnavailable": "该往来方无法用于起草。请选择其他往来方。",
+      "noLongerAtRisk": "该事项已不再有风险",
+      "noPermission": "起草下一步需要编辑财务记录的权限。",
+      "failed": "无法创建草稿。请重试。"
+    }
   }
 }
