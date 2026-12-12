@@ -996,7 +996,9 @@
       "notSaved": "Belum disimpan.",
       "changed": "Jaminan ini telah berubah. Kami memuat semula; semak dan cuba lagi.",
       "expiresSoon": "{days, plural, =0 {Tamat hari ini} one {Tamat dalam # hari} other {Tamat dalam # hari}}",
-      "pastExpiry": "Jaminan ini telah melepasi tarikh luputnya."
+      "pastExpiry": "Jaminan ini telah melepasi tarikh luputnya.",
+      "edit": "Ubah terma",
+      "editBlocked": "Hanya jaminan berstatus draf atau aktif boleh diedit."
     },
     "event": {
       "kind": "Peristiwa",
@@ -1029,6 +1031,13 @@
       "reason": "Sebab",
       "note": "Nota",
       "moved": "Jaminan kini {status}"
+    },
+    "edit": {
+      "title": "Ubah terma",
+      "description": "Ubah mana-mana terma draf ini. Perubahan anda berkuat kuasa apabila disimpan.",
+      "descriptionActive": "Jumlah, mata wang dan tarikh keluaran dikunci apabila jaminan aktif. Rekod pengurangan atau lanjutan untuk mengubahnya.",
+      "save": "Simpan perubahan",
+      "saved": "Jaminan dikemas kini"
     }
   }
 }
