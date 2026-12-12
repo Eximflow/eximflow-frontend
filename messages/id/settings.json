@@ -2087,7 +2087,10 @@
       "approvalNote": "Penyimpanan pertama sebuah pengiriman memerlukan persetujuan.",
       "again": "Simpan lagi",
       "nothingToSave": "Belum ada dokumen final untuk disimpan.",
-      "upToDateToast": "Semua yang final sudah ada di drive Anda."
+      "upToDateToast": "Semua yang final sudah ada di drive Anda.",
+      "staleToast": "Ini diubah di tempat lain. Tab ini sekarang menampilkan pengaturan terbaru.",
+      "notConnected": "Drive ini tidak lagi terhubung. Hubungkan lagi di Integrasi, lalu simpan pengiriman ini sekali lagi.",
+      "disconnectedNote": "Tersimpan ke {provider} · drive itu telah diputus"
     },
     "picker": {
       "none": "Belum ada drive yang terhubung.",

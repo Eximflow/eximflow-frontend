@@ -328,5 +328,38 @@
       "none": "لم يلزم أي تحويل؛ كل المبالغ بعملة {base}.",
       "missing": "لا يوجد سعر صرف مسجّل لـ {currencies}: هذه المبالغ لم تُحوَّل."
     }
+  },
+  "moneyAtRisk": {
+    "title": "أموال معرّضة للخطر",
+    "loading": "جارٍ تحميل الأموال المعرّضة للخطر",
+    "total": "إجمالي المعرّض للخطر",
+    "totalSelected": "الإجمالي للأنواع المحددة",
+    "recovered": "تم استردادها منذ {date}",
+    "recoveredSelected": "تم استردادها منذ {date} (الأنواع المحددة)",
+    "recoveredCard": "تم استردادها هذا العام",
+    "asOf": "حتى {date}",
+    "lastChecked": "آخر فحص {when}",
+    "items": "{count, plural, one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+    "seeAll": "عرض الكل",
+    "checkAgain": "افحص مرة أخرى",
+    "checking": "جارٍ الفحص…",
+    "checked": "تم الفحص مرة أخرى",
+    "kindsLabel": "تصفية حسب النوع",
+    "kindsAll": "الكل",
+    "nothingTitle": "لا شيء معرّض للخطر الآن",
+    "nothingBody": "آخر فحص {when}.",
+    "nothingKindTitle": "لا شيء من هذا النوع",
+    "nothingKindClear": "عرض كل الأنواع",
+    "due": {
+      "overdue": "{count, plural, one {متأخر يومًا واحدًا} two {متأخر يومين} few {متأخر # أيام} many {متأخر # يومًا} other {متأخر # يوم}}",
+      "today": "مستحق اليوم",
+      "upcoming": "{count, plural, one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}"
+    },
+    "firstFlagged": "أُشير إليه أول مرة في {date}",
+    "next": "الخطوة التالية: {action}",
+    "notConverted": "غير محوَّل",
+    "record": "فتح السجل",
+    "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
+    "listLabel": "عناصر معرّضة للخطر"
   }
 }

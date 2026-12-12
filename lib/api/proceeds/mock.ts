@@ -206,6 +206,7 @@ function cdRows(today: string): ExportProceedsRow[] {
       shipping_bill_number: sd.bill,
       shipping_bill_date: addDays(today, sd.billOffset),
       port_code: "INMUN1",
+      differs_from_records: false,
       shipment_id: cdId(62, sd.n),
       customer_id: PARTY_IDS[sd.customer],
       customer_name: sd.name,

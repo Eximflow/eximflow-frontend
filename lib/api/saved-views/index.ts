@@ -25,7 +25,7 @@ export type SavedViewScope = Schema<"SavedViewScope">;
  * `satisfies` checks each entry against the generated enum; a test checks every `useListState({ page })` key is here.
  */
 export const VIEW_PAGES = ["shipments", "orders", "payments", "parties", "inbox", "approvals",
-  "activity", "bank-submissions", "certificates", "claims", "customs-declarations", "documents", "forwards", "goods-receipts", "incentives", "invoices", "letters-of-credit", "licences", "price-lists", "products", "purchase-orders", "realisation-requests", "realisations", "receipts", "reminders", "remittances", "rfqs", "sales-enquiries", "sales-orders", "sales-pipeline", "sales-quotations", "screening", "scrips", "share-links", "stock", "tasks", "vendor-bills", "voice-notes", "returns", "guarantees", "job-work"] as const satisfies readonly ViewPage[];
+  "activity", "bank-submissions", "certificates", "claims", "customs-declarations", "documents", "forwards", "goods-receipts", "incentives", "invoices", "letters-of-credit", "licences", "price-lists", "products", "purchase-orders", "realisation-requests", "realisations", "receipts", "reminders", "remittances", "rfqs", "sales-enquiries", "sales-orders", "sales-pipeline", "sales-quotations", "screening", "scrips", "share-links", "stock", "tasks", "vendor-bills", "voice-notes", "returns", "guarantees", "job-work", "igst-check", "commissions"] as const satisfies readonly ViewPage[];
 
 /** The list state a view carries inside `filters` (the rest is `layout` and `group_by`). */
 export interface ViewFilters {

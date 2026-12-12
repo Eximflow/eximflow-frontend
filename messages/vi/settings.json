@@ -2087,7 +2087,10 @@
       "approvalNote": "Lần lưu đầu tiên của một lô hàng cần phê duyệt.",
       "again": "Lưu lại",
       "nothingToSave": "Chưa có tài liệu đã chốt nào để lưu.",
-      "upToDateToast": "Mọi tài liệu đã chốt đều đã có trong ổ đĩa của bạn."
+      "upToDateToast": "Mọi tài liệu đã chốt đều đã có trong ổ đĩa của bạn.",
+      "staleToast": "Cài đặt này đã được thay đổi ở nơi khác. Tab hiện hiển thị cài đặt mới nhất.",
+      "notConnected": "Ổ đĩa này không còn được kết nối. Hãy kết nối lại trong Tích hợp, rồi lưu lô hàng này một lần nữa.",
+      "disconnectedNote": "Đã lưu vào {provider} · ổ đĩa đó đã bị ngắt kết nối"
     },
     "picker": {
       "none": "Chưa kết nối ổ đĩa nào.",

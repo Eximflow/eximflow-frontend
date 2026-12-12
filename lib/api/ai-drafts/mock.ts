@@ -163,7 +163,7 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
 
 type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
 
-const f = (path: string, label: string, value: string, confidence: number, quote: string, extra: Partial<Field> = {}): Omit<Field, "evidence"> & { quote: string } => ({ path, label, value, confidence, quote, display: null, reasoning: null, ...extra });
+const f = (path: string, label: string, value: string, confidence: number, quote: string, extra: Partial<Field> = {}): Omit<Field, "evidence"> & { quote: string } => ({ path, label, value, confidence, quote, display: null, reasoning: null, from_source: false, ...extra });
 
 const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[] }> = {
   quotation: {

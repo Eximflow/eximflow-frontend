@@ -410,6 +410,21 @@
       "failed": "Gagal dikirim ke {recipient}: {error}",
       "cancelled": "Dibatalkan. Tidak ada yang dikirim ke {recipient}.",
       "failedNoReason": "kotak keluar melaporkan galat"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# dokumen dalam set ini tidak mutakhir.} other {# dokumen dalam set ini tidak mutakhir.}}",
+      "action": "Terbitkan ulang dokumen yang tidak mutakhir",
+      "title": "Terbitkan ulang dokumen yang tidak mutakhir",
+      "body": "{count, plural, one {# dokumen akan dibuat ulang sebagai draf dari data hari ini. Perubahan manual Anda pada dokumen tersebut tidak ikut terbawa. Set kembali menjadi draf.} other {# dokumen akan dibuat ulang sebagai draf dari data hari ini. Perubahan manual Anda pada dokumen tersebut tidak ikut terbawa. Set kembali menjadi draf.}}",
+      "listLabel": "Dokumen yang akan dibuat ulang",
+      "notSent": "Tindakan ini tidak mengirim apa pun.",
+      "confirm": "Terbitkan ulang dokumen",
+      "done": "{count, plural, one {# dokumen dibuat ulang} other {# dokumen dibuat ulang}}",
+      "newDraft": "Draf baru: finalkan sebelum digabung",
+      "nothing": "Tidak ada dokumen di set ini yang tidak mutakhir",
+      "itemFailed": "{item} tidak dibuat ulang: {reason}",
+      "stale": "Set ini berubah sejak Anda membukanya. Muat ulang untuk melihat yang terbaru.",
+      "unchanged": "Tidak ada yang berubah pada dokumen ini sejak diterbitkan, jadi tidak ada yang perlu dibuat ulang"
     }
   },
   "courier": {

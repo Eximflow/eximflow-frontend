@@ -328,5 +328,38 @@
       "none": "換算は不要でした。すべての金額が {base} です。",
       "missing": "{currencies} の登録レートがありません。これらの金額は換算されません。"
     }
+  },
+  "moneyAtRisk": {
+    "title": "危険にさらされているお金",
+    "loading": "危険にさらされているお金を読み込み中",
+    "total": "危険にさらされている合計",
+    "totalSelected": "選択した種類の合計",
+    "recovered": "{date} 以降に回収済み",
+    "recoveredSelected": "{date} 以降に回収済み (選択した種類)",
+    "recoveredCard": "今年回収済み",
+    "asOf": "{date} 時点",
+    "lastChecked": "最終確認 {when}",
+    "items": "{count, plural, other {# 件}}",
+    "seeAll": "すべて見る",
+    "checkAgain": "もう一度確認",
+    "checking": "確認中…",
+    "checked": "もう一度確認しました",
+    "kindsLabel": "種類で絞り込む",
+    "kindsAll": "すべて",
+    "nothingTitle": "現在、危険にさらされているものはありません",
+    "nothingBody": "最終確認 {when}。",
+    "nothingKindTitle": "この種類のものはありません",
+    "nothingKindClear": "すべての種類を表示",
+    "due": {
+      "overdue": "{count, plural, other {# 日超過}}",
+      "today": "本日期限",
+      "upcoming": "{count, plural, other {あと # 日}}"
+    },
+    "firstFlagged": "初回検出日 {date}",
+    "next": "次の対応: {action}",
+    "notConverted": "未換算",
+    "record": "レコードを開く",
+    "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
+    "listLabel": "危険にさらされている項目"
   }
 }

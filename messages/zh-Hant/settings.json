@@ -2087,7 +2087,10 @@
       "approvalNote": "一批貨運的首次儲存需要審批。",
       "again": "再次儲存",
       "nothingToSave": "暫時沒有可儲存的最終文件。",
-      "upToDateToast": "所有最終文件已存在於你的雲端硬碟中。"
+      "upToDateToast": "所有最終文件已存在於你的雲端硬碟中。",
+      "staleToast": "此設定已在其他地方變更。此分頁現在顯示目前的設定。",
+      "notConnected": "此雲端硬碟已不再連接。請在整合服務中重新連接，然後再次儲存此貨運。",
+      "disconnectedNote": "已儲存至{provider} · 該雲端硬碟已中斷連接"
     },
     "picker": {
       "none": "尚未連接任何雲端硬碟。",

@@ -2087,7 +2087,10 @@
       "approvalNote": "Bir sevkiyatın ilk kaydı için onay gerekir.",
       "again": "Yeniden kaydet",
       "nothingToSave": "Henüz kaydedilecek kesinleşmiş belge yok.",
-      "upToDateToast": "Son belgelerin tümü zaten sürücünüzde."
+      "upToDateToast": "Son belgelerin tümü zaten sürücünüzde.",
+      "staleToast": "Bu ayar başka bir yerde değişti. Sekme artık güncel ayarı gösteriyor.",
+      "notConnected": "Bu sürücünün bağlantısı artık yok. Entegrasyonlar bölümünden yeniden bağlayın, ardından bu sevkiyatı tekrar kaydedin.",
+      "disconnectedNote": "Kaydedildi: {provider} · bu sürücünün bağlantısı kesildi"
     },
     "picker": {
       "none": "Henüz bağlı bir sürücü yok.",

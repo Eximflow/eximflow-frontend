@@ -2087,7 +2087,10 @@
       "approvalNote": "Guardar",
       "again": "Guardar de nuevo",
       "nothingToSave": "Aún no hay documentos finales que guardar.",
-      "upToDateToast": "Todo lo final ya está en tu unidad."
+      "upToDateToast": "Todo lo final ya está en tu unidad.",
+      "staleToast": "Esto cambió en otro lugar. La pestaña ahora muestra el ajuste actual.",
+      "notConnected": "Esta unidad ya no está conectada. Vuelve a conectarla en Integraciones y después guarda este envío otra vez.",
+      "disconnectedNote": "Guardado en {provider} · esa unidad se desconectó"
     },
     "picker": {
       "none": "Aún no hay ninguna unidad conectada.",

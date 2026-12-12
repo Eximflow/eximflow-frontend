@@ -340,8 +340,7 @@
       "unknown": "อ่านไฟล์นี้ไม่ได้"
     },
     "review": {
-      "empty": "ยังไม่มีสิ่งที่ต้องตรวจสอบ",
-      "reading": "การตรวจสอบจะเปิดเมื่ออ่านเสร็จ",
+      "reading": "รายการใหม่จะปรากฏที่นี่เมื่ออ่านแต่ละไฟล์เสร็จ",
       "line": "{kind} รอตรวจสอบ {count}",
       "kind": {
         "party": "คู่ค้า",
@@ -349,7 +348,150 @@
         "company_registration": "การจดทะเบียน",
         "company_bank_account": "บัญชีธนาคาร",
         "numbering_series": "การกำหนดเลขที่เอกสาร"
-      }
+      },
+      "filter": {
+        "label": "ตัวกรอง",
+        "status": "สถานะ",
+        "errors": "มีข้อผิดพลาด",
+        "duplicates": "อาจซ้ำ"
+      },
+      "status": {
+        "proposed": "รอตรวจสอบ",
+        "all": "ทั้งหมด",
+        "created": "สร้างแล้ว",
+        "linked": "เชื่อมโยงแล้ว",
+        "rejected": "ปฏิเสธแล้ว"
+      },
+      "kindsLabel": "ประเภทของรายการ",
+      "listLabel": "รายการที่เสนอ",
+      "untitled": "รายการที่ไม่มีชื่อ",
+      "seen": "{count, plural, other {พบใน # ไฟล์}}",
+      "source": {
+        "tally": "จากไฟล์ส่งออก Tally ของคุณ",
+        "rules": "อ่านจากข้อความในเอกสาร"
+      },
+      "errorsCount": "{count, plural, other {# ข้อผิดพลาด}}",
+      "warningsCount": "{count, plural, other {# คำเตือน}}",
+      "duplicate": "อาจซ้ำ",
+      "alreadyHave": "มีอยู่ใน EximFlow แล้ว: {label}",
+      "openRecord": "เปิดรายการ",
+      "emptyDone": "ไม่มีอะไรให้ตรวจสอบแล้ว",
+      "emptyReading": "ยังไม่มีข้อเสนอ — ไฟล์ยังอยู่ระหว่างการอ่าน",
+      "emptyFiltered": "ไม่มีรายการที่ตรงกับตัวกรองเหล่านี้",
+      "loading": "กำลังโหลดรายการที่เสนอ",
+      "action": {
+        "review": "ตรวจสอบ",
+        "accept": "ยอมรับ",
+        "reject": "ปฏิเสธ",
+        "linkExisting": "เชื่อมโยงกับรายการที่มีอยู่",
+        "addNew": "เพิ่มเป็นรายการใหม่",
+        "save": "บันทึกการเปลี่ยนแปลง",
+        "saved": "บันทึกการเปลี่ยนแปลงแล้ว"
+      },
+      "named": {
+        "review": "ตรวจสอบ {name}",
+        "accept": "ยอมรับ {name}",
+        "reject": "ปฏิเสธ {name}",
+        "link": "เชื่อมโยง {name} กับรายการที่มีอยู่",
+        "addNew": "เพิ่ม {name} เป็นรายการใหม่",
+        "select": "เลือก {name}"
+      },
+      "saveFirst": "บันทึกการเปลี่ยนแปลงของคุณก่อน",
+      "edited": "แก้ไขแล้ว",
+      "issue": {
+        "from_document_terms": "เสนอจากเงื่อนไขในเอกสารของคุณ",
+        "sku_generated": "คำแนะนำ: ไม่พบรหัสสินค้า (SKU) จึงสร้างให้หนึ่งรหัส",
+        "hs_not_in_home_schedule": "รหัส HS นี้ไม่อยู่ในพิกัดอัตราศุลกากรของประเทศคุณ",
+        "registration_invalid": "หมายเลขทะเบียนนี้ดูไม่ถูกต้อง",
+        "registration_valid_to_required": "เพิ่มวันที่มีผลถึง",
+        "required": "ต้องกรอกช่องนี้"
+      },
+      "sheet": {
+        "details": "รายละเอียด",
+        "evidence": "ที่มาของข้อมูล",
+        "noEvidence": "ไม่ได้บันทึกข้อความอ้างอิงสำหรับรายการนี้",
+        "evidencePage": "{file} · หน้า {page}",
+        "openFile": "เปิดไฟล์",
+        "fixes": "แก้ไขสิ่งเหล่านี้ก่อนยอมรับ",
+        "masked": "ซ่อนไว้สำหรับบทบาทของคุณ"
+      },
+      "needs": {
+        "company_bank_account": "การยอมรับบัญชีธนาคารต้องมีสิทธิ์เข้าถึงด้านการเงิน",
+        "company_registration": "การยอมรับการจดทะเบียนต้องมีสิทธิ์เข้าถึงการตั้งค่า",
+        "numbering_series": "การยอมรับการกำหนดเลขที่เอกสารต้องมีสิทธิ์เข้าถึงการตั้งค่า"
+      },
+      "bulk": {
+        "label": "การดำเนินการแบบกลุ่ม",
+        "selected": "{count, plural, other {เลือกแล้ว #}}",
+        "accept": "ยอมรับที่เลือก",
+        "reject": "ปฏิเสธที่เลือก",
+        "selectAll": "เลือกทั้งหมดในหน้านี้",
+        "clear": "ล้างการเลือก",
+        "limit": "ครั้งละไม่เกิน 200 รายการ",
+        "summaryAccept": "สร้างแล้ว {created} · เชื่อมโยงแล้ว {linked} · ต้องแก้ไข {failed}",
+        "summaryReject": "ปฏิเสธแล้ว {rejected} · ต้องแก้ไข {failed}"
+      },
+      "errors": {
+        "proposal_decided": "มีคนตัดสินใจรายการนี้ไปแล้ว",
+        "onboarding_import_closed": "การนำเข้านี้เสร็จสิ้นแล้ว",
+        "field_unknown": "ตั้งค่าช่องนี้ที่นี่ไม่ได้",
+        "value_too_long": "ใช้ไม่เกิน 2,000 ตัวอักษร",
+        "proposal_invalid": "{count, plural, other {แก้ไข # ช่องก่อนยอมรับ}}",
+        "changed": "มีคนอื่นเปลี่ยนแปลงแล้ว — โปรดโหลดใหม่",
+        "reload": "โหลดใหม่",
+        "duplicate_not_found": "รายการที่มีอยู่ไม่พร้อมใช้งานอีกต่อไป เพิ่มรายการนี้เป็นรายการใหม่หรือปฏิเสธ"
+      },
+      "fields": {
+        "legal_name": "ชื่อตามกฎหมาย",
+        "display_name": "ชื่อที่แสดง",
+        "roles": "บทบาท",
+        "country": "ประเทศ",
+        "tax_id": "เลขประจำตัวผู้เสียภาษี",
+        "email": "อีเมล",
+        "website": "เว็บไซต์",
+        "phone": "โทรศัพท์",
+        "whatsapp": "WhatsApp",
+        "contact_name": "ผู้ติดต่อ",
+        "address_line1": "ที่อยู่บรรทัดที่ 1",
+        "address_line2": "ที่อยู่บรรทัดที่ 2",
+        "city": "เมือง",
+        "region": "จังหวัดหรือภูมิภาค",
+        "postal_code": "รหัสไปรษณีย์",
+        "default_currency": "สกุลเงินเริ่มต้น",
+        "payment_terms_days": "เงื่อนไขการชำระเงิน (วัน)",
+        "default_incoterm": "Incoterm เริ่มต้น",
+        "default_incoterm_place": "สถานที่ Incoterm",
+        "notes": "หมายเหตุ",
+        "sku": "รหัสสินค้า (SKU)",
+        "name": "ชื่อ",
+        "description": "คำอธิบาย",
+        "hs_code": "รหัส HS",
+        "unit": "หน่วย",
+        "origin_country": "ประเทศต้นกำเนิด",
+        "default_packing": "การบรรจุเริ่มต้น",
+        "net_weight_per_unit": "น้ำหนักสุทธิต่อหน่วย",
+        "weight_unit": "หน่วยน้ำหนัก",
+        "type_code": "ประเภทการจดทะเบียน",
+        "number": "หมายเลข",
+        "issuer": "ออกโดย",
+        "valid_to": "มีผลถึง",
+        "label": "ชื่อเรียกบัญชี",
+        "currency": "สกุลเงิน",
+        "account_holder": "ชื่อเจ้าของบัญชี",
+        "bank_name": "ชื่อธนาคาร",
+        "bank_address": "ที่อยู่ธนาคาร",
+        "account_number": "เลขที่บัญชี",
+        "iban": "IBAN",
+        "swift_bic": "รหัส SWIFT/BIC",
+        "routing_code": "รหัสเส้นทาง",
+        "routing_type": "ประเภทรหัสเส้นทาง",
+        "ad_code": "รหัส AD",
+        "key": "ชุดเลขที่",
+        "template": "รูปแบบเลขที่",
+        "reset": "การรีเซ็ต",
+        "next_value": "เลขที่ถัดไป"
+      },
+      "alreadyHaveShort": "มีอยู่ใน EximFlow แล้ว"
     }
   }
 }

@@ -2087,7 +2087,10 @@
       "approvalNote": "货运的首次保存需要审批。",
       "again": "再次保存",
       "nothingToSave": "尚无可保存的定稿单证。",
-      "upToDateToast": "所有定稿单证已在您的云盘中。"
+      "upToDateToast": "所有定稿单证已在您的云盘中。",
+      "staleToast": "此设置已在别处更改。该标签页现在显示当前设置。",
+      "notConnected": "此云盘已不再连接。请在“集成”中重新连接，然后再次保存此货运。",
+      "disconnectedNote": "已保存到{provider} · 该云盘已断开连接"
     },
     "picker": {
       "none": "尚未连接任何云盘。",

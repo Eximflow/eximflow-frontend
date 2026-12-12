@@ -37,6 +37,7 @@ import type {
   DocumentReview,
   DocumentSet,
   DocumentSetCreate,
+  DocumentSetReissue,
   DocumentSetSend,
   DocumentSetSendResult,
   DocumentSetUpdate,
@@ -241,6 +242,10 @@ export interface DocumentsApi {
   mergeDocumentSet(id: string, opts?: WriteOpts): Promise<DocumentSet>;
   /** send_document_set: POST /document-sets/{id}/send (202, Idempotency-Key) → the outbound message. */
   sendDocumentSet(id: string, body: DocumentSetSend, opts?: WriteOpts): Promise<DocumentSetSendResult>;
+  // set reissue start
+  /** reissue_document_set: POST /document-sets/{id}/reissue (If-Match = etagFor(set.version), Idempotency-Key) → the set back in draft and what was redrafted. All or nothing. */
+  reissueDocumentSet(id: string, opts: WriteOpts): Promise<DocumentSetReissue>;
+  // set reissue end
   archiveDocumentSet(id: string, opts: WriteOpts): Promise<void>;
 
   /* courier dispatches (DOC-11) */

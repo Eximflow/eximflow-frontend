@@ -3003,6 +3003,48 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/document-templates/from-sample": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draft an inactive designer template from an uploaded sample with AI
+         * @description The sample is a PDF, scan or photo (rendered, at most 10 pages) or a Word or Excel file.
+         *     Labels follow the sample's wording; every value maps to one of the designer's fields, and
+         *     what can't be mapped is listed in `unmapped`. Fields the document must print are added with
+         *     their default labels (`added_items`). The template is saved switched off. 404 document,
+         *     409 `ai_feature_disabled` / `document_not_ready`, 422 `sample_format_unsupported` /
+         *     `sample_too_long` / `draft_failed` (with `run_id`), 503 `draft_deferred`.
+         */
+        post: operations["create_template_from_sample"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/document-templates/from-sample/{template_sample_run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A template drafted from a sample, with what it could not map */
+        get: operations["get_template_sample_run"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/document-templates/layout-schema": {
         parameters: {
             query?: never;
@@ -3848,6 +3890,24 @@ export interface paths {
         /** One shipping bill's realisation chain with the records behind each step */
         get: operations["get_export_proceeds"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/export-proceeds/{declaration_id}/bank-confirmation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The bank's view of a shipping bill, as last recorded */
+        get: operations["get_proceeds_bank_confirmation"];
+        /** Record the bank's view of a shipping bill (shows open or closed) */
+        put: operations["put_proceeds_bank_confirmation"];
         post?: never;
         delete?: never;
         options?: never;
@@ -11285,6 +11345,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/report-schedules/{report_schedule_id}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The run log of a report schedule, newest first */
+        get: operations["list_report_schedule_runs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/report-schedules/{report_schedule_id}/send-now": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a report schedule now
+         * @description Runs it in this request (`manual`) for an active or paused schedule, without moving its
+         *     next run; its creator or a workspace admin, at most 5 times an hour (429
+         *     `send_now_limited`).
+         */
+        post: operations["send_report_schedule_now"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/reports": {
         parameters: {
             query?: never;
@@ -16232,6 +16331,21 @@ export interface components {
          * @enum {string}
          */
         ActorType: "human" | "ai" | "system" | "external";
+        /**
+         * AddedItemRead
+         * @description An item the draft lacked that the document's agreement check needs (ADR 0052), added with
+         *     its default label: the designer shows it so the person can check the wording.
+         */
+        AddedItemRead: {
+            /** Block Id */
+            block_id: string;
+            /** Key */
+            key: string;
+            /** Kind */
+            kind: string;
+            /** Label */
+            label: string;
+        };
         /** Address */
         "Address-Input": {
             /** City */
@@ -16814,7 +16928,7 @@ export interface components {
          * AlertKind
          * @enum {string}
          */
-        AlertKind: "proceeds_deadline_passed" | "proceeds_deadline_near" | "lot_expiring_unallocated" | "registration_expiring" | "ebrc_missing" | "lc_shipment_date_near" | "lc_presentation_closing" | "lc_amendment_pending" | "forward_cover_maturing" | "incentive_not_credited" | "quotation_below_margin_floor" | "documents_incomplete" | "scrip_expiring" | "incentive_unclaimed";
+        AlertKind: "proceeds_deadline_passed" | "proceeds_deadline_near" | "lot_expiring_unallocated" | "registration_expiring" | "ebrc_missing" | "lc_shipment_date_near" | "lc_presentation_closing" | "lc_amendment_pending" | "forward_cover_maturing" | "incentive_not_credited" | "quotation_below_margin_floor" | "documents_incomplete" | "scrip_expiring" | "incentive_unclaimed" | "proceeds_caution_risk";
         /** AlertLink */
         AlertLink: {
             /** Href */
@@ -18028,6 +18142,12 @@ export interface components {
             /** Sales Order Id */
             sales_order_id?: string | null;
         };
+        /**
+         * BankProceedsStatus
+         * @description The bank's own view of a shipping bill, recorded by a person (IN: EDPMS at the AD bank).
+         * @enum {string}
+         */
+        BankProceedsStatus: "open" | "closed";
         /**
          * BankRoute
          * @enum {string}
@@ -21586,6 +21706,10 @@ export interface components {
             order_ref: string | null;
             /** Outgoing Payment Id */
             outgoing_payment_id: string | null;
+            /** Reversed By Note Id */
+            reversed_by_note_id?: string | null;
+            /** Reversed By Note Number */
+            reversed_by_note_number?: string | null;
             /**
              * Sales Order Id
              * Format: uuid
@@ -21886,6 +22010,8 @@ export interface components {
             bank_address?: string | null;
             /** Bank Name */
             bank_name: string;
+            /** Bank Party Id */
+            bank_party_id?: string | null;
             /** Country */
             country: string;
             /** Currency */
@@ -21930,6 +22056,8 @@ export interface components {
             bank_address: string | null;
             /** Bank Name */
             bank_name: string;
+            /** Bank Party Id */
+            bank_party_id?: string | null;
             /** Country */
             country: string;
             /**
@@ -21991,6 +22119,8 @@ export interface components {
             bank_address?: string | null;
             /** Bank Name */
             bank_name?: string | null;
+            /** Bank Party Id */
+            bank_party_id?: string | null;
             /** Country */
             country?: string | null;
             /** Currency */
@@ -23722,6 +23852,7 @@ export interface components {
             /** Cycle Started At */
             cycle_started_at: string | null;
             open_request: components["schemas"]["CreditRequestSummary"] | null;
+            paused_reason?: components["schemas"]["FeatureReason"] | null;
             /**
              * Pauses At Zero
              * @default false
@@ -23770,6 +23901,7 @@ export interface components {
             /** Cycle Started At */
             cycle_started_at: string | null;
             open_request: components["schemas"]["CreditRequestSummary"] | null;
+            paused_reason?: components["schemas"]["FeatureReason"] | null;
             /**
              * Pauses At Zero
              * @default false
@@ -24275,6 +24407,8 @@ export interface components {
             declaration_date?: string | null;
             /** Exchange Rate */
             exchange_rate?: (number | string) | null;
+            freight?: components["schemas"]["DutyAdditionIn-Input"] | null;
+            insurance?: components["schemas"]["DutyAdditionIn-Input"] | null;
             /** Lines */
             lines?: components["schemas"]["DeclarationLineIn-Input"][];
             /** Notes */
@@ -24311,6 +24445,8 @@ export interface components {
             declaration_date?: string | null;
             /** Exchange Rate */
             exchange_rate?: string | null;
+            freight?: components["schemas"]["DutyAdditionIn-Output"] | null;
+            insurance?: components["schemas"]["DutyAdditionIn-Output"] | null;
             /** Lines */
             lines?: components["schemas"]["DeclarationLineIn-Output"][];
             /** Notes */
@@ -24494,8 +24630,14 @@ export interface components {
             };
             /** Description */
             description: string;
+            /** Levy Rates */
+            levy_rates?: {
+                [key: string]: number | string;
+            };
             /** Line No */
             line_no?: number | null;
+            /** Origin Country */
+            origin_country?: string | null;
             /** Product Id */
             product_id?: string | null;
             /** Quantity */
@@ -24515,8 +24657,14 @@ export interface components {
             };
             /** Description */
             description: string;
+            /** Levy Rates */
+            levy_rates?: {
+                [key: string]: string;
+            };
             /** Line No */
             line_no?: number | null;
+            /** Origin Country */
+            origin_country?: string | null;
             /** Product Id */
             product_id?: string | null;
             /** Quantity */
@@ -24536,8 +24684,14 @@ export interface components {
             };
             /** Description */
             description: string;
+            /** Levy Rates */
+            levy_rates?: {
+                [key: string]: string;
+            };
             /** Line No */
             line_no: number;
+            /** Origin Country */
+            origin_country?: string | null;
             /** Product Id */
             product_id: string | null;
             /** Quantity */
@@ -24727,11 +24881,13 @@ export interface components {
             facts?: {
                 [key: string]: string | boolean | null;
             };
+            freight?: components["schemas"]["DutyAdditionRead"] | null;
             /**
              * Id
              * Format: uuid
              */
             id: string;
+            insurance?: components["schemas"]["DutyAdditionRead"] | null;
             /** Lines */
             lines?: components["schemas"]["DeclarationLineRead"][];
             /** Notes */
@@ -24823,6 +24979,7 @@ export interface components {
             /** Country */
             country: string;
             direction: components["schemas"]["TradeDirection"];
+            duty_inputs?: components["schemas"]["DutyInputsRead"] | null;
             /** Events */
             events: components["schemas"]["EventKindRead"][];
             /** Fields */
@@ -24867,6 +25024,8 @@ export interface components {
             declaration_date?: string | null;
             /** Exchange Rate */
             exchange_rate?: (number | string) | null;
+            freight?: components["schemas"]["DutyAdditionIn-Input"] | null;
+            insurance?: components["schemas"]["DutyAdditionIn-Input"] | null;
             /** Lines */
             lines?: components["schemas"]["DeclarationLineIn-Input"][] | null;
             /** Notes */
@@ -24897,6 +25056,8 @@ export interface components {
             declaration_date?: string | null;
             /** Exchange Rate */
             exchange_rate?: string | null;
+            freight?: components["schemas"]["DutyAdditionIn-Output"] | null;
+            insurance?: components["schemas"]["DutyAdditionIn-Output"] | null;
             /** Lines */
             lines?: components["schemas"]["DeclarationLineIn-Output"][] | null;
             /** Notes */
@@ -25039,6 +25200,15 @@ export interface components {
             bom_id: string;
             /** Bom Revision */
             bom_revision: number;
+            /** Component Name */
+            component_name: string;
+            /**
+             * Component Product Id
+             * Format: uuid
+             */
+            component_product_id: string;
+            /** Component Sku */
+            component_sku: string;
             /** Covered Qty */
             covered_qty: string;
             /**
@@ -26774,6 +26944,12 @@ export interface components {
             display?: string | null;
             /** Evidence */
             evidence: components["schemas"]["DraftEvidenceRead"][];
+            /**
+             * From Source
+             * @description The value is an amount read from the source: check it before saving.
+             * @default false
+             */
+            from_source: boolean;
             /** Label */
             label: string;
             /** Path */
@@ -26787,7 +26963,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "lc_application" | "registration" | "company_profile";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "lc_application" | "registration" | "company_profile" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements" | "credit_note" | "price_list";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -26805,7 +26981,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable" | "purchase_order_required" | "purchase_order_not_priced" | "registration_type_unknown" | "registration_invalid";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable" | "purchase_order_required" | "purchase_order_not_priced" | "registration_type_unknown" | "registration_invalid" | "port_timezone_unknown" | "ambiguous_date" | "no_shipment_line" | "un_number_unknown" | "document_type_unknown" | "amount_not_in_quote" | "currency_mismatch";
         };
         /** DraftRunRead */
         DraftRunRead: {
@@ -27122,6 +27298,47 @@ export interface components {
          * @enum {string}
          */
         DueDateBasis: "extension" | "realisation_record" | "invoice_date";
+        /**
+         * DutyAdditionIn
+         * @description Freight or insurance, in the declaration currency or the customs currency.
+         */
+        "DutyAdditionIn-Input": {
+            /** Amount */
+            amount: number | string;
+            /** Currency */
+            currency: string;
+        };
+        /**
+         * DutyAdditionIn
+         * @description Freight or insurance, in the declaration currency or the customs currency.
+         */
+        "DutyAdditionIn-Output": {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
+        /** DutyAdditionRead */
+        DutyAdditionRead: {
+            /** Amount */
+            amount: string;
+            /** Currency */
+            currency: string;
+        };
+        /** DutyInputsRead */
+        DutyInputsRead: {
+            /** Additions */
+            additions: {
+                [key: string]: ("freight" | "insurance")[];
+            };
+            /**
+             * Basis
+             * @enum {string}
+             */
+            basis: "CIF" | "CFR" | "FOB";
+            /** Levies */
+            levies: components["schemas"]["LevyInputRead"][];
+        };
         /**
          * DutyOverride
          * @description A person's amount for one levy on one line (an exemption, a licence debit): it replaces
@@ -28072,6 +28289,7 @@ export interface components {
             band: components["schemas"]["ProceedsBand"];
             /** Bank Code */
             bank_code: string | null;
+            bank_confirmation?: components["schemas"]["ProceedsBankConfirmationRead"] | null;
             /** Customer Id */
             customer_id: string | null;
             /** Customer Name */
@@ -28083,6 +28301,11 @@ export interface components {
              * Format: uuid
              */
             declaration_id: string;
+            /**
+             * Differs From Records
+             * @default false
+             */
+            differs_from_records: boolean;
             /** Due Date */
             due_date: string | null;
             due_date_basis: components["schemas"]["DueDateBasis"] | null;
@@ -28151,6 +28374,7 @@ export interface components {
             band: components["schemas"]["ProceedsBand"];
             /** Bank Code */
             bank_code: string | null;
+            bank_confirmation?: components["schemas"]["ProceedsBankConfirmationRead"] | null;
             /** Customer Id */
             customer_id: string | null;
             /** Customer Name */
@@ -28162,6 +28386,11 @@ export interface components {
              * Format: uuid
              */
             declaration_id: string;
+            /**
+             * Differs From Records
+             * @default false
+             */
+            differs_from_records: boolean;
             /** Due Date */
             due_date: string | null;
             due_date_basis: components["schemas"]["DueDateBasis"] | null;
@@ -30908,6 +31137,12 @@ export interface components {
          * @enum {string}
          */
         HolidaySource: "python-holidays";
+        /**
+         * HsEdition
+         * @description The HS edition an agreement's product-specific rules are written in.
+         * @enum {string}
+         */
+        HsEdition: "HS2007" | "HS2012" | "HS2017" | "HS2022";
         /** HsEntryRead */
         HsEntryRead: {
             /**
@@ -31553,6 +31788,8 @@ export interface components {
             consignment_note_no?: string | null;
             /** Container Ids */
             container_ids?: string[];
+            /** Distance Km */
+            distance_km?: number | null;
             /** Driver Name */
             driver_name?: string | null;
             /** Driver Phone */
@@ -31566,6 +31803,10 @@ export interface components {
             planned_departure_at?: string | null;
             /** To Place */
             to_place: string;
+            /** To Postal Code */
+            to_postal_code?: string | null;
+            /** To Region */
+            to_region?: string | null;
             /** Transport Permit No */
             transport_permit_no?: string | null;
             /** Transport Permit Valid Until */
@@ -31592,6 +31833,8 @@ export interface components {
             created_at: string;
             /** Departed At */
             departed_at: string | null;
+            /** Distance Km */
+            distance_km: number | null;
             /** Driver Name */
             driver_name: string | null;
             /** Driver Phone */
@@ -31616,6 +31859,10 @@ export interface components {
             status: components["schemas"]["TripStatus"];
             /** To Place */
             to_place: string;
+            /** To Postal Code */
+            to_postal_code: string | null;
+            /** To Region */
+            to_region: string | null;
             /** Transport Permit No */
             transport_permit_no: string | null;
             /** Transport Permit Valid Until */
@@ -31647,6 +31894,8 @@ export interface components {
             container_ids?: string[] | null;
             /** Departed At */
             departed_at?: string | null;
+            /** Distance Km */
+            distance_km?: number | null;
             /** Driver Name */
             driver_name?: string | null;
             /** Driver Phone */
@@ -31661,6 +31910,10 @@ export interface components {
             status?: components["schemas"]["TripStatus"] | null;
             /** To Place */
             to_place?: string | null;
+            /** To Postal Code */
+            to_postal_code?: string | null;
+            /** To Region */
+            to_region?: string | null;
             /** Transport Permit No */
             transport_permit_no?: string | null;
             /** Transport Permit Valid Until */
@@ -35176,6 +35429,17 @@ export interface components {
             /** Message */
             message: string;
             to_level: components["schemas"]["AutonomyLevel"];
+        };
+        /** LevyInputRead */
+        LevyInputRead: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Rate */
+            rate: string | null;
+            /** Recoverable */
+            recoverable: boolean | null;
         };
         /**
          * LevyTotal
@@ -39388,6 +39652,8 @@ export interface components {
             code: string;
             /** Cumulation */
             cumulation: string[];
+            /** De Minimis Excluded Chapters */
+            de_minimis_excluded_chapters: string[];
             /** De Minimis Pct */
             de_minimis_pct: string;
             /**
@@ -39397,10 +39663,13 @@ export interface components {
             effective_from: string;
             /** Fob Rvc Uplift Pct */
             fob_rvc_uplift_pct: string;
+            hs_edition: components["schemas"]["HsEdition"];
             /** Name */
             name: string;
             /** Parties */
             parties: string[];
+            /** Party Countries */
+            party_countries: string[];
             /** Party Entry Into Force */
             party_entry_into_force: {
                 [key: string]: string | null;
@@ -41241,6 +41510,13 @@ export interface components {
         Page_SampleRead_: {
             /** Items */
             items: components["schemas"]["SampleRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[ScheduleRunRead] */
+        Page_ScheduleRunRead_: {
+            /** Items */
+            items: components["schemas"]["ScheduleRunRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -43694,6 +43970,45 @@ export interface components {
          * @enum {string}
          */
         ProceedsBand: "ok" | "due_soon" | "overdue" | "caution" | "no_due_date";
+        /** ProceedsBankConfirmationRead */
+        ProceedsBankConfirmationRead: {
+            bank_status: components["schemas"]["BankProceedsStatus"];
+            /**
+             * Confirmed On
+             * Format: date
+             */
+            confirmed_on: string;
+            /**
+             * Declaration Id
+             * Format: uuid
+             */
+            declaration_id: string;
+            /** Note */
+            note: string | null;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Updated By */
+            updated_by: string | null;
+            /** Version */
+            version: number;
+        };
+        /**
+         * ProceedsBankConfirmationWrite
+         * @description The bank's own view of the shipping bill, as a person read it (IN: EDPMS).
+         */
+        ProceedsBankConfirmationWrite: {
+            bank_status: components["schemas"]["BankProceedsStatus"];
+            /**
+             * Confirmed On
+             * Format: date
+             */
+            confirmed_on: string;
+            /** Note */
+            note?: string | null;
+        };
         /** ProceedsBlock */
         ProceedsBlock: {
             /** Applies */
@@ -50071,10 +50386,50 @@ export interface components {
             user_id: string | null;
         };
         /**
+         * ScheduleRunRead
+         * @description One run of a schedule: on time (`schedule`, with its slot) or a person's "Send now"
+         *     (`manual`). `error` is a code the frontend words (`creator_no_access`, `external_not_sent`,
+         *     ...); a `sent` run may carry `external_not_sent` when outside recipients were left out.
+         */
+        ScheduleRunRead: {
+            /** Error */
+            error: string | null;
+            /** File Name */
+            file_name: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Ran At
+             * Format: date-time
+             */
+            ran_at: string;
+            /** Recipient Count */
+            recipient_count: number;
+            /** Row Count */
+            row_count: number | null;
+            /**
+             * Schedule Id
+             * Format: uuid
+             */
+            schedule_id: string;
+            /** Scheduled For */
+            scheduled_for: string | null;
+            status: components["schemas"]["ScheduleRunStatus"];
+            trigger: components["schemas"]["ScheduleRunTrigger"];
+        };
+        /**
          * ScheduleRunStatus
          * @enum {string}
          */
         ScheduleRunStatus: "sent" | "skipped_empty" | "failed";
+        /**
+         * ScheduleRunTrigger
+         * @enum {string}
+         */
+        ScheduleRunTrigger: "schedule" | "manual";
         /**
          * ScheduleStatus
          * @enum {string}
@@ -52085,6 +52440,8 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /** Origin Country */
+            origin_country?: string | null;
             /** Owner User Id */
             owner_user_id: string | null;
             phase: components["schemas"]["ShipmentPhase"];
@@ -54813,6 +55170,22 @@ export interface components {
             /** Items */
             items: components["schemas"]["TemplateCandidateRead"][];
         };
+        /** TemplateFromSampleCreate */
+        TemplateFromSampleCreate: {
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            document_type_code: components["schemas"]["ComposeDocType"];
+            /**
+             * Locale
+             * @default en
+             */
+            locale: string;
+            /** Name */
+            name?: string | null;
+        };
         /** TemplateLayout */
         TemplateLayout: {
             /** Blocks */
@@ -54883,6 +55256,56 @@ export interface components {
              */
             subject_id: string;
             subject_type: components["schemas"]["SubjectType"];
+        };
+        /** TemplateSampleRunRead */
+        TemplateSampleRunRead: {
+            /** Added Items */
+            added_items: components["schemas"]["AddedItemRead"][];
+            /** Ai Run Id */
+            ai_run_id: string | null;
+            /** Confidence */
+            confidence: string | null;
+            /** Cost Usd */
+            cost_usd: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Document Id
+             * Format: uuid
+             */
+            document_id: string;
+            document_type_code: components["schemas"]["ComposeDocType"];
+            /** Error Code */
+            error_code: string | null;
+            /** Escalated */
+            escalated: boolean;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Locale */
+            locale: string;
+            /** Model */
+            model: string | null;
+            /** Prompt Version */
+            prompt_version: string | null;
+            /**
+             * Source Mode
+             * @enum {string}
+             */
+            source_mode: "vision" | "text";
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "drafted" | "failed";
+            template: components["schemas"]["DocumentTemplateRead"] | null;
+            /** Unmapped */
+            unmapped: components["schemas"]["UnmappedValueRead"][];
         };
         /** TemplateVariantCreate */
         TemplateVariantCreate: {
@@ -56071,6 +56494,22 @@ export interface components {
             /** Symbol */
             symbol: string | null;
         };
+        /** UnmappedValueRead */
+        UnmappedValueRead: {
+            /** Block Id */
+            block_id?: string | null;
+            /** Cell */
+            cell?: string | null;
+            /** Page */
+            page?: number | null;
+            /**
+             * Reason
+             * @enum {string}
+             */
+            reason: "no_field" | "key_not_allowed" | "text_too_long";
+            /** Text */
+            text: string;
+        };
         /** UnvaluedShipment */
         UnvaluedShipment: {
             /** Ref */
@@ -56805,7 +57244,7 @@ export interface components {
          * @description Pages whose layout, grouping and filters are remembered per user.
          * @enum {string}
          */
-        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales" | "report:margin" | "report:freight" | "cases" | "returns" | "guarantees" | "job-work";
+        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales" | "report:margin" | "report:freight" | "cases" | "returns" | "guarantees" | "job-work" | "igst-check" | "commissions";
         /** ViewPreferenceRead */
         ViewPreferenceRead: {
             /** Filters */
@@ -72546,6 +72985,144 @@ export interface operations {
             };
         };
     };
+    create_template_from_sample: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplateFromSampleCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateSampleRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_template_sample_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                template_sample_run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TemplateSampleRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_template_layout_schema: {
         parameters: {
             query?: never;
@@ -76772,6 +77349,8 @@ export interface operations {
                 shipment_id?: string | null;
                 cursor?: string | null;
                 limit?: number;
+                /** @description True: only bills whose bank view differs from our records */
+                differs?: boolean | null;
             };
             header?: never;
             path?: never;
@@ -76875,6 +77454,182 @@ export interface operations {
             };
             /** @description Some fields need attention. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_proceeds_bank_confirmation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProceedsBankConfirmationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_proceeds_bank_confirmation: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                declaration_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProceedsBankConfirmationWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProceedsBankConfirmationRead"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProceedsBankConfirmationRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -118629,6 +119384,154 @@ export interface operations {
             };
             /** @description Send `If-Match` with the version you loaded. */
             428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_report_schedule_runs: {
+        parameters: {
+            query?: {
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_ScheduleRunRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    send_report_schedule_now: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path: {
+                report_schedule_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScheduleRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

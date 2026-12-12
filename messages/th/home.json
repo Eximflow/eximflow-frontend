@@ -328,5 +328,38 @@
       "none": "ไม่ต้องแปลงค่า ทุกจำนวนเป็น {base}",
       "missing": "ไม่มีอัตราที่บันทึกไว้สำหรับ {currencies}: จำนวนเหล่านั้นจะไม่ถูกแปลงค่า"
     }
+  },
+  "moneyAtRisk": {
+    "title": "เงินที่มีความเสี่ยง",
+    "loading": "กำลังโหลดเงินที่มีความเสี่ยง",
+    "total": "ยอดรวมที่มีความเสี่ยง",
+    "totalSelected": "ยอดรวมของประเภทที่เลือก",
+    "recovered": "เรียกคืนได้ตั้งแต่ {date}",
+    "recoveredSelected": "เรียกคืนได้ตั้งแต่ {date} (ประเภทที่เลือก)",
+    "recoveredCard": "เรียกคืนได้ในปีนี้",
+    "asOf": "ณ วันที่ {date}",
+    "lastChecked": "ตรวจล่าสุด {when}",
+    "items": "{count, plural, other {# รายการ}}",
+    "seeAll": "ดูทั้งหมด",
+    "checkAgain": "ตรวจอีกครั้ง",
+    "checking": "กำลังตรวจ…",
+    "checked": "ตรวจอีกครั้งแล้ว",
+    "kindsLabel": "กรองตามประเภท",
+    "kindsAll": "ทั้งหมด",
+    "nothingTitle": "ขณะนี้ไม่มีรายการที่มีความเสี่ยง",
+    "nothingBody": "ตรวจล่าสุด {when}",
+    "nothingKindTitle": "ไม่มีรายการประเภทนี้",
+    "nothingKindClear": "แสดงทุกประเภท",
+    "due": {
+      "overdue": "{count, plural, other {เกินกำหนด # วัน}}",
+      "today": "ครบกำหนดวันนี้",
+      "upcoming": "{count, plural, other {ในอีก # วัน}}"
+    },
+    "firstFlagged": "ถูกระบุครั้งแรกเมื่อ {date}",
+    "next": "ขั้นตอนถัดไป: {action}",
+    "notConverted": "ยังไม่แปลงค่า",
+    "record": "เปิดระเบียน",
+    "truncated": "แสดง {shown} รายการที่มีมูลค่าสูงสุดจากทั้งหมด {count} รายการ",
+    "listLabel": "รายการที่มีความเสี่ยง"
   }
 }

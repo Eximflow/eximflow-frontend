@@ -328,5 +328,38 @@
       "none": "Keine Umrechnung nötig; alle Beträge sind in {base}.",
       "missing": "Kein hinterlegter Kurs für {currencies}: Diese Beträge werden nicht umgerechnet."
     }
+  },
+  "moneyAtRisk": {
+    "title": "Gefährdetes Geld",
+    "loading": "Gefährdetes Geld wird geladen",
+    "total": "Gesamt gefährdet",
+    "totalSelected": "Summe für die gewählten Arten",
+    "recovered": "Zurückgeholt seit {date}",
+    "recoveredSelected": "Zurückgeholt seit {date} (gewählte Arten)",
+    "recoveredCard": "In diesem Jahr zurückgeholt",
+    "asOf": "Stand {date}",
+    "lastChecked": "Zuletzt geprüft {when}",
+    "items": "{count, plural, one {# Posten} other {# Posten}}",
+    "seeAll": "Alle anzeigen",
+    "checkAgain": "Erneut prüfen",
+    "checking": "Wird geprüft…",
+    "checked": "Erneut geprüft",
+    "kindsLabel": "Nach Art filtern",
+    "kindsAll": "Alle",
+    "nothingTitle": "Derzeit ist nichts gefährdet",
+    "nothingBody": "Zuletzt geprüft {when}.",
+    "nothingKindTitle": "Nichts dieser Art",
+    "nothingKindClear": "Alle Arten anzeigen",
+    "due": {
+      "overdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+      "today": "Heute fällig",
+      "upcoming": "{count, plural, one {In # Tag} other {In # Tagen}}"
+    },
+    "firstFlagged": "Zuerst markiert am {date}",
+    "next": "Nächster Schritt: {action}",
+    "notConverted": "Nicht umgerechnet",
+    "record": "Datensatz öffnen",
+    "truncated": "Die {shown} größten von {count} Posten werden angezeigt",
+    "listLabel": "Gefährdete Posten"
   }
 }

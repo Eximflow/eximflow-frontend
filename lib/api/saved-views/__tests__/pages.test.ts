@@ -32,7 +32,7 @@ describe("saved views page keys", () => {
 
   it("supports every useListState page key except patterns-demo", () => {
     // Pages the contract's ViewPage enum doesn't know yet: saved views stay hidden there until the backend adds them.
-    const notInContract = new Set(["patterns-demo", "supplier-bills" /* kushalninjatech/eximflow-backend#793 */, "export-licences" /* kushalninjatech/eximflow-backend#803 */, "cases" /* backend ViewPage enum lacks it: backend follow-up */, "igst-check" /* #355: backend ViewPage enum lacks it; saved views stay hidden until it is added */]);
+    const notInContract = new Set(["patterns-demo", "supplier-bills" /* kushalninjatech/eximflow-backend#793 */, "export-licences" /* kushalninjatech/eximflow-backend#803 */, "cases" /* backend ViewPage enum lacks it: backend follow-up */]);
     const missing = [...listPageKeys()].filter(([key]) => !notInContract.has(key) && !(VIEW_PAGES as readonly string[]).includes(key));
     expect(missing).toEqual([]);
   });
