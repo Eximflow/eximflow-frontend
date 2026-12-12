@@ -201,6 +201,7 @@
     "noMatchesBody": "更改或清除篩選條件，以查看更多內容。",
     "noAccessTitle": "你無權存取此項",
     "noAccessGeneric": "你的身份不包括此項權限。",
+    "noAccessCosts": "你的身份無法查看供應商成本。",
     "noAccessNamed": "你的身份無法{verb}{what}。",
     "verbSee": "查看",
     "verbApprove": "批准",

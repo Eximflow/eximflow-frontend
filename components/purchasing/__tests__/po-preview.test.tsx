@@ -1,0 +1,42 @@
+import "@/components/ui/__tests__/helpers";
+import { cleanup, screen, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { renderWithProviders } from "@/components/patterns/__tests__/utils";
+import { setApiMode } from "@/lib/api/core/config";
+import { poId } from "@/lib/api/purchasing/fixtures";
+import { setCurrentDemo } from "@/lib/auth/demo";
+import { PurchaseOrderPreviewScreen } from "../po-preview";
+
+// Count the calls the preview makes (the real implementation still runs).
+const calls = vi.hoisted(() => ({ ops: [] as string[] }));
+vi.mock("@/lib/api/core/ops", async (orig) => {
+  const m = await orig<typeof import("@/lib/api/core/ops")>();
+  return {
+    ...m,
+    callOp: ((name: string, ...rest: never[]) => {
+      calls.ops.push(name);
+      return (m.callOp as (n: string, ...r: never[]) => unknown)(name, ...rest);
+    }) as typeof m.callOp,
+  };
+});
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/x", useSearchParams: () => new URLSearchParams() }));
+
+afterEach(() => {
+  cleanup();
+  setApiMode(null);
+  setCurrentDemo(null);
+  calls.ops.length = 0;
+});
+
+describe("PO-03 preview (FE #432)", () => {
+  it("asks for the document preview once, not once per hook that wanted it", async () => {
+    setApiMode("mock");
+    setCurrentDemo("demo_owner");
+    renderWithProviders(<PurchaseOrderPreviewScreen id={poId(3)} />);
+    await waitFor(() => expect(document.querySelector("iframe")).toBeTruthy(), { timeout: 5000 });
+    // Past the surface's 450 ms debounce, so a late second request would also show up.
+    await new Promise((r) => setTimeout(r, 700));
+    expect(calls.ops.filter((n) => n === "preview_document")).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Download" })).toBeTruthy();
+  });
+});

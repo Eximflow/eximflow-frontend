@@ -201,6 +201,7 @@
     "noMatchesBody": "Change or clear the filters to see more.",
     "noAccessTitle": "You don't have access to this",
     "noAccessGeneric": "Your role doesn't include this.",
+    "noAccessCosts": "Your role can't see supplier costs.",
     "noAccessNamed": "Your role can't {verb} {what}.",
     "verbSee": "see",
     "verbApprove": "approve",

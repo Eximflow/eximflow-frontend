@@ -212,7 +212,7 @@ void HOUR;
  * POST /documents/generate/preview answers text/html, which the JSON client can't parse, so http mode fetches the
  * text directly (same auth, tenant and language headers as the request layer).
  */
-async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Promise<string> {
+export async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Promise<string> {
   if (getApiMode() === "mock") return (await callOp("preview_document", { body: request, signal })) as unknown as string;
   const token = await getAccessToken();
   const tenant = getTenantId();

@@ -201,6 +201,7 @@
     "noMatchesBody": "Cambi o rimuova i filtri per vedere di più.",
     "noAccessTitle": "Non ha accesso a questo",
     "noAccessGeneric": "Il Suo ruolo non include questo.",
+    "noAccessCosts": "Il Suo ruolo non può vedere i costi dei fornitori.",
     "noAccessNamed": "Il Suo ruolo non può {verb} {what}.",
     "verbSee": "vedere",
     "verbApprove": "approvare",

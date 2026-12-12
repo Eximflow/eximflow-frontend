@@ -115,13 +115,13 @@ export function permissionText(t: PatternsT, permission?: string | null): string
   return t("states.noAccessNamed", { verb, what });
 }
 
-export function NoAccess({ permission, className, compact }: { permission?: string | null; className?: string; compact?: boolean }) {
+export function NoAccess({ permission, message, className, compact }: { permission?: string | null; /** Says why, in place of the missing permission (e.g. supplier costs are hidden from this role). */ message?: string; className?: string; compact?: boolean }) {
   const t = usePatternsT();
   return (
     <div role="alert" className={cn("flex flex-col items-center gap-3 text-center", compact ? "px-4 py-8" : "px-6 py-16", className)}>
       <EmptyGlyph kind="lock" />
       <div className="text-[15px] font-semibold">{t("states.noAccessTitle")}</div>
-      <p className="m-0 max-w-sm text-[13px] text-ink-4">{permissionText(t, permission)}</p>
+      <p className="m-0 max-w-sm text-[13px] text-ink-4">{message ?? permissionText(t, permission)}</p>
       <p className="m-0 max-w-sm text-[12.5px] text-ink-4">{t("states.askAdmin")}</p>
     </div>
   );
@@ -134,6 +134,8 @@ export function ErrorPanel({ error, onRetry, className, compact }: { error: unkn
     const p = (error.problem.details?.permission as string | undefined) ?? (error.problem.details?.required as string | undefined);
     return <NoAccess permission={p} className={className} compact={compact} />;
   }
+  // A role that can't see what we pay suppliers is a plain no-access, not a failed load (backend `costs_hidden`).
+  if (isApiError(error, "costs_hidden")) return <NoAccess message={t("states.noAccessCosts")} className={className} compact={compact} />;
   if (isApiError(error, "rate_limited")) return <RateLimitNotice error={error} onRetry={onRetry} className={className} />;
   const kind = error instanceof ApiError ? error.kind : "unknown";
   const title = kind === "not_found" ? t("states.notFoundTitle") : kind === "network" ? t("states.offlineTitle") : t("states.errorTitle");
