@@ -49,7 +49,7 @@ test.describe("Bank view on the export proceeds countdown (#488)", () => {
     await page.goto(`/payments/realisation/countdown?declaration_id=${BILL_ID}`);
     const drawer = page.getByRole("dialog").filter({ has: page.getByRole("region", { name: "Chain", exact: true }) });
     await expect(drawer).toBeVisible();
-    await expect(page.getByText("Shipping bill 4410275 details", { exact: true }).first()).toBeVisible();
+    await expect(visible(page, "Shipping bill 4410275 details").first()).toBeVisible();
     await drawer.getByRole("button", { name: "Close", exact: true }).first().click();
     await expect(drawer).toBeHidden();
     await expect(page).not.toHaveURL(/declaration_id=/);
@@ -58,6 +58,6 @@ test.describe("Bank view on the export proceeds countdown (#488)", () => {
 
   test("an unknown bill shows the unavailable sentence in the drawer", async ({ page }) => {
     await page.goto("/payments/realisation/countdown?declaration_id=00000000-0000-4000-8061-000000000099");
-    await expect(page.getByText("This record is no longer available.", { exact: true })).toBeVisible();
+    await expect(visible(page, "This record is no longer available.").first()).toBeVisible();
   });
 });

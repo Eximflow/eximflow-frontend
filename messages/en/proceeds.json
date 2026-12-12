@@ -665,8 +665,8 @@
       "dateRequired": "Choose the date you checked.",
       "futureDate": "The date can't be in the future.",
       "changed": "This changed. The latest is shown, check it and save again.",
-      "unavailable": "This record is no longer available.",
       "filter": "Differs from the bank"
-    }
+    },
+    "unavailable": "This record is no longer available."
   }
 }

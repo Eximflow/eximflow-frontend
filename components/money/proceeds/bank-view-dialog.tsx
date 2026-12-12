@@ -62,12 +62,12 @@ function Inner({ target, onClose }: { target: BankViewTarget; onClose: () => voi
       onClose();
     } catch (e) {
       if (e instanceof ApiError && e.status === 404 && e.code === "shipping_bill_not_found") {
-        toast(t("countdown.bankView.unavailable"), { tone: "warn" });
+        toast(t("countdown.unavailable"), { tone: "warn" });
         onClose();
       } else if (e instanceof ApiError && e.status === 422 && e.code === "bank_confirmation_date") {
         setDateError(t("countdown.bankView.futureDate"));
-      } else if (e instanceof ApiError && e.status === 412) {
-        // Someone saved first: show the latest and ask for another look.
+      } else if (e instanceof ApiError && (e.status === 412 || e.status === 428)) {
+        // Someone saved first (412, or 428 when the first answer was recorded meanwhile): show the latest and ask for another look.
         await latest.refetch();
         setSeeded(null);
         setError(t("countdown.bankView.changed"));
@@ -113,7 +113,7 @@ function Inner({ target, onClose }: { target: BankViewTarget; onClose: () => voi
           />
           <DateInput label={t("countdown.bankView.checkedOn")} required value={date} onChange={setDate} max={today} error={dateError ?? dateProblem} />
           <Textarea label={t("countdown.bankView.note")} optional value={note} onChange={setNote} maxLength={500} />
-          <p className="m-0 text-[12px] text-ink-4">{t("countdown.bankView.history")}</p>
+          <p className="m-0 text-[12px] text-ink-3">{t("countdown.bankView.history")}</p>
           {error && <Callout tone="warn">{error}</Callout>}
         </form>
       )}

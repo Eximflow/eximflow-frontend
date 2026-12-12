@@ -665,8 +665,8 @@
       "dateRequired": "Elige la fecha en que lo comprobaste.",
       "futureDate": "La fecha no puede ser futura.",
       "changed": "Esto ha cambiado. Se muestra lo más reciente; revísalo y vuelve a guardar.",
-      "unavailable": "Este registro ya no está disponible.",
       "filter": "Difiere del banco"
-    }
+    },
+    "unavailable": "Este registro ya no está disponible."
   }
 }

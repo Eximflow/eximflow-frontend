@@ -665,8 +665,8 @@
       "dateRequired": "Escolha a data da conferência.",
       "futureDate": "A data não pode ser futura.",
       "changed": "Isto mudou. A versão mais recente está aparecendo; confira e salve de novo.",
-      "unavailable": "Este registro não está mais disponível.",
       "filter": "Difere do banco"
-    }
+    },
+    "unavailable": "Este registro não está mais disponível."
   }
 }

@@ -665,8 +665,8 @@
       "dateRequired": "Wählen Sie das Datum der Prüfung.",
       "futureDate": "Das Datum darf nicht in der Zukunft liegen.",
       "changed": "Das wurde zwischenzeitlich geändert. Der aktuelle Stand wird angezeigt; prüfen Sie ihn und speichern Sie erneut.",
-      "unavailable": "Dieser Eintrag ist nicht mehr verfügbar.",
       "filter": "Weicht von der Bank ab"
-    }
+    },
+    "unavailable": "Dieser Eintrag ist nicht mehr verfügbar."
   }
 }

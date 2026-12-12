@@ -665,8 +665,8 @@
       "dateRequired": "Pilih tanggal pengecekan.",
       "futureDate": "Tanggal tidak boleh di masa depan.",
       "changed": "Ini sudah berubah. Versi terbaru ditampilkan, periksa lalu simpan lagi.",
-      "unavailable": "Data ini tidak tersedia lagi.",
       "filter": "Berbeda dari bank"
-    }
+    },
+    "unavailable": "Data ini tidak tersedia lagi."
   }
 }

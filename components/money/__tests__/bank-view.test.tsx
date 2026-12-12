@@ -73,6 +73,7 @@ describe("record the bank's view", () => {
   it("ac1_records_first_confirmation", async () => {
     const put = vi.spyOn(proceedsMock, "putBankConfirmation");
     const list = vi.spyOn(proceedsMock, "exportProceeds");
+    const detail = vi.spyOn(proceedsMock, "exportProceedsDetail");
     renderWithProviders(<CountdownScreen />);
     const dialog = await openRecordDialog();
     // Nothing is recorded yet: the answer starts as open, checked today, and the dialog says earlier answers stay in the history.
@@ -87,6 +88,21 @@ describe("record the bank's view", () => {
     await waitFor(() => expect(list.mock.calls.length).toBeGreaterThan(before));
     expect((await screen.findAllByText(/^Bank shows open, checked /)).length).toBeGreaterThan(0);
     expect(screen.queryByRole("dialog", { name: "Record the bank's view" })).toBeNull();
+    const reopened = await openBill("4410275");
+    expect(await within(reopened).findByText(/^Bank shows open, checked /)).toBeTruthy();
+    expect(within(reopened).getByText("Bank statement of today shows the bill open")).toBeTruthy();
+    // The detail that was open before the save was refreshed (it is read again, not served from its old cache).
+    expect(detail.mock.calls.length).toBeGreaterThan(1);
+  });
+
+  it("shows the checked-on day as a calendar date, whatever the machine's zone", async () => {
+    await proceedsMock.putBankConfirmation(OPEN_BILL, { bank_status: "closed", confirmed_on: "2026-12-10", note: null });
+    renderWithProviders(<CountdownScreen />);
+    const row = (await screen.findAllByText("4410275"))[0].closest("[role=row]") as HTMLElement;
+    expect(within(row).getByText("Bank shows closed, checked 10 Dec 2026")).toBeTruthy();
+    // The as-of date in the header is a calendar day too.
+    const asOf = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${today()}T00:00:00Z`));
+    expect(screen.getByText(`As of ${asOf}`)).toBeTruthy();
   });
 
   it("ac2_replace_uses_if_match", async () => {
@@ -138,6 +154,24 @@ describe("record the bank's view", () => {
     await waitFor(() => expect(put).toHaveBeenCalledTimes(2));
     expect(put.mock.calls[1][2]).toBe(3);
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Record the bank's view" })).toBeNull());
+  });
+});
+
+describe("a first answer recorded meanwhile", () => {
+  it("ac2_428_refreshes: saving without a version after someone else saved first shows the latest", async () => {
+    const put = vi.spyOn(proceedsMock, "putBankConfirmation");
+    renderWithProviders(<CountdownScreen />);
+    const dialog = await openRecordDialog();
+    // Someone else records the first answer while this dialog is open.
+    await proceedsMock.putBankConfirmation(OPEN_BILL, bank("closed", "Theirs"));
+    put.mockClear();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save the bank's view" }));
+    expect(await within(dialog).findByText("This changed. The latest is shown, check it and save again.")).toBeTruthy();
+    expect(put.mock.calls[0][2]).toBeUndefined();
+    await waitFor(() => expect((within(dialog).getByLabelText(/^Note/) as HTMLTextAreaElement).value).toBe("Theirs"));
+    await userEvent.click(within(dialog).getByRole("button", { name: "Save the bank's view" }));
+    await waitFor(() => expect(put).toHaveBeenCalledTimes(2));
+    expect(put.mock.calls[1][2]).toBe(1);
   });
 });
 

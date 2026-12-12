@@ -96,6 +96,29 @@ describe("mock adapter (same request shapes, the backend's check order)", () => 
     expect([none.status, none.code]).toEqual([404, "bank_confirmation_not_found"]);
   });
 
+  it("the closed bill's detail carries its answer whatever it is; differs=false keeps only the rows that agree", async () => {
+    await proceedsMock.putBankConfirmation(CLOSED_BILL, { bank_status: "closed", confirmed_on: today() });
+    const d = await proceedsMock.exportProceedsDetail(CLOSED_BILL);
+    expect(d).toMatchObject({ bank_confirmation: { bank_status: "closed" }, differs_from_records: false });
+    expect((await proceedsMock.exportProceedsDetail("00000000-0000-4000-8061-000000000002")).bank_confirmation).toBeNull();
+    await proceedsMock.putBankConfirmation(OPEN_BILL, { bank_status: "closed", confirmed_on: today() });
+    const agree = listExportProceeds({ differs: false }).items.map((r) => r.declaration_id);
+    expect(agree).not.toContain(OPEN_BILL);
+    expect(agree).toHaveLength(4);
+    expect(listExportProceeds({ differs: true }).items.map((r) => r.declaration_id)).toEqual([OPEN_BILL]);
+  });
+
+  it("a note over 500 characters is a 422 at body.note, after the 403 and before the 404; the date sentence is the backend's", async () => {
+    const long = "x".repeat(501);
+    const tooLong = await failure(proceedsMock.putBankConfirmation("00000000-0000-4000-8061-000000000099", { bank_status: "open", confirmed_on: today(), note: long }));
+    expect([tooLong.status, tooLong.problem.errors?.[0]?.loc]).toEqual([422, ["body", "note"]]);
+    expect((await proceedsMock.putBankConfirmation(OPEN_BILL, { bank_status: "open", confirmed_on: today(), note: "x".repeat(500) })).version).toBe(1);
+    const late = await failure(proceedsMock.putBankConfirmation(CLOSED_BILL, { bank_status: "open", confirmed_on: addDays(today(), 1) }));
+    expect(late.message).toBe("The date you checked with the bank can't be after today.");
+    setCurrentDemo("demo_admin");
+    expect((await failure(proceedsMock.putBankConfirmation(OPEN_BILL, { bank_status: "open", confirmed_on: today(), note: long }))).status).toBe(403);
+  });
+
   it("a read-only role cannot record (403)", async () => {
     setCurrentDemo("demo_admin");
     expect((await failure(proceedsMock.putBankConfirmation(OPEN_BILL, { bank_status: "open", confirmed_on: today() }))).status).toBe(403);

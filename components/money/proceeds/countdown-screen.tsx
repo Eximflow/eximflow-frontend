@@ -70,7 +70,7 @@ function Countdown() {
     setSeenBank(bank);
     setBankDraft(bank);
   }
-  const [idParam, setOpenId] = useUrlFlag("id");
+  const [idParam, setOpenId] = useUrlFlag("id"); // bank view (#488): idParam
   // --- bank view (#488): the alert link opens one bill by id (`declaration_id`), even when its row is not on the loaded page
   const declarationParam = params.get("declaration_id");
   const openId = declarationParam ?? idParam;
@@ -110,7 +110,7 @@ function Countdown() {
     const now = new URLSearchParams(window.location.search).getAll("band").filter((x): x is ProceedsBand => (BANDS as readonly string[]).includes(x));
     setFilters({ band: now.includes(b) ? now.filter((x) => x !== b) : [...now, b] });
   };
-  const filtered = bands.length > 0 || !!customer || !!bank || differs;
+  const filtered = bands.length > 0 || !!customer || !!bank || differs; // bank view (#488)
   const termLower = packTerm(pack.code, "exportDeclaration", pack.pack).toLowerCase();
   const adviceTerm = pack.remittance?.short_name ?? t("countdown.bankAdvice");
   const bankLabel = pack.remittance?.branch_code_label ?? t("countdown.bankCode");
@@ -199,7 +199,7 @@ function Countdown() {
 
   return (
     <div data-screen="RLS-01" className="flex min-w-0 flex-col">
-      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: formatDate(first.as_of, { day: "numeric", month: "short", year: "numeric" }) })}</span> : null} />
+      <PageHeader title={t("countdown.title")} meta={first ? <span className="max-md:hidden">{t("countdown.asOf", { date: formatDate(first.as_of, { day: "numeric", month: "short", year: "numeric" }, "UTC") })}</span> : null} />
       <div className="border-b border-line-soft px-4 py-1.5 md:px-6">
         <ProceedsTabs />
       </div>
@@ -280,7 +280,7 @@ function Countdown() {
               {t("countdown.applyFilters")}
             </button>
             {filtered && (
-              <Button variant="ghost" onClick={() => setFilters({ band: [], customer_id: "", bank_code: "", differs: false })}>
+              <Button variant="ghost" onClick={() => setFilters({ band: [], customer_id: "", bank_code: "", differs: false /* bank view (#488) */ })}>
                 {t("countdown.clearFilters")}
               </Button>
             )}
@@ -326,13 +326,13 @@ function Countdown() {
         adviceTerm={adviceTerm}
         hasRemittance={!!pack.remittance}
         canWrite={canWrite}
-        onClose={closeDrawer}
+        onClose={closeDrawer} // bank view (#488)
         onRecord={(r) => {
           closeDrawer(); // bank view: one dialog at a time, as for the drafts
           setRecording(r);
         }}
         onDraft={(draft) => {
-          closeDrawer();
+          closeDrawer(); // bank view (#488)
           setDrafting(draft);
         }}
       />

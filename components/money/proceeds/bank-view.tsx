@@ -2,7 +2,6 @@
 
 // #488 The bank's view of one shipping bill: the "Bank view" cell, the "Differs from our records" pill and the drawer section.
 // Pack-neutral wording: the bank's export tracking is named by the country pack only where the pack gives a label.
-import { NotStated } from "@/components/patterns";
 import { Button, Pill } from "@/components/ui";
 import type { ExportProceedsRow } from "@/lib/api/proceeds/api";
 import { formatDate } from "@/lib/format";
@@ -14,8 +13,8 @@ type BankRow = Pick<ExportProceedsRow, "bank_confirmation" | "differs_from_recor
 export function BankViewText({ row }: { row: Pick<BankRow, "bank_confirmation"> }) {
   const t = useProceedsT();
   const c = row.bank_confirmation;
-  if (!c) return <span className="text-[12.5px] text-ink-4">{t("countdown.bankView.notChecked")}</span>;
-  const date = formatDate(c.confirmed_on, { day: "numeric", month: "short", year: "numeric" });
+  if (!c) return <span className="text-[12.5px] text-ink-3">{t("countdown.bankView.notChecked")}</span>;
+  const date = formatDate(c.confirmed_on, { day: "numeric", month: "short", year: "numeric" }, "UTC") /* a calendar day, not an instant */;
   return <span className="text-[12.5px]">{t(c.bank_status === "open" ? "countdown.bankView.shownOpen" : "countdown.bankView.shownClosed", { date })}</span>;
 }
 
@@ -31,7 +30,7 @@ export function BankViewCell({ row }: { row: BankRow }) {
     <span className="flex min-w-0 flex-col items-start gap-1 leading-tight" data-bank-view={row.bank_confirmation?.bank_status ?? "none"}>
       <BankViewText row={row} />
       <DiffersPill row={row} />
-      {row.differs_from_records && !row.open && <span className="text-[11.5px] text-ink-4">{t("countdown.bankView.closedButBankOpen")}</span>}
+      {row.differs_from_records && !row.open && <span className="text-[11.5px] text-ink-3">{t("countdown.bankView.closedButBankOpen")}</span>}
     </span>
   );
 }
@@ -49,7 +48,6 @@ export function BankViewSection({ row, canWrite, onRecord }: { row: BankRow; can
       </div>
       {row.differs_from_records && !row.open && <p className="m-0 text-[12.5px] text-ink-3">{t("countdown.bankView.closedButBankOpen")}</p>}
       {c?.note && <p className="m-0 whitespace-pre-wrap break-words text-[12.5px] text-ink-3">{c.note}</p>}
-      {!c && !canWrite && <NotStated />}
       {canWrite && (
         <div>
           <Button variant="secondary" onClick={onRecord}>

@@ -85,7 +85,7 @@ describe("deep link", () => {
 });
 
 describe("caution-risk alert", () => {
-  it("ac6_feed_renders_caution_alert: the alert's text, severities and link open the countdown on that bill", async () => {
+  it("ac6_alert_fixture_link_opens_countdown_drawer: the caution-risk alert's link opens the countdown on that bill (the feed render follows FE #244)", async () => {
     const alerts = cautionRiskAlerts();
     expect(alerts.map((a) => a.severity)).toEqual(["critical", "warning"]);
     for (const a of alerts) {

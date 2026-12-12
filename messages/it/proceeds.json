@@ -639,8 +639,8 @@
       "dateRequired": "Scegli la data della verifica.",
       "futureDate": "La data non può essere futura.",
       "changed": "Qualcosa è cambiato. Vedi la versione più recente: controllala e salva di nuovo.",
-      "unavailable": "Questo elemento non è più disponibile.",
       "filter": "Diverso dalla banca"
-    }
+    },
+    "unavailable": "Questo elemento non è più disponibile."
   }
 }

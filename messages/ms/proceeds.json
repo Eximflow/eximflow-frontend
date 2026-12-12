@@ -665,8 +665,8 @@
       "dateRequired": "Pilih tarikh anda menyemak.",
       "futureDate": "Tarikh tidak boleh pada masa hadapan.",
       "changed": "Ini telah berubah. Versi terkini dipaparkan, semak dan simpan semula.",
-      "unavailable": "Rekod ini tidak lagi tersedia.",
       "filter": "Berbeza daripada bank"
-    }
+    },
+    "unavailable": "Rekod ini tidak lagi tersedia."
   }
 }

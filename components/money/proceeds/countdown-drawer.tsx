@@ -86,7 +86,7 @@ export function CountdownDrawer({
 
   const body = !r ? (
     detail.error instanceof ApiError && detail.error.status === 404 ? (
-      <Callout tone="warn">{t("countdown.bankView.unavailable")}</Callout> // bank view (#488): a bill that is gone (alert link)
+      <Callout tone="warn">{t("countdown.unavailable")}</Callout> // bank view (#488): a bill that is gone (alert link)
     ) : detail.error ? (
       <ErrorPanel error={detail.error} onRetry={() => detail.refetch()} compact />
     ) : (

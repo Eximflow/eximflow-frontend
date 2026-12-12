@@ -665,8 +665,8 @@
       "dateRequired": "Chọn ngày bạn đã kiểm tra.",
       "futureDate": "Ngày không được ở tương lai.",
       "changed": "Nội dung này đã thay đổi. Bản mới nhất đang hiển thị, hãy kiểm tra rồi lưu lại.",
-      "unavailable": "Bản ghi này không còn khả dụng.",
       "filter": "Khác với ngân hàng"
-    }
+    },
+    "unavailable": "Bản ghi này không còn khả dụng."
   }
 }

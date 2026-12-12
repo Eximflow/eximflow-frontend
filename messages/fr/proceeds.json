@@ -665,8 +665,8 @@
       "dateRequired": "Choisissez la date de vérification.",
       "futureDate": "La date ne peut pas être dans le futur.",
       "changed": "Ceci a changé. La dernière version est affichée ; vérifiez-la puis enregistrez à nouveau.",
-      "unavailable": "Cet élément n'est plus disponible.",
       "filter": "Diffère de la banque"
-    }
+    },
+    "unavailable": "Cet élément n'est plus disponible."
   }
 }

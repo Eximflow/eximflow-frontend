@@ -244,7 +244,7 @@ function cdRows(today: string): ExportProceedsRow[] {
 export function listExportProceeds(q: ExportProceedsQuery = {}): ExportProceedsPage {
   m.requireRead();
   const today = dayKey(Date.now());
-  const base = bankRows(today).filter((r) => !q.differs || r.differs_from_records).filter((r) => (!q.customer_id || r.customer_id === q.customer_id) && (!q.bank_code || r.bank_code === q.bank_code) && (!q.shipment_id || r.shipment_id === q.shipment_id));
+  const base = bankRows(today).filter((r) => q.differs == null || r.differs_from_records === q.differs).filter((r) => (!q.customer_id || r.customer_id === q.customer_id) && (!q.bank_code || r.bank_code === q.bank_code) && (!q.shipment_id || r.shipment_id === q.shipment_id)); // bank view (#488): bankRows, differs
   const bands = q.band ?? [];
   const items = bands.length ? base.filter((r) => bands.includes(r.band)) : base;
   const totals = (["caution", "overdue", "due_soon", "ok", "no_due_date"] as const)
@@ -271,7 +271,7 @@ export function listExportProceeds(q: ExportProceedsQuery = {}): ExportProceedsP
 export function getExportProceeds(declarationId: string): ExportProceedsDetail {
   m.requireRead();
   const today = dayKey(Date.now());
-  const row = bankRows(today).find((r) => r.declaration_id === declarationId) ?? (declarationId === CLOSED_ID ? closedRow(today) : undefined);
+  const row = bankRows(today).find((r) => r.declaration_id === declarationId) ?? (declarationId === CLOSED_ID ? withBank(closedRow(today)) : undefined); // bank view (#488)
   if (!row) throw mockError(404, "Shipping bill was not found", { code: "shipping_bill_not_found" }, "Not found");
   if (row.declaration_id === CLOSED_ID) return { ...row, invoices: [], realisations: [], remittance_allocations: [], requests: [] }; // bank view
   const sd = CD_SEEDS.find((x) => cdId(61, x.n) === declarationId)!;
@@ -308,6 +308,7 @@ function closedRow(today: string): ExportProceedsRow {
     shipping_bill_date: addDays(today, -140),
     port_code: "INMUN1",
     differs_from_records: false,
+    bank_confirmation: null,
     shipment_id: cdId(62, 6),
     customer_id: PARTY_IDS["rhein-chemie"],
     customer_name: "Rhein Chemie Handels GmbH",
@@ -332,10 +333,13 @@ function closedRow(today: string): ExportProceedsRow {
 function bankRows(today: string): ExportProceedsRow[] {
   const rows = [...cdRows(today)];
   if (bankStore.get(CLOSED_ID)?.bank_status === "open") rows.push(closedRow(today));
-  return rows.map((r) => {
-    const c = bankStore.get(r.declaration_id) ?? null;
-    return { ...r, bank_confirmation: c, differs_from_records: !!c && (c.bank_status === "open") !== r.open };
-  });
+  return rows.map(withBank);
+}
+
+/** A row with its recorded answer and whether the bank's answer differs from our records (`open`). */
+function withBank(r: ExportProceedsRow): ExportProceedsRow {
+  const c = bankStore.get(r.declaration_id) ?? null;
+  return { ...r, bank_confirmation: c ? { ...c } : null, differs_from_records: !!c && (c.bank_status === "open") !== r.open };
 }
 
 function requireBill(id: string): void {
@@ -353,9 +357,15 @@ function getBankConfirmation(id: string): ProceedsBankConfirmation {
 
 function putBankConfirmation(id: string, body: ProceedsBankConfirmationWrite, ifMatch?: number | string | null): ProceedsBankConfirmation {
   m.requireWrite();
+  // The body is validated before the bill is looked up: the note is at most 500 characters (422 at `body.note`).
+  if ((body.note?.length ?? 0) > 500) {
+    const tooLong = mockError(422, "String should have at most 500 characters", { code: "string_too_long" }, "Unprocessable");
+    tooLong.problem.errors = [{ loc: ["body", "note"], msg: "String should have at most 500 characters", type: "string_too_long" }];
+    throw tooLong;
+  }
   requireBill(id);
   const today = dayKey(Date.now());
-  if (body.confirmed_on > today) throw mockError(422, "The date can't be in the future.", { code: "bank_confirmation_date", today }, "Unprocessable");
+  if (body.confirmed_on > today) throw mockError(422, "The date you checked with the bank can't be after today.", { code: "bank_confirmation_date", today }, "Unprocessable");
   const note = body.note ?? null;
   const current = bankStore.get(id);
   if (!current) {

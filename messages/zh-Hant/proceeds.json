@@ -665,8 +665,8 @@
       "dateRequired": "請選擇核對日期。",
       "futureDate": "日期不能晚於今天。",
       "changed": "此內容已被更改。現在顯示的是最新內容，請核對後再次儲存。",
-      "unavailable": "此記錄已不可用。",
       "filter": "與銀行不一致"
-    }
+    },
+    "unavailable": "此記錄已不可用。"
   }
 }

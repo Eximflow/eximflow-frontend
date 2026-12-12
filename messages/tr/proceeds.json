@@ -665,8 +665,8 @@
       "dateRequired": "Kontrol ettiğiniz tarihi seçin.",
       "futureDate": "Tarih gelecekte olamaz.",
       "changed": "Bu değişti. En son hali gösteriliyor; kontrol edip yeniden kaydedin.",
-      "unavailable": "Bu kayıt artık kullanılamıyor.",
       "filter": "Bankadan farklı olanlar"
-    }
+    },
+    "unavailable": "Bu kayıt artık kullanılamıyor."
   }
 }
