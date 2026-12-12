@@ -38,6 +38,7 @@ import {
 import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, catalogueOf, defaultCatalogue, layoutOfTemplate, readLayout, sameLayout, templateErrorLine, toWire, unknownItems, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout, type LayoutCatalogue } from "@/lib/api/documents/logic";
 import { sampleContext, templateView } from "@/lib/api/documents/mock/compose";
 import { SHIPMENTS } from "@/lib/api/documents/mock/world";
+import { FromSampleEntry } from "./from-sample-dialog"; // #238
 import { useLanguageName } from "./generate-dialog";
 import { HtmlSheet, Panel, useDocT, useErrorCopy, useTypeNames } from "./shared";
 import { VariantDialog } from "./variant-dialog";
@@ -85,6 +86,8 @@ export function TemplateTypeScreen({ type }: { type: ComposeDocType }) {
                 {t("templates.new")}
               </Button>
             )}
+            {/* #238 template from a sample: the button, or the manual line while drafting is off */}
+            <FromSampleEntry type={type} showManual />
           </>
         }
       />

@@ -65,6 +65,7 @@
       "useField": "Utiliser la valeur suggérée pour {label}",
       "busy": "La rédaction est très sollicitée en ce moment. Réessayez dans quelques minutes.",
       "unverifiedNote": "Lu sur une image numérisée et introuvable dans le texte du document. Vérifiez-le avec la source avant de l’utiliser.",
+      "fromSourceNote": "Un montant lu dans la source. Vérifiez-le avant d’enregistrer.",
       "missing": {
         "unsupported_fact": "Omis : il mentionnait un chiffre ou un lien absent de la source",
         "invalid_value": "Trouvé, mais la valeur n’est pas valide",
@@ -81,7 +82,9 @@
         "ambiguous_date": "Omis : la date peut être lue de plusieurs façons",
         "no_shipment_line": "Aucune ligne de marchandise correspondante : choisissez-la vous-même",
         "un_number_unknown": "Numéro ONU introuvable dans la liste des marchandises dangereuses",
-        "document_type_unknown": "Type de document non reconnu"
+        "document_type_unknown": "Type de document non reconnu",
+        "amount_not_in_quote": "La source n’indique pas ce montant",
+        "currency_mismatch": "Exprimé dans une autre devise que celle de ce formulaire"
       },
       "source": {
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",

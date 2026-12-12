@@ -1846,5 +1846,71 @@
       "title": "Hangi belgelerin güncel olmadığı kontrol edilemedi",
       "body": "Biraz sonra yeniden deneyin."
     }
+  },
+  "fromSample": {
+    "button": "Örnekten oluştur",
+    "manual": "Standart bir şablonu kopyalayın ve tasarımcıda düzenleyin.",
+    "title": "Örnekten şablon oluştur",
+    "description": "Kendi biçiminizde ya da alıcınızın biçiminde bir belge yükleyin. EximFlow ondan bir şablon taslağı hazırlar ve siz açana kadar kapalı bırakır.",
+    "dropTitle": "Örneği buraya bırakın ya da bir dosya seçin",
+    "dropHint": "PDF, fotoğraf veya tarama, Word dosyası (.docx) ya da Excel dosyası (.xlsx), en fazla 25 MB.",
+    "language": "Şablonun dili",
+    "name": "Ad (isteğe bağlı)",
+    "namePlaceholder": "Örneğin, alıcı faturası",
+    "start": "Şablon oluştur",
+    "tryAgain": "Yeniden dene",
+    "chooseAnother": "Başka dosya seç",
+    "progress": "İlerleme",
+    "steps": {
+      "uploading": "Yükleniyor",
+      "preparing": "Sayfalar hazırlanıyor",
+      "drafting": "Örneğinizden taslak hazırlanıyor"
+    },
+    "errors": {
+      "sample_format_unsupported": "Bu dosya türü kullanılamaz. PDF, fotoğraf veya tarama, Word dosyası (.docx) ya da Excel dosyası (.xlsx) yükleyin.",
+      "sample_too_long": "En çok 10 sayfalık bir örnek kullanın.",
+      "document_not_ready": "Dosya hâlâ hazırlanıyor. Biraz sonra yeniden deneyin.",
+      "draft_failed": "Bu örnekten şablon hazırlayamadık. Daha net bir kopya deneyin ya da standart bir şablonla başlayın.",
+      "draft_deferred": "Taslak hazırlama şu an kullanılamıyor. Hiçbir şey kaydedilmedi; birkaç dakika sonra yeniden deneyin.",
+      "not_found": "Yüklenen dosya artık mevcut değil. Yeniden yükleyin.",
+      "render_failed": "Bu dosya açılamadı. Başka bir kopya deneyin."
+    },
+    "panel": {
+      "title": "Yerleştiremediğimiz değerler",
+      "count": "{count, plural, one {# değer eşlenecek} other {# değer eşlenecek}}",
+      "empty": "Örneğinizdeki her değer bir alan buldu",
+      "loadError": "Yerleştirilemeyen değerlerin listesi kullanılamıyor. Şablonu yine de düzenleyebilirsiniz.",
+      "page": "Sayfa {page}",
+      "cell": "Hücre {cell}",
+      "reasons": {
+        "no_field": "Eşleşen alan yok",
+        "key_not_allowed": "Alana bu blokta izin verilmiyor",
+        "text_too_long": "Etiket için çok uzun"
+      },
+      "add": "Alan olarak ekle",
+      "leaveOut": "Dışarıda bırak",
+      "hidden": "Şimdilik gizli",
+      "showAgain": "Yeniden göster",
+      "block": "Blok",
+      "field": "Alan",
+      "confirm": "Ekle",
+      "cancel": "İptal",
+      "added": "{block} bloğuna eklendi",
+      "noKeys": "Bu bloğa uyan başka alan yok",
+      "hint": "Gizlenen değerler sayfayı yenileyince geri gelir. Şablonu kaydedene kadar buradaki hiçbir şey kaydedilmez."
+    },
+    "banner": {
+      "title": "Örneğinizden hazırlanan taslak · Kapalı",
+      "body": "Gözden geçirin, kalanları eşleyin, sonra açın. Siz açana kadar hiçbir şey yayımlanmaz."
+    },
+    "publish": {
+      "turnOn": "Aç",
+      "makeDefault": "{language} için varsayılan yap",
+      "saveVariant": "Alıcı varyantı olarak kaydet",
+      "saveFirst": "Önce değişikliklerinizi kaydedin",
+      "turnedOn": "{name} açıldı",
+      "conflict": "Başka biri değiştirdi — yenileyin",
+      "reload": "Yenile"
+    }
   }
 }

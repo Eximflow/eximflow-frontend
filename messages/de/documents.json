@@ -1846,5 +1846,71 @@
       "title": "Konnte nicht prüfen, welche Dokumente veraltet sind",
       "body": "Versuchen Sie es gleich noch einmal."
     }
+  },
+  "fromSample": {
+    "button": "Aus einem Muster erstellen",
+    "manual": "Kopieren Sie eine Standardvorlage und bearbeiten Sie sie im Designer.",
+    "title": "Vorlage aus einem Muster erstellen",
+    "description": "Laden Sie ein Dokument in Ihrem Format oder dem Ihres Käufers hoch. EximFlow entwirft daraus eine Vorlage und lässt sie ausgeschaltet, bis Sie sie einschalten.",
+    "dropTitle": "Muster hier ablegen oder eine Datei wählen",
+    "dropHint": "Eine PDF-Datei, ein Foto oder Scan, eine Word-Datei (.docx) oder eine Excel-Datei (.xlsx), bis 25 MB.",
+    "language": "Sprache der Vorlage",
+    "name": "Name (optional)",
+    "namePlaceholder": "Zum Beispiel Käuferrechnung",
+    "start": "Vorlage erstellen",
+    "tryAgain": "Erneut versuchen",
+    "chooseAnother": "Andere Datei wählen",
+    "progress": "Fortschritt",
+    "steps": {
+      "uploading": "Wird hochgeladen",
+      "preparing": "Seiten werden vorbereitet",
+      "drafting": "Entwurf aus Ihrem Muster"
+    },
+    "errors": {
+      "sample_format_unsupported": "Dieser Dateityp kann nicht verwendet werden. Laden Sie eine PDF-Datei, ein Foto oder einen Scan, eine Word-Datei (.docx) oder eine Excel-Datei (.xlsx) hoch.",
+      "sample_too_long": "Verwenden Sie ein Muster mit höchstens 10 Seiten.",
+      "document_not_ready": "Die Datei wird noch vorbereitet. Versuchen Sie es gleich noch einmal.",
+      "draft_failed": "Aus diesem Muster ließ sich keine Vorlage entwerfen. Versuchen Sie eine deutlichere Kopie oder beginnen Sie mit einer Standardvorlage.",
+      "draft_deferred": "Der Entwurf ist gerade nicht verfügbar. Es wurde nichts gespeichert; versuchen Sie es in einigen Minuten erneut.",
+      "not_found": "Die hochgeladene Datei ist nicht mehr verfügbar. Laden Sie sie erneut hoch.",
+      "render_failed": "Diese Datei konnte nicht geöffnet werden. Versuchen Sie eine andere Kopie."
+    },
+    "panel": {
+      "title": "Werte, die wir nicht zuordnen konnten",
+      "count": "{count, plural, one {# Wert zuzuordnen} other {# Werte zuzuordnen}}",
+      "empty": "Jeder Wert Ihres Musters hat ein Feld gefunden",
+      "loadError": "Die Liste der nicht zugeordneten Werte ist nicht verfügbar. Sie können die Vorlage trotzdem bearbeiten.",
+      "page": "Seite {page}",
+      "cell": "Zelle {cell}",
+      "reasons": {
+        "no_field": "Kein passendes Feld",
+        "key_not_allowed": "Feld in diesem Block nicht erlaubt",
+        "text_too_long": "Zu lang für eine Beschriftung"
+      },
+      "add": "Als Feld hinzufügen",
+      "leaveOut": "Weglassen",
+      "hidden": "Vorerst ausgeblendet",
+      "showAgain": "Wieder anzeigen",
+      "block": "Block",
+      "field": "Feld",
+      "confirm": "Hinzufügen",
+      "cancel": "Abbrechen",
+      "added": "Zu {block} hinzugefügt",
+      "noKeys": "Kein weiteres Feld passt in diesen Block",
+      "hint": "Ausgeblendete Werte kommen beim Neuladen zurück. Nichts davon ist gespeichert, bis Sie die Vorlage speichern."
+    },
+    "banner": {
+      "title": "Aus Ihrem Muster entworfen · Aus",
+      "body": "Prüfen Sie sie, ordnen Sie den Rest zu und schalten Sie sie dann ein. Nichts wird veröffentlicht, bevor Sie das tun."
+    },
+    "publish": {
+      "turnOn": "Einschalten",
+      "makeDefault": "Als Standard für {language} festlegen",
+      "saveVariant": "Als Käufervariante speichern",
+      "saveFirst": "Speichern Sie zuerst Ihre Änderungen",
+      "turnedOn": "{name} ist eingeschaltet",
+      "conflict": "Von jemand anderem geändert — neu laden",
+      "reload": "Neu laden"
+    }
   }
 }

@@ -26,6 +26,8 @@ export interface DraftField {
   evidence: Evidence[];
   /** One or two sentences: why this value. */
   reasoning?: string;
+  /** An amount read from the source (credit note, price list): shown highlighted, never pre-ticked, check it before saving. */
+  from_source?: boolean;
 }
 
 export interface AiDraft {

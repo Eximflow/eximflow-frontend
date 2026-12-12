@@ -1846,5 +1846,71 @@
       "title": "無法確認哪些文件已過時",
       "body": "請稍後再試。"
     }
+  },
+  "fromSample": {
+    "button": "從樣本建立",
+    "manual": "複製標準範本，並在設計工具中編輯。",
+    "title": "從樣本建立範本",
+    "description": "上傳一份您自己或買家格式的文件。EximFlow 會據此起草範本，並維持關閉，直到您開啟。",
+    "dropTitle": "把樣本拖曳至此，或選擇檔案",
+    "dropHint": "PDF、照片或掃描檔、Word 檔（.docx）或 Excel 檔（.xlsx），不超過 25 MB。",
+    "language": "範本語言",
+    "name": "名稱（選填）",
+    "namePlaceholder": "例如：買家發票",
+    "start": "建立範本",
+    "tryAgain": "重試",
+    "chooseAnother": "選擇其他檔案",
+    "progress": "進度",
+    "steps": {
+      "uploading": "上傳中",
+      "preparing": "正在準備頁面",
+      "drafting": "正在根據您的樣本起草"
+    },
+    "errors": {
+      "sample_format_unsupported": "無法使用這類檔案。請上傳 PDF、照片或掃描檔、Word 檔（.docx）或 Excel 檔（.xlsx）。",
+      "sample_too_long": "請使用不超過 10 頁的樣本。",
+      "document_not_ready": "檔案仍在準備中，請稍後再試。",
+      "draft_failed": "無法根據此樣本起草範本。請換一份較清晰的副本，或從標準範本開始。",
+      "draft_deferred": "目前無法起草。未儲存任何內容，請幾分鐘後再試。",
+      "not_found": "上傳的檔案已無法使用，請重新上傳。",
+      "render_failed": "無法開啟此檔案，請換一份副本。"
+    },
+    "panel": {
+      "title": "未能放置的值",
+      "count": "{count, plural, one {有 # 個值待對應} other {有 # 個值待對應}}",
+      "empty": "樣本中的每個值都找到了對應欄位",
+      "loadError": "無法顯示未能放置的值清單。您仍可編輯範本。",
+      "page": "第 {page} 頁",
+      "cell": "儲存格 {cell}",
+      "reasons": {
+        "no_field": "沒有相符的欄位",
+        "key_not_allowed": "該區塊不允許使用此欄位",
+        "text_too_long": "太長，不適合作標籤"
+      },
+      "add": "新增為欄位",
+      "leaveOut": "不使用",
+      "hidden": "暫時隱藏",
+      "showAgain": "重新顯示",
+      "block": "區塊",
+      "field": "欄位",
+      "confirm": "新增",
+      "cancel": "取消",
+      "added": "已新增至{block}",
+      "noKeys": "沒有其他欄位適合此區塊",
+      "hint": "隱藏的值在重新整理後會恢復。儲存範本之前，這裡的操作都不會被儲存。"
+    },
+    "banner": {
+      "title": "根據您的樣本起草 · 已關閉",
+      "body": "請檢查，對應剩餘的值，然後開啟。在您開啟之前，不會發布任何內容。"
+    },
+    "publish": {
+      "turnOn": "開啟",
+      "makeDefault": "設為{language}的預設範本",
+      "saveVariant": "另存為買家版本",
+      "saveFirst": "請先儲存您的變更",
+      "turnedOn": "已開啟{name}",
+      "conflict": "已被他人修改 — 請重新整理",
+      "reload": "重新整理"
+    }
   }
 }

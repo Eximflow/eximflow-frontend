@@ -7,7 +7,6 @@ import { useAiFeature } from "@/lib/api/me";
 import { createFormDraft, DRAFT_TEXT_MAX, skipFilled, toUiDraft, useDraftKindAvailable, type DraftOutcomeSession, type FormDraftKind, type FormDraftSource, type FormDraftSubject } from "@/lib/api/ai-drafts/form-drafts";
 import type { AiDraft, DraftField } from "@/lib/api/ai-drafts";
 import { useErrorText } from "@/lib/i18n/errors";
-import { usePermission } from "@/lib/permissions";
 import { Button, type ButtonSize } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/choice";
 import { useUiT } from "@/components/ui/i18n";
@@ -26,6 +25,8 @@ export interface UseFormDraftOptions {
   enquiry?: { id: string; ref: string };
   /** The inbound email being answered (reply mode): offered as the default source. */
   message?: { id: string };
+  /** Offer only the fields the host has a place for: the others are left out of the review. */
+  only?: (path: string) => boolean;
   /** Every filled form value, in the create-body shape. Read when the person drafts and again when they apply. */
   current: () => Record<string, unknown>;
   /** Put the chosen fields into the form; return what was applied. The second argument is the whole draft. */
@@ -40,15 +41,17 @@ type Choice = "enquiry" | "message" | "document" | "text";
 const COMPANION = /\.price_source(_ref)?$/;
 
 /** "Draft with AI" for a real kind: pick a source, review the fields, put the chosen ones in the form. Saves nothing. */
-export function useFormDraft({ kind, subject, enquiry, message, current, apply, outcome, prepare }: UseFormDraftOptions) {
+export function useFormDraft({ kind, subject, enquiry, message, only, current, apply, outcome, prepare }: UseFormDraftOptions) {
   const t = useUiT();
   const toast = useToast();
   const errorText = useErrorText();
   const client = useQueryClient();
   const gate = useAiFeature("form_drafts");
-  const canWrite = usePermission("trade:write");
+  // The kinds list is the single source of who sees the button: it holds only the kinds this role may draft (backend #879).
   const listed = useDraftKindAvailable(kind);
-  const available = gate.enabled && canWrite && listed;
+  // Set when the backend refuses this kind (403 draft_kind_forbidden). It never resets for the life of the host: the form stays without the button until it is reopened.
+  const [forbidden, setForbidden] = useState(false);
+  const available = gate.enabled && listed && !forbidden;
 
   const [sourceOpen, setSourceOpen] = useState(false);
   const [choice, setChoice] = useState<Choice>("document");
@@ -102,7 +105,9 @@ export function useFormDraft({ kind, subject, enquiry, message, current, apply, 
     abort.current = ctl;
     try {
       const d = await createFormDraft(kind, s, before, subject, ctl.signal);
-      const ui = prepare ? prepare(toUiDraft(d)) : toUiDraft(d);
+      const all = toUiDraft(d);
+      const kept = only ? { ...all, fields: all.fields.filter((f) => only(f.path)), missing: all.missing.filter((m) => only(m.path)) } : all;
+      const ui = prepare ? prepare(kept) : kept;
       if (!alive.current) return outcome.discardNow(ui.draft_id);
       setSourceOpen(false);
       if (!ui.fields.length && !ui.missing.length) {
@@ -114,7 +119,12 @@ export function useFormDraft({ kind, subject, enquiry, message, current, apply, 
       const code = err instanceof ApiError ? err.code : undefined;
       const status = err instanceof ApiError ? err.status : 0;
       if (status === 503 && code === "draft_deferred") setError(t("ai.draft.busy"));
-      else if (status === 403 || code === "ai_feature_disabled") {
+      else if (code === "draft_kind_forbidden") {
+        // The role can't fill this form: say so here, leave the form alone and stop offering the button (the list is asked again).
+        setError(errorText(err));
+        setForbidden(true);
+        void client.invalidateQueries({ queryKey: ["ai"] });
+      } else if (status === 403 || code === "ai_feature_disabled") {
         setSourceOpen(false);
         toast(errorText(err), { tone: "block" });
         void client.invalidateQueries({ queryKey: ["ai"] });
@@ -143,7 +153,7 @@ export function useFormDraft({ kind, subject, enquiry, message, current, apply, 
             <Button variant="secondary" onClick={() => setSourceOpen(false)} disabled={pending}>
               {t("ai.draft.source.cancel")}
             </Button>
-            <Button variant="ai" disabled={!ready} loading={pending} onClick={() => void run()}>
+            <Button variant="ai" disabled={!ready || forbidden} loading={pending} onClick={() => void run()}>
               {pending ? <span className="ai-shimmer">{t("ai.draft.drafting")}</span> : t("ai.draft.source.submit")}
             </Button>
           </>
@@ -187,7 +197,9 @@ export function useFormDraft({ kind, subject, enquiry, message, current, apply, 
     </>
   );
 
-  return { available, open, pending, element };
+  /** True while the source dialog is open, even after the button went away (a refusal's sentence stays readable). */
+  const showing = available || sourceOpen;
+  return { available, showing, open, pending, element };
 }
 
 export interface FormDraftButtonProps extends UseFormDraftOptions {
@@ -200,12 +212,14 @@ export interface FormDraftButtonProps extends UseFormDraftOptions {
 export function FormDraftButton({ label, size = "md", className, ...opts }: FormDraftButtonProps) {
   const t = useUiT();
   const d = useFormDraft(opts);
-  if (!d.available) return null;
+  if (!d.showing) return null;
   return (
     <>
-      <Button variant="ai" size={size} className={className} onClick={d.open} loading={d.pending}>
-        {label ?? t("ai.draft.button")}
-      </Button>
+      {d.available && (
+        <Button variant="ai" size={size} className={className} onClick={d.open} loading={d.pending}>
+          {label ?? t("ai.draft.button")}
+        </Button>
+      )}
       {d.element}
     </>
   );
