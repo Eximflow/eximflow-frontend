@@ -1,4 +1,4 @@
-import type { BrowseOpts, DriveBrowse, DriveConnectStart, DriveConnection, DriveConnectionUpdate, DriveImport, DriveImportResult, DriveProvider, DrivesRead, ShipmentDriveSyncStart, ShipmentDriveSyncStarted, ShipmentDriveSyncs, WriteOpts } from "./types";
+import type { BrowseOpts, DriveBrowse, DriveConnectStart, DriveConnection, DriveConnectionUpdate, DriveImport, DriveImportResult, DriveProvider, DrivesRead, ShipmentDriveSyncStart, ShipmentDriveSync, ShipmentDriveSyncStarted, ShipmentDriveSyncUpdate, ShipmentDriveSyncs, WriteOpts } from "./types";
 
 /** Cloud drives. Connecting, choosing the root folder and disconnecting need `integrations:manage`. */
 export interface DrivesApi {
@@ -13,6 +13,8 @@ export interface DrivesApi {
   browse(connectionId: string, opts?: BrowseOpts): Promise<DriveBrowse>;
   /** start_shipment_drive_sync: 202; `pending_approval` the first time for a shipment. */
   startSync(shipmentId: string, body: ShipmentDriveSyncStart, opts?: WriteOpts): Promise<ShipmentDriveSyncStarted>;
+  /** update_shipment_drive_sync: only the keep-in-sync flag; never proposes, uploads or cancels a save (If-Match = the sync's version). */
+  updateSync(shipmentId: string, syncId: string, body: ShipmentDriveSyncUpdate, ifMatch: string): Promise<ShipmentDriveSync>;
   getSync(shipmentId: string, opts?: { signal?: AbortSignal }): Promise<ShipmentDriveSyncs>;
   /** import_document_from_drive: stored like a normal upload. */
   importFile(body: DriveImport, opts?: WriteOpts): Promise<DriveImportResult>;

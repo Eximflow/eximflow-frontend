@@ -340,8 +340,7 @@
       "unknown": "無法讀取此檔案"
     },
     "review": {
-      "empty": "暫時沒有待核對的內容。",
-      "reading": "讀取完成後將開放核對。",
+      "reading": "每讀完一個檔案，新記錄就會出現在這裡。",
       "line": "{kind} 待核對 {count} 項",
       "kind": {
         "party": "客戶及夥伴",
@@ -349,7 +348,150 @@
         "company_registration": "登記編號",
         "company_bank_account": "銀行帳戶",
         "numbering_series": "編號"
-      }
+      },
+      "filter": {
+        "label": "篩選",
+        "status": "狀態",
+        "errors": "有錯誤",
+        "duplicates": "可能重複"
+      },
+      "status": {
+        "proposed": "待審核",
+        "all": "全部",
+        "created": "已建立",
+        "linked": "已連結",
+        "rejected": "已拒絕"
+      },
+      "kindsLabel": "記錄類型",
+      "listLabel": "建議的記錄",
+      "untitled": "未命名的記錄",
+      "seen": "{count, plural, other {在 # 個檔案中出現}}",
+      "source": {
+        "tally": "來自您的 Tally 匯出",
+        "rules": "從文件文字中讀取"
+      },
+      "errorsCount": "{count, plural, other {# 個錯誤}}",
+      "warningsCount": "{count, plural, other {# 個警告}}",
+      "duplicate": "可能重複",
+      "alreadyHave": "EximFlow 中已有：{label}",
+      "openRecord": "開啟記錄",
+      "emptyDone": "沒有待審核的內容了",
+      "emptyReading": "暫無建議，檔案仍在讀取中",
+      "emptyFiltered": "沒有符合這些篩選條件的記錄",
+      "loading": "正在載入建議的記錄",
+      "action": {
+        "review": "審核",
+        "accept": "接受",
+        "reject": "拒絕",
+        "linkExisting": "連結至現有記錄",
+        "addNew": "新增為新記錄",
+        "save": "儲存變更",
+        "saved": "變更已儲存"
+      },
+      "named": {
+        "review": "審核 {name}",
+        "accept": "接受 {name}",
+        "reject": "拒絕 {name}",
+        "link": "將 {name} 連結至現有記錄",
+        "addNew": "將 {name} 新增為新記錄",
+        "select": "選取 {name}"
+      },
+      "saveFirst": "請先儲存您的變更",
+      "edited": "已編輯",
+      "issue": {
+        "from_document_terms": "根據您文件中的條款建議",
+        "sku_generated": "建議：找不到 SKU，已自動產生一個",
+        "hs_not_in_home_schedule": "此 HS 編碼不在您所在地的稅則中",
+        "registration_invalid": "此登記編號似乎不正確",
+        "registration_valid_to_required": "請補上有效期限",
+        "required": "此欄位為必填"
+      },
+      "sheet": {
+        "details": "詳細資料",
+        "evidence": "來源",
+        "noEvidence": "此記錄未儲存任何引文。",
+        "evidencePage": "{file} · 第 {page} 頁",
+        "openFile": "開啟檔案",
+        "fixes": "接受前請先修正這些問題",
+        "masked": "您的角色無法查看"
+      },
+      "needs": {
+        "company_bank_account": "接受銀行帳戶需要財務權限",
+        "company_registration": "接受登記編號需要設定權限",
+        "numbering_series": "接受編號需要設定權限"
+      },
+      "bulk": {
+        "label": "批次操作",
+        "selected": "{count, plural, other {已選取 # 項}}",
+        "accept": "接受所選項目",
+        "reject": "拒絕所選項目",
+        "selectAll": "選取本頁全部",
+        "clear": "清除選取",
+        "limit": "一次最多 200 項",
+        "summaryAccept": "已建立 {created} · 已連結 {linked} · {failed} 項需修正",
+        "summaryReject": "已拒絕 {rejected} · {failed} 項需修正"
+      },
+      "errors": {
+        "proposal_decided": "已有人決定了這筆記錄",
+        "onboarding_import_closed": "此次匯入已完成",
+        "field_unknown": "此欄位無法在這裡設定",
+        "value_too_long": "請控制在 2,000 個字元以內",
+        "proposal_invalid": "{count, plural, other {接受前請修正 # 個欄位}}",
+        "changed": "已被其他人變更，請重新載入",
+        "reload": "重新載入",
+        "duplicate_not_found": "現有記錄已無法使用。請將此筆新增為新記錄，或拒絕它。"
+      },
+      "fields": {
+        "legal_name": "法定名稱",
+        "display_name": "顯示名稱",
+        "roles": "角色",
+        "country": "國家或地區",
+        "tax_id": "稅務編號",
+        "email": "電郵",
+        "website": "網站",
+        "phone": "電話",
+        "whatsapp": "WhatsApp 號碼",
+        "contact_name": "聯絡人",
+        "address_line1": "地址第 1 行",
+        "address_line2": "地址第 2 行",
+        "city": "城市",
+        "region": "省份或地區",
+        "postal_code": "郵遞區號",
+        "default_currency": "預設貨幣",
+        "payment_terms_days": "付款期限（天）",
+        "default_incoterm": "預設 Incoterms",
+        "default_incoterm_place": "Incoterms 地點",
+        "notes": "備註",
+        "sku": "SKU 編碼",
+        "name": "名稱",
+        "description": "說明",
+        "hs_code": "HS 編碼",
+        "unit": "單位",
+        "origin_country": "原產地",
+        "default_packing": "預設包裝",
+        "net_weight_per_unit": "每單位淨重",
+        "weight_unit": "重量單位",
+        "type_code": "登記類型",
+        "number": "編號",
+        "issuer": "簽發機構",
+        "valid_to": "有效期至",
+        "label": "帳戶標籤",
+        "currency": "貨幣",
+        "account_holder": "帳戶持有人",
+        "bank_name": "銀行名稱",
+        "bank_address": "銀行地址",
+        "account_number": "帳號",
+        "iban": "IBAN 號碼",
+        "swift_bic": "SWIFT/BIC 代碼",
+        "routing_code": "路由代碼",
+        "routing_type": "路由代碼類型",
+        "ad_code": "AD 代碼",
+        "key": "編號",
+        "template": "編號格式",
+        "reset": "重置週期",
+        "next_value": "下一個編號"
+      },
+      "alreadyHaveShort": "EximFlow 中已有"
     }
   }
 }

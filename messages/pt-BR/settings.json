@@ -2086,7 +2086,10 @@
       "approvalNote": "O primeiro salvamento de um embarque precisa de uma aprovação.",
       "again": "Salvar novamente",
       "nothingToSave": "Ainda não há documentos finais para salvar.",
-      "upToDateToast": "Tudo o que é final já está em seu drive."
+      "upToDateToast": "Tudo o que é final já está em seu drive.",
+      "staleToast": "Isso foi alterado em outro lugar. A aba agora mostra a configuração atual.",
+      "notConnected": "Este drive não está mais conectado. Conecte-o novamente em Integrações e depois salve este embarque de novo.",
+      "disconnectedNote": "Salvo em {provider} · esse drive foi desconectado"
     },
     "picker": {
       "none": "Nenhum drive está conectado ainda.",

@@ -258,7 +258,7 @@ const SHARED_WORD_ALLOWED = new Set([
   "zoom", "agenda", "subtotal", "online", "offline", "office", "site", "menu", "menus", "submenus", "word", "editor", "post",
   "drafts", "explore", "spam", "auditor", "local", "status", "real", "legal", "display", "download", "original", "back",
   "enter", "zero", "token", "signature", "layout", "manual", "terminal", "global", "animal", "fiscal", "proforma", "pallet",
-  "pallets", "revise", "floats", "strings", "phishing", "incoterms", "multimodal", "flat", "rack", "trading", "swift",
+  "pallets", "revise", "floats", "strings", "phishing", "incoterms", "incoterm", "multimodal", "flat", "rack", "trading", "swift",
   "circular", "docs", "patterns", "idempotency", "currency", "country", "name", "sort", "code", "skus", "https", "json",
   "xlsx", "ctrl",
   // Codes, standards and identifiers

@@ -2351,6 +2351,35 @@
         "title": "ActorType",
         "type": "string"
       },
+      "AddedItemRead": {
+        "description": "An item the draft lacked that the document's agreement check needs (ADR 0052), added with\nits default label: the designer shows it so the person can check the wording.",
+        "properties": {
+          "block_id": {
+            "title": "Block Id",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "block_id",
+          "kind",
+          "key",
+          "label"
+        ],
+        "title": "AddedItemRead",
+        "type": "object"
+      },
       "Address-Input": {
         "additionalProperties": false,
         "properties": {
@@ -4289,7 +4318,8 @@
           "quotation_below_margin_floor",
           "documents_incomplete",
           "scrip_expiring",
-          "incentive_unclaimed"
+          "incentive_unclaimed",
+          "proceeds_caution_risk"
         ],
         "title": "AlertKind",
         "type": "string"
@@ -8364,6 +8394,15 @@
         },
         "title": "BankGuaranteeUpdate",
         "type": "object"
+      },
+      "BankProceedsStatus": {
+        "description": "The bank's own view of a shipping bill, recorded by a person (IN: EDPMS at the AD bank).",
+        "enum": [
+          "open",
+          "closed"
+        ],
+        "title": "BankProceedsStatus",
+        "type": "string"
       },
       "BankRoute": {
         "enum": [
@@ -20580,6 +20619,29 @@
             ],
             "title": "Outgoing Payment Id"
           },
+          "reversed_by_note_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversed By Note Id"
+          },
+          "reversed_by_note_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversed By Note Number"
+          },
           "sales_order_id": {
             "format": "uuid",
             "title": "Sales Order Id",
@@ -21612,6 +21674,18 @@
             "title": "Bank Name",
             "type": "string"
           },
+          "bank_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Party Id"
+          },
           "country": {
             "title": "Country",
             "type": "string"
@@ -21800,6 +21874,18 @@
           "bank_name": {
             "title": "Bank Name",
             "type": "string"
+          },
+          "bank_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Party Id"
           },
           "country": {
             "title": "Country",
@@ -22043,6 +22129,18 @@
               }
             ],
             "title": "Bank Name"
+          },
+          "bank_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bank Party Id"
           },
           "country": {
             "anyOf": [
@@ -28292,6 +28390,16 @@
               }
             ]
           },
+          "paused_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeatureReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "pauses_at_zero": {
             "default": false,
             "title": "Pauses At Zero",
@@ -28482,6 +28590,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/CreditRequestSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paused_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeatureReason"
               },
               {
                 "type": "null"
@@ -30130,6 +30248,26 @@
             ],
             "title": "Exchange Rate"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lines": {
             "items": {
               "$ref": "#/components/schemas/DeclarationLineIn-Input"
@@ -30313,6 +30451,26 @@
               }
             ],
             "title": "Exchange Rate"
+          },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "items": {
@@ -30764,6 +30922,25 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 4,
+              "ge": 0,
+              "le": 1000,
+              "max_digits": 9
+            },
+            "maxProperties": 30,
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "anyOf": [
               {
@@ -30776,6 +30953,17 @@
               }
             ],
             "title": "Line No"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -30891,6 +31079,20 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "maxProperties": 30,
+            "patternProperties": {
+              "^[A-Z][A-Z0-9_]{0,31}$": {
+                "decimal_places": 4,
+                "ge": 0,
+                "le": 1000,
+                "max_digits": 9,
+                "type": "string"
+              }
+            },
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "anyOf": [
               {
@@ -30903,6 +31105,18 @@
               }
             ],
             "title": "Line No"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -31001,9 +31215,27 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "title": "Line No",
             "type": "integer"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -31616,10 +31848,30 @@
             "title": "Facts",
             "type": "object"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "items": {
@@ -31907,6 +32159,16 @@
           "direction": {
             "$ref": "#/components/schemas/TradeDirection"
           },
+          "duty_inputs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyInputsRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "events": {
             "items": {
               "$ref": "#/components/schemas/EventKindRead"
@@ -32106,6 +32368,26 @@
             ],
             "title": "Exchange Rate"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lines": {
             "anyOf": [
               {
@@ -32272,6 +32554,26 @@
               }
             ],
             "title": "Exchange Rate"
+          },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "anyOf": [
@@ -32783,6 +33085,19 @@
             "title": "Bom Revision",
             "type": "integer"
           },
+          "component_name": {
+            "title": "Component Name",
+            "type": "string"
+          },
+          "component_product_id": {
+            "format": "uuid",
+            "title": "Component Product Id",
+            "type": "string"
+          },
+          "component_sku": {
+            "title": "Component Sku",
+            "type": "string"
+          },
           "covered_qty": {
             "title": "Covered Qty",
             "type": "string"
@@ -32896,6 +33211,9 @@
           "line_no",
           "product_id",
           "product_sku",
+          "component_product_id",
+          "component_sku",
+          "component_name",
           "bom_id",
           "bom_revision",
           "required_qty",
@@ -38155,6 +38473,12 @@
             "title": "Evidence",
             "type": "array"
           },
+          "from_source": {
+            "default": false,
+            "description": "The value is an amount read from the source: check it before saving.",
+            "title": "From Source",
+            "type": "boolean"
+          },
           "label": {
             "title": "Label",
             "type": "string"
@@ -38200,7 +38524,13 @@
           "product",
           "lc_application",
           "registration",
-          "company_profile"
+          "company_profile",
+          "shipment_booking",
+          "packing_list",
+          "product_dg",
+          "party_document_requirements",
+          "credit_note",
+          "price_list"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -38249,7 +38579,14 @@
               "purchase_order_required",
               "purchase_order_not_priced",
               "registration_type_unknown",
-              "registration_invalid"
+              "registration_invalid",
+              "port_timezone_unknown",
+              "ambiguous_date",
+              "no_shipment_line",
+              "un_number_unknown",
+              "document_type_unknown",
+              "amount_not_in_quote",
+              "currency_mismatch"
             ],
             "title": "Reason",
             "type": "string"
@@ -39221,6 +39558,119 @@
         ],
         "title": "DueDateBasis",
         "type": "string"
+      },
+      "DutyAdditionIn-Input": {
+        "additionalProperties": false,
+        "description": "Freight or insurance, in the declaration currency or the customs currency.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "decimal_places": 4,
+            "ge": 0,
+            "max_digits": 18,
+            "title": "Amount"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionIn",
+        "type": "object"
+      },
+      "DutyAdditionIn-Output": {
+        "additionalProperties": false,
+        "description": "Freight or insurance, in the declaration currency or the customs currency.",
+        "properties": {
+          "amount": {
+            "decimal_places": 4,
+            "ge": 0,
+            "max_digits": 18,
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionIn",
+        "type": "object"
+      },
+      "DutyAdditionRead": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionRead",
+        "type": "object"
+      },
+      "DutyInputsRead": {
+        "properties": {
+          "additions": {
+            "additionalProperties": {
+              "items": {
+                "enum": [
+                  "freight",
+                  "insurance"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Additions",
+            "type": "object"
+          },
+          "basis": {
+            "enum": [
+              "CIF",
+              "CFR",
+              "FOB"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "levies": {
+            "items": {
+              "$ref": "#/components/schemas/LevyInputRead"
+            },
+            "title": "Levies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "basis",
+          "additions",
+          "levies"
+        ],
+        "title": "DutyInputsRead",
+        "type": "object"
       },
       "DutyOverride": {
         "additionalProperties": false,
@@ -42311,6 +42761,16 @@
             ],
             "title": "Bank Code"
           },
+          "bank_confirmation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProceedsBankConfirmationRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "customer_id": {
             "anyOf": [
               {
@@ -42349,6 +42809,11 @@
             "format": "uuid",
             "title": "Declaration Id",
             "type": "string"
+          },
+          "differs_from_records": {
+            "default": false,
+            "title": "Differs From Records",
+            "type": "boolean"
           },
           "due_date": {
             "anyOf": [
@@ -42611,6 +43076,16 @@
             ],
             "title": "Bank Code"
           },
+          "bank_confirmation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProceedsBankConfirmationRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "customer_id": {
             "anyOf": [
               {
@@ -42649,6 +43124,11 @@
             "format": "uuid",
             "title": "Declaration Id",
             "type": "string"
+          },
+          "differs_from_records": {
+            "default": false,
+            "title": "Differs From Records",
+            "type": "boolean"
           },
           "due_date": {
             "anyOf": [
@@ -51238,6 +51718,17 @@
         "title": "HolidaySource",
         "type": "string"
       },
+      "HsEdition": {
+        "description": "The HS edition an agreement's product-specific rules are written in.",
+        "enum": [
+          "HS2007",
+          "HS2012",
+          "HS2017",
+          "HS2022"
+        ],
+        "title": "HsEdition",
+        "type": "string"
+      },
       "HsEntryRead": {
         "properties": {
           "code": {
@@ -53401,6 +53892,19 @@
             "title": "Container Ids",
             "type": "array"
           },
+          "distance_km": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
           "driver_name": {
             "anyOf": [
               {
@@ -53465,6 +53969,32 @@
             "minLength": 1,
             "title": "To Place",
             "type": "string"
+          },
+          "to_postal_code": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9 -]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Postal Code"
+          },
+          "to_region": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Region"
           },
           "transport_permit_no": {
             "anyOf": [
@@ -53587,6 +54117,17 @@
             ],
             "title": "Departed At"
           },
+          "distance_km": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
+          },
           "driver_name": {
             "anyOf": [
               {
@@ -53655,6 +54196,28 @@
           "to_place": {
             "title": "To Place",
             "type": "string"
+          },
+          "to_postal_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Postal Code"
+          },
+          "to_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Region"
           },
           "transport_permit_no": {
             "anyOf": [
@@ -53743,6 +54306,9 @@
           "arrived_at",
           "status",
           "notes",
+          "to_postal_code",
+          "to_region",
+          "distance_km",
           "version",
           "created_at",
           "updated_at"
@@ -53806,6 +54372,19 @@
               }
             ],
             "title": "Departed At"
+          },
+          "distance_km": {
+            "anyOf": [
+              {
+                "maximum": 10000.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Distance Km"
           },
           "driver_name": {
             "anyOf": [
@@ -53902,6 +54481,32 @@
               }
             ],
             "title": "To Place"
+          },
+          "to_postal_code": {
+            "anyOf": [
+              {
+                "maxLength": 16,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9 -]+$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Postal Code"
+          },
+          "to_region": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Region"
           },
           "transport_permit_no": {
             "anyOf": [
@@ -66218,6 +66823,48 @@
           "message"
         ],
         "title": "LevelSuggestionRead",
+        "type": "object"
+      },
+      "LevyInputRead": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "recoverable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recoverable"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "rate",
+          "recoverable"
+        ],
+        "title": "LevyInputRead",
         "type": "object"
       },
       "LevyTotal": {
@@ -79819,6 +80466,13 @@
             "title": "Cumulation",
             "type": "array"
           },
+          "de_minimis_excluded_chapters": {
+            "items": {
+              "type": "string"
+            },
+            "title": "De Minimis Excluded Chapters",
+            "type": "array"
+          },
           "de_minimis_pct": {
             "title": "De Minimis Pct",
             "type": "string"
@@ -79832,6 +80486,9 @@
             "title": "Fob Rvc Uplift Pct",
             "type": "string"
           },
+          "hs_edition": {
+            "$ref": "#/components/schemas/HsEdition"
+          },
           "name": {
             "title": "Name",
             "type": "string"
@@ -79841,6 +80498,13 @@
               "type": "string"
             },
             "title": "Parties",
+            "type": "array"
+          },
+          "party_countries": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Party Countries",
             "type": "array"
           },
           "party_entry_into_force": {
@@ -79876,6 +80540,7 @@
           "code",
           "name",
           "parties",
+          "party_countries",
           "cumulation",
           "effective_from",
           "de_minimis_pct",
@@ -79883,7 +80548,9 @@
           "status",
           "price_bases",
           "fob_rvc_uplift_pct",
-          "party_entry_into_force"
+          "party_entry_into_force",
+          "hs_edition",
+          "de_minimis_excluded_chapters"
         ],
         "title": "OriginAgreementRead",
         "type": "object"
@@ -87050,6 +87717,33 @@
           "items"
         ],
         "title": "Page[SampleRead]",
+        "type": "object"
+      },
+      "Page_ScheduleRunRead_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleRunRead"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "Page[ScheduleRunRead]",
         "type": "object"
       },
       "Page_ScreeningRead_": {
@@ -95508,6 +96202,98 @@
         ],
         "title": "ProceedsBand",
         "type": "string"
+      },
+      "ProceedsBankConfirmationRead": {
+        "properties": {
+          "bank_status": {
+            "$ref": "#/components/schemas/BankProceedsStatus"
+          },
+          "confirmed_on": {
+            "format": "date",
+            "title": "Confirmed On",
+            "type": "string"
+          },
+          "declaration_id": {
+            "format": "uuid",
+            "title": "Declaration Id",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "updated_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated By"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "declaration_id",
+          "bank_status",
+          "confirmed_on",
+          "note",
+          "version",
+          "updated_at",
+          "updated_by"
+        ],
+        "title": "ProceedsBankConfirmationRead",
+        "type": "object"
+      },
+      "ProceedsBankConfirmationWrite": {
+        "additionalProperties": false,
+        "description": "The bank's own view of the shipping bill, as a person read it (IN: EDPMS).",
+        "properties": {
+          "bank_status": {
+            "$ref": "#/components/schemas/BankProceedsStatus"
+          },
+          "confirmed_on": {
+            "format": "date",
+            "title": "Confirmed On",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "bank_status",
+          "confirmed_on"
+        ],
+        "title": "ProceedsBankConfirmationWrite",
+        "type": "object"
       },
       "ProceedsBlock": {
         "properties": {
@@ -119077,6 +119863,95 @@
         "title": "ScheduleRecipientRead",
         "type": "object"
       },
+      "ScheduleRunRead": {
+        "description": "One run of a schedule: on time (`schedule`, with its slot) or a person's \"Send now\"\n(`manual`). `error` is a code the frontend words (`creator_no_access`, `external_not_sent`,\n...); a `sent` run may carry `external_not_sent` when outside recipients were left out.",
+        "properties": {
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "file_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "File Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "ran_at": {
+            "format": "date-time",
+            "title": "Ran At",
+            "type": "string"
+          },
+          "recipient_count": {
+            "title": "Recipient Count",
+            "type": "integer"
+          },
+          "row_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Row Count"
+          },
+          "schedule_id": {
+            "format": "uuid",
+            "title": "Schedule Id",
+            "type": "string"
+          },
+          "scheduled_for": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled For"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ScheduleRunStatus"
+          },
+          "trigger": {
+            "$ref": "#/components/schemas/ScheduleRunTrigger"
+          }
+        },
+        "required": [
+          "id",
+          "schedule_id",
+          "ran_at",
+          "scheduled_for",
+          "status",
+          "trigger",
+          "recipient_count",
+          "row_count",
+          "file_name",
+          "error"
+        ],
+        "title": "ScheduleRunRead",
+        "type": "object"
+      },
       "ScheduleRunStatus": {
         "enum": [
           "sent",
@@ -119084,6 +119959,14 @@
           "failed"
         ],
         "title": "ScheduleRunStatus",
+        "type": "string"
+      },
+      "ScheduleRunTrigger": {
+        "enum": [
+          "schedule",
+          "manual"
+        ],
+        "title": "ScheduleRunTrigger",
         "type": "string"
       },
       "ScheduleStatus": {
@@ -125829,6 +126712,17 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "owner_user_id": {
             "anyOf": [
@@ -135025,6 +135919,44 @@
         "title": "TemplateCandidates",
         "type": "object"
       },
+      "TemplateFromSampleCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "document_id": {
+            "format": "uuid",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "document_type_code": {
+            "$ref": "#/components/schemas/ComposeDocType"
+          },
+          "locale": {
+            "default": "en",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+            "title": "Locale",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "required": [
+          "document_id",
+          "document_type_code"
+        ],
+        "title": "TemplateFromSampleCreate",
+        "type": "object"
+      },
       "TemplateLayout": {
         "additionalProperties": false,
         "properties": {
@@ -135235,6 +136167,164 @@
           "subject_id"
         ],
         "title": "TemplateRenderRequest",
+        "type": "object"
+      },
+      "TemplateSampleRunRead": {
+        "properties": {
+          "added_items": {
+            "items": {
+              "$ref": "#/components/schemas/AddedItemRead"
+            },
+            "title": "Added Items",
+            "type": "array"
+          },
+          "ai_run_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Run Id"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "cost_usd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cost Usd"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "document_id": {
+            "format": "uuid",
+            "title": "Document Id",
+            "type": "string"
+          },
+          "document_type_code": {
+            "$ref": "#/components/schemas/ComposeDocType"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "escalated": {
+            "title": "Escalated",
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "locale": {
+            "title": "Locale",
+            "type": "string"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "source_mode": {
+            "enum": [
+              "vision",
+              "text"
+            ],
+            "title": "Source Mode",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "drafted",
+              "failed"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DocumentTemplateRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unmapped": {
+            "items": {
+              "$ref": "#/components/schemas/UnmappedValueRead"
+            },
+            "title": "Unmapped",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "document_id",
+          "document_type_code",
+          "locale",
+          "source_mode",
+          "template",
+          "unmapped",
+          "added_items",
+          "model",
+          "prompt_version",
+          "confidence",
+          "escalated",
+          "cost_usd",
+          "ai_run_id",
+          "error_code",
+          "created_at"
+        ],
+        "title": "TemplateSampleRunRead",
         "type": "object"
       },
       "TemplateVariantCreate": {
@@ -139105,6 +140195,64 @@
         "title": "UnitRead",
         "type": "object"
       },
+      "UnmappedValueRead": {
+        "properties": {
+          "block_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Block Id"
+          },
+          "cell": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cell"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "reason": {
+            "enum": [
+              "no_field",
+              "key_not_allowed",
+              "text_too_long"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "reason"
+        ],
+        "title": "UnmappedValueRead",
+        "type": "object"
+      },
       "UnvaluedShipment": {
         "properties": {
           "ref": {
@@ -141617,7 +142765,9 @@
           "cases",
           "returns",
           "guarantees",
-          "job-work"
+          "job-work",
+          "igst-check",
+          "commissions"
         ],
         "title": "ViewPage",
         "type": "string"
@@ -169316,6 +170466,207 @@
         ]
       }
     },
+    "/api/v1/document-templates/from-sample": {
+      "post": {
+        "description": "The sample is a PDF, scan or photo (rendered, at most 10 pages) or a Word or Excel file.\nLabels follow the sample's wording; every value maps to one of the designer's fields, and\nwhat can't be mapped is listed in `unmapped`. Fields the document must print are added with\ntheir default labels (`added_items`). The template is saved switched off. 404 document,\n409 `ai_feature_disabled` / `document_not_ready`, 422 `sample_format_unsupported` /\n`sample_too_long` / `draft_failed` (with `run_id`), 503 `draft_deferred`.",
+        "operationId": "create_template_from_sample",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemplateFromSampleCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSampleRunRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Draft an inactive designer template from an uploaded sample with AI",
+        "tags": [
+          "document drafting"
+        ],
+        "x-screens": [
+          "TPL-01",
+          "TPL-04"
+        ]
+      }
+    },
+    "/api/v1/document-templates/from-sample/{template_sample_run_id}": {
+      "get": {
+        "operationId": "get_template_sample_run",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "template_sample_run_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Template Sample Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemplateSampleRunRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "A template drafted from a sample, with what it could not map",
+        "tags": [
+          "document drafting"
+        ],
+        "x-screens": [
+          "TPL-01",
+          "TPL-04"
+        ]
+      }
+    },
     "/api/v1/document-templates/layout-schema": {
       "get": {
         "description": "Every block kind the designer offers, the values each may print and their default labels.",
@@ -175822,6 +177173,24 @@
               "title": "Limit",
               "type": "integer"
             }
+          },
+          {
+            "description": "True: only bills whose bank view differs from our records",
+            "in": "query",
+            "name": "differs",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "True: only bills whose bank view differs from our records",
+              "title": "Differs"
+            }
           }
         ],
         "responses": {
@@ -175973,6 +177342,252 @@
           }
         ],
         "summary": "One shipping bill's realisation chain with the records behind each step",
+        "tags": [
+          "export-proceeds"
+        ],
+        "x-screens": [
+          "RLS-01"
+        ]
+      }
+    },
+    "/api/v1/export-proceeds/{declaration_id}/bank-confirmation": {
+      "get": {
+        "operationId": "get_proceeds_bank_confirmation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Declaration Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProceedsBankConfirmationRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The bank's view of a shipping bill, as last recorded",
+        "tags": [
+          "export-proceeds"
+        ],
+        "x-screens": [
+          "RLS-01"
+        ]
+      },
+      "put": {
+        "operationId": "put_proceeds_bank_confirmation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "declaration_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Declaration Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProceedsBankConfirmationWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProceedsBankConfirmationRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProceedsBankConfirmationRead"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Record the bank's view of a shipping bill (shows open or closed)",
         "tags": [
           "export-proceeds"
         ],
@@ -241950,6 +243565,249 @@
           }
         ],
         "summary": "Resume a paused report schedule",
+        "tags": [
+          "reports"
+        ],
+        "x-screens": [
+          "RPT-15"
+        ]
+      }
+    },
+    "/api/v1/report-schedules/{report_schedule_id}/runs": {
+      "get": {
+        "operationId": "list_report_schedule_runs",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_schedule_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Report Schedule Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 200,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_ScheduleRunRead_"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "The run log of a report schedule, newest first",
+        "tags": [
+          "reports"
+        ],
+        "x-screens": [
+          "RPT-15"
+        ]
+      }
+    },
+    "/api/v1/report-schedules/{report_schedule_id}/send-now": {
+      "post": {
+        "description": "Runs it in this request (`manual`) for an active or paused schedule, without moving its\nnext run; its creator or a workspace admin, at most 5 times an hour (429\n`send_now_limited`).",
+        "operationId": "send_report_schedule_now",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "report_schedule_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Report Schedule Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleRunRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send a report schedule now",
         "tags": [
           "reports"
         ],

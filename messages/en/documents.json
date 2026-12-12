@@ -410,6 +410,21 @@
       "failed": "Couldn't send to {recipient}: {error}",
       "cancelled": "Cancelled. Nothing was sent to {recipient}.",
       "failedNoReason": "the outbox reported an error"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# document in this set is out of date.} other {# documents in this set are out of date.}}",
+      "action": "Reissue out-of-date documents",
+      "title": "Reissue out-of-date documents",
+      "body": "{count, plural, one {# document will be redrafted from today's data. Your manual changes to it are not carried over. The set goes back to draft.} other {# documents will be redrafted from today's data. Your manual changes to them are not carried over. The set goes back to draft.}}",
+      "listLabel": "Documents to redraft",
+      "notSent": "Nothing is sent by this action.",
+      "confirm": "Reissue documents",
+      "done": "{count, plural, one {Redrafted # document} other {Redrafted # documents}}",
+      "newDraft": "New draft: finalise before merging",
+      "nothing": "Nothing in this set is out of date",
+      "itemFailed": "{item} wasn't redrafted: {reason}",
+      "stale": "This set changed since you opened it. Reload to see the latest.",
+      "unchanged": "Nothing changed in these documents since they were issued, so there is nothing to redraft"
     }
   },
   "courier": {

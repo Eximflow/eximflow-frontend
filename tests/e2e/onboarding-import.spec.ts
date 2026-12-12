@@ -77,7 +77,7 @@ test("the review tab and finishing a batch", async ({ page }, info) => {
   await page.getByRole("link").filter({ has: page.getByText("Old Expodite documents", { exact: true }) }).click();
   await expect(page.getByTestId("onboarding-file")).toHaveCount(5);
   await tab(page, 1).click();
-  await expect(page.getByText("Review opens when reading finishes.", { exact: true })).toBeVisible();
+  await expect(page.getByText("New records appear here as each file is read.", { exact: true })).toBeVisible();
   await tab(page, 0).click();
   await expect(page.getByTestId("onboarding-file").filter({ hasText: "tally-masters.xml" })).toContainText("Read · 12 records", { timeout: 30_000 });
   await tab(page, 1).click();
