@@ -26,12 +26,6 @@
     "posted": "Contabilizada",
     "reversed": "Revertida"
   },
-  "qc": {
-    "pending": "Esperando control de calidad",
-    "passed": "Liberado",
-    "failed": "No superó el control de calidad",
-    "on_hold": "En espera"
-  },
   "expiry": {
     "none": "Sin caducidad",
     "ok": "Caduca el {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Todos los resultados dentro de especificación",
     "verdictFail": "Algunos resultados están fuera de especificación",
     "verdictIncomplete": "Faltan resultados"
-  },
-  "inspection": {
-    "passed": "Superada",
-    "failed": "No superada",
-    "conditional": "Condicional"
   },
   "guards": {
     "archived": "Esta orden de compra está archivada. Restáurala para modificarla.",
@@ -136,7 +125,8 @@
     "over_allocation": "La línea necesita {needed} {unit} y ya hay {allocated} {unit} reservados.",
     "hold_reason": "Indica por qué el lote está en espera.",
     "order_not_open": "El inventario solo se puede reservar para pedidos abiertos, no enviados, cerrados ni cancelados.",
-    "product_mismatch": "Este lote es de un producto distinto al de la línea."
+    "product_mismatch": "Este lote es de un producto distinto al de la línea.",
+    "concession_reason_required": "Aceptar mercancía que no superó el ensayo requiere un motivo."
   },
   "common": {
     "cancel": "Cancelar",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "Registrar inspección",
-    "description": "El resultado fija el estado de control de calidad de cada lote.",
+    "description": "Introduzca lo que halló el ensayo. El sistema juzga cada resultado según la especificación.",
     "agency": "Empresa",
     "date": "Inspeccionado el",
-    "lots": "Lotes",
-    "result": "Resultado",
-    "sets": "Los lotes pasan a: {status}",
-    "report": "Añadir el informe de inspección",
-    "reportHint": "PDF o imagen",
-    "reportLabel": "Informe de inspección · {agency}",
     "notes": "Notas",
     "confirm": "Guardar inspección",
-    "done": "Se guardó {ref} · lotes {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lote",
+    "type": "Tipo de inspección",
+    "types": {
+      "incoming": "Mercancía recibida",
+      "pre_shipment": "Antes del embarque",
+      "production": "Producción",
+      "retest": "Reensayo"
+    },
+    "spec": "Especificación",
+    "specInForce": "Versión vigente en la fecha de la inspección",
+    "specVersion": "{grade} · versión {revision}",
+    "inspector": "Inspector",
+    "sample": "Referencia de la muestra",
+    "quantity": "Cantidad ensayada",
+    "results": "Resultados",
+    "resultsHint": "Deje vacío el parámetro que no se ensayó.",
+    "limit": "Límite",
+    "resultFor": "Resultado de {name}",
+    "remarksFor": "Observaciones de {name}",
+    "noSpec": "Ninguna especificación de este producto se aplica en esa fecha. Añada una en las especificaciones del producto.",
+    "chooseSpec": "En esta fecha se aplican varias calidades. Elija la especificación.",
+    "saved": "{ref} guardada · {outcome}",
+    "open": "Abrir",
+    "outcome": "Resultado",
+    "complete": "Completar inspección",
+    "completeHint": "Al completarla, los resultados quedan bloqueados.",
+    "completed": "{ref} completada",
+    "saveResults": "Guardar resultados",
+    "resultsSaved": "Resultados guardados",
+    "disposition": "Decisión sobre la mercancía",
+    "dispositions": {
+      "accepted": "Aceptada",
+      "rejected": "Rechazada",
+      "on_hold": "En retención"
+    },
+    "dispositionReason": "Motivo",
+    "concessionHint": "Aceptar mercancía que no superó el ensayo requiere un motivo (una concesión).",
+    "saveDisposition": "Guardar decisión",
+    "dispositionSaved": "Decisión guardada",
+    "needsReview": "Requiere revisión",
+    "notTested": "No ensayado",
+    "close": "Cerrar"
   },
   "coaScreen": {
     "title": "Certificado de análisis · {lot}",

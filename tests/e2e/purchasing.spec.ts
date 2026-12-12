@@ -221,7 +221,7 @@ test.describe("audit flows", () => {
     await expect(page.getByText("Mekong Textile").filter({ visible: true }).first()).toBeVisible();
   });
 
-  test("recording an inspection needs the agency, then saves", async ({ page }) => {
+  test("recording an inspection: the backend judges the results, then it is completed and decided", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/stock/lots/${LOT_IPA}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -233,10 +233,17 @@ test.describe("audit flows", () => {
     }
     const dialog = page.getByRole("dialog", { name: "Record inspection" });
     await expect(dialog.getByText("IPA-2609-01 · CHM-IPA-99")).toBeVisible();
-    await dialog.getByRole("button", { name: "Save inspection" }).click();
-    await expect(dialog.getByText("Name the inspection agency.")).toBeVisible();
-    await dialog.getByRole("textbox", { name: "Agency" }).fill("SGS India");
+    // The person types results; there is no pass/fail choice.
+    await expect(dialog.getByRole("radio", { name: /pass|fail/i })).toHaveCount(0);
+    await dialog.getByLabel("Result for Water", { exact: true }).fill("0.5");
     await dialog.getByRole("button", { name: "Save inspection" }).click();
     await expect(dialog).toBeHidden();
+    // The new check is on the QC tab; open it, complete it, and accept it with a reason.
+    await page.getByRole("tab", { name: /^QC/ }).click();
+    await page.getByRole("button", { name: "Open", exact: true }).filter({ visible: true }).first().click();
+    const record = page.getByRole("dialog").filter({ hasText: "In progress" });
+    await expect(record.getByText("Out of specification")).toBeVisible();
+    await record.getByRole("button", { name: "Complete inspection" }).click();
+    await expect(record.getByText("Decision on the goods").first()).toBeVisible();
   });
 });

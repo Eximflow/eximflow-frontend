@@ -26,12 +26,6 @@
     "posted": "บันทึกแล้ว",
     "reversed": "กลับรายการแล้ว"
   },
-  "qc": {
-    "pending": "รอการควบคุมคุณภาพ (QC)",
-    "passed": "ปล่อยใช้ได้",
-    "failed": "ไม่ผ่าน QC",
-    "on_hold": "ระงับไว้"
-  },
   "expiry": {
     "none": "ไม่มีวันหมดอายุ",
     "ok": "หมดอายุ {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "ผลทั้งหมดอยู่ในข้อกำหนด",
     "verdictFail": "ผลบางรายการไม่อยู่ในข้อกำหนด",
     "verdictIncomplete": "ขาดผลการทดสอบ"
-  },
-  "inspection": {
-    "passed": "ผ่าน",
-    "failed": "ไม่ผ่าน",
-    "conditional": "ผ่านแบบมีเงื่อนไข"
   },
   "guards": {
     "archived": "ใบสั่งซื้อนี้ถูกเก็บถาวรแล้ว กู้คืนก่อนจึงจะแก้ไขได้",
@@ -136,7 +125,8 @@
     "over_allocation": "รายการนี้ต้องการ {needed} {unit} และมีการจองไว้แล้ว {allocated} {unit}",
     "hold_reason": "ระบุเหตุผลที่ระงับล็อตนี้",
     "order_not_open": "จองสต็อกได้เฉพาะคำสั่งที่ยังเปิดอยู่ ไม่ใช่คำสั่งที่ส่งแล้ว ปิดแล้ว หรือยกเลิกแล้ว",
-    "product_mismatch": "ล็อตนี้เป็นสินค้าคนละชนิดกับรายการนี้"
+    "product_mismatch": "ล็อตนี้เป็นสินค้าคนละชนิดกับรายการนี้",
+    "concession_reason_required": "การรับสินค้าที่ไม่ผ่านต้องมีเหตุผล"
   },
   "common": {
     "cancel": "ยกเลิก",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "บันทึกการตรวจสอบ",
-    "description": "ผลการตรวจจะกำหนดสถานะ QC ของแต่ละล็อต",
+    "description": "ป้อนสิ่งที่พบจากการทดสอบ ระบบจะตัดสินแต่ละผลตามข้อกำหนด",
     "agency": "หน่วยงาน",
     "date": "วันที่ตรวจ",
-    "lots": "ล็อต",
-    "result": "ผล",
-    "sets": "ล็อตจะเป็น: {status}",
-    "report": "เพิ่มรายงานการตรวจสอบ",
-    "reportHint": "PDF หรือรูปภาพ",
-    "reportLabel": "รายงานการตรวจสอบ · {agency}",
     "notes": "หมายเหตุ",
     "confirm": "บันทึกการตรวจสอบ",
-    "done": "บันทึก {ref} แล้ว · ล็อต {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "ล็อต",
+    "type": "ประเภทการตรวจสอบ",
+    "types": {
+      "incoming": "สินค้าขาเข้า",
+      "pre_shipment": "ก่อนส่งออก",
+      "production": "การผลิต",
+      "retest": "ทดสอบซ้ำ"
+    },
+    "spec": "ข้อกำหนด",
+    "specInForce": "เวอร์ชันที่มีผลในวันที่ตรวจสอบ",
+    "specVersion": "{grade} · เวอร์ชัน {revision}",
+    "inspector": "ผู้ตรวจสอบ",
+    "sample": "เลขอ้างอิงตัวอย่าง",
+    "quantity": "ปริมาณที่ทดสอบ",
+    "results": "ผล",
+    "resultsHint": "เว้นพารามิเตอร์ว่างไว้หากไม่ได้ทดสอบ",
+    "limit": "เกณฑ์",
+    "resultFor": "ผลของ {name}",
+    "remarksFor": "หมายเหตุของ {name}",
+    "noSpec": "ไม่มีข้อกำหนดของสินค้านี้ที่ใช้ในวันดังกล่าว โปรดเพิ่มหนึ่งรายการในข้อกำหนดของสินค้า",
+    "chooseSpec": "มีหลายเกรดที่ใช้ในวันนี้ โปรดเลือกข้อกำหนด",
+    "saved": "บันทึก {ref} แล้ว · {outcome}",
+    "open": "เปิด",
+    "outcome": "ผลสรุป",
+    "complete": "ทำการตรวจสอบให้เสร็จ",
+    "completeHint": "เมื่อทำเสร็จ ผลจะถูกล็อก",
+    "completed": "{ref} เสร็จแล้ว",
+    "saveResults": "บันทึกผล",
+    "resultsSaved": "บันทึกผลแล้ว",
+    "disposition": "การตัดสินใจเกี่ยวกับสินค้า",
+    "dispositions": {
+      "accepted": "รับแล้ว",
+      "rejected": "ปฏิเสธแล้ว",
+      "on_hold": "พักไว้"
+    },
+    "dispositionReason": "เหตุผล",
+    "concessionHint": "การรับสินค้าที่ไม่ผ่านต้องมีเหตุผล (การยินยอมพิเศษ)",
+    "saveDisposition": "บันทึกการตัดสินใจ",
+    "dispositionSaved": "บันทึกการตัดสินใจแล้ว",
+    "needsReview": "ต้องตรวจทาน",
+    "notTested": "ไม่ได้ทดสอบ",
+    "close": "ปิด"
   },
   "coaScreen": {
     "title": "ใบรับรองผลการวิเคราะห์ · {lot}",

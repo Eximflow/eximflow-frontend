@@ -26,12 +26,6 @@
     "posted": "Đã ghi sổ",
     "reversed": "Đã đảo ngược"
   },
-  "qc": {
-    "pending": "Chờ QC",
-    "passed": "Đã cho dùng",
-    "failed": "Không đạt QC",
-    "on_hold": "Tạm giữ"
-  },
   "expiry": {
     "none": "Không có hạn dùng",
     "ok": "Hết hạn vào {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Mọi kết quả đạt tiêu chuẩn",
     "verdictFail": "Một số kết quả ngoài tiêu chuẩn",
     "verdictIncomplete": "Thiếu kết quả"
-  },
-  "inspection": {
-    "passed": "Đạt",
-    "failed": "Không đạt",
-    "conditional": "Có điều kiện"
   },
   "guards": {
     "archived": "Đơn mua hàng này đã được lưu trữ. Khôi phục để thay đổi.",
@@ -136,7 +125,8 @@
     "over_allocation": "Dòng này cần {needed} {unit} và đã giữ chỗ {allocated} {unit}.",
     "hold_reason": "Hãy nêu lý do lô đang tạm giữ.",
     "order_not_open": "Chỉ có thể giữ chỗ tồn kho cho đơn đang mở, không phải đơn đã giao, đã đóng hoặc đã hủy.",
-    "product_mismatch": "Lô này là mặt hàng khác với dòng."
+    "product_mismatch": "Lô này là mặt hàng khác với dòng.",
+    "concession_reason_required": "Chấp nhận hàng không đạt cần có lý do."
   },
   "common": {
     "cancel": "Hủy",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "Ghi nhận kiểm tra",
-    "description": "Kết quả đặt trạng thái QC cho từng lô.",
+    "description": "Nhập kết quả thử nghiệm. Hệ thống đánh giá từng kết quả theo đặc tả.",
     "agency": "Đơn vị kiểm định",
     "date": "Ngày kiểm tra",
-    "lots": "Lô",
-    "result": "Kết quả",
-    "sets": "Các lô sẽ thành: {status}",
-    "report": "Thêm báo cáo kiểm tra",
-    "reportHint": "PDF hoặc hình ảnh",
-    "reportLabel": "Báo cáo kiểm tra · {agency}",
     "notes": "Ghi chú",
     "confirm": "Lưu kiểm tra",
-    "done": "Đã lưu {ref} · lô {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lô",
+    "type": "Loại kiểm tra",
+    "types": {
+      "incoming": "Hàng nhập",
+      "pre_shipment": "Trước khi xuất hàng",
+      "production": "Sản xuất",
+      "retest": "Thử lại"
+    },
+    "spec": "Đặc tả",
+    "specInForce": "Phiên bản có hiệu lực vào ngày kiểm tra",
+    "specVersion": "{grade} · phiên bản {revision}",
+    "inspector": "Người kiểm tra",
+    "sample": "Mã tham chiếu mẫu",
+    "quantity": "Số lượng đã thử",
+    "results": "Kết quả",
+    "resultsHint": "Để trống thông số nếu không thử.",
+    "limit": "Giới hạn",
+    "resultFor": "Kết quả của {name}",
+    "remarksFor": "Ghi chú cho {name}",
+    "noSpec": "Không có đặc tả nào của sản phẩm này áp dụng vào ngày đó. Hãy thêm một đặc tả trong phần đặc tả của sản phẩm.",
+    "chooseSpec": "Nhiều hạng cùng áp dụng vào ngày này. Hãy chọn đặc tả.",
+    "saved": "Đã lưu {ref} · {outcome}",
+    "open": "Mở",
+    "outcome": "Kết luận",
+    "complete": "Hoàn tất kiểm tra",
+    "completeHint": "Hoàn tất sẽ khóa các kết quả.",
+    "completed": "Đã hoàn tất {ref}",
+    "saveResults": "Lưu kết quả",
+    "resultsSaved": "Đã lưu kết quả",
+    "disposition": "Quyết định về hàng",
+    "dispositions": {
+      "accepted": "Đã chấp nhận",
+      "rejected": "Đã từ chối",
+      "on_hold": "Đang giữ"
+    },
+    "dispositionReason": "Lý do",
+    "concessionHint": "Chấp nhận hàng không đạt cần có lý do (chấp thuận ngoại lệ).",
+    "saveDisposition": "Lưu quyết định",
+    "dispositionSaved": "Đã lưu quyết định",
+    "needsReview": "Cần xem lại",
+    "notTested": "Chưa thử",
+    "close": "Đóng"
   },
   "coaScreen": {
     "title": "Giấy chứng nhận phân tích · {lot}",

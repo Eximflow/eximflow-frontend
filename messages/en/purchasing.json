@@ -26,12 +26,6 @@
     "posted": "Posted",
     "reversed": "Reversed"
   },
-  "qc": {
-    "pending": "Waiting for QC",
-    "passed": "Released",
-    "failed": "Failed QC",
-    "on_hold": "On hold"
-  },
   "expiry": {
     "none": "No expiry",
     "ok": "Expires {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "All results within spec",
     "verdictFail": "Some results are out of spec",
     "verdictIncomplete": "Results missing"
-  },
-  "inspection": {
-    "passed": "Passed",
-    "failed": "Failed",
-    "conditional": "Conditional"
   },
   "guards": {
     "archived": "This purchase order is archived. Restore it to change it.",
@@ -136,7 +125,8 @@
     "over_allocation": "The line needs {needed} {unit}, and {allocated} {unit} is already reserved.",
     "hold_reason": "Say why the lot is on hold.",
     "order_not_open": "Stock can be reserved for open orders only, not shipped, closed or cancelled ones.",
-    "product_mismatch": "This lot is for a different product than the line."
+    "product_mismatch": "This lot is for a different product than the line.",
+    "concession_reason_required": "Accepting goods that did not pass needs a reason."
   },
   "common": {
     "cancel": "Cancel",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "Record inspection",
-    "description": "The result sets each lot's QC status.",
+    "description": "Enter what the test found. The system judges each result against the specification.",
     "agency": "Agency",
     "date": "Inspected on",
-    "lots": "Lots",
-    "result": "Result",
-    "sets": "Lots become: {status}",
-    "report": "Add the inspection report",
-    "reportHint": "PDF or image",
-    "reportLabel": "Inspection report · {agency}",
     "notes": "Notes",
     "confirm": "Save inspection",
-    "done": "{ref} saved · lots {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lot",
+    "type": "Inspection type",
+    "types": {
+      "incoming": "Incoming goods",
+      "pre_shipment": "Before shipment",
+      "production": "Production",
+      "retest": "Retest"
+    },
+    "spec": "Specification",
+    "specInForce": "Version in force on the inspection date",
+    "specVersion": "{grade} · version {revision}",
+    "inspector": "Inspector",
+    "sample": "Sample reference",
+    "quantity": "Quantity tested",
+    "results": "Results",
+    "resultsHint": "Leave a parameter empty if it was not tested.",
+    "limit": "Limit",
+    "resultFor": "Result for {name}",
+    "remarksFor": "Remarks for {name}",
+    "noSpec": "No specification of this product applies on that date. Add one under the product's specifications.",
+    "chooseSpec": "Several grades apply on this date. Choose the specification.",
+    "saved": "{ref} saved · {outcome}",
+    "open": "Open",
+    "outcome": "Outcome",
+    "complete": "Complete inspection",
+    "completeHint": "Completing locks the results.",
+    "completed": "{ref} completed",
+    "saveResults": "Save results",
+    "resultsSaved": "Results saved",
+    "disposition": "Decision on the goods",
+    "dispositions": {
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "on_hold": "On hold"
+    },
+    "dispositionReason": "Reason",
+    "concessionHint": "Accepting goods that did not pass needs a reason (a concession).",
+    "saveDisposition": "Save decision",
+    "dispositionSaved": "Decision saved",
+    "needsReview": "Needs review",
+    "notTested": "Not tested",
+    "close": "Close"
   },
   "coaScreen": {
     "title": "Certificate of analysis · {lot}",

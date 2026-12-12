@@ -26,12 +26,6 @@
     "posted": "Registrato",
     "reversed": "Stornato"
   },
-  "qc": {
-    "pending": "In attesa di QC",
-    "passed": "Rilasciato",
-    "failed": "QC non superato",
-    "on_hold": "In sospeso"
-  },
   "expiry": {
     "none": "Nessuna scadenza",
     "ok": "Scade il {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Tutti i risultati conformi alla specifica",
     "verdictFail": "Alcuni risultati sono fuori specifica",
     "verdictIncomplete": "Risultati mancanti"
-  },
-  "inspection": {
-    "passed": "Superata",
-    "failed": "Non superata",
-    "conditional": "Condizionata"
   },
   "guards": {
     "archived": "Questo ordine di acquisto è archiviato. Lo ripristini per modificarlo.",
@@ -136,7 +125,8 @@
     "over_allocation": "La riga richiede {needed} {unit} e {allocated} {unit} sono già riservati.",
     "hold_reason": "Indichi perché il lotto è in sospeso.",
     "order_not_open": "La giacenza si può riservare solo per ordini aperti, non spediti, chiusi o annullati.",
-    "product_mismatch": "Questo lotto è di un prodotto diverso da quello della riga."
+    "product_mismatch": "Questo lotto è di un prodotto diverso da quello della riga.",
+    "concession_reason_required": "Accettare merce che non ha superato la prova richiede un motivo."
   },
   "common": {
     "cancel": "Annulla",
@@ -565,19 +555,54 @@
   },
   "inspect": {
     "title": "Registra ispezione",
-    "description": "L'esito imposta lo stato QC di ogni lotto.",
+    "description": "Inserisci ciò che ha rilevato la prova. Il sistema giudica ogni risultato in base alla specifica.",
     "agency": "Ente",
     "date": "Ispezionato il",
-    "lots": "Lotti",
-    "result": "Esito",
-    "sets": "I lotti diventano: {status}",
-    "report": "Aggiungi il rapporto di ispezione",
-    "reportHint": "PDF o immagine",
-    "reportLabel": "Rapporto di ispezione · {agency}",
     "notes": "Note",
     "confirm": "Salva ispezione",
-    "done": "{ref} salvato · lotti {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Partita",
+    "type": "Tipo di ispezione",
+    "types": {
+      "incoming": "Merce in arrivo",
+      "pre_shipment": "Prima della spedizione",
+      "production": "Produzione",
+      "retest": "Nuova prova"
+    },
+    "spec": "Specifica",
+    "specInForce": "Versione in vigore alla data dell’ispezione",
+    "specVersion": "{grade} · versione {revision}",
+    "inspector": "Ispettore",
+    "sample": "Riferimento del campione",
+    "quantity": "Quantità provata",
+    "results": "Risultati",
+    "resultsHint": "Lascia vuoto il parametro che non è stato provato.",
+    "limit": "Limite",
+    "resultFor": "Risultato per {name}",
+    "remarksFor": "Note per {name}",
+    "noSpec": "Nessuna specifica di questo prodotto vale in quella data. Aggiungine una nelle specifiche del prodotto.",
+    "chooseSpec": "In questa data valgono più qualità. Scegli la specifica.",
+    "saved": "{ref} salvata · {outcome}",
+    "open": "Apri",
+    "outcome": "Esito",
+    "complete": "Completa ispezione",
+    "completeHint": "Il completamento blocca i risultati.",
+    "completed": "{ref} completata",
+    "saveResults": "Salva risultati",
+    "resultsSaved": "Risultati salvati",
+    "disposition": "Decisione sulla merce",
+    "dispositions": {
+      "accepted": "Accettata",
+      "rejected": "Respinta",
+      "on_hold": "In sospeso"
+    },
+    "dispositionReason": "Motivo",
+    "concessionHint": "Accettare merce che non ha superato la prova richiede un motivo (una concessione).",
+    "saveDisposition": "Salva decisione",
+    "dispositionSaved": "Decisione salvata",
+    "needsReview": "Da verificare",
+    "notTested": "Non provato",
+    "close": "Chiudi"
   },
   "coaScreen": {
     "title": "Certificato di analisi · {lot}",

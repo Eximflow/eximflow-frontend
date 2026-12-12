@@ -26,12 +26,6 @@
     "posted": "Gebucht",
     "reversed": "Storniert"
   },
-  "qc": {
-    "pending": "Wartet auf QK",
-    "passed": "Freigegeben",
-    "failed": "QK nicht bestanden",
-    "on_hold": "Gesperrt"
-  },
   "expiry": {
     "none": "Kein Ablauf",
     "ok": "Läuft ab {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Alle Ergebnisse innerhalb der Spezifikation",
     "verdictFail": "Einige Ergebnisse liegen außerhalb der Spezifikation",
     "verdictIncomplete": "Ergebnisse fehlen"
-  },
-  "inspection": {
-    "passed": "Bestanden",
-    "failed": "Nicht bestanden",
-    "conditional": "Bedingt"
   },
   "guards": {
     "archived": "Diese Bestellung ist archiviert. Stellen Sie sie wieder her, um sie zu ändern.",
@@ -136,7 +125,8 @@
     "over_allocation": "Die Position braucht {needed} {unit}, und {allocated} {unit} sind bereits reserviert.",
     "hold_reason": "Geben Sie an, warum das Los gesperrt ist.",
     "order_not_open": "Bestand kann nur für offene Aufträge reserviert werden, nicht für versandte, abgeschlossene oder stornierte.",
-    "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position."
+    "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position.",
+    "concession_reason_required": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "Prüfung erfassen",
-    "description": "Das Ergebnis legt den QK-Status jedes Loses fest.",
+    "description": "Tragen Sie ein, was die Prüfung ergeben hat. Das System beurteilt jedes Ergebnis anhand der Spezifikation.",
     "agency": "Prüfgesellschaft",
     "date": "Geprüft am",
-    "lots": "Lose",
-    "result": "Ergebnis",
-    "sets": "Lose werden: {status}",
-    "report": "Prüfbericht hinzufügen",
-    "reportHint": "PDF oder Bild",
-    "reportLabel": "Prüfbericht · {agency}",
     "notes": "Notizen",
     "confirm": "Prüfung speichern",
-    "done": "{ref} gespeichert · Lose {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Charge",
+    "type": "Art der Prüfung",
+    "types": {
+      "incoming": "Wareneingang",
+      "pre_shipment": "Vor dem Versand",
+      "production": "Produktion",
+      "retest": "Nachprüfung"
+    },
+    "spec": "Spezifikation",
+    "specInForce": "Zum Prüfdatum gültige Version",
+    "specVersion": "{grade} · Version {revision}",
+    "inspector": "Prüfer",
+    "sample": "Probenreferenz",
+    "quantity": "Geprüfte Menge",
+    "results": "Ergebnisse",
+    "resultsHint": "Lassen Sie einen Parameter leer, wenn er nicht geprüft wurde.",
+    "limit": "Grenzwert",
+    "resultFor": "Ergebnis für {name}",
+    "remarksFor": "Bemerkungen zu {name}",
+    "noSpec": "Für dieses Datum gilt keine Spezifikation dieses Produkts. Legen Sie unter den Spezifikationen des Produkts eine an.",
+    "chooseSpec": "An diesem Datum gelten mehrere Güteklassen. Wählen Sie die Spezifikation.",
+    "saved": "{ref} gespeichert · {outcome}",
+    "open": "Öffnen",
+    "outcome": "Ergebnis der Prüfung",
+    "complete": "Prüfung abschließen",
+    "completeHint": "Mit dem Abschluss werden die Ergebnisse gesperrt.",
+    "completed": "{ref} abgeschlossen",
+    "saveResults": "Ergebnisse speichern",
+    "resultsSaved": "Ergebnisse gespeichert",
+    "disposition": "Entscheidung über die Ware",
+    "dispositions": {
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "on_hold": "Gesperrt"
+    },
+    "dispositionReason": "Grund",
+    "concessionHint": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund (ein Zugeständnis).",
+    "saveDisposition": "Entscheidung speichern",
+    "dispositionSaved": "Entscheidung gespeichert",
+    "needsReview": "Prüfung nötig",
+    "notTested": "Nicht geprüft",
+    "close": "Schließen"
   },
   "coaScreen": {
     "title": "Analysenzertifikat · {lot}",

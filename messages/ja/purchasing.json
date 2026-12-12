@@ -26,12 +26,6 @@
     "posted": "計上済み",
     "reversed": "取消済み"
   },
-  "qc": {
-    "pending": "品質管理待ち",
-    "passed": "出荷可",
-    "failed": "品質管理不合格",
-    "on_hold": "保留中"
-  },
   "expiry": {
     "none": "有効期限なし",
     "ok": "{date}に期限切れ",
@@ -59,11 +53,6 @@
     "verdictPass": "すべての結果が規格内です",
     "verdictFail": "規格外の結果があります",
     "verdictIncomplete": "結果が不足しています"
-  },
-  "inspection": {
-    "passed": "合格",
-    "failed": "不合格",
-    "conditional": "条件付き合格"
   },
   "guards": {
     "archived": "この発注書はアーカイブされています。変更するには復元してください。",
@@ -136,7 +125,8 @@
     "over_allocation": "この明細には{needed}{unit}が必要で、すでに{allocated}{unit}が引き当て済みです。",
     "hold_reason": "ロットを保留にする理由を入力してください。",
     "order_not_open": "在庫を引き当てられるのは未完了の注文だけです。出荷済み、完了、キャンセルの注文には引き当てできません。",
-    "product_mismatch": "このロットは明細とは別の商品のものです。"
+    "product_mismatch": "このロットは明細とは別の商品のものです。",
+    "concession_reason_required": "不合格の貨物を受け入れるには理由が必要です。"
   },
   "common": {
     "cancel": "キャンセル",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "検査を記録",
-    "description": "結果により、各ロットの品質管理のステータスが決まります。",
+    "description": "試験で分かった内容を入力します。各結果は仕様に照らしてシステムが判定します。",
     "agency": "検査機関",
     "date": "検査日",
-    "lots": "ロット",
-    "result": "結果",
-    "sets": "ロットは次のステータスになります：{status}",
-    "report": "検査報告書を追加",
-    "reportHint": "PDFまたは画像",
-    "reportLabel": "検査報告書・{agency}",
     "notes": "メモ",
     "confirm": "検査を保存",
-    "done": "{ref}を保存しました・ロットは{status}",
-    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…"
+    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…",
+    "lot": "ロット",
+    "type": "検査の種類",
+    "types": {
+      "incoming": "入荷品",
+      "pre_shipment": "出荷前",
+      "production": "生産",
+      "retest": "再試験"
+    },
+    "spec": "仕様",
+    "specInForce": "検査日に有効な版",
+    "specVersion": "{grade} · 第{revision}版",
+    "inspector": "検査員",
+    "sample": "サンプル参照番号",
+    "quantity": "試験数量",
+    "results": "結果",
+    "resultsHint": "試験していない項目は空欄のままにします。",
+    "limit": "基準",
+    "resultFor": "{name}の結果",
+    "remarksFor": "{name}の備考",
+    "noSpec": "その日付に適用される、この製品の仕様がありません。製品の仕様に追加してください。",
+    "chooseSpec": "この日付には複数のグレードが適用されます。仕様を選んでください。",
+    "saved": "{ref}を保存しました · {outcome}",
+    "open": "開く",
+    "outcome": "総合結果",
+    "complete": "検査を完了",
+    "completeHint": "完了すると結果が固定されます。",
+    "completed": "{ref}を完了しました",
+    "saveResults": "結果を保存",
+    "resultsSaved": "結果を保存しました",
+    "disposition": "貨物の扱いの決定",
+    "dispositions": {
+      "accepted": "受け入れ",
+      "rejected": "却下",
+      "on_hold": "保留"
+    },
+    "dispositionReason": "理由",
+    "concessionHint": "不合格の貨物を受け入れるには理由(特別採用)が必要です。",
+    "saveDisposition": "決定を保存",
+    "dispositionSaved": "決定を保存しました",
+    "needsReview": "要確認",
+    "notTested": "未試験",
+    "close": "閉じる"
   },
   "coaScreen": {
     "title": "分析証明書・{lot}",

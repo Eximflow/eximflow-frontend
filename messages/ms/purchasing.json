@@ -26,12 +26,6 @@
     "posted": "Disiarkan",
     "reversed": "Dibalikkan"
   },
-  "qc": {
-    "pending": "Menunggu QC",
-    "passed": "Dilepaskan",
-    "failed": "Gagal QC",
-    "on_hold": "Ditahan"
-  },
   "expiry": {
     "none": "Tiada tarikh tamat",
     "ok": "Tamat {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Semua keputusan dalam spesifikasi",
     "verdictFail": "Sebahagian keputusan di luar spesifikasi",
     "verdictIncomplete": "Keputusan tiada"
-  },
-  "inspection": {
-    "passed": "Lulus",
-    "failed": "Gagal",
-    "conditional": "Bersyarat"
   },
   "guards": {
     "archived": "Pesanan belian ini telah diarkibkan. Pulihkannya untuk mengubahnya.",
@@ -136,7 +125,8 @@
     "over_allocation": "Baris ini memerlukan {needed} {unit}, dan {allocated} {unit} sudah dirizabkan.",
     "hold_reason": "Nyatakan sebab lot ditahan.",
     "order_not_open": "Stok hanya boleh dirizabkan untuk pesanan terbuka, bukan yang telah dihantar, ditutup atau dibatalkan.",
-    "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris."
+    "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris.",
+    "concession_reason_required": "Menerima barang yang tidak lulus memerlukan sebab."
   },
   "common": {
     "cancel": "Batal",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "Rekod pemeriksaan",
-    "description": "Keputusan menetapkan status QC setiap lot.",
+    "description": "Masukkan apa yang ditemui oleh ujian. Sistem menilai setiap keputusan berdasarkan spesifikasi.",
     "agency": "Agensi",
     "date": "Diperiksa pada",
-    "lots": "Lot",
-    "result": "Keputusan",
-    "sets": "Lot menjadi: {status}",
-    "report": "Tambah laporan pemeriksaan",
-    "reportHint": "PDF atau imej",
-    "reportLabel": "Laporan pemeriksaan · {agency}",
     "notes": "Nota",
     "confirm": "Simpan pemeriksaan",
-    "done": "{ref} disimpan · lot {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lot",
+    "type": "Jenis pemeriksaan",
+    "types": {
+      "incoming": "Barang masuk",
+      "pre_shipment": "Sebelum penghantaran",
+      "production": "Pengeluaran",
+      "retest": "Ujian semula"
+    },
+    "spec": "Spesifikasi",
+    "specInForce": "Versi yang berkuat kuasa pada tarikh pemeriksaan",
+    "specVersion": "{grade} · versi {revision}",
+    "inspector": "Pemeriksa",
+    "sample": "Rujukan sampel",
+    "quantity": "Kuantiti diuji",
+    "results": "Keputusan",
+    "resultsHint": "Biarkan parameter kosong jika tidak diuji.",
+    "limit": "Had",
+    "resultFor": "Keputusan untuk {name}",
+    "remarksFor": "Catatan untuk {name}",
+    "noSpec": "Tiada spesifikasi produk ini yang terpakai pada tarikh itu. Tambah satu di bawah spesifikasi produk.",
+    "chooseSpec": "Beberapa gred terpakai pada tarikh ini. Pilih spesifikasi.",
+    "saved": "{ref} disimpan · {outcome}",
+    "open": "Buka",
+    "outcome": "Hasil keseluruhan",
+    "complete": "Selesaikan pemeriksaan",
+    "completeHint": "Menyelesaikan akan mengunci keputusan ujian.",
+    "completed": "{ref} selesai",
+    "saveResults": "Simpan keputusan ujian",
+    "resultsSaved": "Keputusan ujian disimpan",
+    "disposition": "Keputusan tentang barang",
+    "dispositions": {
+      "accepted": "Diterima",
+      "rejected": "Ditolak",
+      "on_hold": "Ditahan"
+    },
+    "dispositionReason": "Sebab",
+    "concessionHint": "Menerima barang yang tidak lulus memerlukan sebab (konsesi).",
+    "saveDisposition": "Simpan keputusan",
+    "dispositionSaved": "Keputusan disimpan",
+    "needsReview": "Perlu disemak",
+    "notTested": "Tidak diuji",
+    "close": "Tutup"
   },
   "coaScreen": {
     "title": "Sijil analisis · {lot}",

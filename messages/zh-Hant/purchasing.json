@@ -26,12 +26,6 @@
     "posted": "已過賬",
     "reversed": "已撤銷"
   },
-  "qc": {
-    "pending": "等待品質控制",
-    "passed": "已放行",
-    "failed": "品質控制不合格",
-    "on_hold": "扣留"
-  },
   "expiry": {
     "none": "無有效期",
     "ok": "{date} 到期",
@@ -59,11 +53,6 @@
     "verdictPass": "所有結果均符合規格",
     "verdictFail": "部分結果不符規格",
     "verdictIncomplete": "缺少結果"
-  },
-  "inspection": {
-    "passed": "合格",
-    "failed": "不合格",
-    "conditional": "有條件合格"
   },
   "guards": {
     "archived": "此採購訂單已封存。請先還原才可更改。",
@@ -136,7 +125,8 @@
     "over_allocation": "該行需要 {needed} {unit}，已預留 {allocated} {unit}。",
     "hold_reason": "請說明批次扣留的原因。",
     "order_not_open": "庫存只能預留給未結訂單，不能預留給已出貨、已關閉或已取消的訂單。",
-    "product_mismatch": "此批次與該行不是同一產品。"
+    "product_mismatch": "此批次與該行不是同一產品。",
+    "concession_reason_required": "接受未通過的貨物需要說明原因。"
   },
   "common": {
     "cancel": "取消",
@@ -572,19 +562,54 @@
   },
   "inspect": {
     "title": "記錄檢驗",
-    "description": "檢驗結果會設定每個批次的品質控制狀態。",
+    "description": "輸入檢測發現的內容。系統會依規格判定每項結果。",
     "agency": "機構",
     "date": "檢驗日期",
-    "lots": "批次",
-    "result": "結果",
-    "sets": "批次將變為：{status}",
-    "report": "新增檢驗報告",
-    "reportHint": "PDF 或圖片",
-    "reportLabel": "檢驗報告 · {agency}",
     "notes": "備註",
     "confirm": "儲存檢驗",
-    "done": "{ref} 已儲存 · 批次{status}",
-    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…"
+    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…",
+    "lot": "批次",
+    "type": "檢驗類型",
+    "types": {
+      "incoming": "來貨",
+      "pre_shipment": "出貨前",
+      "production": "生產",
+      "retest": "複檢"
+    },
+    "spec": "規格",
+    "specInForce": "檢驗日期生效的版本",
+    "specVersion": "{grade} · 版本 {revision}",
+    "inspector": "檢驗員",
+    "sample": "樣品編號",
+    "quantity": "檢測數量",
+    "results": "結果",
+    "resultsHint": "未檢測的參數請留空。",
+    "limit": "限值",
+    "resultFor": "{name}的結果",
+    "remarksFor": "{name}的備註",
+    "noSpec": "該日期沒有適用於此產品的規格。請在產品規格中新增一個。",
+    "chooseSpec": "該日期適用多個等級。請選擇規格。",
+    "saved": "已儲存 {ref} · {outcome}",
+    "open": "開啟",
+    "outcome": "整體結論",
+    "complete": "完成檢驗",
+    "completeHint": "完成後結果將被鎖定。",
+    "completed": "{ref} 已完成",
+    "saveResults": "儲存結果",
+    "resultsSaved": "結果已儲存",
+    "disposition": "貨物處置決定",
+    "dispositions": {
+      "accepted": "已接受",
+      "rejected": "已拒收",
+      "on_hold": "已擱置"
+    },
+    "dispositionReason": "原因",
+    "concessionHint": "接受未通過的貨物需要說明原因(讓步接收)。",
+    "saveDisposition": "儲存決定",
+    "dispositionSaved": "決定已儲存",
+    "needsReview": "需要複核",
+    "notTested": "未檢測",
+    "close": "關閉"
   },
   "coaScreen": {
     "title": "化驗證書 · {lot}",
