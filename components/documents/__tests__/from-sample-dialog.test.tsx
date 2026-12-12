@@ -34,23 +34,38 @@ const show = (ui: React.ReactNode) => render(<Providers>{ui}</Providers>);
 const fail = (status: number, code: string) => new ApiError({ title: "Request failed", status, detail: "server words", details: { code } });
 
 describe("TPL-02 entry", () => {
-  it("ac1_button_needs_permission_and_ai", async () => {
-    show(<FromSampleEntry type="CI" showManual />);
+  it("ac1_button_needs_permission_and_ai: shown to a manager with AI on; absent without settings:manage; with AI off the template manual line stands in", async () => {
+    const owner = show(<FromSampleEntry type="CI" showManual />);
     expect(await screen.findByRole("button", { name: "Create from a sample" })).toBeTruthy();
-  });
+    expect(screen.queryByTestId("from-sample-manual")).toBeNull();
+    owner.unmount();
 
-  it("ac1: absent without settings:manage", async () => {
     setCurrentDemo("demo_viewer");
-    show(<FromSampleEntry type="CI" showManual />);
+    const viewer = show(<FromSampleEntry type="CI" showManual />);
     await new Promise((r) => setTimeout(r, 60));
     expect(screen.queryByRole("button", { name: "Create from a sample" })).toBeNull();
     expect(screen.queryByTestId("from-sample-manual")).toBeNull();
-  });
+    viewer.unmount();
 
-  it("ac1: with AI off the button is absent and the gate's manual line stands in", async () => {
+    setCurrentDemo("demo_owner");
     setMockWorkspaceAi(false);
     show(<FromSampleEntry type="CI" showManual />);
-    expect((await screen.findByTestId("from-sample-manual")).textContent).toBeTruthy();
+    // The gate's own manual line is about forms; this page's manual twin is the standard template.
+    expect((await screen.findByTestId("from-sample-manual")).textContent).toBe("Copy a standard template and edit it in the designer.");
+    expect(screen.queryByRole("button", { name: "Create from a sample" })).toBeNull();
+  });
+
+  it("ac1: the designer's start choice offers it to a manager of a hand-written template, and not to a viewer", async () => {
+    const hand = await documentsApi.createTemplate({ document_type_code: "CI", name: "By hand", locale: "de", variant: "hand", source: "{{ doc.number }} {{ doc.date }} {{ buyer.name }} {{ totals.amount }} {{ terms.currency }} {{ transport.pol }} {{ transport.pod }}" });
+    query = `template=${hand.id}`;
+    const owner = show(<TemplateDesignerScreen type="CI" />);
+    expect(await screen.findByText("This template was written by hand", undefined, { timeout: 5000 })).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Create from a sample" })).toBeTruthy();
+    owner.unmount();
+
+    setCurrentDemo("demo_viewer");
+    show(<TemplateDesignerScreen type="CI" />);
+    await new Promise((r) => setTimeout(r, 300));
     expect(screen.queryByRole("button", { name: "Create from a sample" })).toBeNull();
   });
 });
@@ -135,12 +150,30 @@ describe("the dialog", () => {
     });
     setMockWorkspaceAi(false);
     fireEvent.click(await screen.findByRole("button", { name: "Create template" }));
-    expect((await screen.findByRole("alert")).textContent).toMatch(/server words|AI/);
+    expect((await screen.findByRole("alert")).textContent).toBe("server words");
     setMockWorkspaceAi(true);
     const real = documentsApi.get.bind(documentsApi);
     vi.spyOn(documentsApi, "get").mockImplementation(async (id, o) => ({ ...(await real(id, o)), render_status: "failed" }) as never);
     fireEvent.click(await screen.findByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.getByRole("alert").textContent).toMatch(/This file couldn't be opened\. Try another copy\./));
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("Cancel works while the pages are prepared, and nothing is requested after the dialog closes", async () => {
+    const real = documentsApi.get.bind(documentsApi);
+    const get = vi.spyOn(documentsApi, "get").mockImplementation(async (id, o) => ({ ...(await real(id, o)), render_status: "rendering" }) as never);
+    const onClose = vi.fn();
+    const view = show(<FromSampleDialog type="CI" file={pdf()} pollMs={10} onClose={onClose} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Create template" }));
+    await waitFor(() => expect(get).toHaveBeenCalled());
+    const cancel = screen.getByRole("button", { name: "Cancel" }) as HTMLButtonElement;
+    expect(cancel.disabled).toBe(false);
+    fireEvent.click(cancel);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    view.unmount();
+    const seen = get.mock.calls.length;
+    await new Promise((r) => setTimeout(r, 80));
+    expect(get.mock.calls.length).toBe(seen);
     expect(push).not.toHaveBeenCalled();
   });
 
@@ -190,6 +223,10 @@ describe("publishing a drafted template from the designer", () => {
     vi.spyOn(documentsApi, "updateTemplate").mockRejectedValueOnce(new ApiError({ title: "Precondition failed", status: 412, detail: "stale" }));
     fireEvent.click(screen.getByRole("button", { name: "Turn on" }));
     expect((await screen.findByRole("alert")).textContent).toContain("Changed by someone else — reload");
+    const read = vi.spyOn(documentsApi, "template");
+    fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+    await waitFor(() => expect(read).toHaveBeenCalled());
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
   });
 
   it("ac6: both publish buttons wait for unsaved changes to be saved", async () => {

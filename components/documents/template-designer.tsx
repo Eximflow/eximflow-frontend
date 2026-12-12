@@ -350,14 +350,27 @@ function Designer({
   const [makeDefault, setMakeDefault] = useState(false);
   const [variantOpen, setVariantOpen] = useState(false);
   const [publishError, setPublishError] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
+  /** Someone else changed the template: read it again (the version it is turned on from) and clear the message. */
+  const reload = async () => {
+    if (!template) return;
+    await Promise.all([qc.invalidateQueries({ queryKey: documentsKeys.templates.detail(template.id) }), qc.invalidateQueries({ queryKey: documentsKeys.templates.all })]);
+    setStale(false);
+    setPublishError(null);
+  };
   const turnOn = async () => {
     if (!template || readOnly || dirty || update.isPending) return;
     setPublishError(null);
+    setStale(false);
     try {
       await update.mutateAsync({ body: { is_active: true, ...(makeDefault ? { is_default: true } : {}) }, version: template.version });
       toast(t("fromSample.publish.turnedOn", { name: template.name }), { tone: "ok" });
     } catch (e) {
-      setPublishError(isApiError(e) && e.status === 412 ? t("fromSample.publish.conflict") : errorText(e));
+      const conflict = isApiError(e) && e.status === 412;
+      setStale(conflict);
+      setPublishError(conflict ? t("fromSample.publish.conflict") : errorText(e));
+      // The newer version is read right away, so "Turn on" can go through from it once the person has looked.
+      if (conflict) void qc.invalidateQueries({ queryKey: documentsKeys.templates.detail(template.id) });
     }
   };
 
@@ -443,8 +456,13 @@ function Designer({
             </span>
           )}
           {publishError && (
-            <span role="alert" className="basis-full text-block-ink">
+            <span role="alert" className="flex basis-full flex-wrap items-center gap-2 text-block-ink">
               {publishError}
+              {stale && (
+                <Button size="sm" variant="secondary" onClick={() => void reload()} className="touch:h-11">
+                  {t("fromSample.publish.reload")}
+                </Button>
+              )}
             </span>
           )}
         </div>

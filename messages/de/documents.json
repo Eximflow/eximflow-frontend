@@ -1909,7 +1909,8 @@
       "saveVariant": "Als Käufervariante speichern",
       "saveFirst": "Speichern Sie zuerst Ihre Änderungen",
       "turnedOn": "{name} ist eingeschaltet",
-      "conflict": "Von jemand anderem geändert — neu laden"
+      "conflict": "Von jemand anderem geändert — neu laden",
+      "reload": "Neu laden"
     }
   }
 }

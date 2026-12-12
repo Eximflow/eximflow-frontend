@@ -1909,7 +1909,8 @@
       "saveVariant": "Guardar como variante de comprador",
       "saveFirst": "Guarda primero tus cambios",
       "turnedOn": "{name} está activada",
-      "conflict": "Otra persona lo cambió — recarga"
+      "conflict": "Otra persona lo cambió — recarga",
+      "reload": "Recargar"
     }
   }
 }

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, setApiMode } from "@/lib/api/core";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { documentsApi, resetDocumentsMock } from "../index";
+import { documentsApi, mockDocumentsApi, resetDocumentsMock } from "../index";
 import { createTemplateFromSample, getTemplateSampleRun, resetTemplateSampleMock } from "../template-sample";
 
 beforeEach(() => {
@@ -86,5 +86,17 @@ describe("template from a sample (operations)", () => {
     const doc = await sampleDoc();
     setCurrentDemo("demo_viewer");
     expect(await code(createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: null }, "k"))).toMatch(/^403:/);
+  });
+
+  it("a Word or Excel sample is not held to the page limit (only rendered pages are)", async () => {
+    setApiMode("mock");
+    const doc = await sampleDoc("format.pdf");
+    const ask = () => createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: null }, "k");
+    const real = await documentsApi.get(doc.id);
+    const spy = vi.spyOn(mockDocumentsApi, "get");
+    spy.mockResolvedValueOnce({ ...real, page_count: 30 });
+    expect(await code(ask())).toBe("422:sample_too_long");
+    spy.mockResolvedValueOnce({ ...real, original_filename: "format.docx", page_count: 30, render_status: "pending" });
+    expect(await ask()).toMatchObject({ status: "drafted", source_mode: "text" });
   });
 });

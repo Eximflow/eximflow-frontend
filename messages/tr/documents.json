@@ -1853,7 +1853,7 @@
     "title": "Örnekten şablon oluştur",
     "description": "Kendi biçiminizde ya da alıcınızın biçiminde bir belge yükleyin. EximFlow ondan bir şablon taslağı hazırlar ve siz açana kadar kapalı bırakır.",
     "dropTitle": "Örneği buraya bırakın ya da bir dosya seçin",
-    "dropHint": "PDF, fotoğraf veya tarama, Word dosyası ya da Excel dosyası, en fazla 25 MB.",
+    "dropHint": "PDF, fotoğraf veya tarama, Word dosyası (.docx) ya da Excel dosyası (.xlsx), en fazla 25 MB.",
     "language": "Şablonun dili",
     "name": "Ad (isteğe bağlı)",
     "namePlaceholder": "Örneğin, alıcı faturası",
@@ -1867,7 +1867,7 @@
       "drafting": "Örneğinizden taslak hazırlanıyor"
     },
     "errors": {
-      "sample_format_unsupported": "Bu dosya türü kullanılamaz. PDF, fotoğraf veya tarama, Word dosyası ya da Excel dosyası yükleyin.",
+      "sample_format_unsupported": "Bu dosya türü kullanılamaz. PDF, fotoğraf veya tarama, Word dosyası (.docx) ya da Excel dosyası (.xlsx) yükleyin.",
       "sample_too_long": "En çok 10 sayfalık bir örnek kullanın.",
       "document_not_ready": "Dosya hâlâ hazırlanıyor. Biraz sonra yeniden deneyin.",
       "draft_failed": "Bu örnekten şablon hazırlayamadık. Daha net bir kopya deneyin ya da standart bir şablonla başlayın.",
@@ -1909,7 +1909,8 @@
       "saveVariant": "Alıcı varyantı olarak kaydet",
       "saveFirst": "Önce değişikliklerinizi kaydedin",
       "turnedOn": "{name} açıldı",
-      "conflict": "Başka biri değiştirdi — yenileyin"
+      "conflict": "Başka biri değiştirdi — yenileyin",
+      "reload": "Yenile"
     }
   }
 }

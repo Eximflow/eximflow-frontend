@@ -1853,7 +1853,7 @@
     "title": "見本からテンプレートを作成",
     "description": "自社または買主の書式の書類を1点アップロードしてください。EximFlowがそこからテンプレートの下書きを作り、オンにするまでオフのままにします。",
     "dropTitle": "ここに見本をドロップするか、ファイルを選択",
-    "dropHint": "PDF、写真またはスキャン、Word、Excelのファイル。最大25 MB。",
+    "dropHint": "PDF、写真またはスキャン、Word（.docx）、Excel（.xlsx）のファイル。最大25 MB。",
     "language": "テンプレートの言語",
     "name": "名前（任意）",
     "namePlaceholder": "例：買主の請求書",
@@ -1867,7 +1867,7 @@
       "drafting": "見本から下書きを作成中"
     },
     "errors": {
-      "sample_format_unsupported": "この種類のファイルは使えません。PDF、写真またはスキャン、Word、Excelのいずれかをアップロードしてください。",
+      "sample_format_unsupported": "この種類のファイルは使えません。PDF、写真またはスキャン、Word（.docx）、Excel（.xlsx）のいずれかをアップロードしてください。",
       "sample_too_long": "10ページ以内の見本を使ってください。",
       "document_not_ready": "ファイルをまだ準備中です。しばらくしてからもう一度お試しください。",
       "draft_failed": "この見本からテンプレートを作成できませんでした。より鮮明なコピーを試すか、標準テンプレートから始めてください。",
@@ -1909,7 +1909,8 @@
       "saveVariant": "買主ごとの設定として保存",
       "saveFirst": "先に変更を保存してください",
       "turnedOn": "{name}をオンにしました",
-      "conflict": "他の人が変更しました — 再読み込みしてください"
+      "conflict": "他の人が変更しました — 再読み込みしてください",
+      "reload": "再読み込み"
     }
   }
 }

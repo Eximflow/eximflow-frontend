@@ -16,7 +16,8 @@ import { useDocT } from "./shared";
 /** The longest label an item can take (the API cuts a longer value, so a mapped value does too). */
 const MAX_LABEL = 200;
 
-type Mapped = { index: number; block: string };
+/** A value the person mapped this session; it counts as added only while the layout still holds that item (Undo takes it back). */
+type Mapped = { index: number; blockId: string; key: string; label: string };
 
 /** The blocks of the layout that print values, and the values of each that are not shown on it yet (listed but off, or not listed). */
 function targets(layout: Layout, cat: LayoutCatalogue) {
@@ -33,7 +34,15 @@ export function SampleUnmappedPanel({ runId, layout, cat, readOnly, compact, onA
   const [added, setAdded] = useState<Mapped[]>([]);
   const [open, setOpen] = useState(false);
   const values = run.data?.unmapped ?? [];
-  const remaining = values.filter((_, i) => !hidden.has(i) && !added.some((a) => a.index === i)).length;
+  const addedTo = (i: number): string | null => {
+    for (const m of added) {
+      if (m.index !== i) continue;
+      const block = layout.blocks.find((b) => b.id === m.blockId);
+      if (block?.items?.some((it) => it.key === m.key && it.on && it.label === m.label)) return t(`designer.blocks.${block.kind}.name`);
+    }
+    return null;
+  };
+  const remaining = values.filter((_, i) => !hidden.has(i) && !addedTo(i)).length;
 
   const body = run.isPending ? (
     <div aria-busy="true" className="flex flex-col gap-2 p-3">
@@ -61,11 +70,12 @@ export function SampleUnmappedPanel({ runId, layout, cat, readOnly, compact, onA
             cat={cat}
             readOnly={readOnly}
             hidden={hidden.has(i)}
-            added={added.find((a) => a.index === i)?.block ?? null}
+            added={addedTo(i)}
             onHide={(on) => setHidden((h) => (on ? new Set(h).add(i) : new Set([...h].filter((x) => x !== i))))}
-            onAdd={(blockId, key, blockName) => {
-              onAdd(blockId, { key, label: v.text.slice(0, MAX_LABEL), on: true });
-              setAdded((a) => [...a, { index: i, block: blockName }]);
+            onAdd={(blockId, key) => {
+              const label = v.text.slice(0, MAX_LABEL);
+              onAdd(blockId, { key, label, on: true });
+              setAdded((a) => [...a.filter((m) => m.index !== i), { index: i, blockId, key, label }]);
             }}
           />
         ))}
@@ -110,7 +120,7 @@ export function SampleUnmappedPanel({ runId, layout, cat, readOnly, compact, onA
   );
 }
 
-function Row({ value, layout, cat, readOnly, hidden, added, onHide, onAdd }: { value: UnmappedValue; layout: Layout; cat: LayoutCatalogue; readOnly: boolean; hidden: boolean; added: string | null; onHide: (on: boolean) => void; onAdd: (blockId: string, key: string, blockName: string) => void }) {
+function Row({ value, layout, cat, readOnly, hidden, added, onHide, onAdd }: { value: UnmappedValue; layout: Layout; cat: LayoutCatalogue; readOnly: boolean; hidden: boolean; added: string | null; onHide: (on: boolean) => void; onAdd: (blockId: string, key: string) => void }) {
   const t = useDocT();
   const choices = useMemo(() => targets(layout, cat), [layout, cat]);
   const [adding, setAdding] = useState(false);
@@ -183,7 +193,7 @@ function Row({ value, layout, cat, readOnly, hidden, added, onHide, onAdd }: { v
                   disabled={!chosen || !keyOptions.some((o) => o.value === key)}
                   onClick={() => {
                     if (!chosen) return;
-                    onAdd(chosen.block.id, key, blockName(chosen.block));
+                    onAdd(chosen.block.id, key);
                     setAdding(false);
                   }}
                   className="touch:h-11"

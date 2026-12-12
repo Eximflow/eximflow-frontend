@@ -28,7 +28,18 @@ type ErrorKey = "sample_format_unsupported" | "sample_too_long" | "document_not_
 /** How long the pages of a PDF or image may take to render before the person is asked to try again. */
 const RENDER_WAIT_MS = 60_000;
 
-const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Waits `ms`, or less when the signal aborts. */
+const sleep = (ms: number, signal: AbortSignal) =>
+  new Promise<void>((resolve) => {
+    if (signal.aborted) return resolve();
+    const timer = setTimeout(done, ms);
+    function done() {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", done);
+      resolve();
+    }
+    signal.addEventListener("abort", done);
+  });
 
 /** The dialog's own failures that are not API answers. */
 class SampleStop extends Error {
@@ -60,10 +71,13 @@ export function FromSampleDialog({ type, file: given, locale = "en", onClose, po
   const uploaded = useRef<{ file: File; id: string } | null>(null);
   const key = useRef<{ sig: string; value: string } | null>(null);
   const alive = useRef(true);
+  // Closing the dialog stops the page polling: no request goes out after it.
+  const stop = useRef<AbortController | null>(null);
   useEffect(() => {
     alive.current = true;
     return () => {
       alive.current = false;
+      stop.current?.abort();
     };
   }, []);
 
@@ -96,15 +110,16 @@ export function FromSampleDialog({ type, file: given, locale = "en", onClose, po
 
   const finish = (s: Step) => setDone((d) => (d.includes(s) ? d : [...d, s]));
 
-  const waitForPages = async (id: string) => {
+  const waitForPages = async (id: string, signal: AbortSignal) => {
     const started = Date.now();
     for (;;) {
-      const doc = await documentsApi.get(id);
-      if (!alive.current) throw new SampleStop("document_not_ready");
+      if (signal.aborted) throw new SampleStop("document_not_ready");
+      const doc = await documentsApi.get(id, { signal });
+      if (!alive.current || signal.aborted) throw new SampleStop("document_not_ready");
       if (doc.render_status === "ready") return;
       if (doc.render_status === "failed") throw new SampleStop("render_failed");
       if (Date.now() - started >= RENDER_WAIT_MS) throw new SampleStop("document_not_ready");
-      await sleep(pollMs);
+      await sleep(pollMs, signal);
     }
   };
 
@@ -112,17 +127,20 @@ export function FromSampleDialog({ type, file: given, locale = "en", onClose, po
     if (!file || running) return;
     setError(null);
     setDone([]);
+    const ctl = new AbortController();
+    stop.current = ctl;
     try {
       if (uploaded.current?.file !== file) {
         setStep("uploading");
         const doc = await upload.mutateAsync({ file, source: "manual", filename: file.name });
         uploaded.current = { file, id: doc.id };
+        if (!alive.current) return;
       }
       finish("uploading");
       const documentId = uploaded.current.id;
       if (!isOfficeSample(file.name)) {
         setStep("preparing");
-        await waitForPages(documentId);
+        await waitForPages(documentId, ctl.signal);
         finish("preparing");
       }
       setStep("drafting");
@@ -154,8 +172,8 @@ export function FromSampleDialog({ type, file: given, locale = "en", onClose, po
   return (
     <Dialog
       open
-      onClose={() => !running && onClose()}
-      dismissible={!running}
+      onClose={() => step !== "drafting" && onClose()}
+      dismissible={step !== "drafting"}
       size="md"
       className="max-md:h-dvh max-md:max-h-dvh"
       title={
@@ -167,7 +185,7 @@ export function FromSampleDialog({ type, file: given, locale = "en", onClose, po
       description={t("fromSample.description")}
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={running}>
+          <Button variant="secondary" onClick={onClose} disabled={step === "drafting"}>
             {t("common.cancel")}
           </Button>
           {error && file && (
@@ -240,7 +258,7 @@ export function FromSampleEntry({ type, locale, showManual = false, variant = "s
   if (!open && !gate.enabled)
     return showManual ? (
       <p data-testid="from-sample-manual" className={cn("m-0 max-w-[320px] text-[12.5px] leading-[18px] text-ink-4", className)}>
-        {gate.manual ?? t("fromSample.manual")}
+        {t("fromSample.manual")}
       </p>
     ) : null;
   return (

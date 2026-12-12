@@ -1853,7 +1853,7 @@
     "title": "从样本创建模板",
     "description": "上传一份您自己或买方格式的文件。EximFlow 会据此起草模板，并保持关闭，直到您打开。",
     "dropTitle": "将样本拖放至此，或选择文件",
-    "dropHint": "PDF、照片或扫描件、Word 文件或 Excel 文件，不超过 25 MB。",
+    "dropHint": "PDF、照片或扫描件、Word 文件（.docx）或 Excel 文件（.xlsx），不超过 25 MB。",
     "language": "模板语言",
     "name": "名称（可选）",
     "namePlaceholder": "例如：买方发票",
@@ -1867,7 +1867,7 @@
       "drafting": "正在根据您的样本起草"
     },
     "errors": {
-      "sample_format_unsupported": "无法使用此类文件。请上传 PDF、照片或扫描件、Word 文件或 Excel 文件。",
+      "sample_format_unsupported": "无法使用此类文件。请上传 PDF、照片或扫描件、Word 文件（.docx）或 Excel 文件（.xlsx）。",
       "sample_too_long": "请使用不超过 10 页的样本。",
       "document_not_ready": "文件仍在准备中，请稍后重试。",
       "draft_failed": "无法根据此样本起草模板。请换一份更清晰的副本，或从标准模板开始。",
@@ -1909,7 +1909,8 @@
       "saveVariant": "另存为买方版本",
       "saveFirst": "请先保存您的更改",
       "turnedOn": "{name}已打开",
-      "conflict": "已被他人修改 — 请刷新"
+      "conflict": "已被他人修改 — 请刷新",
+      "reload": "刷新"
     }
   }
 }

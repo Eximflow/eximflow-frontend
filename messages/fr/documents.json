@@ -1909,7 +1909,8 @@
       "saveVariant": "Enregistrer comme variante acheteur",
       "saveFirst": "Enregistrez d'abord vos modifications",
       "turnedOn": "{name} est activé",
-      "conflict": "Modifié par quelqu'un d'autre — rechargez"
+      "conflict": "Modifié par quelqu'un d'autre — rechargez",
+      "reload": "Recharger"
     }
   }
 }

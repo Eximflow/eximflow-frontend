@@ -284,6 +284,9 @@ function icuParse(msg: string): { labels: string[]; hash: boolean; literal: stri
 const KEYED_LATIN_WORDS: Record<string, string[]> = {
   // India-only document name kept, TRANSLATION_GUIDE §7
   "documents.errors.shipping_bill_required": ["Shipping"],
+  // the file extensions of the accepted Word and Excel files, shown as written
+  "documents.fromSample.dropHint": ["docx", "xlsx"],
+  "documents.fromSample.errors.sample_format_unsupported": ["docx", "xlsx"],
 };
 
 /** Latin words of 4 letters or more that a Japanese value may show: codes, brands, keyboard keys and expansions. */

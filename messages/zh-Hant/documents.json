@@ -1909,7 +1909,8 @@
       "saveVariant": "另存為買家版本",
       "saveFirst": "請先儲存您的變更",
       "turnedOn": "已開啟{name}",
-      "conflict": "已被他人修改 — 請重新整理"
+      "conflict": "已被他人修改 — 請重新整理",
+      "reload": "重新整理"
     }
   }
 }

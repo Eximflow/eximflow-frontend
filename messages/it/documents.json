@@ -1864,7 +1864,8 @@
       "saveVariant": "Salva come variante acquirente",
       "saveFirst": "Salvi prima le modifiche",
       "turnedOn": "{name} è attivo",
-      "conflict": "Modificato da qualcun altro — ricarichi"
+      "conflict": "Modificato da qualcun altro — ricarichi",
+      "reload": "Ricarica"
     }
   }
 }

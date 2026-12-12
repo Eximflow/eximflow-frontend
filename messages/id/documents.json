@@ -1853,7 +1853,7 @@
     "title": "Buat templat dari contoh",
     "description": "Unggah satu dokumen dalam format Anda atau format pembeli Anda. EximFlow menyusun draf templat darinya dan membiarkannya mati sampai Anda menyalakannya.",
     "dropTitle": "Letakkan contoh di sini atau pilih berkas",
-    "dropHint": "Berkas PDF, foto atau hasil pindai, berkas Word atau Excel, hingga 25 MB.",
+    "dropHint": "Berkas PDF, foto atau hasil pindai, berkas Word (.docx) atau Excel (.xlsx), hingga 25 MB.",
     "language": "Bahasa templat",
     "name": "Nama (opsional)",
     "namePlaceholder": "Misalnya, faktur pembeli",
@@ -1867,7 +1867,7 @@
       "drafting": "Menyusun draf dari contoh Anda"
     },
     "errors": {
-      "sample_format_unsupported": "Jenis berkas ini tidak dapat dipakai. Unggah berkas PDF, foto atau hasil pindai, berkas Word, atau berkas Excel.",
+      "sample_format_unsupported": "Jenis berkas ini tidak dapat dipakai. Unggah berkas PDF, foto atau hasil pindai, berkas Word (.docx), atau berkas Excel (.xlsx).",
       "sample_too_long": "Gunakan contoh dengan paling banyak 10 halaman.",
       "document_not_ready": "Berkas masih disiapkan. Coba lagi sebentar lagi.",
       "draft_failed": "Kami tidak dapat menyusun templat dari contoh ini. Coba salinan yang lebih jelas, atau mulai dari templat standar.",
@@ -1909,7 +1909,8 @@
       "saveVariant": "Simpan sebagai varian pembeli",
       "saveFirst": "Simpan perubahan Anda dulu",
       "turnedOn": "{name} menyala",
-      "conflict": "Diubah oleh orang lain — muat ulang"
+      "conflict": "Diubah oleh orang lain — muat ulang",
+      "reload": "Muat ulang"
     }
   }
 }

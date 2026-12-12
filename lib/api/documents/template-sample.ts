@@ -77,7 +77,7 @@ function mockCreate(body: TemplateFromSampleCreate): Promise<TemplateSampleRun> 
     const office = isOfficeSample(name);
     if (!office && !/\.(pdf|png|jpe?g|tiff?)$/i.test(name)) throw problem(422, "This kind of file can't be used.", { code: "sample_format_unsupported" });
     if (!office && doc.render_status !== "ready") throw problem(409, "The file is still being prepared.", { code: "document_not_ready" });
-    if ((doc.page_count ?? 1) > SAMPLE_MAX_PAGES) throw problem(422, "Use a sample of 10 pages or fewer.", { code: "sample_too_long" });
+    if (!office && (doc.page_count ?? 1) > SAMPLE_MAX_PAGES) throw problem(422, "Use a sample of 10 pages or fewer.", { code: "sample_too_long" });
     if (/unreadable/i.test(name)) {
       const run_id = mockUuid();
       throw problem(422, "We couldn't draft a template from this sample.", { code: "draft_failed", details: { run_id } });

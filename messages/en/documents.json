@@ -1909,7 +1909,8 @@
       "saveVariant": "Save as buyer variant",
       "saveFirst": "Save your changes first",
       "turnedOn": "{name} is on",
-      "conflict": "Changed by someone else — reload"
+      "conflict": "Changed by someone else — reload",
+      "reload": "Reload"
     }
   }
 }

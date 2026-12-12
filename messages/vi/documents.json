@@ -1909,7 +1909,8 @@
       "saveVariant": "Lưu làm thiết lập cho người mua",
       "saveFirst": "Hãy lưu các thay đổi của bạn trước",
       "turnedOn": "{name} đã bật",
-      "conflict": "Người khác đã thay đổi — hãy tải lại"
+      "conflict": "Người khác đã thay đổi — hãy tải lại",
+      "reload": "Tải lại"
     }
   }
 }

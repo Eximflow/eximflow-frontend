@@ -153,5 +153,11 @@ describe("mapping a value in the designer", () => {
     await waitFor(() => expect(saveBtn().disabled).toBe(false));
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     await waitFor(() => expect(saveBtn().disabled).toBe(true));
+    // The panel follows the history: the value is back to be mapped, and Redo marks it added again.
+    fireEvent.click(await screen.findByRole("button", { name: "2 values to map" }));
+    expect(screen.queryByText(/^Added to /)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Redo" }));
+    await screen.findByRole("button", { name: "1 value to map" });
   });
 });

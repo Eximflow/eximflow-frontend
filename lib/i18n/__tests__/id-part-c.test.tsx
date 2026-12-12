@@ -554,6 +554,9 @@ const DEFECT_WORDS: string[] = [
 const KEYED_OK: Record<string, string[]> = {
   // India-only document name kept, TRANSLATION_GUIDE §7
   "documents.errors.shipping_bill_required": ["shipping", "bill"],
+  // the file extension of the accepted Word file, shown as written
+  "documents.fromSample.dropHint": ["docx"],
+  "documents.fromSample.errors.sample_format_unsupported": ["docx"],
 };
 
 const ALLOWED = new Set([...Object.keys(SHARED_WORDS), ...Object.keys(LOANWORDS)].map((w) => w.toLowerCase()));

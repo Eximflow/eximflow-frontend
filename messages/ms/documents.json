@@ -1853,7 +1853,7 @@
     "title": "Cipta templat daripada contoh",
     "description": "Muat naik satu dokumen dalam format anda atau format pembeli anda. EximFlow menyediakan draf templat daripadanya dan membiarkannya dimatikan sehingga anda menghidupkannya.",
     "dropTitle": "Lepaskan contoh di sini atau pilih fail",
-    "dropHint": "Fail PDF, foto atau imbasan, fail Word atau Excel, sehingga 25 MB.",
+    "dropHint": "Fail PDF, foto atau imbasan, fail Word (.docx) atau Excel (.xlsx), sehingga 25 MB.",
     "language": "Bahasa templat",
     "name": "Nama (pilihan)",
     "namePlaceholder": "Contohnya, invois pembeli",
@@ -1867,7 +1867,7 @@
       "drafting": "Menyediakan draf daripada contoh anda"
     },
     "errors": {
-      "sample_format_unsupported": "Jenis fail ini tidak boleh digunakan. Muat naik fail PDF, foto atau imbasan, fail Word atau fail Excel.",
+      "sample_format_unsupported": "Jenis fail ini tidak boleh digunakan. Muat naik fail PDF, foto atau imbasan, fail Word (.docx) atau fail Excel (.xlsx).",
       "sample_too_long": "Gunakan contoh yang tidak melebihi 10 halaman.",
       "document_not_ready": "Fail masih disediakan. Cuba lagi sebentar lagi.",
       "draft_failed": "Kami tidak dapat menyediakan templat daripada contoh ini. Cuba salinan yang lebih jelas, atau mulakan daripada templat standard.",
@@ -1909,7 +1909,8 @@
       "saveVariant": "Simpan sebagai varian pembeli",
       "saveFirst": "Simpan perubahan anda dahulu",
       "turnedOn": "{name} dihidupkan",
-      "conflict": "Diubah oleh orang lain — muat semula"
+      "conflict": "Diubah oleh orang lain — muat semula",
+      "reload": "Muat semula"
     }
   }
 }

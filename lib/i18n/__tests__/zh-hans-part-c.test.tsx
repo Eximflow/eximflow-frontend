@@ -382,6 +382,9 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
 const KEYED_LATIN: Record<string, string[]> = {
   // India-only document name kept, TRANSLATION_GUIDE §7
   "documents.errors.shipping_bill_required": ["Shipping", "Bill"],
+  // the file extensions of the accepted Word and Excel files, shown as written
+  "documents.fromSample.dropHint": ["docx", "xlsx"],
+  "documents.fromSample.errors.sample_format_unsupported": ["docx", "xlsx"],
 };
 
 describe("AC1 no Latin word outside the allow-list in any Simplified value", () => {
