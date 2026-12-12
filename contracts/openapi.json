@@ -108682,7 +108682,8 @@
           "lc",
           "sales",
           "margin",
-          "freight"
+          "freight",
+          "licences"
         ],
         "title": "ReportKey",
         "type": "string"
@@ -142778,7 +142779,8 @@
           "guarantees",
           "job-work",
           "igst-check",
-          "commissions"
+          "commissions",
+          "report:licences"
         ],
         "title": "ViewPage",
         "type": "string"
