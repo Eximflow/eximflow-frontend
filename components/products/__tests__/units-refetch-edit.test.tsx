@@ -54,4 +54,15 @@ describe("product unit conversions: a factor edited while the post-save refetch 
     // The editor is still open with the newer value; it was not closed over it.
     expect(factor().value).toBe("35");
   });
+
+  it("a plain save with no edit meanwhile closes the editor", async () => {
+    renderWithProviders(<Harness id={pid(3)} />);
+    await screen.findByText(/= 25\.?0* /);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit conversions" }));
+    const factor = screen.getAllByRole("textbox", { name: /How many .* in one/ }).find((e) => !(e as HTMLInputElement).disabled) as HTMLInputElement;
+    fireEvent.change(factor, { target: { value: "30" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save conversions" }));
+    await screen.findByText("Conversions saved");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Edit conversions" })).toBeTruthy());
+  });
 });

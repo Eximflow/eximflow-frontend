@@ -278,10 +278,11 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         outcome.saved({ ...body, ...extra });
         setSavedAt(Date.now());
         // mutateAsync settles after the post-save refetch: an edit made meanwhile stays in the grid, unsaved.
+        // Row errors from an earlier refused save are out of date once the server accepted the list.
+        setServerRows({});
         if (edits.current === editsAtSave) {
           setDraftedIds([]);
           setDraftedMarks(null);
-          setServerRows({});
           setDirty(false);
           setDraft(draftFrom(r.data));
         }
@@ -310,7 +311,12 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   );
 
   const doFinalize = async () => {
-    if (dirty && !(await doSave())) return;
+    if (dirty) {
+      const editsBefore = edits.current;
+      if (!(await doSave())) return;
+      // An edit typed while the save's refetch ran is not saved: finalize only what was saved, the person saves again first.
+      if (edits.current !== editsBefore) return;
+    }
     try {
       const r = await write.run((ifMatch) => finalize.mutateAsync({ opts: { ifMatch } }));
       if (r) {

@@ -205,7 +205,7 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 rounded-card border border-hairline bg-panel/95 px-3 py-2 shadow-raise backdrop-blur max-md:bottom-[calc(124px+env(safe-area-inset-bottom))]">
           <span className="text-[12.5px] text-ink-4">{dirty ? (issues.length ? t("lines.fixFirst", { count: issues.length }) : t("lines.unsaved")) : t("lines.hint")}</span>
           <div className="flex gap-2">
-            <Button size="sm" variant="ghost" disabled={!dirty} onClick={() => setRows(base.rows)}>
+            <Button size="sm" variant="ghost" disabled={!dirty || update.isPending} onClick={() => setRows(base.rows)}>
               {t("lines.discard")}
             </Button>
             <Button size="sm" variant="primary" disabled={!dirty || issues.length > 0} loading={update.isPending} onClick={() => void save()} aria-keyshortcuts="Meta+Enter">

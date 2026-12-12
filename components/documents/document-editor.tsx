@@ -196,11 +196,13 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
   const commit = useCallback(
     async (next: Record<string, Json>, opts: { reason?: string } = {}) => {
       setFieldErrors({});
+      const sentReason = reason;
       try {
         await save.mutateAsync({ body: { overrides: next, reason: (opts.reason ?? reason).trim() || null }, version: data.version });
         lastServer.current = data.version + 1;
         setSavedAt(Date.now());
-        setReason("");
+        // A reason typed while the save's refetch ran stays.
+        setReason((r) => (r === sentReason ? "" : r));
       } catch (e) {
         if (isApiError(e, "precondition_failed")) setConflict(true);
         else if (isApiError(e, "validation")) {

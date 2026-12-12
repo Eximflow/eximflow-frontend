@@ -58,11 +58,24 @@ describe("price list lines: a cell edited while the post-save refetch is in flig
     });
     fireEvent.click(saveBtn);
     await waitFor(() => expect(get).toHaveBeenCalled());
+    // Discard would put the pre-save rows back over the saved ones: it waits for the save.
+    expect((screen.getByRole("button", { name: "Discard" }) as HTMLButtonElement).disabled).toBe(true);
     await typeInCell("8.25", false);
     await act(async () => release());
     await screen.findByText(/saved/);
     await act(async () => {});
     expect(screen.getAllByRole("gridcell").some((c) => c.textContent?.includes("8.25"))).toBe(true);
     expect((screen.getByRole("button", { name: "Discard" }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it("a plain save with no edit meanwhile leaves nothing unsaved", async () => {
+    const first = (await mockPriceListsApi.list({} as never)).items[0]!;
+    renderWithProviders(<Harness id={first.id} />);
+    await typeInCell("7.5");
+    const saveBtn = await screen.findByRole("button", { name: "Save lines" });
+    await waitFor(() => expect((saveBtn as HTMLButtonElement).disabled).toBe(false), { timeout: 3000 });
+    fireEvent.click(saveBtn);
+    await waitFor(() => expect((screen.getByRole("button", { name: "Discard" }) as HTMLButtonElement).disabled).toBe(true));
+    expect((screen.getByRole("button", { name: "Save lines" }) as HTMLButtonElement).disabled).toBe(true);
   });
 });

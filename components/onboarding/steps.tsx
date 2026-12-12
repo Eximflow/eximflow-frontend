@@ -120,7 +120,8 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
     });
     try {
       if (Object.keys(body).length) await update.mutateAsync(body);
-      form.reset(form.values);
+      // The save's refetch settles late: only what was sent (v) is saved, what was typed since stays unsaved.
+      form.markSaved(v);
       await refresh();
       await run(async () => undefined, { success: t("company.saved") });
     } catch (err) {

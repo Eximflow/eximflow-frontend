@@ -46,4 +46,15 @@ describe("LC scrutiny: a decision made while the post-save refetch is in flight"
     await screen.findByText("Decisions saved");
     await screen.findByText("1 decision not saved");
   });
+
+  it("a plain save with no edit meanwhile leaves nothing unsaved", async () => {
+    const lc = await lcMock.get(LC_IDS.alNoor);
+    renderWithProviders(<ScrutinyTab lc={lc} readOnly={false} onRequestAmendment={() => {}} />);
+    await screen.findAllByRole("tablist", { name: /^Decision on / });
+    fireEvent.click(within(screen.getAllByRole("tablist", { name: /^Decision on / })[0]).getByRole("tab", { name: "OK" }));
+    await screen.findByText("1 decision not saved");
+    fireEvent.click(screen.getByRole("button", { name: "Save decisions" }));
+    await screen.findByText("Decisions saved");
+    await waitFor(() => expect(screen.queryByText("1 decision not saved")).toBeNull());
+  });
 });

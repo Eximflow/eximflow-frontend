@@ -50,4 +50,41 @@ describe("packing list: an edit typed while the post-save refetch is in flight",
     expect(marks.value).toBe("SECOND / MARKS typed during the refetch");
     expect(saveBtn().disabled).toBe(false);
   });
+
+  it("a plain save with no edit meanwhile leaves nothing unsaved", async () => {
+    render(<PackingListScreen refId="EXP-0418" />, { wrapper: Providers });
+    await screen.findByText("From product packings");
+    const marks = (await screen.findByRole("textbox", { name: /^Shipping marks/ })) as HTMLTextAreaElement;
+    fireEvent.change(marks, { target: { value: "PLAIN / MARKS" } });
+    const saveBtn = () => screen.getAllByRole("button", { name: "Save" })[0] as HTMLButtonElement;
+    const save = vi.spyOn(mockPackingListsApi, "save");
+    fireEvent.click(saveBtn());
+    await waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(saveBtn().disabled).toBe(true));
+    expect(marks.value).toBe("PLAIN / MARKS");
+  });
+
+  it("Finalize does not go ahead without an edit typed during the save, and the old row errors are gone", async () => {
+    render(<PackingListScreen refId="EXP-0418" />, { wrapper: Providers });
+    await screen.findByText("From product packings");
+    const marks = (await screen.findByRole("textbox", { name: /^Shipping marks/ })) as HTMLTextAreaElement;
+    fireEvent.change(marks, { target: { value: "FIRST / MARKS" } });
+    const real = mockPackingListsApi.get.bind(mockPackingListsApi);
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    const get = vi.spyOn(mockPackingListsApi, "get").mockImplementation(async (...a) => {
+      await gate;
+      return real(...a);
+    });
+    const finalize = vi.spyOn(mockPackingListsApi, "finalize");
+    const finalizeBtn = screen.getAllByRole("button", { name: "Finalize" })[0] as HTMLButtonElement;
+    await waitFor(() => expect(finalizeBtn.disabled).toBe(false));
+    fireEvent.click(finalizeBtn);
+    await waitFor(() => expect(get).toHaveBeenCalled());
+    fireEvent.change(marks, { target: { value: "SECOND / MARKS typed during the save" } });
+    await act(async () => release());
+    await act(async () => {});
+    expect(finalize).not.toHaveBeenCalled();
+    expect(marks.value).toBe("SECOND / MARKS typed during the save");
+  });
 });

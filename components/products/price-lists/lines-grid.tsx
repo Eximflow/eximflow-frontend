@@ -231,8 +231,9 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
 
   const doSave = async (version: number) => {
     setServerError(null);
-    const clean = rows.filter((r) => r.product_id || r.unit_price.trim());
+    // The rows as they are at this moment ("Keep mine" read the latest version first): what is sent is what is compared later.
     const rowsAtSave = rowsRef.current;
+    const clean = rowsAtSave.filter((r) => r.product_id || r.unit_price.trim());
     try {
       const saved = await save.mutateAsync({ rows: fromPlRows(clean), version });
       const next = toPlRows(saved);
@@ -279,7 +280,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             <Button
               size="sm"
               variant="ghost"
-              disabled={!dirty}
+              disabled={!dirty || save.isPending}
               onClick={() => {
                 setRows(base.rows);
                 setSourced({});

@@ -121,7 +121,12 @@ export function ProformaScreen({ id }: { id: string }) {
 
   const doIssue = async () => {
     if (!so) return;
-    if (dirty) await save();
+    if (dirty) {
+      const editsBefore = edits.current;
+      await save();
+      // An edit typed while the save's refetch ran is not saved: do not issue without it.
+      if (edits.current !== editsBefore) return;
+    }
     issue.mutate(
       { body: piDate ? { pi_date: piDate } : null, version: so.version },
       {
