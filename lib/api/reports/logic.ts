@@ -36,6 +36,7 @@ import type {
   SavedView,
   ScheduleCadence,
   ScheduleRecipient,
+  ScheduleRecipientRead,
   ScheduleStatus,
 } from "./types";
 
@@ -955,7 +956,7 @@ export function validateSchedule(input: Partial<ReportScheduleCreate>, ctx: { re
  * Mark each recipient internal (a workspace member, matched by id or email) or external. External recipients
  * mean the report leaves the company: the schedule needs an approval before it sends (rule 4).
  */
-export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipient[] {
+export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipientRead[] {
   return recipients.map((r) => {
     const email = r.email.trim().toLowerCase();
     const m = members.find((x) => (r.user_id && x.id === r.user_id) || x.email.toLowerCase() === email);
