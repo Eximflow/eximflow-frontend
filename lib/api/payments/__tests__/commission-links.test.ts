@@ -31,7 +31,7 @@ describe("commissions fixtures resolve in the payments mock", () => {
     expect(note.kind).toBe("credit");
     expect(note.invoice_id).toBe(row.invoice_id);
     expect(note.amount).toBe("1600.00");
-    expect(note.amount).toBe(String(Number(row.basis_amount) * -1).replace(/$/, ".00"));
+    expect(Number(note.amount)).toBe(-Number(row.basis_amount));
     expect(invoice.credited_amount).toBe(note.amount);
     expect(note.note_date >= invoice.issue_date).toBe(true);
   });
@@ -64,5 +64,9 @@ describe("commissions fixtures resolve in the payments mock", () => {
     expect(usd.count).toBe(5);
     expect(usd.total).toBe("129880.00");
     expect(ageing.totals.find((t) => t.currency === "GBP")!.total).toBe("21340.00");
+    // The summary agrees: the paid commission invoices add nothing to money in motion, only the two open EUR ones do.
+    const summary = await paymentsApi.summary();
+    expect(summary.money_in_motion.find((m) => m.currency === "EUR")!.amount).toBe("19200.00");
+    expect(summary.money_in_motion.find((m) => m.currency === "USD")!.amount).toBe("129880.00");
   });
 });
