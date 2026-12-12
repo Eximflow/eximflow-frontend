@@ -793,8 +793,6 @@
     "onTime": "À l’heure",
     "freeTime": "Fin du temps de franchise",
     "freeTimeNone": "Pas commencé",
-    "freeTimeTitle": "Temps de franchise à destination",
-    "daysLeft": "{count, plural, =0 {Se termine aujourd’hui} one {# jour restant} other {# jours restants}}",
     "milestones": "Étapes",
     "noMilestones": "Pas encore d’étapes.",
     "notYet": "Pas encore",
@@ -817,10 +815,6 @@
     "events": "Événements du transporteur",
     "noEvents": "Pas encore d’événement du transporteur.",
     "position": "{vessel} à {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Surestaries",
-      "combined": "Surestaries et détention"
-    },
     "kind": {
       "rolled_container": "Conteneur reporté",
       "missed_cutoff": "Date limite manquée",

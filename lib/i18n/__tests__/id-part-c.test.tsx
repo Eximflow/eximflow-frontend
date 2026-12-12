@@ -107,7 +107,6 @@ const IDENTICAL_OK: Record<string, string> = {
   "shipments.share.label": "loanword in common Indonesian use",
   "shipments.plan.digest.label": "loanword in common Indonesian use",
   "shipments.tracking.source.ai": "code, unit, brand or file format kept as is",
-  "shipments.tracking.freeKind.demurrage": "loanword in common Indonesian use",
   "shipments.tracking.planner.recipient.quote_provider": "loanword in common Indonesian use",
   "shipments.freight.lane": "placeholders only",
   "shipments.freight.forwarder": "loanword in common Indonesian use",

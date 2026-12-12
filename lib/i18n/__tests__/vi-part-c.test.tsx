@@ -280,8 +280,6 @@ const NO_DIACRITIC_OK = new Map<string, string>([
  * detention, demurrage or depot phrase, or the verb "emailed"). Each reason quotes the English source.
  */
 const REVERSE_GLOSS_OK = new Map<string, string>([
-  ["shipments.tracking.freeKind.demurrage", "Vietnamese names a container, pallet or email where English says: Demurrage"],
-  ["shipments.tracking.freeKind.combined", "Vietnamese names a container, pallet or email where English says: Demurrage and detention"],
   ["shipments.freeTime.kind.origin_detention", "Vietnamese names a container, pallet or email where English says: Detention at origin"],
   ["shipments.freeTime.kind.demurrage", "Vietnamese names a container, pallet or email where English says: Demurrage at destination"],
   ["shipments.freight.perDiem", "Vietnamese names a container, pallet or email where English says: Assumed per diem"],

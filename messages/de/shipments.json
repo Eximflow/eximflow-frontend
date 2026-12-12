@@ -793,8 +793,6 @@
     "onTime": "Pünktlich",
     "freeTime": "Freie Zeit endet",
     "freeTimeNone": "Nicht begonnen",
-    "freeTimeTitle": "Freie Zeit am Bestimmungsort",
-    "daysLeft": "{count, plural, =0 {Endet heute} one {# Tag übrig} other {# Tage übrig}}",
     "milestones": "Meilensteine",
     "noMilestones": "Noch keine Meilensteine.",
     "notYet": "Noch nicht",
@@ -817,10 +815,6 @@
     "events": "Ereignisse des Frachtführers",
     "noEvents": "Noch keine Ereignisse vom Frachtführer.",
     "position": "{vessel} bei {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Liegegeld",
-      "combined": "Liegegeld und Standgeld"
-    },
     "kind": {
       "rolled_container": "Verlegter Container",
       "missed_cutoff": "Verpasster Annahmeschluss",

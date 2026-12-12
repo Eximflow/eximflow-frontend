@@ -793,8 +793,6 @@
     "onTime": "準時",
     "freeTime": "免費時間結束",
     "freeTimeNone": "尚未開始",
-    "freeTimeTitle": "目的地免費時間",
-    "daysLeft": "{count, plural, =0 {今日結束} other {尚餘 # 日}}",
     "milestones": "里程碑",
     "noMilestones": "暫時沒有里程碑。",
     "notYet": "尚未",
@@ -817,10 +815,6 @@
     "events": "承運人事件",
     "noEvents": "暫時沒有承運人傳來的事件。",
     "position": "{vessel} 位於 {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "滯留費",
-      "combined": "滯留費及延期使用費"
-    },
     "kind": {
       "rolled_container": "貨櫃被順延",
       "missed_cutoff": "錯過截止時間",

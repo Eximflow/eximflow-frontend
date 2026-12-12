@@ -793,8 +793,6 @@
     "onTime": "Tepat waktu",
     "freeTime": "Waktu bebas berakhir",
     "freeTimeNone": "Belum dimulai",
-    "freeTimeTitle": "Waktu bebas di tujuan",
-    "daysLeft": "{count, plural, =0 {Berakhir hari ini} one {# hari tersisa} other {# hari tersisa}}",
     "milestones": "Tonggak",
     "noMilestones": "Belum ada tonggak.",
     "notYet": "Belum",
@@ -817,10 +815,6 @@
     "events": "Kejadian dari pengangkut",
     "noEvents": "Belum ada kejadian dari pengangkut.",
     "position": "{vessel} di {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demurrage",
-      "combined": "Demurrage dan detention"
-    },
     "kind": {
       "rolled_container": "Kontainer tertunda",
       "missed_cutoff": "Batas akhir terlewat",
