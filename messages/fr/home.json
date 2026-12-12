@@ -385,7 +385,7 @@
       "anyone": "Tout le monde",
       "me": "Moi",
       "nobody": "Personne",
-      "dueBefore": "Échéance avant le",
+      "dueBefore": "Échéance au plus tard le",
       "showSnoozed": "Afficher les alertes reportées",
       "clear": "Effacer les filtres",
       "show": "Afficher les alertes"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Devis sous le seuil de marge",
       "documents_incomplete": "Documents incomplets",
       "scrip_expiring": "Scrip bientôt expiré",
-      "incentive_unclaimed": "Incitation non réclamée"
+      "incentive_unclaimed": "Incitation non réclamée",
+      "proceeds_caution_risk": "Produits non rapatriés proches de la limite du régulateur"
     },
     "due": {
       "overdue": "{count, plural, one {# jour de retard} other {# jours de retard}}",
@@ -452,6 +453,7 @@
       "cleared": "Alerte non attribuée"
     },
     "gone": "Cette alerte ne s’applique plus",
+    "forbidden": "Votre rôle ne permet pas de modifier cette alerte.",
     "empty": {
       "title": "Rien ne demande votre attention pour le moment",
       "filtered": "Aucune alerte ne correspond à ces filtres"

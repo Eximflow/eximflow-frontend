@@ -385,7 +385,7 @@
       "anyone": "全員",
       "me": "自分",
       "nobody": "担当者なし",
-      "dueBefore": "期限が次の日より前",
+      "dueBefore": "期限が次の日以前",
       "showSnoozed": "スヌーズ中を表示",
       "clear": "絞り込みを解除",
       "show": "アラートを表示"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "見積が最低マージンを下回っている",
       "documents_incomplete": "書類が未完了",
       "scrip_expiring": "スクリップの期限切れが近い",
-      "incentive_unclaimed": "輸出奨励金が未請求"
+      "incentive_unclaimed": "輸出奨励金が未請求",
+      "proceeds_caution_risk": "規制当局の上限に近い未回収の代金"
     },
     "due": {
       "overdue": "{count, plural, other {# 日超過}}",
@@ -452,6 +453,7 @@
       "cleared": "割り当てを解除しました"
     },
     "gone": "このアラートは対象外になりました",
+    "forbidden": "このロールではこのアラートを変更できません。",
     "empty": {
       "title": "今のところ対応が必要なものはありません",
       "filtered": "この条件に一致するアラートはありません"

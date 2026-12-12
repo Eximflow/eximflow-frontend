@@ -64,7 +64,7 @@ describe("TopAlertsCard", () => {
     expect(within(first).getByText("9 days overdue")).toBeInTheDocument();
     expect(within(first).getByText("USD 12,400.00")).toBeInTheDocument();
     // "View all {total}" goes to the page; total is the server's count, not the five.
-    expect(within(card).getByRole("link", { name: /View all 14/ })).toHaveAttribute("href", "/alerts");
+    expect(within(card).getByRole("link", { name: /View all 15/ })).toHaveAttribute("href", "/alerts");
   });
 
   it("ac7_has_its_own_loading_and_error_state, and a failing card never breaks the dashboard", async () => {

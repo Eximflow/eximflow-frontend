@@ -67,38 +67,39 @@ export function AlertsScreen() {
   // Pages never overlap, but a refetch between two "Show more" clicks can: keep the first of each key.
   const items = useMemo(() => [...new Map(list.items.map((a) => [a.key, a] as const)).values()] as AlertItem[], [list.items]);
 
-  let body: ReactNode;
-  if (ready && !canRead) body = <NoAccess permission="trade:read" />;
-  else if (list.query.isError && items.length === 0) body = <ErrorPanel error={list.query.error} onRetry={() => void list.query.refetch()} />;
-  else if (!ready || list.query.isLoading) body = <Skeleton label={t("loading")} />;
-  else {
-    body = (
+  // The count chips and the filter bar stay mounted while the list reloads (a remount would drop focus and close the
+  // phone filter sheet on every change); only the list region swaps for the skeleton.
+  const loading = !ready || list.query.isLoading;
+  const failed = list.query.isError && items.length === 0;
+  const settledEmpty = !loading && !failed && items.length === 0;
+
+  let region: ReactNode;
+  if (failed) region = <ErrorPanel error={list.query.error} onRetry={() => void list.query.refetch()} />;
+  else if (loading) region = <Skeleton label={t("loading")} />;
+  else if (items.length === 0) {
+    region = hasFilters(filters) ? (
+      <div data-empty="filtered" className="flex flex-col items-center gap-3 rounded-card border border-hairline bg-panel px-6 py-14 text-center">
+        <p className="m-0 text-[15px] font-semibold">{t("empty.filtered")}</p>
+        <Button variant="secondary" className="max-md:min-h-11" onClick={() => setFilters(NO_FILTERS)}>
+          {t("filters.clear")}
+        </Button>
+      </div>
+    ) : (
+      <div data-empty="none" className="rounded-card border border-hairline bg-panel">
+        <ListEmpty title={t("empty.title")} />
+      </div>
+    );
+  } else {
+    region = (
       <>
-        {counts && <CountChips counts={counts} t={t} />}
-        <AlertFilterBar filters={filters} onChange={setFilters} t={t} clearable={items.length > 0} />
-        {items.length === 0 ? (
-          hasFilters(filters) ? (
-            <div data-empty="filtered" className="flex flex-col items-center gap-3 rounded-card border border-hairline bg-panel px-6 py-14 text-center">
-              <p className="m-0 text-[15px] font-semibold">{t("empty.filtered")}</p>
-              <Button variant="secondary" onClick={() => setFilters(NO_FILTERS)}>
-                {t("filters.clear")}
-              </Button>
-            </div>
-          ) : (
-            <div data-empty="none" className="rounded-card border border-hairline bg-panel">
-              <ListEmpty title={t("empty.title")} />
-            </div>
-          )
-        ) : (
-          <ul aria-label={t("listLabel")} className="m-0 flex list-none flex-col gap-3 p-0">
-            {items.map((a) => (
-              <AlertRow key={a.key} item={a} />
-            ))}
-          </ul>
-        )}
+        <ul aria-label={t("listLabel")} className="m-0 flex list-none flex-col gap-3 p-0">
+          {items.map((a) => (
+            <AlertRow key={a.key} item={a} />
+          ))}
+        </ul>
         {list.hasMore && (
           <div className="flex justify-center">
-            <Button variant="secondary" loading={list.isLoadingMore} onClick={() => void list.loadMore()}>
+            <Button variant="secondary" className="max-md:min-h-11" loading={list.isLoadingMore} onClick={() => void list.loadMore()}>
               {t("more")}
             </Button>
           </div>
@@ -106,6 +107,17 @@ export function AlertsScreen() {
       </>
     );
   }
+
+  const body: ReactNode =
+    ready && !canRead ? (
+      <NoAccess permission="trade:read" />
+    ) : (
+      <>
+        {counts && <CountChips counts={counts} t={t} />}
+        <AlertFilterBar filters={filters} onChange={setFilters} t={t} clearable={!settledEmpty} />
+        {region}
+      </>
+    );
 
   return (
     <div data-screen="HOM-04-alerts" className="flex min-w-0 flex-col">

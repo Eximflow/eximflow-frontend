@@ -385,7 +385,7 @@
       "anyone": "Herkes",
       "me": "Ben",
       "nobody": "Kimse",
-      "dueBefore": "Son tarihi şundan önce",
+      "dueBefore": "Son tarih şu tarih veya öncesi",
       "showSnoozed": "Ertelenenleri göster",
       "clear": "Filtreleri temizle",
       "show": "Uyarıları göster"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Teklif asgari marjın altında",
       "documents_incomplete": "Belgeler eksik",
       "scrip_expiring": "Scrip’in süresi dolmak üzere",
-      "incentive_unclaimed": "Teşvik talep edilmedi"
+      "incentive_unclaimed": "Teşvik talep edilmedi",
+      "proceeds_caution_risk": "Düzenleyicinin sınırına yakın tahsil edilmemiş bedeller"
     },
     "due": {
       "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
@@ -452,6 +453,7 @@
       "cleared": "Uyarının ataması kaldırıldı"
     },
     "gone": "Bu uyarı artık geçerli değil",
+    "forbidden": "Rolünüz bu uyarıyı değiştiremez.",
     "empty": {
       "title": "Şu anda dikkat gerektiren bir şey yok",
       "filtered": "Bu filtrelerle eşleşen uyarı yok"

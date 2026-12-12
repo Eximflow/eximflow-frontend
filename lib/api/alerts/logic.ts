@@ -17,6 +17,7 @@ export const ALERT_KINDS = [
   "documents_incomplete",
   "scrip_expiring",
   "incentive_unclaimed",
+  "proceeds_caution_risk",
 ] as const satisfies readonly AlertKind[];
 
 /** Most urgent first. */

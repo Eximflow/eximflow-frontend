@@ -57,7 +57,7 @@ export function AlertFilterBar({ filters, onChange, t, clearable = true }: { fil
           {n > 0 ? `${t("filters.open")} (${n})` : t("filters.open")}
         </Button>
         {hasFilters(filters) && clearable && (
-          <Button variant="ghost" onClick={() => onChange(NO_FILTERS)}>
+          <Button variant="ghost" className="max-md:min-h-11" onClick={() => onChange(NO_FILTERS)}>
             {t("filters.clear")}
           </Button>
         )}
@@ -65,11 +65,11 @@ export function AlertFilterBar({ filters, onChange, t, clearable = true }: { fil
           <div className="flex flex-col gap-4 px-5 py-4">
             <Controls filters={filters} onChange={onChange} t={t} stacked />
             <div className="flex flex-col gap-2 pt-2">
-              <Button variant="primary" onClick={() => setOpen(false)}>
+              <Button variant="primary" className="max-md:min-h-11" onClick={() => setOpen(false)}>
                 {t("filters.show")}
               </Button>
               {hasFilters(filters) && (
-                <Button variant="secondary" onClick={() => onChange(NO_FILTERS)}>
+                <Button variant="secondary" className="max-md:min-h-11" onClick={() => onChange(NO_FILTERS)}>
                   {t("filters.clear")}
                 </Button>
               )}
@@ -83,7 +83,7 @@ export function AlertFilterBar({ filters, onChange, t, clearable = true }: { fil
     <div data-filter-bar="" role="search" aria-label={t("filters.title")} className="flex flex-wrap items-end gap-x-3 gap-y-2">
       <Controls filters={filters} onChange={onChange} t={t} />
       {hasFilters(filters) && clearable && (
-        <Button variant="ghost" onClick={() => onChange(NO_FILTERS)}>
+        <Button variant="ghost" className="max-md:min-h-11" onClick={() => onChange(NO_FILTERS)}>
           {t("filters.clear")}
         </Button>
       )}

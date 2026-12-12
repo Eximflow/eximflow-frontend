@@ -385,7 +385,7 @@
       "anyone": "Qualquer um",
       "me": "Eu",
       "nobody": "Ninguém",
-      "dueBefore": "Vence antes de",
+      "dueBefore": "Vence até",
       "showSnoozed": "Mostrar adiados",
       "clear": "Limpar filtros",
       "show": "Mostrar alertas"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Cotação abaixo da margem mínima",
       "documents_incomplete": "Documentos incompletos",
       "scrip_expiring": "Scrip prestes a vencer",
-      "incentive_unclaimed": "Incentivo não solicitado"
+      "incentive_unclaimed": "Incentivo não solicitado",
+      "proceeds_caution_risk": "Valores a receber próximos do limite do regulador"
     },
     "due": {
       "overdue": "{count, plural, one {# dia de atraso} other {# dias de atraso}}",
@@ -452,6 +453,7 @@
       "cleared": "Alerta sem responsável"
     },
     "gone": "Este alerta não se aplica mais",
+    "forbidden": "Seu perfil não pode alterar este alerta.",
     "empty": {
       "title": "Nada precisa de atenção no momento",
       "filtered": "Nenhum alerta corresponde a estes filtros"

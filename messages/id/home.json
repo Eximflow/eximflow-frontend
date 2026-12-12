@@ -385,7 +385,7 @@
       "anyone": "Siapa pun",
       "me": "Saya",
       "nobody": "Tidak ada",
-      "dueBefore": "Jatuh tempo sebelum",
+      "dueBefore": "Jatuh tempo pada atau sebelum",
       "showSnoozed": "Tampilkan yang ditunda",
       "clear": "Hapus filter",
       "show": "Tampilkan peringatan"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Penawaran di bawah batas margin",
       "documents_incomplete": "Dokumen belum lengkap",
       "scrip_expiring": "Skrip hampir kedaluwarsa",
-      "incentive_unclaimed": "Insentif belum diklaim"
+      "incentive_unclaimed": "Insentif belum diklaim",
+      "proceeds_caution_risk": "Dana belum diterima mendekati batas regulator"
     },
     "due": {
       "overdue": "{count, plural, other {Terlambat # hari}}",
@@ -452,6 +453,7 @@
       "cleared": "Penugasan peringatan dibatalkan"
     },
     "gone": "Peringatan ini sudah tidak berlaku",
+    "forbidden": "Peran Anda tidak dapat mengubah peringatan ini.",
     "empty": {
       "title": "Saat ini tidak ada yang perlu diperhatikan",
       "filtered": "Tidak ada peringatan yang cocok dengan filter ini"

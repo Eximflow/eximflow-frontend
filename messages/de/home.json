@@ -385,7 +385,7 @@
       "anyone": "Alle",
       "me": "Ich",
       "nobody": "Niemand",
-      "dueBefore": "Fällig vor",
+      "dueBefore": "Fällig am oder vor",
       "showSnoozed": "Zurückgestellte anzeigen",
       "clear": "Filter zurücksetzen",
       "show": "Warnungen anzeigen"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Angebot unter der Margenuntergrenze",
       "documents_incomplete": "Dokumente unvollständig",
       "scrip_expiring": "Scrip läuft ab",
-      "incentive_unclaimed": "Förderung nicht beantragt"
+      "incentive_unclaimed": "Förderung nicht beantragt",
+      "proceeds_caution_risk": "Nicht realisierte Erlöse nahe der Behördengrenze"
     },
     "due": {
       "overdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
@@ -452,6 +453,7 @@
       "cleared": "Zuweisung aufgehoben"
     },
     "gone": "Diese Warnung gilt nicht mehr",
+    "forbidden": "Ihre Rolle darf diese Warnung nicht ändern.",
     "empty": {
       "title": "Derzeit braucht nichts Aufmerksamkeit",
       "filtered": "Keine Warnungen entsprechen diesen Filtern"

@@ -385,7 +385,7 @@
       "anyone": "Cualquiera",
       "me": "Yo",
       "nobody": "Nadie",
-      "dueBefore": "Vence antes de",
+      "dueBefore": "Vence el o antes de",
       "showSnoozed": "Mostrar pospuestas",
       "clear": "Borrar filtros",
       "show": "Mostrar alertas"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Cotización por debajo del margen mínimo",
       "documents_incomplete": "Documentos incompletos",
       "scrip_expiring": "Scrip por caducar",
-      "incentive_unclaimed": "Incentivo sin reclamar"
+      "incentive_unclaimed": "Incentivo sin reclamar",
+      "proceeds_caution_risk": "Cobros pendientes cerca del límite del regulador"
     },
     "due": {
       "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
@@ -452,6 +453,7 @@
       "cleared": "Alerta sin asignar"
     },
     "gone": "Esta alerta ya no se aplica",
+    "forbidden": "Tu rol no puede cambiar esta alerta.",
     "empty": {
       "title": "Nada requiere atención por ahora",
       "filtered": "Ninguna alerta coincide con estos filtros"

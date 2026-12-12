@@ -187,32 +187,32 @@ describe("AlertsScreen", () => {
     expect(screen.queryByRole("option", { name: "Tom Becker" })).toBeNull();
     await userEvent.keyboard("{Escape}");
 
-    await userEvent.type(within(bar).getByLabelText("Due before"), "2026-12-31{Enter}");
+    await userEvent.type(within(bar).getByLabelText("Due on or before"), "2026-12-31{Enter}");
     expect(nav.replace).toHaveBeenLastCalledWith("/alerts?x=1&due_before=2026-12-31", { scroll: false });
   });
 
   it("ac3_snooze_and_undo", async () => {
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(14));
+    await waitFor(() => expect(rows()).toHaveLength(15));
     const target = rows()[3];
     const key = target.dataset.alertRow!;
     await userEvent.click(within(target).getByRole("button", { name: "Snooze" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "3 days" }));
     // POST … /snooze {"days": 3}; the row leaves; the toast offers Undo.
     await waitFor(() => expect(snoozed).toEqual([{ key, body: { days: 3 } }]));
-    await waitFor(() => expect(rows()).toHaveLength(13));
+    await waitFor(() => expect(rows()).toHaveLength(14));
     expect(document.querySelector(`[data-alert-row="${key}"]`)).toBeNull();
     expect(await screen.findByText(/^Snoozed until \d{1,2} \w{3} \d{4}$/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Undo" }));
     await waitFor(() => expect(unsnoozed).toEqual([key]));
-    await waitFor(() => expect(rows()).toHaveLength(14));
+    await waitFor(() => expect(rows()).toHaveLength(15));
     expect(document.querySelector(`[data-alert-row="${key}"]`)).not.toBeNull();
     expect(await screen.findByText("Snooze undone")).toBeInTheDocument();
   });
 
   it("ac3_snooze_until_is_checked_before_sending, and the server's snooze_range shows inline", async () => {
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(14));
+    await waitFor(() => expect(rows()).toHaveLength(15));
     const target = rows()[0];
     const open = async () => {
       await userEvent.click(within(target).getByRole("button", { name: "Snooze" }));
@@ -239,16 +239,16 @@ describe("AlertsScreen", () => {
     await waitFor(() => expect(snoozed).toHaveLength(1));
     expect(snoozed[0].body).toEqual({ until: expect.stringMatching(/^\d{4}-\d{2}-\d{2}T\d{2}:30:00\.000Z$/) });
     expect(await within(dialog).findByText("Snooze until a date less than 90 days away.")).toBeInTheDocument();
-    expect(rows()).toHaveLength(14);
+    expect(rows()).toHaveLength(15);
     snoozeFail = null;
     await userEvent.click(within(dialog).getByRole("button", { name: "Snooze" }));
-    await waitFor(() => expect(rows()).toHaveLength(13));
+    await waitFor(() => expect(rows()).toHaveLength(14));
     expect(screen.queryByRole("dialog", { name: "Snooze until" })).toBeNull();
   });
 
   it("ac4_assign_and_unassign", async () => {
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(14));
+    await waitFor(() => expect(rows()).toHaveLength(15));
     const target = rows()[1];
     const key = target.dataset.alertRow!;
     await userEvent.click(within(target).getByRole("button", { name: "Assign" }));
@@ -283,7 +283,7 @@ describe("AlertsScreen", () => {
     // A viewer: the server lists only `open`, so the row has no Snooze or Assign.
     setCurrentDemo("demo_viewer");
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(14));
+    await waitFor(() => expect(rows()).toHaveLength(7));
     for (const r of rows()) {
       expect(within(r).getByRole("link", { name: "Open" })).toBeInTheDocument();
       expect(within(r).queryByRole("button", { name: "Snooze" })).toBeNull();
@@ -294,12 +294,12 @@ describe("AlertsScreen", () => {
     // The owner sees them; a write that answers 403 explains the missing permission.
     setCurrentDemo("demo_owner");
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(14));
-    snoozeFail = problem(403, "Forbidden", { code: "permission_denied", details: { permission: "trade:write" } });
+    await waitFor(() => expect(rows()).toHaveLength(15));
+    snoozeFail = problem(403, "You don't have permission to change this alert.", { code: "permission_denied" });
     await userEvent.click(within(rows()[0]).getByRole("button", { name: "Snooze" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "1 day" }));
-    expect(await screen.findByText("Your role can't change trade.")).toBeInTheDocument();
-    expect(rows()).toHaveLength(14);
+    expect(await screen.findByText("Your role can't change this alert.")).toBeInTheDocument();
+    expect(rows()).toHaveLength(15);
 
     // 404 alert_not_found: "This alert no longer applies", and the list refetches.
     const before = listed.length;

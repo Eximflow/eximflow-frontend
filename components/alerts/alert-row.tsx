@@ -6,7 +6,7 @@ import { canDo, type AlertItem } from "@/lib/api/alerts";
 import { formatDate } from "@/lib/format";
 import { usePhone } from "@/components/patterns/hooks";
 import { Button, ButtonLink, DropdownMenu, IconButton, IconMore, IconUser, type MenuEntry } from "@/components/ui";
-import { AlertAmount, dueText, SeverityLabel, SubjectLink } from "./alert-parts";
+import { AlertAmount, dueText, KindLabel, SeverityLabel, SubjectLink } from "./alert-parts";
 import { AssignDialog } from "./assign-dialog";
 import { SnoozeMenu, snoozeEntries, UntilDialog } from "./snooze-menu";
 import { useAlertActions } from "./use-alert-actions";
@@ -39,7 +39,7 @@ export function AlertRow({ item }: { item: AlertItem }) {
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
             <SeverityLabel item={item} />
-            <span className="text-[12.5px] text-ink-3">{item.kind_label}</span>
+            <KindLabel item={item} className="text-[12.5px] text-ink-3" />
           </div>
           <p data-title="" dir="auto" className="m-0 break-words text-[14px] font-medium leading-5 text-ink">
             {item.title}
@@ -62,7 +62,7 @@ export function AlertRow({ item }: { item: AlertItem }) {
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px] text-ink-3">
           <SubjectLink item={item} t={t} />
-          <span data-assignee="" className={cn(!item.assignee_name && "text-ink-4")}>
+          <span data-assignee="" className={cn(!item.assignee_name && "text-ink-3")}>
             {item.assignee_name ? t("assignedTo", { name: item.assignee_name }) : t("unassigned")}
           </span>
           {item.snoozed_until && (
@@ -79,7 +79,7 @@ export function AlertRow({ item }: { item: AlertItem }) {
             )
           ) : (
             <>
-              {snooze && <SnoozeMenu item={item} t={t} onUntil={() => setDialog("until")} />}
+              {snooze && <SnoozeMenu item={item} t={t} busy={actions.busy} onUntil={() => setDialog("until")} />}
               {assign && (
                 <Button variant="secondary" size="sm" icon={<IconUser size={13} />} onClick={() => setDialog("assign")}>
                   {t("actions.assign")}

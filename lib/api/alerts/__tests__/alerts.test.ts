@@ -5,7 +5,6 @@ import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import { addDays, dayKey } from "@/lib/dates";
 import { setTokenSource } from "@/lib/auth/token";
 import { ALERT_KINDS, alertsApi, checkSnoozeDay, dueState, filtersFromParams, instantAt, NO_FILTERS, paramsWithFilters, type AlertKind } from "..";
-import { alertFixtures } from "../fixtures";
 import { alertKeys } from "../keys";
 import { resetAlertsMock } from "../mock";
 
@@ -96,7 +95,7 @@ describe("alerts: mock", () => {
     setApiMode("mock");
   });
 
-  it("ac8_mock_and_http_agree: all 14 kinds with relative dates, in the server's order, the same shape as the wire", async () => {
+  it("ac8_mock_and_http_agree: all 15 kinds with relative dates, in the server's order, the same shape as the wire", async () => {
     const fromMock = await alertsApi.list();
     expect(await alertsApi.count()).toEqual(fromMock.counts);
 
@@ -122,7 +121,8 @@ describe("alerts: mock", () => {
       expect(i.key.startsWith(`${i.kind}:${i.subject.type}:`)).toBe(true);
       if (i.amount?.amount != null) expect(i.amount.amount).toMatch(/^\d+\.\d{4}$/);
     }
-    expect(fromMock.counts).toEqual({ total: 14, critical: 3, warning: 7, info: 4, assigned_to_me: 0, snoozed: 0 });
+    expect(new Set(fromMock.items.map((i) => i.kind)).size).toBe(15);
+    expect(fromMock.counts).toEqual({ total: 15, critical: 3, warning: 8, info: 4, assigned_to_me: 0, snoozed: 0 });
   });
 
   it("pages with an opaque cursor and filters like the server (counts follow the filters, not the paging)", async () => {
@@ -136,8 +136,12 @@ describe("alerts: mock", () => {
     const some = await alertsApi.list({ kinds: ["ebrc_missing", "scrip_expiring"], severities: ["critical", "warning"] });
     expect(some.items.map((i) => i.kind).sort()).toEqual(["ebrc_missing", "scrip_expiring"]);
     expect(some.counts).toMatchObject({ total: 2, critical: 1, warning: 1, info: 0 });
-    const due = await alertsApi.list({ dueBefore: addDays(dayKey(Date.now()), 2) });
-    expect(due.items.every((i) => i.due_on !== null && i.due_on < addDays(dayKey(Date.now()), 2))).toBe(true);
+    const due = await alertsApi.list({ dueBefore: addDays(dayKey(Date.now()), 1) });
+    const edge = addDays(dayKey(Date.now()), 1);
+    expect(due.items.every((i) => i.due_on !== null && i.due_on <= edge)).toBe(true);
+    // Inclusive like the server: an alert due on the bound day stays; alerts without a date are left out.
+    expect(due.items.some((i) => i.due_on === edge)).toBe(true);
+    expect((await alertsApi.list({ dueBefore: dayKey(Date.now()) })).items.some((i) => i.due_on === edge)).toBe(false);
   });
 
   it("snooze removes the alert from the list (until Show snoozed) and unsnooze brings it back; assign sets and clears the member", async () => {
@@ -146,8 +150,8 @@ describe("alerts: mock", () => {
     expect(Date.parse(snoozed.snoozed_until!) - Date.now()).toBeGreaterThan(2.9 * 86_400_000);
     const hidden = await alertsApi.list();
     expect(hidden.items.map((i) => i.key)).not.toContain(before.items[0].key);
-    expect(hidden.counts).toMatchObject({ total: 13, snoozed: 1 });
-    expect((await alertsApi.list({ includeSnoozed: true })).items).toHaveLength(14);
+    expect(hidden.counts).toMatchObject({ total: 14, snoozed: 1 });
+    expect((await alertsApi.list({ includeSnoozed: true })).items).toHaveLength(15);
     await alertsApi.unsnooze(before.items[0].key);
     expect((await alertsApi.list()).items.map((i) => i.key)).toEqual(before.items.map((i) => i.key));
 
@@ -155,7 +159,7 @@ describe("alerts: mock", () => {
     const mine = await alertsApi.assign(before.items[1].key, sales.userId);
     expect(mine).toMatchObject({ assignee_user_id: sales.userId, assignee_name: sales.name });
     expect((await alertsApi.list({ assignee: sales.userId })).items.map((i) => i.key)).toEqual([before.items[1].key]);
-    expect((await alertsApi.list({ assignee: "none" })).items).toHaveLength(13);
+    expect((await alertsApi.list({ assignee: "none" })).items).toHaveLength(14);
     expect((await alertsApi.assign(before.items[1].key, null)).assignee_user_id).toBeNull();
   });
 
@@ -167,12 +171,37 @@ describe("alerts: mock", () => {
     await expect(alertsApi.assign(a.key, memberUserId(12))).rejects.toMatchObject({ status: 422, code: "assignee_not_member" });
     await expect(alertsApi.assign(a.key, "nobody")).rejects.toMatchObject({ status: 422, code: "assignee_not_member" });
     await expect(alertsApi.snooze("ebrc_missing:shipping_bill:00000000-0000-4000-8000-000000000000", { days: 1 })).rejects.toMatchObject({ status: 404, code: "alert_not_found" });
+  });
+
+  it("follows each kind's source permissions: the list leaves out unreadable kinds, hides amounts and actions, and writes check read, then not-found, then write", async () => {
+    const all = await alertsApi.list();
+    expect(all.items).toHaveLength(15);
+    const finance = all.items.find((i) => i.kind === "ebrc_missing")!;
+    const trade = all.items.find((i) => i.kind === "lc_presentation_closing")!;
+    const registration = all.items.find((i) => i.kind === "registration_expiring")!;
+
+    // viewer: trade:read and tenant:read kinds only, open only, no money.
     setMockActor({ role: "viewer" });
     const viewer = await alertsApi.list();
-    expect(viewer.items.every((i) => i.actions.map((x) => x.code).join() === "open")).toBe(true);
-    await expect(alertsApi.snooze(a.key, { days: 1 })).rejects.toMatchObject({ status: 403 });
-    await expect(alertsApi.assign(a.key, null)).rejects.toMatchObject({ status: 403 });
+    expect(viewer.items.map((i) => i.kind).sort()).toEqual(["documents_incomplete", "lc_amendment_pending", "lc_presentation_closing", "lc_shipment_date_near", "lot_expiring_unallocated", "quotation_below_margin_floor", "registration_expiring"]);
+    expect(viewer.items.every((i) => i.actions.map((x) => x.code).join() === "open" && i.amount === null)).toBe(true);
+    await expect(alertsApi.snooze(trade.key, { days: 1 })).rejects.toMatchObject({ status: 403 });
+    await expect(alertsApi.assign(trade.key, null)).rejects.toMatchObject({ status: 403 });
+    await expect(alertsApi.snooze(finance.key, { days: 1 })).rejects.toMatchObject({ status: 404, code: "alert_not_found" });
+
+    // finance: proceeds alerts are theirs to snooze; registration alerts need settings:manage, so they stay read-only.
     setMockActor({ role: "finance" });
+    const fin = await alertsApi.list();
+    expect(fin.items.find((i) => i.key === finance.key)!.actions.map((x) => x.code)).toContain("snooze");
+    expect(fin.items.find((i) => i.key === registration.key)!.actions.map((x) => x.code)).toEqual(["open"]);
+    await expect(alertsApi.snooze(finance.key, { days: 1 })).resolves.toMatchObject({ key: finance.key });
+
+    // admin has finance:read but not finance:write, and does manage settings.
+    setMockActor({ role: "admin" });
+    const adm = await alertsApi.list({ includeSnoozed: true });
+    expect(adm.items.find((i) => i.key === finance.key)!.actions.map((x) => x.code)).toEqual(["open"]);
+    expect(adm.items.find((i) => i.key === registration.key)!.actions.map((x) => x.code)).toContain("snooze");
+    await expect(alertsApi.snooze(finance.key, { days: 1 })).rejects.toMatchObject({ status: 403 });
   });
 });
 
@@ -210,6 +239,5 @@ describe("alerts: rules", () => {
     expect(checkSnoozeDay("2027-03-10", zone, now)).toMatchObject({ ok: true });
     expect(checkSnoozeDay("2027-03-12", zone, now)).toEqual({ ok: false, reason: "tooFar" });
     expect(checkSnoozeDay(null, zone, now)).toEqual({ ok: false, reason: "invalid" });
-    expect(alertFixtures()).toHaveLength(14);
   });
 });

@@ -385,7 +385,7 @@
       "anyone": "Anyone",
       "me": "Me",
       "nobody": "Nobody",
-      "dueBefore": "Due before",
+      "dueBefore": "Due on or before",
       "showSnoozed": "Show snoozed",
       "clear": "Clear filters",
       "show": "Show alerts"
@@ -398,18 +398,19 @@
     "kinds": {
       "proceeds_deadline_passed": "Proceeds deadline passed",
       "proceeds_deadline_near": "Proceeds deadline near",
-      "lot_expiring_unallocated": "Lot expiring, not allocated",
+      "lot_expiring_unallocated": "Lot expiring with stock free",
       "registration_expiring": "Registration expiring",
-      "ebrc_missing": "Realisation certificate missing",
+      "ebrc_missing": "e-BRC missing",
       "lc_shipment_date_near": "LC shipment date near",
-      "lc_presentation_closing": "LC presentation closing",
+      "lc_presentation_closing": "LC presentation window closing",
       "lc_amendment_pending": "LC amendment pending",
       "forward_cover_maturing": "Forward cover maturing",
       "incentive_not_credited": "Incentive not credited",
       "quotation_below_margin_floor": "Quotation below margin floor",
       "documents_incomplete": "Documents incomplete",
       "scrip_expiring": "Scrip expiring",
-      "incentive_unclaimed": "Incentive not claimed"
+      "incentive_unclaimed": "Incentive not claimed",
+      "proceeds_caution_risk": "Unrealised proceeds near the regulator's limit"
     },
     "due": {
       "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
@@ -452,6 +453,7 @@
       "cleared": "Alert unassigned"
     },
     "gone": "This alert no longer applies",
+    "forbidden": "Your role can't change this alert.",
     "empty": {
       "title": "Nothing needs attention right now",
       "filtered": "No alerts match these filters"

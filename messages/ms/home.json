@@ -385,7 +385,7 @@
       "anyone": "Sesiapa",
       "me": "Saya",
       "nobody": "Tiada seorang pun",
-      "dueBefore": "Tarikh akhir sebelum",
+      "dueBefore": "Tarikh akhir pada atau sebelum",
       "showSnoozed": "Tunjuk yang ditangguhkan",
       "clear": "Kosongkan penapis",
       "show": "Tunjuk amaran"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Sebut harga di bawah had margin",
       "documents_incomplete": "Dokumen belum lengkap",
       "scrip_expiring": "Skrip hampir tamat tempoh",
-      "incentive_unclaimed": "Insentif belum dituntut"
+      "incentive_unclaimed": "Insentif belum dituntut",
+      "proceeds_caution_risk": "Hasil belum diterima menghampiri had pengawal selia"
     },
     "due": {
       "overdue": "{count, plural, one {Lewat # hari} other {Lewat # hari}}",
@@ -452,6 +453,7 @@
       "cleared": "Pemberian amaran dibatalkan"
     },
     "gone": "Amaran ini tidak lagi berkenaan",
+    "forbidden": "Peranan anda tidak boleh mengubah amaran ini.",
     "empty": {
       "title": "Buat masa ini tiada apa yang perlu diberi perhatian",
       "filtered": "Tiada amaran yang sepadan dengan penapis ini"

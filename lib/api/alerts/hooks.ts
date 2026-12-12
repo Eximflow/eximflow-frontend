@@ -1,6 +1,6 @@
 "use client";
 
-import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
+import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
 import "./mock"; // registers the mock handlers: screens reach the domain through its hooks only
 import { alertKeys, alertsQuery } from "./keys";
 import { ALERTS_PAGE_SIZE, NO_FILTERS } from "./logic";
@@ -14,11 +14,6 @@ import type { AlertFilters, SnoozeWhen } from "./types";
 export function useAlerts(filters: Partial<AlertFilters> = NO_FILTERS, options: { enabled?: boolean; limit?: number } = {}) {
   const query = alertsQuery(filters, { limit: options.limit ?? ALERTS_PAGE_SIZE });
   return useInfiniteOp("list_alerts", { query }, { enabled: options.enabled, staleTime: 30_000 });
-}
-
-/** The unfiltered counts (snoozed alerts are left out of `total`). */
-export function useAlertCount(options: { enabled?: boolean } = {}) {
-  return useOp("count_alerts", undefined, { enabled: options.enabled, staleTime: 30_000 });
 }
 
 /** After a write the list and the counts refetch (the alert may leave or enter the list). */

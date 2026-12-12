@@ -36,7 +36,7 @@ afterEach(() => {
 describe("AlertsScreen on a phone", () => {
   it("ac8_cards_overflow_menu_and_filter_sheet", async () => {
     renderWithProviders(<AlertsScreen />);
-    await waitFor(() => expect(document.querySelectorAll("[data-alert-row]")).toHaveLength(14));
+    await waitFor(() => expect(document.querySelectorAll("[data-alert-row]")).toHaveLength(15));
     const row = document.querySelector("[data-alert-row]") as HTMLElement;
     // A card: severity, title, days text and amount stay; Snooze and Assign move into one overflow menu.
     expect(within(row).getByText("Critical")).toBeInTheDocument();
@@ -63,7 +63,28 @@ describe("AlertsScreen on a phone", () => {
     nav.params = new URLSearchParams("severity=critical&assignee=me");
     renderWithProviders(<AlertsScreen />);
     await screen.findByRole("button", { name: "Filters (2)" });
+    await waitFor(() => expect(screen.queryByRole("status", { name: "Loading alerts" })).toBeNull());
     await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(nav.replace).toHaveBeenLastCalledWith("/alerts", { scroll: false });
+  });
+
+  it("keeps the filter sheet open and mounted while the list reloads after a filter change", async () => {
+    const { rerender } = renderWithProviders(<AlertsScreen />);
+    await waitFor(() => expect(document.querySelectorAll("[data-alert-row]")).toHaveLength(15));
+    await userEvent.click(screen.getByRole("button", { name: "Filters" }));
+    const sheet = await screen.findByRole("dialog", { name: "Filter alerts" });
+    const bar = document.querySelector("[data-filter-bar]");
+    // Two kinds in one visit: each change re-queries, and the sheet and the bar stay where they are.
+    for (const qs of ["kind=ebrc_missing", "kind=ebrc_missing&kind=scrip_expiring"]) {
+      nav.params = new URLSearchParams(qs);
+      rerender(<AlertsScreen />);
+      expect(screen.getByRole("dialog", { name: "Filter alerts" })).toBe(sheet);
+      expect(document.querySelector("[data-filter-bar]")).toBe(bar);
+      await waitFor(() => expect(document.querySelectorAll("[data-alert-row]").length).toBeLessThan(15));
+    }
+    await waitFor(() => expect(document.querySelectorAll("[data-alert-row]")).toHaveLength(2));
+    expect(screen.getByRole("dialog", { name: "Filter alerts" })).toBe(sheet);
+    // The touch targets in the bar and the sheet are 44 px on a phone.
+    for (const name of ["Show alerts", "Clear filters"]) expect(within(sheet).getByRole("button", { name }).className).toContain("max-md:min-h-11");
   });
 });

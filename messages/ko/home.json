@@ -385,7 +385,7 @@
       "anyone": "모두",
       "me": "나",
       "nobody": "담당자 없음",
-      "dueBefore": "기한이 이 날짜 이전",
+      "dueBefore": "기한이 이 날짜 이내",
       "showSnoozed": "미룬 알림 표시",
       "clear": "필터 지우기",
       "show": "알림 표시"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "견적이 최소 마진 미만",
       "documents_incomplete": "서류 미완비",
       "scrip_expiring": "스크립 만료 임박",
-      "incentive_unclaimed": "인센티브 미청구"
+      "incentive_unclaimed": "인센티브 미청구",
+      "proceeds_caution_risk": "규제 한도에 가까운 미회수 대금"
     },
     "due": {
       "overdue": "{count, plural, other {#일 지연}}",
@@ -452,6 +453,7 @@
       "cleared": "배정을 해제했습니다"
     },
     "gone": "이 알림은 더 이상 해당되지 않습니다",
+    "forbidden": "이 역할로는 이 알림을 변경할 수 없습니다.",
     "empty": {
       "title": "지금은 확인할 항목이 없습니다",
       "filtered": "이 필터와 일치하는 알림이 없습니다"

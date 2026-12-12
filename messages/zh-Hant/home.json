@@ -385,7 +385,7 @@
       "anyone": "任何人",
       "me": "我",
       "nobody": "無人",
-      "dueBefore": "到期早於",
+      "dueBefore": "到期日不晚於",
       "showSnoozed": "顯示已延後的提醒",
       "clear": "清除篩選",
       "show": "顯示提醒"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "報價低於最低利潤率",
       "documents_incomplete": "文件不完整",
       "scrip_expiring": "退稅憑證（Scrip）即將到期",
-      "incentive_unclaimed": "獎勵款未申領"
+      "incentive_unclaimed": "獎勵款未申領",
+      "proceeds_caution_risk": "未收回的款項接近監管限額"
     },
     "due": {
       "overdue": "{count, plural, other {已逾期 # 天}}",
@@ -452,6 +453,7 @@
       "cleared": "已取消提醒的指派"
     },
     "gone": "此提醒已不再適用",
+    "forbidden": "你的角色無法變更此提醒。",
     "empty": {
       "title": "目前沒有需要關注的事項",
       "filtered": "沒有符合這些篩選條件的提醒"

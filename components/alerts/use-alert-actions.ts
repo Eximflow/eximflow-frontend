@@ -32,7 +32,8 @@ export function useAlertActions() {
   const fail = (e: unknown): { ok: false; inline: string | null } => {
     if (isApiError(e, "forbidden")) {
       const needed = e.problem.details?.permission;
-      toast(permissionText(pt, typeof needed === "string" ? needed : "trade:write"), { tone: "block" });
+      // The server's 403 body does not name the permission; without it the line stays neutral.
+      toast(typeof needed === "string" ? permissionText(pt, needed) : t("forbidden"), { tone: "block" });
       return { ok: false, inline: null };
     }
     if (isApiError(e) && (e.code === "alert_not_found" || e.kind === "not_found")) {

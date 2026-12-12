@@ -37,9 +37,8 @@ async function withFilters(page: Page, fn: () => Promise<void>) {
   const sheet = page.getByRole("dialog", { name: "Filter alerts", exact: true });
   await expect(sheet).toBeVisible();
   await fn();
-  // The first Escape closes an open list, the next closes the sheet; the filters stay in the URL.
-  await page.keyboard.press("Escape");
-  if (await sheet.isVisible()) await page.keyboard.press("Escape");
+  // The sheet stays mounted while the list reloads, so "Show alerts" closes it with every choice made in this visit.
+  await sheet.getByRole("button", { name: "Show alerts", exact: true }).click();
   await expect(sheet).toBeHidden();
 }
 
@@ -50,20 +49,20 @@ test.describe("alerts", () => {
     await expect(card.getByRole("heading", { name: "Top alerts", exact: true })).toBeVisible();
     await expect(card.locator("[data-top-alert]")).toHaveCount(5);
     await expect(card.locator("[data-top-alert]").first().getByText("9 days overdue", { exact: true })).toBeVisible();
-    await card.getByRole("link", { name: "View all 14", exact: true }).filter({ visible: true }).click();
+    await card.getByRole("link", { name: "View all 15", exact: true }).filter({ visible: true }).click();
     await expect(page).toHaveURL(/\/alerts$/);
     await expect(page.getByRole("heading", { level: 1, name: "Alerts", exact: true })).toBeAttached();
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     const chips = page.locator("[data-counts]");
     await expect(chips.getByText("3 critical", { exact: true })).toBeVisible();
-    await expect(chips.getByText("7 warning", { exact: true })).toBeVisible();
+    await expect(chips.getByText("8 warning", { exact: true })).toBeVisible();
     await expect(chips.getByText("4 info", { exact: true })).toBeVisible();
     await expect(chips.getByText("0 snoozed", { exact: true })).toBeVisible();
   });
 
   test("a kind filter lives in the URL and survives a reload; Clear filters brings every alert back", async ({ page }) => {
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     await withFilters(page, async () => {
       await page.getByRole("combobox", { name: "Kind", exact: true }).filter({ visible: true }).click();
       await page.getByRole("option", { name: "Scrip expiring", exact: true }).click();
@@ -75,7 +74,20 @@ test.describe("alerts", () => {
     await expect(rows(page)).toHaveCount(1);
     await page.getByRole("button", { name: "Clear filters", exact: true }).filter({ visible: true }).click();
     await expect(page).toHaveURL(/\/alerts$/);
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
+  });
+
+  test("two kinds picked in one visit both apply (the filter bar and the sheet stay mounted)", async ({ page }) => {
+    await page.goto("/alerts");
+    await expect(rows(page)).toHaveCount(15);
+    await withFilters(page, async () => {
+      await page.getByRole("combobox", { name: "Kind", exact: true }).filter({ visible: true }).click();
+      await page.getByRole("option", { name: "Scrip expiring", exact: true }).click();
+      await expect(rows(page)).toHaveCount(1);
+      await page.getByRole("option", { name: "Forward cover maturing", exact: true }).click();
+    });
+    await expect(page).toHaveURL(/kind=forward_cover_maturing&kind=scrip_expiring|kind=scrip_expiring&kind=forward_cover_maturing/);
+    await expect(rows(page)).toHaveCount(2);
   });
 
   test("a filter with no match says so and offers to clear it", async ({ page }) => {
@@ -83,28 +95,28 @@ test.describe("alerts", () => {
     await expect(page.getByText("No alerts match these filters", { exact: true })).toBeVisible();
     await expect(rows(page)).toHaveCount(0);
     await page.getByRole("button", { name: "Clear filters", exact: true }).filter({ visible: true }).click();
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
   });
 
   test("snoozing for 3 days removes the row; Undo brings it back", async ({ page }) => {
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     const first = rows(page).first();
     const key = await first.getAttribute("data-alert-row");
     await openAction(page, first, "Snooze");
     await page.getByRole("menuitem", { name: "3 days", exact: true }).click();
-    await expect(rows(page)).toHaveCount(13);
+    await expect(rows(page)).toHaveCount(14);
     await expect(page.locator(`[data-alert-row="${key}"]`)).toHaveCount(0);
     await expect(page.getByText(/^Snoozed until \d{1,2} \w{3} \d{4}$/)).toBeVisible();
     await expect(page.locator("[data-counts]").getByText("1 snoozed", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Undo", exact: true }).click();
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     await expect(page.locator(`[data-alert-row="${key}"]`)).toHaveCount(1);
   });
 
   test("assigning a member shows their name on the row, and Unassign takes it off", async ({ page }) => {
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     const key = await rows(page).first().getAttribute("data-alert-row");
     const row = () => page.locator(`[data-alert-row="${key}"]`);
     await openAction(page, row(), "Assign");
@@ -122,7 +134,7 @@ test.describe("alerts", () => {
   test("a viewer can open an alert but has no Snooze or Assign", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     await expect(rows(page).first().getByRole("link", { name: "Open", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Snooze", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Assign", exact: true })).toHaveCount(0);
@@ -131,7 +143,7 @@ test.describe("alerts", () => {
 
   test("fits the screen: no sideways scroll, rows are cards with an overflow menu, targets of 44 px or more on a phone", async ({ page }) => {
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(14);
+    await expect(rows(page)).toHaveCount(15);
     await noHorizontalScroll(page);
     if (!isPhone(page)) {
       await expect(page.getByRole("button", { name: "Filters", exact: true })).toHaveCount(0);
@@ -144,6 +156,17 @@ test.describe("alerts", () => {
       expect(box!.height).toBeGreaterThanOrEqual(44);
       expect(box!.width).toBeGreaterThanOrEqual(44);
     }
+    // "Show alerts" in the sheet and "Clear filters" beside the button.
+    await page.goto("/alerts?severity=critical");
+    await expect(rows(page)).toHaveCount(3);
+    const clear = page.getByRole("button", { name: "Clear filters", exact: true }).filter({ visible: true });
+    await page.getByRole("button", { name: /^Filters/ }).click();
+    const sheet = page.getByRole("dialog", { name: "Filter alerts", exact: true });
+    for (const target of [clear.first(), sheet.getByRole("button", { name: "Show alerts", exact: true })]) {
+      const box = await target.boundingBox();
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+    await sheet.getByRole("button", { name: "Show alerts", exact: true }).click();
     await page.goto("/dashboards/owner");
     await expect(page.locator('[data-block="top-alerts"]')).toBeVisible();
     await noHorizontalScroll(page);

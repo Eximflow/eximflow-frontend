@@ -385,7 +385,7 @@
       "anyone": "Bất kỳ ai",
       "me": "Tôi",
       "nobody": "Không ai",
-      "dueBefore": "Đến hạn trước",
+      "dueBefore": "Đến hạn vào hoặc trước",
       "showSnoozed": "Hiện cảnh báo đã hoãn",
       "clear": "Xóa bộ lọc",
       "show": "Hiện cảnh báo"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Báo giá thấp hơn mức biên lợi nhuận tối thiểu",
       "documents_incomplete": "Chứng từ chưa đầy đủ",
       "scrip_expiring": "Scrip sắp hết hạn",
-      "incentive_unclaimed": "Ưu đãi chưa được yêu cầu"
+      "incentive_unclaimed": "Ưu đãi chưa được yêu cầu",
+      "proceeds_caution_risk": "Tiền chưa thu về gần giới hạn của cơ quan quản lý"
     },
     "due": {
       "overdue": "{count, plural, one {Quá hạn # ngày} other {Quá hạn # ngày}}",
@@ -452,6 +453,7 @@
       "cleared": "Đã bỏ giao cảnh báo"
     },
     "gone": "Cảnh báo này không còn áp dụng",
+    "forbidden": "Vai trò của bạn không thể thay đổi cảnh báo này.",
     "empty": {
       "title": "Hiện không có gì cần chú ý",
       "filtered": "Không có cảnh báo nào khớp với các bộ lọc này"

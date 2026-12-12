@@ -385,7 +385,7 @@
       "anyone": "Chiunque",
       "me": "Io",
       "nobody": "Nessuno",
-      "dueBefore": "Scade prima del",
+      "dueBefore": "Scade entro il",
       "showSnoozed": "Mostra i posticipati",
       "clear": "Rimuovi filtri",
       "show": "Mostra gli avvisi"
@@ -409,7 +409,8 @@
       "quotation_below_margin_floor": "Preventivo sotto la soglia di margine",
       "documents_incomplete": "Documenti incompleti",
       "scrip_expiring": "Scrip in scadenza",
-      "incentive_unclaimed": "Incentivo non richiesto"
+      "incentive_unclaimed": "Incentivo non richiesto",
+      "proceeds_caution_risk": "Incassi non realizzati vicini al limite del regolatore"
     },
     "due": {
       "overdue": "{count, plural, one {# giorno di ritardo} other {# giorni di ritardo}}",
@@ -452,6 +453,7 @@
       "cleared": "Avviso non assegnato"
     },
     "gone": "Questo avviso non è più valido",
+    "forbidden": "Il tuo ruolo non può modificare questo avviso.",
     "empty": {
       "title": "Al momento nulla richiede attenzione",
       "filtered": "Nessun avviso corrisponde a questi filtri"

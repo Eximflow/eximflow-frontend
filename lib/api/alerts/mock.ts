@@ -1,6 +1,7 @@
 /**
- * Mock adapter for alerts (HOM-04): the synthetic fixture with the backend's rules. `trade:read` for every read;
- * snooze and assign also need `trade:write` (the source's write permission), and people without it get `open` only.
+ * Mock adapter for alerts (HOM-04): the synthetic fixture with the backend's rules. Each kind has its source's read and
+ * write permission (`ALERT_PERMISSIONS`): kinds the person cannot read are left out, amounts are hidden without
+ * `finance:read`, and snooze and assign need the kind's write permission (people without it get `open` only).
  * Snoozes and assignees live in module state, so a snoozed alert leaves the list and comes back on undo.
  */
 import { callOp, defineMockOp } from "@/lib/api/core/ops";
@@ -8,7 +9,7 @@ import { DAY } from "@/lib/api/core/mock";
 import "@/lib/api/members/mock"; // the workspace members the assignee must belong to (registers list_members)
 import { act, actorCan, mockActor, pageOf, problem, requirePermission } from "@/lib/api/setup/mock-kit";
 import type { AlertsApi } from "./api";
-import { alertFixtures } from "./fixtures";
+import { ALERT_PERMISSIONS, alertFixtures } from "./fixtures";
 import { SNOOZE_MAX_DAYS, SNOOZE_MIN_MS } from "./logic";
 import type { AlertCounts, AlertFilters, AlertItem, SnoozeWhen } from "./types";
 
@@ -22,12 +23,15 @@ let base: AlertItem[] | null = null;
 /** Alerts as the person sees them today: fixtures with the snoozes and assignees applied. */
 function all(): AlertItem[] {
   base ??= alertFixtures();
-  const write = actorCan("trade:write");
-  return base.map((a) => ({
-    ...a,
-    ...(overlay.get(a.key) ?? {}),
-    actions: a.actions.filter((x) => x.code === "open" || write),
-  }));
+  const money = actorCan("finance:read");
+  return base
+    .filter((a) => actorCan(ALERT_PERMISSIONS[a.kind].read))
+    .map((a) => ({
+      ...a,
+      ...(overlay.get(a.key) ?? {}),
+      amount: money ? a.amount : null,
+      actions: a.actions.filter((x) => x.code === "open" || actorCan(ALERT_PERMISSIONS[a.kind].write)),
+    }));
 }
 
 /** Back to the first-load state (tests). */
@@ -57,7 +61,7 @@ function matches(a: AlertItem, f: Partial<AlertFilters>): boolean {
   if (f.assignee === "me" && a.assignee_user_id !== mockActor().user_id) return false;
   if (f.assignee === "none" && a.assignee_user_id) return false;
   if (f.assignee && f.assignee !== "me" && f.assignee !== "none" && a.assignee_user_id !== f.assignee) return false;
-  if (f.dueBefore && !(a.due_on && a.due_on < f.dueBefore)) return false;
+  if (f.dueBefore && !(a.due_on && a.due_on <= f.dueBefore)) return false;
   return true;
 }
 
@@ -67,9 +71,11 @@ function find(key: string): AlertItem {
   return a;
 }
 
-function requireWrite(): void {
-  requirePermission("trade:read");
-  requirePermission("trade:write");
+/** The server's order: unknown alert 404, no read 403 (the list leaves such kinds out, so 404), then no write 403. */
+function findForWrite(key: string): AlertItem {
+  const a = find(key);
+  requirePermission(ALERT_PERMISSIONS[a.kind].write);
+  return a;
 }
 
 const rangeError = (detail: string) => problem(422, detail, { code: "snooze_range" });
@@ -94,8 +100,7 @@ export const alertsMock: AlertsApi = {
     }),
   snooze: (key, when: SnoozeWhen) =>
     act(() => {
-      requireWrite();
-      find(key);
+      findForWrite(key);
       const now = Date.now();
       let until: number;
       if (when.days !== undefined && when.until !== undefined) throw rangeError("Give either days or a date, not both.");
@@ -112,16 +117,14 @@ export const alertsMock: AlertsApi = {
     }),
   unsnooze: (key) =>
     act(() => {
-      requireWrite();
-      find(key);
+      findForWrite(key);
       overlay.set(key, { ...(overlay.get(key) ?? { assignee_user_id: null, assignee_name: null }), snoozed_until: null });
       return find(key);
     }),
   assign: async (key, userId) => {
     const list = userId ? await members() : [];
     return act(() => {
-      requireWrite();
-      find(key);
+      findForWrite(key);
       const prev = overlay.get(key) ?? { snoozed_until: null, assignee_user_id: null, assignee_name: null };
       if (!userId) overlay.set(key, { ...prev, assignee_user_id: null, assignee_name: null });
       else {
