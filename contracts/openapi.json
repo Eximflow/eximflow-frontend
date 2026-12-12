@@ -38530,7 +38530,9 @@
           "product_dg",
           "party_document_requirements",
           "credit_note",
-          "price_list"
+          "price_list",
+          "cost_sheet",
+          "counter_offer"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -38586,7 +38588,9 @@
               "un_number_unknown",
               "document_type_unknown",
               "amount_not_in_quote",
-              "currency_mismatch"
+              "currency_mismatch",
+              "no_quotation_line",
+              "no_short_payment"
             ],
             "title": "Reason",
             "type": "string"
@@ -149480,7 +149484,7 @@
     },
     "/api/v1/ai/drafts": {
       "post": {
-        "description": "Values come with a verbatim quote from the source (or the record they come from) and a\nconfidence; prices, customers and products come from your records, never from the source.\nFields already filled in `current` are never offered. Kind `message` writes the composer's\n`subject` (email only; `current.channel`) and `body` and never states a figure, link or\naddress the source or instruction doesn't (`unsupported_fact`). A scanned document is read\nby OCR, else from its page images (`evidence[].verified` false). 403 permission or\n`costs_hidden`, 404\nsubject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422\n`draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,\n503 `draft_deferred`.",
+        "description": "Values come with a verbatim quote from the source (or the record they come from) and a\nconfidence; prices, customers and products come from your records, never from the source.\nFields already filled in `current` are never offered. Kind `message` writes the composer's\n`subject` (email only; `current.channel`) and `body` and never states a figure, link or\naddress the source or instruction doesn't (`unsupported_fact`). A scanned document is read\nby OCR, else from its page images (`evidence[].verified` false). Each kind needs the\npermission that saves its form (`GET /ai/drafts/kinds` lists yours). 403 permission,\n`draft_kind_forbidden` or `costs_hidden`, 404\nsubject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422\n`draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,\n503 `draft_deferred`.",
         "operationId": "create_ai_draft",
         "requestBody": {
           "content": {
@@ -149570,7 +149574,7 @@
     },
     "/api/v1/ai/drafts/kinds": {
       "get": {
-        "description": "Form paths; list items are written with `*` (for example `lines.*.quantity`).",
+        "description": "Only the kinds your role may draft (a kind needs the permission that saves its form).\nForm paths; list items are written with `*` (for example `lines.*.quantity`).",
         "operationId": "list_ai_draft_kinds",
         "responses": {
           "200": {
@@ -149634,7 +149638,7 @@
     },
     "/api/v1/ai/drafts/{draft_id}/outcome": {
       "post": {
-        "description": "Only your own draft (404 `ai_draft_not_found` otherwise); 409 `draft_already_decided`;\n422 `draft_outcome_invalid` for repeated, overlapping or too many paths.",
+        "description": "Only your own draft (404 `ai_draft_not_found` otherwise); 403 `draft_kind_forbidden` when\nyour role may no longer draft its kind; 409 `draft_already_decided`;\n422 `draft_outcome_invalid` for repeated, overlapping or too many paths.",
         "operationId": "record_ai_draft_outcome",
         "parameters": [
           {

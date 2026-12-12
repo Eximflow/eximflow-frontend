@@ -236,8 +236,9 @@ export interface paths {
          *     Fields already filled in `current` are never offered. Kind `message` writes the composer's
          *     `subject` (email only; `current.channel`) and `body` and never states a figure, link or
          *     address the source or instruction doesn't (`unsupported_fact`). A scanned document is read
-         *     by OCR, else from its page images (`evidence[].verified` false). 403 permission or
-         *     `costs_hidden`, 404
+         *     by OCR, else from its page images (`evidence[].verified` false). Each kind needs the
+         *     permission that saves its form (`GET /ai/drafts/kinds` lists yours). 403 permission,
+         *     `draft_kind_forbidden` or `costs_hidden`, 404
          *     subject or source, 409 `ai_feature_disabled` / `document_not_ready`, 422
          *     `draft_source_required` / `draft_subject_unsupported` / `document_no_text` / `draft_failed`,
          *     503 `draft_deferred`.
@@ -258,7 +259,8 @@ export interface paths {
         };
         /**
          * List the forms Draft with AI can fill and their fields
-         * @description Form paths; list items are written with `*` (for example `lines.*.quantity`).
+         * @description Only the kinds your role may draft (a kind needs the permission that saves its form).
+         *     Form paths; list items are written with `*` (for example `lines.*.quantity`).
          */
         get: operations["list_ai_draft_kinds"];
         put?: never;
@@ -280,7 +282,8 @@ export interface paths {
         put?: never;
         /**
          * Record whether a drafted form was saved or discarded
-         * @description Only your own draft (404 `ai_draft_not_found` otherwise); 409 `draft_already_decided`;
+         * @description Only your own draft (404 `ai_draft_not_found` otherwise); 403 `draft_kind_forbidden` when
+         *     your role may no longer draft its kind; 409 `draft_already_decided`;
          *     422 `draft_outcome_invalid` for repeated, overlapping or too many paths.
          */
         post: operations["record_ai_draft_outcome"];
@@ -26963,7 +26966,7 @@ export interface components {
          * DraftKind
          * @enum {string}
          */
-        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "lc_application" | "registration" | "company_profile" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements" | "credit_note" | "price_list";
+        DraftKind: "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "lc_application" | "registration" | "company_profile" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements" | "credit_note" | "price_list" | "cost_sheet" | "counter_offer";
         /** DraftKindFieldRead */
         DraftKindFieldRead: {
             /** Label */
@@ -26981,7 +26984,7 @@ export interface components {
              * Reason
              * @enum {string}
              */
-            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable" | "purchase_order_required" | "purchase_order_not_priced" | "registration_type_unknown" | "registration_invalid" | "port_timezone_unknown" | "ambiguous_date" | "no_shipment_line" | "un_number_unknown" | "document_type_unknown" | "amount_not_in_quote" | "currency_mismatch";
+            reason: "not_stated" | "evidence_not_found" | "invalid_value" | "no_catalogue_match" | "no_list_price" | "tax_id_invalid" | "unsupported_fact" | "supplier_required" | "no_cost_price" | "no_valid_hs_code" | "hs_suggest_unavailable" | "purchase_order_required" | "purchase_order_not_priced" | "registration_type_unknown" | "registration_invalid" | "port_timezone_unknown" | "ambiguous_date" | "no_shipment_line" | "un_number_unknown" | "document_type_unknown" | "amount_not_in_quote" | "currency_mismatch" | "no_quotation_line" | "no_short_payment";
         };
         /** DraftRunRead */
         DraftRunRead: {
