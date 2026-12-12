@@ -938,10 +938,46 @@
       "origin_hs_code_required": "Bảng tính cần mã HS của sản phẩm. Hãy thêm mã vào sản phẩm trước.",
       "origin_agreement_not_in_force": "Hiệp định này chưa có hiệu lực vào ngày có hiệu lực từ.",
       "origin_validity_order": "Có hiệu lực đến không thể trước có hiệu lực từ.",
-      "origin_currency_invalid": "Đây không phải mã tiền tệ."
+      "origin_currency_invalid": "Đây không phải mã tiền tệ.",
+      "origin_price_basis_not_accepted": "{agreement} tính giá trị trên giá {accepted}. Hãy nhập giá theo cơ sở đó.",
+      "origin_country_not_party": "{country} không phải là bên của {agreement}.",
+      "origin_trading_parties_required": "{agreement} có hiệu lực vào các ngày khác nhau đối với từng nước. Hãy chọn nước xuất khẩu và nước nhập khẩu.",
+      "origin_party_not_in_force": "{agreement} chưa có hiệu lực đối với {country}. Không thể đề nghị ưu đãi theo hiệp định này cho giao dịch này.",
+      "origin_agreement_not_in_force_from": "{agreement} có hiệu lực từ {date}.",
+      "origin_hs_edition_changed": "Mã HS {hs_code} đã thay đổi sau {edition}, phiên bản mà quy tắc của {agreement} được viết theo, nên không thể kiểm tra tự động. Hãy nhờ nhà môi giới hải quan kiểm tra bảng này.",
+      "origin_hs_edition_changed_input": "Đầu vào {n}: mã HS {hs_code} đã thay đổi sau {edition}, phiên bản mà quy tắc của {agreement} được viết theo, nên không thể kiểm tra tự động. Hãy nhờ nhà môi giới hải quan kiểm tra bảng này."
     },
     "confirmedBy": "{name} đã xác nhận {date}",
-    "useCurrency": "Dùng {currency} cho mọi đầu vào"
+    "useCurrency": "Dùng {currency} cho mọi đầu vào",
+    "pair": {
+      "exporting": "Nước xuất khẩu",
+      "importing": "Nước nhập khẩu",
+      "choose": "Chọn một nước",
+      "chooseAgreement": "Hãy chọn hiệp định trước",
+      "validFrom": "Có hiệu lực từ",
+      "inForce": "Có hiệu lực từ {date} đối với {country}",
+      "notInForce": "{agreement} chưa có hiệu lực đối với {country}.",
+      "basisOnly": "{agreement} tính giá trị trên giá {basis}.",
+      "fobUplift": "Với giá FOB, quy tắc về giá trị chặt hơn {pct} điểm.",
+      "basisChanged": "Đã đổi cơ sở giá sang {basis} cho {agreement}.",
+      "useBasis": "Dùng {basis}",
+      "basisWord": {
+        "EXW": "giao tại xưởng",
+        "FOB": "Giao lên tàu (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Quy tắc sản phẩm của {agreement} được viết theo {edition}. Sản phẩm có mã đã thay đổi kể từ đó cần nhà môi giới hải quan kiểm tra."
+    },
+    "textile": {
+      "note": "{agreement} không cho dung sai giá trị đối với sản phẩm chương {chapter}, nên mọi đầu vào không có xuất xứ phải thay đổi {level}.",
+      "none": "Không có dung sai",
+      "level": {
+        "heading": "nhóm",
+        "subheading": "phân nhóm",
+        "chapter": "chương"
+      }
+    }
   },
   "exportControl": {
     "title": "Kiểm soát xuất khẩu",

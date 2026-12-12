@@ -938,10 +938,46 @@
       "origin_hs_code_required": "The worksheet needs the product's HS code. Add it to the product first.",
       "origin_agreement_not_in_force": "That agreement isn't in force on the valid-from date.",
       "origin_validity_order": "Valid until can't be before valid from.",
-      "origin_currency_invalid": "That isn't a currency code."
+      "origin_currency_invalid": "That isn't a currency code.",
+      "origin_price_basis_not_accepted": "{agreement} measures value on the {accepted} price. Enter the price on that basis.",
+      "origin_country_not_party": "{country} isn't a party to {agreement}.",
+      "origin_trading_parties_required": "{agreement} entered into force on different dates for different countries. Choose the exporting and importing countries.",
+      "origin_party_not_in_force": "{agreement} isn't in force for {country}. A preference can't be claimed under it for this trade.",
+      "origin_agreement_not_in_force_from": "{agreement} is in force from {date}.",
+      "origin_hs_edition_changed": "HS {hs_code} changed after {edition}, the edition {agreement}'s rules are written in, so it can't be checked automatically. Ask a customs broker to check this worksheet.",
+      "origin_hs_edition_changed_input": "Input {n}: HS {hs_code} changed after {edition}, the edition {agreement}'s rules are written in, so it can't be checked automatically. Ask a customs broker to check this worksheet."
     },
     "confirmedBy": "Confirmed {date} by {name}",
-    "useCurrency": "Use {currency} for all inputs"
+    "useCurrency": "Use {currency} for all inputs",
+    "pair": {
+      "exporting": "Exporting country",
+      "importing": "Importing country",
+      "choose": "Choose a country",
+      "chooseAgreement": "Choose an agreement first",
+      "validFrom": "Valid from",
+      "inForce": "In force from {date} for {country}",
+      "notInForce": "{agreement} isn't in force for {country}.",
+      "basisOnly": "{agreement} measures value on the {basis} price.",
+      "fobUplift": "On an FOB price the value rules are {pct} points stricter.",
+      "basisChanged": "Price basis changed to {basis} for {agreement}.",
+      "useBasis": "Use {basis}",
+      "basisWord": {
+        "EXW": "ex-works",
+        "FOB": "FOB"
+      }
+    },
+    "edition": {
+      "note": "{agreement}'s product rules are written in {edition}. Products whose code changed since then need a customs broker's check."
+    },
+    "textile": {
+      "note": "{agreement} gives chapter {chapter} products no value tolerance, so every non-originating input must change tariff {level}.",
+      "none": "No tolerance",
+      "level": {
+        "heading": "heading",
+        "subheading": "subheading",
+        "chapter": "chapter"
+      }
+    }
   },
   "exportControl": {
     "title": "Export control",

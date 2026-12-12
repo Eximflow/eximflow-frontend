@@ -938,10 +938,46 @@
       "origin_hs_code_required": "Lembar kerja memerlukan kode HS produk. Tambahkan ke produk terlebih dahulu.",
       "origin_agreement_not_in_force": "Perjanjian itu belum berlaku pada tanggal mulai berlaku.",
       "origin_validity_order": "Tanggal berlaku sampai tidak boleh sebelum tanggal berlaku mulai.",
-      "origin_currency_invalid": "Itu bukan kode mata uang."
+      "origin_currency_invalid": "Itu bukan kode mata uang.",
+      "origin_price_basis_not_accepted": "{agreement} mengukur nilai berdasarkan harga {accepted}. Masukkan harga dengan dasar itu.",
+      "origin_country_not_party": "{country} bukan pihak dalam {agreement}.",
+      "origin_trading_parties_required": "{agreement} mulai berlaku pada tanggal yang berbeda untuk tiap negara. Pilih negara pengekspor dan pengimpor.",
+      "origin_party_not_in_force": "{agreement} belum berlaku untuk {country}. Preferensi tidak dapat diklaim dengan perjanjian ini untuk perdagangan ini.",
+      "origin_agreement_not_in_force_from": "{agreement} berlaku sejak {date}.",
+      "origin_hs_edition_changed": "Kode HS {hs_code} berubah setelah {edition}, edisi tempat aturan {agreement} ditulis, sehingga tidak dapat diperiksa otomatis. Minta pengurus jasa kepabeanan memeriksa lembar kerja ini.",
+      "origin_hs_edition_changed_input": "Bahan {n}: kode HS {hs_code} berubah setelah {edition}, edisi tempat aturan {agreement} ditulis, sehingga tidak dapat diperiksa otomatis. Minta pengurus jasa kepabeanan memeriksa lembar kerja ini."
     },
     "confirmedBy": "Dikonfirmasi {date} oleh {name}",
-    "useCurrency": "Pakai {currency} untuk semua input"
+    "useCurrency": "Pakai {currency} untuk semua input",
+    "pair": {
+      "exporting": "Negara pengekspor",
+      "importing": "Negara pengimpor",
+      "choose": "Pilih negara",
+      "chooseAgreement": "Pilih perjanjian dulu",
+      "validFrom": "Berlaku dari",
+      "inForce": "Berlaku sejak {date} untuk {country}",
+      "notInForce": "{agreement} belum berlaku untuk {country}.",
+      "basisOnly": "{agreement} mengukur nilai berdasarkan harga {basis}.",
+      "fobUplift": "Pada harga FOB, aturan nilai lebih ketat {pct} poin.",
+      "basisChanged": "Dasar harga diubah ke {basis} untuk {agreement}.",
+      "useBasis": "Pakai {basis}",
+      "basisWord": {
+        "EXW": "franko pabrik",
+        "FOB": "Bebas di atas kapal (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Aturan produk {agreement} ditulis dalam {edition}. Produk yang kodenya berubah sejak itu perlu diperiksa oleh pengurus jasa kepabeanan."
+    },
+    "textile": {
+      "note": "{agreement} tidak memberi toleransi nilai untuk produk bab {chapter}, jadi setiap bahan masukan non-asal harus berubah {level}.",
+      "none": "Tanpa toleransi",
+      "level": {
+        "heading": "pos",
+        "subheading": "subpos",
+        "chapter": "bab"
+      }
+    }
   },
   "exportControl": {
     "title": "Pengendalian ekspor",
