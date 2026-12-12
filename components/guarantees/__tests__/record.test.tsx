@@ -404,7 +404,7 @@ describe("GTE-02 edit a guarantee's terms (#429)", () => {
     vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(422, "party_not_found", "We couldn't find that party in this workspace."));
     const { user, dlg } = await openEdit("BG-CUS-0001");
     await user.click(within(dlg).getByRole("combobox", { name: /^Beneficiary/ }));
-    await user.click(await screen.findByRole("option", { name: /Savannah/ }));
+    await user.click(await screen.findByRole("option", { name: /Demo Auto Parts/ }));
     await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
     const msg = await within(dlg).findByText("We couldn't find that party in this workspace.");
     expect(within(dlg).getByRole("combobox", { name: /^Beneficiary/ }).getAttribute("aria-describedby") ?? "").toContain(msg.id);
