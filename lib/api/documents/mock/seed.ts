@@ -638,11 +638,6 @@ export function buildSeed(now = Date.now()): Seed {
     const d = docs.find((x) => x.id === documentId(key))!;
     return { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position, originals, copies, page_count: d.page_count, final: !!d.locked_at };
   };
-  // set reissue: an item of a draft set whose issued document changed since (the flags follow the document)
-  const flagged = (key: string, position: number, originals: number, copies: number) => {
-    const g = GENERATED.find((x) => x.key === key);
-    return { ...item(key, position, originals, copies), out_of_date: !!g?.stale, changed_fields: g?.stale ?? [] };
-  };
   const set = (key: string, o: Omit<DocumentSet, "id" | "version" | "created_at" | "updated_at" | "archived_at">, days: number): DocumentSet => ({ ...o, id: uid(`set:${key}`), version: 2, created_at: iso(now, days), updated_at: iso(now, days + 1), archived_at: null });
   const s0409 = shipmentSpec("EXP-0409")!;
   const s0430 = shipmentSpec("EXP-0430")!;
@@ -705,7 +700,7 @@ export function buildSeed(now = Date.now()): Seed {
       },
       0,
     ),
-    // set reissue: a draft set with two issued documents whose data changed since (DOC-10 "Reissue out-of-date documents")
+    // set reissue: a draft set with two issued documents whose data changed since (the item flags are derived on read; DOC-10 "Reissue out-of-date documents")
     set(
       "0415-buyer",
       {
@@ -716,7 +711,7 @@ export function buildSeed(now = Date.now()): Seed {
         lc_id: null,
         recipient_party_id: partyId("alnoor"),
         recipient_name: PARTIES.alnoor.name,
-        items: [flagged("0415-ci", 1, 3, 1), flagged("0415-pl", 2, 1, 1), item("0415-si", 3, 0, 1)],
+        items: [item("0415-ci", 1, 3, 1), item("0415-pl", 2, 1, 1), item("0415-si", 3, 0, 1)],
         status: "draft",
         merged_document_id: null,
         merged_at: null,
