@@ -66,9 +66,10 @@ export const ALERT_PERMISSIONS: Record<AlertKind, { read: Permission; write: Per
 const dueText = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** Every kind once, severity then due date; `due_on` and `days_left` follow the workspace day. */
-export function alertFixtures(now = Date.now()): AlertItem[] {
+export function alertFixtures(now = Date.now(), caution?: AlertItem): AlertItem[] {
   const today = dayKey(now);
   return SPECS.map((s, n): AlertItem => {
+    if (caution && s.kind === caution.kind) return caution; // the countdown's own declaration (proceeds mock), so the two cannot drift
     const uuid = id(n + 1);
     const due = s.in === null ? null : addDays(today, s.in);
     const href = s.href(uuid);

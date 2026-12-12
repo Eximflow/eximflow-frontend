@@ -379,26 +379,35 @@ function putBankConfirmation(id: string, body: ProceedsBankConfirmationWrite, if
   bankStore.set(id, next);
   return { ...next };
 }
-/** The `proceeds_caution_risk` alerts the feed carries (BE #885): the text comes from the API; the link opens the countdown with the bill's drawer. */
+/**
+ * The `proceeds_caution_risk` alerts the feed carries (BE #885): the text comes from the API; the link opens the countdown with the bill's drawer.
+ * Built from the countdown seeds (bill, customer, outstanding amount), so the feed and the countdown cannot drift.
+ */
 export function cautionRiskAlerts(): AlertItem[] {
   const today = dayKey(Date.now());
-  const mk = (n: number, severity: AlertItem["severity"], severity_label: string, bill: string, days: number, customer: string): AlertItem => ({
-    key: `proceeds_caution_risk:${cdId(61, n)}`,
-    kind: "proceeds_caution_risk",
-    kind_label: "Unrealised proceeds near the regulator's limit",
-    severity,
-    severity_label,
-    title: `Proceeds of shipping bill ${bill}: further exports only against full advance payment or an irrevocable letter of credit from ${addDays(today, days)}`,
-    message: `${customer} · USD 18,355.00 not yet realised`,
-    due_on: addDays(today, days),
-    days_left: days,
-    amount: { amount: "18355.0000", currency: "USD" },
-    assignee_user_id: null,
-    assignee_name: null,
-    snoozed_until: null,
-    subject: { type: "customs_declaration", id: cdId(61, n), ref: bill, href: `/payments/realisation/countdown?declaration_id=${cdId(61, n)}` },
-    actions: [{ code: "open", label: "Open", href: `/payments/realisation/countdown?declaration_id=${cdId(61, n)}` }],
-  });
-  return [mk(1, "critical", "Critical", "4410275", 10, "Rhein Chemie Handels GmbH"), mk(2, "warning", "Warning", "4410390", 40, "Al Noor Foodstuff Trading LLC")];
+  const mk = (n: number, severity: AlertItem["severity"], severity_label: string, days: number): AlertItem => {
+    const sd = CD_SEEDS.find((x) => x.n === n)!;
+    const a = sd.amounts[0];
+    const id = cdId(61, n);
+    const href = `/payments/realisation/countdown?declaration_id=${id}`;
+    return {
+      key: `proceeds_caution_risk:customs_declaration:${id}`,
+      kind: "proceeds_caution_risk",
+      kind_label: "Unrealised proceeds near the regulator's limit",
+      severity,
+      severity_label,
+      title: `Proceeds of shipping bill ${sd.bill}: further exports only against full advance payment or an irrevocable letter of credit from ${addDays(today, days)}`,
+      message: `${sd.name} · ${a.currency} ${Number(a.outstanding).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} not yet realised`,
+      due_on: addDays(today, days),
+      days_left: days,
+      amount: { amount: a.outstanding, currency: a.currency },
+      assignee_user_id: null,
+      assignee_name: null,
+      snoozed_until: null,
+      subject: { type: "customs_declaration", id, ref: sd.bill, href },
+      actions: [{ code: "open", label: "Open", href }],
+    };
+  };
+  return [mk(1, "critical", "Critical", 10), mk(2, "warning", "Warning", 40)];
 }
 // --- end bank view

@@ -131,6 +131,18 @@ test.describe("alerts", () => {
     await expect(row().locator("[data-assignee]")).toHaveText("Unassigned");
   });
 
+  test("the proceeds caution alert shows as a warning and its link opens that bill's drawer on the countdown (#548)", async ({ page }) => {
+    await page.goto("/alerts");
+    const row = page.locator('[data-alert-row][data-kind="proceeds_caution_risk"]');
+    await expect(row).toHaveCount(1);
+    await expect(row.getByText("Unrealised proceeds near the regulator's limit", { exact: true })).toBeVisible();
+    await expect(row.locator("[data-severity-label]")).toHaveAttribute("data-tone", "warn");
+    await row.getByRole("link", { name: "Open", exact: true }).click();
+    await expect(page).toHaveURL(/\/payments\/realisation\/countdown\?declaration_id=00000000-0000-4000-8061-000000000002$/);
+    await expect(page.getByRole("dialog").getByText("Shipping bill 4410390 details", { exact: true })).toBeVisible();
+    await noHorizontalScroll(page);
+  });
+
   test("a viewer can open an alert but has no Snooze or Assign", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/alerts");

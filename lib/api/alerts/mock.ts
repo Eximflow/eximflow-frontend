@@ -20,9 +20,19 @@ interface Overlay {
 }
 let overlay = new Map<string, Overlay>();
 let base: AlertItem[] | null = null;
+/** Loads the feed once. The proceeds caution alert comes from the countdown's own fixture, imported lazily so the two domains' mocks stay in separate bundles. */
+async function load(): Promise<void> {
+  if (base) return;
+  const { cautionRiskAlerts } = await import("@/lib/api/proceeds/mock");
+  base ??= alertFixtures(Date.now(), cautionRiskAlerts().find((a) => a.severity === "warning"));
+}
+const actL = async <T,>(fn: () => T): Promise<T> => {
+  await load();
+  return act(fn);
+};
 /** Alerts as the person sees them today: fixtures with the snoozes and assignees applied. */
 function all(): AlertItem[] {
-  base ??= alertFixtures();
+  base ??= alertFixtures(); // load() fills it with the countdown's alert first; this keeps sync callers safe
   const money = actorCan("finance:read");
   return base
     .filter((a) => actorCan(ALERT_PERMISSIONS[a.kind].read))
@@ -87,19 +97,19 @@ async function members() {
 
 export const alertsMock: AlertsApi = {
   list: (filters = {}, page = {}) =>
-    act(() => {
+    actL(() => {
       requirePermission("trade:read");
       const rows = all().filter((a) => matches(a, filters));
       const shown = filters.includeSnoozed ? rows : rows.filter((a) => !snoozed(a));
       return { ...pageOf(shown, page.cursor, page.limit), counts: countsOf(rows) };
     }),
   count: () =>
-    act(() => {
+    actL(() => {
       requirePermission("trade:read");
       return countsOf(all());
     }),
   snooze: (key, when: SnoozeWhen) =>
-    act(() => {
+    actL(() => {
       findForWrite(key);
       const now = Date.now();
       let until: number;
@@ -116,14 +126,14 @@ export const alertsMock: AlertsApi = {
       return find(key);
     }),
   unsnooze: (key) =>
-    act(() => {
+    actL(() => {
       findForWrite(key);
       overlay.set(key, { ...(overlay.get(key) ?? { assignee_user_id: null, assignee_name: null }), snoozed_until: null });
       return find(key);
     }),
   assign: async (key, userId) => {
     const list = userId ? await members() : [];
-    return act(() => {
+    return actL(() => {
       findForWrite(key);
       const prev = overlay.get(key) ?? { snoozed_until: null, assignee_user_id: null, assignee_name: null };
       if (!userId) overlay.set(key, { ...prev, assignee_user_id: null, assignee_name: null });
