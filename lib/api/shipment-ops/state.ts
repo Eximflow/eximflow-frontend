@@ -49,6 +49,22 @@ export interface DocRecord {
   container_id: string | null;
   approval_id: string | null;
   created_at: string;
+  /** Mock only: set when finalised (default "proposed", a draft). */
+  status?: "proposed" | "issued";
+  /** Mock only: the source data changed after issue (default false). */
+  out_of_date?: boolean;
+}
+
+/** This shipment's drafted documents for the send-time out-of-date rule (#551): only the latest version of a document is current. */
+export function staleSourceOf(d: OpsData): import("@/lib/api/documents/mock-out-of-date").StaleSource {
+  const rows = (id: string) => d.documents.filter((x) => x.document_id === id);
+  return {
+    fact: (id) => {
+      const r = rows(id).at(-1);
+      return r ? { status: r.status ?? "proposed", out_of_date: !!r.out_of_date, is_current: true } : undefined;
+    },
+    setItems: () => [],
+  };
 }
 
 export interface OpsData {
@@ -221,7 +237,7 @@ export function generatedDocumentRead(shipmentId: string, rec: DocRecord): impor
     filename: `${rec.doc_number.replace(/\//g, "-")}.pdf`,
     mime_type: "application/pdf",
     locale: "en",
-    status: "proposed",
+    status: rec.status ?? "proposed",
     approval_id: rec.approval_id,
     approval_status: rec.approval_id ? "pending" : null,
     blocking_count: 0,
@@ -239,7 +255,7 @@ export function generatedDocumentRead(shipmentId: string, rec: DocRecord): impor
     quotation_id: null,
     issued_at: null,
     changed_fields: [],
-    out_of_date: false,
+    out_of_date: !!rec.out_of_date,
     version: 1,
     created_at: rec.created_at,
   };

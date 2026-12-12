@@ -8,6 +8,7 @@ import { applyDraft, requestAiDraft } from "@/lib/api/sales/ai-drafts";
 import { forgetQueuedContacts, quotationsApi } from "../mock";
 import { MessageStillQueuedError } from "../http";
 import { takeSalesOutboxItem } from "@/lib/api/sales/outbox";
+import { listGenerated } from "@/lib/api/documents/mock/state";
 
 const Q = (n: number) => sid("q", n);
 
@@ -384,5 +385,24 @@ describe("quotations http adapter", () => {
     await quotationsApi.saveCostSheet("q1", { apply_to_quotation: false, lines: [] }, 0);
     expect(calls[0].init.method).toBe("PUT");
     expect(new Headers(calls[0].init.headers).get("If-Match")).toBe('W/"0"');
+  });
+});
+
+describe("quotations mock: send-time out-of-date attachments (#551)", () => {
+  it("flags an attached document that is issued, current and out of date in the documents mock", async () => {
+    const stale = listGenerated({ out_of_date: true } as never, null, 200).items.find((g) => g.status === "issued")!;
+    const fresh = listGenerated({ out_of_date: false } as never, null, 200).items.find((g) => g.status === "issued")!;
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 5)], subject: "Quotation", confirm_first_contact: true, document_ids: [stale.document_id, fresh.document_id] };
+    const res = await quotationsApi.send(Q(5), await version(Q(5)), input);
+    expect(res.message!.attachments.map((a) => [a.document_id, a.out_of_date])).toEqual([
+      [stale.document_id, true],
+      [fresh.document_id, false],
+    ]);
+    expect(Object.keys(res.message!.attachments[0]).sort()).toEqual(["document_id", "document_type_code", "filename", "out_of_date"]);
+  });
+
+  it("the quotation's own document is not out of date unless the documents mock says so", async () => {
+    const res = await quotationsApi.send(Q(5), await version(Q(5)), { channel: "email", contact_ids: [sid("cc", 5)], subject: "Quotation", confirm_first_contact: true });
+    expect(res.message!.attachments.every((a) => a.out_of_date === false)).toBe(true);
   });
 });

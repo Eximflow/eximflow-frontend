@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, etagFor } from "@/lib/api/core";
 import { mockSession } from "@/lib/api/operations/mock-kit";
 import { messagesApi, resetMessagesMock } from "..";
+import { setMockDocumentGenerated } from "../mock";
 import { PARTY, SUBJECT, partiesSeed, templatesSeed } from "../seed";
 import { uid } from "@/lib/api/operations/mock-kit";
 import type { InteractionCreate, MessageCreate, MessageTemplateCreate } from "../types";
@@ -185,5 +186,30 @@ describe("interactions and composer pickers (mock adapter)", () => {
     const docs = await messagesApi.attachments({ type: "shipment", id: SUBJECT.exp0418 });
     expect(docs.map((d) => d.filename)).toContain("CI-26-0418.pdf");
     expect(docs.find((d) => d.filename === "DGD-0418-v1.pdf")?.current).toBe(false);
+  });
+});
+
+describe("send-time out-of-date attachments (#551)", () => {
+  const doc = (n: number) => uid("doc", n);
+  const keys = ["document_id", "document_type_code", "filename", "out_of_date"];
+
+  it("flags an issued, current, stale generated attachment and nothing else; the shape is AttachmentRef", async () => {
+    setMockDocumentGenerated(doc(1), { status: "issued", out_of_date: true });
+    setMockDocumentGenerated(doc(2), { status: "issued", out_of_date: false });
+    const m = await messagesApi.send(email({ document_ids: [doc(1), doc(2), doc(4)] }));
+    expect(m.attachments.map((a) => [a.document_id, a.out_of_date])).toEqual([
+      [doc(1), true],
+      [doc(2), false],
+      [doc(4), false],
+    ]);
+    for (const a of m.attachments) expect(Object.keys(a).sort()).toEqual(keys);
+  });
+
+  it("a draft generated document is not out of date; a merged set file is flagged with its stale items", async () => {
+    setMockDocumentGenerated(doc(1), { status: "proposed", out_of_date: true });
+    expect((await messagesApi.send(email({ document_ids: [doc(1)] }))).attachments[0].out_of_date).toBe(false);
+    setMockDocumentGenerated(doc(2), { status: "issued", out_of_date: true });
+    setMockDocumentGenerated(doc(4), undefined, [doc(2)]);
+    expect((await messagesApi.send(email({ document_ids: [doc(4)] }))).attachments[0].out_of_date).toBe(true);
   });
 });

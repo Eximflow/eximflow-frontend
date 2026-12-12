@@ -94,6 +94,7 @@ import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
 import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
 import { opsOf } from "@/lib/api/shipment-ops/state";
+import { outOfDateDocumentIds, type StaleSource } from "../mock-out-of-date";
 import { generatedPages, receivedPages, slotBox } from "./pages";
 import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
@@ -1976,6 +1977,18 @@ function itemFlags(i: DocumentSetItem): { out_of_date: boolean; changed_fields: 
   return { out_of_date: out, changed_fields: out ? [...row!.gen.changed_fields] : [] };
 }
 
+/** What this mock knows for the send-time out-of-date rule (#551): its generated rows, current flags and merged set files. */
+export const documentsStaleSource: StaleSource = {
+  fact(id) {
+    const row = genOfDoc(id);
+    if (!row) return undefined;
+    return { status: row.gen.status, out_of_date: !!row.gen.out_of_date, is_current: !!state.docs.find((d) => d.id === id)?.is_current };
+  },
+  setItems(id) {
+    return state.sets.filter((s) => s.merged_document_id === id).flatMap((s) => s.items.map((i) => i.document_id));
+  },
+};
+
 /**
  * `reissue_document_set`. Order here: set not found (404), If-Match missing (428) or stale (412), a set that can't change
  * (409), nothing out of date (409 `nothing_out_of_date`), then each out-of-date item (its error names `document_id`).
@@ -2150,6 +2163,7 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       throw mockError(409, `This is the first message to ${newcomers.map((c) => c.name).join(", ")}. Confirm that you want to write to them.`, { code: "first_contact_unconfirmed", contacts: newcomers.map((c) => ({ id: c.id, name: c.name })) });
     }
     for (const cid of body.recipient_contact_ids) state.contacted.add(cid);
+    const staleIds = outOfDateDocumentIds(s.merged_document_id ? [s.merged_document_id] : [], documentsStaleSource);
     const a = approval({
       action: "send_document",
       label: "Send documents",
@@ -2159,7 +2173,7 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       party_id: body.recipient_party_id,
       party_name: s.recipient_name,
       contacts: body.recipient_contact_ids,
-      payload: { document_set_id: s.id, document_id: s.merged_document_id, channel: body.channel ?? "email", note: body.note ?? null },
+      payload: { document_set_id: s.id, document_id: s.merged_document_id, channel: body.channel ?? "email", note: body.note ?? null, out_of_date_document_ids: staleIds },
       reasoning: "You asked to send this set. Nothing leaves until you approve.",
       first_contact: !Object.values(PARTIES).some((p) => partyId(p.key) === body.recipient_party_id),
     });
@@ -2177,7 +2191,7 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       contacts: body.recipient_contact_ids.map((cid) => ({ id: cid, name: contacts.find((c) => c.id === cid)?.name ?? null })),
       subject: s.name,
       body: body.note ?? "",
-      attachments: s.merged_document_id ? [{ document_id: s.merged_document_id, document_type_code: "OTHER", filename: null, out_of_date: false }] : [],
+      attachments: s.merged_document_id ? [{ document_id: s.merged_document_id, document_type_code: "OTHER", filename: null, out_of_date: staleIds.includes(s.merged_document_id) }] : [],
       template_id: null,
       whatsapp_template_name: null,
       thread_id: null,

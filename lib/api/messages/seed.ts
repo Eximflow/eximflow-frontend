@@ -168,6 +168,10 @@ export interface SeedDocument {
   size_bytes: number;
   archived: boolean;
   is_current: boolean;
+  /** A generated document's row (issued, flagged out of date): what the send-time rule reads (#551). Uploads have none. */
+  generated?: { status: string; out_of_date: boolean };
+  /** A merged document-set file: the documents merged into it. */
+  set_item_ids?: string[];
 }
 
 export function documentsSeed(): SeedDocument[] {

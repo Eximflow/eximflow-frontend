@@ -153,3 +153,17 @@ describe("reissue the out-of-date documents of a set (DOC-10)", () => {
     expect(gens.filter((g) => after.items.some((i) => i.document_id === g.document_id)).every((g) => g.status !== "issued" || !g.out_of_date)).toBe(true);
   });
 });
+
+describe("send-time out of date for a document set (#551)", () => {
+  it("a merged file carries the out-of-date items in the approval payload and flags the attachment", async () => {
+    setApiMode("mock");
+    const set = await documentsApi.documentSet(SET_ID());
+    const merged = await documentsApi.mergeDocumentSet(SET_ID());
+    expect(merged.merged_document_id).toBeTruthy();
+    const out = await documentsApi.sendDocumentSet(SET_ID(), { recipient_party_id: set.recipient_party_id!, recipient_contact_ids: ["c1"] });
+    const stale = set.items.filter((i) => i.out_of_date).map((i) => i.document_id);
+    expect(stale.length).toBeGreaterThan(0);
+    expect(out.attachments[0]).toMatchObject({ document_id: merged.merged_document_id, out_of_date: true });
+    expect([...((out as unknown as { approval: { payload: { out_of_date_document_ids: string[] } } }).approval.payload.out_of_date_document_ids)].sort()).toEqual([merged.merged_document_id!, ...stale].sort());
+  });
+});
