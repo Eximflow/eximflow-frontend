@@ -356,15 +356,14 @@
     "askMore": "Mohon tambahan",
     "paused": "AI dijeda: kredit bulan ini telah habis. Anda masih boleh bekerja secara manual.",
     "pausedFor": {
-      "allowance_exhausted": "AI dijeda: peruntukan AI bulan ini telah habis. Anda masih boleh bekerja secara manual.",
-      "credits_exhausted": "AI dijeda: kredit bulan ini telah habis. Anda masih boleh bekerja secara manual.",
+      "allowance_exhausted": "Sebahagian ciri AI dijeda: peruntukan yang termasuk bulan ini untuk ciri tersebut telah habis. Anda masih boleh bekerja secara manual.",
       "credits_cap_reached": "AI dijeda: ruang kerja anda telah mencapai had kredit bulanan. Anda masih boleh bekerja secara manual.",
       "ai_off_for_deployment": "AI dimatikan untuk pemasangan EximFlow ini. Anda masih boleh bekerja secara manual.",
       "feature_off_for_deployment": "Ciri AI ini dimatikan untuk pemasangan EximFlow ini. Anda masih boleh bekerja secara manual.",
       "ai_off_for_workspace": "AI dimatikan untuk ruang kerja ini. Anda masih boleh bekerja secara manual.",
       "feature_off_for_workspace": "Ciri AI ini dimatikan untuk ruang kerja ini. Anda masih boleh bekerja secara manual.",
-      "shadow_for_deployment": "AI dijeda: buat masa ini pemasangan EximFlow ini hanya membenarkannya memerhati dan mencadangkan. Anda masih boleh bekerja secara manual.",
-      "shadow_for_workspace": "AI dijeda: buat masa ini ruang kerja ini hanya membenarkannya memerhati dan mencadangkan. Anda masih boleh bekerja secara manual.",
+      "shadow_for_deployment": "Buat masa ini AI hanya berjalan di latar belakang; hasilnya belum dipaparkan. Anda masih boleh bekerja secara manual.",
+      "shadow_for_workspace": "Buat masa ini AI hanya berjalan di latar belakang; hasilnya belum dipaparkan. Anda masih boleh bekerja secara manual.",
       "shadow_unsupported": "AI dijeda: ciri ini belum boleh berjalan dalam mod pemerhatian sahaja. Anda masih boleh bekerja secara manual.",
       "platform_override": "AI dijeda untuk ruang kerja ini oleh pasukan EximFlow. Anda masih boleh bekerja secara manual."
     },

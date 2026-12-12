@@ -121,15 +121,15 @@ describe("credits banners", () => {
 
   // #529: one sentence per paused_reason (BE #1030); null, "on" and an unknown value keep the generic text.
   const REASON_TEXT: Record<string, string> = {
-    allowance_exhausted: "AI is paused: this month’s included AI allowance is used up. You can keep working by hand.",
+    allowance_exhausted: "Some AI features are paused: this month’s included allowance for them is used up. You can keep working by hand.",
     credits_exhausted: "AI is paused: this month’s credits are used up. You can keep working by hand.",
     credits_cap_reached: "AI is paused: your workspace has reached its monthly credit limit. You can keep working by hand.",
     ai_off_for_deployment: "AI is switched off for this EximFlow installation. You can keep working by hand.",
     feature_off_for_deployment: "This AI feature is switched off for this EximFlow installation. You can keep working by hand.",
     ai_off_for_workspace: "AI is switched off for this workspace. You can keep working by hand.",
     feature_off_for_workspace: "This AI feature is switched off for this workspace. You can keep working by hand.",
-    shadow_for_deployment: "AI is paused: this EximFlow installation only lets it watch and suggest for now. You can keep working by hand.",
-    shadow_for_workspace: "AI is paused: this workspace only lets it watch and suggest for now. You can keep working by hand.",
+    shadow_for_deployment: "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
+    shadow_for_workspace: "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
     shadow_unsupported: "AI is paused: this feature can’t run in watch-only mode yet. You can keep working by hand.",
     platform_override: "AI is paused for this workspace by the EximFlow team. You can keep working by hand.",
   };
@@ -145,6 +145,21 @@ describe("credits banners", () => {
     useStatus({ state: "exhausted", balance: "0.0000", ...(reason === undefined ? {} : { paused_reason: reason }) });
     renderBanner();
     expect((await banner()).textContent).toContain(REASON_TEXT.credits_exhausted);
+  });
+  it("the runaway cap shows the banner even when the workspace keeps running at zero", async () => {
+    useStatus({ state: "exhausted", pauses_at_zero: false, paused_reason: "credits_cap_reached" });
+    renderBanner();
+    expect((await banner()).textContent).toContain(REASON_TEXT.credits_cap_reached);
+  });
+  it("the runaway cap shows the banner while the balance is fine", async () => {
+    useStatus({ state: "ok", paused_reason: "credits_cap_reached" });
+    renderBanner();
+    expect((await banner()).textContent).toContain(REASON_TEXT.credits_cap_reached);
+  });
+  it("used up but continuing with no paused reason still shows no banner", async () => {
+    useStatus({ state: "exhausted", pauses_at_zero: false, paused_reason: null });
+    renderBanner();
+    await none();
   });
   it("the demo mock sends a reason on the paused state and none otherwise", async () => {
     registerCreditMockOps(true);

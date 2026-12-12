@@ -356,15 +356,14 @@
   "askMore": "Xin thêm",
   "paused": "AI đang tạm dừng: tín dụng của tháng này đã hết. Bạn vẫn có thể làm việc thủ công.",
   "pausedFor": {
-   "allowance_exhausted": "AI đang tạm dừng: hạn mức AI đi kèm của tháng này đã hết. Bạn vẫn có thể làm việc thủ công.",
-   "credits_exhausted": "AI đang tạm dừng: tín dụng của tháng này đã hết. Bạn vẫn có thể làm việc thủ công.",
+   "allowance_exhausted": "Một số tính năng AI đang tạm dừng: hạn mức đi kèm của tháng này cho các tính năng đó đã hết. Bạn vẫn có thể làm việc thủ công.",
    "credits_cap_reached": "AI đang tạm dừng: không gian làm việc của bạn đã đạt giới hạn tín dụng hằng tháng. Bạn vẫn có thể làm việc thủ công.",
    "ai_off_for_deployment": "AI đã bị tắt cho bản cài đặt EximFlow này. Bạn vẫn có thể làm việc thủ công.",
    "feature_off_for_deployment": "Tính năng AI này đã bị tắt cho bản cài đặt EximFlow này. Bạn vẫn có thể làm việc thủ công.",
    "ai_off_for_workspace": "AI đã bị tắt cho không gian làm việc này. Bạn vẫn có thể làm việc thủ công.",
    "feature_off_for_workspace": "Tính năng AI này đã bị tắt cho không gian làm việc này. Bạn vẫn có thể làm việc thủ công.",
-   "shadow_for_deployment": "AI đang tạm dừng: hiện bản cài đặt EximFlow này chỉ cho phép AI quan sát và đề xuất. Bạn vẫn có thể làm việc thủ công.",
-   "shadow_for_workspace": "AI đang tạm dừng: hiện không gian làm việc này chỉ cho phép AI quan sát và đề xuất. Bạn vẫn có thể làm việc thủ công.",
+   "shadow_for_deployment": "Hiện AI chỉ chạy ngầm; kết quả của AI chưa được hiển thị. Bạn vẫn có thể làm việc thủ công.",
+   "shadow_for_workspace": "Hiện AI chỉ chạy ngầm; kết quả của AI chưa được hiển thị. Bạn vẫn có thể làm việc thủ công.",
    "shadow_unsupported": "AI đang tạm dừng: tính năng này chưa thể chạy ở chế độ chỉ quan sát. Bạn vẫn có thể làm việc thủ công.",
    "platform_override": "Đội ngũ EximFlow đã tạm dừng AI cho không gian làm việc này. Bạn vẫn có thể làm việc thủ công."
   },

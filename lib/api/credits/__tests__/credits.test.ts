@@ -145,7 +145,7 @@ describe("paused reason (#529)", () => {
   const REASONS = ["allowance_exhausted", "credits_exhausted", "credits_cap_reached", "ai_off_for_deployment", "feature_off_for_deployment", "ai_off_for_workspace", "feature_off_for_workspace", "shadow_for_deployment", "shadow_for_workspace", "shadow_unsupported", "platform_override"];
   it("maps every reason to its own key; on, null and unknown have none", () => {
     expect(new Set(REASONS.map(pausedReasonKey)).size).toBe(REASONS.length);
-    for (const r of REASONS) expect(pausedReasonKey(r)).toBe(`credits.pausedFor.${r}`);
+    for (const r of REASONS) expect(pausedReasonKey(r)).toBe(r === "credits_exhausted" ? "credits.paused" : `credits.pausedFor.${r}`);
     for (const r of ["on", null, undefined, "", "brand_new"]) expect(pausedReasonKey(r)).toBeNull();
   });
   it("mock sends a reason only on the paused demo state", async () => {

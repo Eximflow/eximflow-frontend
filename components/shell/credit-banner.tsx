@@ -123,7 +123,9 @@ export function CreditBanner() {
   let text: string;
   let action: React.ReactNode = null;
   let onDismiss: (() => void) | null = null;
-  if (data?.state === "exhausted" && pauses) {
+  // The runaway cap stops AI whatever the at-zero policy says, so a credit pause reason shows the banner in any state.
+  const creditPause = data?.paused_reason === "credits_cap_reached" || data?.paused_reason === "credits_exhausted";
+  if (data && ((data.state === "exhausted" && pauses) || creditPause)) {
     tone = "block";
     text = t(pausedReasonKey(data.paused_reason) ?? "credits.paused");
     action = data.open_request ? (
