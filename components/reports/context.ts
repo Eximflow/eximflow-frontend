@@ -107,7 +107,9 @@ export function useReportLabels(
   return useMemo(() => {
     const pack = homePack ?? "_global";
     const code = (field: string, value: string) => {
-      const k = `${codeSection(reportKey, field)}.${value}`;
+      const section = codeSection(reportKey, field);
+      // Licence types are the pack's programme codes (EOU_SEZ); the catalogue keys them in lower case.
+      const k = `${section}.${section === "licenceTypes" ? value.toLowerCase() : value}`;
       if (has(k)) return tl(k);
       if (has(`status.${value}`)) return tl(`status.${value}`);
       return optionLabels[field]?.[value] ?? value;
@@ -193,8 +195,27 @@ const OK = new Set([
   "confirmed_lc",
 ]);
 
+/** The LC register's and the licences report's own states (the backend's codes), scoped so other reports' words keep their tone. */
+const SCOPED_TONES: Partial<Record<string, Record<string, Tone>>> = {
+  lc: {
+    draft_received: "warn",
+    received: "warn",
+    under_review: "warn",
+    amendment_requested: "warn",
+    application_draft: "warn",
+    applied: "warn",
+    utilized: "warn",
+    accepted: "ok",
+    issued: "ok",
+    cancelled: "block",
+  },
+  licences: { closure_applied: "warn", obligation_fulfilled: "ok" },
+};
+
 /** Tone of a status code: block can't proceed, warn needs attention, ok done; everything else is neutral. */
-export function codeTone(code: string): Tone {
+export function codeTone(code: string, reportKey?: string | null): Tone {
+  const scoped = reportKey ? SCOPED_TONES[reportKey]?.[code] : undefined;
+  if (scoped) return scoped;
   if (BLOCK.has(code)) return "block";
   if (WARN.has(code)) return "warn";
   if (OK.has(code)) return "ok";

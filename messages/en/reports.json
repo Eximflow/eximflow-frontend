@@ -187,7 +187,8 @@
       "latest_shipment": "Latest shipment",
       "expiry": "Expiry",
       "presentation_days": "Presentation days",
-      "status": "Status"
+      "status": "Status",
+      "currency": "Currency"
     },
     "sales": {
       "dimension": "Name",
@@ -196,7 +197,9 @@
       "value_base": "Value (base)",
       "previous_base": "Previous period",
       "change": "Change",
-      "share": "Share"
+      "share": "Share",
+      "last_order": "Last order",
+      "unit": "Unit"
     },
     "margin": {
       "shipment": "Shipment",
@@ -427,22 +430,29 @@
     "claimed": "Claimed",
     "sanctioned": "Sanctioned",
     "credited": "Credited",
-    "advised": "Advised",
-    "partly_utilised": "Partly drawn",
-    "fully_utilised": "Fully drawn",
     "expired": "Expired",
-    "eo_fulfilled": "Obligation met",
-    "redeemed": "Redeemed",
-    "lapsed": "Lapsed",
     "sea_fcl": "Sea, full container",
     "sea_lcl": "Sea, shared container",
     "air": "Air",
     "freight": "Freight",
     "purchase": "Purchase cost",
     "fx": "Exchange rate",
-    "duties": "Duties",
     "other": "Other",
-    "none": "No change"
+    "none": "No change",
+    "received": "Received",
+    "accepted": "Accepted",
+    "utilized": "Utilised",
+    "draft_received": "Draft received",
+    "under_review": "Under review",
+    "amendment_requested": "Amendment requested",
+    "cancelled": "Cancelled",
+    "application_draft": "Application draft",
+    "applied": "Applied to the bank",
+    "issued": "Issued",
+    "active": "Active",
+    "obligation_fulfilled": "Obligation fulfilled",
+    "closure_applied": "Closure applied",
+    "local": "Local charges"
   },
   "documents": {
     "commercial_invoice": "Commercial invoice",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU / SEZ schemes"
   },
   "buckets": {
     "current": "Not due",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "This report needs a permission your role doesn't have.",
       "pack": "This report applies to {packs} only.",
-      "packTitle": "Not used in this workspace"
+      "packTitle": "Not used in this workspace",
+      "packNone": "This report isn't available for your workspace's country."
     },
     "openRecord": "Open {ref}",
     "days": "{count, plural, one {# day} other {# days}}",
@@ -977,10 +989,13 @@
     "search": "Search the report"
   },
   "productCategories": {
-    "spices": "Spices",
     "food": "Food",
     "textiles": "Textiles",
     "chemicals": "Chemicals",
-    "engineering": "Engineering goods"
+    "engineering": "Engineering goods",
+    "agri": "Agricultural products",
+    "pharma": "Pharmaceuticals",
+    "ceramics": "Ceramics",
+    "electronics": "Electronics"
   }
 }

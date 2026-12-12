@@ -213,6 +213,9 @@ const CLOSED = new Set([
   "expired",
   "lapsed",
   "closed",
+  "obligation_fulfilled",
+  "closure_applied",
+  "cancelled",
 ]);
 
 export function ReportCell({
@@ -375,7 +378,7 @@ export function ReportCell({
       if (!STATE_COLUMNS.has(col.key))
         return <span className="text-ink-2">{labels.code(col.key, code)}</span>;
       return (
-        <StatusText tone={codeTone(code)}>
+        <StatusText tone={codeTone(code, reportKey)}>
           {labels.code(col.key, code)}
         </StatusText>
       );

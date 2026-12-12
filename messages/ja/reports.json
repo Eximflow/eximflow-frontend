@@ -187,7 +187,8 @@
       "latest_shipment": "最終船積日",
       "expiry": "有効期限",
       "presentation_days": "呈示期間（日）",
-      "status": "ステータス"
+      "status": "ステータス",
+      "currency": "通貨"
     },
     "sales": {
       "dimension": "名称",
@@ -196,7 +197,9 @@
       "value_base": "金額（基準通貨）",
       "previous_base": "前の期間",
       "change": "増減",
-      "share": "構成比"
+      "share": "構成比",
+      "last_order": "最終受注",
+      "unit": "単位"
     },
     "margin": {
       "shipment": "出荷",
@@ -427,22 +430,29 @@
     "claimed": "申請済み",
     "sanctioned": "承認済み",
     "credited": "入金済み",
-    "advised": "通知済み",
-    "partly_utilised": "一部使用",
-    "fully_utilised": "全額使用",
     "expired": "期限切れ",
-    "eo_fulfilled": "義務達成",
-    "redeemed": "償還済み",
-    "lapsed": "失効",
     "sea_fcl": "海上・FCL",
     "sea_lcl": "海上・LCL",
     "air": "航空",
     "freight": "運賃",
     "purchase": "仕入原価",
     "fx": "為替レート",
-    "duties": "関税",
     "other": "その他",
-    "none": "変更なし"
+    "none": "変更なし",
+    "received": "受領済み",
+    "accepted": "承諾済み",
+    "utilized": "使用済み",
+    "draft_received": "草案受領",
+    "under_review": "審査中",
+    "amendment_requested": "条件変更の依頼",
+    "cancelled": "取消済み",
+    "application_draft": "申請草案",
+    "applied": "銀行に申請済み",
+    "issued": "発行済み",
+    "active": "有効",
+    "obligation_fulfilled": "義務履行済み",
+    "closure_applied": "終了申請済み",
+    "local": "現地費用"
   },
   "documents": {
     "commercial_invoice": "コマーシャルインボイス",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "事前輸入許可（Advance Authorisation）",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU／SEZ制度"
   },
   "buckets": {
     "current": "期日前",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "このレポートには、お使いの役割にない権限が必要です。",
       "pack": "このレポートは{packs}のみに適用されます。",
-      "packTitle": "このワークスペースでは使用されていません"
+      "packTitle": "このワークスペースでは使用されていません",
+      "packNone": "このレポートは、ワークスペースの国では利用できません。"
     },
     "openRecord": "{ref}を開く",
     "days": "{count, plural, one {#日} other {#日}}",
@@ -977,10 +989,13 @@
     "search": "レポートを検索"
   },
   "productCategories": {
-    "spices": "スパイス",
     "food": "食品",
     "textiles": "繊維製品",
     "chemicals": "化学品",
-    "engineering": "機械製品"
+    "engineering": "機械製品",
+    "agri": "農産物",
+    "pharma": "医薬品",
+    "ceramics": "セラミックス",
+    "electronics": "電子機器"
   }
 }

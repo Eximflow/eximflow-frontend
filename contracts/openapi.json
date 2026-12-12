@@ -16299,6 +16299,86 @@
         "title": "ChannelChoice",
         "type": "object"
       },
+      "ChannelPrefs": {
+        "description": "What the member gets on the channel in this workspace (`kinds` are `OwnerAlertKind`s).",
+        "properties": {
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Kinds",
+            "type": "array"
+          },
+          "quiet_hours_end": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours End"
+          },
+          "quiet_hours_start": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours Start"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          }
+        },
+        "title": "ChannelPrefs",
+        "type": "object"
+      },
+      "ChannelRead": {
+        "properties": {
+          "address_masked": {
+            "title": "Address Masked",
+            "type": "string"
+          },
+          "channel": {
+            "$ref": "#/components/schemas/UserChannelKind"
+          },
+          "prefs": {
+            "$ref": "#/components/schemas/ChannelPrefs"
+          },
+          "suspended": {
+            "title": "Suspended",
+            "type": "boolean"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "channel",
+          "address_masked",
+          "verified",
+          "suspended",
+          "prefs"
+        ],
+        "title": "ChannelRead",
+        "type": "object"
+      },
       "ChargeBasis": {
         "enum": [
           "per_container",
@@ -83506,6 +83586,20 @@
         "title": "OwnerProfit",
         "type": "object"
       },
+      "OwnerWebhookReceipt": {
+        "description": "`processed` (at least one message stored), `duplicate`, `ignored`.",
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "OwnerWebhookReceipt",
+        "type": "object"
+      },
       "PackUsed": {
         "properties": {
           "code": {
@@ -91407,6 +91501,18 @@
             },
             "title": "Reversed Allocations",
             "type": "array"
+          },
+          "scrip_sale_uses": {
+            "items": {
+              "$ref": "#/components/schemas/ScripSaleUseRead"
+            },
+            "title": "Scrip Sale Uses",
+            "type": "array"
+          },
+          "scrip_sales_amount": {
+            "default": "0.0000",
+            "title": "Scrip Sales Amount",
+            "type": "string"
           },
           "source": {
             "$ref": "#/components/schemas/PaymentSource"
@@ -121348,6 +121454,114 @@
         "title": "ScripSaleReceiptRead",
         "type": "object"
       },
+      "ScripSaleUseRead": {
+        "description": "Money from this receipt recorded against a scrip sale (#868).",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "buyer_party_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Party Id"
+          },
+          "counterparty": {
+            "title": "Counterparty",
+            "type": "string"
+          },
+          "movement_id": {
+            "format": "uuid",
+            "title": "Movement Id",
+            "type": "string"
+          },
+          "programme_code": {
+            "title": "Programme Code",
+            "type": "string"
+          },
+          "receipt_id": {
+            "format": "uuid",
+            "title": "Receipt Id",
+            "type": "string"
+          },
+          "received_on": {
+            "format": "date",
+            "title": "Received On",
+            "type": "string"
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference"
+          },
+          "reversal_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversal Reason"
+          },
+          "reversed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversed At"
+          },
+          "scrip_archived": {
+            "title": "Scrip Archived",
+            "type": "boolean"
+          },
+          "scrip_id": {
+            "format": "uuid",
+            "title": "Scrip Id",
+            "type": "string"
+          },
+          "scrip_number": {
+            "title": "Scrip Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "receipt_id",
+          "scrip_id",
+          "scrip_number",
+          "programme_code",
+          "scrip_archived",
+          "movement_id",
+          "counterparty",
+          "buyer_party_id",
+          "amount",
+          "received_on",
+          "reference",
+          "reversed_at",
+          "reversal_reason"
+        ],
+        "title": "ScripSaleUseRead",
+        "type": "object"
+      },
       "ScripStatus": {
         "enum": [
           "active",
@@ -140298,6 +140512,14 @@
         "title": "UploadKind",
         "type": "string"
       },
+      "UserChannelKind": {
+        "description": "A personal channel a user links to their account (`user_channels.channel`).",
+        "enum": [
+          "whatsapp"
+        ],
+        "title": "UserChannelKind",
+        "type": "string"
+      },
       "UtilisationRead": {
         "properties": {
           "amount": {
@@ -143925,6 +144147,90 @@
         "title": "Weekday",
         "type": "string"
       },
+      "WhatsAppLinkCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "phone": {
+            "maxLength": 16,
+            "pattern": "^\\+[1-9][0-9]{6,14}$",
+            "title": "Phone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "title": "WhatsAppLinkCreate",
+        "type": "object"
+      },
+      "WhatsAppLinkStarted": {
+        "properties": {
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "expires_at"
+        ],
+        "title": "WhatsAppLinkStarted",
+        "type": "object"
+      },
+      "WhatsAppPreferencesUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "kinds": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Kinds",
+            "type": "array"
+          },
+          "quiet_hours_end": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours End"
+          },
+          "quiet_hours_start": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours Start"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Timezone"
+          }
+        },
+        "required": [
+          "kinds"
+        ],
+        "title": "WhatsAppPreferencesUpdate",
+        "type": "object"
+      },
       "WhatsAppTemplateRead": {
         "properties": {
           "language": {
@@ -143949,6 +144255,22 @@
           "parameters"
         ],
         "title": "WhatsAppTemplateRead",
+        "type": "object"
+      },
+      "WhatsAppVerify": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "WhatsAppVerify",
         "type": "object"
       },
       "WidgetCompare": {
@@ -204957,6 +205279,624 @@
         ],
         "x-screens": [
           "SH-07"
+        ]
+      }
+    },
+    "/api/v1/me/channels": {
+      "get": {
+        "operationId": "list_my_channels",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ChannelRead"
+                  },
+                  "title": "Response List My Channels",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "My linked channels (WhatsApp) and what I get on them",
+        "tags": [
+          "workspace"
+        ],
+        "x-problem-codes": [],
+        "x-screens": [
+          "AI-15"
+        ]
+      }
+    },
+    "/api/v1/me/channels/whatsapp": {
+      "delete": {
+        "operationId": "unlink_whatsapp",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Unlink my WhatsApp number",
+        "tags": [
+          "workspace"
+        ],
+        "x-problem-codes": [],
+        "x-screens": [
+          "AI-15"
+        ]
+      },
+      "post": {
+        "operationId": "link_whatsapp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatsAppLinkCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhatsAppLinkStarted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "owner_whatsapp_number_taken": {
+                    "summary": "The number is already linked to another account.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_number_taken"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "owner_whatsapp_unavailable": {
+                    "summary": "WhatsApp alerts are not switched on for this deployment.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_unavailable"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "link_code_rate_limited": {
+                    "summary": "Too many codes asked for in the last hour.",
+                    "value": {
+                      "details": {
+                        "code": "link_code_rate_limited"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp",
+                      "status": 429,
+                      "title": "Too many requests",
+                      "type": "https://eximflow.online/problems/rate-limited"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too many requests."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Send a one-time code to my WhatsApp number to link it",
+        "tags": [
+          "workspace"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "owner_whatsapp_number_taken",
+            "description": "The number is already linked to another account.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "owner_whatsapp_unavailable",
+            "description": "WhatsApp alerts are not switched on for this deployment.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "link_code_rate_limited",
+            "description": "Too many codes asked for in the last hour.",
+            "extensions": [],
+            "status": 429
+          }
+        ],
+        "x-screens": [
+          "AI-15"
+        ]
+      }
+    },
+    "/api/v1/me/channels/whatsapp/preferences": {
+      "put": {
+        "operationId": "set_whatsapp_preferences",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatsAppPreferencesUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "owner_whatsapp_not_linked": {
+                    "summary": "No WhatsApp number is linked to the caller.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_not_linked"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/preferences",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "owner_whatsapp_prefs_invalid": {
+                    "summary": "Unknown alert kind, unknown time zone, or quiet hours without both ends.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_prefs_invalid",
+                        "field": "timezone"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/preferences",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Choose which alerts I get on WhatsApp, and my quiet hours",
+        "tags": [
+          "workspace"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "owner_whatsapp_not_linked",
+            "description": "No WhatsApp number is linked to the caller.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "owner_whatsapp_prefs_invalid",
+            "description": "Unknown alert kind, unknown time zone, or quiet hours without both ends.",
+            "extensions": [
+              "field"
+            ],
+            "status": 422
+          }
+        ],
+        "x-screens": [
+          "AI-15"
+        ]
+      }
+    },
+    "/api/v1/me/channels/whatsapp/verify": {
+      "post": {
+        "operationId": "verify_whatsapp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WhatsAppVerify"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "owner_whatsapp_number_taken": {
+                    "summary": "The number is already linked to another account.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_number_taken"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/verify",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  },
+                  "owner_whatsapp_unavailable": {
+                    "summary": "WhatsApp alerts are not switched on for this deployment.",
+                    "value": {
+                      "details": {
+                        "code": "owner_whatsapp_unavailable"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/verify",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "link_code_expired": {
+                    "summary": "The code has expired; ask for a new one.",
+                    "value": {
+                      "details": {
+                        "code": "link_code_expired"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/verify",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  },
+                  "link_code_invalid": {
+                    "summary": "The code is wrong, or no code was asked for.",
+                    "value": {
+                      "details": {
+                        "attempts_left": 4,
+                        "code": "link_code_invalid"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/verify",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "429": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "link_code_attempts_exceeded": {
+                    "summary": "Too many wrong codes; ask for a new one.",
+                    "value": {
+                      "details": {
+                        "code": "link_code_attempts_exceeded"
+                      },
+                      "instance": "/api/v1/me/channels/whatsapp/verify",
+                      "status": 429,
+                      "title": "Too many requests",
+                      "type": "https://eximflow.online/problems/rate-limited"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Too many requests."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Confirm my WhatsApp number with the code it received",
+        "tags": [
+          "workspace"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "owner_whatsapp_number_taken",
+            "description": "The number is already linked to another account.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "owner_whatsapp_unavailable",
+            "description": "WhatsApp alerts are not switched on for this deployment.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "link_code_expired",
+            "description": "The code has expired; ask for a new one.",
+            "extensions": [],
+            "status": 422
+          },
+          {
+            "code": "link_code_invalid",
+            "description": "The code is wrong, or no code was asked for.",
+            "extensions": [
+              "attempts_left"
+            ],
+            "status": 422
+          },
+          {
+            "code": "link_code_attempts_exceeded",
+            "description": "Too many wrong codes; ask for a new one.",
+            "extensions": [],
+            "status": 429
+          }
+        ],
+        "x-screens": [
+          "AI-15"
         ]
       }
     },
@@ -272592,6 +273532,57 @@
           }
         },
         "summary": "Composio Webhook",
+        "tags": [
+          "webhooks"
+        ]
+      }
+    },
+    "/api/v1/webhooks/owner-whatsapp": {
+      "post": {
+        "operationId": "owner_whatsapp_webhook",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnerWebhookReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "summary": "Messages from members' own WhatsApp numbers (signed by the provider)",
         "tags": [
           "webhooks"
         ]

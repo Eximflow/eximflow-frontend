@@ -8,6 +8,7 @@
  */
 import type { Aggregate, ColumnSensitivity, ColumnType, ReportColumn, ReportDefinition, ReportFilterDef, ReportKey } from "./types";
 import type { PackTerm } from "@/lib/packs";
+import type { Permission } from "@/lib/permissions-map";
 
 interface ColOpts {
   agg?: Aggregate;
@@ -15,6 +16,8 @@ interface ColOpts {
   sens?: ColumnSensitivity;
   term?: PackTerm;
   options?: string[];
+  /** Code -> the backend's label for `options` (shown when the catalogue has no translation). */
+  labels?: Record<string, string>;
   pinned?: boolean;
   sortable?: boolean;
 }
@@ -30,6 +33,7 @@ function col(key: string, label: string, type: ColumnType, o: ColOpts = {}): Rep
     aggregate: o.agg ?? null,
     sensitivity: o.sens ?? null,
     ...(o.options ? { options: o.options } : {}),
+    ...(o.labels ? { option_labels: o.labels } : {}),
     ...(o.pinned ? { pinned: true } : {}),
   };
 }
@@ -47,12 +51,46 @@ export const DOC_TYPES = ["commercial_invoice", "packing_list", "certificate_of_
 export const REALISATION_STATUSES = ["open", "part_realised", "overdue", "extension_requested", "realised"] as const;
 export const INCENTIVE_STATUSES = ["not_claimed", "claimed", "sanctioned", "credited", "rejected"] as const;
 export const INCENTIVE_SCHEMES = ["rodtep", "drawback", "rosctl"] as const;
-export const LC_STATUSES = ["advised", "confirmed", "partly_utilised", "fully_utilised", "expired"] as const;
-export const LICENCE_TYPES = ["advance_authorisation", "epcg"] as const;
-export const LICENCE_STATUSES = ["open", "eo_fulfilled", "redeemed", "lapsed"] as const;
+/* P1 option sets: the backend's own codes and labels (app/core/reports.py, copy), so mock rows read like real ones. */
+export const LC_STATUS_LABELS = { draft_received: "Draft received", received: "Received", under_review: "Under review", amendment_requested: "Amendment requested", accepted: "Accepted", utilized: "Utilised", expired: "Expired", closed: "Closed", cancelled: "Cancelled", application_draft: "Application draft", applied: "Applied to the bank", issued: "Issued" } as const;
+export const LC_STATUSES = Object.keys(LC_STATUS_LABELS) as (keyof typeof LC_STATUS_LABELS)[];
+export const SALES_COMPARE_LABELS = { previous_period: "Previous period", previous_year: "Same dates last year", none: "No comparison" } as const;
+export const SALES_CATEGORY_LABELS = { chemicals: "Chemicals", pharma: "Pharmaceuticals", textiles: "Textiles", agri: "Agricultural products", food: "Food", engineering: "Engineering goods", ceramics: "Ceramics", electronics: "Electronics", other: "Other" } as const;
+export const VARIANCE_DRIVER_LABELS = { purchase: "Purchase cost", freight: "Freight", local: "Local charges", fx: "Exchange rate", other: "Other costs", none: "No variance" } as const;
+export const FREIGHT_MODE_LABELS = { sea_fcl: "Sea, full container", sea_lcl: "Sea, part container", air: "Air" } as const;
+export const LICENCE_STATUS_LABELS = { active: "Active", obligation_fulfilled: "Obligation fulfilled", closure_applied: "Closure applied", closed: "Closed", expired: "Expired" } as const;
+export const LICENCE_STATUSES = Object.keys(LICENCE_STATUS_LABELS) as (keyof typeof LICENCE_STATUS_LABELS)[];
+/** Each pack's duty-relief programmes (code -> name): the licence `type` options of a workspace on that pack. */
+export const LICENCE_PROGRAMMES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  IN: { ADVANCE_AUTHORISATION: "Advance Authorisation", EPCG: "Export Promotion Capital Goods", EOU_SEZ: "EOU / SEZ schemes" },
+  AE: { FREE_ZONE: "Free zones (e.g. JAFZA)", DUTY_SUSPENSION: "Customs duty suspension / bonded warehouses" },
+  EU: { INWARD_PROCESSING: "Inward processing", OUTWARD_PROCESSING: "Outward processing", CUSTOMS_WAREHOUSING: "Customs warehousing", END_USE: "End-use relief", TEMPORARY_ADMISSION: "Temporary admission", FREE_ZONE: "Free zones" },
+  US: { FTZ: "Foreign-Trade Zones", BONDED_WAREHOUSE: "Bonded warehouses", TIB: "Temporary importation under bond" },
+  CA: { DUTY_DEFERRAL: "Duties Relief Program (duty deferral)", EDC: "Export Distribution Centre program", EOPS: "Exporters of Processing Services program", BONDED_WAREHOUSE: "Customs bonded warehouses" },
+  MX: { IMMEX: "IMMEX (manufacturing, maquila and export services)", PROSEC: "PROSEC sectoral promotion programmes", IVA_IEPS_CERT: "Certificación IVA/IEPS", RFE: "Recinto Fiscalizado Estratégico" },
+  CN: { PROCESSING_TRADE: "Processing trade (bonded materials)", BONDED_ZONE: "Comprehensive bonded zones", FTZ: "Pilot free trade zones" },
+  VN: { PROCESSING: "Processing / export production duty exemption", EPE: "Export processing enterprises and zones", BONDED_WAREHOUSE: "Bonded warehouses" },
+  ID: { KITE: "KITE (import facility for export purposes)", BONDED_ZONE: "Kawasan Berikat (bonded zones)", KEK: "Special economic zones (KEK)", FTZ: "Free trade zones" },
+  TH: { BOI: "Board of Investment promotion", IEAT_FREE_ZONE: "IEAT free zones", BONDED_WAREHOUSE: "Bonded warehouses" },
+  BD: { BONDED_WAREHOUSE: "Bonded warehouse", EPZ: "Export processing zones / economic zones" },
+  KR: { BONDED_FACTORY: "Bonded factories", FEZ_FTZ: "Free economic / free trade zones" },
+  JP: { PROCESSING_RELIEF: "Processing-trade duty relief", BONDED_AREA: "Bonded areas (保税地域)" },
+  ZA: { SCHEDULE_4_REBATE: "Schedule 4 rebates", SEZ: "Special economic zones" },
+  KE: { EPZ: "Export processing zones", SEZ: "Special economic zones", MUB: "Manufacturing under bond", DUTY_REMISSION: "Duty remission scheme" },
+  NG: { EPZ: "Export processing zones / free zones (NEPZA)" },
+  EG: { TEMPORARY_ADMISSION: "Temporary admission", FREE_ZONE: "Free zones and SCZone" },
+  MA: { ACCELERATION_ZONE: "Industrial acceleration zones", TEMPORARY_ADMISSION: "Admission temporaire (AT/ATPA)", CUSTOMS_WAREHOUSE: "Customs warehouses" },
+};
+/** Packs with relief programmes: the ones that have the licences report. */
+export const LICENCE_PACKS: readonly string[] = Object.keys(LICENCE_PROGRAMMES);
+const ALL_LICENCE_TYPES: Record<string, string> = Object.assign({}, ...Object.values(LICENCE_PROGRAMMES));
+export const LICENCE_TYPES = Object.keys(ALL_LICENCE_TYPES);
 export const AGEING_BUCKETS = ["current", "1_30", "31_60", "61_90", "90_plus"] as const;
-export const PRODUCT_CATEGORIES = ["spices", "food", "textiles", "chemicals", "engineering"] as const;
 export const SALES_DIMENSIONS = ["product", "category", "country", "buyer", "salesperson", "month", "quarter"] as const;
+const SALES_DIMENSION_LABELS = { product: "Product", category: "Category", country: "Buyer country", buyer: "Buyer", salesperson: "Salesperson", month: "Month", quarter: "Quarter" } as const;
+
+/** The server opens the P1 money reports to either permission (`_MONEY_READ`). */
+const P1_READ: Permission[] = ["trade:read", "finance:read"];
 
 const ALL_FORMATS = ["xlsx", "csv", "pdf"] as const;
 
@@ -328,25 +366,27 @@ export const REPORTS: readonly ReportDefinition[] = [
       col("lc", "LC", "ref", { pinned: true }),
       col("buyer", "Applicant", "party"),
       col("bank", "Issuing bank", "text"),
-      col("amount", "Amount", "money", { agg: "sum" }),
-      col("utilised", "Drawn", "money", { agg: "sum" }),
-      col("balance", "Balance", "money", { agg: "sum" }),
-      col("balance_base", "Balance (base)", "money_base", { agg: "sum" }),
+      col("amount", "Amount", "money", { agg: "sum", sens: "finance" }),
+      col("utilised", "Drawn", "money", { agg: "sum", sens: "finance" }),
+      col("balance", "Balance", "money", { agg: "sum", sens: "finance" }),
+      col("balance_base", "Balance (base)", "money_base", { agg: "sum", sens: "finance" }),
       col("latest_shipment", "Latest shipment", "deadline"),
       col("expiry", "Expiry", "deadline"),
       col("presentation_days", "Presentation days", "number", { hidden: true }),
-      col("status", "Status", "status", { options: [...LC_STATUSES] }),
+      col("status", "Status", "status", { options: [...LC_STATUSES], labels: LC_STATUS_LABELS }),
+      col("currency", "Currency", "text", { hidden: true }),
     ],
     filters: [
-      flt("status", "Status", "enum", { options: [...LC_STATUSES], multiple: true }),
+      flt("status", "Status", "enum", { options: [...LC_STATUSES], option_labels: LC_STATUS_LABELS, multiple: true }),
       flt("expiry", "Expiry", "date_range"),
-      flt("buyer", "Applicant", "party", { party_role: "buyer", multiple: true }),
-      flt("currency", "Currency", "currency", { multiple: true }),
+      flt("buyer", "Applicant", "party", { party_role: "buyer" }),
+      flt("currency", "Currency", "currency"),
     ],
     group_by: [g("buyer", "Applicant"), g("bank", "Issuing bank"), g("currency", "Currency"), g("status", "Status"), g("expiry_month", "Expiry month")],
     default_group_by: null,
     default_sort: "expiry",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "bar", measure: "balance_base", dimension: "expiry_month" },
     formats: [...ALL_FORMATS],
@@ -362,23 +402,26 @@ export const REPORTS: readonly ReportDefinition[] = [
     columns: [
       col("dimension", "Name", "text", { pinned: true }),
       col("orders", "Orders", "number"),
+      col("last_order", "Last order", "date", { hidden: true }),
       col("quantity", "Quantity", "quantity", { agg: "sum" }),
-      col("value_base", "Value (base)", "money_base", { agg: "sum" }),
-      col("previous_base", "Previous period", "money_base", { agg: "sum" }),
-      col("change", "Change", "percent"),
-      col("share", "Share", "percent"),
+      col("unit", "Unit", "text", { hidden: true, sortable: false }),
+      col("value_base", "Value (base)", "money_base", { agg: "sum", sens: "finance" }),
+      col("previous_base", "Previous period", "money_base", { agg: "sum", sens: "finance" }),
+      col("change", "Change", "percent", { sens: "finance" }),
+      col("share", "Share", "percent", { sens: "finance" }),
     ],
     filters: [
       flt("period", "Period", "date_range"),
-      flt("compare", "Compare with", "enum", { options: ["previous_period", "previous_year", "none"] }),
-      flt("country", "Buyer country", "country", { multiple: true }),
-      flt("category", "Product category", "enum", { multiple: true, options: [...PRODUCT_CATEGORIES] }),
-      flt("salesperson", "Salesperson", "person", { multiple: true }),
+      flt("compare", "Compare with", "enum", { options: Object.keys(SALES_COMPARE_LABELS), option_labels: SALES_COMPARE_LABELS }),
+      flt("country", "Buyer country", "country"),
+      flt("category", "Product category", "enum", { multiple: true, options: Object.keys(SALES_CATEGORY_LABELS), option_labels: SALES_CATEGORY_LABELS }),
+      flt("salesperson", "Salesperson", "person"),
     ],
-    group_by: SALES_DIMENSIONS.map((d) => g(d, d[0].toUpperCase() + d.slice(1))),
+    group_by: SALES_DIMENSIONS.map((d) => g(d, SALES_DIMENSION_LABELS[d])),
     default_group_by: "product",
     default_sort: "-value_base",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "hbar", measure: "value_base", dimension: "dimension", top: 10 },
     formats: [...ALL_FORMATS],
@@ -394,24 +437,25 @@ export const REPORTS: readonly ReportDefinition[] = [
     columns: [
       col("shipment", "Shipment", "ref", { pinned: true }),
       col("buyer", "Buyer", "party"),
-      col("revenue_base", "Revenue", "money_base", { agg: "sum" }),
-      col("costed_cost_base", "Costed cost", "money_base", { agg: "sum", sens: "cost" }),
-      col("costed_margin", "Costed margin", "percent", { sens: "cost" }),
-      col("actual_cost_base", "Actual cost", "money_base", { agg: "sum", sens: "cost" }),
-      col("actual_margin", "Actual margin", "percent", { sens: "cost" }),
-      col("variance_base", "Variance", "money_base", { agg: "sum", sens: "cost" }),
-      col("variance_driver", "Main driver", "status", { sens: "cost", options: ["freight", "purchase", "fx", "duties", "other", "none"] }),
+      col("revenue_base", "Revenue (base)", "money_base", { agg: "sum", sens: "finance" }),
+      col("costed_cost_base", "Costed cost (base)", "money_base", { agg: "sum", sens: "cost" }),
+      col("costed_margin", "Costed margin %", "percent", { sens: "cost" }),
+      col("actual_cost_base", "Actual cost (base)", "money_base", { agg: "sum", sens: "cost" }),
+      col("actual_margin", "Actual margin %", "percent", { sens: "cost" }),
+      col("variance_base", "Variance (base)", "money_base", { agg: "sum", sens: "cost" }),
+      col("variance_driver", "Main driver", "status", { sens: "cost", options: Object.keys(VARIANCE_DRIVER_LABELS), labels: VARIANCE_DRIVER_LABELS }),
       col("etd", "ETD", "date", { hidden: true }),
     ],
     filters: [
       flt("etd", "ETD", "date_range"),
-      flt("buyer", "Buyer", "party", { party_role: "buyer", multiple: true }),
+      flt("buyer", "Buyer", "party", { party_role: "buyer" }),
       flt("below_costed", "Below costed margin", "boolean"),
     ],
     group_by: [g("buyer", "Buyer"), g("etd_month", "ETD month"), g("variance_driver", "Main driver")],
     default_group_by: null,
-    default_sort: "variance_base",
+    default_sort: "-etd",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "diverging_bar", measure: "variance_base", dimension: "shipment", top: 12 },
     formats: [...ALL_FORMATS],
@@ -419,7 +463,7 @@ export const REPORTS: readonly ReportDefinition[] = [
   {
     key: "freight",
     screen: "RPT-13",
-    title: "Freight and logistics cost",
+    title: "Freight cost",
     description: "What moving goods costs by lane, carrier and forwarder: per container, transit time and on-time rate.",
     category: "shipments",
     phase: "P1",
@@ -430,9 +474,10 @@ export const REPORTS: readonly ReportDefinition[] = [
       col("carrier", "Carrier", "text"),
       col("forwarder", "Forwarder", "text"),
       col("teu", "TEU", "number", { agg: "sum" }),
-      col("freight_base", "Freight", "money_base", { agg: "sum", sens: "cost" }),
-      col("local_base", "Local charges", "money_base", { agg: "sum", sens: "cost" }),
-      col("per_teu_base", "Per TEU", "money_base", { agg: "avg", sens: "cost" }),
+      col("freight_base", "Freight (base)", "money_base", { agg: "sum", sens: "cost" }),
+      col("local_base", "Local charges (base)", "money_base", { agg: "sum", sens: "cost" }),
+      // Not summable on the server; the mock (and the chart) average it per group.
+      col("per_teu_base", "Cost per TEU (base)", "money_base", { agg: "avg", sens: "cost" }),
       col("transit_days", "Transit days", "days", { agg: "avg" }),
       col("on_time", "On time", "boolean"),
       col("etd", "ETD", "date", { hidden: true }),
@@ -441,12 +486,13 @@ export const REPORTS: readonly ReportDefinition[] = [
       flt("etd", "ETD", "date_range"),
       flt("carrier", "Carrier", "text"),
       flt("forwarder", "Forwarder", "text"),
-      flt("mode", "Mode", "enum", { options: ["sea_fcl", "sea_lcl", "air"], multiple: true }),
+      flt("mode", "Mode", "enum", { options: Object.keys(FREIGHT_MODE_LABELS), option_labels: FREIGHT_MODE_LABELS, multiple: true }),
     ],
     group_by: [g("lane", "Lane"), g("carrier", "Carrier"), g("forwarder", "Forwarder"), g("etd_month", "ETD month")],
-    default_group_by: "lane",
-    default_sort: "-freight_base",
+    default_group_by: null,
+    default_sort: "-etd",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "hbar", measure: "per_teu_base", dimension: "lane", top: 8 },
     formats: [...ALL_FORMATS],
@@ -461,25 +507,26 @@ export const REPORTS: readonly ReportDefinition[] = [
     route: "/reports/licences",
     columns: [
       col("licence", "Licence", "ref", { pinned: true }),
-      col("type", "Type", "status", { options: [...LICENCE_TYPES] }),
+      col("type", "Type", "status", { options: [...LICENCE_TYPES], labels: ALL_LICENCE_TYPES }),
       col("issued", "Issued", "date"),
-      col("eo_required_base", "Obligation", "money_base", { agg: "sum" }),
-      col("eo_fulfilled_base", "Fulfilled", "money_base", { agg: "sum" }),
-      col("eo_balance_base", "Left to export", "money_base", { agg: "sum" }),
-      col("fulfilled", "Fulfilled %", "percent"),
-      col("eo_deadline", "Obligation ends", "deadline"),
-      col("status", "Status", "status", { options: [...LICENCE_STATUSES] }),
+      col("eo_required_base", "Obligation required (base)", "money_base", { agg: "sum", sens: "finance" }),
+      col("eo_fulfilled_base", "Obligation fulfilled (base)", "money_base", { agg: "sum", sens: "finance" }),
+      col("eo_balance_base", "Obligation left (base)", "money_base", { agg: "sum", sens: "finance" }),
+      col("fulfilled", "Fulfilled", "percent"),
+      col("eo_deadline", "Obligation deadline", "deadline"),
+      col("status", "Status", "status", { options: [...LICENCE_STATUSES], labels: LICENCE_STATUS_LABELS }),
     ],
     filters: [
-      flt("type", "Type", "enum", { options: [...LICENCE_TYPES], multiple: true }),
-      flt("status", "Status", "enum", { options: [...LICENCE_STATUSES], multiple: true }),
-      flt("eo_deadline", "Obligation ends", "date_range"),
+      flt("type", "Type", "enum", { options: [...LICENCE_TYPES], option_labels: ALL_LICENCE_TYPES, multiple: true }),
+      flt("status", "Status", "enum", { options: [...LICENCE_STATUSES], option_labels: LICENCE_STATUS_LABELS, multiple: true }),
+      flt("eo_deadline", "Obligation deadline", "date_range"),
     ],
     group_by: [g("type", "Type"), g("status", "Status")],
     default_group_by: null,
     default_sort: "eo_deadline",
     requires: ["trade:read"],
-    packs: ["IN"],
+    requires_any: P1_READ,
+    packs: null,
     chart: { kind: "meter_list", measure: "fulfilled", dimension: "licence" },
     formats: [...ALL_FORMATS],
   },

@@ -187,7 +187,8 @@
       "latest_shipment": "최종 선적일",
       "expiry": "만기",
       "presentation_days": "제시 기간(일)",
-      "status": "상태"
+      "status": "상태",
+      "currency": "통화"
     },
     "sales": {
       "dimension": "이름",
@@ -196,7 +197,9 @@
       "value_base": "금액 (기준 통화)",
       "previous_base": "직전 기간",
       "change": "변동",
-      "share": "비중"
+      "share": "비중",
+      "last_order": "최근 주문",
+      "unit": "단위"
     },
     "margin": {
       "shipment": "선적",
@@ -427,22 +430,29 @@
     "claimed": "청구됨",
     "sanctioned": "승인됨",
     "credited": "입금됨",
-    "advised": "통지됨",
-    "partly_utilised": "일부 사용",
-    "fully_utilised": "전액 사용",
     "expired": "만료됨",
-    "eo_fulfilled": "의무 이행",
-    "redeemed": "상환됨",
-    "lapsed": "실효됨",
     "sea_fcl": "해상, 완적(FCL)",
     "sea_lcl": "해상, 혼적(LCL)",
     "air": "항공",
     "freight": "운임",
     "purchase": "구매 원가",
     "fx": "환율",
-    "duties": "관세",
     "other": "기타",
-    "none": "변경 없음"
+    "none": "변경 없음",
+    "received": "수령",
+    "accepted": "수락",
+    "utilized": "사용됨",
+    "draft_received": "초안 수령",
+    "under_review": "검토 중",
+    "amendment_requested": "수정 요청",
+    "cancelled": "취소됨",
+    "application_draft": "신청 초안",
+    "applied": "은행에 신청",
+    "issued": "개설됨",
+    "active": "유효",
+    "obligation_fulfilled": "의무 이행 완료",
+    "closure_applied": "종결 신청",
+    "local": "현지 비용"
   },
   "documents": {
     "commercial_invoice": "상업송장",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "사전 수입 허가",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU / SEZ 제도"
   },
   "buckets": {
     "current": "기한 전",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "이 보고서는 현재 역할에 없는 권한이 필요합니다.",
       "pack": "이 보고서는 {packs}에서만 적용됩니다.",
-      "packTitle": "이 워크스페이스에서는 사용하지 않습니다"
+      "packTitle": "이 워크스페이스에서는 사용하지 않습니다",
+      "packNone": "이 보고서는 워크스페이스의 국가에서 사용할 수 없습니다."
     },
     "openRecord": "{ref} 열기",
     "days": "{count, plural, other {#일}}",
@@ -977,10 +989,13 @@
     "search": "보고서 검색"
   },
   "productCategories": {
-    "spices": "향신료",
     "food": "식품",
     "textiles": "섬유",
     "chemicals": "화학 제품",
-    "engineering": "기계 부품"
+    "engineering": "기계 부품",
+    "agri": "농산물",
+    "pharma": "의약품",
+    "ceramics": "세라믹",
+    "electronics": "전자제품"
   }
 }

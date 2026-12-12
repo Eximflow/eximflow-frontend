@@ -5,7 +5,7 @@
 // words them) shows under the party. Edit opens SHP-04.
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Button, IconEdit, KeyValueList, NotStated, PartyChip, Skeleton } from "@/components/ui";
+import { Button, IconEdit, KeyValueList, NotStated, PartyChip, PlaceCodeName, PortCodeName, Skeleton } from "@/components/ui";
 import { useParty } from "@/lib/api/reference";
 import { relatedHref, useShipmentPeople } from "@/lib/api/shipments";
 import { useShipLabels, useShipT } from "../i18n";
@@ -95,10 +95,10 @@ export function PartiesTab() {
             items={[
               { key: "mode", label: t("parties.mode"), value: `${L.mode(d.mode)} · ${d.is_fcl ? t("load.fcl") : t("load.lcl")}` },
               { key: "packing", label: t("parties.packing"), value: d.packing_material ? t(`packing.${d.packing_material}`) : null },
-              { key: "pol", label: t("parties.pol"), value: d.pol ? <span className="mono">{d.pol}</span> : null },
-              { key: "pod", label: t("parties.pod"), value: d.pod ? <span className="mono">{d.pod}</span> : null },
-              { key: "por", label: t("parties.placeOfReceipt"), value: d.place_of_receipt },
-              { key: "pdl", label: t("parties.placeOfDelivery"), value: d.place_of_delivery },
+              { key: "pol", label: t("parties.pol"), value: d.pol ? <PortCodeName value={d.pol} /> : null },
+              { key: "pod", label: t("parties.pod"), value: d.pod ? <PortCodeName value={d.pod} /> : null },
+              { key: "por", label: t("parties.placeOfReceipt"), value: d.place_of_receipt ? <PlaceCodeName value={d.place_of_receipt} /> : null },
+              { key: "pdl", label: t("parties.placeOfDelivery"), value: d.place_of_delivery ? <PlaceCodeName value={d.place_of_delivery} /> : null },
               { key: "notes", label: t("parties.notes"), value: d.notes ? <span className="whitespace-pre-line">{d.notes}</span> : null, wide: true },
             ]}
           />
