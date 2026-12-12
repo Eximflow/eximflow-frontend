@@ -57,8 +57,12 @@ describe("parties list and board", () => {
     const brokers = byRole.groups.find((g) => g.key === "customs_broker")!;
     expect(forwarders.items.some((p) => p.id === id("elbe-forwarding"))).toBe(true);
     expect(brokers.items.some((p) => p.id === id("elbe-forwarding"))).toBe(true);
-    expect(byRole.groups.some((g) => g.key === "bank")).toBe(false);
-    expect((await api.board("role", { show_empty: true })).groups.find((g) => g.key === "bank")?.count).toBe(0);
+    // The synthetic bank (#412) makes the Send dialog for realisation requests usable in demo mode.
+    const banks = byRole.groups.find((g) => g.key === "bank")!;
+    expect(banks.items.map((p) => p.id)).toEqual([id("sample-bank")]);
+    // A role with nobody in it only shows when empty groups are asked for.
+    expect(byRole.groups.some((g) => g.key === "certifying_body")).toBe(false);
+    expect((await api.board("role", { show_empty: true })).groups.find((g) => g.key === "certifying_body")?.count).toBe(0);
     const byStatus = await api.board("status", {});
     expect(byStatus.groups.map((g) => g.key)).toEqual(["active", "inactive"]);
     const byCountry = await api.board("country", {});
