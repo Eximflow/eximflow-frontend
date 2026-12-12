@@ -22,6 +22,20 @@ export function resetOnboardingImportMock(): void {
 }
 onMockReset(resetOnboardingImportMock);
 
+/** Demos and e2e runs read PDFs with `ef_mock_oi_ai=on` (the feature starts off, like the deployment). */
+function readerForcedOn(): boolean {
+  return typeof document !== "undefined" && /(?:^|; )ef_mock_oi_ai=on/.test(document.cookie);
+}
+
+/** The kind of document a mock PDF "reads" as, from its name (the real reading looks at the pages). */
+export function mockDocTypeOf(filename: string): string {
+  if (/proforma|^pi[-_ .]/i.test(filename)) return "proforma_invoice";
+  if (/packing|^pl[-_ .]/i.test(filename)) return "packing_list";
+  if (/quot/i.test(filename)) return "quotation";
+  if (/origin|^coo[-_ .]/i.test(filename)) return "certificate_of_origin";
+  return "commercial_invoice";
+}
+
 const noCounts = (): ProposalCounts => ({ proposed: 0, created: 0, linked: 0, rejected: 0 });
 
 function find(id: string): MockBatch {
@@ -35,6 +49,7 @@ function read(b: MockBatch): OnboardingImport {
   const files = b.files.map((f) => f.file);
   const count = (s: OnboardingFile["status"]) => files.filter((f) => f.status === s).length;
   const feature = mockAiFeatures().features.find((f) => f.key === "onboarding_import");
+  const reading_on = readerForcedOn() || !!feature?.enabled;
   // Like the backend: only kinds that have something to review are listed.
   const byKind: Partial<Record<(typeof PROPOSAL_KINDS)[number], ProposalCounts>> = {};
   for (const f of b.files) {
@@ -57,7 +72,7 @@ function read(b: MockBatch): OnboardingImport {
     home_country: "IN",
     budget_usd: "5.0000",
     cost_usd: "0.0000",
-    ai: { enabled: !!feature?.enabled, reason: feature?.reason ?? "feature_off_for_deployment" },
+    ai: { enabled: reading_on, reason: reading_on ? "on" : (feature?.reason ?? "feature_off_for_deployment") },
     summary: {},
     created_at: b.created_at,
     created_by: null,
@@ -85,7 +100,8 @@ function advance(b: MockBatch): void {
     }
     if (!ai) return { ...s, file: { ...f, ...done, status: "needs_manual", reason: "ai_off", message: REASON_MESSAGES.ai_off } };
     const total = Object.values(s.kinds).reduce((a, n) => a + (n ?? 0), 0);
-    return { ...s, file: { ...f, ...done, status: "read", doc_type: "commercial_invoice", proposals_count: total || 1, facts: { doc_type: "commercial_invoice", currency: "USD", incoterm: "FOB" } } };
+    const doc_type = mockDocTypeOf(f.filename);
+    return { ...s, file: { ...f, ...done, status: "read", doc_type, page_count: f.page_count ?? 1, proposals_count: total || 1, facts: { doc_type, currency: "USD", incoterm: "FOB" } } };
   });
 }
 
@@ -123,6 +139,11 @@ export const onboardingImportMock = {
     batches = [b, ...batches];
     if (typeof key === "string") created.set(key, b.id);
     return respond(read(b));
+  },
+  /** The batch's file rows as they are now, without advancing the reading (what the candidates are picked from). */
+  currentFiles: (id: string) => {
+    requirePermission("master:write");
+    return find(id).files.map((s) => s.file);
   },
   /** Advances reading: every call is one poll. */
   files: (id: string, query?: { status?: string | null; cursor?: string | null; limit?: number | null }) => {
