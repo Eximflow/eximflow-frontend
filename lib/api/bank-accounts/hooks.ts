@@ -7,6 +7,7 @@ import { ALL } from "@/lib/api/setup/adapter";
 import { mapListData, removeFrom, useSetupMutation } from "@/lib/api/setup/query";
 import type { BankAccountQuery } from "./api";
 import { bankAccountsApi } from "./index";
+import type { RefundStatusUpdate } from "./refund";
 import { withDefault, type BankAccount, type BankAccountCreate, type BankAccountUpdate } from "./logic";
 
 export const bankAccountKeys = {
@@ -65,3 +66,22 @@ export function useArchiveBankAccount() {
     invalidate: () => [bankAccountKeys.all],
   });
 }
+
+// --- #366 refund account status (SET-04, INC-04)
+export const refundRuleKeys = {
+  list: (entityId?: string) => opKey("list_refund_account_rules", { query: entityId ? { entity_id: entityId } : undefined }),
+};
+
+/** The entity's refund-account rules; empty when its country has none (then the screens show nothing). */
+export function useRefundAccountRules(options: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: refundRuleKeys.list(), queryFn: () => bankAccountsApi().refundRules(), enabled: options.enabled, staleTime: 5 * 60_000 });
+}
+
+/** Record what the person saw on the portal. Refetches the accounts, and the claims (a not-validated account blocks them). */
+export function useSetRefundStatus() {
+  return useSetupMutation({
+    mutationFn: ({ account, body }: { account: BankAccount; body: RefundStatusUpdate }) => bankAccountsApi().setRefundStatus(account.id, body, etagOf(account)),
+    invalidate: () => [bankAccountKeys.all, ["incentives"]],
+  });
+}
+// --- end #366

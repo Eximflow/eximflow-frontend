@@ -5,5 +5,6 @@ import { bankAccountsMock } from "./mock";
 
 export type * from "./api";
 export * from "./logic";
+export * from "./refund"; // #366
 export { bankAccountsHttp, bankAccountsMock };
 export const bankAccountsApi = byMode({ mock: bankAccountsMock, http: bankAccountsHttp });

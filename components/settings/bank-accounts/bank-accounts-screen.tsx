@@ -2,15 +2,16 @@
 
 // SET-04 Bank accounts: receiving accounts by currency, one default each, masked numbers unless the role may see them.
 import { useMemo, useState } from "react";
-import { currenciesWithoutDefault, maskTail, ROUTING_TYPES, type BankAccount } from "@/lib/api/bank-accounts";
-import { useArchiveBankAccount, useBankAccounts, useCreateBankAccount, useUpdateBankAccount } from "@/lib/api/bank-accounts/hooks";
+import { currenciesWithoutDefault, maskTail, ROUTING_TYPES, refundStatusReset, ruleForAccount, type BankAccount, type RefundAccountRule } from "@/lib/api/bank-accounts";
+import { useArchiveBankAccount, useBankAccounts, useCreateBankAccount, useRefundAccountRules, useUpdateBankAccount } from "@/lib/api/bank-accounts/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
-import { ErrorPanel, SectionDrawer, ListEmpty } from "@/components/patterns";
-import { Button, Callout, ConfirmDialog, DropdownMenu, Flag, Pill, IconButton } from "@/components/ui";
+import { DateText, ErrorPanel, SectionDrawer, ListEmpty } from "@/components/patterns";
+import { Button, Callout, ConfirmDialog, DropdownMenu, Flag, Pill, IconButton, useToast } from "@/components/ui";
 import { IconPlus, IconMore, IconEye, IconEyeOff, IconLock } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 import { bankBody, bankInitial, useBankFields } from "./fields";
+import { RefundStatusDialog } from "./refund-status-dialog"; // #366
 
 export function BankAccountsScreen() {
   const { t } = useSettingsT();
@@ -26,6 +27,11 @@ export function BankAccountsScreen() {
   const fields = useBankFields();
   const [editing, setEditing] = useState<BankAccount | "new" | null>(null);
   const [archiving, setArchiving] = useState<BankAccount | null>(null);
+  // --- #366 refund account status: nothing shows in a country whose pack has no such rule
+  const rules = useRefundAccountRules().data ?? [];
+  const toast = useToast();
+  const [refunding, setRefunding] = useState<BankAccount | null>(null);
+  // --- end #366
 
   const accounts = useMemo(() => q.data ?? [], [q.data]);
   const byCurrency = useMemo(() => {
@@ -70,6 +76,8 @@ export function BankAccountsScreen() {
                 canWrite={canWrite}
                 canReveal={canReveal}
                 onEdit={() => setEditing(a)}
+                rule={ruleForAccount(rules, a)} // #366
+                onRefund={() => setRefunding(a)} // #366
                 onArchive={() => setArchiving(a)}
                 onDefault={() => run(() => update.mutateAsync({ account: a, patch: { is_default: true } }), { success: t("bank.nowDefault", { name: a.label, currency: a.currency }) })}
               />
@@ -93,9 +101,14 @@ export function BankAccountsScreen() {
             const body = bankBody({ ...v, iban: v.iban || (r.masked ? r.iban : null), account_number: v.account_number || (r.masked ? r.account_number : null) });
             const patch = Object.fromEntries(Object.entries(body).filter(([k, val]) => (r as unknown as Record<string, unknown>)[k] !== val && !(r.masked && (k === "iban" || k === "account_number")) && k !== "country"));
             await update.mutateAsync({ account: r, patch });
+            // #366: editing the identifying details sends a checked refund status back to "registered"; say so.
+            if (refundStatusReset(r, (await q.refetch()).data?.find((x) => x.id === r.id) ?? r)) toast(t("bank.refund.recheck", { name: r.label }), { tone: "warn" });
           } else await create.mutateAsync(bankBody(v));
         }}
       />
+      {/* #366 */}
+      {refunding && ruleForAccount(rules, refunding) && <RefundStatusDialog key={refunding.id} account={refunding} rule={ruleForAccount(rules, refunding)!} onClose={() => setRefunding(null)} />}
+      {/* end #366 */}
       <ConfirmDialog
         open={!!archiving}
         onClose={() => setArchiving(null)}
@@ -114,7 +127,7 @@ export function BankAccountsScreen() {
   );
 }
 
-function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void }) {
+function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault, rule, onRefund }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void; rule?: RefundAccountRule | null; onRefund?: () => void }) {
   const { t, tx } = useSettingsT();
   const [shown, setShown] = useState(false);
   const number = a.iban ?? a.account_number;
@@ -192,7 +205,33 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
           </>
         )}
       </dl>
+      {/* #366 refund account status: only for an account the pack's refund rule applies to */}
+      {rule && !a.archived_at && <RefundStatusRow account={a} rule={rule} canWrite={canWrite} onRefund={onRefund} />}
+      {/* end #366 */}
       {a.is_default && <p className="m-0 mt-auto text-[12px] text-ink-4">{t("bank.printsOn", { currency: a.currency })}</p>}
     </Panel>
   );
 }
+
+// --- #366
+const REFUND_TONE = { none: "neutral", registered: "neutral", validated: "ok", not_validated: "block" } as const;
+
+function RefundStatusRow({ account: a, rule, canWrite, onRefund }: { account: BankAccount; rule: RefundAccountRule; canWrite: boolean; onRefund?: () => void }) {
+  const { t } = useSettingsT();
+  const status = a.refund_account_status;
+  const label = status === "none" ? t("bank.refund.chip.none", { label: rule.label }) : t(`bank.refund.chip.${status}` as "bank.refund.chip.validated");
+  return (
+    <div data-testid="refund-status" className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+      <Pill tone={REFUND_TONE[status]} className="h-auto min-h-5 whitespace-normal py-0.5 text-start">
+        {label}
+      </Pill>
+      {(status === "validated" || status === "not_validated") && a.refund_account_checked_on && <span className="text-[12px] text-ink-4">{t("bank.refund.checkedOn")} <DateText value={a.refund_account_checked_on} /></span>}
+      {canWrite && (
+        <Button variant="ghost" size="sm" onClick={onRefund} aria-label={t("bank.refund.actionFor", { name: a.label })}>
+          {t("bank.refund.action")}
+        </Button>
+      )}
+    </div>
+  );
+}
+// --- end #366
