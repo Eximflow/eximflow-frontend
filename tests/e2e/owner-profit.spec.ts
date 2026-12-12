@@ -41,7 +41,7 @@ test.describe("owner dashboard: shipment profit", () => {
 
   test("a best-shipment link opens that shipment's money tab", async ({ page }) => {
     await page.goto("/dashboards/owner");
-    const link = card(page).getByRole("link", { name: /EXP-0418/ });
+    const link = card(page).locator('[data-profit-list="best"]').getByRole("link", { name: /EXP-0418/ });
     await expect(link).toHaveAttribute("href", /^\/shipments\/[^/]+\/money$/);
     await link.click();
     await expect(page).toHaveURL(/\/shipments\/[^/]+\/money$/);
