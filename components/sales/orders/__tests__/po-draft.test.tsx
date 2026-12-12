@@ -122,6 +122,18 @@ describe("Attach buyer PO draft", () => {
     expect(seen[0].subject).toEqual({ type: "party", id: so.customer_id });
   });
 
+  it("a 403 draft_kind_forbidden shows the sentence, hides the button and leaves the form alone (the kinds list gates it, not trade:write)", async () => {
+    defineMockOp("create_ai_draft", () => {
+      throw mockError(403, "Your role can't fill this form.", { code: "draft_kind_forbidden" }, "Forbidden");
+    });
+    render(<AttachPoDialog open onClose={vi.fn()} so={so} />, { wrapper: Providers });
+    const source = await draftFromText();
+    expect(await within(source).findByRole("alert")).toHaveTextContent("Your role can't fill this form.");
+    expect(within(source).getByRole("button", { name: /^Draft$/ })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
+    expect(screen.getByRole("textbox", { name: /Buyer PO/ })).toHaveValue("");
+  });
+
   it("ac4_gating_and_errors", async () => {
     setMockWorkspaceAi(false);
     const off = render(<AttachPoDialog open onClose={vi.fn()} so={so} />, { wrapper: Providers });

@@ -1,9 +1,9 @@
 /**
  * Goods receipts, stock, lots, allocations, inspections and certificates of analysis (GRN-01, STK-01…03,
- * QC-01, QC-02). Lot and stock reads are the backend's schema types; receipts, inspections and the write
+ * QC-01, QC-02). Receipts, lots and stock reads are the backend's schema types; inspections and the lot write
  * bodies are still hand-written and MOCK (follow-up tickets move them). Quantities are decimal strings with a unit.
  */
-import type { Schema } from "@/lib/api/core/typed";
+import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
 export interface Warehouse {
   id: string;
@@ -15,65 +15,25 @@ export interface Warehouse {
   city: string;
 }
 
-export type GoodsReceiptStatus = "posted" | "reversed";
+export type GoodsReceiptStatus = Schema<"GoodsReceiptStatus">;
 
-export interface GoodsReceiptLine {
-  id: string;
-  purchase_order_line_id: string;
-  product_id: string;
-  sku: string;
-  product_name: string;
-  unit: string;
-  received_qty: string;
-  accepted_qty: string;
-  rejected_qty: string;
-  rejection_reason: string | null;
-  /** The lot the accepted quantity went into (null when nothing was accepted). */
-  lot_id: string | null;
-  lot_no: string | null;
-  batch_no: string | null;
-  mfg_date: string | null;
-  expiry_date: string | null;
-}
+/** Goods receipts are the backend's shapes (ADR 0139). List rows (`GoodsReceipt`) have no lines; the detail has. */
+export type GoodsReceipt = Schema<"GoodsReceiptRead">;
+export type GoodsReceiptDetail = Schema<"GoodsReceiptDetail">;
+export type GoodsReceiptLine = Schema<"GoodsReceiptLineRead">;
+export type GoodsReceiptCreate = Schema<"GoodsReceiptCreate">;
+export type GoodsReceiptUpdate = Schema<"GoodsReceiptUpdate">;
 
-export interface GoodsReceipt {
-  id: string;
-  ref: string;
-  purchase_order_id: string;
-  purchase_order_ref: string;
-  supplier_id: string;
-  supplier_name: string;
-  warehouse_id: string;
-  warehouse_name: string;
-  received_on: string;
-  status: GoodsReceiptStatus;
-  reversal_reason: string | null;
-  notes: string | null;
-  lines: GoodsReceiptLine[];
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface GoodsReceiptLineIn {
+/** One line of the Receive goods form (flat; `toReceiptCreate` builds the backend body). The backend numbers the lots. */
+export interface ReceiptLineForm {
   purchase_order_line_id: string;
   received_qty: string;
   accepted_qty: string;
   rejected_qty: string;
   rejection_reason?: string | null;
-  /** Generated from the receipt when left empty. */
-  lot_no?: string | null;
   batch_no?: string | null;
   mfg_date?: string | null;
   expiry_date?: string | null;
-}
-
-export interface GoodsReceiptCreate {
-  purchase_order_id: string;
-  warehouse_id: string;
-  received_on: string;
-  notes?: string | null;
-  lines: GoodsReceiptLineIn[];
 }
 
 export type QcStatus = "pending" | "passed" | "failed" | "on_hold";
@@ -185,10 +145,5 @@ export interface StockQuery {
   limit?: number | null;
 }
 
-export interface ReceiptQuery {
-  purchase_order_id?: string | null;
-  warehouse_id?: string | null;
-  status?: GoodsReceiptStatus | null;
-  cursor?: string | null;
-  limit?: number | null;
-}
+/** `GET /goods-receipts` query: purchase_order_id, supplier_id, status (array), q, cursor, limit. */
+export type ReceiptQuery = QueryOf<"/goods-receipts">;

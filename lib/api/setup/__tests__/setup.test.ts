@@ -21,7 +21,6 @@ const OWNED_ELSEWHERE: readonly OperationId[] = [
 const SECURITY = "kushalninjatech/eximflow-frontend#24";
 const DRIVES = "kushalninjatech/eximflow-frontend#151";
 const RESIDENCY = "kushalninjatech/eximflow-frontend#36";
-const BANK_TARIFF = "Eximflow/eximflow-frontend#354";
 /** No frontend ticket owns the domain yet. */
 const UNTRACKED = "UNTRACKED";
 
@@ -69,6 +68,10 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   set_accounting_mappings: UNTRACKED,
   sync_tally_now: UNTRACKED,
   upload_onboarding_files: UNTRACKED,
+  // TODO(sync): BE #266 bank statement CSV column rule per account: no screen or mock yet
+  set_bank_account_statement_rule: UNTRACKED,
+  preview_bank_account_statement_rule: UNTRACKED,
+  delete_bank_account_statement_rule: UNTRACKED,
   // drives (connect, browse, update)
   browse_drive: DRIVES,
   connect_drive: DRIVES,
@@ -77,13 +80,6 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   update_drive: DRIVES,
   // data residency
   get_country_pack_residency: RESIDENCY,
-  // SET-04 agreed bank charge tariff per account (bank charges above tariff)
-  list_charge_tariffs: BANK_TARIFF,
-  create_charge_tariff: BANK_TARIFF,
-  archive_charge_tariff: BANK_TARIFF,
-  // TODO(sync): BE #880 ICEGATE refund-account validation status: no screen or mock yet
-  list_refund_account_rules: UNTRACKED,
-  set_bank_account_refund_status: UNTRACKED,
 };
 
 function screenTagged(): OperationId[] {

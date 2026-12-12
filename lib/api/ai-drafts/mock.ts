@@ -3,17 +3,51 @@
  * `record_ai_draft_outcome`): synthetic, backend-shaped data and the backend's 403/404/409/422 rules.
  */
 import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
+import type { Schema } from "@/lib/api/core/typed";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
-import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
+import { mockActor, requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { addDays, dayKey } from "@/lib/dates";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements";
+type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "credit_note" | "price_list" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements";
+
+/**
+ * The permission that saves each kind's form, and so the one that drafts it (backend #879, `KindSpec.permission`).
+ * Every backend kind is here, not only the ones this mock drafts. Mock mode and tests only: the screens never read it.
+ */
+export const DRAFT_KIND_PERMISSION: Record<Schema<"DraftKind">, string> = {
+  quotation: "trade:write",
+  message: "trade:write",
+  sales_order: "trade:write",
+  purchase_order: "trade:write",
+  shipment_booking: "trade:write",
+  packing_list: "trade:write",
+  cost_sheet: "trade:write",
+  counter_offer: "trade:write",
+  party: "master:write",
+  contact: "master:write",
+  product: "master:write",
+  product_dg: "master:write",
+  party_document_requirements: "master:write",
+  price_list: "master:write",
+  credit_note: "finance:write",
+  lc_application: "finance:write",
+  registration: "settings:manage",
+  company_profile: "settings:manage",
+};
+/** The routes' gate: any one of these may ask for the list and draft (some kind). Keep in step with `DRAFT_PERMISSIONS` in form-drafts.ts (not imported: form-drafts.ts imports this file). */
+const ANY_DRAFT_PERMISSION = ["trade:write", "finance:write", "master:write", "settings:manage"];
 
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
 type Evidence = Field["evidence"][number];
+
+// The price list fixture's catalogue ids, written out so this file does not import the products fixtures (they would load with every
+// Draft with AI page). They equal pid(4) and pid(5) of lib/api/products/fixtures.ts: a test holds them to that. The backend sets a
+// product line's `display` to the product name only.
+export const PRICE_LIST_PRODUCT_1 = "00000011-0000-7000-8000-000000000004";
+export const PRICE_LIST_PRODUCT_2 = "00000011-0000-7000-8000-000000000005";
 
 const KINDS: OpResult<"list_ai_draft_kinds"> = [
   {
@@ -160,6 +194,36 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
     ],
   },
   // --- end 260
+  // --- 365 credit_note (the invoice note dialog) and price_list (the editor's header and lines)
+  {
+    kind: "credit_note",
+    label: "Credit or debit note",
+    fields: [
+      { path: "kind", label: "Kind" },
+      { path: "amount", label: "Amount" },
+      { path: "tax_amount", label: "Tax amount" },
+      { path: "reason", label: "Reason" },
+      { path: "note_date", label: "Note date" },
+    ],
+  },
+  {
+    kind: "price_list",
+    label: "Price list",
+    fields: [
+      { path: "name", label: "Name" },
+      { path: "currency", label: "Currency" },
+      { path: "incoterm", label: "Incoterm" },
+      { path: "incoterm_place", label: "Named place" },
+      { path: "valid_from", label: "Valid from" },
+      { path: "valid_to", label: "Valid to" },
+      { path: "lines.*.product_id", label: "Product" },
+      { path: "lines.*.description", label: "Description" },
+      { path: "lines.*.unit", label: "Unit" },
+      { path: "lines.*.moq", label: "Minimum order" },
+      { path: "lines.*.unit_price", label: "Unit price" },
+    ],
+  },
+  // --- end 365
   // --- 261 shipment_booking, packing_list, product_dg, party_document_requirements (the totals, marine pollutant, level, stage, provider and conditions are never offered)
   {
     kind: "shipment_booking",
@@ -345,6 +409,38 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     missing: [{ path: "valid_to", label: "Valid to", reason: "not_stated" }],
   },
   // --- end 260
+  // --- 365 an amount read from the source is `from_source` and its confidence is capped at 0.7 (backend AMOUNT_CONFIDENCE_CAP):
+  // it is never pre-ticked. The kind and the date are not amounts.
+  credit_note: {
+    fields: [
+      f("kind", "Kind", "credit", 0.95, "CREDIT NOTE", { display: "Credit note" }),
+      f("amount", "Amount", "1240.50", 0.7, "Credit amount: 1,240.50", { from_source: true }),
+      f("tax_amount", "Tax amount", "198.00", 0.7, "of which tax 198.00", { from_source: true }),
+      f("reason", "Reason", "Short shipment: 2 cartons not received", 0.9, "2 cartons not received"),
+      f("note_date", "Note date", addDays(dayKey(Date.now()), -2), 0.88, "Date: two days ago"),
+    ],
+    missing: [],
+  },
+  price_list: {
+    fields: [
+      f("name", "Name", "Spice price list Q1", 0.95, "Spice price list Q1"),
+      f("currency", "Currency", "USD", 0.93, "All prices in USD"),
+      f("incoterm", "Incoterm", "FOB", 0.94, "FOB Mundra"),
+      f("incoterm_place", "Named place", "Mundra", 0.94, "FOB Mundra"),
+      f("valid_from", "Valid from", addDays(dayKey(Date.now()), 7), 0.85, "valid from next week"),
+      f("lines.0.product_id", "Product", PRICE_LIST_PRODUCT_1, 0.92, "Black pepper 550 GL", { display: "Black pepper 550 GL" }),
+      f("lines.0.description", "Description", "Black pepper 550 GL", 0.92, "Black pepper 550 GL"),
+      f("lines.0.unit", "Unit", "KGM", 0.9, "per kg"),
+      f("lines.0.moq", "Minimum order", "500", 0.88, "MOQ 500 kg"),
+      f("lines.0.unit_price", "Unit price", "6.20", 0.7, "6.20 / kg", { from_source: true }),
+      f("lines.1.product_id", "Product", PRICE_LIST_PRODUCT_2, 0.9, "Green cardamom 8 mm", { display: "Green cardamom 8 mm bold" }),
+      f("lines.1.description", "Description", "Green cardamom 8 mm bold", 0.9, "Green cardamom 8 mm"),
+      f("lines.1.unit", "Unit", "KGM", 0.9, "per kg"),
+      f("lines.1.unit_price", "Unit price", "24.80", 0.7, "24.80 / kg", { from_source: true }),
+    ],
+    missing: [],
+  },
+  // --- end 365
   // --- 261 synthetic. Cut-offs are UTC (the server read them in the port's zone: Nhava Sheva is +05:30). The packing rows
   // disagree with the total the source states (600 kg); the editor computes its own totals. A packing row's shipment line is
   // filled from the subject shipment by the handler (row 0 only: row 1 has none). A flash point in \u00b0F arrives converted.
@@ -408,6 +504,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
 interface Offered {
   count: number;
   decided: boolean;
+  kind: string;
 }
 const drafts = new Map<string, Offered>();
 const outcomes: { draft_id: string; status: "saved" | "discarded"; kept: string[]; changed: string[] }[] = [];
@@ -442,6 +539,10 @@ KIND_SUBJECTS.product = new Set(["document"]);
 KIND_SUBJECTS.registration = new Set(["document"]);
 KIND_SUBJECTS.company_profile = new Set();
 // --- end 260
+// --- 365 credit_note starts from the invoice or a document; a price list from a document or nothing
+KIND_SUBJECTS.credit_note = new Set(["invoice", "document", "payment"]);
+KIND_SUBJECTS.price_list = new Set(["document"]);
+// --- end 365
 // --- 261 the subject type is fixed per kind (the backend does not require one)
 KIND_SUBJECTS.shipment_booking = new Set(["shipment"]);
 KIND_SUBJECTS.packing_list = new Set(["shipment"]);
@@ -449,6 +550,18 @@ KIND_SUBJECTS.product_dg = new Set(["product"]);
 KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
 // --- end 261
 
+/** The permissions the mock caller holds that open the kinds route; none: 403 `forbidden`. */
+function requireDraftAccess(): readonly string[] {
+  const have = mockActor().permissions;
+  if (!ANY_DRAFT_PERMISSION.some((p) => have.includes(p))) requirePermission(...ANY_DRAFT_PERMISSION);
+  return have;
+}
+
+/** The backend's per-kind check (#879): the kind needs the permission that saves its form; before any read of the source. */
+function requireKind(kind: string): void {
+  const need = DRAFT_KIND_PERMISSION[kind as Schema<"DraftKind">];
+  if (!need || !requireDraftAccess().includes(need)) throw mockError(403, "Your role can't fill this form.", { code: "draft_kind_forbidden" }, "Forbidden");
+}
 
 const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
 
@@ -480,14 +593,15 @@ export function registerDraftMocks(): void {
 
 function defineHandlers(): void {
   defineMockOp("list_ai_draft_kinds", () => {
-    requirePermission("trade:write");
-    return mockResponse(KINDS);
+    const have = requireDraftAccess();
+    return mockResponse(KINDS.filter((k) => have.includes(DRAFT_KIND_PERMISSION[k.kind])));
   });
 
   defineMockOp("create_ai_draft", async ({ body }) => {
-    requirePermission("trade:write");
+    requireDraftAccess();
     requireAi("form_drafts");
     const b = body!;
+    requireKind(b.kind);
     if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     // --- 261 an unknown record is a 404, as in the backend (only the 261 kinds look their subject up)
     if (b.subject && KIND_261.has(b.kind as Kind) && !(await subjectExists(b.subject.type, b.subject.id))) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
@@ -523,17 +637,34 @@ function defineHandlers(): void {
     const line = b.kind === "packing_list" && b.subject ? (await import("@/lib/api/shipment-ops/context")).findShipmentContext(b.subject.id)?.lines[0] : undefined;
     if (line && !filled(current, "packages.0.shipment_line_id")) fields.unshift({ path: "packages.0.shipment_line_id", label: "Shipment line", value: line.id, confidence: 0.9, display: line.description, reasoning: null, from_source: false, evidence: [{ ...src.make(line.description), verified: true }] });
     // --- end 261
-    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
+    // --- 365 the backend's amount checks (#697 checks.py): a credit note amount whose number the pasted text doesn't write is left out
+    // (`amount_not_in_quote`); a price list price is left out when the person's currency differs from the sheet's (`currency_mismatch`).
+    const dropped: Missing[] = [];
+    const leaveOut = (reason: Missing["reason"], when: (x: Field) => boolean) => {
+      for (let i = fields.length - 1; i >= 0; i--) {
+        if (!when(fields[i]!)) continue;
+        const [x] = fields.splice(i, 1);
+        dropped.unshift({ path: x!.path, label: x!.label, reason });
+      }
+    };
+    if (b.kind === "credit_note" && s?.text) {
+      const written = new Set((s.text.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => Number(n.replace(/,/g, ""))));
+      leaveOut("amount_not_in_quote", (x) => (x.path === "amount" || x.path === "tax_amount") && !written.has(Number(x.value)));
+    }
+    if (b.kind === "price_list" && typeof current.currency === "string" && current.currency.trim() && current.currency.trim().toUpperCase() !== "USD") leaveOut("currency_mismatch", (x) => /^lines\.\d+\.unit_price$/.test(x.path));
+    // --- end 365
+    const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...dropped, ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
-    drafts.set(id, { count: fields.length, decided: false });
+    drafts.set(id, { count: fields.length, decided: false, kind: b.kind });
     return mockResponse({ draft_id: id, kind: b.kind, fields, missing, run: { id: newUuid(), model: "eximflow-drafts", prompt_version: `${b.kind}@1` } });
   });
 
   defineMockOp("record_ai_draft_outcome", ({ path, body }) => {
-    requirePermission("trade:write");
+    requireDraftAccess();
     const id = path!.draft_id;
     const d = drafts.get(id);
     if (!d) throw mockError(404, "That draft was not found.", { code: "ai_draft_not_found" }, "Not found");
+    requireKind(d.kind);
     if (d.decided) throw mockError(409, "This draft already has an outcome.", { code: "draft_already_decided" }, "Conflict");
     const kept = body?.kept ?? [];
     const changed = body?.changed ?? [];

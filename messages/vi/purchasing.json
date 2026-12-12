@@ -409,7 +409,8 @@
     "reverseHint": "Các lô sẽ rời kho. Không thể làm nếu đã có lô nào được giữ chỗ hoặc sử dụng.",
     "reason": "Lý do",
     "reverseConfirm": "Đảo ngược phiếu nhập kho",
-    "reversed": "Đã đảo ngược {ref}"
+    "reversed": "Đã đảo ngược {ref}",
+    "reversedBy": "Đã đảo ngược {date} · {reason}"
   },
   "grn": {
     "title": "Nhận hàng",
@@ -436,7 +437,11 @@
     "nothingIncluded": "Đánh dấu ít nhất một dòng để nhận.",
     "post": "{count, plural, other {Ghi sổ phiếu nhập kho (# dòng)}}",
     "posted": "Đã ghi sổ {ref}",
-    "postedHint": "Các lô đang chờ QC."
+    "postedHint": "Các lô đang chờ QC.",
+    "bin": "Kệ hoặc khu vực",
+    "lotAssigned": "Số lô được cấp khi bạn ghi sổ.",
+    "intro": "Số lượng chấp nhận trở thành lô trong kho; số lượng bị từ chối không bao giờ vào kho.",
+    "postedLots": "{count, plural, other {# lô đã vào kho.}}"
   },
   "grnList": {
     "title": "Phiếu nhập kho",
@@ -448,7 +453,9 @@
     "lots": "Lô",
     "status": "Trạng thái",
     "emptyTitle": "Chưa nhận hàng nào",
-    "emptyBody": "Nhận hàng theo đơn mua hàng đã phát hành; số lượng được chấp nhận sẽ thành lô."
+    "emptyBody": "Nhận hàng theo đơn mua hàng đã phát hành; số lượng được chấp nhận sẽ thành lô.",
+    "place": "Nơi để",
+    "searchRef": "Tìm số phiếu nhập hoặc mã tham chiếu giao hàng"
   },
   "stock": {
     "title": "Tồn kho",

@@ -65,6 +65,7 @@
       "useField": "Usar o {label} sugerido",
       "busy": "O rascunho está ocupado no momento. Tente novamente em alguns minutos.",
       "unverifiedNote": "Lido de uma imagem digitalizada e não encontrado no texto do documento. Confira com a fonte antes de usar.",
+      "fromSourceNote": "Um valor lido da fonte. Confira antes de salvar.",
       "missing": {
         "unsupported_fact": "Deixado de fora: mencionava um valor ou link que não está na fonte",
         "invalid_value": "Encontrado, mas não é um valor válido",
@@ -81,7 +82,9 @@
         "ambiguous_date": "Omitida: a data pode ser lida de mais de uma forma",
         "no_shipment_line": "Nenhuma linha de carga corresponde: escolha você mesmo",
         "un_number_unknown": "Número UN não encontrado na lista de cargas perigosas",
-        "document_type_unknown": "Tipo de documento não reconhecido"
+        "document_type_unknown": "Tipo de documento não reconhecido",
+        "amount_not_in_quote": "A fonte não informa este valor",
+        "currency_mismatch": "Escrito em uma moeda diferente da deste formulário"
       },
       "source": {
         "description": "Escolha a partir do que rascunhar. Somente campos vazios são preenchidos, e nada é salvo até você salvar o formulário.",

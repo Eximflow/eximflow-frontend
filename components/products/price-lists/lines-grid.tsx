@@ -4,7 +4,10 @@
 import { useQueries } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { GridEditor, type GridColumn, type GridRow as EditorRow, type PickerOption } from "@/components/patterns";
+import { useFormDraft } from "@/components/ai";
 import { Button, Dialog, useToast } from "@/components/ui";
+import { useUiT } from "@/components/ui/i18n";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { useUnsavedWork } from "@/components/shell/system-banners";
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { formatDecimal } from "@/lib/format";
@@ -14,6 +17,7 @@ import { useProducts } from "@/lib/api/products/hooks";
 import { toGridRows, validateGrid, type GridRow, type PriceListDetail } from "@/lib/api/price-lists";
 import { useSavePriceListLines } from "@/lib/api/price-lists/hooks";
 import { useUnitReference } from "../packing-context";
+import { applyPriceListLines, isGridDraftPath, priceListLinesCurrent } from "./draft-adapter";
 import { useApiErrorText, useIssueText } from "../shared";
 
 export interface PlRow extends EditorRow {
@@ -92,6 +96,10 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
   const [serverError, setServerError] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
   const [seenVersion, setSeenVersion] = useState(detail.version);
+  const ui = useUiT();
+  const outcome = useDraftOutcome();
+  // Prices a draft read from the source (row id -> the drafted price): marked until the person retypes them.
+  const [sourced, setSourced] = useState<Record<string, string>>({});
 
   const productIds = useMemo(() => rows.map((r) => r.product_id).filter((x): x is string => !!x), [rows]);
   const facts = useGridFacts(productIds);
@@ -115,6 +123,21 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
       setBase({ version: detail.version, rows: next });
     }
   }
+
+  // The source and review dialogs render beside the grid. The button follows the kinds list, not the saving permission.
+  const draft = useFormDraft({
+    kind: "price_list",
+    outcome,
+    only: isGridDraftPath,
+    current: () => priceListLinesCurrent(detail.currency),
+    apply: (picked) => {
+      const r = applyPriceListLines(rows, picked, facts.products, blankPlRow);
+      setRows(r.rows);
+      setSourced((prev) => ({ ...prev, ...r.sourced }));
+      return r.applied;
+    },
+  });
+  const stillSourced = rows.some((r) => sourced[r.id] !== undefined && sourced[r.id] === r.unit_price);
 
   const live = useMemo(() => rows.filter((r) => r.product_id || r.unit_price.trim() || r.sku), [rows]);
   const issues = useMemo(() => {
@@ -175,7 +198,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             const p = facts.bySku.get(text.trim().toLowerCase());
             return p ? { value: p.id, label: p.sku, data: p } : null;
           },
-          display: (r) => (r.product_id && r.sku ? `${r.sku}${r.product_archived ? ` (${t("grid.archived")})` : ""} · ${r.product_name}` : (r.product_id ?? r.sku)),
+          display: (r) => (r.product_id && r.sku ? `${r.sku}${r.product_archived ? ` (${t("grid.archived")})` : ""} · ${r.product_name}` : r.product_id ? r.product_name || r.product_id : r.sku),
         },
         validate: (_v, r) => cellIssue(r, "product"),
       },
@@ -210,6 +233,8 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
       setSeenVersion(saved.version);
       setRows(next);
       setBase({ version: saved.version, rows: next });
+      outcome.saved({ lines: clean.map((r) => ({ product_id: r.product_id, unit: r.unit, moq: r.moq, unit_price: r.unit_price })) });
+      setSourced({});
       toast(t("grid.saved", { count: saved.line_count }), { tone: "ok" });
     } catch (err) {
       if (isConflictError(err)) return setConflict(true);
@@ -222,7 +247,18 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
 
   return (
     <div className="flex flex-col gap-3">
+      {!readOnly && draft.available && (
+        <Button variant="ai" size="sm" className="max-md:min-h-11 max-md:w-full md:self-start" onClick={draft.open} loading={draft.pending}>
+          {ui("ai.draft.button")}
+        </Button>
+      )}
+      {draft.element}
       <GridEditor label={t("grid.label")} columns={columns} rows={rows} onChange={setRows} newRow={blankPlRow} totals={totals} rowNoun={t("grid.line")} readOnly={readOnly} minRows={readOnly ? 0 : 3} />
+      {stillSourced && (
+        <p role="note" data-testid="price-list-from-source" className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">
+          {ui("ai.draft.fromSourceNote")}
+        </p>
+      )}
       {serverError && (
         <p role="alert" className="m-0 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
           {serverError}
@@ -232,7 +268,16 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
         <div className="sticky bottom-0 z-10 -mx-1 flex flex-wrap items-center justify-between gap-2 rounded-card border border-hairline bg-panel/95 px-3 py-2 shadow-raise backdrop-blur max-md:bottom-[calc(124px+env(safe-area-inset-bottom))]">
           <span className="text-[12.5px] text-ink-4">{dirty ? (errorCount ? t("grid.fixFirst", { count: errorCount }) : t("grid.unsaved")) : t("grid.pasteHint")}</span>
           <div className="flex gap-2">
-            <Button size="sm" variant="ghost" disabled={!dirty} onClick={() => setRows(base.rows)}>
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={!dirty}
+              onClick={() => {
+                setRows(base.rows);
+                setSourced({});
+                outcome.discarded();
+              }}
+            >
               {t("grid.discard")}
             </Button>
             <Button size="sm" variant="primary" disabled={!dirty || errorCount > 0} loading={save.isPending} onClick={() => void doSave(base.version)} aria-keyshortcuts="Meta+Enter">

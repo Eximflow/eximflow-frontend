@@ -409,7 +409,8 @@
     "reverseHint": "Ses lots sortent du stock. Impossible dès que l’un d’eux est réservé ou utilisé.",
     "reason": "Motif",
     "reverseConfirm": "Contrepasser la réception",
-    "reversed": "{ref} contrepassée"
+    "reversed": "{ref} contrepassée",
+    "reversedBy": "Annulée le {date} · {reason}"
   },
   "grn": {
     "title": "Réceptionner les marchandises",
@@ -436,7 +437,11 @@
     "nothingIncluded": "Cochez au moins une ligne à réceptionner.",
     "post": "{count, plural, one {Comptabiliser la réception (# ligne)} other {Comptabiliser la réception (# lignes)}}",
     "posted": "{ref} comptabilisée",
-    "postedHint": "Les lots attendent le contrôle qualité."
+    "postedHint": "Les lots attendent le contrôle qualité.",
+    "bin": "Emplacement ou zone",
+    "lotAssigned": "Les numéros de lot sont attribués à la validation.",
+    "intro": "Les quantités acceptées deviennent des lots en stock ; les quantités refusées n'entrent jamais en stock.",
+    "postedLots": "{count, plural, one {# lot est en stock.} other {# lots sont en stock.}}"
   },
   "grnList": {
     "title": "Réceptions de marchandises",
@@ -448,7 +453,9 @@
     "lots": "Lots",
     "status": "Statut",
     "emptyTitle": "Aucune marchandise reçue pour l’instant",
-    "emptyBody": "Réceptionnez les marchandises sur un bon de commande émis ; les quantités acceptées deviennent des lots."
+    "emptyBody": "Réceptionnez les marchandises sur un bon de commande émis ; les quantités acceptées deviennent des lots.",
+    "place": "Lieu",
+    "searchRef": "Rechercher un numéro de réception ou une référence de livraison"
   },
   "stock": {
     "title": "Stock",

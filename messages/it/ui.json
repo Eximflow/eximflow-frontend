@@ -65,6 +65,7 @@
       "useField": "Usa il suggerimento: {label}",
       "busy": "La redazione è occupata in questo momento. Riprovi tra qualche minuto.",
       "unverifiedNote": "Letto da un'immagine scansionata e non trovato nel testo del documento. Lo verifichi con la fonte prima di usarlo.",
+      "fromSourceNote": "Un importo letto dalla fonte. Lo verifichi prima di salvare.",
       "missing": {
         "unsupported_fact": "Escluso: menzionava una cifra o un link che non compare nella fonte",
         "invalid_value": "Trovato, ma non è un valore valido",
@@ -81,7 +82,9 @@
         "ambiguous_date": "Omessa: la data può essere letta in più modi",
         "no_shipment_line": "Nessuna riga di merce corrispondente: scegline una tu",
         "un_number_unknown": "Numero UN non trovato nell'elenco delle merci pericolose",
-        "document_type_unknown": "Tipo di documento non riconosciuto"
+        "document_type_unknown": "Tipo di documento non riconosciuto",
+        "amount_not_in_quote": "La fonte non indica questo importo",
+        "currency_mismatch": "Espresso in una valuta diversa da quella di questo modulo"
       },
       "source": {
         "description": "Scelga da cosa redigere. Vengono compilati solo i campi vuoti, e non si salva nulla finché non salva il modulo.",
