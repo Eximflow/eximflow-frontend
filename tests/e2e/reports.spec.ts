@@ -98,7 +98,7 @@ test.describe("RPT-01 catalogue", () => {
     await axe(page);
   });
 
-  test("a workspace without the India pack never sees realisation, incentives or licences", async ({
+  test("a workspace without the India pack never sees realisation or incentives, and sees licences for its own relief programmes", async ({
     page,
   }) => {
     await page.goto("/reports");
@@ -111,7 +111,8 @@ test.describe("RPT-01 catalogue", () => {
     await expect(page.locator('[data-report-card="incentives"]')).toHaveCount(
       0,
     );
-    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(0);
+    // The EU pack has duty-relief programmes (inward processing, customs warehousing ...), so it has the licences report.
+    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(1);
     await expect(
       page.locator('[data-report-card="export-register"]'),
     ).toHaveCount(1);

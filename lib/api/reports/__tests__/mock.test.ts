@@ -43,8 +43,11 @@ describe("catalogue and running reports", () => {
     expect(de.items.filter((r) => !r.available).map((r) => [r.key, r.unavailable_reason])).toEqual([
       ["realisation", "pack_not_enabled"],
       ["incentives", "pack_not_enabled"],
-      ["licences", "pack_not_enabled"],
     ]);
+    // ... but the EU pack has duty-relief programmes, so the licences report is there, with the EU programmes as its types.
+    const licences = de.items.find((r) => r.key === "licences")!;
+    expect(licences.available).toBe(true);
+    expect(licences.columns.find((c) => c.key === "type")!.options).toEqual(["INWARD_PROCESSING", "OUTWARD_PROCESSING", "CUSTOMS_WAREHOUSING", "END_USE", "TEMPORARY_ADMISSION", "FREE_ZONE"]);
   });
 
   it("runs a report, and refuses what the role or packs don't allow", async () => {
@@ -54,7 +57,7 @@ describe("catalogue and running reports", () => {
 
     reportsMock.configure({ permissions: ["tenant:read"] });
     expect((await fails(api.run("order-book", {}))).kind).toBe("forbidden");
-    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["US"] });
+    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["GB"] });
     expect((await fails(api.run("licences", {}))).kind).toBe("not_found");
   });
 

@@ -29,7 +29,7 @@ import { demoPerson } from "@/lib/auth/demo-person";
 import { packCodeFor } from "@/lib/packs";
 import { ROLE_PERMISSIONS, type Permission } from "@/lib/permissions-map";
 import type { CreateOpts, ReportsApi } from "./api";
-import { REPORTS, reportDefinition } from "./catalogue";
+import { LICENCE_PROGRAMMES, REPORTS, reportDefinition } from "./catalogue";
 import { REALISATION_DAYS, runReport, type EngineContext } from "./engine";
 import { buildDataset, uid, type FxDataset } from "./fixtures";
 import { interpretQuestion, reportHighlights } from "./insights";
@@ -57,6 +57,7 @@ import type {
   DashboardUpdate,
   DashboardWidget,
   ReportCatalogue,
+  ReportDefinition,
   ReportExportJob,
   ReportExportRequest,
   ReportKey,
@@ -105,7 +106,7 @@ const has = (p: Permission) => session().permissions.includes(p);
 
 function engineCtx(): EngineContext {
   const s = session();
-  return { now: Date.now(), timeZone: s.timeZone, baseCurrency: s.baseCurrency, permissions: s.permissions, fiscalStartMonth: s.fiscalStartMonth, realisationDays: REALISATION_DAYS[s.homePack] ?? 270 };
+  return { now: Date.now(), timeZone: s.timeZone, baseCurrency: s.baseCurrency, permissions: s.permissions, fiscalStartMonth: s.fiscalStartMonth, realisationDays: REALISATION_DAYS[s.homePack] ?? 270, homePack: s.homePack };
 }
 
 /* ------------------------------------------------------------------ problems */
@@ -385,6 +386,18 @@ function assertTarget(target: ReportScheduleCreate["target"]) {
   }
 }
 
+/** The licences report's `type` options are the home pack's duty-relief programmes (as the server's `resolve` does). */
+function withPackLicenceTypes<T extends ReportDefinition>(def: T, homePack: string): T {
+  const programmes = LICENCE_PROGRAMMES[homePack];
+  if (def.key !== "licences" || !programmes) return def;
+  const options = Object.keys(programmes);
+  return {
+    ...def,
+    columns: def.columns.map((c) => (c.key === "type" ? { ...c, options, option_labels: programmes } : c)),
+    filters: def.filters.map((f) => (f.key === "type" ? { ...f, options, option_labels: programmes } : f)),
+  };
+}
+
 function assertRunnable(key: ReportKey) {
   const def = reportDefinition(key);
   if (!def) throw mockError(404, "There's no report with that name.", { code: "report_not_found" }, "Not found");
@@ -431,7 +444,8 @@ export const reportsMockApi: ReportsApi = {
   async catalogue(): Promise<ReportCatalogue> {
     const s = session();
     const allViews = savedViewsStore.list();
-    const items = REPORTS.map((def) => {
+    const items = REPORTS.map((rawDef) => {
+      const def = withPackLicenceTypes(rawDef, s.homePack);
       const a = reportAvailability(def, { permissions: s.permissions, enabledPacks: s.enabledPacks });
       const { hidden } = splitColumns(def, s.permissions);
       const page = reportViewPage(def.key);

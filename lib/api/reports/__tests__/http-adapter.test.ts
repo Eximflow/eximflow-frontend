@@ -103,12 +103,13 @@ const reportData = (over: Record<string, unknown> = {}) => ({
 
 describe("reports over the report engine (#21)", () => {
   it("ac1_catalogue_from_list_reports", async () => {
-    const calls = stubFetch(() => ({ base_currency: "INR", time_zone: "Asia/Kolkata", items: [...BACKEND_KEYS.map((k) => definition(k)), definition("margin")] }));
+    const calls = stubFetch(() => ({ base_currency: "INR", time_zone: "Asia/Kolkata", items: [...BACKEND_KEYS.map((k) => definition(k)), definition("margin"), definition("tariff-lookup")] }));
     const cat = await reportsHttp.catalogue();
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toMatch(/\/api\/v1\/reports$/);
-    expect(cat.items.map((i) => i.key)).toEqual(["order-book", "shipment-register", "pending-documents", "ageing", "realisation", "incentives", "export-register", "lc", "sales"]);
-    expect(cat.items.some((i) => ["margin", "freight", "licences"].includes(i.key))).toBe(false);
+    expect(cat.items.map((i) => i.key)).toEqual(["order-book", "shipment-register", "pending-documents", "ageing", "realisation", "incentives", "export-register", "lc", "sales", "margin"]);
+    // A report the frontend has no entry for is dropped; margin, freight and licences are listed when the server lists them.
+    expect(cat.items.some((i) => i.key === ("tariff-lookup" as string))).toBe(false);
     const ageing = cat.items.find((i) => i.key === "ageing")!;
     expect(toBackendKey("ageing")).toBe("receivables-ageing");
     expect(fromBackendKey("incentives-pending")).toBe("incentives");

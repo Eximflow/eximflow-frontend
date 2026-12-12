@@ -180,6 +180,12 @@ const WARN = new Set([
   "partly_utilised",
   "pending_approval",
   "advised",
+  // The backend's own LC and licence statuses.
+  "utilized",
+  "received",
+  "under_review",
+  "amendment_requested",
+  "closure_applied",
 ]);
 const OK = new Set([
   "credited",
@@ -191,6 +197,8 @@ const OK = new Set([
   "active",
   "sent",
   "confirmed_lc",
+  "accepted",
+  "obligation_fulfilled",
 ]);
 
 /** Tone of a status code: block can't proceed, warn needs attention, ok done; everything else is neutral. */
