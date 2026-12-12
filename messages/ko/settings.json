@@ -471,6 +471,58 @@
       "saved": "{name}의 환급 상태를 저장했습니다",
       "changed": "이 계좌가 변경되었습니다. 새로 고침한 뒤 다시 시도하세요.",
       "recheck": "{name}의 정보가 변경되었습니다. 환급 상태를 다시 확인하세요."
+    },
+    "tariffs": {
+      "open": "합의된 은행 수수료",
+      "openFor": "{name}의 합의된 은행 수수료",
+      "title": "{label}: 합의된 은행 수수료",
+      "intro": "이 계좌로 들어온 송금에서 은행이 차감하기로 합의한 수수료입니다. “위험에 처한 자금”은 각 입금의 수수료를 이 내용과 비교합니다.",
+      "empty": "합의된 수수료가 아직 없습니다. 은행의 수수료표에서 요율을 추가하면 과다 수수료가 “위험에 처한 자금”에 표시됩니다.",
+      "readOnly": "합의된 수수료는 재무 담당자와 소유자가 변경합니다. 여기서는 확인만 할 수 있습니다.",
+      "archivedAccount": "이 은행 계좌는 보관되어 있어 요율을 변경할 수 없습니다.",
+      "add": "요율 추가",
+      "archive": "보관",
+      "archiveFor": "{date}부터 적용되는 {currency} 요율 보관",
+      "archiveTitle": "이 요율을 보관하시겠습니까?",
+      "archiveBody": "“위험에 처한 자금”은 이전 요율을 사용합니다.",
+      "archiveConfirm": "요율 보관",
+      "archived": "요율을 보관했습니다",
+      "added": "요율을 추가했습니다",
+      "from": "{date}부터",
+      "inEffect": "적용 중",
+      "starts": "{date}에 시작",
+      "terms": {
+        "flat": "정액 {amount}",
+        "percent": "송금액의 {percent}%",
+        "join": "{first} + {second}",
+        "min": "최소 {amount}",
+        "max": "최대 {amount}",
+        "tax": "세금 {percent}% 별도",
+        "none": "수수료 없음"
+      },
+      "form": {
+        "title": "요율 추가",
+        "currency": "통화",
+        "flat": "정액",
+        "percent": "송금액 대비 비율(%)",
+        "min": "최소",
+        "max": "최대",
+        "tax": "세율(%)",
+        "from": "적용 시작일",
+        "notes": "메모",
+        "example": "{amount} 송금 시 은행은 {fee}을(를) 차감할 수 있습니다."
+      },
+      "issue": {
+        "required": "필수 항목입니다.",
+        "number": "숫자를 입력하세요.",
+        "negative": "0 이상을 입력하세요.",
+        "decimals": "소수점 아래 4자리까지 입력할 수 있습니다.",
+        "percent_range": "0에서 100 사이의 비율을 입력하세요.",
+        "tax_decimals": "소수점 아래 2자리까지 입력할 수 있습니다.",
+        "min_above_max": "최소 금액은 최대 금액보다 클 수 없습니다.",
+        "start_after": "{date} 이후에 시작하세요. {currency}의 가장 최근 요율 시작일입니다.",
+        "notes_long": "500자까지 입력할 수 있습니다."
+      }
     }
   },
   "roleNames": {

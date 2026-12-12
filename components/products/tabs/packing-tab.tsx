@@ -1,7 +1,7 @@
 "use client";
 
 // PRD-03c Units and packing (opens PRD-04)
-import { useMemo, useState, type ReactNode } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArchiveDialog, NotStated } from "@/components/patterns";
 import { Button, DropdownMenu, IconBox, IconMore, IconPlus, IconTrash, NumberInput, Pill, Select, Tag, Skeleton, Switch, UnitPicker, useToast, unitLabel } from "@/components/ui";
 import { isConflictError } from "@/lib/api/core/errors";
@@ -205,6 +205,11 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
   const save = useSaveProductUnits(p.id);
   const [rows, setRows] = useState<{ unit: string; factor: string; fixed?: boolean }[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The rows as they are now: a save whose refetch settles late must not close the editor over rows edited meanwhile.
+  const rowsRef = useRef(rows);
+  useLayoutEffect(() => {
+    rowsRef.current = rows;
+  }, [rows]);
   const base = units.data?.base_unit ?? p.unit;
   const editing = rows !== null;
   const check = useMemo(() => (rows ? checkConversions(base, rows.filter((r) => r.unit).map((r) => ({ unit: r.unit, factor: r.factor || null })), ref.facts) : null), [rows, base, ref.facts]);
@@ -289,10 +294,11 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
                 onClick={async () => {
                   if (!units.data) return;
                   setError(null);
+                  const rowsAtSave = rowsRef.current;
                   try {
                     await save.mutateAsync({ body: { conversions: rows.filter((r) => r.unit).map((r) => ({ unit: r.unit, factor: r.factor || null })) }, version: p.version });
                     toast(t("units.saved"), { tone: "ok" });
-                    setRows(null);
+                    if (rowsRef.current === rowsAtSave) setRows(null);
                   } catch (err) {
                     setError(isConflictError(err) ? t("units.conflict") : errorText(err));
                   }

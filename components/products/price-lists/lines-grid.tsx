@@ -2,7 +2,7 @@
 
 // PRL-02 lines grid (GridEditor, plan §5.6): product, price, packing, unit, MOQ, quantity breaks, notes.
 import { useQueries } from "@tanstack/react-query";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GridEditor, type GridColumn, type GridRow as EditorRow, type PickerOption } from "@/components/patterns";
 import { useFormDraft } from "@/components/ai";
 import { Button, Dialog, useToast } from "@/components/ui";
@@ -100,6 +100,11 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
   const outcome = useDraftOutcome();
   // Prices a draft read from the source (row id -> the drafted price): marked until the person retypes them.
   const [sourced, setSourced] = useState<Record<string, string>>({});
+  // The rows as they are now: a save whose refetch settles late must not replace rows edited meanwhile.
+  const rowsRef = useRef(rows);
+  useLayoutEffect(() => {
+    rowsRef.current = rows;
+  }, [rows]);
 
   const productIds = useMemo(() => rows.map((r) => r.product_id).filter((x): x is string => !!x), [rows]);
   const facts = useGridFacts(productIds);
@@ -226,15 +231,19 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
 
   const doSave = async (version: number) => {
     setServerError(null);
-    const clean = rows.filter((r) => r.product_id || r.unit_price.trim());
+    // The rows as they are at this moment ("Keep mine" read the latest version first): what is sent is what is compared later.
+    const rowsAtSave = rowsRef.current;
+    const clean = rowsAtSave.filter((r) => r.product_id || r.unit_price.trim());
     try {
       const saved = await save.mutateAsync({ rows: fromPlRows(clean), version });
       const next = toPlRows(saved);
       setSeenVersion(saved.version);
-      setRows(next);
       setBase({ version: saved.version, rows: next });
+      // mutateAsync settles after the post-save refetch: rows edited meanwhile stay as typed, and unsaved.
+      const untouched = rowsRef.current === rowsAtSave;
+      if (untouched) setRows(next);
       outcome.saved({ lines: clean.map((r) => ({ product_id: r.product_id, unit: r.unit, moq: r.moq, unit_price: r.unit_price })) });
-      setSourced({});
+      if (untouched) setSourced({});
       toast(t("grid.saved", { count: saved.line_count }), { tone: "ok" });
     } catch (err) {
       if (isConflictError(err)) return setConflict(true);
@@ -271,7 +280,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             <Button
               size="sm"
               variant="ghost"
-              disabled={!dirty}
+              disabled={!dirty || save.isPending}
               onClick={() => {
                 setRows(base.rows);
                 setSourced({});

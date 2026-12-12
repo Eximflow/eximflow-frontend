@@ -8,3 +8,6 @@ export { fetchOnboardingFileContent } from "./http";
 export * from "./proposals";
 export { proposalsMock, registerProposalsMockOps, resetProposalsMock } from "./proposals-mock";
 // --- end review ---
+// --- suggested templates (FE #251): the mock registers on import ---
+export * from "./templates";
+// --- end suggested templates ---

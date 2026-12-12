@@ -471,6 +471,58 @@
       "saved": "Status bayaran balik {name} disimpan",
       "changed": "Akaun ini telah berubah. Muat semula dan cuba lagi.",
       "recheck": "Butiran {name} telah berubah. Semak status bayaran balik sekali lagi."
+    },
+    "tariffs": {
+      "open": "Caj bank yang dipersetujui",
+      "openFor": "Caj bank yang dipersetujui untuk {name}",
+      "title": "{label}: caj bank yang dipersetujui",
+      "intro": "Caj yang dipersetujui bank untuk ditolak daripada kiriman wang masuk di akaun ini. Wang yang berisiko membandingkan caj setiap penerimaan dengannya.",
+      "empty": "Belum ada caj yang dipersetujui. Tambah tarif daripada jadual caj bank anda supaya caj berlebihan muncul dalam Wang yang berisiko.",
+      "readOnly": "Kewangan dan pemilik mengubah caj yang dipersetujui. Anda boleh melihatnya di sini.",
+      "archivedAccount": "Akaun bank ini diarkibkan, jadi tarifnya tidak boleh diubah.",
+      "add": "Tambah tarif",
+      "archive": "Arkib",
+      "archiveFor": "Arkibkan tarif {currency} mulai {date}",
+      "archiveTitle": "Arkibkan tarif ini?",
+      "archiveBody": "Wang yang berisiko akan menggunakan tarif sebelumnya.",
+      "archiveConfirm": "Arkibkan tarif",
+      "archived": "Tarif diarkibkan",
+      "added": "Tarif ditambah",
+      "from": "Mulai {date}",
+      "inEffect": "Berkuat kuasa",
+      "starts": "Bermula {date}",
+      "terms": {
+        "flat": "{amount} tetap",
+        "percent": "{percent}% daripada jumlah yang dikirim",
+        "join": "{first} + {second}",
+        "min": "sekurang-kurangnya {amount}",
+        "max": "paling banyak {amount}",
+        "tax": "campur cukai {percent}%",
+        "none": "Tiada caj"
+      },
+      "form": {
+        "title": "Tambah tarif",
+        "currency": "Mata wang",
+        "flat": "Jumlah tetap",
+        "percent": "Peratus daripada jumlah yang dikirim",
+        "min": "Jumlah minimum",
+        "max": "Jumlah maksimum",
+        "tax": "Peratus cukai",
+        "from": "Berkuat kuasa mulai",
+        "notes": "Nota",
+        "example": "Bagi kiriman wang {amount}, bank boleh menahan {fee}."
+      },
+      "issue": {
+        "required": "Medan ini diperlukan.",
+        "number": "Masukkan nombor.",
+        "negative": "Masukkan 0 atau lebih.",
+        "decimals": "Gunakan paling banyak 4 tempat perpuluhan.",
+        "percent_range": "Masukkan peratus dari 0 hingga 100.",
+        "tax_decimals": "Gunakan paling banyak 2 tempat perpuluhan.",
+        "min_above_max": "Minimum tidak boleh melebihi maksimum.",
+        "start_after": "Mulakan selepas {date}, tarif terakhir untuk {currency}.",
+        "notes_long": "Gunakan paling banyak 500 aksara."
+      }
     }
   },
   "roleNames": {

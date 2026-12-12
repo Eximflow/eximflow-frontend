@@ -4,7 +4,7 @@
 // partial/transhipment, beneficiary details for an LC; form left, live preview right (plan §5.7).
 import Link from "next/link";
 import { notFound, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/api/core/errors";
 import { getApiMode } from "@/lib/api/core/config";
@@ -71,6 +71,8 @@ export function ProformaScreen({ id }: { id: string }) {
   const [draft, setDraft] = useState<AiDraft<ProformaDraftPayload> | null>(null);
   const [pane, setPane] = useState<"form" | "preview">("form");
   const [dirty, setDirty] = useState(false);
+  // Counts form edits: a save whose refetch settles late only clears the dirty flag if nothing was typed meanwhile.
+  const edits = useRef(0);
   useBreadcrumb(so ? `${so.pi_number ?? so.ref} · ${t("titles.proforma")}` : null);
 
   const k = so ? `${so.id}:${so.version}` : null;
@@ -90,6 +92,7 @@ export function ProformaScreen({ id }: { id: string }) {
   const locked = !access.canWrite || view?.saveRoute === "locked" || !!so?.archived_at;
 
   const set = <K extends keyof ProformaForm>(key: K, v: ProformaForm[K]) => {
+    edits.current += 1;
     setDirty(true);
     setForm((f) => (f ? { ...f, [key]: v } : f));
   };
@@ -103,10 +106,12 @@ export function ProformaScreen({ id }: { id: string }) {
       setAskReason(true);
       return;
     }
+    const editsAtSave = edits.current;
     try {
       if (view.saveRoute === "update") await update.mutateAsync({ body: proformaChanges(form), version: so.version });
       else await amend.mutateAsync({ body: { reason: reason!, changes: proformaChanges(form) }, version: so.version });
-      setDirty(false);
+      // mutateAsync settles after the post-save refetch: an edit made meanwhile stays unsaved.
+      if (edits.current === editsAtSave) setDirty(false);
       toast(view.saveRoute === "amend" ? t("proforma.amended", { pi: so.pi_number ?? "" }) : t("proforma.saved"), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });
@@ -116,7 +121,12 @@ export function ProformaScreen({ id }: { id: string }) {
 
   const doIssue = async () => {
     if (!so) return;
-    if (dirty) await save();
+    if (dirty) {
+      const editsBefore = edits.current;
+      await save();
+      // An edit typed while the save's refetch ran is not saved: do not issue without it.
+      if (edits.current !== editsBefore) return;
+    }
     issue.mutate(
       { body: piDate ? { pi_date: piDate } : null, version: so.version },
       {
@@ -135,6 +145,7 @@ export function ProformaScreen({ id }: { id: string }) {
   const applyAi = (paths: string[]) => {
     if (!draft) return;
     const body = applyDraft(proformaChanges(form) as Record<string, unknown>, draft as AiDraft<Record<string, unknown>>, paths) as ReturnType<typeof proformaChanges>;
+    edits.current += 1;
     setDirty(true);
     setForm({
       ...form,
@@ -266,6 +277,7 @@ export function ProformaScreen({ id }: { id: string }) {
                   variant="ghost"
                   disabled={!dirty}
                   onClick={() => {
+                    edits.current += 1;
                     setDirty(false);
                     setForm(proformaForm(so));
                   }}
