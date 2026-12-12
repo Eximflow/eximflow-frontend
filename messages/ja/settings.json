@@ -645,7 +645,7 @@
     "revoked": "{email}への招待を取り消しました",
     "noInvitations": "招待はまだありません",
     "emails": "メールアドレス",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "カンマ、スペース、または改行で区切ってください。",
     "roleLabel": "役割",
     "parse": {

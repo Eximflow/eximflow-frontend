@@ -7,7 +7,7 @@ describe("Operations search", () => {
 
   it("matches ref, customer, cargo and ports, ignoring case", () => {
     expect(searchRows(rows, "exp-0409").map((r) => r.ref)).toEqual(["EXP-0409"]);
-    expect(searchRows(rows, "rhein").map((r) => r.ref)).toEqual(["EXP-0418"]);
+    expect(searchRows(rows, "chemie").map((r) => r.ref)).toEqual(["EXP-0418"]);
     expect(searchRows(rows, "crankshafts").map((r) => r.ref)).toEqual(["EXP-0421"]);
     expect(searchRows(rows, "AEJEA").map((r) => r.ref)).toEqual(["EXP-0402"]);
   });

@@ -42,7 +42,7 @@ const draft = (over: object = {}) => ({
   kind: "party",
   fields: [
     { path: "legal_name", label: "Legal name", value: "Demo Harbor Imports Inc.", display: null, confidence: 0.97, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "Demo Harbor Imports Inc. · Long Beach, CA", source_label: "Pasted text" }] },
-    { path: "website", label: "Website", value: "harborline.example", display: null, confidence: 0.7, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "www.harborline.example", source_label: "Pasted text" }] },
+    { path: "website", label: "Website", value: "demo-harbor.example", display: null, confidence: 0.7, reasoning: null, evidence: [{ kind: "text", message_id: null, document_id: null, record_type: null, record_id: null, page: null, bbox: null, quote: "www.demo-harbor.example", source_label: "Pasted text" }] },
   ],
   missing: [
     { path: "display_name", label: "Display name", reason: "not_stated" },

@@ -103,7 +103,7 @@ describe("Combobox", () => {
   it("filters as you type and picks with Enter", () => {
     render(<Harness />);
     const input = screen.getByRole("combobox", { name: "Customer" });
-    fireEvent.change(input, { target: { value: "busan" } });
+    fireEvent.change(input, { target: { value: "textile" } });
     expect(screen.getAllByRole("option")).toHaveLength(1);
     fireEvent.keyDown(input, { key: "Enter" });
     expect(screen.getByRole("status", { hidden: true })).toHaveTextContent("busan");

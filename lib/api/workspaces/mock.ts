@@ -30,7 +30,7 @@ export function demoInvitation(token: string): InvitationPreview | null {
     role: "operations",
     role_label: "Operations",
     invited_by: "Asha",
-    email_masked: "n***@m***.example",
+    email_masked: "n***@d***.example",
     status: "pending",
     expires_at: new Date(Date.now() + 6 * DAY).toISOString(),
   };

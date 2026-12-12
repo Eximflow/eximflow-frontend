@@ -347,10 +347,10 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     fields: [
       f("legal_name", "Legal name", "Demo Harbor Imports Inc.", 0.97, "Demo Harbor Imports Inc. · Long Beach, CA"),
       f("country", "Country", "US", 0.95, "Long Beach, CA 90802", { display: "United States" }),
-      f("website", "Website", "harborline.example", 0.88, "www.harborline.example"),
+      f("website", "Website", "demo-harbor.example", 0.88, "www.demo-harbor.example"),
       f("tax_ids.0.type", "Registration type", "EIN", 0.86, "EIN 84-2219031"),
       f("tax_ids.0.value", "Registration number", "84-2219031", 0.86, "EIN 84-2219031"),
-      f("email_domains.0", "Email domain", "harborline.example", 0.98, "dana@harborline.example"),
+      f("email_domains.0", "Email domain", "demo-harbor.example", 0.98, "dana@demo-harbor.example"),
     ],
     missing: [{ path: "display_name", label: "Display name", reason: "not_stated" }],
   },
@@ -358,7 +358,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     fields: [
       f("name", "Name", "Dana Whitfield", 0.98, "Dana Whitfield"),
       f("title", "Title", "Purchasing manager", 0.9, "Purchasing manager"),
-      f("email", "Email", "dana@harborline.example", 0.99, "dana@harborline.example"),
+      f("email", "Email", "dana@demo-harbor.example", 0.99, "dana@demo-harbor.example"),
       f("phone", "Phone", "+1 562 555 0147", 0.87, "T +1 562 555 0147"),
     ],
     missing: [{ path: "whatsapp", label: "WhatsApp", reason: "not_stated" }],

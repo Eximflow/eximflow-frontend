@@ -48,7 +48,7 @@ describe("party drafting", () => {
     await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Demo Harbor Imports Inc."));
     // Low-confidence fields (website, registration) start unticked, so they stay empty.
     expect(screen.getByLabelText(/Website/)).toHaveValue("");
-    expect(screen.getByLabelText(/Email domains/)).toHaveValue("harborline.example");
+    expect(screen.getByLabelText(/Email domains/)).toHaveValue("demo-harbor.example");
     expect(await screen.findByText("3 fields filled by AI")).toBeInTheDocument();
     expect(await count()).toBe(before);
     expect(mockDraftOutcomes()).toHaveLength(0);
@@ -105,18 +105,18 @@ describe("party adapters", () => {
     const { applyPartyDraft, partyOutcomeNormaliser } = await import("../draft-adapters");
     const form = fakeForm({ email_domains: "acme.example" });
     const setCountry = vi.fn();
-    const fields = [f("country", "US"), f("tax_ids.0.type", "EIN"), f("tax_ids.0.value", "84-2219031"), f("email_domains.0", "Demo Harbor.example"), f("email_domains.1", "acme.example")];
+    const fields = [f("country", "US"), f("tax_ids.0.type", "EIN"), f("tax_ids.0.value", "84-2219031"), f("email_domains.0", "Demo-Harbor.example"), f("email_domains.1", "acme.example")];
     const applied = applyPartyDraft(form, fields, setCountry);
     expect(setCountry).toHaveBeenCalledWith("US");
-    expect(form.values).toMatchObject({ country: "US", "tax:EIN": "84-2219031", email_domains: "acme.example, harborline.example" });
+    expect(form.values).toMatchObject({ country: "US", "tax:EIN": "84-2219031", email_domains: "acme.example, demo-harbor.example" });
     expect(applied.map((x) => x.path)).toEqual(["country", "tax_ids.0.value", "tax_ids.0.type", "email_domains.0", "email_domains.1"]);
 
     // Outcome: list paths compare at any index.
-    const saved = { tax_ids: [{ type: "VAT", value: "X1" }, { type: "EIN", value: "842219031" }], email_domains: ["acme.example", "harborline.example"] };
+    const saved = { tax_ids: [{ type: "VAT", value: "X1" }, { type: "EIN", value: "842219031" }], email_domains: ["acme.example", "demo-harbor.example"] };
     const asMap = Object.fromEntries(applied.map((x) => [x.path, x.value]));
     expect(partyOutcomeNormaliser("tax_ids.0.value", "84-2219031", saved, asMap)).toBe(true);
     expect(partyOutcomeNormaliser("tax_ids.0.type", "EIN", saved, asMap)).toBe(true);
-    expect(partyOutcomeNormaliser("email_domains.0", "Demo Harbor.example", saved, asMap)).toBe(true);
+    expect(partyOutcomeNormaliser("email_domains.0", "Demo-Harbor.example", saved, asMap)).toBe(true);
     expect(partyOutcomeNormaliser("email_domains.0", "other.example", saved, asMap)).toBe(false);
     expect(partyOutcomeNormaliser("legal_name", "A", saved, asMap)).toBeNull();
   });

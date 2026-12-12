@@ -645,7 +645,7 @@
     "revoked": "Invitation à {email} révoquée",
     "noInvitations": "Aucune invitation pour l’instant",
     "emails": "Adresses e-mail",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Séparez-les par des virgules, des espaces ou des retours à la ligne.",
     "roleLabel": "Rôle",
     "parse": {

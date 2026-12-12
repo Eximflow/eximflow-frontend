@@ -43,7 +43,7 @@ describe("contacts", () => {
     expect(toE164("+49 (40) 3090-1122")).toBe("+494030901122");
     expect(toE164("0049 40 3090 1122")).toBe("+494030901122");
     expect(toE164("040 3090")).toBeNull();
-    expect(normalizeEmail(" J.Albrecht@Demo Chemie.EXAMPLE ")).toBe("J.Albrecht@rhein-chemie.example");
+    expect(normalizeEmail(" J.Albrecht@Demo-Chemie.EXAMPLE ")).toBe("J.Albrecht@demo-chemie.example");
     expect(normalizeEmail("no-at-sign")).toBeNull();
     expect(normalizeEmail("a@b")).toBeNull();
   });
@@ -120,9 +120,9 @@ describe("party", () => {
 
   it("search covers names, tax ids and email domains", () => {
     const rhein = byKey("rhein-chemie");
-    expect(matchesQuery(rhein, "rhein")).toBe(true);
+    expect(matchesQuery(rhein, "chemie")).toBe(true);
     expect(matchesQuery(rhein, rhein.tax_ids[0].value.slice(2, 8))).toBe(true);
-    expect(matchesQuery(rhein, "rhein-chemie.example")).toBe(true);
+    expect(matchesQuery(rhein, "demo-chemie.example")).toBe(true);
     expect(matchesQuery(rhein, "noor")).toBe(false);
   });
 
@@ -158,7 +158,7 @@ describe("party", () => {
     expect(v.overdue).toEqual([{ amount: "40.00", currency: "EUR" }]);
     expect(v.attention).toEqual(["overdue_invoices", "unverified_bank_accounts"]);
     expect(toOverview({ ...summary, receivables_visible: false, receivables: [] }).receivables).toBeNull();
-    expect(normalizeEmailDomain("Jonas@Demo Chemie.Example")).toBe("rhein-chemie.example");
+    expect(normalizeEmailDomain("Jonas@Demo-Chemie.Example")).toBe("demo-chemie.example");
     expect(normalizeWebsite("not a site")).toBeNull();
   });
 });

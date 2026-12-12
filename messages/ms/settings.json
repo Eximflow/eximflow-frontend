@@ -645,7 +645,7 @@
     "revoked": "Jemputan kepada {email} dibatalkan",
     "noInvitations": "Belum ada jemputan",
     "emails": "Alamat e-mel",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Asingkan dengan koma, ruang atau baris baharu.",
     "roleLabel": "Peranan",
     "parse": {

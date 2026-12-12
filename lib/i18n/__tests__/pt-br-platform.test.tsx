@@ -134,7 +134,7 @@ const IDENTICAL_ALLOWED = new Set([
   "Excel",
   "Esc",
   "%",
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   // Trade terms kept in English by the glossary (Incoterm stays English; codes stay Latin)
   "Incoterm",
   "Incoterms",
@@ -249,7 +249,7 @@ function sharedWords(value: string): Set<string> {
 const SHARED_WORD_ALLOWED = new Set([
   // Brands, products and organisations
   "eximflow", "purser", "tally", "whatsapp", "google", "microsoft", "webhooks", "indiamart", "packform", "drive", "drives",
-  "gmail", "outlook", "quickbooks", "xero", "zoho", "books", "alibaba", "marketplace", "meridian", "exports", "rhein",
+  "gmail", "outlook", "quickbooks", "xero", "zoho", "books", "alibaba", "marketplace", "meridian", "exports", "rhein", "demo",
   "chemie", "handelsbank", "deutsche", "arjun", "sheva", "nhava",
   // GST tax-code acronyms, kept as the Indian tax law writes them (Input IGST, CGST and SGST ledger names in Tally)
   "igst", "cgst", "sgst",

@@ -144,7 +144,7 @@ describe("scheduled reports (RPT-15)", () => {
   });
 
   it("holds schedules with outside recipients for approval; only approvers decide", async () => {
-    const s = await api.createSchedule(body({ recipients: [{ email: "asha@demo-exports.example" }, { email: "buyer@rhein-chemie.example" }] }));
+    const s = await api.createSchedule(body({ recipients: [{ email: "asha@demo-exports.example" }, { email: "buyer@demo-chemie.example" }] }));
     expect(s).toMatchObject({ status: "pending_approval", next_run_at: null });
     expect(s.approval_id).toBeTruthy();
     expect((await fails(api.sendScheduleNow(s.id))).code).toBe("schedule_not_sendable");

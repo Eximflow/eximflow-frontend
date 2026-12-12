@@ -34,9 +34,9 @@ describe("parties list and board", () => {
     const names = first.items.map((p) => p.legal_name);
     expect([...names].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" }))).toEqual(names);
     const all = await api.list({}, { limit: 200 });
-    expect(all.items.some((p) => p.legal_name.startsWith("Cerámicas"))).toBe(false); // archived
-    expect(all.items.some((p) => p.legal_name.startsWith("Tessitura"))).toBe(false); // inactive
-    expect((await api.list({ include_inactive: true }, { limit: 200 })).items.some((p) => p.legal_name.startsWith("Tessitura"))).toBe(true);
+    expect(all.items.some((p) => p.legal_name.startsWith("Demo Cerámicas"))).toBe(false); // archived
+    expect(all.items.some((p) => p.legal_name.startsWith("Demo Tessitura"))).toBe(false); // inactive
+    expect((await api.list({ include_inactive: true }, { limit: 200 })).items.some((p) => p.legal_name.startsWith("Demo Tessitura"))).toBe(true);
   });
 
   it("filters by role, country and search (tax id too)", async () => {
@@ -66,7 +66,7 @@ describe("parties list and board", () => {
   });
 
   it("is reachable through the generic typed operations in mock mode", async () => {
-    const page = await callOp("list_parties", { query: { q: "rhein", limit: 10 } });
+    const page = await callOp("list_parties", { query: { q: "chemie", limit: 10 } });
     expect("items" in page && page.items.length).toBeGreaterThan(0);
     const party = await callOp("get_party", { path: { party_id: id("al-noor") } });
     expect(party.contacts[0].name).toBe("Yousef Haddad");
@@ -141,7 +141,7 @@ describe("party writes", () => {
 describe("contacts and addresses", () => {
   it("one primary contact: a new primary clears the old; archiving clears the flag; admins restore", async () => {
     const pid = id("rhein-chemie");
-    const added = await api.addContact(pid, { name: "Lea Braun", email: "l.braun@rhein-chemie.example", is_primary: true });
+    const added = await api.addContact(pid, { name: "Lea Braun", email: "l.braun@demo-chemie.example", is_primary: true });
     const list = await api.listContacts(pid);
     expect(list.filter((c) => c.is_primary).map((c) => c.id)).toEqual([added.id]);
     expect(list[0].id).toBe(added.id);

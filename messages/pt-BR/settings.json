@@ -645,7 +645,7 @@
     "revoked": "Convite para {email} revogado",
     "noInvitations": "Nenhum convite ainda",
     "emails": "Endereços de e-mail",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Separe por vírgulas, espaços ou quebras de linha.",
     "roleLabel": "Perfil",
     "parse": {

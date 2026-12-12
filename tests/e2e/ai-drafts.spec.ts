@@ -25,7 +25,7 @@ async function draftFromText(page: Page, open: () => Promise<void>) {
   await noHorizontalScroll(page);
   await source.getByRole("radio", { name: "Pasted text" }).click();
   await expect(source.getByRole("button", { name: "Draft", exact: true })).toBeDisabled();
-  await source.getByLabel("Text to draft from").fill("Demo Harbor Imports Inc.\nLong Beach, CA 90802\nEIN 84-2219031\ndana@harborline.example");
+  await source.getByLabel("Text to draft from").fill("Demo Harbor Imports Inc.\nLong Beach, CA 90802\nEIN 84-2219031\ndana@demo-harbor.example");
   await source.getByRole("button", { name: "Draft", exact: true }).click();
   const review = page.getByRole("dialog", { name: "Draft with AI" }).filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
   await expect(review).toBeVisible();

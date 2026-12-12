@@ -44,7 +44,7 @@ function party(n: number, name: string, country: string, address: string, contac
 export const MERIDIAN = party(1, "Demo Exports Pvt Ltd", "IN", "Plot 14, Sector 3, Vashi\nNavi Mumbai 400703\nIndia", [["Priya Kulkarni", "priya.kulkarni@demo-exports.example", "+91 98200 11223"]], "27AAACM1234F1Z5");
 
 export const PARTIES = {
-  rhein: party(11, "Demo Chemie Handel GmbH", "DE", "Hafenstraße 41\n20457 Hamburg\nGermany", [["Jonas Weber", "j.weber@rhein-chemie.example", null]], "DE298441176"),
+  rhein: party(11, "Demo Chemie Handel GmbH", "DE", "Hafenstraße 41\n20457 Hamburg\nGermany", [["Jonas Weber", "j.weber@demo-chemie.example", null]], "DE298441176"),
   savannah: party(12, "Demo Auto Parts LLC", "US", "1200 Bay Street\nSavannah, GA 31401\nUnited States", [["Dana Brooks", "dana@savannah-auto.example", null]], "58-4417720"),
   hanseatic: party(13, "Hanseatic Pharma Trading GmbH", "DE", "Spitalerstraße 9\n20095 Hamburg\nGermany", [["Lena Hoffmann", "l.hoffmann@hanseatic-pharma.example", null]], "DE311208843"),
   busan: party(14, "Demo Textile Co., Ltd.", "KR", "88 Jungang-daero, Jung-gu\nBusan 48939\nRepublic of Korea", [["Kim Min-jun", "mj.kim@busan-textile.example", null]], "602-81-44118"),

@@ -645,7 +645,7 @@
     "revoked": "Einladung an {email} widerrufen",
     "noInvitations": "Noch keine Einladungen",
     "emails": "E-Mail-Adressen",
-    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsPlaceholder": "lena@demo-chemie.example, rafael@saopaulo-trading.example",
     "emailsHint": "Trennen Sie sie durch Kommas, Leerzeichen oder Zeilenumbrüche.",
     "roleLabel": "Rolle",
     "parse": {

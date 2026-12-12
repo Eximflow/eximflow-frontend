@@ -75,7 +75,7 @@ export const PICKER_CONTACTS: ContactRead[] = [
   contact("con_3", "pty_noor", "Omar Haddad", "Managing Partner", "omar@noorkhaleej.example", { is_primary: true, whatsapp: "+971 50 555 0187", preferred_channel: "whatsapp" }),
   contact("con_4", "pty_vale", "Beatriz Lima", "Compras", "beatriz@valeverde.example", { is_primary: true }),
   contact("con_5", "pty_savanna", "Wanjiru Kamau", "Operations", "wanjiru@savannafresh.example", { is_primary: true }),
-  contact("con_6", "pty_harbor", "Dana Whitfield", "Import Manager", "dana@harborline.example", { is_primary: true, phone: "+1 562 555 0110" }),
+  contact("con_6", "pty_harbor", "Dana Whitfield", "Import Manager", "dana@demo-harbor.example", { is_primary: true, phone: "+1 562 555 0110" }),
   contact("con_7", "pty_sakura", "Haruto Sato", "Buyer", "h.sato@sakurafoods.example", { is_primary: true }),
   contact("con_8", "pty_kestrel", "Mei Lin Tan", "Account Manager", "meilin@kestrel.example", { is_primary: true }),
 ];

@@ -173,7 +173,7 @@ test.describe("PTY-03 party record", () => {
     await drawer.getByLabel("Name").fill("Lena Vogt");
     await drawer.getByRole("button", { name: "Add contact" }).click();
     await expect(drawer.getByText("Add at least an email, phone or WhatsApp number.")).toBeVisible();
-    await drawer.getByLabel("Email").fill("l.vogt@rhein-chemie.example");
+    await drawer.getByLabel("Email").fill("l.vogt@demo-chemie.example");
     await drawer.getByRole("button", { name: "Add contact" }).click();
     await expect(drawer).toBeHidden();
     await expect(page.getByRole("listitem", { name: "Lena Vogt" })).toBeVisible();
@@ -336,9 +336,9 @@ test.describe("PTY-09/10/11 and linked tabs", () => {
     await openRecord(page, ID.rhein);
     await more(page, /Merge/);
     const dialog = page.getByRole("dialog", { name: "Merge duplicates" });
-    await dialog.getByRole("button", { name: /Demo Chemie Handels GmbH.*Same registration number/ }).click();
+    await dialog.getByRole("button", { name: /Demo-Chemie Handels GmbH.*Same registration number/ }).click();
     await expect(dialog.getByRole("radiogroup", { name: "Record that stays" })).toBeVisible();
-    await dialog.getByRole("button", { name: "Merge Demo Chemie Handels GmbH into Demo Chemie" }).click();
+    await dialog.getByRole("button", { name: "Merge Demo-Chemie Handels GmbH into Demo Chemie" }).click();
     await expect(page.getByText(/^Merged\./)).toBeVisible();
     await expect(dialog).toHaveCount(0);
     await expect(page).toHaveURL(new RegExp(`/parties/${ID.rhein}`));

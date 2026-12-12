@@ -148,7 +148,7 @@ const SAME_AS_ENGLISH_ALLOWED = new Set([
   "Drive",
   "Forwarder",
   "Freight forwarder",
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   // Loanwords and short labels Indonesian business usage shares with English
   "Admin",
   "Agenda",

@@ -148,7 +148,7 @@ const ALLOWED_IDENTICAL = new Map<string, string>([
   ["UN/LOCODE", "UN location code standard name"],
   ["VGM", "verified gross mass, a shipping abbreviation used as written"],
   ["WhatsApp", "WhatsApp product name"],
-  ["lena@rhein-chemie.example, rafael@saopaulo-trading.example", "synthetic demo email addresses"],
+  ["lena@demo-chemie.example, rafael@saopaulo-trading.example", "synthetic demo email addresses"],
   ["{code}", "argument only"],
   ["{column}: {reason}", "arguments only"],
   ["{country} · {schedule}", "arguments only"],

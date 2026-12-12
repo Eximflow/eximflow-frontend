@@ -194,7 +194,7 @@ describe("invitation when already signed in with Clerk (#10 review)", () => {
       answer({ status: 200, body: preview({ status }) });
       nav.params = new URLSearchParams("__clerk_ticket=t&__clerk_status=sign_up");
       const r = renderIn(signedIn(), <InviteScreen token={ID} />);
-      expect(await screen.findByText("You’re signed in as p***@m***.example. This invitation is for t***@l***.example. Sign out to accept it.")).toBeInTheDocument();
+      expect(await screen.findByText("You’re signed in as p***@d***.example. This invitation is for t***@l***.example. Sign out to accept it.")).toBeInTheDocument();
       expect(screen.queryByTestId("clerk-sign-up")).toBeNull();
       await new Promise((ok) => setTimeout(ok, 20));
       expect(nav.router.replace).not.toHaveBeenCalled();

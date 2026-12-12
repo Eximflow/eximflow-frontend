@@ -30,7 +30,7 @@ export function approvalsFixture(): Approval[] {
         kind: "message",
         subject: "EXP-0409 · BL draft v2 · 3 corrections",
         body:
-          "Hi team,\n\nPlease amend BL draft EGLV 0904 1187 2215 and share v3:\n\n1. Consignee: BUSAN TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)\n3. Notify party: HANJIN CUSTOMS SERVICE, BUSAN\n\nEverything else matches. Thanks,\nPriya · Demo Exports",
+          "Hi team,\n\nPlease amend BL draft EGLV 0904 1187 2215 and share v3:\n\n1. Consignee: DEMO TEXTILE CO., LTD.\n2. HS code: 5205.23 (not 5205.24)\n3. Notify party: HANJIN CUSTOMS SERVICE, BUSAN\n\nEverything else matches. Thanks,\nPriya · Demo Exports",
       },
       risk_flags: [],
       cta: "Approve & send",

@@ -132,10 +132,10 @@ const LATIN_ALLOWED = new Set([
   "Google",
   "Microsoft",
   // Example addresses in placeholders
-  "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+  "lena@demo-chemie.example, rafael@saopaulo-trading.example",
   "you@company.com",
   "name@company.com",
-  "lena@rhein-chemie.example",
+  "lena@demo-chemie.example",
   // Codes, identifiers and standard names that Thai readers see as-is
   "usance",
   "at sight",

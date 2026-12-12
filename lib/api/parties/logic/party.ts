@@ -76,14 +76,14 @@ export interface PartyIssue {
 
 const DOMAIN = /^(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 
-/** "@Demo Chemie.de " → "rhein-chemie.de"; an email gives its domain. */
+/** "@Demo-Chemie.de " → "demo-chemie.de"; an email gives its domain. */
 export function normalizeEmailDomain(raw: string): string {
   const v = raw.trim().toLowerCase();
   const at = v.lastIndexOf("@");
   return (at >= 0 ? v.slice(at + 1) : v).replace(/^www\./, "").replace(/\.$/, "");
 }
 
-/** "rhein-chemie.example" → "https://rhein-chemie.example"; null when it can't be a URL. */
+/** "demo-chemie.example" → "https://demo-chemie.example"; null when it can't be a URL. */
 export function normalizeWebsite(raw: string): string | null {
   const v = raw.trim();
   if (!v) return null;

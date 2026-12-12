@@ -234,7 +234,7 @@ test.describe("DOC-09 consistency", () => {
     await card.getByRole("button", { name: "Request correction" }).click();
     const dialog = page.getByRole("dialog", { name: "Request a corrected document" });
     await dialog.getByLabel("Ask").click();
-    await dialog.getByLabel("Ask").fill("Rhein");
+    await dialog.getByLabel("Ask").fill("Chemie");
     await page.getByRole("option", { name: /Demo Chemie/ }).click();
     await dialog.getByRole("button", { name: "Draft for approval" }).click();
     await expect(page.getByText("Correction request waiting in Approvals")).toBeVisible({ timeout: 15_000 });

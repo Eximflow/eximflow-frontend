@@ -101,13 +101,13 @@ const dep = (subject_type: string, label: string, refs: string[]): Dependent => 
 const SPECS: Spec[] = [
   {
     key: "rhein-chemie", legal: "Demo Chemie Handels GmbH", display: "Demo Chemie", roles: ["customer"], country: "DE",
-    taxIds: [{ type: "VAT", value: deVat("81120455") }, { type: "EORI", value: "DE4471120098" }], domains: ["rhein-chemie.example"], website: "https://rhein-chemie.example",
+    taxIds: [{ type: "VAT", value: deVat("81120455") }, { type: "EORI", value: "DE4471120098" }], domains: ["demo-chemie.example"], website: "https://demo-chemie.example",
     currency: "EUR", incoterm: ["CIF", "Hamburg"], terms: 60, limit: ["750000.00", "EUR"], channel: "email", language: "de", createdDaysAgo: 640,
     notes: "Buys dye intermediates for their Ludwigshafen plant. Sends POs on the 1st and 15th.",
     contacts: [
-      ["Jonas Albrecht", "Head of purchasing", "j.albrecht@rhein-chemie.example", "+494030901122", null, "email", "de", true],
-      ["Katrin Weiss", "Logistics", "k.weiss@rhein-chemie.example", "+494030901140", "+4915112345678", "whatsapp", "de"],
-      ["Mehmet Yilmaz", "Accounts payable", "ap@rhein-chemie.example", null, null, "email", "de"],
+      ["Jonas Albrecht", "Head of purchasing", "j.albrecht@demo-chemie.example", "+494030901122", null, "email", "de", true],
+      ["Katrin Weiss", "Logistics", "k.weiss@demo-chemie.example", "+494030901140", "+4915112345678", "whatsapp", "de"],
+      ["Mehmet Yilmaz", "Accounts payable", "ap@demo-chemie.example", null, null, "email", "de"],
     ],
     addresses: [
       ["registered", "Speicherstadt 14", null, "Hamburg", null, "20457", true],
@@ -319,10 +319,10 @@ const SPECS: Spec[] = [
     addresses: [["registered", "Sample Tower, Office 1", null, "Dubai", null, "00000", true]],
   },
   {
-    key: "dup-rhein", legal: "Demo Chemie Handels GmbH", roles: ["customer"], country: "DE",
-    taxIds: [{ type: "EORI", value: "DE4471120098" }], domains: ["rhein-chemie.example"], currency: "EUR", channel: "email", language: "de", createdDaysAgo: 4,
+    key: "dup-rhein", legal: "Demo-Chemie Handels GmbH", roles: ["customer"], country: "DE",
+    taxIds: [{ type: "EORI", value: "DE4471120098" }], domains: ["demo-chemie.example"], currency: "EUR", channel: "email", language: "de", createdDaysAgo: 4,
     notes: "Created from an inbound email. Looks like a duplicate of Demo Chemie Handels GmbH.",
-    contacts: [["Katrin Weiss", "Logistics", "k.weiss@rhein-chemie.example", null, null, "email", "de", true]],
+    contacts: [["Katrin Weiss", "Logistics", "k.weiss@demo-chemie.example", null, null, "email", "de", true]],
     addresses: [["shipping", "Industriestraße 88", null, "Ludwigshafen", "Rheinland-Pfalz", "67063", true]],
   },
 ];

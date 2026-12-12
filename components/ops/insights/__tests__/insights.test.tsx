@@ -98,10 +98,10 @@ describe("platform console insights (#263)", () => {
     // default sort: last active, newest first; then by name A→Z and back
     expect(rowIds()).toEqual([NORDHAFEN.workspace_id, MERIDIAN.workspace_id, GULF.workspace_id]);
     await user.click(screen.getByRole("button", { name: "Sort by Workspace" }));
-    await waitFor(() => expect(rowIds()).toEqual([GULF.workspace_id, MERIDIAN.workspace_id, NORDHAFEN.workspace_id]));
+    await waitFor(() => expect(rowIds()).toEqual([MERIDIAN.workspace_id, NORDHAFEN.workspace_id, GULF.workspace_id]));
     expect(screen.getByRole("columnheader", { name: /Workspace/ }).getAttribute("aria-sort")).toBe("ascending");
     await user.click(screen.getByRole("button", { name: "Sort by Workspace" }));
-    await waitFor(() => expect(rowIds()).toEqual([NORDHAFEN.workspace_id, MERIDIAN.workspace_id, GULF.workspace_id]));
+    await waitFor(() => expect(rowIds()).toEqual([GULF.workspace_id, NORDHAFEN.workspace_id, MERIDIAN.workspace_id]));
     await user.click(screen.getByRole("button", { name: "Sort by AI cost in range" }));
     const byCost = [...data.items].sort((a, b) => Number(b.cost_usd_range) - Number(a.cost_usd_range)).map((x) => x.workspace_id);
     await waitFor(() => expect(rowIds()).toEqual(byCost));

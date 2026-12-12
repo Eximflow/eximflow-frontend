@@ -67,7 +67,7 @@ describe("platform console workspaces (#267)", () => {
     expect(screen.getByRole("link", { name: "Open Demo Exports Synthetic" }).closest("li")).toHaveTextContent("Running low");
 
     // search by name (server side, after a pause in typing)
-    await user.type(screen.getByRole("searchbox", { name: "Search by name" }), "nord");
+    await user.type(screen.getByRole("searchbox", { name: "Search by name" }), "handel");
     await waitFor(() => expect(rowIds()).toEqual([WS_NORDHAFEN]));
 
     // hold filter

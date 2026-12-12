@@ -430,7 +430,7 @@ function applyFromPo(po: PoForLc, body: LCFromPurchaseOrder): LetterOfCredit {
       currency: po.currency,
       amount: po.total_amount,
       presentation_days: 21,
-      applicant: "MERIDIAN EXPORTS PRIVATE LIMITED",
+      applicant: "DEMO EXPORTS PRIVATE LIMITED",
       beneficiary: po.supplier_name,
       port_of_loading: po.port_of_loading ?? null,
       port_of_discharge: po.port_of_discharge ?? null,

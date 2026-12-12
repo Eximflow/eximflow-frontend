@@ -218,9 +218,9 @@ describe("audit pass additions", () => {
         <MergeDialog open onClose={() => undefined} survivorId={PARTY_IDS["rhein-chemie"]} />
       </Providers>,
     );
-    const pick = await screen.findByRole("button", { name: /Demo Chemie Handels GmbH.*Same registration number/ }, { timeout: 4000 });
+    const pick = await screen.findByRole("button", { name: /Demo-Chemie Handels GmbH.*Same registration number/ }, { timeout: 4000 });
     fireEvent.click(pick);
-    await waitFor(() => expect(screen.getByRole("button", { name: /^Merge Demo Chemie Handels GmbH into Demo Chemie$/ })).toBeTruthy(), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Merge Demo-Chemie Handels GmbH into Demo Chemie$/ })).toBeTruthy(), { timeout: 4000 });
   });
 
   it("PTY-09 previews what moves, then merges and opens the surviving party", async () => {

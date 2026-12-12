@@ -475,7 +475,7 @@ describe("required documents (DOC-12)", () => {
 describe("templates (TPL-01, TPL-02)", () => {
   it("lists live templates per type, default first", async () => {
     const ci = (await api.templates("CI")).items;
-    expect(ci.map((t) => t.name)).toEqual(["Factura comercial (Español)", "Fatura comercial (Português)", "Demo invoice", "Invoice with bank details"]);
+    expect(ci.map((t) => t.name)).toEqual(["Demo invoice", "Factura comercial (Español)", "Fatura comercial (Português)", "Invoice with bank details"]);
     expect(ci.some((t) => t.variant === "legacy")).toBe(false);
     expect((await api.builtinTemplates()).filter((b) => b.document_type_code === "CI").map((b) => b.locale)).toEqual(["en", "es", "pt", "fr", "de", "ar", "zh"]);
   });
@@ -526,7 +526,7 @@ describe("templates (TPL-01, TPL-02)", () => {
 
 describe("buyer variants (TPL-03, MOCK)", () => {
   it("one per buyer and type, for a known party, versioned", async () => {
-    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Andes Industrial S.A.C.", "Paulista Química Ltda", "Demo Chemie Handel GmbH"]);
+    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Andes Industrial S.A.C.", "Demo Chemie Handel GmbH", "Paulista Química Ltda"]);
     expect((await fails(api.createVariant("CI", { party_id: ids.party("paulista") }))).code).toBe("variant_exists");
     expect((await fails(api.createVariant("CI", { party_id: "nobody" }))).kind).toBe("validation");
     const v = await api.createVariant("PL", { party_id: ids.party("saigon") });

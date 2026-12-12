@@ -356,11 +356,11 @@ describe("freight quotes (SHP-19)", () => {
     expect(page.items).toHaveLength(3);
     const c = await api.compareQuotes({ shipment_id: S8, lane: { origin: "INMUN", destination: "AEJEA" }, equipment: "20GP" });
     expect(c.quotes.find((q) => q.excluded === "expired")).toBeTruthy();
-    expect(c.recommended_quote_id).toBe(page.items.find((q) => q.provider_name?.startsWith("Gulf"))!.id);
+    expect(c.recommended_quote_id).toBe(page.items.find((q) => q.provider_name?.startsWith("Demo Bridge"))!.id);
   });
 
   it("chooses a quote through Approvals, then asks for the booking", async () => {
-    const q = (await api.listQuotes(S8)).items.find((x) => x.provider_name?.startsWith("Gulf"))!;
+    const q = (await api.listQuotes(S8)).items.find((x) => x.provider_name?.startsWith("Demo Bridge"))!;
     const sel = await api.selectQuote(q.id, { ifMatch: etagFor(q.version) });
     expect(sel.route).toBe("require_approval");
     expect(sel.quote.status).toBe("received");

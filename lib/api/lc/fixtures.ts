@@ -28,7 +28,7 @@ export const LC_IDS = {
   hanoi: uid("lc:hanoi:1"),
 } as const;
 
-const BENEFICIARY = "MERIDIAN EXPORTS PRIVATE LIMITED\nPLOT 14, MIDC TTC INDUSTRIAL AREA\nNAVI MUMBAI 400705, INDIA";
+const BENEFICIARY = "DEMO EXPORTS PRIVATE LIMITED\nPLOT 14, MIDC TTC INDUSTRIAL AREA\nNAVI MUMBAI 400705, INDIA";
 
 interface Mt700Spec {
   number: string;
@@ -205,7 +205,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: 24,
         expiryPlace: "KOREA",
         issuingBank: "HSTBKRSEXXX\nHANSEONG TRADE BANK\nBUSAN, REPUBLIC OF KOREA",
-        applicant: "BUSAN TEXTILE CO., LTD.\n88 JUNGANG-DAERO, JUNG-GU\nBUSAN 48939, KOREA",
+        applicant: "DEMO TEXTILE CO., LTD.\n88 JUNGANG-DAERO, JUNG-GU\nBUSAN 48939, KOREA",
         amount: "82500,00",
         currency: "USD",
         availableWith: "HANSEONG TRADE BANK\nBY ACCEPTANCE",

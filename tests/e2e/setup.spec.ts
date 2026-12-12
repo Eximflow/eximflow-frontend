@@ -413,7 +413,7 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await page.getByRole("button", { name: "Delete this workspace" }).click();
     const d = page.getByRole("dialog", { name: "Delete this workspace" }).or(page.getByRole("alertdialog", { name: "Delete this workspace" }));
     const go = d.getByRole("button", { name: "Schedule deletion" });
-    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("meridian exports");
+    await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("demo exports");
     await expect(go).toBeDisabled();
     await d.getByRole("textbox", { name: /Type the workspace name/ }).fill("Demo Exports");
     await expect(go).toBeEnabled();

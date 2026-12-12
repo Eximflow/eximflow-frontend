@@ -137,7 +137,7 @@ interface MockImport {
 }
 const imports = new Map<string, MockImport>();
 let seq = 0;
-const EXISTING = new Set(["rhein chemie gmbh"]);
+const EXISTING = new Set(["demo chemie gmbh"]);
 
 function propose(headers: string[], cells: string[][], kind: ImportKind, ai: boolean): ColumnProposal[] {
   const fields = TEMPLATES[kind].fields.map((x) => x.field);

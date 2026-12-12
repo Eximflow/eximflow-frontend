@@ -82,7 +82,7 @@ describe("workspace mock adapter", () => {
   });
   it("schedules deletion after typed confirmation and cancels in the grace period", async () => {
     expect(await m.deletionRequest()).toBeNull();
-    expect((await fails(m.requestDeletion("meridian exports"))).code).toBe("confirmation_mismatch");
+    expect((await fails(m.requestDeletion("demo exports"))).code).toBe("confirmation_mismatch");
     const d = await m.requestDeletion("Demo Exports");
     expect(d.status).toBe("scheduled");
     expect(graceDaysLeft(d)).toBe(30);

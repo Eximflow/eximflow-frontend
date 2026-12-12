@@ -91,7 +91,7 @@ describe("carried, changes, diff", () => {
     const flat = flatten(base);
     expect(flat["master.consignee_lines"]).toEqual(["TO THE ORDER OF NORDBANK AG", "HAMBURG"]);
     expect(flat["master.lines.1.description"]).toBe("Samples");
-    const after = apply(base, { "master.consignee_lines": ["RHEIN CHEMIE"], doc_date: "2026-12-02" });
+    const after = apply(base, { "master.consignee_lines": ["DEMO CHEMIE"], doc_date: "2026-12-02" });
     expect(diff(base, after).map((c) => c.path)).toEqual(["doc_date", "master.consignee_lines"]);
   });
 });

@@ -642,7 +642,7 @@ export function presentationMoves(p: Pick<PresentationReceived, "status">): { de
 /* register rows (LC-01)                                               */
 /* ------------------------------------------------------------------ */
 
-/** The first line of a multi-line SWIFT party field ("RHEIN CHEMIE…\nKAISERSTR 12…" → "RHEIN CHEMIE…"). */
+/** The first line of a multi-line SWIFT party field ("DEMO CHEMIE…\nKAISERSTR 12…" → "DEMO CHEMIE…"). */
 export function firstLine(text: string | null | undefined): string | null {
   const line = (text ?? "").split("\n").map((l) => l.trim()).find(Boolean);
   return line ?? null;
