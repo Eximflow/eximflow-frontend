@@ -996,7 +996,9 @@
       "notSaved": "未保存。",
       "changed": "此保函已被更改。我们已刷新页面；请核对后重试。",
       "expiresSoon": "{days, plural, =0 {今天到期} other {# 天后到期}}",
-      "pastExpiry": "此保函已过有效期。"
+      "pastExpiry": "此保函已过有效期。",
+      "edit": "编辑条款",
+      "editBlocked": "只有草稿或有效状态的保函可以编辑。"
     },
     "event": {
       "kind": "事件",
@@ -1029,6 +1031,13 @@
       "reason": "原因",
       "note": "备注",
       "moved": "保函现已变更为{status}"
+    },
+    "edit": {
+      "title": "编辑条款",
+      "description": "可修改此草稿的任何条款。保存后更改才会生效。",
+      "descriptionActive": "保函生效后，金额、币种和出具日期即被锁定。如需变更，请记录减额或展期。",
+      "save": "保存更改",
+      "saved": "保函已更新"
     }
   }
 }
