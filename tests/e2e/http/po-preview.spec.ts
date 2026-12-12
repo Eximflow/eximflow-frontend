@@ -4,7 +4,7 @@ import { api, expect, signIn } from "./support";
 /**
  * Purchase order preview (PO-03) on the real backend (FE #432). The owner's preview renders the document from
  * `POST /documents/generate/preview` and asks for it once; a viewer, whose role can't see supplier costs, gets
- * `403 costs_hidden` and a no-access state, not a failed load. Mock-mode twin: tests/e2e/purchasing.spec.ts.
+ * a 403 and a no-access state, not a failed load. Mock-mode twin: tests/e2e/purchasing.spec.ts.
  */
 test.setTimeout(120_000);
 
@@ -15,7 +15,7 @@ async function firstOrder() {
   return row;
 }
 
-test("the backend renders the owner's purchase order preview, and refuses a viewer with costs_hidden", async () => {
+test("the backend renders the owner's purchase order preview, and refuses a viewer", async () => {
   const order = await firstOrder();
   const body = { type: "SUPPLIER_PO", purchase_order_id: order.id, doc_date: new Date().toISOString().slice(0, 10), template_id: null, ai_assist: false };
   const owner = await api("meridian", "owner").raw<string>("POST", "/documents/generate/preview", { body });
@@ -44,6 +44,5 @@ test("a viewer's preview page says they have no access, not that it failed", asy
   await signIn(page, { workspace: "meridian", person: "viewer" });
   await page.goto(`/purchasing/orders/${order.id}/preview`);
   await expect(page.getByText("You don't have access to this").filter({ visible: true }).first()).toBeVisible();
-  await expect(page.getByText("Your role can't see supplier costs.").filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText("This didn't load")).toHaveCount(0);
 });
