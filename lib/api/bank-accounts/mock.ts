@@ -29,7 +29,7 @@ function clearDefault(currency: string, keep?: string) {
 
 const sortKey = (a: BankAccount) => `${a.archived_at ? 1 : 0}|${a.currency}|${a.is_default ? 0 : 1}|${a.label.toLowerCase()}`;
 
-export const bankAccountsMock: BankAccountsApi = {
+const baseMock: BankAccountsApi = {
   async list(query = {}) {
     checkIncludeArchived(query.include_archived);
     const rows = bankAccountsTable
@@ -70,6 +70,7 @@ export const bankAccountsMock: BankAccountsApi = {
         routing_type: values.routing_type ?? null,
         routing_code: values.routing_code ?? null,
         ad_code: values.ad_code ?? null,
+        bank_party_id: values.bank_party_id ?? null, // #367
         refund_account_status: "none",
         is_default: makeDefault,
         masked: false,
@@ -114,6 +115,30 @@ export const bankAccountsMock: BankAccountsApi = {
       audit({ subject_type: SUBJECT, subject_id: id, action: "delete", summary: `Archived bank account ${row.label}` });
     }),
 };
+
+// --- #367 bank advice chase
+/** 422 `bank_party_not_found` (unknown or archived party), then `bank_party_role` (no role "bank"): the backend's check order. */
+async function requireBankParty(partyId: string | null | undefined): Promise<void> {
+  requirePermission("finance:write");
+  if (!partyId) return; // absent or null: nothing to check (null clears the link)
+  const { partiesApi } = await import("@/lib/api/parties");
+  const party = await partiesApi.get(partyId).catch(() => null);
+  if (!party || party.archived_at) throw problem(422, "That bank was not found. Pick a bank from your parties.", { code: "bank_party_not_found", details: { field: "bank_party_id" } });
+  if (!party.roles.includes("bank")) throw problem(422, "That party is not a bank. Add the bank role to it first, or pick a bank.", { code: "bank_party_role", details: { field: "bank_party_id" } });
+}
+
+export const bankAccountsMock: BankAccountsApi = {
+  ...baseMock,
+  create: async (body, opts) => {
+    await requireBankParty(body.bank_party_id);
+    return baseMock.create(body, opts);
+  },
+  update: async (id, body, ifMatch) => {
+    await requireBankParty(body.bank_party_id);
+    return baseMock.update(id, body, ifMatch);
+  },
+};
+// --- end #367
 
 /** Serve the generated operations in mock mode too (`useOp("list_bank_accounts")`, pickers in other modules). */
 export function registerBankAccountsMockOps(): void {

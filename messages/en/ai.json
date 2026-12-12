@@ -265,7 +265,11 @@
     "resumedToast": "Plan resumed.",
     "ran": "Running now.",
     "ranShadow": "Running now in shadow mode: nothing is sent.",
-    "nothingNext": "Nothing to do next."
+    "nothingNext": "Nothing to do next.",
+    "waitingOn": {
+      "bank": "Waiting on the bank"
+    },
+    "waitingOnOther": "Waiting on {who}"
   },
   "risks": {
     "first_contact": "First message to this recipient",

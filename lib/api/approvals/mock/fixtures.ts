@@ -33,6 +33,7 @@ export const APPROVAL_IDS = {
   finalizePl: fixtureId(0xa1, 16),
   lcAmendment: fixtureId(0xa1, 17),
   siGulf: fixtureId(0xa1, 18),
+  bankAdvice: fixtureId(0xa1, 19), // #367
   // decided
   autoOpen: fixtureId(0xa1, 31),
   autoSent: fixtureId(0xa1, 32),
@@ -57,6 +58,8 @@ export const SHIPMENT_IDS: Record<string, string> = {
   "IMP-0107": fixtureId(0xd0, 107),
 };
 export const INVOICE_IDS: Record<string, string> = { "INV-26-0091": fixtureId(0xd1, 91), "INV-26-0084": fixtureId(0xd1, 84), "INV-26-0077": fixtureId(0xd1, 77) };
+/** #367: the part-paid invoice of the money demo workspace (INV-2026-0142) that the Collections desk chases the bank for. */
+export const BANK_CHASE_INVOICE_ID = "00000000-0000-4000-8004-000000005002";
 export const OTHER_SUBJECT_IDS = { "PO-26-0033": fixtureId(0xd2, 33), "ENQ-26-0144": fixtureId(0xd3, 144), "LC-26-0012": fixtureId(0xd4, 12), "THR-0931": fixtureId(0xd5, 931) };
 
 interface Seed {
@@ -303,6 +306,15 @@ function pending(): Seed[] {
       reasoning: { trigger: "Booking confirmed; SI cut-off in 3 days", reasoning: "Shipping instructions went back to asking first after a wrong consignee 3 days ago.", if_approved: "Emails the SI to Imran Qureshi." },
       confidence: "0.9500", expiresIn: 3 * DAY, createdAgo: 3 * HOUR, reason: "always_ask", policyId: POLICY_IDS.shippingInstructions, trigger: "deterministic",
     },
+    // --- #367 bank advice chase: round 1 of the desk's ask to the bank (the document name comes from the country pack)
+    {
+      id: A.bankAdvice, automation: "collections", action: "send_message", desk: "collections", subject: { type: "invoice", id: BANK_CHASE_INVOICE_ID, ref: "INV-2026-0142" }, party: P.harbourBank,
+      summary: "Ask Harbour Trade Bank for the inward remittance message (IRM) for INV-2026-0142",
+      payload: { subject: "INV-2026-0142 · inward remittance message (IRM)", body: "Dear Trade services desk,\n\nWe received a payment of USD 20,000.00 against invoice INV-2026-0142 but the inward remittance message (IRM) has not reached us. Could you please send it so we can complete the export realisation?\n\nKind regards,\nMeridian Exports" },
+      reasoning: { trigger: "USD 20,000.00 was received and the inward remittance message (IRM) is not mapped yet.", reasoning: "The bank issues the message for a payment it received; the export realisation waits for it.", if_approved: "Emails the Trade services desk at Harbour Trade Bank (first reminder)." },
+      confidence: "0.9400", money: { amount: "20000.00", currency: "USD" }, expiresIn: 3 * DAY, createdAgo: 2 * HOUR, reason: "always_ask", trigger: "deterministic",
+    },
+    // --- end #367
   ];
 }
 

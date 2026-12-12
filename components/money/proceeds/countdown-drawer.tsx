@@ -83,6 +83,9 @@ export function CountdownDrawer({
   const r = d ?? row;
   const none = t("countdown.none");
   const term = declarationTerm.toLowerCase();
+  // --- #367 the invoice whose payment has no bank advice yet (the first one when every invoice has one)
+  const chaseInvoice = d ? (d.invoices.find((i) => !d.remittance_allocations.some((a) => a.invoice_id === i.id)) ?? d.invoices[0])?.id : undefined;
+  // --- end #367
 
   const body = !r ? (
     detail.error instanceof ApiError && detail.error.status === 404 ? (
@@ -129,9 +132,18 @@ export function CountdownDrawer({
 
       {r.next_action === "get_bank_advice" && (
         <Callout tone="info">
+          <div className="flex flex-wrap items-center gap-x-4"> {/* #367 */}
           <Link href="/payments/realisation/irm?new=1" className={linkCls}>
             {t("countdown.mapAdvice", { advice: adviceTerm, term })}
           </Link>
+          {/* --- #367 see the bank chase */}
+          {chaseInvoice && (
+            <Link href={`${subjectHref("invoice", chaseInvoice) ?? `/payments/invoices/${chaseInvoice}`}#next-steps`} className={linkCls} data-bank-chase>
+              {t("countdown.seeBankChase")}
+            </Link>
+          )}
+          {/* --- end #367 */}
+          </div>
         </Callout>
       )}
 
