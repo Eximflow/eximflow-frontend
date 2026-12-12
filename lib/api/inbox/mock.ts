@@ -78,7 +78,7 @@ function approvalFor(d: ThreadDetail, body: string, instruction: string): Propos
       automation: "smart_inbox",
       automation_name: "Smart inbox",
       ai_run_id: newUid("run"),
-      channel: d.channel === "a2a" ? null : d.channel,
+      channel: d.channel === "a2a" ? null : d.channel === "whatsapp_member" ? "whatsapp" : d.channel,
       confidence: "0.87",
       created_at: now,
       decided_at: null,
@@ -126,7 +126,7 @@ export function mockDraftBody(d: ThreadDetail, instruction: string, signer: stri
   const first = inbound?.from_name?.split(/[\s·]/)[0] ?? null;
   const core = instruction.trim().replace(/\s+/g, " ");
   const sentence = core ? core[0].toUpperCase() + core.slice(1) + (/[.!?]$/.test(core) ? "" : ".") : "Thank you for your message. We will come back to you shortly.";
-  if (d.channel === "whatsapp") return `${first ? `Hi ${first}, ` : ""}${sentence}`;
+  if (d.channel === "whatsapp" || d.channel === "whatsapp_member") return `${first ? `Hi ${first}, ` : ""}${sentence}`;
   return `${first ? `Dear ${first},` : "Hello,"}\n\n${sentence}\n\nBest regards,\n${signer}\nDemo Exports`;
 }
 
@@ -197,7 +197,7 @@ export const inboxMock: InboxApi = {
     const t = find(id);
     const d = t.detail;
     if (!d.party_id) throw conflict("Link this conversation to a party first, so the reply goes to its contacts.", { code: "no_party" });
-    const channel = d.channel === "whatsapp" ? "whatsapp" : "email";
+    const channel = d.channel === "whatsapp" || d.channel === "whatsapp_member" ? "whatsapp" : "email";
     let contactIds = body.contact_ids ?? [];
     if (!contactIds.length) {
       const sender = d.messages.find((m) => m.direction === "inbound")?.from_address;

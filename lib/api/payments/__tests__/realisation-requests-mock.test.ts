@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { isApiError } from "@/lib/api/core/errors";
 import { approve, resetApprovalsMockV2 } from "@/lib/api/approvals/mock/state";
 import { partiesApi } from "@/lib/api/parties";
+import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
 import { proceedsApi } from "@/lib/api/proceeds";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { db, resetAllMoneyMocks } from "../mock";
@@ -66,6 +67,17 @@ describe("realisation requests in mock mode", () => {
     expect(await code(proceedsApi.sendRequest(req.id, { bank_party_id: customer.id, contact_ids: ["c"] }, drafted.version))).toBe("422 bank_party_role");
     const b = await bank();
     expect(await code(proceedsApi.sendRequest(req.id, { bank_party_id: b.id, contact_ids: [] }, drafted.version))).toBe("422 request_contacts_required");
+  });
+
+  it("send works with the seeded synthetic bank and its own contact (demo mode, #412)", async () => {
+    const req = await draft();
+    const bankId = PARTY_IDS["sample-bank"];
+    const [contact] = await partiesApi.listContacts(bankId);
+    expect(contact).toBeTruthy();
+    const drafted = await proceedsApi.draftRequestLetter(req.id);
+    const proposed = await proceedsApi.sendRequest(req.id, { bank_party_id: bankId, contact_ids: [contact.id] }, drafted.version);
+    expect(proposed.approval_id).toBeTruthy();
+    expect(proposed.status).toBe("draft");
   });
 
   it("send makes a real pending approval; approving it sends the letter (the request becomes sent), refusing frees the request", async () => {

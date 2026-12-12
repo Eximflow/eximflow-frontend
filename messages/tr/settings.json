@@ -71,6 +71,10 @@
       "label": "Kullanıcılar",
       "description": "Kişi davet edin, rolleri ve onay limitlerini değiştirin, devre dışı bırakın"
     },
+    "outside-people": {
+      "label": "Dış kişiler",
+      "description": "Portal erişimi olan gümrük müşavirleri, taşıma aracıları, alıcılar ve tedarikçiler ile incelenecek yüklemeleri"
+    },
     "roles": {
       "label": "Roller ve yetkiler",
       "description": "Her rolün neleri görebildiği ve yapabildiği"
@@ -119,6 +123,22 @@
       "label": "Webhook'lar",
       "description": "Olayları kendi sistemlerinize gönderin: abonelikler, imzalama sırrı, teslimatlar"
     },
+    "lead-sources": {
+      "label": "Potansiyel müşteri kaynakları",
+      "description": "Yeni potansiyel müşteri getiren web formları ve diğer kanallar: anahtarlar ve yenileme"
+    },
+    "external-systems": {
+      "label": "Dış sistemler",
+      "description": "Çalışma alanınızda okumasına veya taslak hazırlamasına izin verdiğiniz harici yapay zeka araçları: erişim ve etkinlik"
+    },
+    "insurance": {
+      "label": "Sigorta poliçeleri",
+      "description": "Kargo ve diğer poliçeler: teminat, bitiş tarihi ve hasarlar"
+    },
+    "bank-facilities": {
+      "label": "Banka kredi limitleri",
+      "description": "Bankalarınızdaki kredi hatları ve limitler, ne kadarının kullanıldığı"
+    },
     "data": {
       "label": "İçe ve dışa aktarma",
       "description": "Excel'den veri getirin; önceki içe ve dışa aktarmalar"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Satın alma",
       "description": "Eşleştirme toleransları, fazla teslim ve son kullanma uyarıları"
+    },
+    "playbooks": {
+      "label": "Hazır iş akışları",
+      "description": "Uygun her sevkiyata aynı adımları ekleyen görev şablonları"
     },
     "holidays": {
       "label": "İş günleri ve tatiller",

@@ -71,6 +71,10 @@
       "label": "Pengguna",
       "description": "Jemput orang, tukar peranan dan had kelulusan, nyahaktifkan"
     },
+    "outside-people": {
+      "label": "Orang luar",
+      "description": "Broker, penghantar kargo, pembeli dan pembekal yang mempunyai akses portal, serta muat naik mereka untuk disemak"
+    },
     "roles": {
       "label": "Peranan dan kebenaran",
       "description": "Apa yang boleh dilihat dan dilakukan oleh setiap peranan"
@@ -119,6 +123,22 @@
       "label": "Webhook",
       "description": "Hantar peristiwa ke sistem anda sendiri: langganan, rahsia tandatangan, penghantaran"
     },
+    "lead-sources": {
+      "label": "Sumber prospek",
+      "description": "Borang web dan saluran lain yang membawa prospek baharu, dengan kunci dan penggiliran"
+    },
+    "external-systems": {
+      "label": "Sistem luaran",
+      "description": "Alat AI luar yang anda benarkan membaca atau menyediakan draf dalam ruang kerja anda: akses dan aktiviti"
+    },
+    "insurance": {
+      "label": "Polisi insurans",
+      "description": "Polisi kargo dan lain-lain: perlindungan, tarikh luput dan tuntutan"
+    },
+    "bank-facilities": {
+      "label": "Kemudahan bank",
+      "description": "Kemudahan kredit dan had dengan bank anda, serta jumlah yang telah digunakan"
+    },
     "data": {
       "label": "Import dan eksport",
       "description": "Bawa data masuk daripada Excel; import dan eksport yang lepas"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Perolehan",
       "description": "Toleransi padanan, amaran lebihan terima dan tarikh luput"
+    },
+    "playbooks": {
+      "label": "Pelan tindakan",
+      "description": "Templat tugas yang menambah langkah yang sama pada setiap penghantaran yang sesuai"
     },
     "holidays": {
       "label": "Hari perniagaan dan cuti",

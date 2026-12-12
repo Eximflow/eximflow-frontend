@@ -26,12 +26,6 @@
     "posted": "Diposting",
     "reversed": "Dibalik"
   },
-  "qc": {
-    "pending": "Menunggu QC",
-    "passed": "Dirilis",
-    "failed": "Gagal QC",
-    "on_hold": "Ditahan"
-  },
   "expiry": {
     "none": "Tanpa kedaluwarsa",
     "ok": "Kedaluwarsa {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Semua hasil sesuai spesifikasi",
     "verdictFail": "Sebagian hasil di luar spesifikasi",
     "verdictIncomplete": "Hasil belum lengkap"
-  },
-  "inspection": {
-    "passed": "Lulus",
-    "failed": "Gagal",
-    "conditional": "Bersyarat"
   },
   "guards": {
     "archived": "Pesanan pembelian ini diarsipkan. Pulihkan untuk mengubahnya.",
@@ -124,9 +113,7 @@
     "insufficient_stock": "Hanya {available} {unit} yang tersedia pada lot ini.",
     "lot_allocated": "{reserved} dicadangkan dari lot ini. Lepaskan dahulu pencadangannya.",
     "subject_unknown": "Pilih pesanan penjualan atau pengiriman yang terbuka.",
-    "agency_required": "Sebutkan lembaga inspeksi.",
     "date_future": "Tanggal tidak boleh di masa depan.",
-    "lots_required": "Pilih setidaknya satu lot.",
     "has_dependents": "Catatan lain masih menggunakan catatan ini.",
     "supplier_not_invited": "Pemasok tersebut tidak diminta menawarkan harga.",
     "exceeds_purchase_order": "Itu melebihi sisa yang harus dibayar ({left}).",
@@ -136,7 +123,16 @@
     "over_allocation": "Baris ini membutuhkan {needed} {unit}, dan {allocated} {unit} sudah dicadangkan.",
     "hold_reason": "Isi alasan lot ditahan.",
     "order_not_open": "Stok hanya dapat dicadangkan untuk pesanan terbuka, bukan yang sudah dikirim, ditutup, atau dibatalkan.",
-    "product_mismatch": "Lot ini untuk produk yang berbeda dari baris."
+    "product_mismatch": "Lot ini untuk produk yang berbeda dari baris.",
+    "concession_reason_required": "Menerima barang yang tidak lolos memerlukan alasan.",
+    "inspection_no_results": "Masukkan hasil sebelum menyelesaikan inspeksi.",
+    "results_need_review": "Beberapa hasil yang diambil dari dokumen masih perlu diperiksa seseorang sebelum inspeksi diselesaikan.",
+    "inspection_closed": "Inspeksi ini sudah selesai atau dibatalkan dan tidak bisa diubah.",
+    "spec_none_on_date": "Tidak ada spesifikasi produk ini yang berlaku pada tanggal inspeksi.",
+    "spec_choose": "Beberapa mutu berlaku pada tanggal ini. Pilih spesifikasinya.",
+    "parameter_unknown": "Ada hasil untuk butir yang tidak ada di versi spesifikasi ini. Buka formulir lagi dan coba lagi.",
+    "inspection_spec_change": "Spesifikasi hanya bisa diganti selama belum ada hasil yang dimasukkan.",
+    "quantity_unit": "Isi jumlah beserta satuannya."
   },
   "common": {
     "cancel": "Batal",
@@ -572,19 +568,56 @@
   },
   "inspect": {
     "title": "Catat inspeksi",
-    "description": "Hasilnya menentukan status QC setiap lot.",
+    "description": "Masukkan hasil temuan pengujian. Sistem menilai setiap hasil terhadap spesifikasi.",
     "agency": "Lembaga",
     "date": "Diinspeksi pada",
-    "lots": "Lot",
-    "result": "Hasil",
-    "sets": "Lot menjadi: {status}",
-    "report": "Tambahkan laporan inspeksi",
-    "reportHint": "PDF atau gambar",
-    "reportLabel": "Laporan inspeksi · {agency}",
     "notes": "Catatan",
     "confirm": "Simpan inspeksi",
-    "done": "{ref} disimpan · lot {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lot",
+    "type": "Jenis inspeksi",
+    "types": {
+      "incoming": "Barang masuk",
+      "pre_shipment": "Sebelum pengapalan",
+      "production": "Produksi",
+      "retest": "Uji ulang"
+    },
+    "spec": "Spesifikasi",
+    "specInForce": "Versi yang berlaku pada tanggal inspeksi",
+    "specVersion": "{grade} · versi {revision}",
+    "inspector": "Inspektur",
+    "sample": "Referensi sampel",
+    "quantity": "Jumlah yang diuji",
+    "results": "Hasil",
+    "resultsHint": "Kosongkan baris yang tidak diuji.",
+    "limit": "Batas",
+    "resultFor": "Hasil untuk {name}",
+    "remarksFor": "Catatan untuk {name}",
+    "noSpec": "Tidak ada spesifikasi produk ini yang berlaku pada tanggal itu. Tambahkan satu di spesifikasi produk.",
+    "chooseSpec": "Beberapa mutu berlaku pada tanggal ini. Pilih spesifikasinya.",
+    "saved": "{ref} disimpan · {outcome}",
+    "open": "Buka",
+    "outcome": "Hasil akhir",
+    "complete": "Selesaikan inspeksi",
+    "completeHint": "Menyelesaikan akan mengunci hasil.",
+    "completed": "{ref} selesai",
+    "saveResults": "Simpan hasil",
+    "resultsSaved": "Hasil disimpan",
+    "disposition": "Keputusan atas barang",
+    "dispositions": {
+      "accepted": "Diterima",
+      "rejected": "Ditolak",
+      "on_hold": "Ditahan"
+    },
+    "dispositionReason": "Alasan",
+    "concessionHint": "Menerima barang yang tidak lolos memerlukan alasan (konsesi).",
+    "saveDisposition": "Simpan keputusan",
+    "dispositionSaved": "Keputusan disimpan",
+    "needsReview": "Perlu ditinjau",
+    "notTested": "Tidak diuji",
+    "close": "Tutup",
+    "reportOnly": "Hanya dilaporkan",
+    "openRef": "Buka {ref}"
   },
   "coaScreen": {
     "title": "Sertifikat analisis · {lot}",
@@ -778,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Bahan baku",
-      "capital_goods": "Barang modal"
+      "capital_goods": "Barang modal",
+      "tools": "Cetakan, die, dan perkakas"
     },
     "basis": {
       "per_unit": "Per satuan hasil",

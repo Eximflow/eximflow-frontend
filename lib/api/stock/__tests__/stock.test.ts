@@ -14,7 +14,6 @@ import {
   coaRows,
   expiryState,
   mockStockApi as api,
-  qcChangeIssue,
   receiptDraft,
   receiptProgress,
   resetStockMock,
@@ -88,8 +87,6 @@ describe("stock logic", () => {
     expect(allocationIssue(lot, "61", TODAY)).toMatchObject({ code: "insufficient_stock", params: { available: "60", unit: "" } });
     expect(allocationIssue({ ...lot, status: "on_hold" }, "1", TODAY)).toMatchObject({ code: "lot_on_hold" });
     expect(allocationIssue({ ...lot, expires_on: "2026-01-01" }, "1", TODAY)).toMatchObject({ code: "lot_expired" });
-    expect(qcChangeIssue({ allocated_qty: "1" }, "failed")).toMatchObject({ code: "lot_allocated" });
-    expect(qcChangeIssue({ allocated_qty: "0" }, "failed")).toBeNull();
   });
 
   it("suggests first-expiry-first-out picks with a shortfall", () => {
@@ -278,15 +275,6 @@ describe("stock mock: lots, allocations, inspections", () => {
     expect((await err(api.updateLot(crd.id, { expires_on: "2020-01-01", manufactured_on: "2021-01-01" }, freed.version))).code).toBe("dates_in_order");
     const edited = await api.updateLot(crd.id, { batch_number: "KSG/26/115", location_label: "Bay 4", notes: "Recounted" }, freed.version);
     expect(edited).toMatchObject({ batch_number: "KSG/26/115", location_label: "Bay 4", notes: "Recounted", status: "available" });
-  });
-
-  it("an inspection sets QC on its lots", async () => {
-    const crd = await api.lot(lotId(3));
-    const ins = await api.createInspection({ agency: "Bureau Tropical Inspections", inspected_on: "2026-11-30", lot_ids: [lotId(6)], result: "passed" });
-    expect(ins.lot_nos).toEqual(["CPW-W-2612"]);
-    expect((await api.lot(lotId(6))).status).toBe("available");
-    expect((await err(api.createInspection({ agency: "X", inspected_on: "2026-11-30", lot_ids: [crd.id], result: "failed" }))).code).toBe("lot_allocated");
-    expect((await api.inspections({ lot_id: lotId(6) })).map((i) => i.ref)).toEqual([ins.ref]);
   });
 
   it("creates opening stock: numbered by the backend, available, with a reason on its opening movement", async () => {

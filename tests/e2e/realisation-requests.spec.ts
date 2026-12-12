@@ -32,6 +32,39 @@ test.describe("Realisation requests (RLS-05)", () => {
     await expect(page.getByRole("menuitem", { name: "Send for approval" })).toHaveCount(0);
   });
 
+  test("a drafted letter goes to the synthetic bank for approval (the Send dialog completes in demo mode)", async ({ page }) => {
+    test.skip(cardTables(page), "desktop flow");
+    await page.goto("/payments/realisation/requests?new=1&kind=extension");
+    const raise = page.getByRole("dialog", { name: "Request extension or write-off" });
+    await raise.getByRole("combobox", { name: "Shipping bills" }).click();
+    await page.getByRole("option").first().click();
+    await page.keyboard.press("Escape");
+    await raise.getByLabel("New deadline asked for").fill("30 Dec 2031");
+    await raise.getByLabel("New deadline asked for").press("Tab");
+    await raise.getByLabel("Reason").fill("Buyer's bank holds the payment pending a compliance review.");
+    await raise.getByRole("button", { name: "Draft the letter" }).click();
+    const row = page.getByRole("row").filter({ has: page.getByText("Draft", { exact: true }) }).first();
+    await expect(row).toBeVisible();
+    // Drafting the letter opens it; come back to the list (client-side, so the demo data stays).
+    await row.getByRole("button", { name: /^Actions for RRQ/ }).click();
+    await page.getByRole("menuitem", { name: "Draft letter" }).click();
+    await expect(page).toHaveURL(/\/documents\//, { timeout: 30_000 });
+    await page.goBack();
+    const drafted = page.getByRole("row").filter({ has: page.getByText("Draft", { exact: true }) }).first();
+    await drafted.getByRole("button", { name: /^Actions for RRQ/ }).click();
+    await page.getByRole("menuitem", { name: "Send for approval" }).click();
+    const dialog = page.getByRole("dialog", { name: /^Send RRQ.* to the bank$/ });
+    await dialog.getByRole("combobox", { name: "Bank", exact: true }).click();
+    await page.getByRole("option", { name: /Sample Harbour Bank/ }).click();
+    await dialog.getByRole("combobox", { name: "Send to", exact: true }).click();
+    await page.getByRole("option", { name: /Sample Trade Finance Desk/ }).click();
+    await page.keyboard.press("Escape");
+    await dialog.getByRole("button", { name: "Send for approval", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText("Sent for approval", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("row", { name: /Waiting for approval/ }).first()).toBeVisible();
+  });
+
   test("the request already sent to the bank can have the bank's answer recorded", async ({ page }) => {
     test.skip(cardTables(page), "desktop flow");
     await page.goto("/payments/realisation/requests");

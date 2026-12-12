@@ -137,6 +137,14 @@
   --spacing-drawer-lg: 960px;
   --container-content: 1440px;
 
+  /* Home tile reserves (#425): min heights of a loaded tile and its skeleton at the 3-column desktop width (1350 px), with the
+     content capped to fit (4 at-risk rows, 2 extra cut-offs, 4 tasks). Sized from the mock summary's rendered tiles; the
+     layout-shift check in tests/e2e/home.spec.ts guards them. */
+  --spacing-tile-hero: 300px;
+  --spacing-tile-risk: 340px;
+  --spacing-tile-lower: 280px;
+  --spacing-tile-panel: 240px;
+
   /* density (data-density on <html>): h-row, min-h-row, px-cell, py-cell */
   --spacing-row: 44px;
   --spacing-cell: 16px;

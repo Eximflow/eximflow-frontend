@@ -201,6 +201,7 @@
     "noMatchesBody": "Daha fazlasını görmek için filtreleri değiştirin ya da temizleyin.",
     "noAccessTitle": "Buna erişiminiz yok",
     "noAccessGeneric": "Rolünüz bunu içermiyor.",
+    "noAccessCosts": "Rolünüz maliyetleri ve marjları göremiyor.",
     "noAccessNamed": "Rolünüz {what} {verb} yetkisine sahip değil.",
     "verbSee": "görme",
     "verbApprove": "onaylama",

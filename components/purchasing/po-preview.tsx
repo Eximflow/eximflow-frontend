@@ -2,7 +2,9 @@
 
 // PO-03 Purchase order preview
 import { useMemo, useState } from "react";
-import { GeneratedDocumentSurface, useDocumentPreview } from "@/components/patterns";
+import { GeneratedDocumentSurface } from "@/components/patterns";
+import { NoAccess } from "@/components/patterns/states/states";
+import { documentPreviewKey, previewHtml } from "@/components/patterns/documents/data";
 import { Button, Checkbox, ContactPicker, DateInput, Dialog, IconDownload, IconSend, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useAiEnabled } from "@/lib/api/me";
@@ -46,7 +48,9 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
   const [generating, setGenerating] = useState(false);
   const [sending, setSending] = useState(false);
   const request = useMemo(() => ({ type: "SUPPLIER_PO" as const, purchase_order_id: po.id, doc_date: docDate, template_id: template === "standard" ? null : template, ai_assist: aiAssist && ai.enabled }), [po.id, docDate, template, aiAssist, ai.enabled]);
-  const preview = useDocumentPreview(request, `${po.version}-${template}-${docDate}`);
+  // The surface owns the one live preview request. A second `useDocumentPreview` here sent the same POST twice
+  // (two query keys), so the page double-fired it; Download reads the HTML once, when asked.
+  const [downloading, setDownloading] = useState(false);
 
   const generate = async () => {
     setGenerating(true);
@@ -61,9 +65,18 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     }
   };
 
-  const download = () => {
-    const html = preview.data;
-    if (!html) return;
+  const download = async () => {
+    setDownloading(true);
+    let html: string;
+    try {
+      // The surface already fetched this exact preview: reuse it, ask again only when it isn't there.
+      html = client.getQueryData<string>(documentPreviewKey(request, `${po.version}-${template}-${docDate}-${aiAssist}`)) ?? (await previewHtml(request));
+    } catch (err) {
+      toast(errorText(err), { tone: "block" });
+      return;
+    } finally {
+      setDownloading(false);
+    }
     const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
     const a = document.createElement("a");
     a.href = url;
@@ -71,6 +84,10 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  // The backend refuses the preview of a purchase order to roles that can't see supplier costs (403). The order
+  // carries the server's own verdict (`costs_visible`, custom roles included): say so instead of asking (FE #432).
+  if (!po.costs_visible) return <NoAccess reason="costs" className="flex-1" />;
 
   return (
     <div className="mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-4 py-4 md:px-6 md:py-6">
@@ -92,7 +109,7 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
         )}
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" variant="secondary" icon={<IconDownload size={14} />} onClick={download} disabled={!preview.data}>
+            <Button size="sm" variant="secondary" icon={<IconDownload size={14} />} loading={downloading} onClick={() => void download()}>
               {t("preview.download")}
             </Button>
             {canWrite && (

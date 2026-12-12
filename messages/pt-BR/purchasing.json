@@ -26,12 +26,6 @@
     "posted": "Lançado",
     "reversed": "Estornado"
   },
-  "qc": {
-    "pending": "Aguardando QC",
-    "passed": "Liberado",
-    "failed": "QC reprovado",
-    "on_hold": "Retido"
-  },
   "expiry": {
     "none": "Sem validade",
     "ok": "Vence em {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Todos os resultados dentro da especificação",
     "verdictFail": "Alguns resultados estão fora da especificação",
     "verdictIncomplete": "Faltam resultados"
-  },
-  "inspection": {
-    "passed": "Aprovada",
-    "failed": "Reprovada",
-    "conditional": "Condicional"
   },
   "guards": {
     "archived": "Este pedido de compra está arquivado. Restaure-o para alterá-lo.",
@@ -124,9 +113,7 @@
     "insufficient_stock": "Só {available} {unit} está livre neste lote.",
     "lot_allocated": "{reserved} está reservado deste lote. Libere as reservas primeiro.",
     "subject_unknown": "Escolha um pedido de venda ou embarque em aberto.",
-    "agency_required": "Informe a empresa de inspeção.",
     "date_future": "A data não pode ser futura.",
-    "lots_required": "Escolha pelo menos um lote.",
     "has_dependents": "Outros registros ainda usam este.",
     "supplier_not_invited": "Esse fornecedor não foi convidado a cotar.",
     "exceeds_purchase_order": "É mais do que o que resta pagar ({left}).",
@@ -136,7 +123,16 @@
     "over_allocation": "A linha precisa de {needed} {unit}, e {allocated} {unit} já estão reservados.",
     "hold_reason": "Diga por que o lote está retido.",
     "order_not_open": "O estoque só pode ser reservado para pedidos abertos, não enviados, encerrados ou cancelados.",
-    "product_mismatch": "Este lote é de um produto diferente do da linha."
+    "product_mismatch": "Este lote é de um produto diferente do da linha.",
+    "concession_reason_required": "Aceitar mercadoria que não passou exige um motivo.",
+    "inspection_no_results": "Informe os resultados antes de concluir a inspeção.",
+    "results_need_review": "Uma pessoa ainda precisa conferir alguns resultados tirados de um documento antes de concluir a inspeção.",
+    "inspection_closed": "Esta inspeção está concluída ou cancelada e não pode mudar.",
+    "spec_none_on_date": "Nenhuma especificação deste produto vale na data da inspeção.",
+    "spec_choose": "Vários graus valem nesta data. Escolha a especificação.",
+    "parameter_unknown": "Um resultado é de um parâmetro que não está nesta versão da especificação. Abra o formulário de novo e tente outra vez.",
+    "inspection_spec_change": "A especificação só pode mudar enquanto não houver resultados informados.",
+    "quantity_unit": "Informe a quantidade com a unidade."
   },
   "common": {
     "cancel": "Cancelar",
@@ -572,19 +568,56 @@
   },
   "inspect": {
     "title": "Registrar inspeção",
-    "description": "O resultado define a situação de QC de cada lote.",
+    "description": "Informe o que o ensaio encontrou. O sistema julga cada resultado conforme a especificação.",
     "agency": "Empresa",
     "date": "Inspecionado em",
-    "lots": "Lotes",
-    "result": "Resultado",
-    "sets": "Os lotes ficam: {status}",
-    "report": "Adicionar o laudo de inspeção",
-    "reportHint": "PDF ou imagem",
-    "reportLabel": "Laudo de inspeção · {agency}",
     "notes": "Observações",
     "confirm": "Salvar inspeção",
-    "done": "{ref} salvo · lotes {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lote",
+    "type": "Tipo de inspeção",
+    "types": {
+      "incoming": "Mercadoria recebida",
+      "pre_shipment": "Antes do embarque",
+      "production": "Produção",
+      "retest": "Reensaio"
+    },
+    "spec": "Especificação",
+    "specInForce": "Versão em vigor na data da inspeção",
+    "specVersion": "{grade} · versão {revision}",
+    "inspector": "Inspetor",
+    "sample": "Referência da amostra",
+    "quantity": "Quantidade ensaiada",
+    "results": "Resultados",
+    "resultsHint": "Deixe em branco o parâmetro que não foi ensaiado.",
+    "limit": "Limite",
+    "resultFor": "Resultado de {name}",
+    "remarksFor": "Observações de {name}",
+    "noSpec": "Nenhuma especificação deste produto vale nessa data. Adicione uma nas especificações do produto.",
+    "chooseSpec": "Vários graus valem nesta data. Escolha a especificação.",
+    "saved": "{ref} salva · {outcome}",
+    "open": "Abrir",
+    "outcome": "Resultado geral",
+    "complete": "Concluir inspeção",
+    "completeHint": "Ao concluir, os resultados ficam bloqueados.",
+    "completed": "{ref} concluída",
+    "saveResults": "Salvar resultados",
+    "resultsSaved": "Resultados salvos",
+    "disposition": "Decisão sobre a mercadoria",
+    "dispositions": {
+      "accepted": "Aceita",
+      "rejected": "Rejeitada",
+      "on_hold": "Em espera"
+    },
+    "dispositionReason": "Motivo",
+    "concessionHint": "Aceitar mercadoria que não passou exige um motivo (uma concessão).",
+    "saveDisposition": "Salvar decisão",
+    "dispositionSaved": "Decisão salva",
+    "needsReview": "Precisa de revisão",
+    "notTested": "Não ensaiado",
+    "close": "Fechar",
+    "reportOnly": "Somente informar",
+    "openRef": "Abrir {ref}"
   },
   "coaScreen": {
     "title": "Certificado de análise · {lot}",
@@ -778,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Insumos",
-      "capital_goods": "Bens de capital"
+      "capital_goods": "Bens de capital",
+      "tools": "Moldes, matrizes e ferramentas"
     },
     "basis": {
       "per_unit": "Por unidade produzida",

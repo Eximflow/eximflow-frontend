@@ -24,7 +24,8 @@
     "all": "Tümü",
     "email": "E-posta",
     "whatsapp": "WhatsApp",
-    "a2a": "Asistan"
+    "a2a": "Asistan",
+    "whatsapp_member": "WhatsApp (üyenin ilettiği)"
   },
   "row": {
     "unread": "Okunmamış",

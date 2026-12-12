@@ -71,6 +71,10 @@
       "label": "Usuários",
       "description": "Convide pessoas, altere perfis e limites de aprovação, desative"
     },
+    "outside-people": {
+      "label": "Pessoas externas",
+      "description": "Despachantes, transitários, compradores e fornecedores com acesso ao portal, e os envios deles para revisar"
+    },
     "roles": {
       "label": "Perfis e permissões",
       "description": "O que cada perfil pode ver e fazer"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Envie eventos para seus próprios sistemas: assinaturas, segredo de assinatura, entregas"
     },
+    "lead-sources": {
+      "label": "Origens de leads",
+      "description": "Formulários web e outros canais que trazem novos leads, com chaves e rotação"
+    },
+    "external-systems": {
+      "label": "Sistemas externos",
+      "description": "Ferramentas de IA externas que você deixa ler ou preparar rascunhos no seu espaço: acesso e atividade"
+    },
+    "insurance": {
+      "label": "Apólices de seguro",
+      "description": "Apólices de carga e outras: cobertura, vencimento e sinistros"
+    },
+    "bank-facilities": {
+      "label": "Linhas bancárias",
+      "description": "Linhas de crédito e limites com seus bancos, e quanto já foi usado"
+    },
     "data": {
       "label": "Importar e exportar",
       "description": "Traga dados do Excel; importações e exportações anteriores"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Compras",
       "description": "Tolerâncias de conferência, recebimento acima do pedido e alertas de vencimento"
+    },
+    "playbooks": {
+      "label": "Roteiros",
+      "description": "Modelos de tarefas que adicionam as mesmas etapas a cada embarque compatível"
     },
     "holidays": {
       "label": "Dias úteis e feriados",

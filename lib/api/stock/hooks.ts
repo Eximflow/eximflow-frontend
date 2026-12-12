@@ -6,7 +6,7 @@ import { useCursorList } from "@/lib/api/core/pagination";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingKeys } from "@/lib/api/purchasing";
 import { stockApi, stockKeys } from "./index";
-import type { CoaResult, FefoQuery, FefoSuggestion, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCoa, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
+import type { CoaResult, FefoQuery, FefoSuggestion, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, InspectionUpdate, Lot, LotCoa, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
 
 const PO_DETAILS = ["orders", "get_purchase_order"] as const;
 
@@ -158,14 +158,32 @@ export function useSuggestFefo() {
   return useMutation<FefoSuggestion, Error, FefoQuery>({ mutationFn: (query) => stockApi().suggestFefo(query) });
 }
 
+/** The checks of a lot (QC tab), newest first. */
 export function useInspections(lotId?: string | null) {
-  return useQuery({ queryKey: stockKeys.inspections(lotId), queryFn: ({ signal }) => stockApi().inspections({ lot_id: lotId ?? null }, signal) });
+  return useQuery({
+    queryKey: stockKeys.inspections(lotId),
+    queryFn: ({ signal }) => stockApi().inspections({ lot_id: lotId ?? undefined, limit: 50 }, signal),
+    select: (p) => p.items,
+  });
 }
 
-/** QC-01: the result sets each lot's status (refetched, not guessed). */
+export function useInspection(id: string | null | undefined) {
+  return useQuery({ queryKey: stockKeys.inspection(id ?? ""), queryFn: ({ signal }) => stockApi().inspection(id!, signal), enabled: !!id });
+}
+
+/** QC-01: record a check. The backend judges the results; lots are not changed by it. */
 export function useCreateInspection() {
   return useOptimisticMutation<Inspection, InspectionCreate>({
     mutationFn: (body, idempotencyKey) => stockApi().createInspection(body, { idempotencyKey }),
+    invalidate: () => [stockKeys.all],
+  });
+}
+
+/** Results, complete, disposition: the record is replaced by the server's answer (new outcome and version). */
+export function useUpdateInspection(id: string) {
+  return useOptimisticMutation<Inspection, { body: InspectionUpdate; version: number }>({
+    mutationFn: ({ body, version }) => stockApi().updateInspection(id, body, version),
+    onData: (data, _v, set) => set(stockKeys.inspection(id), data),
     invalidate: () => [stockKeys.all],
   });
 }

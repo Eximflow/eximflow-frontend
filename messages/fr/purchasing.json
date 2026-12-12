@@ -26,12 +26,6 @@
     "posted": "Comptabilisée",
     "reversed": "Contrepassée"
   },
-  "qc": {
-    "pending": "En attente de contrôle qualité",
-    "passed": "Libéré",
-    "failed": "Refusé au contrôle qualité",
-    "on_hold": "En suspens"
-  },
   "expiry": {
     "none": "Sans péremption",
     "ok": "Expire le {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Tous les résultats sont conformes",
     "verdictFail": "Certains résultats sont hors spécification",
     "verdictIncomplete": "Résultats manquants"
-  },
-  "inspection": {
-    "passed": "Conforme",
-    "failed": "Non conforme",
-    "conditional": "Sous réserve"
   },
   "guards": {
     "archived": "Ce bon de commande est archivé. Restaurez-le pour le modifier.",
@@ -124,9 +113,7 @@
     "insufficient_stock": "Seulement {available} {unit} est disponible dans ce lot.",
     "lot_allocated": "{reserved} est réservé sur ce lot. Libérez d’abord les réservations.",
     "subject_unknown": "Choisissez une commande client ou une expédition ouverte.",
-    "agency_required": "Indiquez la société d’inspection.",
     "date_future": "La date ne peut pas être dans le futur.",
-    "lots_required": "Choisissez au moins un lot.",
     "has_dependents": "D’autres enregistrements utilisent encore celui-ci.",
     "supplier_not_invited": "Ce fournisseur n'a pas été invité à chiffrer.",
     "exceeds_purchase_order": "C'est plus que le reste à payer ({left}).",
@@ -136,7 +123,16 @@
     "over_allocation": "La ligne demande {needed} {unit} et {allocated} {unit} sont déjà réservés.",
     "hold_reason": "Indiquez pourquoi le lot est en suspens.",
     "order_not_open": "Le stock ne peut être réservé que pour des commandes ouvertes, pas expédiées, clôturées ou annulées.",
-    "product_mismatch": "Ce lot concerne un autre produit que la ligne."
+    "product_mismatch": "Ce lot concerne un autre produit que la ligne.",
+    "concession_reason_required": "Accepter une marchandise non conforme exige un motif.",
+    "inspection_no_results": "Saisissez les résultats avant de terminer l’inspection.",
+    "results_need_review": "Une personne doit encore vérifier certains résultats repris d’un document avant de terminer l’inspection.",
+    "inspection_closed": "Cette inspection est terminée ou annulée ; elle ne peut plus changer.",
+    "spec_none_on_date": "Aucune spécification de ce produit ne s’applique à la date de l’inspection.",
+    "spec_choose": "Plusieurs qualités s’appliquent à cette date. Choisissez la spécification.",
+    "parameter_unknown": "Un résultat concerne un paramètre absent de cette version de la spécification. Rouvrez le formulaire et réessayez.",
+    "inspection_spec_change": "La spécification ne peut changer que tant qu’aucun résultat n’est saisi.",
+    "quantity_unit": "Indiquez la quantité avec son unité."
   },
   "common": {
     "cancel": "Annuler",
@@ -572,19 +568,56 @@
   },
   "inspect": {
     "title": "Enregistrer une inspection",
-    "description": "Le résultat définit le statut de contrôle qualité de chaque lot.",
+    "description": "Saisissez ce que l’essai a donné. Le système juge chaque résultat par rapport à la spécification.",
     "agency": "Société d’inspection",
     "date": "Inspecté le",
-    "lots": "Lots",
-    "result": "Résultat",
-    "sets": "Les lots deviennent : {status}",
-    "report": "Ajouter le rapport d’inspection",
-    "reportHint": "PDF ou image",
-    "reportLabel": "Rapport d’inspection · {agency}",
     "notes": "Notes",
     "confirm": "Enregistrer l’inspection",
-    "done": "{ref} enregistrée · lots {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lot",
+    "type": "Type d’inspection",
+    "types": {
+      "incoming": "Marchandises reçues",
+      "pre_shipment": "Avant expédition",
+      "production": "Production",
+      "retest": "Nouvel essai"
+    },
+    "spec": "Spécification",
+    "specInForce": "Version en vigueur à la date de l’inspection",
+    "specVersion": "{grade} · version {revision}",
+    "inspector": "Inspecteur",
+    "sample": "Référence de l’échantillon",
+    "quantity": "Quantité testée",
+    "results": "Résultats",
+    "resultsHint": "Laissez vide le paramètre qui n’a pas été testé.",
+    "limit": "Limite",
+    "resultFor": "Résultat pour {name}",
+    "remarksFor": "Remarques pour {name}",
+    "noSpec": "Aucune spécification de ce produit ne s’applique à cette date. Ajoutez-en une dans les spécifications du produit.",
+    "chooseSpec": "Plusieurs qualités s’appliquent à cette date. Choisissez la spécification.",
+    "saved": "{ref} enregistrée · {outcome}",
+    "open": "Ouvrir",
+    "outcome": "Résultat",
+    "complete": "Terminer l’inspection",
+    "completeHint": "Terminer verrouille les résultats.",
+    "completed": "{ref} terminée",
+    "saveResults": "Enregistrer les résultats",
+    "resultsSaved": "Résultats enregistrés",
+    "disposition": "Décision sur la marchandise",
+    "dispositions": {
+      "accepted": "Acceptée",
+      "rejected": "Refusée",
+      "on_hold": "En attente"
+    },
+    "dispositionReason": "Motif",
+    "concessionHint": "Accepter une marchandise non conforme exige un motif (une dérogation).",
+    "saveDisposition": "Enregistrer la décision",
+    "dispositionSaved": "Décision enregistrée",
+    "needsReview": "À vérifier",
+    "notTested": "Non testé",
+    "close": "Fermer",
+    "reportOnly": "À titre indicatif",
+    "openRef": "Ouvrir {ref}"
   },
   "coaScreen": {
     "title": "Certificat d’analyse · {lot}",
@@ -778,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Intrants",
-      "capital_goods": "Biens d'équipement"
+      "capital_goods": "Biens d'équipement",
+      "tools": "Moules, matrices et outillage"
     },
     "basis": {
       "per_unit": "Par unité produite",

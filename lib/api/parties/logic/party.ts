@@ -76,11 +76,39 @@ export interface PartyIssue {
 
 const DOMAIN = /^(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 
-/** "@Demo-Chemie.de " → "demo-chemie.de"; an email gives its domain. */
+/** "@Rhein-Chemie.de " → "rhein-chemie.de"; an email gives its domain. */
 export function normalizeEmailDomain(raw: string): string {
   const v = raw.trim().toLowerCase();
   const at = v.lastIndexOf("@");
   return (at >= 0 ? v.slice(at + 1) : v).replace(/^www\./, "").replace(/\.$/, "");
+}
+
+const CONTACT_EMAIL = /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/;
+const CONTACT_PHONE = /^\+[1-9]\d{6,14}$/;
+
+/** Public mail providers (mirror of the backend's FREE_MAIL_DOMAINS, app/services/intake/screening.py). An address there says
+ * nothing about the company, and the backend routes inbound mail to the earliest party owning a domain, so never prefill one. */
+export const FREE_MAIL_DOMAINS: ReadonlySet<string> = new Set([
+  "gmail.com", "googlemail.com", "yahoo.com", "yahoo.co.in", "outlook.com", "hotmail.com", "live.com", "msn.com", "icloud.com", "me.com", "aol.com",
+  "proton.me", "protonmail.com", "gmx.de", "gmx.net", "web.de", "yandex.ru", "mail.ru", "qq.com", "163.com", "126.com", "rediffmail.com", "zoho.com", "naver.com",
+]);
+
+/** The company domain of an email address, or "" when it is not an address or the domain is a public mail provider. */
+export function companyEmailDomain(email: string): string {
+  const v = email.trim();
+  if (!CONTACT_EMAIL.test(v)) return "";
+  const domain = normalizeEmailDomain(v);
+  return FREE_MAIL_DOMAINS.has(domain) ? "" : domain;
+}
+
+/** A lead's email and phone as contact fields: each is kept only when the backend would accept it (E.164 phone; `00` and
+ * separators are tidied first). `dropped` is true when something was given but not usable. */
+export function contactFromLead(emailRaw: string | null | undefined, phoneRaw: string | null | undefined): { email: string | null; phone: string | null; dropped: boolean } {
+  const e = (emailRaw ?? "").trim().toLowerCase();
+  const ph = (phoneRaw ?? "").trim().replace(/[\s().-]/g, "").replace(/^00/, "+");
+  const email = CONTACT_EMAIL.test(e) ? e : null;
+  const phone = CONTACT_PHONE.test(ph) ? ph : null;
+  return { email, phone, dropped: (!!e && !email) || (!!ph && !phone) };
 }
 
 /** "demo-chemie.example" → "https://demo-chemie.example"; null when it can't be a URL. */

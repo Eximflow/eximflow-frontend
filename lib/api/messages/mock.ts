@@ -98,7 +98,7 @@ export function mockParty(id: string): SeedParty | undefined {
 }
 
 /** A party's contact who wrote from `address` (email or WhatsApp number), else the first one reachable on the channel. */
-export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp" | "a2a"): SeedContact | undefined {
+export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp" | "whatsapp_member" | "a2a"): SeedContact | undefined {
   const p = mockParty(partyId);
   if (!p) return undefined;
   // An outside AI agent (a2a) is not a person: no contact to reply to.

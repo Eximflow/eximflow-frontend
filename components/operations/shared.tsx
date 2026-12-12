@@ -38,6 +38,9 @@ export function Tile({ title, aside, href, hrefLabel, children, className, delay
   );
 }
 
+/** Final minimum heights of the Home tiles (#425): the loaded tile and its skeleton share them, so nothing shifts when data arrives. */
+export const HOME_TILE_MIN_H = { hero: "min-h-tile-hero", risk: "min-h-tile-risk", lower: "min-h-tile-lower" } as const;
+
 /** Skeleton shaped like a tile (header line + body block). */
 export function TileSkeleton({ className, lines = 3 }: { className?: string; lines?: number }) {
   return (

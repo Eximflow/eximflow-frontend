@@ -95,7 +95,7 @@ function ThreadBody({ d, linkLabel, onBack, onArchive, onToggleRead, onAssign, o
   const linked = d.shipment_id ? { href: `/shipments/${d.shipment_id}`, label: linkLabel.get(d.shipment_id) ?? t("thread.shipment") } : d.order_id ? { href: `/sales/orders/${d.order_id}`, label: linkLabel.get(d.order_id) ?? t("thread.order") } : null;
   const assignee = personName(people.data, d.assigned_to);
   const replies = log.items.filter((e) => e.direction === "outbound");
-  const ChannelIcon = d.channel === "whatsapp" ? IconChat : IconMail;
+  const ChannelIcon = d.channel === "whatsapp" || d.channel === "whatsapp_member" ? IconChat : IconMail;
   const onFile = contacts.data?.find((c) => c.whatsapp) ?? contacts.data?.[0] ?? null;
 
   const more: MenuEntry[] = canWrite

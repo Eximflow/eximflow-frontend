@@ -657,7 +657,9 @@
     "duplicateList": "Kemungkinan duplikat",
     "openExisting": "Buka {name}",
     "addAnyway": "Tetap tambahkan",
-    "duplicateBlocked": "Periksa kemungkinan duplikat terlebih dahulu"
+    "duplicateBlocked": "Periksa kemungkinan duplikat terlebih dahulu",
+    "contactNotSaved": "Mitra ditambahkan. Email dan telepon prospek tidak tersimpan sebagai kontak; tambahkan dari mitra tersebut.",
+    "contactPartial": "Mitra ditambahkan. Email atau telepon prospek tidak benar penulisannya sehingga tidak disimpan; tambahkan dari mitra tersebut."
   },
   "edit": {
     "title": "Ubah {name}",

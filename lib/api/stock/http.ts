@@ -1,7 +1,6 @@
 /**
  * HTTP adapter for stock. Goods receipts, lot and stock reads and lot writes (create, update, allocate, release) use the typed
- * client and return the backend's schema types as they are. Inspections are still MOCK (not wired to the contract yet):
- * the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
+ * client and return the backend's schema types as they are; so do inspections (create with an Idempotency-Key, update with If-Match).
  */
 import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
@@ -9,7 +8,7 @@ import { api } from "@/lib/api/core/typed";
 import { ApiError } from "@/lib/api/core/errors";
 import type { StockApi } from "./api";
 import { locationNames, type LocationNames, warehouseFromApi, type RealLocation } from "./real";
-import type { Inspection, LotCoa } from "./types";
+import type { LotCoa } from "./types";
 
 /** Warehouses for the filter: a role that may not read locations (403) or a workspace without any (404) gets none; any other failure is reported. */
 const loadWarehouses = (signal?: AbortSignal) =>
@@ -75,8 +74,8 @@ export const httpStockApi: StockApi = {
   suggestFefo: (query, signal) => api.get("/stock/fefo-suggestion", { query, signal }),
   // TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections: the CoA screen is read-only here, so nothing is sent.
   saveLotCoa: async (lotId): Promise<LotCoa> => ({ lot_id: lotId, results: [], coa_document_id: null }),
-  // MOCK: GET /inspections not in openapi.json
-  inspections: (query = {}, signal) => request<{ items: Inspection[] }>("/inspections", { query: { ...query }, signal }).then((p) => p.items),
-  // MOCK: POST /inspections not in openapi.json
-  createInspection: (body, opts) => request<Inspection>("/inspections", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
+  inspections: (query = {}, signal) => api.get("/inspections", { query, signal }),
+  inspection: (inspection_id, signal) => api.get("/inspections/{inspection_id}", { path: { inspection_id }, signal }),
+  createInspection: (body, opts) => api.post("/inspections", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
+  updateInspection: (inspection_id, body, version) => api.patch("/inspections/{inspection_id}", { path: { inspection_id }, body, ifMatch: etagFor(version) }),
 };

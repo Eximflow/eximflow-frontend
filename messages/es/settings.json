@@ -71,6 +71,10 @@
       "label": "Usuarios",
       "description": "Invita a personas, cambia roles y límites de aprobación, desactiva"
     },
+    "outside-people": {
+      "label": "Personas externas",
+      "description": "Despachantes de aduana, transitarios, compradores y proveedores con acceso al portal, y sus archivos por revisar"
+    },
     "roles": {
       "label": "Roles y permisos",
       "description": "Qué puede ver y hacer cada rol"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Envía eventos a tus propios sistemas: suscripciones, secreto de firma, entregas"
     },
+    "lead-sources": {
+      "label": "Fuentes de leads",
+      "description": "Formularios web y otros canales que traen nuevos leads, con claves y rotación"
+    },
+    "external-systems": {
+      "label": "Sistemas externos",
+      "description": "Herramientas de IA externas que dejas leer o redactar en tu espacio: acceso y actividad"
+    },
+    "insurance": {
+      "label": "Pólizas de seguro",
+      "description": "Pólizas de carga y otras: cobertura, vencimiento y siniestros"
+    },
+    "bank-facilities": {
+      "label": "Líneas bancarias",
+      "description": "Líneas de crédito y límites con tus bancos, y cuánto se ha usado"
+    },
     "data": {
       "label": "Importar y exportar",
       "description": "Trae datos desde Excel; importaciones y exportaciones anteriores"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Compras",
       "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
+    "playbooks": {
+      "label": "Procedimientos",
+      "description": "Plantillas de tareas que añaden los mismos pasos a cada envío que corresponda"
     },
     "holidays": {
       "label": "Días hábiles y festivos",
