@@ -409,7 +409,9 @@
     "reverseHint": "Sus lotes salen del inventario. No es posible si alguno ya está reservado o usado.",
     "reason": "Motivo",
     "reverseConfirm": "Revertir recepción",
-    "reversed": "Se revirtió {ref}"
+    "reversed": "Se revirtió {ref}",
+    "reversedBy": "Revertida el {date} · {reason}",
+    "lots": "Lotes"
   },
   "grn": {
     "title": "Recibir mercancía",
@@ -436,7 +438,12 @@
     "nothingIncluded": "Marca al menos una línea para recibir.",
     "post": "{count, plural, one {Contabilizar recepción (# línea)} other {Contabilizar recepción (# líneas)}}",
     "posted": "Se contabilizó {ref}",
-    "postedHint": "Los lotes están esperando el control de calidad."
+    "postedHint": "Los lotes están esperando el control de calidad.",
+    "bin": "Ubicación o zona",
+    "binHint": "Opcional, p. ej., muelle 4",
+    "lotAssigned": "Los números de lote se asignan al registrar.",
+    "intro": "Las cantidades aceptadas pasan a ser lotes en stock; las rechazadas nunca entran en stock.",
+    "postedLots": "{count, plural, one {# lote está en stock.} other {# lotes están en stock.}}"
   },
   "grnList": {
     "title": "Recepciones de mercancía",
@@ -448,7 +455,9 @@
     "lots": "Lotes",
     "status": "Estado",
     "emptyTitle": "Aún no se ha recibido mercancía",
-    "emptyBody": "Recibe mercancía contra una orden de compra emitida; las cantidades aceptadas se convierten en lotes."
+    "emptyBody": "Recibe mercancía contra una orden de compra emitida; las cantidades aceptadas se convierten en lotes.",
+    "place": "Lugar",
+    "searchRef": "Buscar por número de recepción o referencia de entrega"
   },
   "stock": {
     "title": "Inventario",

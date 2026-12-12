@@ -409,7 +409,9 @@
     "reverseHint": "其批次将退出库存。如其中任何批次已被预留或使用，则无法冲销。",
     "reason": "原因",
     "reverseConfirm": "冲销收货",
-    "reversed": "{ref} 已冲销"
+    "reversed": "{ref} 已冲销",
+    "reversedBy": "{date} 已冲销 · {reason}",
+    "lots": "批次"
   },
   "grn": {
     "title": "收货",
@@ -436,7 +438,12 @@
     "nothingIncluded": "请至少勾选一行进行收货。",
     "post": "{count, plural, other {过账收货（# 行）}}",
     "posted": "{ref} 已过账",
-    "postedHint": "这些批次正在等待质量控制。"
+    "postedHint": "这些批次正在等待质量控制。",
+    "bin": "货位或区域",
+    "binHint": "选填，例如 4 号货位",
+    "lotAssigned": "批次号在过账时分配。",
+    "intro": "合格数量成为库存批次；拒收数量不会入库。",
+    "postedLots": "{count, plural, other {# 个批次已入库。}}"
   },
   "grnList": {
     "title": "收货单",
@@ -448,7 +455,9 @@
     "lots": "批次",
     "status": "状态",
     "emptyTitle": "暂无收货",
-    "emptyBody": "针对已发出的采购订单收货；合格数量将成为批次。"
+    "emptyBody": "针对已发出的采购订单收货；合格数量将成为批次。",
+    "place": "存放地点",
+    "searchRef": "搜索收货单号或送货参考号"
   },
   "stock": {
     "title": "库存",

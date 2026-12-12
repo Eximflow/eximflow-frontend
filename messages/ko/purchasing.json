@@ -409,7 +409,9 @@
     "reverseHint": "이 입고의 로트는 재고에서 빠집니다. 그중 하나라도 예약되거나 사용되었다면 취소할 수 없습니다.",
     "reason": "사유",
     "reverseConfirm": "입고 취소",
-    "reversed": "{ref} 취소됨"
+    "reversed": "{ref} 취소됨",
+    "reversedBy": "{date} 취소 · {reason}",
+    "lots": "로트"
   },
   "grn": {
     "title": "물품 입고",
@@ -436,7 +438,12 @@
     "nothingIncluded": "입고할 줄을 한 개 이상 선택하세요.",
     "post": "{count, plural, other {입고 기록 전기(#줄)}}",
     "posted": "{ref} 전기됨",
-    "postedHint": "로트는 품질 검사를 기다리고 있습니다."
+    "postedHint": "로트는 품질 검사를 기다리고 있습니다.",
+    "bin": "선반 또는 구역",
+    "binHint": "선택 사항, 예: 4번 베이",
+    "lotAssigned": "로트 번호는 전기할 때 부여됩니다.",
+    "intro": "수락한 수량은 재고의 로트가 되고, 거부한 수량은 재고에 들어가지 않습니다.",
+    "postedLots": "{count, plural, other {로트 #개가 재고에 들어왔습니다.}}"
   },
   "grnList": {
     "title": "물품 입고",
@@ -448,7 +455,9 @@
     "lots": "로트",
     "status": "상태",
     "emptyTitle": "아직 입고된 물품이 없습니다",
-    "emptyBody": "발행된 발주서에 대해 물품을 입고하세요. 수락된 수량은 로트가 됩니다."
+    "emptyBody": "발행된 발주서에 대해 물품을 입고하세요. 수락된 수량은 로트가 됩니다.",
+    "place": "위치",
+    "searchRef": "입고 번호 또는 납품 참조로 검색"
   },
   "stock": {
     "title": "재고",

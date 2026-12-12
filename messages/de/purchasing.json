@@ -409,7 +409,9 @@
     "reverseHint": "Die zugehörigen Lose verlassen den Bestand. Nicht möglich, sobald eines davon reserviert oder verbraucht ist.",
     "reason": "Grund",
     "reverseConfirm": "Wareneingang stornieren",
-    "reversed": "{ref} storniert"
+    "reversed": "{ref} storniert",
+    "reversedBy": "Storniert am {date} · {reason}",
+    "lots": "Lose"
   },
   "grn": {
     "title": "Ware annehmen",
@@ -436,7 +438,12 @@
     "nothingIncluded": "Markieren Sie mindestens eine Position zum Einbuchen.",
     "post": "{count, plural, one {Wareneingang buchen (# Position)} other {Wareneingang buchen (# Positionen)}}",
     "posted": "{ref} gebucht",
-    "postedHint": "Die Lose warten auf die QK."
+    "postedHint": "Die Lose warten auf die QK.",
+    "bin": "Lagerplatz oder Bereich",
+    "binHint": "Optional, z. B. Bucht 4",
+    "lotAssigned": "Losnummern werden beim Buchen vergeben.",
+    "intro": "Angenommene Mengen werden zu Losen im Bestand; abgelehnte gelangen nie in den Bestand.",
+    "postedLots": "{count, plural, one {# Los ist im Bestand.} other {# Lose sind im Bestand.}}"
   },
   "grnList": {
     "title": "Wareneingänge",
@@ -448,7 +455,9 @@
     "lots": "Lose",
     "status": "Status",
     "emptyTitle": "Noch keine Ware angenommen",
-    "emptyBody": "Nehmen Sie Ware zu einer ausgegebenen Bestellung an; angenommene Mengen werden zu Losen."
+    "emptyBody": "Nehmen Sie Ware zu einer ausgegebenen Bestellung an; angenommene Mengen werden zu Losen.",
+    "place": "Ort",
+    "searchRef": "Nach Wareneingangsnummer oder Lieferreferenz suchen"
   },
   "stock": {
     "title": "Bestand",

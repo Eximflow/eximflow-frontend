@@ -409,7 +409,9 @@
     "reverseHint": "Lotnya keluar dari stok. Tidak dapat dilakukan jika salah satunya sudah dicadangkan atau digunakan.",
     "reason": "Alasan",
     "reverseConfirm": "Balikkan penerimaan",
-    "reversed": "{ref} dibalik"
+    "reversed": "{ref} dibalik",
+    "reversedBy": "Dibalik {date} · {reason}",
+    "lots": "Lot"
   },
   "grn": {
     "title": "Terima barang",
@@ -436,7 +438,12 @@
     "nothingIncluded": "Centang setidaknya satu baris untuk diterima.",
     "post": "{count, plural, other {Posting penerimaan (# baris)}}",
     "posted": "{ref} diposting",
-    "postedHint": "Lot menunggu QC."
+    "postedHint": "Lot menunggu QC.",
+    "bin": "Rak atau zona",
+    "binHint": "Opsional, mis. Bay 4",
+    "lotAssigned": "Nomor lot diberikan saat Anda memposting.",
+    "intro": "Kuantitas yang diterima menjadi lot di stok; yang ditolak tidak pernah masuk stok.",
+    "postedLots": "{count, plural, other {# lot ada di stok.}}"
   },
   "grnList": {
     "title": "Penerimaan barang",
@@ -448,7 +455,9 @@
     "lots": "Lot",
     "status": "Status",
     "emptyTitle": "Belum ada barang yang diterima",
-    "emptyBody": "Terima barang terhadap pesanan pembelian yang sudah diterbitkan; kuantitas yang diterima menjadi lot."
+    "emptyBody": "Terima barang terhadap pesanan pembelian yang sudah diterbitkan; kuantitas yang diterima menjadi lot.",
+    "place": "Tempat",
+    "searchRef": "Cari nomor penerimaan atau referensi pengiriman"
   },
   "stock": {
     "title": "Stok",
