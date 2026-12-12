@@ -60,7 +60,7 @@ describe("parties list and board", () => {
     // The synthetic bank (#412) makes the Send dialog for realisation requests usable in demo mode.
     const banks = byRole.groups.find((g) => g.key === "bank")!;
     expect(banks.items.map((p) => p.id)).toEqual([id("sample-bank")]);
-    // A role with nobody in it only shows when empty groups are asked for.
+    // A role with nobody in it only shows when empty groups are asked for (certifying_body: no fixture has it).
     expect(byRole.groups.some((g) => g.key === "certifying_body")).toBe(false);
     expect((await api.board("role", { show_empty: true })).groups.find((g) => g.key === "certifying_body")?.count).toBe(0);
     const byStatus = await api.board("status", {});

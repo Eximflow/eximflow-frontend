@@ -313,7 +313,7 @@ const SPECS: Spec[] = [
     addresses: [["registered", "Upper Hill Road, Block C", null, "Nairobi", "Nairobi", "00100", true]],
   },
   {
-    key: "sample-bank", legal: "Sample Harbour Bank Synthetic Ltd", display: "Sample Harbour Bank (synthetic)", roles: ["bank"], country: "IN",
+    key: "sample-bank", legal: "Sample Harbour Bank Synthetic Ltd", display: "Sample Harbour Bank", roles: ["bank"], country: "IN",
     taxIds: [], domains: ["sample-harbour-bank.example"], currency: "INR", channel: "email", language: "en", createdDaysAgo: 120,
     contacts: [["Sample Trade Finance Desk", "Authorised dealer desk", "tradefinance@sample-harbour-bank.example", "+912255550100", null, "email", "en", true]],
     addresses: [["registered", "Sample Bank House, Block 1", null, "Mumbai", "Maharashtra", "400001", true]],

@@ -704,7 +704,7 @@ export function createRequest(body: RealisationRequestCreate): RealisationReques
 
 /**
  * One request already sent to the bank and waiting for its answer, so "Record approval / rejection" can be tried in demo
- * mode (the mock has no bank party to send a new one to: the parties fixtures deliberately have none).
+ * mode (a new one can be sent to the synthetic bank in the parties fixtures, #412).
  */
 function seedSentRequest(st: P1State): void {
   const rec = realisationRecs().find((r) => r.status === "open" && r.deadline);
