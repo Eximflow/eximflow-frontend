@@ -11,6 +11,7 @@ import { TileSkeleton } from "@/components/operations/shared";
 import { MoneyAtRiskCard } from "@/components/money-at-risk/money-at-risk-card";
 import { AlertsCard, ApprovalsCard, AtRiskCard, CashCard, OrderBookCard, OverdueCard, ProceedsCard, RatesFooter } from "./existing-blocks";
 import { AttentionRow, IncentivesCard, PipelineCard, TopBuyersCard, TurnoverCard } from "./new-blocks";
+import { ProfitCard } from "./profit-card";
 import { useOwnerPeriod } from "./use-owner-period";
 import { useOwnerT } from "./use-owner-t";
 
@@ -62,6 +63,7 @@ export function OwnerDashboardScreen() {
             <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 wide:grid-cols-3">
               <TurnoverCard turnover={data.turnover} period={period} periodLabel={data.cash.period_label} baseCurrency={data.base_currency} />
               {/* slot:profit #246 */}
+              <ProfitCard />
               <TopBuyersCard buyers={data.top_buyers} baseCurrency={data.base_currency} />
               <IncentivesCard block={data.incentives_pending} baseCurrency={data.base_currency} />
             </div>

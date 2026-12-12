@@ -327,6 +327,26 @@
       "line": "{currency} {rate} ({date} itibarıyla, {basis})",
       "none": "Çevirme gerekmedi; tüm tutarlar {base} cinsinden.",
       "missing": "{currencies} için kayıtlı kur yok: bu tutarlar çevrilmez."
+    },
+    "profit": {
+      "title": "Sevkiyat kârı",
+      "loading": "Sevkiyat kârı yükleniyor",
+      "revenue": "Gelir",
+      "margin": "Gerçekleşen marj",
+      "marginPct": "Marj %",
+      "counts": "{shipments, plural, one {# sevkiyat} other {# sevkiyat}} · {provisional} geçici",
+      "provisional": "Geçici",
+      "best": "En iyi sevkiyatlar",
+      "worst": "En zayıf sevkiyatlar",
+      "hiddenList": "Sevkiyat tutarları rolünüz için gizli",
+      "excluded": "{count} kapsam dışı (henüz gelir yok veya kur eksik)",
+      "truncated": "En son 200 sevkiyat gösteriliyor",
+      "shipments": "{shipments, plural, one {# sevkiyat} other {# sevkiyat}}",
+      "empty": {
+        "month": "Bu ay faturalanmış sevkiyat yok",
+        "quarter": "Bu çeyrekte faturalanmış sevkiyat yok",
+        "year": "Bu mali yılda faturalanmış sevkiyat yok"
+      }
     }
   },
   "moneyAtRisk": {

@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (al {date}, {basis})",
       "none": "Nessuna conversione necessaria; tutti gli importi sono in {base}.",
       "missing": "Nessun tasso registrato per {currencies}: questi importi non sono convertiti."
+    },
+    "profit": {
+      "title": "Utile per spedizione",
+      "loading": "Caricamento dell’utile per spedizione",
+      "revenue": "Ricavi",
+      "margin": "Margine effettivo",
+      "marginPct": "Margine %",
+      "counts": "{shipments, plural, one {# spedizione} other {# spedizioni}} · {provisional} provvisorie",
+      "provisional": "Provvisorio",
+      "best": "Spedizioni migliori",
+      "worst": "Spedizioni peggiori",
+      "hiddenList": "Gli importi delle spedizioni sono nascosti per il tuo ruolo",
+      "excluded": "{count} escluse (ancora nessun ricavo o tasso mancante)",
+      "truncated": "Sono mostrate le 200 spedizioni più recenti",
+      "shipments": "{shipments, plural, one {# spedizione} other {# spedizioni}}",
+      "empty": {
+        "month": "Nessuna spedizione fatturata questo mese",
+        "quarter": "Nessuna spedizione fatturata questo trimestre",
+        "year": "Nessuna spedizione fatturata in questo esercizio"
+      }
     }
   },
   "moneyAtRisk": {

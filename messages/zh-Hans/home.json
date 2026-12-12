@@ -327,6 +327,26 @@
       "line": "{currency} {rate}（截至 {date}，{basis}）",
       "none": "无需折算；所有金额均为 {base}。",
       "missing": "{currencies} 没有登记汇率：这些金额未折算。"
+    },
+    "profit": {
+      "title": "货运利润",
+      "loading": "正在加载货运利润",
+      "revenue": "收入",
+      "margin": "实际利润率",
+      "marginPct": "利润率 %",
+      "counts": "{shipments, plural, other {# 票货运}} · {provisional} 票暂定",
+      "provisional": "暂定",
+      "best": "利润最高的货运",
+      "worst": "利润最低的货运",
+      "hiddenList": "货运金额对你的角色不可见",
+      "excluded": "{count} 票未计入（尚无收入或缺少汇率）",
+      "truncated": "显示最近的 200 票货运",
+      "shipments": "{shipments, plural, other {# 票货运}}",
+      "empty": {
+        "month": "本月没有已开票的货运",
+        "quarter": "本季度没有已开票的货运",
+        "year": "本财年没有已开票的货运"
+      }
     }
   },
   "moneyAtRisk": {

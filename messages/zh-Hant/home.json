@@ -327,6 +327,26 @@
       "line": "{currency} {rate}（截至 {date}，{basis}）",
       "none": "無需折算；所有金額均為 {base}。",
       "missing": "{currencies} 沒有登記匯率：這些金額未折算。"
+    },
+    "profit": {
+      "title": "貨運利潤",
+      "loading": "正在載入貨運利潤",
+      "revenue": "收入",
+      "margin": "實際毛利",
+      "marginPct": "毛利率 %",
+      "counts": "{shipments, plural, other {# 筆貨運}} · {provisional} 筆暫定",
+      "provisional": "暫定",
+      "best": "利潤最高的貨運",
+      "worst": "利潤最低的貨運",
+      "hiddenList": "貨運金額對你的角色不可見",
+      "excluded": "{count} 筆未計入（尚無收入或缺少匯率）",
+      "truncated": "顯示最近的 200 筆貨運",
+      "shipments": "{shipments, plural, other {# 筆貨運}}",
+      "empty": {
+        "month": "本月沒有已開票的貨運",
+        "quarter": "本季沒有已開票的貨運",
+        "year": "本財年沒有已開票的貨運"
+      }
     }
   },
   "moneyAtRisk": {

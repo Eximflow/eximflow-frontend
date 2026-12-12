@@ -327,6 +327,26 @@
       "line": "{currency} {rate} ({date} 기준, {basis})",
       "none": "환산이 필요하지 않았습니다. 모든 금액이 {base}입니다.",
       "missing": "{currencies}의 등록된 환율이 없습니다. 해당 금액은 환산되지 않습니다."
+    },
+    "profit": {
+      "title": "선적별 이익",
+      "loading": "선적별 이익을 불러오는 중",
+      "revenue": "매출",
+      "margin": "실제 마진",
+      "marginPct": "마진 %",
+      "counts": "{shipments, plural, other {선적 #건}} · 잠정 {provisional}건",
+      "provisional": "잠정",
+      "best": "이익이 큰 선적",
+      "worst": "이익이 작은 선적",
+      "hiddenList": "선적 금액은 내 역할에서는 표시되지 않습니다",
+      "excluded": "{count}건 제외됨(아직 매출이 없거나 환율이 없음)",
+      "truncated": "최근 선적 200건을 표시합니다",
+      "shipments": "{shipments, plural, other {선적 #건}}",
+      "empty": {
+        "month": "이번 달에 송장 발행된 선적이 없습니다",
+        "quarter": "이번 분기에 송장 발행된 선적이 없습니다",
+        "year": "이번 회계연도에 송장 발행된 선적이 없습니다"
+      }
     }
   },
   "moneyAtRisk": {
