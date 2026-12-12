@@ -360,6 +360,36 @@
     "notConverted": "Belum ditukar",
     "record": "Buka rekod",
     "truncated": "Memaparkan {shown} item terbesar daripada {count} item",
-    "listLabel": "Item yang berisiko"
+    "listLabel": "Item yang berisiko",
+    "ai": {
+      "orderLabel": "Susunan",
+      "orderDefault": "Jumlah terbesar dahulu",
+      "orderAi": "Paling penting dahulu",
+      "rankedBy": "Disusun oleh AI {when}",
+      "suggestedBy": "Dicadangkan oleh AI",
+      "fromTemplate": "Dirangka daripada templat",
+      "draftNext": "Draf langkah seterusnya",
+      "draftTitle": "Draf langkah seterusnya",
+      "draftDescription": "EximFlow menulis mesej itu. Ia menunggu dalam Kelulusan dan tiada apa-apa dihantar sehingga seseorang meluluskannya.",
+      "recipient": "Penerima",
+      "recipientPlaceholder": "Pilih penerimanya",
+      "channel": "Saluran",
+      "channelEmail": "E-mel",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Hubungan",
+      "contactAny": "Hubungan pertama untuk saluran ini",
+      "note": "Nota untuk mesej",
+      "noteCount": "{count} daripada {max} aksara",
+      "submit": "Draf untuk kelulusan",
+      "cancel": "Batal",
+      "drafted": "Draf menunggu dalam Kelulusan",
+      "openApprovals": "Buka",
+      "noContact": "Pihak ini tiada hubungan {channel}",
+      "noContactAddress": "Hubungan ini tiada alamat {channel}",
+      "partyUnavailable": "Pihak ini tidak boleh digunakan untuk draf. Pilih pihak lain.",
+      "noLongerAtRisk": "Item ini tidak lagi berisiko",
+      "noPermission": "Anda perlukan kebenaran untuk menyunting rekod kewangan bagi membuat draf langkah seterusnya.",
+      "failed": "Draf tidak dapat dibuat. Cuba lagi."
+    }
   }
 }

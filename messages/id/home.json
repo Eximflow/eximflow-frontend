@@ -360,6 +360,36 @@
     "notConverted": "Belum dikonversi",
     "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terbesar dari {count} item",
-    "listLabel": "Item yang berisiko"
+    "listLabel": "Item yang berisiko",
+    "ai": {
+      "orderLabel": "Urutan",
+      "orderDefault": "Jumlah terbesar dulu",
+      "orderAi": "Paling penting dulu",
+      "rankedBy": "Diurutkan oleh AI {when}",
+      "suggestedBy": "Disarankan oleh AI",
+      "fromTemplate": "Dibuat dari templat",
+      "draftNext": "Buat draf langkah berikutnya",
+      "draftTitle": "Buat draf langkah berikutnya",
+      "draftDescription": "EximFlow menulis pesannya. Pesan menunggu di Persetujuan dan tidak ada yang dikirim sampai seseorang menyetujuinya.",
+      "recipient": "Penerima",
+      "recipientPlaceholder": "Pilih penerimanya",
+      "channel": "Saluran",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kontak",
+      "contactAny": "Kontak pertama untuk saluran ini",
+      "note": "Catatan untuk pesan",
+      "noteCount": "{count} dari {max} karakter",
+      "submit": "Buat draf untuk persetujuan",
+      "cancel": "Batal",
+      "drafted": "Draf menunggu di Persetujuan",
+      "openApprovals": "Buka",
+      "noContact": "Pihak ini tidak punya kontak {channel}",
+      "noContactAddress": "Kontak ini tidak punya alamat {channel}",
+      "partyUnavailable": "Pihak ini tidak bisa dipakai untuk draf. Pilih pihak lain.",
+      "noLongerAtRisk": "Item ini tidak lagi berisiko",
+      "noPermission": "Anda perlu izin mengedit catatan keuangan untuk membuat draf langkah berikutnya.",
+      "failed": "Draf tidak bisa dibuat. Coba lagi."
+    }
   }
 }
