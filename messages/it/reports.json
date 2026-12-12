@@ -685,6 +685,18 @@
       "failed": "Non riuscito"
     },
     "runs": "Invii recenti",
+    "runsMore": "Mostra invii precedenti",
+    "viewApproval": "Vedi approvazione",
+    "runError": {
+      "creator_no_access": "La persona che ha impostato questo invio non può più aprire questo report.",
+      "saved_view_unavailable": "La vista salvata è stata rimossa.",
+      "report_unavailable": "Questo report non è più disponibile nell'area di lavoro.",
+      "too_many_rows": "Il report ha troppe righe per essere inviato. Restringilo con una vista salvata.",
+      "target_not_supported": "Questo non può essere inviato in modo pianificato.",
+      "external_not_sent": "Inviato al tuo team. I destinatari esterni sono stati esclusi perché la loro approvazione non è aggiornata.",
+      "render_failed": "Non è stato possibile creare il file. Si riproverà la prossima volta.",
+      "unknown": "Questo invio non è stato completato."
+    },
     "trigger": {
       "schedule": "Secondo pianificazione",
       "manual": "Inviato a mano"

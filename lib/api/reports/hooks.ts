@@ -354,7 +354,11 @@ export function useArchiveSchedule() {
 
 export function useRestoreSchedule() {
   const settled = useScheduleSettled();
-  return useMutation({ mutationFn: (id: string) => reportsApi.restoreSchedule(id), onSettled: settled });
+  return useMutation({
+    // Reads the schedule first: the version after an archive is not the one the list last saw (and Undo has only the id).
+    mutationFn: async (id: string) => reportsApi.restoreSchedule(id, etagFor((await reportsApi.getSchedule(id)).version)),
+    onSettled: settled,
+  });
 }
 
 /* ================================================================== dashboards */

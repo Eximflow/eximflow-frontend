@@ -685,6 +685,18 @@
       "failed": "失敗"
     },
     "runs": "最近發送",
+    "runsMore": "顯示較早的寄送",
+    "viewApproval": "查看核准",
+    "runError": {
+      "creator_no_access": "設定此排程的人已無法開啟此報表。",
+      "saved_view_unavailable": "已儲存的檢視已被移除。",
+      "report_unavailable": "此報表在工作區中已無法使用。",
+      "too_many_rows": "報表列數過多，無法寄送。請用已儲存的檢視縮小範圍。",
+      "target_not_supported": "此內容無法依排程寄送。",
+      "external_not_sent": "已寄給你的團隊。公司外部收件者因核准已失效而被略過。",
+      "render_failed": "無法產生檔案，下次將重試。",
+      "unknown": "本次寄送未完成。"
+    },
     "trigger": {
       "schedule": "按定時設定",
       "manual": "手動發送"

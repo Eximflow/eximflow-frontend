@@ -34,7 +34,6 @@ import { REALISATION_DAYS, runReport, type EngineContext } from "./engine";
 import { buildDataset, uid, type FxDataset } from "./fixtures";
 import { interpretQuestion, reportHighlights } from "./insights";
 import {
-  addsExternalRecipient,
   cellLabel,
   classifyRecipients,
   datePreset,

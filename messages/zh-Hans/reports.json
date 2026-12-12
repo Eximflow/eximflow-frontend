@@ -685,6 +685,18 @@
       "failed": "发送失败"
     },
     "runs": "最近发送记录",
+    "runsMore": "显示更早的发送",
+    "viewApproval": "查看审批",
+    "runError": {
+      "creator_no_access": "设置此计划的人已无法打开此报表。",
+      "saved_view_unavailable": "已保存的视图已被删除。",
+      "report_unavailable": "此报表在工作区中已不可用。",
+      "too_many_rows": "报表行数过多，无法发送。请用已保存的视图缩小范围。",
+      "target_not_supported": "此内容无法按计划发送。",
+      "external_not_sent": "已发送给你的团队。公司外部收件人因审批已失效而被跳过。",
+      "render_failed": "无法生成文件，下次将重试。",
+      "unknown": "本次发送未完成。"
+    },
     "trigger": {
       "schedule": "按计划",
       "manual": "手动发送"

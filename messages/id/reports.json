@@ -685,6 +685,18 @@
       "failed": "Gagal"
     },
     "runs": "Pengiriman terakhir",
+    "runsMore": "Tampilkan pengiriman sebelumnya",
+    "viewApproval": "Lihat persetujuan",
+    "runError": {
+      "creator_no_access": "Orang yang mengatur ini tidak lagi dapat membuka laporan ini.",
+      "saved_view_unavailable": "Tampilan tersimpan telah dihapus.",
+      "report_unavailable": "Laporan ini tidak lagi tersedia di ruang kerja.",
+      "too_many_rows": "Laporan memiliki terlalu banyak baris untuk dikirim. Persempit dengan tampilan tersimpan.",
+      "target_not_supported": "Ini tidak dapat dikirim sesuai jadwal.",
+      "external_not_sent": "Terkirim ke tim Anda. Penerima di luar perusahaan dilewati karena persetujuan mereka tidak berlaku.",
+      "render_failed": "File tidak dapat dibuat. Akan dicoba lagi lain kali.",
+      "unknown": "Pengiriman ini tidak selesai."
+    },
     "trigger": {
       "schedule": "Sesuai jadwal",
       "manual": "Dikirim manual"

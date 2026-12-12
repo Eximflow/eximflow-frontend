@@ -7,6 +7,7 @@
  * Archive; Approve/Reject for approvers on waiting rows) and a details drawer with recent sends. Pause and resume
  * are optimistic; "Send now" stays off until an approver has approved outside recipients.
  */
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -74,6 +75,21 @@ function ScheduleState({ s }: { s: ReportSchedule }) {
     </StatusText>
   );
 }
+
+/** "View approval": the approval the outside recipients wait on (`approval_id`). */
+function ApprovalLink({ s }: { s: ReportSchedule }) {
+  const { tl } = useReportsT();
+  if (s.archived_at || s.status !== "pending_approval" || !s.approval_id) return null;
+  return (
+    <Link href={`/approvals?id=${encodeURIComponent(s.approval_id)}`} className="text-[12px] text-action" onClick={(e) => e.stopPropagation()}>
+      {tl("schedule.viewApproval")}
+    </Link>
+  );
+}
+
+const RUN_ERROR_CODES = ["creator_no_access", "saved_view_unavailable", "report_unavailable", "too_many_rows", "target_not_supported", "external_not_sent", "render_failed"] as const;
+type RunErrorCode = (typeof RUN_ERROR_CODES)[number];
+const RUN_ERRORS: ReadonlySet<string> = new Set(RUN_ERROR_CODES);
 
 function statusTone(s: ScheduleStatus) {
   return s === "pending_approval"
@@ -471,7 +487,10 @@ export function SchedulesScreen() {
                   {menuButton(s)}
                 </div>
                 <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                  <ScheduleState s={s} />
+                  <span className="flex flex-wrap items-center gap-2">
+                    <ScheduleState s={s} />
+                    <ApprovalLink s={s} />
+                  </span>
                   <Recipients s={s} />
                 </div>
                 {s.next_run_at && (
@@ -536,7 +555,10 @@ export function SchedulesScreen() {
                       <Recipients s={s} />
                     </td>
                     <td className="border-b border-hairline px-3">
-                      <ScheduleState s={s} />
+                      <span className="flex flex-wrap items-center gap-2">
+                        <ScheduleState s={s} />
+                        <ApprovalLink s={s} />
+                      </span>
                     </td>
                     <td className="border-b border-hairline px-3 tabular-nums text-ink-3">
                       {s.next_run_at ? (
@@ -730,8 +752,9 @@ function ScheduleDrawer({
           )}
           <dl className="m-0 grid grid-cols-[120px_1fr] gap-x-4 gap-y-2.5 text-[13px]">
             <dt className="text-ink-4">{tl("schedule.cols.status")}</dt>
-            <dd className="m-0">
+            <dd className="m-0 flex flex-wrap items-center gap-2">
               <ScheduleState s={s} />
+              <ApprovalLink s={s} />
             </dd>
             <dt className="text-ink-4">{tl("schedule.cols.next")}</dt>
             <dd className="m-0 text-ink-2">
@@ -837,14 +860,28 @@ function ScheduleDrawer({
                       {r.row_count !== null &&
                         ` · ${tl("viewer.rows", { count: r.row_count })}`}
                     </span>
+                    {r.file_name && (
+                      <span className="truncate text-[12px] text-ink-4">
+                        {r.file_name}
+                      </span>
+                    )}
                     {r.error && (
                       <span className="text-[12px] text-block-ink">
-                        {r.error}
+                        {RUN_ERRORS.has(r.error)
+                          ? tl(`schedule.runError.${r.error as RunErrorCode}`)
+                          : tl("schedule.runError.unknown")}
                       </span>
                     )}
                   </li>
                 ))}
               </ol>
+            )}
+            {runs.hasMore && (
+              <div>
+                <Button size="sm" variant="ghost" onClick={() => runs.loadMore()} disabled={runs.isLoadingMore}>
+                  {tl("schedule.runsMore")}
+                </Button>
+              </div>
             )}
           </section>
         </div>

@@ -685,6 +685,18 @@
       "failed": "Fallido"
     },
     "runs": "Envíos recientes",
+    "runsMore": "Mostrar envíos anteriores",
+    "viewApproval": "Ver aprobación",
+    "runError": {
+      "creator_no_access": "La persona que configuró esto ya no puede abrir este informe.",
+      "saved_view_unavailable": "Se eliminó la vista guardada.",
+      "report_unavailable": "Este informe ya no está disponible en el espacio de trabajo.",
+      "too_many_rows": "El informe tiene demasiadas filas para enviarlo. Redúzcalo con una vista guardada.",
+      "target_not_supported": "Esto no se puede enviar de forma programada.",
+      "external_not_sent": "Enviado a su equipo. Se omitieron los destinatarios externos porque su aprobación no está vigente.",
+      "render_failed": "No se pudo generar el archivo. Se reintentará la próxima vez.",
+      "unknown": "Este envío no se completó."
+    },
     "trigger": {
       "schedule": "Según la programación",
       "manual": "Enviado a mano"

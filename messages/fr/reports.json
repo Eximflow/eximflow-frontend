@@ -685,6 +685,18 @@
       "failed": "Échec"
     },
     "runs": "Envois récents",
+    "runsMore": "Afficher les envois plus anciens",
+    "viewApproval": "Voir l'approbation",
+    "runError": {
+      "creator_no_access": "La personne qui a configuré cet envoi ne peut plus ouvrir ce rapport.",
+      "saved_view_unavailable": "La vue enregistrée a été supprimée.",
+      "report_unavailable": "Ce rapport n'est plus disponible dans l'espace de travail.",
+      "too_many_rows": "Le rapport contient trop de lignes pour être envoyé. Réduisez-le avec une vue enregistrée.",
+      "target_not_supported": "Cela ne peut pas être envoyé selon un calendrier.",
+      "external_not_sent": "Envoyé à votre équipe. Les destinataires externes ont été exclus car leur approbation n'est plus à jour.",
+      "render_failed": "Le fichier n'a pas pu être créé. Une nouvelle tentative aura lieu la prochaine fois.",
+      "unknown": "Cet envoi n'a pas abouti."
+    },
     "trigger": {
       "schedule": "Selon la planification",
       "manual": "Envoyé manuellement"

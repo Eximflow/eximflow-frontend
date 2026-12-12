@@ -685,6 +685,18 @@
       "failed": "Falhou"
     },
     "runs": "Envios recentes",
+    "runsMore": "Mostrar envios anteriores",
+    "viewApproval": "Ver aprovação",
+    "runError": {
+      "creator_no_access": "A pessoa que configurou isto não pode mais abrir este relatório.",
+      "saved_view_unavailable": "A visualização salva foi removida.",
+      "report_unavailable": "Este relatório não está mais disponível no espaço de trabalho.",
+      "too_many_rows": "O relatório tem linhas demais para enviar. Reduza-o com uma visualização salva.",
+      "target_not_supported": "Isto não pode ser enviado de forma agendada.",
+      "external_not_sent": "Enviado à sua equipe. Os destinatários externos ficaram de fora porque a aprovação deles não está em dia.",
+      "render_failed": "Não foi possível gerar o arquivo. Será tentado de novo na próxima vez.",
+      "unknown": "Este envio não foi concluído."
+    },
     "trigger": {
       "schedule": "Conforme a programação",
       "manual": "Enviado manualmente"

@@ -685,6 +685,18 @@
       "failed": "Başarısız"
     },
     "runs": "Son gönderimler",
+    "runsMore": "Eski gönderimleri göster",
+    "viewApproval": "Onayı gör",
+    "runError": {
+      "creator_no_access": "Bunu ayarlayan kişi artık bu raporu açamıyor.",
+      "saved_view_unavailable": "Kayıtlı görünüm kaldırıldı.",
+      "report_unavailable": "Bu rapor artık çalışma alanında kullanılamıyor.",
+      "too_many_rows": "Raporda gönderilemeyecek kadar çok satır var. Kayıtlı bir görünümle daraltın.",
+      "target_not_supported": "Bu, zamanlanmış olarak gönderilemez.",
+      "external_not_sent": "Ekibinize gönderildi. Şirket dışı alıcılar, onayları güncel olmadığı için atlandı.",
+      "render_failed": "Dosya oluşturulamadı. Bir sonraki sefer yeniden denenecek.",
+      "unknown": "Bu gönderim tamamlanmadı."
+    },
     "trigger": {
       "schedule": "Zamanlamaya göre",
       "manual": "Elle gönderildi"

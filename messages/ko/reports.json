@@ -685,6 +685,18 @@
       "failed": "실패"
     },
     "runs": "최근 발송",
+    "runsMore": "이전 발송 더 보기",
+    "viewApproval": "승인 보기",
+    "runError": {
+      "creator_no_access": "이 일정을 설정한 사람이 더 이상 이 보고서를 열 수 없습니다.",
+      "saved_view_unavailable": "저장된 보기가 삭제되었습니다.",
+      "report_unavailable": "이 보고서는 더 이상 워크스페이스에서 사용할 수 없습니다.",
+      "too_many_rows": "보고서의 행이 너무 많아 보낼 수 없습니다. 저장된 보기로 범위를 좁히세요.",
+      "target_not_supported": "이 항목은 일정에 따라 보낼 수 없습니다.",
+      "external_not_sent": "팀에 발송했습니다. 승인이 유효하지 않아 회사 외부 수신자는 제외되었습니다.",
+      "render_failed": "파일을 만들지 못했습니다. 다음에 다시 시도합니다.",
+      "unknown": "이 발송은 완료되지 않았습니다."
+    },
     "trigger": {
       "schedule": "예약에 따라",
       "manual": "직접 발송"

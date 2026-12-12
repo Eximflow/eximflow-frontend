@@ -685,6 +685,18 @@
       "failed": "Gagal"
     },
     "runs": "Penghantaran terkini",
+    "runsMore": "Tunjuk penghantaran lebih lama",
+    "viewApproval": "Lihat kelulusan",
+    "runError": {
+      "creator_no_access": "Orang yang menetapkan ini tidak lagi boleh membuka laporan ini.",
+      "saved_view_unavailable": "Paparan tersimpan telah dialih keluar.",
+      "report_unavailable": "Laporan ini tidak lagi tersedia dalam ruang kerja.",
+      "too_many_rows": "Laporan ini mempunyai terlalu banyak baris untuk dihantar. Persempitkan dengan paparan tersimpan.",
+      "target_not_supported": "Ini tidak boleh dihantar mengikut jadual.",
+      "external_not_sent": "Dihantar kepada pasukan anda. Penerima luar syarikat dilangkau kerana kelulusan mereka tidak terkini.",
+      "render_failed": "Fail tidak dapat dibuat. Ia akan dicuba semula pada masa akan datang.",
+      "unknown": "Penghantaran ini tidak selesai."
+    },
     "trigger": {
       "schedule": "Mengikut jadual",
       "manual": "Dihantar secara manual"

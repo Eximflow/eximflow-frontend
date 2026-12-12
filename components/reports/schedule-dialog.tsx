@@ -131,6 +131,15 @@ function initialDraft(
   };
 }
 
+const CODE_FIELDS: Record<string, string> = {
+  format_not_supported: "format",
+  target_not_readable: "target",
+  unknown_report: "target",
+  dashboard_not_found: "target.dashboard_id",
+  recipient_not_member: "recipients",
+  cadence_invalid: "cadence.time",
+};
+
 export function ScheduleDialog({
   open,
   onClose,
@@ -197,7 +206,7 @@ export function ScheduleDialog({
   const entry = catalogue.data?.items.find((r) => r.key === reportKey) ?? null;
   const formats: ReportExportFormat[] =
     draft.target?.kind === "dashboard"
-      ? ["pdf"]
+      ? ["xlsx", "pdf"]
       : (entry?.formats ?? ["xlsx", "csv", "pdf"]);
   const recipients = useMemo(
     () => classifyRecipients(draft.recipients, members.data ?? []),
@@ -335,7 +344,10 @@ export function ScheduleDialog({
       onClose();
     };
     const fail = (e: unknown) => {
-      if (e instanceof ApiError && e.kind === "validation")
+      // The codes the backend raises for a schedule, each shown on the field it concerns.
+      const field = e instanceof ApiError ? CODE_FIELDS[e.code ?? ""] : undefined;
+      if (e instanceof ApiError && field) setServerErrors({ [field]: errorText(e) });
+      else if (e instanceof ApiError && e.kind === "validation")
         setServerErrors(e.fieldErrors);
       else setFormError(errorText(e));
     };

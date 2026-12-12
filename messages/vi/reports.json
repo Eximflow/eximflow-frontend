@@ -685,6 +685,18 @@
       "failed": "Thất bại"
     },
     "runs": "Lần gửi gần đây",
+    "runsMore": "Hiện các lần gửi cũ hơn",
+    "viewApproval": "Xem phê duyệt",
+    "runError": {
+      "creator_no_access": "Người thiết lập lịch này không còn mở được báo cáo này nữa.",
+      "saved_view_unavailable": "Chế độ xem đã lưu đã bị xóa.",
+      "report_unavailable": "Báo cáo này không còn trong không gian làm việc.",
+      "too_many_rows": "Báo cáo có quá nhiều dòng để gửi. Hãy thu hẹp bằng một chế độ xem đã lưu.",
+      "target_not_supported": "Nội dung này không thể gửi theo lịch.",
+      "external_not_sent": "Đã gửi cho nhóm của bạn. Người nhận bên ngoài bị bỏ qua vì phê duyệt của họ không còn hiệu lực.",
+      "render_failed": "Không tạo được tệp. Lần sau sẽ thử lại.",
+      "unknown": "Lần gửi này chưa hoàn tất."
+    },
     "trigger": {
       "schedule": "Theo lịch",
       "manual": "Gửi bằng tay"

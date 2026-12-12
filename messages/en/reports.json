@@ -685,6 +685,18 @@
       "failed": "Failed"
     },
     "runs": "Recent sends",
+    "runsMore": "Show older sends",
+    "viewApproval": "View approval",
+    "runError": {
+      "creator_no_access": "The person who set this up can no longer open this report.",
+      "saved_view_unavailable": "The saved view was removed.",
+      "report_unavailable": "This report isn't available in the workspace any more.",
+      "too_many_rows": "The report has too many rows to send. Narrow it with a saved view.",
+      "target_not_supported": "This can't be sent on a schedule.",
+      "external_not_sent": "Sent to your team. Outside recipients were left out because their approval isn't current.",
+      "render_failed": "The file couldn't be made. It will try again next time.",
+      "unknown": "This send didn't complete."
+    },
     "trigger": {
       "schedule": "On schedule",
       "manual": "Sent by hand"

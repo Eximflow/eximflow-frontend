@@ -685,6 +685,18 @@
       "failed": "失敗"
     },
     "runs": "最近の送信",
+    "runsMore": "以前の送信を表示",
+    "viewApproval": "承認を見る",
+    "runError": {
+      "creator_no_access": "この設定をした人は、このレポートを開けなくなりました。",
+      "saved_view_unavailable": "保存したビューは削除されました。",
+      "report_unavailable": "このレポートはワークスペースで利用できなくなりました。",
+      "too_many_rows": "行数が多すぎて送信できません。保存したビューで絞り込んでください。",
+      "target_not_supported": "これはスケジュール送信できません。",
+      "external_not_sent": "チームに送信しました。社外の宛先は承認が有効でないため除外されました。",
+      "render_failed": "ファイルを作成できませんでした。次回に再試行します。",
+      "unknown": "この送信は完了しませんでした。"
+    },
     "trigger": {
       "schedule": "スケジュールどおり",
       "manual": "手動で送信"
