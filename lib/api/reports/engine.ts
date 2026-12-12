@@ -319,10 +319,12 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
           };
         });
 
-    case "licences":
+    case "licences": {
+      // The seed rows carry the Indian programmes; another pack's licences cycle through its own.
+      // A home pack without relief programmes has no licences report (the mock gates it; no rows here either).
+      const programmes = Object.keys(LICENCE_PROGRAMMES[ctx.homePack ?? "IN"] ?? {});
+      if (!programmes.length) return [];
       return ds.licences.map((l, li) => {
-        // The seed rows carry the Indian programmes; another pack's licences cycle through its own.
-        const programmes = Object.keys(LICENCE_PROGRAMMES[ctx.homePack ?? "IN"] ?? LICENCE_PROGRAMMES.IN);
         const type = programmes.includes(l.type) ? l.type : programmes[li % programmes.length];
         const balance = subExact(l.eo_required_inr, l.eo_fulfilled_inr, 2);
         const dl = deadlineState(l.eo_deadline, today, 90, 30);
@@ -345,6 +347,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
           dims: { type, status: l.status, eo_deadline: l.eo_deadline },
         };
       });
+    }
 
     case "ageing":
       return []; // served by runAgeing

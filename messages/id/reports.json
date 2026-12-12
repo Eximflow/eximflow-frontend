@@ -187,7 +187,8 @@
       "latest_shipment": "Batas pengiriman",
       "expiry": "Kedaluwarsa",
       "presentation_days": "Periode penyerahan dokumen",
-      "status": "Status"
+      "status": "Status",
+      "currency": "Mata uang"
     },
     "sales": {
       "dimension": "Nama",
@@ -196,7 +197,9 @@
       "value_base": "Nilai (dasar)",
       "previous_base": "Periode sebelumnya",
       "change": "Perubahan",
-      "share": "Porsi"
+      "share": "Porsi",
+      "last_order": "Pesanan terakhir",
+      "unit": "Satuan"
     },
     "margin": {
       "shipment": "Pengiriman",
@@ -427,22 +430,29 @@
     "claimed": "Diklaim",
     "sanctioned": "Disetujui",
     "credited": "Dikreditkan",
-    "advised": "Diberitahukan",
-    "partly_utilised": "Sebagian ditarik",
-    "fully_utilised": "Seluruhnya ditarik",
     "expired": "Kedaluwarsa",
-    "eo_fulfilled": "Kewajiban terpenuhi",
-    "redeemed": "Ditebus",
-    "lapsed": "Gugur",
     "sea_fcl": "Laut, kontainer penuh (FCL)",
     "sea_lcl": "Laut, kontainer bersama (LCL)",
     "air": "Udara",
     "freight": "Biaya angkut",
     "purchase": "Biaya pembelian",
     "fx": "Kurs",
-    "duties": "Bea",
     "other": "Lainnya",
-    "none": "Tidak ada perubahan"
+    "none": "Tidak ada perubahan",
+    "received": "Diterima",
+    "accepted": "Disetujui",
+    "utilized": "Terpakai",
+    "draft_received": "Draf diterima",
+    "under_review": "Ditinjau",
+    "amendment_requested": "Perubahan diminta",
+    "cancelled": "Dibatalkan",
+    "application_draft": "Draf permohonan",
+    "applied": "Diajukan ke bank",
+    "issued": "Diterbitkan",
+    "active": "Aktif",
+    "obligation_fulfilled": "Kewajiban terpenuhi",
+    "closure_applied": "Penutupan diajukan",
+    "local": "Biaya lokal"
   },
   "documents": {
     "commercial_invoice": "Faktur komersial",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "Skema EOU / SEZ"
   },
   "buckets": {
     "current": "Belum jatuh tempo",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Laporan ini memerlukan izin yang tidak dimiliki peran Anda.",
       "pack": "Laporan ini hanya berlaku untuk {packs}.",
-      "packTitle": "Tidak digunakan di ruang kerja ini"
+      "packTitle": "Tidak digunakan di ruang kerja ini",
+      "packNone": "Laporan ini tidak tersedia untuk negara ruang kerja Anda."
     },
     "openRecord": "Buka {ref}",
     "days": "{count, plural, one {# hari} other {# hari}}",
@@ -964,10 +976,13 @@
     "search": "Cari di laporan"
   },
   "productCategories": {
-    "spices": "Rempah-rempah",
     "food": "Makanan",
     "textiles": "Tekstil",
     "chemicals": "Bahan kimia",
-    "engineering": "Barang teknik"
+    "engineering": "Barang teknik",
+    "agri": "Produk pertanian",
+    "pharma": "Farmasi",
+    "ceramics": "Keramik",
+    "electronics": "Elektronik"
   }
 }

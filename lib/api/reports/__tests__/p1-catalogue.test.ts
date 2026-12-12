@@ -6,6 +6,7 @@ import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
 import backend from "./fixtures/p1-backend-catalogue.json";
 import { fromBackendKey, toBackendKey, toCatalogue, toCatalogueEntry, toReportResult } from "../adapt";
 import { REPORTS, reportDefinition } from "../catalogue";
+import { codeTone } from "@/components/reports/context";
 import { reportsHttp } from "../http";
 import { reportsMock, reportsMockApi } from "../mock";
 import type { ReportKey } from "../types";
@@ -203,3 +204,63 @@ function resultFor(key: string, absent: readonly string[]) {
     notes: [],
   };
 }
+
+describe("P1 review round (#159)", () => {
+  const owner = () => reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["IN", "US", "EU", "AE"] });
+
+  it("b2_licences_follow_the_home_pack: Hong Kong has none, and neither run nor catalogue offers it", async () => {
+    setApiMode(null);
+    owner();
+    const cases: [string, boolean][] = [["org_demo_harbourline", false], ["org_demo_meridian", true], ["org_demo_nordhafen", true], ["org_demo_lakeshore", true], ["org_demo_gulfgate", true]];
+    for (const [org, has] of cases) {
+      setCurrentDemo("demo_owner", org);
+      const lic = (await reportsMockApi.catalogue()).items.find((i) => i.key === "licences")!;
+      expect(lic.available, org).toBe(has);
+      if (!has) await expect(reportsMockApi.run("licences", {})).rejects.toMatchObject({ kind: "not_found" });
+      else {
+        const r = await reportsMockApi.run("licences", {});
+        const types = new Set(lic.columns.find((c) => c.key === "type")!.options);
+        expect(r.rows.length).toBeGreaterThan(0);
+        expect(r.rows.every((row) => types.has(String(row.cells.type)))).toBe(true);
+        // n2: the run's own columns carry the home pack's options, not the union.
+        expect(r.columns.find((c) => c.key === "type")!.options).toEqual([...types]);
+      }
+    }
+    expect(fe("licences").packs).toBeNull();
+  });
+
+  it("n4_p1_reports_open_to_trade_read_or_finance_read like the server", async () => {
+    setApiMode(null);
+    reportsMock.configure({ permissions: ["finance:read"], enabledPacks: ["IN"] });
+    for (const key of KEYS) expect((await reportsMockApi.run(key, {})).key).toBe(key);
+    reportsMock.configure({ permissions: ["tenant:read"] });
+    await expect(reportsMockApi.run("lc", {})).rejects.toMatchObject({ kind: "forbidden" });
+  });
+
+  it("s3_viewer_is_not_offered_cost_filters_or_groups", async () => {
+    setApiMode(null);
+    reportsMock.configure({ permissions: ROLE_PERMISSIONS.viewer, enabledPacks: ["IN"] });
+    const margin = (await reportsMockApi.catalogue()).items.find((i) => i.key === "margin")!;
+    expect(margin.filters.map((f) => f.key)).toEqual(["etd", "buyer"]);
+    expect(margin.group_by.map((g) => g.key)).toEqual(["buyer", "etd_month"]);
+    // Asked for anyway, the run ignores them: no grouping, no filtering.
+    const r = await reportsMockApi.run("margin", { group_by: "variance_driver", filters: { below_costed: true } });
+    expect(r.group_by).toBeNull();
+    expect(r.applied_filters).toEqual({});
+    // The owner still has both.
+    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner });
+    const full = (await reportsMockApi.catalogue()).items.find((i) => i.key === "margin")!;
+    expect(full.filters.map((f) => f.key)).toContain("below_costed");
+    expect(full.group_by.map((g) => g.key)).toContain("variance_driver");
+  });
+
+  it("s5_tones_are_scoped_to_the_report", () => {
+    expect(codeTone("received", "lc")).toBe("warn");
+    expect(codeTone("accepted", "lc")).toBe("ok");
+    expect(codeTone("cancelled", "lc")).toBe("block");
+    expect(codeTone("obligation_fulfilled", "licences")).toBe("ok");
+    // Another report's `received` keeps its colour.
+    expect(codeTone("received", "pending-documents")).toBe(codeTone("received"));
+    expect(codeTone("received", "pending-documents")).toBe("neutral");
+  });
+});

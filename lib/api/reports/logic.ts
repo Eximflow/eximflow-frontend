@@ -292,10 +292,11 @@ export function splitColumns(def: ReportDefinition, permissions: readonly (Permi
 
 /** Whether the person and workspace can run a report at all. */
 export function reportAvailability(
-  def: Pick<ReportDefinition, "requires" | "packs">,
+  def: Pick<ReportDefinition, "requires" | "packs"> & { requires_any?: readonly string[] },
   ctx: { permissions: readonly (Permission | string)[]; enabledPacks: readonly string[] },
 ): "ok" | "forbidden" | "pack_not_enabled" {
-  if (!def.requires.every((p) => ctx.permissions.includes(p))) return "forbidden";
+  const allowed = def.requires_any ? def.requires_any.some((p) => ctx.permissions.includes(p)) : def.requires.every((p) => ctx.permissions.includes(p));
+  if (!allowed) return "forbidden";
   if (def.packs && !def.packs.some((p) => ctx.enabledPacks.includes(p))) return "pack_not_enabled";
   return "ok";
 }

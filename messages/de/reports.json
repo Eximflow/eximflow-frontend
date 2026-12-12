@@ -187,7 +187,8 @@
       "latest_shipment": "Letzte Verschiffung",
       "expiry": "Ablauf",
       "presentation_days": "Einreichungsfrist (Tage)",
-      "status": "Status"
+      "status": "Status",
+      "currency": "Währung"
     },
     "sales": {
       "dimension": "Name",
@@ -196,7 +197,9 @@
       "value_base": "Wert (Basis)",
       "previous_base": "Vorheriger Zeitraum",
       "change": "Veränderung",
-      "share": "Anteil"
+      "share": "Anteil",
+      "last_order": "Letzte Bestellung",
+      "unit": "Einheit"
     },
     "margin": {
       "shipment": "Sendung",
@@ -427,22 +430,29 @@
     "claimed": "Beantragt",
     "sanctioned": "Bewilligt",
     "credited": "Gutgeschrieben",
-    "advised": "Avisiert",
-    "partly_utilised": "Teilweise ausgenutzt",
-    "fully_utilised": "Vollständig ausgenutzt",
     "expired": "Abgelaufen",
-    "eo_fulfilled": "Verpflichtung erfüllt",
-    "redeemed": "Eingelöst",
-    "lapsed": "Verfallen",
     "sea_fcl": "See, Ganzcontainer",
     "sea_lcl": "See, Sammelcontainer",
     "air": "Luft",
     "freight": "Fracht",
     "purchase": "Einkaufskosten",
     "fx": "Wechselkurs",
-    "duties": "Zölle",
     "other": "Sonstiges",
-    "none": "Keine Änderung"
+    "none": "Keine Änderung",
+    "received": "Eingegangen",
+    "accepted": "Akzeptiert",
+    "utilized": "Genutzt",
+    "draft_received": "Entwurf eingegangen",
+    "under_review": "In Prüfung",
+    "amendment_requested": "Änderung angefragt",
+    "cancelled": "Storniert",
+    "application_draft": "Antragsentwurf",
+    "applied": "Bei der Bank beantragt",
+    "issued": "Eröffnet",
+    "active": "Aktiv",
+    "obligation_fulfilled": "Verpflichtung erfüllt",
+    "closure_applied": "Abschluss beantragt",
+    "local": "Lokale Kosten"
   },
   "documents": {
     "commercial_invoice": "Handelsrechnung",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Vorabgenehmigung",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU-/SEZ-Regelungen"
   },
   "buckets": {
     "current": "Nicht fällig",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Dieser Bericht braucht eine Berechtigung, die Ihre Rolle nicht hat.",
       "pack": "Dieser Bericht gilt nur für {packs}.",
-      "packTitle": "In diesem Workspace nicht verwendet"
+      "packTitle": "In diesem Workspace nicht verwendet",
+      "packNone": "Dieser Bericht ist für das Land Ihres Workspace nicht verfügbar."
     },
     "openRecord": "{ref} öffnen",
     "days": "{count, plural, one {# Tag} other {# Tage}}",
@@ -964,10 +976,13 @@
     "search": "Bericht durchsuchen"
   },
   "productCategories": {
-    "spices": "Gewürze",
     "food": "Lebensmittel",
     "textiles": "Textilien",
     "chemicals": "Chemikalien",
-    "engineering": "Maschinenbauerzeugnisse"
+    "engineering": "Maschinenbauerzeugnisse",
+    "agri": "Agrarprodukte",
+    "pharma": "Pharmazeutika",
+    "ceramics": "Keramik",
+    "electronics": "Elektronik"
   }
 }

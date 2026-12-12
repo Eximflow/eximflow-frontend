@@ -187,7 +187,8 @@
       "latest_shipment": "Ultima spedizione",
       "expiry": "Scadenza",
       "presentation_days": "Giorni per la presentazione",
-      "status": "Stato"
+      "status": "Stato",
+      "currency": "Valuta"
     },
     "sales": {
       "dimension": "Nome",
@@ -196,7 +197,9 @@
       "value_base": "Valore (base)",
       "previous_base": "Periodo precedente",
       "change": "Variazione",
-      "share": "Quota"
+      "share": "Quota",
+      "last_order": "Ultimo ordine",
+      "unit": "Unità"
     },
     "margin": {
       "shipment": "Spedizione",
@@ -427,22 +430,29 @@
     "claimed": "Richiesto",
     "sanctioned": "Approvato",
     "credited": "Accreditato",
-    "advised": "Comunicato",
-    "partly_utilised": "Utilizzata in parte",
-    "fully_utilised": "Utilizzata per intero",
     "expired": "Scaduta",
-    "eo_fulfilled": "Obbligo adempiuto",
-    "redeemed": "Estinta",
-    "lapsed": "Decaduta",
     "sea_fcl": "Mare, container completo",
     "sea_lcl": "Mare, container condiviso",
     "air": "Aereo",
     "freight": "Nolo",
     "purchase": "Costo d'acquisto",
     "fx": "Tasso di cambio",
-    "duties": "Dazi",
     "other": "Altro",
-    "none": "Nessuna variazione"
+    "none": "Nessuna variazione",
+    "received": "Ricevuta",
+    "accepted": "Accettata",
+    "utilized": "Utilizzata",
+    "draft_received": "Bozza ricevuta",
+    "under_review": "In revisione",
+    "amendment_requested": "Modifica richiesta",
+    "cancelled": "Annullata",
+    "application_draft": "Bozza di richiesta",
+    "applied": "Richiesta alla banca",
+    "issued": "Emessa",
+    "active": "Attiva",
+    "obligation_fulfilled": "Obbligo adempiuto",
+    "closure_applied": "Chiusura richiesta",
+    "local": "Spese locali"
   },
   "documents": {
     "commercial_invoice": "Fattura commerciale",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "Regimi EOU / SEZ"
   },
   "buckets": {
     "current": "Non scaduto",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Questo report richiede un permesso che il Suo ruolo non ha.",
       "pack": "Questo report vale solo per {packs}.",
-      "packTitle": "Non usato in questo spazio di lavoro"
+      "packTitle": "Non usato in questo spazio di lavoro",
+      "packNone": "Questo report non è disponibile per il paese del tuo spazio di lavoro."
     },
     "openRecord": "Apri {ref}",
     "days": "{count, plural, one {# giorno} other {# giorni}}",
@@ -964,10 +976,13 @@
     "search": "Cerca nel report"
   },
   "productCategories": {
-    "spices": "Spezie",
     "food": "Alimentari",
     "textiles": "Tessili",
     "chemicals": "Chimici",
-    "engineering": "Meccanica"
+    "engineering": "Meccanica",
+    "agri": "Prodotti agricoli",
+    "pharma": "Prodotti farmaceutici",
+    "ceramics": "Ceramica",
+    "electronics": "Elettronica"
   }
 }

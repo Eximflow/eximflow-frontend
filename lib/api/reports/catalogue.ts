@@ -8,6 +8,7 @@
  */
 import type { Aggregate, ColumnSensitivity, ColumnType, ReportColumn, ReportDefinition, ReportFilterDef, ReportKey } from "./types";
 import type { PackTerm } from "@/lib/packs";
+import type { Permission } from "@/lib/permissions-map";
 
 interface ColOpts {
   agg?: Aggregate;
@@ -87,6 +88,9 @@ export const LICENCE_TYPES = Object.keys(ALL_LICENCE_TYPES);
 export const AGEING_BUCKETS = ["current", "1_30", "31_60", "61_90", "90_plus"] as const;
 export const SALES_DIMENSIONS = ["product", "category", "country", "buyer", "salesperson", "month", "quarter"] as const;
 const SALES_DIMENSION_LABELS = { product: "Product", category: "Category", country: "Buyer country", buyer: "Buyer", salesperson: "Salesperson", month: "Month", quarter: "Quarter" } as const;
+
+/** The server opens the P1 money reports to either permission (`_MONEY_READ`). */
+const P1_READ: Permission[] = ["trade:read", "finance:read"];
 
 const ALL_FORMATS = ["xlsx", "csv", "pdf"] as const;
 
@@ -382,6 +386,7 @@ export const REPORTS: readonly ReportDefinition[] = [
     default_group_by: null,
     default_sort: "expiry",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "bar", measure: "balance_base", dimension: "expiry_month" },
     formats: [...ALL_FORMATS],
@@ -416,6 +421,7 @@ export const REPORTS: readonly ReportDefinition[] = [
     default_group_by: "product",
     default_sort: "-value_base",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "hbar", measure: "value_base", dimension: "dimension", top: 10 },
     formats: [...ALL_FORMATS],
@@ -449,6 +455,7 @@ export const REPORTS: readonly ReportDefinition[] = [
     default_group_by: null,
     default_sort: "-etd",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "diverging_bar", measure: "variance_base", dimension: "shipment", top: 12 },
     formats: [...ALL_FORMATS],
@@ -485,6 +492,7 @@ export const REPORTS: readonly ReportDefinition[] = [
     default_group_by: null,
     default_sort: "-etd",
     requires: ["trade:read"],
+    requires_any: P1_READ,
     packs: null,
     chart: { kind: "hbar", measure: "per_teu_base", dimension: "lane", top: 8 },
     formats: [...ALL_FORMATS],
@@ -517,7 +525,8 @@ export const REPORTS: readonly ReportDefinition[] = [
     default_group_by: null,
     default_sort: "eo_deadline",
     requires: ["trade:read"],
-    packs: [...LICENCE_PACKS],
+    requires_any: P1_READ,
+    packs: null,
     chart: { kind: "meter_list", measure: "fulfilled", dimension: "licence" },
     formats: [...ALL_FORMATS],
   },

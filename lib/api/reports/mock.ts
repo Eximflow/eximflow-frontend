@@ -30,6 +30,7 @@ import { packCodeFor } from "@/lib/packs";
 import { ROLE_PERMISSIONS, type Permission } from "@/lib/permissions-map";
 import type { CreateOpts, ReportsApi } from "./api";
 import { LICENCE_PROGRAMMES, REPORTS, reportDefinition } from "./catalogue";
+import { gateDefinition } from "./pipeline";
 import { REALISATION_DAYS, runReport, type EngineContext } from "./engine";
 import { buildDataset, uid, type FxDataset } from "./fixtures";
 import { interpretQuestion, reportHighlights } from "./insights";
@@ -398,13 +399,20 @@ function withPackLicenceTypes<T extends ReportDefinition>(def: T, homePack: stri
   };
 }
 
+/** The licences report exists only where the workspace's home pack has duty-relief programmes (the server decides on the home pack alone). */
+function availability(def: ReportDefinition, s: ReturnType<typeof session>): "ok" | "forbidden" | "pack_not_enabled" {
+  const a = reportAvailability(def, { permissions: s.permissions, enabledPacks: s.enabledPacks });
+  if (a === "ok" && def.key === "licences" && !LICENCE_PROGRAMMES[s.homePack]) return "pack_not_enabled";
+  return a;
+}
+
 function assertRunnable(key: ReportKey) {
   const def = reportDefinition(key);
   if (!def) throw mockError(404, "There's no report with that name.", { code: "report_not_found" }, "Not found");
   const s = session();
-  const a = reportAvailability(def, { permissions: s.permissions, enabledPacks: s.enabledPacks });
-  if (a === "forbidden") throw forbidden(`${def.title} needs ${def.requires.join(", ")}.`);
-  if (a === "pack_not_enabled") throw mockError(404, `${def.title} applies to ${def.packs!.join(", ")} only.`, { code: "pack_not_enabled" }, "Not available for this workspace");
+  const a = availability(def, s);
+  if (a === "forbidden") throw forbidden(`${def.title} needs ${(def.requires_any ?? def.requires).join(def.requires_any ? " or " : ", ")}.`);
+  if (a === "pack_not_enabled") throw mockError(404, `${def.title} isn't available for this workspace's country.`, { code: "pack_not_enabled" }, "Not available for this workspace");
   return def;
 }
 
@@ -445,9 +453,10 @@ export const reportsMockApi: ReportsApi = {
     const s = session();
     const allViews = savedViewsStore.list();
     const items = REPORTS.map((rawDef) => {
-      const def = withPackLicenceTypes(rawDef, s.homePack);
-      const a = reportAvailability(def, { permissions: s.permissions, enabledPacks: s.enabledPacks });
-      const { hidden } = splitColumns(def, s.permissions);
+      const full = withPackLicenceTypes(rawDef, s.homePack);
+      const a = availability(full, s);
+      const { hidden } = splitColumns(full, s.permissions);
+      const def = gateDefinition(full, s.permissions);
       const page = reportViewPage(def.key);
       return {
         ...def,
@@ -462,8 +471,11 @@ export const reportsMockApi: ReportsApi = {
   },
 
   async run(key, query) {
-    assertRunnable(key);
-    return mockResponse(runReport(data(), key, query, engineCtx()));
+    const def = assertRunnable(key);
+    const result = runReport(data(), key, query, engineCtx());
+    // The licences report's type options are the home pack's programmes in a run as in the catalogue.
+    const narrowed = withPackLicenceTypes(def, session().homePack);
+    return mockResponse(narrowed === def ? result : { ...result, columns: result.columns.map((c) => (c.key === "type" ? { ...c, options: narrowed.columns.find((x) => x.key === "type")?.options, option_labels: narrowed.columns.find((x) => x.key === "type")?.option_labels } : c)) });
   },
 
   async ask(question) {

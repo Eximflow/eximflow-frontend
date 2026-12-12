@@ -187,7 +187,8 @@
       "latest_shipment": "最遲裝運日期",
       "expiry": "到期日",
       "presentation_days": "交單期限",
-      "status": "狀態"
+      "status": "狀態",
+      "currency": "貨幣"
     },
     "sales": {
       "dimension": "名稱",
@@ -196,7 +197,9 @@
       "value_base": "金額（基本貨幣）",
       "previous_base": "上一個期間",
       "change": "變動",
-      "share": "佔比"
+      "share": "佔比",
+      "last_order": "最近訂單",
+      "unit": "單位"
     },
     "margin": {
       "shipment": "貨運",
@@ -427,22 +430,29 @@
     "claimed": "已申索",
     "sanctioned": "已批准",
     "credited": "已入賬",
-    "advised": "已通知",
-    "partly_utilised": "部分已提取",
-    "fully_utilised": "已全數提取",
     "expired": "已過期",
-    "eo_fulfilled": "已履行責任",
-    "redeemed": "已贖回",
-    "lapsed": "已失效",
     "sea_fcl": "海運整櫃",
     "sea_lcl": "海運拼櫃",
     "air": "空運",
     "freight": "運費",
     "purchase": "採購成本",
     "fx": "匯率",
-    "duties": "關稅",
     "other": "其他",
-    "none": "無變動"
+    "none": "無變動",
+    "received": "已收到",
+    "accepted": "已接受",
+    "utilized": "已使用",
+    "draft_received": "已收到草稿",
+    "under_review": "審核中",
+    "amendment_requested": "已申請修改",
+    "cancelled": "已取消",
+    "application_draft": "申請草稿",
+    "applied": "已向銀行申請",
+    "issued": "已開立",
+    "active": "有效",
+    "obligation_fulfilled": "義務已履行",
+    "closure_applied": "已申請結案",
+    "local": "當地費用"
   },
   "documents": {
     "commercial_invoice": "商業發票",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "預先授權",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU / SEZ 計畫"
   },
   "buckets": {
     "current": "未到期",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "此報告需要你的角色沒有的權限。",
       "pack": "此報告只適用於{packs}。",
-      "packTitle": "此工作區未有使用"
+      "packTitle": "此工作區未有使用",
+      "packNone": "此報表不適用於您工作區所在的國家/地區。"
     },
     "openRecord": "開啟 {ref}",
     "days": "{count, plural, other {# 日}}",
@@ -964,10 +976,13 @@
     "search": "搜尋報告"
   },
   "productCategories": {
-    "spices": "香料",
     "food": "食品",
     "textiles": "紡織品",
     "chemicals": "化工產品",
-    "engineering": "工程產品"
+    "engineering": "工程產品",
+    "agri": "農產品",
+    "pharma": "醫藥品",
+    "ceramics": "陶瓷",
+    "electronics": "電子產品"
   }
 }

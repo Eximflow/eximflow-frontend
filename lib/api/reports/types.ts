@@ -149,6 +149,8 @@ export interface ReportDefinition {
   default_sort: string;
   /** Required to run it at all (403 otherwise). */
   requires: Permission[];
+  /** When set, any one of these opens the report instead of all of `requires` (the P1 money reports: trade:read or finance:read). */
+  requires_any?: Permission[];
   /** Only for workspaces with one of these packs enabled (realisation, incentives, licences); null = every pack. */
   packs: string[] | null;
   chart: ReportChartSpec | null;

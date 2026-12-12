@@ -304,6 +304,20 @@ test.describe("RPT-02 viewer", () => {
     await axe(page);
   });
 
+  test("phone: licence cards show the state, not the programme, in the badge slot (Gulfgate, AE)", async ({
+    page,
+  }) => {
+    test.skip(!isPhone(page), "phone only");
+    await page.goto("/reports");
+    await as(page, "demo_owner", "org_demo_gulfgate");
+    await page.goto("/reports/licences");
+    const card = page.locator("[data-row-id]").first();
+    await expect(card).toBeVisible();
+    // The status (Active, Obligation fulfilled ...) is on the card; the long programme name is only a truncated fact.
+    await expect(card).toContainText(/Active|Obligation fulfilled|Closed|Expired/);
+    await noHorizontalScroll(page);
+  });
+
   test("phone: cards, filter sheet, sticky export, no sideways scroll", async ({
     page,
   }) => {

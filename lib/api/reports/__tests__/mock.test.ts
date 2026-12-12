@@ -57,8 +57,12 @@ describe("catalogue and running reports", () => {
 
     reportsMock.configure({ permissions: ["tenant:read"] });
     expect((await fails(api.run("order-book", {}))).kind).toBe("forbidden");
-    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["GB"] });
+    // The licences report follows the home pack alone: Hong Kong has no duty-relief programmes, whatever packs are enabled.
+    reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner, enabledPacks: ["IN", "US", "EU"] });
+    setCurrentDemo("demo_owner", "org_demo_harbourline");
     expect((await fails(api.run("licences", {}))).kind).toBe("not_found");
+    const hk = await api.catalogue();
+    expect(hk.items.find((r) => r.key === "licences")).toMatchObject({ available: false, unavailable_reason: "pack_not_enabled" });
   });
 
   it("answers questions and summarises only while AI is on", async () => {

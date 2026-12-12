@@ -187,7 +187,8 @@
       "latest_shipment": "การจัดส่งล่าสุด",
       "expiry": "วันหมดอายุ",
       "presentation_days": "จำนวนวันยื่นเอกสาร",
-      "status": "สถานะ"
+      "status": "สถานะ",
+      "currency": "สกุลเงิน"
     },
     "sales": {
       "dimension": "ชื่อ",
@@ -196,7 +197,9 @@
       "value_base": "มูลค่า (สกุลฐาน)",
       "previous_base": "ช่วงก่อนหน้า",
       "change": "การเปลี่ยนแปลง",
-      "share": "สัดส่วน"
+      "share": "สัดส่วน",
+      "last_order": "คำสั่งซื้อล่าสุด",
+      "unit": "หน่วย"
     },
     "margin": {
       "shipment": "การจัดส่ง",
@@ -427,22 +430,29 @@
     "claimed": "ยื่นคำขอแล้ว",
     "sanctioned": "อนุมัติแล้ว",
     "credited": "โอนเข้าแล้ว",
-    "advised": "แจ้งแล้ว",
-    "partly_utilised": "เบิกบางส่วนแล้ว",
-    "fully_utilised": "เบิกครบแล้ว",
     "expired": "หมดอายุแล้ว",
-    "eo_fulfilled": "ดำเนินการตามพันธะแล้ว",
-    "redeemed": "ไถ่ถอนแล้ว",
-    "lapsed": "สิ้นสุดลง",
     "sea_fcl": "ทางทะเล ตู้เต็ม",
     "sea_lcl": "ทางทะเล ตู้รวม",
     "air": "ทางอากาศ",
     "freight": "ค่าระวาง",
     "purchase": "ต้นทุนการซื้อ",
     "fx": "อัตราแลกเปลี่ยน",
-    "duties": "อากร",
     "other": "อื่น ๆ",
-    "none": "ไม่มีการเปลี่ยนแปลง"
+    "none": "ไม่มีการเปลี่ยนแปลง",
+    "received": "ได้รับแล้ว",
+    "accepted": "ยอมรับแล้ว",
+    "utilized": "ใช้แล้ว",
+    "draft_received": "ได้รับฉบับร่าง",
+    "under_review": "อยู่ระหว่างตรวจสอบ",
+    "amendment_requested": "ขอแก้ไข",
+    "cancelled": "ยกเลิกแล้ว",
+    "application_draft": "ฉบับร่างคำขอ",
+    "applied": "ยื่นต่อธนาคารแล้ว",
+    "issued": "ออกแล้ว",
+    "active": "ใช้งานอยู่",
+    "obligation_fulfilled": "ปฏิบัติตามภาระผูกพันแล้ว",
+    "closure_applied": "ยื่นขอปิดแล้ว",
+    "local": "ค่าใช้จ่ายในท้องถิ่น"
   },
   "documents": {
     "commercial_invoice": "ใบแจ้งหนี้การค้า",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "โครงการ EOU / SEZ"
   },
   "buckets": {
     "current": "ยังไม่ถึงกำหนด",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "รายงานนี้ต้องใช้สิทธิ์ที่บทบาทของคุณไม่มี",
       "pack": "รายงานนี้ใช้เฉพาะกับ {packs} เท่านั้น",
-      "packTitle": "ไม่ได้ใช้ในพื้นที่ทำงานนี้"
+      "packTitle": "ไม่ได้ใช้ในพื้นที่ทำงานนี้",
+      "packNone": "รายงานนี้ไม่มีให้สำหรับประเทศของพื้นที่ทำงานของคุณ"
     },
     "openRecord": "เปิด {ref}",
     "days": "{count, plural, one {# วัน} other {# วัน}}",
@@ -964,10 +976,13 @@
     "search": "ค้นหาในรายงาน"
   },
   "productCategories": {
-    "spices": "เครื่องเทศ",
     "food": "อาหาร",
     "textiles": "สิ่งทอ",
     "chemicals": "เคมีภัณฑ์",
-    "engineering": "สินค้าวิศวกรรม"
+    "engineering": "สินค้าวิศวกรรม",
+    "agri": "สินค้าเกษตร",
+    "pharma": "เภสัชภัณฑ์",
+    "ceramics": "เซรามิก",
+    "electronics": "อิเล็กทรอนิกส์"
   }
 }

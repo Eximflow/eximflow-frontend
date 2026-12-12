@@ -187,7 +187,8 @@
       "latest_shipment": "Giao hàng chậm nhất",
       "expiry": "Hết hạn",
       "presentation_days": "Số ngày xuất trình",
-      "status": "Trạng thái"
+      "status": "Trạng thái",
+      "currency": "Tiền tệ"
     },
     "sales": {
       "dimension": "Tên",
@@ -196,7 +197,9 @@
       "value_base": "Giá trị (cơ sở)",
       "previous_base": "Kỳ trước",
       "change": "Thay đổi",
-      "share": "Tỷ trọng"
+      "share": "Tỷ trọng",
+      "last_order": "Đơn hàng gần nhất",
+      "unit": "Đơn vị"
     },
     "margin": {
       "shipment": "Lô hàng",
@@ -427,22 +430,29 @@
     "claimed": "Đã đề nghị",
     "sanctioned": "Đã phê duyệt",
     "credited": "Đã ghi có",
-    "advised": "Đã thông báo",
-    "partly_utilised": "Đã rút một phần",
-    "fully_utilised": "Đã rút hết",
     "expired": "Đã hết hạn",
-    "eo_fulfilled": "Đã đáp ứng nghĩa vụ",
-    "redeemed": "Đã tất toán",
-    "lapsed": "Đã mất hiệu lực",
     "sea_fcl": "Đường biển, nguyên container",
     "sea_lcl": "Đường biển, container ghép",
     "air": "Đường hàng không",
     "freight": "Cước",
     "purchase": "Chi phí mua hàng",
     "fx": "Tỷ giá",
-    "duties": "Thuế",
     "other": "Khác",
-    "none": "Không thay đổi"
+    "none": "Không thay đổi",
+    "received": "Đã nhận",
+    "accepted": "Đã chấp nhận",
+    "utilized": "Đã sử dụng",
+    "draft_received": "Đã nhận bản nháp",
+    "under_review": "Đang xem xét",
+    "amendment_requested": "Đã yêu cầu sửa đổi",
+    "cancelled": "Đã hủy",
+    "application_draft": "Bản nháp hồ sơ",
+    "applied": "Đã nộp cho ngân hàng",
+    "issued": "Đã phát hành",
+    "active": "Đang hiệu lực",
+    "obligation_fulfilled": "Đã hoàn thành nghĩa vụ",
+    "closure_applied": "Đã nộp yêu cầu đóng",
+    "local": "Phí địa phương"
   },
   "documents": {
     "commercial_invoice": "Hóa đơn thương mại",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Giấy phép ứng trước (Advance Authorisation)",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "Chương trình EOU / SEZ"
   },
   "buckets": {
     "current": "Chưa đến hạn",
@@ -522,7 +533,8 @@
     "notAvailable": {
       "forbidden": "Báo cáo này cần một quyền mà vai trò của bạn không có.",
       "pack": "Báo cáo này chỉ áp dụng cho {packs}.",
-      "packTitle": "Không dùng trong không gian làm việc này"
+      "packTitle": "Không dùng trong không gian làm việc này",
+      "packNone": "Báo cáo này không có cho quốc gia của không gian làm việc của bạn."
     },
     "openRecord": "Mở {ref}",
     "days": "{count, plural, one {# ngày} other {# ngày}}",
@@ -964,10 +976,13 @@
     "search": "Tìm trong báo cáo"
   },
   "productCategories": {
-    "spices": "Gia vị",
     "food": "Thực phẩm",
     "textiles": "Dệt may",
     "chemicals": "Hóa chất",
-    "engineering": "Hàng cơ khí"
+    "engineering": "Hàng cơ khí",
+    "agri": "Nông sản",
+    "pharma": "Dược phẩm",
+    "ceramics": "Gốm sứ",
+    "electronics": "Điện tử"
   }
 }
