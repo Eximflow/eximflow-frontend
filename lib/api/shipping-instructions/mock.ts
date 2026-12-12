@@ -14,7 +14,8 @@ import { actorId, conflict, invalid, requirePermission, unprocessable } from "@/
 import { shipmentContext, type OpsShipment } from "@/lib/api/shipment-ops/context";
 import { newId } from "@/lib/api/shipment-ops/ids";
 import { PARTIES } from "@/lib/api/shipment-ops/fixtures";
-import { containersRead, currentDocument, draftDocument, generatedDocumentRead, opsOf, type OpsData } from "@/lib/api/shipment-ops/state";
+import { outOfDateDocumentIds } from "@/lib/api/documents/mock-out-of-date";
+import { containersRead, currentDocument, draftDocument, generatedDocumentRead, opsOf, staleSourceOf, type OpsData } from "@/lib/api/shipment-ops/state";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import type { Schema } from "@/lib/api/core/typed";
 import { currentBooking } from "@/lib/api/bookings/logic";
@@ -110,7 +111,7 @@ function checkWrite(w: ShippingInstructionsWrite) {
   }
 }
 
-function message(s: OpsShipment, si: ShippingInstructions, forwarder: NonNullable<OpsShipment["forwarder"]>, contacts: { id: string; name: string }[], body: { channel?: "email" | "whatsapp"; subject?: string | null; body?: string | null; send_at?: string | null; template_id?: string | null }): OutboundMessage {
+function message(d: OpsData, s: OpsShipment, si: ShippingInstructions, forwarder: NonNullable<OpsShipment["forwarder"]>, contacts: { id: string; name: string }[], body: { channel?: "email" | "whatsapp"; subject?: string | null; body?: string | null; send_at?: string | null; template_id?: string | null }): OutboundMessage {
   const now = Date.now();
   const sendAt = body.send_at && new Date(body.send_at).getTime() > now ? body.send_at : null;
   const channel = body.channel ?? "email";
@@ -124,7 +125,7 @@ function message(s: OpsShipment, si: ShippingInstructions, forwarder: NonNullabl
     contacts,
     subject: body.template_id ? null : (body.subject ?? (channel === "email" ? defaultSubject(s.ref, si.booking_number) : null)),
     body: body.body ?? `Dear ${forwarder.name},\n\nPlease find attached the shipping instructions for ${s.ref}${si.booking_number ? ` (booking ${si.booking_number})` : ""}. Kindly confirm receipt and share the draft bill of lading.\n\nRegards`,
-    attachments: [{ document_id: si.document_id!, document_type_code: "SI", filename: `${(si.doc_number ?? "SI").replace(/\//g, "-")}.pdf`, out_of_date: false }],
+    attachments: [{ document_id: si.document_id!, document_type_code: "SI", filename: `${(si.doc_number ?? "SI").replace(/\//g, "-")}.pdf`, out_of_date: outOfDateDocumentIds([si.document_id!], staleSourceOf(d)).includes(si.document_id!) }],
     template_id: body.template_id ?? null,
     whatsapp_template_name: null,
     send_at: sendAt,
@@ -209,7 +210,7 @@ export const mockShippingInstructionsApi: ShippingInstructionsApi = {
     if (fresh.length && !body.confirm_first_contact) {
       throw conflict("first_contact_unconfirmed", `This is the first message to ${fresh.map((c) => c.name).join(", ")}. Confirm the address before sending.`, { contacts: fresh.map((c) => ({ id: c.id, name: c.name })) });
     }
-    const msg = message(s, si, forwarder, contacts.map((c) => ({ id: c.id, name: c.name })), body);
+    const msg = message(d, s, si, forwarder, contacts.map((c) => ({ id: c.id, name: c.name })), body);
     contacts.forEach((c) => contacted.add(c.id));
     d.messages.push(msg);
     outboxShipment.set(msg.outbox_item_id, s.id);
