@@ -610,6 +610,11 @@ export function useBuiltinTemplates() {
   return useQuery({ queryKey: documentsKeys.templates.builtin, queryFn: ({ signal }) => documentsApi.builtinTemplates({ signal }), staleTime: STATIC });
 }
 
+/** What each designer block can print (get_template_layout_schema): fetched once per session, it only changes with a release. */
+export function useTemplateLayoutSchema() {
+  return useQuery({ queryKey: documentsKeys.templateLayoutSchema, queryFn: ({ signal }) => documentsApi.templateLayoutSchema({ signal }), staleTime: Infinity });
+}
+
 export function useCreateTemplate() {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

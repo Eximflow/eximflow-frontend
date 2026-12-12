@@ -44,3 +44,18 @@ export const MASTER_USAGE: Record<string, { subject_type: string; label: string;
   [fixtureId(47, 1)]: { subject_type: "product", label: "Products sold in this unit", refs: ["Basmati rice 1121", "Toor dal"] },
   [fixtureId(47, 21)]: { subject_type: "shipment", label: "Open shipments", refs: ["EXP-0412"] },
 };
+
+// custom package types and places
+/** Synthetic "in use" counts, one entry per kind (not the ones above): archive and edit of the guarded fields answer 409 `in_use`. */
+export const MASTER_IN_USE: Record<string, number> = {
+  [fixtureId(47, 3)]: 3, // unit DR200
+  [fixtureId(47, 12)]: 2, // package type JBG
+  [fixtureId(47, 22)]: 4, // place KEZEM
+};
+
+/** The fields that cannot change while records use an entry (BE #896): the code for every kind, and the conversion of a unit. */
+export const GUARDED_FIELDS: Record<"units" | "package_types" | "ports", readonly string[]> = {
+  units: ["code", "base_code", "factor_to_base", "unit_kind"],
+  package_types: ["code"],
+  ports: ["code"],
+};

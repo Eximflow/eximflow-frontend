@@ -423,7 +423,10 @@
     "create": "포장 추가",
     "saved": "{name} 저장됨",
     "created": "{name} 추가됨",
-    "conflict": "다른 사용자가 이 포장을 변경했습니다. 닫은 뒤 다시 열어 그 버전을 확인하세요."
+    "conflict": "다른 사용자가 이 포장을 변경했습니다. 닫은 뒤 다시 열어 그 버전을 확인하세요.",
+    "fromType": "저장할 때 {name}에서 채워집니다: {values}",
+    "fromTypeTare": "용기 무게 {value} kg",
+    "fromTypeSize": "크기 {size} cm"
   },
   "plan": {
     "title": "수량 계획",

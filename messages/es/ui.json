@@ -379,7 +379,28 @@
       "viewer": "Lector"
     },
     "record": "Referencia o nombre",
-    "recordHint": "Escribe una referencia como EXP-0418 o un nombre"
+    "recordHint": "Escribe una referencia como EXP-0418 o un nombre",
+    "packageGroup": {
+      "standard": "Estándar",
+      "custom": "Tus tipos de bulto"
+    },
+    "packageArchived": "Tipo de bulto archivado",
+    "packageTooLong": "Demasiado largo para usarlo en registros",
+    "place": {
+      "placeholder": "Busca un lugar o escríbelo",
+      "empty": "No se encontró ningún lugar",
+      "error": "No se pudo buscar lugares. Aun así puedes escribir el lugar.",
+      "groupCustom": "Tus lugares",
+      "groupUnlocode": "Ubicaciones UN/LOCODE",
+      "use": "Usar «{text}»",
+      "kind": {
+        "icd": "Depósito interior de contenedores",
+        "cfs": "Estación de carga de contenedores",
+        "terminal": "Terminal o muelle privado",
+        "warehouse": "Depósito aduanero",
+        "border": "Paso fronterizo terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Categoría",

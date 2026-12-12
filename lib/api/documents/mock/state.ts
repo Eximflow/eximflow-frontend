@@ -89,6 +89,7 @@ import type {
   ThresholdSet,
   UploadDocumentInput,
 } from "../types";
+import { checkLayoutShape, layoutAndSource, layoutOrSource, mockLayoutSchema, renderLayout } from "./layout";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
 import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
@@ -1752,7 +1753,13 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     if (!body.name?.trim()) throw mockError(422, "Give the template a name.", { field: "name" });
-    checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
+    // #333: the request shape is checked before anything else (the backend validates the body first); a layout writes the source, both or neither is refused.
+    checkLayoutShape(body.layout);
+    if (body.layout != null && body.source != null) throw layoutAndSource();
+    if (body.layout == null && body.source == null) throw layoutOrSource();
+    const made = body.layout != null ? renderLayout(body.layout, body.locale ?? "en") : null;
+    const source = made?.source ?? body.source ?? "";
+    checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
     const t: DocumentTemplate = {
       id: newId("template"),
       document_type_code: body.document_type_code,
@@ -1764,8 +1771,10 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
       is_active: body.is_active ?? true,
       letterhead_lines: body.letterhead_lines ?? [],
       logo_document_id: body.logo_document_id ?? null,
-      source: body.source ?? "",
-      source_generated: false,
+      source,
+      layout: made?.layout ?? null,
+      layout_version: made ? 1 : null,
+      source_generated: !!made,
       version: 1,
       created_at: now(),
       updated_at: now(),
@@ -1781,10 +1790,20 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
 
 export function updateTemplate(id: string, body: DocumentTemplateUpdate, ifMatch?: string): DocumentTemplate {
   require("settings:manage", "change templates");
+  checkLayoutShape(body.layout);
   const t = templateOf(id);
   checkIfMatch(t.version, ifMatch);
-  if (body.source !== undefined || body.letterhead_lines !== undefined) checkSource(t.document_type_code, body.source ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
-  for (const [k, v] of Object.entries(body)) {
+  // #333: a layout writes the source; a hand-written source (or `layout: null`) drops the layout.
+  const changes: Record<string, unknown> = { ...body };
+  if (body.layout != null) {
+    if (body.source != null) throw layoutAndSource();
+    const made = renderLayout(body.layout, t.locale);
+    Object.assign(changes, { source: made.source, layout: made.layout, layout_version: 1, source_generated: true });
+  } else if (body.source != null || "layout" in body) {
+    Object.assign(changes, { layout: null, layout_version: null, source_generated: false });
+  }
+  if (changes.source != null || body.letterhead_lines !== undefined) checkSource(t.document_type_code, (changes.source as string | undefined) ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
+  for (const [k, v] of Object.entries(changes)) {
     if (v === null && ["name", "source", "is_default", "is_active"].includes(k)) continue;
     if (v !== undefined) (t as unknown as Record<string, unknown>)[k] = v;
   }
@@ -1813,12 +1832,18 @@ export function restoreTemplate(id: string): DocumentTemplate {
   return structuredClone(t);
 }
 
+export const templateLayoutSchema = () => mockLayoutSchema();
+
 export function previewTemplate(body: TemplatePreviewRequest): string {
-  checkSource(body.document_type_code, body.source ?? "", body.letterhead_lines ?? []);
+  checkLayoutShape(body.layout);
+  if (body.layout != null && body.source != null) throw layoutAndSource();
+  if (body.layout == null && body.source == null) throw layoutOrSource();
+  const source = body.layout != null ? renderLayout(body.layout, body.locale ?? "en").source : (body.source ?? "");
+  checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
   try {
-    return documentHtml(body.source ?? "", ctx, { draft: true });
+    return documentHtml(source, ctx, { draft: true });
   } catch (e) {
     // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
     // the mock shows a placeholder instead of an error the backend would not give.

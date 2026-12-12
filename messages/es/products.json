@@ -423,7 +423,10 @@
     "create": "Añadir embalaje",
     "saved": "Se guardó {name}",
     "created": "Se añadió {name}",
-    "conflict": "Otra persona modificó este embalaje. Ciérralo y vuelve a abrirlo para ver su versión."
+    "conflict": "Otra persona modificó este embalaje. Ciérralo y vuelve a abrirlo para ver su versión.",
+    "fromType": "Se rellenará desde {name} al guardar: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "tamaño {size} cm"
   },
   "plan": {
     "title": "Planificar una cantidad",

@@ -379,7 +379,28 @@
       "viewer": "閲覧者"
     },
     "record": "参照番号または名称",
-    "recordHint": "EXP-0418 のような参照番号、または名称を入力してください"
+    "recordHint": "EXP-0418 のような参照番号、または名称を入力してください",
+    "packageGroup": {
+      "standard": "標準",
+      "custom": "独自の包装の種類"
+    },
+    "packageArchived": "アーカイブ済みの包装の種類",
+    "packageTooLong": "長すぎるため記録では使えません",
+    "place": {
+      "placeholder": "場所を検索、または入力",
+      "empty": "場所が見つかりません",
+      "error": "場所を検索できませんでした。場所はそのまま入力できます。",
+      "groupCustom": "独自の場所",
+      "groupUnlocode": "UN/LOCODEの場所",
+      "use": "「{text}」を使う",
+      "kind": {
+        "icd": "内陸コンテナデポ（ICD）",
+        "cfs": "コンテナフレートステーション（CFS）",
+        "terminal": "専用ターミナルまたは桟橋",
+        "warehouse": "保税倉庫",
+        "border": "陸上国境の検問所"
+      }
+    }
   },
   "chart": {
     "category": "区分",

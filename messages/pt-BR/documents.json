@@ -1144,9 +1144,17 @@
       "byHand": "Este modelo foi escrito à mão: altere o texto na fonte abaixo, ou monte o layout com blocos.",
       "edited": "A fonte foi editada à mão depois que o editor a salvou: altere-a abaixo, ou reabra o layout.",
       "standard": "Este modelo é o layout padrão do EximFlow: altere o texto na fonte abaixo, ou monte o layout com blocos.",
-      "empty": "Escreva o modelo abaixo, ou monte a página com blocos."
+      "empty": "Escreva o modelo abaixo, ou monte a página com blocos.",
+      "legacy": "Este modelo foi montado no editor anterior. Abra-o no editor para convertê-lo em um modelo do editor."
     },
-    "checkedByPreview": "Este modelo usa recursos que o editor não consegue conferir aqui. A prévia abaixo mostra o resultado."
+    "checkedByPreview": "Este modelo usa recursos que o editor não consegue conferir aqui. A prévia abaixo mostra o resultado.",
+    "designed": "Criado no editor",
+    "handEdit": {
+      "title": "Substituir o layout pelas suas edições?",
+      "body": "Este modelo foi montado no editor. Salvar uma fonte escrita à mão descarta esse layout, e o editor vai oferecer recomeçar a partir dos blocos padrão.",
+      "confirm": "Salvar e descartar o layout"
+    },
+    "sourceChangedElsewhere": "Este modelo foi alterado em outro lugar depois que você o abriu. Suas edições na fonte foram mantidas; ao salvar, pode ser preciso recarregar antes."
   },
   "variants": {
     "title": "Variantes por comprador",
@@ -1418,7 +1426,19 @@
       "keepSource": "Manter a fonte e voltar",
       "footnote": "Nada muda até você salvar. As configurações do modelo mantêm o editor de fonte para textos que o editor não consegue expressar."
     },
-    "saveShort": "Salvar"
+    "saveShort": "Salvar",
+    "convert": {
+      "note": "Este modelo foi salvo com o editor anterior, com o layout guardado dentro da fonte. Converta-o em um modelo do editor para manter o layout como dados.",
+      "action": "Converter em modelo do editor"
+    },
+    "unknown": {
+      "badge": "Não está mais disponível",
+      "hint": "O EximFlow não imprime mais este valor. Ele é removido ao salvar.",
+      "status": "{count, plural, one {# valor não está mais disponível e será removido} other {# valores não estão mais disponíveis e serão removidos}} ao salvar",
+      "confirmTitle": "Remover os valores que não estão mais disponíveis?",
+      "confirmBody": "Estes valores não podem mais ser impressos e são removidos do layout ao salvar: {names}.",
+      "confirm": "Remover e salvar"
+    }
   },
   "origin": {
     "title": "Certificados de origem",

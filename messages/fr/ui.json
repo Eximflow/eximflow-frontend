@@ -379,7 +379,28 @@
       "viewer": "Lecteur"
     },
     "record": "Référence ou nom",
-    "recordHint": "Saisissez une référence comme EXP-0418 ou un nom"
+    "recordHint": "Saisissez une référence comme EXP-0418 ou un nom",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Vos types d’emballage"
+    },
+    "packageArchived": "Type d’emballage archivé",
+    "packageTooLong": "Trop long pour être utilisé sur les enregistrements",
+    "place": {
+      "placeholder": "Cherchez un lieu ou saisissez-le",
+      "empty": "Aucun lieu trouvé",
+      "error": "La recherche de lieux a échoué. Vous pouvez quand même saisir le lieu.",
+      "groupCustom": "Vos lieux",
+      "groupUnlocode": "Lieux UN/LOCODE",
+      "use": "Utiliser « {text} »",
+      "kind": {
+        "icd": "Port sec (ICD)",
+        "cfs": "Station de groupage (CFS)",
+        "terminal": "Terminal ou appontement privé",
+        "warehouse": "Entrepôt sous douane",
+        "border": "Poste frontière terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Catégorie",

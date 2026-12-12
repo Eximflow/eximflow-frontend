@@ -10,6 +10,7 @@ export * from "./offered";
 export * from "./fields";
 export * from "./templates";
 export * from "./layout";
+export { readLayout, type LayoutRead } from "./layout-source";
 export * from "./consistency";
 export * from "./sets";
 export * from "./courier";

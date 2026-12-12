@@ -74,6 +74,7 @@ export const mockDocumentsApi: DocumentsApi = {
   templates: (type, opts = {}) => run(() => s.listTemplates(type, opts.cursor, opts.limit)),
   template: (id) => run(() => s.getTemplate(id)),
   builtinTemplates: () => run(s.builtinTemplates),
+  templateLayoutSchema: () => run(s.templateLayoutSchema),
   createTemplate: (body, opts = {}) => run(() => s.createTemplate(body, opts.idempotencyKey)),
   updateTemplate: (id, body, opts) => run(() => s.updateTemplate(id, body, opts.ifMatch)),
   archiveTemplate: (id, opts) => run(() => s.archiveTemplate(id, opts.ifMatch)),
