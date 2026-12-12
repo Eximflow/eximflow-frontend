@@ -378,6 +378,8 @@
     "firstFlagged": "İlk işaretlenme: {date}",
     "next": "Sonraki adım: {action}",
     "notConverted": "Çevrilmedi",
+    "alreadyCounted": "Yukarıda zaten sayıldı",
+    "openCountdown": "Geri sayımı aç",
     "record": "Kaydı aç",
     "truncated": "{count} kalemden en büyük {shown} tanesi gösteriliyor",
     "listLabel": "Risk altındaki kalemler",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "Bu kalem artık risk altında değil",
       "noPermission": "Sonraki adımı taslak olarak hazırlamak için mali kayıtları düzenleme izniniz olmalı.",
       "failed": "Taslak oluşturulamadı. Yeniden deneyin."
+    }
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "loading": "Uyarılar yükleniyor",
+    "listLabel": "Dikkat gerektiren uyarılar",
+    "counts": {
+      "label": "Uyarı sayıları",
+      "critical": "{count} kritik",
+      "warning": "{count} dikkat",
+      "info": "{count} bilgi",
+      "assignedToYou": "{count} size atandı",
+      "snoozed": "{count} ertelendi"
+    },
+    "filters": {
+      "open": "Filtreler",
+      "title": "Uyarıları filtrele",
+      "kind": "Tür",
+      "kindAll": "Tüm türler",
+      "severity": "Önem derecesi",
+      "severityAll": "Tüm önem dereceleri",
+      "assignee": "Atanan kişi",
+      "anyone": "Herkes",
+      "me": "Ben",
+      "nobody": "Kimse",
+      "dueBefore": "Son tarih şu tarih veya öncesi",
+      "showSnoozed": "Ertelenenleri göster",
+      "clear": "Filtreleri temizle",
+      "show": "Uyarıları göster"
+    },
+    "severity": {
+      "critical": "Kritik",
+      "warning": "Uyarı",
+      "info": "Bilgi"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Tahsilat süresi geçti",
+      "proceeds_deadline_near": "Tahsilat süresi yaklaşıyor",
+      "lot_expiring_unallocated": "Süresi dolmak üzere olan, tahsis edilmemiş lot",
+      "registration_expiring": "Kaydın süresi dolmak üzere",
+      "ebrc_missing": "Tahsilat belgesi eksik",
+      "lc_shipment_date_near": "Akreditifin sevkiyat tarihi yaklaşıyor",
+      "lc_presentation_closing": "Akreditif belge sunumu kapanmak üzere",
+      "lc_amendment_pending": "Akreditif değişikliği bekliyor",
+      "forward_cover_maturing": "Vadeli kur korumasının vadesi yaklaşıyor",
+      "incentive_not_credited": "Teşvik hesaba geçmedi",
+      "quotation_below_margin_floor": "Teklif asgari marjın altında",
+      "documents_incomplete": "Belgeler eksik",
+      "scrip_expiring": "Scrip’in süresi dolmak üzere",
+      "incentive_unclaimed": "Teşvik talep edilmedi",
+      "proceeds_caution_risk": "Düzenleyicinin sınırına yakın tahsil edilmemiş bedeller"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "today": "Bugün vadesi doluyor",
+      "upcoming": "{count, plural, one {# gün içinde} other {# gün içinde}}"
+    },
+    "assignedTo": "{name} kişisine atandı",
+    "unassigned": "Atanmamış",
+    "snoozedUntil": "{date} tarihine kadar ertelendi",
+    "record": "Kaydı aç",
+    "cancel": "İptal",
+    "actions": {
+      "open": "Aç",
+      "snooze": "Ertele",
+      "assign": "Ata",
+      "more": "Diğer işlemler"
+    },
+    "snooze": {
+      "day1": "1 gün",
+      "days3": "3 gün",
+      "week1": "1 hafta",
+      "until": "Şu tarihe kadar…",
+      "untilTitle": "Şu tarihe kadar ertele",
+      "untilDate": "Gün",
+      "untilHint": "Uyarı o gün saat 9:00’da geri gelir.",
+      "confirm": "Ertele",
+      "tooSoon": "Şu andan en az bir saat sonraki bir gün seçin.",
+      "tooFar": "90 gün içinde bir gün seçin.",
+      "invalid": "Bir gün seçin.",
+      "done": "{date} tarihine kadar ertelendi",
+      "undone": "Erteleme geri alındı"
+    },
+    "assign": {
+      "title": "Uyarıyı ata",
+      "member": "Üye",
+      "placeholder": "Üye seçin",
+      "unassign": "Atamayı kaldır",
+      "confirm": "Ata",
+      "done": "{name} kişisine atandı",
+      "cleared": "Uyarının ataması kaldırıldı"
+    },
+    "gone": "Bu uyarı artık geçerli değil",
+    "forbidden": "Rolünüz bu uyarıyı değiştiremez.",
+    "empty": {
+      "title": "Şu anda dikkat gerektiren bir şey yok",
+      "filtered": "Bu filtrelerle eşleşen uyarı yok"
+    },
+    "more": "Daha fazla göster",
+    "card": {
+      "title": "En önemli uyarılar",
+      "viewAll": "Tümünü gör ({total})",
+      "loading": "En önemli uyarılar yükleniyor"
     }
   }
 }

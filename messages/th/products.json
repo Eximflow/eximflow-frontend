@@ -938,10 +938,46 @@
       "origin_hs_code_required": "แบบฟอร์มต้องใช้รหัส HS ของสินค้า เพิ่มให้สินค้าก่อน",
       "origin_agreement_not_in_force": "ข้อตกลงนั้นยังไม่มีผลบังคับใช้ ณ วันที่มีผล",
       "origin_validity_order": "วันที่ใช้ได้ถึงต้องไม่มาก่อนวันที่มีผล",
-      "origin_currency_invalid": "นั่นไม่ใช่รหัสสกุลเงิน"
+      "origin_currency_invalid": "นั่นไม่ใช่รหัสสกุลเงิน",
+      "origin_price_basis_not_accepted": "{agreement} วัดมูลค่าจากราคา{accepted} โปรดกรอกราคาตามฐานนั้น",
+      "origin_country_not_party": "{country} ไม่ได้เป็นภาคีของ {agreement}",
+      "origin_trading_parties_required": "{agreement} มีผลบังคับใช้ในวันที่ต่างกันสำหรับแต่ละประเทศ โปรดเลือกประเทศผู้ส่งออกและผู้นำเข้า",
+      "origin_party_not_in_force": "{agreement} ยังไม่มีผลบังคับใช้สำหรับ {country} จึงขอสิทธิพิเศษภายใต้ข้อตกลงนี้สำหรับการค้านี้ไม่ได้",
+      "origin_agreement_not_in_force_from": "{agreement} มีผลบังคับใช้ตั้งแต่ {date}",
+      "origin_hs_edition_changed": "รหัส HS {hs_code} เปลี่ยนไปหลัง {edition} ซึ่งเป็นฉบับที่กฎของ {agreement} เขียนไว้ จึงตรวจสอบอัตโนมัติไม่ได้ โปรดให้ผู้ดำเนินพิธีการศุลกากรตรวจใบงานนี้",
+      "origin_hs_edition_changed_input": "วัตถุดิบ {n}: รหัส HS {hs_code} เปลี่ยนไปหลัง {edition} ซึ่งเป็นฉบับที่กฎของ {agreement} เขียนไว้ จึงตรวจสอบอัตโนมัติไม่ได้ โปรดให้ผู้ดำเนินพิธีการศุลกากรตรวจใบงานนี้"
     },
     "confirmedBy": "ยืนยันเมื่อ {date} โดย {name}",
-    "useCurrency": "ใช้ {currency} กับวัตถุดิบทั้งหมด"
+    "useCurrency": "ใช้ {currency} กับวัตถุดิบทั้งหมด",
+    "pair": {
+      "exporting": "ประเทศผู้ส่งออก",
+      "importing": "ประเทศผู้นำเข้า",
+      "choose": "เลือกประเทศ",
+      "chooseAgreement": "เลือกข้อตกลงก่อน",
+      "validFrom": "มีผลตั้งแต่",
+      "inForce": "มีผลบังคับใช้ตั้งแต่ {date} สำหรับ {country}",
+      "notInForce": "{agreement} ยังไม่มีผลบังคับใช้สำหรับ {country}",
+      "basisOnly": "{agreement} วัดมูลค่าจากราคา{basis}",
+      "fobUplift": "ที่ราคา FOB กฎเรื่องมูลค่าเข้มงวดขึ้น {pct} จุด",
+      "basisChanged": "เปลี่ยนฐานราคาเป็น{basis}สำหรับ {agreement} แล้ว",
+      "useBasis": "ใช้{basis}",
+      "basisWord": {
+        "EXW": "ณ โรงงาน",
+        "FOB": "ส่งมอบบนเรือ (FOB)"
+      }
+    },
+    "edition": {
+      "note": "กฎของสินค้าใน {agreement} เขียนตาม {edition} สินค้าที่รหัสเปลี่ยนไปตั้งแต่นั้นต้องให้ผู้ดำเนินพิธีการศุลกากรตรวจสอบ"
+    },
+    "textile": {
+      "note": "{agreement} ไม่ให้ค่าเผื่อด้านมูลค่าแก่สินค้าในหมวด {chapter} ดังนั้นวัตถุดิบที่ไม่มีถิ่นกำเนิดทุกรายการต้องเปลี่ยน{level}",
+      "none": "ไม่มีค่าเผื่อ",
+      "level": {
+        "heading": "ประเภทพิกัด",
+        "subheading": "ประเภทย่อย",
+        "chapter": "หมวด"
+      }
+    }
   },
   "exportControl": {
     "title": "การควบคุมการส่งออก",

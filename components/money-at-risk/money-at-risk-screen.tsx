@@ -4,7 +4,7 @@
 import { useCallback, useMemo, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { isApiError } from "@/lib/api/core/errors";
-import { kindsFromParams, paramsWithKinds, toggleKind, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
+import { grandTotalCount, kindsFromParams, paramsWithKinds, toggleKind, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
 import { useMoneyAtRisk, useRefreshMoneyAtRisk } from "@/lib/api/money-at-risk/hooks";
 import { useAiFeature } from "@/lib/api/me/ai-features"; // #248
 import { formatRelative } from "@/lib/format";
@@ -113,14 +113,21 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
     const filtered = kinds.length > 0;
     const shown = data.items.length;
     // The server counts every line in its totals, even when the list is cut short.
-    const count = data.kinds.reduce((n, k) => n + k.count, 0);
+    const listed = data.kinds.reduce((n, k) => n + k.count, 0); // every line, caution lines too (the truncation sentence)
+    // Only kinds the grand total leaves out are picked: the total area says so instead of "nothing at risk" and "0 items".
+    const onlyCounted = filtered && data.kinds.filter((k) => kinds.includes(k.kind)).every((k) => !k.in_grand_total);
+    const count = onlyCounted ? listed : grandTotalCount(data.kinds);
     const chips = (everything.data ?? data).kinds;
     body = (
       <>
         {refresh.isError && isApiError(refresh.error, "forbidden") && <ErrorPanel error={refresh.error} compact />}
         <section aria-label={t("total")} data-block="totals" className="grid grid-cols-1 gap-4 rounded-card border border-hairline bg-panel p-4 shadow-raise md:grid-cols-3 md:px-[18px]">
           <Fact label={t(filtered ? "totalSelected" : "total")}>
-            <MoneyFigureText figure={data.total} baseCurrency={data.base_currency} size="lg" empty={t("nothingTitle")} />
+            {onlyCounted ? (
+              <span data-counted-above="" className="text-[15px] font-medium text-ink-2">{t("alreadyCounted")}</span>
+            ) : (
+              <MoneyFigureText figure={data.total} baseCurrency={data.base_currency} size="lg" empty={t("nothingTitle")} />
+            )}
           </Fact>
           {data.recovered && (
             <Fact label={t(filtered ? "recoveredSelected" : "recovered", { date: dayText(data.recovered_since) })}>
@@ -155,7 +162,7 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
             ))}
           </ul>
         )}
-        {data.truncated && <p data-truncated="" className="m-0 text-center text-[12.5px] text-ink-4">{t("truncated", { shown, count })}</p>}
+        {data.truncated && <p data-truncated="" className="m-0 text-center text-[12.5px] text-ink-4">{t("truncated", { shown, count: listed })}</p>}
         <RatesFooter rates={data.rates} missing_rates={data.missing_rates} base_currency={data.base_currency} />
       </>
     );

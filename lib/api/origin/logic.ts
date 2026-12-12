@@ -2,7 +2,7 @@
  * Origin worksheet logic (ORG-01), pure and unit-tested: the grid's row model, its checks, how a finding reads,
  * and how a finding reads. The mock's rule engine lives in ./evaluate.
  */
-import type { InputFinding, OriginInput, OriginInputRead, OriginResult } from "./types";
+import type { HsEdition, InputFinding, OriginAgreement, OriginInput, OriginInputRead, OriginResult, PairField, PriceBasis, TradingPair } from "./types";
 
 /* ------------------------------------------------------------- grid rows */
 
@@ -104,4 +104,101 @@ export function rvcNumber(result: OriginResult): number {
 /** A price as the field shows it: the server's 4 decimals trimmed to what the amount needs ("1000.0000" → "1000"). */
 export function trimDecimal(v: string): string {
   return v.includes(".") ? v.replace(/\.?0+$/, "") : v;
+}
+
+/* ------------------------------------------------------------- trading pair, price basis, editions (#739, #942 to #944) */
+
+type AgreementFacts = Pick<OriginAgreement, "effective_from" | "party_countries" | "party_entry_into_force" | "price_bases" | "fob_rvc_uplift_pct" | "hs_edition" | "de_minimis_excluded_chapters">;
+
+const BASIS_ORDER: readonly PriceBasis[] = ["EXW", "FOB"];
+
+/** The price bases the agreement measures value on, ex-works first. */
+export function acceptedBases(a: Pick<AgreementFacts, "price_bases"> | undefined): PriceBasis[] {
+  if (!a) return [...BASIS_ORDER];
+  const out = BASIS_ORDER.filter((b) => a.price_bases.includes(b));
+  return out.length ? out : [...BASIS_ORDER];
+}
+
+/** The basis to use under this agreement: the current one when accepted, else the first accepted one. */
+export function basisFor(a: Pick<AgreementFacts, "price_bases"> | undefined, current: PriceBasis): PriceBasis {
+  const ok = acceptedBases(a);
+  return ok.includes(current) ? current : ok[0];
+}
+
+/** The countries a worksheet's exporting and importing country may be (regions already expanded). */
+export const pairCountries = (a: Pick<AgreementFacts, "party_countries"> | undefined): string[] => (a ? [...a.party_countries] : []);
+
+/** Does the agreement have per-party dates, so both countries are required? */
+export const needsPair = (a: Pick<AgreementFacts, "party_entry_into_force"> | undefined): boolean => !!a && Object.keys(a.party_entry_into_force).length > 0;
+
+/** The day the agreement came into force for a country: its own date, else the agreement's. `null` = not in force there. */
+export function inForceFrom(a: Pick<AgreementFacts, "effective_from" | "party_entry_into_force">, country: string): string | null {
+  return country in a.party_entry_into_force ? a.party_entry_into_force[country] : a.effective_from;
+}
+
+/** The earliest valid-from day: the latest of the agreement's date and the chosen countries' dates (a missing date is skipped). */
+export function minValidFrom(a: Pick<AgreementFacts, "effective_from" | "party_entry_into_force">, pair: TradingPair): string {
+  let min = a.effective_from;
+  for (const c of [pair.exporting, pair.importing]) {
+    const d = c ? inForceFrom(a, c) : null;
+    if (d && d > min) min = d;
+  }
+  return min;
+}
+
+/** The first chosen country the agreement isn't in force for (with the field it sits in), if any. */
+export function notInForce(a: Pick<AgreementFacts, "effective_from" | "party_entry_into_force">, pair: TradingPair): { field: PairField; country: string } | null {
+  if (pair.exporting && inForceFrom(a, pair.exporting) === null) return { field: "exporting_country", country: pair.exporting };
+  if (pair.importing && inForceFrom(a, pair.importing) === null) return { field: "importing_country", country: pair.importing };
+  return null;
+}
+
+/** The pair to start from: the workspace's country as exporter when it is a party of the agreement. */
+export function defaultPair(a: Pick<AgreementFacts, "party_countries"> | undefined, home: string | null | undefined): TradingPair {
+  const h = (home ?? "").toUpperCase();
+  return { exporting: a && h && a.party_countries.includes(h) ? h : "", importing: "" };
+}
+
+/** After the agreement changed: a country that isn't one of the new agreement's parties is cleared. */
+export function keepPartiesOnly(a: Pick<AgreementFacts, "party_countries"> | undefined, pair: TradingPair): TradingPair {
+  const ok = (c: string) => (a && a.party_countries.includes(c) ? c : "");
+  return { exporting: ok(pair.exporting), importing: ok(pair.importing) };
+}
+
+/** The first country still missing when the agreement has per-party dates, with the field it sits in. */
+export function missingPartyField(a: Pick<AgreementFacts, "party_entry_into_force"> | undefined, pair: TradingPair): PairField | null {
+  if (!needsPair(a)) return null;
+  if (!pair.exporting) return "exporting_country";
+  if (!pair.importing) return "importing_country";
+  return null;
+}
+
+/** The request fields for a pair: ISO alpha-2 or `null` (an explicit `null` on PATCH clears). */
+export const pairBody = (pair: TradingPair): { exporting_country: string | null; importing_country: string | null } => ({ exporting_country: pair.exporting || null, importing_country: pair.importing || null });
+
+/** The pair a stored worksheet has. */
+export const pairOf = (w: { exporting_country?: string | null; importing_country?: string | null }): TradingPair => ({ exporting: w.exporting_country ?? "", importing: w.importing_country ?? "" });
+
+/** "HS2007" -> "HS 2007". */
+export const editionLabel = (e: HsEdition | string): string => e.replace(/^HS(?=\d)/, "HS ");
+
+/** The 2-digit chapter of an HS code ("5208.21" -> "52"). */
+export const chapterOf = (hs: string | null | undefined): string => (hs ?? "").replace(/\D/g, "").slice(0, 2);
+
+/** Does the agreement give this product's chapter no value tolerance (textiles)? */
+export const isExcludedChapter = (a: Pick<AgreementFacts, "de_minimis_excluded_chapters"> | undefined, hs: string | null | undefined): boolean => {
+  const c = chapterOf(hs);
+  return !!a && c.length === 2 && a.de_minimis_excluded_chapters.includes(c);
+};
+
+/** What changing the agreement does to the rest of the form: the basis switches to an accepted one, a non-party country is cleared. */
+export function changeAgreement(
+  next: Pick<AgreementFacts, "party_countries" | "price_bases"> | undefined,
+  prev: { basis: PriceBasis; pair: TradingPair },
+  home?: string | null,
+): { basis: PriceBasis; basisChanged: boolean; pair: TradingPair } {
+  const basis = basisFor(next, prev.basis);
+  const kept = keepPartiesOnly(next, prev.pair);
+  const pair = home !== undefined && !kept.exporting ? { ...kept, exporting: defaultPair(next, home).exporting } : kept;
+  return { basis, basisChanged: basis !== prev.basis, pair };
 }

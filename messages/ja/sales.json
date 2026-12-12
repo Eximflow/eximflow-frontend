@@ -1285,9 +1285,7 @@
     "open": "未充足",
     "needBy": "必要日",
     "noShipDate": "出荷日なし",
-    "line": "受注明細 {n}",
     "rows": "部品の行",
-    "markReviewed": "確認済みにする",
-    "componentFor": "{sku} の部品"
+    "markReviewed": "確認済みにする"
   }
 }

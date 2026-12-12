@@ -938,10 +938,46 @@
       "origin_hs_code_required": "La fiche a besoin du code SH du produit. Ajoutez-le d'abord au produit.",
       "origin_agreement_not_in_force": "Cet accord n'est pas en vigueur à la date de début de validité.",
       "origin_validity_order": "La fin de validité ne peut pas précéder le début.",
-      "origin_currency_invalid": "Ce n'est pas un code de devise."
+      "origin_currency_invalid": "Ce n'est pas un code de devise.",
+      "origin_price_basis_not_accepted": "{agreement} mesure la valeur sur le prix {accepted}. Saisissez le prix sur cette base.",
+      "origin_country_not_party": "{country} n’est pas partie à {agreement}.",
+      "origin_trading_parties_required": "{agreement} est entré en vigueur à des dates différentes selon les pays. Choisissez le pays exportateur et le pays importateur.",
+      "origin_party_not_in_force": "{agreement} n’est pas en vigueur pour {country}. Aucune préférence ne peut être demandée à ce titre pour cet échange.",
+      "origin_agreement_not_in_force_from": "{agreement} est en vigueur depuis le {date}.",
+      "origin_hs_edition_changed": "Le code SH {hs_code} a changé après {edition}, l’édition dans laquelle les règles de {agreement} sont écrites ; il ne peut donc pas être vérifié automatiquement. Demandez à un commissionnaire en douane de vérifier cette fiche.",
+      "origin_hs_edition_changed_input": "Intrant {n} : le code SH {hs_code} a changé après {edition}, l’édition dans laquelle les règles de {agreement} sont écrites ; il ne peut donc pas être vérifié automatiquement. Demandez à un commissionnaire en douane de vérifier cette fiche."
     },
     "confirmedBy": "Confirmée le {date} par {name}",
-    "useCurrency": "Utiliser {currency} pour tous les intrants"
+    "useCurrency": "Utiliser {currency} pour tous les intrants",
+    "pair": {
+      "exporting": "Pays exportateur",
+      "importing": "Pays importateur",
+      "choose": "Choisir un pays",
+      "chooseAgreement": "Choisissez d’abord un accord",
+      "validFrom": "Valable à partir du",
+      "inForce": "En vigueur depuis le {date} pour {country}",
+      "notInForce": "{agreement} n’est pas en vigueur pour {country}.",
+      "basisOnly": "{agreement} mesure la valeur sur le prix {basis}.",
+      "fobUplift": "Sur un prix FOB, les règles de valeur sont plus strictes de {pct} points.",
+      "basisChanged": "Base du prix changée en {basis} pour {agreement}.",
+      "useBasis": "Utiliser {basis}",
+      "basisWord": {
+        "EXW": "départ usine",
+        "FOB": "franco à bord (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Les règles de produit de {agreement} sont écrites dans {edition}. Les produits dont le code a changé depuis doivent être vérifiés par un commissionnaire en douane."
+    },
+    "textile": {
+      "note": "{agreement} n’accorde aucune tolérance de valeur aux produits du chapitre {chapter} : chaque intrant non originaire doit donc changer de {level}.",
+      "none": "Aucune tolérance",
+      "level": {
+        "heading": "position",
+        "subheading": "sous-position",
+        "chapter": "chapitre"
+      }
+    }
   },
   "exportControl": {
     "title": "Contrôle à l'exportation",

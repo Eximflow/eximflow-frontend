@@ -644,6 +644,29 @@
     "completeStage": "Selesaikan {stage}",
     "invoiceDraftNote": "{count, plural, other {Draf ini mencakup # faktur dari dokumen.}}",
     "missingStepSr": "Langkah berikutnya yang kurang",
-    "applyFilters": "Terapkan filter"
+    "applyFilters": "Terapkan filter",
+    "bankView": {
+      "title": "Pandangan bank",
+      "notChecked": "Belum dicek dengan bank",
+      "shownOpen": "Bank menunjukkan terbuka, dicek pada {date}",
+      "shownClosed": "Bank menunjukkan tertutup, dicek pada {date}",
+      "differs": "Berbeda dari catatan kami",
+      "closedButBankOpen": "Menurut kami ini sudah tertutup; bank masih menunjukkannya terbuka.",
+      "record": "Catat pandangan bank",
+      "description": "Yang ditunjukkan pelacakan ekspor bank untuk {number}.",
+      "statusLabel": "Yang ditunjukkan bank",
+      "statusOpen": "Bank menunjukkan terbuka",
+      "statusClosed": "Bank menunjukkan tertutup",
+      "checkedOn": "Dicek pada",
+      "note": "Catatan",
+      "history": "Untuk mengubahnya, catat jawaban baru; jawaban sebelumnya tetap ada di riwayat.",
+      "save": "Simpan pandangan bank",
+      "saved": "Pandangan bank disimpan untuk {number}",
+      "dateRequired": "Pilih tanggal pengecekan.",
+      "futureDate": "Tanggal tidak boleh di masa depan.",
+      "changed": "Ini sudah berubah. Versi terbaru ditampilkan, periksa lalu simpan lagi.",
+      "filter": "Berbeda dari bank"
+    },
+    "unavailable": "Data ini tidak tersedia lagi."
   }
 }

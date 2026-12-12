@@ -49,7 +49,7 @@ describe("MoneyAtRiskCard (on the owner dashboard)", () => {
 
     // Its own query: the three largest items, in the server's order, each a link to its record.
     await waitFor(() => expect(card.querySelectorAll("[data-risk-top]")).toHaveLength(3));
-    const expected = moneyAtRiskFixture().items.slice(0, 3);
+    const expected = moneyAtRiskFixture().items.filter((i) => i.kind !== "proceeds_caution_risk").slice(0, 3); // BE #998: counted above, not among the biggest
     expect([...card.querySelectorAll("[data-risk-top]")].map((n) => n.getAttribute("data-risk-top"))).toEqual(expected.map((i) => i.key));
     expect(within(card).getByRole("link", { name: expected[0].subject.ref! })).toHaveAttribute("href", expected[0].subject.href);
 

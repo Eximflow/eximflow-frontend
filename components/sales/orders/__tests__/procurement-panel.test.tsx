@@ -62,7 +62,6 @@ describe("ac6_coverage_and_rows", () => {
     expect(screen.getByRole("link", { name: "Open demand" }).getAttribute("href")).toBe(`/purchasing/demand?sales_order_id=${SO_A}`);
     const rows = await screen.findAllByRole("listitem");
     expect(rows).toHaveLength(3);
-    // The order's rows are named by their component once the demand list arrives.
     await waitFor(() => expect(screen.getByText("TEX-CPW-58")).toBeTruthy());
     expect(screen.getAllByText("DYE-RR-195")).toHaveLength(2);
     const poplin = screen.getByText("TEX-CPW-58").closest("li")!;
@@ -70,16 +69,19 @@ describe("ac6_coverage_and_rows", () => {
     expect(within(poplin).queryByText(/revised|changed/)).toBeNull();
   });
 
-  it("names rows by their component (asking for up to 200) and never passes the finished product's SKU off as the component", async () => {
-    const queries: Record<string, unknown>[] = [];
-    defineMockOp("list_demand", ({ query }) => {
-      queries.push({ ...query });
+  it("reads each row's component from the row: no second list_demand call", async () => {
+    const calls: string[] = [];
+    defineMockOp("list_demand", () => {
+      calls.push("list_demand");
       return { items: [], next_cursor: null };
     });
     renderPanel(SO_A);
-    expect(await screen.findAllByText("Component for TEX-TWL-500")).toHaveLength(3);
-    expect(queries[0]).toMatchObject({ sales_order_id: SO_A, include_covered: true, limit: 200 });
+    await waitFor(() => expect(screen.getByText("TEX-CPW-58")).toBeTruthy());
+    expect(screen.getAllByText("DYE-RR-195")).toHaveLength(2);
     expect(screen.queryByText("TEX-TWL-500")).toBeNull();
+    const poplin = screen.getByText("TEX-CPW-58").closest("li")!;
+    expect(poplin.textContent).toMatch(/poplin/i);
+    expect(calls).toHaveLength(0);
   });
 
   it("a flagged row shows its reason and Mark reviewed clears it (with trade:write only)", async () => {
