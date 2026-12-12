@@ -292,6 +292,8 @@
     "actionsFor": "Actions for {name}",
     "showArchived": "Show archived",
     "fromFact": "From a learned fact",
+    "draftTooLong": "Longer than the field allows ({max} characters), so it isn’t ticked. Shorten it before you save.",
+    "draftOverLimit": "Above the limit of {max}, so it isn’t ticked. Check it before you save.",
     "hasRule": "has a rule",
     "emptyTitle": "No document rules",
     "emptyBody": "Add what this customer needs, for example a legalised certificate of origin or their wording on the invoice.",

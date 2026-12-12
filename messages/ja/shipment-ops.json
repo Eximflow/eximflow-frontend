@@ -704,7 +704,6 @@
     "titleFor": "パッキングリスト · {ref}"
   },
   "ai": {
-    "readConfirmation": "確認書から入力",
     "readContainer": "引渡し指図書を読み取り",
     "readTicket": "計量票を読み取り",
     "readBlDraft": "B/L草案を読み取り",
@@ -725,6 +724,7 @@
     "reviseConfirm": "改訂",
     "revised": "パッキングリストを下書きに戻しました",
     "revisedBecause": "改訂：{reason}",
+    "draftRows": "AIの提案：{count, plural, one {# 行} other {# 行}}を追加しました。各行の貨物明細を確認してから保存してください。",
     "finalTitle": "確定 · 改訂{revision}",
     "finalBody": "このバージョンからパッキングリストの書類が作成されました。変更するには、理由を添えて改訂してください。",
     "newTitle": "新しいパッキングリスト",

@@ -292,6 +292,8 @@
     "actionsFor": "Actions pour {name}",
     "showArchived": "Afficher les archivées",
     "fromFact": "Issue d’un fait appris",
+    "draftTooLong": "Plus long que ce que le champ accepte ({max} caractères), donc non coché. Raccourcissez-le avant d’enregistrer.",
+    "draftOverLimit": "Au-dessus de la limite de {max}, donc non coché. Vérifiez-le avant d’enregistrer.",
     "hasRule": "a une règle",
     "emptyTitle": "Aucune règle documentaire",
     "emptyBody": "Ajoutez ce dont ce client a besoin, par exemple un certificat d’origine légalisé ou sa formulation sur la facture.",

@@ -292,6 +292,8 @@
     "actionsFor": "Tindakan untuk {name}",
     "showArchived": "Tunjuk yang diarkibkan",
     "fromFact": "Daripada fakta yang dipelajari",
+    "draftTooLong": "Lebih panjang daripada yang dibenarkan medan ({max} aksara), jadi tidak ditanda. Pendekkan sebelum menyimpan.",
+    "draftOverLimit": "Melebihi had {max}, jadi tidak ditanda. Semak sebelum menyimpan.",
     "hasRule": "mempunyai peraturan",
     "emptyTitle": "Tiada peraturan dokumen",
     "emptyBody": "Tambah apa yang pelanggan ini perlukan, contohnya sijil asal yang disahkan atau teks mereka pada invois.",

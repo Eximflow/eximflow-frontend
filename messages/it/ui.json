@@ -76,7 +76,12 @@
         "no_valid_hs_code": "Nessun codice HS valido trovato",
         "hs_suggest_unavailable": "Suggerimento del codice HS non disponibile al momento",
         "registration_type_unknown": "Tipo di iscrizione non riconosciuto per questo paese",
-        "registration_invalid": "Trovato, ma il numero non supera il controllo del paese"
+        "registration_invalid": "Trovato, ma il numero non supera il controllo del paese",
+        "port_timezone_unknown": "Omesso: il fuso orario del porto non è noto",
+        "ambiguous_date": "Omessa: la data può essere letta in più modi",
+        "no_shipment_line": "Nessuna riga di merce corrispondente: scegline una tu",
+        "un_number_unknown": "Numero UN non trovato nell'elenco delle merci pericolose",
+        "document_type_unknown": "Tipo di documento non riconosciuto"
       },
       "source": {
         "description": "Scelga da cosa redigere. Vengono compilati solo i campi vuoti, e non si salva nulla finché non salva il modulo.",
