@@ -318,10 +318,6 @@
       "count": "{count, plural, other {# 項審批}}",
       "overDay": "{count} 項已等待超過一天"
     },
-    "alerts": {
-      "title": "提醒",
-      "empty": "沒有提醒"
-    },
     "rates": {
       "title": "使用的匯率",
       "line": "{currency} {rate}（截至 {date}，{basis}）",

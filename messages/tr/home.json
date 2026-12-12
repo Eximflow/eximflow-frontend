@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# onay} other {# onay}}",
       "overDay": "{count} bir günden uzun süredir bekliyor"
     },
-    "alerts": {
-      "title": "Uyarılar",
-      "empty": "Uyarı yok"
-    },
     "rates": {
       "title": "Kullanılan kurlar",
       "line": "{currency} {rate} ({date} itibarıyla, {basis})",

@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# approvazione} other {# approvazioni}}",
       "overDay": "{count} in attesa da più di un giorno"
     },
-    "alerts": {
-      "title": "Avvisi",
-      "empty": "Nessun avviso"
-    },
     "rates": {
       "title": "Tassi usati",
       "line": "{currency} {rate} (al {date}, {basis})",

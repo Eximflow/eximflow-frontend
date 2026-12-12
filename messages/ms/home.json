@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# kelulusan} other {# kelulusan}}",
       "overDay": "{count} menunggu lebih sehari"
     },
-    "alerts": {
-      "title": "Amaran",
-      "empty": "Tiada amaran"
-    },
     "rates": {
       "title": "Kadar yang digunakan",
       "line": "{currency} {rate} (setakat {date}, {basis})",

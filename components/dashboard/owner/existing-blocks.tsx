@@ -4,12 +4,10 @@ import { cn } from "@/lib/cn";
 import type { Tone } from "@/lib/api/core/types";
 import { HiddenForRole } from "@/components/patterns";
 import { Tile } from "@/components/operations/shared";
-import type { DashboardAlert, OwnerDashboard, ProceedsItem } from "@/lib/api/owner-dashboard/types";
+import type { OwnerDashboard, ProceedsItem } from "@/lib/api/owner-dashboard/types";
 import { MoneyFigureText, formatFigureAmount } from "./money-figure";
 import { EmptyLine, Fact, RowLink, ToneDot, dayText, hasAmounts, toneInk } from "./shared";
 import { useOwnerT } from "./use-owner-t";
-
-const SEVERITY_TONE: Record<DashboardAlert["severity"], Tone> = { critical: "block", warning: "warn", info: "info" };
 
 /** Open orders: value, invoiced and what is left to invoice, with the counts that need a look. */
 export function OrderBookCard({ d, className }: { d: OwnerDashboard; className?: string }) {
@@ -207,36 +205,6 @@ export function ApprovalsCard({ d, className }: { d: OwnerDashboard; className?:
           <span className="tabular text-[22px] font-semibold leading-7">{t("approvals.count", { count: a.count })}</span>
           {a.waiting_over_a_day > 0 && <span className={cn("text-[13px]", toneInk.warn)}>{t("approvals.overDay", { count: a.waiting_over_a_day })}</span>}
         </div>
-      )}
-    </Tile>
-  );
-}
-
-/** The alerts the server raised: severity tone, title, how many, and where to go. */
-export function AlertsCard({ d, className }: { d: OwnerDashboard; className?: string }) {
-  const t = useOwnerT();
-  return (
-    <Tile title={t("alerts.title")} className={className} data-block="alerts">
-      {d.alerts.length === 0 ? (
-        <EmptyLine>{t("alerts.empty")}</EmptyLine>
-      ) : (
-        <ul className="m-0 flex list-none flex-col p-0">
-          {d.alerts.map((a, i) => {
-            const tone = SEVERITY_TONE[a.severity];
-            return (
-              <li key={`${a.code}-${a.link.subject_id ?? i}`} className="border-b border-hairline last:border-b-0">
-                <RowLink href={a.link.href}>
-                  <span className="flex min-w-0 items-center gap-2">
-                    <ToneDot tone={tone} />
-                    <span className="sr-only">{`${a.severity_label}: `}</span>
-                    <span className="break-words text-[13.5px]">{a.title}</span>
-                  </span>
-                  <span className={cn("tabular text-[13px] font-medium", toneInk[tone])}>{` ${a.count}`}</span>
-                </RowLink>
-              </li>
-            );
-          })}
-        </ul>
       )}
     </Tile>
   );

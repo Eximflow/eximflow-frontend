@@ -318,10 +318,6 @@
       "count": "{count, plural, other {承認待ち # 件}}",
       "overDay": "1日以上待ち {count} 件"
     },
-    "alerts": {
-      "title": "アラート",
-      "empty": "アラートはありません"
-    },
     "rates": {
       "title": "使用レート",
       "line": "{currency} {rate}（{date}時点、{basis}）",

@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# phê duyệt} other {# phê duyệt}}",
       "overDay": "{count} đã chờ hơn một ngày"
     },
-    "alerts": {
-      "title": "Cảnh báo",
-      "empty": "Không có cảnh báo"
-    },
     "rates": {
       "title": "Tỷ giá đã dùng",
       "line": "{currency} {rate} (tính đến {date}, {basis})",
