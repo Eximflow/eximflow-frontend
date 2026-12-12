@@ -82,7 +82,9 @@
         "ambiguous_date": "Đã bỏ qua: ngày có thể đọc theo nhiều cách",
         "no_shipment_line": "Không có dòng hàng khớp: hãy tự chọn",
         "un_number_unknown": "Không tìm thấy số UN trong danh sách hàng nguy hiểm",
-        "document_type_unknown": "Không nhận ra loại chứng từ"
+        "document_type_unknown": "Không nhận ra loại chứng từ",
+        "amount_not_in_quote": "Nguồn không nêu số tiền này",
+        "currency_mismatch": "Được ghi bằng loại tiền khác với biểu mẫu này"
       },
       "source": {
         "description": "Chọn nguồn để soạn. Chỉ các trường trống được điền, và chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",

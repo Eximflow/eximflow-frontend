@@ -82,7 +82,9 @@
         "ambiguous_date": "Omitida: a data pode ser lida de mais de uma forma",
         "no_shipment_line": "Nenhuma linha de carga corresponde: escolha você mesmo",
         "un_number_unknown": "Número UN não encontrado na lista de cargas perigosas",
-        "document_type_unknown": "Tipo de documento não reconhecido"
+        "document_type_unknown": "Tipo de documento não reconhecido",
+        "amount_not_in_quote": "A fonte não informa este valor",
+        "currency_mismatch": "Escrito em uma moeda diferente da deste formulário"
       },
       "source": {
         "description": "Escolha a partir do que rascunhar. Somente campos vazios são preenchidos, e nada é salvo até você salvar o formulário.",

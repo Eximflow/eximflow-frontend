@@ -82,7 +82,9 @@
         "ambiguous_date": "Dilewati: tanggal bisa dibaca lebih dari satu cara",
         "no_shipment_line": "Tidak ada baris kargo yang cocok: pilih sendiri",
         "un_number_unknown": "Nomor UN tidak ada di daftar barang berbahaya",
-        "document_type_unknown": "Jenis dokumen tidak dikenali"
+        "document_type_unknown": "Jenis dokumen tidak dikenali",
+        "amount_not_in_quote": "Sumber tidak menyebutkan jumlah ini",
+        "currency_mismatch": "Tertulis dalam mata uang yang berbeda dari formulir ini"
       },
       "source": {
         "description": "Pilih dari apa penyusunan dibuat. Hanya kolom kosong yang diisi, dan tidak ada yang disimpan sampai Anda menyimpan formulir.",

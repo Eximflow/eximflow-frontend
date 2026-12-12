@@ -82,7 +82,9 @@
         "ambiguous_date": "Atlandı: tarih birden fazla şekilde okunabilir",
         "no_shipment_line": "Eşleşen yük satırı yok: kendiniz seçin",
         "un_number_unknown": "UN numarası tehlikeli madde listesinde bulunamadı",
-        "document_type_unknown": "Belge türü tanınmadı"
+        "document_type_unknown": "Belge türü tanınmadı",
+        "amount_not_in_quote": "Kaynak bu tutarı belirtmiyor",
+        "currency_mismatch": "Bu formdan farklı bir para biriminde yazılmış"
       },
       "source": {
         "description": "Neyden taslak hazırlanacağını seçin. Yalnızca boş alanlar doldurulur; formu kaydedene kadar hiçbir şey kaydedilmez.",

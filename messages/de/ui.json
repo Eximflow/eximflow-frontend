@@ -82,7 +82,9 @@
         "ambiguous_date": "Ausgelassen: Das Datum lässt sich auf mehrere Arten lesen",
         "no_shipment_line": "Keine passende Ladungsposition: bitte selbst wählen",
         "un_number_unknown": "UN-Nummer nicht in der Gefahrgutliste gefunden",
-        "document_type_unknown": "Dokumenttyp nicht erkannt"
+        "document_type_unknown": "Dokumenttyp nicht erkannt",
+        "amount_not_in_quote": "Die Quelle nennt diesen Betrag nicht",
+        "currency_mismatch": "In einer anderen Währung als in diesem Formular angegeben"
       },
       "source": {
         "description": "Wählen Sie, woraus entworfen werden soll. Nur leere Felder werden ausgefüllt; nichts wird gespeichert, bevor Sie das Formular speichern.",

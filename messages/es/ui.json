@@ -82,7 +82,9 @@
         "ambiguous_date": "Omitido: la fecha se puede interpretar de más de una forma",
         "no_shipment_line": "Ninguna línea de carga coincide: elige una tú",
         "un_number_unknown": "Número ONU no encontrado en la lista de mercancías peligrosas",
-        "document_type_unknown": "Tipo de documento no reconocido"
+        "document_type_unknown": "Tipo de documento no reconocido",
+        "amount_not_in_quote": "La fuente no indica este importe",
+        "currency_mismatch": "Está en una moneda distinta a la de este formulario"
       },
       "source": {
         "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",

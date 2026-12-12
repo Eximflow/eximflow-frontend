@@ -82,7 +82,9 @@
         "ambiguous_date": "已忽略：该日期有多种读法",
         "no_shipment_line": "没有匹配的货物行：请自行选择",
         "un_number_unknown": "危险品清单中找不到该 UN 编号",
-        "document_type_unknown": "无法识别单证类型"
+        "document_type_unknown": "无法识别单证类型",
+        "amount_not_in_quote": "来源中未注明此金额",
+        "currency_mismatch": "所用币种与此表单不同"
       },
       "source": {
         "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",

@@ -82,7 +82,9 @@
         "ambiguous_date": "Left out: the date could be read more than one way",
         "no_shipment_line": "No matching shipment line: choose it yourself",
         "un_number_unknown": "UN number not found in the dangerous goods list",
-        "document_type_unknown": "Document type not recognised"
+        "document_type_unknown": "Document type not recognised",
+        "amount_not_in_quote": "The source doesn’t state this amount",
+        "currency_mismatch": "Written in a different currency than this form"
       },
       "source": {
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",
