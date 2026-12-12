@@ -21,7 +21,7 @@ export function Card({ className, ...rest }: ComponentProps<"section">) {
 /** Coloured dot + label, e.g. stage "At sea". */
 export function StatusLabel({ tone, children, className, live }: { tone: Tone; children: ReactNode; className?: string; live?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-medium", toneText[tone], className)}>
+    <span data-tone={tone} className={cn("inline-flex items-center gap-1.5 text-[12.5px] font-medium", toneText[tone], className)}>
       <span className={cn("size-[7px] shrink-0 rounded-full", toneDot[tone], live && "animate-live")} />
       {children}
     </span>
