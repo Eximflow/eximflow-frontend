@@ -380,6 +380,36 @@
     "notConverted": "Sin convertir",
     "record": "Abrir el registro",
     "truncated": "Se muestran las {shown} partidas más grandes de {count}",
-    "listLabel": "Partidas en riesgo"
+    "listLabel": "Partidas en riesgo",
+    "ai": {
+      "orderLabel": "Orden",
+      "orderDefault": "Mayor importe primero",
+      "orderAi": "Más importante primero",
+      "rankedBy": "Ordenado por la IA {when}",
+      "suggestedBy": "Sugerido por IA",
+      "fromTemplate": "Redactado a partir de una plantilla",
+      "draftNext": "Redactar siguiente paso",
+      "draftTitle": "Redactar el siguiente paso",
+      "draftDescription": "EximFlow escribe el mensaje. Queda en Aprobaciones y no se envía nada hasta que alguien lo apruebe.",
+      "recipient": "Destinatario",
+      "recipientPlaceholder": "Elige a quién va dirigido",
+      "channel": "Canal",
+      "channelEmail": "Correo electrónico",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contacto",
+      "contactAny": "Primer contacto con este canal",
+      "note": "Nota para el mensaje",
+      "noteCount": "{count} de {max} caracteres",
+      "submit": "Redactar para aprobación",
+      "cancel": "Cancelar",
+      "drafted": "Borrador en espera en Aprobaciones",
+      "openApprovals": "Abrir",
+      "noContact": "Esta parte no tiene un contacto de {channel}",
+      "noContactAddress": "Este contacto no tiene dirección de {channel}",
+      "partyUnavailable": "Esta parte no se puede usar para un borrador. Elige otra.",
+      "noLongerAtRisk": "Este elemento ya no está en riesgo",
+      "noPermission": "Necesitas permiso para editar registros financieros para redactar el siguiente paso.",
+      "failed": "No se pudo crear el borrador. Inténtalo de nuevo."
+    }
   }
 }

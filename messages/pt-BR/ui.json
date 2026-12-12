@@ -72,7 +72,11 @@
         "no_list_price": "Nenhum preço de tabela se aplica",
         "tax_id_invalid": "Encontrado, mas não passa na verificação da inscrição",
         "supplier_required": "Nenhum fornecedor escolhido ainda",
-        "no_cost_price": "Nenhum preço de custo no pedido de venda"
+        "no_cost_price": "Nenhum preço de custo no pedido de venda",
+        "no_valid_hs_code": "Nenhum código HS válido encontrado",
+        "hs_suggest_unavailable": "Sugestão de código HS indisponível no momento",
+        "registration_type_unknown": "Tipo de inscrição não reconhecido para este país",
+        "registration_invalid": "Encontrado, mas o número não passa na verificação do país"
       },
       "source": {
         "description": "Escolha a partir do que rascunhar. Somente campos vazios são preenchidos, e nada é salvo até você salvar o formulário.",

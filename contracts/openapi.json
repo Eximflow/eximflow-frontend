@@ -4318,7 +4318,8 @@
           "quotation_below_margin_floor",
           "documents_incomplete",
           "scrip_expiring",
-          "incentive_unclaimed"
+          "incentive_unclaimed",
+          "proceeds_caution_risk"
         ],
         "title": "AlertKind",
         "type": "string"
@@ -20618,6 +20619,29 @@
             ],
             "title": "Outgoing Payment Id"
           },
+          "reversed_by_note_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversed By Note Id"
+          },
+          "reversed_by_note_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reversed By Note Number"
+          },
           "sales_order_id": {
             "format": "uuid",
             "title": "Sales Order Id",
@@ -28366,6 +28390,16 @@
               }
             ]
           },
+          "paused_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeatureReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "pauses_at_zero": {
             "default": false,
             "title": "Pauses At Zero",
@@ -28556,6 +28590,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/CreditRequestSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "paused_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeatureReason"
               },
               {
                 "type": "null"
@@ -30204,6 +30248,26 @@
             ],
             "title": "Exchange Rate"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lines": {
             "items": {
               "$ref": "#/components/schemas/DeclarationLineIn-Input"
@@ -30387,6 +30451,26 @@
               }
             ],
             "title": "Exchange Rate"
+          },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "items": {
@@ -30838,6 +30922,25 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "decimal_places": 4,
+              "ge": 0,
+              "le": 1000,
+              "max_digits": 9
+            },
+            "maxProperties": 30,
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "anyOf": [
               {
@@ -30850,6 +30953,17 @@
               }
             ],
             "title": "Line No"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -30965,6 +31079,20 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "maxProperties": 30,
+            "patternProperties": {
+              "^[A-Z][A-Z0-9_]{0,31}$": {
+                "decimal_places": 4,
+                "ge": 0,
+                "le": 1000,
+                "max_digits": 9,
+                "type": "string"
+              }
+            },
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "anyOf": [
               {
@@ -30977,6 +31105,18 @@
               }
             ],
             "title": "Line No"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{2}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -31075,9 +31215,27 @@
             "title": "Description",
             "type": "string"
           },
+          "levy_rates": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Levy Rates",
+            "type": "object"
+          },
           "line_no": {
             "title": "Line No",
             "type": "integer"
+          },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
           },
           "product_id": {
             "anyOf": [
@@ -31690,10 +31848,30 @@
             "title": "Facts",
             "type": "object"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "id": {
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "items": {
@@ -31981,6 +32159,16 @@
           "direction": {
             "$ref": "#/components/schemas/TradeDirection"
           },
+          "duty_inputs": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyInputsRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "events": {
             "items": {
               "$ref": "#/components/schemas/EventKindRead"
@@ -32180,6 +32368,26 @@
             ],
             "title": "Exchange Rate"
           },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lines": {
             "anyOf": [
               {
@@ -32346,6 +32554,26 @@
               }
             ],
             "title": "Exchange Rate"
+          },
+          "freight": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "insurance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DutyAdditionIn-Output"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "lines": {
             "anyOf": [
@@ -38245,6 +38473,12 @@
             "title": "Evidence",
             "type": "array"
           },
+          "from_source": {
+            "default": false,
+            "description": "The value is an amount read from the source: check it before saving.",
+            "title": "From Source",
+            "type": "boolean"
+          },
           "label": {
             "title": "Label",
             "type": "string"
@@ -38292,7 +38526,11 @@
           "registration",
           "company_profile",
           "shipment_booking",
-          "packing_list"
+          "packing_list",
+          "product_dg",
+          "party_document_requirements",
+          "credit_note",
+          "price_list"
         ],
         "title": "DraftKind",
         "type": "string"
@@ -38344,7 +38582,11 @@
               "registration_invalid",
               "port_timezone_unknown",
               "ambiguous_date",
-              "no_shipment_line"
+              "no_shipment_line",
+              "un_number_unknown",
+              "document_type_unknown",
+              "amount_not_in_quote",
+              "currency_mismatch"
             ],
             "title": "Reason",
             "type": "string"
@@ -39316,6 +39558,119 @@
         ],
         "title": "DueDateBasis",
         "type": "string"
+      },
+      "DutyAdditionIn-Input": {
+        "additionalProperties": false,
+        "description": "Freight or insurance, in the declaration currency or the customs currency.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "decimal_places": 4,
+            "ge": 0,
+            "max_digits": 18,
+            "title": "Amount"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionIn",
+        "type": "object"
+      },
+      "DutyAdditionIn-Output": {
+        "additionalProperties": false,
+        "description": "Freight or insurance, in the declaration currency or the customs currency.",
+        "properties": {
+          "amount": {
+            "decimal_places": 4,
+            "ge": 0,
+            "max_digits": 18,
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionIn",
+        "type": "object"
+      },
+      "DutyAdditionRead": {
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "currency": {
+            "title": "Currency",
+            "type": "string"
+          }
+        },
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "title": "DutyAdditionRead",
+        "type": "object"
+      },
+      "DutyInputsRead": {
+        "properties": {
+          "additions": {
+            "additionalProperties": {
+              "items": {
+                "enum": [
+                  "freight",
+                  "insurance"
+                ],
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Additions",
+            "type": "object"
+          },
+          "basis": {
+            "enum": [
+              "CIF",
+              "CFR",
+              "FOB"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "levies": {
+            "items": {
+              "$ref": "#/components/schemas/LevyInputRead"
+            },
+            "title": "Levies",
+            "type": "array"
+          }
+        },
+        "required": [
+          "basis",
+          "additions",
+          "levies"
+        ],
+        "title": "DutyInputsRead",
+        "type": "object"
       },
       "DutyOverride": {
         "additionalProperties": false,
@@ -51361,6 +51716,17 @@
           "python-holidays"
         ],
         "title": "HolidaySource",
+        "type": "string"
+      },
+      "HsEdition": {
+        "description": "The HS edition an agreement's product-specific rules are written in.",
+        "enum": [
+          "HS2007",
+          "HS2012",
+          "HS2017",
+          "HS2022"
+        ],
+        "title": "HsEdition",
         "type": "string"
       },
       "HsEntryRead": {
@@ -66459,6 +66825,48 @@
         "title": "LevelSuggestionRead",
         "type": "object"
       },
+      "LevyInputRead": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "recoverable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recoverable"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "rate",
+          "recoverable"
+        ],
+        "title": "LevyInputRead",
+        "type": "object"
+      },
       "LevyTotal": {
         "description": "One levy summed over the lines. `recoverable` null: the pack doesn't say.",
         "properties": {
@@ -80058,6 +80466,13 @@
             "title": "Cumulation",
             "type": "array"
           },
+          "de_minimis_excluded_chapters": {
+            "items": {
+              "type": "string"
+            },
+            "title": "De Minimis Excluded Chapters",
+            "type": "array"
+          },
           "de_minimis_pct": {
             "title": "De Minimis Pct",
             "type": "string"
@@ -80070,6 +80485,9 @@
           "fob_rvc_uplift_pct": {
             "title": "Fob Rvc Uplift Pct",
             "type": "string"
+          },
+          "hs_edition": {
+            "$ref": "#/components/schemas/HsEdition"
           },
           "name": {
             "title": "Name",
@@ -80130,7 +80548,9 @@
           "status",
           "price_bases",
           "fob_rvc_uplift_pct",
-          "party_entry_into_force"
+          "party_entry_into_force",
+          "hs_edition",
+          "de_minimis_excluded_chapters"
         ],
         "title": "OriginAgreementRead",
         "type": "object"
@@ -126293,6 +126713,17 @@
             "title": "Id",
             "type": "string"
           },
+          "origin_country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin Country"
+          },
           "owner_user_id": {
             "anyOf": [
               {
@@ -142334,7 +142765,9 @@
           "cases",
           "returns",
           "guarantees",
-          "job-work"
+          "job-work",
+          "igst-check",
+          "commissions"
         ],
         "title": "ViewPage",
         "type": "string"

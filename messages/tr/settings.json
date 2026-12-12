@@ -193,6 +193,7 @@
     "address": "Kayıtlı adres",
     "addressMeta": "Her belgede yazdırılır",
     "editAddress": "Kayıtlı adresi düzenle",
+    "draftElsewhere": "{fields}: burada uygulanmadı. “{where}” bölümünü açıp orada taslak hazırlayın.",
     "money": "Para ve zaman",
     "moneyMeta": "Temel para birimi, mali yıl, saat dilimi",
     "editMoney": "Para ve zamanı düzenle",

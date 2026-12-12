@@ -72,7 +72,11 @@
         "no_list_price": "沒有適用的標價",
         "tax_id_invalid": "已找到，但未能通過登記核對",
         "supplier_required": "尚未選擇供應商",
-        "no_cost_price": "銷售訂單沒有成本價"
+        "no_cost_price": "銷售訂單沒有成本價",
+        "no_valid_hs_code": "找不到有效的 HS 編碼",
+        "hs_suggest_unavailable": "目前無法提供 HS 編碼建議",
+        "registration_type_unknown": "此國家不識別這個登記類型",
+        "registration_invalid": "已找到，但號碼未能通過該國家的核對"
       },
       "source": {
         "description": "請選擇擬稿的依據。只會填寫空白欄位，在你儲存表格前不會儲存任何內容。",
