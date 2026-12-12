@@ -179,6 +179,7 @@ const IDENTICAL: Record<string, string> = {
   "purchasing.stock.status": "Status",
   "purchasing.lot.noun": "lot",
   "purchasing.lot.nounTitle": "Lot",
+  "purchasing.inspect.lot": "Lot",
   "purchasing.lot.batch": "Batch {batch}",
   "purchasing.lot.qcTab": "QC",
   "purchasing.inspect.agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",

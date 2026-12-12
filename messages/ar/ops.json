@@ -536,7 +536,8 @@
       "translation": "الترجمة",
       "external_agents": "الذكاء الاصطناعي المرتبط",
       "onboarding_import": "الاستيراد عند البدء",
-      "compliance_assist": "مساعدة الامتثال"
+      "compliance_assist": "مساعدة الامتثال",
+      "regulatory_watch": "متابعة اللوائح التنظيمية"
     }
   }
 }

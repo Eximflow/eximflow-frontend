@@ -1254,11 +1254,12 @@
     "stale": "Quelqu'un a modifié cette demande. Rechargez-la et réessayez.",
     "reload": "Recharger",
     "confirmTitle": "Vérifiez les informations du lead",
-    "confirmBody": "Rien n'est copié pour vous dans le nouveau tiers, sauf le nom de la société comme point de départ. Vérifiez vous-même chaque information ci-dessous et saisissez celles auxquelles vous vous fiez.",
+    "confirmBody": "Le nouveau tiers démarre avec le nom de l'entreprise et le pays du lead, et l'e-mail et le téléphone du lead sont enregistrés comme premier contact. Vérifiez vous-même chaque détail ci-dessous avant de continuer.",
     "confirmCheck": "J'ai vérifié ces informations moi-même",
     "confirmOpen": "Ouvrir le formulaire de nouveau tiers",
     "confirmCancel": "Annuler",
-    "linkedPlain": "Acheteur défini"
+    "linkedPlain": "Acheteur défini",
+    "linkedNotSet": "{name} a été ajouté mais n'a pas été défini comme acheteur, car quelqu'un a modifié cette demande. Utilisez « Définir l'acheteur » pour le choisir."
   },
   "rep": {
     "label": "Représentant commercial",

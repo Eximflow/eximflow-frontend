@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { etagFor, opKey } from "@/lib/api/core";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
+import { useCanSeeArchived } from "@/lib/permissions";
 import { casesApi } from "./index";
 import { caseForThread } from "./logic";
 import type { CaseCreate, CaseFromThread, CaseLinkCreate, CaseListQuery, CasePage, CaseRead, CaseSettingsUpdate, CaseTransition, CaseUpdate } from "./types";
@@ -44,9 +45,10 @@ export function useCase(id: string | null | undefined) {
  * Skipped when the conversation has no party (it can't have a case).
  */
 export function useCaseForThread(threadId: string | null | undefined, partyId: string | null | undefined, opts: { enabled?: boolean } = {}) {
+  const canSeeArchived = useCanSeeArchived();
   return useQuery({
-    queryKey: [...caseKeys.forThreads(), threadId ?? "", partyId ?? ""],
-    queryFn: async ({ signal }) => caseForThread((await casesApi.list({ party_id: partyId!, include_archived: true, limit: 200 }, signal)).items, threadId),
+    queryKey: [...caseKeys.forThreads(), threadId ?? "", partyId ?? "", canSeeArchived],
+    queryFn: async ({ signal }) => caseForThread((await casesApi.list({ party_id: partyId!, ...(canSeeArchived ? { include_archived: true } : {}), limit: 200 }, signal)).items, threadId),
     enabled: !!threadId && !!partyId && (opts.enabled ?? true),
   });
 }

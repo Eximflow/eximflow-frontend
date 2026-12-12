@@ -12,6 +12,7 @@ import { useT } from "@/lib/i18n";
 import { dgSummaryParts, formatHs, nextVariantSku, normalizeCas, PRODUCT_CATEGORIES, productGuards, productPatch, productsApi, toProductRow, validateCas, validateHs, validateSku, type ProductDetail, type ProductUpdate } from "@/lib/api/products";
 import { useArchiveProduct, useDangerousGoods, useDuplicateProduct, useProduct, useProducts, useRestoreProduct, usePackings } from "@/lib/api/products/hooks";
 import { usePriceLists } from "@/lib/api/price-lists/hooks";
+import { useCanSeeArchived } from "@/lib/permissions";
 import { useLooseT, useIssueText, usePermSet, useApiErrorText } from "./shared";
 import { DetailsTab } from "./tabs/details-tab";
 import { ClassificationTab } from "./tabs/classification-tab";
@@ -233,7 +234,8 @@ function DuplicateDialog({ product: p, onClose, onDone }: { product: ProductDeta
   const issueText = useIssueText("products");
   const errorText = useApiErrorText("products");
   const toast = useToast();
-  const all = useProducts({ include_archived: true }, { limit: 200 });
+  const canSeeArchived = useCanSeeArchived();
+  const all = useProducts(canSeeArchived ? { include_archived: true } : {}, { limit: 200 });
   const taken = useMemo(() => new Set(all.items.map((x) => x.sku)), [all.items]);
   const [sku, setSku] = useState(() => nextVariantSku(p.sku, new Set([p.sku])));
   const [name, setName] = useState(p.name);

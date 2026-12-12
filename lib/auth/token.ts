@@ -26,7 +26,7 @@ export function getAccessToken(): Promise<string | null> {
   return source();
 }
 
-/** The workspace (tenant id) requests act in; sent as `X-Tenant-Id`. `null` = whatever the token says. */
+/** The workspace (tenant id) requests act in; sent as the workspace header (`X-Tenant-Id`, only via `tenantHeaders()`, currently off). `null` = whatever the token says. */
 export function setTenantId(id: string | null): void {
   tenantId = id;
 }

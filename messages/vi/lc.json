@@ -996,7 +996,9 @@
       "notSaved": "Chưa lưu.",
       "changed": "Bảo lãnh này đã thay đổi. Chúng tôi đã làm mới; hãy kiểm tra và thử lại.",
       "expiresSoon": "{days, plural, =0 {Hết hạn hôm nay} other {Hết hạn sau # ngày}}",
-      "pastExpiry": "Bảo lãnh này đã quá ngày hết hạn."
+      "pastExpiry": "Bảo lãnh này đã quá ngày hết hạn.",
+      "edit": "Sửa điều khoản",
+      "editBlocked": "Chỉ bảo lãnh ở trạng thái nháp hoặc đang có hiệu lực mới sửa được."
     },
     "event": {
       "kind": "Sự kiện",
@@ -1029,6 +1031,13 @@
       "reason": "Lý do",
       "note": "Ghi chú",
       "moved": "Bảo lãnh hiện là {status}"
+    },
+    "edit": {
+      "title": "Sửa điều khoản",
+      "description": "Thay đổi bất kỳ điều khoản nào của bản nháp này. Thay đổi có hiệu lực khi bạn lưu.",
+      "descriptionActive": "Số tiền, tiền tệ và ngày phát hành được cố định khi bảo lãnh đang có hiệu lực. Hãy ghi lại việc giảm hoặc gia hạn để thay đổi.",
+      "save": "Lưu thay đổi",
+      "saved": "Đã cập nhật bảo lãnh"
     }
   }
 }

@@ -996,7 +996,9 @@
       "notSaved": "Nicht gespeichert.",
       "changed": "Diese Garantie wurde geändert. Wir haben sie aktualisiert; prüfen Sie sie und versuchen Sie es erneut.",
       "expiresSoon": "{days, plural, =0 {Läuft heute ab} one {Läuft in # Tag ab} other {Läuft in # Tagen ab}}",
-      "pastExpiry": "Diese Garantie ist über ihr Ablaufdatum hinaus."
+      "pastExpiry": "Diese Garantie ist über ihr Ablaufdatum hinaus.",
+      "edit": "Konditionen bearbeiten",
+      "editBlocked": "Nur Garantien im Status Entwurf oder Aktiv können bearbeitet werden."
     },
     "event": {
       "kind": "Ereignis",
@@ -1029,6 +1031,13 @@
       "reason": "Grund",
       "note": "Notiz",
       "moved": "Die Garantie ist jetzt {status}"
+    },
+    "edit": {
+      "title": "Konditionen bearbeiten",
+      "description": "Ändern Sie beliebige Konditionen dieses Entwurfs. Ihre Änderungen gelten, sobald Sie speichern.",
+      "descriptionActive": "Betrag, Währung und Ausstellungsdatum sind fest, sobald eine Garantie aktiv ist. Erfassen Sie eine Reduzierung oder Verlängerung, um sie zu ändern.",
+      "save": "Änderungen speichern",
+      "saved": "Garantie aktualisiert"
     }
   }
 }

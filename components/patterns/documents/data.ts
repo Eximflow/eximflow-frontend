@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiUrl, callOp, defineMockOp, getApiMode, hasMockOp, mockError, mockResponse, fromNow, DAY, HOUR } from "@/lib/api/core";
 import { useOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
-import { getAccessToken, getTenantId } from "@/lib/auth/token";
+import { getAccessToken, tenantHeaders } from "@/lib/auth/token";
 import { apiErrorFrom } from "@/lib/api/core/errors";
 import { getLocaleContext } from "@/lib/locale-context";
 import { demoPerson } from "@/lib/auth/demo-person";
@@ -210,16 +210,17 @@ void HOUR;
 
 /**
  * POST /documents/generate/preview answers text/html, which the JSON client can't parse, so http mode fetches the
- * text directly (same auth, tenant and language headers as the request layer).
+ * text directly (same auth, tenant and language headers as the request layer). The workspace header goes through
+ * `tenantHeaders()`, which is off while the backend does not allow `X-Tenant-Id` in CORS: sending it anyway failed the
+ * preflight, so the browser reported the call as blocked (status 0) and the PO preview showed its error state (FE #432).
  */
-async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Promise<string> {
+export async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Promise<string> {
   if (getApiMode() === "mock") return (await callOp("preview_document", { body: request, signal })) as unknown as string;
   const token = await getAccessToken();
-  const tenant = getTenantId();
   const res = await fetch(apiUrl("/documents/generate/preview"), {
     method: "POST",
     signal,
-    headers: { "Content-Type": "application/json", Accept: "text/html", "Accept-Language": getLocaleContext().uiLocale, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...(tenant ? { "X-Tenant-Id": tenant } : {}) },
+    headers: { "Content-Type": "application/json", Accept: "text/html", "Accept-Language": getLocaleContext().uiLocale, ...(token ? { Authorization: `Bearer ${token}` } : {}), ...tenantHeaders() },
     body: JSON.stringify(request),
   });
   if (!res.ok) {
@@ -234,10 +235,13 @@ async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Prom
   return res.text();
 }
 
+/** The query key of one live preview (what `useDocumentPreview` caches under). */
+export const documentPreviewKey = (request: GenerateRequest, key: unknown) => ["documents", "preview", request, key] as const;
+
 /** Live preview HTML for a document being prepared (POST /documents/generate/preview), debounced by the caller. */
 export function useDocumentPreview(request: GenerateRequest, key: unknown, enabled = true) {
   return useQuery({
-    queryKey: ["documents", "preview", request, key],
+    queryKey: documentPreviewKey(request, key),
     queryFn: ({ signal }) => previewHtml(request, signal),
     enabled,
     placeholderData: (prev) => prev,

@@ -996,7 +996,9 @@
       "notSaved": "Kaydedilmedi.",
       "changed": "Bu teminat mektubu değişti. Yeniledik; kontrol edip yeniden deneyin.",
       "expiresSoon": "{days, plural, =0 {Bugün sona eriyor} one {# gün içinde sona eriyor} other {# gün içinde sona eriyor}}",
-      "pastExpiry": "Bu teminat mektubunun geçerlilik tarihi geçti."
+      "pastExpiry": "Bu teminat mektubunun geçerlilik tarihi geçti.",
+      "edit": "Koşulları düzenle",
+      "editBlocked": "Yalnızca taslak veya aktif teminat mektupları düzenlenebilir."
     },
     "event": {
       "kind": "Olay",
@@ -1029,6 +1031,13 @@
       "reason": "Neden",
       "note": "Not",
       "moved": "Teminat mektubu artık {status}"
+    },
+    "edit": {
+      "title": "Koşulları düzenle",
+      "description": "Bu taslağın herhangi bir koşulunu değiştirin. Değişiklikler kaydettiğinizde geçerli olur.",
+      "descriptionActive": "Teminat mektubu aktif olduktan sonra tutar, para birimi ve düzenleme tarihi sabitlenir. Bunları değiştirmek için bir azaltma ya da uzatma kaydedin.",
+      "save": "Değişiklikleri kaydet",
+      "saved": "Teminat mektubu güncellendi"
     }
   }
 }

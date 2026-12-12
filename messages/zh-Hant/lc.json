@@ -996,7 +996,9 @@
       "notSaved": "未儲存。",
       "changed": "此保證書已更改。我們已重新載入；請核對後再試。",
       "expiresSoon": "{days, plural, =0 {今天到期} other {# 天後到期}}",
-      "pastExpiry": "此保證書已過到期日。"
+      "pastExpiry": "此保證書已過到期日。",
+      "edit": "編輯條款",
+      "editBlocked": "只有草稿或有效狀態的保證書可以編輯。"
     },
     "event": {
       "kind": "事件",
@@ -1029,6 +1031,13 @@
       "reason": "原因",
       "note": "備註",
       "moved": "保證書現已為{status}"
+    },
+    "edit": {
+      "title": "編輯條款",
+      "description": "可修改此草稿的任何條款。儲存後變更才會生效。",
+      "descriptionActive": "保證書啟用後，金額、貨幣及開立日期即被固定。如需變更，請記錄減額或延期。",
+      "save": "儲存變更",
+      "saved": "保證書已更新"
     }
   }
 }

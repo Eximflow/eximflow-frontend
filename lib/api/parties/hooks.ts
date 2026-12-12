@@ -206,6 +206,21 @@ export function useAddContact(partyId: string) {
   });
 }
 
+/** A contact for a party created a moment ago (the party id is not known when the hook is called). Same cache work as `useAddContact`. */
+export function useAddContactToParty() {
+  const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: ({ partyId, body }: { partyId: string; body: ContactCreate }) => partiesApi.addContact(partyId, body, { idempotencyKey: idem.key() }),
+    onSuccess: (contact, { partyId }) => {
+      idem.reset();
+      qc.setQueryData<Contact[]>(partiesKeys.part(partyId, "contacts"), (list) => (list ? [...(contact.is_primary ? list.map((c) => ({ ...c, is_primary: false })) : list), contact] : list));
+      qc.setQueryData<PartyDetail>(partiesKeys.detail(partyId), (d) => (d ? { ...d, contacts: [...(contact.is_primary ? d.contacts.map((c) => ({ ...c, is_primary: false })) : d.contacts), contact] } : d));
+    },
+    onSettled: (_c, _e, { partyId }) => settleParty(qc, partyId),
+  });
+}
+
 export function useUpdateContact(partyId: string) {
   const qc = useQueryClient();
   const key = partiesKeys.part(partyId, "contacts");

@@ -142,7 +142,7 @@ export function useShellSession(): ShellSession {
   }, [session.subject, signedIn, me.data, wss.data, permissions, role, ready, hold]);
 }
 
-/** Switch workspace: demo re-signs into the workspace's org; Clerk/http sends X-Tenant-Id and refetches. */
+/** Switch workspace: demo re-signs into the workspace's org; Clerk/http sets the workspace header (via `tenantHeaders()`, currently off) and refetches. */
 export function useSwitchWorkspace() {
   const session = useSession();
   const client = useQueryClient();

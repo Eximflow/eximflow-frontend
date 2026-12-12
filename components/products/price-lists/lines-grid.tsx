@@ -18,7 +18,7 @@ import { toGridRows, validateGrid, type GridRow, type PriceListDetail } from "@/
 import { useSavePriceListLines } from "@/lib/api/price-lists/hooks";
 import { useUnitReference } from "../packing-context";
 import { applyPriceListLines, isGridDraftPath, priceListLinesCurrent } from "./draft-adapter";
-import { useApiErrorText, useIssueText } from "../shared";
+import { useApiErrorText, useIssueText, usePermSet } from "../shared";
 
 export interface PlRow extends EditorRow {
   product_id: string | null;
@@ -59,13 +59,17 @@ export function fromPlRows(rows: readonly PlRow[]): GridRow[] {
   return rows.map((r) => ({ key: r.id, product_id: r.product_id, sku: r.sku, product_name: r.product_name, product_archived: r.product_archived, packing_id: r.packing_id || null, packing_name: null, unit: r.unit, moq: r.moq, unit_price: r.unit_price, breaks: parseBreaks(r.breaks) ?? [], notes: r.notes }));
 }
 
-/** Facts the grid validates against: every product (with archived), each line product's units and packings. */
-function useGridFacts(productIds: string[]) {
+/**
+ * Facts the grid validates against: every product, each line product's units and packings. Archived ones are asked
+ * for only by people who may see them (`records:archived`, the workspace admins): the backend answers 403 to anyone
+ * else, and that was the viewer's 403 on GET /products and /products/{id}/packings (FE #432).
+ */
+function useGridFacts(productIds: string[], withArchived: boolean, ready: boolean) {
   const ref = useUnitReference();
-  const catalogue = useProducts({ include_archived: true }, { limit: 200 });
+  const catalogue = useProducts(withArchived ? { include_archived: true } : {}, { limit: 200, enabled: ready });
   const ids = useMemo(() => [...new Set(productIds)].sort(), [productIds]);
-  const units = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.units(id), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().units(id, signal), staleTime: 60_000 })) });
-  const packings = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.packings(id, true), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().packings(id, true, signal), staleTime: 60_000 })) });
+  const units = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.units(id), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().units(id, signal), staleTime: 60_000, enabled: ready })) });
+  const packings = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.packings(id, withArchived), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().packings(id, withArchived, signal), staleTime: 60_000, enabled: ready })) });
   const unitsKey = units.map((u) => u.dataUpdatedAt).join(",");
   const packKey = packings.map((u) => u.dataUpdatedAt).join(",");
   return useMemo(() => {
@@ -107,7 +111,9 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
   }, [rows]);
 
   const productIds = useMemo(() => rows.map((r) => r.product_id).filter((x): x is string => !!x), [rows]);
-  const facts = useGridFacts(productIds);
+  // Wait for /me: before it, an admin would ask once without archived and again with (FE #432).
+  const { perms, ready } = usePermSet();
+  const facts = useGridFacts(productIds, perms.has("records:archived"), ready);
 
   const dirty = JSON.stringify(rows.filter((r) => r.product_id || r.unit_price)) !== JSON.stringify(base.rows);
   useEffect(() => onDirtyChange?.(dirty), [dirty, onDirtyChange]);
@@ -151,7 +157,10 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
     const out = validateGrid(grid, {
       product: (id) => {
         const p = facts.products.get(id);
-        return p ? { archived: !!p.archived_at, converter: facts.converter(id), sku: p.sku } : undefined;
+        if (p) return { archived: !!p.archived_at, converter: facts.converter(id), sku: p.sku };
+        // Not in the catalogue because this role can't list archived products: a line that says it is archived is archived, not unknown.
+        const line = live.find((r) => r.product_id === id && r.product_archived);
+        return line ? { archived: true, converter: facts.converter(id), sku: line.sku } : undefined;
       },
       packing: (id) => {
         const k = facts.packingById.get(id);

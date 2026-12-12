@@ -996,7 +996,9 @@
       "notSaved": "Non enregistré.",
       "changed": "Cette garantie a changé. Nous l'avons actualisée ; vérifiez-la et réessayez.",
       "expiresSoon": "{days, plural, =0 {Échoit aujourd'hui} one {Échoit dans # jour} other {Échoit dans # jours}}",
-      "pastExpiry": "Cette garantie a dépassé sa date d'échéance."
+      "pastExpiry": "Cette garantie a dépassé sa date d'échéance.",
+      "edit": "Modifier les conditions",
+      "editBlocked": "Seules les garanties en brouillon ou actives peuvent être modifiées."
     },
     "event": {
       "kind": "Événement",
@@ -1029,6 +1031,13 @@
       "reason": "Motif",
       "note": "Note",
       "moved": "La garantie est maintenant {status}"
+    },
+    "edit": {
+      "title": "Modifier les conditions",
+      "description": "Modifiez n'importe quelle condition de ce brouillon. Vos modifications s'appliquent à l'enregistrement.",
+      "descriptionActive": "Le montant, la devise et la date d'émission sont figés une fois la garantie active. Enregistrez une réduction ou une prorogation pour les changer.",
+      "save": "Enregistrer les modifications",
+      "saved": "Garantie mise à jour"
     }
   }
 }

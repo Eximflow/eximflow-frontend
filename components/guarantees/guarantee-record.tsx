@@ -38,6 +38,7 @@ import {
   type GuaranteeField,
   type GuaranteeTransition,
 } from "@/lib/api/guarantees";
+import { EditGuaranteeDrawer } from "./edit-guarantee-drawer";
 import { DayCount, PaddedDialog, Panel, errorCode, filled, useAnyPermission, useToday } from "@/components/customs/shared";
 import { formatMoney } from "@/lib/format";
 
@@ -69,6 +70,8 @@ export function GuaranteeRecord({ id }: { id: string }) {
   const g = q.data;
   const [event, setEvent] = useState<GuaranteeEventKind | null>(null);
   const [move, setMove] = useState<GuaranteeTransition | null>(null);
+  const [editing, setEditing] = useState(false);
+  const failed = useWriteFailure(() => setEditing(false));
   const write = useGuaranteeWrite(g);
   useBreadcrumb(g ? (g.our_ref ?? g.bank_ref ?? null) : null);
 
@@ -133,7 +136,7 @@ export function GuaranteeRecord({ id }: { id: string }) {
         tabs={
           g
             ? [
-                { id: "overview", label: t("guarantees.record.tabs.overview"), content: <Overview g={g} ro={!canWrite || !isEditable(g.status)} write={write} kinds={kinds} canWrite={canWrite} onAdd={(k) => setEvent(k)} /> },
+                { id: "overview", label: t("guarantees.record.tabs.overview"), content: <Overview g={g} ro={!canWrite || !isEditable(g.status)} write={write} kinds={kinds} canWrite={canWrite} onAdd={(k) => setEvent(k)} onEdit={() => setEditing(true)} /> },
                 { id: "files", label: t("guarantees.record.tabs.files"), content: <FilesPanel subject={{ type: "bank_guarantee", id }} readOnly={!canWrite} /> },
                 { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "bank_guarantee", id }} /> },
               ]
@@ -154,6 +157,7 @@ export function GuaranteeRecord({ id }: { id: string }) {
       />
       {write.dialog}
       {g && event && <EventDialog g={g} initial={event} today={today} onClose={() => setEvent(null)} />}
+      {g && editing && <EditGuaranteeDrawer g={g} onClose={() => setEditing(false)} onFailure={failed} />}
       {g && move && <MoveDialog g={g} to={move} onClose={() => setMove(null)} />}
     </>
   );
@@ -179,7 +183,7 @@ function useGuaranteeWrite(g: BankGuarantee | undefined) {
   });
 }
 
-function Overview({ g, ro, write, kinds, canWrite, onAdd }: { g: BankGuarantee; ro: boolean; write: ReturnType<typeof useGuaranteeWrite>; kinds: GuaranteeEventKind[]; canWrite: boolean; onAdd: (k: GuaranteeEventKind) => void }) {
+function Overview({ g, ro, write, kinds, canWrite, onAdd, onEdit }: { g: BankGuarantee; ro: boolean; write: ReturnType<typeof useGuaranteeWrite>; kinds: GuaranteeEventKind[]; canWrite: boolean; onAdd: (k: GuaranteeEventKind) => void; onEdit: () => void }) {
   const t = useT("lc");
   const save = (field: "bank_ref" | "our_ref" | "notes") => async (v: string) => {
     const r = await write.save({ [field]: v || null } as Partial<BankGuarantee>);
@@ -188,7 +192,17 @@ function Overview({ g, ro, write, kinds, canWrite, onAdd }: { g: BankGuarantee; 
   const href = g.linked ? linkHref(g.linked.type, g.linked.id) : null;
   return (
     <div className="grid gap-5 xl:grid-cols-2">
-      <Panel title={t("guarantees.record.terms")} bodyClassName="px-4 py-1 md:px-5">
+      <Panel
+        title={t("guarantees.record.terms")}
+        bodyClassName="px-4 py-1 md:px-5"
+        actions={
+          canWrite ? (
+            <Button size="sm" variant="secondary" onClick={onEdit} disabled={!isEditable(g.status)} aria-describedby={isEditable(g.status) ? undefined : "guarantee-edit-blocked"}>
+              {t("guarantees.record.edit")}
+            </Button>
+          ) : null
+        }
+      >
         <FieldList>
           <InlineField label={t("guarantees.create.ourRef")} value={g.our_ref ?? ""} display={g.our_ref ? <span className="mono">{g.our_ref}</span> : <NotStated />} readOnly={ro} onSave={save("our_ref")} />
           <InlineField label={t("guarantees.create.bankRef")} value={g.bank_ref ?? ""} display={g.bank_ref ? <span className="mono">{g.bank_ref}</span> : <NotStated />} readOnly={ro} onSave={save("bank_ref")} />
@@ -208,6 +222,7 @@ function Overview({ g, ro, write, kinds, canWrite, onAdd }: { g: BankGuarantee; 
             { key: "bank", label: t("guarantees.create.bank"), value: g.issuing_bank_name },
           ])}
         />
+        {canWrite && !isEditable(g.status) && <p id="guarantee-edit-blocked" className="m-0 py-3 text-[12px] text-ink-4">{t("guarantees.record.editBlocked")}</p>}
         {!ro && g.status === "active" && <p className="m-0 py-3 text-[12px] text-ink-4">{t("guarantees.record.activeLocked")}</p>}
       </Panel>
       <div className="flex flex-col gap-5">

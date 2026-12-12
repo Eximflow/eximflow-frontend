@@ -7,7 +7,8 @@ import { add, cmp, dec, max, min, mul, sub, sum, toPlain, tryDec, type Dec, type
 import { isApiError } from "@/lib/api/core/errors";
 import type { Issue } from "@/lib/api/products/logic";
 import type { ProductSpec } from "@/lib/api/products/types";
-import type { CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, Lot, QcStatus, ReceiptLineForm, StockRow } from "./types";
+import type { SpecParameter, SpecRevision } from "@/lib/api/products/types";
+import type { CoaResult, Disposition, GoodsReceiptCreate, GoodsReceiptDetail, InspectionOutcome, InspectionResultIn, Lot, ReceiptLineForm, StockRow } from "./types";
 
 /** Over-receipt tolerance on the ordered quantity (a supplier may ship a little more; beyond this it's refused). */
 export const OVER_RECEIPT_TOLERANCE_PCT = "5";
@@ -174,12 +175,6 @@ export function allocationIssue(lot: Pick<Lot, "status" | "expires_on" | "on_han
   return null;
 }
 
-/** Status changes allowed while a lot is reserved: failing or holding it would strand the reservations. */
-export function qcChangeIssue(lot: Pick<Lot, "allocated_qty">, to: QcStatus): Issue | null {
-  if ((to === "failed" || to === "on_hold") && cmp(lot.allocated_qty, 0) > 0) return { code: "lot_allocated", params: { reserved: toPlain(lot.allocated_qty) } };
-  return null;
-}
-
 export interface FefoPick {
   lot_id: string;
   lot_no: string;
@@ -275,8 +270,60 @@ export function coaRows(specs: readonly ProductSpec[], results: readonly CoaResu
   return { rows, verdict: anyFail ? "fail" : anyMissing ? "incomplete" : "pass", canGenerate: rows.length > 0 && !anyFail && !anyMissing };
 }
 
-/** The lot's QC status an inspection result sets (QC-01). */
-export function qcFromInspection(result: "passed" | "failed" | "conditional"): QcStatus {
-  return result === "passed" ? "passed" : result === "failed" ? "failed" : "on_hold";
+/* ================================================================ quality checks (QC-01) */
+
+type SpecRev = Pick<SpecRevision, "id" | "grade" | "revision" | "status" | "effective_from" | "effective_to" | "archived_at">;
+
+/** Versions whose period holds `day` (in force or superseded, never a draft or archived), newest revision first per grade (the backend's `applying_on`). */
+export function specsOnDate<T extends SpecRev>(revisions: readonly T[], day: string): T[] {
+  return revisions
+    .filter((r) => (r.status === "active" || r.status === "superseded") && !r.archived_at && !!r.effective_from && r.effective_from <= day && (!r.effective_to || r.effective_to >= day))
+    .sort((a, b) => a.grade.localeCompare(b.grade) || b.revision - a.revision);
 }
 
+/**
+ * The version a check is judged against when none is chosen: the one in force on the inspection date. With versions
+ * of several grades it is the product's own grade; with none of that grade the person must choose (`choose`).
+ */
+export function defaultSpec<T extends SpecRev>(revisions: readonly T[], day: string, productGrade?: string | null): { spec: T | null; choose: boolean } {
+  let list = specsOnDate(revisions, day);
+  if (new Set(list.map((r) => r.grade)).size > 1) {
+    const own = list.filter((r) => r.grade === (productGrade || "Standard"));
+    if (!own.length) return { spec: null, choose: true };
+    list = own;
+  }
+  return { spec: list[0] ?? null, choose: false };
+}
+
+/** The `results[]` of a create or update: only parameters with something typed, plus those cleared (`result: null`) that had a result. */
+export function resultsBody(typed: Readonly<Record<string, { result: string; remarks: string }>>, had: ReadonlySet<string> = new Set()): InspectionResultIn[] {
+  const out: InspectionResultIn[] = [];
+  for (const [spec_parameter_id, v] of Object.entries(typed)) {
+    const result = v.result.trim();
+    if (result) out.push({ spec_parameter_id, result, remarks: v.remarks.trim() || null, confirmed: false });
+    else if (had.has(spec_parameter_id)) out.push({ spec_parameter_id, result: null, confirmed: false });
+  }
+  return out;
+}
+
+/** Accepting goods whose outcome isn't a pass needs a reason (a concession): early feedback; the backend refuses with 422 `concession_reason_required`. */
+export function concessionIssue(outcome: InspectionOutcome, disposition: Disposition | null, reason: string): Issue | null {
+  return disposition === "accepted" && outcome !== "pass" && !reason.trim() ? { code: "concession_reason_required", field: "disposition_reason" } : null;
+}
+
+/** What a report-only parameter prints in `limitText` (the backend's own word; screens translate it). */
+export const REPORT_ONLY = "Report";
+
+/** How a parameter's limits print (the backend's `specification_text`): `99.5 to 100.5 %`, `>= 99.5 %`, `Complies`, or `Report`. */
+export function limitText(p: Pick<SpecParameter, "kind" | "accepted_values" | "min_value" | "max_value" | "min_inclusive" | "max_inclusive" | "unit">): string {
+  if (p.kind === "text") return p.accepted_values.length ? p.accepted_values.join(" / ") : REPORT_ONLY;
+  const lo = tryDec(p.min_value);
+  const hi = tryDec(p.max_value);
+  if (!lo && !hi) return REPORT_ONLY;
+  const unit = p.unit ? ` ${p.unit}` : "";
+  if (lo && hi && p.min_inclusive && p.max_inclusive) return `${toPlain(lo)} to ${toPlain(hi)}${unit}`;
+  const parts: string[] = [];
+  if (lo) parts.push(`${p.min_inclusive ? ">=" : ">"} ${toPlain(lo)}`);
+  if (hi) parts.push(`${p.max_inclusive ? "<=" : "<"} ${toPlain(hi)}`);
+  return parts.join(" and ") + unit;
+}

@@ -201,6 +201,7 @@
     "noMatchesBody": "Ubah atau hapus filter untuk melihat lebih banyak.",
     "noAccessTitle": "Anda tidak memiliki akses ke ini",
     "noAccessGeneric": "Peran Anda tidak mencakup ini.",
+    "noAccessCosts": "Peran Anda tidak dapat melihat biaya dan margin.",
     "noAccessNamed": "Peran Anda tidak dapat {verb} {what}.",
     "verbSee": "melihat",
     "verbApprove": "menyetujui",

@@ -996,7 +996,9 @@
       "notSaved": "Belum disimpan.",
       "changed": "Garansi ini berubah. Kami telah memuat ulang; periksa lalu coba lagi.",
       "expiresSoon": "{days, plural, =0 {Berakhir hari ini} other {Berakhir dalam # hari}}",
-      "pastExpiry": "Garansi ini telah melewati tanggal kedaluwarsa."
+      "pastExpiry": "Garansi ini telah melewati tanggal kedaluwarsa.",
+      "edit": "Ubah ketentuan",
+      "editBlocked": "Hanya garansi berstatus draf atau aktif yang dapat diubah."
     },
     "event": {
       "kind": "Peristiwa",
@@ -1029,6 +1031,13 @@
       "reason": "Alasan",
       "note": "Catatan",
       "moved": "Garansi kini {status}"
+    },
+    "edit": {
+      "title": "Ubah ketentuan",
+      "description": "Ubah ketentuan apa pun pada draf ini. Perubahan berlaku saat Anda menyimpan.",
+      "descriptionActive": "Jumlah, mata uang, dan tanggal penerbitan tetap setelah garansi aktif. Catat pengurangan atau perpanjangan untuk mengubahnya.",
+      "save": "Simpan perubahan",
+      "saved": "Garansi diperbarui"
     }
   }
 }
