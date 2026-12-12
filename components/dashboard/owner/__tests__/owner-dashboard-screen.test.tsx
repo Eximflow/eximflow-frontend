@@ -278,6 +278,32 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     await screen.findByRole("heading", { name: "Export turnover" });
     expect(within(block("turnover")).getByText("Label from the API")).toBeInTheDocument();
     expect(within(block("overdue")).getByRole("link", { name: "Invoices" })).toHaveAttribute("href", "/payments/ageing");
+    // The 90+ day bucket keeps the critical tone and deep link the old Alerts card gave it.
+    const over90 = within(block("overdue")).getByRole("link", { name: "Over 90 days" });
+    expect(over90).toHaveAttribute("href", "/payments/ageing?bucket=90_plus");
+    expect(over90.querySelector(".text-block-ink")).not.toBeNull();
+  });
+
+  it("531_signals_the_old_alerts_card_showed_live_on_in_the_other_blocks", async () => {
+    answer = (p) => {
+      const d = ownerDashboardFixture(p);
+      const adv = { code: "advance_on_closed_order" as const, severity: "warning" as const, severity_label: "Warning", title: "2 advances held on closed or cancelled orders", count: 2, link: { href: "/payments/receipts", subject_type: null, subject_id: null } };
+      return { ...d, alerts: [...d.alerts, adv] };
+    };
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("at-risk")).getByText("1 blocking")).toBeInTheDocument();
+    expect(within(block("approvals")).getByText("1 waiting over a day")).toBeInTheDocument();
+    expect(within(block("rates")).getByText(/No listed rate for AED/)).toBeInTheDocument();
+    const adv = within(block("cash")).getByRole("link", { name: "2 advances held on closed or cancelled orders" });
+    expect(adv).toHaveAttribute("href", "/payments/receipts");
+    expect(adv.querySelector(".text-warn-ink") ?? adv.closest(".text-warn-ink")).not.toBeNull();
+  });
+
+  it("531_no_closed_order_advance_line_without_the_alert", async () => {
+    renderWithProviders(<OwnerDashboardScreen />);
+    await screen.findByRole("heading", { name: "Export turnover" });
+    expect(within(block("cash")).queryByText(/closed or cancelled orders/)).toBeNull();
   });
 
   it("sf6_no_access_names_both_permissions_in_normal_flow", async () => {

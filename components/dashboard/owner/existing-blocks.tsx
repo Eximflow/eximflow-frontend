@@ -45,6 +45,8 @@ export function CashCard({ d, className }: { d: OwnerDashboard; className?: stri
   const t = useOwnerT();
   const c = d.cash;
   const empty = [c.received, c.expected_next_30_days, c.advances_held, c.unmatched_receipts].every((f) => !hasAmounts(f));
+  // The server's warning for advances held against closed or cancelled orders (not a Top alerts kind), shown as the server words it.
+  const closedAdvance = d.alerts.find((a) => a.code === "advance_on_closed_order");
   return (
     <Tile title={t("cash.title")} aside={<span className="text-[12.5px] text-ink-4">{c.period_label}</span>} href="/payments/receipts" hrefLabel={t("cash.view")} className={className} data-block="cash">
       {empty ? (
@@ -59,6 +61,14 @@ export function CashCard({ d, className }: { d: OwnerDashboard; className?: stri
           </Fact>
           <Fact label={t("cash.advances")}>
             <MoneyFigureText figure={c.advances_held} baseCurrency={d.base_currency} empty={t("figure.none")} />
+            {closedAdvance && (
+              <RowLink href={closedAdvance.link.href} className="text-[12.5px]">
+                <span className={cn("inline-flex items-center gap-1.5", toneInk.warn)} data-alert="advance_on_closed_order">
+                  <ToneDot tone="warn" />
+                  {closedAdvance.title}
+                </span>
+              </RowLink>
+            )}
           </Fact>
           <Fact label={t("cash.unmatched")}>
             <MoneyFigureText figure={c.unmatched_receipts} baseCurrency={d.base_currency} empty={t("figure.none")} />
@@ -89,7 +99,16 @@ export function OverdueCard({ d, className }: { d: OwnerDashboard; className?: s
               .map((b) => (
                 <li key={b.bucket} data-bucket={b.bucket} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-control border border-hairline px-3 py-2">
                   <div className="min-w-0">
-                    <div className="text-[13.5px] font-medium">{b.label}</div>
+                    {b.bucket === "90_plus" ? (
+                      <RowLink href="/payments/ageing?bucket=90_plus" className="min-h-0 justify-start py-0">
+                        <span className={cn("inline-flex items-center gap-1.5 text-[13.5px] font-medium", toneInk.block)} data-tone="block">
+                          <ToneDot tone="block" />
+                          {b.label}
+                        </span>
+                      </RowLink>
+                    ) : (
+                      <div className="text-[13.5px] font-medium">{b.label}</div>
+                    )}
                     <div className="text-[12.5px] text-ink-4">{t("overdue.invoices", { count: b.count })}</div>
                   </div>
                   <MoneyFigureText figure={b.figure} baseCurrency={d.base_currency} className="items-end max-md:items-start" />
