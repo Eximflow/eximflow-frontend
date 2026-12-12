@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, etagFor } from "@/lib/api/core";
 import { mockSession } from "@/lib/api/operations/mock-kit";
 import { messagesApi, resetMessagesMock } from "..";
+import { ATTACHMENT_KEYS } from "@/lib/api/documents/__tests__/attachment-keys";
 import { setMockDocumentGenerated } from "../mock";
 import { PARTY, SUBJECT, partiesSeed, templatesSeed } from "../seed";
 import { uid } from "@/lib/api/operations/mock-kit";
@@ -191,7 +192,6 @@ describe("interactions and composer pickers (mock adapter)", () => {
 
 describe("send-time out-of-date attachments (#551)", () => {
   const doc = (n: number) => uid("doc", n);
-  const keys = ["document_id", "document_type_code", "filename", "out_of_date"];
 
   it("flags an issued, current, stale generated attachment and nothing else; the shape is AttachmentRef", async () => {
     setMockDocumentGenerated(doc(1), { status: "issued", out_of_date: true });
@@ -202,7 +202,7 @@ describe("send-time out-of-date attachments (#551)", () => {
       [doc(2), false],
       [doc(4), false],
     ]);
-    for (const a of m.attachments) expect(Object.keys(a).sort()).toEqual(keys);
+    for (const a of m.attachments) expect(Object.keys(a).sort()).toEqual(ATTACHMENT_KEYS);
   });
 
   it("a draft generated document is not out of date; a merged set file is flagged with its stale items", async () => {

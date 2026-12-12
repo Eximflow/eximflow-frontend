@@ -4,6 +4,7 @@ import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { SHIPMENT_IDS, PARTIES } from "@/lib/api/shipment-ops/fixtures";
+import { ATTACHMENT_KEYS } from "@/lib/api/documents/__tests__/attachment-keys";
 import { cutoffsRead, opsOf, resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { apiError } from "@/lib/api/shipment-ops/__tests__/helpers";
 import { resetSiMock, shippingInstructionsApi } from "../index";
@@ -91,6 +92,6 @@ describe("send-time out-of-date attachment (#551)", () => {
     Object.assign(rec, { status: "issued" });
     const msg = await shippingInstructionsApi.send(S.s0418, {});
     expect(msg.attachments[0].out_of_date).toBe(true);
-    expect(Object.keys(msg.attachments[0]).sort()).toEqual(["document_id", "document_type_code", "filename", "out_of_date"]);
+    expect(Object.keys(msg.attachments[0]).sort()).toEqual(ATTACHMENT_KEYS);
   });
 });

@@ -4,6 +4,7 @@
  * from ./seed. One module so cross-domain rules hold (archiving a container looks at packing rows and VGM;
  * the SI pre-fill reads the booking and containers). Reads return deep copies.
  */
+import type { StaleSource } from "@/lib/api/documents/mock-out-of-date";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import type { Booking, CutoffRead } from "@/lib/api/bookings/types";
 import { cutoffsOf, currentBooking } from "@/lib/api/bookings/logic";
@@ -55,8 +56,8 @@ export interface DocRecord {
   out_of_date?: boolean;
 }
 
-/** This shipment's drafted documents for the send-time out-of-date rule (#551): only the latest version of a document is current. */
-export function staleSourceOf(d: OpsData): import("@/lib/api/documents/mock-out-of-date").StaleSource {
+/** This shipment's drafted documents for the send-time out-of-date rule (#551): the latest record of a document_id; always current in this mock. */
+export function staleSourceOf(d: OpsData): StaleSource {
   const rows = (id: string) => d.documents.filter((x) => x.document_id === id);
   return {
     fact: (id) => {
@@ -253,7 +254,7 @@ export function generatedDocumentRead(shipmentId: string, rec: DocRecord): impor
     sales_order_id: null,
     purchase_order_id: null,
     quotation_id: null,
-    issued_at: null,
+    issued_at: rec.status === "issued" ? rec.created_at : null,
     changed_fields: [],
     out_of_date: !!rec.out_of_date,
     version: 1,
