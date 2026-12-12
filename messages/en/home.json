@@ -378,6 +378,8 @@
     "firstFlagged": "First flagged {date}",
     "next": "Next step: {action}",
     "notConverted": "Not converted",
+    "alreadyCounted": "Already counted above",
+    "openCountdown": "Open the countdown",
     "record": "Open record",
     "truncated": "Showing the {shown} largest of {count} items",
     "listLabel": "Items at risk",

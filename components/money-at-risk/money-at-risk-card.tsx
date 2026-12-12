@@ -1,7 +1,7 @@
 "use client";
 
 import { isApiError } from "@/lib/api/core/errors";
-import type { MoneyAtRiskBlock } from "@/lib/api/money-at-risk";
+import { inGrandTotal, type MoneyAtRiskBlock } from "@/lib/api/money-at-risk";
 import { useMoneyAtRisk } from "@/lib/api/money-at-risk/hooks";
 import { usePermission, usePermissions } from "@/lib/permissions";
 import { MoneyFigureText } from "@/components/dashboard/owner/money-figure";
@@ -25,7 +25,9 @@ export function MoneyAtRiskCard({ block, baseCurrency, className }: { block?: Mo
   const some = !!block && block.count > 0;
   const top = useMoneyAtRisk({}, { enabled: ready && canRead && some });
   if (!block) return null;
-  const items = top.data?.items.slice(0, TOP) ?? [];
+  // Lines of a kind the grand total leaves out (counted above) are not among the biggest items of the total.
+  const counted = top.data ? inGrandTotal(top.data.kinds) : null;
+  const items = top.data?.items.filter((l) => !counted || counted.has(l.kind)).slice(0, TOP) ?? [];
   return (
     <Tile title={t("title")} href={block.href} hrefLabel={t("seeAll")} className={className} data-block="money-at-risk">
       <div className="flex flex-col gap-4">
