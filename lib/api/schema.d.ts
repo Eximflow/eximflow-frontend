@@ -47447,7 +47447,7 @@ export interface components {
          * @description The P0 reports (C7). P1 adds lc, sales, margin, freight and licences.
          * @enum {string}
          */
-        ReportKey: "order-book" | "shipment-register" | "pending-documents" | "receivables-ageing" | "realisation-pending" | "incentives-pending" | "export-register" | "lc" | "sales" | "margin" | "freight";
+        ReportKey: "order-book" | "shipment-register" | "pending-documents" | "receivables-ageing" | "realisation-pending" | "incentives-pending" | "export-register" | "lc" | "sales" | "margin" | "freight" | "licences";
         /** ReportOption */
         ReportOption: {
             /** Code */
@@ -57249,7 +57249,7 @@ export interface components {
          * @description Pages whose layout, grouping and filters are remembered per user.
          * @enum {string}
          */
-        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales" | "report:margin" | "report:freight" | "cases" | "returns" | "guarantees" | "job-work" | "igst-check" | "commissions";
+        ViewPage: "shipments" | "orders" | "payments" | "parties" | "inbox" | "approvals" | "report:order-book" | "report:shipment-register" | "report:pending-documents" | "report:receivables-ageing" | "report:realisation-pending" | "report:incentives-pending" | "report:export-register" | "activity" | "bank-submissions" | "certificates" | "claims" | "customs-declarations" | "documents" | "forwards" | "goods-receipts" | "incentives" | "invoices" | "letters-of-credit" | "licences" | "price-lists" | "products" | "purchase-orders" | "realisation-requests" | "realisations" | "receipts" | "reminders" | "remittances" | "rfqs" | "sales-enquiries" | "sales-orders" | "sales-pipeline" | "sales-quotations" | "screening" | "scrips" | "share-links" | "stock" | "tasks" | "vendor-bills" | "voice-notes" | "report:lc" | "report:sales" | "report:margin" | "report:freight" | "cases" | "returns" | "guarantees" | "job-work" | "igst-check" | "commissions" | "report:licences";
         /** ViewPreferenceRead */
         ViewPreferenceRead: {
             /** Filters */
