@@ -48,6 +48,7 @@ const baseMock: BankAccountsApi = {
       requirePermission("finance:write");
       const values = normalise({ ...body, currency: body.currency.toUpperCase(), country: body.country.toUpperCase() }, body.country.toUpperCase());
       requireNumber(values);
+      checkBankParty(body); // #367
       const live = bankAccountsTable.all().filter((a) => !a.archived_at);
       const makeDefault = !!values.is_default || !live.some((a) => a.currency === values.currency && a.is_default);
       if (makeDefault) clearDefault(values.currency);
@@ -92,6 +93,7 @@ const baseMock: BankAccountsApi = {
       const patch = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) as typeof body;
       const country = (patch.country ?? row.country).toUpperCase();
       const clean = normalise(patch, country);
+      checkBankParty(body); // #367
       const next: BankAccount = { ...row, ...(clean as Partial<BankAccount>), country, currency: (clean.currency ?? row.currency).toUpperCase() };
       requireNumber(next);
       next.account_last4 = last4(next.account_number ?? next.iban);
@@ -117,24 +119,37 @@ const baseMock: BankAccountsApi = {
 };
 
 // --- #367 bank advice chase
-/** 422 `bank_party_not_found` (unknown or archived party), then `bank_party_role` (no role "bank"): the backend's check order. */
-async function requireBankParty(partyId: string | null | undefined): Promise<void> {
-  requirePermission("finance:write");
-  if (!partyId) return; // absent or null: nothing to check (null clears the link)
-  const { partiesApi } = await import("@/lib/api/parties");
-  const party = await partiesApi.get(partyId).catch(() => null);
+type Looked = { found: { archived_at?: string | null; roles: readonly string[] } | null };
+/** The party read happens before `act` (async); the check runs later at the backend's point, keyed by the request body. */
+const lookups = new WeakMap<object, Looked>();
+
+/** 422 `bank_party_not_found` (unknown or archived party), then `bank_party_role` (no role "bank"); only when the body names the key; null clears. */
+function checkBankParty(body: { bank_party_id?: string | null }): void {
+  if (!("bank_party_id" in body) || !body.bank_party_id) return;
+  const party = lookups.get(body)?.found ?? null;
   if (!party || party.archived_at) throw problem(422, "That bank was not found. Pick a bank from your parties.", { code: "bank_party_not_found", details: { field: "bank_party_id" } });
   if (!party.roles.includes("bank")) throw problem(422, "That party is not a bank. Add the bank role to it first, or pick a bank.", { code: "bank_party_role", details: { field: "bank_party_id" } });
+}
+
+async function lookUpParty(body: { bank_party_id?: string | null }): Promise<void> {
+  if (!("bank_party_id" in body) || !body.bank_party_id) return;
+  const { partiesApi } = await import("@/lib/api/parties");
+  try {
+    lookups.set(body, { found: await partiesApi.get(body.bank_party_id) });
+  } catch (e) {
+    if ((e as { status?: number }).status !== 404) throw e; // a 403 on the read is not "not found"
+    lookups.set(body, { found: null });
+  }
 }
 
 export const bankAccountsMock: BankAccountsApi = {
   ...baseMock,
   create: async (body, opts) => {
-    await requireBankParty(body.bank_party_id);
+    await lookUpParty(body);
     return baseMock.create(body, opts);
   },
   update: async (id, body, ifMatch) => {
-    await requireBankParty(body.bank_party_id);
+    await lookUpParty(body);
     return baseMock.update(id, body, ifMatch);
   },
 };

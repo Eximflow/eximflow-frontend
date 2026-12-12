@@ -139,9 +139,9 @@ function seeds(): CaseSeed[] {
     },
     // --- #367 waiting on the bank: the payment arrived, its inward remittance message did not
     {
-      desk: "collections", subjectType: "invoice", subjectId: BANK_CHASE_INVOICE_ID, ref: "INV-2026-0142", label: "USD 20,000.00 received against INV-2026-0142",
+      desk: "collections", subjectType: "invoice", subjectId: BANK_CHASE_INVOICE_ID, ref: "INV-2026-0144", label: "USD 18,900.00 received against INV-2026-0144",
       items: [
-        item("bank_advice_missing:00000000-0000-4000-8005-000000005002:1", `Inward remittance message (IRM) not received yet for USD 20,000.00 paid on ${paidOn(-12)} against INV-2026-0142`, "waiting_for_you", { approval_id: A.bankAdvice, dueIn: 3 * DAY, waiting_on: "bank", next: ["propose_approval", "Ask the bank for it"] }),
+        item("bank_advice_missing:00000000-0000-4000-8005-000000005004:1", `Inward remittance message (IRM) not received yet for USD 18,900.00 paid on ${paidOn(-1)} against INV-2026-0144`, "waiting_for_you", { approval_id: A.bankAdvice, dueIn: 3 * DAY, waiting_on: "bank", next: ["propose_approval", "Ask the bank for it"] }),
       ],
       spent: "0.02", turnsToday: 1, nextWakeIn: 3 * DAY, ageDays: 2,
     },

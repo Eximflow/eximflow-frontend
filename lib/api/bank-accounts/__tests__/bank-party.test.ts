@@ -67,6 +67,20 @@ describe("bank_party_id on a company account (mock)", () => {
     expect((await fails(m.update(a.id, { bank_party_id: NIL }, etagOf(a)))).code).toBe("bank_party_not_found");
   });
 
+  it("b2_checks_in_the_backend_order_412_then_404_then_number_required_before_the_party", async () => {
+    const customer = await partiesApi.create({ legal_name: "Buyer GmbH", country: "DE", roles: ["customer"] });
+    const a = await m.create(NEW);
+    // A stale If-Match with a non-bank party is a 412, not a party 422.
+    expect((await fails(m.update(a.id, { bank_party_id: customer.id }, 'W/"99"'))).status).toBe(412);
+    // An unknown account with a bad party is a 404.
+    expect((await fails(m.update(NIL, { bank_party_id: customer.id }, 'W/"1"'))).status).toBe(404);
+    // Create: a missing number wins over a bad party.
+    const { account_number: _n, ...noNumber } = NEW;
+    expect((await fails(m.create({ ...noNumber, bank_party_id: customer.id }))).code).toBe("number_required");
+    // Only when the body names the key: an unrelated patch never checks the party.
+    expect((await m.update(a.id, { label: "Fine" }, etagOf(a))).label).toBe("Fine");
+  });
+
   it("an archived party is not found, like the backend", async () => {
     const bank = await partiesApi.create({ legal_name: "Old Bank", country: "SG", roles: ["bank"] });
     await partiesApi.archive(bank.id, { ifMatch: etagOf(bank) });

@@ -83,8 +83,10 @@ export function CountdownDrawer({
   const r = d ?? row;
   const none = t("countdown.none");
   const term = declarationTerm.toLowerCase();
-  // --- #367 the invoice whose payment has no bank advice yet (the first one when every invoice has one)
-  const chaseInvoice = d ? (d.invoices.find((i) => !d.remittance_allocations.some((a) => a.invoice_id === i.id)) ?? d.invoices[0])?.id : undefined;
+  // --- #367 the invoice whose payment came in and waits for its bank advice (the stage before it); else the first one without an IRM allocation
+  const chaseInvoice = d
+    ? (d.realisations.find((x) => x.current_stage === "payment_received")?.invoice_id ?? d.invoices.find((i) => !d.remittance_allocations.some((a) => a.invoice_id === i.id))?.id ?? d.invoices[0]?.id)
+    : undefined;
   // --- end #367
 
   const body = !r ? (

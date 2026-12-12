@@ -186,7 +186,7 @@ export function BankStep() {
   const create = useCreateBankAccount();
   const refresh = useRefreshProgress();
   const run = useRun();
-  const fields = useBankFields();
+  const fields = useBankFields({ bankParty: false }); // #367: the bank picker is a Settings field
   const [adding, setAdding] = useState(false);
   const initial = useMemo(() => bankInitial(null, { country: ws.data?.country ?? "", currency: ws.data?.base_currency ?? "" }), [ws.data]);
   const form = useForm(fields, initial);

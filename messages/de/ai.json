@@ -267,9 +267,12 @@
     "ranShadow": "Läuft jetzt im Schattenmodus: nichts wird gesendet.",
     "nothingNext": "Als Nächstes ist nichts zu tun.",
     "waitingOn": {
-      "bank": "Wartet auf die Bank"
-    },
-    "waitingOnOther": "Wartet auf {who}"
+      "bank": "Wartet auf die Bank",
+      "person": "Wartet auf eine Person",
+      "forwarder": "Wartet auf die Spedition",
+      "buyer": "Wartet auf den Käufer",
+      "supplier": "Wartet auf den Lieferanten"
+    }
   },
   "risks": {
     "first_contact": "Erste Nachricht an diesen Empfänger",

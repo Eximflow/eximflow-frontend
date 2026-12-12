@@ -9,10 +9,10 @@ import { fieldError, str, throwIfErrors, useSettingsT } from "../kit";
 
 const KINDS: BankAccountKind[] = ["current", "savings", "foreign_currency", "eefc", "other"];
 
-export function useBankFields(): FieldSpec[] {
+export function useBankFields({ bankParty = true }: { bankParty?: boolean } = {}): FieldSpec[] { // #367: onboarding passes false (no bank picker there)
   const { t, tx } = useSettingsT();
   const country = (v: FormValues) => String(v.country ?? "");
-  return [
+  const fields: FieldSpec[] = [
     { name: "label", label: t("bank.fields.label"), type: "text", required: true, placeholder: t("bank.placeholders.label"), help: t("bank.help.label"), span: 2 },
     {
       name: "country",
@@ -45,19 +45,22 @@ export function useBankFields(): FieldSpec[] {
     { name: "bank_address", label: t("bank.fields.bankAddress"), type: "textarea", span: 2, section: t("bank.sections.more") },
     { name: "intermediary_bank", label: t("bank.fields.intermediaryBank"), type: "text", section: t("bank.sections.more") },
     { name: "intermediary_swift", label: t("bank.fields.intermediarySwift"), type: "text", section: t("bank.sections.more") },
-    // --- #367 bank advice chase
-    {
-      name: "bank_party_id",
-      label: t("bank.fields.bankParty"),
-      type: "custom",
-      span: 2,
-      section: t("bank.sections.more"),
-      help: t("bank.help.bankParty"),
-      render: (p) => <PartyPicker id={p.id} role="bank" value={p.value} onChange={(v) => p.onChange(v)} invalid={p.invalid} disabled={p.disabled} />,
-    },
-    // --- end #367
     { name: "is_default", label: t("bank.fields.isDefault"), type: "checkbox", span: 2, help: t("bank.help.isDefault") },
   ];
+  // --- #367 bank advice chase
+  if (!bankParty) return fields;
+  const party: FieldSpec = {
+    name: "bank_party_id",
+    label: t("bank.fields.bankParty"),
+    type: "custom",
+    span: 2,
+    section: t("bank.sections.more"),
+    help: t("bank.help.bankParty"),
+    render: (p) => <PartyPicker id={p.id} role="bank" value={p.value} onChange={(v) => p.onChange(v)} invalid={p.invalid} disabled={p.disabled} />,
+  };
+  fields.splice(fields.findIndex((f) => f.name === "is_default"), 0, party);
+  return fields;
+  // --- end #367
 }
 
 export function bankInitial(a: BankAccount | null, defaults: { country: string; currency: string }): FormValues {

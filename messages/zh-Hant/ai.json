@@ -267,9 +267,12 @@
     "ranShadow": "正以試行模式執行：不會發送任何內容。",
     "nothingNext": "接下來沒有需要處理的工作。",
     "waitingOn": {
-      "bank": "等待銀行"
-    },
-    "waitingOnOther": "等待{who}"
+      "bank": "等待銀行",
+      "person": "等待相關人員",
+      "forwarder": "等待貨代",
+      "buyer": "等待買家",
+      "supplier": "等待供應商"
+    }
   },
   "risks": {
     "first_contact": "發送予此收件人的第一則訊息",

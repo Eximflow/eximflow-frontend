@@ -267,9 +267,12 @@
     "ranShadow": "Executando agora em modo sombra: nada é enviado.",
     "nothingNext": "Nada a fazer em seguida.",
     "waitingOn": {
-      "bank": "Aguardando o banco"
-    },
-    "waitingOnOther": "Aguardando {who}"
+      "bank": "Aguardando o banco",
+      "person": "Aguardando uma pessoa",
+      "forwarder": "Aguardando o transitário",
+      "buyer": "Aguardando o comprador",
+      "supplier": "Aguardando o fornecedor"
+    }
   },
   "risks": {
     "first_contact": "Primeira mensagem para este destinatário",

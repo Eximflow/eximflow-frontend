@@ -267,9 +267,12 @@
     "ranShadow": "シャドウモードで実行中です。何も送信されません。",
     "nothingNext": "次に行う作業はありません。",
     "waitingOn": {
-      "bank": "銀行の回答待ち"
-    },
-    "waitingOnOther": "{who}待ち"
+      "bank": "銀行の回答待ち",
+      "person": "担当者の対応待ち",
+      "forwarder": "フォワーダーの回答待ち",
+      "buyer": "バイヤーの回答待ち",
+      "supplier": "サプライヤーの回答待ち"
+    }
   },
   "risks": {
     "first_contact": "この送付先への最初のメッセージ",

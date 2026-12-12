@@ -1,5 +1,5 @@
 import "@/components/ui/__tests__/helpers";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -14,6 +14,7 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), useSearchParams: () => new URLSearchParams(), usePathname: () => "/settings/bank-accounts" }));
 
 const { BankAccountsScreen } = await import("../bank-accounts-screen");
+const { useBankFields } = await import("../fields");
 
 const LABEL = "Bank (for chasing payment advice)";
 
@@ -64,6 +65,52 @@ describe("bank link on SET-04 (#367)", () => {
     expect(update.mock.calls[0][1]).not.toHaveProperty("bank_name");
     // The card names the linked bank.
     expect(await screen.findByText("Harbour Trade Bank")).toBeTruthy();
+  });
+
+  async function fillNewAccount(user: ReturnType<typeof userEvent.setup>) {
+    await user.click(await screen.findByRole("button", { name: "Add bank account" }));
+    const dialog = await screen.findByRole("dialog");
+    await user.type(within(dialog).getByLabelText(/^Account name/), "Standard Chartered (KES)");
+    await user.type(within(dialog).getByRole("textbox", { name: /^Bank\s*\*?$/ }), "Standard Chartered Kenya");
+    await user.type(within(dialog).getByLabelText(/^Account holder/), "Meridian Exports Ltd");
+    await user.type(within(dialog).getByLabelText(/^Account number/), "0102030045670");
+    return dialog;
+  }
+
+  it("s3_create_sends_bank_party_id_when_chosen_and_omits_the_key_when_not", async () => {
+    const bank = await seedBank();
+    const user = userEvent.setup();
+    const create = vi.spyOn(bankAccountsMock, "create");
+    renderScreen();
+    // Not chosen: the key is absent.
+    let dialog = await fillNewAccount(user);
+    await user.click(within(dialog).getByRole("button", { name: "Add account" }));
+    await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
+    expect(create.mock.calls[0][0]).not.toHaveProperty("bank_party_id");
+    // Chosen: the id is sent.
+    dialog = await fillNewAccount(user);
+    await user.click(within(dialog).getByRole("combobox", { name: new RegExp(LABEL.replace(/[()]/g, "\\$&")) }));
+    await user.click(await screen.findByRole("option", { name: /Harbour Trade Bank/ }));
+    await user.click(within(dialog).getByRole("button", { name: "Add account" }));
+    await waitFor(() => expect(create).toHaveBeenCalledTimes(2));
+    expect(create.mock.calls[1][0]).toMatchObject({ bank_party_id: bank.id });
+  });
+
+  it("s3_a_422_on_create_shows_on_the_field", async () => {
+    const user = userEvent.setup();
+    const customer = await seedBank("Buyer Importers GmbH", ["customer"]);
+    vi.spyOn(bankAccountsMock, "create").mockRejectedValueOnce(await rejection("bank_party_role", customer.id));
+    renderScreen();
+    const dialog = await fillNewAccount(user);
+    await user.click(within(dialog).getByRole("button", { name: "Add account" }));
+    expect(await within(dialog).findByText("Choose a party with the Bank role.")).toBeTruthy();
+  });
+
+  it("s6_onboarding_has_no_bank_picker_and_settings_has", () => {
+    const names = (opts?: { bankParty?: boolean }) => renderHook(() => useBankFields(opts), { wrapper: Providers }).result.current.map((f) => f.name);
+    expect(names()).toContain("bank_party_id");
+    expect(names({ bankParty: false })).not.toContain("bank_party_id");
+    expect(names({ bankParty: false })).toContain("is_default");
   });
 
   it("ac1_an_unchanged_link_is_not_sent_and_clearing_sends_null", async () => {

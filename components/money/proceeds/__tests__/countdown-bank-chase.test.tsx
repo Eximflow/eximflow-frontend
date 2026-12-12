@@ -2,6 +2,7 @@ import "@/components/ui/__tests__/helpers";
 import { cleanup, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
+import { BANK_CHASE_INVOICE_ID } from "@/lib/api/approvals/mock/fixtures";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { proceedsMock } from "@/lib/api/proceeds/mock";
@@ -39,8 +40,10 @@ describe("countdown bank chase link (#367)", () => {
     const dialog = await screen.findByRole("dialog");
     expect(await within(dialog).findByRole("link", { name: /^Map the IRM/ })).toBeTruthy();
     const chase = await within(dialog).findByRole("link", { name: "See the bank chase" });
-    const invoice = detail.invoices.find((i) => !detail.remittance_allocations.some((a) => a.invoice_id === i.id)) ?? detail.invoices[0];
-    expect(chase.getAttribute("href")).toBe(`/payments/invoices/${invoice.id}#next-steps`);
+    // S2: the invoice whose payment is at the stage before the bank advice, and in the demo it is the one that has a chase.
+    const received = detail.realisations.find((x) => x.current_stage === "payment_received")!;
+    expect(chase.getAttribute("href")).toBe(`/payments/invoices/${received.invoice_id}#next-steps`);
+    expect(received.invoice_id).toBe(BANK_CHASE_INVOICE_ID);
     expect(within(dialog).queryByRole("button", { name: /send/i })).toBeNull(); // no send action here: sending goes through Approvals
   });
 

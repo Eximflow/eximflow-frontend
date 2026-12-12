@@ -267,9 +267,12 @@
     "ranShadow": "正在以影子模式运行：不会发送任何内容。",
     "nothingNext": "下一步无需处理。",
     "waitingOn": {
-      "bank": "等待银行"
-    },
-    "waitingOnOther": "等待{who}"
+      "bank": "等待银行",
+      "person": "等待相关人员",
+      "forwarder": "等待货代",
+      "buyer": "等待买家",
+      "supplier": "等待供应商"
+    }
   },
   "risks": {
     "first_contact": "发给该收件人的首条消息",

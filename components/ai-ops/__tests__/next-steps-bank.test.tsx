@@ -39,6 +39,7 @@ describe("next steps waiting on the bank (#367)", () => {
     stub([
       item("bank_advice_missing:p1:1", { title: "Inward remittance message (IRM) not received yet for USD 18,355.00 paid on 4 Dec 2026 against INV-26-0112", state: "waiting_for_you", waiting_on: "bank", approval_id: "ap-1" }),
       item("other", { waiting_on: "customs" }),
+      item("pers", { waiting_on: "person" }),
       item("plain"),
     ]);
     panel();
@@ -46,8 +47,10 @@ describe("next steps waiting on the bank (#367)", () => {
     // The title is the server's, unchanged.
     expect(screen.getByText(/Inward remittance message \(IRM\) not received yet for USD 18,355.00/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /Open to decide/ }).getAttribute("href")).toBe("/approvals?id=ap-1");
-    // An unknown value stays the raw lowercase word; an item without one shows nothing.
-    expect(screen.getByText("Waiting on customs")).toBeTruthy();
+    // B1: a labelled value (person) reads its own label; an unknown code and an item without one show no line.
+    expect(screen.getByText("Waiting on a person")).toBeTruthy();
+    expect(screen.queryByText(/customs/i)).toBeNull();
+    expect(document.querySelector('[data-plan-item$="other"]')?.querySelector("[data-waiting-on]") ?? null).toBeNull();
     expect(document.querySelectorAll("[data-waiting-on]")).toHaveLength(2);
     expect(document.querySelector('[data-plan-item$="plain"]')?.querySelector("[data-waiting-on]") ?? null).toBeNull();
   });
@@ -63,7 +66,7 @@ describe("next steps waiting on the bank (#367)", () => {
     setApiMode("mock");
     panel(BANK_CHASE_INVOICE_ID);
     expect(await screen.findByText("Waiting on the bank")).toBeTruthy();
-    expect(screen.getByText(/Inward remittance message \(IRM\) not received yet for USD 20,000.00 paid on \d{1,2} \w{3} \d{4} against INV-2026-0142/)).toBeTruthy();
+    expect(screen.getByText(/Inward remittance message \(IRM\) not received yet for USD 18,900.00 paid on \d{1,2} \w{3} \d{4} against INV-2026-0144/)).toBeTruthy();
     const link = screen.getByRole("link", { name: /Open to decide/ });
     expect(link.getAttribute("href")).toBe(`/approvals?id=${APPROVAL_IDS.bankAdvice}`);
     const approval = getApproval(APPROVAL_IDS.bankAdvice);

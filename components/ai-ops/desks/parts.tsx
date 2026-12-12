@@ -107,8 +107,8 @@ export function CaseRow({ c, showDesk }: { c: DeskCase; showDesk?: boolean }) {
 }
 
 // --- #367 waiting on the bank
-/** `waiting_on` values with their own label; any other value reads "Waiting on <the word, lowercase>". */
-const WAITING_ON_KNOWN = new Set(["bank"]);
+/** `waiting_on` values with their own label; any other value shows no line. */
+const WAITING_ON_KNOWN = new Set(["bank", "person", "forwarder", "buyer", "supplier"]);
 // --- end #367
 
 /** One plan step: state, due, what it waits for, the next action, attribution once done. */
@@ -132,9 +132,9 @@ export function PlanItemRow({ item, all, now, deskLabel, children }: { item: Ope
           {due && <span className={cn("text-[12px] tabular-nums", due.tone === "block" ? "font-medium text-block-ink" : due.tone === "warn" ? "text-warn-ink" : "text-ink-4")}>{due.missed ? t("desks.overdue", { time: due.text }) : t("desks.due", { time: due.text })}</span>}
         </div>
         {/* --- #367 waiting on the bank */}
-        {item.waiting_on && item.state !== "done" && (
+        {item.waiting_on && WAITING_ON_KNOWN.has(item.waiting_on) && item.state !== "done" && (
           <p className="m-0 mt-0.5 text-[12px] text-ink-3" data-waiting-on={item.waiting_on}>
-            {WAITING_ON_KNOWN.has(item.waiting_on) ? tx(`desks.waitingOn.${item.waiting_on}`) : t("desks.waitingOnOther", { who: item.waiting_on.toLowerCase() })}
+            {tx(`desks.waitingOn.${item.waiting_on}`)}
           </p>
         )}
         {/* --- end #367 */}
