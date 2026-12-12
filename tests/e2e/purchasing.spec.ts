@@ -147,11 +147,33 @@ test.describe("stock and QC", () => {
     await page.getByRole("button", { name: "Reserve stock" }).first().click();
     const dialog = page.getByRole("dialog", { name: "Reserve stock" });
     await dialog.getByRole("combobox", { name: /Sales order/ }).click();
-    await page.getByRole("option").first().click();
+    await page.getByRole("option", { name: /SO-26-0061/ }).click();
+    // The order's line for this product (the backend reserves against lines).
+    await dialog.getByRole("combobox", { name: /Line/ }).click();
+    await page.getByRole("option", { name: /Isopropyl alcohol/ }).click();
     await dialog.getByLabel(/Quantity needed/).fill("1000");
     await dialog.getByRole("button", { name: "Suggest lots" }).click();
     await dialog.getByRole("button", { name: /Reserve from 1 lot/ }).click();
     await expect(page.getByText(/Reserved from 1 lot/).first()).toBeVisible();
+  });
+
+  test("lot record: holding needs a reason, then the lot can be released", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto(`/stock/lots/${LOT_IPA}`);
+    await page.getByRole("tab", { name: "QC", exact: true }).click();
+    await page.getByRole("combobox", { name: "Change status" }).click();
+    await page.getByRole("option", { name: "On hold", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: /to On hold/ });
+    await dialog.getByRole("button", { name: "Change status" }).click();
+    await expect(dialog.getByText("Say why the lot is on hold.")).toBeVisible();
+    await dialog.getByLabel(/Reason for the hold/).fill("Recount of the drums");
+    await dialog.getByRole("button", { name: "Change status" }).click();
+    await expect(page.getByText("QC status is now On hold").first()).toBeVisible();
+    await expect(page.getByText("Recount of the drums").first()).toBeVisible();
+    await page.getByRole("combobox", { name: "Change status" }).click();
+    await page.getByRole("option", { name: "Available", exact: true }).click();
+    await page.getByRole("dialog", { name: /to Available/ }).getByRole("button", { name: "Change status" }).click();
+    await expect(page.getByText("QC status is now Available").first()).toBeVisible();
   });
 
   test("certificate of analysis: verdicts per parameter", async ({ page }) => {

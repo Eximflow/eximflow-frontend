@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "지급할 남은 금액({left})보다 많습니다.",
     "payee_not_supplier": "수취인은 이 발주서의 공급업체여야 합니다.",
     "outgoing_payment_locked": "기록된 지급은 메모와 참조번호만 바꿀 수 있습니다. 취소한 뒤 다시 기록하세요.",
-    "lot_on_hold": "이 로트는 보류 중이므로 예약할 수 없습니다."
+    "lot_on_hold": "이 로트는 보류 중이므로 예약할 수 없습니다.",
+    "over_allocation": "이 줄에는 {needed} {unit}이(가) 필요하고, {allocated} {unit}이(가) 이미 예약되어 있습니다.",
+    "hold_reason": "로트를 보류하는 사유를 입력하세요.",
+    "order_not_open": "재고는 진행 중인 주문에만 예약할 수 있으며, 선적 완료, 종료 또는 취소된 주문에는 예약할 수 없습니다.",
+    "product_mismatch": "이 로트는 줄의 제품과 다른 제품입니다."
   },
   "common": {
     "cancel": "취소",
@@ -532,7 +536,10 @@
     "files": "파일",
     "receipt": "물품 입고",
     "unitCost": "단위 원가",
-    "received": "입고됨"
+    "received": "입고됨",
+    "holdReason": "보류 사유",
+    "holdReasonRequired": "로트를 보류하는 사유를 입력하세요.",
+    "releaseReason": "사유(선택)"
   },
   "allocate": {
     "title": "재고 예약",
@@ -549,7 +556,10 @@
     "reserve": "예약",
     "reserveFrom": "{lot}에서 예약",
     "confirm": "{count, plural, =0 {예약} other {#개 로트에서 예약}}",
-    "done": "{ref}에 대해 {count, plural, other {#개 로트에서 예약됨}}"
+    "done": "{ref}에 대해 {count, plural, other {#개 로트에서 예약됨}}",
+    "line": "줄",
+    "pickLine": "줄 고르기",
+    "noLine": "이 주문 또는 선적에는 이 제품의 줄이 없습니다."
   },
   "opening": {
     "title": "기초 재고 추가",
@@ -558,7 +568,10 @@
     "warehouseRequired": "창고를 고르세요",
     "quantity": "수량({unit})",
     "confirm": "로트 추가",
-    "done": "로트 {lot}이(가) 추가됨"
+    "done": "로트 {lot}이(가) 추가됨",
+    "reason": "사유",
+    "reasonRequired": "이 재고를 추가하는 사유를 입력하세요.",
+    "lotAssigned": "로트 번호는 로트를 추가할 때 부여됩니다."
   },
   "inspect": {
     "title": "검사 기록",

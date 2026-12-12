@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "Itu lebih daripada yang berbaki untuk dibayar ({left}).",
     "payee_not_supplier": "Penerima bayaran mesti pembekal pesanan ini.",
     "outgoing_payment_locked": "Bayaran yang direkodkan hanya menerima nota dan rujukan. Batalkannya dan rekod semula.",
-    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan."
+    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan.",
+    "over_allocation": "Baris ini memerlukan {needed} {unit}, dan {allocated} {unit} sudah dirizabkan.",
+    "hold_reason": "Nyatakan sebab lot ditahan.",
+    "order_not_open": "Stok hanya boleh dirizabkan untuk pesanan terbuka, bukan yang telah dihantar, ditutup atau dibatalkan.",
+    "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris."
   },
   "common": {
     "cancel": "Batal",
@@ -532,7 +536,10 @@
     "files": "Fail",
     "receipt": "Penerimaan barangan",
     "unitCost": "Kos seunit",
-    "received": "Diterima"
+    "received": "Diterima",
+    "holdReason": "Sebab ditahan",
+    "holdReasonRequired": "Nyatakan sebab lot ditahan.",
+    "releaseReason": "Sebab (pilihan)"
   },
   "allocate": {
     "title": "Rizab stok",
@@ -549,7 +556,10 @@
     "reserve": "Rizab",
     "reserveFrom": "Rizab daripada {lot}",
     "confirm": "{count, plural, =0 {Rizab} one {Rizab daripada # lot} other {Rizab daripada # lot}}",
-    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}"
+    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}",
+    "line": "Baris",
+    "pickLine": "Pilih baris",
+    "noLine": "Tiada baris dalam pesanan atau penghantaran ini untuk produk ini."
   },
   "opening": {
     "title": "Tambah stok pembukaan",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Pilih gudang",
     "quantity": "Kuantiti ({unit})",
     "confirm": "Tambah lot",
-    "done": "Lot {lot} ditambah"
+    "done": "Lot {lot} ditambah",
+    "reason": "Sebab",
+    "reasonRequired": "Nyatakan sebab anda menambah stok ini.",
+    "lotAssigned": "Nombor lot diberikan semasa anda menambah lot."
   },
   "inspect": {
     "title": "Rekod pemeriksaan",

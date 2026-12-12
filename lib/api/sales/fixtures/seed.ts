@@ -536,6 +536,7 @@ const SALES_ORDERS: SoSpec[] = [
   { n: 7, ref: "SO-26-0044", status: "cancelled", customer: 5, currency: "USD", incoterm: "CFR", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "1800" }], freight: "1400.00", createdAgo: 26 * DAY, pi: { number: "PI-26-0074", ago: 25 * DAY }, poNumber: "SPI-PO-118", paymentMethod: "lc_usance", statusReason: "LC not opened within 21 days" },
   { n: 8, ref: "SO-26-0040", status: "confirmed", customer: 12, currency: "AUD", incoterm: "CIF", place: "Melbourne", lines: [{ product: 1, qty: "6000" }, { product: 8, qty: "3000" }], freight: "2300.00", insurance: "48.20", createdAgo: 33 * DAY, pi: { number: "PI-26-0068", ago: 32 * DAY }, confirmedAgo: 30 * DAY, poNumber: "SCH-88210", paymentMethod: "open_account", latestShipDays: 14 },
   { n: 9, ref: "SO-26-0047", status: "confirmed", customer: 6, currency: "USD", incoterm: "FCA", place: "Nhava Sheva", lines: [{ product: 2, qty: "12000" }], createdAgo: 9 * DAY, pi: { number: "PI-26-0076", ago: 8 * DAY }, confirmedAgo: 7 * DAY, poNumber: "GLIS-55187", paymentMethod: "open_account", latestShipDays: 24 },
+  { n: 10, ref: "SO-26-0061", status: "confirmed", customer: 4, currency: "USD", incoterm: "FCA", place: "Nhava Sheva", lines: [{ product: 9, qty: "6000" }], createdAgo: 3 * DAY, pi: { number: "PI-26-0079", ago: 2 * DAY }, confirmedAgo: 1 * DAY, poNumber: "GLIS-55201", paymentMethod: "open_account", latestShipDays: 30 },
 ];
 
 /* ------------------------------------------------------------------ AI analyses (ENQ-06) */

@@ -5,11 +5,13 @@ import { useMemo, useState } from "react";
 import { Button, Dialog, NumberInput, Segmented, Select, useToast } from "@/components/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useT } from "@/lib/i18n";
-import { cmp } from "@/lib/api/products/decimal";
-import { SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing";
-import { allocationIssue, placeName, stockApi, stockKeys, suggestFefo, type AllocationSubject } from "@/lib/api/stock";
-import { useLocationNames, useLots } from "@/lib/api/stock/hooks";
-import { useApiErrorText, useIssueText, useToday } from "@/components/products/shared";
+import { isApiError } from "@/lib/api/core/errors";
+import { cmp, sub, toPlain } from "@/lib/api/products/decimal";
+import { useSalesOrder, useSalesOrders } from "@/lib/api/sales-orders/hooks";
+import { useShipmentLines, useShipmentList } from "@/lib/api/shipments/hooks";
+import { allocationIssue, placeName, stockApi, stockKeys } from "@/lib/api/stock";
+import { useLocationNames, useLots, useSuggestFefo } from "@/lib/api/stock/hooks";
+import { useApiErrorText, useIssueText, useLooseT, useToday } from "@/components/products/shared";
 import { ExpiryText, Qty } from "./common";
 
 interface Pick {
@@ -17,11 +19,17 @@ interface Pick {
   quantity: string;
 }
 
-/** Reserve lots to a sales order or shipment; "Suggest lots" fills picks first-expiry-first. */
+type Kind = "sales_order" | "shipment";
+
+/**
+ * Reserve lots to one line of a sales order or a shipment (the backend reserves against lines, ADR 0140). "Suggest
+ * lots" asks the backend for a first-expiry-first plan. Each reservation is sent with the lot's version (If-Match).
+ */
 export function AllocateDialog({ productId, lotId, onClose }: { productId?: string | null; lotId?: string | null; onClose: () => void }) {
   const t = useT("purchasing");
   const issueText = useIssueText("purchasing");
   const errorText = useApiErrorText("purchasing");
+  const lt = useLooseT("purchasing");
   const toast = useToast();
   const today = useToday();
   const client = useQueryClient();
@@ -34,8 +42,9 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   }, [lots.items]);
   const fixedLot = lots.items.find((l) => l.id === lotId);
   const [product, setProduct] = useState(productId ?? fixedLot?.product_id ?? "");
-  const [kind, setKind] = useState<AllocationSubject>("sales_order");
+  const [kind, setKind] = useState<Kind>("sales_order");
   const [subject, setSubject] = useState("");
+  const [line, setLine] = useState("");
   const [qty, setQty] = useState("");
   const [picks, setPicks] = useState<Pick[]>([]);
   const [shortfall, setShortfall] = useState("0");
@@ -44,13 +53,37 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   const productId_ = product || fixedLot?.product_id || "";
   const candidates = lots.items.filter((l) => l.product_id === productId_ && cmp(l.on_hand_qty, 0) > 0).sort((a, b) => (a.expires_on ?? "9999").localeCompare(b.expires_on ?? "9999"));
   const unit = candidates[0]?.unit ?? "";
-  const subjects = kind === "sales_order" ? SALES_ORDERS.map((s) => ({ value: s.id, label: `${s.ref} · ${s.buyer}` })) : SHIPMENTS.map((s) => ({ value: s.id, label: s.ref }));
+  // Orders and shipments that still take stock, then the line of the chosen one that is for this product.
+  const orders = useSalesOrders({ status: ["confirmed", "partially_shipped"], limit: 100 }, { enabled: kind === "sales_order" });
+  const shipments = useShipmentList({}, { enabled: kind === "shipment", limit: 100 });
+  const order = useSalesOrder(kind === "sales_order" ? subject || null : null);
+  const shipmentLines = useShipmentLines(subject, { enabled: kind === "shipment" && !!subject });
+  const subjects =
+    kind === "sales_order"
+      ? orders.items.map((o) => ({ value: o.id, label: `${o.ref} · ${o.customer_name ?? ""}` }))
+      : shipments.items.filter((x) => x.status === "open" || x.status === "on_hold").map((x) => ({ value: x.id, label: `${x.ref} · ${x.customer_name ?? ""}` }));
+  const lineOptions = (
+    kind === "sales_order"
+      ? (order.data?.lines ?? []).filter((x) => x.product_id === productId_).map((x) => ({ value: x.id, label: `${x.line_no} · ${x.description} · ${toPlain(sub(x.quantity, x.cancelled_qty))} ${x.unit}` }))
+      : (shipmentLines.data ?? []).filter((x) => x.product_id === productId_).map((x) => ({ value: x.id, label: `${x.line_no} · ${x.description} · ${x.quantity} ${x.quantity_unit}` }))
+  ) as { value: string; label: string }[];
+  const suggestion = useSuggestFefo();
 
-  const suggest = () => {
+  const suggest = async () => {
     if (!qty) return;
-    const r = suggestFefo(lots.items, productId_, qty, today);
-    setPicks(r.picks.map((p) => ({ lot_id: p.lot_id, quantity: p.quantity })));
-    setShortfall(r.shortfall);
+    setError(null);
+    try {
+      const r = await suggestion.mutateAsync({ product_id: productId_, quantity: qty });
+      setPicks(r.lots.map((p) => ({ lot_id: p.lot_id, quantity: p.take })));
+      setShortfall(r.shortfall);
+    } catch (err) {
+      setError(allocateError(err));
+    }
+  };
+  /** The server's `insufficient_stock` carries `available` and `unit`; the copy takes `free`. */
+  const allocateError = (err: unknown) => {
+    if (isApiError(err) && err.code === "insufficient_stock") return lt("errors.insufficient_stock", { free: `${err.problem.details?.available ?? ""} ${err.problem.details?.unit ?? ""}`.trim() });
+    return errorText(err);
   };
   const setPick = (lot: string, q: string) => setPicks((ps) => (ps.some((p) => p.lot_id === lot) ? ps.map((p) => (p.lot_id === lot ? { ...p, quantity: q } : p)) : [...ps, { lot_id: lot, quantity: q }]));
   const pickIssues = picks
@@ -64,15 +97,18 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
 
   const submit = async () => {
     setError(null);
-    if (!subject || !active.length || pickIssues.length) return;
+    if (!subject || !line || !active.length || pickIssues.length) return;
     setBusy(true);
     try {
-      for (const p of active) await stockApi().allocate(p.lot_id, { subject_type: kind, subject_id: subject, quantity: p.quantity });
+      for (const p of active) {
+        const lot = lots.items.find((x) => x.id === p.lot_id)!;
+        await stockApi().allocate(p.lot_id, kind === "sales_order" ? { sales_order_line_id: line, quantity: p.quantity } : { shipment_line_id: line, quantity: p.quantity }, lot.version);
+      }
       const ref = subjects.find((s) => s.value === subject)?.label.split(" · ")[0] ?? "";
       toast(t("allocate.done", { count: active.length, ref }), { tone: "ok" });
       onClose();
     } catch (err) {
-      setError(errorText(err));
+      setError(allocateError(err));
     } finally {
       setBusy(false);
       await client.invalidateQueries({ queryKey: stockKeys.all });
@@ -91,7 +127,7 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" loading={busy} disabled={!subject || !active.length || pickIssues.length > 0} onClick={() => void submit()}>
+          <Button variant="primary" loading={busy} disabled={!subject || !line || !active.length || pickIssues.length > 0} onClick={() => void submit()}>
             {t("allocate.confirm", { count: active.length })}
           </Button>
         </>
@@ -102,12 +138,13 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
           {!fixedLot && <Select label={t("allocate.product")} value={product} onChange={(v) => { setProduct(v); setPicks([]); }} options={products} placeholder={t("allocate.pickProduct")} className="sm:col-span-2" />}
           <div className="flex flex-col gap-1.5">
             <span className="text-[13px] font-medium text-ink-2">{t("allocate.for")}</span>
-            <Segmented label={t("allocate.for")} value={kind} onChange={(k) => { setKind(k); setSubject(""); }} items={[{ key: "sales_order", label: t("allocate.salesOrder") }, { key: "shipment", label: t("allocate.shipment") }]} />
+            <Segmented label={t("allocate.for")} value={kind} onChange={(k) => { setKind(k); setSubject(""); setLine(""); }} items={[{ key: "sales_order", label: t("allocate.salesOrder") }, { key: "shipment", label: t("allocate.shipment") }]} />
           </div>
-          <Select label={kind === "sales_order" ? t("allocate.salesOrder") : t("allocate.shipment")} required value={subject} onChange={setSubject} options={subjects} placeholder={t("allocate.pickSubject")} />
+          <Select label={kind === "sales_order" ? t("allocate.salesOrder") : t("allocate.shipment")} required value={subject} onChange={(v) => { setSubject(v); setLine(""); }} options={subjects} placeholder={t("allocate.pickSubject")} />
+          <Select label={t("allocate.line")} required value={line} onChange={setLine} options={lineOptions} placeholder={t("allocate.pickLine")} disabled={!subject || !productId_} hint={subject && productId_ && lineOptions.length === 0 && !order.isLoading && !shipmentLines.isLoading ? t("allocate.noLine") : undefined} />
           <NumberInput label={t("allocate.quantity", { unit })} value={qty} onChange={setQty} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} />
           <div className="flex items-end">
-            <Button variant="secondary" onClick={suggest} disabled={!qty || !productId_}>
+            <Button variant="secondary" loading={suggestion.isPending} onClick={() => void suggest()} disabled={!qty || !productId_}>
               {t("allocate.suggest")}
             </Button>
           </div>

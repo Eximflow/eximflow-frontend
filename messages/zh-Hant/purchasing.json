@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "超過尚餘的應付款（{left}）。",
     "payee_not_supplier": "收款人必須是此訂單的供應商。",
     "outgoing_payment_locked": "已記錄的付款只可更改備註及參考編號。請取消後重新記錄。",
-    "lot_on_hold": "此批次處於扣留狀態，因此無法預留。"
+    "lot_on_hold": "此批次處於扣留狀態，因此無法預留。",
+    "over_allocation": "該行需要 {needed} {unit}，已預留 {allocated} {unit}。",
+    "hold_reason": "請說明批次扣留的原因。",
+    "order_not_open": "庫存只能預留給未結訂單，不能預留給已出貨、已關閉或已取消的訂單。",
+    "product_mismatch": "此批次與該行不是同一產品。"
   },
   "common": {
     "cancel": "取消",
@@ -532,7 +536,10 @@
     "files": "檔案",
     "receipt": "收貨",
     "unitCost": "單位成本",
-    "received": "已收"
+    "received": "已收",
+    "holdReason": "扣留原因",
+    "holdReasonRequired": "請說明批次扣留的原因。",
+    "releaseReason": "原因（選填）"
   },
   "allocate": {
     "title": "預留庫存",
@@ -549,7 +556,10 @@
     "reserve": "預留",
     "reserveFrom": "從 {lot} 預留",
     "confirm": "{count, plural, =0 {預留} other {從 # 個批次預留}}",
-    "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留"
+    "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留",
+    "line": "行",
+    "pickLine": "選擇行",
+    "noLine": "此訂單或貨運中沒有此產品的行。"
   },
   "opening": {
     "title": "新增期初庫存",
@@ -558,7 +568,10 @@
     "warehouseRequired": "請選擇貨倉",
     "quantity": "數量（{unit}）",
     "confirm": "新增批次",
-    "done": "已新增批次 {lot}"
+    "done": "已新增批次 {lot}",
+    "reason": "原因",
+    "reasonRequired": "請說明新增此庫存的原因。",
+    "lotAssigned": "批次編號會在新增批次時分配。"
   },
   "inspect": {
     "title": "記錄檢驗",

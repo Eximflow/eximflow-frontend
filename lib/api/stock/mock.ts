@@ -13,12 +13,13 @@ import { mockActor } from "@/lib/api/setup/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
 import { partyById } from "@/lib/api/products/parties";
 import { mockPurchaseOrder, registerPurchaseOrderDependents } from "@/lib/api/purchasing/mock";
-import { SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing/fixtures";
+import { salesDb } from "@/lib/api/sales/mock/db";
+import { allRecords as shipmentRecords } from "@/lib/api/shipments/mock/state";
 import { locationNames } from "./real";
-import { allocationIssue, expiryState, OVER_RECEIPT_TOLERANCE_PCT, qcChangeIssue, qcFromInspection, stockByProduct } from "./logic";
+import { expiryState, OVER_RECEIPT_TOLERANCE_PCT, qcChangeIssue, qcFromInspection, stockByProduct, suggestFefo } from "./logic";
 import { coaResultFixtures, deriveLot, inspectionFixtures, lotFixtures, lotStatusFromQc, movementLabel, receiptFixtures, ST, warehouseFixtures } from "./fixtures";
 import type { StockApi } from "./api";
-import type { CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptLine, Inspection, Lot, LotCoa, LotDetail, LotMovement } from "./types";
+import type { AllocationCreate, CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptLine, Inspection, Lot, LotCoa, LotCreate, LotDetail, LotMovement, LotUpdate } from "./types";
 
 const RECEIVABLE = new Set(["issued", "acknowledged", "in_production", "ready", "dispatched"]);
 
@@ -78,15 +79,52 @@ function movement(kind: LotMovement["kind"], quantity: string, balanceAfter: str
   return { id: newId(ST.movement), kind, kind_label: movementLabel(kind), quantity, unit, balance_after: balanceAfter, allocation_id: null, goods_receipt_id: goodsReceiptId, occurred_on: now.slice(0, 10), reference, reason, created_at: now, created_by: null };
 }
 
-function warehouseName(id: string): string {
-  const w = warehouses.find((x) => x.id === id);
-  if (!w) throw unprocessable("warehouse_unknown", "Choose a warehouse in this workspace.");
-  return w.name;
+/** Statuses of an order or shipment that no longer take stock (the backend's `CLOSED_ORDERS` and `TERMINAL_STATUSES`). */
+const CLOSED_ORDERS = new Set(["shipped", "closed", "cancelled"]);
+const CLOSED_SHIPMENTS = new Set(["closed", "cancelled"]);
+
+/** The order or shipment line a reservation is for, as the backend's `_Target`. */
+interface Target {
+  kind: "sales_order_line" | "shipment_line";
+  ref: string;
+  product_id: string;
+  needed: string;
+  unit: string;
+  sales_order_id: string | null;
+  sales_order_line_id: string | null;
+  shipment_id: string | null;
+  shipment_line_id: string | null;
 }
 
-/** The QC verdict a lot's status stands for (mock only): available is passed, any hold is on hold. */
-function qcOf(l: Pick<LotDetail, "status">): "passed" | "on_hold" {
-  return l.status === "available" ? "passed" : "on_hold";
+/** The backend's `_target`: 422 when the line isn't there, 409 when its order or shipment no longer takes stock. */
+function resolveTarget(body: AllocationCreate): Target {
+  if (body.sales_order_line_id) {
+    for (const o of salesDb().salesOrders.all()) {
+      const line = o.lines.find((x) => x.id === body.sales_order_line_id);
+      if (!line || o.archived_at) continue;
+      if (CLOSED_ORDERS.has(o.status)) throw conflict("order_not_open", "Stock is allocated to open orders (not shipped, closed or cancelled).", { status: o.status });
+      return { kind: "sales_order_line", ref: `${o.ref} · line ${line.line_no}`, product_id: line.product_id, needed: toPlain(sub(line.quantity, line.cancelled_qty)), unit: line.unit, sales_order_id: o.id, sales_order_line_id: line.id, shipment_id: null, shipment_line_id: null };
+    }
+    throw unprocessable("order_line_not_found", "Choose a line of a sales order in this workspace.");
+  }
+  for (const r of shipmentRecords()) {
+    const line = r.lines.find((x) => x.id === body.shipment_line_id);
+    if (!line) continue;
+    if (CLOSED_SHIPMENTS.has(String(r.row.status))) throw conflict("shipment_not_open", "Stock is allocated to live shipments (not closed or cancelled).", { status: r.row.status });
+    return { kind: "shipment_line", ref: `${r.row.ref} · line ${line.line_no}`, product_id: line.product_id ?? "", needed: line.quantity, unit: line.quantity_unit, sales_order_id: null, sales_order_line_id: null, shipment_id: r.row.id, shipment_line_id: line.id };
+  }
+  throw unprocessable("shipment_line_not_found", "Choose a line of a live shipment in this workspace.");
+}
+
+/** Hold or release: the backend's `update_lot`. */
+function holdFields(l: LotDetail, body: LotUpdate): { status: LotDetail["status"]; hold_reason: string | null } {
+  const next = body.status ?? l.status;
+  if (next === "on_hold") {
+    const reason = body.hold_reason ?? (l.status === "on_hold" ? l.hold_reason : null);
+    if (!reason) throw unprocessable("hold_reason", "Say why the lot is on hold.");
+    return { status: "on_hold", hold_reason: reason };
+  }
+  return { status: next, hold_reason: null };
 }
 
 function requireReceipt(id: string): GoodsReceiptDetail {
@@ -383,58 +421,69 @@ export const mockStockApi: StockApi = {
     return mockResponse({ lot_id: lotId, results: c?.results ?? [], coa_document_id: c?.coa_document_id ?? null });
   },
 
-  // MOCK: POST /lots not in openapi.json
-  async createLot(body) {
+  // POST /lots, in the backend's order (ADR 0140): the body's own rules (422), product, supplier, container, location.
+  async createLot(body: LotCreate) {
     requirePermission("trade:write");
+    const destination = body.destination ?? "warehouse";
+    if (destination === "warehouse" && !body.location_id) throw fieldError([], "Choose the warehouse location the goods went to.", "value_error");
+    if (destination === "container" && !body.container_id) throw fieldError([], "Choose the container the goods went into.", "value_error");
+    if (destination === "container" && body.location_id) throw fieldError([], "Goods go into a container or a location, not both.", "value_error");
+    if (destination === "warehouse" && body.container_id) throw fieldError([], "Goods go into a container or a location, not both.", "value_error");
+    const q = tryDec(String(body.quantity));
+    if (!q || cmp(q, 0) <= 0) throw fieldError("quantity", "Input should be greater than 0", "greater_than");
+    if (!body.reason?.trim()) throw fieldError("reason", "String should have at least 1 character", "string_too_short");
+    if (body.manufactured_on && body.expires_on && body.manufactured_on > body.expires_on) throw fieldError([], "The manufacture date can't be after the expiry date.", "value_error");
+    if ((body.unit_cost == null) !== (body.cost_currency == null)) throw fieldError([], "A unit cost needs its currency (and a currency its cost).", "value_error");
     const product = mockProduct(body.product_id);
-    if (!product || product.archived_at) throw unprocessable("product_not_found", "Product not found.");
-    warehouseName(body.warehouse_id);
-    const q = tryDec(body.quantity);
-    if (!q || cmp(q, 0) <= 0) throw fieldError("quantity", "quantity_positive", "quantity_positive");
-    if (!body.lot_no?.trim()) throw fieldError("lot_no", "lot_no_required", "lot_no_required");
-    if (lots.some((l) => l.product_id === body.product_id && l.ref === body.lot_no.trim())) throw conflict("lot_no_taken", `Lot ${body.lot_no} already exists for this product.`);
-    if (body.mfg_date && body.expiry_date && body.expiry_date < body.mfg_date) throw fieldError("expiry_date", "expiry_before_mfg", "expiry_before_mfg");
+    if (!product || product.archived_at) throw unprocessable("product_not_found", "Choose a product from this workspace.");
+    if (body.supplier_id && !partyById(body.supplier_id)) throw unprocessable("supplier_not_found", "Choose a supplier from this workspace.");
+    if (destination === "container") throw unprocessable("container_not_found", "Choose a live container.");
+    if (body.location_id && !warehouses.some((w) => w.id === body.location_id)) throw unprocessable("location_invalid", "That location can't be used here: it must be live and belong to the record's company.", { location_id: body.location_id });
+    if (body.unit && body.unit !== product.unit) throw unprocessable("unit_not_convertible", `${body.unit} doesn't convert to ${product.unit}.`);
     const now = nowIso();
     const qty = toPlain(q);
-    const unit = body.unit || product.unit;
+    const supplier = body.supplier_id ? partyById(body.supplier_id) : null;
+    lotSeq += 1;
+    const ref = `LOT-${todayIso().slice(2, 4)}-${String(lotSeq).padStart(4, "0")}`;
     const l: LotDetail = deriveLot(
       {
         id: newId(ST.lot),
-        ref: body.lot_no.trim(),
-        batch_number: body.batch_no ?? null,
+        ref,
+        batch_number: body.batch_number ?? null,
         product_id: product.id,
         product_sku: product.sku,
         product_name: product.name,
-        unit,
+        unit: product.unit,
         received_qty: qty,
         on_hand_qty: qty,
         allocated_qty: "0",
         available_qty: "0",
-        manufactured_on: body.mfg_date ?? null,
-        expires_on: body.expiry_date ?? null,
+        manufactured_on: body.manufactured_on ?? null,
+        expires_on: body.expires_on ?? null,
         expiry_state: "no_expiry",
         expiry_state_label: "",
-        ...lotStatusFromQc(body.qc_status ?? "pending"),
+        status: "available",
+        hold_reason: null,
         status_label: "",
-        supplier_id: null,
-        supplier_name: null,
+        supplier_id: body.supplier_id ?? null,
+        supplier_name: supplier?.name ?? null,
         goods_receipt_id: null,
         goods_receipt_ref: null,
         purchase_order_line_id: null,
-        location_id: body.warehouse_id,
-        location_label: null,
+        location_id: body.location_id ?? null,
+        location_label: body.location_label ?? null,
         container_id: null,
         destination: "warehouse",
-        origin_country: null,
+        origin_country: body.origin_country ?? null,
         source: "opening",
-        notes: null,
+        notes: body.notes ?? null,
         costs_visible: true,
-        unit_cost: null,
-        cost_currency: null,
+        unit_cost: body.unit_cost != null ? String(body.unit_cost) : null,
+        cost_currency: body.cost_currency ?? null,
         version: 1,
         created_at: now,
         updated_at: now,
-        movements: [movement("opening", qty, qty, unit, "Opening stock")],
+        movements: [movement("opening", qty, qty, product.unit, null, body.reason.trim())],
         allocations: [],
       },
       todayIso(),
@@ -443,49 +492,61 @@ export const mockStockApi: StockApi = {
     return mockResponse(l);
   },
 
-  // MOCK: PATCH /lots/{id} not in openapi.json
+  // PATCH /lots/{id}: 404, reversed (409), If-Match (428 / 412), dates in order, then the hold reason.
   async updateLot(id, body, version) {
     requirePermission("trade:write");
+    if (!Object.keys(body).length) throw fieldError([], "Say what changes.", "value_error");
+    if (body.status === "reversed") throw fieldError([], "A lot is reversed through its goods receipt.", "value_error");
     const l = requireLot(id);
+    if (l.status === "reversed") throw conflict("lot_reversed", "This lot's receipt was reversed; it can't change.", { lot: l.ref });
     checkVersion(l.version, version);
-    if (body.qc_status && body.qc_status !== qcOf(l)) {
-      const issue = qcChangeIssue(l, body.qc_status);
-      if (issue) throw conflict(issue.code, `This lot has ${issue.params?.reserved} ${l.unit} reserved. Release the reservations first.`);
-    }
-    const mfg = body.mfg_date !== undefined ? body.mfg_date : l.manufactured_on;
-    const exp = body.expiry_date !== undefined ? body.expiry_date : l.expires_on;
-    if (mfg && exp && exp < mfg) throw fieldError("expiry_date", "expiry_before_mfg", "expiry_before_mfg");
-    // TRANSITIONAL: removed by the QC-02 follow-up. The CoA results and document live in a side map, not on the lot.
-    if (body.results !== undefined || body.coa_document_id !== undefined) {
-      const c = coaByLot[id] ?? { results: [], coa_document_id: null };
-      coaByLot = { ...coaByLot, [id]: { results: body.results ?? c.results, coa_document_id: body.coa_document_id !== undefined ? body.coa_document_id : c.coa_document_id } };
-    }
+    const mfg = body.manufactured_on !== undefined ? body.manufactured_on : l.manufactured_on;
+    const exp = body.expires_on !== undefined ? body.expires_on : l.expires_on;
+    if (mfg && exp && mfg > exp) throw unprocessable("dates_in_order", "The manufacture date can't be after the expiry date.");
+    const hold = holdFields(l, body);
     const next: LotDetail = {
       ...l,
-      batch_number: body.batch_no !== undefined ? body.batch_no : l.batch_number,
+      batch_number: body.batch_number !== undefined ? body.batch_number : l.batch_number,
       manufactured_on: mfg,
       expires_on: exp,
-      ...(body.qc_status && body.qc_status !== qcOf(l) ? lotStatusFromQc(body.qc_status) : {}),
+      origin_country: body.origin_country !== undefined ? body.origin_country : l.origin_country,
+      location_label: body.location_label !== undefined ? body.location_label : l.location_label,
+      notes: body.notes !== undefined ? body.notes : l.notes,
+      ...hold,
       version: l.version + 1,
       updated_at: nowIso(),
     };
     return mockResponse(saveLot(next));
   },
 
-  // MOCK: POST /lots/{id}/allocations not in openapi.json
-  async allocate(lotId, body) {
+  // POST /lots/{id}/allocations. The backend's order: the body (one target, quantity > 0), 404, If-Match, lot usable
+  // (reversed, on hold, expired), the target (422 / 409), product, free stock, then what the line still needs.
+  async allocate(lotId, body, version) {
     requirePermission("trade:write");
+    if (!!body.sales_order_line_id === !!body.shipment_line_id) throw fieldError([], "Allocate to one sales-order line or one shipment line.", "value_error");
+    const q = tryDec(String(body.quantity));
+    if (!q || cmp(q, 0) <= 0) throw fieldError("quantity", "Input should be greater than 0", "greater_than");
     const l = deriveLot(requireLot(lotId), todayIso());
-    const issue = allocationIssue(l, body.quantity, todayIso());
-    if (issue) {
-      if (issue.field) throw fieldError(issue.field, issue.code, issue.code);
-      throw conflict(issue.code, issue.code === "lot_expired" ? "This lot is past its expiry date." : "This lot is on hold, so it can't be reserved.");
+    checkVersion(l.version, version);
+    if (l.status === "reversed") throw conflict("lot_reversed", "This lot's receipt was reversed; it can't change.", { lot: l.ref });
+    if (l.status === "on_hold") throw conflict("lot_on_hold", `Lot ${l.ref} is on hold: ${l.hold_reason ?? ""}`, { lot: l.ref });
+    if (l.expires_on && todayIso() > l.expires_on) throw conflict("lot_expired", `Lot ${l.ref} expired on ${l.expires_on}.`, { lot: l.ref });
+    const target = resolveTarget(body);
+    if (target.product_id !== l.product_id) throw unprocessable("product_mismatch", `This lot is ${l.product_name ?? l.ref}; the line is for another product.`);
+    if (body.unit && body.unit !== l.unit) throw unprocessable("unit_not_convertible", `${body.unit} doesn't convert to ${l.unit}.`);
+    if (target.unit !== l.unit) throw unprocessable("target_unit", `The line's unit ${target.unit} doesn't convert to the lot's unit ${l.unit}.`);
+    const qty = toPlain(q);
+    if (cmp(qty, l.available_qty) > 0) throw conflict("insufficient_stock", `Lot ${l.ref} has ${l.available_qty} ${l.unit} free.`, { available: l.available_qty, unit: l.unit });
+    const allocated = sum(
+      lots
+        .flatMap((x) => x.allocations)
+        .filter((a) => a.status === "active" && (target.sales_order_line_id ? a.sales_order_line_id === target.sales_order_line_id : a.shipment_line_id === target.shipment_line_id))
+        .map((a) => a.remaining_qty),
+    );
+    if (cmp(add(allocated, qty), target.needed) > 0) {
+      throw conflict("over_allocation", `The line needs ${target.needed} ${l.unit}; ${toPlain(allocated)} ${l.unit} is allocated already.`, { needed: target.needed, allocated: toPlain(allocated), unit: l.unit });
     }
-    const subjects = body.subject_type === "sales_order" ? SALES_ORDERS : SHIPMENTS;
-    const subject = subjects.find((s) => s.id === body.subject_id);
-    if (!subject) throw unprocessable("subject_unknown", "Choose an open sales order or shipment.");
-    const qty = toPlain(tryDec(body.quantity)!);
-    const so = body.subject_type === "sales_order";
+    const now = nowIso();
     const next: LotDetail = {
       ...l,
       allocated_qty: toPlain(add(l.allocated_qty, qty)),
@@ -493,47 +554,94 @@ export const mockStockApi: StockApi = {
         ...l.allocations,
         {
           id: newId(ST.allocation),
-          target: so ? "sales_order_line" : "shipment_line",
-          target_ref: subject.ref,
-          sales_order_id: so ? subject.id : null,
-          sales_order_line_id: so ? newId(0x6a) : null,
-          shipment_id: so ? null : subject.id,
-          shipment_line_id: so ? null : newId(0x6b),
+          target: target.kind,
+          target_ref: target.ref,
+          sales_order_id: target.sales_order_id,
+          sales_order_line_id: target.sales_order_line_id,
+          shipment_id: target.shipment_id,
+          shipment_line_id: target.shipment_line_id,
           status: "active",
           quantity: qty,
           issued_qty: "0",
           remaining_qty: qty,
           entered_qty: qty,
-          entered_unit: l.unit,
+          entered_unit: body.unit ?? l.unit,
           unit: l.unit,
-          note: null,
+          note: body.note ?? null,
           release_reason: null,
           released_at: null,
           released_by: null,
-          created_at: nowIso(),
+          created_at: now,
           created_by: null,
         },
       ],
       version: l.version + 1,
-      updated_at: nowIso(),
+      updated_at: now,
     };
     return mockResponse(saveLot(next));
   },
 
-  // MOCK: DELETE /lots/{id}/allocations/{alloc_id} not in openapi.json
-  async deallocate(lotId, allocationId) {
+  // DELETE /lots/{id}/allocations/{id}?reason=: 404 lot, If-Match, 404 allocation, 409 allocation_not_active.
+  async deallocate(lotId, allocationId, reason, version) {
     requirePermission("trade:write");
     const l = requireLot(lotId);
-    const a = l.allocations.find((x) => x.id === allocationId && x.status === "active");
+    checkVersion(l.version, version);
+    const a = l.allocations.find((x) => x.id === allocationId);
     if (!a) throw notFound("Allocation");
+    if (a.status !== "active") throw conflict("allocation_not_active", "This allocation was released or used up already.");
+    const now = nowIso();
     const next: LotDetail = {
       ...l,
       allocated_qty: toPlain(sub(l.allocated_qty, a.remaining_qty)),
-      allocations: l.allocations.map((x) => (x.id === allocationId ? { ...x, status: "released", remaining_qty: "0", released_at: nowIso() } : x)),
+      allocations: l.allocations.map((x) => (x.id === allocationId ? { ...x, status: "released", remaining_qty: "0", release_reason: reason?.trim() || null, released_at: now } : x)),
       version: l.version + 1,
-      updated_at: nowIso(),
+      updated_at: now,
     };
     return mockResponse(saveLot(next));
+  },
+
+  // GET /stock/fefo-suggestion: the backend's `plan_fefo` (held, expired, too-soon and empty lots are skipped, with the reason).
+  async suggestFefo(q) {
+    requirePermission("trade:read");
+    const product = mockProduct(q.product_id);
+    if (!product) throw unprocessable("product_not_found", "Choose a product from this workspace.");
+    const wanted = tryDec(String(q.quantity));
+    if (!wanted || cmp(wanted, 0) <= 0) throw unprocessable("quantity", "Give the quantity to cover.");
+    if (q.unit && q.unit !== product.unit) throw unprocessable("unit_not_convertible", `${q.unit} doesn't convert to ${product.unit}.`);
+    const today = todayIso();
+    const mine = lots.map((x) => deriveLot(x, today)).filter((x) => x.product_id === q.product_id && x.unit === product.unit && (!q.location_id || x.location_id === q.location_id) && cmp(x.on_hand_qty, 0) > 0);
+    const skip = (x: LotDetail) => (x.status === "on_hold" ? "on_hold" : x.expires_on && today > x.expires_on ? "expired" : q.min_expiry && x.expires_on && x.expires_on < q.min_expiry ? "expires_too_soon" : cmp(sub(x.on_hand_qty, x.allocated_qty), 0) <= 0 ? "nothing_free" : null);
+    const LABELS = { on_hold: "On hold", expired: "Expired", expires_too_soon: "Expires before the date needed", nothing_free: "Nothing free" } as const;
+    const skipped = mine.flatMap((x) => {
+      const reason = skip(x);
+      return reason ? [{ lot_id: x.id, ref: x.ref, reason, reason_label: LABELS[reason] }] : [];
+    });
+    const plan = suggestFefo(mine.filter((x) => !skip(x)) as Lot[], q.product_id, toPlain(wanted), today);
+    const byId = new Map(mine.map((x) => [x.id, x]));
+    const covered = sub(wanted, plan.shortfall);
+    return mockResponse({
+      product_id: q.product_id,
+      unit: product.unit,
+      requested_quantity: toPlain(wanted),
+      requested_unit: q.unit ?? product.unit,
+      quantity: toPlain(wanted),
+      covered: toPlain(covered),
+      shortfall: plan.shortfall,
+      lots: plan.picks.map((p) => {
+        const x = byId.get(p.lot_id)!;
+        return { lot_id: p.lot_id, ref: p.lot_no, batch_number: x.batch_number, expires_on: x.expires_on, manufactured_on: x.manufactured_on, free: toPlain(sub(x.on_hand_qty, x.allocated_qty)), take: p.quantity };
+      }),
+      skipped,
+    });
+  },
+
+  // TRANSITIONAL: removed by the QC-02 follow-up. CoA results and document live in a side map, not on the lot.
+  async saveLotCoa(lotId, body): Promise<LotCoa> {
+    requirePermission("trade:write");
+    requireLot(lotId);
+    const c = coaByLot[lotId] ?? { results: [], coa_document_id: null };
+    coaByLot = { ...coaByLot, [lotId]: { results: body.results ?? c.results, coa_document_id: body.coa_document_id !== undefined ? body.coa_document_id : c.coa_document_id } };
+    return mockResponse({ lot_id: lotId, ...coaByLot[lotId] });
   },
 
   // MOCK: GET /inspections not in openapi.json

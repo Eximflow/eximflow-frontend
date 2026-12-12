@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
     "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
-    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden."
+    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden.",
+    "over_allocation": "Die Position braucht {needed} {unit}, und {allocated} {unit} sind bereits reserviert.",
+    "hold_reason": "Geben Sie an, warum das Los gesperrt ist.",
+    "order_not_open": "Bestand kann nur für offene Aufträge reserviert werden, nicht für versandte, abgeschlossene oder stornierte.",
+    "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -532,7 +536,10 @@
     "files": "Dateien",
     "receipt": "Wareneingang",
     "unitCost": "Stückkosten",
-    "received": "Eingegangen"
+    "received": "Eingegangen",
+    "holdReason": "Grund der Sperre",
+    "holdReasonRequired": "Geben Sie an, warum das Los gesperrt ist.",
+    "releaseReason": "Grund (optional)"
   },
   "allocate": {
     "title": "Bestand reservieren",
@@ -549,7 +556,10 @@
     "reserve": "Reservieren",
     "reserveFrom": "Aus {lot} reservieren",
     "confirm": "{count, plural, =0 {Reservieren} one {Aus # Los reservieren} other {Aus # Losen reservieren}}",
-    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}"
+    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}",
+    "line": "Position",
+    "pickLine": "Position wählen",
+    "noLine": "Keine Position dieses Auftrags oder dieser Sendung gehört zu diesem Produkt."
   },
   "opening": {
     "title": "Anfangsbestand hinzufügen",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Wählen Sie das Lager",
     "quantity": "Menge ({unit})",
     "confirm": "Los hinzufügen",
-    "done": "Los {lot} hinzugefügt"
+    "done": "Los {lot} hinzugefügt",
+    "reason": "Grund",
+    "reasonRequired": "Geben Sie an, warum Sie diesen Bestand hinzufügen.",
+    "lotAssigned": "Die Losnummer wird vergeben, wenn Sie das Los hinzufügen."
   },
   "inspect": {
     "title": "Prüfung erfassen",

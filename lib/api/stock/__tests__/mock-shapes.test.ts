@@ -42,11 +42,11 @@ describe("stock mock shapes", () => {
     expect(by("TWL-2610-B").expiry_state).toBe("no_expiry");
   });
 
-  it("an inspection or a QC change sets the lot status, with the reason people see", async () => {
+  it("holding and releasing a lot sets its status, with the reason people see", async () => {
     const lot = await api.lot(lotId(2));
-    const held = await api.updateLot(lot.id, { qc_status: "failed" }, lot.version);
+    const held = await api.updateLot(lot.id, { status: "on_hold", hold_reason: "Failed QC" }, lot.version);
     expect(held).toMatchObject({ status: "on_hold", hold_reason: "Failed QC", available_qty: "0" });
-    const freed = await api.updateLot(lot.id, { qc_status: "passed" }, held.version);
+    const freed = await api.updateLot(lot.id, { status: "available" }, held.version);
     expect(freed).toMatchObject({ status: "available", hold_reason: null, available_qty: "6000" });
     // Quantities stay plain decimals; the ledger keeps on-hand changes only.
     expect(freed.movements.map((m) => m.kind)).toEqual(["opening"]);

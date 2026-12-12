@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "残りの支払額（{left}）を超えています。",
     "payee_not_supplier": "受取人は、この発注書の仕入先である必要があります。",
     "outgoing_payment_locked": "記録済みの支払は、メモと参照番号のみ変更できます。取り消してから、もう一度記録してください。",
-    "lot_on_hold": "このロットは保留中のため、引き当てできません。"
+    "lot_on_hold": "このロットは保留中のため、引き当てできません。",
+    "over_allocation": "この明細には{needed}{unit}が必要で、すでに{allocated}{unit}が引き当て済みです。",
+    "hold_reason": "ロットを保留にする理由を入力してください。",
+    "order_not_open": "在庫を引き当てられるのは未完了の注文だけです。出荷済み、完了、キャンセルの注文には引き当てできません。",
+    "product_mismatch": "このロットは明細とは別の商品のものです。"
   },
   "common": {
     "cancel": "キャンセル",
@@ -532,7 +536,10 @@
     "files": "ファイル",
     "receipt": "貨物の入荷",
     "unitCost": "単価",
-    "received": "入荷日"
+    "received": "入荷日",
+    "holdReason": "保留の理由",
+    "holdReasonRequired": "ロットを保留にする理由を入力してください。",
+    "releaseReason": "理由（任意）"
   },
   "allocate": {
     "title": "在庫を引き当てる",
@@ -549,7 +556,10 @@
     "reserve": "引き当てる",
     "reserveFrom": "{lot}から引き当てる",
     "confirm": "{count, plural, =0 {引き当てる} other {# 件のロットから引き当てる}}",
-    "done": "{ref}のために、{count, plural, other {# 件のロット}}から引き当てました"
+    "done": "{ref}のために、{count, plural, other {# 件のロット}}から引き当てました",
+    "line": "明細",
+    "pickLine": "明細を選択",
+    "noLine": "この注文または出荷に、この商品の明細はありません。"
   },
   "opening": {
     "title": "期首在庫を追加",
@@ -558,7 +568,10 @@
     "warehouseRequired": "倉庫を選択してください",
     "quantity": "数量（{unit}）",
     "confirm": "ロットを追加",
-    "done": "ロット{lot}を追加しました"
+    "done": "ロット{lot}を追加しました",
+    "reason": "理由",
+    "reasonRequired": "この在庫を追加する理由を入力してください。",
+    "lotAssigned": "ロット番号はロットを追加すると付与されます。"
   },
   "inspect": {
     "title": "検査を記録",

@@ -10,7 +10,7 @@ import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { getApiMode } from "@/lib/api/core/config";
 import { coaRows, type CoaResult, type LotCoa, type LotDetail } from "@/lib/api/stock";
-import { useLot, useLotCoa, useUpdateLot } from "@/lib/api/stock/hooks";
+import { useLot, useLotCoa, useSaveLotCoa } from "@/lib/api/stock/hooks";
 import { useMe } from "@/lib/api/me";
 import { useProductSpecs } from "@/lib/api/products/hooks";
 import { useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
@@ -52,7 +52,7 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
   const readOnly = getApiMode() === "http";
   const canWrite = perms.has("trade:write") && !readOnly;
   const specs = useProductSpecs(l.product_id);
-  const update = useUpdateLot(l.id);
+  const update = useSaveLotCoa(l.id);
   const [results, setResults] = useState<CoaResult[]>(stored.results);
   const [pane, setPane] = useState<"data" | "preview">("data");
   const coa = useMemo(() => coaRows(specs.data ?? [], results), [specs.data, results]);
@@ -64,7 +64,7 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
   };
   const save = async () => {
     try {
-      await update.mutateAsync({ body: { results }, version: l.version });
+      await update.mutateAsync({ results });
       toast(t("coaScreen.saved"), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });
@@ -73,7 +73,7 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
   const generate = async () => {
     try {
       // MOCK: the CoA template is the print module's; the lot keeps a reference to the generated document.
-      await update.mutateAsync({ body: { results, coa_document_id: `coa_${l.id}_${Date.now().toString(36)}` }, version: l.version });
+      await update.mutateAsync({ results, coa_document_id: `coa_${l.id}_${Date.now().toString(36)}` });
       toast(t("coaScreen.generated", { lot: l.ref }), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });

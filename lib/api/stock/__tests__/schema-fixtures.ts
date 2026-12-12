@@ -109,3 +109,15 @@ export const schemaRow: Schema<"StockRowRead"> = {
 };
 
 export const schemaLocation = { id: WH, code: "PL-1", name: "Plant 1", kind: "plant", city: "Surat", country: "IN" };
+
+export const schemaFefo: Schema<"FefoSuggestion"> = {
+  product_id: schemaLot.product_id,
+  unit: "MT",
+  requested_quantity: "5000.0000",
+  requested_unit: "MT",
+  quantity: "5000.0000",
+  covered: "5000.0000",
+  shortfall: "0.0000",
+  lots: [{ lot_id: "l1", ref: "LOT-26-0001", batch_number: null, expires_on: "2027-01-05", manufactured_on: null, free: "3200.0000", take: "3200.0000" }],
+  skipped: [{ lot_id: "l2", ref: "LOT-26-0002", reason: "on_hold", reason_label: "On hold" }],
+};

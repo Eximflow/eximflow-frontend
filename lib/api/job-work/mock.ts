@@ -61,7 +61,6 @@ const productName = (id: string): string | null => PICKER_PRODUCTS.find((p) => p
 const productUnit = (id: string): string | null => PICKER_PRODUCTS.find((p) => p.id === id)?.unit ?? mockProduct(id)?.unit ?? null;
 const workerName = (id: string): string | null => partyById(id)?.name ?? null;
 
-let seq = 0;
 const issue = (n: number, o: { product: string; lot: number | null; lot_unit?: string; quantity: string; unit: string; issued_on: number; dispatch_ref: string; due_back: number | null }): StoredIssue => ({
   id: fixtureId(K + 1, n),
   product_id: o.product,
@@ -167,7 +166,6 @@ let store: Rec[] | null = null;
 const rows = (): Rec[] => (store ??= fixtures());
 export function resetJobWorkMock(): void {
   store = null;
-  seq = 0;
   issuedFromLot.clear();
 }
 const find = (id: string): Rec => rows().find((r) => r.id === id) ?? (() => { throw notFound("Job work order"); })();
@@ -442,7 +440,6 @@ const mock = {
       const fromLot = consumptions.some((c) => r.issues.find((i) => i.id === c.issue_id)?.lot_id);
       const makesLot = x.kind === "output" || (x.kind === "returned_material" ? fromLot : !!mockProduct(x.product_id));
       if (makesLot) pending.push({ n, kind: x.kind, product_id: x.product_id, quantity: toPlain(qty), unit: x.unit, batch: x.batch_number ?? null, consumptions });
-      seq += 1;
       lines.push({
         id: newId(K + 3),
         line_no: n + 1,
@@ -474,7 +471,7 @@ const mock = {
     }
     for (const p of pending) {
       if (!mockProduct(p.product_id)) continue;
-      const created = await mockStockApi.createLot({ product_id: p.product_id, warehouse_id: location!, lot_no: `${r.ref}-${seq + 1}-${p.n + 1}`, batch_no: p.batch, quantity: p.quantity, unit: p.unit, qc_status: "pending" });
+      const created = await mockStockApi.createLot({ product_id: p.product_id, destination: "warehouse", location_id: location!, batch_number: p.batch, quantity: p.quantity, unit: p.unit, reason: `Output of job work ${r.ref}` });
       const line = lines[p.n];
       line.lot_id = created.id;
       line.lot_ref = created.ref;

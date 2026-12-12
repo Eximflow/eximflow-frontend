@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "Bu, ödenecek kalan tutardan ({left}) fazla.",
     "payee_not_supplier": "Alıcı, bu siparişin tedarikçisi olmalı.",
     "outgoing_payment_locked": "Kaydedilmiş bir ödeme yalnızca notları ve referansları alır. İptal edin ve yeniden kaydedin.",
-    "lot_on_hold": "Bu parti beklemede, bu yüzden rezerve edilemez."
+    "lot_on_hold": "Bu parti beklemede, bu yüzden rezerve edilemez.",
+    "over_allocation": "Kalem {needed} {unit} gerektiriyor ve {allocated} {unit} zaten rezerve edilmiş.",
+    "hold_reason": "Partinin neden beklemede olduğunu yazın.",
+    "order_not_open": "Stok yalnızca açık siparişler için rezerve edilebilir; sevk edilmiş, kapatılmış veya iptal edilmiş siparişler için edilemez.",
+    "product_mismatch": "Bu parti, kalemdekinden farklı bir ürüne ait."
   },
   "common": {
     "cancel": "İptal",
@@ -532,7 +536,10 @@
     "files": "Dosyalar",
     "receipt": "Mal teslim alımı",
     "unitCost": "Birim maliyet",
-    "received": "Teslim alındı"
+    "received": "Teslim alındı",
+    "holdReason": "Bekletme nedeni",
+    "holdReasonRequired": "Partinin neden beklemede olduğunu yazın.",
+    "releaseReason": "Neden (isteğe bağlı)"
   },
   "allocate": {
     "title": "Stoku rezerve et",
@@ -549,7 +556,10 @@
     "reserve": "Rezerve et",
     "reserveFrom": "{lot} partisinden rezerve et",
     "confirm": "{count, plural, =0 {Rezerve et} one {# partiden rezerve et} other {# partiden rezerve et}}",
-    "done": "{ref} için {count, plural, one {# partiden rezerve edildi} other {# partiden rezerve edildi}}"
+    "done": "{ref} için {count, plural, one {# partiden rezerve edildi} other {# partiden rezerve edildi}}",
+    "line": "Kalem",
+    "pickLine": "Bir kalem seçin",
+    "noLine": "Bu siparişte veya sevkiyatta bu ürüne ait kalem yok."
   },
   "opening": {
     "title": "Açılış stoku ekle",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Depoyu seçin",
     "quantity": "Miktar ({unit})",
     "confirm": "Parti ekle",
-    "done": "{lot} partisi eklendi"
+    "done": "{lot} partisi eklendi",
+    "reason": "Neden",
+    "reasonRequired": "Bu stoku neden eklediğinizi yazın.",
+    "lotAssigned": "Parti numarası partiyi eklediğinizde verilir."
   },
   "inspect": {
     "title": "Denetimi kaydet",

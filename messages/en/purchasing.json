@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "That's more than what's left to pay ({left}).",
     "payee_not_supplier": "The payee must be this order's supplier.",
     "outgoing_payment_locked": "A recorded payment takes notes and references only. Cancel it and record again.",
-    "lot_on_hold": "This lot is on hold, so it can't be reserved."
+    "lot_on_hold": "This lot is on hold, so it can't be reserved.",
+    "over_allocation": "The line needs {needed} {unit}, and {allocated} {unit} is already reserved.",
+    "hold_reason": "Say why the lot is on hold.",
+    "order_not_open": "Stock can be reserved for open orders only, not shipped, closed or cancelled ones.",
+    "product_mismatch": "This lot is for a different product than the line."
   },
   "common": {
     "cancel": "Cancel",
@@ -532,7 +536,10 @@
     "files": "Files",
     "receipt": "Goods receipt",
     "unitCost": "Unit cost",
-    "received": "Received"
+    "received": "Received",
+    "holdReason": "Reason for the hold",
+    "holdReasonRequired": "Say why the lot is on hold.",
+    "releaseReason": "Reason (optional)"
   },
   "allocate": {
     "title": "Reserve stock",
@@ -549,7 +556,10 @@
     "reserve": "Reserve",
     "reserveFrom": "Reserve from {lot}",
     "confirm": "{count, plural, =0 {Reserve} one {Reserve from # lot} other {Reserve from # lots}}",
-    "done": "{count, plural, one {Reserved from # lot} other {Reserved from # lots}} for {ref}"
+    "done": "{count, plural, one {Reserved from # lot} other {Reserved from # lots}} for {ref}",
+    "line": "Line",
+    "pickLine": "Choose a line",
+    "noLine": "No line of this order or shipment is for this product."
   },
   "opening": {
     "title": "Add opening stock",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Choose the warehouse",
     "quantity": "Quantity ({unit})",
     "confirm": "Add lot",
-    "done": "Lot {lot} added"
+    "done": "Lot {lot} added",
+    "reason": "Reason",
+    "reasonRequired": "Say why you are adding this stock.",
+    "lotAssigned": "The lot number is assigned when you add the lot."
   },
   "inspect": {
     "title": "Record inspection",

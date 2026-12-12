@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "Số này lớn hơn số còn phải trả ({left}).",
     "payee_not_supplier": "Người thụ hưởng phải là nhà cung cấp của đơn này.",
     "outgoing_payment_locked": "Khoản thanh toán đã ghi nhận chỉ cho sửa ghi chú và mã tham chiếu. Hãy hủy và ghi nhận lại.",
-    "lot_on_hold": "Lô này đang tạm giữ nên không thể giữ chỗ."
+    "lot_on_hold": "Lô này đang tạm giữ nên không thể giữ chỗ.",
+    "over_allocation": "Dòng này cần {needed} {unit} và đã giữ chỗ {allocated} {unit}.",
+    "hold_reason": "Hãy nêu lý do lô đang tạm giữ.",
+    "order_not_open": "Chỉ có thể giữ chỗ tồn kho cho đơn đang mở, không phải đơn đã giao, đã đóng hoặc đã hủy.",
+    "product_mismatch": "Lô này là mặt hàng khác với dòng."
   },
   "common": {
     "cancel": "Hủy",
@@ -532,7 +536,10 @@
     "files": "Tệp",
     "receipt": "Phiếu nhập kho",
     "unitCost": "Đơn giá vốn",
-    "received": "Đã nhận"
+    "received": "Đã nhận",
+    "holdReason": "Lý do tạm giữ",
+    "holdReasonRequired": "Hãy nêu lý do lô đang tạm giữ.",
+    "releaseReason": "Lý do (không bắt buộc)"
   },
   "allocate": {
     "title": "Giữ chỗ tồn kho",
@@ -549,7 +556,10 @@
     "reserve": "Giữ chỗ",
     "reserveFrom": "Giữ chỗ từ {lot}",
     "confirm": "{count, plural, =0 {Giữ chỗ} other {Giữ chỗ từ # lô}}",
-    "done": "{count, plural, other {Đã giữ chỗ từ # lô}} cho {ref}"
+    "done": "{count, plural, other {Đã giữ chỗ từ # lô}} cho {ref}",
+    "line": "Dòng",
+    "pickLine": "Chọn dòng",
+    "noLine": "Đơn hoặc lô hàng này không có dòng nào cho mặt hàng này."
   },
   "opening": {
     "title": "Thêm tồn đầu kỳ",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Chọn kho",
     "quantity": "Số lượng ({unit})",
     "confirm": "Thêm lô",
-    "done": "Đã thêm lô {lot}"
+    "done": "Đã thêm lô {lot}",
+    "reason": "Lý do",
+    "reasonRequired": "Hãy nêu lý do bạn thêm tồn kho này.",
+    "lotAssigned": "Số lô được cấp khi bạn thêm lô."
   },
   "inspect": {
     "title": "Ghi nhận kiểm tra",

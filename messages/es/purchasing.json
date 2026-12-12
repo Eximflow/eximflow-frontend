@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "Es más de lo que queda por pagar ({left}).",
     "payee_not_supplier": "El beneficiario debe ser el proveedor de este pedido.",
     "outgoing_payment_locked": "Un pago registrado solo admite notas y referencias. Cancélalo y regístralo de nuevo.",
-    "lot_on_hold": "Este lote está en espera, por lo que no se puede reservar."
+    "lot_on_hold": "Este lote está en espera, por lo que no se puede reservar.",
+    "over_allocation": "La línea necesita {needed} {unit} y ya hay {allocated} {unit} reservados.",
+    "hold_reason": "Indica por qué el lote está en espera.",
+    "order_not_open": "El inventario solo se puede reservar para pedidos abiertos, no enviados, cerrados ni cancelados.",
+    "product_mismatch": "Este lote es de un producto distinto al de la línea."
   },
   "common": {
     "cancel": "Cancelar",
@@ -532,7 +536,10 @@
     "files": "Archivos",
     "receipt": "Recepción de mercancía",
     "unitCost": "Costo unitario",
-    "received": "Recibido"
+    "received": "Recibido",
+    "holdReason": "Motivo de la espera",
+    "holdReasonRequired": "Indica por qué el lote está en espera.",
+    "releaseReason": "Motivo (opcional)"
   },
   "allocate": {
     "title": "Reservar inventario",
@@ -549,7 +556,10 @@
     "reserve": "Reservar",
     "reserveFrom": "Reservar de {lot}",
     "confirm": "{count, plural, =0 {Reservar} one {Reservar de # lote} other {Reservar de # lotes}}",
-    "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}"
+    "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}",
+    "line": "Línea",
+    "pickLine": "Elegir una línea",
+    "noLine": "Ninguna línea de este pedido o embarque es de este producto."
   },
   "opening": {
     "title": "Añadir inventario inicial",
@@ -558,7 +568,10 @@
     "warehouseRequired": "Elige el almacén",
     "quantity": "Cantidad ({unit})",
     "confirm": "Añadir lote",
-    "done": "Se añadió el lote {lot}"
+    "done": "Se añadió el lote {lot}",
+    "reason": "Motivo",
+    "reasonRequired": "Indica por qué añades este inventario.",
+    "lotAssigned": "El número de lote se asigna al añadir el lote."
   },
   "inspect": {
     "title": "Registrar inspección",

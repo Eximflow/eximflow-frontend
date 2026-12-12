@@ -135,7 +135,11 @@
     "exceeds_purchase_order": "超出剩余应付金额（{left}）。",
     "payee_not_supplier": "收款人必须是此订单的供应商。",
     "outgoing_payment_locked": "已记录的付款只能修改备注和参考编号。请将其取消后重新记录。",
-    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。"
+    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。",
+    "over_allocation": "该行需要 {needed} {unit}，已预留 {allocated} {unit}。",
+    "hold_reason": "请说明批次暂扣的原因。",
+    "order_not_open": "库存只能预留给未结订单，不能预留给已发运、已关闭或已取消的订单。",
+    "product_mismatch": "此批次与该行不是同一产品。"
   },
   "common": {
     "cancel": "取消",
@@ -532,7 +536,10 @@
     "files": "文件",
     "receipt": "收货单",
     "unitCost": "单位成本",
-    "received": "已收"
+    "received": "已收",
+    "holdReason": "暂扣原因",
+    "holdReasonRequired": "请说明批次暂扣的原因。",
+    "releaseReason": "原因（可选）"
   },
   "allocate": {
     "title": "预留库存",
@@ -549,7 +556,10 @@
     "reserve": "预留",
     "reserveFrom": "从 {lot} 预留",
     "confirm": "{count, plural, =0 {预留} other {从 # 个批次预留}}",
-    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留"
+    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留",
+    "line": "行",
+    "pickLine": "选择行",
+    "noLine": "此订单或货运中没有此产品的行。"
   },
   "opening": {
     "title": "添加期初库存",
@@ -558,7 +568,10 @@
     "warehouseRequired": "请选择仓库",
     "quantity": "数量（{unit}）",
     "confirm": "添加批次",
-    "done": "已添加批次 {lot}"
+    "done": "已添加批次 {lot}",
+    "reason": "原因",
+    "reasonRequired": "请说明添加此库存的原因。",
+    "lotAssigned": "批次号在添加批次时分配。"
   },
   "inspect": {
     "title": "记录检验",
