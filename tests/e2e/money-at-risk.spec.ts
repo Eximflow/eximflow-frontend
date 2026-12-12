@@ -35,13 +35,13 @@ test.describe("money at risk", () => {
     await expect(rows(page)).toHaveCount(11);
   });
 
-  test("the page lists totals, the ten kinds and every item; the kind filter lives in the URL", async ({ page }) => {
+  test("the page lists totals, the eleven kinds and every item; the kind filter lives in the URL", async ({ page }) => {
     await page.goto("/money-at-risk");
     const totals = page.locator('[data-block="totals"]');
     await expect(totals.getByText("Total at risk", { exact: true })).toBeVisible();
     await expect(totals.getByText(/^Recovered since 1 Apr \d{4}$/)).toBeVisible();
     await expect(totals.getByText("Not converted: no rate for AED", { exact: true })).toBeVisible();
-    await expect(page.locator("[data-kind-tab]")).toHaveCount(10);
+    await expect(page.locator("[data-kind-tab]")).toHaveCount(11); // sync V: + scrip_sale_unpaid
     await expect(rows(page)).toHaveCount(11);
     await expect(page.locator("[data-risk-row][data-kind='proceeds_deadline']").getByText("9 days overdue", { exact: true })).toBeVisible();
     await expect(page.locator("[data-risk-row][data-kind='bank_overcharge']").getByText("Not converted", { exact: true })).toBeVisible();
