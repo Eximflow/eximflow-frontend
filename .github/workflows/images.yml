@@ -35,7 +35,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: ghcr.io/${{ github.repository_owner }}/eximflow-frontend
+  IMAGE: ghcr.io/eximflow/eximflow-frontend  # registry names are lowercase
 
 jobs:
   image:

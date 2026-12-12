@@ -50,7 +50,12 @@ RUN pnpm build
 FROM ${NODE_IMAGE} AS runtime
 ARG APP_VERSION=0.1.0
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0 APP_VERSION=${APP_VERSION}
-RUN groupadd --system --gid 10001 eximflow \
+# The runtime needs node only: drop npm, npx, corepack and yarn (smaller attack surface; npm's own
+# dependencies are what image scanners flag).
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+      /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+      /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg \
+ && groupadd --system --gid 10001 eximflow \
  && useradd --system --uid 10001 --gid eximflow --home-dir /app --shell /usr/sbin/nologin eximflow
 WORKDIR /app
 # Standalone output: server.js + the traced node_modules it needs. Static assets and public/ are
