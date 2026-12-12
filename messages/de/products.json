@@ -423,7 +423,10 @@
     "create": "Verpackung hinzufügen",
     "saved": "{name} gespeichert",
     "created": "{name} hinzugefügt",
-    "conflict": "Jemand anderes hat diese Verpackung geändert. Schließen Sie sie und öffnen Sie sie erneut, um deren Fassung zu sehen."
+    "conflict": "Jemand anderes hat diese Verpackung geändert. Schließen Sie sie und öffnen Sie sie erneut, um deren Fassung zu sehen.",
+    "fromType": "Wird beim Speichern aus {name} übernommen: {values}",
+    "fromTypeTare": "Tara {value} kg",
+    "fromTypeSize": "Maße {size} cm"
   },
   "plan": {
     "title": "Menge planen",

@@ -423,7 +423,10 @@
     "create": "梱包を追加",
     "saved": "{name}を保存しました",
     "created": "{name}を追加しました",
-    "conflict": "他のユーザーがこの梱包を変更しました。閉じてから開き直すと、相手の版を確認できます。"
+    "conflict": "他のユーザーがこの梱包を変更しました。閉じてから開き直すと、相手の版を確認できます。",
+    "fromType": "保存時に{name}から入力されます：{values}",
+    "fromTypeTare": "風袋 {value} kg",
+    "fromTypeSize": "寸法 {size} cm"
   },
   "plan": {
     "title": "数量の計画",

@@ -960,7 +960,9 @@
         "dimension_positive": "请输入大于零的数字，或留空。",
         "country_required": "请选择国家/地区。",
         "place_kind_required": "请选择该地点的类型。",
-        "nearest_port_format": "请使用港口的 UN/LOCODE，例如 INNSA。"
+        "nearest_port_format": "请使用港口的 UN/LOCODE，例如 INNSA。",
+        "package_code_format": "请使用 2 至 8 位大写字母、数字、_ 或 -，并以字母或数字开头。",
+        "package_code_too_long": "包装类型代码最多 8 个字符。"
       },
       "units": {
         "ownTitle": "您的计量单位",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {尚无} other {# 种}} · 含尺寸和空重，用于装箱单",
         "add": "添加包装类型",
         "addConfirm": "添加包装类型",
-        "codeHelp": "2 至 6 位大写字母或数字，不得为标准代码。",
+        "codeHelp": "2 至 8 位大写字母、数字、_ 或 -，不得为标准代码。",
         "codePlaceholder": "EPL",
         "namePlaceholder": "欧标托盘（热处理）",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "请至少输入两个字母以搜索 UN/LOCODE 列表。",
         "noPort": "没有匹配的港口。请在上方将其添加为您自己的地点。"
       },
-      "showMore": "再显示 {count} 项"
+      "showMore": "再显示 {count} 项",
+      "inUseArchiveHint": "待这些记录办结后再归档，或保持在用并新增一个条目。",
+      "inUseEdit": "{count, plural, one {有 # 条记录在使用 {code}，因此不能更改其代码和换算。请改为新增一个条目。} other {有 # 条记录在使用 {code}，因此不能更改其代码和换算。请改为新增一个条目。}}",
+      "inUseField": "正被记录使用。请改为新增一个条目。",
+      "tooLong": "太长，无法用于记录"
     }
   },
   "fx": {

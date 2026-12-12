@@ -379,7 +379,28 @@
       "viewer": "Görüntüleyici"
     },
     "record": "Referans ya da ad",
-    "recordHint": "EXP-0418 gibi bir referans ya da ad yazın"
+    "recordHint": "EXP-0418 gibi bir referans ya da ad yazın",
+    "packageGroup": {
+      "standard": "Standart",
+      "custom": "Kendi ambalaj türleriniz"
+    },
+    "packageArchived": "Arşivlenmiş ambalaj türü",
+    "packageTooLong": "Kayıtlarda kullanılamayacak kadar uzun",
+    "place": {
+      "placeholder": "Bir yer arayın ya da yazın",
+      "empty": "Yer bulunamadı",
+      "error": "Yerler aranamadı. Yine de yeri yazabilirsiniz.",
+      "groupCustom": "Kendi yerleriniz",
+      "groupUnlocode": "UN/LOCODE konumları",
+      "use": "“{text}” kullan",
+      "kind": {
+        "icd": "İç konteyner deposu",
+        "cfs": "Konteyner yük istasyonu",
+        "terminal": "Özel terminal ya da iskele",
+        "warehouse": "Gümrük antreposu",
+        "border": "Kara sınır kapısı"
+      }
+    }
   },
   "chart": {
     "category": "Kategori",

@@ -423,7 +423,10 @@
     "create": "Thêm quy cách",
     "saved": "Đã lưu {name}",
     "created": "Đã thêm {name}",
-    "conflict": "Có người khác đã thay đổi quy cách này. Hãy đóng rồi mở lại để xem phiên bản của họ."
+    "conflict": "Có người khác đã thay đổi quy cách này. Hãy đóng rồi mở lại để xem phiên bản của họ.",
+    "fromType": "Sẽ điền từ {name} khi bạn lưu: {values}",
+    "fromTypeTare": "bì {value} kg",
+    "fromTypeSize": "kích thước {size} cm"
   },
   "plan": {
     "title": "Lập kế hoạch số lượng",

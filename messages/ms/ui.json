@@ -379,7 +379,28 @@
       "viewer": "Pemerhati"
     },
     "record": "Rujukan atau nama",
-    "recordHint": "Taip rujukan seperti EXP-0418 atau nama"
+    "recordHint": "Taip rujukan seperti EXP-0418 atau nama",
+    "packageGroup": {
+      "standard": "Senarai standard",
+      "custom": "Jenis bungkusan anda"
+    },
+    "packageArchived": "Jenis bungkusan diarkibkan",
+    "packageTooLong": "Terlalu panjang untuk digunakan pada rekod",
+    "place": {
+      "placeholder": "Cari tempat, atau taip sendiri",
+      "empty": "Tiada tempat ditemui",
+      "error": "Carian tempat gagal. Anda masih boleh menaip tempat itu.",
+      "groupCustom": "Tempat anda",
+      "groupUnlocode": "Lokasi UN/LOCODE",
+      "use": "Guna \"{text}\"",
+      "kind": {
+        "icd": "Depoh kontena pedalaman",
+        "cfs": "Stesen kargo kontena",
+        "terminal": "Terminal atau jeti persendirian",
+        "warehouse": "Gudang berlesen",
+        "border": "Pos sempadan darat"
+      }
+    }
   },
   "chart": {
     "category": "Kategori",

@@ -423,7 +423,10 @@
     "create": "Ambalaj ekle",
     "saved": "{name} kaydedildi",
     "created": "{name} eklendi",
-    "conflict": "Bu ambalajı başka biri değiştirdi. Onların sürümünü görmek için kapatıp yeniden açın."
+    "conflict": "Bu ambalajı başka biri değiştirdi. Onların sürümünü görmek için kapatıp yeniden açın.",
+    "fromType": "Kaydederken {name} türünden doldurulur: {values}",
+    "fromTypeTare": "dara {value} kg",
+    "fromTypeSize": "boyut {size} cm"
   },
   "plan": {
     "title": "Miktar planla",

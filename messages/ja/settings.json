@@ -960,7 +960,9 @@
         "dimension_positive": "0より大きい数値を入力するか、空欄のままにしてください。",
         "country_required": "国を選択してください。",
         "place_kind_required": "場所の種類を選択してください。",
-        "nearest_port_format": "INNSAのように、港のUN/LOCODEを入力してください。"
+        "nearest_port_format": "INNSAのように、港のUN/LOCODEを入力してください。",
+        "package_code_format": "英大文字、数字、_、- を2〜8文字で入力してください。先頭は英字か数字にします。",
+        "package_code_too_long": "包装の種類のコードは8文字までです。"
       },
       "units": {
         "ownTitle": "独自の単位",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {まだありません} other {# 件の包装の種類}} · 包装明細書用の寸法と風袋重量付き",
         "add": "包装の種類を追加",
         "addConfirm": "包装の種類を追加",
-        "codeHelp": "英大文字または数字を2〜6文字。標準コードは使用できません。",
+        "codeHelp": "英大文字、数字、_、- を2〜8文字。標準コードは使用できません。",
         "codePlaceholder": "EPL",
         "namePlaceholder": "ユーロパレット（熱処理済）",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "UN/LOCODEの一覧を検索するには、2文字以上入力してください。",
         "noPort": "一致する港がありません。上の独自の場所として追加してください。"
       },
-      "showMore": "さらに {count} 件を表示"
+      "showMore": "さらに {count} 件を表示",
+      "inUseArchiveHint": "これらの記録が完了してからアーカイブするか、使用中のままにして新しい項目を追加してください。",
+      "inUseEdit": "{count, plural, one {{code} を使用している記録が # 件あるため、コードと換算は変更できません。代わりに新しい項目を追加してください。} other {{code} を使用している記録が # 件あるため、コードと換算は変更できません。代わりに新しい項目を追加してください。}}",
+      "inUseField": "記録で使用中です。代わりに新しい項目を追加してください。",
+      "tooLong": "長すぎるため記録では使えません"
     }
   },
   "fx": {

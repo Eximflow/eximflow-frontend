@@ -409,7 +409,10 @@
     "create": "Aggiungi imballaggio",
     "saved": "{name} salvato",
     "created": "{name} aggiunto",
-    "conflict": "Qualcun altro ha modificato questo imballaggio. Chiuda e riapra per vedere la sua versione."
+    "conflict": "Qualcun altro ha modificato questo imballaggio. Chiuda e riapra per vedere la sua versione.",
+    "fromType": "Compilato da {name} al salvataggio: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "dimensioni {size} cm"
   },
   "plan": {
     "title": "Pianifica una quantità",

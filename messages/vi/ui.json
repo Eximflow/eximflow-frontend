@@ -379,7 +379,28 @@
    "viewer": "Người xem"
   },
   "record": "Mã tham chiếu hoặc tên",
-  "recordHint": "Nhập mã tham chiếu như EXP-0418 hoặc một tên"
+  "recordHint": "Nhập mã tham chiếu như EXP-0418 hoặc một tên",
+  "packageGroup": {
+   "standard": "Chuẩn",
+   "custom": "Loại bao bì của bạn"
+  },
+  "packageArchived": "Loại bao bì đã lưu trữ",
+  "packageTooLong": "Quá dài để dùng trên bản ghi",
+  "place": {
+   "placeholder": "Tìm một địa điểm, hoặc tự nhập",
+   "empty": "Không tìm thấy địa điểm",
+   "error": "Không tìm được địa điểm. Bạn vẫn có thể tự nhập địa điểm.",
+   "groupCustom": "Địa điểm của bạn",
+   "groupUnlocode": "Địa điểm UN/LOCODE",
+   "use": "Dùng \"{text}\"",
+   "kind": {
+    "icd": "Cảng cạn (ICD)",
+    "cfs": "Trạm gom hàng container (CFS)",
+    "terminal": "Bến cảng tư nhân hoặc cầu tàu",
+    "warehouse": "Kho ngoại quan",
+    "border": "Cửa khẩu đường bộ"
+   }
+  }
  },
  "chart": {
   "category": "Danh mục",

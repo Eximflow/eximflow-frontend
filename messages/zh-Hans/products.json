@@ -423,7 +423,10 @@
     "create": "添加包装",
     "saved": "{name} 已保存",
     "created": "已添加 {name}",
-    "conflict": "他人已更改此包装。请关闭后重新打开以查看其版本。"
+    "conflict": "他人已更改此包装。请关闭后重新打开以查看其版本。",
+    "fromType": "保存时将根据{name}填入：{values}",
+    "fromTypeTare": "皮重 {value} kg",
+    "fromTypeSize": "尺寸 {size} cm"
   },
   "plan": {
     "title": "数量规划",
