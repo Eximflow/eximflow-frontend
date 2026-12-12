@@ -292,6 +292,8 @@
     "actionsFor": "Aktionen für {name}",
     "showArchived": "Archivierte anzeigen",
     "fromFact": "Aus einer gelernten Angabe",
+    "draftTooLong": "Länger als das Feld erlaubt ({max} Zeichen), daher nicht angehakt. Vor dem Speichern kürzen.",
+    "draftOverLimit": "Über dem Limit von {max}, daher nicht angehakt. Vor dem Speichern prüfen.",
     "hasRule": "hat eine Regel",
     "emptyTitle": "Keine Dokumentenregeln",
     "emptyBody": "Fügen Sie hinzu, was dieser Kunde braucht, zum Beispiel eine beglaubigte Ursprungsbescheinigung oder seinen Wortlaut auf der Rechnung.",

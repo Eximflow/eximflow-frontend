@@ -65,6 +65,7 @@ import type {
   ReissueRequest,
   ShipmentRequirements,
   SignedUrl,
+  TemplateLayoutSchema,
   TemplatePreviewRequest,
   TemplateVariant,
   TemplateVariantCreate,
@@ -210,6 +211,8 @@ export interface DocumentsApi {
   template(id: string, opts?: ReadOpts): Promise<DocumentTemplate>;
   /** list_builtin_templates: GET /document-templates/builtin */
   builtinTemplates(opts?: ReadOpts): Promise<BuiltinTemplate[]>;
+  /** get_template_layout_schema: GET /document-templates/layout-schema — what each designer block can print. */
+  templateLayoutSchema(opts?: ReadOpts): Promise<TemplateLayoutSchema>;
   /** create_template: POST /document-templates */
   createTemplate(body: DocumentTemplateCreate, opts?: WriteOpts): Promise<DocumentTemplate>;
   /** update_template: PATCH /document-templates/{id} (If-Match). */

@@ -704,7 +704,6 @@
     "titleFor": "Packing list · {ref}"
   },
   "ai": {
-    "readConfirmation": "Fill from confirmation",
     "readContainer": "Read release order",
     "readTicket": "Read weighbridge ticket",
     "readBlDraft": "Read BL draft",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Revise",
     "revised": "Packing list back to draft",
     "revisedBecause": "Revised: {reason}",
+    "draftRows": "Suggested by AI: {count, plural, one {# row} other {# rows}} added. Check each shipment line, then save.",
     "finalTitle": "Final · revision {revision}",
     "finalBody": "The packing list document was drafted from this version. Revise it with a reason to change it.",
     "newTitle": "A new packing list",

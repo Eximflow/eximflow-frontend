@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# aprobación} other {# aprobaciones}}",
       "overDay": "{count} esperan más de un día"
     },
-    "alerts": {
-      "title": "Alertas",
-      "empty": "No hay alertas"
-    },
     "rates": {
       "title": "Tipos de cambio usados",
       "line": "{currency} {rate} (a {date}, {basis})",

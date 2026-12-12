@@ -960,7 +960,9 @@
         "dimension_positive": "Nhập một số lớn hơn 0, hoặc để trống.",
         "country_required": "Chọn quốc gia.",
         "place_kind_required": "Chọn loại địa điểm.",
-        "nearest_port_format": "Dùng mã UN/LOCODE của cảng, như INNSA."
+        "nearest_port_format": "Dùng mã UN/LOCODE của cảng, như INNSA.",
+        "package_code_format": "Dùng 2 đến 8 chữ cái in hoa, chữ số, _ hoặc -, bắt đầu bằng chữ cái hoặc chữ số.",
+        "package_code_too_long": "Mã loại bao bì dài tối đa 8 ký tự."
       },
       "units": {
         "ownTitle": "Đơn vị của bạn",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {Chưa có} one {# loại bao bì} other {# loại bao bì}} · kèm kích thước và khối lượng rỗng cho phiếu đóng gói",
         "add": "Thêm loại bao bì",
         "addConfirm": "Thêm loại bao bì",
-        "codeHelp": "2 đến 6 chữ cái in hoa hoặc chữ số, không trùng mã chuẩn.",
+        "codeHelp": "2 đến 8 chữ cái in hoa, chữ số, _ hoặc -, không trùng mã chuẩn.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Pallet châu Âu, xử lý nhiệt",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "Nhập ít nhất hai chữ cái để tìm trong danh sách UN/LOCODE.",
         "noPort": "Không có cảng khớp. Hãy thêm nó như địa điểm riêng ở trên."
       },
-      "showMore": "Xem thêm {count}"
+      "showMore": "Xem thêm {count}",
+      "inUseArchiveHint": "Hãy lưu trữ sau khi các bản ghi đó hoàn tất, hoặc giữ nguyên và thêm một mục mới.",
+      "inUseEdit": "{count, plural, one {# bản ghi đang dùng {code}, nên không thể đổi mã và quy đổi của nó. Hãy thêm một mục mới.} other {# bản ghi đang dùng {code}, nên không thể đổi mã và quy đổi của nó. Hãy thêm một mục mới.}}",
+      "inUseField": "Đang được bản ghi sử dụng. Hãy thêm một mục mới.",
+      "tooLong": "Quá dài để dùng trên bản ghi"
     }
   },
   "fx": {
