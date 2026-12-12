@@ -227,7 +227,7 @@ function RefundStatusRow({ account: a, rule, canWrite, onRefund }: { account: Ba
       <span className={cn("inline-flex min-w-0 max-w-full items-start rounded-chip px-2 py-0.5 text-start text-[11.5px] font-semibold leading-4 [overflow-wrap:anywhere]", toneSoft[REFUND_TONE[status]])}>{label}</span>
       {(status === "validated" || status === "not_validated") && a.refund_account_checked_on && <span className="text-[12px] text-ink-4">{t("bank.refund.checkedOn")} <DateText value={a.refund_account_checked_on} /></span>}
       {canWrite && (
-        <Button variant="ghost" size="sm" onClick={onRefund} aria-label={t("bank.refund.actionFor", { name: a.label })}>
+        <Button variant="ghost" size="sm" onClick={onRefund} className="max-md:min-h-11" aria-label={t("bank.refund.actionFor", { name: a.label })}>
           {t("bank.refund.action")}
         </Button>
       )}

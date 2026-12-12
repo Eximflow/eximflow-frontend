@@ -50,10 +50,10 @@ export function RefundStatusDialog({ account, rule, onClose }: { account: BankAc
       description={rule.label}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="ghost" onClick={onClose} className="max-md:min-h-11">
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={submit} loading={save.isPending}>
+          <Button variant="primary" onClick={submit} loading={save.isPending} className="max-md:min-h-11">
             {t("bank.refund.save")}
           </Button>
         </>

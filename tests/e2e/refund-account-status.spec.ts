@@ -66,6 +66,8 @@ test.describe("Refund account status (SET-04, INC-04)", () => {
       expect(box.width).toBeGreaterThanOrEqual(width - 24);
       const save = (await dialog.getByRole("button", { name: "Save status", exact: true }).boundingBox())!;
       expect(save.height).toBeGreaterThanOrEqual(43.9);
+      const action = (await card.getByRole("button", { name: "Set refund status for HDFC current (INR)", exact: true }).boundingBox())!;
+      expect(action.height).toBeGreaterThanOrEqual(43.9);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   });
