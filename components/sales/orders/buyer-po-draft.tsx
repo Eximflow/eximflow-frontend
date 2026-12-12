@@ -18,7 +18,6 @@ import { createFormDraft, DRAFT_TEXT_MAX, skipFilled, toUiDraft, useDraftKindAva
 import { ApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
 import { useErrorText } from "@/lib/i18n/errors";
-import { usePermission } from "@/lib/permissions";
 import { BUYER_PO_PATHS } from "./draft-adapters";
 
 type Choice = "document" | "text";
@@ -35,9 +34,10 @@ export function useBuyerPoDraft({ subject, current, apply, outcome }: { subject:
   const errorText = useErrorText();
   const client = useQueryClient();
   const gate = useAiFeature("form_drafts");
-  const canWrite = usePermission("trade:write");
   const listed = useDraftKindAvailable("sales_order");
-  const available = gate.enabled && canWrite && listed;
+  // The kinds list alone says whether this role may draft a sales order (backend #879). A refusal hides the button for the rest of the dialog's life.
+  const [forbidden, setForbidden] = useState(false);
+  const available = gate.enabled && listed && !forbidden;
 
   const [sourceOpen, setSourceOpen] = useState(false);
   const [choice, setChoice] = useState<Choice>("document");
@@ -93,7 +93,11 @@ export function useBuyerPoDraft({ subject, current, apply, outcome }: { subject:
       const code = err instanceof ApiError ? err.code : undefined;
       const status = err instanceof ApiError ? err.status : 0;
       if (status === 503 && code === "draft_deferred") setError(ut("ai.draft.busy"));
-      else if (status === 403 || code === "ai_feature_disabled") {
+      else if (code === "draft_kind_forbidden") {
+        setError(errorText(err));
+        setForbidden(true);
+        void client.invalidateQueries({ queryKey: ["ai"] });
+      } else if (status === 403 || code === "ai_feature_disabled") {
         setSourceOpen(false);
         toast(errorText(err), { tone: "block" });
         void client.invalidateQueries({ queryKey: ["ai"] });
@@ -120,7 +124,7 @@ export function useBuyerPoDraft({ subject, current, apply, outcome }: { subject:
             <Button variant="secondary" onClick={() => setSourceOpen(false)} disabled={pending}>
               {ut("ai.draft.source.cancel")}
             </Button>
-            <Button variant="ai" disabled={!source()} loading={pending} onClick={() => void run()}>
+            <Button variant="ai" disabled={!source() || forbidden} loading={pending} onClick={() => void run()}>
               {pending ? <span className="ai-shimmer">{ut("ai.draft.drafting")}</span> : ut("ai.draft.source.submit")}
             </Button>
           </>

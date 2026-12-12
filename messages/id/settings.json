@@ -444,6 +444,34 @@
     "errors": {
       "bankParty": "Pilih mitra dengan peran Bank."
     },
+    "refund": {
+      "action": "Atur status pengembalian",
+      "actionFor": "Atur status pengembalian untuk {name}",
+      "title": "Status pengembalian {name}",
+      "status": "Status",
+      "option": {
+        "none": "Belum diatur",
+        "registered": "Terdaftar",
+        "validated": "Tervalidasi",
+        "not_validated": "Gagal validasi"
+      },
+      "chip": {
+        "none": "Belum diatur untuk {label}",
+        "registered": "Terdaftar, belum diperiksa",
+        "validated": "Tervalidasi",
+        "not_validated": "Gagal validasi"
+      },
+      "checkedOn": "Diperiksa pada",
+      "note": "Catatan",
+      "noteHint": "Maksimal 500 karakter.",
+      "whereToCheck": "Tempat memeriksa:",
+      "sources": "Sumber",
+      "unverified": "Belum dikonfirmasi oleh pakar",
+      "save": "Simpan status",
+      "saved": "Status pengembalian {name} disimpan",
+      "changed": "Rekening ini berubah. Muat ulang lalu coba lagi.",
+      "recheck": "Data {name} berubah. Periksa lagi status pengembaliannya."
+    },
     "tariffs": {
       "open": "Biaya bank yang disepakati",
       "openFor": "Biaya bank yang disepakati untuk {name}",

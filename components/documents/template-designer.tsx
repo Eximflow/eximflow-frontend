@@ -37,6 +37,7 @@ import {
   IconUndo,
 } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
+import { AiLabel } from "@/components/ai";
 import { useQueryClient } from "@tanstack/react-query";
 import { documentsKeys, useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
 import {
@@ -71,8 +72,11 @@ import {
   type LayoutIssue,
   type LayoutItem,
 } from "@/lib/api/documents/logic";
+import { FromSampleEntry } from "./from-sample-dialog"; // #238 template from a sample
 import { useLanguageName } from "./generate-dialog";
+import { SampleUnmappedPanel } from "./sample-unmapped-panel"; // #238
 import { HtmlSheet, useDocT, useErrorCopy, useTypeNames, type DocT } from "./shared";
+import { VariantDialog } from "./variant-dialog"; // #238 save as a buyer variant
 
 const DRAG_TYPE = "application/x-eximflow-block";
 
@@ -94,6 +98,7 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
   const cat = useMemo(() => (schema.data ? catalogueOf(schema.data) : null), [schema.data]);
   const typeBuiltins = (builtins.data ?? []).filter((b) => b.document_type_code === type);
   const lang = search.get("lang");
+  const sampleRun = search.get("sample_run"); // #238 a template drafted from a sample
   const builtin = typeBuiltins.find((b) => lang && baseLanguage(b.locale) === baseLanguage(lang)) ?? typeBuiltins.find((b) => b.locale === "en") ?? typeBuiltins[0] ?? null;
   const loading = templates.query.isLoading || (!cat && !schema.error) || (id ? !tpl.data && !tpl.error : !builtins.data && !builtins.error);
   const error = schema.error ?? tpl.error ?? (id ? null : builtins.error);
@@ -126,6 +131,8 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
           builtin={tpl.data ? null : builtin}
           standardSources={typeBuiltins.map((b) => b.source)}
           all={list}
+          builtins={typeBuiltins}
+          sampleRun={tpl.data ? sampleRun : null}
           backHref={backHref}
           subtitle={tpl.data ? tpl.data.name : builtin ? t("designer.standardSubtitle", { language: languageName(builtin.locale) }) : undefined}
         />
@@ -144,7 +151,7 @@ interface History {
   mergeKey: string | null;
 }
 
-type HistoryAction = { kind: "set"; layout: Layout; mergeKey?: string } | { kind: "undo" } | { kind: "redo" } | { kind: "reset"; layout: Layout | null };
+type HistoryAction = { kind: "set"; layout: Layout; mergeKey?: string } | { kind: "undo" } | { kind: "redo" } | { kind: "reset"; layout: Layout | null } | { kind: "insertItem"; blockId: string; item: LayoutItem }; // #238 insertItem: a value mapped from a sample, one undo step
 
 function historyReducer(h: History, a: HistoryAction): History {
   switch (a.kind) {
@@ -160,6 +167,15 @@ function historyReducer(h: History, a: HistoryAction): History {
       return { past: [...h.past, h.present], present: h.future[0], future: h.future.slice(1), mergeKey: null };
     case "reset":
       return { past: h.present && a.layout ? [...h.past, h.present] : [], present: a.layout, future: [], mergeKey: null };
+    case "insertItem": {
+      if (!h.present) return h;
+      const block = h.present.blocks.find((b) => b.id === a.blockId);
+      const items = block?.items ?? [];
+      if (!block || items.some((i) => i.key === a.item.key && i.on)) return h;
+      // A value the block lists but has switched off is switched on under the sample's wording; otherwise it is added at the end.
+      const next = items.some((i) => i.key === a.item.key) ? items.map((i) => (i.key === a.item.key ? a.item : i)) : [...items, a.item];
+      return { past: [...h.past.slice(-79), h.present], present: updateBlock(h.present, a.blockId, { items: next }), future: [], mergeKey: null };
+    }
   }
 }
 
@@ -174,6 +190,8 @@ function Designer({
   builtin,
   standardSources,
   all,
+  builtins,
+  sampleRun,
   backHref,
   subtitle,
 }: {
@@ -185,6 +203,10 @@ function Designer({
   /** The EximFlow standard sources of this type: a template still on one of them has no hand edits to lose. */
   standardSources: string[];
   all: DocumentTemplate[];
+  /** The EximFlow standards of this type (the buyer variant dialog lists them). */
+  builtins: BuiltinTemplate[];
+  /** The sample run this template was drafted from (`?sample_run=`), when it was. */
+  sampleRun: string | null;
   backHref: string;
   subtitle?: string;
 }) {
@@ -323,6 +345,35 @@ function Designer({
   const saveState: SaveState = busy ? { status: "saving" } : saveError ? { status: "error", retry: () => void save() } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : template ? { status: "saved", at: template.updated_at } : { status: "idle" };
   const previewHtml = preview.data && selected ? `${preview.data}<style>[data-block="${selected}"]{outline:2px solid var(--color-action);outline-offset:3px;border-radius:2px}</style>` : preview.data;
 
+  // #238 A template drafted from a sample is switched off until the person turns it on (here, or as a buyer variant).
+  const draftedFromSample = !!sampleRun && !!template && !template.is_active && !template.archived_at;
+  const [makeDefault, setMakeDefault] = useState(false);
+  const [variantOpen, setVariantOpen] = useState(false);
+  const [publishError, setPublishError] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
+  /** Someone else changed the template: read it again (the version it is turned on from) and clear the message. */
+  const reload = async () => {
+    if (!template) return;
+    await Promise.all([qc.invalidateQueries({ queryKey: documentsKeys.templates.detail(template.id) }), qc.invalidateQueries({ queryKey: documentsKeys.templates.all })]);
+    setStale(false);
+    setPublishError(null);
+  };
+  const turnOn = async () => {
+    if (!template || readOnly || dirty || update.isPending) return;
+    setPublishError(null);
+    setStale(false);
+    try {
+      await update.mutateAsync({ body: { is_active: true, ...(makeDefault ? { is_default: true } : {}) }, version: template.version });
+      toast(t("fromSample.publish.turnedOn", { name: template.name }), { tone: "ok" });
+    } catch (e) {
+      const conflict = isApiError(e) && e.status === 412;
+      setStale(conflict);
+      setPublishError(conflict ? t("fromSample.publish.conflict") : errorText(e));
+      // The newer version is read right away, so "Turn on" can go through from it once the person has looked.
+      if (conflict) void qc.invalidateQueries({ queryKey: documentsKeys.templates.detail(template.id) });
+    }
+  };
+
   const bar = (
     <FocusBar
       title={t("designer.title", { type: typeName(type) })}
@@ -350,6 +401,8 @@ function Designer({
       <>
         {bar}
         <StartChoice
+          type={type}
+          locale={locale}
           state={opened.state === "edited" ? "edited" : "none"}
           readOnly={readOnly}
           settingsHref={backHref}
@@ -384,6 +437,39 @@ function Designer({
   return (
     <>
       {bar}
+      {draftedFromSample && template && (
+        <div role="note" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
+          <span className="flex min-w-0 flex-1 basis-64 flex-col gap-0.5">
+            <AiLabel>{t("fromSample.banner.title")}</AiLabel>
+            <span>{t("fromSample.banner.body")}</span>
+          </span>
+          {!readOnly && (
+            <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <Checkbox checked={makeDefault} onChange={setMakeDefault} label={t("fromSample.publish.makeDefault", { language: languageName(locale) })} disabled={dirty || update.isPending} />
+              <Button size="sm" variant="primary" onClick={() => void turnOn()} loading={update.isPending} disabled={dirty || update.isPending} className="touch:h-11">
+                {t("fromSample.publish.turnOn")}
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => setVariantOpen(true)} disabled={dirty || update.isPending} className="touch:h-11">
+                {t("fromSample.publish.saveVariant")}
+              </Button>
+              {dirty && <span className="text-ink-4">{t("fromSample.publish.saveFirst")}</span>}
+            </span>
+          )}
+          {publishError && (
+            <span role="alert" className="flex basis-full flex-wrap items-center gap-2 text-block-ink">
+              {publishError}
+              {stale && (
+                <Button size="sm" variant="secondary" onClick={() => void reload()} className="touch:h-11">
+                  {t("fromSample.publish.reload")}
+                </Button>
+              )}
+            </span>
+          )}
+        </div>
+      )}
+      {sampleRun && template && (
+        <SampleUnmappedPanel runId={sampleRun} layout={layout} cat={cat} readOnly={readOnly} compact={!wide} onAdd={(blockId, item) => dispatch({ kind: "insertItem", blockId, item })} />
+      )}
       {readOnly && (
         <p role="note" className="m-0 flex items-center gap-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
           <IconLock size={13} className="shrink-0 text-ink-4" />
@@ -467,6 +553,7 @@ function Designer({
       >
         <p className="m-0 text-[13px] text-ink-3">{t("designer.unknown.confirmBody", { names: gone.map((g) => g.label).join(", ") })}</p>
       </ConfirmDialog>
+      {variantOpen && template && <VariantDialog type={type} variantId={null} templates={all} builtins={builtins} initialTemplateId={template.id} onClose={() => setVariantOpen(false)} />}
       <ConfirmDialog
         open={restart}
         onClose={() => setRestart(false)}
@@ -513,7 +600,7 @@ function RightColumn({ inspector, preview, hasBlock, className }: { inspector: R
 
 /* ---------------- start: a template with no layout in it ---------------- */
 
-function StartChoice({ state, readOnly, settingsHref, onOpenLayout, onStandard, source }: { state: "none" | "edited"; readOnly: boolean; settingsHref: string; onOpenLayout?: () => void; onStandard: () => void; source: string }) {
+function StartChoice({ type, locale, state, readOnly, settingsHref, onOpenLayout, onStandard, source }: { type: ComposeDocType; locale: string; state: "none" | "edited"; readOnly: boolean; settingsHref: string; onOpenLayout?: () => void; onStandard: () => void; source: string }) {
   const t = useDocT();
   const lines = source.split("\n").length;
   return (
@@ -537,6 +624,7 @@ function StartChoice({ state, readOnly, settingsHref, onOpenLayout, onStandard, 
               {t("designer.start.standard")}
             </Button>
           )}
+          {!readOnly && <FromSampleEntry type={type} locale={locale} className="justify-center touch:h-11" />}
           <ButtonLink href={settingsHref} variant="ghost" className="justify-center touch:h-11">
             {t("designer.start.keepSource")}
           </ButtonLink>

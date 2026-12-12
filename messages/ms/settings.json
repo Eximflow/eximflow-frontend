@@ -444,6 +444,34 @@
     "errors": {
       "bankParty": "Pilih rakan niaga yang mempunyai peranan Bank."
     },
+    "refund": {
+      "action": "Tetapkan status bayaran balik",
+      "actionFor": "Tetapkan status bayaran balik untuk {name}",
+      "title": "Status bayaran balik {name}",
+      "status": "Status",
+      "option": {
+        "none": "Belum disediakan",
+        "registered": "Berdaftar",
+        "validated": "Disahkan",
+        "not_validated": "Tidak disahkan"
+      },
+      "chip": {
+        "none": "Belum disediakan untuk {label}",
+        "registered": "Berdaftar, belum disemak",
+        "validated": "Disahkan",
+        "not_validated": "Tidak disahkan"
+      },
+      "checkedOn": "Disemak pada",
+      "note": "Nota",
+      "noteHint": "Sehingga 500 aksara.",
+      "whereToCheck": "Tempat menyemak:",
+      "sources": "Sumber",
+      "unverified": "Belum disahkan oleh pakar",
+      "save": "Simpan status",
+      "saved": "Status bayaran balik {name} disimpan",
+      "changed": "Akaun ini telah berubah. Muat semula dan cuba lagi.",
+      "recheck": "Butiran {name} telah berubah. Semak status bayaran balik sekali lagi."
+    },
     "tariffs": {
       "open": "Caj bank yang dipersetujui",
       "openFor": "Caj bank yang dipersetujui untuk {name}",

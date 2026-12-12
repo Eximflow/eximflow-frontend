@@ -319,7 +319,8 @@
       "declaration": "Aus der Ausfuhranmeldung (Shipping Bill) {ref}",
       "person": "Eingegeben",
       "replaceHint": "Wenn Sie einen Betrag eingeben, ersetzt er den Betrag aus der Ausfuhranmeldung (Shipping Bill) ({amount}); spätere Änderungen an der Ausfuhranmeldung aktualisieren ihn nicht."
-    }
+    },
+    "fixIt": "Beheben"
   },
   "scrip": {
     "title": "Scrips",
@@ -669,5 +670,11 @@
     },
     "unavailable": "Dieser Eintrag ist nicht mehr verfügbar.",
     "seeBankChase": "Nachfassen bei der Bank ansehen"
+  },
+  "refundBanner": {
+    "open": "Bankkonten öffnen",
+    "warn": "Für IGST-Erstattungen ist kein Bankkonto validiert. Der Zoll zahlt Erstattungen nur auf ein bei ICEGATE validiertes Konto.",
+    "blockTitle": "Ihr Erstattungskonto ist nicht validiert",
+    "blockBody": "Der Zoll kann IGST-Erstattungen nicht darauf auszahlen. Wo prüfen: {where}"
   }
 }

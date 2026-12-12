@@ -257,6 +257,7 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["challan", "challan, the dispatch note used as written"],
   ["notify", "Notify party, the shipping term used as written"],
   ["gstr", "GSTR-1, the Indian goods and services tax return form name (IGST refund check)"],
+  ["ıcegate", "ICEGATE, the Indian customs portal name (refund account status, #366)"],
   ["gstın", "GSTIN, the Indian goods and services tax registration number name (IGST refund check)"],
   ["json", "JSON, the file format name of the downloaded return (IGST refund check)"],
 ]);

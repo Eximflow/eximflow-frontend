@@ -65,6 +65,7 @@
       "useField": "採用建議的{label}",
       "busy": "目前擬稿服務繁忙。請於數分鐘後再試。",
       "unverifiedNote": "此內容由掃描圖像讀取，並未在文件文字中找到。使用前請與原始資料核對。",
+      "fromSourceNote": "從原始資料讀取的金額。儲存前請核對。",
       "missing": {
         "unsupported_fact": "已略去：內容提及的數字或連結不見於來源",
         "invalid_value": "已找到，但並非有效的數值",
@@ -81,7 +82,9 @@
         "ambiguous_date": "已略過：此日期有多種讀法",
         "no_shipment_line": "沒有相符的貨物項目：請自行選擇",
         "un_number_unknown": "危險品清單中找不到此 UN 編號",
-        "document_type_unknown": "無法識別文件類型"
+        "document_type_unknown": "無法識別文件類型",
+        "amount_not_in_quote": "來源中未註明此金額",
+        "currency_mismatch": "所用幣別與此表單不同"
       },
       "source": {
         "description": "請選擇擬稿的依據。只會填寫空白欄位，在你儲存表格前不會儲存任何內容。",

@@ -201,6 +201,8 @@ const LATIN_OK: [key: string, words: string[], reason: string][] = [
   ["documents.dispatch.awbHint.ups", ["Z"], "UPS tracking numbers start with 1Z"],
   ["documents.review.keysHint", ["J/K", "E"], "keyboard shortcut letters"],
   ["documents.templates.variantHint", ["standard"], "the stored variant name standard, quoted"],
+  ["documents.fromSample.dropHint", ["Word", "Excel"], "Word and Excel are the product names of the accepted file formats"],
+  ["documents.fromSample.errors.sample_format_unsupported", ["Word", "Excel"], "Word and Excel are the product names of the accepted file formats"],
   ["documents.templates.brand.letterheadHint", ["A4"], "A4 is the paper size name"],
   ["documents.templates.sourceHint", ["value", "for", "if"], "template syntax quoted as typed"],
   ["documents.designer.canvasKeys", ["Z"], "the ⌘Z undo shortcut"],

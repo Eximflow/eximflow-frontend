@@ -277,6 +277,8 @@ const LOANWORD_KEYED = new Map<string, Map<string, string>>([
   ["documents.editor.fields.notify", new Map<string, string>([["notify", "Notify party, a shipping term used as written"]])],
   ["documents.errors.shipping_bill_required", new Map<string, string>([["shipping", "India-only document name kept, TRANSLATION_GUIDE §7"], ["bill", "India-only document name kept, TRANSLATION_GUIDE §7"]])],
   ["documents.templates.sourceHint", new Map<string, string>([["value", "value, the template variable name shown as code"]])],
+  ["documents.fromSample.dropHint", new Map<string, string>([["docx", "file extension of the accepted Word file, shown as written"], ["xlsx", "file extension of the accepted Excel file, shown as written"]])],
+  ["documents.fromSample.errors.sample_format_unsupported", new Map<string, string>([["docx", "file extension of the accepted Word file, shown as written"], ["xlsx", "file extension of the accepted Excel file, shown as written"]])],
   ["print.doc.label.notify", new Map<string, string>([["notify", "Notify party, a shipping term used as written"]])],
   ["print.doc.scope.collect", new Map<string, string>([["export", "export, a trade term spelled the same way in Turkish"]])],
   ["print.doc.si.bl.seaway", new Map<string, string>([["waybill", "sea waybill, a shipping document term used as written"]])],

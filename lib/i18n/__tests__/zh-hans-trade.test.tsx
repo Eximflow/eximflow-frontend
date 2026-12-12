@@ -96,6 +96,8 @@ const TOKEN_ALLOW = new Set<string>([
   "SGS", "Intertek", "Bureau", "Veritas", "EmS", "Purser", "EximFlow",
   // IGST refund check (#355): the Indian return, tax registration, portal and file format names
   "GSTR", "GSTIN", "GST", "JSON",
+  // refund account status (#366): the Indian customs portal name
+  "ICEGATE",
 ]);
 
 /** Traditional-only characters. Part A's list, extended with the terms the trade files could otherwise slip into. */

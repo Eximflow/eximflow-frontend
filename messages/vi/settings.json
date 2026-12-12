@@ -444,6 +444,34 @@
     "errors": {
       "bankParty": "Chọn một đối tác có vai trò Ngân hàng."
     },
+    "refund": {
+      "action": "Đặt trạng thái hoàn thuế",
+      "actionFor": "Đặt trạng thái hoàn thuế cho {name}",
+      "title": "Trạng thái hoàn thuế của {name}",
+      "status": "Trạng thái",
+      "option": {
+        "none": "Chưa thiết lập",
+        "registered": "Đã đăng ký",
+        "validated": "Đã xác thực",
+        "not_validated": "Xác thực không thành công"
+      },
+      "chip": {
+        "none": "Chưa thiết lập cho {label}",
+        "registered": "Đã đăng ký, chưa kiểm tra",
+        "validated": "Đã xác thực",
+        "not_validated": "Xác thực không thành công"
+      },
+      "checkedOn": "Kiểm tra ngày",
+      "note": "Ghi chú",
+      "noteHint": "Tối đa 500 ký tự.",
+      "whereToCheck": "Nơi kiểm tra:",
+      "sources": "Nguồn",
+      "unverified": "Chưa được chuyên gia xác nhận",
+      "save": "Lưu trạng thái",
+      "saved": "Đã lưu trạng thái hoàn thuế của {name}",
+      "changed": "Tài khoản này đã thay đổi. Hãy tải lại và thử lại.",
+      "recheck": "Thông tin của {name} đã thay đổi. Hãy kiểm tra lại trạng thái hoàn thuế."
+    },
     "tariffs": {
       "open": "Phí ngân hàng đã thỏa thuận",
       "openFor": "Phí ngân hàng đã thỏa thuận của {name}",

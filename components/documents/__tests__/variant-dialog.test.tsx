@@ -75,4 +75,34 @@ describe("buyer variant dialog", () => {
     expect(screen.getAllByRole("button", { name: "Close" }).length).toBeGreaterThan(0);
     expect((screen.getByLabelText("Notes for your team") as HTMLTextAreaElement).disabled).toBe(true);
   });
+
+  it("initialTemplateId: a new variant starts on that template; without it, and for an existing variant, nothing changes", async () => {
+    setCurrentDemo("demo_owner");
+    const templates: DocumentTemplate[] = (await documentsApi.templates("CI")).items;
+    const builtins: BuiltinTemplate[] = await documentsApi.builtinTemplates();
+    const target = templates[templates.length - 1];
+    const shown = () => screen.getByRole("combobox", { name: "Starts from" }).textContent;
+    const mount = (props: { variantId: string | null; initialTemplateId?: string }) =>
+      render(
+        <Providers>
+          <Gate>
+            <VariantDialog type="CI" templates={templates} builtins={builtins} onClose={() => {}} {...props} />
+          </Gate>
+        </Providers>,
+      );
+    const plain = mount({ variantId: null });
+    await screen.findByText(/Documents generated for this buyer follow these choices/);
+    expect(shown()).toContain("The default template");
+    plain.unmount();
+    const preset = mount({ variantId: null, initialTemplateId: target.id });
+    await screen.findByText(/Documents generated for this buyer follow these choices/);
+    expect(shown()).toContain(target.name);
+    preset.unmount();
+    // an existing variant keeps its own template whatever the prop says
+    const variant = (await documentsApi.variants("CI"))[0];
+    mount({ variantId: variant.id, initialTemplateId: target.id });
+    await screen.findByText(/Documents generated for this buyer follow these choices/);
+    const own = templates.find((x) => x.id === variant.template_id);
+    expect(shown()).toContain(own ? own.name : "The default template");
+  });
 });

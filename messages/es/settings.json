@@ -444,6 +444,34 @@
     "errors": {
       "bankParty": "Elige una contraparte con el rol Banco."
     },
+    "refund": {
+      "action": "Definir estado de reembolso",
+      "actionFor": "Definir el estado de reembolso de {name}",
+      "title": "Estado de reembolso de {name}",
+      "status": "Estado",
+      "option": {
+        "none": "Sin configurar",
+        "registered": "Registrada",
+        "validated": "Validada",
+        "not_validated": "No validada"
+      },
+      "chip": {
+        "none": "Sin configurar para {label}",
+        "registered": "Registrada, sin comprobar",
+        "validated": "Validada",
+        "not_validated": "No validada"
+      },
+      "checkedOn": "Comprobada el",
+      "note": "Nota",
+      "noteHint": "Hasta 500 caracteres.",
+      "whereToCheck": "Dónde comprobarlo:",
+      "sources": "Fuentes",
+      "unverified": "Aún no confirmado por un experto",
+      "save": "Guardar estado",
+      "saved": "Estado de reembolso de {name} guardado",
+      "changed": "Esta cuenta ha cambiado. Recarga e inténtalo de nuevo.",
+      "recheck": "Los datos de {name} han cambiado. Vuelve a comprobar su estado de reembolso."
+    },
     "tariffs": {
       "open": "Gastos bancarios acordados",
       "openFor": "Gastos bancarios acordados de {name}",

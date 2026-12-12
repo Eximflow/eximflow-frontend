@@ -3,6 +3,10 @@ import { act, actorCan, audit, checkIfMatch, checkIncludeArchived, diffOf, inval
 import type { BankAccountsApi } from "./api";
 import { bankAccountFixtures } from "./fixtures";
 import { last4, maskAccount, MASKED_FIELDS, normaliseBankValues, type BankAccount } from "./logic";
+// --- #366 refund account status
+import { dayKey } from "@/lib/dates";
+import { MOCK_REFUND_RULE, REFUND_COPY, REFUND_IDENTITY_FIELDS, ruleForAccount, type RefundAccountRule } from "./refund";
+// --- end #366
 
 export const bankAccountsTable = mockTable(bankAccountFixtures, "Bank account");
 
@@ -101,6 +105,8 @@ const baseMock: BankAccountsApi = {
       if (clean.is_default === false && row.is_default) next.is_default = false;
       next.version = row.version + 1;
       next.updated_at = nowIso();
+      // #366: changing the identifying details voids a checked refund status (server rule).
+      if ((row.refund_account_status === "validated" || row.refund_account_status === "not_validated") && REFUND_IDENTITY_FIELDS.some((f) => next[f] !== row[f])) next.refund_account_status = "registered";
       bankAccountsTable.put(next);
       const fields = Object.keys(clean);
       const pick = (r: BankAccount) => Object.fromEntries(fields.map((f) => [f, r[f as keyof BankAccount]]));
@@ -116,7 +122,43 @@ const baseMock: BankAccountsApi = {
       bankAccountsTable.put({ ...row, archived_at: nowIso(), is_default: false, version: row.version + 1, updated_at: nowIso() });
       audit({ subject_type: SUBJECT, subject_id: id, action: "delete", summary: `Archived bank account ${row.label}` });
     }),
+  // --- #366 refund account status: the server's rules (`refund_account_service.set_status`)
+  setRefundStatus: (id, body, ifMatch) =>
+    act(() => {
+      requirePermission("finance:write");
+      const row = bankAccountsTable.find(id);
+      checkIfMatch(row.version, ifMatch);
+      if ((body.note ?? "").length > 500) throw invalidField("note", "String should have at most 500 characters", "string_too_long");
+      const rules = mockRefundRules();
+      if (!rules.length) throw problem(422, REFUND_COPY.notInPack, { code: "refund_account_not_in_pack" });
+      if (body.status !== "none" && !ruleForAccount(rules, row)) {
+        const first = rules[0];
+        throw invalidField("status", REFUND_COPY.currency(first.currency ?? row.currency, first.label, row.currency), "refund_account_currency");
+      }
+      const today = dayKey(Date.now());
+      if (body.checked_on && body.checked_on > today) throw invalidField("checked_on", REFUND_COPY.checkedOn(today), "refund_account_checked_on");
+      const after = { refund_account_status: body.status, refund_account_checked_on: body.checked_on ?? null, refund_account_note: body.note ?? null };
+      if (row.refund_account_status === after.refund_account_status && (row.refund_account_checked_on ?? null) === after.refund_account_checked_on && (row.refund_account_note ?? null) === after.refund_account_note) return view(row);
+      const next: BankAccount = { ...row, ...after, version: row.version + 1, updated_at: nowIso() };
+      bankAccountsTable.put(next);
+      audit({ subject_type: SUBJECT, subject_id: id, action: "update", summary: `Refund status of ${row.label} set to ${body.status.replace("_", " ")}` });
+      return view(next);
+    }),
+  async refundRules() {
+    return respond(mockRefundRules());
+  },
+  // --- end #366
 };
+
+// --- #366 the synthetic India rule; a test can swap it (`setMockRefundRules([])` = a country without the rule)
+let refundRules: RefundAccountRule[] = [MOCK_REFUND_RULE];
+export function setMockRefundRules(rules: RefundAccountRule[] | null): void {
+  refundRules = rules ?? [MOCK_REFUND_RULE];
+}
+function mockRefundRules(): RefundAccountRule[] {
+  return refundRules.map((r) => ({ ...r, sources: [...r.sources] }));
+}
+// --- end #366
 
 // --- #367 bank advice chase
 type Looked = { found: { archived_at?: string | null; roles: readonly string[] } | null };
@@ -157,6 +199,10 @@ export const bankAccountsMock: BankAccountsApi = {
 
 /** Serve the generated operations in mock mode too (`useOp("list_bank_accounts")`, pickers in other modules). */
 export function registerBankAccountsMockOps(): void {
+  // #366
+  defineMockOp("set_bank_account_refund_status", ({ path, body, ifMatch }) => bankAccountsMock.setRefundStatus(path!.bank_account_id, body!, ifMatch ?? ""));
+  defineMockOp("list_refund_account_rules", () => bankAccountsMock.refundRules());
+  // end #366
   defineMockOp("list_bank_accounts", ({ query }) => bankAccountsMock.list(query));
   defineMockOp("get_bank_account", ({ path }) => bankAccountsMock.get(path!.bank_account_id));
   defineMockOp("create_bank_account", ({ body }) => bankAccountsMock.create(body!));

@@ -14,6 +14,7 @@ import { packTerm } from "@/lib/packs";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { Amount, IncentiveTabs, TableMoney, StatusPill, inValues, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useUrlFlag, useWorkspaceDay, useFittedColumns } from "../shared";
+import { BlockerFixLink } from "./blocker-fix"; // #366
 import { NewClaimDialog, UpdateClaimDialog, ClaimSource, claimTone } from "./claim-dialogs";
 
 const STATUSES: IncentiveStatus[] = ["eligible", "blocked", "claimed", "sanctioned", "received", "rejected", "expired"];
@@ -153,6 +154,7 @@ function Claims() {
             <span title={r.blockers.map((x) => x.message).join("\n")} className="flex min-w-0 items-center gap-1.5 text-[12.5px] text-block-ink">
               <IconAlert size={13} className="shrink-0" />
               <span className="truncate">{r.blockers[0].message}</span>
+              <BlockerFixLink claim={r} blocker={r.blockers[0]} className="shrink-0" /> {/* #366 */}
               {r.blockers.length > 1 && <span className="shrink-0 text-[11.5px] text-ink-4">{t("incentive.moreBlockers", { count: r.blockers.length - 1 })}</span>}
             </span>
           ),

@@ -444,6 +444,34 @@
     "errors": {
       "bankParty": "「銀行」の役割を持つ取引先を選んでください。"
     },
+    "refund": {
+      "action": "還付ステータスを設定",
+      "actionFor": "{name}の還付ステータスを設定",
+      "title": "{name}の還付ステータス",
+      "status": "ステータス",
+      "option": {
+        "none": "未設定",
+        "registered": "登録済み",
+        "validated": "検証済み",
+        "not_validated": "検証不可"
+      },
+      "chip": {
+        "none": "{label}は未設定",
+        "registered": "登録済み(未確認)",
+        "validated": "検証済み",
+        "not_validated": "検証不可"
+      },
+      "checkedOn": "確認日",
+      "note": "メモ",
+      "noteHint": "500文字まで。",
+      "whereToCheck": "確認先:",
+      "sources": "出典",
+      "unverified": "専門家による確認はまだです",
+      "save": "ステータスを保存",
+      "saved": "{name}の還付ステータスを保存しました",
+      "changed": "この口座は変更されました。再読み込みしてもう一度お試しください。",
+      "recheck": "{name}の情報が変更されました。還付ステータスをもう一度確認してください。"
+    },
     "tariffs": {
       "open": "合意済みの銀行手数料",
       "openFor": "{name}の合意済み銀行手数料",
