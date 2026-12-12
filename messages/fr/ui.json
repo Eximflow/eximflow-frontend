@@ -72,7 +72,11 @@
         "no_list_price": "Aucun tarif ne s’applique",
         "tax_id_invalid": "Trouvé, mais il échoue au contrôle d’enregistrement",
         "supplier_required": "Aucun fournisseur choisi pour l’instant",
-        "no_cost_price": "Aucun prix de revient sur la commande client"
+        "no_cost_price": "Aucun prix de revient sur la commande client",
+        "no_valid_hs_code": "Aucun code SH valide trouvé",
+        "hs_suggest_unavailable": "Suggestion de code SH indisponible pour le moment",
+        "registration_type_unknown": "Type d’enregistrement non reconnu pour ce pays",
+        "registration_invalid": "Trouvé, mais le numéro échoue au contrôle du pays"
       },
       "source": {
         "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",
