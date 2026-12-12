@@ -241,7 +241,7 @@ test.describe("audit flows", () => {
     // The new check is on the QC tab; open it, complete it, and accept it with a reason.
     await page.getByRole("tab", { name: /^QC/ }).click();
     await page.getByRole("button", { name: "Open", exact: true }).filter({ visible: true }).first().click();
-    const record = page.getByRole("dialog").filter({ hasText: "In progress" });
+    const record = page.getByRole("dialog").last();
     await expect(record.getByText("Out of specification")).toBeVisible();
     await record.getByRole("button", { name: "Complete inspection" }).click();
     await expect(record.getByText("Decision on the goods").first()).toBeVisible();

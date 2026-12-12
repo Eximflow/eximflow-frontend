@@ -218,11 +218,11 @@ function inspection(n: number, o: { lot: LotDetail; entered: Record<string, stri
   });
 }
 
-/** Two checks: the IPA lot passed and was accepted; the acetic acid lot failed on assay and is held for a retest. */
+/** Two checks: the pepper lot passed and was accepted; the acetic acid lot failed on assay and is held for a retest. */
 export function inspectionFixtures(): Inspection[] {
   const lots = lotFixtures();
   return [
-    inspection(1, { lot: lots[0], ageDays: 20, agency: "Coastal Inspection Services", disposition: "accepted", entered: { Appearance: "Clear, colourless liquid", "Purity (GC)": "99.94", Water: "0.04", Colour: "5", "Density at 20 °C": "0.7858" } }),
+    inspection(1, { lot: lots[1], ageDays: 20, agency: "Coastal Inspection Services", disposition: "accepted", entered: { "Bulk density": "560", Moisture: "10.5", "Light berries": "1.2" } }),
     inspection(2, { lot: lots[4], ageDays: 25, agency: "In-house lab", disposition: "on_hold", reason: "Retest after filtration", entered: { Assay: "99.5", "Freezing point": "16.4" } }),
   ];
 }

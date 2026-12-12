@@ -33,9 +33,9 @@ beforeEach(() => {
 
 describe("QC-01 mock: the backend judges", () => {
   it("lists a lot's inspections as summaries with the backend's outcome label", async () => {
-    const page = await api.inspections({ lot_id: lotId(1) });
+    const page = await api.inspections({ lot_id: lotId(2) });
     expect(page.items).toHaveLength(1);
-    expect(page.items[0]).toMatchObject({ status: "completed", outcome: "pass", outcome_label: "Passed", disposition: "accepted", counts: { parameters: 5, passed: 5, missing: 0 } });
+    expect(page.items[0]).toMatchObject({ status: "completed", outcome: "pass", outcome_label: "Passed", disposition: "accepted", counts: { parameters: 3, passed: 3, missing: 0 } });
     expect(page.items[0]).not.toHaveProperty("results");
     expect((await api.inspections({ outcome: "fail" })).items.map((i) => i.lot_id)).toEqual([lotId(5)]);
   });
