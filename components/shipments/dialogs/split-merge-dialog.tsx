@@ -12,7 +12,7 @@ import { cn } from "@/lib/cn";
 import { Callout, Checkbox, Dialog, NumberInput, QuantityText, Segmented, Textarea, useToast } from "@/components/ui";
 import { isApiError } from "@/lib/api/core/errors";
 import { shipmentsApi, shipmentsKeys, useMergeShipments, useShipmentList, useSplitShipment, type ShipmentRow } from "@/lib/api/shipments";
-import { cargoTotals, splitLine, validateMerge, validateSplit, type Issue } from "@/lib/api/shipments/logic";
+import { cargoTotals, splitLine, validateMerge, validateSplit, type Issue, type Mergeable } from "@/lib/api/shipments/logic";
 import { useLocale } from "@/lib/i18n";
 import { looseT, useShipT, type ShipT } from "../i18n";
 import { PhasePill } from "../parts/track-lanes";
@@ -129,7 +129,8 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
 
   const others = (candidates.items ?? []).filter((s) => s.id !== d.id);
   const chosen = others.filter((s) => mergeIds.includes(s.id));
-  const asMergeable = (s: ShipmentRow | typeof d) => ({ id: s.id, ref: s.ref, status: s.status, customer_id: s.customer_id, pol: s.pol, pod: s.pod, incoterm: "incoterm" in s ? s.incoterm : d.incoterm, trade_direction: s.trade_direction, mode: "mode" in s ? s.mode : d.mode, tracks: s.tracks, value_currency: s.value_currency });
+  // A list row has no consignee or Incoterm: those are left out and the server checks them.
+  const asMergeable = (s: ShipmentRow | typeof d): Mergeable => ({ id: s.id, ref: s.ref, status: s.status, customer_id: s.customer_id, entity_id: s.entity_id, trade_direction: s.trade_direction, tracks: s.tracks, value_currency: s.value_currency, ..."incoterm" in s ? { incoterm: s.incoterm, consignee_id: s.consignee_id, consignee_text: s.consignee_text } : {} });
   const mergeIssues = validateMerge(asMergeable(d), chosen.map(asMergeable), { reason });
   const mismatch = (s: ShipmentRow) => validateMerge(asMergeable(d), [asMergeable(s)], { reason: "x" }).filter((i) => i.code === "different" || i.code === "too_late" || i.code === "closed");
 

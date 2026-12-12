@@ -78,27 +78,90 @@ export function splitLine(line: ShipmentLine, quantity: string, packages?: numbe
 
 /* ---------------- merge ---------------- */
 
-type Mergeable = Pick<Shipment, "id" | "ref" | "status" | "customer_id" | "pol" | "pod" | "incoterm" | "trade_direction" | "mode" | "tracks" | "value_currency">;
+/** Ops states a merge target may be in (the backend's `MERGE_TARGET_OPS`: the same as a split source). */
+export const MERGE_TARGET_OPS = SPLITTABLE_OPS;
+/** Ops states a merge source may be in (the backend's `MERGE_SOURCE_OPS`): it must still be in planning. */
+export const MERGE_SOURCE_OPS = new Set(["planning"]);
+/** Fields that must agree for shipments to merge, in the order the backend reports them (`MERGE_FIELDS`). */
+export const MERGE_FIELDS = ["customer", "consignee", "trade_direction", "currency", "incoterm", "entity"] as const;
+export type MergeField = (typeof MERGE_FIELDS)[number];
 
+/**
+ * What a merge compares. A list row doesn't carry the consignee or the Incoterm, so those can be left out
+ * (undefined = not known here, the server decides); a value of null is a known "none".
+ */
+export type Mergeable = Pick<Shipment, "id" | "ref" | "status" | "customer_id" | "trade_direction" | "tracks"> & {
+  entity_id?: string | null;
+  incoterm?: string;
+  consignee_id?: string | null;
+  consignee_text?: string | null;
+  /** The currency of the shipment's valued lines; when absent the header's `value_currency` is used. */
+  currency?: string | null;
+  value_currency?: string | null;
+};
+
+/** The backend's `consignee_label`: the consignee party, else its free text with case and spacing ignored. */
+export function consigneeLabel(s: Pick<Mergeable, "consignee_id" | "consignee_text">): string | null | undefined {
+  if (s.consignee_id === undefined && s.consignee_text === undefined) return undefined;
+  if (s.consignee_id) return `party:${s.consignee_id}`;
+  const folded = (s.consignee_text ?? "").split(/\s+/).filter(Boolean).join(" ").toLowerCase();
+  return folded || null;
+}
+
+const currencyOf = (s: Mergeable) => (s.currency !== undefined ? s.currency : (s.value_currency ?? null));
+
+/** The backend's `merge_source_ok`: still open and in planning. */
+export const mergeSourceOk = (s: Pick<Mergeable, "status" | "tracks">) => !terminal(s) && MERGE_SOURCE_OPS.has(s.tracks.ops.state);
+
+/**
+ * The backend's `incompatible_fields`. Every field but currency is compared between the target and each source;
+ * currency is compared across all of them together (one merged shipment carries one currency, so two sources in
+ * different currencies clash even when the target has no value yet). A field either side doesn't know is skipped.
+ */
+export function mergeIncompatibleFields(into: Mergeable, from: readonly Mergeable[]): MergeField[] {
+  const found = new Set<MergeField>();
+  const key = (name: Exclude<MergeField, "currency">, s: Mergeable) =>
+    name === "customer" ? s.customer_id : name === "consignee" ? consigneeLabel(s) : name === "trade_direction" ? s.trade_direction : name === "incoterm" ? s.incoterm : s.entity_id;
+  for (const src of from) {
+    for (const name of MERGE_FIELDS) {
+      if (name === "currency") continue;
+      const a = key(name, into);
+      const b = key(name, src);
+      if (a !== undefined && b !== undefined && a !== b) found.add(name);
+    }
+  }
+  const currencies = new Set([into, ...from].map(currencyOf).filter((c): c is string => !!c));
+  if (currencies.size > 1) found.add("currency");
+  return MERGE_FIELDS.filter((f) => found.has(f));
+}
+
+const FIELD_WORDS: Record<MergeField, string> = { customer: "customer", consignee: "consignee", trade_direction: "trade direction", currency: "currency", incoterm: "Incoterm", entity: "legal entity" };
+
+/**
+ * Merge guards, the backend's rules (`ShipmentCoordinator.merge`, `split_merge`): the target is open and still
+ * re-plannable (planning, booked or cargo ready); every source is open and in planning; customer, consignee,
+ * trade direction, currency, Incoterm and legal entity agree. Route and mode are not compared. What only the
+ * server can see (documents issued on the target, bookings, containers, documents, open tasks or licence
+ * drawdowns on a source) is left to its 409.
+ */
 export function validateMerge(into: Mergeable, from: readonly Mergeable[], req: Pick<ShipmentMergeRequest, "reason">): Issue[] {
   const issues: Issue[] = [];
   if (!from.length) issues.push({ field: "from_shipment_ids", code: "nothing", message: "Choose a shipment to merge in." });
   if (!req.reason?.trim()) issues.push({ field: "reason", code: "reason_required", message: "Give a reason for merging." });
-  for (const s of [into, ...from]) {
-    if (terminal(s)) issues.push({ field: "from_shipment_ids", code: "closed", message: `${s.ref} is closed or cancelled.` });
-    else if (!SPLITTABLE_OPS.has(s.tracks.ops.state)) issues.push({ field: "from_shipment_ids", code: "too_late", message: `${s.ref} has already gated in.` });
-  }
+  if (terminal(into)) issues.push({ field: "from_shipment_ids", code: "closed", message: `${into.ref} is closed or cancelled.` });
+  else if (!MERGE_TARGET_OPS.has(into.tracks.ops.state)) issues.push({ field: "from_shipment_ids", code: "too_late", message: `${into.ref} has already gated in.` });
   for (const s of from) {
     if (s.id === into.id) issues.push({ field: "from_shipment_ids", code: "same", message: "A shipment can't be merged into itself." });
-    const diffs: string[] = [];
-    if (s.customer_id !== into.customer_id) diffs.push("customer");
-    if (s.trade_direction !== into.trade_direction) diffs.push("direction");
-    if (s.mode !== into.mode) diffs.push("mode");
-    if ((s.pol ?? "") !== (into.pol ?? "") || (s.pod ?? "") !== (into.pod ?? "")) diffs.push("route");
-    if (s.incoterm !== into.incoterm) diffs.push("Incoterm");
-    if (s.value_currency && into.value_currency && s.value_currency !== into.value_currency) diffs.push("currency");
-    if (diffs.length) issues.push({ field: "from_shipment_ids", code: "different", message: `${s.ref} has a different ${diffs.join(", ")}.` });
+    else if (terminal(s)) issues.push({ field: "from_shipment_ids", code: "closed", message: `${s.ref} is closed or cancelled.` });
+    else if (!mergeSourceOk(s)) issues.push({ field: "from_shipment_ids", code: "too_late", message: `${s.ref} is past planning, so it can't be merged into another.` });
   }
+  const reported = new Set<MergeField>();
+  for (const s of from) {
+    const fields = mergeIncompatibleFields(into, [s]);
+    fields.forEach((f) => reported.add(f));
+    if (fields.length) issues.push({ field: "from_shipment_ids", code: "different", message: `${s.ref} has a different ${fields.map((f) => FIELD_WORDS[f]).join(", ")}.` });
+  }
+  if (mergeIncompatibleFields(into, from).includes("currency") && !reported.has("currency")) issues.push({ field: "from_shipment_ids", code: "different", message: "The shipments chosen are in different currencies." });
   return issues;
 }
 

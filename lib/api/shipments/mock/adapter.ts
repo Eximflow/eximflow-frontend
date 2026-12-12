@@ -38,6 +38,8 @@ import {
   validateLine,
   SPLITTABLE_OPS,
   validateMerge,
+  mergeIncompatibleFields,
+  mergeSourceOk,
   validateMilestone,
   validateShareLink,
   validateSplit,
@@ -1251,24 +1253,23 @@ export const mockShipmentsApi: ShipmentsApi = {
   merge: (body) => {
     const into = recordOf(body.into_shipment_id);
     const from = body.from_shipment_ids.map(recordOf);
-    const issues = validateMerge(into.row, from.map((f) => f.row), body);
-    if (issues.some((i) => i.code === "same")) invalid(issues.filter((i) => i.code === "same"));
+    // Currency is the one of the lines (the backend's `_merge_key`), else the header's.
+    const mergeable = (r: { row: Shipment; lines: readonly ShipmentLine[] }) => {
+      const currencies = new Set(r.lines.map((l) => l.value_currency).filter(Boolean));
+      return { ...r.row, currency: currencies.size === 1 ? [...currencies][0] : r.row.value_currency };
+    };
+    const issues = validateMerge(mergeable(into), from.map(mergeable), body);
+    // What the schema would refuse comes first (422), then the guards in the backend's order: target, sources, fields.
+    const asked = issues.filter((i) => i.code === "same" || i.code === "nothing" || i.code === "reason_required");
+    if (asked.length) invalid(asked);
     refuseGuard(into.row);
     for (const f of from) {
-      if (f.row.status === "closed" || f.row.status === "cancelled" || f.row.tracks.ops.state !== "planning") {
+      if (!mergeSourceOk(f.row)) {
         throw mockError(409, `${f.row.ref} is past planning or no longer open, so it can't be merged into another.`, { code: "merge_source_not_planning", shipment_id: f.row.id, status: f.row.status, ops_state: f.row.tracks.ops.state }, "Conflict");
       }
     }
-    const fields = ([
-      ["customer", (r: Shipment) => r.customer_id],
-      ["consignee", (r: Shipment) => r.consignee_id ?? r.consignee_text],
-      ["trade_direction", (r: Shipment) => r.trade_direction],
-      ["incoterm", (r: Shipment) => r.incoterm],
-    ] as const).filter(([, key]) => from.some((f) => key(f.row) !== key(into.row))).map(([name]) => name) as string[];
-    const currencies = new Set([into.row, ...from.map((f) => f.row)].map((r) => r.value_currency).filter(Boolean));
-    if (currencies.size > 1) fields.splice(3, 0, "currency");
+    const fields = mergeIncompatibleFields(mergeable(into), from.map(mergeable));
     if (fields.length) throw mockError(409, `These shipments can't be merged: their ${fields.join(", ")} differ.`, { code: "merge_incompatible", fields }, "Conflict");
-    if (issues.length) invalid(issues);
     checkVersion(into, body.into_version);
     mutateShipment(into.row.id, { event: "shipment.merged", label: `Merged ${from.map((f) => f.row.ref).join(", ")}`, payload: { from: body.from_shipment_ids } }, (rec) => {
       for (const f of from) for (const l of f.lines) rec.lines.push(copyLine(l, rec.row.id, rec.lines.length + 1));

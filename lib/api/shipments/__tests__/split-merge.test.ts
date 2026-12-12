@@ -97,4 +97,19 @@ describe("mock mode", () => {
     expect(res.merged).toEqual([{ id: first.id, ref: first.ref }]);
     await expect(shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [S2], reason: "x", into_version: second.version + 1 })).rejects.toMatchObject({ problem: { details: { code: "merge_source_not_planning" } } });
   });
+
+  it("merge_incompatible: the mock refuses a different consignee, entity or currency, but not a different route or mode", async () => {
+    const fails = async (p: Promise<unknown>) => (await p.then(() => null, (e: { problem: { details: Record<string, unknown> } }) => e)) as { problem: { details: Record<string, unknown> } };
+    const target = (await shipmentsApi.duplicate(S2, { copy_lines: true })).shipment;
+    const other = (await shipmentsApi.duplicate(S2, { copy_lines: true })).shipment;
+    // a different consignee (free text, spacing and case ignored when it is the same)
+    await shipmentsApi.update(other.id, { consignee_id: null, consignee_text: "Other Importer Ltd" }, { ifMatch: etagFor(other.version) });
+    await shipmentsApi.update(target.id, { consignee_id: null, consignee_text: "Acme GmbH" }, { ifMatch: etagFor(target.version) });
+    const fresh = await shipmentsApi.get(target.id);
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: target.id, from_shipment_ids: [other.id], reason: "x", into_version: fresh.version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: ["consignee"] });
+    // a different route and mode are allowed
+    await shipmentsApi.update(other.id, { consignee_text: " acme   gmbh ", pod: "NLRTM", mode: "air" }, { ifMatch: etagFor((await shipmentsApi.get(other.id)).version) });
+    const res = await shipmentsApi.merge({ into_shipment_id: target.id, from_shipment_ids: [other.id], reason: "Same buyer", into_version: fresh.version });
+    expect(res.merged).toEqual([{ id: other.id, ref: other.ref }]);
+  });
 });
