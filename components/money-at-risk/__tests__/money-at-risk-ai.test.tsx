@@ -121,7 +121,7 @@ describe("Money at risk: AI order and drafting", () => {
     const toast = await screen.findByText("Draft waiting in Approvals", { selector: "div.font-medium" });
     expect(toast.parentElement!.textContent).toContain("Suggested by AI");
     fireEvent.click(within(toast.closest("[role=status]") as HTMLElement).getByRole("button", { name: "Open" }));
-    const approvalId = (await moneyAtRiskMock.list(), nav.push.mock.calls[0][0] as string);
+    const approvalId = nav.push.mock.calls[0][0] as string;
     expect(approvalId).toMatch(/^\/approvals\?id=[0-9a-f-]{36}$/);
     // The row keeps a link to it, with the AI mark because the AI wrote it.
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -164,6 +164,49 @@ describe("Money at risk: AI order and drafting", () => {
     // No recipient suggested: the picker is empty and the button waits for a party.
     dialog = await open("scrip_expiring");
     expect(within(dialog).getByRole("button", { name: "Draft for approval" })).toBeDisabled();
+  });
+
+  it("ac2_contact_and_channel: only contacts with an address on the channel are offered; the party's preferred channel is the start", async () => {
+    renderWithProviders(<MoneyAtRiskScreen />);
+    // Rheinfeld has two contacts, both with email and none with WhatsApp.
+    let dialog = await open("lc_presentation_closing");
+    const contact = await within(dialog).findByRole("combobox", { name: /Contact/ });
+    await waitFor(() => expect(within(dialog).getByRole("tab", { name: "Email" })).toHaveAttribute("aria-selected", "true"));
+    fireEvent.click(contact);
+    expect(await screen.findByRole("option", { name: /Katrin Vogel/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("option", { name: /Jonas Brandt/ }));
+    submit(dialog);
+    await waitFor(() => expect(drafted).toHaveLength(1));
+    expect(drafted[0].body).toMatchObject({ party_id: "pty_rheinfeld", contact_id: "con_2", channel: "email" });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // Switching to WhatsApp clears the chosen contact and offers nobody (no contact has WhatsApp).
+    dialog = await open("lc_presentation_closing");
+    fireEvent.click(await within(dialog).findByRole("combobox", { name: /Contact/ }));
+    fireEvent.click(await screen.findByRole("option", { name: /Jonas Brandt/ }));
+    expect(within(dialog).getByRole("combobox", { name: /Contact/ })).toHaveTextContent("Jonas Brandt");
+    fireEvent.click(within(dialog).getByRole("tab", { name: "WhatsApp" }));
+    expect(within(dialog).getByRole("combobox", { name: /Contact/ })).toHaveTextContent("First contact with this channel");
+    fireEvent.click(within(dialog).getByRole("combobox", { name: /Contact/ }));
+    expect(screen.queryByRole("option", { name: /Katrin Vogel/ })).toBeNull();
+  });
+
+  it("ac2_preferred_channel: a party that prefers WhatsApp starts on WhatsApp, and a chosen contact without the address gets the contact wording", async () => {
+    renderWithProviders(<MoneyAtRiskScreen />);
+    const dialog = await open("forward_cover_unused"); // Noor Al Khaleej, prefers WhatsApp
+    await waitFor(() => expect(within(dialog).getByRole("tab", { name: "WhatsApp" })).toHaveAttribute("aria-selected", "true"));
+    submit(dialog);
+    await waitFor(() => expect(drafted).toHaveLength(1));
+    expect(drafted[0].body.channel).toBe("whatsapp");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // The server says no_contact for an explicit contact: the error names the contact, not the party.
+    const again = await open("lc_presentation_closing");
+    fireEvent.click(await within(again).findByRole("combobox", { name: /Contact/ }));
+    fireEvent.click(await screen.findByRole("option", { name: /Jonas Brandt/ }));
+    defineMockOp("draft_money_at_risk", () => {
+      throw problem(422, "No contact", { code: "no_contact" });
+    });
+    submit(again);
+    expect(await within(again).findByText("This contact has no Email address")).toBeInTheDocument();
   });
 
   it("ac3_draft_button_is_absent_without_finance_write", async () => {

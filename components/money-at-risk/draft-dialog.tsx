@@ -4,11 +4,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { isApiError, type ApiError } from "@/lib/api/core/errors";
-import { useContacts } from "@/lib/api/documents/records-hooks";
 import { moneyAtRiskKeys, type MoneyAtRiskDraftChannel, type MoneyAtRiskDraftResult, type MoneyAtRiskLine } from "@/lib/api/money-at-risk";
-import { useDraftMoneyAtRisk } from "@/lib/api/money-at-risk/hooks";
+import { useDraftMoneyAtRisk, useDraftRecipient } from "@/lib/api/money-at-risk/hooks";
 import { AiMark } from "@/components/ai/mark";
 import { Button, Dialog, PartyPicker, Segmented, Select, Textarea, useToast, type Option } from "@/components/ui";
 import { IconMail } from "@/components/ui/icons";
@@ -56,13 +55,22 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
   const draft = useDraftMoneyAtRisk();
   const [partyId, setPartyId] = useState(line.suggested_party_id ?? "");
   const [contactId, setContactId] = useState("");
-  const [channel, setChannel] = useState<MoneyAtRiskDraftChannel>("email");
+  // The channel starts on the party's preferred one (the backend's own default) until the person picks.
+  const [pickedChannel, setPickedChannel] = useState<MoneyAtRiskDraftChannel | null>(null);
+  const channelLabelId = useId();
   const [note, setNote] = useState("");
   const [errors, setErrors] = useState<{ party?: string; contact?: string; form?: string }>({});
-  const contacts = useContacts(partyId || null);
+  const recipient = useDraftRecipient(partyId || null);
+  const channel: MoneyAtRiskDraftChannel = pickedChannel ?? (recipient.data?.preferred_channel === "whatsapp" ? "whatsapp" : "email");
+  // Only the contacts that have an address on the chosen channel can be picked.
   const options = useMemo<Option[]>(
-    () => [{ value: "", label: t("ai.contactAny") }, ...(contacts.data ?? []).map((c) => ({ value: c.id, label: c.name, description: c.email ?? undefined }))],
-    [contacts.data, t],
+    () => [
+      { value: "", label: t("ai.contactAny") },
+      ...(recipient.data?.contacts ?? [])
+        .filter((c) => (channel === "email" ? c.email : c.whatsapp))
+        .map((c) => ({ value: c.id, label: c.name, description: (channel === "email" ? c.email : c.whatsapp) ?? undefined })),
+    ],
+    [recipient.data, channel, t],
   );
   const channelName = t(channel === "email" ? "ai.channelEmail" : "ai.channelWhatsapp");
 
@@ -88,7 +96,7 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
             onClose();
             toast(t("ai.noLongerAtRisk"), { tone: "warn" });
             void client.invalidateQueries({ queryKey: moneyAtRiskKeys.all });
-          } else if (e.code === "no_contact") setErrors({ contact: t("ai.noContact", { channel: channelName }) });
+          } else if (e.code === "no_contact") setErrors({ contact: t(contactId ? "ai.noContactAddress" : "ai.noContact", { channel: channelName }) });
           else if (e.code === "party_unavailable" || e.fieldErrors.party_id) setErrors({ party: t("ai.partyUnavailable") });
           else setErrors({ form: e.message || t("ai.failed") });
         },
@@ -130,6 +138,7 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
           value={partyId}
           onChange={(v) => {
             setPartyId(v);
+            setPickedChannel(null);
             setContactId("");
             setErrors({});
           }}
@@ -137,13 +146,16 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
           placeholder={t("ai.recipientPlaceholder")}
           error={errors.party}
         />
-        <div className="flex flex-col gap-1.5">
-          <span className="text-[13px] font-medium text-ink-2">{t("ai.channel")}</span>
+        <div role="group" aria-labelledby={channelLabelId} className="flex flex-col gap-1.5">
+          <span id={channelLabelId} className="text-[13px] font-medium text-ink-2">
+            {t("ai.channel")}
+          </span>
           <Segmented
             label={t("ai.channel")}
             value={channel}
             onChange={(c) => {
-              setChannel(c);
+              setPickedChannel(c);
+              setContactId("");
               setErrors((e) => ({ ...e, contact: undefined }));
             }}
             items={[
@@ -155,7 +167,7 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
         <Select label={t("ai.contact")} optional value={contactId} onChange={setContactId} options={options} disabled={!partyId} error={errors.contact} />
         <div className="flex flex-col gap-1">
           <Textarea label={t("ai.note")} optional value={note} onChange={setNote} rows={3} maxLength={NOTE_MAX} />
-          <span data-note-count="" className="self-end text-[12px] text-ink-4">
+          <span data-note-count="" className="self-end text-[12px] text-ink-3">
             {t("ai.noteCount", { count: note.length, max: NOTE_MAX })}
           </span>
         </div>

@@ -68,7 +68,7 @@ test.describe("money at risk: AI order and draft next step", () => {
     await row(page, "incentive_unclaimed").getByRole("button", { name: "Draft next step", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: "Draft the next step", exact: true })).toBeVisible();
-    await expect(dialog.getByText("nothing is sent until someone approves it", { exact: false })).toBeVisible();
+    await expect(dialog.getByText("EximFlow writes the message. It waits in Approvals and nothing is sent until someone approves it.", { exact: true })).toBeVisible();
     const submit = dialog.getByRole("button", { name: "Draft for approval", exact: true });
     await expect(submit).toBeEnabled();
     await expect(submit).toBeInViewport();
@@ -83,7 +83,7 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(dialog.getByText("24 of 500 characters", { exact: true })).toBeVisible();
     await submit.click();
     await expect(dialog).toBeHidden();
-    await expect(page.getByText("Draft waiting in Approvals", { exact: true }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.locator("[role=status]").getByText("Draft waiting in Approvals", { exact: true }).filter({ visible: true }).first()).toBeVisible();
     const made = row(page, "incentive_unclaimed").locator("[data-draft-made]");
     await expect(made.getByRole("link", { name: "Draft waiting in Approvals", exact: true })).toHaveAttribute("href", /^\/approvals\?id=[0-9a-f-]{36}$/);
     await expect(made.locator("[data-ai-mark]")).toBeVisible();
@@ -105,6 +105,33 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(dialog).toBeHidden();
     await row(page, "scrip_expiring").getByRole("button", { name: "Draft next step", exact: true }).click();
     await expect(page.getByRole("dialog").getByRole("button", { name: "Draft for approval", exact: true })).toBeDisabled();
+  });
+
+  test("contacts follow the channel: the party's preferred channel starts, a contact is picked, switching channel clears it", async ({ page }) => {
+    await page.goto("/money-at-risk");
+    await expect(rows(page)).toHaveCount(9);
+    // Noor Al Khaleej prefers WhatsApp.
+    await row(page, "forward_cover_unused").getByRole("button", { name: "Draft next step", exact: true }).click();
+    let dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveAttribute("aria-selected", "true");
+    await dialog.getByRole("combobox", { name: /Contact/ }).click();
+    await expect(page.getByRole("option", { name: /Omar Haddad/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    // Rheinfeld has two email contacts and no WhatsApp one.
+    await row(page, "lc_presentation_closing").getByRole("button", { name: "Draft next step", exact: true }).click();
+    dialog = page.getByRole("dialog");
+    await dialog.getByRole("combobox", { name: /Contact/ }).click();
+    await page.getByRole("option", { name: /Jonas Brandt/ }).click();
+    await expect(dialog.getByRole("combobox", { name: /Contact/ })).toContainText("Jonas Brandt");
+    await dialog.getByRole("tab", { name: "WhatsApp", exact: true }).click();
+    await expect(dialog.getByRole("combobox", { name: /Contact/ })).toContainText("First contact with this channel");
+    await dialog.getByRole("tab", { name: "Email", exact: true }).click();
+    await dialog.getByRole("combobox", { name: /Contact/ }).click();
+    await page.getByRole("option", { name: /Jonas Brandt/ }).click();
+    await dialog.getByRole("button", { name: "Draft for approval", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(row(page, "lc_presentation_closing").locator("[data-draft-made]")).toBeVisible();
   });
 
   test("a reader without finance:write sees the list and the AI's sentences but no Draft next step", async ({ page }) => {

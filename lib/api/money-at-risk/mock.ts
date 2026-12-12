@@ -5,11 +5,11 @@
  */
 import { defineMockOp } from "@/lib/api/core/ops";
 import { HOUR } from "@/lib/api/core/mock";
-import { mockAiFeatures } from "@/lib/api/me/mock";
-import { PICKER_CONTACTS, PICKER_PARTIES } from "@/lib/api/reference/fixtures";
+import { mockAiFeatures } from "@/lib/api/me/mock"; // #248
+import { PICKER_CONTACTS, PICKER_PARTIES, type ContactRead, type PartyRead } from "@/lib/api/reference/fixtures"; // #248
 import { act, nowIso, problem, requirePermission } from "@/lib/api/setup/mock-kit";
 import type { MoneyAtRiskApi } from "./api";
-import type { MoneyAtRiskDraftResult } from "./types";
+import type { MoneyAtRiskDraftResult } from "./types"; // #248
 import { moneyAtRiskFixture } from "./fixtures";
 
 let checkedAt: string | null = null;
@@ -18,7 +18,7 @@ const lastChecked = () => (checkedAt ??= new Date(Date.now() - 3 * HOUR).toISOSt
 /** Back to the first-load state (tests). */
 export function resetMoneyAtRiskMock(): void {
   checkedAt = null;
-  drafts.length = 0;
+  drafts.length = 0; // #248
 }
 
 // --- #248 (marked block): drafts made in this session (module state), newest last. Nothing is sent. ---
@@ -32,17 +32,22 @@ export interface MockDraft {
 }
 const drafts: MockDraft[] = [];
 /** The party's contacts in the demo; a party the demo has no contact rows for has one general email address. */
-function contactsOf(partyId: string): { id: string; email: string | null; whatsapp: string | null }[] {
+export function mockDraftContacts(partyId: string): ContactRead[] {
   const rows = PICKER_CONTACTS.filter((c) => c.party_id === partyId && !c.archived_at);
-  return rows.length ? rows : [{ id: `con_general_${partyId}`, email: `accounts@${partyId.replace(/^pty_/, "")}.example`, whatsapp: null }];
+  if (rows.length) return rows;
+  return [{ id: `con_general_${partyId}`, party_id: partyId, name: "Accounts", title: null, email: `accounts@${partyId.replace(/^pty_/, "")}.example`, phone: null, whatsapp: null, preferred_channel: "email", language: null, is_primary: true, notes: null, archived_at: null } as ContactRead];
+}
+/** What the draft dialog needs about the recipient: the party's preferred channel and its contacts. */
+export function mockDraftRecipient(partyId: string): { preferred_channel: PartyRead["preferred_channel"]; contacts: ContactRead[] } {
+  return { preferred_channel: PICKER_PARTIES.find((p) => p.id === partyId)?.preferred_channel ?? null, contacts: mockDraftContacts(partyId) };
 }
 export const mockMoneyAtRiskDrafts = (): readonly MockDraft[] => drafts;
 
 export const moneyAtRiskMock: MoneyAtRiskApi = {
-  list: ({ kinds = [], order } = {}) =>
+  list: ({ kinds = [], order } = {}) => // #248 (order)
     act(() => {
       requirePermission("finance:read");
-      return moneyAtRiskFixture(kinds, lastChecked(), order);
+      return moneyAtRiskFixture(kinds, lastChecked(), order); // #248
     }),
   refresh: (kinds = []) =>
     act(() => {
@@ -61,7 +66,7 @@ export const moneyAtRiskMock: MoneyAtRiskApi = {
       if (!party || party.archived_at) throw problem(422, "This party is not available.", { code: "party_unavailable" });
       const name = party.display_name ?? party.legal_name;
       const channel = body.channel ?? (party.preferred_channel === "whatsapp" ? "whatsapp" : "email");
-      const contact = contactsOf(party.id).filter((c) => (channel === "email" ? c.email : c.whatsapp) && (!body.contact_id || c.id === body.contact_id))[0];
+      const contact = mockDraftContacts(party.id).filter((c) => (channel === "email" ? c.email : c.whatsapp) && (!body.contact_id || c.id === body.contact_id))[0];
       if (!contact) throw problem(422, `${name} has no ${channel} contact.`, { code: "no_contact" });
       const line = moneyAtRiskFixture().items.find((i) => i.key === itemKey)!;
       const aiOn = mockAiFeatures().features.some((f) => f.key === "collections" && f.enabled);

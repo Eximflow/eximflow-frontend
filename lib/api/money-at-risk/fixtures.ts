@@ -4,13 +4,13 @@
  * so countdowns stay live. Rate arithmetic happens here, in the fixture, the way the server does it; the screen
  * never adds money.
  */
-import { DAY, HOUR } from "@/lib/api/core/mock";
+import { DAY, HOUR } from "@/lib/api/core/mock"; // #248 (HOUR)
 import type { Schema } from "@/lib/api/core/typed";
 import { dayKey } from "@/lib/dates";
 import { MONEY_AT_RISK_KINDS } from "./logic";
 type MoneyFigure = Schema<"MoneyFigure">;
 type FxRateUsed = Schema<"FxRateUsed">;
-import type { MoneyAtRisk, MoneyAtRiskBlock, MoneyAtRiskKind, MoneyAtRiskLine, MoneyAtRiskOrder, SuggestedActionCode } from "./types";
+import type { MoneyAtRisk, MoneyAtRiskBlock, MoneyAtRiskKind, MoneyAtRiskLine, MoneyAtRiskOrder, SuggestedActionCode } from "./types"; // #248 (MoneyAtRiskOrder)
 
 const USD_INR = 84.1;
 const dec = (n: number) => n.toFixed(4);
@@ -69,7 +69,7 @@ const AI_RANKING: readonly { n: number; rank: number; text: string }[] = [
   { n: 8, rank: 7, text: "Held since filing; a status request may release it." },
 ];
 /** Who the next step goes to (the picker's demo parties); items without one start with an empty recipient. */
-export const SUGGESTED_PARTY: Readonly<Record<number, string>> = { 1: "pty_atlas", 2: "pty_atlas", 4: "pty_coastal", 5: "pty_coastal", 9: "pty_coastal" };
+export const SUGGESTED_PARTY: Readonly<Record<number, string>> = { 1: "pty_atlas", 2: "pty_atlas", 4: "pty_coastal", 5: "pty_coastal", 6: "pty_noor", 7: "pty_rheinfeld", 9: "pty_coastal" };
 const AI_RUN_ID = "a1000000-0000-4000-8000-000000000248";
 
 const baseOf = (currency: string, amount: number): number | null => (currency === "INR" ? amount : currency === "USD" ? amount * USD_INR : null);
@@ -131,7 +131,7 @@ const RECOVERED = { currency: "INR", amount: "50000.0000", base_amount: "50000.0
  * Like the server: `kinds` filters the items, and `kinds[]`, `total`, `recovered` and `missing_rates` are all worked
  * out over the filtered items (an unselected kind comes back with count 0 and an empty total).
  */
-export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], generatedAt: string = new Date().toISOString(), order: MoneyAtRiskOrder = "default"): MoneyAtRisk {
+export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], generatedAt: string = new Date().toISOString(), order: MoneyAtRiskOrder = "default"): MoneyAtRisk { // #248 (order)
   const all = SEEDS.map(line).sort(byRisk);
   // --- #248 (marked block): `order=ai` puts the ranked items first by rank (stable: the others keep the default order).
   if (order === "ai") all.sort((a, b) => (a.ai_rank ?? 1e9) - (b.ai_rank ?? 1e9));
@@ -152,7 +152,7 @@ export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], gener
     }),
     items,
     truncated: false,
-    ai: { ranked_at: new Date(Date.parse(generatedAt) - HOUR).toISOString(), run_id: AI_RUN_ID, items_ranked: AI_RANKING.length },
+    ai: { ranked_at: new Date(Date.parse(generatedAt) - HOUR).toISOString(), run_id: AI_RUN_ID, items_ranked: AI_RANKING.length }, // #248
   };
 }
 

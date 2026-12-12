@@ -385,6 +385,7 @@
       "drafted": "승인에서 초안 대기 중",
       "openApprovals": "열기",
       "noContact": "이 거래처에는 {channel} 연락처가 없습니다",
+      "noContactAddress": "이 연락처에는 {channel} 주소가 없습니다",
       "partyUnavailable": "이 거래처는 초안에 사용할 수 없습니다. 다른 거래처를 선택하세요.",
       "noLongerAtRisk": "이 항목은 더 이상 위험하지 않습니다",
       "noPermission": "다음 단계 초안을 작성하려면 재무 기록을 편집할 권한이 필요합니다.",

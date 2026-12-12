@@ -1,4 +1,4 @@
-import type { MoneyAtRisk, MoneyAtRiskDraftBody, MoneyAtRiskDraftResult, MoneyAtRiskKind, MoneyAtRiskParams } from "./types";
+import type { MoneyAtRisk, MoneyAtRiskDraftBody, MoneyAtRiskDraftResult, MoneyAtRiskKind, MoneyAtRiskParams } from "./types"; // #248 (draft types)
 
 /**
  * Money at risk (HOM-04). `list` needs `finance:read`, `refresh` needs `finance:write` (403 otherwise). `kinds`
