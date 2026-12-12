@@ -996,7 +996,9 @@
       "notSaved": "Não salvo.",
       "changed": "Esta garantia foi alterada. Atualizamos; confira e tente de novo.",
       "expiresSoon": "{days, plural, =0 {Vence hoje} one {Vence em # dia} other {Vence em # dias}}",
-      "pastExpiry": "Esta garantia passou da data de validade."
+      "pastExpiry": "Esta garantia passou da data de validade.",
+      "edit": "Editar condições",
+      "editBlocked": "Só é possível editar garantias em rascunho ou ativas."
     },
     "event": {
       "kind": "Evento",
@@ -1029,6 +1031,13 @@
       "reason": "Motivo",
       "note": "Observação",
       "moved": "A garantia agora está {status}"
+    },
+    "edit": {
+      "title": "Editar condições",
+      "description": "Altere qualquer condição deste rascunho. As alterações valem quando você salvar.",
+      "descriptionActive": "O valor, a moeda e a data de emissão ficam fixos quando a garantia está ativa. Registre uma redução ou uma prorrogação para alterá-los.",
+      "save": "Salvar alterações",
+      "saved": "Garantia atualizada"
     }
   }
 }

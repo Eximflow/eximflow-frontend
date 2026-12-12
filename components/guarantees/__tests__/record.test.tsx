@@ -231,3 +231,120 @@ describe("GTE-01 create drawer maps server errors to fields (#146)", () => {
     expect(screen.queryByText(/Guarantee BG-/)).toBeNull();
   });
 });
+
+describe("GTE-02 edit a guarantee's terms (#429)", () => {
+  async function openEdit(ref: string) {
+    const user = userEvent.setup();
+    const id = await open(ref);
+    await screen.findAllByText(ref);
+    await user.click(screen.getAllByRole("button", { name: "Edit terms" })[0]!);
+    const dlg = await screen.findByRole("dialog", { name: "Edit terms" });
+    return { user, dlg, id };
+  }
+
+  it("ac1_a_draft_edits_amount_and_dates_and_sends_only_what_changed_with_if_match", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg, id } = await openEdit("BG-CUS-0001");
+    const amount = within(dlg).getByRole("textbox", { name: /Amount/ });
+    expect((amount as HTMLInputElement).disabled).toBe(false);
+    expect((within(dlg).getByLabelText(/Issue date/) as HTMLInputElement).disabled).toBe(false);
+    await user.clear(amount);
+    await user.type(amount, "300000");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-01-31");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(update).toHaveBeenCalled());
+    expect(update.mock.calls[0]![0]).toBe(id);
+    expect(update.mock.calls[0]![1]).toEqual({ amount: "300000", expiry_date: "2030-01-31" });
+    expect(update.mock.calls[0]![2]).toBe(1);
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit terms" })).toBeNull());
+    expect((await screen.findAllByText(/3,00,000/)).length).toBeGreaterThan(0);
+    expect(await screen.findByText("Guarantee updated")).toBeTruthy();
+  });
+
+  it("ac1_a_draft_can_change_its_linked_record", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    await user.click(within(dlg).getByRole("combobox", { name: /Secures/ }));
+    await user.click(await screen.findByRole("option", { name: "Letter of credit" }));
+    await user.click(within(dlg).getByRole("combobox", { name: /Linked record/ }));
+    await user.click(await screen.findByRole("option", { name: /GPB/ }));
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(update).toHaveBeenCalled());
+    const body = update.mock.calls[0]![1] as Record<string, unknown>;
+    expect(body.customs_declaration_id).toBeNull();
+    expect(body.lc_id).toBeTruthy();
+    expect(Object.keys(body).sort()).toEqual(["customs_declaration_id", "lc_id"]);
+  });
+
+  it("ac2_an_active_guarantee_keeps_amount_currency_and_issue_date_read_only", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg } = await openEdit("BG-ADV-0007");
+    expect((within(dlg).getByRole("textbox", { name: /Amount/ }) as HTMLInputElement).disabled).toBe(true);
+    expect((within(dlg).getByLabelText(/Issue date/) as HTMLInputElement).disabled).toBe(true);
+    expect(within(dlg).getByText(/fixed once a guarantee is active/)).toBeTruthy();
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2031-06-30");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(update).toHaveBeenCalled());
+    expect(update.mock.calls[0]![1]).toEqual({ expiry_date: "2031-06-30" });
+  });
+
+  it("ac1_a_server_field_error_lands_on_its_field_and_the_drawer_stays_open", async () => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(422, "expiry_before_issue", "The expiry date can't be before the issue date."));
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-02-01");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await within(dlg).findByText("The expiry date can't be before the issue date.")).toBeTruthy();
+    expect(screen.getByRole("dialog", { name: "Edit terms" })).toBeTruthy();
+  });
+
+  it("ac1_a_form_error_is_caught_before_any_request", async () => {
+    const update = vi.spyOn(guaranteesMock, "update");
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2020-01-01");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await within(dlg).findByText("The expiry date can't be before the issue date.")).toBeTruthy();
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it("ac3_a_412_conflict_refreshes_the_record_closes_the_drawer_and_says_so", async () => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(new ApiError({ title: "Precondition failed", status: 412, detail: "Someone changed this record after you loaded it." }));
+    const get = vi.spyOn(guaranteesMock, "get");
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-01-31");
+    const before = get.mock.calls.length;
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await screen.findByText(/This guarantee changed/)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Edit terms" })).toBeNull());
+    await waitFor(() => expect(get.mock.calls.length).toBeGreaterThan(before));
+  });
+
+  it("ac3_a_guarantee_that_is_no_longer_editable_is_a_conflict_notice_too", async () => {
+    vi.spyOn(guaranteesMock, "update").mockRejectedValueOnce(problem(409, "not_editable"));
+    const { user, dlg } = await openEdit("BG-CUS-0001");
+    const expiry = within(dlg).getByLabelText(/^Expiry date/);
+    await user.clear(expiry);
+    await user.type(expiry, "2030-01-31");
+    await user.click(within(dlg).getByRole("button", { name: "Save changes" }));
+    expect(await screen.findByText(/This guarantee changed/)).toBeTruthy();
+  });
+
+  it("ac1_other_statuses_cannot_be_edited_and_say_why", async () => {
+    await open("BG-PAY-0009");
+    await screen.findAllByText("BG-PAY-0009");
+    const btn = screen.getAllByRole("button", { name: "Edit terms" })[0]!;
+    expect((btn as HTMLButtonElement).disabled || btn.getAttribute("aria-disabled") === "true").toBe(true);
+    expect(btn.getAttribute("title")).toBe("Only draft and active guarantees can be edited.");
+    expect(screen.getByText("Only draft and active guarantees can be edited.")).toBeTruthy();
+  });
+
+});

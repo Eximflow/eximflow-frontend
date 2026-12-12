@@ -45,4 +45,25 @@ test.describe("bank guarantees", () => {
     await expect(cancel).toHaveCount(0);
     await expect(page.getByText("Cancelled").first()).toBeVisible();
   });
+
+  test("a draft's terms are edited and an active guarantee keeps its amount fixed", async ({ page }) => {
+    await page.goto("/guarantees");
+    await page.getByText("BG-CUS-0001").first().click();
+    await expect(page).toHaveURL(/\/guarantees\//);
+    await page.getByRole("button", { name: "Edit terms", exact: true }).filter({ visible: true }).first().click();
+    const drawer = page.getByRole("dialog", { name: "Edit terms", exact: true });
+    await expect(drawer.getByRole("textbox", { name: /Amount/ })).toBeEnabled();
+    const amount = drawer.getByRole("textbox", { name: /Amount/ });
+    await amount.fill("300000");
+    await drawer.getByRole("button", { name: "Save changes", exact: true }).click();
+    await expect(drawer).toHaveCount(0);
+    await expect(page.getByText(/3,00,000/).first()).toBeVisible();
+
+    await page.goto("/guarantees");
+    await page.getByText("BG-ADV-0007").first().click();
+    await page.getByRole("button", { name: "Edit terms", exact: true }).filter({ visible: true }).first().click();
+    const active = page.getByRole("dialog", { name: "Edit terms", exact: true });
+    await expect(active.getByRole("textbox", { name: /Amount/ })).toBeDisabled();
+    await expect(active.getByText(/fixed once a guarantee is active/)).toBeVisible();
+  });
 });

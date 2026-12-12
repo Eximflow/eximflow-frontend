@@ -1,6 +1,6 @@
 /** Bank guarantees: the backend's status machine and event rules (money_constants.py, bank_guarantee_service.py), the countdown tones and error-to-field mapping. Pure. */
 import type { Tone } from "@/lib/api/core/types";
-import type { BankGuarantee, GuaranteeDirection, GuaranteeEvent, GuaranteeEventKind, GuaranteeInstrument, GuaranteePurpose, GuaranteeRules, GuaranteeStatus, GuaranteeTransition, LinkKind } from "./types";
+import type { BankGuarantee, BankGuaranteeUpdate, GuaranteeDirection, GuaranteeEvent, GuaranteeEventKind, GuaranteeInstrument, GuaranteePurpose, GuaranteeRules, GuaranteeStatus, GuaranteeTransition, LinkKind } from "./types";
 
 export const GUARANTEE_DIRECTIONS: readonly GuaranteeDirection[] = ["issued", "received"];
 export const GUARANTEE_INSTRUMENTS: readonly GuaranteeInstrument[] = ["guarantee", "standby_lc"];
@@ -145,4 +145,44 @@ export function createIssues(d: CreateDraft): CreateIssue[] {
 /** The request body: at most one link id is set, whichever kind is chosen. */
 export function linkFields(kind: LinkKind | null, id: string): Partial<Record<LinkKind, string | null>> {
   return Object.fromEntries(LINK_KINDS.map((k) => [k, k === kind && id ? id : null])) as Partial<Record<LinkKind, string | null>>;
+}
+
+/** Where the edit form starts: the guarantee as recorded. */
+export function editDraftOf(g: BankGuarantee): CreateDraft {
+  const kind = linkKindOf(g);
+  return {
+    amount: g.amount,
+    currency: g.currency,
+    issue_date: g.issue_date,
+    expiry_date: g.expiry_date,
+    claim_period_end: g.claim_period_end ?? null,
+    applicant_id: g.applicant_id,
+    beneficiary_id: g.beneficiary_id,
+    issuing_bank_id: g.issuing_bank_id,
+    linkKind: kind,
+    linkId: kind ? (g[kind] as string) : "",
+  };
+}
+
+/**
+ * The PATCH body: only what changed ("only the fields sent change"). Once active the amount, currency and issue date are
+ * fixed, so they are never sent. A changed link sends the kinds that differ (the old one cleared with null).
+ */
+export function updateBody(g: BankGuarantee, d: CreateDraft): BankGuaranteeUpdate {
+  const body: BankGuaranteeUpdate = {};
+  const open = g.status === "draft";
+  if (open && Number(d.amount) !== Number(g.amount)) body.amount = d.amount;
+  if (open && d.currency !== g.currency) body.currency = d.currency;
+  if (open && d.issue_date && d.issue_date !== g.issue_date) body.issue_date = d.issue_date;
+  if (d.expiry_date && d.expiry_date !== g.expiry_date) body.expiry_date = d.expiry_date;
+  if (d.claim_period_end !== (g.claim_period_end ?? null)) body.claim_period_end = d.claim_period_end;
+  if (d.applicant_id !== g.applicant_id) body.applicant_id = d.applicant_id;
+  if (d.beneficiary_id !== g.beneficiary_id) body.beneficiary_id = d.beneficiary_id;
+  if (d.issuing_bank_id !== g.issuing_bank_id) body.issuing_bank_id = d.issuing_bank_id;
+  const links = linkFields(d.linkKind, d.linkId);
+  for (const k of LINK_KINDS) {
+    const next = links[k] ?? null;
+    if (next !== (g[k] ?? null)) body[k] = next;
+  }
+  return body;
 }
