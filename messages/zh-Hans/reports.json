@@ -697,11 +697,24 @@
       "failed": "发送失败"
     },
     "runs": "最近发送记录",
+    "runsMore": "显示更早的发送",
+    "viewApproval": "查看审批",
+    "runError": {
+      "creator_no_access": "设置此计划的人已无法打开此报表。",
+      "saved_view_unavailable": "已保存的视图已被删除。",
+      "report_unavailable": "此报表在工作区中已不可用。",
+      "too_many_rows": "报表行数过多，无法发送。请用已保存的视图缩小范围。",
+      "target_not_supported": "此内容无法按计划发送。",
+      "external_not_sent": "已发送给你的团队。公司外部收件人因审批已失效而被跳过。",
+      "render_failed": "无法生成文件，下次将重试。",
+      "unknown": "本次发送未完成。"
+    },
     "trigger": {
       "schedule": "按计划",
       "manual": "手动发送"
     },
     "sent": "已发送给{count, plural, other {# 人}}",
+    "skippedEmpty": "未发送：报表没有行。",
     "errors": {
       "nameRequired": "请为计划命名",
       "nameTooLong": "请缩短名称",
@@ -760,7 +773,7 @@
       "7": "周日"
     },
     "defaultView": "打开时的报表",
-    "editAndAsk": "编辑并重新申请",
+    "editAndAsk": "编辑计划",
     "help": "报表将以附件形式发送，并采用所选视图的筛选条件。",
     "insideOnly": "仅工作区内的人员会收到。",
     "listMeta": "按计划以邮件发送的报表及仪表板",
@@ -783,8 +796,8 @@
     "rejected": "计划已退回",
     "rejectedBanner": "已退回：{reason}",
     "removeRecipient": "移除{name}",
-    "reopens": "您添加了公司外部的地址。该计划需再次获批后方可发送。",
-    "restored": "计划已恢复。恢复前将保持暂停状态。",
+    "reopens": "此更改需要重新审批。审批通过前，计划不会发送。",
+    "restored": "已恢复计划。",
     "resumed": "计划已恢复",
     "saveForApproval": "保存并申请审批",
     "saved": "报表已加入定期发送",

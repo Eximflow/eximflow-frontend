@@ -697,11 +697,24 @@
       "failed": "Thất bại"
     },
     "runs": "Lần gửi gần đây",
+    "runsMore": "Hiện các lần gửi cũ hơn",
+    "viewApproval": "Xem phê duyệt",
+    "runError": {
+      "creator_no_access": "Người thiết lập lịch này không còn mở được báo cáo này nữa.",
+      "saved_view_unavailable": "Chế độ xem đã lưu đã bị xóa.",
+      "report_unavailable": "Báo cáo này không còn trong không gian làm việc.",
+      "too_many_rows": "Báo cáo có quá nhiều dòng để gửi. Hãy thu hẹp bằng một chế độ xem đã lưu.",
+      "target_not_supported": "Nội dung này không thể gửi theo lịch.",
+      "external_not_sent": "Đã gửi cho nhóm của bạn. Người nhận bên ngoài bị bỏ qua vì phê duyệt của họ không còn hiệu lực.",
+      "render_failed": "Không tạo được tệp. Lần sau sẽ thử lại.",
+      "unknown": "Lần gửi này chưa hoàn tất."
+    },
     "trigger": {
       "schedule": "Theo lịch",
       "manual": "Gửi bằng tay"
     },
     "sent": "Đã gửi cho {count, plural, one {# người} other {# người}}",
+    "skippedEmpty": "Không gửi gì: báo cáo không có dòng nào.",
     "errors": {
       "nameRequired": "Đặt tên",
       "nameTooLong": "Rút ngắn tên",
@@ -760,7 +773,7 @@
       "7": "CN"
     },
     "defaultView": "Báo cáo như khi mở",
-    "editAndAsk": "Sửa và xin phê duyệt lại",
+    "editAndAsk": "Sửa lịch gửi",
     "help": "Báo cáo được gửi dưới dạng tệp với bộ lọc của chế độ xem bạn chọn.",
     "insideOnly": "Chỉ người trong không gian làm việc của bạn nhận được.",
     "listMeta": "Báo cáo và bảng điều khiển được gửi qua email theo lịch",
@@ -783,8 +796,8 @@
     "rejected": "Đã từ chối lịch",
     "rejectedBanner": "Bị từ chối: {reason}",
     "removeRecipient": "Gỡ {name}",
-    "reopens": "Bạn đã thêm một địa chỉ ngoài công ty. Lịch sẽ chờ phê duyệt lại trước khi gửi.",
-    "restored": "Đã khôi phục lịch. Lịch tạm dừng cho đến khi bạn tiếp tục.",
+    "reopens": "Thay đổi này cần được phê duyệt lại. Lịch gửi chờ phê duyệt rồi mới gửi.",
+    "restored": "Đã khôi phục lịch gửi.",
     "resumed": "Đã tiếp tục lịch",
     "saveForApproval": "Lưu và xin phê duyệt",
     "saved": "Đã lên lịch báo cáo",

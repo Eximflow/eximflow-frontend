@@ -697,11 +697,24 @@
       "failed": "Non riuscito"
     },
     "runs": "Invii recenti",
+    "runsMore": "Mostra invii precedenti",
+    "viewApproval": "Vedi approvazione",
+    "runError": {
+      "creator_no_access": "La persona che ha impostato questo invio non può più aprire questo report.",
+      "saved_view_unavailable": "La vista salvata è stata rimossa.",
+      "report_unavailable": "Questo report non è più disponibile nell'area di lavoro.",
+      "too_many_rows": "Il report ha troppe righe per essere inviato. Restringilo con una vista salvata.",
+      "target_not_supported": "Questo non può essere inviato in modo pianificato.",
+      "external_not_sent": "Inviato al tuo team. I destinatari esterni sono stati esclusi perché la loro approvazione non è aggiornata.",
+      "render_failed": "Non è stato possibile creare il file. Si riproverà la prossima volta.",
+      "unknown": "Questo invio non è stato completato."
+    },
     "trigger": {
       "schedule": "Secondo pianificazione",
       "manual": "Inviato a mano"
     },
     "sent": "{count, plural, one {Inviato a # persona} other {Inviato a # persone}}",
+    "skippedEmpty": "Nulla inviato: il report non ha righe.",
     "errors": {
       "nameRequired": "Dia un nome",
       "nameTooLong": "Accorci il nome",
@@ -760,7 +773,7 @@
       "7": "Dom"
     },
     "defaultView": "Il report così come si apre",
-    "editAndAsk": "Modifica e chiedi di nuovo",
+    "editAndAsk": "Modifica pianificazione",
     "help": "Il report viene inviato come file con i filtri della vista scelta.",
     "insideOnly": "Lo riceveranno solo le persone del Suo spazio di lavoro.",
     "listMeta": "Report e dashboard inviati per e-mail secondo una pianificazione",
@@ -783,8 +796,8 @@
     "rejected": "Pianificazione respinta",
     "rejectedBanner": "Respinta: {reason}",
     "removeRecipient": "Rimuovi {name}",
-    "reopens": "Ha aggiunto un indirizzo esterno all'azienda. La pianificazione torna in attesa di approvazione prima dell'invio.",
-    "restored": "Pianificazione ripristinata. È in pausa finché non la riprende.",
+    "reopens": "Questa modifica richiede di nuovo un'approvazione. La pianificazione ne attende una prima di inviare.",
+    "restored": "Pianificazione ripristinata.",
     "resumed": "Pianificazione ripresa",
     "saveForApproval": "Salva e chiedi approvazione",
     "saved": "Report pianificato",

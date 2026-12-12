@@ -697,11 +697,24 @@
       "failed": "Fehlgeschlagen"
     },
     "runs": "Letzte Sendungen",
+    "runsMore": "Ältere Sendungen anzeigen",
+    "viewApproval": "Freigabe ansehen",
+    "runError": {
+      "creator_no_access": "Die Person, die dies eingerichtet hat, kann diesen Bericht nicht mehr öffnen.",
+      "saved_view_unavailable": "Die gespeicherte Ansicht wurde entfernt.",
+      "report_unavailable": "Dieser Bericht ist im Arbeitsbereich nicht mehr verfügbar.",
+      "too_many_rows": "Der Bericht hat zu viele Zeilen zum Senden. Grenzen Sie ihn mit einer gespeicherten Ansicht ein.",
+      "target_not_supported": "Dies kann nicht nach Zeitplan gesendet werden.",
+      "external_not_sent": "An Ihr Team gesendet. Externe Empfänger wurden ausgelassen, weil ihre Freigabe nicht aktuell ist.",
+      "render_failed": "Die Datei konnte nicht erstellt werden. Beim nächsten Mal wird es erneut versucht.",
+      "unknown": "Dieser Versand wurde nicht abgeschlossen."
+    },
     "trigger": {
       "schedule": "Laut Zeitplan",
       "manual": "Von Hand gesendet"
     },
     "sent": "Gesendet an {count, plural, one {# Person} other {# Personen}}",
+    "skippedEmpty": "Nichts gesendet: Der Bericht hat keine Zeilen.",
     "errors": {
       "nameRequired": "Benennen Sie ihn",
       "nameTooLong": "Halten Sie den Namen kürzer",
@@ -760,7 +773,7 @@
       "7": "So"
     },
     "defaultView": "Der Bericht, wie er sich öffnet",
-    "editAndAsk": "Bearbeiten und erneut anfragen",
+    "editAndAsk": "Zeitplan bearbeiten",
     "help": "Der Bericht wird als Datei mit den Filtern der gewählten Ansicht versendet.",
     "insideOnly": "Nur Personen in Ihrem Workspace erhalten ihn.",
     "listMeta": "Berichte und Dashboards, die nach Zeitplan per E-Mail versendet werden",
@@ -783,8 +796,8 @@
     "rejected": "Zeitplan abgelehnt",
     "rejectedBanner": "Abgelehnt: {reason}",
     "removeRecipient": "{name} entfernen",
-    "reopens": "Sie haben eine Adresse außerhalb des Unternehmens hinzugefügt. Der Zeitplan wartet vor dem Versand erneut auf eine Freigabe.",
-    "restored": "Zeitplan wiederhergestellt. Er ist pausiert, bis Sie ihn fortsetzen.",
+    "reopens": "Diese Änderung braucht erneut eine Freigabe. Der Zeitplan wartet darauf, bevor er sendet.",
+    "restored": "Zeitplan wiederhergestellt.",
     "resumed": "Zeitplan fortgesetzt",
     "saveForApproval": "Speichern und Freigabe anfordern",
     "saved": "Bericht geplant",
