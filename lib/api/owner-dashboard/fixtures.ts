@@ -8,6 +8,7 @@
  */
 import { DAY, fromNow } from "@/lib/api/core/mock";
 import { moneyAtRiskBlockFixture } from "@/lib/api/money-at-risk/fixtures";
+import { governmentOwedBlockFixture } from "@/lib/api/government-owed/fixtures"; // #354
 import { dayKey } from "@/lib/dates";
 import type { AtRiskShipment, DashboardPeriod, FxRateUsed, MoneyFigure, OwnerDashboard, OwnerProfit, ProceedsItem, ShipmentProfitRow } from "./types";
 
@@ -162,6 +163,8 @@ export function ownerDashboardFixture(period: DashboardPeriod = "month", visible
       { stage: "on_the_water", label: "On the water", count: 4, href: "/shipments?phase=in_transit" },
     ],
     money_at_risk: visible ? moneyAtRiskBlockFixture() : null,
+    // --- #354 owed by the government (marked block)
+    owed_by_government: visible ? governmentOwedBlockFixture() : null,
     attention: { total: 6, critical: 2, warning: 3, info: 1, assigned_to_me: 1, snoozed: 1, href: "/alerts" },
   };
   return data;
