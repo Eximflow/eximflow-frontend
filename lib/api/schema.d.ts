@@ -827,6 +827,49 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/approvals/{approval_id}/step-up": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * A short-lived link to decide this approval after re-verifying identity
+         * @description A one-time link (15 minutes) for this member; 409 `not_phone_eligible` for approvals that
+         *     are never decided from the phone (bank details, payments, filings, deletion).
+         */
+        post: operations["start_approval_step_up"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/approvals/{approval_id}/step-up/decide": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve or reject through a step-up link (second factor re-verified recently)
+         * @description 403 `phone_step_up_required` until the session's second factor is re-verified; 409
+         *     `phone_token_invalid` for an unknown, expired, used or someone else's link. Then the normal
+         *     approve or reject.
+         */
+        post: operations["decide_approval_step_up"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/audit": {
         parameters: {
             query?: never;
@@ -14223,6 +14266,133 @@ export interface paths {
         put?: never;
         /** Restore an archived task */
         post: operations["restore_task"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/calculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Work out a refund of unutilised tax credit, step by step
+         * @description Nothing is stored. The working cites the scheme's rule; `verified: false` until a tax
+         *     adviser confirms it.
+         */
+        post: operations["calculate_tax_refund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/claims": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Refund claims, reply due soonest first */
+        get: operations["list_tax_refund_claims"];
+        put?: never;
+        /**
+         * Record a refund claim with its calculated amount
+         * @description A draft with the working; the tax id must be a registration of the claim's entity.
+         */
+        post: operations["create_tax_refund_claim"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/claims/{claim_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A refund claim with its working and stages */
+        get: operations["get_tax_refund_claim"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit a refund claim (period and figures only while a draft)
+         * @description New figures or period recompute the working; once filed they are kept as filed (409
+         *     `tax_refund_filed`).
+         */
+        patch: operations["update_tax_refund_claim"];
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/claims/{claim_id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Record a stage of a refund claim
+         * @description Filed, acknowledged, deficiency memo, show-cause notice, reply, sanction, rejection,
+         *     payment or withdrawal; the status and amounts follow from the stages.
+         */
+        post: operations["record_tax_refund_event"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/claims/{claim_id}/events/{event_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Reverse the latest stage of a refund claim entered by mistake, with a reason
+         * @description The stage stays in the history with the reason; the claim comes back exactly as before
+         *     it.
+         */
+        delete: operations["reverse_tax_refund_event"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tax-refunds/schemes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Refund schemes for unutilised tax credit in your country pack
+         * @description The schemes in force today, with their inputs and the document of each stage; empty for a
+         *     pack that declares none.
+         */
+        get: operations["list_tax_refund_schemes"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -41926,6 +42096,13 @@ export interface components {
             /** Next Cursor */
             next_cursor?: string | null;
         };
+        /** Page[TaxRefundClaimRead] */
+        Page_TaxRefundClaimRead_: {
+            /** Items */
+            items: components["schemas"]["TaxRefundClaimRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
         /** Page[TaxReturnLineRead] */
         Page_TaxReturnLineRead_: {
             /** Items */
@@ -54279,6 +54456,35 @@ export interface components {
          */
         StepStatus: "pending" | "submitted" | "done" | "rejected";
         /**
+         * StepUpDecision
+         * @description Decide through a step-up link: the link's one-time token, and approve or reject.
+         */
+        StepUpDecision: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "approve" | "reject";
+            /** Reason */
+            reason?: string | null;
+            reason_code?: components["schemas"]["RejectReasonCode"] | null;
+            /** Token */
+            token: string;
+        };
+        /**
+         * StepUpLink
+         * @description A short-lived web link to decide one approval after re-verifying identity.
+         */
+        StepUpLink: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Url */
+            url: string;
+        };
+        /**
          * StockGroupBy
          * @enum {string}
          */
@@ -55407,6 +55613,304 @@ export interface components {
          * @enum {string}
          */
         TaxIdStatus: "verified" | "format_checked" | "unverified" | "invalid";
+        /** TaxRefundCalculate */
+        TaxRefundCalculate: {
+            /** Inputs */
+            inputs: {
+                [key: string]: number | string;
+            };
+            /** Scheme Code */
+            scheme_code: string;
+        };
+        /** TaxRefundCalculation */
+        TaxRefundCalculation: {
+            /** Claimable Amount */
+            claimable_amount: string;
+            /** Currency */
+            currency: string;
+            /** Form */
+            form: string;
+            /** Formula Amount */
+            formula_amount: string;
+            /** Legal Basis */
+            legal_basis: string;
+            /** Limited By */
+            limited_by: string | null;
+            /** Scheme Code */
+            scheme_code: string;
+            /** Scheme Name */
+            scheme_name: string;
+            /** Sources */
+            sources: string[];
+            /** Steps */
+            steps: components["schemas"]["TaxRefundStepRead"][];
+            /** Verified */
+            verified: boolean;
+            /** Verify */
+            verify: string | null;
+            /** Warnings */
+            warnings: components["schemas"]["TaxRefundWarning"][];
+        };
+        /** TaxRefundClaimCreate */
+        TaxRefundClaimCreate: {
+            /** Entity Id */
+            entity_id?: string | null;
+            /** Filing Deadline */
+            filing_deadline?: string | null;
+            /** Inputs */
+            inputs: {
+                [key: string]: number | string;
+            };
+            /** Notes */
+            notes?: string | null;
+            /**
+             * Period From
+             * Format: date
+             */
+            period_from: string;
+            /**
+             * Period To
+             * Format: date
+             */
+            period_to: string;
+            /** Scheme Code */
+            scheme_code: string;
+            /** Tax Id */
+            tax_id: string;
+        };
+        /** TaxRefundClaimRead */
+        TaxRefundClaimRead: {
+            /** Arn */
+            arn: string | null;
+            /** Calculated Amount */
+            calculated_amount: string;
+            /** Claimed Amount */
+            claimed_amount: string | null;
+            /** Claimed Exceeds Calculated */
+            claimed_exceeds_calculated: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Currency */
+            currency: string;
+            /** Days To Reply */
+            days_to_reply: number | null;
+            /**
+             * Entity Id
+             * Format: uuid
+             */
+            entity_id: string;
+            /** Events */
+            events: components["schemas"]["TaxRefundEventRead"][];
+            /** Filed On */
+            filed_on: string | null;
+            /** Filing Deadline */
+            filing_deadline: string | null;
+            /** Form */
+            form: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Inputs */
+            inputs: {
+                [key: string]: string;
+            };
+            /** Next Events */
+            next_events: components["schemas"]["TaxRefundEventKind"][];
+            /** Notes */
+            notes: string | null;
+            /** Outstanding Amount */
+            outstanding_amount: string;
+            /** Pack Code */
+            pack_code: string;
+            /**
+             * Period From
+             * Format: date
+             */
+            period_from: string;
+            /**
+             * Period To
+             * Format: date
+             */
+            period_to: string;
+            /** Provisional Amount */
+            provisional_amount: string | null;
+            /** Received Amount */
+            received_amount: string;
+            /** Rejected Amount */
+            rejected_amount: string | null;
+            /** Reply Due On */
+            reply_due_on: string | null;
+            /** Sanctioned Amount */
+            sanctioned_amount: string | null;
+            /** Scheme Code */
+            scheme_code: string;
+            /** Scheme Name */
+            scheme_name: string;
+            status: components["schemas"]["TaxRefundStatus"];
+            /** Status Document */
+            status_document: string | null;
+            /** Status Label */
+            status_label: string;
+            /** Tax Id */
+            tax_id: string;
+            /** Verified */
+            verified: boolean;
+            /** Verify */
+            verify: string | null;
+            /** Version */
+            version: number;
+            working: components["schemas"]["TaxRefundCalculation"];
+        };
+        /**
+         * TaxRefundClaimUpdate
+         * @description PATCH: only the fields sent change. Period and inputs only while the claim is a draft.
+         */
+        TaxRefundClaimUpdate: {
+            /** Filing Deadline */
+            filing_deadline?: string | null;
+            /** Inputs */
+            inputs?: {
+                [key: string]: number | string;
+            } | null;
+            /** Notes */
+            notes?: string | null;
+            /** Period From */
+            period_from?: string | null;
+            /** Period To */
+            period_to?: string | null;
+        };
+        /** TaxRefundEventCreate */
+        TaxRefundEventCreate: {
+            /** Amount */
+            amount?: (number | string) | null;
+            kind: components["schemas"]["TaxRefundEventKind"];
+            /** Note */
+            note?: string | null;
+            /** On */
+            on?: string | null;
+            /** Reference */
+            reference?: string | null;
+            /** Reply Due On */
+            reply_due_on?: string | null;
+        };
+        /**
+         * TaxRefundEventKind
+         * @description Every status but draft, plus two that don't change the status by themselves
+         *     (`reply_filed`, `payment`).
+         * @enum {string}
+         */
+        TaxRefundEventKind: "filed" | "acknowledged" | "deficiency_memo" | "show_cause_notice" | "reply_filed" | "provisionally_sanctioned" | "sanctioned" | "rejected" | "payment" | "withdrawn";
+        /** TaxRefundEventRead */
+        TaxRefundEventRead: {
+            /** Amount */
+            amount: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Created By */
+            created_by: string | null;
+            /** Document */
+            document: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["TaxRefundEventKind"];
+            /** Kind Label */
+            kind_label: string;
+            /** Note */
+            note: string | null;
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /** Reference */
+            reference: string | null;
+            /** Reply Due On */
+            reply_due_on: string | null;
+            /** Reversal Reason */
+            reversal_reason: string | null;
+            /** Reversed At */
+            reversed_at: string | null;
+        };
+        /** TaxRefundInputRead */
+        TaxRefundInputRead: {
+            /** Code */
+            code: string;
+            /** Help */
+            help: string;
+            /** Label */
+            label: string;
+            /** Required */
+            required: boolean;
+        };
+        /** TaxRefundSchemeRead */
+        TaxRefundSchemeRead: {
+            /** Code */
+            code: string;
+            /** Currency */
+            currency: string;
+            /** Form */
+            form: string;
+            /** Inputs */
+            inputs: components["schemas"]["TaxRefundInputRead"][];
+            /** Legal Basis */
+            legal_basis: string;
+            /** Name */
+            name: string;
+            /** Sources */
+            sources: string[];
+            /** Stages */
+            stages: components["schemas"]["TaxRefundStageRead"][];
+            /** Tax Id Type */
+            tax_id_type: string;
+            /** Verified */
+            verified: boolean;
+            /** Verify */
+            verify: string | null;
+        };
+        /** TaxRefundStageRead */
+        TaxRefundStageRead: {
+            /** Document */
+            document: string;
+            /** Legal Basis */
+            legal_basis: string;
+            /** Reply Days */
+            reply_days: number | null;
+            status: components["schemas"]["TaxRefundEventKind"];
+        };
+        /**
+         * TaxRefundStatus
+         * @enum {string}
+         */
+        TaxRefundStatus: "draft" | "filed" | "acknowledged" | "deficiency_memo" | "show_cause_notice" | "provisionally_sanctioned" | "sanctioned" | "rejected" | "paid" | "withdrawn";
+        /** TaxRefundStepRead */
+        TaxRefundStepRead: {
+            /** Amount */
+            amount: string;
+            /** Code */
+            code: string;
+            /** Formula */
+            formula: string;
+            /** Label */
+            label: string;
+        };
+        /** TaxRefundWarning */
+        TaxRefundWarning: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
         /** TaxReturnCheckCounts */
         TaxReturnCheckCounts: {
             /** Matched */
@@ -62646,6 +63150,162 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["RejectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApprovalRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    start_approval_step_up: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                approval_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StepUpLink"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    decide_approval_step_up: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                approval_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StepUpDecision"];
             };
         };
         responses: {
@@ -136709,6 +137369,626 @@ export interface operations {
             };
             /** @description Some fields need attention. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    calculate_tax_refund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRefundCalculate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundCalculation"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_tax_refund_claims: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["TaxRefundStatus"][] | null;
+                scheme_code?: string | null;
+                tax_id?: string | null;
+                /** @description Only claims with a reply due before this date */
+                reply_due_before?: string | null;
+                /** @description Leave out paid, rejected and withdrawn claims */
+                open_only?: boolean;
+                cursor?: string | null;
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_TaxRefundClaimRead_"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_tax_refund_claim: {
+        parameters: {
+            query?: never;
+            header?: {
+                "idempotency-key"?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRefundClaimCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundClaimRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_tax_refund_claim: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundClaimRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_tax_refund_claim: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRefundClaimUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundClaimRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    record_tax_refund_event: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                claim_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TaxRefundEventCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundClaimRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reverse_tax_refund_event: {
+        parameters: {
+            query: {
+                /** @description Why the stage is reversed */
+                reason: string;
+            };
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                claim_id: string;
+                event_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundClaimRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_tax_refund_schemes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxRefundSchemeRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
