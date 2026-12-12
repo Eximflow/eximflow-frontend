@@ -187,7 +187,8 @@
           "translation",
           "external_agents",
           "onboarding_import",
-          "compliance_assist"
+          "compliance_assist",
+          "regulatory_watch"
         ],
         "title": "AIFeature",
         "type": "string"
@@ -59824,10 +59825,11 @@
         "type": "object"
       },
       "JobWorkGoodsClass": {
-        "description": "What was sent: inputs (raw material) or capital goods (moulds, dies, jigs). Packs give each\nclass its own return period (ADR 0414).",
+        "description": "What was sent: inputs (raw material, semi-finished goods), capital goods (machinery), or\nmoulds, dies, jigs, fixtures and tools. Packs give each class its own return period, or none\n(ADR 0414).",
         "enum": [
           "input",
-          "capital_goods"
+          "capital_goods",
+          "tools"
         ],
         "title": "JobWorkGoodsClass",
         "type": "string"
@@ -74786,6 +74788,18 @@
             ],
             "title": "Sent At"
           },
+          "sent_by_user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent By User Id"
+          },
           "subject": {
             "anyOf": [
               {
@@ -74820,7 +74834,8 @@
           "forwarded_by",
           "original_from",
           "risk_flags",
-          "attachments"
+          "attachments",
+          "sent_by_user_id"
         ],
         "title": "MessageRead",
         "type": "object"
@@ -76017,7 +76032,8 @@
           "lc_presentation_closing",
           "refund_held",
           "bank_overcharge",
-          "proceeds_caution_risk"
+          "proceeds_caution_risk",
+          "scrip_sale_unpaid"
         ],
         "title": "MoneyAtRiskKind",
         "type": "string"
@@ -98613,6 +98629,424 @@
         "title": "ProviderStatus",
         "type": "object"
       },
+      "PublicShareContainer": {
+        "properties": {
+          "no": {
+            "title": "No",
+            "type": "string"
+          },
+          "seal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seal"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "no",
+          "type",
+          "seal"
+        ],
+        "title": "PublicShareContainer",
+        "type": "object"
+      },
+      "PublicShareDocument": {
+        "properties": {
+          "category": {
+            "$ref": "#/components/schemas/DocumentCategory"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "issued_on": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued On"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "pages": {
+            "title": "Pages",
+            "type": "integer"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "type_label": {
+            "title": "Type Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type_label",
+          "number",
+          "category",
+          "issued_on",
+          "pages",
+          "size_bytes"
+        ],
+        "title": "PublicShareDocument",
+        "type": "object"
+      },
+      "PublicShareLink": {
+        "properties": {
+          "allow_download": {
+            "title": "Allow Download",
+            "type": "boolean"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "recipient_name": {
+            "title": "Recipient Name",
+            "type": "string"
+          },
+          "subject_type": {
+            "$ref": "#/components/schemas/ShareSubjectType"
+          }
+        },
+        "required": [
+          "subject_type",
+          "recipient_name",
+          "expires_at",
+          "allow_download",
+          "note"
+        ],
+        "title": "PublicShareLink",
+        "type": "object"
+      },
+      "PublicShareMilestone": {
+        "properties": {
+          "actual_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual At"
+          },
+          "code": {
+            "$ref": "#/components/schemas/MilestoneCode"
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location"
+          },
+          "planned_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Planned At"
+          }
+        },
+        "required": [
+          "code",
+          "planned_at",
+          "actual_at",
+          "location"
+        ],
+        "title": "PublicShareMilestone",
+        "type": "object"
+      },
+      "PublicSharePlace": {
+        "description": "A UN/LOCODE (empty when not set yet), its name and country.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "country"
+        ],
+        "title": "PublicSharePlace",
+        "type": "object"
+      },
+      "PublicShareRead": {
+        "properties": {
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/PublicShareDocument"
+            },
+            "title": "Documents",
+            "type": "array"
+          },
+          "link": {
+            "$ref": "#/components/schemas/PublicShareLink"
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/PublicShareShipment"
+          },
+          "workspace": {
+            "$ref": "#/components/schemas/PublicShareWorkspace"
+          }
+        },
+        "required": [
+          "workspace",
+          "link",
+          "shipment",
+          "documents"
+        ],
+        "title": "PublicShareRead",
+        "type": "object"
+      },
+      "PublicShareShipment": {
+        "properties": {
+          "ata": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ata"
+          },
+          "atd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Atd"
+          },
+          "buyer_po_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Po Ref"
+          },
+          "carrier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carrier"
+          },
+          "containers": {
+            "items": {
+              "$ref": "#/components/schemas/PublicShareContainer"
+            },
+            "title": "Containers",
+            "type": "array"
+          },
+          "destination": {
+            "$ref": "#/components/schemas/PublicSharePlace"
+          },
+          "eta": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta"
+          },
+          "etd": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etd"
+          },
+          "goods": {
+            "title": "Goods",
+            "type": "string"
+          },
+          "invoice_value": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MoneyRead"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/PublicShareMilestone"
+            },
+            "title": "Milestones",
+            "type": "array"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/app__core__shipment_constants__TransportMode"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/PublicSharePlace"
+          },
+          "ref": {
+            "title": "Ref",
+            "type": "string"
+          },
+          "vessel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vessel"
+          },
+          "voyage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voyage"
+          }
+        },
+        "required": [
+          "ref",
+          "buyer_po_ref",
+          "mode",
+          "origin",
+          "destination",
+          "etd",
+          "eta",
+          "atd",
+          "ata",
+          "carrier",
+          "vessel",
+          "voyage",
+          "goods",
+          "containers",
+          "invoice_value",
+          "milestones"
+        ],
+        "title": "PublicShareShipment",
+        "type": "object"
+      },
+      "PublicShareWorkspace": {
+        "description": "The sharing company: display name, country and logo only.",
+        "properties": {
+          "country": {
+            "title": "Country",
+            "type": "string"
+          },
+          "logo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Logo Url"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "country",
+          "logo_url"
+        ],
+        "title": "PublicShareWorkspace",
+        "type": "object"
+      },
       "PurchaseOrderCreate": {
         "additionalProperties": false,
         "properties": {
@@ -106077,6 +106511,350 @@
           "status"
         ],
         "title": "RefundAccountStatusUpdate",
+        "type": "object"
+      },
+      "RegChangeRead": {
+        "description": "A \"source changed\" item: a fetched copy of a page that differs from the one before it.\nRaised whether or not AI is on; with AI on, proposals may follow.",
+        "properties": {
+          "content_hash": {
+            "description": "SHA-256 of the fetched bytes.",
+            "title": "Content Hash",
+            "type": "string"
+          },
+          "content_type": {
+            "title": "Content Type",
+            "type": "string"
+          },
+          "fetched_at": {
+            "format": "date-time",
+            "title": "Fetched At",
+            "type": "string"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "previous_snapshot_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Snapshot Id"
+          },
+          "proposal_count": {
+            "minimum": 0.0,
+            "title": "Proposal Count",
+            "type": "integer"
+          },
+          "regulator": {
+            "title": "Regulator",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "snapshot_id": {
+            "format": "uuid",
+            "title": "Snapshot Id",
+            "type": "string"
+          },
+          "source_id": {
+            "format": "uuid",
+            "title": "Source Id",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot_id",
+          "source_id",
+          "pack",
+          "regulator",
+          "url",
+          "fetched_at",
+          "content_hash",
+          "content_type",
+          "size_bytes",
+          "previous_snapshot_id",
+          "proposal_count"
+        ],
+        "title": "RegChangeRead",
+        "type": "object"
+      },
+      "RegSourceCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "active": {
+            "default": true,
+            "title": "Active",
+            "type": "boolean"
+          },
+          "fetch_interval_hours": {
+            "default": 24,
+            "maximum": 720.0,
+            "minimum": 1.0,
+            "title": "Fetch Interval Hours",
+            "type": "integer"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RegSourceKind"
+          },
+          "pack": {
+            "description": "Pack code.",
+            "examples": [
+              "IN"
+            ],
+            "maxLength": 8,
+            "minLength": 2,
+            "title": "Pack",
+            "type": "string"
+          },
+          "regulator": {
+            "examples": [
+              "Synthetic Central Bank"
+            ],
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Regulator",
+            "type": "string"
+          },
+          "url": {
+            "examples": [
+              "https://regulator.example/notices"
+            ],
+            "maxLength": 2048,
+            "minLength": 1,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pack",
+          "regulator",
+          "url",
+          "kind"
+        ],
+        "title": "RegSourceCreate",
+        "type": "object"
+      },
+      "RegSourceKind": {
+        "enum": [
+          "html",
+          "pdf",
+          "rss",
+          "api"
+        ],
+        "title": "RegSourceKind",
+        "type": "string"
+      },
+      "RegSourceRead": {
+        "properties": {
+          "active": {
+            "title": "Active",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "fetch_interval_hours": {
+            "title": "Fetch Interval Hours",
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/RegSourceKind"
+          },
+          "last_change_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Change At"
+          },
+          "last_checked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Checked At"
+          },
+          "pack": {
+            "title": "Pack",
+            "type": "string"
+          },
+          "regulator": {
+            "title": "Regulator",
+            "type": "string"
+          },
+          "robots_ok": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Robots Ok"
+          },
+          "schedule": {
+            "description": "The fetch interval, for display.",
+            "examples": [
+              "Daily"
+            ],
+            "title": "Schedule",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RegSourceStatus"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "pack",
+          "regulator",
+          "url",
+          "kind",
+          "fetch_interval_hours",
+          "schedule",
+          "status",
+          "robots_ok",
+          "last_checked_at",
+          "last_change_at",
+          "active",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "RegSourceRead",
+        "type": "object"
+      },
+      "RegSourceStatus": {
+        "enum": [
+          "ok",
+          "failing",
+          "blocked_by_terms"
+        ],
+        "title": "RegSourceStatus",
+        "type": "string"
+      },
+      "RegSourceUpdate": {
+        "additionalProperties": false,
+        "description": "Fields to change; at least one.",
+        "properties": {
+          "active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          },
+          "fetch_interval_hours": {
+            "anyOf": [
+              {
+                "maximum": 720.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fetch Interval Hours"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RegSourceKind"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pack": {
+            "anyOf": [
+              {
+                "maxLength": 8,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pack"
+          },
+          "regulator": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Regulator"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "title": "RegSourceUpdate",
         "type": "object"
       },
       "RegistrationCreate": {
@@ -132757,7 +133535,8 @@
           "present_documents",
           "follow_up_refund",
           "dispute_bank_charges",
-          "chase_buyer_before_limit"
+          "chase_buyer_before_limit",
+          "chase_scrip_buyer"
         ],
         "title": "SuggestedActionCode",
         "type": "string"
@@ -138915,7 +139694,8 @@
         "enum": [
           "email",
           "whatsapp",
-          "a2a"
+          "a2a",
+          "whatsapp_member"
         ],
         "title": "ThreadChannel",
         "type": "string"
@@ -241170,6 +241950,239 @@
         ]
       }
     },
+    "/api/v1/public/shares/{token}": {
+      "get": {
+        "description": "No sign-in. The shipment's status (route, dates, vessel, containers, milestones) and the\ndocuments the link shows; the invoice value only when the link shows commercial values. Each\nview is counted. 404 `share_not_found` for a malformed or unknown token, a wrong secret or a\nlink waiting for approval; 410 `share_expired` / `share_revoked` (only for the right secret);\n429 past 60 requests a minute from one address.",
+        "operationId": "get_public_share",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicShareRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "share_not_found": {
+                    "summary": "The token is malformed or unknown, its secret is wrong, the link waits for approval, or its workspace is closed.",
+                    "value": {
+                      "details": {
+                        "code": "share_not_found"
+                      },
+                      "instance": "/api/v1/public/shares/{token}",
+                      "status": 404,
+                      "title": "Not found",
+                      "type": "https://eximflow.online/problems/not-found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "summary": "A shared shipment, for someone with the link",
+        "tags": [
+          "public"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "share_not_found",
+            "description": "The token is malformed or unknown, its secret is wrong, the link waits for approval, or its workspace is closed.",
+            "extensions": [],
+            "status": 404
+          }
+        ],
+        "x-screens": [
+          "POR-01"
+        ]
+      }
+    },
+    "/api/v1/public/shares/{token}/documents/{document_id}/download": {
+      "get": {
+        "description": "No sign-in. A signed URL valid for at most 5 minutes, only when the link allows downloads\n(else 403 `download_not_allowed`) and shows this document (else 404 `document_not_shared`).\nEach download is recorded on the shipment's history. The token errors are those of the page:\n404 `share_not_found`, 410 `share_expired` / `share_revoked`, 429.",
+        "operationId": "download_public_share_document",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "document_id",
+            "required": true,
+            "schema": {
+              "title": "Document Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignedUrlRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "download_not_allowed": {
+                    "summary": "The link lets its recipient view documents, not download them.",
+                    "value": {
+                      "details": {
+                        "code": "download_not_allowed"
+                      },
+                      "instance": "/api/v1/public/shares/{token}/documents/{document_id}/download",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "document_not_shared": {
+                    "summary": "The document isn't among those the link shows.",
+                    "value": {
+                      "details": {
+                        "code": "document_not_shared"
+                      },
+                      "instance": "/api/v1/public/shares/{token}/documents/{document_id}/download",
+                      "status": 404,
+                      "title": "Not found",
+                      "type": "https://eximflow.online/problems/not-found"
+                    }
+                  },
+                  "share_not_found": {
+                    "summary": "The token is malformed or unknown, its secret is wrong, the link waits for approval, or its workspace is closed.",
+                    "value": {
+                      "details": {
+                        "code": "share_not_found"
+                      },
+                      "instance": "/api/v1/public/shares/{token}/documents/{document_id}/download",
+                      "status": 404,
+                      "title": "Not found",
+                      "type": "https://eximflow.online/problems/not-found"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "summary": "Download a shared document (a link valid for at most 5 minutes)",
+        "tags": [
+          "public"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "download_not_allowed",
+            "description": "The link lets its recipient view documents, not download them.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "document_not_shared",
+            "description": "The document isn't among those the link shows.",
+            "extensions": [],
+            "status": 404
+          },
+          {
+            "code": "share_not_found",
+            "description": "The token is malformed or unknown, its secret is wrong, the link waits for approval, or its workspace is closed.",
+            "extensions": [],
+            "status": 404
+          }
+        ],
+        "x-screens": [
+          "POR-01"
+        ]
+      }
+    },
     "/api/v1/purchasing/demand": {
       "get": {
         "operationId": "list_demand",
@@ -282450,6 +283463,549 @@
           }
         ],
         "summary": "Get the signed-in platform operator",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/ops/v1/reg-changes": {
+      "get": {
+        "description": "\"Source changed\" items, newest first: a fetched copy that differs from the previous one.\nRaised by deterministic detection, with AI on or off; `proposal_count` counts the AI's\nproposals from it.",
+        "operationId": "list_reg_changes",
+        "parameters": [
+          {
+            "description": "Pack code.",
+            "in": "query",
+            "name": "pack",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Pack code.",
+              "title": "Pack"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegChangeRead"
+                  },
+                  "title": "Response List Reg Changes",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "OpsSession": []
+          }
+        ],
+        "summary": "List detected changes on watched pages",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/ops/v1/reg-sources": {
+      "get": {
+        "description": "By pack, then oldest first. `schedule` is the fetch interval for display.",
+        "operationId": "list_reg_sources",
+        "parameters": [
+          {
+            "description": "Pack code.",
+            "in": "query",
+            "name": "pack",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 8,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Pack code.",
+              "title": "Pack"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 200,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RegSourceRead"
+                  },
+                  "title": "Response List Reg Sources",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "OpsSession": []
+          }
+        ],
+        "summary": "List watched regulator pages",
+        "tags": [
+          "ops"
+        ]
+      },
+      "post": {
+        "description": "The URL must be a public https address (422 `reg_source_url_unsafe`) and the pack a known\none (422 `unknown_pack`); a pack watches a URL once (409 `reg_source_duplicate`). An active\nsource is checked at once, then every `fetch_interval_hours`.",
+        "operationId": "create_reg_source",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegSourceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegSourceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "OpsSession": []
+          }
+        ],
+        "summary": "Watch a regulator page",
+        "tags": [
+          "ops"
+        ]
+      }
+    },
+    "/ops/v1/reg-sources/{source_id}": {
+      "get": {
+        "operationId": "get_reg_source",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegSourceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "OpsSession": []
+          }
+        ],
+        "summary": "Read a watched page",
+        "tags": [
+          "ops"
+        ]
+      },
+      "patch": {
+        "description": "Send the ETag of your last read as `If-Match` (428 without it, 412 when stale). A changed\naddress, interval or `active` re-arms the next check.",
+        "operationId": "update_reg_source",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "source_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Source Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegSourceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegSourceRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "OpsSession": []
+          }
+        ],
+        "summary": "Change a watched page (address, regulator, pack, kind, schedule, active)",
         "tags": [
           "ops"
         ]

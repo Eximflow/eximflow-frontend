@@ -10,7 +10,7 @@ import type { ThreadRowView } from "@/lib/api/inbox";
 
 export function ThreadRow({ row, active, focused, assignee, linkLabel, now, onOpen }: { row: ThreadRowView; active: boolean; focused: boolean; assignee: string | null; linkLabel: string | null; now: number; onOpen: () => void }) {
   const t = useT("inbox");
-  const ChannelIcon = row.channel === "whatsapp" ? IconChat : IconMail;
+  const ChannelIcon = row.channel === "whatsapp" || row.channel === "whatsapp_member" ? IconChat : IconMail;
   return (
     <li data-thread-id={row.id} className="relative">
       <button

@@ -201,6 +201,7 @@
     "noMatchesBody": "필터를 바꾸거나 지워서 더 많은 결과를 확인하세요.",
     "noAccessTitle": "이 항목에 접근 권한이 없습니다",
     "noAccessGeneric": "현재 역할에는 이 권한이 없습니다.",
+    "noAccessCosts": "현재 역할로는 원가와 마진을 볼 수 없습니다.",
     "noAccessNamed": "현재 역할로는 {what}을(를) {verb} 수 없습니다.",
     "verbSee": "볼",
     "verbApprove": "승인할",

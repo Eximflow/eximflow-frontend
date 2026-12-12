@@ -767,7 +767,8 @@
     },
     "goodsClass": {
       "input": "Materie prime",
-      "capital_goods": "Beni strumentali"
+      "capital_goods": "Beni strumentali",
+      "tools": "Stampi, matrici e attrezzature"
     },
     "basis": {
       "per_unit": "Per unità prodotta",

@@ -10708,6 +10708,53 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/public/shares/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A shared shipment, for someone with the link
+         * @description No sign-in. The shipment's status (route, dates, vessel, containers, milestones) and the
+         *     documents the link shows; the invoice value only when the link shows commercial values. Each
+         *     view is counted. 404 `share_not_found` for a malformed or unknown token, a wrong secret or a
+         *     link waiting for approval; 410 `share_expired` / `share_revoked` (only for the right secret);
+         *     429 past 60 requests a minute from one address.
+         */
+        get: operations["get_public_share"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/public/shares/{token}/documents/{document_id}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a shared document (a link valid for at most 5 minutes)
+         * @description No sign-in. A signed URL valid for at most 5 minutes, only when the link allows downloads
+         *     (else 403 `download_not_allowed`) and shows this document (else 404 `document_not_shared`).
+         *     Each download is recorded on the shipment's history. The token errors are those of the page:
+         *     404 `share_not_found`, 410 `share_expired` / `share_revoked`, 429.
+         */
+        get: operations["download_public_share_document"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/purchasing/demand": {
         parameters: {
             query?: never;
@@ -15675,6 +15722,76 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/ops/v1/reg-changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List detected changes on watched pages
+         * @description "Source changed" items, newest first: a fetched copy that differs from the previous one.
+         *     Raised by deterministic detection, with AI on or off; `proposal_count` counts the AI's
+         *     proposals from it.
+         */
+        get: operations["list_reg_changes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/reg-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List watched regulator pages
+         * @description By pack, then oldest first. `schedule` is the fetch interval for display.
+         */
+        get: operations["list_reg_sources"];
+        put?: never;
+        /**
+         * Watch a regulator page
+         * @description The URL must be a public https address (422 `reg_source_url_unsafe`) and the pack a known
+         *     one (422 `unknown_pack`); a pack watches a URL once (409 `reg_source_duplicate`). An active
+         *     source is checked at once, then every `fetch_interval_hours`.
+         */
+        post: operations["create_reg_source"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/ops/v1/reg-sources/{source_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a watched page */
+        get: operations["get_reg_source"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change a watched page (address, regulator, pack, kind, schedule, active)
+         * @description Send the ETag of your last read as `If-Match` (428 without it, 412 when stale). A changed
+         *     address, interval or `active` re-arms the next check.
+         */
+        patch: operations["update_reg_source"];
+        trace?: never;
+    };
     "/ops/v1/settings/signup-approval": {
         parameters: {
             query?: never;
@@ -16033,7 +16150,7 @@ export interface components {
          * @description One switch per AI feature. Keys match `AutomationKey` where the feature is an automation.
          * @enum {string}
          */
-        AIFeature: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "memory" | "skills" | "import_mapping" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk" | "form_drafts" | "report_questions" | "voice_notes" | "translation" | "external_agents" | "onboarding_import" | "compliance_assist";
+        AIFeature: "smart_inbox" | "document_reading" | "document_check" | "document_drafting" | "follow_ups" | "freight_quotes" | "live_tracking" | "collections" | "purser" | "memory" | "skills" | "import_mapping" | "documentation_desk" | "logistics_desk" | "collections_desk" | "sales_desk" | "form_drafts" | "report_questions" | "voice_notes" | "translation" | "external_agents" | "onboarding_import" | "compliance_assist" | "regulatory_watch";
         /** AIFeatureRead */
         AIFeatureRead: {
             /** Can Enable */
@@ -33918,11 +34035,12 @@ export interface components {
         };
         /**
          * JobWorkGoodsClass
-         * @description What was sent: inputs (raw material) or capital goods (moulds, dies, jigs). Packs give each
-         *     class its own return period (ADR 0414).
+         * @description What was sent: inputs (raw material, semi-finished goods), capital goods (machinery), or
+         *     moulds, dies, jigs, fixtures and tools. Packs give each class its own return period, or none
+         *     (ADR 0414).
          * @enum {string}
          */
-        JobWorkGoodsClass: "input" | "capital_goods";
+        JobWorkGoodsClass: "input" | "capital_goods" | "tools";
         /**
          * JobWorkIssueCreate
          * @description Material sent to the job worker: from a lot (stock leaves it) or not tracked in stock.
@@ -38258,6 +38376,8 @@ export interface components {
             risk_flags: components["schemas"]["RiskFlag"][];
             /** Sent At */
             sent_at: string | null;
+            /** Sent By User Id */
+            sent_by_user_id: string | null;
             /** Subject */
             subject: string | null;
             /** To */
@@ -38639,7 +38759,7 @@ export interface components {
          * @description In this order everywhere (the `kinds` totals of the response).
          * @enum {string}
          */
-        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge" | "proceeds_caution_risk";
+        MoneyAtRiskKind: "incentive_unclaimed" | "incentive_not_credited" | "scrip_expiring" | "proceeds_deadline" | "ebrc_missing" | "forward_cover_unused" | "lc_presentation_closing" | "refund_held" | "bank_overcharge" | "proceeds_caution_risk" | "scrip_sale_unpaid";
         /** MoneyAtRiskKindTotal */
         MoneyAtRiskKindTotal: {
             /** Count */
@@ -45167,6 +45287,122 @@ export interface components {
             label: string;
             provider: components["schemas"]["IntegrationProvider"];
         };
+        /** PublicShareContainer */
+        PublicShareContainer: {
+            /** No */
+            no: string;
+            /** Seal */
+            seal: string | null;
+            /** Type */
+            type: string;
+        };
+        /** PublicShareDocument */
+        PublicShareDocument: {
+            category: components["schemas"]["DocumentCategory"];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Issued On */
+            issued_on: string | null;
+            /** Number */
+            number: string | null;
+            /** Pages */
+            pages: number;
+            /** Size Bytes */
+            size_bytes: number;
+            /** Type Label */
+            type_label: string;
+        };
+        /** PublicShareLink */
+        PublicShareLink: {
+            /** Allow Download */
+            allow_download: boolean;
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+            /** Note */
+            note: string | null;
+            /** Recipient Name */
+            recipient_name: string;
+            subject_type: components["schemas"]["ShareSubjectType"];
+        };
+        /** PublicShareMilestone */
+        PublicShareMilestone: {
+            /** Actual At */
+            actual_at: string | null;
+            code: components["schemas"]["MilestoneCode"];
+            /** Location */
+            location: string | null;
+            /** Planned At */
+            planned_at: string | null;
+        };
+        /**
+         * PublicSharePlace
+         * @description A UN/LOCODE (empty when not set yet), its name and country.
+         */
+        PublicSharePlace: {
+            /** Code */
+            code: string;
+            /** Country */
+            country: string;
+            /** Name */
+            name: string;
+        };
+        /** PublicShareRead */
+        PublicShareRead: {
+            /** Documents */
+            documents: components["schemas"]["PublicShareDocument"][];
+            link: components["schemas"]["PublicShareLink"];
+            shipment: components["schemas"]["PublicShareShipment"];
+            workspace: components["schemas"]["PublicShareWorkspace"];
+        };
+        /** PublicShareShipment */
+        PublicShareShipment: {
+            /** Ata */
+            ata: string | null;
+            /** Atd */
+            atd: string | null;
+            /** Buyer Po Ref */
+            buyer_po_ref: string | null;
+            /** Carrier */
+            carrier: string | null;
+            /** Containers */
+            containers: components["schemas"]["PublicShareContainer"][];
+            destination: components["schemas"]["PublicSharePlace"];
+            /** Eta */
+            eta: string | null;
+            /** Etd */
+            etd: string | null;
+            /** Goods */
+            goods: string;
+            invoice_value: components["schemas"]["MoneyRead"] | null;
+            /** Milestones */
+            milestones: components["schemas"]["PublicShareMilestone"][];
+            mode: components["schemas"]["app__core__shipment_constants__TransportMode"];
+            origin: components["schemas"]["PublicSharePlace"];
+            /** Ref */
+            ref: string;
+            /** Vessel */
+            vessel: string | null;
+            /** Voyage */
+            voyage: string | null;
+        };
+        /**
+         * PublicShareWorkspace
+         * @description The sharing company: display name, country and logo only.
+         */
+        PublicShareWorkspace: {
+            /** Country */
+            country: string;
+            /** Logo Url */
+            logo_url: string | null;
+            /** Name */
+            name: string;
+        };
         /** PurchaseOrderCreate */
         PurchaseOrderCreate: {
             /** Cargo Ready Date */
@@ -47098,6 +47334,148 @@ export interface components {
             /** Note */
             note?: string | null;
             status: components["schemas"]["RefundAccountStatus"];
+        };
+        /**
+         * RegChangeRead
+         * @description A "source changed" item: a fetched copy of a page that differs from the one before it.
+         *     Raised whether or not AI is on; with AI on, proposals may follow.
+         */
+        RegChangeRead: {
+            /**
+             * Content Hash
+             * @description SHA-256 of the fetched bytes.
+             */
+            content_hash: string;
+            /** Content Type */
+            content_type: string;
+            /**
+             * Fetched At
+             * Format: date-time
+             */
+            fetched_at: string;
+            /** Pack */
+            pack: string;
+            /** Previous Snapshot Id */
+            previous_snapshot_id: string | null;
+            /** Proposal Count */
+            proposal_count: number;
+            /** Regulator */
+            regulator: string;
+            /** Size Bytes */
+            size_bytes: number;
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /**
+             * Source Id
+             * Format: uuid
+             */
+            source_id: string;
+            /** Url */
+            url: string;
+        };
+        /** RegSourceCreate */
+        RegSourceCreate: {
+            /**
+             * Active
+             * @default true
+             */
+            active: boolean;
+            /**
+             * Fetch Interval Hours
+             * @default 24
+             */
+            fetch_interval_hours: number;
+            kind: components["schemas"]["RegSourceKind"];
+            /**
+             * Pack
+             * @description Pack code.
+             * @example IN
+             */
+            pack: string;
+            /**
+             * Regulator
+             * @example Synthetic Central Bank
+             */
+            regulator: string;
+            /**
+             * Url
+             * @example https://regulator.example/notices
+             */
+            url: string;
+        };
+        /**
+         * RegSourceKind
+         * @enum {string}
+         */
+        RegSourceKind: "html" | "pdf" | "rss" | "api";
+        /** RegSourceRead */
+        RegSourceRead: {
+            /** Active */
+            active: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Fetch Interval Hours */
+            fetch_interval_hours: number;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            kind: components["schemas"]["RegSourceKind"];
+            /** Last Change At */
+            last_change_at: string | null;
+            /** Last Checked At */
+            last_checked_at: string | null;
+            /** Pack */
+            pack: string;
+            /** Regulator */
+            regulator: string;
+            /** Robots Ok */
+            robots_ok: boolean | null;
+            /**
+             * Schedule
+             * @description The fetch interval, for display.
+             * @example Daily
+             */
+            schedule: string;
+            status: components["schemas"]["RegSourceStatus"];
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Url */
+            url: string;
+            /** Version */
+            version: number;
+        };
+        /**
+         * RegSourceStatus
+         * @enum {string}
+         */
+        RegSourceStatus: "ok" | "failing" | "blocked_by_terms";
+        /**
+         * RegSourceUpdate
+         * @description Fields to change; at least one.
+         */
+        RegSourceUpdate: {
+            /** Active */
+            active?: boolean | null;
+            /** Fetch Interval Hours */
+            fetch_interval_hours?: number | null;
+            kind?: components["schemas"]["RegSourceKind"] | null;
+            /** Pack */
+            pack?: string | null;
+            /** Regulator */
+            regulator?: string | null;
+            /** Url */
+            url?: string | null;
         };
         /** RegistrationCreate */
         RegistrationCreate: {
@@ -54679,7 +55057,7 @@ export interface components {
          * SuggestedActionCode
          * @enum {string}
          */
-        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges" | "chase_buyer_before_limit";
+        SuggestedActionCode: "file_claim" | "clear_blocker" | "follow_up_claim" | "use_or_transfer_scrip" | "request_extension" | "chase_buyer" | "chase_bank_certificate" | "use_or_roll_over_cover" | "present_documents" | "follow_up_refund" | "dispute_bank_charges" | "chase_buyer_before_limit" | "chase_scrip_buyer";
         /**
          * SuggestedActionKind
          * @enum {string}
@@ -56579,7 +56957,7 @@ export interface components {
          * ThreadChannel
          * @enum {string}
          */
-        ThreadChannel: "email" | "whatsapp" | "a2a";
+        ThreadChannel: "email" | "whatsapp" | "a2a" | "whatsapp_member";
         /** ThreadDetail */
         ThreadDetail: {
             /**
@@ -117628,6 +118006,114 @@ export interface operations {
             };
         };
     };
+    get_public_share: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicShareRead"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    download_public_share_document: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignedUrlRead"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_demand: {
         parameters: {
             query?: {
@@ -144051,6 +144537,363 @@ export interface operations {
             };
             /** @description Your role doesn't allow this. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_reg_changes: {
+        parameters: {
+            query?: {
+                /** @description Pack code. */
+                pack?: string | null;
+                source_id?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegChangeRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_reg_sources: {
+        parameters: {
+            query?: {
+                /** @description Pack code. */
+                pack?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegSourceRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_reg_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegSourceCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegSourceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_reg_source: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegSourceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    update_reg_source: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                source_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RegSourceUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RegSourceRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -24,7 +24,8 @@
     "all": "Tous",
     "email": "E-mail",
     "whatsapp": "WhatsApp",
-    "a2a": "Assistant"
+    "a2a": "Assistant",
+    "whatsapp_member": "WhatsApp (transfert d'un membre)"
   },
   "row": {
     "unread": "Non lue",

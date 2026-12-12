@@ -71,6 +71,10 @@
       "label": "Người dùng",
       "description": "Mời người, đổi vai trò và hạn mức phê duyệt, vô hiệu hóa"
     },
+    "outside-people": {
+      "label": "Người bên ngoài",
+      "description": "Đại lý hải quan, đơn vị giao nhận, người mua và nhà cung cấp có quyền vào cổng thông tin, cùng các tệp tải lên cần xem xét"
+    },
     "roles": {
       "label": "Vai trò và quyền",
       "description": "Mỗi vai trò được xem và làm được những gì"
@@ -119,6 +123,22 @@
       "label": "Webhook",
       "description": "Gửi sự kiện tới hệ thống của bạn: đăng ký, khóa ký, các lần gửi"
     },
+    "lead-sources": {
+      "label": "Nguồn khách hàng tiềm năng",
+      "description": "Biểu mẫu web và các kênh khác đưa khách hàng tiềm năng mới vào, kèm khóa và việc đổi khóa"
+    },
+    "external-systems": {
+      "label": "Hệ thống bên ngoài",
+      "description": "Công cụ AI bên ngoài mà bạn cho phép đọc hoặc soạn nháp trong không gian làm việc: quyền truy cập và hoạt động"
+    },
+    "insurance": {
+      "label": "Hợp đồng bảo hiểm",
+      "description": "Hợp đồng bảo hiểm hàng hóa và loại khác: phạm vi bảo hiểm, ngày hết hạn và bồi thường"
+    },
+    "bank-facilities": {
+      "label": "Hạn mức tín dụng ngân hàng",
+      "description": "Hạn mức tín dụng với các ngân hàng của bạn và mức đã sử dụng"
+    },
     "data": {
       "label": "Nhập và xuất dữ liệu",
       "description": "Nhập dữ liệu từ Excel; các lần nhập và xuất trước đó"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Mua hàng",
       "description": "Ngưỡng đối chiếu, cảnh báo nhận vượt và hết hạn"
+    },
+    "playbooks": {
+      "label": "Bộ mẫu công việc",
+      "description": "Mẫu công việc thêm cùng các bước vào mọi lô hàng phù hợp"
     },
     "holidays": {
       "label": "Ngày làm việc và ngày nghỉ",

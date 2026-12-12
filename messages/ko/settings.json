@@ -71,6 +71,10 @@
       "label": "사용자",
       "description": "사람 초대, 역할 및 승인 한도 변경, 비활성화"
     },
+    "outside-people": {
+      "label": "외부 사용자",
+      "description": "포털에 접근하는 관세사, 포워더, 바이어, 공급업체와 검토할 업로드"
+    },
     "roles": {
       "label": "역할 및 권한",
       "description": "각 역할이 볼 수 있고 할 수 있는 작업"
@@ -119,6 +123,22 @@
       "label": "웹훅",
       "description": "자체 시스템으로 이벤트 전송: 구독, 서명 비밀값, 전송 기록"
     },
+    "lead-sources": {
+      "label": "리드 출처",
+      "description": "새 리드를 가져오는 웹 양식 등 채널: 키와 교체"
+    },
+    "external-systems": {
+      "label": "외부 시스템",
+      "description": "작업 공간에서 읽기나 초안 작성을 허용한 외부 AI 도구: 접근 권한과 활동"
+    },
+    "insurance": {
+      "label": "보험 증권",
+      "description": "적하 보험 등 증권: 보장, 만료, 보험금 청구"
+    },
+    "bank-facilities": {
+      "label": "은행 여신",
+      "description": "거래 은행의 여신 한도와 사용 현황"
+    },
     "data": {
       "label": "가져오기 및 내보내기",
       "description": "Excel에서 데이터 가져오기, 이전 가져오기 및 내보내기 기록"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "구매",
       "description": "대조 허용 오차, 초과 입고 및 만료 알림"
+    },
+    "playbooks": {
+      "label": "플레이북",
+      "description": "해당하는 모든 선적에 같은 단계를 추가하는 작업 템플릿"
     },
     "holidays": {
       "label": "영업일 및 공휴일",

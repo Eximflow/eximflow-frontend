@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "投入品",
-      "capital_goods": "資本財"
+      "capital_goods": "資本財",
+      "tools": "金型・治具・工具"
     },
     "basis": {
       "per_unit": "産出量単位ごと",

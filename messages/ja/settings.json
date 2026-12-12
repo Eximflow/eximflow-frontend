@@ -71,6 +71,10 @@
       "label": "ユーザー",
       "description": "メンバーの招待、役割と承認上限の変更、無効化"
     },
+    "outside-people": {
+      "label": "社外の担当者",
+      "description": "ポータルを使う通関業者、フォワーダー、バイヤー、サプライヤーと、確認待ちのアップロード"
+    },
     "roles": {
       "label": "役割と権限",
       "description": "各役割が閲覧と操作できる内容"
@@ -119,6 +123,22 @@
       "label": "Webhook（イベント通知）",
       "description": "自社システムへイベントを送信：購読、署名用シークレット、配信履歴"
     },
+    "lead-sources": {
+      "label": "リードの獲得元",
+      "description": "新規リードを取り込むWebフォームなどのチャネル：キーとローテーション"
+    },
+    "external-systems": {
+      "label": "外部システム",
+      "description": "ワークスペースでの閲覧や下書き作成を許可した外部のAIツール：アクセスと操作履歴"
+    },
+    "insurance": {
+      "label": "保険証券",
+      "description": "貨物保険などの証券：補償内容、期限、保険金請求"
+    },
+    "bank-facilities": {
+      "label": "銀行融資枠",
+      "description": "取引銀行の与信枠と上限、およびその利用状況"
+    },
     "data": {
       "label": "取り込みと書き出し",
       "description": "Excelからのデータ取り込み。過去の取り込みと書き出し"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "購買",
       "description": "照合の許容範囲、過剰受領と期限切れの通知"
+    },
+    "playbooks": {
+      "label": "プレイブック",
+      "description": "対象の出荷すべてに同じ手順を追加するタスクのテンプレート"
     },
     "holidays": {
       "label": "営業日と休日",
