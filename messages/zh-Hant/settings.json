@@ -423,7 +423,9 @@
       "bankAddress": "銀行地址",
       "intermediaryBank": "中介銀行",
       "intermediarySwift": "中介銀行 SWIFT",
-      "isDefault": "此貨幣的預設帳戶"
+      "isDefault": "此貨幣的預設帳戶",
+      "bankParty": "銀行（用於追討付款通知）",
+      "bankPartyShort": "付款通知銀行"
     },
     "placeholders": {
       "label": "美元收款 – 花旗",
@@ -436,7 +438,11 @@
       "swift": "8 或 11 個字元；須與銀行所在國家或地區相符。",
       "routing": "印度為 IFSC，美國為 ABA，英國為 sort code（分行編號）。",
       "adCode": "銀行為你提供、用於報關的授權交易商編號。",
-      "isDefault": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。"
+      "isDefault": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。",
+      "bankParty": "出口款項入帳卻沒有付款通知時，EximFlow 會透過此聯絡人向銀行索取付款通知。"
+    },
+    "errors": {
+      "bankParty": "請選擇具有「銀行」角色的夥伴。"
     }
   },
   "roleNames": {

@@ -423,7 +423,9 @@
       "bankAddress": "Adresse de la banque",
       "intermediaryBank": "Banque intermédiaire",
       "intermediarySwift": "SWIFT de l’intermédiaire",
-      "isDefault": "Compte par défaut pour cette devise"
+      "isDefault": "Compte par défaut pour cette devise",
+      "bankParty": "Banque (pour relancer l'avis de paiement)",
+      "bankPartyShort": "Banque pour l'avis de paiement"
     },
     "placeholders": {
       "label": "Encaissements USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 ou 11 caractères ; doit correspondre au pays de la banque.",
       "routing": "IFSC en Inde, ABA aux États-Unis, sort code au Royaume-Uni.",
       "adCode": "Le code d’intermédiaire agréé que votre banque vous a attribué pour la douane.",
-      "isDefault": "Le premier compte d’une devise devient automatiquement celui par défaut."
+      "isDefault": "Le premier compte d’une devise devient automatiquement celui par défaut.",
+      "bankParty": "EximFlow utilise ce contact pour demander à la banque l'avis de paiement lorsqu'un paiement à l'export arrive sans avis."
+    },
+    "errors": {
+      "bankParty": "Choisissez un tiers ayant le rôle Banque."
     }
   },
   "roleNames": {

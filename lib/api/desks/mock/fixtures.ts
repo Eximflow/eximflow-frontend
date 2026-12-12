@@ -2,11 +2,11 @@
  * Synthetic desk cases and turns: what each desk is working on for Meridian Exports' shipments, invoices and
  * enquiries worldwide. Plan items link to the approvals mock, so approving there moves the plan here.
  */
-import { DAY, HOUR, MIN, fromNow } from "@/lib/api/core/mock";
+import { DAY, HOUR, MIN, dayFromNow, fromNow } from "@/lib/api/core/mock";
 import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import type { DeskKey } from "@/lib/api/autonomy/catalogue";
 import { fixtureId } from "@/lib/api/autonomy/mock/actor";
-import { APPROVAL_IDS as A, INVOICE_IDS, OTHER_SUBJECT_IDS, SHIPMENT_IDS } from "@/lib/api/approvals/mock/fixtures";
+import { APPROVAL_IDS as A, BANK_CHASE_INVOICE_ID, INVOICE_IDS, OTHER_SUBJECT_IDS, SHIPMENT_IDS } from "@/lib/api/approvals/mock/fixtures";
 import type { CandidateKind, CaseLink, DeskCase, DeskTurn, OpenItem, OpenItemState, TurnSelection } from "../types";
 
 let itemSeq = 0;
@@ -30,6 +30,9 @@ function item(code: string, title: string, state: OpenItemState, o: Partial<Open
     ...rest,
   };
 }
+
+/** "30 Nov 2026" for a day offset from today, as the desk words a payment date (#367). */
+const paidOn = (offsetDays: number) => new Date(`${dayFromNow(offsetDays)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 const link = (subject_type: string, subject_id: string, ref: string, role: string): CaseLink => ({ subject_type, subject_id, ref, role });
 
@@ -134,6 +137,15 @@ function seeds(): CaseSeed[] {
       ],
       spent: "0.11", turnsToday: 0, nextWakeIn: 2 * DAY, ageDays: 18,
     },
+    // --- #367 waiting on the bank: the payment arrived, its inward remittance message did not
+    {
+      desk: "collections", subjectType: "invoice", subjectId: BANK_CHASE_INVOICE_ID, ref: "INV-2026-0144", label: "USD 18,900.00 received against INV-2026-0144",
+      items: [
+        item("bank_advice_missing:00000000-0000-4000-8005-000000005004:1", `Inward remittance message (IRM) not received yet for USD 18,900.00 paid on ${paidOn(-1)} against INV-2026-0144`, "waiting_for_you", { approval_id: A.bankAdvice, dueIn: 3 * DAY, waiting_on: "bank", next: ["propose_approval", "Ask the bank for it"] }),
+      ],
+      spent: "0.02", turnsToday: 1, nextWakeIn: 3 * DAY, ageDays: 2,
+    },
+    // --- end #367
     {
       desk: "sales", subjectType: "requirement", subjectId: OTHER_SUBJECT_IDS["ENQ-26-0144"], ref: "ENQ-26-0144", label: "Enquiry from Andes Foods, Callao: cumin and black pepper",
       items: [
