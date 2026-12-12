@@ -193,6 +193,7 @@
     "address": "Địa chỉ đăng ký",
     "addressMeta": "In trên mọi tài liệu",
     "editAddress": "Sửa địa chỉ đăng ký",
+    "draftElsewhere": "{fields}: không áp dụng ở đây. Hãy mở “{where}” và soạn ở đó.",
     "money": "Tiền và thời gian",
     "moneyMeta": "Tiền tệ cơ sở, năm tài chính, múi giờ",
     "editMoney": "Sửa tiền và thời gian",

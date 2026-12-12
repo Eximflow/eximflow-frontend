@@ -8,7 +8,7 @@ import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admi
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { isFilledValue } from "./paths";
 
-type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order";
+type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration";
 
 type Field = OpResult<"create_ai_draft">["fields"][number];
 type Missing = OpResult<"create_ai_draft">["missing"][number];
@@ -110,6 +110,55 @@ const KINDS: OpResult<"list_ai_draft_kinds"> = [
     ],
   },
   // --- end 259
+  // --- 260 product, company_profile, registration
+  {
+    kind: "product",
+    label: "Product",
+    fields: [
+      { path: "name", label: "Name" },
+      { path: "sku", label: "SKU" },
+      { path: "description", label: "Description" },
+      { path: "unit", label: "Unit" },
+      { path: "origin_country", label: "Country of origin" },
+      { path: "default_packing", label: "Default packing" },
+      { path: "technical_name", label: "Technical name" },
+      { path: "cas_number", label: "CAS number" },
+      { path: "grade", label: "Grade" },
+      { path: "customs_description", label: "Customs description" },
+      { path: "net_weight_per_unit", label: "Net weight per unit" },
+      { path: "weight_unit", label: "Weight unit" },
+      { path: "hs_code", label: "HS code" },
+      { path: "hs_country", label: "HS code country" },
+    ],
+  },
+  {
+    kind: "company_profile",
+    label: "Company profile",
+    fields: [
+      { path: "legal_name", label: "Legal name" },
+      { path: "trade_name", label: "Trade name" },
+      { path: "registered_address.line1", label: "Address line 1" },
+      { path: "registered_address.line2", label: "Address line 2" },
+      { path: "registered_address.city", label: "City" },
+      { path: "registered_address.region", label: "State or region" },
+      { path: "registered_address.postal_code", label: "Postal code" },
+      { path: "registered_address.country", label: "Country" },
+    ],
+  },
+  {
+    kind: "registration",
+    label: "Registration",
+    fields: [
+      { path: "type_code", label: "Registration type" },
+      { path: "number", label: "Registration number" },
+      { path: "country", label: "Country" },
+      { path: "issuer", label: "Issuer" },
+      { path: "valid_from", label: "Valid from" },
+      { path: "valid_to", label: "Valid to" },
+      { path: "document_id", label: "Certificate" },
+    ],
+  },
+  // --- end 260
 ];
 
 type Src = { label: string; make: (quote: string) => Omit<Evidence, "verified"> };
@@ -181,6 +230,45 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     ],
   },
   // --- end 259
+  // --- 260 synthetic. The HS code is a suggestion (confidence at most 0.7, other candidates in the reasoning) and is never
+  // pre-ticked; is_dg is never offered; a registration's document_id is added by the handler from the source document.
+  product: {
+    fields: [
+      f("name", "Name", "Sorbitol 70% Solution", 0.97, "Sorbitol 70% Solution"),
+      f("technical_name", "Technical name", "D-glucitol", 0.92, "D-glucitol (sorbitol), 70% w/w"),
+      f("grade", "Grade", "Technical", 0.9, "Grade: technical"),
+      f("origin_country", "Country of origin", "IN", 0.93, "Made in India", { display: "India" }),
+      f("hs_code", "HS code", "29054400", 0.7, "Sorbitol solution named in the sheet", { display: "2905.44.00 \u2014 D-glucitol (sorbitol)", reasoning: "Sorbitol solution named in the sheet. Also possible: 3824.60.00" }),
+      f("hs_country", "HS code country", "IN", 0.7, "Made in India", { display: "India", reasoning: "The HS code follows the country of origin." }),
+    ],
+    missing: [
+      { path: "sku", label: "SKU", reason: "not_stated" },
+      { path: "cas_number", label: "CAS number", reason: "evidence_not_found" },
+    ],
+  },
+  company_profile: {
+    fields: [
+      f("legal_name", "Legal name", "Harbour Spice Exports Private Limited", 0.97, "Harbour Spice Exports Private Limited"),
+      f("trade_name", "Trade name", "Harbour Spice", 0.9, "Harbour Spice"),
+      f("registered_address.line1", "Address line 1", "Plot 14, GIDC Estate", 0.94, "Plot 14, GIDC Estate"),
+      f("registered_address.city", "City", "Vadodara", 0.96, "Vadodara 390010"),
+      f("registered_address.region", "State or region", "Gujarat", 0.9, "Vadodara 390010, Gujarat"),
+      f("registered_address.postal_code", "Postal code", "390010", 0.95, "Vadodara 390010"),
+      f("registered_address.country", "Country", "IN", 0.92, "Gujarat, India", { display: "India" }),
+    ],
+    missing: [{ path: "registered_address.line2", label: "Address line 2", reason: "not_stated" }],
+  },
+  registration: {
+    fields: [
+      f("type_code", "Registration type", "IEC", 0.95, "IEC : 0512345678", { display: "Importer-Exporter Code (IEC)" }),
+      f("number", "Registration number", "0512345678", 0.96, "IEC : 0512345678"),
+      f("country", "Country", "IN", 0.93, "Directorate General of Foreign Trade, India", { display: "India" }),
+      f("issuer", "Issuer", "Directorate General of Foreign Trade", 0.9, "Directorate General of Foreign Trade"),
+      f("valid_from", "Valid from", "2019-04-12", 0.88, "Date of issue: 12-04-2019"),
+    ],
+    missing: [{ path: "valid_to", label: "Valid to", reason: "not_stated" }],
+  },
+  // --- end 260
 };
 
 interface Offered {
@@ -215,6 +303,11 @@ const SUBJECTS = new Set(["requirement", "document", "party", "quotation"]);
 // --- 259 per-kind subjects (the backend's _KIND_SUBJECTS): a sales_order draft starts from a quotation, a purchase_order draft from a sales order
 const KIND_SUBJECTS: Partial<Record<Kind, Set<string>>> = { sales_order: new Set(["quotation", "party", "document"]), purchase_order: new Set(["sales_order", "party", "document"]) };
 // --- end 259
+// --- 260 product and registration start from a document or nothing; a company profile has no subject
+KIND_SUBJECTS.product = new Set(["document"]);
+KIND_SUBJECTS.registration = new Set(["document"]);
+KIND_SUBJECTS.company_profile = new Set();
+// --- end 260
 
 
 let registered = false;
@@ -259,6 +352,9 @@ function defineHandlers(): void {
     const fields: Field[] = fx.fields
       .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject") && !(unsupported && x.path === "body"))
       .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: true }] }));
+    // --- 260 a registration keeps its source certificate; a pasted text has none
+    if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, from_source: false, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
+    // --- end 260
     const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
     drafts.set(id, { count: fields.length, decided: false });

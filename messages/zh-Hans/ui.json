@@ -72,7 +72,11 @@
         "no_list_price": "没有适用的标价",
         "tax_id_invalid": "已找到，但未通过登记校验",
         "supplier_required": "尚未选择供应商",
-        "no_cost_price": "销售订单上没有成本价"
+        "no_cost_price": "销售订单上没有成本价",
+        "no_valid_hs_code": "未找到有效的 HS 编码",
+        "hs_suggest_unavailable": "暂时无法提供 HS 编码建议",
+        "registration_type_unknown": "该国家不识别此登记类型",
+        "registration_invalid": "已找到，但号码未通过该国家的校验"
       },
       "source": {
         "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",

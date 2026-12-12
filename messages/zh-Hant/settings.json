@@ -193,6 +193,7 @@
     "address": "註冊地址",
     "addressMeta": "會列印於每份文件上",
     "editAddress": "編輯註冊地址",
+    "draftElsewhere": "{fields}：未套用到此處。請開啟「{where}」，在那裡擬稿。",
     "money": "金額及時間",
     "moneyMeta": "基本貨幣、財政年度、時區",
     "editMoney": "編輯金額及時間",
