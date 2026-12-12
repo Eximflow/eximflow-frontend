@@ -86,8 +86,8 @@ describe("mock mode", () => {
     expect((await fails(shipmentsApi.split(S2, { lines: [{ line_id: d.lines[0].id, quantity: "99999999" }] }, {}))).problem.details).toMatchObject({ code: "split_quantity_invalid", problem: "above_line", line_id: d.lines[0].id, line_no: 1 });
     expect((await fails(shipmentsApi.split(S2, { lines: [{ line_id: d.lines[0].id, quantity: "0" }] }, {}))).problem.details).toMatchObject({ code: "split_quantity_invalid", problem: "not_positive" });
     expect((await fails(shipmentsApi.split(S1, { lines: [{ line_id: "x", quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "shipment_not_splittable", shipment_id: S1 });
-    expect((await fails(shipmentsApi.merge({ into_shipment_id: S2, from_shipment_ids: [S1], reason: "x", into_version: 999 }))).problem.details).toMatchObject({ code: "merge_source_not_planning", shipment_id: S1 });
-    expect((await fails(shipmentsApi.merge({ into_shipment_id: S1, from_shipment_ids: [S2], reason: "x", into_version: 1 }))).problem.details).toMatchObject({ code: "shipment_not_splittable", shipment_id: S1 });
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: S2, from_shipment_ids: [S1], reason: "Same vessel", into_version: 999 }))).problem.details).toMatchObject({ code: "merge_source_not_planning", shipment_id: S1 });
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: S1, from_shipment_ids: [S2], reason: "Same vessel", into_version: 1 }))).problem.details).toMatchObject({ code: "shipment_not_splittable", shipment_id: S1 });
   });
 
   it("a copy can be merged into a copy of itself (the e2e flow); a shipment already booked cannot be a source", async () => {
@@ -95,10 +95,10 @@ describe("mock mode", () => {
     const second = (await shipmentsApi.duplicate(first.id, {})).shipment;
     const res = await shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [first.id], reason: "Same sailing", into_version: second.version });
     expect(res.merged).toEqual([{ id: first.id, ref: first.ref }]);
-    await expect(shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [S2], reason: "x", into_version: second.version + 1 })).rejects.toMatchObject({ problem: { details: { code: "merge_source_not_planning" } } });
+    await expect(shipmentsApi.merge({ into_shipment_id: second.id, from_shipment_ids: [S2], reason: "Same vessel", into_version: second.version + 1 })).rejects.toMatchObject({ problem: { details: { code: "merge_source_not_planning" } } });
   });
 
-  it("merge_incompatible: the mock refuses a different consignee, entity or currency, but not a different route or mode", async () => {
+  it("merge_incompatible: the mock refuses a different consignee, but not a different route or mode", async () => {
     const fails = async (p: Promise<unknown>) => (await p.then(() => null, (e: { problem: { details: Record<string, unknown> } }) => e)) as { problem: { details: Record<string, unknown> } };
     const target = (await shipmentsApi.duplicate(S2, { copy_lines: true })).shipment;
     const other = (await shipmentsApi.duplicate(S2, { copy_lines: true })).shipment;
@@ -106,10 +106,38 @@ describe("mock mode", () => {
     await shipmentsApi.update(other.id, { consignee_id: null, consignee_text: "Other Importer Ltd" }, { ifMatch: etagFor(other.version) });
     await shipmentsApi.update(target.id, { consignee_id: null, consignee_text: "Acme GmbH" }, { ifMatch: etagFor(target.version) });
     const fresh = await shipmentsApi.get(target.id);
-    expect((await fails(shipmentsApi.merge({ into_shipment_id: target.id, from_shipment_ids: [other.id], reason: "x", into_version: fresh.version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: ["consignee"] });
+    expect((await fails(shipmentsApi.merge({ into_shipment_id: target.id, from_shipment_ids: [other.id], reason: "Same vessel", into_version: fresh.version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: ["consignee"] });
     // a different route and mode are allowed
     await shipmentsApi.update(other.id, { consignee_text: " acme   gmbh ", pod: "NLRTM", mode: "air" }, { ifMatch: etagFor((await shipmentsApi.get(other.id)).version) });
     const res = await shipmentsApi.merge({ into_shipment_id: target.id, from_shipment_ids: [other.id], reason: "Same buyer", into_version: fresh.version });
     expect(res.merged).toEqual([{ id: other.id, ref: other.ref }]);
+  });
+
+  describe("merge_incompatible: entity and currency (mock mirrors the backend's incompatible_fields)", () => {
+    const fails = async (p: Promise<unknown>) => (await p.then(() => null, (e: { problem: { details: Record<string, unknown> } }) => e)) as { problem: { details: Record<string, unknown> } };
+    const fresh = async () => (await shipmentsApi.duplicate(S2, { copy_lines: false })).shipment;
+    const setEntity = async (id: string, entity: string) => shipmentsApi.update(id, { entity_id: entity } as never, { ifMatch: etagFor((await shipmentsApi.get(id)).version) });
+    const price = (id: string, currency: string) => shipmentsApi.addLine(id, { description: "Dye", quantity: "10", quantity_unit: "KGM", value_amount: "100.00", value_currency: currency }, {});
+    const mergeInto = async (into: string, from: string[]) => shipmentsApi.merge({ into_shipment_id: into, from_shipment_ids: from, reason: "Same sailing", into_version: (await shipmentsApi.get(into)).version });
+
+    it("a source in another legal entity is refused with fields [entity]", async () => {
+      const [a, b] = [await fresh(), await fresh()];
+      await setEntity(a.id, "00000000-0000-4000-8000-0000000000e1");
+      await setEntity(b.id, "00000000-0000-4000-8000-0000000000e2");
+      expect((await fails(mergeInto(a.id, [b.id]))).problem.details).toMatchObject({ code: "merge_incompatible", fields: ["entity"] });
+    });
+    it("two sources in different currencies clash even when the target has no valued line", async () => {
+      const [target, eur, usd] = [await fresh(), await fresh(), await fresh()];
+      await price(eur.id, "EUR");
+      await price(usd.id, "USD");
+      expect((await fails(mergeInto(target.id, [eur.id, usd.id]))).problem.details).toMatchObject({ code: "merge_incompatible", fields: ["currency"] });
+      expect((await mergeInto(target.id, [eur.id])).merged).toEqual([{ id: eur.id, ref: eur.ref }]);
+    });
+    it("the lines' currency decides, not the header's", async () => {
+      const [target, other] = [await fresh(), await fresh()];
+      await price(target.id, "EUR");
+      await price(other.id, "USD");
+      expect((await fails(mergeInto(target.id, [other.id]))).problem.details).toMatchObject({ fields: ["currency"] });
+    });
   });
 });

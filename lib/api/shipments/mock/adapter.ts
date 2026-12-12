@@ -40,6 +40,7 @@ import {
   validateMerge,
   mergeIncompatibleFields,
   mergeSourceOk,
+  mergeCurrency,
   validateMilestone,
   validateShareLink,
   validateSplit,
@@ -151,6 +152,7 @@ function rowOf(r: ShipmentRecord): ShipmentRow {
     id: s.id,
     ref: s.ref,
     customer_id: s.customer_id,
+    entity_id: s.entity_id,
     customer_name: customerName(s.customer_id),
     destination_country: s.destination_country,
     trade_direction: s.trade_direction,
@@ -1253,14 +1255,10 @@ export const mockShipmentsApi: ShipmentsApi = {
   merge: (body) => {
     const into = recordOf(body.into_shipment_id);
     const from = body.from_shipment_ids.map(recordOf);
-    // Currency is the one of the lines (the backend's `_merge_key`), else the header's.
-    const mergeable = (r: { row: Shipment; lines: readonly ShipmentLine[] }) => {
-      const currencies = new Set(r.lines.map((l) => l.value_currency).filter(Boolean));
-      return { ...r.row, currency: currencies.size === 1 ? [...currencies][0] : r.row.value_currency };
-    };
+    const mergeable = (r: { row: Shipment; lines: readonly ShipmentLine[] }) => ({ ...r.row, currency: mergeCurrency(r.lines, r.row.value_currency) });
     const issues = validateMerge(mergeable(into), from.map(mergeable), body);
     // What the schema would refuse comes first (422), then the guards in the backend's order: target, sources, fields.
-    const asked = issues.filter((i) => i.code === "same" || i.code === "nothing" || i.code === "reason_required");
+    const asked = issues.filter((i) => ["same", "nothing", "reason_required", "reason_short", "too_many", "duplicate"].includes(i.code));
     if (asked.length) invalid(asked);
     refuseGuard(into.row);
     for (const f of from) {

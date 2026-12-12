@@ -1,8 +1,12 @@
 import "@/components/ui/__tests__/helpers";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ComponentType, ReactNode } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
+import deShipments from "@/messages/de/shipments.json";
+import { I18nProvider } from "@/lib/i18n/provider";
+import type { Messages } from "@/lib/i18n/messages";
 import { apiErrorFrom } from "@/lib/api/core/errors";
 import { resetShipmentsMock, shipmentsApi, type ShipmentDetail } from "@/lib/api/shipments";
 import { shipmentId } from "@/lib/api/shipments/mock/ids";
@@ -229,5 +233,48 @@ describe("DuplicateDialog", () => {
     await waitFor(() => expect(push).toHaveBeenCalledWith("/shipments/EXP-9002"));
     expect(screen.queryByText(/Left out because/)).toBeNull();
     expect(spy.mock.calls[0][1]).toMatchObject({ copy_lines: false });
+  });
+});
+
+describe("SplitMergeDialog merge candidates follow the backend's merge rules", () => {
+  /** The candidate list with one shipment moved to `ops` (the mock list has none booked for this customer). */
+  async function listWith(other: { id: string }, ops: string) {
+    const real = shipmentsApi.list.bind(shipmentsApi);
+    vi.spyOn(shipmentsApi, "list").mockImplementation(async (q, o) => {
+      const r = await real(q, o);
+      return { ...r, items: r.items.map((row) => (row.id === other.id ? { ...row, tracks: { ...row.tracks, ops: { ...row.tracks.ops, state: ops } } } : row)) } as typeof r;
+    });
+  }
+
+  it("a booked candidate is listed but disabled with the backend's reason; a planning one on another route stays enabled", async () => {
+    const booked = await mergeable();
+    const elsewhere = await shipmentsApi.create({ trade_flow: "direct", customer_id: detail.customer_id, destination_country: "NL", incoterm: "CIF", payment_method: "lc_sight", pol: "INMUN", pod: "NLRTM" });
+    await shipmentsApi.addLine(elsewhere.id, { description: "Reactive dye", quantity: "5", quantity_unit: "KGM", value_amount: "10.00", value_currency: "EUR" }, {});
+    await listWith(booked, "booked");
+    renderDialog("merge");
+    const box = await screen.findByRole("checkbox", { name: `Merge ${booked.ref}` });
+    expect(box.getAttribute("aria-disabled") === "true" || (box as HTMLInputElement).disabled || box.hasAttribute("disabled")).toBe(true);
+    expect(await screen.findByText(`${booked.ref} is past planning or no longer open, so it can't be merged into another.`)).toBeTruthy();
+    const free = await screen.findByRole("checkbox", { name: `Merge ${elsewhere.ref}` });
+    expect(free.getAttribute("aria-disabled") === "true" || (free as HTMLInputElement).disabled || free.hasAttribute("disabled")).toBe(false);
+  });
+
+  it("the disabled reason is shown in the person's language (German), through the server-error keys", async () => {
+    const booked = await mergeable();
+    await listWith(booked, "booked");
+    const Provide = I18nProvider as unknown as ComponentType<{ locale: "de"; messages: Messages; children?: ReactNode }>;
+    const c = ctx();
+    render(
+      <Providers>
+        <Provide locale="de" messages={{ shipments: deShipments } as unknown as Messages}>
+          <ShipmentRecordContext.Provider value={c}>
+            <SplitMergeDialog ctx={c} open onClose={vi.fn()} mode="merge" />
+          </ShipmentRecordContext.Provider>
+        </Provide>
+      </Providers>,
+    );
+    const expected = (deShipments.splitMerge.error.merge_source_not_planning as string).replace("{ref}", booked.ref);
+    expect(await screen.findByText(expected)).toBeTruthy();
+    expect(screen.queryByText(/is past planning/)).toBeNull();
   });
 });

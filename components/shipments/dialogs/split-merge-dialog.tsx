@@ -12,22 +12,37 @@ import { cn } from "@/lib/cn";
 import { Callout, Checkbox, Dialog, NumberInput, QuantityText, Segmented, Textarea, useToast } from "@/components/ui";
 import { isApiError } from "@/lib/api/core/errors";
 import { shipmentsApi, shipmentsKeys, useMergeShipments, useShipmentList, useSplitShipment, type ShipmentRow } from "@/lib/api/shipments";
-import { cargoTotals, splitLine, validateMerge, validateSplit, type Issue, type Mergeable } from "@/lib/api/shipments/logic";
+import { cargoTotals, splitLine, validateMerge, validateSplit, mergeCurrency, MAX_MERGE_SOURCES, type Issue, type Mergeable } from "@/lib/api/shipments/logic";
 import { useLocale } from "@/lib/i18n";
 import { looseT, useShipT, type ShipT } from "../i18n";
 import { PhasePill } from "../parts/track-lanes";
 import type { ShipmentRecordCtx } from "../record/context";
 import { DialogActions, DialogError, useResetOnOpen } from "./common";
 
+/** One guard issue as a sentence in the person's language: the merge guards through the same keys the server's errors use. */
+function issueText(t: ShipT, locale: string, i: Issue): string {
+  const l = looseT(t);
+  const p = i.params;
+  if (p?.ref && (i.code === "closed" || i.code === "too_late")) {
+    if (p.role === "source") return t("splitMerge.error.merge_source_not_planning", { ref: p.ref });
+    return t(i.code === "closed" ? "splitMerge.error.not_splittable_closed" : "splitMerge.error.not_splittable_sailed", { ref: p.ref });
+  }
+  if (i.code === "different" && p?.fields?.length) {
+    const fields = new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(p.fields.map((f) => l(`splitMerge.field.${f}`, f.replace(/_/g, " "))));
+    return t("splitMerge.error.merge_incompatible", { fields });
+  }
+  return l(`planning.issue.${i.code}`, i.message);
+}
+
 function Issues({ issues }: { issues: Issue[] }) {
   const t = useShipT();
-  const l = looseT(t);
+  const locale = useLocale();
   if (!issues.length) return null;
   return (
     <Callout tone="block">
       <ul className="m-0 list-none p-0">
         {issues.map((i, n) => (
-          <li key={`${i.code}-${n}`}>{l(`planning.issue.${i.code}`, i.message)}</li>
+          <li key={`${i.code}-${n}`}>{issueText(t, locale, i)}</li>
         ))}
       </ul>
     </Callout>
@@ -130,9 +145,10 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
   const others = (candidates.items ?? []).filter((s) => s.id !== d.id);
   const chosen = others.filter((s) => mergeIds.includes(s.id));
   // A list row has no consignee or Incoterm: those are left out and the server checks them.
-  const asMergeable = (s: ShipmentRow | typeof d): Mergeable => ({ id: s.id, ref: s.ref, status: s.status, customer_id: s.customer_id, entity_id: s.entity_id, trade_direction: s.trade_direction, tracks: s.tracks, value_currency: s.value_currency, ..."incoterm" in s ? { incoterm: s.incoterm, consignee_id: s.consignee_id, consignee_text: s.consignee_text } : {} });
+  // The target is a detail: its lines give the currency (a priced line without an amount leaves the header empty).
+  const asMergeable = (s: ShipmentRow | typeof d): Mergeable => ({ id: s.id, ref: s.ref, status: s.status, customer_id: s.customer_id, entity_id: s.entity_id, trade_direction: s.trade_direction, tracks: s.tracks, value_currency: s.value_currency, ..."incoterm" in s ? { incoterm: s.incoterm, consignee_id: s.consignee_id, consignee_text: s.consignee_text, currency: mergeCurrency(s.lines, s.value_currency) } : {} });
   const mergeIssues = validateMerge(asMergeable(d), chosen.map(asMergeable), { reason });
-  const mismatch = (s: ShipmentRow) => validateMerge(asMergeable(d), [asMergeable(s)], { reason: "x" }).filter((i) => i.code === "different" || i.code === "too_late" || i.code === "closed");
+  const mismatch = (s: ShipmentRow) => validateMerge(asMergeable(d), [asMergeable(s)], { reason: "xxx" }).filter((i) => i.code === "different" || i.code === "too_late" || i.code === "closed");
 
   const error = split.error ?? merge.error;
   // Containers of the shipments being merged in are looked up only when the backend says a line is packed.
@@ -260,17 +276,16 @@ export function SplitMergeDialog({ ctx, open, onClose, mode: initialMode }: { ct
               <ul className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-line p-0">
                 {others.map((s) => {
                   const why = mismatch(s);
-                  const l = looseT(t);
                   return (
                     <li key={s.id} className={cn("flex items-start gap-3 px-3 py-2.5", why.length > 0 && "bg-subtle/60")}>
-                      <Checkbox checked={mergeIds.includes(s.id)} disabled={why.length > 0} ariaLabel={t("planning.mergeOne", { ref: s.ref })} onChange={(c) => setMergeIds((p) => (c ? [...p, s.id] : p.filter((x) => x !== s.id)))} />
+                      <Checkbox checked={mergeIds.includes(s.id)} disabled={why.length > 0 || (!mergeIds.includes(s.id) && mergeIds.length >= MAX_MERGE_SOURCES)} ariaLabel={t("planning.mergeOne", { ref: s.ref })} onChange={(c) => setMergeIds((p) => (c ? [...p, s.id] : p.filter((x) => x !== s.id)))} />
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-[13.5px]">
                           <span className="mono font-medium text-ink">{s.ref}</span>
                           <PhasePill phase={s.phase} size="sm" />
                           <span className="mono text-[12px] text-ink-4">{[s.pol, s.pod].join(" → ")}</span>
                         </div>
-                        {why.length > 0 && <div className="mt-0.5 text-[12px] text-ink-4">{why.map((i) => l(`planning.issue.${i.code}`, i.message)).join(" ")}</div>}
+                        {why.length > 0 && <div className="mt-0.5 text-[12px] text-ink-4">{why.map((i) => issueText(t, locale, i)).join(" ")}</div>}
                       </div>
                     </li>
                   );

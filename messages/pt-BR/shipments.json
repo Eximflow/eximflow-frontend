@@ -502,6 +502,7 @@
       "line_has_contents": "Uma linha escolhida está embalada em um contêiner. Retire-a do contêiner primeiro.",
       "quantity_positive": "A quantidade precisa ser maior que zero.",
       "reason_required": "Informe um motivo.",
+      "reason_short": "Informe um motivo com pelo menos 3 caracteres.",
       "same": "Um embarque não pode ser unido a si mesmo.",
       "unknown_line": "Esta linha não está neste embarque.",
       "required": "Preencha os campos marcados como obrigatórios.",

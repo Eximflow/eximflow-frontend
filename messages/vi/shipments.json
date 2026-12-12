@@ -502,6 +502,7 @@
       "line_has_contents": "Dòng đã chọn được đóng trong container. Hãy gỡ khỏi container trước.",
       "quantity_positive": "Số lượng phải lớn hơn không.",
       "reason_required": "Nhập lý do.",
+      "reason_short": "Nhập lý do có ít nhất 3 ký tự.",
       "same": "Không thể gộp một lô hàng vào chính nó.",
       "unknown_line": "Dòng này không thuộc lô hàng.",
       "required": "Điền các trường được đánh dấu là bắt buộc.",

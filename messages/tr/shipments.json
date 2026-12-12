@@ -502,6 +502,7 @@
       "line_has_contents": "Seçilen bir satır bir konteynere yüklü. Önce onu konteynerden çıkarın.",
       "quantity_positive": "Miktar sıfırdan büyük olmalı.",
       "reason_required": "Bir neden yazın.",
+      "reason_short": "En az 3 karakterlik bir neden yazın.",
       "same": "Bir sevkiyat kendi içine birleştirilemez.",
       "unknown_line": "Bu satır bu sevkiyatta yok.",
       "required": "Gerekli olarak işaretli alanları doldurun.",

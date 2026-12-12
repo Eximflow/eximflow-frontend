@@ -10,6 +10,8 @@ export interface Issue {
   field: string;
   code: string;
   message: string;
+  /** What the sentence is about, so the dialog can render its translated text (the merge guards). */
+  params?: { ref?: string; role?: "target" | "source"; fields?: readonly string[] };
 }
 
 const terminal = (s: Pick<Shipment, "status">) => s.status === "closed" || s.status === "cancelled";
@@ -100,13 +102,24 @@ export type Mergeable = Pick<Shipment, "id" | "ref" | "status" | "customer_id" |
   value_currency?: string | null;
 };
 
-/** The backend's `consignee_label`: the consignee party, else its free text with case and spacing ignored. */
+/** The backend's `consignee_label`: the consignee party, else its free text with case and spacing ignored
+ * (`str.casefold()`; upper then lower case maps ß and ſ the same way, so "STRASSE" and "straße" agree). */
 export function consigneeLabel(s: Pick<Mergeable, "consignee_id" | "consignee_text">): string | null | undefined {
   if (s.consignee_id === undefined && s.consignee_text === undefined) return undefined;
   if (s.consignee_id) return `party:${s.consignee_id}`;
-  const folded = (s.consignee_text ?? "").split(/\s+/).filter(Boolean).join(" ").toLowerCase();
+  const folded = (s.consignee_text ?? "").split(/\s+/).filter(Boolean).join(" ").toUpperCase().toLowerCase();
   return folded || null;
 }
+
+/** A shipment's merge currency (the backend's `_merge_key`): its lines' one currency, else the header's. */
+export function mergeCurrency(lines: readonly Pick<ShipmentLine, "value_currency">[] | undefined, header: string | null | undefined): string | null {
+  const currencies = new Set((lines ?? []).map((l) => l.value_currency).filter(Boolean));
+  return currencies.size === 1 ? [...currencies][0]! : (header ?? null);
+}
+
+/** The backend's `MAX_MERGE_SOURCES` and the shortest reason it accepts (after trimming). */
+export const MAX_MERGE_SOURCES = 10;
+export const MIN_MERGE_REASON = 3;
 
 const currencyOf = (s: Mergeable) => (s.currency !== undefined ? s.currency : (s.value_currency ?? null));
 
@@ -146,22 +159,28 @@ const FIELD_WORDS: Record<MergeField, string> = { customer: "customer", consigne
  */
 export function validateMerge(into: Mergeable, from: readonly Mergeable[], req: Pick<ShipmentMergeRequest, "reason">): Issue[] {
   const issues: Issue[] = [];
-  if (!from.length) issues.push({ field: "from_shipment_ids", code: "nothing", message: "Choose a shipment to merge in." });
-  if (!req.reason?.trim()) issues.push({ field: "reason", code: "reason_required", message: "Give a reason for merging." });
-  if (terminal(into)) issues.push({ field: "from_shipment_ids", code: "closed", message: `${into.ref} is closed or cancelled.` });
-  else if (!MERGE_TARGET_OPS.has(into.tracks.ops.state)) issues.push({ field: "from_shipment_ids", code: "too_late", message: `${into.ref} has already gated in.` });
+  const at = "from_shipment_ids";
+  if (!from.length) issues.push({ field: at, code: "nothing", message: "Choose a shipment to merge in." });
+  // What the request schema refuses with a 422: a reason of 3 to 500 characters, at most 10 sources, each once.
+  const reason = (req.reason ?? "").trim();
+  if (!reason) issues.push({ field: "reason", code: "reason_required", message: "Give a reason for merging." });
+  else if (reason.length < MIN_MERGE_REASON) issues.push({ field: "reason", code: "reason_short", message: `Give a reason of at least ${MIN_MERGE_REASON} characters.` });
+  if (from.length > MAX_MERGE_SOURCES) issues.push({ field: at, code: "too_many", message: `Merge at most ${MAX_MERGE_SOURCES} shipments at a time.` });
+  if (new Set(from.map((s) => s.id)).size !== from.length) issues.push({ field: at, code: "duplicate", message: "List each shipment once." });
+  if (terminal(into)) issues.push({ field: at, code: "closed", message: `${into.ref} is closed or cancelled, so it can't be split or merged.`, params: { ref: into.ref, role: "target" } });
+  else if (!MERGE_TARGET_OPS.has(into.tracks.ops.state)) issues.push({ field: at, code: "too_late", message: `${into.ref} is past cargo ready, so it can't be split or merged any more.`, params: { ref: into.ref, role: "target" } });
   for (const s of from) {
-    if (s.id === into.id) issues.push({ field: "from_shipment_ids", code: "same", message: "A shipment can't be merged into itself." });
-    else if (terminal(s)) issues.push({ field: "from_shipment_ids", code: "closed", message: `${s.ref} is closed or cancelled.` });
-    else if (!mergeSourceOk(s)) issues.push({ field: "from_shipment_ids", code: "too_late", message: `${s.ref} is past planning, so it can't be merged into another.` });
+    if (s.id === into.id) issues.push({ field: at, code: "same", message: "A shipment can't be merged into itself." });
+    else if (!mergeSourceOk(s)) issues.push({ field: at, code: "too_late", message: `${s.ref} is past planning or no longer open, so it can't be merged into another.`, params: { ref: s.ref, role: "source" } });
   }
   const reported = new Set<MergeField>();
   for (const s of from) {
     const fields = mergeIncompatibleFields(into, [s]);
     fields.forEach((f) => reported.add(f));
-    if (fields.length) issues.push({ field: "from_shipment_ids", code: "different", message: `${s.ref} has a different ${fields.map((f) => FIELD_WORDS[f]).join(", ")}.` });
+    if (fields.length) issues.push({ field: at, code: "different", message: `${s.ref} has a different ${fields.map((f) => FIELD_WORDS[f]).join(", ")}.`, params: { ref: s.ref, fields } });
   }
-  if (mergeIncompatibleFields(into, from).includes("currency") && !reported.has("currency")) issues.push({ field: "from_shipment_ids", code: "different", message: "The shipments chosen are in different currencies." });
+  const all = mergeIncompatibleFields(into, from);
+  if (all.includes("currency") && !reported.has("currency")) issues.push({ field: at, code: "different", message: "The shipments chosen are in different currencies.", params: { fields: ["currency"] } });
   return issues;
 }
 

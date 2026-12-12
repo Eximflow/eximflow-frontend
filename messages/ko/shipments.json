@@ -502,6 +502,7 @@
       "line_has_contents": "선택한 품목은 컨테이너에 적입되어 있습니다. 먼저 컨테이너에서 꺼내세요.",
       "quantity_positive": "수량은 0보다 커야 합니다.",
       "reason_required": "사유를 입력하세요.",
+      "reason_short": "사유를 3자 이상 입력하세요.",
       "same": "선적을 자기 자신에 병합할 수 없습니다.",
       "unknown_line": "그 품목은 이 선적에 없습니다.",
       "required": "필요한 항목으로 표시된 칸을 채우세요.",
