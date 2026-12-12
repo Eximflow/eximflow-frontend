@@ -36,7 +36,9 @@ import type {
   SavedView,
   ScheduleCadence,
   ScheduleRecipient,
+  ScheduleRecipientRead,
   ScheduleStatus,
+  ScheduleTarget,
 } from "./types";
 
 /* ================================================================== decimals */
@@ -955,7 +957,7 @@ export function validateSchedule(input: Partial<ReportScheduleCreate>, ctx: { re
  * Mark each recipient internal (a workspace member, matched by id or email) or external. External recipients
  * mean the report leaves the company: the schedule needs an approval before it sends (rule 4).
  */
-export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipient[] {
+export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipientRead[] {
   return recipients.map((r) => {
     const email = r.email.trim().toLowerCase();
     const m = members.find((x) => (r.user_id && x.id === r.user_id) || x.email.toLowerCase() === email);
@@ -967,10 +969,63 @@ export function needsApproval(recipients: readonly ScheduleRecipient[]): boolean
   return recipients.some((r) => r.external);
 }
 
-/** Whether the external recipients changed (adding one re-opens the approval; removing them doesn't). */
+/** Whether the external recipients changed (adding one re-opens the approval; removing them doesn't). Kept for callers that only ask about new addresses; the approval rule itself is `asksApprovalAgain`. */
 export function addsExternalRecipient(before: readonly ScheduleRecipient[], after: readonly ScheduleRecipient[]): boolean {
   const had = new Set(before.filter((r) => r.external).map((r) => r.email.toLowerCase()));
   return after.some((r) => r.external && !had.has(r.email.toLowerCase()));
+}
+
+type FingerprintInput = { target: ScheduleTarget; format: string; recipients: readonly ScheduleRecipient[]; subject?: string | null; message?: string | null };
+
+/** What a person approves for outside recipients: the target, format, outside addresses (sorted), subject and message. Mirrors the backend's `schedule_fingerprint`. */
+export function approvalFingerprint(s: FingerprintInput): string {
+  const text = (v: string | null | undefined) => (v && v.trim() ? v : null);
+  const outside = [...new Set(s.recipients.filter((r) => r.external).map((r) => r.email.toLowerCase()))].sort();
+  const target = s.target.kind === "dashboard" ? { kind: "dashboard", dashboard_id: s.target.dashboard_id } : { kind: "report", report_key: s.target.report_key, saved_view_id: s.target.saved_view_id ?? null };
+  return JSON.stringify([target, s.format, outside, text(s.subject), text(s.message)]);
+}
+
+/**
+ * Whether saving a change sends the schedule back for approval (the backend's `_settle_approval`). Nothing to ask
+ * when no recipient is outside. Active or paused: when what was approved changed (`approvedFingerprint` is the
+ * server's; the stored schedule stands in for it). Pending: when that changed, or the cadence did. Rejected: when
+ * what was asked for changed.
+ */
+export function asksApprovalAgain(
+  before: FingerprintInput & { status: ScheduleStatus; cadence: ScheduleCadence },
+  after: FingerprintInput & { cadence: ScheduleCadence },
+  approvedFingerprint?: string,
+): boolean {
+  if (!needsApproval(after.recipients)) return false;
+  const now = approvalFingerprint(after);
+  if (before.status === "active" || before.status === "paused") return now !== (approvedFingerprint ?? approvalFingerprint(before));
+  if (before.status === "pending_approval") return now !== approvalFingerprint(before) || JSON.stringify(sortedCadence(before.cadence)) !== JSON.stringify(sortedCadence(after.cadence));
+  return now !== approvalFingerprint(before);
+}
+
+/**
+ * Only the fields a person changed, for a PATCH: the backend re-checks the target against the editor whenever
+ * `target` is sent (an admin who only renames another member's schedule must not trip on the creator's personal
+ * view), and a changed field can ask for approval again.
+ */
+export function scheduleChanges(before: ReportScheduleCreate, after: ReportScheduleCreate): Partial<ReportScheduleCreate> {
+  const out: Partial<ReportScheduleCreate> = {};
+  const norm = (v: unknown) => JSON.stringify(v ?? null);
+  const people = (r: readonly ScheduleRecipient[]) => norm([...r].map((x) => `${x.user_id ?? ""}|${x.email.trim().toLowerCase()}`).sort());
+  const target = (x: ScheduleTarget) => norm(x.kind === "report" ? { ...x, saved_view_id: x.saved_view_id ?? null } : x);
+  if (before.name !== after.name) out.name = after.name;
+  if (target(before.target) !== target(after.target)) out.target = after.target;
+  if (norm(sortedCadence(before.cadence)) !== norm(sortedCadence(after.cadence))) out.cadence = after.cadence;
+  if (before.format !== after.format) out.format = after.format;
+  if (people(before.recipients) !== people(after.recipients)) out.recipients = after.recipients;
+  if ((before.subject || null) !== (after.subject || null)) out.subject = after.subject ?? null;
+  if ((before.message || null) !== (after.message || null)) out.message = after.message ?? null;
+  if (Boolean(before.skip_if_empty) !== Boolean(after.skip_if_empty)) out.skip_if_empty = after.skip_if_empty ?? false;
+  return out;
+}
+
+function sortedCadence(c: ScheduleCadence) {
+  return { frequency: c.frequency, time: c.time, timezone: c.timezone, weekdays: c.weekdays ? [...c.weekdays].sort() : null, day_of_month: c.day_of_month ?? null };
 }
 
 export type ScheduleAction = "pause" | "resume" | "approve" | "reject" | "send_now" | "edit" | "archive";

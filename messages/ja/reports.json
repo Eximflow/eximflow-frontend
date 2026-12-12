@@ -685,11 +685,24 @@
       "failed": "失敗"
     },
     "runs": "最近の送信",
+    "runsMore": "以前の送信を表示",
+    "viewApproval": "承認を見る",
+    "runError": {
+      "creator_no_access": "この設定をした人は、このレポートを開けなくなりました。",
+      "saved_view_unavailable": "保存したビューは削除されました。",
+      "report_unavailable": "このレポートはワークスペースで利用できなくなりました。",
+      "too_many_rows": "行数が多すぎて送信できません。保存したビューで絞り込んでください。",
+      "target_not_supported": "これはスケジュール送信できません。",
+      "external_not_sent": "チームに送信しました。社外の宛先は承認が有効でないため除外されました。",
+      "render_failed": "ファイルを作成できませんでした。次回に再試行します。",
+      "unknown": "この送信は完了しませんでした。"
+    },
     "trigger": {
       "schedule": "スケジュールどおり",
       "manual": "手動で送信"
     },
     "sent": "送信先：{count, plural, one {#名} other {#名}}",
+    "skippedEmpty": "送信なし: レポートに行がありません。",
     "errors": {
       "nameRequired": "名称を入力してください",
       "nameTooLong": "名称を短くしてください",
@@ -748,7 +761,7 @@
       "7": "日"
     },
     "defaultView": "レポートを開いたときの状態",
-    "editAndAsk": "編集してもう一度承認を依頼",
+    "editAndAsk": "スケジュールを編集",
     "help": "選んだビューの絞り込みを適用したファイルとして、レポートが送信されます。",
     "insideOnly": "送信されるのはワークスペース内の人だけです。",
     "listMeta": "メールで定期送信するレポートとダッシュボード",
@@ -771,8 +784,8 @@
     "rejected": "配信スケジュールを却下しました",
     "rejectedBanner": "却下されました：{reason}",
     "removeRecipient": "{name}を削除",
-    "reopens": "社外のアドレスを追加したため、送信前にあらためて承認が必要になります。",
-    "restored": "配信スケジュールを復元しました。再開するまで一時停止中です。",
+    "reopens": "この変更には再度の承認が必要です。承認されるまでスケジュールは送信されません。",
+    "restored": "スケジュールを復元しました。",
     "resumed": "配信スケジュールを再開しました",
     "saveForApproval": "保存して承認を依頼",
     "saved": "レポートを配信設定しました",

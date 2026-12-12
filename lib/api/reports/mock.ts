@@ -34,8 +34,9 @@ import { REALISATION_DAYS, runReport, type EngineContext } from "./engine";
 import { buildDataset, uid, type FxDataset } from "./fixtures";
 import { interpretQuestion, reportHighlights } from "./insights";
 import {
-  addsExternalRecipient,
   cellLabel,
+  approvalFingerprint,
+  asksApprovalAgain,
   classifyRecipients,
   datePreset,
   exportFileName,
@@ -274,9 +275,9 @@ function seedSchedules(): ReportSchedule[] {
 function seedRuns(): ScheduleRun[] {
   const now = Date.now();
   const out: ScheduleRun[] = [];
-  for (let i = 0; i < 6; i++) out.push({ id: uid("rrn", i + 1), schedule_id: ids.schedule(1), ran_at: new Date(now - (2 + i * 7) * DAY).toISOString(), status: i === 3 ? "failed" : "sent", recipient_count: 2, row_count: i === 3 ? null : 24 - i, file_name: i === 3 ? null : `order-book-${new Date(now - (2 + i * 7) * DAY).toISOString().slice(0, 10)}.xlsx`, error: i === 3 ? "The mail server didn't accept the message. It will try again next time." : null, trigger: "schedule" });
-  for (let i = 0; i < 3; i++) out.push({ id: uid("rrn", 20 + i), schedule_id: ids.schedule(3), ran_at: new Date(now - (9 + i) * DAY).toISOString(), status: i === 0 ? "skipped_empty" : "sent", recipient_count: 2, row_count: i === 0 ? 0 : 7 + i, file_name: i === 0 ? null : "pending-documents.csv", error: null, trigger: "schedule" });
-  for (let i = 0; i < 4; i++) out.push({ id: uid("rrn", 40 + i), schedule_id: ids.schedule(4), ran_at: new Date(now - (5 + i * 7) * DAY).toISOString(), status: "sent", recipient_count: 1, row_count: null, file_name: "owner-overview.pdf", error: null, trigger: "schedule" });
+  for (let i = 0; i < 6; i++) out.push({ id: uid("rrn", i + 1), schedule_id: ids.schedule(1), ran_at: new Date(now - (2 + i * 7) * DAY).toISOString(), status: i === 3 ? "failed" : "sent", recipient_count: 2, row_count: i === 3 ? null : 24 - i, file_name: i === 3 ? null : `order-book-${new Date(now - (2 + i * 7) * DAY).toISOString().slice(0, 10)}.xlsx`, error: i === 3 ? "render_failed" : null, trigger: "schedule", scheduled_for: new Date(now - (2 + i * 7) * DAY).toISOString() });
+  for (let i = 0; i < 3; i++) out.push({ id: uid("rrn", 20 + i), schedule_id: ids.schedule(3), ran_at: new Date(now - (9 + i) * DAY).toISOString(), status: i === 0 ? "skipped_empty" : "sent", recipient_count: 2, row_count: i === 0 ? 0 : 7 + i, file_name: i === 0 ? null : "pending-documents.csv", error: null, trigger: "schedule", scheduled_for: new Date(now - (9 + i) * DAY).toISOString() });
+  for (let i = 0; i < 4; i++) out.push({ id: uid("rrn", 40 + i), schedule_id: ids.schedule(4), ran_at: new Date(now - (5 + i * 7) * DAY).toISOString(), status: "sent", recipient_count: 1, row_count: null, file_name: "owner-overview.pdf", error: null, trigger: "schedule", scheduled_for: new Date(now - (5 + i * 7) * DAY).toISOString() });
   return out.sort((a, b) => b.ran_at.localeCompare(a.ran_at));
 }
 
@@ -345,6 +346,7 @@ export function resetReportsMock(): void {
   dashboards.reset();
   exportJobs.reset();
   runs = seedRuns();
+  approvedFp.clear();
   for (let n = 1; n <= 4; n++) if (savedViewsStore.has(ids.view(n))) savedViewsStore.remove(ids.view(n));
   seedViews();
 }
@@ -369,20 +371,51 @@ function withNextRun(s: ReportSchedule): ReportSchedule {
 
 function canEditSchedule(s: ReportSchedule): boolean {
   const me = session();
-  return s.created_by === me.userId || me.permissions.includes("tenant:manage");
+  return s.created_by === me.userId || me.permissions.includes("settings:manage");
 }
 
+/** Who a schedule's target must be readable by: the person scheduling it (the backend's `_target`: 403 `target_not_readable`, 404 `dashboard_not_found`, 422 `unknown_report`). */
 function assertTarget(target: ReportScheduleCreate["target"]) {
+  const readable = (detail: string, extra: Record<string, unknown> = {}) => mockError(403, detail, { code: "target_not_readable", ...extra }, "Not allowed");
   if (target.kind === "report") {
     const def = reportDefinition(target.report_key);
-    if (!def) throw validation({ target: "targetRequired" });
-    assertRunnable(target.report_key);
+    const s = session();
+    const a = def ? reportAvailability(def, { permissions: s.permissions, enabledPacks: s.enabledPacks }) : "unknown";
+    if (!def || a === "pack_not_enabled" || a === "unknown") throw mockError(422, `The report ${target.report_key} isn't available in this workspace.`, { code: "unknown_report", report_key: target.report_key }, "Validation failed");
+    if (a === "forbidden") throw readable(`You can't schedule the ${def.title} report: you can't open it.`, { report_key: def.key });
     if (target.saved_view_id) {
-      if (!savedViewsStore.has(target.saved_view_id) || savedViewsStore.get(target.saved_view_id).page !== reportViewPage(target.report_key)) throw validation({ "target.saved_view_id": "targetRequired" });
+      if (!savedViewsStore.has(target.saved_view_id) || savedViewsStore.get(target.saved_view_id).page !== reportViewPage(target.report_key)) throw mockError(422, `That saved view isn't one of this person's views of ${def.title}.`, { code: "saved_view_mismatch" }, "Validation failed");
     }
-  } else if (!dashboards.has(target.dashboard_id) || dashboards.get(target.dashboard_id).archived_at) {
-    throw validation({ "target.dashboard_id": "targetRequired" });
+    return;
   }
+  const d = dashboards.has(target.dashboard_id) ? dashboards.get(target.dashboard_id) : null;
+  if (d && d.scope === "user" && d.owner_user_id !== session().userId) throw readable("You can't schedule another member's personal dashboard: you can't open it.");
+  if (!d || d.archived_at) throw mockError(404, "We couldn't find that dashboard.", { code: "dashboard_not_found" }, "Not found");
+}
+
+/** A dashboard has no single table to put in a CSV (422 `format_not_supported`). */
+function assertFormat(target: ReportScheduleCreate["target"], format: ReportScheduleCreate["format"]) {
+  if (target.kind === "dashboard" && format === "csv") throw mockError(422, "A dashboard can be sent as Excel or PDF, not CSV.", { code: "format_not_supported", format }, "Validation failed");
+}
+
+/** An address that is an active member's counts as that member; a member id that isn't one is refused (422 `recipient_not_member`). */
+function assertRecipients(recipients: readonly ReportScheduleCreate["recipients"][number][]) {
+  const missing = recipients.filter((r) => r.user_id && !MEMBERS.some((m) => m.id === r.user_id)).map((r) => r.user_id as string);
+  if (missing.length) throw mockError(422, "One recipient isn't an active member of this workspace.", { code: "recipient_not_member", user_ids: missing }, "Validation failed");
+}
+
+/** What was approved per schedule (the backend's `approved_fingerprint`); an active schedule with no entry stands approved as it is. */
+const approvedFp = new Map<string, string>();
+
+/** The backend's check order on a write: found (404), the person's to change (403), archived (409), then the version (412/428). */
+function writable(id: string): ReportSchedule {
+  const current = schedules.get(id);
+  if (!canEditSchedule(current)) throw mockError(403, "Only the person who made this schedule, or a workspace admin, can change it.", { code: "schedule_change_not_allowed" }, "Not allowed");
+  return current;
+}
+
+function notArchived(s: ReportSchedule) {
+  if (s.archived_at) throw mockError(409, "This schedule is archived. Restore it to change it.", { code: "subject_archived" }, "Archived");
 }
 
 function assertRunnable(key: ReportKey) {
@@ -394,6 +427,9 @@ function assertRunnable(key: ReportKey) {
   if (a === "pack_not_enabled") throw mockError(404, `${def.title} applies to ${def.packs!.join(", ")} only.`, { code: "pack_not_enabled" }, "Not available for this workspace");
   return def;
 }
+
+/** "Send now" is limited to 5 an hour per schedule (429 `send_now_limited`). */
+const SEND_NOW_PER_HOUR = 5;
 
 function emit(type: string, subjectType: string, id: string, payload: Record<string, unknown> = {}) {
   emitMockStreamEvent({ type, subject_type: subjectType, subject_id: id, payload });
@@ -559,7 +595,7 @@ export const reportsMockApi: ReportsApi = {
         (!q.report_key || (s.target.kind === "report" && s.target.report_key === q.report_key)) &&
         (!q.dashboard_id || (s.target.kind === "dashboard" && s.target.dashboard_id === q.dashboard_id)) &&
         // People see their own schedules and those they receive; managers see all.
-        (me.permissions.includes("tenant:manage") || s.created_by === me.userId || s.recipients.some((r) => r.user_id === me.userId)),
+        (me.permissions.includes("settings:manage") || s.created_by === me.userId || s.recipients.some((r) => r.user_id === me.userId)),
       sort: (a, b) => a.name.localeCompare(b.name),
       cursor: q.cursor,
       limit: q.limit ?? 50,
@@ -582,6 +618,8 @@ export const reportsMockApi: ReportsApi = {
     const errors = validateSchedule(body, { reportFormats: def?.formats });
     if (Object.keys(errors).length) throw validation(errors);
     assertTarget(body.target);
+    assertFormat(body.target, body.format);
+    assertRecipients(body.recipients);
     const recipients = classifyRecipients(body.recipients, MEMBERS);
     const external = needsApproval(recipients);
     const now = new Date().toISOString();
@@ -612,18 +650,35 @@ export const reportsMockApi: ReportsApi = {
   },
 
   async updateSchedule(id, input: ReportScheduleUpdate, ifMatch) {
-    const current = schedules.get(id);
+    const current = writable(id);
+    notArchived(current);
     checkVersion(current.version, ifMatch);
-    if (!canEditSchedule(current)) throw forbidden("Only the person who set this up, or an owner or admin, can change it.");
     const merged = cleanSchedule({ ...current, ...input } as ReportScheduleCreate);
     const def = merged.target.kind === "report" ? reportDefinition(merged.target.report_key) : null;
     const errors = validateSchedule(merged, { reportFormats: def?.formats });
     if (Object.keys(errors).length) throw validation(errors);
     if (input.target) assertTarget(merged.target);
+    if (input.target || input.format) assertFormat(merged.target, merged.format);
+    if (input.recipients) assertRecipients(merged.recipients);
     const recipients = classifyRecipients(merged.recipients, MEMBERS);
-    // A new outside recipient re-opens the approval; a rejected schedule goes back for approval when edited.
-    const reopen = (addsExternalRecipient(current.recipients, recipients) && needsApproval(recipients)) || (current.status === "rejected" && needsApproval(recipients));
-    const status = reopen ? "pending_approval" : current.status === "rejected" || (current.status === "pending_approval" && !needsApproval(recipients)) ? "active" : current.status;
+    const next = { target: merged.target, format: merged.format, recipients, subject: merged.subject ?? null, message: merged.message ?? null, cadence: merged.cadence };
+    // The backend's `_settle_approval`: members only (nothing to approve), or ask again, or keep.
+    const outside = needsApproval(recipients);
+    const asksAgain = asksApprovalAgain(current, next, approvedFp.get(id));
+    let status = current.status;
+    let approvalId = current.approval_id;
+    let rejection = current.rejection_reason;
+    if (!outside) {
+      if (status === "pending_approval" || status === "rejected") status = "active";
+      if (current.status === "pending_approval" || current.status === "rejected") {
+        approvalId = null;
+        rejection = null;
+      }
+    } else if (asksAgain) {
+      status = "pending_approval";
+      approvalId = ids.approval(900 + current.version + schedules.all().length);
+      rejection = null;
+    }
     const row = schedules.update(
       id,
       {
@@ -636,8 +691,8 @@ export const reportsMockApi: ReportsApi = {
         message: merged.message ?? null,
         skip_if_empty: merged.skip_if_empty ?? false,
         status,
-        approval_id: status === "pending_approval" ? (reopen ? ids.approval(900 + current.version + schedules.all().length) : current.approval_id) : null,
-        rejection_reason: status === "pending_approval" || status === "active" ? null : current.rejection_reason,
+        approval_id: approvalId,
+        rejection_reason: rejection,
       },
       ifMatch,
     );
@@ -652,7 +707,8 @@ export const reportsMockApi: ReportsApi = {
     if (!has("approvals:decide")) throw forbidden("Approving needs approvals:decide.");
     const current = schedules.get(s.id);
     if (!scheduleTransition(current.status, "approve")) throw mockError(409, "This schedule isn't waiting for an approval.", { code: "invalid_transition", status: current.status }, "Can't approve");
-    const row = schedules.update(s.id, { status: "active", approval_id: null }, current.version);
+    approvedFp.set(s.id, approvalFingerprint(current));
+    const row = schedules.update(s.id, { status: "active", rejection_reason: null }, current.version);
     emit("report_schedule.approved", "report_schedule", s.id);
     return mockResponse(withNextRun(row));
   },
@@ -662,16 +718,21 @@ export const reportsMockApi: ReportsApi = {
     if (!reason.trim()) throw validation({ reason: "nameRequired" });
     const current = schedules.get(s.id);
     if (!scheduleTransition(current.status, "reject")) throw mockError(409, "This schedule isn't waiting for an approval.", { code: "invalid_transition", status: current.status }, "Can't reject");
-    const row = schedules.update(s.id, { status: "rejected", approval_id: null, rejection_reason: reason.trim() }, current.version);
+    const row = schedules.update(s.id, { status: "rejected", rejection_reason: reason.trim() }, current.version);
     emit("report_schedule.rejected", "report_schedule", s.id);
     return mockResponse(withNextRun(row));
   },
 
   async sendScheduleNow(id) {
-    const current = schedules.get(id);
-    if (current.archived_at) throw mockError(409, "This schedule is archived. Restore it to send it.", { code: "subject_archived" });
-    if (!scheduleTransition(current.status, "send_now")) throw mockError(409, current.status === "pending_approval" ? "It can send once the approval is decided." : "A rejected schedule can't send. Edit it and ask again.", { code: "approval_pending", status: current.status }, "Can't send yet");
-    if (!canEditSchedule(current)) throw forbidden("Only the person who set this up, or an owner or admin, can send it.");
+    const current = writable(id);
+    if (current.archived_at || !scheduleTransition(current.status, "send_now")) throw mockError(409, "This schedule can't be sent now: it waits for approval, was rejected or is archived.", { code: "schedule_not_sendable", status: current.status }, "Can't send yet");
+    // At most 5 an hour per schedule, counted from the run log.
+    const recent = runs.filter((r) => r.schedule_id === id && r.trigger === "manual" && Date.now() - Date.parse(r.ran_at) < HOUR);
+    if (recent.length >= SEND_NOW_PER_HOUR) {
+      const oldest = Date.parse(recent[SEND_NOW_PER_HOUR - 1].ran_at);
+      const minutes = Math.max(1, Math.ceil((oldest + HOUR - Date.now()) / 60_000));
+      throw mockError(429, `This schedule was sent ${SEND_NOW_PER_HOUR} times in the last hour. Try again in ${minutes} min.`, { code: "send_now_limited" }, "Too many requests");
+    }
     let rowCount: number | null = null;
     if (current.target.kind === "report") rowCount = runReport(data(), current.target.report_key, { limit: 1 }, engineCtx()).total_count;
     const skipped = current.skip_if_empty && rowCount === 0;
@@ -679,6 +740,7 @@ export const reportsMockApi: ReportsApi = {
       id: uid("rrn", 1000 + runs.length),
       schedule_id: id,
       ran_at: new Date().toISOString(),
+      scheduled_for: null,
       status: skipped ? "skipped_empty" : "sent",
       recipient_count: current.recipients.length,
       row_count: rowCount,
@@ -687,29 +749,29 @@ export const reportsMockApi: ReportsApi = {
       trigger: "manual",
     };
     runs = [run, ...runs];
+    // Never moves the next run.
     schedules.update(id, { last_run_at: run.ran_at, last_run_status: run.status }, current.version);
     emit("report_schedule.sent", "report_schedule", id, { run_id: run.id });
     return mockResponse(run);
   },
 
   async archiveSchedule(id, ifMatch) {
-    const current = schedules.get(id);
+    const current = writable(id);
+    notArchived(current);
     checkVersion(current.version, ifMatch);
-    if (!canEditSchedule(current)) throw forbidden("Only the person who set this up, or an owner or admin, can archive it.");
     schedules.archive(id, ifMatch);
     emit("report_schedule.archived", "report_schedule", id);
     return mockResponse(undefined);
   },
 
-  async restoreSchedule(id) {
-    const current = schedules.get(id);
-    if (!current.archived_at) throw mockError(400, "This schedule isn't archived.", { code: "not_archived" }, "Nothing to restore");
-    if (!canEditSchedule(current)) throw forbidden("Only the person who set this up, or an owner or admin, can restore it.");
-    // A restored schedule comes back paused, so nothing sends until someone resumes it.
+  async restoreSchedule(id, ifMatch) {
+    const current = writable(id);
+    if (!current.archived_at) throw mockError(409, "This schedule isn't archived.", { code: "not_archived" }, "Nothing to restore");
+    checkVersion(current.version, ifMatch);
+    // It returns to the status it had (archiving never changed it).
     const row = schedules.restore(id, current.version);
-    const paused = row.status === "active" ? schedules.update(id, { status: "paused" }, row.version) : row;
     emit("report_schedule.restored", "report_schedule", id);
-    return mockResponse(withNextRun(paused));
+    return mockResponse(withNextRun(row));
   },
 
   async listScheduleRuns(id, q) {
@@ -825,13 +887,14 @@ function clearDefault(except?: string) {
 }
 
 async function transition(id: string, action: "pause" | "resume", ifMatch: string): Promise<ReportSchedule> {
-  const current = schedules.get(id);
+  const current = writable(id);
+  notArchived(current);
+  // The backend checks the status before the version.
+  if (action === "pause" && current.status !== "active") throw mockError(409, "Only an active schedule can be paused.", { code: "schedule_not_active", status: current.status }, "Can't do that now");
+  if (action === "resume" && current.status === "rejected") throw mockError(409, "This schedule's outside recipients were rejected. Change them to ask for approval again.", { code: "schedule_rejected" }, "Can't do that now");
+  if (action === "resume" && current.status !== "paused") throw mockError(409, "Only a paused schedule can be resumed.", { code: "schedule_not_paused", status: current.status }, "Can't do that now");
   checkVersion(current.version, ifMatch);
-  if (!canEditSchedule(current)) throw forbidden("Only the person who set this up, or an owner or admin, can change it.");
-  if (current.archived_at) throw mockError(409, "This schedule is archived. Restore it to change it.", { code: "subject_archived" });
-  const next = scheduleTransition(current.status, action);
-  if (!next) throw mockError(409, action === "pause" ? "Only an active schedule can be paused." : "Only a paused schedule can be resumed.", { code: "invalid_transition", status: current.status }, "Can't do that now");
-  const row = schedules.update(id, { status: next }, ifMatch);
+  const row = schedules.update(id, { status: action === "pause" ? "paused" : "active" }, ifMatch);
   emit(`report_schedule.${action === "pause" ? "paused" : "resumed"}`, "report_schedule", id);
   return mockResponse(withNextRun(row));
 }
