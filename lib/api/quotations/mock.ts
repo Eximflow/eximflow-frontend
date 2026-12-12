@@ -4,6 +4,8 @@
  * future validity date and a cleared margin; revising supersedes; accepting creates the sales order
  * (and optionally the PI); archiving a draft revision brings back the one it superseded.
  */
+import { outOfDateDocumentIds } from "@/lib/api/documents/mock-out-of-date";
+import { documentsStaleSource } from "@/lib/api/documents/mock/state";
 import { rememberSalesOutboxItem } from "@/lib/api/sales/outbox";
 import { defineMockOp, hasMockOp } from "@/lib/api/core/ops";
 import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
@@ -243,6 +245,9 @@ function send(id: string, version: number, message: SendMessageInput | null): { 
   const now = new Date();
   const outboxId = rememberSalesOutboxItem(newId());
   writtenMap().set(outboxId, [...message.contact_ids]);
+  // #551: what the backend flags at send time (issued, current and out of date; merged set files expand to their items).
+  const attached = message.document_ids ?? (q.document ? [q.document.document_id] : []);
+  const staleIds = outOfDateDocumentIds(attached, documentsStaleSource);
   const out: OutboundMessage = {
     id: newId(),
     approval_id: newId(),
@@ -257,7 +262,7 @@ function send(id: string, version: number, message: SendMessageInput | null): { 
     subject_id: q.id,
     subject: message.subject ?? `Quotation ${q.ref}`,
     body: message.body ?? "",
-    attachments: (message.document_ids ?? (q.document ? [q.document.document_id] : [])).map((docId) => ({ document_id: docId, document_type_code: "QUOTATION", filename: `${q.ref}-r${q.revision}.pdf`, out_of_date: false })),
+    attachments: attached.map((docId) => ({ document_id: docId, document_type_code: "QUOTATION", filename: `${q.ref}-r${q.revision}.pdf`, out_of_date: staleIds.includes(docId) })),
     template_id: message.template_id ?? null,
     whatsapp_template_name: null,
     thread_id: null,
