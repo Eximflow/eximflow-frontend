@@ -63,16 +63,20 @@ test.describe("cost sheet (QUO-03)", () => {
   test("drafts a line's costs from a supplier quote; the amounts are marked and nothing is saved", async ({ page }) => {
     await page.goto(`/sales/quotations/${QT0125}?tab=costing`);
     await expect(page.getByTestId("cost-sheet")).toBeVisible();
+    // The line already has a unit cost: the draft never overwrites it, so start from a blank one.
+    await page.getByLabel(/^Unit cost/).filter({ visible: true }).first().fill("");
     await draftFromText(page, page.getByTestId("cost-sheet").getByRole("button", { name: "Draft with AI", exact: true }), "Supplier quote: unit cost 412.50, packing 4.50, prices in USD");
     await expect(page.getByLabel(/^Unit cost/).filter({ visible: true }).first()).toHaveValue("412.5");
-    await expect(page.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true }).first()).toBeVisible();
+    const marks = page.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true });
+    await expect(marks.first()).toBeVisible();
+    const before = await marks.count();
     await noHorizontalScroll(page);
     // Typing over the cost clears its mark.
     const field = page.getByLabel(/^Unit cost/).filter({ visible: true }).first();
     await field.click();
     await field.press("ControlOrMeta+a");
     await field.pressSequentially("400");
-    await expect(page.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true })).toHaveCount(1);
+    await expect(marks).toHaveCount(before - 1);
   });
 });
 
