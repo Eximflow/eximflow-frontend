@@ -685,11 +685,24 @@
       "failed": "Gagal"
     },
     "runs": "Pengiriman terakhir",
+    "runsMore": "Tampilkan pengiriman sebelumnya",
+    "viewApproval": "Lihat persetujuan",
+    "runError": {
+      "creator_no_access": "Orang yang mengatur ini tidak lagi dapat membuka laporan ini.",
+      "saved_view_unavailable": "Tampilan tersimpan telah dihapus.",
+      "report_unavailable": "Laporan ini tidak lagi tersedia di ruang kerja.",
+      "too_many_rows": "Laporan memiliki terlalu banyak baris untuk dikirim. Persempit dengan tampilan tersimpan.",
+      "target_not_supported": "Ini tidak dapat dikirim sesuai jadwal.",
+      "external_not_sent": "Terkirim ke tim Anda. Penerima di luar perusahaan dilewati karena persetujuan mereka tidak berlaku.",
+      "render_failed": "File tidak dapat dibuat. Akan dicoba lagi lain kali.",
+      "unknown": "Pengiriman ini tidak selesai."
+    },
     "trigger": {
       "schedule": "Sesuai jadwal",
       "manual": "Dikirim manual"
     },
     "sent": "Dikirim kepada {count, plural, one {# orang} other {# orang}}",
+    "skippedEmpty": "Tidak ada yang dikirim: laporan tidak memiliki baris.",
     "errors": {
       "nameRequired": "Beri nama",
       "nameTooLong": "Persingkat nama",
@@ -748,7 +761,7 @@
       "7": "Min"
     },
     "defaultView": "Laporan sebagaimana saat dibuka",
-    "editAndAsk": "Ubah dan minta lagi",
+    "editAndAsk": "Ubah jadwal",
     "help": "Laporan dikirim sebagai berkas dengan filter dari tampilan yang Anda pilih.",
     "insideOnly": "Hanya orang di ruang kerja Anda yang menerimanya.",
     "listMeta": "Laporan dan dasbor yang dikirim lewat email sesuai jadwal",
@@ -771,8 +784,8 @@
     "rejected": "Jadwal ditolak",
     "rejectedBanner": "Ditolak: {reason}",
     "removeRecipient": "Hapus {name}",
-    "reopens": "Anda menambahkan alamat di luar perusahaan. Jadwal menunggu persetujuan lagi sebelum dikirim.",
-    "restored": "Jadwal dipulihkan. Dijeda sampai Anda melanjutkannya.",
+    "reopens": "Perubahan ini perlu persetujuan lagi. Jadwal menunggu persetujuan sebelum dikirim.",
+    "restored": "Jadwal dipulihkan.",
     "resumed": "Jadwal dilanjutkan",
     "saveForApproval": "Simpan dan minta persetujuan",
     "saved": "Laporan dijadwalkan",

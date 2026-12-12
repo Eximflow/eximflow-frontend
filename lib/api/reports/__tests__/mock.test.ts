@@ -140,13 +140,13 @@ describe("scheduled reports (RPT-15)", () => {
     const s = await api.createSchedule(body({ recipients: [{ email: "asha@meridian-exports.example" }, { email: "buyer@rhein-chemie.example" }] }));
     expect(s).toMatchObject({ status: "pending_approval", next_run_at: null });
     expect(s.approval_id).toBeTruthy();
-    expect((await fails(api.sendScheduleNow(s.id))).code).toBe("approval_pending");
+    expect((await fails(api.sendScheduleNow(s.id))).code).toBe("schedule_not_sendable");
 
     reportsMock.configure({ permissions: ROLE_PERMISSIONS.viewer });
     expect((await fails(api.approveSchedule(s))).kind).toBe("forbidden");
     reportsMock.configure({ permissions: ROLE_PERMISSIONS.owner });
     const approved = await api.approveSchedule(s);
-    expect(approved).toMatchObject({ status: "active", approval_id: null });
+    expect(approved).toMatchObject({ status: "active", rejection_reason: null });
     expect((await fails(api.approveSchedule(approved))).code).toBe("invalid_transition");
 
     // Adding another outside recipient re-opens the approval; removing them doesn't need one.
@@ -161,8 +161,14 @@ describe("scheduled reports (RPT-15)", () => {
     expect((await fails(api.rejectSchedule(s, " "))).kind).toBe("validation");
     const rejected = await api.rejectSchedule(s, "Not to this address");
     expect(rejected).toMatchObject({ status: "rejected", rejection_reason: "Not to this address" });
-    const again = await api.updateSchedule(s.id, { name: "Fixed" }, etagFor(rejected.version));
+    // The backend asks again only when what was asked for changed: a rename leaves it rejected (and it can't resume or send).
+    const renamed = await api.updateSchedule(s.id, { name: "Fixed" }, etagFor(rejected.version));
+    expect(renamed.status).toBe("rejected");
+    expect((await fails(api.resumeSchedule(s.id, etagFor(renamed.version)))).code).toBe("schedule_rejected");
+    expect((await fails(api.sendScheduleNow(s.id))).code).toBe("schedule_not_sendable");
+    const again = await api.updateSchedule(s.id, { format: "pdf" }, etagFor(renamed.version));
     expect(again.status).toBe("pending_approval");
+    expect(again.approval_id).toBeTruthy();
   });
 
   it("validates with field paths the form can show", async () => {
@@ -170,7 +176,8 @@ describe("scheduled reports (RPT-15)", () => {
     expect(err.kind).toBe("validation");
     expect(err.fieldErrors).toEqual({ name: "Name it", "recipients.0.email": "Enter an email address" });
     const view = await fails(api.createSchedule(body({ target: { kind: "report", report_key: "export-register", saved_view_id: reportsMock.ids.view(1) } })));
-    expect(Object.keys(view.fieldErrors)).toEqual(["target.saved_view_id"]);
+    // No field list from the server: the code says which field (the dialog maps it).
+    expect(view).toMatchObject({ status: 422, code: "saved_view_mismatch" });
   });
 
   it("pauses and resumes with If-Match; 428 without, 412 when stale", async () => {
@@ -180,7 +187,7 @@ describe("scheduled reports (RPT-15)", () => {
     const paused = await api.pauseSchedule(id, etagFor(s.version));
     expect(paused).toMatchObject({ status: "paused", next_run_at: null });
     expect(await fails(api.resumeSchedule(id, etagFor(s.version)))).toBeInstanceOf(ConflictError);
-    expect((await fails(api.pauseSchedule(id, etagFor(paused.version)))).code).toBe("invalid_transition");
+    expect((await fails(api.pauseSchedule(id, etagFor(paused.version)))).code).toBe("schedule_not_active");
     const resumed = await api.resumeSchedule(id, etagFor(paused.version));
     expect(resumed.status).toBe("active");
   });
@@ -194,16 +201,19 @@ describe("scheduled reports (RPT-15)", () => {
     expect(s.last_run_at).toBe(run.ran_at);
   });
 
-  it("lets only the creator or a manager change it; archive and restore (restored = paused)", async () => {
+  it("lets only the creator or a manager change it; archive and restore (it returns to the status it had)", async () => {
     const mine = await api.getSchedule(reportsMock.ids.schedule(1));
     setCurrentDemo("demo_sales");
     expect((await fails(api.updateSchedule(mine.id, { name: "Mine now" }, etagFor(mine.version)))).kind).toBe("forbidden");
     setCurrentDemo("demo_owner");
     await api.archiveSchedule(mine.id, etagFor(mine.version));
+    // Restore needs the version (archiving moved it on by one): without it, 428; a stale one, 412.
+    expect((await fails(api.restoreSchedule(mine.id, ""))).kind).toBe("precondition_required");
+    expect((await fails(api.restoreSchedule(mine.id, etagFor(mine.version)))).kind).toBe("precondition_failed");
     expect((await api.listSchedules({})).items.map((x) => x.id)).not.toContain(mine.id);
     expect((await api.listSchedules({ include_archived: true })).items.map((x) => x.id)).toContain(mine.id);
-    const restored = await api.restoreSchedule(mine.id);
-    expect(restored).toMatchObject({ status: "paused", archived_at: null });
+    const restored = await api.restoreSchedule(mine.id, etagFor(mine.version + 1));
+    expect(restored).toMatchObject({ status: mine.status, archived_at: null });
   });
 
   it("shows people their own and received schedules; managers see all", async () => {
