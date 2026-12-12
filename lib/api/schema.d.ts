@@ -7086,6 +7086,75 @@ export interface paths {
         patch: operations["update_me"];
         trace?: never;
     };
+    "/api/v1/me/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My linked channels (WhatsApp) and what I get on them */
+        get: operations["list_my_channels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/channels/whatsapp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send a one-time code to my WhatsApp number to link it */
+        post: operations["link_whatsapp"];
+        /** Unlink my WhatsApp number */
+        delete: operations["unlink_whatsapp"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/channels/whatsapp/preferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Choose which alerts I get on WhatsApp, and my quiet hours */
+        put: operations["set_whatsapp_preferences"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/channels/whatsapp/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm my WhatsApp number with the code it received */
+        post: operations["verify_whatsapp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/nav-counts": {
         parameters: {
             query?: never;
@@ -14593,6 +14662,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/webhooks/owner-whatsapp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Messages from members' own WhatsApp numbers (signed by the provider) */
+        post: operations["owner_whatsapp_webhook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/webhooks/tracking/{provider}": {
         parameters: {
             query?: never;
@@ -20468,6 +20554,31 @@ export interface components {
             in_app: boolean;
             /** Push */
             push?: boolean | null;
+        };
+        /**
+         * ChannelPrefs
+         * @description What the member gets on the channel in this workspace (`kinds` are `OwnerAlertKind`s).
+         */
+        ChannelPrefs: {
+            /** Kinds */
+            kinds?: string[];
+            /** Quiet Hours End */
+            quiet_hours_end?: string | null;
+            /** Quiet Hours Start */
+            quiet_hours_start?: string | null;
+            /** Timezone */
+            timezone?: string | null;
+        };
+        /** ChannelRead */
+        ChannelRead: {
+            /** Address Masked */
+            address_masked: string;
+            channel: components["schemas"]["UserChannelKind"];
+            prefs: components["schemas"]["ChannelPrefs"];
+            /** Suspended */
+            suspended: boolean;
+            /** Verified */
+            verified: boolean;
         };
         /**
          * ChargeBasis
@@ -40511,6 +40622,14 @@ export interface components {
             /** Worst */
             worst: components["schemas"]["ShipmentProfitRow"][];
         };
+        /**
+         * OwnerWebhookReceipt
+         * @description `processed` (at least one message stored), `duplicate`, `ignored`.
+         */
+        OwnerWebhookReceipt: {
+            /** Status */
+            status: string;
+        };
         /** PackUsed */
         PackUsed: {
             /** Code */
@@ -42399,6 +42518,13 @@ export interface components {
             remitter_text: string | null;
             /** Reversed Allocations */
             reversed_allocations?: components["schemas"]["AllocationRead"][];
+            /** Scrip Sale Uses */
+            scrip_sale_uses?: components["schemas"]["ScripSaleUseRead"][];
+            /**
+             * Scrip Sales Amount
+             * @default 0.0000
+             */
+            scrip_sales_amount: string;
             source: components["schemas"]["PaymentSource"];
             /** Source Document Id */
             source_document_id: string | null;
@@ -50894,6 +51020,50 @@ export interface components {
             reversed_at: string | null;
         };
         /**
+         * ScripSaleUseRead
+         * @description Money from this receipt recorded against a scrip sale (#868).
+         */
+        ScripSaleUseRead: {
+            /** Amount */
+            amount: string;
+            /** Buyer Party Id */
+            buyer_party_id: string | null;
+            /** Counterparty */
+            counterparty: string;
+            /**
+             * Movement Id
+             * Format: uuid
+             */
+            movement_id: string;
+            /** Programme Code */
+            programme_code: string;
+            /**
+             * Receipt Id
+             * Format: uuid
+             */
+            receipt_id: string;
+            /**
+             * Received On
+             * Format: date
+             */
+            received_on: string;
+            /** Reference */
+            reference: string | null;
+            /** Reversal Reason */
+            reversal_reason: string | null;
+            /** Reversed At */
+            reversed_at: string | null;
+            /** Scrip Archived */
+            scrip_archived: boolean;
+            /**
+             * Scrip Id
+             * Format: uuid
+             */
+            scrip_id: string;
+            /** Scrip Number */
+            scrip_number: string;
+        };
+        /**
          * ScripStatus
          * @enum {string}
          */
@@ -56531,6 +56701,12 @@ export interface components {
          * @enum {string}
          */
         UploadKind: "checklist" | "shipping_bill" | "bl_draft" | "booking_confirmation" | "coa" | "packing_list" | "other";
+        /**
+         * UserChannelKind
+         * @description A personal channel a user links to their account (`user_channels.channel`).
+         * @enum {string}
+         */
+        UserChannelKind: "whatsapp";
         /** UtilisationRead */
         UtilisationRead: {
             /** Amount */
@@ -57633,6 +57809,30 @@ export interface components {
          * @enum {string}
          */
         Weekday: "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun";
+        /** WhatsAppLinkCreate */
+        WhatsAppLinkCreate: {
+            /** Phone */
+            phone: string;
+        };
+        /** WhatsAppLinkStarted */
+        WhatsAppLinkStarted: {
+            /**
+             * Expires At
+             * Format: date-time
+             */
+            expires_at: string;
+        };
+        /** WhatsAppPreferencesUpdate */
+        WhatsAppPreferencesUpdate: {
+            /** Kinds */
+            kinds: string[];
+            /** Quiet Hours End */
+            quiet_hours_end?: string | null;
+            /** Quiet Hours Start */
+            quiet_hours_start?: string | null;
+            /** Timezone */
+            timezone?: string | null;
+        };
         /** WhatsAppTemplateRead */
         WhatsAppTemplateRead: {
             /** Language */
@@ -57641,6 +57841,11 @@ export interface components {
             name: string;
             /** Parameters */
             parameters: string[];
+        };
+        /** WhatsAppVerify */
+        WhatsAppVerify: {
+            /** Code */
+            code: string;
         };
         /**
          * WidgetCompare
@@ -94944,6 +95149,332 @@ export interface operations {
             };
             /** @description Some fields need attention. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_my_channels: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelRead"][];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    link_whatsapp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsAppLinkCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WhatsAppLinkStarted"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    unlink_whatsapp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    set_whatsapp_preferences: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsAppPreferencesUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    verify_whatsapp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WhatsAppVerify"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChannelRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -137886,6 +138417,53 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WebhookReceipt"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    owner_whatsapp_webhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnerWebhookReceipt"];
                 };
             };
             /** @description Sign in required: no or an invalid bearer token (or webhook signature). */

@@ -98,7 +98,7 @@ test.describe("RPT-01 catalogue", () => {
     await axe(page);
   });
 
-  test("a workspace without the India pack never sees realisation, incentives or licences", async ({
+  test("a workspace without the India pack never sees realisation or incentives, and sees licences for its own relief programmes", async ({
     page,
   }) => {
     await page.goto("/reports");
@@ -111,7 +111,8 @@ test.describe("RPT-01 catalogue", () => {
     await expect(page.locator('[data-report-card="incentives"]')).toHaveCount(
       0,
     );
-    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(0);
+    // The EU pack has duty-relief programmes (inward processing, customs warehousing ...), so it has the licences report.
+    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(1);
     await expect(
       page.locator('[data-report-card="export-register"]'),
     ).toHaveCount(1);
@@ -301,6 +302,20 @@ test.describe("RPT-02 viewer", () => {
     ).toBeVisible();
     await page.getByRole("button", { name: "Show chart" }).first().click();
     await axe(page);
+  });
+
+  test("phone: licence cards show the state, not the programme, in the badge slot (Gulfgate, AE)", async ({
+    page,
+  }) => {
+    test.skip(!isPhone(page), "phone only");
+    await page.goto("/reports");
+    await as(page, "demo_owner", "org_demo_gulfgate");
+    await page.goto("/reports/licences");
+    const card = page.locator("[data-row-id]").first();
+    await expect(card).toBeVisible();
+    // The status (Active, Obligation fulfilled ...) is on the card; the long programme name is only a truncated fact.
+    await expect(card).toContainText(/Active|Obligation fulfilled|Closed|Expired/);
+    await noHorizontalScroll(page);
   });
 
   test("phone: cards, filter sheet, sticky export, no sideways scroll", async ({

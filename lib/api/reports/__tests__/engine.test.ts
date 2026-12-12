@@ -155,9 +155,9 @@ describe("money reports", () => {
     expect(sales.totals).not.toHaveProperty("total_base");
     expect(sales.rows[0].cells.invoices).toBeGreaterThan(0);
     const viewer = run("margin", {}, { permissions: ROLE_PERMISSIONS.viewer as readonly Permission[] });
-    expect(viewer.columns.map((c) => c.key)).toEqual(["shipment", "buyer", "revenue_base", "etd"]);
-    // A hidden column can't be used to sort.
-    expect(run("margin", { sort: "variance_base" }, { permissions: ROLE_PERMISSIONS.viewer }).sort).toBe("");
+    expect(viewer.columns.map((c) => c.key)).toEqual(["shipment", "buyer", "etd"]);
+    // A hidden column can't be used to sort: the report's default sort (the backend's -etd) applies.
+    expect(run("margin", { sort: "variance_base" }, { permissions: ROLE_PERMISSIONS.viewer }).sort).toBe("-etd");
   });
 
   it("margin: variance = costed cost − actual cost; below-costed filter", () => {

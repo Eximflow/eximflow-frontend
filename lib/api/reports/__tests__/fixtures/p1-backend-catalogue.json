@@ -1,0 +1,1282 @@
+[
+ {
+  "key": "lc",
+  "title": "Letters of credit",
+  "description": "Every letter of credit with amount, drawn and balance, latest shipment date, expiry and status, so LCs about to expire with money undrawn stand out.",
+  "screen": "RPT-10",
+  "columns": [
+   {
+    "key": "lc",
+    "label": "LC",
+    "type": "ref",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": "letter_of_credit",
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "buyer",
+    "label": "Applicant",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "bank",
+    "label": "Issuing bank",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "amount",
+    "label": "Amount",
+    "type": "money",
+    "currency_column": "currency",
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "utilised",
+    "label": "Drawn",
+    "type": "money",
+    "currency_column": "currency",
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "balance",
+    "label": "Balance",
+    "type": "money",
+    "currency_column": "currency",
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "balance_base",
+    "label": "Balance (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "latest_shipment",
+    "label": "Latest shipment",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "expiry",
+    "label": "Expiry",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "presentation_days",
+    "label": "Presentation days",
+    "type": "integer",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "status",
+    "label": "Status",
+    "type": "enum",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": [
+     {
+      "code": "draft_received",
+      "label": "Draft received"
+     },
+     {
+      "code": "received",
+      "label": "Received"
+     },
+     {
+      "code": "under_review",
+      "label": "Under review"
+     },
+     {
+      "code": "amendment_requested",
+      "label": "Amendment requested"
+     },
+     {
+      "code": "accepted",
+      "label": "Accepted"
+     },
+     {
+      "code": "utilized",
+      "label": "Utilised"
+     },
+     {
+      "code": "expired",
+      "label": "Expired"
+     },
+     {
+      "code": "closed",
+      "label": "Closed"
+     },
+     {
+      "code": "cancelled",
+      "label": "Cancelled"
+     },
+     {
+      "code": "application_draft",
+      "label": "Application draft"
+     },
+     {
+      "code": "applied",
+      "label": "Applied to the bank"
+     },
+     {
+      "code": "issued",
+      "label": "Issued"
+     }
+    ]
+   },
+   {
+    "key": "currency",
+    "label": "Currency",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   }
+  ],
+  "filters": [
+   {
+    "key": "status",
+    "label": "Status",
+    "type": "enum",
+    "multiple": true,
+    "options": [
+     {
+      "code": "draft_received",
+      "label": "Draft received"
+     },
+     {
+      "code": "received",
+      "label": "Received"
+     },
+     {
+      "code": "under_review",
+      "label": "Under review"
+     },
+     {
+      "code": "amendment_requested",
+      "label": "Amendment requested"
+     },
+     {
+      "code": "accepted",
+      "label": "Accepted"
+     },
+     {
+      "code": "utilized",
+      "label": "Utilised"
+     },
+     {
+      "code": "expired",
+      "label": "Expired"
+     },
+     {
+      "code": "closed",
+      "label": "Closed"
+     },
+     {
+      "code": "cancelled",
+      "label": "Cancelled"
+     },
+     {
+      "code": "application_draft",
+      "label": "Application draft"
+     },
+     {
+      "code": "applied",
+      "label": "Applied to the bank"
+     },
+     {
+      "code": "issued",
+      "label": "Issued"
+     }
+    ],
+    "parameter": false
+   },
+   {
+    "key": "expiry",
+    "label": "Expiry",
+    "type": "date_range",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "buyer",
+    "label": "Applicant",
+    "type": "party",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "currency",
+    "label": "Currency",
+    "type": "currency",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   }
+  ],
+  "group_by": [
+   {
+    "key": "buyer",
+    "label": "Applicant"
+   },
+   {
+    "key": "bank",
+    "label": "Issuing bank"
+   },
+   {
+    "key": "currency",
+    "label": "Currency"
+   },
+   {
+    "key": "status",
+    "label": "Status"
+   },
+   {
+    "key": "expiry_month",
+    "label": "Expiry month"
+   }
+  ],
+  "default_sort": "expiry",
+  "formats": [
+   "xlsx",
+   "csv",
+   "pdf"
+  ]
+ },
+ {
+  "key": "sales",
+  "title": "Sales analysis",
+  "description": "Confirmed sales by product, category, buyer country, buyer, salesperson, month or quarter, with the change against the previous period or the same dates last year.",
+  "screen": "RPT-11",
+  "columns": [
+   {
+    "key": "dimension",
+    "label": "Name",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "orders",
+    "label": "Orders",
+    "type": "integer",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "last_order",
+    "label": "Last order",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "quantity",
+    "label": "Quantity",
+    "type": "quantity",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": "unit",
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "unit",
+    "label": "Unit",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": false,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "value_base",
+    "label": "Value (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "previous_base",
+    "label": "Previous period",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "change",
+    "label": "Change",
+    "type": "percent",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "share",
+    "label": "Share",
+    "type": "percent",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "amounts",
+    "options": null
+   }
+  ],
+  "filters": [
+   {
+    "key": "period",
+    "label": "Period",
+    "type": "date_range",
+    "multiple": false,
+    "options": null,
+    "parameter": true
+   },
+   {
+    "key": "compare",
+    "label": "Compare with",
+    "type": "enum",
+    "multiple": false,
+    "options": [
+     {
+      "code": "previous_period",
+      "label": "Previous period"
+     },
+     {
+      "code": "previous_year",
+      "label": "Same dates last year"
+     },
+     {
+      "code": "none",
+      "label": "No comparison"
+     }
+    ],
+    "parameter": true
+   },
+   {
+    "key": "country",
+    "label": "Buyer country",
+    "type": "country",
+    "multiple": false,
+    "options": null,
+    "parameter": true
+   },
+   {
+    "key": "category",
+    "label": "Product category",
+    "type": "enum",
+    "multiple": true,
+    "options": [
+     {
+      "code": "chemicals",
+      "label": "Chemicals"
+     },
+     {
+      "code": "pharma",
+      "label": "Pharmaceuticals"
+     },
+     {
+      "code": "textiles",
+      "label": "Textiles"
+     },
+     {
+      "code": "agri",
+      "label": "Agricultural products"
+     },
+     {
+      "code": "food",
+      "label": "Food"
+     },
+     {
+      "code": "engineering",
+      "label": "Engineering goods"
+     },
+     {
+      "code": "ceramics",
+      "label": "Ceramics"
+     },
+     {
+      "code": "electronics",
+      "label": "Electronics"
+     },
+     {
+      "code": "other",
+      "label": "Other"
+     }
+    ],
+    "parameter": true
+   },
+   {
+    "key": "salesperson",
+    "label": "Salesperson",
+    "type": "user",
+    "multiple": false,
+    "options": null,
+    "parameter": true
+   },
+   {
+    "key": "dimension",
+    "label": "Show by",
+    "type": "enum",
+    "multiple": false,
+    "options": [
+     {
+      "code": "product",
+      "label": "Product"
+     },
+     {
+      "code": "category",
+      "label": "Category"
+     },
+     {
+      "code": "country",
+      "label": "Buyer country"
+     },
+     {
+      "code": "buyer",
+      "label": "Buyer"
+     },
+     {
+      "code": "salesperson",
+      "label": "Salesperson"
+     },
+     {
+      "code": "month",
+      "label": "Month"
+     },
+     {
+      "code": "quarter",
+      "label": "Quarter"
+     }
+    ],
+    "parameter": true
+   }
+  ],
+  "group_by": [
+   {
+    "key": "product",
+    "label": "Product"
+   },
+   {
+    "key": "category",
+    "label": "Category"
+   },
+   {
+    "key": "country",
+    "label": "Buyer country"
+   },
+   {
+    "key": "buyer",
+    "label": "Buyer"
+   },
+   {
+    "key": "salesperson",
+    "label": "Salesperson"
+   },
+   {
+    "key": "month",
+    "label": "Month"
+   },
+   {
+    "key": "quarter",
+    "label": "Quarter"
+   }
+  ],
+  "default_sort": "-value_base",
+  "formats": [
+   "xlsx",
+   "csv",
+   "pdf"
+  ]
+ },
+ {
+  "key": "margin",
+  "title": "Margin by shipment",
+  "description": "Each shipment's revenue, costed and actual cost and margin, the variance between them and the cost group that drives it.",
+  "screen": "RPT-12",
+  "columns": [
+   {
+    "key": "shipment",
+    "label": "Shipment",
+    "type": "ref",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": "shipment",
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "buyer",
+    "label": "Buyer",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "revenue_base",
+    "label": "Revenue (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "costed_cost_base",
+    "label": "Costed cost (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "costed_margin",
+    "label": "Costed margin %",
+    "type": "percent",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "actual_cost_base",
+    "label": "Actual cost (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "actual_margin",
+    "label": "Actual margin %",
+    "type": "percent",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "variance_base",
+    "label": "Variance (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "variance_driver",
+    "label": "Main driver",
+    "type": "enum",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "costs",
+    "options": [
+     {
+      "code": "purchase",
+      "label": "Purchase cost"
+     },
+     {
+      "code": "freight",
+      "label": "Freight"
+     },
+     {
+      "code": "local",
+      "label": "Local charges"
+     },
+     {
+      "code": "fx",
+      "label": "Exchange rate"
+     },
+     {
+      "code": "other",
+      "label": "Other costs"
+     },
+     {
+      "code": "none",
+      "label": "No variance"
+     }
+    ]
+   },
+   {
+    "key": "etd",
+    "label": "ETD",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   }
+  ],
+  "filters": [
+   {
+    "key": "etd",
+    "label": "ETD",
+    "type": "date_range",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "buyer",
+    "label": "Buyer",
+    "type": "party",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "below_costed",
+    "label": "Below costed margin",
+    "type": "flag",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   }
+  ],
+  "group_by": [
+   {
+    "key": "buyer",
+    "label": "Buyer"
+   },
+   {
+    "key": "etd_month",
+    "label": "ETD month"
+   },
+   {
+    "key": "variance_driver",
+    "label": "Main driver"
+   }
+  ],
+  "default_sort": "-etd",
+  "formats": [
+   "xlsx",
+   "csv",
+   "pdf"
+  ]
+ },
+ {
+  "key": "freight",
+  "title": "Freight cost",
+  "description": "Each shipment's lane, carrier and forwarder, TEU, freight and local charges, cost per TEU, transit days and whether it arrived on time.",
+  "screen": "RPT-13",
+  "columns": [
+   {
+    "key": "shipment",
+    "label": "Shipment",
+    "type": "ref",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": "shipment",
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "lane",
+    "label": "Lane",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "forwarder",
+    "label": "Forwarder",
+    "type": "text",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "teu",
+    "label": "TEU",
+    "type": "integer",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "freight_base",
+    "label": "Freight (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "local_base",
+    "label": "Local charges (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "per_teu_base",
+    "label": "Cost per TEU (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": "costs",
+    "options": null
+   },
+   {
+    "key": "transit_days",
+    "label": "Transit days",
+    "type": "integer",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "on_time",
+    "label": "On time",
+    "type": "boolean",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "etd",
+    "label": "ETD",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   }
+  ],
+  "filters": [
+   {
+    "key": "etd",
+    "label": "ETD",
+    "type": "date_range",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier",
+    "type": "text",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "forwarder",
+    "label": "Forwarder",
+    "type": "text",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   },
+   {
+    "key": "mode",
+    "label": "Mode",
+    "type": "enum",
+    "multiple": true,
+    "options": [
+     {
+      "code": "sea_fcl",
+      "label": "Sea, full container"
+     },
+     {
+      "code": "sea_lcl",
+      "label": "Sea, part container"
+     },
+     {
+      "code": "air",
+      "label": "Air"
+     }
+    ],
+    "parameter": false
+   }
+  ],
+  "group_by": [
+   {
+    "key": "lane",
+    "label": "Lane"
+   },
+   {
+    "key": "carrier",
+    "label": "Carrier"
+   },
+   {
+    "key": "forwarder",
+    "label": "Forwarder"
+   },
+   {
+    "key": "etd_month",
+    "label": "ETD month"
+   }
+  ],
+  "default_sort": "-etd",
+  "formats": [
+   "xlsx",
+   "csv",
+   "pdf"
+  ]
+ },
+ {
+  "key": "licences",
+  "title": "Licence obligations",
+  "description": "Each duty-relief licence with the export obligation required, fulfilled and left, the share fulfilled, the obligation deadline and status, so no deadline is missed.",
+  "screen": "RPT-14",
+  "columns": [
+   {
+    "key": "licence",
+    "label": "Licence",
+    "type": "ref",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": "licence",
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "type",
+    "label": "Type",
+    "type": "enum",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": [
+     {
+      "code": "ADVANCE_AUTHORISATION",
+      "label": "Advance Authorisation"
+     },
+     {
+      "code": "EPCG",
+      "label": "Export Promotion Capital Goods"
+     },
+     {
+      "code": "EOU_SEZ",
+      "label": "EOU / SEZ schemes"
+     }
+    ]
+   },
+   {
+    "key": "issued",
+    "label": "Issued",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "eo_required_base",
+    "label": "Obligation required (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "eo_fulfilled_base",
+    "label": "Obligation fulfilled (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "eo_balance_base",
+    "label": "Obligation left (base)",
+    "type": "money",
+    "currency_column": null,
+    "currency": "INR",
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": true,
+    "restricted": "amounts",
+    "options": null
+   },
+   {
+    "key": "fulfilled",
+    "label": "Fulfilled",
+    "type": "percent",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "eo_deadline",
+    "label": "Obligation deadline",
+    "type": "date",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": null
+   },
+   {
+    "key": "status",
+    "label": "Status",
+    "type": "enum",
+    "currency_column": null,
+    "currency": null,
+    "unit_column": null,
+    "link_type": null,
+    "sortable": true,
+    "summable": false,
+    "restricted": null,
+    "options": [
+     {
+      "code": "active",
+      "label": "Active"
+     },
+     {
+      "code": "obligation_fulfilled",
+      "label": "Obligation fulfilled"
+     },
+     {
+      "code": "closure_applied",
+      "label": "Closure applied"
+     },
+     {
+      "code": "closed",
+      "label": "Closed"
+     },
+     {
+      "code": "expired",
+      "label": "Expired"
+     }
+    ]
+   }
+  ],
+  "filters": [
+   {
+    "key": "type",
+    "label": "Type",
+    "type": "enum",
+    "multiple": true,
+    "options": [
+     {
+      "code": "ADVANCE_AUTHORISATION",
+      "label": "Advance Authorisation"
+     },
+     {
+      "code": "EPCG",
+      "label": "Export Promotion Capital Goods"
+     },
+     {
+      "code": "EOU_SEZ",
+      "label": "EOU / SEZ schemes"
+     }
+    ],
+    "parameter": false
+   },
+   {
+    "key": "status",
+    "label": "Status",
+    "type": "enum",
+    "multiple": true,
+    "options": [
+     {
+      "code": "active",
+      "label": "Active"
+     },
+     {
+      "code": "obligation_fulfilled",
+      "label": "Obligation fulfilled"
+     },
+     {
+      "code": "closure_applied",
+      "label": "Closure applied"
+     },
+     {
+      "code": "closed",
+      "label": "Closed"
+     },
+     {
+      "code": "expired",
+      "label": "Expired"
+     }
+    ],
+    "parameter": false
+   },
+   {
+    "key": "eo_deadline",
+    "label": "Obligation deadline",
+    "type": "date_range",
+    "multiple": false,
+    "options": null,
+    "parameter": false
+   }
+  ],
+  "group_by": [
+   {
+    "key": "type",
+    "label": "Type"
+   },
+   {
+    "key": "status",
+    "label": "Status"
+   }
+  ],
+  "default_sort": "eo_deadline",
+  "formats": [
+   "xlsx",
+   "csv",
+   "pdf"
+  ]
+ }
+]
