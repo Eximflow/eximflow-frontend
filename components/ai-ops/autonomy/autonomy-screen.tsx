@@ -1,18 +1,17 @@
 "use client";
 
-// AI autonomy matrix — action types × recipient classes, who set each level and when, the permanent "Never automatic"
+// AI autonomy matrix — action types × recipient classes, each level and when it changed, the permanent "Never automatic"
 // list, earned-autonomy proposals for an owner to accept, and the workspace's AI limits (plan §6.8).
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { isApiError } from "@/lib/api/core/errors";
+import { fieldErrorsOf, isApiError } from "@/lib/api/core/errors";
 import { useAiEnabled } from "@/lib/api/me";
 import { useAutomations } from "@/lib/api/automations";
 import { useAcceptSuggestion, useAiSettings, useAutonomySuggestions, useReadinessFor, useSaveAiSettings, type AiWorkspaceSettings, type AutomationKey, type AutonomySuggestion } from "@/lib/api/autonomy";
 import { buildMatrix, type MatrixCell } from "@/lib/api/autonomy/logic/matrix";
-import { evaluateGate } from "@/lib/api/autonomy/logic/gates";
+import { compareDecimal, isDecimal } from "@/lib/api/autonomy/logic/decimal";
+import { evaluateGate, missingFrom, type MissingItem } from "@/lib/api/autonomy/logic/gates";
 import { AUTOMATION_KEYS, gateFor, type ActionType, type RecipientClass } from "@/lib/api/autonomy/catalogue";
 import { useErrorText } from "@/lib/i18n/errors";
-import { formatRelative } from "@/lib/format";
-import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { ErrorPanel, useMediaQuery } from "@/components/patterns";
@@ -20,13 +19,12 @@ import { AiMark } from "@/components/ai";
 import { Button, Checkbox, NumberInput, Segmented, useToast } from "@/components/ui";
 import { IconAlert, IconLock } from "@/components/ui/icons";
 import { AiOffState } from "../ai-off";
-import { GateChecks, ReadinessDrawer } from "../automations/readiness";
+import { GateChecks, MissingList, ReadinessDrawer } from "../automations/readiness";
 import { LevelChip, Meter, Panel, isOwnerOrAdmin, useActor, useAiT } from "../shared";
 import { NeverList } from "./never-list";
 
 function Cell({ c, onOpen }: { c: MatrixCell; onOpen: () => void }) {
   const { t, tx } = useAiT();
-  const now = useNow(60_000);
   const progress = c.gateResult ? Math.round(c.gateResult.progress * 100) : null;
   const clickable = c.policies.length > 0;
   const body = (
@@ -47,9 +45,6 @@ function Cell({ c, onOpen }: { c: MatrixCell; onOpen: () => void }) {
           <Meter value={progress} tone={c.gateResult?.passes ? "ok" : "action"} label={t("readiness.progress")} className="h-1 min-w-0 flex-1" />
           <span className="shrink-0 text-[10.5px] tabular-nums text-ink-4">{progress}%</span>
         </span>
-      )}
-      {c.updated_by_name && c.updated_at && (
-        <span className="truncate text-[11px] text-ink-4">{t("autonomy.setBy", { name: c.updated_by_name.split(" ")[0], when: formatRelative(c.updated_at, now) })}</span>
       )}
       {c.demoted_at && (
         <span className="inline-flex items-center gap-1 text-[11px] font-medium text-warn-ink">
@@ -72,12 +67,13 @@ function Cell({ c, onOpen }: { c: MatrixCell; onOpen: () => void }) {
   );
 }
 
-function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomySuggestion; automations: ReturnType<typeof useAutomations>["data"]; refused: boolean; onRefused: () => void; onHide: () => void }) {
+function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomySuggestion; automations: ReturnType<typeof useAutomations>["data"]; refused: MissingItem[] | null; onRefused: (m: MissingItem[]) => void; onHide: () => void }) {
   const { t, tx } = useAiT();
   const accept = useAcceptSuggestion();
   const toast = useToast();
   const errorText = useErrorText();
-  const readiness = useReadinessFor(refused ? [s.automation] : [], refused);
+  const needFallback = !!refused && refused.length === 0;
+  const readiness = useReadinessFor(needFallback ? [s.automation] : [], needFallback);
   const row = readiness.rows.find((r) => r.action_type === s.action_type && r.recipient_class === s.recipient_class);
   const policy = automations?.flatMap((a) => a.policies).find((p) => p.id === s.policy_id) ?? null;
   return (
@@ -94,7 +90,7 @@ function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomyS
       {refused && (
         <div role="alert" className="rounded-control border border-warn-line bg-warn-tint px-3 py-2">
           <div className="mb-1 text-[12.5px] font-medium text-warn-ink">{t("autonomy.refusals.gate_not_met")}</div>
-          {row ? <GateChecks result={evaluateGate(gateFor(s.action_type, s.recipient_class), row.evidence)} compact /> : <span className="text-[12px] text-ink-4">{t("common.loading")}</span>}
+          {refused.length ? <MissingList items={refused} /> : row ? <GateChecks result={evaluateGate(gateFor(s.action_type, s.recipient_class), row.evidence)} compact /> : <span className="text-[12px] text-ink-4">{t("common.loading")}</span>}
         </div>
       )}
       <div className="flex gap-2 ps-6">
@@ -108,7 +104,7 @@ function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomyS
               await accept.mutateAsync({ suggestion: s, policy: policy as never });
               toast(t("autonomy.applied", { what: tx(`actions.${s.action_type}`), level: tx(`levels.${s.to_level}`) }), { tone: "ok" });
             } catch (e) {
-              if (isApiError(e) && e.code === "autonomy_gate_not_met") onRefused();
+              if (isApiError(e) && e.code === "autonomy_gate_not_met") onRefused(missingFrom(e.problem.details));
               else toast(errorText(e), { tone: "block" });
             }
           }}
@@ -123,7 +119,7 @@ function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomyS
   );
 }
 
-function LimitsForm({ settings, canEdit }: { settings: AiWorkspaceSettings; canEdit: boolean }) {
+function LimitsForm({ settings, canEdit, onReload }: { settings: AiWorkspaceSettings; canEdit: boolean; onReload: () => void }) {
   const { t, tx } = useAiT();
   const save = useSaveAiSettings();
   const toast = useToast();
@@ -133,6 +129,7 @@ function LimitsForm({ settings, canEdit }: { settings: AiWorkspaceSettings; canE
   const [digest, setDigest] = useState(settings.digest);
   const [budget, setBudget] = useState(settings.desk_case_budget_usd);
   const [conflict, setConflict] = useState(false);
+  const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the form to the saved settings when they change
     setCap(String(settings.daily_auto_cap));
@@ -140,32 +137,43 @@ function LimitsForm({ settings, canEdit }: { settings: AiWorkspaceSettings; canE
     setDigest(settings.digest);
     setBudget(settings.desk_case_budget_usd);
     setConflict(false);
+    setServerErrors({});
   }, [settings]);
   const dirty = cap !== String(settings.daily_auto_cap) || hold !== settings.anomaly_hold || digest !== settings.digest || budget !== settings.desk_case_budget_usd;
-  const capError = cap === "" || !/^\d+$/.test(cap) || Number(cap) > 500 ? t("autonomy.limits.capError") : undefined;
+  const capError = cap === "" || !/^\d+$/.test(cap) || Number(cap) < 1 || Number(cap) > 1000 ? t("autonomy.limits.capError") : serverErrors.daily_auto_cap;
+  const budgetError = !isDecimal(budget) || compareDecimal(budget, "0.50") < 0 || compareDecimal(budget, "100") > 0 ? t("autonomy.limits.budgetError") : serverErrors.desk_case_budget_usd;
   return (
     <form
       noValidate
       className="flex flex-col gap-4 p-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (capError || !dirty) return;
+        if (capError || budgetError || !dirty) return;
+        setServerErrors({});
         save.mutate(
           { body: { daily_auto_cap: Number(cap), anomaly_hold: hold, digest, desk_case_budget_usd: budget }, version: settings.version },
           {
             onSuccess: () => toast(t("autonomy.limits.saved"), { tone: "ok" }),
             onError: (err) => {
               if (isApiError(err, "precondition_failed")) setConflict(true);
+              else if (isApiError(err, "validation")) setServerErrors(fieldErrorsOf(err.problem));
               else toast(errorText(err), { tone: "block" });
             },
           },
         );
       }}
     >
-      {conflict && <p role="alert" className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[12.5px] text-warn-ink">{t("autonomy.limits.conflict")}</p>}
+      {conflict && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[12.5px] text-warn-ink">
+          <span className="min-w-0 flex-1">{t("autonomy.limits.conflict")}</span>
+          <Button size="sm" variant="secondary" onClick={onReload}>
+            {t("autonomy.limits.reload")}
+          </Button>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
-        <NumberInput label={t("autonomy.limits.cap")} hint={t("autonomy.limits.capHint")} value={cap} onChange={setCap} min="0" max="500" scale={0} disabled={!canEdit} error={capError} steppers />
-        <NumberInput label={t("autonomy.limits.budget")} hint={t("autonomy.limits.budgetHint")} value={budget} onChange={setBudget} min="0" scale={2} prefix="USD" disabled={!canEdit} />
+        <NumberInput label={t("autonomy.limits.cap")} hint={t("autonomy.limits.capHint")} value={cap} onChange={setCap} min="1" max="1000" scale={0} disabled={!canEdit} error={capError} steppers />
+        <NumberInput label={t("autonomy.limits.budget")} hint={t("autonomy.limits.budgetHint")} value={budget} onChange={setBudget} min="0.5" max="100" scale={2} prefix="USD" disabled={!canEdit} error={budgetError} />
       </div>
       <Checkbox checked={hold} onChange={setHold} disabled={!canEdit} label={t("autonomy.limits.hold")} description={t("autonomy.limits.holdHint")} />
       <div>
@@ -174,7 +182,7 @@ function LimitsForm({ settings, canEdit }: { settings: AiWorkspaceSettings; canE
       </div>
       {canEdit && (
         <div className="flex justify-end gap-2">
-          <Button type="submit" variant="primary" loading={save.isPending} disabled={!dirty || !!capError}>
+          <Button type="submit" variant="primary" loading={save.isPending} disabled={!dirty || !!capError || !!budgetError}>
             {t("autonomy.limits.save")}
           </Button>
         </div>
@@ -197,8 +205,9 @@ export function AutonomyScreen() {
   const phone = useMediaQuery("(max-width: 767px)");
   const [drawer, setDrawer] = useState<{ key: AutomationKey; action: ActionType; rc: RecipientClass } | null>(null);
   const canManage = isOwnerOrAdmin(actor.role) && actor.permissions.includes("automations:manage");
+  const canEditLimits = actor.permissions.includes("settings:manage");
   // Kept here: a proposal leaves the list while it applies and comes back if refused.
-  const [refused, setRefused] = useState<string[]>([]);
+  const [refused, setRefused] = useState<Record<string, MissingItem[]>>({});
   const [hidden, setHidden] = useState<string[]>([]);
   const proposals = (suggestions.data ?? []).filter((s) => !hidden.includes(s.policy_id));
 
@@ -230,7 +239,7 @@ export function AutonomyScreen() {
               <p className="m-0 px-4 py-6 text-center text-[13px] text-ink-4">{t("autonomy.noProposals")}</p>
             ) : (
               <ul className="m-0 list-none divide-y divide-hairline p-0">
-                {proposals.map((s) => (canManage ? <Proposal key={s.policy_id} s={s} automations={automations.data} refused={refused.includes(s.policy_id)} onRefused={() => setRefused((r) => [...r, s.policy_id])} onHide={() => setHidden((h) => [...h, s.policy_id])} /> : <li key={s.policy_id} className="px-4 py-3 text-[13px] text-ink-2">{s.message}</li>))}
+                {proposals.map((s) => (canManage ? <Proposal key={s.policy_id} s={s} automations={automations.data} refused={refused[s.policy_id] ?? null} onRefused={(m) => setRefused((r) => ({ ...r, [s.policy_id]: m }))} onHide={() => setHidden((h) => [...h, s.policy_id])} /> : <li key={s.policy_id} className="px-4 py-3 text-[13px] text-ink-2">{s.message}</li>))}
               </ul>
             )}
           </Panel>
@@ -316,7 +325,7 @@ export function AutonomyScreen() {
           ) : settings.error ? (
             <ErrorPanel error={settings.error} onRetry={() => settings.refetch()} compact />
           ) : settings.data ? (
-            <LimitsForm settings={settings.data} canEdit={canManage} />
+            <LimitsForm settings={settings.data} canEdit={canEditLimits} onReload={() => settings.refetch()} />
           ) : null}
         </Panel>
       </PageBody>

@@ -12,7 +12,8 @@
       "expiring": "Expirant bientôt",
       "under_review": "En examen",
       "ended": "Terminés",
-      "all": "Tous"
+      "all": "Tous",
+      "application": "Demande"
     },
     "columns": {
       "number": "N° de crédit",
@@ -26,7 +27,9 @@
       "status": "Statut",
       "currency": "Devise",
       "links": "Lié à",
-      "phase": "Phase"
+      "phase": "Phase",
+      "beneficiary": "Bénéficiaire (fournisseur)",
+      "purchaseOrder": "Commande d'achat"
     },
     "attention": {
       "expiring": "Expire bientôt",
@@ -49,7 +52,20 @@
       "review": "Reçus et en examen",
       "accepted": "Acceptés",
       "utilized": "Utilisés",
-      "ended": "Terminés"
+      "ended": "Terminés",
+      "application": "Demande",
+      "issued": "Émis",
+      "amendment_requested": "Modification demandée"
+    },
+    "roles": {
+      "label": "Côté du crédit documentaire",
+      "export": "Crédits export (nous les recevons)",
+      "import": "Crédits import (nous les ouvrons)"
+    },
+    "metaImport": "{expiring} expirent bientôt · {review} en demande",
+    "emptyImport": {
+      "title": "Aucun crédit import pour l'instant",
+      "body": "Ouvrez une commande d'achat import et choisissez Demander un crédit documentaire, ou faites la demande ici."
     }
   },
   "status": {
@@ -61,7 +77,10 @@
     "utilized": "Utilisé",
     "expired": "Expiré",
     "closed": "Clôturé",
-    "cancelled": "Annulé"
+    "cancelled": "Annulé",
+    "application_draft": "Projet de demande",
+    "applied": "Demandé à la banque",
+    "issued": "Émis"
   },
   "countdown": {
     "latest_shipment": "Dernière expédition",
@@ -97,7 +116,6 @@
     "dropPdf": "Déposez le PDF du crédit ici",
     "dropPdfHint": "Le texte est placé dans le champ pour que vous le vérifiiez.",
     "reading": "Lecture…",
-    "readDone": "Lu avec une confiance de {pct} %. Vérifiez les champs surlignés avant d’enregistrer.",
     "savedHint": "Enregistré.",
     "pastePlaceholder": ":20:NUMERO-CREDOC\n:31D:261231LIEU\n:32B:USD100000,00\n:46A:+FACTURE COMMERCIALE SIGNEE…"
   },
@@ -254,6 +272,25 @@
       "extendWhy": "La date est passée, ou le sera avant que les marchandises puissent partir."
     }
   },
+  "read": {
+    "done": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas la lettre de crédit ; vérifiez d’abord le texte.",
+    "doneAmendment": "Lu avec une confiance de {pct} %. Rien n’est enregistré tant que vous n’enregistrez pas l’amendement ; vérifiez d’abord le texte.",
+    "notParsed": "Le texte n’est pas encore interprétable. Corrigez-le dans la zone avant d’enregistrer.",
+    "checkHeading": "{count, plural, one {# ligne à vérifier} other {# lignes à vérifier}}",
+    "checkThis": "À vérifier",
+    "notFound": "Introuvable dans le texte. Ajoutez-le à la main si le document le contient.",
+    "evidence": "Où cela a été lu",
+    "evidencePage": "Page {page}",
+    "errors": {
+      "tooLarge": "Ce fichier dépasse 10 Mo. Découpez-le ou compressez-le, puis réessayez.",
+      "unsupported": "Téléversez un fichier PDF, PNG, JPEG ou TIFF, ou collez le texte SWIFT.",
+      "unreadable": "Nous n’avons pas pu lire de champs SWIFT dans ce fichier. Téléversez une copie plus nette ou collez le texte SWIFT.",
+      "off": "La lecture de documents est désactivée pour votre espace de travail. Collez le texte SWIFT.",
+      "blocked": "Ce fichier a été bloqué par l’analyse antivirus."
+    },
+    "wrongType": "Ceci ressemble à un {found}, pas au type de message choisi. Vérifiez le texte avant de l’utiliser.",
+    "wrongTypeUnknown": "Il peut s’agir d’un autre type de message que celui choisi. Vérifiez le texte avant de l’utiliser."
+  },
   "amendments": {
     "title": "Modifications",
     "record": "Enregistrer une modification",
@@ -283,7 +320,9 @@
     "accepted": "Modification {n} acceptée ; les conditions sont mises à jour",
     "rejected": "Modification {n} refusée",
     "rejectTitle": "Refuser la modification {n} ?",
-    "readPdf": "Lire le MT707 depuis un PDF"
+    "readPdf": "Lire le MT707 depuis un PDF",
+    "dropPdf": "Déposez ici le PDF de l’amendement",
+    "dropPdfHint": "Le texte MT707 est placé dans la zone pour que vous le vérifiiez."
   },
   "links": {
     "title": "Commandes et expéditions rattachées",
@@ -328,7 +367,10 @@
       "utilized": "Marquer comme utilisé",
       "expired": "Marquer comme expiré",
       "closed": "Clôturer",
-      "cancelled": "Annuler le crédit"
+      "cancelled": "Annuler le crédit",
+      "application_draft": "Marquer comme projet de demande",
+      "applied": "Marquer comme demandé à la banque",
+      "issued": "Marquer comme émis"
     },
     "reason": "Motif",
     "refusals": {
@@ -590,11 +632,13 @@
     "title": "Lignes bancaires",
     "new": "Ajouter une ligne",
     "kind": {
-      "packing_credit": "Crédit de préfinancement",
-      "pcfc": "Préfinancement en devises (PCFC)",
+      "pre_shipment": "Crédit de préfinancement",
+      "pre_shipment_fc": "Crédit de préfinancement en devises",
       "bill_discounting": "Escompte d’effets",
       "bill_negotiation": "Négociation d’effets",
-      "overdraft": "Découvert"
+      "overdraft": "Découvert",
+      "import_loan": "Crédit d'importation",
+      "trade_loan": "Crédit commercial"
     },
     "limit": "Plafond",
     "drawn": "Utilisé",
@@ -615,7 +659,8 @@
       "due_before_drawn": "L’échéance ne peut pas précéder le tirage.",
       "facility_archived": "Cette ligne est archivée.",
       "repaid_before_drawn": "Un tirage ne peut pas être remboursé avant d’avoir été tiré.",
-      "already_repaid": "Déjà remboursé."
+      "already_repaid": "Déjà remboursé.",
+      "currency_mismatch": "Cette ligne est en {currency}. Saisissez le montant en {currency}."
     },
     "intro": "Les plafonds accordés par vos banques sur vos exportations. Enregistrez vos tirages et remboursements ; le relevé de la banque fait foi.",
     "showArchived": "Afficher les archivées",
@@ -646,7 +691,12 @@
     "drawn_toast": "Tirage enregistré",
     "repaidOn": "Remboursé le",
     "repaidToast": "Marqué comme remboursé",
-    "saved": "Ligne enregistrée"
+    "saved": "Ligne enregistrée",
+    "excess": {
+      "body": "Cela dépasse le disponible de {available}.",
+      "record": "Enregistrer quand même (la banque a autorisé un dépassement)",
+      "noted": "Sera enregistré comme un dépassement autorisé par la banque."
+    }
   },
   "shared": {
     "reasonRequired": "Indiquez un motif.",
@@ -724,6 +774,261 @@
       "buyerCancelled": "L’acheteur a annulé la commande",
       "replaced": "Remplacé par un nouveau crédit",
       "notUsed": "Ne sera pas utilisé"
+    }
+  },
+  "apply": {
+    "action": "Demander un crédit documentaire",
+    "title": "Demander un crédit documentaire",
+    "description": "Choisissez la commande d'achat import et l'échéance souhaitée. Le montant, le fournisseur, les marchandises et les ports viennent de la commande.",
+    "descriptionFor": "Préparez la demande de crédit documentaire pour {ref}. Rien n'est encore envoyé à la banque.",
+    "save": "Créer la demande",
+    "created": "Demande de crédit documentaire en brouillon",
+    "purchaseOrder": "Commande d'achat import",
+    "noImportOrders": "Aucune commande d'achat import",
+    "required": "Obligatoire",
+    "expiryDate": "Date d'expiration demandée",
+    "expiryPlace": "Lieu d'expiration",
+    "latestShipment": "Date limite d'expédition",
+    "latestShipmentHint": "Facultatif. À la date d'expiration ou avant.",
+    "fromPo": "Le montant, le fournisseur, les marchandises et les ports sont repris de la commande d'achat.",
+    "latestAfterExpiry": "La date limite d'expédition doit être à la date d'expiration ou avant.",
+    "refusals": {
+      "purchase_order_not_import": "Une demande de crédit documentaire ne concerne qu'une commande d'achat import.",
+      "purchase_order_not_priced": "Chiffrez d'abord chaque ligne de la commande d'achat.",
+      "beneficiary_not_supplier": "Le fournisseur de la commande ne peut pas encore être bénéficiaire. Vérifiez son rôle dans sa fiche tiers."
+    }
+  },
+  "application": {
+    "submit": "Soumettre la demande",
+    "submitting": "Envoi de la demande",
+    "sentForApproval": "Envoyée pour approbation",
+    "sentForApprovalBody": "Une personne l'approuve avant qu'elle parte à la banque.",
+    "openApproval": "Ouvrir l'approbation",
+    "recordIssued": "Enregistrer comme émis",
+    "recordIssuedBody": "Saisissez le numéro et la date d'émission donnés par la banque.",
+    "recordIssuedSave": "Enregistrer comme émis",
+    "issueDetailsRequired": "Le numéro du crédit de la banque et la date d'émission sont requis d'abord.",
+    "required": "Obligatoire"
+  },
+  "received": {
+    "title": "Présentations reçues du fournisseur",
+    "record": "Enregistrer la présentation",
+    "recordBody": "Enregistrez les documents dont votre banque vous a informé.",
+    "recordSave": "Enregistrer la présentation",
+    "none": "Aucune présentation reçue sous ce crédit pour l'instant.",
+    "retry": "Réessayer",
+    "notified": "Notifiée le",
+    "discrepancies": "{count, plural, one {# réserve} other {# réserves}}",
+    "decideBy": "décision avant le",
+    "payableOn": "payable le",
+    "reason": "Motif : {reason}",
+    "waitingApproval": "En attente d'approbation",
+    "payment": "Paiement {ref}",
+    "accept": "Accepter les documents",
+    "acceptDiscrepancies": "Accepter les réserves",
+    "refuse": "Refuser les documents",
+    "refuseTitle": "Refuser les documents",
+    "refuseBody": "Refusez les documents de {reference}. Le motif est transmis à votre banque.",
+    "refuseReason": "Motif du refus",
+    "makePayable": "Définir comme payable",
+    "payableBody": "Indiquez l'échéance de {reference}. Un paiement au fournisseur est préparé pour que vous l'enregistriez.",
+    "dueDate": "Date d'échéance",
+    "reference": "Référence de la banque",
+    "amount": "Montant",
+    "notifiedOn": "Notifiée le",
+    "decisionDue": "Décision avant le",
+    "documents": "Documents",
+    "documentsHint": "Type et nombre, p. ex. CI 3, BL 3, PL 2.",
+    "discrepanciesLabel": "Réserves",
+    "discrepanciesHint": "Une par ligne, comme votre banque les indique.",
+    "required": "Obligatoire",
+    "recorded": "Présentation enregistrée",
+    "accepted": "Documents acceptés",
+    "refused": "Documents refusés",
+    "madePayable": "Défini comme payable ; paiement préparé",
+    "sentForApproval": "Envoyée pour approbation",
+    "sentForApprovalBody": "Accepter des documents avec réserves nécessite toujours l'approbation d'une personne.",
+    "openApproval": "Ouvrir l'approbation",
+    "status": {
+      "received": "Reçue",
+      "under_review": "En attente d'approbation",
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "payable": "Payable",
+      "paid": "Payée",
+      "cancelled": "Annulée"
+    },
+    "refusals": {
+      "presentation_not_decidable": "Cette présentation a déjà fait l'objet d'une décision.",
+      "reason_required": "Indiquez un motif de refus des documents.",
+      "supplier_required": "Le crédit n'a pas de fournisseur à payer. Vérifiez le bénéficiaire.",
+      "presentation_not_payable": "Seuls des documents acceptés peuvent être définis comme payables.",
+      "due_date_required": "Choisissez la date d'échéance du paiement."
+    }
+  },
+  "guarantees": {
+    "register": {
+      "title": "Garanties",
+      "nounPlural": "garanties",
+      "new": "Nouvelle garantie",
+      "open": "Ouvrir",
+      "search": "Rechercher des garanties",
+      "expiring": "Échéance sous 30 jours",
+      "emptyFiltered": "Aucune garantie ne correspond à ces filtres.",
+      "empty": {
+        "title": "Aucune garantie pour l'instant",
+        "body": "Enregistrez une garantie bancaire ou une lettre de crédit stand-by, donnée ou reçue, pour voir ici les comptes à rebours d'échéance et de délai de réclamation."
+      }
+    },
+    "columns": {
+      "ref": "Référence",
+      "direction": "Sens",
+      "instrument": "Instrument",
+      "purpose": "Objet",
+      "counterparty": "Contrepartie",
+      "amount": "Montant actuel",
+      "expiry": "Échéance",
+      "status": "Statut"
+    },
+    "direction": {
+      "issued": "Donnée",
+      "received": "Reçue"
+    },
+    "instrument": {
+      "guarantee": "Garantie",
+      "standby_lc": "Lettre de crédit stand-by"
+    },
+    "purpose": {
+      "advance_payment": "Acompte",
+      "performance": "Bonne exécution",
+      "bid": "Soumission",
+      "customs": "Douane",
+      "payment": "Paiement",
+      "warranty": "Garantie de bon fonctionnement",
+      "other": "Autre"
+    },
+    "rules": {
+      "urdg_758": "URDG 758",
+      "isp98": "ISP98",
+      "ucp600": "UCP 600",
+      "local_law": "Droit local",
+      "none": "Non précisées"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "active": "Active",
+      "reduced": "Réduite",
+      "claimed": "Appelée",
+      "released": "Libérée",
+      "expired": "Expirée",
+      "cancelled": "Annulée"
+    },
+    "linkKind": {
+      "sales_order_id": "Commande client",
+      "purchase_order_id": "Commande fournisseur",
+      "lc_id": "Lettre de crédit",
+      "customs_declaration_id": "Déclaration en douane"
+    },
+    "linkType": {
+      "sales_order": "Commande client",
+      "purchase_order": "Commande fournisseur",
+      "lc": "Lettre de crédit",
+      "customs_declaration": "Déclaration en douane"
+    },
+    "create": {
+      "title": "Nouvelle garantie",
+      "description": "Enregistrez une garantie bancaire ou une lettre de crédit stand-by. Elle commence en brouillon ; activez-la une fois la banque l'a émise.",
+      "direction": "Sens",
+      "directionHint": {
+        "issued": "Notre banque l'a émise pour nous au profit d'un bénéficiaire.",
+        "received": "La banque d'une contrepartie l'a émise à notre profit."
+      },
+      "rules": "Règles applicables",
+      "issueDate": "Date d'émission",
+      "expiryDate": "Date d'échéance",
+      "claimEnd": "Fin du délai de réclamation",
+      "claimEndHint": "Le dernier jour où une réclamation peut être faite.",
+      "weApplicant": "Donneur d'ordre (nous)",
+      "theirBeneficiary": "Bénéficiaire",
+      "theirApplicant": "Donneur d'ordre",
+      "weBeneficiary": "Bénéficiaire (nous)",
+      "bank": "Banque émettrice",
+      "ourRef": "Notre référence",
+      "bankRef": "Référence de la banque",
+      "linkKind": "Garantit",
+      "linkNone": "Rien de lié",
+      "linkHint": "Un seul enregistrement au plus. Choisissez-en un qui existe.",
+      "link": "Enregistrement lié",
+      "notes": "Notes",
+      "draftHint": "L'activation est une étape distincte sur la garantie, une fois la banque l'a émise.",
+      "save": "Enregistrer en brouillon",
+      "created": "Garantie {ref} enregistrée",
+      "createdNoRef": "Garantie enregistrée",
+      "amount": "Montant"
+    },
+    "issues": {
+      "required": "Obligatoire",
+      "positive": "Saisissez un montant supérieur à zéro.",
+      "expiry_before_issue": "La date d'échéance ne peut pas précéder la date d'émission.",
+      "claim_period_before_issue": "Le délai de réclamation ne peut pas se terminer avant la date d'émission.",
+      "linked_record_invalid": "Choisissez un enregistrement à lier, ou aucun.",
+      "reasonRequired": "Indiquez le motif."
+    },
+    "record": {
+      "noun": "garantie",
+      "notStated": "Non précisé",
+      "current": "Montant actuel",
+      "original": "Montant initial",
+      "terms": "Conditions",
+      "applicant": "Donneur d'ordre",
+      "beneficiary": "Bénéficiaire",
+      "linked": "Enregistrement lié",
+      "linkedNone": "Rien n'est lié à cette garantie.",
+      "secures": "Garantit",
+      "events": "Événements",
+      "eventsNone": "Aucune réduction, réclamation, prorogation ou libération pour l'instant.",
+      "addEvent": "Ajouter un événement",
+      "tabs": {
+        "overview": "Aperçu",
+        "files": "Fichiers"
+      },
+      "activeLocked": "Une fois active, le montant, la devise et la date d'émission sont figés. Enregistrez plutôt une réduction ou une prorogation.",
+      "notSaved": "Non enregistré.",
+      "changed": "Cette garantie a changé. Nous l'avons actualisée ; vérifiez-la et réessayez.",
+      "expiresSoon": "{days, plural, =0 {Échoit aujourd'hui} one {Échoit dans # jour} other {Échoit dans # jours}}",
+      "pastExpiry": "Cette garantie a dépassé sa date d'échéance."
+    },
+    "event": {
+      "kind": "Événement",
+      "date": "Date",
+      "newExpiry": "Nouvelle date d'échéance",
+      "newAmount": "Nouveau montant",
+      "claimed": "Montant réclamé",
+      "result": "Résultat",
+      "chooseResult": "Choisissez un résultat",
+      "note": "Note",
+      "save": "Enregistrer l'événement",
+      "saved": "{kind} enregistré",
+      "kinds": {
+        "reduction": "Réduction",
+        "claim": "Réclamation",
+        "extension": "Prorogation",
+        "release": "Libération"
+      },
+      "results": {
+        "paid": "Payée",
+        "refused": "Refusée",
+        "pending": "En attente"
+      }
+    },
+    "moves": {
+      "active": "Activer",
+      "released": "Libérer",
+      "cancelled": "Annuler la garantie",
+      "activeNote": "L'activation met la garantie en vigueur. Les alertes d'échéance démarrent.",
+      "reason": "Motif",
+      "note": "Note",
+      "moved": "La garantie est maintenant {status}"
     }
   }
 }

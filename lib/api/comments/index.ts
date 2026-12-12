@@ -10,7 +10,7 @@ import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
 import type { Schema } from "@/lib/api/core/typed";
 import { versionOf } from "@/lib/api/core/etag";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 
 export type Comment = Schema<"CommentRead">;
 export type CommentRevision = Schema<"CommentRevisionRead">;
@@ -18,16 +18,19 @@ export type Member = Schema<"MemberRead">;
 
 // ---------- members (for mentions) ----------
 
-const MEMBERS: Member[] = [
-  { user_id: demoUser.id, membership_id: "mem_1", full_name: demoUser.name, email: demoUser.email, role: "owner", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-  { user_id: "usr_demo_arjun", membership_id: "mem_2", full_name: "Arjun Mehta", email: "arjun@meridian.example", role: "sales", status: "active", approval_limit_amount: "50000.00", approval_limit_currency: "USD" },
-  { user_id: "usr_demo_sofia", membership_id: "mem_3", full_name: "Sofia Lindqvist", email: "sofia@meridian.example", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-  { user_id: "usr_demo_kwame", membership_id: "mem_4", full_name: "Kwame Mensah", email: "kwame@meridian.example", role: "finance", status: "active", approval_limit_amount: "25000.00", approval_limit_currency: "USD" },
-  { user_id: "usr_demo_lucia", membership_id: "mem_5", full_name: "Lucía Fernández", email: "lucia@meridian.example", role: "purchasing", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-];
+const members = (): Member[] => {
+  const me = demoPerson();
+  return [
+    { user_id: me.id, membership_id: "mem_1", full_name: me.name, email: me.email, role: me.role, status: "active", approval_limit_amount: null, approval_limit_currency: null },
+    { user_id: "usr_demo_arjun", membership_id: "mem_2", full_name: "Arjun Mehta", email: "arjun@meridian.example", role: "sales", status: "active", approval_limit_amount: "50000.00", approval_limit_currency: "USD" },
+    { user_id: "usr_demo_sofia", membership_id: "mem_3", full_name: "Sofia Lindqvist", email: "sofia@meridian.example", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+    { user_id: "usr_demo_kwame", membership_id: "mem_4", full_name: "Kwame Mensah", email: "kwame@meridian.example", role: "finance", status: "active", approval_limit_amount: "25000.00", approval_limit_currency: "USD" },
+    { user_id: "usr_demo_lucia", membership_id: "mem_5", full_name: "Lucía Fernández", email: "lucia@meridian.example", role: "purchasing", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+  ];
+};
 
 // F0-STANDIN: the workspace members mock belongs to the shell/settings domain; registered here only if missing.
-if (!hasMockOp("list_members")) defineMockOp("list_members", () => mockResponse(MEMBERS));
+if (!hasMockOp("list_members")) defineMockOp("list_members", () => mockResponse(members()));
 
 /** Workspace members (mentions, owners, assignees). */
 export function useMembers() {
@@ -78,7 +81,7 @@ if (!hasMockOp("create_comment"))
   defineMockOp("create_comment", ({ body }) => {
     if (!body?.body.trim()) throw mockError(422, "Write something first", undefined, "Validation failed");
     const subject = { type: body.subject_type, id: body.subject_id };
-    const item = c(subject, demoUser.id, body.body.trim(), 0, body.mentioned_user_ids ?? []);
+    const item = c(subject, demoPerson().id, body.body.trim(), 0, body.mentioned_user_ids ?? []);
     store.set(`${subject.type}:${subject.id}`, [item, ...commentsOf(subject)]);
     return mockResponse(item);
   });

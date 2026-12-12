@@ -412,7 +412,8 @@
       "gross": "Peso bruto",
       "volume": "Volumen",
       "value": "Valor",
-      "marks": "Marcas y números"
+      "marks": "Marcas y números",
+      "taxRate": "Tipo impositivo"
     },
     "totals": {
       "title": "Totales",
@@ -440,8 +441,12 @@
       "net_over_gross": "El peso neto es mayor que el bruto.",
       "negative": "No puede ser negativo.",
       "not_a_number": "Introduce un número.",
-      "hs_code_format": "Un código HS tiene de 6 a 10 dígitos, como 3204.17 o 32041700."
-    }
+      "hs_code_format": "Un código HS tiene de 6 a 10 dígitos, como 3204.17 o 32041700.",
+      "tax_rate_range": "Introduce un tipo de 0 a 100 con hasta 4 decimales"
+    },
+    "taxRateLabel": "Tipo impositivo %",
+    "taxRateHint": "Tipo de GST, IVA o impuesto sobre las ventas aplicable a estas mercancías en tu país",
+    "taxRateNotStated": "No indicado"
   },
   "milestones": {
     "addTitle": "Añadir hito",
@@ -516,7 +521,7 @@
     "save": "Guardar viaje",
     "created": "Viaje añadido",
     "saved": "Viaje guardado",
-    "empty": "Todavía no hay transporte por carretera planificado.",
+    "empty": "Aún no hay viajes por tierra",
     "leg": "Tramo",
     "legs": {
       "pre_carriage": "Hasta el puerto (precarriage)",
@@ -553,13 +558,32 @@
     "permitNo": "Número de {permit}",
     "permitValid": "Válido hasta",
     "permitHint": "Necesario antes de que salga el camión.",
+    "toPostalCode": {
+      "default": "Código postal de destino",
+      "IN": "Código PIN de destino"
+    },
+    "toRegion": {
+      "default": "Región de destino",
+      "IN": "Estado de destino"
+    },
+    "toRegionHint": "Código de país y región, p. ej. {example}",
+    "distanceKm": "Distancia (km)",
+    "ewayInputsHint": "Necesario para el archivo del {permit}",
+    "toPlace": "a {place}",
     "permitNeeded": "Se necesita {permit} antes de que salga el camión.",
     "move": "Marcar como {status}",
     "issue": {
       "transporter_name": "Elige o escribe el transportista.",
       "from_place": "¿Dónde empieza el viaje?",
-      "to_place": "¿Dónde termina el viaje?"
-    }
+      "to_place": "¿Dónde termina el viaje?",
+      "to_postal_code": "Usa letras, dígitos, espacios o guiones, hasta 16 caracteres.",
+      "to_region": "Usa el código de país y región, como {example}.",
+      "distance_km": "Escribe un número entero de km entre 0 y 10000."
+    },
+    "cancelReason": "Motivo de la cancelación",
+    "cancelReasonNeeded": "Indica por qué se cancela el viaje.",
+    "conflict": "Otra persona cambió este viaje",
+    "conflictBody": "Recarga para ver sus cambios y vuelve a intentarlo."
   },
   "share": {
     "title": "Compartir {ref}",
@@ -606,7 +630,11 @@
     "lines": "Líneas de carga",
     "linesHint": "{count, plural, =0 {No hay líneas que copiar.} one {# línea, con cantidades y valores.} other {# líneas, con cantidades y valores.}}",
     "etd": "Nueva ETD",
-    "never": "Nunca se copian las fechas, la carta de crédito, el pedido de venta, las reservas ni los estados."
+    "never": "Nunca se copian las fechas, la carta de crédito, el pedido de venta, las reservas ni los estados.",
+    "skipped": "Omitidos por estar archivados: {items}.",
+    "skippedHint": "Vuelva a añadirlos en el nuevo envío si aún los necesita.",
+    "skippedParties": "{count, plural, one {# parte} other {# partes}}",
+    "skippedProducts": "{count, plural, one {# producto} other {# productos}}"
   },
   "plan": {
     "edit": "Editar",
@@ -846,6 +874,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Tiempo libre",
+    "kind": {
+      "origin_detention": "Detención en origen",
+      "demurrage": "Demora en destino",
+      "combined": "Tiempo libre en destino"
+    },
+    "daysLeft": "{count, plural, =0 {Termina hoy} one {Queda # día} other {Quedan # días}}",
+    "daysOver": "{count, plural, one {# día de exceso} other {# días de exceso}}",
+    "stopped": "Detenido",
+    "perDay": "{money}/día",
+    "soFar": "{money} hasta ahora",
+    "rateUnknown": "Tarifa desconocida",
+    "totalLabel": "Coste hasta ahora, todos los contenedores:",
+    "freeDays": "{count, plural, one {# día libre} other {# días libres}}",
+    "tone": {
+      "neutral": "en curso",
+      "warn": "termina pronto",
+      "block": "tiempo libre superado",
+      "stopped": "detenido"
+    }
+  },
   "freight": {
     "title": "Cotizaciones de flete",
     "lane": "{lane} · {count} × {equipment}",
@@ -970,6 +1020,8 @@
     "noCosts": "Aún no hay costos registrados.",
     "notCosted": "Sin presupuestar",
     "notBilled": "Sin facturar",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Algunos importes no tienen tipo de cambio y no están incluidos en los totales.",
     "over": "Por encima",
     "under": "Por debajo",
     "same": "Según lo presupuestado",
@@ -982,11 +1034,13 @@
       "insurance": "Seguro",
       "inspection": "Inspección",
       "bank_charges": "Gastos bancarios",
-      "other": "Otros"
+      "other": "Otros",
+      "port": "Gastos portuarios",
+      "transport": "Transporte",
+      "product_cost": "Costo del producto"
     },
     "marginCosted": "Margen presupuestado",
     "marginActual": "Margen hasta ahora",
-    "needsRate": "Necesita un tipo de cambio",
     "importNote": "Las cuentas por pagar de importaciones se registran a mano hasta que lleguen las cuentas por pagar de compras. Dinero está en {state}; muévelo desde Cambiar estado.",
     "scroll": "Tabla, se desplaza en horizontal"
   },
@@ -1005,7 +1059,38 @@
     "noIncentives": "No hay solicitudes de incentivos para este embarque.",
     "expected": "Esperado",
     "receivedTotal": "Recibido",
-    "claimBy": "Solicitar antes del {date}"
+    "claimBy": "Solicitar antes del {date}",
+    "dest": {
+      "title": "Requisitos del destino",
+      "description": "Lo que el destino exige además de los documentos.",
+      "empty": "El destino no exige nada más que los documentos.",
+      "references": "Referencias",
+      "registrations": "Registros",
+      "statements": "Declaraciones impresas",
+      "source": "Fuente: {source}",
+      "blocks": "Bloquea: {stage}",
+      "stage": {
+        "planning": "Planificación",
+        "booking": "Reserva",
+        "docs": "Listo para embarcar",
+        "customs": "Aduana",
+        "at_sea": "En el mar",
+        "arrived": "A la llegada",
+        "payment": "Pago"
+      },
+      "verify": "Regla por verificar",
+      "statusRecorded": "Recibida",
+      "statusNotRecorded": "Sin registrar",
+      "enter": "Introducir referencia",
+      "recorded": "{label} registrado",
+      "held": "Vigente",
+      "missing": "Falta",
+      "openRegistrations": "Abrir nuestros registros",
+      "openKyc": "Abrir el KYC de la parte",
+      "willPrint": "Se imprimirá",
+      "openToast": "Aún hay un requisito del destino abierto. Regístralo para que el envío avance.",
+      "openToastAction": "Abrir cumplimiento"
+    }
   },
   "tasks": {
     "title": "Tareas",
@@ -1206,5 +1291,48 @@
     "action": "Crear embarque",
     "created": "Se creó {ref}",
     "useOrder": "Partir de un pedido de venta en su lugar"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "Este envío no se puede dividir ni fusionar.",
+      "not_splittable_closed": "{ref} está cerrado o cancelado, así que no se puede dividir ni fusionar.",
+      "not_splittable_sailed": "{ref} ya pasó de carga lista, así que no se puede dividir ni fusionar.",
+      "not_splittable_final_document": "{ref} tiene un documento finalizado, así que ya no se puede dividir ni fusionar.",
+      "line_packed": "La línea {line} está empacada en {containers}. Desempáquela primero.",
+      "line_packed_listed": "La línea {line} está en la lista de empaque. Desempáquela primero.",
+      "line_reserved": "La línea {line} aún tiene {kinds}. Libere eso primero.",
+      "line_reserved_on": "La línea {line} de {ref} aún tiene {kinds}. Libere eso primero.",
+      "onLine": "Línea {line}: {message}",
+      "quantity_not_positive": "Mueva una cantidad mayor que cero.",
+      "quantity_above_line": "No puede mover más de lo que contiene la línea.",
+      "quantity_precision": "La cantidad tiene más decimales de los que permite su unidad.",
+      "quantity_packages": "El número de bultos debe ser un número entero de 0 a los bultos de la línea.",
+      "quantity_unknown_line": "Una de las líneas no está en este envío.",
+      "quantity_duplicate_line": "Indique cada línea una sola vez.",
+      "split_quantity_invalid": "Revise las cantidades a mover.",
+      "split_takes_everything": "Eso movería todas las líneas. Deje al menos parte de una línea en este envío.",
+      "merge_source_not_planning": "{ref} ya pasó de planificación o no está abierto, así que no se puede fusionar en otro.",
+      "merge_incompatible": "No se pueden fusionar estos envíos: difieren en {fields}.",
+      "merge_has_children": "{ref} aún tiene {kinds}, que se quedarían atrás. Quítelos primero."
+    },
+    "field": {
+      "customer": "cliente",
+      "consignee": "consignatario",
+      "trade_direction": "dirección comercial",
+      "currency": "moneda",
+      "incoterm": "Incoterm",
+      "entity": "entidad legal"
+    },
+    "child": {
+      "booking": "una reserva",
+      "container": "contenedores",
+      "document": "documentos",
+      "task": "tareas abiertas",
+      "licence_drawdown": "descargos de licencia de exportación"
+    },
+    "kind": {
+      "lot_allocation": "stock reservado de un lote",
+      "licence_drawdown": "un descargo de licencia de exportación"
+    }
   }
 }

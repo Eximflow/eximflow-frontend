@@ -1,17 +1,19 @@
 /**
- * TPL-04 Template designer: a document layout as an ordered list of blocks, and the template source it writes.
+ * TPL-04 Template designer: a document layout as an ordered list of blocks.
  *
- * The designer saves an ordinary template `source` (the same `{{ value }}` / `{% for %}` / `{% if %}` language the
- * API renders), so nothing downstream knows a designer exists. The layout itself rides along in the first line of
- * the source as an HTML comment (`<!-- eximflow-layout:v1 … -->`, base64 JSON) so the designer can open it again.
- * If someone edits the source by hand afterwards, `readLayout` notices (the source no longer equals what the
- * layout writes) and the designer says so instead of silently throwing the edit away.
+ * The designer sends the layout to the API as data (`TemplateLayout`: `{ version, page, blocks: [{ id, kind, align,
+ * items, options }] }`, full view keys) and the server writes the template source from it (#333), so nothing here
+ * writes a source. The editing model below is flatter than the wire (a block carries its `heading`/`text`/`columns`
+ * itself, items use the short key the designer's copy is keyed by); `toWire` and `normalizeLayout` convert between
+ * the two, using the layout schema the API publishes (`get_template_layout_schema`) for the keys, so only values the
+ * server accepts are offered or sent. Templates saved by the old designer (the layout in a source comment, short keys,
+ * block-level options) are read by the same `normalizeLayout`. See `layout-source.ts` for the old writer.
  *
  * Wording on the page (labels, declaration text) is document content in the template's language, not app copy:
  * defaults come from `LAYOUT_WORDS` per language (English when a language has none).
  */
-import type { ComposeDocType } from "../types";
-import { AGREEMENT_KEYS, escapeHtml } from "./templates";
+import type { ComposeDocType, TemplateLayoutSchema, TemplateLayoutWire } from "../types";
+import { AGREEMENT_KEYS } from "./templates";
 
 export type BlockKind =
   | "letterhead"
@@ -37,6 +39,8 @@ export interface LayoutItem {
   key: string;
   label: string;
   on: boolean;
+  /** An old save names a value the server no longer prints: shown as "No longer available" and dropped on save. */
+  unknown?: true;
 }
 
 export interface LayoutBlock {
@@ -50,11 +54,20 @@ export interface LayoutBlock {
   columns?: 2 | 4;
 }
 
+export interface LayoutPage {
+  size: "A4" | "Letter";
+  margins_mm: number;
+}
+
 export interface Layout {
   v: 1;
+  /** The template's language (the wording of labels); not sent, the template has its own locale. */
   lang: string;
+  page?: LayoutPage;
   blocks: LayoutBlock[];
 }
+
+export const DEFAULT_PAGE: LayoutPage = { size: "A4", margins_mm: 15 };
 
 /* ---------------- the block catalogue ---------------- */
 
@@ -81,7 +94,7 @@ export const BLOCK_SPECS: Record<BlockKind, BlockSpec> = {
   route: { items: ["pol", "pod", "vessel"], unique: true, group: "parties" },
   goods: { heading: true, unique: true, group: "goods" },
   lines: { items: ["description", "hs_code", "marks", "sku", "origin_country", "quantity", "packages_count", "net_weight", "gross_weight", "volume", "unit_price", "amount"], unique: true, group: "goods" },
-  totals: { items: ["goods", "freight", "insurance", "total"], unique: true, group: "goods" },
+  totals: { items: ["goods", "discount", "freight", "insurance", "total"], unique: true, group: "goods" },
   packing: { items: ["packages", "net", "gross", "containers"], unique: true, group: "goods" },
   terms: { items: ["incoterm", "payment"], unique: true, group: "closing" },
   declaration: { heading: true, text: true, unique: true, group: "closing" },
@@ -94,7 +107,111 @@ export const BLOCK_KINDS = Object.keys(BLOCK_SPECS) as BlockKind[];
 export const BLOCK_GROUPS = ["header", "parties", "goods", "closing"] as const;
 
 /** Columns of the lines table that hold numbers (right-aligned, tabular). */
-const NUMERIC_COLUMNS = new Set(["quantity", "packages_count", "net_weight", "gross_weight", "volume", "unit_price", "amount"]);
+export const NUMERIC_COLUMNS = new Set(["quantity", "packages_count", "net_weight", "gross_weight", "volume", "unit_price", "amount"]);
+
+/* ---------------- the layout schema: which values each block can print ---------------- */
+
+/** The view key the API stores for each short key the designer uses (the backend's allow-list, `layout_renderer.BLOCKS`). */
+const FULL_KEYS: Partial<Record<BlockKind, Record<string, string>>> = {
+  meta: { number: "doc.number", date: "doc.date" },
+  parties: { seller: "seller", buyer: "buyer", consignee: "consignee", notify: "notify" },
+  references: { shipment: "refs.shipment", order: "refs.sales_order", pi: "refs.pi_number", buyer_po: "refs.customer_po", lc: "lc.number" },
+  route: { pol: "transport.pol", pod: "transport.pod", vessel: "transport.vessel" },
+  lines: {
+    description: "line.description",
+    hs_code: "line.hs_code",
+    marks: "line.marks",
+    sku: "line.sku",
+    origin_country: "line.origin",
+    quantity: "line.quantity",
+    packages_count: "line.packages",
+    net_weight: "line.net_weight",
+    gross_weight: "line.gross_weight",
+    volume: "line.volume",
+    unit_price: "line.unit_price",
+    amount: "line.amount",
+  },
+  totals: { goods: "totals.subtotal", discount: "totals.discount", freight: "totals.freight", insurance: "totals.insurance", total: "totals.amount" },
+  packing: { packages: "totals.packages", net: "totals.net_weight_kg", gross: "totals.gross_weight_kg", containers: "containers" },
+  terms: { incoterm: "terms.incoterm", payment: "terms.payment_terms" },
+};
+
+/** One block kind as the layout schema describes it, in the designer's terms. */
+export interface KindCatalogue {
+  unique: boolean;
+  /** The alignments the kind takes, empty when it can't be aligned. */
+  aligns: Align[];
+  defaultAlign: Align | null;
+  /** The values it can print: `key` is what the API stores, `short` what the designer calls it. */
+  items: { key: string; short: string; labels: Record<string, string> }[];
+  /** The option names it takes (`heading`, `text`, `stamp`, `columns`). */
+  options: string[];
+}
+
+export interface LayoutCatalogue {
+  languages: string[];
+  pageSizes: string[];
+  marginsMm: [number, number];
+  kinds: Partial<Record<BlockKind, KindCatalogue>>;
+}
+
+/** The catalogue of a `get_template_layout_schema` answer. */
+export function catalogueOf(schema: TemplateLayoutSchema): LayoutCatalogue {
+  const kinds: LayoutCatalogue["kinds"] = {};
+  for (const b of schema.blocks) {
+    kinds[b.kind as BlockKind] = {
+      unique: b.unique,
+      aligns: b.aligns as Align[],
+      defaultAlign: (b.default_align as Align | null) ?? null,
+      items: b.items.map((i) => ({ key: i.key, short: i.legacy_key, labels: i.default_labels })),
+      options: b.options,
+    };
+  }
+  return { languages: schema.languages, pageSizes: schema.page_sizes, marginsMm: [schema.margins_mm_min, schema.margins_mm_max], kinds };
+}
+
+/** What the API publishes today, written out: the mock serves it, and the designer uses it until the real one arrives (and in tests). */
+export function staticLayoutSchema(): TemplateLayoutSchema {
+  const languages = Object.keys(LAYOUT_WORDS);
+  return {
+    version: 1,
+    languages,
+    page_sizes: ["A4", "Letter"],
+    margins_mm_min: 5,
+    margins_mm_max: 40,
+    blocks: BLOCK_KINDS.map((kind) => {
+      const spec = BLOCK_SPECS[kind];
+      return {
+        kind,
+        unique: spec.unique,
+        default_align: spec.align ?? null,
+        aligns: spec.align ? ["start", "center", "end"] : [],
+        items: (spec.items ?? []).map((short) => ({
+          key: FULL_KEYS[kind]?.[short] ?? short,
+          legacy_key: short,
+          default_labels: Object.fromEntries(languages.map((l) => [l, layoutWords(l)[short] ?? short])),
+        })),
+        options: (["heading", "text", "stamp", "columns"] as const).filter((o) => spec[o]),
+      };
+    }),
+  };
+}
+
+let staticCatalogue: LayoutCatalogue | null = null;
+/** The catalogue every function below uses unless it is given the API's own. */
+export function defaultCatalogue(): LayoutCatalogue {
+  return (staticCatalogue ??= catalogueOf(staticLayoutSchema()));
+}
+
+/** The block kinds the palette offers: the ones the schema lists. */
+export function offeredKinds(cat: LayoutCatalogue = defaultCatalogue()): BlockKind[] {
+  return BLOCK_KINDS.filter((k) => cat.kinds[k]);
+}
+
+/** The short keys of the values a kind can print, in the schema's order. */
+function shortKeys(cat: LayoutCatalogue, kind: BlockKind): string[] {
+  return (cat.kinds[kind]?.items ?? []).map((i) => i.short);
+}
 
 /* ---------------- wording per language ---------------- */
 
@@ -107,6 +224,7 @@ const EN: Words = {
   description: "Description", hs_code: "HS code", marks: "Marks", sku: "Item code", origin_country: "Origin", quantity: "Quantity",
   packages_count: "Packages", net_weight: "Net (kg)", gross_weight: "Gross (kg)", volume: "Volume (m³)", unit_price: "Unit price", amount: "Amount",
   goods: "Goods", freight: "Freight", insurance: "Insurance", total: "Total",
+    discount: "Discount", title_CI: "Commercial invoice", title_PI: "Proforma invoice", title_PL: "Packing list", title_QUOTATION: "Quotation", title_SUPPLIER_PO: "Purchase order", title_COO: "Certificate of origin", title_SI: "Shipping instructions", title_VGM: "VGM declaration", title_DGD: "Dangerous goods declaration", title_INS: "Insurance", title_LC_COVER: "Covering letter", title_DRAFT: "Bill of exchange",
   packages: "Packages", net: "Net weight (kg)", gross: "Gross weight (kg)", containers: "Containers",
   incoterm: "Delivery terms", payment: "Payment",
   goodsHeading: "Description of goods", declarationHeading: "Declaration",
@@ -124,6 +242,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Descripción", hs_code: "Código SA", marks: "Marcas", sku: "Código", origin_country: "Origen", quantity: "Cantidad",
     packages_count: "Bultos", net_weight: "Neto (kg)", gross_weight: "Bruto (kg)", volume: "Volumen (m³)", unit_price: "Precio unitario", amount: "Importe",
     goods: "Mercancía", freight: "Flete", insurance: "Seguro", total: "Total",
+    discount: "Descuento", title_CI: "Factura comercial", title_PI: "Factura proforma", title_PL: "Lista de empaque", title_QUOTATION: "Cotización", title_SUPPLIER_PO: "Orden de compra", title_COO: "Certificado de origen", title_SI: "Instrucciones de embarque", title_VGM: "Declaración VGM", title_DGD: "Declaración de mercancías peligrosas", title_INS: "Seguro", title_LC_COVER: "Carta de presentación", title_DRAFT: "Letra de cambio",
     packages: "Bultos", net: "Peso neto (kg)", gross: "Peso bruto (kg)", containers: "Contenedores",
     incoterm: "Condiciones de entrega", payment: "Pago",
     goodsHeading: "Descripción de la mercancía", declarationHeading: "Declaración",
@@ -138,6 +257,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Descrição", hs_code: "Código SH", marks: "Marcas", sku: "Código", origin_country: "Origem", quantity: "Quantidade",
     packages_count: "Volumes", net_weight: "Líquido (kg)", gross_weight: "Bruto (kg)", volume: "Volume (m³)", unit_price: "Preço unitário", amount: "Valor",
     goods: "Mercadorias", freight: "Frete", insurance: "Seguro", total: "Total",
+    discount: "Desconto", title_CI: "Fatura comercial", title_PI: "Fatura proforma", title_PL: "Romaneio", title_QUOTATION: "Cotação", title_SUPPLIER_PO: "Pedido de compra", title_COO: "Certificado de origem", title_SI: "Instruções de embarque", title_VGM: "Declaração VGM", title_DGD: "Declaração de mercadorias perigosas", title_INS: "Seguro", title_LC_COVER: "Carta de apresentação", title_DRAFT: "Letra de câmbio",
     packages: "Volumes", net: "Peso líquido (kg)", gross: "Peso bruto (kg)", containers: "Contêineres",
     incoterm: "Condições de entrega", payment: "Pagamento",
     goodsHeading: "Descrição das mercadorias", declarationHeading: "Declaração",
@@ -152,6 +272,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Désignation", hs_code: "Code SH", marks: "Marques", sku: "Référence", origin_country: "Origine", quantity: "Quantité",
     packages_count: "Colis", net_weight: "Net (kg)", gross_weight: "Brut (kg)", volume: "Volume (m³)", unit_price: "Prix unitaire", amount: "Montant",
     goods: "Marchandises", freight: "Fret", insurance: "Assurance", total: "Total",
+    discount: "Remise", title_CI: "Facture commerciale", title_PI: "Facture proforma", title_PL: "Liste de colisage", title_QUOTATION: "Devis", title_SUPPLIER_PO: "Bon de commande", title_COO: "Certificat d'origine", title_SI: "Instructions d'expédition", title_VGM: "Déclaration VGM", title_DGD: "Déclaration de marchandises dangereuses", title_INS: "Assurance", title_LC_COVER: "Lettre d'accompagnement", title_DRAFT: "Lettre de change",
     packages: "Colis", net: "Poids net (kg)", gross: "Poids brut (kg)", containers: "Conteneurs",
     incoterm: "Conditions de livraison", payment: "Paiement",
     goodsHeading: "Désignation des marchandises", declarationHeading: "Déclaration",
@@ -166,6 +287,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "Beschreibung", hs_code: "HS-Code", marks: "Markierung", sku: "Artikelnr.", origin_country: "Ursprung", quantity: "Menge",
     packages_count: "Packstücke", net_weight: "Netto (kg)", gross_weight: "Brutto (kg)", volume: "Volumen (m³)", unit_price: "Einzelpreis", amount: "Betrag",
     goods: "Waren", freight: "Fracht", insurance: "Versicherung", total: "Gesamt",
+    discount: "Rabatt", title_CI: "Handelsrechnung", title_PI: "Proformarechnung", title_PL: "Packliste", title_QUOTATION: "Angebot", title_SUPPLIER_PO: "Bestellung", title_COO: "Ursprungszeugnis", title_SI: "Verschiffungsanweisung", title_VGM: "VGM-Erklärung", title_DGD: "Gefahrgutdeklaration", title_INS: "Versicherung", title_LC_COVER: "Begleitschreiben", title_DRAFT: "Wechsel",
     packages: "Packstücke", net: "Nettogewicht (kg)", gross: "Bruttogewicht (kg)", containers: "Container",
     incoterm: "Lieferbedingungen", payment: "Zahlung",
     goodsHeading: "Warenbeschreibung", declarationHeading: "Erklärung",
@@ -180,6 +302,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "الوصف", hs_code: "رمز النظام المنسق", marks: "العلامات", sku: "رمز الصنف", origin_country: "المنشأ", quantity: "الكمية",
     packages_count: "الطرود", net_weight: "الصافي (كغ)", gross_weight: "الإجمالي (كغ)", volume: "الحجم (م³)", unit_price: "سعر الوحدة", amount: "المبلغ",
     goods: "البضائع", freight: "الشحن", insurance: "التأمين", total: "الإجمالي",
+    discount: "الخصم", title_CI: "فاتورة تجارية", title_PI: "فاتورة مبدئية", title_PL: "قائمة التعبئة", title_QUOTATION: "عرض سعر", title_SUPPLIER_PO: "أمر شراء", title_COO: "شهادة المنشأ", title_SI: "تعليمات الشحن", title_VGM: "إقرار الوزن الإجمالي المتحقق", title_DGD: "إقرار البضائع الخطرة", title_INS: "التأمين", title_LC_COVER: "خطاب مرافق", title_DRAFT: "كمبيالة",
     packages: "الطرود", net: "الوزن الصافي (كغ)", gross: "الوزن الإجمالي (كغ)", containers: "الحاويات",
     incoterm: "شروط التسليم", payment: "الدفع",
     goodsHeading: "وصف البضائع", declarationHeading: "إقرار",
@@ -194,6 +317,7 @@ export const LAYOUT_WORDS: Record<string, Words> = {
     description: "品名", hs_code: "HS编码", marks: "唛头", sku: "货号", origin_country: "原产地", quantity: "数量",
     packages_count: "件数", net_weight: "净重（千克）", gross_weight: "毛重（千克）", volume: "体积（立方米）", unit_price: "单价", amount: "金额",
     goods: "货值", freight: "运费", insurance: "保险费", total: "合计",
+    discount: "折扣", title_CI: "商业发票", title_PI: "形式发票", title_PL: "装箱单", title_QUOTATION: "报价单", title_SUPPLIER_PO: "采购订单", title_COO: "原产地证书", title_SI: "装运指示", title_VGM: "VGM声明", title_DGD: "危险货物申报单", title_INS: "保险", title_LC_COVER: "寄单函", title_DRAFT: "汇票",
     packages: "件数", net: "净重（千克）", gross: "毛重（千克）", containers: "集装箱",
     incoterm: "交货条件", payment: "付款方式",
     goodsHeading: "货物描述", declarationHeading: "声明",
@@ -210,51 +334,58 @@ export function layoutWords(lang: string): Words {
 
 /* ---------------- defaults ---------------- */
 
-const PRICED = (type: ComposeDocType) => type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO" && type !== "DGD";
+export const PRICED = (type: ComposeDocType) => type !== "PL" && type !== "SI" && type !== "VGM" && type !== "COO" && type !== "DGD";
 
-function items(kind: BlockKind, words: Words, on: readonly string[]): LayoutItem[] {
-  const all = BLOCK_SPECS[kind].items ?? [];
+function items(kind: BlockKind, words: Words, on: readonly string[], cat: LayoutCatalogue, lang: string): LayoutItem[] {
+  const all = shortKeys(cat, kind);
+  const base = lang.slice(0, 2).toLowerCase();
+  // Our wording for the value; a value only the API knows takes the API's default label.
+  const label = (key: string) => {
+    if (words[key] !== undefined) return words[key];
+    const labels = cat.kinds[kind]?.items.find((i) => i.short === key)?.labels;
+    return labels?.[base] ?? labels?.en ?? key;
+  };
   // Shown items first, in the order given; the rest after, switched off.
-  return [...on.filter((k) => all.includes(k)), ...all.filter((k) => !on.includes(k))].map((key) => ({ key, label: words[key] ?? key, on: on.includes(key) }));
+  return [...on.filter((k) => all.includes(k)), ...all.filter((k) => !on.includes(k))].map((key) => ({ key, label: label(key), on: on.includes(key) }));
 }
 
 /** A new block of `kind` with its defaults in the layout's language. */
-export function newBlock(kind: BlockKind, lang: string, id: string, type?: ComposeDocType): LayoutBlock {
+export function newBlock(kind: BlockKind, lang: string, id: string, type?: ComposeDocType, cat: LayoutCatalogue = defaultCatalogue()): LayoutBlock {
   const w = layoutWords(lang);
-  const spec = BLOCK_SPECS[kind];
   const b: LayoutBlock = { id, kind };
-  if (spec.align) b.align = spec.align;
+  const align = cat.kinds[kind]?.defaultAlign;
+  if (align) b.align = align;
   switch (kind) {
     case "title":
       b.text = "";
       break;
     case "meta":
-      b.items = items(kind, w, ["number", "date"]);
+      b.items = items(kind, w, ["number", "date"], cat, lang);
       break;
     case "parties":
-      b.items = items(kind, w, ["seller", "buyer", "consignee", "notify"]);
+      b.items = items(kind, w, ["seller", "buyer", "consignee", "notify"], cat, lang);
       b.columns = 2;
       break;
     case "references":
-      b.items = items(kind, w, ["shipment", "buyer_po", "lc"]);
+      b.items = items(kind, w, ["shipment", "buyer_po", "lc"], cat, lang);
       break;
     case "route":
-      b.items = items(kind, w, ["pol", "pod", "vessel"]);
+      b.items = items(kind, w, ["pol", "pod", "vessel"], cat, lang);
       break;
     case "goods":
       b.heading = w.goodsHeading;
       break;
     case "lines":
-      b.items = items(kind, w, type && !PRICED(type) ? ["description", "marks", "packages_count", "net_weight", "gross_weight"] : ["description", "hs_code", "quantity", "unit_price", "amount"]);
+      b.items = items(kind, w, type && !PRICED(type) ? ["description", "hs_code", "marks", "quantity", "packages_count", "net_weight", "gross_weight"] : ["description", "hs_code", "quantity", "unit_price", "amount"], cat, lang);
       break;
     case "totals":
-      b.items = items(kind, w, ["goods", "freight", "insurance", "total"]);
+      b.items = items(kind, w, ["goods", "discount", "freight", "insurance", "total"], cat, lang);
       break;
     case "packing":
-      b.items = items(kind, w, ["packages", "net", "gross", "containers"]);
+      b.items = items(kind, w, ["packages", "net", "gross", "containers"], cat, lang);
       break;
     case "terms":
-      b.items = items(kind, w, ["incoterm", "payment"]);
+      b.items = items(kind, w, ["incoterm", "payment"], cat, lang);
       break;
     case "declaration":
       b.heading = w.declarationHeading;
@@ -276,11 +407,17 @@ export function newBlock(kind: BlockKind, lang: string, id: string, type?: Compo
 }
 
 /** The layout the designer starts from: the same blocks as the EximFlow standard template of that type. */
-export function defaultLayout(type: ComposeDocType, lang: string): Layout {
-  const kinds: BlockKind[] = ["letterhead", "title", "meta", "parties", "references", "goods", "lines", PRICED(type) ? "totals" : "packing", "terms"];
+export function defaultLayout(type: ComposeDocType, lang: string, cat: LayoutCatalogue = defaultCatalogue()): Layout {
+  const kinds: BlockKind[] = ["letterhead", "title", "meta", "parties", "references"];
+  // The backend's agreement check wants the ports printed on the documents that carry a route.
+  if (type === "CI" || type === "PI" || type === "PL") kinds.push("route");
+  kinds.push("goods", "lines", PRICED(type) ? "totals" : "packing", "terms");
   if (type === "CI" || type === "COO") kinds.push("declaration");
   kinds.push("signature");
-  return { v: 1, lang, blocks: kinds.map((k, i) => newBlock(k, lang, `b${i + 1}`, type)) };
+  const blocks = kinds.map((k, i) => newBlock(k, lang, `b${i + 1}`, type, cat));
+  const title = blocks.find((b) => b.kind === "title");
+  if (title) title.text = layoutWords(lang)[`title_${type}`] ?? "";
+  return { v: 1, lang, blocks };
 }
 
 /** The next free block id ("b7"). */
@@ -293,17 +430,26 @@ export function nextBlockId(layout: Layout): string {
 
 /** Agreement keys → the block item that prints them. */
 const AGREEMENT_HOME: Record<string, { kind: BlockKind; item: string }> = {
-  doc_number: { kind: "meta", item: "number" },
-  doc_date: { kind: "meta", item: "date" },
+  "doc.number": { kind: "meta", item: "number" },
+  "doc.date": { kind: "meta", item: "date" },
   "buyer.name": { kind: "parties", item: "buyer" },
-  "totals.total": { kind: "totals", item: "total" },
-  currency: { kind: "totals", item: "total" },
-  "packing.packages": { kind: "packing", item: "packages" },
+  "totals.amount": { kind: "totals", item: "total" },
+  "terms.currency": { kind: "totals", item: "total" },
+  "totals.packages": { kind: "packing", item: "packages" },
 };
 
 /** Items this type must print (the API refuses a template without them), as "kind.item". */
 export function requiredItems(type: ComposeDocType): Set<string> {
   return new Set((AGREEMENT_KEYS[type] ?? []).map((k) => AGREEMENT_HOME[k]).filter(Boolean).map((h) => `${h.kind}.${h.item}`));
+}
+
+/** The values this type must print (by their agreement key, "doc.number") that the layout leaves off the page. */
+export function missingRequired(layout: Layout, type: ComposeDocType): string[] {
+  return (AGREEMENT_KEYS[type] ?? []).filter((key) => {
+    const home = AGREEMENT_HOME[key];
+    if (!home) return false;
+    return !layout.blocks.some((b) => b.kind === home.kind && (b.items ?? []).some((i) => i.key === home.item && i.on && !i.unknown));
+  });
 }
 
 /** Whether a block can be taken off the page: not when it prints something the type must print. */
@@ -321,17 +467,17 @@ export function canHideItem(kind: BlockKind, key: string, type: ComposeDocType):
 }
 
 /** Block kinds the palette still offers (unique ones already on the page are gone). */
-export function availableKinds(layout: Layout): BlockKind[] {
+export function availableKinds(layout: Layout, cat: LayoutCatalogue = defaultCatalogue()): BlockKind[] {
   const present = new Set(layout.blocks.map((b) => b.kind));
-  return BLOCK_KINDS.filter((k) => !BLOCK_SPECS[k].unique || !present.has(k));
+  return offeredKinds(cat).filter((k) => !(cat.kinds[k]?.unique ?? BLOCK_SPECS[k].unique) || !present.has(k));
 }
 
 /* ---------------- edits (pure) ---------------- */
 
-export function addBlock(layout: Layout, kind: BlockKind, at: number, type?: ComposeDocType): { layout: Layout; id: string } {
+export function addBlock(layout: Layout, kind: BlockKind, at: number, type?: ComposeDocType, cat: LayoutCatalogue = defaultCatalogue()): { layout: Layout; id: string } {
   const id = nextBlockId(layout);
   const blocks = [...layout.blocks];
-  blocks.splice(Math.max(0, Math.min(at, blocks.length)), 0, newBlock(kind, layout.lang, id, type));
+  blocks.splice(Math.max(0, Math.min(at, blocks.length)), 0, newBlock(kind, layout.lang, id, type, cat));
   return { layout: { ...layout, blocks }, id };
 }
 
@@ -375,136 +521,23 @@ export function relabel(layout: Layout, lang: string): Layout {
   };
 }
 
-/* ---------------- source ---------------- */
-
-/** Text a person typed, made safe for the page and for the template language (no `{{`, no `{%`). */
-function text(s: string | undefined): string {
-  return escapeHtml(s ?? "").replace(/\{/g, "&#123;").replace(/\}/g, "&#125;");
-}
-
-const paragraphs = (s: string | undefined) => text(s).split(/\n{2,}/).map((p) => p.replace(/\n/g, "<br>")).filter(Boolean);
-
-const alignClass = (a: Align | undefined) => (a && a !== "start" ? ` a-${a}` : "");
-
-const VALUE: Record<string, Record<string, string>> = {
-  meta: { number: "{{ doc_number }}", date: "{{ doc_date }}" },
-  parties: { seller: "{{ seller.name }}<br>{{ seller.address }}", buyer: "{{ buyer.name }}<br>{{ buyer.address }}", consignee: "{{ consignee_lines }}", notify: "{{ notify_lines }}" },
-  references: { shipment: "references.shipment", order: "references.order", pi: "references.pi", buyer_po: "references.buyer_po", lc: "references.lc" },
-  route: { pol: "route.pol", pod: "route.pod", vessel: "route.vessel" },
-  totals: { goods: "totals.goods", freight: "totals.freight", insurance: "totals.insurance", total: "totals.total" },
-  packing: { packages: "packing.packages", net: "packing.net", gross: "packing.gross", containers: "packing.containers" },
-  terms: { incoterm: "terms.incoterm", payment: "terms.payment" },
-};
-
-const shown = (b: LayoutBlock) => (b.items ?? []).filter((i) => i.on);
-
-/** A label and a value that prints only when there is one. */
-function optionalPair(label: string, path: string, value = `{{ ${path} }}`): string {
-  return `{% if ${path} %}<span class="kv"><b>${text(label)}</b>${value}</span>{% endif %}`;
-}
-
-function blockHtml(b: LayoutBlock): string {
-  const at = ` data-block="${b.id}"`;
-  switch (b.kind) {
-    case "letterhead":
-      return `<header class="letterhead${alignClass(b.align)}"${at}>{% for l in letterhead_lines %}<div class="lh">{{ l }}</div>{% endfor %}</header>`;
-    case "title":
-      return `<h1 class="title${alignClass(b.align)}"${at}>${b.text?.trim() ? text(b.text.trim()) : "{{ title }}"}</h1>`;
-    case "meta":
-      return `<p class="meta row"${at}>${shown(b).map((i) => `<span class="kv"><b>${text(i.label)}</b>${VALUE.meta[i.key]}</span>`).join("")}</p>`;
-    case "parties":
-      return `<section class="parties c${b.columns ?? 2}"${at}>${shown(b).map((i) => `<div><h3>${text(i.label)}</h3><p>${VALUE.parties[i.key]}</p></div>`).join("")}</section>`;
-    case "references":
-    case "route":
-    case "terms":
-      return `<p class="${b.kind} row"${at}>${shown(b)
-        .map((i) => (b.kind === "route" && i.key === "vessel" ? optionalPair(i.label, "route.vessel", "{{ route.vessel }} {{ route.voyage }}") : optionalPair(i.label, VALUE[b.kind][i.key])))
-        .join("")}</p>`;
-    case "goods":
-      return `{% if goods_description %}<section class="goods"${at}>${b.heading?.trim() ? `<h3>${text(b.heading)}</h3>` : ""}<p>{{ goods_description }}</p></section>{% endif %}`;
-    case "lines": {
-      const cols = shown(b);
-      const cell = (k: string) => (k === "quantity" ? "{{ line.quantity }} {{ line.unit }}" : `{{ line.${k} }}`);
-      const head = cols.map((c) => `<th${NUMERIC_COLUMNS.has(c.key) ? ' class="n"' : ""}>${text(c.label)}</th>`).join("");
-      const row = cols.map((c) => `<td${NUMERIC_COLUMNS.has(c.key) ? ' class="n"' : ""}>${cell(c.key)}</td>`).join("");
-      return `<table class="lines"${at}><thead><tr>${head}</tr></thead><tbody>{% for line in lines %}<tr>${row}</tr>{% endfor %}</tbody></table>`;
-    }
-    case "totals":
-      return `<table class="totals"${at}><tbody>${shown(b)
-        .map((i) => {
-          const path = VALUE.totals[i.key];
-          const tr = `<tr${i.key === "total" ? ' class="grand"' : ""}><th>${text(i.label)}</th><td class="n">{{ currency }} {{ ${path} }}</td></tr>`;
-          return i.key === "total" ? tr : `{% if ${path} %}${tr}{% endif %}`;
-        })
-        .join("")}</tbody></table>`;
-    case "packing":
-      return `<p class="packing row"${at}>${shown(b)
-        .map((i) => (i.key === "packages" ? `<span class="kv"><b>${text(i.label)}</b>{{ packing.packages }}</span>` : optionalPair(i.label, VALUE.packing[i.key])))
-        .join("")}</p>`;
-    case "declaration":
-    case "note": {
-      const body = paragraphs(b.text);
-      return `<section class="${b.kind === "declaration" ? "decl" : "note"}"${at}>${b.heading?.trim() ? `<h3>${text(b.heading)}</h3>` : ""}${body.map((p) => `<p>${p}</p>`).join("")}</section>`;
-    }
-    case "signature":
-      return `<footer class="sign${alignClass(b.align)}"${at}>${b.heading?.trim() ? `${text(b.heading)} ` : ""}{{ seller.name }}${b.stamp ? '<div class="stamp"></div>' : "<br>"}{{ signatory.name }}{% if signatory.designation %}, {{ signatory.designation }}{% endif %}</footer>`;
-    case "footer":
-      return `<footer class="foot${alignClass(b.align)}"${at}>${paragraphs(b.text).join("<br>")}</footer>`;
-  }
-}
-
-/** Print styles for designer layouts (on top of the renderer's base styles). Single braces only. */
-const LAYOUT_STYLE =
-  "<style>" +
-  ".efl .a-center{text-align:center}.efl .a-end{text-align:end}" +
-  ".efl .row{display:flex;flex-wrap:wrap;gap:4px 20px;margin:6px 0}" +
-  ".efl .kv b{font-weight:600;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#6b6b63;margin-inline-end:6px}" +
-  ".efl .parties.c4{grid-template-columns:repeat(4,minmax(0,1fr))}" +
-  ".efl .goods{margin:12px 0}.efl .goods p{margin:0}" +
-  ".efl th.n,.efl td.n{text-align:end}" +
-  ".efl table.totals{width:auto;min-width:45%;margin:10px 0 0 auto}.efl table.totals th{font-weight:400;color:#55554f}.efl table.totals tr.grand th,.efl table.totals tr.grand td{font-weight:600;border-bottom:0}" +
-  ".efl .decl,.efl .note{margin:14px 0;font-size:11.5px}.efl .decl{border:1px solid #e4e4de;border-radius:3px;padding:8px 10px}.efl .decl p,.efl .note p{margin:4px 0 0}" +
-  ".efl .sign{margin-top:28px}.efl .stamp{width:132px;height:64px;margin:8px 0 6px;border:1px dashed #b8b8b0;border-radius:4px;display:inline-block}.efl .sign.a-end .stamp,.efl .sign.a-center .stamp{display:block;margin-inline-start:auto}.efl .sign.a-center .stamp{margin-inline-end:auto}" +
-  ".efl .foot{margin-top:24px;padding-top:8px;border-top:1px solid #e4e4de;font-size:10.5px;color:#6b6b63}" +
-  "</style>";
-
-const MARKER = /^<!-- eximflow-layout:v1 ([A-Za-z0-9+/=]+) -->\n/;
-
-function toBase64(s: string): string {
-  const bytes = new TextEncoder().encode(s);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-
-function fromBase64(s: string): string {
-  const bin = atob(s);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
-}
-
-/** The template source a layout writes: the layout itself on line 1, then the page. */
-export function layoutSource(layout: Layout): string {
-  const lang = layout.lang || "en";
-  const dir = lang.slice(0, 2) === "ar" ? ' dir="rtl"' : "";
-  return [
-    `<!-- eximflow-layout:v1 ${toBase64(JSON.stringify(layout))} -->`,
-    LAYOUT_STYLE,
-    `<article class="doc efl"${dir} lang="${text(lang)}">`,
-    ...layout.blocks.map(blockHtml),
-    `</article>`,
-  ].join("\n");
-}
-
 const ALIGNS: Align[] = ["start", "center", "end"];
+const BLOCK_ID = /^[A-Za-z0-9_-]{1,40}$/;
+const OPTION_NAMES = ["heading", "text", "stamp", "columns"] as const;
 
-/** A layout read from untrusted JSON: unknown kinds and items dropped, every field typed, defaults filled. */
-export function normalizeLayout(raw: unknown): Layout | null {
+/**
+ * A layout read from untrusted JSON, in either shape: what the API stores (`{ version, page, blocks: [{ id, kind,
+ * align, items, options }] }`, full item keys) or what the old designer saved in the source comment (`{ v, lang,
+ * blocks }`, block-level options, short keys). Unknown kinds are dropped; an item the schema doesn't list is kept,
+ * flagged `unknown`, so the person can see it go; every field is typed and defaults are filled in.
+ */
+export function normalizeLayout(raw: unknown, opts: { cat?: LayoutCatalogue; lang?: string } = {}): Layout | null {
   if (!raw || typeof raw !== "object") return null;
+  const cat = opts.cat ?? defaultCatalogue();
   const r = raw as Record<string, unknown>;
-  if (r.v !== 1 || !Array.isArray(r.blocks)) return null;
-  const lang = typeof r.lang === "string" && /^[A-Za-z-]{2,10}$/.test(r.lang) ? r.lang : "en";
+  if ((r.version !== 1 && r.v !== 1) || !Array.isArray(r.blocks)) return null;
+  const given = typeof r.lang === "string" ? r.lang : opts.lang;
+  const lang = given && /^[A-Za-z-]{2,10}$/.test(given) ? given : "en";
   const seen = new Set<string>();
   const blocks: LayoutBlock[] = [];
   for (const x of r.blocks) {
@@ -512,48 +545,130 @@ export function normalizeLayout(raw: unknown): Layout | null {
     const o = x as Record<string, unknown>;
     const kind = o.kind as BlockKind;
     const spec = BLOCK_SPECS[kind];
-    const id = typeof o.id === "string" && /^b\d+$/.test(o.id) ? o.id : null;
-    if (!spec || !id || seen.has(id) || (spec.unique && blocks.some((b) => b.kind === kind))) continue;
+    const id = typeof o.id === "string" && BLOCK_ID.test(o.id) ? o.id : null;
+    const kc = cat.kinds[kind];
+    if (!spec || !kc || !id || seen.has(id) || ((kc.unique ?? spec.unique) && blocks.some((b) => b.kind === kind))) continue;
     seen.add(id);
     const b: LayoutBlock = { id, kind };
-    if (spec.align) b.align = ALIGNS.includes(o.align as Align) ? (o.align as Align) : spec.align;
-    if (spec.items) {
-      const given = Array.isArray(o.items) ? (o.items as Record<string, unknown>[]) : [];
+    const nested = o.options && typeof o.options === "object" ? (o.options as Record<string, unknown>) : {};
+    const opt = (name: (typeof OPTION_NAMES)[number]) => nested[name] ?? o[name];
+    if (kc.defaultAlign) b.align = ALIGNS.includes(o.align as Align) ? (o.align as Align) : kc.defaultAlign;
+    if (kc.items.length) {
       const list: LayoutItem[] = [];
-      for (const it of given) if (it && typeof it.key === "string" && spec.items.includes(it.key) && !list.some((l) => l.key === it.key)) list.push({ key: it.key, label: typeof it.label === "string" ? it.label : it.key, on: it.on === true });
+      for (const it of Array.isArray(o.items) ? (o.items as Record<string, unknown>[]) : []) {
+        if (!it || typeof it.key !== "string") continue;
+        const hit = kc.items.find((i) => i.key === it.key || i.short === it.key);
+        const key = hit?.short ?? it.key;
+        if (list.some((l) => l.key === key)) continue;
+        list.push({ key, label: typeof it.label === "string" ? it.label : key, on: it.on === true, ...(hit ? {} : { unknown: true as const }) });
+      }
       const w = layoutWords(lang);
-      for (const k of spec.items) if (!list.some((l) => l.key === k)) list.push({ key: k, label: w[k] ?? k, on: false });
+      for (const i of kc.items) if (!list.some((l) => l.key === i.short)) list.push({ key: i.short, label: w[i.short] ?? i.labels[lang.slice(0, 2).toLowerCase()] ?? i.labels.en ?? i.short, on: false });
       b.items = list;
     }
-    if (spec.heading || kind === "goods") b.heading = typeof o.heading === "string" ? o.heading : "";
-    if (spec.text) b.text = typeof o.text === "string" ? o.text : "";
-    if (spec.stamp) b.stamp = o.stamp === true;
-    if (spec.columns) b.columns = o.columns === 4 ? 4 : 2;
+    if (kc.options.includes("heading")) b.heading = typeof opt("heading") === "string" ? (opt("heading") as string) : "";
+    if (kc.options.includes("text")) b.text = typeof opt("text") === "string" ? (opt("text") as string) : "";
+    if (kc.options.includes("stamp")) b.stamp = opt("stamp") === true;
+    if (kc.options.includes("columns")) b.columns = opt("columns") === 4 ? 4 : 2;
     blocks.push(b);
   }
-  return { v: 1, lang, blocks };
+  const page = r.page && typeof r.page === "object" ? (r.page as Record<string, unknown>) : null;
+  const out: Layout = { v: 1, lang, blocks };
+  if (page) out.page = { size: page.size === "Letter" ? "Letter" : "A4", margins_mm: typeof page.margins_mm === "number" ? page.margins_mm : DEFAULT_PAGE.margins_mm };
+  return out;
 }
 
-export type LayoutRead =
-  /** The source is exactly what this layout writes. */
-  | { state: "layout"; layout: Layout }
-  /** Made in the designer, then edited by hand: opening the layout would drop the hand edits. */
-  | { state: "edited"; layout: Layout }
-  /** Written by hand (or the EximFlow standard): no layout in it. */
-  | { state: "none" };
+/* ---------------- the wire shape ---------------- */
 
-export function readLayout(source: string): LayoutRead {
-  const m = MARKER.exec(source);
-  if (!m) return { state: "none" };
-  let layout: Layout | null = null;
-  try {
-    layout = normalizeLayout(JSON.parse(fromBase64(m[1])));
-  } catch {
-    layout = null;
+/** Whether the layout still holds values the server no longer prints (they are dropped on save). */
+export function unknownItems(layout: Layout): { blockId: string; kind: BlockKind; key: string; label: string }[] {
+  return layout.blocks.flatMap((b) => (b.items ?? []).filter((i) => i.unknown).map((i) => ({ blockId: b.id, kind: b.kind, key: i.key, label: i.label })));
+}
+
+/**
+ * The layout as the API takes it: `{ version, page, blocks: [{ id, kind, align, items, options }] }` with the full
+ * view keys. Only the options a kind takes are sent (the API refuses others), and values it no longer prints are left out.
+ */
+export function toWire(layout: Layout, cat: LayoutCatalogue = defaultCatalogue()): TemplateLayoutWire {
+  const page = layout.page ?? DEFAULT_PAGE;
+  return {
+    version: 1,
+    page: { size: page.size, margins_mm: page.margins_mm },
+    blocks: layout.blocks.map((b) => {
+      const kc = cat.kinds[b.kind];
+      const out: TemplateLayoutWire["blocks"][number] = { id: b.id, kind: b.kind };
+      if (kc?.defaultAlign && b.align) out.align = b.align;
+      if (b.items && kc?.items.length) out.items = b.items.filter((i) => !i.unknown).map((i) => ({ key: kc.items.find((k) => k.short === i.key)?.key ?? i.key, label: i.label, on: i.on }));
+      const options: Record<string, unknown> = {};
+      for (const name of OPTION_NAMES) if (kc?.options.includes(name) && b[name] !== undefined) options[name] = b[name];
+      if (Object.keys(options).length) out.options = options;
+      return out;
+    }),
+  };
+}
+
+/** The layout of a stored template, ready to edit. */
+export function layoutOfTemplate(wire: TemplateLayoutWire, lang: string, cat: LayoutCatalogue = defaultCatalogue()): Layout | null {
+  return normalizeLayout(wire, { cat, lang });
+}
+
+/** Two layouts that the API would store the same. */
+export function sameLayout(a: Layout | null, b: Layout | null, cat: LayoutCatalogue = defaultCatalogue()): boolean {
+  return !!a && !!b && JSON.stringify(toWire(a, cat)) === JSON.stringify(toWire(b, cat));
+}
+
+/* ---------------- what the API says is wrong with a layout ---------------- */
+
+/** One thing the API refused: the block it is about (null when it is about the page as a whole), the field, the value. */
+export interface LayoutIssue {
+  blockId: string | null;
+  /** `options.text`, `items.1.label`, `kind`, `align`…; null for the block as a whole. */
+  field: string | null;
+  /** The short key of the value, when the issue is about one item. */
+  item: string | null;
+  message: string;
+}
+
+interface ProblemLike {
+  detail?: string | null;
+  details?: Record<string, unknown> | null;
+  errors?: { loc: (string | number)[]; msg: string }[] | null;
+}
+
+/**
+ * The issues of a 422 on a saved layout, put on the blocks they are about: the API names a block by its place in
+ * the list (`body.layout.blocks.2.options.text`, unknown fields and bad values) or by its id (`layout_key_unknown`
+ * names the value, the block and the kind). What it says about the page as a whole has no block.
+ */
+export function layoutIssues(problem: ProblemLike, layout: Layout, cat: LayoutCatalogue = defaultCatalogue()): LayoutIssue[] {
+  const out: LayoutIssue[] = [];
+  const d = problem.details ?? {};
+  if (d.code === "layout_key_unknown") {
+    const block = layout.blocks.find((b) => b.id === d.block);
+    const kc = block ? cat.kinds[block.kind] : undefined;
+    const key = typeof d.key === "string" ? d.key : "";
+    out.push({ blockId: block?.id ?? null, field: "items", item: kc?.items.find((i) => i.key === key)?.short ?? (block?.items?.some((i) => i.key === key) ? key : null), message: problem.detail ?? key });
   }
-  if (!layout) return { state: "none" };
-  return layoutSource(layout) === source ? { state: "layout", layout } : { state: "edited", layout };
+  for (const e of problem.errors ?? []) {
+    const at = e.loc.findIndex((p, i) => p === "layout" && e.loc[i + 1] === "blocks");
+    if (at < 0) continue;
+    const index = e.loc[at + 2];
+    const block = typeof index === "number" ? layout.blocks[index] : undefined;
+    const rest = e.loc.slice(at + 3);
+    let item: string | null = null;
+    if (rest[0] === "items" && typeof rest[1] === "number" && block) item = (block.items ?? []).filter((i) => !i.unknown)[rest[1]]?.key ?? null;
+    out.push({ blockId: block?.id ?? null, field: rest.length ? rest.join(".") : null, item, message: e.msg });
+  }
+  // `layout_invalid` names no block, but its reason names the kind ("the meta block takes no 'text' option"): when
+  // the layout has one block of that kind, the issue is about that block.
+  if (!out.length && d.code === "layout_invalid" && problem.detail) {
+    const kind = BLOCK_KINDS.find((k) => new RegExp(`\\b${k} block\\b`).test(problem.detail!));
+    const hits = kind ? layout.blocks.filter((b) => b.kind === kind) : [];
+    if (hits.length === 1) out.push({ blockId: hits[0].id, field: null, item: null, message: problem.detail });
+  }
+  if (!out.length && (d.code === "layout_invalid" || d.code === "layout_and_source" || d.code === "layout_or_source") && problem.detail) out.push({ blockId: null, field: null, item: null, message: problem.detail });
+  return out;
 }
 
 /** Items of a block that print (for the canvas sketch). */
-export const shownItems = shown;
+export const shownItems = (b: LayoutBlock) => (b.items ?? []).filter((i) => i.on && !i.unknown);

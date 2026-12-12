@@ -28,6 +28,8 @@
       "older": "Older"
     },
     "untitled": "New conversation",
+    "showArchived": "Show archived",
+    "archivedHint": "Archived conversations are hidden. Turn on Show archived to see them.",
     "messages": "{count, plural, one {# message} other {# messages}}",
     "skill": "Skill · {name}",
     "label": "Conversations",
@@ -47,7 +49,19 @@
     "counter": "{count} / 4,000",
     "hint": "Enter to ask · Shift+Enter for a new line",
     "label": "Your question for Purser",
-    "offline": "You're offline. Ask again when you're back online."
+    "offline": "You're offline. Ask again when you're back online.",
+    "voice": {
+      "start": "Speak your question",
+      "listening": "Listening",
+      "stopped": "Stopped",
+      "blocked": "Microphone access is blocked. Allow it in your browser to speak your question.",
+      "failed": "Couldn't hear that. Try again or type your question."
+    },
+    "language": {
+      "label": "Answer in",
+      "automatic": "Automatic",
+      "unsupported": "Purser can't answer in that language yet."
+    }
   },
   "answer": {
     "thinking": "Working on it…",
@@ -595,6 +609,7 @@
       "dismissed": "Dismissed"
     },
     "aiOff": "AI is off: message wording comes from your templates. The options, costs and delays are worked out the same way.",
+    "aiWorded": "Options worded by AI",
     "booking": "Booking",
     "buyerLabel": "Buyer",
     "chooseShipment": "Choose a shipment",
@@ -770,29 +785,33 @@
         "description": "Translate messages, notes and documents to and from the workspace language.",
         "manual": "read in the original language"
       }
+    },
+    "purserRoles": {
+      "title": "Who can use Purser",
+      "description": "Choose which roles can ask Purser questions. Earlier conversations stay readable for everyone.",
+      "everyone": "Everyone",
+      "everyoneHint": "Every member of the workspace can use Purser.",
+      "chosen": "Only these roles",
+      "chosenHint": "Members whose role isn't ticked can read their earlier conversations but can't ask new questions.",
+      "fixedLabel": "Roles",
+      "customLabel": "Custom roles",
+      "ownerHint": "The owner can always use Purser",
+      "save": "Save who can use Purser",
+      "saved": "Saved",
+      "readOnly": "Only admins can change this",
+      "roleGone": "This role no longer exists",
+      "remove": "Remove",
+      "noun": "setting"
     }
   },
   "usage": {
     "title": "AI usage",
     "subtitle": "What AI did for you this month, against your plan.",
-    "projected": "On track for {value} by month end",
     "distinct": "Each record counts once this month, however often AI works on it",
     "distinctContainers": "Each container counts once this month, however often it's tracked",
     "overAllowance": "{value} over your plan",
     "attention": "{meter} is at {pct}% of your plan",
-    "cost": "Model cost {amount}",
-    "costHidden": "Hidden for your role",
-    "budgetLeft": "{amount} of today's AI budget left",
     "export": "Download usage (CSV)",
-    "notBilled": "Not billed",
-    "behaviour": {
-      "pause": "Pause AI at 100% (manual ways keep working)",
-      "continue": "Keep going and bill the extra"
-    },
-    "budget": {
-      "invalid": "Enter an amount in USD, like 25 or 25.50.",
-      "notPositive": "The budget must be more than zero."
-    },
     "meter": {
       "document_pages_read": "Document pages read",
       "messages_analysed": "Messages sorted",
@@ -815,39 +834,21 @@
       "call": "{count, plural, one {# call} other {# calls}}",
       "container_month": "{count, plural, one {# container} other {# containers}}"
     },
-    "behaviourHint": {
-      "continue": "AI keeps working past your plan and the extra is billed as overage.",
-      "pause": "AI stops for the rest of the month; every screen works the manual way."
-    },
     "behaviourLabel": "At 100% of a meter",
     "behaviourShort": {
       "continue": "Keeps going at 100%",
       "pause": "Pauses at 100%"
     },
-    "budgetHint": "The most AI may cost in a day. Leave empty for no daily limit.",
-    "budgetLabel": "Daily AI budget",
-    "budgetOf": "of {amount} today",
-    "budgetToday": "Budget left today",
-    "costHint": "What the AI models cost this month (internal, before your plan).",
-    "costTitle": "Model cost this month",
-    "dailyLabel": "{meter} per day this month",
-    "dayOf": "Day {day} of {days}",
     "month": "Month",
-    "noBudget": "No daily limit",
-    "notBilledHint": "Work AI did that never counts against your plan.",
     "ofAllowance": "of {allowance}",
-    "ownerOnly": "Only owners can change what happens at 100% and the daily budget.",
     "paused": "AI is paused: a meter reached 100% of your plan. Manual ways keep working; AI resumes next month or when an owner allows overage.",
-    "period": "This month",
     "saved": "Usage settings saved",
-    "saveSettings": "Save settings",
-    "settingsHint": "Choose what happens when a meter reaches your plan, and cap what AI may cost in a day.",
-    "settingsTitle": "Limits",
     "unlimited": "no limit",
-    "notBilledKind": {
-      "shadow_runs": "Shadow runs",
-      "evals": "Skill evals",
-      "regulatory_watch": "Regulatory watch"
+    "emptyTitle": "Nothing used yet",
+    "emptyBody": "Once AI starts working in your workspace, this month's usage shows up here.",
+    "budget": {
+      "invalid": "Enter an amount in USD, like 25 or 25.50.",
+      "notPositive": "The budget must be more than zero."
     }
   },
   "tools": {
@@ -867,7 +868,7 @@
     "propose_memory": "Suggested a fact to confirm"
   },
   "errors": {
-    "archived": "This conversation is archived. Restore it to ask again.",
+    "archived": "Restore this conversation to continue.",
     "skillNotActive": "That skill has no active version. Start the conversation without it, or activate a version in Skills.",
     "tryAgain": "Ask again",
     "generic": "That didn't work. Try again."
@@ -905,5 +906,8 @@
     "reload": "Load the latest",
     "staleTitle": "Someone changed this",
     "staleBody": "This {noun} changed after you opened it. Load the latest version and decide again."
+  },
+  "access": {
+    "notForRole": "Purser isn't switched on for your role. An admin can switch it on in Settings > AI."
   }
 }

@@ -3,29 +3,39 @@
 // AI-10 Next steps — a record's plan from its desk (shipment, invoice, enquiry), for the record page's right rail.
 // With the desk off it is the same list as a by-hand checklist (the manual twin).
 import Link from "next/link";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { orderItems, useNextSteps } from "@/lib/api/desks";
+import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
 import { AiMark } from "@/components/ai";
 import { IconChevronRight } from "@/components/ui/icons";
 import { useAiT, useDeskName } from "./shared";
 import { PlanItemRow } from "./desks/parts";
 
-export function NextStepsPanel({ subjectType, subjectId, limit = 6 }: { subjectType: "shipment" | "invoice" | "requirement"; subjectId: string; limit?: number }) {
+export function NextStepsPanel({ subjectType, subjectId, limit = 6, className }: { subjectType: "shipment" | "invoice" | "requirement"; subjectId: string; limit?: number; className?: string }) {
   const { t } = useAiT();
   const deskName = useDeskName();
   const q = useNextSteps(subjectType, subjectId);
   const now = useNow(60_000);
   const items = useMemo(() => orderItems(q.data?.items ?? []), [q.data]);
   const deskOfItem = useMemo(() => new Map((q.data?.items ?? []).map((i) => [i.id, i.desk])), [q.data]);
+  const desks = new Set((q.data?.items ?? []).map((i) => i.desk));
+  const title = !q.data ? t("desks.nextSteps") : !q.data.ai_planning ? t("desks.nextStepsManual") : desks.size === 1 ? t("desks.plannedBy", { desk: deskName([...desks][0]) }) : t("desks.plannedByDesks");
   const open = items.filter((i) => i.state !== "done");
+  // --- #367 the panel mounts after the invoice loads, so the browser's own jump to #next-steps has already missed it
+  const ref = useRef<HTMLElement>(null);
+  const loaded = !!q.data;
+  useEffect(() => {
+    if (subjectType === "invoice" && loaded && window.location.hash === "#next-steps") ref.current?.scrollIntoView({ block: "start" });
+  }, [subjectType, loaded]);
+  // --- end #367
   return (
-    <section aria-labelledby={`next-steps-${subjectId}`} className="flex flex-col" data-next-steps={q.data?.ai_planning ? "ai" : "manual"}>
-      <h3 id={`next-steps-${subjectId}`} className="m-0 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+    <section ref={ref} aria-labelledby={`next-steps-${subjectId}`} id={subjectType === "invoice" ? "next-steps" : undefined} className={cn("flex flex-col scroll-mt-20", className)} data-next-steps={q.data?.ai_planning ? "ai" : "manual"}>
+      <h2 id={`next-steps-${subjectId}`} className="m-0 flex items-center gap-1.5 text-[13px] font-semibold text-ink">
         {q.data?.ai_planning && <AiMark size={12} />}
-        {q.data && !q.data.ai_planning ? t("desks.nextStepsManual") : t("desks.nextSteps")}
+        {title}
         {open.length > 0 && <span className="font-normal tabular-nums text-ink-4">{open.length}</span>}
-      </h3>
+      </h2>
       {q.isLoading ? (
         <div className="mt-2 flex flex-col gap-2" aria-hidden="true">
           <div className="skeleton h-4 w-4/5 rounded" />

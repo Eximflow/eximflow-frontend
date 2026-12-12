@@ -35,17 +35,9 @@ export interface ExceptionOutcome {
   skipped_messages: { topic?: string; reason?: string }[];
 }
 
-/** Open exceptions across shipments (the planner page). // MOCK: GET /exceptions not in openapi.json */
-export interface ExceptionListItem extends ShipmentException {
-  shipment_ref: string;
-  buyer_name: string;
-  buyer_country: string;
-}
-
-export interface ExceptionPage {
-  items: ExceptionListItem[];
-  next_cursor: string | null;
-}
+/** Open exceptions across shipments (the planner page): the per-shipment item plus its `shipment_ref`. */
+export type ExceptionListItem = Schema<"ShipmentExceptionListRead">;
+export type ExceptionPage = Schema<"ShipmentExceptionPage">;
 
 /** One recovery option as the comparison renders it. */
 export interface OptionView {

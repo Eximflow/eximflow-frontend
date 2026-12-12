@@ -1,0 +1,1001 @@
+{
+  "catalogue": {
+    "title": "レポート",
+    "subtitle": "お使いの記録すべての数字が見られます。絞り込み、グループ化、グラフ化、書き出し、保存、配信設定ができます。",
+    "search": "レポートを探す",
+    "categories": {
+      "sales": "販売",
+      "shipments": "出荷",
+      "money": "お金",
+      "compliance": "コンプライアンス"
+    },
+    "savedViews": "{count, plural, =0 {保存したビューはありません} one {保存したビュー#件} other {保存したビュー#件}}",
+    "schedules": "{count, plural, =0 {配信スケジュールはありません} one {配信スケジュール#件で送信} other {配信スケジュール#件で送信}}",
+    "unavailable": {
+      "forbidden": "お使いの役割ではこのレポートを開けません",
+      "pack_not_enabled": "お使いの国別パックでは使用されていません"
+    },
+    "hiddenColumns": "{count, plural, one {お使いの役割では#列が非表示です} other {お使いの役割では#列が非表示です}}",
+    "dashboards": "ダッシュボード",
+    "schedulesLink": "配信スケジュール",
+    "ask": "言葉で質問",
+    "allReports": "すべてのレポート",
+    "allSchedules": "すべての配信スケジュール",
+    "noMatch": "「{q}」に一致するレポートはありません。",
+    "noSchedules": "まだ配信スケジュールはありません。レポートを開き、「このレポートを配信」を選んでください。",
+    "noViews": "いずれかのレポートでビューを保存すると、ここに表示されます。",
+    "openReport": "レポートを開く：{name}",
+    "pausedCount": "{count, plural, one {一時停止中の配信#件} other {一時停止中の配信#件}}",
+    "scheduled": "近日配信",
+    "subtitleShort": "お使いの記録からの数字",
+    "waitingApproval": "{count, plural, one {承認待ちの配信#件} other {承認待ちの配信#件}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "受注台帳",
+      "description": "未完了の受注を明細ごとに表示します。注文数、出荷数、残高、約束した出荷日からの遅れを確認できます。"
+    },
+    "shipment-register": {
+      "title": "出荷台帳",
+      "description": "すべての出荷について、日付、4つのステータス、未解決の例外を表示します。"
+    },
+    "pending-documents": {
+      "title": "未完了の書類",
+      "description": "まだ準備できていない必要書類を、出荷、担当者、締切ごとに表示します。"
+    },
+    "ageing": {
+      "title": "売掛金の年齢分析",
+      "description": "各買主の未払額を、経過期間の区分ごとに、インボイス通貨と基準通貨で表示します。"
+    },
+    "realisation": {
+      "title": "回収待ちの輸出代金",
+      "description": "回収が完了していない輸出申告書を、期日ごとに表示します。"
+    },
+    "incentives": {
+      "title": "未入金の輸出奨励金",
+      "description": "制度とステータスごとの輸出奨励金の申請を、今後入金される見込みとともに表示します。"
+    },
+    "export-register": {
+      "title": "輸出台帳",
+      "description": "すべての輸出インボイスについて、輸出申告書、港、買主、HSコード、FOB金額、船荷証券、代金の回収状況を表示します。"
+    },
+    "lc": {
+      "title": "信用状台帳",
+      "description": "信用状ごとの未使用残高と、有効期限、最終船積日、呈示期限などの重要な期限を表示します。"
+    },
+    "sales": {
+      "title": "販売分析",
+      "description": "商品、国、買主、営業担当、期間ごとの注文を、前の期間と比較して表示します。"
+    },
+    "margin": {
+      "title": "出荷ごとの粗利",
+      "description": "出荷ごとに、見積りの粗利と実際の粗利、その差の要因を表示します。"
+    },
+    "freight": {
+      "title": "運賃と物流費",
+      "description": "航路、運送会社、フォワーダーごとに、コンテナ単位の費用、輸送日数、定時到着率を表示します。"
+    },
+    "licences": {
+      "title": "許可証の義務",
+      "description": "無税輸入許可証に対する輸出義務を、必要量、達成量、残量、期限とともに表示します。"
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "注文",
+      "buyer": "買主",
+      "product": "商品",
+      "ordered": "注文数",
+      "shipped": "出荷数",
+      "balance": "残高",
+      "fulfilment": "出荷率",
+      "balance_value": "残高金額",
+      "balance_value_base": "残高金額（基準通貨）",
+      "promised": "出荷予定日",
+      "delay_days": "遅れ",
+      "salesperson": "営業担当",
+      "status": "ステータス",
+      "order_date": "注文日"
+    },
+    "shipment-register": {
+      "shipment": "出荷",
+      "buyer": "買主",
+      "phase": "フェーズ",
+      "tracks": "進行状況",
+      "pol": "船積港",
+      "pod": "荷揚港",
+      "mode": "輸送方法",
+      "carrier": "運送会社",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "出港日",
+      "containers": "コンテナ",
+      "exceptions": "例外",
+      "value": "金額",
+      "value_base": "金額（基準通貨）",
+      "owner": "担当者"
+    },
+    "pending-documents": {
+      "shipment": "出荷",
+      "document": "書類",
+      "status": "ステータス",
+      "owner": "担当者",
+      "due": "締切",
+      "blocking": "出荷を止める",
+      "buyer": "買主",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "買主",
+      "currency": "通貨",
+      "invoices": "インボイス",
+      "current": "期日前",
+      "1_30": "1〜30日",
+      "31_60": "31〜60日",
+      "61_90": "61〜90日",
+      "90_plus": "90日超",
+      "total": "合計",
+      "total_base": "合計（基準通貨）",
+      "secured": "信用状で担保"
+    },
+    "realisation": {
+      "declaration": "輸出申告書",
+      "declaration_date": "輸出申告日",
+      "shipment": "出荷",
+      "buyer": "買主",
+      "invoice_value": "インボイス金額",
+      "realised": "受領済み",
+      "outstanding": "未回収",
+      "outstanding_base": "未回収（基準通貨）",
+      "due": "期限",
+      "status": "ステータス",
+      "certificate": "証明書"
+    },
+    "incentives": {
+      "declaration": "輸出申告書",
+      "shipment": "出荷",
+      "scheme": "制度",
+      "amount": "金額",
+      "status": "ステータス",
+      "claimed_on": "申請日",
+      "credited_on": "入金日",
+      "age_days": "船積後の日数"
+    },
+    "export-register": {
+      "invoice": "インボイス",
+      "invoice_date": "インボイス日付",
+      "declaration": "輸出申告書",
+      "declaration_date": "輸出申告日",
+      "port": "港",
+      "buyer": "買主",
+      "country": "仕向地",
+      "hs_code": "HSコード",
+      "fob": "FOB",
+      "fob_base": "FOB（基準通貨）",
+      "bl": "船荷証券",
+      "realisation": "回収金",
+      "certificate": "証明書"
+    },
+    "lc": {
+      "lc": "信用状",
+      "buyer": "依頼人",
+      "bank": "発行銀行",
+      "amount": "金額",
+      "utilised": "使用済み",
+      "balance": "残高",
+      "balance_base": "残高（基準通貨）",
+      "latest_shipment": "最終船積日",
+      "expiry": "有効期限",
+      "presentation_days": "呈示期間（日）",
+      "status": "ステータス",
+      "currency": "通貨"
+    },
+    "sales": {
+      "dimension": "名称",
+      "orders": "注文",
+      "quantity": "数量",
+      "value_base": "金額（基準通貨）",
+      "previous_base": "前の期間",
+      "change": "増減",
+      "share": "構成比",
+      "last_order": "最終受注",
+      "unit": "単位"
+    },
+    "margin": {
+      "shipment": "出荷",
+      "buyer": "買主",
+      "revenue_base": "売上",
+      "costed_cost_base": "見積原価",
+      "costed_margin": "見積粗利",
+      "actual_cost_base": "実際原価",
+      "actual_margin": "実際の粗利",
+      "variance_base": "差異",
+      "variance_driver": "主な要因",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "出荷",
+      "lane": "航路",
+      "carrier": "運送会社",
+      "forwarder": "フォワーダー",
+      "teu": "TEU",
+      "freight_base": "運賃",
+      "local_base": "現地費用",
+      "per_teu_base": "TEUあたり",
+      "transit_days": "輸送日数",
+      "on_time": "定時到着",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "許可証",
+      "type": "種類",
+      "issued": "発行日",
+      "eo_required_base": "義務",
+      "eo_fulfilled_base": "達成",
+      "eo_balance_base": "輸出残量",
+      "fulfilled": "達成率",
+      "eo_deadline": "義務の終了日",
+      "status": "ステータス"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "買主",
+      "country": "買主の国",
+      "salesperson": "営業担当",
+      "status": "ステータス",
+      "promised": "出荷予定日",
+      "delayed": "遅延のみ",
+      "currency": "通貨"
+    },
+    "shipment-register": {
+      "phase": "フェーズ",
+      "etd": "ETD",
+      "buyer": "買主",
+      "country": "仕向国",
+      "carrier": "運送会社",
+      "mode": "輸送方法",
+      "has_exceptions": "例外あり"
+    },
+    "pending-documents": {
+      "owner": "担当者",
+      "document": "書類",
+      "status": "ステータス",
+      "due": "締切",
+      "overdue": "期限超過のみ",
+      "blocking": "出荷を止めるもののみ"
+    },
+    "ageing": {
+      "currency": "通貨",
+      "overdue_only": "期限超過のみ"
+    },
+    "realisation": {
+      "due": "期限",
+      "status": "ステータス",
+      "buyer": "買主",
+      "currency": "通貨",
+      "overdue": "期限超過のみ"
+    },
+    "incentives": {
+      "scheme": "制度",
+      "status": "ステータス",
+      "shipped": "出荷"
+    },
+    "export-register": {
+      "invoice_date": "インボイス日付",
+      "buyer": "買主",
+      "country": "仕向地",
+      "port": "港",
+      "currency": "通貨",
+      "hs_code": "HSコードの先頭",
+      "realisation": "回収金"
+    },
+    "lc": {
+      "status": "ステータス",
+      "expiry": "有効期限",
+      "buyer": "依頼人",
+      "currency": "通貨"
+    },
+    "sales": {
+      "period": "期間",
+      "compare": "比較対象",
+      "country": "買主の国",
+      "category": "商品カテゴリー",
+      "salesperson": "営業担当"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "買主",
+      "below_costed": "見積粗利を下回るもの"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "運送会社",
+      "forwarder": "フォワーダー",
+      "mode": "輸送方法"
+    },
+    "licences": {
+      "type": "種類",
+      "status": "ステータス",
+      "eo_deadline": "義務の終了日"
+    },
+    "ui": {
+      "any": "すべて",
+      "clearOne": "{name}を解除",
+      "contains": "含む…",
+      "filters": "絞り込み",
+      "filtersCount": "絞り込み（{count}）",
+      "find": "検索",
+      "from": "{date}から",
+      "noChoices": "選択肢がありません",
+      "openSheet": "{count, plural, =0 {絞り込みを開く} one {絞り込みを開く、#件設定中} other {絞り込みを開く、#件設定中}}",
+      "showResults": "結果を表示",
+      "startsWith": "〜で始まる…",
+      "until": "{date}まで"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "買主",
+      "product": "商品",
+      "salesperson": "営業担当",
+      "country": "買主の国",
+      "promised_month": "出荷予定月"
+    },
+    "shipment-register": {
+      "phase": "フェーズ",
+      "buyer": "買主",
+      "carrier": "運送会社",
+      "country": "仕向国",
+      "etd_month": "ETD月"
+    },
+    "pending-documents": {
+      "shipment": "出荷",
+      "owner": "担当者",
+      "document": "書類",
+      "status": "ステータス"
+    },
+    "ageing": {
+      "currency": "通貨"
+    },
+    "realisation": {
+      "due_month": "期限月",
+      "buyer": "買主",
+      "currency": "通貨",
+      "status": "ステータス"
+    },
+    "incentives": {
+      "scheme": "制度",
+      "status": "ステータス",
+      "shipped_month": "出荷月"
+    },
+    "export-register": {
+      "invoice_month": "インボイス月",
+      "buyer": "買主",
+      "country": "仕向地",
+      "port": "港",
+      "hs_chapter": "HS類"
+    },
+    "lc": {
+      "buyer": "依頼人",
+      "bank": "発行銀行",
+      "currency": "通貨",
+      "status": "ステータス",
+      "expiry_month": "有効期限月"
+    },
+    "sales": {
+      "product": "商品",
+      "category": "カテゴリー",
+      "country": "国",
+      "buyer": "買主",
+      "salesperson": "営業担当",
+      "month": "月",
+      "quarter": "四半期"
+    },
+    "margin": {
+      "buyer": "買主",
+      "etd_month": "ETD月",
+      "variance_driver": "主な要因"
+    },
+    "freight": {
+      "lane": "航路",
+      "carrier": "運送会社",
+      "forwarder": "フォワーダー",
+      "etd_month": "ETD月"
+    },
+    "licences": {
+      "type": "種類",
+      "status": "ステータス"
+    }
+  },
+  "status": {
+    "planning": "計画中",
+    "pre_shipment": "船積み前",
+    "in_transit": "輸送中",
+    "post_shipment": "船積み後",
+    "closed": "終了",
+    "on_hold": "保留中",
+    "confirmed": "確定",
+    "part_shipped": "一部出荷",
+    "missing": "未受領",
+    "draft": "下書き",
+    "in_review": "確認中",
+    "rejected": "差戻し",
+    "open": "未完了",
+    "part_realised": "一部受領",
+    "overdue": "期限超過",
+    "extension_requested": "延長申請中",
+    "realised": "受領済み",
+    "not_claimed": "未申請",
+    "claimed": "申請済み",
+    "sanctioned": "承認済み",
+    "credited": "入金済み",
+    "expired": "期限切れ",
+    "sea_fcl": "海上・FCL",
+    "sea_lcl": "海上・LCL",
+    "air": "航空",
+    "freight": "運賃",
+    "purchase": "仕入原価",
+    "fx": "為替レート",
+    "other": "その他",
+    "none": "変更なし",
+    "received": "受領済み",
+    "accepted": "承諾済み",
+    "utilized": "使用済み",
+    "draft_received": "草案受領",
+    "under_review": "審査中",
+    "amendment_requested": "条件変更の依頼",
+    "cancelled": "取消済み",
+    "application_draft": "申請草案",
+    "applied": "銀行に申請済み",
+    "issued": "発行済み",
+    "active": "有効",
+    "obligation_fulfilled": "義務履行済み",
+    "closure_applied": "終了申請済み",
+    "local": "現地費用"
+  },
+  "documents": {
+    "commercial_invoice": "コマーシャルインボイス",
+    "packing_list": "パッキングリスト",
+    "certificate_of_origin": "原産地証明書",
+    "bill_of_lading": "船荷証券",
+    "insurance_certificate": "保険証明書",
+    "phytosanitary": "植物検疫証明書",
+    "inspection_certificate": "検査証明書",
+    "shipping_instructions": "船積指図書（SI）",
+    "vgm": "検認済み総重量（VGM）"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP",
+    "drawback": "関税還付",
+    "rosctl": "RoSCTL"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "事前輸入許可（Advance Authorisation）",
+    "epcg": "EPCG",
+    "eou_sez": "EOU／SEZ制度"
+  },
+  "buckets": {
+    "current": "期日前",
+    "1_30": "1〜30日",
+    "31_60": "31〜60日",
+    "61_90": "61〜90日",
+    "90_plus": "90日超"
+  },
+  "compare": {
+    "previous_period": "前の期間",
+    "previous_year": "前年の同じ期間",
+    "none": "比較しない"
+  },
+  "presets": {
+    "today": "今日",
+    "last_7": "過去7日間",
+    "last_30": "過去30日間",
+    "last_90": "過去90日間",
+    "next_30": "今後30日間",
+    "this_month": "今月",
+    "last_month": "先月",
+    "this_quarter": "今四半期",
+    "last_quarter": "前四半期",
+    "this_fy": "今会計年度",
+    "last_fy": "前会計年度",
+    "ytd": "年初から現在まで",
+    "custom": "期間を指定"
+  },
+  "viewer": {
+    "asOf": "{date}時点 · {zone}",
+    "rows": "{count, plural, =0 {行はありません} one {#行} other {#行}}",
+    "groupBy": "グループ化",
+    "noGrouping": "グループ化しない",
+    "sort": "並べ替え",
+    "columns": "列",
+    "show": {
+      "table": "表",
+      "chart": "グラフ",
+      "both": "グラフと表",
+      "bothShort": "両方"
+    },
+    "total": "合計",
+    "subtotal": "小計",
+    "other": "その他",
+    "baseNote": "基準通貨の金額は、{date}時点の{source}レートで換算しています",
+    "notes": "この数字に関する注記",
+    "chartPartial": "グラフは最初の{count}行を表示しています。すべてを見るには絞り込みを狭めてください。",
+    "missingRates": "{currencies}の為替レートがありません。これらの金額は基準通貨の合計から除かれています。",
+    "hiddenForRole": "お使いの役割では非表示",
+    "loadMore": "さらに行を表示",
+    "empty": {
+      "title": "この絞り込みに一致する行はありません",
+      "body": "絞り込みを解除するか、日付の範囲を広げてください。",
+      "clear": "絞り込みを解除",
+      "nothing": "このレポートにはまだ内容がありません。"
+    },
+    "notAvailable": {
+      "forbidden": "このレポートには、お使いの役割にない権限が必要です。",
+      "pack": "このレポートは{packs}のみに適用されます。",
+      "packTitle": "このワークスペースでは使用されていません",
+      "packNone": "このレポートは、ワークスペースの国では利用できません。"
+    },
+    "openRecord": "{ref}を開く",
+    "days": "{count, plural, one {#日} other {#日}}",
+    "late": "{count, plural, one {#日遅れ} other {#日遅れ}}",
+    "left": "{count, plural, one {残り#日} other {残り#日}}",
+    "rate": "{date}時点 {rate}",
+    "addRate": "レートを追加",
+    "agg": {
+      "avg": "平均",
+      "max": "最長"
+    },
+    "analyseBy": "分析の切り口",
+    "backToReports": "レポートに戻る",
+    "chartLabel": "グラフ",
+    "copyLink": "リンクをコピー",
+    "inTime": "{when}後",
+    "linkCopied": "リンクをコピーしました",
+    "linkFailed": "リンクをコピーできませんでした",
+    "matching": "行",
+    "missed": "{when}遅延",
+    "more": "その他の操作",
+    "no": "いいえ",
+    "yes": "はい",
+    "notStated": "未記載",
+    "print": "印刷",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "レート",
+    "resetColumns": "初期設定に戻す",
+    "rowsOf": "{total}行中 {count}行",
+    "search": "このレポートを検索",
+    "searchPlaceholder": "検索",
+    "showLabel": "表示",
+    "tableLabel": "行",
+    "today": "本日期限",
+    "tryAgain": "再試行",
+    "updated": "たった今更新されました",
+    "lanes": {
+      "ops": "業務",
+      "documents": "書類",
+      "money": "お金",
+      "regulatory": "規制"
+    },
+    "trackState": {
+      "done": "完了",
+      "active": "進行中",
+      "waiting": "待機中",
+      "blocked": "停止中",
+      "not_started": "未着手"
+    },
+    "salesPeriodHint": "期間を選ぶと、各数字を前の期間と比較できます。",
+    "salesCompareFy": "今会計年度と前会計年度の比較"
+  },
+  "views": {
+    "title": "保存したビュー",
+    "save": "ビューを保存",
+    "saveChanges": "変更を保存",
+    "saveAs": "新しいビューとして保存",
+    "rename": "名前を変更",
+    "delete": "ビューを削除",
+    "name": "ビュー名",
+    "scope": {
+      "user": "自分のみ",
+      "team": "ワークスペースの全員"
+    },
+    "deleteConfirm": "「{name}」を削除しますか？",
+    "inUse": "このビューは、まだ配信スケジュールまたはダッシュボードで使用されています。先に変更してください。",
+    "saved": "ビューを保存しました",
+    "deleted": "ビューを削除しました",
+    "unsaved": "未保存の変更があります",
+    "cancel": "キャンセル",
+    "default": "既定のビュー",
+    "deleteHelp": "共有していた全員がこのビューを失います。レポートとそのデータは変わりません。",
+    "gotIt": "わかりました",
+    "inUseTitle": "このビューはまだ使用されています",
+    "menuLabel": "保存したビュー：{name}",
+    "nameRequired": "ビュー名を入力してください",
+    "teamRestricted": "チームのビューには金額や原価の列を含められません",
+    "saveHelp": "絞り込み、グループ化、並べ替え、列、グラフを保存します。",
+    "saveTitle": "このビューを保存",
+    "teamShort": "チーム",
+    "updatedAgo": "{when}に更新",
+    "who": "閲覧できる人"
+  },
+  "export": {
+    "action": "書き出し",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "{name}を準備しています…",
+    "ready": "{name}の準備ができました",
+    "download": "ダウンロード",
+    "failed": "書き出しが完了しませんでした。もう一度お試しください。",
+    "scope": "表示どおりの列と、適用中の絞り込み",
+    "errors": {
+      "formatNotAllowed": "このレポートはその形式では書き出せません。",
+      "tooManyRowsForPdf": "PDFには最大2,000行まで収まります。代わりにExcelへ書き出してください。",
+      "tooManyColumnsForPdf": "PDFには最大14列まで収まります。一部の列を非表示にするか、Excelへ書き出してください。",
+      "nothingToExport": "書き出す行がありません。"
+    },
+    "short": {
+      "formatNotAllowed": "このレポートでは使用できません",
+      "tooManyRowsForPdf": "行が多すぎます",
+      "tooManyColumnsForPdf": "列が多すぎます",
+      "nothingToExport": "行がありません"
+    }
+  },
+  "schedule": {
+    "title": "配信スケジュールを設定",
+    "list": "配信スケジュール",
+    "new": "このレポートを配信",
+    "edit": "スケジュールを編集",
+    "name": "名称",
+    "report": "レポート",
+    "view": "保存したビュー",
+    "dashboard": "ダッシュボード",
+    "frequency": {
+      "daily": "毎日",
+      "weekly": "毎週",
+      "monthly": "毎月"
+    },
+    "weekdays": "曜日",
+    "dayOfMonth": "日付",
+    "lastDay": "月末",
+    "time": "時刻",
+    "timezone": "タイムゾーン",
+    "format": "送信形式",
+    "recipients": "送信先",
+    "addRecipient": "人またはメールアドレスを追加",
+    "subject": "件名",
+    "message": "メッセージ",
+    "skipIfEmpty": "レポートが空の場合は送信しない",
+    "external": "社外",
+    "needsApproval": "社外のメールアドレスには、最初の送信前に承認が必要です。",
+    "create": "レポートを配信",
+    "createForApproval": "配信を設定して承認を依頼",
+    "saveChanges": "変更を保存",
+    "pause": "一時停止",
+    "resume": "再開",
+    "sendNow": "今すぐ送信",
+    "archive": "アーカイブ",
+    "restore": "復元",
+    "approve": "配信を承認",
+    "reject": "却下",
+    "rejectReason": "却下の理由",
+    "nextRun": "次回：{when}",
+    "lastRun": "前回送信：{when}",
+    "never": "まだ送信していません",
+    "status": {
+      "pending_approval": "承認待ち",
+      "active": "有効",
+      "paused": "一時停止中",
+      "rejected": "却下",
+      "archived": "アーカイブ済み"
+    },
+    "runStatus": {
+      "sent": "送信済み",
+      "skipped_empty": "スキップ（行なし）",
+      "failed": "失敗"
+    },
+    "runs": "最近の送信",
+    "runsMore": "以前の送信を表示",
+    "viewApproval": "承認を見る",
+    "runError": {
+      "creator_no_access": "この設定をした人は、このレポートを開けなくなりました。",
+      "saved_view_unavailable": "保存したビューは削除されました。",
+      "report_unavailable": "このレポートはワークスペースで利用できなくなりました。",
+      "too_many_rows": "行数が多すぎて送信できません。保存したビューで絞り込んでください。",
+      "target_not_supported": "これはスケジュール送信できません。",
+      "external_not_sent": "チームに送信しました。社外の宛先は承認が有効でないため除外されました。",
+      "render_failed": "ファイルを作成できませんでした。次回に再試行します。",
+      "unknown": "この送信は完了しませんでした。"
+    },
+    "trigger": {
+      "schedule": "スケジュールどおり",
+      "manual": "手動で送信"
+    },
+    "sent": "送信先：{count, plural, one {#名} other {#名}}",
+    "skippedEmpty": "送信なし: レポートに行がありません。",
+    "errors": {
+      "nameRequired": "名称を入力してください",
+      "nameTooLong": "名称を短くしてください",
+      "targetRequired": "レポートまたはダッシュボードを選択してください",
+      "cadenceRequired": "送信するタイミングを選択してください",
+      "timeInvalid": "08:30のような時刻を入力してください",
+      "timezoneInvalid": "タイムゾーンを選択してください",
+      "weekdaysRequired": "曜日を1つ以上選択してください",
+      "weekdaysInvalid": "曜日を選択してください",
+      "dayOfMonthInvalid": "1日から28日、または月末を選択してください",
+      "frequencyInvalid": "毎日、毎週、毎月のいずれかを選択してください",
+      "formatNotAllowed": "このレポートはその形式では送信できません",
+      "recipientsRequired": "送信先を1つ以上追加してください",
+      "tooManyRecipients": "送信先は最大20件までです",
+      "emailInvalid": "メールアドレスを入力してください",
+      "emailDuplicate": "このアドレスはすでにリストにあります",
+      "subjectTooLong": "件名を短くしてください",
+      "messageTooLong": "メッセージを短くしてください"
+    },
+    "actionsFor": "{name}の操作",
+    "approved": "承認しました。スケジュールどおりに送信されます。",
+    "archived": "配信スケジュールをアーカイブしました",
+    "cadence": {
+      "daily": "毎日{time}",
+      "weekly": "{days}の{time}",
+      "monthly": "毎月{day}日の{time}",
+      "monthlyLast": "毎月末日の{time}"
+    },
+    "chooseReport": "レポートを選択",
+    "cols": {
+      "name": "名称",
+      "what": "送信内容",
+      "when": "送信タイミング",
+      "to": "送信先",
+      "status": "ステータス",
+      "next": "次回送信",
+      "last": "前回送信",
+      "actions": "操作"
+    },
+    "days": {
+      "1": "月曜日",
+      "2": "火曜日",
+      "3": "水曜日",
+      "4": "木曜日",
+      "5": "金曜日",
+      "6": "土曜日",
+      "7": "日曜日"
+    },
+    "daysShort": {
+      "1": "月",
+      "2": "火",
+      "3": "水",
+      "4": "木",
+      "5": "金",
+      "6": "土",
+      "7": "日"
+    },
+    "defaultView": "レポートを開いたときの状態",
+    "editAndAsk": "スケジュールを編集",
+    "help": "選んだビューの絞り込みを適用したファイルとして、レポートが送信されます。",
+    "insideOnly": "送信されるのはワークスペース内の人だけです。",
+    "listMeta": "メールで定期送信するレポートとダッシュボード",
+    "namePlaceholder": "例：毎週月曜の受注台帳",
+    "noNextRun": "送信タイミングを選ぶと、次回の送信日が表示されます。",
+    "none": "まだ配信スケジュールはありません",
+    "noneMatch": "一致する配信スケジュールはありません",
+    "noneBody": "レポートまたはダッシュボードを毎日、毎週、毎月メールで送信できます。社外のアドレスには、先に承認が必要です。",
+    "outsideCount": "{count, plural, one {社外#件} other {社外#件}}",
+    "paused": "配信スケジュールを一時停止しました",
+    "pendingBanner": "承認者の承認待ちです。承認されるまで送信されません。",
+    "quick": {
+      "all": "すべて",
+      "mine": "自分のもの",
+      "archived": "アーカイブ済み",
+      "label": "表示"
+    },
+    "recipientsHint": "ワークスペース内の人、または任意のメールアドレス。入力後はそれぞれEnterを押してください。",
+    "rejectTitle": "「{name}」を却下しますか？",
+    "rejected": "配信スケジュールを却下しました",
+    "rejectedBanner": "却下されました：{reason}",
+    "removeRecipient": "{name}を削除",
+    "reopens": "この変更には再度の承認が必要です。承認されるまでスケジュールは送信されません。",
+    "restored": "スケジュールを復元しました。",
+    "resumed": "配信スケジュールを再開しました",
+    "saveForApproval": "保存して承認を依頼",
+    "saved": "レポートを配信設定しました",
+    "savedPending": "配信設定しました。最初の送信前に承認が必要です。",
+    "search": "配信スケジュールを探す",
+    "sendBlocked": "承認待ち",
+    "short": "配信",
+    "unsavedView": "このビューへの未保存の変更は、配信スケジュールには含まれません。画面に表示どおりのものを送るには、先にビューを保存してください。",
+    "what": "送信内容",
+    "when": "送信タイミング",
+    "whenEmpty": "未設定の場合",
+    "yourTime": "お使いの時刻 {when}",
+    "noneMatchBody": "別の絞り込みを試すか、検索を解除してください。",
+    "showAll": "すべての配信スケジュールを表示"
+  },
+  "dashboard": {
+    "title": "ダッシュボード",
+    "new": "新しいダッシュボード",
+    "edit": "ダッシュボードを編集",
+    "done": "完了",
+    "addWidget": "ウィジェットを追加",
+    "removeWidget": "ウィジェットを削除",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "makeDefault": "チームの既定にする",
+    "default": "チームの既定",
+    "scope": {
+      "user": "自分のみ",
+      "team": "ワークスペースの全員"
+    },
+    "kinds": {
+      "kpi": "数値",
+      "chart": "グラフ",
+      "table": "表"
+    },
+    "sizes": {
+      "s": "小",
+      "m": "中",
+      "l": "大"
+    },
+    "measure": "表示",
+    "groupBy": "項目",
+    "compare": "前の期間と比較",
+    "vsPrevious": "前の期間比 {change}",
+    "archive": "ダッシュボードをアーカイブ",
+    "archived": "ダッシュボードをアーカイブしました",
+    "inUse": "配信スケジュールで、まだこのダッシュボードをメール送信しています。先に変更してください。",
+    "empty": {
+      "title": "ウィジェットはまだありません",
+      "body": "どのレポートからも数値、グラフ、表を追加できます。"
+    },
+    "errors": {
+      "nameRequired": "名称を入力してください",
+      "nameTooLong": "名称を短くしてください",
+      "nameTaken": "同じ名称のダッシュボードがすでにあります",
+      "tooManyWidgets": "ダッシュボードのウィジェットは最大12個までです",
+      "unknownReport": "レポートを選択してください",
+      "kindInvalid": "ウィジェットの種類を選択してください",
+      "measureInvalid": "表示する数値を選択してください",
+      "groupByInvalid": "このレポートはその方法ではグループ化できません",
+      "groupByRequired": "グラフの集計項目を選択してください",
+      "teamNotAllowed": "ワークスペースの管理者だけが、全員向けのダッシュボードを作成できます。",
+      "defaultNotAllowed": "ワークスペースの管理者だけが、チームの既定のダッシュボードを設定できます。"
+    },
+    "add": "ウィジェットを追加",
+    "addHelp": "レポート、表示内容、サイズを選んでください。",
+    "all": "すべてのダッシュボード",
+    "anyTime": "いつでも",
+    "archiveConfirm": "「{name}」をアーカイブしますか？",
+    "archiveHelp": "全員の一覧から消えます。後で復元できます。",
+    "archivedBanner": "このダッシュボードはアーカイブされています。使うには復元してください。",
+    "compareNeedsPeriod": "先に期間を選択してください。",
+    "copyOf": "{name}のコピー",
+    "count": "行数",
+    "create": "ダッシュボードを作成",
+    "defaultSet": "チームの既定のダッシュボードになりました",
+    "duplicate": "複製",
+    "editHelp": "{count, plural, one {ウィジェット#個} other {ウィジェット#個}} · 変更は自動で保存されます。Altと矢印キーでウィジェットを移動できます。",
+    "inUseTitle": "配信スケジュールでまだメール送信されています",
+    "kind": "表示形式",
+    "moveDownNamed": "{name}を下へ移動",
+    "moveUpNamed": "{name}を上へ移動",
+    "name": "名称",
+    "noPrevious": "前の期間の数字はありません",
+    "none": "ダッシュボードはまだありません",
+    "notAvailable": "このレポートはこのワークスペースでは利用できません。",
+    "openFull": "ダッシュボードを開く",
+    "openReport": "レポートを開く",
+    "openReportFor": "{name}の元のレポートを開く",
+    "period": "期間",
+    "removeNamed": "{name}を削除",
+    "rename": "名前を変更",
+    "restored": "ダッシュボードを復元しました",
+    "schedule": "配信",
+    "showArchived": "アーカイブ済みを表示",
+    "size": "サイズ",
+    "subtitle": "どのレポートの数字、グラフ、表も一目で確認できます",
+    "switch": "ダッシュボード",
+    "teamNeedsManage": "ワークスペースの管理者だけが、全員とダッシュボードを共有できます。",
+    "updated": "{when}に更新",
+    "widgetActions": "{name}の配置",
+    "widgetCount": "{count, plural, =0 {ウィジェットはありません} one {ウィジェット#個} other {ウィジェット#個}}",
+    "widgetFailed": "このウィジェットは読み込めませんでした。",
+    "widgetTitle": "タイトル",
+    "explain": "Purserで説明",
+    "explainQuestion": "{name}のダッシュボードを説明してください。何が変わり、何に注意が必要ですか？",
+    "byTitle": "{by}による{report}",
+    "moreRows": "レポート内にはさらに{count, plural, one {#行} other {#行}}があります",
+    "widgetInvalid": "このウィジェットに問題があります。変更するか削除してから、もう一度保存してください。",
+    "staleTitle": "このダッシュボードは変更されました",
+    "staleBody": "誰かが新しいバージョンを保存しました。再読み込みして確認してから、もう一度変更してください。",
+    "reload": "再読み込み"
+  },
+  "ai": {
+    "ask": "言葉で質問",
+    "askPlaceholder": "例：ドイツの買主で支払期限を過ぎているのは？",
+    "askAction": "レポートを探す",
+    "readAs": "この意味として読み取りました：{explanation}",
+    "open": "このレポートを開く",
+    "notWhatIMeant": "別の解釈",
+    "summary": "主な発見事項",
+    "summarise": "AIで要約",
+    "suggested": "AIの提案",
+    "evidence": "{count, plural, one {該当行を表示} other {該当行#件を表示}}",
+    "off": "このワークスペースではAIがオフになっています。代わりに一覧からレポートを選んでください。",
+    "askHelp": "数字について質問してください。適切なレポートが、絞り込みを設定した状態で開きます。それ以外は実行されません。",
+    "hide": "非表示",
+    "hideEvidence": "行を非表示",
+    "nothing": "これらの行で特に目立つものはありません。",
+    "question": "質問",
+    "unsupported": "この質問に答えられるレポートはまだありません。",
+    "closest": "最も近いレポート：{title}",
+    "tryInstead": "代わりに試せるレポート",
+    "dropped": "適用されなかった項目：{items}"
+  },
+  "chart": {
+    "abovePlan": "見積より良好",
+    "belowPlan": "見積より不良",
+    "category": "カテゴリー",
+    "empty": "この絞り込みでグラフにするものがありません",
+    "failed": "グラフを読み込めませんでした。下の表にはすべての行があります。",
+    "filterTo": "{name}に絞り込む",
+    "of": "/",
+    "open": "{name}を開く",
+    "previousPeriod": "前の期間",
+    "showChart": "グラフを表示",
+    "showTable": "表を表示",
+    "thisPeriod": "今期",
+    "value": "金額"
+  },
+  "charts": {
+    "order-book": "買主別の残高金額",
+    "shipment-register": "ETD月・フェーズ別の出荷",
+    "pending-documents": "担当者・ステータス別の書類",
+    "ageing": "買主・経過期間別の売掛金",
+    "realisation": "期限月別の未回収額",
+    "incentives": "制度・ステータス別の輸出奨励金",
+    "export-register": "インボイス月別のFOB金額",
+    "lc": "有効期限月別の未使用残高",
+    "sales": "販売金額",
+    "margin": "見積粗利との差異",
+    "freight": "航路別のTEUあたり費用",
+    "licences": "義務の達成状況"
+  },
+  "facts": {
+    "balance_value_base": "残高金額"
+  },
+  "packs": {
+    "IN": "インド",
+    "BD": "バングラデシュ",
+    "LK": "スリランカ",
+    "PK": "パキスタン",
+    "NG": "ナイジェリア",
+    "EG": "エジプト",
+    "EU": "EU",
+    "US": "米国"
+  },
+  "rates": {
+    "reference": "基準",
+    "bank": "銀行",
+    "manual": "手入力"
+  },
+  "shortcuts": {
+    "export": "レポートを書き出す",
+    "filters": "絞り込みを開く",
+    "group": "グループ化を変更",
+    "rows": "行の移動（J / K）",
+    "save": "ビューを保存",
+    "search": "レポートを検索"
+  },
+  "productCategories": {
+    "food": "食品",
+    "textiles": "繊維製品",
+    "chemicals": "化学品",
+    "engineering": "機械製品",
+    "agri": "農産物",
+    "pharma": "医薬品",
+    "ceramics": "セラミックス",
+    "electronics": "電子機器"
+  }
+}

@@ -11,11 +11,18 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "e2e": "playwright test --project=desktop --project=phone",
+    "e2e:http": "E2E_HTTP=1 playwright test --project=http",
     "check:wording": "node scripts/check-wording.mjs",
     "check:strings": "node scripts/check-strings.mjs",
-    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:wording",
-    "api:types": "openapi-typescript ${OPENAPI_URL:-../eximflow-backend/openapi.json} -o lib/api/schema.d.ts && node scripts/gen-operations.mjs ${OPENAPI_URL:-}",
-    "e2e:matrix": "playwright test --project=tablet-portrait --project=tablet-landscape --project=monitor --project=tv"
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:wording && pnpm check:strings && pnpm check:catalogues && pnpm api:check",
+    "api:types": "openapi-typescript ${OPENAPI_URL:-contracts/openapi.json} -o lib/api/schema.d.ts && node scripts/gen-operations.mjs ${OPENAPI_URL:-}",
+    "contract:sync": "node scripts/contract-sync.mjs",
+    "api:check": "node scripts/api-check.mjs",
+    "e2e:matrix": "playwright test --project=tablet-portrait --project=tablet-landscape --project=monitor --project=tv",
+    "gen:locales": "node scripts/gen-locales.mjs",
+    "check:catalogues": "node scripts/gen-locales.mjs --check && node scripts/check-catalogues.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "lhci": "pnpm dlx @lhci/cli@0.16.1 autorun"
   },
   "dependencies": {
     "@clerk/nextjs": "7.10.11",
@@ -33,6 +40,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.0",
+    "@formatjs/icu-messageformat-parser": "3.5.23",
     "@playwright/test": "1.65.1",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/jest-dom": "8.0.0",
@@ -48,7 +56,8 @@
     "openapi-typescript": "7.13.0",
     "tailwindcss": "4.3.5",
     "typescript": "^6.0.3",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@11.20.0"
 }

@@ -15,7 +15,7 @@ import { usePermission } from "@/lib/permissions";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { ArchiveDialog, ErrorPanel, useDebounced } from "@/components/patterns";
-import { Button, ButtonLink, FileDrop, Select, Switch, TextInput, Textarea, type Option } from "@/components/ui";
+import { Button, ButtonLink, ConfirmDialog, FileDrop, Select, Switch, TextInput, Textarea, type Option } from "@/components/ui";
 import { IconAlert, IconCheckCircle, IconCopy, IconPlus } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import {
@@ -24,6 +24,7 @@ import {
   useBuiltinTemplates,
   useCreateTemplate,
   useTemplate,
+  useTemplateLayoutSchema,
   useTemplatePreview,
   useTemplateVariants,
   useTemplates,
@@ -32,10 +33,12 @@ import {
   type BuiltinTemplate,
   type ComposeDocType,
   type DocumentTemplate,
+  type TemplateLayoutSchema,
 } from "@/lib/api/documents";
-import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, layoutSource, readLayout, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout } from "@/lib/api/documents/logic";
+import { LETTERHEAD_MAX_LINES, addBlock, baseLanguage, catalogueOf, defaultCatalogue, layoutOfTemplate, readLayout, sameLayout, templateErrorLine, toWire, unknownItems, updateBlock, validateLetterhead, validateTemplate, type BlockKind, type Layout, type LayoutCatalogue } from "@/lib/api/documents/logic";
 import { sampleContext, templateView } from "@/lib/api/documents/mock/compose";
 import { SHIPMENTS } from "@/lib/api/documents/mock/world";
+import { FromSampleEntry } from "./from-sample-dialog"; // #238
 import { useLanguageName } from "./generate-dialog";
 import { HtmlSheet, Panel, useDocT, useErrorCopy, useTypeNames } from "./shared";
 import { VariantDialog } from "./variant-dialog";
@@ -83,6 +86,8 @@ export function TemplateTypeScreen({ type }: { type: ComposeDocType }) {
                 {t("templates.new")}
               </Button>
             )}
+            {/* #238 template from a sample: the button, or the manual line while drafting is off */}
+            <FromSampleEntry type={type} showManual />
           </>
         }
       />
@@ -97,7 +102,7 @@ export function TemplateTypeScreen({ type }: { type: ComposeDocType }) {
                 value={activeId ?? (newFrom ? `std:${newFrom}` : "")}
                 onChange={(v) => go(v.startsWith("std:") ? `?new=${encodeURIComponent(v.slice(4))}` : `?template=${v}`)}
                 options={[
-                  ...list.map((x) => ({ value: x.id, label: x.name, hint: x.locale.toUpperCase(), group: t("templates.yours"), description: [x.variant !== "standard" ? x.variant : null, x.is_default ? t("templates.default") : null, !x.is_active ? t("templates.off") : null].filter(Boolean).join(" · ") || undefined })),
+                  ...list.map((x) => ({ value: x.id, label: x.name, hint: x.locale.toUpperCase(), group: t("templates.yours"), description: [x.variant !== "standard" ? x.variant : null, x.source_generated ? t("templates.designed") : null, x.is_default ? t("templates.default") : null, !x.is_active ? t("templates.off") : null].filter(Boolean).join(" · ") || undefined })),
                   ...(newFrom === "blank" ? [{ value: "std:blank", label: t("templates.newTitle"), group: t("templates.yours") }] : []),
                   ...(canManage ? typeBuiltins.map((b) => ({ value: `std:${b.ref}`, label: t("templates.copyStandard", { language: languageName(b.locale) }), hint: baseLanguage(b.locale).toUpperCase(), group: t("templates.standards") })) : []),
                 ]}
@@ -158,7 +163,7 @@ export function TemplateTypeScreen({ type }: { type: ComposeDocType }) {
                         <button type="button" onClick={() => setVariantDialog(v.id)} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-start hover:bg-hover max-md:min-h-14">
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-[13px] font-medium text-ink">{v.party_name}</span>
-                            <span className="block truncate text-[12px] text-ink-4">{[v.party_country, languageName(v.locale), Object.keys(v.wording).length ? t("variants.wordingCount", { count: Object.keys(v.wording).length }) : null].filter(Boolean).join(" · ")}</span>
+                            <span className="block truncate text-[12px] text-ink-4">{[v.party_country, languageName(v.locale), Object.values(v.wording).some(Boolean) ? t("variants.wordingCount", { count: Object.values(v.wording).filter(Boolean).length }) : null].filter(Boolean).join(" · ")}</span>
                           </span>
                           <span className="mono rounded-[5px] bg-subtle px-1.5 text-[11px] font-medium uppercase text-ink-3 ring-1 ring-inset ring-hairline">{v.locale}</span>
                         </button>
@@ -183,7 +188,14 @@ function ExistingTemplate({ id, type, all }: { id: string; type: ComposeDocType;
 }
 
 /** The template form, source editor and live preview (TPL-02, TPL-04). */
-export function TemplateEditor({ type, template, builtin, all, onCreated, tall }: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean }) {
+export function TemplateEditor(props: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean }) {
+  // The layout is read with what the API says each block can print, so the form waits for that (a failed read falls back to the built-in list).
+  const schema = useTemplateLayoutSchema();
+  if (!schema.data && !schema.error) return <span className="skeleton h-[480px] rounded-card" />;
+  return <TemplateForm {...props} schema={schema.data ?? null} />;
+}
+
+function TemplateForm({ type, template, builtin, all, onCreated, tall, schema }: { type: ComposeDocType; template: DocumentTemplate | null; builtin: BuiltinTemplate | null; all: DocumentTemplate[]; onCreated?: (id: string) => void; tall?: boolean; schema: TemplateLayoutSchema | null }) {
   const t = useDocT();
   const toast = useToast();
   const router = useRouter();
@@ -208,6 +220,23 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   const [isActive, setActive] = useState(template?.is_active ?? true);
   const [lines, setLines] = useState((template?.letterhead_lines ?? []).join("\n"));
   const [source, setSource] = useState(template?.source ?? builtin?.source ?? "");
+  // A designed template keeps its layout as data; the source is what the server wrote from it (#333).
+  const cat = useMemo(() => (schema ? catalogueOf(schema) : defaultCatalogue()), [schema]);
+  const stored = useMemo(() => (template?.layout ? layoutOfTemplate(template.layout, template.locale, cat) : null), [template, cat]);
+  const [layout, setLayout] = useState<Layout | null>(stored);
+  const [discarding, setDiscarding] = useState(false);
+  // The server rewrites a designed template's source when its layout is saved: show that source, not the one typed over.
+  // Typed source is never overwritten: if the template changed elsewhere meanwhile, the person's text stays and a note says so.
+  const [serverSource, setServerSource] = useState(template?.source);
+  const [changedElsewhere, setChangedElsewhere] = useState(false);
+  if (template?.source !== serverSource) {
+    setServerSource(template?.source);
+    if (source === serverSource) {
+      setSource(template?.source ?? "");
+      setChangedElsewhere(false);
+    } else setChangedElsewhere(true);
+  }
+  const [dropping, setDropping] = useState(false);
   const [serverError, setServerError] = useState<{ text: string; line: number | null } | null>(null);
   const [archiving, setArchiving] = useState(false);
   const readOnly = !canManage || !!template?.archived_at;
@@ -220,10 +249,15 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   const check = useMemo(() => validateTemplate(type, debouncedSource, sample), [type, debouncedSource, sample]);
   const lhKey = lhProblem ? "" : letterheadLines.join("\n");
   // Query keys hash by value, so a fresh object each render is the same request.
-  const previewReq = { document_type_code: type, source: debouncedSource, letterhead_lines: lhKey ? lhKey.split("\n") : [] };
+  // A designed template whose wording was changed here is previewed from its layout: the server writes the page.
+  const handEdited = !!template?.layout && source !== template.source;
+  const layoutChanged = !!layout && !!stored && !handEdited && !sameLayout(layout, stored, cat);
+  const previewReq = layoutChanged && layout ? { document_type_code: type, layout: toWire(layout, cat), letterhead_lines: lhKey ? lhKey.split("\n") : [], locale } : { document_type_code: type, source: debouncedSource, letterhead_lines: lhKey ? lhKey.split("\n") : [] };
   const preview = useTemplatePreview(check.ok || check.error?.kind === "agreement" ? previewReq : null);
 
-  const errorLine = serverError?.line ?? (check.ok ? null : check.error?.line ?? null);
+  // A source this screen cannot render is checked by the backend preview: its error (with the line) is shown before Save.
+  const previewProblem = check.ok && preview.error && isApiError(preview.error) ? { text: errorText(preview.error), line: (preview.error.problem.details?.line as number | null | undefined) ?? null } : null;
+  const errorLine = templateErrorLine(check, serverError?.line ?? null, previewProblem?.line ?? null);
   const dirty =
     !template ||
     name !== template.name ||
@@ -233,18 +267,26 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
     isDefault !== template.is_default ||
     isActive !== template.is_active ||
     letterheadLines.join("\n") !== template.letterhead_lines.join("\n") ||
+    layoutChanged ||
     source !== template.source;
   const clash = all.find((x) => x.id !== template?.id && x.document_type_code === type && x.variant === variant && baseLanguage(x.locale) === baseLanguage(locale));
 
 
-  const save = async () => {
+  const save = async (discard = false, drop = false) => {
     setServerError(null);
     if (!name.trim()) return setServerError({ text: t("templates.nameRequired"), line: null });
     if (lhProblem) return setServerError({ text: t("templates.letterheadProblem"), line: null });
     if (!check.ok) return setServerError({ text: check.error!.message, line: check.error!.line });
+    // A hand-written source replaces the designed layout: say so before it goes (#333).
+    if (handEdited && !discard) return setDiscarding(true);
+    // Values the API no longer prints go from the layout only after the person has seen which.
+    if (layoutChanged && layout && !drop && unknownItems(layout).length) return setDropping(true);
     try {
       if (template) {
-        await update.mutateAsync({ body: { name: name.trim(), description: description.trim() || null, is_default: isDefault, is_active: isActive, letterhead_lines: letterheadLines, source }, version: template.version });
+        // A designed template is saved by its layout, or by its source once that was hand-edited; never both (the API refuses both).
+        // Sending the unchanged source along would drop the layout, so it stays out.
+        const content = !template.layout ? { source } : handEdited ? { source } : layoutChanged && layout ? { layout: toWire(layout, cat) } : {};
+        await update.mutateAsync({ body: { name: name.trim(), description: description.trim() || null, is_default: isDefault, is_active: isActive, letterhead_lines: letterheadLines, ...content }, version: template.version });
         toast(t("templates.saved", { name: name.trim() }), { tone: "ok" });
       } else {
         const created = await create.mutateAsync({ document_type_code: type, name: name.trim(), locale, variant: variant.trim() || "standard", description: description.trim() || null, is_default: isDefault, is_active: isActive, letterhead_lines: letterheadLines, source, logo_document_id: null });
@@ -294,12 +336,17 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
             error={lhProblem === "too_many" ? t("templates.letterheadTooMany", { lines: LETTERHEAD_MAX_LINES }) : lhProblem ? t("templates.letterheadLine", { line: lhProblem[0].index + 1 }) : undefined}
           />
           <BrandImages brand={brand.data ?? null} readOnly={readOnly} onLogo={(f) => logo.mutate(f, { onSuccess: () => toast(t("templates.logoSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} onLetterhead={(f) => letterhead.mutate(f, { onSuccess: () => toast(t("templates.letterheadSaved")), onError: (e) => toast(errorText(e), { tone: "block" }) })} busy={logo.isPending || letterhead.isPending} />
-          <LayoutWording source={source} type={type} standard={!!builtinSources?.includes(source)} readOnly={readOnly} designHref={`/settings/templates/${type.toLowerCase()}/design${template ? `?template=${template.id}` : ""}`} onChange={(v) => (setSource(v), setServerError(null))} />
+          <LayoutWording layout={stored && !handEdited ? layout : null} cat={cat} source={source} handEdited={handEdited} type={type} standard={!!builtinSources?.includes(source)} readOnly={readOnly} designHref={`/settings/templates/${type.toLowerCase()}/design${template ? `?template=${template.id}` : ""}`} onChange={(l) => (setLayout(l), setServerError(null))} />
+          {changedElsewhere && !!template && source !== template.source && (
+            <p role="status" className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[12.5px] text-warn-ink">
+              {t("templates.sourceChangedElsewhere")}
+            </p>
+          )}
           <SourceEditor value={source} onChange={(v) => (setSource(v), setServerError(null))} readOnly={readOnly} errorLine={errorLine} />
-          <TemplateStatus check={check} serverError={serverError} />
+          <TemplateStatus check={check} serverError={serverError} previewProblem={previewProblem} />
           {!readOnly && (
             <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-3">
-              <Button variant="primary" onClick={save} loading={create.isPending || update.isPending} disabled={!dirty}>
+              <Button variant="primary" onClick={() => void save()} loading={create.isPending || update.isPending} disabled={!dirty}>
                 {template ? t("templates.save") : t("templates.create")}
               </Button>
             </div>
@@ -309,6 +356,30 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
           <HtmlSheet title={t("templates.previewTitle")} html={preview.data} loading={preview.isFetching} stale={preview.isFetching || debouncedSource !== source} error={preview.error} onRetry={() => preview.refetch()} className={tall ? "min-h-[720px]" : "min-h-[620px]"} status={t("templates.previewStatus")} />
         </div>
       </div>
+      <ConfirmDialog
+        open={dropping}
+        onClose={() => setDropping(false)}
+        onConfirm={() => {
+          setDropping(false);
+          void save(false, true);
+        }}
+        title={t("designer.unknown.confirmTitle")}
+        confirmLabel={t("designer.unknown.confirm")}
+      >
+        <p className="m-0 text-[13px] text-ink-3">{t("designer.unknown.confirmBody", { names: (layout ? unknownItems(layout) : []).map((g) => g.label).join(", ") })}</p>
+      </ConfirmDialog>
+      <ConfirmDialog
+        open={discarding}
+        onClose={() => setDiscarding(false)}
+        onConfirm={() => {
+          setDiscarding(false);
+          void save(true, false);
+        }}
+        title={t("templates.handEdit.title")}
+        confirmLabel={t("templates.handEdit.confirm")}
+      >
+        <p className="m-0 text-[13px] text-ink-3">{t("templates.handEdit.body")}</p>
+      </ConfirmDialog>
       {archiving && template && (
         <ArchiveDialog
           open
@@ -326,13 +397,20 @@ export function TemplateEditor({ type, template, builtin, all, onCreated, tall }
   );
 }
 
-function TemplateStatus({ check, serverError }: { check: ReturnType<typeof validateTemplate>; serverError: { text: string; line: number | null } | null }) {
+function TemplateStatus({ check, serverError, previewProblem }: { check: ReturnType<typeof validateTemplate>; serverError: { text: string; line: number | null } | null; previewProblem: { text: string; line: number | null } | null }) {
   const t = useDocT();
-  if (serverError)
+  const problem = serverError ?? previewProblem;
+  if (problem)
     return (
       <p role="alert" className="m-0 flex items-start gap-2 rounded-control border border-block-line bg-block-tint px-3 py-2 text-[13px] text-block-ink">
         <IconAlert size={14} className="mt-0.5 shrink-0" />
-        {serverError.line ? t("templates.errorAtLine", { line: serverError.line, message: serverError.text }) : serverError.text}
+        {problem.line ? t("templates.errorAtLine", { line: problem.line, message: problem.text }) : problem.text}
+      </p>
+    );
+  if (check.deferred)
+    return (
+      <p role="status" className="m-0 text-[12.5px] text-ink-3">
+        {t("templates.checkedByPreview")}
       </p>
     );
   if (check.ok)
@@ -399,32 +477,31 @@ export function SourceEditor({ value, onChange, readOnly, errorLine, rows = 18 }
 }
 
 /**
- * The wording a designer layout prints at the foot of the page: declaration, footer, and the stamp box. Edits
- * rewrite the source through the layout, so the designer opens it unchanged. Hand-written sources point to the
- * designer instead.
+ * The wording a designer layout prints at the foot of the page: declaration, footer, and the stamp box. A designed
+ * template keeps its layout as data, so edits change the layout and Save sends it (the server writes the page).
+ * Templates written by hand, edited by hand after designing, or saved by the old designer point to the designer instead.
  */
-function LayoutWording({ source, type, standard, readOnly, designHref, onChange }: { source: string; type: ComposeDocType; standard: boolean; readOnly: boolean; designHref: string; onChange: (source: string) => void }) {
+function LayoutWording({ layout, cat, source, handEdited, type, standard, readOnly, designHref, onChange }: { layout: Layout | null; cat: LayoutCatalogue; source: string; handEdited: boolean; type: ComposeDocType; standard: boolean; readOnly: boolean; designHref: string; onChange: (layout: Layout) => void }) {
   const t = useDocT();
-  const read = useMemo(() => readLayout(source), [source]);
-  if (read.state !== "layout") {
+  const old = useMemo(() => (layout ? null : readLayout(source).state), [layout, source]);
+  if (!layout) {
     return (
       <p className="m-0 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-card border border-line-soft bg-subtle px-3.5 py-2.5 text-[12.5px] text-ink-3">
-        {!source.trim() ? t("templates.wording.empty") : read.state === "edited" ? t("templates.wording.edited") : standard ? t("templates.wording.standard") : t("templates.wording.byHand")}
+        {!source.trim() ? t("templates.wording.empty") : handEdited || old === "edited" ? t("templates.wording.edited") : old === "layout" ? t("templates.wording.legacy") : standard ? t("templates.wording.standard") : t("templates.wording.byHand")}
         <Link href={designHref} className="hit-y font-medium text-action hover:underline">
           {t("templates.openDesigner")}
         </Link>
       </p>
     );
   }
-  const layout = read.layout;
+  const set = onChange;
   const find = (k: BlockKind) => layout.blocks.find((b) => b.kind === k);
-  const set = (l: Layout) => onChange(layoutSource(l));
   const declaration = find("declaration");
   const footer = find("footer");
   const signature = find("signature");
   const add = (k: BlockKind) => {
     const at = k === "footer" ? layout.blocks.length : signature ? layout.blocks.indexOf(signature) : layout.blocks.length;
-    set(addBlock(layout, k, at, type).layout);
+    set(addBlock(layout, k, at, type, cat).layout);
   };
   return (
     <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-card border border-line-soft px-3.5 pb-3.5 pt-2.5">

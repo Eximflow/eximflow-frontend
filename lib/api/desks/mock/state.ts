@@ -11,11 +11,11 @@ import { ACTION_SPECS, DESK_ACTIONS, DESK_JOBS, DESK_KEYS, deskFeatureKey, type 
 import { DESK_NAMES } from "@/lib/api/autonomy/labels";
 import { addDecimal, compareDecimal } from "@/lib/api/autonomy/logic/decimal";
 import { mockActor, newId, personName, requirePermission } from "@/lib/api/autonomy/mock/actor";
-import { accuracyOverview } from "@/lib/api/autonomy/mock/state";
 import { allApprovals, onApprovalChanged } from "@/lib/api/approvals/mock/state";
 import type { Approval } from "@/lib/api/approvals/types";
 import { TURNS_PER_DAY, wakeRefusal } from "../logic";
 import type { DeskCase, DeskCaseFilters, DeskCasePage, DeskRead, DeskTurn, DeskTurnPage, NextSteps, OpenItem } from "../types";
+import { deskAccuracyOverview } from "./accuracy";
 import { caseFixtures, turnFixtures } from "./fixtures";
 
 const DEFAULT_MODES: Record<DeskKey, FeatureMode> = { documentation: "on", logistics: "on", collections: "on", sales: "shadow" };
@@ -40,7 +40,7 @@ export function deskMode(desk: DeskKey): FeatureMode {
 
 export function listDesks(): DeskRead[] {
   sync();
-  const acc = accuracyOverview().jobs;
+  const acc = deskAccuracyOverview().jobs;
   const weekAgo = Date.now() - 7 * 86_400_000;
   return DESK_KEYS.map((key) => {
     const own = cases.filter((c) => c.desk === key);
@@ -50,6 +50,7 @@ export function listDesks(): DeskRead[] {
       key,
       name: DESK_NAMES[key],
       feature_key: deskFeatureKey(key),
+      available: true,
       mode: modes[key],
       mode_label: MODE_LABEL[modes[key]],
       open_cases: own.filter((c) => c.status === "active").length,

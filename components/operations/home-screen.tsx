@@ -15,6 +15,7 @@ import { useAiEnabled, useMe } from "@/lib/api/me";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { PageBody, PageHeader } from "@/components/shell/panel";
+import { GettingStartedPanel } from "@/components/onboarding/getting-started-panel";
 import { ButtonLink, EmptyState, ErrorState, MoneyText, Ring, Tooltip, useToast } from "@/components/ui";
 import { TrackLanes } from "@/components/ui/display";
 import { AiMark } from "@/components/ai";
@@ -86,6 +87,9 @@ export function HomeScreen() {
           </div>
           {s && <DecisionsStrip s={s} aiOn={ai.enabled} />}
         </div>
+
+        {/* #29 ONB-08 */}
+        <GettingStartedPanel />
 
         {summary.isError ? (
           <ErrorState error={summary.error} onRetry={() => summary.refetch()} title={t("errors.summary")} />

@@ -8,19 +8,19 @@ import { DAY, HOUR, MIN, defineMockOp, fromNow, hasMockOp, mockPage, mockRespons
 import { useInfiniteOp } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
 import type { Schema } from "@/lib/api/core/typed";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 
 export type AuditEntry = Schema<"AuditEntryRead">;
 export type FieldChange = Schema<"FieldChangeRead">;
 export type ActorType = Schema<"ActorType">;
 
 /** People named in the demo trail (ids → names); the real UI resolves ids through workspace members. */
-export const DEMO_PEOPLE: Record<string, string> = {
-  [demoUser.id]: demoUser.name,
+export const demoPeople = (): Record<string, string> => ({
+  [demoPerson().id]: demoPerson().name,
   usr_demo_arjun: "Arjun Mehta",
   usr_demo_sofia: "Sofia Lindqvist",
   usr_demo_kwame: "Kwame Mensah",
-};
+});
 
 type ChangeIn = Omit<FieldChange, "masked"> & { masked?: boolean };
 const fc = (field: string, label: string, old: unknown, next: unknown): FieldChange => ({ field, label, old, new: next, masked: false });
@@ -58,7 +58,7 @@ function seedFor(subject: Subject): AuditEntry[] {
       fc("pod", "Port of discharge", null, "DEHAM"),
       fc("payment_terms", "Payment terms", null, "30 days after B/L"),
     ], "run_mock_7d21"),
-    entry(subject, 26 * HOUR, demoUser.id, "human", "update", null, [
+    entry(subject, 26 * HOUR, demoPerson().id, "human", "update", null, [
       fc("status", "Status", "Draft", "Confirmed"),
       { field: "unit_cost", label: "Unit cost", masked: true },
     ]),
@@ -87,7 +87,7 @@ function trail(subject: Subject): AuditEntry[] {
 /** Mock writes call this so the History drawer shows them. */
 export function recordAuditMock(subject: Subject, diffs: ChangeIn[], opts: { actor?: string; actor_type?: ActorType; summary?: string | null; action?: string } = {}) {
   const k = `${subject.type}:${subject.id}`;
-  extra.set(k, [entry(subject, 0, opts.actor ?? demoUser.id, opts.actor_type ?? "human", opts.action ?? "update", opts.summary ?? null, diffs), ...(extra.get(k) ?? [])]);
+  extra.set(k, [entry(subject, 0, opts.actor ?? demoPerson().id, opts.actor_type ?? "human", opts.action ?? "update", opts.summary ?? null, diffs), ...(extra.get(k) ?? [])]);
 }
 
 if (!hasMockOp("audit_log"))

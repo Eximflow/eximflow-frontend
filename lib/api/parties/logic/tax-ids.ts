@@ -11,7 +11,11 @@
  * Display names: screens prefer the loaded pack (`useCountryPack(code).data.tax_ids`, lib/api/me) and fall back to
  * this table; the API sends no shapes or check digits, so hints and validators live only here.
  */
+import type { TaxId, TaxIdRead } from "../types";
 import { iso7064Mod11_10, luhnValid, mod97, weightedSum, ALNUM36 } from "./checksums";
+
+/** A stored tax id as the API reads it back when nothing assessed it: the backend's defaults (unverified, no check). */
+export const unassessedTaxId = (t: TaxId): TaxIdRead => ({ ...t, status: "unverified", check: "none" });
 
 export type ChecksumStatus = "verified" | "unofficial" | "none";
 

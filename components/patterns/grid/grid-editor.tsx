@@ -467,7 +467,11 @@ export function GridEditor<R extends GridRow>({ label, columns, rows, onChange, 
     const mod = e.metaKey || e.ctrlKey;
     const k = e.key;
     const jump = mod && !e.altKey;
-    if (k === "ArrowDown" || k === "ArrowUp" || k === "ArrowLeft" || k === "ArrowRight") {
+    if (k === "ArrowDown" && e.altKey && !mod && columns[active.c]?.type === "picker") {
+      // Alt+↓ opens the product picker, as on any combobox; ↑/↓ then move through the results, Enter picks.
+      e.preventDefault();
+      startEdit(active);
+    } else if (k === "ArrowDown" || k === "ArrowUp" || k === "ArrowLeft" || k === "ArrowRight") {
       e.preventDefault();
       const dr = k === "ArrowDown" ? 1 : k === "ArrowUp" ? -1 : 0;
       const dc = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0;

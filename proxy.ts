@@ -3,11 +3,14 @@
  * - Clerk (NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY set): clerkMiddleware protects the app.
  * - Demo: the `ef_demo_subject` cookie is the session. In mock mode a visitor without one is signed in as
  *   demo_owner automatically (the whole app must be clickable with no backend); in http mode they go to /sign-in.
+ * - Production build (NEXT_PUBLIC_DEPLOY_TARGET=production, #6): always Clerk, never the demo proxy. The build is
+ *   refused without a live Clerk key, so a missing key here can only fail closed (Clerk errors, nobody signed in).
  */
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { CLERK_PUBLISHABLE_KEY, PUBLIC_PREFIXES, isPublicPath, signInUrl } from "@/lib/auth/config";
 import { DEMO_SUBJECT_COOKIE, isDemoSubject } from "@/lib/auth/demo-subjects";
+import { isProductionDeploy } from "@/lib/deploy";
 
 const mockMode = process.env.NEXT_PUBLIC_API_MODE !== "http";
 
@@ -32,7 +35,7 @@ const clerkProxy = clerkMiddleware(async (auth, req) => {
   if (!isPublic(req)) await auth.protect({ unauthenticatedUrl: new URL(signInUrl(req.nextUrl.pathname + req.nextUrl.search), req.url).toString() });
 });
 
-export default CLERK_PUBLISHABLE_KEY ? clerkProxy : demoProxy;
+export default isProductionDeploy || CLERK_PUBLISHABLE_KEY ? clerkProxy : demoProxy;
 
 export const config = {
   matcher: [

@@ -42,6 +42,9 @@ export const mockDocumentsApi: DocumentsApi = {
   generatedList: (filters, opts = {}) => run(() => s.listGenerated(filters, opts.cursor, opts.limit)),
   generated: (id) => run(() => s.getGenerated(id)),
   generatedHtml: (id) => run(() => s.generatedHtml(id)),
+  // #229 out-of-date start
+  reissue: (id, body, opts) => run(() => s.reissueGenerated(id, body, opts.ifMatch, opts.idempotencyKey)),
+  // #229 out-of-date end
   exportGenerated: (id, format) => run(() => s.exportGenerated(id, format)),
   data: (id) => run(() => s.getData(id)),
   updateData: (id, body, opts) => run(() => s.updateData(id, body, opts.ifMatch)),
@@ -71,6 +74,7 @@ export const mockDocumentsApi: DocumentsApi = {
   templates: (type, opts = {}) => run(() => s.listTemplates(type, opts.cursor, opts.limit)),
   template: (id) => run(() => s.getTemplate(id)),
   builtinTemplates: () => run(s.builtinTemplates),
+  templateLayoutSchema: () => run(s.templateLayoutSchema),
   createTemplate: (body, opts = {}) => run(() => s.createTemplate(body, opts.idempotencyKey)),
   updateTemplate: (id, body, opts) => run(() => s.updateTemplate(id, body, opts.ifMatch)),
   archiveTemplate: (id, opts) => run(() => s.archiveTemplate(id, opts.ifMatch)),
@@ -89,8 +93,11 @@ export const mockDocumentsApi: DocumentsApi = {
   documentSet: (id) => run(() => s.getSet(id)),
   createDocumentSet: (body, opts = {}) => run(() => s.createSet(body, opts.idempotencyKey)),
   updateDocumentSet: (id, body, opts) => run(() => s.updateSet(id, body, opts.ifMatch)),
-  mergeDocumentSet: (id) => run(() => s.mergeSet(id)),
+  mergeDocumentSet: (id, opts = {}) => run(() => s.mergeSet(id, opts.ifMatch)),
   sendDocumentSet: (id, body, opts = {}) => run(() => s.sendSet(id, body, opts.idempotencyKey)),
+  // set reissue start
+  reissueDocumentSet: (id, opts) => run(() => s.reissueSet(id, opts.ifMatch, opts.idempotencyKey)),
+  // set reissue end
   archiveDocumentSet: (id, opts) => run(() => s.archiveSet(id, opts.ifMatch)),
 
   dispatches: (shipmentId, opts = {}) => run(() => s.listDispatches(shipmentId, opts.cursor, opts.limit)),

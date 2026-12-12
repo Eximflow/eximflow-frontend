@@ -271,7 +271,12 @@
     "reading": "Reading it now. It will ask you to check what the AI wasn't sure about.",
     "typeFields": "Type its key fields on the document page.",
     "openReview": "Review",
-    "open": "Open"
+    "open": "Open",
+    "source": {
+      "label": "Where the file comes from",
+      "upload": "Upload",
+      "drive": "From drive"
+    }
   },
   "requirements": {
     "problems": {
@@ -368,7 +373,58 @@
       "channels": {
         "email": "Email",
         "portal": "Customer portal link"
-      }
+      },
+      "staleMerge": "Changed since the last merge - merge again",
+      "sendTo": "Send set to {recipient}",
+      "sendNeedsMerge": "Merge the set first. Send is available once it is merged.",
+      "sendResultTitle": "Send result",
+      "sendResultRecipient": "Recipient: {recipient}",
+      "sendResultStatus": "Status: {status}",
+      "sendResultClose": "Done",
+      "recipientUnknown": "the recipient",
+      "contactsRequired": "Pick at least one contact to send to.",
+      "firstContactTitle": "First message to these contacts",
+      "firstContactBody": "EximFlow hasn't written to them before. Check the addresses are right, then send.",
+      "firstContactConfirm": "Send anyway"
+    },
+    "errors": {
+      "set_document_foreign": "One of these documents belongs to a different shipment. Remove it and try again.",
+      "set_item_duplicate": "A document is in the set twice. Keep it once.",
+      "set_not_merged": "Merge the set into one PDF before sending it.",
+      "set_has_drafts": "Bank presentations need final documents. Finalise: {list}.",
+      "set_item_outdated": "A newer version exists for: {list}. Update the set, then merge again.",
+      "set_item_not_pdf": "These documents aren't PDFs, so they can't be merged: {list}.",
+      "set_document_cost_bearing": "Documents that show supplier costs can't go in a set.",
+      "set_archived": "This set is archived. Restore it before changing, merging or sending it.",
+      "set_merge_failed": "The PDF couldn't be put together. Try again.",
+      "pdf_unavailable": "The PDF service isn't available right now. Try again in a moment.",
+      "channel_unavailable": "That way of sending isn't available yet. Send by email.",
+      "set_sent": "This set was sent for approval. Make a new set to change it.",
+      "someDocuments": "some documents"
+    },
+    "sendState": {
+      "scheduled": "Scheduled for {recipient}. Nothing has left yet.",
+      "queued": "Queued for {recipient}. It leaves when the outbox sends it.",
+      "sending": "Sending to {recipient} now.",
+      "sent": "Sent to {recipient}.",
+      "failed": "Couldn't send to {recipient}: {error}",
+      "cancelled": "Cancelled. Nothing was sent to {recipient}.",
+      "failedNoReason": "the outbox reported an error"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# document in this set is out of date.} other {# documents in this set are out of date.}}",
+      "action": "Reissue out-of-date documents",
+      "title": "Reissue out-of-date documents",
+      "body": "{count, plural, one {# document will be redrafted from today's data. Your manual changes to it are not carried over. The set goes back to draft.} other {# documents will be redrafted from today's data. Your manual changes to them are not carried over. The set goes back to draft.}}",
+      "listLabel": "Documents to redraft",
+      "notSent": "Nothing is sent by this action.",
+      "confirm": "Reissue documents",
+      "done": "{count, plural, one {Redrafted # document} other {Redrafted # documents}}",
+      "newDraft": "New draft: finalise before merging",
+      "nothing": "Nothing in this set is out of date",
+      "itemFailed": "{item} wasn't redrafted: {reason}",
+      "stale": "This set changed since you opened it. Reload to see the latest.",
+      "unchanged": "Nothing changed in these documents since they were issued, so there is nothing to redraft"
     }
   },
   "courier": {
@@ -532,6 +588,23 @@
       "quotation": "Open the quotation",
       "purchase_order": "Open the purchase order"
     },
+    "purpose": {
+      "label": "Purpose",
+      "placeholder": "Choose what the letter is for",
+      "hint": "Each purpose is kept as its own letter.",
+      "options": {
+        "bill_submission": "Bill submission",
+        "irm_realisation": "IRM realisation",
+        "edpms_closure": "EDPMS closure"
+      }
+    },
+    "fix": {
+      "parties": "Open the shipment's parties",
+      "cargo": "Open the shipment's cargo",
+      "customs": "Open the shipment's customs",
+      "irm": "Open inward remittances",
+      "dg": "Open the dangerous goods declaration"
+    },
     "preview": "Preview",
     "previewLabel": "Preview of the draft",
     "previewEmpty": "Choose the record to see the draft.",
@@ -661,6 +734,15 @@
       "delivered": "Marked delivered",
       "returned": "Marked returned",
       "prepared": "Marked prepared"
+    },
+    "contentsRequired": "Add at least one document or line to the dispatch.",
+    "errors": {
+      "dispatch_document_foreign": "One of these documents belongs to a different shipment.",
+      "dispatch_set_foreign": "That document set belongs to a different shipment.",
+      "courier_name_required": "Give the courier's name.",
+      "dispatch_transition_invalid": "A dispatch that is {current} can't become {target}. It moves forward one step at a time.",
+      "dispatch_archived": "This dispatch is archived.",
+      "dispatch_dates_invalid": "Those dates don't fit: sent before delivered, neither in the future."
     }
   },
   "strip": {
@@ -947,12 +1029,23 @@
     "state": {
       "match": "Agrees",
       "missing": "Missing",
-      "mismatch": "Differs"
+      "mismatch": "Differs",
+      "info": "Check"
     },
     "sources": {
       "master": "Your records",
       "lc": "Letter of credit"
-    }
+    },
+    "rules": {
+      "tenant": "Your check rules",
+      "starter": "Starter rules"
+    },
+    "asOf": "As of {date}",
+    "unrecorded": "{count, plural, one {# finding not recorded yet} other {# findings not recorded yet}}: run the check to decide them.",
+    "notRecorded": "Run the check to decide it.",
+    "notReceived": "Not received yet",
+    "empty": "No documents to compare yet.",
+    "noReference": "No document to compare with."
   },
   "templates": {
     "title": "Document templates",
@@ -1051,8 +1144,17 @@
       "byHand": "This template is written by hand: change its wording in the source below, or lay it out with blocks.",
       "edited": "The source was edited by hand after the designer saved it: change it below, or reopen the layout.",
       "standard": "This template is the EximFlow standard layout: change its wording in the source below, or lay it out with blocks.",
-      "empty": "Write the template below, or lay the page out with blocks."
-    }
+      "empty": "Write the template below, or lay the page out with blocks.",
+      "legacy": "This template was laid out in the earlier designer. Open it in the designer to convert it to a designer template."
+    },
+    "checkedByPreview": "This template uses features the editor can’t check here. The preview below shows the result.",
+    "designed": "Designed",
+    "handEdit": {
+      "title": "Replace the designed layout with your edits?",
+      "body": "This template was laid out in the designer. Saving a hand-written source discards that layout, and the designer will offer to start again from the standard blocks.",
+      "confirm": "Save and discard the layout"
+    },
+    "sourceChangedElsewhere": "This template was changed elsewhere after you opened it. Your edits to the source are kept; saving may ask you to reload first."
   },
   "variants": {
     "title": "Buyer variants",
@@ -1105,7 +1207,16 @@
     "archived": "Removed {party}'s settings",
     "printsIn": "Prints in {language}",
     "preview": "Preview in the buyer's language",
-    "previewNote": "Sample data; the buyer's own documents use their records."
+    "previewNote": "Sample data; the buyer's own documents use their records.",
+    "helper": "Documents generated for this buyer follow these choices unless you pick a template or language when generating.",
+    "errors": {
+      "language_unavailable": "Documents can't print in {language} yet. Available: {available}.",
+      "language_unavailableNone": "Documents can't print in {language} yet.",
+      "variant_party_invalid": "Choose a customer or consignee",
+      "variant_exists": "This buyer already has a variant for this document",
+      "variant_wording_invalid": "Remove '{{' or '{%' from the wording",
+      "variant_template_mismatch": "Choose a template for the same document type"
+    }
   },
   "designer": {
     "title": "{type} · designer",
@@ -1286,7 +1397,8 @@
       "gross": "gross weight",
       "containers": "container numbers",
       "incoterm": "delivery terms",
-      "payment": "payment terms"
+      "payment": "payment terms",
+      "discount": "discount"
     },
     "sketch": {
       "nothing": "Nothing ticked",
@@ -1314,6 +1426,491 @@
       "keepSource": "Keep the source and go back",
       "footnote": "Nothing changes until you save. Template settings keep the source editor for wording the designer can't express."
     },
-    "saveShort": "Save"
+    "saveShort": "Save",
+    "convert": {
+      "note": "This template was saved with the earlier designer, with its layout stored inside the source. Convert it to a designer template to keep the layout as data.",
+      "action": "Convert to a designer template"
+    },
+    "unknown": {
+      "badge": "No longer available",
+      "hint": "EximFlow no longer prints this value. It is removed when you save.",
+      "status": "{count, plural, one {# value is no longer available and will be removed} other {# values are no longer available and will be removed}} when you save",
+      "confirmTitle": "Remove values that are no longer available?",
+      "confirmBody": "These values can't be printed any more and are removed from the layout when you save: {names}.",
+      "confirm": "Remove and save"
+    }
+  },
+  "origin": {
+    "title": "Certificates of origin",
+    "add": "Add certificate of origin",
+    "empty": "No certificates of origin yet.",
+    "emptyHint": "Record one when the buyer or the bank asks for proof of where the goods come from.",
+    "kind": {
+      "non_preferential": "Non-preferential",
+      "preferential": "Preferential"
+    },
+    "status": {
+      "draft": "Draft",
+      "applied": "Applied",
+      "issued": "Issued",
+      "rejected": "Rejected",
+      "cancelled": "Cancelled"
+    },
+    "row": {
+      "appliedOn": "Applied {date}",
+      "ref": "Ref {ref}",
+      "number": "No. {number}",
+      "issuedOn": "{date}",
+      "open": "Open {form}"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "markApplied": "Mark applied",
+      "recordIssued": "Record issued",
+      "reject": "Reject",
+      "cancel": "Cancel certificate"
+    },
+    "drawer": {
+      "titleNew": "New certificate of origin",
+      "title": "Certificate of origin",
+      "descriptionNew": "Say what it certifies, which form it is on and which lines it covers.",
+      "descriptionLocked": "This certificate is issued. It can't be changed.",
+      "descriptionReadOnly": "This certificate can't be edited any more.",
+      "close": "Close",
+      "save": "Save certificate",
+      "create": "Create certificate",
+      "saved": "Certificate saved",
+      "created": "Certificate created",
+      "transitioned": "Certificate moved to {status}"
+    },
+    "fields": {
+      "kind": "What it certifies",
+      "form": "Form",
+      "formPlaceholder": "Choose a form",
+      "formName": "Form name",
+      "formNameHint": "Your country pack lists no forms for this route. Type the form as the issuing body names it.",
+      "toVerify": "To verify",
+      "agreement": "Agreement",
+      "agreementHint": "The trade agreement the buyer claims duty relief under.",
+      "issuingBody": "Issuing body",
+      "issuingBodyPlaceholder": "Search certifying bodies",
+      "issuingBodyEmpty": "No certifying body found. Add one in Parties with the role Certifying body.",
+      "lines": "Lines covered",
+      "linesEmpty": "This shipment has no cargo lines yet.",
+      "lineOrigin": "Origin",
+      "lineCriterion": "Criterion",
+      "lineSelect": "Include line {no}",
+      "appliedOn": "Applied on",
+      "applicationRef": "Application reference",
+      "certificateNo": "Certificate number",
+      "issuedOn": "Issued on",
+      "file": "Issued certificate (file)",
+      "fileHint": "PDF or image of the stamped certificate.",
+      "reason": "Reason"
+    },
+    "detail": {
+      "number": "Number",
+      "issuedOn": "Issued on",
+      "appliedOn": "Applied on",
+      "reference": "Application reference",
+      "reason": "Reason",
+      "file": "Issued certificate",
+      "openFile": "Open the certificate file",
+      "noFile": "No file uploaded"
+    },
+    "transition": {
+      "applied": "Mark applied",
+      "issued": "Record issued",
+      "rejected": "Reject",
+      "cancelled": "Cancel certificate",
+      "confirm": "Confirm",
+      "back": "Back"
+    },
+    "problems": {
+      "form": "Choose or type the form.",
+      "lines": "Include at least one line.",
+      "agreement": "A preferential certificate needs its agreement.",
+      "date": "Enter a date.",
+      "number": "Enter the certificate number.",
+      "reason": "Say why."
+    },
+    "errors": {
+      "agreement_required": "A preferential certificate needs its agreement.",
+      "criterion_on_non_preferential": "Criterion applies to preferential certificates only. Clear it or switch the kind.",
+      "certificate_line_foreign": "One of the lines is not on this shipment. Reload and pick the lines again.",
+      "issuing_body_invalid": "That party can't issue certificates. Pick a certifying body.",
+      "form_unknown": "That form is not in the country pack. Pick one from the list.",
+      "certificate_transition_invalid": "That step is not available from the certificate's current status. Reload to see where it stands.",
+      "certificate_issued_locked": "An issued certificate can't be changed.",
+      "certificate_not_draft": "Form, agreement, issuing body and lines can only change while the certificate is a draft.",
+      "certificate_cancelled": "A cancelled certificate can't be changed.",
+      "agreement_on_non_preferential": "Agreement applies to preferential certificates only. Clear it or switch the kind.",
+      "origin_country_required": "Every line needs its country of origin.",
+      "issued_before_applied": "The issue date can't be before the application date.",
+      "exporting_country_required": "The shipment has no exporting country. Set it on the shipment first.",
+      "origin_criterion_unknown": "That criterion is not on this form. Pick one from the list.",
+      "origin_criterion_required": "Every line of a statement on origin needs its origin criterion.",
+      "rex_number_required": "Add the company's REX number before making a statement on origin."
+    },
+    "preferential": {
+      "statementGroup": "Statement on origin (REX)",
+      "printsOnInvoice": "Prints on the commercial invoice",
+      "draftInvoice": "Draft commercial invoice",
+      "draftCertificate": "Draft certificate",
+      "leaveForWorksheet": "Leave for the origin worksheet",
+      "chooseCriterion": "Choose a criterion",
+      "worksheetLink": "Origin worksheet",
+      "criterionAllowed": "Use one of: {allowed}",
+      "criterionRequired": "Choose the origin criterion for this line.",
+      "addRex": "Add the REX number",
+      "changed": "Someone else changed this certificate. Reload to see the latest version.",
+      "reload": "Reload certificate",
+      "hsHeading": "HS heading",
+      "criterionLine": "Criterion (line {no})"
+    }
+  },
+  "signatures": {
+    "title": "Digital signatures",
+    "loading": "Checking the signatures…",
+    "empty": "No digital signatures in this file.",
+    "noAccess": "You don't have access to this document's signatures.",
+    "unknownSigner": "Unknown signer",
+    "wholeDocument": "Whole document",
+    "partOfDocument": "Part of the document",
+    "state": {
+      "ok": "Valid",
+      "warn": "Check",
+      "block": "Not valid"
+    },
+    "revocationNotChecked": "Revocation not checked",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Changed after signing",
+      "signature_invalid": "The signature doesn't match the file",
+      "not_whole_document": "Doesn't cover the whole document",
+      "illegal_modifications": "Changed after signing in a way that isn't allowed",
+      "certificate_not_valid_at_signing_time": "The certificate wasn't valid when this was signed",
+      "chain_not_verified": "Certificate chain not verified",
+      "revocation_not_checked": "Revocation not checked",
+      "signature_unreadable": "The signature can't be read"
+    },
+    "sign": {
+      "option": "Sign digitally as {name}",
+      "signatory": "Sign as",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Commercial invoice",
+      "hint": "The finalised PDF is signed with {name}'s certificate and becomes the next version.",
+      "done": "{title} finalised and signed"
+    },
+    "errors": {
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This signatory's certificate has expired.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    }
+  },
+  "legalisation": {
+    "title": "Legalisation",
+    "description": "Stamps and attestations a buyer's country asks for before it accepts the documents.",
+    "start": "Start legalisation",
+    "empty": "No legalisation yet",
+    "emptyBody": "Start a job when the buyer's country needs documents stamped by a chamber, ministry or embassy.",
+    "jobTitle": "Legalisation · {country}",
+    "jobTitleNone": "Legalisation",
+    "open": "Open {name}",
+    "documentsCount": "{count, plural, one {# document} other {# documents}}",
+    "stepsProgress": "{done} of {total} steps done",
+    "neededBy": "Needed by {date}",
+    "neededIn": "{days, plural, =0 {today} one {in # day} other {in # days}}",
+    "overdue": "{days, plural, one {# day overdue} other {# days overdue}}",
+    "feesTotal": "Fees paid: {amount}",
+    "status": {
+      "pending": "Pending",
+      "in_progress": "In progress",
+      "done": "Done",
+      "blocked": "Blocked"
+    },
+    "stepStatus": {
+      "pending": "Pending",
+      "submitted": "Submitted",
+      "done": "Done",
+      "rejected": "Rejected"
+    },
+    "kind": {
+      "chamber_of_commerce": "Chamber of commerce",
+      "ministry_of_foreign_affairs": "Foreign ministry",
+      "embassy": "Embassy",
+      "consulate": "Consulate",
+      "apostille": "Apostille",
+      "notary": "Notary",
+      "other": "Other"
+    },
+    "drawer": {
+      "createTitle": "Start legalisation",
+      "createDescription": "Choose the documents. The steps are filled in from the buyer's rules; you can change them before the first one starts.",
+      "close": "Close",
+      "cancel": "Cancel",
+      "create": "Start",
+      "readOnly": "You can view this job but not change it."
+    },
+    "fields": {
+      "documents": "Documents to legalise",
+      "documentsEmpty": "This shipment has no documents yet. Add them in the list above first.",
+      "destination": "Destination country",
+      "destinationHint": "Leave empty to use the shipment's destination.",
+      "neededBy": "Needed by",
+      "note": "Note"
+    },
+    "details": {
+      "title": "Details",
+      "save": "Save details",
+      "saved": "Details saved."
+    },
+    "steps": {
+      "title": "Steps",
+      "hint": "Steps go in order. Only the next one can be recorded.",
+      "locked": "The list can't change once a step has started.",
+      "add": "Add a step",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "remove": "Remove {name}",
+      "kindLabel": "Step {number}",
+      "save": "Save steps",
+      "saved": "Steps saved.",
+      "reset": "Discard changes",
+      "saveFirst": "Save the step changes before recording progress.",
+      "none": "No steps yet.",
+      "required": "The buyer has no rule for these documents. Add the steps yourself."
+    },
+    "step": {
+      "submit": "Mark submitted",
+      "done": "Mark done",
+      "reject": "Reject",
+      "resubmit": "Submit again",
+      "doneOn": "Date done",
+      "reference": "Reference",
+      "fee": "Fee",
+      "feeHint": "Optional",
+      "reason": "Why was it rejected?",
+      "confirmDone": "Save as done",
+      "confirmReject": "Record rejection",
+      "cancel": "Cancel",
+      "submittedOn": "Submitted {date}",
+      "doneOnText": "Done {date}",
+      "rejectedBecause": "Rejected: {reason}",
+      "recorded": "Step recorded.",
+      "next": "Next"
+    },
+    "validation": {
+      "pickDocuments": "Choose at least one document.",
+      "doneOnRequired": "Enter the date it was done.",
+      "doneOnFuture": "The date can't be in the future.",
+      "feeNumber": "Enter the fee as a number.",
+      "reasonRequired": "Say why it was rejected."
+    },
+    "errors": {
+      "legalisation_document_foreign": "One of these documents isn't on this shipment.",
+      "step_transition_invalid": "That step can't move that way. Steps go in order: finish the one before first.",
+      "steps_locked": "The steps can't change once one has started.",
+      "reason_required": "Say why it was rejected.",
+      "conflict": "Someone changed this job after you opened it. Reload to see their changes.",
+      "reload": "Reload",
+      "legalisation_steps_required": "None of these documents has a legalisation rule on the buyer, so add the steps yourself.",
+      "step_dates_invalid": "The dates don't fit the step's status, or it finished before it was submitted.",
+      "legalisation_fee": "That fee has more decimals than the currency allows.",
+      "fee_precision": "That fee has more decimals than the currency allows.",
+      "step_out_of_order": "Finish the previous step before submitting this one.",
+      "step_reopen_blocked": "Reopen the later steps first: one of them has already started."
+    },
+    "started": "Legalisation started.",
+    "notFound": "This legalisation job is no longer on the shipment."
+  },
+  "errors": {
+    "forwarder_required": "This shipment has neither a forwarder nor a booked carrier. Add one on the shipment's parties, then draft the letter again.",
+    "unvalued_lines": "A line has no amount, so this document can't be drafted. Enter an amount on every line, then draft it again.",
+    "packing_material_required": "The shipment's packing material isn't set. Set it on the shipment's parties (wood treated to ISPM 15, or no wood), then draft the declaration again.",
+    "dangerous_goods_present": "A line on this shipment carries dangerous goods data, so a non-hazardous cargo declaration can't be drafted. Draft the dangerous goods declaration instead.",
+    "customs_broker_required": "This shipment has no customs broker. Add one on the shipment's parties, then draft the letter of authority again.",
+    "shipping_bill_required": "This shipment has no shipping bill number yet. Enter it on the customs tab, then draft the letter again.",
+    "no_remittance_allocated": "No inward remittance is allocated to this shipment yet. Allocate an inward remittance to it, then draft the letter again.",
+    "doc_type_not_offered": "This document is offered only for companies in some countries, and yours isn't one of them.",
+    "purpose_required": "Choose what the letter is for.",
+    "purpose_unknown": "That purpose isn't available. Choose one from the list.",
+    "purpose_not_supported": "This document has no purpose. Choose another document type or reload the page."
+  },
+  "outOfDate": {
+    "badge": "Out of date",
+    "filter": "Out of date",
+    "empty": {
+      "title": "No out-of-date documents",
+      "body": "Issued documents whose data changed after they were issued show up here."
+    },
+    "showAll": "Show all documents",
+    "title": "The data behind this document changed after it was issued.",
+    "changed": "Changed:",
+    "more": "+{count} more",
+    "fewer": "Show fewer",
+    "checked": "Checked {when}",
+    "reissue": "Reissue",
+    "reload": "Reload",
+    "drafted": "New version drafted",
+    "dismiss": "Dismiss",
+    "dropped": "Not carried over: {fields}.",
+    "droppedHint": "Re-apply any that still matter.",
+    "line": "Line {n}",
+    "lineField": "Line {n} · {field}",
+    "dialog": {
+      "title": "Reissue {title}",
+      "body": "Drafts a new version from today's data. Your manual changes to this version are not carried over.",
+      "date": "Document date",
+      "confirm": "Reissue"
+    },
+    "errors": {
+      "stale": "This document changed since you opened it. Reload to see the latest.",
+      "document_not_issued": "Only an issued document can be reissued. Finalise this draft instead.",
+      "document_superseded": "A newer version of this document exists. Open the latest one.",
+      "reissue_not_supported": "This type of document can't be reissued.",
+      "forwarder_required": "Choose a forwarder on the shipment first, then reissue.",
+      "reissue_unchanged": "Nothing has changed since this document was issued, so there is nothing to reissue."
+    },
+    "fields": {
+      "consignee_lines": "consignee",
+      "notify_lines": "notify party",
+      "buyer": "buyer",
+      "name": "name",
+      "address": "address",
+      "country": "country",
+      "lines": "lines",
+      "quantity": "quantity",
+      "unit": "unit",
+      "description": "description",
+      "hs_code": "HS code",
+      "marks": "marks",
+      "packages_count": "packages",
+      "gross_weight": "gross weight",
+      "net_weight": "net weight",
+      "unit_price": "unit price",
+      "customer_po_number": "buyer's PO number",
+      "customer_po_date": "buyer's PO date",
+      "incoterm": "Incoterm",
+      "incoterm_place": "Incoterm place",
+      "payment_terms": "payment terms",
+      "payment_method": "payment method",
+      "pol_name": "port of loading",
+      "pod_name": "port of discharge",
+      "origin_country": "country of origin",
+      "destination_country": "destination country",
+      "mode": "transport mode",
+      "goods_description": "goods description",
+      "vessel_name": "vessel",
+      "booking": "booking",
+      "containers": "containers",
+      "seller": "seller",
+      "currency": "currency",
+      "pol": "port of loading",
+      "pod": "port of discharge",
+      "place_of_receipt": "place of receipt",
+      "place_of_delivery": "place of delivery",
+      "totals": "totals",
+      "amount": "amount",
+      "bank": "bank details",
+      "signatory": "signatory",
+      "lc": "letter of credit",
+      "packages": "packages",
+      "packing": "packing",
+      "invoice_number": "invoice number",
+      "invoice_date": "invoice date",
+      "pi_number": "proforma invoice number",
+      "pi_date": "proforma invoice date",
+      "shipment_ref": "shipment reference",
+      "latest_ship_date": "latest shipment date",
+      "doc_date": "document date",
+      "line1": "address line 1",
+      "line2": "address line 2",
+      "city": "city",
+      "region": "state or region",
+      "postal_code": "postal code",
+      "tax_ids": "tax IDs",
+      "etd": "estimated departure",
+      "eta": "estimated arrival",
+      "voyage_no": "voyage number",
+      "carrier": "carrier",
+      "forwarder": "forwarder",
+      "number": "number",
+      "seals": "seals",
+      "size_type": "size and type"
+    },
+    "checkFailed": {
+      "title": "Couldn't check which documents are out of date",
+      "body": "Try again in a moment."
+    }
+  },
+  "fromSample": {
+    "button": "Create from a sample",
+    "manual": "Copy a standard template and edit it in the designer.",
+    "title": "Create a template from a sample",
+    "description": "Upload one document in your own or your buyer's format. EximFlow drafts a template from it and leaves it switched off until you turn it on.",
+    "dropTitle": "Drop a sample here or choose a file",
+    "dropHint": "A PDF, a photo or scan, a Word file (.docx) or an Excel file (.xlsx), up to 25 MB.",
+    "language": "Language of the template",
+    "name": "Name (optional)",
+    "namePlaceholder": "For example, Al Noor Trading invoice",
+    "start": "Create template",
+    "tryAgain": "Try again",
+    "chooseAnother": "Choose another file",
+    "progress": "Progress",
+    "steps": {
+      "uploading": "Uploading",
+      "preparing": "Preparing pages",
+      "drafting": "Drafting from your sample"
+    },
+    "errors": {
+      "sample_format_unsupported": "This kind of file can't be used. Upload a PDF, a photo or scan, a Word file (.docx) or an Excel file (.xlsx).",
+      "sample_too_long": "Use a sample of 10 pages or fewer.",
+      "document_not_ready": "The file is still being prepared. Try again in a moment.",
+      "draft_failed": "We couldn't draft a template from this sample. Try a clearer copy, or start from a standard template.",
+      "draft_deferred": "Drafting isn't available right now. Nothing was saved; try again in a few minutes.",
+      "not_found": "The uploaded file is no longer available. Upload it again.",
+      "render_failed": "This file couldn't be opened. Try another copy."
+    },
+    "panel": {
+      "title": "Values we couldn't place",
+      "count": "{count, plural, one {# value to map} other {# values to map}}",
+      "empty": "Every value in your sample found a field",
+      "loadError": "The list of values we couldn't place isn't available. You can still edit the template.",
+      "page": "Page {page}",
+      "cell": "Cell {cell}",
+      "reasons": {
+        "no_field": "No matching field",
+        "key_not_allowed": "Field not allowed in that block",
+        "text_too_long": "Too long for a label"
+      },
+      "add": "Add as field",
+      "leaveOut": "Leave out",
+      "hidden": "Hidden for now",
+      "showAgain": "Show again",
+      "block": "Block",
+      "field": "Field",
+      "confirm": "Add",
+      "cancel": "Cancel",
+      "added": "Added to {block}",
+      "noKeys": "No other field fits this block",
+      "hint": "Hidden values come back when you reload. Nothing here is saved until you save the template."
+    },
+    "banner": {
+      "title": "Drafted from your sample · Off",
+      "body": "Check it, map what is left, then turn it on. Nothing is published until you do."
+    },
+    "publish": {
+      "turnOn": "Turn on",
+      "makeDefault": "Make it the default for {language}",
+      "saveVariant": "Save as buyer variant",
+      "saveFirst": "Save your changes first",
+      "turnedOn": "{name} is on",
+      "conflict": "Changed by someone else — reload",
+      "reload": "Reload"
+    }
   }
 }

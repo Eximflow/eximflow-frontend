@@ -1,16 +1,21 @@
 "use client";
 
-/** TanStack Query hooks for purchase orders (PO-01…PO-04) and supplier advances (PO-05). */
+/** TanStack Query hooks for purchase orders (PO-01…PO-04) and supplier advances and payments (PO-05). */
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { getApiMode } from "@/lib/api/core/config";
+import { callOp } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
+import { PICKER_PARTIES } from "@/lib/api/reference/fixtures";
 import { productKeys } from "@/lib/api/products";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingApi, purchasingKeys } from "./index";
+import { demandApi, demandKeys, type DemandComponent, type DemandPage, type DemandPurchaseOrderCreate, type DemandPurchaseOrderResult, type DemandQuery, type DemandRow, type SalesOrderProcurement } from "./demand";
 import { STATUS_LABEL } from "./logic";
 import type { PurchaseOrderBoardParams, PurchaseOrderListParams } from "./api";
 import type {
   OutgoingPayment,
   OutgoingPaymentCreate,
+  OutgoingPaymentUpdate,
   PurchaseOrderBoard,
   PurchaseOrderCreate,
   PurchaseOrderDetail,
@@ -136,37 +141,90 @@ export function useSupplierPayments(purchaseOrderId: string | null | undefined, 
   });
 }
 
+/** "Save draft" (`record: false`) or "Record payment" (`record: true`) for this order. */
 export function useCreateSupplierPayment(purchaseOrderId: string) {
   return useOptimisticMutation<OutgoingPayment, Omit<OutgoingPaymentCreate, "purchase_order_id">>({
     mutationFn: (body, idempotencyKey) => purchasingApi().createPayment({ ...body, purchase_order_id: purchaseOrderId }, { idempotencyKey }),
-    invalidate: () => [purchasingKeys.payments(purchaseOrderId), ["approvals"]],
-  });
-}
-
-export function useDecideSupplierPayment(purchaseOrderId: string) {
-  return useOptimisticMutation<OutgoingPayment, { id: string; decision: "approve" | "reject"; reason?: string | null }>({
-    mutationFn: ({ id, decision, reason }) => purchasingApi().decidePayment(id, decision, reason),
-    optimistic: ({ id, decision }) => [
-      { key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: decision === "approve" ? "approved" : "rejected" } : p)) },
-    ],
-    invalidate: () => [purchasingKeys.payments(purchaseOrderId), ["approvals"]],
-  });
-}
-
-export function useMarkSupplierPaymentPaid(purchaseOrderId: string) {
-  return useOptimisticMutation<OutgoingPayment, { id: string; paid_on: string; reference: string; version: number }>({
-    mutationFn: ({ id, paid_on, reference, version }) => purchasingApi().markPaymentPaid(id, { paid_on, reference }, version),
-    optimistic: ({ id, paid_on, reference }) => [
-      { key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "paid", paid_on, reference } : p)) },
-    ],
     invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
   });
 }
 
+/** Edit a draft (If-Match). */
+export function useUpdateSupplierPayment(purchaseOrderId: string) {
+  return useOptimisticMutation<OutgoingPayment, { id: string; body: OutgoingPaymentUpdate; version: number }>({
+    mutationFn: ({ id, body, version }) => purchasingApi().updatePayment(id, body, version),
+    invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
+  });
+}
+
+/** Record a draft (`recorded`). */
+export function useRecordSupplierPayment(purchaseOrderId: string) {
+  return useOptimisticMutation<OutgoingPayment, { id: string; version: number }>({
+    mutationFn: ({ id, version }) => purchasingApi().transitionPayment(id, { to: "recorded" }, version),
+    optimistic: ({ id }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "recorded", status_label: "Recorded" } : p)) }],
+    invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
+  });
+}
+
+/** Cancel with a reason (`cancelled`). */
 export function useCancelSupplierPayment(purchaseOrderId: string) {
   return useOptimisticMutation<OutgoingPayment, { id: string; reason: string; version: number }>({
-    mutationFn: ({ id, reason, version }) => purchasingApi().cancelPayment(id, reason, version),
-    optimistic: ({ id }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "cancelled" } : p)) }],
-    invalidate: () => [purchasingKeys.payments(purchaseOrderId), ["approvals"]],
+    mutationFn: ({ id, reason, version }) => purchasingApi().transitionPayment(id, { to: "cancelled", reason }, version),
+    optimistic: ({ id, reason }) => [{ key: purchasingKeys.payments(purchaseOrderId), apply: (old) => (old as OutgoingPayment[]).map((p) => (p.id === id ? { ...p, status: "cancelled", status_label: "Cancelled", cancel_reason: reason } : p)) }],
+    invalidate: () => [purchasingKeys.payments(purchaseOrderId)],
+  });
+}
+
+/* ---------------- PO-01 open demand (FE #242) ---------------- */
+
+/** Open component demand, one page of components at a time (`next_cursor`). */
+export function useOpenDemand(query: DemandQuery = {}, options: { enabled?: boolean } = {}) {
+  return useCursorList<DemandComponent, DemandPage>({
+    queryKey: demandKeys.list(query),
+    fetchPage: (cursor, signal) => demandApi().page({ ...query, cursor }, signal),
+    enabled: options.enabled,
+  });
+}
+
+/** A sales order's component rows and procurement coverage (SO-07). */
+export function useSalesOrderProcurement(salesOrderId: string | null | undefined) {
+  return useQuery<SalesOrderProcurement>({
+    queryKey: demandKeys.procurement(salesOrderId ?? ""),
+    queryFn: ({ signal }) => demandApi().procurement(salesOrderId!, signal),
+    enabled: !!salesOrderId,
+    retry: false,
+  });
+}
+
+/** Suggestions aren't stored: every write refetches demand, coverage, the PO lists and the sales order. */
+const demandInvalidate = () => [demandKeys.all, demandKeys.procurementAll, purchasingKeys.all, demandKeys.salesOrders];
+
+/** Raise one draft purchase order for the selected rows. The Idempotency-Key is kept until it succeeds. */
+export function useRaiseDemandPo() {
+  return useOptimisticMutation<DemandPurchaseOrderResult, DemandPurchaseOrderCreate>({
+    mutationFn: (body, idempotencyKey) => demandApi().raisePo(body, { idempotencyKey }),
+    invalidate: () => [...demandInvalidate(), productKeys.all],
+  });
+}
+
+/** "Mark reviewed": clears the row's flag (no purchase order changes). */
+export function useClearDemandReview() {
+  return useOptimisticMutation<DemandRow, { id: string; note?: string | null }>({
+    mutationFn: ({ id, note }) => demandApi().clearReview(id, note),
+    invalidate: demandInvalidate,
+  });
+}
+
+/** A component's preferred supplier: its name and default currency (null when the party can't be read). */
+export function useSupplierInfo(partyId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["purchasing", "supplier-info", partyId ?? ""],
+    enabled: !!partyId,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async ({ signal }): Promise<{ name: string; currency: string | null } | null> => {
+      const p = getApiMode() === "mock" ? PICKER_PARTIES.find((x) => x.id === partyId) : await callOp("get_party", { path: { party_id: partyId! }, signal });
+      return p ? { name: p.display_name ?? p.legal_name, currency: p.default_currency ?? null } : null;
+    },
   });
 }

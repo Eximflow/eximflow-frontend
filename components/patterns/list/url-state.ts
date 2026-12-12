@@ -11,7 +11,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import type { QueryValue } from "@/lib/api/core/config";
-import { demoUser } from "@/lib/auth/session";
+import { useCurrentPerson } from "@/lib/auth/use-current-person";
 import { clausesToQuery, decodeClause, encodeClause, matchAll, type FilterClause, type FilterField } from "./filters";
 
 export type ListView = "list" | "split" | "board" | "timeline" | "calendar" | "map";
@@ -181,6 +181,7 @@ export function compareValues(x: unknown, y: unknown): number {
 }
 
 export function useListState<Row = unknown>(opts: UseListStateOptions<Row>): ListState<Row> {
+  const meId = useCurrentPerson()?.id;
   const params = useSearchParams();
   const pathname = usePathname();
   const { page, prefix = "", fields = [], quickFilters = [], sortToQuery } = opts;
@@ -220,11 +221,13 @@ export function useListState<Row = unknown>(opts: UseListStateOptions<Row>): Lis
   const apply = useCallback(
     (rows: readonly Row[], o: { search?: (row: Row) => string } = {}) => {
       const q = snap.q.trim().toLowerCase();
-      let out = rows.filter((r) => matchAll(r, clauses, fields, { me: demoUser.id }));
+      // While /me is loading a "me" clause has no person to match: nothing matches (never a fixed fallback id).
+      const needsMe = clauses.some((c) => c.values.includes("me") && fields.find((f) => f.id === c.field)?.type === "user");
+      let out = needsMe && !meId ? [] : rows.filter((r) => matchAll(r, clauses, fields, { me: meId }));
       if (q) out = out.filter((r) => (o.search ? o.search(r) : JSON.stringify(r)).toLowerCase().includes(q));
       return sortRows(out, snap.sort, fields);
     },
-    [clauses, fields, snap.q, snap.sort],
+    [clauses, fields, snap.q, snap.sort, meId],
   );
 
   const isFiltered = snap.filters.length > 0 || snap.quick.length > 0 || snap.q.trim() !== "" || snap.archived;

@@ -142,6 +142,27 @@ describe("Combobox and Select", () => {
     fireEvent.keyDown(input, { key: "Enter" });
     expect(onChange).toHaveBeenCalledWith("br", expect.objectContaining({ label: "Vale Verde" }));
   });
+  it("does not open on focus; ArrowDown and typing open it (also MultiSelect)", async () => {
+    render(<Combobox label="Buyer" value="" onChange={() => {}} options={options} />);
+    const input = screen.getByRole("combobox", { name: "Buyer" });
+    input.focus();
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    await userEvent.type(input, "v");
+    expect(screen.getAllByRole("option").length).toBeGreaterThan(0);
+  });
+  it("MultiSelect does not open on focus", () => {
+    render(<MultiSelect label="Buyers" value={[]} onChange={() => {}} options={options} />);
+    const input = screen.getByRole("combobox", { name: "Buyers" });
+    input.focus();
+    expect(screen.queryByRole("listbox")).toBeNull();
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+  });
   it("offers to create what was typed", async () => {
     const onCreate = vi.fn();
     render(<Combobox label="Buyer" value="" onChange={() => {}} options={options} create={{ label: (q) => `Add “${q}”`, onCreate }} />);

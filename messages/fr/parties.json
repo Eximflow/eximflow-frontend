@@ -12,7 +12,8 @@
     "notify_party": "Partie à notifier",
     "consignee": "Destinataire",
     "trucker": "Transporteur routier",
-    "other": "Autre"
+    "other": "Autre",
+    "agent": "Représentant commercial"
   },
   "status": {
     "active": "Actif",
@@ -291,6 +292,8 @@
     "actionsFor": "Actions pour {name}",
     "showArchived": "Afficher les archivées",
     "fromFact": "Issue d’un fait appris",
+    "draftTooLong": "Plus long que ce que le champ accepte ({max} caractères), donc non coché. Raccourcissez-le avant d’enregistrer.",
+    "draftOverLimit": "Au-dessus de la limite de {max}, donc non coché. Vérifiez-le avant d’enregistrer.",
     "hasRule": "a une règle",
     "emptyTitle": "Aucune règle documentaire",
     "emptyBody": "Ajoutez ce dont ce client a besoin, par exemple un certificat d’origine légalisé ou sa formulation sur la facture.",
@@ -436,43 +439,12 @@
     "taxClash": "Les deux enregistrements ont un {types} différent. Vérifiez lequel est correct avant de fusionner.",
     "submit": "Fusionner {from} dans {into}",
     "submitEmpty": "Fusionner",
-    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}."
-  },
-  "screening": {
-    "results": {
-      "clear": "Aucune correspondance",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance"
-    },
-    "states": {
-      "never": "Non filtré",
-      "clear": "Aucune correspondance",
-      "stale": "À filtrer à nouveau",
-      "potential_match": "Correspondance possible",
-      "match": "Correspondance : opérations bloquées"
-    },
-    "issues": {
-      "lists_required": "Choisissez les listes que vous avez consultées.",
-      "date_required": "Indiquez quand vous avez vérifié.",
-      "date_in_future": "La vérification ne peut pas être dans le futur.",
-      "note_required": "Indiquez ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers."
-    },
-    "title": "Filtrage",
-    "recordTitle": "Enregistrer un filtrage",
-    "description": "Un contrôle sanctions et parties refusées que vous avez effectué, avec ce que vous avez trouvé.",
-    "submit": "Enregistrer le filtrage",
-    "saved": "Filtrage enregistré : {result}",
-    "last": "Vérifié par {name}",
-    "never": "Pas encore filtré sur les listes de sanctions.",
-    "fields": {
-      "lists": "Listes consultées",
-      "listsHelp": "Ajoutez les listes applicables à {country} ainsi qu’à votre propre pays.",
-      "date": "Vérifié le",
-      "result": "Résultat",
-      "note": "Ce que vous avez trouvé",
-      "noteHelp": "Nécessaire pour une correspondance possible ou avérée : ce qui a été trouvé et pourquoi il s’agit ou non de ce tiers.",
-      "reference": "Référence"
-    }
+    "done": "Fusion effectuée. {contacts, plural, one {# contact transféré} other {# contacts transférés}} et {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}}.",
+    "movesTitle": "Transféré depuis {name}",
+    "noMoves": "Rien d'autre n'est transféré.",
+    "reverifyBank": "Vérifier à nouveau {count, plural, one {le compte bancaire transféré} other {les # comptes bancaires transférés}}",
+    "doneMoved": "Fusion effectuée. {records, plural, one {# enregistrement transféré} other {# enregistrements transférés}} vers {name}.",
+    "irreversible": "Une fusion est irréversible. Le doublon est archivé et ses enregistrements passent définitivement au tiers conservé."
   },
   "credit": {
     "sources": {
@@ -491,7 +463,10 @@
       "no_limit": "Aucun plafond de crédit",
       "ok": "Dans la limite",
       "near": "Proche du plafond",
-      "over": "Au-delà du plafond"
+      "over": "Au-delà du plafond",
+      "within_limit": "Dans la limite",
+      "over_limit": "Au-delà du plafond",
+      "unknown": "Impossible à calculer"
     },
     "issues": {
       "amount_positive": "Le plafond doit être supérieur à zéro.",
@@ -530,7 +505,17 @@
     },
     "editTitle": "Modifier le plafond de crédit",
     "editDescription": "Corrigez les informations du plafond, ou mettez-y fin avec une date.",
-    "editLabel": "Modifier le plafond de {amount}"
+    "editLabel": "Modifier le plafond de {amount}",
+    "asOf": "Au",
+    "shippedNotInvoiced": "Expédié, non facturé",
+    "unconvertedTitle": "Non compté dans le total",
+    "unconvertedBody": "Il n'y a pas de taux de change pour {amounts} : ce montant n'est pas ajouté à l'exposition.",
+    "archive": "Archiver",
+    "archived": "Plafond de crédit archivé",
+    "archiveLabel": "Archiver le plafond de {amount}",
+    "archiveTitle": "Archiver ce plafond de crédit ?",
+    "archiveBody": "Le plafond de {amount} ne compte plus pour ce tiers.",
+    "overlap": "Ce tiers a déjà un plafond en vigueur de la même source pour ces dates. Terminez d'abord le plafond actuel en lui donnant une date de fin, puis définissez le nouveau."
   },
   "list": {
     "title": "Tiers",
@@ -690,7 +675,6 @@
     "history": "Historique",
     "historyOf": "Historique de {name}",
     "merge": "Fusionner avec un doublon…",
-    "recordScreening": "Enregistrer un filtrage",
     "inactiveBanner": "Inactif : conservé pour les enregistrements passés et toujours modifiable, mais non proposé sur les nouveaux devis et commandes.",
     "comments": "Commentaires",
     "askPurser": "Demander à Purser à propos de ce tiers"
@@ -714,7 +698,8 @@
     "money": "Argent",
     "files": "Fichiers",
     "messages": "Messages",
-    "history": "Historique"
+    "history": "Historique",
+    "commission": "Commission"
   },
   "overview": {
     "attention": "À traiter",
@@ -850,5 +835,86 @@
   },
   "history": {
     "description": "Chaque modification du tiers, de ses contacts, adresses, comptes bancaires et règles documentaires, et qui l’a faite."
+  },
+  "commission": {
+    "title": "Accords de commission",
+    "description": "Ce que ce représentant gagne sur les commandes qu'il apporte. L'accord correspondant est choisi lorsque vous l'associez à une commande client.",
+    "add": "Ajouter un accord",
+    "emptyTitle": "Aucun accord pour l'instant",
+    "emptyBody": "Ajoutez les conditions convenues avec ce représentant pour calculer la commission sur ses commandes.",
+    "scopeAll": "Tous les acheteurs et pays",
+    "scopeBuyers": "{count, plural, one {# acheteur} other {# acheteurs}}",
+    "buyerFallback": "Acheteur",
+    "hiddenNote": "Les taux et montants sont masqués pour votre rôle : vous ne pouvez ni ajouter ni modifier d'accords.",
+    "basis": {
+      "fob_value": "% de la valeur FOB",
+      "invoice_value": "% de la valeur facturée",
+      "fixed_per_unit": "Montant fixe par unité",
+      "fixed_per_order": "Montant fixe par commande"
+    },
+    "terms": {
+      "fob_value": "{value} % de la valeur FOB",
+      "invoice_value": "{value} % de la valeur facturée",
+      "fixed_per_unit": "{value} par unité",
+      "fixed_per_order": "{value} par commande"
+    },
+    "earned": {
+      "payment_received": "Quand l'acheteur paie",
+      "invoice_finalised": "Quand la facture est définitive"
+    },
+    "status": {
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "ended": "Terminé"
+    },
+    "validFrom": "à partir du {date}",
+    "validTo": "jusqu'au {date}",
+    "edit": "Modifier",
+    "editLabel": "Modifier {name}",
+    "archive": "Archiver",
+    "archiveLabel": "Archiver {name}",
+    "addTitle": "Ajouter un accord de commission",
+    "addDescription": "Les conditions convenues avec ce représentant.",
+    "editTitle": "Modifier l'accord de commission",
+    "editDescription": "Les modifications s'appliquent aux commandes associées après l'enregistrement.",
+    "save": "Enregistrer l'accord",
+    "saved": "Accord enregistré.",
+    "fields": {
+      "representative": "Représentant commercial",
+      "name": "Nom de l'accord",
+      "namePlaceholder": "GCC 2027",
+      "basis": "Base de commission",
+      "rate": "Taux",
+      "amount": "Montant",
+      "currency": "Devise",
+      "earnedOn": "Acquise",
+      "validFrom": "Valide à partir du",
+      "validTo": "Valide jusqu'au",
+      "status": "Statut",
+      "countries": "Pays de destination",
+      "countriesHelp": "Laissez vide pour tous les pays.",
+      "buyers": "Acheteurs",
+      "buyersHelp": "Laissez vide pour tous les acheteurs.",
+      "notes": "Notes"
+    },
+    "issues": {
+      "name_required": "Donnez un nom à l'accord",
+      "valid_from_required": "Choisissez la date de début",
+      "dates_order": "La date de fin précède la date de début",
+      "rate_required": "Saisissez le taux",
+      "rate_range": "Le taux doit être supérieur à 0 et au plus 100",
+      "amount_required": "Saisissez le montant",
+      "amount_range": "Le montant doit être supérieur à 0",
+      "currency_required": "Choisissez la devise",
+      "country_invalid": "Utilisez des codes pays à deux lettres"
+    },
+    "archiveTitle": "Archiver cet accord ?",
+    "archiveBody": "{name} sera archivé. Il ne peut pas l'être tant que des commandes ouvertes l'utilisent.",
+    "archiveConfirm": "Archiver l'accord",
+    "archived": "Accord archivé.",
+    "inUseTitle": "Des commandes ouvertes utilisent encore cet accord",
+    "inUseBody": "Associez d'abord ces commandes à un autre accord : {refs}.",
+    "removeCountry": "Retirer {country}",
+    "noAccess": "Vous n'avez pas accès pour modifier les conditions de commission. Demandez à un administrateur de l'espace de travail de changer votre rôle."
   }
 }

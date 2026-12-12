@@ -1,0 +1,497 @@
+{
+  "title": "設定 {name}",
+  "subtitle": "約 15 分鐘",
+  "finishLater": "稍後完成",
+  "stepsLabel": "設定步驟",
+  "stepOf": "第 {n} 步，共 {total} 步",
+  "percent": "已完成 {pct}%",
+  "optional": "選填",
+  "required": "簽發文件所需",
+  "lastStep": "一切就緒",
+  "help": "以上所有內容日後都可以在設定中更改。",
+  "loading": "載入中",
+  "back": "返回",
+  "skip": "暫時略過",
+  "continue": "繼續",
+  "cancel": "取消",
+  "stepDone": "已完成",
+  "status": {
+    "done": "已完成",
+    "skipped": "已略過",
+    "todo": "待辦"
+  },
+  "finishStep": "完成此步驟",
+  "checklistTitle": "進入系統後",
+  "requiredLeft": "簽發文件前，須先提供公司資料及銀行帳戶。",
+  "open": "開啟我的工作區",
+  "steps": {
+    "company": {
+      "short": "公司資料",
+      "title": "你的公司",
+      "body": "每份文件都會列印的資料：法定名稱、地址、本國要求的登記編號，以及金額和時間的計算方式。",
+      "needed": "請先儲存公司資料。"
+    },
+    "bank": {
+      "short": "銀行帳戶",
+      "title": "買家付款至哪裡",
+      "body": "列印於形式發票及發票上的帳戶。每種收款貨幣各加一個帳戶。",
+      "needed": "請先新增銀行帳戶。"
+    },
+    "team": {
+      "short": "團隊",
+      "title": "邀請你的團隊",
+      "body": "每位成員都會獲派一個身份，決定其可查看及審批的內容。你日後亦可再邀請。",
+      "needed": ""
+    },
+    "import": {
+      "short": "匯入數據",
+      "title": "匯入客戶及產品",
+      "body": "上載你現有的試算表。欄位會自動配對；在你確認前，不會建立任何記錄。",
+      "needed": ""
+    },
+    "connect": {
+      "short": "電郵及 WhatsApp",
+      "title": "連接貨運資料來源",
+      "body": "連接你的電郵及 WhatsApp，讓訊息自動歸入正確的貿易記錄。未經你批准，不會發送任何內容。",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "貿易路線",
+      "title": "你運送什麼，運往哪裡",
+      "body": "你的主要產品及目的地，會決定每批貨運需要哪些文件，以及要啟用哪些國家套件。",
+      "needed": ""
+    },
+    "ready": {
+      "short": "就緒",
+      "title": "你已準備就緒",
+      "body": "以下是已完成的設定。如有略過的步驟，可於設定中補回。",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "登記編號"
+    }
+  },
+  "company": {
+    "title": "公司資料",
+    "legalName": "法定名稱",
+    "legalNameHelp": "須與登記資料完全相同；會印於文件上。",
+    "name": "大家熟悉的名稱",
+    "tradeName": "商業名稱",
+    "howYouTrade": "你的經營模式",
+    "roles": {
+      "exporter": "出口商",
+      "importer": "進口商",
+      "trader": "貿易商"
+    },
+    "address": "註冊地址",
+    "country": "國家或地區",
+    "line1": "街道地址",
+    "city": "城市",
+    "postalCode": "郵政編碼",
+    "moneyTime": "金額及時間",
+    "baseCurrency": "基本貨幣",
+    "fyStart": "財政年度開始月份",
+    "timezone": "時區",
+    "badZone": "請從清單中選擇時區。",
+    "save": "儲存公司資料",
+    "saved": "公司資料已儲存",
+    "noPermission": "由擁有人及管理員填寫公司資料。你可以查閱，待他們完成後便可繼續。",
+    "preview": "列印效果",
+    "previewDoc": "形式發票",
+    "previewFy": "財政年度 {fy} · 金額以 {currency} 計",
+    "registrations": "登記編號",
+    "registrationsMeta": "{country} 套件所要求的資料。輸入時會即時核對編號。",
+    "saveRegistrations": "儲存登記編號"
+  },
+  "bank": {
+    "added": "{count, plural, other {已新增 # 個帳戶}}",
+    "default": "預設",
+    "another": "新增另一種貨幣",
+    "formTitle": "銀行帳戶",
+    "formMeta": "某種貨幣的第一個帳戶會自動成為該貨幣的預設帳戶。",
+    "save": "新增銀行帳戶",
+    "saved": "已新增銀行帳戶",
+    "noPermission": "由財務或擁有人新增銀行帳戶。請與他們分享此步驟：他們可從選單開啟「設定工作區」。"
+  },
+  "team": {
+    "invite": "邀請成員",
+    "inviteMeta": "貼上電郵地址，並為每人選擇身份。",
+    "already": "目前共 {count, plural, other {# 位成員}}",
+    "invited": "已邀請",
+    "noPermission": "由擁有人及管理員邀請成員。"
+  },
+  "import": {
+    "kinds": {
+      "parties": "客戶及夥伴",
+      "products": "產品",
+      "contacts": "聯絡人"
+    },
+    "kindHelp": {
+      "parties": "買家、供應商、貨代及銀行。",
+      "products": "附有 HS 編碼、單位及原產地的貨品編號。",
+      "contacts": "客戶及夥伴的聯絡人，附電郵及電話。"
+    },
+    "start": "開始匯入",
+    "planned": "即將推出：{list}。",
+    "help": "需要協助？我們的團隊可代你匯入數據。",
+    "done": "迄今已匯入",
+    "plannedKinds": {
+      "price_lists": "價目表",
+      "open_orders": "未完成訂單",
+      "open_shipments": "未完成貨運",
+      "open_invoices": "未結發票",
+      "open_realisation_entries": "未完成的收益變現記錄",
+      "open_lcs": "未完成的信用證"
+    }
+  },
+  "connect": {
+    "note": "每位成員日後均可於設定中連接各自的電郵帳戶。有使用 Tally 嗎？",
+    "tally": "設定 Tally 橋接",
+    "noPermission": "由擁有人及管理員連接服務。"
+  },
+  "lanes": {
+    "suggested": "人工智能建議",
+    "suggestedBody": "根據你匯入的貨運記錄而來。如有錯誤，請自行更改。",
+    "product": "產品",
+    "hs": "HS 章",
+    "destination": "目的地",
+    "incoterm": "Incoterm",
+    "mode": "運輸方式",
+    "remove": "移除路線 {n}",
+    "add": "新增路線",
+    "save": "儲存路線",
+    "saveWithPacks": "{count, plural, other {儲存路線並啟用 # 個國家套件}}",
+    "saved": "{count, plural, =0 {路線已儲存} other {路線已儲存；已啟用 # 個國家套件}}",
+    "packs": "這些路線所需的國家套件：",
+    "categories": {
+      "chemicals": "化工",
+      "pharma": "醫藥",
+      "textiles": "紡織",
+      "agri": "農產品",
+      "food": "食品",
+      "engineering": "工程",
+      "ceramics": "陶瓷",
+      "electronics": "電子",
+      "other": "其他"
+    },
+    "modes": {
+      "sea": "海運",
+      "air": "空運",
+      "road": "陸運",
+      "rail": "鐵路"
+    },
+    "stages": {
+      "planning": "規劃",
+      "booking": "訂艙",
+      "docs": "文件",
+      "customs": "報關",
+      "at_sea": "航行中",
+      "arrived": "已抵達",
+      "payment": "付款"
+    },
+    "errors": {
+      "hs": "請輸入 2 至 8 位數字。",
+      "destination": "請選擇目的地。"
+    },
+    "previewTitle": "此路線所需的文件",
+    "previewMeta": "由 {from} 至 {to}",
+    "previewEmpty": "請選擇目的地",
+    "pickDestination": "請選擇目的地，以查看所需文件。",
+    "previewFoot": "{count, plural, other {# 份文件}}，來自 {packs}",
+    "apply": "為這些路線啟用規則",
+    "applyWithPacks": "{count, plural, other {安裝規則並啟用 # 個國家套件}}",
+    "applied": "{count, plural, =0 {規則已安裝} other {規則已安裝；已啟用 # 個國家套件}}",
+    "guide": "這些路線只供參考，顯示每條路線所需的文件。目前尚未儲存；但它們所啟用的規則及國家套件已經生效。"
+  },
+  "checklist": {
+    "title": "開始使用",
+    "progress": "已完成 {done}／{total}",
+    "dismiss": "隱藏清單",
+    "resume": "繼續設定",
+    "first_quote": "發出第一份報價單",
+    "first_shipment": "開立第一批貨運",
+    "first_document": "製作第一份文件",
+    "invite_team": "邀請你的團隊",
+    "showAgain": "在首頁顯示開始使用清單",
+    "restored": "開始使用清單已重新顯示於首頁。"
+  },
+  "requiredCompany": "簽發文件前，須先提供公司資料。",
+  "missing": {
+    "company": {
+      "legal_name": "請填寫公司的法定名稱。",
+      "address": "請填寫註冊地址。",
+      "country": "請選擇公司所在的國家或地區。",
+      "currency": "請選擇基本貨幣。"
+    },
+    "registrations": "請至少新增一項登記編號（稅務編號、出口牌照等）。",
+    "bank": "請新增買家付款所用的銀行帳戶。",
+    "team": "請邀請一位同事。",
+    "data_import": "請匯入或新增你的客戶及產品。",
+    "channels": "請連接一個電郵或 WhatsApp 帳戶。",
+    "trade_lanes": "請為你的貿易路線安裝文件規則。"
+  },
+  "onboardingImport": {
+    "title": "匯入你的數據",
+    "entry": {
+      "title": "匯入你的舊文件",
+      "body": "上載舊發票、裝箱單、Excel 清單或 Tally 匯出檔。我們會提出買家、供應商和產品的建議，供你核對。",
+      "open": "開始"
+    },
+    "list": {
+      "intro": "上載你的舊文件，在加入任何內容之前先核對我們找到的內容。",
+      "start": "開始匯入",
+      "heading": "你的匯入",
+      "emptyTitle": "還沒有匯入",
+      "emptyBody": "上載你的舊發票、清單或 Tally 匯出檔，我們會提出買家、供應商和產品的建議",
+      "untitled": "{date} 的匯入",
+      "filesRead": "已讀取 {read}/{total} 個檔案",
+      "toReview": "待核對 {count} 項",
+      "created": "{when}開始",
+      "more": "顯示更多"
+    },
+    "status": {
+      "reading": "正在讀取檔案",
+      "open": "進行中",
+      "closed": "已完成"
+    },
+    "noAccess": {
+      "title": "無權存取匯入",
+      "body": "請聯絡可以編輯主資料的人"
+    },
+    "tabs": {
+      "label": "匯入分區",
+      "files": "檔案",
+      "review": "核對"
+    },
+    "batch": {
+      "done": "全部匯入",
+      "finish": "完成此次匯入",
+      "finished": "已完成",
+      "finishedNote": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
+      "finishWait": "讀取完成後即可完成匯入。",
+      "closeReading": "仍有檔案在讀取中。讀取完成後再完成此次匯入。",
+      "closeChanged": "此次匯入在你開啟後有所更改。我們已載入最新版本，請再試一次完成。",
+      "notFoundTitle": "此次匯入不存在",
+      "notFoundBody": "它可能已被移除，或連結有誤。"
+    },
+    "ai": {
+      "off": "讀取 PDF 和掃描檔目前已關閉。試算表和 Tally 匯出檔仍可使用；PDF 會列出，供你手動加入。",
+      "reason": {
+        "ai_off_for_deployment": "EximFlow 尚未開啟 AI 讀取。",
+        "feature_off_for_deployment": "EximFlow 尚未開啟舊文件讀取。",
+        "ai_off_for_workspace": "你的工作區已關閉 AI。",
+        "feature_off_for_workspace": "你的工作區已關閉舊文件讀取。",
+        "allowance_exhausted": "AI 讀取額度已用完。"
+      }
+    },
+    "upload": {
+      "title": "將舊檔案拖到此處，或選擇檔案",
+      "hint": "PDF、圖片、Excel、CSV 或 Tally XML 匯出檔。每次匯入最多 200 個檔案。",
+      "progress": "正在上載 {sent}/{total} 個檔案",
+      "added": "{count, plural, other {已加入 # 個檔案}}",
+      "skipped": "未加入 {name}：{reason}",
+      "notSent": "{count, plural, other {# 個檔案未上載。}}",
+      "error": {
+        "onboarding_import_too_many_files": "每次匯入最多 {limit} 個檔案。",
+        "onboarding_import_closed": "此次匯入已完成。如要加入更多檔案，請開始新的匯入。",
+        "no_files": "請至少選擇一個要上載的檔案。",
+        "onboarding_import_too_many_files_in_request": "每次最多上載 {limit} 個檔案。"
+      }
+    },
+    "files": {
+      "heading": "檔案",
+      "emptyTitle": "還沒有檔案",
+      "emptyBody": "將舊文件拖到上方，我們就會開始讀取。",
+      "pages": "{count, plural, other {# 頁}}"
+    },
+    "file": {
+      "status": {
+        "queued": "排隊中",
+        "reading": "讀取中…",
+        "read": "已讀取",
+        "readCount": "已讀取 · {count, plural, other {# 筆記錄}}",
+        "needs_manual": "手動加入",
+        "failed": "失敗"
+      },
+      "needsManualHint": "請手動加入這些內容，或上載試算表。",
+      "mapColumns": "對應欄位",
+      "openWizard": "開啟匯入精靈",
+      "open": "開啟檔案",
+      "notKept": "此檔案未保留",
+      "openNamed": "開啟檔案 {name}",
+      "mapColumnsNamed": "對應 {name} 的欄位",
+      "openWizardNamed": "開啟 {name} 的匯入精靈"
+    },
+    "reason": {
+      "ai_off": "PDF 讀取已關閉——請手動加入",
+      "budget_reached": "此次匯入的讀取額度已用完；其餘請手動加入，或開始新的匯入",
+      "no_text": "此檔案中找不到文字",
+      "render_failed": "無法開啟此檔案進行讀取",
+      "too_large": "此檔案太大，無法讀取",
+      "too_many_pages": "此檔案頁數過多，無法讀取",
+      "unsupported_type": "無法讀取此類檔案。請上載 PDF、圖片、Excel、CSV 或 Tally XML 匯出檔。",
+      "virus_found": "此檔案被病毒檢查攔截，未保留",
+      "empty": "此檔案是空的",
+      "spreadsheet_kind_unclear": "我們無法判斷此試算表列出的是什麼。請開啟匯入精靈進行選擇。",
+      "spreadsheet_unreadable": "無法讀取此試算表",
+      "tally_unreadable": "無法讀取此 Tally 匯出檔",
+      "read_failed": "讀取此檔案失敗。請重新上載。",
+      "not_supported_yet": "暫不支援讀取此類檔案",
+      "unknown": "無法讀取此檔案"
+    },
+    "review": {
+      "reading": "每讀完一個檔案，新記錄就會出現在這裡。",
+      "line": "{kind} 待核對 {count} 項",
+      "kind": {
+        "party": "客戶及夥伴",
+        "product": "產品",
+        "company_registration": "登記編號",
+        "company_bank_account": "銀行帳戶",
+        "numbering_series": "編號"
+      },
+      "filter": {
+        "label": "篩選",
+        "status": "狀態",
+        "errors": "有錯誤",
+        "duplicates": "可能重複"
+      },
+      "status": {
+        "proposed": "待審核",
+        "all": "全部",
+        "created": "已建立",
+        "linked": "已連結",
+        "rejected": "已拒絕"
+      },
+      "kindsLabel": "記錄類型",
+      "listLabel": "建議的記錄",
+      "untitled": "未命名的記錄",
+      "seen": "{count, plural, other {在 # 個檔案中出現}}",
+      "source": {
+        "tally": "來自您的 Tally 匯出",
+        "rules": "從文件文字中讀取"
+      },
+      "errorsCount": "{count, plural, other {# 個錯誤}}",
+      "warningsCount": "{count, plural, other {# 個警告}}",
+      "duplicate": "可能重複",
+      "alreadyHave": "EximFlow 中已有：{label}",
+      "openRecord": "開啟記錄",
+      "emptyDone": "沒有待審核的內容了",
+      "emptyReading": "暫無建議，檔案仍在讀取中",
+      "emptyFiltered": "沒有符合這些篩選條件的記錄",
+      "loading": "正在載入建議的記錄",
+      "action": {
+        "review": "審核",
+        "accept": "接受",
+        "reject": "拒絕",
+        "linkExisting": "連結至現有記錄",
+        "addNew": "新增為新記錄",
+        "save": "儲存變更",
+        "saved": "變更已儲存"
+      },
+      "named": {
+        "review": "審核 {name}",
+        "accept": "接受 {name}",
+        "reject": "拒絕 {name}",
+        "link": "將 {name} 連結至現有記錄",
+        "addNew": "將 {name} 新增為新記錄",
+        "select": "選取 {name}"
+      },
+      "saveFirst": "請先儲存您的變更",
+      "edited": "已編輯",
+      "issue": {
+        "from_document_terms": "根據您文件中的條款建議",
+        "sku_generated": "建議：找不到 SKU，已自動產生一個",
+        "hs_not_in_home_schedule": "此 HS 編碼不在您所在地的稅則中",
+        "registration_invalid": "此登記編號似乎不正確",
+        "registration_valid_to_required": "請補上有效期限",
+        "required": "此欄位為必填"
+      },
+      "sheet": {
+        "details": "詳細資料",
+        "evidence": "來源",
+        "noEvidence": "此記錄未儲存任何引文。",
+        "evidencePage": "{file} · 第 {page} 頁",
+        "openFile": "開啟檔案",
+        "fixes": "接受前請先修正這些問題",
+        "masked": "您的角色無法查看"
+      },
+      "needs": {
+        "company_bank_account": "接受銀行帳戶需要財務權限",
+        "company_registration": "接受登記編號需要設定權限",
+        "numbering_series": "接受編號需要設定權限"
+      },
+      "bulk": {
+        "label": "批次操作",
+        "selected": "{count, plural, other {已選取 # 項}}",
+        "accept": "接受所選項目",
+        "reject": "拒絕所選項目",
+        "selectAll": "選取本頁全部",
+        "clear": "清除選取",
+        "limit": "一次最多 200 項",
+        "summaryAccept": "已建立 {created} · 已連結 {linked} · {failed} 項需修正",
+        "summaryReject": "已拒絕 {rejected} · {failed} 項需修正"
+      },
+      "errors": {
+        "proposal_decided": "已有人決定了這筆記錄",
+        "onboarding_import_closed": "此次匯入已完成",
+        "field_unknown": "此欄位無法在這裡設定",
+        "value_too_long": "請控制在 2,000 個字元以內",
+        "proposal_invalid": "{count, plural, other {接受前請修正 # 個欄位}}",
+        "changed": "已被其他人變更，請重新載入",
+        "reload": "重新載入",
+        "duplicate_not_found": "現有記錄已無法使用。請將此筆新增為新記錄，或拒絕它。"
+      },
+      "fields": {
+        "legal_name": "法定名稱",
+        "display_name": "顯示名稱",
+        "roles": "角色",
+        "country": "國家或地區",
+        "tax_id": "稅務編號",
+        "email": "電郵",
+        "website": "網站",
+        "phone": "電話",
+        "whatsapp": "WhatsApp 號碼",
+        "contact_name": "聯絡人",
+        "address_line1": "地址第 1 行",
+        "address_line2": "地址第 2 行",
+        "city": "城市",
+        "region": "省份或地區",
+        "postal_code": "郵遞區號",
+        "default_currency": "預設貨幣",
+        "payment_terms_days": "付款期限（天）",
+        "default_incoterm": "預設 Incoterms",
+        "default_incoterm_place": "Incoterms 地點",
+        "notes": "備註",
+        "sku": "SKU 編碼",
+        "name": "名稱",
+        "description": "說明",
+        "hs_code": "HS 編碼",
+        "unit": "單位",
+        "origin_country": "原產地",
+        "default_packing": "預設包裝",
+        "net_weight_per_unit": "每單位淨重",
+        "weight_unit": "重量單位",
+        "type_code": "登記類型",
+        "number": "編號",
+        "issuer": "簽發機構",
+        "valid_to": "有效期至",
+        "label": "帳戶標籤",
+        "currency": "貨幣",
+        "account_holder": "帳戶持有人",
+        "bank_name": "銀行名稱",
+        "bank_address": "銀行地址",
+        "account_number": "帳號",
+        "iban": "IBAN 號碼",
+        "swift_bic": "SWIFT/BIC 代碼",
+        "routing_code": "路由代碼",
+        "routing_type": "路由代碼類型",
+        "ad_code": "AD 代碼",
+        "key": "編號",
+        "template": "編號格式",
+        "reset": "重置週期",
+        "next_value": "下一個編號"
+      },
+      "alreadyHaveShort": "EximFlow 中已有"
+    }
+  }
+}

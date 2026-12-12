@@ -36,7 +36,9 @@ import type {
   SavedView,
   ScheduleCadence,
   ScheduleRecipient,
+  ScheduleRecipientRead,
   ScheduleStatus,
+  ScheduleTarget,
 } from "./types";
 
 /* ================================================================== decimals */
@@ -292,10 +294,11 @@ export function splitColumns(def: ReportDefinition, permissions: readonly (Permi
 
 /** Whether the person and workspace can run a report at all. */
 export function reportAvailability(
-  def: Pick<ReportDefinition, "requires" | "packs">,
+  def: Pick<ReportDefinition, "requires" | "packs"> & { requires_any?: readonly string[] },
   ctx: { permissions: readonly (Permission | string)[]; enabledPacks: readonly string[] },
 ): "ok" | "forbidden" | "pack_not_enabled" {
-  if (!def.requires.every((p) => ctx.permissions.includes(p))) return "forbidden";
+  const allowed = def.requires_any ? def.requires_any.some((p) => ctx.permissions.includes(p)) : def.requires.every((p) => ctx.permissions.includes(p));
+  if (!allowed) return "forbidden";
   if (def.packs && !def.packs.some((p) => ctx.enabledPacks.includes(p))) return "pack_not_enabled";
   return "ok";
 }
@@ -419,9 +422,16 @@ export function filterChips(def: Pick<ReportDefinition, "filters">, filters: Rec
 
 /* ================================================================== saved views and URL state */
 
-/** The `page` a report's saved views live under (`/saved-views?page=report:<key>`, API_PLAN §14). */
+/** Frontend report keys the backend names differently (the other keys are the same on both sides). */
+export const BACKEND_KEY_MAP: Partial<Record<ReportKey, string>> = {
+  ageing: "receivables-ageing",
+  realisation: "realisation-pending",
+  incentives: "incentives-pending",
+};
+
+/** The `page` a report's saved views live under (`/saved-views?page=report:<backend key>`). */
 export function reportViewPage(key: ReportKey): string {
-  return `report:${key}`;
+  return `report:${BACKEND_KEY_MAP[key] ?? key}`;
 }
 
 export function defaultViewState(def: Pick<ReportDefinition, "default_group_by" | "default_sort" | "chart">): ReportViewState {
@@ -436,24 +446,51 @@ export function defaultViewState(def: Pick<ReportDefinition, "default_group_by" 
   };
 }
 
-/** What goes into `SavedViewCreate`/`Update` for a report view (state under short keys in `filters`). */
-export function viewStateToSavedView(state: ReportViewState): { filters: SavedView["filters"]; group_by: string | null; layout: "list"; show_empty: false } {
-  const filters: Record<string, unknown> = { rf: state.filters, show: state.show };
-  if (state.sort) filters.s = state.sort;
+/** What goes into `SavedViewCreate`/`Update` for a report view: `sort`, `columns` and `display` are fields of their own. */
+export function viewStateToSavedView(state: ReportViewState, def?: Pick<ReportDefinition, "default_sort"> | null): {
+  filters: SavedView["filters"];
+  group_by: string | null;
+  sort: string | null;
+  columns: string[] | null;
+  display: NonNullable<SavedView["display"]>;
+  layout: "list";
+  show_empty: false;
+} {
+  const filters: Record<string, unknown> = { rf: state.filters };
   if (state.q) filters.q = state.q;
-  if (state.columns?.length) filters.cols = state.columns;
-  if (state.chart) filters.chart = state.chart;
-  return { filters: filters as SavedView["filters"], group_by: state.group_by, layout: "list", show_empty: false };
+  const display: Record<string, unknown> = { show: state.show, chart: state.chart ?? null };
+  return {
+    filters: filters as SavedView["filters"],
+    group_by: state.group_by,
+    // The report's own default sort is sent as null: the backend checks team views against the least-privileged
+    // role, so naming a sort column (sales' value) in a team view would be a 422 `unknown_sort`.
+    sort: state.sort && state.sort !== def?.default_sort ? state.sort : null,
+    columns: state.columns?.length ? state.columns : null,
+    display: display as NonNullable<SavedView["display"]>,
+    layout: "list",
+    show_empty: false,
+  };
+}
+
+/**
+ * Whether a view's chart measure can be drawn with the columns this viewer gets back. `display` isn't validated
+ * server-side, so a team view made by someone who sees more may name a column the viewer doesn't have.
+ */
+export function chartMeasureAvailable(measure: string, returnedColumns: readonly { key: string }[] | null | undefined): boolean {
+  return measure === "count" || !returnedColumns || returnedColumns.some((c) => c.key === measure);
 }
 
 /** A saved view → the report view state (tolerant: unknown or missing parts fall back to the report's defaults). */
 export function savedViewToReportView(sv: SavedView, def: ReportDefinition): ReportView {
   const f = (sv.filters ?? {}) as Record<string, unknown>;
+  const d = (sv.display ?? {}) as Record<string, unknown>;
   const base = defaultViewState(def);
   const rf = f.rf && typeof f.rf === "object" && !Array.isArray(f.rf) ? (f.rf as Record<string, FilterValue>) : {};
-  const show = f.show === "table" || f.show === "chart" || f.show === "both" ? f.show : base.show;
-  const cols = Array.isArray(f.cols) ? (f.cols as unknown[]).filter((c): c is string => typeof c === "string" && def.columns.some((d) => d.key === c)) : null;
-  const chart = f.chart && typeof f.chart === "object" ? (f.chart as ReportViewState["chart"]) : base.chart;
+  const show = d.show === "table" || d.show === "chart" || d.show === "both" ? d.show : base.show;
+  const cols = Array.isArray(sv.columns) ? sv.columns.filter((c): c is string => typeof c === "string" && def.columns.some((x) => x.key === c)) : null;
+  const rawChart = d.chart && typeof d.chart === "object" && !Array.isArray(d.chart) ? (d.chart as Record<string, unknown>) : null;
+  const chartOk = rawChart && typeof rawChart.measure === "string" && typeof rawChart.dimension === "string";
+  const chart = chartOk ? (rawChart as unknown as ReportViewState["chart"]) : base.chart;
   return {
     id: sv.id,
     report_key: def.key,
@@ -465,7 +502,7 @@ export function savedViewToReportView(sv: SavedView, def: ReportDefinition): Rep
     state: {
       filters: normaliseFilters(def, rf),
       group_by: sv.group_by && def.group_by.some((g) => g.key === sv.group_by) ? sv.group_by : sv.group_by === null ? null : base.group_by,
-      sort: typeof f.s === "string" ? f.s : base.sort,
+      sort: typeof sv.sort === "string" ? sv.sort : base.sort,
       q: typeof f.q === "string" ? f.q : null,
       columns: cols && cols.length ? cols : null,
       chart,
@@ -921,7 +958,7 @@ export function validateSchedule(input: Partial<ReportScheduleCreate>, ctx: { re
  * Mark each recipient internal (a workspace member, matched by id or email) or external. External recipients
  * mean the report leaves the company: the schedule needs an approval before it sends (rule 4).
  */
-export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipient[] {
+export function classifyRecipients(recipients: readonly ScheduleRecipient[], members: readonly { id: string; email: string; name?: string }[]): ScheduleRecipientRead[] {
   return recipients.map((r) => {
     const email = r.email.trim().toLowerCase();
     const m = members.find((x) => (r.user_id && x.id === r.user_id) || x.email.toLowerCase() === email);
@@ -933,10 +970,63 @@ export function needsApproval(recipients: readonly ScheduleRecipient[]): boolean
   return recipients.some((r) => r.external);
 }
 
-/** Whether the external recipients changed (adding one re-opens the approval; removing them doesn't). */
+/** Whether the external recipients changed (adding one re-opens the approval; removing them doesn't). Kept for callers that only ask about new addresses; the approval rule itself is `asksApprovalAgain`. */
 export function addsExternalRecipient(before: readonly ScheduleRecipient[], after: readonly ScheduleRecipient[]): boolean {
   const had = new Set(before.filter((r) => r.external).map((r) => r.email.toLowerCase()));
   return after.some((r) => r.external && !had.has(r.email.toLowerCase()));
+}
+
+type FingerprintInput = { target: ScheduleTarget; format: string; recipients: readonly ScheduleRecipient[]; subject?: string | null; message?: string | null };
+
+/** What a person approves for outside recipients: the target, format, outside addresses (sorted), subject and message. Mirrors the backend's `schedule_fingerprint`. */
+export function approvalFingerprint(s: FingerprintInput): string {
+  const text = (v: string | null | undefined) => (v && v.trim() ? v : null);
+  const outside = [...new Set(s.recipients.filter((r) => r.external).map((r) => r.email.toLowerCase()))].sort();
+  const target = s.target.kind === "dashboard" ? { kind: "dashboard", dashboard_id: s.target.dashboard_id } : { kind: "report", report_key: s.target.report_key, saved_view_id: s.target.saved_view_id ?? null };
+  return JSON.stringify([target, s.format, outside, text(s.subject), text(s.message)]);
+}
+
+/**
+ * Whether saving a change sends the schedule back for approval (the backend's `_settle_approval`). Nothing to ask
+ * when no recipient is outside. Active or paused: when what was approved changed (`approvedFingerprint` is the
+ * server's; the stored schedule stands in for it). Pending: when that changed, or the cadence did. Rejected: when
+ * what was asked for changed.
+ */
+export function asksApprovalAgain(
+  before: FingerprintInput & { status: ScheduleStatus; cadence: ScheduleCadence },
+  after: FingerprintInput & { cadence: ScheduleCadence },
+  approvedFingerprint?: string,
+): boolean {
+  if (!needsApproval(after.recipients)) return false;
+  const now = approvalFingerprint(after);
+  if (before.status === "active" || before.status === "paused") return now !== (approvedFingerprint ?? approvalFingerprint(before));
+  if (before.status === "pending_approval") return now !== approvalFingerprint(before) || JSON.stringify(sortedCadence(before.cadence)) !== JSON.stringify(sortedCadence(after.cadence));
+  return now !== approvalFingerprint(before);
+}
+
+/**
+ * Only the fields a person changed, for a PATCH: the backend re-checks the target against the editor whenever
+ * `target` is sent (an admin who only renames another member's schedule must not trip on the creator's personal
+ * view), and a changed field can ask for approval again.
+ */
+export function scheduleChanges(before: ReportScheduleCreate, after: ReportScheduleCreate): Partial<ReportScheduleCreate> {
+  const out: Partial<ReportScheduleCreate> = {};
+  const norm = (v: unknown) => JSON.stringify(v ?? null);
+  const people = (r: readonly ScheduleRecipient[]) => norm([...r].map((x) => `${x.user_id ?? ""}|${x.email.trim().toLowerCase()}`).sort());
+  const target = (x: ScheduleTarget) => norm(x.kind === "report" ? { ...x, saved_view_id: x.saved_view_id ?? null } : x);
+  if (before.name !== after.name) out.name = after.name;
+  if (target(before.target) !== target(after.target)) out.target = after.target;
+  if (norm(sortedCadence(before.cadence)) !== norm(sortedCadence(after.cadence))) out.cadence = after.cadence;
+  if (before.format !== after.format) out.format = after.format;
+  if (people(before.recipients) !== people(after.recipients)) out.recipients = after.recipients;
+  if ((before.subject || null) !== (after.subject || null)) out.subject = after.subject ?? null;
+  if ((before.message || null) !== (after.message || null)) out.message = after.message ?? null;
+  if (Boolean(before.skip_if_empty) !== Boolean(after.skip_if_empty)) out.skip_if_empty = after.skip_if_empty ?? false;
+  return out;
+}
+
+function sortedCadence(c: ScheduleCadence) {
+  return { frequency: c.frequency, time: c.time, timezone: c.timezone, weekdays: c.weekdays ? [...c.weekdays].sort() : null, day_of_month: c.day_of_month ?? null };
 }
 
 export type ScheduleAction = "pause" | "resume" | "approve" | "reject" | "send_now" | "edit" | "archive";

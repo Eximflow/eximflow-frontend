@@ -1,0 +1,569 @@
+{
+  "field": {
+    "optional": "Không bắt buộc",
+    "hiddenForRole": "Ẩn với vai trò của bạn",
+    "notStated": "Chưa nêu"
+  },
+  "dialog": {
+    "close": "Đóng",
+    "cancel": "Hủy"
+  },
+  "confirm": {
+    "typeToConfirm": "Nhập {text} để xác nhận"
+  },
+  "button": {
+    "moreOptions": "Tùy chọn khác"
+  },
+  "toast": {
+    "undo": "Hoàn tác",
+    "dismiss": "Bỏ qua"
+  },
+  "input": {
+    "clear": "Xóa",
+    "emailInvalid": "Nhập email dạng ten@congty.com",
+    "tooManyDecimals": "{scale, plural, =0 {Chỉ nhập số nguyên} one {Nhập tối đa # chữ số thập phân} other {Nhập tối đa # chữ số thập phân}}",
+    "between": "Nhập giá trị từ {min} đến {max}",
+    "atLeast": "Nhập {min} trở lên",
+    "atMost": "Nhập {max} trở xuống",
+    "increase": "Tăng",
+    "decrease": "Giảm"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "Độ tin cậy {pct}%",
+    "checkThis": "Kiểm tra mục này",
+    "page": "Trang {page}",
+    "unverified": "Chưa xác minh",
+    "openEvidence": "Mở bằng chứng: {source}",
+    "why": "Vì sao?",
+    "whyTitle": "Vì sao là giá trị này",
+    "noReasoning": "Chưa ghi lại giải thích.",
+    "sources": "Nguồn",
+    "details": "Chi tiết",
+    "model": "Mô hình",
+    "prompt": "Lệnh",
+    "run": "Lượt chạy",
+    "suggested": "AI gợi ý",
+    "suggestedValue": "AI gợi ý: {value}",
+    "editedSuggestion": "AI gợi ý, đã sửa",
+    "accept": "Chấp nhận",
+    "reject": "Từ chối",
+    "draft": {
+      "button": "Soạn bằng AI",
+      "drafting": "Đang soạn…",
+      "nothing": "Không có gì để thêm: biểu mẫu đã khớp với những gì AI tìm thấy",
+      "failed": "Không soạn được biểu mẫu này",
+      "applied": "{count, plural, one {# trường do AI điền} other {# trường do AI điền}}",
+      "reviewThenSave": "Xem lại biểu mẫu, rồi lưu như thường lệ.",
+      "reviewTitle": "Soạn bằng AI",
+      "reviewDescription": "{count, plural, one {AI gợi ý # trường.} other {AI gợi ý # trường.}} Chọn những gì muốn dùng; chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",
+      "nothingSaved": "Chưa có gì được lưu cho đến khi bạn lưu biểu mẫu",
+      "discard": "Hủy bản nháp",
+      "apply": "{count, plural, =0 {Chọn trường để dùng} one {Dùng # trường} other {Dùng # trường}}",
+      "selectAll": "Chọn tất cả",
+      "selected": "Đã chọn {n} / {total}",
+      "useField": "Dùng {label} được gợi ý",
+      "busy": "AI đang bận soạn. Thử lại sau vài phút.",
+      "unverifiedNote": "Đọc từ ảnh quét và không thấy trong nội dung tài liệu. Hãy đối chiếu với nguồn trước khi dùng.",
+      "fromSourceNote": "Số tiền được đọc từ nguồn. Hãy kiểm tra trước khi lưu.",
+      "missing": {
+        "unsupported_fact": "Đã bỏ qua: có con số hoặc liên kết không có trong nguồn",
+        "invalid_value": "Có nhưng không phải giá trị hợp lệ",
+        "no_catalogue_match": "Không có sản phẩm khớp trong danh mục",
+        "no_list_price": "Không áp dụng giá niêm yết nào",
+        "tax_id_invalid": "Có nhưng không qua kiểm tra đăng ký",
+        "supplier_required": "Chưa chọn nhà cung cấp",
+        "no_cost_price": "Đơn bán hàng chưa có giá vốn",
+        "no_valid_hs_code": "Không tìm thấy mã HS hợp lệ",
+        "hs_suggest_unavailable": "Hiện chưa thể gợi ý mã HS",
+        "registration_type_unknown": "Không nhận ra loại đăng ký này cho quốc gia này",
+        "registration_invalid": "Đã tìm thấy, nhưng số không qua kiểm tra của quốc gia",
+        "port_timezone_unknown": "Đã bỏ qua: chưa biết múi giờ của cảng",
+        "ambiguous_date": "Đã bỏ qua: ngày có thể đọc theo nhiều cách",
+        "no_shipment_line": "Không có dòng hàng khớp: hãy tự chọn",
+        "un_number_unknown": "Không tìm thấy số UN trong danh sách hàng nguy hiểm",
+        "document_type_unknown": "Không nhận ra loại chứng từ",
+        "amount_not_in_quote": "Nguồn không nêu số tiền này",
+        "currency_mismatch": "Được ghi bằng loại tiền khác với biểu mẫu này"
+      },
+      "source": {
+        "description": "Chọn nguồn để soạn. Chỉ các trường trống được điền, và chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",
+        "label": "Soạn từ",
+        "enquiry": "Yêu cầu {ref}",
+        "message": "Email bạn đang trả lời",
+        "document": "Một tài liệu",
+        "documentPlaceholder": "Tìm tài liệu",
+        "text": "Văn bản đã dán",
+        "textLabel": "Văn bản để soạn",
+        "textHint": "Dán email, chữ ký hoặc đơn hàng. Tối đa 20.000 ký tự.",
+        "submit": "Soạn",
+        "cancel": "Hủy"
+      }
+      },
+  "autonomy": {
+    "always_ask": "Luôn hỏi",
+    "ask_if_unsure": "Hỏi nếu chưa chắc",
+    "act_then_tell": "Làm rồi báo",
+    "never": "Không bao giờ tự động",
+    "hint": {
+      "always_ask": "AI chuẩn bị; người phê duyệt mỗi lần.",
+      "ask_if_unsure": "AI làm khi có độ tin cậy cao và hỏi khi chưa chắc.",
+      "act_then_tell": "AI làm việc này và báo bạn sau. Bạn có thể hoàn tác.",
+      "never": "Luôn do người thực hiện: gửi tiền, đổi thông tin ngân hàng, liên hệ lần đầu, nộp hồ sơ cơ quan nhà nước."
+    }
+  },
+  "activity": {
+    "read": "đã đọc",
+    "checked": "đã kiểm tra",
+    "decided": "đã quyết định",
+    "proposed": "đã đề xuất",
+    "drafted": "đã soạn",
+    "acted": "đã thực hiện"
+  },
+  "outcome": {
+    "pending": "Đang chờ bạn",
+    "approved": "Đã phê duyệt",
+    "edited": "Đã sửa",
+    "rejected": "Đã từ chối",
+    "sent": "Đã gửi thay bạn",
+    "undone": "Đã hoàn tác"
+  },
+  "outcomeBy": "{outcome} bởi {by}",
+  "approval": {
+    "to": "Gửi tới",
+    "risks": "Cờ rủi ro",
+    "approve": "Phê duyệt và gửi",
+    "edit": "Sửa",
+    "reject": "Từ chối",
+    "rejectConfirm": "Từ chối đề xuất",
+    "reasonLabel": "Vì sao từ chối?",
+    "reasonPlaceholder": "Ví dụ: Sai người liên hệ của bên mua, hãy dùng văn phòng Hamburg",
+    "reasonHint": "AI học từ lý do của bạn.",
+    "sendingIn": "Sẽ gửi sau {time}",
+    "sent": "Đã gửi thay bạn",
+    "rejected": "Đã từ chối. AI sẽ không gửi nội dung này.",
+    "risk": {
+      "first_contact": "Liên hệ lần đầu",
+      "bank_change": "Thông tin ngân hàng đã đổi",
+      "above_limit": "Vượt hạn mức của bạn",
+      "new_recipient": "Người nhận mới"
+    }
+  }
+ },
+ "party": {
+  "outside": "Ngoài công ty của bạn"
+ },
+ "route": {
+  "label": "{pol} đến {pod}, {pct}% hành trình"
+ },
+ "docs": {
+  "notStarted": "chưa bắt đầu",
+  "awaited": "đang chờ",
+  "verified": "đã xác minh",
+  "mismatch": "không khớp"
+ },
+ "error": {
+  "title": "Không tải được mục này",
+  "generic": "Đã xảy ra lỗi. Thử lại sau ít phút.",
+  "retry": "Thử lại"
+ },
+ "combobox": {
+  "choose": "Chọn",
+  "loading": "Đang tải…",
+  "noMatches": "Không có kết quả",
+  "nothingToChoose": "Không có gì để chọn",
+  "search": "Tìm kiếm"
+ },
+ "multiselect": {
+  "more": "+{count} nữa",
+  "remove": "Xóa {label}"
+ },
+ "countdown": {
+  "dh": "{d} ngày {h} giờ",
+  "hm": "{h} giờ {m} phút",
+  "m": "{m} phút",
+  "missed": "Đã trễ · {ago}",
+  "yourTime": "Giờ của bạn"
+ },
+ "date": {
+  "anyDate": "Mọi ngày",
+  "invalid": "Nhập ngày dạng 2 tháng 12 năm 2026",
+  "invalidTime": "Nhập giờ dạng 14:30",
+  "last7": "7 ngày qua",
+  "last30": "30 ngày qua",
+  "thisMonth": "Tháng này",
+  "lastMonth": "Tháng trước",
+  "next14": "14 ngày tới",
+  "prevMonth": "Tháng trước",
+  "nextMonth": "Tháng sau",
+  "openCalendar": "Mở lịch",
+  "outOfRange": "Ngày này nằm ngoài phạm vi cho phép",
+  "placeholder": "Ngày",
+  "time": "Giờ",
+  "timeZone": "Múi giờ",
+  "today": "Hôm nay",
+  "yourTime": "= {time} giờ của bạn, {date}"
+ },
+ "diff": {
+  "caption": "Các trường đã thay đổi",
+  "field": "Trường",
+  "before": "Trước",
+  "after": "Sau"
+ },
+ "files": {
+  "drop": "Thả tệp vào đây hoặc",
+  "browse": "chọn tệp",
+  "rejected": "{count, plural, one {Không thêm được {names}} other {Không thêm được # tệp: {names}}}. Kiểm tra loại và kích thước tệp.",
+  "maxSize": "Tối đa {max} mỗi tệp."
+ },
+ "lanes": {
+  "ops": "Vận hành",
+  "documents": "Tài liệu",
+  "money": "Tiền",
+  "regulatory": "Quy định",
+  "summary": "{name}: đã xong {done} / {steps} bước. {status}"
+ },
+ "money": {
+  "baseEquivalent": "≈ {amount} {currency} theo tỷ giá {rate} ngày {date}",
+  "currency": "Tiền tệ",
+  "noNegative": "Nhập số tiền từ 0 trở lên",
+  "tooPrecise": "{currency} có {scale, plural, =0 {không có chữ số thập phân} one {# chữ số thập phân} other {# chữ số thập phân}}. Xóa các chữ số thừa."
+ },
+ "phone": {
+  "country": "Mã quốc gia",
+  "invalid": "Nhập đủ số kèm mã quốc gia, ví dụ +49 621 555 0142",
+  "placeholder": "Số điện thoại"
+ },
+ "quantity": {
+  "converted": "Quy đổi từ {from}",
+  "unit": "Đơn vị"
+ },
+ "ref": {
+  "copied": "Đã sao chép {value}",
+  "copy": "Sao chép",
+  "copyLabel": "Sao chép {value}",
+  "openLabel": "Mở {value}"
+ },
+ "slider": {
+  "min": "Tối thiểu {label}",
+  "max": "Tối đa {label}"
+ },
+ "phase": {
+  "planning": "Lên kế hoạch",
+  "pre_shipment": "Trước khi xếp hàng",
+  "in_transit": "Đang vận chuyển",
+  "post_shipment": "Sau khi giao",
+  "closed": "Đã đóng",
+  "on_hold": "Tạm dừng"
+ },
+ "unit": {
+  "XBX": "{count, plural, one {hộp} other {hộp}}",
+  "XCT": "{count, plural, one {thùng carton} other {thùng carton}}",
+  "XCS": "{count, plural, one {thùng} other {thùng}}",
+  "XCR": "{count, plural, one {thùng gỗ} other {thùng gỗ}}",
+  "XPK": "{count, plural, one {kiện} other {kiện}}",
+  "XPX": "{count, plural, one {pallet} other {pallet}}",
+  "XBG": "{count, plural, one {bao} other {bao}}",
+  "XSA": "{count, plural, one {bao} other {bao}}",
+  "XBA": "{count, plural, one {thùng phuy} other {thùng phuy}}",
+  "XDR": "{count, plural, one {phuy} other {phuy}}",
+  "XBE": "{count, plural, one {bó} other {bó}}",
+  "XRO": "{count, plural, one {cuộn} other {cuộn}}",
+  "NAR": "{count, plural, one {chiếc} other {chiếc}}",
+  "PR": "{count, plural, one {đôi} other {đôi}}",
+  "CEN": "{count, plural, one {trăm} other {trăm}}",
+  "MIL": "{count, plural, one {nghìn} other {nghìn}}",
+  "SET": "{count, plural, one {bộ} other {bộ}}"
+ },
+ "kbd": {
+  "then": ", sau đó "
+ },
+ "pickers": {
+  "country": "Quốc gia",
+  "currency": "Tiền tệ",
+  "common": "Thường dùng",
+  "allCurrencies": "Mọi loại tiền tệ",
+  "minorUnits": "{n, plural, =0 {Không có chữ số thập phân} one {# chữ số thập phân} other {# chữ số thập phân}}",
+  "port": "Cảng, thành phố hoặc UN/LOCODE",
+  "noPorts": "Không có cảng khớp. Thử tên thành phố hoặc mã UN/LOCODE 5 chữ cái.",
+  "portFn": {
+   "seaport": "Cảng biển",
+   "rail": "Đường sắt",
+   "road": "Đường bộ",
+   "airport": "Sân bay",
+   "icd": "Cảng cạn (ICD)"
+  },
+  "incoterm": {
+   "placeholder": "Incoterm",
+   "risk": "Rủi ro:",
+   "cost": "Chi phí:",
+   "seaOnly": "Chỉ đường biển và đường thủy nội địa. Với container, FCA hoặc CPT thường phù hợp hơn.",
+   "groupSea": "Đường biển và đường thủy nội địa",
+   "groupAny": "Mọi phương thức vận chuyển",
+   "place": {
+    "place_of_delivery": "Nơi giao hàng được chỉ định",
+    "place_of_destination": "Nơi đến được chỉ định",
+    "port_of_shipment": "Cảng xếp hàng được chỉ định",
+    "port_of_destination": "Cảng đến được chỉ định"
+   }
+  },
+  "hs": {
+   "placeholder": "Mã HS hoặc mô tả",
+   "wco": "HS (WCO)",
+   "national": "{country} · {schedule}",
+   "unit": "Đơn vị {unit}",
+   "level": {
+    "section": "Phần",
+    "chapter": "Chương",
+    "heading": "Nhóm"
+   }
+  },
+  "unit": "Đơn vị",
+  "unitKind": {
+   "weight": "Khối lượng",
+   "volume": "Thể tích",
+   "length": "Chiều dài",
+   "area": "Diện tích",
+   "count": "Số lượng",
+   "packaging": "Bao bì"
+  },
+  "package": "Loại bao bì",
+  "container": "Loại container",
+  "teu": "{teu} TEU",
+  "containerGroup": {
+   "general": "Đa dụng",
+   "reefer": "Container lạnh (reefer)",
+   "open_top": "Mở nóc",
+   "flat_rack": "Flat rack",
+   "tank": "Bồn chứa",
+   "ventilated": "Thông gió",
+   "bulk": "Hàng rời"
+  },
+  "paymentTerm": "Điều khoản thanh toán",
+  "party": "Tìm theo tên hoặc mã số thuế",
+  "createParty": "Thêm “{name}” làm {role}",
+  "role": {
+   "party": "đối tác",
+   "customer": "Khách hàng",
+   "supplier": "Nhà cung cấp",
+   "shipping_line": "Hãng tàu",
+   "freight_forwarder": "Công ty giao nhận",
+   "customs_broker": "Đại lý hải quan",
+   "certifying_body": "Tổ chức chứng nhận",
+   "inspection_agency": "Tổ chức giám định",
+   "bank": "Ngân hàng",
+   "insurer": "Công ty bảo hiểm",
+   "notify_party": "Bên được thông báo",
+   "consignee": "Người nhận hàng",
+   "trucker": "Đơn vị vận tải đường bộ",
+   "other": "Khác",
+   "agent": "Nhân viên kinh doanh"
+  },
+  "newParty": {
+   "title": "Đối tác mới",
+   "description": "Nhập thông tin cơ bản trước; mã số thuế và người liên hệ có thể bổ sung sau.",
+   "create": "Tạo {name}",
+   "legalName": "Tên pháp lý",
+   "country": "Quốc gia",
+   "role": "Vai trò",
+   "nameRequired": "Nhập tên pháp lý",
+   "countryRequired": "Chọn quốc gia"
+  },
+  "primary": "Chính",
+  "contact": "Người liên hệ",
+  "contactNeedsParty": "Chọn đối tác trước",
+  "noContacts": "Chưa có người liên hệ",
+  "product": "Sản phẩm, SKU hoặc mã HS",
+  "dg": "Hàng nguy hiểm",
+  "user": "Người",
+  "users": "Thêm người",
+  "memberRole": {
+   "owner": "Chủ sở hữu",
+   "admin": "Quản trị viên",
+   "sales": "Kinh doanh",
+   "operations": "Vận hành",
+   "purchasing": "Mua hàng",
+   "finance": "Tài chính",
+   "viewer": "Người xem"
+  },
+  "record": "Mã tham chiếu hoặc tên",
+  "recordHint": "Nhập mã tham chiếu như EXP-0418 hoặc một tên",
+  "packageGroup": {
+   "standard": "Chuẩn",
+   "custom": "Loại bao bì của bạn"
+  },
+  "packageArchived": "Loại bao bì đã lưu trữ",
+  "packageTooLong": "Quá dài để dùng trên bản ghi",
+  "place": {
+   "placeholder": "Tìm một địa điểm, hoặc tự nhập",
+   "empty": "Không tìm thấy địa điểm",
+   "error": "Không tìm được địa điểm. Bạn vẫn có thể tự nhập địa điểm.",
+   "groupCustom": "Địa điểm của bạn",
+   "groupUnlocode": "Địa điểm UN/LOCODE",
+   "use": "Dùng \"{text}\"",
+   "kind": {
+    "icd": "Cảng cạn (ICD)",
+    "cfs": "Trạm gom hàng container (CFS)",
+    "terminal": "Bến cảng tư nhân hoặc cầu tàu",
+    "warehouse": "Kho ngoại quan",
+    "border": "Cửa khẩu đường bộ"
+   }
+  }
+ },
+ "chart": {
+  "category": "Danh mục",
+  "value": "Giá trị",
+  "total": "Tổng",
+  "showTable": "Hiện bảng",
+  "showChart": "Hiện biểu đồ"
+ },
+ "map": {
+  "keys": "Phím mũi tên để di chuyển, dấu cộng và trừ để phóng to, 0 để đặt lại.",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ",
+  "reset": "Vừa với các điểm đánh dấu",
+  "port": "{name} ({code})",
+  "vessel": "{name}, từ {from} đến {to}, {pct}% hành trình. {label}"
+ },
+ "pdf": {
+  "prevPage": "Trang trước",
+  "nextPage": "Trang sau",
+  "pageOf": "Trang {page} / {total}",
+  "zoomIn": "Phóng to",
+  "zoomOut": "Thu nhỏ",
+  "fitWidth": "Vừa chiều rộng",
+  "fit": "Vừa khung",
+  "download": "Tải PDF",
+  "failed": "Không mở được tệp PDF này. Tải về để xem, hoặc thử lại.",
+  "pageLabel": "Trang {page} / {total}, {title}"
+ },
+ "paper": {
+  "draft": "Bản nháp",
+  "billTo": "Lập hóa đơn cho",
+  "date": "Ngày",
+  "description": "Mô tả",
+  "hs": "Mã HS",
+  "qty": "Số lượng",
+  "price": "Đơn giá",
+  "amount": "Thành tiền ({currency})"
+ },
+ "fields": {
+  "title": "AI đọc",
+  "needReview": "{count, plural, one {# cần xem lại} other {# cần xem lại}}",
+  "allGood": "Mọi trường đều đúng",
+  "mismatch": "Không khớp",
+  "matches": "Khớp với bản ghi",
+  "save": "Lưu",
+  "edit": "Sửa {label}",
+  "expected": "Bản ghi ghi {value}"
+ },
+ "upload": {
+  "hint": "PDF, ảnh, tệp Office hoặc email, tối đa {max} mỗi tệp",
+  "listLabel": "Tệp đã tải lên",
+  "progress": "Đang tải lên {name}",
+  "failed": "Tải lên thất bại. Kiểm tra kết nối và thử lại.",
+  "cancelled": "Đã hủy tải lên",
+  "type": "Loại",
+  "typeFor": "Loại tài liệu cho {name}",
+  "cancel": "Hủy tải lên {name}",
+  "retry": "Thử lại {name}",
+  "remove": "Xóa {name}",
+  "done": "Đã tải lên",
+  "kind": {
+   "commercial_invoice": "Hóa đơn thương mại",
+   "packing_list": "Phiếu đóng gói",
+   "bill_of_lading": "Vận đơn (B/L)",
+   "certificate_of_origin": "Giấy chứng nhận xuất xứ (C/O)",
+   "purchase_order": "Đơn mua hàng",
+   "letter_of_credit": "Thư tín dụng (L/C)",
+   "insurance": "Giấy chứng nhận bảo hiểm",
+   "shipping_bill": "Tờ khai hải quan xuất khẩu",
+   "other": "Tài liệu khác"
+  }
+ },
+ "catalogue": {
+  "title": "Danh mục thành phần",
+  "subtitle": "Mọi thành phần cơ bản kèm trạng thái · đổi giao diện, mật độ, chiều và AI",
+  "theme": "Giao diện",
+  "light": "Sáng",
+  "dark": "Tối",
+  "system": "Theo hệ thống",
+  "density": "Mật độ",
+  "comfortable": "Thoáng",
+  "compact": "Gọn",
+  "direction": "Chiều",
+  "ai": "Bật AI",
+  "jump": "Đến nhóm",
+  "groupsNav": "Nhóm",
+  "groups": {
+   "actions": "Thao tác",
+   "inputs": "Ô nhập",
+   "pickers": "Bộ chọn theo nghiệp vụ",
+   "display": "Hiển thị",
+   "overlays": "Lớp phủ",
+   "charts": "Biểu đồ",
+   "map": "Bản đồ",
+   "documents": "Tài liệu",
+   "ai": "AI"
+  },
+  "desc": {
+   "actions": "Nhãn bắt đầu bằng động từ, nêu rõ kết quả. Một nút chính cho mỗi màn hình; biến thể AI chỉ dùng cho công việc AI.",
+   "inputs": "Giá trị chính xác: tiền và số lượng là chuỗi thập phân, ngày nêu rõ múi giờ.",
+   "pickers": "Dữ liệu tham chiếu từ API (dữ liệu mô phỏng trong bản demo): quốc gia và tiền tệ ISO, cảng UN/LOCODE, Incoterms 2020, HS, đơn vị, container ISO 6346.",
+   "display": "Màu sắc chỉ dùng để biểu thị ý nghĩa. Giá trị thiếu hiển thị “Chưa nêu”; giá trị bị ẩn hiển thị “Ẩn với vai trò của bạn”.",
+   "overlays": "Esc để đóng, tiêu điểm quay về nút mở, điện thoại dùng bảng toàn chiều rộng.",
+   "charts": "Nét mảnh, một trục, chú giải khi có từ hai chuỗi trở lên, và chế độ bảng cho mọi biểu đồ. Tải khi cần.",
+   "map": "Cảng và tàu trên bản đồ thế giới chấm nhẹ. Tải khi cần.",
+   "documents": "Tài liệu đọc với hộp bằng chứng, bản xem trước trên giấy trắng, và tải lên có thanh tiến trình.",
+   "ai": "Màu gradient chỉ đánh dấu công việc AI. Mỗi giá trị AI đều có bằng chứng và độ tin cậy; không có gì tự lưu hay tự gửi."
+  },
+  "states": {
+   "variants": "Biến thể",
+   "sizes": "Kích thước",
+   "states": "Trạng thái"
+  },
+  "notes": {
+   "iconButton": "có nhãn + gợi ý",
+   "split": "hành động chính + lựa chọn khác",
+   "buttonLink": "điều hướng",
+   "kbd": "⌘ trên Mac, Ctrl ở nơi khác",
+   "exact": "chuỗi thập phân, không bao giờ là số thực",
+   "money": "đơn vị nhỏ nhất ISO 4217",
+   "quantity": "quy đổi chính xác",
+   "dates": "lịch bằng bàn phím · múi giờ",
+   "combobox": "gõ để lọc · tạo mới",
+   "slider": "hiếm dùng",
+   "fileDrop": "thả, chọn hoặc dán",
+   "party": "tìm theo tên hoặc mã số thuế · tạo ngay tại chỗ",
+   "port": "khoảng 300 cảng lớn",
+   "incoterm": "gợi ý rủi ro và chi phí",
+   "hs": "WCO + biểu thuế quốc gia",
+   "tracks": "Vận hành · Tài liệu · Tiền · Quy định",
+   "moneyText": "chính xác, mã tiền tệ mờ phía sau",
+   "countdown": "> 48 giờ màu chính · ≤ 48 giờ cảnh báo · ≤ 6 giờ chặn",
+   "kv": "Chưa nêu · Ẩn với vai trò của bạn",
+   "diff": "trường cũ → mới",
+   "dialog": "xác nhận bằng cách nhập cho thao tác không thể hoàn tác",
+   "menus": "mũi tên, gõ để tìm, menu con",
+   "toast": "có đếm ngược hoàn tác",
+   "chartTable": "rê chuột, phím ← →, hoặc Hiện bảng",
+   "map": "kéo, +/−, phím mũi tên",
+   "pdf": "nhấn vào một trường hoặc một ô",
+   "paper": "luôn màu trắng",
+   "uploader": "đặt tên tệp chứa *fail* để thấy thông báo lỗi",
+   "suggestion": "Tab để chấp nhận · Esc để từ chối",
+   "draft": "POST /ai/drafts · chưa có gì được lưu",
+   "approval": "chọn thẻ: A · E · R"
+  }
+ },
+ "find": {
+  "search": "Tìm kiếm",
+  "clear": "Xóa tìm kiếm",
+  "bar": "Tìm trên trang này",
+  "previous": "Kết quả trước",
+  "next": "Kết quả tiếp theo",
+  "close": "Đóng tìm kiếm",
+  "position": "{current} / {total}",
+  "none": "Không có kết quả"
+ }
+}

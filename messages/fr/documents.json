@@ -271,7 +271,12 @@
     "reading": "Lecture en cours. Il vous sera demandé de vérifier ce dont l’IA n’était pas sûre.",
     "typeFields": "Saisissez ses champs clés sur la page du document.",
     "openReview": "Examiner",
-    "open": "Ouvrir"
+    "open": "Ouvrir",
+    "source": {
+      "label": "D'où vient le fichier",
+      "upload": "Téléverser",
+      "drive": "Depuis le lecteur"
+    }
   },
   "requirements": {
     "problems": {
@@ -368,7 +373,58 @@
       "channels": {
         "email": "E-mail",
         "portal": "Lien du portail client"
-      }
+      },
+      "staleMerge": "Modifié depuis la dernière fusion - fusionnez à nouveau",
+      "sendTo": "Envoyer le jeu à {recipient}",
+      "sendNeedsMerge": "Fusionnez d'abord le jeu. L'envoi devient possible une fois fusionné.",
+      "sendResultTitle": "Résultat de l'envoi",
+      "sendResultRecipient": "Destinataire : {recipient}",
+      "sendResultStatus": "Statut : {status}",
+      "sendResultClose": "Terminé",
+      "recipientUnknown": "le destinataire",
+      "contactsRequired": "Choisissez au moins un contact.",
+      "firstContactTitle": "Premier message à ces contacts",
+      "firstContactBody": "EximFlow ne leur a jamais écrit. Vérifiez que les adresses sont correctes, puis envoyez.",
+      "firstContactConfirm": "Envoyer quand même"
+    },
+    "errors": {
+      "set_document_foreign": "Un de ces documents appartient à une autre expédition. Retirez-le et réessayez.",
+      "set_item_duplicate": "Un document figure deux fois dans le jeu. Gardez-le une seule fois.",
+      "set_not_merged": "Fusionnez le jeu en un seul PDF avant de l'envoyer.",
+      "set_has_drafts": "Les présentations à la banque exigent des documents finaux. Finalisez : {list}.",
+      "set_item_outdated": "Une version plus récente existe pour : {list}. Mettez le jeu à jour, puis fusionnez à nouveau.",
+      "set_item_not_pdf": "Ces documents ne sont pas des PDF et ne peuvent pas être fusionnés : {list}.",
+      "set_document_cost_bearing": "Les documents qui montrent les coûts fournisseurs ne peuvent pas entrer dans un jeu.",
+      "set_archived": "Ce jeu est archivé. Restaurez-le avant de le modifier, le fusionner ou l'envoyer.",
+      "set_merge_failed": "Le PDF n'a pas pu être assemblé. Réessayez.",
+      "pdf_unavailable": "Le service PDF n'est pas disponible pour le moment. Réessayez dans un instant.",
+      "channel_unavailable": "Ce mode d'envoi n'est pas encore disponible. Envoyez par e-mail.",
+      "set_sent": "Ce jeu a été envoyé pour validation. Créez-en un nouveau pour le modifier.",
+      "someDocuments": "certains documents"
+    },
+    "sendState": {
+      "scheduled": "Planifié pour {recipient}. Rien n'est encore parti.",
+      "queued": "En file pour {recipient}. Il part quand la boîte d'envoi l'expédie.",
+      "sending": "Envoi à {recipient} en cours.",
+      "sent": "Envoyé à {recipient}.",
+      "failed": "Envoi à {recipient} impossible : {error}",
+      "cancelled": "Annulé. Rien n'a été envoyé à {recipient}.",
+      "failedNoReason": "la boîte d'envoi a signalé une erreur"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# document de ce jeu est obsolète.} other {# documents de ce jeu sont obsolètes.}}",
+      "action": "Réémettre les documents obsolètes",
+      "title": "Réémettre les documents obsolètes",
+      "body": "{count, plural, one {# document sera rédigé de nouveau en brouillon à partir des données du jour. Vos modifications manuelles ne sont pas reportées. Le jeu repasse en brouillon.} other {# documents seront rédigés de nouveau en brouillon à partir des données du jour. Vos modifications manuelles ne sont pas reportées. Le jeu repasse en brouillon.}}",
+      "listLabel": "Documents à rédiger de nouveau",
+      "notSent": "Cette action n’envoie rien.",
+      "confirm": "Réémettre les documents",
+      "done": "{count, plural, one {# document rédigé de nouveau} other {# documents rédigés de nouveau}}",
+      "newDraft": "Nouveau brouillon : à finaliser avant la fusion",
+      "nothing": "Rien n’est obsolète dans ce jeu",
+      "itemFailed": "{item} n’a pas été rédigé de nouveau : {reason}",
+      "stale": "Ce jeu a changé depuis que vous l’avez ouvert. Rechargez pour voir la dernière version.",
+      "unchanged": "Rien n’a changé dans ces documents depuis leur émission, il n’y a donc rien à rédiger de nouveau"
     }
   },
   "courier": {
@@ -532,6 +588,23 @@
       "quotation": "Ouvrir le devis",
       "purchase_order": "Ouvrir le bon de commande"
     },
+    "purpose": {
+      "label": "Objet",
+      "placeholder": "Choisissez à quoi sert la lettre",
+      "hint": "Chaque objet est conservé comme une lettre distincte.",
+      "options": {
+        "bill_submission": "Remise des documents",
+        "irm_realisation": "Réalisation du transfert IRM",
+        "edpms_closure": "Clôture dans l’EDPMS"
+      }
+    },
+    "fix": {
+      "parties": "Ouvrir les parties de l’expédition",
+      "cargo": "Ouvrir la cargaison de l’expédition",
+      "customs": "Ouvrir la douane de l’expédition",
+      "irm": "Ouvrir les transferts reçus",
+      "dg": "Ouvrir la déclaration de marchandises dangereuses"
+    },
     "preview": "Aperçu",
     "previewLabel": "Aperçu du brouillon",
     "previewEmpty": "Choisissez l’enregistrement pour voir le brouillon.",
@@ -661,6 +734,15 @@
       "delivered": "Marqué comme livré",
       "returned": "Marqué comme retourné",
       "prepared": "Marqué comme préparé"
+    },
+    "contentsRequired": "Ajoutez au moins un document ou une ligne à l'envoi.",
+    "errors": {
+      "dispatch_document_foreign": "Un de ces documents appartient à une autre expédition.",
+      "dispatch_set_foreign": "Ce jeu de documents appartient à une autre expédition.",
+      "courier_name_required": "Indiquez le nom du coursier.",
+      "dispatch_transition_invalid": "Un envoi {current} ne peut pas passer à {target}. Il avance d'une étape à la fois.",
+      "dispatch_archived": "Cet envoi est archivé.",
+      "dispatch_dates_invalid": "Ces dates ne conviennent pas : envoi avant livraison, aucune dans le futur."
     }
   },
   "strip": {
@@ -947,12 +1029,23 @@
     "state": {
       "match": "Concorde",
       "missing": "Manquant",
-      "mismatch": "Diffère"
+      "mismatch": "Diffère",
+      "info": "À vérifier"
     },
     "sources": {
       "master": "Vos enregistrements",
       "lc": "Crédit documentaire"
-    }
+    },
+    "rules": {
+      "tenant": "Vos règles de contrôle",
+      "starter": "Règles de départ"
+    },
+    "asOf": "Au {date}",
+    "unrecorded": "{count, plural, one {# constat pas encore enregistré} other {# constats pas encore enregistrés}} : lancez le contrôle pour les trancher.",
+    "notRecorded": "Lancez le contrôle pour le trancher.",
+    "notReceived": "Pas encore reçu",
+    "empty": "Aucun document à comparer pour l'instant.",
+    "noReference": "Aucun document de comparaison."
   },
   "templates": {
     "title": "Modèles de documents",
@@ -1051,8 +1144,17 @@
       "byHand": "Ce modèle est écrit à la main : modifiez ses formulations dans la source ci-dessous, ou mettez-le en page avec des blocs.",
       "edited": "La source a été modifiée à la main après l’enregistrement par le concepteur : modifiez-la ci-dessous, ou rouvrez la mise en page.",
       "standard": "Ce modèle est la mise en page standard EximFlow : modifiez ses formulations dans la source ci-dessous, ou mettez-le en page avec des blocs.",
-      "empty": "Écrivez le modèle ci-dessous, ou mettez la page en forme avec des blocs."
-    }
+      "empty": "Écrivez le modèle ci-dessous, ou mettez la page en forme avec des blocs.",
+      "legacy": "Ce modèle a été mis en page avec l’ancien concepteur. Ouvrez-le dans le concepteur pour le convertir en modèle du concepteur."
+    },
+    "checkedByPreview": "Ce modèle utilise des fonctions que l’éditeur ne peut pas vérifier ici. L’aperçu ci-dessous montre le résultat.",
+    "designed": "Conçu",
+    "handEdit": {
+      "title": "Remplacer la mise en page par vos modifications ?",
+      "body": "Ce modèle a été mis en page dans le concepteur. Enregistrer une source écrite à la main supprime cette mise en page ; le concepteur proposera alors de repartir des blocs standard.",
+      "confirm": "Enregistrer et supprimer la mise en page"
+    },
+    "sourceChangedElsewhere": "Ce modèle a été modifié ailleurs après son ouverture. Vos modifications de la source sont conservées ; l’enregistrement peut demander de recharger d’abord."
   },
   "variants": {
     "title": "Variantes acheteurs",
@@ -1105,7 +1207,16 @@
     "archived": "Paramètres de {party} retirés",
     "printsIn": "Imprimé en {language}",
     "preview": "Aperçu dans la langue de l’acheteur",
-    "previewNote": "Données d’exemple ; les documents de l’acheteur utilisent ses propres enregistrements."
+    "previewNote": "Données d’exemple ; les documents de l’acheteur utilisent ses propres enregistrements.",
+    "helper": "Les documents générés pour cet acheteur suivent ces choix, sauf si vous choisissez un modèle ou une langue à la génération.",
+    "errors": {
+      "language_unavailable": "Les documents ne peuvent pas encore être imprimés en {language}. Disponibles : {available}.",
+      "language_unavailableNone": "Les documents ne peuvent pas encore être imprimés en {language}.",
+      "variant_party_invalid": "Choisissez un client ou un destinataire",
+      "variant_exists": "Cet acheteur a déjà une variante pour ce document",
+      "variant_wording_invalid": "Retirez '{{' ou '{%' du texte",
+      "variant_template_mismatch": "Choisissez un modèle du même type de document"
+    }
   },
   "designer": {
     "title": "{type} · concepteur",
@@ -1286,7 +1397,8 @@
       "gross": "poids brut",
       "containers": "numéros de conteneurs",
       "incoterm": "conditions de livraison",
-      "payment": "conditions de paiement"
+      "payment": "conditions de paiement",
+      "discount": "remise"
     },
     "sketch": {
       "nothing": "Rien de coché",
@@ -1314,6 +1426,491 @@
       "keepSource": "Garder la source et revenir",
       "footnote": "Rien ne change tant que vous n’enregistrez pas. Les paramètres du modèle conservent l’éditeur de source pour les formulations que le concepteur ne peut pas exprimer."
     },
-    "saveShort": "Enregistrer"
+    "saveShort": "Enregistrer",
+    "convert": {
+      "note": "Ce modèle a été enregistré avec l’ancien concepteur, sa mise en page étant stockée dans la source. Convertissez-le en modèle du concepteur pour conserver la mise en page comme données.",
+      "action": "Convertir en modèle du concepteur"
+    },
+    "unknown": {
+      "badge": "Plus disponible",
+      "hint": "EximFlow n’imprime plus cette valeur. Elle est retirée à l’enregistrement.",
+      "status": "{count, plural, one {# valeur n’est plus disponible et sera retirée} other {# valeurs ne sont plus disponibles et seront retirées}} à l’enregistrement",
+      "confirmTitle": "Retirer les valeurs qui ne sont plus disponibles ?",
+      "confirmBody": "Ces valeurs ne peuvent plus être imprimées et sont retirées de la mise en page à l’enregistrement : {names}.",
+      "confirm": "Retirer et enregistrer"
+    }
+  },
+  "origin": {
+    "title": "Certificats d'origine",
+    "add": "Ajouter un certificat d'origine",
+    "empty": "Aucun certificat d'origine pour l'instant.",
+    "emptyHint": "Enregistrez-en un quand l'acheteur ou la banque demande une preuve de l'origine des marchandises.",
+    "kind": {
+      "non_preferential": "Non préférentiel",
+      "preferential": "Préférentiel"
+    },
+    "status": {
+      "draft": "Brouillon",
+      "applied": "Demandé",
+      "issued": "Émis",
+      "rejected": "Rejeté",
+      "cancelled": "Annulé"
+    },
+    "row": {
+      "appliedOn": "Demandé le {date}",
+      "ref": "Réf. {ref}",
+      "number": "N° {number}",
+      "issuedOn": "{date}",
+      "open": "Ouvrir {form}"
+    },
+    "actions": {
+      "view": "Voir",
+      "edit": "Modifier",
+      "markApplied": "Marquer comme demandé",
+      "recordIssued": "Enregistrer l'émission",
+      "reject": "Rejeter",
+      "cancel": "Annuler le certificat"
+    },
+    "drawer": {
+      "titleNew": "Nouveau certificat d'origine",
+      "title": "Certificat d'origine",
+      "descriptionNew": "Indiquez ce qu'il certifie, sur quel formulaire il figure et quelles lignes il couvre.",
+      "descriptionLocked": "Ce certificat est émis. Il ne peut pas être modifié.",
+      "descriptionReadOnly": "Ce certificat ne peut plus être modifié.",
+      "close": "Fermer",
+      "save": "Enregistrer le certificat",
+      "create": "Créer le certificat",
+      "saved": "Certificat enregistré",
+      "created": "Certificat créé",
+      "transitioned": "Certificat passé à {status}"
+    },
+    "fields": {
+      "kind": "Ce qu'il certifie",
+      "form": "Formulaire",
+      "formPlaceholder": "Choisir un formulaire",
+      "formName": "Nom du formulaire",
+      "formNameHint": "Votre pack pays ne liste aucun formulaire pour cet itinéraire. Saisissez le formulaire tel que l'organisme émetteur le nomme.",
+      "toVerify": "À vérifier",
+      "agreement": "Accord",
+      "agreementHint": "L'accord commercial au titre duquel l'acheteur demande l'allègement des droits.",
+      "issuingBody": "Organisme émetteur",
+      "issuingBodyPlaceholder": "Rechercher des organismes certificateurs",
+      "issuingBodyEmpty": "Aucun organisme certificateur trouvé. Ajoutez-en un dans Tiers avec le rôle Organisme certificateur.",
+      "lines": "Lignes couvertes",
+      "linesEmpty": "Cet envoi n'a pas encore de lignes de cargaison.",
+      "lineOrigin": "Origine",
+      "lineCriterion": "Critère",
+      "lineSelect": "Inclure la ligne {no}",
+      "appliedOn": "Demandé le",
+      "applicationRef": "Référence de la demande",
+      "certificateNo": "Numéro du certificat",
+      "issuedOn": "Émis le",
+      "file": "Certificat émis (fichier)",
+      "fileHint": "PDF ou image du certificat tamponné.",
+      "reason": "Motif"
+    },
+    "detail": {
+      "number": "Numéro",
+      "issuedOn": "Émis le",
+      "appliedOn": "Demandé le",
+      "reference": "Référence de la demande",
+      "reason": "Motif",
+      "file": "Certificat émis",
+      "openFile": "Ouvrir le fichier du certificat",
+      "noFile": "Aucun fichier téléversé"
+    },
+    "transition": {
+      "applied": "Marquer comme demandé",
+      "issued": "Enregistrer l'émission",
+      "rejected": "Rejeter",
+      "cancelled": "Annuler le certificat",
+      "confirm": "Confirmer",
+      "back": "Retour"
+    },
+    "problems": {
+      "form": "Choisissez ou saisissez le formulaire.",
+      "lines": "Incluez au moins une ligne.",
+      "agreement": "Un certificat préférentiel nécessite son accord.",
+      "date": "Saisissez une date.",
+      "number": "Saisissez le numéro du certificat.",
+      "reason": "Indiquez le motif."
+    },
+    "errors": {
+      "agreement_required": "Un certificat préférentiel nécessite son accord.",
+      "criterion_on_non_preferential": "Le critère ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
+      "certificate_line_foreign": "Une des lignes n'est pas sur cet envoi. Rechargez et choisissez de nouveau les lignes.",
+      "issuing_body_invalid": "Ce tiers ne peut pas émettre de certificats. Choisissez un organisme certificateur.",
+      "form_unknown": "Ce formulaire ne figure pas dans le pack pays. Choisissez-en un dans la liste.",
+      "certificate_transition_invalid": "Cette étape n'est pas disponible depuis le statut actuel du certificat. Rechargez pour voir où il en est.",
+      "certificate_issued_locked": "Un certificat émis ne peut pas être modifié.",
+      "certificate_not_draft": "Le formulaire, l'accord, l'organisme émetteur et les lignes ne peuvent changer que tant que le certificat est un brouillon.",
+      "certificate_cancelled": "Un certificat annulé ne peut pas être modifié.",
+      "agreement_on_non_preferential": "L'accord ne s'applique qu'aux certificats préférentiels. Effacez-le ou changez le type.",
+      "origin_country_required": "Chaque ligne doit avoir son pays d'origine.",
+      "issued_before_applied": "La date d'émission ne peut pas précéder la date de la demande.",
+      "exporting_country_required": "L'envoi n'a pas de pays exportateur. Renseignez-le d'abord sur l'envoi.",
+      "origin_criterion_unknown": "Ce critère ne figure pas sur ce formulaire. Choisissez-en un dans la liste.",
+      "origin_criterion_required": "Chaque ligne d'une déclaration d'origine a besoin de son critère d'origine.",
+      "rex_number_required": "Ajoutez le numéro REX de l'entreprise avant de faire une déclaration d'origine."
+    },
+    "preferential": {
+      "statementGroup": "Déclaration d'origine (REX)",
+      "printsOnInvoice": "S'imprime sur la facture commerciale",
+      "draftInvoice": "Préparer la facture commerciale",
+      "draftCertificate": "Préparer le certificat",
+      "leaveForWorksheet": "Laisser pour la fiche d'origine",
+      "chooseCriterion": "Choisissez un critère",
+      "worksheetLink": "Fiche d'origine",
+      "criterionAllowed": "Utilisez l'un de ceux-ci : {allowed}",
+      "criterionRequired": "Choisissez le critère d'origine de cette ligne.",
+      "addRex": "Ajouter le numéro REX",
+      "changed": "Quelqu'un d'autre a modifié ce certificat. Rechargez pour voir la dernière version.",
+      "reload": "Recharger le certificat",
+      "hsHeading": "Position SH (HS)",
+      "criterionLine": "Critère (ligne {no})"
+    }
+  },
+  "signatures": {
+    "title": "Signatures numériques",
+    "loading": "Vérification des signatures…",
+    "empty": "Aucune signature numérique dans ce fichier.",
+    "noAccess": "Vous n'avez pas accès aux signatures de ce document.",
+    "unknownSigner": "Signataire inconnu",
+    "wholeDocument": "Document entier",
+    "partOfDocument": "Partie du document",
+    "state": {
+      "ok": "Valide",
+      "warn": "À vérifier",
+      "block": "Non valide"
+    },
+    "revocationNotChecked": "Révocation non vérifiée",
+    "fingerprint": "SHA-256 {value}",
+    "problems": {
+      "modified_after_signing": "Modifié après la signature",
+      "signature_invalid": "La signature ne correspond pas au fichier",
+      "not_whole_document": "Ne couvre pas tout le document",
+      "illegal_modifications": "Modifié après la signature d'une façon non autorisée",
+      "certificate_not_valid_at_signing_time": "Le certificat n'était pas valide au moment de la signature",
+      "chain_not_verified": "Chaîne de certificats non vérifiée",
+      "revocation_not_checked": "Révocation non vérifiée",
+      "signature_unreadable": "La signature est illisible"
+    },
+    "sign": {
+      "option": "Signer numériquement en tant que {name}",
+      "signatory": "Signer en tant que",
+      "reason": "Motif",
+      "reasonPlaceholder": "ex. Facture commerciale",
+      "hint": "Le PDF finalisé est signé avec le certificat de {name} et devient la version suivante.",
+      "done": "{title} finalisé et signé"
+    },
+    "errors": {
+      "certificate_invalid": "Impossible d'ouvrir ce certificat - vérifiez le fichier et le mot de passe",
+      "certificate_expired": "Le certificat de ce signataire a expiré.",
+      "not_signatory": "Seul ce signataire ou un propriétaire peut signer en son nom.",
+      "sign_requires_final": "Seul un document finalisé peut être signé.",
+      "no_certificate": "Ce signataire n'a pas de certificat de signature."
+    }
+  },
+  "legalisation": {
+    "title": "Légalisation",
+    "description": "Cachets et attestations que le pays de l'acheteur exige avant d'accepter les documents.",
+    "start": "Lancer une légalisation",
+    "empty": "Aucune légalisation pour l'instant",
+    "emptyBody": "Lancez un dossier lorsque le pays de l'acheteur exige des documents visés par une chambre, un ministère ou une ambassade.",
+    "jobTitle": "Légalisation · {country}",
+    "jobTitleNone": "Légalisation",
+    "open": "Ouvrir {name}",
+    "documentsCount": "{count, plural, one {# document} other {# documents}}",
+    "stepsProgress": "{done} étape(s) sur {total} terminée(s)",
+    "neededBy": "Nécessaire avant le {date}",
+    "neededIn": "{days, plural, =0 {aujourd'hui} one {dans # jour} other {dans # jours}}",
+    "overdue": "{days, plural, one {# jour de retard} other {# jours de retard}}",
+    "feesTotal": "Frais payés : {amount}",
+    "status": {
+      "pending": "En attente",
+      "in_progress": "En cours",
+      "done": "Terminée",
+      "blocked": "Bloquée"
+    },
+    "stepStatus": {
+      "pending": "En attente",
+      "submitted": "Transmis",
+      "done": "Fait",
+      "rejected": "Refusé"
+    },
+    "kind": {
+      "chamber_of_commerce": "Chambre de commerce",
+      "ministry_of_foreign_affairs": "Ministère des Affaires étrangères",
+      "embassy": "Ambassade",
+      "consulate": "Consulat",
+      "apostille": "Apostille",
+      "notary": "Notaire",
+      "other": "Autre"
+    },
+    "drawer": {
+      "createTitle": "Lancer une légalisation",
+      "createDescription": "Choisissez les documents. Les étapes sont préremplies d'après les règles de l'acheteur ; vous pouvez les modifier avant que la première ne commence.",
+      "close": "Fermer",
+      "cancel": "Annuler",
+      "create": "Lancer",
+      "readOnly": "Vous pouvez consulter ce dossier, mais pas le modifier."
+    },
+    "fields": {
+      "documents": "Documents à légaliser",
+      "documentsEmpty": "Cette expédition n'a pas encore de documents. Ajoutez-les d'abord dans la liste ci-dessus.",
+      "destination": "Pays de destination",
+      "destinationHint": "Laissez vide pour utiliser la destination de l'expédition.",
+      "neededBy": "Nécessaire avant le",
+      "note": "Note"
+    },
+    "details": {
+      "title": "Détails",
+      "save": "Enregistrer les détails",
+      "saved": "Détails enregistrés."
+    },
+    "steps": {
+      "title": "Étapes",
+      "hint": "Les étapes se suivent dans l'ordre. Seule la suivante peut être enregistrée.",
+      "locked": "La liste ne peut plus changer dès qu'une étape a commencé.",
+      "add": "Ajouter une étape",
+      "moveUp": "Monter {name}",
+      "moveDown": "Descendre {name}",
+      "remove": "Retirer {name}",
+      "kindLabel": "Étape {number}",
+      "save": "Enregistrer les étapes",
+      "saved": "Étapes enregistrées.",
+      "reset": "Annuler les modifications",
+      "saveFirst": "Enregistrez les modifications des étapes avant de noter une avancée.",
+      "none": "Aucune étape pour l'instant.",
+      "required": "L'acheteur n'a aucune règle pour ces documents. Ajoutez vous-même les étapes."
+    },
+    "step": {
+      "submit": "Marquer comme transmis",
+      "done": "Marquer comme fait",
+      "reject": "Refuser",
+      "resubmit": "Transmettre de nouveau",
+      "doneOn": "Date de réalisation",
+      "reference": "Référence",
+      "fee": "Frais",
+      "feeHint": "Facultatif",
+      "reason": "Pourquoi a-t-il été refusé ?",
+      "confirmDone": "Enregistrer comme fait",
+      "confirmReject": "Enregistrer le refus",
+      "cancel": "Annuler",
+      "submittedOn": "Transmis le {date}",
+      "doneOnText": "Fait le {date}",
+      "rejectedBecause": "Refusé : {reason}",
+      "recorded": "Étape enregistrée.",
+      "next": "Suivante"
+    },
+    "validation": {
+      "pickDocuments": "Choisissez au moins un document.",
+      "doneOnRequired": "Indiquez la date de réalisation.",
+      "doneOnFuture": "La date ne peut pas être dans le futur.",
+      "feeNumber": "Saisissez les frais sous forme de nombre.",
+      "reasonRequired": "Indiquez pourquoi il a été refusé."
+    },
+    "errors": {
+      "legalisation_document_foreign": "L'un de ces documents n'appartient pas à cette expédition.",
+      "step_transition_invalid": "Cette étape ne peut pas avancer ainsi. Les étapes se suivent dans l'ordre : terminez d'abord la précédente.",
+      "steps_locked": "Les étapes ne peuvent plus changer dès que l'une a commencé.",
+      "reason_required": "Indiquez pourquoi il a été refusé.",
+      "conflict": "Quelqu'un a modifié ce dossier après son ouverture. Rechargez pour voir ses modifications.",
+      "reload": "Recharger",
+      "legalisation_steps_required": "Aucun de ces documents n'a de règle de légalisation chez l'acheteur : ajoutez vous-même les étapes.",
+      "step_dates_invalid": "Les dates ne correspondent pas au statut de l'étape, ou elle s'est terminée avant d'être transmise.",
+      "legalisation_fee": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "fee_precision": "Ces frais ont plus de décimales que la devise n'en permet.",
+      "step_out_of_order": "Terminez l'étape précédente avant de transmettre celle-ci.",
+      "step_reopen_blocked": "Rouvrez d'abord les étapes suivantes : l'une d'elles a déjà commencé."
+    },
+    "started": "Légalisation lancée.",
+    "notFound": "Ce dossier de légalisation n'est plus sur l'expédition."
+  },
+  "errors": {
+    "forwarder_required": "Cette expédition n’a ni transitaire ni transporteur réservé. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre.",
+    "unvalued_lines": "Une ligne n’a pas de montant, ce document ne peut donc pas être rédigé. Saisissez un montant sur chaque ligne, puis rédigez-le de nouveau.",
+    "packing_material_required": "Le matériau d’emballage de l’expédition n’est pas renseigné. Renseignez-le dans les parties de l’expédition (bois traité selon la NIMP 15, ou sans bois), puis rédigez de nouveau la déclaration.",
+    "dangerous_goods_present": "Une ligne de cette expédition porte des données de marchandises dangereuses : une déclaration de cargaison non dangereuse ne peut pas être rédigée. Rédigez plutôt la déclaration de marchandises dangereuses.",
+    "customs_broker_required": "Cette expédition n’a pas de commissionnaire en douane. Ajoutez-en un dans les parties de l’expédition, puis rédigez de nouveau la lettre d’autorisation.",
+    "shipping_bill_required": "Cette expédition n’a pas encore de numéro de shipping bill. Saisissez-le dans l’onglet Douane, puis rédigez de nouveau la lettre.",
+    "no_remittance_allocated": "Aucun transfert reçu n’est encore affecté à cette expédition. Affectez-lui un transfert reçu, puis rédigez de nouveau la lettre.",
+    "doc_type_not_offered": "Ce document n’est proposé qu’aux entreprises de certains pays, et le vôtre n’en fait pas partie.",
+    "purpose_required": "Choisissez à quoi sert la lettre.",
+    "purpose_unknown": "Cet objet n’est pas disponible. Choisissez-en un dans la liste.",
+    "purpose_not_supported": "Ce document n’a pas d’objet. Choisissez un autre type de document ou rechargez la page."
+  },
+  "outOfDate": {
+    "badge": "Obsolète",
+    "filter": "Obsolète",
+    "empty": {
+      "title": "Aucun document obsolète",
+      "body": "Les documents émis dont les données ont changé depuis leur émission apparaissent ici."
+    },
+    "showAll": "Afficher tous les documents",
+    "title": "Les données de ce document ont changé après son émission.",
+    "changed": "Modifié :",
+    "more": "+{count} autres",
+    "fewer": "Afficher moins",
+    "checked": "Vérifié {when}",
+    "reissue": "Réémettre",
+    "reload": "Recharger",
+    "drafted": "Nouvelle version en brouillon",
+    "dismiss": "Fermer",
+    "dropped": "Non reporté : {fields}.",
+    "droppedHint": "Réappliquez ce qui compte encore.",
+    "line": "Ligne {n}",
+    "lineField": "Ligne {n} · {field}",
+    "dialog": {
+      "title": "Réémettre {title}",
+      "body": "Crée une nouvelle version à partir des données du jour. Vos modifications manuelles de cette version ne sont pas reportées.",
+      "date": "Date du document",
+      "confirm": "Réémettre"
+    },
+    "errors": {
+      "stale": "Ce document a changé depuis que vous l'avez ouvert. Rechargez pour voir la dernière version.",
+      "document_not_issued": "Seul un document émis peut être réémis. Finalisez plutôt ce brouillon.",
+      "document_superseded": "Une version plus récente de ce document existe. Ouvrez la dernière.",
+      "reissue_not_supported": "Ce type de document ne peut pas être réémis.",
+      "forwarder_required": "Choisissez d'abord un transitaire sur l'expédition, puis réémettez.",
+      "reissue_unchanged": "Rien n'a changé depuis l'émission de ce document : il n'y a rien à réémettre."
+    },
+    "fields": {
+      "consignee_lines": "consignataire",
+      "notify_lines": "partie à notifier",
+      "buyer": "acheteur",
+      "name": "nom",
+      "address": "adresse",
+      "country": "pays",
+      "lines": "lignes",
+      "quantity": "quantité",
+      "unit": "unité",
+      "description": "description",
+      "hs_code": "code SH",
+      "marks": "marques",
+      "packages_count": "colis",
+      "gross_weight": "poids brut",
+      "net_weight": "poids net",
+      "unit_price": "prix unitaire",
+      "customer_po_number": "numéro de commande de l'acheteur",
+      "customer_po_date": "date de commande de l'acheteur",
+      "incoterm": "Incoterm",
+      "incoterm_place": "lieu de l'Incoterm",
+      "payment_terms": "conditions de paiement",
+      "payment_method": "mode de paiement",
+      "pol_name": "port de chargement",
+      "pod_name": "port de déchargement",
+      "origin_country": "pays d'origine",
+      "destination_country": "pays de destination",
+      "mode": "mode de transport",
+      "goods_description": "description des marchandises",
+      "vessel_name": "navire",
+      "booking": "réservation",
+      "containers": "conteneurs",
+      "seller": "vendeur",
+      "currency": "devise",
+      "pol": "port de chargement",
+      "pod": "port de déchargement",
+      "place_of_receipt": "lieu de prise en charge",
+      "place_of_delivery": "lieu de livraison",
+      "totals": "totaux",
+      "amount": "montant",
+      "bank": "coordonnées bancaires",
+      "signatory": "signataire",
+      "lc": "crédit documentaire",
+      "packages": "colis",
+      "packing": "emballage",
+      "invoice_number": "numéro de facture",
+      "invoice_date": "date de facture",
+      "pi_number": "numéro de facture proforma",
+      "pi_date": "date de facture proforma",
+      "shipment_ref": "référence de l'expédition",
+      "latest_ship_date": "date limite d'expédition",
+      "doc_date": "date du document",
+      "line1": "adresse, ligne 1",
+      "line2": "adresse, ligne 2",
+      "city": "ville",
+      "region": "état ou région",
+      "postal_code": "code postal",
+      "tax_ids": "identifiants fiscaux",
+      "etd": "départ estimé",
+      "eta": "arrivée estimée",
+      "voyage_no": "numéro de voyage",
+      "carrier": "transporteur",
+      "forwarder": "transitaire",
+      "number": "numéro",
+      "seals": "scellés",
+      "size_type": "taille et type"
+    },
+    "checkFailed": {
+      "title": "Impossible de vérifier quels documents sont obsolètes",
+      "body": "Réessayez dans un instant."
+    }
+  },
+  "fromSample": {
+    "button": "Créer à partir d'un exemple",
+    "manual": "Copiez un modèle standard et modifiez-le dans le concepteur.",
+    "title": "Créer un modèle à partir d'un exemple",
+    "description": "Téléversez un document dans votre format ou celui de votre acheteur. EximFlow en tire un brouillon de modèle, laissé désactivé jusqu'à ce que vous l'activiez.",
+    "dropTitle": "Déposez un exemple ici ou choisissez un fichier",
+    "dropHint": "Un PDF, une photo ou un scan, un fichier Word (.docx) ou Excel (.xlsx), jusqu'à 25 Mo.",
+    "language": "Langue du modèle",
+    "name": "Nom (facultatif)",
+    "namePlaceholder": "Par exemple, facture de l'acheteur",
+    "start": "Créer le modèle",
+    "tryAgain": "Réessayer",
+    "chooseAnother": "Choisir un autre fichier",
+    "progress": "Progression",
+    "steps": {
+      "uploading": "Téléversement",
+      "preparing": "Préparation des pages",
+      "drafting": "Rédaction à partir de votre exemple"
+    },
+    "errors": {
+      "sample_format_unsupported": "Ce type de fichier ne peut pas être utilisé. Téléversez un PDF, une photo ou un scan, un fichier Word (.docx) ou Excel (.xlsx).",
+      "sample_too_long": "Utilisez un exemple de 10 pages ou moins.",
+      "document_not_ready": "Le fichier est encore en préparation. Réessayez dans un instant.",
+      "draft_failed": "Nous n'avons pas pu rédiger de modèle à partir de cet exemple. Essayez une copie plus nette ou partez d'un modèle standard.",
+      "draft_deferred": "La rédaction n'est pas disponible pour le moment. Rien n'a été enregistré ; réessayez dans quelques minutes.",
+      "not_found": "Le fichier téléversé n'est plus disponible. Téléversez-le à nouveau.",
+      "render_failed": "Ce fichier n'a pas pu être ouvert. Essayez une autre copie."
+    },
+    "panel": {
+      "title": "Valeurs que nous n'avons pas pu placer",
+      "count": "{count, plural, one {# valeur à associer} other {# valeurs à associer}}",
+      "empty": "Chaque valeur de votre exemple a trouvé un champ",
+      "loadError": "La liste des valeurs non placées n'est pas disponible. Vous pouvez tout de même modifier le modèle.",
+      "page": "Page {page}",
+      "cell": "Cellule {cell}",
+      "reasons": {
+        "no_field": "Aucun champ correspondant",
+        "key_not_allowed": "Champ non autorisé dans ce bloc",
+        "text_too_long": "Trop long pour un libellé"
+      },
+      "add": "Ajouter comme champ",
+      "leaveOut": "Laisser de côté",
+      "hidden": "Masquée pour l'instant",
+      "showAgain": "Afficher de nouveau",
+      "block": "Bloc",
+      "field": "Champ",
+      "confirm": "Ajouter",
+      "cancel": "Annuler",
+      "added": "Ajouté à {block}",
+      "noKeys": "Aucun autre champ ne convient à ce bloc",
+      "hint": "Les valeurs masquées reviennent au rechargement. Rien ici n'est enregistré avant que vous enregistriez le modèle."
+    },
+    "banner": {
+      "title": "Rédigé à partir de votre exemple · Désactivé",
+      "body": "Vérifiez-le, associez ce qui reste, puis activez-le. Rien n'est publié tant que vous ne l'avez pas fait."
+    },
+    "publish": {
+      "turnOn": "Activer",
+      "makeDefault": "En faire le modèle par défaut pour {language}",
+      "saveVariant": "Enregistrer comme variante acheteur",
+      "saveFirst": "Enregistrez d'abord vos modifications",
+      "turnedOn": "{name} est activé",
+      "conflict": "Modifié par quelqu'un d'autre — rechargez",
+      "reload": "Recharger"
+    }
   }
 }

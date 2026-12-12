@@ -127,6 +127,11 @@
     "send": "Envoyer au transitaire",
     "askOwner": "Demander l’envoi à un propriétaire",
     "changedSinceSent": "Modifié depuis l’envoi : rédigez-le et envoyez-le à nouveau.",
+    "statusDraft": "Modifié depuis le dernier document SI : rédigez-le à nouveau avant l’envoi.",
+    "statusDrafted": "Le document SI correspond à ces instructions et est prêt à être envoyé.",
+    "reloadTitle": "Ces instructions ont changé",
+    "reloadBody": "Quelqu’un a modifié ces instructions d’expédition après votre ouverture. Rechargez pour voir la dernière version, puis refaites votre modification.",
+    "reload": "Recharger",
     "setForwarder": "Définir le transitaire",
     "pane": "Vue",
     "paneForm": "Données",
@@ -699,7 +704,6 @@
     "titleFor": "Liste de colisage · {ref}"
   },
   "ai": {
-    "readConfirmation": "Remplir depuis la confirmation",
     "readContainer": "Lire l’ordre de libération",
     "readTicket": "Lire le ticket de pesée",
     "readBlDraft": "Lire le projet de B/L",
@@ -720,6 +724,7 @@
     "reviseConfirm": "Réviser",
     "revised": "Liste de colisage repassée en brouillon",
     "revisedBecause": "Révisée : {reason}",
+    "draftRows": "Suggéré par l’IA : {count, plural, one {# ligne ajoutée} other {# lignes ajoutées}}. Vérifiez la ligne de marchandise de chacune, puis enregistrez.",
     "finalTitle": "Définitive · révision {revision}",
     "finalBody": "Le document de liste de colisage a été rédigé à partir de cette version. Révisez-la avec un motif pour la modifier.",
     "newTitle": "Une nouvelle liste de colisage",
@@ -859,7 +864,20 @@
     "sdsMatch": "ONU {un}, classe {cls}, GE {pg} correspondent à la section 14 de la FDS.",
     "noDgBody": "Aucun des produits des lignes de marchandise n’a de données de marchandises dangereuses. Si l’un devrait en avoir, ajoutez-les sur le produit.",
     "productsLink": "Ouvrir les produits",
-    "sdsHelp": "Compare le numéro ONU, la classe et le groupe d’emballage avec la fiche de données de sécurité de chaque produit."
+    "sdsHelp": "Compare le numéro ONU, la classe et le groupe d’emballage avec la fiche de données de sécurité de chaque produit.",
+    "missingTitle": "Encore nécessaire pour finaliser",
+    "missing": {
+      "emergency_contact_name": "Nom du contact d'urgence",
+      "emergency_contact_phone": "Téléphone d'urgence 24 h/24",
+      "signatory_name": "Nom du signataire",
+      "place_of_signing": "Lieu de signature"
+    },
+    "missingTechnical": "Nom technique de la ligne {line} (N.S.A.)",
+    "staleTitle": "Cette déclaration a changé",
+    "staleBody": "Quelqu'un l'a modifiée après son chargement. Rechargez pour voir la dernière version ; vos modifications non enregistrées seront remplacées.",
+    "reload": "Recharger",
+    "missingOther": "Un autre détail est encore nécessaire",
+    "reasonTooShort": "Indiquez un motif d'au moins 5 caractères."
   },
   "closed": {
     "title": {
@@ -867,5 +885,70 @@
       "cancelled": "Cette expédition a été annulée"
     },
     "body": "Les réservations, conteneurs et documents restent tels quels et ne peuvent pas être modifiés ici."
+  },
+  "labels": {
+    "action": "Imprimer les étiquettes",
+    "saveFirst": "Enregistrez d'abord la liste de colisage",
+    "title": "Imprimer les étiquettes de colis",
+    "description": "Une étiquette par colis ou par palette, préparée comme un document à vérifier et imprimer.",
+    "per": "Une étiquette par",
+    "perPackage": "Colis",
+    "perPallet": "Palette",
+    "pageSize": "Taille d'étiquette",
+    "sizeA4": "Feuille A4",
+    "sizeThermal": "Thermique 100 x 150 mm",
+    "perPage": "Étiquettes par page A4",
+    "range": "Colis (facultatif)",
+    "rangeHint": "Par exemple 1-20 ou 1-20,25. Laissez vide pour tous.",
+    "preview": "Aperçu",
+    "previewLabel": "Aperçu des étiquettes",
+    "previewEmpty": "Choisissez les options puis sélectionnez Aperçu.",
+    "submit": "Préparer les étiquettes",
+    "cancel": "Annuler",
+    "done": "Étiquettes préparées ({number})",
+    "failedTitle": "Les étiquettes n'ont pas pu être créées",
+    "error": {
+      "no_packing_list": "Enregistrez d'abord la liste de colisage.",
+      "labels_too_many": "Plus de 2 000 étiquettes : imprimez une plage.",
+      "package_range_invalid": "La plage de colis n'est pas valide. Utilisez des numéros de la liste de colisage, comme 1-20 ou 1-20,25."
+    },
+    "noDraftRole": "Votre rôle ne permet pas de préparer des documents : les étiquettes ne peuvent qu'être prévisualisées."
+  },
+  "loadPlan": {
+    "title": "Plan de chargement",
+    "loading": "Chargement du plan de chargement",
+    "loadFailed": "Le plan de chargement n'a pas pu être chargé.",
+    "noAccess": "Vous n'avez pas accès au plan de chargement.",
+    "emptyTitle": "Rien à planifier pour l'instant",
+    "emptyBody": "Ajoutez des conteneurs et des colis pour voir comment la charge se répartit.",
+    "print": "Imprimer le plan de chargement",
+    "printSaveFirst": "Enregistrez d'abord une liste de colisage",
+    "printed": "Plan de chargement rédigé ({number})",
+    "printFailed": "Le plan de chargement n'a pas pu être rédigé.",
+    "packages": "{count, plural, one {# colis} other {# colis}}",
+    "numberNeeded": "Pas de numéro de conteneur",
+    "typeUnknown": "Type non renseigné",
+    "payload": "Charge utile",
+    "volume": "Volume",
+    "of": "{used} sur {capacity} ({pct} %)",
+    "capacityUnknown": "Capacité inconnue",
+    "typicalHint": "Capacité typique de ce type de conteneur - à vérifier auprès du transporteur",
+    "lines": "Lignes dans ce conteneur",
+    "noLines": "Rien n'est chargé dans ce conteneur.",
+    "linePackages": "{count, plural, one {# colis} other {# colis}}",
+    "dgClass": "Classe {imdg}",
+    "warnings": "Alertes",
+    "shipmentWarnings": "Alertes de l'expédition",
+    "generatedAt": "Calculé {time}",
+    "warning": {
+      "over_payload": "Au-dessus de la charge utile",
+      "near_payload": "Plus de 95 % de la charge utile",
+      "over_volume": "Plus que ce que le volume permet",
+      "missing_dimensions": "Certains colis n'ont pas de dimensions",
+      "missing_weight": "Certains colis n'ont pas de poids",
+      "dg_mixed_classes": "Classes de marchandises dangereuses différentes dans un conteneur - vérifiez la séparation",
+      "unassigned_packages": "{count, plural, one {# colis n'est pas dans un conteneur} other {# colis ne sont pas dans un conteneur}}"
+    },
+    "volumeUnknown": "Volume inconnu"
   }
 }

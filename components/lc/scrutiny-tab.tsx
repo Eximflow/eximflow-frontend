@@ -180,8 +180,8 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="mono rounded-chip bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-3">{item.clause_key}</span>
-                    <span className="text-[13.5px] font-semibold text-ink">{item.label}</span>
+                    <span className="mono shrink-0 rounded-chip bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-3">{item.clause_key}</span>
+                    <span className="min-w-0 break-words text-[13.5px] font-semibold text-ink">{item.label}</span>
                     {item.stale && <Pill tone="warn">{t("scrutiny.stale")}</Pill>}
                   </div>
                   <Segmented<ScrutinyDecision | "none">
@@ -274,7 +274,7 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
   const toast = useToast();
   const ai = useAiFeature("document_drafting");
   const q = useLcScrutiny(open ? lc.id : null);
-  const raw = amendmentRequest(lc.lc_number, q.data?.items ?? []);
+  const raw = amendmentRequest(lc.lc_number ?? t("shared.notStated"), q.data?.items ?? []);
   const req = { ...raw, clauses: raw.clauses.map((c) => ({ ...c, current: clauseText({ clause_key: c.key, text: c.current }, lc, t) })) };
   const [busy, setBusy] = useState(false);
   const text = [
@@ -283,7 +283,7 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
     ...req.clauses.flatMap((c, i) => [`${i + 1}. ${c.key} ${c.label}`, `   ${t("request.current")}: ${c.current}`, `   ${t("request.asked")}: ${c.proposed ?? "—"}`, ...(c.comment ? [`   ${t("request.why")}: ${c.comment}`] : []), ""]),
     t("request.closing"),
   ].join("\n");
-  const composeHref = `/inbox?compose=1&subject_type=letter_of_credit&subject_id=${encodeURIComponent(lc.id)}&title=${encodeURIComponent(t("request.subject", { number: lc.lc_number }))}&body=${encodeURIComponent(text)}${ai.enabled ? "&draft=ai" : ""}`;
+  const composeHref = `/inbox?compose=1&subject_type=letter_of_credit&subject_id=${encodeURIComponent(lc.id)}&title=${encodeURIComponent(t("request.subject", { number: lc.lc_number ?? t("shared.notStated") }))}&body=${encodeURIComponent(text)}${ai.enabled ? "&draft=ai" : ""}`;
   const canMark = lc.status === "under_review" || lc.status === "received";
   return (
     <PaddedDialog

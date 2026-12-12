@@ -11,7 +11,8 @@ import { useMutation } from "@tanstack/react-query";
 import { createMockStore, defineMockOp, etagOf, mockResponse, mockError, fromNow, DAY, HOUR, request, getApiMode } from "@/lib/api/core";
 import { useOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
-import { demoUser } from "@/lib/auth/session";
+import { RESTRICTED } from "@/lib/api/reports/adapt";
+import { demoPerson } from "@/lib/auth/demo-person";
 
 export type SavedView = Schema<"SavedViewRead">;
 export type ViewPage = Schema<"ViewPage">;
@@ -19,8 +20,12 @@ export type ViewLayout = Schema<"ViewLayout">;
 export type ViewPreference = Schema<"ViewPreferenceRead">;
 export type SavedViewScope = Schema<"SavedViewScope">;
 
-/** Pages the contract knows. Others (reports, module lists added later) use the same endpoints with their key. */
-export const VIEW_PAGES: readonly ViewPage[] = ["shipments", "orders", "payments", "parties", "inbox", "approvals"];
+/**
+ * List pages the contract's `ViewPage` enum knows (every key except `report:*`, which reports pass themselves).
+ * `satisfies` checks each entry against the generated enum; a test checks every `useListState({ page })` key is here.
+ */
+export const VIEW_PAGES = ["shipments", "orders", "payments", "parties", "inbox", "approvals",
+  "activity", "bank-submissions", "certificates", "claims", "customs-declarations", "documents", "forwards", "goods-receipts", "incentives", "invoices", "letters-of-credit", "licences", "price-lists", "products", "purchase-orders", "realisation-requests", "realisations", "receipts", "reminders", "remittances", "rfqs", "sales-enquiries", "sales-orders", "sales-pipeline", "sales-quotations", "screening", "scrips", "share-links", "stock", "tasks", "vendor-bills", "voice-notes", "returns", "guarantees", "job-work", "igst-check", "commissions"] as const satisfies readonly ViewPage[];
 
 /** The list state a view carries inside `filters` (the rest is `layout` and `group_by`). */
 export interface ViewFilters {
@@ -56,7 +61,7 @@ function view(id: string, page: string, name: string, scope: SavedViewScope, fil
     layout,
     group_by,
     show_empty: false,
-    owner_user_id: scope === "user" ? demoUser.id : null,
+    owner_user_id: scope === "user" ? demoPerson().id : null,
     created_at: fromNow(ago),
     updated_at: fromNow(ago),
     version: 1,
@@ -74,14 +79,23 @@ function defaultPref(page: string): ViewPreference {
 defineMockOp("list_saved_views", ({ query }) =>
   mockResponse(
     savedViewsStore
-      .list({ filter: (v) => (!query?.page || v.page === query.page) && (v.scope === "team" || v.owner_user_id === demoUser.id), sort: (a, b) => a.name.localeCompare(b.name) })
+      .list({ filter: (v) => (!query?.page || v.page === query.page) && (v.scope === "team" || v.owner_user_id === demoPerson().id), sort: (a, b) => a.name.localeCompare(b.name) })
       .map(strip),
   ),
 );
 defineMockOp("get_saved_view", ({ path }) => mockResponse(strip(savedViewsStore.get(path!.saved_view_id))));
+/** Columns a team view may not name: the backend checks them against the least-privileged role (`unknown_sort` / `unknown_column`). */
+function checkTeamReportView(page: string, scope: string, sort: string | null | undefined, columns: string[] | null | undefined) {
+  if (scope !== "team" || !page.startsWith("report:")) return;
+  const restricted = RESTRICTED[page.slice("report:".length) as keyof typeof RESTRICTED] ?? [];
+  if (sort && restricted.includes(sort.replace(/^-/, ""))) throw mockError(422, "A team view can't sort by this column", { code: "unknown_sort" }, "Unprocessable");
+  if (columns?.some((c) => restricted.includes(c))) throw mockError(422, "A team view can't include this column", { code: "unknown_column" }, "Unprocessable");
+}
+
 defineMockOp("create_saved_view", ({ body }) => {
   const b = body!;
   if (!b.name.trim()) throw mockError(422, "Name the view", undefined, "Validation failed");
+  checkTeamReportView(b.page, b.scope ?? "user", b.sort, b.columns);
   const now = new Date().toISOString();
   return mockResponse(
     strip(
@@ -92,8 +106,11 @@ defineMockOp("create_saved_view", ({ body }) => {
         filters: b.filters ?? {},
         layout: b.layout ?? "list",
         group_by: b.group_by ?? null,
+        sort: b.sort ?? null,
+        columns: b.columns ?? null,
+        display: b.display ?? {},
         show_empty: b.show_empty ?? false,
-        owner_user_id: (b.scope ?? "user") === "user" ? demoUser.id : null,
+        owner_user_id: (b.scope ?? "user") === "user" ? demoPerson().id : null,
         created_at: now,
         updated_at: now,
       }),
@@ -101,7 +118,11 @@ defineMockOp("create_saved_view", ({ body }) => {
   );
 });
 defineMockOp("update_saved_view", ({ path, body, ifMatch }) => {
-  const patch = Object.fromEntries(Object.entries(body ?? {}).filter(([, v]) => v !== null && v !== undefined)) as Partial<SavedView>;
+  // An explicit null clears sort, columns, group_by and display; for any other field it means "unchanged".
+  const clearable = new Set(["sort", "columns", "group_by", "display"]);
+  const patch = Object.fromEntries(Object.entries(body ?? {}).filter(([k, v]) => v !== undefined && (v !== null || clearable.has(k)))) as Partial<SavedView>;
+  const existing = savedViewsStore.get(path!.saved_view_id);
+  checkTeamReportView(existing.page, existing.scope, "sort" in patch ? patch.sort : existing.sort, "columns" in patch ? patch.columns : existing.columns);
   return mockResponse(strip(savedViewsStore.update(path!.saved_view_id, patch, ifMatch)));
 });
 defineMockOp("delete_saved_view", ({ path }) => {
@@ -136,17 +157,13 @@ export function resetSavedViewsMock() {
 
 const asPage = (page: string) => page as ViewPage;
 
-/**
- * Whether saved views work on this page. The API's `ViewPage` enum is closed (422 for any other key), so in http mode
- * pages outside it have no saved views yet; the mock serves any key.
- */
+/** Whether saved views work on this page (reports pass their own `report:<key>`; the dev catalogue page `patterns-demo` has them in mock mode only). */
 export function savedViewsSupported(page: string): boolean {
-  return getApiMode() === "mock" || VIEW_PAGES.includes(page as ViewPage);
+  if (page === "patterns-demo") return getApiMode() === "mock";
+  return page.startsWith("report:") || (VIEW_PAGES as readonly string[]).includes(page);
 }
 
 export function useSavedViews(page: string) {
-  // MOCK: GET /saved-views?page=<page> for pages outside the ViewPage enum (reports, new modules) — the backend
-  // reuses the endpoint with any page key (API_PLAN §RPT-02); the enum will widen. Until then http skips them.
   return useOp("list_saved_views", { query: { page: asPage(page) } }, { staleTime: 60_000, enabled: savedViewsSupported(page) });
 }
 

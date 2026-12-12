@@ -5,13 +5,14 @@
 import type { AutomationKey } from "./catalogue";
 import type { CallOpts, PageOpts, WriteOpts } from "./shared";
 import type {
-  AccuracyOverview,
+  AccuracyRead,
   AiWorkspaceSettings,
   AiWorkspaceSettingsUpdate,
   AutomationReadiness,
   AutonomySuggestion,
   JobKey,
   Policy,
+  SampleReviewCreate,
   PolicyWrite,
   SampleFilters,
   ShadowSample,
@@ -23,16 +24,16 @@ export interface AutonomyApi {
   setPolicy(key: AutomationKey, body: PolicyWrite): Promise<Policy>;
   /** `GET /automations/suggestions` (list_autonomy_suggestions): earned-autonomy proposals, never applied on their own. */
   suggestions(opts?: CallOpts): Promise<AutonomySuggestion[]>;
-  /** MOCK `GET /automations/{key}/readiness`: gate progress and evidence per action × recipient class. */
+  /** `GET /automations/{key}/readiness` (get_automation_readiness): gate progress and evidence per action × recipient class. */
   readiness(key: AutomationKey, opts?: CallOpts): Promise<AutomationReadiness>;
-  /** MOCK `GET /ai/accuracy`: per-job accuracy with intervals, shadow mode included. */
-  accuracy(opts?: CallOpts): Promise<AccuracyOverview>;
-  /** MOCK `GET /ai/accuracy/{job}/samples`: what AI would have done next to what staff did. */
+  /** `GET /ai/accuracy` (get_accuracy): per-job accuracy with intervals, shadow mode included. */
+  accuracy(opts?: CallOpts): Promise<AccuracyRead>;
+  /** `GET /ai/accuracy/{job}/samples` (list_accuracy_samples): what AI would have done next to what staff did. */
   samples(job: JobKey, filters?: SampleFilters, opts?: PageOpts): Promise<ShadowSamplePage>;
-  /** MOCK `POST /ai/accuracy/samples/{id}/review`: mark a disagreement reviewed, with a note. */
-  reviewSample(id: string, note: string | null): Promise<ShadowSample>;
-  /** MOCK `GET /ai/settings` */
+  /** `POST /ai/accuracy/samples/{id}/review` (review_accuracy_sample): a reviewer's note on a compared sample. */
+  reviewSample(id: string, body: SampleReviewCreate): Promise<ShadowSample>;
+  /** `GET /ai/settings` (get_ai_settings) */
   settings(opts?: CallOpts): Promise<AiWorkspaceSettings>;
-  /** MOCK `PUT /ai/settings` (If-Match: the version you loaded). */
+  /** `PUT /ai/settings` (put_ai_settings; If-Match: the version you loaded). */
   saveSettings(body: AiWorkspaceSettingsUpdate, opts: WriteOpts): Promise<AiWorkspaceSettings>;
 }

@@ -23,7 +23,8 @@
     "label": "Channel",
     "all": "All",
     "email": "Email",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "a2a": "Assistant"
   },
   "row": {
     "unread": "Unread",
@@ -290,6 +291,7 @@
     "done": "Message taken back. Nothing was sent."
   },
   "composer": {
+    "outOfDate": "{name} is out of date. Reissue it first, or send as is.",
     "title": "New message",
     "replyTitle": "Reply",
     "channel": "Channel",
@@ -414,7 +416,13 @@
       "future": "Can't be more than a day ahead",
       "duration": "0 to 1,440 minutes",
       "nextStep": "Say what the next step is"
-    }
+    },
+    "createTask": "Create a follow-up task",
+    "createTaskHint": "Adds a task due at the next-step time.",
+    "createTaskNeedsDate": "Set a next-step date to enable this.",
+    "doneWithTask": "{kind} logged. Task added: {step} ({when})",
+    "viewTask": "View task",
+    "followUpTitle": "Follow up: {kind}"
   },
   "templates": {
     "title": "Message templates",
@@ -498,5 +506,167 @@
       "locale": "Use a code like en, de-DE or pt-BR"
     }
   },
-  "searchShort": "Search"
+  "searchShort": "Search",
+  "cases": {
+    "title": "Cases",
+    "noun": "cases",
+    "search": "Search by number or subject",
+    "unassigned": "Unassigned",
+    "status": {
+      "open": "Open",
+      "waiting_on_party": "Waiting on party",
+      "waiting_on_us": "Waiting on us",
+      "reopened": "Reopened",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "category": {
+      "documents": "Documents",
+      "quality": "Quality",
+      "delivery": "Delivery",
+      "payment": "Payment",
+      "commercial": "Commercial",
+      "other": "Other"
+    },
+    "col": {
+      "ref": "Case",
+      "subject": "Subject",
+      "party": "Party",
+      "category": "Category",
+      "priority": "Priority",
+      "owner": "Owner",
+      "due": "Due",
+      "status": "Status",
+      "opened": "Opened"
+    },
+    "quick": {
+      "mine": "Mine",
+      "overdue": "Overdue",
+      "open": "Open"
+    },
+    "list": {
+      "emptyTitle": "No cases yet",
+      "emptyBody": "Open a case from a conversation in the Inbox to track a request or complaint to resolution.",
+      "openInbox": "Go to the Inbox"
+    },
+    "open": {
+      "action": "Open a case",
+      "title": "Open a case",
+      "description": "Track this conversation as a case with an owner, a priority and a due time.",
+      "category": "Category",
+      "priority": "Priority",
+      "subject": "Subject",
+      "subjectHint": "Leave it as the conversation's subject or say what the case is about.",
+      "submit": "Open case",
+      "done": "Case {ref} opened",
+      "blocked": "Link this conversation to a customer or supplier before opening a case.",
+      "existsGeneric": "This conversation already has a case.",
+      "chip": "Case {ref}",
+      "chipLabel": "Open case {ref}"
+    },
+    "record": {
+      "screen": "Case",
+      "noun": "case",
+      "overview": "Overview",
+      "tasks": "Tasks",
+      "files": "Files",
+      "history": "History",
+      "description": "Description",
+      "descriptionEmpty": "No description yet.",
+      "resolution": "How it was resolved",
+      "priority": "Priority",
+      "owner": "Owner",
+      "due": "Due",
+      "category": "Category",
+      "opened": "Opened",
+      "closedBanner": "This case is closed. Reopen it to change it.",
+      "readOnly": "Your role can read cases but not change them.",
+      "moved": "{ref} is now {status}",
+      "back": "Cases"
+    },
+    "move": {
+      "waiting_on_party": "Waiting on party",
+      "waiting_on_us": "Waiting on us",
+      "open": "Back to open",
+      "resolved": "Resolve with note",
+      "closed": "Close",
+      "reopened": "Reopen"
+    },
+    "resolve": {
+      "title": "Resolve {ref}",
+      "description": "Say what was done. The note stays on the case.",
+      "note": "What was done",
+      "placeholder": "Corrected BL draft v2 sent to the buyer",
+      "required": "Say what was done before resolving",
+      "submit": "Resolve case"
+    },
+    "links": {
+      "title": "Linked records",
+      "empty": "Nothing linked yet. Link the order, shipment or invoice this case is about.",
+      "add": "Link a record",
+      "remove": "Unlink {ref}",
+      "removed": "Unlinked {ref}",
+      "added": "Linked {ref}",
+      "pickTitle": "Link a record",
+      "pickDescription": "Choose the order, shipment or invoice this case is about.",
+      "search": "Search by number or party",
+      "noResults": "No matching records.",
+      "kind": {
+        "sales_order": "Sales order",
+        "purchase_order": "Purchase order",
+        "shipment": "Shipment",
+        "invoice": "Invoice",
+        "return": "Return"
+      },
+      "conversation": "Linked conversation",
+      "openConversation": "Open the conversation",
+      "noConversation": "This case wasn't opened from a conversation."
+    },
+    "settings": {
+      "tab": "Cases",
+      "title": "Response targets",
+      "description": "How many hours the team has to respond to a case, by priority. The due time of a new case is set from these.",
+      "hours": "Hours",
+      "hoursFor": "Response target for {priority} cases, in hours",
+      "save": "Save targets",
+      "saved": "Response targets saved",
+      "readOnly": "Only people who manage settings can change response targets.",
+      "range": "Use whole hours from 1 to 1,440",
+      "required": "Enter the hours",
+      "hint": "Applies to cases opened or re-prioritised from now on."
+    }
+  },
+  "interaction": {
+    "by": "by {name}",
+    "archived": "Archived",
+    "edit": "Edit",
+    "archive": "Archive",
+    "archivedToast": "{kind} archived",
+    "saved": "{kind} updated",
+    "save": "Save changes",
+    "editTitle": "Edit {kind}",
+    "showArchived": "Show archived",
+    "outcome": "Outcome: {outcome}",
+    "next": "Next step: {step}",
+    "viewTask": "View task",
+    "openRecord": "Open record",
+    "errors": {
+      "notAuthor": "Only the person who logged this can change it.",
+      "windowClosed": "This can only be edited for 7 days after it was logged.",
+      "changed": "Someone changed this after you opened it. Close it and try again.",
+      "archived": "This was removed. Nothing about it can change."
+    },
+    "editLabel": "Edit {kind} from {date}",
+    "archiveLabel": "Archive {kind} from {date}",
+    "openRecordLabel": "Open the {record} for the {kind} from {date}",
+    "confirmTitle": "Archive this {kind}?",
+    "confirmBody": "It leaves every list and can't be brought back. The follow-up task, if there is one, stays as it is.",
+    "confirmAction": "Archive {kind}"
+  }
 }

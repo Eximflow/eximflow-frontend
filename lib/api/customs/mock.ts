@@ -146,9 +146,16 @@ function seedJobs(): JobRecord[] {
 const state: CustomsDb = { declarations: seedDeclarations(), jobs: seedJobs() };
 
 /** Back to the seeded demo (tests, the demo's reset). */
+const resetHooks: (() => void)[] = [];
+/** Run `fn` whenever the customs mock database is reset (state kept beside it, e.g. drafted notes). */
+export function onCustomsReset(fn: () => void): void {
+  resetHooks.push(fn);
+}
+
 export function resetCustomsDb(): void {
   state.declarations = seedDeclarations();
   state.jobs = seedJobs();
+  for (const fn of resetHooks) fn();
 }
 
 /* ------------------------------------------------------------------ */
@@ -194,7 +201,7 @@ function readJob(shipmentId: string): CustomsJob {
     .filter((d) => d.shipment_id === shipmentId)
     .map((d) => ({ id: d.id, type_code: d.type_code, type_name: packDeclaration(d.country, d.type_code)?.name ?? d.type_code, number: d.number, declaration_date: d.declaration_date, status: d.status, cleared_on: d.cleared_on, exited_on: d.exited_on }));
   if (!job) {
-    return { id: null, shipment_id: shipmentId, exists: false, broker_id: null, broker_name: null, broker_job_ref: null, documents_sent: [], charges: [], charge_totals: [], notes: null, checklists: [], checklist_status: null, declarations, version: 0, created_at: null, updated_at: null };
+    return { id: null, shipment_id: shipmentId, exists: false, broker_id: null, broker_name: null, broker_job_ref: null, documents_sent: [], charges: [], charge_totals: [], costs_visible: true, notes: null, checklists: [], checklist_status: null, declarations, version: 0, created_at: null, updated_at: null };
   }
   const checklists = [...job.checklists].sort((a, b) => a.version_no - b.version_no).map((c) => ({ ...c, file_name: documentById(c.document_id)?.file_name ?? null }));
   return {
@@ -207,6 +214,8 @@ function readJob(shipmentId: string): CustomsJob {
     documents_sent: job.documents_sent.map((d) => ({ ...d, file_name: documentById(d.document_id)?.file_name ?? null })),
     charges: job.charges.map((c) => ({ ...c })),
     charge_totals: chargeTotals(job.charges),
+    // The mock shows the broker's charges to every role.
+    costs_visible: true,
     notes: job.notes,
     checklists,
     checklist_status: latestChecklist(checklists).latest?.status ?? null,

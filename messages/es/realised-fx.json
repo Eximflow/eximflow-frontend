@@ -1,0 +1,60 @@
+{
+  "title": "Ganancia/pérdida realizada",
+  "intro": "Ganancia o pérdida cambiaria sobre el dinero recibido en moneda extranjera, valorada en {currency}. Las ganancias son positivas y las pérdidas negativas.",
+  "tabs": {
+    "label": "Vistas de tipos de cambio",
+    "rates": "Tipos",
+    "realised": "Ganancia/pérdida realizada"
+  },
+  "filters": {
+    "from": "Desde",
+    "to": "Hasta",
+    "groupBy": "Agrupar por",
+    "groups": {
+      "month": "Mes",
+      "customer": "Cliente",
+      "shipment": "Envío",
+      "invoice": "Factura",
+      "payment": "Pago"
+    }
+  },
+  "totals": {
+    "label": "Totales del periodo",
+    "net": "Ganancia o pérdida neta",
+    "gains": "Ganancias",
+    "losses": "Pérdidas",
+    "count": "Cobros valorados",
+    "countValue": "{count, plural, one {# cobro} other {# cobros}}"
+  },
+  "table": {
+    "label": "Ganancia o pérdida realizada por grupo",
+    "group": "Grupo",
+    "count": "Cobros",
+    "gains": "Ganancias",
+    "losses": "Pérdidas",
+    "net": "Neto"
+  },
+  "empty": "No hay cobros en moneda extranjera en este periodo",
+  "missing": {
+    "title": "{count, plural, one {# cobro aún no puede} other {# cobros aún no pueden}} valorarse",
+    "line": "Falta el tipo de {currency} del {date}",
+    "add": "Añadir tipo"
+  },
+  "card": {
+    "title": "Ganancia/pérdida realizada este mes",
+    "empty": "No hay cobros en moneda extranjera este mes",
+    "open": "Ver el desglose",
+    "net": "Neto",
+    "gains": "Ganancias",
+    "losses": "Pérdidas",
+    "missing": "{count, plural, one {# cobro aún no puede} other {# cobros aún no pueden}} valorarse"
+  },
+  "summary": {
+    "invoice": "Ganancia/pérdida realizada en esta factura",
+    "payment": "Ganancia/pérdida realizada en este pago",
+    "missing": "Falta el tipo de {currency} del {date}",
+    "addRate": "Añadir tipo",
+    "error": "No se pudo cargar la ganancia/pérdida realizada.",
+    "retry": "Reintentar"
+  }
+}

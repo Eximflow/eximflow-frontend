@@ -21,8 +21,11 @@ import { PriceHistoryTab } from "./tabs/price-history-tab";
 import { SpecsTab } from "./tabs/specs-tab";
 import { CertificatesTab } from "./tabs/certificates-tab";
 import { SuppliersTab } from "./tabs/suppliers-tab";
+import { BomTab } from "./tabs/bom-tab";
+import { OriginTab } from "./tabs/origin-tab";
+import { ExportControlTab } from "./tabs/export-control-tab"; // PRD-14
 
-export type ProductTab = "details" | "classification" | "packing" | "dg" | "prices" | "specs" | "certificates" | "suppliers" | "files" | "history";
+export type ProductTab = "details" | "classification" | "packing" | "dg" | "prices" | "specs" | "certificates" | "suppliers" | "bom" | "origin" | "files" | "history";
 
 export function ProductRecordScreen({ id, tab }: { id: string; tab?: ProductTab }) {
   const t = useT("products");
@@ -91,6 +94,10 @@ export function ProductRecordScreen({ id, tab }: { id: string; tab?: ProductTab 
     { id: "specs", label: t("tabs.specs"), content: <SpecsTab product={p} readOnly={readOnly} /> },
     { id: "certificates", label: t("tabs.certificates"), content: <CertificatesTab product={p} readOnly={readOnly} /> },
     { id: "suppliers", label: t("tabs.suppliers"), content: <SuppliersTab product={p} readOnly={readOnly} /> },
+    { id: "bom", label: t("tabs.bom"), content: <BomTab product={p} readOnly={readOnly} /> },
+    // ORG-01 (origin worksheets, #43)
+    { id: "origin", label: t("origin.tab"), hidden: !perms.has("trade:read"), content: <OriginTab product={p} readOnly={readOnly || !perms.has("trade:write")} /> },
+    { id: "exportControl", label: t("tabs.exportControl"), content: <ExportControlTab product={p} readOnly={readOnly} /> }, // PRD-14
     { id: "files", label: t("tabs.files"), content: <FilesPanel subject={subject} readOnly={readOnly} /> },
     { id: "history", label: t("tabs.history"), content: <HistoryList subject={subject} /> },
   ];

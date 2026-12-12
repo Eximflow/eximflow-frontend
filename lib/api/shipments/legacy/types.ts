@@ -12,6 +12,8 @@ export type ShipmentGroupBy = "stage" | "risk" | "customer";
 export type BuiltInView = "all" | "attention" | "dg" | "at_sea" | "mine";
 
 export interface Person {
+  /** User id when known (mock people and the demo session); initials alone can collide. */
+  id?: string;
   initials: string;
   name: string;
 }

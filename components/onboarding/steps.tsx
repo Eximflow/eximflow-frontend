@@ -15,8 +15,8 @@ import { KIND_LABELS, PLANNED_KINDS } from "@/lib/api/data-imports";
 import { useImportSummary } from "@/components/data/data-screen";
 import { useIntegrations } from "@/lib/api/integrations/hooks";
 import { CATALOGUE } from "@/lib/api/integrations";
-import { laneErrors, laneFacts, packsForLanes, type OnboardingState, type TradeLane } from "@/lib/api/onboarding";
-import { useUpdateOnboarding } from "@/lib/api/onboarding/hooks";
+import { useOnboarding } from "@/lib/api/onboarding/hooks";
+import { laneErrors, laneFacts, packsForLanes, type TradeLane } from "@/lib/api/onboarding";
 import { usePackList, useTogglePack } from "@/lib/api/country-packs/hooks";
 import { toggledCodes } from "@/lib/api/country-packs";
 import { useInstallStarterRulePacks, useRequiredDocumentsPreview } from "@/lib/api/rule-packs/hooks";
@@ -35,8 +35,9 @@ import { packInitial, usePackSave } from "@/components/settings/registrations/re
 import { bankBody, bankInitial, useBankFields } from "@/components/settings/bank-accounts/fields";
 import { InviteForm, useRoleText } from "@/components/settings/users/users-screen";
 import { ProviderCard } from "@/components/integrations/integrations-screen";
+import { OnboardingImportEntry } from "@/components/onboarding-import/import-entry";
 import { PackForm } from "@/components/patterns";
-import { StepCard, useOnbT } from "./onboarding-screen";
+import { StepCard, useOnbStepT } from "./onboarding-screen";
 import paper from "@/components/ui/documents/paper.module.css";
 
 function useRefreshProgress() {
@@ -53,7 +54,7 @@ function NoPermission({ text }: { text: string }) {
 const ROLES: TradeRole[] = ["exporter", "importer", "trader"];
 
 export function CompanyStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const ws = useWorkspace();
   const { permissions } = usePermissions();
   if (!ws.data) return <div className="skeleton h-[420px] rounded-card" aria-label={t("loading")} />;
@@ -61,7 +62,7 @@ export function CompanyStep() {
 }
 
 function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const update = useUpdateWorkspace();
   const regs = useRegistrations();
   const refresh = useRefreshProgress();
@@ -177,7 +178,7 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
 /* ---------------------------------------------------------------- ONB-02 */
 
 export function BankStep() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const { permissions } = usePermissions();
   const canWrite = permissions.includes("finance:write");
   const accounts = useBankAccounts();
@@ -185,7 +186,7 @@ export function BankStep() {
   const create = useCreateBankAccount();
   const refresh = useRefreshProgress();
   const run = useRun();
-  const fields = useBankFields();
+  const fields = useBankFields({ bankParty: false }); // #367: the bank picker is a Settings field
   const [adding, setAdding] = useState(false);
   const initial = useMemo(() => bankInitial(null, { country: ws.data?.country ?? "", currency: ws.data?.base_currency ?? "" }), [ws.data]);
   const form = useForm(fields, initial);
@@ -257,7 +258,7 @@ export function BankStep() {
 /* ---------------------------------------------------------------- ONB-03 */
 
 export function TeamStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const role = useRoleText();
   const { permissions } = usePermissions();
   const members = useMembers();
@@ -299,7 +300,7 @@ export function TeamStep() {
 /* ---------------------------------------------------------------- ONB-04 */
 
 export function ImportStep() {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const imports = useImports();
   const summary = useImportSummary();
   const back = encodeURIComponent("/onboarding?step=import");
@@ -320,6 +321,11 @@ export function ImportStep() {
           </Link>
         ))}
       </div>
+      {/* --- #239 bring your old documents (IMX-05) */}
+      <div className="grid gap-3 empty:hidden md:grid-cols-3">
+        <OnboardingImportEntry />
+      </div>
+      {/* --- end #239 */}
       <p className="m-0 text-[12.5px] text-ink-3">
         {t("import.planned", { list: PLANNED_KINDS.map((k) => tx(`import.plannedKinds.${k}`)).join(", ") })} {t("import.help")}
       </p>
@@ -342,7 +348,7 @@ export function ImportStep() {
 /* ---------------------------------------------------------------- ONB-05 */
 
 export function ConnectStep() {
-  const { t } = useOnbT();
+  const { t } = useOnbStepT();
   const { permissions } = usePermissions();
   const q = useIntegrations();
   const entries = CATALOGUE.filter((c) => c.via === "integrations");
@@ -368,20 +374,21 @@ const CATS = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", 
 const INCOTERMS = ["EXW", "FCA", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DDP"] as const;
 const MODES = ["sea", "air", "road", "rail"] as const;
 
-export function LanesStep({ state }: { state: OnboardingState }) {
-  const { t, tx } = useOnbT();
+export function LanesStep() {
+  const { t, tx } = useOnbStepT();
   const ws = useWorkspace();
   const home = ws.data?.country ?? "IN";
   const ai = useAiEnabled();
-  const update = useUpdateOnboarding();
+  const refresh = useRefreshProgress();
   const install = useInstallStarterRulePacks();
   const packs = usePackList();
   const toggle = useTogglePack();
   const run = useRun();
   const { permissions } = usePermissions();
   const canEdit = permissions.includes("settings:manage");
-  const suggested = !state.trade_lanes.length && ai.enabled;
-  const [lanes, setLanes] = useState<TradeLane[]>(() => (state.trade_lanes.length ? state.trade_lanes : suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
+  const done = useOnboarding().data?.steps.find((x) => x.key === "trade_lanes")?.state === "done";
+  const suggested = ai.enabled && !done;
+  const [lanes, setLanes] = useState<TradeLane[]>(() => (suggested ? [{ product_category: "chemicals", hs_prefix: "29", destination_country: "DE", incoterm: "CIF", transport_mode: "sea" }] : [{ product_category: "chemicals", hs_prefix: null, destination_country: "", incoterm: "FOB", transport_mode: "sea" }]));
   const [fromAi, setFromAi] = useState(suggested);
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -396,7 +403,6 @@ export function LanesStep({ state }: { state: OnboardingState }) {
     if (valid.length !== lanes.length || !packs.data) return;
     setBusy(true);
     const ok = await run(async () => {
-      await update.mutateAsync({ current: state, patch: { trade_lanes: lanes } });
       await install.mutateAsync();
       const missing = needed.filter((c) => !packs.data!.enabled.includes(c));
       let list = packs.data!;
@@ -404,15 +410,17 @@ export function LanesStep({ state }: { state: OnboardingState }) {
         await toggle.mutateAsync({ list, code, on: true });
         list = { ...list, enabled: toggledCodes(list, code, true) };
       }
+      await refresh();
       return true;
-    }, { success: t("lanes.saved", { count: needed.length }) });
+    }, { success: t("lanes.applied", { count: needed.length }) });
     setBusy(false);
     void ok;
   };
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
       <div className="flex flex-col gap-3">
-        {fromAi && (
+        <Callout tone="info">{t("lanes.guide")}</Callout>
+        {fromAi && !done && (
           <div className="flex items-center gap-2 rounded-control bg-subtle px-3 py-2 text-[12.5px] text-ink-3">
             <AiLabel>{t("lanes.suggested")}</AiLabel>
             <span>{t("lanes.suggestedBody")}</span>
@@ -440,7 +448,7 @@ export function LanesStep({ state }: { state: OnboardingState }) {
             </Button>
             <span className="flex-1" />
             <Button variant="primary" loading={busy} onClick={save} disabled={!lanes.length}>
-              {needed.length ? t("lanes.saveWithPacks", { count: needed.length }) : t("lanes.save")}
+              {needed.length ? t("lanes.applyWithPacks", { count: needed.length }) : t("lanes.apply")}
             </Button>
           </div>
         )}
@@ -461,7 +469,7 @@ export function LanesStep({ state }: { state: OnboardingState }) {
 }
 
 function LanePreview({ lane, home }: { lane: TradeLane | undefined; home: string }) {
-  const { t, tx } = useOnbT();
+  const { t, tx } = useOnbStepT();
   const ok = lane && !Object.keys(laneErrors(lane)).length;
   const q = useRequiredDocumentsPreview(ok ? laneFacts(lane!, home) : null);
   const docs = q.data?.documents ?? [];

@@ -1,31 +1,36 @@
 {
   "tally": {
     "title": "Tally",
-    "intro": "Las facturas, notas de crédito y cobros se contabilizan en Tally a través de un pequeño puente en el equipo que ejecuta Tally. No se contabiliza nada hasta que el registro es final.",
-    "readOnly": "Los propietarios y administradores cambian la configuración de Tally; finanzas puede consultarla.",
-    "syncNow": "Sincronizar ahora",
-    "syncQueued": "Sincronización en cola. Los comprobantes pendientes se contabilizan en el próximo minuto.",
-    "bridgeOffline": "El puente está desconectado. Inicia EximFlow Bridge en el equipo de Tally y vuelve a sincronizar.",
-    "offlineTitle": "El puente no responde",
-    "offlineBody": "Los comprobantes esperan hasta que vuelva. Comprueba que {machine} esté encendido y que EximFlow Bridge se esté ejecutando.",
-    "bridge": {
-      "online": "Conectado",
+    "intro": "Las facturas, notas de crédito y cobros llegan a Tally a través del puente de Tally, un pequeño programa en el equipo que ejecuta Tally. Un registro entra en la cola de Tally por sí solo cuando es final.",
+    "readOnly": "Puedes ver la configuración de Tally. Para cambiar la asignación necesitas permiso para cambiar la configuración financiera.",
+    "connection": {
+      "not_set_up": "Sin configurar",
+      "waiting_for_bridge": "Esperando al puente",
       "offline": "Desconectado",
-      "never_connected": "Sin conectar"
+      "online": "Conectado"
     },
-    "facts": {
-      "bridge": "Puente",
+    "status": {
+      "title": "Conexión",
+      "connection": "Conexión",
       "company": "Empresa en Tally",
-      "lastSync": "Última sincronización",
-      "today": "Hoy"
+      "notSet": "Sin definir",
+      "lastSeen": "Visto {when}",
+      "lastSuccess": "Último envío {when}",
+      "neverSent": "Aún no se ha enviado nada",
+      "waiting": "Pendiente de envío",
+      "attention": "Requiere atención",
+      "failed": "Con error",
+      "succeeded": "En Tally",
+      "missingTitle": "Algunos registros aún no se pueden enviar"
     },
-    "notInstalled": "Aún sin instalar",
-    "none": "Sin definir",
-    "never": "Nunca",
-    "seen": "visto {when}",
-    "next": "siguiente {when}",
-    "synced": "{count} sincronizados",
-    "pendingFailed": "{pending} pendientes · {failed} fallidos",
+    "bridges": {
+      "title": "Puentes",
+      "version": "Puente {version}",
+      "tallyUnknown": "Versión de Tally no informada",
+      "seen": "Visto {when}",
+      "companyClosed": "La empresa no está abierta en Tally en este equipo. Ábrela allí para que se puedan enviar los registros.",
+      "none": "Todavía no se ha conectado ningún puente de Tally."
+    },
     "kinds": {
       "sales_invoice": "Factura comercial",
       "credit_note": "Nota de crédito",
@@ -36,70 +41,193 @@
       "ledger": "Cuenta contable",
       "party": "Cuenta de contraparte"
     },
-    "ledgers": {
-      "sales_export": "Ventas de exportación",
-      "sales_domestic": "Ventas nacionales",
-      "freight": "Flete recuperado",
-      "insurance": "Seguro recuperado",
-      "bank_charges": "Gastos bancarios",
-      "forex_gain_loss": "Diferencia de cambio",
-      "round_off": "Redondeo"
-    },
     "log": {
       "title": "Registro de sincronización",
-      "meta": "Primero los fallos, para que una corrección resuelva muchos",
+      "meta": "Cada registro enviado a Tally, del más reciente al más antiguo",
       "filter": "Mostrar",
+      "kind": "Tipo",
       "filters": {
         "all": "Todos",
-        "failed": "Fallidos",
-        "pending": "Pendientes",
-        "synced": "Sincronizados"
+        "needs_attention": "Requiere atención",
+        "failed": "Con error",
+        "pending": "En espera",
+        "succeeded": "En Tally"
       },
-      "group": "{message} · {count, plural, one {# comprobante} other {# comprobantes}}",
-      "empty": "No hay nada que mostrar.",
+      "kinds": {
+        "all": "Todos los tipos",
+        "ledger": "Cuentas de clientes",
+        "sales_voucher": "Comprobantes de venta",
+        "receipt_voucher": "Comprobantes de cobro",
+        "credit_note_voucher": "Comprobantes de nota de crédito",
+        "debit_note_voucher": "Comprobantes de nota de débito",
+        "cancel_voucher": "Anulaciones",
+        "export_masters": "Nombres desde Tally",
+        "purchase_voucher": "Comprobantes de compra",
+        "payment_voucher": "Comprobantes de pago"
+      },
+      "empty": "Aún no se ha enviado nada a Tally",
+      "emptyFiltered": "Nada coincide con estos filtros.",
       "more": "Cargar entradas anteriores",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, one {# intento} other {# intentos}}",
       "retry": "Reintentar",
-      "retrying": "Reintentando {ref}",
-      "attempts": "{count} intentos",
-      "status": {
-        "synced": "Sincronizado",
-        "pending": "Pendiente",
-        "failed": "Fallido",
-        "retrying": "Reintentando"
-      }
+      "retried": "De nuevo en cola: {ref}",
+      "inTally": "Ya está en Tally",
+      "confirmTitle": "¿Marcar {ref} como ya registrado en Tally?",
+      "confirmBody": "Hazlo solo si lo encontraste en el Libro diario de Tally. EximFlow no lo volverá a enviar.",
+      "confirm": "Marcar como en Tally",
+      "confirmed": "Marcado como en Tally"
     },
     "map": {
-      "title": "Asignación de comprobantes y cuentas",
+      "title": "Asignación",
       "meta": "Nombres exactamente como están en Tally",
-      "vouchers": "Tipos de comprobante",
-      "ledgers": "Cuentas contables",
-      "parties": "Cuentas de contrapartes",
-      "perParty": "Una cuenta por contraparte",
-      "perPartyHelp": "Se crea en Tally en Sundry Debtors si no existe.",
-      "single": "Una cuenta para todos",
-      "singleHelp": "Todos los compradores se contabilizan en la misma cuenta.",
-      "singleLedger": "Nombre de la cuenta",
-      "costCentre": "Centro de costo",
-      "costCentreHelp": "Opcional. Se aplica a cada comprobante.",
-      "auto": "Contabilizar automáticamente",
-      "autoHelp": "Las facturas y los cobros finales se contabilizan solos. Desactivado: esperan a Sincronizar ahora.",
-      "nameError": "Introduce el nombre exactamente como en Tally (no se permiten comillas, barras invertidas ni corchetes angulares).",
+      "groups": {
+        "company": "Empresa y fecha de inicio",
+        "sales": "Ventas y notas",
+        "receipts": "Cobros y banco",
+        "tax": "Impuestos y redondeo",
+        "customers": "Clientes",
+        "rates": "Tipos de cambio"
+      },
+      "enabled": "Enviar registros a Tally",
+      "enabledHelp": "Las facturas, notas y cobros finales entran en la cola de Tally por sí solos.",
+      "company": "Empresa en Tally",
+      "companyRequired": "Elige la empresa de Tally antes de activar el envío.",
+      "syncFrom": "Enviar registros con fecha desde",
+      "syncFromHelp": "Déjalo vacío para enviar todos los registros.",
+      "salesLedger": "Cuenta de ventas",
+      "creditNoteLedger": "Cuenta de notas de crédito",
+      "debitNoteLedger": "Cuenta de notas de débito",
+      "salesVoucher": "Tipo de comprobante de venta",
+      "creditNoteVoucher": "Tipo de comprobante de nota de crédito",
+      "debitNoteVoucher": "Tipo de comprobante de nota de débito",
+      "receiptVoucher": "Tipo de comprobante de cobro",
+      "bankLedger": "Cuenta bancaria",
+      "bankCharges": "Cuenta de comisiones bancarias",
+      "forex": "Cuenta de diferencias de cambio",
+      "roundOff": "Cuenta de redondeo",
+      "customerGroup": "Grupo de clientes",
+      "template": "Nombre de la cuenta del cliente",
+      "templateHelp": "Se forma con datos del cliente: legal_name, display_name, country o currency, cada uno entre llaves.",
+      "overrides": "{banks, plural, one {# cuenta bancaria} other {# cuentas bancarias}} y {parties, plural, one {# cliente} other {# clientes}} usan su propia cuenta.",
+      "currency": "Se registra en {currency}",
+      "rateSource": "Tipo de cambio que se usa",
+      "rateSources": {
+        "any": "Cualquier tipo registrado",
+        "reference": "Tipo de referencia",
+        "bank": "Tipo del banco",
+        "manual": "Tipo introducido a mano"
+      },
+      "rateMaxAge": "Tipo más antiguo que se usa",
+      "days": "días",
+      "noNames": "Aún no se han leído los nombres de Tally. Mientras tanto, escribe cada nombre exactamente como está en Tally.",
+      "namesRead": "Nombres leídos de Tally {when}",
+      "refresh": "Actualizar nombres desde Tally",
+      "refreshed": "Se pidieron los nombres al puente",
+      "typed": "Usar «{name}»",
       "save": "Guardar asignación",
       "saved": "Asignación guardada",
       "discard": "Descartar cambios",
-      "conflict": "Otra persona cambió la asignación. Recarga para verla y vuelve a hacer tu cambio."
+      "conflict": "Otra persona cambió la asignación. Recarga para verla y vuelve a hacer tu cambio.",
+      "reload": "Recargar",
+      "purchases": {
+        "title": "Compras y pagos",
+        "purchaseLedger": "Cuenta de compras",
+        "expenseLedger": "Cuenta de gastos (facturas de servicios)",
+        "inputIgst": "Cuenta de IGST soportado",
+        "inputCgst": "Cuenta de CGST soportado",
+        "inputSgst": "Cuenta de SGST soportado",
+        "inputTax": "Cuenta de impuesto soportado",
+        "supplierGroup": "Grupo de proveedores",
+        "purchaseVoucher": "Tipo de comprobante de compra",
+        "paymentVoucher": "Tipo de comprobante de pago"
+      }
     },
-    "bridgeSetup": {
-      "title": "Configurar el puente",
-      "meta": "Una vez por equipo con Tally",
-      "step1": "Instala EximFlow Bridge en el equipo que ejecuta Tally.",
-      "download": "Descargar para Windows",
-      "step2": "Abre el puente y pega una clave de vinculación. Cada clave funciona una vez y caduca en una hora.",
-      "createKey": "Crear clave de vinculación",
+    "keys": {
+      "title": "Claves del puente",
+      "meta": "Cada puente de Tally inicia sesión con su propia clave",
+      "new": "Nueva clave",
+      "createTitle": "Nueva clave del puente",
+      "label": "Nombre",
+      "labelHelp": "Dónde se usa la clave, por ejemplo PC de contabilidad.",
+      "create": "Crear clave",
+      "empty": "Aún no hay claves",
+      "more": "Mostrar más claves",
+      "lastUsed": "Usada {when}",
+      "neverUsed": "Nunca usada",
+      "expires": "Deja de funcionar {when}",
+      "states": {
+        "active": "Activa",
+        "expiring": "Por caducar",
+        "expired": "Caducada",
+        "revoked": "Revocada"
+      },
+      "replace": "Reemplazar",
+      "replaceTitle": "¿Reemplazar {label}?",
+      "replaceBody": "Recibes una clave nueva. La anterior sigue funcionando 24 horas, para que actualices el archivo de la clave en el equipo de Tally y reinicies el puente.",
+      "replaceConfirm": "Reemplazar clave",
+      "revoke": "Revocar",
+      "revokeTitle": "¿Revocar {label}?",
+      "revokeBody": "El puente que usa esta clave deja de enviar a Tally de inmediato.",
+      "revokeConfirm": "Revocar clave",
+      "revoked": "Clave revocada",
+      "tokenTitle": "Tu nueva clave del puente",
+      "tokenOnce": "Cópiala ahora: no volverás a verla. Guárdala en el archivo de la clave en el equipo de Tally.",
       "copy": "Copiar clave",
       "copied": "Copiada",
-      "expires": "caduca {when}",
-      "step3": "Elige la empresa de Tally. El puente aparecerá aquí como Conectado en un minuto."
+      "done": "Listo"
+    },
+    "setup": {
+      "title": "Configurar el puente de Tally",
+      "meta": "Una vez por equipo con Tally",
+      "step1": "En Tally, activa el servidor XML en el puerto 9000 y deja abierta la empresa a la que envías.",
+      "step2": "Crea una clave en Claves del puente y guárdala en un archivo en el equipo de Tally.",
+      "step3": "Pon la dirección de EximFlow en la configuración del puente y ejecuta su comprobación. El puente aparece aquí en un minuto."
+    },
+    "tile": {
+      "attention": "{count, plural, one {# requiere revisión} other {# requieren revisión}}"
+    },
+    "reviews": {
+      "title": "Coincidencias por revisar ({count})",
+      "heading": "Coincidencias por revisar",
+      "meta": "Nombres de Tally que EximFlow no pudo emparejar por su cuenta",
+      "showResolved": "Mostrar resueltas",
+      "empty": "Nada que revisar. Los nombres de Tally coinciden con sus registros.",
+      "more": "Cargar más",
+      "kind": {
+        "ledger": "Cuenta contable",
+        "stock_item": "Artículo de inventario"
+      },
+      "reason": {
+        "ambiguous": "Varias coincidencias posibles",
+        "missing": "Ya no está en Tally"
+      },
+      "status": {
+        "linked": "Vinculada",
+        "ignored": "Ignorada"
+      },
+      "parent": "En {group}",
+      "candidateCount": "{count, plural, one {# candidato} other {# candidatos}}",
+      "ignoreOnly": "EximFlow aún no puede listar sus artículos de inventario de Tally, así que este solo se puede ignorar.",
+      "link": "Vincular",
+      "ignore": "Ignorar",
+      "cancel": "Cancelar",
+      "linkTitle": "Vincular «{name}»",
+      "candidates": "Coincidencias posibles",
+      "searchParty": "O busque otro cliente o proveedor",
+      "searchProduct": "O busque otro producto",
+      "missingHelp": "Este nombre ya no está en Tally. Elija el nombre que tiene ahora allí.",
+      "refreshFirst": "Primero actualice los nombres desde Tally",
+      "tallyName": "Nombre en Tally",
+      "linkedTo": "Vinculado a {name}",
+      "ignoredToast": "Ignorada",
+      "errors": {
+        "noPermission": "No tiene permiso para vincular ni ignorar nombres de Tally.",
+        "closed": "Alguien ya resolvió esto",
+        "alreadyLinked": "Ese registro ya está vinculado a otro nombre de Tally",
+        "nameTaken": "Ese nombre de Tally ya está vinculado a otro registro",
+        "nameUnknown": "Ese nombre no está en los últimos nombres de Tally: actualice los nombres primero"
+      }
     }
   },
   "title": "Importar y exportar",
@@ -126,6 +254,8 @@
     "summaryDone": "{created} importados, {invalid} por corregir, {duplicate} ya existen",
     "summaryOpen": "{valid} listos, {invalid} por corregir, {duplicate} ya existen",
     "continue": "Continuar",
+    "otherKind": "Otros registros",
+    "unavailable": "Aún no disponible aquí",
     "empty": {
       "title": "Aún no hay importaciones",
       "body": "Trae contrapartes y productos de las hojas que ya usas. Descarga una plantilla o sube tu propio archivo."
@@ -182,5 +312,133 @@
     "running": "Ya se está preparando una exportación. Espera a que termine.",
     "listsNote": "¿Solo necesitas una lista?",
     "listsLink": "Usa Exportar en esa lista."
+  },
+  "accounting": {
+    "intro": "Las facturas, notas de crédito, notas de débito, clientes y recibos se envían a {provider} cuando son definitivos. Todo lo enviado aparece abajo.",
+    "readOnly": "Puede ver cómo está configurado. Conectar, asignar y reenviar requiere permiso para gestionar integraciones.",
+    "connect": "Conectar {provider}",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "¿Desconectar {provider}?",
+    "disconnectBody": "La sincronización se detiene y se olvida el inicio de sesión. El registro de sincronización se conserva y lo que ya está en su contabilidad no cambia.",
+    "disconnected": "{provider} desconectado",
+    "state": {
+      "not_connected": "No conectado",
+      "connected": "Conectado",
+      "needs_reconnect": "Requiere reconexión"
+    },
+    "status": {
+      "title": "Conexión",
+      "lastSuccess": "Último envío {when}",
+      "neverSent": "Aún no se ha enviado nada",
+      "organisation": "Organización",
+      "notConnected": "No conectado",
+      "connectedSince": "Conectado",
+      "queued": "En cola",
+      "waiting": "Esperando una asignación",
+      "failed": "Con error",
+      "doneToday": "Enviados hoy"
+    },
+    "reconnect": {
+      "title": "Reconecte {provider} para seguir sincronizando",
+      "body": "{provider} necesita que vuelva a iniciar sesión. Las entradas esperan y se envían después de reconectar.",
+      "action": "Reconectar {provider}"
+    },
+    "blocked": {
+      "title": "Desconecte primero {current}",
+      "open": "Abrir {current}"
+    },
+    "return": {
+      "connected": "{provider} conectado",
+      "errorTitle": "No se conectó {provider}",
+      "errors": {
+        "oauth_state_invalid": "El enlace de inicio de sesión caducó o ya se usó. Vuelva a conectar.",
+        "oauth_denied": "No se permitió el acceso en la página de inicio de sesión. Vuelva a conectar y permita el acceso.",
+        "oauth_exchange_failed": "La página de inicio de sesión del proveedor no aceptó la conexión. Vuelva a conectar.",
+        "oauth_failed": "No se pudo completar la conexión. Intente conectar de nuevo.",
+        "accounting_already_connected": "Desconecte primero la otra contabilidad y luego conecte esta.",
+        "unknown_provider": "Este no es un servicio de contabilidad al que EximFlow se conecte.",
+        "other": "Algo salió mal al conectar. Inténtelo de nuevo."
+      }
+    },
+    "map": {
+      "title": "Asignación",
+      "meta": "Elija cómo se llama en {provider} cada cuenta, impuesto y artículo de EximFlow.",
+      "groups": {
+        "accounts": "Cuentas",
+        "taxes": "Impuestos",
+        "items": "Artículos",
+        "bank_accounts": "Cuentas bancarias"
+      },
+      "accountKeys": {
+        "export_sales": "Ventas de exportación",
+        "domestic_sales": "Ventas nacionales",
+        "credit_notes": "Notas de crédito",
+        "debit_notes": "Notas de débito",
+        "bank_charges": "Gastos bancarios"
+      },
+      "itemKeys": {
+        "sales": "Bienes vendidos en facturas"
+      },
+      "taxDefault": "Facturas sin tratamiento fiscal",
+      "bankDefault": "Cualquier otra cuenta bancaria",
+      "choose": "Elegir en {provider}",
+      "noOptions": "No hay nada que elegir en {provider}",
+      "missingTitle": "Falta asignar",
+      "waitingNote": "{count, plural, one {# entrada espera una asignación y se empezará a enviar al guardar.} other {# entradas esperan una asignación y se empezarán a enviar al guardar.}}",
+      "save": "Guardar asignación",
+      "saveWaiting": "Guardar y enviar {count, plural, one {# entrada en espera} other {# entradas en espera}}",
+      "saved": "Asignación guardada",
+      "conflict": "Alguien cambió esta asignación después de que usted la cargara. Recargue para ver su versión.",
+      "reload": "Recargar",
+      "optionsFailed": "No se pudo cargar la lista de cuentas de {provider}.",
+      "optionsRetry": "Reintentar"
+    },
+    "log": {
+      "title": "Registro de sincronización",
+      "meta": "Todo lo enviado o pendiente de enviar, lo más reciente primero.",
+      "filter": "Filtrar por estado",
+      "filters": {
+        "all": "Todos",
+        "waiting": "En espera",
+        "failed": "Con error",
+        "pending": "En cola",
+        "done": "Enviados"
+      },
+      "empty": "Aún no se ha enviado nada.",
+      "emptyFiltered": "No hay entradas con este estado.",
+      "more": "Cargar más",
+      "retry": "Reintentar",
+      "retried": "Reenviando {ref}",
+      "notRetryable": "Esta entrada no se puede reenviar. Quizá ya se envió o se canceló.",
+      "attempts": "{count} intentos",
+      "recordTypes": {
+        "contact": "Cliente",
+        "invoice": "Factura",
+        "credit_note": "Nota de crédito",
+        "debit_note": "Nota de débito",
+        "payment": "Recibo"
+      },
+      "actions": {
+        "create": "Crear",
+        "update": "Actualizar",
+        "void": "Anular"
+      },
+      "statuses": {
+        "pending": "En cola",
+        "waiting": "En espera",
+        "sending": "Enviando",
+        "done": "Enviado",
+        "failed": "Con error",
+        "cancelled": "Cancelado"
+      }
+    },
+    "card": {
+      "about": "Publique facturas, notas de crédito y recibos en {provider}.",
+      "setUp": "Configurar {provider}",
+      "open": "Abrir",
+      "doneToday": "{count, plural, one {# sincronizado hoy} other {# sincronizados hoy}}",
+      "waiting": "{count, plural, one {# espera una asignación} other {# esperan una asignación}}",
+      "failed": "{count} con error"
+    }
   }
 }

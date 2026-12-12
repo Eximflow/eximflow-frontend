@@ -212,7 +212,7 @@ export function CreateDrawer({ open, onClose, noun, title, addAnother = true, on
     if (!another) onClose();
   };
   return (
-    <Sheet open={open} onClose={close} title={title ?? t("create.title", { noun })} width={width}>
+    <Sheet open={open} onClose={close} title={title ?? t("create.title", { noun })} width={width} autoFocusField>
       <form noValidate
         data-screen="W-03"
         className="flex min-h-full flex-col"

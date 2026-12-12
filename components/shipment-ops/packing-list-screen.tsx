@@ -30,10 +30,14 @@ import {
 import { FocusBar, type SaveState } from "@/components/shell/focus-shell";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { takeSavedDraft, useUnsavedWork } from "@/components/shell/system-banners";
-import { DraftWithAiButton } from "@/components/ai";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { useUiT } from "@/components/ui/i18n";
+import { applyPackingDraft, packingDraftCurrent, packingOutcomeNormaliser } from "./draft-adapters";
 import { ErrorPanel, GridEditor, GridSkeleton, type GridColumn, type GridRow, StatusText } from "@/components/patterns";
 import { Button, Callout, Dialog, DropdownMenu, IconButton, NumberInput, TextInput, Textarea, useToast } from "@/components/ui";
 import { IconMore, IconPlus, IconSpark } from "@/components/ui/icons";
+import { LabelsDialog } from "./labels-dialog";
 import { errorCode, errorDetails, useOpsErrorText, useOpsT, useOpsWrite, type OpsT, qty, trimZeros, useOpsCanWrite, ClosedNotice } from "./shared";
 
 /* ------------------------------------------------------------------ grid rows */
@@ -194,8 +198,13 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const save = useSavePackingList(facts.id);
   const finalize = useFinalizePackingList(facts.id);
   const write = useOpsWrite(facts);
+  const ui = useUiT();
+  const outcome = useDraftOutcome(packingOutcomeNormaliser);
+  const [draftedIds, setDraftedIds] = useState<string[]>([]);
+  const [draftedMarks, setDraftedMarks] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
+  const [labelsOpen, setLabelsOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [serverRows, setServerRows] = useState<Record<string, Record<string, string>>>({});
   const [listError, setListError] = useState<string | null>(null);
@@ -225,6 +234,8 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const contents = useMemo(() => (containers.data ?? []).flatMap((c) => c.contents ?? []), [containers.data]);
 
   const rows = useMemo(() => draft?.rows ?? [], [draft]);
+  // The drafted rows still in the grid: deleting one lowers the count.
+  const draftedRows = useMemo(() => rows.filter((r) => draftedIds.includes(r.id)).length, [rows, draftedIds]);
   const writeRows = useMemo(() => rows.filter((r) => !isBlank(r)).map(toWriteFromRow), [rows]);
   const assessment = useMemo(() => assessPacking(writeRows, lines, contents, { net_kg: draft?.net || null, gross_kg: draft?.gross || null, volume_m3: draft?.volume || null }, numbers), [writeRows, lines, contents, draft?.net, draft?.gross, draft?.volume, numbers]);
   const checks: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
@@ -260,6 +271,9 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       try {
         const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }));
         if (!r) return false;
+        outcome.saved({ ...body, ...extra });
+        setDraftedIds([]);
+        setDraftedMarks(null);
         setServerRows({});
         setDirty(false);
         setSavedAt(Date.now());
@@ -285,7 +299,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         return false;
       }
     },
-    [draft, readOnly, listIssues, invalidRows, write, save, body, rows, t, errorText],
+    [draft, readOnly, listIssues, invalidRows, write, save, body, rows, t, errorText, outcome],
   );
 
   const doFinalize = async () => {
@@ -363,6 +377,9 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         actions={
           <div className="flex items-center gap-1.5">
             {pl.data && <StatusText tone={final ? "ok" : "info"} className="max-md:hidden">{final ? t("packingList.finalRev", { revision: pl.data.revision }) : t("packingList.state.draft")}</StatusText>}
+            <Button size="sm" variant="secondary" onClick={() => setLabelsOpen(true)} disabled={!pl.data?.exists} title={pl.data?.exists ? undefined : t("labels.saveFirst")}>
+              {t("labels.action")}
+            </Button>
             {canWrite && !final && (
               <Button size="sm" variant="secondary" onClick={() => void doSave()} disabled={!dirty} loading={save.isPending} className="max-md:hidden" aria-keyshortcuts="Meta+S">
                 {t("packingForm.save")}
@@ -398,6 +415,11 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       />
       <main data-screen="SHP-11" className="mx-auto flex w-full max-w-[1880px] flex-col gap-5 px-4 pb-32 pt-5 md:px-6 md:pb-10">
         <ClosedNotice facts={facts} />
+        {pl.data && !pl.data.exists && (
+          <p data-testid="labels-hint" className="m-0 text-[12.5px] text-ink-4">
+            {t("labels.action")}: {t("labels.saveFirst")}
+          </p>
+        )}
         {!pl.data || !draft ? (
           pl.error ? <ErrorPanel error={pl.error} onRetry={() => pl.refetch()} /> : <GridSkeleton />
         ) : (
@@ -416,6 +438,11 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                   <Callout tone="info" title={t("packingForm.newTitle")}>
                     {suggestions.length ? t("packingForm.newBodySuggestions") : t("packingForm.newBody")}
                   </Callout>
+                )}
+                {(draftedRows > 0 || (draftedMarks !== null && draft.marks === draftedMarks)) && (
+                  <p data-testid="packing-draft-suggested" className="m-0 text-[12.5px] text-ink-3">
+                    {[draftedRows > 0 ? t("packingForm.draftRows", { count: draftedRows }) : null, draftedMarks !== null && draft.marks === draftedMarks ? ui("ai.suggestedValue", { value: t("packingForm.shippingMarks") }) : null].filter(Boolean).join(" · ")}
+                  </p>
                 )}
                 <GridEditor<Row>
                   label={t("packingForm.gridLabel")}
@@ -490,22 +517,24 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                       <h2 id="pl-sugg" className="m-0 text-heading font-semibold">
                         {t("packingForm.suggestions")}
                       </h2>
-                      <DraftWithAiButton
-                        formKind="packing_list"
-                        feature="document_drafting"
+                      <FormDraftButton
+                        kind="packing_list"
                         subject={{ type: "shipment", id: facts.id }}
-                        current={{ rows: writeRows.length }}
+                        outcome={outcome}
                         size="sm"
-                        onApply={(vals) => {
-                          const picked = suggestions.filter((sg) => vals[`suggestion.${sg.product_packing_id}`]);
-                          let start = nextPackageNumber(writeRows);
-                          const added: Row[] = [];
-                          for (const sg of picked) {
-                            const r = rowsFromSuggestion(sg, start);
-                            start = nextPackageNumber([...writeRows, ...r, ...added.map(toWriteFromRow)]);
-                            added.push(...r.map(toRow));
-                          }
-                          if (added.length) update({ rows: [...rows.filter((r) => !isBlank(r)), ...added] });
+                        className="max-md:min-h-11"
+                        current={() => packingDraftCurrent(draft.marks)}
+                        apply={(picked) => {
+                          const r = applyPackingDraft(picked, writeRows, new Set(lines.map((l) => l.id)));
+                          const patch: Partial<Draft> = {};
+                          const added = r.rows.map(toRow);
+                          if (added.length) patch.rows = [...rows.filter((x) => !isBlank(x)), ...added];
+                          if (r.shippingMarks !== null) patch.marks = r.shippingMarks;
+                          if (!r.applied.length) return [];
+                          update(patch);
+                          setDraftedIds((ids) => [...ids, ...added.map((x) => x.id)]);
+                          if (r.shippingMarks !== null) setDraftedMarks(r.shippingMarks);
+                          return r.applied;
                         }}
                       />
                     </div>
@@ -561,6 +590,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           }}
         />
       )}
+      <LabelsDialog open={labelsOpen} onClose={() => setLabelsOpen(false)} shipmentId={facts.id} />
       {write.dialog}
     </>
   );

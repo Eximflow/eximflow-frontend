@@ -413,12 +413,33 @@ describe("the document check (DOC-09, DOC-13)", () => {
     expect(out.corrections.find((c) => c.source === "CI")).toMatchObject({ approval_id: null, skipped: "own_document" });
   });
 
-  it("builds the consistency matrix (MOCK endpoint)", async () => {
+  it("AC2 builds the consistency view in the backend's shape", async () => {
     const m = await api.consistency(S("EXP-0409"));
-    expect(m.columns.map((c) => c.source).slice(0, 2)).toEqual(["MASTER", "LC"]);
-    expect(m.rows[0].state).toBe("mismatch");
-    expect(m.rows.find((r) => r.field_key === "consignee.text")?.cells.BL_DRAFT.state).toBe("mismatch");
-    expect(m.counts.mismatch).toBeGreaterThanOrEqual(2);
+    expect(m).toMatchObject({ shipment_ref: "EXP-0409", rules_source: "starter", as_of: new Date().toISOString().slice(0, 10) });
+    expect(m.matrix_sha256.length).toBeGreaterThan(0);
+    const sources = m.columns.map((c) => c.source);
+    expect(sources.slice(0, 2)).toEqual(["MASTER", "BOOKING"]);
+    expect(sources.indexOf("LC")).toBeGreaterThan(sources.indexOf("CI"));
+    expect(sources.indexOf("EXPORT_DECL")).toBeGreaterThan(sources.indexOf("LC"));
+    for (const core of ["CI", "PL", "EXPORT_DECL"]) expect(sources).toContain(core);
+    expect(sources.includes("BL") || sources.includes("BL_DRAFT")).toBe(true);
+    for (const c of m.columns.filter((x) => x.core && !x.document_id && x.kind !== "letter_of_credit")) expect(typeof c.present).toBe("boolean");
+    expect(m.columns.some((c) => !c.present)).toBe(true);
+    for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(sources);
+    const consignee = m.rows.find((r) => r.field_key === "consignee.text")!;
+    expect(consignee.status).toBe("mismatch");
+    const bl = consignee.cells.find((c) => c.source === "BL_DRAFT")!;
+    expect(bl.status).toBe("mismatch");
+    const subject = bl.flags!.find((f) => f.role === "subject")!;
+    expect(subject.discrepancy_id).toBeTruthy();
+    const open = await api.discrepancies({ shipment_id: S("EXP-0409"), status: ["open"] });
+    expect(open.items.map((d) => d.id)).toContain(subject.discrepancy_id);
+    expect(consignee.cells.some((c) => c.flags!.some((f) => f.role === "reference"))).toBe(true);
+    expect(m.summary.mismatched_fields).toBeGreaterThanOrEqual(2);
+    expect(m.summary.open_discrepancies).toBeGreaterThan(0);
+    expect((await fails(api.consistency("nope"))).status).toBe(422);
+    expect((await fails(api.consistency("EXP-0409"))).status).toBe(422);
+    expect((await fails(api.consistency("00000000-0000-4000-8000-000000000000"))).status).toBe(404);
   });
 });
 
@@ -470,9 +491,9 @@ describe("templates (TPL-01, TPL-02)", () => {
   });
 
   it("refuses a template that doesn't render or doesn't print what the records say", async () => {
-    const broken = await fails(api.createTemplate({ document_type_code: "CI", name: "Broken", source: "<h1>{{ doc_number }}</h1>\n{% for l in lines %}", locale: "it" }));
+    const broken = await fails(api.createTemplate({ document_type_code: "CI", name: "Broken", source: "<h1>{{ doc.number }}</h1>\n{% for l in lines %}", locale: "it" }));
     expect(broken.problem.details).toMatchObject({ kind: "unclosed", line: 2 });
-    const short = await fails(api.createTemplate({ document_type_code: "CI", name: "Short", source: "{{ doc_number }}", locale: "it" }));
+    const short = await fails(api.createTemplate({ document_type_code: "CI", name: "Short", source: "{{ doc.number }}", locale: "it" }));
     expect(short.problem.details).toMatchObject({ kind: "agreement" });
   });
 
@@ -588,5 +609,14 @@ describe("generic typed operations", () => {
     expect(html).toContain("PI/2026/0141");
     const req = await callOp("shipment_requirements", { path: { shipment_id: S("EXP-0402") } });
     expect(req.counts.approved).toBe(req.documents.length);
+  });
+});
+
+describe("template preview of Jinja the mock renderer cannot run", () => {
+  it("returns placeholder HTML (no raw TemplateError); a tag the backend refuses is a 422 with its line", async () => {
+    const html = await api.previewTemplate({ document_type_code: "SI", source: '{% extends "_base.html" %}{% block body %}{{ x | upper }}{% endblock %}', letterhead_lines: [] });
+    expect(html).toContain("<html");
+    const e = await fails(api.previewTemplate({ document_type_code: "SI", source: "a\n{% frobnicate %}", letterhead_lines: [] }));
+    expect(e.status).toBe(422);
   });
 });

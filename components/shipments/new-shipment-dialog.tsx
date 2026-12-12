@@ -107,6 +107,7 @@ export function NewShipmentDialog({ open, onClose, salesOrderId }: { open: boole
     create.mutate(
       {
         trade_direction: b.trade_direction,
+        trade_flow: "direct", // TODO(sync): trade_flow is a new required field; the form does not ask for it yet (default direct)
         customer_id: b.customer_id,
         destination_country: b.destination_country,
         origin_country: b.origin_country || null,

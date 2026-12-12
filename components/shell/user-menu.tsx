@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { LOCALES, LOCALE_NAMES, useLocale, useSetLocale, type Locale } from "@/lib/i18n";
+import { LOCALE_NAMES, PICKER_LOCALES, isInProgress, isMachineTranslated, isOffered, useLocale, useSetLocale, type Locale } from "@/lib/i18n";
 import { useTheme, type Density, type ThemePreference } from "@/lib/theme";
 import { formatZoneName } from "@/lib/format";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
@@ -13,6 +13,45 @@ import { useShell } from "./shell-context";
 import { Keys } from "./shortcuts";
 import { useShellSession as useSession, useSignOut } from "./session";
 import { useT } from "./i18n";
+
+/**
+ * The language `<option>`s for a native select: English and any reviewed locale, then the offered machine
+ * translations grouped under "Machine-translated — review in progress", so the note sits with each name before
+ * anyone switches. A current locale the picker doesn't offer (set by cookie, Accept-Language or /me) is a hidden
+ * option: the select shows it instead of falling back to its first option, choosing English is a change, and the
+ * list still offers only English and complete locales.
+ */
+export function LanguageOptions({ current }: { current: Locale }) {
+  const t = useT();
+  const option = (l: Locale) => (
+    <option key={l} value={l}>
+      {LOCALE_NAMES[l]}
+    </option>
+  );
+  const machine = PICKER_LOCALES.filter(isMachineTranslated);
+  return (
+    <>
+      {!isOffered(current) && (
+        <option value={current} disabled hidden>
+          {LOCALE_NAMES[current]}
+        </option>
+      )}
+      {PICKER_LOCALES.filter((l) => !isMachineTranslated(l)).map(option)}
+      {machine.length > 0 && <optgroup label={t("language.machineTranslated")}>{machine.map(option)}</optgroup>}
+    </>
+  );
+}
+
+/** The notes under a language select: some text still English (a locale not offered yet), machine-translated. */
+export function LanguageNotes({ locale, className }: { locale: Locale; className: string }) {
+  const t = useT();
+  return (
+    <>
+      {isInProgress(locale) && <span className={className}>{t("language.inProgress")}</span>}
+      {isMachineTranslated(locale) && <span className={className}>{t("language.machineTranslated")}</span>}
+    </>
+  );
+}
 
 export function Avatar({ initials, size = 28, className }: { initials: string; size?: number; className?: string }) {
   return (
@@ -141,14 +180,11 @@ export function UserMenuBody({ onDone }: { onDone: () => void }) {
               onChange={(e) => setLocale(e.target.value as Locale)}
               className="h-8 w-full appearance-none rounded-control border border-control bg-panel pe-8 ps-8 text-[13px] text-ink outline-none focus:border-action touch:h-11"
             >
-              {LOCALES.map((l) => (
-                <option key={l} value={l}>
-                  {LOCALE_NAMES[l]}
-                </option>
-              ))}
+              <LanguageOptions current={locale} />
             </select>
             <ShellIcon name="chevronDown" size={13} className="pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2 text-ink-4" />
           </span>
+          <LanguageNotes locale={locale} className="text-[11.5px] text-ink-4" />
         </label>
         <Link href="/settings/profile#time-zone" onClick={onDone} className="flex items-center gap-2 rounded-control text-[12.5px] text-ink-3 hover:text-ink">
           <ShellIcon name="clock" size={14} className="text-ink-4" />

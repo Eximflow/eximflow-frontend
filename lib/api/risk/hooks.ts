@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * TanStack Query hooks for the risk domain (SCR-01, PTY-10 slice, INS-01). Screens use only these. Writes to
+ * TanStack Query hooks for the risk domain (SCR-01, the party record's Screenings tab, INS-01). Screens use only these. Writes to
  * versioned records take the `version` the person loaded (sent as If-Match: 412 when someone saved since);
  * creates keep one Idempotency-Key per logical create until it succeeds; edits and decisions apply optimistically
  * and roll back on error.
@@ -29,7 +29,7 @@ import type {
   Screening,
   ScreeningDetail,
   ScreeningFilters,
-  ScreeningRun,
+  ScreeningMatch,
 } from "./types";
 
 /* ---------------- screening ---------------- */
@@ -52,17 +52,22 @@ export function useScreening(id: string | null | undefined) {
   return useQuery({ queryKey: riskKeys.screening(id ?? ""), queryFn: ({ signal }) => riskApi.getScreening(id as string, { signal }), enabled: !!id });
 }
 
-/** PTY-10: one party's screenings. */
-export function usePartyScreenings(partyId: string | null | undefined) {
-  return useQuery({ queryKey: riskKeys.partyScreenings(partyId ?? ""), queryFn: ({ signal }) => riskApi.listPartyScreenings(partyId as string, { signal }), enabled: !!partyId });
+/** PTY-03 Screenings tab: one party's runs, newest first (`items`, `loadMore()`, `hasMore`). */
+export function usePartyScreenings(partyId: string | null | undefined, options: { limit?: number } = {}) {
+  const limit = options.limit ?? DEFAULT_PAGE_SIZE;
+  return useCursorList<Screening, Page<Screening>>({
+    queryKey: [...riskKeys.partyScreenings(partyId ?? ""), limit],
+    fetchPage: (cursor, signal) => riskApi.listPartyScreenings(partyId as string, { cursor, limit, signal }),
+    enabled: !!partyId,
+  });
 }
 
-/** "Screen now". */
+/** "Screen now" (screen_party; master:write). */
 export function useRunScreening() {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
   return useMutation({
-    mutationFn: ({ partyId, body = {} }: { partyId: string; body?: ScreeningRun }) => riskApi.runScreening(partyId, body, { idempotencyKey: idem.key() }),
+    mutationFn: ({ partyId }: { partyId: string }) => riskApi.runScreening(partyId, { idempotencyKey: idem.key() }),
     onSuccess: (s) => {
       idem.reset();
       qc.setQueryData<ScreeningDetail>(riskKeys.screening(s.id), s);
@@ -71,7 +76,7 @@ export function useRunScreening() {
   });
 }
 
-/** Clear or confirm a match (owner/finance). Optimistic on the open screening and the log's counts. */
+/** Clear, confirm or authorise a match. Optimistic on the open screening and the log's counts. */
 export function useDecideMatch(screeningId: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
@@ -82,7 +87,9 @@ export function useDecideMatch(screeningId: string) {
       let counts: ReturnType<typeof rollup> | null = null;
       qc.setQueryData<ScreeningDetail>(riskKeys.screening(screeningId), (d) => {
         if (!d) return d;
-        const matches = d.matches.map((m) => (m.id === matchId ? { ...m, status: body.decision, reason: body.reason } : m));
+        const matches = d.matches.map((m): ScreeningMatch =>
+          m.id === matchId ? { ...m, status: body.decision, decision_reason: body.reason, authorisation_reference: body.authorisation_reference ?? m.authorisation_reference } : m,
+        );
         counts = rollup(matches);
         return { ...d, ...counts, matches };
       });
@@ -148,6 +155,17 @@ export function useArchivePolicy() {
   });
 }
 
+export function useRestorePolicy() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id }: { id: string }) => riskApi.restorePolicy(id),
+    onSuccess: (p) => {
+      qc.setQueryData(riskKeys.policy(p.id), p);
+      return invalidate(qc, riskKeys.policies);
+    },
+  });
+}
+
 /* ---------------- declarations ---------------- */
 
 export function useDeclarations(filters: DeclarationFilters = {}, options: { limit?: number; enabled?: boolean } = {}) {
@@ -199,7 +217,7 @@ export function useArchiveDeclaration() {
   });
 }
 
-/** Declare (sends to the insurer; the person's click is the approval), certify or cancel. Optimistic status. */
+/** Declare (records it; EximFlow sends nothing to the insurer), certify or cancel. Optimistic status. */
 export function useTransitionDeclaration(id: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

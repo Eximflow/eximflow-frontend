@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "Layouts de impressão",
+      "subtitle": "Vinte documentos comerciais, cada um imprimível em A4 ou Carta, em sete idiomas.",
+      "search": "Pesquisar layouts ou IDs PRN",
+      "searchLabel": "Pesquisar layouts",
+      "previewIn": "Visualizar em",
+      "all": "Todos",
+      "count": "{count, plural, one {# layout} other {# layouts}}",
+      "samples": "{count, plural, one {# exemplo} other {# exemplos}}",
+      "open": "Abrir {title}",
+      "emptyTitle": "Nenhum layout corresponde a “{query}”",
+      "emptyBody": "Tente o nome de um documento, como “fatura”, um ID de tela como PRN-04, ou um país.",
+      "clear": "Limpar pesquisa",
+      "pages": "As páginas repetem os cabeçalhos e levam os totais adiante",
+      "back": "Documentos",
+      "groupLabel": "Grupo de documentos"
+    },
+    "group": {
+      "sales": "Vendas",
+      "shipping": "Embarque",
+      "bank": "Banco",
+      "compliance": "Conformidade"
+    },
+    "preview": {
+      "back": "Todos os layouts",
+      "language": "Idioma do documento",
+      "paper": "Papel",
+      "zoom": "Zoom",
+      "zoomIn": "Ampliar",
+      "zoomOut": "Reduzir",
+      "fit": "Ajustar à largura",
+      "print": "Imprimir ou salvar PDF",
+      "printShort": "Imprimir",
+      "sample": "Exemplo",
+      "pages": "{count, plural, one {# página} other {# páginas}}",
+      "buyerLanguage": "Idioma do comprador",
+      "loading": "Preparando o documento…",
+      "notFoundTitle": "Este documento não existe",
+      "notFoundBody": "Ele pode ter sido substituído por uma versão mais nova. Abra os layouts para escolher outro documento.",
+      "forbiddenTitle": "Oculto para o seu perfil",
+      "forbiddenBody": "O seu perfil não pode abrir este documento. Peça a um administrador do espaço de trabalho acesso aos documentos.",
+      "errorTitle": "Não foi possível carregar o documento",
+      "errorBody": "O serviço de documentos não está respondendo. Verifique sua conexão e tente de novo.",
+      "retry": "Tentar novamente",
+      "unknownKindTitle": "Não existe um layout de impressão chamado “{kind}”",
+      "shortcuts": "Atalhos: + e − ampliam e reduzem, 0 ajusta à largura, P imprime",
+      "rtl": "Da direita para a esquerda"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Carta"
+    }
+  },
+  "kinds": {
+    "quotation": "Cotação",
+    "proforma-invoice": "Fatura proforma",
+    "purchase-order": "Pedido de compra",
+    "commercial-invoice": "Fatura comercial",
+    "packing-list": "Romaneio de embarque",
+    "shipping-instructions": "Instruções de embarque",
+    "vgm": "Declaração de VGM",
+    "bill-of-exchange": "Letra de câmbio",
+    "bank-covering-letter": "Carta de remessa ao banco",
+    "beneficiary-certificate": "Certificado do beneficiário",
+    "shipment-advice": "Aviso de embarque",
+    "certificate-of-origin": "Dados do certificado de origem",
+    "non-hazardous-declaration": "Declaração de carga não perigosa",
+    "cha-authority": "Procuração ao despachante aduaneiro",
+    "dg-declaration": "Declaração de mercadorias perigosas",
+    "insurance-declaration": "Averbação de seguro",
+    "certificate-of-analysis": "Certificado de análise",
+    "customs-invoice": "Fatura aduaneira",
+    "labels": "Etiquetas e marcas de embarque",
+    "bank-letter": "Carta ao banco"
+  },
+  "doc": {
+    "page": "Página {page} de {pages}",
+    "yes": "Sim",
+    "no": "Não",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "Nº",
+      "date": "Data",
+      "buyer": "Comprador",
+      "supplier": "Fornecedor",
+      "consignee": "Consignatário",
+      "notify": "Parte a notificar",
+      "sameAsConsignee": "Igual ao consignatário",
+      "shipper": "Embarcador",
+      "preparedFor": "Preparada para",
+      "deliverTo": "Entregar em",
+      "deliveryDate": "Data de entrega",
+      "vendor": "Vendedor (exportador)",
+      "purchaser": "Comprador",
+      "terms": "Condições",
+      "incoterm": "Incoterm",
+      "payment": "Condições de pagamento",
+      "validUntil": "Válida até",
+      "leadTime": "Prazo de entrega",
+      "mode": "Via de transporte",
+      "pol": "Porto de embarque",
+      "pod": "Porto de descarga",
+      "finalDestination": "Destino final",
+      "vessel": "Navio / viagem",
+      "etd": "ETD",
+      "eta": "ETA",
+      "bl": "Conhecimento de embarque",
+      "booking": "Nº da reserva",
+      "carrier": "Transportador",
+      "countryOfOrigin": "País de origem",
+      "countryOfDestination": "País de destino",
+      "currency": "Moeda",
+      "packages": "Volumes",
+      "netWeight": "Peso líquido",
+      "grossWeight": "Peso bruto",
+      "marks": "Marcas e números",
+      "containers": "Contêineres",
+      "amount": "Valor",
+      "amountInWords": "Valor por extenso",
+      "bankDetails": "Dados bancários para pagamento",
+      "lcBeneficiary": "Para abertura de carta de crédito",
+      "termsConditions": "Termos e condições",
+      "declarations": "Declarações"
+    },
+    "ref": {
+      "buyerPo": "Pedido do comprador",
+      "enquiry": "Sua consulta",
+      "shippingBill": "Declaração de exportação",
+      "lc": "Carta de crédito (L/C)",
+      "policy": "Apólice aberta",
+      "supplierQuote": "Sua cotação",
+      "commercialInvoice": "Fatura comercial",
+      "shipment": "Embarque"
+    },
+    "mode": {
+      "sea": "Marítimo",
+      "air": "Aéreo",
+      "road": "Rodoviário",
+      "rail": "Ferroviário"
+    },
+    "col": {
+      "description": "Descrição da mercadoria",
+      "hs": "Código HS",
+      "origin": "Origem",
+      "quantity": "Quantidade",
+      "unitPrice": "Preço unitário {currency}",
+      "amount": "Valor {currency}",
+      "packages": "Volumes",
+      "batch": "Lote",
+      "netKg": "Kg líquidos",
+      "grossKg": "Kg brutos",
+      "cbm": "m³",
+      "container": "Contêiner",
+      "type": "Tipo",
+      "seal": "Lacre"
+    },
+    "table": {
+      "carriedForward": "A transportar",
+      "broughtForward": "Transporte",
+      "continued": "continuação",
+      "empty": "Este documento não tem itens"
+    },
+    "charge": {
+      "freight": "Frete",
+      "insurance": "Seguro",
+      "packing": "Embalagem",
+      "discount": "Desconto",
+      "handling": "Manuseio",
+      "tax": "Imposto",
+      "advance": "Adiantamento a pagar"
+    },
+    "total": {
+      "subtotal": "Subtotal",
+      "total": "Total{incoterm}",
+      "balance": "Saldo no embarque",
+      "quantity": "Quantidade total"
+    },
+    "bank": {
+      "beneficiary": "Beneficiário",
+      "bank": "Banco",
+      "account": "Nº da conta",
+      "routing": "Código bancário",
+      "intermediary": "Banco intermediário",
+      "advisingBank": "Banco avisador"
+    },
+    "sign": {
+      "for": "Por {company}",
+      "seal": "Carimbo da empresa",
+      "placeDate": "{place}, {date}",
+      "placeDateLabel": "Local e data"
+    },
+    "note": {
+      "quotation": "Esta cotação é válida até {date}. Os preços estão sujeitos às condições acima.",
+      "proforma": "Fatura proforma para pagamento antecipado e trâmites de importação; válida até {date}. Não constitui cobrança de tributos.",
+      "purchaseOrder": "Informe {number} na sua fatura, na nota de entrega e em cada volume."
+    },
+    "letter": {
+      "to": "Para",
+      "attn": "Aos cuidados de: {name}",
+      "salutation": "Prezados senhores,"
+    },
+    "pl": {
+      "packagesTotal": "{count, plural, one {# volume} other {# volumes}}"
+    },
+    "si": {
+      "subtitle": "Para {carrier}",
+      "blInstructions": "Instruções para o conhecimento de embarque",
+      "blType": "Documento",
+      "bl": {
+        "original": "Conhecimento de embarque original",
+        "seaway": "Conhecimento não negociável (sea waybill)",
+        "telex": "Liberação por telex"
+      },
+      "originals": "Originais e cópias",
+      "originalsCopies": "{originals} originais, {copies} cópias",
+      "freight": "Frete",
+      "freightPrepaid": "Pré-pago",
+      "freightCollect": "A pagar no destino",
+      "payableAt": "Pagável em",
+      "goods": "Quantidade e tipo de volumes; descrição da mercadoria",
+      "special": "Instruções especiais",
+      "note": "Imprima os campos exatamente como indicado. Envie o rascunho do conhecimento para aprovação antes de emitir os originais."
+    },
+    "vgm": {
+      "subtitle": "Massa bruta verificada conforme o capítulo VI, regra 2, da SOLAS",
+      "method": "Método de pesagem",
+      "method1": "Método 1",
+      "method2": "Método 2",
+      "method1Detail": "O contêiner carregado foi pesado em equipamento calibrado.",
+      "method2Detail": "Todos os volumes e a carga foram pesados e somados à tara do contêiner.",
+      "cargo": "Kg de carga",
+      "tare": "Kg de tara",
+      "vgm": "Kg de VGM",
+      "maxGross": "Kg brutos máx.",
+      "weighbridge": "Pesagem",
+      "station": "Local de pesagem",
+      "certificate": "Certificado da balança",
+      "weighed": "Pesado em",
+      "statement": "{company} declara que a massa bruta verificada acima foi obtida conforme o capítulo VI, regra 2, da SOLAS, e que está correta.",
+      "signatory": "Signatário autorizado do embarcador"
+    },
+    "advice": {
+      "subject": "Aviso de embarque da fatura {invoice}",
+      "subjectInsurer": "Averbação de embarque na apólice aberta {policy}, fatura {invoice}",
+      "body": "Informamos que a mercadoria da nossa fatura {invoice} foi embarcada conforme detalhado abaixo. Os documentos de embarque seguem pelo canal acordado.",
+      "bodyInsurer": "Averbamos o embarque abaixo na apólice aberta {policy}, com cobertura a partir da data de embarque. Segue anexa a fatura {invoice}.",
+      "goods": "Mercadoria",
+      "invoiceValue": "Valor da fatura",
+      "closing": "Pedimos que providenciem o desembaraço aduaneiro e nos informem de qualquer divergência na chegada. Agradecemos a preferência."
+    },
+    "tenor": {
+      "sight": "À vista",
+      "days-after-sight": "A {days} dias da vista",
+      "days-after-bl": "A {days} dias da data do conhecimento de embarque",
+      "days-after-invoice": "A {days} dias da data da fatura"
+    },
+    "boe": {
+      "first": "Primeira via (segunda não paga)",
+      "second": "Segunda via (primeira não paga)",
+      "firstOf": "primeira via",
+      "secondOf": "segunda via",
+      "exchangeFor": "Letra no valor de",
+      "body": "{tenor} desta {copy}, pague-se à ordem de {payee} a quantia de {amount}, ou seja,",
+      "value": "Valor recebido.",
+      "drawnUnder": "Sacada sob a carta de crédito {lc} de {date}, emitida por {bank}.",
+      "invoice": "Referente à fatura {invoice}.",
+      "drawee": "Ao sacado",
+      "tenor": "Prazo",
+      "drawer": "Por e em nome de {company} (sacador)",
+      "footnote": "Emitida em duas vias; paga uma, a outra perde o efeito."
+    },
+    "collection": {
+      "lc": "Negociação sob carta de crédito",
+      "dp": "Documentos contra pagamento",
+      "da": "Documentos contra aceite"
+    },
+    "cover": {
+      "subject": "{route}: fatura {invoice} no valor de {amount}",
+      "bodyLc": "Anexamos os documentos abaixo, sacados sob a carta de crédito {lc}, e solicitamos que os negociem e creditem o valor conforme indicado.",
+      "bodyCollection": "Anexamos os documentos abaixo para cobrança na modalidade {route} e solicitamos que os encaminhem ao banco cobrador com as instruções a seguir.",
+      "collectingBank": "Banco cobrador",
+      "creditAccount": "Creditar na conta",
+      "document": "Documento",
+      "originals": "Originais",
+      "copies": "Cópias",
+      "totalDocs": "{count, plural, one {# documento} other {# documentos}}",
+      "instructions": "Instruções",
+      "rules": "Regras",
+      "ucp": "Sujeito às Regras e Usos Uniformes para Créditos Documentários, publicação nº 600 da CCI.",
+      "urc": "Sujeito às Regras Uniformes para Cobranças, publicação nº 522 da CCI."
+    },
+    "docs": {
+      "billOfExchange": "Letra de câmbio",
+      "commercialInvoice": "Fatura comercial",
+      "packingList": "Romaneio de embarque",
+      "billOfLading": "Conhecimento de embarque",
+      "certificateOfOrigin": "Certificado de origem",
+      "insuranceCertificate": "Certificado de seguro",
+      "beneficiaryCertificate": "Certificado do beneficiário",
+      "certificateOfAnalysis": "Certificado de análise"
+    },
+    "instr": {
+      "negotiate": "Negocie os documentos sob a carta de crédito e solicite o reembolso conforme os seus termos.",
+      "discrepancies": "Havendo discrepâncias, entre em contato conosco antes de enviar os documentos; não negocie sob reserva sem o nosso consentimento.",
+      "release-dp": "Entregue os documentos ao sacado somente contra pagamento.",
+      "protest-no": "Não proteste em caso de falta de pagamento; informe-nos por SWIFT com o motivo.",
+      "advise-swift": "Informe o pagamento ou a falta de pagamento por SWIFT.",
+      "storage": "Não armazene nem segure a mercadoria na chegada sem as nossas instruções.",
+      "charges-drawee": "As despesas fora do nosso país correm por conta do sacado.",
+      "charges-drawer": "Todas as despesas correm por nossa conta.",
+      "credit": "Credite o valor na nossa conta {account}."
+    },
+    "cert": {
+      "heading": "Certificado do beneficiário",
+      "intro": "Nós, {company}, beneficiária da carta de crédito {lc}, certificamos que:",
+      "applicant": "Ordenante",
+      "lcDate": "Data de emissão",
+      "issuingBank": "Banco emissor",
+      "docs-sent": "Um jogo de documentos de embarque não negociáveis foi enviado a {applicant} por transportadora expressa em até {days} dias após o embarque.",
+      "origin": "A mercadoria é de origem {country}.",
+      "packing": "A mercadoria está acondicionada em embalagens novas, próprias para exportação e transporte marítimo.",
+      "advice-insurer": "O aviso de embarque foi enviado à seguradora do ordenante em até {days} dias após o embarque.",
+      "vessel-age": "O navio transportador não tem mais de {years} anos.",
+      "labels": "Cada volume está etiquetado com o número do pedido e os pesos líquido e bruto."
+    },
+    "bankLetter": {
+      "account": "Nossa conta",
+      "field": "Campo",
+      "from": "Texto atual",
+      "to": "Alterar para",
+      "enclosures": "Anexos",
+      "closing": "Contamos com sua pronta atenção e agradecemos o apoio.",
+      "realisation-extension": {
+        "title": "Pedido de prorrogação do prazo de ingresso de divisas",
+        "ref": "Declaração de exportação e fatura",
+        "subject": "Prorrogação do prazo de ingresso das divisas da exportação: {sb}, fatura {invoice}",
+        "body": "As divisas de {amount} referentes a {sb} de {sbDate} (fatura {invoice}, comprador {buyer}) vencem em {due}. Solicitamos prorrogação até {newDate}.",
+        "reason": "O comprador confirmou o pagamento, mas precisa de mais prazo devido a um atraso no porto de destino; a confirmação segue anexa.",
+        "enclosures": "Cópia da declaração de exportação e da fatura; carta do comprador confirmando o pagamento; relação dos saques em aberto."
+      },
+      "write-off": {
+        "title": "Pedido de baixa de valor não ingressado",
+        "ref": "Declaração de exportação e fatura",
+        "subject": "Baixa de {amount} não ingressados de {sb}, fatura {invoice}",
+        "body": "Da fatura {invoice} no valor de {total}, referente a {sb} de {sbDate}, o comprador {buyer} pagou tudo exceto {amount} ({percent}% do valor da fatura). Solicitamos a baixa desse valor.",
+        "reason": "A diferença decorre de uma reclamação de qualidade acordada com o comprador; o acordo e os comprovantes seguem anexos.",
+        "enclosures": "Cópia da declaração de exportação e da fatura; reclamação de qualidade e acordo; comprovante bancário do valor recebido."
+      },
+      "lc-amendment": {
+        "title": "Pedido de alteração de carta de crédito",
+        "ref": "Carta de crédito",
+        "subject": "Alteração da carta de crédito {lc}, ordenante {applicant}",
+        "body": "Solicitamos que peçam ao banco emissor a alteração da carta de crédito {lc} conforme a tabela. As demais condições permanecem inalteradas.",
+        "reason": "A programação do navio mudou; o ordenante concordou com as novas datas.",
+        "enclosures": "Concordância do ordenante com a alteração; programação revisada do navio."
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · para solicitação a {body}",
+      "exporter": "Exportador",
+      "scheme": "Regime",
+      "issuingBody": "Órgão emissor",
+      "criterion": "Critério de origem",
+      "invoice": "Fatura",
+      "declaration": "O abaixo assinado declara que a mercadoria descrita é originária de {origin} e cumpre os requisitos de origem para exportação a {destination}.",
+      "note": "Ficha de dados para a solicitação a {body}. Não é um certificado de origem."
+    },
+    "nonhaz": {
+      "intro": "{company} declara, quanto à mercadoria abaixo:",
+      "product": "Produto",
+      "cas": "Número CAS",
+      "packing": "Embalagem",
+      "statement1": "A mercadoria não é classificada como perigosa pelo Código IMDG, pelo Regulamento de Mercadorias Perigosas da IATA nem pelo ADR, e não está sujeita aos seus requisitos.",
+      "statement2": "A mercadoria não é inflamável, tóxica, corrosiva, radioativa, explosiva nem oxidante, e é segura para manuseio e transporte normais.",
+      "statement3": "As fichas de dados de segurança estão disponíveis mediante solicitação. Assumimos total responsabilidade por esta declaração."
+    },
+    "cha": {
+      "licence": "Registro do despachante aduaneiro",
+      "station": "Unidade aduaneira",
+      "subject": "Autorização para nos representar no despacho aduaneiro do embarque {shipment}",
+      "body": "Nós, {company}, autorizamos {broker} a nos representar perante as autoridades aduaneiras de {station} no embarque acima referido, e a realizar o seguinte:",
+      "scope": "Atos autorizados",
+      "validity": "Esta autorização é válida até {date}, salvo revogação prévia por escrito.",
+      "responsibility": "Confirmamos que os documentos e as informações fornecidos são verdadeiros e completos, e que permanecemos responsáveis por eles.",
+      "accepted": "Aceito por {broker}",
+      "brokerSign": "Assinatura e carimbo do despachante"
+    },
+    "scope": {
+      "file": "Registrar a declaração de exportação e os documentos de instrução em nosso nome.",
+      "examine": "Acompanhar a conferência da mercadoria e assinar os laudos.",
+      "duty": "Pagar tributos, taxas e despesas, que reembolsaremos mediante recibo.",
+      "drawback": "Solicitar drawback e incentivos à exportação.",
+      "liaise": "Tratar com o transportador, o terminal e as autoridades portuárias.",
+      "collect": "Retirar as cópias da declaração de exportação e a ordem de liberação para exportação (LEO)."
+    },
+    "dg": {
+      "subtitle": "Formulário multimodal de mercadorias perigosas (Código IMDG 5.4)",
+      "un": "Nº ONU",
+      "properName": "Nome apropriado para embarque",
+      "class": "Classe",
+      "pg": "GE",
+      "flashPoint": "Ponto de fulgor",
+      "weights": "Kg líquidos / brutos",
+      "marinePollutant": "Poluente marinho",
+      "limitedQuantity": "Quantidade limitada",
+      "emergency": "Contato de emergência 24 horas",
+      "shipperDeclaration": "Declaração do embarcador",
+      "shipperText": "Declaro que o conteúdo desta remessa está descrito de forma completa e exata pelo nome apropriado para embarque, e que está classificado, embalado, marcado e etiquetado/rotulado e, em todos os aspectos, em condições adequadas para o transporte segundo os regulamentos internacionais e nacionais aplicáveis.",
+      "packingCertificate": "Certificado de estufagem do contêiner",
+      "packingText": "Declaro que a mercadoria descrita foi embalada ou carregada no contêiner de acordo com as disposições do Código IMDG.",
+      "handling": "Manuseio",
+      "handlingText": "Manter afastado do calor e de fontes de ignição. Estivar conforme a tabela de segregação do Código IMDG."
+    },
+    "ins": {
+      "subtitle": "Averbação na apólice aberta {policy}",
+      "insurer": "Seguradora",
+      "policy": "Apólice aberta",
+      "declaration": "Nº da averbação",
+      "insured": "Segurado",
+      "subject": "Objeto do seguro",
+      "invoiceValue": "Valor da fatura",
+      "sumInsured": "Importância segurada (fatura + {uplift}%)",
+      "clauses": "Condições",
+      "claimsPayable": "Sinistros pagáveis em",
+      "statement": "Esta averbação é feita na apólice aberta {policy} e está sujeita aos seus termos e condições."
+    },
+    "coa": {
+      "product": "Produto",
+      "manufactured": "Fabricação",
+      "expiry": "Reteste / validade",
+      "parameter": "Parâmetro",
+      "method": "Método",
+      "unit": "Unidade",
+      "spec": "Especificação",
+      "result": "Resultado",
+      "verdict": "Parecer",
+      "pass": "Aprovado",
+      "fail": "Fora de especificação",
+      "conforms": "Conforme",
+      "deviates": "Não conforme",
+      "statement": "O lote {batch} foi analisado segundo a especificação acima e está conforme em todos os aspectos.",
+      "statementFail": "O lote {batch} não atende à especificação nos parâmetros marcados como fora de especificação. A liberação exige aceite por escrito do comprador.",
+      "analyst": "Analisado por",
+      "qc": "Controle de qualidade",
+      "approved": "Aprovado para liberação"
+    },
+    "customs": {
+      "titleCA": "Fatura aduaneira do Canadá",
+      "subtitle": "Declaração de valor para importação em {country}",
+      "valuation": "Valoração",
+      "relatedParties": "Vendedor e comprador são partes relacionadas?",
+      "includedInPrice": "Incluído no preço pago",
+      "transport": "Transporte até o local de importação",
+      "insurance": "Seguro",
+      "commissions": "Comissões, exceto de compra",
+      "royalties": "Royalties e direitos de licença",
+      "certify": "Certificamos que esta fatura mostra o preço efetivamente pago ou a pagar e que todos os dados são verdadeiros e corretos."
+    },
+    "labels": {
+      "subtitle": "{count, plural, one {# volume} other {# volumes}} na remessa",
+      "package": "Volume",
+      "product": "Produto",
+      "net": "Líquido",
+      "gross": "Bruto",
+      "dims": "Dimensões",
+      "handling": {
+        "fragile": "Frágil",
+        "this-way-up": "Este lado para cima",
+        "keep-dry": "Manter seco",
+        "no-hooks": "Não usar ganchos"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "Certificamos que esta fatura mostra o preço real da mercadoria descrita e que todos os dados são verdadeiros e corretos."
+    },
+    "in": {
+      "lut": "Venda destinada à exportação sob carta de compromisso (ARN {arn}, de {lutDate}) sem pagamento do imposto integrado (IGST).",
+      "igst": "Venda destinada à exportação com pagamento do imposto integrado (IGST); a restituição do IGST será solicitada.",
+      "rodtep": "Pretendemos solicitar os benefícios do regime de remissão de tributos sobre produtos exportados (RoDTEP)."
+    },
+    "eu": {
+      "vat-export": "Entrega de bens para exportação isenta de IVA nos termos do artigo 146.º da Diretiva 2006/112/CE.",
+      "origin-rex": "O exportador dos produtos abrangidos pelo presente documento (Número de exportador registado {rex}) declara que, salvo indicação claramente expressa em contrário, estes produtos são de origem preferencial {origin}."
+    },
+    "us": {
+      "ear": "Estes itens são controlados pelo Governo dos EUA e autorizados para exportação apenas ao país de destino final, para uso pelo destinatário final. Não podem ser revendidos, transferidos ou cedidos a qualquer outro país ou pessoa sem autorização, conforme exigido pela lei dos EUA."
+    },
+    "ae": {
+      "zero-rated": "Exportação de mercadorias com alíquota zero segundo a lei do IVA dos EAU. TRN do fornecedor {trn}."
+    },
+    "vn": {
+      "vat-zero": "Mercadoria exportada sujeita a IVA de 0%. Código fiscal (MST) {mst}."
+    },
+    "br": {
+      "export-exempt": "Operação de exportação com imunidade de IPI, PIS e COFINS, e não incidência de ICMS."
+    },
+    "ke": {
+      "zero-rated": "Exportação com alíquota zero nos termos da Lei do IVA. KRA PIN {pin}."
+    }
+  }
+}

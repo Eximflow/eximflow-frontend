@@ -33,6 +33,7 @@
     "confident": "Confiance de {pct} %",
     "checkThis": "À vérifier",
     "page": "p. {page}",
+    "unverified": "Non vérifié",
     "openEvidence": "Ouvrir la source : {source}",
     "why": "Pourquoi ?",
     "whyTitle": "Pourquoi cette valeur",
@@ -61,7 +62,43 @@
       "apply": "{count, plural, =0 {Choisissez les champs à utiliser} one {Utiliser # champ} other {Utiliser # champs}}",
       "selectAll": "Tout sélectionner",
       "selected": "{n} sur {total} sélectionnés",
-      "useField": "Utiliser la valeur suggérée pour {label}"
+      "useField": "Utiliser la valeur suggérée pour {label}",
+      "busy": "La rédaction est très sollicitée en ce moment. Réessayez dans quelques minutes.",
+      "unverifiedNote": "Lu sur une image numérisée et introuvable dans le texte du document. Vérifiez-le avec la source avant de l’utiliser.",
+      "fromSourceNote": "Un montant lu dans la source. Vérifiez-le avant d’enregistrer.",
+      "missing": {
+        "unsupported_fact": "Omis : il mentionnait un chiffre ou un lien absent de la source",
+        "invalid_value": "Trouvé, mais la valeur n’est pas valide",
+        "no_catalogue_match": "Aucun produit correspondant dans votre catalogue",
+        "no_list_price": "Aucun tarif ne s’applique",
+        "tax_id_invalid": "Trouvé, mais il échoue au contrôle d’enregistrement",
+        "supplier_required": "Aucun fournisseur choisi pour l’instant",
+        "no_cost_price": "Aucun prix de revient sur la commande client",
+        "no_valid_hs_code": "Aucun code SH valide trouvé",
+        "hs_suggest_unavailable": "Suggestion de code SH indisponible pour le moment",
+        "registration_type_unknown": "Type d’enregistrement non reconnu pour ce pays",
+        "registration_invalid": "Trouvé, mais le numéro échoue au contrôle du pays",
+        "port_timezone_unknown": "Omis : le fuseau horaire du port est inconnu",
+        "ambiguous_date": "Omis : la date peut être lue de plusieurs façons",
+        "no_shipment_line": "Aucune ligne de marchandise correspondante : choisissez-la vous-même",
+        "un_number_unknown": "Numéro ONU introuvable dans la liste des marchandises dangereuses",
+        "document_type_unknown": "Type de document non reconnu",
+        "amount_not_in_quote": "La source n’indique pas ce montant",
+        "currency_mismatch": "Exprimé dans une autre devise que celle de ce formulaire"
+      },
+      "source": {
+        "description": "Choisissez la source du brouillon. Seuls les champs vides sont remplis et rien n’est enregistré tant que vous n’enregistrez pas le formulaire.",
+        "label": "Rédiger à partir de",
+        "enquiry": "Demande {ref}",
+        "message": "L’e-mail auquel vous répondez",
+        "document": "Un document",
+        "documentPlaceholder": "Rechercher des documents",
+        "text": "Texte collé",
+        "textLabel": "Texte à partir duquel rédiger",
+        "textHint": "Collez un e-mail, une signature ou une commande. Jusqu’à 20 000 caractères.",
+        "submit": "Rédiger",
+        "cancel": "Annuler"
+      }
     },
     "autonomy": {
       "always_ask": "Toujours demander",
@@ -319,7 +356,8 @@
       "notify_party": "Partie à notifier",
       "consignee": "Destinataire",
       "trucker": "Transporteur routier",
-      "other": "Autre"
+      "other": "Autre",
+      "agent": "Représentant commercial"
     },
     "newParty": {
       "title": "Nouveau tiers",
@@ -349,7 +387,28 @@
       "viewer": "Lecteur"
     },
     "record": "Référence ou nom",
-    "recordHint": "Saisissez une référence comme EXP-0418 ou un nom"
+    "recordHint": "Saisissez une référence comme EXP-0418 ou un nom",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Vos types d’emballage"
+    },
+    "packageArchived": "Type d’emballage archivé",
+    "packageTooLong": "Trop long pour être utilisé sur les enregistrements",
+    "place": {
+      "placeholder": "Cherchez un lieu ou saisissez-le",
+      "empty": "Aucun lieu trouvé",
+      "error": "La recherche de lieux a échoué. Vous pouvez quand même saisir le lieu.",
+      "groupCustom": "Vos lieux",
+      "groupUnlocode": "Lieux UN/LOCODE",
+      "use": "Utiliser « {text} »",
+      "kind": {
+        "icd": "Port sec (ICD)",
+        "cfs": "Station de groupage (CFS)",
+        "terminal": "Terminal ou appontement privé",
+        "warehouse": "Entrepôt sous douane",
+        "border": "Poste frontière terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Catégorie",

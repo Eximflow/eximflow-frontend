@@ -1,0 +1,320 @@
+{
+  "title": "งานของฉัน",
+  "noun": "งาน",
+  "search": "ค้นหางาน",
+  "loadMore": "โหลดงานเพิ่ม",
+  "actions": {
+    "new": "งานใหม่",
+    "newKw": "เพิ่ม งาน ทำ เตือน ติดตาม"
+  },
+  "scopes": {
+    "label": "งานของใคร",
+    "mine": "ของฉัน",
+    "team": "ทีม",
+    "unassigned": "ยังไม่มอบหมาย",
+    "overdue": "เลยกำหนด",
+    "done": "เสร็จแล้ว"
+  },
+  "groupBy": {
+    "due": "วันครบกำหนด",
+    "record": "รายการ",
+    "status": "สถานะ"
+  },
+  "groups": {
+    "noRecord": "ไม่มีรายการ"
+  },
+  "buckets": {
+    "overdue": "เลยกำหนด",
+    "today": "วันนี้",
+    "tomorrow": "พรุ่งนี้",
+    "this_week": "สัปดาห์นี้",
+    "later": "ภายหลัง",
+    "no_date": "ไม่มีวันครบกำหนด",
+    "closed": "เสร็จสิ้นแล้ว"
+  },
+  "status": {
+    "open": "เปิดอยู่",
+    "in_progress": "กำลังดำเนินการ",
+    "waiting_external": "รอผู้อื่น",
+    "blocked": "ติดขัด",
+    "done": "เสร็จแล้ว",
+    "cancelled": "ยกเลิกแล้ว"
+  },
+  "priority": {
+    "urgent": "เร่งด่วน",
+    "high": "สูง",
+    "normal": "ปกติ",
+    "low": "ต่ำ"
+  },
+  "source": {
+    "ai": "AI แนะนำ",
+    "aiCreated": "สร้างโดยการติดตาม",
+    "timer": "สร้างโดยตัวจับเวลากำหนดส่ง",
+    "tracking": "สร้างโดยการติดตามแบบเรียลไทม์"
+  },
+  "sources": {
+    "manual": "คน",
+    "ai": "AI",
+    "timer": "ตัวจับเวลากำหนดส่ง",
+    "tracking": "การติดตามแบบเรียลไทม์"
+  },
+  "recordTypes": {
+    "shipment": "การจัดส่ง",
+    "sales_order": "คำสั่งขาย",
+    "purchase_order": "ใบสั่งซื้อ",
+    "quotation": "ใบเสนอราคา",
+    "invoice": "ใบแจ้งหนี้",
+    "party": "คู่ค้า",
+    "letter_of_credit": "เล็ตเตอร์ออฟเครดิต",
+    "document": "เอกสาร"
+  },
+  "quick": {
+    "urgent": "เร่งด่วนและสูง",
+    "week": "ครบกำหนดสัปดาห์นี้",
+    "blocked": "ติดขัดหรือรอผู้อื่น",
+    "ai": "จาก AI"
+  },
+  "fields": {
+    "title": "งาน",
+    "status": "สถานะ",
+    "priority": "ความสำคัญ",
+    "assignee": "ผู้รับผิดชอบ",
+    "due": "ครบกำหนด",
+    "remind": "เตือนฉัน",
+    "remindDone": "งานที่เสร็จแล้วจะไม่ส่งการเตือน",
+    "detail": "รายละเอียด",
+    "detailPlaceholder": "ต้องทำอะไร ลิงก์ ควรถามใคร",
+    "noDate": "ไม่มีวันที่",
+    "record": "รายการ",
+    "recordType": "ประเภทรายการ",
+    "source": "สร้างโดย"
+  },
+  "row": {
+    "complete": "ทำ “{title}” ให้เสร็จ",
+    "reopen": "เปิด “{title}” อีกครั้ง",
+    "select": "เลือก “{title}”",
+    "overdue": "เลยกำหนด · {when}",
+    "checklistLabel": "เช็กลิสต์ เสร็จ {done} จาก {total}",
+    "archived": "เก็บถาวรแล้ว",
+    "aiOwner": "AI ดำเนินการ",
+    "unassigned": "ยังไม่มอบหมาย",
+    "swipeHint": "ทำให้เสร็จ",
+    "noDue": "ไม่มีวันครบกำหนด"
+  },
+  "keys": {
+    "next": "งานถัดไป",
+    "prev": "งานก่อนหน้า",
+    "complete": "ทำงานให้เสร็จหรือเปิดงานอีกครั้ง",
+    "open": "เปิดงาน",
+    "assign": "มอบหมายงาน",
+    "due": "เปลี่ยนวันครบกำหนด",
+    "select": "เลือกงาน",
+    "short": {
+      "move": "ย้าย",
+      "complete": "เสร็จ",
+      "open": "เปิด",
+      "assign": "มอบหมาย",
+      "due": "วันครบกำหนด",
+      "select": "เลือก",
+      "new": "งานใหม่"
+    },
+    "label": "ปุ่มลัดแป้นพิมพ์"
+  },
+  "toast": {
+    "completed": "ทำ “{title}” เสร็จแล้ว",
+    "reload": "โหลดใหม่",
+    "bulkCompleted": "{count, plural, other {ทำ # งานให้เสร็จแล้ว}}",
+    "bulkAssigned": "{count, plural, other {มอบหมายงานใหม่ # งานแล้ว}}",
+    "bulkRescheduled": "{count, plural, other {เลื่อนกำหนด # งานแล้ว}}",
+    "bulkPriority": "{count, plural, other {ตั้งความสำคัญให้ # งานแล้ว}}",
+    "bulkArchived": "{count, plural, other {เก็บถาวร # งานแล้ว}}",
+    "bulkPartial": "สำเร็จ {ok} · {failed, plural, other {เปลี่ยนไม่ได้ # งาน (มีคนอื่นเปลี่ยนไปแล้ว) งานเหล่านี้ยังถูกเลือกอยู่}}"
+  },
+  "bulk": {
+    "complete": "ทำให้เสร็จ",
+    "allDone": "งานเหล่านี้เสร็จแล้ว",
+    "assign": "มอบหมายใหม่…",
+    "reschedule": "เลื่อนกำหนด…",
+    "priority": "ตั้งความสำคัญ…",
+    "archive": "เก็บถาวร",
+    "assignTitle": "{count, plural, other {มอบหมายงาน # งานใหม่}}",
+    "rescheduleTitle": "{count, plural, other {เลื่อนกำหนด # งาน}}",
+    "priorityTitle": "{count, plural, other {ตั้งความสำคัญให้ # งาน}}",
+    "assignApply": "{count, plural, other {มอบหมายงานใหม่ # งาน}}",
+    "rescheduleApply": "{count, plural, other {เลื่อนกำหนด # งาน}}",
+    "priorityApply": "{count, plural, other {ตั้งความสำคัญ # งาน}}"
+  },
+  "board": {
+    "label": "งานแยกตามสถานะ",
+    "empty": "ไม่มีงาน",
+    "readOnly": "บทบาทของคุณเปลี่ยนงานไม่ได้"
+  },
+  "empty": {
+    "filtered": "ไม่มีงานที่ตรงกับตัวกรองเหล่านี้",
+    "mine": {
+      "title": "ไม่มีอะไรในรายการของคุณ",
+      "body": "งานที่คุณสร้างหรือได้รับมอบหมายจะแสดงที่นี่ เรียงตามวันครบกำหนด"
+    },
+    "team": {
+      "title": "ทีมไม่มีงานที่เปิดอยู่",
+      "body": "งานที่เปิดอยู่ของทุกการจัดส่ง คำสั่ง และคู่ค้าจะแสดงที่นี่"
+    },
+    "unassigned": {
+      "title": "ทุกงานมีผู้รับผิดชอบแล้ว",
+      "body": "งานที่ยังไม่มีใครรับจะแสดงที่นี่"
+    },
+    "overdue": {
+      "title": "ไม่มีงานที่เลยกำหนด",
+      "body": "งานที่เปิดอยู่ซึ่งเลยวันครบกำหนดจะแสดงที่นี่"
+    },
+    "done": {
+      "title": "ยังไม่มีงานที่เสร็จ",
+      "body": "งานที่คุณทำเสร็จจะย้ายมาที่นี่"
+    }
+  },
+  "drawer": {
+    "title": "งาน",
+    "noun": "งาน",
+    "notFound": "ไม่มีงานนี้ หรืองานถูกลบไปแล้ว",
+    "loadFailed": "โหลดงานนี้ไม่สำเร็จ ลองอีกครั้ง",
+    "more": "การกระทำเพิ่มเติมของงาน",
+    "copyLink": "คัดลอกลิงก์",
+    "linkCopied": "คัดลอกลิงก์ของงานแล้ว",
+    "archive": "เก็บถาวรงาน",
+    "archived": "เก็บถาวร “{title}” แล้ว",
+    "restore": "กู้คืน",
+    "archivedBanner": "เก็บถาวรเมื่อ {when} กู้คืนก่อนจึงจะแก้ไขได้",
+    "tabsLabel": "ความคิดเห็นและประวัติ",
+    "comments": "ความคิดเห็น",
+    "history": "ประวัติ",
+    "created": "สร้างเมื่อ {when}",
+    "completedAt": "ทำเสร็จเมื่อ {when}",
+    "overdue": "เลยกำหนด",
+    "close": "ปิด",
+    "complete": "ทำงานให้เสร็จ",
+    "reopen": "เปิดงานอีกครั้ง"
+  },
+  "checklist": {
+    "title": "เช็กลิสต์",
+    "progress": "เสร็จ {done} จาก {total}",
+    "remove": "ลบ “{label}”",
+    "add": "รายการเช็กลิสต์ใหม่",
+    "addPlaceholder": "เพิ่มรายการแล้วกด Enter",
+    "addButton": "เพิ่มรายการ"
+  },
+  "create": {
+    "title": "งานใหม่",
+    "titlePlaceholder": "โทรหาผู้ซื้อเรื่องการแก้ไข LC",
+    "recordPlaceholder": "การจัดส่ง คำสั่ง คู่ค้า…",
+    "checklistHint": "หนึ่งรายการต่อหนึ่งบรรทัด",
+    "another": "สร้างอีกรายการ",
+    "cancel": "ยกเลิก",
+    "submit": "สร้างงาน",
+    "created": "สร้าง “{title}” แล้ว"
+  },
+  "errors": {
+    "titleRequired": "ตั้งชื่องาน",
+    "recordRequired": "เลือกรายการที่เกี่ยวข้องกับงานนี้",
+    "remindPast": "เลือกเวลาเตือนในอนาคต",
+    "checklistFull": "เช็กลิสต์มีได้สูงสุด {max} รายการ"
+  },
+  "anchors": {
+    "booking_confirmed": "ยืนยันการจองแล้ว",
+    "si_cutoff": "กำหนดส่ง SI",
+    "vgm_cutoff": "กำหนดส่ง VGM",
+    "cy_cutoff": "กำหนดส่งที่ CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "ส่งมอบแล้ว"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "จอง",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "ส่งมอบ"
+  },
+  "playbooks": {
+    "title": "คู่มือขั้นตอน",
+    "meta": "แม่แบบงานสำหรับการจัดส่ง",
+    "intro": "คู่มือขั้นตอนจะเพิ่มงานชุดเดียวกันในทุกการจัดส่งที่เข้าเงื่อนไข โดยกำหนดวันตามวันที่ของการจัดส่ง เช่น VGM หนึ่งวันก่อนกำหนดส่ง VGM",
+    "new": "คู่มือขั้นตอนใหม่",
+    "showArchived": "แสดงที่เก็บถาวร",
+    "empty": "ยังไม่มีคู่มือขั้นตอน",
+    "emptyBody": "สร้างคู่มือสำหรับขั้นตอนที่คุณทำซ้ำในทุกการจัดส่ง",
+    "steps": "{count, plural, other {# ขั้นตอน}}",
+    "updated": "อัปเดตเมื่อ {when}",
+    "archived": "เก็บถาวรแล้ว",
+    "actions": "การกระทำสำหรับ {name}",
+    "apply": "นำไปใช้กับการจัดส่ง…",
+    "archive": "เก็บถาวร",
+    "archiveTitle": "เก็บถาวร “{name}” ใช่ไหม",
+    "archiveBody": "งานที่สร้างไว้แล้วจะยังอยู่ในการจัดส่งนั้น คู่มือที่เก็บถาวรจะนำไปใช้ไม่ได้",
+    "archiveConfirm": "เก็บถาวรคู่มือขั้นตอน",
+    "archivedToast": "เก็บถาวร “{name}” แล้ว",
+    "timeline": "ขั้นตอนตามลำดับ",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count} วัน",
+    "editorHint": "วันครบกำหนดนับจากวันที่ของการจัดส่ง ตามเขตเวลาของพื้นที่ทำงาน",
+    "name": "ชื่อ",
+    "appliesTo": "ใช้กับ",
+    "appliesToPlaceholder": "ส่งออก · FCL",
+    "description": "คำอธิบาย",
+    "stepsTitle": "ขั้นตอน",
+    "stepTitle": "งาน",
+    "anchor": "นับจาก",
+    "offset": "จำนวนวัน",
+    "hour": "ชั่วโมง",
+    "shipmentOwner": "ผู้รับผิดชอบการจัดส่ง",
+    "removeStep": "ลบขั้นตอนที่ {n}",
+    "addStep": "เพิ่มขั้นตอน",
+    "stepSummary": "{count, plural, =0 {วันเดียวกับ} other {# วัน{direction, select, before {ก่อน} other {หลัง}}}} {anchor} เวลา {hour}:00",
+    "save": "บันทึกคู่มือขั้นตอน",
+    "create": "สร้างคู่มือขั้นตอน",
+    "saved": "บันทึก “{name}” แล้ว",
+    "created": "สร้าง “{name}” แล้ว",
+    "errors": {
+      "name": "ตั้งชื่อคู่มือขั้นตอน",
+      "nameTaken": "มีคู่มือขั้นตอนอื่นชื่อนี้อยู่แล้ว",
+      "stepTitle": "ตั้งชื่องาน",
+      "offset": "ระหว่าง −365 ถึง 365 วัน",
+      "hour": "ชั่วโมงตั้งแต่ 0 ถึง 23",
+      "noSteps": "เพิ่มอย่างน้อยหนึ่งขั้นตอน",
+      "stale": "มีคนแก้ไขคู่มือขั้นตอนนี้แล้ว โหลดใหม่เพื่อดูการเปลี่ยนแปลง",
+      "reload": "โหลดใหม่",
+      "assigneeNotMember": "บุคคลนี้ไม่ได้เป็นสมาชิกของพื้นที่ทำงานนี้",
+      "gone": "มีคนอื่นเก็บถาวรหรือลบคู่มือขั้นตอนนี้แล้ว"
+    }
+  },
+  "apply": {
+    "title": "นำคู่มือขั้นตอนไปใช้",
+    "description": "เลือกการจัดส่งและคู่มือขั้นตอนเพื่อดูตัวอย่างงานที่จะเพิ่ม",
+    "descriptionFor": "ดูตัวอย่างงานที่คู่มือขั้นตอนจะเพิ่มใน {ref}",
+    "shipment": "การจัดส่ง",
+    "shipmentPlaceholder": "ค้นหาการจัดส่ง",
+    "playbook": "คู่มือขั้นตอน",
+    "playbookPlaceholder": "เลือกคู่มือขั้นตอน",
+    "previewCaption": "งานที่คู่มือขั้นตอนจะสร้าง",
+    "colTask": "งาน",
+    "colDue": "ครบกำหนด",
+    "colOwner": "ผู้รับผิดชอบ",
+    "checklist": "{count, plural, other {# รายการในเช็กลิสต์}}",
+    "inPast": "ผ่านมาแล้ว",
+    "whenKnown": "เมื่อทราบวันของ {anchor}",
+    "summary": "{count, plural, =0 {ยังไม่สามารถกำหนดวันให้งานใดได้} other {ระบบจะสร้าง # งาน}}",
+    "waitingNote": "{count, plural, other {# งานจะรอจนถึงวันที่กำหนด}}",
+    "alreadyNote": "{count, plural, other {# งานถูกนำไปใช้แล้ว}}",
+    "pastNote": "บางวันครบกำหนดผ่านมาแล้ว งานเหล่านั้นจะแสดงว่าเลยกำหนด",
+    "submit": "{count, plural, =0 {สร้างงาน} other {สร้าง # งาน}}",
+    "done": "{count, plural, =0 {ไม่มีการเพิ่มงานใหม่} other {เพิ่ม # งานแล้ว}}",
+    "readOnly": "บทบาทของคุณเพิ่มงานให้การจัดส่งไม่ได้",
+    "skippedTitle": "ขั้นตอนที่ข้ามไป",
+    "skipped": {
+      "anchor_unknown": "{step} รอวันที่กำหนด (ยังไม่ทราบวันของ {anchor})",
+      "already_applied": "{step}: ใช้กับการจัดส่งนี้แล้ว"
+    },
+    "archived": "คู่มือขั้นตอนนี้ถูกเก็บถาวร จึงนำไปใช้ไม่ได้",
+    "close": "เสร็จสิ้น"
+  }
+}

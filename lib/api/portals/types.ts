@@ -11,7 +11,7 @@
 import type { Schema } from "@/lib/api/core/typed";
 
 export type Money = Schema<"MoneyRead">;
-export type TransportMode = Schema<"TransportMode">;
+export type TransportMode = Schema<"app__core__shipment_constants__TransportMode">;
 export type MilestoneCode = Schema<"MilestoneCode">;
 export type DocumentCategory = Schema<"DocumentCategory">;
 export type { ListOpts, Page, WriteOpts } from "@/lib/api/risk/types";
@@ -82,22 +82,11 @@ export interface ExternalUserUpdate {
 export type UploadKind = "checklist" | "shipping_bill" | "bl_draft" | "booking_confirmation" | "coa" | "packing_list" | "other";
 export type UploadStatus = "received_pending_review" | "accepted" | "rejected";
 
-export interface PortalCapabilities {
-  shipments: boolean;
-  orders: boolean;
-  invoices: boolean;
-  purchase_orders: boolean;
-  upload_kinds: UploadKind[];
-  milestone_codes: MilestoneCode[];
-}
+/** What the person's kind may do in the portal (`GET /portal/me` → `capabilities`). */
+export type PortalCapabilities = Schema<"PortalCapabilitiesRead">;
 
-/** MOCK: GET /portal/me — the outside person, their company and what they can do. */
-export interface PortalSession {
-  user: { id: string; name: string; email: string; kind: ExternalUserKind; language: string };
-  party: { id: string; name: string; country: string };
-  workspace: { name: string; country: string; logo_url: string | null };
-  capabilities: PortalCapabilities;
-}
+/** `GET /portal/me` (`get_portal_me`): the outside person, their company, the sending workspace and what they can do. */
+export type PortalSession = Schema<"PortalMeRead">;
 
 export interface PortalPlace {
   code: string;

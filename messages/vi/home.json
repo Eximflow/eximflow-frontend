@@ -1,0 +1,544 @@
+{
+  "title": "Vận hành",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Nhập từ Excel",
+    "newShipment": "Lô hàng mới",
+    "newShipmentKw": "tạo lô hàng đặt chỗ xuất nhập khẩu"
+  },
+  "shortcuts": {
+    "refresh": "Làm mới trang vận hành",
+    "next": "Mục tiếp theo",
+    "prev": "Mục trước"
+  },
+  "errors": {
+    "summary": "Không tải được tổng quan vận hành"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# quyết định cần bạn} other {# quyết định cần bạn}}",
+    "line": "{count, plural, one {# quyết định cần bạn.} other {# quyết định cần bạn.}}",
+    "none": "Không có gì đang chờ quyết định của bạn.",
+    "review": "Xem xét",
+    "oldest": "cũ nhất"
+  },
+  "overnight": {
+    "done": "{count, plural, one {# công việc đã hoàn thành qua đêm.} other {# công việc đã hoàn thành qua đêm.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Hạn chót tiếp theo",
+    "left": "{label}: còn {time}",
+    "calendar": "Tất cả thời hạn",
+    "none": "Không có hạn chót sắp tới",
+    "noneBody": "Hạn chót từ các đặt chỗ của bạn sẽ hiển thị ở đây với đếm ngược trực tiếp."
+  },
+  "documents": {
+    "title": "Tài liệu sẵn sàng gửi",
+    "all": "Tài liệu",
+    "ringLabel": "{pct} phần trăm tài liệu đã sẵn sàng",
+    "mismatches": "chênh lệch đang chặn",
+    "awaited": "đang chờ từ bên khác",
+    "inReview": "đang xem xét",
+    "ready": "đã xác minh và sẵn sàng",
+    "reviewMismatches": "{count, plural, one {Xem chênh lệch} other {Xem # chênh lệch}}"
+  },
+  "money": {
+    "title": "Dòng tiền",
+    "all": "Thanh toán",
+    "unavailable": "Hiện chưa có dữ liệu khoản phải thu.",
+    "outstanding": "Khoản phải thu chưa thanh toán",
+    "nothingOutstanding": "Không có khoản nào chưa thanh toán.",
+    "hidden": "Ẩn với vai trò của bạn",
+    "invoices": "{count, plural, one {# hóa đơn} other {# hóa đơn}}",
+    "overdue": "{count, plural, =0 {Không có hóa đơn quá hạn} one {# hóa đơn quá hạn} other {# hóa đơn quá hạn}}",
+    "reminders": "{count, plural, =0 {Không có nhắc nhở đang chờ} one {# nhắc nhở đang chờ} other {# nhắc nhở đang chờ}}",
+    "remindersHint": "Đã soạn, đang chờ phê duyệt",
+    "realisation": "{count, plural, one {# lô hàng xuất khẩu đang chờ thu ngoại tệ} other {# lô hàng xuất khẩu đang chờ thu ngoại tệ}}"
+  },
+  "atRisk": {
+    "title": "Có rủi ro",
+    "all": "Tất cả lô hàng",
+    "none": "Không có rủi ro",
+    "noneBody": "Các lô hàng có thể trễ hạn chót, tài liệu hoặc thanh toán sẽ hiển thị ở đây.",
+    "noReason": "Cần xem lại",
+    "etd": "ETD {date}",
+    "noEtd": "Chưa có ETD"
+  },
+  "tasks": {
+    "title": "Công việc đến hạn của tôi",
+    "all": "Tất cả công việc",
+    "completed": "Đã hoàn thành “{title}”",
+    "failed": "Không cập nhật được công việc. Thử lại.",
+    "none": "Không có việc đến hạn hôm nay hoặc ngày mai",
+    "noneBody": "Công việc được giao cho bạn có ngày đến hạn sẽ hiển thị ở đây.",
+    "more": "{count, plural, one {# việc khác sắp đến hạn} other {# việc khác sắp đến hạn}}",
+    "new": "Công việc mới",
+    "group": {
+      "overdue": "Quá hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai"
+    }
+  },
+  "phases": {
+    "title": "Lô hàng theo giai đoạn",
+    "all": "{count, plural, one {# lô hàng} other {# lô hàng}}"
+  },
+  "ai": {
+    "title": "AI đang làm việc",
+    "all": "Hoạt động AI",
+    "none": "Không có công việc AI nào từ hôm qua.",
+    "byAutomation": "Công việc theo tự động hóa"
+  },
+  "activity": {
+    "title": "Hoạt động gần đây",
+    "all": "Tất cả hoạt động",
+    "none": "Hôm nay chưa có gì xảy ra.",
+    "someone": "Ai đó",
+    "ai": "AI",
+    "system": "EximFlow",
+    "viewRun": "Xem lượt chạy AI",
+    "subject": {
+      "shipment": "Lô hàng",
+      "sales_order": "Đơn bán hàng",
+      "purchase_order": "Đơn mua hàng",
+      "quotation": "Báo giá",
+      "invoice": "Hóa đơn",
+      "party": "Đối tác",
+      "document": "Tài liệu",
+      "message_thread": "Cuộc trò chuyện",
+      "task": "Công việc",
+      "letter_of_credit": "Thư tín dụng (L/C)",
+      "payment": "Thanh toán",
+      "approval": "Phê duyệt",
+      "other": "Bản ghi"
+    }
+  },
+  "firstRun": {
+    "title": "Trang vận hành sẽ đầy dần khi bạn làm việc",
+    "body": "Thêm lô hàng hoặc nhập các lô hàng đang mở từ Excel. Hạn chót, tài liệu, tiền và công việc sau đó sẽ hiển thị ở đây mỗi sáng.",
+    "hint": "Không có gì ở đây được gửi đi cho đến khi bạn phê duyệt."
+  },
+  "days": {
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "tomorrow": "Ngày mai"
+  },
+  "activityPage": {
+    "title": "Hoạt động",
+    "noun": "sự kiện",
+    "meta": "Mọi thao tác của con người, AI và EximFlow, mới nhất trước.",
+    "search": "Tìm hoạt động",
+    "empty": "Không có gì xảy ra trong khoảng thời gian này",
+    "emptyBody": "Các thay đổi về lô hàng, đơn hàng, tài liệu, tiền và công việc sẽ xuất hiện ở đây khi chúng xảy ra.",
+    "loadMore": "Tải hoạt động cũ hơn",
+    "filteredNote": "Bộ lọc chỉ áp dụng cho hoạt động đã tải. Tải hoạt động cũ hơn để xem xa hơn.",
+    "fields": {
+      "person": "Người",
+      "record": "Loại bản ghi",
+      "when": "Ngày"
+    },
+    "quick": {
+      "ai": "AI",
+      "people": "Con người",
+      "shipments": "Lô hàng",
+      "week": "7 ngày qua"
+    },
+    "tabsLabel": "Chế độ xem hoạt động",
+    "tabFeed": "Tất cả"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "unreadMeta": "{count, plural, one {# chưa đọc} other {# chưa đọc}}",
+    "caughtUp": "Bạn đã xem hết thông báo",
+    "preferences": "Cài đặt thông báo",
+    "markAll": "Đánh dấu tất cả là đã đọc",
+    "allRead": "Đã đánh dấu tất cả thông báo là đã đọc",
+    "failed": "Không cập nhật được thông báo. Thử lại.",
+    "tabsLabel": "Hiển thị thông báo",
+    "tabs": {
+      "all": "Tất cả",
+      "unread": "Chưa đọc"
+    },
+    "empty": "Chưa có thông báo nào",
+    "emptyUnread": "Bạn đã xem hết thông báo",
+    "emptyBody": "Các công việc được giao, lượt nhắc tên, phê duyệt và hạn chót cần bạn sẽ hiển thị ở đây.",
+    "unread": "Chưa đọc",
+    "open": "Mở",
+    "markRead": "Đánh dấu “{title}” là đã đọc",
+    "loadMore": "Tải thông báo cũ hơn"
+  },
+  "calendar": {
+    "title": "Thời hạn",
+    "meta": "Hạn chót, lịch tàu, ngày L/C, thanh toán và ngày hết hạn trong một lịch.",
+    "viewLabel": "Chế độ xem lịch",
+    "month": "Tháng",
+    "agenda": "Danh sách",
+    "prev": "Tháng trước",
+    "next": "Tháng sau",
+    "today": "Hôm nay",
+    "count": "{count, plural, =0 {Không có thời hạn} one {# thời hạn} other {# thời hạn}}",
+    "kindsLabel": "Hiển thị loại thời hạn",
+    "clearKinds": "Hiển thị tất cả loại",
+    "more": "+{count} nữa",
+    "dayPanel": "Thời hạn trong ngày đã chọn",
+    "closeDay": "Đóng",
+    "allDay": "Cả ngày",
+    "zones": "{place} · {viewer} theo giờ của bạn",
+    "nextWeek": "7 ngày tới",
+    "nothingNextWeek": "Không có thời hạn trong 7 ngày tới.",
+    "empty": "Không có thời hạn trong tháng này",
+    "emptyBody": "Đổi tháng hoặc hiển thị thêm loại thời hạn.",
+    "kinds": {
+      "cutoff": "Hạn chót",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Xuất trình L/C",
+      "lc_expiry": "Hết hạn L/C",
+      "payment_due": "Thanh toán đến hạn",
+      "realisation_due": "Hạn thu ngoại tệ",
+      "licence_expiry": "Hết hạn giấy phép",
+      "certificate_expiry": "Hết hạn chứng nhận",
+      "task_due": "Công việc"
+    }
+  },
+  "attention": {
+    "held": "Một tin nhắn đáng ngờ đã được giữ lại để bạn kiểm tra",
+    "reminder": "Nhắc nhở: {title}",
+    "promiseLate": "Một cam kết trong cuộc trò chuyện đã trễ; đã soạn sẵn một lượt theo dõi"
+  },
+  "myCalls": {
+    "tab": "Cuộc gọi và cuộc họp của tôi",
+    "meta": "Cuộc gọi và cuộc họp bạn đã ghi lại, trên mọi bản ghi.",
+    "kind": "Loại",
+    "allKinds": "Tất cả loại",
+    "from": "Từ",
+    "to": "Đến",
+    "clear": "Xóa bộ lọc",
+    "empty": "Chưa ghi lại cuộc gọi hoặc cuộc họp nào",
+    "emptyBody": "Cuộc gọi và cuộc họp bạn ghi lại trên một bản ghi sẽ hiển thị ở đây.",
+    "utcHint": "Ngày UTC"
+  },
+  "owner": {
+    "title": "Bảng điều khiển chủ doanh nghiệp",
+    "loading": "Đang tải bảng điều khiển chủ doanh nghiệp",
+    "period": {
+      "label": "Kỳ",
+      "month": "Tháng",
+      "quarter": "Quý",
+      "year": "Năm"
+    },
+    "errors": {
+      "needs": "Bạn cần quyền {first} hoặc {second} để xem trang này."
+    },
+    "figure": {
+      "converted": "≈ {amount} theo tỷ giá đã niêm yết",
+      "notConverted": "Chưa quy đổi: không có tỷ giá cho {currencies}",
+      "none": "Không có"
+    },
+    "turnover": {
+      "title": "Doanh thu xuất khẩu",
+      "fiscalYear": "Năm tài chính từ {date}",
+      "empty": {
+        "month": "Tháng này chưa có hóa đơn xuất khẩu",
+        "quarter": "Quý này chưa có hóa đơn xuất khẩu",
+        "year": "Năm tài chính này chưa có hóa đơn xuất khẩu",
+        "fiscalYear": "Năm tài chính này chưa có hóa đơn xuất khẩu"
+      }
+    },
+    "buyers": {
+      "title": "Người mua hàng đầu",
+      "empty": "Năm tài chính này chưa có hóa đơn xuất khẩu",
+      "share": "{pct}% doanh thu"
+    },
+    "incentives": {
+      "title": "Ưu đãi đang chờ",
+      "view": "Xem ưu đãi",
+      "empty": "Không có ưu đãi đang chờ",
+      "claims": "{count, plural, one {# yêu cầu} other {# yêu cầu}}"
+    },
+    "pipeline": {
+      "title": "Phễu bán hàng"
+    },
+    "attention": {
+      "title": "Cần chú ý",
+      "none": "Không có gì cần chú ý",
+      "critical": "{count} nghiêm trọng",
+      "warning": "{count} cảnh báo",
+      "info": "{count} thông tin",
+      "assigned": "{count} giao cho bạn",
+      "view": "Xem cảnh báo"
+    },
+    "orderBook": {
+      "title": "Sổ đơn hàng",
+      "view": "Đơn bán hàng",
+      "empty": "Không có đơn hàng đang mở",
+      "open": "{count, plural, one {# đơn hàng đang mở} other {# đơn hàng đang mở}}",
+      "delayed": "{count} bị trễ",
+      "unpriced": "{count} chưa có giá",
+      "value": "Giá trị đơn hàng",
+      "invoiced": "Đã xuất hóa đơn",
+      "balance": "Còn phải xuất hóa đơn"
+    },
+    "cash": {
+      "title": "Tiền mặt",
+      "view": "Phiếu thu",
+      "empty": "Kỳ này không có biến động tiền",
+      "received": "Đã nhận",
+      "expected": "Dự kiến trong 30 ngày tới",
+      "advances": "Tiền ứng trước đang giữ",
+      "unmatched": "Khoản thu chưa khớp"
+    },
+    "overdue": {
+      "title": "Quá hạn",
+      "view": "Hóa đơn",
+      "empty": "Không có hóa đơn quá hạn",
+      "count": "{count, plural, one {# hóa đơn quá hạn} other {# hóa đơn quá hạn}}",
+      "invoices": "{count, plural, one {# hóa đơn} other {# hóa đơn}}"
+    },
+    "proceeds": {
+      "title": "Hạn thu tiền xuất khẩu",
+      "view": "Thu hồi tiền",
+      "empty": "Không có hạn thu tiền trong {days} ngày tới",
+      "passed": "{count} đã quá hạn",
+      "near": "{count} sắp đến hạn",
+      "overdue": "{count, plural, one {quá hạn # ngày} other {quá hạn # ngày}}",
+      "left": "{count, plural, =0 {hôm nay} one {sau # ngày} other {sau # ngày}}"
+    },
+    "atRisk": {
+      "title": "Lô hàng có rủi ro",
+      "view": "Lô hàng",
+      "empty": "Không có lô hàng có rủi ro",
+      "blocking": "{count} bị chặn",
+      "watch": "{count} cần theo dõi"
+    },
+    "approvals": {
+      "title": "Phê duyệt đang chờ",
+      "view": "Xem xét",
+      "empty": "Không có phê duyệt đang chờ",
+      "count": "{count, plural, one {# phê duyệt} other {# phê duyệt}}",
+      "overDay": "{count} đã chờ hơn một ngày"
+    },
+    "rates": {
+      "title": "Tỷ giá đã dùng",
+      "line": "{currency} {rate} (tính đến {date}, {basis})",
+      "none": "Không cần quy đổi; mọi số tiền đều bằng {base}.",
+      "missing": "Chưa có tỷ giá niêm yết cho {currencies}: các khoản này không được quy đổi."
+    },
+    "profit": {
+      "title": "Lợi nhuận lô hàng",
+      "loading": "Đang tải lợi nhuận lô hàng",
+      "revenue": "Doanh thu",
+      "margin": "Biên lợi nhuận thực tế",
+      "marginPct": "Biên lợi nhuận %",
+      "counts": "{shipments, plural, one {# lô hàng} other {# lô hàng}} · {provisional} tạm tính",
+      "provisional": "Tạm tính",
+      "best": "Lô hàng tốt nhất",
+      "worst": "Lô hàng kém nhất",
+      "hiddenList": "Số tiền của lô hàng bị ẩn với vai trò của bạn",
+      "excluded": "{count} bị loại (chưa có doanh thu hoặc thiếu tỷ giá)",
+      "truncated": "Đang hiển thị 200 lô hàng gần nhất",
+      "shipments": "{shipments, plural, one {# lô hàng} other {# lô hàng}}",
+      "empty": {
+        "month": "Tháng này không có lô hàng nào đã xuất hóa đơn",
+        "quarter": "Quý này không có lô hàng nào đã xuất hóa đơn",
+        "year": "Năm tài chính này không có lô hàng nào đã xuất hóa đơn"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "Tiền đang có rủi ro",
+    "loading": "Đang tải tiền đang có rủi ro",
+    "total": "Tổng số tiền có rủi ro",
+    "totalSelected": "Tổng của các loại đã chọn",
+    "recovered": "Đã thu hồi từ {date}",
+    "recoveredSelected": "Đã thu hồi từ {date} (các loại đã chọn)",
+    "recoveredCard": "Đã thu hồi trong năm nay",
+    "asOf": "Tính đến {date}",
+    "lastChecked": "Kiểm tra lần cuối {when}",
+    "items": "{count, plural, one {# mục} other {# mục}}",
+    "seeAll": "Xem tất cả",
+    "checkAgain": "Kiểm tra lại",
+    "checking": "Đang kiểm tra…",
+    "checked": "Đã kiểm tra lại",
+    "kindsLabel": "Lọc theo loại",
+    "kindsAll": "Tất cả",
+    "nothingTitle": "Hiện không có khoản nào có rủi ro",
+    "nothingBody": "Kiểm tra lần cuối {when}.",
+    "nothingKindTitle": "Không có mục nào thuộc loại này",
+    "nothingKindClear": "Hiện tất cả các loại",
+    "due": {
+      "overdue": "{count, plural, one {Quá hạn # ngày} other {Quá hạn # ngày}}",
+      "today": "Đến hạn hôm nay",
+      "upcoming": "{count, plural, one {Còn # ngày} other {Còn # ngày}}"
+    },
+    "firstFlagged": "Được đánh dấu lần đầu {date}",
+    "next": "Bước tiếp theo: {action}",
+    "notConverted": "Chưa quy đổi",
+    "alreadyCounted": "Đã tính ở trên",
+    "openCountdown": "Mở đếm ngược",
+    "record": "Mở bản ghi",
+    "truncated": "Đang hiển thị {shown} mục lớn nhất trong {count} mục",
+    "listLabel": "Các mục có rủi ro",
+    "ai": {
+      "orderLabel": "Thứ tự",
+      "orderDefault": "Số tiền lớn nhất trước",
+      "orderAi": "Quan trọng nhất trước",
+      "rankedBy": "AI sắp xếp {when}",
+      "suggestedBy": "AI đề xuất",
+      "fromTemplate": "Soạn từ mẫu",
+      "draftNext": "Soạn bước tiếp theo",
+      "draftTitle": "Soạn bước tiếp theo",
+      "draftDescription": "EximFlow viết tin nhắn. Tin nhắn chờ trong Phê duyệt và sẽ không có gì được gửi cho đến khi có người phê duyệt.",
+      "recipient": "Người nhận",
+      "recipientPlaceholder": "Chọn người nhận",
+      "channel": "Kênh",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Liên hệ",
+      "contactAny": "Liên hệ đầu tiên của kênh này",
+      "note": "Ghi chú cho tin nhắn",
+      "noteCount": "{count} trên {max} ký tự",
+      "submit": "Soạn để phê duyệt",
+      "cancel": "Hủy",
+      "drafted": "Bản nháp đang chờ trong Phê duyệt",
+      "openApprovals": "Mở",
+      "noContact": "Đối tác này không có liên hệ {channel}",
+      "noContactAddress": "Liên hệ này không có địa chỉ {channel}",
+      "partyUnavailable": "Không thể dùng đối tác này cho bản nháp. Hãy chọn đối tác khác.",
+      "noLongerAtRisk": "Mục này không còn rủi ro",
+      "noPermission": "Bạn cần quyền chỉnh sửa hồ sơ tài chính để soạn bước tiếp theo.",
+      "failed": "Không thể tạo bản nháp. Hãy thử lại."
+    }
+  },
+  "owedByGovernment": {
+    "title": "Khoản nhà nước còn nợ",
+    "loading": "Đang tải các khoản nhà nước còn nợ",
+    "viewLabel": "Chế độ xem",
+    "viewAll": "Tất cả tiền có rủi ro",
+    "viewGovernment": "Khoản nhà nước còn nợ",
+    "total": "Tổng số còn được nhận",
+    "totalSelected": "Tổng của các nhóm đã chọn",
+    "listLabel": "Các mục nhà nước còn nợ",
+    "groupsLabel": "Lọc theo nhóm",
+    "groupsAll": "Tất cả",
+    "oldestDays": "{count, plural, =0 {Lâu nhất: từ hôm nay} one {Lâu nhất: # ngày} other {Lâu nhất: # ngày}}",
+    "items": "{count, plural, one {# mục} other {# mục}}",
+    "asOf": "Tính đến {date}",
+    "waiting": "{count, plural, =0 {Chờ từ hôm nay} one {Đã chờ # ngày} other {Đã chờ # ngày}}",
+    "since": "Từ {date}",
+    "status": "Trạng thái: {status}",
+    "next": "Bước tiếp theo: {action}",
+    "truncated": "Đang hiển thị {shown} mục lâu nhất",
+    "nothingTitle": "Hiện nhà nước không nợ khoản nào",
+    "nothingBody": "Kiểm tra lần cuối {when}.",
+    "nothingGroupTitle": "Không có mục nào trong nhóm này",
+    "nothingGroupClear": "Hiện tất cả các nhóm",
+    "seeAll": "Xem tất cả",
+    "cardNothing": "Hiện không có khoản nào còn nợ",
+    "cardOldest": "Lâu nhất: {group}",
+    "cardWaiting": "{count, plural, =0 {chờ từ hôm nay} one {đã chờ # ngày} other {đã chờ # ngày}}"
+  },
+  "alerts": {
+    "title": "Cảnh báo",
+    "loading": "Đang tải cảnh báo",
+    "listLabel": "Các cảnh báo cần chú ý",
+    "counts": {
+      "label": "Số lượng cảnh báo",
+      "critical": "{count} nghiêm trọng",
+      "warning": "{count} cảnh báo",
+      "info": "{count} thông tin",
+      "assignedToYou": "{count} giao cho bạn",
+      "snoozed": "{count} đã hoãn"
+    },
+    "filters": {
+      "open": "Bộ lọc",
+      "title": "Lọc cảnh báo",
+      "kind": "Loại",
+      "kindAll": "Tất cả loại",
+      "severity": "Mức độ",
+      "severityAll": "Tất cả mức độ",
+      "assignee": "Giao cho",
+      "anyone": "Bất kỳ ai",
+      "me": "Tôi",
+      "nobody": "Không ai",
+      "dueBefore": "Đến hạn vào hoặc trước",
+      "showSnoozed": "Hiện cảnh báo đã hoãn",
+      "clear": "Xóa bộ lọc",
+      "show": "Hiện cảnh báo"
+    },
+    "severity": {
+      "critical": "Nghiêm trọng",
+      "warning": "Cảnh báo",
+      "info": "Thông tin"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Đã quá hạn thu tiền",
+      "proceeds_deadline_near": "Sắp đến hạn thu tiền",
+      "lot_expiring_unallocated": "Lô sắp hết hạn nhưng chưa phân bổ",
+      "registration_expiring": "Đăng ký sắp hết hạn",
+      "ebrc_missing": "Thiếu chứng nhận thực thu",
+      "lc_shipment_date_near": "Sắp đến ngày giao hàng theo thư tín dụng",
+      "lc_presentation_closing": "Sắp hết hạn xuất trình bộ chứng từ theo thư tín dụng",
+      "lc_amendment_pending": "Sửa đổi thư tín dụng đang chờ xử lý",
+      "forward_cover_maturing": "Hợp đồng kỳ hạn sắp đáo hạn",
+      "incentive_not_credited": "Ưu đãi chưa được ghi có",
+      "quotation_below_margin_floor": "Báo giá thấp hơn mức biên lợi nhuận tối thiểu",
+      "documents_incomplete": "Chứng từ chưa đầy đủ",
+      "scrip_expiring": "Scrip sắp hết hạn",
+      "incentive_unclaimed": "Ưu đãi chưa được yêu cầu",
+      "proceeds_caution_risk": "Tiền chưa thu về gần giới hạn của cơ quan quản lý"
+    },
+    "due": {
+      "overdue": "{count, plural, one {Quá hạn # ngày} other {Quá hạn # ngày}}",
+      "today": "Đến hạn hôm nay",
+      "upcoming": "{count, plural, one {Còn # ngày} other {Còn # ngày}}"
+    },
+    "assignedTo": "Giao cho {name}",
+    "unassigned": "Chưa giao",
+    "snoozedUntil": "Hoãn đến {date}",
+    "record": "Mở bản ghi",
+    "cancel": "Hủy",
+    "actions": {
+      "open": "Mở",
+      "snooze": "Hoãn",
+      "assign": "Giao",
+      "more": "Thao tác khác"
+    },
+    "snooze": {
+      "day1": "1 ngày",
+      "days3": "3 ngày",
+      "week1": "1 tuần",
+      "until": "Đến ngày…",
+      "untilTitle": "Hoãn đến",
+      "untilDate": "Ngày",
+      "untilHint": "Cảnh báo sẽ quay lại vào 9:00 ngày hôm đó.",
+      "confirm": "Hoãn",
+      "tooSoon": "Chọn một ngày cách bây giờ ít nhất một giờ.",
+      "tooFar": "Chọn một ngày trong vòng 90 ngày.",
+      "invalid": "Chọn một ngày.",
+      "done": "Đã hoãn đến {date}",
+      "undone": "Đã hoàn tác việc hoãn"
+    },
+    "assign": {
+      "title": "Giao cảnh báo",
+      "member": "Thành viên",
+      "placeholder": "Chọn thành viên",
+      "unassign": "Bỏ giao",
+      "confirm": "Giao",
+      "done": "Đã giao cho {name}",
+      "cleared": "Đã bỏ giao cảnh báo"
+    },
+    "gone": "Cảnh báo này không còn áp dụng",
+    "forbidden": "Vai trò của bạn không thể thay đổi cảnh báo này.",
+    "empty": {
+      "title": "Hiện không có gì cần chú ý",
+      "filtered": "Không có cảnh báo nào khớp với các bộ lọc này"
+    },
+    "more": "Xem thêm",
+    "card": {
+      "title": "Cảnh báo hàng đầu",
+      "viewAll": "Xem tất cả ({total})",
+      "loading": "Đang tải cảnh báo hàng đầu"
+    }
+  }
+}

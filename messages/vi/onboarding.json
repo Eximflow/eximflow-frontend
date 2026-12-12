@@ -1,0 +1,497 @@
+{
+  "title": "Thiết lập {name}",
+  "subtitle": "Khoảng 15 phút",
+  "finishLater": "Hoàn tất sau",
+  "stepsLabel": "Các bước thiết lập",
+  "stepOf": "Bước {n} / {total}",
+  "percent": "Đã hoàn thành {pct}%",
+  "optional": "Không bắt buộc",
+  "required": "Cần cho tài liệu",
+  "lastStep": "Đã sẵn sàng",
+  "help": "Mọi nội dung ở đây có thể thay đổi sau trong Cài đặt.",
+  "loading": "Đang tải",
+  "back": "Quay lại",
+  "skip": "Bỏ qua lúc này",
+  "continue": "Tiếp tục",
+  "cancel": "Hủy",
+  "stepDone": "Xong",
+  "status": {
+    "done": "Đã xong",
+    "skipped": "Đã bỏ qua",
+    "todo": "Chưa làm"
+  },
+  "finishStep": "Hoàn tất bước này",
+  "checklistTitle": "Khi bạn đã vào hệ thống",
+  "requiredLeft": "Cần có thông tin công ty và tài khoản ngân hàng trước khi bạn phát hành tài liệu.",
+  "open": "Mở không gian làm việc của tôi",
+  "steps": {
+    "company": {
+      "short": "Thông tin công ty",
+      "title": "Công ty của bạn",
+      "body": "Các thông tin mà mọi tài liệu đều in: tên pháp lý, địa chỉ, mã số mà quốc gia yêu cầu, và cách tính tiền và thời gian.",
+      "needed": "Hãy lưu thông tin công ty trước."
+    },
+    "bank": {
+      "short": "Tài khoản ngân hàng",
+      "title": "Nơi người mua thanh toán cho bạn",
+      "body": "Tài khoản in trên proforma và hóa đơn. Thêm một tài khoản cho mỗi loại tiền tệ bạn nhận.",
+      "needed": "Hãy thêm tài khoản ngân hàng trước."
+    },
+    "team": {
+      "short": "Nhóm",
+      "title": "Mời nhóm của bạn",
+      "body": "Mỗi người được cấp một vai trò quyết định họ được xem và phê duyệt những gì. Bạn có thể làm việc này sau.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Nhập dữ liệu",
+      "title": "Thêm đối tác và sản phẩm",
+      "body": "Tải lên các bảng bạn đang giữ. Các cột sẽ được ghép tự động; chưa có gì được tạo cho đến khi bạn xác nhận.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "Email và WhatsApp",
+      "title": "Kết nối nơi lô hàng phát sinh",
+      "body": "Kết nối hộp thư và WhatsApp để tin nhắn đi đúng giao dịch. Không có gì được gửi nếu chưa có phê duyệt của bạn.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Tuyến hàng",
+      "title": "Bạn xuất gì, đến đâu",
+      "body": "Sản phẩm và điểm đến chính quyết định mỗi lô hàng cần tài liệu nào và bật gói quốc gia nào.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Sẵn sàng",
+      "title": "Bạn đã sẵn sàng",
+      "body": "Đây là những gì đã được thiết lập. Mục nào bỏ qua có thể hoàn tất trong Cài đặt.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Đăng ký"
+    }
+  },
+  "company": {
+    "title": "Thông tin công ty",
+    "legalName": "Tên pháp lý",
+    "legalNameHelp": "Đúng như đã đăng ký; được in trên tài liệu.",
+    "name": "Tên người khác biết đến",
+    "tradeName": "Tên thương mại",
+    "howYouTrade": "Hình thức kinh doanh",
+    "roles": {
+      "exporter": "Nhà xuất khẩu",
+      "importer": "Nhà nhập khẩu",
+      "trader": "Thương nhân"
+    },
+    "address": "Địa chỉ đăng ký",
+    "country": "Quốc gia",
+    "line1": "Địa chỉ đường phố",
+    "city": "Thành phố",
+    "postalCode": "Mã bưu chính",
+    "moneyTime": "Tiền và thời gian",
+    "baseCurrency": "Tiền tệ cơ sở",
+    "fyStart": "Năm tài chính bắt đầu vào",
+    "timezone": "Múi giờ",
+    "badZone": "Chọn múi giờ từ danh sách.",
+    "save": "Lưu thông tin công ty",
+    "saved": "Đã lưu thông tin công ty",
+    "noPermission": "Chủ sở hữu và quản trị viên điền thông tin công ty. Bạn có thể xem và tiếp tục khi họ hoàn tất.",
+    "preview": "Cách in",
+    "previewDoc": "Hóa đơn proforma",
+    "previewFy": "Năm tài chính {fy} · số tiền bằng {currency}",
+    "registrations": "Đăng ký",
+    "registrationsMeta": "Những gì gói {country} yêu cầu. Số được kiểm tra khi bạn nhập.",
+    "saveRegistrations": "Lưu đăng ký"
+  },
+  "bank": {
+    "added": "{count, plural, one {# tài khoản đã thêm} other {# tài khoản đã thêm}}",
+    "default": "Mặc định",
+    "another": "Thêm loại tiền tệ khác",
+    "formTitle": "Tài khoản ngân hàng",
+    "formMeta": "Tài khoản đầu tiên của một loại tiền tệ sẽ tự động trở thành mặc định.",
+    "save": "Thêm tài khoản ngân hàng",
+    "saved": "Đã thêm tài khoản ngân hàng",
+    "noPermission": "Tài chính hoặc chủ sở hữu thêm tài khoản ngân hàng. Hãy chia sẻ bước này với họ: họ có thể mở Thiết lập không gian làm việc từ menu."
+  },
+  "team": {
+    "invite": "Mời người",
+    "inviteMeta": "Dán địa chỉ; chọn vai trò cho họ.",
+    "already": "{count, plural, one {# người} other {# người}} cho đến nay",
+    "invited": "Đã mời",
+    "noPermission": "Chủ sở hữu và quản trị viên mời người."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Đối tác",
+      "products": "Sản phẩm",
+      "contacts": "Liên hệ"
+    },
+    "kindHelp": {
+      "parties": "Người mua, nhà cung cấp, công ty giao nhận và ngân hàng.",
+      "products": "SKU kèm mã HS, đơn vị và xuất xứ.",
+      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại."
+    },
+    "start": "Bắt đầu nhập",
+    "planned": "Sắp có: {list}.",
+    "help": "Cần trợ giúp? Đội ngũ của chúng tôi có thể nhập dữ liệu cho bạn.",
+    "done": "Đã nhập cho đến nay",
+    "plannedKinds": {
+      "price_lists": "bảng giá",
+      "open_orders": "đơn hàng đang mở",
+      "open_shipments": "lô hàng đang mở",
+      "open_invoices": "hóa đơn đang mở",
+      "open_realisation_entries": "mục thu ngoại tệ đang mở",
+      "open_lcs": "thư tín dụng (L/C) đang mở"
+    }
+  },
+  "connect": {
+    "note": "Mỗi người có thể kết nối hộp thư riêng sau trong Cài đặt. Đang dùng Tally?",
+    "tally": "Thiết lập cầu nối Tally",
+    "noPermission": "Chủ sở hữu và quản trị viên kết nối các dịch vụ."
+  },
+  "lanes": {
+    "suggested": "AI gợi ý",
+    "suggestedBody": "Dựa trên các lô hàng bạn đã nhập. Thay đổi mục nào sai.",
+    "product": "Sản phẩm",
+    "hs": "Chương HS",
+    "destination": "Điểm đến",
+    "incoterm": "Incoterm",
+    "mode": "Vận chuyển",
+    "remove": "Xóa tuyến {n}",
+    "add": "Thêm tuyến",
+    "save": "Lưu tuyến hàng",
+    "saveWithPacks": "{count, plural, one {Lưu tuyến hàng và bật # gói quốc gia} other {Lưu tuyến hàng và bật # gói quốc gia}}",
+    "saved": "{count, plural, =0 {Đã lưu tuyến hàng} one {Đã lưu tuyến hàng; # gói quốc gia đang bật} other {Đã lưu tuyến hàng; # gói quốc gia đang bật}}",
+    "packs": "Các gói quốc gia mà tuyến này cần:",
+    "categories": {
+      "chemicals": "Hóa chất",
+      "pharma": "Dược phẩm",
+      "textiles": "Dệt may",
+      "agri": "Nông sản",
+      "food": "Thực phẩm",
+      "engineering": "Cơ khí",
+      "ceramics": "Gốm sứ",
+      "electronics": "Điện tử",
+      "other": "Khác"
+    },
+    "modes": {
+      "sea": "Đường biển",
+      "air": "Đường hàng không",
+      "road": "Đường bộ",
+      "rail": "Đường sắt"
+    },
+    "stages": {
+      "planning": "Lên kế hoạch",
+      "booking": "Đặt chỗ",
+      "docs": "Tài liệu",
+      "customs": "Hải quan",
+      "at_sea": "Trên biển",
+      "arrived": "Đã đến",
+      "payment": "Thanh toán"
+    },
+    "errors": {
+      "hs": "Từ 2 đến 8 chữ số.",
+      "destination": "Chọn nơi hàng đến."
+    },
+    "previewTitle": "Tài liệu tuyến này cần",
+    "previewMeta": "{from} đến {to}",
+    "previewEmpty": "Chọn điểm đến",
+    "pickDestination": "Chọn điểm đến để xem tài liệu.",
+    "previewFoot": "{count, plural, one {# tài liệu} other {# tài liệu}} từ {packs}",
+    "apply": "Bật quy tắc cho các tuyến này",
+    "applyWithPacks": "{count, plural, one {Cài đặt quy tắc và bật # gói quốc gia} other {Cài đặt quy tắc và bật # gói quốc gia}}",
+    "applied": "{count, plural, =0 {Đã cài đặt quy tắc} one {Đã cài đặt quy tắc; # gói quốc gia đang bật} other {Đã cài đặt quy tắc; # gói quốc gia đang bật}}",
+    "guide": "Các tuyến này chỉ mang tính hướng dẫn: chúng cho biết tài liệu mỗi tuyến cần. Chúng chưa được lưu. Quy tắc và gói quốc gia mà chúng bật thì đã được lưu."
+  },
+  "checklist": {
+    "title": "Bắt đầu",
+    "progress": "{done} / {total} đã xong",
+    "dismiss": "Ẩn danh sách",
+    "resume": "Tiếp tục thiết lập",
+    "first_quote": "Gửi báo giá đầu tiên",
+    "first_shipment": "Mở lô hàng đầu tiên",
+    "first_document": "Tạo tài liệu đầu tiên",
+    "invite_team": "Mời nhóm của bạn",
+    "showAgain": "Hiển thị danh sách bắt đầu trên Trang chủ",
+    "restored": "Danh sách đã hiển thị lại trên Trang chủ."
+  },
+  "requiredCompany": "Cần có thông tin công ty trước khi bạn phát hành tài liệu.",
+  "missing": {
+    "company": {
+      "legal_name": "Thêm tên pháp lý của công ty.",
+      "address": "Thêm địa chỉ đăng ký.",
+      "country": "Chọn quốc gia của công ty.",
+      "currency": "Chọn tiền tệ cơ sở."
+    },
+    "registrations": "Thêm ít nhất một đăng ký (mã số thuế, giấy phép xuất khẩu…).",
+    "bank": "Thêm tài khoản ngân hàng mà người mua sẽ thanh toán vào.",
+    "team": "Mời một đồng nghiệp.",
+    "data_import": "Nhập hoặc thêm đối tác và sản phẩm của bạn.",
+    "channels": "Kết nối tài khoản email hoặc WhatsApp.",
+    "trade_lanes": "Cài đặt quy tắc tài liệu cho các tuyến hàng của bạn."
+  },
+  "onboardingImport": {
+    "title": "Đưa dữ liệu của bạn vào",
+    "entry": {
+      "title": "Đưa chứng từ cũ của bạn vào",
+      "body": "Tải lên hóa đơn cũ, phiếu đóng gói, danh sách Excel hoặc tệp xuất từ Tally. Chúng tôi đề xuất khách hàng, nhà cung cấp và sản phẩm để bạn kiểm tra.",
+      "open": "Bắt đầu"
+    },
+    "list": {
+      "intro": "Tải lên chứng từ cũ và kiểm tra những gì chúng tôi tìm thấy trước khi thêm bất cứ thứ gì.",
+      "start": "Bắt đầu nhập",
+      "heading": "Các lần nhập của bạn",
+      "emptyTitle": "Chưa có lần nhập nào",
+      "emptyBody": "Tải lên hóa đơn cũ, danh sách hoặc tệp xuất từ Tally và chúng tôi sẽ đề xuất khách hàng, nhà cung cấp và sản phẩm của bạn",
+      "untitled": "Lần nhập ngày {date}",
+      "filesRead": "Đã đọc {read}/{total} tệp",
+      "toReview": "{count} cần kiểm tra",
+      "created": "Bắt đầu {when}",
+      "more": "Hiển thị thêm"
+    },
+    "status": {
+      "reading": "Đang đọc tệp",
+      "open": "Đang mở",
+      "closed": "Đã hoàn tất"
+    },
+    "noAccess": {
+      "title": "Không có quyền truy cập các lần nhập",
+      "body": "Hãy nhờ người có thể chỉnh sửa dữ liệu gốc"
+    },
+    "tabs": {
+      "label": "Các phần của lần nhập",
+      "files": "Tệp",
+      "review": "Kiểm tra"
+    },
+    "batch": {
+      "done": "Tất cả lần nhập",
+      "finish": "Hoàn tất lần nhập này",
+      "finished": "Đã hoàn tất",
+      "finishedNote": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
+      "finishWait": "Bạn có thể hoàn tất khi việc đọc xong.",
+      "closeReading": "Một số tệp vẫn đang được đọc. Hãy hoàn tất lần nhập này khi việc đọc xong.",
+      "closeChanged": "Lần nhập này đã thay đổi sau khi bạn mở. Chúng tôi đã tải phiên bản mới nhất; hãy thử hoàn tất lại.",
+      "notFoundTitle": "Lần nhập này không tồn tại",
+      "notFoundBody": "Có thể nó đã bị xóa, hoặc đường dẫn không đúng."
+    },
+    "ai": {
+      "off": "Tính năng đọc PDF và bản quét đang tắt. Bảng tính và tệp xuất từ Tally vẫn dùng được; các tệp PDF sẽ được liệt kê để bạn thêm thủ công.",
+      "reason": {
+        "ai_off_for_deployment": "Tính năng đọc bằng AI chưa được bật cho EximFlow.",
+        "feature_off_for_deployment": "Tính năng đọc chứng từ cũ chưa được bật cho EximFlow.",
+        "ai_off_for_workspace": "AI đang tắt cho không gian làm việc của bạn.",
+        "feature_off_for_workspace": "Tính năng đọc chứng từ cũ đang tắt cho không gian làm việc của bạn.",
+        "allowance_exhausted": "Hạn mức đọc bằng AI đã hết."
+      }
+    },
+    "upload": {
+      "title": "Thả tệp cũ của bạn vào đây, hoặc chọn tệp",
+      "hint": "PDF, hình ảnh, Excel, CSV hoặc tệp xuất XML từ Tally. Tối đa 200 tệp cho mỗi lần nhập.",
+      "progress": "Đang tải lên {sent}/{total} tệp",
+      "added": "{count, plural, one {Đã thêm # tệp} other {Đã thêm # tệp}}",
+      "skipped": "{name} chưa được thêm: {reason}",
+      "notSent": "{count, plural, one {# tệp chưa được tải lên.} other {# tệp chưa được tải lên.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Mỗi lần nhập nhận tối đa {limit} tệp.",
+        "onboarding_import_closed": "Lần nhập này đã hoàn tất. Hãy bắt đầu lần nhập mới để thêm tệp.",
+        "no_files": "Hãy chọn ít nhất một tệp để tải lên.",
+        "onboarding_import_too_many_files_in_request": "Mỗi lần tải lên tối đa {limit} tệp."
+      }
+    },
+    "files": {
+      "heading": "Tệp",
+      "emptyTitle": "Chưa có tệp nào",
+      "emptyBody": "Hãy thả chứng từ cũ vào phía trên và chúng tôi sẽ bắt đầu đọc.",
+      "pages": "{count, plural, one {# trang} other {# trang}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Đang chờ",
+        "reading": "Đang đọc…",
+        "read": "Đã đọc",
+        "readCount": "Đã đọc · {count, plural, one {# bản ghi} other {# bản ghi}}",
+        "needs_manual": "Thêm thủ công",
+        "failed": "Không thành công"
+      },
+      "needsManualHint": "Hãy thêm các mục này thủ công, hoặc tải lên một bảng tính.",
+      "mapColumns": "Ghép cột",
+      "openWizard": "Mở trình hướng dẫn nhập",
+      "open": "Mở tệp",
+      "notKept": "Tệp này không được lưu giữ",
+      "openNamed": "Mở tệp {name}",
+      "mapColumnsNamed": "Ghép cột của {name}",
+      "openWizardNamed": "Mở trình hướng dẫn nhập cho {name}"
+    },
+    "reason": {
+      "ai_off": "Tính năng đọc PDF đang tắt — hãy thêm thủ công",
+      "budget_reached": "Hạn mức đọc của lần nhập này đã hết; hãy thêm phần còn lại thủ công hoặc bắt đầu lần nhập mới",
+      "no_text": "Không tìm thấy văn bản nào trong tệp này",
+      "render_failed": "Không mở được tệp này để đọc",
+      "too_large": "Tệp này quá lớn để đọc",
+      "too_many_pages": "Tệp này có quá nhiều trang để đọc",
+      "unsupported_type": "Không đọc được loại tệp này. Hãy tải lên PDF, hình ảnh, Excel, CSV hoặc tệp xuất XML từ Tally.",
+      "virus_found": "Tệp này bị chặn bởi bước kiểm tra vi-rút và không được lưu giữ",
+      "empty": "Tệp này trống",
+      "spreadsheet_kind_unclear": "Chúng tôi không xác định được bảng tính này liệt kê gì. Hãy mở trình hướng dẫn nhập và chọn.",
+      "spreadsheet_unreadable": "Không đọc được bảng tính này",
+      "tally_unreadable": "Không đọc được tệp xuất từ Tally này",
+      "read_failed": "Đọc tệp này không thành công. Hãy thử tải lên lại.",
+      "not_supported_yet": "Chưa hỗ trợ đọc loại tệp này",
+      "unknown": "Không đọc được tệp này"
+    },
+    "review": {
+      "reading": "Bản ghi mới sẽ xuất hiện ở đây khi từng tệp được đọc xong.",
+      "line": "{kind}: {count} cần kiểm tra",
+      "kind": {
+        "party": "Đối tác",
+        "product": "Sản phẩm",
+        "company_registration": "Đăng ký",
+        "company_bank_account": "Tài khoản ngân hàng",
+        "numbering_series": "Chuỗi đánh số"
+      },
+      "filter": {
+        "label": "Bộ lọc",
+        "status": "Trạng thái",
+        "errors": "Có lỗi",
+        "duplicates": "Có thể trùng lặp"
+      },
+      "status": {
+        "proposed": "Cần xem lại",
+        "all": "Tất cả",
+        "created": "Đã tạo",
+        "linked": "Đã liên kết",
+        "rejected": "Đã từ chối"
+      },
+      "kindsLabel": "Loại bản ghi",
+      "listLabel": "Bản ghi được đề xuất",
+      "untitled": "Bản ghi chưa đặt tên",
+      "seen": "{count, plural, one {Xuất hiện trong # tệp} other {Xuất hiện trong # tệp}}",
+      "source": {
+        "tally": "Từ tệp xuất Tally của bạn",
+        "rules": "Đọc từ nội dung chứng từ"
+      },
+      "errorsCount": "{count, plural, one {# lỗi} other {# lỗi}}",
+      "warningsCount": "{count, plural, one {# cảnh báo} other {# cảnh báo}}",
+      "duplicate": "Có thể trùng lặp",
+      "alreadyHave": "Đã có trong EximFlow: {label}",
+      "openRecord": "Mở bản ghi",
+      "emptyDone": "Không còn gì để xem lại",
+      "emptyReading": "Chưa có đề xuất — các tệp vẫn đang được đọc",
+      "emptyFiltered": "Không có bản ghi nào khớp với các bộ lọc này",
+      "loading": "Đang tải các bản ghi được đề xuất",
+      "action": {
+        "review": "Xem lại",
+        "accept": "Chấp nhận",
+        "reject": "Từ chối",
+        "linkExisting": "Liên kết với bản ghi có sẵn",
+        "addNew": "Thêm làm bản ghi mới",
+        "save": "Lưu thay đổi",
+        "saved": "Đã lưu thay đổi"
+      },
+      "named": {
+        "review": "Xem lại {name}",
+        "accept": "Chấp nhận {name}",
+        "reject": "Từ chối {name}",
+        "link": "Liên kết {name} với bản ghi có sẵn",
+        "addNew": "Thêm {name} làm bản ghi mới",
+        "select": "Chọn {name}"
+      },
+      "saveFirst": "Hãy lưu thay đổi của bạn trước",
+      "edited": "Đã sửa",
+      "issue": {
+        "from_document_terms": "Gợi ý từ điều khoản trong chứng từ của bạn",
+        "sku_generated": "Gợi ý: không tìm thấy SKU nên đã tạo một mã",
+        "hs_not_in_home_schedule": "Mã HS này không có trong biểu thuế của nước bạn",
+        "registration_invalid": "Số đăng ký này có vẻ không đúng",
+        "registration_valid_to_required": "Thêm ngày hiệu lực đến",
+        "required": "Trường này là bắt buộc"
+      },
+      "sheet": {
+        "details": "Chi tiết",
+        "evidence": "Lấy từ đâu",
+        "noEvidence": "Chưa lưu trích dẫn nào cho bản ghi này.",
+        "evidencePage": "{file} · trang {page}",
+        "openFile": "Mở tệp",
+        "fixes": "Sửa các mục này trước khi chấp nhận",
+        "masked": "Đã ẩn với vai trò của bạn"
+      },
+      "needs": {
+        "company_bank_account": "Chấp nhận tài khoản ngân hàng cần quyền truy cập tài chính",
+        "company_registration": "Chấp nhận đăng ký cần quyền truy cập cài đặt",
+        "numbering_series": "Chấp nhận chuỗi đánh số cần quyền truy cập cài đặt"
+      },
+      "bulk": {
+        "label": "Thao tác hàng loạt",
+        "selected": "{count, plural, one {Đã chọn #} other {Đã chọn #}}",
+        "accept": "Chấp nhận mục đã chọn",
+        "reject": "Từ chối mục đã chọn",
+        "selectAll": "Chọn tất cả trên trang này",
+        "clear": "Bỏ chọn",
+        "limit": "Tối đa 200 mục mỗi lần",
+        "summaryAccept": "Đã tạo {created} · đã liên kết {linked} · {failed} cần sửa",
+        "summaryReject": "Đã từ chối {rejected} · {failed} cần sửa"
+      },
+      "errors": {
+        "proposal_decided": "Đã có người quyết định bản ghi này",
+        "onboarding_import_closed": "Lần nhập này đã hoàn tất",
+        "field_unknown": "Không thể đặt trường này ở đây",
+        "value_too_long": "Giữ dưới 2.000 ký tự",
+        "proposal_invalid": "{count, plural, one {Sửa # trường trước khi chấp nhận} other {Sửa # trường trước khi chấp nhận}}",
+        "changed": "Đã được người khác thay đổi — hãy tải lại",
+        "reload": "Tải lại",
+        "duplicate_not_found": "Bản ghi có sẵn không còn khả dụng. Hãy thêm bản ghi này làm bản ghi mới hoặc từ chối."
+      },
+      "fields": {
+        "legal_name": "Tên pháp lý",
+        "display_name": "Tên hiển thị",
+        "roles": "Vai trò",
+        "country": "Quốc gia",
+        "tax_id": "Mã số thuế",
+        "email": "Email",
+        "website": "Trang web",
+        "phone": "Điện thoại",
+        "whatsapp": "WhatsApp",
+        "contact_name": "Người liên hệ",
+        "address_line1": "Địa chỉ dòng 1",
+        "address_line2": "Địa chỉ dòng 2",
+        "city": "Thành phố",
+        "region": "Tỉnh hoặc vùng",
+        "postal_code": "Mã bưu chính",
+        "default_currency": "Tiền tệ mặc định",
+        "payment_terms_days": "Thời hạn thanh toán (ngày)",
+        "default_incoterm": "Incoterm mặc định",
+        "default_incoterm_place": "Địa điểm Incoterm",
+        "notes": "Ghi chú",
+        "sku": "Mã SKU",
+        "name": "Tên",
+        "description": "Mô tả",
+        "hs_code": "Mã HS",
+        "unit": "Đơn vị",
+        "origin_country": "Nước xuất xứ",
+        "default_packing": "Quy cách đóng gói mặc định",
+        "net_weight_per_unit": "Trọng lượng tịnh mỗi đơn vị",
+        "weight_unit": "Đơn vị trọng lượng",
+        "type_code": "Loại đăng ký",
+        "number": "Số",
+        "issuer": "Cơ quan cấp",
+        "valid_to": "Có hiệu lực đến",
+        "label": "Nhãn tài khoản",
+        "currency": "Tiền tệ",
+        "account_holder": "Chủ tài khoản",
+        "bank_name": "Tên ngân hàng",
+        "bank_address": "Địa chỉ ngân hàng",
+        "account_number": "Số tài khoản",
+        "iban": "IBAN",
+        "swift_bic": "Mã SWIFT/BIC",
+        "routing_code": "Mã định tuyến",
+        "routing_type": "Loại mã định tuyến",
+        "ad_code": "Mã AD",
+        "key": "Chuỗi",
+        "template": "Định dạng số",
+        "reset": "Đặt lại",
+        "next_value": "Số tiếp theo"
+      },
+      "alreadyHaveShort": "Đã có trong EximFlow"
+    }
+  }
+}

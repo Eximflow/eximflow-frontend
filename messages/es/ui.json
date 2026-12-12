@@ -33,6 +33,7 @@
     "confident": "{pct} % de confianza",
     "checkThis": "Revisa esto",
     "page": "p. {page}",
+    "unverified": "No verificado",
     "openEvidence": "Abrir evidencia: {source}",
     "why": "¿Por qué?",
     "whyTitle": "Por qué este valor",
@@ -61,7 +62,43 @@
       "apply": "{count, plural, =0 {Elige los campos que usarás} one {Usar # campo} other {Usar # campos}}",
       "selectAll": "Seleccionar todo",
       "selected": "{n} de {total} seleccionados",
-      "useField": "Usar el valor sugerido de {label}"
+      "useField": "Usar el valor sugerido de {label}",
+      "busy": "La redacción está ocupada ahora mismo. Inténtalo de nuevo en unos minutos.",
+      "unverifiedNote": "Leído de una imagen escaneada y no encontrado en el texto del documento. Compruébalo con la fuente antes de usarlo.",
+      "fromSourceNote": "Un importe leído de la fuente. Compruébalo antes de guardar.",
+      "missing": {
+        "unsupported_fact": "Omitido: mencionaba una cifra o un enlace que no está en la fuente",
+        "invalid_value": "Encontrado, pero no es un valor válido",
+        "no_catalogue_match": "Ningún producto coincide en tu catálogo",
+        "no_list_price": "No se aplica ningún precio de lista",
+        "tax_id_invalid": "Encontrado, pero no supera la comprobación del registro",
+        "supplier_required": "Aún no se ha elegido un proveedor",
+        "no_cost_price": "El pedido de venta no tiene precio de costo",
+        "no_valid_hs_code": "No se encontró un código HS válido",
+        "hs_suggest_unavailable": "La sugerencia de código HS no está disponible ahora",
+        "registration_type_unknown": "Tipo de registro no reconocido para este país",
+        "registration_invalid": "Encontrado, pero el número no supera la comprobación del país",
+        "port_timezone_unknown": "Omitido: se desconoce la zona horaria del puerto",
+        "ambiguous_date": "Omitido: la fecha se puede interpretar de más de una forma",
+        "no_shipment_line": "Ninguna línea de carga coincide: elige una tú",
+        "un_number_unknown": "Número ONU no encontrado en la lista de mercancías peligrosas",
+        "document_type_unknown": "Tipo de documento no reconocido",
+        "amount_not_in_quote": "La fuente no indica este importe",
+        "currency_mismatch": "Está en una moneda distinta a la de este formulario"
+      },
+      "source": {
+        "description": "Elige de dónde redactar. Solo se rellenan los campos vacíos y no se guarda nada hasta que guardes el formulario.",
+        "label": "Redactar a partir de",
+        "enquiry": "Consulta {ref}",
+        "message": "El correo al que respondes",
+        "document": "Un documento",
+        "documentPlaceholder": "Buscar documentos",
+        "text": "Texto pegado",
+        "textLabel": "Texto a partir del cual redactar",
+        "textHint": "Pega un correo, una firma o un pedido. Hasta 20 000 caracteres.",
+        "submit": "Redactar",
+        "cancel": "Cancelar"
+      }
     },
     "autonomy": {
       "always_ask": "Preguntar siempre",
@@ -319,7 +356,8 @@
       "notify_party": "Parte a notificar",
       "consignee": "Consignatario",
       "trucker": "Transportista terrestre",
-      "other": "Otro"
+      "other": "Otro",
+      "agent": "Representante de ventas"
     },
     "newParty": {
       "title": "Nueva contraparte",
@@ -349,7 +387,28 @@
       "viewer": "Lector"
     },
     "record": "Referencia o nombre",
-    "recordHint": "Escribe una referencia como EXP-0418 o un nombre"
+    "recordHint": "Escribe una referencia como EXP-0418 o un nombre",
+    "packageGroup": {
+      "standard": "Estándar",
+      "custom": "Tus tipos de bulto"
+    },
+    "packageArchived": "Tipo de bulto archivado",
+    "packageTooLong": "Demasiado largo para usarlo en registros",
+    "place": {
+      "placeholder": "Busca un lugar o escríbelo",
+      "empty": "No se encontró ningún lugar",
+      "error": "No se pudo buscar lugares. Aun así puedes escribir el lugar.",
+      "groupCustom": "Tus lugares",
+      "groupUnlocode": "Ubicaciones UN/LOCODE",
+      "use": "Usar «{text}»",
+      "kind": {
+        "icd": "Depósito interior de contenedores",
+        "cfs": "Estación de carga de contenedores",
+        "terminal": "Terminal o muelle privado",
+        "warehouse": "Depósito aduanero",
+        "border": "Paso fronterizo terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Categoría",

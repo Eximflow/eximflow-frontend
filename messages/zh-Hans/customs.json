@@ -1,0 +1,539 @@
+{
+  "register": {
+    "title": "报关单",
+    "noun": "{count, plural, other {# 份报关单}}",
+    "new": "记录报关单",
+    "empty": {
+      "title": "暂无报关单",
+      "body": "记录您的报关行申报的每一份报关单，然后记录其通关与出境情况，以便出口奖励和货运跟踪随之更新。"
+    },
+    "filters": {
+      "all": "全部",
+      "awaiting_clearance": "待通关",
+      "awaiting_exit": "待出境",
+      "drafts": "草稿",
+      "done": "已完成",
+      "cancelled": "已取消"
+    },
+    "columns": {
+      "number": "编号",
+      "type": "类型",
+      "date": "日期",
+      "office": "海关",
+      "shipment": "货运",
+      "value": "金额",
+      "baseValue": "海关价值",
+      "rate": "汇率",
+      "cleared": "通关",
+      "exited": "出境",
+      "flags": "计划",
+      "status": "状态",
+      "stage": "阶段",
+      "country": "国家",
+      "currency": "币种",
+      "baseCurrency": "海关计价币种",
+      "exitRef": "出境参考编号"
+    },
+    "stuck": "已申报 {days, plural, other {# 天}}前，尚未通关",
+    "total": "在途报关单的海关价值合计",
+    "nounPlural": "份报关单",
+    "search": "搜索编号、货运或类型",
+    "meta": "{filed} 项待通关 · {exit} 项待出境",
+    "emptyFiltered": "没有符合这些筛选条件的报关单",
+    "exportCsv": "导出 CSV",
+    "boardLocked": "报关单随海关事件的记录而移动，不能拖动。",
+    "noNumber": "尚未申报",
+    "noFlags": "未申请任何计划",
+    "notApplicable": "无需办理",
+    "warnings": "{count, plural, other {# 项}}待核对",
+    "stuckChip": "滞留",
+    "stuckHint": "已申报超过 3 天且尚未通关：请催促报关行。",
+    "open": "打开报关单",
+    "openJob": "打开报关行任务",
+    "openShipment": "打开货运",
+    "groups": {
+      "dates": "日期"
+    },
+    "paletteKeywords": "报关单 出口报关单 EEI MRN 出口 进口"
+  },
+  "status": {
+    "draft": "草稿",
+    "filed": "已申报",
+    "cleared": "已通关",
+    "completed": "已完成",
+    "cancelled": "已取消"
+  },
+  "step": {
+    "draft": "草稿",
+    "filed": "已申报",
+    "cleared": "已通关",
+    "exited": "货物已出境",
+    "cancelled": "已取消"
+  },
+  "effect": {
+    "cleared": "通关",
+    "exited": "出境",
+    "amended": "修改"
+  },
+  "flags": {
+    "rodtep_claimed": "RoDTEP",
+    "drawback_claimed": "出口退还关税",
+    "licence_claimed": "许可证",
+    "igst_status": "IGST：{value}",
+    "igstValue": {
+      "lut": "LUT",
+      "bond": "保税",
+      "igst_paid": "已缴纳",
+      "not_applicable": "不适用"
+    }
+  },
+  "form": {
+    "titleNew": "记录{name}",
+    "titleEdit": "{name} {number}",
+    "date": "日期",
+    "currency": "币种",
+    "rate": "汇率",
+    "baseValue": "{currency}金额",
+    "notes": "备注",
+    "lines": "明细行",
+    "addLine": "添加行",
+    "line": {
+      "description": "描述",
+      "tariff": "税则号",
+      "quantity": "数量",
+      "unit": "单位",
+      "value": "金额"
+    },
+    "sections": {
+      "identity": "报关单",
+      "values": "金额",
+      "pack": "{country}要求",
+      "notes": "备注"
+    },
+    "draftHint": "不填编号和日期即可保存为草稿；两者都确定后再申报。",
+    "lockedHint": "已通关：编号和日期不可更改。请改为记录修改。",
+    "prefill": "已根据商业发票填写",
+    "issues": "{count, plural, other {# 个字段}}需要处理",
+    "warnings": "{count, plural, other {# 项}}需与已申报副本核对",
+    "save": "保存报关单",
+    "saveDraft": "保存为草稿",
+    "declaration": "报关单",
+    "type": "报关单类型",
+    "forShipment": "{ref} · {country}",
+    "noTypeTitle": "此货运没有报关单类型",
+    "filedOn": "由您的报关行于 {system} 申报",
+    "willFile": "已填写编号和日期：将保存为已申报。",
+    "baseValueHelp": "留空时按金额 × 汇率计算。",
+    "computedBase": "金额 × 汇率 = {value}",
+    "linesHint": "可从 Excel 粘贴；按 Tab 键添加一行。",
+    "lineNoun": "行",
+    "lineN": "第 {n} 行：",
+    "linesTotal": "明细行合计",
+    "yes": "是",
+    "no": "否",
+    "cancel": "取消",
+    "close": "关闭",
+    "reload": "加载最新版本",
+    "conflictTitle": "此报关单已被他人修改",
+    "conflictBody": "您的更改未保存。请加载最新版本，然后重新进行修改。",
+    "saved": "已保存 {name}",
+    "recorded": "{name}已记录为{status}"
+  },
+  "events": {
+    "title": "记录海关办理情况",
+    "kind": "事件",
+    "date": "日期",
+    "ref": "参考编号",
+    "note": "备注",
+    "save": "记录事件",
+    "none": "报关单申报后方可记录。",
+    "allDone": "通关和出境已记录。海关批准修改后，将从报关单记录修改。",
+    "clearedHint": "通关将推进货运的海关步骤；货物离境后再记录出境（EGM 或同等文件）。",
+    "dateRequired": "请填写日期。",
+    "progress": "进度",
+    "recorded": "已记录{name}",
+    "saveKind": "记录{name}"
+  },
+  "cancel": {
+    "title": "取消此报关单？",
+    "body": "仅在通关之前可以取消。货运的海关步骤将退回等待状态。",
+    "reason": "原因",
+    "confirm": "取消报关单",
+    "reasons": {
+      "refiled": "已使用新编号重新申报",
+      "shipmentCancelled": "货运已取消",
+      "wrongShipment": "记录在了错误的货运上"
+    }
+  },
+  "guards": {
+    "declaration_cancelled": "此报关单已取消，不能修改。",
+    "declaration_cleared": "此报关单已通关：编号和日期不可更改。",
+    "declaration_not_filed": "请先记录编号和日期，再记录其事件。",
+    "already_cleared": "通关已记录。",
+    "not_cleared": "出境前请先记录通关。",
+    "already_exited": "出境已记录。",
+    "event_kind_unknown": "这不是此报关单的事件。",
+    "event_ref_required": "请填写{label}。",
+    "event_before_declaration": "事件日期不能早于报关单。",
+    "event_before_clearance": "货物未经海关放行，不能出境。",
+    "event_in_future": "事件日期不能是未来日期。",
+    "shipment_closed": "此货运已关闭；其海关记录不能更改。"
+  },
+  "job": {
+    "title": "报关行",
+    "broker": "报关行",
+    "brokerRef": "报关行的任务参考编号",
+    "documentsSent": "已发送单证",
+    "sendDocument": "添加已发送单证",
+    "sentOn": "发送日期",
+    "via": "方式",
+    "charges": "费用",
+    "addCharge": "添加费用",
+    "charge": {
+      "description": "描述",
+      "amount": "金额",
+      "tax": "税费",
+      "invoice": "发票"
+    },
+    "totals": "费用合计",
+    "notes": "备注",
+    "save": "保存报关行任务",
+    "empty": "暂无报关行任务。请选择报关行，并记录您发送给他们的单证。",
+    "declarations": "此货运的报关单",
+    "stage": {
+      "no_job": "暂无报关行任务",
+      "no_broker": "请选择报关行",
+      "documents_pending": "请将单证发送给报关行",
+      "awaiting_checklist": "等待报关行的核对清单",
+      "checklist_review": "待审核的核对清单",
+      "checklist_returned": "核对清单已退回并需更正",
+      "approved": "核对清单已批准；等待申报",
+      "filed": "已申报；等待通关",
+      "cleared": "已通关"
+    },
+    "chargeIssues": {
+      "required": "必填",
+      "not_a_number": "请输入数字",
+      "negative": "不能为负数"
+    },
+    "brokerHint": "具有报关行角色的往来单位。",
+    "chargeIssue": "费用 {n}：{field} — {problem}",
+    "chargeNoun": "项费用",
+    "chargesHint": "报关行的费用可使用任何币种；各币种合计精确计算。",
+    "checklistLabel": "核对清单",
+    "conflictTitle": "此报关行任务已被他人保存",
+    "conflictBody": "您的更改未保存。请加载最新版本，然后重新进行修改。",
+    "discard": "放弃更改",
+    "firstSave": "尚未保存：保存即开始报关行任务。",
+    "noDeclarations": "此货运尚未记录任何报关单。",
+    "noDocuments": "尚未向报关行发送任何内容。",
+    "removeDocument": "删除{name}",
+    "review": "审核核对清单 v{n}",
+    "saved": "报关行任务已保存",
+    "tabs": {
+      "job": "报关行任务",
+      "checklist": "核对清单",
+      "declarations": "报关单"
+    },
+    "totalIn": "{currency}合计",
+    "unsaved": "有未保存的更改",
+    "document": "单证",
+    "sentOnFor": "发送日期，{name}",
+    "viaFor": "方式，{name}"
+  },
+  "via": {
+    "email": "邮箱",
+    "courier": "快递",
+    "hand": "亲手递交",
+    "portal": "门户",
+    "other": "其他"
+  },
+  "checklist": {
+    "title": "审核报关行的核对清单",
+    "version": "版本 {n}",
+    "upload": "上传核对清单",
+    "fromDocument": "使用我们已有的单证",
+    "compare": "与发票比对",
+    "expected": "我方数据",
+    "found": "核对清单",
+    "match": "一致",
+    "mismatch": "不一致",
+    "approve": "批准核对清单",
+    "return": "退回并要求{count, plural, other {# 处更正}}",
+    "note": "给报关行的备注",
+    "status": {
+      "pending": "待审核",
+      "approved": "已批准",
+      "returned": "已退回",
+      "superseded": "已被替代"
+    },
+    "notLatest": "已有更新的版本；请审核该版本。",
+    "aiCompare": "由 AI 比对",
+    "add": "添加核对清单版本",
+    "aiHint": "审核时，将读取核对清单中的数值并与发票进行比对。",
+    "alreadyDecided": "此版本已作出决定。",
+    "approved": "核对清单版本 {n} 已批准",
+    "returned": "版本 {n} 已退回，要求{count, plural, other {# 处更正}}",
+    "chooseSource": "请上传文件或选择我们已有的单证。",
+    "composerHint": "退回后，请从货运消息中将更正意见发送给报关行。",
+    "correct": "要求更正",
+    "correctField": "要求报关行更正{field}",
+    "decided": "已决定",
+    "drop": "将核对清单 PDF 拖放到此处，或选择文件",
+    "dropHint": "PDF 或扫描件，最大 25 MB",
+    "field": "字段",
+    "fields": {
+      "value": "发票金额",
+      "currency": "币种",
+      "port": "口岸代码",
+      "consignee": "收货人",
+      "cargo": "货物"
+    },
+    "file": "核对清单",
+    "foundField": "核对清单中{field}的内容",
+    "keysMove": "移动",
+    "keysToggle": "更正",
+    "manualHint": "请输入核对清单中的内容；存在差异的项目将被标记以便更正。",
+    "needCorrection": "请至少勾选一个需更正的字段。",
+    "none": "报关行尚未提供核对清单。",
+    "notRead": "核对清单中未找到",
+    "noteFor": "关于{field}的备注",
+    "noteLabel": "备注",
+    "notePlaceholder": "应当如何填写？（可选）",
+    "pickDocument": "选择单证",
+    "reading": "正在读取核对清单…",
+    "received": "已收到",
+    "review": "审核",
+    "typeInstead": "输入其他数值",
+    "uploaded": "已添加核对清单版本 {n}",
+    "versions": "核对清单版本",
+    "correctionNote": {
+      "draft": "给报关行的草拟备注",
+      "title": "起草给报关行的备注",
+      "description": "我们根据此核对清单填写更正内容并附上。该备注将进入审批；在有人批准之前不会发送。",
+      "closingLine": "结束语",
+      "closingHint": "可选，例如“请今天发送修订后的核对清单。”",
+      "cancel": "取消",
+      "submit": "起草备注",
+      "drafted": "更正备注已起草，等待审批",
+      "alreadyDrafted": "该备注已起草",
+      "open": "在审批中打开备注",
+      "status": "备注状态：{status}",
+      "to": {
+        "email": "审批通过后通过邮箱发送给报关行",
+        "whatsapp": "审批通过后通过 WhatsApp 发送给报关行",
+        "phone": "审批通过后通过电话告知报关行",
+        "portal": "审批通过后通过报关行门户发送给其"
+      },
+      "errors": {
+        "broker_missing": "请先在任务标签页中添加报关行。",
+        "broker_contact_missing": "报关行没有邮箱或 WhatsApp 联系方式。请在其往来单位记录中添加。",
+        "checklist_not_returned": "请先退回核对清单。",
+        "correction_note_too_long": "结束语过长。请保持在 2,000 个字符以内。"
+      },
+      "goToJob": "前往任务标签页",
+      "openBroker": "打开报关行的往来单位记录",
+      "statusLine": {
+        "approved": "备注已批准",
+        "edited_and_approved": "备注经修改后已批准",
+        "rejected": "备注已被拒绝",
+        "expired": "备注已过期",
+        "cancelled": "备注已撤销"
+      }
+    },
+    "check": {
+      "loading": "正在检查核对清单",
+      "reading": {
+        "title": "仍在读取核对清单",
+        "body": "我们仍在读取该文件，请稍后重试。"
+      },
+      "retry": "重试",
+      "notCompared": "尚未比对",
+      "compareAgain": "重新比对",
+      "manualHint": "对未能读取的值，请输入核对清单上的内容；检查会重新运行。",
+      "viewOnly": "你可以查看此核对清单；由具有交易写入权限的人员作出决定。",
+      "empty": {
+        "title": "暂无可比对的内容",
+        "body": "核对清单中没有任何字段能与我方数据比对。"
+      },
+      "filterLabel": "显示",
+      "filterEmpty": "此筛选下没有内容。",
+      "filters": {
+        "needs": "需要决定",
+        "all": "全部",
+        "changes": "自第 {n} 版以来的变化"
+      },
+      "results": {
+        "match": "一致",
+        "blocking": "阻止",
+        "check": "建议核查",
+        "not_read": "未读取",
+        "no_reference": "无可比对"
+      },
+      "rounds": {
+        "fixed": "已修正",
+        "still_open": "已要求，仍未解决",
+        "changed_unasked": "未经要求而更改"
+      },
+      "since": "自第 {n} 版以来",
+      "sources": {
+        "CI": "发票",
+        "PL": "装箱单",
+        "MASTER": "货运",
+        "declaration": "申报",
+        "registration": "登记：{name}",
+        "incentive": "激励措施：{name}",
+        "rule": "规则"
+      },
+      "aiUnchecked": "AI 已读取，尚未核查",
+      "save": "保存",
+      "saved": "已保存",
+      "decide": "决定",
+      "decideFor": "决定{field}",
+      "actions": {
+        "ask_broker": "要求报关行更正",
+        "broker_right": "报关行正确",
+        "dismissed": "不重要"
+      },
+      "decisions": {
+        "ask_broker": "已向报关行要求更正",
+        "broker_right": "报关行正确",
+        "dismissed": "不重要"
+      },
+      "decisionNote": "备注",
+      "saveDecision": "保存决定",
+      "changed": "其他人已更改；请重新审核",
+      "errors": {
+        "finding_not_decidable": "只有阻止性差异或建议核查的值才能作出决定。",
+        "checklist_decided": "此版本已作出决定。"
+      },
+      "blocked": "{count, plural, other {仍有 # 处阻止性差异未处理：请先逐一作出决定}}",
+      "returnNone": "请先要求报关行更正至少一处差异"
+    }
+  },
+  "errors": {
+    "declaration_invalid": "部分字段需要处理。",
+    "declaration_number_taken": "已记录相同编号和日期的报关单。",
+    "declaration_type_unknown": "该国家不使用此报关单类型。",
+    "declaration_direction": "此报关单类型不适用于该货运的进出口方向。",
+    "broker_role": "该往来单位未被标记为报关行；请先为其添加此角色。",
+    "checklist_duplicate": "此文件已是核对清单版本。",
+    "checklist_source": "请上传文件或选择单证，二者不可同时提供。"
+  },
+  "direction": {
+    "export": "出口",
+    "import": "进口"
+  },
+  "picker": {
+    "shipment": "货运",
+    "shipmentPlaceholder": "按参考编号或买家搜索",
+    "noShipments": "没有匹配的货运",
+    "chooseShipment": "请选择该报关单所属的货运。",
+    "newHelp": "货运所在国家的规则包决定报关单类型及其字段。",
+    "continue": "继续",
+    "direction": "{direction}货运"
+  },
+  "record": {
+    "buyer": "买家",
+    "seller": "卖家",
+    "brokerJob": "报关行任务",
+    "cancelled": "已取消。{reason}",
+    "readOnly": "您的角色可以查看海关记录，但不能修改。",
+    "completeFiling": "填写编号和日期",
+    "recordEvent": "记录{name}",
+    "edit": "编辑报关单",
+    "direction": "方向",
+    "valueBasis": "计价依据",
+    "facts": "此报关单对出口奖励的意义",
+    "factsHint": "根据包中的规则得出；退税和出口奖励均以此为依据。",
+    "noEvents": "尚未记录海关事件。",
+    "noLines": "此报关单没有明细行。",
+    "tabs": {
+      "overview": "概览",
+      "lines": "明细行",
+      "events": "海关事件",
+      "files": "文件",
+      "history": "历史记录"
+    }
+  },
+  "facts": {
+    "rodtep_claimed": "已申请 RoDTEP",
+    "drawback_claimed": "已申请出口退还关税",
+    "licence_claimed": "已使用许可证",
+    "leo_granted": "已放行（LEO）",
+    "egm_filed": "已申报出境（EGM）",
+    "igst_status": "IGST",
+    "ooc_granted": "已解除监管"
+  },
+  "sbImport": {
+    "action": "导入已提交的{doc}",
+    "title": "导入已提交的{doc}",
+    "description": "上传已提交的{doc}（报关行的 PDF 或海关门户的打印件）。我们会读取并建议报关单内容。在你保存之前不会记录任何内容。",
+    "drop": "将{doc}拖放到此处（PDF 或图片）",
+    "dropHint": "最大 25 MB",
+    "uploading": "正在上传 {name}…",
+    "reading": "正在读取{doc}…",
+    "readingHint": "需要几秒钟。请保持此窗口打开，或自己输入各项值。",
+    "typeValues": "改为自己输入各项值",
+    "manualTitle": "在文档中输入各项值，然后回来提出建议",
+    "manualHint": "此工作区已关闭文档读取。请在新标签页中打开文档，输入{doc}的各个字段，然后回到这里。",
+    "propose": "建议报关单",
+    "proposing": "正在准备建议…",
+    "tryAgain": "重试",
+    "chooseAnother": "选择其他文件",
+    "stale": "报关单已变化；请再次核对{doc}",
+    "bannerCreate": "从{doc}读取的值",
+    "bannerUpdate": "{doc}带来的更改：{n, plural, one {# 个字段} other {# 个字段}}",
+    "bannerHint": "请与已提交的副本核对。在你保存之前不会记录任何内容。",
+    "errors": {
+      "document_not_export_declaration": "此文档不是已提交的{doc}。请选择已提交的{doc}。",
+      "document_without_shipment": "此文档尚未关联到货件。请先关联到货件，再重新提出建议。",
+      "no_export_declaration_type": "此货件的起运国在 EximFlow 中还没有出口报关单类型。请手动记录报关单。"
+    },
+    "sections": {
+      "values": "建议的值",
+      "items": "项目",
+      "notRead": "未读取",
+      "issues": "{country} 的检查",
+      "mismatches": "与发票对比"
+    },
+    "forDocument": "读取自 {name}",
+    "changesFor": "对已记录报关单的更改（{name}）",
+    "was": "原为 {value}",
+    "item": "第 {n} 项",
+    "itemTitle": "第 {n} 项：{description}",
+    "marker": {
+      "ai": "由 AI 读取",
+      "checked": "已核对"
+    },
+    "source": "原文: “{quote}”",
+    "sourcePage": "第 {page} 页",
+    "notRead": "未读取：{list}",
+    "nothingNotRead": "所有值均已读取。",
+    "noIssues": "保存前没有需要修正的内容。",
+    "issue": {
+      "error": "保存前请修正",
+      "warning": "需核对"
+    },
+    "matches": "与发票一致",
+    "mismatchRow": "{label} — {doc} {declared} · 发票 {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "阻止",
+      "check": "需核对"
+    },
+    "holdsIgst": "会延误 IGST 退税",
+    "noValue": "未注明",
+    "nothingToChange": "已记录的{doc}与此文件一致",
+    "nothingToChangeHint": "没有需要保存的内容。请关闭此窗口或选择其他文件。",
+    "record": "核对并记录",
+    "recorded": "已记录{doc} {number}",
+    "recordedNoNumber": "已记录{doc}",
+    "incentives": "激励申请将根据已记录的{doc}更新",
+    "seeIncentives": "查看激励申请",
+    "done": "完成",
+    "documentLink": "打开文档",
+    "stillReading": "{doc}仍在读取中。请稍后再试。",
+    "useExisting": "或使用已上传的{doc}",
+    "readFailed": "无法读取此文件"
+  }
+}

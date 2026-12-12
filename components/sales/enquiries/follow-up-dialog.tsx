@@ -58,6 +58,7 @@ export function FollowUpDialog({ open, onClose, subject }: { open: boolean; onCl
         subject_id: subject.id,
         kind,
         direction,
+        create_task: false,
         occurred_at: new Date(when).toISOString(),
         duration_minutes: duration ? Number.parseInt(duration, 10) : null,
         summary: summary.trim(),

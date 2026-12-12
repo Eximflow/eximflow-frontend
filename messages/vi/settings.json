@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "Hủy",
+    "save": "Lưu thay đổi",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "edit": "Sửa",
+    "add": "Thêm",
+    "archive": "Lưu trữ",
+    "restore": "Khôi phục",
+    "remove": "Xóa",
+    "close": "Đóng",
+    "back": "Quay lại",
+    "retry": "Thử lại",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "notStated": "Chưa nêu",
+    "comingSoon": "Sắp có",
+    "showArchived": "Hiện đã lưu trữ",
+    "default": "Mặc định",
+    "makeDefault": "Đặt làm mặc định",
+    "readOnly": "Vai trò của bạn có thể xem mục này nhưng không thể thay đổi.",
+    "readOnlyNamed": "Chỉ {who} mới có thể thay đổi mục này.",
+    "archived": "Đã lưu trữ",
+    "active": "Đang hoạt động",
+    "you": "bạn",
+    "open": "Mở",
+    "more": "Thêm",
+    "yes": "Có",
+    "no": "Không",
+    "optional": "Không bắt buộc",
+    "search": "Tìm kiếm",
+    "discard": "Hủy thay đổi",
+    "done": "Xong",
+    "archivedToast": "Đã lưu trữ {name}",
+    "restoredToast": "Đã khôi phục {name}",
+    "savedToast": "Đã lưu",
+    "createdToast": "Đã thêm {name}"
+  },
+  "groups": {
+    "company": "Công ty",
+    "people": "Người và quyền truy cập",
+    "documents": "Tài liệu và tin nhắn",
+    "money": "Tiền",
+    "rules": "Quy tắc và quốc gia",
+    "data": "Dữ liệu và kết nối",
+    "account": "Tài khoản"
+  },
+  "sections": {
+    "company": {
+      "label": "Công ty",
+      "description": "Tên pháp lý, địa chỉ, logo, người ký, tiền tệ, năm tài chính, múi giờ"
+    },
+    "registrations": {
+      "label": "Đăng ký",
+      "description": "Mã số thuế và mã thương mại từ gói quốc gia của bạn, kèm nhắc hết hạn"
+    },
+    "bank-accounts": {
+      "label": "Tài khoản ngân hàng",
+      "description": "Tài khoản nhận thanh toán và in trên proforma và hóa đơn"
+    },
+    "locations": {
+      "label": "Chi nhánh và địa điểm",
+      "description": "Văn phòng, nhà máy và kho; mã số thuế theo từng địa điểm"
+    },
+    "entities": {
+      "label": "Pháp nhân",
+      "description": "Các công ty mà tập đoàn của bạn dùng để giao dịch: hồ sơ, đánh số, tổng quan nhóm"
+    },
+    "users": {
+      "label": "Người dùng",
+      "description": "Mời người, đổi vai trò và hạn mức phê duyệt, vô hiệu hóa"
+    },
+    "roles": {
+      "label": "Vai trò và quyền",
+      "description": "Mỗi vai trò được xem và làm được những gì"
+    },
+    "approval-limits": {
+      "label": "Hạn mức phê duyệt",
+      "description": "Hạn mức theo vai trò, mức biên lợi nhuận tối thiểu, các khoản thanh toán do chủ sở hữu phê duyệt"
+    },
+    "numbering": {
+      "label": "Đánh số chứng từ",
+      "description": "Dãy số tham chiếu theo từng tài liệu, có thể đặt lại theo năm tài chính"
+    },
+    "templates": {
+      "label": "Mẫu tài liệu",
+      "description": "Tiêu đề thư, bố cục và cách diễn đạt theo từng loại tài liệu và ngôn ngữ"
+    },
+    "message-templates": {
+      "label": "Mẫu tin nhắn",
+      "description": "Nội dung email và WhatsApp với các trường gộp"
+    },
+    "lists": {
+      "label": "Điều khoản thanh toán và danh mục",
+      "description": "Điều khoản thanh toán, đơn vị, loại bao bì, cảng tùy chỉnh"
+    },
+    "fx-rates": {
+      "label": "Tỷ giá",
+      "description": "Tỷ giá theo ngày và nguồn; thêm hoặc nhập"
+    },
+    "country-packs": {
+      "label": "Gói quốc gia",
+      "description": "Các quốc gia có quy tắc bạn đang áp dụng và tham số theo ngày hiệu lực"
+    },
+    "rule-packs": {
+      "label": "Gói quy tắc",
+      "description": "Mỗi tuyến hàng cần tài liệu nào; phiên bản; gợi ý từ AI"
+    },
+    "integrations": {
+      "label": "Tích hợp",
+      "description": "Email, WhatsApp, Tally và nhiều dịch vụ khác"
+    },
+    "api-keys": {
+      "label": "Khóa API",
+      "description": "Khóa cho hệ thống của bạn: phạm vi, xoay khóa và nhật ký yêu cầu"
+    },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "Gửi sự kiện tới hệ thống của bạn: đăng ký, khóa ký, các lần gửi"
+    },
+    "data": {
+      "label": "Nhập và xuất dữ liệu",
+      "description": "Nhập dữ liệu từ Excel; các lần nhập và xuất trước đó"
+    },
+    "audit": {
+      "label": "Nhật ký kiểm tra",
+      "description": "Mọi thay đổi: ai, khi nào, thay đổi gì"
+    },
+    "security": {
+      "label": "Bảo mật",
+      "description": "Đăng nhập hai bước, phiên làm việc, phương thức đăng nhập, vùng dữ liệu"
+    },
+    "billing": {
+      "label": "Mức sử dụng và tín dụng",
+      "description": "Tín dụng AI, mức sử dụng tháng này và các yêu cầu"
+    },
+    "purchasing": {
+      "label": "Mua hàng",
+      "description": "Ngưỡng đối chiếu, cảnh báo nhận vượt và hết hạn"
+    },
+    "holidays": {
+      "label": "Ngày làm việc và ngày nghỉ",
+      "description": "Ngày nghỉ theo quốc gia, bổ sung và gỡ bỏ của bạn, và công cụ tính ngày làm việc"
+    }
+  },
+  "home": {
+    "title": "Cài đặt",
+    "meta": "Thiết lập không gian làm việc",
+    "rail": "Các mục cài đặt",
+    "intro": "Mọi thứ định hình cách không gian làm việc của bạn vận hành: thông tin công ty, người, tài liệu, tiền, quy tắc thương mại bạn tuân thủ và những gì bạn kết nối.",
+    "search": "Tìm trong cài đặt",
+    "searchPlaceholder": "Tìm trong cài đặt — thử “gstin” hoặc “mời”",
+    "searchShortcut": "Tìm trong cài đặt",
+    "noMatch": "Không có kết quả khớp với “{q}”",
+    "noMatchBody": "Thử từ khác, như tên một mã số, tài liệu hoặc một người.",
+    "hints": {
+      "registrations": "{count, plural, one {# cần xem lại} other {# cần xem lại}}",
+      "integrationsAttention": "{count, plural, one {# cần kết nối lại} other {# cần kết nối lại}}",
+      "integrationsConnected": "{count} đã kết nối"
+    },
+    "ai": {
+      "title": "Tính năng AI",
+      "metaOn": "{count} / {total} đang bật",
+      "offBody": "AI đang tắt cho không gian làm việc này. Mọi việc vẫn làm được bằng tay; hãy bật một tính năng để AI hỗ trợ việc đó.",
+      "manual": "Làm bằng tay:",
+      "toggle": "AI cho {name}",
+      "turnedOn": "{name} đang bật",
+      "turnedOff": "{name} đang tắt. Cách làm thủ công vẫn còn.",
+      "readOnly": "Chủ sở hữu và quản trị viên bật hoặc tắt tính năng AI."
+    }
+  },
+  "delete": {
+    "title": "Xóa không gian làm việc này",
+    "description": "Mọi thứ sẽ bị xóa sau thời gian chờ {days} ngày. Bạn có thể hủy trước đó.",
+    "point1": "Không có gì bị xóa trong {days} ngày. Chủ sở hữu có thể hủy trong thời gian này.",
+    "point2": "Sau đó, bản ghi, tệp và tin nhắn sẽ bị xóa vĩnh viễn.",
+    "point3": "Các bản ghi mà pháp luật yêu cầu giữ (hóa đơn, dấu vết kiểm tra) chỉ được giữ trong thời gian cần thiết, rồi xóa.",
+    "exportFirst": "Hãy tải toàn bộ dữ liệu xuất trước nếu bạn có thể cần dữ liệu sau này.",
+    "typeName": "Nhập tên không gian làm việc, {name}, để xác nhận",
+    "confirm": "Lên lịch xóa",
+    "scheduled": "Không gian làm việc này sẽ bị xóa vào ngày {date} (còn {count, plural, one {# ngày} other {# ngày}}).",
+    "running": "Không gian làm việc này đang được xóa.",
+    "cancel": "Hủy việc xóa",
+    "cancelled": "Đã hủy việc xóa. Không gian làm việc của bạn được giữ lại."
+  },
+  "company": {
+    "intro": "Các thông tin mà mọi tài liệu đều in: bạn là ai, đăng ký ở đâu, ai ký, và cách tính tiền và thời gian.",
+    "readOnly": "Chủ sở hữu và quản trị viên thay đổi thông tin công ty.",
+    "identity": "Nhận diện",
+    "identityMeta": "Tên in trên tài liệu và cách bạn giao dịch",
+    "editIdentity": "Sửa nhận diện",
+    "address": "Địa chỉ đăng ký",
+    "addressMeta": "In trên mọi tài liệu",
+    "editAddress": "Sửa địa chỉ đăng ký",
+    "draftElsewhere": "{fields}: không áp dụng ở đây. Hãy mở “{where}” và soạn ở đó.",
+    "money": "Tiền và thời gian",
+    "moneyMeta": "Tiền tệ cơ sở, năm tài chính, múi giờ",
+    "editMoney": "Sửa tiền và thời gian",
+    "signatories": "Người ký",
+    "signatoriesMeta": "Người ký tài liệu; mặc định là người ký trừ khi bạn chọn người khác",
+    "editSignatories": "Sửa người ký",
+    "signatoriesHelp": "Thêm mọi người được phép ký proforma, hóa đơn và tờ khai. Người ký mặc định được dùng trừ khi có người khác được chọn.",
+    "noSignatories": "Chưa có người ký. Không thể phát hành tài liệu cho đến khi có người được chỉ định ký.",
+    "addSignatory": "Thêm người ký",
+    "saveSignatories": "Lưu người ký",
+    "defaultSignatory": "Người ký mặc định",
+    "removeSignatory": "Xóa {name}",
+    "thisSignatory": "người ký này",
+    "designationPlaceholder": "Giám đốc, Trưởng phòng xuất khẩu…",
+    "notLinked": "Chưa liên kết với người dùng",
+    "linkedTo": "người dùng {name}",
+    "hasSignature": "Đã có chữ ký trong hồ sơ",
+    "noSignature": "Chưa có ảnh chữ ký",
+    "region": "Vùng dữ liệu",
+    "regionMeta": "Nơi lưu dữ liệu của bạn. Liên hệ chúng tôi để chuyển.",
+    "createdOn": "Không gian làm việc được tạo",
+    "slug": "Địa chỉ không gian làm việc",
+    "fyValue": "{month} · năm nay là {fy}",
+    "fields": {
+      "name": "Tên công ty",
+      "legalName": "Tên pháp lý",
+      "tradeName": "Tên thương mại",
+      "tradeRoles": "Cách bạn giao dịch",
+      "country": "Quốc gia",
+      "line1": "Địa chỉ đường phố",
+      "line2": "Địa chỉ dòng 2",
+      "city": "Thành phố",
+      "region": "Tỉnh hoặc vùng",
+      "postalCode": "Mã bưu chính",
+      "baseCurrency": "Tiền tệ cơ sở",
+      "fyStart": "Năm tài chính bắt đầu vào",
+      "timezone": "Múi giờ",
+      "locale": "Định dạng số và ngày",
+      "signatoryName": "Họ và tên",
+      "designation": "Chức danh",
+      "linkedMember": "Người dùng được liên kết"
+    },
+    "help": {
+      "name": "Tên mọi người gọi bạn; hiển thị trong ứng dụng và email.",
+      "legalName": "Đúng như đã đăng ký; được in trên tài liệu.",
+      "baseCurrency": "Báo cáo và hạn mức phê duyệt được tính bằng tiền tệ này.",
+      "fyStart": "Dãy đánh số được đặt lại và báo cáo được nhóm theo năm này.",
+      "locale": "Cách số và ngày hiển thị trên tài liệu.",
+      "linkedMember": "Ảnh chữ ký của họ sẽ được in khi họ ký."
+    },
+    "roles": {
+      "exporter": "Nhà xuất khẩu",
+      "importer": "Nhà nhập khẩu",
+      "trader": "Thương nhân"
+    },
+    "roleHelp": {
+      "exporter": "Bạn bán hàng ra nước ngoài.",
+      "importer": "Bạn mua hàng từ nước ngoài.",
+      "trader": "Bạn mua và bán ở nước ngoài mà hàng hóa không đi qua quốc gia của bạn."
+    },
+    "months": {
+      "january": "Tháng 1",
+      "february": "Tháng 2",
+      "march": "Tháng 3",
+      "april": "Tháng 4",
+      "may": "Tháng 5",
+      "june": "Tháng 6",
+      "july": "Tháng 7",
+      "august": "Tháng 8",
+      "september": "Tháng 9",
+      "october": "Tháng 10",
+      "november": "Tháng 11",
+      "december": "Tháng 12"
+    },
+    "errors": {
+      "required": "Nhập {field}.",
+      "timezone": "{zone} không phải múi giờ mà chúng tôi biết. Hãy chọn một múi giờ trong danh sách.",
+      "tradeRoles": "Chọn ít nhất một: nhà xuất khẩu, nhà nhập khẩu hoặc thương nhân.",
+      "signatoryFields": "Mỗi người ký cần có tên và chức danh.",
+      "signatoryDefault": "Chỉ đánh dấu đúng một người ký là mặc định."
+    },
+    "gaps": {
+      "title": "Trước khi phát hành tài liệu",
+      "legal_name": "Thêm tên pháp lý",
+      "registered_address": "Thêm địa chỉ đăng ký",
+      "signatories": "Chỉ định một người ký",
+      "logo": "Tải logo lên"
+    },
+    "confirmMoney": {
+      "title": "Đổi tiền tệ cơ sở hoặc năm tài chính?",
+      "body": "Các số đã phát hành giữ nguyên nhãn năm tài chính và số tiền giữ nguyên tiền tệ. Báo cáo, hạn mức và dãy số mới sẽ theo cài đặt mới.",
+      "confirm": "Đổi"
+    },
+    "brand": {
+      "title": "Logo và tiêu đề thư",
+      "meta": "In trên các tài liệu được tạo ra",
+      "logo": "Logo",
+      "letterhead": "Tiêu đề thư",
+      "logoAlt": "Logo công ty",
+      "letterheadAlt": "Tiêu đề thư công ty",
+      "none": "Chưa có",
+      "upload": "Tải ảnh lên",
+      "replace": "Thay ảnh",
+      "limit": "PNG hoặc JPEG, tối đa {kb} KB",
+      "tooLarge": "Ảnh lớn hơn {kb} KB.",
+      "wrongType": "Hãy tải lên ảnh PNG hoặc JPEG.",
+      "logoSaved": "Đã cập nhật logo",
+      "letterheadSaved": "Đã cập nhật tiêu đề thư"
+    }
+  },
+  "registrations": {
+    "intro": "Các mã số thuế và mã thương mại mà tài liệu của bạn mang theo, lấy từ gói {country}. Mã có ngày hết hạn sẽ được nhắc trước 30 ngày.",
+    "readOnly": "Chủ sở hữu và quản trị viên thêm và thay đổi đăng ký.",
+    "add": "Thêm đăng ký",
+    "addConfirm": "Thêm đăng ký",
+    "fillFromPack": "Điền từ gói quốc gia",
+    "editTitle": "Sửa {name}",
+    "count": "{count, plural, =0 {Chưa có đăng ký} one {# đăng ký} other {# đăng ký}}",
+    "attention": "{count, plural, one {# đăng ký cần xem lại} other {# đăng ký cần xem lại}}",
+    "renew": "Gia hạn",
+    "wholeCompany": "Toàn công ty",
+    "noExpiry": "Không hết hạn",
+    "printToggle": "In {name} trên tài liệu",
+    "willPrint": "{name} sẽ được in trên tài liệu",
+    "wontPrint": "{name} không còn được in trên tài liệu",
+    "col": {
+      "type": "Đăng ký",
+      "number": "Số",
+      "scope": "Áp dụng cho",
+      "valid": "Hiệu lực",
+      "status": "Trạng thái",
+      "print": "Trên tài liệu",
+      "entity": "Pháp nhân"
+    },
+    "status": {
+      "active": "Đang hiệu lực",
+      "not_yet_valid": "Chưa có hiệu lực",
+      "expired": "Đã hết hạn {days, plural, =0 {hôm nay} one {cách đây # ngày} other {cách đây # ngày}}",
+      "expiring": "Hết hạn {days, plural, =0 {hôm nay} one {sau # ngày} other {sau # ngày}}"
+    },
+    "fields": {
+      "country": "Cấp tại",
+      "type": "Loại",
+      "number": "Số",
+      "validFrom": "Có hiệu lực từ",
+      "validTo": "Hết hạn vào",
+      "issuer": "Cấp bởi",
+      "scope": "Áp dụng cho",
+      "print": "In trên proforma và hóa đơn",
+      "notes": "Ghi chú",
+      "entity": "Pháp nhân"
+    },
+    "help": {
+      "country": "Thường là quốc gia nơi bạn đặt trụ sở; thêm quốc gia khác cho chi nhánh và kho ở nước ngoài.",
+      "number": "Đúng như trên giấy chứng nhận. Dấu cách sẽ bị xóa.",
+      "scope": "Một cảng, chi nhánh hoặc nhóm sản phẩm, nếu không áp dụng cho toàn công ty.",
+      "print": "Được hiển thị trong khối người bán trên chứng từ thương mại khi còn hiệu lực.",
+      "entity": "Công ty mà đăng ký này thuộc về."
+    },
+    "placeholders": {
+      "issuer": "DGFT, IRS, FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "Ngày hết hạn không thể trước ngày bắt đầu."
+    },
+    "chooseType": "Chọn loại",
+    "loadingTypes": "Đang tải các loại của gói…",
+    "archiveTitle": "Lưu trữ {name}?",
+    "archiveConfirm": "Lưu trữ đăng ký",
+    "archiveBody": "Đăng ký sẽ không còn được in trên tài liệu và không còn trong nhắc hết hạn. Tài liệu đã phát hành vẫn giữ nó.",
+    "packTitle": "Đăng ký {country}",
+    "packBody": "Mọi mã số mà gói quốc gia biết. Điền những mã bạn có; mã mới được thêm và mã đã đổi được cập nhật.",
+    "packSave": "Lưu đăng ký",
+    "empty": {
+      "title": "Chưa có đăng ký nào",
+      "body": "Gói quốc gia của bạn yêu cầu các mã như {names}. Thêm chúng để tài liệu in ra đầy đủ.",
+      "yourIds": "mã số thuế và mã thương mại của bạn"
+    },
+    "addRex": "Thêm số REX"
+  },
+  "bank": {
+    "intro": "Các tài khoản mà người mua thanh toán vào. Mỗi loại tiền tệ có một tài khoản mặc định, được in trên proforma và hóa đơn bằng tiền tệ đó.",
+    "readOnly": "Tài chính và chủ sở hữu thêm và thay đổi tài khoản ngân hàng. Số tài khoản đầy đủ chỉ hiện với các vai trò được phép xem.",
+    "add": "Thêm tài khoản ngân hàng",
+    "addConfirm": "Thêm tài khoản",
+    "editTitle": "Sửa {name}",
+    "currencyMeta": "{count, plural, one {# tài khoản} other {# tài khoản}}",
+    "noDefault": "Chưa có tài khoản mặc định cho {currencies}. Tài liệu bằng các tiền tệ này sẽ không hiển thị thông tin ngân hàng cho đến khi bạn chọn một tài khoản.",
+    "nowDefault": "{name} hiện là tài khoản {currency} mặc định",
+    "makeDefault": "Đặt làm mặc định cho {currency}",
+    "actionsFor": "Thao tác với {name}",
+    "showNumber": "Hiện số đầy đủ",
+    "hideNumber": "Ẩn số",
+    "maskedHint": "Ẩn với vai trò của bạn",
+    "printsOn": "In trên proforma và hóa đơn {currency}",
+    "archiveTitle": "Lưu trữ {name}?",
+    "archiveConfirm": "Lưu trữ tài khoản",
+    "archiveBody": "Tài khoản sẽ không được đề xuất cho tài liệu mới. Tài liệu đã phát hành vẫn giữ nó.",
+    "archiveDefault": "Đây là tài khoản {currency} mặc định. Tài liệu bằng {currency} sẽ không hiển thị thông tin ngân hàng cho đến khi bạn chọn mặc định khác.",
+    "empty": {
+      "title": "Chưa có tài khoản ngân hàng nào",
+      "body": "Thêm tài khoản mà người mua thanh toán vào. Tài khoản đầu tiên của một loại tiền tệ sẽ trở thành mặc định."
+    },
+    "kinds": {
+      "current": "Vãng lai",
+      "savings": "Tiết kiệm",
+      "foreign_currency": "Ngoại tệ",
+      "eefc": "EEFC (Ấn Độ)",
+      "other": "Khác"
+    },
+    "sections": {
+      "more": "Địa chỉ ngân hàng và ngân hàng trung gian"
+    },
+    "fields": {
+      "label": "Tên tài khoản",
+      "country": "Quốc gia của ngân hàng",
+      "currency": "Tiền tệ",
+      "bankName": "Ngân hàng",
+      "holder": "Chủ tài khoản",
+      "iban": "IBAN",
+      "accountNumber": "Số tài khoản",
+      "swift": "SWIFT / BIC",
+      "routing": "Mã định tuyến",
+      "adCode": "Mã AD",
+      "kind": "Loại tài khoản",
+      "bankAddress": "Địa chỉ ngân hàng",
+      "intermediaryBank": "Ngân hàng trung gian",
+      "intermediarySwift": "SWIFT trung gian",
+      "isDefault": "Tài khoản mặc định cho tiền tệ này",
+      "bankParty": "Ngân hàng (để đòi thông báo thanh toán)",
+      "bankPartyShort": "Ngân hàng cho thông báo thanh toán"
+    },
+    "placeholders": {
+      "label": "Thu USD – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "Chỉ bạn thấy tên này.",
+      "holder": "Đúng như ngân hàng ghi; ngân hàng của người mua sẽ đối chiếu.",
+      "iban": "Được kiểm tra khi bạn nhập (quốc gia, độ dài, chữ số kiểm tra).",
+      "swift": "8 hoặc 11 ký tự; phải khớp với quốc gia của ngân hàng.",
+      "routing": "IFSC ở Ấn Độ, ABA ở Mỹ, sort code ở Anh.",
+      "adCode": "Mã đại lý được ủy quyền mà ngân hàng cấp cho bạn để làm thủ tục hải quan.",
+      "isDefault": "Tài khoản đầu tiên của một loại tiền tệ tự động trở thành mặc định.",
+      "bankParty": "EximFlow dùng liên hệ này để hỏi ngân hàng thông báo thanh toán khi khoản thanh toán xuất khẩu về mà không có thông báo."
+    },
+    "errors": {
+      "bankParty": "Chọn một đối tác có vai trò Ngân hàng."
+    }
+  },
+  "roleNames": {
+    "owner": "Chủ sở hữu",
+    "admin": "Quản trị viên",
+    "sales": "Kinh doanh",
+    "operations": "Vận hành",
+    "purchasing": "Mua hàng",
+    "finance": "Tài chính",
+    "viewer": "Người xem"
+  },
+  "roleDescriptions": {
+    "owner": "Toàn quyền, bao gồm thanh toán dịch vụ, xuất toàn bộ không gian làm việc và xóa.",
+    "admin": "Điều hành không gian làm việc: cài đặt, người dùng, tự động hóa. Không chuyển tiền và không xem đầy đủ số tài khoản ngân hàng.",
+    "sales": "Yêu cầu báo giá, báo giá, đơn bán hàng và các tài liệu đi kèm.",
+    "operations": "Lô hàng, đặt chỗ, tài liệu và hải quan.",
+    "purchasing": "Nhà cung cấp, đơn mua hàng và thông tin ngân hàng của nhà cung cấp (do tài chính xác minh).",
+    "finance": "Hóa đơn, thanh toán, tài khoản ngân hàng, phê duyệt các khoản tiền và kiểm tra thông tin ngân hàng.",
+    "viewer": "Xem mọi thứ được hiển thị cho họ; không thay đổi gì."
+  },
+  "perm": {
+    "tenant_read": "Xem không gian làm việc",
+    "tenant_manage": "Quản lý không gian làm việc",
+    "members_manage": "Mời và quản lý người dùng",
+    "audit_read": "Đọc nhật ký kiểm tra",
+    "master_read": "Xem đối tác và sản phẩm",
+    "master_write": "Sửa đối tác và sản phẩm",
+    "trade_read": "Xem đơn hàng và lô hàng",
+    "trade_write": "Sửa đơn hàng và lô hàng",
+    "documents_write": "Tạo và sửa tài liệu",
+    "approvals_decide": "Phê duyệt hoặc từ chối thao tác",
+    "automations_manage": "Cấu hình tự động hóa",
+    "finance_read": "Xem hóa đơn, thanh toán và chi phí",
+    "finance_write": "Ghi nhận thanh toán và đổi cài đặt tiền",
+    "integrations_manage": "Kết nối email, WhatsApp và các dịch vụ khác",
+    "settings_manage": "Thay đổi cài đặt công ty",
+    "workspace_data": "Xuất hoặc xóa không gian làm việc",
+    "bank_reveal": "Xem đầy đủ số tài khoản ngân hàng",
+    "bank_write": "Thêm và sửa tài khoản ngân hàng của đối tác",
+    "bank_verify": "Xác minh tài khoản ngân hàng của đối tác",
+    "records_archived": "Xem và khôi phục bản ghi đã lưu trữ",
+    "documents_finalize": "Chốt tài liệu"
+  },
+  "permGroups": {
+    "workspace": "Không gian làm việc",
+    "records": "Bản ghi",
+    "documents": "Tài liệu",
+    "money": "Tiền và ngân hàng",
+    "ai": "Phê duyệt và tự động hóa"
+  },
+  "users": {
+    "intro": "Mọi người trong không gian làm việc này và vai trò của họ cho phép làm gì. AI không bao giờ có quyền nhiều hơn người mà nó làm việc cho.",
+    "readOnly": "Chủ sở hữu và quản trị viên mời người và thay đổi vai trò.",
+    "invite": "Mời người",
+    "inviteTitle": "Mời người",
+    "inviteBody": "Họ sẽ nhận email có liên kết dùng được trong 7 ngày.",
+    "tabs": {
+      "label": "Hiện",
+      "members": "Thành viên",
+      "invitations": "Lời mời"
+    },
+    "search": "Tìm người",
+    "searchPlaceholder": "Tên, email hoặc vai trò",
+    "count": "{count, plural, one {# thành viên đang hoạt động} other {# thành viên đang hoạt động}}",
+    "noMatch": "Không có ai khớp với tìm kiếm này.",
+    "col": {
+      "person": "Người",
+      "role": "Vai trò",
+      "limit": "Hạn mức phê duyệt",
+      "status": "Trạng thái",
+      "email": "Email",
+      "sent": "Đã gửi",
+      "expires": "Hết hạn"
+    },
+    "status": {
+      "active": "Đang hoạt động",
+      "invited": "Đã mời",
+      "disabled": "Đã vô hiệu hóa"
+    },
+    "invitationStatus": {
+      "pending": "Đang gửi…",
+      "sent": "Đang chờ chấp nhận",
+      "accepted": "Đã chấp nhận",
+      "revoked": "Đã thu hồi",
+      "expired": "Đã hết hạn",
+      "failed": "Không gửi được"
+    },
+    "roleFor": "Vai trò của {name}",
+    "noLimit": "Không giới hạn (chủ sở hữu)",
+    "limitNone": "Chưa đặt",
+    "fromRole": "theo vai trò",
+    "personal": "cá nhân",
+    "setLimit": "Đặt hạn mức phê duyệt",
+    "limitTitle": "Hạn mức phê duyệt của {name}",
+    "limitAmount": "Hạn mức",
+    "limitCurrency": "Tiền tệ",
+    "limitHelp": "Để trống để dùng hạn mức của vai trò {role}.",
+    "deactivate": "Vô hiệu hóa",
+    "reactivate": "Kích hoạt lại",
+    "deactivated": "{name} không thể đăng nhập nữa",
+    "reactivated": "{name} có thể đăng nhập lại",
+    "remove": "Xóa khỏi không gian làm việc",
+    "removeTitle": "Xóa {name}?",
+    "removeConfirm": "Xóa",
+    "removeBody": "Họ mất quyền truy cập ngay lập tức. Công việc trước đây của họ vẫn còn, với tên họ trên đó.",
+    "removed": "Đã xóa {name}",
+    "changeRoleTitle": "Đổi {name} thành {role}?",
+    "changeRoleConfirm": "Đổi thành {role}",
+    "roleChanged": "{name} hiện là {role}",
+    "gains": "Được thêm",
+    "loses": "Bị mất",
+    "nothing": "Không có",
+    "refusals": {
+      "lastOwner": "Một không gian làm việc cần ít nhất một chủ sở hữu. Hãy đặt người khác làm chủ sở hữu trước.",
+      "ownerOnly": "Chỉ chủ sở hữu mới có thể tạo hoặc đổi chủ sở hữu."
+    },
+    "resend": "Gửi lại",
+    "resent": "Đã gửi lại lời mời tới {email}",
+    "revoke": "Thu hồi lời mời",
+    "revoked": "Đã thu hồi lời mời tới {email}",
+    "noInvitations": "Chưa có lời mời nào",
+    "emails": "Địa chỉ email",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "Phân cách bằng dấu phẩy, dấu cách hoặc xuống dòng.",
+    "roleLabel": "Vai trò",
+    "parse": {
+      "valid": "{count, plural, one {# địa chỉ mới} other {# địa chỉ mới}} sẽ được mời",
+      "invalid": "Không phải địa chỉ email: {list}",
+      "members": "Đã là thành viên: {list}",
+      "invited": "Đã được mời: {list}"
+    },
+    "sendN": "{count, plural, one {Gửi # lời mời} other {Gửi # lời mời}}",
+    "sendNone": "Gửi lời mời",
+    "sentCount": "{count, plural, one {Đã gửi # lời mời} other {Đã gửi # lời mời}}"
+  },
+  "roles": {
+    "intro": "Vai trò quyết định mỗi người được xem, thay đổi và phê duyệt những gì. Máy chủ thực thi từng quy định; AI hành động với quyền của người mà nó làm việc cho.",
+    "newRole": "Vai trò tùy chỉnh mới",
+    "create": "Tạo vai trò",
+    "editTitle": "Sửa {name}",
+    "members": "{count, plural, =0 {Chưa có ai} one {# người} other {# người}}",
+    "seesBank": "Xem đầy đủ số tài khoản ngân hàng",
+    "matrixTitle": "Mỗi vai trò làm được gì",
+    "matrixMeta": "Cùng quy tắc với máy chủ",
+    "permission": "Quyền",
+    "yes": "Được phép",
+    "no": "Không được phép",
+    "customTitle": "Vai trò tùy chỉnh",
+    "customMeta": "Chọn quyền và ẩn các trường nhạy cảm. Không ai có thể cấp cho vai trò quyền nhiều hơn những gì họ có.",
+    "customEmpty": "Chưa có vai trò tùy chỉnh. Bảy vai trò trên đã đáp ứng hầu hết các nhóm.",
+    "hides": "Ẩn {what}",
+    "permCount": "{count} quyền",
+    "drawerBody": "Người giữ vai trò tùy chỉnh chỉ thực hiện đúng những quyền bạn đã chọn. Vai trò cố định của họ vẫn quyết định hạn mức phê duyệt.",
+    "fields": {
+      "name": "Tên vai trò",
+      "description": "Mục đích",
+      "basedOn": "Bắt đầu từ",
+      "permissions": "Quyền",
+      "hidden": "Ẩn với vai trò này"
+    },
+    "placeholders": {
+      "name": "Điều phối logistics"
+    },
+    "help": {
+      "basedOn": "Chọn quyền khởi đầu; bạn có thể đổi bên dưới.",
+      "ownerOnly": "Xuất hoặc xóa không gian làm việc vẫn thuộc về chủ sở hữu.",
+      "notYours": "Bạn chỉ có thể cấp những quyền mà chính bạn đang có."
+    },
+    "hidden": {
+      "cost": "chi phí nhà cung cấp",
+      "margin": "biên lợi nhuận",
+      "supplier": "tên nhà cung cấp",
+      "bank": "thông tin ngân hàng",
+      "costs": "chi phí nhà cung cấp",
+      "margins": "biên lợi nhuận",
+      "supplier_identity": "tên nhà cung cấp",
+      "bank_details": "thông tin ngân hàng"
+    },
+    "hiddenHelp": {
+      "cost": "Giá mua và chi phí nhập kho hiển thị là bị ẩn.",
+      "margin": "Số liệu biên lợi nhuận và lợi nhuận hiển thị là bị ẩn.",
+      "supplier": "Tên nhà cung cấp được hiển thị dưới dạng ẩn.",
+      "bank": "Số tài khoản ngân hàng đầy đủ tiếp tục bị che.",
+      "costs": "Giá mua và chi phí nhập kho hiển thị là bị ẩn.",
+      "margins": "Số liệu biên lợi nhuận và lợi nhuận hiển thị là bị ẩn.",
+      "supplier_identity": "Tên nhà cung cấp được thay bằng một mã.",
+      "bank_details": "Số tài khoản ngân hàng tiếp tục bị che."
+    },
+    "errors": {
+      "name": "Hãy đặt tên cho vai trò.",
+      "nameLong": "Giữ tên tối đa {max} ký tự.",
+      "descriptionLong": "Giữ mô tả tối đa {max} ký tự."
+    },
+    "archiveTitle": "Lưu trữ {name}?",
+    "archiveConfirm": "Lưu trữ vai trò",
+    "archiveBody": "Hiện không có ai giữ vai trò này. Có thể khôi phục sau.",
+    "archiveInUse": "{count, plural, one {# người đang giữ} other {# người đang giữ}} vai trò này. Hãy chuyển họ sang vai trò khác trước.",
+    "fixedTitle": "Vai trò cố định",
+    "fixedReadOnly": "Vai trò cố định đi kèm EximFlow và không thể thay đổi. Hãy tạo vai trò tùy chỉnh để điều chỉnh.",
+    "kind": {
+      "fixed": "Cố định",
+      "custom": "Tùy chỉnh"
+    },
+    "hidesSome": "Ẩn {what} ở một số nơi",
+    "wider": "Có quyền truy cập mà bạn không có, nên chỉ người có quyền đó mới thay đổi được.",
+    "permGroupOther": "Sàng lọc và khác",
+    "fieldClass": {
+      "cost": "Ẩn chi phí nhà cung cấp",
+      "margin": "Ẩn biên lợi nhuận",
+      "supplier": "Ẩn tên nhà cung cấp",
+      "bank": "Ẩn thông tin ngân hàng đầy đủ"
+    },
+    "hiddenYours": "Bạn cũng không thấy, nên nó vẫn bị ẩn với các vai trò bạn tạo.",
+    "hiddenOnly": "Chỉ ẩn trên một số bản ghi",
+    "hiddenSome": "{count, plural, one {Ẩn trên # loại bản ghi} other {Ẩn trên # loại bản ghi}}",
+    "resource": {
+      "quotation": "Báo giá",
+      "sales_order": "Đơn bán hàng",
+      "purchase_order": "Đơn mua hàng",
+      "cost_sheet": "Bảng chi phí",
+      "freight": "Báo giá cước và chi phí nhập kho",
+      "customs_job": "Công việc của đại lý hải quan",
+      "document": "Tài liệu",
+      "approval": "Phê duyệt",
+      "bank_account": "Tài khoản ngân hàng",
+      "vendor_bill": "Hóa đơn nhà cung cấp",
+      "outgoing_payment": "Thanh toán cho nhà cung cấp",
+      "stock": "Lô và phiếu nhập kho",
+      "sample": "Yêu cầu mẫu",
+      "product_supplier": "Nhà cung cấp được duyệt của sản phẩm"
+    },
+    "archiveBlocked": "{count, plural, one {# người vẫn giữ} other {# người vẫn giữ}} vai trò này.",
+    "pickerFixed": "Vai trò cố định",
+    "pickerCustom": "Vai trò tùy chỉnh",
+    "basedOn": "Dựa trên {role}"
+  },
+  "limits": {
+    "intro": "Mỗi vai trò được tự cam kết tối đa bao nhiêu. Vượt hạn mức, công việc được chuyển cho người có thể phê duyệt. Hạn mức riêng của một người sẽ thay cho hạn mức theo vai trò.",
+    "readOnly": "Chỉ chủ sở hữu (cài đặt và tài chính cùng lúc) thay đổi hạn mức phê duyệt.",
+    "byRole": "Hạn mức theo vai trò",
+    "byRoleMeta": "Báo giá, đơn hàng và đơn mua hàng đến giá trị này không cần ai khác",
+    "ownerNoLimit": "Không giới hạn: chủ sở hữu phê duyệt mọi thứ",
+    "limitFor": "Hạn mức cho {role}",
+    "currencyFor": "Tiền tệ cho {role}",
+    "noneSet": "Chưa đặt hạn mức",
+    "marginTitle": "Biên lợi nhuận tối thiểu",
+    "marginBody": "Báo giá có biên lợi nhuận thấp hơn mức này cần chủ sở hữu phê duyệt, bất kể ai gửi.",
+    "marginFloor": "Biên lợi nhuận thấp nhất không cần phê duyệt",
+    "noFloor": "Không có mức sàn",
+    "thresholdTitle": "Các khoản thanh toán do chủ sở hữu phê duyệt",
+    "thresholdBody": "Thanh toán đi có giá trị từ mức này trở lên luôn cần chủ sở hữu.",
+    "thresholdAmount": "Từ",
+    "thresholdCurrency": "Tiền tệ",
+    "noThreshold": "Không có ngưỡng",
+    "save": "Lưu hạn mức",
+    "saved": "Đã lưu hạn mức phê duyệt",
+    "updated": "Lần thay đổi gần nhất {when}",
+    "conflictTitle": "Có người khác vừa thay đổi các hạn mức này",
+    "conflictBody": "Thay đổi của bạn chưa được lưu. Tải hạn mức mới nhất, rồi thực hiện lại thay đổi.",
+    "loadLatest": "Tải bản mới nhất",
+    "try": {
+      "title": "Thử xem",
+      "body": "Kiểm tra ai có thể phê duyệt gì, theo các hạn mức ở trên (đã lưu hay chưa).",
+      "who": "Người",
+      "amount": "Giá trị ({currency})",
+      "kind": "Loại",
+      "commitment": "Báo giá hoặc đơn hàng",
+      "payment": "Thanh toán đi",
+      "yes": "{name} có thể tự phê duyệt việc này.",
+      "no": "{name} cần phê duyệt: {reason}",
+      "over_limit": "vượt hạn mức của họ.",
+      "owner_threshold": "các khoản thanh toán lớn như vậy cần chủ sở hữu.",
+      "currency_mismatch": "hạn mức của họ bằng tiền tệ khác.",
+      "no_limit": "chưa có hạn mức nào được đặt cho họ hoặc vai trò của họ."
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "Lô hàng xuất khẩu",
+      "import_shipment": "Lô hàng nhập khẩu",
+      "rfq": "Yêu cầu báo giá",
+      "quotation": "Báo giá",
+      "proforma": "Hóa đơn proforma",
+      "sales_order": "Đơn bán hàng",
+      "purchase_order": "Đơn mua hàng",
+      "invoice": "Hóa đơn thương mại",
+      "credit_note": "Giấy báo có",
+      "debit_note": "Giấy báo nợ",
+      "packing_list": "Phiếu đóng gói",
+      "shipping_instructions": "Chỉ dẫn vận chuyển (SI)",
+      "vgm_declaration": "Tờ khai VGM",
+      "coo_application": "Hồ sơ xin giấy chứng nhận xuất xứ",
+      "dg_declaration": "Tờ khai hàng nguy hiểm",
+      "insurance_declaration": "Tờ khai bảo hiểm",
+      "lc_presentation": "Xuất trình L/C",
+      "bill_of_exchange": "Hối phiếu",
+      "bank_submission": "Hồ sơ gửi ngân hàng",
+      "price_list": "Bảng giá"
+    },
+    "intro": "Cách tạo tham chiếu cho từng tài liệu. Số không bao giờ lặp lại; một dãy có thể bắt đầu lại mỗi năm dương lịch hoặc năm tài chính.",
+    "readOnly": "Chủ sở hữu và quản trị viên thay đổi cách đánh số.",
+    "col": {
+      "document": "Tài liệu",
+      "template": "Mẫu",
+      "reset": "Bắt đầu lại",
+      "next": "Số tiếp theo"
+    },
+    "reset": {
+      "never": "Không bao giờ",
+      "calendar_year": "Mỗi năm dương lịch",
+      "fiscal_year": "Mỗi năm tài chính"
+    },
+    "edit": "Sửa dãy số",
+    "editTitle": "Đánh số {name}",
+    "drawerBody": "Thay đổi mẫu cho số mới. Các số đã phát hành giữ nguyên.",
+    "fields": {
+      "template": "Mẫu",
+      "reset": "Bắt đầu lại bộ đếm",
+      "next": "Số tiếp theo trong bộ đếm"
+    },
+    "help": {
+      "template": "Văn bản cộng với các trường thay thế. Đúng một '{seq:N}', trong đó N là số chữ số.",
+      "reset": "Bộ đếm trở về 1 khi kỳ thay đổi.",
+      "next": "Thường thì không cần đổi. Tăng lên để tiếp tục từ số đã phát hành ở hệ thống khác."
+    },
+    "insertToken": "Chèn trường thay thế",
+    "tokens": {
+      "seq": "Số chạy với 4 chữ số",
+      "fy": "Năm tài chính, ngắn (26-27)",
+      "fyyyy": "Năm tài chính, đầy đủ (2026-27)",
+      "yyyy": "Năm dương lịch (2026)",
+      "yy": "Năm dương lịch, ngắn (26)"
+    },
+    "lowers": "Các số {from} đến {to} có thể đã được dùng. Hạ bộ đếm có thể tạo tham chiếu trùng.",
+    "overflow": "Bộ đếm có nhiều chữ số hơn mẫu cho phép. Số vẫn hoạt động nhưng sẽ không thẳng hàng; hãy cân nhắc dùng '{seq:N}' rộng hơn.",
+    "preview": "Xem trước",
+    "sampleNext": "tiếp theo",
+    "sampleAfter": "sau đó",
+    "sampleNewPeriod": "số đầu tiên của kỳ kế tiếp",
+    "fixTemplate": "Sửa mẫu để xem trước.",
+    "save": "Lưu dãy số",
+    "saved": "Đã lưu đánh số",
+    "conflict": "Có người khác vừa thay đổi dãy số này. Đóng và mở lại để xem thay đổi của họ."
+  },
+  "lists": {
+    "intro": "Các danh sách mà tài liệu của bạn chọn. Điều khoản thanh toán được in trên báo giá, proforma và hóa đơn. Đơn vị, loại bao bì và địa điểm thêm mục riêng vào danh sách chuẩn.",
+    "readOnly": "Chủ sở hữu, quản trị viên và tài chính thay đổi điều khoản thanh toán.",
+    "tabs": {
+      "label": "Danh sách",
+      "terms": "Điều khoản thanh toán",
+      "units": "Đơn vị",
+      "packages": "Loại bao bì",
+      "ports": "Cảng và địa điểm"
+    },
+    "col": {
+      "name": "Tên",
+      "wording": "In như",
+      "advance": "Trả trước",
+      "credit": "Tín dụng"
+    },
+    "days": "{count, plural, one {# ngày} other {# ngày}}",
+    "presets": "Điều khoản thanh toán thông dụng",
+    "addCommon": "Thêm một điều khoản thông dụng",
+    "newTerm": "Điều khoản thanh toán mới",
+    "create": "Tạo điều khoản thanh toán",
+    "editTitle": "Sửa {name}",
+    "drawerBody": "Chia khoản thanh toán thành các phần cộng lại bằng 100%. Đối tác dùng một điều khoản làm mặc định; tài liệu sẽ sao chép điều khoản đó.",
+    "fields": {
+      "name": "Tên",
+      "parts": "Các phần",
+      "kind": "Cách thanh toán",
+      "percent": "%",
+      "days": "Số ngày",
+      "from": "Tính từ",
+      "milestone": "Khi nào",
+      "wording": "Cách diễn đạt trên tài liệu"
+    },
+    "placeholders": {
+      "name": "Ứng trước 30%, phần còn lại theo bản sao B/L",
+      "milestone": "theo bản sao B/L"
+    },
+    "help": {
+      "wording": "Để trống để in cách diễn đạt được tạo từ các phần."
+    },
+    "allocated": "Đã phân bổ 100%",
+    "left": "Còn {pct}% để phân bổ",
+    "addPart": "Thêm một phần",
+    "removePart": "Xóa phần {n}",
+    "kinds": {
+      "advance": "Trả trước",
+      "lc_sight": "L/C trả ngay",
+      "lc_usance": "L/C trả chậm",
+      "dp": "Nhờ thu trả tiền đổi chứng từ (D/P)",
+      "da": "Nhờ thu chấp nhận đổi chứng từ (D/A)",
+      "open_account": "Ghi sổ",
+      "milestone": "Mốc thanh toán"
+    },
+    "triggers": {
+      "order": "Đơn hàng",
+      "bl_date": "Ngày B/L",
+      "invoice_date": "Ngày hóa đơn",
+      "sight": "Khi xuất trình",
+      "arrival": "Khi hàng đến",
+      "delivery": "Khi giao hàng"
+    },
+    "problems": {
+      "percent": "Mỗi phần cần một tỷ lệ phần trăm từ 0 đến 100.",
+      "days_required": "L/C trả chậm, D/A và ghi sổ cần số ngày.",
+      "days_not_allowed": "L/C trả ngay và D/P được thanh toán khi xuất trình: hãy xóa số ngày.",
+      "label_required": "Mô tả từng mốc thanh toán.",
+      "total": "Các phần phải cộng lại bằng 100%.",
+      "empty": "Thêm ít nhất một phần."
+    },
+    "errors": {
+      "name": "Hãy đặt tên cho điều khoản."
+    },
+    "example": "Với đơn hàng {amount} {currency}",
+    "usedNote": "Thay đổi áp dụng cho tài liệu mới; tài liệu đã phát hành giữ điều khoản cũ",
+    "archiveTitle": "Lưu trữ {name}?",
+    "archiveConfirm": "Lưu trữ điều khoản",
+    "archiveBody": "Điều khoản sẽ không được đề xuất cho tài liệu mới. Tài liệu đã phát hành vẫn giữ nó.",
+    "inUse": "Đối tác đang dùng điều khoản này làm mặc định. Hãy đổi mặc định của họ trước:",
+    "empty": {
+      "title": "Chưa có điều khoản thanh toán nào",
+      "body": "Bắt đầu từ một điều khoản thông dụng như ứng trước 30% hoặc L/C trả ngay."
+    },
+    "master": {
+      "readOnly": "Chủ sở hữu và quản trị viên thêm vào các danh sách này.",
+      "searchOwn": "Tìm mục của bạn",
+      "searchOwnPlaceholder": "Tìm mã hoặc tên",
+      "standardTitle": "Danh sách chuẩn",
+      "allKinds": "Mọi loại",
+      "showingOf": "Đang hiện {shown} / {total}",
+      "matches": "{count, plural, =0 {Không có kết quả khớp} one {# kết quả khớp} other {# kết quả khớp}}",
+      "noMatch": "Không có kết quả khớp",
+      "noMatchBody": "Thử mã hoặc tên khác.",
+      "noMatchStandard": "Thử mã hoặc tên khác, hoặc thêm mục của riêng bạn ở trên.",
+      "base": "Đơn vị cơ sở",
+      "restore": "Khôi phục",
+      "restored": "Đã khôi phục {code}",
+      "editTitle": "Sửa {code}",
+      "archiveTitle": "Lưu trữ {code} · {name}?",
+      "archiveConfirm": "Lưu trữ mục",
+      "archiveBody": "Mục sẽ không còn trong danh sách chọn. Bản ghi đang dùng nó vẫn giữ nguyên.",
+      "inUse": "Bản ghi vẫn đang dùng mục này. Hãy đổi chúng trước:",
+      "chooseBase": "Chọn một đơn vị",
+      "chooseKindFirst": "Chọn trước đại lượng nó đo",
+      "col": {
+        "code": "Mã",
+        "name": "Tên",
+        "measures": "Đo",
+        "equals": "Bằng",
+        "symbol": "Ký hiệu",
+        "factor": "Đổi sang đơn vị cơ sở",
+        "size": "Kích thước ngoài",
+        "volume": "Thể tích",
+        "tare": "Khối lượng rỗng",
+        "placeKind": "Loại",
+        "region": "Vùng",
+        "via": "Xếp hàng qua",
+        "functions": "Xử lý"
+      },
+      "fields": {
+        "code": "Mã",
+        "name": "Tên",
+        "unitKind": "Đo",
+        "symbol": "Ký hiệu",
+        "base": "Quy đổi sang",
+        "factor": "Bằng bao nhiêu đơn vị cơ sở",
+        "length": "Chiều dài",
+        "width": "Chiều rộng",
+        "height": "Chiều cao",
+        "tare": "Khối lượng rỗng",
+        "placeKind": "Loại địa điểm",
+        "country": "Quốc gia",
+        "subdivision": "Tỉnh hoặc vùng",
+        "via": "Xếp hàng qua cảng",
+        "notes": "Ghi chú"
+      },
+      "sections": {
+        "size": "Kích thước và khối lượng"
+      },
+      "help": {
+        "factor": "1 đơn vị này bằng bấy nhiêu đơn vị cơ sở, ví dụ 25 đối với bao 25 kg.",
+        "tare": "Dùng để tính tổng khối lượng trên phiếu đóng gói.",
+        "via": "Cảng UN/LOCODE mà địa điểm này đưa hàng vào. Tài liệu in đây là cảng xếp hàng."
+      },
+      "unitKinds": {
+        "weight": "Khối lượng",
+        "volume": "Thể tích",
+        "length": "Chiều dài",
+        "area": "Diện tích",
+        "count": "Số lượng",
+        "packaging": "Bao bì"
+      },
+      "placeKinds": {
+        "icd": "Cảng cạn (ICD)",
+        "cfs": "Trạm gom hàng container (CFS)",
+        "terminal": "Bến cảng tư nhân hoặc cầu tàu",
+        "warehouse": "Kho ngoại quan",
+        "border": "Cửa khẩu đường bộ"
+      },
+      "portFunctions": {
+        "seaport": "Cảng biển",
+        "rail": "Đường sắt",
+        "road": "Đường bộ",
+        "airport": "Sân bay",
+        "icd": "Cảng cạn"
+      },
+      "problems": {
+        "code_required": "Nhập mã.",
+        "code_format": "Dùng 2 đến 6 chữ cái in hoa hoặc chữ số.",
+        "port_code_format": "Dùng năm ký tự: mã quốc gia và ba chữ cái hoặc chữ số 2–9.",
+        "port_code_country": "Mã bắt đầu bằng mã quốc gia của địa điểm.",
+        "code_standard": "Mã này đã có trong danh sách chuẩn. Hãy chọn nó ở đó, hoặc chọn mã khác.",
+        "name_required": "Hãy đặt tên.",
+        "unit_kind_required": "Chọn đại lượng mà đơn vị đo.",
+        "base_required": "Chọn đơn vị chuẩn để quy đổi sang.",
+        "base_kind": "Quy đổi sang đơn vị chuẩn cùng loại.",
+        "factor_positive": "Nhập một số lớn hơn 0.",
+        "dimension_positive": "Nhập một số lớn hơn 0, hoặc để trống.",
+        "country_required": "Chọn quốc gia.",
+        "place_kind_required": "Chọn loại địa điểm.",
+        "nearest_port_format": "Dùng mã UN/LOCODE của cảng, như INNSA.",
+        "package_code_format": "Dùng 2 đến 8 chữ cái in hoa, chữ số, _ hoặc -, bắt đầu bằng chữ cái hoặc chữ số.",
+        "package_code_too_long": "Mã loại bao bì dài tối đa 8 ký tự."
+      },
+      "units": {
+        "ownTitle": "Đơn vị của bạn",
+        "ownMeta": "{count, plural, =0 {Chưa có} one {# đơn vị} other {# đơn vị}} · đơn vị thương mại quy đổi chính xác sang đơn vị chuẩn",
+        "add": "Thêm đơn vị",
+        "addConfirm": "Thêm đơn vị",
+        "codeHelp": "2 đến 6 chữ cái in hoa hoặc chữ số, không trùng mã chuẩn.",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "Bao 25 kg",
+        "empty": {
+          "title": "Chưa có đơn vị riêng",
+          "body": "Thêm đơn vị thương mại như bao 25 kg hoặc thùng 12 chiếc; chúng được quy đổi chính xác sang kilogram hoặc chiếc trên tài liệu."
+        },
+        "standardMeta": "Khuyến nghị UN/ECE số 20 · {count} đơn vị",
+        "searchStandard": "Tìm đơn vị"
+      },
+      "package_types": {
+        "ownTitle": "Loại bao bì của bạn",
+        "ownMeta": "{count, plural, =0 {Chưa có} one {# loại bao bì} other {# loại bao bì}} · kèm kích thước và khối lượng rỗng cho phiếu đóng gói",
+        "add": "Thêm loại bao bì",
+        "addConfirm": "Thêm loại bao bì",
+        "codeHelp": "2 đến 8 chữ cái in hoa, chữ số, _ hoặc -, không trùng mã chuẩn.",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "Pallet châu Âu, xử lý nhiệt",
+        "empty": {
+          "title": "Chưa có loại bao bì riêng",
+          "body": "Thêm các pallet, thùng gỗ và bao bạn dùng, kèm kích thước và khối lượng rỗng, để phiếu đóng gói tự điền."
+        },
+        "standardMeta": "Khuyến nghị UN/ECE số 21 · {count} loại bao bì",
+        "searchStandard": "Tìm loại bao bì"
+      },
+      "ports": {
+        "ownTitle": "Địa điểm của bạn",
+        "ownMeta": "{count, plural, =0 {Chưa có} one {# địa điểm} other {# địa điểm}} · cảng cạn, bến và cửa khẩu không có trong UN/LOCODE",
+        "add": "Thêm địa điểm",
+        "addConfirm": "Thêm địa điểm",
+        "codeHelp": "Năm ký tự bắt đầu bằng mã quốc gia, không trùng UN/LOCODE nào.",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Bãi chờ tư nhân Ankleshwar",
+        "empty": {
+          "title": "Chưa có địa điểm riêng",
+          "body": "Thêm cảng cạn, bãi chờ tư nhân hoặc cửa khẩu mà UN/LOCODE không liệt kê, cùng cảng mà nó xếp hàng qua."
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "Mọi cảng, sân bay và cảng cạn trong danh sách UN",
+        "searchStandard": "Tìm cảng theo tên hoặc mã",
+        "typeToSearch": "Nhập ít nhất hai chữ cái để tìm trong danh sách UN/LOCODE.",
+        "noPort": "Không có cảng khớp. Hãy thêm nó như địa điểm riêng ở trên."
+      },
+      "showMore": "Xem thêm {count}",
+      "inUseArchiveHint": "Hãy lưu trữ sau khi các bản ghi đó hoàn tất, hoặc giữ nguyên và thêm một mục mới.",
+      "inUseEdit": "{count, plural, one {# bản ghi đang dùng {code}, nên không thể đổi mã và quy đổi của nó. Hãy thêm một mục mới.} other {# bản ghi đang dùng {code}, nên không thể đổi mã và quy đổi của nó. Hãy thêm một mục mới.}}",
+      "inUseField": "Đang được bản ghi sử dụng. Hãy thêm một mục mới.",
+      "tooLong": "Quá dài để dùng trên bản ghi"
+    }
+  },
+  "fx": {
+    "intro": "Tỷ giá dùng để hiển thị số tiền theo tiền tệ cơ sở và để thanh toán. Màn hình tiền dùng tỷ giá mới nhất trong vòng 7 ngày kể từ một ngày.",
+    "readOnly": "Tài chính và chủ sở hữu ghi nhận tỷ giá.",
+    "add": "Thêm tỷ giá",
+    "import": "Dán tỷ giá",
+    "latest": "Tỷ giá mới nhất theo từng cặp",
+    "asOf": "tính đến {date}",
+    "col": {
+      "date": "Ngày",
+      "pair": "Cặp",
+      "rate": "Tỷ giá",
+      "inverse": "Nghịch đảo",
+      "source": "Nguồn"
+    },
+    "sources": {
+      "manual": "Nhập bằng tay",
+      "bank": "Tỷ giá ngân hàng",
+      "reference": "Tỷ giá tham chiếu"
+    },
+    "filterBase": "Từ",
+    "filterQuote": "Sang",
+    "any": "Bất kỳ",
+    "clear": "Xóa",
+    "empty": "Chưa có tỷ giá nào. Thêm các tỷ giá mà ngân hàng cung cấp cho bạn.",
+    "noneForPair": "Không có tỷ giá cho cặp này.",
+    "correct": "Sửa tỷ giá",
+    "correctTitle": "Sửa tỷ giá {pair}",
+    "drawerBody": "Mỗi cặp, ngày và nguồn có một tỷ giá. Ghi lại cùng cặp, ngày và nguồn sẽ thay thế tỷ giá cũ.",
+    "fields": {
+      "base": "Từ",
+      "quote": "Sang",
+      "rate": "1 {base} = ? {quote}",
+      "date": "Ngày áp dụng tỷ giá",
+      "source": "Nguồn"
+    },
+    "rateHint": "Tối đa 8 chữ số thập phân, đúng như được báo.",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "Chọn hai loại tiền tệ khác nhau.",
+      "quote": "Chọn loại tiền tệ bạn quy đổi sang.",
+      "rate": "Nhập tỷ lệ lớn hơn 0, như 84.62.",
+      "date": "Chọn ngày mà tỷ giá áp dụng."
+    },
+    "jumpTitle": "Kiểm tra số này",
+    "jumpConfirm": "Lưu một tỷ giá lệch nhiều như vậy có thể làm sai số tiền đã quy đổi. Chỉ lưu nếu đúng.",
+    "save": "Lưu tỷ giá",
+    "saveCorrection": "Lưu chỉnh sửa",
+    "saveAnyway": "Vẫn lưu",
+    "inUse": "Một khoản thanh toán đã được khớp với tỷ giá này, nên không thể thay đổi. Hãy ghi một tỷ giá mới.",
+    "archiveTitle": "Lưu trữ tỷ giá {pair} ngày {date}?",
+    "archiveConfirm": "Lưu trữ tỷ giá",
+    "archiveBody": "Việc quy đổi sẽ không dùng tỷ giá này nữa. Các khoản thanh toán đã khớp giữ tỷ giá của chúng.",
+    "archived": "Đã lưu trữ tỷ giá",
+    "importTitle": "Dán tỷ giá",
+    "importBody": "Mỗi dòng một tỷ giá: ngày, từ, sang, tỷ giá. Sao chép các cột từ bảng tính hoặc email của ngân hàng.",
+    "pasteLabel": "Tỷ giá",
+    "parsed": "{count, plural, =0 {Chưa đọc được tỷ giá nào} one {# tỷ giá sẵn sàng} other {# tỷ giá sẵn sàng}}",
+    "lineError": "Dòng {line}: {message}",
+    "importN": "{count, plural, =0 {Lưu tỷ giá} one {Lưu # tỷ giá} other {Lưu # tỷ giá}}",
+    "imported": "{count, plural, one {Đã lưu # tỷ giá} other {Đã lưu # tỷ giá}}"
+  },
+  "packs": {
+    "intro": "Gói quốc gia chứa mã số, tờ khai, chương trình ưu đãi và quy tắc có ngày hiệu lực của một quốc gia. Gói quốc gia nhà của bạn luôn bật; hãy bật gói của các quốc gia bạn giao hàng tới.",
+    "readOnly": "Chủ sở hữu và quản trị viên bật hoặc tắt gói.",
+    "search": "Tìm gói",
+    "searchPlaceholder": "Quốc gia hoặc mã",
+    "enabledCount": "{count, plural, =0 {Chỉ có quốc gia sở tại của bạn} one {# gói quốc gia điểm đến đang bật} other {# gói quốc gia điểm đến đang bật}}",
+    "noMatch": "Không có gói nào khớp với tìm kiếm này.",
+    "home": "Nhà",
+    "realises": "theo dõi thu ngoại tệ xuất khẩu",
+    "summary": "{currency} · {params, plural, =0 {không có quy tắc có ngày} one {# quy tắc có ngày} other {# quy tắc có ngày}} · {programmes, plural, =0 {không có chương trình ưu đãi} one {# chương trình ưu đãi} other {# chương trình ưu đãi}}",
+    "toggle": "Dùng gói {name}",
+    "homeLocked": "{name} là quốc gia sở tại của bạn và luôn bật",
+    "turnedOn": "Đã bật gói {name}: tài liệu và kiểm tra của gói này giờ được áp dụng",
+    "turnedOff": "Đã tắt gói {name}",
+    "drawerBody": "Gói này thêm gì: mã số, tờ khai, chương trình ưu đãi và các quy tắc thay đổi theo thời gian.",
+    "currency": "Tiền tệ",
+    "tariff": "Biểu thuế",
+    "customsSystems": "Hệ thống hải quan",
+    "verifyTitle": "{count, plural, one {# giá trị cần xác nhận} other {# giá trị cần xác nhận}} so với nguồn",
+    "taxIds": "Mã số thuế",
+    "registrations": "Đăng ký",
+    "declarations": "Tờ khai",
+    "programmes": "Chương trình ưu đãi",
+    "realisation": "Thu ngoại tệ xuất khẩu",
+    "remittance": "Chuyển tiền đến",
+    "parameters": "Quy tắc có ngày",
+    "notes": "Ghi chú",
+    "months": "{count, plural, one {# tháng} other {# tháng}} để thu",
+    "sources": "Nguồn: {list}",
+    "range": "từ {from} đến {to}",
+    "since": "Từ {date}",
+    "until": "Đến {date}",
+    "always": "Không có ngày kết thúc",
+    "announced": "Đã công bố: {value}, {when}",
+    "before": "Trước đây là {value}, {when}",
+    "requiredDocuments": "Tài liệu bắt buộc",
+    "fiscalYear": "Năm tài chính bắt đầu",
+    "direction": {
+      "export": "Xuất khẩu",
+      "import": "Nhập khẩu"
+    }
+  },
+  "locations": {
+    "intro": "Nơi bạn làm việc và gửi hàng đi: văn phòng, chi nhánh, nhà máy và kho của mỗi pháp nhân. Đăng ký thuế hiển thị ở từng địa điểm và được quản lý trong Đăng ký.",
+    "readOnly": "Chủ sở hữu và quản trị viên quản lý địa điểm.",
+    "add": "Thêm địa điểm",
+    "addConfirm": "Thêm địa điểm",
+    "editTitle": "Sửa {name}",
+    "actionsFor": "Thao tác với {name}",
+    "kinds": {
+      "head_office": "Trụ sở chính",
+      "branch": "Chi nhánh",
+      "plant": "Nhà máy",
+      "warehouse": "Kho",
+      "other": "Khác",
+      "office": "Văn phòng",
+      "factory": "Nhà máy"
+    },
+    "sections": {
+      "address": "Địa chỉ",
+      "contact": "Liên hệ",
+      "tax": "Đăng ký thuế của địa điểm này"
+    },
+    "fields": {
+      "name": "Tên địa điểm",
+      "kind": "Loại",
+      "country": "Quốc gia",
+      "code": "Mã",
+      "entity": "Pháp nhân",
+      "timezone": "Múi giờ",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "notes": "Ghi chú",
+      "port": "Cảng thường dùng",
+      "taxIdType": "Loại mã",
+      "taxId": "Số",
+      "registered": "Đây là trụ sở đăng ký"
+    },
+    "placeholders": {
+      "name": "Nhà máy Ankleshwar"
+    },
+    "help": {
+      "code": "Mã ngắn, duy nhất trong pháp nhân.",
+      "port": "Lô hàng từ địa điểm này mặc định đi qua cảng hoặc ICD này.",
+      "taxId": "Được đối chiếu với gói quốc gia; ở Ấn Độ, bang trong GSTIN phải khớp với địa điểm.",
+      "registered": "Chỉ một địa điểm có thể là trụ sở đăng ký."
+    },
+    "archiveTitle": "Lưu trữ {name}?",
+    "archiveConfirm": "Lưu trữ địa điểm",
+    "archiveBody": "Địa điểm sẽ không được đề xuất cho lô hàng mới.",
+    "empty": {
+      "title": "Chưa có địa điểm nào",
+      "body": "Thêm văn phòng, nhà máy và kho để lô hàng và tài liệu chọn đúng địa chỉ và mã số thuế."
+    },
+    "filters": {
+      "label": "Lọc địa điểm",
+      "search": "Tìm theo tên, mã hoặc thành phố",
+      "kind": "Loại",
+      "allKinds": "Mọi loại",
+      "country": "Quốc gia",
+      "allCountries": "Mọi quốc gia",
+      "entity": "Pháp nhân",
+      "allEntities": "Mọi pháp nhân",
+      "showArchived": "Hiện đã lưu trữ",
+      "clear": "Xóa bộ lọc"
+    },
+    "view": "Xem chi tiết",
+    "archivedBadge": "Đã lưu trữ",
+    "loadMore": "Xem thêm",
+    "noMatch": {
+      "title": "Không có địa điểm nào khớp",
+      "body": "Thử tìm kiếm khác hoặc xóa bộ lọc."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Sửa địa điểm",
+      "registrations": "Đăng ký",
+      "noRegistrations": "Địa điểm này chưa có đăng ký nào.",
+      "manageRegistrations": "Quản lý đăng ký",
+      "validTo": "đến {date}",
+      "status": {
+        "active": "Đang hiệu lực",
+        "expiring": "Sắp hết hạn",
+        "expired": "Đã hết hạn",
+        "not_yet_valid": "Chưa có hiệu lực"
+      }
+    },
+    "inUse": "Công việc đang mở hoặc đăng ký vẫn dùng địa điểm này:",
+    "registeredOffice": "Trụ sở đăng ký",
+    "makeRegistered": "Đặt làm trụ sở đăng ký",
+    "nowRegistered": "{name} hiện là trụ sở đăng ký",
+    "shipsFrom": "Gửi hàng từ"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "Công ty",
+      "company_registration": "Đăng ký",
+      "company_bank_account": "Tài khoản ngân hàng",
+      "membership": "Người dùng",
+      "invitation": "Lời mời",
+      "approval_limits": "Hạn mức phê duyệt",
+      "numbering_series": "Đánh số",
+      "payment_term": "Điều khoản thanh toán",
+      "document_template": "Mẫu tài liệu",
+      "message_template": "Mẫu tin nhắn",
+      "fx_rate": "Tỷ giá",
+      "rule_pack": "Gói quy tắc",
+      "rule_suggestion": "Gợi ý quy tắc",
+      "check_rule": "Kiểm tra tài liệu",
+      "integration": "Tích hợp",
+      "import": "Nhập dữ liệu",
+      "export": "Xuất dữ liệu",
+      "tenant_data_request": "Dữ liệu không gian làm việc",
+      "location": "Địa điểm",
+      "role": "Vai trò",
+      "shipment": "Lô hàng",
+      "party": "Đối tác",
+      "invoice": "Hóa đơn",
+      "document": "Tài liệu"
+    },
+    "intro": "Mọi thay đổi trong không gian làm việc: ai thực hiện (con người, AI hoặc hệ thống), khi nào, và thay đổi gì theo từng trường. Mục nhật ký không thể sửa hay xóa.",
+    "export": "Xuất CSV",
+    "search": "Tìm trong nhật ký",
+    "searchPlaceholder": "Tìm nội dung đã thay đổi",
+    "kind": "Ai",
+    "kinds": {
+      "all": "Tất cả",
+      "human": "Con người",
+      "ai": "AI",
+      "system": "Hệ thống"
+    },
+    "person": "Người",
+    "anyone": "Bất kỳ ai",
+    "record": "Loại bản ghi",
+    "anyRecord": "Bất kỳ bản ghi nào",
+    "clear": "Xóa bộ lọc",
+    "loadedOnly": "Tìm kiếm và bộ lọc Ai chỉ áp dụng cho các mục đã tải. Tải thêm để tìm xa hơn.",
+    "noMatch": "Không có mục nào khớp với bộ lọc này.",
+    "empty": "Chưa có thay đổi nào.",
+    "loadMore": "Tải mục cũ hơn",
+    "someone": "Ai đó",
+    "ai": "AI",
+    "system": "EximFlow",
+    "seeRun": "Xem lượt chạy AI",
+    "changes": "{count, plural, one {# thay đổi} other {# thay đổi}}",
+    "hidden": "Đã thay đổi (ẩn với vai trò của bạn)"
+  },
+  "security": {
+    "intro": "Cách mọi người đăng nhập vào không gian làm việc này, dữ liệu nằm ở đâu, và các thiết bị bạn đang đăng nhập.",
+    "readOnly": "Chỉ chủ sở hữu thay đổi chính sách đăng nhập.",
+    "policy": {
+      "title": "Chính sách đăng nhập",
+      "meta": "Áp dụng cho mọi người trong không gian làm việc này"
+    },
+    "twoFactor": "Yêu cầu đăng nhập hai bước",
+    "twoFactorHelp": "Mọi người xác nhận đăng nhập bằng ứng dụng xác thực hoặc khóa truy cập.",
+    "lockOut": "{count, plural, one {# người chưa} other {# người chưa}} thiết lập đăng nhập hai bước. Họ sẽ được yêu cầu thiết lập trước khi tiếp tục.",
+    "methods": "Cách đăng nhập",
+    "methodsError": "Giữ ít nhất một cách đăng nhập.",
+    "methodNames": {
+      "password": "Email và mật khẩu",
+      "email_code": "Mã qua email",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "Đăng nhập một lần (SAML)"
+    },
+    "sessionLength": "Đăng xuất mọi người sau",
+    "sessionHelp": "Khi không hoạt động. Ngắn hơn thì an toàn hơn trên máy tính dùng chung.",
+    "hours": "{count, plural, one {# giờ} other {# giờ}}",
+    "days": "{count, plural, one {# ngày} other {# ngày}}",
+    "region": "Vùng dữ liệu",
+    "training": "Dùng để huấn luyện mô hình AI",
+    "trainingValue": "Không bao giờ. Dữ liệu của bạn chỉ được dùng để thực hiện công việc của bạn.",
+    "save": "Lưu chính sách",
+    "saved": "Đã lưu chính sách đăng nhập",
+    "conflict": "Có người khác vừa đổi chính sách. Tải lại để xem thay đổi của họ.",
+    "sessions": {
+      "title": "Bạn đang đăng nhập ở đâu",
+      "meta": "Chỉ các thiết bị của bạn",
+      "device": "{device} · {browser}",
+      "thisDevice": "Thiết bị này",
+      "activeNow": "đang hoạt động",
+      "lastActive": "hoạt động lần cuối {when}",
+      "signOut": "Đăng xuất",
+      "signedOut": "Đã đăng xuất khỏi {device}",
+      "signOutOthers": "Đăng xuất ở mọi nơi khác",
+      "allOut": "Đã đăng xuất khỏi các thiết bị khác của bạn",
+      "unknownDevice": "Thiết bị không xác định",
+      "unknownLocation": "Vị trí không xác định",
+      "loadFailed": "Không tải được danh sách nơi bạn đang đăng nhập. Thử lại."
+    },
+    "danger": {
+      "title": "Xóa không gian làm việc",
+      "meta": "Chỉ dành cho chủ sở hữu",
+      "body": "Xóa mọi bản ghi, tệp và tin nhắn sau thời gian chờ 30 ngày. Hãy tải toàn bộ dữ liệu xuất trước nếu bạn có thể cần dữ liệu."
+    },
+    "twoStep": {
+      "on": "Hiện đã yêu cầu đăng nhập hai bước",
+      "off": "Không còn yêu cầu đăng nhập hai bước",
+      "confirmTitle": "Yêu cầu đăng nhập hai bước cho mọi người?",
+      "confirmBody": "Bất kỳ ai chưa thiết lập đăng nhập hai bước sẽ bị đăng xuất ở thao tác tiếp theo và được yêu cầu thiết lập trước khi tiếp tục.",
+      "confirm": "Yêu cầu",
+      "ownFirst": "Hãy thiết lập đăng nhập hai bước cho tài khoản của bạn trước, rồi đăng nhập lại. Bạn không thể yêu cầu điều này khi chính bạn chưa dùng nó."
+    },
+    "readOnlyAdmins": "Chủ sở hữu và quản trị viên thay đổi chính sách đăng nhập.",
+    "sso": "Đăng nhập một lần",
+    "sessionsManagedElsewhere": "Thiết bị và phiên đăng nhập của bạn được quản lý trong cài đặt tài khoản."
+  },
+  "billing": {
+    "intro": "Gói dịch vụ của bạn, mức sử dụng trong kỳ này và hóa đơn thanh toán dịch vụ của bạn.",
+    "currentPlan": "Gói dịch vụ hiện tại",
+    "status": {
+      "trialing": "Dùng thử",
+      "active": "Đang hoạt động",
+      "past_due": "Cần thanh toán",
+      "cancelled": "Đã hủy"
+    },
+    "per": {
+      "month": "mỗi tháng",
+      "year": "mỗi năm"
+    },
+    "renews": "gia hạn {date}",
+    "trial": "{count, plural, =0 {Thời gian dùng thử kết thúc hôm nay} one {Còn # ngày dùng thử} other {Còn # ngày dùng thử}}",
+    "trialBody": "Thêm phương thức thanh toán để không gian làm việc tiếp tục hoạt động sau thời gian dùng thử.",
+    "pastDue": "Lần thanh toán gần nhất chưa thành công",
+    "pastDueBody": "Cập nhật phương thức thanh toán để tránh gián đoạn.",
+    "paymentMethod": "Phương thức thanh toán",
+    "card": "{brand} kết thúc bằng {last4}, hết hạn {expires}",
+    "email": "Email thanh toán",
+    "changePlan": "Tính năng tự quản lý thanh toán sẽ sớm ra mắt.",
+    "usage": "Mức sử dụng trong kỳ này",
+    "period": "từ {from} đến {to}",
+    "seats": "Số ghế",
+    "shipments": "Lô hàng đang hoạt động",
+    "aiRuns": "Lượt chạy AI",
+    "ofIncluded": "{used} / {included}",
+    "extraSeats": "{count, plural, one {# ghế} other {# ghế}} vượt gói dịch vụ của bạn",
+    "aiNote": "Gói dịch vụ của bạn không tính phí theo token.",
+    "invoices": "Hóa đơn thanh toán dịch vụ",
+    "noInvoices": "Chưa có hóa đơn thanh toán dịch vụ nào.",
+    "olderInvoices": "Hiện hóa đơn thanh toán dịch vụ cũ hơn",
+    "downloadInvoice": "Tải hóa đơn thanh toán dịch vụ {number}",
+    "invoiceStatus": {
+      "paid": "Đã thanh toán",
+      "open": "Chưa thanh toán",
+      "void": "Đã hủy"
+    }
+  },
+  "rulePacks": {
+    "intro": "Gói quy tắc quyết định lô hàng cần những tài liệu nào: cho tuyến nào, khi nào, và do ai cung cấp. Sửa bản nháp, thử trên một tuyến, rồi phát hành phiên bản mới; từ đó các lô hàng sẽ dùng phiên bản này.",
+    "readOnly": "Chủ sở hữu và quản trị viên thay đổi gói quy tắc.",
+    "newPack": "Gói quy tắc mới",
+    "create": "Tạo gói",
+    "allPacks": "Mọi gói",
+    "packCount": "{count, plural, one {# gói} other {# gói}}",
+    "suggestionsBadge": "{count} được gợi ý",
+    "tabs": {
+      "label": "Hiện",
+      "packs": "Gói quy tắc",
+      "checks": "Kiểm tra tài liệu"
+    },
+    "origin": {
+      "starter": "Mẫu khởi đầu",
+      "custom": "Tùy chỉnh"
+    },
+    "state": {
+      "draftOnly": "Bản nháp, chưa phát hành",
+      "withDraft": "v{version} + bản nháp",
+      "published": "Đã phát hành v{version}"
+    },
+    "fields": {
+      "name": "Tên",
+      "code": "Mã",
+      "jurisdiction": "Áp dụng tại",
+      "description": "Mô tả"
+    },
+    "placeholders": {
+      "name": "Thực phẩm và nông sản Việt Nam"
+    },
+    "help": {
+      "code": "Ngắn và duy nhất, như vn_agri.",
+      "jurisdiction": "Mã quốc gia, một vùng (EU, GCC, ASEAN, USMCA) hoặc _global."
+    },
+    "errors": {
+      "code": "Dùng chữ cái, chữ số, . _ hoặc - (tối đa 40 ký tự)."
+    },
+    "empty": {
+      "title": "Chưa có gói quy tắc nào",
+      "body": "Bắt đầu với các gói mẫu: tài liệu thương mại cốt lõi, EU, Mỹ, GCC và nhiều hơn nữa. Bạn có thể sửa hoặc tự viết gói riêng.",
+      "install": "Cài gói mẫu",
+      "installed": "Đã cài gói mẫu"
+    },
+    "stages": {
+      "planning": "Lên kế hoạch",
+      "booking": "Đặt chỗ",
+      "docs": "Tài liệu",
+      "customs": "Hải quan",
+      "at_sea": "Trên biển",
+      "arrived": "Đã đến",
+      "payment": "Thanh toán"
+    },
+    "providers": {
+      "seller": "Người bán",
+      "buyer": "Người mua",
+      "supplier": "Nhà cung cấp",
+      "forwarder": "Công ty giao nhận",
+      "carrier": "Hãng vận chuyển",
+      "broker": "Đại lý hải quan",
+      "authority": "Cơ quan nhà nước",
+      "inspection_agency": "Tổ chức giám định",
+      "insurer": "Công ty bảo hiểm",
+      "bank": "Ngân hàng",
+      "us": "Chúng tôi",
+      "exporter": "Nhà xuất khẩu",
+      "importer": "Nhà nhập khẩu"
+    },
+    "levels": {
+      "mandatory": "Bắt buộc",
+      "conditional": "Nếu có"
+    },
+    "sides": {
+      "any": "Bên nào cũng được",
+      "origin": "Bên xuất xứ",
+      "destination": "Bên đến"
+    },
+    "directions": {
+      "export": "Xuất khẩu",
+      "import": "Nhập khẩu"
+    },
+    "modes": {
+      "sea": "Đường biển",
+      "air": "Đường hàng không",
+      "road": "Đường bộ",
+      "rail": "Đường sắt",
+      "multimodal": "Đa phương thức"
+    },
+    "categories": {
+      "chemicals": "Hóa chất",
+      "pharma": "Dược phẩm",
+      "textiles": "Dệt may",
+      "agri": "Nông sản",
+      "food": "Thực phẩm",
+      "engineering": "Cơ khí",
+      "ceramics": "Gốm sứ",
+      "electronics": "Điện tử",
+      "other": "Khác"
+    },
+    "flags": {
+      "dangerous_goods": "Hàng nguy hiểm",
+      "perishable": "Dễ hỏng",
+      "organic": "Hữu cơ",
+      "plant_origin": "Nguồn gốc thực vật",
+      "animal_origin": "Nguồn gốc động vật",
+      "food": "Thực phẩm",
+      "pharma_api": "Hoạt chất dược phẩm (API)",
+      "childrens_product": "Sản phẩm dành cho trẻ em",
+      "metal_scrap": "Phế liệu kim loại",
+      "temperature_controlled": "Kiểm soát nhiệt độ"
+    },
+    "payments": {
+      "advance": "Trả trước",
+      "lc_sight": "L/C trả ngay",
+      "lc_usance": "L/C trả chậm",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "Ghi sổ",
+      "mixed": "Hỗn hợp"
+    },
+    "packing": {
+      "wood": "Gỗ",
+      "non_wood": "Không gỗ",
+      "mixed": "Hỗn hợp"
+    },
+    "tri": {
+      "any": "Không quan trọng",
+      "yes": "Có",
+      "no": "Không"
+    },
+    "editor": {
+      "editingDraft": "Đang sửa bản nháp v{version} · bắt đầu {when}",
+      "publishedMeta": "Đã phát hành v{version} · {when}",
+      "empty": "Chưa có quy tắc nào",
+      "test": "Thử trên một tuyến",
+      "versions": "Phiên bản",
+      "publish": "Phát hành v{version}",
+      "rules": "{count, plural, one {# quy tắc} other {# quy tắc}}",
+      "addRule": "Thêm quy tắc",
+      "noRules": "Chưa có quy tắc nào. Thêm tài liệu đầu tiên mà gói này yêu cầu.",
+      "lead": "{count, plural, one {trước # ngày} other {trước # ngày}}",
+      "dependencies": "Thứ tự tài liệu",
+      "dependenciesMeta": "Một tài liệu có thể chờ dữ liệu của tài liệu khác",
+      "cycle": "Các tài liệu này chờ lẫn nhau: {path}. Hãy xóa một trong các liên kết.",
+      "dependsOn": "{doc} cần {on} trước",
+      "noDependencies": "Chưa đặt thứ tự: các tài liệu có thể chuẩn bị theo bất kỳ thứ tự nào.",
+      "document": "Tài liệu",
+      "needsFirst": "Cần trước",
+      "choose": "Chọn",
+      "addDependency": "Thêm",
+      "ruleSaved": "Đã lưu {name} vào bản nháp",
+      "archiveTitle": "Lưu trữ {name}?",
+      "archiveConfirm": "Lưu trữ gói",
+      "archiveBody": "Các lô hàng sẽ không dùng gói này cho yêu cầu mới nữa. Có thể khôi phục."
+    },
+    "diff": {
+      "none": "Không có thay đổi nào về quy tắc.",
+      "added": "Đã thêm",
+      "changed": "Đã đổi",
+      "removed": "Đã xóa"
+    },
+    "publish": {
+      "title": "Phát hành phiên bản {version}",
+      "body": "Các lô hàng mới và đang mở sẽ dùng phiên bản này từ bây giờ. Tài liệu đã phát hành không thay đổi.",
+      "changes": "Thay đổi kể từ v{from}",
+      "notes": "Đã thay đổi gì và vì sao",
+      "notesPlaceholder": "Việt Nam giờ yêu cầu giấy chứng nhận kiểm dịch thực vật cho pallet gỗ.",
+      "confirm": "Phát hành v{version}",
+      "done": "Đã phát hành {name} v{version}",
+      "conflict": "Có người khác vừa thay đổi gói này. Tải lại rồi phát hành."
+    },
+    "test": {
+      "title": "Thử trên một tuyến",
+      "body": "Chạy phiên bản {version} (bản nháp nếu có) trên tuyến bên dưới, trước khi phát hành bất cứ thứ gì.",
+      "from": "Từ",
+      "to": "Đến",
+      "mode": "Vận chuyển",
+      "incoterm": "Incoterm",
+      "payment": "Thanh toán",
+      "hs": "Mã HS",
+      "flags": "Đặc tính sản phẩm",
+      "wood": "Bao bì gỗ (pallet, thùng gỗ)",
+      "preference": "Yêu cầu xuất xứ ưu đãi",
+      "result": "{count, plural, =0 {Không cần tài liệu nào} one {Cần # tài liệu} other {Cần # tài liệu}}",
+      "none": "Gói này không yêu cầu gì trên tuyến này.",
+      "after": "sau {list}"
+    },
+    "versions": {
+      "title": "Các phiên bản của {name}",
+      "version": "Phiên bản {version}",
+      "published": "Phát hành {date}",
+      "draft": "Bản nháp"
+    },
+    "rule": {
+      "newTitle": "Quy tắc mới",
+      "editTitle": "Sửa {name}",
+      "description": "Khi các điều kiện khớp với một lô hàng, lô hàng đó cần tài liệu này.",
+      "save": "Lưu vào bản nháp",
+      "fields": {
+        "name": "Tên quy tắc",
+        "key": "Khóa",
+        "document": "Tài liệu",
+        "stage": "Cần vào",
+        "provider": "Do ai cung cấp",
+        "level": "Yêu cầu",
+        "side": "Bên nào",
+        "lead": "Thời gian chuẩn bị (ngày)",
+        "active": "Đang bật",
+        "note": "Ghi chú cho nhóm",
+        "source": "Nguồn",
+        "directions": "Chiều",
+        "destCountries": "Đến các quốc gia",
+        "destRegions": "Đến các vùng",
+        "originCountries": "Từ các quốc gia",
+        "originRegions": "Từ các vùng",
+        "hs": "Mã HS bắt đầu bằng",
+        "categories": "Nhóm sản phẩm",
+        "flagsAny": "Sản phẩm là",
+        "incoterms": "Incoterms",
+        "payments": "Phương thức thanh toán",
+        "modes": "Vận chuyển",
+        "packing": "Bao bì",
+        "lc": "Theo thư tín dụng",
+        "preference": "Yêu cầu xuất xứ ưu đãi"
+      },
+      "placeholders": {
+        "name": "Giấy chứng nhận kiểm dịch thực vật cho pallet gỗ đi Việt Nam",
+        "source": "Thông tư 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "Đặt một lần; các phiên bản so sánh quy tắc theo khóa.",
+        "lead": "Cần sẵn sàng trước giai đoạn này bao nhiêu ngày.",
+        "hs": "Tiền tố hoặc khoảng, cách nhau bằng dấu phẩy: 29, 3301, 8501-8504."
+      },
+      "conditions": "Áp dụng khi",
+      "conditionsHelp": "Để trống một trường để khớp với mọi lô hàng.",
+      "chooseDocument": "Chọn một tài liệu",
+      "errors": {
+        "name": "Hãy đặt tên cho quy tắc.",
+        "rule_key": "Dùng chữ cái thường, chữ số, . _ hoặc - (2 đến 100 ký tự); khóa là duy nhất trong một gói.",
+        "document_type_code": "Chọn tài liệu mà quy tắc này yêu cầu.",
+        "needed_by_stage": "Chọn thời điểm cần tài liệu.",
+        "provider": "Chọn bên cung cấp.",
+        "lead_time_days": "Thời gian chuẩn bị từ 0 đến 365 ngày."
+      }
+    },
+    "ai": {
+      "title": "{count, plural, one {# quy tắc được gợi ý} other {# quy tắc được gợi ý}}",
+      "label": "AI gợi ý từ các lô hàng của bạn",
+      "addTo": "Thêm vào",
+      "choosePack": "Chọn một gói",
+      "into": "Vào bản nháp {pack}",
+      "add": "Thêm vào bản nháp",
+      "editFirst": "Sửa trước",
+      "reject": "Từ chối",
+      "accepted": "Đã thêm vào bản nháp {pack}. Phát hành để sử dụng.",
+      "footer": "Chấp nhận sẽ thêm quy tắc vào bản nháp. Các lô hàng không thay đổi cho đến khi ai đó phát hành.",
+      "rejectTitle": "Từ chối gợi ý này?",
+      "rejectBody": "Hãy nêu lý do để AI gợi ý quy tắc tốt hơn lần sau.",
+      "reason": "Lý do",
+      "reasonPlaceholder": "Việt Nam không yêu cầu việc này khi pallet đã xử lý nhiệt và đóng dấu.",
+      "rejectConfirm": "Từ chối gợi ý",
+      "rejected": "Đã từ chối gợi ý"
+    },
+    "checks": {
+      "title": "Kiểm tra tài liệu",
+      "meta": "Kiểm tra tài liệu so sánh những gì giữa các tài liệu của một lô hàng",
+      "lcOnly": "Chỉ L/C",
+      "severity": "Mức độ",
+      "saved": "Đã cập nhật kiểm tra",
+      "toggle": "Dùng {name}",
+      "on": "{name} đang bật",
+      "off": "{name} đang tắt",
+      "severities": {
+        "blocking": "Chặn gửi",
+        "warning": "Cảnh báo",
+        "info": "Chỉ ghi chú"
+      },
+      "operators": {
+        "exact": "phải khớp chính xác",
+        "normalized_text": "phải khớp (không phân biệt hoa thường và khoảng trắng)",
+        "fuzzy_text": "phải gần giống",
+        "numeric_tolerance": "phải khớp trong một dung sai",
+        "as_set": "cùng các mục, không cần đúng thứ tự",
+        "date_order": "các ngày theo đúng thứ tự",
+        "presence": "phải có mặt",
+        "lc_term": "phải theo đúng L/C",
+        "consistency": "phải nhất quán"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {Chưa kết nối gì.} one {# kết nối.} other {# kết nối.}} AI chỉ hoạt động với những gì bạn kết nối ở đây, và không có gì được gửi nếu chưa có người phê duyệt.",
+    "readOnly": "Chủ sở hữu và quản trị viên kết nối dịch vụ.",
+    "categories": {
+      "email": "Email",
+      "messaging": "Nhắn tin",
+      "accounting": "Kế toán",
+      "carriers": "Hãng vận chuyển và theo dõi",
+      "storage": "Tệp"
+    },
+    "states": {
+      "connected": "Đã kết nối",
+      "connecting": "Đang chờ hoàn tất",
+      "needs_attention": "Cần kết nối lại",
+      "not_connected": "Chưa kết nối",
+      "unavailable": "Chưa có sẵn"
+    },
+    "planned": {
+      "quickbooks": "Đưa hóa đơn và thanh toán vào QuickBooks Online.",
+      "xero": "Đưa hóa đơn và thanh toán vào Xero.",
+      "zoho_books": "Đưa hóa đơn và thanh toán vào Zoho Books.",
+      "google_drive": "Lưu tệp lô hàng trong Google Drive của bạn.",
+      "carrier_tracking": "Theo dõi container và tàu trực tiếp từ hãng vận chuyển."
+    },
+    "pendingAccount": "Chưa xác nhận tài khoản",
+    "synced": "đã đồng bộ {when}",
+    "connect": "Kết nối {name}",
+    "finish": "Hoàn tất kết nối",
+    "reconnect": "Kết nối lại",
+    "sync": "Đồng bộ ngay",
+    "syncStarted": "Đã bắt đầu đồng bộ",
+    "disconnect": "Ngắt kết nối",
+    "connected": "Đã kết nối {name}",
+    "notAvailable": "Chưa có sẵn trong không gian làm việc này",
+    "disconnectTitle": "Ngắt kết nối {name}?",
+    "disconnectBody": "Tin nhắn mới sẽ không còn đến và không thể gửi bản nháp từ tài khoản này. Tin nhắn đã có trong EximFlow vẫn giữ nguyên.",
+    "disconnected": "Đã ngắt kết nối {name}",
+    "footer": "Mỗi người kết nối hộp thư riêng của mình; EximFlow chỉ đọc những gì cần để lưu tin nhắn vào giao dịch. Trả lời và theo dõi được soạn sẵn cho bạn và chỉ được gửi sau khi phê duyệt.",
+    "tally": {
+      "company": "Đang ghi vào {company}",
+      "noCompany": "Chưa thiết lập cầu nối",
+      "lastSync": "đồng bộ lần cuối {when}",
+      "failed": "{count, plural, one {# thất bại} other {# thất bại}}",
+      "syncNow": "Đồng bộ ngay",
+      "syncing": "Đã xếp hàng đồng bộ",
+      "open": "Cài đặt Tally"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "Cầu nối đang trực tuyến",
+      "offline": "Cầu nối ngoại tuyến",
+      "never_connected": "Chưa kết nối"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "Chọn một loại tiền tệ.",
+      "street": "Nhập địa chỉ đường phố.",
+      "city": "Nhập thành phố.",
+      "country": "Chọn quốc gia.",
+      "unlocode": "Dùng mã UN/LOCODE của cảng, như INNSA."
+    },
+    "company": {
+      "signatory_fields": "Mỗi người ký cần có tên và chức danh.",
+      "one_default": "Chỉ đánh dấu đúng một người ký là mặc định.",
+      "name": "Nhập tên mà mọi người biết công ty bằng.",
+      "legal_name": "Nhập tên pháp lý như đã đăng ký.",
+      "timezone": "{zone} không phải múi giờ mà chúng tôi biết (dùng tên IANA như Asia/Kolkata).",
+      "fy_month": "Chọn tháng năm tài chính của bạn bắt đầu.",
+      "trade_roles": "Chọn ít nhất một: nhà xuất khẩu, nhà nhập khẩu hoặc thương nhân.",
+      "image_type": "Hãy tải lên ảnh PNG hoặc JPEG.",
+      "image_size": "Ảnh lớn hơn {kb} KB."
+    },
+    "limits": {
+      "owner_threshold": "Thanh toán từ {amount} {currency} trở lên cần chủ sở hữu phê duyệt.",
+      "no_limit": "Chưa đặt hạn mức phê duyệt cho người này hoặc vai trò của họ.",
+      "currency_mismatch": "Hạn mức bằng {limit}; giá trị này bằng {value}.",
+      "over_limit": "Vượt hạn mức {amount} {currency}.",
+      "margin_below": "Biên lợi nhuận {margin}% thấp hơn mức sàn {floor}% của không gian làm việc. Hãy tăng giá hoặc nhờ chủ sở hữu hạ mức sàn.",
+      "owner_row": "Chủ sở hữu phê duyệt không cần hạn mức.",
+      "role_twice": "Mỗi vai trò chỉ đặt một hạn mức ({role} xuất hiện hai lần).",
+      "amount_min": "Nhập số tiền từ 0 trở lên.",
+      "floor_range": "Nhập tỷ lệ phần trăm từ 0 đến 99.99.",
+      "amount_positive": "Nhập số tiền lớn hơn 0."
+    },
+    "bank": {
+      "bic_format": "SWIFT/BIC này không hợp lệ (8 hoặc 11 ký tự: ngân hàng, quốc gia, địa điểm).",
+      "bic_country": "SWIFT/BIC này dành cho {bic}, nhưng tài khoản ở {account}.",
+      "ifsc": "IFSC có 11 ký tự: 4 chữ cái, một số 0, rồi 6 chữ cái hoặc chữ số.",
+      "aba_length": "Mã định tuyến ABA có 9 chữ số.",
+      "aba_check": "Chữ số kiểm tra của mã định tuyến ABA này không khớp.",
+      "account_number": "Số tài khoản có từ 4 đến 34 chữ cái và chữ số.",
+      "iban_start": "IBAN bắt đầu bằng mã quốc gia và hai chữ số kiểm tra",
+      "iban_length": "IBAN của {country} có {length} ký tự",
+      "iban_check": "các chữ số kiểm tra không khớp",
+      "iban_invalid": "IBAN này không hợp lệ: {reason}",
+      "label": "Đặt cho tài khoản một tên bạn dễ nhận ra.",
+      "bank_name": "Nhập tên ngân hàng.",
+      "holder": "Nhập chủ tài khoản đúng như ngân hàng ghi.",
+      "currency": "Chọn tiền tệ của tài khoản.",
+      "country": "Chọn quốc gia của ngân hàng.",
+      "number_or_iban": "Thêm số tài khoản hoặc IBAN."
+    },
+    "rules": {
+      "name": "Đặt tên cho quy tắc.",
+      "key_format": "Dùng chữ cái thường, chữ số, . _ hoặc - (2–100 ký tự).",
+      "key_taken": "Hai quy tắc dùng cùng khóa: {key}.",
+      "document": "Chọn tài liệu mà quy tắc này yêu cầu.",
+      "stage": "Chọn thời điểm cần tài liệu.",
+      "provider": "Chọn bên cung cấp.",
+      "lead_time": "Thời gian chuẩn bị từ 0 đến 365 ngày.",
+      "country_code": "{code} không phải mã quốc gia.",
+      "pack_code": "Mã gói dùng chữ cái, chữ số, . _ hoặc - (tối đa 40 ký tự).",
+      "pack_name": "Đặt tên cho gói.",
+      "jurisdiction": "Chọn một quốc gia, một vùng (EU, GCC, ASEAN, USMCA) hoặc Toàn cầu.",
+      "summary": {
+        "every": "Mọi lô hàng",
+        "export": "Xuất khẩu",
+        "import": "Nhập khẩu",
+        "from": "Từ {list}",
+        "to": "Đến {list}",
+        "not": "không phải {list}",
+        "by": "do {list}",
+        "packing": "bao bì {list}",
+        "lc": "theo L/C",
+        "no_lc": "không L/C",
+        "preference": "có yêu cầu xuất xứ ưu đãi",
+        "no_preference": "không yêu cầu xuất xứ ưu đãi"
+      }
+    },
+    "messages": {
+      "name": "Đặt tên cho mẫu.",
+      "body": "Viết nội dung tin nhắn.",
+      "unknown": "Các trường gộp này không tồn tại: {fields}.",
+      "subject_email": "Chỉ mẫu email mới có tiêu đề.",
+      "wa_name": "Dùng đúng tên mẫu đã được phê duyệt: chữ cái thường, chữ số và _.",
+      "wa_language": "Nhập cả ngôn ngữ của mẫu WhatsApp.",
+      "wa_param": "{field} không phải là trường gộp."
+    },
+    "fx": {
+      "jump": "Con số này lệch {pct}% so với tỷ giá ngày {date} ({rate}). Kiểm tra lại số trước khi lưu.",
+      "base": "Chọn loại tiền tệ bạn quy đổi từ.",
+      "quote": "Chọn loại tiền tệ bạn quy đổi sang.",
+      "same": "Chọn hai loại tiền tệ khác nhau.",
+      "rate": "Nhập tỷ giá, ví dụ 83.33.",
+      "rate_positive": "Tỷ giá {pair} phải lớn hơn 0.",
+      "date": "Chọn ngày mà tỷ giá áp dụng.",
+      "date_format": "Ghi ngày theo dạng YYYY-MM-DD."
+    },
+    "numbering": {
+      "too_short": "Mẫu cần ít nhất 6 ký tự, như EXP-'{seq:4}'.",
+      "too_long": "Giữ mẫu dưới 80 ký tự.",
+      "unknown": "Không xác định trường thay thế: {tokens}.",
+      "one_seq": "Mẫu cần đúng một trường '{seq:N}'.",
+      "width": "Đặt độ rộng của dãy số từ 1 đến 9, như '{seq:4}'.",
+      "braces": "Dấu ngoặc nhọn chỉ được dùng quanh các trường thay thế.",
+      "lowers": "Các số {from} đến {to} có thể đã được dùng. Hạ bộ đếm có thể tạo tham chiếu trùng."
+    },
+    "locations": {
+      "name": "Đặt tên cho địa điểm.",
+      "code": "Đặt mã ngắn cho địa điểm.",
+      "kind": "Chọn loại địa điểm này.",
+      "phone": "Dùng định dạng quốc tế, như +912255500100.",
+      "email": "Nhập địa chỉ email hợp lệ.",
+      "timezone": "Chọn múi giờ.",
+      "gstin_state": "GSTIN này đăng ký ở {state}, nhưng địa điểm ở {region}."
+    },
+    "users": {
+      "make_owner": "Chỉ chủ sở hữu mới có thể đặt ai đó làm chủ sở hữu.",
+      "change_owner": "Chỉ chủ sở hữu mới có thể đổi một chủ sở hữu khác.",
+      "last_owner": "Một không gian làm việc cần ít nhất một chủ sở hữu.",
+      "remove_self": "Bạn không thể tự xóa mình. Hãy nhờ chủ sở hữu hoặc quản trị viên khác.",
+      "remove_owner": "Chỉ chủ sở hữu mới có thể xóa một chủ sở hữu khác.",
+      "invite_owner": "Chỉ chủ sở hữu mới có thể mời một chủ sở hữu khác.",
+      "already_member": "{email} đã là thành viên của không gian làm việc này.",
+      "invitation_open": "{email} đã có một lời mời đang mở."
+    },
+    "templates": {
+      "empty": "Mẫu đang trống.",
+      "too_long": "Mẫu quá dài (tối đa 200.000 ký tự).",
+      "placeholder_open": "Trường thay thế '{{' chưa được đóng '}}'.",
+      "tag_open": "Thẻ '{%' chưa được đóng '%}'.",
+      "tag_mismatch": "'{%' {tag} '%}' không khớp với '{%' {want} '%}' đang mở.",
+      "tag_unclosed": "'{%' {tag} '%}' chưa bao giờ được đóng.",
+      "letterhead_long": "Dòng {line} dài hơn 300 ký tự."
+    },
+    "onboarding": {
+      "product": "Chọn những gì bạn gửi đi.",
+      "destination": "Chọn nơi hàng đến.",
+      "hs": "Chương hoặc nhóm HS có từ 2 đến 8 chữ số."
+    },
+    "registrations": {
+      "required": "Nhập {name}.",
+      "format": "{name} này có vẻ không đúng: {hint}.",
+      "prefix": "{prefix} không phải tiền tố hợp lệ của {name}.",
+      "checksum_warn": "Chữ số kiểm tra của {name} không khớp; hãy đối chiếu với giấy chứng nhận.",
+      "checksum": "Ký tự kiểm tra của {name} này không khớp. Kiểm tra lỗi gõ phím.",
+      "type": "Chọn loại đăng ký này.",
+      "number": "Nhập số như trên giấy chứng nhận.",
+      "expiry": "{name} có ngày hết hạn: hãy thêm ngày hết hạn.",
+      "dates": "Ngày hết hạn không thể trước ngày bắt đầu."
+    }
+  },
+  "language": {
+    "machineTranslated": "Dịch bằng máy — đang được rà soát"
+  },
+  "retention": {
+    "title": "Lưu giữ sau khi xóa",
+    "meta": "Các bản ghi pháp luật yêu cầu chúng tôi giữ, và giữ đến khi nào",
+    "empty": "Không giữ gì: không có bản ghi theo luật định.",
+    "count": "{count, plural, one {# bản ghi} other {# bản ghi}}",
+    "until": "giữ đến {date}",
+    "defaultBasis": "Mặc định của EximFlow: {years} năm",
+    "startAssumed": "đã giả định ngày bắt đầu"
+  },
+  "residency": {
+    "title": "Vùng dữ liệu",
+    "meta": "Không gian làm việc của bạn được lưu trữ tại {region}",
+    "metaNone": "Nơi lưu trữ dữ liệu của bạn",
+    "empty": "Chưa có pháp nhân nào.",
+    "entity": "Pháp nhân tại {country}",
+    "suggested": "Các vùng gợi ý: {regions}",
+    "noSuggestion": "Không có vùng nào được gợi ý cho quốc gia này.",
+    "mismatch": "Không gian làm việc của bạn được lưu trữ tại {region}, không nằm trong vùng được gợi ý ({regions}). Hãy kiểm tra xem quy định địa phương có cần một vùng khác không.",
+    "noRules": "Không có quy định lưu trú nào áp dụng.",
+    "toVerify": "Quy định cần xác minh",
+    "duty": "Nghĩa vụ của bạn với tư cách bên kiểm soát dữ liệu:",
+    "source": "Nguồn {n}"
+  },
+  "signing": {
+    "title": "Chứng chỉ ký số",
+    "help": "Tệp PKCS#12 (.p12 hoặc .pfx) chứa khóa và chứng chỉ của người ký này. Tài liệu được chốt bằng “Ký số” sẽ được ký bằng chứng chỉ này.",
+    "none": "Chưa có chứng chỉ ký số",
+    "loading": "Đang tải chứng chỉ ký số…",
+    "subject": "Chủ thể",
+    "issuer": "Đơn vị cấp",
+    "validity": "Hiệu lực",
+    "validRange": "từ {from} đến {to}",
+    "fingerprint": "Dấu vân tay SHA-256",
+    "serial": "Số serial",
+    "uploadedOn": "Đã tải lên {date}",
+    "valid": "Còn hiệu lực",
+    "expired": "Đã hết hạn",
+    "file": "Tệp chứng chỉ",
+    "fileHint": "PKCS#12 (.p12 hoặc .pfx)",
+    "chosen": "Đã chọn: {name}",
+    "password": "Mật khẩu chứng chỉ",
+    "passwordHint": "Chỉ dùng một lần để mở tệp. EximFlow không lưu mật khẩu này.",
+    "upload": "Tải chứng chỉ lên",
+    "replace": "Thay chứng chỉ",
+    "remove": "Xóa",
+    "removeLabel": "Xóa chứng chỉ ký số của {name}",
+    "removeTitle": "Xóa chứng chỉ ký số của {name}?",
+    "removeBody": "Tài liệu không còn được ký bằng chứng chỉ này nữa. Chứng chỉ được lưu trữ, không bị xóa.",
+    "removeConfirm": "Xóa chứng chỉ",
+    "removed": "Đã xóa chứng chỉ ký số",
+    "saved": "Đã lưu chứng chỉ ký số",
+    "readOnly": "Chỉ những người quản lý cài đặt mới thay đổi được chứng chỉ ký số.",
+    "noAccess": "Bạn không có quyền truy cập chứng chỉ ký số.",
+    "saveFirst": "Hãy lưu người ký này trước, rồi thêm chứng chỉ ký số.",
+    "errors": {
+      "fileRequired": "Chọn tệp .p12 hoặc .pfx.",
+      "fileType": "Chọn tệp PKCS#12 (.p12 hoặc .pfx).",
+      "certificate_invalid": "Không mở được chứng chỉ này - kiểm tra tệp và mật khẩu",
+      "certificate_expired": "Chứng chỉ này đã hết hạn. Tải lên chứng chỉ còn hiệu lực.",
+      "not_signatory": "Chỉ người ký này hoặc chủ sở hữu mới có thể ký thay họ.",
+      "sign_requires_final": "Chỉ tài liệu đã chốt mới có thể ký.",
+      "no_certificate": "Người ký này chưa có chứng chỉ ký số."
+    },
+    "summary": "Chứng chỉ ký số: {holder} · còn hiệu lực đến {date}",
+    "unavailable": "Chứng chỉ ký số không khả dụng"
+  },
+  "holidays": {
+    "intro": "Thời hạn, ngày đến hạn và kiểm tra hóa đơn đều tính theo ngày làm việc. Thêm một ngày nghỉ đã được công bố, hoặc đánh dấu một ngày cảng của bạn vẫn làm việc. Thay đổi có hiệu lực từ bây giờ và được lưu trong nhật ký kiểm tra.",
+    "readOnly": "Chủ sở hữu và quản trị viên thay đổi ngày nghỉ.",
+    "country": "Quốc gia",
+    "year": "Năm",
+    "noCountries": "Không gian làm việc của bạn chưa có quốc gia nào. Hãy chọn quốc gia sở tại trong Công ty trước.",
+    "noCalendar": {
+      "title": "Chưa có lịch nghỉ cho {country}",
+      "body": "Chỉ thứ Bảy và Chủ nhật được tính là ngày không làm việc cho đến khi bạn thêm ngày nghỉ. Hãy thêm những ngày cảng hoặc văn phòng của bạn đóng cửa."
+    },
+    "listTitle": "Ngày nghỉ ở {country}, {year}",
+    "count": "{count, plural, one {# ngày nghỉ} other {# ngày nghỉ}}",
+    "list": "Ngày nghỉ",
+    "empty": {
+      "title": "Chưa có ngày nghỉ nào được liệt kê",
+      "body": "Chưa có gì được liệt kê cho quốc gia và năm này. Thêm một ngày nghỉ nếu đã có thông báo."
+    },
+    "add": "Thêm ngày nghỉ",
+    "remove": "Xóa",
+    "removeAria": "Xóa {name} vào {day}",
+    "undo": "Hoàn tác",
+    "undoAria": "Hoàn tác thay đổi cho {name} vào {day}",
+    "restore": "Khôi phục",
+    "restoreAria": "Khôi phục {name} vào {day}",
+    "source": {
+      "library": "Thư viện",
+      "workspace": "Không gian làm việc của bạn",
+      "removed": "Đã được không gian làm việc của bạn gỡ bỏ"
+    },
+    "added": "Đã thêm {day} làm ngày nghỉ",
+    "removed": "Đã xóa {name} khỏi lịch",
+    "undone": "{day} đã trở về cài đặt mặc định của thư viện",
+    "undoTitle": "Hoàn tác thay đổi này cho {name}?",
+    "undoBody": "Ngày này trở về lịch thư viện. Các thời hạn đang dùng ngày này sẽ được tính lại.",
+    "undoConfirm": "Hoàn tác thay đổi",
+    "restoreTitle": "Khôi phục {name}?",
+    "restoreBody": "Ngày này lại được tính là ngày nghỉ. Các thời hạn đang dùng ngày này sẽ được tính lại.",
+    "restoreConfirm": "Khôi phục ngày nghỉ",
+    "dialog": {
+      "addTitle": "Thêm ngày nghỉ",
+      "addBody": "Cho {country}. Thêm một ngày nghỉ đã được công bố hoặc một ngày mà thư viện chưa biết.",
+      "addConfirm": "Thêm ngày nghỉ",
+      "removeTitle": "Làm việc vào {name}",
+      "removeBody": "{day} sẽ không còn được tính là ngày nghỉ đối với không gian làm việc của bạn. Lý do được lưu trong nhật ký kiểm tra.",
+      "removeConfirm": "Xóa khỏi lịch",
+      "day": "Ngày",
+      "nameReason": "Tên và lý do",
+      "nameReasonHint": "Ví dụ: Lễ Eid al-Fitr (đã công bố)",
+      "reason": "Lý do",
+      "reasonHint": "Ví dụ: cảng làm việc vào ngày này"
+    },
+    "errors": {
+      "dayRequired": "Chọn một ngày.",
+      "dayYear": "Chọn một ngày trong năm {year}.",
+      "reasonRequired": "Nhập lý do: lý do được lưu trong nhật ký kiểm tra.",
+      "exists": "Không gian làm việc của bạn đã có một thay đổi cho ngày này. Hãy hoàn tác trước."
+    },
+    "calc": {
+      "title": "Ngày làm việc tính từ một ngày",
+      "intro": "Tính từ một ngày ở {country}, bỏ qua cuối tuần và ngày nghỉ.",
+      "from": "Từ",
+      "days": "Số ngày làm việc",
+      "go": "Tính",
+      "result": "{days, plural, one {# ngày làm việc} other {# ngày làm việc}} sau {from} là {date}",
+      "weekendsOnly": "Quốc gia này chưa có lịch nghỉ, nên chỉ bỏ qua thứ Bảy và Chủ nhật.",
+      "failed": "Chúng tôi không tính được. Thử lại."
+    },
+    "reasonLine": "Lý do: {reason}"
+  },
+  "eInvoicing": {
+    "title": "Hóa đơn điện tử",
+    "intro": "Cho biết các chương trình hóa đơn điện tử nào ở quốc gia của từng pháp nhân áp dụng cho pháp nhân đó, và từ khi nào. Kiểm tra hóa đơn và thời hạn sẽ dùng câu trả lời của bạn.",
+    "readOnly": "Chủ sở hữu và quản trị viên thay đổi câu trả lời về hóa đơn điện tử.",
+    "noAccess": "Bạn cần quyền truy cập cài đặt không gian làm việc để xem hóa đơn điện tử.",
+    "noEntities": "Chưa có pháp nhân nào.",
+    "noSchemes": "Chưa có chương trình hóa đơn điện tử nào cho {country}.",
+    "list": "Các chương trình hóa đơn điện tử của {name}",
+    "issuedThrough": "Phát hành qua {name}",
+    "phases": "Các giai đoạn của {name}",
+    "phase": "Từ {date}: {scope}",
+    "phaseWithThreshold": "Từ {date}: {scope} (ngưỡng {amount})",
+    "unansweredHint": "Chưa trả lời: kiểm tra hóa đơn không thể xác định chương trình này có áp dụng hay không.",
+    "choice": "Pháp nhân này có thuộc phạm vi của {name} không?",
+    "state": {
+      "in": "Thuộc phạm vi",
+      "inSince": "Thuộc phạm vi từ {date}",
+      "out": "Không thuộc phạm vi",
+      "unanswered": "Chưa trả lời"
+    },
+    "since": "Thuộc phạm vi từ",
+    "basis": "Căn cứ",
+    "basisHint": "Vì sao áp dụng, ví dụ doanh thu vượt ngưỡng.",
+    "basisLine": "Căn cứ: {basis}",
+    "save": "Lưu",
+    "saved": "Đã lưu {name}",
+    "sinceRequired": "Nhập ngày pháp nhân này bắt đầu thuộc phạm vi."
+  },
+  "drives": {
+    "empty": "Chưa có ổ đám mây nào khả dụng cho không gian làm việc này.",
+    "cancel": "Hủy",
+    "states": {
+      "connected": "Đã kết nối",
+      "connecting": "Đang chờ hoàn tất",
+      "needs_attention": "Cần kết nối lại",
+      "not_connected": "Chưa kết nối",
+      "unavailable": "Chưa có sẵn"
+    },
+    "tileHelp": "Lưu tài liệu đã chốt của lô hàng vào {name}, và chọn tệp từ đó khi tải lên.",
+    "connect": "Kết nối {name}",
+    "openAgain": "Bắt đầu đăng nhập lại",
+    "reconnect": "Kết nối lại",
+    "finishHint": "Hoàn tất đăng nhập vào {name} trong tab mới. Trang này sẽ tự cập nhật.",
+    "reconnectHint": "{name} đã ngừng phản hồi. Kết nối lại để tiếp tục lưu tài liệu.",
+    "folder": "Thư mục: {folder}",
+    "noFolder": "Chưa chọn thư mục",
+    "chooseFolder": "Chọn thư mục",
+    "changeFolder": "Đổi",
+    "folderSet": "Đã đặt thư mục lô hàng là {folder}",
+    "disconnect": "Ngắt kết nối",
+    "disconnectTitle": "Ngắt kết nối {name}?",
+    "disconnectBody": "EximFlow sẽ ngừng lưu tài liệu vào {name}. Các tệp đã có trên ổ đĩa vẫn ở nguyên vị trí.",
+    "disconnected": "Đã ngắt kết nối {name}",
+    "folderDialog": {
+      "title": "Chọn thư mục {name} cho lô hàng",
+      "description": "Mỗi lô hàng được lưu trong thư mục riêng bên trong: thư mục / năm / mã lô hàng.",
+      "use": "Dùng “{folder}”",
+      "useNone": "Chọn một thư mục"
+    },
+    "browser": {
+      "top": "Ổ đĩa",
+      "path": "Đường dẫn thư mục",
+      "emptyFolders": "Không có thư mục nào ở đây.",
+      "emptyFiles": "Chưa có gì ở đây.",
+      "more": "Tải thêm"
+    },
+    "save": {
+      "title": "Ổ đĩa đám mây",
+      "description": "Tài liệu đã chốt của lô hàng này, được lưu vào ổ đĩa riêng của bạn.",
+      "action": "Lưu vào ổ đĩa",
+      "none": "Chưa lưu gì vào ổ đĩa.",
+      "openIntegrations": "Mở tích hợp",
+      "openApprovals": "Mở phê duyệt",
+      "waiting": "Đang chờ phê duyệt",
+      "waitingToast": "Đang chờ phê duyệt trước khi lưu bất cứ thứ gì",
+      "startedToast": "Đang lưu vào ổ đĩa của bạn",
+      "scheduled": "Đang lưu vào {provider}",
+      "saved": "Đã lưu vào {provider} · đồng bộ {when}",
+      "keep": "Giữ đồng bộ",
+      "keepHint": "Tự động lưu tài liệu đã chốt mới của lô hàng này.",
+      "keepOn": "Đang giữ đồng bộ",
+      "keepOff": "Đã tắt đồng bộ",
+      "failed": "{count, plural, one {# tài liệu} other {# tài liệu}} không lưu được",
+      "dialogTitle": "Lưu tài liệu vào ổ đĩa của bạn",
+      "dialogDescription": "Chỉ lưu tài liệu đã chốt. Không có gì trên ổ đĩa bị thay đổi hay xóa.",
+      "drive": "Ổ đĩa",
+      "where": "Tài liệu được lưu vào {provider}: {folder} / năm / mã lô hàng.",
+      "rootMissing": "Hãy chọn thư mục cho lô hàng trong Tích hợp trước.",
+      "submit": "Lưu",
+      "approvalNote": "Lần lưu đầu tiên của một lô hàng cần phê duyệt.",
+      "again": "Lưu lại",
+      "nothingToSave": "Chưa có tài liệu đã chốt nào để lưu.",
+      "upToDateToast": "Mọi tài liệu đã chốt đều đã có trong ổ đĩa của bạn.",
+      "staleToast": "Cài đặt này đã được thay đổi ở nơi khác. Tab hiện hiển thị cài đặt mới nhất.",
+      "notConnected": "Ổ đĩa này không còn được kết nối. Hãy kết nối lại trong Tích hợp, rồi lưu lô hàng này một lần nữa.",
+      "disconnectedNote": "Đã lưu vào {provider} · ổ đĩa đó đã bị ngắt kết nối"
+    },
+    "picker": {
+      "none": "Chưa kết nối ổ đĩa nào.",
+      "error": "Chúng tôi không tải được ổ đĩa của bạn. Thử lại.",
+      "hint": "Chọn một tệp. Chỉ tệp được sao chép vào EximFlow; ổ đĩa không bị thay đổi."
+    },
+    "continue": "Tiếp tục tới {name}"
+  },
+  "leadSources": {
+    "title": "Nguồn khách hàng tiềm năng",
+    "intro": "Kết nối biểu mẫu trên trang web hoặc sàn thương mại như IndiaMART. Mỗi khách hàng tiềm năng đến dưới dạng yêu cầu được gắn nguồn. Thông tin khách chưa được xác minh cho đến khi một thành viên chọn người mua.",
+    "create": "Thêm nguồn khách hàng tiềm năng",
+    "showArchived": "Hiện đã lưu trữ",
+    "tableLabel": "Nguồn khách hàng tiềm năng",
+    "col": {
+      "name": "Tên",
+      "kind": "Nguồn",
+      "status": "Trạng thái",
+      "lastLead": "Khách hàng tiềm năng gần nhất"
+    },
+    "kind": {
+      "website": "Trang web",
+      "marketplace": "Sàn thương mại",
+      "other": "Khác"
+    },
+    "marketplaceName": "Sàn thương mại · {name}",
+    "state": {
+      "active": "Đang hoạt động",
+      "disabled": "Đã tắt",
+      "archived": "Đã lưu trữ"
+    },
+    "values": {
+      "never": "Chưa có khách hàng tiềm năng",
+      "unassigned": "Chưa giao"
+    },
+    "empty": {
+      "title": "Chưa có nguồn khách hàng tiềm năng nào",
+      "body": "Thêm biểu mẫu trên trang web hoặc một sàn thương mại; khách hàng tiềm năng của nó sẽ hiện thành yêu cầu."
+    },
+    "actions": {
+      "details": "Chi tiết",
+      "edit": "Sửa",
+      "enable": "Bật",
+      "disable": "Tắt",
+      "rotate": "Xoay bí mật",
+      "archive": "Lưu trữ"
+    },
+    "form": {
+      "createTitle": "Thêm nguồn khách hàng tiềm năng",
+      "editTitle": "Sửa nguồn khách hàng tiềm năng",
+      "createBody": "Đặt tên cho nguồn, chọn cách xác minh khách hàng tiềm năng là thật và cho biết các trường nào chúng tôi nên đọc.",
+      "name": "Tên",
+      "namePlaceholder": "Biểu mẫu liên hệ trên trang web",
+      "kind": "Loại",
+      "marketplace": "Tên sàn thương mại",
+      "marketplaceHelp": "Một mã ngắn viết thường, ví dụ indiamart hoặc alibaba.",
+      "authMode": "Cách kiểm tra khách hàng tiềm năng",
+      "auth": {
+        "hmac": "Có chữ ký (khuyến nghị)",
+        "token": "Mã thông báo trong URL (yếu hơn)"
+      },
+      "authHelp": "Nguồn có chữ ký gửi một chữ ký được tạo bằng một bí mật chỉ bạn và nguồn biết.",
+      "tokenWarning": "Bảo mật yếu hơn: bất kỳ ai biết URL tiếp nhận đều có thể gửi khách hàng tiềm năng. Chỉ dùng khi nguồn không thể ký yêu cầu, và lưu trữ nguồn nếu URL bị lộ.",
+      "preset": "Bắt đầu từ",
+      "presets": {
+        "generic": "Biểu mẫu thông thường",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Điền sẵn ánh xạ trường bên dưới. Bạn vẫn có thể đổi mọi khóa.",
+      "mapTitle": "Ánh xạ trường",
+      "mapHelp": "Với mỗi trường của chúng tôi, nhập khóa mà nguồn gửi nó. Để trống một trường để bỏ qua.",
+      "theirKey": "Khóa của họ",
+      "keyPlaceholder": "Chưa ánh xạ",
+      "ownerHelp": "Yêu cầu mới từ nguồn này được giao cho người này.",
+      "enabled": "Nhận khách hàng tiềm năng từ nguồn này",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "submitCreate": "Thêm nguồn",
+      "conflict": "Có người đã đổi nguồn này khi bạn đang sửa. Tải lại để xem thay đổi của họ.",
+      "reload": "Tải lại"
+    },
+    "field": {
+      "contact_name": "Tên người liên hệ",
+      "company": "Công ty",
+      "email": "Email",
+      "phone": "Điện thoại",
+      "country": "Quốc gia",
+      "message": "Nội dung",
+      "product": "Sản phẩm",
+      "quantity": "Số lượng",
+      "source_ref": "Mã tham chiếu"
+    },
+    "issues": {
+      "name_required": "Nhập tên cho nguồn này.",
+      "name_long": "Dùng tối đa {max} ký tự.",
+      "marketplace_format": "Dùng chữ cái thường, chữ số, dấu gạch ngang và gạch dưới, tối đa {max} ký tự.",
+      "map_empty": "Ánh xạ ít nhất một trường.",
+      "key_long": "Khóa tối đa {max} ký tự."
+    },
+    "detail": {
+      "facts": "Thông tin về nguồn khách hàng tiềm năng này",
+      "intakeUrl": "URL tiếp nhận",
+      "intakeHelp": "Biểu mẫu hoặc sàn của bạn gửi mỗi khách hàng tiềm năng tới địa chỉ này.",
+      "copy": "Sao chép URL",
+      "authMode": "Kiểm tra bằng",
+      "owner": "Người phụ trách mặc định",
+      "lastLead": "Khách hàng tiềm năng gần nhất",
+      "created": "Đã thêm",
+      "mapping": "Ánh xạ trường",
+      "ours": "Trường của chúng tôi",
+      "theirs": "Khóa của họ",
+      "secretNote": "Bí mật ký sẽ không hiện lại. Xoay bí mật để nhận bí mật mới.",
+      "tokenNote": "Nguồn này được kiểm tra bằng mã thông báo trong URL, nên không có bí mật ký."
+    },
+    "secret": {
+      "createdTitle": "Đã thêm nguồn khách hàng tiềm năng",
+      "rotatedTitle": "Bí mật ký mới",
+      "warning": "Hãy sao chép bí mật ngay. Nó chỉ hiện một lần và không thể khôi phục; nếu bạn làm mất, hãy xoay bí mật.",
+      "label": "Bí mật ký",
+      "urlLabel": "URL tiếp nhận",
+      "copy": "Sao chép",
+      "copyUrl": "Sao chép URL",
+      "copyFailed": "Không sao chép được. Chọn văn bản và sao chép thủ công.",
+      "done": "Tôi đã lưu lại",
+      "howTo": "Ký mỗi yêu cầu: gửi tiêu đề X-EximFlow-Signature với giá trị sha256= theo sau là HMAC-SHA256 của nội dung yêu cầu gốc, khóa bằng bí mật này.",
+      "tokenOnly": "Nguồn này được kiểm tra bằng mã thông báo trong URL, nên không có bí mật ký cần giữ. Hãy giữ URL riêng tư."
+    },
+    "rotate": {
+      "title": "Xoay bí mật ký?",
+      "body": "Một bí mật mới được tạo và bí mật cũ ngừng hoạt động ngay. Cập nhật ở nơi nguồn ký yêu cầu.",
+      "confirm": "Xoay bí mật"
+    },
+    "archive": {
+      "title": "Lưu trữ nguồn khách hàng tiềm năng này?",
+      "body": "URL tiếp nhận sẽ ngừng phản hồi. Yêu cầu đã tạo từ nguồn này vẫn giữ nguyên.",
+      "confirm": "Lưu trữ"
+    },
+    "toast": {
+      "copied": "Đã sao chép",
+      "saved": "Đã lưu",
+      "enabled": "Đã bật nguồn khách hàng tiềm năng",
+      "disabled": "Đã tắt nguồn khách hàng tiềm năng",
+      "archived": "Đã lưu trữ nguồn khách hàng tiềm năng"
+    }
+  },
+  "credits": {
+    "intro": "Tín dụng AI của không gian làm việc này: còn bao nhiêu, đã dùng ra sao và cách xin thêm.",
+    "earlyAccess": "Miễn phí trong thời gian truy cập sớm",
+    "amount": "{count, plural, one {{value} tín dụng} other {{value} tín dụng}}",
+    "balance": {
+      "title": "Số dư",
+      "left": "Còn {amount}",
+      "cycle": "trong tổng {amount} tháng này · đặt lại vào {date}"
+    },
+    "state": {
+      "ok": "Còn nhiều",
+      "low": "Sắp hết",
+      "exhausted": "Đã hết: AI tạm dừng cho đến khi có thêm tín dụng. Bạn vẫn có thể làm việc thủ công.",
+      "exhaustedContinues": "Đã hết: AI vẫn chạy nhưng phần dùng thêm không được chi trả. Hãy xin thêm tín dụng để chi trả.",
+      "notMetered": "Tín dụng chưa được bật cho không gian làm việc này."
+    },
+    "request": {
+      "button": "Xin thêm tín dụng",
+      "waiting": "Yêu cầu {reference} đang chờ xem xét"
+    },
+    "usage": {
+      "title": "Mức sử dụng tháng này",
+      "used": "Đã dùng {amount}",
+      "byFeature": "Theo tính năng",
+      "byMeter": "Theo bộ đếm",
+      "share": "{percent} mức sử dụng",
+      "colMeter": "Bộ đếm",
+      "colUsed": "Đã dùng",
+      "colCredits": "Tín dụng",
+      "empty": "Tháng này chưa dùng AI.",
+      "unfunded": "{amount} chưa được chi trả"
+    },
+    "rates": {
+      "title": "Cách tính tín dụng",
+      "body": "Mỗi việc AI làm tiêu tốn tín dụng theo các mức giá này.",
+      "perUnit": {
+        "page": "{amount} mỗi trang",
+        "message": "{amount} mỗi tin nhắn",
+        "draft": "{amount} mỗi bản nháp",
+        "action": "{amount} mỗi thao tác",
+        "question": "{amount} mỗi câu hỏi",
+        "minute": "{amount} mỗi phút",
+        "record_month": "{amount} mỗi bản ghi mỗi tháng",
+        "call": "{amount} mỗi lượt gọi",
+        "container_month": "{amount} mỗi container mỗi tháng"
+      }
+    },
+    "history": {
+      "title": "Lịch sử",
+      "label": "Lịch sử tín dụng",
+      "colDate": "Ngày",
+      "colWhat": "Nội dung",
+      "colChange": "Thay đổi",
+      "colBalance": "Số dư sau đó",
+      "empty": "Chưa có thay đổi tín dụng nào.",
+      "loadMore": "Tải thêm"
+    },
+    "dialog": {
+      "title": "Xin thêm tín dụng",
+      "body": "Hãy cho đội ngũ EximFlow biết bạn cần tín dụng để làm gì. Đội ngũ xem xét từng yêu cầu và gửi email cho bạn.",
+      "reason": "Bạn cần tín dụng để làm gì?",
+      "send": "Gửi yêu cầu",
+      "cancel": "Hủy",
+      "sent": "Đã gửi yêu cầu. Đội ngũ EximFlow sẽ xem xét và gửi email cho bạn.",
+      "open": "Bạn đã có một yêu cầu đang chờ xem xét.",
+      "notEnabled": "Tín dụng chưa được bật cho không gian làm việc này.",
+      "required": "Hãy cho chúng tôi biết bạn cần tín dụng để làm gì."
+    }
+  }
+}

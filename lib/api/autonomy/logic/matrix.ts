@@ -1,5 +1,5 @@
 /**
- * The autonomy matrix (plan §6.8): action types × recipient classes, each cell the current level, who set it
+ * The autonomy matrix (plan §6.8): action types × recipient classes, each cell the current level, when it changed
  * and when, its gate and any earned-autonomy proposal. Built from `GET /automations` (policies per automation)
  * and, when loaded, the readiness rows.
  */
@@ -26,7 +26,6 @@ export interface MatrixCell {
   gateResult: GateResult | null;
   /** The latest change. */
   updated_at: string | null;
-  updated_by_name: string | null;
   /** A pending earned-autonomy proposal on any of its policies. */
   suggestion: { direction: string; to_level: AutonomyLevel; message: string; policy_id: string } | null;
   demoted_at: string | null;
@@ -79,7 +78,6 @@ export function buildMatrix(automations: readonly AutomationRead[], readiness: r
         gate,
         gateResult: gate && ev ? evaluateGate(gate, ev) : null,
         updated_at: latest?.updated_at ?? null,
-        updated_by_name: latest?.updated_by_name ?? null,
         suggestion: withSuggestion?.suggestion ? { ...withSuggestion.suggestion, policy_id: withSuggestion.id } : null,
         demoted_at: own.map((p) => p.demoted_at ?? null).find(Boolean) ?? null,
       };

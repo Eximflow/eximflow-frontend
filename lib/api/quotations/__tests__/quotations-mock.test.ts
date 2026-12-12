@@ -5,8 +5,11 @@ import { setTokenSource } from "@/lib/auth/token";
 import { MOCK_WORKSPACE, sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock, salesDb } from "@/lib/api/sales/mock/db";
 import { applyDraft, requestAiDraft } from "@/lib/api/sales/ai-drafts";
-import { quotationsApi } from "../mock";
+import { forgetQueuedContacts, quotationsApi } from "../mock";
+import { MessageStillQueuedError } from "../http";
 import { takeSalesOutboxItem } from "@/lib/api/sales/outbox";
+import { ATTACHMENT_KEYS } from "@/lib/api/documents/__tests__/attachment-keys";
+import { listGenerated } from "@/lib/api/documents/mock/state";
 
 const Q = (n: number) => sid("q", n);
 
@@ -94,8 +97,28 @@ describe("quotations mock: editing and sending", () => {
     expect((await fails(quotationsApi.update(Q(5), { freight_amount: "-1" }, saved.version))).code).toBe("negative_amount");
   });
 
+  it("refuses a first message to a never-contacted buyer contact until confirmed, leaving the quotation a draft", async () => {
+    const v = await version(Q(5));
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 5)], subject: "Quotation" };
+    const err = await fails(quotationsApi.send(Q(5), v, input));
+    expect(err.status).toBe(409);
+    expect(err.code).toBe("first_contact_unconfirmed");
+    expect((await quotationsApi.get(Q(5))).status).toBe("draft");
+    const sent = await quotationsApi.send(Q(5), v, { ...input, confirm_first_contact: true });
+    expect(sent.quotation.status).toBe("sent");
+  });
+
+  it("a contact is known once a message to them was queued, and a first contact again after the undo (no reset)", async () => {
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 5)], subject: "Quotation" };
+    const sent = await quotationsApi.send(Q(5), await version(Q(5)), { ...input, confirm_first_contact: true });
+    // A second quotation to the same contact is not a first contact (it is refused for its own reasons).
+    expect((await fails(quotationsApi.send(Q(7), await version(Q(7)), input))).code).not.toBe("first_contact_unconfirmed");
+    forgetQueuedContacts(sent.message!.outbox_item_id!);
+    expect((await fails(quotationsApi.send(Q(7), await version(Q(7)), input))).code).toBe("first_contact_unconfirmed");
+  });
+
   it("sends a complete draft: status, document, enquiry quoted, message scheduled with undo", async () => {
-    const res = await quotationsApi.send(Q(5), await version(Q(5)), { channel: "email", contact_ids: [sid("cc", 5)], subject: "Quotation" });
+    const res = await quotationsApi.send(Q(5), await version(Q(5)), { channel: "email", contact_ids: [sid("cc", 5)], subject: "Quotation", confirm_first_contact: true });
     expect(res.quotation.status).toBe("sent");
     expect(res.quotation.sent_at).toBeTruthy();
     expect(res.quotation.document?.document_type_code).toBe("QUOTATION");
@@ -287,28 +310,68 @@ describe("quotations http adapter", () => {
       }),
     );
     const res = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }, { idempotencyKey: "idem-1" });
-    expect(calls[0].url).toMatch(/\/orders\/quotations\/q1\/transitions$/);
-    expect(new Headers(calls[0].init.headers).get("If-Match")).toBe('W/"4"');
-    expect(JSON.parse(String(calls[0].init.body))).toEqual({ to: "sent" });
+    // The message first (so a refusal leaves the quotation alone), then the transition.
+    expect(calls[0].url).toMatch(/\/orders\/quotations\/q1$/);
     expect(calls[1].url).toMatch(/\/api\/v1\/messages$/);
-    expect(JSON.parse(String(calls[1].init.body))).toMatchObject({ party_id: "c1", subject_type: "quotation", subject_id: "q1", document_ids: ["d1"], contact_ids: ["k1"] });
+    expect(JSON.parse(String(calls[1].init.body))).toMatchObject({ party_id: "c1", subject_type: "quotation", subject_id: "q1", document_ids: ["d1"], contact_ids: ["k1"], confirm_first_contact: false });
     expect(new Headers(calls[1].init.headers).get("Idempotency-Key")).toBe("idem-1");
+    expect(calls[2].url).toMatch(/\/orders\/quotations\/q1\/transitions$/);
+    expect(new Headers(calls[2].init.headers).get("If-Match")).toBe('W/"4"');
+    expect(JSON.parse(String(calls[2].init.body))).toEqual({ to: "sent" });
     expect(res.message).toMatchObject({ id: "m1" });
   });
 
-  it("keeps the quotation sent and reports the message error when queuing fails", async () => {
+  it("http: a refused message (409 first_contact_unconfirmed) never marks the quotation sent", async () => {
+    const calls: string[] = [];
     vi.stubGlobal(
       "fetch",
-      vi.fn(async (url: string) =>
-        url.includes("/messages")
-          ? new Response(JSON.stringify({ title: "Bad", status: 422, detail: "No email on that contact" }), { status: 422, headers: { "Content-Type": "application/json" } })
-          : new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } }),
-      ),
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        return url.includes("/messages")
+          ? new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "First message", details: { code: "first_contact_unconfirmed" } }), { status: 409, headers: { "Content-Type": "application/problem+json" } })
+          : new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
     );
-    const res = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] });
-    expect(res.quotation.id).toBe("q1");
-    expect(res.message).toBeNull();
-    expect(res.messageError).toBeInstanceOf(ApiError);
+    const err = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect((err as ApiError).code).toBe("first_contact_unconfirmed");
+    expect(calls.some((u) => u.includes("/transitions"))).toBe(false);
+  });
+
+  it("http: when the call-back fails the message is still queued: the key is kept and the error says so", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
+        if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        if (url.includes("/undo")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Too late" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
+    );
+    const calledBack = vi.fn();
+    const err = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }, { idempotencyKey: "idem-1", onMessageCalledBack: calledBack }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(MessageStillQueuedError);
+    expect((err as MessageStillQueuedError).outboxItemId).toBe("o1");
+    expect(calledBack).not.toHaveBeenCalled();
+  });
+
+  it("http: if the transition is refused after the message was queued, the message is called back", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        calls.push(url);
+        if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
+        if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
+        if (url.includes("/undo")) return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }),
+    );
+    const calledBack = vi.fn();
+    await expect(quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }, { idempotencyKey: "idem-1", onMessageCalledBack: calledBack })).rejects.toBeInstanceOf(ApiError);
+    expect(calls.some((u) => u.includes("/outbox/o1/undo"))).toBe(true);
+    // The key is released, so a retry doesn't replay the stored 201 for the cancelled item.
+    expect(calledBack).toHaveBeenCalledTimes(1);
   });
 
   it("uses the cost sheet's own version for If-Match", async () => {
@@ -323,5 +386,25 @@ describe("quotations http adapter", () => {
     await quotationsApi.saveCostSheet("q1", { apply_to_quotation: false, lines: [] }, 0);
     expect(calls[0].init.method).toBe("PUT");
     expect(new Headers(calls[0].init.headers).get("If-Match")).toBe('W/"0"');
+  });
+});
+
+describe("quotations mock: send-time out-of-date attachments (#551)", () => {
+  it("flags an attached document that is issued, current and out of date in the documents mock", async () => {
+    const stale = listGenerated({ out_of_date: true }, null, 200).items.find((g) => g.status === "issued")!;
+    const fresh = listGenerated({ out_of_date: false }, null, 200).items.find((g) => g.status === "issued")!;
+    const input = { channel: "email" as const, contact_ids: [sid("cc", 5)], subject: "Quotation", confirm_first_contact: true, document_ids: [stale.document_id, fresh.document_id] };
+    const res = await quotationsApi.send(Q(5), await version(Q(5)), input);
+    expect(res.message!.attachments.map((a) => [a.document_id, a.out_of_date])).toEqual([
+      [stale.document_id, true],
+      [fresh.document_id, false],
+    ]);
+    expect(Object.keys(res.message!.attachments[0]).sort()).toEqual(ATTACHMENT_KEYS);
+  });
+
+  it("the quotation's own document is not out of date unless the documents mock says so", async () => {
+    const res = await quotationsApi.send(Q(5), await version(Q(5)), { channel: "email", contact_ids: [sid("cc", 5)], subject: "Quotation", confirm_first_contact: true });
+    expect(res.message!.attachments.length).toBeGreaterThan(0);
+    expect(res.message!.attachments.every((a) => a.out_of_date === false)).toBe(true);
   });
 });

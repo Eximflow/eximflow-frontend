@@ -3,6 +3,7 @@
  * falls back to English key by key. `en-XA` is a generated pseudo-locale (accented + 30% longer) to catch
  * hard-coded strings and truncation; `ar-XB` renders English right-to-left to test mirroring.
  */
+import { AVAILABLE_LOCALES, TRANSLATION_META } from "./available.gen";
 
 export const NAMESPACES = [
   "common",
@@ -33,6 +34,13 @@ export const NAMESPACES = [
   "portals",
   "ai",
   "purser",
+  "api-keys", // SET-19 (#165)
+  "webhooks", // SET-20 (#167)
+  "purchasing-settings", // SET-01 Purchasing (#168)
+  "entities",
+  "realised-fx", // FX-01 realised gain/loss (#169)
+  "gov-files", // BM-180 government files (#162)
+  "ops", // OPS-01/OPS-02 platform console (#263)
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 
@@ -41,15 +49,20 @@ export const LOCALES = [
   "es",
   "fr",
   "de",
-  "pt",
+  "it",
+  "pt-BR",
   "tr",
   "ar",
   "he",
   "hi",
-  "zh",
+  "zh-Hans",
+  "zh-Hant",
   "ja",
   "ko",
   "vi",
+  "th",
+  "id",
+  "ms",
   "en-XA",
   "ar-XB",
 ] as const;
@@ -59,10 +72,59 @@ export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_COOKIE = "ef_locale";
 export const PSEUDO_LOCALES: readonly Locale[] = ["en-XA", "ar-XB"];
 
+/**
+ * What the language picker offers: English, then every complete locale (a file for each English namespace, per
+ * the generated `available.gen.ts`), in `LOCALES` order. An incomplete locale isn't offered but still works when the
+ * `ef_locale` cookie names it (English fills each missing key).
+ */
+export const PICKER_LOCALES: readonly Locale[] = LOCALES.filter((l) => l === DEFAULT_LOCALE || AVAILABLE_LOCALES.includes(l));
+
+/** True when the picker offers this locale: English or a complete locale. */
+export function isOffered(locale: Locale): boolean {
+  return PICKER_LOCALES.includes(locale);
+}
+
+/**
+ * True for a locale someone can be on (cookie, Accept-Language, /me) that the picker doesn't offer yet: some of its
+ * text is still English. The picker shows it as the current value, marked in progress, without listing it.
+ */
+export function isInProgress(locale: Locale): boolean {
+  return !isOffered(locale) && !PSEUDO_LOCALES.includes(locale);
+}
+
+/** True when a locale's catalogue was machine-translated (`messages/<locale>/_meta.json`): shown to people as such. */
+export function isMachineTranslated(locale: Locale): boolean {
+  return TRANSLATION_META[locale]?.source === "machine";
+}
+
 const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
 
 export function isLocale(v: unknown): v is Locale {
   return typeof v === "string" && (LOCALES as readonly string[]).includes(v);
+}
+
+/** Chinese regions that write Traditional characters (Hong Kong, Taiwan, Macau). */
+const HANT_REGIONS = new Set(["hk", "tw", "mo"]);
+
+/**
+ * Locales whose language subtag alone doesn't name our locale: Chinese splits by script (Traditional for Hong Kong,
+ * Taiwan and Macau or an explicit `Hant`, Simplified otherwise), every Portuguese reads Brazilian Portuguese, and
+ * `in` is the old ISO code for Indonesian. Also migrates the retired values `zh` and `pt` (`ef_locale` cookies and
+ * /me language set before this list changed).
+ */
+function aliasLocale(parts: string[]): Locale | null {
+  const [lang, ...rest] = parts;
+  switch (lang) {
+    case "zh":
+      if (rest.includes("hans")) return "zh-Hans"; // the script subtag wins over the region (zh-Hans-HK)
+      return rest.includes("hant") || rest.some((p) => HANT_REGIONS.has(p)) ? "zh-Hant" : "zh-Hans";
+    case "pt":
+      return "pt-BR";
+    case "in":
+      return "id";
+    default:
+      return null;
+  }
 }
 
 /** Best supported locale for a requested tag: exact match, then language ("es-MX" → "es"), else English. */
@@ -73,8 +135,21 @@ export function matchLocale(requested: string | null | undefined): Locale {
   const lower = tag.toLowerCase();
   const exact = LOCALES.find((l) => l.toLowerCase() === lower);
   if (exact) return exact;
-  const lang = lower.split(/[-_]/)[0];
-  return LOCALES.find((l) => l === lang) ?? DEFAULT_LOCALE;
+  const parts = lower.split(/[-_]/);
+  return aliasLocale(parts) ?? LOCALES.find((l) => l === parts[0]) ?? DEFAULT_LOCALE;
+}
+
+/** Values earlier builds wrote to `ef_locale` and /me, and the locale each now means. */
+const RETIRED_LOCALES: Record<string, Locale> = { zh: "zh-Hans", pt: "pt-BR" };
+
+/**
+ * The locale an `ef_locale` cookie names: a current locale as-is, a retired one migrated (`zh` → `zh-Hans`,
+ * `pt` → `pt-BR`), anything else null (then Accept-Language decides).
+ */
+export function cookieLocale(value: string | null | undefined): Locale | null {
+  if (!value) return null;
+  if (isLocale(value)) return value;
+  return Object.hasOwn(RETIRED_LOCALES, value) ? RETIRED_LOCALES[value] : null;
 }
 
 /** Parses an Accept-Language header and returns the best supported locale. */
@@ -111,7 +186,7 @@ export function htmlLang(locale: Locale): string {
 }
 
 /** Script family that needs a Noto fallback face (loaded only for these locales). */
-export type ScriptFont = "arabic" | "hebrew" | "devanagari" | "sc" | "jp" | "kr";
+export type ScriptFont = "arabic" | "hebrew" | "devanagari" | "sc" | "tc" | "jp" | "kr" | "thai";
 export function scriptFont(locale: string): ScriptFont | null {
   const lang = locale.split("-")[0];
   if (locale === "ar-XB") return null; // English glyphs
@@ -127,11 +202,13 @@ export function scriptFont(locale: string): ScriptFont | null {
     case "ne":
       return "devanagari";
     case "zh":
-      return "sc";
+      return matchLocale(locale) === "zh-Hant" ? "tc" : "sc";
     case "ja":
       return "jp";
     case "ko":
       return "kr";
+    case "th":
+      return "thai";
     default:
       return null;
   }
@@ -143,15 +220,20 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   es: "Español",
   fr: "Français",
   de: "Deutsch",
-  pt: "Português",
+  it: "Italiano",
+  "pt-BR": "Português (Brasil)",
   tr: "Türkçe",
   ar: "العربية",
   he: "עברית",
   hi: "हिन्दी",
-  zh: "中文",
+  "zh-Hans": "简体中文",
+  "zh-Hant": "繁體中文",
   ja: "日本語",
   ko: "한국어",
   vi: "Tiếng Việt",
+  th: "ไทย",
+  id: "Bahasa Indonesia",
+  ms: "Bahasa Melayu",
   "en-XA": "Pseudo (accented)",
   "ar-XB": "Pseudo (right-to-left)",
 };

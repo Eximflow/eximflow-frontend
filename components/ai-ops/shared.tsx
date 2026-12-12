@@ -9,7 +9,7 @@ import { useMemo, type ReactNode } from "react";
 import { DEMO_IDENTITIES } from "@/lib/auth/demo";
 import { useMe } from "@/lib/api/me";
 import { useMembers } from "@/lib/api/reference";
-import type { MeasuredRate } from "@/lib/api/autonomy/types";
+import type { MeasuredRate, RateRead } from "@/lib/api/autonomy/types";
 import { certainty } from "@/lib/api/autonomy/logic/stats";
 import { ratioToPercent } from "@/lib/api/autonomy/logic/decimal";
 import { LEVEL_LADDER, type AutonomyLevel, type DeskKey } from "@/lib/api/autonomy/catalogue";
@@ -75,14 +75,20 @@ export function useDeskName(): (desk: DeskKey | "other" | null | undefined) => s
 
 export const usd = (amount: string, decimals?: number) => formatMoney({ amount, currency: "USD" }, decimals !== undefined ? { decimals } : {});
 
-/** "96% (93–98%, 357 items)", with "Early" under 30 items. */
-export function RateText({ rate, className, compact }: { rate: MeasuredRate | null | undefined; className?: string; compact?: boolean }) {
+/** A ratio as a whole percent: the backend's numbers (0.9731) or the mock-only decimal strings ("0.9731"). */
+const percentOf = (ratio: number | string | null | undefined): number | null => (typeof ratio === "number" ? Math.round(ratio * 100) : ratioToPercent(ratio));
+
+/**
+ * "96% (93–98%, 357 items)", with "Early" under 30 items. Takes the backend's numeric `RateRead` (AI-12); the
+ * mock-only readiness and desk rates still carry decimal strings (`MeasuredRate`), which it reads the same way.
+ */
+export function RateText({ rate, className, compact }: { rate: RateRead | MeasuredRate | null | undefined; className?: string; compact?: boolean }) {
   const { t } = useAiT();
   if (!rate || rate.value === null || rate.n === 0) return <span className={cn("text-ink-4", className)}>{t("common.noData")}</span>;
-  const pct = ratioToPercent(rate.value);
-  const lo = ratioToPercent(rate.lower);
-  const hi = ratioToPercent(rate.upper);
-  const c = certainty({ n: rate.n, lower: rate.lower, upper: rate.upper });
+  const pct = percentOf(rate.value);
+  const lo = percentOf(rate.lower);
+  const hi = percentOf(rate.upper);
+  const c = certainty({ n: rate.n, lower: rate.lower === null ? null : String(rate.lower), upper: rate.upper === null ? null : String(rate.upper) });
   return (
     <span className={cn("inline-flex flex-wrap items-baseline gap-x-1.5 tabular-nums", className)}>
       <span className="font-semibold text-ink">{pct}%</span>

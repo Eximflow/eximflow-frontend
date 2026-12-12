@@ -1,0 +1,544 @@
+{
+  "title": "Operasyon",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Excel'den içe aktar",
+    "newShipment": "Yeni sevkiyat",
+    "newShipmentKw": "sevkiyat oluştur rezervasyon ihracat ithalat yeni"
+  },
+  "shortcuts": {
+    "refresh": "Operasyon ana sayfasını yenile",
+    "next": "Sonraki öğe",
+    "prev": "Önceki öğe"
+  },
+  "errors": {
+    "summary": "Operasyon özeti yüklenemedi"
+  },
+  "decisions": {
+    "cta": "{count, plural, one {# karar sizi bekliyor} other {# karar sizi bekliyor}}",
+    "line": "{count, plural, one {# karar sizi bekliyor.} other {# karar sizi bekliyor.}}",
+    "none": "Kararınızı bekleyen bir şey yok.",
+    "review": "İncele",
+    "oldest": "en eski"
+  },
+  "overnight": {
+    "done": "{count, plural, one {Gece boyunca # görev tamamlandı.} other {Gece boyunca # görev tamamlandı.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Sıradaki kesin kesim zamanı",
+    "left": "{label}: {time} kaldı",
+    "calendar": "Tüm son tarihler",
+    "none": "Yaklaşan kesim zamanı yok",
+    "noneBody": "Rezervasyonlarınızdan gelen kesim zamanları burada canlı geri sayımla görünür."
+  },
+  "documents": {
+    "title": "Sevke hazır belgeler",
+    "all": "Belgeler",
+    "ringLabel": "Belgelerin %{pct} hazır",
+    "mismatches": "engelleyen uyuşmazlık",
+    "awaited": "diğerlerinden beklenen",
+    "inReview": "incelemede",
+    "ready": "doğrulandı ve hazır",
+    "reviewMismatches": "{count, plural, one {Uyuşmazlığı inceleyin} other {# uyuşmazlığı inceleyin}}"
+  },
+  "money": {
+    "title": "Hareketteki para",
+    "all": "Ödemeler",
+    "unavailable": "Alacaklar şu anda kullanılamıyor.",
+    "outstanding": "Açık alacaklar",
+    "nothingOutstanding": "Açık alacak yok.",
+    "hidden": "Rolünüz için gizli",
+    "invoices": "{count, plural, one {# fatura} other {# fatura}}",
+    "overdue": "{count, plural, =0 {Gecikmiş fatura yok} one {# gecikmiş fatura} other {# gecikmiş fatura}}",
+    "reminders": "{count, plural, =0 {Bekleyen hatırlatma yok} one {# hatırlatma bekliyor} other {# hatırlatma bekliyor}}",
+    "remindersHint": "Taslak hazır, onay bekliyor",
+    "realisation": "{count, plural, one {İhracat bedeli tahsili bekleyen # ihracat} other {İhracat bedeli tahsili bekleyen # ihracat}}"
+  },
+  "atRisk": {
+    "title": "Riskli",
+    "all": "Tüm sevkiyatlar",
+    "none": "Riskte bir şey yok",
+    "noneBody": "Kesim zamanını, belgeyi ya da ödemeyi kaçırabilecek sevkiyatlar burada görünür.",
+    "noReason": "İncelenmeli",
+    "etd": "ETD {date}",
+    "noEtd": "ETD yok"
+  },
+  "tasks": {
+    "title": "Vadesi gelen görevlerim",
+    "all": "Tüm görevler",
+    "completed": "“{title}” tamamlandı",
+    "failed": "Görev güncellenemedi. Yeniden deneyin.",
+    "none": "Bugün ya da yarın vadesi dolan bir şey yok",
+    "noneBody": "Size atanmış, vade tarihi olan görevler burada görünür.",
+    "more": "{count, plural, one {Yakında vadesi dolacak # görev daha} other {Yakında vadesi dolacak # görev daha}}",
+    "new": "Yeni görev",
+    "group": {
+      "overdue": "Gecikmiş",
+      "today": "Bugün",
+      "tomorrow": "Yarın"
+    }
+  },
+  "phases": {
+    "title": "Aşamaya göre sevkiyatlar",
+    "all": "{count, plural, one {# sevkiyat} other {# sevkiyat}}"
+  },
+  "ai": {
+    "title": "Yapay zekâ çalışıyor",
+    "all": "Yapay zekâ etkinliği",
+    "none": "Dünden beri yapay zekâ çalışması yok.",
+    "byAutomation": "Otomasyona göre işler"
+  },
+  "activity": {
+    "title": "Son etkinlik",
+    "all": "Tüm etkinlik",
+    "none": "Bugün henüz bir şey olmadı.",
+    "someone": "Biri",
+    "ai": "Yapay zekâ",
+    "system": "EximFlow",
+    "viewRun": "Yapay zekâ çalışmasını görüntüle",
+    "subject": {
+      "shipment": "Sevkiyat",
+      "sales_order": "Satış siparişi",
+      "purchase_order": "Satın alma siparişi",
+      "quotation": "Teklif",
+      "invoice": "Fatura",
+      "party": "Cari",
+      "document": "Belge",
+      "message_thread": "Yazışma",
+      "task": "Görev",
+      "letter_of_credit": "Akreditif",
+      "payment": "Ödeme",
+      "approval": "Onay",
+      "other": "Kayıt"
+    }
+  },
+  "firstRun": {
+    "title": "Operasyon ana sayfanız çalıştıkça dolar",
+    "body": "Bir sevkiyat ekleyin ya da açık sevkiyatlarınızı Excel'den içe aktarın. Kesim zamanları, belgeler, para ve görevler o zaman her sabah burada görünür.",
+    "hint": "Siz onaylamadan hiçbir şey bir yere gönderilmez."
+  },
+  "days": {
+    "today": "Bugün",
+    "yesterday": "Dün",
+    "tomorrow": "Yarın"
+  },
+  "activityPage": {
+    "title": "Etkinlik",
+    "noun": "olay",
+    "meta": "İnsanların, yapay zekânın ve EximFlow'un yaptığı her şey, en yeniden eskiye.",
+    "search": "Etkinlikte ara",
+    "empty": "Bu aralıkta bir şey olmadı",
+    "emptyBody": "Sevkiyatlardaki, siparişlerdeki, belgelerdeki, paradaki ve görevlerdeki değişiklikler gerçekleştikçe burada görünür.",
+    "loadMore": "Daha önceki etkinliği yükle",
+    "filteredNote": "Filtreler yalnızca şu ana kadar yüklenen etkinliğe uygulanır. Daha geriye bakmak için daha önceki etkinliği yükleyin.",
+    "fields": {
+      "person": "Kişi",
+      "record": "Kayıt türü",
+      "when": "Tarih"
+    },
+    "quick": {
+      "ai": "Yapay zekâ",
+      "people": "Kişiler",
+      "shipments": "Sevkiyatlar",
+      "week": "Son 7 gün"
+    },
+    "tabsLabel": "Etkinlik görünümleri",
+    "tabFeed": "Hepsi"
+  },
+  "notifications": {
+    "title": "Bildirimler",
+    "unreadMeta": "{count, plural, one {# okunmamış} other {# okunmamış}}",
+    "caughtUp": "Hepsini gördünüz",
+    "preferences": "Bildirim ayarları",
+    "markAll": "Tümünü okundu olarak işaretle",
+    "allRead": "Tüm bildirimler okundu olarak işaretlendi",
+    "failed": "Bildirimler güncellenemedi. Yeniden deneyin.",
+    "tabsLabel": "Bildirimleri göster",
+    "tabs": {
+      "all": "Tümü",
+      "unread": "Okunmamış"
+    },
+    "empty": "Henüz bildirim yok",
+    "emptyUnread": "Hepsini gördünüz",
+    "emptyBody": "Sizden bir şey bekleyen atamalar, anılmalar, onaylar ve son tarihler burada görünür.",
+    "unread": "Okunmamış",
+    "open": "Aç",
+    "markRead": "Okundu olarak işaretle: “{title}”",
+    "loadMore": "Daha eski bildirimleri yükle"
+  },
+  "calendar": {
+    "title": "Son tarihler",
+    "meta": "Kesim zamanları, sefer günleri, akreditif tarihleri, ödemeler ve süresi dolan belgeler tek takvimde.",
+    "viewLabel": "Takvim görünümü",
+    "month": "Ay",
+    "agenda": "Ajanda",
+    "prev": "Önceki ay",
+    "next": "Sonraki ay",
+    "today": "Bugün",
+    "count": "{count, plural, =0 {Son tarih yok} one {# son tarih} other {# son tarih}}",
+    "kindsLabel": "Son tarih türlerini göster",
+    "clearKinds": "Tüm türleri göster",
+    "more": "+{count} daha",
+    "dayPanel": "Seçili gündeki son tarihler",
+    "closeDay": "Kapat",
+    "allDay": "Tüm gün",
+    "zones": "{place} · {viewer} (sizin saatiniz)",
+    "nextWeek": "Sonraki 7 gün",
+    "nothingNextWeek": "Sonraki 7 günde son tarih yok.",
+    "empty": "Bu ay son tarih yok",
+    "emptyBody": "Ayı değiştirin ya da daha fazla son tarih türü gösterin.",
+    "kinds": {
+      "cutoff": "Kesim zamanları",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Akreditif ibrazı",
+      "lc_expiry": "Akreditif son geçerlilik tarihi",
+      "payment_due": "Vadesi gelen ödemeler",
+      "realisation_due": "İhracat bedeli tahsili vadesi",
+      "licence_expiry": "Lisans bitişi",
+      "certificate_expiry": "Sertifika bitişi",
+      "task_due": "Görevler"
+    }
+  },
+  "attention": {
+    "held": "Kontrol etmeniz için şüpheli bir mesaj tutuldu",
+    "reminder": "Hatırlatma: {title}",
+    "promiseLate": "Bir yazışmadaki bir söz geç kaldı; takip taslağı hazırlandı"
+  },
+  "myCalls": {
+    "tab": "Aramalarım ve toplantılarım",
+    "meta": "Her kayıt genelinde kaydettiğiniz aramalar ve toplantılar.",
+    "kind": "Tür",
+    "allKinds": "Tüm türler",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "clear": "Filtreleri temizle",
+    "empty": "Kaydedilmiş arama ya da toplantı yok",
+    "emptyBody": "Bir kayıtta kaydettiğiniz aramalar ve toplantılar burada görünür.",
+    "utcHint": "UTC günü"
+  },
+  "owner": {
+    "title": "Sahip panosu",
+    "loading": "Sahip panosu yükleniyor",
+    "period": {
+      "label": "Dönem",
+      "month": "Ay",
+      "quarter": "Çeyrek",
+      "year": "Yıl"
+    },
+    "errors": {
+      "needs": "Bu sayfayı görmek için {first} veya {second} gerekir."
+    },
+    "figure": {
+      "converted": "≈ {amount} kayıtlı kurlarla",
+      "notConverted": "Çevrilmedi: {currencies} için kur yok",
+      "none": "Yok"
+    },
+    "turnover": {
+      "title": "İhracat cirosu",
+      "fiscalYear": "{date} tarihinden beri mali yıl",
+      "empty": {
+        "month": "Bu ay ihracat faturası yok",
+        "quarter": "Bu çeyrekte ihracat faturası yok",
+        "year": "Bu finans yılında ihracat faturası yok",
+        "fiscalYear": "Bu mali yılda ihracat faturası yok"
+      }
+    },
+    "buyers": {
+      "title": "En büyük alıcılar",
+      "empty": "Bu mali yılda ihracat faturası yok",
+      "share": "Cironun %{pct}’i"
+    },
+    "incentives": {
+      "title": "Bekleyen teşvikler",
+      "view": "Teşvikleri gör",
+      "empty": "Bekleyen teşvik yok",
+      "claims": "{count, plural, one {# talep} other {# talep}}"
+    },
+    "pipeline": {
+      "title": "Satış hattı"
+    },
+    "attention": {
+      "title": "Dikkat gerektirenler",
+      "none": "Dikkat gerektiren bir şey yok",
+      "critical": "{count} kritik",
+      "warning": "{count} uyarı",
+      "info": "{count} bilgi",
+      "assigned": "{count} size atanmış",
+      "view": "Uyarıları gör"
+    },
+    "orderBook": {
+      "title": "Sipariş portföyü",
+      "view": "Satış siparişleri",
+      "empty": "Açık sipariş yok",
+      "open": "{count, plural, one {# açık sipariş} other {# açık sipariş}}",
+      "delayed": "{count} gecikmiş",
+      "unpriced": "{count} fiyatsız",
+      "value": "Sipariş değeri",
+      "invoiced": "Faturalanan",
+      "balance": "Faturalanacak kalan"
+    },
+    "cash": {
+      "title": "Nakit",
+      "view": "Tahsilat makbuzları",
+      "empty": "Bu dönemde nakit hareketi yok",
+      "received": "Tahsil edilen",
+      "expected": "Önümüzdeki 30 günde beklenen",
+      "advances": "Tutulan avanslar",
+      "unmatched": "Eşleşmeyen tahsilatlar"
+    },
+    "overdue": {
+      "title": "Gecikmiş",
+      "view": "Faturalar",
+      "empty": "Gecikmiş fatura yok",
+      "count": "{count, plural, one {# gecikmiş fatura} other {# gecikmiş fatura}}",
+      "invoices": "{count, plural, one {# fatura} other {# fatura}}"
+    },
+    "proceeds": {
+      "title": "İhracat bedeli süreleri",
+      "view": "Bedel tahsili",
+      "empty": "Önümüzdeki {days} günde bedel süresi yok",
+      "passed": "{count} süresi geçmiş",
+      "near": "{count} yakında dolacak",
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "left": "{count, plural, =0 {bugün} one {# gün içinde} other {# gün içinde}}"
+    },
+    "atRisk": {
+      "title": "Riskli sevkiyatlar",
+      "view": "Sevkiyatlar",
+      "empty": "Riskli sevkiyat yok",
+      "blocking": "{count} engelleyen",
+      "watch": "{count} izlenecek"
+    },
+    "approvals": {
+      "title": "Bekleyen onaylar",
+      "view": "İncele",
+      "empty": "Bekleyen onay yok",
+      "count": "{count, plural, one {# onay} other {# onay}}",
+      "overDay": "{count} bir günden uzun süredir bekliyor"
+    },
+    "rates": {
+      "title": "Kullanılan kurlar",
+      "line": "{currency} {rate} ({date} itibarıyla, {basis})",
+      "none": "Çevirme gerekmedi; tüm tutarlar {base} cinsinden.",
+      "missing": "{currencies} için kayıtlı kur yok: bu tutarlar çevrilmez."
+    },
+    "profit": {
+      "title": "Sevkiyat kârı",
+      "loading": "Sevkiyat kârı yükleniyor",
+      "revenue": "Gelir",
+      "margin": "Gerçekleşen marj",
+      "marginPct": "Marj %",
+      "counts": "{shipments, plural, one {# sevkiyat} other {# sevkiyat}} · {provisional} geçici",
+      "provisional": "Geçici",
+      "best": "En iyi sevkiyatlar",
+      "worst": "En zayıf sevkiyatlar",
+      "hiddenList": "Sevkiyat tutarları rolünüz için gizli",
+      "excluded": "{count} kapsam dışı (henüz gelir yok veya kur eksik)",
+      "truncated": "En son 200 sevkiyat gösteriliyor",
+      "shipments": "{shipments, plural, one {# sevkiyat} other {# sevkiyat}}",
+      "empty": {
+        "month": "Bu ay faturalanmış sevkiyat yok",
+        "quarter": "Bu çeyrekte faturalanmış sevkiyat yok",
+        "year": "Bu mali yılda faturalanmış sevkiyat yok"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "Risk altındaki para",
+    "loading": "Risk altındaki para yükleniyor",
+    "total": "Risk altındaki toplam",
+    "totalSelected": "Seçilen türlerin toplamı",
+    "recovered": "{date} tarihinden beri geri alınan",
+    "recoveredSelected": "{date} tarihinden beri geri alınan (seçilen türler)",
+    "recoveredCard": "Bu yıl geri alınan",
+    "asOf": "{date} itibarıyla",
+    "lastChecked": "Son kontrol {when}",
+    "items": "{count, plural, one {# kalem} other {# kalem}}",
+    "seeAll": "Tümünü gör",
+    "checkAgain": "Yeniden kontrol et",
+    "checking": "Kontrol ediliyor…",
+    "checked": "Yeniden kontrol edildi",
+    "kindsLabel": "Türe göre filtrele",
+    "kindsAll": "Tümü",
+    "nothingTitle": "Şu anda risk altında bir şey yok",
+    "nothingBody": "Son kontrol {when}.",
+    "nothingKindTitle": "Bu türden bir şey yok",
+    "nothingKindClear": "Tüm türleri göster",
+    "due": {
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "today": "Bugün vadesi doluyor",
+      "upcoming": "{count, plural, one {# gün içinde} other {# gün içinde}}"
+    },
+    "firstFlagged": "İlk işaretlenme: {date}",
+    "next": "Sonraki adım: {action}",
+    "notConverted": "Çevrilmedi",
+    "alreadyCounted": "Yukarıda zaten sayıldı",
+    "openCountdown": "Geri sayımı aç",
+    "record": "Kaydı aç",
+    "truncated": "{count} kalemden en büyük {shown} tanesi gösteriliyor",
+    "listLabel": "Risk altındaki kalemler",
+    "ai": {
+      "orderLabel": "Sıralama",
+      "orderDefault": "Önce en büyük tutar",
+      "orderAi": "Önce en önemli",
+      "rankedBy": "YZ tarafından sıralandı {when}",
+      "suggestedBy": "YZ önerisi",
+      "fromTemplate": "Bir şablondan hazırlandı",
+      "draftNext": "Sonraki adımı taslak olarak hazırla",
+      "draftTitle": "Sonraki adımı taslak olarak hazırla",
+      "draftDescription": "EximFlow mesajı yazar. Mesaj Onaylar'da bekler ve biri onaylayana kadar hiçbir şey gönderilmez.",
+      "recipient": "Alıcı",
+      "recipientPlaceholder": "Mesajın kime gideceğini seçin",
+      "channel": "Kanal",
+      "channelEmail": "E-posta",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kişi",
+      "contactAny": "Bu kanaldaki ilk kişi",
+      "note": "Mesaj için not",
+      "noteCount": "{max} karakterden {count} kullanıldı",
+      "submit": "Onay için taslak hazırla",
+      "cancel": "İptal",
+      "drafted": "Taslak Onaylar'da bekliyor",
+      "openApprovals": "Aç",
+      "noContact": "Bu tarafın {channel} kişisi yok",
+      "noContactAddress": "Bu kişinin {channel} adresi yok",
+      "partyUnavailable": "Bu taraf taslak için kullanılamaz. Başka bir taraf seçin.",
+      "noLongerAtRisk": "Bu kalem artık risk altında değil",
+      "noPermission": "Sonraki adımı taslak olarak hazırlamak için mali kayıtları düzenleme izniniz olmalı.",
+      "failed": "Taslak oluşturulamadı. Yeniden deneyin."
+    }
+  },
+  "owedByGovernment": {
+    "title": "Devletten alacaklar",
+    "loading": "Devletten alacaklar yükleniyor",
+    "viewLabel": "Görünüm",
+    "viewAll": "Risk altındaki tüm para",
+    "viewGovernment": "Devletten alacaklar",
+    "total": "Toplam alacak",
+    "totalSelected": "Seçilen grupların toplamı",
+    "listLabel": "Devletten alacak kalemleri",
+    "groupsLabel": "Gruba göre filtrele",
+    "groupsAll": "Tümü",
+    "oldestDays": "{count, plural, =0 {En eski: bugünden beri} one {En eski: # gün} other {En eski: # gün}}",
+    "items": "{count, plural, one {# kalem} other {# kalem}}",
+    "asOf": "{date} itibarıyla",
+    "waiting": "{count, plural, =0 {Bugünden beri bekliyor} one {# gündür bekliyor} other {# gündür bekliyor}}",
+    "since": "{date} tarihinden beri",
+    "status": "Durum: {status}",
+    "next": "Sonraki adım: {action}",
+    "truncated": "En eski {shown} kalem gösteriliyor",
+    "nothingTitle": "Şu anda devletten alacak yok",
+    "nothingBody": "Son kontrol {when}.",
+    "nothingGroupTitle": "Bu grupta bir şey yok",
+    "nothingGroupClear": "Tüm grupları göster",
+    "seeAll": "Tümünü gör",
+    "cardNothing": "Şu anda alacak yok",
+    "cardOldest": "En eski: {group}",
+    "cardWaiting": "{count, plural, =0 {bugünden beri bekliyor} one {# gündür bekliyor} other {# gündür bekliyor}}"
+  },
+  "alerts": {
+    "title": "Uyarılar",
+    "loading": "Uyarılar yükleniyor",
+    "listLabel": "Dikkat gerektiren uyarılar",
+    "counts": {
+      "label": "Uyarı sayıları",
+      "critical": "{count} kritik",
+      "warning": "{count} dikkat",
+      "info": "{count} bilgi",
+      "assignedToYou": "{count} size atandı",
+      "snoozed": "{count} ertelendi"
+    },
+    "filters": {
+      "open": "Filtreler",
+      "title": "Uyarıları filtrele",
+      "kind": "Tür",
+      "kindAll": "Tüm türler",
+      "severity": "Önem derecesi",
+      "severityAll": "Tüm önem dereceleri",
+      "assignee": "Atanan kişi",
+      "anyone": "Herkes",
+      "me": "Ben",
+      "nobody": "Kimse",
+      "dueBefore": "Son tarih şu tarih veya öncesi",
+      "showSnoozed": "Ertelenenleri göster",
+      "clear": "Filtreleri temizle",
+      "show": "Uyarıları göster"
+    },
+    "severity": {
+      "critical": "Kritik",
+      "warning": "Uyarı",
+      "info": "Bilgi"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Tahsilat süresi geçti",
+      "proceeds_deadline_near": "Tahsilat süresi yaklaşıyor",
+      "lot_expiring_unallocated": "Süresi dolmak üzere olan, tahsis edilmemiş lot",
+      "registration_expiring": "Kaydın süresi dolmak üzere",
+      "ebrc_missing": "Tahsilat belgesi eksik",
+      "lc_shipment_date_near": "Akreditifin sevkiyat tarihi yaklaşıyor",
+      "lc_presentation_closing": "Akreditif belge sunumu kapanmak üzere",
+      "lc_amendment_pending": "Akreditif değişikliği bekliyor",
+      "forward_cover_maturing": "Vadeli kur korumasının vadesi yaklaşıyor",
+      "incentive_not_credited": "Teşvik hesaba geçmedi",
+      "quotation_below_margin_floor": "Teklif asgari marjın altında",
+      "documents_incomplete": "Belgeler eksik",
+      "scrip_expiring": "Scrip’in süresi dolmak üzere",
+      "incentive_unclaimed": "Teşvik talep edilmedi",
+      "proceeds_caution_risk": "Düzenleyicinin sınırına yakın tahsil edilmemiş bedeller"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# gün gecikmiş} other {# gün gecikmiş}}",
+      "today": "Bugün vadesi doluyor",
+      "upcoming": "{count, plural, one {# gün içinde} other {# gün içinde}}"
+    },
+    "assignedTo": "{name} kişisine atandı",
+    "unassigned": "Atanmamış",
+    "snoozedUntil": "{date} tarihine kadar ertelendi",
+    "record": "Kaydı aç",
+    "cancel": "İptal",
+    "actions": {
+      "open": "Aç",
+      "snooze": "Ertele",
+      "assign": "Ata",
+      "more": "Diğer işlemler"
+    },
+    "snooze": {
+      "day1": "1 gün",
+      "days3": "3 gün",
+      "week1": "1 hafta",
+      "until": "Şu tarihe kadar…",
+      "untilTitle": "Şu tarihe kadar ertele",
+      "untilDate": "Gün",
+      "untilHint": "Uyarı o gün saat 9:00’da geri gelir.",
+      "confirm": "Ertele",
+      "tooSoon": "Şu andan en az bir saat sonraki bir gün seçin.",
+      "tooFar": "90 gün içinde bir gün seçin.",
+      "invalid": "Bir gün seçin.",
+      "done": "{date} tarihine kadar ertelendi",
+      "undone": "Erteleme geri alındı"
+    },
+    "assign": {
+      "title": "Uyarıyı ata",
+      "member": "Üye",
+      "placeholder": "Üye seçin",
+      "unassign": "Atamayı kaldır",
+      "confirm": "Ata",
+      "done": "{name} kişisine atandı",
+      "cleared": "Uyarının ataması kaldırıldı"
+    },
+    "gone": "Bu uyarı artık geçerli değil",
+    "forbidden": "Rolünüz bu uyarıyı değiştiremez.",
+    "empty": {
+      "title": "Şu anda dikkat gerektiren bir şey yok",
+      "filtered": "Bu filtrelerle eşleşen uyarı yok"
+    },
+    "more": "Daha fazla göster",
+    "card": {
+      "title": "En önemli uyarılar",
+      "viewAll": "Tümünü gör ({total})",
+      "loading": "En önemli uyarılar yükleniyor"
+    }
+  }
+}

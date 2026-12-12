@@ -3,6 +3,7 @@
  * Built by hand (no dependency): Helvetica text and rules, US Letter. Synthetic data only.
  */
 import { notFound } from "next/navigation";
+import { isProductionDeploy } from "@/lib/deploy";
 
 const PAGE_W = 612;
 const PAGE_H = 792;
@@ -104,6 +105,7 @@ function buildPdf(): Uint8Array {
 }
 
 export function GET() {
+  if (isProductionDeploy) notFound();
   if (process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_SHOW_CATALOGUE !== "1" && process.env.NEXT_PUBLIC_DEV_CATALOGUE !== "1") notFound();
   return new Response(buildPdf() as BodyInit, { headers: { "Content-Type": "application/pdf", "Cache-Control": "public, max-age=3600" } });
 }

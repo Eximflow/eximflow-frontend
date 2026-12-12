@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { errorMessage } from "@/lib/api/core";
 import { formatDate, formatMoney, formatNumber, formatTime, formatZoneName, monthName, weekdayNames } from "@/lib/format";
-import { LOCALES, LOCALE_NAMES, type Locale } from "@/lib/i18n";
+import { isInProgress, isMachineTranslated, useT as useAppT, type Locale } from "@/lib/i18n";
 import { useTheme, type Density, type ThemePreference } from "@/lib/theme";
 import { useNow } from "@/lib/use-now";
 import { useMe, usePreferences, useUpdateMe } from "@/lib/api/me";
@@ -15,9 +15,10 @@ import { useToast } from "@/components/ui/toast";
 import { timeZones } from "./access/geo";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
 import { PageBody, PageHeader } from "./panel";
-import { getPushState, subscribeToPush, unsubscribeFromPush, type PushState } from "./pwa";
+import { usePushConfig } from "@/lib/api/push/push";
+import { getPushState, PushStateError, subscribeToPush, syncPushSubscription, unsubscribeFromPush, type PushState } from "./pwa";
 import { useUnsavedWork } from "./system-banners";
-import { Avatar } from "./user-menu";
+import { Avatar, LanguageOptions } from "./user-menu";
 import { useT } from "./i18n";
 
 function Section({ id, title, body, children }: { id?: string; title: string; body?: string; children: ReactNode }) {
@@ -44,11 +45,11 @@ function Switch({ checked, onChange, label, disabled }: { checked: boolean; onCh
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-[22px] w-[38px] shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-40 max-md:scale-110 touch:after:absolute touch:after:-inset-y-3 touch:after:-inset-x-1.5 touch:after:content-['']",
+        "relative inline-flex h-[22px] w-[38px] touch:h-6 touch:w-10 shrink-0 items-center rounded-full transition-colors duration-200 disabled:opacity-40 max-md:scale-110 touch:after:absolute touch:after:-inset-y-3 touch:after:-inset-x-1.5 touch:after:content-['']",
         checked ? "bg-action" : "bg-control",
       )}
     >
-      <span className={cn("absolute top-[3px] size-4 rounded-full bg-paper shadow-raise transition-[inset-inline-start] duration-200", checked ? "start-[19px]" : "start-[3px]")} />
+      <span className={cn("absolute top-[3px] touch:top-1 size-4 rounded-full bg-paper shadow-raise transition-[inset-inline-start] duration-200", checked ? "start-[19px] touch:start-[21px]" : "start-[3px]")} />
     </button>
   );
 }
@@ -175,6 +176,7 @@ function SignatureSection() {
 
 function RegionSection() {
   const t = useT("shell");
+  const tSettings = useAppT("settings");
   const toast = useToast();
   const { prefs, setLocale, setTimeZone, setWeekStart } = usePreferences();
   const locale = prefs.locale;
@@ -201,12 +203,10 @@ function RegionSection() {
           onChange={(e) => setLocale(e.target.value as Locale)}
           className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11"
         >
-          {LOCALES.map((l) => (
-            <option key={l} value={l}>
-              {LOCALE_NAMES[l]}
-            </option>
-          ))}
+          <LanguageOptions current={locale} />
         </select>
+        {isInProgress(locale) && <span className="text-[12.5px] font-medium text-ink-3">{t("language.inProgress")}</span>}
+        {isMachineTranslated(locale) && <span className="text-[12.5px] font-medium text-ink-3">{tSettings("language.machineTranslated")}</span>}
         <span className="text-[12.5px] text-ink-4">{t("profile.languageHint")}</span>
       </label>
       <div id="time-zone" className="flex scroll-mt-24 flex-col gap-1.5">
@@ -343,7 +343,7 @@ function AppearanceSection() {
   );
 }
 
-function NotificationsSection() {
+export function NotificationsSection() {
   const t = useT("shell");
   const toast = useToast();
   const q = useNotificationPreferences();
@@ -353,7 +353,7 @@ function NotificationsSection() {
   const dirty = !!draft;
   useUnsavedWork("profile-notifications", draft);
   if (q.isPending || !prefs) return <div className="h-64 animate-pulse rounded-card bg-subtle" aria-busy="true" />;
-  const set = (kind: string, channel: "in_app" | "email", v: boolean) =>
+  const set = (kind: string, channel: "in_app" | "email" | "push", v: boolean) =>
     setDraft({ ...prefs, kinds: prefs.kinds.map((k) => (k.kind === kind ? { ...k, [channel]: v } : k)) });
   return (
     <div className="flex flex-col gap-4">
@@ -364,12 +364,17 @@ function NotificationsSection() {
               <th scope="col" className="px-3.5 py-2 text-start font-medium">
                 {t("profile.notifyWhat")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center font-medium">
+              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
                 {t("profile.inApp")}
               </th>
-              <th scope="col" className="w-20 px-2 py-2 text-center font-medium">
+              <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
                 {t("profile.email")}
               </th>
+              {prefs.push_available && (
+                <th scope="col" className="w-20 px-2 py-2 text-center max-md:w-14 max-md:px-0.5 break-words hyphens-auto font-medium">
+                  {t("profile.pushColumn")}
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -378,12 +383,17 @@ function NotificationsSection() {
                 <th scope="row" className="px-3.5 py-2.5 text-start font-normal text-ink-2">
                   {t(`profile.kinds.${k.kind}`)}
                 </th>
-                <td className="px-2 py-2.5 text-center">
+                <td className="px-2 py-2.5 text-center max-md:px-0.5">
                   <Switch checked={k.in_app} onChange={(v) => set(k.kind, "in_app", v)} label={t("profile.inAppFor", { what: t(`profile.kinds.${k.kind}`) })} />
                 </td>
-                <td className="px-2 py-2.5 text-center">
+                <td className="px-2 py-2.5 text-center max-md:px-0.5">
                   <Switch checked={k.email} disabled={!prefs.email_available} onChange={(v) => set(k.kind, "email", v)} label={t("profile.emailFor", { what: t(`profile.kinds.${k.kind}`) })} />
                 </td>
+                {prefs.push_available && (
+                  <td className="px-2 py-2.5 text-center max-md:px-0.5">
+                    <Switch checked={k.push} onChange={(v) => set(k.kind, "push", v)} label={t("profile.pushFor", { what: t(`profile.kinds.${k.kind}`) })} />
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -428,11 +438,12 @@ function NotificationsSection() {
   );
 }
 
-function PushRow() {
+export function PushRow() {
   const t = useT("shell");
   const toast = useToast();
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
+  const config = usePushConfig();
   useEffect(() => {
     let live = true;
     getPushState().then((s) => live && setState(s));
@@ -440,25 +451,36 @@ function PushRow() {
       live = false;
     };
   }, []);
+  const synced = useRef(false);
+  const pushConfig = config.data;
+  // Once the server's config is known, a browser subscription made with an old key is dropped and a current one is re-stored.
+  useEffect(() => {
+    if (!pushConfig || state !== "on" || synced.current) return;
+    synced.current = true;
+    syncPushSubscription(pushConfig).then(setState, () => undefined);
+  }, [pushConfig, state]);
   if (state === null) return null;
+  // Push is off for this workspace, or the server could not say: the switch stays off and nothing is asked of the browser.
+  const unavailable = state === "unavailable" || (state !== "unsupported" && (config.isError || config.data?.enabled === false));
   const toggle = async () => {
     setBusy(true);
     try {
-      const next = state === "on" ? await unsubscribeFromPush() : await subscribeToPush();
+      const next = state === "on" ? await unsubscribeFromPush() : await subscribeToPush(config.data);
+      synced.current = true; // just stored or removed here: nothing to bring in line
       setState(next);
-      toast(next === "on" ? t("profile.pushOn") : next === "denied" ? t("profile.pushDenied") : t("profile.pushOff"), { tone: next === "denied" ? "block" : "ok" });
+      toast(next === "on" ? t("profile.pushOn") : next === "denied" ? t("profile.pushDenied") : next === "unavailable" ? t("profile.pushUnavailable") : t("profile.pushOff"), { tone: next === "denied" ? "block" : "ok" });
     } catch (e) {
-      toast(errorMessage(e), { tone: "block" });
+      toast(e instanceof PushStateError ? t("profile.pushStateError") : errorMessage(e), { tone: "block" });
     } finally {
       setBusy(false);
     }
   };
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-card border border-line px-3.5 py-3">
-      <Switch checked={state === "on"} disabled={busy || state === "unsupported" || state === "denied"} onChange={toggle} label={t("profile.push")} />
+      <Switch checked={state === "on"} disabled={busy || state === "unsupported" || state === "denied" || (unavailable && state !== "on")} onChange={toggle} label={t("profile.push")} />
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] text-ink-2">{t("profile.push")}</span>
-        <span className="block text-[12px] text-ink-4">{state === "unsupported" ? t("profile.pushUnsupported") : state === "denied" ? t("profile.pushBlocked") : t("profile.pushHint")}</span>
+        <span className="block text-[12px] text-ink-4">{state === "unsupported" ? t("profile.pushUnsupported") : state === "denied" ? t("profile.pushBlocked") : unavailable ? t("profile.pushUnavailable") : t("profile.pushHint")}</span>
       </span>
     </div>
   );

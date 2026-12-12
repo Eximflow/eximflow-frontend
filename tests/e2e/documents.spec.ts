@@ -296,10 +296,10 @@ test.describe("TPL-01 / TPL-02 / TPL-03 templates", () => {
     await expect(source).toBeVisible({ timeout: 60_000 });
     await expect(page.getByText("Renders on the sample shipment.")).toBeVisible({ timeout: 20_000 });
     const text = await source.inputValue();
-    await source.fill(text.replace("{{ doc_number }}", "{{ doc_numbr }}"));
+    await source.fill(text.replace("{{ doc.number }}", "{{ doc.numbr }}"));
     await expect(page.getByText(/^Line \d+:/)).toBeVisible({ timeout: 10_000 });
-    await source.fill(text.replace(/\{\{\s*totals\.total\s*\}\}/g, ""));
-    await expect(page.getByText(/must print totals\.total/)).toBeVisible({ timeout: 10_000 });
+    await source.fill(text.replace(/\{\{\s*totals\.amount\s*\}\}/g, ""));
+    await expect(page.getByText(/must print totals\.amount/)).toBeVisible({ timeout: 10_000 });
   });
 
   test("a buyer variant prints in the buyer's language", async ({ page }) => {
@@ -369,28 +369,32 @@ test.describe("TPL-04 template designer", () => {
     await open(page, "/settings/templates/PL/design");
     await expect(blocks(page).first()).toBeVisible({ timeout: 60_000 });
     const count = await blocks(page).count();
-    await page.getByRole("button", { name: "Add Route" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
+    await page.getByRole("button", { name: "Add Totals" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
     await expect(blocks(page)).toHaveCount(count + 1);
-    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Route, 1 of ${count + 1}`);
-    await expect(page.getByRole("button", { name: "Route (already on the page)" })).toBeDisabled();
+    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Totals, 1 of ${count + 1}`);
+    await expect(page.getByRole("button", { name: "Totals (already on the page)" })).toBeDisabled();
   });
 
-  test("a source edited by hand after the designer saved it asks before reopening the layout", async ({ page }) => {
+  test("a hand-written source on a designed template asks before it drops the layout, then the designer starts again", async ({ page }) => {
     test.skip(isPhone(), "source editing on desktop");
     await open(page, "/settings/templates/CI");
     const source = page.locator("#template-source");
     await expect(source).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText("Wording on the page")).toBeVisible();
+    await expect(page.getByText("Wording on the page", { exact: true }).filter({ visible: true })).toBeVisible();
     const text = await source.inputValue();
     await source.fill(text.replace("</article>", "<p>Hand-written line</p>\n</article>"));
-    await page.getByRole("button", { name: "Save template" }).click();
-    await expect(page.getByText(/^Saved /)).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText(/edited by hand after the designer saved it/)).toBeVisible();
-    await page.getByRole("link", { name: "Open the designer" }).first().click();
-    await expect(page.getByRole("heading", { name: "The source was edited after the designer saved it" })).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Open the designer's layout" }).click();
+    await page.getByRole("button", { name: "Save template", exact: true }).filter({ visible: true }).click();
+    // Saving a source discards the visual layout: say so first (the layout is not sent with it).
+    const warning = page.getByRole("dialog", { name: "Replace the designed layout with your edits?", exact: true }).filter({ visible: true });
+    await expect(warning).toBeVisible();
+    await warning.getByRole("button", { name: "Save and discard the layout", exact: true }).filter({ visible: true }).click();
+    await expect(page.getByText(/^Saved /).filter({ visible: true })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText(/This template is written by hand/).filter({ visible: true })).toBeVisible();
+    await page.getByRole("link", { name: "Open the designer", exact: true }).filter({ visible: true }).first().click();
+    await expect(page.getByRole("heading", { name: "This template was written by hand", exact: true }).filter({ visible: true })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: "Start from the standard layout", exact: true }).filter({ visible: true }).click();
     await expect(blocks(page).first()).toBeVisible();
-    await expect(page.getByRole("button", { name: "Save layout" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Save layout", exact: true }).filter({ visible: true })).toBeEnabled();
   });
 
   test("phone: page, block and preview tabs; add a block from the sheet", async ({ page }) => {
@@ -409,6 +413,20 @@ test.describe("TPL-04 template designer", () => {
     await page.getByRole("tab", { name: /Preview/ }).click();
     await expect(page.getByRole("document", { name: "Preview on sample data" })).toBeVisible({ timeout: 30_000 });
     await noHorizontalScroll(page);
+  });
+
+  test("Show archived is offered to owners and admins; a viewer is stopped at No access", async ({ page }) => {
+    await open(page, "/settings/templates");
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("switch", { name: "Show archived" }).click();
+    await expect(page.getByRole("region", { name: "Archived templates" })).toBeVisible();
+    await cookies(page, { ef_demo_subject: "demo_viewer" });
+    await open(page, "/settings/templates");
+    // The shell gates /settings/templates on settings:manage (components/shell/nav.ts), and only owner/admin hold it
+    // (both also hold records:archived), so a viewer lands on No access and never sees the switch.
+    await expect(page.getByText("No access", { exact: true })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "Document templates" })).toHaveCount(0);
+    await expect(page.getByRole("switch", { name: "Show archived" })).toHaveCount(0);
   });
 
   test("a viewer sees the layout but can't change it", async ({ page }) => {

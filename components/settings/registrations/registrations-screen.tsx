@@ -2,6 +2,7 @@
 
 // SET-03 Registrations: tax and trade ids from the country pack (PackForm), expiry, what prints on documents.
 import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   addableTypes,
@@ -15,11 +16,18 @@ import {
 } from "@/lib/api/registrations";
 import { registrationKeys, useArchiveRegistration, useCreateRegistration, useRegistrations, useRegistrationTypes, useUpdateRegistration } from "@/lib/api/registrations/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
+import type { Entity } from "@/lib/api/entities";
+import { useEntities } from "@/lib/api/entities/hooks";
 import { DataTable, PackForm, SectionDrawer, type FieldSpec, type FormValues, type TableColumn } from "@/components/patterns";
 import { Button, Callout, ConfirmDialog, CountryPicker, Drawer, Select, Switch, RefChip, Flag } from "@/components/ui";
 import { countryName } from "@/components/ui/display";
 import { IconPlus, IconEdit, IconArchive } from "@/components/ui/icons";
 import { formatDate } from "@/lib/format";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { DraftMarksSync, withMarks, type DraftMarks } from "../draft-marks";
+import { applyRegistrationDraft, filledStrings, putValues } from "../draft-adapters";
+import { EInvoicingSection } from "./e-invoicing-section";
 import { DATE_Y, DrawerBody, Panel, ReadOnlyNote, SettingsPage, str, throwIfErrors, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
 
 export function RegistrationsScreen() {
@@ -34,7 +42,26 @@ export function RegistrationsScreen() {
   const update = useUpdateRegistration();
   const archive = useArchiveRegistration();
   const run = useRun();
-  const [editing, setEditing] = useState<Registration | "new" | null>(null);
+  const router = useRouter();
+  const params = useSearchParams();
+  // BEGIN #227 REX: "Add REX number" links here with ?new=<type>&entity=<id>; the drawer opens prefilled.
+  const prefill = useMemo(() => {
+    const type = params.get("new");
+    // A person who can't manage settings can't add a registration: the link's prefill is ignored.
+    return type && canEdit ? { type: type.toUpperCase(), entity: params.get("entity") ?? "" } : null;
+  }, [params, canEdit]);
+  const entities = useEntities();
+  const liveEntities = useMemo(() => (entities.data?.items ?? []).filter((e) => !e.archived_at), [entities.data]);
+  const [picked, setEditing] = useState<Registration | "new" | null>(null);
+  const [dismissed, setDismissed] = useState(false);
+  // permissions load after the first render, so the prefill opens the drawer as soon as it applies
+  const editing = picked ?? (prefill && !dismissed ? "new" : null);
+  const closeDrawer = () => {
+    setEditing(null);
+    setDismissed(true);
+    if (prefill) router.replace("/settings/registrations");
+  };
+  // END #227 REX
   const [packOpen, setPackOpen] = useState(false);
   const [archiving, setArchiving] = useState<Registration | null>(null);
 
@@ -50,6 +77,9 @@ export function RegistrationsScreen() {
         ? t("registrations.status.expiring", { days: r.days_to_expiry ?? 0 })
         : tx(`registrations.status.${r.status}`);
 
+  // BEGIN #227 REX
+  const entityCode = (id: string | null | undefined) => liveEntities.find((e) => e.id === id)?.code ?? "";
+  // END #227 REX
   const columns: TableColumn<Registration>[] = [
     {
       id: "type",
@@ -65,6 +95,20 @@ export function RegistrationsScreen() {
         </span>
       ),
     },
+    // BEGIN #227 REX: the legal entity, when the workspace has more than one
+    ...(liveEntities.length > 1
+      ? [
+          {
+            id: "entity",
+            header: t("registrations.col.entity"),
+            value: (r: Registration) => entityCode(r.entity_id),
+            width: 120,
+            card: "hidden",
+            cell: (r: Registration) => <span className="mono text-[12.5px] text-ink-3">{entityCode(r.entity_id) || "–"}</span>,
+          } satisfies TableColumn<Registration>,
+        ]
+      : []),
+    // END #227 REX
     {
       id: "number",
       header: t("registrations.col.number"),
@@ -231,7 +275,7 @@ export function RegistrationsScreen() {
         />
       </Panel>
 
-      <RegistrationDrawer editing={editing} home={home} held={rows} onClose={() => setEditing(null)} />
+      <RegistrationDrawer editing={prefill && !entities.isSuccess ? null : editing} home={home} held={rows} entities={liveEntities} prefill={prefill} onClose={closeDrawer} />
       <PackDrawer open={packOpen} onClose={() => setPackOpen(false)} country={home} held={rows.filter((r) => !r.archived_at && r.country === home)} />
       <ConfirmDialog
         open={!!archiving}
@@ -253,20 +297,112 @@ export function RegistrationsScreen() {
       >
         {t("registrations.archiveBody")}
       </ConfirmDialog>
+      <EInvoicingSection />
     </SettingsPage>
   );
 }
 
 /** Add or edit one registration (any country: an EORI for an EU warehouse, a TRN for a UAE branch). */
-function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registration | "new" | null; home: string; held: Registration[]; onClose: () => void }) {
+function RegistrationDrawer({ editing, home, held, entities, prefill, onClose }: { editing: Registration | "new" | null; home: string; held: Registration[]; entities: Entity[]; prefill: { type: string; entity: string } | null; onClose: () => void }) {
   const { t } = useSettingsT();
   const create = useCreateRegistration();
   const update = useUpdateRegistration();
   const client = useQueryClient();
   const isNew = editing === "new";
   const r = isNew ? null : editing;
+  // BEGIN #227 REX: with one legal entity there is nothing to choose (entity_id is omitted).
+  const multi = entities.length > 1;
+  const preEntity = prefill ? entities.find((e) => e.id === prefill.entity) : undefined;
+  // a link that names no entity leaves the choice to the person (the shipment's entity isn't exposed yet)
+  const startEntity = preEntity ?? (prefill ? undefined : (entities.find((e) => e.is_default) ?? entities[0]));
+  const entityField: FieldSpec[] = multi
+    ? [
+        {
+          name: "entity_id",
+          label: t("registrations.fields.entity"),
+          type: "custom",
+          required: true,
+          readOnly: !isNew,
+          help: t("registrations.help.entity"),
+          render: (p) => (
+            <Select
+              id={p.id}
+              value={p.value}
+              onChange={(v) => {
+                p.onChange(v);
+                // the registration's country follows the entity's; the type is kept while that stays the same
+                const country = entities.find((e) => e.id === v)?.country ?? home;
+                if (country !== String(p.values.country ?? "")) {
+                  p.setValue("country", country);
+                  // a type the link asked for stays (the server refuses it for a country whose pack lacks it)
+                  if (String(p.values.type_code ?? "") !== prefill?.type) p.setValue("type_code", "");
+                }
+              }}
+              options={entities.map((e) => ({ value: e.id, label: e.legal_name, hint: e.code }))}
+              disabled={p.disabled}
+              invalid={p.invalid}
+            />
+          ),
+        },
+      ]
+    : [];
+  // END #227 REX
+
+  // Draft with AI (New registration only): the certificate fills type, number, country, issuer and dates; the drawer keeps the
+  // certificate's document id so the saved registration has it attached. Nothing is saved until "Add registration".
+  const outcome = useDraftOutcome();
+  const [documentId, setDocumentId] = useState<string | null>(null);
+  const [marks, setMarks] = useState<DraftMarks>({});
+  const startCountry = (multi && startEntity?.country) || home;
+  const forgetDraft = () => {
+    setDocumentId(null);
+    setMarks({});
+  };
+  const draftRow: FieldSpec[] = isNew
+    ? [
+        {
+          name: "_draft",
+          label: "",
+          type: "custom",
+          span: 2,
+          // A custom field is the only way to reach the drawer's form values from here: SectionDrawer (components/patterns,
+          // do not touch) has no slot above its fields. Follow-up: give it an `intro` slot like the create drawers have.
+          render: (p) => (
+            <>
+            <FormDraftButton
+              kind="registration"
+              className="max-md:min-h-11 max-md:w-full md:self-start"
+              outcome={outcome}
+              // The country the drawer opened with is a default, not something the person filled in.
+              current={() => {
+                const filled = filledStrings(p.values, ["type_code", "number", "country", "issuer", "valid_from", "valid_to"]);
+                if (filled.country === startCountry) delete filled.country;
+                return { ...filled, ...(documentId ? { document_id: documentId } : {}) };
+              }}
+              apply={(picked) => {
+                const r = applyRegistrationDraft(picked);
+                putValues(p.setValue, r.values);
+                // A new country with no type from the draft: the old type may not exist there (the country picker clears it the
+                // same way). A type the link asked for stays when the country is the one the drawer opened with.
+                const moved = r.values.country && r.values.country !== String(p.values.country ?? "");
+                if (moved && !r.values.type_code) p.setValue("type_code", r.values.country === startCountry && prefill?.type ? prefill.type : "");
+                if (r.documentId) setDocumentId(r.documentId);
+                setMarks((prev) => ({ ...prev, ...Object.fromEntries(r.applied.filter((f) => f.path !== "document_id").map((f) => [f.path, { confidence: f.confidence, value: r.values[f.path] }])) }));
+                return r.applied;
+              }}
+            />
+            <DraftMarksSync values={p.values} marks={marks} onChange={setMarks} />
+            </>
+          ),
+        },
+      ]
+    : [];
 
   const fields: FieldSpec[] = [
+    ...draftRow,
+    // BEGIN #227 REX
+    ...entityField,
+    // END #227 REX
     {
       name: "country",
       label: t("registrations.fields.country"),
@@ -293,7 +429,7 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
       type: "custom",
       required: true,
       readOnly: !isNew,
-      render: (p) => <TypeSelect id={p.id} country={String(p.values.country ?? "")} value={p.value} onChange={p.onChange} disabled={p.disabled} invalid={p.invalid} held={held} keep={r?.type_code} />,
+      render: (p) => <TypeSelect id={p.id} country={String(p.values.country ?? "")} value={p.value} onChange={p.onChange} disabled={p.disabled} invalid={p.invalid} held={multi ? held.filter((h) => (h.entity_id ?? null) === (String(p.values.entity_id ?? "") || null)) : held} keep={r?.type_code} />,
     },
     {
       name: "number",
@@ -350,13 +486,20 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
     <SectionDrawer
       key={isNew ? "new" : (r?.id ?? "none")}
       open={!!editing}
-      onClose={onClose}
+      onClose={() => {
+        outcome.discarded();
+        forgetDraft();
+        onClose();
+      }}
       title={isNew ? t("registrations.add") : t("registrations.editTitle", { name: r?.type_name ?? "" })}
       saveLabel={isNew ? t("registrations.addConfirm") : t("common.save")}
-      fields={fields}
+      fields={withMarks(fields, marks)}
       initial={
         r
           ? {
+              // BEGIN #227 REX
+              entity_id: r.entity_id ?? "",
+              // END #227 REX
               country: r.country,
               type_code: r.type_code,
               number: r.number,
@@ -368,8 +511,11 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
               notes: r.notes ?? "",
             }
           : {
-              country: home,
-              type_code: "",
+              // BEGIN #227 REX
+              entity_id: multi ? (startEntity?.id ?? "") : "",
+              country: (multi && startEntity?.country) || home,
+              type_code: prefill?.type ?? "",
+              // END #227 REX
               number: "",
               print_on_documents: true,
             }
@@ -377,6 +523,9 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
       onSave={async (v: FormValues) => {
         const country = str(v.country) || home;
         const body: RegistrationCreate = {
+          // BEGIN #227 REX
+          ...(multi && str(v.entity_id) ? { entity_id: str(v.entity_id) } : {}),
+          // END #227 REX
           country,
           type_code: str(v.type_code),
           number: str(v.number).toUpperCase().replace(/\s+/g, ""),
@@ -386,6 +535,7 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
           scope: str(v.scope) || null,
           notes: str(v.notes) || null,
           print_on_documents: v.print_on_documents === true,
+          ...(isNew && documentId ? { document_id: documentId } : {}),
         };
         const types = await client.ensureQueryData({
           queryKey: registrationKeys.types(country),
@@ -399,11 +549,17 @@ function RegistrationDrawer({ editing, home, held, onClose }: { editing: Registr
           ),
         );
         if (r) {
-          const { country: _c, type_code: _t, ...patch } = body;
+          const { country: _c, type_code: _t, entity_id: _e, ...patch } = body; // #227 REX: entity_id
           void _c;
           void _t;
+          void _e; // #227 REX
           await update.mutateAsync({ registration: r, patch });
         } else await create.mutateAsync(body);
+        outcome.saved(body);
+        forgetDraft();
+        // BEGIN #227 REX: the entity detail lists its registrations ("Add REX number" goes away once one is live)
+        void client.invalidateQueries({ queryKey: ["entities"] });
+        // END #227 REX
       }}
     />
   );

@@ -18,7 +18,7 @@ function stubFetch(status: number, body?: unknown, headers: Record<string, strin
 describe("operations map", () => {
   it("covers every operation in openapi.json with method, path and domain", () => {
     const ids = Object.keys(OPERATIONS);
-    expect(ids.length).toBe(487);
+    expect(ids.length).toBe(1091);
     expect(opMeta("list_parties")).toMatchObject({ method: "GET", path: "/parties", domain: "parties" });
     expect(opMeta("update_party").path).toBe("/parties/{party_id}");
     expect(opMeta("me").screens).toContain("SET-02");

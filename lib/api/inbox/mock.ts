@@ -78,7 +78,7 @@ function approvalFor(d: ThreadDetail, body: string, instruction: string): Propos
       automation: "smart_inbox",
       automation_name: "Smart inbox",
       ai_run_id: newUid("run"),
-      channel: d.channel,
+      channel: d.channel === "a2a" ? null : d.channel,
       confidence: "0.87",
       created_at: now,
       decided_at: null,
@@ -250,6 +250,7 @@ export const inboxMock: InboxApi = {
     const now = new Date().toISOString();
     const docId = newUid("doc");
     const doc: DocumentRead = {
+      signed: false,
       id: docId,
       lineage_id: docId,
       document_type_code: body.document_type_code ?? "other",

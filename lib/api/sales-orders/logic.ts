@@ -5,6 +5,9 @@
  */
 import type { Money, Tone } from "@/lib/api/core/types";
 import { Dec, dec, sum } from "@/lib/api/sales/decimal";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
+
+export { isTaxRate, taxRateText } from "@/lib/api/core/tax-rate";
 import { minorUnits } from "@/lib/api/sales/currency";
 import { validateIncoterm } from "@/lib/api/sales/incoterms";
 import { missingText } from "@/lib/api/sales/pricing";
@@ -238,7 +241,7 @@ const HEADER_KEYS: (keyof SalesOrderAmendChanges & keyof SalesOrder)[] = [
   "notes",
 ];
 
-const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id"] as const;
+const LINE_KEYS = ["product_id", "description", "quantity", "unit", "packing", "unit_price", "discount_pct", "unit_cost", "supplier_id", "tax_rate_pct"] as const;
 
 function sameValue(a: unknown, b: unknown): boolean {
   if ((a ?? null) === (b ?? null)) return true;
@@ -298,6 +301,7 @@ export function validateAmend(so: SalesOrder, f: Fulfilment | undefined, body: S
   const lines = body.changes.lines;
   if (lines) {
     lines.forEach((l, i) => {
+      if (l.tax_rate_pct !== null && l.tax_rate_pct !== undefined && String(l.tax_rate_pct) !== "" && !isTaxRate(String(l.tax_rate_pct))) e[`lines.${i}.tax_rate_pct`] = "Enter a rate from 0 to 100 with up to 4 decimals.";
       if (!l.id) return;
       const before = so.lines.find((x) => x.id === l.id);
       const fl = floors.get(l.id);
@@ -316,7 +320,7 @@ export function validateAmend(so: SalesOrder, f: Fulfilment | undefined, body: S
 
 /** Amendment lines from the current order (the editor's starting point). */
 export function amendLinesFrom(so: SalesOrder): AmendLineDraft[] {
-  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null }));
+  return so.lines.map((l) => ({ id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_price, discount_pct: l.discount_pct, unit_cost: l.unit_cost ?? null, supplier_id: l.supplier_id ?? null, tax_rate_pct: l.tax_rate_pct ?? null }));
 }
 
 /* ------------------------------------------------------------------ shipments (SO-06) */
@@ -483,24 +487,36 @@ export interface CreditCheck {
   tone: Tone;
 }
 
-/** SO-08: would confirming this order take the buyer over their limit? Same-currency figures only. */
+/**
+ * SO-08: would confirming this order take the buyer over their binding limit? Figures are in the workspace base
+ * currency; an order in another currency isn't added (the panel says so), and `unconverted` amounts never are.
+ */
 export function creditCheck(x: CreditExposure, order: Pick<SalesOrder, "id" | "total_amount" | "currency">): CreditCheck {
-  const d = digits(x.currency);
-  const counted = x.orders.some((o) => o.id === order.id);
-  const add = !counted && order.total_amount && order.currency === x.currency ? dec(order.total_amount) : Dec.ZERO;
-  const after = dec(x.exposure).add(add);
-  const limit = x.limit ? dec(x.limit) : null;
+  const cur = x.base_currency;
+  const d = digits(cur);
+  const binding = x.limits.find((l) => l.id === x.binding_limit_id) ?? x.limits[0] ?? null;
+  const limitAmount = binding ? (binding.base_amount ?? (binding.currency === cur ? binding.amount : null)) : null;
+  const counted = x.order_id === order.id;
+  const add = !counted && order.total_amount && order.currency === cur ? dec(order.total_amount) : Dec.ZERO;
+  const exposure = dec(x.total);
+  const after = exposure.add(add);
+  const limit = limitAmount ? dec(limitAmount) : null;
   const over = limit ? after.gt(limit) : false;
   const util = limit && limit.isPositive() ? Number(after.div(limit).round(4).toString()) : null;
   return {
-    limit: limit ? { amount: limit.toFixed(d), currency: x.currency } : null,
-    exposure: { amount: dec(x.exposure).toFixed(d), currency: x.currency },
-    after: { amount: after.toFixed(d), currency: x.currency },
-    available: limit ? { amount: limit.sub(after).toFixed(d), currency: x.currency } : null,
+    limit: limit ? { amount: limit.toFixed(d), currency: cur } : null,
+    exposure: { amount: exposure.toFixed(d), currency: cur },
+    after: { amount: after.toFixed(d), currency: cur },
+    available: limit ? { amount: limit.sub(after).toFixed(d), currency: cur } : null,
     overLimit: over,
     utilisation: util,
     tone: over ? "block" : util !== null && util >= 0.85 ? "warn" : "ok",
   };
+}
+
+/** Confirming an order over the limit answers 202 with the order unchanged and a pending `credit_hold` (ADR 0132). */
+export function creditHeld(order: { credit_hold?: { status: string } | null }): boolean {
+  return order.credit_hold?.status === "pending";
 }
 
 /* ------------------------------------------------------------------ payments (SO-02f) */

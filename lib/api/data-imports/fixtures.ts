@@ -1,6 +1,6 @@
 import { DAY, fromNow } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
-import { parseCsv, proposeMapping, type ImportRecord } from "./logic";
+import { parseCsv, proposeMapping, type ImportRecordOfKind } from "./logic";
 
 /** Records that already exist in the demo workspace (duplicates on import). */
 export const EXISTING = {
@@ -27,7 +27,7 @@ export function unfinishedCells(): string[][] {
   return parseCsv(SAMPLE_PARTIES_CSV).slice(1);
 }
 
-export function importFixtures(): ImportRecord[] {
+export function importFixtures(): ImportRecordOfKind[] {
   const [headers, ...body] = parseCsv(SAMPLE_PARTIES_CSV);
   const at = fromNow(-2 * 3_600_000);
   return [

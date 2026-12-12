@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/i18n";
 import { Chip, NameAvatar, PriorityGlyph, StateIcon, type Glyph, type PriorityLevel } from "./parts";
 
 export interface ViewItem {
@@ -69,6 +70,7 @@ export function GroupedList({
   codeWidth?: string;
   label?: string;
 }) {
+  const t = useT("patterns");
   return (
     <section aria-label={label} className="flex animate-up flex-col gap-1" style={{ animationDelay: "0.06s" }}>
       {groups.map((g) => {
@@ -111,7 +113,7 @@ export function GroupedList({
                     </button>
                   </li>
                 ))}
-                {g.items.length === 0 && <li className="py-2.5 pl-11 pr-5 text-[12.5px] text-ink-5">Nothing here</li>}
+                {g.items.length === 0 && <li className="py-2.5 pl-11 pr-5 text-[12.5px] text-ink-5">{t("viewsUi.grouped.empty")}</li>}
               </ul>
             )}
           </div>

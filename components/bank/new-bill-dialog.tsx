@@ -20,7 +20,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const errorText = useErrorText();
   const toast = useToast();
   const create = useCreateBankSubmission();
-  const lcs = useLettersOfCredit({ limit: 200 });
+  const lcs = useLettersOfCredit({ limit: 200, role: "beneficiary" });
   const accounts = useBankAccounts();
   const [route, setRoute] = useState<BankRoute>(lcId ? "lc" : "dp");
   const [lc, setLc] = useState(lcId ?? "");
@@ -99,7 +99,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
     }
   };
 
-  const lcOptions = lcs.items.filter((l) => !isEnded(l.status) && (l.status === "accepted" || l.status === "utilized" || l.id === lcId)).map((l) => ({ value: l.id, label: l.lc_number, hint: `${l.balance ? formatDecimal(l.balance, { scale: 2 }) : formatDecimal(l.amount, { scale: 2 })} ${l.currency}` }));
+  const lcOptions = lcs.items.filter((l) => !isEnded(l.status) && (l.status === "accepted" || l.status === "utilized" || l.id === lcId)).map((l) => ({ value: l.id, label: l.lc_number ?? t("shared.notStated"), hint: `${l.balance ? formatDecimal(l.balance, { scale: 2 }) : formatDecimal(l.amount, { scale: 2 })} ${l.currency}` }));
 
   return (
     <PaddedDialog

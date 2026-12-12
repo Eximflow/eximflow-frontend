@@ -11,7 +11,7 @@ import { validateAwbNumber } from "@/lib/api/transport-documents";
 import { SHIPMENT_IDS } from "@/lib/api/shipment-ops/fixtures";
 import { resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { mockPartyDirectory, partyFromFacts, portZone, useShipmentFacts } from "@/lib/api/shipment-ops/facts";
-import { containersRead, opsOf } from "@/lib/api/shipment-ops/state";
+import { containersRead, generatedDocumentRead, opsOf } from "@/lib/api/shipment-ops/state";
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -102,5 +102,14 @@ describe("AI drafts (mock)", () => {
     const d = await createAiDraft("packing_list", { subject: { type: "shipment", id: SHIPMENT_IDS.s0418 } });
     expect(d.fields.length).toBeGreaterThan(0);
     expect(d.fields[0].path).toMatch(/^suggestion\./);
+  });
+});
+
+describe("generatedDocumentRead carries the issued and out-of-date flags (#551)", () => {
+  it("a drafted record is proposed and current; an issued, stale one says so", () => {
+    const rec = opsOf(SHIPMENT_IDS.s0418).documents.find((x) => x.type === "SI")!;
+    expect(generatedDocumentRead(SHIPMENT_IDS.s0418, rec)).toMatchObject({ status: "proposed", out_of_date: false, issued_at: null });
+    const issued = generatedDocumentRead(SHIPMENT_IDS.s0418, { ...rec, status: "issued", out_of_date: true });
+    expect(issued).toMatchObject({ status: "issued", out_of_date: true, issued_at: rec.created_at });
   });
 });

@@ -2,7 +2,7 @@ import { DAY, fromNow } from "@/lib/api/core/mock";
 import { fixtureId, memberUserId } from "@/lib/api/setup/mock-kit";
 import type { CheckRule, RulePackVersion, RuleSuggestion, StoredDependency as DependencySpec, StoredRule as RuleSpec } from "./logic";
 
-const rule = (rule_key: string, name: string, document_type_code: string, needed_by_stage: RuleSpec["needed_by_stage"], provider: RuleSpec["provider"], o: Partial<RuleSpec> = {}): RuleSpec => ({ rule_key, name, document_type_code, needed_by_stage, provider, conditions: {}, is_active: true, level: "mandatory", priority: 100, side: "any", lead_time_days: null, note: null, source_citation: null, ...o });
+const rule = (rule_key: string, name: string, document_type_code: string, needed_by_stage: RuleSpec["needed_by_stage"], provider: RuleSpec["provider"], o: Partial<RuleSpec> = {}): RuleSpec => ({ rule_key, name, document_type_code, needed_by_stage, provider, conditions: {}, is_active: true, level: "mandatory", priority: 100, side: "any", requirement_kind: "document", status: "to_verify", lead_time_days: null, note: null, source_citation: null, ...o });
 const dep = (document_type_code: string, depends_on_type_code: string, kind: DependencySpec["kind"] = "needs_data"): DependencySpec => ({ document_type_code, depends_on_type_code, kind });
 
 export interface PackSeed {

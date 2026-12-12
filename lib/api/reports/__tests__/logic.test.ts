@@ -35,6 +35,7 @@ import {
   ratio,
   reportAvailability,
   reportQueryToParams,
+  chartMeasureAvailable,
   reportViewPage,
   resultPoints,
   samePeriodLastYear,
@@ -147,8 +148,8 @@ describe("columns and permissions", () => {
     expect(canSeeColumn({ sensitivity: "cost" }, ROLE_PERMISSIONS.sales)).toBe(true);
     expect(canSeeColumn({ sensitivity: "cost" }, ROLE_PERMISSIONS.viewer)).toBe(false);
     const { visible, hidden } = splitColumns(def("margin"), ROLE_PERMISSIONS.viewer);
-    expect(hidden).toEqual(["costed_cost_base", "costed_margin", "actual_cost_base", "actual_margin", "variance_base", "variance_driver"]);
-    expect(visible.map((c) => c.key)).toContain("revenue_base");
+    expect(hidden).toEqual(["revenue_base", "costed_cost_base", "costed_margin", "actual_cost_base", "actual_margin", "variance_base", "variance_driver"]);
+    expect(visible.map((c) => c.key)).toContain("etd");
   });
 
   it("says why a report isn't available", () => {
@@ -250,15 +251,36 @@ describe("saved report views", () => {
   it("stores the state under short keys and reads it back", () => {
     const state: ReportViewState = { ...defaultViewState(ob), filters: { delayed: true, status: ["confirmed"] }, group_by: "buyer", sort: "-balance_value_base", columns: ["order", "buyer"], show: "chart" };
     const body = viewStateToSavedView(state);
-    expect(body.filters).toMatchObject({ rf: { delayed: true, status: ["confirmed"] }, s: "-balance_value_base", cols: ["order", "buyer"], show: "chart" });
-    const view = savedViewToReportView(sv(body.filters, body.group_by), ob);
+    expect(body.filters).toEqual({ rf: { delayed: true, status: ["confirmed"] } });
+    expect(body).toMatchObject({ sort: "-balance_value_base", columns: ["order", "buyer"], display: { show: "chart" } });
+    const view = savedViewToReportView({ ...sv(body.filters, body.group_by), sort: body.sort, columns: body.columns, display: body.display }, ob);
     expect(view).toMatchObject({ id: "v1", report_key: "order-book", version: 3 });
     expect(isViewDirty(view.state, state)).toBe(false);
     expect(reportViewPage("order-book")).toBe("report:order-book");
   });
 
-  it("tolerates views saved by older versions", () => {
-    const view = savedViewToReportView(sv({ rf: { status: ["bogus"] }, cols: ["gone"], show: "weird" } as never, "not-a-group"), ob);
+  it("names the page by the backend key", () => {
+    expect(reportViewPage("ageing")).toBe("report:receivables-ageing");
+    expect(reportViewPage("realisation")).toBe("report:realisation-pending");
+    expect(reportViewPage("incentives")).toBe("report:incentives-pending");
+  });
+
+  it("sends the report's default sort as null, so a team view never names a restricted sort column", () => {
+    const sales = def("sales");
+    const state: ReportViewState = { ...defaultViewState(sales), sort: sales.default_sort };
+    expect(viewStateToSavedView(state, sales).sort).toBeNull();
+    expect(viewStateToSavedView({ ...state, sort: "-other" }, sales).sort).toBe("-other");
+  });
+
+  it("ignores a chart measure that isn't in the returned columns", () => {
+    expect(chartMeasureAvailable("unit_cost", [{ key: "order" }, { key: "buyer" }])).toBe(false);
+    expect(chartMeasureAvailable("unit_cost", [{ key: "unit_cost" }])).toBe(true);
+    expect(chartMeasureAvailable("count", [{ key: "order" }])).toBe(true);
+    expect(chartMeasureAvailable("unit_cost", undefined)).toBe(true);
+  });
+
+  it("falls back to defaults for unknown filters, columns, show values and group-bys", () => {
+    const view = savedViewToReportView({ ...sv({ rf: { status: ["bogus"] }, } as never, "not-a-group"), columns: ["gone"], display: { show: "weird" } }, ob);
     expect(view.state.filters).toEqual({});
     expect(view.state.columns).toBeNull();
     expect(view.state.show).toBe("both");

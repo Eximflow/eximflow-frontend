@@ -127,6 +127,11 @@
     "send": "Send to forwarder",
     "askOwner": "Ask an owner to send",
     "changedSinceSent": "Changed since it was sent: draft and send it again.",
+    "statusDraft": "Edited since the last SI document: draft it again before sending.",
+    "statusDrafted": "The SI document matches these instructions and is ready to send.",
+    "reloadTitle": "These instructions changed",
+    "reloadBody": "Someone changed these shipping instructions after you opened them. Reload to see the latest, then make your change again.",
+    "reload": "Reload",
     "setForwarder": "Set the forwarder",
     "pane": "View",
     "paneForm": "Data",
@@ -699,7 +704,6 @@
     "titleFor": "Packing list · {ref}"
   },
   "ai": {
-    "readConfirmation": "Fill from confirmation",
     "readContainer": "Read release order",
     "readTicket": "Read weighbridge ticket",
     "readBlDraft": "Read BL draft",
@@ -720,6 +724,7 @@
     "reviseConfirm": "Revise",
     "revised": "Packing list back to draft",
     "revisedBecause": "Revised: {reason}",
+    "draftRows": "Suggested by AI: {count, plural, one {# row} other {# rows}} added. Check each shipment line, then save.",
     "finalTitle": "Final · revision {revision}",
     "finalBody": "The packing list document was drafted from this version. Revise it with a reason to change it.",
     "newTitle": "A new packing list",
@@ -859,7 +864,20 @@
     "sdsMatch": "UN {un}, class {cls}, PG {pg} match SDS section 14.",
     "noDgBody": "None of the cargo lines' products carry dangerous goods data. If one should, add it on the product.",
     "productsLink": "Open products",
-    "sdsHelp": "Compares the UN number, class and packing group with each product's safety data sheet."
+    "sdsHelp": "Compares the UN number, class and packing group with each product's safety data sheet.",
+    "missingTitle": "Still needed to finalize",
+    "missing": {
+      "emergency_contact_name": "Emergency contact name",
+      "emergency_contact_phone": "24-hour emergency phone",
+      "signatory_name": "Name of the person signing",
+      "place_of_signing": "Place of signing"
+    },
+    "missingTechnical": "Technical name for line {line} (N.O.S.)",
+    "staleTitle": "This declaration changed",
+    "staleBody": "Someone changed it after you loaded it. Reload to see the latest version; your unsaved edits will be replaced.",
+    "reload": "Reload",
+    "missingOther": "Another detail is still needed",
+    "reasonTooShort": "Give a reason of at least 5 characters."
   },
   "closed": {
     "title": {
@@ -867,5 +885,70 @@
       "cancelled": "This shipment was cancelled"
     },
     "body": "Bookings, containers and documents stay as they were and can't be changed here."
+  },
+  "labels": {
+    "action": "Print labels",
+    "saveFirst": "Save the packing list first",
+    "title": "Print package labels",
+    "description": "One label per package or pallet, drafted as a document you can review and print.",
+    "per": "One label per",
+    "perPackage": "Package",
+    "perPallet": "Pallet",
+    "pageSize": "Label size",
+    "sizeA4": "A4 sheet",
+    "sizeThermal": "100 x 150 mm thermal",
+    "perPage": "Labels per A4 page",
+    "range": "Packages (optional)",
+    "rangeHint": "For example 1-20 or 1-20,25. Leave empty for all.",
+    "preview": "Preview",
+    "previewLabel": "Label preview",
+    "previewEmpty": "Choose the options and select Preview.",
+    "submit": "Draft labels",
+    "cancel": "Cancel",
+    "done": "Labels drafted ({number})",
+    "failedTitle": "Labels could not be made",
+    "error": {
+      "no_packing_list": "Save the packing list first.",
+      "labels_too_many": "More than 2,000 labels - print a range.",
+      "package_range_invalid": "The package range isn't valid. Use numbers from the packing list, like 1-20 or 1-20,25."
+    },
+    "noDraftRole": "Your role can't draft documents, so labels can only be previewed."
+  },
+  "loadPlan": {
+    "title": "Load plan",
+    "loading": "Loading the load plan",
+    "loadFailed": "The load plan didn't load.",
+    "noAccess": "You don't have access to the load plan.",
+    "emptyTitle": "Nothing to plan yet",
+    "emptyBody": "Add containers and packages to see how the load fits.",
+    "print": "Print load plan",
+    "printSaveFirst": "Save a packing list first",
+    "printed": "Load plan drafted ({number})",
+    "printFailed": "The load plan couldn't be drafted.",
+    "packages": "{count, plural, one {# package} other {# packages}}",
+    "numberNeeded": "No container number",
+    "typeUnknown": "Type not set",
+    "payload": "Payload",
+    "volume": "Volume",
+    "of": "{used} of {capacity} ({pct} %)",
+    "capacityUnknown": "Capacity unknown",
+    "typicalHint": "Typical capacity for this container type - check with the carrier",
+    "lines": "Lines in this container",
+    "noLines": "Nothing packed in this container.",
+    "linePackages": "{count, plural, one {# package} other {# packages}}",
+    "dgClass": "Class {imdg}",
+    "warnings": "Warnings",
+    "shipmentWarnings": "Shipment warnings",
+    "generatedAt": "Worked out {time}",
+    "warning": {
+      "over_payload": "Over the payload",
+      "near_payload": "Above 95 % of payload",
+      "over_volume": "More than fits by volume",
+      "missing_dimensions": "Some packages have no dimensions",
+      "missing_weight": "Some packages have no weight",
+      "dg_mixed_classes": "Different dangerous-goods classes in one container - check segregation",
+      "unassigned_packages": "{count, plural, one {# package not in a container} other {# packages not in a container}}"
+    },
+    "volumeUnknown": "Volume unknown"
   }
 }

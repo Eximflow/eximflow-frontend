@@ -8,7 +8,7 @@ export const DAY_MS = 86_400_000;
 const dayFormatters = new Map<string, Intl.DateTimeFormat>();
 
 /** The workspace's zone (calendar days belong to the workspace, not the viewer's laptop). */
-function workspaceZone(): string {
+export function workspaceZone(): string {
   const ctx = getLocaleContext();
   return ctx.workspaceTimeZone ?? ctx.timeZone;
 }

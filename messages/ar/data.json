@@ -1,31 +1,36 @@
 {
   "tally": {
     "title": "Tally",
-    "intro": "تُرحَّل الفواتير وإشعارات الدائن والمقبوضات إلى Tally عبر جسر صغير على الحاسوب الذي يشغّل Tally. لا يُرحَّل شيء حتى يصبح السجل نهائيًا.",
-    "readOnly": "يغيّر المالكون والمسؤولون إعداد Tally؛ ويمكن للمالية الاطلاع عليه.",
-    "syncNow": "زامِن الآن",
-    "syncQueued": "المزامنة في قائمة الانتظار. تُرحَّل القيود المعلّقة خلال الدقيقة القادمة.",
-    "bridgeOffline": "الجسر غير متصل. شغّل EximFlow Bridge على حاسوب Tally، ثم زامِن مرة أخرى.",
-    "offlineTitle": "الجسر لا يستجيب",
-    "offlineBody": "تنتظر القيود حتى يعود. تأكد أن {machine} يعمل وأن EximFlow Bridge قيد التشغيل.",
-    "bridge": {
-      "online": "متصل",
+    "intro": "تصل الفواتير وإشعارات الدائن والمقبوضات إلى Tally عبر جسر Tally، وهو برنامج صغير على الحاسوب الذي يشغّل Tally. يدخل السجل قائمة انتظار Tally تلقائيًا عندما يصبح نهائيًا.",
+    "readOnly": "يمكنك الاطلاع على إعداد Tally. يتطلب تغيير الربط صلاحية تغيير الإعدادات المالية.",
+    "connection": {
+      "not_set_up": "غير مُعدّ",
+      "waiting_for_bridge": "بانتظار الجسر",
       "offline": "غير متصل",
-      "never_connected": "لم يُربط"
+      "online": "متصل"
     },
-    "facts": {
-      "bridge": "الجسر",
+    "status": {
+      "title": "الاتصال",
+      "connection": "الاتصال",
       "company": "شركة Tally",
-      "lastSync": "آخر مزامنة",
-      "today": "اليوم"
+      "notSet": "غير محدد",
+      "lastSeen": "آخر ظهور {when}",
+      "lastSuccess": "آخر إرسال {when}",
+      "neverSent": "لم يُرسل شيء بعد",
+      "waiting": "بانتظار الإرسال",
+      "attention": "يحتاج إلى مراجعة",
+      "failed": "فشل",
+      "succeeded": "في Tally",
+      "missingTitle": "لا يمكن إرسال بعض السجلات بعد"
     },
-    "notInstalled": "لم يُثبَّت بعد",
-    "none": "غير محدد",
-    "never": "أبدًا",
-    "seen": "شوهد {when}",
-    "next": "التالي {when}",
-    "synced": "{count} تمت مزامنتها",
-    "pendingFailed": "{pending} معلّقة · {failed} فشلت",
+    "bridges": {
+      "title": "الجسور",
+      "version": "الجسر {version}",
+      "tallyUnknown": "لم يُبلَّغ عن إصدار Tally",
+      "seen": "آخر ظهور {when}",
+      "companyClosed": "الشركة غير مفتوحة في Tally على هذا الحاسوب. افتحها هناك حتى يمكن إرسال السجلات.",
+      "none": "لم يتصل أي جسر Tally بعد."
+    },
     "kinds": {
       "sales_invoice": "فاتورة تجارية",
       "credit_note": "إشعار دائن",
@@ -36,70 +41,193 @@
       "ledger": "دفتر الأستاذ",
       "party": "حساب الجهة"
     },
-    "ledgers": {
-      "sales_export": "مبيعات التصدير",
-      "sales_domestic": "المبيعات المحلية",
-      "freight": "الشحن المسترد",
-      "insurance": "التأمين المسترد",
-      "bank_charges": "الرسوم البنكية",
-      "forex_gain_loss": "أرباح أو خسائر الصرف",
-      "round_off": "فروق التقريب"
-    },
     "log": {
       "title": "سجل المزامنة",
-      "meta": "الإخفاقات أولًا، ليحل إصلاح واحد مشكلات كثيرة",
+      "meta": "كل سجل أُرسل إلى Tally، الأحدث أولًا",
       "filter": "عرض",
+      "kind": "النوع",
       "filters": {
         "all": "الكل",
-        "failed": "فشلت",
-        "pending": "معلّقة",
-        "synced": "تمت مزامنتها"
-      },
-      "group": "{message} · {count, plural, one {قيد واحد} two {قيدان} few {# قيود} many {# قيدًا} other {# قيد}}",
-      "empty": "لا شيء للعرض.",
-      "more": "حمّل الإدخالات الأقدم",
-      "retry": "أعد المحاولة",
-      "retrying": "جارٍ إعادة محاولة {ref}",
-      "attempts": "{count} محاولات",
-      "status": {
-        "synced": "تمت المزامنة",
-        "pending": "معلّق",
+        "needs_attention": "يحتاج إلى مراجعة",
         "failed": "فشل",
-        "retrying": "جارٍ إعادة المحاولة"
-      }
+        "pending": "قيد الانتظار",
+        "succeeded": "في Tally"
+      },
+      "kinds": {
+        "all": "كل الأنواع",
+        "ledger": "حسابات العملاء",
+        "sales_voucher": "قيود المبيعات",
+        "receipt_voucher": "قيود المقبوضات",
+        "credit_note_voucher": "قيود إشعارات الدائن",
+        "debit_note_voucher": "قيود إشعارات المدين",
+        "cancel_voucher": "الإلغاءات",
+        "export_masters": "الأسماء من Tally",
+        "purchase_voucher": "قيود المشتريات",
+        "payment_voucher": "قيود الدفع"
+      },
+      "empty": "لم يُرسل شيء إلى Tally بعد",
+      "emptyFiltered": "لا شيء يطابق هذه المرشحات.",
+      "more": "تحميل الإدخالات الأقدم",
+      "voucher": "{type} {number}",
+      "attempts": "{count, plural, zero {# محاولة} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+      "retry": "أعد المحاولة",
+      "retried": "أُعيد إلى قائمة الانتظار: {ref}",
+      "inTally": "موجود في Tally بالفعل",
+      "confirmTitle": "هل تريد وضع علامة على {ref} بأنه موجود في Tally بالفعل؟",
+      "confirmBody": "افعل ذلك فقط إذا وجدته في دفتر اليومية في Tally. لن يرسله EximFlow مرة أخرى.",
+      "confirm": "ضع علامة بأنه في Tally",
+      "confirmed": "وُضعت علامة بأنه في Tally"
     },
     "map": {
-      "title": "ربط أنواع القيود والحسابات",
-      "meta": "الأسماء كما هي في Tally تمامًا",
-      "vouchers": "أنواع القيود",
-      "ledgers": "الحسابات",
-      "parties": "حسابات الجهات",
-      "perParty": "حساب لكل جهة",
-      "perPartyHelp": "يُنشأ في Tally تحت «المدينون المتنوعون» عند عدم وجوده.",
-      "single": "حساب واحد للجميع",
-      "singleHelp": "يُرحَّل كل مشترٍ إلى الحساب نفسه.",
-      "singleLedger": "اسم الحساب",
-      "costCentre": "مركز التكلفة",
-      "costCentreHelp": "اختياري. يُطبَّق على كل قيد.",
-      "auto": "رحّل تلقائيًا",
-      "autoHelp": "تُرحَّل الفواتير والمقبوضات النهائية من تلقاء نفسها. عند الإيقاف: تنتظر «زامِن الآن».",
-      "nameError": "أدخل الاسم كما هو في Tally تمامًا (علامات الاقتباس والشرطات المائلة العكسية والأقواس الزاوية غير مسموحة).",
+      "title": "الربط",
+      "meta": "الأسماء كما هي تمامًا في Tally",
+      "groups": {
+        "company": "الشركة وتاريخ البدء",
+        "sales": "المبيعات والإشعارات",
+        "receipts": "المقبوضات والبنك",
+        "tax": "الضرائب والتقريب",
+        "customers": "العملاء",
+        "rates": "أسعار الصرف"
+      },
+      "enabled": "أرسل السجلات إلى Tally",
+      "enabledHelp": "تدخل الفواتير والإشعارات والمقبوضات النهائية قائمة انتظار Tally تلقائيًا.",
+      "company": "شركة Tally",
+      "companyRequired": "اختر شركة Tally قبل تشغيل الإرسال.",
+      "syncFrom": "أرسل السجلات المؤرخة ابتداءً من",
+      "syncFromHelp": "اتركه فارغًا لإرسال كل السجلات.",
+      "salesLedger": "حساب المبيعات",
+      "creditNoteLedger": "حساب إشعارات الدائن",
+      "debitNoteLedger": "حساب إشعارات المدين",
+      "salesVoucher": "نوع قيد المبيعات",
+      "creditNoteVoucher": "نوع قيد إشعار الدائن",
+      "debitNoteVoucher": "نوع قيد إشعار المدين",
+      "receiptVoucher": "نوع قيد المقبوضات",
+      "bankLedger": "الحساب البنكي",
+      "bankCharges": "حساب الرسوم البنكية",
+      "forex": "حساب أرباح وخسائر الصرف",
+      "roundOff": "حساب التقريب",
+      "customerGroup": "مجموعة العملاء",
+      "template": "اسم حساب العميل",
+      "templateHelp": "يُبنى من بيانات العميل: legal_name أو display_name أو country أو currency، كل منها بين أقواس معقوفة.",
+      "overrides": "{banks, plural, zero {# حساب بنكي} one {حساب بنكي واحد} two {حسابان بنكيان} few {# حسابات بنكية} many {# حسابًا بنكيًا} other {# حساب بنكي}} و{parties, plural, zero {# عميل} one {عميل واحد} two {عميلان} few {# عملاء} many {# عميلًا} other {# عميل}} تُرحَّل إلى حساباتها الخاصة.",
+      "currency": "يُرحَّل بعملة {currency}",
+      "rateSource": "سعر الصرف المستخدم",
+      "rateSources": {
+        "any": "أي سعر مسجل",
+        "reference": "السعر المرجعي",
+        "bank": "سعر البنك",
+        "manual": "سعر مُدخل يدويًا"
+      },
+      "rateMaxAge": "أقدم سعر يُستخدم",
+      "days": "أيام",
+      "noNames": "لم تُقرأ الأسماء من Tally بعد. حتى ذلك الحين، اكتب كل اسم كما هو تمامًا في Tally.",
+      "namesRead": "قُرئت الأسماء من Tally {when}",
+      "refresh": "حدّث الأسماء من Tally",
+      "refreshed": "طُلبت الأسماء من الجسر",
+      "typed": "استخدم «{name}»",
       "save": "احفظ الربط",
-      "saved": "تم حفظ الربط",
+      "saved": "حُفظ الربط",
       "discard": "تجاهل التغييرات",
-      "conflict": "غيّر شخص آخر الربط. أعد التحميل لرؤيته، ثم أجرِ تغييرك مرة أخرى."
+      "conflict": "غيّر شخص آخر الربط. أعد التحميل لرؤيته، ثم أجرِ تغييرك مرة أخرى.",
+      "reload": "أعد التحميل",
+      "purchases": {
+        "title": "المشتريات والمدفوعات",
+        "purchaseLedger": "حساب المشتريات",
+        "expenseLedger": "حساب المصروفات (فواتير الخدمات)",
+        "inputIgst": "حساب IGST المدخلات",
+        "inputCgst": "حساب CGST المدخلات",
+        "inputSgst": "حساب SGST المدخلات",
+        "inputTax": "حساب ضريبة المدخلات",
+        "supplierGroup": "مجموعة الموردين",
+        "purchaseVoucher": "نوع قيد المشتريات",
+        "paymentVoucher": "نوع قيد الدفع"
+      }
     },
-    "bridgeSetup": {
-      "title": "إعداد الجسر",
-      "meta": "مرة واحدة لكل حاسوب Tally",
-      "step1": "ثبّت EximFlow Bridge على الحاسوب الذي يشغّل Tally.",
-      "download": "نزّل لنظام Windows",
-      "step2": "افتح الجسر والصق مفتاح الإقران. يعمل المفتاح مرة واحدة وتنتهي صلاحيته خلال ساعة.",
-      "createKey": "أنشئ مفتاح الإقران",
+    "keys": {
+      "title": "مفاتيح الجسر",
+      "meta": "يسجّل كل جسر Tally الدخول بمفتاحه الخاص",
+      "new": "مفتاح جديد",
+      "createTitle": "مفتاح جسر جديد",
+      "label": "الاسم",
+      "labelHelp": "مكان استخدام المفتاح، مثل حاسوب الحسابات.",
+      "create": "أنشئ المفتاح",
+      "empty": "لا توجد مفاتيح بعد",
+      "more": "اعرض مزيدًا من المفاتيح",
+      "lastUsed": "استُخدم {when}",
+      "neverUsed": "لم يُستخدم قط",
+      "expires": "يتوقف عن العمل {when}",
+      "states": {
+        "active": "نشط",
+        "expiring": "على وشك الانتهاء",
+        "expired": "منتهي",
+        "revoked": "ملغى"
+      },
+      "replace": "استبدل",
+      "replaceTitle": "هل تريد استبدال {label}؟",
+      "replaceBody": "ستحصل على مفتاح جديد. يبقى المفتاح القديم عاملًا لمدة 24 ساعة، لتحدّث ملف المفتاح على حاسوب Tally وتعيد تشغيل الجسر.",
+      "replaceConfirm": "استبدل المفتاح",
+      "revoke": "ألغِ",
+      "revokeTitle": "هل تريد إلغاء {label}؟",
+      "revokeBody": "يتوقف الجسر الذي يستخدم هذا المفتاح عن الإرسال إلى Tally فورًا.",
+      "revokeConfirm": "ألغِ المفتاح",
+      "revoked": "أُلغي المفتاح",
+      "tokenTitle": "مفتاح الجسر الجديد",
+      "tokenOnce": "انسخه الآن: لن تراه مرة أخرى. احفظه في ملف المفتاح على حاسوب Tally.",
       "copy": "انسخ المفتاح",
-      "copied": "تم النسخ",
-      "expires": "تنتهي {when}",
-      "step3": "اختر شركة Tally. يظهر الجسر «متصل» هنا خلال دقيقة."
+      "copied": "نُسخ",
+      "done": "تم"
+    },
+    "setup": {
+      "title": "إعداد جسر Tally",
+      "meta": "مرة واحدة لكل حاسوب Tally",
+      "step1": "في Tally، شغّل خادم XML على المنفذ 9000 وأبقِ الشركة التي ترسل إليها مفتوحة.",
+      "step2": "أنشئ مفتاحًا في مفاتيح الجسر واحفظه في ملف على حاسوب Tally.",
+      "step3": "ضع عنوان EximFlow في إعدادات الجسر وشغّل فحصه. يظهر الجسر هنا خلال دقيقة."
+    },
+    "tile": {
+      "attention": "{count, plural, zero {لا شيء يحتاج إلى مراجعة} one {واحد يحتاج إلى مراجعة} two {اثنان يحتاجان إلى مراجعة} few {# تحتاج إلى مراجعة} many {# تحتاج إلى مراجعة} other {# تحتاج إلى مراجعة}}"
+    },
+    "reviews": {
+      "title": "مطابقات للمراجعة ({count})",
+      "heading": "مطابقات للمراجعة",
+      "meta": "أسماء Tally التي لم يستطع EximFlow مطابقتها بنفسه",
+      "showResolved": "عرض ما تمت معالجته",
+      "empty": "لا شيء للمراجعة. أسماء Tally تطابق سجلاتك.",
+      "more": "تحميل المزيد",
+      "kind": {
+        "ledger": "دفتر الأستاذ",
+        "stock_item": "صنف مخزون"
+      },
+      "reason": {
+        "ambiguous": "عدة مطابقات محتملة",
+        "missing": "لم يعد موجودًا في Tally"
+      },
+      "status": {
+        "linked": "مربوط",
+        "ignored": "متجاهَل"
+      },
+      "parent": "في {group}",
+      "candidateCount": "{count, plural, zero {لا مرشحين} one {مرشح واحد} two {مرشحان} few {# مرشحين} many {# مرشحًا} other {# مرشح}}",
+      "ignoreOnly": "لا يستطيع EximFlow عرض أصناف المخزون في Tally بعد، لذا يمكن تجاهل هذا الصنف فقط.",
+      "link": "ربط",
+      "ignore": "تجاهل",
+      "cancel": "إلغاء",
+      "linkTitle": "ربط «{name}»",
+      "candidates": "مطابقات محتملة",
+      "searchParty": "أو ابحث عن عميل أو مورد آخر",
+      "searchProduct": "أو ابحث عن منتج آخر",
+      "missingHelp": "هذا الاسم لم يعد موجودًا في Tally. اختر الاسم الذي أصبح عليه هناك.",
+      "refreshFirst": "حدّث الأسماء من Tally أولًا",
+      "tallyName": "الاسم في Tally",
+      "linkedTo": "رُبط بـ {name}",
+      "ignoredToast": "تم التجاهل",
+      "errors": {
+        "noPermission": "ليس لديك صلاحية ربط أسماء Tally أو تجاهلها.",
+        "closed": "قام شخص آخر بمعالجة هذا بالفعل",
+        "alreadyLinked": "هذا السجل مربوط بالفعل باسم آخر في Tally",
+        "nameTaken": "اسم Tally هذا مربوط بالفعل بسجل آخر",
+        "nameUnknown": "هذا الاسم غير موجود في أحدث أسماء Tally: حدّث الأسماء أولًا"
+      }
     }
   },
   "title": "الاستيراد والتصدير",
@@ -126,6 +254,8 @@
     "summaryDone": "{created} مستوردة، {invalid} للإصلاح، {duplicate} موجودة بالفعل",
     "summaryOpen": "{valid} جاهزة، {invalid} للإصلاح، {duplicate} موجودة بالفعل",
     "continue": "متابعة",
+    "otherKind": "سجلات أخرى",
+    "unavailable": "غير متاح هنا بعد",
     "empty": {
       "title": "لا توجد عمليات استيراد بعد",
       "body": "أدخل الجهات والمنتجات من الجداول التي تستخدمها بالفعل. نزّل قالبًا أو ارفع ملفك الخاص."
@@ -182,5 +312,133 @@
     "running": "يجري تجهيز تصدير بالفعل. انتظر حتى ينتهي.",
     "listsNote": "تحتاج إلى قائمة واحدة فقط؟",
     "listsLink": "استخدم «تصدير» في تلك القائمة."
+  },
+  "accounting": {
+    "intro": "تُرسل الفواتير وإشعارات الدائن وإشعارات المدين والعملاء والإيصالات إلى {provider} عندما تصبح نهائية. كل ما أُرسل مدرج أدناه.",
+    "readOnly": "يمكنك الاطلاع على كيفية الإعداد. الربط والمطابقة وإعادة الإرسال تتطلب صلاحية إدارة التكاملات.",
+    "connect": "ربط {provider}",
+    "disconnect": "فصل الاتصال",
+    "disconnectTitle": "هل تريد فصل {provider}؟",
+    "disconnectBody": "تتوقف المزامنة وتُنسى بيانات تسجيل الدخول. يبقى سجل المزامنة، ولا يتغير ما هو موجود بالفعل في دفاترك.",
+    "disconnected": "تم فصل {provider}",
+    "state": {
+      "not_connected": "غير متصل",
+      "connected": "متصل",
+      "needs_reconnect": "يحتاج إلى إعادة الربط"
+    },
+    "status": {
+      "title": "الاتصال",
+      "lastSuccess": "آخر إرسال {when}",
+      "neverSent": "لم يُرسل شيء بعد",
+      "organisation": "المنشأة",
+      "notConnected": "غير متصل",
+      "connectedSince": "تاريخ الربط",
+      "queued": "في الانتظار",
+      "waiting": "بانتظار مطابقة",
+      "failed": "فشل",
+      "doneToday": "أُرسل اليوم"
+    },
+    "reconnect": {
+      "title": "أعد ربط {provider} لمواصلة المزامنة",
+      "body": "يحتاج {provider} إلى تسجيل دخولك مرة أخرى. تنتظر القيود وتُرسل بعد إعادة الربط.",
+      "action": "إعادة ربط {provider}"
+    },
+    "blocked": {
+      "title": "افصل {current} أولاً",
+      "open": "فتح {current}"
+    },
+    "return": {
+      "connected": "تم ربط {provider}",
+      "errorTitle": "لم يتم ربط {provider}",
+      "errors": {
+        "oauth_state_invalid": "انتهت صلاحية رابط تسجيل الدخول أو سبق استخدامه. اربط من جديد.",
+        "oauth_denied": "لم يُسمح بالوصول في صفحة تسجيل الدخول. اربط من جديد واسمح بالوصول.",
+        "oauth_exchange_failed": "لم تقبل صفحة تسجيل الدخول لدى المزوّد الربط. اربط من جديد.",
+        "oauth_failed": "تعذّر إكمال الربط. حاول الربط مرة أخرى.",
+        "accounting_already_connected": "افصل الدفاتر الأخرى أولاً ثم اربط هذه.",
+        "unknown_provider": "هذه ليست خدمة محاسبة يرتبط بها EximFlow.",
+        "other": "حدث خطأ أثناء الربط. حاول مرة أخرى."
+      }
+    },
+    "map": {
+      "title": "المطابقة",
+      "meta": "اختر الاسم الذي يحمله كل حساب وضريبة وصنف من EximFlow في {provider}.",
+      "groups": {
+        "accounts": "الحسابات",
+        "taxes": "الضرائب",
+        "items": "الأصناف",
+        "bank_accounts": "الحسابات المصرفية"
+      },
+      "accountKeys": {
+        "export_sales": "مبيعات التصدير",
+        "domestic_sales": "المبيعات المحلية",
+        "credit_notes": "إشعارات الدائن",
+        "debit_notes": "إشعارات المدين",
+        "bank_charges": "الرسوم المصرفية"
+      },
+      "itemKeys": {
+        "sales": "البضائع المباعة في الفواتير"
+      },
+      "taxDefault": "فواتير بلا معاملة ضريبية",
+      "bankDefault": "أي حساب مصرفي آخر",
+      "choose": "اختر في {provider}",
+      "noOptions": "لا يوجد ما يمكن اختياره في {provider}",
+      "missingTitle": "لم تتم مطابقته بعد",
+      "waitingNote": "{count, plural, one {# قيد بانتظار المطابقة وسيبدأ إرساله عند الحفظ.} other {# قيود بانتظار المطابقة وسيبدأ إرسالها عند الحفظ.}}",
+      "save": "حفظ المطابقة",
+      "saveWaiting": "حفظ وإرسال {count, plural, one {# قيد منتظر} other {# قيود منتظرة}}",
+      "saved": "تم حفظ المطابقة",
+      "conflict": "غيّر شخص ما هذه المطابقة بعد تحميلك لها. أعد التحميل لرؤية نسخته.",
+      "reload": "إعادة التحميل",
+      "optionsFailed": "تعذّر تحميل قائمة حسابات {provider}.",
+      "optionsRetry": "إعادة المحاولة"
+    },
+    "log": {
+      "title": "سجل المزامنة",
+      "meta": "كل ما أُرسل أو ينتظر الإرسال، الأحدث أولاً.",
+      "filter": "تصفية حسب الحالة",
+      "filters": {
+        "all": "الكل",
+        "waiting": "بانتظار",
+        "failed": "فشل",
+        "pending": "في الانتظار",
+        "done": "أُرسل"
+      },
+      "empty": "لم يُرسل شيء بعد.",
+      "emptyFiltered": "لا توجد قيود بهذه الحالة.",
+      "more": "تحميل المزيد",
+      "retry": "إعادة المحاولة",
+      "retried": "جارٍ إرسال {ref} مرة أخرى",
+      "notRetryable": "لا يمكن إعادة إرسال هذا القيد. ربما أُرسل بالفعل أو أُلغي.",
+      "attempts": "{count} محاولات",
+      "recordTypes": {
+        "contact": "عميل",
+        "invoice": "فاتورة",
+        "credit_note": "إشعار دائن",
+        "debit_note": "إشعار مدين",
+        "payment": "إيصال"
+      },
+      "actions": {
+        "create": "إنشاء",
+        "update": "تحديث",
+        "void": "إلغاء"
+      },
+      "statuses": {
+        "pending": "في الانتظار",
+        "waiting": "بانتظار",
+        "sending": "جارٍ الإرسال",
+        "done": "أُرسل",
+        "failed": "فشل",
+        "cancelled": "ملغى"
+      }
+    },
+    "card": {
+      "about": "أرسل الفواتير وإشعارات الدائن والإيصالات إلى {provider}.",
+      "setUp": "إعداد {provider}",
+      "open": "فتح",
+      "doneToday": "{count, plural, one {# تمت مزامنته اليوم} other {# تمت مزامنتها اليوم}}",
+      "waiting": "{count, plural, one {# بانتظار مطابقة} other {# بانتظار مطابقة}}",
+      "failed": "فشل {count}"
+    }
   }
 }

@@ -5,6 +5,7 @@
 import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import { mockError, mockResponse, fromNow, DAY } from "@/lib/api/core/mock";
 import type { Schema } from "@/lib/api/core/typed";
+import { listApprovals as listApprovalsMock } from "@/lib/api/approvals/mock/state";
 import { currentDemo, DEMO_IDENTITIES, DEMO_WORKSPACES } from "@/lib/auth/demo";
 import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
 import { mockDefaultEnabled, mockHomePack, mockPackDetails, mockRegistrationTypes } from "./packs-fixtures";
@@ -25,11 +26,20 @@ const AI_FEATURES: [AiFeatureKey, string, string, string][] = [
   ["memory", "Memory", "Remembers preferences per buyer and lane to suggest next time.", "Keep notes on the party."],
   ["skills", "Skills", "Reusable instructions the AI follows for your workspace.", "Follow your own checklists."],
   ["import_mapping", "Import mapping", "Maps columns of your spreadsheets to EximFlow fields.", "Map columns by hand in the import wizard."],
+  ["form_drafts", "Draft with AI", "Fills a form from an email, a document or pasted text for you to check.", "Fill in the form yourself."],
+  ["report_questions", "Questions answered as reports", "Answers a question by opening the right report with its filters set.", "Open the report and set its filters yourself."],
+  // --- #239 onboarding import (off for the deployment until the accuracy gate passes, so the mock starts off too)
+  ["onboarding_import", "Read old documents", "Reads your old invoices, packing lists and shipping bills and proposes your buyers, suppliers and products.", "Add your buyers, suppliers and products by hand, or upload a spreadsheet."],
+  // --- end #239
 ];
+
+/** Features that start off in the demo workspace (the deployment hasn't switched them on yet). */
+const OFF_BY_DEFAULT: ReadonlySet<AiFeatureKey> = new Set<AiFeatureKey>(["onboarding_import"]);
+const initialFeatures = () => new Map<AiFeatureKey, boolean>(AI_FEATURES.map(([k]) => [k, !OFF_BY_DEFAULT.has(k)]));
 
 const state = {
   workspaceAi: true,
-  features: new Map<AiFeatureKey, boolean>(AI_FEATURES.map(([k]) => [k, true])),
+  features: initialFeatures(),
   /** Enabled packs per home pack (each demo workspace keeps its own). */
   enabledPacks: new Map<string, string[]>(),
   profile: new Map<string, { full_name?: string; phone?: string | null; timezone?: string | null; language?: string | null }>(),
@@ -49,7 +59,7 @@ export function setMockWorkspaceAi(enabled: boolean): void {
 /** Reset mock gate state (tests). */
 export function resetMockGates(): void {
   state.workspaceAi = true;
-  state.features = new Map(AI_FEATURES.map(([k]) => [k, true]));
+  state.features = initialFeatures();
   state.enabledPacks.clear();
   state.profile.clear();
 }
@@ -66,20 +76,21 @@ function tenant(ws: (typeof DEMO_WORKSPACES)[number]): Schema<"TenantRead"> {
     id: ws.tenantId,
     name: ws.name,
     slug: ws.slug,
-    legal_name: ws.country === "IN" ? "Meridian Exports Private Limited" : "Nordhafen Handel GmbH",
+    legal_name: ws.legalName,
     trade_name: ws.name,
     country: ws.country,
     base_currency: ws.currency,
     timezone: ws.timezone,
     locale: ws.locale,
-    fiscal_year_start_month: ws.country === "IN" ? 4 : 1,
-    trade_roles: ws.country === "IN" ? ["exporter"] : ["importer", "trader"],
+    fiscal_year_start_month: ws.fiscalYearStart,
+    trade_roles: [...ws.tradeRoles] as Schema<"TenantRead">["trade_roles"],
     home_cell: ws.country === "IN" ? "ap-south-1" : "eu-central-1",
     created_at: fromNow(-180 * DAY),
     has_logo: false,
     has_letterhead: false,
     registered_address: null,
     signatories: [],
+    require_two_factor: false,
   };
 }
 
@@ -94,28 +105,38 @@ export function mockMe(): OpResult<"me"> {
     timezone: p.timezone ?? null,
     language: p.language ?? null,
     has_signature: false,
+    early_access: false,
     role: identity.role,
     permissions: [...ROLE_PERMISSIONS[identity.role]],
     tenant: tenant(ws),
   };
 }
 
+/** Backend `AI_MODE_LABELS` and `SHADOW_FEATURES` (features whose jobs can run in shadow). The mock runs everything on or off. */
+const MODE_LABELS: Record<AiFeature["mode"], string> = { off: "Off", shadow: "Measuring in the background", on: "On" };
+const SHADOW_SUPPORTED: ReadonlySet<AiFeatureKey> = new Set<AiFeatureKey>(["smart_inbox", "document_reading", "follow_ups", "freight_quotes", "live_tracking", "collections"]);
+
 function feature(key: AiFeatureKey, name: string, description: string, manual: string): AiFeature {
   const own = state.features.get(key) ?? true;
   const ws = state.workspaceAi && !readEnvAiOff();
   const reason: AiFeature["reason"] = !ws ? "ai_off_for_workspace" : !own ? "feature_off_for_workspace" : "on";
   const label = reason === "on" ? "On" : reason === "ai_off_for_workspace" ? "AI is off for this workspace" : `${name} is off for this workspace`;
-  return { key, name, description, manual, enabled: ws && own, reason, reason_label: label, deployment_enabled: true, workspace_enabled: own, can_enable: true, updated_at: null, updated_by: null };
+  const mode = ws && own ? "on" : "off";
+  return { key, name, description, manual, enabled: ws && own, mode, mode_label: MODE_LABELS[mode], reason, reason_label: label, deployment_enabled: true, deployment_mode: "on", workspace_enabled: own, workspace_mode: own ? "on" : "off", can_enable: true, shadow_supported: SHADOW_SUPPORTED.has(key), updated_at: null, updated_by: null };
 }
 
 export function mockAiFeatures(): OpResult<"list_ai_features"> {
   const ws = state.workspaceAi && !readEnvAiOff();
   return {
     enabled: ws,
+    mode: ws ? "on" : "off",
+    mode_label: MODE_LABELS[ws ? "on" : "off"],
     reason: ws ? "on" : "ai_off_for_workspace",
     reason_label: ws ? "On" : "AI is off for this workspace",
     deployment_enabled: true,
+    deployment_mode: "on",
     workspace_enabled: ws,
+    workspace_mode: ws ? "on" : "off",
     features: AI_FEATURES.map(([k, n, d, m]) => feature(k, n, d, m)),
   };
 }
@@ -135,6 +156,8 @@ export function registerMeMocks(): void {
   registered = true;
 
   defineMockOp("me", () => mockResponse(mockMe()));
+
+  defineMockOp("get_my_nav_counts", () => mockResponse({ approvals: listApprovalsMock({ status: "pending" }).counts.all, inbox: 14, tasks: 6 }));
 
   defineMockOp("update_me", ({ body }) => {
     const { identity } = who();
@@ -175,6 +198,11 @@ export function registerMeMocks(): void {
       realises_proceeds: d.realises_proceeds,
       incentive_programmes: d.incentive_programmes,
       parameters: d.parameters,
+      capabilities: d.capabilities,
+      tier: d.tier,
+      tier_label: d.tier_label,
+      facts_verified: d.facts_verified,
+      facts_to_verify: d.facts_to_verify,
     }));
     return mockResponse({ home, enabled: [...enabled], items });
   });

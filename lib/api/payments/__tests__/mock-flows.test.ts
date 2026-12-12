@@ -16,6 +16,7 @@ import { invoicesApi } from "@/lib/api/invoices";
 import { receiptsApi } from "@/lib/api/receipts";
 import { proceedsApi } from "@/lib/api/proceeds";
 import { incentivesApi } from "@/lib/api/incentives";
+import { partiesApi } from "@/lib/api/parties";
 import { SALES_ORDERS, SHIPMENTS } from "../mock/directory";
 
 async function code(p: Promise<unknown>): Promise<string> {
@@ -53,7 +54,8 @@ describe("seed", () => {
       ["USD", "18900.00"],
     ]);
     expect(s.reminders_waiting).toBe(1);
-    expect(s.realisation_open).toBe(3);
+    // 3 export invoices of the demo, plus 6 paid commission invoices (#539) whose realisations are still open.
+    expect(s.realisation_open).toBe(9);
     expect(s.incentives_blocked).toBe(3);
     expect(s.overdue.some((o) => o.currency === "JPY" && o.amount === "4860000")).toBe(true);
   });
@@ -150,7 +152,7 @@ describe("invoices", () => {
   it("filters the list by status, bucket, customer and search", async () => {
     expect((await invoicesApi.list({ status: ["draft"] })).items).toHaveLength(1);
     expect((await invoicesApi.list({ bucket: "61_90" })).items.map((i) => i.currency)).toEqual(["JPY"]);
-    expect((await invoicesApi.list({ q: "rhein" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149"]);
+    expect((await invoicesApi.list({ q: "rhein" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149", "INV-26-0115", "INV-26-0118"]); // the two open commission invoices (#539) are Rhein Chemie's too
     const page = await invoicesApi.list({ limit: 5 });
     expect(page.items).toHaveLength(5);
     expect(page.next_cursor).toBe("5");
@@ -265,10 +267,17 @@ describe("ageing", () => {
     expect(r.base?.total).not.toBeNull();
   });
 
-  it("names missing rates when the base currency has none", async () => {
-    const r = await paymentsApi.ageing({ currency: "CHF" });
-    expect(r.base).toBeNull();
-    expect(r.missing_rates.sort()).toEqual(["EUR", "GBP", "JPY", "USD"]);
+  it("treats currency as an invoice-currency filter and keeps the workspace base", async () => {
+    const all = await paymentsApi.ageing();
+    expect(all.base_currency).toBe("INR");
+    expect(all.totals.map((t) => t.currency).sort()).toContain("USD");
+    const usd = await paymentsApi.ageing({ currency: "USD" });
+    expect(usd.base_currency).toBe("INR");
+    expect(usd.totals.map((t) => t.currency)).toEqual(["USD"]);
+    expect(usd.missing_rates).toEqual([]);
+    expect(usd.base?.total).not.toBeNull();
+    const none = await paymentsApi.ageing({ currency: "CHF" });
+    expect(none.totals).toEqual([]);
   });
 });
 
@@ -318,14 +327,18 @@ describe("realisation, remittances and certificates", () => {
     const read = await proceedsApi.remittance(irm.id);
     expect(read).toMatchObject({ status: "unallocated", available_amount: "63955.00", reference_label: "IRM number", certificate_eligible: true });
     const i146 = byRef("INV-2026-0146");
-    expect(await code(proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "64000.01" }] }))).toBe("422 remittance_exceeds_available");
-    const mapped = await proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "63955.00" }] });
+    expect(await code(proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "64000.01" }] }, read.version))).toBe("422 remittance_exceeds_available");
+    expect(await code(proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "63955.00" }] }, undefined as unknown as number))).toBe("428 precondition_required");
+    expect(await code(proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "63955.00" }] }, read.version + 5))).toMatch(/^412/);
+    const mapped = await proceedsApi.allocateRemittance(irm.id, { lines: [{ invoice_id: i146.id, amount: "63955.00" }] }, read.version);
     expect(mapped).toMatchObject({ status: "allocated", available_amount: "0.00" });
     expect(mapped.allocations[0]).toMatchObject({ declaration_ref: "7338706", port_code: "INMAA1" });
     expect(await code(invoicesApi.cancel(i146.id, "x", i146.version))).toBe("409 invoice_has_allocations");
-    const undone = await proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id, "Mapped to the wrong bill");
+    expect(await code(proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id, undefined as unknown as number))).toBe("428 precondition_required");
+    expect(await code(proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id, mapped.version - 1))).toMatch(/^412/);
+    const undone = await proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id, mapped.version, "Mapped to the wrong bill");
     expect(undone.status).toBe("unallocated");
-    expect(await code(proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id))).toBe("409 remittance_allocation_reversed");
+    expect(await code(proceedsApi.undoRemittanceAllocation(irm.id, mapped.allocations[0].id, undone.version))).toBe("409 remittance_allocation_reversed");
     const list = await proceedsApi.remittances({ status: ["partially_allocated"] });
     expect(list.items.map((x) => x.reference)).toEqual(["IRM0026129977"]);
   });
@@ -424,10 +437,17 @@ describe("P1 resources (MOCK endpoints)", () => {
   it("realisation requests go out through an approval; an approved extension moves the deadline", async () => {
     const r = db().realisations.find((x) => x.invoice_ref === "INV-2026-0142")!;
     const asked = addDays(r.deadline!, 90);
-    const req = await proceedsApi.createRequest({ kind: "extension", realisation_ids: [r.id], reason: "Buyer's bank is reconciling", requested_date: asked });
+    const req = await proceedsApi.createRequest({ kind: "extension", invoice_ids: [r.invoice_id], realisation_ids: [r.id], reason: "Buyer's bank is reconciling", requested_date: asked });
     expect(req).toMatchObject({ status: "draft", kind_label: "Extension of time" });
-    expect(req.approval_id).not.toBeNull();
-    const sent = await proceedsApi.updateRequest(req.id, { status: "sent" }, req.version);
+    // As on the real API (#98): nothing is proposed until the letter is drafted and sent for approval.
+    expect(req.approval_id).toBeNull();
+    const drafted = await proceedsApi.draftRequestLetter(req.id);
+    expect(drafted.letter_document_id).not.toBeNull();
+    const bank = await partiesApi.create({ legal_name: "Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: "rrq-bank" });
+    const proposed = await proceedsApi.sendRequest(req.id, { bank_party_id: bank.id, contact_ids: ["c-1"] }, drafted.version);
+    expect(proposed.approval_id).not.toBeNull();
+    expect(proposed.status).toBe("draft");
+    const sent = await proceedsApi.updateRequest(req.id, { status: "sent" }, proposed.version);
     const approved = await proceedsApi.updateRequest(req.id, { status: "approved", bank_reference: "HDFC/EXT/2611" }, sent.version);
     expect(approved.status).toBe("approved");
     expect(db().realisations.find((x) => x.id === r.id)?.deadline).toBe(asked);

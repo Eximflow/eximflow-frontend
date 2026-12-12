@@ -142,7 +142,9 @@
       "people": "الأشخاص",
       "shipments": "الشحنات",
       "week": "آخر 7 أيام"
-    }
+    },
+    "tabsLabel": "عروض النشاط",
+    "tabFeed": "الكل"
   },
   "notifications": {
     "title": "الإشعارات",
@@ -203,5 +205,340 @@
     "held": "احتُجزت رسالة مريبة لتتحقق منها",
     "reminder": "تذكير: {title}",
     "promiseLate": "تأخر وعد في إحدى المحادثات؛ وصيغت رسالة متابعة"
+  },
+  "myCalls": {
+    "tab": "مكالماتي واجتماعاتي",
+    "meta": "المكالمات والاجتماعات التي سجلتها عبر كل السجلات.",
+    "kind": "النوع",
+    "allKinds": "كل الأنواع",
+    "from": "من",
+    "to": "إلى",
+    "clear": "مسح عوامل التصفية",
+    "empty": "لا توجد مكالمات أو اجتماعات مسجلة",
+    "emptyBody": "تظهر هنا المكالمات والاجتماعات التي تسجلها في أي سجل.",
+    "utcHint": "يوم بتوقيت UTC"
+  },
+  "owner": {
+    "title": "لوحة المالك",
+    "loading": "جارٍ تحميل لوحة المالك",
+    "period": {
+      "label": "الفترة",
+      "month": "شهر",
+      "quarter": "ربع سنة",
+      "year": "سنة"
+    },
+    "errors": {
+      "needs": "تحتاج إلى صلاحية {first} أو {second} لعرض هذه الصفحة."
+    },
+    "figure": {
+      "converted": "≈ {amount} بأسعار الصرف المسجّلة",
+      "notConverted": "لم يُحوَّل: لا يوجد سعر صرف لـ {currencies}",
+      "none": "لا شيء"
+    },
+    "turnover": {
+      "title": "حجم الصادرات",
+      "fiscalYear": "السنة المالية منذ {date}",
+      "empty": {
+        "month": "لا فواتير تصدير هذا الشهر",
+        "quarter": "لا فواتير تصدير هذا الربع",
+        "year": "لا فواتير تصدير في هذه السنة المالية",
+        "fiscalYear": "لا فواتير تصدير في هذه السنة المالية"
+      }
+    },
+    "buyers": {
+      "title": "أكبر المشترين",
+      "empty": "لا فواتير تصدير في هذه السنة المالية",
+      "share": "{pct}% من الإجمالي"
+    },
+    "incentives": {
+      "title": "حوافز معلّقة",
+      "view": "عرض الحوافز",
+      "empty": "لا حوافز معلّقة",
+      "claims": "{count, plural, one {مطالبة واحدة} two {مطالبتان} few {# مطالبات} many {# مطالبة} other {# مطالبة}}"
+    },
+    "pipeline": {
+      "title": "مسار الصفقات"
+    },
+    "attention": {
+      "title": "يحتاج إلى انتباه",
+      "none": "لا شيء يحتاج إلى انتباه",
+      "critical": "{count} حرجة",
+      "warning": "{count} تحذيرات",
+      "info": "{count} معلومات",
+      "assigned": "{count} مسندة إليك",
+      "view": "عرض التنبيهات"
+    },
+    "orderBook": {
+      "title": "دفتر الطلبات",
+      "view": "أوامر البيع",
+      "empty": "لا طلبات مفتوحة",
+      "open": "{count, plural, one {طلب مفتوح واحد} two {طلبان مفتوحان} few {# طلبات مفتوحة} many {# طلبًا مفتوحًا} other {# طلب مفتوح}}",
+      "delayed": "{count} متأخرة",
+      "unpriced": "{count} بلا سعر",
+      "value": "قيمة الطلبات",
+      "invoiced": "المفوتر",
+      "balance": "المتبقي للفوترة"
+    },
+    "cash": {
+      "title": "النقد",
+      "view": "المقبوضات",
+      "empty": "لا حركة نقدية في هذه الفترة",
+      "received": "المقبوض",
+      "expected": "المتوقع خلال الـ 30 يومًا القادمة",
+      "advances": "دفعات مقدّمة محتجزة",
+      "unmatched": "مقبوضات غير مطابقة"
+    },
+    "overdue": {
+      "title": "متأخرة",
+      "view": "الفواتير",
+      "empty": "لا فواتير متأخرة",
+      "count": "{count, plural, one {فاتورة متأخرة واحدة} two {فاتورتان متأخرتان} few {# فواتير متأخرة} many {# فاتورة متأخرة} other {# فاتورة متأخرة}}",
+      "invoices": "{count, plural, one {فاتورة واحدة} two {فاتورتان} few {# فواتير} many {# فاتورة} other {# فاتورة}}"
+    },
+    "proceeds": {
+      "title": "مواعيد استحقاق متحصلات التصدير",
+      "view": "التحصيل",
+      "empty": "لا مواعيد استحقاق للمتحصلات خلال الـ {days} يومًا القادمة",
+      "passed": "{count} تجاوزت الموعد",
+      "near": "{count} يقترب موعدها",
+      "overdue": "{count, plural, one {متأخر يومًا واحدًا} two {متأخر يومين} few {متأخر # أيام} many {متأخر # يومًا} other {متأخر # يوم}}",
+      "left": "{count, plural, =0 {اليوم} one {بعد يوم} two {بعد يومين} few {بعد # أيام} many {بعد # يومًا} other {بعد # يوم}}"
+    },
+    "atRisk": {
+      "title": "شحنات معرّضة للخطر",
+      "view": "الشحنات",
+      "empty": "لا شحنات معرّضة للخطر",
+      "blocking": "{count} معطِّلة",
+      "watch": "{count} للمتابعة"
+    },
+    "approvals": {
+      "title": "موافقات بانتظار القرار",
+      "view": "راجِع",
+      "empty": "لا موافقات بانتظار القرار",
+      "count": "{count, plural, one {موافقة واحدة} two {موافقتان} few {# موافقات} many {# موافقة} other {# موافقة}}",
+      "overDay": "{count} تنتظر أكثر من يوم"
+    },
+    "rates": {
+      "title": "الأسعار المستخدمة",
+      "line": "{currency} {rate} (بتاريخ {date}، {basis})",
+      "none": "لم يلزم أي تحويل؛ كل المبالغ بعملة {base}.",
+      "missing": "لا يوجد سعر صرف مسجّل لـ {currencies}: هذه المبالغ لم تُحوَّل."
+    },
+    "profit": {
+      "title": "ربح الشحنات",
+      "loading": "جارٍ تحميل ربح الشحنات",
+      "revenue": "الإيرادات",
+      "margin": "الهامش الفعلي",
+      "marginPct": "الهامش %",
+      "counts": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}} · {provisional} مؤقتة",
+      "provisional": "مؤقت",
+      "best": "أفضل الشحنات",
+      "worst": "أضعف الشحنات",
+      "hiddenList": "مبالغ الشحنات مخفية عن دورك",
+      "excluded": "{count} مستبعدة (لا إيرادات بعد أو سعر صرف ناقص)",
+      "truncated": "عرض أحدث 200 شحنة",
+      "shipments": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}}",
+      "empty": {
+        "month": "لا توجد شحنات مفوترة هذا الشهر",
+        "quarter": "لا توجد شحنات مفوترة هذا الربع",
+        "year": "لا توجد شحنات مفوترة هذه السنة المالية"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "أموال معرّضة للخطر",
+    "loading": "جارٍ تحميل الأموال المعرّضة للخطر",
+    "total": "إجمالي المعرّض للخطر",
+    "totalSelected": "الإجمالي للأنواع المحددة",
+    "recovered": "تم استردادها منذ {date}",
+    "recoveredSelected": "تم استردادها منذ {date} (الأنواع المحددة)",
+    "recoveredCard": "تم استردادها هذا العام",
+    "asOf": "حتى {date}",
+    "lastChecked": "آخر فحص {when}",
+    "items": "{count, plural, one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+    "seeAll": "عرض الكل",
+    "checkAgain": "افحص مرة أخرى",
+    "checking": "جارٍ الفحص…",
+    "checked": "تم الفحص مرة أخرى",
+    "kindsLabel": "تصفية حسب النوع",
+    "kindsAll": "الكل",
+    "nothingTitle": "لا شيء معرّض للخطر الآن",
+    "nothingBody": "آخر فحص {when}.",
+    "nothingKindTitle": "لا شيء من هذا النوع",
+    "nothingKindClear": "عرض كل الأنواع",
+    "due": {
+      "overdue": "{count, plural, one {متأخر يومًا واحدًا} two {متأخر يومين} few {متأخر # أيام} many {متأخر # يومًا} other {متأخر # يوم}}",
+      "today": "مستحق اليوم",
+      "upcoming": "{count, plural, one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}"
+    },
+    "firstFlagged": "أُشير إليه أول مرة في {date}",
+    "next": "الخطوة التالية: {action}",
+    "notConverted": "غير محوَّل",
+    "alreadyCounted": "محتسب أعلاه بالفعل",
+    "openCountdown": "فتح العدّ التنازلي",
+    "record": "فتح السجل",
+    "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
+    "listLabel": "عناصر معرّضة للخطر",
+    "ai": {
+      "orderLabel": "الترتيب",
+      "orderDefault": "الأكبر مبلغًا أولًا",
+      "orderAi": "الأهم أولًا",
+      "rankedBy": "رتّبه الذكاء الاصطناعي {when}",
+      "suggestedBy": "اقتراح من الذكاء الاصطناعي",
+      "fromTemplate": "صيغت من قالب",
+      "draftNext": "صياغة الخطوة التالية",
+      "draftTitle": "صياغة الخطوة التالية",
+      "draftDescription": "يكتب EximFlow الرسالة. تنتظر في الموافقات ولا يُرسَل شيء حتى يوافق عليها شخص ما.",
+      "recipient": "المستلم",
+      "recipientPlaceholder": "اختر الجهة التي ستصلها الرسالة",
+      "channel": "القناة",
+      "channelEmail": "البريد الإلكتروني",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "جهة الاتصال",
+      "contactAny": "أول جهة اتصال بهذه القناة",
+      "note": "ملاحظة للرسالة",
+      "noteCount": "{count} من {max} حرفًا",
+      "submit": "صياغة للموافقة",
+      "cancel": "إلغاء",
+      "drafted": "المسودة بانتظار الموافقات",
+      "openApprovals": "افتح",
+      "noContact": "ليس لهذا الطرف جهة اتصال عبر {channel}",
+      "noContactAddress": "ليس لجهة الاتصال هذه عنوان {channel}",
+      "partyUnavailable": "لا يمكن استخدام هذا الطرف للمسودة. اختر طرفًا آخر.",
+      "noLongerAtRisk": "لم يعد هذا البند معرّضًا للخطر",
+      "noPermission": "تحتاج إلى صلاحية تعديل السجلات المالية لصياغة الخطوة التالية.",
+      "failed": "تعذّرت صياغة المسودة. حاول مرة أخرى."
+    }
+  },
+  "owedByGovernment": {
+    "title": "مستحقات لدى الحكومة",
+    "loading": "جارٍ تحميل ما تدين به الحكومة",
+    "viewLabel": "العرض",
+    "viewAll": "كل الأموال المعرّضة للخطر",
+    "viewGovernment": "مستحقات لدى الحكومة",
+    "total": "إجمالي المستحق",
+    "totalSelected": "الإجمالي للمجموعات المحددة",
+    "listLabel": "عناصر مستحقة لدى الحكومة",
+    "groupsLabel": "تصفية حسب المجموعة",
+    "groupsAll": "الكل",
+    "oldestDays": "{count, plural, =0 {الأقدم: منذ اليوم} one {الأقدم: يوم واحد} two {الأقدم: يومان} few {الأقدم: # أيام} many {الأقدم: # يومًا} other {الأقدم: # يوم}}",
+    "items": "{count, plural, one {عنصر واحد} two {عنصران} few {# عناصر} many {# عنصرًا} other {# عنصر}}",
+    "asOf": "حتى {date}",
+    "waiting": "{count, plural, =0 {في الانتظار منذ اليوم} one {في الانتظار منذ يوم واحد} two {في الانتظار منذ يومين} few {في الانتظار منذ # أيام} many {في الانتظار منذ # يومًا} other {في الانتظار منذ # يوم}}",
+    "since": "منذ {date}",
+    "status": "الحالة: {status}",
+    "next": "الخطوة التالية: {action}",
+    "truncated": "عرض أقدم {shown} عنصرًا",
+    "nothingTitle": "لا شيء مستحق لدى الحكومة الآن",
+    "nothingBody": "آخر فحص {when}.",
+    "nothingGroupTitle": "لا شيء في هذه المجموعة",
+    "nothingGroupClear": "عرض كل المجموعات",
+    "seeAll": "عرض الكل",
+    "cardNothing": "لا شيء مستحق الآن",
+    "cardOldest": "الأقدم: {group}",
+    "cardWaiting": "{count, plural, =0 {في الانتظار منذ اليوم} one {في الانتظار منذ يوم واحد} two {في الانتظار منذ يومين} few {في الانتظار منذ # أيام} many {في الانتظار منذ # يومًا} other {في الانتظار منذ # يوم}}"
+  },
+  "alerts": {
+    "title": "التنبيهات",
+    "loading": "جارٍ تحميل التنبيهات",
+    "listLabel": "التنبيهات التي تحتاج إلى اهتمام",
+    "counts": {
+      "label": "أعداد التنبيهات",
+      "critical": "{count} حرجة",
+      "warning": "{count} تحذيرات",
+      "info": "{count} معلوماتية",
+      "assignedToYou": "{count} مُسندة إليك",
+      "snoozed": "{count} مؤجَّلة"
+    },
+    "filters": {
+      "open": "عوامل التصفية",
+      "title": "تصفية التنبيهات",
+      "kind": "النوع",
+      "kindAll": "كل الأنواع",
+      "severity": "الخطورة",
+      "severityAll": "كل مستويات الخطورة",
+      "assignee": "المُسنَد إليه",
+      "anyone": "أي شخص",
+      "me": "أنا",
+      "nobody": "لا أحد",
+      "dueBefore": "الاستحقاق في هذا التاريخ أو قبله",
+      "showSnoozed": "عرض المؤجَّلة",
+      "clear": "مسح عوامل التصفية",
+      "show": "عرض التنبيهات"
+    },
+    "severity": {
+      "critical": "حرج",
+      "warning": "تحذير",
+      "info": "معلومة"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "انقضى موعد استلام المتحصلات",
+      "proceeds_deadline_near": "اقترب موعد استلام المتحصلات",
+      "lot_expiring_unallocated": "دفعة قاربت على الانتهاء ولم تُخصَّص",
+      "registration_expiring": "تسجيل قارب على الانتهاء",
+      "ebrc_missing": "شهادة التحصيل مفقودة",
+      "lc_shipment_date_near": "اقترب تاريخ الشحن في الاعتماد المستندي",
+      "lc_presentation_closing": "قارب موعد تقديم مستندات الاعتماد المستندي على الانتهاء",
+      "lc_amendment_pending": "تعديل الاعتماد المستندي قيد الانتظار",
+      "forward_cover_maturing": "تغطية الصرف الآجل توشك على الاستحقاق",
+      "incentive_not_credited": "الحافز لم يُقيَّد بعد",
+      "quotation_below_margin_floor": "عرض سعر أقل من الحد الأدنى للهامش",
+      "documents_incomplete": "مستندات غير مكتملة",
+      "scrip_expiring": "سكريب يوشك على الانتهاء",
+      "incentive_unclaimed": "حافز لم تُقدَّم مطالبته",
+      "proceeds_caution_risk": "متحصلات غير محقَّقة قرب حدّ الجهة التنظيمية"
+    },
+    "due": {
+      "overdue": "{count, plural, one {متأخر يومًا واحدًا} two {متأخر يومين} few {متأخر # أيام} many {متأخر # يومًا} other {متأخر # يوم}}",
+      "today": "مستحق اليوم",
+      "upcoming": "{count, plural, one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}"
+    },
+    "assignedTo": "مُسنَد إلى {name}",
+    "unassigned": "غير مسندة",
+    "snoozedUntil": "مؤجَّل حتى {date}",
+    "record": "فتح السجل",
+    "cancel": "إلغاء",
+    "actions": {
+      "open": "فتح",
+      "snooze": "تأجيل",
+      "assign": "إسناد",
+      "more": "إجراءات أخرى"
+    },
+    "snooze": {
+      "day1": "يوم واحد",
+      "days3": "3 أيام",
+      "week1": "أسبوع واحد",
+      "until": "حتى…",
+      "untilTitle": "تأجيل حتى",
+      "untilDate": "اليوم",
+      "untilHint": "يعود التنبيه في هذا اليوم الساعة 9:00.",
+      "confirm": "تأجيل",
+      "tooSoon": "اختر يومًا يبعد ساعة واحدة على الأقل.",
+      "tooFar": "اختر يومًا خلال 90 يومًا.",
+      "invalid": "اختر يومًا.",
+      "done": "مؤجَّل حتى {date}",
+      "undone": "أُلغي التأجيل"
+    },
+    "assign": {
+      "title": "إسناد التنبيه",
+      "member": "عضو",
+      "placeholder": "اختر عضوًا",
+      "unassign": "إلغاء الإسناد",
+      "confirm": "إسناد",
+      "done": "أُسند إلى {name}",
+      "cleared": "أُلغي إسناد التنبيه"
+    },
+    "gone": "لم يعد هذا التنبيه ينطبق",
+    "forbidden": "لا يتيح دورك تغيير هذا التنبيه.",
+    "empty": {
+      "title": "لا شيء يحتاج إلى اهتمام الآن",
+      "filtered": "لا توجد تنبيهات تطابق عوامل التصفية هذه"
+    },
+    "more": "عرض المزيد",
+    "card": {
+      "title": "أهم التنبيهات",
+      "viewAll": "عرض الكل ({total})",
+      "loading": "جارٍ تحميل أهم التنبيهات"
+    }
   }
 }

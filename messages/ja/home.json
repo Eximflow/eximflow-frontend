@@ -1,0 +1,544 @@
+{
+  "title": "オペレーション",
+  "greeting": "{greeting}、{name}さん",
+  "actions": {
+    "import": "Excelから取り込む",
+    "newShipment": "新規出荷",
+    "newShipmentKw": "出荷 作成 ブッキング 輸出 輸入"
+  },
+  "shortcuts": {
+    "refresh": "オペレーションのホームを更新",
+    "next": "次の項目",
+    "prev": "前の項目"
+  },
+  "errors": {
+    "summary": "オペレーションの概要を読み込めませんでした"
+  },
+  "decisions": {
+    "cta": "{count, plural, other {# 件があなたの判断を待っています}}",
+    "line": "{count, plural, other {# 件があなたの判断を待っています。}}",
+    "none": "判断を待っている項目はありません。",
+    "review": "確認",
+    "oldest": "最も古い"
+  },
+  "overnight": {
+    "done": "{count, plural, other {夜間に # 件のタスクが完了しました。}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "次の締切",
+    "left": "{label}まで残り {time}",
+    "calendar": "すべての期限",
+    "none": "直近の締切はありません",
+    "noneBody": "ブッキングの締切が、残り時間のカウントダウンと共にここに表示されます。"
+  },
+  "documents": {
+    "title": "出荷準備の整った書類",
+    "all": "書類",
+    "ringLabel": "書類の準備が {pct}% 完了",
+    "mismatches": "不一致（出荷を保留）",
+    "awaited": "他者からの受領待ち",
+    "inReview": "確認中",
+    "ready": "確認済み・準備完了",
+    "reviewMismatches": "{count, plural, other {# 件の不一致を確認}}"
+  },
+  "money": {
+    "title": "動いている資金",
+    "all": "支払",
+    "unavailable": "売掛金の情報は現在表示できません。",
+    "outstanding": "未回収の売掛金",
+    "nothingOutstanding": "未回収の売掛金はありません。",
+    "hidden": "お使いの役割では非表示",
+    "invoices": "{count, plural, other {請求書 # 件}}",
+    "overdue": "{count, plural, =0 {期限超過の請求書はありません} other {期限超過の請求書 # 件}}",
+    "reminders": "{count, plural, =0 {待機中のリマインダーはありません} other {# 件のリマインダーが待機中}}",
+    "remindersHint": "下書き済み、承認待ち",
+    "realisation": "{count, plural, other {輸出代金回収待ちの輸出 # 件}}"
+  },
+  "atRisk": {
+    "title": "要注意",
+    "all": "すべての出荷",
+    "none": "要注意の項目はありません",
+    "noneBody": "締切、書類、支払に遅れが出るおそれのある出荷がここに表示されます。",
+    "noReason": "確認が必要です",
+    "etd": "ETD {date}",
+    "noEtd": "ETDなし"
+  },
+  "tasks": {
+    "title": "期限が近い自分のタスク",
+    "all": "すべてのタスク",
+    "completed": "「{title}」を完了しました",
+    "failed": "タスクを更新できませんでした。もう一度お試しください。",
+    "none": "今日と明日が期限のタスクはありません",
+    "noneBody": "期限日が設定され、自分に割り当てられたタスクがここに表示されます。",
+    "more": "{count, plural, other {期限が近いものがさらに # 件}}",
+    "new": "新規タスク",
+    "group": {
+      "overdue": "期限超過",
+      "today": "今日",
+      "tomorrow": "明日"
+    }
+  },
+  "phases": {
+    "title": "段階別の出荷",
+    "all": "{count, plural, other {出荷 # 件}}"
+  },
+  "ai": {
+    "title": "AIの稼働状況",
+    "all": "AIの活動",
+    "none": "昨日以降、AIの作業はありません。",
+    "byAutomation": "自動処理ごとの作業"
+  },
+  "activity": {
+    "title": "最近のアクティビティ",
+    "all": "すべてのアクティビティ",
+    "none": "本日はまだ何もありません。",
+    "someone": "担当者",
+    "ai": "AI",
+    "system": "EximFlow",
+    "viewRun": "AIの実行結果を表示",
+    "subject": {
+      "shipment": "出荷",
+      "sales_order": "受注",
+      "purchase_order": "発注書",
+      "quotation": "見積",
+      "invoice": "請求書",
+      "party": "取引先",
+      "document": "書類",
+      "message_thread": "会話",
+      "task": "タスク",
+      "letter_of_credit": "信用状",
+      "payment": "支払",
+      "approval": "承認",
+      "other": "記録"
+    }
+  },
+  "firstRun": {
+    "title": "作業を進めるとホームに内容が表示されます",
+    "body": "出荷を追加するか、未完了の出荷をExcelから取り込んでください。締切、書類、資金、タスクが毎朝ここに表示されます。",
+    "hint": "承認するまで、ここにある内容が外部へ送信されることはありません。"
+  },
+  "days": {
+    "today": "今日",
+    "yesterday": "昨日",
+    "tomorrow": "明日"
+  },
+  "activityPage": {
+    "title": "アクティビティ",
+    "noun": "件のイベント",
+    "meta": "担当者、AI、EximFlowが行ったすべての操作を新しい順に表示します。",
+    "search": "アクティビティを検索",
+    "empty": "この期間には何もありません",
+    "emptyBody": "出荷、受注、書類、資金、タスクの変更が発生すると、ここに表示されます。",
+    "loadMore": "さらに古いアクティビティを読み込む",
+    "filteredNote": "絞り込みは、読み込み済みのアクティビティに適用されます。さらに過去を見るには、古いアクティビティを読み込んでください。",
+    "fields": {
+      "person": "担当者",
+      "record": "記録の種類",
+      "when": "日付"
+    },
+    "quick": {
+      "ai": "AI",
+      "people": "担当者",
+      "shipments": "出荷",
+      "week": "過去7日間"
+    },
+    "tabsLabel": "アクティビティの表示",
+    "tabFeed": "すべて"
+  },
+  "notifications": {
+    "title": "通知",
+    "unreadMeta": "{count, plural, other {未読 # 件}}",
+    "caughtUp": "確認すべき通知はありません",
+    "preferences": "通知の設定",
+    "markAll": "すべて既読にする",
+    "allRead": "すべての通知を既読にしました",
+    "failed": "通知を更新できませんでした。もう一度お試しください。",
+    "tabsLabel": "通知の表示",
+    "tabs": {
+      "all": "すべて",
+      "unread": "未読"
+    },
+    "empty": "通知はまだありません",
+    "emptyUnread": "確認すべき通知はありません",
+    "emptyBody": "担当割り当て、メンション、承認、対応が必要な期限がここに表示されます。",
+    "unread": "未読",
+    "open": "開く",
+    "markRead": "「{title}」を既読にする",
+    "loadMore": "古い通知を読み込む"
+  },
+  "calendar": {
+    "title": "期限",
+    "meta": "締切、船の出港、信用状の日付、支払、有効期限を1つのカレンダーで確認できます。",
+    "viewLabel": "カレンダーの表示",
+    "month": "月表示",
+    "agenda": "予定表示",
+    "prev": "前の月",
+    "next": "次の月",
+    "today": "今日",
+    "count": "{count, plural, =0 {期限はありません} other {期限 # 件}}",
+    "kindsLabel": "期限の種類を表示",
+    "clearKinds": "すべての種類を表示",
+    "more": "他 {count} 件",
+    "dayPanel": "選択した日の期限",
+    "closeDay": "閉じる",
+    "allDay": "終日",
+    "zones": "{place} · お客様の時間：{viewer}",
+    "nextWeek": "今後7日間",
+    "nothingNextWeek": "今後7日間に期限はありません。",
+    "empty": "今月の期限はありません",
+    "emptyBody": "月を変更するか、表示する期限の種類を増やしてください。",
+    "kinds": {
+      "cutoff": "締切",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "信用状の呈示",
+      "lc_expiry": "信用状の有効期限",
+      "payment_due": "支払期日",
+      "realisation_due": "輸出代金回収期限",
+      "licence_expiry": "許可の有効期限",
+      "certificate_expiry": "証明書の有効期限",
+      "task_due": "タスク"
+    }
+  },
+  "attention": {
+    "held": "不審なメッセージが保留されています。確認してください",
+    "reminder": "リマインダー：{title}",
+    "promiseLate": "会話内の約束が遅れています。フォローアップが下書きされています"
+  },
+  "myCalls": {
+    "tab": "自分の通話と打ち合わせ",
+    "meta": "すべての記録にわたって、自分が記録した通話と打ち合わせを表示します。",
+    "kind": "種類",
+    "allKinds": "すべての種類",
+    "from": "開始",
+    "to": "終了",
+    "clear": "絞り込みを解除",
+    "empty": "記録された通話や打ち合わせはありません",
+    "emptyBody": "記録に対して記録した通話や打ち合わせが、ここに表示されます。",
+    "utcHint": "UTCの日付"
+  },
+  "owner": {
+    "title": "オーナーダッシュボード",
+    "loading": "オーナーダッシュボードを読み込み中",
+    "period": {
+      "label": "期間",
+      "month": "月",
+      "quarter": "四半期",
+      "year": "年"
+    },
+    "errors": {
+      "needs": "このページを表示するには {first} または {second} が必要です。"
+    },
+    "figure": {
+      "converted": "≈ {amount}（登録レート換算）",
+      "notConverted": "未換算: {currencies} のレートがありません",
+      "none": "なし"
+    },
+    "turnover": {
+      "title": "輸出売上",
+      "fiscalYear": "{date}からの会計年度",
+      "empty": {
+        "month": "今月の輸出インボイスはありません",
+        "quarter": "今四半期の輸出インボイスはありません",
+        "year": "今年度の輸出インボイスはありません",
+        "fiscalYear": "今会計年度の輸出インボイスはありません"
+      }
+    },
+    "buyers": {
+      "title": "主要バイヤー",
+      "empty": "今会計年度の輸出インボイスはありません",
+      "share": "売上の{pct}%"
+    },
+    "incentives": {
+      "title": "未受領のインセンティブ",
+      "view": "インセンティブを見る",
+      "empty": "未受領のインセンティブはありません",
+      "claims": "{count, plural, other {# 件の申請}}"
+    },
+    "pipeline": {
+      "title": "パイプライン"
+    },
+    "attention": {
+      "title": "要対応",
+      "none": "対応が必要なものはありません",
+      "critical": "重大 {count} 件",
+      "warning": "警告 {count} 件",
+      "info": "情報 {count} 件",
+      "assigned": "あなた宛て {count} 件",
+      "view": "アラートを見る"
+    },
+    "orderBook": {
+      "title": "受注残",
+      "view": "受注",
+      "empty": "未完了の受注はありません",
+      "open": "{count, plural, other {未完了の受注 # 件}}",
+      "delayed": "遅延 {count} 件",
+      "unpriced": "価格未設定 {count} 件",
+      "value": "受注額",
+      "invoiced": "請求済み",
+      "balance": "未請求残"
+    },
+    "cash": {
+      "title": "資金",
+      "view": "領収書",
+      "empty": "この期間の資金の動きはありません",
+      "received": "入金済み",
+      "expected": "今後30日の入金予定",
+      "advances": "預かり前受金",
+      "unmatched": "未消込の入金"
+    },
+    "overdue": {
+      "title": "期限超過",
+      "view": "請求書",
+      "empty": "期限超過の請求書はありません",
+      "count": "{count, plural, other {期限超過の請求書 # 件}}",
+      "invoices": "{count, plural, other {請求書 # 件}}"
+    },
+    "proceeds": {
+      "title": "輸出代金の回収期限",
+      "view": "代金回収",
+      "empty": "今後{days}日以内の回収期限はありません",
+      "passed": "期限切れ {count} 件",
+      "near": "まもなく期限 {count} 件",
+      "overdue": "{count, plural, other {# 日超過}}",
+      "left": "{count, plural, =0 {本日} other {あと # 日}}"
+    },
+    "atRisk": {
+      "title": "要注意の出荷",
+      "view": "出荷",
+      "empty": "要注意の出荷はありません",
+      "blocking": "停止要因 {count} 件",
+      "watch": "経過観察 {count} 件"
+    },
+    "approvals": {
+      "title": "承認待ち",
+      "view": "確認",
+      "empty": "承認待ちはありません",
+      "count": "{count, plural, other {承認待ち # 件}}",
+      "overDay": "1日以上待ち {count} 件"
+    },
+    "rates": {
+      "title": "使用レート",
+      "line": "{currency} {rate}（{date}時点、{basis}）",
+      "none": "換算は不要でした。すべての金額が {base} です。",
+      "missing": "{currencies} の登録レートがありません。これらの金額は換算されません。"
+    },
+    "profit": {
+      "title": "出荷ごとの利益",
+      "loading": "出荷ごとの利益を読み込み中",
+      "revenue": "売上",
+      "margin": "実績の利益率",
+      "marginPct": "利益率 %",
+      "counts": "{shipments, plural, other {# 件の出荷}} · 暫定 {provisional} 件",
+      "provisional": "暫定",
+      "best": "利益が大きい出荷",
+      "worst": "利益が小さい出荷",
+      "hiddenList": "出荷の金額はあなたの権限では表示されません",
+      "excluded": "{count} 件は対象外（売上が未計上、またはレートがありません）",
+      "truncated": "直近200件の出荷を表示しています",
+      "shipments": "{shipments, plural, other {# 件の出荷}}",
+      "empty": {
+        "month": "今月に請求済みの出荷はありません",
+        "quarter": "今四半期に請求済みの出荷はありません",
+        "year": "今年度に請求済みの出荷はありません"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "危険にさらされているお金",
+    "loading": "危険にさらされているお金を読み込み中",
+    "total": "危険にさらされている合計",
+    "totalSelected": "選択した種類の合計",
+    "recovered": "{date} 以降に回収済み",
+    "recoveredSelected": "{date} 以降に回収済み (選択した種類)",
+    "recoveredCard": "今年回収済み",
+    "asOf": "{date} 時点",
+    "lastChecked": "最終確認 {when}",
+    "items": "{count, plural, other {# 件}}",
+    "seeAll": "すべて見る",
+    "checkAgain": "もう一度確認",
+    "checking": "確認中…",
+    "checked": "もう一度確認しました",
+    "kindsLabel": "種類で絞り込む",
+    "kindsAll": "すべて",
+    "nothingTitle": "現在、危険にさらされているものはありません",
+    "nothingBody": "最終確認 {when}。",
+    "nothingKindTitle": "この種類のものはありません",
+    "nothingKindClear": "すべての種類を表示",
+    "due": {
+      "overdue": "{count, plural, other {# 日超過}}",
+      "today": "本日期限",
+      "upcoming": "{count, plural, other {あと # 日}}"
+    },
+    "firstFlagged": "初回検出日 {date}",
+    "next": "次の対応: {action}",
+    "notConverted": "未換算",
+    "alreadyCounted": "上記に計上済み",
+    "openCountdown": "カウントダウンを開く",
+    "record": "レコードを開く",
+    "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
+    "listLabel": "危険にさらされている項目",
+    "ai": {
+      "orderLabel": "並び順",
+      "orderDefault": "金額の大きい順",
+      "orderAi": "重要度の高い順",
+      "rankedBy": "AIが並べ替え {when}",
+      "suggestedBy": "AIの提案",
+      "fromTemplate": "テンプレートから作成",
+      "draftNext": "次の対応を下書き",
+      "draftTitle": "次の対応を下書きする",
+      "draftDescription": "EximFlowがメッセージを作成します。メッセージは承認で待機し、誰かが承認するまで何も送信されません。",
+      "recipient": "送付先",
+      "recipientPlaceholder": "宛先を選択",
+      "channel": "チャネル",
+      "channelEmail": "メール",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "連絡先",
+      "contactAny": "このチャネルの最初の連絡先",
+      "note": "メッセージへのメモ",
+      "noteCount": "{max}文字中{count}文字",
+      "submit": "承認用に下書き",
+      "cancel": "キャンセル",
+      "drafted": "承認で下書きを待機中",
+      "openApprovals": "開く",
+      "noContact": "この取引先には{channel}の連絡先がありません",
+      "noContactAddress": "この連絡先には{channel}のアドレスがありません",
+      "partyUnavailable": "この取引先は下書きに使えません。別の取引先を選んでください。",
+      "noLongerAtRisk": "この項目はもうリスクの対象ではありません",
+      "noPermission": "次の対応を下書きするには、財務記録を編集する権限が必要です。",
+      "failed": "下書きを作成できませんでした。もう一度お試しください。"
+    }
+  },
+  "owedByGovernment": {
+    "title": "政府に請求できる金額",
+    "loading": "政府からの未収金を読み込み中",
+    "viewLabel": "表示",
+    "viewAll": "危険にさらされているお金すべて",
+    "viewGovernment": "政府に請求できる金額",
+    "total": "未収の合計",
+    "totalSelected": "選択したグループの合計",
+    "listLabel": "政府からの未収項目",
+    "groupsLabel": "グループで絞り込む",
+    "groupsAll": "すべて",
+    "oldestDays": "{count, plural, =0 {最も古いもの: 本日から} other {最も古いもの: # 日}}",
+    "items": "{count, plural, other {# 件}}",
+    "asOf": "{date} 時点",
+    "waiting": "{count, plural, =0 {本日から待機中} other {# 日待機中}}",
+    "since": "{date} から",
+    "status": "ステータス: {status}",
+    "next": "次の対応: {action}",
+    "truncated": "古い順に上位 {shown} 件を表示しています",
+    "nothingTitle": "現在、政府からの未収金はありません",
+    "nothingBody": "最終確認 {when}。",
+    "nothingGroupTitle": "このグループにはありません",
+    "nothingGroupClear": "すべてのグループを表示",
+    "seeAll": "すべて見る",
+    "cardNothing": "現在、未収金はありません",
+    "cardOldest": "最も古いもの: {group}",
+    "cardWaiting": "{count, plural, =0 {本日から待機中} other {# 日待機中}}"
+  },
+  "alerts": {
+    "title": "アラート",
+    "loading": "アラートを読み込み中",
+    "listLabel": "対応が必要なアラート",
+    "counts": {
+      "label": "アラート件数",
+      "critical": "重大 {count} 件",
+      "warning": "注意 {count} 件",
+      "info": "情報 {count} 件",
+      "assignedToYou": "あなたの担当 {count} 件",
+      "snoozed": "スヌーズ中 {count} 件"
+    },
+    "filters": {
+      "open": "絞り込み",
+      "title": "アラートを絞り込み",
+      "kind": "種類",
+      "kindAll": "すべての種類",
+      "severity": "重要度",
+      "severityAll": "すべての重要度",
+      "assignee": "担当者",
+      "anyone": "全員",
+      "me": "自分",
+      "nobody": "担当者なし",
+      "dueBefore": "期限が次の日以前",
+      "showSnoozed": "スヌーズ中を表示",
+      "clear": "絞り込みを解除",
+      "show": "アラートを表示"
+    },
+    "severity": {
+      "critical": "重大",
+      "warning": "注意",
+      "info": "情報"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "回収期限を超過",
+      "proceeds_deadline_near": "回収期限が近い",
+      "lot_expiring_unallocated": "期限切れ間近で未引当のロット",
+      "registration_expiring": "登録の期限切れが近い",
+      "ebrc_missing": "実現証明書が未取得",
+      "lc_shipment_date_near": "信用状の船積期限が近い",
+      "lc_presentation_closing": "信用状の提示期限が迫っている",
+      "lc_amendment_pending": "信用状の条件変更が保留中",
+      "forward_cover_maturing": "為替予約の期日が近い",
+      "incentive_not_credited": "輸出奨励金が未入金",
+      "quotation_below_margin_floor": "見積が最低マージンを下回っている",
+      "documents_incomplete": "書類が未完了",
+      "scrip_expiring": "スクリップの期限切れが近い",
+      "incentive_unclaimed": "輸出奨励金が未請求",
+      "proceeds_caution_risk": "規制当局の上限に近い未回収の代金"
+    },
+    "due": {
+      "overdue": "{count, plural, other {# 日超過}}",
+      "today": "本日期限",
+      "upcoming": "{count, plural, other {あと # 日}}"
+    },
+    "assignedTo": "担当: {name}",
+    "unassigned": "未割当",
+    "snoozedUntil": "{date}までスヌーズ中",
+    "record": "レコードを開く",
+    "cancel": "キャンセル",
+    "actions": {
+      "open": "開く",
+      "snooze": "スヌーズ",
+      "assign": "割り当て",
+      "more": "その他の操作"
+    },
+    "snooze": {
+      "day1": "1日",
+      "days3": "3日",
+      "week1": "1週間",
+      "until": "日付を指定…",
+      "untilTitle": "スヌーズの期限",
+      "untilDate": "日付",
+      "untilHint": "この日の9:00にアラートが再表示されます。",
+      "confirm": "スヌーズ",
+      "tooSoon": "1時間以上先の日付を選んでください。",
+      "tooFar": "90日以内の日付を選んでください。",
+      "invalid": "日付を選んでください。",
+      "done": "{date}までスヌーズしました",
+      "undone": "スヌーズを取り消しました"
+    },
+    "assign": {
+      "title": "アラートの担当を割り当て",
+      "member": "メンバー",
+      "placeholder": "メンバーを選択",
+      "unassign": "割り当てを解除",
+      "confirm": "割り当て",
+      "done": "{name}に割り当てました",
+      "cleared": "割り当てを解除しました"
+    },
+    "gone": "このアラートは対象外になりました",
+    "forbidden": "このロールではこのアラートを変更できません。",
+    "empty": {
+      "title": "今のところ対応が必要なものはありません",
+      "filtered": "この条件に一致するアラートはありません"
+    },
+    "more": "さらに表示",
+    "card": {
+      "title": "重要なアラート",
+      "viewAll": "すべて表示（{total}件）",
+      "loading": "重要なアラートを読み込み中"
+    }
+  }
+}

@@ -5,14 +5,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { CATALOGUE, minutesSince, providerState, stateTone, type CatalogueCategory, type CatalogueEntry, type Provider, type ProviderStatus } from "@/lib/api/integrations";
 import { useConnectIntegration, useDisconnectIntegration, useIntegrations, useSyncIntegration } from "@/lib/api/integrations/hooks";
-import { bridgeState, bridgeTone } from "@/lib/api/tally";
-import { useTallyStatus, useTallySyncNow } from "@/lib/api/tally/hooks";
+import { connectionTone } from "@/lib/api/tally";
+import { useTallyStatus } from "@/lib/api/tally/hooks";
+import { useT } from "@/lib/i18n";
+import { AccountingCard } from "./accounting-screen";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, ConfirmDialog, Pill } from "@/components/ui";
 import { IconChevronRight, IconMail, IconChat, IconCash, IconRefresh, IconPlug, IconFile, IconShip } from "@/components/ui/icons";
 import { formatRelative } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { Eyebrow, Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT, StatusLabel } from "@/components/settings/kit";
+// #151 cloud drives
+import { DriveTiles } from "@/components/drives/drive-tiles";
+// #151 end
+import { Eyebrow, Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT, StatusLabel, type Tx } from "@/components/settings/kit";
 
 const ICONS: Record<CatalogueCategory, typeof IconMail> = { email: IconMail, messaging: IconChat, accounting: IconCash, carriers: IconShip, storage: IconFile };
 const ORDER: CatalogueCategory[] = ["email", "messaging", "accounting", "storage", "carriers"];
@@ -27,13 +32,13 @@ export function IntegrationsScreen() {
   return (
     <SettingsPage screen="SET-13" title={t("sections.integrations.label")} description={t("integrations.intro", { count: connected })}>
       {!canManage && <ReadOnlyNote>{t("integrations.readOnly")}</ReadOnlyNote>}
-      <TallyHero canManage={canManage} />
+      <TallyHero />
       {q.error ? (
         <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
       ) : (
         ORDER.map((cat) => {
-          const entries = CATALOGUE.filter((c) => c.category === cat && c.key !== "tally");
-          if (!entries.length) return null;
+          const entries = CATALOGUE.filter((c) => c.category === cat && c.key !== "tally" && c.key !== "google_drive"); // #151 drives have their own tiles
+          if (!entries.length && cat !== "storage") return null; // #151
           return (
             <section key={cat} aria-labelledby={`cat-${cat}`} className="flex flex-col gap-2.5">
               <h2 id={`cat-${cat}`} className="eyebrow m-0 text-ink-4">
@@ -41,8 +46,17 @@ export function IntegrationsScreen() {
               </h2>
               <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2 ultra:grid-cols-3">
                 {entries.map((e) => (
-                  <li key={e.key}>{q.isPending && e.via === "integrations" ? <div className="skeleton h-[148px] rounded-card" /> : <ProviderCard entry={e} status={providers.find((p) => p.provider === e.key)} canManage={canManage} />}</li>
+                  <li key={e.key}>
+                    {e.via === "accounting" ? (
+                      <AccountingCard entry={e} hasRead={has("finance:read")} />
+                    ) : q.isPending && e.via === "integrations" ? (
+                      <div className="skeleton h-[148px] rounded-card" />
+                    ) : (
+                      <ProviderCard entry={e} status={providers.find((p) => p.provider === e.key)} canManage={canManage} />
+                    )}
+                  </li>
                 ))}
+                {cat === "storage" && <DriveTiles canManage={canManage} />}{/* #151 */}
               </ul>
             </section>
           );
@@ -53,45 +67,44 @@ export function IntegrationsScreen() {
   );
 }
 
-function TallyHero({ canManage }: { canManage: boolean }) {
-  const { t, tx } = useSettingsT();
-  const q = useTallyStatus();
-  const sync = useTallySyncNow();
-  const run = useRun();
-  const s = q.data;
-  if (q.isPending) return <div className="skeleton h-[112px] rounded-card" />;
-  if (!s) return null;
-  const state = bridgeState(s);
+/** The Tally tile: name and settings link for everyone; status only with `finance:read` (no Tally call otherwise). */
+function TallyHero() {
+  const { t } = useSettingsT();
+  const has = useHas();
   return (
     <Panel as="section" aria-labelledby="tally-h" className="flex flex-wrap items-center gap-4 p-4">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-card bg-subtle text-ink-2">
         <IconCash size={18} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 id="tally-h" className="m-0 text-[15px] font-semibold text-ink">
-            Tally
-          </h2>
-          <StatusLabel tone={bridgeTone(state, s.failed)}>{tx(`tally.bridge.${state}`)}</StatusLabel>
-        </div>
-        <p className="m-0 mt-0.5 text-[12.5px] text-ink-4">
-          {s.bridge.tally_company ? t("integrations.tally.company", { company: s.bridge.tally_company }) : t("integrations.tally.noCompany")}
-          {s.last_sync_at ? ` · ${t("integrations.tally.lastSync", { when: formatRelative(s.last_sync_at) })}` : ""}
-          {s.failed ? ` · ${t("integrations.tally.failed", { count: s.failed })}` : ""}
-        </p>
+        <h2 id="tally-h" className="m-0 text-[15px] font-semibold text-ink">
+          Tally
+        </h2>
+        {has("finance:read") && <TallyTileStatus />}
       </div>
-      <div className="flex gap-2">
-        {canManage && state === "online" && (
-          <Button size="sm" variant="secondary" icon={<IconRefresh size={13} />} loading={sync.isPending} onClick={() => run(() => sync.mutateAsync(), { success: t("integrations.tally.syncing") })}>
-            {t("integrations.tally.syncNow")}
-          </Button>
-        )}
-        <Link href="/integrations/tally" className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2 touch:h-11">
-          {t("integrations.tally.open")}
-          <IconChevronRight size={13} className="rtl:-scale-x-100" />
-        </Link>
-      </div>
+      <Link href="/integrations/tally" className="inline-flex h-8 items-center gap-1 rounded-control bg-ink px-3 text-[13px] font-medium text-on-ink hover:bg-ink-2 touch:h-11">
+        {t("integrations.tally.open")}
+        <IconChevronRight size={13} className="rtl:-scale-x-100" />
+      </Link>
     </Panel>
+  );
+}
+
+function TallyTileStatus() {
+  const { t } = useSettingsT();
+  const td = useT("data") as unknown as Tx;
+  const q = useTallyStatus();
+  const s = q.data;
+  if (q.isPending) return <div aria-busy="true" className="skeleton mt-1 h-4 w-48 rounded" />;
+  if (!s) return null;
+  const { failed, needs_attention: attention } = s.counts;
+  return (
+    <p className="m-0 mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12.5px] text-ink-4">
+      <StatusLabel tone={connectionTone(s.connection)}>{td(`tally.connection.${s.connection}`)}</StatusLabel>
+      <span>{s.company ? t("integrations.tally.company", { company: s.company }) : t("integrations.tally.noCompany")}</span>
+      {failed > 0 && <span className="text-block-ink">{t("integrations.tally.failed", { count: failed })}</span>}
+      {attention > 0 && <span className="text-warn-ink">{td("tally.tile.attention", { count: attention })}</span>}
+    </p>
   );
 }
 

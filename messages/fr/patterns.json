@@ -472,7 +472,8 @@
     "removeBody": "Il est retiré de cet enregistrement uniquement. Le document reste dans Documents et sur les autres enregistrements.",
     "removeConfirm": "Retirer le fichier",
     "removed": "Fichier retiré de cet enregistrement",
-    "downloadUnavailable": "Ce fichier de démonstration n’a pas de contenu à télécharger."
+    "downloadUnavailable": "Ce fichier de démonstration n’a pas de contenu à télécharger.",
+    "openFile": "Ouvrir le fichier"
   },
   "comments": {
     "mention": "Personnes à mentionner",
@@ -624,6 +625,10 @@
       "parties": "tiers",
       "products": "produits",
       "contacts": "contacts"
+    },
+    "unavailable": {
+      "title": "Cette importation ne peut pas encore être ouverte ici",
+      "body": "{file} importe des enregistrements que cet écran ne gère pas encore. Rien n’a été modifié."
     },
     "title": "Importer : {noun}",
     "steps": "Étapes de l’import",
@@ -838,6 +843,17 @@
   },
   "viewsUi": {
     "today": "Aujourd’hui",
+    "toolbar": {
+      "filter": "Filtrer",
+      "filterActive": "Filtrer, {count} actif(s)",
+      "display": "Options d’affichage",
+      "groupBy": "Regrouper par",
+      "showEmpty": "Afficher les groupes vides",
+      "savedHint": "Enregistré comme votre vue pour cette page. Les administrateurs peuvent définir la vue par défaut de l’équipe dans les paramètres."
+    },
+    "grouped": {
+      "empty": "Rien ici"
+    },
     "board": {
       "stays": "{item} reste dans {column}.",
       "moved": "{item} déplacé vers {column}.",

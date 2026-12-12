@@ -8,7 +8,7 @@ import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { createMockStore, mockResponse, DAY, fromNow, dayFromNow, mockError } from "@/lib/api/core";
 import { useCursorList } from "@/lib/api/core/pagination";
 import type { Money, Tone } from "@/lib/api/core/types";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 import { mulDecimals } from "../decimal";
 import { matchAll, type FilterField } from "../list/filters";
 import { compareValues, type SortSpec } from "../list/url-state";
@@ -68,8 +68,9 @@ export const BUYERS = [
   { id: "pty_izmir", name: "Ege Kimya A.Ş.", country: "TR", currency: "EUR", rate: "1.0840" },
 ] as const;
 
-export const OWNERS = [
-  { id: demoUser.id, name: demoUser.name },
+/** Lazy: the first owner is the signed-in demo person, which is only known after the demo session starts. */
+export const owners = () => [
+  { id: demoPerson().id, name: demoPerson().name },
   { id: "usr_demo_arjun", name: "Arjun Mehta" },
   { id: "usr_demo_sofia", name: "Sofia Lindqvist" },
   { id: "usr_demo_kwame", name: "Kwame Mensah" },
@@ -88,6 +89,7 @@ function seeded(n: number) {
 
 function makeOrders(count = 140): DemoOrder[] {
   const rnd = seeded(7);
+  const seedOwners = owners();
   const out: DemoOrder[] = [];
   for (let i = 0; i < count; i++) {
     const b = BUYERS[Math.floor(rnd() * BUYERS.length)];
@@ -95,7 +97,7 @@ function makeOrders(count = 140): DemoOrder[] {
     const base = Math.round((4_000 + rnd() * 96_000) * 100) / 100;
     const amount = b.currency === "JPY" ? String(Math.round(base / Number(b.rate))) : (base / Number(b.rate)).toFixed(2);
     const valueBase = mulDecimals(amount, b.rate, 2) ?? "0.00";
-    const owner = rnd() < 0.08 ? null : OWNERS[Math.floor(rnd() * OWNERS.length)];
+    const owner = rnd() < 0.08 ? null : seedOwners[Math.floor(rnd() * seedOwners.length)];
     out.push({
       id: `ord_demo_${String(i + 1).padStart(4, "0")}`,
       ref: `SO-26-${String(101 + i).padStart(4, "0")}`,
@@ -134,7 +136,15 @@ export const ORDER_FIELDS: FilterField<DemoOrder>[] = [
     loadOptions: async (q) => BUYERS.filter((b) => b.name.toLowerCase().includes(q.toLowerCase())).map((b) => ({ value: b.id, label: b.name, hint: b.country })),
   },
   { id: "country", label: "Buyer country", type: "enum", options: [...new Set(BUYERS.map((b) => b.country))].map((c) => ({ value: c, label: c })), value: (r) => r.buyer.country },
-  { id: "owner", label: "Owner", type: "user", options: OWNERS.map((o) => ({ value: o.id, label: o.name })), value: (r) => r.owner?.id ?? null },
+  {
+    id: "owner",
+    label: "Owner",
+    type: "user",
+    get options() {
+      return owners().map((o) => ({ value: o.id, label: o.name }));
+    },
+    value: (r) => r.owner?.id ?? null,
+  },
   { id: "value", label: "Value (base)", type: "money", value: (r) => r.value_base.amount, group: "Money" },
   { id: "margin", label: "Margin %", type: "number", value: (r) => r.margin_pct, group: "Money" },
   { id: "due", label: "Due", type: "date", value: (r) => r.due, group: "Dates" },
@@ -153,7 +163,7 @@ export interface DemoListQuery {
 
 function filtered(query: DemoListQuery): DemoOrder[] {
   const q = query.q?.trim().toLowerCase();
-  let rows = demoOrders.list({ includeArchived: query.archived }).filter((r) => matchAll(r, query.clauses, ORDER_FIELDS, { me: demoUser.id }));
+  let rows = demoOrders.list({ includeArchived: query.archived }).filter((r) => matchAll(r, query.clauses, ORDER_FIELDS, { me: demoPerson().id }));
   if (q) rows = rows.filter((r) => `${r.ref} ${r.buyer.name} ${r.pod} ${r.incoterm}`.toLowerCase().includes(q));
   const get = (r: DemoOrder, id: string): unknown =>
     id === "value" ? r.value_base.amount : id === "buyer" ? r.buyer.name : id === "owner" ? r.owner?.name : (r as unknown as Record<string, unknown>)[id];

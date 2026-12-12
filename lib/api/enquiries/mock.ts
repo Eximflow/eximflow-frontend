@@ -3,7 +3,9 @@
  * requirement_analysis_service.py): editable statuses, archive only before quoting and only without
  * live quotations/orders, transitions from the table with reasons, AI analysis behind its switch.
  */
-import { defineMockOp, type OpInit } from "@/lib/api/core/ops";
+import { defineMockOp, hasMockOp, callOp, type OpInit } from "@/lib/api/core/ops";
+import { memberFixtures } from "@/lib/api/members/fixtures";
+import { PICKER_MEMBERS } from "@/lib/api/reference/fixtures";
 import { dec } from "@/lib/api/sales/decimal";
 import { switchable, mocked } from "@/lib/api/sales/adapter";
 import { registerSalesStream, withEvents } from "@/lib/api/sales/stream";
@@ -21,7 +23,7 @@ import {
   salesDb,
   addDaysIso,
 } from "@/lib/api/sales/mock/db";
-import { badRequest, checkVersion, conflict, ensureLive, ensureNoDependents, notFound, requireIfMatch } from "@/lib/api/sales/mock/errors";
+import { badRequest, checkVersion, conflict, ensureLive, ensureNoDependents, notFound, requireIfMatch, unprocessable } from "@/lib/api/sales/mock/errors";
 import {
   DEFAULT_VALIDITY_DAYS,
   ensureCustomer,
@@ -74,13 +76,63 @@ function checkWindow(from: string | null | undefined, to: string | null | undefi
   if (from && to && from > to) throw conflict("The delivery window must end on or after it starts.");
 }
 
-function filtered(q: { status?: readonly RequirementStatus[] | null; customer_id?: string | null; q?: string | null }): Requirement[] {
+type Person = { user_id: string; full_name: string; status: string };
+
+/**
+ * Who the mock treats as members: the live `list_members` mock when one is loaded (so a member disabled in Settings is
+ * refused), else the static lists the pickers and Settings fall back to.
+ */
+let roster: Person[] = [...memberFixtures(), ...PICKER_MEMBERS];
+
+async function refreshRoster(): Promise<void> {
+  try {
+    if (hasMockOp("list_members")) {
+      roster = (await callOp("list_members")) as Person[];
+      return;
+    }
+  } catch {
+    /* fall through to the static lists */
+  }
+  roster = [...memberFixtures(), ...PICKER_MEMBERS];
+}
+
+/** Refresh the roster before an operation that names a member. */
+async function knowMembers(owner: string | null | undefined): Promise<void> {
+  if (owner && owner !== "me" && owner !== "none") await refreshRoster();
+}
+
+/** The workspace's active members by user id (the people an enquiry can be owned by). */
+function activeMember(userId: string): Person | null {
+  return roster.find((m) => m.user_id === userId && m.status === "active") ?? null;
+}
+
+/** The backend's `owner_not_member` check: an owner must be an active member of the workspace. */
+function ownerFields(userId: string | null | undefined): { owner_user_id: string | null; owner_name: string | null } {
+  if (!userId) return { owner_user_id: null, owner_name: null };
+  const m = activeMember(userId);
+  if (!m) throw unprocessable("The owner must be an active member of this workspace.", "owner_not_member", { field: "owner_user_id" });
+  return { owner_user_id: m.user_id, owner_name: m.full_name };
+}
+
+/** `owner=me|none|<member id>` as the API reads it (an id that isn't a member of the workspace → 422). */
+function ownerMatcher(owner: string | null | undefined): ((r: Requirement) => boolean) | null {
+  if (!owner) return null;
+  const me = salesDb().settings.me;
+  if (owner === "me") return (r) => r.owner_user_id === me;
+  if (owner === "none") return (r) => !r.owner_user_id;
+  if (!roster.some((m) => m.user_id === owner)) throw unprocessable("Use me, none or a member of this workspace.", undefined, { field: "owner" });
+  return (r) => r.owner_user_id === owner;
+}
+
+function filtered(q: { status?: readonly RequirementStatus[] | null; customer_id?: string | null; q?: string | null; owner?: string | null }): Requirement[] {
   const d = salesDb();
+  const byOwner = ownerMatcher(q.owner);
   return d.requirements
     .list({
       filter: (r) =>
         (!q.status?.length || q.status.includes(r.status)) &&
         (!q.customer_id || r.customer_id === q.customer_id) &&
+        (!byOwner || byOwner(r)) &&
         matchesText(q.q, r.ref, customerById(r.customer_id)?.name, r.notes, ...r.lines.map((l) => l.description)),
     })
     .sort((a, b) => b.received_at.localeCompare(a.received_at));
@@ -152,12 +204,17 @@ function create(body: RequirementCreate): Requirement {
   ensureCustomer(body.customer_id);
   ensureProducts((body.lines ?? []).map((l) => l.product_id));
   checkWindow(body.delivery_from, body.delivery_to);
+  // Not sent → the creating person; null → unassigned.
+  const me = salesDb().settings.me;
+  const owner = body.owner_user_id === undefined ? { owner_user_id: me, owner_name: activeMember(me)?.full_name ?? null } : ownerFields(body.owner_user_id);
   const now = nowIso();
   const d = salesDb();
   return d.requirements.create({
+    ...owner,
     ref: nextNumber("rfq"),
     status: "new",
     source_channel: body.source_channel ?? "manual",
+    lead_duplicates: 0,
     source_message_id: body.source_message_id ?? null,
     customer_id: body.customer_id ?? null,
     customer_name: null,
@@ -188,11 +245,14 @@ function update(id: string, body: RequirementUpdate, ifMatch: string): Requireme
   ensureLive(r);
   requireIfMatch(ifMatch);
   checkVersion(r.version, ifMatch);
-  ensureNotTerminal("requirement", r.status, REQUIREMENT_EDITABLE);
+  // An owner-only change is allowed in every status except archived (won and lost included).
+  const ownerOnly = Object.entries(body).every(([k, v]) => v === undefined || k === "owner_user_id");
+  if (!ownerOnly) ensureNotTerminal("requirement", r.status, REQUIREMENT_EDITABLE);
   if (body.customer_id) ensureCustomer(body.customer_id);
   checkWindow(body.delivery_from === undefined ? r.delivery_from : body.delivery_from, body.delivery_to === undefined ? r.delivery_to : body.delivery_to);
-  const { lines, analysis, ...rest } = body;
+  const { lines, analysis, owner_user_id, ...rest } = body;
   const patch: Partial<Requirement> = {};
+  if (owner_user_id !== undefined) Object.assign(patch, ownerFields(owner_user_id));
   for (const [k, v] of Object.entries(rest)) if (v !== undefined) (patch as Record<string, unknown>)[k] = v;
   if (lines) {
     ensureProducts(lines.map((l) => l.product_id));
@@ -349,20 +409,33 @@ function logFollowUp(body: OpInit<"log_interaction">["body"]): Interaction {
     contact_id: body.contact_id ?? null,
     created_at: now,
     created_by: salesDb().settings.me,
+    version: 1,
   };
   salesDb().interactions.unshift(row);
   return row;
 }
 
 const enquiriesBase: EnquiriesApi = {
-  list: (q) => mocked(() => {
-    const p = page(filtered(q), q);
-    return { items: p.items.map(requirementRow), next_cursor: p.next_cursor };
-  }),
-  board: (q) => mocked(() => board(filtered(q).map(requirementRow), q.group_by, q.status?.length ? q.status : ALL_STATUSES, { showEmpty: q.show_empty, totalsVisible: false })),
+  list: async (q) => {
+    await knowMembers(q.owner);
+    return mocked(() => {
+      const p = page(filtered(q), q);
+      return { items: p.items.map(requirementRow), next_cursor: p.next_cursor };
+    });
+  },
+  board: async (q) => {
+    await knowMembers(q.owner);
+    return mocked(() => board(filtered(q).map(requirementRow), q.group_by, q.status?.length ? q.status : ALL_STATUSES, { showEmpty: q.show_empty, totalsVisible: false }));
+  },
   get: (id) => mocked(() => requirementDetail(requireRequirement(id))),
-  create: (body) => mocked(() => requirementDetail(create(body))),
-  update: (id, body, version) => mocked(() => requirementDetail(update(id, body, `W/"${version}"`))),
+  create: async (body) => {
+    await knowMembers(body.owner_user_id);
+    return mocked(() => requirementDetail(create(body)));
+  },
+  update: async (id, body, version) => {
+    await knowMembers(body.owner_user_id);
+    return mocked(() => requirementDetail(update(id, body, `W/"${version}"`)));
+  },
   archive: (id, version) => mocked(() => archive(id, `W/"${version}"`)),
   restore: (id) => mocked(() => requirementDetail(restore(id))),
   transition: (id, body, version) => mocked(() => requirementDetail(transition(id, body.to, body.reason, version === undefined ? undefined : `W/"${version}"`))),
@@ -405,8 +478,14 @@ export function registerEnquiryMockOps(): void {
     return q.group_by ? enquiriesMock.board({ ...q, group_by: q.group_by }) : enquiriesMock.list(q);
   });
   defineMockOp("get_requirement", (init) => enquiriesMock.get(id(init)));
-  defineMockOp("create_requirement", (init) => mocked(() => requirementDetail(create(init.body!))));
-  defineMockOp("update_requirement", (init) => mocked(() => requirementDetail(update(id(init), init.body ?? {}, init.ifMatch ?? ""))));
+  defineMockOp("create_requirement", async (init) => {
+    await knowMembers(init.body?.owner_user_id);
+    return mocked(() => requirementDetail(create(init.body!)));
+  });
+  defineMockOp("update_requirement", async (init) => {
+    await knowMembers(init.body?.owner_user_id);
+    return mocked(() => requirementDetail(update(id(init), init.body ?? {}, init.ifMatch ?? "")));
+  });
   defineMockOp("delete_requirement", (init) =>
     mocked(() => {
       archive(id(init), init.ifMatch);
@@ -418,7 +497,7 @@ export function registerEnquiryMockOps(): void {
   defineMockOp("requirement_analysis", (init) => enquiriesMock.analysis(id(init)));
   defineMockOp("analyse_requirement", (init) => enquiriesMock.analyse(id(init)));
   defineMockOp("draft_quotation", (init) => enquiriesMock.draftQuotation(id(init), init.body ?? undefined));
-  defineMockOp("list_interactions", (init) => mocked(() => followUps(init.query!.subject_id, init.query)));
+  defineMockOp("list_interactions", (init) => mocked(() => followUps(init.query!.subject_id ?? "", init.query)));
   defineMockOp("log_interaction", (init) => enquiriesMock.logFollowUp(init.body!));
 }
 

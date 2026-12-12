@@ -32,8 +32,11 @@
       "settings": "Configuración"
     },
     "operations": "Operaciones",
+    "ownerDashboard": "Panel del propietario",
+    "alerts": "Alertas",
     "tasks": "Mis tareas",
     "inbox": "Bandeja de entrada",
+    "cases": "Casos",
     "notifications": "Notificaciones",
     "calendar": "Calendario",
     "activity": "Actividad",
@@ -41,8 +44,11 @@
     "enquiries": "Consultas",
     "quotations": "Cotizaciones",
     "salesOrders": "Pedidos de venta",
+    "returns": "Devoluciones",
     "purchaseOrders": "Órdenes de compra",
+    "openDemand": "Demanda abierta",
     "goodsReceipts": "Recepciones de mercancía",
+    "jobWork": "Trabajo por encargo",
     "rfqs": "Solicitudes de cotización",
     "stock": "Inventario",
     "shipments": "Embarques",
@@ -109,9 +115,12 @@
     "aiFeatures": "Funciones de IA",
     "aiSkills": "Habilidades",
     "externalSystems": "Sistemas externos",
+    "leadSources": "Fuentes de leads",
     "screening": "Verificación",
     "shareLinks": "Enlaces compartidos",
-    "outsidePeople": "Personas externas"
+    "outsidePeople": "Personas externas",
+    "guarantees": "Garantías",
+    "commissions": "Comisiones"
   },
   "mobile": {
     "tabs": "Navegación principal móvil",
@@ -123,7 +132,9 @@
     "yours": "Tus espacios de trabajo",
     "onHold": "En pausa",
     "create": "Crear un espacio de trabajo",
-    "switched": "Cambiaste a {name}"
+    "switched": "Cambiaste a {name}",
+    "switchFailed": "No se pudo cambiar a {name}. Inténtalo de nuevo.",
+    "demoFallback": "Sesión iniciada como propietario: el rol {role} no existe en este espacio de trabajo de demostración"
   },
   "topbar": {
     "breadcrumb": "Ruta de navegación",
@@ -257,7 +268,8 @@
     "privacy": "Soporte ve tu mensaje y la página en la que estabas, nunca tus registros salvo que los compartas.",
     "send": "Enviar a soporte",
     "sending": "Enviando…",
-    "sent": "Enviado al soporte de EximFlow. Te responderemos por correo electrónico."
+    "sent": "Enviado al soporte de EximFlow. Te responderemos por correo electrónico.",
+    "sentRef": "Enviado al soporte de EximFlow. Indica {reference} si nos escribes."
   },
   "userMenu": {
     "label": "Menú de la cuenta de {name}",
@@ -338,6 +350,28 @@
     "approve": "Aprobar el elemento seleccionado",
     "reject": "Rechazar con un motivo"
   },
+  "credits": {
+    "earlyAccess": "Gratis durante el acceso anticipado. Te avisaremos con al menos 30 días de antelación antes de que empiecen los planes de pago.",
+    "low": "Los créditos de IA se están acabando: quedan {amount} este mes.",
+    "seeUsage": "Ver uso",
+    "askMore": "Pedir más",
+    "paused": "La IA está en pausa: los créditos de este mes se han agotado. Puedes seguir trabajando a mano.",
+    "pausedFor": {
+      "allowance_exhausted": "Algunas funciones de IA están en pausa: la asignación incluida este mes para ellas se ha agotado. Puedes seguir trabajando a mano.",
+      "credits_cap_reached": "La IA está en pausa: tu espacio de trabajo ha alcanzado su límite mensual de créditos. Puedes seguir trabajando a mano.",
+      "ai_off_for_deployment": "La IA está desactivada en esta instalación de EximFlow. Puedes seguir trabajando a mano.",
+      "feature_off_for_deployment": "Esta función de IA está desactivada en esta instalación de EximFlow. Puedes seguir trabajando a mano.",
+      "ai_off_for_workspace": "La IA está desactivada en este espacio de trabajo. Puedes seguir trabajando a mano.",
+      "feature_off_for_workspace": "Esta función de IA está desactivada en este espacio de trabajo. Puedes seguir trabajando a mano.",
+      "shadow_for_deployment": "La IA solo funciona en segundo plano por ahora; sus resultados todavía no se muestran. Puedes seguir trabajando a mano.",
+      "shadow_for_workspace": "La IA solo funciona en segundo plano por ahora; sus resultados todavía no se muestran. Puedes seguir trabajando a mano.",
+      "shadow_unsupported": "La IA está en pausa: esta función aún no puede funcionar en modo solo observación. Puedes seguir trabajando a mano.",
+      "platform_override": "El equipo de EximFlow ha puesto la IA en pausa en este espacio de trabajo. Puedes seguir trabajando a mano."
+    },
+    "requestMore": "Pedir más créditos",
+    "requestSent": "Solicitud enviada, pendiente de revisión",
+    "dismiss": "Cerrar este aviso"
+  },
   "connection": {
     "offline": "Estás sin conexión. Lo que escribas se queda en esta página y se guarda cuando vuelva la conexión.",
     "reconnecting": "Reconectando…",
@@ -380,7 +414,9 @@
       "retry": "Reintentar",
       "report": "Informar del problema",
       "reported": "Problema informado. Soporte te contactará por correo electrónico.",
-      "ref": "Referencia {ref}"
+      "ref": "Referencia {ref}",
+      "reporting": "Informando…",
+      "reportedRef": "Informado. Indica {reference} si nos escribes."
     },
     "noAccess": {
       "eyebrow": "Sin acceso",
@@ -391,7 +427,10 @@
       "whoToAsk": "Quién puede dar acceso",
       "ask": "Solicitar acceso",
       "asked": "Acceso solicitado",
-      "sent": "Solicitud enviada a {name} y a los demás administradores."
+      "sent": "Solicitud enviada a {name} y a los demás administradores.",
+      "asking": "Solicitando…",
+      "sentCount": "{count, plural, =0 {Solicitud guardada. Ahora mismo no se pudo avisar a ningún propietario ni administrador.} one {Enviado a # persona} other {Enviado a # personas}}",
+      "already": "Ya pediste acceso a esta página hoy. Los propietarios y administradores lo tienen."
     },
     "suspended": {
       "eyebrow": "Espacio de trabajo en pausa",
@@ -401,7 +440,26 @@
       "safe": "No se eliminó nada. Los registros, documentos e historial se conservan tal como estaban.",
       "billing": "Actualizar facturación",
       "switch": "Cambiar de espacio de trabajo"
-    }
+    },
+    "hold": {
+      "eyebrow": "Espacio de trabajo en pausa",
+      "email": "Escribir a {email}",
+      "signOut": "Cerrar sesión",
+      "checkAgain": "Comprobar de nuevo",
+      "pending_approval": {
+        "title": "Estamos revisando tu registro",
+        "body": "Gracias por registrarte. Te escribiremos en cuanto tu espacio de trabajo esté listo, normalmente en un día laborable."
+      },
+      "suspended": {
+        "title": "Este espacio de trabajo está en pausa",
+        "body": "EximFlow ha pausado este espacio de trabajo. Escríbenos y te ayudaremos a reabrirlo."
+      },
+      "declined": {
+        "title": "No hemos podido aprobar este registro",
+        "body": "No hemos podido aprobar este espacio de trabajo. Si crees que es un error, escríbenos y lo revisaremos de nuevo."
+      }
+    },
+    "requestsLimited": "Has enviado varias solicitudes. Inténtalo de nuevo más tarde."
   },
   "access": {
     "meta": {
@@ -446,7 +504,8 @@
       "continueAs": "Continuar como {name}, {role}",
       "new": "¿Eres nuevo en EximFlow?",
       "create": "Crear un espacio de trabajo",
-      "forgot": "¿Olvidaste tu contraseña?"
+      "forgot": "¿Olvidaste tu contraseña?",
+      "continuing": "Abriendo tu espacio de trabajo…"
     },
     "signUp": {
       "step": "Paso {step} de {total}",
@@ -483,6 +542,18 @@
         "1": "Aceptable",
         "2": "Buena",
         "3": "Segura"
+      },
+      "errors": {
+        "jurisdictionRestricted": "No podemos abrir un espacio de trabajo para este país.",
+        "limit": "Has creado 5 espacios de trabajo en las últimas 24 horas. Inténtalo de nuevo mañana.",
+        "inProgress": "Tu espacio de trabajo aún se está creando. Inténtalo de nuevo en un minuto.",
+        "providerRefused": "El servicio de inicio de sesión rechazó este nombre de empresa. Prueba con otro nombre.",
+        "providerUnavailable": "El servicio de inicio de sesión no responde. Inténtalo de nuevo.",
+        "tooMany": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+        "signedOut": "Tu sesión ha terminado. Vuelve a iniciar sesión para crear el espacio de trabajo.",
+        "fields": "Hay datos que corregir. Revisa los campos de abajo.",
+        "generic": "No hemos podido crear el espacio de trabajo. Inténtalo de nuevo.",
+        "openFailed": "Tu espacio de trabajo está listo, pero no hemos podido abrirlo. Inténtalo de nuevo."
       }
     },
     "invite": {
@@ -500,7 +571,13 @@
       "toSignIn": "Ir a iniciar sesión",
       "join": "Unirme a {workspace}",
       "joining": "Uniéndote…",
-      "haveAccount": "¿Ya tienes una cuenta de EximFlow?"
+      "haveAccount": "¿Ya tienes una cuenta de EximFlow?",
+      "revokedBody": "Esta invitación se retiró. Pide a {name} una nueva.",
+      "revokedBodyNoName": "Esta invitación se retiró. Pide una nueva a la persona que te invitó.",
+      "expiredBodyNoName": "Esta invitación ha caducado. Pide a la persona que te invitó que te envíe una nueva.",
+      "finishing": "Abriendo el espacio de trabajo al que te invitaron.",
+      "otherAccount": "Has iniciado sesión como {email}. Esta invitación es para {invited}. Cierra sesión para aceptarla.",
+      "signOut": "Cerrar sesión para aceptar"
     },
     "reset": {
       "title": "Restablece tu contraseña",
@@ -523,7 +600,8 @@
       "saving": "Guardando…",
       "expiredTitle": "Este enlace de restablecimiento caducó",
       "expiredBody": "Los enlaces de restablecimiento funcionan durante 30 minutos. Solicita uno nuevo y úsalo de inmediato.",
-      "newLink": "Enviar un enlace nuevo"
+      "newLink": "Enviar un enlace nuevo",
+      "clerkSub": "Introduce tu correo y elige «¿Olvidaste tu contraseña?» para recibir un código."
     },
     "demoTitles": {
       "demo_owner": "Director",
@@ -627,6 +705,10 @@
     "pushOn": "Las notificaciones push están activadas en este dispositivo",
     "pushOff": "Las notificaciones push están desactivadas en este dispositivo",
     "pushDenied": "Las notificaciones están bloqueadas para este sitio",
+    "pushUnavailable": "Las notificaciones push aún no están disponibles para este espacio de trabajo.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Tu navegador conservó una suscripción push anterior. Inténtalo de nuevo o restablece las notificaciones en los ajustes del sitio.",
     "kinds": {
       "task_assigned": "Tareas que me asignan",
       "task_reminder": "Recordatorios de tareas",
@@ -635,7 +717,16 @@
       "cutoff_near": "Cierres y vencimientos",
       "payment_overdue": "Pagos vencidos",
       "shipment_alert": "Alertas de embarques",
-      "export_ready": "Exportaciones listas para descargar"
+      "export_ready": "Exportaciones listas para descargar",
+      "ai_allowance": "Cupos de IA",
+      "expiry_reminder": "Archivos KYC y registros por vencer",
+      "integration_failed": "Integraciones que dejaron de funcionar",
+      "access_request": "Solicitudes de acceso",
+      "lead_received": "Nuevos clientes potenciales",
+      "automation_demoted": "Automatizaciones devueltas a «preguntar siempre»",
+      "autonomy_digest": "Resumen de lo que se ejecutó solo",
+      "enquiry_assigned": "Consultas asignadas a mí",
+      "alert_assigned": "Alertas asignadas a mí"
     },
     "weekStart": "Primer día de la semana",
     "weekStartWorkspace": "Predeterminado del espacio de trabajo ({day})",
@@ -644,5 +735,9 @@
     "formats": "Cómo se ven los números y las fechas",
     "formatsHint": "Lo define tu espacio de trabajo ({locale}). El ejercicio fiscal empieza en {month}.",
     "formatsSample": "Ejemplo"
+  },
+  "language": {
+    "machineTranslated": "Traducción automática — revisión en curso",
+    "inProgress": "Traducción en curso — parte del texto en inglés"
   }
 }

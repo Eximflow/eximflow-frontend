@@ -86,7 +86,7 @@ export function CaseRow({ c, showDesk }: { c: DeskCase; showDesk?: boolean }) {
       <Link href={`/ai/desks/cases/${c.id}`} className="grid gap-x-6 gap-y-2 px-4 py-3 text-inherit transition-colors hover:bg-subtle hover:text-inherit md:grid-cols-[minmax(0,1fr)_17.5rem] md:items-center" data-case={c.id}>
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="mono text-[12.5px] font-medium text-ink">{c.subject_ref}</span>
+            <span className={c.subject_ref ? "mono text-[12.5px] font-medium text-ink" : "text-[12.5px] text-ink-4"}>{c.subject_ref || t("desks.linkHidden")}</span>
             {showDesk && <span className="text-[12px] text-ink-4">{deskName(c.desk)}</span>}
             {c.status !== "active" && <Chip tone={c.status === "paused" ? "warn" : "neutral"} icon={c.status === "paused" ? <IconPause size={10} /> : undefined}>{tx(`desks.caseStatuses.${c.status}`)}</Chip>}
             {c.status === "paused" && c.paused_by_name ? (
@@ -105,6 +105,11 @@ export function CaseRow({ c, showDesk }: { c: DeskCase; showDesk?: boolean }) {
     </li>
   );
 }
+
+// --- #367 waiting on the bank
+/** `waiting_on` values with their own label; any other value shows no line. */
+const WAITING_ON_KNOWN = new Set(["bank", "person", "forwarder", "buyer", "supplier"]);
+// --- end #367
 
 /** One plan step: state, due, what it waits for, the next action, attribution once done. */
 export function PlanItemRow({ item, all, now, deskLabel, children }: { item: OpenItem; all: OpenItem[]; now: number; deskLabel: string; children?: ReactNode }) {
@@ -126,6 +131,13 @@ export function PlanItemRow({ item, all, now, deskLabel, children }: { item: Ope
           </Chip>
           {due && <span className={cn("text-[12px] tabular-nums", due.tone === "block" ? "font-medium text-block-ink" : due.tone === "warn" ? "text-warn-ink" : "text-ink-4")}>{due.missed ? t("desks.overdue", { time: due.text }) : t("desks.due", { time: due.text })}</span>}
         </div>
+        {/* --- #367 waiting on the bank */}
+        {item.waiting_on && WAITING_ON_KNOWN.has(item.waiting_on) && item.state !== "done" && (
+          <p className="m-0 mt-0.5 text-[12px] text-ink-3" data-waiting-on={item.waiting_on}>
+            {tx(`desks.waitingOn.${item.waiting_on}`)}
+          </p>
+        )}
+        {/* --- end #367 */}
         {waits.length > 0 && <p className="m-0 mt-0.5 text-[12px] text-ink-4">{t("desks.waitsFor", { steps: waits.map((w) => w.title).join("; ") })}</p>}
         {item.state === "scheduled" && item.scheduled_for && <p className="m-0 mt-0.5 text-[12px] text-ink-4">{t("desks.scheduledFor", { when: formatRelative(item.scheduled_for, now) })}</p>}
         {item.next_action && item.state !== "done" && (
@@ -159,7 +171,7 @@ export function TurnRow({ turn, showCase }: { turn: DeskTurn; showCase?: boolean
           <Chip tone={tone} className="h-5">
             {tx(`desks.turnKinds.${h.kind}`)}
           </Chip>
-          {showCase && <span className="mono whitespace-nowrap text-ink-3">{turn.subject_ref}</span>}
+          {showCase && turn.subject_ref && <span className="mono whitespace-nowrap text-ink-3">{turn.subject_ref}</span>}
           <time dateTime={turn.started_at} className="ms-auto tabular-nums" suppressHydrationWarning>
             {formatRelative(turn.started_at, now)}
           </time>

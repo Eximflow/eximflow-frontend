@@ -21,12 +21,19 @@ import { useBrand, useUpdateWorkspace, useUploadBrandImage, useWorkspace } from 
 import { useMembers } from "@/lib/api/members/hooks";
 import { regionLabel } from "@/lib/api/security";
 import { SectionDrawer, type FieldSpec, type FormValues } from "@/components/patterns";
+import { FormDraftButton } from "@/components/ai";
+import { DraftMarksSync, withMarks, type DraftMarks } from "../draft-marks";
+import type { DraftField } from "@/lib/api/ai-drafts";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { useToast } from "@/components/ui/toast";
 import { Button, Callout, CountryPicker, CurrencyPicker, Combobox, FileDrop, KeyValueList, Pill, ConfirmDialog } from "@/components/ui";
 import { IconEdit, IconPlus } from "@/components/ui/icons";
 import { countryName } from "@/components/ui/display";
 import { formatDate } from "@/lib/format";
 import { zoneOptions, fieldError, flattenErrors, Panel, PanelHead, QueryGate, ReadOnlyNote, SettingsPage, str, useHas, useRun, useSettingsT, StatusLabel } from "../kit";
+import { applyCompanyAddressDraft, applyCompanyIdentityDraft, filledStrings, putValues, type DraftPatch } from "../draft-adapters";
 import { SignatoriesDrawer } from "./signatories";
+import { SigningCertificateSummary } from "./signing-certificate";
 
 type Drawer = "identity" | "address" | "money" | "signatories" | null;
 const TRADE_ROLES: TradeRole[] = ["exporter", "importer", "trader"];
@@ -52,6 +59,55 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
   const run = useRun();
   const [open, setOpen] = useState<Drawer>(null);
   const [pendingMoney, setPendingMoney] = useState<TenantUpdate | null>(null);
+  // Draft with AI (edit drawers only): what the draft put in the open drawer shows "Suggested by AI" until it is saved.
+  const outcome = useDraftOutcome();
+  const [marks, setMarks] = useState<DraftMarks>({});
+  const toast = useToast();
+  const closeDrawer = () => {
+    outcome.discarded();
+    setMarks({});
+    setOpen(null);
+  };
+  const ADDRESS_PARTS = ["line1", "line2", "city", "region", "postal_code"] as const;
+  const draftCurrent = (identity: FormValues, address: FormValues): Record<string, unknown> => {
+    const parts = filledStrings(address, ADDRESS_PARTS);
+    const country = String(address.country ?? "").trim();
+    return { ...filledStrings(identity, ["legal_name", "trade_name"]), ...(Object.keys(parts).length ? { registered_address: { ...parts, ...(country ? { country } : {}) } } : {}) };
+  };
+  const tenantIdentity: FormValues = { legal_name: tenant.legal_name ?? "", trade_name: tenant.trade_name ?? "" };
+  const tenantAddress: FormValues = { country: tenant.registered_address?.country ?? tenant.country, line1: tenant.registered_address?.line1 ?? "", line2: tenant.registered_address?.line2 ?? "", city: tenant.registered_address?.city ?? "", region: tenant.registered_address?.region ?? "", postal_code: tenant.registered_address?.postal_code ?? "" };
+  /** The "Draft with AI" row at the top of an edit drawer (a custom field: it gets the live form values). */
+  // A custom field is the only way to reach the drawer's form values from here: SectionDrawer (components/patterns, do not
+  // touch) has no slot above its fields. Follow-up: give it an `intro` slot like the create drawers have.
+  const draftRow = (apply: (picked: readonly DraftField[]) => DraftPatch, current: (values: FormValues) => Record<string, unknown>, elsewhere: string): FieldSpec => ({
+    name: "_draft",
+    label: "",
+    type: "custom",
+    span: 2,
+    render: (p) => (
+      <>
+        <FormDraftButton
+          kind="company_profile"
+          className="max-md:min-h-11 max-md:w-full md:self-start"
+          outcome={outcome}
+          current={() => current(p.values)}
+          apply={(picked) => {
+            const r = apply(picked);
+            putValues(p.setValue, r.values);
+            setMarks((prev) => ({ ...prev, ...Object.fromEntries(r.applied.map((f) => {
+              const name = f.path.replace(/^registered_address\./, "");
+              return [name, { confidence: f.confidence, value: r.values[name] }];
+            })) }));
+            // The other drawer's rows the person ticked are not applied here: say where they go.
+            const dropped = picked.filter((f) => !r.applied.includes(f));
+            if (dropped.length) toast(t("company.draftElsewhere", { fields: dropped.map((f) => f.label).join(", "), where: elsewhere }), { tone: "info" });
+            return [...r.applied];
+          }}
+        />
+        <DraftMarksSync values={p.values} marks={marks} onChange={setMarks} />
+      </>
+    ),
+  });
   const gaps = companyGaps(tenant);
   const fy = fiscalYearLabel(new Date(), tenant.fiscal_year_start_month);
 
@@ -70,6 +126,7 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
   const required = (label: string) => (v: string) => (v.trim() ? null : t("company.errors.required", { field: label }));
 
   const identityFields: FieldSpec[] = [
+    draftRow(applyCompanyIdentityDraft, (v) => draftCurrent(v, tenantAddress), t("company.editAddress")),
     {
       name: "name",
       label: t("company.fields.name"),
@@ -95,6 +152,7 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
     })),
   ];
   const addressFields: FieldSpec[] = [
+    draftRow(applyCompanyAddressDraft, (v) => draftCurrent(tenantIdentity, v), t("company.editIdentity")),
     {
       name: "country",
       label: t("company.fields.country"),
@@ -291,6 +349,9 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
                     {s.designation}
                     {memberName(s.membership_id) ? ` · ${t("company.linkedTo", { name: memberName(s.membership_id)! })}` : ""}
                   </div>
+                  <div className="mt-1">
+                    <SigningCertificateSummary signatoryId={s.id} />
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   {s.is_default && <Pill tone="ok">{t("common.default")}</Pill>}
@@ -341,9 +402,9 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
 
       <SectionDrawer
         open={open === "identity"}
-        onClose={() => setOpen(null)}
+        onClose={closeDrawer}
         title={t("company.editIdentity")}
-        fields={identityFields}
+        fields={withMarks(identityFields, marks)}
         initial={{
           name: tenant.name,
           legal_name: tenant.legal_name ?? "",
@@ -353,19 +414,21 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
         onSave={async (v) => {
           const roles = TRADE_ROLES.filter((r) => v[`role_${r}`] === true);
           if (!roles.length) throw fieldError("role_exporter", t("company.errors.tradeRoles"));
-          await save({
+          const patch = {
             name: str(v.name),
             legal_name: str(v.legal_name),
             trade_name: str(v.trade_name) || null,
             trade_roles: roles,
-          });
+          };
+          await save(patch);
+          outcome.saved(patch);
         }}
       />
       <SectionDrawer
         open={open === "address"}
-        onClose={() => setOpen(null)}
+        onClose={closeDrawer}
         title={t("company.editAddress")}
-        fields={addressFields}
+        fields={withMarks(addressFields, marks)}
         initial={{
           country: tenant.registered_address?.country ?? tenant.country,
           line1: tenant.registered_address?.line1 ?? "",
@@ -374,8 +437,8 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
           region: tenant.registered_address?.region ?? "",
           postal_code: tenant.registered_address?.postal_code ?? "",
         }}
-        onSave={async (v) =>
-          save({
+        onSave={async (v) => {
+          const patch = {
             registered_address: {
               country: str(v.country),
               line1: str(v.line1),
@@ -384,8 +447,10 @@ function CompanyBody({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
               region: str(v.region) || null,
               postal_code: str(v.postal_code) || null,
             },
-          }).catch(flattenErrors("registered_address"))
-        }
+          };
+          await save(patch).catch(flattenErrors("registered_address"));
+          outcome.saved(patch);
+        }}
       />
       <SectionDrawer
         open={open === "money"}

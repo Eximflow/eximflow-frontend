@@ -1,33 +1,52 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
-import { etagFor } from "@/lib/api/core/etag";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { getApiMode } from "@/lib/api/core/config";
+import { useSession } from "@/lib/auth/session-context";
 import { removeFrom, useSetupMutation } from "@/lib/api/setup/query";
-import type { SecurityPolicy, SessionInfo } from "./api";
+import type { ClerkSessionsApi, SecurityPolicy, SecurityPolicyUpdate, SessionInfo } from "./api";
 import { securityApi } from "./index";
 
-export const securityKeys = { policy: ["workspace", "security"] as const, sessions: ["me", "sessions"] as const };
+export const securityKeys = { policy: ["workspace", "security"] as const, sessions: ["me", "sessions"] as const, clerkSessions: ["me", "sessions", "clerk"] as const };
 
 export function useSecurityPolicy() {
   return useQuery({ queryKey: securityKeys.policy, queryFn: () => securityApi().policy() });
 }
 
+/** Save the policy (no `If-Match`); the cache takes the server's answer. */
 export function useSaveSecurityPolicy() {
+  const client = useQueryClient();
   return useSetupMutation({
-    mutationFn: ({ current, next }: { current: SecurityPolicy; next: Pick<SecurityPolicy, "require_two_factor" | "allowed_sign_in" | "session_timeout_hours"> }) => securityApi().savePolicy(next, etagFor(current.version)),
-    optimistic: [{ key: securityKeys.policy, update: (old, { next }) => (old ? { ...(old as SecurityPolicy), ...next } : old) }],
-    invalidate: () => [securityKeys.policy],
+    mutationFn: (body: SecurityPolicyUpdate) => securityApi().savePolicy(body),
+    optimistic: [{ key: securityKeys.policy, update: (old, body) => (old ? { ...(old as SecurityPolicy), ...body } : old) }],
+    onSuccess: (saved) => client.setQueryData(securityKeys.policy, saved),
+    invalidate: () => [["audit"]],
   });
 }
 
-export function useSessions() {
-  return useQuery({ queryKey: securityKeys.sessions, queryFn: () => securityApi().sessions() });
+/**
+ * Sessions are Clerk-owned (E03, backend #4; no backend route). Mock mode reads the mock; Clerk mode reads Clerk's
+ * client SDK through `ClerkSessionsBridge` (pass its API, `null` until it's ready); any other mode makes no request.
+ */
+export function useSessions(clerk?: ClerkSessionsApi | null) {
+  const viaClerk = useSession().kind === "clerk" && getApiMode() !== "mock";
+  return useQuery({
+    queryKey: viaClerk ? securityKeys.clerkSessions : securityKeys.sessions,
+    queryFn: () => (viaClerk ? clerk!.list() : securityApi().sessions()),
+    enabled: viaClerk ? clerk != null : getApiMode() === "mock",
+  });
 }
 
-export function useRevokeSession() {
+export function useRevokeSession(clerk?: ClerkSessionsApi | null) {
+  const viaClerk = useSession().kind === "clerk" && getApiMode() !== "mock";
+  const key = viaClerk ? securityKeys.clerkSessions : securityKeys.sessions;
   return useSetupMutation({
-    mutationFn: (s: SessionInfo) => securityApi().revokeSession(s.id),
-    optimistic: [{ key: securityKeys.sessions, update: (old, s) => removeFrom<SessionInfo>(old, s.id) }],
-    invalidate: () => [securityKeys.sessions],
+    mutationFn: (s: SessionInfo) => {
+      if (!viaClerk) return securityApi().revokeSession(s.id);
+      if (!clerk) return Promise.reject(new Error("Sign-in provider not ready."));
+      return clerk.revoke(s.id);
+    },
+    optimistic: [{ key, update: (old, s) => removeFrom<SessionInfo>(old, s.id) }],
+    invalidate: () => [key],
   });
 }

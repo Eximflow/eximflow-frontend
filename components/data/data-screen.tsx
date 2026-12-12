@@ -3,7 +3,7 @@
 // IMX-01 Import and export: past imports and exports with results; IMX-04 full workspace export; IMX-03 lives on every list.
 import Link from "next/link";
 import { useState } from "react";
-import { wizardStep, type ImportRecord } from "@/lib/api/data-imports";
+import { importRowAction, isImportKind, wizardStep, type ImportRecord } from "@/lib/api/data-imports";
 import { useImports } from "@/lib/api/data-imports/hooks";
 import { isDownloadable, isRunning, statusTone, type ExportJob } from "@/lib/api/data-exports";
 import { useExports } from "@/lib/api/data-exports/hooks";
@@ -19,6 +19,7 @@ import { formatBytes as fmtBytes } from "@/lib/api/data-exports";
 import { formatRelative, formatNumber } from "@/lib/format";
 import { usePhone } from "@/components/patterns";
 import { Panel, PanelHead, SettingsPage, useHas, useRun, type Tx, StatusLabel } from "@/components/settings/kit";
+import { OnboardingImportEntry } from "@/components/onboarding-import/import-entry";
 
 export function useDataT() {
   const t = useT("data");
@@ -77,7 +78,7 @@ function Imports() {
   const rows = q.items;
   return (
     <Panel as="section" aria-labelledby="imp-h" className="overflow-hidden">
-      <PanelHead title={<span id="imp-h">{t("imports.title")}</span>} meta={t("imports.meta")} />
+      <PanelHead title={<span id="imp-h">{t("imports.title")}</span>} meta={t("imports.meta")} /* --- #239 */ actions={<OnboardingImportEntry variant="link" />} /* --- end #239 */ />
       {q.query.error ? (
         <ErrorPanel error={q.query.error} onRetry={() => q.query.refetch()} compact />
       ) : q.query.isPending ? (
@@ -90,6 +91,7 @@ function Imports() {
         <ul className="m-0 list-none divide-y divide-hairline p-0">
           {rows.map((i) => {
             const step = wizardStep(i.status);
+            const action = importRowAction(i);
             return (
               <li key={i.id} className="grid items-center gap-x-4 gap-y-1 px-4 py-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_140px_auto]">
                 <span className="flex min-w-0 items-center gap-2.5">
@@ -97,18 +99,20 @@ function Imports() {
                   <span className="min-w-0">
                     <span className="block truncate text-[13.5px] font-medium text-ink">{i.filename}</span>
                     <span className="block text-[12px] text-ink-4">
-                      {tx(`imports.kinds.${i.kind}`)} · {t("imports.rows", { count: i.row_count })} · {formatRelative(i.created_at)}
+                      {isImportKind(i.kind) ? tx(`imports.kinds.${i.kind}`) : t("imports.otherKind")} · {t("imports.rows", { count: i.row_count })} · {formatRelative(i.created_at)}
                     </span>
                   </span>
                 </span>
                 <span className="text-[12.5px] text-ink-3">{summary(i)}</span>
                 <StatusLabel tone={step === "done" ? "ok" : step === "failed" ? "block" : "warn"}>{tx(`imports.status.${i.status}`)}</StatusLabel>
                 <span className="justify-self-end">
-                  {step === "map" || step === "fix" ? (
+                  {action === "unavailable" ? (
+                    <span className="text-[12.5px] text-ink-4">{t("imports.unavailable")}</span>
+                  ) : action === "continue" ? (
                     <ButtonLink href={`/settings/data/import?import=${i.id}&kind=${i.kind}`} size="sm" variant="secondary">
                       {t("imports.continue")}
                     </ButtonLink>
-                  ) : step === "done" && (i.summary.invalid ?? 0) > 0 ? (
+                  ) : action === "import_again" ? (
                     <ButtonLink href={`/settings/data/import?kind=${i.kind}`} size="sm" variant="ghost">
                       {t("imports.importFailedAgain", { count: i.summary.invalid ?? 0 })}
                     </ButtonLink>

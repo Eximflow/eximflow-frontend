@@ -5,7 +5,7 @@
  * change of bank details) but are flagged on the survivor's Bank tab.
  */
 import { partyName } from "./party";
-import type { MergeableField, Party } from "../types";
+import type { MergeableField, Party, TaxId } from "../types";
 
 export const MERGEABLE_FIELDS: readonly MergeableField[] = [
   "legal_name",
@@ -80,7 +80,7 @@ export function mergedParty(survivor: Party, duplicate: Party, takeFromDuplicate
 }
 
 /** Tax ids on both records that conflict (same type, different value): the person should check before merging. */
-export function conflictingTaxIds(a: Pick<Party, "tax_ids">, b: Pick<Party, "tax_ids">): string[] {
+export function conflictingTaxIds(a: { tax_ids: readonly TaxId[] }, b: { tax_ids: readonly TaxId[] }): string[] {
   return a.tax_ids.filter((x) => b.tax_ids.some((y) => y.type === x.type && y.value !== x.value)).map((x) => x.type);
 }
 

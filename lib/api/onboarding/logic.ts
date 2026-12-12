@@ -1,16 +1,17 @@
 /** Onboarding (ONB-01…08): step order, progress, trade lanes → rule-engine facts and packs to enable. */
 import type { ShipmentFacts } from "@/lib/api/rule-packs/engine";
 import { EU_MEMBERS } from "@/lib/api/rule-packs/engine";
-import type { ChecklistKey, OnboardingState, StepKey, StepStatus, TradeLane } from "./api";
+import type { BackendStep, ChecklistKey, Onboarding, OnboardingStepRead, StepKey, StepStatus, TradeLane } from "./api";
 import { tSetup } from "@/lib/api/setup/copy";
 
-export const STEPS: readonly { key: StepKey; id: string; label: string; optional: boolean }[] = [
-  { key: "company", id: "ONB-01", label: "Company details", optional: false },
-  { key: "bank", id: "ONB-02", label: "Bank account", optional: false },
-  { key: "team", id: "ONB-03", label: "Team", optional: true },
-  { key: "import", id: "ONB-04", label: "Import data", optional: true },
-  { key: "connect", id: "ONB-05", label: "Email and WhatsApp", optional: true },
-  { key: "lanes", id: "ONB-06", label: "Trade lanes", optional: true },
+/** One wizard page → the backend steps it covers. The first one is the page's primary step. */
+export const STEPS: readonly { key: StepKey; id: string; label: string; backend: readonly BackendStep[] }[] = [
+  { key: "company", id: "ONB-01", label: "Company details", backend: ["company", "registrations"] },
+  { key: "bank", id: "ONB-02", label: "Bank account", backend: ["bank"] },
+  { key: "team", id: "ONB-03", label: "Team", backend: ["team"] },
+  { key: "import", id: "ONB-04", label: "Import data", backend: ["data_import"] },
+  { key: "connect", id: "ONB-05", label: "Email and WhatsApp", backend: ["channels"] },
+  { key: "lanes", id: "ONB-06", label: "Trade lanes", backend: ["trade_lanes"] },
 ];
 
 export const CHECKLIST: readonly { key: ChecklistKey; label: string; href: string }[] = [
@@ -20,32 +21,62 @@ export const CHECKLIST: readonly { key: ChecklistKey; label: string; href: strin
   { key: "invite_team", label: "Invite your team", href: "/settings/users" },
 ];
 
-export function stepStatus(s: OnboardingState, key: StepKey): StepStatus {
-  return s.steps[key].status;
+/** The `missing[].code` values the catalogue words (`onboarding.missing.<code>`); other codes show the backend message. */
+export const MISSING_CODES: readonly string[] = [
+  "company.legal_name",
+  "company.address",
+  "company.country",
+  "company.currency",
+  "registrations",
+  "bank",
+  "team",
+  "data_import",
+  "channels",
+  "trade_lanes",
+];
+
+export function backendStep(data: Onboarding, key: BackendStep): OnboardingStepRead | undefined {
+  return data.steps.find((s) => s.key === key);
 }
 
-/** The first step still to do (or "ready" when every step is done or skipped). */
-export function currentStep(s: OnboardingState): StepKey | "ready" {
-  return STEPS.find((x) => s.steps[x.key].status === "todo")?.key ?? "ready";
+/** The wizard page a backend step is shown on. */
+export function pageOfStep(key: BackendStep): StepKey {
+  return STEPS.find((p) => p.backend.includes(key))!.key;
 }
 
-/** Required steps must be done (not skipped) before "Finish". */
-export function canFinish(s: OnboardingState): boolean {
-  return STEPS.filter((x) => !x.optional).every((x) => s.steps[x.key].status === "done");
+/** The backend steps of a page, in the page's order. */
+export function pageSteps(data: Onboarding, page: StepKey): OnboardingStepRead[] {
+  const def = STEPS.find((p) => p.key === page)!;
+  return def.backend.map((k) => backendStep(data, k)).filter((s): s is OnboardingStepRead => !!s);
 }
 
-export function progressPct(s: OnboardingState): number {
-  const settled = STEPS.filter((x) => s.steps[x.key].status !== "todo").length;
-  return Math.round((settled / STEPS.length) * 100);
+/** A page's status is its primary step's (`pending` reads "to do"). */
+export function pageStatus(data: Onboarding, page: StepKey): StepStatus {
+  const state = pageSteps(data, page)[0]?.state;
+  return state === "done" ? "done" : state === "skipped" ? "skipped" : "todo";
 }
 
-export function checklistLeft(s: OnboardingState): number {
-  return CHECKLIST.filter((c) => !s.checklist.items[c.key]).length;
+/** The first page still to do (or "ready" when every page is done or skipped). */
+export function currentStep(data: Onboarding): StepKey | "ready" {
+  return STEPS.find((x) => pageStatus(data, x.key) === "todo")?.key ?? "ready";
 }
 
-/** Show the ONB-08 panel on Home: onboarding finished, not dismissed, something left. */
-export function showChecklist(s: OnboardingState): boolean {
-  return !!s.completed_at && !s.checklist.dismissed && checklistLeft(s) > 0;
+/** "Open my workspace" needs every required step done (not skipped). */
+export function canFinish(data: Onboarding): boolean {
+  return data.steps.filter((s) => s.required).every((s) => s.state === "done");
+}
+
+export function progressPct(data: Onboarding): number {
+  return data.total ? Math.round(((data.done + data.skipped) / data.total) * 100) : 0;
+}
+
+export function checklistLeft(data: Onboarding): number {
+  return data.checklist.total - data.checklist.done;
+}
+
+/** Show the ONB-08 panel on Home: company done, not dismissed, something left. */
+export function showChecklist(data: Onboarding): boolean {
+  return backendStep(data, "company")?.state === "done" && !data.checklist.dismissed && checklistLeft(data) > 0;
 }
 
 /** Engine facts for a lane, from the home country (export direction). */
@@ -80,25 +111,4 @@ export function laneErrors(l: Partial<TradeLane>): Record<string, string> {
   if (!l.destination_country || !/^[A-Z]{2}$/.test(l.destination_country)) e.destination_country = tSetup("logic.onboarding.destination");
   if (l.hs_prefix && !/^\d{2,8}$/.test(l.hs_prefix)) e.hs_prefix = tSetup("logic.onboarding.hs");
   return e;
-}
-
-/** Facts the wizard derives from the other domains' data (each step is done when its data exists). */
-export interface StepEvidence {
-  companyComplete: boolean;
-  bankAccounts: number;
-  invitesOrMembers: number;
-  importsCompleted: number;
-  channelsConnected: number;
-  lanes: number;
-}
-
-export function derivedStatus(evidence: StepEvidence): Record<StepKey, boolean> {
-  return {
-    company: evidence.companyComplete,
-    bank: evidence.bankAccounts > 0,
-    team: evidence.invitesOrMembers > 1,
-    import: evidence.importsCompleted > 0,
-    connect: evidence.channelsConnected > 0,
-    lanes: evidence.lanes > 0,
-  };
 }

@@ -9,6 +9,7 @@ import { setShipmentContextFallback, type OpsPort, type OpsShipment } from "@/li
 import { MERIDIAN, PORTS as OPS_PORTS } from "@/lib/api/shipment-ops/fixtures";
 import { mockShipmentsApi as m, sessionShipments } from "./adapter";
 import { PORTS, partyName } from "./fixtures";
+import { mockRecordReference } from "../requirements-reference";
 import type { ShipmentRecord } from "./state";
 
 function opsPort(code: string | null, fallback: string): OpsPort {
@@ -109,6 +110,8 @@ export function registerShipmentsMockOps(): void {
   defineMockOp("refresh_shipment_requirements", ({ path, ifMatch }) => m.refreshRequirements(id(path!), { ifMatch }));
   defineMockOp("waive_shipment_requirement", ({ path, body, ifMatch }) => m.waiveRequirement(path!.shipment_id, path!.document_type_code, body!.reason, { ifMatch }));
   defineMockOp("unwaive_shipment_requirement", ({ path, ifMatch }) => m.unwaiveRequirement(path!.shipment_id, path!.document_type_code, { ifMatch }));
+  // BM-117: record a destination reference
+  defineMockOp("record_shipment_reference", ({ path, body, ifMatch }) => mockRecordReference(path!.shipment_id, path!.document_type_code, body!.value, { ifMatch }));
 
   defineMockOp("list_quotes", ({ query }) =>
     query?.shipment_id ? m.listQuotes(query.shipment_id, { status: query.status ?? undefined }, { cursor: query.cursor, limit: query.limit ?? undefined }) : Promise.resolve({ items: [], next_cursor: null }),
@@ -122,4 +125,8 @@ export function registerShipmentsMockOps(): void {
   defineMockOp("request_quotes", ({ body }) => m.requestQuotes(body!));
   defineMockOp("compare_quotes", ({ body }) => m.compareQuotes(body!));
   defineMockOp("parse_reply", ({ path, body }) => m.parseReply(path!.freight_quote_id, body!.message_id));
+
+  defineMockOp("list_trips", ({ path }) => m.listTrips(id(path!)));
+  defineMockOp("create_trip", ({ path, body }) => m.createTrip(id(path!), body!));
+  defineMockOp("update_trip", ({ path, body, ifMatch }) => m.updateTrip(path!.shipment_id, path!.trip_id, body!, { ifMatch }));
 }

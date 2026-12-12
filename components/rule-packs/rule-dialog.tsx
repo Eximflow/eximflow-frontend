@@ -89,7 +89,7 @@ function RuleForm({ initial, isNew, others, onSave }: { initial: RuleSpec; isNew
             placeholder={t("rulePacks.rule.placeholders.name")}
           />
           <TextInput label={t("rulePacks.rule.fields.key")} value={r.rule_key} onChange={(rule_key) => (setKeyTouched(true), setR((x) => ({ ...x, rule_key })))} mono error={err("rule_key")} hint={t("rulePacks.rule.help.key")} disabled={!isNew} />
-          <Select label={t("rulePacks.rule.fields.document")} value={r.document_type_code} onChange={(document_type_code) => setR((x) => ({ ...x, document_type_code }))} options={docs} error={err("document_type_code")} placeholder={t("rulePacks.rule.chooseDocument")} />
+          <Select label={t("rulePacks.rule.fields.document")} value={r.document_type_code ?? ""} onChange={(document_type_code) => setR((x) => ({ ...x, document_type_code }))} options={docs} error={err("document_type_code")} placeholder={t("rulePacks.rule.chooseDocument")} />
           <div className="grid grid-cols-2 gap-3">
             <Select label={t("rulePacks.rule.fields.stage")} value={r.needed_by_stage} onChange={(v) => setR((x) => ({ ...x, needed_by_stage: v as RuleSpec["needed_by_stage"] }))} options={STAGE_ORDER.map((s) => ({ value: s, label: tx(`rulePacks.stages.${s}`) }))} />
             <Select label={t("rulePacks.rule.fields.provider")} value={r.provider} onChange={(v) => setR((x) => ({ ...x, provider: v as RuleSpec["provider"] }))} options={opts("providers", PROVIDERS)} />

@@ -142,7 +142,9 @@
       "people": "People",
       "shipments": "Shipments",
       "week": "Last 7 days"
-    }
+    },
+    "tabsLabel": "Activity views",
+    "tabFeed": "Everything"
   },
   "notifications": {
     "title": "Notifications",
@@ -203,5 +205,340 @@
     "held": "A suspicious message was held for you to check",
     "reminder": "Reminder: {title}",
     "promiseLate": "A promise in a conversation is late; a follow-up is drafted"
+  },
+  "myCalls": {
+    "tab": "My calls and meetings",
+    "meta": "Calls and meetings you logged, across every record.",
+    "kind": "Kind",
+    "allKinds": "All kinds",
+    "from": "From",
+    "to": "To",
+    "clear": "Clear filters",
+    "empty": "No calls or meetings logged",
+    "emptyBody": "Calls and meetings you log on a record show up here.",
+    "utcHint": "UTC day"
+  },
+  "owner": {
+    "title": "Owner dashboard",
+    "loading": "Loading the owner dashboard",
+    "period": {
+      "label": "Period",
+      "month": "Month",
+      "quarter": "Quarter",
+      "year": "Year"
+    },
+    "errors": {
+      "needs": "You need {first} or {second} to see this page."
+    },
+    "figure": {
+      "converted": "≈ {amount} at listed rates",
+      "notConverted": "Not converted: no rate for {currencies}",
+      "none": "None"
+    },
+    "turnover": {
+      "title": "Export turnover",
+      "fiscalYear": "Fiscal year from {date}",
+      "empty": {
+        "month": "No export invoices this month",
+        "quarter": "No export invoices this quarter",
+        "year": "No export invoices this financial year",
+        "fiscalYear": "No export invoices this fiscal year"
+      }
+    },
+    "buyers": {
+      "title": "Top buyers",
+      "empty": "No export invoices this fiscal year",
+      "share": "{pct}% of turnover"
+    },
+    "incentives": {
+      "title": "Incentives pending",
+      "view": "View incentives",
+      "empty": "No incentives pending",
+      "claims": "{count, plural, one {# claim} other {# claims}}"
+    },
+    "pipeline": {
+      "title": "Pipeline"
+    },
+    "attention": {
+      "title": "Needs attention",
+      "none": "Nothing needs attention",
+      "critical": "{count} critical",
+      "warning": "{count} warning",
+      "info": "{count} info",
+      "assigned": "{count} assigned to you",
+      "view": "View alerts"
+    },
+    "orderBook": {
+      "title": "Order book",
+      "view": "Sales orders",
+      "empty": "No open orders",
+      "open": "{count, plural, one {# open order} other {# open orders}}",
+      "delayed": "{count} delayed",
+      "unpriced": "{count} unpriced",
+      "value": "Order value",
+      "invoiced": "Invoiced",
+      "balance": "Left to invoice"
+    },
+    "cash": {
+      "title": "Cash",
+      "view": "Receipts",
+      "empty": "No cash movement in this period",
+      "received": "Received",
+      "expected": "Expected in the next 30 days",
+      "advances": "Advances held",
+      "unmatched": "Unmatched receipts"
+    },
+    "overdue": {
+      "title": "Overdue",
+      "view": "Invoices",
+      "empty": "No overdue invoices",
+      "count": "{count, plural, one {# overdue invoice} other {# overdue invoices}}",
+      "invoices": "{count, plural, one {# invoice} other {# invoices}}"
+    },
+    "proceeds": {
+      "title": "Proceeds deadlines",
+      "view": "Realisation",
+      "empty": "No proceeds deadlines in the next {days} days",
+      "passed": "{count} past the deadline",
+      "near": "{count} due soon",
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "left": "{count, plural, =0 {today} one {in # day} other {in # days}}"
+    },
+    "atRisk": {
+      "title": "Shipments at risk",
+      "view": "Shipments",
+      "empty": "No shipments at risk",
+      "blocking": "{count} blocking",
+      "watch": "{count} to watch"
+    },
+    "approvals": {
+      "title": "Approvals waiting",
+      "view": "Review",
+      "empty": "No approvals waiting",
+      "count": "{count, plural, one {# approval} other {# approvals}}",
+      "overDay": "{count} waiting over a day"
+    },
+    "rates": {
+      "title": "Rates used",
+      "line": "{currency} {rate} (as of {date}, {basis})",
+      "none": "No conversion was needed; every amount is in {base}.",
+      "missing": "No listed rate for {currencies}: those amounts are not converted."
+    },
+    "profit": {
+      "title": "Shipment profit",
+      "loading": "Loading shipment profit",
+      "revenue": "Revenue",
+      "margin": "Actual margin",
+      "marginPct": "Margin %",
+      "counts": "{shipments, plural, one {# shipment} other {# shipments}} · {provisional} provisional",
+      "provisional": "Provisional",
+      "best": "Best shipments",
+      "worst": "Worst shipments",
+      "hiddenList": "Shipment amounts are hidden for your role",
+      "excluded": "{count} left out (no revenue yet or a missing rate)",
+      "truncated": "Showing the 200 most recent shipments",
+      "shipments": "{shipments, plural, one {# shipment} other {# shipments}}",
+      "empty": {
+        "month": "No shipments invoiced this month",
+        "quarter": "No shipments invoiced this quarter",
+        "year": "No shipments invoiced this financial year"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "Money at risk",
+    "loading": "Loading money at risk",
+    "total": "Total at risk",
+    "totalSelected": "Total for the selected kinds",
+    "recovered": "Recovered since {date}",
+    "recoveredSelected": "Recovered since {date} (selected kinds)",
+    "recoveredCard": "Recovered this year",
+    "asOf": "As of {date}",
+    "lastChecked": "Last checked {when}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "seeAll": "See all",
+    "checkAgain": "Check again",
+    "checking": "Checking…",
+    "checked": "Checked again",
+    "kindsLabel": "Filter by kind",
+    "kindsAll": "All",
+    "nothingTitle": "Nothing at risk right now",
+    "nothingBody": "Last checked {when}.",
+    "nothingKindTitle": "Nothing of this kind",
+    "nothingKindClear": "Show all kinds",
+    "due": {
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "today": "Due today",
+      "upcoming": "{count, plural, one {In # day} other {In # days}}"
+    },
+    "firstFlagged": "First flagged {date}",
+    "next": "Next step: {action}",
+    "notConverted": "Not converted",
+    "alreadyCounted": "Already counted above",
+    "openCountdown": "Open the countdown",
+    "record": "Open record",
+    "truncated": "Showing the {shown} largest of {count} items",
+    "listLabel": "Items at risk",
+    "ai": {
+      "orderLabel": "Order",
+      "orderDefault": "Largest amount first",
+      "orderAi": "Most important first",
+      "rankedBy": "Ranked by AI {when}",
+      "suggestedBy": "Suggested by AI",
+      "fromTemplate": "Drafted from a template",
+      "draftNext": "Draft next step",
+      "draftTitle": "Draft the next step",
+      "draftDescription": "EximFlow writes the message. It waits in Approvals and nothing is sent until someone approves it.",
+      "recipient": "Recipient",
+      "recipientPlaceholder": "Choose who it goes to",
+      "channel": "Channel",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contact",
+      "contactAny": "First contact with this channel",
+      "note": "Note for the message",
+      "noteCount": "{count} of {max} characters",
+      "submit": "Draft for approval",
+      "cancel": "Cancel",
+      "drafted": "Draft waiting in Approvals",
+      "openApprovals": "Open",
+      "noContact": "This party has no {channel} contact",
+      "noContactAddress": "This contact has no {channel} address",
+      "partyUnavailable": "This party can't be used for a draft. Choose another one.",
+      "noLongerAtRisk": "This item is no longer at risk",
+      "noPermission": "You need permission to edit finance records to draft a next step.",
+      "failed": "The draft could not be made. Try again."
+    }
+  },
+  "owedByGovernment": {
+    "title": "Owed by the government",
+    "loading": "Loading what the government owes",
+    "viewLabel": "View",
+    "viewAll": "All money at risk",
+    "viewGovernment": "Owed by the government",
+    "total": "Total owed",
+    "totalSelected": "Total for the selected groups",
+    "listLabel": "Items owed by the government",
+    "groupsLabel": "Filter by group",
+    "groupsAll": "All",
+    "oldestDays": "{count, plural, =0 {Oldest: since today} one {Oldest: # day} other {Oldest: # days}}",
+    "items": "{count, plural, one {# item} other {# items}}",
+    "asOf": "As of {date}",
+    "waiting": "{count, plural, =0 {Waiting since today} one {Waiting # day} other {Waiting # days}}",
+    "since": "Since {date}",
+    "status": "Status: {status}",
+    "next": "Next step: {action}",
+    "truncated": "Showing the {shown} oldest items",
+    "nothingTitle": "Nothing owed by the government right now",
+    "nothingBody": "Last checked {when}.",
+    "nothingGroupTitle": "Nothing in this group",
+    "nothingGroupClear": "Show all groups",
+    "seeAll": "See all",
+    "cardNothing": "Nothing owed right now",
+    "cardOldest": "Oldest: {group}",
+    "cardWaiting": "{count, plural, =0 {waiting since today} one {waiting # day} other {waiting # days}}"
+  },
+  "alerts": {
+    "title": "Alerts",
+    "loading": "Loading alerts",
+    "listLabel": "Alerts that need attention",
+    "counts": {
+      "label": "Alert counts",
+      "critical": "{count} critical",
+      "warning": "{count} warning",
+      "info": "{count} info",
+      "assignedToYou": "{count} assigned to you",
+      "snoozed": "{count} snoozed"
+    },
+    "filters": {
+      "open": "Filters",
+      "title": "Filter alerts",
+      "kind": "Kind",
+      "kindAll": "All kinds",
+      "severity": "Severity",
+      "severityAll": "All severities",
+      "assignee": "Assigned to",
+      "anyone": "Anyone",
+      "me": "Me",
+      "nobody": "Nobody",
+      "dueBefore": "Due on or before",
+      "showSnoozed": "Show snoozed",
+      "clear": "Clear filters",
+      "show": "Show alerts"
+    },
+    "severity": {
+      "critical": "Critical",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Proceeds deadline passed",
+      "proceeds_deadline_near": "Proceeds deadline near",
+      "lot_expiring_unallocated": "Lot expiring with stock free",
+      "registration_expiring": "Registration expiring",
+      "ebrc_missing": "e-BRC missing",
+      "lc_shipment_date_near": "LC shipment date near",
+      "lc_presentation_closing": "LC presentation window closing",
+      "lc_amendment_pending": "LC amendment pending",
+      "forward_cover_maturing": "Forward cover maturing",
+      "incentive_not_credited": "Incentive not credited",
+      "quotation_below_margin_floor": "Quotation below margin floor",
+      "documents_incomplete": "Documents incomplete",
+      "scrip_expiring": "Scrip expiring",
+      "incentive_unclaimed": "Incentive not claimed",
+      "proceeds_caution_risk": "Unrealised proceeds near the regulator's limit"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "today": "Due today",
+      "upcoming": "{count, plural, one {In # day} other {In # days}}"
+    },
+    "assignedTo": "Assigned to {name}",
+    "unassigned": "Unassigned",
+    "snoozedUntil": "Snoozed until {date}",
+    "record": "Open record",
+    "cancel": "Cancel",
+    "actions": {
+      "open": "Open",
+      "snooze": "Snooze",
+      "assign": "Assign",
+      "more": "More actions"
+    },
+    "snooze": {
+      "day1": "1 day",
+      "days3": "3 days",
+      "week1": "1 week",
+      "until": "Until…",
+      "untilTitle": "Snooze until",
+      "untilDate": "Day",
+      "untilHint": "The alert comes back at 9:00 on this day.",
+      "confirm": "Snooze",
+      "tooSoon": "Pick a day that is at least an hour away.",
+      "tooFar": "Pick a day within 90 days.",
+      "invalid": "Pick a day.",
+      "done": "Snoozed until {date}",
+      "undone": "Snooze undone"
+    },
+    "assign": {
+      "title": "Assign alert",
+      "member": "Member",
+      "placeholder": "Choose a member",
+      "unassign": "Unassign",
+      "confirm": "Assign",
+      "done": "Assigned to {name}",
+      "cleared": "Alert unassigned"
+    },
+    "gone": "This alert no longer applies",
+    "forbidden": "Your role can't change this alert.",
+    "empty": {
+      "title": "Nothing needs attention right now",
+      "filtered": "No alerts match these filters"
+    },
+    "more": "Show more",
+    "card": {
+      "title": "Top alerts",
+      "viewAll": "View all {total}",
+      "loading": "Loading top alerts"
+    }
   }
 }

@@ -7,18 +7,18 @@ import type { Schema } from "@/lib/api/core/typed";
 import type { Defaulted } from "@/lib/api/setup/adapter";
 
 /** A rule as written (server defaults: active, mandatory, priority 100, either side). */
-export type RuleSpec = Defaulted<Schema<"RuleSpec">, "is_active" | "level" | "priority" | "side">;
-export type RuleConditions = Schema<"RuleConditions">;
+export type RuleSpec = Defaulted<Schema<"RuleSpec-Input">, "is_active" | "level" | "priority" | "side" | "requirement_kind" | "status">;
+export type RuleConditions = Schema<"RuleConditions-Output">;
 export type DependencySpec = Defaulted<Schema<"DependencySpec">, "kind">;
 export type ShipmentFacts = Defaulted<Schema<"ShipmentFacts">, "preference_claimed" | "trade_direction" | "transport_mode">;
 export type RequiredDocument = Schema<"RequiredDocument">;
 /** A rule / dependency as the API returns it (defaults filled in). */
-export type StoredRule = Schema<"RuleSpec">;
+export type StoredRule = Schema<"RuleSpec-Output">;
 export type StoredDependency = Schema<"DependencySpec">;
 
 /** Fill the server's defaults (what a saved rule looks like when read back). */
 export function withRuleDefaults(r: RuleSpec): StoredRule {
-  return { conditions: {}, lead_time_days: null, note: null, source_citation: null, ...r, is_active: r.is_active ?? true, level: r.level ?? "mandatory", priority: r.priority ?? 100, side: r.side ?? "any" };
+  return { conditions: {}, lead_time_days: null, note: null, source_citation: null, ...r, requirement_kind: r.requirement_kind ?? "document", status: r.status ?? "to_verify", is_active: r.is_active ?? true, level: r.level ?? "mandatory", priority: r.priority ?? 100, side: r.side ?? "any" };
 }
 
 export function withDependencyDefaults(d: DependencySpec): StoredDependency {
@@ -214,6 +214,7 @@ export function requiredDocuments(facts: ShipmentFacts, packs: readonly PackSnap
   const hits = new Map<string, { key: [number, number, string, string]; pack: PackSnapshot; rule: RuleSpec; matched: string[] }[]>();
   for (const pack of sorted) {
     for (const rule of pack.rules) {
+      if (!rule.document_type_code) continue; // TODO(sync): reference / registration / statement requirements are not modelled by the mock engine yet
       if (rule.is_active === false || !ruleAppliesToLane(pack, rule, facts)) continue;
       const m = matchConditions(rule.conditions, facts);
       if (!m) continue;
@@ -239,6 +240,7 @@ export function requiredDocuments(facts: ShipmentFacts, packs: readonly PackSnap
     docs.set(code, {
       document_type_code: code,
       name: DOCUMENT_TYPE_NAMES[code] ?? code,
+      requirement_kind: "document",
       provider: resolveProvider(lead.provider, dir),
       needed_by_stage: found.map((h) => h.rule.needed_by_stage).sort((a, b) => stageIndex(a) - stageIndex(b))[0],
       level: found.some((h) => (h.rule.level ?? "mandatory") === "mandatory") ? "mandatory" : "conditional",

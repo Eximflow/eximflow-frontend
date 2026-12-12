@@ -6,18 +6,20 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArchiveDialog, DateText, FieldList, FilesPanel, HistoryDrawer, HistoryList, InlineField, NotStated, RecordPage, StatusText, useRecordWrite, type RecordAction } from "@/components/patterns";
 import { DraftWithAiButton } from "@/components/ai";
-import { Banner, Button, ButtonLink, Callout, ConfirmDialog, DateInput, Dialog, IconDoc, IconHistory, IconPrint, Pill, RefChip, TextInput, Textarea, useToast, unitLabel } from "@/components/ui";
+import { Banner, Button, ButtonLink, Callout, ConfirmDialog, Dialog, IconDoc, IconHistory, IconPrint, Pill, RefChip, Textarea, useToast, unitLabel } from "@/components/ui";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { versionOf } from "@/lib/api/core/etag";
 import { isApiError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { advancesTotal, chargeRules, nextActions, purchaseOrderGuards, purchasingApi, SALES_ORDERS, toPurchaseOrderRow, type OutgoingPayment, type PurchaseOrderDetail, type PurchaseOrderStatus, type PurchaseOrderUpdate } from "@/lib/api/purchasing";
-import { useArchivePurchaseOrder, useDecideSupplierPayment, useMarkSupplierPaymentPaid, usePurchaseOrder, useRestorePurchaseOrder, useSupplierPayments, useTransitionPurchaseOrder, useCancelSupplierPayment } from "@/lib/api/purchasing/hooks";
+import { useArchivePurchaseOrder, usePurchaseOrder, useRestorePurchaseOrder, useSupplierPayments, useTransitionPurchaseOrder, useCancelSupplierPayment, useRecordSupplierPayment } from "@/lib/api/purchasing/hooks";
 import { receiptProgress } from "@/lib/api/stock";
 import { useGoodsReceipts, useReverseGoodsReceipt } from "@/lib/api/stock/hooks";
 import { ReceiptDialog } from "@/components/stock/receipt-dialog";
+import { ApplyImportLcDialog } from "@/components/lc/apply-import-lc-dialog";
 import { Section, useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
 import { Amount, CargoReady, PoStatus } from "./common";
+import { PoBillsTab } from "./po-bills-tab";
 import { PoLines, useMissingText } from "./po-lines";
 import { AcknowledgeDialog, AdvanceDialog, IssueDialog } from "./po-dialogs";
 import "@/components/products/ai-fixtures";
@@ -27,6 +29,7 @@ const INCOTERMS = ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP"
 export function PurchaseOrderScreen({ id }: { id: string }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
+  const lcT = useT("lc");
   const toast = useToast();
   const today = useToday();
   const router = useRouter();
@@ -40,6 +43,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
   const restore = useRestorePurchaseOrder(id);
   const payments = useSupplierPayments(id, { enabled: !!d && d.costs_visible });
   const receipts = useGoodsReceipts({ purchase_order_id: id }, { enabled: !!d });
+  const [applyLc, setApplyLc] = useState(false);
   const [dialog, setDialog] = useState<null | "ack" | "advance" | "issue" | "cancel" | "receive" | "history" | { move: PurchaseOrderStatus }>(null);
   useBreadcrumb(d ? `${d.ref} · ${d.supplier_name ?? ""}` : null);
 
@@ -90,6 +94,8 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
 
   const secondary: RecordAction[] = [
     { label: t("record.receive"), onClick: () => setDialog("receive"), hidden: !write_ || !["issued", "acknowledged", "in_production", "ready", "dispatched"].includes(d.status) },
+    // Import orders only: opens an LC application (finance:write; the LC then goes to Approvals before the bank).
+    { label: lcT("apply.action"), onClick: () => setApplyLc(true), hidden: d.trade_direction !== "import" || !perms.has("finance:write") || !!d.archived_at || d.status === "cancelled" || d.status === "draft" },
     { label: t("record.preview"), icon: <IconPrint size={14} />, href: `/purchasing/orders/${id}/preview` },
     { label: lt("actions.cancelled"), tone: "danger", onClick: () => setDialog("cancel"), hidden: !g.canCancel },
   ];
@@ -227,22 +233,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
           },
           { id: "receipts", label: t("tabs.receipts"), count: receipts.items.length || null, content: <ReceiptsTab po={d} receipts={receipts.items} loading={receipts.query.isLoading} canReceive={write_ && ["issued", "acknowledged", "in_production", "ready", "dispatched"].includes(d.status)} onReceive={() => setDialog("receive")} /> },
           { id: "advances", label: t("tabs.advances"), count: paymentList.length || null, content: <AdvancesTab po={d} payments={paymentList} loading={payments.isLoading} hidden={costsHidden} canRecord={g.canRecordAdvance} onRecord={() => setDialog("advance")} /> },
-          {
-            id: "bills",
-            label: t("tabs.bills"),
-            content: (
-              <Section title={t("bills.title")} description={t("bills.description")}>
-                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-5 md:px-5">
-                  <p className="m-0 max-w-prose text-[13px] text-ink-3">{costsHidden ? t("guards.costsHidden") : t("bills.body", { ref: d.ref })}</p>
-                  {!costsHidden && (
-                    <ButtonLink href={`/payments/bills?purchase_order=${encodeURIComponent(d.ref)}`} variant="secondary" size="sm">
-                      {t("bills.open")}
-                    </ButtonLink>
-                  )}
-                </div>
-              </Section>
-            ),
-          },
+          { id: "bills", label: t("tabs.bills"), content: <PoBillsTab po={d} hidden={costsHidden} canAdd={perms.has("finance:write") && d.status !== "draft" && d.status !== "cancelled"} /> },
           {
             id: "documents",
             label: t("tabs.documents"),
@@ -279,6 +270,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
         ]}
       />
       {write.dialog}
+      <ApplyImportLcDialog open={applyLc} onClose={() => setApplyLc(false)} purchaseOrder={{ id, ref: d.ref }} />
       {dialog === "ack" && <AcknowledgeDialog po={d} onClose={() => setDialog(null)} />}
       {dialog === "issue" && <IssueDialog po={d} busy={transition.isPending} onClose={() => setDialog(null)} onConfirm={() => void doMove("issued").catch(() => undefined)} />}
       {dialog === "advance" && <AdvanceDialog po={d} payments={paymentList} onClose={() => setDialog(null)} />}
@@ -449,17 +441,14 @@ function ReverseDialog({ receipt, onClose }: { receipt: import("@/lib/api/stock"
   );
 }
 
-function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; loading: boolean; hidden: boolean; canRecord: boolean; onRecord: () => void }) {
+export function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { po: PurchaseOrderDetail; payments: OutgoingPayment[]; loading: boolean; hidden: boolean; canRecord: boolean; onRecord: () => void }) {
   const t = useT("purchasing");
-  const lt = useLooseT("purchasing");
-  const { perms } = usePermSet();
   const toast = useToast();
   const errorText = useApiErrorText("purchasing");
-  const decide = useDecideSupplierPayment(po.id);
-  const markPaid = useMarkSupplierPaymentPaid(po.id);
+  const record = useRecordSupplierPayment(po.id);
   const cancel = useCancelSupplierPayment(po.id);
-  const [paying, setPaying] = useState<OutgoingPayment | null>(null);
-  const [rejecting, setRejecting] = useState<OutgoingPayment | null>(null);
+  const [editing, setEditing] = useState<OutgoingPayment | null>(null);
+  const [cancelling, setCancelling] = useState<OutgoingPayment | null>(null);
   if (hidden) {
     return (
       <Section title={t("advances.title")}>
@@ -468,7 +457,7 @@ function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { p
     );
   }
   const total = advancesTotal(payments, po.currency);
-  const tone = (s: OutgoingPayment["status"]) => (s === "paid" || s === "recorded" ? "ok" : s === "awaiting_approval" ? "warn" : s === "approved" ? "info" : s === "rejected" ? "block" : "neutral");
+  const tone = (s: OutgoingPayment["status"]) => (s === "recorded" ? "ok" : s === "drafted" ? "warn" : "neutral");
   return (
     <Section
       title={t("advances.title")}
@@ -492,108 +481,49 @@ function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord }: { p
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="mono text-[13px] text-ink-2">{p.ref}</span>
+                  <span className="text-[12.5px] text-ink-3">{p.kind_label}</span>
                   <Amount amount={p.amount} currency={p.currency} strong />
-                  <StatusText tone={tone(p.status)}>{lt(`payment.${p.status}`)}</StatusText>
+                  <StatusText tone={tone(p.status)}>{p.status_label}</StatusText>
                 </span>
                 <span className="text-[12.5px] text-ink-4">
-                  {p.paid_on ? <DateText value={p.paid_on} /> : <DateText value={p.created_at} mode="relative" />}
-                  {p.reference ? ` · ${p.reference}` : ""}
-                  {p.reason ? ` · ${p.reason}` : ""}
-                  {p.approval_id && p.status === "awaiting_approval" && (
+                  <DateText value={p.payment_date} /> · {p.method_label}
+                  {p.bank_reference ? ` · ${p.bank_reference}` : ""}
+                  {p.cancel_reason ? ` · ${t("advances.cancelReason", { reason: p.cancel_reason })}` : ""}
+                </span>
+              </span>
+              {canRecord && p.status !== "cancelled" && (
+                <span className="flex flex-wrap gap-1.5">
+                  <Button size="sm" variant="ghost" onClick={() => setCancelling(p)}>
+                    {t("advances.cancel")}
+                  </Button>
+                  {p.status === "drafted" && (
                     <>
-                      {" · "}
-                      <Link href={`/approvals?id=${p.approval_id}`} className="text-action hover:underline">
-                        {t("advances.inApprovals")}
-                      </Link>
+                    <Button size="sm" variant="ghost" onClick={() => setEditing(p)}>
+                      {t("advances.edit")}
+                    </Button>
+                    <Button size="sm" variant="secondary" onClick={() => record.mutateAsync({ id: p.id, version: p.version }).then((r) => toast(t("advance.recorded", { ref: r.ref }), { tone: "ok" })).catch((e) => toast(errorText(e), { tone: "block" }))}>
+                      {t("advances.record")}
+                    </Button>
                     </>
                   )}
                 </span>
-              </span>
-              <span className="flex flex-wrap gap-1.5">
-                {p.status === "awaiting_approval" && perms.has("approvals:decide") && (
-                  <>
-                    <Button size="sm" variant="ghost" onClick={() => setRejecting(p)}>
-                      {t("advances.reject")}
-                    </Button>
-                    <Button size="sm" variant="secondary" onClick={() => decide.mutateAsync({ id: p.id, decision: "approve" }).then(() => toast(t("advances.approved"), { tone: "ok" })).catch((e) => toast(errorText(e), { tone: "block" }))}>
-                      {t("advances.approve")}
-                    </Button>
-                  </>
-                )}
-                {p.status === "approved" && perms.has("finance:write") && (
-                  <Button size="sm" variant="secondary" onClick={() => setPaying(p)}>
-                    {t("advances.markPaid")}
-                  </Button>
-                )}
-                {(p.status === "awaiting_approval" || p.status === "approved") && canRecord && (
-                  <Button size="sm" variant="ghost" onClick={() => cancel.mutateAsync({ id: p.id, reason: t("advances.cancelReason"), version: p.version }).catch((e) => toast(errorText(e), { tone: "block" }))}>
-                    {t("advances.cancel")}
-                  </Button>
-                )}
-              </span>
+              )}
             </li>
           ))}
         </ul>
       )}
-      {paying && <MarkPaidDialog payment={paying} onClose={() => setPaying(null)} onSave={(paid_on, reference) => markPaid.mutateAsync({ id: paying.id, paid_on, reference, version: paying.version })} />}
-      {rejecting && (
+      {editing && <AdvanceDialog po={po} payments={payments} payment={editing} onClose={() => setEditing(null)} />}
+      {cancelling && (
         <ArchiveDialog
           open
           mode="cancel"
           reasonRequired
-          onClose={() => setRejecting(null)}
-          label={rejecting.ref}
+          onClose={() => setCancelling(null)}
+          label={cancelling.ref}
           noun={t("advances.noun")}
-          onConfirm={(reason) => decide.mutateAsync({ id: rejecting.id, decision: "reject", reason })}
+          onConfirm={(reason) => cancel.mutateAsync({ id: cancelling.id, reason, version: cancelling.version })}
         />
       )}
     </Section>
-  );
-}
-
-function MarkPaidDialog({ payment, onClose, onSave }: { payment: OutgoingPayment; onClose: () => void; onSave: (paidOn: string, reference: string) => Promise<unknown> }) {
-  const t = useT("purchasing");
-  const today = useToday();
-  const errorText = useApiErrorText("purchasing");
-  const [on, setOn] = useState(today);
-  const [ref, setRef] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  return (
-    <Dialog
-      open
-      onClose={onClose}
-      title={t("advances.markPaidTitle", { ref: payment.ref })}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            variant="primary"
-            disabled={!ref.trim() || !on || on > today}
-            onClick={async () => {
-              try {
-                await onSave(on, ref.trim());
-                onClose();
-              } catch (err) {
-                setError(errorText(err));
-              }
-            }}
-          >
-            {t("advances.markPaid")}
-          </Button>
-        </>
-      }
-    >
-      <div className="grid gap-3 px-5 py-4 sm:grid-cols-2">
-        <DateInput label={t("advance.paidOn")} required value={on} onChange={(v) => setOn(v ?? today)} />
-        <TextInput label={t("advance.reference")} required mono value={ref} onChange={setRef} />
-        {error && (
-          <p role="alert" className="col-span-full m-0 text-[13px] text-block-ink">
-            {error}
-          </p>
-        )}
-      </div>
-    </Dialog>
   );
 }

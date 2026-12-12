@@ -1,6 +1,6 @@
 // Module-level mock state for approvals: mutations change it so the UI reacts (approve → item leaves the queue).
 import { ApiError, HOUR, MIN, fromNow, mockNotFound } from "@/lib/api/core";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 import { approvalLimitsFixture, usersFixture } from "@/lib/api/settings/fixtures";
 import { AUTO_APPROVED_TODAY, approvalsFixture } from "./fixtures";
 import { assignmentRefusal, autonomyEligibility } from "./policy";
@@ -55,7 +55,7 @@ function pending(id: string): Approval {
 export function approveMock(id: string, input: ApproveInput = {}): Approval {
   const a = pending(id);
   if (input.allow_similar) {
-    const ok = autonomyEligibility(a, demoUser.role);
+    const ok = autonomyEligibility(a, demoPerson().role);
     if (!ok.allowed) throw new ApiError({ title: "Forbidden", status: 403, detail: ok.reason });
     policies.push({ action_type: a.action_type, recipient: a.target.short_name, recipient_class: a.target.recipient_class, created_at: new Date().toISOString() });
   }
@@ -73,7 +73,7 @@ export function approveMock(id: string, input: ApproveInput = {}): Approval {
   a.status = "approved";
   a.allow_similar = !!input.allow_similar;
   a.resolved_at = new Date().toISOString();
-  a.resolved_by = demoUser.id;
+  a.resolved_by = demoPerson().id;
   return a;
 }
 
@@ -83,7 +83,7 @@ export function rejectMock(id: string, reason: string): Approval {
   a.status = "rejected";
   a.reject_reason = reason.trim();
   a.resolved_at = new Date().toISOString();
-  a.resolved_by = demoUser.id;
+  a.resolved_by = demoPerson().id;
   return a;
 }
 

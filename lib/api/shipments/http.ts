@@ -1,11 +1,11 @@
 /**
  * The shipments http adapter: the typed client (`api`, paths and types from openapi.json) for everything the
- * backend publishes; `request()` with hand-written types for the P1 endpoints marked `// MOCK:`.
+ * backend publishes; `request()` with hand-written types for the share-link endpoints still marked `// MOCK:`.
  */
 import { request } from "@/lib/api/core/http";
-import { api } from "@/lib/api/core/typed";
+import { api, type Schema } from "@/lib/api/core/typed";
 import type { ShipmentsApi } from "./api";
-import type { FreightQuoteCreate, FreightQuoteInput, InlandTrip, ShareLink, ShipmentCosts, ShipmentMergeResult, ShipmentSplitResult, Shipment } from "./types";
+import type { FreightQuoteCreate, FreightQuoteInput, ShareLink, Shipment } from "./types";
 
 const enc = encodeURIComponent;
 
@@ -90,18 +90,12 @@ export const httpShipmentsApi: ShipmentsApi = {
   compareQuotes: (body) => api.post("/freight-quotes/compare", { body }),
   parseReply: (quoteId, messageId) => api.post("/freight-quotes/{freight_quote_id}/parse-reply", { path: { freight_quote_id: quoteId }, body: { message_id: messageId } }),
 
-  // MOCK: POST /shipments/{shipment_id}/split not in openapi.json
-  split: (id, body, opts) => request<ShipmentSplitResult>(`/shipments/${enc(id)}/split`, { method: "POST", body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: POST /shipments/merge not in openapi.json
-  merge: (body, opts = {}) => request<ShipmentMergeResult>("/shipments/merge", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: POST /shipments/{shipment_id}/duplicate not in openapi.json
-  duplicate: (id, body, opts = {}) => request<Shipment>(`/shipments/${enc(id)}/duplicate`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: GET /shipments/{shipment_id}/trips not in openapi.json
-  listTrips: (id, opts = {}) => request<InlandTrip[]>(`/shipments/${enc(id)}/trips`, { signal: opts.signal }),
-  // MOCK: POST /shipments/{shipment_id}/trips not in openapi.json
-  createTrip: (id, body, opts = {}) => request<InlandTrip>(`/shipments/${enc(id)}/trips`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  // MOCK: PATCH /shipments/{shipment_id}/trips/{trip_id} not in openapi.json
-  updateTrip: (id, tripId, body, opts) => request<InlandTrip>(`/shipments/${enc(id)}/trips/${enc(tripId)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  split: (id, body, opts) => api.post("/shipments/{shipment_id}/split", { path: S(id), body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
+  merge: (body, opts = {}) => api.post("/shipments/merge", { body, idempotencyKey: opts.idempotencyKey }),
+  duplicate: (id, body, opts = {}) => api.post("/shipments/{shipment_id}/duplicate", { path: S(id), body: body as Schema<"ShipmentDuplicateRequest">, idempotencyKey: opts.idempotencyKey }),
+  listTrips: (id, opts = {}) => api.get("/shipments/{shipment_id}/trips", { path: S(id), signal: opts.signal }),
+  createTrip: (id, body, opts = {}) => api.post("/shipments/{shipment_id}/trips", { path: S(id), body, idempotencyKey: opts.idempotencyKey }),
+  updateTrip: (id, tripId, body, opts) => api.patch("/shipments/{shipment_id}/trips/{trip_id}", { path: { shipment_id: id, trip_id: tripId }, body, ifMatch: opts.ifMatch }),
   // MOCK: GET /share-links?subject_type=shipment&subject_id= not in openapi.json
   listShareLinks: (id, opts = {}) => request<ShareLink[]>("/share-links", { query: { subject_type: "shipment", subject_id: id }, signal: opts.signal }),
   // MOCK: POST /share-links not in openapi.json
@@ -110,8 +104,7 @@ export const httpShipmentsApi: ShipmentsApi = {
   revokeShareLink: async (linkId) => {
     await request<void>(`/share-links/${enc(linkId)}`, { method: "DELETE" });
   },
-  // MOCK: GET /shipments/{shipment_id}/costs not in openapi.json
-  costs: (id, opts = {}) => request<ShipmentCosts>(`/shipments/${enc(id)}/costs`, { signal: opts.signal }),
+  costs: (id, opts = {}) => api.get("/shipments/{shipment_id}/costs", { path: S(id), signal: opts.signal }),
 
   customsDeclarations: (id, opts = {}) => api.get("/customs-declarations", { query: { shipment_id: id }, signal: opts.signal }),
   customsJob: (id, opts = {}) => api.get("/shipments/{shipment_id}/customs-job", { path: S(id), signal: opts.signal }),

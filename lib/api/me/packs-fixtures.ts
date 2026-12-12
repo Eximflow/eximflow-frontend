@@ -7,6 +7,7 @@ import { currentDemo, DEMO_WORKSPACES } from "@/lib/auth/demo";
 
 type Detail = Schema<"CountryPackDetail">;
 type RegType = Schema<"RegistrationTypeRead">;
+type Relief = Schema<"ReliefInfo">;
 
 interface PackSeed {
   code: string;
@@ -19,7 +20,8 @@ interface PackSeed {
   registrations?: RegType[];
   customs?: string[];
   realises?: boolean;
-  programmes?: [string, string, string[]][];
+  /** [code, name, declaration fields, relief terms]: a programme with relief terms is a duty-relief scheme (`kind: relief`), e.g. LIC-01. */
+  programmes?: [string, string, string[], Relief?][];
   remittance?: Detail["remittance"];
   realisation?: Detail["realisation"];
 }
@@ -44,8 +46,14 @@ const SEEDS: PackSeed[] = [
     ],
     customs: ["ICEGATE"],
     realises: true,
-    programmes: [["RODTEP", "RoDTEP", ["rodtep_claimed"]], ["DBK", "Duty drawback", ["drawback_sr_no"]]],
-    remittance: { name: "Inward remittance", short_name: "IRM", reference_label: "IRM number", bank_code_label: "AD code", branch_code_label: "IFSC", purpose_codes: [{ code: "P0102", name: "Export of goods", certificate_eligible: true }], sources: [], notes: [] },
+    programmes: [
+      ["RODTEP", "RoDTEP", ["rodtep_claimed"]],
+      ["DBK", "Duty drawback", ["drawback_sr_no"]],
+      ["IGST_REFUND", "IGST refund on exports", []],
+      ["ADVANCE_AUTHORISATION", "Advance Authorisation", [], { authorisation_label: "Advance Authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the item they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
+      ["EPCG", "EPCG (capital goods)", [], { authorisation_label: "EPCG authorisation", authorisation_fact: "authorisation_no", debit: "Bill of entry lines debit the capital goods they import.", discharge: "Shipping bill lines discharge the export obligation.", closing: "Export obligation discharge certificate (EODC)", sources: [] }],
+    ],
+    remittance: { name: "Inward remittance", short_name: "IRM", reference_label: "IRM number", bank_code_label: "IFSC", branch_code_label: "AD code", purpose_codes: [{ code: "P0102", name: "Export of goods", certificate_eligible: true }], sources: [], notes: [] },
     realisation: {
       name: "Export proceeds realisation",
       stages: [
@@ -57,6 +65,44 @@ const SEEDS: PackSeed[] = [
       default_months: 15,
       certificate: { name: "e-BRC", completes_stage: "certified", sources: [], notes: [] },
       notes: [],
+      requests: [
+        {
+          kind: "extension",
+          authority: "Authorised dealer bank",
+          letter_template: "bank_letter",
+          required_documents: [],
+          limits: [{ key: "extension_months", label: "Extension the bank can grant without RBI", measure: "months", unit: "months", value: "12", currency: null, effective_from: null, effective_to: null, sources: [], verified: true, verify: null, accessed_on: "2026-12-01" }],
+          sources: ["https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11264"],
+          notes: [],
+          verified: true,
+          verify: null,
+          accessed_on: "2026-12-01",
+        },
+        {
+          kind: "write_off",
+          authority: "Authorised dealer bank",
+          letter_template: "bank_letter",
+          required_documents: [],
+          limits: [],
+          sources: ["https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11264"],
+          notes: [],
+          verified: true,
+          verify: null,
+          accessed_on: "2026-12-01",
+        },
+        {
+          kind: "reduction",
+          authority: "Authorised dealer bank",
+          letter_template: "bank_letter",
+          required_documents: [],
+          limits: [],
+          sources: ["https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11264"],
+          notes: [],
+          verified: true,
+          verify: null,
+          accessed_on: "2026-12-01",
+        },
+      ],
     },
   },
   {
@@ -90,7 +136,10 @@ const SEEDS: PackSeed[] = [
       reg("REX", "Registered exporter (REX) number", "country code + REX + number", { on_trade_documents: true }),
     ],
     customs: ["AES", "ATLAS", "NCTS"],
-    programmes: [["INWARD_PROCESSING", "Inward processing", []], ["OUTWARD_PROCESSING", "Outward processing", []], ["CUSTOMS_WAREHOUSING", "Customs warehousing", []]],
+    programmes: [
+      ["INWARD_PROCESSING", "Inward processing", [], { authorisation_label: "Inward processing authorisation", authorisation_fact: "authorisation_no", debit: "Import declaration lines debit the goods placed under the procedure.", discharge: "Export declaration lines discharge the procedure.", closing: "Bill of discharge", sources: [] }],
+      ["OUTWARD_PROCESSING", "Outward processing", []], ["CUSTOMS_WAREHOUSING", "Customs warehousing", []],
+    ],
   },
   {
     code: "GB",
@@ -213,6 +262,7 @@ const SEEDS: PackSeed[] = [
     taxIds: [["RFC", "RFC"]],
     declarations: [["PED", "Pedimento"]],
     customs: ["VUCEM"],
+    programmes: [["IMMEX", "IMMEX (temporary imports for export)", [], { authorisation_label: "IMMEX programme authorisation", authorisation_fact: "authorisation_no", debit: "Import pedimento lines debit the goods imported temporarily.", discharge: "Export pedimento lines discharge the temporary imports.", closing: "Annual IMMEX report", sources: [] }]],
   },
   {
     code: "JP",
@@ -254,6 +304,35 @@ export function mockDefaultEnabled(home: string): string[] {
   return [...(DEFAULT_ENABLED[home] ?? [home, "US", "EU"])];
 }
 
+/**
+ * Pack tiers (backend `app/packs/coverage.py`, ADR 0300): India is the demo's Deep pack; the others are Basic.
+ * Synthetic bases and gaps, one per tier row, in the backend's row order.
+ */
+const TIER_ROWS: readonly [Detail["tier_rows"][number]["row"], string, string][] = [
+  ["tax_ids", "Published check digit: GSTIN, PAN, IEC.", "A tax id with a validator and a check digit, or a fact that it has none."],
+  ["registrations", "Registrations with validators: IEC, AD code.", "The registrations a trader needs, with their formats."],
+  ["invoice_tax", "Zero-rated exports under bond or LUT, IGST on payment.", "The tax treatment of exports and imports on invoices."],
+  ["destination", "Destination rules for exports to every region.", "What the destination asks for, by country."],
+  ["export_declaration", "Shipping bill fields and filing on ICEGATE.", "The export declaration's fields and where it is filed."],
+  ["import_declaration", "Bill of entry fields and filing on ICEGATE.", "The import declaration's fields and where it is filed."],
+  ["proceeds", "Export proceeds realised within 15 months (FEMA).", "The rule for bringing export proceeds home, or a fact that there is none."],
+  ["incentives", "RoDTEP, duty drawback and IGST refund with dated rates.", "The incentive programmes with their rates, or a fact that there are none."],
+  ["fiscal_year_numbering", "April–March year; invoice numbers up to 16 characters.", "The fiscal year and invoice numbering rules."],
+  ["retention", "Records kept 72 months after the annual return is due (CGST Act).", "How long trade records must be kept."],
+  ["residency", "Data may be held outside India.", "Where the workspace's data may be held."],
+];
+
+function tierOf(code: string): Pick<Detail, "tier" | "tier_label" | "facts_verified" | "facts_to_verify" | "tier_rows"> {
+  const deep = code === "IN";
+  return {
+    tier: deep ? "deep" : "basic",
+    tier_label: deep ? "Deep" : "Basic",
+    facts_verified: deep ? 46 : 6,
+    facts_to_verify: deep ? 2 : 9,
+    tier_rows: TIER_ROWS.map(([row, basis, missing]) => (deep ? { row, depth: "deep", basis, missing: null } : { row, depth: "basic", basis: "Not described in the demo data yet.", missing })),
+  };
+}
+
 function detail(s: PackSeed, enabled: readonly string[], home: string): Detail {
   return {
     code: s.code,
@@ -270,12 +349,26 @@ function detail(s: PackSeed, enabled: readonly string[], home: string): Detail {
     declarations: s.declarations.map(([code, name]) => ({ code, name })),
     registrations: (s.registrations ?? []).map(({ code, name }) => ({ code, name })),
     customs_systems: s.customs ?? [],
-    programmes: (s.programmes ?? []).map(([code, name, declaration_fields]) => ({ code, name, declaration_fields })),
+    // The mock describes each programme by name only: no claim windows or steps; only duty-relief schemes carry relief terms (kind "relief"), the rest are "incentive".
+    programmes: (s.programmes ?? []).map(([code, name, declaration_fields, relief]) => ({ code, name, declaration_fields, kind: relief ? "relief" : "incentive", direction: relief ? "both" : "export", effective_from: null, effective_to: null, in_force: true, windows: [], claim_types: [], steps: [], records: [], relief: relief ?? null, notes: [], sources: [], verified: true, verify: null })),
     realisation: s.realisation ?? null,
     remittance: s.remittance ?? null,
     parameters_list: [],
     notes: [],
     sources: [],
+    // Pack depth, calendars, numbering and the rest are computed by the backend from pack data the mock doesn't carry.
+    capabilities: [],
+    ...tierOf(s.code),
+    advance_filings: [],
+    export_control_regimes: [],
+    calendar: [],
+    customs_value: [],
+    document_languages: [],
+    e_invoice: [],
+    numbering: [],
+    residency: null,
+    retention: [],
+    tax_treatments: [],
   };
 }
 
@@ -290,3 +383,9 @@ export function mockRegistrationTypes(country: string): RegType[] {
 }
 
 export const EU_MEMBERS = new Set(["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE"]);
+
+/** The duty-relief programme (with its relief terms) of a pack, as the mock describes it; null when the pack has none by that code. */
+export function mockReliefProgramme(packCode: string, programmeCode: string): { name: string; relief: Relief } | null {
+  const row = SEEDS.find((x) => x.code === packCode)?.programmes?.find(([code, , , relief]) => code === programmeCode && relief);
+  return row?.[3] ? { name: row[1], relief: row[3] } : null;
+}

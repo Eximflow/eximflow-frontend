@@ -1,0 +1,51 @@
+{
+  "menu": {
+    "label": "Archivos oficiales",
+    "download": "Descargar {name}",
+    "upload": "Subir {name}",
+    "unverified": "Formato aún no verificado por un experto",
+    "help": "EximFlow prepara el archivo y lee la respuesta del portal. Usted presenta el archivo en el portal."
+  },
+  "bulk": {
+    "download": "Descargar {name}",
+    "limit": "Un archivo admite hasta {max, number} registros. Seleccione menos."
+  },
+  "download": {
+    "ready": "{name} está listo: {count, plural, one {# registro} other {# registros}}."
+  },
+  "incomplete": {
+    "title": "Faltan datos en algunos registros",
+    "description": "No se preparó ningún archivo. Corrija estos registros y vuelva a preparar el archivo.",
+    "missing": "Falta",
+    "draft": "Borrador (aún sin número)",
+    "fix": "Corregir {ref}",
+    "close": "Cerrar"
+  },
+  "import": {
+    "title": "Subir la respuesta del portal",
+    "description": "Elija el archivo que le dio el portal tras presentar. EximFlow lo lee y registra las referencias. No envía nada al portal.",
+    "kind": "Lectura: {name}",
+    "drop": "Suelte aquí el archivo de respuesta o elíjalo",
+    "hint": "Un archivo {format}, de hasta 5 MB",
+    "read": "Leer la respuesta",
+    "another": "Subir otro",
+    "done": "Listo",
+    "cancel": "Cancelar",
+    "chosen": "Elegido: {name}",
+    "results": "Resultados",
+    "summaryApplied": "{count, plural, one {# factura actualizada con su referencia.} other {# facturas actualizadas con sus referencias.}}",
+    "summaryNone": "No se actualizó ninguna factura.",
+    "line": "Línea",
+    "document": "Documento",
+    "outcome": "Resultado",
+    "note": "Nota",
+    "tooLarge": "Este archivo supera los 5 MB."
+  },
+  "outcome": {
+    "applied": "Registrado",
+    "already_recorded": "Ya registrado",
+    "conflict": "Conflicto",
+    "not_found": "No encontrado",
+    "invalid": "No válido"
+  }
+}

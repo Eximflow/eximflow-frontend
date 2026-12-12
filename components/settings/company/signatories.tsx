@@ -9,6 +9,7 @@ import { IconPlus, IconTrash } from "@/components/ui/icons";
 import { useErrorText } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
 import { DrawerBody, useSettingsT } from "../kit";
+import { SigningCertificateSection } from "./signing-certificate";
 
 export function SignatoriesDrawer({ open, onClose, tenant, onSave }: { open: boolean; onClose: () => void; tenant: Tenant; onSave: (list: SignatoryIn[]) => Promise<unknown> }) {
   const { t } = useSettingsT();
@@ -146,6 +147,9 @@ function Editor({ tenant, onSave, onClose }: { tenant: Tenant; onSave: (list: Si
                   {t("common.remove")}
                 </Button>
               </div>
+            </div>
+            <div className="mt-3">
+              <SigningCertificateSection signatoryId={r.id} name={r.name || t("company.thisSignatory")} />
             </div>
           </li>
         ))}

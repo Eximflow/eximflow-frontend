@@ -380,6 +380,22 @@
       "declined": "Orden rechazada",
       "readyReported": "Carga lista informada",
       "changed": "Esta orden cambió. Recarga para ver la última versión."
+    },
+    "notInvitedTitle": "Esta cuenta no tiene acceso al portal",
+    "notInvited": "Inicie sesión con el correo al que se envió su invitación o pida a la empresa que le invitó una nueva invitación.",
+    "signInAgainTitle": "Inicie sesión de nuevo",
+    "signInAgain": "No se pudo confirmar su inicio de sesión. Cierre sesión y vuelva a entrar con el correo al que se envió su invitación.",
+    "chooser": {
+      "title": "¿El portal de qué empresa?",
+      "body": "Le han invitado varias empresas. Elija de cuál quiere abrir los envíos y pedidos; puede cambiar después desde el menú de su cuenta.",
+      "listLabel": "Empresas que le invitaron",
+      "switch": "Cambiar de empresa"
+    },
+    "signIn": {
+      "title": "Inicie sesión en el portal",
+      "body": "Use el correo al que se envió su invitación. ¿Es nuevo? Puede crear su cuenta en el mismo paso.",
+      "unavailableTitle": "El inicio de sesión no está disponible aquí",
+      "unavailable": "Esta copia de EximFlow no tiene inicio de sesión para personas externas. Abra el enlace de su correo de invitación."
     }
   },
   "common": {

@@ -1,0 +1,320 @@
+{
+  "title": "Công việc của tôi",
+  "noun": "công việc",
+  "search": "Tìm công việc",
+  "loadMore": "Tải thêm công việc",
+  "actions": {
+    "new": "Công việc mới",
+    "newKw": "thêm công việc việc cần làm nhắc nhở theo dõi"
+  },
+  "scopes": {
+    "label": "Công việc của ai",
+    "mine": "Của tôi",
+    "team": "Nhóm",
+    "unassigned": "Chưa giao",
+    "overdue": "Quá hạn",
+    "done": "Đã xong"
+  },
+  "groupBy": {
+    "due": "Ngày đến hạn",
+    "record": "Bản ghi",
+    "status": "Trạng thái"
+  },
+  "groups": {
+    "noRecord": "Không có bản ghi"
+  },
+  "buckets": {
+    "overdue": "Quá hạn",
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "this_week": "Tuần này",
+    "later": "Sau này",
+    "no_date": "Chưa có ngày đến hạn",
+    "closed": "Đã kết thúc"
+  },
+  "status": {
+    "open": "Mở",
+    "in_progress": "Đang làm",
+    "waiting_external": "Chờ bên khác",
+    "blocked": "Bị chặn",
+    "done": "Xong",
+    "cancelled": "Đã hủy"
+  },
+  "priority": {
+    "urgent": "Khẩn",
+    "high": "Cao",
+    "normal": "Thường",
+    "low": "Thấp"
+  },
+  "source": {
+    "ai": "AI gợi ý",
+    "aiCreated": "Tạo bởi Theo dõi",
+    "timer": "Tạo bởi bộ đếm thời hạn",
+    "tracking": "Tạo bởi Theo dõi trực tiếp"
+  },
+  "sources": {
+    "manual": "Con người",
+    "ai": "AI",
+    "timer": "Bộ đếm thời hạn",
+    "tracking": "Theo dõi trực tiếp"
+  },
+  "recordTypes": {
+    "shipment": "Lô hàng",
+    "sales_order": "Đơn bán hàng",
+    "purchase_order": "Đơn mua hàng",
+    "quotation": "Báo giá",
+    "invoice": "Hóa đơn",
+    "party": "Đối tác",
+    "letter_of_credit": "Thư tín dụng (L/C)",
+    "document": "Tài liệu"
+  },
+  "quick": {
+    "urgent": "Khẩn và cao",
+    "week": "Đến hạn tuần này",
+    "blocked": "Bị chặn hoặc đang chờ",
+    "ai": "Từ AI"
+  },
+  "fields": {
+    "title": "Công việc",
+    "status": "Trạng thái",
+    "priority": "Mức ưu tiên",
+    "assignee": "Người phụ trách",
+    "due": "Đến hạn",
+    "remind": "Nhắc tôi",
+    "remindDone": "Công việc đã xong sẽ không gửi nhắc nhở.",
+    "detail": "Chi tiết",
+    "detailPlaceholder": "Cần làm gì, liên kết, hỏi ai",
+    "noDate": "Chưa có ngày",
+    "record": "Bản ghi",
+    "recordType": "Loại bản ghi",
+    "source": "Tạo bởi"
+  },
+  "row": {
+    "complete": "Hoàn thành “{title}”",
+    "reopen": "Mở lại “{title}”",
+    "select": "Chọn “{title}”",
+    "overdue": "Quá hạn · {when}",
+    "checklistLabel": "Danh sách kiểm tra: đã xong {done} / {total}",
+    "archived": "Đã lưu trữ",
+    "aiOwner": "AI xử lý",
+    "unassigned": "Chưa giao",
+    "swipeHint": "Hoàn thành",
+    "noDue": "Chưa có ngày đến hạn"
+  },
+  "keys": {
+    "next": "Công việc tiếp theo",
+    "prev": "Công việc trước",
+    "complete": "Hoàn thành hoặc mở lại công việc",
+    "open": "Mở công việc",
+    "assign": "Giao công việc",
+    "due": "Đổi ngày đến hạn",
+    "select": "Chọn công việc",
+    "short": {
+      "move": "di chuyển",
+      "complete": "hoàn thành",
+      "open": "mở",
+      "assign": "giao",
+      "due": "ngày đến hạn",
+      "select": "chọn",
+      "new": "công việc mới"
+    },
+    "label": "Phím tắt"
+  },
+  "toast": {
+    "completed": "Đã hoàn thành “{title}”",
+    "reload": "Tải lại",
+    "bulkCompleted": "{count, plural, one {# công việc đã hoàn thành} other {# công việc đã hoàn thành}}",
+    "bulkAssigned": "{count, plural, one {# công việc đã được giao lại} other {# công việc đã được giao lại}}",
+    "bulkRescheduled": "{count, plural, one {# công việc đã được dời lịch} other {# công việc đã được dời lịch}}",
+    "bulkPriority": "{count, plural, one {Đã đặt mức ưu tiên cho # công việc} other {Đã đặt mức ưu tiên cho # công việc}}",
+    "bulkArchived": "{count, plural, one {# công việc đã được lưu trữ} other {# công việc đã được lưu trữ}}",
+    "bulkPartial": "{ok} đã xong · {failed, plural, one {# không đổi được (người khác vừa thay đổi). Mục này vẫn được chọn.} other {# không đổi được (người khác vừa thay đổi). Các mục này vẫn được chọn.}}"
+  },
+  "bulk": {
+    "complete": "Hoàn thành",
+    "allDone": "Các công việc này đã xong",
+    "assign": "Giao lại…",
+    "reschedule": "Dời lịch…",
+    "priority": "Đặt mức ưu tiên…",
+    "archive": "Lưu trữ",
+    "assignTitle": "{count, plural, one {Giao lại # công việc} other {Giao lại # công việc}}",
+    "rescheduleTitle": "{count, plural, one {Dời lịch # công việc} other {Dời lịch # công việc}}",
+    "priorityTitle": "{count, plural, one {Đặt mức ưu tiên cho # công việc} other {Đặt mức ưu tiên cho # công việc}}",
+    "assignApply": "{count, plural, one {Giao lại công việc} other {Giao lại # công việc}}",
+    "rescheduleApply": "{count, plural, one {Dời lịch công việc} other {Dời lịch # công việc}}",
+    "priorityApply": "{count, plural, one {Đặt mức ưu tiên} other {Đặt mức ưu tiên cho # công việc}}"
+  },
+  "board": {
+    "label": "Công việc theo trạng thái",
+    "empty": "Không có công việc",
+    "readOnly": "Vai trò của bạn không thể thay đổi công việc."
+  },
+  "empty": {
+    "filtered": "Không có công việc nào khớp với bộ lọc này",
+    "mine": {
+      "title": "Danh sách của bạn đang trống",
+      "body": "Công việc bạn tạo hoặc được giao sẽ hiển thị ở đây, sắp xếp theo ngày đến hạn."
+    },
+    "team": {
+      "title": "Nhóm không có công việc đang mở",
+      "body": "Các công việc đang mở trên mọi lô hàng, đơn hàng và đối tác sẽ hiển thị ở đây."
+    },
+    "unassigned": {
+      "title": "Mọi công việc đều đã có người phụ trách",
+      "body": "Các công việc chưa ai nhận sẽ hiển thị ở đây."
+    },
+    "overdue": {
+      "title": "Không có công việc nào quá hạn",
+      "body": "Các công việc đang mở đã qua ngày đến hạn sẽ hiển thị ở đây."
+    },
+    "done": {
+      "title": "Chưa có công việc nào đã xong",
+      "body": "Các công việc bạn hoàn thành sẽ chuyển vào đây."
+    }
+  },
+  "drawer": {
+    "title": "Công việc",
+    "noun": "công việc",
+    "notFound": "Công việc này không tồn tại hoặc đã bị xóa.",
+    "loadFailed": "Không tải được công việc này. Thử lại.",
+    "more": "Thao tác khác với công việc",
+    "copyLink": "Sao chép liên kết",
+    "linkCopied": "Đã sao chép liên kết tới công việc",
+    "archive": "Lưu trữ công việc",
+    "archived": "Đã lưu trữ “{title}”",
+    "restore": "Khôi phục",
+    "archivedBanner": "Đã lưu trữ ngày {when}. Khôi phục để thay đổi.",
+    "tabsLabel": "Bình luận và lịch sử",
+    "comments": "Bình luận",
+    "history": "Lịch sử",
+    "created": "Tạo lúc {when}",
+    "completedAt": "hoàn thành lúc {when}",
+    "overdue": "Quá hạn",
+    "close": "Đóng",
+    "complete": "Hoàn thành công việc",
+    "reopen": "Mở lại công việc"
+  },
+  "checklist": {
+    "title": "Danh sách kiểm tra",
+    "progress": "Đã xong {done} / {total}",
+    "remove": "Xóa “{label}”",
+    "add": "Mục kiểm tra mới",
+    "addPlaceholder": "Thêm một mục rồi nhấn Enter",
+    "addButton": "Thêm mục"
+  },
+  "create": {
+    "title": "Công việc mới",
+    "titlePlaceholder": "Gọi người mua về việc sửa L/C",
+    "recordPlaceholder": "Lô hàng, đơn hàng, đối tác…",
+    "checklistHint": "Mỗi dòng một mục",
+    "another": "Tạo thêm",
+    "cancel": "Hủy",
+    "submit": "Tạo công việc",
+    "created": "Đã tạo “{title}”"
+  },
+  "errors": {
+    "titleRequired": "Hãy đặt tên cho công việc",
+    "recordRequired": "Chọn bản ghi mà công việc này liên quan tới",
+    "remindPast": "Chọn thời điểm nhắc trong tương lai",
+    "checklistFull": "Danh sách kiểm tra có tối đa {max} mục"
+  },
+  "anchors": {
+    "booking_confirmed": "Xác nhận đặt chỗ",
+    "si_cutoff": "Hạn chót SI",
+    "vgm_cutoff": "Hạn chót VGM",
+    "cy_cutoff": "Hạn chót CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Đã giao"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Đặt chỗ",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Giao hàng"
+  },
+  "playbooks": {
+    "title": "Bộ mẫu công việc",
+    "meta": "Mẫu công việc cho lô hàng",
+    "intro": "Một bộ mẫu thêm cùng các công việc vào mọi lô hàng phù hợp, với hạn được tính theo ngày của lô hàng, ví dụ VGM trước hạn chót VGM một ngày.",
+    "new": "Bộ mẫu mới",
+    "showArchived": "Hiển thị đã lưu trữ",
+    "empty": "Chưa có bộ mẫu nào",
+    "emptyBody": "Tạo một bộ mẫu cho các bước bạn lặp lại trên mọi lô hàng.",
+    "steps": "{count, plural, one {# bước} other {# bước}}",
+    "updated": "Cập nhật {when}",
+    "archived": "Đã lưu trữ",
+    "actions": "Thao tác với {name}",
+    "apply": "Áp dụng cho lô hàng…",
+    "archive": "Lưu trữ",
+    "archiveTitle": "Lưu trữ “{name}”?",
+    "archiveBody": "Các công việc bộ mẫu đã tạo vẫn nằm trên lô hàng của chúng. Bộ mẫu đã lưu trữ không thể áp dụng.",
+    "archiveConfirm": "Lưu trữ bộ mẫu",
+    "archivedToast": "Đã lưu trữ “{name}”",
+    "timeline": "Các bước theo thứ tự",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count} ngày",
+    "editorHint": "Ngày đến hạn được tính từ ngày của lô hàng, theo múi giờ của không gian làm việc.",
+    "name": "Tên",
+    "appliesTo": "Áp dụng cho",
+    "appliesToPlaceholder": "Xuất · FCL",
+    "description": "Mô tả",
+    "stepsTitle": "Các bước",
+    "stepTitle": "Công việc",
+    "anchor": "Tính từ",
+    "offset": "Số ngày",
+    "hour": "Giờ",
+    "shipmentOwner": "Người phụ trách lô hàng",
+    "removeStep": "Xóa bước {n}",
+    "addStep": "Thêm bước",
+    "stepSummary": "{count, plural, =0 {Vào đúng ngày} one {# ngày {direction, select, before {trước} other {sau}}} other {# ngày {direction, select, before {trước} other {sau}}}} {anchor}, lúc {hour}:00",
+    "save": "Lưu bộ mẫu",
+    "create": "Tạo bộ mẫu",
+    "saved": "Đã lưu “{name}”",
+    "created": "Đã tạo “{name}”",
+    "errors": {
+      "name": "Hãy đặt tên cho bộ mẫu",
+      "nameTaken": "Đã có bộ mẫu khác mang tên này",
+      "stepTitle": "Hãy đặt tên cho công việc",
+      "offset": "Từ −365 đến 365 ngày",
+      "hour": "Một giờ từ 0 đến 23",
+      "noSteps": "Thêm ít nhất một bước",
+      "stale": "Có người đã thay đổi bộ mẫu này. Hãy tải lại để xem thay đổi của họ.",
+      "reload": "Tải lại",
+      "assigneeNotMember": "Người này không phải là thành viên của không gian làm việc này",
+      "gone": "Có người khác đã lưu trữ hoặc xóa bộ mẫu này."
+    }
+  },
+  "apply": {
+    "title": "Áp dụng bộ mẫu",
+    "description": "Chọn một lô hàng và một bộ mẫu để xem trước các công việc sẽ được thêm.",
+    "descriptionFor": "Xem trước các công việc bộ mẫu sẽ thêm vào {ref}.",
+    "shipment": "Lô hàng",
+    "shipmentPlaceholder": "Tìm lô hàng",
+    "playbook": "Bộ mẫu",
+    "playbookPlaceholder": "Chọn một bộ mẫu",
+    "previewCaption": "Các công việc bộ mẫu sẽ tạo",
+    "colTask": "Công việc",
+    "colDue": "Đến hạn",
+    "colOwner": "Người phụ trách",
+    "checklist": "{count, plural, one {# mục kiểm tra} other {# mục kiểm tra}}",
+    "inPast": "Đã qua",
+    "whenKnown": "Khi biết {anchor}",
+    "summary": "{count, plural, =0 {Chưa thể đặt ngày cho công việc nào.} one {# công việc sẽ được tạo.} other {# công việc sẽ được tạo.}}",
+    "waitingNote": "{count, plural, one {# đang chờ đến ngày của mình.} other {# đang chờ đến ngày của chúng.}}",
+    "alreadyNote": "{count, plural, one {# đã được áp dụng trước đó.} other {# đã được áp dụng trước đó.}}",
+    "pastNote": "Một số ngày đến hạn đã qua; các công việc này sẽ hiển thị là quá hạn.",
+    "submit": "{count, plural, =0 {Tạo công việc} one {Tạo # công việc} other {Tạo # công việc}}",
+    "done": "{count, plural, =0 {Chưa thêm công việc mới} one {Đã thêm # công việc} other {Đã thêm # công việc}}",
+    "readOnly": "Vai trò của bạn không thể thêm công việc vào lô hàng.",
+    "skippedTitle": "Các bước đã bỏ qua",
+    "skipped": {
+      "anchor_unknown": "{step} đang chờ đến ngày của mình (chưa biết {anchor})",
+      "already_applied": "{step}: đã được áp dụng cho lô hàng này"
+    },
+    "archived": "Bộ mẫu này đã được lưu trữ nên không thể áp dụng.",
+    "close": "Xong"
+  }
+}

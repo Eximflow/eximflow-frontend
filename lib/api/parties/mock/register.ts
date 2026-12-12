@@ -68,6 +68,17 @@ export function registerPartiesMockOps(): void {
   defineMockOp("confirm_memory", ({ path, body }) => m.confirmFact(path!.memory_id, body?.note));
   defineMockOp("reject_memory", ({ path, body }) => m.rejectFact(path!.memory_id, body?.note));
 
+  defineMockOp("preview_party_merge", ({ path, query }) => m.mergePreview(path!.party_id, { intoPartyId: query!.into_party_id, takeFromDuplicate: query!.take_from_duplicate ?? undefined }));
+  defineMockOp("merge_party", ({ path, body, idempotencyKey }) => m.merge(path!.party_id, body!, { idempotencyKey: idempotencyKey || undefined }));
+  defineMockOp("list_credit_limits", ({ path, query }) => m.listCreditLimits(path!.party_id, { includeArchived: query?.include_archived }));
+  defineMockOp("create_credit_limit", ({ path, body, idempotencyKey }) => m.createCreditLimit(path!.party_id, body!, { idempotencyKey: idempotencyKey || undefined }));
+  defineMockOp("update_credit_limit", ({ path, body, ifMatch }) => m.updateCreditLimit(path!.party_id, path!.credit_limit_id, body!, { ifMatch }));
+  defineMockOp("delete_credit_limit", async ({ path, ifMatch }) => {
+    await m.archiveCreditLimit(path!.party_id, path!.credit_limit_id, { ifMatch });
+    return undefined as never;
+  });
+  defineMockOp("get_exposure", ({ path }) => m.exposure(path!.party_id));
+
   // Stand-in: the messages domain owns this operation; until its mock lands, a party's log comes from here.
   if (!hasMockOp("list_communication_log")) defineMockOp("list_communication_log", listCommunicationLogMock as never);
   // Files and History on a party show KYC documents and party field changes, not the generic demo set.

@@ -39,7 +39,7 @@ export function useAccuracy(enabled = true) {
   return useQuery({ queryKey: autonomyKeys.accuracy(), queryFn: ({ signal }) => autonomyApi.accuracy({ signal }), enabled, staleTime: 60_000 });
 }
 
-/** AI-12: disagreement samples for one job (infinite list). */
+/** AI-12: shadow samples for one job (infinite list), filtered by verdict and critical errors. */
 export function useShadowSamples(job: JobKey | null | undefined, filters: SampleFilters = {}) {
   return useCursorList<ShadowSample, ShadowSamplePage>({
     queryKey: autonomyKeys.samples(job ?? ("" as JobKey), filters),
@@ -48,12 +48,12 @@ export function useShadowSamples(job: JobKey | null | undefined, filters: Sample
   });
 }
 
-/** Mark a disagreement reviewed (optimistic). */
+/** Post a reviewer's note on a compared sample (optimistic: it reads `reviewed` at once). */
 export function useReviewSample() {
   const qc = useQueryClient();
   const prefix = ["ai", "accuracy", "samples"] as const;
   return useMutation({
-    mutationFn: ({ id, note }: { id: string; note: string | null }) => autonomyApi.reviewSample(id, note),
+    mutationFn: ({ id, note }: { id: string; note: string }) => autonomyApi.reviewSample(id, { note }),
     onMutate: async ({ id, note }) => {
       await qc.cancelQueries({ queryKey: prefix });
       const snap = qc.getQueriesData<InfiniteData<ShadowSamplePage>>({ queryKey: prefix });

@@ -7,6 +7,8 @@
  */
 import { mockResponse } from "@/lib/api/core/mock";
 import type { Dependent } from "@/lib/api/core/errors";
+import { addDays } from "@/lib/dates";
+import { masterListsTable } from "@/lib/api/master-lists/mock";
 import { cmp, toPlain, tryDec } from "./decimal";
 import {
   checkConversions,
@@ -28,6 +30,7 @@ import {
   checkVersion,
   conflict,
   fieldError,
+  forbidden,
   hasDependents,
   matchesQuery,
   mockCan,
@@ -40,8 +43,9 @@ import {
   todayIso,
   unprocessable,
 } from "./mock-kit";
-import { classificationFixtures, dgFixtures, K, packingFixtures, priceHistoryFixtures, productFixtures, specFixtures, supplierFixtures, unitFixtures, type StoredClassification } from "./fixtures";
+import { classificationFixtures, dgFixtures, K, packingFixtures, priceHistoryFixtures, productFixtures, specRevisionFixtures, supplierFixtures, unitFixtures, type StoredClassification } from "./fixtures";
 import { partyById, partyHasRole } from "./parties";
+import { mockBomApi, resetBomMock } from "./mock-bom";
 import { CONTAINER_TYPES, PACKAGE_TYPES, TARIFF_LINES, UNITS } from "./reference";
 import type { PackingUsersProvider, ProductBoardParams, ProductDependentsProvider, ProductListParams, ProductsApi } from "./api";
 import type {
@@ -58,8 +62,11 @@ import type {
   ProductGroup,
   ProductGroupBy,
   ProductRead,
-  ProductSpec,
   ProductSupplier,
+  SpecParameter,
+  SpecParameterIn,
+  SpecRevision,
+  SupplierApproval,
   TariffCodeRead,
 } from "./types";
 
@@ -71,7 +78,7 @@ interface State {
   dg: DGInfoRead[];
   units: Record<string, Record<string, string>>;
   packings: PackingRead[];
-  specs: ProductSpec[];
+  specs: SpecRevision[];
   suppliers: ProductSupplier[];
   history: (PriceHistoryEntry & { product_id: string })[];
 }
@@ -83,7 +90,7 @@ function seed(): State {
     dg: dgFixtures(),
     units: unitFixtures(),
     packings: packingFixtures(),
-    specs: specFixtures(),
+    specs: specRevisionFixtures(),
     suppliers: supplierFixtures(),
     history: priceHistoryFixtures() as State["history"],
   };
@@ -97,6 +104,7 @@ const listeners = new Set<() => void>();
 /** Restore the fixtures (tests). */
 export function resetProductsMock(): void {
   state = seed();
+  resetBomMock();
   listeners.forEach((fn) => fn());
 }
 
@@ -361,6 +369,8 @@ function classificationRead(row: StoredClassification, product: ProductDetail, d
         valid_from: "2026-04-01",
         valid_to: "2027-03-31",
         verified: true,
+        // Automatic costing uses verified rates only (backend ADR 0126).
+        used_in_costing: true,
         sources: ["Synthetic schedule for the demo workspace"],
         notes: [],
       });
@@ -416,7 +426,33 @@ function unitsRead(p: ProductDetail) {
 }
 
 function packingName(code: string | null | undefined): string | null {
-  return PACKAGE_TYPES.find((t) => t.code === code)?.name ?? null;
+  return PACKAGE_TYPES.find((t) => t.code === code)?.name ?? masterListsTable.all().find((e) => e.kind === "package_type" && e.code === code)?.name ?? null;
+}
+
+// custom package types and places
+/** A packing takes a standard code, a live custom package type of the workspace, or a code it already stores (BE #894). */
+function packageCodesFor(stored: (string | null | undefined)[] = []): Set<string> {
+  const codes = new Set(PACKAGE_CODES);
+  for (const e of masterListsTable.all()) if (e.kind === "package_type" && !e.archived_at) codes.add(e.code);
+  for (const c of stored) if (c) codes.add(c);
+  return codes;
+}
+
+/** On create the backend fills what was left empty from a custom package type: the empty weight and the size. Updates never fill. */
+function fillFromPackageType(body: PackingCreate): PackingCreate {
+  const entry = masterListsTable.all().find((e) => e.kind === "package_type" && !e.archived_at && e.code === body.package_type && !PACKAGE_CODES.has(e.code));
+  if (!entry) return body;
+  const out: PackingCreate = { ...body };
+  // The backend counts a key that is sent as given, even when its value is null.
+  const given = (k: keyof PackingCreate) => k in body || body[k] != null;
+  if (entry.tare_kg && !given("tare_weight") && !given("gross_weight") && body.net_weight != null && body.net_weight !== "" && (out.weight_unit || "KGM") === "KGM") out.tare_weight = entry.tare_kg;
+  if (entry.length_cm && entry.width_cm && entry.height_cm && !given("length") && !given("width") && !given("height") && !given("dimension_unit")) {
+    out.length = entry.length_cm;
+    out.width = entry.width_cm;
+    out.height = entry.height_cm;
+    out.dimension_unit = "CMT";
+  }
+  return out;
 }
 
 type PackingValues = Pick<PackingRead, (typeof PACKING_FIELDS)[number]>;
@@ -427,7 +463,7 @@ function str(v: unknown): string | null {
   return d ? toPlain(d) : String(v);
 }
 
-function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> & { volume_cbm?: string | null }): PackingValues {
+function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> & { volume_cbm?: string | null }, stored: (string | null | undefined)[] = []): PackingValues {
   const converter = mockConverter(product.id)!;
   const r = checkPacking(
     {
@@ -440,7 +476,7 @@ function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> &
       width: values.width as string | null,
       height: values.height as string | null,
     },
-    { packageTypes: PACKAGE_CODES, containerTypes: CONTAINER_CODES, converter },
+    { packageTypes: packageCodesFor(stored), containerTypes: CONTAINER_CODES, converter },
   );
   if (r.issues.length) issueError(r.issues[0]);
   const d = r.derived;
@@ -750,7 +786,7 @@ export const mockProductsApi: ProductsApi = {
 
   async createPacking(id, body) {
     const product = requireWritable(id);
-    const values = checkedPacking(product, body);
+    const values = checkedPacking(product, fillFromPackageType(body));
     const live = state.packings.filter((p) => p.product_id === id && !p.archived_at);
     if (!live.length) values.is_default = true;
     const now = nowIso();
@@ -769,7 +805,7 @@ export const mockProductsApi: ProductsApi = {
     const sent = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined));
     const merged = rederiveWeights({ ...pickPacking(current), ...sent }, current, sent);
     // A changed dimension re-derives the volume.
-    const values = checkedPacking(product, { ...(merged as PackingCreate), volume_cbm: null });
+    const values = checkedPacking(product, { ...(merged as PackingCreate), volume_cbm: null }, [current.package_type, current.inner_package_type]);
     const next: PackingRead = { ...current, ...values, package_type_name: packingName(values.package_type), version: current.version + 1, updated_at: nowIso() };
     if (next.is_default) setDefault(id, packingId);
     state.packings = state.packings.map((p) => (p.id === packingId ? next : p));
@@ -794,139 +830,298 @@ export const mockProductsApi: ProductsApi = {
     return mockResponse(priceHistory(id, q));
   },
 
-  // MOCK: GET /products/{product_id}/specs not in openapi.json
-  async specs(id) {
+  async specs(id, q = {}) {
     requireProduct(id);
-    return mockResponse(state.specs.filter((s) => s.product_id === id).sort((a, b) => a.position - b.position));
+    if (q.include_archived) requirePermission("records:archived");
+    const rows = state.specs
+      .filter((x) => x.product_id === id)
+      .filter((x) => q.include_archived || !x.archived_at)
+      .filter((x) => !q.grade || x.grade.toLowerCase() === q.grade.toLowerCase())
+      .filter((x) => !q.status || x.status === q.status)
+      .sort((a, b) => a.grade.localeCompare(b.grade) || b.revision - a.revision);
+    return mockResponse(pageOf(rows, q.cursor, q.limit));
   },
 
-  // MOCK: POST /products/{product_id}/specs not in openapi.json
+  async spec(id, specId) {
+    requireProduct(id);
+    return mockResponse(structuredClone(requireSpec(id, specId)));
+  },
+
   async createSpec(id, body) {
-    requireWritable(id);
-    checkSpec(body);
-    const spec: ProductSpec = {
-      id: newId(K.spec),
+    const p = requireWritable(id);
+    const based = body.based_on_spec_id ? requireSpec(id, body.based_on_spec_id) : null;
+    const grade = (based?.grade ?? body.grade?.trim() ?? p.grade ?? "Standard") || "Standard";
+    checkSpecDates(body.effective_from, body.effective_to);
+    const specId = newId(K.spec);
+    const parameters = body.parameters?.length || !based ? toParameters(specId, body.parameters ?? []) : toParameters(specId, based.parameters.map((x) => x));
+    const spec: SpecRevision = {
+      id: specId,
       product_id: id,
-      parameter: body.parameter.trim(),
-      method: body.method ?? null,
-      unit: body.unit ?? null,
-      min_value: str(body.min_value),
-      max_value: str(body.max_value),
-      text_limit: body.text_limit ?? null,
-      position: Math.max(0, ...state.specs.filter((s) => s.product_id === id).map((s) => s.position)) + 1,
+      grade,
+      revision: Math.max(0, ...state.specs.filter((x) => x.product_id === id && x.grade.toLowerCase() === grade.toLowerCase()).map((x) => x.revision)) + 1,
+      title: body.title?.trim() || based?.title || null,
+      status: "draft",
+      status_label: STATUS_LABELS.draft,
+      effective_from: body.effective_from ?? null,
+      effective_to: body.effective_to ?? null,
+      based_on_id: based?.id ?? null,
+      notes: body.notes ?? null,
+      parameters,
+      activated_at: null,
+      activated_by: null,
       version: 1,
+      archived_at: null,
+      created_at: nowIso(),
       updated_at: nowIso(),
     };
     state.specs.push(spec);
     changed();
-    return mockResponse(spec);
+    return mockResponse(structuredClone(spec));
   },
 
-  // MOCK: PATCH /products/{product_id}/specs/{spec_id} not in openapi.json
   async updateSpec(id, specId, body, version) {
     requireWritable(id);
-    const s = state.specs.find((x) => x.id === specId && x.product_id === id);
-    if (!s) throw notFound("Specification");
+    const s = requireSpec(id, specId);
+    if (s.archived_at) throw conflict("subject_archived", "This revision is archived.");
     checkVersion(s.version, version);
-    const next: ProductSpec = { ...s, ...body, parameter: body.parameter?.trim() ?? s.parameter, min_value: "min_value" in body ? str(body.min_value) : s.min_value, max_value: "max_value" in body ? str(body.max_value) : s.max_value, version: s.version + 1, updated_at: nowIso() } as ProductSpec;
-    checkSpec(next);
-    state.specs = state.specs.map((x) => (x.id === specId ? next : x));
+    const draft = s.status === "draft";
+    const next: SpecRevision = { ...s };
+    if (!draft && (body.parameters != null || "effective_from" in body || "effective_to" in body)) {
+      throw conflict("spec_frozen", "A specification in force or superseded can't change. Create a new revision instead.");
+    }
+    if (body.title !== undefined) next.title = body.title?.trim() || null;
+    if (body.notes !== undefined) next.notes = body.notes ?? null;
+    if (draft) {
+      if ("effective_from" in body) next.effective_from = body.effective_from ?? null;
+      if ("effective_to" in body) next.effective_to = body.effective_to ?? null;
+      checkSpecDates(next.effective_from, next.effective_to);
+      if (body.parameters != null) next.parameters = toParameters(s.id, body.parameters);
+    }
+    let previous: SpecRevision | undefined;
+    if (body.status === "active") {
+      if (!draft) throw conflict("spec_frozen", "Only a draft can be put in force.");
+      if (!next.effective_from) throw fieldError("effective_from", "effective_from_required", "effective_from_required");
+      if (!next.parameters.length) throw conflict("spec_empty", "Add at least one parameter before putting it in force.");
+      previous = state.specs.find((x) => x.product_id === id && x.grade.toLowerCase() === s.grade.toLowerCase() && x.status === "active" && !x.archived_at && x.id !== s.id);
+      if (previous?.effective_from && previous.effective_from >= next.effective_from) throw conflict("spec_dates_overlap", "It has to start after the one in force.");
+      next.status = "active";
+      next.status_label = STATUS_LABELS.active;
+      next.activated_at = nowIso();
+    }
+    next.version = s.version + 1;
+    next.updated_at = nowIso();
+    state.specs = state.specs.map((x) => {
+      if (x.id === s.id) return next;
+      if (previous && x.id === previous.id) return { ...x, status: "superseded", status_label: STATUS_LABELS.superseded, effective_to: addDays(next.effective_from!, -1), version: x.version + 1, updated_at: nowIso() };
+      return x;
+    });
     changed();
-    return mockResponse(next);
+    return mockResponse(structuredClone(next));
   },
 
-  // MOCK: DELETE /products/{product_id}/specs/{spec_id} not in openapi.json
   async deleteSpec(id, specId, version) {
     requireWritable(id);
-    const s = state.specs.find((x) => x.id === specId && x.product_id === id);
-    if (!s) throw notFound("Specification");
+    const s = requireSpec(id, specId);
+    if (s.archived_at) throw conflict("subject_archived", "This revision is archived already.");
     checkVersion(s.version, version);
-    state.specs = state.specs.filter((x) => x.id !== specId);
+    state.specs = state.specs.map((x) => (x.id === specId ? { ...x, archived_at: nowIso(), version: x.version + 1, updated_at: nowIso() } : x));
     changed();
     await mockResponse(null);
   },
 
-  // MOCK: GET /products/{product_id}/suppliers not in openapi.json
-  async suppliers(id) {
+  async suppliers(id, q = {}) {
     requirePermission("master:read");
     requireProduct(id);
-    const costs = mockCan("finance:read") || mockCan("trade:write");
-    return mockResponse(state.suppliers.filter((s) => s.product_id === id).map((s) => (costs ? s : { ...s, last_price: null })).sort((a, b) => Number(b.preferred) - Number(a.preferred) || a.supplier_name.localeCompare(b.supplier_name)));
+    if (q.include_archived) requirePermission("records:archived");
+    const costs = costsVisible();
+    const rows = state.suppliers
+      .filter((s) => s.product_id === id)
+      .filter((s) => q.include_archived || !s.archived_at)
+      .filter((s) => !q.approval_status || s.approval_status === q.approval_status)
+      .map((s) => (costs ? s : hideCosts(s)))
+      .sort((a, b) => Number(b.preferred) - Number(a.preferred) || a.supplier_name.localeCompare(b.supplier_name));
+    return mockResponse(pageOf(rows, q.cursor, q.limit));
   },
 
-  // MOCK: POST /products/{product_id}/suppliers not in openapi.json
   async addSupplier(id, body) {
     const p = requireWritable(id);
     const party = partyById(body.supplier_id);
     if (!party || !partyHasRole(party, "supplier")) throw fieldError("supplier_id", "supplier_unknown", "supplier_unknown");
-    if (state.suppliers.some((s) => s.product_id === id && s.supplier_id === body.supplier_id)) throw conflict("supplier_duplicate", "This supplier is already approved for the product.");
+    if (state.suppliers.some((s) => s.product_id === id && s.supplier_id === body.supplier_id && !s.archived_at)) throw conflict("supplier_duplicate", "This supplier is already approved for the product.");
     checkSupplier(body);
+    const status: SupplierApproval = body.approval_status ?? "pending";
+    if (body.preferred && !isApproved(status)) throw conflict("preferred_not_approved", "The preferred supplier has to be approved.");
+    const price = str(body.last_price);
+    const moq = str(body.moq);
     const link: ProductSupplier = {
       id: newId(K.supplier),
       product_id: id,
       supplier_id: party.id,
       supplier_name: party.name,
-      supplier_country: party.country,
-      last_price: str(body.last_price),
-      currency: body.currency ?? null,
-      lead_time_days: body.lead_time_days ?? null,
-      moq: str(body.moq),
-      unit: p.unit,
+      supplier_archived: false,
+      supplier_product_code: body.supplier_product_code ?? null,
+      supplier_product_name: body.supplier_product_name ?? null,
+      approval_status: status,
+      approval_label: APPROVAL_LABELS[status],
+      approved_on: isApproved(status) ? (body.approved_on ?? todayIso()) : (body.approved_on ?? null),
+      approved_by: null,
       preferred: !!body.preferred,
-      approved_on: body.approved_on ?? todayIso(),
+      lead_time_days: body.lead_time_days ?? null,
+      moq,
+      moq_unit: moq ? (body.moq_unit ?? p.unit) : null,
+      last_price: price,
+      last_price_currency: price ? (body.last_price_currency ?? null) : null,
+      last_price_unit: price ? (body.last_price_unit ?? p.unit) : null,
+      last_price_on: price ? (body.last_price_on ?? todayIso()) : null,
+      last_price_source: price ? "manual" : null,
+      last_purchase_order_id: null,
+      last_purchase_order_ref: null,
+      costs_visible: true,
       notes: body.notes ?? null,
       version: 1,
+      archived_at: null,
+      created_at: nowIso(),
       updated_at: nowIso(),
     };
     if (link.preferred) state.suppliers = state.suppliers.map((s) => (s.product_id === id ? { ...s, preferred: false } : s));
     state.suppliers.push(link);
     changed();
-    return mockResponse(link);
+    return mockResponse(structuredClone(link));
   },
 
-  // MOCK: PATCH /products/{product_id}/suppliers/{link_id} not in openapi.json
   async updateSupplier(id, linkId, body, version) {
-    requireWritable(id);
-    const s = state.suppliers.find((x) => x.id === linkId && x.product_id === id);
-    if (!s) throw notFound("Approved supplier");
+    const p = requireWritable(id);
+    const s = requireSupplier(id, linkId);
     checkVersion(s.version, version);
     checkSupplier(body);
-    const next: ProductSupplier = { ...s, ...body, supplier_id: s.supplier_id, last_price: "last_price" in body ? str(body.last_price) : s.last_price, moq: "moq" in body ? str(body.moq) : s.moq, version: s.version + 1, updated_at: nowIso() } as ProductSupplier;
+    const next: ProductSupplier = { ...s };
+    if (body.supplier_product_code !== undefined) next.supplier_product_code = body.supplier_product_code;
+    if (body.supplier_product_name !== undefined) next.supplier_product_name = body.supplier_product_name;
+    if (body.lead_time_days !== undefined) next.lead_time_days = body.lead_time_days;
+    if (body.notes !== undefined) next.notes = body.notes;
+    if ("moq" in body) {
+      next.moq = str(body.moq);
+      next.moq_unit = next.moq ? (body.moq_unit ?? s.moq_unit ?? p.unit) : null;
+    } else if (body.moq_unit !== undefined) next.moq_unit = body.moq_unit;
+    if ("last_price" in body) {
+      const price = str(body.last_price);
+      next.last_price = price;
+      next.last_price_currency = price ? (body.last_price_currency ?? s.last_price_currency) : null;
+      next.last_price_unit = price ? (body.last_price_unit ?? s.last_price_unit ?? p.unit) : null;
+      next.last_price_on = price ? (body.last_price_on ?? todayIso()) : null;
+      next.last_price_source = price ? "manual" : null;
+      if (price && !next.last_price_currency) throw fieldError("last_price_currency", "currency_required", "currency_required");
+    }
+    if (body.approval_status) {
+      next.approval_status = body.approval_status;
+      next.approval_label = APPROVAL_LABELS[body.approval_status];
+      if (isApproved(body.approval_status) && !s.approved_on) next.approved_on = body.approved_on ?? todayIso();
+      if (!isApproved(body.approval_status)) next.preferred = false;
+    }
+    if (body.approved_on !== undefined && body.approved_on !== null) next.approved_on = body.approved_on;
+    if (body.preferred !== undefined && body.preferred !== null) {
+      if (body.preferred && !isApproved(next.approval_status)) throw conflict("preferred_not_approved", "The preferred supplier has to be approved.");
+      next.preferred = body.preferred;
+    }
+    next.version = s.version + 1;
+    next.updated_at = nowIso();
     if (next.preferred) state.suppliers = state.suppliers.map((x) => (x.product_id === id && x.id !== linkId ? { ...x, preferred: false } : x));
     state.suppliers = state.suppliers.map((x) => (x.id === linkId ? next : x));
     changed();
-    return mockResponse(next);
+    return mockResponse(structuredClone(costsVisible() ? next : hideCosts(next)));
   },
 
-  // MOCK: DELETE /products/{product_id}/suppliers/{link_id} not in openapi.json
   async removeSupplier(id, linkId, version) {
     requireWritable(id);
-    const s = state.suppliers.find((x) => x.id === linkId && x.product_id === id);
-    if (!s) throw notFound("Approved supplier");
+    const s = requireSupplier(id, linkId);
     checkVersion(s.version, version);
-    state.suppliers = state.suppliers.filter((x) => x.id !== linkId);
+    state.suppliers = state.suppliers.map((x) => (x.id === linkId ? { ...x, archived_at: nowIso(), preferred: false, version: x.version + 1, updated_at: nowIso() } : x));
     changed();
     await mockResponse(null);
   },
+
+  // Bill of materials (mock-bom.ts); thin wrappers keep the import cycle with mock-bom call-time only.
+  bom: (id, signal) => mockBomApi.bom(id, signal),
+  saveBom: (id, body, revision) => mockBomApi.saveBom(id, body, revision),
+  retireBom: (id, revision) => mockBomApi.retireBom(id, revision),
+  bomRevisions: (id, signal) => mockBomApi.bomRevisions(id, signal),
 };
 
 function pickPacking(p: PackingRead): Record<string, unknown> {
   return Object.fromEntries(PACKING_FIELDS.map((k) => [k, p[k]]));
 }
 
-function checkSpec(s: { parameter?: string; min_value?: string | null; max_value?: string | null; text_limit?: string | null }) {
-  if (!s.parameter?.trim()) throw fieldError("parameter", "parameter_required", "parameter_required");
-  const min = s.min_value ? tryDec(s.min_value) : null;
-  const max = s.max_value ? tryDec(s.max_value) : null;
-  if (s.min_value && !min) throw fieldError("min_value", "number_invalid", "number_invalid");
-  if (s.max_value && !max) throw fieldError("max_value", "number_invalid", "number_invalid");
-  if (min && max && cmp(min, max) > 0) throw fieldError("max_value", "limits_order", "limits_order");
-  if (!min && !max && !s.text_limit?.trim()) throw fieldError("min_value", "limit_required", "limit_required");
+const STATUS_LABELS = { draft: "Draft", active: "Active", superseded: "Superseded" } as const;
+const APPROVAL_LABELS: Record<SupplierApproval, string> = { pending: "Pending approval", approved: "Approved", conditional: "Approved with conditions", suspended: "Suspended", rejected: "Rejected" };
+const isApproved = (s: SupplierApproval) => s === "approved" || s === "conditional";
+
+function costsVisible(): boolean {
+  return mockCan("finance:read") || mockCan("trade:write");
 }
 
-function checkSupplier(b: { last_price?: string | null; currency?: string | null; lead_time_days?: number | null; moq?: string | null }) {
-  if (b.last_price && (!tryDec(b.last_price) || b.last_price.trim().startsWith("-"))) throw fieldError("last_price", "price_invalid", "price_invalid");
-  if (b.last_price && !b.currency) throw fieldError("currency", "currency_required", "currency_required");
+/** A role that can't see costs gets the price fields empty and `costs_visible: false`. */
+function hideCosts(s: ProductSupplier): ProductSupplier {
+  return { ...s, costs_visible: false, last_price: null, last_price_currency: null, last_price_unit: null, last_price_on: null, last_price_source: null, last_purchase_order_id: null, last_purchase_order_ref: null };
+}
+
+function requireSpec(productId: string, specId: string): SpecRevision {
+  const s = state.specs.find((x) => x.id === specId && x.product_id === productId);
+  if (!s) throw notFound("Specification");
+  return s;
+}
+
+function requireSupplier(productId: string, linkId: string): ProductSupplier {
+  const s = state.suppliers.find((x) => x.id === linkId && x.product_id === productId);
+  if (!s) throw notFound("Approved supplier");
+  if (s.archived_at) throw conflict("subject_archived", "This supplier link is archived.");
+  return s;
+}
+
+function checkSpecDates(from?: string | null, to?: string | null) {
+  if (from && to && to < from) throw fieldError("effective_to", "dates_order", "dates_order");
+}
+
+/** Parameters as the backend stores them: unique names, ordered, limits as decimal strings, max not below min. */
+function toParameters(specId: string, input: readonly (SpecParameterIn | SpecParameter)[]): SpecParameter[] {
+  const seen = new Set<string>();
+  return input.map((x, i) => {
+    const name = x.name.trim();
+    if (!name) throw fieldError(["parameters", i, "name"], "parameter_required", "parameter_required");
+    const key = name.toLowerCase().replace(/\s+/g, " ");
+    if (seen.has(key)) throw conflict("parameter_duplicate", `${name} is listed twice.`);
+    seen.add(key);
+    const min = x.min_value === undefined || x.min_value === null || x.min_value === "" ? null : tryDec(String(x.min_value));
+    const max = x.max_value === undefined || x.max_value === null || x.max_value === "" ? null : tryDec(String(x.max_value));
+    if ((x.min_value && !min) || (x.max_value && !max)) throw fieldError(["parameters", i, x.min_value && !min ? "min_value" : "max_value"], "number_invalid", "number_invalid");
+    if (min && max && cmp(min, max) > 0) throw fieldError(["parameters", i, "max_value"], "limits_order", "limits_order");
+    return {
+      id: newId(K.spec),
+      position: i + 1,
+      name,
+      method: x.method?.trim() || null,
+      kind: x.kind ?? "numeric",
+      unit: x.unit?.trim() || null,
+      min_value: min ? toPlain(min) : null,
+      max_value: max ? toPlain(max) : null,
+      min_inclusive: x.min_inclusive ?? true,
+      max_inclusive: x.max_inclusive ?? true,
+      target_value: str(x.target_value),
+      typical_value: str(x.typical_value),
+      round_to: x.round_to ?? null,
+      accepted_values: [...(x.accepted_values ?? [])],
+      required: x.required ?? true,
+      notes: x.notes ?? null,
+      specification: specId,
+    };
+  });
+}
+
+function checkSupplier(b: { last_price?: string | number | null; last_price_currency?: string | null; lead_time_days?: number | null; moq?: string | number | null }) {
+  if (b.last_price !== undefined && b.last_price !== null && b.last_price !== "" && !costsVisible()) throw forbidden("Your role can't set prices.", "costs_hidden");
+  const price = b.last_price === undefined || b.last_price === null ? null : String(b.last_price);
+  if (price && (!tryDec(price) || price.trim().startsWith("-"))) throw fieldError("last_price", "price_invalid", "price_invalid");
+  if (price && "last_price_currency" in b && !b.last_price_currency) throw fieldError("last_price_currency", "currency_required", "currency_required");
   if (b.lead_time_days !== undefined && b.lead_time_days !== null && (!Number.isInteger(b.lead_time_days) || b.lead_time_days < 0)) throw fieldError("lead_time_days", "count_positive", "count_positive");
-  if (b.moq && (!tryDec(b.moq) || b.moq.trim().startsWith("-"))) throw fieldError("moq", "number_invalid", "number_invalid");
+  const moq = b.moq === undefined || b.moq === null ? null : String(b.moq);
+  if (moq && (!tryDec(moq) || moq.trim().startsWith("-"))) throw fieldError("moq", "number_invalid", "number_invalid");
 }

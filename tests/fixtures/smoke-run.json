@@ -1,0 +1,9 @@
+[
+  { "route": "/", "url": "/", "status": 200, "errText": null, "navErr": null, "failing": [{ "method": "GET", "url": "/api/v1/me/nav-counts", "status": 404 }] },
+  { "route": "/ai/accuracy", "url": "/ai/accuracy", "status": 200, "errText": null, "navErr": null, "failing": [{ "method": "GET", "url": "/api/v1/ai/accuracy?window=30", "status": 404 }] },
+  { "route": "/calendar", "url": "/calendar", "status": 200, "errText": "Couldn’t load this", "navErr": null, "failing": [{ "method": "GET", "url": "/api/v1/calendar", "status": 404 }] },
+  { "route": "/shipments/[id]", "url": "/shipments/01a2315c-d594-77c2-8a25-b9f3724b3494", "status": 200, "errText": null, "navErr": null, "failing": [{ "method": "GET", "url": "/api/v1/shipments/01a2315c-d594-77c2-8a25-b9f3724b3494/trips", "status": 404 }] },
+  { "route": "/reports", "url": "/reports", "status": 200, "errText": null, "navErr": null, "failing": [{ "method": "GET", "url": "/api/v1/reports", "status": 404 }] },
+  { "route": "/orders", "url": "/orders", "status": 200, "errText": null, "navErr": null, "failing": [] },
+  { "route": "/customs/[id]", "url": null, "skipped": "no sample" }
+]

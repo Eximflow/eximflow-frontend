@@ -1,14 +1,10 @@
 /**
  * Reports domain types (screen group O: RPT-01…RPT-15).
  *
- * The backend's report endpoints are planned in API_PLAN §14 (`GET /reports`, `GET /reports/{key}`,
- * `/report-schedules` CRUD) but are not in openapi.json yet, so the contract for them is written here, shaped
- * like the rest of the API (cursor pages, `version` + ETag, `archived_at`, Money as decimal string + ISO code).
- * Everything that *is* in the contract comes from the generated schema: saved views (`SavedViewRead`), export
- * jobs (`ExportRead`), receivables ageing (`AgeingReport`), permissions, packs.
- *
- * When the backend publishes these schemas, replace the hand-written types below with `Schema<"…">` aliases
- * (the names are chosen to match: `ReportDefinitionRead`, `ReportResultRead`, `ReportScheduleRead`, …).
+ * Report schedules (`ReportScheduleRead`, `ScheduleRunRead`, …) come from the generated schema. Where the
+ * contract is not there yet, the contract is written here, shaped like the rest of the API (cursor pages,
+ * `version` + ETag, `archived_at`, Money as decimal string + ISO code); the generated schema also supplies saved
+ * views (`SavedViewRead`), export jobs (`ExportRead`), receivables ageing (`AgeingReport`), permissions, packs.
  */
 import type { Money, Quantity, Tone } from "@/lib/api/core/types";
 import type { Schema } from "@/lib/api/core/typed";
@@ -88,6 +84,8 @@ export interface ReportColumn {
   options?: string[];
   /** Pinned at the start of the table (the reference column). */
   pinned?: boolean;
+  /** For `status` columns from the server: code → the server's label (used when there is no translation). */
+  option_labels?: Record<string, string>;
 }
 
 export type FilterType = "date_range" | "enum" | "party" | "person" | "country" | "currency" | "port" | "text" | "boolean" | "number_range";
@@ -105,6 +103,8 @@ export interface ReportFilterDef {
   pack_term?: PackTerm | null;
   /** Text filters: substring (default) or starts-with (codes such as HS). */
   match?: "contains" | "prefix";
+  /** For `enum` filters from the server: code → the server's label. */
+  option_labels?: Record<string, string>;
 }
 
 export interface GroupOption {
@@ -145,6 +145,8 @@ export interface ReportDefinition {
   default_sort: string;
   /** Required to run it at all (403 otherwise). */
   requires: Permission[];
+  /** When set, any one of these opens the report instead of all of `requires` (the P1 money reports: trade:read or finance:read). */
+  requires_any?: Permission[];
   /** Only for workspaces with one of these packs enabled (realisation, incentives, licences); null = every pack. */
   packs: string[] | null;
   chart: ReportChartSpec | null;
@@ -167,7 +169,8 @@ export interface ReportCatalogueEntry extends ReportDefinition {
 export interface ReportCatalogue {
   items: ReportCatalogueEntry[];
   base_currency: string;
-  home_pack: string;
+  home_pack: string | null;
+  time_zone?: string;
 }
 
 /* ------------------------------------------------------------------ running a report */
@@ -184,6 +187,8 @@ export interface ReportQuery {
   q?: string | null;
   /** FX rate source used for base-currency columns (ageing and every `money_base` column). */
   rate_source?: Schema<"FxRateSource"> | null;
+  /** Every group's subtotals and the totals, no rows (charts). Needs `group_by`. */
+  groups_only?: boolean;
   cursor?: string | null;
   limit?: number | null;
 }
@@ -267,6 +272,8 @@ export interface ReportResult {
   /** Rates used for base-currency columns, and currencies with no rate (their base amounts are null). */
   rates: FxRateUsed[];
   missing_rates: string[];
+  /** Server notes about the figures (for example why base amounts are blank). */
+  notes?: string[];
 }
 
 /* ------------------------------------------------------------------ saved views */
@@ -310,8 +317,11 @@ export interface ReportExportRequest {
   saved_view_id?: string | null;
 }
 
-/** An export job (`ExportRead`) for a report: `resource` is `report:<key>` and PDF is allowed. */
-export type ReportExportJob = Omit<Schema<"ExportRead">, "resource" | "format"> & {
+/**
+ * An export job (`ExportRead`) for a report: `resource` is `report:<key>` and PDF is allowed. `report` is this
+ * catalogue's key (the contract's `ReportKey` names fewer reports, some differently).
+ */
+export type ReportExportJob = Omit<Schema<"ExportRead">, "resource" | "format" | "report"> & {
   resource: string;
   report: ReportKey;
   format: ReportExportFormat;
@@ -319,56 +329,28 @@ export type ReportExportJob = Omit<Schema<"ExportRead">, "resource" | "format"> 
 
 /* ------------------------------------------------------------------ schedules (RPT-15) */
 
-export type ScheduleFrequency = "daily" | "weekly" | "monthly";
-export type ScheduleStatus = "pending_approval" | "active" | "paused" | "rejected";
+export type ScheduleFrequency = Schema<"ScheduleFrequency">;
+export type ScheduleStatus = Schema<"ScheduleStatus">;
+export type ScheduleRunStatus = Schema<"ScheduleRunStatus">;
 
+/** What a schedule sends. The report key is this catalogue's (the adapter maps it to and from the backend's). */
 export type ScheduleTarget = { kind: "report"; report_key: ReportKey; saved_view_id?: string | null } | { kind: "dashboard"; dashboard_id: string };
 
-/** A recipient: a workspace member (by id) or an email address. Emails outside the workspace are external. */
-export interface ScheduleRecipient {
+/** A recipient as the server reports it: `external` is always set. */
+export type ScheduleRecipientRead = Schema<"ScheduleRecipientRead">;
+
+/** A recipient: a workspace member (by id) or an email address. `external` is set by the server (not an active member: the schedule needs an approval). */
+export type ScheduleRecipient = Omit<Schema<"ScheduleRecipientRead">, "external" | "name" | "user_id"> & {
   user_id?: string | null;
-  email: string;
   name?: string | null;
-  /** Set by the server: not a member of this workspace (the schedule then needs an approval). */
   external?: boolean;
-}
+};
 
-export interface ScheduleCadence {
-  frequency: ScheduleFrequency;
-  /** ISO weekdays 1 (Mon) … 7 (Sun); weekly only. */
-  weekdays?: number[] | null;
-  /** 1–28, or -1 for the last day of the month; monthly only. */
-  day_of_month?: number | null;
-  /** Local time "HH:MM" (24 h) in `timezone`. */
-  time: string;
-  /** IANA zone the time is in (defaults to the creator's zone). */
-  timezone: string;
-}
+/** When it sends (`ScheduleCadenceRead`): `time` is "HH:MM" (24 h) in `timezone`; weekdays are ISO 1 (Mon) to 7; the day of month is 1-28, or -1 for the last day. */
+export type ScheduleCadence = Schema<"ScheduleCadenceRead">;
 
-export interface ReportSchedule {
-  id: string;
-  name: string;
-  target: ScheduleTarget;
-  cadence: ScheduleCadence;
-  format: ReportExportFormat;
-  recipients: ScheduleRecipient[];
-  subject: string | null;
-  message: string | null;
-  /** Skip the email when the report has no rows. */
-  skip_if_empty: boolean;
-  status: ScheduleStatus;
-  /** The approval created for external recipients (status `pending_approval`). */
-  approval_id: string | null;
-  rejection_reason: string | null;
-  next_run_at: string | null;
-  last_run_at: string | null;
-  last_run_status: ScheduleRunStatus | null;
-  created_by: string;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-  version: number;
-}
+/** A schedule (`ReportScheduleRead`) with the target and format typed for this catalogue. `approval_id` is the approval created for outside recipients. */
+export type ReportSchedule = Omit<Schema<"ReportScheduleRead">, "target" | "format"> & { target: ScheduleTarget; format: ReportExportFormat };
 
 export interface ReportScheduleCreate {
   name: string;
@@ -383,20 +365,8 @@ export interface ReportScheduleCreate {
 
 export type ReportScheduleUpdate = Partial<ReportScheduleCreate>;
 
-export type ScheduleRunStatus = "sent" | "skipped_empty" | "failed";
-
-export interface ScheduleRun {
-  id: string;
-  schedule_id: string;
-  ran_at: string;
-  status: ScheduleRunStatus;
-  recipient_count: number;
-  row_count: number | null;
-  file_name: string | null;
-  error: string | null;
-  /** "schedule" or a person's "Send now". */
-  trigger: "schedule" | "manual";
-}
+/** One run (`ScheduleRunRead`): `error` is a code the screen words (`creator_no_access`, `external_not_sent`, …). */
+export type ScheduleRun = Schema<"ScheduleRunRead">;
 
 export interface ScheduleListQuery {
   report_key?: ReportKey | null;
@@ -409,69 +379,55 @@ export interface ScheduleListQuery {
 
 /* ------------------------------------------------------------------ dashboards */
 
-export type WidgetKind = "kpi" | "chart" | "table";
-export type WidgetSize = "s" | "m" | "l";
+export type WidgetKind = Schema<"WidgetKind">;
+export type WidgetSize = Schema<"WidgetSize">;
 
-export interface DashboardWidget {
-  id: string;
-  kind: WidgetKind;
-  title: string | null;
+/**
+ * A widget, from the generated `WidgetRead` with the frontend's own report keys and filter values (the HTTP
+ * adapter maps backend report keys both ways). `unavailable: true` means the caller's role can't see its data.
+ */
+export type DashboardWidget = Omit<Schema<"WidgetRead">, "report_key" | "filters" | "unavailable"> & {
   report_key: ReportKey;
-  saved_view_id: string | null;
   /** Filters on top of the view's (e.g. this quarter). */
   filters: Record<string, FilterValue>;
-  /** KPI and chart: the numeric column. */
-  measure: string | null;
-  /** Chart and table: the group-by key. */
-  group_by: string | null;
-  chart_kind: ChartKind | null;
-  /** KPI: compare with the previous period of the date filter. */
-  compare: "previous_period" | null;
-  size: WidgetSize;
-}
+  unavailable?: boolean;
+};
 
-export interface Dashboard {
-  id: string;
-  name: string;
-  description: string | null;
-  scope: Schema<"SavedViewScope">;
-  owner_user_id: string | null;
-  /** The team's default dashboard (Reports opens on it). One per workspace. */
-  is_default: boolean;
-  widgets: DashboardWidget[];
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-  version: number;
-}
+/** The generated `DashboardRead` with frontend widgets. */
+export type Dashboard = Omit<Schema<"DashboardRead">, "widgets"> & { widgets: DashboardWidget[] };
 
-export interface DashboardCreate {
-  name: string;
-  description?: string | null;
-  scope?: Schema<"SavedViewScope">;
-  widgets?: Omit<DashboardWidget, "id">[] | DashboardWidget[];
-  is_default?: boolean;
-}
+/** The generated `DashboardCreate` with optional defaults and frontend widgets (ids are kept on update only). */
+export type DashboardCreate = { name: string } & Partial<Pick<Schema<"DashboardCreate">, "description" | "scope" | "is_default">> & {
+    widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
+  };
 
-export interface DashboardUpdate {
+export type DashboardUpdate = Partial<Pick<NonNullable<Schema<"DashboardUpdate">>, "description">> & {
   name?: string;
-  description?: string | null;
-  widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
   is_default?: boolean;
-}
+  widgets?: (DashboardWidget | Omit<DashboardWidget, "id">)[];
+};
 
 /* ------------------------------------------------------------------ AI twin */
 
-/** "Ask in words": the AI turns a question into a report query the person can run, edit or save. */
+export type ReportAskStatus = Schema<"ReportQuestionStatus">; // "answered" | "unsupported" | "failed"
+
+/** "Ask in words": the AI turns a question into a report query the person can open and edit. */
 export interface ReportAskResult {
+  id: string;
   question: string;
-  report_key: ReportKey;
+  status: ReportAskStatus;
+  /** Frontend key; null unless answered. */
+  report_key: ReportKey | null;
+  title: string | null;
+  /** Frontend-shaped: q and rate_source lifted out of filters. */
   query: Omit<ReportQuery, "cursor" | "limit">;
   /** One sentence on how the question was read ("Receivables ageing, buyers in Germany, 60+ days"). */
   explanation: string;
   confidence: number;
-  /** Other readings when unsure. */
-  alternatives: { report_key: ReportKey; explanation: string }[];
+  /** Other readings when unsure (up to 3). */
+  alternatives: { report_key: ReportKey; title: string; explanation: string }[];
+  /** Parts of the question the report can't apply (a filter key, "group_by" or "sort"). */
+  dropped: { key: string; reason: string }[];
 }
 
 export interface ReportHighlight {

@@ -1,18 +1,27 @@
 import { defineMockOp } from "@/lib/api/core/ops";
 import { act, audit, checkIfMatch, checkIncludeArchived, diffOf, invalidField, mockHome, mockTable, mockUuid, nowIso, pageOf, problem, requirePermission, respond, todayIso } from "@/lib/api/setup/mock-kit";
+import { ENTITY_IN } from "@/lib/api/entities/fixtures";
+import { entitiesTable } from "@/lib/api/entities/mock";
 import { mockRegistrationTypes } from "@/lib/api/me/packs-fixtures";
 import type { RegistrationsApi } from "./api";
 import { REGISTRATION_TYPES, registrationFixtures } from "./fixtures";
 import { checkRegistrationNumber, packFor, registrationStatus, type Registration, type RegistrationType } from "./logic";
 
 type Row = Omit<Registration, "status" | "days_to_expiry">;
-export const registrationsTable = mockTable<Row>(registrationFixtures, "Registration");
+export const registrationsTable = mockTable<Row>(() => registrationFixtures().map((r) => ({ ...r, entity_id: r.entity_id ?? ENTITY_IN })), "Registration");
 const SUBJECT = "company_registration";
+
+// BEGIN #227 REX (synthetic type: the backend's pack lists it for India once its registration-type change merges)
+const REX_TYPE: RegistrationType = { code: "REX", name: "Registered Exporter (REX) number", hint: "IN followed by letters and digits, as issued by the Export Inspection Council", expires: false, multiple: false, on_trade_documents: true };
+/** The backend validates a REX number itself (IN prefix); the mock answers like it so the number field shows the 422. */
+const REX_PATTERN = /^IN[0-9A-Z]{8,30}$/;
+// END #227 REX
 
 /** Our detailed pack types; for packs we don't detail, F0 core's pack fixtures (same as the shell shows). */
 function typesOf(country: string): RegistrationType[] {
   const pack = packFor(country);
-  return pack !== "_global" ? REGISTRATION_TYPES[pack] : mockRegistrationTypes(country.toUpperCase());
+  const list = pack !== "_global" ? REGISTRATION_TYPES[pack] : mockRegistrationTypes(country.toUpperCase());
+  return pack === "IN" && !list.some((x) => x.code === REX_TYPE.code) ? [...list, REX_TYPE] : list;
 }
 
 function typeOf(country: string, code: string): RegistrationType {
@@ -29,13 +38,18 @@ function read(row: Row, warning: string | null = null): Registration {
 }
 
 function validated(country: string, type: RegistrationType, raw: string): { value: string; warning: string | null } {
+  if (type.code === REX_TYPE.code) {
+    const value = raw.trim().replace(/\s+/g, "").toUpperCase();
+    if (!REX_PATTERN.test(value)) throw invalidField("number", "A REX number starts with IN, then letters and digits.", "registration_invalid");
+    return { value, warning: null };
+  }
   const r = checkRegistrationNumber(country, type.code, raw);
   if (!r.ok) throw invalidField("number", r.message, "registration_invalid");
   return { value: r.value, warning: r.warning ?? null };
 }
 
-function checkUnique(country: string, type: RegistrationType, number: string, exclude: string | null) {
-  const live = registrationsTable.all().filter((r) => !r.archived_at && r.country === country && r.type_code === type.code && r.id !== exclude);
+function checkUnique(country: string, type: RegistrationType, number: string, exclude: string | null, entityId: string | null = null) {
+  const live = registrationsTable.all().filter((r) => !r.archived_at && r.country === country && r.type_code === type.code && r.id !== exclude && (r.entity_id ?? null) === entityId);
   if (live.some((r) => r.number === number)) throw problem(409, `This ${type.name} is already recorded.`, { code: "registration_duplicate" });
   if (live.length && !type.multiple && exclude === null) {
     throw problem(409, `Only one live ${type.name} can be recorded. Archive the old one first.`, { code: "registration_single", details: { existing_id: live[0].id } });
@@ -54,6 +68,7 @@ export const registrationsMock: RegistrationsApi = {
       .filter((r) => query.include_archived || !r.archived_at)
       .filter((r) => !query.type_code || r.type_code === query.type_code.toUpperCase())
       .filter((r) => !query.country || r.country === query.country.toUpperCase())
+      .filter((r) => !query.entity_id || r.entity_id === query.entity_id)
       .map((r) => read(r))
       .filter((r) => query.expiring_within_days == null || (r.days_to_expiry !== null && r.days_to_expiry !== undefined && r.days_to_expiry <= query.expiring_within_days))
       .sort((a, b) => a.country.localeCompare(b.country) || a.type_code.localeCompare(b.type_code) || a.number.localeCompare(b.number));
@@ -70,10 +85,13 @@ export const registrationsMock: RegistrationsApi = {
       const { value, warning } = validated(country, type, body.number);
       if (type.expires && !body.valid_to) throw invalidField("valid_to", `${type.name} expires: add its expiry date.`, "registration_expiry_required");
       if (body.valid_from && body.valid_to && body.valid_to < body.valid_from) throw invalidField("valid_to", "The expiry date can't be before the start date.", "registration_dates");
-      checkUnique(country, type, value, null);
+      // an omitted entity means the default legal entity, as on the backend
+      const entityId = body.entity_id ?? entitiesTable.all().find((e) => e.is_default && !e.archived_at)?.id ?? null;
+      checkUnique(country, type, value, null, entityId);
       const now = nowIso();
       const row: Row = {
         id: mockUuid(),
+        entity_id: entityId,
         country,
         type_code: type.code,
         type_name: type.name,
@@ -85,6 +103,7 @@ export const registrationsMock: RegistrationsApi = {
         document_id: body.document_id ?? null,
         notes: body.notes ?? null,
         print_on_documents: body.print_on_documents ?? type.on_trade_documents,
+        is_primary: body.is_primary ?? false,
         archived_at: null,
         warning: null,
         created_at: now,
@@ -108,7 +127,7 @@ export const registrationsMock: RegistrationsApi = {
         const v = validated(row.country, type, changes.number);
         changes.number = v.value;
         warning = v.warning;
-        if (v.value !== row.number) checkUnique(row.country, type, v.value, row.id);
+        if (v.value !== row.number) checkUnique(row.country, type, v.value, row.id, row.entity_id ?? null);
       }
       const validFrom = "valid_from" in changes ? changes.valid_from : row.valid_from;
       const validTo = "valid_to" in changes ? changes.valid_to : row.valid_to;

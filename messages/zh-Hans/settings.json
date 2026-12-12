@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "取消",
+    "save": "保存更改",
+    "saving": "正在保存…",
+    "saved": "已保存",
+    "edit": "编辑",
+    "add": "添加",
+    "archive": "归档",
+    "restore": "恢复",
+    "remove": "删除",
+    "close": "关闭",
+    "back": "返回",
+    "retry": "重试",
+    "copy": "复制",
+    "copied": "已复制",
+    "notStated": "未填写",
+    "comingSoon": "即将推出",
+    "showArchived": "显示已归档",
+    "default": "默认",
+    "makeDefault": "设为默认",
+    "readOnly": "您的角色可以查看此内容，但无法更改。",
+    "readOnlyNamed": "只有{who}可以更改此内容。",
+    "archived": "已归档",
+    "active": "有效",
+    "you": "您",
+    "open": "打开",
+    "more": "更多",
+    "yes": "是",
+    "no": "否",
+    "optional": "可选",
+    "search": "搜索",
+    "discard": "放弃更改",
+    "done": "完成",
+    "archivedToast": "已归档{name}",
+    "restoredToast": "已恢复{name}",
+    "savedToast": "已保存",
+    "createdToast": "已添加{name}"
+  },
+  "groups": {
+    "company": "公司",
+    "people": "人员与权限",
+    "documents": "单证与消息",
+    "money": "资金",
+    "rules": "规则与国家",
+    "data": "数据与连接",
+    "account": "账户"
+  },
+  "sections": {
+    "company": {
+      "label": "公司",
+      "description": "法定名称、地址、徽标、签署人、货币、财年、时区"
+    },
+    "registrations": {
+      "label": "登记备案",
+      "description": "来自您国家规则包的税号和贸易编号，附到期提醒"
+    },
+    "bank-accounts": {
+      "label": "银行账户",
+      "description": "接收付款并印在形式发票和发票上的账户"
+    },
+    "locations": {
+      "label": "分支机构与地点",
+      "description": "办公室、工厂和仓库；每个地点的税号"
+    },
+    "entities": {
+      "label": "法人实体",
+      "description": "您所在集团进行贸易所用的公司：资料、编号、集团摘要"
+    },
+    "users": {
+      "label": "用户",
+      "description": "邀请人员、更改角色和审批限额、停用账户"
+    },
+    "roles": {
+      "label": "角色与权限",
+      "description": "每个角色可以查看和执行的内容"
+    },
+    "approval-limits": {
+      "label": "审批限额",
+      "description": "按角色设定的限额、利润率下限、由所有者审批的付款"
+    },
+    "numbering": {
+      "label": "编号规则",
+      "description": "每种单证的编号序列，可按财年重置"
+    },
+    "templates": {
+      "label": "单证模板",
+      "description": "按单证类型和语言设置的信头、版式和措辞"
+    },
+    "message-templates": {
+      "label": "消息模板",
+      "description": "带合并字段的邮件和 WhatsApp 措辞"
+    },
+    "lists": {
+      "label": "付款条件与列表",
+      "description": "付款条件、计量单位、包装类型、自定义港口"
+    },
+    "fx-rates": {
+      "label": "汇率",
+      "description": "按日期和来源设置的汇率；可添加或导入"
+    },
+    "country-packs": {
+      "label": "国家规则包",
+      "description": "您所使用规则的国家及其带日期的参数"
+    },
+    "rule-packs": {
+      "label": "规则包",
+      "description": "每条线路所需的单证；版本；AI 建议"
+    },
+    "integrations": {
+      "label": "集成",
+      "description": "邮件、WhatsApp、Tally 等"
+    },
+    "api-keys": {
+      "label": "API 密钥",
+      "description": "用于您自有系统的密钥：权限范围、轮换和请求记录"
+    },
+    "webhooks": {
+      "label": "Webhook 回调",
+      "description": "将事件发送到您自有系统：订阅、签名密钥、投递记录"
+    },
+    "data": {
+      "label": "导入和导出",
+      "description": "从 Excel 导入数据；查看过往的导入和导出"
+    },
+    "audit": {
+      "label": "审计记录",
+      "description": "每项更改：谁、何时、改了什么"
+    },
+    "security": {
+      "label": "安全",
+      "description": "两步验证、会话、登录方式、数据区域"
+    },
+    "billing": {
+      "label": "用量与额度",
+      "description": "AI 额度、本月用量和申请"
+    },
+    "purchasing": {
+      "label": "采购",
+      "description": "匹配容差、超收和到期提醒"
+    },
+    "holidays": {
+      "label": "工作日与节假日",
+      "description": "各国节假日、您自行添加或移除的日期，以及工作日计算器"
+    }
+  },
+  "home": {
+    "title": "设置",
+    "meta": "工作区设置",
+    "rail": "设置分区",
+    "intro": "影响工作区运行方式的所有内容：公司信息、人员、单证、资金、您开展贸易所遵循的规则，以及您所连接的服务。",
+    "search": "搜索设置",
+    "searchPlaceholder": "搜索设置——试试“GSTIN”或“邀请”",
+    "searchShortcut": "搜索设置",
+    "noMatch": "没有与“{q}”匹配的内容",
+    "noMatchBody": "请尝试其他词语，例如某个编号、单证或人员的名称。",
+    "hints": {
+      "registrations": "{count, plural, other {# 项需要处理}}",
+      "integrationsAttention": "{count, plural, other {# 项需要重新连接}}",
+      "integrationsConnected": "已连接 {count} 项"
+    },
+    "ai": {
+      "title": "AI 功能",
+      "metaOn": "已开启 {count}/{total}",
+      "offBody": "本工作区已关闭 AI。所有工作仍可手动完成；开启某项功能即可让 AI 协助处理。",
+      "manual": "手动：",
+      "toggle": "{name}的 AI",
+      "turnedOn": "{name}已开启",
+      "turnedOff": "{name}已关闭。手动方式仍然可用。",
+      "readOnly": "由所有者和管理员开启或关闭 AI 功能。"
+    }
+  },
+  "delete": {
+    "title": "删除此工作区",
+    "description": "所有内容将在 {days} 天的宽限期后删除。在此期间您可以取消。",
+    "point1": "{days} 天内不会删除任何内容。在此期间所有者可以取消。",
+    "point2": "之后，记录、文件和消息将被永久删除。",
+    "point3": "法律要求我们保留的记录（发票、审计记录）仅保留所需期限，之后删除。",
+    "exportFirst": "如果将来可能需要您的数据，请先下载完整导出文件。",
+    "typeName": "输入工作区名称 {name} 以确认",
+    "confirm": "安排删除",
+    "scheduled": "此工作区将于 {date} 删除（剩余{count, plural, other {# 天}}）。",
+    "running": "此工作区正在删除中。",
+    "cancel": "取消删除",
+    "cancelled": "已取消删除。您的工作区将保留。"
+  },
+  "company": {
+    "intro": "每份单证都会打印的信息：您是谁、在哪里注册、由谁签署，以及货币和时间的计算方式。",
+    "readOnly": "由所有者和管理员更改公司信息。",
+    "identity": "身份信息",
+    "identityMeta": "单证上的名称以及您的经营方式",
+    "editIdentity": "编辑身份信息",
+    "address": "注册地址",
+    "addressMeta": "印在每份单证上",
+    "editAddress": "编辑注册地址",
+    "draftElsewhere": "{fields}：未应用到此处。请打开“{where}”，在那里起草。",
+    "money": "货币与时间",
+    "moneyMeta": "本位币、财年、时区",
+    "editMoney": "编辑货币与时间",
+    "signatories": "签署人",
+    "signatoriesMeta": "签署单证的人员；除非另行选择，否则由默认签署人签署",
+    "editSignatories": "编辑签署人",
+    "signatoriesHelp": "添加所有可签署形式发票、发票和声明的人员。除非有人另行选择，否则使用默认签署人。",
+    "noSignatories": "尚无签署人。在指定签署人之前，无法开具单证。",
+    "addSignatory": "添加签署人",
+    "saveSignatories": "保存签署人",
+    "defaultSignatory": "默认签署人",
+    "removeSignatory": "删除{name}",
+    "thisSignatory": "此签署人",
+    "designationPlaceholder": "董事、出口经理……",
+    "notLinked": "未关联用户",
+    "linkedTo": "用户 {name}",
+    "hasSignature": "已存有签名",
+    "noSignature": "无签名图片",
+    "region": "数据区域",
+    "regionMeta": "您的数据存储的位置。如需迁移，请联系我们。",
+    "createdOn": "工作区创建时间",
+    "slug": "工作区地址",
+    "fyValue": "{month} · 本年度为 {fy}",
+    "fields": {
+      "name": "公司名称",
+      "legalName": "法定名称",
+      "tradeName": "商号",
+      "tradeRoles": "经营方式",
+      "country": "国家/地区",
+      "line1": "街道地址",
+      "line2": "地址第二行",
+      "city": "城市",
+      "region": "州/省/地区",
+      "postalCode": "邮政编码",
+      "baseCurrency": "本位币",
+      "fyStart": "财年起始月份",
+      "timezone": "时区",
+      "locale": "数字和日期格式",
+      "signatoryName": "姓名",
+      "designation": "职务",
+      "linkedMember": "关联用户"
+    },
+    "help": {
+      "name": "人们对您的称呼；显示在应用和邮件中。",
+      "legalName": "须与注册信息完全一致；印在单证上。",
+      "baseCurrency": "报表和审批限额均以此货币计算。",
+      "fyStart": "编号序列在此月份重置，报表也按此年度分组。",
+      "locale": "数字和日期在单证上的显示方式。",
+      "linkedMember": "其签名图片会在其签署时打印。"
+    },
+    "roles": {
+      "exporter": "出口商",
+      "importer": "进口商",
+      "trader": "贸易商"
+    },
+    "roleHelp": {
+      "exporter": "您向境外销售货物。",
+      "importer": "您从境外购买货物。",
+      "trader": "您在境外购买并在境外销售，货物不经过您所在国。"
+    },
+    "months": {
+      "january": "1 月",
+      "february": "2 月",
+      "march": "3 月",
+      "april": "4 月",
+      "may": "5 月",
+      "june": "6 月",
+      "july": "7 月",
+      "august": "8 月",
+      "september": "9 月",
+      "october": "10 月",
+      "november": "11 月",
+      "december": "12 月"
+    },
+    "errors": {
+      "required": "请输入{field}。",
+      "timezone": "{zone}不是我们支持的时区。请从列表中选择。",
+      "tradeRoles": "请至少选择一项：出口商、进口商或贸易商。",
+      "signatoryFields": "每位签署人都需要填写姓名和职务。",
+      "signatoryDefault": "请仅将一位签署人设为默认。"
+    },
+    "gaps": {
+      "title": "开具单证之前",
+      "legal_name": "请填写法定名称",
+      "registered_address": "请填写注册地址",
+      "signatories": "请指定一位签署人",
+      "logo": "请上传您的徽标"
+    },
+    "confirmMoney": {
+      "title": "更改本位币或财年？",
+      "body": "已开具的编号保留其财年标签，金额保留其货币。新的报表、限额和序列将采用新设置。",
+      "confirm": "更改"
+    },
+    "brand": {
+      "title": "徽标和信头",
+      "meta": "印在生成的单证上",
+      "logo": "徽标",
+      "letterhead": "信头",
+      "logoAlt": "公司徽标",
+      "letterheadAlt": "公司信头",
+      "none": "尚未设置",
+      "upload": "上传图片",
+      "replace": "替换图片",
+      "limit": "PNG 或 JPEG，最大 {kb} KB",
+      "tooLarge": "该图片超过 {kb} KB。",
+      "wrongType": "请上传 PNG 或 JPEG 图片。",
+      "logoSaved": "徽标已更新",
+      "letterheadSaved": "信头已更新"
+    }
+  },
+  "registrations": {
+    "intro": "您的单证所需的税号和贸易编号，来自{country}规则包。设有到期日期的编号将在到期前 30 天提醒。",
+    "readOnly": "由所有者和管理员添加和更改登记备案。",
+    "add": "添加登记备案",
+    "addConfirm": "添加登记备案",
+    "fillFromPack": "从国家规则包填入",
+    "editTitle": "编辑{name}",
+    "count": "{count, plural, =0 {暂无登记备案} other {# 项登记备案}}",
+    "attention": "{count, plural, other {# 项登记备案需要处理}}",
+    "renew": "续期",
+    "wholeCompany": "全公司",
+    "noExpiry": "无到期日",
+    "printToggle": "在单证上打印{name}",
+    "willPrint": "{name}将印在单证上",
+    "wontPrint": "{name}将不再印在单证上",
+    "col": {
+      "type": "登记备案",
+      "number": "编号",
+      "scope": "适用范围",
+      "valid": "有效期",
+      "status": "状态",
+      "print": "印在单证上",
+      "entity": "法人实体"
+    },
+    "status": {
+      "active": "有效",
+      "not_yet_valid": "尚未生效",
+      "expired": "已过期{days, plural, =0 {（今天）} other {（# 天前）}}",
+      "expiring": "{days, plural, =0 {今天到期} other {# 天后到期}}"
+    },
+    "fields": {
+      "country": "签发国家/地区",
+      "type": "类型",
+      "number": "编号",
+      "validFrom": "生效日期",
+      "validTo": "到期日",
+      "issuer": "签发机构",
+      "scope": "适用范围",
+      "print": "印在形式发票和发票上",
+      "notes": "备注",
+      "entity": "法人实体"
+    },
+    "help": {
+      "country": "通常为您的所在国；如在境外有分支机构或仓库，可添加其他国家。",
+      "number": "请按证书上的样子填写。空格会被移除。",
+      "scope": "如不适用于全公司，请填写某个港口、分支机构或产品组。",
+      "print": "有效期内，显示在贸易单证的卖方信息栏中。",
+      "entity": "此登记备案所属的公司。"
+    },
+    "placeholders": {
+      "issuer": "DGFT、IRS、FTA……",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "到期日不能早于生效日期。"
+    },
+    "chooseType": "选择类型",
+    "loadingTypes": "正在加载规则包的类型……",
+    "archiveTitle": "归档{name}？",
+    "archiveConfirm": "归档登记备案",
+    "archiveBody": "它将停止印在单证上，并从提醒中移除。已开具的单证将保留该信息。",
+    "packTitle": "{country}登记备案",
+    "packBody": "国家规则包所知的全部编号。请填写您持有的编号；新编号将被添加，已更改的编号将被更新。",
+    "packSave": "保存登记备案",
+    "empty": {
+      "title": "暂无登记备案",
+      "body": "您的国家规则包要求填写 {names} 等编号。请添加它们，以便单证上打印这些编号。",
+      "yourIds": "您的税号和贸易编号"
+    },
+    "addRex": "添加 REX 编号"
+  },
+  "bank": {
+    "intro": "买方付款所用的账户。每种货币有一个默认账户，并印在该货币的形式发票和发票上。",
+    "readOnly": "由财务和所有者添加和更改银行账户。完整账号仅对有权查看的角色显示。",
+    "add": "添加银行账户",
+    "addConfirm": "添加账户",
+    "editTitle": "编辑{name}",
+    "currencyMeta": "{count, plural, other {# 个账户}}",
+    "noDefault": "{currencies} 没有默认账户。在您选定之前，使用这些货币的单证将不显示银行信息。",
+    "nowDefault": "{name}现已成为默认的 {currency} 账户",
+    "makeDefault": "设为 {currency} 的默认账户",
+    "actionsFor": "{name}的操作",
+    "showNumber": "显示完整账号",
+    "hideNumber": "隐藏账号",
+    "maskedHint": "您的角色无法查看",
+    "printsOn": "印在 {currency} 形式发票和发票上",
+    "archiveTitle": "归档{name}？",
+    "archiveConfirm": "归档账户",
+    "archiveBody": "新单证将不再提供此账户。已开具的单证将保留该账户。",
+    "archiveDefault": "这是默认的 {currency} 账户。在您选择另一个默认账户之前，使用 {currency} 的单证将不显示银行信息。",
+    "empty": {
+      "title": "暂无银行账户",
+      "body": "请添加买方付款所用的账户。某货币的第一个账户将自动成为其默认账户。"
+    },
+    "kinds": {
+      "current": "活期",
+      "savings": "储蓄",
+      "foreign_currency": "外币",
+      "eefc": "EEFC（印度）",
+      "other": "其他"
+    },
+    "sections": {
+      "more": "银行地址和中间行"
+    },
+    "fields": {
+      "label": "账户名称",
+      "country": "银行所在国家/地区",
+      "currency": "货币",
+      "bankName": "银行",
+      "holder": "账户持有人",
+      "iban": "IBAN",
+      "accountNumber": "账号",
+      "swift": "SWIFT / BIC",
+      "routing": "路由代码",
+      "adCode": "AD 代码",
+      "kind": "账户类型",
+      "bankAddress": "银行地址",
+      "intermediaryBank": "中间行",
+      "intermediarySwift": "中间行 SWIFT",
+      "isDefault": "该货币的默认账户",
+      "bankParty": "银行（用于催收付款通知）",
+      "bankPartyShort": "付款通知银行"
+    },
+    "placeholders": {
+      "label": "美元收款 – 花旗",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "只有您能看到此名称。",
+      "holder": "须与银行记录完全一致；买方的银行会据此核对。",
+      "iban": "输入时会自动核验（国家、长度、校验位）。",
+      "swift": "8 或 11 个字符；须与银行所在国家一致。",
+      "routing": "印度为 IFSC，美国为 ABA，英国为银行分类代码（sort code）。",
+      "adCode": "您的授权经销商银行为海关提供的代码。",
+      "isDefault": "某货币的第一个账户将自动成为其默认账户。",
+      "bankParty": "出口货款到账却没有付款通知时，EximFlow 会通过此联系人向银行索取付款通知。"
+    },
+    "errors": {
+      "bankParty": "请选择具有“银行”角色的往来单位。"
+    }
+  },
+  "roleNames": {
+    "owner": "所有者",
+    "admin": "管理员",
+    "sales": "销售",
+    "operations": "运营",
+    "purchasing": "采购",
+    "finance": "财务",
+    "viewer": "查看者"
+  },
+  "roleDescriptions": {
+    "owner": "全部权限，包括账单、工作区导出和删除。",
+    "admin": "管理工作区：设置、用户、自动化。不转移资金，也无法查看完整银行账号。",
+    "sales": "询价、报价单、销售订单及相关单证。",
+    "operations": "货运、订舱、单证和海关事务。",
+    "purchasing": "供应商、采购订单以及供应商银行信息（由财务核验）。",
+    "finance": "发票、付款、银行账户、资金审批和银行信息核验。",
+    "viewer": "可阅读其有权查看的全部内容；不做任何更改。"
+  },
+  "perm": {
+    "tenant_read": "查看工作区",
+    "tenant_manage": "管理工作区",
+    "members_manage": "邀请和管理用户",
+    "audit_read": "查看审计记录",
+    "master_read": "查看往来单位和产品",
+    "master_write": "更改往来单位和产品",
+    "trade_read": "查看订单和货运",
+    "trade_write": "更改订单和货运",
+    "documents_write": "创建和更改单证",
+    "approvals_decide": "批准或拒绝操作",
+    "automations_manage": "配置自动化",
+    "finance_read": "查看发票、付款和成本",
+    "finance_write": "记录付款并更改资金设置",
+    "integrations_manage": "连接邮件、WhatsApp 和其他服务",
+    "settings_manage": "更改公司设置",
+    "workspace_data": "导出或删除工作区",
+    "bank_reveal": "查看完整银行账号",
+    "bank_write": "添加和更改往来单位的银行账户",
+    "bank_verify": "核验往来单位的银行账户",
+    "records_archived": "查看和恢复已归档的记录",
+    "documents_finalize": "确认单证定稿"
+  },
+  "permGroups": {
+    "workspace": "工作区",
+    "records": "记录",
+    "documents": "单证",
+    "money": "资金与银行",
+    "ai": "审批与自动化"
+  },
+  "users": {
+    "intro": "工作区中的所有人员，以及其角色允许其执行的操作。AI 的权限从不超过其代表的人员。",
+    "readOnly": "由所有者和管理员邀请人员并更改角色。",
+    "invite": "邀请人员",
+    "inviteTitle": "邀请人员",
+    "inviteBody": "对方将收到一封邮件，其中的链接有效期为 7 天。",
+    "tabs": {
+      "label": "显示",
+      "members": "成员",
+      "invitations": "邀请"
+    },
+    "search": "搜索人员",
+    "searchPlaceholder": "姓名、邮箱或角色",
+    "count": "{count, plural, other {# 名有效成员}}",
+    "noMatch": "没有符合此搜索的人员。",
+    "col": {
+      "person": "人员",
+      "role": "角色",
+      "limit": "审批限额",
+      "status": "状态",
+      "email": "邮箱",
+      "sent": "发送时间",
+      "expires": "到期"
+    },
+    "status": {
+      "active": "有效",
+      "invited": "已邀请",
+      "disabled": "已停用"
+    },
+    "invitationStatus": {
+      "pending": "发送中…",
+      "sent": "等待接受",
+      "accepted": "已接受",
+      "revoked": "已撤销",
+      "expired": "已过期",
+      "failed": "未能送达"
+    },
+    "roleFor": "{name}的角色",
+    "noLimit": "无限额（所有者）",
+    "limitNone": "未设置",
+    "fromRole": "来自角色",
+    "personal": "个人",
+    "setLimit": "设置审批限额",
+    "limitTitle": "{name}的审批限额",
+    "limitAmount": "限额",
+    "limitCurrency": "货币",
+    "limitHelp": "留空则使用{role}角色的限额。",
+    "deactivate": "停用",
+    "reactivate": "重新启用",
+    "deactivated": "{name}将无法再登录",
+    "reactivated": "{name}可以重新登录",
+    "remove": "从工作区删除",
+    "removeTitle": "删除{name}？",
+    "removeConfirm": "删除",
+    "removeBody": "其访问权限将立即失效。其过往工作内容保留，并保留其姓名。",
+    "removed": "已删除{name}",
+    "changeRoleTitle": "将{name}设为{role}？",
+    "changeRoleConfirm": "设为{role}",
+    "roleChanged": "{name}现为{role}",
+    "gains": "新增",
+    "loses": "失去",
+    "nothing": "无",
+    "refusals": {
+      "lastOwner": "工作区至少需要一位所有者。请先将其他人设为所有者。",
+      "ownerOnly": "只有所有者才能设置或更改所有者。"
+    },
+    "resend": "重新发送",
+    "resent": "已向 {email} 重新发送邀请",
+    "revoke": "撤销邀请",
+    "revoked": "已撤销发送至 {email} 的邀请",
+    "noInvitations": "暂无邀请",
+    "emails": "邮箱地址",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "请用逗号、空格或换行分隔。",
+    "roleLabel": "角色",
+    "parse": {
+      "valid": "将邀请{count, plural, other {# 个新地址}}",
+      "invalid": "不是邮箱地址：{list}",
+      "members": "已是成员：{list}",
+      "invited": "已邀请：{list}"
+    },
+    "sendN": "{count, plural, other {发送 # 份邀请}}",
+    "sendNone": "发送邀请",
+    "sentCount": "{count, plural, other {已发送 # 份邀请}}"
+  },
+  "roles": {
+    "intro": "角色决定每个人可以查看、更改和审批的内容。服务器会执行每项规则；AI 以其所代表人员的权限行事。",
+    "newRole": "新建自定义角色",
+    "create": "创建角色",
+    "editTitle": "编辑{name}",
+    "members": "{count, plural, =0 {暂无人员} other {# 人}}",
+    "seesBank": "可查看完整银行账号",
+    "matrixTitle": "各角色的权限",
+    "matrixMeta": "与服务器规则一致",
+    "permission": "权限",
+    "yes": "允许",
+    "no": "不允许",
+    "customTitle": "自定义角色",
+    "customMeta": "选择权限并隐藏敏感字段。任何人都不能授予超出其自身权限的角色。",
+    "customEmpty": "暂无自定义角色。上述七种角色足以满足大多数团队的需要。",
+    "hides": "隐藏{what}",
+    "permCount": "{count} 项权限",
+    "drawerBody": "持有自定义角色的人员，仅拥有您勾选的权限。其固定角色仍决定其审批限额。",
+    "fields": {
+      "name": "角色名称",
+      "description": "用途",
+      "basedOn": "起始于",
+      "permissions": "权限",
+      "hidden": "对此角色隐藏"
+    },
+    "placeholders": {
+      "name": "物流协调员"
+    },
+    "help": {
+      "basedOn": "选定初始权限；可在下方更改。",
+      "ownerOnly": "导出或删除工作区的权限仍归所有者所有。",
+      "notYours": "您只能授予自己拥有的权限。"
+    },
+    "hidden": {
+      "cost": "供应商成本",
+      "margin": "利润率",
+      "supplier": "供应商名称",
+      "bank": "银行信息",
+      "costs": "供应商成本",
+      "margins": "利润率",
+      "supplier_identity": "供应商名称",
+      "bank_details": "银行信息"
+    },
+    "hiddenHelp": {
+      "cost": "采购价格和到岸成本将显示为隐藏。",
+      "margin": "利润率和利润数字将显示为隐藏。",
+      "supplier": "供应商名称将显示为隐藏。",
+      "bank": "完整银行账号将保持遮挡。",
+      "costs": "采购价格和到岸成本将显示为隐藏。",
+      "margins": "利润率和利润数字将显示为隐藏。",
+      "supplier_identity": "供应商名称将替换为代码。",
+      "bank_details": "银行账号将保持遮挡。"
+    },
+    "errors": {
+      "name": "请为角色命名。",
+      "nameLong": "名称请保持在 {max} 个字符以内。",
+      "descriptionLong": "说明请保持在 {max} 个字符以内。"
+    },
+    "archiveTitle": "归档{name}？",
+    "archiveConfirm": "归档角色",
+    "archiveBody": "没有人持有此角色。之后可以恢复。",
+    "archiveInUse": "{count, plural, other {# 人}}持有此角色。请先将他们转到其他角色。",
+    "fixedTitle": "固定角色",
+    "fixedReadOnly": "固定角色随 EximFlow 提供，无法更改。如需调整，请创建自定义角色。",
+    "kind": {
+      "fixed": "固定",
+      "custom": "自定义"
+    },
+    "hidesSome": "在部分位置隐藏{what}",
+    "wider": "拥有您没有的访问权限，因此只有拥有该权限的人员才能更改。",
+    "permGroupOther": "筛查及其他",
+    "fieldClass": {
+      "cost": "隐藏供应商成本",
+      "margin": "隐藏利润率",
+      "supplier": "隐藏供应商名称",
+      "bank": "隐藏完整银行信息"
+    },
+    "hiddenYours": "您本人也看不到，因此在您创建的角色中同样保持隐藏。",
+    "hiddenOnly": "仅在部分记录中隐藏",
+    "hiddenSome": "{count, plural, other {在 # 类记录中隐藏}}",
+    "resource": {
+      "quotation": "报价单",
+      "sales_order": "销售订单",
+      "purchase_order": "采购订单",
+      "cost_sheet": "成本表",
+      "freight": "运费报价和到岸成本",
+      "customs_job": "报关行任务",
+      "document": "单证",
+      "approval": "审批",
+      "bank_account": "银行账户",
+      "vendor_bill": "供应商账单",
+      "outgoing_payment": "向供应商付款",
+      "stock": "批次和收货单",
+      "sample": "样品申请",
+      "product_supplier": "产品的认可供应商"
+    },
+    "archiveBlocked": "{count, plural, other {# 人}}仍持有此角色。",
+    "pickerFixed": "固定角色",
+    "pickerCustom": "自定义角色",
+    "basedOn": "基于{role}"
+  },
+  "limits": {
+    "intro": "每个角色可单独承诺的金额上限。超过限额的工作将交给有权审批的人员。个人限额会替代其角色的限额。",
+    "readOnly": "只有所有者（设置和财务一并）可以更改审批限额。",
+    "byRole": "按角色设置的限额",
+    "byRoleMeta": "不超过此金额的报价单、订单和采购订单无需他人审批",
+    "ownerNoLimit": "无限额：所有者可审批任何金额",
+    "limitFor": "{role}的限额",
+    "currencyFor": "{role}的货币",
+    "noneSet": "未设置限额",
+    "marginTitle": "利润率下限",
+    "marginBody": "低于此利润率的报价单需要所有者审批，无论由谁发出。",
+    "marginFloor": "无需审批的最低利润率",
+    "noFloor": "无下限",
+    "thresholdTitle": "由所有者审批的付款",
+    "thresholdBody": "达到或超过此金额的付款一律需要所有者审批。",
+    "thresholdAmount": "起",
+    "thresholdCurrency": "货币",
+    "noThreshold": "无门槛",
+    "save": "保存限额",
+    "saved": "审批限额已保存",
+    "updated": "最近更改于 {when}",
+    "conflictTitle": "这些限额已被他人更改",
+    "conflictBody": "您的更改未保存。请加载最新的限额，然后重新进行更改。",
+    "loadLatest": "加载最新",
+    "try": {
+      "title": "试一试",
+      "body": "根据上述限额（无论是否已保存）检查谁可以审批哪些事项。",
+      "who": "人员",
+      "amount": "金额（{currency}）",
+      "kind": "事项",
+      "commitment": "报价单或订单",
+      "payment": "对外付款",
+      "yes": "{name}可单独审批此事项。",
+      "no": "{name}需要审批：{reason}",
+      "over_limit": "超出其限额。",
+      "owner_threshold": "此金额的付款需要所有者审批。",
+      "currency_mismatch": "其限额使用其他货币。",
+      "no_limit": "未为其本人或其角色设置限额。"
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "出口货运",
+      "import_shipment": "进口货运",
+      "rfq": "询价",
+      "quotation": "报价单",
+      "proforma": "形式发票",
+      "sales_order": "销售订单",
+      "purchase_order": "采购订单",
+      "invoice": "商业发票",
+      "credit_note": "贷项通知单",
+      "debit_note": "借项通知单",
+      "packing_list": "装箱单",
+      "shipping_instructions": "托运单",
+      "vgm_declaration": "VGM 声明",
+      "coo_application": "原产地证明申请",
+      "dg_declaration": "危险品声明",
+      "insurance_declaration": "保险声明",
+      "lc_presentation": "信用证交单",
+      "bill_of_exchange": "汇票",
+      "bank_submission": "银行交单",
+      "price_list": "价目表"
+    },
+    "intro": "每种单证的编号构成方式。编号永不重复；序列可按自然年或财年重新开始。",
+    "readOnly": "由所有者和管理员更改编号规则。",
+    "col": {
+      "document": "单证",
+      "template": "模板",
+      "reset": "重新开始",
+      "next": "下一个编号"
+    },
+    "reset": {
+      "never": "从不",
+      "calendar_year": "每个自然年",
+      "fiscal_year": "每个财年"
+    },
+    "edit": "编辑序列",
+    "editTitle": "{name}编号",
+    "drawerBody": "更改新编号的格式。已开具的编号保持不变。",
+    "fields": {
+      "template": "模板",
+      "reset": "重新计数",
+      "next": "计数中的下一个编号"
+    },
+    "help": {
+      "template": "文本加占位符。必须且仅有一个 '{seq:N}'，其中 N 为位数。",
+      "reset": "当期间变化时，计数将重新从 1 开始。",
+      "next": "通常保持不变。如需接续其他系统中已开具的编号，可调大此值。"
+    },
+    "insertToken": "插入占位符",
+    "tokens": {
+      "seq": "4 位流水号",
+      "fy": "财年，简写（26-27）",
+      "fyyyy": "财年，完整（2026-27）",
+      "yyyy": "自然年（2026）",
+      "yy": "自然年，简写（26）"
+    },
+    "lowers": "编号 {from} 至 {to} 可能已被使用。降低计数器可能产生重复编号。",
+    "overflow": "计数的位数超过模板允许的范围。编号仍可使用，但对齐会出现问题；请考虑使用更宽的 '{seq:N}'。",
+    "preview": "预览",
+    "sampleNext": "下一个",
+    "sampleAfter": "之后",
+    "sampleNewPeriod": "下一期间的第一个",
+    "fixTemplate": "请修正模板以查看预览。",
+    "save": "保存序列",
+    "saved": "编号规则已保存",
+    "conflict": "此序列已被他人更改。请关闭后重新打开以查看其更改。"
+  },
+  "lists": {
+    "intro": "您的单证可从中选择的列表。付款条件会印在报价单、形式发票和发票上。计量单位、包装类型和地点可在标准列表之外添加您自己的条目。",
+    "readOnly": "由所有者、管理员和财务更改付款条件。",
+    "tabs": {
+      "label": "列表",
+      "terms": "付款条件",
+      "units": "计量单位",
+      "packages": "包装类型",
+      "ports": "港口和地点"
+    },
+    "col": {
+      "name": "名称",
+      "wording": "打印为",
+      "advance": "预付",
+      "credit": "赊销"
+    },
+    "days": "{count, plural, other {# 天}}",
+    "presets": "常用付款条件",
+    "addCommon": "添加常用条件",
+    "newTerm": "新建付款条件",
+    "create": "创建付款条件",
+    "editTitle": "编辑{name}",
+    "drawerBody": "将付款拆分为合计 100% 的若干部分。往来单位可将某一条件设为默认；单证会复制该条件。",
+    "fields": {
+      "name": "名称",
+      "parts": "分期",
+      "kind": "方式",
+      "percent": "%",
+      "days": "天数",
+      "from": "起算日",
+      "milestone": "时点",
+      "wording": "单证上的措辞"
+    },
+    "placeholders": {
+      "name": "30% 预付，余款凭提单副本支付",
+      "milestone": "凭提单副本"
+    },
+    "help": {
+      "wording": "留空则打印由各分期自动生成的措辞。"
+    },
+    "allocated": "已分配 100%",
+    "left": "尚有 {pct}% 待分配",
+    "addPart": "添加一期",
+    "removePart": "删除第 {n} 期",
+    "kinds": {
+      "advance": "预付",
+      "lc_sight": "即期信用证",
+      "lc_usance": "远期信用证",
+      "dp": "付款交单（D/P）",
+      "da": "承兑交单（D/A）",
+      "open_account": "赊账",
+      "milestone": "里程碑"
+    },
+    "triggers": {
+      "order": "订单",
+      "bl_date": "提单日期",
+      "invoice_date": "发票日期",
+      "sight": "见单",
+      "arrival": "到港",
+      "delivery": "交货"
+    },
+    "problems": {
+      "percent": "每一期须为 0 至 100 之间的百分比。",
+      "days_required": "远期信用证、承兑交单和赊账需要填写天数。",
+      "days_not_allowed": "即期信用证和付款交单在交单时付款：请删除天数。",
+      "label_required": "请描述每个里程碑。",
+      "total": "各期合计必须为 100%。",
+      "empty": "请至少添加一期。"
+    },
+    "errors": {
+      "name": "请为该条件命名。"
+    },
+    "example": "订单金额为 {amount} {currency} 时",
+    "usedNote": "更改仅适用于新单证；已开具的单证保留其原条件",
+    "archiveTitle": "归档{name}？",
+    "archiveConfirm": "归档条件",
+    "archiveBody": "新单证将不再提供此条件。已开具的单证将保留该条件。",
+    "inUse": "往来单位将此条件设为默认。请先更改其默认条件：",
+    "empty": {
+      "title": "暂无付款条件",
+      "body": "可从常用条件开始，例如 30% 预付或即期信用证。"
+    },
+    "master": {
+      "readOnly": "由所有者和管理员添加至这些列表。",
+      "searchOwn": "搜索您的条目",
+      "searchOwnPlaceholder": "搜索代码或名称",
+      "standardTitle": "标准列表",
+      "allKinds": "全部类型",
+      "showingOf": "显示 {shown}/{total}",
+      "matches": "{count, plural, =0 {没有匹配项} other {# 项匹配}}",
+      "noMatch": "没有匹配项",
+      "noMatchBody": "请尝试其他代码或名称。",
+      "noMatchStandard": "请尝试其他代码或名称，或在上方添加您自己的条目。",
+      "base": "基本单位",
+      "restore": "恢复",
+      "restored": "已恢复{code}",
+      "editTitle": "编辑{code}",
+      "archiveTitle": "归档{code} · {name}？",
+      "archiveConfirm": "归档条目",
+      "archiveBody": "选择器中将不再提供此条目。已使用该条目的记录将保留它。",
+      "inUse": "仍有记录使用此条目。请先更改这些记录：",
+      "chooseBase": "选择计量单位",
+      "chooseKindFirst": "请先选择其计量类型",
+      "col": {
+        "code": "代码",
+        "name": "名称",
+        "measures": "计量",
+        "equals": "等于",
+        "symbol": "符号",
+        "factor": "折算为基本单位",
+        "size": "外形尺寸",
+        "volume": "容积",
+        "tare": "空重",
+        "placeKind": "类型",
+        "region": "地区",
+        "via": "经由港口",
+        "functions": "功能"
+      },
+      "fields": {
+        "code": "代码",
+        "name": "名称",
+        "unitKind": "计量",
+        "symbol": "符号",
+        "base": "换算为",
+        "factor": "等于多少个基本单位",
+        "length": "长",
+        "width": "宽",
+        "height": "高",
+        "tare": "空重",
+        "placeKind": "地点类型",
+        "country": "国家/地区",
+        "subdivision": "州/省/地区",
+        "via": "经由港口",
+        "notes": "备注"
+      },
+      "sections": {
+        "size": "尺寸和重量"
+      },
+      "help": {
+        "factor": "1 个本单位等于多少个基本单位，例如 25 公斤袋为 25。",
+        "tare": "用于计算装箱单上的毛重。",
+        "via": "此地点所对应的 UN/LOCODE 港口。单证上将其打印为装货港。"
+      },
+      "unitKinds": {
+        "weight": "重量",
+        "volume": "体积",
+        "length": "长度",
+        "area": "面积",
+        "count": "数量",
+        "packaging": "包装"
+      },
+      "placeKinds": {
+        "icd": "内陆集装箱堆场",
+        "cfs": "集装箱货运站",
+        "terminal": "专用码头或栈桥",
+        "warehouse": "保税仓库",
+        "border": "陆路口岸"
+      },
+      "portFunctions": {
+        "seaport": "海港",
+        "rail": "铁路",
+        "road": "公路",
+        "airport": "机场",
+        "icd": "内陆堆场"
+      },
+      "problems": {
+        "code_required": "请输入代码。",
+        "code_format": "请使用 2 至 6 位大写字母或数字。",
+        "port_code_format": "请使用五位字符：国家代码加三位字母或数字（2–9）。",
+        "port_code_country": "代码须以该地点所在国家代码开头。",
+        "code_standard": "该代码已存在于标准列表中。请在标准列表中选择，或选择其他代码。",
+        "name_required": "请填写名称。",
+        "unit_kind_required": "请选择该单位计量的内容。",
+        "base_required": "请选择其换算到的标准单位。",
+        "base_kind": "请换算为同类的标准单位。",
+        "factor_positive": "请输入大于零的数字。",
+        "dimension_positive": "请输入大于零的数字，或留空。",
+        "country_required": "请选择国家/地区。",
+        "place_kind_required": "请选择该地点的类型。",
+        "nearest_port_format": "请使用港口的 UN/LOCODE，例如 INNSA。",
+        "package_code_format": "请使用 2 至 8 位大写字母、数字、_ 或 -，并以字母或数字开头。",
+        "package_code_too_long": "包装类型代码最多 8 个字符。"
+      },
+      "units": {
+        "ownTitle": "您的计量单位",
+        "ownMeta": "{count, plural, =0 {尚无} other {# 个}} · 可精确换算为标准单位的贸易单位",
+        "add": "添加单位",
+        "addConfirm": "添加单位",
+        "codeHelp": "2 至 6 位大写字母或数字，不得为标准代码。",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "25 千克袋",
+        "empty": {
+          "title": "暂无您自己的计量单位",
+          "body": "添加贸易单位，例如 25 千克袋或 12 件装纸箱；它们在单证上可精确换算为千克或件数。"
+        },
+        "standardMeta": "UN/ECE 建议 20 · {count} 个单位",
+        "searchStandard": "搜索单位"
+      },
+      "package_types": {
+        "ownTitle": "您的包装类型",
+        "ownMeta": "{count, plural, =0 {尚无} other {# 种}} · 含尺寸和空重，用于装箱单",
+        "add": "添加包装类型",
+        "addConfirm": "添加包装类型",
+        "codeHelp": "2 至 8 位大写字母、数字、_ 或 -，不得为标准代码。",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "欧标托盘（热处理）",
+        "empty": {
+          "title": "暂无您自己的包装类型",
+          "body": "添加您使用的托盘、板条箱和袋子，并填写其尺寸和空重，装箱单便可自动填写。"
+        },
+        "standardMeta": "UN/ECE 建议 21 · {count} 种包装类型",
+        "searchStandard": "搜索包装类型"
+      },
+      "ports": {
+        "ownTitle": "您的地点",
+        "ownMeta": "{count, plural, =0 {尚无} other {# 个}} · UN/LOCODE 未收录的堆场、码头和口岸",
+        "add": "添加地点",
+        "addConfirm": "添加地点",
+        "codeHelp": "以国家代码开头的五位字符，不得为现有的 UN/LOCODE。",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Ankleshwar 专用铁路支线",
+        "empty": {
+          "title": "暂无您自己的地点",
+          "body": "添加 UN/LOCODE 未列出的内陆堆场、专用铁路支线或陆路口岸，以及其发运所经的港口。"
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "UN 列表中的每个港口、机场和内陆堆场",
+        "searchStandard": "按名称或代码搜索港口",
+        "typeToSearch": "请至少输入两个字母以搜索 UN/LOCODE 列表。",
+        "noPort": "没有匹配的港口。请在上方将其添加为您自己的地点。"
+      },
+      "showMore": "再显示 {count} 项",
+      "inUseArchiveHint": "待这些记录办结后再归档，或保持在用并新增一个条目。",
+      "inUseEdit": "{count, plural, one {有 # 条记录在使用 {code}，因此不能更改其代码和换算。请改为新增一个条目。} other {有 # 条记录在使用 {code}，因此不能更改其代码和换算。请改为新增一个条目。}}",
+      "inUseField": "正被记录使用。请改为新增一个条目。",
+      "tooLong": "太长，无法用于记录"
+    }
+  },
+  "fx": {
+    "intro": "用于以本位币显示金额和结算付款的汇率。资金页面使用距某日期 7 天内的最新汇率。",
+    "readOnly": "由财务和所有者记录汇率。",
+    "add": "添加汇率",
+    "import": "粘贴汇率",
+    "latest": "每个货币对的最新汇率",
+    "asOf": "截至 {date}",
+    "col": {
+      "date": "日期",
+      "pair": "货币对",
+      "rate": "汇率",
+      "inverse": "反向汇率",
+      "source": "来源"
+    },
+    "sources": {
+      "manual": "手动输入",
+      "bank": "银行汇率",
+      "reference": "参考汇率"
+    },
+    "filterBase": "从",
+    "filterQuote": "到",
+    "any": "全部",
+    "clear": "清除",
+    "empty": "暂无汇率。请添加银行提供的汇率。",
+    "noneForPair": "该货币对暂无汇率。",
+    "correct": "更正汇率",
+    "correctTitle": "更正 {pair} 汇率",
+    "drawerBody": "每个货币对、日期和来源仅一个汇率。若再次记录相同的货币对、日期和来源，将会替换原汇率。",
+    "fields": {
+      "base": "从",
+      "quote": "到",
+      "rate": "1 {base} = ? {quote}",
+      "date": "汇率日期",
+      "source": "来源"
+    },
+    "rateHint": "最多 8 位小数，与报价完全一致。",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "请选择两种不同的货币。",
+      "quote": "请选择您换算到的货币。",
+      "rate": "请输入大于零的汇率，例如 84.62。",
+      "date": "请选择该汇率所对应的日期。"
+    },
+    "jumpTitle": "请核对此数字",
+    "jumpConfirm": "保存与此相差较大的汇率可能导致换算金额错误。仅在确认无误时保存。",
+    "save": "保存汇率",
+    "saveCorrection": "保存更正",
+    "saveAnyway": "仍然保存",
+    "inUse": "已有付款使用此汇率进行匹配，因此无法更改。请改为记录新汇率。",
+    "archiveTitle": "归档 {date} 的 {pair} 汇率？",
+    "archiveConfirm": "归档汇率",
+    "archiveBody": "换算将不再使用此汇率。已匹配的付款将保留其汇率。",
+    "archived": "汇率已归档",
+    "importTitle": "粘贴汇率",
+    "importBody": "每行一个汇率：日期、从、到、汇率。可从电子表格或银行邮件中复制列。",
+    "pasteLabel": "汇率",
+    "parsed": "{count, plural, =0 {尚未读取到汇率} other {# 个汇率可保存}}",
+    "lineError": "第 {line} 行：{message}",
+    "importN": "{count, plural, =0 {保存汇率} other {保存 # 个汇率}}",
+    "imported": "{count, plural, other {已保存 # 个汇率}}"
+  },
+  "packs": {
+    "intro": "国家规则包包含一个国家的编号、声明、激励计划以及带日期的规则。您的本国规则包始终开启；请开启您发运所至国家的规则包。",
+    "readOnly": "由所有者和管理员开启或关闭规则包。",
+    "search": "搜索规则包",
+    "searchPlaceholder": "国家或代码",
+    "enabledCount": "{count, plural, =0 {仅您的本国规则包} other {已开启 # 个目的国规则包}}",
+    "noMatch": "没有符合此搜索的规则包。",
+    "home": "本国",
+    "realises": "跟踪出口收汇",
+    "summary": "{currency} · {params, plural, =0 {无带日期的规则} other {# 条带日期的规则}} · {programmes, plural, =0 {无激励计划} other {# 项激励计划}}",
+    "toggle": "使用{name}规则包",
+    "homeLocked": "{name}是您的本国规则包，将保持开启",
+    "turnedOn": "{name}规则包已开启：其单证和核查现在生效",
+    "turnedOff": "{name}规则包已关闭",
+    "drawerBody": "此规则包新增的内容：编号、声明、计划，以及随时间变化的规则。",
+    "currency": "货币",
+    "tariff": "税则",
+    "customsSystems": "海关系统",
+    "verifyTitle": "{count, plural, other {# 项数值需对照来源确认}}",
+    "taxIds": "税号",
+    "registrations": "登记备案",
+    "declarations": "声明",
+    "programmes": "激励计划",
+    "realisation": "出口收汇",
+    "remittance": "汇入款",
+    "parameters": "带日期的规则",
+    "notes": "备注",
+    "months": "需在 {count, plural, other {# 个月}}内完成收汇",
+    "sources": "来源：{list}",
+    "range": "{from} 至 {to}",
+    "since": "自 {date} 起",
+    "until": "至 {date} 止",
+    "always": "无截止日期",
+    "announced": "公布：{value}，{when}",
+    "before": "此前为 {value}，{when}",
+    "requiredDocuments": "所需单证",
+    "fiscalYear": "财年起始",
+    "direction": {
+      "export": "出口",
+      "import": "进口"
+    }
+  },
+  "locations": {
+    "intro": "您的办公和发货地点：每个法人实体的办公室、分支机构、工厂和仓库。税务登记显示在各地点上，并在“登记备案”中管理。",
+    "readOnly": "由所有者和管理员管理地点。",
+    "add": "添加地点",
+    "addConfirm": "添加地点",
+    "editTitle": "编辑{name}",
+    "actionsFor": "{name}的操作",
+    "kinds": {
+      "head_office": "总部",
+      "branch": "分支机构",
+      "plant": "工厂",
+      "warehouse": "仓库",
+      "other": "其他",
+      "office": "办公室",
+      "factory": "工厂"
+    },
+    "sections": {
+      "address": "地址",
+      "contact": "联系方式",
+      "tax": "该地点的税务登记"
+    },
+    "fields": {
+      "name": "地点名称",
+      "kind": "类型",
+      "country": "国家/地区",
+      "code": "代码",
+      "entity": "法人实体",
+      "timezone": "时区",
+      "email": "邮箱",
+      "phone": "电话",
+      "notes": "备注",
+      "port": "常用港口",
+      "taxIdType": "编号类型",
+      "taxId": "编号",
+      "registered": "这是注册办公地址"
+    },
+    "placeholders": {
+      "name": "Ankleshwar 工厂"
+    },
+    "help": {
+      "code": "在法人实体内唯一的简短代码。",
+      "port": "此地点的货运默认使用此港口或内陆堆场。",
+      "taxId": "将根据国家规则包进行核对；在印度，GSTIN 的州须与该地点一致。",
+      "registered": "只能有一个地点为注册办公地址。"
+    },
+    "archiveTitle": "归档{name}？",
+    "archiveConfirm": "归档地点",
+    "archiveBody": "新货运将不再提供此地点。",
+    "empty": {
+      "title": "暂无地点",
+      "body": "添加您的办公室、工厂和仓库，以便货运和单证选用正确的地址和税号。"
+    },
+    "filters": {
+      "label": "筛选地点",
+      "search": "按名称、代码或城市搜索",
+      "kind": "类型",
+      "allKinds": "全部类型",
+      "country": "国家/地区",
+      "allCountries": "全部国家/地区",
+      "entity": "法人实体",
+      "allEntities": "全部实体",
+      "showArchived": "显示已归档",
+      "clear": "清除筛选"
+    },
+    "view": "查看详情",
+    "archivedBadge": "已归档",
+    "loadMore": "显示更多",
+    "noMatch": {
+      "title": "没有匹配的地点",
+      "body": "请尝试其他搜索词或清除筛选条件。"
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "编辑地点",
+      "registrations": "登记备案",
+      "noRegistrations": "该地点尚无登记备案。",
+      "manageRegistrations": "管理登记备案",
+      "validTo": "有效期至 {date}",
+      "status": {
+        "active": "有效",
+        "expiring": "即将到期",
+        "expired": "已过期",
+        "not_yet_valid": "尚未生效"
+      }
+    },
+    "inUse": "以下未完成的工作或登记备案仍在使用此地点：",
+    "registeredOffice": "注册办公地址",
+    "makeRegistered": "设为注册办公地址",
+    "nowRegistered": "{name}现为注册办公地址",
+    "shipsFrom": "发运地"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "公司",
+      "company_registration": "登记备案",
+      "company_bank_account": "银行账户",
+      "membership": "用户",
+      "invitation": "邀请",
+      "approval_limits": "审批限额",
+      "numbering_series": "编号",
+      "payment_term": "付款条件",
+      "document_template": "单证模板",
+      "message_template": "消息模板",
+      "fx_rate": "汇率",
+      "rule_pack": "规则包",
+      "rule_suggestion": "规则建议",
+      "check_rule": "单证核查",
+      "integration": "集成",
+      "import": "导入",
+      "export": "导出",
+      "tenant_data_request": "工作区数据",
+      "location": "地点",
+      "role": "角色",
+      "shipment": "货运",
+      "party": "往来单位",
+      "invoice": "发票",
+      "document": "单证"
+    },
+    "intro": "工作区中的每一项更改：由谁做出（人员、AI 或系统）、何时做出，以及逐字段的更改内容。记录不可编辑或删除。",
+    "export": "导出 CSV",
+    "search": "搜索记录",
+    "searchPlaceholder": "搜索更改内容",
+    "kind": "操作人",
+    "kinds": {
+      "all": "全部",
+      "human": "人员",
+      "ai": "AI",
+      "system": "系统"
+    },
+    "person": "人员",
+    "anyone": "任何人",
+    "record": "记录类型",
+    "anyRecord": "任意记录",
+    "clear": "清除筛选",
+    "loadedOnly": "搜索和“操作人”筛选仅作用于目前已加载的记录。如需搜索更早的内容，请加载更多。",
+    "noMatch": "没有符合这些筛选条件的记录。",
+    "empty": "尚无任何更改。",
+    "loadMore": "加载更早的记录",
+    "someone": "某人",
+    "ai": "AI",
+    "system": "EximFlow",
+    "seeRun": "查看 AI 运行记录",
+    "changes": "{count, plural, other {# 处更改}}",
+    "hidden": "已更改（您的角色无法查看）"
+  },
+  "security": {
+    "intro": "人员如何登录此工作区、数据存放在何处，以及您已登录的设备。",
+    "readOnly": "只有所有者可以更改登录策略。",
+    "policy": {
+      "title": "登录策略",
+      "meta": "适用于本工作区的所有人员"
+    },
+    "twoFactor": "要求两步验证登录",
+    "twoFactorHelp": "所有人均需通过身份验证器应用或通行密钥确认登录。",
+    "lockOut": "{count, plural, other {# 人}}尚未设置两步验证登录。他们在继续操作之前将被要求设置。",
+    "methods": "登录方式",
+    "methodsError": "请至少保留一种登录方式。",
+    "methodNames": {
+      "password": "邮箱和密码",
+      "email_code": "邮箱验证码",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "单点登录（SAML）"
+    },
+    "sessionLength": "在以下时长后让用户退出登录",
+    "sessionHelp": "指无操作时间。在共用电脑上，时间越短越安全。",
+    "hours": "{count, plural, other {# 小时}}",
+    "days": "{count, plural, other {# 天}}",
+    "region": "数据区域",
+    "training": "用于训练 AI 模型",
+    "trainingValue": "从不。您的数据仅用于完成您的工作。",
+    "save": "保存策略",
+    "saved": "登录策略已保存",
+    "conflict": "此策略已被他人更改。请重新加载以查看其更改。",
+    "sessions": {
+      "title": "您已登录的位置",
+      "meta": "仅显示您的设备",
+      "device": "{device} · {browser}",
+      "thisDevice": "本设备",
+      "activeNow": "当前在线",
+      "lastActive": "最近活动 {when}",
+      "signOut": "退出登录",
+      "signedOut": "已从 {device} 退出登录",
+      "signOutOthers": "在其他所有位置退出登录",
+      "allOut": "已从您的其他设备退出登录",
+      "unknownDevice": "未知设备",
+      "unknownLocation": "未知位置",
+      "loadFailed": "无法加载您的登录位置信息，请重试。"
+    },
+    "danger": {
+      "title": "删除工作区",
+      "meta": "仅限所有者",
+      "body": "经过 30 天宽限期后，将删除每条记录、文件和消息。如果将来可能需要您的数据，请先下载完整导出文件。"
+    },
+    "twoStep": {
+      "on": "现已要求两步验证登录",
+      "off": "已不再要求两步验证登录",
+      "confirmTitle": "要求所有人使用两步验证登录？",
+      "confirmBody": "尚未设置两步验证登录的人员，将在其下一次操作时被退出登录，并被要求先完成设置才能继续。",
+      "confirm": "要求启用",
+      "ownFirst": "请先为您自己的账户设置两步验证登录，然后重新登录。如果您自己的登录未使用两步验证，则无法要求所有人启用。"
+    },
+    "readOnlyAdmins": "由所有者和管理员更改登录策略。",
+    "sso": "单点登录",
+    "sessionsManagedElsewhere": "您的设备和登录记录在您的账户设置中管理。"
+  },
+  "billing": {
+    "intro": "您的套餐、本期用量以及您的发票。",
+    "currentPlan": "当前套餐",
+    "status": {
+      "trialing": "试用中",
+      "active": "有效",
+      "past_due": "待付款",
+      "cancelled": "已取消"
+    },
+    "per": {
+      "month": "每月",
+      "year": "每年"
+    },
+    "renews": "{date}续订",
+    "trial": "{count, plural, =0 {您的试用今天结束} other {试用期剩余 # 天}}",
+    "trialBody": "添加付款方式，以便试用结束后工作区继续运行。",
+    "pastDue": "您上一次付款未成功",
+    "pastDueBody": "请更新付款方式，以免服务中断。",
+    "paymentMethod": "付款方式",
+    "card": "{brand} 尾号 {last4}，有效期至 {expires}",
+    "email": "账单邮箱",
+    "changePlan": "如需更改套餐或付款方式，请联系我们。自助账单功能即将推出。",
+    "usage": "本期用量",
+    "period": "{from} 至 {to}",
+    "seats": "席位",
+    "shipments": "进行中的货运",
+    "aiRuns": "AI 运行次数",
+    "ofIncluded": "{used}/{included}",
+    "extraSeats": "超出套餐的{count, plural, other {# 个席位}}",
+    "aiNote": "您的套餐不按令牌用量收费。",
+    "invoices": "发票",
+    "noInvoices": "暂无发票。",
+    "olderInvoices": "显示更早的发票",
+    "downloadInvoice": "下载发票 {number}",
+    "invoiceStatus": {
+      "paid": "已付款",
+      "open": "未付",
+      "void": "作废"
+    }
+  },
+  "rulePacks": {
+    "intro": "规则包决定每票货运需要哪些单证：适用于哪些线路、何时需要、由谁提供。编辑草稿，在某条线路上测试，然后发布新版本；此后货运将采用该版本。",
+    "readOnly": "由所有者和管理员更改规则包。",
+    "newPack": "新建规则包",
+    "create": "创建规则包",
+    "allPacks": "全部规则包",
+    "packCount": "{count, plural, other {# 个规则包}}",
+    "suggestionsBadge": "{count} 项建议",
+    "tabs": {
+      "label": "显示",
+      "packs": "规则包",
+      "checks": "单证核查"
+    },
+    "origin": {
+      "starter": "入门版",
+      "custom": "自定义"
+    },
+    "state": {
+      "draftOnly": "草稿，未发布",
+      "withDraft": "v{version} + 草稿",
+      "published": "已发布 v{version}"
+    },
+    "fields": {
+      "name": "名称",
+      "code": "代码",
+      "jurisdiction": "适用于",
+      "description": "说明"
+    },
+    "placeholders": {
+      "name": "越南食品和农产品"
+    },
+    "help": {
+      "code": "简短且唯一，例如 vn_agri。",
+      "jurisdiction": "国家代码、地区（EU、GCC、ASEAN、USMCA）或 _global。"
+    },
+    "errors": {
+      "code": "请使用字母、数字、.、_ 或 -（最多 40 个字符）。"
+    },
+    "empty": {
+      "title": "暂无规则包",
+      "body": "从入门规则包开始：核心贸易单证、欧盟、美国、海湾合作委员会等。您可以编辑它们，也可以编写自己的规则包。",
+      "install": "安装入门规则包",
+      "installed": "入门规则包已安装"
+    },
+    "stages": {
+      "planning": "计划",
+      "booking": "订舱",
+      "docs": "单证",
+      "customs": "报关",
+      "at_sea": "海上运输",
+      "arrived": "已到港",
+      "payment": "收款"
+    },
+    "providers": {
+      "seller": "卖方",
+      "buyer": "买方",
+      "supplier": "供应商",
+      "forwarder": "货运代理",
+      "carrier": "承运人",
+      "broker": "报关行",
+      "authority": "主管机构",
+      "inspection_agency": "检验机构",
+      "insurer": "保险公司",
+      "bank": "银行",
+      "us": "我方",
+      "exporter": "出口商",
+      "importer": "进口商"
+    },
+    "levels": {
+      "mandatory": "必需",
+      "conditional": "视情况而定"
+    },
+    "sides": {
+      "any": "任一方",
+      "origin": "起运地一方",
+      "destination": "目的地一方"
+    },
+    "directions": {
+      "export": "出口",
+      "import": "进口"
+    },
+    "modes": {
+      "sea": "海运",
+      "air": "空运",
+      "road": "公路",
+      "rail": "铁路",
+      "multimodal": "多式联运"
+    },
+    "categories": {
+      "chemicals": "化工",
+      "pharma": "医药",
+      "textiles": "纺织",
+      "agri": "农业",
+      "food": "食品",
+      "engineering": "工程机械",
+      "ceramics": "陶瓷",
+      "electronics": "电子",
+      "other": "其他"
+    },
+    "flags": {
+      "dangerous_goods": "危险品",
+      "perishable": "易腐品",
+      "organic": "有机产品",
+      "plant_origin": "植物源",
+      "animal_origin": "动物源",
+      "food": "食品",
+      "pharma_api": "医药原料药",
+      "childrens_product": "儿童产品",
+      "metal_scrap": "金属废料",
+      "temperature_controlled": "温控产品"
+    },
+    "payments": {
+      "advance": "预付",
+      "lc_sight": "即期信用证",
+      "lc_usance": "远期信用证",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "赊账",
+      "mixed": "混合"
+    },
+    "packing": {
+      "wood": "木质",
+      "non_wood": "非木质",
+      "mixed": "混合"
+    },
+    "tri": {
+      "any": "不限",
+      "yes": "是",
+      "no": "否"
+    },
+    "editor": {
+      "editingDraft": "正在编辑 v{version} 草稿 · 开始于 {when}",
+      "publishedMeta": "已发布 v{version} · {when}",
+      "empty": "暂无规则",
+      "test": "在线路上测试",
+      "versions": "版本",
+      "publish": "发布 v{version}",
+      "rules": "{count, plural, other {# 条规则}}",
+      "addRule": "添加规则",
+      "noRules": "暂无规则。请添加此规则包所要求的第一份单证。",
+      "lead": "提前 {count, plural, other {# 天}}",
+      "dependencies": "单证顺序",
+      "dependenciesMeta": "某份单证可以等待另一份单证的数据",
+      "cycle": "这些单证互相等待：{path}。请删除其中一个关联。",
+      "dependsOn": "{doc}需先完成{on}",
+      "noDependencies": "未设置顺序：单证可按任意顺序准备。",
+      "document": "单证",
+      "needsFirst": "需先完成",
+      "choose": "选择",
+      "addDependency": "添加",
+      "ruleSaved": "{name}已保存到草稿",
+      "archiveTitle": "归档{name}？",
+      "archiveConfirm": "归档规则包",
+      "archiveBody": "货运将不再将其用于新的要求。可以恢复。"
+    },
+    "diff": {
+      "none": "规则没有更改。",
+      "added": "新增",
+      "changed": "已更改",
+      "removed": "已删除"
+    },
+    "publish": {
+      "title": "发布版本 {version}",
+      "body": "新货运和未完成的货运从此开始使用此版本。已开具的单证不会改变。",
+      "changes": "自 v{from} 以来的更改",
+      "notes": "更改内容及原因",
+      "notesPlaceholder": "越南现在要求木质托盘须附植物检疫证书。",
+      "confirm": "发布 v{version}",
+      "done": "已发布 {name} v{version}",
+      "conflict": "此规则包已被他人更改。请重新加载后再发布。"
+    },
+    "test": {
+      "title": "在线路上测试",
+      "body": "在发布任何内容之前，在下方线路上运行版本 {version}（若有草稿则运行草稿）。",
+      "from": "起运地",
+      "to": "目的地",
+      "mode": "运输方式",
+      "incoterm": "Incoterm",
+      "payment": "付款方式",
+      "hs": "HS 编码",
+      "flags": "产品标记",
+      "wood": "木质包装（托盘、板条箱）",
+      "preference": "申请优惠原产地",
+      "result": "{count, plural, =0 {无需单证} other {需要 # 份单证}}",
+      "none": "该规则包在此线路上不要求任何内容。",
+      "after": "在 {list} 之后"
+    },
+    "versions": {
+      "title": "{name} 的版本",
+      "version": "版本 {version}",
+      "published": "发布于 {date}",
+      "draft": "草稿"
+    },
+    "rule": {
+      "newTitle": "新建规则",
+      "editTitle": "编辑{name}",
+      "description": "当条件与某票货运相符时，该货运需要此份单证。",
+      "save": "保存到草稿",
+      "fields": {
+        "name": "规则名称",
+        "key": "键",
+        "document": "单证",
+        "stage": "需要时点",
+        "provider": "提供方",
+        "level": "要求",
+        "side": "适用方",
+        "lead": "提前期（天）",
+        "active": "有效",
+        "note": "给团队的备注",
+        "source": "来源",
+        "directions": "方向",
+        "destCountries": "目的国家",
+        "destRegions": "目的地区域",
+        "originCountries": "起运国家",
+        "originRegions": "起运地区域",
+        "hs": "HS 编码开头为",
+        "categories": "产品类别",
+        "flagsAny": "产品属于",
+        "incoterms": "Incoterms",
+        "payments": "付款方式",
+        "modes": "运输方式",
+        "packing": "包装",
+        "lc": "在信用证项下",
+        "preference": "申请优惠原产地"
+      },
+      "placeholders": {
+        "name": "运往越南的木质托盘植物检疫证书",
+        "source": "第 15/2018/TT-BNNPTNT 号通知"
+      },
+      "help": {
+        "key": "设定一次即可；版本通过键对比规则。",
+        "lead": "需要在该时点之前多少天准备好。",
+        "hs": "前缀或范围，用逗号分隔：29、3301、8501-8504。"
+      },
+      "conditions": "适用于以下情况",
+      "conditionsHelp": "留空某字段即可匹配任意货运。",
+      "chooseDocument": "选择单证",
+      "errors": {
+        "name": "请为规则命名。",
+        "rule_key": "请使用小写字母、数字、.、_ 或 -（2 至 100 个字符）；同一规则包内的键必须唯一。",
+        "document_type_code": "请选择此规则所要求的单证。",
+        "needed_by_stage": "请选择所需的时点。",
+        "provider": "请选择提供方。",
+        "lead_time_days": "提前期须为 0 至 365 天。"
+      }
+    },
+    "ai": {
+      "title": "{count, plural, other {# 条 AI 建议的规则}}",
+      "label": "AI 根据您的货运提出的建议",
+      "addTo": "添加到",
+      "choosePack": "选择规则包",
+      "into": "将加入{pack}草稿",
+      "add": "添加到草稿",
+      "editFirst": "先编辑",
+      "reject": "拒绝",
+      "accepted": "已添加到{pack}草稿。发布后方可使用。",
+      "footer": "采纳后，规则将添加到草稿中。在有人发布之前，货运不会有任何变化。",
+      "rejectTitle": "拒绝此建议？",
+      "rejectBody": "请说明原因，以便 AI 下次提出更好的规则。",
+      "reason": "原因",
+      "reasonPlaceholder": "当托盘经过热处理并加盖标记时，越南不要求此项。",
+      "rejectConfirm": "拒绝建议",
+      "rejected": "已拒绝建议"
+    },
+    "checks": {
+      "title": "单证核查",
+      "meta": "单证核查在货运的各份单证之间比对的内容",
+      "lcOnly": "仅限信用证",
+      "severity": "严重程度",
+      "saved": "核查已更新",
+      "toggle": "使用{name}",
+      "on": "{name}已开启",
+      "off": "{name}已关闭",
+      "severities": {
+        "blocking": "阻止发送",
+        "warning": "警告",
+        "info": "仅作备注"
+      },
+      "operators": {
+        "exact": "必须完全一致",
+        "normalized_text": "必须一致（忽略大小写和空格）",
+        "fuzzy_text": "必须接近",
+        "numeric_tolerance": "必须在容差范围内一致",
+        "as_set": "条目相同，顺序不限",
+        "date_order": "日期顺序正确",
+        "presence": "必须填写",
+        "lc_term": "必须符合信用证条款",
+        "consistency": "必须保持一致"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {尚未连接任何服务。} other {已连接 # 项服务。}} AI 仅使用您在此连接的内容工作，并且未经人员批准不会发送任何内容。",
+    "readOnly": "由所有者和管理员连接服务。",
+    "categories": {
+      "email": "邮件",
+      "messaging": "即时通讯",
+      "accounting": "记账",
+      "carriers": "承运人和追踪",
+      "storage": "文件"
+    },
+    "states": {
+      "connected": "已连接",
+      "connecting": "等待完成",
+      "needs_attention": "需要重新连接",
+      "not_connected": "未连接",
+      "unavailable": "暂不可用"
+    },
+    "planned": {
+      "quickbooks": "将发票和付款过账到 QuickBooks Online。",
+      "xero": "将发票和付款过账到 Xero。",
+      "zoho_books": "将发票和付款过账到 Zoho Books。",
+      "google_drive": "将货运文件保存到您的 Drive。",
+      "carrier_tracking": "直接从承运人处追踪集装箱和船舶。"
+    },
+    "pendingAccount": "账户尚未确认",
+    "synced": "同步于 {when}",
+    "connect": "连接{name}",
+    "finish": "完成连接",
+    "reconnect": "重新连接",
+    "sync": "立即同步",
+    "syncStarted": "同步已开始",
+    "disconnect": "断开连接",
+    "connected": "已连接{name}",
+    "notAvailable": "本工作区暂不可用",
+    "disconnectTitle": "断开{name}的连接？",
+    "disconnectBody": "新消息将停止到达，且无法通过此账户发送草稿。已在 EximFlow 中的消息将保留。",
+    "disconnected": "已断开{name}的连接",
+    "footer": "每个人连接各自的邮箱；EximFlow 只读取所需内容，将消息归档到相应的贸易业务中。回复和跟进消息由系统为您起草，经批准后才会发出。",
+    "tally": {
+      "company": "写入{company}",
+      "noCompany": "未设置桥接程序",
+      "lastSync": "上次同步 {when}",
+      "failed": "{count, plural, other {# 项失败}}",
+      "syncNow": "立即同步",
+      "syncing": "同步已排队",
+      "open": "Tally 设置"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "桥接程序在线",
+      "offline": "桥接程序离线",
+      "never_connected": "未连接"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "请选择货币。",
+      "street": "请输入街道地址。",
+      "city": "请输入城市。",
+      "country": "请选择国家/地区。",
+      "unlocode": "请使用港口的 UN/LOCODE，例如 INNSA。"
+    },
+    "company": {
+      "signatory_fields": "每位签署人都需要填写姓名和职务。",
+      "one_default": "请仅将一位签署人设为默认。",
+      "name": "请输入大家用来称呼公司的名称。",
+      "legal_name": "请按注册信息输入法定名称。",
+      "timezone": "{zone}不是我们支持的时区（请使用类似 Asia/Kolkata 的 IANA 名称）。",
+      "fy_month": "请选择财年起始月份。",
+      "trade_roles": "请至少选择一项：出口商、进口商或贸易商。",
+      "image_type": "请上传 PNG 或 JPEG 图片。",
+      "image_size": "该图片超过 {kb} KB。"
+    },
+    "limits": {
+      "owner_threshold": "金额达到 {amount} {currency} 或以上的付款需要所有者审批。",
+      "no_limit": "未为该人员或其角色设置审批限额。",
+      "currency_mismatch": "限额以{limit}计；此处以{value}计。",
+      "over_limit": "超出 {amount} {currency} 的限额。",
+      "margin_below": "利润率 {margin}% 低于工作区设定的下限 {floor}%。请提高价格，或请所有者降低下限。",
+      "owner_row": "所有者无需限额即可审批。",
+      "role_twice": "每个角色只能设置一个限额（{role}出现了两次）。",
+      "amount_min": "请输入零或更大的金额。",
+      "floor_range": "请输入 0 至 99.99 之间的百分比。",
+      "amount_positive": "请输入大于零的金额。"
+    },
+    "bank": {
+      "bic_format": "此 SWIFT/BIC 无效（8 或 11 个字符：银行、国家、地点）。",
+      "bic_country": "此 SWIFT/BIC 属于{bic}，但该账户位于{account}。",
+      "ifsc": "IFSC 为 11 个字符：4 个字母、一个 0，然后是 6 个字母或数字。",
+      "aba_length": "ABA 路由号为 9 位数字。",
+      "aba_check": "此 ABA 路由号的校验位不正确。",
+      "account_number": "账号应为 4 至 34 个字母和数字。",
+      "iban_start": "IBAN 以国家代码和两位校验位开头",
+      "iban_length": "{country}的 IBAN 应为 {length} 个字符",
+      "iban_check": "校验位不正确",
+      "iban_invalid": "此 IBAN 无效：{reason}",
+      "label": "请为账户取一个您能识别的名称。",
+      "bank_name": "请输入银行名称。",
+      "holder": "请按银行记录输入账户持有人。",
+      "currency": "请选择账户的货币。",
+      "country": "请选择银行所在国家/地区。",
+      "number_or_iban": "请填写账号或 IBAN。"
+    },
+    "rules": {
+      "name": "请为规则命名。",
+      "key_format": "请使用小写字母、数字、.、_ 或 -（2–100 个字符）。",
+      "key_taken": "两条规则使用了相同的键：{key}。",
+      "document": "请选择此规则所要求的单证。",
+      "stage": "请选择需要该单证的时点。",
+      "provider": "请选择提供方。",
+      "lead_time": "提前期须为 0 至 365 天。",
+      "country_code": "{code}不是国家代码。",
+      "pack_code": "规则包代码使用字母、数字、.、_ 或 -（最多 40 个字符）。",
+      "pack_name": "请为规则包命名。",
+      "jurisdiction": "请选择国家、地区（EU、GCC、ASEAN、USMCA）或全球。",
+      "summary": {
+        "every": "每票货运",
+        "export": "出口",
+        "import": "进口",
+        "from": "从{list}",
+        "to": "到{list}",
+        "not": "非{list}",
+        "by": "经由{list}",
+        "packing": "{list}包装",
+        "lc": "在信用证项下",
+        "no_lc": "非信用证",
+        "preference": "申请优惠原产地",
+        "no_preference": "不申请优惠原产地"
+      }
+    },
+    "messages": {
+      "name": "请为模板命名。",
+      "body": "请输入消息。",
+      "unknown": "以下合并字段不存在：{fields}。",
+      "subject_email": "只有邮件模板有主题。",
+      "wa_name": "请使用已批准模板的名称：小写字母、数字和下划线。",
+      "wa_language": "请同时填写 WhatsApp 模板的语言。",
+      "wa_param": "{field}不是合并字段。"
+    },
+    "fx": {
+      "jump": "该数值与 {date} 的汇率（{rate}）相差 {pct}%。保存前请核对此数字。",
+      "base": "请选择您换算的起始货币。",
+      "quote": "请选择您换算到的货币。",
+      "same": "请选择两种不同的货币。",
+      "rate": "请输入汇率，例如 83.33。",
+      "rate_positive": "{pair} 的汇率必须大于零。",
+      "date": "请选择该汇率所对应的日期。",
+      "date_format": "请将日期写为 YYYY-MM-DD。"
+    },
+    "numbering": {
+      "too_short": "模板至少需要 6 个字符，例如 EXP-'{seq:4}'。",
+      "too_long": "请将模板控制在 80 个字符以内。",
+      "unknown": "未知的占位符：{tokens}。",
+      "one_seq": "模板中必须且只能有一个 '{seq:N}' 占位符。",
+      "width": "请为序号设置 1 至 9 的位数，例如 '{seq:4}'。",
+      "braces": "花括号仅允许用于占位符周围。",
+      "lowers": "编号 {from} 至 {to} 可能已被使用。降低计数器可能产生重复编号。"
+    },
+    "locations": {
+      "name": "请为地点命名。",
+      "code": "请为地点设置一个简短代码。",
+      "kind": "请选择该地点的类型。",
+      "phone": "请使用国际格式，例如 +912255500100。",
+      "email": "请输入有效的邮箱地址。",
+      "timezone": "请选择时区。",
+      "gstin_state": "此 GSTIN 在{state}注册，但该地点位于{region}。"
+    },
+    "users": {
+      "make_owner": "只有所有者才能将他人设为所有者。",
+      "change_owner": "只有所有者才能更改另一位所有者。",
+      "last_owner": "工作区至少需要一位所有者。",
+      "remove_self": "您不能删除自己。请联系其他所有者或管理员。",
+      "remove_owner": "只有所有者才能删除另一位所有者。",
+      "invite_owner": "只有所有者才能邀请另一位所有者。",
+      "already_member": "{email}已是本工作区的成员。",
+      "invitation_open": "{email}已有待处理的邀请。"
+    },
+    "templates": {
+      "empty": "模板为空。",
+      "too_long": "模板过长（最多 200,000 个字符）。",
+      "placeholder_open": "'{{' 占位符未闭合 '}}'。",
+      "tag_open": "'{%' 标签未闭合 '%}'。",
+      "tag_mismatch": "'{%' {tag} '%}' 与已打开的 '{%' {want} '%}' 不匹配。",
+      "tag_unclosed": "'{%' {tag} '%}' 从未闭合。",
+      "letterhead_long": "第 {line} 行超过 300 个字符。"
+    },
+    "onboarding": {
+      "product": "请选择您发运的产品。",
+      "destination": "请选择目的地。",
+      "hs": "HS 章或品目为 2 至 8 位数字。"
+    },
+    "registrations": {
+      "required": "请输入{name}。",
+      "format": "此{name}的格式似乎不正确：{hint}。",
+      "prefix": "{prefix}不是有效的{name}前缀。",
+      "checksum_warn": "{name}的校验位不正确；请与证书核对。",
+      "checksum": "此{name}的校验字符不正确。请检查是否输入有误。",
+      "type": "请选择此登记备案的类型。",
+      "number": "请按证书上的样子输入编号。",
+      "expiry": "{name}设有到期日：请填写到期日期。",
+      "dates": "到期日不能早于生效日期。"
+    }
+  },
+  "language": {
+    "machineTranslated": "机器翻译，正在审校中"
+  },
+  "retention": {
+    "title": "删除后保留",
+    "meta": "法律要求我们保留的记录，以及保留期限",
+    "empty": "没有需要保留的内容：无法定记录。",
+    "count": "{count, plural, other {# 条记录}}",
+    "until": "保留至 {date}",
+    "defaultBasis": "EximFlow 默认：{years} 年",
+    "startAssumed": "起算日期为推定"
+  },
+  "residency": {
+    "title": "数据区域",
+    "meta": "您的工作区托管于{region}",
+    "metaNone": "您的数据托管所在地",
+    "empty": "暂无法人实体。",
+    "entity": "{country}的法人实体",
+    "suggested": "建议区域：{regions}",
+    "noSuggestion": "该国家/地区暂无建议区域。",
+    "mismatch": "您的工作区托管于{region}，而非建议区域（{regions}）。请确认您所在地的规则是否需要其他区域。",
+    "noRules": "不适用任何数据驻留规则。",
+    "toVerify": "需核实的规则",
+    "duty": "您作为数据控制者的义务：",
+    "source": "来源 {n}"
+  },
+  "signing": {
+    "title": "签名证书",
+    "help": "包含该签署人密钥和证书的 PKCS#12 文件（.p12 或 .pfx）。使用“数字签名”定稿的单证将以此证书签名。",
+    "none": "没有签名证书",
+    "loading": "正在加载签名证书…",
+    "subject": "主体",
+    "issuer": "签发者",
+    "validity": "有效期",
+    "validRange": "{from} 至 {to}",
+    "fingerprint": "SHA-256 指纹",
+    "serial": "序列号",
+    "uploadedOn": "上传于 {date}",
+    "valid": "有效",
+    "expired": "已过期",
+    "file": "证书文件",
+    "fileHint": "PKCS#12（.p12 或 .pfx）",
+    "chosen": "已选择：{name}",
+    "password": "证书密码",
+    "passwordHint": "仅用于打开文件一次。EximFlow 不会保存此密码。",
+    "upload": "上传证书",
+    "replace": "替换证书",
+    "remove": "删除",
+    "removeLabel": "删除{name}的签名证书",
+    "removeTitle": "删除{name}的签名证书？",
+    "removeBody": "单证将不再使用此证书签名。证书将被归档，而非删除。",
+    "removeConfirm": "删除证书",
+    "removed": "签名证书已删除",
+    "saved": "签名证书已保存",
+    "readOnly": "只有有权管理设置的人员才能更改签名证书。",
+    "noAccess": "您无权访问签名证书。",
+    "saveFirst": "请先保存此签署人，然后再添加签名证书。",
+    "errors": {
+      "fileRequired": "请选择 .p12 或 .pfx 文件。",
+      "fileType": "请选择 PKCS#12 文件（.p12 或 .pfx）。",
+      "certificate_invalid": "无法打开此证书，请检查文件和密码",
+      "certificate_expired": "此证书已过期，请上传仍在有效期内的证书。",
+      "not_signatory": "只有该签署人本人或所有者才能以其身份签名。",
+      "sign_requires_final": "只有已定稿的单证才能签名。",
+      "no_certificate": "该签署人没有签名证书。"
+    },
+    "summary": "签名证书：{holder} · 有效期至 {date}",
+    "unavailable": "签名证书不可用"
+  },
+  "holidays": {
+    "intro": "截止日期、到期日和发票核对均按工作日计算。您可以添加已公布的假期，或标记您的港口照常营业的某一天。变更从即刻起生效，并记录在审计记录中。",
+    "readOnly": "由所有者和管理员更改节假日。",
+    "country": "国家/地区",
+    "year": "年份",
+    "noCountries": "您的工作区尚未设置国家/地区。请先在“公司”中选择本国。",
+    "noCalendar": {
+      "title": "{country}尚无节假日日历",
+      "body": "在您添加节假日之前，只有周六和周日视为非工作日。请添加您的港口或办公室休息的日期。"
+    },
+    "listTitle": "{country}{year}年的节假日",
+    "count": "{count, plural, other {# 个节假日}}",
+    "list": "节假日",
+    "empty": {
+      "title": "没有列出的节假日",
+      "body": "该国家和年份没有列出任何节假日。如已公布某个节假日，请予以添加。"
+    },
+    "add": "添加节假日",
+    "remove": "删除",
+    "removeAria": "删除{day}的{name}",
+    "undo": "撤销",
+    "undoAria": "撤销{day}“{name}”的更改",
+    "restore": "恢复",
+    "restoreAria": "恢复{day}的{name}",
+    "source": {
+      "library": "日历库",
+      "workspace": "您的工作区",
+      "removed": "已被您的工作区删除"
+    },
+    "added": "已将{day}添加为节假日",
+    "removed": "已从日历中删除{name}",
+    "undone": "{day}已恢复为日历库中的设置",
+    "undoTitle": "撤销此次对{name}的更改？",
+    "undoBody": "该日将恢复为日历库的设置。已使用该日期的截止日期将重新计算。",
+    "undoConfirm": "撤销更改",
+    "restoreTitle": "恢复{name}？",
+    "restoreBody": "该日将再次计为节假日。已使用该日期的截止日期将重新计算。",
+    "restoreConfirm": "恢复节假日",
+    "dialog": {
+      "addTitle": "添加节假日",
+      "addBody": "适用于{country}。请添加已公布的节假日，或日历库中没有的日期。",
+      "addConfirm": "添加节假日",
+      "removeTitle": "照常营业：{name}",
+      "removeBody": "对您的工作区而言，{day}将不再计为节假日。原因将记录在审计记录中。",
+      "removeConfirm": "从日历中删除",
+      "day": "日期",
+      "nameReason": "名称和原因",
+      "nameReasonHint": "例如：开斋节（已公布）",
+      "reason": "原因",
+      "reasonHint": "例如：该日港口照常营业"
+    },
+    "errors": {
+      "dayRequired": "请选择日期。",
+      "dayYear": "请选择{year}年的日期。",
+      "reasonRequired": "请输入原因：它将记录在审计记录中。",
+      "exists": "您的工作区已对此日期做过更改。请先撤销。"
+    },
+    "calc": {
+      "title": "从某日期起计算工作日",
+      "intro": "从{country}的某一日期开始计数，跳过周末和节假日。",
+      "from": "起始日",
+      "days": "工作日",
+      "go": "计算",
+      "result": "{from}之后的第{days, plural, other {# 个工作日}}为 {date}",
+      "weekendsOnly": "该国家/地区没有节假日日历，因此仅跳过了周六和周日。",
+      "failed": "无法计算出结果，请重试。"
+    },
+    "reasonLine": "原因：{reason}"
+  },
+  "eInvoicing": {
+    "title": "电子发票",
+    "intro": "请说明每个实体所在国家/地区的哪些电子发票方案适用于该实体，以及自何时起适用。发票核对和截止日期将以您的答复为准。",
+    "readOnly": "由所有者和管理员更改电子发票的答复。",
+    "noAccess": "您需要获得工作区设置的访问权限才能查看电子发票。",
+    "noEntities": "暂无法人实体。",
+    "noSchemes": "{country}暂无电子发票方案。",
+    "list": "{name}的电子发票方案",
+    "issuedThrough": "通过{name}开具",
+    "phases": "{name}的实施阶段",
+    "phase": "自 {date} 起：{scope}",
+    "phaseWithThreshold": "自 {date} 起：{scope}（门槛 {amount}）",
+    "unansweredHint": "未作答：发票核对无法判断该方案是否适用。",
+    "choice": "该实体是否属于{name}的适用范围？",
+    "state": {
+      "in": "属于适用范围",
+      "inSince": "自 {date} 起属于适用范围",
+      "out": "不属于适用范围",
+      "unanswered": "未作答"
+    },
+    "since": "适用起始日期",
+    "basis": "依据",
+    "basisHint": "适用的原因，例如营业额超过门槛。",
+    "basisLine": "依据：{basis}",
+    "save": "保存",
+    "saved": "{name}已保存",
+    "sinceRequired": "请输入该实体纳入适用范围的日期。"
+  },
+  "drives": {
+    "empty": "本工作区暂无可用的云盘。",
+    "cancel": "取消",
+    "states": {
+      "connected": "已连接",
+      "connecting": "等待完成",
+      "needs_attention": "需要重新连接",
+      "not_connected": "未连接",
+      "unavailable": "暂不可用"
+    },
+    "tileHelp": "将货运的定稿单证保存到{name}，上传时也可从中选择文件。",
+    "connect": "连接{name}",
+    "openAgain": "重新开始登录",
+    "reconnect": "重新连接",
+    "finishHint": "请在新标签页中完成{name}的登录。此页面将自动更新。",
+    "reconnectHint": "{name}已停止响应。请重新连接，以继续保存单证。",
+    "folder": "文件夹：{folder}",
+    "noFolder": "尚未选择文件夹",
+    "chooseFolder": "选择文件夹",
+    "changeFolder": "更改",
+    "folderSet": "货运文件夹已设为{folder}",
+    "disconnect": "断开连接",
+    "disconnectTitle": "断开{name}的连接？",
+    "disconnectBody": "EximFlow 将停止将单证保存到{name}。云盘上已有的文件保持原位。",
+    "disconnected": "已断开{name}的连接",
+    "folderDialog": {
+      "title": "选择{name}中用于货运的文件夹",
+      "description": "每票货运都会保存在其中各自的文件夹内：文件夹 / 年份 / 货运编号。",
+      "use": "使用“{folder}”",
+      "useNone": "选择文件夹"
+    },
+    "browser": {
+      "top": "云盘",
+      "path": "文件夹路径",
+      "emptyFolders": "此处没有文件夹。",
+      "emptyFiles": "此处暂无内容。",
+      "more": "加载更多"
+    },
+    "save": {
+      "title": "云盘",
+      "description": "本票货运的定稿单证，保存到您自己的云盘。",
+      "action": "保存到云盘",
+      "none": "尚未保存到云盘。",
+      "openIntegrations": "打开集成",
+      "openApprovals": "打开审批",
+      "waiting": "等待审批",
+      "waitingToast": "需先获得审批，才会保存任何内容",
+      "startedToast": "正在保存到您的云盘",
+      "scheduled": "正在保存到{provider}",
+      "saved": "已保存到{provider} · 同步于 {when}",
+      "keep": "保持同步",
+      "keepHint": "自动保存本票货运新的定稿单证。",
+      "keepOn": "保持同步中",
+      "keepOff": "同步已关闭",
+      "failed": "{count, plural, other {# 份单证}}未能保存",
+      "dialogTitle": "将单证保存到您的云盘",
+      "dialogDescription": "仅保存定稿单证。云盘上的任何内容都不会被更改或删除。",
+      "drive": "云盘",
+      "where": "单证将保存到{provider}：{folder} / 年份 / 货运编号。",
+      "rootMissing": "请先在“集成”中选择货运文件夹。",
+      "submit": "保存",
+      "approvalNote": "货运的首次保存需要审批。",
+      "again": "再次保存",
+      "nothingToSave": "尚无可保存的定稿单证。",
+      "upToDateToast": "所有定稿单证已在您的云盘中。",
+      "staleToast": "此设置已在别处更改。该标签页现在显示当前设置。",
+      "notConnected": "此云盘已不再连接。请在“集成”中重新连接，然后再次保存此货运。",
+      "disconnectedNote": "已保存到{provider} · 该云盘已断开连接"
+    },
+    "picker": {
+      "none": "尚未连接任何云盘。",
+      "error": "无法加载您的云盘，请重试。",
+      "hint": "选择一个文件。仅该文件会复制到 EximFlow；云盘不会有任何变化。"
+    },
+    "continue": "继续前往{name}"
+  },
+  "leadSources": {
+    "title": "线索来源",
+    "intro": "连接您的网站表单或 IndiaMART 等交易平台。每条线索都会以标注来源的询价形式到达。在成员选定买方之前，线索详情均未经核实。",
+    "create": "添加线索来源",
+    "showArchived": "显示已归档",
+    "tableLabel": "线索来源",
+    "col": {
+      "name": "名称",
+      "kind": "来源",
+      "status": "状态",
+      "lastLead": "最近线索"
+    },
+    "kind": {
+      "website": "网站",
+      "marketplace": "交易平台",
+      "other": "其他"
+    },
+    "marketplaceName": "交易平台 · {name}",
+    "state": {
+      "active": "有效",
+      "disabled": "已停用",
+      "archived": "已归档"
+    },
+    "values": {
+      "never": "暂无线索",
+      "unassigned": "未分配"
+    },
+    "empty": {
+      "title": "暂无线索来源",
+      "body": "添加您的网站表单或交易平台，其线索将显示为询价。"
+    },
+    "actions": {
+      "details": "详情",
+      "edit": "编辑",
+      "enable": "开启",
+      "disable": "关闭",
+      "rotate": "轮换密钥",
+      "archive": "归档"
+    },
+    "form": {
+      "createTitle": "添加线索来源",
+      "editTitle": "编辑线索来源",
+      "createBody": "为来源命名，选择如何证明线索是真实的，并说明我们应读取其中的哪些字段。",
+      "name": "名称",
+      "namePlaceholder": "网站联系表单",
+      "kind": "类型",
+      "marketplace": "交易平台名称",
+      "marketplaceHelp": "简短的小写代码，例如 indiamart 或 alibaba。",
+      "authMode": "线索的核验方式",
+      "auth": {
+        "hmac": "签名（推荐）",
+        "token": "URL 中的令牌（较弱）"
+      },
+      "authHelp": "签名来源会附上一个由您和来源方共同掌握的密钥生成的签名。",
+      "tokenWarning": "安全性较弱：任何获知接收 URL 的人都可以发送线索。仅当来源无法对其请求签名时才使用此方式，并且如果 URL 泄露，请归档该来源。",
+      "preset": "起始模板",
+      "presets": {
+        "generic": "通用表单",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "将填充下方的字段映射。您仍可更改每个键。",
+      "mapTitle": "字段映射",
+      "mapHelp": "对于我们的每个字段，请输入来源发送该字段所用的键。留空则忽略该字段。",
+      "theirKey": "对方的键",
+      "keyPlaceholder": "未映射",
+      "ownerHelp": "来自此来源的新询价将分配给该人员。",
+      "enabled": "接受此来源的线索",
+      "cancel": "取消",
+      "save": "保存",
+      "submitCreate": "添加来源",
+      "conflict": "您编辑时，此来源已被他人更改。请重新加载以查看其更改。",
+      "reload": "重新加载"
+    },
+    "field": {
+      "contact_name": "联系人姓名",
+      "company": "公司",
+      "email": "邮箱",
+      "phone": "电话",
+      "country": "国家/地区",
+      "message": "留言",
+      "product": "产品",
+      "quantity": "数量",
+      "source_ref": "参考编号"
+    },
+    "issues": {
+      "name_required": "请输入此来源的名称。",
+      "name_long": "最多使用 {max} 个字符。",
+      "marketplace_format": "请使用小写字母、数字、短横线和下划线，最多 {max} 个字符。",
+      "map_empty": "请至少映射一个字段。",
+      "key_long": "键最多 {max} 个字符。"
+    },
+    "detail": {
+      "facts": "关于此线索来源的信息",
+      "intakeUrl": "接收 URL",
+      "intakeHelp": "您的表单或交易平台会将每条线索提交到此地址。",
+      "copy": "复制 URL",
+      "authMode": "核验方式",
+      "owner": "默认负责人",
+      "lastLead": "最近线索",
+      "created": "添加时间",
+      "mapping": "字段映射",
+      "ours": "我方字段",
+      "theirs": "对方的键",
+      "secretNote": "签名密钥不会再次显示。如需新密钥，请轮换。",
+      "tokenNote": "此来源通过其 URL 中的令牌核验，因此没有签名密钥。"
+    },
+    "secret": {
+      "createdTitle": "线索来源已添加",
+      "rotatedTitle": "新的签名密钥",
+      "warning": "请立即复制密钥。它只显示一次，无法找回；如果丢失，请轮换。",
+      "label": "签名密钥",
+      "urlLabel": "接收 URL",
+      "copy": "复制",
+      "copyUrl": "复制 URL",
+      "copyFailed": "无法复制。请手动选中文本并复制。",
+      "done": "我已保存",
+      "howTo": "为每个请求签名：发送请求头 X-EximFlow-Signature，其值为 sha256= 加上对原始请求正文使用此密钥计算的 HMAC-SHA256。",
+      "tokenOnly": "此来源通过其 URL 中的令牌核验，因此无需保管签名密钥。请妥善保密该 URL。"
+    },
+    "rotate": {
+      "title": "轮换签名密钥？",
+      "body": "将生成新密钥，旧密钥立即失效。请在来源方签名请求的所有位置更新密钥。",
+      "confirm": "轮换密钥"
+    },
+    "archive": {
+      "title": "归档此线索来源？",
+      "body": "其接收 URL 将停止响应。它此前已产生的询价将保持不变。",
+      "confirm": "归档"
+    },
+    "toast": {
+      "copied": "已复制",
+      "saved": "已保存",
+      "enabled": "线索来源已开启",
+      "disabled": "线索来源已关闭",
+      "archived": "线索来源已归档"
+    }
+  },
+  "credits": {
+    "intro": "本工作区的 AI 额度：剩余多少、如何使用，以及如何申请更多。",
+    "earlyAccess": "早期体验期间免费",
+    "amount": "{count, plural, other {{value} 点额度}}",
+    "balance": {
+      "title": "余额",
+      "left": "剩余 {amount}",
+      "cycle": "本月共 {amount} · {date}重置"
+    },
+    "state": {
+      "ok": "额度充足",
+      "low": "额度偏低",
+      "exhausted": "已用完：补充额度之前，AI 将暂停。您仍可手动继续工作。",
+      "exhaustedContinues": "已用完：AI 仍会继续运行，但超出的部分不在覆盖范围内。请申请更多额度来覆盖。",
+      "notMetered": "本工作区尚未开通额度。"
+    },
+    "request": {
+      "button": "申请更多额度",
+      "waiting": "申请 {reference} 等待审核"
+    },
+    "usage": {
+      "title": "本月用量",
+      "used": "已用 {amount}",
+      "byFeature": "按功能",
+      "byMeter": "按计量项",
+      "share": "占用量的 {percent}",
+      "colMeter": "计量项",
+      "colUsed": "用量",
+      "colCredits": "额度",
+      "empty": "本月还没有使用 AI。",
+      "unfunded": "{amount} 未覆盖"
+    },
+    "rates": {
+      "title": "额度如何计算",
+      "body": "AI 的每项工作按以下费率消耗额度。",
+      "perUnit": {
+        "page": "每页 {amount}",
+        "message": "每条消息 {amount}",
+        "draft": "每份草稿 {amount}",
+        "action": "每次操作 {amount}",
+        "question": "每个问题 {amount}",
+        "minute": "每分钟 {amount}",
+        "record_month": "每条记录每月 {amount}",
+        "call": "每次调用 {amount}",
+        "container_month": "每个集装箱每月 {amount}"
+      }
+    },
+    "history": {
+      "title": "历史记录",
+      "label": "额度历史",
+      "colDate": "日期",
+      "colWhat": "内容",
+      "colChange": "变动",
+      "colBalance": "变动后余额",
+      "empty": "暂无额度变动。",
+      "loadMore": "加载更多"
+    },
+    "dialog": {
+      "title": "申请更多额度",
+      "body": "请告诉 EximFlow 团队您需要额度的用途。团队会审核每项申请，并通过电子邮件联系您。",
+      "reason": "您需要额度来做什么？",
+      "send": "发送申请",
+      "cancel": "取消",
+      "sent": "申请已发送。EximFlow 团队将进行审核，并通过电子邮件联系您。",
+      "open": "您已有一项申请正在等待审核。",
+      "notEnabled": "本工作区尚未开通额度。",
+      "required": "请告诉我们您需要额度的用途。"
+    }
+  }
+}

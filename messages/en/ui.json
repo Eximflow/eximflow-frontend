@@ -33,6 +33,7 @@
     "confident": "{pct}% confident",
     "checkThis": "Check this",
     "page": "p. {page}",
+    "unverified": "Unverified",
     "openEvidence": "Open evidence: {source}",
     "why": "Why?",
     "whyTitle": "Why this value",
@@ -61,7 +62,43 @@
       "apply": "{count, plural, =0 {Choose fields to use} one {Use # field} other {Use # fields}}",
       "selectAll": "Select all",
       "selected": "{n} of {total} selected",
-      "useField": "Use the suggested {label}"
+      "useField": "Use the suggested {label}",
+      "busy": "Drafting is busy right now. Try again in a few minutes.",
+      "unverifiedNote": "Read from a scanned image and not found in the document text. Check it against the source before you use it.",
+      "fromSourceNote": "An amount read from the source. Check it before you save.",
+      "missing": {
+        "unsupported_fact": "Left out: it mentioned a figure or link that isn’t in the source",
+        "invalid_value": "Found, but not a valid value",
+        "no_catalogue_match": "No matching product in your catalogue",
+        "no_list_price": "No list price applies",
+        "tax_id_invalid": "Found, but it fails the registration check",
+        "supplier_required": "No supplier chosen yet",
+        "no_cost_price": "No cost price on the sales order",
+        "no_valid_hs_code": "No valid HS code found",
+        "hs_suggest_unavailable": "HS suggestion unavailable right now",
+        "registration_type_unknown": "Registration type not recognised for this country",
+        "registration_invalid": "Found, but the number fails the country’s check",
+        "port_timezone_unknown": "Left out: the port’s time zone isn’t known",
+        "ambiguous_date": "Left out: the date could be read more than one way",
+        "no_shipment_line": "No matching shipment line: choose it yourself",
+        "un_number_unknown": "UN number not found in the dangerous goods list",
+        "document_type_unknown": "Document type not recognised",
+        "amount_not_in_quote": "The source doesn’t state this amount",
+        "currency_mismatch": "Written in a different currency than this form"
+      },
+      "source": {
+        "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",
+        "label": "Draft from",
+        "enquiry": "Enquiry {ref}",
+        "message": "The email you are replying to",
+        "document": "A document",
+        "documentPlaceholder": "Search documents",
+        "text": "Pasted text",
+        "textLabel": "Text to draft from",
+        "textHint": "Paste an email, a signature or an order. Up to 20,000 characters.",
+        "submit": "Draft",
+        "cancel": "Cancel"
+      }
     },
     "autonomy": {
       "always_ask": "Always ask",
@@ -319,7 +356,8 @@
       "notify_party": "Notify party",
       "consignee": "Consignee",
       "trucker": "Trucker",
-      "other": "Other"
+      "other": "Other",
+      "agent": "Sales representative"
     },
     "newParty": {
       "title": "New party",
@@ -349,7 +387,28 @@
       "viewer": "Viewer"
     },
     "record": "Reference or name",
-    "recordHint": "Type a reference like EXP-0418 or a name"
+    "recordHint": "Type a reference like EXP-0418 or a name",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Your package types"
+    },
+    "packageArchived": "Archived package type",
+    "packageTooLong": "Too long to use on records",
+    "place": {
+      "placeholder": "Search a place, or type one",
+      "empty": "No place found",
+      "error": "Couldn't search places. You can still type the place.",
+      "groupCustom": "Your places",
+      "groupUnlocode": "UN/LOCODE locations",
+      "use": "Use \"{text}\"",
+      "kind": {
+        "icd": "Inland container depot",
+        "cfs": "Container freight station",
+        "terminal": "Private terminal or jetty",
+        "warehouse": "Bonded warehouse",
+        "border": "Land border post"
+      }
+    }
   },
   "chart": {
     "category": "Category",

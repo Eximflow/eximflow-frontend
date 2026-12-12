@@ -144,10 +144,12 @@ export function duplicateBody(s: Shipment, opts: { copy_parties?: boolean; copy_
 
 /* ---------------- inland trips ---------------- */
 
+// Mirrors the backend (trip_transition_allowed): forward only, a trip may skip ahead (recorded after the fact),
+// and it can be cancelled from any status that isn't final.
 export const TRIP_FLOW: Record<InlandTripStatus, readonly InlandTripStatus[]> = {
-  planned: ["dispatched", "cancelled"],
-  dispatched: ["in_transit", "cancelled"],
-  in_transit: ["delivered"],
+  planned: ["dispatched", "in_transit", "delivered", "cancelled"],
+  dispatched: ["in_transit", "delivered", "cancelled"],
+  in_transit: ["delivered", "cancelled"],
   delivered: [],
   cancelled: [],
 };
@@ -166,6 +168,9 @@ export function validateTrip(t: Partial<InlandTripCreate & InlandTrip>, opts: { 
   if (!t.from_place?.trim()) issues.push({ field: "from_place", code: "required", message: "Where does the trip start?" });
   if (!t.to_place?.trim()) issues.push({ field: "to_place", code: "required", message: "Where does the trip end?" });
   if (t.vehicle_number && !/^[A-Z0-9][A-Z0-9 -]{2,14}$/i.test(t.vehicle_number.trim())) issues.push({ field: "vehicle_number", code: "format", message: "Check the vehicle number." });
+  if (t.to_postal_code?.trim() && !/^[A-Za-z0-9 -]{1,16}$/.test(t.to_postal_code.trim())) issues.push({ field: "to_postal_code", code: "to_postal_code_format", message: "Use letters, digits, spaces or hyphens (up to 16)." });
+  if (t.to_region?.trim() && !/^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(t.to_region.trim().toUpperCase())) issues.push({ field: "to_region", code: "to_region_format", message: "Use the country and region code, like IN-GJ." });
+  if (t.distance_km != null && !(Number.isInteger(t.distance_km) && t.distance_km >= 0 && t.distance_km <= 10_000)) issues.push({ field: "distance_km", code: "distance_range", message: "Distance is a whole number of km from 0 to 10000." });
   const moving = t.status && t.status !== "planned" && t.status !== "cancelled";
   if (opts.permitRequired && moving && !t.transport_permit_no?.trim()) {
     issues.push({ field: "transport_permit_no", code: "permit_required", message: `${opts.permitLabel ?? "The transport permit"} is needed before the truck leaves.` });

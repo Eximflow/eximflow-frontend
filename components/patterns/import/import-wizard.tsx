@@ -8,12 +8,13 @@ import { etagFor } from "@/lib/api/core/etag";
 import { errorMessage } from "@/lib/api/core/errors";
 import { cn } from "@/lib/cn";
 import { useAiFeature } from "@/lib/api/me";
-import { AiMark } from "@/components/ui/primitives";
+import { AiMark, EmptyState } from "@/components/ui/primitives";
 import { IconCheck, IconUpload } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import {
   TEMPLATES,
   downloadImportTemplate,
+  isImportKind,
   useConfirmImport,
   useConfirmMapping,
   useImportRows,
@@ -81,10 +82,34 @@ Ege Kimya A.Ş.,TR,1234567890,satin@egekimya.example,+90 232 555 0100,Izmir,EUR,
   return new File([text], "buyers-from-crm.csv", { type: "text/csv" });
 }
 
-export function ImportWizard({ kind: fixedKind, kinds = ["parties", "products", "contacts"], closeHref, resultHref, onDone, resume, className }: ImportWizardProps) {
+export function ImportWizard(props: ImportWizardProps) {
+  // An import of a kind this wizard doesn't offer yet (created through the API) can't be resumed here.
+  if (props.resume && !isImportKind(props.resume.kind)) return <ImportUnavailable job={props.resume} closeHref={props.closeHref} className={props.className} />;
+  return <ImportWizardSteps {...props} />;
+}
+
+function ImportUnavailable({ job, closeHref, className }: { job: ImportJob; closeHref: string; className?: string }) {
+  const t = usePatternsT();
+  return (
+    <div data-screen="IMX-02" className={cn("flex min-h-[var(--dvh)] flex-col bg-canvas", className)}>
+      <header className="glass sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-line px-4 md:px-6">
+        <IconSpreadsheet size={18} className="text-ink-4" />
+        <h1 className="m-0 min-w-0 flex-1 truncate text-[15px] font-semibold">{t("import.unavailable.title")}</h1>
+        <Link href={closeHref} className="flex h-8 items-center rounded-control px-3 text-[13px] text-ink-3 hover:bg-hover hover:text-ink touch:h-11">
+          {t("common.close")}
+        </Link>
+      </header>
+      <main className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col gap-5 px-4 py-6 md:px-6">
+        <EmptyState title={t("import.unavailable.title")}>{t("import.unavailable.body", { file: job.filename })}</EmptyState>
+      </main>
+    </div>
+  );
+}
+
+function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "contacts"], closeHref, resultHref, onDone, resume, className }: ImportWizardProps) {
   const t = usePatternsT();
   const toast = useToast();
-  const [kind, setKind] = useState<ImportKind>(resume?.kind ?? fixedKind ?? kinds[0]);
+  const [kind, setKind] = useState<ImportKind>(resume && isImportKind(resume.kind) ? resume.kind : (fixedKind ?? kinds[0]));
   const [step, setStep] = useState<Step>(() => (resume ? resumeStep(resume) : "template"));
   const [job, setJob] = useState<ImportJob | null>(resume ?? null);
   const [mapping, setMapping] = useState<Record<number, ImportField>>(() => (resume ? resumeMapping(resume) : {}));

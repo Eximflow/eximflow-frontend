@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "Décision requise",
       "cleared": "Écartée",
-      "confirmed": "Confirmée"
+      "confirmed": "Confirmée",
+      "authorised": "Autorisée",
+      "superseded": "Remplacée par un contrôle plus récent"
     },
     "entityType": {
       "individual": "Personne physique",
@@ -72,7 +74,8 @@
       "clear": "Écarter la correspondance",
       "confirm": "Confirmer la correspondance",
       "viewEntry": "Voir l’inscription",
-      "screenParty": "Filtrer un tiers"
+      "screenParty": "Filtrer un tiers",
+      "authorise": "Autoriser l'opération"
     },
     "decide": {
       "title": "Statuer sur cette correspondance",
@@ -83,7 +86,12 @@
       "clearTitle": "Écarter cette correspondance",
       "confirmTitle": "Confirmer cette correspondance",
       "clearedToast": "Correspondance écartée. {party} n’est plus bloqué pour cette raison.",
-      "confirmedToast": "Correspondance confirmée pour {party}. Décidez du sort de l’opération."
+      "confirmedToast": "Correspondance confirmée pour {party}. Décidez du sort de l’opération.",
+      "authoriseTitle": "Autoriser cette opération",
+      "authoriseHelp": "C'est bien la partie listée, mais cette opération est permise (une licence, une licence générale ou des marchandises hors du champ des mesures). Le blocage de cette partie est levé.",
+      "authorisedToast": "Opération autorisée pour {party}. Le blocage est levé.",
+      "referenceLabel": "Licence ou base légale",
+      "referenceHelp": "Le numéro de licence, la licence générale ou l'avis juridique qui permet cette opération."
     },
     "hold": {
       "title": "En attente de filtrage",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "Décision requise",
-      "all": "Tous les filtrages"
+      "all": "Tous les filtrages",
+      "unresolved": "Non résolu",
+      "latestOnly": "Le plus récent par partie"
     },
     "summary": {
       "pending": "{count, plural, one {# correspondance attend une décision} other {# correspondances attendent une décision}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "Indiquez s’il s’agit de la partie listée.",
       "reason_too_short": "Expliquez pourquoi en au moins 10 caractères, pour qu’un contrôleur puisse suivre plus tard.",
-      "already_decided": "Quelqu’un a déjà statué sur cette correspondance."
+      "already_decided": "Quelqu’un a déjà statué sur cette correspondance.",
+      "authorisation_reference_required": "Indiquez la licence ou la base légale qui permet cette opération."
     },
     "noun": "filtrages",
     "col": {
@@ -123,7 +134,8 @@
       "country": "Pays",
       "when": "Filtré le",
       "matches": "Correspondances",
-      "by": "Filtré par"
+      "by": "Filtré par",
+      "confirmed": "Confirmées"
     },
     "listsCount": "{count, plural, one {# liste} other {# listes}}",
     "noMatches": "Aucune correspondance",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {# correspondance potentielle} other {# correspondances potentielles}}",
     "drawerTitle": "Filtrage",
     "drawerSubtitle": "Filtré {when}",
-    "decidingFor": "Décision pour : {name}"
+    "decidingFor": "Décision pour : {name}",
+    "carried": "Décision reprise d'un contrôle précédent",
+    "authorisation": "Autorisation : {ref}",
+    "noAuthorise": "Seul un propriétaire peut autoriser une correspondance confirmée.",
+    "confirmedHold": {
+      "title": "Correspondance confirmée",
+      "body": "{party} est une correspondance confirmée. Les commandes et documents restent bloqués jusqu'à ce qu'un propriétaire autorise l'opération."
+    },
+    "confirmedOf": "{count, plural, one {# confirmée} other {# confirmées}}",
+    "entryRef": "Référence de l'entrée",
+    "subList": "Sous-liste",
+    "listsPanel": {
+      "title": "Listes contrôlées",
+      "on": "Active",
+      "off": "Désactivée",
+      "licenceUnverified": "Licence non vérifiée",
+      "version": "Version {version} · {count, plural, one {# entrée} other {# entrées}}",
+      "noVersion": "Pas encore chargée",
+      "source": "Fichier de l'éditeur"
+    },
+    "tab": {
+      "title": "Contrôles",
+      "empty": "Pas encore contrôlée. Les parties sont contrôlées à leur ajout, à chaque modification et à chaque mise à jour d'une liste.",
+      "latest": "Plus récent",
+      "open": "Ouvrir le contrôle",
+      "more": "Afficher plus",
+      "state": "Contrôle"
+    }
   },
   "insurance": {
     "title": "Polices d’assurance",
@@ -267,7 +306,6 @@
       "declarations": "Déclarations"
     },
     "showArchived": "Afficher les archivées",
-    "readOnly": "Seul un propriétaire ou un administrateur peut ajouter ou modifier des polices.",
     "emptyTitle": "Aucune police pour l’instant",
     "added": "Police {no} ajoutée",
     "saved": "Police {no} enregistrée",
@@ -396,7 +434,32 @@
       "emptyTitle": "Aucune déclaration",
       "empty": "Déclarez vos expéditions sous votre police d’abonnement avant leur départ.",
       "emptyFiltered": "Aucune déclaration ne correspond à ces filtres."
-    }
+    },
+    "readOnlyFinance": "Seules les personnes ayant accès à la finance peuvent ajouter ou modifier des polices et des déclarations.",
+    "estimate": "Estimation",
+    "estimateNote": "Ceci est une estimation. Les chiffres d’EximFlow la remplacent à l’enregistrement.",
+    "restorePolicy": "Restaurer la police",
+    "restoredToast": "Police {no} restaurée",
+    "reload": "Recharger",
+    "staleNote": "Quelqu’un d’autre a modifié cette déclaration. Rechargez pour voir sa version.",
+    "errors": {
+      "policy_terms_mismatch": "Les conditions de garantie ne correspondent pas au type de police : une police maritime exige des conditions maritimes, une police crédit des conditions de crédit.",
+      "policy_currency_mismatch": "Utilisez la devise de la police.",
+      "policy_no_taken": "Une autre police utilise déjà ce numéro de police.",
+      "policy_in_use": "Des déclarations ou des sinistres ouverts utilisent encore cette police : elle ne peut pas être archivée.",
+      "declaration_exists": "Cette expédition est déjà déclarée sous cette police.",
+      "policy_not_marine": "Les déclarations se font sous une police d’abonnement maritime.",
+      "policy_not_valid_on_date": "La date de départ est hors de la période de la police.",
+      "freight_required": "Saisissez le fret : l’Incoterm ne l’inclut pas.",
+      "declaration_currency_mismatch": "Déclarez dans la devise de la police.",
+      "certificate_no_required": "Saisissez le numéro de certificat émis par l’assureur.",
+      "declaration_transition_invalid": "La déclaration ne peut pas passer à cet état d’ici."
+    },
+    "overLimit": {
+      "per_shipment": "Au-dessus de la limite par expédition",
+      "annual": "Au-dessus de la limite annuelle"
+    },
+    "stalePolicyNote": "Quelqu’un d’autre a modifié cette police. Rechargez pour voir sa version."
   },
   "claims": {
     "title": "Réclamations",
@@ -770,5 +833,94 @@
     "clearFilters": "Effacer les filtres",
     "downloadCsv": "Télécharger en CSV",
     "fixFields": "{count, plural, one {# champ à vérifier} other {# champs à vérifier}}"
+  },
+  "exportLicences": {
+    "title": "Licences d'exportation",
+    "subtitle": "Licences pour biens contrôlés : soldes, validité, pays et utilisateurs finaux autorisés.",
+    "noun": "licence d'exportation",
+    "one": "Licence d'exportation",
+    "emptyTitle": "Aucune licence d'exportation pour l'instant",
+    "emptyBody": "Les licences enregistrées pour les biens contrôlés apparaissent ici avec le solde de chacune.",
+    "number": "Licence",
+    "regime": "Liste de contrôle",
+    "authority": "Autorité",
+    "kindLabel": "Type",
+    "kind": {
+      "individual": "Individuelle",
+      "global": "Globale",
+      "general": "Générale"
+    },
+    "statusLabel": "Statut",
+    "status": {
+      "valid": "Valide",
+      "not_yet_valid": "Pas encore valide",
+      "expired": "Expirée",
+      "exhausted": "Épuisée"
+    },
+    "quick": {
+      "valid": "Valides",
+      "expiring": "Expirent sous 60 jours"
+    },
+    "validity": "Validité",
+    "validFrom": "Valide à partir du",
+    "validTo": "Valide jusqu'au",
+    "openEnded": "Sans date de fin",
+    "valueLeft": "Valeur restante",
+    "quantityLeft": "Quantité restante",
+    "ofCap": "sur {cap}",
+    "noCap": "Sans plafond",
+    "balances": "Soldes",
+    "balanceLabel": "{what} : {pct} % restant",
+    "countries": "Pays autorisés",
+    "endUsers": "Utilisateurs finaux autorisés",
+    "anyCountry": "Non limitée à des pays",
+    "anyEndUser": "Non limitée à des utilisateurs finaux nommés",
+    "tabs": {
+      "overview": "Aperçu",
+      "drawdowns": "Utilisations",
+      "statements": "Déclarations d'utilisateur final"
+    },
+    "drawdown": {
+      "date": "Date",
+      "note": "Utilisé pour",
+      "value": "Valeur",
+      "quantity": "Quantité",
+      "source": "Source",
+      "reversed": "Annulé : {reason}",
+      "emptyTitle": "Rien n'a encore été utilisé",
+      "emptyBody": "Les expéditions qui utilisent cette licence sont listées ici.",
+      "caption": "Utilisations de cette licence"
+    },
+    "statement": {
+      "add": "Ajouter une déclaration",
+      "title": "Ajouter une déclaration d'utilisateur final",
+      "hint": "La déclaration signée de l'utilisateur final. Le fichier est conservé comme document sur sa fiche.",
+      "party": "Utilisateur final",
+      "signedOn": "Signée le",
+      "validTo": "Valable jusqu'au",
+      "drop": "Déposez ici la déclaration signée",
+      "dropHint": "PDF ou image, jusqu'à 25 Mo",
+      "save": "Téléverser et ajouter",
+      "cancel": "Annuler",
+      "fileRequired": "Choisissez la déclaration signée.",
+      "partyRequired": "Choisissez l'utilisateur final.",
+      "added": "Déclaration ajoutée",
+      "remove": "Retirer",
+      "removed": "Déclaration retirée",
+      "signed": "Signée {date}",
+      "until": "valable jusqu'au {date}",
+      "document": "Déclaration signée",
+      "emptyTitle": "Aucune déclaration d'utilisateur final",
+      "emptyBody": "Téléversez la déclaration signée de chaque utilisateur final couvert par cette licence.",
+      "expired": "Expirée",
+      "uploadLabel": "Déclaration d'utilisateur final {number}",
+      "removeTitle": "Retirer cette déclaration ?",
+      "removeBody": "La déclaration est détachée de la licence. Le document reste sur la fiche de l'utilisateur final.",
+      "removeConfirm": "Retirer la déclaration"
+    },
+    "linkCard": {
+      "title": "Licences d'exportation",
+      "body": "Soldes, validité et déclarations d'utilisateur final pour les biens contrôlés."
+    }
   }
 }

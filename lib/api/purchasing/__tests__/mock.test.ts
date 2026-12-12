@@ -68,12 +68,12 @@ describe("purchase orders mock: reads", () => {
 
 describe("purchase orders mock: writes", () => {
   it("creates a draft; refuses a non-supplier, an archived product, a contradiction", async () => {
-    const po = await api.create({ supplier_id: SUPPLIERS[4].id, currency: "EUR", incoterm: "FCA", incoterm_place: "Izmir", lines: [line(10, "10", "C62", "210")], insurance_cover_pct: "110", trade_direction: "import" });
+    const po = await api.create({ supplier_id: SUPPLIERS[4].id, currency: "EUR", incoterm: "FCA", incoterm_place: "Izmir", lines: [line(10, "10", "C62", "210")], insurance_cover_pct: "110", trade_direction: "import", trade_flow: "direct" });
     expect(po).toMatchObject({ status: "draft", currency: "EUR", total_amount: "2100.00", version: 1 });
     expect(po.order_date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect((await err(api.create({ supplier_id: BUYERS[0].id, currency: "EUR", lines: [line(10, "1", "C62")], insurance_cover_pct: "110", trade_direction: "export" }))).code).toBe("not_a_supplier");
-    expect((await err(api.create({ supplier_id: SUPPLIERS[2].id, currency: "INR", lines: [line(16, "1", "MTR")], insurance_cover_pct: "110", trade_direction: "export" }))).code).toBe("product_not_found");
-    expect((await err(api.create({ supplier_id: SUPPLIERS[4].id, currency: "EUR", incoterm: "FOB", freight_amount: "50", lines: [line(10, "1", "C62", "1")], insurance_cover_pct: "110", trade_direction: "export" }))).code).toBe("freight_not_allowed");
+    expect((await err(api.create({ supplier_id: BUYERS[0].id, currency: "EUR", lines: [line(10, "1", "C62")], insurance_cover_pct: "110", trade_direction: "export", trade_flow: "direct" }))).code).toBe("not_a_supplier");
+    expect((await err(api.create({ supplier_id: SUPPLIERS[2].id, currency: "INR", lines: [line(16, "1", "MTR")], insurance_cover_pct: "110", trade_direction: "export", trade_flow: "direct" }))).code).toBe("product_not_found");
+    expect((await err(api.create({ supplier_id: SUPPLIERS[4].id, currency: "EUR", incoterm: "FOB", freight_amount: "50", lines: [line(10, "1", "C62", "1")], insurance_cover_pct: "110", trade_direction: "export", trade_flow: "direct" }))).code).toBe("freight_not_allowed");
   });
 
   it("only drafts change lines; supplier dates change while open; acknowledging moves issued on", async () => {
@@ -127,33 +127,5 @@ describe("purchase orders mock: writes", () => {
     expect(po.ref).toBe("PO-26-0033");
     expect((await err(callOp("update_purchase_order", { path: { purchase_order_id: poId(3) }, body: { notes: "x" } }))).status).toBe(428);
     setApiMode(null);
-  });
-});
-
-describe("supplier advances (PO-05)", () => {
-  it("a request to pay waits for approval; a past payment is recorded", async () => {
-    const po = await api.get(poId(10));
-    const req = await api.createPayment({ purchase_order_id: po.id, amount: "200000", currency: "INR" });
-    expect(req).toMatchObject({ status: "awaiting_approval", amount: "200000.00", paid_on: null });
-    expect(req.approval_id).toBeTruthy();
-    const rec = await api.createPayment({ purchase_order_id: po.id, amount: "50000", currency: "INR", paid_on: "2026-11-01", reference: "UTR 123" });
-    expect(rec).toMatchObject({ status: "recorded", approval_id: null });
-    expect((await err(api.createPayment({ purchase_order_id: po.id, amount: "800000", currency: "INR" }))).fieldErrors).toEqual({ amount: "advance_exceeds_total" });
-    expect((await err(api.createPayment({ purchase_order_id: poId(1), amount: "1", currency: "INR" }))).code).toBe("not_payable");
-
-    expect((await err(api.markPaymentPaid(req.id, { paid_on: "2026-11-02", reference: "UTR 9" }, req.version))).code).toBe("not_approved");
-    expect((await err(api.decidePayment(req.id, "reject", ""))).code).toBe("reason_required");
-    const approved = await api.decidePayment(req.id, "approve");
-    expect(approved.status).toBe("approved");
-    const paid = await api.markPaymentPaid(req.id, { paid_on: "2026-11-02", reference: "UTR 9" }, approved.version);
-    expect(paid).toMatchObject({ status: "paid", reference: "UTR 9" });
-    expect((await err(api.cancelPayment(req.id, "x", paid.version))).code).toBe("already_paid");
-    expect((await api.payments(po.id)).map((p) => p.status).sort()).toEqual(["paid", "recorded"]);
-  });
-
-  it("only people who decide approvals can approve", async () => {
-    const [pending] = (await api.payments(poId(2))).filter((p) => p.status === "awaiting_approval");
-    setMockPermissions(["trade:read", "trade:write", "master:read"]);
-    expect((await err(api.decidePayment(pending.id, "approve"))).status).toBe(403);
   });
 });

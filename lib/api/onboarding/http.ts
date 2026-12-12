@@ -1,9 +1,10 @@
-import { request } from "@/lib/api/core/http";
-import type { OnboardingApi, OnboardingState } from "./api";
+import { api } from "@/lib/api/core/typed";
+import type { OnboardingApi } from "./api";
 
 export const onboardingHttp: OnboardingApi = {
-  // MOCK: GET /workspace/onboarding not in openapi.json (wizard progress, skips, trade lanes, checklist)
-  state: () => request<OnboardingState>("/workspace/onboarding"),
-  // MOCK: PATCH /workspace/onboarding not in openapi.json
-  update: (patch, ifMatch) => request<OnboardingState>("/workspace/onboarding", { method: "PATCH", body: patch, ifMatch }),
+  get: () => api.get("/onboarding"),
+  complete: (step) => api.post("/onboarding/steps/{step}/complete", { path: { step } }),
+  skip: (step) => api.post("/onboarding/steps/{step}/skip", { path: { step } }),
+  dismiss: () => api.post("/onboarding/checklist/dismiss"),
+  restore: () => api.post("/onboarding/checklist/restore"),
 };

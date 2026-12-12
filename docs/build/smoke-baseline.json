@@ -1,0 +1,334 @@
+{
+  "_generate": "Run the three smokes (docs/build/HTTP_SMOKE.md, CI section), then: node scripts/smoke-compare.mjs --init smoke-owner.json docs/build/smoke-baseline.json demo_owner && node scripts/smoke-compare.mjs --init smoke-writes.json docs/build/smoke-baseline.json demo_owner && node scripts/smoke-compare.mjs --init smoke-viewer.json docs/build/smoke-baseline.json demo_viewer",
+  "_invite_preview": "/invite/[token] (demo_owner, demo_viewer): the http smoke opens /invite/inv-demo-token, a demo token with no invitation on the backend, so preview_invitation answers 404 invitation_not_found and the screen shows its not-found state; expected since FE #10.",
+  "_seed_432": "/purchasing/orders/[id]/preview (demo_owner: POST /documents/generate/preview is blocked, status 0, and the screen shows its error state; demo_viewer: the same call answers 403 or is blocked (status 0) from run to run, so both are listed) and /price-lists/[id] (demo_viewer: GET /products and /products/{id}/packings answer 403): the backend seed gave these routes samples and these calls still fail; tracked in FE #432, remove these entries with its fix.",
+  "_origin_worksheets": "/products/[id]/origin/[worksheetId] (demo_owner, demo_viewer): new in FE #43; the demo seed has no origin worksheets, so the smoke opens a sample id and get_origin_worksheet answers a handled 404.",
+  "_export_licences": "/compliance/export-licences/[id] (demo_owner, demo_viewer): new in FE #39; the demo seed has no export licences yet, so the smoke has no sample and skips the route.",
+  "_portal_me": "/portal, /portal/purchase-orders/[id], /portal/shipments/[id] (demo_owner, demo_viewer): backend #834 (BE #182) added GET /portal/me for outside people; the smoke signs in as staff, so it answers 403 instead of the old 404. Expected until the smoke signs in as a portal person.",
+  "_cases": "/cases/[id] (demo_owner, demo_viewer): new in FE #149; the demo seed has no cases yet, so the smoke has no sample and skips the route. Drop @skipped once the backend demo seed adds a case.",
+  "_ops_console": "/ops, /ops/insights, /ops/insights/[workspaceId], /ops/credits, /ops/credits/rates, /ops/signups, /ops/workspaces (demo_owner, demo_viewer): the platform console is EximFlow-staff only. The smoke signs in as workspace users and the smoke backend has no staff organisation, so GET /ops/v1/me answers 403 operator_only (backend resolve_operator: staff org, an active platform_operators row and a fresh step-up are all required) and the gate shows the not-found page (@error); expected by design (FE #263, #426; confirmed by the backend s18, 2026-12-12). /ops/workspaces/[workspaceId] and /ops/workspaces/[workspaceId]/credits are @skipped: no workspace can be listed without staff. Covered with a staff session by the ops e2e specs (mock mode). Smoke-testing them for real needs a seeded operator identity (env/seed task).",
+  "_bom_dg": "/products/[id]/bom (demo_owner, demo_viewer): the demo seed has no bill of materials or dangerous-goods data, so GET /products/{id}/bom and /dangerous-goods answer a handled 404 (the adapters read it as 'none yet'); new in FE #43 (PRD-03). Expected until the seed adds them.",
+  "_new_detail_routes": "/guarantees/[id], /returns/[id], /purchasing/job-work/[id] (demo_owner, demo_viewer): new in FE #146/#147/#148; the backend demo seed has no guarantee, return or job-work order yet (backend #979/#981 pending), so the smoke has no sample and skips the route. The viewer reads these lists fine (GET /bank-guarantees, /returns, /job-work-orders answer 200, empty), it is the empty seed, not a permission. Drop @skipped once the seed adds one.",
+  "_mcp_grants": "/settings/external-systems (demo_owner, demo_viewer where listed): GET /external-systems/mcp-grants is a // MOCK: endpoint not yet in openapi.json (lib/api/external-systems/api.ts), so the real backend answers 404. Remove the line when the backend adds it.",
+  "_onboarding_import": "/settings/data/onboarding-import/[id] (demo_owner, demo_viewer): the demo seed has no onboarding import, so the smoke has no sample and skips the route. Drop @skipped once the seed adds one.",
+  "demo_owner": {
+    "/ai/activity/[runId]": [
+      "GET /api/v1/ai/runs/{id} 404"
+    ],
+    "/ai/desks/cases/[caseId]": [
+      "GET /api/v1/desk-cases/{id} 404",
+      "GET /api/v1/desk-cases/{id}/turns 404"
+    ],
+    "/ai/regulatory-watch": [
+      "GET /api/v1/regulatory-watch/proposals 404"
+    ],
+    "/ai/voice-notes": [
+      "GET /api/v1/voice-notes 404"
+    ],
+    "/cases/[id]": [
+      "@skipped"
+    ],
+    "/claims/[id]": [
+      "GET /api/v1/claims/{id} 404"
+    ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
+    ],
+    "/document-sets/[id]": [
+      "GET /api/v1/document-sets/{id} 404"
+    ],
+    "/guarantees/[id]": [
+      "@skipped"
+    ],
+    "/invite/[token]": [
+      "GET /api/v1/invitations/inv-demo-token/preview 404"
+    ],
+    "/licences/[id]": [
+      "GET /api/v1/licences/{id} 404"
+    ],
+    "/ops": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits/rates": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/insights": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/insights/[workspaceId]": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/signups": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces/[workspaceId]": [
+      "@skipped"
+    ],
+    "/ops/workspaces/[workspaceId]/credits": [
+      "@skipped"
+    ],
+    "/portal": [
+      "GET /api/v1/portal/me 403"
+    ],
+    "/portal/purchase-orders/[id]": [
+      "GET /api/v1/portal/me 403",
+      "GET /api/v1/portal/purchase-orders/{id} 404"
+    ],
+    "/portal/shipments/[id]": [
+      "GET /api/v1/portal/me 403",
+      "GET /api/v1/portal/shipments/{id} 404"
+    ],
+    "/products/[id]": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/bom": [
+      "GET /api/v1/products/{id}/bom 404",
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/certificates": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/classification": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/dg": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
+    ],
+    "/products/[id]/packing": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/prices": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/specs": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/suppliers": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/purchasing/job-work/[id]": [
+      "@skipped"
+    ],
+    "/purchasing/orders/[id]/preview": [
+      "POST /api/v1/documents/generate/preview 0",
+      "@error"
+    ],
+    "/reports/dashboards/[id]": [
+      "GET /api/v1/dashboards/{id} 404"
+    ],
+    "/returns/[id]": [
+      "@skipped"
+    ],
+    "/s/[token]": [
+      "GET /api/v1/public/shares/{id} 404"
+    ],
+    "/settings": [
+      "GET /api/v1/workspace/deletion-request 404"
+    ],
+    "/settings/data/onboarding-import/[id]": [
+      "@skipped"
+    ],
+    "/settings/external-systems": [
+      "GET /api/v1/external-systems/mcp-grants 404"
+    ],
+    "/settings/outside-people": [
+      "GET /api/v1/portal-uploads 404"
+    ],
+    "/settings/security": [
+      "GET /api/v1/workspace/deletion-request 404"
+    ],
+    "/shipments/[id]/dg-declaration": [
+      "GET /api/v1/shipments/{id}/dg-declaration 409"
+    ],
+    "/stock/lots/[id]": [
+      "GET /api/v1/lots/{id} 404"
+    ],
+    "/stock/lots/[id]/coa": [
+      "GET /api/v1/lots/{id} 404"
+    ]
+  },
+  "demo_viewer": {
+    "/ai/activity/[runId]": [
+      "GET /api/v1/ai/runs/{id} 404"
+    ],
+    "/ai/desks/cases/[caseId]": [
+      "GET /api/v1/desk-cases/{id} 404",
+      "GET /api/v1/desk-cases/{id}/turns 404"
+    ],
+    "/ai/recovery": [
+      "GET /api/v1/exceptions 403"
+    ],
+    "/ai/regulatory-watch": [
+      "GET /api/v1/regulatory-watch/proposals 404"
+    ],
+    "/ai/voice-notes": [
+      "GET /api/v1/voice-notes 404"
+    ],
+    "/approvals": [
+      "GET /api/v1/settings/approval-limits 403"
+    ],
+    "/cases/[id]": [
+      "@skipped"
+    ],
+    "/claims/[id]": [
+      "GET /api/v1/claims/{id} 404"
+    ],
+    "/compliance/export-licences/[id]": [
+      "@skipped"
+    ],
+    "/document-sets/[id]": [
+      "GET /api/v1/document-sets/{id} 404"
+    ],
+    "/guarantees/[id]": [
+      "@skipped"
+    ],
+    "/invite/[token]": [
+      "GET /api/v1/invitations/inv-demo-token/preview 404"
+    ],
+    "/ops": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/credits/rates": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/insights": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/insights/[workspaceId]": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/signups": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces": [
+      "GET /ops/v1/me 403",
+      "@error"
+    ],
+    "/ops/workspaces/[workspaceId]": [
+      "@skipped"
+    ],
+    "/ops/workspaces/[workspaceId]/credits": [
+      "@skipped"
+    ],
+    "/portal": [
+      "GET /api/v1/portal/me 403"
+    ],
+    "/portal/purchase-orders/[id]": [
+      "GET /api/v1/portal/me 403",
+      "GET /api/v1/portal/purchase-orders/{id} 404"
+    ],
+    "/portal/shipments/[id]": [
+      "GET /api/v1/portal/me 403",
+      "GET /api/v1/portal/shipments/{id} 404"
+    ],
+    "/price-lists/[id]": [
+      "GET /api/v1/products 403",
+      "GET /api/v1/products/{id}/packings 403"
+    ],
+    "/products/[id]": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/bom": [
+      "GET /api/v1/products/{id}/bom 404",
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/certificates": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/classification": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/dg": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/origin/[worksheetId]": [
+      "GET /api/v1/origin-worksheets/{id} 404"
+    ],
+    "/products/[id]/packing": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/prices": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/specs": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/products/[id]/suppliers": [
+      "GET /api/v1/products/{id}/dangerous-goods 404"
+    ],
+    "/purchasing/job-work/[id]": [
+      "@skipped"
+    ],
+    "/purchasing/orders/[id]/preview": [
+      "POST /api/v1/documents/generate/preview 0",
+      "POST /api/v1/documents/generate/preview 403",
+      "@error"
+    ],
+    "/reports/dashboards/[id]": [
+      "GET /api/v1/dashboards/{id} 404"
+    ],
+    "/returns/[id]": [
+      "@skipped"
+    ],
+    "/s/[token]": [
+      "GET /api/v1/public/shares/{id} 404"
+    ],
+    "/settings/ai/usage": [
+      "GET /api/v1/ai/usage 403"
+    ],
+    "/settings/data/import": [
+      "GET /api/v1/imports/templates/parties 403"
+    ],
+    "/settings/data/onboarding-import/[id]": [
+      "@skipped"
+    ],
+    "/settings/templates/[type]/design": [
+      "GET /api/v1/document-templates 403",
+      "GET /api/v1/document-templates/builtin 403",
+      "GET /api/v1/document-templates/layout-schema 403"
+    ],
+    "/shipments/[id]": [
+      "GET /api/v1/shipments/{id}/exceptions 403"
+    ],
+    "/shipments/[id]/dg-declaration": [
+      "GET /api/v1/shipments/{id}/dg-declaration 409"
+    ],
+    "/shipments/[id]/freight": [
+      "GET /api/v1/freight-quotes 403"
+    ],
+    "/shipments/[id]/tracking": [
+      "GET /api/v1/shipments/{id}/exceptions 403"
+    ],
+    "/stock/lots/[id]": [
+      "GET /api/v1/lots/{id} 404"
+    ],
+    "/stock/lots/[id]/coa": [
+      "GET /api/v1/lots/{id} 404"
+    ]
+  }
+}

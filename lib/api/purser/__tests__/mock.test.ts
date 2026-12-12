@@ -38,7 +38,7 @@ describe("conversations", () => {
     expect(page.next_cursor).toBe("3");
     const times = page.items.map((c) => Date.parse(c.last_message_at ?? c.created_at));
     expect([...times].sort((a, b) => b - a)).toEqual(times);
-    const rest = await purserApi.conversations({ cursor: page.next_cursor, limit: 50 });
+    const rest = await purserApi.conversations({ cursor: page.next_cursor, limit: 50, include_archived: true });
     expect(rest.items.some((c) => c.status === "archived")).toBe(true);
   });
 
@@ -52,10 +52,23 @@ describe("conversations", () => {
     expect(err.code).toBe("skill_not_active");
   });
 
-  it("archives and restores (not in the contract yet)", async () => {
+  it("archives and restores; both are idempotent and the list hides archived unless asked (AC1, AC2)", async () => {
     const [first] = (await purserApi.conversations()).items;
     expect((await purserApi.archive(first.id)).status).toBe("archived");
-    expect((await failure(purserApi.archive(first.id))).kind).toBe("conflict");
+    expect((await purserApi.archive(first.id)).status).toBe("archived");
+    expect((await purserApi.conversations({ limit: 50 })).items.some((c) => c.id === first.id)).toBe(false);
+    expect((await purserApi.conversations({ limit: 50, include_archived: true })).items.some((c) => c.id === first.id)).toBe(true);
+    expect((await purserApi.restore(first.id)).status).toBe("active");
+    expect((await purserApi.restore(first.id)).status).toBe("active");
+    expect((await purserApi.conversations({ limit: 50 })).items.some((c) => c.id === first.id)).toBe(true);
+    expect((await failure(purserApi.archive("nope"))).kind).toBe("not_found");
+  });
+
+  it("keeps the list readable and archive/restore working with Purser off (AC4)", async () => {
+    const [first] = (await purserApi.conversations()).items;
+    setMockWorkspaceAi(false);
+    expect((await purserApi.conversations({ limit: 5 })).items.length).toBeGreaterThan(0);
+    expect((await purserApi.archive(first.id)).status).toBe("archived");
     expect((await purserApi.restore(first.id)).status).toBe("active");
   });
 });
@@ -130,7 +143,7 @@ describe("asking", () => {
     const empty = await failure(purserApi.ask(c.id, "   "));
     expect(empty.kind).toBe("validation");
     expect(empty.fieldErrors).toEqual({ content: "Ask a question." });
-    const archived = (await purserApi.conversations({ limit: 50 })).items.find((x) => x.status === "archived")!;
+    const archived = (await purserApi.conversations({ limit: 50, include_archived: true })).items.find((x) => x.status === "archived")!;
     expect((await failure(purserApi.ask(archived.id, "Hello"))).code).toBe("conversation_archived");
     expect((await failure(purserApi.ask("nope", "Hello"))).kind).toBe("not_found");
     setMockWorkspaceAi(false);
@@ -152,11 +165,14 @@ describe("http adapter", () => {
     await purserApi.conversations({ limit: 10 });
     await purserApi.ask("c-1", "Hello", { idempotencyKey: "k-1" });
     await purserApi.archive("c-1");
+    await purserApi.conversations({ include_archived: true });
     expect(calls[0].url).toMatch(/\/api\/v1\/purser\/conversations\?limit=10$/);
     expect(calls[1].url).toMatch(/\/purser\/conversations\/c-1\/messages$/);
     expect(calls[1].init.method).toBe("POST");
     expect(JSON.parse(String(calls[1].init.body))).toEqual({ content: "Hello" });
     expect((calls[1].init.headers as Record<string, string>)["Idempotency-Key"]).toBe("k-1");
     expect(calls[2].url).toMatch(/\/purser\/conversations\/c-1\/archive$/);
+    expect(calls[2].init.method).toBe("POST");
+    expect(calls[3].url).toMatch(/\/purser\/conversations\?include_archived=true$/);
   });
 });

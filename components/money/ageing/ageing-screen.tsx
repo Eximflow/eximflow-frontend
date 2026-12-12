@@ -11,7 +11,7 @@ import * as D from "@/lib/api/payments/decimal";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
-import { Amount, MoneyTabs, useMainWidth, useMoneyT, useSetParams, useUrlFlag, useWorkspaceDay } from "../shared";
+import { Amount, MoneyTabs, useMainWidth, useMoneyT, useSetParams, useUrlFlag } from "../shared";
 
 /** Which column sets the table shows: both when there is room, else the one the person picked. */
 type Cols = { buckets: boolean; security: boolean };
@@ -22,17 +22,15 @@ const SOURCES: FxRateSource[] = ["reference", "bank", "manual"];
 
 export function AgeingScreen() {
   const t = useMoneyT();
-  const { baseCurrency } = useWorkspaceDay();
   const [group] = useUrlFlag("group");
-  const [base] = useUrlFlag("base");
+  const [onlyCurrency] = useUrlFlag("currency");
   const [source] = useUrlFlag("source");
   const [colsParam] = useUrlFlag("cols");
   const setParams = useSetParams();
   const roomy = useMainWidth() >= BOTH_FIT;
   const cols: Cols = roomy ? { buckets: true, security: true } : colsParam === "security" ? { buckets: false, security: true } : { buckets: true, security: false };
   const groupBy = group === "currency" ? null : "buyer";
-  const currency = base ?? baseCurrency;
-  const report = useAgeing({ group_by: groupBy, currency, rate_source: (source as FxRateSource | null) ?? undefined, limit: 200 });
+  const report = useAgeing({ group_by: groupBy, currency: onlyCurrency ?? undefined, rate_source: (source as FxRateSource | null) ?? undefined, limit: 200 });
   const r = report.data;
   const rows = r ? ageingRows(r) : [];
   useBreadcrumb(t("ageing.title"));
@@ -72,7 +70,7 @@ export function AgeingScreen() {
             </div>
           )}
           <div className="w-44">
-            <CurrencyPicker label={t("ageing.base")} value={currency} onChange={(v) => setParams({ base: v && v !== baseCurrency ? v : null })} />
+            <CurrencyPicker label={t("ageing.onlyIn")} placeholder={t("ageing.allCurrencies")} value={onlyCurrency ?? ""} onChange={(v) => setParams({ currency: v || null })} />
           </div>
           <div className="w-44">
             <Select
@@ -214,7 +212,8 @@ function AgeingTable({ report, rows, cols }: { report: AgeingReport; rows: Rows;
                 <tr key={c.currency} className={cn(i === 0 && "border-t border-line-soft", "hover:bg-subtle/60")}>
                   {i === 0 ? (
                     <th scope="row" rowSpan={row.currencies.length + (grouped ? 1 : 0)} className="sticky start-0 z-[1] bg-panel px-3 py-2.5 text-start align-top font-medium shadow-[1px_0_0_var(--color-line-soft)]">
-                      <span className="block max-w-40 truncate" title={row.label}>{row.label}</span>
+                      {/* 128 px: at 1024 the buckets table must fit beside a classic ~15 px scrollbar and wider Linux (CI) font metrics. */}
+                      <span className="block max-w-32 truncate" title={row.label}>{row.label}</span>
                       {row.shares && <ShareBar shares={row.shares} />}
                     </th>
                   ) : null}

@@ -1,0 +1,166 @@
+name: agent-gate
+
+# A ticket's verification gate on GitHub's runners instead of the orchestrator's Mac, which allows one Playwright run
+# at a time (#240, backend #664). `scripts/agents/cloud-gate.sh` pushes the ticket's committed HEAD plus one empty
+# commit to a throwaway `gate/...` branch. Its message holds the arguments:
+#   line 1  "gate: <vitest args>"        (empty: no unit tests beyond the checks)
+#   line 2  "e2e: <playwright args>"     (optional: named specs, mock mode, desktop + phone)
+#   line 3  "http: <playwright args>"    (optional: tests/e2e/http specs against backend dev, booted here exactly
+#                                         like CI's `smoke` job: migrated, reference + demo seed, fake providers)
+#   line 4  "smoke: yes"                 (optional: CI's `smoke` job itself: the three http-smoke runs and the
+#                                         compare with docs/build/smoke-baseline.json; smoke-out/ is uploaded)
+# The script deletes the branch afterwards. One job per gate, so it stays cheap next to the PR CI.
+
+on:
+  push:
+    branches: ["gate/**"]
+
+concurrency:
+  group: agent-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GATE_MESSAGE: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      # Same tsc/eslint caches as CI's `check` job (#270): restored from dev's runs, content-keyed so stale entries
+      # only cost a re-check.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            tsconfig.tsbuildinfo
+            node_modules/.cache/eslint
+          key: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-${{ github.sha }}
+          restore-keys: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-
+      - name: Parse gate arguments
+        id: args
+        run: |
+          first="${GATE_MESSAGE%%$'\n'*}"
+          vitest="${first#gate: }"
+          e2e=""
+          if [[ "$GATE_MESSAGE" == *$'\n'"e2e: "* ]]; then e2e="${GATE_MESSAGE#*$'\n'e2e: }"; e2e="${e2e%%$'\n'*}"; fi
+          http=""
+          if [[ "$GATE_MESSAGE" == *$'\n'"http: "* ]]; then http="${GATE_MESSAGE#*$'\n'http: }"; http="${http%%$'\n'*}"; fi
+          smoke=""
+          if [[ "$GATE_MESSAGE" == *$'\n'"smoke: "* ]]; then smoke="${GATE_MESSAGE#*$'\n'smoke: }"; smoke="${smoke%%$'\n'*}"; fi
+          [ "$smoke" = yes ] || smoke=""   # only the exact value `yes` turns it on
+          echo "vitest args: ${vitest:-none}"; echo "e2e args: ${e2e:-none}"; echo "http args: ${http:-none}"; echo "smoke: ${smoke:-no}"
+          { echo "smoke<<EOF"; echo "$smoke"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+          { echo "vitest<<EOF"; echo "$vitest"; echo "EOF"; echo "e2e<<EOF"; echo "$e2e"; echo "EOF"; echo "http<<EOF"; echo "$http"; echo "EOF"; } >> "$GITHUB_OUTPUT"
+      # Every check runs even when an earlier one failed, so one gate run reports every problem.
+      - name: Types
+        run: pnpm typecheck
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: pnpm lint --cache --cache-strategy content --cache-location node_modules/.cache/eslint
+      - name: Wording, strings, catalogues, generated client
+        if: ${{ !cancelled() }}
+        run: pnpm check:wording && pnpm check:strings && pnpm check:catalogues && pnpm api:check
+      - name: Unit tests
+        if: ${{ !cancelled() && steps.args.outputs.vitest != '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.vitest }}
+        run: printf '%s' "$ARGS" | xargs pnpm vitest run
+      - name: Chromium (cached per Playwright version)
+        if: ${{ !cancelled() && (steps.args.outputs.e2e != '' || steps.args.outputs.http != '' || steps.args.outputs.smoke != '') }}
+        uses: ./.github/actions/playwright
+      - name: e2e (mock mode; Playwright builds and starts the app itself)
+        if: ${{ !cancelled() && steps.args.outputs.e2e != '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.e2e }}
+          # Same as CI's mock e2e build (NEXT_PUBLIC_* are inlined at build time). Only here: unit tests run
+          # without them, as in CI's `check` job.
+          NEXT_PUBLIC_API_MODE: mock
+          NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+          NEXT_PUBLIC_DEV_CATALOGUE: "1"
+        run: printf '%s' "$ARGS" | xargs pnpm e2e --reporter=line,github
+      # http e2e (s15b): the real backend from `dev`, set up exactly like CI's `smoke` job (ci.yml).
+      - uses: actions/checkout@v4
+        if: ${{ !cancelled() && (steps.args.outputs.http != '' || steps.args.outputs.smoke != '') }}
+        with:
+          repository: Eximflow/eximflow-backend
+          ref: dev
+          path: backend
+      - uses: astral-sh/setup-uv@v5
+        if: ${{ !cancelled() && (steps.args.outputs.http != '' || steps.args.outputs.smoke != '') }}
+        with:
+          enable-cache: false
+      - name: Backend stack, migrate, seed, start
+        if: ${{ !cancelled() && (steps.args.outputs.http != '' || steps.args.outputs.smoke != '') }}
+        working-directory: backend
+        env:
+          APP_ENV: development
+          AUTH_PROVIDER: fake
+          LLM_PROVIDER_MODE: fake
+          EMBEDDING_PROVIDER: fake
+          CORS_ORIGINS: '["http://localhost:3101","http://localhost:3098"]'
+        run: |
+          docker compose up -d --wait postgres redis qdrant rustfs
+          uv sync --frozen
+          docker compose exec -T postgres psql -U postgres -d eximflow -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'eximflow_screening_lists') THEN CREATE ROLE eximflow_screening_lists NOLOGIN NOBYPASSRLS; END IF; END \$\$;"
+          make migrate
+          uv run python -m app.seed reference
+          uv run python -m app.seed demo
+          nohup uv run uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8000/api/v1/readyz && exit 0; sleep 2; done
+          cat ../backend.log; exit 1
+      - name: e2e http (real backend; Playwright builds the http-mode app itself; skipped when smoke is set, which runs alone)
+        if: ${{ !cancelled() && steps.args.outputs.http != '' && steps.args.outputs.smoke == '' }}
+        env:
+          ARGS: ${{ steps.args.outputs.http }}
+        run: printf '%s' "$ARGS" | xargs pnpm e2e:http --reporter=line,github
+      # CI's `smoke` job (ci.yml), same commands: the http-mode build, three smoke runs, the compare.
+      - name: Start the web app (http mode, port 3098)
+        if: ${{ !cancelled() && steps.args.outputs.smoke != '' }}
+        env:
+          NEXT_PUBLIC_API_MODE: http
+          NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+        run: |
+          pnpm build > build.log 2>&1 || { cat build.log; exit 1; }
+          nohup pnpm start --port 3098 > web.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3098/sign-in && exit 0; sleep 2; done
+          cat web.log; exit 1
+      - name: Smoke as owner, viewer and key writes
+        if: ${{ !cancelled() && steps.args.outputs.smoke != '' }}
+        env:
+          SMOKE_BASE: http://localhost:3098
+          SMOKE_API: http://localhost:8000
+          CONC: "3"
+        run: |
+          mkdir -p smoke-out
+          node scripts/http-smoke.mjs demo_owner smoke-out/smoke-owner.json
+          node scripts/http-smoke.mjs demo_viewer smoke-out/smoke-viewer.json
+          node scripts/http-smoke.mjs demo_owner smoke-out/smoke-writes.json --writes
+      - name: Compare smoke with the baseline
+        if: ${{ !cancelled() && steps.args.outputs.smoke != '' }}
+        run: |
+          status=0
+          node scripts/smoke-compare.mjs smoke-out/smoke-owner.json docs/build/smoke-baseline.json demo_owner || status=1
+          node scripts/smoke-compare.mjs smoke-out/smoke-viewer.json docs/build/smoke-baseline.json demo_viewer || status=1
+          node scripts/smoke-compare.mjs smoke-out/smoke-writes.json docs/build/smoke-baseline.json demo_owner || status=1
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.args.outputs.smoke != ''
+        with:
+          name: http-smoke
+          path: |
+            smoke-out/
+            backend.log
+            web.log
+            build.log
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure() && (steps.args.outputs.e2e != '' || steps.args.outputs.http != '')
+        with:
+          name: playwright-results
+          path: |
+            test-results/
+            backend.log
+          retention-days: 7
+          if-no-files-found: ignore

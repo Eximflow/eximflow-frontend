@@ -32,8 +32,11 @@
       "settings": "Settings"
     },
     "operations": "Operations",
+    "ownerDashboard": "Owner dashboard",
+    "alerts": "Alerts",
     "tasks": "My tasks",
     "inbox": "Inbox",
+    "cases": "Cases",
     "notifications": "Notifications",
     "calendar": "Calendar",
     "activity": "Activity",
@@ -41,8 +44,11 @@
     "enquiries": "Enquiries",
     "quotations": "Quotations",
     "salesOrders": "Sales orders",
+    "returns": "Returns",
     "purchaseOrders": "Purchase orders",
+    "openDemand": "Open demand",
     "goodsReceipts": "Goods receipts",
+    "jobWork": "Job work",
     "rfqs": "Supplier RFQs",
     "stock": "Stock",
     "shipments": "Shipments",
@@ -109,9 +115,12 @@
     "aiFeatures": "AI features",
     "aiSkills": "Skills",
     "externalSystems": "External systems",
+    "leadSources": "Lead sources",
     "screening": "Screening",
     "shareLinks": "Share links",
-    "outsidePeople": "Outside people"
+    "outsidePeople": "Outside people",
+    "guarantees": "Guarantees",
+    "commissions": "Commissions"
   },
   "mobile": {
     "tabs": "Primary mobile",
@@ -123,7 +132,9 @@
     "yours": "Your workspaces",
     "onHold": "On hold",
     "create": "Create a workspace",
-    "switched": "Switched to {name}"
+    "switched": "Switched to {name}",
+    "switchFailed": "Couldn't switch to {name}. Try again.",
+    "demoFallback": "Signed in as the owner: {role} isn't in this demo workspace"
   },
   "topbar": {
     "breadcrumb": "Breadcrumb",
@@ -257,7 +268,8 @@
     "privacy": "Support sees your message and the page you were on, never your records unless you share them.",
     "send": "Send to support",
     "sending": "Sending…",
-    "sent": "Sent to EximFlow support. We’ll reply by email."
+    "sent": "Sent to EximFlow support. We’ll reply by email.",
+    "sentRef": "Sent to EximFlow support. Quote {reference} if you write to us."
   },
   "userMenu": {
     "label": "Account menu for {name}",
@@ -338,6 +350,28 @@
     "approve": "Approve the selected item",
     "reject": "Reject with a reason"
   },
+  "credits": {
+    "earlyAccess": "Free during early access. We’ll give at least 30 days’ notice before paid plans start.",
+    "low": "AI credits are running low: {amount} left this month.",
+    "seeUsage": "See usage",
+    "askMore": "Ask for more",
+    "paused": "AI is paused: this month’s credits are used up. You can keep working by hand.",
+    "pausedFor": {
+      "allowance_exhausted": "Some AI features are paused: this month’s included allowance for them is used up. You can keep working by hand.",
+      "credits_cap_reached": "AI is paused: your workspace has reached its monthly credit limit. You can keep working by hand.",
+      "ai_off_for_deployment": "AI is switched off for this EximFlow installation. You can keep working by hand.",
+      "feature_off_for_deployment": "This AI feature is switched off for this EximFlow installation. You can keep working by hand.",
+      "ai_off_for_workspace": "AI is switched off for this workspace. You can keep working by hand.",
+      "feature_off_for_workspace": "This AI feature is switched off for this workspace. You can keep working by hand.",
+      "shadow_for_deployment": "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
+      "shadow_for_workspace": "AI is running in the background only for now; its results aren’t shown yet. You can keep working by hand.",
+      "shadow_unsupported": "AI is paused: this feature can’t run in watch-only mode yet. You can keep working by hand.",
+      "platform_override": "AI is paused for this workspace by the EximFlow team. You can keep working by hand."
+    },
+    "requestMore": "Request more credits",
+    "requestSent": "Request sent, waiting for review",
+    "dismiss": "Dismiss this message"
+  },
   "connection": {
     "offline": "You’re offline. What you type stays on this page and saves when the connection returns.",
     "reconnecting": "Reconnecting…",
@@ -380,7 +414,9 @@
       "retry": "Try again",
       "report": "Report the problem",
       "reported": "Reported. Support will follow up by email.",
-      "ref": "Reference {ref}"
+      "ref": "Reference {ref}",
+      "reporting": "Reporting…",
+      "reportedRef": "Reported. Quote {reference} if you write to us."
     },
     "noAccess": {
       "eyebrow": "No access",
@@ -391,7 +427,10 @@
       "whoToAsk": "Who can give access",
       "ask": "Ask for access",
       "asked": "Access requested",
-      "sent": "Request sent to {name} and the other admins."
+      "sent": "Request sent to {name} and the other admins.",
+      "asking": "Asking…",
+      "sentCount": "{count, plural, =0 {Request saved. No owner or admin could be told right now.} one {Sent to # person} other {Sent to # people}}",
+      "already": "You already asked for this page today. The owners and admins have it."
     },
     "suspended": {
       "eyebrow": "Workspace on hold",
@@ -401,7 +440,26 @@
       "safe": "Nothing has been deleted. Records, documents and history are kept as they were.",
       "billing": "Update billing",
       "switch": "Switch workspace"
-    }
+    },
+    "hold": {
+      "eyebrow": "Workspace on hold",
+      "email": "Email {email}",
+      "signOut": "Sign out",
+      "checkAgain": "Check again",
+      "pending_approval": {
+        "title": "We’re reviewing your sign-up",
+        "body": "Thanks for signing up. We’ll email you as soon as your workspace is ready, usually within one working day."
+      },
+      "suspended": {
+        "title": "This workspace is paused",
+        "body": "EximFlow has paused this workspace. Write to us and we’ll help you reopen it."
+      },
+      "declined": {
+        "title": "We couldn’t approve this sign-up",
+        "body": "We couldn’t approve this workspace. If you think this is a mistake, write to us and we’ll take another look."
+      }
+    },
+    "requestsLimited": "You’ve sent several requests. Try again later."
   },
   "access": {
     "meta": {
@@ -446,7 +504,8 @@
       "continueAs": "Continue as {name}, {role}",
       "new": "New to EximFlow?",
       "create": "Create a workspace",
-      "forgot": "Forgot your password?"
+      "forgot": "Forgot your password?",
+      "continuing": "Opening your workspace…"
     },
     "signUp": {
       "step": "Step {step} of {total}",
@@ -483,6 +542,18 @@
         "1": "Fair",
         "2": "Good",
         "3": "Strong"
+      },
+      "errors": {
+        "jurisdictionRestricted": "We can’t open a workspace for this country.",
+        "limit": "You’ve created 5 workspaces in the last 24 hours. Try again tomorrow.",
+        "inProgress": "Your workspace is still being created. Try again in a minute.",
+        "providerRefused": "The sign-in service refused this company name. Try a different name.",
+        "providerUnavailable": "The sign-in service isn’t responding. Try again.",
+        "tooMany": "Too many attempts. Wait a few minutes and try again.",
+        "signedOut": "Your session ended. Sign in again to create the workspace.",
+        "fields": "Some details need fixing. Check the fields below.",
+        "generic": "We couldn’t create the workspace. Try again.",
+        "openFailed": "Your workspace is ready, but we couldn’t open it. Try again."
       }
     },
     "invite": {
@@ -500,7 +571,13 @@
       "toSignIn": "Go to sign in",
       "join": "Join {workspace}",
       "joining": "Joining…",
-      "haveAccount": "Already have an EximFlow account?"
+      "haveAccount": "Already have an EximFlow account?",
+      "revokedBody": "This invitation was withdrawn. Ask {name} for a new one.",
+      "revokedBodyNoName": "This invitation was withdrawn. Ask the person who invited you for a new one.",
+      "expiredBodyNoName": "This invitation has expired. Ask the person who invited you to send a new one.",
+      "finishing": "Opening the workspace you were invited to.",
+      "otherAccount": "You’re signed in as {email}. This invitation is for {invited}. Sign out to accept it.",
+      "signOut": "Sign out to accept"
     },
     "reset": {
       "title": "Reset your password",
@@ -523,7 +600,8 @@
       "saving": "Saving…",
       "expiredTitle": "This reset link has expired",
       "expiredBody": "Reset links work for 30 minutes. Request a new one and use it straight away.",
-      "newLink": "Send a new link"
+      "newLink": "Send a new link",
+      "clerkSub": "Enter your email, then choose “Forgot password?” to get a code."
     },
     "demoTitles": {
       "demo_owner": "Director",
@@ -627,6 +705,10 @@
     "pushOn": "Push notifications are on for this device",
     "pushOff": "Push notifications are off for this device",
     "pushDenied": "Notifications are blocked for this site",
+    "pushUnavailable": "Push isn’t available for this workspace yet.",
+    "pushColumn": "Push",
+    "pushFor": "Push: {what}",
+    "pushStateError": "Your browser kept an older push subscription. Try again, or reset notifications in the site settings.",
     "kinds": {
       "task_assigned": "Tasks assigned to me",
       "task_reminder": "Task reminders",
@@ -635,7 +717,16 @@
       "cutoff_near": "Cut-offs and deadlines",
       "payment_overdue": "Overdue payments",
       "shipment_alert": "Shipment alerts",
-      "export_ready": "Exports ready to download"
+      "export_ready": "Exports ready to download",
+      "ai_allowance": "AI allowances",
+      "expiry_reminder": "KYC files and registrations expiring",
+      "integration_failed": "Integrations that stopped working",
+      "access_request": "Requests for access",
+      "lead_received": "New leads",
+      "automation_demoted": "Automations set back to always ask",
+      "autonomy_digest": "Summary of what ran on its own",
+      "enquiry_assigned": "Enquiries assigned to me",
+      "alert_assigned": "Alerts assigned to me"
     },
     "weekStart": "First day of the week",
     "weekStartWorkspace": "Workspace default ({day})",
@@ -644,5 +735,9 @@
     "formats": "How numbers and dates look",
     "formatsHint": "Set by your workspace ({locale}). Fiscal year starts in {month}.",
     "formatsSample": "Sample"
+  },
+  "language": {
+    "machineTranslated": "Machine-translated — review in progress",
+    "inProgress": "Translation in progress — some text in English"
   }
 }

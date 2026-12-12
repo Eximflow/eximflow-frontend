@@ -63,6 +63,10 @@
       "label": "Établissements et sites",
       "description": "Bureaux, usines et entrepôts ; identifiants fiscaux par site"
     },
+    "entities": {
+      "label": "Entités juridiques",
+      "description": "Les sociétés par lesquelles votre groupe commerce : profil, numérotation et synthèse du groupe"
+    },
     "users": {
       "label": "Utilisateurs",
       "description": "Inviter des personnes, changer les rôles et plafonds de validation, désactiver"
@@ -107,6 +111,14 @@
       "label": "Intégrations",
       "description": "E-mail, WhatsApp, Tally et plus"
     },
+    "api-keys": {
+      "label": "Clés d’API",
+      "description": "Clés pour vos propres systèmes : portées, rotation et journal des requêtes"
+    },
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Envoyez des événements à vos propres systèmes : abonnements, secret de signature, livraisons"
+    },
     "data": {
       "label": "Import et export",
       "description": "Importer des données depuis Excel ; imports et exports passés"
@@ -120,8 +132,16 @@
       "description": "Connexion en deux étapes, sessions, méthodes de connexion, région des données"
     },
     "billing": {
-      "label": "Facturation et abonnement",
-      "description": "Abonnement, licences, consommation et factures"
+      "label": "Utilisation et crédits",
+      "description": "Crédits d’IA, utilisation de ce mois-ci et demandes"
+    },
+    "purchasing": {
+      "label": "Achats",
+      "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
+    "holidays": {
+      "label": "Jours ouvrés et jours fériés",
+      "description": "Jours fériés par pays, vos ajouts et retraits, et un calculateur de jours ouvrés"
     }
   },
   "home": {
@@ -173,6 +193,7 @@
     "address": "Adresse du siège",
     "addressMeta": "Imprimée sur chaque document",
     "editAddress": "Modifier l’adresse du siège",
+    "draftElsewhere": "{fields} : non appliqué ici. Ouvrez « {where} » et préremplissez-le là.",
     "money": "Argent et temps",
     "moneyMeta": "Devise de référence, exercice, fuseau horaire",
     "editMoney": "Modifier l’argent et le temps",
@@ -304,7 +325,8 @@
       "scope": "S’applique à",
       "valid": "Validité",
       "status": "Statut",
-      "print": "Sur les documents"
+      "print": "Sur les documents",
+      "entity": "Entité juridique"
     },
     "status": {
       "active": "Active",
@@ -321,13 +343,15 @@
       "issuer": "Délivrée par",
       "scope": "S’applique à",
       "print": "Imprimer sur les proformas et factures",
-      "notes": "Notes"
+      "notes": "Notes",
+      "entity": "Entité juridique"
     },
     "help": {
       "country": "Généralement votre pays ; ajoutez-en d’autres pour les établissements et entrepôts à l’étranger.",
       "number": "Tel qu’il figure sur le certificat. Les espaces sont supprimés.",
       "scope": "Un port, un établissement ou un groupe de produits, s’il ne couvre pas toute la société.",
-      "print": "Affiché dans le bloc vendeur des documents commerciaux tant qu’il est valable."
+      "print": "Affiché dans le bloc vendeur des documents commerciaux tant qu’il est valable.",
+      "entity": "L'entreprise à laquelle appartient cette immatriculation."
     },
     "placeholders": {
       "issuer": "DGFT, IRS, FTA…",
@@ -348,7 +372,8 @@
       "title": "Aucune immatriculation pour l’instant",
       "body": "Votre pack pays demande des identifiants comme {names}. Ajoutez-les pour qu’ils figurent sur les documents.",
       "yourIds": "vos identifiants fiscaux et commerciaux"
-    }
+    },
+    "addRex": "Ajouter le numéro REX"
   },
   "bank": {
     "intro": "Les comptes sur lesquels vos acheteurs paient. Chaque devise a un compte par défaut, imprimé sur les proformas et factures dans cette devise.",
@@ -398,7 +423,9 @@
       "bankAddress": "Adresse de la banque",
       "intermediaryBank": "Banque intermédiaire",
       "intermediarySwift": "SWIFT de l’intermédiaire",
-      "isDefault": "Compte par défaut pour cette devise"
+      "isDefault": "Compte par défaut pour cette devise",
+      "bankParty": "Banque (pour relancer l'avis de paiement)",
+      "bankPartyShort": "Banque pour l'avis de paiement"
     },
     "placeholders": {
       "label": "Encaissements USD – Citi",
@@ -411,7 +438,11 @@
       "swift": "8 ou 11 caractères ; doit correspondre au pays de la banque.",
       "routing": "IFSC en Inde, ABA aux États-Unis, sort code au Royaume-Uni.",
       "adCode": "Le code d’intermédiaire agréé que votre banque vous a attribué pour la douane.",
-      "isDefault": "Le premier compte d’une devise devient automatiquement celui par défaut."
+      "isDefault": "Le premier compte d’une devise devient automatiquement celui par défaut.",
+      "bankParty": "EximFlow utilise ce contact pour demander à la banque l'avis de paiement lorsqu'un paiement à l'export arrive sans avis."
+    },
+    "errors": {
+      "bankParty": "Choisissez un tiers ayant le rôle Banque."
     }
   },
   "roleNames": {
@@ -560,12 +591,11 @@
     "yes": "Autorisé",
     "no": "Non autorisé",
     "customTitle": "Rôles personnalisés",
-    "customMeta": "Partez d’un rôle, ajustez les autorisations et masquez les champs sensibles",
+    "customMeta": "Choisissez les autorisations et masquez les champs sensibles. Personne ne peut donner à un rôle plus qu’il n’a.",
     "customEmpty": "Aucun rôle personnalisé pour l’instant. Les sept rôles ci-dessus conviennent à la plupart des équipes.",
-    "basedOn": "Basé sur {role}",
     "hides": "Masque {what}",
     "permCount": "{count} autorisations",
-    "drawerBody": "Un rôle personnalisé part d’un rôle fixe. Les personnes qui le détiennent agissent avec exactement les autorisations que vous cochez.",
+    "drawerBody": "Les personnes qui détiennent un rôle personnalisé agissent avec exactement les autorisations que vous cochez. Leur rôle fixe détermine toujours leur limite d’approbation.",
     "fields": {
       "name": "Nom du rôle",
       "description": "À quoi il sert",
@@ -578,27 +608,76 @@
     },
     "help": {
       "basedOn": "Choisit les autorisations de départ ; modifiez-les ci-dessous.",
-      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires."
+      "ownerOnly": "L’export ou la suppression de l’espace de travail restent réservés aux propriétaires.",
+      "notYours": "Vous ne pouvez donner que des autorisations que vous détenez vous-même."
     },
     "hidden": {
+      "cost": "coûts fournisseurs",
+      "margin": "marges",
+      "supplier": "noms des fournisseurs",
+      "bank": "coordonnées bancaires",
       "costs": "coûts fournisseurs",
       "margins": "marges",
       "supplier_identity": "noms des fournisseurs",
       "bank_details": "coordonnées bancaires"
     },
     "hiddenHelp": {
+      "cost": "Les prix d’achat et le coût rendu apparaissent masqués.",
+      "margin": "Les marges et chiffres de bénéfice apparaissent masqués.",
+      "supplier": "Les noms des fournisseurs apparaissent masqués.",
+      "bank": "Les numéros bancaires complets restent masqués.",
       "costs": "Les prix d’achat et le coût rendu apparaissent masqués.",
       "margins": "Les marges et chiffres de bénéfice apparaissent masqués.",
       "supplier_identity": "Les noms des fournisseurs sont remplacés par un code.",
       "bank_details": "Les numéros bancaires restent masqués."
     },
     "errors": {
-      "name": "Donnez un nom au rôle."
+      "name": "Donnez un nom au rôle.",
+      "nameLong": "Le nom ne peut pas dépasser {max} caractères.",
+      "descriptionLong": "La description ne peut pas dépasser {max} caractères."
     },
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le rôle",
     "archiveBody": "Personne ne détient ce rôle. Il pourra être restauré plus tard.",
-    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle."
+    "archiveInUse": "{count, plural, one {# personne détient} other {# personnes détiennent}} ce rôle. Attribuez-leur d’abord un autre rôle.",
+    "fixedTitle": "Rôles fixes",
+    "fixedReadOnly": "Les rôles fixes sont fournis par EximFlow et ne peuvent pas être modifiés. Créez un rôle personnalisé pour en ajuster un.",
+    "kind": {
+      "fixed": "Fixe",
+      "custom": "Personnalisé"
+    },
+    "hidesSome": "Masque {what} à certains endroits",
+    "wider": "Ce rôle a des accès que vous n’avez pas : seule une personne disposant de ces accès peut le modifier.",
+    "permGroupOther": "Filtrage des sanctions et autres",
+    "fieldClass": {
+      "cost": "Masquer les coûts fournisseurs",
+      "margin": "Masquer les marges",
+      "supplier": "Masquer les noms des fournisseurs",
+      "bank": "Masquer les coordonnées bancaires complètes"
+    },
+    "hiddenYours": "Également masqué pour vous, donc il reste masqué sur les rôles que vous créez.",
+    "hiddenOnly": "Masquer seulement sur certains enregistrements",
+    "hiddenSome": "{count, plural, one {Masqué sur # type d’enregistrement} other {Masqué sur # types d’enregistrement}}",
+    "resource": {
+      "quotation": "Devis",
+      "sales_order": "Commandes clients",
+      "purchase_order": "Bons de commande",
+      "cost_sheet": "Fiches de coûts",
+      "freight": "Devis de fret et coût rendu",
+      "customs_job": "Dossiers du commissionnaire en douane",
+      "document": "Documents",
+      "approval": "Approbations",
+      "bank_account": "Comptes bancaires",
+      "vendor_bill": "Factures fournisseurs",
+      "outgoing_payment": "Paiements aux fournisseurs",
+      "stock": "Lots et réceptions de marchandises",
+      "sample": "Demandes d’échantillons",
+      "product_supplier": "Fournisseurs agréés des produits"
+    },
+    "archiveBlocked": "{count, plural, one {# personne détient encore} other {# personnes détiennent encore}} ce rôle.",
+    "pickerFixed": "Rôles fixes",
+    "pickerCustom": "Rôles personnalisés",
+    "basedOn": "Basé sur {role}"
   },
   "limits": {
     "intro": "Ce que chaque rôle peut engager seul. Au-delà du plafond, le travail part chez quelqu’un qui peut l’approuver. Le plafond personnel d’une personne remplace celui de son rôle.",
@@ -887,7 +966,9 @@
         "dimension_positive": "Saisissez un nombre supérieur à zéro, ou laissez vide.",
         "country_required": "Choisissez le pays.",
         "place_kind_required": "Choisissez le type de lieu.",
-        "nearest_port_format": "Utilisez l’UN/LOCODE du port, comme INNSA."
+        "nearest_port_format": "Utilisez l’UN/LOCODE du port, comme INNSA.",
+        "package_code_format": "Utilisez 2 à 8 majuscules, chiffres, _ ou -, en commençant par une lettre ou un chiffre.",
+        "package_code_too_long": "Le code d’un type d’emballage ne peut pas dépasser 8 caractères."
       },
       "units": {
         "ownTitle": "Vos unités",
@@ -909,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Aucun pour l’instant} one {# type d’emballage} other {# types d’emballage}} · avec dimensions et poids à vide pour les listes de colisage",
         "add": "Ajouter un type d’emballage",
         "addConfirm": "Ajouter le type d’emballage",
-        "codeHelp": "2 à 6 majuscules ou chiffres, hors codes standard.",
+        "codeHelp": "2 à 8 majuscules, chiffres, _ ou -, hors codes standard.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Palette Europe, traitée thermiquement",
         "empty": {
@@ -937,7 +1018,11 @@
         "typeToSearch": "Saisissez au moins deux lettres pour rechercher dans l’UN/LOCODE.",
         "noPort": "Aucun port ne correspond. Ajoutez-le comme lieu personnel ci-dessus."
       },
-      "showMore": "Afficher {count} de plus"
+      "showMore": "Afficher {count} de plus",
+      "inUseArchiveHint": "Archivez-le une fois ces enregistrements terminés, ou laissez-le en service et ajoutez une nouvelle entrée.",
+      "inUseEdit": "{count, plural, one {# enregistrement utilise {code} : son code et sa conversion ne peuvent donc pas changer. Ajoutez plutôt une nouvelle entrée.} other {# enregistrements utilisent {code} : son code et sa conversion ne peuvent donc pas changer. Ajoutez plutôt une nouvelle entrée.}}",
+      "inUseField": "Utilisé par des enregistrements. Ajoutez plutôt une nouvelle entrée.",
+      "tooLong": "Trop long pour être utilisé sur les enregistrements"
     }
   },
   "fx": {
@@ -1044,29 +1129,36 @@
     }
   },
   "locations": {
-    "intro": "Là où vous travaillez et d’où vous expédiez. Chaque site peut avoir son propre identifiant fiscal (un GSTIN par État en Inde, un numéro de TVA pour un entrepôt dans l’UE) ; le siège social s’imprime sur les documents.",
+    "intro": "Là où vous travaillez et d’où vous expédiez : bureaux, succursales, usines et entrepôts de chaque entité juridique. Les immatriculations fiscales apparaissent sur chaque site et se gèrent dans Immatriculations.",
     "readOnly": "Les propriétaires et administrateurs gèrent les sites.",
     "add": "Ajouter un site",
     "addConfirm": "Ajouter le site",
     "editTitle": "Modifier {name}",
     "actionsFor": "Actions pour {name}",
-    "registeredOffice": "Siège social",
-    "makeRegistered": "Définir comme siège social",
-    "nowRegistered": "{name} est désormais le siège social",
-    "shipsFrom": "Expédie depuis",
     "kinds": {
-      "office": "Bureau",
-      "factory": "Usine",
+      "head_office": "Siège",
+      "branch": "Établissement",
+      "plant": "Usine",
       "warehouse": "Entrepôt",
-      "branch": "Établissement"
+      "other": "Autre",
+      "office": "Bureau",
+      "factory": "Usine"
     },
     "sections": {
+      "address": "Adresse",
+      "contact": "Contact",
       "tax": "Immatriculation fiscale de ce site"
     },
     "fields": {
       "name": "Nom du site",
       "kind": "Type",
       "country": "Pays",
+      "code": "Code",
+      "entity": "Entité juridique",
+      "timezone": "Fuseau horaire",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "notes": "Notes",
       "port": "Port habituel",
       "taxIdType": "Type d’identifiant",
       "taxId": "Numéro",
@@ -1076,6 +1168,7 @@
       "name": "Usine d’Ankleshwar"
     },
     "help": {
+      "code": "Un code court, unique au sein de l’entité juridique.",
       "port": "Les expéditions de ce site utilisent par défaut ce port ou ce port sec.",
       "taxId": "Vérifié par rapport au pack pays ; en Inde, l’État du GSTIN doit correspondre au site.",
       "registered": "Un seul site peut être le siège social."
@@ -1083,11 +1176,48 @@
     "archiveTitle": "Archiver {name} ?",
     "archiveConfirm": "Archiver le site",
     "archiveBody": "Il ne sera plus proposé sur les nouvelles expéditions.",
-    "inUse": "Des travaux en cours utilisent encore ce site :",
     "empty": {
       "title": "Aucun site pour l’instant",
       "body": "Ajoutez vos bureaux, usines et entrepôts pour que les expéditions et documents reprennent la bonne adresse et le bon identifiant fiscal."
-    }
+    },
+    "filters": {
+      "label": "Filtrer les sites",
+      "search": "Rechercher par nom, code ou ville",
+      "kind": "Type",
+      "allKinds": "Tous les types",
+      "country": "Pays",
+      "allCountries": "Tous les pays",
+      "entity": "Entité juridique",
+      "allEntities": "Toutes les entités",
+      "showArchived": "Afficher les archivés",
+      "clear": "Effacer les filtres"
+    },
+    "view": "Voir les détails",
+    "archivedBadge": "Archivé",
+    "loadMore": "Afficher plus",
+    "noMatch": {
+      "title": "Aucun site ne correspond",
+      "body": "Essayez une autre recherche ou effacez les filtres."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Modifier le site",
+      "registrations": "Immatriculations",
+      "noRegistrations": "Aucune immatriculation sur ce site pour l’instant.",
+      "manageRegistrations": "Gérer les immatriculations",
+      "validTo": "jusqu’au {date}",
+      "status": {
+        "active": "Actif",
+        "expiring": "Expire bientôt",
+        "expired": "Expiré",
+        "not_yet_valid": "Pas encore valide"
+      }
+    },
+    "inUse": "Des travaux en cours ou des immatriculations utilisent encore ce site :",
+    "registeredOffice": "Siège social",
+    "makeRegistered": "Définir comme siège social",
+    "nowRegistered": "{name} est désormais le siège social",
+    "shipsFrom": "Expédie depuis"
   },
   "audit": {
     "subjects": {
@@ -1182,13 +1312,27 @@
       "signOut": "Se déconnecter",
       "signedOut": "Déconnecté de {device}",
       "signOutOthers": "Se déconnecter partout ailleurs",
-      "allOut": "Déconnecté de vos autres appareils"
+      "allOut": "Déconnecté de vos autres appareils",
+      "unknownDevice": "Appareil inconnu",
+      "unknownLocation": "Emplacement inconnu",
+      "loadFailed": "Impossible de charger les appareils où vous êtes connecté. Réessayez."
     },
     "danger": {
       "title": "Supprimer l’espace de travail",
       "meta": "Propriétaires uniquement",
       "body": "Supprime tous les enregistrements, fichiers et messages après un délai de grâce de 30 jours. Téléchargez d’abord un export complet si vous pourriez avoir besoin de vos données."
-    }
+    },
+    "twoStep": {
+      "on": "La connexion en deux étapes est désormais obligatoire",
+      "off": "La connexion en deux étapes n'est plus obligatoire",
+      "confirmTitle": "Exiger la connexion en deux étapes pour tout le monde ?",
+      "confirmBody": "Toute personne qui n'a pas configuré la connexion en deux étapes est déconnectée à sa prochaine action et doit la configurer avant de continuer.",
+      "confirm": "L'exiger",
+      "ownFirst": "Configurez d'abord la connexion en deux étapes sur votre propre compte, puis reconnectez-vous. Vous ne pouvez pas l'exiger tant que votre propre connexion ne l'utilise pas."
+    },
+    "readOnlyAdmins": "Les propriétaires et les administrateurs modifient la politique de connexion.",
+    "sso": "Authentification unique",
+    "sessionsManagedElsewhere": "Vos appareils et connexions se gèrent dans les paramètres de votre compte."
   },
   "billing": {
     "intro": "Votre abonnement, votre consommation sur la période et vos factures.",
@@ -1681,8 +1825,13 @@
       "lowers": "Les numéros {from} à {to} sont peut-être déjà utilisés. Abaisser le compteur peut créer des références en double."
     },
     "locations": {
-      "gstin_state": "Ce GSTIN est enregistré dans l’État {state}, mais le site se trouve dans {region}.",
-      "name": "Donnez un nom au site."
+      "name": "Donnez un nom au site.",
+      "code": "Donnez un code court au site.",
+      "kind": "Choisissez le type de site.",
+      "phone": "Utilisez le format international, par exemple +912255500100.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "timezone": "Choisissez un fuseau horaire.",
+      "gstin_state": "Ce GSTIN est enregistré dans l’État {state}, mais le site se trouve dans {region}."
     },
     "users": {
       "make_owner": "Seul un propriétaire peut désigner un propriétaire.",
@@ -1718,6 +1867,454 @@
       "number": "Saisissez le numéro tel qu’il figure sur le certificat.",
       "expiry": "{name} expire : ajoutez sa date d’expiration.",
       "dates": "La date d’expiration ne peut pas précéder la date de début."
+    }
+  },
+  "language": {
+    "machineTranslated": "Traduction automatique — relecture en cours"
+  },
+  "retention": {
+    "title": "Conservé après la suppression",
+    "meta": "Les enregistrements que la loi nous impose de conserver, et jusqu’à quand",
+    "empty": "Rien n’est conservé : aucun enregistrement légal.",
+    "count": "{count, plural, one {# enregistrement} other {# enregistrements}}",
+    "until": "conservé jusqu’au {date}",
+    "defaultBasis": "Règle par défaut d’EximFlow : {years} ans",
+    "startAssumed": "date de départ supposée"
+  },
+  "residency": {
+    "title": "Région des données",
+    "meta": "Votre espace de travail est hébergé en {region}",
+    "metaNone": "Où vos données sont hébergées",
+    "empty": "Aucune entité juridique pour l’instant.",
+    "entity": "Entité juridique en {country}",
+    "suggested": "Régions suggérées : {regions}",
+    "noSuggestion": "Aucune région n’est suggérée pour ce pays.",
+    "mismatch": "Votre espace de travail est hébergé en {region}, hors des régions suggérées ({regions}). Vérifiez si vos règles locales exigent une autre région.",
+    "noRules": "Aucune règle de résidence ne s’applique.",
+    "toVerify": "Règle à vérifier",
+    "duty": "Votre devoir de responsable du traitement :",
+    "source": "Source {n}"
+  },
+  "signing": {
+    "title": "Certificat de signature",
+    "help": "Un fichier PKCS#12 (.p12 ou .pfx) contenant la clé et le certificat de ce signataire. Les documents finalisés avec « Signer numériquement » sont signés avec.",
+    "none": "Aucun certificat de signature",
+    "loading": "Chargement du certificat de signature…",
+    "subject": "Titulaire",
+    "issuer": "Émetteur",
+    "validity": "Valide",
+    "validRange": "Du {from} au {to}",
+    "fingerprint": "Empreinte SHA-256",
+    "serial": "Numéro de série",
+    "uploadedOn": "Importé le {date}",
+    "valid": "Valide",
+    "expired": "Expiré",
+    "file": "Fichier du certificat",
+    "fileHint": "PKCS#12 (.p12 ou .pfx)",
+    "chosen": "Choisi : {name}",
+    "password": "Mot de passe du certificat",
+    "passwordHint": "Utilisé une seule fois pour ouvrir le fichier. EximFlow ne le conserve pas.",
+    "upload": "Importer le certificat",
+    "replace": "Remplacer le certificat",
+    "remove": "Retirer",
+    "removeLabel": "Retirer le certificat de signature de {name}",
+    "removeTitle": "Retirer le certificat de signature de {name} ?",
+    "removeBody": "Les documents ne sont plus signés avec. Le certificat est archivé, pas supprimé.",
+    "removeConfirm": "Retirer le certificat",
+    "removed": "Certificat de signature retiré",
+    "saved": "Certificat de signature enregistré",
+    "readOnly": "Seules les personnes qui gèrent les paramètres peuvent modifier les certificats de signature.",
+    "noAccess": "Vous n'avez pas accès aux certificats de signature.",
+    "saveFirst": "Enregistrez d'abord ce signataire, puis ajoutez un certificat de signature.",
+    "errors": {
+      "fileRequired": "Choisissez un fichier .p12 ou .pfx.",
+      "fileType": "Choisissez un fichier PKCS#12 (.p12 ou .pfx).",
+      "certificate_invalid": "Impossible d'ouvrir ce certificat - vérifiez le fichier et le mot de passe",
+      "certificate_expired": "Ce certificat a expiré. Importez-en un encore valide.",
+      "not_signatory": "Seul ce signataire ou un propriétaire peut signer en son nom.",
+      "sign_requires_final": "Seul un document finalisé peut être signé.",
+      "no_certificate": "Ce signataire n'a pas de certificat de signature."
+    },
+    "summary": "Certificat de signature : {holder} · valide jusqu'au {date}",
+    "unavailable": "Certificat de signature indisponible"
+  },
+  "holidays": {
+    "intro": "Les échéances, les dates d'exigibilité et les contrôles de facture comptent en jours ouvrés. Ajoutez un jour férié annoncé, ou indiquez un jour que votre port travaille. La modification s'applique dès maintenant et figure dans le journal d'audit.",
+    "readOnly": "Les propriétaires et les administrateurs modifient les jours fériés.",
+    "country": "Pays",
+    "year": "Année",
+    "noCountries": "Votre espace de travail n'a pas encore de pays. Choisissez d'abord un pays d'origine dans Société.",
+    "noCalendar": {
+      "title": "Pas encore de calendrier de jours fériés pour {country}",
+      "body": "Seuls les samedis et dimanches comptent comme jours non ouvrés tant que vous n'ajoutez pas de jours fériés. Ajoutez les jours où votre port ou votre bureau ferme."
+    },
+    "listTitle": "Jours fériés en {country}, {year}",
+    "count": "{count, plural, one {# jour férié} other {# jours fériés}}",
+    "list": "Jours fériés",
+    "empty": {
+      "title": "Aucun jour férié listé",
+      "body": "Rien n'est listé pour ce pays et cette année. Ajoutez un jour férié s'il a été annoncé."
+    },
+    "add": "Ajouter un jour férié",
+    "remove": "Retirer",
+    "removeAria": "Retirer {name} le {day}",
+    "undo": "Annuler",
+    "undoAria": "Annuler la modification de {name} le {day}",
+    "restore": "Rétablir",
+    "restoreAria": "Rétablir {name} le {day}",
+    "source": {
+      "library": "Bibliothèque",
+      "workspace": "Votre espace de travail",
+      "removed": "Retiré par votre espace de travail"
+    },
+    "added": "{day} ajouté comme jour férié",
+    "removed": "{name} retiré du calendrier",
+    "undone": "{day} est revenu au réglage de la bibliothèque",
+    "undoTitle": "Annuler cette modification pour {name} ?",
+    "undoBody": "Le jour revient au calendrier de la bibliothèque. Les échéances qui l'utilisent sont recalculées.",
+    "undoConfirm": "Annuler la modification",
+    "restoreTitle": "Rétablir {name} ?",
+    "restoreBody": "Le jour compte à nouveau comme jour férié. Les échéances qui l'utilisent sont recalculées.",
+    "restoreConfirm": "Rétablir le jour férié",
+    "dialog": {
+      "addTitle": "Ajouter un jour férié",
+      "addBody": "Pour {country}. Ajoutez un jour férié annoncé ou que la bibliothèque ne connaît pas.",
+      "addConfirm": "Ajouter le jour férié",
+      "removeTitle": "Travailler le jour de {name}",
+      "removeBody": "Le {day} ne compte plus comme jour férié pour votre espace de travail. Le motif est conservé dans le journal d'audit.",
+      "removeConfirm": "Retirer du calendrier",
+      "day": "Date",
+      "nameReason": "Nom et motif",
+      "nameReasonHint": "Par exemple : Aïd al-Fitr (annoncé)",
+      "reason": "Motif",
+      "reasonHint": "Par exemple : le port travaille ce jour-là"
+    },
+    "errors": {
+      "dayRequired": "Choisissez une date.",
+      "dayYear": "Choisissez une date en {year}.",
+      "reasonRequired": "Indiquez un motif : il est conservé dans le journal d'audit.",
+      "exists": "Votre espace de travail a déjà une modification pour ce jour. Annulez-la d'abord."
+    },
+    "calc": {
+      "title": "Jours ouvrés à partir d'une date",
+      "intro": "Comptez à partir d'une date en {country}, en sautant les week-ends et les jours fériés.",
+      "from": "À partir du",
+      "days": "Jours ouvrés",
+      "go": "Calculer",
+      "result": "{days, plural, one {# jour ouvré} other {# jours ouvrés}} après le {from} : {date}",
+      "weekendsOnly": "Pas de calendrier de jours fériés pour ce pays : seuls les samedis et dimanches ont été sautés.",
+      "failed": "Nous n'avons pas pu calculer. Réessayez."
+    },
+    "reasonLine": "Motif : {reason}"
+  },
+  "eInvoicing": {
+    "title": "Facturation électronique",
+    "intro": "Indiquez quels dispositifs de facturation électronique du pays de chaque entité s'appliquent, et depuis quand. Les contrôles de facture et les échéances utilisent votre réponse.",
+    "readOnly": "Les propriétaires et les administrateurs modifient les réponses de facturation électronique.",
+    "noAccess": "Vous avez besoin de l'accès aux paramètres de l'espace de travail pour voir la facturation électronique.",
+    "noEntities": "Aucune entité juridique pour l'instant.",
+    "noSchemes": "Aucun dispositif de facturation électronique pour {country} pour l'instant.",
+    "list": "Dispositifs de facturation électronique de {name}",
+    "issuedThrough": "Émise via {name}",
+    "phases": "Phases de {name}",
+    "phase": "À partir du {date} : {scope}",
+    "phaseWithThreshold": "À partir du {date} : {scope} (seuil {amount})",
+    "unansweredHint": "Sans réponse : les contrôles de facture ne peuvent pas savoir si ce dispositif s'applique.",
+    "choice": "Cette entité entre-t-elle dans le champ de {name} ?",
+    "state": {
+      "in": "Dans le champ",
+      "inSince": "Dans le champ depuis le {date}",
+      "out": "Hors champ",
+      "unanswered": "Sans réponse"
+    },
+    "since": "Dans le champ depuis",
+    "basis": "Fondement",
+    "basisHint": "Pourquoi il s'applique, par exemple un chiffre d'affaires supérieur au seuil.",
+    "basisLine": "Fondement : {basis}",
+    "save": "Enregistrer",
+    "saved": "{name} enregistré",
+    "sinceRequired": "Indiquez la date à partir de laquelle cette entité entre dans le champ."
+  },
+  "drives": {
+    "empty": "Aucun lecteur cloud n'est encore disponible pour cet espace de travail.",
+    "cancel": "Annuler",
+    "states": {
+      "connected": "Connecté",
+      "connecting": "En attente de fin de connexion",
+      "needs_attention": "À reconnecter",
+      "not_connected": "Non connecté",
+      "unavailable": "Pas encore disponible"
+    },
+    "tileHelp": "Enregistrez les documents définitifs de vos expéditions dans {name} et choisissez-y des fichiers lors du téléversement.",
+    "connect": "Connecter {name}",
+    "openAgain": "Relancer la connexion",
+    "reconnect": "Reconnecter",
+    "finishHint": "Terminez la connexion à {name} dans le nouvel onglet. Cette page se met à jour toute seule.",
+    "reconnectHint": "{name} ne répond plus. Reconnectez-le pour continuer à enregistrer des documents.",
+    "folder": "Dossier : {folder}",
+    "noFolder": "Aucun dossier choisi pour l'instant",
+    "chooseFolder": "Choisir un dossier",
+    "changeFolder": "Modifier",
+    "folderSet": "Dossier des expéditions défini sur {folder}",
+    "disconnect": "Déconnecter",
+    "disconnectTitle": "Déconnecter {name} ?",
+    "disconnectBody": "EximFlow n'enregistrera plus de documents dans {name}. Les fichiers déjà présents sur le lecteur y restent.",
+    "disconnected": "{name} déconnecté",
+    "folderDialog": {
+      "title": "Choisir le dossier {name} pour les expéditions",
+      "description": "Chaque expédition est enregistrée dans son propre dossier à l'intérieur : dossier / année / référence de l'expédition.",
+      "use": "Utiliser « {folder} »",
+      "useNone": "Choisir un dossier"
+    },
+    "browser": {
+      "top": "Lecteur",
+      "path": "Chemin du dossier",
+      "emptyFolders": "Aucun dossier ici.",
+      "emptyFiles": "Rien ici pour l'instant.",
+      "more": "Charger plus"
+    },
+    "save": {
+      "title": "Lecteur cloud",
+      "description": "Documents définitifs de cette expédition, enregistrés sur votre propre lecteur.",
+      "action": "Enregistrer sur le lecteur",
+      "none": "Rien n'est encore enregistré sur un lecteur.",
+      "openIntegrations": "Ouvrir les intégrations",
+      "openApprovals": "Ouvrir les approbations",
+      "waiting": "En attente d'approbation",
+      "waitingToast": "Rien ne sera enregistré avant l'approbation",
+      "startedToast": "Enregistrement sur votre lecteur",
+      "scheduled": "Enregistrement dans {provider}",
+      "saved": "Enregistré dans {provider} · synchronisé {when}",
+      "keep": "Garder synchronisé",
+      "keepHint": "Enregistrer automatiquement les nouveaux documents définitifs de cette expédition.",
+      "keepOn": "Synchronisation active",
+      "keepOff": "Synchronisation désactivée",
+      "failed": "{count, plural, one {# document n'a pas pu être enregistré} other {# documents n'ont pas pu être enregistrés}}",
+      "dialogTitle": "Enregistrer les documents sur votre lecteur",
+      "dialogDescription": "Seuls les documents définitifs sont enregistrés. Rien n'est modifié ni supprimé sur le lecteur.",
+      "drive": "Lecteur",
+      "where": "Ils vont dans {provider} : {folder} / année / référence de l'expédition.",
+      "rootMissing": "Choisissez d'abord le dossier des expéditions dans Intégrations.",
+      "submit": "Le premier enregistrement d'une expédition nécessite une approbation.",
+      "approvalNote": "Enregistrer",
+      "again": "Enregistrer à nouveau",
+      "nothingToSave": "Aucun document définitif à enregistrer pour l'instant.",
+      "upToDateToast": "Tout ce qui est définitif est déjà sur votre lecteur.",
+      "staleToast": "Ce réglage a changé ailleurs. L'onglet affiche maintenant le réglage actuel.",
+      "notConnected": "Ce lecteur n'est plus connecté. Reconnectez-le dans Intégrations, puis enregistrez de nouveau cette expédition.",
+      "disconnectedNote": "Enregistré dans {provider} · ce lecteur a été déconnecté"
+    },
+    "picker": {
+      "none": "Aucun lecteur n'est encore connecté.",
+      "error": "Nous n'avons pas pu charger vos lecteurs. Réessayez.",
+      "hint": "Choisissez un fichier. Seul le fichier est copié dans EximFlow ; le lecteur n'est pas modifié."
+    },
+    "continue": "Continuer vers {name}"
+  },
+  "leadSources": {
+    "title": "Sources de leads",
+    "intro": "Connectez le formulaire de votre site ou une place de marché comme IndiaMART. Chaque lead arrive comme une demande marquée de sa source. Les informations d'un lead ne sont pas vérifiées tant qu'un membre n'a pas choisi l'acheteur.",
+    "create": "Ajouter une source de leads",
+    "showArchived": "Afficher les archivées",
+    "tableLabel": "Sources de leads",
+    "col": {
+      "name": "Nom",
+      "kind": "Source",
+      "status": "Statut",
+      "lastLead": "Dernier lead"
+    },
+    "kind": {
+      "website": "Site web",
+      "marketplace": "Place de marché",
+      "other": "Autre"
+    },
+    "marketplaceName": "Place de marché · {name}",
+    "state": {
+      "active": "Active",
+      "disabled": "Désactivée",
+      "archived": "Archivée"
+    },
+    "values": {
+      "never": "Aucun lead pour l'instant",
+      "unassigned": "Non attribuée"
+    },
+    "empty": {
+      "title": "Aucune source de leads pour l'instant",
+      "body": "Ajoutez le formulaire de votre site ou une place de marché, et ses leads apparaîtront comme des demandes."
+    },
+    "actions": {
+      "details": "Détails",
+      "edit": "Modifier",
+      "enable": "Activer",
+      "disable": "Désactiver",
+      "rotate": "Renouveler le secret",
+      "archive": "Archiver"
+    },
+    "form": {
+      "createTitle": "Ajouter une source de leads",
+      "editTitle": "Modifier la source de leads",
+      "createBody": "Nommez la source, choisissez comment elle prouve qu'un lead est authentique et indiquez quels champs nous devons lire.",
+      "name": "Nom",
+      "namePlaceholder": "Formulaire de contact du site",
+      "kind": "Type",
+      "marketplace": "Nom de la place de marché",
+      "marketplaceHelp": "Un code court en minuscules, par exemple indiamart ou alibaba.",
+      "authMode": "Comment les leads sont vérifiés",
+      "auth": {
+        "hmac": "Signé (recommandé)",
+        "token": "Jeton dans l'URL (moins sûr)"
+      },
+      "authHelp": "Une source signée envoie une signature produite avec un secret que seuls vous et la source connaissez.",
+      "tokenWarning": "Sécurité réduite : toute personne qui connaît l'URL de réception peut envoyer des leads. Ne l'utilisez que si la source ne peut pas signer ses requêtes, et archivez la source si l'URL fuite.",
+      "preset": "Partir de",
+      "presets": {
+        "generic": "Formulaire générique",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Remplit la correspondance des champs ci-dessous. Vous pouvez toujours modifier chaque clé.",
+      "mapTitle": "Correspondance des champs",
+      "mapHelp": "Pour chacun de nos champs, saisissez la clé sous laquelle la source l'envoie. Laissez un champ vide pour l'ignorer.",
+      "theirKey": "Leur clé",
+      "keyPlaceholder": "Non associé",
+      "ownerHelp": "Les nouvelles demandes de cette source sont attribuées à cette personne.",
+      "enabled": "Accepter les leads de cette source",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "submitCreate": "Ajouter la source",
+      "conflict": "Quelqu'un a modifié cette source pendant que vous la modifiiez. Rechargez-la pour voir ses changements.",
+      "reload": "Recharger"
+    },
+    "field": {
+      "contact_name": "Nom du contact",
+      "company": "Société",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "message": "Message",
+      "product": "Produit",
+      "quantity": "Quantité",
+      "source_ref": "Référence"
+    },
+    "issues": {
+      "name_required": "Saisissez un nom pour cette source.",
+      "name_long": "Utilisez au plus {max} caractères.",
+      "marketplace_format": "Utilisez des minuscules, des chiffres, des tirets et des tirets bas, jusqu'à {max} caractères.",
+      "map_empty": "Associez au moins un champ.",
+      "key_long": "Les clés ne peuvent pas dépasser {max} caractères."
+    },
+    "detail": {
+      "facts": "Informations sur cette source de leads",
+      "intakeUrl": "URL de réception",
+      "intakeHelp": "Votre formulaire ou place de marché envoie chaque lead à cette adresse.",
+      "copy": "Copier l'URL",
+      "authMode": "Vérifiée par",
+      "owner": "Responsable par défaut",
+      "lastLead": "Dernier lead",
+      "created": "Ajoutée",
+      "mapping": "Correspondance des champs",
+      "ours": "Notre champ",
+      "theirs": "Leur clé",
+      "secretNote": "Le secret de signature n'est plus affiché. Renouvelez-le pour en obtenir un nouveau.",
+      "tokenNote": "Cette source est vérifiée par le jeton de son URL ; elle n'a donc pas de secret de signature."
+    },
+    "secret": {
+      "createdTitle": "Source de leads ajoutée",
+      "rotatedTitle": "Nouveau secret de signature",
+      "warning": "Copiez le secret maintenant. Il n'est affiché qu'une seule fois et ne peut pas être récupéré ; si vous le perdez, renouvelez-le.",
+      "label": "Secret de signature",
+      "urlLabel": "URL de réception",
+      "copy": "Copier",
+      "copyUrl": "Copier l'URL",
+      "copyFailed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+      "done": "Je l'ai enregistré",
+      "howTo": "Signez chaque requête : envoyez l'en-tête X-EximFlow-Signature avec la valeur sha256= suivie du HMAC-SHA256 du corps brut de la requête, avec ce secret comme clé.",
+      "tokenOnly": "Cette source est vérifiée par le jeton de son URL ; il n'y a donc pas de secret de signature à conserver. Gardez l'URL privée."
+    },
+    "rotate": {
+      "title": "Renouveler le secret de signature ?",
+      "body": "Un nouveau secret est créé et l'ancien cesse de fonctionner immédiatement. Mettez-le à jour partout où la source signe ses requêtes.",
+      "confirm": "Renouveler le secret"
+    },
+    "archive": {
+      "title": "Archiver cette source de leads ?",
+      "body": "Son URL de réception cesse de répondre. Les demandes qu'elle a déjà créées restent telles quelles.",
+      "confirm": "Archiver"
+    },
+    "toast": {
+      "copied": "Copié",
+      "saved": "Enregistré",
+      "enabled": "Source de leads activée",
+      "disabled": "Source de leads désactivée",
+      "archived": "Source de leads archivée"
+    }
+  },
+  "credits": {
+    "intro": "Les crédits d’IA de cet espace de travail : ce qui reste, ce qui a été utilisé et comment en demander davantage.",
+    "earlyAccess": "Gratuit pendant l’accès anticipé",
+    "amount": "{count, plural, one {{value} crédit} other {{value} crédits}}",
+    "balance": {
+      "title": "Solde",
+      "left": "Il reste {amount}",
+      "cycle": "sur {amount} ce mois-ci · réinitialisation le {date}"
+    },
+    "state": {
+      "ok": "Large marge",
+      "low": "Bientôt épuisé",
+      "exhausted": "Épuisés : l’IA est en pause jusqu’à l’ajout de crédits. Vous pouvez continuer à travailler à la main.",
+      "exhaustedContinues": "Épuisés : l’IA continue de fonctionner, mais l’utilisation supplémentaire n’est pas couverte. Demandez plus de crédits pour la couvrir.",
+      "notMetered": "Les crédits ne sont pas encore activés pour cet espace de travail."
+    },
+    "request": {
+      "button": "Demander plus de crédits",
+      "waiting": "Demande {reference} en attente de validation"
+    },
+    "usage": {
+      "title": "Utilisation ce mois-ci",
+      "used": "{amount} utilisés",
+      "byFeature": "Par fonction",
+      "byMeter": "Par compteur",
+      "share": "{percent} de l’utilisation",
+      "colMeter": "Compteur",
+      "colUsed": "Utilisé",
+      "colCredits": "Crédits",
+      "empty": "Aucune utilisation de l’IA ce mois-ci.",
+      "unfunded": "{amount} non couverts"
+    },
+    "rates": {
+      "title": "Comment les crédits sont comptés",
+      "body": "Chaque tâche de l’IA consomme des crédits selon ces tarifs.",
+      "perUnit": {
+        "page": "{amount} par page",
+        "message": "{amount} par message",
+        "draft": "{amount} par brouillon",
+        "action": "{amount} par action",
+        "question": "{amount} par question",
+        "minute": "{amount} par minute",
+        "record_month": "{amount} par enregistrement et par mois",
+        "call": "{amount} par appel",
+        "container_month": "{amount} par conteneur et par mois"
+      }
+    },
+    "history": {
+      "title": "Historique",
+      "label": "Historique des crédits",
+      "colDate": "Date",
+      "colWhat": "Quoi",
+      "colChange": "Variation",
+      "colBalance": "Solde après",
+      "empty": "Aucun mouvement de crédits pour l’instant.",
+      "loadMore": "Afficher plus"
+    },
+    "dialog": {
+      "title": "Demander plus de crédits",
+      "body": "Indiquez à l’équipe EximFlow pourquoi vous avez besoin de crédits. Elle examine chaque demande et vous répond par e-mail.",
+      "reason": "Pourquoi avez-vous besoin de crédits ?",
+      "send": "Envoyer la demande",
+      "cancel": "Annuler",
+      "sent": "Demande envoyée. L’équipe EximFlow l’examinera et vous répondra par e-mail.",
+      "open": "Vous avez déjà une demande en attente de validation.",
+      "notEnabled": "Les crédits ne sont pas encore activés pour cet espace de travail.",
+      "required": "Indiquez-nous pourquoi vous avez besoin de crédits."
     }
   }
 }

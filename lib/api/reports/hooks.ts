@@ -352,9 +352,13 @@ export function useArchiveSchedule() {
   });
 }
 
+/** Restore needs the version the person last saw (archiving moved it on by one: Undo passes `version + 1`). */
 export function useRestoreSchedule() {
   const settled = useScheduleSettled();
-  return useMutation({ mutationFn: (id: string) => reportsApi.restoreSchedule(id), onSettled: settled });
+  return useMutation({
+    mutationFn: (s: Pick<ReportSchedule, "id" | "version">) => reportsApi.restoreSchedule(s.id, etagFor(s.version)),
+    onSettled: settled,
+  });
 }
 
 /* ================================================================== dashboards */
@@ -419,7 +423,7 @@ export function useArchiveDashboard() {
 
 export function useRestoreDashboard() {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: (id: string) => reportsApi.restoreDashboard(id), onSettled: () => qc.invalidateQueries({ queryKey: ["dashboards"] }) });
+  return useMutation({ mutationFn: (d: Pick<Dashboard, "id" | "version">) => reportsApi.restoreDashboard(d.id, etagFor(d.version)), onSettled: () => qc.invalidateQueries({ queryKey: ["dashboards"] }) });
 }
 
 /**

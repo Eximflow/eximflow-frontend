@@ -79,6 +79,9 @@
     "page": "Page {page} sur {pages}",
     "yes": "Oui",
     "no": "Non",
+    "unit": {
+      "kg": "kg"
+    },
     "label": {
       "number": "N°",
       "date": "Date",

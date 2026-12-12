@@ -1,9 +1,9 @@
 /** Synthetic skills (with version history and eval results) and a month of AI usage. Times relative to now. */
-import { DAY, HOUR, fromNow } from "@/lib/api/core/mock";
+import { DAY, fromNow } from "@/lib/api/core/mock";
 import { fixtureUuid } from "./ids";
 import * as D from "./decimal";
 import { contentHash, runMockSuite } from "./logic";
-import type { SkillDetail, SkillVersionCreate, SkillVersionRead, UsageMeter, UsageRead, UsageUnit } from "./types";
+import type { AllowanceBehaviour, AllowanceStatus, SkillDetail, SkillVersionCreate, SkillVersionRead, UsageMeter, UsageMeterRead, UsageRead, UsageUnit } from "./types";
 
 export const SKILL_IDS = {
   ownerBrief: fixtureUuid("5c", 1),
@@ -95,57 +95,88 @@ export function skillsFixture(): SkillDetail[] {
 
 /* ---------------------------------------------------------------- usage */
 
-const METERS: { meter: UsageMeter; unit: UsageUnit; perDay: number; allowance: string | null; costPerUnit: string }[] = [
-  { meter: "document_pages_read", unit: "page", perDay: 46, allowance: "2000", costPerUnit: "0.0125" },
-  { meter: "messages_analysed", unit: "message", perDay: 61, allowance: "3000", costPerUnit: "0.0031" },
-  { meter: "ai_drafts", unit: "draft", perDay: 14, allowance: "500", costPerUnit: "0.0180" },
-  { meter: "autonomous_actions", unit: "action", perDay: 3, allowance: "200", costPerUnit: "0.0040" },
-  { meter: "assistant_questions", unit: "question", perDay: 22, allowance: "600", costPerUnit: "0.0450" },
-  { meter: "voice_minutes", unit: "minute", perDay: 6.4, allowance: "120", costPerUnit: "0.0060" },
-  { meter: "ai_managed_records", unit: "record_month", perDay: 0, allowance: "150", costPerUnit: "0.2100" },
-  { meter: "external_agent_calls", unit: "call", perDay: 35, allowance: null, costPerUnit: "0.0008" },
-  { meter: "tracked_containers", unit: "container_month", perDay: 0, allowance: "60", costPerUnit: "0.3500" },
+interface MeterSpec {
+  meter: UsageMeter;
+  unit: UsageUnit;
+  name: string;
+  unit_label: string;
+  perDay: number;
+  included: string | null;
+  pauses: string[];
+}
+
+const METERS: MeterSpec[] = [
+  { meter: "document_pages_read", unit: "page", name: "Document pages read", unit_label: "pages", perDay: 46, included: "2000", pauses: ["document_reading"] },
+  { meter: "messages_analysed", unit: "message", name: "Messages sorted", unit_label: "messages", perDay: 61, included: "3000", pauses: ["smart_inbox"] },
+  { meter: "ai_drafts", unit: "draft", name: "Drafts", unit_label: "drafts", perDay: 14, included: "500", pauses: ["document_drafting", "follow_ups"] },
+  { meter: "autonomous_actions", unit: "action", name: "Actions done for you", unit_label: "actions", perDay: 3, included: "200", pauses: [] },
+  { meter: "assistant_questions", unit: "question", name: "Questions to Purser", unit_label: "questions", perDay: 22, included: "600", pauses: ["purser"] },
+  { meter: "voice_minutes", unit: "minute", name: "Voice minutes", unit_label: "minutes", perDay: 6.4, included: "120", pauses: [] },
+  { meter: "ai_managed_records", unit: "record_month", name: "Records AI looked after", unit_label: "records", perDay: 0, included: "150", pauses: [] },
+  { meter: "external_agent_calls", unit: "call", name: "Calls from connected systems", unit_label: "calls", perDay: 35, included: null, pauses: [] },
+  { meter: "tracked_containers", unit: "container_month", name: "Tracked containers", unit_label: "containers", perDay: 0, included: "60", pauses: ["live_tracking"] },
 ];
 
-/** A deterministic wobble so the daily bars look like real use (no randomness in tests). */
+/** A deterministic wobble so the quantities look like real use (no randomness in tests). */
 function wobble(day: number, salt: number): number {
   return 0.6 + (((day * 37 + salt * 11) % 17) / 17) * 0.8;
 }
 
-export function usageFixture(now = new Date()): UsageRead {
+/** `used` per meter for a period with `elapsed` days gone (record and container meters are distinct counts). */
+function usedFor(m: MeterSpec, salt: number, elapsed: number): string {
+  if (m.meter === "ai_managed_records") return "138";
+  if (m.meter === "tracked_containers") return "41";
+  let total = 0;
+  for (let d = 1; d <= elapsed; d++) total += m.perDay * wobble(d, salt);
+  return m.meter === "voice_minutes" ? total.toFixed(1) : String(Math.round(total));
+}
+
+export type UsageOverrides = Partial<Record<UsageMeter, { used?: string; behaviour?: AllowanceBehaviour }>>;
+
+/** The synthetic `GET /ai/usage` for the month containing `now` (days elapsed up to `now`). */
+export function usageFixture(now = new Date(), overrides: UsageOverrides = {}, current = true): UsageRead {
   const y = now.getUTCFullYear();
   const mo = now.getUTCMonth();
   const start = new Date(Date.UTC(y, mo, 1));
-  const end = new Date(Date.UTC(y, mo + 1, 0));
-  const elapsed = now.getUTCDate();
-  const meters = METERS.map((m, salt) => {
-    const daily: string[] = [];
-    for (let d = 1; d <= elapsed; d++) {
-      const q = m.perDay * wobble(d, salt);
-      daily.push(m.meter === "voice_minutes" ? q.toFixed(1) : String(Math.round(q)));
-    }
+  const end = new Date(Date.UTC(y, mo + 1, 1) - 1000);
+  const elapsed = current ? now.getUTCDate() : end.getUTCDate();
+  const meters: UsageMeterRead[] = METERS.map((m, salt) => {
+    const o = overrides[m.meter] ?? {};
+    const used = o.used ?? usedFor(m, salt, elapsed);
+    const behaviour = o.behaviour ?? "pause";
     const dec = m.meter === "voice_minutes" ? 1 : 0;
-    // Record-month and container-month meters count distinct records this month, not a daily flow.
-    const q = m.meter === "ai_managed_records" ? "138" : m.meter === "tracked_containers" ? "41" : D.add(daily, dec);
-    const cost = D.multiply(q, m.costPerUnit, 4);
-    return { meter: m.meter, unit: m.unit, quantity: q, allowance: m.allowance, cost_usd: cost, daily };
+    const pct = m.included && !D.isZero(m.included) ? Number(D.percent(used, m.included, 0)) : null;
+    const status: AllowanceStatus = pct === null ? "no_allowance" : pct >= 100 ? "exhausted" : pct >= 80 ? "warning" : "within";
+    const remaining = m.included ? D.subtract(m.included, used, dec) : null;
+    const over = m.included ? D.subtract(used, m.included, dec) : D.format(BigInt(0), dec);
+    return {
+      meter: m.meter,
+      name: m.name,
+      description: "",
+      unit: m.unit,
+      unit_label: m.unit_label,
+      used,
+      included: m.included,
+      remaining: remaining && !D.isNegative(remaining) ? remaining : m.included ? D.format(BigInt(0), dec) : null,
+      overage: D.isNegative(over) ? D.format(BigInt(0), dec) : over,
+      percent_used: pct,
+      status,
+      status_label: status === "exhausted" ? "Used up" : status === "warning" ? "Nearly used up" : status === "within" ? "Within your plan" : "No limit",
+      behaviour,
+      behaviour_label: behaviour === "pause" ? "Pause AI at 100%" : "Keep going and bill the extra",
+      locked: false,
+      paused: status === "exhausted" && behaviour === "pause",
+      pauses: m.pauses,
+      events: Math.round(Number(used)),
+    };
   });
   return {
-    month: `${y}-${String(mo + 1).padStart(2, "0")}`,
-    period_start: start.toISOString().slice(0, 10),
-    period_end: end.toISOString().slice(0, 10),
-    days_elapsed: elapsed,
-    behaviour: "pause",
-    daily_budget_usd: "25.00",
-    spent_today_usd: "7.42",
-    paused: false,
+    period: `${y}-${String(mo + 1).padStart(2, "0")}`,
+    period_start: start.toISOString(),
+    period_end: end.toISOString(),
+    time_zone: "UTC",
+    current,
     meters,
-    not_billed: [
-      { label: "shadow_runs", quantity: "312", unit: "action" },
-      { label: "evals", quantity: "18", unit: "question" },
-    ],
+    paused_features: [...new Set(meters.filter((m) => m.paused).flatMap((m) => m.pauses))],
   };
 }
-
-/** For the "last updated" line on the usage page. */
-export const USAGE_REFRESHED_AT = () => fromNow(-2 * HOUR);

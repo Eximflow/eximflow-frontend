@@ -21,12 +21,18 @@ import type {
 } from "./types";
 
 export const PEOPLE: Record<string, Person> = {
-  PK: { initials: "PK", name: "Priya Kapoor" },
-  AR: { initials: "AR", name: "Arjun Rao" },
-  NS: { initials: "NS", name: "Neha Sharma" },
-  RS: { initials: "RS", name: "Rahul Shah" },
-  AM: { initials: "AM", name: "Anita Mehta" },
+  PK: { id: "fixture_PK", initials: "PK", name: "Priya Kapoor" },
+  AR: { id: "fixture_AR", initials: "AR", name: "Arjun Rao" },
+  NS: { id: "fixture_NS", initials: "NS", name: "Neha Sharma" },
+  RS: { id: "fixture_RS", initials: "RS", name: "Rahul Shah" },
+  AM: { id: "fixture_AM", initials: "AM", name: "Anita Mehta" },
 };
+
+/** Make the signed-in demo person available as a shipment owner; returns the PEOPLE key (their user id). */
+export function registerPerson(p: { id: string; name: string; initials: string }): string {
+  PEOPLE[p.id] ??= { id: p.id, initials: p.initials, name: p.name };
+  return p.id;
+}
 
 export const PORTS: Record<string, Port> = {
   INNSA: { code: "INNSA", name: "Nhava Sheva, IN", lat: 18.95, lon: 72.95 },

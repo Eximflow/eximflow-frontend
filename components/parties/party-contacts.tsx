@@ -9,6 +9,9 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { usePermission } from "@/lib/permissions";
 import { useAddContact, useArchiveContact, useContacts, useRestoreContact, useUpdateContact, type Channel, type Contact, type ContactCreate, type PartyDetail } from "@/lib/api/parties";
 import { sortContacts, validateContact } from "@/lib/api/parties/logic";
+import { FormDraftButton } from "@/components/ai";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { applyContactDraft } from "./draft-adapters";
 import { FormDrawer, issuesToErrors, languageName, languageOptions, orNull, Section, usePartiesT } from "./shared";
 
 const CHANNELS: Channel[] = ["email", "whatsapp", "phone", "portal"];
@@ -144,6 +147,7 @@ export function ContactDrawer({ party, contact, open, onClose }: { party: PartyD
   const toast = useToast();
   const add = useAddContact(party.id);
   const update = useUpdateContact(party.id);
+  const outcome = useDraftOutcome();
   const fields = useMemo<FieldSpec[]>(
     () => [
       { name: "name", label: t("contacts.fields.name"), type: "text", required: true, autoComplete: "name", maxLength: 200 },
@@ -179,7 +183,10 @@ export function ContactDrawer({ party, contact, open, onClose }: { party: PartyD
   return (
     <FormDrawer
       open={open}
-      onClose={onClose}
+      onClose={() => {
+        outcome.discarded();
+        onClose();
+      }}
       screen="PTY-04"
       title={contact ? t("contacts.editTitle", { name: contact.name }) : t("contacts.addTitle")}
       description={t("contacts.drawerDescription", { party: party.display_name ?? party.legal_name })}
@@ -187,6 +194,11 @@ export function ContactDrawer({ party, contact, open, onClose }: { party: PartyD
       initial={initial}
       submitLabel={contact ? t("form.saveChanges") : t("contacts.add")}
       anotherLabel={contact ? undefined : t("contacts.addAnother")}
+      intro={(form) => (
+        <div className="flex justify-end">
+          <FormDraftButton kind="contact" size="sm" subject={{ type: "party", id: party.id }} outcome={outcome} current={() => ({ ...body(form.values) })} apply={(picked) => applyContactDraft(form, picked)} />
+        </div>
+      )}
       check={(v) => {
         const r = validateContact(body(v));
         return issuesToErrors(r.issues, (i) => t(`contacts.issues.${i.code}`));
@@ -195,9 +207,11 @@ export function ContactDrawer({ party, contact, open, onClose }: { party: PartyD
         const r = validateContact(body(v));
         if (contact) {
           await update.mutateAsync({ contactId: contact.id, patch: r.value });
+          outcome.saved(r.value);
           toast(t("contacts.saved", { name: r.value.name }), { tone: "ok" });
         } else {
           await add.mutateAsync(r.value);
+          outcome.saved(r.value);
           toast(t("contacts.added", { name: r.value.name }), { tone: "ok" });
         }
       }}

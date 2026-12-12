@@ -9,12 +9,13 @@
  */
 import { mockLatencyMs } from "@/lib/api/core/config";
 import { defineMockOp } from "@/lib/api/core/ops";
-import { mockNotFound, mockPage, mockResponse } from "@/lib/api/core/mock";
+import { mockError, mockNotFound, mockPage, mockResponse } from "@/lib/api/core/mock";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { mockSkillByName, mockSkills } from "@/lib/api/ai-admin/mock";
 import { badRequest, conflict, mockActor, requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { conversationsFixture, liveApprovalId, planAnswer } from "./fixtures";
+import { ANSWER_LANGUAGES, ANSWER_LANGUAGE_CODES, isAnswerLanguage } from "./languages";
 import { titleFromQuestion, validateQuestion } from "./logic";
 import type { ConversationDetail, ConversationRead, PurserMessageRead } from "./types";
 
@@ -95,10 +96,11 @@ export function registerPurserMocks(): void {
   if (registered) return;
   registered = true;
 
+  // Reading and tidying the list works with Purser off (backend: only create and ask carry `require_ai`).
   defineMockOp("list_conversations", ({ query }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
-    return mockResponse(mockPage([...conversations].sort(byRecent).map(summary), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
+    const shown = conversations.filter((c) => query?.include_archived || c.status !== "archived");
+    return mockResponse(mockPage([...shown].sort(byRecent).map(summary), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
   });
 
   defineMockOp("create_conversation", ({ body }) => {
@@ -121,26 +123,40 @@ export function registerPurserMocks(): void {
 
   defineMockOp("get_conversation", ({ path }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
     return mockResponse(find(path!.conversation_id));
   });
 
   defineMockOp("list_messages", ({ path, query }) => {
     requirePermission("tenant:read");
-    requireAi("purser");
     const c = find(path!.conversation_id);
     return mockResponse(mockPage([...c.messages].sort((a, b) => a.seq - b.seq), { cursor: query?.cursor, limit: query?.limit ?? undefined }));
   });
+
+  // Idempotent like the backend: already there returns the conversation unchanged.
+  const setStatus = (id: string, status: "active" | "archived") => {
+    requirePermission("tenant:read");
+    const c = find(id);
+    const next = c.status === status ? c : { ...c, status };
+    save(next);
+    return mockResponse(summary(next));
+  };
+  defineMockOp("archive_conversation", ({ path }) => setStatus(path!.conversation_id, "archived"));
+  defineMockOp("restore_conversation", ({ path }) => setStatus(path!.conversation_id, "active"));
 
   defineMockOp("ask", async ({ path, body }) => {
     requirePermission("tenant:read");
     requireAi("purser");
     const content = body?.content ?? "";
+    const language = body?.answer_language ? body.answer_language.trim().toLowerCase().split(/[-_]/)[0] : null;
     const problem = validateQuestion(content);
     if (problem === "empty") throw validationError({ content: "Ask a question." });
     if (problem === "tooLong" || content.length > 4000) throw validationError({ content: "Keep questions under 4,000 characters." });
     let c = find(path!.conversation_id);
-    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Start a new one to ask again.");
+    // backend order: not-for-role 403 (not modelled here) → unsupported language 422 → archived 409
+    if (language && !isAnswerLanguage(language)) {
+      throw mockError(422, "Purser can't answer in that language yet.", { code: "answer_language_unsupported", supported: [...ANSWER_LANGUAGE_CODES].sort() }, "Unprocessable");
+    }
+    if (c.status === "archived") throw conflict("conversation_archived", "This conversation is archived. Restore it to keep asking.");
     const allowlist = activeAllowlist(c.skill_id);
     const actor = mockActor();
     const now = new Date().toISOString();
@@ -150,6 +166,8 @@ export function registerPurserMocks(): void {
     save(c);
 
     const plan = planAnswer({ question: content, permissions: actor.permissions, allowlist, approvalId: liveApprovalId });
+    // Synthetic: the real model answers in the language; the mock only labels it.
+    if (language && isAnswerLanguage(language)) plan.content = `[Answer in ${ANSWER_LANGUAGES[language]}]\n\n${plan.content}`;
     const answerId = newUuid();
     const frame = (type: string, payload: Record<string, unknown>) =>
       emitMockStreamEvent({ type, subject_type: SUBJECT, subject_id: c.id, actor_type: "ai", payload: { ...payload, message_id: answerId, audience_user_ids: [actor.userId] } });
@@ -190,24 +208,3 @@ export function registerPurserMocks(): void {
     return mockResponse(answer, 0);
   });
 }
-
-/* ---------------------------------------------------------------- not in the contract */
-
-/** MOCK: archive and restore a conversation (ConversationStatus has `archived`, but no endpoint sets it). */
-export const conversationArchiveMock = {
-  async archive(id: string): Promise<ConversationRead> {
-    requireAi("purser");
-    const c = find(id);
-    if (c.status === "archived") throw conflict("already_archived", "This conversation is already archived.");
-    const next = { ...c, status: "archived" as const };
-    save(next);
-    return mockResponse(summary(next));
-  },
-  async restore(id: string): Promise<ConversationRead> {
-    requireAi("purser");
-    const c = find(id);
-    const next = { ...c, status: "active" as const };
-    save(next);
-    return mockResponse(summary(next));
-  },
-};

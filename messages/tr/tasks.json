@@ -1,0 +1,320 @@
+{
+  "title": "Görevlerim",
+  "noun": "görev",
+  "search": "Görevlerde ara",
+  "loadMore": "Daha fazla görev yükle",
+  "actions": {
+    "new": "Yeni görev",
+    "newKw": "görev ekle yapılacak hatırlatma takip"
+  },
+  "scopes": {
+    "label": "Kimin görevleri",
+    "mine": "Benimkiler",
+    "team": "Ekip",
+    "unassigned": "Atanmamış",
+    "overdue": "Gecikmiş",
+    "done": "Tamamlanan"
+  },
+  "groupBy": {
+    "due": "Vade tarihi",
+    "record": "Kayıt",
+    "status": "Durum"
+  },
+  "groups": {
+    "noRecord": "Kayıt yok"
+  },
+  "buckets": {
+    "overdue": "Gecikmiş",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "this_week": "Bu hafta",
+    "later": "Daha sonra",
+    "no_date": "Vade tarihi yok",
+    "closed": "Bitenler"
+  },
+  "status": {
+    "open": "Açık",
+    "in_progress": "Devam ediyor",
+    "waiting_external": "Başkalarını bekliyor",
+    "blocked": "Engellendi",
+    "done": "Tamamlandı",
+    "cancelled": "İptal edildi"
+  },
+  "priority": {
+    "urgent": "Acil",
+    "high": "Yüksek",
+    "normal": "Normal",
+    "low": "Düşük"
+  },
+  "source": {
+    "ai": "Yapay zekâ önerisi",
+    "aiCreated": "Takip işlemleri tarafından oluşturuldu",
+    "timer": "Son tarih zamanlayıcısı tarafından oluşturuldu",
+    "tracking": "Canlı takip tarafından oluşturuldu"
+  },
+  "sources": {
+    "manual": "Kişiler",
+    "ai": "Yapay zekâ",
+    "timer": "Son tarih zamanlayıcıları",
+    "tracking": "Canlı takip"
+  },
+  "recordTypes": {
+    "shipment": "Sevkiyat",
+    "sales_order": "Satış siparişi",
+    "purchase_order": "Satın alma siparişi",
+    "quotation": "Teklif",
+    "invoice": "Fatura",
+    "party": "Cari",
+    "letter_of_credit": "Akreditif",
+    "document": "Belge"
+  },
+  "quick": {
+    "urgent": "Acil ve yüksek",
+    "week": "Bu hafta vadesi dolan",
+    "blocked": "Engellenen ya da bekleyen",
+    "ai": "Yapay zekâdan"
+  },
+  "fields": {
+    "title": "Görev",
+    "status": "Durum",
+    "priority": "Öncelik",
+    "assignee": "Atanan",
+    "due": "Vade",
+    "remind": "Bana hatırlat",
+    "remindDone": "Tamamlanan görevler hatırlatma göndermez.",
+    "detail": "Ayrıntılar",
+    "detailPlaceholder": "Ne yapılması gerekiyor, bağlantılar, kime sorulacak",
+    "noDate": "Tarih yok",
+    "record": "Kayıt",
+    "recordType": "Kayıt türü",
+    "source": "Oluşturan"
+  },
+  "row": {
+    "complete": "“{title}” görevini tamamla",
+    "reopen": "“{title}” görevini yeniden aç",
+    "select": "“{title}” görevini seç",
+    "overdue": "Gecikmiş · {when}",
+    "checklistLabel": "Kontrol listesi: {total} maddenin {done} tanesi tamamlandı",
+    "archived": "Arşivlendi",
+    "aiOwner": "Yapay zekâ tarafından yürütülüyor",
+    "unassigned": "Atanmamış",
+    "swipeHint": "Tamamla",
+    "noDue": "Vade tarihi yok"
+  },
+  "keys": {
+    "next": "Sonraki görev",
+    "prev": "Önceki görev",
+    "complete": "Görevi tamamla ya da yeniden aç",
+    "open": "Görevi aç",
+    "assign": "Görevi ata",
+    "due": "Vade tarihini değiştir",
+    "select": "Görevi seç",
+    "short": {
+      "move": "gezin",
+      "complete": "tamamla",
+      "open": "aç",
+      "assign": "ata",
+      "due": "vade tarihi",
+      "select": "seç",
+      "new": "yeni görev"
+    },
+    "label": "Klavye kısayolları"
+  },
+  "toast": {
+    "completed": "“{title}” tamamlandı",
+    "reload": "Yeniden yükle",
+    "bulkCompleted": "{count, plural, one {# görev tamamlandı} other {# görev tamamlandı}}",
+    "bulkAssigned": "{count, plural, one {# görevin atanan kişisi değişti} other {# görevin atanan kişisi değişti}}",
+    "bulkRescheduled": "{count, plural, one {# görevin vadesi değişti} other {# görevin vadesi değişti}}",
+    "bulkPriority": "{count, plural, one {# görevin önceliği ayarlandı} other {# görevin önceliği ayarlandı}}",
+    "bulkArchived": "{count, plural, one {# görev arşivlendi} other {# görev arşivlendi}}",
+    "bulkPartial": "{ok} tamamlandı · {failed, plural, one {# değiştirilemedi (başka biri değiştirdi). Seçili kalır.} other {# değiştirilemedi (başka biri değiştirdi). Seçili kalırlar.}}"
+  },
+  "bulk": {
+    "complete": "Tamamla",
+    "allDone": "Bu görevler zaten tamamlanmış",
+    "assign": "Yeniden ata…",
+    "reschedule": "Vadesini değiştir…",
+    "priority": "Öncelik ayarla…",
+    "archive": "Arşivle",
+    "assignTitle": "{count, plural, one {# görevi yeniden ata} other {# görevi yeniden ata}}",
+    "rescheduleTitle": "{count, plural, one {# görevin vadesini değiştir} other {# görevin vadesini değiştir}}",
+    "priorityTitle": "{count, plural, one {# görevin önceliğini ayarla} other {# görevin önceliğini ayarla}}",
+    "assignApply": "{count, plural, one {Görevi yeniden ata} other {# görevi yeniden ata}}",
+    "rescheduleApply": "{count, plural, one {Görevin vadesini değiştir} other {# görevin vadesini değiştir}}",
+    "priorityApply": "{count, plural, one {Önceliği ayarla} other {# görevin önceliğini ayarla}}"
+  },
+  "board": {
+    "label": "Duruma göre görevler",
+    "empty": "Görev yok",
+    "readOnly": "Rolünüz görevleri değiştiremez."
+  },
+  "empty": {
+    "filtered": "Bu filtrelerle eşleşen görev yok",
+    "mine": {
+      "title": "Listenizde bir şey yok",
+      "body": "Oluşturduğunuz ya da size atanan görevler, vade tarihine göre sıralanmış olarak burada görünür."
+    },
+    "team": {
+      "title": "Ekibin açık görevi yok",
+      "body": "Her sevkiyat, sipariş ve caride açık görevler burada görünür."
+    },
+    "unassigned": {
+      "title": "Her görevin bir sahibi var",
+      "body": "Henüz kimsenin üstlenmediği görevler burada görünür."
+    },
+    "overdue": {
+      "title": "Gecikmiş bir şey yok",
+      "body": "Vadesi geçmiş açık görevler burada görünür."
+    },
+    "done": {
+      "title": "Henüz tamamlanmış görev yok",
+      "body": "Tamamladığınız görevler buraya taşınır."
+    }
+  },
+  "drawer": {
+    "title": "Görev",
+    "noun": "görev",
+    "notFound": "Bu görev mevcut değil ya da kaldırıldı.",
+    "loadFailed": "Bu görev yüklenemedi. Yeniden deneyin.",
+    "more": "Diğer görev işlemleri",
+    "copyLink": "Bağlantıyı kopyala",
+    "linkCopied": "Görevin bağlantısı kopyalandı",
+    "archive": "Görevi arşivle",
+    "archived": "“{title}” arşivlendi",
+    "restore": "Geri yükle",
+    "archivedBanner": "{when} tarihinde arşivlendi. Değiştirmek için geri yükleyin.",
+    "tabsLabel": "Yorumlar ve geçmiş",
+    "comments": "Yorumlar",
+    "history": "Geçmiş",
+    "created": "{when} oluşturuldu",
+    "completedAt": "{when} tamamlandı",
+    "overdue": "Gecikmiş",
+    "close": "Kapat",
+    "complete": "Görevi tamamla",
+    "reopen": "Görevi yeniden aç"
+  },
+  "checklist": {
+    "title": "Kontrol listesi",
+    "progress": "{total} maddenin {done} tanesi tamamlandı",
+    "remove": "“{label}” maddesini kaldır",
+    "add": "Yeni kontrol listesi maddesi",
+    "addPlaceholder": "Bir madde ekleyin ve Enter'a basın",
+    "addButton": "Madde ekle"
+  },
+  "create": {
+    "title": "Yeni görev",
+    "titlePlaceholder": "Alıcıyı akreditif değişikliği hakkında arayın",
+    "recordPlaceholder": "Sevkiyat, sipariş, cari…",
+    "checklistHint": "Her satıra bir madde",
+    "another": "Bir tane daha oluştur",
+    "cancel": "İptal",
+    "submit": "Görev oluştur",
+    "created": "“{title}” oluşturuldu"
+  },
+  "errors": {
+    "titleRequired": "Görevin adını yazın",
+    "recordRequired": "Bu görevin ilgili olduğu kaydı seçin",
+    "remindPast": "Gelecekte bir hatırlatma zamanı seçin",
+    "checklistFull": "Bir kontrol listesinde en fazla {max} madde olabilir"
+  },
+  "anchors": {
+    "booking_confirmed": "Rezervasyon onaylandı",
+    "si_cutoff": "SI kesim zamanı",
+    "vgm_cutoff": "VGM kesim zamanı",
+    "cy_cutoff": "CY kesim zamanı",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Teslim edildi"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Rezervasyon",
+    "si_cutoff": "Yükleme talimatı (SI)",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Teslimat"
+  },
+  "playbooks": {
+    "title": "Hazır iş akışları",
+    "meta": "Sevkiyatlar için görev şablonları",
+    "intro": "Bir hazır iş akışı, uyduğu her sevkiyata aynı görevleri ekler; vadeler sevkiyatın tarihlerine göre hesaplanır. Örneğin VGM kesim zamanından bir gün önce VGM görevi.",
+    "new": "Yeni hazır iş akışı",
+    "showArchived": "Arşivlenenleri göster",
+    "empty": "Henüz hazır iş akışı yok",
+    "emptyBody": "Her sevkiyatta tekrarladığınız adımlar için bir tane oluşturun.",
+    "steps": "{count, plural, one {# adım} other {# adım}}",
+    "updated": "Güncellendi: {when}",
+    "archived": "Arşivlendi",
+    "actions": "{name} için işlemler",
+    "apply": "Bir sevkiyata uygula…",
+    "archive": "Arşivle",
+    "archiveTitle": "“{name}” arşivlensin mi?",
+    "archiveBody": "Daha önce oluşturduğu görevler sevkiyatlarında kalır. Arşivlenen hazır iş akışları uygulanamaz.",
+    "archiveConfirm": "Hazır iş akışını arşivle",
+    "archivedToast": "“{name}” arşivlendi",
+    "timeline": "Adımlar sırayla",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}g",
+    "editorHint": "Vadeler, çalışma alanının saat diliminde sevkiyatın tarihlerinden hesaplanır.",
+    "name": "Ad",
+    "appliesTo": "Geçerli olduğu",
+    "appliesToPlaceholder": "İhracat · FCL",
+    "description": "Açıklama",
+    "stepsTitle": "Adımlar",
+    "stepTitle": "Görev",
+    "anchor": "Referans tarih",
+    "offset": "Gün",
+    "hour": "Saat",
+    "shipmentOwner": "Sevkiyat sahibi",
+    "removeStep": "{n}. adımı kaldır",
+    "addStep": "Adım ekle",
+    "stepSummary": "{anchor}, {count, plural, =0 {aynı gün} one {# gün {direction, select, before {önce} other {sonra}}} other {# gün {direction, select, before {önce} other {sonra}}}}, saat {hour}:00",
+    "save": "Hazır iş akışını kaydet",
+    "create": "Hazır iş akışı oluştur",
+    "saved": "“{name}” kaydedildi",
+    "created": "“{name}” oluşturuldu",
+    "errors": {
+      "name": "Hazır iş akışına bir ad verin",
+      "nameTaken": "Bu adda başka bir hazır iş akışı var",
+      "stepTitle": "Görevin adını yazın",
+      "offset": "−365 ile 365 gün arasında",
+      "hour": "0 ile 23 arasında bir saat",
+      "noSteps": "En az bir adım ekleyin",
+      "stale": "Birisi bu hazır iş akışını değiştirdi. Değişiklikleri görmek için sayfayı yenileyin.",
+      "reload": "Yenile",
+      "assigneeNotMember": "Bu kişi bu çalışma alanının üyesi değil",
+      "gone": "Bu hazır iş akışı başka biri tarafından arşivlendi veya kaldırıldı."
+    }
+  },
+  "apply": {
+    "title": "Hazır iş akışı uygula",
+    "description": "Eklediği görevleri önizlemek için bir sevkiyat ve bir hazır iş akışı seçin.",
+    "descriptionFor": "{ref} için hazır iş akışının ekleyeceği görevleri önizleyin.",
+    "shipment": "Sevkiyat",
+    "shipmentPlaceholder": "Sevkiyatlarda ara",
+    "playbook": "Hazır iş akışı",
+    "playbookPlaceholder": "Bir hazır iş akışı seçin",
+    "previewCaption": "Hazır iş akışının oluşturacağı görevler",
+    "colTask": "Görev",
+    "colDue": "Vade",
+    "colOwner": "Atanan",
+    "checklist": "{count, plural, one {# kontrol listesi maddesi} other {# kontrol listesi maddesi}}",
+    "inPast": "Zaten geçmiş",
+    "whenKnown": "{anchor} bilindiğinde",
+    "summary": "{count, plural, =0 {Henüz tarih verilebilecek görev yok.} one {# görev oluşturulacak.} other {# görev oluşturulacak.}}",
+    "waitingNote": "{count, plural, one {# görev tarihini bekliyor.} other {# görev tarihlerini bekliyor.}}",
+    "alreadyNote": "{count, plural, one {# görev daha önce uygulanmış.} other {# görev daha önce uygulanmış.}}",
+    "pastNote": "Bazı vadeler zaten geçmiş; gecikmiş olarak görünecek.",
+    "submit": "{count, plural, =0 {Görevleri oluştur} one {# görev oluştur} other {# görev oluştur}}",
+    "done": "{count, plural, =0 {Yeni görev eklenmedi} one {# görev eklendi} other {# görev eklendi}}",
+    "readOnly": "Rolünüz sevkiyatlara görev ekleyemez.",
+    "skippedTitle": "Atlanan adımlar",
+    "skipped": {
+      "anchor_unknown": "{step} tarihini bekliyor ({anchor} henüz bilinmiyor)",
+      "already_applied": "{step}: bu sevkiyata zaten uygulanmış"
+    },
+    "archived": "Bu hazır iş akışı arşivlendiği için uygulanamaz.",
+    "close": "Bitti"
+  }
+}

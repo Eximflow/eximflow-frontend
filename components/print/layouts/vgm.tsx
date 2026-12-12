@@ -5,7 +5,7 @@ import { Cell, Declarations, Grid, KV, PartyBody, Section, SignatureBlock, State
 import { DocHead, makeLayout, Num, portText } from "./shared";
 
 export const Vgm = makeLayout<"vgm">((d, ctx) => {
-  const kg = (v?: string) => (v ? <Num>{ctx.num(v, 0)} kg</Num> : "—");
+  const kg = (v?: string) => (v ? <Num>{ctx.num(v, 0)} {ctx.t("doc.unit.kg")}</Num> : "—");
   return {
     title: ctx.t("kinds.vgm"),
     number: d.number,

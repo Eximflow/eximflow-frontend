@@ -3,7 +3,7 @@
  * notifications page, deadlines calendar (CAL-01) and playbooks (TSK-03/04).
  * From the generated contract where the endpoint exists; hand-written only for `// MOCK:` endpoints.
  */
-import type { QueryOf, Schema, SubjectType, Tone } from "@/lib/api/core";
+import type { QueryOf, Schema, Tone } from "@/lib/api/core";
 
 /* ------------------------------------------------------------------ operations home (operations_summary) */
 export type OperationsSummary = Schema<"OperationsSummary">;
@@ -36,7 +36,7 @@ export type TaskUpdate = Schema<"TaskUpdate">;
 export type TaskStatus = Schema<"TaskStatus">;
 export type TaskPriority = Schema<"TaskPriority">;
 export type TaskSource = Schema<"TaskSource">;
-export type ChecklistItem = Schema<"ChecklistItemRead">;
+export type ChecklistItem = Schema<"app__schemas__records__ChecklistItemRead">;
 export type ChecklistItemCreate = Schema<"ChecklistItemCreate">;
 export type ChecklistItemUpdate = Schema<"ChecklistItemUpdate">;
 export type TaskListQuery = QueryOf<"/tasks">;
@@ -49,37 +49,9 @@ export type ReadAllResult = Schema<"ReadAllResult">;
 export type NotificationListQuery = QueryOf<"/notifications">;
 
 /* ------------------------------------------------------------------ deadlines calendar (CAL-01) */
-// MOCK: GET /calendar?from=&to= is not in openapi.json (API_PLAN: "new"; /shipments/calendar covers shipments only).
-export type CalendarEventKind =
-  | "cutoff"
-  | "etd"
-  | "eta"
-  | "lc_expiry"
-  | "lc_presentation"
-  | "realisation_due"
-  | "payment_due"
-  | "licence_expiry"
-  | "certificate_expiry"
-  | "task_due";
-
-export interface CalendarEvent {
-  id: string;
-  kind: CalendarEventKind;
-  /** "SI cut-off", "LC expiry", "Realisation due" (server copy). */
-  label: string;
-  at: string;
-  /** Date-only deadlines (expiries) have no time of day. */
-  all_day: boolean;
-  /** Where the deadline applies, e.g. the port's time zone for a cut-off. */
-  time_zone: string | null;
-  subject_type: SubjectType;
-  subject_id: string;
-  /** "EXP-0418", "LC-BR-77120" */
-  ref: string;
-  /** Party or line shown under the label. */
-  detail: string | null;
-  done: boolean;
-}
+export type CalendarEventKind = Schema<"CalendarEventKind">;
+export type CalendarEvent = Schema<"CalendarEvent">;
+export type CalendarRange = Schema<"CalendarRange">;
 
 export interface CalendarQuery {
   /** Inclusive, ISO date-time. */
@@ -89,44 +61,15 @@ export interface CalendarQuery {
   kinds?: CalendarEventKind[];
 }
 
-export interface CalendarRange {
-  items: CalendarEvent[];
-}
-
 /* ------------------------------------------------------------------ playbooks (TSK-03/04) */
-// MOCK: GET/POST /playbooks, PATCH/DELETE /playbooks/{id}, POST /shipments/{id}/playbooks/{pid}/apply are not in openapi.json (P1, API_PLAN: "new").
 /** The shipment date a playbook step counts from. */
-export type PlaybookAnchor = "booking_confirmed" | "si_cutoff" | "vgm_cutoff" | "cy_cutoff" | "etd" | "eta" | "delivered";
-
-export interface PlaybookStep {
-  id: string;
-  title: string;
-  anchor: PlaybookAnchor;
-  /** Days relative to the anchor: −7 = a week before ETD. */
-  offset_days: number;
-  /** Hour of day (0–23) in the workspace time zone; default 10. */
-  at_hour: number;
-  priority: TaskPriority;
-  /** null = unassigned; "owner" = the shipment's owner; or a member id. */
-  assignee: string | null;
-  checklist: string[];
-}
-
-export interface Playbook {
-  id: string;
-  name: string;
-  description: string | null;
-  /** Shipments it suits, e.g. trade direction or mode; free text in v1. */
-  applies_to: string | null;
-  steps: PlaybookStep[];
-  version: number;
-  archived_at: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
-export type PlaybookCreate = Pick<Playbook, "name" | "description" | "applies_to"> & { steps: Omit<PlaybookStep, "id">[] };
-export type PlaybookUpdate = Partial<PlaybookCreate>;
+export type PlaybookAnchor = Schema<"PlaybookAnchor">;
+/** Step: `offset_days` is relative to the anchor (-7 = a week before); `at_hour` is the workspace-zone hour; `assignee` null = unassigned, "owner" = the shipment's owner, or a member id. */
+export type PlaybookStep = Schema<"PlaybookStepRead">;
+export type Playbook = Schema<"PlaybookRead">;
+export type PlaybookCreate = Schema<"PlaybookCreate">;
+export type PlaybookUpdate = Schema<"PlaybookUpdate">;
+export type PlaybookApplyResult = Schema<"PlaybookApplyResult">;
 
 /** Shipment dates a playbook resolves against (null = not known yet). */
 export type ShipmentDates = Partial<Record<PlaybookAnchor, string | null>>;
@@ -151,11 +94,6 @@ export interface PlannedTask {
   priority: TaskPriority;
   assignee_user_id: string | null;
   checklist: string[];
-}
-
-export interface PlaybookApplyResult {
-  created: Task[];
-  skipped: { step_id: string; reason: "anchor_unknown" | "already_applied" }[];
 }
 
 /* ------------------------------------------------------------------ view models (./logic.ts) */

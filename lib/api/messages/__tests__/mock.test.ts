@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, etagFor } from "@/lib/api/core";
 import { mockSession } from "@/lib/api/operations/mock-kit";
 import { messagesApi, resetMessagesMock } from "..";
+import { ATTACHMENT_KEYS } from "@/lib/api/documents/__tests__/attachment-keys";
+import { setMockDocumentGenerated } from "../mock";
 import { PARTY, SUBJECT, partiesSeed, templatesSeed } from "../seed";
 import { uid } from "@/lib/api/operations/mock-kit";
 import type { InteractionCreate, MessageCreate, MessageTemplateCreate } from "../types";
@@ -9,7 +11,7 @@ import type { InteractionCreate, MessageCreate, MessageTemplateCreate } from "..
 const parties = partiesSeed();
 const contact = (pid: string, i = 0) => parties.find((p) => p.id === pid)!.contacts[i];
 const newTemplate = (o: Partial<MessageTemplateCreate> & Pick<MessageTemplateCreate, "name" | "body_template">): MessageTemplateCreate => ({ channel: "email", locale: "en", purpose: "general", ...o });
-const interaction = (o: Omit<InteractionCreate, "direction"> & Partial<Pick<InteractionCreate, "direction">>): InteractionCreate => ({ direction: "outbound", ...o });
+const interaction = (o: Omit<InteractionCreate, "direction" | "create_task"> & Partial<Pick<InteractionCreate, "direction" | "create_task">>): InteractionCreate => ({ direction: "outbound", create_task: false, ...o });
 const tpl = (name: string) => templatesSeed().find((t) => t.name === name)!;
 
 async function rejects(p: Promise<unknown>): Promise<ApiError> {
@@ -185,5 +187,29 @@ describe("interactions and composer pickers (mock adapter)", () => {
     const docs = await messagesApi.attachments({ type: "shipment", id: SUBJECT.exp0418 });
     expect(docs.map((d) => d.filename)).toContain("CI-26-0418.pdf");
     expect(docs.find((d) => d.filename === "DGD-0418-v1.pdf")?.current).toBe(false);
+  });
+});
+
+describe("send-time out-of-date attachments (#551)", () => {
+  const doc = (n: number) => uid("doc", n);
+
+  it("flags an issued, current, stale generated attachment and nothing else; the shape is AttachmentRef", async () => {
+    setMockDocumentGenerated(doc(1), { status: "issued", out_of_date: true });
+    setMockDocumentGenerated(doc(2), { status: "issued", out_of_date: false });
+    const m = await messagesApi.send(email({ document_ids: [doc(1), doc(2), doc(4)] }));
+    expect(m.attachments.map((a) => [a.document_id, a.out_of_date])).toEqual([
+      [doc(1), true],
+      [doc(2), false],
+      [doc(4), false],
+    ]);
+    for (const a of m.attachments) expect(Object.keys(a).sort()).toEqual(ATTACHMENT_KEYS);
+  });
+
+  it("a draft generated document is not out of date; a merged set file is flagged with its stale items", async () => {
+    setMockDocumentGenerated(doc(1), { status: "proposed", out_of_date: true });
+    expect((await messagesApi.send(email({ document_ids: [doc(1)] }))).attachments[0].out_of_date).toBe(false);
+    setMockDocumentGenerated(doc(2), { status: "issued", out_of_date: true });
+    setMockDocumentGenerated(doc(4), undefined, [doc(2)]);
+    expect((await messagesApi.send(email({ document_ids: [doc(4)] }))).attachments[0].out_of_date).toBe(true);
   });
 });

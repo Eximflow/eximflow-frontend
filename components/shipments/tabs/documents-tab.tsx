@@ -19,8 +19,22 @@ import { groupByStage, validateWaiveReason, waiveActions } from "@/lib/api/shipm
 import type { Tone } from "@/lib/api/core/types";
 import { looseT, useShipLabels, useShipT } from "../i18n";
 import { useShipmentRecord } from "../record/context";
+// #129 origin certificates start
+import { OriginCertificatesSection } from "@/components/documents/origin-certificates-section";
+// #129 end
 import { DialogActions, DialogError, useResetOnOpen } from "../dialogs/common";
 import { Section, SectionState, TabTitle } from "./section";
+// BEGIN DOC-15 legalisation (#132)
+import { LegalisationsSection } from "@/components/documents/legalisations-section";
+// END DOC-15 legalisation (#132)
+// #229 out-of-date
+import { OutOfDateBadge, useOutOfDateFlags } from "@/components/documents/out-of-date";
+import { usePermission } from "@/lib/permissions";
+// #151 cloud drives
+import { SaveToDriveSection } from "@/components/drives/save-to-drive";
+// #151 end
+// BM-180 government files (#162)
+import { GovFilesMenu } from "@/components/gov-files";
 
 const STATUS_TONE: Record<RequiredDocStatus, Tone> = { missing: "block", received: "info", in_review: "warn", approved: "ok", waived: "neutral" };
 
@@ -130,6 +144,8 @@ export function DocumentsTab() {
   const ctx = useShipmentRecord();
   const req = useShipmentRequirements(ctx.id);
   const docs = useShipmentDocuments(ctx.id);
+  // #229 out-of-date: one extra query for this shipment's flagged documents; never blocks the list
+  const { flags } = useOutOfDateFlags(ctx.id, usePermission("trade:read"));
   const refresh = useRefreshRequirements(ctx.id);
   const check = useRunShipmentCheck(ctx.id);
   const aiCheck = useAiFeature("document_check");
@@ -157,6 +173,8 @@ export function DocumentsTab() {
         description={r ? [r.rules_source ? t("documents.rules", { source: r.rules_source }) : null, r.computed_at ? t("documents.computed", { when: formatRelative(r.computed_at) }) : null].filter(Boolean).join(" · ") : undefined}
         actions={
           <>
+            {/* BM-180 government files (#162): shows only when the packs define shipment files */}
+            <GovFilesMenu recordType="shipment" records={[{ id: ctx.id }]} canWrite={ctx.canWrite} />
             {aiCheck.enabled && <AiLabel size="xs">{t("documents.aiChecks")}</AiLabel>}
             {ctx.canWrite && (
               <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} loading={refresh.isPending} onClick={() => refresh.mutate({}, { onSuccess: () => toast(t("documents.refreshed"), { tone: "ok" }), onError: (e) => toast(errorText(e), { tone: "block" }) })}>
@@ -186,6 +204,14 @@ export function DocumentsTab() {
         ))}
       </Section>
 
+      {/* #129 origin certificates start */}
+      <OriginCertificatesSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* #129 end */}
+
+      {/* #151 cloud drives */}
+      <SaveToDriveSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* #151 end */}
+
       <div className="grid gap-4 lg:grid-cols-2">
         {([["generated", generated], ["received", received]] as const).map(([kind, list]) => (
           <Section key={kind} title={t(`documents.${kind}`)} count={list.length}>
@@ -199,6 +225,7 @@ export function DocumentsTab() {
                     {doc.doc_number ?? doc.original_filename}
                   </Link>
                   <span className="shrink-0 text-[12px] text-ink-4">v{doc.version}</span>
+                  {doc.is_current && flags.has(doc.id) && <OutOfDateBadge />}
                   <span className="w-24 shrink-0 truncate text-end text-[12px] text-ink-3">{l(`documents.docStatus.${doc.status}`, doc.status)}</span>
                 </li>
               ))}
@@ -206,6 +233,9 @@ export function DocumentsTab() {
           </Section>
         ))}
       </div>
+      {/* BEGIN DOC-15 legalisation (#132) */}
+      <LegalisationsSection shipmentId={ctx.id} canWrite={ctx.canWrite} />
+      {/* END DOC-15 legalisation (#132) */}
       <WaiveDialog doc={waiving} onClose={() => setWaiving(null)} />
     </div>
   );

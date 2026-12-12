@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "Batal",
+    "save": "Simpan perubahan",
+    "saving": "Menyimpan…",
+    "saved": "Tersimpan",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "archive": "Arsipkan",
+    "restore": "Pulihkan",
+    "remove": "Hapus",
+    "close": "Tutup",
+    "back": "Kembali",
+    "retry": "Coba lagi",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "notStated": "Belum dicantumkan",
+    "comingSoon": "Segera hadir",
+    "showArchived": "Tampilkan yang diarsipkan",
+    "default": "Default",
+    "makeDefault": "Jadikan default",
+    "readOnly": "Peran Anda dapat melihat ini tetapi tidak dapat mengubahnya.",
+    "readOnlyNamed": "Hanya {who} yang dapat mengubah ini.",
+    "archived": "Diarsipkan",
+    "active": "Aktif",
+    "you": "Anda",
+    "open": "Buka",
+    "more": "Lainnya",
+    "yes": "Ya",
+    "no": "Tidak",
+    "optional": "Opsional",
+    "search": "Cari",
+    "discard": "Buang perubahan",
+    "done": "Selesai",
+    "archivedToast": "{name} diarsipkan",
+    "restoredToast": "{name} dipulihkan",
+    "savedToast": "Tersimpan",
+    "createdToast": "{name} ditambahkan"
+  },
+  "groups": {
+    "company": "Perusahaan",
+    "people": "Orang dan akses",
+    "documents": "Dokumen dan pesan",
+    "money": "Uang",
+    "rules": "Aturan dan negara",
+    "data": "Data dan koneksi",
+    "account": "Akun"
+  },
+  "sections": {
+    "company": {
+      "label": "Perusahaan",
+      "description": "Nama resmi, alamat, logo, penandatangan, mata uang, tahun anggaran, zona waktu"
+    },
+    "registrations": {
+      "label": "Registrasi",
+      "description": "Nomor pajak dan perdagangan dari paket negara Anda, dengan pengingat kedaluwarsa"
+    },
+    "bank-accounts": {
+      "label": "Rekening bank",
+      "description": "Rekening yang menerima pembayaran dan dicetak pada proforma dan faktur"
+    },
+    "locations": {
+      "label": "Cabang dan lokasi",
+      "description": "Kantor, pabrik, dan gudang; nomor pajak per lokasi"
+    },
+    "entities": {
+      "label": "Entitas hukum",
+      "description": "Perusahaan tempat grup Anda berdagang: profil, penomoran, ringkasan grup"
+    },
+    "users": {
+      "label": "Pengguna",
+      "description": "Undang orang, ubah peran dan batas persetujuan, nonaktifkan"
+    },
+    "roles": {
+      "label": "Peran dan izin",
+      "description": "Apa yang dapat dilihat dan dilakukan setiap peran"
+    },
+    "approval-limits": {
+      "label": "Batas persetujuan",
+      "description": "Batas menurut peran, batas margin, pembayaran yang disetujui pemilik"
+    },
+    "numbering": {
+      "label": "Penomoran",
+      "description": "Seri penomoran per dokumen dengan reset tahun anggaran"
+    },
+    "templates": {
+      "label": "Templat dokumen",
+      "description": "Kop surat, tata letak, dan redaksi per jenis dokumen dan bahasa"
+    },
+    "message-templates": {
+      "label": "Templat pesan",
+      "description": "Redaksi email dan WhatsApp dengan kolom gabungan"
+    },
+    "lists": {
+      "label": "Syarat pembayaran dan daftar",
+      "description": "Syarat pembayaran, satuan, jenis kemasan, pelabuhan khusus"
+    },
+    "fx-rates": {
+      "label": "Kurs",
+      "description": "Kurs menurut tanggal dan sumber; tambah atau impor"
+    },
+    "country-packs": {
+      "label": "Paket negara",
+      "description": "Negara yang aturannya Anda gunakan dan parameter bertanggalnya"
+    },
+    "rule-packs": {
+      "label": "Paket aturan",
+      "description": "Dokumen yang dibutuhkan setiap jalur; versi; saran dari AI"
+    },
+    "integrations": {
+      "label": "Integrasi",
+      "description": "Email, WhatsApp, Tally, dan lainnya"
+    },
+    "api-keys": {
+      "label": "Kunci API",
+      "description": "Kunci untuk sistem Anda sendiri: cakupan, rotasi, dan log permintaan"
+    },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "Kirim peristiwa ke sistem Anda sendiri: langganan, rahasia penandatanganan, pengiriman"
+    },
+    "data": {
+      "label": "Impor dan ekspor",
+      "description": "Masukkan data dari Excel; impor dan ekspor sebelumnya"
+    },
+    "audit": {
+      "label": "Log audit",
+      "description": "Setiap perubahan: siapa, kapan, apa"
+    },
+    "security": {
+      "label": "Keamanan",
+      "description": "Masuk dua langkah, sesi, metode masuk, wilayah data"
+    },
+    "billing": {
+      "label": "Pemakaian dan kredit",
+      "description": "Kredit AI, pemakaian bulan ini, dan permintaan"
+    },
+    "purchasing": {
+      "label": "Pembelian",
+      "description": "Toleransi pencocokan, penerimaan berlebih, dan peringatan kedaluwarsa"
+    },
+    "holidays": {
+      "label": "Hari kerja dan hari libur",
+      "description": "Hari libur per negara, tambahan dan pengecualian Anda sendiri, serta kalkulator hari kerja"
+    }
+  },
+  "home": {
+    "title": "Pengaturan",
+    "meta": "Penyiapan ruang kerja",
+    "rail": "Bagian pengaturan",
+    "intro": "Semua yang membentuk cara ruang kerja Anda bekerja: fakta perusahaan, orang, dokumen, uang, aturan tempat Anda berdagang, dan apa yang Anda hubungkan.",
+    "search": "Cari pengaturan",
+    "searchPlaceholder": "Cari pengaturan — coba “gstin” atau “undang”",
+    "searchShortcut": "Cari pengaturan",
+    "noMatch": "Tidak ada yang cocok dengan “{q}”",
+    "noMatchBody": "Coba kata lain, seperti nama nomor identitas, dokumen, atau orang.",
+    "hints": {
+      "registrations": "{count, plural, other {# perlu perhatian}}",
+      "integrationsAttention": "{count, plural, other {# perlu dihubungkan ulang}}",
+      "integrationsConnected": "{count} terhubung"
+    },
+    "ai": {
+      "title": "Fitur AI",
+      "metaOn": "{count} dari {total} aktif",
+      "offBody": "AI nonaktif untuk ruang kerja ini. Setiap pekerjaan tetap berjalan secara manual; aktifkan fitur untuk membiarkan AI membantunya.",
+      "manual": "Secara manual:",
+      "toggle": "AI untuk {name}",
+      "turnedOn": "{name} aktif",
+      "turnedOff": "{name} nonaktif. Cara manual tetap tersedia.",
+      "readOnly": "Pemilik dan admin mengaktifkan atau menonaktifkan fitur AI."
+    }
+  },
+  "delete": {
+    "title": "Hapus ruang kerja ini",
+    "description": "Semuanya dihapus setelah masa tenggang {days} hari. Anda dapat membatalkan sampai saat itu.",
+    "point1": "Tidak ada yang dihapus selama {days} hari. Pemilik dapat membatalkan sampai saat itu.",
+    "point2": "Setelah itu, data, berkas, dan pesan dihapus secara permanen.",
+    "point3": "Data yang wajib disimpan menurut hukum (faktur, jejak audit) hanya disimpan selama diwajibkan, lalu dihapus.",
+    "exportFirst": "Unduh ekspor lengkap terlebih dahulu jika Anda mungkin memerlukan data Anda nanti.",
+    "typeName": "Ketik nama ruang kerja, {name}, untuk mengonfirmasi",
+    "confirm": "Jadwalkan penghapusan",
+    "scheduled": "Ruang kerja ini akan dihapus pada {date} (sisa {count, plural, other {# hari}}).",
+    "running": "Ruang kerja ini sedang dihapus.",
+    "cancel": "Batalkan penghapusan",
+    "cancelled": "Penghapusan dibatalkan. Ruang kerja Anda tetap ada."
+  },
+  "company": {
+    "intro": "Fakta yang dicetak pada setiap dokumen: siapa Anda, di mana Anda terdaftar, siapa yang menandatangani, dan bagaimana uang dan waktu dihitung.",
+    "readOnly": "Pemilik dan admin mengubah data perusahaan.",
+    "identity": "Identitas",
+    "identityMeta": "Nama pada dokumen dan cara Anda berdagang",
+    "editIdentity": "Ubah identitas",
+    "address": "Alamat terdaftar",
+    "addressMeta": "Dicetak pada setiap dokumen",
+    "editAddress": "Ubah alamat terdaftar",
+    "draftElsewhere": "{fields}: tidak diterapkan di sini. Buka “{where}” dan susun di sana.",
+    "money": "Uang dan waktu",
+    "moneyMeta": "Mata uang dasar, tahun anggaran, zona waktu",
+    "editMoney": "Ubah uang dan waktu",
+    "signatories": "Penandatangan",
+    "signatoriesMeta": "Orang yang menandatangani dokumen; default menandatangani kecuali Anda memilih yang lain",
+    "editSignatories": "Ubah penandatangan",
+    "signatoriesHelp": "Tambahkan semua orang yang boleh menandatangani proforma, faktur, dan deklarasi. Penandatangan utama dipakai kecuali seseorang memilih yang lain.",
+    "noSignatories": "Belum ada penandatangan. Dokumen tidak dapat diterbitkan sebelum seseorang ditetapkan untuk menandatanganinya.",
+    "addSignatory": "Tambah penandatangan",
+    "saveSignatories": "Simpan penandatangan",
+    "defaultSignatory": "Penandatangan utama",
+    "removeSignatory": "Hapus {name}",
+    "thisSignatory": "penandatangan ini",
+    "designationPlaceholder": "Direktur, manajer ekspor…",
+    "notLinked": "Tidak terhubung ke pengguna",
+    "linkedTo": "pengguna {name}",
+    "hasSignature": "Tanda tangan tersedia",
+    "noSignature": "Tidak ada gambar tanda tangan",
+    "region": "Wilayah data",
+    "regionMeta": "Tempat data Anda disimpan. Hubungi kami untuk memindahkannya.",
+    "createdOn": "Ruang kerja dibuat",
+    "slug": "Alamat ruang kerja",
+    "fyValue": "{month} · tahun ini adalah {fy}",
+    "fields": {
+      "name": "Nama perusahaan",
+      "legalName": "Nama resmi",
+      "tradeName": "Nama dagang",
+      "tradeRoles": "Cara Anda berdagang",
+      "country": "Negara",
+      "line1": "Alamat jalan",
+      "line2": "Baris alamat 2",
+      "city": "Kota",
+      "region": "Provinsi atau wilayah",
+      "postalCode": "Kode pos",
+      "baseCurrency": "Mata uang dasar",
+      "fyStart": "Tahun anggaran dimulai pada",
+      "timezone": "Zona waktu",
+      "locale": "Format angka dan tanggal",
+      "signatoryName": "Nama",
+      "designation": "Jabatan",
+      "linkedMember": "Pengguna terhubung"
+    },
+    "help": {
+      "name": "Nama yang orang gunakan untuk Anda; ditampilkan di aplikasi dan email.",
+      "legalName": "Persis seperti yang terdaftar; dicetak pada dokumen.",
+      "baseCurrency": "Laporan dan batas persetujuan memakai mata uang ini.",
+      "fyStart": "Rangkaian penomoran direset dan laporan dikelompokkan menurut tahun ini.",
+      "locale": "Tampilan angka dan tanggal pada dokumen.",
+      "linkedMember": "Gambar tanda tangan mereka dicetak saat mereka menandatangani."
+    },
+    "roles": {
+      "exporter": "Eksportir",
+      "importer": "Importir",
+      "trader": "Pedagang"
+    },
+    "roleHelp": {
+      "exporter": "Anda menjual barang ke luar negeri.",
+      "importer": "Anda membeli barang dari luar negeri.",
+      "trader": "Anda membeli dan menjual di luar negeri tanpa barang melewati negara Anda."
+    },
+    "months": {
+      "january": "Januari",
+      "february": "Februari",
+      "march": "Maret",
+      "april": "April",
+      "may": "Mei",
+      "june": "Juni",
+      "july": "Juli",
+      "august": "Agustus",
+      "september": "September",
+      "october": "Oktober",
+      "november": "November",
+      "december": "Desember"
+    },
+    "errors": {
+      "required": "Masukkan {field}.",
+      "timezone": "{zone} bukan zona waktu yang kami kenal. Pilih satu dari daftar.",
+      "tradeRoles": "Pilih setidaknya satu: eksportir, importir, atau pedagang.",
+      "signatoryFields": "Setiap penandatangan memerlukan nama dan jabatan.",
+      "signatoryDefault": "Tandai tepat satu penandatangan sebagai utama."
+    },
+    "gaps": {
+      "title": "Sebelum menerbitkan dokumen",
+      "legal_name": "Tambahkan nama resmi",
+      "registered_address": "Tambahkan alamat terdaftar",
+      "signatories": "Tetapkan seorang penandatangan",
+      "logo": "Unggah logo Anda"
+    },
+    "confirmMoney": {
+      "title": "Ubah mata uang dasar atau tahun anggaran?",
+      "body": "Nomor yang sudah diterbitkan tetap memakai label tahun anggarannya dan jumlahnya tetap memakai mata uangnya. Laporan, batas, dan seri baru mengikuti pengaturan baru.",
+      "confirm": "Ubah"
+    },
+    "brand": {
+      "title": "Logo dan kop surat",
+      "meta": "Dicetak pada dokumen yang dihasilkan",
+      "logo": "Logo",
+      "letterhead": "Kop surat",
+      "logoAlt": "Logo perusahaan",
+      "letterheadAlt": "Kop surat perusahaan",
+      "none": "Belum ada",
+      "upload": "Unggah gambar",
+      "replace": "Ganti gambar",
+      "limit": "PNG atau JPEG, hingga {kb} KB",
+      "tooLarge": "Gambar lebih besar dari {kb} KB.",
+      "wrongType": "Unggah gambar PNG atau JPEG.",
+      "logoSaved": "Logo diperbarui",
+      "letterheadSaved": "Kop surat diperbarui"
+    }
+  },
+  "registrations": {
+    "intro": "Nomor pajak dan perdagangan yang dibawa dokumen Anda, dari paket {country}. Nomor yang kedaluwarsa mendapat pengingat 30 hari sebelumnya.",
+    "readOnly": "Pemilik dan admin menambah dan mengubah registrasi.",
+    "add": "Tambah registrasi",
+    "addConfirm": "Tambah registrasi",
+    "fillFromPack": "Isi dari paket negara",
+    "editTitle": "Ubah {name}",
+    "count": "{count, plural, =0 {Belum ada registrasi} other {# registrasi}}",
+    "attention": "{count, plural, other {# registrasi perlu perhatian}}",
+    "renew": "Perpanjang",
+    "wholeCompany": "Seluruh perusahaan",
+    "noExpiry": "Tanpa kedaluwarsa",
+    "printToggle": "Cetak {name} pada dokumen",
+    "willPrint": "{name} dicetak pada dokumen",
+    "wontPrint": "{name} tidak lagi dicetak pada dokumen",
+    "col": {
+      "type": "Registrasi",
+      "number": "Nomor",
+      "scope": "Berlaku untuk",
+      "valid": "Berlaku",
+      "status": "Status",
+      "print": "Pada dokumen",
+      "entity": "Entitas hukum"
+    },
+    "status": {
+      "active": "Aktif",
+      "not_yet_valid": "Belum berlaku",
+      "expired": "Kedaluwarsa {days, plural, =0 {hari ini} other {# hari lalu}}",
+      "expiring": "Kedaluwarsa {days, plural, =0 {hari ini} other {dalam # hari}}"
+    },
+    "fields": {
+      "country": "Diterbitkan di",
+      "type": "Jenis",
+      "number": "Nomor",
+      "validFrom": "Berlaku mulai",
+      "validTo": "Kedaluwarsa pada",
+      "issuer": "Diterbitkan oleh",
+      "scope": "Berlaku untuk",
+      "print": "Cetak pada proforma dan faktur",
+      "notes": "Catatan",
+      "entity": "Entitas hukum"
+    },
+    "help": {
+      "country": "Biasanya negara asal Anda; tambahkan yang lain untuk cabang dan gudang di luar negeri.",
+      "number": "Seperti yang tertera pada sertifikat. Spasi dihapus.",
+      "scope": "Pelabuhan, cabang, atau kelompok produk, jika tidak mencakup seluruh perusahaan.",
+      "print": "Ditampilkan di blok penjual pada dokumen perdagangan selama masih berlaku.",
+      "entity": "Perusahaan pemilik registrasi ini."
+    },
+    "placeholders": {
+      "issuer": "DGFT, IRS, FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "Tanggal kedaluwarsa tidak boleh sebelum tanggal mulai."
+    },
+    "chooseType": "Pilih jenis",
+    "loadingTypes": "Memuat jenis dari paket…",
+    "archiveTitle": "Arsipkan {name}?",
+    "archiveConfirm": "Arsipkan registrasi",
+    "archiveBody": "Registrasi berhenti dicetak pada dokumen dan keluar dari pengingat. Dokumen yang sudah diterbitkan tetap memakainya.",
+    "packTitle": "Registrasi {country}",
+    "packBody": "Setiap nomor yang diketahui paket negara. Isi yang Anda miliki; nomor baru ditambahkan dan yang diubah diperbarui.",
+    "packSave": "Simpan registrasi",
+    "empty": {
+      "title": "Belum ada registrasi",
+      "body": "Paket negara Anda meminta nomor seperti {names}. Tambahkan agar dokumen mencetaknya.",
+      "yourIds": "nomor pajak dan perdagangan Anda"
+    },
+    "addRex": "Tambah nomor REX"
+  },
+  "bank": {
+    "intro": "Rekening tempat pembeli Anda membayar. Setiap mata uang memiliki satu rekening default, yang dicetak pada proforma dan faktur dalam mata uang tersebut.",
+    "readOnly": "Keuangan dan pemilik menambah dan mengubah rekening bank. Nomor lengkap hanya ditampilkan kepada peran yang diizinkan melihatnya.",
+    "add": "Tambah rekening bank",
+    "addConfirm": "Tambah rekening",
+    "editTitle": "Ubah {name}",
+    "currencyMeta": "{count, plural, other {# rekening}}",
+    "noDefault": "Tidak ada rekening default untuk {currencies}. Dokumen dalam mata uang ini tidak akan menampilkan rincian bank sampai Anda memilih satu.",
+    "nowDefault": "{name} sekarang menjadi rekening {currency} utama",
+    "makeDefault": "Jadikan default untuk {currency}",
+    "actionsFor": "Tindakan untuk {name}",
+    "showNumber": "Tampilkan nomor lengkap",
+    "hideNumber": "Sembunyikan nomor",
+    "maskedHint": "Disembunyikan untuk peran Anda",
+    "printsOn": "Dicetak pada proforma dan faktur {currency}",
+    "archiveTitle": "Arsipkan {name}?",
+    "archiveConfirm": "Arsipkan rekening",
+    "archiveBody": "Rekening ini tidak akan ditawarkan pada dokumen baru. Dokumen yang sudah diterbitkan tetap memakainya.",
+    "archiveDefault": "Ini adalah rekening {currency} utama. Dokumen dalam {currency} tidak akan menampilkan rincian bank sampai Anda memilih default lain.",
+    "empty": {
+      "title": "Belum ada rekening bank",
+      "body": "Tambahkan rekening tempat pembeli membayar. Rekening pertama dalam suatu mata uang menjadi defaultnya."
+    },
+    "kinds": {
+      "current": "Giro",
+      "savings": "Tabungan",
+      "foreign_currency": "Mata uang asing",
+      "eefc": "EEFC (India)",
+      "other": "Lainnya"
+    },
+    "sections": {
+      "more": "Alamat bank dan bank perantara"
+    },
+    "fields": {
+      "label": "Nama rekening",
+      "country": "Negara bank",
+      "currency": "Mata uang",
+      "bankName": "Bank",
+      "holder": "Pemilik rekening",
+      "iban": "IBAN",
+      "accountNumber": "Nomor rekening",
+      "swift": "SWIFT / BIC",
+      "routing": "Kode routing",
+      "adCode": "Kode AD",
+      "kind": "Jenis rekening",
+      "bankAddress": "Alamat bank",
+      "intermediaryBank": "Bank perantara",
+      "intermediarySwift": "SWIFT perantara",
+      "isDefault": "Rekening default untuk mata uang ini",
+      "bankParty": "Bank (untuk menagih pemberitahuan pembayaran)",
+      "bankPartyShort": "Bank untuk pemberitahuan pembayaran"
+    },
+    "placeholders": {
+      "label": "Penagihan USD – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "Hanya Anda yang melihat nama ini.",
+      "holder": "Persis seperti yang dimiliki bank; bank pembeli mencocokkannya.",
+      "iban": "Diperiksa saat Anda mengetik (negara, panjang, digit pemeriksa).",
+      "swift": "8 atau 11 karakter; harus sesuai dengan negara bank.",
+      "routing": "IFSC di India, ABA di AS, sort code di Inggris.",
+      "adCode": "Kode dealer resmi yang diberikan bank Anda untuk bea cukai.",
+      "isDefault": "Rekening pertama dalam suatu mata uang otomatis menjadi defaultnya.",
+      "bankParty": "EximFlow memakai kontak ini untuk meminta pemberitahuan pembayaran ke bank saat pembayaran ekspor masuk tanpa pemberitahuan."
+    },
+    "errors": {
+      "bankParty": "Pilih mitra dengan peran Bank."
+    }
+  },
+  "roleNames": {
+    "owner": "Pemilik",
+    "admin": "Admin",
+    "sales": "Penjualan",
+    "operations": "Operasional",
+    "purchasing": "Pembelian",
+    "finance": "Keuangan",
+    "viewer": "Pengamat"
+  },
+  "roleDescriptions": {
+    "owner": "Semua akses, termasuk penagihan, ekspor ruang kerja, dan penghapusan.",
+    "admin": "Mengelola ruang kerja: pengaturan, pengguna, otomasi. Tidak memindahkan uang atau melihat nomor bank lengkap.",
+    "sales": "Permintaan, penawaran, pesanan penjualan, dan dokumen yang menyertainya.",
+    "operations": "Pengiriman, pemesanan, dokumen, dan bea cukai.",
+    "purchasing": "Pemasok, pesanan pembelian, dan rincian bank pemasok (diverifikasi oleh keuangan).",
+    "finance": "Faktur, pembayaran, rekening bank, persetujuan uang, dan pemeriksaan rincian bank.",
+    "viewer": "Membaca semua yang ditampilkan kepadanya; tidak mengubah apa pun."
+  },
+  "perm": {
+    "tenant_read": "Melihat ruang kerja",
+    "tenant_manage": "Mengelola ruang kerja",
+    "members_manage": "Mengundang dan mengelola pengguna",
+    "audit_read": "Membaca log audit",
+    "master_read": "Melihat mitra dan produk",
+    "master_write": "Mengubah mitra dan produk",
+    "trade_read": "Melihat pesanan dan pengiriman",
+    "trade_write": "Mengubah pesanan dan pengiriman",
+    "documents_write": "Membuat dan mengubah dokumen",
+    "approvals_decide": "Menyetujui atau menolak tindakan",
+    "automations_manage": "Mengonfigurasi otomasi",
+    "finance_read": "Melihat faktur, pembayaran, dan biaya",
+    "finance_write": "Mencatat pembayaran dan mengubah pengaturan uang",
+    "integrations_manage": "Menghubungkan email, WhatsApp, dan layanan lain",
+    "settings_manage": "Mengubah pengaturan perusahaan",
+    "workspace_data": "Mengekspor atau menghapus ruang kerja",
+    "bank_reveal": "Melihat nomor rekening bank lengkap",
+    "bank_write": "Menambah dan mengubah rekening bank mitra",
+    "bank_verify": "Memverifikasi rekening bank mitra",
+    "records_archived": "Melihat dan memulihkan data yang diarsipkan",
+    "documents_finalize": "Memfinalkan dokumen"
+  },
+  "permGroups": {
+    "workspace": "Ruang kerja",
+    "records": "Data",
+    "documents": "Dokumen",
+    "money": "Uang dan bank",
+    "ai": "Persetujuan dan otomasi"
+  },
+  "users": {
+    "intro": "Setiap orang di ruang kerja ini dan apa yang diizinkan peran mereka. AI tidak pernah mendapat akses lebih dari orang yang dibantunya.",
+    "readOnly": "Pemilik dan admin mengundang orang dan mengubah peran.",
+    "invite": "Undang orang",
+    "inviteTitle": "Undang orang",
+    "inviteBody": "Mereka mendapat email dengan tautan yang berlaku selama 7 hari.",
+    "tabs": {
+      "label": "Tampilkan",
+      "members": "Anggota",
+      "invitations": "Undangan"
+    },
+    "search": "Cari orang",
+    "searchPlaceholder": "Nama, email, atau peran",
+    "count": "{count, plural, other {# anggota aktif}}",
+    "noMatch": "Tidak ada yang cocok dengan pencarian ini.",
+    "col": {
+      "person": "Orang",
+      "role": "Peran",
+      "limit": "Batas persetujuan",
+      "status": "Status",
+      "email": "Email",
+      "sent": "Dikirim",
+      "expires": "Berakhir"
+    },
+    "status": {
+      "active": "Aktif",
+      "invited": "Diundang",
+      "disabled": "Dinonaktifkan"
+    },
+    "invitationStatus": {
+      "pending": "Mengirim…",
+      "sent": "Menunggu diterima",
+      "accepted": "Diterima",
+      "revoked": "Dicabut",
+      "expired": "Kedaluwarsa",
+      "failed": "Tidak dapat dikirim"
+    },
+    "roleFor": "Peran untuk {name}",
+    "noLimit": "Tanpa batas (pemilik)",
+    "limitNone": "Belum diatur",
+    "fromRole": "dari peran",
+    "personal": "pribadi",
+    "setLimit": "Atur batas persetujuan",
+    "limitTitle": "Batas persetujuan untuk {name}",
+    "limitAmount": "Batas",
+    "limitCurrency": "Mata uang",
+    "limitHelp": "Kosongkan untuk memakai batas peran {role}.",
+    "deactivate": "Nonaktifkan",
+    "reactivate": "Aktifkan kembali",
+    "deactivated": "{name} tidak dapat lagi masuk",
+    "reactivated": "{name} dapat masuk lagi",
+    "remove": "Hapus dari ruang kerja",
+    "removeTitle": "Hapus {name}?",
+    "removeConfirm": "Hapus",
+    "removeBody": "Mereka langsung kehilangan akses. Pekerjaan mereka sebelumnya tetap ada, dengan nama mereka tercantum.",
+    "removed": "{name} dihapus",
+    "changeRoleTitle": "Jadikan {name} {role}?",
+    "changeRoleConfirm": "Jadikan {role}",
+    "roleChanged": "{name} sekarang {role}",
+    "gains": "Mendapat",
+    "loses": "Kehilangan",
+    "nothing": "Tidak ada",
+    "refusals": {
+      "lastOwner": "Ruang kerja memerlukan setidaknya satu pemilik. Jadikan orang lain pemilik terlebih dahulu.",
+      "ownerOnly": "Hanya pemilik yang dapat membuat atau mengubah pemilik."
+    },
+    "resend": "Kirim lagi",
+    "resent": "Undangan dikirim ulang ke {email}",
+    "revoke": "Cabut undangan",
+    "revoked": "Undangan ke {email} dicabut",
+    "noInvitations": "Belum ada undangan",
+    "emails": "Alamat email",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "Pisahkan dengan koma, spasi, atau baris baru.",
+    "roleLabel": "Peran",
+    "parse": {
+      "valid": "{count, plural, other {# alamat baru}} akan diundang",
+      "invalid": "Bukan alamat email: {list}",
+      "members": "Sudah anggota: {list}",
+      "invited": "Sudah diundang: {list}"
+    },
+    "sendN": "{count, plural, other {Kirim # undangan}}",
+    "sendNone": "Kirim undangan",
+    "sentCount": "{count, plural, other {# undangan dikirim}}"
+  },
+  "roles": {
+    "intro": "Peran menentukan apa yang dapat dilihat, diubah, dan disetujui setiap orang. Server menegakkan setiap aturan; AI bertindak dengan izin orang yang dibantunya.",
+    "newRole": "Peran kustom baru",
+    "create": "Buat peran",
+    "editTitle": "Ubah {name}",
+    "members": "{count, plural, =0 {Tidak ada} other {# orang}}",
+    "seesBank": "Melihat nomor bank lengkap",
+    "matrixTitle": "Apa yang dapat dilakukan setiap peran",
+    "matrixMeta": "Aturan yang sama dengan server",
+    "permission": "Izin",
+    "yes": "Diizinkan",
+    "no": "Tidak diizinkan",
+    "customTitle": "Peran kustom",
+    "customMeta": "Pilih izin dan sembunyikan kolom sensitif. Tidak seorang pun dapat memberi peran lebih dari yang ia miliki.",
+    "customEmpty": "Belum ada peran kustom. Tujuh peran di atas mencakup sebagian besar tim.",
+    "hides": "Menyembunyikan {what}",
+    "permCount": "{count} izin",
+    "drawerBody": "Orang yang memegang peran kustom bertindak hanya dengan izin yang Anda centang. Peran tetap mereka tetap menentukan batas persetujuan mereka.",
+    "fields": {
+      "name": "Nama peran",
+      "description": "Untuk apa",
+      "basedOn": "Mulai dari",
+      "permissions": "Izin",
+      "hidden": "Sembunyikan dari peran ini"
+    },
+    "placeholders": {
+      "name": "Koordinator logistik"
+    },
+    "help": {
+      "basedOn": "Memilih izin awal; ubah di bawah.",
+      "ownerOnly": "Mengekspor atau menghapus ruang kerja tetap menjadi hak pemilik.",
+      "notYours": "Anda hanya dapat memberi izin yang Anda miliki sendiri."
+    },
+    "hidden": {
+      "cost": "biaya pemasok",
+      "margin": "margin",
+      "supplier": "nama pemasok",
+      "bank": "rincian bank",
+      "costs": "biaya pemasok",
+      "margins": "margin",
+      "supplier_identity": "nama pemasok",
+      "bank_details": "rincian bank"
+    },
+    "hiddenHelp": {
+      "cost": "Harga beli dan harga pokok rendah ditampilkan sebagai tersembunyi.",
+      "margin": "Angka margin dan laba ditampilkan sebagai tersembunyi.",
+      "supplier": "Nama pemasok ditampilkan sebagai tersembunyi.",
+      "bank": "Nomor bank lengkap tetap disamarkan.",
+      "costs": "Harga beli dan harga pokok rendah ditampilkan sebagai tersembunyi.",
+      "margins": "Angka margin dan laba ditampilkan sebagai tersembunyi.",
+      "supplier_identity": "Nama pemasok diganti dengan kode.",
+      "bank_details": "Nomor bank tetap disamarkan."
+    },
+    "errors": {
+      "name": "Beri nama peran.",
+      "nameLong": "Batasi nama hingga {max} karakter atau kurang.",
+      "descriptionLong": "Batasi deskripsi hingga {max} karakter atau kurang."
+    },
+    "archiveTitle": "Arsipkan {name}?",
+    "archiveConfirm": "Arsipkan peran",
+    "archiveBody": "Tidak ada yang memegang peran ini. Peran dapat dipulihkan nanti.",
+    "archiveInUse": "{count, plural, other {# orang memegang}} peran ini. Pindahkan mereka ke peran lain terlebih dahulu.",
+    "fixedTitle": "Peran tetap",
+    "fixedReadOnly": "Peran tetap disediakan oleh EximFlow dan tidak dapat diubah. Buat peran kustom untuk menyesuaikan.",
+    "kind": {
+      "fixed": "Tetap",
+      "custom": "Kustom"
+    },
+    "hidesSome": "Menyembunyikan {what} di beberapa tempat",
+    "wider": "Memiliki akses yang tidak Anda miliki, sehingga hanya orang dengan akses itu yang dapat mengubahnya.",
+    "permGroupOther": "Penyaringan dan lainnya",
+    "fieldClass": {
+      "cost": "Sembunyikan biaya pemasok",
+      "margin": "Sembunyikan margin",
+      "supplier": "Sembunyikan nama pemasok",
+      "bank": "Sembunyikan rincian bank lengkap"
+    },
+    "hiddenYours": "Disembunyikan dari Anda juga, sehingga tetap tersembunyi pada peran yang Anda buat.",
+    "hiddenOnly": "Sembunyikan hanya pada beberapa data",
+    "hiddenSome": "{count, plural, other {Disembunyikan pada # jenis data}}",
+    "resource": {
+      "quotation": "Penawaran",
+      "sales_order": "Pesanan penjualan",
+      "purchase_order": "Pesanan pembelian",
+      "cost_sheet": "Lembar biaya",
+      "freight": "Penawaran angkut dan harga pokok rendah",
+      "customs_job": "Pekerjaan PPJK",
+      "document": "Dokumen",
+      "approval": "Persetujuan",
+      "bank_account": "Rekening bank",
+      "vendor_bill": "Tagihan pemasok",
+      "outgoing_payment": "Pembayaran ke pemasok",
+      "stock": "Lot dan penerimaan barang",
+      "sample": "Permintaan sampel",
+      "product_supplier": "Pemasok produk yang disetujui"
+    },
+    "archiveBlocked": "{count, plural, other {# orang masih memegang}} peran ini.",
+    "pickerFixed": "Peran tetap",
+    "pickerCustom": "Peran kustom",
+    "basedOn": "Berdasarkan {role}"
+  },
+  "limits": {
+    "intro": "Berapa banyak yang boleh dikomitmenkan setiap peran sendirian. Di atas batas, pekerjaan diserahkan kepada orang yang dapat menyetujuinya. Batas pribadi seseorang menggantikan batas perannya.",
+    "readOnly": "Hanya pemilik (pengaturan dan keuangan bersama-sama) yang mengubah batas persetujuan.",
+    "byRole": "Batas menurut peran",
+    "byRoleMeta": "Penawaran, pesanan, dan pesanan pembelian sampai nilai ini tidak memerlukan orang lain",
+    "ownerNoLimit": "Tanpa batas: pemilik menyetujui apa pun",
+    "limitFor": "Batas untuk {role}",
+    "currencyFor": "Mata uang untuk {role}",
+    "noneSet": "Belum ada batas",
+    "marginTitle": "Batas minimum margin",
+    "marginBody": "Penawaran di bawah margin ini memerlukan persetujuan pemilik, siapa pun yang mengirimnya.",
+    "marginFloor": "Margin terendah tanpa persetujuan",
+    "noFloor": "Tanpa batas minimum",
+    "thresholdTitle": "Pembayaran yang disetujui pemilik",
+    "thresholdBody": "Pembayaran keluar sebesar ini atau lebih selalu memerlukan pemilik.",
+    "thresholdAmount": "Mulai dari",
+    "thresholdCurrency": "Mata uang",
+    "noThreshold": "Tanpa ambang batas",
+    "save": "Simpan batas",
+    "saved": "Batas persetujuan disimpan",
+    "updated": "Terakhir diubah {when}",
+    "conflictTitle": "Orang lain mengubah batas ini",
+    "conflictBody": "Perubahan Anda tidak tersimpan. Muat batas terbaru, lalu buat perubahan Anda lagi.",
+    "loadLatest": "Muat yang terbaru",
+    "try": {
+      "title": "Coba",
+      "body": "Periksa siapa yang dapat menyetujui apa, dengan batas di atas (tersimpan atau belum).",
+      "who": "Orang",
+      "amount": "Nilai ({currency})",
+      "kind": "Apa",
+      "commitment": "Penawaran atau pesanan",
+      "payment": "Pembayaran keluar",
+      "yes": "{name} dapat menyetujui ini sendirian.",
+      "no": "{name} memerlukan persetujuan: {reason}",
+      "over_limit": "nilainya di atas batas mereka.",
+      "owner_threshold": "pembayaran sebesar ini memerlukan pemilik.",
+      "currency_mismatch": "batas mereka dalam mata uang lain.",
+      "no_limit": "tidak ada batas yang diatur untuk mereka atau perannya."
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "Pengiriman ekspor",
+      "import_shipment": "Pengiriman impor",
+      "rfq": "Permintaan",
+      "quotation": "Penawaran",
+      "proforma": "Faktur proforma",
+      "sales_order": "Pesanan penjualan",
+      "purchase_order": "Pesanan pembelian",
+      "invoice": "Faktur komersial",
+      "credit_note": "Nota kredit",
+      "debit_note": "Nota debit",
+      "packing_list": "Daftar kemasan",
+      "shipping_instructions": "Instruksi pengiriman",
+      "vgm_declaration": "Deklarasi VGM",
+      "coo_application": "Permohonan Surat Keterangan Asal (SKA)",
+      "dg_declaration": "Deklarasi barang berbahaya",
+      "insurance_declaration": "Deklarasi asuransi",
+      "lc_presentation": "Pengajuan L/C",
+      "bill_of_exchange": "Wesel",
+      "bank_submission": "Pengajuan bank",
+      "price_list": "Daftar harga"
+    },
+    "intro": "Cara referensi dibangun untuk setiap dokumen. Nomor tidak pernah berulang; rangkaian dapat dimulai ulang setiap tahun kalender atau tahun anggaran.",
+    "readOnly": "Pemilik dan admin mengubah penomoran.",
+    "col": {
+      "document": "Dokumen",
+      "template": "Templat",
+      "reset": "Dimulai ulang",
+      "next": "Nomor berikutnya"
+    },
+    "reset": {
+      "never": "Tidak pernah",
+      "calendar_year": "Setiap tahun kalender",
+      "fiscal_year": "Setiap tahun anggaran"
+    },
+    "edit": "Ubah rangkaian",
+    "editTitle": "Penomoran {name}",
+    "drawerBody": "Ubah pola untuk nomor baru. Nomor yang sudah diterbitkan tetap seperti semula.",
+    "fields": {
+      "template": "Templat",
+      "reset": "Mulai ulang hitungan",
+      "next": "Nomor berikutnya dalam hitungan"
+    },
+    "help": {
+      "template": "Teks plus placeholder. Tepat satu '{seq:N}', dengan N adalah jumlah digit.",
+      "reset": "Hitungan kembali ke 1 saat periode berganti.",
+      "next": "Biasanya biarkan. Naikkan untuk melanjutkan dari nomor yang diterbitkan di sistem lain."
+    },
+    "insertToken": "Sisipkan placeholder",
+    "tokens": {
+      "seq": "Nomor berjalan dengan 4 digit",
+      "fy": "Tahun anggaran, pendek (26-27)",
+      "fyyyy": "Tahun anggaran, panjang (2026-27)",
+      "yyyy": "Tahun kalender (2026)",
+      "yy": "Tahun kalender, pendek (26)"
+    },
+    "lowers": "Nomor {from} sampai {to} mungkin sudah dipakai. Menurunkan penghitung dapat menimbulkan referensi ganda.",
+    "overflow": "Hitungan memiliki lebih banyak digit daripada yang diizinkan templat. Nomor tetap berfungsi tetapi tidak akan sejajar; pertimbangkan '{seq:N}' yang lebih lebar.",
+    "preview": "Pratinjau",
+    "sampleNext": "berikutnya",
+    "sampleAfter": "setelah itu",
+    "sampleNewPeriod": "pertama dari periode berikutnya",
+    "fixTemplate": "Perbaiki templat untuk melihat pratinjau.",
+    "save": "Simpan rangkaian",
+    "saved": "Penomoran disimpan",
+    "conflict": "Orang lain mengubah rangkaian ini. Tutup dan buka lagi untuk melihat perubahannya."
+  },
+  "lists": {
+    "intro": "Daftar yang dipilih dokumen Anda. Syarat pembayaran dicetak pada penawaran, proforma, dan faktur. Satuan, jenis kemasan, dan tempat menambahkan entri Anda sendiri ke daftar standar.",
+    "readOnly": "Pemilik, admin, dan keuangan mengubah syarat pembayaran.",
+    "tabs": {
+      "label": "Daftar",
+      "terms": "Syarat pembayaran",
+      "units": "Satuan",
+      "packages": "Jenis kemasan",
+      "ports": "Pelabuhan dan tempat"
+    },
+    "col": {
+      "name": "Nama",
+      "wording": "Dicetak sebagai",
+      "advance": "Uang muka",
+      "credit": "Kredit"
+    },
+    "days": "{count, plural, other {# hari}}",
+    "presets": "Syarat pembayaran umum",
+    "addCommon": "Tambah syarat umum",
+    "newTerm": "Syarat pembayaran baru",
+    "create": "Buat syarat pembayaran",
+    "editTitle": "Ubah {name}",
+    "drawerBody": "Bagi pembayaran menjadi beberapa bagian yang berjumlah 100%. Mitra memakai satu syarat sebagai default; dokumen menyalinnya.",
+    "fields": {
+      "name": "Nama",
+      "parts": "Bagian",
+      "kind": "Cara",
+      "percent": "%",
+      "days": "Hari",
+      "from": "Dihitung dari",
+      "milestone": "Kapan",
+      "wording": "Redaksi pada dokumen"
+    },
+    "placeholders": {
+      "name": "Uang muka 30%, sisa terhadap salinan B/L",
+      "milestone": "terhadap salinan B/L"
+    },
+    "help": {
+      "wording": "Kosongkan untuk mencetak redaksi yang dibangun dari bagian-bagiannya."
+    },
+    "allocated": "100% dialokasikan",
+    "left": "{pct}% tersisa untuk dialokasikan",
+    "addPart": "Tambah bagian",
+    "removePart": "Hapus bagian {n}",
+    "kinds": {
+      "advance": "Uang muka",
+      "lc_sight": "L/C pandang",
+      "lc_usance": "L/C berjangka",
+      "dp": "Dokumen melawan pembayaran (D/P)",
+      "da": "Dokumen melawan akseptasi (D/A)",
+      "open_account": "Rekening terbuka",
+      "milestone": "Tonggak"
+    },
+    "triggers": {
+      "order": "Pesanan",
+      "bl_date": "Tanggal B/L",
+      "invoice_date": "Tanggal faktur",
+      "sight": "Penyajian",
+      "arrival": "Kedatangan",
+      "delivery": "Pengiriman"
+    },
+    "problems": {
+      "percent": "Setiap bagian memerlukan persentase antara 0 dan 100.",
+      "days_required": "L/C berjangka, D/A, dan rekening terbuka memerlukan jumlah hari.",
+      "days_not_allowed": "L/C pandang dan D/P dibayar saat penyajian: hapus harinya.",
+      "label_required": "Jelaskan setiap tonggak.",
+      "total": "Bagian-bagian harus berjumlah 100%.",
+      "empty": "Tambahkan setidaknya satu bagian."
+    },
+    "errors": {
+      "name": "Beri nama syarat."
+    },
+    "example": "Pada pesanan sebesar {amount} {currency}",
+    "usedNote": "Perubahan berlaku untuk dokumen baru; dokumen yang sudah diterbitkan tetap memakai syaratnya",
+    "archiveTitle": "Arsipkan {name}?",
+    "archiveConfirm": "Arsipkan syarat",
+    "archiveBody": "Syarat ini tidak akan ditawarkan pada dokumen baru. Dokumen yang sudah diterbitkan tetap memakainya.",
+    "inUse": "Mitra memakai syarat ini sebagai default. Ubah default mereka terlebih dahulu:",
+    "empty": {
+      "title": "Belum ada syarat pembayaran",
+      "body": "Mulai dari syarat umum seperti uang muka 30% atau L/C pandang."
+    },
+    "master": {
+      "readOnly": "Pemilik dan admin menambah ke daftar ini.",
+      "searchOwn": "Cari entri Anda",
+      "searchOwnPlaceholder": "Cari kode atau nama",
+      "standardTitle": "Daftar standar",
+      "allKinds": "Semua jenis",
+      "showingOf": "Menampilkan {shown} dari {total}",
+      "matches": "{count, plural, =0 {Tidak ada yang cocok} other {# cocok}}",
+      "noMatch": "Tidak ada yang cocok",
+      "noMatchBody": "Coba kode atau nama lain.",
+      "noMatchStandard": "Coba kode atau nama lain, atau tambahkan entri Anda sendiri di atas.",
+      "base": "Satuan dasar",
+      "restore": "Pulihkan",
+      "restored": "{code} dipulihkan",
+      "editTitle": "Ubah {code}",
+      "archiveTitle": "Arsipkan {code} · {name}?",
+      "archiveConfirm": "Arsipkan entri",
+      "archiveBody": "Entri ini tidak akan ditawarkan di pemilih. Data yang sudah memakainya tetap memakainya.",
+      "inUse": "Data masih memakai entri ini. Ubah mereka terlebih dahulu:",
+      "chooseBase": "Pilih satuan",
+      "chooseKindFirst": "Pilih apa yang diukur terlebih dahulu",
+      "col": {
+        "code": "Kode",
+        "name": "Nama",
+        "measures": "Mengukur",
+        "equals": "Setara",
+        "symbol": "Simbol",
+        "factor": "Ke satuan dasar",
+        "size": "Ukuran luar",
+        "volume": "Volume",
+        "tare": "Berat kosong",
+        "placeKind": "Jenis",
+        "region": "Wilayah",
+        "via": "Dikapalkan melalui",
+        "functions": "Menangani"
+      },
+      "fields": {
+        "code": "Kode",
+        "name": "Nama",
+        "unitKind": "Mengukur",
+        "symbol": "Simbol",
+        "base": "Dikonversi ke",
+        "factor": "Berapa satuan dasar",
+        "length": "Panjang",
+        "width": "Lebar",
+        "height": "Tinggi",
+        "tare": "Berat kosong",
+        "placeKind": "Jenis tempat",
+        "country": "Negara",
+        "subdivision": "Provinsi atau wilayah",
+        "via": "Dikapalkan melalui pelabuhan",
+        "notes": "Catatan"
+      },
+      "sections": {
+        "size": "Ukuran dan berat"
+      },
+      "help": {
+        "factor": "1 dari satuan ini sama dengan sejumlah satuan dasar, mis. 25 untuk kantong 25 kg.",
+        "tare": "Dipakai untuk menghitung berat kotor pada daftar kemasan.",
+        "via": "Pelabuhan UN/LOCODE yang dilayani tempat ini. Dokumen mencetaknya sebagai pelabuhan muat."
+      },
+      "unitKinds": {
+        "weight": "Berat",
+        "volume": "Volume",
+        "length": "Panjang",
+        "area": "Luas",
+        "count": "Jumlah",
+        "packaging": "Kemasan"
+      },
+      "placeKinds": {
+        "icd": "Depo kontainer darat",
+        "cfs": "Container freight station (CFS)",
+        "terminal": "Terminal atau dermaga pribadi",
+        "warehouse": "Gudang berikat",
+        "border": "Pos perbatasan darat"
+      },
+      "portFunctions": {
+        "seaport": "Pelabuhan laut",
+        "rail": "Kereta api",
+        "road": "Darat",
+        "airport": "Bandara",
+        "icd": "Depo darat"
+      },
+      "problems": {
+        "code_required": "Masukkan kode.",
+        "code_format": "Gunakan 2 sampai 6 huruf kapital atau digit.",
+        "port_code_format": "Gunakan lima karakter: kode negara dan tiga huruf atau digit 2–9.",
+        "port_code_country": "Kode diawali dengan kode negara tempat tersebut.",
+        "code_standard": "Kode itu sudah ada dalam daftar standar. Pilih dari sana, atau pilih kode lain.",
+        "name_required": "Beri nama.",
+        "unit_kind_required": "Pilih apa yang diukur satuan ini.",
+        "base_required": "Pilih satuan standar tujuan konversinya.",
+        "base_kind": "Konversikan ke satuan standar dengan jenis yang sama.",
+        "factor_positive": "Masukkan angka di atas nol.",
+        "dimension_positive": "Masukkan angka di atas nol, atau kosongkan.",
+        "country_required": "Pilih negara.",
+        "place_kind_required": "Pilih jenis tempat ini.",
+        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA.",
+        "package_code_format": "Gunakan 2 sampai 8 huruf kapital, digit, _ atau -, diawali huruf atau digit.",
+        "package_code_too_long": "Kode jenis kemasan paling banyak 8 karakter."
+      },
+      "units": {
+        "ownTitle": "Satuan Anda",
+        "ownMeta": "{count, plural, =0 {Belum ada} other {# satuan}} · satuan perdagangan yang dikonversi tepat ke satuan standar",
+        "add": "Tambah satuan",
+        "addConfirm": "Tambah satuan",
+        "codeHelp": "2 sampai 6 huruf kapital atau digit, bukan kode standar.",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "Kantong 25 kg",
+        "empty": {
+          "title": "Belum ada satuan sendiri",
+          "body": "Tambahkan satuan perdagangan seperti kantong 25 kg atau karton isi 12; satuan ini dikonversi tepat ke kilogram atau buah pada dokumen."
+        },
+        "standardMeta": "Rekomendasi UN/ECE 20 · {count} satuan",
+        "searchStandard": "Cari satuan"
+      },
+      "package_types": {
+        "ownTitle": "Jenis kemasan Anda",
+        "ownMeta": "{count, plural, =0 {Belum ada} other {# jenis kemasan}} · dengan ukuran dan berat kosong untuk daftar kemasan",
+        "add": "Tambah jenis kemasan",
+        "addConfirm": "Tambah jenis kemasan",
+        "codeHelp": "2 sampai 8 huruf kapital, digit, _ atau -, bukan kode standar.",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "Palet euro, perlakuan panas",
+        "empty": {
+          "title": "Belum ada jenis kemasan sendiri",
+          "body": "Tambahkan palet, peti, dan kantong yang Anda pakai, dengan ukuran dan berat kosongnya, agar daftar kemasan terisi sendiri."
+        },
+        "standardMeta": "Rekomendasi UN/ECE 21 · {count} jenis kemasan",
+        "searchStandard": "Cari jenis kemasan"
+      },
+      "ports": {
+        "ownTitle": "Tempat Anda",
+        "ownMeta": "{count, plural, =0 {Belum ada} other {# tempat}} · depo, terminal, dan pos perbatasan yang tidak ada di UN/LOCODE",
+        "add": "Tambah tempat",
+        "addConfirm": "Tambah tempat",
+        "codeHelp": "Lima karakter diawali kode negara, bukan UN/LOCODE yang sudah ada.",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Jalur kereta pribadi Ankleshwar",
+        "empty": {
+          "title": "Belum ada tempat sendiri",
+          "body": "Tambahkan depo darat, jalur kereta pribadi, atau pos perbatasan yang tidak terdaftar di UN/LOCODE, serta pelabuhan tempat ia dikapalkan."
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "Setiap pelabuhan, bandara, dan depo darat dalam daftar PBB",
+        "searchStandard": "Cari pelabuhan menurut nama atau kode",
+        "typeToSearch": "Ketik setidaknya dua huruf untuk mencari dalam daftar UN/LOCODE.",
+        "noPort": "Tidak ada pelabuhan yang cocok. Tambahkan sebagai tempat Anda di atas."
+      },
+      "showMore": "Tampilkan {count} lainnya",
+      "inUseArchiveHint": "Arsipkan setelah data tersebut selesai, atau biarkan tetap dipakai dan tambahkan entri baru.",
+      "inUseEdit": "{count, plural, one {# data memakai {code}, jadi kode dan konversinya tidak bisa diubah. Tambahkan entri baru sebagai gantinya.} other {# data memakai {code}, jadi kode dan konversinya tidak bisa diubah. Tambahkan entri baru sebagai gantinya.}}",
+      "inUseField": "Dipakai oleh data. Tambahkan entri baru sebagai gantinya.",
+      "tooLong": "Terlalu panjang untuk dipakai di data"
+    }
+  },
+  "fx": {
+    "intro": "Kurs yang dipakai untuk menampilkan jumlah dalam mata uang dasar dan untuk menyelesaikan pembayaran. Layar uang memakai kurs terbaru dalam 7 hari dari suatu tanggal.",
+    "readOnly": "Keuangan dan pemilik mencatat kurs valuta asing.",
+    "add": "Tambah kurs",
+    "import": "Tempel kurs",
+    "latest": "Kurs terbaru per pasangan",
+    "asOf": "per {date}",
+    "col": {
+      "date": "Tanggal",
+      "pair": "Pasangan",
+      "rate": "Kurs",
+      "inverse": "Kebalikan",
+      "source": "Sumber"
+    },
+    "sources": {
+      "manual": "Dimasukkan manual",
+      "bank": "Kurs bank",
+      "reference": "Kurs referensi"
+    },
+    "filterBase": "Dari",
+    "filterQuote": "Ke",
+    "any": "Apa pun",
+    "clear": "Hapus",
+    "empty": "Belum ada kurs. Tambahkan kurs yang diberikan bank Anda.",
+    "noneForPair": "Tidak ada kurs untuk pasangan ini.",
+    "correct": "Koreksi kurs",
+    "correctTitle": "Koreksi kurs {pair}",
+    "drawerBody": "Satu kurs per pasangan, tanggal, dan sumber. Mencatat pasangan, tanggal, dan sumber yang sama lagi akan menggantikannya.",
+    "fields": {
+      "base": "Dari",
+      "quote": "Ke",
+      "rate": "1 {base} = ? {quote}",
+      "date": "Tanggal kurs",
+      "source": "Sumber"
+    },
+    "rateHint": "Hingga 8 desimal, persis seperti yang dikutip.",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "Pilih dua mata uang yang berbeda.",
+      "quote": "Pilih mata uang tempat Anda mengonversi.",
+      "rate": "Masukkan kurs di atas nol, seperti 84,62.",
+      "date": "Pilih tanggal kurs ini berlaku."
+    },
+    "jumpTitle": "Periksa angka ini",
+    "jumpConfirm": "Menyimpan kurs yang berbeda sejauh ini dapat membuat jumlah yang dikonversi keliru. Simpan hanya jika sudah benar.",
+    "save": "Simpan kurs",
+    "saveCorrection": "Simpan koreksi",
+    "saveAnyway": "Tetap simpan",
+    "inUse": "Sebuah pembayaran sudah dicocokkan dengan kurs ini, sehingga tidak dapat diubah. Catat kurs baru sebagai gantinya.",
+    "archiveTitle": "Arsipkan kurs {pair} tanggal {date}?",
+    "archiveConfirm": "Arsipkan kurs",
+    "archiveBody": "Konversi berhenti memakainya. Pembayaran yang sudah dicocokkan tetap memakai kursnya.",
+    "archived": "Kurs diarsipkan",
+    "importTitle": "Tempel kurs",
+    "importBody": "Satu kurs per baris: tanggal, dari, ke, kurs. Salin kolom dari spreadsheet atau email bank Anda.",
+    "pasteLabel": "Kurs",
+    "parsed": "{count, plural, =0 {Belum ada kurs yang dibaca} other {# kurs siap}}",
+    "lineError": "Baris {line}: {message}",
+    "importN": "{count, plural, =0 {Simpan kurs} other {Simpan # kurs}}",
+    "imported": "{count, plural, other {# kurs disimpan}}"
+  },
+  "packs": {
+    "intro": "Paket negara memuat nomor identitas, deklarasi, skema insentif, dan aturan bertanggal milik suatu negara. Paket rumah Anda selalu aktif; aktifkan paket negara tujuan pengiriman Anda.",
+    "readOnly": "Pemilik dan admin mengaktifkan atau menonaktifkan paket.",
+    "search": "Cari paket",
+    "searchPlaceholder": "Negara atau kode",
+    "enabledCount": "{count, plural, =0 {Hanya paket rumah Anda} other {# paket tujuan aktif}}",
+    "noMatch": "Tidak ada paket yang cocok dengan pencarian ini.",
+    "home": "Rumah",
+    "realises": "melacak hasil ekspor",
+    "summary": "{currency} · {params, plural, =0 {tanpa aturan bertanggal} other {# aturan bertanggal}} · {programmes, plural, =0 {tanpa skema insentif} other {# skema insentif}}",
+    "toggle": "Gunakan paket {name}",
+    "homeLocked": "{name} adalah paket rumah Anda dan tetap aktif",
+    "turnedOn": "Paket {name} aktif: dokumen dan pemeriksaannya kini berlaku",
+    "turnedOff": "Paket {name} nonaktif",
+    "drawerBody": "Yang ditambahkan paket ini: nomor identitas, deklarasi, skema, dan aturan yang berubah seiring waktu.",
+    "currency": "Mata uang",
+    "tariff": "Tarif",
+    "customsSystems": "Sistem bea cukai",
+    "verifyTitle": "{count, plural, other {# nilai perlu dikonfirmasi}} terhadap sumbernya",
+    "taxIds": "Nomor identitas pajak",
+    "registrations": "Registrasi",
+    "declarations": "Deklarasi",
+    "programmes": "Skema insentif",
+    "realisation": "Hasil ekspor",
+    "remittance": "Remitansi masuk",
+    "parameters": "Aturan bertanggal",
+    "notes": "Catatan",
+    "months": "{count, plural, other {# bulan}} untuk merealisasikan",
+    "sources": "Sumber: {list}",
+    "range": "{from} sampai {to}",
+    "since": "Sejak {date}",
+    "until": "Sampai {date}",
+    "always": "Tanpa tanggal akhir",
+    "announced": "Diumumkan: {value}, {when}",
+    "before": "Sebelumnya {value}, {when}",
+    "requiredDocuments": "Dokumen yang diperlukan",
+    "fiscalYear": "Tahun anggaran dimulai",
+    "direction": {
+      "export": "Ekspor",
+      "import": "Impor"
+    }
+  },
+  "locations": {
+    "intro": "Tempat Anda bekerja dan mengirim: kantor, cabang, pabrik, dan gudang setiap entitas hukum. Registrasi pajak tampil di setiap lokasi dan dikelola di Registrasi.",
+    "readOnly": "Pemilik dan admin mengelola lokasi.",
+    "add": "Tambah lokasi",
+    "addConfirm": "Tambah lokasi",
+    "editTitle": "Ubah {name}",
+    "actionsFor": "Tindakan untuk {name}",
+    "kinds": {
+      "head_office": "Kantor pusat",
+      "branch": "Cabang",
+      "plant": "Pabrik",
+      "warehouse": "Gudang",
+      "other": "Lainnya",
+      "office": "Kantor",
+      "factory": "Pabrik"
+    },
+    "sections": {
+      "address": "Alamat",
+      "contact": "Kontak",
+      "tax": "Registrasi pajak untuk lokasi ini"
+    },
+    "fields": {
+      "name": "Nama lokasi",
+      "kind": "Jenis",
+      "country": "Negara",
+      "code": "Kode",
+      "entity": "Entitas hukum",
+      "timezone": "Zona waktu",
+      "email": "Email",
+      "phone": "Telepon",
+      "notes": "Catatan",
+      "port": "Pelabuhan biasa",
+      "taxIdType": "Jenis nomor",
+      "taxId": "Nomor",
+      "registered": "Ini adalah kantor terdaftar"
+    },
+    "placeholders": {
+      "name": "Pabrik Ankleshwar"
+    },
+    "help": {
+      "code": "Kode singkat yang unik dalam entitas hukum.",
+      "port": "Pengiriman dari lokasi ini secara default memakai pelabuhan atau ICD ini.",
+      "taxId": "Diperiksa terhadap paket negara; di India, provinsi GSTIN harus sesuai dengan lokasi.",
+      "registered": "Hanya satu lokasi yang dapat menjadi kantor terdaftar."
+    },
+    "archiveTitle": "Arsipkan {name}?",
+    "archiveConfirm": "Arsipkan lokasi",
+    "archiveBody": "Lokasi ini tidak akan ditawarkan pada pengiriman baru.",
+    "empty": {
+      "title": "Belum ada lokasi",
+      "body": "Tambahkan kantor, pabrik, dan gudang Anda agar pengiriman dan dokumen memilih alamat dan nomor pajak yang tepat."
+    },
+    "filters": {
+      "label": "Filter lokasi",
+      "search": "Cari menurut nama, kode, atau kota",
+      "kind": "Jenis",
+      "allKinds": "Semua jenis",
+      "country": "Negara",
+      "allCountries": "Semua negara",
+      "entity": "Entitas hukum",
+      "allEntities": "Semua entitas",
+      "showArchived": "Tampilkan yang diarsipkan",
+      "clear": "Hapus filter"
+    },
+    "view": "Lihat rincian",
+    "archivedBadge": "Diarsipkan",
+    "loadMore": "Tampilkan lainnya",
+    "noMatch": {
+      "title": "Tidak ada lokasi yang cocok",
+      "body": "Coba pencarian lain atau hapus filter."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Ubah lokasi",
+      "registrations": "Registrasi",
+      "noRegistrations": "Belum ada registrasi di lokasi ini.",
+      "manageRegistrations": "Kelola registrasi",
+      "validTo": "sampai {date}",
+      "status": {
+        "active": "Aktif",
+        "expiring": "Segera kedaluwarsa",
+        "expired": "Kedaluwarsa",
+        "not_yet_valid": "Belum berlaku"
+      }
+    },
+    "inUse": "Pekerjaan terbuka atau registrasi masih memakai lokasi ini:",
+    "registeredOffice": "Kantor terdaftar",
+    "makeRegistered": "Jadikan kantor terdaftar",
+    "nowRegistered": "{name} sekarang menjadi kantor terdaftar",
+    "shipsFrom": "Mengirim dari"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "Perusahaan",
+      "company_registration": "Registrasi",
+      "company_bank_account": "Rekening bank",
+      "membership": "Pengguna",
+      "invitation": "Undangan",
+      "approval_limits": "Batas persetujuan",
+      "numbering_series": "Penomoran",
+      "payment_term": "Syarat pembayaran",
+      "document_template": "Templat dokumen",
+      "message_template": "Templat pesan",
+      "fx_rate": "Kurs",
+      "rule_pack": "Paket aturan",
+      "rule_suggestion": "Saran aturan",
+      "check_rule": "Pemeriksaan dokumen",
+      "integration": "Integrasi",
+      "import": "Impor",
+      "export": "Ekspor",
+      "tenant_data_request": "Data ruang kerja",
+      "location": "Lokasi",
+      "role": "Peran",
+      "shipment": "Pengiriman",
+      "party": "Mitra",
+      "invoice": "Faktur",
+      "document": "Dokumen"
+    },
+    "intro": "Setiap perubahan di ruang kerja: siapa yang membuatnya (orang, AI, atau sistem), kapan, dan apa yang berubah kolom demi kolom. Entri tidak dapat diubah atau dihapus.",
+    "export": "Ekspor CSV",
+    "search": "Cari log",
+    "searchPlaceholder": "Cari apa yang berubah",
+    "kind": "Siapa",
+    "kinds": {
+      "all": "Semua",
+      "human": "Orang",
+      "ai": "AI",
+      "system": "Sistem"
+    },
+    "person": "Orang",
+    "anyone": "Siapa pun",
+    "record": "Jenis data",
+    "anyRecord": "Data apa pun",
+    "clear": "Hapus filter",
+    "loadedOnly": "Pencarian dan filter Siapa berlaku pada entri yang sudah dimuat. Muat lebih banyak untuk mencari lebih jauh ke belakang.",
+    "noMatch": "Tidak ada entri yang cocok dengan filter ini.",
+    "empty": "Belum ada yang berubah.",
+    "loadMore": "Muat entri yang lebih lama",
+    "someone": "Seseorang",
+    "ai": "AI",
+    "system": "EximFlow",
+    "seeRun": "Lihat proses AI",
+    "changes": "{count, plural, other {# perubahan}}",
+    "hidden": "Diubah (disembunyikan untuk peran Anda)"
+  },
+  "security": {
+    "intro": "Cara orang masuk ke ruang kerja ini, tempat datanya disimpan, dan perangkat tempat Anda masuk.",
+    "readOnly": "Hanya pemilik yang mengubah kebijakan masuk.",
+    "policy": {
+      "title": "Kebijakan masuk",
+      "meta": "Berlaku untuk semua orang di ruang kerja ini"
+    },
+    "twoFactor": "Wajibkan masuk dua langkah",
+    "twoFactorHelp": "Setiap orang mengonfirmasi masuk dengan aplikasi autentikator atau kunci sandi.",
+    "lockOut": "{count, plural, other {# orang belum}} mengatur masuk dua langkah. Mereka akan diminta sebelum dapat melanjutkan.",
+    "methods": "Cara masuk",
+    "methodsError": "Sisakan setidaknya satu cara masuk.",
+    "methodNames": {
+      "password": "Email dan kata sandi",
+      "email_code": "Kode email",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "Masuk tunggal (SAML)"
+    },
+    "sessionLength": "Keluarkan orang setelah",
+    "sessionHelp": "Tidak aktif. Lebih pendek lebih aman di komputer bersama.",
+    "hours": "{count, plural, other {# jam}}",
+    "days": "{count, plural, other {# hari}}",
+    "region": "Wilayah data",
+    "training": "Dipakai untuk melatih model AI",
+    "trainingValue": "Tidak pernah. Data Anda hanya dipakai untuk melakukan pekerjaan Anda.",
+    "save": "Simpan kebijakan",
+    "saved": "Kebijakan masuk disimpan",
+    "conflict": "Orang lain mengubah kebijakan. Muat ulang untuk melihat perubahannya.",
+    "sessions": {
+      "title": "Tempat Anda masuk",
+      "meta": "Hanya perangkat Anda",
+      "device": "{device} · {browser}",
+      "thisDevice": "Perangkat ini",
+      "activeNow": "aktif sekarang",
+      "lastActive": "aktif terakhir {when}",
+      "signOut": "Keluar",
+      "signedOut": "Keluar dari {device}",
+      "signOutOthers": "Keluar dari semua tempat lain",
+      "allOut": "Keluar dari perangkat Anda yang lain",
+      "unknownDevice": "Perangkat tidak dikenal",
+      "unknownLocation": "Lokasi tidak dikenal",
+      "loadFailed": "Tempat Anda masuk tidak dapat dimuat. Coba lagi."
+    },
+    "danger": {
+      "title": "Hapus ruang kerja",
+      "meta": "Hanya pemilik",
+      "body": "Menghapus setiap data, berkas, dan pesan setelah masa tenggang 30 hari. Unduh ekspor lengkap terlebih dahulu jika Anda mungkin memerlukan data Anda."
+    },
+    "twoStep": {
+      "on": "Masuk dua langkah kini wajib",
+      "off": "Masuk dua langkah tidak lagi wajib",
+      "confirmTitle": "Wajibkan masuk dua langkah untuk semua orang?",
+      "confirmBody": "Siapa pun yang belum mengatur masuk dua langkah akan dikeluarkan pada tindakan berikutnya dan diminta mengaturnya sebelum dapat melanjutkan.",
+      "confirm": "Wajibkan",
+      "ownFirst": "Atur masuk dua langkah untuk akun Anda sendiri terlebih dahulu, lalu masuk lagi. Anda tidak dapat mewajibkannya selama masuk Anda sendiri tidak memakainya."
+    },
+    "readOnlyAdmins": "Pemilik dan admin mengubah kebijakan masuk.",
+    "sso": "Masuk tunggal",
+    "sessionsManagedElsewhere": "Perangkat dan masuk Anda dikelola di pengaturan akun Anda."
+  },
+  "billing": {
+    "intro": "Paket Anda, apa yang sudah Anda pakai periode ini, dan tagihan Anda.",
+    "currentPlan": "Paket saat ini",
+    "status": {
+      "trialing": "Uji coba",
+      "active": "Aktif",
+      "past_due": "Pembayaran jatuh tempo",
+      "cancelled": "Dibatalkan"
+    },
+    "per": {
+      "month": "per bulan",
+      "year": "per tahun"
+    },
+    "renews": "diperpanjang {date}",
+    "trial": "{count, plural, =0 {Uji coba Anda berakhir hari ini} other {# hari tersisa dalam uji coba Anda}}",
+    "trialBody": "Tambahkan metode pembayaran agar ruang kerja Anda tetap berjalan setelah uji coba.",
+    "pastDue": "Pembayaran terakhir Anda belum berhasil",
+    "pastDueBody": "Perbarui metode pembayaran agar tidak terganggu.",
+    "paymentMethod": "Metode pembayaran",
+    "card": "{brand} berakhiran {last4}, kedaluwarsa {expires}",
+    "email": "Email penagihan",
+    "changePlan": "Untuk mengubah paket atau metode pembayaran, hubungi kami. Penagihan mandiri segera hadir.",
+    "usage": "Pemakaian periode ini",
+    "period": "{from} sampai {to}",
+    "seats": "Kursi",
+    "shipments": "Pengiriman aktif",
+    "aiRuns": "Proses AI",
+    "ofIncluded": "{used} dari {included}",
+    "extraSeats": "{count, plural, other {# kursi}} di atas paket Anda",
+    "aiNote": "Tidak ada biaya per token pada paket Anda.",
+    "invoices": "Tagihan",
+    "noInvoices": "Belum ada tagihan.",
+    "olderInvoices": "Tampilkan tagihan lama",
+    "downloadInvoice": "Unduh tagihan {number}",
+    "invoiceStatus": {
+      "paid": "Lunas",
+      "open": "Terbuka",
+      "void": "Batal"
+    }
+  },
+  "rulePacks": {
+    "intro": "Paket aturan menentukan dokumen apa yang dibutuhkan pengiriman: untuk jalur mana, kapan, dan dari siapa. Ubah draf, uji pada suatu jalur, lalu terbitkan versi baru; pengiriman memakainya sejak saat itu.",
+    "readOnly": "Pemilik dan admin mengubah paket aturan.",
+    "newPack": "Paket aturan baru",
+    "create": "Buat paket",
+    "allPacks": "Semua paket",
+    "packCount": "{count, plural, other {# paket}}",
+    "suggestionsBadge": "{count} disarankan",
+    "tabs": {
+      "label": "Tampilkan",
+      "packs": "Paket aturan",
+      "checks": "Pemeriksaan dokumen"
+    },
+    "origin": {
+      "starter": "Awal",
+      "custom": "Kustom"
+    },
+    "state": {
+      "draftOnly": "Draf, belum diterbitkan",
+      "withDraft": "v{version} + draf",
+      "published": "Diterbitkan v{version}"
+    },
+    "fields": {
+      "name": "Nama",
+      "code": "Kode",
+      "jurisdiction": "Berlaku di",
+      "description": "Deskripsi"
+    },
+    "placeholders": {
+      "name": "Vietnam pangan dan pertanian"
+    },
+    "help": {
+      "code": "Pendek dan unik, seperti vn_agri.",
+      "jurisdiction": "Kode negara, wilayah (EU, GCC, ASEAN, USMCA), atau _global."
+    },
+    "errors": {
+      "code": "Gunakan huruf, digit, . _ atau - (hingga 40)."
+    },
+    "empty": {
+      "title": "Belum ada paket aturan",
+      "body": "Mulailah dengan paket awal: dokumen perdagangan inti, UE, AS, GCC, dan lainnya. Anda dapat mengubahnya atau menulis sendiri.",
+      "install": "Pasang paket awal",
+      "installed": "Paket awal dipasang"
+    },
+    "stages": {
+      "planning": "Perencanaan",
+      "booking": "Pemesanan",
+      "docs": "Dokumen",
+      "customs": "Bea cukai",
+      "at_sea": "Di laut",
+      "arrived": "Tiba",
+      "payment": "Pembayaran"
+    },
+    "providers": {
+      "seller": "Penjual",
+      "buyer": "Pembeli",
+      "supplier": "Pemasok",
+      "forwarder": "Forwarder",
+      "carrier": "Pengangkut",
+      "broker": "PPJK",
+      "authority": "Otoritas",
+      "inspection_agency": "Lembaga inspeksi",
+      "insurer": "Perusahaan asuransi",
+      "bank": "Bank",
+      "us": "Kami",
+      "exporter": "Eksportir",
+      "importer": "Importir"
+    },
+    "levels": {
+      "mandatory": "Wajib",
+      "conditional": "Jika berlaku"
+    },
+    "sides": {
+      "any": "Salah satu sisi",
+      "origin": "Sisi asal",
+      "destination": "Sisi tujuan"
+    },
+    "directions": {
+      "export": "Ekspor",
+      "import": "Impor"
+    },
+    "modes": {
+      "sea": "Laut",
+      "air": "Udara",
+      "road": "Darat",
+      "rail": "Kereta api",
+      "multimodal": "Multimoda"
+    },
+    "categories": {
+      "chemicals": "Bahan kimia",
+      "pharma": "Farmasi",
+      "textiles": "Tekstil",
+      "agri": "Pertanian",
+      "food": "Pangan",
+      "engineering": "Rekayasa",
+      "ceramics": "Keramik",
+      "electronics": "Elektronik",
+      "other": "Lainnya"
+    },
+    "flags": {
+      "dangerous_goods": "Barang berbahaya",
+      "perishable": "Mudah rusak",
+      "organic": "Organik",
+      "plant_origin": "Asal tanaman",
+      "animal_origin": "Asal hewan",
+      "food": "Pangan",
+      "pharma_api": "API farmasi",
+      "childrens_product": "Produk anak-anak",
+      "metal_scrap": "Besi tua",
+      "temperature_controlled": "Suhu terkendali"
+    },
+    "payments": {
+      "advance": "Uang muka",
+      "lc_sight": "L/C pandang",
+      "lc_usance": "L/C berjangka",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "Rekening terbuka",
+      "mixed": "Campuran"
+    },
+    "packing": {
+      "wood": "Kayu",
+      "non_wood": "Tanpa kayu",
+      "mixed": "Campuran"
+    },
+    "tri": {
+      "any": "Tidak masalah",
+      "yes": "Ya",
+      "no": "Tidak"
+    },
+    "editor": {
+      "editingDraft": "Mengubah draf v{version} · dimulai {when}",
+      "publishedMeta": "Diterbitkan v{version} · {when}",
+      "empty": "Belum ada aturan",
+      "test": "Uji pada suatu jalur",
+      "versions": "Versi",
+      "publish": "Terbitkan v{version}",
+      "rules": "{count, plural, other {# aturan}}",
+      "addRule": "Tambah aturan",
+      "noRules": "Belum ada aturan. Tambahkan dokumen pertama yang diminta paket ini.",
+      "lead": "{count, plural, other {# hari sebelumnya}}",
+      "dependencies": "Urutan dokumen",
+      "dependenciesMeta": "Sebuah dokumen dapat menunggu data dokumen lain",
+      "cycle": "Dokumen-dokumen ini saling menunggu: {path}. Hapus salah satu tautannya.",
+      "dependsOn": "{doc} memerlukan {on} terlebih dahulu",
+      "noDependencies": "Tidak ada urutan: dokumen dapat disiapkan dalam urutan apa pun.",
+      "document": "Dokumen",
+      "needsFirst": "Perlu lebih dulu",
+      "choose": "Pilih",
+      "addDependency": "Tambah",
+      "ruleSaved": "{name} disimpan ke draf",
+      "archiveTitle": "Arsipkan {name}?",
+      "archiveConfirm": "Arsipkan paket",
+      "archiveBody": "Pengiriman berhenti memakainya untuk persyaratan baru. Paket dapat dipulihkan."
+    },
+    "diff": {
+      "none": "Tidak ada perubahan pada aturan.",
+      "added": "Ditambahkan",
+      "changed": "Diubah",
+      "removed": "Dihapus"
+    },
+    "publish": {
+      "title": "Terbitkan versi {version}",
+      "body": "Pengiriman baru dan yang masih terbuka memakai versi ini mulai sekarang. Dokumen yang sudah diterbitkan tidak berubah.",
+      "changes": "Perubahan sejak v{from}",
+      "notes": "Apa yang berubah dan mengapa",
+      "notesPlaceholder": "Vietnam kini meminta sertifikat fitosanitasi pada palet kayu.",
+      "confirm": "Terbitkan v{version}",
+      "done": "{name} v{version} diterbitkan",
+      "conflict": "Orang lain mengubah paket ini. Muat ulang, lalu terbitkan."
+    },
+    "test": {
+      "title": "Uji pada suatu jalur",
+      "body": "Menjalankan versi {version} (draf jika ada) pada jalur di bawah, sebelum ada yang diterbitkan.",
+      "from": "Dari",
+      "to": "Ke",
+      "mode": "Moda angkut",
+      "incoterm": "Incoterm",
+      "payment": "Pembayaran",
+      "hs": "Kode HS",
+      "flags": "Tanda produk",
+      "wood": "Kemasan kayu (palet, peti)",
+      "preference": "Asal preferensial diklaim",
+      "result": "{count, plural, =0 {Tidak ada dokumen} other {# dokumen diperlukan}}",
+      "none": "Paket ini tidak meminta apa pun pada jalur ini.",
+      "after": "setelah {list}"
+    },
+    "versions": {
+      "title": "Versi {name}",
+      "version": "Versi {version}",
+      "published": "Diterbitkan {date}",
+      "draft": "Draf"
+    },
+    "rule": {
+      "newTitle": "Aturan baru",
+      "editTitle": "Ubah {name}",
+      "description": "Ketika syarat cocok dengan suatu pengiriman, pengiriman itu memerlukan dokumen ini.",
+      "save": "Simpan ke draf",
+      "fields": {
+        "name": "Nama aturan",
+        "key": "Kunci",
+        "document": "Dokumen",
+        "stage": "Diperlukan pada",
+        "provider": "Disediakan oleh",
+        "level": "Persyaratan",
+        "side": "Sisi mana",
+        "lead": "Waktu tunggu (hari)",
+        "active": "Aktif",
+        "note": "Catatan untuk tim",
+        "source": "Sumber",
+        "directions": "Arah",
+        "destCountries": "Ke negara",
+        "destRegions": "Ke wilayah",
+        "originCountries": "Dari negara",
+        "originRegions": "Dari wilayah",
+        "hs": "Kode HS yang diawali",
+        "categories": "Kategori produk",
+        "flagsAny": "Produk yang",
+        "incoterms": "Incoterms",
+        "payments": "Metode pembayaran",
+        "modes": "Moda angkut",
+        "packing": "Kemasan",
+        "lc": "Di bawah surat kredit (L/C)",
+        "preference": "Asal preferensial diklaim"
+      },
+      "placeholders": {
+        "name": "Sertifikat fitosanitasi untuk palet kayu ke Vietnam",
+        "source": "Peraturan 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "Ditetapkan sekali; versi membandingkan aturan menurut kunci.",
+        "lead": "Berapa hari sebelum tahap ini harus siap.",
+        "hs": "Awalan atau rentang, dipisahkan koma: 29, 3301, 8501-8504."
+      },
+      "conditions": "Berlaku ketika",
+      "conditionsHelp": "Kosongkan kolom untuk mencocokkan pengiriman mana pun.",
+      "chooseDocument": "Pilih dokumen",
+      "errors": {
+        "name": "Beri nama aturan.",
+        "rule_key": "Gunakan huruf kecil, digit, . _ atau - (2 sampai 100); kunci unik dalam satu paket.",
+        "document_type_code": "Pilih dokumen yang diminta aturan ini.",
+        "needed_by_stage": "Pilih kapan dibutuhkan.",
+        "provider": "Pilih siapa yang menyediakannya.",
+        "lead_time_days": "Waktu tunggu 0 sampai 365 hari."
+      }
+    },
+    "ai": {
+      "title": "{count, plural, other {# aturan yang disarankan}}",
+      "label": "Disarankan oleh AI dari pengiriman Anda",
+      "addTo": "Tambahkan ke",
+      "choosePack": "Pilih paket",
+      "into": "Masuk ke draf {pack}",
+      "add": "Tambahkan ke draf",
+      "editFirst": "Ubah dahulu",
+      "reject": "Tolak",
+      "accepted": "Ditambahkan ke draf {pack}. Terbitkan untuk menggunakannya.",
+      "footer": "Menerima menambahkan aturan ke draf. Tidak ada yang berubah bagi pengiriman sampai seseorang menerbitkannya.",
+      "rejectTitle": "Tolak saran ini?",
+      "rejectBody": "Jelaskan alasannya agar AI menyarankan aturan yang lebih baik lain kali.",
+      "reason": "Alasan",
+      "reasonPlaceholder": "Vietnam tidak meminta ini ketika palet diberi perlakuan panas dan distempel.",
+      "rejectConfirm": "Tolak saran",
+      "rejected": "Saran ditolak"
+    },
+    "checks": {
+      "title": "Pemeriksaan dokumen",
+      "meta": "Apa yang dibandingkan Pemeriksaan dokumen di antara dokumen-dokumen suatu pengiriman",
+      "lcOnly": "Hanya L/C",
+      "severity": "Tingkat keparahan",
+      "saved": "Pemeriksaan diperbarui",
+      "toggle": "Gunakan {name}",
+      "on": "{name} aktif",
+      "off": "{name} nonaktif",
+      "severities": {
+        "blocking": "Menghentikan pengiriman",
+        "warning": "Memperingatkan",
+        "info": "Hanya catatan"
+      },
+      "operators": {
+        "exact": "harus sama persis",
+        "normalized_text": "harus sama (mengabaikan huruf besar dan spasi)",
+        "fuzzy_text": "harus mirip",
+        "numeric_tolerance": "harus sama dalam toleransi",
+        "as_set": "item sama dalam urutan apa pun",
+        "date_order": "tanggal berurutan",
+        "presence": "harus ada",
+        "lc_term": "harus mengikuti L/C",
+        "consistency": "harus konsisten"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {Belum ada yang terhubung.} other {# koneksi.}} AI hanya bekerja dengan apa yang Anda hubungkan di sini, dan tidak ada yang dikirim tanpa persetujuan seseorang.",
+    "readOnly": "Pemilik dan admin menghubungkan layanan.",
+    "categories": {
+      "email": "Email",
+      "messaging": "Pesan",
+      "accounting": "Pembukuan",
+      "carriers": "Pengangkut dan pelacakan",
+      "storage": "Berkas"
+    },
+    "states": {
+      "connected": "Terhubung",
+      "connecting": "Menunggu selesai",
+      "needs_attention": "Perlu dihubungkan ulang",
+      "not_connected": "Belum terhubung",
+      "unavailable": "Belum tersedia"
+    },
+    "planned": {
+      "quickbooks": "Posting faktur dan pembayaran ke QuickBooks Online.",
+      "xero": "Posting faktur dan pembayaran ke Xero.",
+      "zoho_books": "Posting faktur dan pembayaran ke Zoho Books.",
+      "google_drive": "Simpan berkas pengiriman di Drive Anda.",
+      "carrier_tracking": "Lacak kontainer dan kapal langsung dari pengangkut."
+    },
+    "pendingAccount": "Akun belum dikonfirmasi",
+    "synced": "disinkronkan {when}",
+    "connect": "Hubungkan {name}",
+    "finish": "Selesaikan koneksi",
+    "reconnect": "Hubungkan ulang",
+    "sync": "Sinkronkan sekarang",
+    "syncStarted": "Sinkronisasi dimulai",
+    "disconnect": "Putuskan",
+    "connected": "{name} terhubung",
+    "notAvailable": "Belum tersedia di ruang kerja ini",
+    "disconnectTitle": "Putuskan {name}?",
+    "disconnectBody": "Pesan baru berhenti masuk dan draf tidak dapat dikirim dari akun ini. Pesan yang sudah ada di EximFlow tetap ada.",
+    "disconnected": "{name} diputuskan",
+    "footer": "Setiap orang menghubungkan kotak emailnya sendiri; EximFlow membaca apa yang diperlukan untuk mengarsipkan pesan ke perdagangan. Balasan dan tindak lanjut disusun untuk Anda dan hanya dikirim setelah disetujui.",
+    "tally": {
+      "company": "Menulis ke {company}",
+      "noCompany": "Jembatan belum disiapkan",
+      "lastSync": "sinkronisasi terakhir {when}",
+      "failed": "{count, plural, other {# gagal}}",
+      "syncNow": "Sinkronkan sekarang",
+      "syncing": "Sinkronisasi masuk antrean",
+      "open": "Pengaturan Tally"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "Jembatan daring",
+      "offline": "Jembatan luring",
+      "never_connected": "Belum terhubung"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "Pilih mata uang.",
+      "street": "Masukkan alamat jalan.",
+      "city": "Masukkan kota.",
+      "country": "Pilih negara.",
+      "unlocode": "Gunakan UN/LOCODE pelabuhan, seperti INNSA."
+    },
+    "company": {
+      "signatory_fields": "Setiap penandatangan memerlukan nama dan jabatan.",
+      "one_default": "Tandai tepat satu penandatangan sebagai default.",
+      "name": "Masukkan nama yang orang kenal untuk perusahaan.",
+      "legal_name": "Masukkan nama resmi sesuai pendaftaran.",
+      "timezone": "{zone} bukan zona waktu yang kami kenal (gunakan nama IANA seperti Asia/Kolkata).",
+      "fy_month": "Pilih bulan tempat tahun anggaran Anda dimulai.",
+      "trade_roles": "Pilih setidaknya satu: eksportir, importir, atau pedagang.",
+      "image_type": "Unggah gambar PNG atau JPEG.",
+      "image_size": "Gambar lebih besar dari {kb} KB."
+    },
+    "limits": {
+      "owner_threshold": "Pembayaran {amount} {currency} atau lebih memerlukan persetujuan pemilik.",
+      "no_limit": "Tidak ada batas persetujuan yang diatur untuk orang ini atau perannya.",
+      "currency_mismatch": "Batasnya dalam {limit}; ini dalam {value}.",
+      "over_limit": "Di atas batas {amount} {currency}.",
+      "margin_below": "Margin {margin}% di bawah batas minimum ruang kerja sebesar {floor}%. Naikkan harga atau minta pemilik menurunkan batas.",
+      "owner_row": "Pemilik menyetujui tanpa batas.",
+      "role_twice": "Atur satu batas per peran ({role} muncul dua kali).",
+      "amount_min": "Masukkan jumlah nol atau lebih.",
+      "floor_range": "Masukkan persentase dari 0 sampai 99,99.",
+      "amount_positive": "Masukkan jumlah di atas nol."
+    },
+    "bank": {
+      "bic_format": "SWIFT/BIC ini tidak valid (8 atau 11 karakter: bank, negara, lokasi).",
+      "bic_country": "SWIFT/BIC ini untuk {bic}, tetapi rekeningnya ada di {account}.",
+      "ifsc": "IFSC memiliki 11 karakter: 4 huruf, angka nol, lalu 6 huruf atau digit.",
+      "aba_length": "Nomor routing ABA memiliki 9 digit.",
+      "aba_check": "Digit pemeriksa nomor routing ABA ini tidak cocok.",
+      "account_number": "Nomor rekening memiliki 4 sampai 34 huruf dan digit.",
+      "iban_start": "IBAN diawali kode negara dan dua digit pemeriksa",
+      "iban_length": "IBAN dari {country} memiliki {length} karakter",
+      "iban_check": "digit pemeriksa tidak cocok",
+      "iban_invalid": "IBAN ini tidak valid: {reason}",
+      "label": "Beri rekening nama yang mudah Anda kenali.",
+      "bank_name": "Masukkan nama bank.",
+      "holder": "Masukkan pemilik rekening seperti yang dimiliki bank.",
+      "currency": "Pilih mata uang rekening.",
+      "country": "Pilih negara bank.",
+      "number_or_iban": "Tambahkan nomor rekening atau IBAN."
+    },
+    "rules": {
+      "name": "Beri nama aturan.",
+      "key_format": "Gunakan huruf kecil, digit, . _ atau - (2–100).",
+      "key_taken": "Dua aturan memakai kunci yang sama: {key}.",
+      "document": "Pilih dokumen yang diminta aturan ini.",
+      "stage": "Pilih kapan dokumen dibutuhkan.",
+      "provider": "Pilih siapa yang menyediakannya.",
+      "lead_time": "Waktu tunggu 0 sampai 365 hari.",
+      "country_code": "{code} bukan kode negara.",
+      "pack_code": "Kode paket memakai huruf, digit, . _ atau - (hingga 40).",
+      "pack_name": "Beri nama paket.",
+      "jurisdiction": "Pilih negara, wilayah (EU, GCC, ASEAN, USMCA), atau Global.",
+      "summary": {
+        "every": "Setiap pengiriman",
+        "export": "Ekspor",
+        "import": "Impor",
+        "from": "Dari {list}",
+        "to": "Ke {list}",
+        "not": "bukan {list}",
+        "by": "oleh {list}",
+        "packing": "kemasan {list}",
+        "lc": "di bawah L/C",
+        "no_lc": "tanpa L/C",
+        "preference": "asal preferensial diklaim",
+        "no_preference": "tanpa asal preferensial"
+      }
+    },
+    "messages": {
+      "name": "Beri nama templat.",
+      "body": "Tulis pesannya.",
+      "unknown": "Kolom gabungan ini tidak ada: {fields}.",
+      "subject_email": "Hanya templat email yang memiliki subjek.",
+      "wa_name": "Gunakan nama templat yang disetujui: huruf kecil, digit, dan _.",
+      "wa_language": "Isi juga bahasa templat WhatsApp.",
+      "wa_param": "{field} bukan kolom gabungan."
+    },
+    "fx": {
+      "jump": "Ini {pct}% dari kurs {date} ({rate}). Periksa angkanya sebelum menyimpan.",
+      "base": "Pilih mata uang tempat Anda mengonversi.",
+      "quote": "Pilih mata uang tempat Anda mengonversi.",
+      "same": "Pilih dua mata uang yang berbeda.",
+      "rate": "Masukkan kursnya, seperti 83,33.",
+      "rate_positive": "Kurs {pair} harus lebih dari nol.",
+      "date": "Pilih tanggal kurs ini berlaku.",
+      "date_format": "Tulis tanggal dengan format YYYY-MM-DD."
+    },
+    "numbering": {
+      "too_short": "Templat memerlukan setidaknya 6 karakter, seperti EXP-'{seq:4}'.",
+      "too_long": "Batasi templat hingga di bawah 80 karakter.",
+      "unknown": "Placeholder tidak dikenal: {tokens}.",
+      "one_seq": "Templat memerlukan tepat satu placeholder '{seq:N}'.",
+      "width": "Beri lebar urutan dari 1 sampai 9, seperti '{seq:4}'.",
+      "braces": "Kurung kurawal hanya diizinkan di sekitar placeholder.",
+      "lowers": "Nomor {from} sampai {to} mungkin sudah dipakai. Menurunkan penghitung dapat menimbulkan referensi ganda."
+    },
+    "locations": {
+      "name": "Beri lokasi nama.",
+      "code": "Beri lokasi kode singkat.",
+      "kind": "Pilih jenis lokasi ini.",
+      "phone": "Gunakan format internasional, seperti +912255500100.",
+      "email": "Masukkan alamat email yang valid.",
+      "timezone": "Pilih zona waktu.",
+      "gstin_state": "GSTIN ini terdaftar di {state}, tetapi lokasinya ada di {region}."
+    },
+    "users": {
+      "make_owner": "Hanya pemilik yang dapat menjadikan seseorang pemilik.",
+      "change_owner": "Hanya pemilik yang dapat mengubah pemilik lain.",
+      "last_owner": "Ruang kerja memerlukan setidaknya satu pemilik.",
+      "remove_self": "Anda tidak dapat menghapus diri sendiri. Minta pemilik atau admin lain.",
+      "remove_owner": "Hanya pemilik yang dapat menghapus pemilik lain.",
+      "invite_owner": "Hanya pemilik yang dapat mengundang pemilik lain.",
+      "already_member": "{email} sudah menjadi anggota ruang kerja ini.",
+      "invitation_open": "{email} sudah memiliki undangan terbuka."
+    },
+    "templates": {
+      "empty": "Templat kosong.",
+      "too_long": "Templat terlalu panjang (maksimal 200.000 karakter).",
+      "placeholder_open": "Placeholder '{{' tidak ditutup dengan '}}'.",
+      "tag_open": "Tag '{%' tidak ditutup dengan '%}'.",
+      "tag_mismatch": "'{%' {tag} '%}' tidak cocok dengan '{%' {want} '%}' yang terbuka.",
+      "tag_unclosed": "'{%' {tag} '%}' tidak pernah ditutup.",
+      "letterhead_long": "Baris {line} lebih panjang dari 300 karakter."
+    },
+    "onboarding": {
+      "product": "Pilih apa yang Anda kirim.",
+      "destination": "Pilih tujuannya.",
+      "hs": "Bab atau pos HS terdiri dari 2 sampai 8 digit."
+    },
+    "registrations": {
+      "required": "Masukkan {name}.",
+      "format": "{name} ini tampaknya tidak benar: {hint}.",
+      "prefix": "{prefix} bukan awalan {name} yang valid.",
+      "checksum_warn": "Digit pemeriksa {name} tidak cocok; periksa terhadap sertifikat.",
+      "checksum": "Karakter pemeriksa {name} ini tidak cocok. Periksa kemungkinan salah ketik.",
+      "type": "Pilih jenis registrasi ini.",
+      "number": "Masukkan nomor seperti yang tertera pada sertifikat.",
+      "expiry": "{name} kedaluwarsa: tambahkan tanggal kedaluwarsanya.",
+      "dates": "Tanggal kedaluwarsa tidak boleh sebelum tanggal mulai."
+    }
+  },
+  "language": {
+    "machineTranslated": "Diterjemahkan mesin — sedang ditinjau"
+  },
+  "retention": {
+    "title": "Disimpan setelah penghapusan",
+    "meta": "Data yang wajib kami simpan menurut hukum, dan sampai kapan",
+    "empty": "Tidak ada yang disimpan: tidak ada data menurut undang-undang.",
+    "count": "{count, plural, other {# data}}",
+    "until": "disimpan sampai {date}",
+    "defaultBasis": "Default EximFlow: {years} tahun",
+    "startAssumed": "tanggal mulai diasumsikan"
+  },
+  "residency": {
+    "title": "Wilayah data",
+    "meta": "Ruang kerja Anda dihosting di {region}",
+    "metaNone": "Tempat data Anda dihosting",
+    "empty": "Belum ada entitas hukum.",
+    "entity": "Entitas hukum di {country}",
+    "suggested": "Wilayah yang disarankan: {regions}",
+    "noSuggestion": "Tidak ada wilayah yang disarankan untuk negara ini.",
+    "mismatch": "Ruang kerja Anda dihosting di {region}, bukan di wilayah yang disarankan ({regions}). Periksa apakah aturan lokal Anda memerlukan wilayah yang berbeda.",
+    "noRules": "Tidak ada aturan tempat tinggal data yang berlaku.",
+    "toVerify": "Aturan yang perlu diverifikasi",
+    "duty": "Kewajiban Anda sebagai pengendali data:",
+    "source": "Sumber {n}"
+  },
+  "signing": {
+    "title": "Sertifikat penandatanganan",
+    "help": "Berkas PKCS#12 (.p12 atau .pfx) dengan kunci dan sertifikat penandatangan ini. Dokumen yang difinalkan dengan \"Tandatangani secara digital\" ditandatangani dengannya.",
+    "none": "Tidak ada sertifikat penandatanganan",
+    "loading": "Memuat sertifikat penandatanganan…",
+    "subject": "Subjek",
+    "issuer": "Penerbit",
+    "validity": "Berlaku",
+    "validRange": "{from} sampai {to}",
+    "fingerprint": "Sidik jari SHA-256",
+    "serial": "Nomor seri",
+    "uploadedOn": "Diunggah {date}",
+    "valid": "Berlaku",
+    "expired": "Kedaluwarsa",
+    "file": "Berkas sertifikat",
+    "fileHint": "PKCS#12 (.p12 atau .pfx)",
+    "chosen": "Dipilih: {name}",
+    "password": "Kata sandi sertifikat",
+    "passwordHint": "Dipakai sekali untuk membuka berkas. EximFlow tidak menyimpannya.",
+    "upload": "Unggah sertifikat",
+    "replace": "Ganti sertifikat",
+    "remove": "Hapus",
+    "removeLabel": "Hapus sertifikat penandatanganan {name}",
+    "removeTitle": "Hapus sertifikat penandatanganan {name}?",
+    "removeBody": "Dokumen tidak lagi ditandatangani dengannya. Sertifikat diarsipkan, tidak dihapus.",
+    "removeConfirm": "Hapus sertifikat",
+    "removed": "Sertifikat penandatanganan dihapus",
+    "saved": "Sertifikat penandatanganan disimpan",
+    "readOnly": "Hanya orang yang mengelola pengaturan yang dapat mengubah sertifikat penandatanganan.",
+    "noAccess": "Anda tidak memiliki akses ke sertifikat penandatanganan.",
+    "saveFirst": "Simpan penandatangan ini terlebih dahulu, lalu tambahkan sertifikat penandatanganan.",
+    "errors": {
+      "fileRequired": "Pilih berkas .p12 atau .pfx.",
+      "fileType": "Pilih berkas PKCS#12 (.p12 atau .pfx).",
+      "certificate_invalid": "Sertifikat ini tidak dapat dibuka - periksa berkas dan kata sandinya",
+      "certificate_expired": "Sertifikat ini sudah kedaluwarsa. Unggah yang masih berlaku.",
+      "not_signatory": "Hanya penandatangan ini atau pemilik yang dapat menandatangani atas namanya.",
+      "sign_requires_final": "Hanya dokumen yang sudah difinalkan yang dapat ditandatangani.",
+      "no_certificate": "Penandatangan ini tidak memiliki sertifikat penandatanganan."
+    },
+    "summary": "Sertifikat penandatanganan: {holder} · berlaku hingga {date}",
+    "unavailable": "Sertifikat penandatanganan tidak tersedia"
+  },
+  "holidays": {
+    "intro": "Tenggat, tanggal jatuh tempo, dan pemeriksaan faktur dihitung dalam hari kerja. Tambahkan hari libur yang sudah diumumkan, atau tandai hari yang tetap dilayani pelabuhan Anda. Perubahan berlaku mulai sekarang dan disimpan di log audit.",
+    "readOnly": "Pemilik dan admin mengubah hari libur.",
+    "country": "Negara",
+    "year": "Tahun",
+    "noCountries": "Ruang kerja Anda belum memiliki negara. Pilih negara asal di Perusahaan terlebih dahulu.",
+    "noCalendar": {
+      "title": "Belum ada kalender hari libur untuk {country}",
+      "body": "Hanya Sabtu dan Minggu yang dihitung sebagai hari non-kerja sampai Anda menambahkan hari libur. Tambahkan hari saat pelabuhan atau kantor Anda tutup."
+    },
+    "listTitle": "Hari libur di {country}, {year}",
+    "count": "{count, plural, other {# hari libur}}",
+    "list": "Hari libur",
+    "empty": {
+      "title": "Tidak ada hari libur yang tercantum",
+      "body": "Tidak ada yang tercantum untuk negara dan tahun ini. Tambahkan hari libur jika sudah diumumkan."
+    },
+    "add": "Tambah hari libur",
+    "remove": "Hapus",
+    "removeAria": "Hapus {name} pada {day}",
+    "undo": "Batalkan",
+    "undoAria": "Batalkan perubahan untuk {name} pada {day}",
+    "restore": "Pulihkan",
+    "restoreAria": "Pulihkan {name} pada {day}",
+    "source": {
+      "library": "Pustaka",
+      "workspace": "Ruang kerja Anda",
+      "removed": "Dihapus oleh ruang kerja Anda"
+    },
+    "added": "{day} ditambahkan sebagai hari libur",
+    "removed": "{name} dihapus dari kalender",
+    "undone": "{day} kembali ke pengaturan pustakanya",
+    "undoTitle": "Batalkan perubahan ini untuk {name}?",
+    "undoBody": "Hari itu kembali ke kalender pustaka. Tenggat yang sudah memakainya dihitung ulang.",
+    "undoConfirm": "Batalkan perubahan",
+    "restoreTitle": "Pulihkan {name}?",
+    "restoreBody": "Hari itu kembali dihitung sebagai hari libur. Tenggat yang sudah memakainya dihitung ulang.",
+    "restoreConfirm": "Pulihkan hari libur",
+    "dialog": {
+      "addTitle": "Tambah hari libur",
+      "addBody": "Untuk {country}. Tambahkan hari libur yang sudah diumumkan atau yang tidak diketahui pustaka.",
+      "addConfirm": "Tambah hari libur",
+      "removeTitle": "Kerjakan {name}",
+      "removeBody": "{day} berhenti dihitung sebagai hari libur untuk ruang kerja Anda. Alasannya disimpan di log audit.",
+      "removeConfirm": "Hapus dari kalender",
+      "day": "Tanggal",
+      "nameReason": "Nama dan alasan",
+      "nameReasonHint": "Misalnya: Idul Fitri (diumumkan)",
+      "reason": "Alasan",
+      "reasonHint": "Misalnya: pelabuhan beroperasi pada hari ini"
+    },
+    "errors": {
+      "dayRequired": "Pilih tanggal.",
+      "dayYear": "Pilih tanggal di {year}.",
+      "reasonRequired": "Masukkan alasan: alasan disimpan di log audit.",
+      "exists": "Ruang kerja Anda sudah memiliki perubahan untuk hari ini. Batalkan terlebih dahulu."
+    },
+    "calc": {
+      "title": "Hari kerja dari suatu tanggal",
+      "intro": "Hitung dari suatu tanggal di {country}, melewati akhir pekan dan hari libur.",
+      "from": "Dari",
+      "days": "Hari kerja",
+      "go": "Hitung",
+      "result": "{days, plural, other {# hari kerja}} setelah {from} adalah {date}",
+      "weekendsOnly": "Tidak ada kalender hari libur untuk negara ini, sehingga hanya Sabtu dan Minggu yang dilewati.",
+      "failed": "Kami tidak dapat menghitungnya. Coba lagi."
+    },
+    "reasonLine": "Alasan: {reason}"
+  },
+  "eInvoicing": {
+    "title": "Faktur elektronik (e-invoicing)",
+    "intro": "Tentukan skema faktur elektronik negara setiap entitas yang berlaku baginya, dan sejak kapan. Pemeriksaan faktur dan tenggat menggunakan jawaban Anda.",
+    "readOnly": "Pemilik dan admin mengubah jawaban faktur elektronik.",
+    "noAccess": "Anda memerlukan akses ke pengaturan ruang kerja untuk melihat faktur elektronik.",
+    "noEntities": "Belum ada entitas hukum.",
+    "noSchemes": "Belum ada skema faktur elektronik untuk {country}.",
+    "list": "Skema faktur elektronik {name}",
+    "issuedThrough": "Diterbitkan melalui {name}",
+    "phases": "Tahapan {name}",
+    "phase": "Mulai {date}: {scope}",
+    "phaseWithThreshold": "Mulai {date}: {scope} (ambang batas {amount})",
+    "unansweredHint": "Belum dijawab: pemeriksaan faktur tidak dapat menentukan apakah skema ini berlaku.",
+    "choice": "Apakah entitas ini termasuk dalam cakupan {name}?",
+    "state": {
+      "in": "Termasuk cakupan",
+      "inSince": "Termasuk cakupan sejak {date}",
+      "out": "Tidak termasuk cakupan",
+      "unanswered": "Belum dijawab"
+    },
+    "since": "Termasuk cakupan sejak",
+    "basis": "Dasar",
+    "basisHint": "Mengapa ini berlaku, misalnya omzet di atas ambang batas.",
+    "basisLine": "Dasar: {basis}",
+    "save": "Simpan",
+    "saved": "{name} disimpan",
+    "sinceRequired": "Masukkan tanggal entitas ini masuk cakupan."
+  },
+  "drives": {
+    "empty": "Belum ada drive cloud yang tersedia untuk ruang kerja ini.",
+    "cancel": "Batal",
+    "states": {
+      "connected": "Terhubung",
+      "connecting": "Menunggu selesai",
+      "needs_attention": "Perlu dihubungkan ulang",
+      "not_connected": "Belum terhubung",
+      "unavailable": "Belum tersedia"
+    },
+    "tileHelp": "Simpan dokumen final pengiriman Anda ke {name}, dan pilih berkas darinya saat mengunggah.",
+    "connect": "Hubungkan {name}",
+    "openAgain": "Mulai masuk lagi",
+    "reconnect": "Hubungkan ulang",
+    "finishHint": "Selesaikan masuk ke {name} di tab baru. Halaman ini diperbarui dengan sendirinya.",
+    "reconnectHint": "{name} berhenti merespons. Hubungkan ulang untuk terus menyimpan dokumen.",
+    "folder": "Folder: {folder}",
+    "noFolder": "Belum ada folder yang dipilih",
+    "chooseFolder": "Pilih folder",
+    "changeFolder": "Ubah",
+    "folderSet": "Folder pengiriman diatur ke {folder}",
+    "disconnect": "Putuskan",
+    "disconnectTitle": "Putuskan {name}?",
+    "disconnectBody": "EximFlow berhenti menyimpan dokumen ke {name}. Berkas yang sudah ada di drive tetap di tempatnya.",
+    "disconnected": "{name} diputuskan",
+    "folderDialog": {
+      "title": "Pilih folder {name} untuk pengiriman",
+      "description": "Setiap pengiriman disimpan di folder sendiri di dalamnya: folder / tahun / referensi pengiriman.",
+      "use": "Gunakan \"{folder}\"",
+      "useNone": "Pilih folder"
+    },
+    "browser": {
+      "top": "Drive",
+      "path": "Jalur folder",
+      "emptyFolders": "Tidak ada folder di sini.",
+      "emptyFiles": "Belum ada apa-apa di sini.",
+      "more": "Muat lainnya"
+    },
+    "save": {
+      "title": "Drive cloud",
+      "description": "Dokumen final pengiriman ini, disimpan ke drive Anda sendiri.",
+      "action": "Simpan ke drive",
+      "none": "Belum ada yang disimpan ke drive.",
+      "openIntegrations": "Buka integrasi",
+      "openApprovals": "Buka persetujuan",
+      "waiting": "Menunggu persetujuan",
+      "waitingToast": "Menunggu persetujuan sebelum apa pun disimpan",
+      "startedToast": "Menyimpan ke drive Anda",
+      "scheduled": "Menyimpan ke {provider}",
+      "saved": "Tersimpan ke {provider} · disinkronkan {when}",
+      "keep": "Jaga tetap sinkron",
+      "keepHint": "Simpan otomatis dokumen final baru dari pengiriman ini.",
+      "keepOn": "Menjaga sinkronisasi",
+      "keepOff": "Sinkronisasi dimatikan",
+      "failed": "{count, plural, other {# dokumen}} tidak dapat disimpan",
+      "dialogTitle": "Simpan dokumen ke drive Anda",
+      "dialogDescription": "Hanya dokumen final yang disimpan. Tidak ada yang di drive yang diubah atau dihapus.",
+      "drive": "Drive",
+      "where": "Dokumen dikirim ke {provider}: {folder} / tahun / referensi pengiriman.",
+      "rootMissing": "Pilih folder untuk pengiriman di Integrasi terlebih dahulu.",
+      "submit": "Simpan",
+      "approvalNote": "Penyimpanan pertama sebuah pengiriman memerlukan persetujuan.",
+      "again": "Simpan lagi",
+      "nothingToSave": "Belum ada dokumen final untuk disimpan.",
+      "upToDateToast": "Semua yang final sudah ada di drive Anda.",
+      "staleToast": "Ini diubah di tempat lain. Tab ini sekarang menampilkan pengaturan terbaru.",
+      "notConnected": "Drive ini tidak lagi terhubung. Hubungkan lagi di Integrasi, lalu simpan pengiriman ini sekali lagi.",
+      "disconnectedNote": "Tersimpan ke {provider} · drive itu telah diputus"
+    },
+    "picker": {
+      "none": "Belum ada drive yang terhubung.",
+      "error": "Drive Anda tidak dapat dimuat. Coba lagi.",
+      "hint": "Pilih satu berkas. Hanya berkas itu yang disalin ke EximFlow; drive tidak diubah."
+    },
+    "continue": "Lanjutkan ke {name}"
+  },
+  "leadSources": {
+    "title": "Sumber prospek",
+    "intro": "Hubungkan formulir situs web Anda atau pasar seperti IndiaMART. Setiap prospek masuk sebagai permintaan yang ditandai dengan sumbernya. Rincian prospek belum diverifikasi sampai seorang anggota memilih pembeli.",
+    "create": "Tambah sumber prospek",
+    "showArchived": "Tampilkan yang diarsipkan",
+    "tableLabel": "Sumber prospek",
+    "col": {
+      "name": "Nama",
+      "kind": "Sumber",
+      "status": "Status",
+      "lastLead": "Prospek terakhir"
+    },
+    "kind": {
+      "website": "Situs web",
+      "marketplace": "Pasar",
+      "other": "Lainnya"
+    },
+    "marketplaceName": "Pasar · {name}",
+    "state": {
+      "active": "Aktif",
+      "disabled": "Nonaktif",
+      "archived": "Diarsipkan"
+    },
+    "values": {
+      "never": "Belum ada prospek",
+      "unassigned": "Belum ditugaskan"
+    },
+    "empty": {
+      "title": "Belum ada sumber prospek",
+      "body": "Tambahkan formulir situs web Anda atau pasar, dan prospeknya akan muncul sebagai permintaan."
+    },
+    "actions": {
+      "details": "Rincian",
+      "edit": "Ubah",
+      "enable": "Aktifkan",
+      "disable": "Nonaktifkan",
+      "rotate": "Putar rahasia",
+      "archive": "Arsipkan"
+    },
+    "form": {
+      "createTitle": "Tambah sumber prospek",
+      "editTitle": "Ubah sumber prospek",
+      "createBody": "Beri nama sumbernya, pilih cara membuktikan bahwa prospek itu asli, dan tentukan kolom mana yang harus kami baca.",
+      "name": "Nama",
+      "namePlaceholder": "Formulir kontak situs web",
+      "kind": "Jenis",
+      "marketplace": "Nama pasar",
+      "marketplaceHelp": "Kode huruf kecil singkat, misalnya indiamart atau alibaba.",
+      "authMode": "Cara prospek diperiksa",
+      "auth": {
+        "hmac": "Ditandatangani (disarankan)",
+        "token": "Token di URL (lebih lemah)"
+      },
+      "authHelp": "Sumber yang ditandatangani mengirim tanda tangan yang dibuat dengan rahasia yang hanya Anda dan sumber itu ketahui.",
+      "tokenWarning": "Keamanan lebih lemah: siapa pun yang mengetahui URL penerimaan prospek dapat mengirim prospek. Gunakan ini hanya jika sumber tidak dapat menandatangani permintaannya, dan arsipkan sumber jika URL bocor.",
+      "preset": "Mulai dari",
+      "presets": {
+        "generic": "Formulir umum",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Mengisi pemetaan kolom di bawah. Anda tetap dapat mengubah setiap kunci.",
+      "mapTitle": "Pemetaan kolom",
+      "mapHelp": "Untuk setiap kolom kami, ketik kunci yang dikirim sumber untuknya. Biarkan kolom kosong untuk mengabaikannya.",
+      "theirKey": "Kunci mereka",
+      "keyPlaceholder": "Tidak dipetakan",
+      "ownerHelp": "Permintaan baru dari sumber ini ditugaskan kepada orang ini.",
+      "enabled": "Terima prospek dari sumber ini",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "submitCreate": "Tambah sumber",
+      "conflict": "Seseorang mengubah sumber ini saat Anda mengedit. Muat ulang untuk melihat perubahannya.",
+      "reload": "Muat ulang"
+    },
+    "field": {
+      "contact_name": "Nama kontak",
+      "company": "Perusahaan",
+      "email": "Email",
+      "phone": "Telepon",
+      "country": "Negara",
+      "message": "Pesan",
+      "product": "Produk",
+      "quantity": "Jumlah",
+      "source_ref": "Referensi"
+    },
+    "issues": {
+      "name_required": "Masukkan nama untuk sumber ini.",
+      "name_long": "Gunakan paling banyak {max} karakter.",
+      "marketplace_format": "Gunakan huruf kecil, angka, tanda hubung, dan garis bawah, hingga {max} karakter.",
+      "map_empty": "Petakan setidaknya satu kolom.",
+      "key_long": "Kunci dapat terdiri dari paling banyak {max} karakter."
+    },
+    "detail": {
+      "facts": "Fakta tentang sumber prospek ini",
+      "intakeUrl": "URL penerimaan prospek",
+      "intakeHelp": "Formulir atau pasar Anda mengirim setiap prospek ke alamat ini.",
+      "copy": "Salin URL",
+      "authMode": "Diperiksa oleh",
+      "owner": "Pemilik default",
+      "lastLead": "Prospek terakhir",
+      "created": "Ditambahkan",
+      "mapping": "Pemetaan kolom",
+      "ours": "Kolom kami",
+      "theirs": "Kunci mereka",
+      "secretNote": "Rahasia penandatanganan tidak ditampilkan lagi. Putar untuk mendapatkan yang baru.",
+      "tokenNote": "Sumber ini diperiksa dengan token di URL-nya, sehingga tidak memiliki rahasia penandatanganan."
+    },
+    "secret": {
+      "createdTitle": "Sumber prospek ditambahkan",
+      "rotatedTitle": "Rahasia penandatanganan baru",
+      "warning": "Salin rahasianya sekarang. Rahasia hanya ditampilkan sekali dan tidak dapat dipulihkan; jika hilang, putar rahasia.",
+      "label": "Rahasia penandatanganan",
+      "urlLabel": "URL penerimaan prospek",
+      "copy": "Salin",
+      "copyUrl": "Salin URL",
+      "copyFailed": "Tidak dapat menyalin. Pilih teksnya dan salin secara manual.",
+      "done": "Saya sudah menyimpannya",
+      "howTo": "Tandatangani setiap permintaan: kirim header X-EximFlow-Signature dengan nilai sha256= diikuti HMAC-SHA256 dari badan permintaan mentah, dengan kunci rahasia ini.",
+      "tokenOnly": "Sumber ini diperiksa dengan token di URL-nya, sehingga tidak ada rahasia penandatanganan untuk disimpan. Jaga URL tetap rahasia."
+    },
+    "rotate": {
+      "title": "Putar rahasia penandatanganan?",
+      "body": "Rahasia baru dibuat dan yang lama langsung berhenti berfungsi. Perbarui di mana pun sumber menandatangani permintaannya.",
+      "confirm": "Putar rahasia"
+    },
+    "archive": {
+      "title": "Arsipkan sumber prospek ini?",
+      "body": "URL penerimaan prospeknya berhenti merespons. Permintaan yang sudah dibuatnya tetap seperti semula.",
+      "confirm": "Arsipkan"
+    },
+    "toast": {
+      "copied": "Disalin",
+      "saved": "Tersimpan",
+      "enabled": "Sumber prospek diaktifkan",
+      "disabled": "Sumber prospek dinonaktifkan",
+      "archived": "Sumber prospek diarsipkan"
+    }
+  },
+  "credits": {
+    "intro": "Kredit AI untuk ruang kerja ini: sisa kredit, pemakaiannya, dan cara meminta tambahan.",
+    "earlyAccess": "Gratis selama akses awal",
+    "amount": "{count, plural, other {{value} kredit}}",
+    "balance": {
+      "title": "Saldo",
+      "left": "Sisa {amount}",
+      "cycle": "dari {amount} bulan ini · direset {date}"
+    },
+    "state": {
+      "ok": "Masih banyak",
+      "low": "Hampir habis",
+      "exhausted": "Habis: AI dijeda sampai kredit ditambahkan. Anda tetap bisa bekerja secara manual.",
+      "exhaustedContinues": "Habis: AI tetap berjalan, tetapi pemakaian tambahan tidak tercakup. Minta tambahan kredit untuk menanggungnya.",
+      "notMetered": "Kredit belum diaktifkan untuk ruang kerja ini."
+    },
+    "request": {
+      "button": "Minta tambahan kredit",
+      "waiting": "Permintaan {reference} menunggu peninjauan"
+    },
+    "usage": {
+      "title": "Pemakaian bulan ini",
+      "used": "{amount} terpakai",
+      "byFeature": "Menurut fitur",
+      "byMeter": "Menurut pengukur",
+      "share": "{percent} dari pemakaian",
+      "colMeter": "Pengukur",
+      "colUsed": "Terpakai",
+      "colCredits": "Kredit",
+      "empty": "Belum ada pemakaian AI bulan ini.",
+      "unfunded": "{amount} tidak tercakup"
+    },
+    "rates": {
+      "title": "Cara kredit dihitung",
+      "body": "Setiap pekerjaan AI memakai kredit sesuai tarif berikut.",
+      "perUnit": {
+        "page": "{amount} per halaman",
+        "message": "{amount} per pesan",
+        "draft": "{amount} per draf",
+        "action": "{amount} per tindakan",
+        "question": "{amount} per pertanyaan",
+        "minute": "{amount} per menit",
+        "record_month": "{amount} per catatan setiap bulan",
+        "call": "{amount} per panggilan",
+        "container_month": "{amount} per kontainer setiap bulan"
+      }
+    },
+    "history": {
+      "title": "Riwayat",
+      "label": "Riwayat kredit",
+      "colDate": "Tanggal",
+      "colWhat": "Apa",
+      "colChange": "Perubahan",
+      "colBalance": "Saldo setelahnya",
+      "empty": "Belum ada perubahan kredit.",
+      "loadMore": "Muat lebih banyak"
+    },
+    "dialog": {
+      "title": "Minta tambahan kredit",
+      "body": "Beri tahu tim EximFlow untuk apa Anda membutuhkan kredit. Tim meninjau setiap permintaan dan mengirim email kepada Anda.",
+      "reason": "Untuk apa Anda membutuhkan kredit?",
+      "send": "Kirim permintaan",
+      "cancel": "Batal",
+      "sent": "Permintaan terkirim. Tim EximFlow akan meninjaunya dan mengirim email kepada Anda.",
+      "open": "Anda sudah punya permintaan yang menunggu peninjauan.",
+      "notEnabled": "Kredit belum diaktifkan untuk ruang kerja ini.",
+      "required": "Beri tahu kami untuk apa Anda membutuhkan kredit."
+    }
+  }
+}

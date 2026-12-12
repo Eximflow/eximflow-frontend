@@ -1,106 +1,100 @@
 /**
- * Reports over the real API. Typed operations where the contract has them (saved views, export status,
- * receivables ageing, approvals); `request()` with the planned paths (API_PLAN §14, backend wave B3A / P1-W3)
+ * Reports over the real API. Typed operations where the contract has them (catalogue, report runs, exports,
+ * saved views, approvals); `request()` with the planned paths (API_PLAN §14, backend wave B3A / P1-W3)
  * for the rest, each marked `// MOCK:` until openapi.json lists it — then swap to `callOp` with the new ids.
  */
 import { request } from "@/lib/api/core/http";
 import { callOp } from "@/lib/api/core/ops";
-import type { Page } from "@/lib/api/core/types";
+import type { Schema } from "@/lib/api/core/typed";
 import type { ReportsApi } from "./api";
-import { ageingToRows, type AgeingReport } from "./ageing";
-import { reportDefinition } from "./catalogue";
 import { reportQueryToParams } from "./logic";
-import { runPipeline } from "./pipeline";
+import { fromBackendKey, toBackendKey, toBackendQuery, toCatalogue, toExportBody, toExportJob, toReportResult, toAskResult } from "./adapt";
 import type {
   Dashboard,
-  ReportAskResult,
-  ReportCatalogue,
-  ReportExportJob,
-  ReportQuery,
-  ReportResult,
+  DashboardCreate,
+  DashboardUpdate,
+  DashboardWidget,
+  ReportKey,
   ReportSchedule,
+  ReportScheduleCreate,
+  ReportScheduleUpdate,
   ReportSummary,
-  ScheduleRun,
+  ScheduleTarget,
 } from "./types";
 import { createViewVia, deleteViewVia, listViewsVia, updateViewVia } from "./views";
 
 const enc = encodeURIComponent;
 
-/**
- * RPT-06 on `GET /payments/ageing` (group_by=buyer): every page, then the same mapping and pipeline as the
- * mock. The endpoint filters by one currency; other filters (several currencies, overdue only) apply here.
- */
-async function ageingOverHttp(query: ReportQuery, signal?: AbortSignal): Promise<ReportResult> {
-  const def = reportDefinition("ageing")!;
-  const currencies = Array.isArray(query.filters?.currency) ? query.filters.currency : [];
-  let cursor: string | null = null;
-  let report: AgeingReport | null = null;
-  for (let page = 0; page < 20; page++) {
-    const next: AgeingReport = await callOp("payments_ageing", {
-      query: { group_by: "buyer", currency: currencies.length === 1 ? currencies[0] : null, rate_source: query.rate_source ?? null, cursor, limit: 200 },
-      signal,
-    });
-    report = report ? { ...next, groups: [...report.groups, ...next.groups] } : next;
-    cursor = next.next_cursor ?? null;
-    if (!cursor) break;
-  }
-  const r = report!;
-  const { rows, rates, missingRates } = ageingToRows(r);
-  return runPipeline(def, rows, query, {
-    // The endpoint withholds amounts from roles without finance:read; the pipeline then hides those columns.
-    permissions: r.amounts_visible ? ["trade:read", "finance:read"] : ["trade:read"],
-    today: r.as_of,
-    timeZone: r.time_zone,
-    baseCurrency: r.base_currency,
-    generatedAt: new Date().toISOString(),
-    rates,
-    missingRates,
-  });
+/** A widget from the backend: its report key mapped to the frontend's (an unknown key is kept; the widget then reads "not available"). */
+function toWidget(w: Schema<"WidgetRead">): DashboardWidget {
+  return { ...w, report_key: (fromBackendKey(w.report_key) ?? w.report_key) as ReportKey, filters: w.filters as DashboardWidget["filters"], unavailable: w.unavailable ?? false };
+}
+
+export function toDashboard(d: Schema<"DashboardRead">): Dashboard {
+  return { ...d, widgets: d.widgets.map(toWidget) };
+}
+
+/** A widget as saved: backend report key, no `unavailable`, and no placeholder ids from optimistic edits. */
+function toWriteWidget(w: DashboardWidget | Omit<DashboardWidget, "id">): Schema<"WidgetWrite"> {
+  const rest: Partial<DashboardWidget> = { ...w };
+  delete rest.unavailable;
+  const id = "id" in w && w.id && !w.id.startsWith("pending-") ? w.id : null;
+  return { ...rest, id, report_key: toBackendKey(w.report_key) } as Schema<"WidgetWrite">;
+}
+
+function toDashboardBody(body: DashboardCreate | DashboardUpdate) {
+  const { widgets, ...rest } = body;
+  return { ...rest, ...(widgets ? { widgets: widgets.map(toWriteWidget) } : {}) };
+}
+
+/** A schedule from the backend: the report key mapped to the frontend's (an unknown key is kept; the row then reads "not available"). */
+export function toSchedule(s: Schema<"ReportScheduleRead">): ReportSchedule {
+  const target: ScheduleTarget = s.target.kind === "report" ? { kind: "report", report_key: (fromBackendKey(s.target.report_key) ?? s.target.report_key) as ReportKey, saved_view_id: s.target.saved_view_id ?? null } : { kind: "dashboard", dashboard_id: s.target.dashboard_id };
+  return { ...s, target, format: s.format as ReportSchedule["format"] };
+}
+
+/** A schedule as sent: the backend's report key, and only what the server takes from a recipient (`external` and `name` are its to set). */
+function toScheduleBody(b: ReportScheduleCreate | ReportScheduleUpdate) {
+  const { target, recipients, cadence, ...rest } = b;
+  return {
+    ...rest,
+    ...(target ? { target: target.kind === "report" ? { kind: "report", report_key: toBackendKey(target.report_key), saved_view_id: target.saved_view_id ?? null } : target } : {}),
+    ...(cadence ? { cadence: { frequency: cadence.frequency, time: cadence.time, timezone: cadence.timezone, weekdays: cadence.weekdays ?? null, day_of_month: cadence.day_of_month ?? null } } : {}),
+    ...(recipients ? { recipients: recipients.map((r) => (r.user_id ? { user_id: r.user_id } : { email: r.email })) } : {}),
+  };
 }
 
 export const reportsHttp: ReportsApi = {
-  // MOCK: GET /reports not in openapi.json (RPT-01, API_PLAN §14 "new").
-  catalogue: (signal) => request<ReportCatalogue>("/reports", { signal }),
+  catalogue: async (signal) => toCatalogue(await callOp("list_reports", { signal })),
 
-  run: (key, query, signal) =>
-    key === "ageing"
-      ? ageingOverHttp(query, signal)
-      : // MOCK: GET /reports/{key}?<filters>&group_by&sort&q&cursor&limit not in openapi.json (RPT-02–14).
-        request<ReportResult>(`/reports/${enc(key)}`, { query: reportQueryToParams(null, query), signal }),
+  run: async (key, query, signal) => toReportResult(await callOp("get_report", { path: { key: toBackendKey(key) }, query: toBackendQuery(query, toBackendKey(key)), signal })),
 
-  // MOCK: POST /reports/ask {question} not in openapi.json (AI twin; "questions answered as reports", AG2).
-  ask: (question, signal) => request<ReportAskResult>("/reports/ask", { method: "POST", body: { question }, signal, idempotencyKey: false }),
+  ask: async (question, signal) => toAskResult(await callOp("ask_report_question", { body: { question }, signal, idempotencyKey: false })),
 
   // MOCK: POST /reports/{key}/summary not in openapi.json (AI twin: findings with evidence rows).
   summary: (key, query, signal) => request<ReportSummary>(`/reports/${enc(key)}/summary`, { method: "POST", body: { query: reportQueryToParams(null, { ...query, cursor: null, limit: null }) }, signal, idempotencyKey: false }),
 
-  // MOCK: POST /exports {report: key, format: xlsx|csv|pdf, query} — `report` and `pdf` are not in ExportCreate yet
-  // (API_PLAN §14 "change: the report key comes with the reports").
-  startExport: (req, opts) =>
-    request<ReportExportJob>("/exports", {
-      method: "POST",
-      body: { report: req.report, format: req.format, filters: reportQueryToParams(null, { ...req.query, cursor: null, limit: null }), columns: req.columns ?? null, saved_view_id: req.saved_view_id ?? null },
-      idempotencyKey: opts?.idempotencyKey,
-    }),
-  getExport: async (id, signal) => (await callOp("get_export", { path: { export_id: id }, signal })) as unknown as ReportExportJob,
+  // `saved_view_id` is not in ExportCreate: it stays on the request type and is ignored here.
+  startExport: async (req, opts) => toExportJob(await callOp("create_export", { body: toExportBody(req), idempotencyKey: opts?.idempotencyKey })),
+  getExport: async (id, signal) => toExportJob(await callOp("get_export", { path: { export_id: id }, signal })),
 
   listViews: (key, signal) => listViewsVia(key, signal),
   createView: (key, body, opts) => createViewVia(key, body, opts),
   updateView: (key, id, body, ifMatch) => updateViewVia(key, id, body, ifMatch),
   deleteView: (id) => deleteViewVia(id),
 
-  // MOCK: GET /report-schedules not in openapi.json (RPT-15, P1-W3).
-  listSchedules: (q, signal) => request<Page<ReportSchedule>>("/report-schedules", { query: { ...q }, signal }),
-  // MOCK: GET /report-schedules/{id} not in openapi.json.
-  getSchedule: (id, signal) => request<ReportSchedule>(`/report-schedules/${enc(id)}`, { signal }),
-  // MOCK: POST /report-schedules not in openapi.json.
-  createSchedule: (body, opts) => request<ReportSchedule>("/report-schedules", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /report-schedules/{id} not in openapi.json.
-  updateSchedule: (id, body, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: POST /report-schedules/{id}/pause not in openapi.json.
-  pauseSchedule: (id, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}/pause`, { method: "POST", ifMatch, idempotencyKey: false }),
-  // MOCK: POST /report-schedules/{id}/resume not in openapi.json.
-  resumeSchedule: (id, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}/resume`, { method: "POST", ifMatch, idempotencyKey: false }),
+  listSchedules: async (q, signal) => {
+    const page = await callOp("list_report_schedules", {
+      query: { report_key: q.report_key ? toBackendKey(q.report_key) : undefined, dashboard_id: q.dashboard_id, status: q.status, include_archived: q.include_archived, cursor: q.cursor, limit: q.limit },
+      signal,
+    });
+    return { items: page.items.map(toSchedule), next_cursor: page.next_cursor ?? null };
+  },
+  getSchedule: async (id, signal) => toSchedule(await callOp("get_report_schedule", { path: { report_schedule_id: id }, signal })),
+  createSchedule: async (body, opts) => toSchedule(await callOp("create_report_schedule", { body: toScheduleBody(body) as Schema<"ReportScheduleCreate">, idempotencyKey: opts?.idempotencyKey })),
+  updateSchedule: async (id, body, ifMatch) => toSchedule(await callOp("update_report_schedule", { path: { report_schedule_id: id }, body: toScheduleBody(body) as Schema<"ReportScheduleUpdate">, ifMatch })),
+  pauseSchedule: async (id, ifMatch) => toSchedule(await callOp("pause_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
+  resumeSchedule: async (id, ifMatch) => toSchedule(await callOp("resume_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
   // Approvals are real (`approve`, `reject` on /approvals/{id}); the schedule is re-read afterwards.
   approveSchedule: async (s) => {
     if (s.approval_id) await callOp("approve", { path: { approval_id: s.approval_id }, body: { allow_similar: false } });
@@ -110,33 +104,35 @@ export const reportsHttp: ReportsApi = {
     if (s.approval_id) await callOp("reject", { path: { approval_id: s.approval_id }, body: { reason } });
     return reportsHttp.getSchedule(s.id);
   },
-  // MOCK: POST /report-schedules/{id}/send-now not in openapi.json.
-  sendScheduleNow: (id, opts) => request<ScheduleRun>(`/report-schedules/${enc(id)}/send-now`, { method: "POST", idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: DELETE /report-schedules/{id} not in openapi.json (archives).
+  sendScheduleNow: (id, opts) => callOp("send_report_schedule_now", { path: { report_schedule_id: id }, idempotencyKey: opts?.idempotencyKey }),
   archiveSchedule: async (id, ifMatch) => {
-    await request(`/report-schedules/${enc(id)}`, { method: "DELETE", ifMatch });
+    await callOp("archive_report_schedule", { path: { report_schedule_id: id }, ifMatch });
   },
-  // MOCK: POST /report-schedules/{id}/restore not in openapi.json.
-  restoreSchedule: (id) => request<ReportSchedule>(`/report-schedules/${enc(id)}/restore`, { method: "POST", idempotencyKey: false }),
-  // MOCK: GET /report-schedules/{id}/runs not in openapi.json.
-  listScheduleRuns: (id, q, signal) => request<Page<ScheduleRun>>(`/report-schedules/${enc(id)}/runs`, { query: { cursor: q.cursor, limit: q.limit }, signal }),
+  restoreSchedule: async (id, ifMatch) => toSchedule(await callOp("restore_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
+  listScheduleRuns: async (id, q, signal) => {
+    const page = await callOp("list_report_schedule_runs", { path: { report_schedule_id: id }, query: { cursor: q.cursor, limit: q.limit }, signal });
+    return { items: page.items, next_cursor: page.next_cursor ?? null };
+  },
 
   members: async (signal) => {
     const list = await callOp("list_members", { signal });
     return list.filter((m) => m.status === "active").map((m) => ({ id: m.user_id, email: m.email, name: m.full_name }));
   },
-  // MOCK: GET /dashboards not in openapi.json (owner dashboard, Build Map #171 / B3B).
-  listDashboards: async (q, signal) => (await request<{ items: Dashboard[] }>("/dashboards", { query: { include_archived: q.include_archived }, signal })).items,
-  // MOCK: GET /dashboards/{id} not in openapi.json.
-  getDashboard: (id, signal) => request<Dashboard>(`/dashboards/${enc(id)}`, { signal }),
-  // MOCK: POST /dashboards not in openapi.json.
-  createDashboard: (body, opts) => request<Dashboard>("/dashboards", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /dashboards/{id} not in openapi.json.
-  updateDashboard: (id, body, ifMatch) => request<Dashboard>(`/dashboards/${enc(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: DELETE /dashboards/{id} not in openapi.json (archives; 409 has_dependents).
-  archiveDashboard: async (id, ifMatch) => {
-    await request(`/dashboards/${enc(id)}`, { method: "DELETE", ifMatch });
+  listDashboards: async (q, signal) => {
+    const out: Dashboard[] = [];
+    let cursor: string | null | undefined;
+    do {
+      const page = await callOp("list_dashboards", { query: { include_archived: q.include_archived, cursor, limit: 100 }, signal });
+      out.push(...page.items.map(toDashboard));
+      cursor = page.next_cursor;
+    } while (cursor && out.length < 1000);
+    return out;
   },
-  // MOCK: POST /dashboards/{id}/restore not in openapi.json.
-  restoreDashboard: (id) => request<Dashboard>(`/dashboards/${enc(id)}/restore`, { method: "POST", idempotencyKey: false }),
+  getDashboard: async (id, signal) => toDashboard(await callOp("get_dashboard", { path: { dashboard_id: id }, signal })),
+  createDashboard: async (body, opts) => toDashboard(await callOp("create_dashboard", { body: toDashboardBody(body) as Schema<"DashboardCreate">, idempotencyKey: opts?.idempotencyKey })),
+  updateDashboard: async (id, body, ifMatch) => toDashboard(await callOp("update_dashboard", { path: { dashboard_id: id }, body: toDashboardBody(body) as Schema<"DashboardUpdate">, ifMatch })),
+  archiveDashboard: async (id, ifMatch) => {
+    await callOp("archive_dashboard", { path: { dashboard_id: id }, ifMatch });
+  },
+  restoreDashboard: async (id, ifMatch) => toDashboard(await callOp("restore_dashboard", { path: { dashboard_id: id }, ifMatch })),
 };

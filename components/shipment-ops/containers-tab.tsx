@@ -17,6 +17,7 @@ import { IconAlert, IconBox, IconContainer, IconEdit, IconMore, IconPlus, IconRe
 import { AllocateDialog } from "./allocate-dialog";
 import { ContainerDrawer } from "./container-drawer";
 import { VgmDialog } from "./vgm-dialog";
+import { LoadPlanPanel } from "./load-plan-panel";
 import { FactsGate, LoadBar, OpsCard, OpsTabHeader, TabSkeleton, useOpsErrorText, useOpsT, useOpsWrite, qty, useOpsCanWrite, useOpsBarBottom, ClosedNotice } from "./shared";
 import { useCutoffs } from "./use-cutoffs";
 
@@ -179,6 +180,9 @@ export function ContainersTab({ facts }: { facts: ShipmentFacts }) {
             }}
           />
         </div>
+
+        {/* After the lists: it loads on its own, so it must never push the container cards while someone is using them. */}
+        {fcl && <LoadPlanPanel shipmentId={facts.id} />}
       </div>
 
       {canWrite && fcl && (

@@ -9,12 +9,29 @@ import { useCallback } from "react";
 import { callOp, createMockStore, defineMockOp, errorMessage, mockError, mockResponse, type QueryValue } from "@/lib/api/core";
 import { useOp } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 
 export type ExportJob = Schema<"ExportRead">;
 export type ExportResource = Schema<"ExportResource">;
 export type ExportFormat = Schema<"app__core__record_constants__ExportFormat">;
-export type ExportFilters = Schema<"ExportFilters">;
+/**
+ * A list's current filter as `POST /exports` accepts it. The contract types `ExportCreate.filters` as a free map
+ * (lists and reports share it); these are the list filters the backend's `ExportFilters` model validates.
+ * Mirrors `eximflow-backend/app/schemas/export.py::ExportFilters` (applied by `ExportCreate.list_filters()`); keep in step.
+ */
+export type ExportFilters = {
+  category?: string | null;
+  country?: string | null;
+  created_from?: string | null;
+  created_to?: string | null;
+  customer_id?: string | null;
+  include_inactive: boolean;
+  is_dg?: boolean | null;
+  q?: string | null;
+  role?: string | null;
+  status?: string[];
+  trade_direction?: string | null;
+};
 export type ExportResourceInfo = Schema<"ExportResourceRead">;
 
 const FILTER_KEYS: (keyof ExportFilters)[] = ["category", "country", "created_from", "created_to", "customer_id", "include_inactive", "is_dg", "q", "role", "status", "trade_direction"];
@@ -71,7 +88,7 @@ defineMockOp("create_export", ({ body }) => {
     format,
     status: "queued",
     created_at: now,
-    created_by: demoUser.id,
+    created_by: demoPerson().id,
     started_at: null,
     finished_at: null,
     file_name: null,

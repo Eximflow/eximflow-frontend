@@ -1,0 +1,544 @@
+{
+  "title": "Operasional",
+  "greeting": "{greeting}, {name}",
+  "actions": {
+    "import": "Impor dari Excel",
+    "newShipment": "Pengiriman baru",
+    "newShipmentKw": "buat pengiriman pemesanan ekspor impor"
+  },
+  "shortcuts": {
+    "refresh": "Segarkan beranda operasional",
+    "next": "Item berikutnya",
+    "prev": "Item sebelumnya"
+  },
+  "errors": {
+    "summary": "Ringkasan operasional tidak dapat dimuat"
+  },
+  "decisions": {
+    "cta": "{count, plural, other {# keputusan menunggu Anda}}",
+    "line": "{count, plural, other {# keputusan menunggu Anda.}}",
+    "none": "Tidak ada yang menunggu keputusan Anda.",
+    "review": "Tinjau",
+    "oldest": "terlama"
+  },
+  "overnight": {
+    "done": "{count, plural, other {# tugas selesai semalam.}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "Batas akhir keras berikutnya",
+    "left": "{label}: sisa {time}",
+    "calendar": "Semua tenggat",
+    "none": "Tidak ada batas akhir yang akan datang",
+    "noneBody": "Batas akhir dari pemesanan Anda ditampilkan di sini dengan hitung mundur langsung."
+  },
+  "documents": {
+    "title": "Dokumen siap kirim",
+    "all": "Dokumen",
+    "ringLabel": "{pct} persen dokumen siap",
+    "mismatches": "ketidaksesuaian yang menghambat",
+    "awaited": "menunggu dari pihak lain",
+    "inReview": "sedang ditinjau",
+    "ready": "terverifikasi dan siap",
+    "reviewMismatches": "{count, plural, other {Tinjau # ketidaksesuaian}}"
+  },
+  "money": {
+    "title": "Arus dana",
+    "all": "Pembayaran",
+    "unavailable": "Piutang belum tersedia saat ini.",
+    "outstanding": "Piutang yang belum dibayar",
+    "nothingOutstanding": "Tidak ada yang belum dibayar.",
+    "hidden": "Disembunyikan untuk peran Anda",
+    "invoices": "{count, plural, other {# faktur}}",
+    "overdue": "{count, plural, =0 {Tidak ada faktur terlambat} other {# faktur terlambat}}",
+    "reminders": "{count, plural, =0 {Tidak ada pengingat menunggu} other {# pengingat menunggu}}",
+    "remindersHint": "Sudah disusun, menunggu persetujuan",
+    "realisation": "{count, plural, other {# ekspor menunggu realisasi hasil ekspor}}"
+  },
+  "atRisk": {
+    "title": "Berisiko",
+    "all": "Semua pengiriman",
+    "none": "Tidak ada yang berisiko",
+    "noneBody": "Pengiriman yang bisa melewatkan batas akhir, dokumen, atau pembayaran ditampilkan di sini.",
+    "noReason": "Perlu diperiksa",
+    "etd": "ETD {date}",
+    "noEtd": "Tanpa ETD"
+  },
+  "tasks": {
+    "title": "Tugas saya yang jatuh tempo",
+    "all": "Semua tugas",
+    "completed": "“{title}” diselesaikan",
+    "failed": "Tugas tidak dapat diperbarui. Coba lagi.",
+    "none": "Tidak ada yang jatuh tempo hari ini atau besok",
+    "noneBody": "Tugas yang ditugaskan kepada Anda dengan tanggal jatuh tempo muncul di sini.",
+    "more": "{count, plural, other {# lagi segera jatuh tempo}}",
+    "new": "Tugas baru",
+    "group": {
+      "overdue": "Terlambat",
+      "today": "Hari ini",
+      "tomorrow": "Besok"
+    }
+  },
+  "phases": {
+    "title": "Pengiriman menurut tahap",
+    "all": "{count, plural, other {# pengiriman}}"
+  },
+  "ai": {
+    "title": "AI bekerja",
+    "all": "Aktivitas AI",
+    "none": "Tidak ada pekerjaan AI sejak kemarin.",
+    "byAutomation": "Pekerjaan menurut otomasi"
+  },
+  "activity": {
+    "title": "Aktivitas terbaru",
+    "all": "Semua aktivitas",
+    "none": "Belum ada yang terjadi hari ini.",
+    "someone": "Seseorang",
+    "ai": "AI",
+    "system": "EximFlow",
+    "viewRun": "Lihat proses AI",
+    "subject": {
+      "shipment": "Pengiriman",
+      "sales_order": "Pesanan penjualan",
+      "purchase_order": "Pesanan pembelian",
+      "quotation": "Penawaran",
+      "invoice": "Faktur",
+      "party": "Mitra",
+      "document": "Dokumen",
+      "message_thread": "Percakapan",
+      "task": "Tugas",
+      "letter_of_credit": "Surat kredit (L/C)",
+      "payment": "Pembayaran",
+      "approval": "Persetujuan",
+      "other": "Data"
+    }
+  },
+  "firstRun": {
+    "title": "Beranda operasional Anda terisi seiring pekerjaan Anda",
+    "body": "Tambahkan pengiriman atau impor pengiriman terbuka Anda dari Excel. Batas akhir, dokumen, uang, dan tugas kemudian tampil di sini setiap pagi.",
+    "hint": "Tidak ada yang dikirim ke mana pun sebelum Anda menyetujuinya."
+  },
+  "days": {
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "tomorrow": "Besok"
+  },
+  "activityPage": {
+    "title": "Aktivitas",
+    "noun": "peristiwa",
+    "meta": "Semua yang dilakukan orang, AI, dan EximFlow, terbaru lebih dulu.",
+    "search": "Cari aktivitas",
+    "empty": "Tidak ada yang terjadi dalam rentang ini",
+    "emptyBody": "Perubahan pada pengiriman, pesanan, dokumen, uang, dan tugas muncul di sini saat terjadi.",
+    "loadMore": "Muat aktivitas sebelumnya",
+    "filteredNote": "Filter berlaku pada aktivitas yang sudah dimuat. Muat aktivitas sebelumnya untuk melihat lebih jauh ke belakang.",
+    "fields": {
+      "person": "Orang",
+      "record": "Jenis data",
+      "when": "Tanggal"
+    },
+    "quick": {
+      "ai": "AI",
+      "people": "Orang",
+      "shipments": "Pengiriman",
+      "week": "7 hari terakhir"
+    },
+    "tabsLabel": "Tampilan aktivitas",
+    "tabFeed": "Semua"
+  },
+  "notifications": {
+    "title": "Notifikasi",
+    "unreadMeta": "{count, plural, other {# belum dibaca}}",
+    "caughtUp": "Anda sudah membaca semuanya",
+    "preferences": "Pengaturan notifikasi",
+    "markAll": "Tandai semua sudah dibaca",
+    "allRead": "Semua notifikasi ditandai sudah dibaca",
+    "failed": "Notifikasi tidak dapat diperbarui. Coba lagi.",
+    "tabsLabel": "Tampilkan notifikasi",
+    "tabs": {
+      "all": "Semua",
+      "unread": "Belum dibaca"
+    },
+    "empty": "Belum ada notifikasi",
+    "emptyUnread": "Anda sudah membaca semuanya",
+    "emptyBody": "Penugasan, sebutan, persetujuan, dan tenggat yang membutuhkan Anda muncul di sini.",
+    "unread": "Belum dibaca",
+    "open": "Buka",
+    "markRead": "Tandai “{title}” sudah dibaca",
+    "loadMore": "Muat notifikasi sebelumnya"
+  },
+  "calendar": {
+    "title": "Tenggat",
+    "meta": "Batas akhir, jadwal kapal, tanggal L/C, pembayaran, dan masa berlaku dalam satu kalender.",
+    "viewLabel": "Tampilan kalender",
+    "month": "Bulan",
+    "agenda": "Agenda",
+    "prev": "Bulan sebelumnya",
+    "next": "Bulan berikutnya",
+    "today": "Hari ini",
+    "count": "{count, plural, =0 {Tidak ada tenggat} other {# tenggat}}",
+    "kindsLabel": "Tampilkan jenis tenggat",
+    "clearKinds": "Tampilkan semua jenis",
+    "more": "+{count} lainnya",
+    "dayPanel": "Tenggat pada hari yang dipilih",
+    "closeDay": "Tutup",
+    "allDay": "Sepanjang hari",
+    "zones": "{place} · {viewer} waktu Anda",
+    "nextWeek": "7 hari berikutnya",
+    "nothingNextWeek": "Tidak ada tenggat dalam 7 hari berikutnya.",
+    "empty": "Tidak ada tenggat bulan ini",
+    "emptyBody": "Ubah bulan atau tampilkan lebih banyak jenis tenggat.",
+    "kinds": {
+      "cutoff": "Batas akhir",
+      "etd": "ETD",
+      "eta": "ETA",
+      "lc_presentation": "Pengajuan L/C",
+      "lc_expiry": "Kedaluwarsa L/C",
+      "payment_due": "Pembayaran jatuh tempo",
+      "realisation_due": "Realisasi jatuh tempo",
+      "licence_expiry": "Kedaluwarsa izin",
+      "certificate_expiry": "Kedaluwarsa sertifikat",
+      "task_due": "Tugas"
+    }
+  },
+  "attention": {
+    "held": "Sebuah pesan mencurigakan ditahan untuk Anda periksa",
+    "reminder": "Pengingat: {title}",
+    "promiseLate": "Sebuah janji dalam percakapan terlambat; tindak lanjut sudah disusun"
+  },
+  "myCalls": {
+    "tab": "Panggilan dan rapat saya",
+    "meta": "Panggilan dan rapat yang Anda catat, di setiap data.",
+    "kind": "Jenis",
+    "allKinds": "Semua jenis",
+    "from": "Dari",
+    "to": "Sampai",
+    "clear": "Hapus filter",
+    "empty": "Tidak ada panggilan atau rapat yang dicatat",
+    "emptyBody": "Panggilan dan rapat yang Anda catat pada suatu data muncul di sini.",
+    "utcHint": "Hari UTC"
+  },
+  "owner": {
+    "title": "Dasbor pemilik",
+    "loading": "Memuat dasbor pemilik",
+    "period": {
+      "label": "Periode",
+      "month": "Bulan",
+      "quarter": "Kuartal",
+      "year": "Tahun"
+    },
+    "errors": {
+      "needs": "Anda memerlukan {first} atau {second} untuk melihat halaman ini."
+    },
+    "figure": {
+      "converted": "≈ {amount} dengan kurs terdaftar",
+      "notConverted": "Belum dikonversi: tidak ada kurs untuk {currencies}",
+      "none": "Tidak ada"
+    },
+    "turnover": {
+      "title": "Omzet ekspor",
+      "fiscalYear": "Tahun fiskal sejak {date}",
+      "empty": {
+        "month": "Belum ada faktur ekspor bulan ini",
+        "quarter": "Belum ada faktur ekspor kuartal ini",
+        "year": "Belum ada faktur ekspor di tahun keuangan ini",
+        "fiscalYear": "Belum ada faktur ekspor di tahun fiskal ini"
+      }
+    },
+    "buyers": {
+      "title": "Pembeli teratas",
+      "empty": "Belum ada faktur ekspor di tahun fiskal ini",
+      "share": "{pct}% dari omzet"
+    },
+    "incentives": {
+      "title": "Insentif tertunda",
+      "view": "Lihat insentif",
+      "empty": "Tidak ada insentif tertunda",
+      "claims": "{count, plural, other {# klaim}}"
+    },
+    "pipeline": {
+      "title": "Alur penjualan"
+    },
+    "attention": {
+      "title": "Perlu perhatian",
+      "none": "Tidak ada yang perlu diperhatikan",
+      "critical": "{count} kritis",
+      "warning": "{count} peringatan",
+      "info": "{count} informasi",
+      "assigned": "{count} ditugaskan kepada Anda",
+      "view": "Lihat peringatan"
+    },
+    "orderBook": {
+      "title": "Buku pesanan",
+      "view": "Pesanan penjualan",
+      "empty": "Tidak ada pesanan terbuka",
+      "open": "{count, plural, other {# pesanan terbuka}}",
+      "delayed": "{count} terlambat",
+      "unpriced": "{count} belum berharga",
+      "value": "Nilai pesanan",
+      "invoiced": "Sudah difakturkan",
+      "balance": "Belum difakturkan"
+    },
+    "cash": {
+      "title": "Kas",
+      "view": "Penerimaan",
+      "empty": "Tidak ada pergerakan kas pada periode ini",
+      "received": "Diterima",
+      "expected": "Diharapkan dalam 30 hari ke depan",
+      "advances": "Uang muka ditahan",
+      "unmatched": "Penerimaan belum dicocokkan"
+    },
+    "overdue": {
+      "title": "Terlambat",
+      "view": "Faktur",
+      "empty": "Tidak ada faktur terlambat",
+      "count": "{count, plural, other {# faktur terlambat}}",
+      "invoices": "{count, plural, other {# faktur}}"
+    },
+    "proceeds": {
+      "title": "Tenggat penerimaan hasil ekspor",
+      "view": "Realisasi",
+      "empty": "Tidak ada tenggat penerimaan hasil ekspor dalam {days} hari ke depan",
+      "passed": "{count} melewati tenggat",
+      "near": "{count} segera jatuh tempo",
+      "overdue": "{count, plural, other {terlambat # hari}}",
+      "left": "{count, plural, =0 {hari ini} other {dalam # hari}}"
+    },
+    "atRisk": {
+      "title": "Pengiriman berisiko",
+      "view": "Pengiriman",
+      "empty": "Tidak ada pengiriman berisiko",
+      "blocking": "{count} menghambat",
+      "watch": "{count} perlu dipantau"
+    },
+    "approvals": {
+      "title": "Persetujuan menunggu",
+      "view": "Tinjau",
+      "empty": "Tidak ada persetujuan menunggu",
+      "count": "{count, plural, other {# persetujuan}}",
+      "overDay": "{count} menunggu lebih dari sehari"
+    },
+    "rates": {
+      "title": "Kurs yang dipakai",
+      "line": "{currency} {rate} (per {date}, {basis})",
+      "none": "Tidak perlu konversi; semua jumlah dalam {base}.",
+      "missing": "Tidak ada kurs terdaftar untuk {currencies}: jumlah tersebut tidak dikonversi."
+    },
+    "profit": {
+      "title": "Laba pengiriman",
+      "loading": "Memuat laba pengiriman",
+      "revenue": "Pendapatan",
+      "margin": "Margin aktual",
+      "marginPct": "Persentase margin",
+      "counts": "{shipments, plural, other {# pengiriman}} · {provisional} sementara",
+      "provisional": "Sementara",
+      "best": "Pengiriman terbaik",
+      "worst": "Pengiriman terlemah",
+      "hiddenList": "Nilai pengiriman disembunyikan untuk peran Anda",
+      "excluded": "{count} tidak dihitung (belum ada pendapatan atau kurs belum ada)",
+      "truncated": "Menampilkan 200 pengiriman terbaru",
+      "shipments": "{shipments, plural, other {# pengiriman}}",
+      "empty": {
+        "month": "Tidak ada pengiriman yang difakturkan bulan ini",
+        "quarter": "Tidak ada pengiriman yang difakturkan kuartal ini",
+        "year": "Tidak ada pengiriman yang difakturkan tahun keuangan ini"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "Uang yang berisiko",
+    "loading": "Memuat uang yang berisiko",
+    "total": "Total yang berisiko",
+    "totalSelected": "Total untuk jenis yang dipilih",
+    "recovered": "Dipulihkan sejak {date}",
+    "recoveredSelected": "Dipulihkan sejak {date} (jenis yang dipilih)",
+    "recoveredCard": "Dipulihkan tahun ini",
+    "asOf": "Per {date}",
+    "lastChecked": "Terakhir diperiksa {when}",
+    "items": "{count, plural, other {# item}}",
+    "seeAll": "Lihat semua",
+    "checkAgain": "Periksa lagi",
+    "checking": "Memeriksa…",
+    "checked": "Sudah diperiksa lagi",
+    "kindsLabel": "Filter menurut jenis",
+    "kindsAll": "Semua",
+    "nothingTitle": "Saat ini tidak ada yang berisiko",
+    "nothingBody": "Terakhir diperiksa {when}.",
+    "nothingKindTitle": "Tidak ada yang berjenis ini",
+    "nothingKindClear": "Tampilkan semua jenis",
+    "due": {
+      "overdue": "{count, plural, other {Terlambat # hari}}",
+      "today": "Jatuh tempo hari ini",
+      "upcoming": "{count, plural, other {# hari lagi}}"
+    },
+    "firstFlagged": "Pertama kali ditandai {date}",
+    "next": "Langkah berikutnya: {action}",
+    "notConverted": "Belum dikonversi",
+    "alreadyCounted": "Sudah dihitung di atas",
+    "openCountdown": "Buka hitung mundur",
+    "record": "Buka catatan",
+    "truncated": "Menampilkan {shown} item terbesar dari {count} item",
+    "listLabel": "Item yang berisiko",
+    "ai": {
+      "orderLabel": "Urutan",
+      "orderDefault": "Jumlah terbesar dulu",
+      "orderAi": "Paling penting dulu",
+      "rankedBy": "Diurutkan oleh AI {when}",
+      "suggestedBy": "Disarankan oleh AI",
+      "fromTemplate": "Dibuat dari templat",
+      "draftNext": "Buat draf langkah berikutnya",
+      "draftTitle": "Buat draf langkah berikutnya",
+      "draftDescription": "EximFlow menulis pesannya. Pesan menunggu di Persetujuan dan tidak ada yang dikirim sampai seseorang menyetujuinya.",
+      "recipient": "Penerima",
+      "recipientPlaceholder": "Pilih penerimanya",
+      "channel": "Saluran",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Kontak",
+      "contactAny": "Kontak pertama untuk saluran ini",
+      "note": "Catatan untuk pesan",
+      "noteCount": "{count} dari {max} karakter",
+      "submit": "Buat draf untuk persetujuan",
+      "cancel": "Batal",
+      "drafted": "Draf menunggu di Persetujuan",
+      "openApprovals": "Buka",
+      "noContact": "Pihak ini tidak punya kontak {channel}",
+      "noContactAddress": "Kontak ini tidak punya alamat {channel}",
+      "partyUnavailable": "Pihak ini tidak bisa dipakai untuk draf. Pilih pihak lain.",
+      "noLongerAtRisk": "Item ini tidak lagi berisiko",
+      "noPermission": "Anda perlu izin mengedit catatan keuangan untuk membuat draf langkah berikutnya.",
+      "failed": "Draf tidak bisa dibuat. Coba lagi."
+    }
+  },
+  "owedByGovernment": {
+    "title": "Piutang dari pemerintah",
+    "loading": "Memuat piutang dari pemerintah",
+    "viewLabel": "Tampilan",
+    "viewAll": "Semua uang yang berisiko",
+    "viewGovernment": "Piutang dari pemerintah",
+    "total": "Total piutang",
+    "totalSelected": "Total untuk grup yang dipilih",
+    "listLabel": "Item piutang dari pemerintah",
+    "groupsLabel": "Filter menurut grup",
+    "groupsAll": "Semua",
+    "oldestDays": "{count, plural, =0 {Terlama: sejak hari ini} other {Terlama: # hari}}",
+    "items": "{count, plural, other {# item}}",
+    "asOf": "Per {date}",
+    "waiting": "{count, plural, =0 {Menunggu sejak hari ini} other {Menunggu # hari}}",
+    "since": "Sejak {date}",
+    "status": "Status saat ini: {status}",
+    "next": "Langkah berikutnya: {action}",
+    "truncated": "Menampilkan {shown} item terlama",
+    "nothingTitle": "Saat ini pemerintah tidak berutang apa pun",
+    "nothingBody": "Terakhir diperiksa {when}.",
+    "nothingGroupTitle": "Tidak ada apa pun di grup ini",
+    "nothingGroupClear": "Tampilkan semua grup",
+    "seeAll": "Lihat semua",
+    "cardNothing": "Saat ini tidak ada piutang",
+    "cardOldest": "Terlama: {group}",
+    "cardWaiting": "{count, plural, =0 {menunggu sejak hari ini} other {menunggu # hari}}"
+  },
+  "alerts": {
+    "title": "Peringatan",
+    "loading": "Memuat peringatan",
+    "listLabel": "Peringatan yang perlu diperhatikan",
+    "counts": {
+      "label": "Jumlah peringatan",
+      "critical": "{count} kritis",
+      "warning": "{count} waspada",
+      "info": "{count} informasi",
+      "assignedToYou": "{count} ditugaskan kepada Anda",
+      "snoozed": "{count} ditunda"
+    },
+    "filters": {
+      "open": "Filter",
+      "title": "Filter peringatan",
+      "kind": "Jenis",
+      "kindAll": "Semua jenis",
+      "severity": "Tingkat keparahan",
+      "severityAll": "Semua tingkat",
+      "assignee": "Ditugaskan kepada",
+      "anyone": "Siapa pun",
+      "me": "Saya",
+      "nobody": "Tidak ada",
+      "dueBefore": "Jatuh tempo pada atau sebelum",
+      "showSnoozed": "Tampilkan yang ditunda",
+      "clear": "Hapus filter",
+      "show": "Tampilkan peringatan"
+    },
+    "severity": {
+      "critical": "Kritis",
+      "warning": "Peringatan",
+      "info": "Informasi"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Batas waktu penerimaan dana terlewati",
+      "proceeds_deadline_near": "Batas waktu penerimaan dana mendekat",
+      "lot_expiring_unallocated": "Lot hampir kedaluwarsa dan belum dialokasikan",
+      "registration_expiring": "Registrasi hampir berakhir",
+      "ebrc_missing": "Sertifikat realisasi belum ada",
+      "lc_shipment_date_near": "Tanggal pengapalan surat kredit mendekat",
+      "lc_presentation_closing": "Penyerahan dokumen surat kredit hampir ditutup",
+      "lc_amendment_pending": "Perubahan surat kredit menunggu",
+      "forward_cover_maturing": "Perlindungan kurs berjangka hampir jatuh tempo",
+      "incentive_not_credited": "Insentif belum dikreditkan",
+      "quotation_below_margin_floor": "Penawaran di bawah batas margin",
+      "documents_incomplete": "Dokumen belum lengkap",
+      "scrip_expiring": "Skrip hampir kedaluwarsa",
+      "incentive_unclaimed": "Insentif belum diklaim",
+      "proceeds_caution_risk": "Dana belum diterima mendekati batas regulator"
+    },
+    "due": {
+      "overdue": "{count, plural, other {Terlambat # hari}}",
+      "today": "Jatuh tempo hari ini",
+      "upcoming": "{count, plural, other {# hari lagi}}"
+    },
+    "assignedTo": "Ditugaskan kepada {name}",
+    "unassigned": "Belum ditugaskan",
+    "snoozedUntil": "Ditunda hingga {date}",
+    "record": "Buka catatan",
+    "cancel": "Batal",
+    "actions": {
+      "open": "Buka",
+      "snooze": "Tunda",
+      "assign": "Tugaskan",
+      "more": "Tindakan lainnya"
+    },
+    "snooze": {
+      "day1": "1 hari",
+      "days3": "3 hari",
+      "week1": "1 minggu",
+      "until": "Hingga…",
+      "untilTitle": "Tunda hingga",
+      "untilDate": "Hari",
+      "untilHint": "Peringatan muncul kembali pada hari itu pukul 9.00.",
+      "confirm": "Tunda",
+      "tooSoon": "Pilih hari yang setidaknya satu jam dari sekarang.",
+      "tooFar": "Pilih hari dalam 90 hari ke depan.",
+      "invalid": "Pilih hari.",
+      "done": "Ditunda hingga {date}",
+      "undone": "Penundaan dibatalkan"
+    },
+    "assign": {
+      "title": "Tugaskan peringatan",
+      "member": "Anggota",
+      "placeholder": "Pilih anggota",
+      "unassign": "Batalkan penugasan",
+      "confirm": "Tugaskan",
+      "done": "Ditugaskan kepada {name}",
+      "cleared": "Penugasan peringatan dibatalkan"
+    },
+    "gone": "Peringatan ini sudah tidak berlaku",
+    "forbidden": "Peran Anda tidak dapat mengubah peringatan ini.",
+    "empty": {
+      "title": "Saat ini tidak ada yang perlu diperhatikan",
+      "filtered": "Tidak ada peringatan yang cocok dengan filter ini"
+    },
+    "more": "Tampilkan lainnya",
+    "card": {
+      "title": "Peringatan teratas",
+      "viewAll": "Lihat semua ({total})",
+      "loading": "Memuat peringatan teratas"
+    }
+  }
+}

@@ -100,6 +100,19 @@ export function useUpdateEnquiry(id: string) {
   });
 }
 
+/**
+ * ENQ-03 change the owner: an owner-only PATCH with If-Match, allowed in every status but archived. Not
+ * optimistic (the name comes from the server), so the header never shows a new id with the old name.
+ */
+export function useChangeEnquiryOwner(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ ownerUserId, version }: { ownerUserId: string | null; version: number }) => enquiriesApi.update(id, { owner_user_id: ownerUserId }, version),
+    onSuccess: (saved) => qc.setQueryData(enquiryKeys.detail(id), saved),
+    onSettled: () => invalidateSales(qc),
+  });
+}
+
 /** ENQ-04 mark lost / cancel / reopen; moves the card on the board at once. */
 export function useTransitionEnquiry() {
   const qc = useQueryClient();

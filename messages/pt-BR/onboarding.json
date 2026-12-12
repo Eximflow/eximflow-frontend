@@ -1,0 +1,497 @@
+{
+  "title": "Configurar {name}",
+  "subtitle": "Cerca de 15 minutos",
+  "finishLater": "Concluir depois",
+  "stepsLabel": "Etapas de configuração",
+  "stepOf": "Etapa {n} de {total}",
+  "percent": "{pct}% concluído",
+  "optional": "Opcional",
+  "required": "Necessário para documentos",
+  "lastStep": "Tudo pronto",
+  "help": "Tudo aqui pode ser alterado depois, em Configurações.",
+  "loading": "Carregando",
+  "back": "Voltar",
+  "skip": "Pular por enquanto",
+  "continue": "Continuar",
+  "cancel": "Cancelar",
+  "stepDone": "Concluído",
+  "status": {
+    "done": "Concluído",
+    "skipped": "Pulado",
+    "todo": "A fazer"
+  },
+  "finishStep": "Concluir esta etapa",
+  "checklistTitle": "Depois que você entrar",
+  "requiredLeft": "Os dados da empresa e uma conta bancária são necessários antes que você possa emitir documentos.",
+  "open": "Abrir meu espaço de trabalho",
+  "steps": {
+    "company": {
+      "short": "Dados da empresa",
+      "title": "Sua empresa",
+      "body": "Os dados que todo documento imprime: razão social, endereço, os números de identificação que seu país exige e como o dinheiro e o tempo são contados.",
+      "needed": "Salve primeiro os dados de sua empresa."
+    },
+    "bank": {
+      "short": "Conta bancária",
+      "title": "Para onde os compradores pagam você",
+      "body": "A conta impressa em faturas proforma e faturas. Adicione uma por moeda em que você recebe.",
+      "needed": "Adicione primeiro uma conta bancária."
+    },
+    "team": {
+      "short": "Equipe",
+      "title": "Convide sua equipe",
+      "body": "Cada pessoa recebe um perfil que define o que ela pode ver e aprovar. Você pode fazer isto depois.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Importar dados",
+      "title": "Traga seus parceiros e produtos",
+      "body": "Envie as planilhas que você já mantém. As colunas são relacionadas para você; nada é criado até você confirmar.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-mail e WhatsApp",
+      "title": "Conecte onde os embarques acontecem",
+      "body": "Conecte seu e-mail e WhatsApp para que as mensagens caiam na operação certa. Nada é enviado sem sua aprovação.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Rotas comerciais",
+      "title": "O que você embarca, e para onde",
+      "body": "Seus principais produtos e destinos definem quais documentos cada embarque precisa e quais pacotes de país são ativados.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Pronto",
+      "title": "Você está pronto",
+      "body": "Aqui está o que foi configurado. O que foi pulado pode ser concluído em Configurações.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Inscrições"
+    }
+  },
+  "company": {
+    "title": "Dados da empresa",
+    "legalName": "Razão social",
+    "legalNameHelp": "Exatamente como cadastrada; impressa nos documentos.",
+    "name": "Nome pelo qual as pessoas conhecem você",
+    "tradeName": "Nome fantasia",
+    "howYouTrade": "Como você atua",
+    "roles": {
+      "exporter": "Exportador",
+      "importer": "Importador",
+      "trader": "Trading"
+    },
+    "address": "Endereço cadastrado",
+    "country": "País",
+    "line1": "Logradouro",
+    "city": "Cidade",
+    "postalCode": "CEP",
+    "moneyTime": "Dinheiro e tempo",
+    "baseCurrency": "Moeda base",
+    "fyStart": "O exercício fiscal começa em",
+    "timezone": "Fuso horário",
+    "badZone": "Escolha um fuso horário da lista.",
+    "save": "Salvar dados da empresa",
+    "saved": "Dados da empresa salvos",
+    "noPermission": "Proprietários e administradores preenchem os dados da empresa. Você pode consultar e continuar quando eles terminarem.",
+    "preview": "Como fica impresso",
+    "previewDoc": "Fatura proforma",
+    "previewFy": "Exercício {fy} · valores em {currency}",
+    "registrations": "Inscrições",
+    "registrationsMeta": "O que o pacote do país {country} exige. Os números são verificados enquanto você digita.",
+    "saveRegistrations": "Salvar inscrições"
+  },
+  "bank": {
+    "added": "{count, plural, one {# conta adicionada} other {# contas adicionadas}}",
+    "default": "Padrão",
+    "another": "Adicionar outra moeda",
+    "formTitle": "Conta bancária",
+    "formMeta": "A primeira conta em uma moeda se torna a padrão automaticamente.",
+    "save": "Adicionar conta bancária",
+    "saved": "Conta bancária adicionada",
+    "noPermission": "Financeiro ou o proprietário adiciona contas bancárias. Compartilhe esta etapa com eles: eles podem abrir Configurar espaço de trabalho no menu."
+  },
+  "team": {
+    "invite": "Convidar pessoas",
+    "inviteMeta": "Cole os endereços e escolha um perfil para eles.",
+    "already": "{count, plural, one {# pessoa} other {# pessoas}} até agora",
+    "invited": "Convidado",
+    "noPermission": "Proprietários e administradores convidam pessoas."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Parceiros",
+      "products": "Produtos",
+      "contacts": "Contatos"
+    },
+    "kindHelp": {
+      "parties": "Compradores, fornecedores, agente de carga e bancos.",
+      "products": "SKUs com códigos HS, unidades e origem.",
+      "contacts": "Pessoas de seus parceiros, com e-mail e telefone."
+    },
+    "start": "Iniciar importação",
+    "planned": "Em breve: {list}.",
+    "help": "Precisa de ajuda? Nossa equipe pode importar seus dados para você.",
+    "done": "Importado até agora",
+    "plannedKinds": {
+      "price_lists": "tabelas de preços",
+      "open_orders": "pedidos em aberto",
+      "open_shipments": "embarques em aberto",
+      "open_invoices": "faturas em aberto",
+      "open_realisation_entries": "lançamentos de ingresso de divisas em aberto",
+      "open_lcs": "cartas de crédito em aberto"
+    }
+  },
+  "connect": {
+    "note": "Cada pessoa pode conectar sua própria caixa de e-mail depois, em Configurações. Usa o Tally?",
+    "tally": "Configurar a ponte Tally",
+    "noPermission": "Proprietários e administradores conectam serviços."
+  },
+  "lanes": {
+    "suggested": "Sugerido pela IA",
+    "suggestedBody": "A partir dos embarques que você importou. Altere o que estiver errado.",
+    "product": "Produto",
+    "hs": "Capítulo HS",
+    "destination": "Destino",
+    "incoterm": "Incoterm",
+    "mode": "Transporte",
+    "remove": "Remover rota {n}",
+    "add": "Adicionar rota",
+    "save": "Salvar rotas",
+    "saveWithPacks": "{count, plural, one {Salvar rotas e ativar # pacote de país} other {Salvar rotas e ativar # pacotes de país}}",
+    "saved": "{count, plural, =0 {Rotas salvas} one {Rotas salvas; # pacote de país ativo} other {Rotas salvas; # pacotes de país ativos}}",
+    "packs": "Pacotes de país que estas rotas exigem:",
+    "categories": {
+      "chemicals": "Químicos",
+      "pharma": "Farmacêutico",
+      "textiles": "Têxteis",
+      "agri": "Agro",
+      "food": "Alimentos",
+      "engineering": "Engenharia",
+      "ceramics": "Cerâmica",
+      "electronics": "Eletrônicos",
+      "other": "Outros"
+    },
+    "modes": {
+      "sea": "Marítimo",
+      "air": "Aéreo",
+      "road": "Rodoviário",
+      "rail": "Ferroviário"
+    },
+    "stages": {
+      "planning": "Planejamento",
+      "booking": "Reserva",
+      "docs": "Documentos",
+      "customs": "Alfândega",
+      "at_sea": "Em trânsito",
+      "arrived": "Chegou",
+      "payment": "Pagamento"
+    },
+    "errors": {
+      "hs": "De 2 a 8 dígitos.",
+      "destination": "Escolha para onde vai."
+    },
+    "previewTitle": "Documentos que esta rota exige",
+    "previewMeta": "De {from} para {to}",
+    "previewEmpty": "Escolha um destino",
+    "pickDestination": "Escolha um destino para ver os documentos.",
+    "previewFoot": "{count, plural, one {# documento} other {# documentos}} de {packs}",
+    "apply": "Ativar as regras destas rotas",
+    "applyWithPacks": "{count, plural, one {Instalar as regras e ativar # pacote de país} other {Instalar as regras e ativar # pacotes de país}}",
+    "applied": "{count, plural, =0 {Regras instaladas} one {Regras instaladas; # pacote de país ativo} other {Regras instaladas; # pacotes de país ativos}}",
+    "guide": "Estas rotas são um guia: mostram os documentos que cada uma exige. Elas ainda não são guardadas. As regras e os pacotes de país que elas ativam, sim."
+  },
+  "checklist": {
+    "title": "Primeiros passos",
+    "progress": "{done} de {total} concluídos",
+    "dismiss": "Ocultar a lista de verificação",
+    "resume": "Concluir a configuração",
+    "first_quote": "Envie sua primeira cotação",
+    "first_shipment": "Abra seu primeiro embarque",
+    "first_document": "Gere seu primeiro documento",
+    "invite_team": "Convide sua equipe",
+    "showAgain": "Mostrar a lista de primeiros passos na Página inicial",
+    "restored": "A lista de primeiros passos voltou para a Página inicial."
+  },
+  "requiredCompany": "Os dados de sua empresa são necessários antes que você possa emitir documentos.",
+  "missing": {
+    "company": {
+      "legal_name": "Adicione a razão social da empresa.",
+      "address": "Adicione o endereço cadastrado.",
+      "country": "Escolha o país da empresa.",
+      "currency": "Escolha a moeda base."
+    },
+    "registrations": "Adicione pelo menos uma inscrição (CNPJ, inscrição estadual, licença de exportação…).",
+    "bank": "Adicione a conta bancária em que os compradores pagam.",
+    "team": "Convide um colega.",
+    "data_import": "Importe ou adicione seus parceiros e produtos.",
+    "channels": "Conecte uma conta de e-mail ou WhatsApp.",
+    "trade_lanes": "Instale as regras de documentos para suas rotas comerciais."
+  },
+  "onboardingImport": {
+    "title": "Traga seus dados",
+    "entry": {
+      "title": "Traga seus documentos antigos",
+      "body": "Envie faturas antigas, listas de embalagem, listas do Excel ou uma exportação do Tally. Nós propomos seus compradores, fornecedores e produtos para você conferir.",
+      "open": "Começar"
+    },
+    "list": {
+      "intro": "Envie seus documentos antigos e confira o que encontramos antes de qualquer coisa ser adicionada.",
+      "start": "Iniciar uma importação",
+      "heading": "Suas importações",
+      "emptyTitle": "Nenhuma importação ainda",
+      "emptyBody": "Envie suas faturas antigas, listas ou uma exportação do Tally e nós propomos seus compradores, fornecedores e produtos",
+      "untitled": "Importação de {date}",
+      "filesRead": "{read} de {total} arquivos lidos",
+      "toReview": "{count} para conferir",
+      "created": "Iniciada {when}",
+      "more": "Mostrar mais"
+    },
+    "status": {
+      "reading": "Lendo arquivos",
+      "open": "Aberta",
+      "closed": "Concluída"
+    },
+    "noAccess": {
+      "title": "Sem acesso às importações",
+      "body": "Peça a alguém que possa editar os dados mestres"
+    },
+    "tabs": {
+      "label": "Seções da importação",
+      "files": "Arquivos",
+      "review": "Conferência"
+    },
+    "batch": {
+      "done": "Todas as importações",
+      "finish": "Concluir esta importação",
+      "finished": "Concluída",
+      "finishedNote": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
+      "finishWait": "Você poderá concluir quando a leitura terminar.",
+      "closeReading": "Alguns arquivos ainda estão sendo lidos. Conclua esta importação quando a leitura terminar.",
+      "closeChanged": "Esta importação mudou depois que você a abriu. Carregamos a versão mais recente; tente concluir de novo.",
+      "notFoundTitle": "Esta importação não existe",
+      "notFoundBody": "Ela pode ter sido removida, ou o link está incorreto."
+    },
+    "ai": {
+      "off": "A leitura de arquivos PDF e digitalizações está desativada por enquanto. Planilhas e exportações do Tally continuam funcionando; os arquivos PDF serão listados para você adicionar manualmente.",
+      "reason": {
+        "ai_off_for_deployment": "A leitura por IA ainda não foi ativada no EximFlow.",
+        "feature_off_for_deployment": "A leitura de documentos antigos ainda não foi ativada no EximFlow.",
+        "ai_off_for_workspace": "A IA está desativada no seu espaço de trabalho.",
+        "feature_off_for_workspace": "A leitura de documentos antigos está desativada no seu espaço de trabalho.",
+        "allowance_exhausted": "A cota de leitura por IA acabou."
+      }
+    },
+    "upload": {
+      "title": "Solte aqui seus arquivos antigos ou escolha arquivos",
+      "hint": "PDF, imagens, Excel, CSV ou uma exportação XML do Tally. Até 200 arquivos por importação.",
+      "progress": "Enviando {sent} de {total} arquivos",
+      "added": "{count, plural, one {# arquivo adicionado} other {# arquivos adicionados}}",
+      "skipped": "{name} não foi adicionado: {reason}",
+      "notSent": "{count, plural, one {# arquivo não foi enviado.} other {# arquivos não foram enviados.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Uma importação aceita no máximo {limit} arquivos.",
+        "onboarding_import_closed": "Esta importação foi concluída. Inicie uma nova para adicionar mais arquivos.",
+        "no_files": "Escolha pelo menos um arquivo para enviar.",
+        "onboarding_import_too_many_files_in_request": "Envie no máximo {limit} arquivos por vez."
+      }
+    },
+    "files": {
+      "heading": "Arquivos",
+      "emptyTitle": "Nenhum arquivo ainda",
+      "emptyBody": "Solte seus documentos antigos acima e começaremos a lê-los.",
+      "pages": "{count, plural, one {# página} other {# páginas}}"
+    },
+    "file": {
+      "status": {
+        "queued": "Na fila",
+        "reading": "Lendo…",
+        "read": "Lido",
+        "readCount": "Lido · {count, plural, one {# registro} other {# registros}}",
+        "needs_manual": "Adicionar manualmente",
+        "failed": "Falhou"
+      },
+      "needsManualHint": "Adicione manualmente ou envie uma planilha.",
+      "mapColumns": "Mapear colunas",
+      "openWizard": "Abrir o assistente de importação",
+      "open": "Abrir arquivo",
+      "notKept": "Este arquivo não foi guardado",
+      "openNamed": "Abrir o arquivo {name}",
+      "mapColumnsNamed": "Mapear colunas de {name}",
+      "openWizardNamed": "Abrir o assistente de importação para {name}"
+    },
+    "reason": {
+      "ai_off": "A leitura de arquivos PDF está desativada: adicione manualmente",
+      "budget_reached": "A cota de leitura desta importação acabou; adicione o restante manualmente ou inicie uma nova importação",
+      "no_text": "Nenhum texto foi encontrado neste arquivo",
+      "render_failed": "Este arquivo não pôde ser aberto para leitura",
+      "too_large": "Este arquivo é grande demais para ser lido",
+      "too_many_pages": "Este arquivo tem páginas demais para ser lido",
+      "unsupported_type": "Este tipo de arquivo não pode ser lido. Envie PDF, imagens, Excel, CSV ou uma exportação XML do Tally.",
+      "virus_found": "Este arquivo foi bloqueado pela verificação de vírus e não foi guardado",
+      "empty": "Este arquivo está vazio",
+      "spreadsheet_kind_unclear": "Não conseguimos saber o que esta planilha lista. Abra o assistente de importação e escolha.",
+      "spreadsheet_unreadable": "Esta planilha não pôde ser lida",
+      "tally_unreadable": "Esta exportação do Tally não pôde ser lida",
+      "read_failed": "A leitura deste arquivo falhou. Tente enviá-lo de novo.",
+      "not_supported_yet": "A leitura deste tipo de arquivo ainda não está disponível",
+      "unknown": "Este arquivo não pôde ser lido"
+    },
+    "review": {
+      "reading": "Os novos registros aparecem aqui conforme cada arquivo é lido.",
+      "line": "{kind}: {count} para conferir",
+      "kind": {
+        "party": "Parceiros",
+        "product": "Produtos",
+        "company_registration": "Inscrições",
+        "company_bank_account": "Contas bancárias",
+        "numbering_series": "Séries de numeração"
+      },
+      "filter": {
+        "label": "Filtros",
+        "status": "Situação",
+        "errors": "Com erros",
+        "duplicates": "Possíveis duplicados"
+      },
+      "status": {
+        "proposed": "A revisar",
+        "all": "Todos",
+        "created": "Criado",
+        "linked": "Vinculado",
+        "rejected": "Rejeitado"
+      },
+      "kindsLabel": "Tipos de registros",
+      "listLabel": "Registros propostos",
+      "untitled": "Registro sem nome",
+      "seen": "{count, plural, one {Visto em # arquivo} other {Visto em # arquivos}}",
+      "source": {
+        "tally": "Da sua exportação do Tally",
+        "rules": "Lido do texto do documento"
+      },
+      "errorsCount": "{count, plural, one {# erro} other {# erros}}",
+      "warningsCount": "{count, plural, one {# aviso} other {# avisos}}",
+      "duplicate": "Possível duplicado",
+      "alreadyHave": "Já está no EximFlow: {label}",
+      "openRecord": "Abrir registro",
+      "emptyDone": "Não há mais nada para revisar",
+      "emptyReading": "Nada proposto ainda: os arquivos ainda estão sendo lidos",
+      "emptyFiltered": "Nenhum registro corresponde a esses filtros",
+      "loading": "Carregando registros propostos",
+      "action": {
+        "review": "Revisar",
+        "accept": "Aceitar",
+        "reject": "Rejeitar",
+        "linkExisting": "Vincular ao existente",
+        "addNew": "Adicionar como novo",
+        "save": "Salvar alterações",
+        "saved": "Alterações salvas"
+      },
+      "named": {
+        "review": "Revisar {name}",
+        "accept": "Aceitar {name}",
+        "reject": "Rejeitar {name}",
+        "link": "Vincular {name} ao registro existente",
+        "addNew": "Adicionar {name} como novo",
+        "select": "Selecionar {name}"
+      },
+      "saveFirst": "Salve suas alterações primeiro",
+      "edited": "Editado",
+      "issue": {
+        "from_document_terms": "Sugerido a partir das condições dos seus documentos",
+        "sku_generated": "Sugestão: nenhum SKU foi encontrado, então um foi gerado",
+        "hs_not_in_home_schedule": "Este código HS não está na tarifa do seu país",
+        "registration_invalid": "Este número de inscrição não parece correto",
+        "registration_valid_to_required": "Adicione a data de validade",
+        "required": "Este campo é obrigatório"
+      },
+      "sheet": {
+        "details": "Detalhes",
+        "evidence": "De onde veio",
+        "noEvidence": "Nenhuma citação foi salva para este registro.",
+        "evidencePage": "{file} · página {page}",
+        "openFile": "Abrir arquivo",
+        "fixes": "Corrija antes de aceitar",
+        "masked": "Oculto para o seu perfil"
+      },
+      "needs": {
+        "company_bank_account": "Aceitar contas bancárias exige acesso ao financeiro",
+        "company_registration": "Aceitar inscrições exige acesso às configurações",
+        "numbering_series": "Aceitar séries de numeração exige acesso às configurações"
+      },
+      "bulk": {
+        "label": "Ações em lote",
+        "selected": "{count, plural, one {# selecionado} other {# selecionados}}",
+        "accept": "Aceitar selecionados",
+        "reject": "Rejeitar selecionados",
+        "selectAll": "Selecionar tudo nesta página",
+        "clear": "Limpar seleção",
+        "limit": "Até 200 por vez",
+        "summaryAccept": "{created} criados · {linked} vinculados · {failed} a corrigir",
+        "summaryReject": "{rejected} rejeitados · {failed} a corrigir"
+      },
+      "errors": {
+        "proposal_decided": "Alguém já decidiu este registro",
+        "onboarding_import_closed": "Esta importação foi concluída",
+        "field_unknown": "Este campo não pode ser definido aqui",
+        "value_too_long": "Use menos de 2.000 caracteres",
+        "proposal_invalid": "{count, plural, one {Corrija # campo antes de aceitar} other {Corrija # campos antes de aceitar}}",
+        "changed": "Alterado por outra pessoa: recarregue",
+        "reload": "Recarregar",
+        "duplicate_not_found": "O registro existente não está mais disponível. Adicione este como novo ou rejeite-o."
+      },
+      "fields": {
+        "legal_name": "Razão social",
+        "display_name": "Nome de exibição",
+        "roles": "Funções",
+        "country": "País",
+        "tax_id": "ID fiscal",
+        "email": "E-mail",
+        "website": "Site",
+        "phone": "Telefone",
+        "whatsapp": "WhatsApp",
+        "contact_name": "Pessoa de contato",
+        "address_line1": "Endereço, linha 1",
+        "address_line2": "Endereço, linha 2",
+        "city": "Cidade",
+        "region": "Estado ou região",
+        "postal_code": "CEP",
+        "default_currency": "Moeda padrão",
+        "payment_terms_days": "Prazo de pagamento (dias)",
+        "default_incoterm": "Incoterm padrão",
+        "default_incoterm_place": "Local do Incoterm",
+        "notes": "Observações",
+        "sku": "Código SKU",
+        "name": "Nome",
+        "description": "Descrição",
+        "hs_code": "Código HS",
+        "unit": "Unidade",
+        "origin_country": "País de origem",
+        "default_packing": "Embalagem padrão",
+        "net_weight_per_unit": "Peso líquido por unidade",
+        "weight_unit": "Unidade de peso",
+        "type_code": "Tipo de inscrição",
+        "number": "Número",
+        "issuer": "Emitido por",
+        "valid_to": "Válido até",
+        "label": "Rótulo da conta",
+        "currency": "Moeda",
+        "account_holder": "Titular da conta",
+        "bank_name": "Nome do banco",
+        "bank_address": "Endereço do banco",
+        "account_number": "Número da conta",
+        "iban": "IBAN",
+        "swift_bic": "Código SWIFT/BIC",
+        "routing_code": "Código de roteamento",
+        "routing_type": "Tipo de código de roteamento",
+        "ad_code": "Código AD",
+        "key": "Série",
+        "template": "Formato do número",
+        "reset": "Reinicia",
+        "next_value": "Próximo número"
+      },
+      "alreadyHaveShort": "Já está no EximFlow"
+    }
+  }
+}

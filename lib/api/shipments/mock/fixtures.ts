@@ -18,6 +18,7 @@ import type {
   CustomsDeclaration,
   CustomsJob,
   ExceptionKind,
+  FreeTime,
   FreightQuote,
   Incentive,
   InlandTrip,
@@ -72,6 +73,7 @@ export const PORTS: Record<string, MockPort> = Object.fromEntries(
     port("INMAA", "Chennai", 13.1, 80.3, "Asia/Kolkata"),
     port("INBOM", "Mumbai Airport", 19.09, 72.87, "Asia/Kolkata"),
     port("DEHAM", "Hamburg", 53.55, 10.0, "Europe/Berlin"),
+    port("EGALY", "Alexandria", 31.2, 29.92, "Africa/Cairo"),
     port("NLRTM", "Rotterdam", 51.9, 4.1, "Europe/Amsterdam"),
     port("KRPUS", "Busan", 35.1, 129.0, "Asia/Seoul"),
     port("AEJEA", "Jebel Ali", 25.0, 55.06, "Asia/Dubai"),
@@ -255,7 +257,7 @@ const SPECS: Spec[] = [
   { n: 18, ref: "IMP-0052", party: "ningbo", dir: "import", pol: "CNNGB", pod: "INNSA", incoterm: "FOB", place: "Ningbo", pay: "lc_usance", days: 90, currency: "USD", etd: -10, transit: 18, progress: "sailed", lines: [["bottles", 220, "0.048"]], owner: "demo_purchasing", forwarder: "gulf-cargo", cha: "mundra-cha", vessel: ["East China Pearl", "1102S", "9792233"] },
   { n: 19, ref: "IMP-0049", party: "krakow", dir: "import", pol: "PLGDN", pod: "INNSA", incoterm: "CFR", place: "Nhava Sheva", pay: "advance", currency: "EUR", etd: -30, transit: 27, progress: "arrived", lines: [["solvent", 20, "1.38"]], owner: "demo_purchasing", cha: "mundra-cha", vessel: ["Vistula Bay", "0904E", "9677045"] },
   { n: 20, ref: "EXP-0436", party: "valencia", fcl: false, pol: "INMUN", pod: "ESVLC", incoterm: "DAP", place: "Castellón", pay: "dp", currency: "EUR", etd: 24, transit: 23, progress: "planning", lines: [["sensors", 30, "42.00"]], owner: "demo_ops", cha: "mundra-cha" },
-  { n: 21, ref: "EXP-0429", party: "osaka", pol: "INMAA", pod: "JPUKB", incoterm: "FOB", place: "Chennai", pay: "lc_sight", currency: "JPY", etd: 9, transit: 16, progress: "booked", lines: [["castings", 12, "13200"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Seto Harmony", "044E", "9730018"] },
+  { n: 21, ref: "EXP-0429", party: "osaka", pol: "INMAA", pod: "EGALY", incoterm: "FOB", place: "Chennai", pay: "lc_sight", currency: "JPY", etd: 9, transit: 16, progress: "booked", lines: [["castings", 12, "13200"]], owner: "demo_ops2", cha: "mundra-cha", vessel: ["Seto Harmony", "044E", "9730018"] },
 ];
 
 /* ---------------- builders ---------------- */
@@ -289,6 +291,7 @@ function lineOf(spec: Spec, sid: string, i: number, [key, pkgs, price]: [string,
     value_amount: dec.roundMoney(dec.mul(qty, price), spec.currency),
     value_currency: spec.currency,
     marks_and_numbers: `${spec.ref}/${i + 1} · 1-${pkgs} · MADE IN ${spec.dir === "import" ? PARTIES[spec.party].country : "INDIA"}`,
+    tax_rate_pct: (spec.n + i) % 3 === 0 ? "18.0000" : (spec.n + i) % 3 === 1 ? "0.0000" : null,
   };
 }
 
@@ -468,6 +471,55 @@ function docSpecs(spec: Spec, dg: boolean, food: boolean): DocSpec[] {
   return out;
 }
 
+// BEGIN BM-117 destination requirements (references, registrations, statements)
+/** Demo destination rows for a shipment going to `country` (the rule packs would compute these on the server). */
+export function destinationRequirementsFor(country: string | null | undefined, dueAt: string): RequiredDocument[] {
+  const base = (over: Partial<RequiredDocument> & Pick<RequiredDocument, "document_type_code" | "name" | "requirement_kind" | "provider">): RequiredDocument => ({
+    level: "mandatory",
+    needed_by_stage: "docs",
+    blocks_customs: false,
+    status: "missing",
+    status_label: "Missing",
+    current_document_id: null,
+    lead_time_days: null,
+    due_at: dueAt,
+    overdue: false,
+    owner_user_id: null,
+    sources: [],
+    reasons: [],
+    notes: [],
+    note: null,
+    depends_on: [],
+    buyer_instructions: null,
+    added_manually: false,
+    waived_at: null,
+    waived_by: null,
+    waived_reason: null,
+    statement_documents: [],
+    holds_shipment: false,
+    ...over,
+  });
+  switch (country) {
+    case "EG":
+      return [
+        base({ document_type_code: "REF_ACID", name: "Advance Cargo Information (ACID) number", requirement_kind: "reference", provider: "buyer", reference_label: "ACID number", reference_pattern: "^\\d{19}$", blocks_stage: "docs", holds_shipment: true, sources: ["Egypt import rules (ACI)"], fact_status: "to_verify", fact_verify: "Egypt's ACI scheme applies to this goods category." }),
+      ];
+    case "US":
+      return [
+        base({ document_type_code: "REF_ISF", name: "ISF filing number", requirement_kind: "reference", provider: "broker", reference_label: "ISF number", reference_pattern: "^[A-Z0-9]{8,14}$", blocks_stage: "docs", holds_shipment: true, sources: ["US CBP (10+2)"] }),
+        base({ document_type_code: "STMT_ISPM15", name: "ISPM 15 wood packaging mark", requirement_kind: "statement", provider: "us", statement_text: "All wood packaging used in this shipment is treated and marked according to ISPM 15.", sources: ["ISPM 15"], fact_status: "verified" }),
+      ];
+    case "AE":
+      return [base({ document_type_code: "REG_IMPORT_LICENCE", name: "Importer licence", requirement_kind: "registration", provider: "buyer", registration_type: "importer_licence", sources: ["UAE import rules"], fact_status: "to_verify", fact_verify: "Confirm the buyer's licence category covers this commodity." })];
+    case "DE":
+    case "NL":
+      return [base({ document_type_code: "REG_CBAM", name: "CBAM authorised declarant", requirement_kind: "registration", provider: "buyer", registration_type: "cbam_declarant", status: "approved", status_label: "Approved", sources: ["EU CBAM"], fact_status: "to_verify", fact_verify: "CBAM covers iron and steel, aluminium, cement, fertilisers, hydrogen and electricity. Confirm these goods are in scope." })];
+    default:
+      return [];
+  }
+}
+// END BM-117
+
 function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { reqs: RequiredDocument[]; docs: ShipmentDocument[] } {
   if (spec.progress === "draft") return { reqs: [], docs: [] };
   const reqs: RequiredDocument[] = [];
@@ -502,10 +554,14 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
       waived_at: null,
       waived_by: null,
       waived_reason: null,
+      requirement_kind: "document",
+      statement_documents: [],
+      holds_shipment: false,
     });
     if (docId) {
       const issued = d.code === "BL" || d.code === "AWB" ? at(spec.etd, 6) : at(spec.etd, -5 * 24);
       docs.push({
+        signed: false,
         id: docId,
         lineage_id: uid(`lineage:${spec.n}:${d.code}`),
         shipment_id: id,
@@ -544,6 +600,8 @@ function requirementsOf(spec: Spec, id: string, dg: boolean, food: boolean): { r
       });
     }
   }
+  // BM-117: the destination's references, registrations and statements sit beside the documents.
+  if (spec.dir !== "import") reqs.push(...destinationRequirementsFor(PORTS[spec.pod]?.country ?? spec.pod.slice(0, 2), at(spec.etd, -72)));
   return { reqs, docs };
 }
 
@@ -631,6 +689,7 @@ function money(spec: Spec, id: string, value: string): { invoices: Invoice[]; re
       customs_declaration_id: uid(`sb:${spec.n}`),
       programme_code: "RODTEP",
       programme_name: "RoDTEP",
+      programme_kind: "incentive",
       pack_code: "IN",
       status: spec.incentive,
       status_label: { eligible: "Eligible", blocked: "Blocked", claimed: "Claimed", sanctioned: "Sanctioned", received: "Received", rejected: "Rejected", expired: "Expired" }[spec.incentive],
@@ -710,6 +769,7 @@ function customsJobOf(spec: Spec, id: string, decl: CustomsDeclaration[]): Custo
     broker_job_ref: `KCA/${spec.ref.slice(4)}/26`,
     charges: [{ description: "Customs clearance and documentation", amount: "8500.00", currency: "INR", tax_amount: "1530.00", invoice_ref: `KCA-INV-${spec.n}` }],
     charge_totals: [{ amount: "8500.00", currency: "INR", tax_amount: "1530.00" }],
+    costs_visible: true,
     checklist_status: reached(spec.progress, "gated_in") ? "approved" : "pending",
     checklists: [],
     declarations: decl.map((d) => ({ id: d.id, number: d.number, type_code: d.type_code, type_name: d.type_name ?? "", status: d.status, declaration_date: d.declaration_date, cleared_on: d.cleared_on, exited_on: d.exited_on })),
@@ -860,6 +920,58 @@ function trackingOf(spec: Spec, id: string, containers: Container[]): { subs: Tr
   return { subs: [sub], events: events.filter((e) => e.classifier !== "ACT" || Date.parse(e.event_at) <= Date.now()), positions };
 }
 
+/** One per-diem per shipment (the selected quote's rate in the backend); some shipments have none known. */
+const perDiemOf = (spec: Spec): FreeTime["per_diem"] => (spec.n % 2 === 1 ? { amount: "75.00", currency: "USD" } : null);
+const costOf = (perDiem: FreeTime["per_diem"], over: number): FreeTime["cost_so_far"] => (perDiem ? { amount: dec.mul(perDiem.amount, String(over)), currency: perDiem.currency } : null);
+
+/**
+ * Free-time clocks. Origin detention runs from empty pick-up while the cargo is being packed (cargo_ready) and stops
+ * once the box is gated in; the stopped origin clocks stay next to the destination clocks after arrival. Destination:
+ * one demurrage clock per container (the first expired, 3 days over) and, on shipment 3, an overlapping combined clock.
+ * days_left = last free day minus today (negative once expired); cost so far = per-diem x days over.
+ */
+function freeTimeOf(spec: Spec, containers: Container[]): FreeTime[] {
+  if (!containers.length || !reached(spec.progress, "cargo_ready")) return [];
+  const perDiem = perDiemOf(spec);
+  const out: FreeTime[] = [];
+  const stopped = reached(spec.progress, "gated_in");
+  containers.forEach((c, i) => {
+    const left = i === 0 ? 1 : 3;
+    out.push({
+      kind: "origin_detention",
+      container_number: c.container_number,
+      starts_at: iso(-5 * DAY),
+      expires_at: stopped ? iso(-HOUR) : iso(left * DAY),
+      last_free_day: stopped ? day(0) : day(left * DAY),
+      free_days: 4,
+      days_left: stopped ? 0 : left,
+      days_over: 0,
+      per_diem: perDiem,
+      cost_so_far: costOf(perDiem, 0),
+      running: !stopped,
+      stopped_at: stopped ? iso(-DAY) : null,
+    });
+  });
+  if (!reached(spec.progress, "arrived")) return out;
+  const delivered = reached(spec.progress, "delivered");
+  containers.forEach((c, i) => {
+    const expired = i === 0 && !delivered;
+    const left = expired ? -3 : Math.max(1, Math.ceil(spec.etd + spec.transit + 7));
+    const over = expired ? 3 : 0;
+    const base = {
+      container_number: c.container_number,
+      starts_at: at(spec.etd, spec.transit * 24 + 10),
+      per_diem: perDiem,
+      running: !delivered,
+      stopped_at: delivered ? at(spec.etd, spec.transit * 24 + 72) : null,
+    };
+    out.push({ ...base, kind: "demurrage", expires_at: iso(left * DAY), last_free_day: day(left * DAY), free_days: 7, days_left: left, days_over: over, cost_so_far: costOf(perDiem, over) });
+    if (spec.n === 3 && i === 0)
+      out.push({ ...base, kind: "combined", expires_at: iso(-2 * DAY), last_free_day: day(-2 * DAY), free_days: 9, days_left: -2, days_over: 2, cost_so_far: costOf(perDiem, 2) });
+  });
+  return out;
+}
+
 function exceptionOf(spec: Spec, id: string, value: string): ShipmentException[] {
   if (!spec.exception) return [];
   return [
@@ -929,6 +1041,11 @@ function exceptionOf(spec: Spec, id: string, value: string): ShipmentException[]
   ];
 }
 
+const PRE_CARRIAGE_END: Record<string, { pin: string; region: string; km: number }> = {
+  INMUN: { pin: "370421", region: "IN-GJ", km: 312 },
+  INNSA: { pin: "400707", region: "IN-MH", km: 48 },
+};
+
 function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] {
   if (!reached(spec.progress, "cargo_ready") || spec.dir === "import" || spec.mode === "air") return [];
   const delivered = reached(spec.progress, "gated_in");
@@ -937,6 +1054,10 @@ function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] 
       id: uid(`trip:${spec.n}`),
       shipment_id: id,
       leg: "pre_carriage",
+      // The port of exit's PIN, state and the road distance, for the e-way bill file.
+      distance_km: PRE_CARRIAGE_END[spec.pol]?.km ?? null,
+      to_postal_code: PRE_CARRIAGE_END[spec.pol]?.pin ?? null,
+      to_region: PRE_CARRIAGE_END[spec.pol]?.region ?? null,
       transporter_party_id: partyId("mundra-cha"),
       transporter_name: PARTIES["mundra-cha"].name,
       vehicle_number: `MH 04 KT ${4100 + spec.n}`,
@@ -960,6 +1081,8 @@ function tripsOf(spec: Spec, id: string, containers: Container[]): InlandTrip[] 
   ];
 }
 
+const COST_CATEGORY_LABELS = { product_cost: "Product cost", freight: "Freight", customs_broker: "Customs broker", transport: "Transport", inspection: "Inspection", bank_charges: "Bank charges", insurance: "Insurance", port: "Port charges", other: "Other" } as const;
+
 function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   if (spec.progress === "draft" || !lines.length) return [];
   const sea = spec.mode !== "air";
@@ -967,6 +1090,8 @@ function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   const mk = (i: number, category: ShipmentCost["category"], description: string, costed: [string, string] | null, act: [string, string] | null, party: string | null, rate: string | null): ShipmentCost => ({
     id: uid(`cost:${spec.n}:${i}`),
     category,
+    category_label: COST_CATEGORY_LABELS[category as keyof typeof COST_CATEGORY_LABELS] ?? category,
+    vendor_bill_id: null,
     description,
     costed: costed ? { amount: costed[0], currency: costed[1] } : null,
     actual: actual && act ? { amount: act[0], currency: act[1] } : null,
@@ -976,9 +1101,9 @@ function costsOf(spec: Spec, lines: ShipmentLine[]): ShipmentCost[] {
   });
   return [
     mk(1, "freight", sea ? "Ocean freight and surcharges" : "Air freight", ["1850.00", "USD"], ["1985.00", "USD"], spec.forwarder ? PARTIES[spec.forwarder].name : PARTIES["oceanic-line"].name, "83.33"),
-    mk(2, "origin_charges", "Terminal handling and documentation", ["18500.00", "INR"], ["19240.00", "INR"], PARTIES["oceanic-line"].name, null),
+    mk(2, "port", "Terminal handling and documentation", ["18500.00", "INR"], ["19240.00", "INR"], PARTIES["oceanic-line"].name, null),
     mk(3, "customs_broker", "Customs clearance", ["8500.00", "INR"], ["8500.00", "INR"], PARTIES["mundra-cha"].name, null),
-    mk(4, "inland_transport", "Warehouse to port", ["14000.00", "INR"], ["15600.00", "INR"], PARTIES["mundra-cha"].name, null),
+    mk(4, "transport", "Warehouse to port", ["14000.00", "INR"], ["15600.00", "INR"], PARTIES["mundra-cha"].name, null),
     ...(spec.incoterm === "CIF" || spec.incoterm === "CIP" ? [mk(5, "insurance" as const, "Marine cargo insurance", ["210.00", "USD"], ["210.00", "USD"], PARTIES["lloyd-insure"].name, "83.33")] : []),
   ];
 }
@@ -1062,6 +1187,7 @@ function build(spec: Spec): Built {
     ref: spec.ref,
     customer_id: partyId(spec.party),
     trade_direction: exp ? "export" : "import",
+    trade_flow: "direct",
     mode: spec.mode ?? "sea",
     is_fcl: spec.fcl ?? true,
     origin_country: exp ? "IN" : p.country,
@@ -1128,9 +1254,7 @@ function build(spec: Spec): Built {
     subscriptions: tracking.subs,
     tracking_events: tracking.events,
     positions: tracking.positions,
-    free_time: reached(spec.progress, "arrived") && containers.length
-      ? containers.map((c) => ({ kind: "demurrage" as const, container_number: c.container_number, starts_at: at(spec.etd, spec.transit * 24 + 10), expires_at: at(spec.etd, spec.transit * 24 + 10 + 7 * 24), last_free_day: day((spec.etd + spec.transit + 7) * DAY), days_left: Math.max(0, Math.ceil(spec.etd + spec.transit + 7)), running: !reached(spec.progress, "delivered"), stopped_at: reached(spec.progress, "delivered") ? at(spec.etd, spec.transit * 24 + 72) : null }))
-      : [],
+    free_time: freeTimeOf(spec, containers),
     trips: tripsOf(spec, id, containers),
     costs: costsOf(spec, lines),
     flags: {

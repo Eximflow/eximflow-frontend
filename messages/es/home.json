@@ -142,7 +142,9 @@
       "people": "Personas",
       "shipments": "Embarques",
       "week": "Últimos 7 días"
-    }
+    },
+    "tabsLabel": "Vistas de actividad",
+    "tabFeed": "Todo"
   },
   "notifications": {
     "title": "Notificaciones",
@@ -203,5 +205,340 @@
     "held": "Se retuvo un mensaje sospechoso para que lo revises",
     "reminder": "Recordatorio: {title}",
     "promiseLate": "Un compromiso de una conversación está atrasado; hay un seguimiento redactado"
+  },
+  "myCalls": {
+    "tab": "Mis llamadas y reuniones",
+    "meta": "Llamadas y reuniones que registraste, en todos los registros.",
+    "kind": "Tipo",
+    "allKinds": "Todos los tipos",
+    "from": "Desde",
+    "to": "Hasta",
+    "clear": "Borrar filtros",
+    "empty": "No hay llamadas ni reuniones registradas",
+    "emptyBody": "Las llamadas y reuniones que registres en un registro aparecen aquí.",
+    "utcHint": "Día UTC"
+  },
+  "owner": {
+    "title": "Panel del propietario",
+    "loading": "Cargando el panel del propietario",
+    "period": {
+      "label": "Periodo",
+      "month": "Mes",
+      "quarter": "Trimestre",
+      "year": "Año"
+    },
+    "errors": {
+      "needs": "Necesitas {first} o {second} para ver esta página."
+    },
+    "figure": {
+      "converted": "≈ {amount} a los tipos de cambio registrados",
+      "notConverted": "Sin convertir: no hay tipo de cambio para {currencies}",
+      "none": "Ninguno"
+    },
+    "turnover": {
+      "title": "Facturación de exportación",
+      "fiscalYear": "Ejercicio fiscal desde el {date}",
+      "empty": {
+        "month": "No hay facturas de exportación este mes",
+        "quarter": "No hay facturas de exportación este trimestre",
+        "year": "No hay facturas de exportación en este ejercicio financiero",
+        "fiscalYear": "No hay facturas de exportación en este ejercicio fiscal"
+      }
+    },
+    "buyers": {
+      "title": "Principales compradores",
+      "empty": "No hay facturas de exportación en este ejercicio fiscal",
+      "share": "{pct} % de la facturación"
+    },
+    "incentives": {
+      "title": "Incentivos pendientes",
+      "view": "Ver incentivos",
+      "empty": "No hay incentivos pendientes",
+      "claims": "{count, plural, one {# solicitud} other {# solicitudes}}"
+    },
+    "pipeline": {
+      "title": "Embudo"
+    },
+    "attention": {
+      "title": "Requiere atención",
+      "none": "Nada requiere atención",
+      "critical": "{count} crítico(s)",
+      "warning": "{count} aviso(s)",
+      "info": "{count} informativo(s)",
+      "assigned": "{count} asignado(s) a ti",
+      "view": "Ver alertas"
+    },
+    "orderBook": {
+      "title": "Cartera de pedidos",
+      "view": "Pedidos de venta",
+      "empty": "No hay pedidos abiertos",
+      "open": "{count, plural, one {# pedido abierto} other {# pedidos abiertos}}",
+      "delayed": "{count} con retraso",
+      "unpriced": "{count} sin precio",
+      "value": "Valor de los pedidos",
+      "invoiced": "Facturado",
+      "balance": "Pendiente de facturar"
+    },
+    "cash": {
+      "title": "Caja",
+      "view": "Cobros",
+      "empty": "No hay movimientos de caja en este periodo",
+      "received": "Cobrado",
+      "expected": "Previsto en los próximos 30 días",
+      "advances": "Anticipos retenidos",
+      "unmatched": "Cobros sin conciliar"
+    },
+    "overdue": {
+      "title": "Vencidas",
+      "view": "Facturas",
+      "empty": "No hay facturas vencidas",
+      "count": "{count, plural, one {# factura vencida} other {# facturas vencidas}}",
+      "invoices": "{count, plural, one {# factura} other {# facturas}}"
+    },
+    "proceeds": {
+      "title": "Plazos de cobro de exportaciones",
+      "view": "Realización",
+      "empty": "No hay plazos de cobro en los próximos {days} días",
+      "passed": "{count} con el plazo vencido",
+      "near": "{count} por vencer",
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "left": "{count, plural, =0 {hoy} one {en # día} other {en # días}}"
+    },
+    "atRisk": {
+      "title": "Embarques en riesgo",
+      "view": "Embarques",
+      "empty": "No hay embarques en riesgo",
+      "blocking": "{count} bloqueante(s)",
+      "watch": "{count} en vigilancia"
+    },
+    "approvals": {
+      "title": "Aprobaciones pendientes",
+      "view": "Revisar",
+      "empty": "No hay aprobaciones pendientes",
+      "count": "{count, plural, one {# aprobación} other {# aprobaciones}}",
+      "overDay": "{count} esperan más de un día"
+    },
+    "rates": {
+      "title": "Tipos de cambio usados",
+      "line": "{currency} {rate} (a {date}, {basis})",
+      "none": "No hizo falta convertir; todos los importes están en {base}.",
+      "missing": "No hay tipo de cambio registrado para {currencies}: esos importes no se convierten."
+    },
+    "profit": {
+      "title": "Beneficio por embarque",
+      "loading": "Cargando el beneficio por embarque",
+      "revenue": "Ingresos",
+      "margin": "Margen real",
+      "marginPct": "Margen %",
+      "counts": "{shipments, plural, one {# embarque} other {# embarques}} · {provisional} provisionales",
+      "provisional": "Provisional",
+      "best": "Mejores embarques",
+      "worst": "Peores embarques",
+      "hiddenList": "Los importes de los embarques están ocultos para tu rol",
+      "excluded": "{count} excluidos (aún sin ingresos o falta un tipo de cambio)",
+      "truncated": "Se muestran los 200 embarques más recientes",
+      "shipments": "{shipments, plural, one {# embarque} other {# embarques}}",
+      "empty": {
+        "month": "Ningún embarque facturado este mes",
+        "quarter": "Ningún embarque facturado este trimestre",
+        "year": "Ningún embarque facturado este ejercicio"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "Dinero en riesgo",
+    "loading": "Cargando el dinero en riesgo",
+    "total": "Total en riesgo",
+    "totalSelected": "Total de los tipos seleccionados",
+    "recovered": "Recuperado desde el {date}",
+    "recoveredSelected": "Recuperado desde el {date} (tipos seleccionados)",
+    "recoveredCard": "Recuperado este año",
+    "asOf": "A fecha de {date}",
+    "lastChecked": "Última comprobación {when}",
+    "items": "{count, plural, one {# partida} other {# partidas}}",
+    "seeAll": "Ver todo",
+    "checkAgain": "Comprobar de nuevo",
+    "checking": "Comprobando…",
+    "checked": "Comprobado de nuevo",
+    "kindsLabel": "Filtrar por tipo",
+    "kindsAll": "Todos",
+    "nothingTitle": "Nada en riesgo por ahora",
+    "nothingBody": "Última comprobación {when}.",
+    "nothingKindTitle": "Nada de este tipo",
+    "nothingKindClear": "Mostrar todos los tipos",
+    "due": {
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "today": "Vence hoy",
+      "upcoming": "{count, plural, one {En # día} other {En # días}}"
+    },
+    "firstFlagged": "Detectado por primera vez el {date}",
+    "next": "Siguiente paso: {action}",
+    "notConverted": "Sin convertir",
+    "alreadyCounted": "Ya incluido arriba",
+    "openCountdown": "Abrir la cuenta atrás",
+    "record": "Abrir el registro",
+    "truncated": "Se muestran las {shown} partidas más grandes de {count}",
+    "listLabel": "Partidas en riesgo",
+    "ai": {
+      "orderLabel": "Orden",
+      "orderDefault": "Mayor importe primero",
+      "orderAi": "Más importante primero",
+      "rankedBy": "Ordenado por la IA {when}",
+      "suggestedBy": "Sugerido por IA",
+      "fromTemplate": "Redactado a partir de una plantilla",
+      "draftNext": "Redactar siguiente paso",
+      "draftTitle": "Redactar el siguiente paso",
+      "draftDescription": "EximFlow escribe el mensaje. Queda en Aprobaciones y no se envía nada hasta que alguien lo apruebe.",
+      "recipient": "Destinatario",
+      "recipientPlaceholder": "Elige a quién va dirigido",
+      "channel": "Canal",
+      "channelEmail": "Correo electrónico",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Contacto",
+      "contactAny": "Primer contacto con este canal",
+      "note": "Nota para el mensaje",
+      "noteCount": "{count} de {max} caracteres",
+      "submit": "Redactar para aprobación",
+      "cancel": "Cancelar",
+      "drafted": "Borrador en espera en Aprobaciones",
+      "openApprovals": "Abrir",
+      "noContact": "Esta parte no tiene un contacto de {channel}",
+      "noContactAddress": "Este contacto no tiene dirección de {channel}",
+      "partyUnavailable": "Esta parte no se puede usar para un borrador. Elige otra.",
+      "noLongerAtRisk": "Este elemento ya no está en riesgo",
+      "noPermission": "Necesitas permiso para editar registros financieros para redactar el siguiente paso.",
+      "failed": "No se pudo crear el borrador. Inténtalo de nuevo."
+    }
+  },
+  "owedByGovernment": {
+    "title": "Lo que debe el Gobierno",
+    "loading": "Cargando lo que debe el Gobierno",
+    "viewLabel": "Vista",
+    "viewAll": "Todo el dinero en riesgo",
+    "viewGovernment": "Lo que debe el Gobierno",
+    "total": "Total adeudado",
+    "totalSelected": "Total de los grupos seleccionados",
+    "listLabel": "Partidas que debe el Gobierno",
+    "groupsLabel": "Filtrar por grupo",
+    "groupsAll": "Todos",
+    "oldestDays": "{count, plural, =0 {Más antigua: desde hoy} one {Más antigua: # día} other {Más antigua: # días}}",
+    "items": "{count, plural, one {# partida} other {# partidas}}",
+    "asOf": "A fecha de {date}",
+    "waiting": "{count, plural, =0 {Esperando desde hoy} one {Esperando # día} other {Esperando # días}}",
+    "since": "Desde el {date}",
+    "status": "Estado: {status}",
+    "next": "Siguiente paso: {action}",
+    "truncated": "Se muestran las {shown} partidas más antiguas",
+    "nothingTitle": "El Gobierno no debe nada por ahora",
+    "nothingBody": "Última comprobación {when}.",
+    "nothingGroupTitle": "Nada en este grupo",
+    "nothingGroupClear": "Mostrar todos los grupos",
+    "seeAll": "Ver todo",
+    "cardNothing": "Nada pendiente por ahora",
+    "cardOldest": "Más antigua: {group}",
+    "cardWaiting": "{count, plural, =0 {esperando desde hoy} one {esperando # día} other {esperando # días}}"
+  },
+  "alerts": {
+    "title": "Alertas",
+    "loading": "Cargando alertas",
+    "listLabel": "Alertas que requieren atención",
+    "counts": {
+      "label": "Número de alertas",
+      "critical": "{count} críticas",
+      "warning": "{count} de aviso",
+      "info": "{count} informativas",
+      "assignedToYou": "{count} asignadas a ti",
+      "snoozed": "{count} pospuestas"
+    },
+    "filters": {
+      "open": "Filtros",
+      "title": "Filtrar alertas",
+      "kind": "Tipo",
+      "kindAll": "Todos los tipos",
+      "severity": "Gravedad",
+      "severityAll": "Todas las gravedades",
+      "assignee": "Asignada a",
+      "anyone": "Cualquiera",
+      "me": "Yo",
+      "nobody": "Nadie",
+      "dueBefore": "Vence el o antes de",
+      "showSnoozed": "Mostrar pospuestas",
+      "clear": "Borrar filtros",
+      "show": "Mostrar alertas"
+    },
+    "severity": {
+      "critical": "Crítica",
+      "warning": "Aviso",
+      "info": "Información"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Plazo de cobro vencido",
+      "proceeds_deadline_near": "Plazo de cobro próximo",
+      "lot_expiring_unallocated": "Lote por caducar sin asignar",
+      "registration_expiring": "Registro por caducar",
+      "ebrc_missing": "Falta el certificado de realización",
+      "lc_shipment_date_near": "Fecha de embarque de la carta de crédito próxima",
+      "lc_presentation_closing": "Presentación de la carta de crédito a punto de cerrar",
+      "lc_amendment_pending": "Modificación de la carta de crédito pendiente",
+      "forward_cover_maturing": "Cobertura a plazo por vencer",
+      "incentive_not_credited": "Incentivo sin acreditar",
+      "quotation_below_margin_floor": "Cotización por debajo del margen mínimo",
+      "documents_incomplete": "Documentos incompletos",
+      "scrip_expiring": "Scrip por caducar",
+      "incentive_unclaimed": "Incentivo sin reclamar",
+      "proceeds_caution_risk": "Cobros pendientes cerca del límite del regulador"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "today": "Vence hoy",
+      "upcoming": "{count, plural, one {En # día} other {En # días}}"
+    },
+    "assignedTo": "Asignada a {name}",
+    "unassigned": "Sin asignar",
+    "snoozedUntil": "Pospuesta hasta {date}",
+    "record": "Abrir registro",
+    "cancel": "Cancelar",
+    "actions": {
+      "open": "Abrir",
+      "snooze": "Posponer",
+      "assign": "Asignar",
+      "more": "Más acciones"
+    },
+    "snooze": {
+      "day1": "1 día",
+      "days3": "3 días",
+      "week1": "1 semana",
+      "until": "Hasta…",
+      "untilTitle": "Posponer hasta",
+      "untilDate": "Día",
+      "untilHint": "La alerta vuelve ese día a las 9:00.",
+      "confirm": "Posponer",
+      "tooSoon": "Elige un día que esté al menos a una hora de distancia.",
+      "tooFar": "Elige un día dentro de los próximos 90 días.",
+      "invalid": "Elige un día.",
+      "done": "Pospuesta hasta {date}",
+      "undone": "Se deshizo el aplazamiento"
+    },
+    "assign": {
+      "title": "Asignar alerta",
+      "member": "Miembro",
+      "placeholder": "Elige un miembro",
+      "unassign": "Quitar asignación",
+      "confirm": "Asignar",
+      "done": "Asignada a {name}",
+      "cleared": "Alerta sin asignar"
+    },
+    "gone": "Esta alerta ya no se aplica",
+    "forbidden": "Tu rol no puede cambiar esta alerta.",
+    "empty": {
+      "title": "Nada requiere atención por ahora",
+      "filtered": "Ninguna alerta coincide con estos filtros"
+    },
+    "more": "Mostrar más",
+    "card": {
+      "title": "Alertas principales",
+      "viewAll": "Ver las {total}",
+      "loading": "Cargando alertas principales"
+    }
   }
 }

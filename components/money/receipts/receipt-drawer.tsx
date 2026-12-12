@@ -11,6 +11,11 @@ import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatDate, formatMoney } from "@/lib/format";
 import { Drawer, Amount, Meter, StatusPill, useMoneyAccess, useMoneyT } from "../shared";
+// --- #87 forward utilisations
+import { formatRate, type ReceiptForwardUtilisation } from "@/lib/api/payments";
+import { GainLoss } from "../forwards/gain-loss";
+// --- end #87
+import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
 
 export const receiptTone = (s: string) => (s === "allocated" ? "ok" : s === "partially_allocated" ? "warn" : "info");
@@ -99,6 +104,14 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
         ]}
       />
 
+      {/* --- #169 realised fx */}
+      <RealisedFxSummary by="payment" id={p.id} currency={p.currency} customerId={p.payer_party_id} from={p.value_date} to={p.value_date} />
+      {/* --- end #169 */}
+
+      {/* --- #87 forward utilisations */}
+      <ForwardUtilisations p={p} />
+      {/* --- end #87 */}
+
       <section aria-labelledby="rcpt-allocs">
         <h3 id="rcpt-allocs" className="eyebrow m-0 mb-2">
           {t("receipt.allocations")}
@@ -157,6 +170,45 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
     </div>
   );
 }
+
+// --- #87 forward utilisations
+/** FX-02 cover used against this receipt (hidden when there is none). */
+function ForwardUtilisations({ p }: { p: PaymentDetail }) {
+  const t = useMoneyT();
+  const rows = p.forward_utilisations ?? [];
+  if (rows.length === 0) return null;
+  return (
+    <section aria-labelledby="rcpt-forwards">
+      <h3 id="rcpt-forwards" className="eyebrow m-0 mb-2">
+        {t("receipt.forwardTitle")}
+      </h3>
+      <ul className="m-0 flex list-none flex-col divide-y divide-line-soft rounded-card border border-line-soft p-0">
+        {rows.map((u, i) => (
+          <ForwardUtilisationRow key={`${u.fx_contract_id}-${i}`} u={u} currency={p.currency} />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The gain or loss is in the utilisation's `quote` currency (the contract's). */
+function ForwardUtilisationRow({ u, currency }: { u: ReceiptForwardUtilisation; currency: string }) {
+  const t = useMoneyT();
+  const rate = `${currency}/${u.quote} ${formatRate(u.rate)}`;
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5">
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <RefChip value={u.ref} href={`/payments/forwards?id=${u.fx_contract_id}`} />
+        <span className="text-[12px] text-ink-4">{t("receipt.forwardAtRate", { rate })}</span>
+      </span>
+      <span className="flex flex-col items-end">
+        <Amount amount={u.amount} currency={currency} className="font-medium" />
+        <GainLoss amount={u.gain_loss} currency={u.quote} className="text-[12px]" />
+      </span>
+    </li>
+  );
+}
+// --- end #87
 
 function UndoDialog({ payment, allocation, onClose }: { payment: PaymentDetail; allocation: Allocation; onClose: () => void }) {
   const t = useMoneyT();

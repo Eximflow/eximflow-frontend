@@ -1,0 +1,6 @@
+{
+  "actions": { "save": "Save changes", "cancel": "Cancel" },
+  "count": { "items": "{count, plural, one {# item} other {# items}}" },
+  "greeting": "Hello {name}",
+  "suffix": ""
+}

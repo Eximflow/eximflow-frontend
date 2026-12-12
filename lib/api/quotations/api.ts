@@ -34,9 +34,13 @@ export type QuotationBoardQuery = BoardQuery<QuotationQuery>;
 export type PriceLookupQuery = NonNullable<OpInit<"lookup_price">["query"]>;
 export type OutboundMessage = OpResult<"send_message">;
 export type MessageChannel = "email" | "whatsapp";
+export type IncentiveRatesPreview = OpResult<"list_quotation_incentive_rates">;
+export type IncentiveLineRate = IncentiveRatesPreview["rates"][number];
 
 export interface WriteOptions {
   idempotencyKey?: string;
+  /** Quotation send: the queued message was called back after the quotation refused to be sent (the key's stored result is now stale). */
+  onMessageCalledBack?: () => void;
 }
 
 /** What QUO-01 "Send" sends: the buyer contacts, channel, wording and the quotation PDF. */
@@ -58,8 +62,6 @@ export interface SendResult {
   quotation: Quotation;
   /** The outbound message (scheduled with an undo window), null when only marked as sent. */
   message: OutboundMessage | null;
-  /** Set when the quotation was marked sent but the message could not be queued. */
-  messageError: unknown;
 }
 
 export interface QuotationsApi {
@@ -73,8 +75,9 @@ export interface QuotationsApi {
   /** `to: sent` (send) or `to: expired`; rejected/accepted/superseded go through their own actions. */
   transition(id: string, body: QuotationTransition, version?: number): Promise<Quotation>;
   /**
-   * QUO-02 "Approve & send": mark sent (the server checks pricing, validity, named place and the
-   * margin floor), then queue the message to the buyer. Nothing leaves without this person's send.
+   * QUO-02 "Approve & send": queue the message to the buyer, then mark sent (the server checks pricing, validity,
+   * named place and the margin floor). A refused message (409 `first_contact_unconfirmed` until
+   * `confirm_first_contact`) or a refused transition leaves the quotation as it was. Nothing leaves without this person's send.
    */
   send(id: string, version: number, message: SendMessageInput | null, opts?: WriteOptions): Promise<SendResult>;
   reject(id: string, body: QuotationReject, version?: number): Promise<Quotation>;
@@ -91,6 +94,8 @@ export interface QuotationsApi {
   costSheet(id: string): Promise<CostSheet>;
   /** Save the sheet (If-Match = the sheet's version), optionally applying its prices to a draft. */
   saveCostSheet(id: string, body: CostSheetPut, sheetVersion: number): Promise<CostSheet>;
+  /** QUO-03 pack rates per line (ADR 0138): what each incentive programme would give today, nothing is confirmed or stored. */
+  incentiveRates(id: string): Promise<IncentiveRatesPreview>;
   /** Stateless Incoterm ladder and reverse calculation (nothing stored). */
   calculate(body: CostingRequest): Promise<CostingResult>;
   /** Price to pre-fill a quotation line from the price lists. */

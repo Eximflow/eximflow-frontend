@@ -34,6 +34,8 @@ import {
 import { usePartySearch, useShipmentDocuments, useShipmentInfo } from "@/lib/api/customs/lookup";
 import type { Tone } from "@/lib/api/core/types";
 import { ChecklistReview } from "./checklist-review";
+import { CorrectionNoteButton } from "./correction-note-button";
+import { ShippingBillImport } from "./shipping-bill-import";
 import { formatMoney } from "@/lib/format";
 import { Panel, currencyChoices, errorCode, useBaseCurrency, useToday } from "./shared";
 
@@ -424,6 +426,7 @@ function ChecklistTab({ job, shipmentId, readOnly, onReview }: { job: CustomsJob
                     ))}
                   </ul>
                 )}
+                <CorrectionNoteButton shipmentId={shipmentId} checklist={c} isLatest={latest?.id === c.id} readOnly={readOnly} brokerId={job.broker_id} />
               </li>
             ))}
           </ol>
@@ -486,9 +489,12 @@ function DeclarationsTab({ job, shipmentId, canWrite }: { job: CustomsJob; shipm
       bodyClassName="px-0 py-0 md:px-0"
       actions={
         canWrite ? (
-          <ButtonLink size="sm" variant="secondary" href={`/customs?new=1&shipment=${shipmentId}`} icon={<IconPlus size={14} />}>
-            {t("register.new")}
-          </ButtonLink>
+          <div className="flex flex-wrap items-center gap-2">
+            <ShippingBillImport shipmentId={shipmentId} />
+            <ButtonLink size="sm" variant="secondary" href={`/customs?new=1&shipment=${shipmentId}`} icon={<IconPlus size={14} />}>
+              {t("register.new")}
+            </ButtonLink>
+          </div>
         ) : undefined
       }
     >

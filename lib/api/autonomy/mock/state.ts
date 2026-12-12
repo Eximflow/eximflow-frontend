@@ -1,7 +1,8 @@
 /**
  * In-memory autonomy state for mock mode: the policy table with earned-autonomy stats (the approvals mock
  * records every decision here, as the backend's `ApprovalService._learn` does), gate evidence, accuracy, shadow
- * samples and workspace AI settings. Enforces the API's rules: automations:manage to change a policy, the action
+ * samples and workspace AI settings. Enforces the API's rules: automations:manage to change a policy (settings:manage to change
+ * the workspace settings; the adapter's saveSettings checks custom role ids, a direct putSettings call skips that check), the action
  * must belong to the automation, never-automatic and sensitive classes stay "Always ask", and raising needs the
  * gate (409 `autonomy_gate_not_met`, AG1.3).
  */
@@ -10,11 +11,11 @@ import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { ACTION_TYPES, RECIPIENT_CLASSES, gateFor, mayPropose, type ActionType, type AutomationKey, type AutonomyLevel, type RecipientClass, type RejectReasonCode } from "../catalogue";
 import { ACTION_LABELS, AUTOMATION_NAMES, LEVEL_LABELS, LEVEL_SUGGESTION_TEXT, RECIPIENT_CLASS_LABELS, ROUTE_REASON_LABELS } from "../labels";
-import { raiseRefusal } from "../logic/gates";
+import { evaluateGate, missingLines, raiseRefusal } from "../logic/gates";
 import { demotes, emptyStats, levelAfterAllowSimilar, policyViolation, recordDecision, suggestLevel, type DecisionKind } from "../logic/policy";
 import { wilson } from "../logic/stats";
 import type {
-  AccuracyOverview,
+  AccuracyRead,
   AiWorkspaceSettings,
   AiWorkspaceSettingsUpdate,
   AutomationReadiness,
@@ -25,10 +26,12 @@ import type {
   PolicyWrite,
   ReadinessRow,
   SampleFilters,
+  SampleReviewCreate,
   ShadowSample,
   ShadowSamplePage,
 } from "../types";
-import { mockActor, newId, personName, requirePermission } from "./actor";
+import { ROLE_ORDER } from "@/lib/api/roles/logic";
+import { mockActor, newId, requirePermission } from "./actor";
 import { accuracyFixtures, evidenceFixtures, policyFixtures, sampleFixtures, settingsFixture, type PolicyRow } from "./fixtures";
 
 let policies: PolicyRow[] = policyFixtures();
@@ -65,8 +68,6 @@ export function policyRead(row: PolicyRow): Policy {
     suggestion: s ? { direction: s.direction, to_level: s.to_level, message: LEVEL_SUGGESTION_TEXT[s.direction](row.stats.consecutive_approved_as_is, s.to_level) } : null,
     version: row.version,
     updated_at: row.updated_at,
-    updated_by: row.updated_by,
-    updated_by_name: personName(row.updated_by),
     demoted_at: row.demoted_at,
     demoted_reason: row.demoted_reason,
     max_auto_per_day: row.max_auto_per_day,
@@ -136,7 +137,9 @@ export function putPolicy(key: AutomationKey, body: PolicyWrite): Policy {
   const from: AutonomyLevel = existing?.level ?? "always_ask";
   const refusal = raiseRefusal(body.action_type, body.recipient_class, from, body.level, evidence[`${body.action_type}:${body.recipient_class}`] ?? null);
   if (refusal) {
-    throw mockError(409, "There isn't enough measured evidence yet to let this run on its own.", { code: "autonomy_gate_not_met", reason: refusal }, "Conflict");
+    const gate = gateFor(body.action_type, body.recipient_class);
+    const ev = evidence[`${body.action_type}:${body.recipient_class}`] ?? { samples: 0, lower_bound: null, critical_errors: 0, last_critical_at: null, golden_pass5: null };
+    throw mockError(409, "There isn't enough measured evidence yet to let this run on its own.", { code: "autonomy_gate_not_met", reason: refusal, missing: missingLines(evaluateGate(gate, ev)) }, "Conflict");
   }
   const row = getOrCreate(key, body.action_type, body.recipient_class);
   const conditions = Object.fromEntries(Object.entries(body.conditions ?? {}).filter(([, v]) => v !== null && v !== undefined));
@@ -191,7 +194,7 @@ export function demotePolicy(id: string, reason: RejectReasonCode | "scan_blocke
   const row = getPolicyRow(id);
   row.level = "always_ask";
   row.demoted_at = new Date().toISOString();
-  row.demoted_reason = reason as PolicyRow["demoted_reason"];
+  row.demoted_reason = reason === "scan_blocked" ? "scan_blocked" : "critical_error";
   row.version += 1;
   row.updated_at = row.demoted_at;
   row.updated_by = null;
@@ -281,27 +284,38 @@ export function readiness(key: AutomationKey): AutomationReadiness {
 
 /* ------------------------------------------------------------------ accuracy and samples (AI-12) */
 
-export function accuracyOverview(): AccuracyOverview {
+export function accuracyOverview(): AccuracyRead {
   accuracyCache ??= accuracyFixtures();
-  return { window_days: 30, as_of: new Date().toISOString(), jobs: accuracyCache };
+  return structuredClone(accuracyCache);
 }
 
 export function listSamples(job: JobKey, filters: SampleFilters = {}, cursor?: string | null, limit?: number | null): ShadowSamplePage {
   let rows = samples.filter((s) => s.job === job);
-  if (filters.verdict === "disagreements") rows = rows.filter((s) => s.verdict !== "match");
-  else if (filters.verdict) rows = rows.filter((s) => s.verdict === filters.verdict);
-  if (filters.reviewed !== undefined) rows = rows.filter((s) => s.reviewed === filters.reviewed);
-  rows = [...rows].sort((a, b) => b.at.localeCompare(a.at));
+  if (filters.verdict === "pending") rows = rows.filter((s) => s.status === "pending");
+  else if (filters.verdict) rows = rows.filter((s) => s.match?.verdict === filters.verdict);
+  if (filters.critical) rows = rows.filter((s) => s.match?.critical_error);
+  if (filters.reviewed !== undefined) rows = rows.filter((s) => !!s.reviewed === filters.reviewed);
+  rows = [...rows].sort((a, b) => b.created_at.localeCompare(a.created_at));
   return mockPage(rows, { cursor, limit: limit ?? 50 });
 }
 
-/** MOCK: `POST /ai/accuracy/samples/{id}/review` — a person looked at a disagreement. */
-export function reviewSample(id: string, note: string | null): ShadowSample {
-  requirePermission("automations:manage");
+/** `POST /ai/accuracy/samples/{id}/review`: a person looked at a compared sample and left a note. */
+export function reviewSample(id: string, body: SampleReviewCreate): ShadowSample {
+  // The backend: require_any(SETTINGS_MANAGE, APPROVALS_DECIDE).
+  const actor = mockActor();
+  if (!actor.permissions.includes("settings:manage") && !actor.permissions.includes("approvals:decide")) requirePermission("settings:manage");
   const s = samples.find((x) => x.id === id) ?? mockNotFound("Sample");
-  if (note !== null && note.length > 1000) throw mockError(422, "Keep the note under 1,000 characters.", undefined, "Validation failed");
+  if (s.status === "pending") throw mockError(409, "This one has not been compared with what your team did yet.", undefined, "Not ready to review");
+  const note = body.note;
+  if (note.length < 1 || note.length > 2000) {
+    const err = mockError(422, "Some fields need attention.", undefined, "Validation failed");
+    err.problem.errors = [{ loc: ["body", "note"], msg: "Write a note of 1 to 2,000 characters." }];
+    throw err;
+  }
   s.reviewed = true;
-  s.review_note = note?.trim() || null;
+  s.review_note = note;
+  s.reviewed_at = new Date().toISOString();
+  s.reviewed_by = actor.id ?? null;
   return structuredClone(s);
 }
 
@@ -311,21 +325,35 @@ export function getSettings(): AiWorkspaceSettings {
   return structuredClone(settings);
 }
 
-export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | null): AiWorkspaceSettings {
-  requirePermission("automations:manage");
+export function putSettings(body: AiWorkspaceSettingsUpdate, ifMatch?: string | null, liveCustomRoleIds?: ReadonlySet<string>): AiWorkspaceSettings {
+  requirePermission("settings:manage");
   if (ifMatch) {
     const v = versionOf(ifMatch);
     if (v !== settings.version) throw mockError(412, "Someone changed these settings after you loaded them.", { current_version: settings.version }, "The record changed since you loaded it");
   }
   const errors: { loc: string[]; msg: string }[] = [];
-  if (!Number.isInteger(body.daily_auto_cap) || body.daily_auto_cap < 0 || body.daily_auto_cap > 10_000) errors.push({ loc: ["body", "daily_auto_cap"], msg: "Enter a whole number from 0 to 10,000." });
-  if (!/^\d+(\.\d{1,2})?$/.test(body.desk_case_budget_usd) || Number(body.desk_case_budget_usd) > 100) errors.push({ loc: ["body", "desk_case_budget_usd"], msg: "Enter an amount up to 100.00." });
+  if (!Number.isInteger(body.daily_auto_cap) || body.daily_auto_cap < 1 || body.daily_auto_cap > 1000) errors.push({ loc: ["body", "daily_auto_cap"], msg: "Enter a whole number from 1 to 1,000." });
+  if (!/^\d+(\.\d{1,2})?$/.test(String(body.desk_case_budget_usd)) || Number(body.desk_case_budget_usd) < 0.5 || Number(body.desk_case_budget_usd) > 100) errors.push({ loc: ["body", "desk_case_budget_usd"], msg: "Enter an amount from 0.50 to 100.00." });
   if (errors.length) {
     const err = mockError(422, "Some fields need attention.", undefined, "Validation failed");
     err.problem.errors = errors;
     throw err;
   }
-  settings = { ...settings, ...body, version: settings.version + 1, updated_at: new Date().toISOString() };
+  // Custom roles must exist and be live (backend 422 `custom_role_not_found`).
+  // (The adapter looks the live ids up; the roles mock is loaded on demand so this module doesn't register it early.)
+  const unknown = liveCustomRoleIds ? (body.purser_custom_role_ids ?? []).filter((id) => !liveCustomRoleIds.has(id)) : [];
+  if (unknown.length) throw mockError(422, "One or more custom roles don't exist or are archived.", { code: "custom_role_not_found", ids: unknown }, "Unprocessable");
+  // The owner is always in the list, sorted in role order; null means every member.
+  const roles = body.purser_roles === undefined ? settings.purser_roles : body.purser_roles === null ? null : ROLE_ORDER.filter((r) => r === "owner" || body.purser_roles!.includes(r));
+  settings = {
+    ...settings,
+    ...body,
+    desk_case_budget_usd: String(body.desk_case_budget_usd),
+    purser_roles: roles,
+    purser_custom_role_ids: body.purser_custom_role_ids === undefined ? settings.purser_custom_role_ids : (body.purser_custom_role_ids ?? []),
+    version: settings.version + 1,
+    updated_at: new Date().toISOString(),
+  };
   return structuredClone(settings);
 }
 

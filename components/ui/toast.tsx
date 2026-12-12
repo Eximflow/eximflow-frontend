@@ -1,10 +1,12 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { useUiT } from "./i18n";
 import { IconAlert, IconCheck, IconClose, IconInfo } from "./icons";
 import m from "./motion.module.css";
+import { useTopModal } from "./top-layer";
 
 export type ToastTone = "ok" | "block" | "info" | "warn";
 
@@ -47,6 +49,64 @@ export function useToastOffset(bottom: string) {
       style.removeProperty("--toast-bottom");
     };
   }, [bottom]);
+}
+
+const footers = new Set<HTMLElement>();
+
+/** Distance the toast stack must rise so it clears every open footer that reaches the viewport's bottom edge. */
+function syncToastLift() {
+  let lift = 0;
+  for (const el of footers) {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom >= window.innerHeight - 24) lift = Math.max(lift, window.innerHeight - r.top);
+  }
+  const style = document.documentElement.style;
+  if (lift > 0) style.setProperty("--toast-lift", `${Math.ceil(lift)}px`);
+  else style.removeProperty("--toast-lift");
+}
+
+let frame = 0;
+function scheduleSync() {
+  if (frame) return;
+  frame = window.requestAnimationFrame(() => {
+    frame = 0;
+    syncToastLift();
+  });
+}
+
+/** Listeners live only while a footer is registered: scroll (footers inside a scrolling body), window and visual-viewport (iOS keyboard) changes. */
+function listen(on: boolean) {
+  const vv = window.visualViewport;
+  const m = on ? "addEventListener" : "removeEventListener";
+  window[m]("scroll", scheduleSync, { capture: true, passive: true });
+  window[m]("resize", scheduleSync);
+  vv?.[m]("resize", scheduleSync);
+  vv?.[m]("scroll", scheduleSync);
+  if (!on && frame) {
+    window.cancelAnimationFrame(frame);
+    frame = 0;
+  }
+}
+
+/** A dialog/drawer action bar registers here so toasts rise above it instead of covering its primary button. */
+export function useToastClear(ref: { current: HTMLElement | null }) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (footers.size === 0) listen(true);
+    footers.add(el);
+    syncToastLift();
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleSync);
+    ro?.observe(el);
+    const settle = window.setTimeout(syncToastLift, 400); // after the open animation (a transform ResizeObserver cannot see)
+    return () => {
+      window.clearTimeout(settle);
+      footers.delete(el);
+      ro?.disconnect();
+      if (footers.size === 0) listen(false);
+      syncToastLift();
+    };
+  }, [ref]);
 }
 
 const ICON: Record<ToastTone, ReactNode> = {
@@ -126,14 +186,47 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return id;
   }, []);
 
+  const top = useTopModal();
+  const regionRef = useRef<HTMLDivElement>(null);
+  // While a modal dialog is open the region lives inside it as a popover: top-layer popovers stack above the dialog's
+  // backdrop, and a dialog's descendants are not inert.
+  useLayoutEffect(() => {
+    const el = regionRef.current;
+    if (!top || !el) return;
+    try {
+      el.showPopover?.();
+    } catch {
+      /* no popover API (jsdom, old browsers): the region still renders inside the dialog */
+    }
+    return () => {
+      try {
+        if (el.isConnected) el.hidePopover?.();
+      } catch {
+        /* already hidden */
+      }
+    };
+  }, [top]);
+
+  const region = (
+    <div
+      ref={regionRef}
+      aria-live="polite"
+      popover={top ? "manual" : undefined}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6",
+        top && "m-0 h-auto w-auto overflow-visible border-0 bg-transparent p-0 top-auto",
+      )}
+    >
+      {toasts.map((t) => (
+        <ToastView key={t.id} t={t} onDismiss={dismiss} />
+      ))}
+    </div>
+  );
+
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-6 md:items-end md:px-6">
-        {toasts.map((t) => (
-          <ToastView key={t.id} t={t} onDismiss={dismiss} />
-        ))}
-      </div>
+      {top ? createPortal(region, top) : region}
     </ToastContext.Provider>
   );
 }

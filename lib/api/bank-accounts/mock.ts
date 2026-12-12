@@ -29,7 +29,7 @@ function clearDefault(currency: string, keep?: string) {
 
 const sortKey = (a: BankAccount) => `${a.archived_at ? 1 : 0}|${a.currency}|${a.is_default ? 0 : 1}|${a.label.toLowerCase()}`;
 
-export const bankAccountsMock: BankAccountsApi = {
+const baseMock: BankAccountsApi = {
   async list(query = {}) {
     checkIncludeArchived(query.include_archived);
     const rows = bankAccountsTable
@@ -48,6 +48,7 @@ export const bankAccountsMock: BankAccountsApi = {
       requirePermission("finance:write");
       const values = normalise({ ...body, currency: body.currency.toUpperCase(), country: body.country.toUpperCase() }, body.country.toUpperCase());
       requireNumber(values);
+      checkBankParty(body); // #367
       const live = bankAccountsTable.all().filter((a) => !a.archived_at);
       const makeDefault = !!values.is_default || !live.some((a) => a.currency === values.currency && a.is_default);
       if (makeDefault) clearDefault(values.currency);
@@ -70,6 +71,8 @@ export const bankAccountsMock: BankAccountsApi = {
         routing_type: values.routing_type ?? null,
         routing_code: values.routing_code ?? null,
         ad_code: values.ad_code ?? null,
+        bank_party_id: values.bank_party_id ?? null, // #367
+        refund_account_status: "none",
         is_default: makeDefault,
         masked: false,
         archived_at: null,
@@ -90,6 +93,7 @@ export const bankAccountsMock: BankAccountsApi = {
       const patch = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) as typeof body;
       const country = (patch.country ?? row.country).toUpperCase();
       const clean = normalise(patch, country);
+      checkBankParty(body); // #367
       const next: BankAccount = { ...row, ...(clean as Partial<BankAccount>), country, currency: (clean.currency ?? row.currency).toUpperCase() };
       requireNumber(next);
       next.account_last4 = last4(next.account_number ?? next.iban);
@@ -113,6 +117,43 @@ export const bankAccountsMock: BankAccountsApi = {
       audit({ subject_type: SUBJECT, subject_id: id, action: "delete", summary: `Archived bank account ${row.label}` });
     }),
 };
+
+// --- #367 bank advice chase
+type Looked = { found: { archived_at?: string | null; roles: readonly string[] } | null };
+/** The party read happens before `act` (async); the check runs later at the backend's point, keyed by the request body. */
+const lookups = new WeakMap<object, Looked>();
+
+/** 422 `bank_party_not_found` (unknown or archived party), then `bank_party_role` (no role "bank"); only when the body names the key; null clears. */
+function checkBankParty(body: { bank_party_id?: string | null }): void {
+  if (!("bank_party_id" in body) || !body.bank_party_id) return;
+  const party = lookups.get(body)?.found ?? null;
+  if (!party || party.archived_at) throw problem(422, "That bank was not found. Pick a bank from your parties.", { code: "bank_party_not_found", details: { field: "bank_party_id" } });
+  if (!party.roles.includes("bank")) throw problem(422, "That party is not a bank. Add the bank role to it first, or pick a bank.", { code: "bank_party_role", details: { field: "bank_party_id" } });
+}
+
+async function lookUpParty(body: { bank_party_id?: string | null }): Promise<void> {
+  if (!("bank_party_id" in body) || !body.bank_party_id) return;
+  const { partiesApi } = await import("@/lib/api/parties");
+  try {
+    lookups.set(body, { found: await partiesApi.get(body.bank_party_id) });
+  } catch (e) {
+    if ((e as { status?: number }).status !== 404) throw e; // a 403 on the read is not "not found"
+    lookups.set(body, { found: null });
+  }
+}
+
+export const bankAccountsMock: BankAccountsApi = {
+  ...baseMock,
+  create: async (body, opts) => {
+    await lookUpParty(body);
+    return baseMock.create(body, opts);
+  },
+  update: async (id, body, ifMatch) => {
+    await lookUpParty(body);
+    return baseMock.update(id, body, ifMatch);
+  },
+};
+// --- end #367
 
 /** Serve the generated operations in mock mode too (`useOp("list_bank_accounts")`, pickers in other modules). */
 export function registerBankAccountsMockOps(): void {

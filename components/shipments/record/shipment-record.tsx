@@ -39,11 +39,13 @@ import {
   type ShipmentSummary,
   type TransitionOption,
 } from "@/lib/api/shipments";
+import { useDestinationRequirementOpen } from "@/lib/api/shipments/requirements-reference";
 import { headerVM, portTimeZone, tabCounts, tabHref, tabOfPath, tabsFor, type ShipmentTab } from "@/lib/api/shipments/logic";
 import { useShipLabels, useShipT } from "../i18n";
 import { PhasePill, TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
 import { ShipmentDialogs } from "../dialogs/host";
+import { ReturnGoodsDrawer, useReturnGoodsLabel } from "@/components/returns/return-drawer"; // #147
 import { ShipmentRecordContext, type ShipmentDialog, type ShipmentRecordCtx } from "./context";
 
 /* ------------------------------------------------------------------ helpers */
@@ -205,12 +207,16 @@ function Header({ ctx, onRail, railOpen, showRailToggle }: { ctx: ShipmentRecord
   );
 
   const status = d.status;
+  const [returning, setReturning] = useState(false); // #147
+  const returnGoodsLabel = useReturnGoodsLabel(); // #147
+  const canReturn = usePermission("trade:write") && !isImport && d.status !== "cancelled"; // #147
   const more: MenuEntry[] = [
     ctx.canWrite && { key: "terms", label: t("record.actions.editTerms"), onSelect: () => ctx.open({ kind: "terms" }) },
     ctx.canWrite && { key: "milestone", label: t("record.actions.addMilestone"), shortcut: "m", onSelect: () => ctx.open({ kind: "milestone" }) },
     shareInMenu && { key: "share", label: t("record.actions.share"), onSelect: () => ctx.open({ kind: "share" }) },
     ctx.canWrite && { kind: "separator" as const, key: "s1" },
     ctx.canWrite && { key: "duplicate", label: t("record.actions.duplicate"), onSelect: () => ctx.open({ kind: "duplicate" }) },
+    canReturn && { key: "return-goods", label: returnGoodsLabel, onSelect: () => setReturning(true) }, // #147
     ctx.canWrite && { key: "split", label: t("record.actions.split"), onSelect: () => ctx.open({ kind: "split" }) },
     ctx.canWrite && { key: "merge", label: t("record.actions.merge"), onSelect: () => ctx.open({ kind: "merge" }) },
     { kind: "separator" as const, key: "s2" },
@@ -328,6 +334,7 @@ function Header({ ctx, onRail, railOpen, showRailToggle }: { ctx: ShipmentRecord
         </div>
       )}
       <NextMoveShortcut next={next} run={runNext} />
+      {returning && <ReturnGoodsDrawer shipment={d} open onClose={() => setReturning(false)} />} {/* #147 */}
     </header>
   );
 }
@@ -463,6 +470,14 @@ export function ShipmentRecord({ routeKey, children }: { routeKey: string; child
   useEffect(() => {
     if (d && routeKey === d.id) router.replace(pathname.replace(`/shipments/${routeKey}`, `/shipments/${d.ref}`), { scroll: false });
   }, [d, routeKey, pathname, router]);
+
+  // BM-117: a stage move refused for an open destination requirement points at the compliance tab.
+  const toast = useToast();
+  const toComplianceTab = useCallback(() => {
+    if (dialog) return; // the Change status dialog is already showing the refusal
+    toast(t("compliance.dest.openToast"), { tone: "block", action: { label: t("compliance.dest.openToastAction"), onClick: () => router.push(tabHref(routeKey, "compliance")) } });
+  }, [toast, t, router, routeKey, dialog]);
+  useDestinationRequirementOpen(toComplianceTab);
 
   useStreamEvent("shipment.", (e) => {
     if (d && e.subject_id === d.id) setPulse((n) => n + 1);

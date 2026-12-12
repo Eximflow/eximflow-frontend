@@ -9,7 +9,7 @@ import { getApiMode } from "@/lib/api/core/config";
 import { request } from "@/lib/api/core/http";
 import { mockResponse } from "@/lib/api/core/mock";
 import { listArchivedTemplates } from "./mock/state";
-import { recordsApi, type RecordKind } from "./records";
+import { recordsApi, type PartyRole, type RecordKind } from "./records";
 import type { DocumentTemplate } from "./types";
 
 const DOMAIN: Record<RecordKind, string> = { shipment: "shipments", sales_order: "orders", purchase_order: "orders", quotation: "orders" };
@@ -44,10 +44,11 @@ export function useShipmentBriefs() {
   });
 }
 
-export function useParties(q = "", options: { enabled?: boolean } = {}) {
+export function useParties(q = "", options: { enabled?: boolean; roles?: PartyRole[] } = {}) {
+  const roles = options.roles;
   return useQuery({
-    queryKey: ["parties", "documents-picker", q],
-    queryFn: ({ signal }) => recordsApi().parties({ q, signal }),
+    queryKey: ["parties", "documents-picker", q, roles ?? null],
+    queryFn: ({ signal }) => recordsApi().parties({ q, roles, signal }),
     enabled: options.enabled !== false,
     staleTime: 60_000,
     placeholderData: (prev) => prev,
@@ -69,9 +70,18 @@ export function useArchivedTemplates(enabled: boolean) {
     queryKey: ["document-templates", "archived"],
     queryFn: async ({ signal }) => {
       if (getApiMode() === "mock") return mockResponse(listArchivedTemplates());
-      // MOCK: GET /document-templates?include_archived=true not in openapi.json (list_templates hides archived ones)
-      const page = await request<{ items: DocumentTemplate[] }>("/document-templates", { query: { include_archived: true }, signal });
-      return page.items.filter((t) => t.archived_at);
+      // GET /document-templates?include_archived=true (backend #611, needs records:archived): every page, then the archived ones.
+      const out: DocumentTemplate[] = [];
+      let cursor: string | null = null;
+      do {
+        const page: { items: DocumentTemplate[]; next_cursor?: string | null } = await request("/document-templates", {
+          query: { include_archived: true, limit: 200, ...(cursor ? { cursor } : {}) },
+          signal,
+        });
+        out.push(...page.items.filter((t) => t.archived_at));
+        cursor = page.next_cursor ?? null;
+      } while (cursor);
+      return out;
     },
     enabled,
   });

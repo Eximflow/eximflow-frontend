@@ -1,44 +1,386 @@
 name: CI
 
+# What runs when (#270; docs/AGENT_BRIEF.md "CI"):
+#   pull_request   checks + affected unit tests + affected e2e specs (scripts/ci/select-e2e.mjs), desktop only
+#                  unless the change is responsive. No real-backend smoke. Docs-only PRs skip the tests.
+#   label ci:full  the full suite on a PR (adding the label re-runs CI: .github/workflows/ci-full-label.yml).
+#   push dev/main, merge queue, nightly, manual: the full suite (every spec, desktop + phone, smoke).
+# So each merged ticket gets one full run (on its push to dev), not two.
+#   perf (#137)    every run that is not docs-only: per-route JS budget (blocking); full runs also Lighthouse (advisory).
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
+  merge_group:
+  schedule:
+    - cron: "30 21 * * *" # 03:00 IST
+  workflow_dispatch:
+
+# A newer push to the same branch or PR cancels the run it supersedes (same as the backend CI).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
 
 jobs:
-  check:
+  # Decides what the run has to prove. Plain node, no install: ~15 s.
+  changes:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.select.outputs.mode }}
+      full_run: ${{ steps.full.outputs.full }}
+      vitest: ${{ steps.select.outputs.vitest }}
+      e2e: ${{ steps.select.outputs.e2e }}
+      specs: ${{ steps.select.outputs.specs }}
+      grep: ${{ steps.select.outputs.grep }}
+      projects: ${{ steps.select.outputs.projects }}
+      shards: ${{ steps.select.outputs.shards }}
+      shard_list: ${{ steps.select.outputs.shard_list }}
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm lint
-      - run: pnpm test
-      - run: pnpm check:wording
+          # A PR checks out its merge commit: HEAD^1 is the base branch, so HEAD^1..HEAD is exactly the PR's change.
+          fetch-depth: 2
+      - name: Full run?
+        id: full
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          full=true
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            # Labels from the API, not the event payload, so a re-run after adding ci:full sees it.
+            labels=$(gh api "repos/${{ github.repository }}/issues/$PR/labels" --jq '.[].name')
+            if printf '%s\n' "$labels" | grep -qx 'ci:full'; then echo "label ci:full: full suite"; else full=false; fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+      - name: Select
+        id: select
+        run: |
+          if [ "${{ steps.full.outputs.full }}" = true ]; then
+            node scripts/ci/select-e2e.mjs --full --github-output "$GITHUB_OUTPUT"
+          else
+            node scripts/ci/select-e2e.mjs --base HEAD^1 --github-output "$GITHUB_OUTPUT"
+          fi
 
-  e2e:
+  check:
+    needs: changes
+    if: needs.changes.outputs.mode != 'none'
     runs-on: ubuntu-latest
-    needs: check
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm e2e
+          fetch-depth: 2
+      - uses: ./.github/actions/setup
+      # tsc --incremental and eslint --cache keyed on content (not mtimes), so restoring them on a fresh checkout is
+      # safe: only changed files and their dependents are re-checked. A run saves its own entry; PRs restore dev's.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            tsconfig.tsbuildinfo
+            node_modules/.cache/eslint
+          key: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-${{ github.sha }}
+          restore-keys: check-cache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'tsconfig.json', 'eslint.config.mjs') }}-
+      - run: pnpm typecheck
+      - run: pnpm lint --cache --cache-strategy content --cache-location node_modules/.cache/eslint
+      - run: pnpm check:wording
+      - run: pnpm check:strings
+      - run: pnpm check:catalogues
+      - run: pnpm api:check
+      - name: Unit tests (all)
+        if: needs.changes.outputs.vitest == 'full'
+        run: pnpm test
+      # Affected only: what vitest's module graph links to the PR's files, plus every test that reads files from
+      # disk (catalogues, source scans), which no import graph can see.
+      - name: Unit tests (affected)
+        if: needs.changes.outputs.vitest == 'changed'
+        run: |
+          pnpm vitest run --changed HEAD^1 --passWithNoTests
+          readers=$(grep -rlE "readFileSync|readdirSync|globSync" --include='*.test.ts' --include='*.test.tsx' --exclude-dir=node_modules --exclude-dir=.next . | sed 's|^\./||' | sort)
+          echo "tests that read files: $(echo "$readers" | wc -l)"
+          [ -z "$readers" ] || pnpm vitest run $readers
+
+  # Build the app once, run Playwright in shards against it (fullyParallel, so tests split evenly), merge the
+  # shards' blob reports. Specs, projects and shard count come from `changes`; skipped when nothing is selected.
+  e2e-build:
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Same as the mock webServer in playwright.config.ts (NEXT_PUBLIC_* are inlined at build time).
+      NEXT_PUBLIC_API_MODE: mock
+      NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+      NEXT_PUBLIC_DEV_CATALOGUE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      # Next.js build cache (nextjs.org/docs/app/guides/ci-build-caching). Before install, so hashFiles never walks
+      # node_modules. Only speeds up the compile; Next invalidates entries itself when inputs or env change.
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-mock-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx', '**/*.json', '**/*.css', '!node_modules/**', '!.next/**') }}
+          restore-keys: nextjs-mock-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: ./.github/actions/setup
+      - run: pnpm build
+      # A tar (not the bare dir): upload-artifact skips dot-dirs like .next by default; the cache is not needed to serve.
+      - run: tar -cf next-build.tar --exclude=.next/cache .next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: next-build.tar
+          retention-days: 1
+
+  e2e-shard:
+    name: e2e (shard ${{ matrix.shard }}/${{ needs.changes.outputs.shards }})
+    runs-on: ubuntu-latest
+    needs: [changes, e2e-build]
+    timeout-minutes: 35
+    strategy:
+      # Every shard runs to the end: the merged report lists every failure.
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.changes.outputs.shard_list) }}
+    env:
+      NEXT_PUBLIC_API_MODE: mock
+      NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+      NEXT_PUBLIC_DEV_CATALOGUE: "1"
+      # Point Playwright at the server started below; it then skips its own `pnpm build && pnpm start`.
+      E2E_BASE_URL: http://localhost:3100
+      # Playwright's CI default is half the cores (2 of 4). Mock mode keeps its data in each browser tab, so tests
+      # share nothing and 4 workers next to the small `next start` server stay stable (#270 measurements).
+      E2E_WORKERS: "4"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/playwright
+      - uses: actions/download-artifact@v4
+        with:
+          name: next-build
+      - name: Start the built app (mock mode)
+        run: |
+          tar -xf next-build.tar && rm next-build.tar
+          nohup pnpm start -p 3100 > web.log 2>&1 &
+          for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:3100/ && exit 0; sleep 2; done
+          cat web.log; exit 1
+      # Same retries (CI=1) and github annotations as `pnpm e2e`; blob adds a mergeable report.
+      - name: Playwright
+        env:
+          SPECS: ${{ needs.changes.outputs.specs }}
+          GREP: ${{ needs.changes.outputs.grep }}
+          PROJECTS: ${{ needs.changes.outputs.projects }}
+          MODE: ${{ needs.changes.outputs.mode }}
+        run: |
+          args=($SPECS $PROJECTS --shard=${{ matrix.shard }}/${{ needs.changes.outputs.shards }} --workers=$E2E_WORKERS --reporter=blob,github)
+          [ -n "$GREP" ] && args+=(--grep "$GREP")
+          # A small selection can leave a shard empty; the full suite never does.
+          [ "$MODE" = selective ] && args+=(--pass-with-no-tests)
+          echo "playwright test ${args[*]}"
+          pnpm exec playwright test "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.shard }}
+          path: blob-report/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-results-${{ matrix.shard }}
           path: |
-            playwright-report/
             test-results/
+            web.log
           retention-days: 7
+
+  # The single e2e result (same check name as before): green when e2e was not needed, or the build and every
+  # shard passed. Merges the shards' blob reports into one HTML report, uploaded as `playwright-report` on failure.
+  e2e:
+    if: ${{ !cancelled() }}
+    needs: [changes, e2e-build, e2e-shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        if: needs.changes.outputs.e2e == 'true'
+      - uses: ./.github/actions/setup
+        if: needs.changes.outputs.e2e == 'true'
+      - uses: actions/download-artifact@v4
+        if: needs.changes.outputs.e2e == 'true'
+        continue-on-error: true
+        with:
+          pattern: blob-report-*
+          path: all-blob-reports
+          merge-multiple: true
+      - name: Merge shard reports
+        if: needs.changes.outputs.e2e == 'true' && hashFiles('all-blob-reports/**') != ''
+        run: pnpm exec playwright merge-reports --reporter=dot,html ./all-blob-reports || true
+      - uses: actions/upload-artifact@v4
+        if: needs.changes.outputs.e2e == 'true' && (needs.e2e-build.result != 'success' || needs.e2e-shard.result != 'success')
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Result
+        run: |
+          echo "changes: ${{ needs.changes.result }}  e2e needed: ${{ needs.changes.outputs.e2e }}  build: ${{ needs.e2e-build.result }}  shards: ${{ needs.e2e-shard.result }}"
+          [ "${{ needs.changes.result }}" = success ] || exit 1
+          [ "${{ needs.changes.outputs.e2e }}" = true ] || { echo "no e2e spec reaches this change"; exit 0; }
+          [ "${{ needs.e2e-build.result }}" = success ] && [ "${{ needs.e2e-shard.result }}" = success ]
+
+  # HTTP smoke against the real backend (Eximflow/eximflow-backend@dev, fake providers, demo seed):
+  # every route as owner and viewer plus the key writes; fails on a regression against docs/build/smoke-baseline.json.
+  # Full runs only (push to dev/main, merge queue, nightly, ci:full). No secrets: fake auth, fake LLM/embeddings.
+  smoke:
+    needs: changes
+    if: needs.changes.outputs.full_run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SMOKE_BASE: http://localhost:3098
+      SMOKE_API: http://localhost:8000
+      CONC: "3"
+    steps:
+      - uses: actions/checkout@v4
+      # The http-mode build's own Next cache (NEXT_PUBLIC_* differ from the mock build's). It also keeps the
+      # downloaded Google fonts: one run failed when the fetch did (#270).
+      - uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-http-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx', '**/*.json', '**/*.css', '!node_modules/**', '!.next/**') }}
+          restore-keys: nextjs-http-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: actions/checkout@v4
+        with:
+          repository: Eximflow/eximflow-backend
+          ref: dev
+          path: backend
+      - uses: ./.github/actions/setup
+      - uses: astral-sh/setup-uv@v5
+        with:
+          # The post-job cache prune failed the job once (uv exit 2) after every step passed.
+          enable-cache: false
+      - uses: ./.github/actions/playwright
+      - name: Backend stack (postgres, redis, qdrant, rustfs)
+        working-directory: backend
+        run: docker compose up -d --wait postgres redis qdrant rustfs
+      - name: Backend migrate and seed
+        working-directory: backend
+        run: |
+          uv sync --frozen
+          # The init script creates eximflow_screening_lists; create it here if an older compose doesn't.
+          docker compose exec -T postgres psql -U postgres -d eximflow -c "DO \$\$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'eximflow_screening_lists') THEN CREATE ROLE eximflow_screening_lists NOLOGIN NOBYPASSRLS; END IF; END \$\$;"
+          make migrate
+          uv run python -m app.seed reference
+          uv run python -m app.seed demo
+      - name: Start the backend
+        working-directory: backend
+        env:
+          APP_ENV: development
+          AUTH_PROVIDER: fake
+          LLM_PROVIDER_MODE: fake
+          EMBEDDING_PROVIDER: fake
+          CORS_ORIGINS: '["http://localhost:3098"]'
+        run: |
+          nohup uv run uvicorn app.main:app --port 8000 > ../backend.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs http://localhost:8000/api/v1/readyz && exit 0; sleep 2; done
+          cat ../backend.log; exit 1
+      - name: Start the web app (http mode)
+        env:
+          NEXT_PUBLIC_API_MODE: http
+          NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+        run: |
+          pnpm build > build.log 2>&1 || { cat build.log; exit 1; }
+          nohup pnpm start --port 3098 > web.log 2>&1 &
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3098/sign-in && exit 0; sleep 2; done
+          cat web.log; exit 1
+      - name: Smoke as owner, viewer and key writes
+        run: |
+          mkdir -p smoke-out
+          node scripts/http-smoke.mjs demo_owner smoke-out/smoke-owner.json
+          node scripts/http-smoke.mjs demo_viewer smoke-out/smoke-viewer.json
+          node scripts/http-smoke.mjs demo_owner smoke-out/smoke-writes.json --writes
+      - name: Compare with the baseline
+        run: |
+          status=0
+          node scripts/smoke-compare.mjs smoke-out/smoke-owner.json docs/build/smoke-baseline.json demo_owner || status=1
+          node scripts/smoke-compare.mjs smoke-out/smoke-viewer.json docs/build/smoke-baseline.json demo_viewer || status=1
+          node scripts/smoke-compare.mjs smoke-out/smoke-writes.json docs/build/smoke-baseline.json demo_owner || status=1
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: http-smoke
+          path: |
+            smoke-out/
+            backend.log
+            web.log
+            build.log
+          retention-days: 14
+
+  # Performance budgets (#137): per-route JavaScript against perf/budgets.json (scripts/check-bundle.mjs, deterministic,
+  # blocking), then Lighthouse CI on five key screens (lighthouserc.json) on full runs. Reuses the e2e build artifact
+  # when e2e-build ran (same env), and builds itself otherwise. The Lighthouse step is advisory (continue-on-error)
+  # until the dashboard layout shift is fixed (#425 makes it blocking).
+  perf:
+    needs: [changes, check, e2e-build]
+    if: ${{ !cancelled() && needs.changes.outputs.mode != 'none' && needs.check.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.e2e-build.result) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Same as e2e-build: the artifact is reused and the budgets were measured with these.
+      NEXT_PUBLIC_API_MODE: mock
+      NEXT_PUBLIC_MOCK_LATENCY_MS: "250"
+      NEXT_PUBLIC_DEV_CATALOGUE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        if: needs.e2e-build.result != 'success'
+        with:
+          path: ${{ github.workspace }}/.next/cache
+          key: nextjs-mock-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.[jt]s', '**/*.[jt]sx', '**/*.json', '**/*.css', '!node_modules/**', '!.next/**') }}
+          restore-keys: nextjs-mock-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        if: needs.e2e-build.result == 'success'
+        with:
+          name: next-build
+      - name: Unpack the e2e build
+        if: needs.e2e-build.result == 'success'
+        run: tar -xf next-build.tar && rm next-build.tar
+      - name: Build (e2e did not build)
+        if: needs.e2e-build.result != 'success'
+        run: pnpm build
+      - name: JavaScript budget per route
+        run: pnpm check:bundle
+      - name: Lighthouse CI (LCP, CLS, TBT on five screens)
+        if: needs.changes.outputs.full_run == 'true'
+        continue-on-error: true
+        run: pnpm lhci
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && needs.changes.outputs.full_run == 'true' }}
+        with:
+          name: lighthouse
+          path: .lighthouseci/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # One result for the whole run: green only when every job that ran passed (skipped jobs were not needed).
+  ci:
+    if: always()
+    needs: [changes, check, e2e, smoke, perf]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Result
+        run: |
+          echo "mode: ${{ needs.changes.outputs.mode }}  full run: ${{ needs.changes.outputs.full_run }}"
+          echo "changes: ${{ needs.changes.result }}  check: ${{ needs.check.result }}  e2e: ${{ needs.e2e.result }}  smoke: ${{ needs.smoke.result }}  perf: ${{ needs.perf.result }}"
+          for r in "${{ needs.changes.result }}" "${{ needs.check.result }}" "${{ needs.e2e.result }}" "${{ needs.smoke.result }}" "${{ needs.perf.result }}"; do
+            case "$r" in success|skipped) ;; *) exit 1 ;; esac
+          done
+          [ "${{ needs.changes.result }}" = success ]

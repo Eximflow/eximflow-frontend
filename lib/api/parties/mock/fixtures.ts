@@ -4,6 +4,7 @@
  * details are invented; every identifier is computed to pass its check digits. Times are relative to now.
  */
 import { DAY, HOUR, fromNow } from "@/lib/api/core/mock";
+import { REPRESENTATIVE_ROLE } from "../logic/party";
 import { DEMO_IDENTITIES, type DemoIdentity } from "@/lib/auth/demo";
 import type { Dependent } from "@/lib/api/core/errors";
 import type {
@@ -23,7 +24,6 @@ import type {
   PartyBankAccount,
   PartyCreditLimit,
   PartyRole,
-  PartyScreening,
   RequirementLevel,
   RequirementStage,
   RuleConditions,
@@ -313,6 +313,12 @@ const SPECS: Spec[] = [
     addresses: [["registered", "Upper Hill Road, Block C", null, "Nairobi", "Nairobi", "00100", true]],
   },
   {
+    key: "gulf-reps", legal: "Gulf Trade Representatives Synthetic LLC", display: "Gulf Trade Representatives Synthetic", roles: [REPRESENTATIVE_ROLE], country: "AE",
+    taxIds: [], domains: ["gulf-trade-reps.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 60,
+    contacts: [["Sample Representative Desk", null, "desk@gulf-trade-reps.example", "+97145550100", null, "email", "en", true]],
+    addresses: [["registered", "Sample Tower, Office 1", null, "Dubai", null, "00000", true]],
+  },
+  {
     key: "dup-rhein", legal: "Rhein-Chemie Handels GmbH", roles: ["customer"], country: "DE",
     taxIds: [{ type: "EORI", value: "DE4471120098" }], domains: ["rhein-chemie.example"], currency: "EUR", channel: "email", language: "de", createdDaysAgo: 4,
     notes: "Created from an inbound email. Looks like a duplicate of Rhein Chemie Handels GmbH.",
@@ -326,7 +332,10 @@ const SPECS: Spec[] = [
 const partyId = (key: string) => uid(`party:${key}`);
 export const PARTY_IDS = Object.fromEntries(SPECS.map((s) => [s.key, partyId(s.key)])) as Record<string, string>;
 
-function buildParty(s: Spec): Party {
+/** A party as the mock stores it: registrations as written. The API assesses them on every read (`TaxIdRead`). */
+export type StoredParty = Omit<Party, "tax_ids"> & { tax_ids: TaxId[] };
+
+function buildParty(s: Spec): StoredParty {
   const created = fromNow(-s.createdDaysAgo * DAY);
   return {
     id: partyId(s.key),
@@ -644,70 +653,53 @@ function buildFact(f: FactSpec, i: number): LearnedFact {
   };
 }
 
-/* ---------------- P1: screenings and credit limits ---------------- */
-
-function buildScreenings(): PartyScreening[] {
-  const s = (party: string, i: number, daysAgo: number, result: PartyScreening["result"], lists: string[], note: string | null, by: MockMember): PartyScreening => ({
-    id: uid(`screening:${party}:${i}`),
-    party_id: partyId(party),
-    lists,
-    screened_at: fromNow(-daysAgo * DAY),
-    result,
-    note,
-    reference: `SCR-${String(1000 + i)}`,
-    reviewer_id: by.userId,
-    reviewer_name: by.name,
-    created_at: fromNow(-daysAgo * DAY),
-  });
-  const all = ["UN Security Council consolidated", "OFAC SDN", "EU consolidated financial sanctions", "UK OFSI consolidated"];
-  return [
-    s("rhein-chemie", 1, 30, "clear", all, null, MEMBERS.finance),
-    s("al-noor", 2, 200, "clear", all, null, MEMBERS.finance),
-    s("al-noor", 3, 10, "potential_match", all, "Name similar to a listed entity in another emirate; different trade licence number. Asked for the licence copy.", MEMBERS.finance),
-    s("ningbo", 4, 50, "clear", [...all, "US BIS Entity List"], null, MEMBERS.owner),
-    s("gulf-cargo", 5, 120, "clear", all, null, MEMBERS.finance),
-  ];
-}
+/* ---------------- P1: credit limits ---------------- */
 
 function buildCreditLimits(): PartyCreditLimit[] {
   const day = (d: number) => fromNow(d * DAY).slice(0, 10);
-  const l = (party: string, i: number, amount: string, currency: string, source: PartyCreditLimit["source"], provider: string | null, from: number, to: number | null, status: PartyCreditLimit["status"] = "active", conditions: string | null = null): PartyCreditLimit => ({
-    id: uid(`credit:${party}:${i}`),
-    party_id: partyId(party),
-    amount,
-    currency,
-    source,
-    provider,
-    policy_ref: provider ? `POL-${2026}-${String(400 + i)}` : null,
-    valid_from: day(from),
-    valid_to: to === null ? null : day(to),
-    conditions,
-    status,
-    version: 1,
-    created_at: fromNow(from * DAY),
-    updated_at: fromNow(from * DAY),
-  });
+  const l = (party: string, i: number, amount: string, currency: string, source: PartyCreditLimit["source"], insurer: string | null, from: number, to: number | null, conditions: string | null = null): PartyCreditLimit => {
+    const valid_from = day(from);
+    const valid_to = to === null ? null : day(to);
+    const t = fromNow(0).slice(0, 10);
+    return {
+      id: uid(`credit:${party}:${i}`),
+      party_id: partyId(party),
+      amount,
+      currency,
+      source,
+      source_label: source === "internal" ? "Set by us" : "Credit insurer",
+      insurer_name: insurer,
+      policy_reference: insurer ? `POL-${2026}-${String(400 + i)}` : null,
+      valid_from,
+      valid_to,
+      conditions,
+      state: valid_from > t ? "upcoming" : valid_to && valid_to < t ? "expired" : "active",
+      archived_at: null,
+      version: 1,
+      created_at: fromNow(from * DAY),
+      updated_at: fromNow(from * DAY),
+    };
+  };
   return [
-    l("rhein-chemie", 1, "500000.00", "EUR", "internal", null, -500, -200, "superseded"),
-    l("rhein-chemie", 2, "750000.00", "EUR", "credit_insurer", "Continental Trade Credit Insurance", -200, 165, "active", "Cover 90% of the invoice value; report overdues within 60 days."),
-    l("savannah", 3, "250000.00", "USD", "export_credit_agency", "National export credit agency", -100, 265),
+    l("rhein-chemie", 1, "500000.00", "EUR", "internal", null, -500, -200),
+    l("rhein-chemie", 2, "750000.00", "EUR", "credit_insurer", "Continental Trade Credit Insurance", -200, 165, "Cover 90% of the invoice value; report overdues within 60 days."),
+    l("savannah", 3, "250000.00", "USD", "credit_insurer", "National export credit agency", -100, 265),
     l("busan-textile", 4, "300000.00", "USD", "internal", null, -300, null),
-    l("nairobi", 5, "80000.00", "USD", "internal", null, -60, 300, "active", "Advance of 30% on orders above USD 40,000."),
+    l("nairobi", 5, "80000.00", "USD", "internal", null, -60, 300, "Advance of 30% on orders above USD 40,000."),
     l("manchester", 6, "120000.00", "GBP", "internal", null, -30, null),
-    l("osaka", 7, "30000000", "JPY", "bank", "Kansai regional bank guarantee", -90, 30),
+    l("osaka", 7, "30000000", "JPY", "credit_insurer", "Kansai regional bank guarantee", -90, 30),
   ];
 }
 
 /* ---------------- the seed ---------------- */
 
 export interface PartiesSeed {
-  parties: Party[];
+  parties: StoredParty[];
   contacts: ContactRecord[];
   addresses: AddressRecord[];
   bankAccounts: BankRecord[];
   rules: DocumentRequirement[];
   facts: LearnedFact[];
-  screenings: PartyScreening[];
   creditLimits: PartyCreditLimit[];
   figures: Record<string, Figures>;
   dependents: Record<string, Dependent[]>;
@@ -740,7 +732,6 @@ export function partiesSeed(): PartiesSeed {
     bankAccounts: BANKS.map(buildBank),
     rules: RULES.map(buildRule),
     facts,
-    screenings: buildScreenings(),
     creditLimits: buildCreditLimits(),
     figures: Object.fromEntries(SPECS.map((s) => [partyId(s.key), { ...EMPTY_FIGURES, ...s.figures }])),
     dependents: Object.fromEntries(SPECS.map((s) => [partyId(s.key), s.dependents ?? []])),

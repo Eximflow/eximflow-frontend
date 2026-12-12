@@ -5,7 +5,7 @@ import { Fragment, useLayoutEffect, useMemo, useRef, useState, type KeyboardEven
 import { etagFor } from "@/lib/api/core/etag";
 import { errorMessage } from "@/lib/api/core/errors";
 import type { Subject } from "@/lib/api/core/keys";
-import { demoUser } from "@/lib/auth/session";
+import { useCurrentPerson } from "@/lib/auth/use-current-person";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
 import { touchTarget } from "@/components/ui/styles";
@@ -183,7 +183,8 @@ function CommentItem({ c, members, readOnly }: { c: Comment; members: Member[]; 
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(c.body);
   const name = memberName(members, c.author_id) ?? t("history.someone");
-  const mine = c.author_id === demoUser.id;
+  const meId = useCurrentPerson()?.id;
+  const mine = !!meId && c.author_id === meId;
 
   const save = () =>
     update.mutate(

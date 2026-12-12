@@ -3,7 +3,7 @@ import { apiUrl } from "@/lib/api/core/config";
 import { act, audit, checkIfMatch, invalidField, mockTable, mockUuid, nowIso, onMockReset, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import type { ImportsApi } from "./api";
 import { EXISTING, importFixtures, SAMPLE_PARTIES_CSV, UNFINISHED_IMPORT_ID, unfinishedCells } from "./fixtures";
-import { countryCode, mappingProblem, parseCsv, proposeMapping, summaryText, TEMPLATES, validateRow, type ImportKind, type ImportRecord, type ImportRow, type ImportSummary } from "./logic";
+import { countryCode, isImportKind, mappingProblem, parseCsv, proposeMapping, summaryText, TEMPLATES, validateRow, type ImportKind, type ImportRecord, type ImportRecordOfKind, type ImportRow, type ImportSummary } from "./logic";
 
 export const importsTable = mockTable(importFixtures, "Import");
 /** Raw cells and rows per import (the server keeps them in its own tables). */
@@ -61,7 +61,7 @@ function summarise(rows: ImportRow[]): ImportSummary {
   return { valid: count("valid"), invalid: count("invalid"), duplicate: count("duplicate"), created: count("created"), pending: count("pending"), skipped: count("skipped") };
 }
 
-function save(rec: ImportRecord, rows: ImportRow[]): ImportRecord {
+function save(rec: ImportRecordOfKind, rows: ImportRow[]): ImportRecord {
   const summary = summarise(rows);
   const next = { ...rec, summary, message: summaryText(summary, rec.status) };
   raw.set(rec.id, { cells: raw.get(rec.id)?.cells ?? [], rows });
@@ -90,7 +90,7 @@ export const importsMock: ImportsApi = {
     if (table.length < 2) throw invalidField("file", "This file has no rows to import.", "empty");
     const [headers, ...body] = table;
     return act(() => {
-      const rec: ImportRecord = { id: mockUuid(), kind, filename: name, status: "mapping_proposed", headers, mapping: null, proposal: proposeMapping(headers, kind, body.slice(0, 5)), row_count: body.length, summary: { pending: body.length, valid: 0, invalid: 0, duplicate: 0, created: 0, skipped: 0 }, message: "", created_at: nowIso(), completed_at: null };
+      const rec: ImportRecordOfKind = { id: mockUuid(), kind, filename: name, status: "mapping_proposed", headers, mapping: null, proposal: proposeMapping(headers, kind, body.slice(0, 5)), row_count: body.length, summary: { pending: body.length, valid: 0, invalid: 0, duplicate: 0, created: 0, skipped: 0 }, message: "", created_at: nowIso(), completed_at: null };
       importsTable.insert(rec);
       raw.set(rec.id, { cells: body, rows: [] });
       audit({ subject_type: "import", subject_id: rec.id, action: "create", summary: `Uploaded ${name} (${body.length} rows)` });
@@ -160,7 +160,10 @@ export const importsMock: ImportsApi = {
 export function registerImportsMockOps(): void {
   defineMockOp("list_imports", ({ query }) => importsMock.list(query));
   defineMockOp("get_import", ({ path }) => importsMock.get(path!.import_id));
-  defineMockOp("get_import_template", ({ path }) => importsMock.template(path!.kind));
+  defineMockOp("get_import_template", ({ path }) => {
+    if (!isImportKind(path!.kind)) throw problem(404, "This kind of import isn't available yet.", { code: "unknown_kind" });
+    return importsMock.template(path!.kind);
+  });
   defineMockOp("upload", ({ form }) => importsMock.upload(form!.get("file") as Blob & { name?: string }, ((form!.get("kind") as string) || "parties") as ImportKind));
   defineMockOp("confirm_mapping", ({ path, body }) => importsMock.confirmMapping(path!.import_id, body!.columns));
   defineMockOp("list_import_rows", ({ path, query }) => importsMock.rows(path!.import_id, query));

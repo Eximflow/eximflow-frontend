@@ -180,7 +180,7 @@ function message(shipment: number, forwarder: { id: string; name: string; contac
     contacts: forwarder.contacts.slice(0, 1).map((c) => ({ id: c.id, name: c.name })),
     subject,
     body: `Dear ${forwarder.name},\n\nPlease find attached the shipping instructions. Kindly confirm receipt.\n\nRegards,\nMeridian Exports`,
-    attachments: [{ document_id: documentId, document_type_code: "SI", filename: "shipping-instructions.pdf" }],
+    attachments: [{ document_id: documentId, document_type_code: "SI", filename: "shipping-instructions.pdf", out_of_date: false }],
     template_id: null,
     whatsapp_template_name: null,
     send_at: null,

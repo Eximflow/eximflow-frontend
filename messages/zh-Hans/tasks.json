@@ -1,0 +1,320 @@
+{
+  "title": "我的任务",
+  "noun": "任务",
+  "search": "搜索任务",
+  "loadMore": "加载更多任务",
+  "actions": {
+    "new": "新建任务",
+    "newKw": "添加 新建 任务 待办 提醒 跟进"
+  },
+  "scopes": {
+    "label": "任务归属",
+    "mine": "我的",
+    "team": "团队",
+    "unassigned": "未分配",
+    "overdue": "已逾期",
+    "done": "已完成"
+  },
+  "groupBy": {
+    "due": "到期日期",
+    "record": "记录",
+    "status": "状态"
+  },
+  "groups": {
+    "noRecord": "无关联记录"
+  },
+  "buckets": {
+    "overdue": "已逾期",
+    "today": "今天",
+    "tomorrow": "明天",
+    "this_week": "本周",
+    "later": "稍后",
+    "no_date": "无到期日期",
+    "closed": "已结束"
+  },
+  "status": {
+    "open": "待处理",
+    "in_progress": "进行中",
+    "waiting_external": "等待他方",
+    "blocked": "受阻",
+    "done": "已完成",
+    "cancelled": "已取消"
+  },
+  "priority": {
+    "urgent": "紧急",
+    "high": "高",
+    "normal": "普通",
+    "low": "低"
+  },
+  "source": {
+    "ai": "AI 建议",
+    "aiCreated": "由跟进功能创建",
+    "timer": "由截止计时器创建",
+    "tracking": "由实时追踪创建"
+  },
+  "sources": {
+    "manual": "人工",
+    "ai": "AI",
+    "timer": "截止计时器",
+    "tracking": "实时追踪"
+  },
+  "recordTypes": {
+    "shipment": "货运",
+    "sales_order": "销售订单",
+    "purchase_order": "采购订单",
+    "quotation": "报价单",
+    "invoice": "发票",
+    "party": "往来单位",
+    "letter_of_credit": "信用证",
+    "document": "单证"
+  },
+  "quick": {
+    "urgent": "紧急和高优先级",
+    "week": "本周到期",
+    "blocked": "受阻或等待中",
+    "ai": "来自 AI"
+  },
+  "fields": {
+    "title": "任务",
+    "status": "状态",
+    "priority": "优先级",
+    "assignee": "负责人",
+    "due": "到期",
+    "remind": "提醒我",
+    "remindDone": "已完成的任务不会发送提醒。",
+    "detail": "详情",
+    "detailPlaceholder": "需要做什么、相关链接、该咨询谁",
+    "noDate": "无日期",
+    "record": "记录",
+    "recordType": "记录类型",
+    "source": "创建者"
+  },
+  "row": {
+    "complete": "完成“{title}”",
+    "reopen": "重新打开“{title}”",
+    "select": "选择“{title}”",
+    "overdue": "已逾期 · {when}",
+    "checklistLabel": "清单已完成 {done}/{total}",
+    "archived": "已归档",
+    "aiOwner": "由 AI 处理",
+    "unassigned": "未分配",
+    "swipeHint": "完成",
+    "noDue": "无到期日期"
+  },
+  "keys": {
+    "next": "下一个任务",
+    "prev": "上一个任务",
+    "complete": "完成或重新打开任务",
+    "open": "打开任务",
+    "assign": "分配任务",
+    "due": "更改到期日期",
+    "select": "选择任务",
+    "short": {
+      "move": "移动",
+      "complete": "完成",
+      "open": "打开",
+      "assign": "分配",
+      "due": "到期日",
+      "select": "选择",
+      "new": "新建任务"
+    },
+    "label": "键盘快捷键"
+  },
+  "toast": {
+    "completed": "已完成“{title}”",
+    "reload": "重新加载",
+    "bulkCompleted": "{count, plural, other {已完成 # 项任务}}",
+    "bulkAssigned": "{count, plural, other {已改派 # 项任务}}",
+    "bulkRescheduled": "{count, plural, other {已改期 # 项任务}}",
+    "bulkPriority": "{count, plural, other {已为 # 项任务设置优先级}}",
+    "bulkArchived": "{count, plural, other {已归档 # 项任务}}",
+    "bulkPartial": "{ok} 项已完成 · {failed, plural, other {# 项未能更改（他人已修改），仍保持选中。}}"
+  },
+  "bulk": {
+    "complete": "完成",
+    "allDone": "这些任务已完成",
+    "assign": "改派…",
+    "reschedule": "改期…",
+    "priority": "设置优先级…",
+    "archive": "归档",
+    "assignTitle": "{count, plural, other {改派 # 项任务}}",
+    "rescheduleTitle": "{count, plural, other {为 # 项任务改期}}",
+    "priorityTitle": "{count, plural, other {为 # 项任务设置优先级}}",
+    "assignApply": "{count, plural, other {改派 # 项任务}}",
+    "rescheduleApply": "{count, plural, other {为 # 项任务改期}}",
+    "priorityApply": "{count, plural, other {为 # 项任务设置优先级}}"
+  },
+  "board": {
+    "label": "按状态查看任务",
+    "empty": "暂无任务",
+    "readOnly": "您的角色无法更改任务。"
+  },
+  "empty": {
+    "filtered": "没有符合这些筛选条件的任务",
+    "mine": {
+      "title": "您的清单中暂无内容",
+      "body": "您创建或被分配的任务会显示在此处，并按到期时间排序。"
+    },
+    "team": {
+      "title": "团队没有未完成的任务",
+      "body": "所有货运、订单和往来单位中未完成的任务会显示在此处。"
+    },
+    "unassigned": {
+      "title": "每项任务都有负责人",
+      "body": "尚无人认领的任务会显示在此处。"
+    },
+    "overdue": {
+      "title": "没有已逾期的任务",
+      "body": "超过到期日期的未完成任务会显示在此处。"
+    },
+    "done": {
+      "title": "暂无已完成的任务",
+      "body": "您完成的任务会移至此处。"
+    }
+  },
+  "drawer": {
+    "title": "任务",
+    "noun": "任务",
+    "notFound": "该任务不存在或已被删除。",
+    "loadFailed": "无法加载该任务，请重试。",
+    "more": "更多任务操作",
+    "copyLink": "复制链接",
+    "linkCopied": "已复制任务链接",
+    "archive": "归档任务",
+    "archived": "已归档“{title}”",
+    "restore": "恢复",
+    "archivedBanner": "已于 {when} 归档。请先恢复后再修改。",
+    "tabsLabel": "评论和历史记录",
+    "comments": "评论",
+    "history": "历史记录",
+    "created": "创建于 {when}",
+    "completedAt": "完成于 {when}",
+    "overdue": "已逾期",
+    "close": "关闭",
+    "complete": "完成任务",
+    "reopen": "重新打开任务"
+  },
+  "checklist": {
+    "title": "清单",
+    "progress": "已完成 {done}/{total}",
+    "remove": "删除“{label}”",
+    "add": "新建清单项",
+    "addPlaceholder": "添加一项，然后按 Enter",
+    "addButton": "添加项目"
+  },
+  "create": {
+    "title": "新建任务",
+    "titlePlaceholder": "致电买方，询问信用证修改事宜",
+    "recordPlaceholder": "货运、订单、往来单位…",
+    "checklistHint": "每行一项",
+    "another": "再建一个",
+    "cancel": "取消",
+    "submit": "创建任务",
+    "created": "已创建“{title}”"
+  },
+  "errors": {
+    "titleRequired": "请为任务命名",
+    "recordRequired": "请选择该任务相关的记录",
+    "remindPast": "请选择一个未来的提醒时间",
+    "checklistFull": "清单最多可包含 {max} 项"
+  },
+  "anchors": {
+    "booking_confirmed": "订舱确认",
+    "si_cutoff": "SI 截止时间",
+    "vgm_cutoff": "VGM 截止时间",
+    "cy_cutoff": "CY 截止时间",
+    "etd": "预计离港",
+    "eta": "预计到港",
+    "delivered": "已交付"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "订舱",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "交付"
+  },
+  "playbooks": {
+    "title": "操作手册",
+    "meta": "货运的任务模板",
+    "intro": "操作手册会将相同的任务添加到每个适用的货运中，到期日期相对于货运日期计算，例如在 VGM 截止时间前一天提交 VGM。",
+    "new": "新建操作手册",
+    "showArchived": "显示已归档",
+    "empty": "暂无操作手册",
+    "emptyBody": "为您每票货运都会重复的步骤创建一个操作手册。",
+    "steps": "{count, plural, other {# 个步骤}}",
+    "updated": "更新于 {when}",
+    "archived": "已归档",
+    "actions": "{name} 的操作",
+    "apply": "应用到货运…",
+    "archive": "归档",
+    "archiveTitle": "归档“{name}”？",
+    "archiveBody": "它已创建的任务会保留在相应货运中。已归档的操作手册无法再应用。",
+    "archiveConfirm": "归档操作手册",
+    "archivedToast": "已归档“{name}”",
+    "timeline": "按顺序排列的步骤",
+    "offsetChip": "{anchor} {direction, select, before {前} other {后}} {count} 天",
+    "editorHint": "到期日期以货运日期为起算点，按工作区时区计算。",
+    "name": "名称",
+    "appliesTo": "适用于",
+    "appliesToPlaceholder": "出口 · 整柜",
+    "description": "说明",
+    "stepsTitle": "步骤",
+    "stepTitle": "任务",
+    "anchor": "起算日期",
+    "offset": "天数",
+    "hour": "时间",
+    "shipmentOwner": "货运负责人",
+    "removeStep": "删除步骤 {n}",
+    "addStep": "添加步骤",
+    "stepSummary": "{count, plural, =0 {当天} other {{anchor}{direction, select, before {前} other {后}} # 天}}，{hour}:00 执行",
+    "save": "保存操作手册",
+    "create": "创建操作手册",
+    "saved": "已保存“{name}”",
+    "created": "已创建“{name}”",
+    "errors": {
+      "name": "请为操作手册命名",
+      "nameTaken": "已有其他操作手册使用此名称",
+      "stepTitle": "请为任务命名",
+      "offset": "须在 −365 至 365 天之间",
+      "hour": "须为 0 至 23 的整点小时",
+      "noSteps": "请至少添加一个步骤",
+      "stale": "有人修改了此操作手册。请重新加载以查看其更改。",
+      "reload": "重新加载",
+      "assigneeNotMember": "此人不是该工作区的成员",
+      "gone": "此操作手册已被其他人归档或删除。"
+    }
+  },
+  "apply": {
+    "title": "应用操作手册",
+    "description": "选择一票货运和一个操作手册，预览它将添加的任务。",
+    "descriptionFor": "预览该操作手册将为 {ref} 添加的任务。",
+    "shipment": "货运",
+    "shipmentPlaceholder": "搜索货运",
+    "playbook": "操作手册",
+    "playbookPlaceholder": "选择操作手册",
+    "previewCaption": "操作手册将创建的任务",
+    "colTask": "任务",
+    "colDue": "到期",
+    "colOwner": "负责人",
+    "checklist": "{count, plural, other {# 个清单项}}",
+    "inPast": "已过期",
+    "whenKnown": "{anchor}确定后",
+    "summary": "{count, plural, =0 {暂时无法确定任何任务的日期。} other {将创建 # 项任务。}}",
+    "waitingNote": "{count, plural, other {# 项任务等待其日期确定。}}",
+    "alreadyNote": "{count, plural, other {# 项任务此前已应用。}}",
+    "pastNote": "部分到期日期已过；它们将显示为已逾期。",
+    "submit": "{count, plural, =0 {创建任务} other {创建 # 项任务}}",
+    "done": "{count, plural, =0 {未添加新任务} other {已添加 # 项任务}}",
+    "readOnly": "您的角色无法为货运添加任务。",
+    "skippedTitle": "已跳过的步骤",
+    "skipped": {
+      "anchor_unknown": "{step}等待其日期（{anchor}尚未确定）",
+      "already_applied": "{step}：已应用于此货运"
+    },
+    "archived": "此操作手册已归档，无法应用。",
+    "close": "完成"
+  }
+}

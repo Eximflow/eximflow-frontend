@@ -108,7 +108,7 @@ describe("http adapters call the real endpoints", () => {
     await messagesApi.send({ subject_type: "shipment", subject_id: "s1", channel: "email", party_id: "p1", contact_ids: ["c1"], body: "Hi", confirm_first_contact: false }, { idempotencyKey: "s1" });
     await messagesApi.undo("o1");
     await messagesApi.communicationLog({ subject_type: "shipment", subject_id: "s1" });
-    await messagesApi.logInteraction({ subject_type: "party", subject_id: "p1", kind: "call", direction: "outbound", summary: "x", occurred_at: "2026-12-02T00:00:00Z" });
+    await messagesApi.logInteraction({ subject_type: "party", subject_id: "p1", kind: "call", direction: "outbound", create_task: false, summary: "x", occurred_at: "2026-12-02T00:00:00Z" });
     const recipients = await messagesApi.recipients("p1");
     await messagesApi.attachments({ type: "shipment", id: "s1" });
     expect(calls.map(path)).toEqual([

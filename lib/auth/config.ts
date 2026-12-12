@@ -2,12 +2,17 @@
  * Which auth provider runs, and which paths need no session. Pure constants: shared by proxy.ts (edge),
  * the session provider and tests.
  */
+import { isProductionDeploy } from "@/lib/deploy";
+
 export type AuthKind = "clerk" | "demo";
 
 export const CLERK_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? "";
 
-/** Clerk when its publishable key is set; otherwise the demo sign-in with the backend's fake tokens. */
-export const authKind: AuthKind = CLERK_PUBLISHABLE_KEY ? "clerk" : "demo";
+/**
+ * Clerk when its publishable key is set; otherwise the demo sign-in with the backend's fake tokens.
+ * A production build is always Clerk (#6): the demo sign-in is never reachable there.
+ */
+export const authKind: AuthKind = isProductionDeploy || CLERK_PUBLISHABLE_KEY ? "clerk" : "demo";
 
 export const SIGN_IN_PATH = "/sign-in";
 

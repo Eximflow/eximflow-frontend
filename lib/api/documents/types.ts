@@ -1,7 +1,6 @@
 /**
  * Types for Group I (documents and templates). Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); the few shapes for endpoints that aren't in openapi.json yet (document sets, courier
- * dispatches, per-buyer template variants, the consistency matrix) are written here and marked `MOCK`.
+ * (`lib/api/schema.d.ts`); inputs that leave server-defaulted fields optional are written here.
  */
 import type { Schema } from "@/lib/api/core/typed";
 
@@ -69,7 +68,15 @@ export interface GeneratedFilters {
   quotation_id?: string | null;
   purchase_order_id?: string | null;
   type?: ComposeDocType | null;
+  // #229 out-of-date start
+  out_of_date?: boolean | null;
+  // #229 out-of-date end
 }
+
+// #229 out-of-date start
+export type ReissueRead = Schema<"ReissueRead">;
+export type ReissueRequest = Schema<"ReissueRequest">;
+// #229 out-of-date end
 
 export type DocumentData = Schema<"DocumentDataRead">;
 export type DocumentDataUpdate = Schema<"DocumentDataUpdate">;
@@ -90,7 +97,7 @@ export type Json = null | boolean | number | string | Json[] | { [key: string]: 
 export type DocumentFields = Schema<"DocumentFieldsRead">;
 export type FieldGroupRead = Schema<"FieldGroupRead">;
 export type DocumentField = Schema<"FieldRead">;
-export type FieldEvidence = Schema<"EvidenceRead">;
+export type FieldEvidence = Schema<"app__schemas__document__EvidenceRead">;
 export type EvidenceBoxRead = Schema<"BoxRead">;
 export type FieldDataType = Schema<"FieldDataType">;
 export type FieldGroup = Schema<"FieldGroup">;
@@ -152,158 +159,67 @@ export type DocumentTemplatePage = Schema<"DocumentTemplatePage">;
 export type DocumentTemplateCreate = WithDefaults<Schema<"DocumentTemplateCreate">, "is_active" | "is_default" | "letterhead_lines" | "locale" | "variant">;
 export type DocumentTemplateUpdate = Schema<"DocumentTemplateUpdate">;
 export type BuiltinTemplate = Schema<"BuiltinTemplateRead">;
-export type TemplatePreviewRequest = WithDefaults<Schema<"TemplatePreviewRequest">, "letterhead_lines">;
+/** The designer layout as the API stores it (#333). */
+export type TemplateLayoutWire = Schema<"TemplateLayout">;
+/** get_template_layout_schema: every block kind with the item keys and options it takes. */
+export type TemplateLayoutSchema = Schema<"TemplateLayoutSchemaRead">;
+export type TemplatePreviewRequest = WithDefaults<Schema<"TemplatePreviewRequest">, "letterhead_lines" | "locale">;
 export type Brand = Schema<"BrandRead">;
 export type BrandImage = Schema<"BrandImageRead">;
 
-/* ---------------- MOCK: per-buyer template variants (TPL-03) ---------------- */
+/* ---------------- per-buyer template variants (TPL-03) ---------------- */
 
 /** Layout options a buyer variant can switch (TPL-03). */
-export interface VariantOptions {
-  show_hs_codes: boolean;
-  show_net_weight: boolean;
-  show_origin_per_line: boolean;
-  /** Packing lists usually hide prices; some buyers want them. */
-  show_unit_prices: boolean;
-  show_buyer_po: boolean;
-  /** Print the totals in words (common on invoices for South Asia, Middle East and LatAm banks). */
-  amount_in_words: boolean;
-}
+export type VariantOptions = Schema<"VariantOptions">;
 
-/** MOCK: `/templates/{doc_type}/variants` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface TemplateVariant {
-  id: string;
-  document_type_code: ComposeDocType;
-  party_id: string;
-  party_name: string;
-  party_country: string;
-  /** The language this buyer's documents print in (BCP 47, e.g. "es", "pt-BR"). */
-  locale: string;
-  /** The workspace template the variant starts from; null = the type's default template. */
-  template_id: string | null;
-  options: VariantOptions;
-  /** Wording that replaces the template's for this buyer, by slot. */
-  wording: Partial<Record<VariantWordingSlot, string>>;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
+/** A buyer's choices for one document type. The backend always returns all four wording slots, null when unset. */
+export type TemplateVariant = Schema<"TemplateVariantRead">;
 
 export type VariantWordingSlot = "declaration" | "payment_note" | "marks_note" | "footer";
 
 export interface TemplateVariantCreate {
   party_id: string;
-  locale?: string;
+  locale?: string | null;
   template_id?: string | null;
   options?: Partial<VariantOptions>;
-  wording?: TemplateVariant["wording"];
+  wording?: Schema<"VariantWordingIn">;
   notes?: string | null;
 }
 
 export type TemplateVariantUpdate = Partial<Omit<TemplateVariantCreate, "party_id">>;
 
-/* ---------------- MOCK: document sets (DOC-10) ---------------- */
+/* ---------------- document sets (DOC-10) ---------------- */
 
-export type DocumentSetPurpose = "bank_presentation" | "buyer" | "customs_broker" | "insurer" | "other";
-export type DocumentSetStatus = "draft" | "merged" | "awaiting_approval" | "sent";
+export type DocumentSetPurpose = Schema<"DocumentSetPurpose">;
+export type DocumentSetStatus = Schema<"DocumentSetStatus">;
+export type DocumentSetChannel = Schema<"DocumentSetChannel">;
+/** `changed_fields` and `out_of_date` are server-defaulted; the mock and fixtures may leave them out (no change). */
+export type DocumentSetItem = WithDefaults<Schema<"DocumentSetItemRead">, "changed_fields" | "out_of_date">;
+export type DocumentSet = Omit<Schema<"DocumentSetRead">, "items"> & { items: DocumentSetItem[] };
+/** What `send_document_set` answers (202): the outbound message, with the approval and outbox item it created. */
+export type DocumentSetSendResult = Schema<"OutboundMessageRead">;
 
-export interface DocumentSetItem {
-  document_id: string;
-  document_type_code: string;
-  doc_number: string | null;
-  /** Position in the merged PDF, 1-based. */
-  position: number;
-  originals: number;
-  copies: number;
-  page_count: number | null;
-  /** Locked (finalised) when the set was last saved. */
-  final: boolean;
-}
-
-/** MOCK: `/document-sets` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface DocumentSet {
-  id: string;
-  name: string;
-  shipment_id: string;
-  shipment_ref: string;
-  purpose: DocumentSetPurpose;
-  lc_id: string | null;
-  recipient_party_id: string | null;
-  recipient_name: string | null;
-  items: DocumentSetItem[];
-  status: DocumentSetStatus;
-  merged_document_id: string | null;
-  merged_at: string | null;
-  approval_id: string | null;
-  note: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
-
-export interface DocumentSetItemInput {
-  document_id: string;
-  originals?: number;
-  copies?: number;
-}
-
-export interface DocumentSetCreate {
-  name: string;
-  shipment_id: string;
-  purpose: DocumentSetPurpose;
+export type DocumentSetItemInput = WithDefaults<Schema<"DocumentSetItemIn">, "originals" | "copies">;
+export type DocumentSetCreate = Omit<Schema<"DocumentSetCreate">, "items" | "lc_id" | "recipient_party_id" | "note"> & {
   lc_id?: string | null;
   recipient_party_id?: string | null;
+  note?: string | null;
   items: DocumentSetItemInput[];
-  note?: string | null;
-}
-
+};
 export type DocumentSetUpdate = Partial<Omit<DocumentSetCreate, "shipment_id">>;
+export type DocumentSetSend = WithDefaults<Schema<"DocumentSetSend">, "channel" | "confirm_first_contact" | "note">;
+// set reissue start
+/** What `reissue_document_set` answers (200): the set (back to draft, items swapped) and which documents were redrafted. */
+export type DocumentSetReissue = Omit<Schema<"DocumentSetReissueRead">, "document_set" | "unchanged"> & { document_set: DocumentSet; unchanged?: string[] };
+// set reissue end
 
-export interface DocumentSetSend {
-  recipient_party_id: string;
-  recipient_contact_ids: string[];
-  channel?: "email" | "portal";
-  note?: string | null;
-}
+/* ---------------- courier dispatches (DOC-11) ---------------- */
 
-/* ---------------- MOCK: courier dispatches (DOC-11) ---------------- */
-
-export type Courier = "dhl" | "fedex" | "ups" | "aramex" | "tnt" | "bluedart" | "other";
-export type DispatchStatus = "prepared" | "sent" | "delivered" | "returned";
-
-export interface DispatchContent {
-  document_id: string | null;
-  label: string;
-  originals: number;
-  copies: number;
-}
-
-/** MOCK: `/courier-dispatches` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface CourierDispatch {
-  id: string;
-  shipment_id: string;
-  shipment_ref: string;
-  document_set_id: string | null;
-  courier: Courier;
-  courier_name: string | null;
-  awb: string;
-  recipient_party_id: string | null;
-  recipient_name: string;
-  recipient_country: string;
-  contents: DispatchContent[];
-  status: DispatchStatus;
-  sent_at: string | null;
-  delivered_at: string | null;
-  tracking_url: string | null;
-  note: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-}
+export type Courier = Schema<"Courier">;
+export type DispatchStatus = Schema<"DispatchStatus">;
+/** One line of what was inside; the same shape on the way in and out (the server defaults originals to 1, copies to 0). */
+export type DispatchContent = Schema<"DispatchContentRead">;
+export type CourierDispatch = Schema<"CourierDispatchRead">;
 
 export interface CourierDispatchCreate {
   shipment_id: string;
@@ -312,7 +228,8 @@ export interface CourierDispatchCreate {
   courier_name?: string | null;
   awb: string;
   recipient_party_id?: string | null;
-  recipient_name: string;
+  /** The backend fills it from the party when one is given. */
+  recipient_name?: string | null;
   recipient_country: string;
   contents: DispatchContent[];
   note?: string | null;
@@ -324,42 +241,11 @@ export interface CourierDispatchUpdate extends Partial<Omit<CourierDispatchCreat
   delivered_at?: string | null;
 }
 
-/* ---------------- MOCK: consistency matrix (DOC-09) ---------------- */
+/* ---------------- consistency view (DOC-09) ---------------- */
 
-export type ConsistencyCellState = "match" | "mismatch" | "missing" | "not_applicable";
-
-export interface ConsistencySourceColumn {
-  /** "MASTER" (the records) or a document type code ("CI", "PL", "BL_DRAFT", "LC"…), as the check names sources. */
-  source: string;
-  document_id: string | null;
-  document_type_code: string | null;
-  doc_number: string | null;
-}
-
-export interface ConsistencyCell {
-  value: string | null;
-  document_id: string | null;
-  evidence_ref: string | null;
-  state: ConsistencyCellState;
-}
-
-export interface ConsistencyRow {
-  field_key: string;
-  label: string;
-  /** The source every other cell is compared with. */
-  reference: string;
-  cells: Record<string, ConsistencyCell>;
-  state: "match" | "mismatch" | "missing";
-  discrepancy_ids: string[];
-  severity: Severity | null;
-}
-
-/** MOCK: `GET /shipments/{id}/consistency` is not in openapi.json (API_PLAN: P1, "new"). */
-export interface ConsistencyMatrix {
-  shipment_id: string;
-  check_run_id: string | null;
-  computed_at: string;
-  columns: ConsistencySourceColumn[];
-  rows: ConsistencyRow[];
-  counts: { match: number; mismatch: number; missing: number };
-}
+export type ConsistencyRead = Schema<"ConsistencyRead">;
+export type ConsistencyColumn = Schema<"ConsistencyColumn">;
+export type ConsistencyRow = Schema<"ConsistencyRow">;
+export type ConsistencyCell = Schema<"ConsistencyCell">;
+export type ConsistencyFlag = Schema<"ConsistencyFlag">;
+export type ConsistencySummary = Schema<"ConsistencySummary">;

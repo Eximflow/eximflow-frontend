@@ -7,10 +7,11 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button, Countdown, IconArrowRight, IconCheck, IconPlus, Ring, Tooltip } from "@/components/ui";
 import { AiMark } from "@/components/ai";
-import { formatInZones } from "@/lib/format";
+import { formatDateTime, formatInZones } from "@/lib/format";
+import { getLocaleContext } from "@/lib/locale-context";
 import { useNow } from "@/lib/use-now";
 import { useAiFeature } from "@/lib/api/me";
-import { useShipmentExceptions, useShipmentRequirements, useShipmentTrips, useShipmentTracking, useTransitionShipment, useUpdateTrip, type InlandTripStatus, type RiskReason, type TransitionOption } from "@/lib/api/shipments";
+import { useShipmentExceptions, useShipmentRequirements, useShipmentTrips, useShipmentTracking, useTransitionShipment, useUpdateTrip, type InlandTrip, type InlandTripStatus, type RiskReason, type TransitionOption } from "@/lib/api/shipments";
 import { portTimeZone, sortedMoves, TRIP_FLOW } from "@/lib/api/shipments/logic";
 import { useToast } from "@/components/ui";
 import { useShipLabels, useShipT } from "../i18n";
@@ -20,6 +21,7 @@ import { RiskDot } from "../parts/risk-chip";
 import { RouteCard } from "../parts/route-card";
 import { useShipmentRecord } from "../record/context";
 import { Section, SectionState, TabTitle } from "./section";
+import { NextStepsPanel } from "@/components/ai-ops/next-steps";
 
 /** Where each risk reason is fixed. */
 function reasonTab(code: string): "booking" | "tracking" | "money" | "tasks" | "documents" | null {
@@ -174,7 +176,14 @@ function NextSteps() {
   );
 }
 
-function InlandTrips() {
+/** "to 361008, IN-GJ · 312 km": the destination inputs, only the ones that are set. */
+function tripEnd(trip: InlandTrip, t: ReturnType<typeof useShipT>): string | null {
+  const place = [trip.to_postal_code, trip.to_region].filter(Boolean).join(", ");
+  const parts = [place ? t("trip.toPlace", { place }) : null, trip.distance_km == null ? null : new Intl.NumberFormat(getLocaleContext().formatLocale, { style: "unit", unit: "kilometer" }).format(trip.distance_km)].filter(Boolean);
+  return parts.length ? parts.join(" · ") : null;
+}
+
+export function InlandTrips() {
   const t = useShipT();
   const toast = useToast();
   const ctx = useShipmentRecord();
@@ -206,7 +215,7 @@ function InlandTrips() {
                   <div className="truncate text-[13.5px] text-ink">
                     {trip.from_place} <span className="text-ink-4">→</span> {trip.to_place}
                   </div>
-                  <div className="text-[12px] text-ink-4">{[t(`trip.legs.${trip.leg}`), trip.transporter_name, trip.vehicle_number, t(`trip.statuses.${trip.status}`)].filter(Boolean).join(" · ")}</div>
+                  <div className="text-[12px] text-ink-4">{[t(`trip.legs.${trip.leg}`), trip.transporter_name, trip.vehicle_number, tripEnd(trip, t), t(`trip.statuses.${trip.status}`), trip.planned_departure_at ? formatDateTime(trip.planned_departure_at, { timeZone: portTimeZone(trip.leg === "pre_carriage" ? ctx.detail.pol : ctx.detail.pod) ?? undefined }) : null].filter(Boolean).join(" · ")}</div>
                 </div>
                 {ctx.canWrite && (
                   <div className="flex gap-1.5">
@@ -292,6 +301,9 @@ export function PlanTab() {
           <InlandTrips />
         </div>
         <div className="flex min-w-0 flex-col gap-4">
+          <div className="rounded-card border border-hairline bg-panel px-4 py-3.5 shadow-raise md:px-5">
+            <NextStepsPanel subjectType="shipment" subjectId={ctx.id} />
+          </div>
           <DocumentsProgress />
           <Section title={t("deadline.title")} className={cn(ctx.railVisible && "hidden")}>
             <DeadlineList deadlines={s?.next_deadlines ?? []} placeZone={portTimeZone(d.pol) ?? undefined} placeLabel={d.pol ?? undefined} limit={8} />

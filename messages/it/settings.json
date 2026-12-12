@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "Annulla",
+    "save": "Salva modifiche",
+    "saving": "Salvataggio…",
+    "saved": "Salvato",
+    "edit": "Modifica",
+    "add": "Aggiungi",
+    "archive": "Archivia",
+    "restore": "Ripristina",
+    "remove": "Rimuovi",
+    "close": "Chiudi",
+    "back": "Indietro",
+    "retry": "Riprovare",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "notStated": "Non indicato",
+    "comingSoon": "In arrivo",
+    "showArchived": "Mostra archiviati",
+    "default": "Predefinito",
+    "makeDefault": "Imposta come predefinito",
+    "readOnly": "Il Suo ruolo può vederlo ma non modificarlo.",
+    "readOnlyNamed": "Solo {who} può modificarlo.",
+    "archived": "Archiviato",
+    "active": "Attivo",
+    "you": "Lei",
+    "open": "Apri",
+    "more": "Altro",
+    "yes": "Sì",
+    "no": "No",
+    "optional": "Facoltativo",
+    "search": "Cerca",
+    "discard": "Scarta modifiche",
+    "done": "Fatto",
+    "archivedToast": "{name} archiviato",
+    "restoredToast": "{name} ripristinato",
+    "savedToast": "Salvato",
+    "createdToast": "{name} aggiunto"
+  },
+  "groups": {
+    "company": "Azienda",
+    "people": "Persone e accessi",
+    "documents": "Documenti e messaggi",
+    "money": "Denaro",
+    "rules": "Regole e paesi",
+    "data": "Dati e collegamenti",
+    "account": "Account"
+  },
+  "sections": {
+    "company": {
+      "label": "Azienda",
+      "description": "Ragione sociale, indirizzo, logo, firmatari, valuta, esercizio finanziario, fuso orario"
+    },
+    "registrations": {
+      "label": "Iscrizioni",
+      "description": "Codici fiscali e commerciali dal Suo pacchetto paese, con promemoria di scadenza"
+    },
+    "bank-accounts": {
+      "label": "Conti bancari",
+      "description": "Conti che ricevono i pagamenti e che compaiono su proforma e fatture"
+    },
+    "locations": {
+      "label": "Filiali e sedi",
+      "description": "Uffici, stabilimenti e magazzini; codici fiscali per sede"
+    },
+    "entities": {
+      "label": "Entità giuridiche",
+      "description": "Le società con cui il Suo gruppo commercia: profilo, numerazione, riepilogo di gruppo"
+    },
+    "users": {
+      "label": "Utenti",
+      "description": "Inviti persone, modifichi ruoli e limiti di approvazione, disattivi"
+    },
+    "roles": {
+      "label": "Ruoli e permessi",
+      "description": "Cosa può vedere e fare ogni ruolo"
+    },
+    "approval-limits": {
+      "label": "Limiti di approvazione",
+      "description": "Limiti per ruolo, soglia di margine, pagamenti che approva il titolare"
+    },
+    "numbering": {
+      "label": "Numerazione",
+      "description": "Serie di riferimento per documento, con azzeramento a inizio esercizio"
+    },
+    "templates": {
+      "label": "Modelli di documento",
+      "description": "Intestazione, impaginazione e testi per tipo di documento e lingua"
+    },
+    "message-templates": {
+      "label": "Modelli di messaggio",
+      "description": "Testi e-mail e WhatsApp con campi di unione"
+    },
+    "lists": {
+      "label": "Condizioni di pagamento ed elenchi",
+      "description": "Condizioni di pagamento, unità, tipi di imballaggio, porti personalizzati"
+    },
+    "fx-rates": {
+      "label": "Tassi di cambio",
+      "description": "Tassi per data e fonte; aggiunga o importi"
+    },
+    "country-packs": {
+      "label": "Pacchetti paese",
+      "description": "Paesi di cui usa le regole e i relativi parametri datati"
+    },
+    "rule-packs": {
+      "label": "Pacchetti di regole",
+      "description": "Quali documenti richiede ogni rotta; versioni; suggerimenti dell'IA"
+    },
+    "integrations": {
+      "label": "Integrazioni",
+      "description": "E-mail, WhatsApp, Tally e altro"
+    },
+    "api-keys": {
+      "label": "Chiavi API",
+      "description": "Chiavi per i Suoi sistemi: ambiti, rotazione e registro delle richieste"
+    },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "Invii eventi ai Suoi sistemi: sottoscrizioni, segreto di firma, consegne"
+    },
+    "data": {
+      "label": "Importazione ed esportazione",
+      "description": "Porti dati da Excel; importazioni ed esportazioni passate"
+    },
+    "audit": {
+      "label": "Registro di controllo",
+      "description": "Ogni modifica: chi, quando, cosa"
+    },
+    "security": {
+      "label": "Sicurezza",
+      "description": "Accesso in due passaggi, sessioni, metodi di accesso, area dei dati"
+    },
+    "billing": {
+      "label": "Utilizzo e crediti",
+      "description": "Crediti IA, utilizzo di questo mese e richieste"
+    },
+    "purchasing": {
+      "label": "Acquisti",
+      "description": "Tolleranze di abbinamento, eccedenze di ricevimento e avvisi di scadenza"
+    },
+    "holidays": {
+      "label": "Giorni lavorativi e festivi",
+      "description": "Festivi per paese, le Sue aggiunte e rimozioni e un calcolatore di giorni lavorativi"
+    }
+  },
+  "home": {
+    "title": "Impostazioni",
+    "meta": "Configurazione dello spazio di lavoro",
+    "rail": "Sezioni delle impostazioni",
+    "intro": "Tutto ciò che definisce il funzionamento del Suo spazio di lavoro: dati dell'azienda, persone, documenti, denaro, regole del commercio e collegamenti.",
+    "search": "Cerca nelle impostazioni",
+    "searchPlaceholder": "Cerca nelle impostazioni — provi «gstin» o «invito»",
+    "searchShortcut": "Cerca nelle impostazioni",
+    "noMatch": "Nulla corrisponde a “{q}”",
+    "noMatchBody": "Provi un'altra parola, come il nome di un codice, di un documento o di una persona.",
+    "hints": {
+      "registrations": "{count, plural, one {# richiede attenzione} other {# richiedono attenzione}}",
+      "integrationsAttention": "{count, plural, one {# da ricollegare} other {# da ricollegare}}",
+      "integrationsConnected": "{count} collegati"
+    },
+    "ai": {
+      "title": "Funzioni IA",
+      "metaOn": "{count} di {total} attive",
+      "offBody": "L'IA è disattivata per questo spazio di lavoro. Ogni attività funziona comunque a mano; attivi una funzione per farla aiutare dall'IA.",
+      "manual": "A mano:",
+      "toggle": "IA per {name}",
+      "turnedOn": "{name} è attivo",
+      "turnedOff": "{name} è disattivato. Resta la modalità manuale.",
+      "readOnly": "I titolari e gli amministratori attivano o disattivano le funzioni IA."
+    }
+  },
+  "delete": {
+    "title": "Elimina questo spazio di lavoro",
+    "description": "Tutto viene rimosso dopo un periodo di tolleranza di {days} giorni. Può annullare fino ad allora.",
+    "point1": "Per {days} giorni non viene eliminato nulla. Un titolare può annullare fino ad allora.",
+    "point2": "Dopo, record, file e messaggi vengono rimossi definitivamente.",
+    "point3": "I record che la legge ci obbliga a conservare (fatture, registro di controllo) vengono tenuti solo per il tempo richiesto, poi rimossi.",
+    "exportFirst": "Scarichi prima un'esportazione completa, se potrebbe servirle in seguito.",
+    "typeName": "Digiti il nome dello spazio di lavoro, {name}, per confermare",
+    "confirm": "Programma eliminazione",
+    "scheduled": "Questo spazio di lavoro verrà eliminato il {date} ({count, plural, one {# giorno} other {# giorni}} rimanenti).",
+    "running": "Questo spazio di lavoro è in fase di eliminazione.",
+    "cancel": "Annulla eliminazione",
+    "cancelled": "Eliminazione annullata. Il Suo spazio di lavoro resta."
+  },
+  "company": {
+    "intro": "I dati che ogni documento riporta: chi siete, dove siete registrati, chi firma, e come si contano denaro e tempo.",
+    "readOnly": "I titolari e gli amministratori modificano i dati dell'azienda.",
+    "identity": "Identità",
+    "identityMeta": "Nomi sui documenti e modalità di commercio",
+    "editIdentity": "Modifica identità",
+    "address": "Sede legale",
+    "addressMeta": "Riportata su ogni documento",
+    "editAddress": "Modifica sede legale",
+    "draftElsewhere": "{fields}: non applicato qui. Apri «{where}» e redigi lì.",
+    "money": "Denaro e tempo",
+    "moneyMeta": "Valuta di base, esercizio finanziario, fuso orario",
+    "editMoney": "Modifica denaro e tempo",
+    "signatories": "Firmatari",
+    "signatoriesMeta": "Persone che firmano i documenti; firma il predefinito, salvo scelta diversa",
+    "editSignatories": "Modifica firmatari",
+    "signatoriesHelp": "Aggiunga tutti coloro che possono firmare proforma, fatture e dichiarazioni. Si usa il firmatario predefinito, salvo che qualcuno ne scelga un altro.",
+    "noSignatories": "Nessun firmatario ancora. Non si possono emettere documenti finché non viene indicato chi li firma.",
+    "addSignatory": "Aggiungi firmatario",
+    "saveSignatories": "Salva firmatari",
+    "defaultSignatory": "Firmatario predefinito",
+    "removeSignatory": "Rimuovi {name}",
+    "thisSignatory": "questo firmatario",
+    "designationPlaceholder": "Direttore, responsabile export…",
+    "notLinked": "Non collegato a un utente",
+    "linkedTo": "utente {name}",
+    "hasSignature": "Firma archiviata",
+    "noSignature": "Nessuna immagine di firma",
+    "region": "Area dei dati",
+    "regionMeta": "Dove sono conservati i Suoi dati. Ci contatti per spostarli.",
+    "createdOn": "Spazio di lavoro creato",
+    "slug": "Indirizzo dello spazio di lavoro",
+    "fyValue": "{month} · quest'anno è {fy}",
+    "fields": {
+      "name": "Nome dell'azienda",
+      "legalName": "Ragione sociale",
+      "tradeName": "Nome commerciale",
+      "tradeRoles": "Come commerciate",
+      "country": "Paese",
+      "line1": "Indirizzo",
+      "line2": "Indirizzo, riga 2",
+      "city": "Città",
+      "region": "Stato o regione",
+      "postalCode": "CAP",
+      "baseCurrency": "Valuta di base",
+      "fyStart": "L'esercizio finanziario inizia a",
+      "timezone": "Fuso orario",
+      "locale": "Formato di numeri e date",
+      "signatoryName": "Nome",
+      "designation": "Qualifica",
+      "linkedMember": "Utente collegato"
+    },
+    "help": {
+      "name": "Come vi chiamano; mostrato nell'app e nelle e-mail.",
+      "legalName": "Esattamente come registrata; riportata sui documenti.",
+      "baseCurrency": "Report e limiti di approvazione sono in questa valuta.",
+      "fyStart": "Le serie di numerazione si azzerano e i report raggruppano per questo esercizio.",
+      "locale": "Come appaiono numeri e date sui documenti.",
+      "linkedMember": "La loro immagine di firma viene stampata quando firmano."
+    },
+    "roles": {
+      "exporter": "Esportatore",
+      "importer": "Importatore",
+      "trader": "Commerciante"
+    },
+    "roleHelp": {
+      "exporter": "Vende merci all'estero.",
+      "importer": "Acquista merci dall'estero.",
+      "trader": "Acquista e vende all'estero senza che le merci transitino dal Suo paese."
+    },
+    "months": {
+      "january": "Gennaio",
+      "february": "Febbraio",
+      "march": "Marzo",
+      "april": "Aprile",
+      "may": "Maggio",
+      "june": "Giugno",
+      "july": "Luglio",
+      "august": "Agosto",
+      "september": "Settembre",
+      "october": "Ottobre",
+      "november": "Novembre",
+      "december": "Dicembre"
+    },
+    "errors": {
+      "required": "Inserisca {field}.",
+      "timezone": "{zone} non è un fuso orario noto. Scelga un valore dall'elenco.",
+      "tradeRoles": "Scelga almeno uno: esportatore, importatore o commerciante.",
+      "signatoryFields": "Ogni firmatario deve avere un nome e una qualifica.",
+      "signatoryDefault": "Indichi esattamente un firmatario come predefinito."
+    },
+    "gaps": {
+      "title": "Prima di emettere documenti",
+      "legal_name": "Aggiunga la ragione sociale",
+      "registered_address": "Aggiunga la sede legale",
+      "signatories": "Indichi un firmatario",
+      "logo": "Carichi il Suo logo"
+    },
+    "confirmMoney": {
+      "title": "Cambiare valuta di base o esercizio finanziario?",
+      "body": "I numeri già emessi mantengono l'etichetta dell'esercizio e gli importi mantengono la loro valuta. Nuovi report, limiti e serie seguono la nuova impostazione.",
+      "confirm": "Cambia"
+    },
+    "brand": {
+      "title": "Logo e intestazione",
+      "meta": "Stampati sui documenti generati",
+      "logo": "Logo",
+      "letterhead": "Intestazione",
+      "logoAlt": "Logo dell'azienda",
+      "letterheadAlt": "Intestazione dell'azienda",
+      "none": "Ancora nessuno",
+      "upload": "Carica immagine",
+      "replace": "Sostituisci immagine",
+      "limit": "PNG o JPEG, fino a {kb} KB",
+      "tooLarge": "L'immagine supera {kb} KB.",
+      "wrongType": "Carichi un'immagine PNG o JPEG.",
+      "logoSaved": "Logo aggiornato",
+      "letterheadSaved": "Intestazione aggiornata"
+    }
+  },
+  "registrations": {
+    "intro": "I codici fiscali e commerciali che portano i Suoi documenti, dal pacchetto {country}. I codici che scadono ricevono un promemoria 30 giorni prima.",
+    "readOnly": "I titolari e gli amministratori aggiungono e modificano le iscrizioni.",
+    "add": "Aggiungi iscrizione",
+    "addConfirm": "Aggiungi iscrizione",
+    "fillFromPack": "Compila dal pacchetto paese",
+    "editTitle": "Modifica {name}",
+    "count": "{count, plural, =0 {Nessuna iscrizione} one {# iscrizione} other {# iscrizioni}}",
+    "attention": "{count, plural, one {# iscrizione richiede attenzione} other {# iscrizioni richiedono attenzione}}",
+    "renew": "Rinnova",
+    "wholeCompany": "Intera azienda",
+    "noExpiry": "Nessuna scadenza",
+    "printToggle": "Stampa {name} sui documenti",
+    "willPrint": "{name} viene stampato sui documenti",
+    "wontPrint": "{name} non viene più stampato sui documenti",
+    "col": {
+      "type": "Iscrizione",
+      "number": "Numero",
+      "scope": "Si applica a",
+      "valid": "Valida",
+      "status": "Stato",
+      "print": "Sui documenti",
+      "entity": "Entità giuridica"
+    },
+    "status": {
+      "active": "Attiva",
+      "not_yet_valid": "Non ancora valida",
+      "expired": "Scaduta {days, plural, =0 {oggi} one {# giorno fa} other {# giorni fa}}",
+      "expiring": "Scade {days, plural, =0 {oggi} one {tra # giorno} other {tra # giorni}}"
+    },
+    "fields": {
+      "country": "Rilasciata in",
+      "type": "Tipo",
+      "number": "Numero",
+      "validFrom": "Valida dal",
+      "validTo": "Scade il",
+      "issuer": "Rilasciata da",
+      "scope": "Si applica a",
+      "print": "Stampa su proforma e fatture",
+      "notes": "Note",
+      "entity": "Entità giuridica"
+    },
+    "help": {
+      "country": "Di solito il Suo paese di origine; aggiunga altri per filiali e magazzini all'estero.",
+      "number": "Come appare sul certificato. Gli spazi vengono rimossi.",
+      "scope": "Un porto, una filiale o un gruppo di prodotti, se non copre l'intera azienda.",
+      "print": "Mostrato nel blocco venditore dei documenti commerciali finché è valido.",
+      "entity": "L'azienda a cui appartiene questa iscrizione."
+    },
+    "placeholders": {
+      "issuer": "DGFT, IRS, FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "La data di scadenza non può precedere la data di inizio."
+    },
+    "chooseType": "Scelga un tipo",
+    "loadingTypes": "Caricamento dei tipi del pacchetto…",
+    "archiveTitle": "Archiviare {name}?",
+    "archiveConfirm": "Archivia iscrizione",
+    "archiveBody": "Smette di essere stampata sui documenti ed esce dai promemoria. I documenti già emessi la mantengono.",
+    "packTitle": "Iscrizioni {country}",
+    "packBody": "Ogni codice che il pacchetto paese conosce. Compili quelli che possiede; i nuovi numeri vengono aggiunti e quelli modificati aggiornati.",
+    "packSave": "Salva iscrizioni",
+    "empty": {
+      "title": "Nessuna iscrizione ancora",
+      "body": "Il Suo pacchetto paese richiede codici come {names}. Li aggiunga perché i documenti li stampino.",
+      "yourIds": "i Suoi codici fiscali e commerciali"
+    },
+    "addRex": "Aggiungi numero REX"
+  },
+  "bank": {
+    "intro": "Conti su cui pagano i Suoi clienti. Ogni valuta ha un conto predefinito, stampato su proforma e fatture in quella valuta.",
+    "readOnly": "Finanza e il titolare aggiungono e modificano i conti bancari. I numeri completi sono mostrati solo ai ruoli autorizzati a vederli.",
+    "add": "Aggiungi conto bancario",
+    "addConfirm": "Aggiungi conto",
+    "editTitle": "Modifica {name}",
+    "currencyMeta": "{count, plural, one {# conto} other {# conti}}",
+    "noDefault": "Nessun conto predefinito per {currencies}. I documenti in queste valute non mostreranno le coordinate bancarie finché non ne sceglie uno.",
+    "nowDefault": "{name} è ora il conto {currency} predefinito",
+    "makeDefault": "Imposta come predefinito per {currency}",
+    "actionsFor": "Azioni per {name}",
+    "showNumber": "Mostra numero completo",
+    "hideNumber": "Nascondi numero",
+    "maskedHint": "Nascosto per il Suo ruolo",
+    "printsOn": "Stampato su proforma e fatture in {currency}",
+    "archiveTitle": "Archiviare {name}?",
+    "archiveConfirm": "Archivia conto",
+    "archiveBody": "Non verrà proposto sui nuovi documenti. I documenti già emessi lo mantengono.",
+    "archiveDefault": "È il conto {currency} predefinito. I documenti in {currency} non mostreranno le coordinate bancarie finché non ne sceglie un altro come predefinito.",
+    "empty": {
+      "title": "Nessun conto bancario ancora",
+      "body": "Aggiunga il conto su cui pagano i clienti. Il primo conto in una valuta diventa quello predefinito."
+    },
+    "kinds": {
+      "current": "Corrente",
+      "savings": "Risparmio",
+      "foreign_currency": "Valuta estera",
+      "eefc": "EEFC (India)",
+      "other": "Altro"
+    },
+    "sections": {
+      "more": "Indirizzo della banca e intermediario"
+    },
+    "fields": {
+      "label": "Nome del conto",
+      "country": "Paese della banca",
+      "currency": "Valuta",
+      "bankName": "Banca",
+      "holder": "Intestatario del conto",
+      "iban": "IBAN",
+      "accountNumber": "Numero di conto",
+      "swift": "SWIFT / BIC",
+      "routing": "Codice di instradamento",
+      "adCode": "Codice AD",
+      "kind": "Tipo di conto",
+      "bankAddress": "Indirizzo della banca",
+      "intermediaryBank": "Banca intermediaria",
+      "intermediarySwift": "SWIFT intermediario",
+      "isDefault": "Conto predefinito per questa valuta",
+      "bankParty": "Banca (per sollecitare l'avviso di pagamento)",
+      "bankPartyShort": "Banca per l'avviso di pagamento"
+    },
+    "placeholders": {
+      "label": "Incassi in USD – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "Solo Lei vede questo nome.",
+      "holder": "Esattamente come lo ha la banca; le banche dei clienti lo confrontano.",
+      "iban": "Verificato mentre digita (paese, lunghezza, cifre di controllo).",
+      "swift": "8 o 11 caratteri; deve corrispondere al paese della banca.",
+      "routing": "IFSC in India, ABA negli USA, sort code nel Regno Unito.",
+      "adCode": "Il codice del dealer autorizzato che la Sua banca Le ha fornito per la dogana.",
+      "isDefault": "Il primo conto in una valuta diventa automaticamente quello predefinito.",
+      "bankParty": "EximFlow usa questo contatto per chiedere alla banca l'avviso di pagamento quando un pagamento di esportazione arriva senza avviso."
+    },
+    "errors": {
+      "bankParty": "Scelga un soggetto con il ruolo Banca."
+    }
+  },
+  "roleNames": {
+    "owner": "Titolare",
+    "admin": "Amministratore",
+    "sales": "Vendite",
+    "operations": "Operativo",
+    "purchasing": "Acquisti",
+    "finance": "Finanza",
+    "viewer": "Sola lettura"
+  },
+  "roleDescriptions": {
+    "owner": "Tutto, inclusi fatturazione, esportazione ed eliminazione dello spazio di lavoro.",
+    "admin": "Gestisce lo spazio di lavoro: impostazioni, utenti, automazioni. Non muove denaro né vede i numeri bancari completi.",
+    "sales": "Richieste, offerte, ordini di vendita e i documenti che li accompagnano.",
+    "operations": "Spedizioni, prenotazioni, documenti e dogana.",
+    "purchasing": "Fornitori, ordini di acquisto e coordinate bancarie dei fornitori (verificate da Finanza).",
+    "finance": "Fatture, pagamenti, conti bancari, approvazioni di denaro e verifiche delle coordinate bancarie.",
+    "viewer": "Legge ciò che gli viene mostrato; non modifica nulla."
+  },
+  "perm": {
+    "tenant_read": "Vedere lo spazio di lavoro",
+    "tenant_manage": "Gestire lo spazio di lavoro",
+    "members_manage": "Invitare e gestire gli utenti",
+    "audit_read": "Leggere il registro di controllo",
+    "master_read": "Vedere soggetti e prodotti",
+    "master_write": "Modificare soggetti e prodotti",
+    "trade_read": "Vedere ordini e spedizioni",
+    "trade_write": "Modificare ordini e spedizioni",
+    "documents_write": "Creare e modificare documenti",
+    "approvals_decide": "Approvare o rifiutare azioni",
+    "automations_manage": "Configurare le automazioni",
+    "finance_read": "Vedere fatture, pagamenti e costi",
+    "finance_write": "Registrare pagamenti e modificare le impostazioni monetarie",
+    "integrations_manage": "Collegare e-mail, WhatsApp e altri servizi",
+    "settings_manage": "Modificare le impostazioni dell'azienda",
+    "workspace_data": "Esportare o eliminare lo spazio di lavoro",
+    "bank_reveal": "Vedere i numeri di conto bancario completi",
+    "bank_write": "Aggiungere e modificare i conti bancari dei soggetti",
+    "bank_verify": "Verificare i conti bancari dei soggetti",
+    "records_archived": "Vedere e ripristinare i record archiviati",
+    "documents_finalize": "Finalizzare i documenti"
+  },
+  "permGroups": {
+    "workspace": "Spazio di lavoro",
+    "records": "Record",
+    "documents": "Documenti",
+    "money": "Denaro e banche",
+    "ai": "Approvazioni e automazioni"
+  },
+  "users": {
+    "intro": "Tutti in questo spazio di lavoro e cosa consente loro il ruolo. L'IA non ha mai più accesso della persona per cui lavora.",
+    "readOnly": "I titolari e gli amministratori invitano le persone e modificano i ruoli.",
+    "invite": "Invita persone",
+    "inviteTitle": "Invita persone",
+    "inviteBody": "Ricevono un'e-mail con un link valido per 7 giorni.",
+    "tabs": {
+      "label": "Mostra",
+      "members": "Membri",
+      "invitations": "Inviti"
+    },
+    "search": "Cerca persone",
+    "searchPlaceholder": "Nome, e-mail o ruolo",
+    "count": "{count, plural, one {# membro attivo} other {# membri attivi}}",
+    "noMatch": "Nessuno corrisponde a questa ricerca.",
+    "col": {
+      "person": "Persona",
+      "role": "Ruolo",
+      "limit": "Limite di approvazione",
+      "status": "Stato",
+      "email": "E-mail",
+      "sent": "Inviato",
+      "expires": "Scade"
+    },
+    "status": {
+      "active": "Attivo",
+      "invited": "Invitato",
+      "disabled": "Disattivato"
+    },
+    "invitationStatus": {
+      "pending": "Invio in corso…",
+      "sent": "In attesa di accettazione",
+      "accepted": "Accettato",
+      "revoked": "Revocato",
+      "expired": "Scaduto",
+      "failed": "Impossibile consegnare"
+    },
+    "roleFor": "Ruolo per {name}",
+    "noLimit": "Nessun limite (titolare)",
+    "limitNone": "Non impostato",
+    "fromRole": "dal ruolo",
+    "personal": "personale",
+    "setLimit": "Imposta limite di approvazione",
+    "limitTitle": "Limite di approvazione per {name}",
+    "limitAmount": "Limite",
+    "limitCurrency": "Valuta",
+    "limitHelp": "Lasci vuoto per usare il limite del ruolo {role}.",
+    "deactivate": "Disattiva",
+    "reactivate": "Riattiva",
+    "deactivated": "{name} non può più accedere",
+    "reactivated": "{name} può di nuovo accedere",
+    "remove": "Rimuovi dallo spazio di lavoro",
+    "removeTitle": "Rimuovere {name}?",
+    "removeConfirm": "Rimuovi",
+    "removeBody": "Perde subito l'accesso. Il suo lavoro passato resta, con il suo nome.",
+    "removed": "{name} rimosso",
+    "changeRoleTitle": "Rendere {name} {role}?",
+    "changeRoleConfirm": "Rendi {role}",
+    "roleChanged": "{name} è ora {role}",
+    "gains": "Ottiene",
+    "loses": "Perde",
+    "nothing": "Nulla",
+    "refusals": {
+      "lastOwner": "Uno spazio di lavoro richiede almeno un titolare. Prima renda titolare un'altra persona.",
+      "ownerOnly": "Solo un titolare può creare o modificare un titolare."
+    },
+    "resend": "Invia di nuovo",
+    "resent": "Invito inviato di nuovo a {email}",
+    "revoke": "Revoca invito",
+    "revoked": "Invito a {email} revocato",
+    "noInvitations": "Nessun invito ancora",
+    "emails": "Indirizzi e-mail",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "Separi con virgole, spazi o a capo.",
+    "roleLabel": "Ruolo",
+    "parse": {
+      "valid": "{count, plural, one {# nuovo indirizzo} other {# nuovi indirizzi}} verrà invitato",
+      "invalid": "Non sono indirizzi e-mail: {list}",
+      "members": "Già membri: {list}",
+      "invited": "Già invitati: {list}"
+    },
+    "sendN": "{count, plural, one {Invia # invito} other {Invia # inviti}}",
+    "sendNone": "Invia inviti",
+    "sentCount": "{count, plural, one {# invito inviato} other {# inviti inviati}}"
+  },
+  "roles": {
+    "intro": "I ruoli stabiliscono cosa ogni persona può vedere, modificare e approvare. Il server applica ciascuno; l'IA agisce con i permessi della persona per cui lavora.",
+    "newRole": "Nuovo ruolo personalizzato",
+    "create": "Crea ruolo",
+    "editTitle": "Modifica {name}",
+    "members": "{count, plural, =0 {Nessuno} one {# persona} other {# persone}}",
+    "seesBank": "Vede i numeri bancari completi",
+    "matrixTitle": "Cosa può fare ogni ruolo",
+    "matrixMeta": "Stesse regole del server",
+    "permission": "Permesso",
+    "yes": "Consentito",
+    "no": "Non consentito",
+    "customTitle": "Ruoli personalizzati",
+    "customMeta": "Scelga i permessi e nasconda i campi sensibili. Nessuno può dare a un ruolo più di quanto possiede.",
+    "customEmpty": "Nessun ruolo personalizzato ancora. I sette ruoli sopra coprono la maggior parte dei team.",
+    "hides": "Nasconde {what}",
+    "permCount": "{count} permessi",
+    "drawerBody": "Chi ha un ruolo personalizzato agisce con esattamente i permessi che seleziona. Il ruolo fisso imposta comunque il suo limite di approvazione.",
+    "fields": {
+      "name": "Nome del ruolo",
+      "description": "A cosa serve",
+      "basedOn": "Parti da",
+      "permissions": "Permessi",
+      "hidden": "Nascondi a questo ruolo"
+    },
+    "placeholders": {
+      "name": "Coordinatore logistico"
+    },
+    "help": {
+      "basedOn": "Sceglie i permessi di partenza; li modifichi qui sotto.",
+      "ownerOnly": "Esportare o eliminare lo spazio di lavoro resta ai titolari.",
+      "notYours": "Può dare solo permessi che possiede Lei."
+    },
+    "hidden": {
+      "cost": "costi dei fornitori",
+      "margin": "margini",
+      "supplier": "nomi dei fornitori",
+      "bank": "coordinate bancarie",
+      "costs": "costi dei fornitori",
+      "margins": "margini",
+      "supplier_identity": "nomi dei fornitori",
+      "bank_details": "coordinate bancarie"
+    },
+    "hiddenHelp": {
+      "cost": "I prezzi d'acquisto e il costo franco sbarco sono mostrati come nascosti.",
+      "margin": "Margine e utile sono mostrati come nascosti.",
+      "supplier": "I nomi dei fornitori sono mostrati come nascosti.",
+      "bank": "I numeri bancari completi restano mascherati.",
+      "costs": "Prezzi di acquisto e costo di sbarco risultano nascosti.",
+      "margins": "Margini e utili risultano nascosti.",
+      "supplier_identity": "I nomi dei fornitori sono sostituiti da un codice.",
+      "bank_details": "I numeri di conto restano mascherati."
+    },
+    "errors": {
+      "name": "Dia un nome al ruolo.",
+      "nameLong": "Il nome deve avere al massimo {max} caratteri.",
+      "descriptionLong": "La descrizione deve avere al massimo {max} caratteri."
+    },
+    "archiveTitle": "Archiviare {name}?",
+    "archiveConfirm": "Archivia ruolo",
+    "archiveBody": "Nessuno ha questo ruolo. Può essere ripristinato in seguito.",
+    "archiveInUse": "{count, plural, one {# persona ha} other {# persone hanno}} questo ruolo. Le sposti prima su un altro ruolo.",
+    "fixedTitle": "Ruoli fissi",
+    "fixedReadOnly": "I ruoli fissi sono forniti con EximFlow e non possono essere modificati. Crei un ruolo personalizzato per adattarne uno.",
+    "kind": {
+      "fixed": "Fisso",
+      "custom": "Personalizzato"
+    },
+    "hidesSome": "Nasconde {what} in alcuni punti",
+    "wider": "Ha accessi che Lei non possiede, quindi solo chi ha quell'accesso può modificarlo.",
+    "permGroupOther": "Screening e altro",
+    "fieldClass": {
+      "cost": "Nascondi costi dei fornitori",
+      "margin": "Nascondi margini",
+      "supplier": "Nascondi nomi dei fornitori",
+      "bank": "Nascondi coordinate bancarie complete"
+    },
+    "hiddenYours": "Nascosto anche a Lei, quindi resta nascosto sui ruoli che crea.",
+    "hiddenOnly": "Nascondi solo in alcuni record",
+    "hiddenSome": "{count, plural, one {Nascosto su # tipo di record} other {Nascosto su # tipi di record}}",
+    "resource": {
+      "quotation": "Offerte",
+      "sales_order": "Ordini di vendita",
+      "purchase_order": "Ordini di acquisto",
+      "cost_sheet": "Schede dei costi",
+      "freight": "Quotazioni di nolo e costo franco sbarco",
+      "customs_job": "Pratiche dello spedizioniere doganale",
+      "document": "Documenti",
+      "approval": "Approvazioni",
+      "bank_account": "Conti bancari",
+      "vendor_bill": "Fatture dei fornitori",
+      "outgoing_payment": "Pagamenti ai fornitori",
+      "stock": "Lotti e ricevimenti merci",
+      "sample": "Richieste di campioni",
+      "product_supplier": "Fornitori approvati dei prodotti"
+    },
+    "archiveBlocked": "{count, plural, one {# persona ha ancora} other {# persone hanno ancora}} questo ruolo.",
+    "pickerFixed": "Ruoli fissi",
+    "pickerCustom": "Ruoli personalizzati",
+    "basedOn": "Basato su {role}"
+  },
+  "limits": {
+    "intro": "Quanto può impegnare da solo ciascun ruolo. Oltre il limite, il lavoro passa a qualcuno che può approvarlo. Il limite personale di una persona sostituisce quello del suo ruolo.",
+    "readOnly": "Solo il titolare (impostazioni e finanza insieme) modifica i limiti di approvazione.",
+    "byRole": "Limiti per ruolo",
+    "byRoleMeta": "Offerte, ordini e ordini di acquisto fino a questo valore non richiedono altri",
+    "ownerNoLimit": "Nessun limite: i titolari approvano qualsiasi cosa",
+    "limitFor": "Limite per {role}",
+    "currencyFor": "Valuta per {role}",
+    "noneSet": "Nessun limite impostato",
+    "marginTitle": "Soglia di margine",
+    "marginBody": "Le offerte sotto questo margine richiedono l'approvazione di un titolare, chiunque le invii.",
+    "marginFloor": "Margine minimo senza approvazione",
+    "noFloor": "Nessuna soglia",
+    "thresholdTitle": "Pagamenti approvati dal titolare",
+    "thresholdBody": "I pagamenti in uscita di questo importo o superiore richiedono sempre il titolare.",
+    "thresholdAmount": "Da",
+    "thresholdCurrency": "Valuta",
+    "noThreshold": "Nessuna soglia",
+    "save": "Salva limiti",
+    "saved": "Limiti di approvazione salvati",
+    "updated": "Ultima modifica {when}",
+    "conflictTitle": "Qualcun altro ha modificato questi limiti",
+    "conflictBody": "Le Sue modifiche non sono state salvate. Carichi i limiti più recenti, poi ripeta la modifica.",
+    "loadLatest": "Carica i più recenti",
+    "try": {
+      "title": "Provi",
+      "body": "Verifichi chi può approvare cosa, con i limiti sopra (salvati o no).",
+      "who": "Persona",
+      "amount": "Valore ({currency})",
+      "kind": "Cosa",
+      "commitment": "Offerta o ordine",
+      "payment": "Pagamento in uscita",
+      "yes": "{name} può approvare questo da solo.",
+      "no": "{name} richiede approvazione: {reason}",
+      "over_limit": "è oltre il suo limite.",
+      "owner_threshold": "pagamenti di questo importo richiedono il titolare.",
+      "currency_mismatch": "il suo limite è in un'altra valuta.",
+      "no_limit": "non è impostato alcun limite per lui o per il suo ruolo."
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "Spedizioni di esportazione",
+      "import_shipment": "Spedizioni di importazione",
+      "rfq": "Richieste",
+      "quotation": "Offerte",
+      "proforma": "Proforma",
+      "sales_order": "Ordini di vendita",
+      "purchase_order": "Ordini di acquisto",
+      "invoice": "Fatture commerciali",
+      "credit_note": "Note di credito",
+      "debit_note": "Note di debito",
+      "packing_list": "Packing list",
+      "shipping_instructions": "Istruzioni di spedizione",
+      "vgm_declaration": "Dichiarazioni VGM",
+      "coo_application": "Richieste di certificato di origine",
+      "dg_declaration": "Dichiarazioni di merci pericolose",
+      "insurance_declaration": "Dichiarazioni assicurative",
+      "lc_presentation": "Presentazioni LC",
+      "bill_of_exchange": "Cambiali",
+      "bank_submission": "Presentazioni alla banca",
+      "price_list": "Listini prezzi"
+    },
+    "intro": "Come si costruiscono i riferimenti per ogni documento. I numeri non si ripetono; una serie può ripartire ogni anno solare o di esercizio.",
+    "readOnly": "I titolari e gli amministratori modificano la numerazione.",
+    "col": {
+      "document": "Documento",
+      "template": "Modello",
+      "reset": "Riparte",
+      "next": "Numero successivo"
+    },
+    "reset": {
+      "never": "Mai",
+      "calendar_year": "Ogni anno solare",
+      "fiscal_year": "Ogni esercizio"
+    },
+    "edit": "Modifica serie",
+    "editTitle": "Numerazione {name}",
+    "drawerBody": "Modifichi lo schema per i nuovi numeri. I numeri già emessi restano come sono.",
+    "fields": {
+      "template": "Modello",
+      "reset": "Riavvia il conteggio",
+      "next": "Numero successivo nel conteggio"
+    },
+    "help": {
+      "template": "Testo più segnaposto. Esattamente un '{seq:N}', dove N è il numero di cifre.",
+      "reset": "Il conteggio torna a 1 quando cambia il periodo.",
+      "next": "Di solito lo lasci così. Lo alzi per continuare dai numeri emessi in un altro sistema."
+    },
+    "insertToken": "Inserisci un segnaposto",
+    "tokens": {
+      "seq": "Numero progressivo a 4 cifre",
+      "fy": "Esercizio, breve (26-27)",
+      "fyyyy": "Esercizio, esteso (2026-27)",
+      "yyyy": "Anno solare (2026)",
+      "yy": "Anno solare, breve (26)"
+    },
+    "lowers": "I numeri da {from} a {to} potrebbero essere già in uso. Abbassare il contatore può creare riferimenti duplicati.",
+    "overflow": "Il conteggio ha più cifre di quante il modello ne consenta. I numeri funzionano ancora ma non saranno allineati; consideri un '{seq:N}' più ampio.",
+    "preview": "Anteprima",
+    "sampleNext": "successivo",
+    "sampleAfter": "dopo",
+    "sampleNewPeriod": "primo del periodo successivo",
+    "fixTemplate": "Corregga il modello per vedere un'anteprima.",
+    "save": "Salva serie",
+    "saved": "Numerazione salvata",
+    "conflict": "Qualcun altro ha modificato questa serie. Chiuda e riapra per vedere la sua modifica."
+  },
+  "lists": {
+    "intro": "Elenchi tra cui scelgono i Suoi documenti. Le condizioni di pagamento compaiono su offerte, proforma e fatture. Unità, tipi di imballaggio e luoghi aggiungono voci proprie agli elenchi standard.",
+    "readOnly": "Titolari, amministratori e finanza modificano le condizioni di pagamento.",
+    "tabs": {
+      "label": "Elenco",
+      "terms": "Condizioni di pagamento",
+      "units": "Unità",
+      "packages": "Tipi di imballaggio",
+      "ports": "Porti e luoghi"
+    },
+    "col": {
+      "name": "Nome",
+      "wording": "Stampato come",
+      "advance": "Anticipo",
+      "credit": "Credito"
+    },
+    "days": "{count, plural, one {# giorno} other {# giorni}}",
+    "presets": "Condizioni di pagamento comuni",
+    "addCommon": "Aggiungi una condizione comune",
+    "newTerm": "Nuova condizione di pagamento",
+    "create": "Crea condizione di pagamento",
+    "editTitle": "Modifica {name}",
+    "drawerBody": "Divida il pagamento in quote che sommano 100%. I soggetti usano una condizione come predefinita; i documenti la copiano.",
+    "fields": {
+      "name": "Nome",
+      "parts": "Quote",
+      "kind": "Come",
+      "percent": "%",
+      "days": "Giorni",
+      "from": "Conteggio da",
+      "milestone": "Quando",
+      "wording": "Testo sui documenti"
+    },
+    "placeholders": {
+      "name": "30% anticipo, saldo contro copia B/L",
+      "milestone": "contro copia del B/L"
+    },
+    "help": {
+      "wording": "Lasci vuoto per stampare il testo composto dalle quote."
+    },
+    "allocated": "100% assegnato",
+    "left": "{pct}% ancora da assegnare",
+    "addPart": "Aggiungi una quota",
+    "removePart": "Rimuovi quota {n}",
+    "kinds": {
+      "advance": "Anticipo",
+      "lc_sight": "LC a vista",
+      "lc_usance": "LC a usance",
+      "dp": "Documenti contro pagamento (D/P)",
+      "da": "Documenti contro accettazione (D/A)",
+      "open_account": "Conto aperto",
+      "milestone": "Tappa"
+    },
+    "triggers": {
+      "order": "Ordine",
+      "bl_date": "Data B/L",
+      "invoice_date": "Data fattura",
+      "sight": "Vista",
+      "arrival": "Arrivo",
+      "delivery": "Consegna"
+    },
+    "problems": {
+      "percent": "Ogni quota richiede una percentuale tra 0 e 100.",
+      "days_required": "LC a usance, D/A e conto aperto richiedono un numero di giorni.",
+      "days_not_allowed": "LC a vista e D/P si pagano alla presentazione: tolga i giorni.",
+      "label_required": "Descriva ogni tappa.",
+      "total": "Le quote devono sommare 100%.",
+      "empty": "Aggiunga almeno una quota."
+    },
+    "errors": {
+      "name": "Dia un nome alla condizione."
+    },
+    "example": "Su un ordine di {amount} {currency}",
+    "usedNote": "Le modifiche si applicano ai nuovi documenti; quelli emessi mantengono le loro condizioni",
+    "archiveTitle": "Archiviare {name}?",
+    "archiveConfirm": "Archivia condizione",
+    "archiveBody": "Non verrà proposta sui nuovi documenti. I documenti già emessi la mantengono.",
+    "inUse": "I soggetti usano questa condizione come predefinita. Prima cambi la loro predefinita:",
+    "empty": {
+      "title": "Nessuna condizione di pagamento ancora",
+      "body": "Parta da una condizione comune come 30% anticipo o LC a vista."
+    },
+    "master": {
+      "readOnly": "Titolari e amministratori aggiungono a questi elenchi.",
+      "searchOwn": "Cerca le Sue voci",
+      "searchOwnPlaceholder": "Cerca codice o nome",
+      "standardTitle": "Elenco standard",
+      "allKinds": "Tutti i tipi",
+      "showingOf": "Mostrati {shown} di {total}",
+      "matches": "{count, plural, =0 {Nessuna corrispondenza} one {# corrispondenza} other {# corrispondenze}}",
+      "noMatch": "Nulla corrisponde",
+      "noMatchBody": "Provi un altro codice o nome.",
+      "noMatchStandard": "Provi un altro codice o nome, oppure aggiunga una voce propria sopra.",
+      "base": "Unità base",
+      "restore": "Ripristina",
+      "restored": "{code} ripristinato",
+      "editTitle": "Modifica {code}",
+      "archiveTitle": "Archiviare {code} · {name}?",
+      "archiveConfirm": "Archivia voce",
+      "archiveBody": "Non verrà proposta nei selettori. I record che già la usano la mantengono.",
+      "inUse": "I record usano ancora questa voce. Li cambi prima:",
+      "chooseBase": "Scelga un'unità",
+      "chooseKindFirst": "Scelga prima cosa misura",
+      "col": {
+        "code": "Codice",
+        "name": "Nome",
+        "measures": "Misura",
+        "equals": "Equivale a",
+        "symbol": "Simbolo",
+        "factor": "In unità base",
+        "size": "Dimensione esterna",
+        "volume": "Volume",
+        "tare": "Peso a vuoto",
+        "placeKind": "Tipo",
+        "region": "Regione",
+        "via": "Imbarca via",
+        "functions": "Gestisce"
+      },
+      "fields": {
+        "code": "Codice",
+        "name": "Nome",
+        "unitKind": "Misura",
+        "symbol": "Simbolo",
+        "base": "Converte in",
+        "factor": "Quante unità base",
+        "length": "Lunghezza",
+        "width": "Larghezza",
+        "height": "Altezza",
+        "tare": "Peso a vuoto",
+        "placeKind": "Tipo di luogo",
+        "country": "Paese",
+        "subdivision": "Stato o regione",
+        "via": "Imbarca tramite il porto",
+        "notes": "Note"
+      },
+      "sections": {
+        "size": "Dimensioni e peso"
+      },
+      "help": {
+        "factor": "1 di questa unità equivale a tante unità base, ad es. 25 per un sacco da 25 kg.",
+        "tare": "Serve a calcolare il peso lordo sulle packing list.",
+        "via": "Il porto UN/LOCODE a cui questo luogo fa capo. I documenti lo riportano come porto di carico."
+      },
+      "unitKinds": {
+        "weight": "Peso",
+        "volume": "Volume",
+        "length": "Lunghezza",
+        "area": "Superficie",
+        "count": "Quantità",
+        "packaging": "Imballaggio"
+      },
+      "placeKinds": {
+        "icd": "Deposito container interno",
+        "cfs": "Stazione di consolidamento container",
+        "terminal": "Terminal privato o pontile",
+        "warehouse": "Magazzino doganale",
+        "border": "Posto di frontiera terrestre"
+      },
+      "portFunctions": {
+        "seaport": "Porto marittimo",
+        "rail": "Ferrovia",
+        "road": "Strada",
+        "airport": "Aeroporto",
+        "icd": "Interporto"
+      },
+      "problems": {
+        "code_required": "Inserisca un codice.",
+        "code_format": "Usi da 2 a 6 lettere maiuscole o cifre.",
+        "port_code_format": "Usi cinque caratteri: il codice paese e tre lettere o cifre da 2 a 9.",
+        "port_code_country": "Il codice inizia con il codice paese del luogo.",
+        "code_standard": "Questo codice è già nell'elenco standard. Lo scelga da lì, oppure scelga un altro codice.",
+        "name_required": "Dia un nome.",
+        "unit_kind_required": "Scelga cosa misura l'unità.",
+        "base_required": "Scelga l'unità standard in cui converte.",
+        "base_kind": "Converta in un'unità standard dello stesso tipo.",
+        "factor_positive": "Inserisca un numero maggiore di zero.",
+        "dimension_positive": "Inserisca un numero maggiore di zero, oppure lasci vuoto.",
+        "country_required": "Scelga il paese.",
+        "place_kind_required": "Scelga di che tipo di luogo si tratta.",
+        "nearest_port_format": "Usi l'UN/LOCODE del porto, come INNSA.",
+        "package_code_format": "Usi da 2 a 8 lettere maiuscole, cifre, _ o -, iniziando con una lettera o una cifra.",
+        "package_code_too_long": "Il codice di un tipo di imballaggio può avere al massimo 8 caratteri."
+      },
+      "units": {
+        "ownTitle": "Le Sue unità",
+        "ownMeta": "{count, plural, =0 {Nessuna ancora} one {# unità} other {# unità}} · unità commerciali che si convertono esattamente in un'unità standard",
+        "add": "Aggiungi unità",
+        "addConfirm": "Aggiungi unità",
+        "codeHelp": "Da 2 a 6 lettere maiuscole o cifre, non un codice standard.",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "Sacco da 25 kg",
+        "empty": {
+          "title": "Nessuna unità propria",
+          "body": "Aggiunga unità commerciali come un sacco da 25 kg o un cartone da 12; si convertono esattamente in chilogrammi o pezzi sui documenti."
+        },
+        "standardMeta": "Raccomandazione UN/ECE 20 · {count} unità",
+        "searchStandard": "Cerca unità"
+      },
+      "package_types": {
+        "ownTitle": "I Suoi tipi di imballaggio",
+        "ownMeta": "{count, plural, =0 {Nessuno ancora} one {# tipo di imballaggio} other {# tipi di imballaggio}} · con dimensioni e peso a vuoto per le packing list",
+        "add": "Aggiungi tipo di imballaggio",
+        "addConfirm": "Aggiungi tipo di imballaggio",
+        "codeHelp": "Da 2 a 8 lettere maiuscole, cifre, _ o -, non un codice standard.",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "Pallet europeo, trattato termicamente",
+        "empty": {
+          "title": "Nessun tipo di imballaggio proprio",
+          "body": "Aggiunga i pallet, le casse e i sacchi che usa, con dimensioni e peso a vuoto, così le packing list si compilano da sole."
+        },
+        "standardMeta": "Raccomandazione UN/ECE 21 · {count} tipi di imballaggio",
+        "searchStandard": "Cerca tipi di imballaggio"
+      },
+      "ports": {
+        "ownTitle": "I Suoi luoghi",
+        "ownMeta": "{count, plural, =0 {Nessuno ancora} one {# luogo} other {# luoghi}} · depositi, terminal e posti di frontiera non presenti in UN/LOCODE",
+        "add": "Aggiungi luogo",
+        "addConfirm": "Aggiungi luogo",
+        "codeHelp": "Cinque caratteri che iniziano con il codice paese, non un UN/LOCODE esistente.",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Raccordo privato di Ankleshwar",
+        "empty": {
+          "title": "Nessun luogo proprio",
+          "body": "Aggiunga un deposito interno, un raccordo privato o un posto di frontiera che UN/LOCODE non elenca, e il porto da cui spedisce."
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "Ogni porto, aeroporto e deposito interno dell'elenco ONU",
+        "searchStandard": "Cerca porti per nome o codice",
+        "typeToSearch": "Digiti almeno due lettere per cercare nell'elenco UN/LOCODE.",
+        "noPort": "Nessun porto corrisponde. Lo aggiunga come luogo proprio sopra."
+      },
+      "showMore": "Mostra altri {count}",
+      "inUseArchiveHint": "Lo archivi quando quei record saranno conclusi, oppure lo lasci in uso e aggiunga una nuova voce.",
+      "inUseEdit": "{count, plural, one {# record usa {code}, quindi codice e conversione non possono cambiare. Aggiunga invece una nuova voce.} other {# record usano {code}, quindi codice e conversione non possono cambiare. Aggiunga invece una nuova voce.}}",
+      "inUseField": "Usato da alcuni record. Aggiunga invece una nuova voce.",
+      "tooLong": "Troppo lungo per essere usato nei record"
+    }
+  },
+  "fx": {
+    "intro": "Tassi usati per mostrare gli importi nella valuta di base e per regolare i pagamenti. Le schermate del denaro usano l'ultimo tasso entro 7 giorni da una data.",
+    "readOnly": "Finanza e il titolare registrano i tassi di cambio.",
+    "add": "Aggiungi tasso",
+    "import": "Incolla tassi",
+    "latest": "Ultimo tasso per coppia",
+    "asOf": "al {date}",
+    "col": {
+      "date": "Data",
+      "pair": "Coppia",
+      "rate": "Tasso",
+      "inverse": "Inverso",
+      "source": "Fonte"
+    },
+    "sources": {
+      "manual": "Inserito a mano",
+      "bank": "Tasso bancario",
+      "reference": "Tasso di riferimento"
+    },
+    "filterBase": "Da",
+    "filterQuote": "A",
+    "any": "Qualsiasi",
+    "clear": "Cancella",
+    "empty": "Nessun tasso di cambio ancora. Aggiunga i tassi che Le fornisce la banca.",
+    "noneForPair": "Nessun tasso per questa coppia.",
+    "correct": "Correggi tasso",
+    "correctTitle": "Correggi il tasso {pair}",
+    "drawerBody": "Un tasso per coppia, data e fonte. Registrare di nuovo la stessa coppia, data e fonte lo sostituisce.",
+    "fields": {
+      "base": "Da",
+      "quote": "A",
+      "rate": "1 {base} = ? {quote}",
+      "date": "Data del tasso",
+      "source": "Fonte"
+    },
+    "rateHint": "Fino a 8 decimali, esattamente come quotato.",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "Scelga due valute diverse.",
+      "quote": "Scelga la valuta in cui converte.",
+      "rate": "Inserisca un tasso maggiore di zero, come 84,62.",
+      "date": "Scelga la data a cui si riferisce il tasso."
+    },
+    "jumpTitle": "Verifichi questo numero",
+    "jumpConfirm": "Salvare un tasso così diverso può falsare gli importi convertiti. Lo salvi solo se è corretto.",
+    "save": "Salva tasso",
+    "saveCorrection": "Salva correzione",
+    "saveAnyway": "Salva comunque",
+    "inUse": "Un pagamento è stato abbinato a questo tasso, quindi non può cambiare. Registri invece un nuovo tasso.",
+    "archiveTitle": "Archiviare il tasso {pair} del {date}?",
+    "archiveConfirm": "Archivia tasso",
+    "archiveBody": "Le conversioni smettono di usarlo. I pagamenti già abbinati mantengono il loro tasso.",
+    "archived": "Tasso archiviato",
+    "importTitle": "Incolla tassi",
+    "importBody": "Un tasso per riga: data, da, a, tasso. Copi le colonne da un foglio di calcolo o dall'e-mail della banca.",
+    "pasteLabel": "Tassi",
+    "parsed": "{count, plural, =0 {Nessun tasso ancora letto} one {# tasso pronto} other {# tassi pronti}}",
+    "lineError": "Riga {line}: {message}",
+    "importN": "{count, plural, =0 {Salva tassi} one {Salva # tasso} other {Salva # tassi}}",
+    "imported": "{count, plural, one {# tasso salvato} other {# tassi salvati}}"
+  },
+  "packs": {
+    "intro": "Un pacchetto paese contiene codici, dichiarazioni, regimi di incentivi e regole datate di un paese. Il pacchetto del Suo paese di origine è sempre attivo; attivi quelli dei paesi verso cui spedisce.",
+    "readOnly": "Titolari e amministratori attivano o disattivano i pacchetti.",
+    "search": "Cerca pacchetti",
+    "searchPlaceholder": "Paese o codice",
+    "enabledCount": "{count, plural, =0 {Solo il pacchetto del Suo paese} one {# pacchetto di destinazione attivo} other {# pacchetti di destinazione attivi}}",
+    "noMatch": "Nessun pacchetto corrisponde a questa ricerca.",
+    "home": "Origine",
+    "realises": "monitora i ricavi dell'esportazione",
+    "summary": "{currency} · {params, plural, =0 {nessuna regola datata} one {# regola datata} other {# regole datate}} · {programmes, plural, =0 {nessun regime di incentivi} one {# regime di incentivi} other {# regimi di incentivi}}",
+    "toggle": "Usa il pacchetto {name}",
+    "homeLocked": "{name} è il Suo pacchetto di origine e resta attivo",
+    "turnedOn": "Pacchetto {name} attivo: i suoi documenti e controlli ora si applicano",
+    "turnedOff": "Pacchetto {name} disattivato",
+    "drawerBody": "Cosa aggiunge questo pacchetto: codici, dichiarazioni, regimi e le regole che cambiano nel tempo.",
+    "currency": "Valuta",
+    "tariff": "Tariffa",
+    "customsSystems": "Sistemi doganali",
+    "verifyTitle": "{count, plural, one {# valore da confermare} other {# valori da confermare}} rispetto alla fonte",
+    "taxIds": "Codici fiscali",
+    "registrations": "Iscrizioni",
+    "declarations": "Dichiarazioni",
+    "programmes": "Regimi di incentivi",
+    "realisation": "Ricavi dell'esportazione",
+    "remittance": "Rimesse in entrata",
+    "parameters": "Regole datate",
+    "notes": "Note",
+    "months": "{count, plural, one {# mese} other {# mesi}} per realizzare",
+    "sources": "Fonti: {list}",
+    "range": "da {from} a {to}",
+    "since": "Dal {date}",
+    "until": "Fino al {date}",
+    "always": "Nessuna data di fine",
+    "announced": "Annunciato: {value}, {when}",
+    "before": "Era {value}, {when}",
+    "requiredDocuments": "Documenti richiesti",
+    "fiscalYear": "L'esercizio inizia",
+    "direction": {
+      "export": "Esportazioni",
+      "import": "Importazioni"
+    }
+  },
+  "locations": {
+    "intro": "Dove lavorate e spedite: uffici, filiali, stabilimenti e magazzini di ciascuna entità giuridica. Le iscrizioni fiscali compaiono su ogni sede e si gestiscono in Iscrizioni.",
+    "readOnly": "Titolari e amministratori gestiscono le sedi.",
+    "add": "Aggiungi sede",
+    "addConfirm": "Aggiungi sede",
+    "editTitle": "Modifica {name}",
+    "actionsFor": "Azioni per {name}",
+    "kinds": {
+      "head_office": "Sede centrale",
+      "branch": "Filiale",
+      "plant": "Stabilimento",
+      "warehouse": "Magazzino",
+      "other": "Altro",
+      "office": "Ufficio",
+      "factory": "Stabilimento"
+    },
+    "sections": {
+      "address": "Indirizzo",
+      "contact": "Contatto",
+      "tax": "Registrazione fiscale di questa sede"
+    },
+    "fields": {
+      "name": "Nome della sede",
+      "kind": "Tipo",
+      "country": "Paese",
+      "code": "Codice",
+      "entity": "Entità giuridica",
+      "timezone": "Fuso orario",
+      "email": "E-mail",
+      "phone": "Telefono",
+      "notes": "Note",
+      "port": "Porto abituale",
+      "taxIdType": "Tipo di ID",
+      "taxId": "Numero",
+      "registered": "È la sede legale"
+    },
+    "placeholders": {
+      "name": "Stabilimento di Ankleshwar"
+    },
+    "help": {
+      "code": "Un codice breve, unico all'interno dell'entità giuridica.",
+      "port": "Le spedizioni da questa sede usano per impostazione predefinita questo porto o ICD.",
+      "taxId": "Verificato con il pacchetto paese; in India lo stato del GSTIN deve corrispondere alla sede.",
+      "registered": "Solo una sede può essere la sede legale."
+    },
+    "archiveTitle": "Archiviare {name}?",
+    "archiveConfirm": "Archivia sede",
+    "archiveBody": "Non verrà proposta sulle nuove spedizioni.",
+    "empty": {
+      "title": "Nessuna sede ancora",
+      "body": "Aggiunga uffici, stabilimenti e magazzini perché spedizioni e documenti scelgano l'indirizzo e il codice fiscale corretti."
+    },
+    "filters": {
+      "label": "Filtra sedi",
+      "search": "Cerca per nome, codice o città",
+      "kind": "Tipo",
+      "allKinds": "Tutti i tipi",
+      "country": "Paese",
+      "allCountries": "Tutti i paesi",
+      "entity": "Entità giuridica",
+      "allEntities": "Tutte le entità",
+      "showArchived": "Mostra archiviate",
+      "clear": "Rimuovi filtri"
+    },
+    "view": "Vedi dettagli",
+    "archivedBadge": "Archiviata",
+    "loadMore": "Mostra di più",
+    "noMatch": {
+      "title": "Nessuna sede corrisponde",
+      "body": "Provi una ricerca diversa oppure rimuova i filtri."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Modifica sede",
+      "registrations": "Iscrizioni",
+      "noRegistrations": "Nessuna iscrizione su questa sede ancora.",
+      "manageRegistrations": "Gestisci iscrizioni",
+      "validTo": "fino al {date}",
+      "status": {
+        "active": "Attiva",
+        "expiring": "In scadenza",
+        "expired": "Scaduta",
+        "not_yet_valid": "Non ancora valida"
+      }
+    },
+    "inUse": "Lavori aperti o iscrizioni usano ancora questa sede:",
+    "registeredOffice": "Sede legale",
+    "makeRegistered": "Imposta come sede legale",
+    "nowRegistered": "{name} è ora la sede legale",
+    "shipsFrom": "Spedisce da"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "Azienda",
+      "company_registration": "Iscrizione",
+      "company_bank_account": "Conto bancario",
+      "membership": "Utente",
+      "invitation": "Invito",
+      "approval_limits": "Limiti di approvazione",
+      "numbering_series": "Numerazione",
+      "payment_term": "Condizione di pagamento",
+      "document_template": "Modello di documento",
+      "message_template": "Modello di messaggio",
+      "fx_rate": "Tasso di cambio",
+      "rule_pack": "Pacchetto di regole",
+      "rule_suggestion": "Suggerimento di regola",
+      "check_rule": "Verifica documento",
+      "integration": "Integrazione",
+      "import": "Importazione",
+      "export": "Esportazione",
+      "tenant_data_request": "Dati dello spazio di lavoro",
+      "location": "Sede",
+      "role": "Ruolo",
+      "shipment": "Spedizione",
+      "party": "Soggetto",
+      "invoice": "Fattura",
+      "document": "Documento"
+    },
+    "intro": "Ogni modifica nello spazio di lavoro: chi l'ha fatta (una persona, l'IA o il sistema), quando e cosa è cambiato campo per campo. Le voci non possono essere modificate né rimosse.",
+    "export": "Esporta CSV",
+    "search": "Cerca nel registro",
+    "searchPlaceholder": "Cerca cosa è cambiato",
+    "kind": "Chi",
+    "kinds": {
+      "all": "Tutti",
+      "human": "Persone",
+      "ai": "IA",
+      "system": "Sistema"
+    },
+    "person": "Persona",
+    "anyone": "Chiunque",
+    "record": "Tipo di record",
+    "anyRecord": "Qualsiasi record",
+    "clear": "Rimuovi filtri",
+    "loadedOnly": "La ricerca e il filtro Chi valgono per le voci caricate finora. Carichi altro per cercare più indietro.",
+    "noMatch": "Nessuna voce corrisponde a questi filtri.",
+    "empty": "Nulla è ancora cambiato.",
+    "loadMore": "Carica voci precedenti",
+    "someone": "Qualcuno",
+    "ai": "IA",
+    "system": "EximFlow",
+    "seeRun": "Vedi l'esecuzione IA",
+    "changes": "{count, plural, one {# modifica} other {# modifiche}}",
+    "hidden": "Modificato (nascosto per il Suo ruolo)"
+  },
+  "security": {
+    "intro": "Come le persone accedono a questo spazio di lavoro, dove vivono i suoi dati e i dispositivi su cui Lei è connesso.",
+    "readOnly": "Solo un titolare modifica la politica di accesso.",
+    "policy": {
+      "title": "Politica di accesso",
+      "meta": "Si applica a tutti in questo spazio di lavoro"
+    },
+    "twoFactor": "Richiedi accesso in due passaggi",
+    "twoFactorHelp": "Tutti confermano l'accesso con un'app di autenticazione o una passkey.",
+    "lockOut": "{count, plural, one {# persona non ha} other {# persone non hanno}} ancora configurato l'accesso in due passaggi. Gli verrà chiesto prima di poter continuare.",
+    "methods": "Modi di accesso",
+    "methodsError": "Mantenga almeno un modo di accesso.",
+    "methodNames": {
+      "password": "E-mail e password",
+      "email_code": "Codice via e-mail",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "Accesso unico (SAML)"
+    },
+    "sessionLength": "Disconnetti le persone dopo",
+    "sessionHelp": "Di inattività. Più breve è più sicuro sui computer condivisi.",
+    "hours": "{count, plural, one {# ora} other {# ore}}",
+    "days": "{count, plural, one {# giorno} other {# giorni}}",
+    "region": "Area dei dati",
+    "training": "Usati per addestrare modelli IA",
+    "trainingValue": "Mai. I Suoi dati sono usati solo per svolgere il Suo lavoro.",
+    "save": "Salva politica",
+    "saved": "Politica di accesso salvata",
+    "conflict": "Qualcun altro ha modificato la politica. Ricarichi per vedere la sua modifica.",
+    "sessions": {
+      "title": "Dove è connesso",
+      "meta": "Solo i Suoi dispositivi",
+      "device": "{device} · {browser}",
+      "thisDevice": "Questo dispositivo",
+      "activeNow": "attivo ora",
+      "lastActive": "ultimo accesso {when}",
+      "signOut": "Esci",
+      "signedOut": "Disconnesso da {device}",
+      "signOutOthers": "Esci da tutti gli altri",
+      "allOut": "Disconnesso dagli altri dispositivi",
+      "unknownDevice": "Dispositivo sconosciuto",
+      "unknownLocation": "Posizione sconosciuta",
+      "loadFailed": "Impossibile caricare dove è connesso. Riprovi."
+    },
+    "danger": {
+      "title": "Elimina spazio di lavoro",
+      "meta": "Solo titolari",
+      "body": "Rimuove ogni record, file e messaggio dopo un periodo di tolleranza di 30 giorni. Scarichi prima un'esportazione completa se potrebbe servirle il Suo dato."
+    },
+    "twoStep": {
+      "on": "L'accesso in due passaggi è ora obbligatorio",
+      "off": "L'accesso in due passaggi non è più obbligatorio",
+      "confirmTitle": "Rendere obbligatorio l'accesso in due passaggi per tutti?",
+      "confirmBody": "Chiunque non abbia configurato l'accesso in due passaggi viene disconnesso alla prossima azione e gli viene chiesto di configurarlo prima di poter continuare.",
+      "confirm": "Rendilo obbligatorio",
+      "ownFirst": "Configuri prima l'accesso in due passaggi sul Suo account, poi acceda di nuovo. Non può renderlo obbligatorio finché il Suo accesso non lo usa."
+    },
+    "readOnlyAdmins": "I titolari e gli amministratori modificano la politica di accesso.",
+    "sso": "Accesso unico",
+    "sessionsManagedElsewhere": "I Suoi dispositivi e gli accessi sono gestiti nelle impostazioni del Suo account."
+  },
+  "billing": {
+    "intro": "Il Suo piano, cosa ha usato in questo periodo e le Sue fatture.",
+    "currentPlan": "Piano attuale",
+    "status": {
+      "trialing": "Prova",
+      "active": "Attivo",
+      "past_due": "Pagamento dovuto",
+      "cancelled": "Annullato"
+    },
+    "per": {
+      "month": "al mese",
+      "year": "all'anno"
+    },
+    "renews": "si rinnova il {date}",
+    "trial": "{count, plural, =0 {La prova termina oggi} one {# giorno rimanente nella prova} other {# giorni rimanenti nella prova}}",
+    "trialBody": "Aggiunga un metodo di pagamento per mantenere attivo lo spazio di lavoro dopo la prova.",
+    "pastDue": "L'ultimo pagamento non è andato a buon fine",
+    "pastDueBody": "Aggiorni il metodo di pagamento per evitare interruzioni.",
+    "paymentMethod": "Metodo di pagamento",
+    "card": "{brand} che termina con {last4}, scade {expires}",
+    "email": "E-mail di fatturazione",
+    "changePlan": "Per cambiare piano o metodo di pagamento, ci contatti. La fatturazione autonoma arriverà presto.",
+    "usage": "Utilizzo in questo periodo",
+    "period": "da {from} a {to}",
+    "seats": "Postazioni",
+    "shipments": "Spedizioni attive",
+    "aiRuns": "Esecuzioni IA",
+    "ofIncluded": "{used} su {included}",
+    "extraSeats": "{count, plural, one {# postazione} other {# postazioni}} oltre il Suo piano",
+    "aiNote": "Nessun addebito per token nel Suo piano.",
+    "invoices": "Fatture",
+    "noInvoices": "Nessuna fattura ancora.",
+    "olderInvoices": "Mostra fatture precedenti",
+    "downloadInvoice": "Scarica fattura {number}",
+    "invoiceStatus": {
+      "paid": "Pagata",
+      "open": "Aperta",
+      "void": "Annullata"
+    }
+  },
+  "rulePacks": {
+    "intro": "I pacchetti di regole stabiliscono quali documenti richiede una spedizione: per quali rotte, quando e da chi. Modifichi una bozza, la provi su una rotta, poi pubblichi una nuova versione; le spedizioni la useranno da quel momento.",
+    "readOnly": "Titolari e amministratori modificano i pacchetti di regole.",
+    "newPack": "Nuovo pacchetto di regole",
+    "create": "Crea pacchetto",
+    "allPacks": "Tutti i pacchetti",
+    "packCount": "{count, plural, one {# pacchetto} other {# pacchetti}}",
+    "suggestionsBadge": "{count} suggeriti",
+    "tabs": {
+      "label": "Mostra",
+      "packs": "Pacchetti di regole",
+      "checks": "Verifiche documenti"
+    },
+    "origin": {
+      "starter": "Iniziale",
+      "custom": "Personalizzato"
+    },
+    "state": {
+      "draftOnly": "Bozza, non pubblicata",
+      "withDraft": "v{version} + bozza",
+      "published": "Pubblicata v{version}"
+    },
+    "fields": {
+      "name": "Nome",
+      "code": "Codice",
+      "jurisdiction": "Si applica in",
+      "description": "Descrizione"
+    },
+    "placeholders": {
+      "name": "Vietnam alimentare e agricolo"
+    },
+    "help": {
+      "code": "Breve e unico, come vn_agri.",
+      "jurisdiction": "Un codice paese, una regione (UE, GCC, ASEAN, USMCA) o _global."
+    },
+    "errors": {
+      "code": "Usi lettere, cifre, . _ o - (fino a 40)."
+    },
+    "empty": {
+      "title": "Nessun pacchetto di regole ancora",
+      "body": "Parta dai pacchetti iniziali: documenti commerciali di base, UE, USA, GCC e altri. Può modificarli o scriverne di propri.",
+      "install": "Installa pacchetti iniziali",
+      "installed": "Pacchetti iniziali installati"
+    },
+    "stages": {
+      "planning": "Pianificazione",
+      "booking": "Prenotazione",
+      "docs": "Documenti",
+      "customs": "Dogana",
+      "at_sea": "In mare",
+      "arrived": "Arrivata",
+      "payment": "Pagamento"
+    },
+    "providers": {
+      "seller": "Venditore",
+      "buyer": "Acquirente",
+      "supplier": "Fornitore",
+      "forwarder": "Spedizioniere",
+      "carrier": "Vettore",
+      "broker": "Spedizioniere doganale",
+      "authority": "Autorità",
+      "inspection_agency": "Ente ispettivo",
+      "insurer": "Assicuratore",
+      "bank": "Banca",
+      "us": "Noi",
+      "exporter": "Esportatore",
+      "importer": "Importatore"
+    },
+    "levels": {
+      "mandatory": "Obbligatorio",
+      "conditional": "Se applicabile"
+    },
+    "sides": {
+      "any": "Entrambi i lati",
+      "origin": "Lato origine",
+      "destination": "Lato destinazione"
+    },
+    "directions": {
+      "export": "Esportazione",
+      "import": "Importazione"
+    },
+    "modes": {
+      "sea": "Mare",
+      "air": "Aereo",
+      "road": "Strada",
+      "rail": "Ferrovia",
+      "multimodal": "Multimodale"
+    },
+    "categories": {
+      "chemicals": "Chimica",
+      "pharma": "Farmaceutica",
+      "textiles": "Tessile",
+      "agri": "Agricoltura",
+      "food": "Alimentare",
+      "engineering": "Meccanica",
+      "ceramics": "Ceramica",
+      "electronics": "Elettronica",
+      "other": "Altro"
+    },
+    "flags": {
+      "dangerous_goods": "Merci pericolose",
+      "perishable": "Deperibile",
+      "organic": "Biologico",
+      "plant_origin": "Di origine vegetale",
+      "animal_origin": "Di origine animale",
+      "food": "Alimentare",
+      "pharma_api": "Principio attivo farmaceutico",
+      "childrens_product": "Prodotto per bambini",
+      "metal_scrap": "Rottame metallico",
+      "temperature_controlled": "A temperatura controllata"
+    },
+    "payments": {
+      "advance": "Anticipo",
+      "lc_sight": "LC a vista",
+      "lc_usance": "LC a usance",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "Conto aperto",
+      "mixed": "Misto"
+    },
+    "packing": {
+      "wood": "Legno",
+      "non_wood": "Senza legno",
+      "mixed": "Misto"
+    },
+    "tri": {
+      "any": "Indifferente",
+      "yes": "Sì",
+      "no": "No"
+    },
+    "editor": {
+      "editingDraft": "Modifica della bozza v{version} · iniziata {when}",
+      "publishedMeta": "Pubblicata v{version} · {when}",
+      "empty": "Nessuna regola ancora",
+      "test": "Prova su una rotta",
+      "versions": "Versioni",
+      "publish": "Pubblica v{version}",
+      "rules": "{count, plural, one {# regola} other {# regole}}",
+      "addRule": "Aggiungi regola",
+      "noRules": "Nessuna regola ancora. Aggiunga il primo documento che questo pacchetto richiede.",
+      "lead": "{count, plural, one {# giorno prima} other {# giorni prima}}",
+      "dependencies": "Ordine dei documenti",
+      "dependenciesMeta": "Un documento può attendere i dati di un altro",
+      "cycle": "Questi documenti si attendono a vicenda: {path}. Rimuova uno dei collegamenti.",
+      "dependsOn": "{doc} richiede prima {on}",
+      "noDependencies": "Nessun ordine impostato: i documenti possono essere preparati in qualsiasi ordine.",
+      "document": "Documento",
+      "needsFirst": "Richiede prima",
+      "choose": "Scelga",
+      "addDependency": "Aggiungi",
+      "ruleSaved": "{name} salvata nella bozza",
+      "archiveTitle": "Archiviare {name}?",
+      "archiveConfirm": "Archivia pacchetto",
+      "archiveBody": "Le spedizioni smettono di usarlo per i nuovi requisiti. Può essere ripristinato."
+    },
+    "diff": {
+      "none": "Nessuna modifica alle regole.",
+      "added": "Aggiunta",
+      "changed": "Modificata",
+      "removed": "Rimossa"
+    },
+    "publish": {
+      "title": "Pubblica la versione {version}",
+      "body": "Le spedizioni nuove e aperte usano questa versione da ora in poi. I documenti già emessi non cambiano.",
+      "changes": "Modifiche dalla v{from}",
+      "notes": "Cosa è cambiato e perché",
+      "notesPlaceholder": "Il Vietnam ora richiede un certificato fitosanitario sui pallet di legno.",
+      "confirm": "Pubblica v{version}",
+      "done": "{name} v{version} pubblicata",
+      "conflict": "Qualcun altro ha modificato questo pacchetto. Lo ricarichi, poi pubblichi."
+    },
+    "test": {
+      "title": "Prova su una rotta",
+      "body": "Esegue la versione {version} (la bozza, se esiste) sulla rotta qui sotto, prima che si pubblichi qualcosa.",
+      "from": "Da",
+      "to": "A",
+      "mode": "Trasporto",
+      "incoterm": "Incoterm",
+      "payment": "Pagamento",
+      "hs": "Codici HS",
+      "flags": "Caratteristiche del prodotto",
+      "wood": "Imballaggio in legno (pallet, casse)",
+      "preference": "Origine preferenziale dichiarata",
+      "result": "{count, plural, =0 {Nessun documento} one {# documento richiesto} other {# documenti richiesti}}",
+      "none": "Questo pacchetto non richiede nulla su questa rotta.",
+      "after": "dopo {list}"
+    },
+    "versions": {
+      "title": "Versioni di {name}",
+      "version": "Versione {version}",
+      "published": "Pubblicata il {date}",
+      "draft": "Bozza"
+    },
+    "rule": {
+      "newTitle": "Nuova regola",
+      "editTitle": "Modifica {name}",
+      "description": "Quando le condizioni corrispondono a una spedizione, questa richiede questo documento.",
+      "save": "Salva nella bozza",
+      "fields": {
+        "name": "Nome della regola",
+        "key": "Chiave",
+        "document": "Documento",
+        "stage": "Richiesto entro",
+        "provider": "Fornito da",
+        "level": "Requisito",
+        "side": "Quale lato",
+        "lead": "Anticipo (giorni)",
+        "active": "Attiva",
+        "note": "Nota per il team",
+        "source": "Fonte",
+        "directions": "Direzione",
+        "destCountries": "Verso paesi",
+        "destRegions": "Verso regioni",
+        "originCountries": "Da paesi",
+        "originRegions": "Da regioni",
+        "hs": "Codici HS che iniziano con",
+        "categories": "Categorie di prodotto",
+        "flagsAny": "Prodotti che sono",
+        "incoterms": "Incoterms",
+        "payments": "Metodi di pagamento",
+        "modes": "Trasporto",
+        "packing": "Imballaggio",
+        "lc": "Con lettera di credito",
+        "preference": "Origine preferenziale dichiarata"
+      },
+      "placeholders": {
+        "name": "Certificato fitosanitario per pallet di legno verso il Vietnam",
+        "source": "Circolare 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "Impostata una volta; le versioni confrontano le regole per chiave.",
+        "lead": "Quanti giorni prima della fase deve essere pronto.",
+        "hs": "Prefissi o intervalli, separati da virgole: 29, 3301, 8501-8504."
+      },
+      "conditions": "Si applica quando",
+      "conditionsHelp": "Lasci vuoto un campo per corrispondere a qualsiasi spedizione.",
+      "chooseDocument": "Scelga un documento",
+      "errors": {
+        "name": "Dia un nome alla regola.",
+        "rule_key": "Usi lettere minuscole, cifre, . _ o - (da 2 a 100); le chiavi sono uniche in un pacchetto.",
+        "document_type_code": "Scelga il documento che questa regola richiede.",
+        "needed_by_stage": "Scelga quando serve.",
+        "provider": "Scelga chi lo fornisce.",
+        "lead_time_days": "L'anticipo va da 0 a 365 giorni."
+      }
+    },
+    "ai": {
+      "title": "{count, plural, one {# regola suggerita} other {# regole suggerite}}",
+      "label": "Suggerito dall'IA dalle Sue spedizioni",
+      "addTo": "Aggiungi a",
+      "choosePack": "Scelga un pacchetto",
+      "into": "Va nella bozza di {pack}",
+      "add": "Aggiungi alla bozza",
+      "editFirst": "Modifica prima",
+      "reject": "Rifiuta",
+      "accepted": "Aggiunta alla bozza di {pack}. Pubblichi per usarla.",
+      "footer": "Accettando, la regola viene aggiunta a una bozza. Per le spedizioni non cambia nulla finché qualcuno non pubblica.",
+      "rejectTitle": "Rifiutare questo suggerimento?",
+      "rejectBody": "Ne indichi il motivo, così l'IA suggerirà regole migliori la prossima volta.",
+      "reason": "Motivo",
+      "reasonPlaceholder": "Il Vietnam non lo richiede quando i pallet sono trattati termicamente e timbrati.",
+      "rejectConfirm": "Rifiuta suggerimento",
+      "rejected": "Suggerimento rifiutato"
+    },
+    "checks": {
+      "title": "Verifiche documenti",
+      "meta": "Cosa confronta la Verifica documento tra i documenti di una spedizione",
+      "lcOnly": "Solo LC",
+      "severity": "Gravità",
+      "saved": "Verifica aggiornata",
+      "toggle": "Usa {name}",
+      "on": "{name} è attivo",
+      "off": "{name} è disattivato",
+      "severities": {
+        "blocking": "Blocca l'invio",
+        "warning": "Avvisa",
+        "info": "Solo note"
+      },
+      "operators": {
+        "exact": "deve corrispondere esattamente",
+        "normalized_text": "deve corrispondere (ignorando maiuscole e spaziature)",
+        "fuzzy_text": "deve essere simile",
+        "numeric_tolerance": "deve corrispondere entro una tolleranza",
+        "as_set": "stesse voci in qualsiasi ordine",
+        "date_order": "date in ordine",
+        "presence": "deve essere presente",
+        "lc_term": "deve seguire la LC",
+        "consistency": "deve essere coerente"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {Nulla è ancora collegato.} one {# collegamento.} other {# collegamenti.}} L'IA lavora solo con ciò che collega qui, e nulla viene inviato senza l'approvazione di qualcuno.",
+    "readOnly": "I titolari e gli amministratori collegano i servizi.",
+    "categories": {
+      "email": "E-mail",
+      "messaging": "Messaggistica",
+      "accounting": "Contabilità",
+      "carriers": "Vettori e tracciamento",
+      "storage": "File"
+    },
+    "states": {
+      "connected": "Collegato",
+      "connecting": "In attesa di completamento",
+      "needs_attention": "Da ricollegare",
+      "not_connected": "Non collegato",
+      "unavailable": "Non ancora disponibile"
+    },
+    "planned": {
+      "quickbooks": "Registra fatture e pagamenti su QuickBooks Online.",
+      "xero": "Registra fatture e pagamenti su Xero.",
+      "zoho_books": "Registra fatture e pagamenti su Zoho Books.",
+      "google_drive": "Conservi i file delle spedizioni nel Suo Drive.",
+      "carrier_tracking": "Traccia container e navi direttamente dai vettori."
+    },
+    "pendingAccount": "Account non ancora confermato",
+    "synced": "sincronizzato {when}",
+    "connect": "Collega {name}",
+    "finish": "Termina il collegamento",
+    "reconnect": "Ricollega",
+    "sync": "Sincronizza ora",
+    "syncStarted": "Sincronizzazione avviata",
+    "disconnect": "Scollega",
+    "connected": "{name} collegato",
+    "notAvailable": "Non ancora disponibile in questo spazio di lavoro",
+    "disconnectTitle": "Scollegare {name}?",
+    "disconnectBody": "I nuovi messaggi smettono di arrivare e le bozze non possono essere inviate da questo account. I messaggi già in EximFlow restano.",
+    "disconnected": "{name} scollegato",
+    "footer": "Ciascuno collega la propria casella; EximFlow legge ciò che serve per archiviare i messaggi sulle pratiche. Risposte e solleciti vengono redatti per Lei e partono solo dopo l'approvazione.",
+    "tally": {
+      "company": "Scrive su {company}",
+      "noCompany": "Ponte non configurato",
+      "lastSync": "ultima sincronizzazione {when}",
+      "failed": "{count, plural, one {# non riuscita} other {# non riuscite}}",
+      "syncNow": "Sincronizza ora",
+      "syncing": "Sincronizzazione in coda",
+      "open": "Impostazioni di Tally"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "Ponte online",
+      "offline": "Ponte offline",
+      "never_connected": "Non collegato"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "Scelga una valuta.",
+      "street": "Inserisca l'indirizzo.",
+      "city": "Inserisca la città.",
+      "country": "Scelga il paese.",
+      "unlocode": "Usi l'UN/LOCODE del porto, come INNSA."
+    },
+    "company": {
+      "signatory_fields": "Ogni firmatario deve avere un nome e una qualifica.",
+      "one_default": "Indichi esattamente un firmatario come predefinito.",
+      "name": "Inserisca il nome con cui vi conoscono.",
+      "legal_name": "Inserisca la ragione sociale come registrata.",
+      "timezone": "{zone} non è un fuso orario noto (usi un nome IANA come Asia/Kolkata).",
+      "fy_month": "Scelga il mese in cui inizia l'esercizio finanziario.",
+      "trade_roles": "Scelga almeno uno: esportatore, importatore o commerciante.",
+      "image_type": "Carichi un'immagine PNG o JPEG.",
+      "image_size": "L'immagine supera {kb} KB."
+    },
+    "limits": {
+      "owner_threshold": "I pagamenti di {amount} {currency} o più richiedono l'approvazione del titolare.",
+      "no_limit": "Non è impostato alcun limite di approvazione per questa persona o per il suo ruolo.",
+      "currency_mismatch": "Il limite è in {limit}; questo è in {value}.",
+      "over_limit": "Oltre il limite di {amount} {currency}.",
+      "margin_below": "Il margine del {margin}% è sotto la soglia dello spazio di lavoro, {floor}%. Aumenti il prezzo oppure chieda a un titolare di abbassare la soglia.",
+      "owner_row": "I titolari approvano senza limite.",
+      "role_twice": "Imposti un solo limite per ruolo ({role} compare due volte).",
+      "amount_min": "Inserisca un importo pari o superiore a zero.",
+      "floor_range": "Inserisca una percentuale da 0 a 99,99.",
+      "amount_positive": "Inserisca un importo maggiore di zero."
+    },
+    "bank": {
+      "bic_format": "Questo SWIFT/BIC non è valido (8 o 11 caratteri: banca, paese, località).",
+      "bic_country": "Questo SWIFT/BIC è per {bic}, ma il conto è in {account}.",
+      "ifsc": "Un IFSC ha 11 caratteri: 4 lettere, uno zero, poi 6 lettere o cifre.",
+      "aba_length": "Un numero di instradamento ABA ha 9 cifre.",
+      "aba_check": "La cifra di controllo di questo numero ABA non corrisponde.",
+      "account_number": "Un numero di conto ha da 4 a 34 lettere e cifre.",
+      "iban_start": "un IBAN inizia con un codice paese e due cifre di controllo",
+      "iban_length": "un IBAN del paese {country} ha {length} caratteri",
+      "iban_check": "le cifre di controllo non corrispondono",
+      "iban_invalid": "Questo IBAN non è valido: {reason}",
+      "label": "Dia al conto un nome riconoscibile.",
+      "bank_name": "Inserisca il nome della banca.",
+      "holder": "Inserisca l'intestatario come lo ha la banca.",
+      "currency": "Scelga la valuta del conto.",
+      "country": "Scelga il paese della banca.",
+      "number_or_iban": "Aggiunga il numero di conto o l'IBAN."
+    },
+    "rules": {
+      "name": "Dia un nome alla regola.",
+      "key_format": "Usi lettere minuscole, cifre, . _ o - (2–100).",
+      "key_taken": "Due regole usano la stessa chiave: {key}.",
+      "document": "Scelga il documento che questa regola richiede.",
+      "stage": "Scelga quando serve il documento.",
+      "provider": "Scelga chi lo fornisce.",
+      "lead_time": "L'anticipo va da 0 a 365 giorni.",
+      "country_code": "{code} non è un codice paese.",
+      "pack_code": "Il codice del pacchetto usa lettere, cifre, . _ o - (fino a 40).",
+      "pack_name": "Dia un nome al pacchetto.",
+      "jurisdiction": "Scelga un paese, una regione (UE, GCC, ASEAN, USMCA) o Globale.",
+      "summary": {
+        "every": "Ogni spedizione",
+        "export": "Esportazione",
+        "import": "Importazione",
+        "from": "Da {list}",
+        "to": "Verso {list}",
+        "not": "non {list}",
+        "by": "da {list}",
+        "packing": "imballaggio {list}",
+        "lc": "con LC",
+        "no_lc": "senza LC",
+        "preference": "origine preferenziale dichiarata",
+        "no_preference": "nessuna origine preferenziale"
+      }
+    },
+    "messages": {
+      "name": "Dia un nome al modello.",
+      "body": "Scriva il messaggio.",
+      "unknown": "Questi campi di unione non esistono: {fields}.",
+      "subject_email": "Solo i modelli e-mail hanno un oggetto.",
+      "wa_name": "Usi il nome del modello approvato: lettere minuscole, cifre e _.",
+      "wa_language": "Indichi anche la lingua del modello WhatsApp.",
+      "wa_param": "{field} non è un campo di unione."
+    },
+    "fx": {
+      "jump": "È il {pct}% rispetto al tasso del {date} ({rate}). Verifichi il numero prima di salvare.",
+      "base": "Scelga la valuta da cui converte.",
+      "quote": "Scelga la valuta in cui converte.",
+      "same": "Scelga due valute diverse.",
+      "rate": "Inserisca il tasso, come 83,33.",
+      "rate_positive": "Il tasso {pair} deve essere maggiore di zero.",
+      "date": "Scelga la data a cui si riferisce il tasso.",
+      "date_format": "Scriva la data come AAAA-MM-GG."
+    },
+    "numbering": {
+      "too_short": "Un modello richiede almeno 6 caratteri, come EXP-'{seq:4}'.",
+      "too_long": "Mantenga il modello sotto gli 80 caratteri.",
+      "unknown": "Segnaposto sconosciuto/i: {tokens}.",
+      "one_seq": "Il modello richiede esattamente un segnaposto '{seq:N}'.",
+      "width": "Dia alla sequenza una larghezza da 1 a 9, come '{seq:4}'.",
+      "braces": "Le parentesi graffe sono ammesse solo intorno ai segnaposto.",
+      "lowers": "I numeri da {from} a {to} potrebbero essere già in uso. Abbassare il contatore può creare riferimenti duplicati."
+    },
+    "locations": {
+      "name": "Dia un nome alla sede.",
+      "code": "Dia alla sede un codice breve.",
+      "kind": "Scelga di che tipo di sede si tratta.",
+      "phone": "Usi il formato internazionale, come +912255500100.",
+      "email": "Inserisca un indirizzo e-mail valido.",
+      "timezone": "Scelga un fuso orario.",
+      "gstin_state": "Questo GSTIN è registrato in {state}, ma la sede si trova in {region}."
+    },
+    "users": {
+      "make_owner": "Solo un titolare può rendere titolare un'altra persona.",
+      "change_owner": "Solo un titolare può modificare un altro titolare.",
+      "last_owner": "Uno spazio di lavoro richiede almeno un titolare.",
+      "remove_self": "Non può rimuovere se stesso. Chieda a un altro titolare o amministratore.",
+      "remove_owner": "Solo un titolare può rimuovere un altro titolare.",
+      "invite_owner": "Solo un titolare può invitare un altro titolare.",
+      "already_member": "{email} è già membro di questo spazio di lavoro.",
+      "invitation_open": "{email} ha già un invito aperto."
+    },
+    "templates": {
+      "empty": "Il modello è vuoto.",
+      "too_long": "Il modello è troppo lungo (al massimo 200.000 caratteri).",
+      "placeholder_open": "Un segnaposto '{{' '}}' non è chiuso.",
+      "tag_open": "Un tag '{%' '%}' non è chiuso.",
+      "tag_mismatch": "'{%' {tag} '%}' non corrisponde a un '{%' {want} '%}' aperto.",
+      "tag_unclosed": "'{%' {tag} '%}' non viene mai chiuso.",
+      "letterhead_long": "La riga {line} supera i 300 caratteri."
+    },
+    "onboarding": {
+      "product": "Scelga cosa spedisce.",
+      "destination": "Scelga dove va.",
+      "hs": "Un capitolo o una voce HS va da 2 a 8 cifre."
+    },
+    "registrations": {
+      "required": "Inserisca {name}.",
+      "format": "{name} non sembra corretto: {hint}.",
+      "prefix": "{prefix} non è un prefisso valido per {name}.",
+      "checksum_warn": "La cifra di controllo di {name} non corrisponde; la verifichi con il certificato.",
+      "checksum": "Il carattere di controllo di {name} non corrisponde. Controlli un eventuale errore di digitazione.",
+      "type": "Scelga che tipo di iscrizione è.",
+      "number": "Inserisca il numero come appare sul certificato.",
+      "expiry": "{name} scade: aggiunga la data di scadenza.",
+      "dates": "La data di scadenza non può precedere la data di inizio."
+    }
+  },
+  "language": {
+    "machineTranslated": "Tradotto automaticamente — revisione in corso"
+  },
+  "retention": {
+    "title": "Conservato dopo l'eliminazione",
+    "meta": "I record che la legge ci obbliga a conservare, e fino a quando",
+    "empty": "Nulla viene conservato: nessun record previsto dalla legge.",
+    "count": "{count, plural, one {# record} other {# record}}",
+    "until": "conservato fino al {date}",
+    "defaultBasis": "Predefinito di EximFlow: {years} anni",
+    "startAssumed": "data di inizio presunta"
+  },
+  "residency": {
+    "title": "Area dei dati",
+    "meta": "Il Suo spazio di lavoro è ospitato in {region}",
+    "metaNone": "Dove sono ospitati i Suoi dati",
+    "empty": "Nessuna entità giuridica ancora.",
+    "entity": "Entità giuridica in {country}",
+    "suggested": "Aree suggerite: {regions}",
+    "noSuggestion": "Nessuna area è suggerita per questo paese.",
+    "mismatch": "Il Suo spazio di lavoro è ospitato in {region}, non in un'area suggerita ({regions}). Verifichi se le Sue norme locali richiedono un'area diversa.",
+    "noRules": "Non si applicano regole di residenza dei dati.",
+    "toVerify": "Regola da verificare",
+    "duty": "Il Suo obbligo come titolare del trattamento dei dati:",
+    "source": "Fonte {n}"
+  },
+  "signing": {
+    "title": "Certificato di firma",
+    "help": "Un file PKCS#12 (.p12 o .pfx) con la chiave e il certificato di questo firmatario. I documenti finalizzati con «Firma digitalmente» vengono firmati con esso.",
+    "none": "Nessun certificato di firma",
+    "loading": "Caricamento del certificato di firma…",
+    "subject": "Soggetto",
+    "issuer": "Emittente",
+    "validity": "Validità",
+    "validRange": "dal {from} al {to}",
+    "fingerprint": "Impronta SHA-256",
+    "serial": "Numero di serie",
+    "uploadedOn": "Caricato il {date}",
+    "valid": "Valido",
+    "expired": "Scaduto",
+    "file": "File del certificato",
+    "fileHint": "PKCS#12 (.p12 o .pfx)",
+    "chosen": "Scelto: {name}",
+    "password": "Password del certificato",
+    "passwordHint": "Serve una sola volta per aprire il file. EximFlow non la conserva.",
+    "upload": "Carica certificato",
+    "replace": "Sostituisci certificato",
+    "remove": "Rimuovi",
+    "removeLabel": "Rimuovi il certificato di firma di {name}",
+    "removeTitle": "Rimuovere il certificato di firma di {name}?",
+    "removeBody": "I documenti non verranno più firmati con esso. Il certificato viene archiviato, non eliminato.",
+    "removeConfirm": "Rimuovi certificato",
+    "removed": "Certificato di firma rimosso",
+    "saved": "Certificato di firma salvato",
+    "readOnly": "Solo chi gestisce le impostazioni può modificare i certificati di firma.",
+    "noAccess": "Non ha accesso ai certificati di firma.",
+    "saveFirst": "Salvi prima questo firmatario, poi aggiunga un certificato di firma.",
+    "errors": {
+      "fileRequired": "Scelga un file .p12 o .pfx.",
+      "fileType": "Scelga un file PKCS#12 (.p12 o .pfx).",
+      "certificate_invalid": "Impossibile aprire questo certificato: controlli il file e la password",
+      "certificate_expired": "Questo certificato è scaduto. Ne carichi uno ancora valido.",
+      "not_signatory": "Solo questo firmatario o un titolare può firmare a suo nome.",
+      "sign_requires_final": "Si può firmare solo un documento finalizzato.",
+      "no_certificate": "Questo firmatario non ha un certificato di firma."
+    },
+    "summary": "Certificato di firma: {holder} · valido fino al {date}",
+    "unavailable": "Certificato di firma non disponibile"
+  },
+  "holidays": {
+    "intro": "Scadenze, termini di pagamento e controlli delle fatture contano i giorni lavorativi. Aggiunga un festivo annunciato oppure segni un giorno in cui il Suo porto lavora. La modifica vale da subito e resta nel registro di audit.",
+    "readOnly": "I titolari e gli amministratori modificano i festivi.",
+    "country": "Paese",
+    "year": "Anno",
+    "noCountries": "Il Suo spazio di lavoro non ha ancora paesi. Scelga prima un paese d'origine in Azienda.",
+    "noCalendar": {
+      "title": "Ancora nessun calendario dei festivi per {country}",
+      "body": "Solo sabati e domeniche contano come giorni non lavorativi finché non aggiunge dei festivi. Aggiunga i giorni in cui chiude il Suo porto o ufficio."
+    },
+    "listTitle": "Festivi in {country}, {year}",
+    "count": "{count, plural, one {# festivo} other {# festivi}}",
+    "list": "Festivi",
+    "empty": {
+      "title": "Nessun festivo in elenco",
+      "body": "Per questo paese e questo anno non c'è nulla in elenco. Aggiunga un festivo se ne è stato annunciato uno."
+    },
+    "add": "Aggiungi un festivo",
+    "remove": "Rimuovi",
+    "removeAria": "Rimuovi {name} il {day}",
+    "undo": "Annulla",
+    "undoAria": "Annulla la modifica di {name} il {day}",
+    "restore": "Ripristina",
+    "restoreAria": "Ripristina {name} il {day}",
+    "source": {
+      "library": "Libreria",
+      "workspace": "Il Suo spazio di lavoro",
+      "removed": "Rimosso dal Suo spazio di lavoro"
+    },
+    "added": "{day} aggiunto come festivo",
+    "removed": "{name} rimosso dal calendario",
+    "undone": "{day} è tornato all'impostazione della libreria",
+    "undoTitle": "Annullare questa modifica per {name}?",
+    "undoBody": "Il giorno torna al calendario della libreria. Le scadenze che già lo usano vengono ricalcolate.",
+    "undoConfirm": "Annulla modifica",
+    "restoreTitle": "Ripristinare {name}?",
+    "restoreBody": "Il giorno conta di nuovo come festivo. Le scadenze che già lo usano vengono ricalcolate.",
+    "restoreConfirm": "Ripristina festivo",
+    "dialog": {
+      "addTitle": "Aggiungi un festivo",
+      "addBody": "Per {country}. Aggiunga un festivo annunciato o uno che la libreria non conosce.",
+      "addConfirm": "Aggiungi festivo",
+      "removeTitle": "Lavorare il giorno di {name}",
+      "removeBody": "Il {day} non conta più come festivo per il Suo spazio di lavoro. Il motivo resta nel registro di audit.",
+      "removeConfirm": "Rimuovi dal calendario",
+      "day": "Data",
+      "nameReason": "Nome e motivo",
+      "nameReasonHint": "Ad esempio: Eid al-Fitr (annunciato)",
+      "reason": "Motivo",
+      "reasonHint": "Ad esempio: il porto lavora in quel giorno"
+    },
+    "errors": {
+      "dayRequired": "Scelga una data.",
+      "dayYear": "Scelga una data del {year}.",
+      "reasonRequired": "Indichi un motivo: resta nel registro di audit.",
+      "exists": "Il Suo spazio di lavoro ha già una modifica per questo giorno. La annulli prima."
+    },
+    "calc": {
+      "title": "Giorni lavorativi da una data",
+      "intro": "Conti da una data in {country}, saltando fine settimana e festivi.",
+      "from": "Dal",
+      "days": "Giorni lavorativi",
+      "go": "Calcola",
+      "result": "{days, plural, one {# giorno lavorativo} other {# giorni lavorativi}} dopo il {from}: {date}",
+      "weekendsOnly": "Per questo paese non c'è un calendario dei festivi, quindi sono stati saltati solo sabati e domeniche.",
+      "failed": "Non siamo riusciti a calcolarlo. Riprovi."
+    },
+    "reasonLine": "Motivo: {reason}"
+  },
+  "eInvoicing": {
+    "title": "Fatturazione elettronica",
+    "intro": "Indichi quali sistemi di fatturazione elettronica del paese di ciascuna entità si applicano e da quando. I controlli delle fatture e le scadenze usano la Sua risposta.",
+    "readOnly": "I titolari e gli amministratori modificano le risposte sulla fatturazione elettronica.",
+    "noAccess": "Per vedere la fatturazione elettronica serve l'accesso alle impostazioni dello spazio di lavoro.",
+    "noEntities": "Ancora nessuna entità giuridica.",
+    "noSchemes": "Ancora nessun sistema di fatturazione elettronica per {country}.",
+    "list": "Sistemi di fatturazione elettronica di {name}",
+    "issuedThrough": "Emessa tramite {name}",
+    "phases": "Fasi di {name}",
+    "phase": "Dal {date}: {scope}",
+    "phaseWithThreshold": "Dal {date}: {scope} (soglia {amount})",
+    "unansweredHint": "Senza risposta: i controlli delle fatture non possono sapere se questo sistema si applica.",
+    "choice": "Questa entità rientra nell'ambito di {name}?",
+    "state": {
+      "in": "Nell'ambito",
+      "inSince": "Nell'ambito dal {date}",
+      "out": "Fuori ambito",
+      "unanswered": "Senza risposta"
+    },
+    "since": "Nell'ambito dal",
+    "basis": "Fondamento",
+    "basisHint": "Perché si applica, ad esempio un fatturato oltre la soglia.",
+    "basisLine": "Fondamento: {basis}",
+    "save": "Salva",
+    "saved": "{name} salvato",
+    "sinceRequired": "Indichi da quando questa entità rientra nell'ambito."
+  },
+  "drives": {
+    "empty": "Per questo spazio di lavoro non ci sono ancora unità cloud disponibili.",
+    "cancel": "Annulla",
+    "states": {
+      "connected": "Collegata",
+      "connecting": "In attesa del completamento",
+      "needs_attention": "Da ricollegare",
+      "not_connected": "Non collegata",
+      "unavailable": "Non ancora disponibile"
+    },
+    "tileHelp": "Salva i documenti finali delle tue spedizioni su {name} e scegli i file da lì quando carichi.",
+    "connect": "Collega {name}",
+    "openAgain": "Riavvia l'accesso",
+    "reconnect": "Ricollega",
+    "finishHint": "Completa l'accesso a {name} nella nuova scheda. Questa pagina si aggiorna da sola.",
+    "reconnectHint": "{name} non risponde più. Ricollega per continuare a salvare i documenti.",
+    "folder": "Cartella: {folder}",
+    "noFolder": "Nessuna cartella scelta",
+    "chooseFolder": "Scegli cartella",
+    "changeFolder": "Cambia",
+    "folderSet": "Cartella delle spedizioni impostata su {folder}",
+    "disconnect": "Scollega",
+    "disconnectTitle": "Scollegare {name}?",
+    "disconnectBody": "EximFlow smette di salvare documenti su {name}. I file già presenti sull'unità restano dove sono.",
+    "disconnected": "{name} scollegata",
+    "folderDialog": {
+      "title": "Scegli la cartella {name} per le spedizioni",
+      "description": "Ogni spedizione viene salvata in una propria cartella al suo interno: cartella / anno / riferimento della spedizione.",
+      "use": "Usa \"{folder}\"",
+      "useNone": "Scegli una cartella"
+    },
+    "browser": {
+      "top": "Unità",
+      "path": "Percorso della cartella",
+      "emptyFolders": "Nessuna cartella qui.",
+      "emptyFiles": "Ancora niente qui.",
+      "more": "Carica altro"
+    },
+    "save": {
+      "title": "Unità cloud",
+      "description": "Documenti finali di questa spedizione, salvati sulla tua unità.",
+      "action": "Salva sull'unità",
+      "none": "Ancora nulla salvato su un'unità.",
+      "openIntegrations": "Apri integrazioni",
+      "openApprovals": "Apri approvazioni",
+      "waiting": "In attesa di approvazione",
+      "waitingToast": "Non verrà salvato nulla finché non è approvato",
+      "startedToast": "Salvataggio sulla tua unità",
+      "scheduled": "Salvataggio su {provider}",
+      "saved": "Salvato su {provider} · sincronizzato {when}",
+      "keep": "Mantieni sincronizzato",
+      "keepHint": "Salva automaticamente i nuovi documenti finali di questa spedizione.",
+      "keepOn": "Sincronizzazione attiva",
+      "keepOff": "Sincronizzazione disattivata",
+      "failed": "{count, plural, one {# documento non è stato salvato} other {# documenti non sono stati salvati}}",
+      "dialogTitle": "Salva i documenti sulla tua unità",
+      "dialogDescription": "Vengono salvati solo i documenti finali. Sull'unità non viene modificato né eliminato nulla.",
+      "drive": "Unità",
+      "where": "Vanno su {provider}: {folder} / anno / riferimento della spedizione.",
+      "rootMissing": "Scegli prima in Integrazioni la cartella per le spedizioni.",
+      "submit": "Il primo salvataggio di una spedizione richiede un'approvazione.",
+      "approvalNote": "Salva",
+      "again": "Salva di nuovo",
+      "nothingToSave": "Ancora nessun documento finale da salvare.",
+      "upToDateToast": "Tutto ciò che è finale è già sulla tua unità.",
+      "staleToast": "Questa impostazione è cambiata altrove. La scheda ora mostra quella attuale.",
+      "notConnected": "Questa unità non è più collegata. Ricollegala in Integrazioni, poi salva di nuovo questa spedizione.",
+      "disconnectedNote": "Salvato su {provider} · quell'unità è stata scollegata"
+    },
+    "picker": {
+      "none": "Nessuna unità collegata.",
+      "error": "Non siamo riusciti a caricare le tue unità. Riprova.",
+      "hint": "Scegli un file. Viene copiato in EximFlow solo il file; l'unità non cambia."
+    },
+    "continue": "Continua su {name}"
+  },
+  "leadSources": {
+    "title": "Fonti dei lead",
+    "intro": "Collega il modulo del tuo sito o un marketplace come IndiaMART. Ogni lead arriva come richiesta contrassegnata dalla sua fonte. I dati di un lead non sono verificati finché un membro non sceglie l'acquirente.",
+    "create": "Aggiungi fonte di lead",
+    "showArchived": "Mostra archiviate",
+    "tableLabel": "Fonti dei lead",
+    "col": {
+      "name": "Nome",
+      "kind": "Fonte",
+      "status": "Stato",
+      "lastLead": "Ultimo lead"
+    },
+    "kind": {
+      "website": "Sito web",
+      "marketplace": "Marketplace",
+      "other": "Altro"
+    },
+    "marketplaceName": "Marketplace · {name}",
+    "state": {
+      "active": "Attiva",
+      "disabled": "Disattivata",
+      "archived": "Archiviata"
+    },
+    "values": {
+      "never": "Ancora nessun lead",
+      "unassigned": "Non assegnata"
+    },
+    "empty": {
+      "title": "Ancora nessuna fonte di lead",
+      "body": "Aggiungi il modulo del tuo sito o un marketplace e i suoi lead compariranno come richieste."
+    },
+    "actions": {
+      "details": "Dettagli",
+      "edit": "Modifica",
+      "enable": "Attiva",
+      "disable": "Disattiva",
+      "rotate": "Rinnova il segreto",
+      "archive": "Archivia"
+    },
+    "form": {
+      "createTitle": "Aggiungi una fonte di lead",
+      "editTitle": "Modifica fonte di lead",
+      "createBody": "Dai un nome alla fonte, scegli come dimostra che un lead è autentico e indica quali campi dobbiamo leggere.",
+      "name": "Nome",
+      "namePlaceholder": "Modulo di contatto del sito",
+      "kind": "Tipo",
+      "marketplace": "Nome del marketplace",
+      "marketplaceHelp": "Un codice breve in minuscolo, ad esempio indiamart o alibaba.",
+      "authMode": "Come vengono verificati i lead",
+      "auth": {
+        "hmac": "Firmato (consigliato)",
+        "token": "Token nell'URL (più debole)"
+      },
+      "authHelp": "Una fonte firmata invia una firma creata con un segreto che conoscete solo tu e la fonte.",
+      "tokenWarning": "Sicurezza ridotta: chiunque conosca l'URL di ricezione può inviare lead. Usalo solo se la fonte non può firmare le sue richieste e archivia la fonte se l'URL viene divulgato.",
+      "preset": "Parti da",
+      "presets": {
+        "generic": "Modulo generico",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Compila la mappatura dei campi qui sotto. Puoi comunque modificare ogni chiave.",
+      "mapTitle": "Mappatura dei campi",
+      "mapHelp": "Per ciascuno dei nostri campi, digita la chiave con cui la fonte lo invia. Lascia vuoto un campo per ignorarlo.",
+      "theirKey": "Loro chiave",
+      "keyPlaceholder": "Non mappato",
+      "ownerHelp": "Le nuove richieste di questa fonte sono assegnate a questa persona.",
+      "enabled": "Accetta lead da questa fonte",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "submitCreate": "Aggiungi fonte",
+      "conflict": "Qualcuno ha modificato questa fonte mentre la modificavi. Ricaricala per vedere le sue modifiche.",
+      "reload": "Ricarica"
+    },
+    "field": {
+      "contact_name": "Nome del contatto",
+      "company": "Azienda",
+      "email": "Email",
+      "phone": "Telefono",
+      "country": "Paese",
+      "message": "Messaggio",
+      "product": "Prodotto",
+      "quantity": "Quantità",
+      "source_ref": "Riferimento"
+    },
+    "issues": {
+      "name_required": "Inserisci un nome per questa fonte.",
+      "name_long": "Usa al massimo {max} caratteri.",
+      "marketplace_format": "Usa lettere minuscole, numeri, trattini e trattini bassi, fino a {max} caratteri.",
+      "map_empty": "Mappa almeno un campo.",
+      "key_long": "Le chiavi possono avere al massimo {max} caratteri."
+    },
+    "detail": {
+      "facts": "Informazioni su questa fonte di lead",
+      "intakeUrl": "URL di ricezione",
+      "intakeHelp": "Il tuo modulo o marketplace invia ogni lead a questo indirizzo.",
+      "copy": "Copia URL",
+      "authMode": "Verificata tramite",
+      "owner": "Responsabile predefinito",
+      "lastLead": "Ultimo lead",
+      "created": "Aggiunta",
+      "mapping": "Mappatura dei campi",
+      "ours": "Nostro campo",
+      "theirs": "Loro chiave",
+      "secretNote": "Il segreto di firma non viene mostrato di nuovo. Rinnovalo per ottenerne uno nuovo.",
+      "tokenNote": "Questa fonte è verificata dal token nel suo URL, quindi non ha un segreto di firma."
+    },
+    "secret": {
+      "createdTitle": "Fonte di lead aggiunta",
+      "rotatedTitle": "Nuovo segreto di firma",
+      "warning": "Copia il segreto adesso. Viene mostrato una sola volta e non può essere recuperato; se lo perdi, rinnovalo.",
+      "label": "Segreto di firma",
+      "urlLabel": "URL di ricezione",
+      "copy": "Copia",
+      "copyUrl": "Copia URL",
+      "copyFailed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
+      "done": "L'ho salvato",
+      "howTo": "Firma ogni richiesta: invia l'intestazione X-EximFlow-Signature con il valore sha256= seguito dall'HMAC-SHA256 del corpo grezzo della richiesta, con questo segreto come chiave.",
+      "tokenOnly": "Questa fonte è verificata dal token nel suo URL, quindi non c'è alcun segreto di firma da conservare. Mantieni l'URL riservato."
+    },
+    "rotate": {
+      "title": "Rinnovare il segreto di firma?",
+      "body": "Viene creato un nuovo segreto e il vecchio smette di funzionare subito. Aggiornalo ovunque la fonte firmi le sue richieste.",
+      "confirm": "Rinnova il segreto"
+    },
+    "archive": {
+      "title": "Archiviare questa fonte di lead?",
+      "body": "Il suo URL di ricezione smette di rispondere. Le richieste già create restano come sono.",
+      "confirm": "Archivia"
+    },
+    "toast": {
+      "copied": "Copiato",
+      "saved": "Salvato",
+      "enabled": "Fonte di lead attivata",
+      "disabled": "Fonte di lead disattivata",
+      "archived": "Fonte di lead archiviata"
+    }
+  },
+  "credits": {
+    "intro": "I crediti IA di questo workspace: quanti ne restano, come sono stati usati e come chiederne altri.",
+    "earlyAccess": "Gratis durante l'accesso anticipato",
+    "amount": "{count, plural, one {{value} credito} other {{value} crediti}}",
+    "balance": {
+      "title": "Saldo",
+      "left": "{amount} rimasti",
+      "cycle": "su {amount} questo mese · si azzera il {date}"
+    },
+    "state": {
+      "ok": "Ne restano molti",
+      "low": "Stanno per finire",
+      "exhausted": "Esauriti: l'IA è in pausa finché non vengono aggiunti altri crediti. Può continuare a lavorare a mano.",
+      "exhaustedContinues": "Esauriti: l'IA continua a funzionare, ma l'uso aggiuntivo non è coperto. Chieda altri crediti per coprirlo.",
+      "notMetered": "I crediti non sono ancora attivi per questo workspace."
+    },
+    "request": {
+      "button": "Richiedi altri crediti",
+      "waiting": "Richiesta {reference} in attesa di revisione"
+    },
+    "usage": {
+      "title": "Utilizzo di questo mese",
+      "used": "{amount} usati",
+      "byFeature": "Per funzione",
+      "byMeter": "Per contatore",
+      "share": "{percent} dell'utilizzo",
+      "colMeter": "Contatore",
+      "colUsed": "Usato",
+      "colCredits": "Crediti",
+      "empty": "Nessun utilizzo dell'IA questo mese.",
+      "unfunded": "{amount} non coperti"
+    },
+    "rates": {
+      "title": "Come vengono conteggiati i crediti",
+      "body": "Ogni lavoro dell'IA consuma crediti a queste tariffe.",
+      "perUnit": {
+        "page": "{amount} per pagina",
+        "message": "{amount} per messaggio",
+        "draft": "{amount} per bozza",
+        "action": "{amount} per azione",
+        "question": "{amount} per domanda",
+        "minute": "{amount} per minuto",
+        "record_month": "{amount} per record al mese",
+        "call": "{amount} per chiamata",
+        "container_month": "{amount} per container al mese"
+      }
+    },
+    "history": {
+      "title": "Cronologia",
+      "label": "Cronologia dei crediti",
+      "colDate": "Data",
+      "colWhat": "Cosa",
+      "colChange": "Variazione",
+      "colBalance": "Saldo dopo",
+      "empty": "Ancora nessuna variazione di crediti.",
+      "loadMore": "Carica altro"
+    },
+    "dialog": {
+      "title": "Richiedi altri crediti",
+      "body": "Indichi al team di EximFlow per cosa le servono i crediti. Esamina ogni richiesta e le scrive via e-mail.",
+      "reason": "Per cosa le servono i crediti?",
+      "send": "Invia richiesta",
+      "cancel": "Annulla",
+      "sent": "Richiesta inviata. Il team di EximFlow la esaminerà e le scriverà via e-mail.",
+      "open": "Ha già una richiesta in attesa di revisione.",
+      "notEnabled": "I crediti non sono ancora attivi per questo workspace.",
+      "required": "Ci indichi per cosa le servono i crediti."
+    }
+  }
+}

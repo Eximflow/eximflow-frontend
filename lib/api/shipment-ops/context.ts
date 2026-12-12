@@ -17,7 +17,7 @@ import { MERIDIAN, PARTIES, SHIPMENT_FIXTURES } from "./fixtures";
 
 export type ShipmentLine = Schema<"ShipmentLineRead">;
 export type DGInfo = Schema<"DGInfoRead">;
-export type TransportMode = Schema<"TransportMode">;
+export type TransportMode = Schema<"app__core__shipment_constants__TransportMode">;
 export type OpsState = Schema<"OpsState">;
 export type FreightTerms = Schema<"FreightTerms">;
 export type Incoterm = Schema<"app__core__shipment_constants__IncotermCode">;

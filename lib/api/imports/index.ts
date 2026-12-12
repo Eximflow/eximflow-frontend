@@ -13,7 +13,11 @@ import { versionOf } from "@/lib/api/core/etag";
 import { getAccessToken } from "@/lib/auth/token";
 
 export type ImportJob = Schema<"ImportRead">;
-export type ImportKind = Schema<"ImportKind">;
+/** The kinds the import wizard offers today; the backend also accepts price lists and open records, not wired here yet. */
+export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts">;
+export function isImportKind(kind: Schema<"ImportKind">): kind is ImportKind {
+  return kind === "parties" || kind === "products" || kind === "contacts";
+}
 export type ImportField = Schema<"ImportField">;
 export type ImportRow = Schema<"ImportRowRead">;
 export type ImportRowStatus = Schema<"ImportRowStatus">;
@@ -127,7 +131,7 @@ Maas Trading B.V.,NL,NL123456789B01,inkoop@maas.example,+31 10 555 0199,Rotterda
 Rhein Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,already in EximFlow`;
 
 interface MockImport {
-  job: ImportJob;
+  job: ImportJob & { kind: ImportKind };
   cells: string[][];
   rows: ImportRow[];
 }
@@ -197,7 +201,11 @@ function get(id: string): MockImport {
 /** Mock AI switch for the mapping step (tests and the demo's "AI off"). */
 export const mockImportAi = { enabled: true };
 
-if (!hasMockOp("get_import_template")) defineMockOp("get_import_template", ({ path }) => mockResponse(TEMPLATES[path!.kind] as never));
+if (!hasMockOp("get_import_template"))
+  defineMockOp("get_import_template", ({ path }) => {
+    if (!isImportKind(path!.kind)) throw mockError(404, "This kind of import isn't available yet.");
+    return mockResponse(TEMPLATES[path!.kind] as never);
+  });
 if (!hasMockOp("upload"))
   defineMockOp("upload", async ({ form }) => {
     const file = form?.get("file");
@@ -214,7 +222,7 @@ if (!hasMockOp("upload"))
     const [headers, ...cells] = all;
     seq += 1;
     const id = `imp_mock_${seq}`;
-    const job: ImportJob = {
+    const job: MockImport["job"] = {
       id,
       kind,
       filename: (file as File).name ?? "import.csv",

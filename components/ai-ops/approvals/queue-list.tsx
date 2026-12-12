@@ -1,7 +1,7 @@
 "use client";
 
 /** AI-02 queue: grouped rows (desk or urgency) for the desktop list pane, and the recent-decisions undo tray. */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Approval } from "@/lib/api/approvals";
 import { risksOf, urgencyOf, urgencyTone, undoState, type QueueGroup, type QueueGroupBy } from "@/lib/api/approvals/logic";
 import { formatCountdown } from "@/lib/format";
@@ -13,7 +13,7 @@ import { clock, useAiT, useDeskName } from "../shared";
 
 const DOT: Record<"block" | "warn" | "neutral", string> = { block: "bg-block", warn: "bg-warn", neutral: "bg-ink-6" };
 
-export function QueueRow({ a, selected, onSelect, now, aiOn }: { a: Approval; selected: boolean; onSelect: () => void; now: number; aiOn: boolean }) {
+export function QueueRow({ a, selected, onSelect, now, aiOn, tabbable = true }: { a: Approval; selected: boolean; onSelect: () => void; now: number; aiOn: boolean; /** Roving tab stop: only one row of the queue is in the Tab order, ↑/↓ move between rows. */ tabbable?: boolean }) {
   const { tx, txOr, t } = useAiT();
   const risks = risksOf(a);
   const u = urgencyOf(a, now);
@@ -35,6 +35,7 @@ export function QueueRow({ a, selected, onSelect, now, aiOn }: { a: Approval; se
         ref={ref}
         type="button"
         onClick={onSelect}
+        tabIndex={tabbable ? 0 : -1}
         aria-current={selected ? "true" : undefined}
         data-approval-row={a.id}
         className={cn(
@@ -81,8 +82,54 @@ export function QueueRow({ a, selected, onSelect, now, aiOn }: { a: Approval; se
 export function QueueGroups({ groups, by, selectedId, onSelect, now, aiOn }: { groups: QueueGroup[]; by: QueueGroupBy; selectedId: string | null; onSelect: (id: string) => void; now: number; aiOn: boolean }) {
   const { tx } = useAiT();
   const deskName = useDeskName();
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const [seenSelected, setSeenSelected] = useState(selectedId);
+  // A new selection (J/K, a click, the next item after a decision) takes the tab stop, so Tab returns to it.
+  if (seenSelected !== selectedId) {
+    setSeenSelected(selectedId);
+    setFocusId(selectedId);
+  }
+  const box = useRef<HTMLDivElement>(null);
+  // The row that holds focus right now (cleared when focus moves to another element, not when the row is removed).
+  const focused = useRef<string | null>(null);
+  const ids = groups.flatMap((g) => g.items.map((a) => a.id));
+  const idsKey = ids.join("|");
+  // The focused row left the queue (A / R decided it): focus falls to <body>, so give it to the selected row
+  // and the arrow keys keep working (WCAG 2.4.3).
+  useEffect(() => {
+    const list = idsKey ? idsKey.split("|") : [];
+    const gone = focused.current;
+    if (!gone || list.includes(gone)) return;
+    const a = document.activeElement;
+    if (a && a !== document.body) return;
+    const target = (selectedId && list.includes(selectedId) ? selectedId : list[0]) ?? null;
+    if (target) box.current?.querySelector<HTMLElement>(`[data-approval-row="${CSS.escape(target)}"]`)?.focus();
+  }, [idsKey, selectedId]);
+  const tabId = [focusId, selectedId].find((id) => id && ids.includes(id)) ?? ids[0];
+  // ↑/↓ (and Home/End) move focus between rows; Enter or Space on a row opens it (the row is a button).
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const rows = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("[data-approval-row]"));
+    const at = rows.indexOf(e.target as HTMLElement);
+    if (at < 0) return;
+    const to = e.key === "ArrowDown" ? at + 1 : e.key === "ArrowUp" ? at - 1 : e.key === "Home" ? 0 : e.key === "End" ? rows.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    rows[Math.max(0, Math.min(rows.length - 1, to))]?.focus();
+  };
   return (
-    <div>
+    <div
+      ref={box}
+      onKeyDown={onKeyDown}
+      onFocus={(e) => {
+        const id = (e.target as HTMLElement).getAttribute("data-approval-row");
+        focused.current = id;
+        if (id) setFocusId(id);
+      }}
+      onBlur={(e) => {
+        if (e.relatedTarget) focused.current = null;
+      }}
+    >
       {groups.map((g) => (
         <section key={g.key} aria-label={by === "desk" ? deskName(g.key as never) : tx(`urgency.${g.key}`)}>
           <h3 className="sticky top-0 z-[1] m-0 flex h-8 items-center gap-2 border-b border-hairline bg-subtle/95 px-4 text-[11.5px] font-semibold uppercase tracking-[0.04em] text-ink-3 backdrop-blur">
@@ -92,7 +139,7 @@ export function QueueGroups({ groups, by, selectedId, onSelect, now, aiOn }: { g
           </h3>
           <ul className="m-0 list-none p-0">
             {g.items.map((a) => (
-              <QueueRow key={a.id} a={a} selected={a.id === selectedId} onSelect={() => onSelect(a.id)} now={now} aiOn={aiOn} />
+              <QueueRow key={a.id} a={a} selected={a.id === selectedId} tabbable={a.id === tabId} onSelect={() => onSelect(a.id)} now={now} aiOn={aiOn} />
             ))}
           </ul>
         </section>

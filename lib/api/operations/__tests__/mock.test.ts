@@ -95,6 +95,17 @@ describe("tasks (mock adapter)", () => {
     expect((await rejects(tasksApi.removeItem(t.id, "nope", etagFor(removed.version)))).kind).toBe("not_found");
   });
 
+  it("refuses a stale If-Match on every checklist write (412) and bumps once per change", async () => {
+    const t = await tasksApi.create(newTask({ subject_type: "shipment", subject_id: SHIPMENT.exp0418, title: "Stale", checklist: ["One", "Two"] }));
+    const first = await tasksApi.updateItem(t.id, t.checklist[0].id, { done: true }, etagFor(t.version));
+    expect(first.version).toBe(t.version + 1);
+    expect(await rejects(tasksApi.updateItem(t.id, t.checklist[1].id, { done: true }, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    expect(await rejects(tasksApi.addItem(t.id, { label: "Three" }, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    expect(await rejects(tasksApi.removeItem(t.id, t.checklist[1].id, etagFor(t.version)))).toBeInstanceOf(ConflictError);
+    const second = await tasksApi.updateItem(t.id, t.checklist[1].id, { done: true }, etagFor(first.version));
+    expect(second.version).toBe(t.version + 2);
+  });
+
   it("needs trade:write to change tasks", async () => {
     const [t] = (await tasksApi.list({ assignee: "me", open: true })).items;
     mockSession.configure({ permissions: ["trade:read"] });
@@ -172,12 +183,12 @@ describe("operations home, activity, calendar, playbooks (mock adapter)", () => 
     expect(partial.skipped.some((s) => s.reason === "anchor_unknown")).toBe(true);
 
     const created = await operationsApi.createPlaybook({ name: "LCL export", description: null, applies_to: "LCL", steps: [{ title: "Book CFS slot", anchor: "etd", offset_days: -4, at_hour: 11, priority: "normal", assignee: null, checklist: [] }] });
-    expect((await rejects(operationsApi.createPlaybook({ name: "lcl export", description: null, applies_to: null, steps: created.steps }))).code).toBe("name_taken");
+    expect((await rejects(operationsApi.createPlaybook({ name: "lcl export", description: null, applies_to: null, steps: created.steps }))).code).toBe("playbook_name_taken");
     expect((await rejects(operationsApi.createPlaybook({ name: "Bad", description: null, applies_to: null, steps: [] }))).kind).toBe("validation");
     const renamed = await operationsApi.updatePlaybook(created.id, { name: "LCL export, sea" }, etagFor(created.version));
     expect(renamed.version).toBe(2);
     expect((await rejects(operationsApi.updatePlaybook(created.id, { name: "x" }, etagFor(1)))).kind).toBe("precondition_failed");
     await operationsApi.archivePlaybook(created.id, etagFor(renamed.version));
-    expect((await rejects(operationsApi.applyPlaybook(SHIPMENT.exp0418, created.id))).kind).toBe("archived");
+    expect((await rejects(operationsApi.applyPlaybook(SHIPMENT.exp0418, created.id))).kind).toBe("not_found");
   });
 });

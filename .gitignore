@@ -62,3 +62,6 @@ next-env.d.ts
 
 # local scratch
 /.scratch/
+
+# agent scratch files
+.scratch/

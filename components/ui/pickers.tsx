@@ -16,7 +16,6 @@ import {
   useHsSearch,
   useIncoterms,
   useMembers,
-  usePackageTypes,
   useParty,
   usePartySearch,
   usePaymentTerms,
@@ -32,6 +31,8 @@ import {
   type SubjectType,
   type UnitKind,
 } from "@/lib/api/reference";
+import { usePackageTypeOptions } from "@/lib/api/master-lists/package-options";
+import { usePlaceByCode, usePlaceSearch, type PlaceRead } from "@/lib/api/places/hooks";
 import { Button } from "./button";
 import { Combobox, MultiSelect, type Option } from "./combobox";
 import { Flag, countryName } from "./display";
@@ -122,6 +123,89 @@ export function PortPicker({ value, onChange, country, ...rest }: PickerProps & 
   );
 }
 
+/* ------------------------------------------------------------ Place */
+
+/**
+ * A place of receipt or delivery: the workspace's own places (inland depots, freight stations, terminals,
+ * warehouses, border posts) and UN/LOCODE locations, searched as the person types. The value written is the
+ * place's code; text that matches nothing can still be used as typed (older shipments hold free text).
+ */
+export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
+  const t = useUiT();
+  const [q, setQ] = useState("");
+  const search = usePlaceSearch(q);
+  const [picked, setPicked] = useState<Option | undefined>();
+  // A reopened picker holds only the stored code: look the name up so it reads the name (code as the hint) like a fresh pick.
+  const stored = usePlaceByCode(picked?.value === value ? null : value);
+  const toOption = (p: PlaceRead): Option => ({
+    value: p.code,
+    label: p.name,
+    hint: p.code,
+    group: p.source === "custom" ? t("pickers.place.groupCustom") : t("pickers.place.groupUnlocode"),
+    description: p.source === "custom" && p.place_kind ? t(`pickers.place.kind.${p.place_kind}`) : undefined,
+    leading: <Flag country={p.country_code} size={18} />,
+  });
+  const results = search.data;
+  const options = useMemo<Option[]>(() => {
+    const list = (results ?? []).map(toOption);
+    const text = q.trim();
+    if (search.isError) return [{ value: "\u0000error", label: t("pickers.place.error"), disabled: true }, ...list];
+    if (results && !results.length && text && !search.isFetching) return [{ value: "\u0000empty", label: t("pickers.place.empty"), disabled: true }];
+    return list;
+  }, [results, q, search.isError, search.isFetching, t]); // eslint-disable-line react-hooks/exhaustive-deps
+  const selectedOption = picked?.value === value ? picked : value ? (options.find((o) => o.value === value) ?? (stored.place ? toOption(stored.place) : { value, label: value })) : undefined;
+  return (
+    <Combobox
+      {...rest}
+      value={value}
+      onChange={(v, o) => {
+        setPicked(o);
+        onChange(v, o);
+      }}
+      options={options}
+      serverFiltered
+      onQueryChange={setQ}
+      loading={search.isFetching}
+      selectedOption={selectedOption}
+      listMinWidth={340}
+      placeholder={rest.placeholder ?? t("pickers.place.placeholder")}
+      emptyText={t("pickers.place.empty")}
+      create={{
+        label: (text) => t("pickers.place.use", { text }),
+        onCreate: (text) => {
+          const o = { value: text, label: text };
+          setPicked(o);
+          onChange(text, o);
+        },
+      }}
+    />
+  );
+}
+
+/** A stored place code shown as "code · name"; the stored text as it is when nothing resolves (older shipments hold free text). */
+export function PlaceCodeName({ value, className }: { value: string | null | undefined; className?: string }) {
+  const { place } = usePlaceByCode(value);
+  if (!value) return null;
+  return <CodeName code={value} name={place?.name} className={className} />;
+}
+
+/** A stored UN/LOCODE port (port of loading or discharge) shown as "code · name"; the stored code when it does not resolve. */
+export function PortCodeName({ value, className }: { value: string | null | undefined; className?: string }) {
+  const port = usePort(value);
+  if (!value) return null;
+  return <CodeName code={value} name={port.data?.unlocode === value ? port.data.name : undefined} className={className} />;
+}
+
+function CodeName({ code, name, className }: { code: string; name?: string; className?: string }) {
+  return name ? (
+    <span className={className}>
+      <span className="mono text-[12.5px]">{code}</span> · {name}
+    </span>
+  ) : (
+    <span className={className}>{code}</span>
+  );
+}
+
 /* ---------------------------------------------------------- Incoterm */
 
 /** Who carries risk and cost under an Incoterm, in one or two sentences. */
@@ -205,11 +289,26 @@ export function UnitPicker({ value, onChange, kind, ...rest }: PickerProps & { k
   return <Combobox {...rest} value={value} onChange={onChange} options={options} loading={isLoading} placeholder={rest.placeholder ?? t("pickers.unit")} />;
 }
 
+// custom package types and places
 export function PackagePicker({ value, onChange, ...rest }: PickerProps) {
   const t = useUiT();
-  const { data, isLoading } = usePackageTypes();
-  const options = useMemo<Option[]>(() => (data ?? []).map((p) => ({ value: p.code, label: p.name, hint: p.code })), [data]);
-  return <Combobox {...rest} value={value} onChange={onChange} options={options} loading={isLoading} leading={<IconBox size={14} />} placeholder={rest.placeholder ?? t("pickers.package")} />;
+  const { choices, loading } = usePackageTypeOptions(value);
+  const hasCustom = choices.some((c) => c.source === "custom");
+  const options = useMemo<Option[]>(
+    () =>
+      choices.map((c) => ({
+        value: c.code,
+        label: c.name,
+        hint: c.code,
+        group: hasCustom ? t(c.source === "custom" ? "pickers.packageGroup.custom" : "pickers.packageGroup.standard") : undefined,
+        description: c.archived ? t("pickers.packageArchived") : c.tooLong ? t("pickers.packageTooLong") : undefined,
+        // Too long for a record: listed, not usable (unless a record already holds it).
+        disabled: c.tooLong && c.code !== value,
+      })),
+    [choices, hasCustom, t, value],
+  );
+  const selectedOption = value && !options.some((o) => o.value === value) ? { value, label: value, hint: value } : undefined;
+  return <Combobox {...rest} value={value} onChange={onChange} options={options} loading={loading} selectedOption={selectedOption} leading={<IconBox size={14} />} placeholder={rest.placeholder ?? t("pickers.package")} />;
 }
 
 export function ContainerTypePicker({ value, onChange, ...rest }: PickerProps) {

@@ -4,10 +4,9 @@
  */
 import { DAY, HOUR, MIN, dayFromNow, fromNow } from "@/lib/api/core/mock";
 import { DEMO_IDENTITIES } from "@/lib/auth/demo";
-import { AUTOMATION_KEYS, DESK_KEYS, type ActionType, type AutomationKey, type AutonomyLevel, type RecipientClass } from "../catalogue";
-import { AUTOMATION_NAMES, DESK_NAMES } from "../labels";
+import type { ActionType, AutomationKey, AutonomyLevel, RecipientClass } from "../catalogue";
 import { wilson } from "../logic/stats";
-import type { AccuracyMetric, AiWorkspaceSettings, GateEvidence, JobAccuracy, JobKey, MeasuredRate, ShadowSample, ShadowVerdict } from "../types";
+import type { AccuracyJobRead, AccuracyRead, AiWorkspaceSettings, GateEvidence, JobKey, RateRead, ShadowSample, ShadowVerdict } from "../types";
 import type { PolicyStats } from "../types";
 import { fixtureId } from "./actor";
 
@@ -50,7 +49,7 @@ export interface PolicyRow {
   demoted_reason: PolicyRowDemotion;
   max_auto_per_day: number | null;
 }
-type PolicyRowDemotion = "wrong_recipient" | "wrong_record" | "wrong_fact" | "wrong_language" | "scan_blocked" | null;
+type PolicyRowDemotion = "critical_error" | "scan_blocked" | "gate_reset" | null;
 
 function stats(consecutive: number, asIs: number, edited: number, rejected: number, lastRejectionDaysAgo: number | null, lastDecisionHoursAgo: number | null, lastWasRejection = false): PolicyStats {
   const lastDecision = lastDecisionHoursAgo === null ? null : fromNow(-lastDecisionHoursAgo * HOUR);
@@ -120,7 +119,7 @@ export function policyFixtures(): PolicyRow[] {
       updated_at: fromNow(-3 * DAY),
       updated_by: null,
       demoted_at: fromNow(-3 * DAY),
-      demoted_reason: "wrong_fact",
+      demoted_reason: "critical_error",
     }),
     row(P.documentsToCustomers, "document_drafting", "send_document", "customer", "always_ask", stats(9, 26, 9, 2, 14, 12), { updated_by: null, updated_at: fromNow(-70 * DAY) }),
     row(P.inboxReplies, "smart_inbox", "send_message", "customer", "always_ask", stats(24, 71, 18, 4, 22, 1), { updated_by: null, updated_at: fromNow(-70 * DAY) }),
@@ -152,119 +151,147 @@ export function evidenceFixtures(): Record<string, GateEvidence> {
   };
 }
 
-/* ------------------------------------------------------------------ accuracy (shadow mode + approvals) */
+/* ------------------------------------------------------------------ accuracy (shadow mode, AI-12) */
 
-function rate(successes: number, n: number): MeasuredRate {
+/** The 7 jobs the backend measures, with the names and descriptions it sends (`app/core/copy.py`). */
+export const SHADOW_JOBS: readonly JobKey[] = ["document_reading", "intake_linking", "intake_intent", "follow_ups", "payment_matching", "freight_quote_reading", "buyer_updates"];
+
+const MODE_LABELS: Record<AccuracyJobRead["mode"], string> = { off: "Off", shadow: "Measuring in the background", on: "On" };
+
+function rate(successes: number, n: number): RateRead {
   const w = wilson(successes, n);
-  return { value: w.rate, n: w.n, lower: w.lower, upper: w.upper };
-}
-
-function trend(base: number, days = 14): JobAccuracy["trend"] {
-  return Array.from({ length: days }, (_, i) => {
-    const wobble = ((i * 37) % 7) / 200 - 0.015;
-    const v = Math.max(0, Math.min(1, base + wobble + i * 0.001));
-    return { day: dayFromNow(i - days + 1), value: v.toFixed(4), n: 6 + ((i * 5) % 9) };
-  });
+  return { value: w.rate === null ? null : Number(w.rate), n: w.n, successes, lower: Number(w.lower ?? 0), upper: Number(w.upper ?? 0) };
 }
 
 interface JobSeed {
-  mode: JobAccuracy["mode"];
-  metrics: Partial<Record<AccuracyMetric, [number, number]>>;
-  verdicts?: Partial<Record<ShadowVerdict, number>>;
-  critical?: number;
-  lastCriticalDays?: number;
-  shadowDays?: number;
+  name: string;
+  description: string;
+  feature: string;
+  mode: AccuracyJobRead["mode"];
+  /** match, partial, miss, false_positive, no_human_action */
+  verdicts: [number, number, number, number, number];
+  pending: number;
+  /** Runs recorded in the window (compared + pending + the ones still inside their observation window). */
+  runs: number;
+  critical: number;
+  fields?: [successes: number, n: number];
+  lastRunHours: number | null;
 }
 
 const JOB_SEEDS: Record<JobKey, JobSeed> = {
-  smart_inbox: { mode: "on", metrics: { approve_as_is: [71, 93], coverage: [612, 680] }, critical: 2, lastCriticalDays: 22 },
-  document_reading: { mode: "on", metrics: { field_accuracy: [4_812, 4_931], approve_as_is: [302, 325] } },
-  document_check: { mode: "on", metrics: { precision_blocking: [118, 124], approve_as_is: [66, 81] } },
-  document_drafting: { mode: "on", metrics: { approve_as_is: [63, 78] }, critical: 1, lastCriticalDays: 3 },
-  follow_ups: { mode: "on", metrics: { approve_as_is: [334, 357], shadow_match: [188, 196] }, verdicts: { match: 188, partial: 4, miss: 3, false_positive: 1, no_human_action: 9 } },
-  freight_quotes: { mode: "on", metrics: { approve_as_is: [22, 27], field_accuracy: [402, 415] } },
-  live_tracking: { mode: "on", metrics: { approve_as_is: [102, 118], shadow_match: [91, 96] }, verdicts: { match: 91, partial: 2, miss: 2, false_positive: 1 } },
-  collections: { mode: "on", metrics: { approve_as_is: [49, 59] }, critical: 1, lastCriticalDays: 1 },
-  purser: { mode: "on", metrics: { approve_as_is: [38, 52] } },
-  documentation_desk: { mode: "on", metrics: { shadow_match: [143, 162] }, verdicts: { match: 143, partial: 9, miss: 6, false_positive: 4, no_human_action: 11 }, shadowDays: 24 },
-  logistics_desk: { mode: "on", metrics: { shadow_match: [211, 228] }, verdicts: { match: 211, partial: 7, miss: 6, false_positive: 4, no_human_action: 15 }, shadowDays: 31 },
-  collections_desk: { mode: "on", metrics: { shadow_match: [57, 70] }, verdicts: { match: 57, partial: 5, miss: 5, false_positive: 3 }, critical: 1, lastCriticalDays: 6, shadowDays: 12 },
-  sales_desk: { mode: "shadow", metrics: { shadow_match: [38, 45] }, verdicts: { match: 38, partial: 3, miss: 2, no_human_action: 2 }, shadowDays: 9 },
+  document_reading: { name: "Document reading", description: "Each field AI read from a document, compared with what your team typed.", feature: "document_reading", mode: "on", verdicts: [302, 14, 6, 3, 0], pending: 5, runs: 335, critical: 0, fields: [4_812, 4_931], lastRunHours: 2 },
+  intake_linking: { name: "Smart inbox: linking conversations", description: "The shipment or order AI would have linked a conversation to, compared with the one your team chose.", feature: "smart_inbox", mode: "on", verdicts: [91, 2, 2, 1, 0], pending: 3, runs: 99, critical: 0, lastRunHours: 5 },
+  intake_intent: { name: "Smart inbox: what a message is about", description: "What AI thought a message was about, compared with what your team did next.", feature: "smart_inbox", mode: "shadow", verdicts: [71, 9, 8, 3, 2], pending: 6, runs: 99, critical: 2, lastRunHours: 1 },
+  follow_ups: { name: "Follow-ups", description: "Reminders AI would have sent, compared with the chasers your team sent themselves.", feature: "follow_ups", mode: "on", verdicts: [188, 4, 3, 1, 9], pending: 4, runs: 209, critical: 0, lastRunHours: 3 },
+  payment_matching: { name: "Payment suggestions from bank advices", description: "The payment AI would have suggested from a bank advice, compared with the payment your team recorded.", feature: "collections", mode: "shadow", verdicts: [49, 5, 3, 1, 1], pending: 4, runs: 63, critical: 1, lastRunHours: 20 },
+  freight_quote_reading: { name: "Freight quote reading", description: "The charges AI would have read from a forwarder's reply, compared with the quote your team entered.", feature: "freight_quotes", mode: "shadow", verdicts: [22, 3, 1, 1, 0], pending: 2, runs: 29, critical: 0, fields: [402, 415], lastRunHours: 30 },
+  buyer_updates: { name: "Buyer updates from tracking", description: "Updates AI would have sent a buyer, compared with the updates your team sent.", feature: "live_tracking", mode: "off", verdicts: [0, 0, 0, 0, 0], pending: 0, runs: 0, critical: 0, lastRunHours: null },
 };
 
-export function jobLabel(job: JobKey): string {
-  return job.endsWith("_desk") ? DESK_NAMES[job.slice(0, -5) as keyof typeof DESK_NAMES] : AUTOMATION_NAMES[job as AutomationKey];
-}
-
-export function accuracyFixtures(): JobAccuracy[] {
-  const jobs: JobKey[] = [...AUTOMATION_KEYS, ...DESK_KEYS.map((d) => `${d}_desk` as const)];
-  return jobs.map((job) => {
+export function accuracyFixtures(): AccuracyRead {
+  const jobs = SHADOW_JOBS.map((job): AccuracyJobRead => {
     const seed = JOB_SEEDS[job];
-    const metrics = Object.fromEntries(Object.entries(seed.metrics).map(([k, [s, n]]) => [k, rate(s, n)])) as JobAccuracy["metrics"];
-    const headline = metrics.shadow_match ?? metrics.approve_as_is ?? metrics.field_accuracy ?? metrics.precision_blocking;
+    const [match, partial, miss, false_positive, no_human_action] = seed.verdicts;
+    const compared = match + partial + miss + false_positive + no_human_action;
+    const scored = match + partial + miss + false_positive;
     return {
       job,
-      job_label: jobLabel(job),
+      name: seed.name,
+      description: seed.description,
+      feature: seed.feature,
       mode: seed.mode,
-      metrics,
-      verdicts: seed.verdicts ?? {},
-      critical_errors: seed.critical ?? 0,
-      last_critical_at: seed.lastCriticalDays ? fromNow(-seed.lastCriticalDays * DAY) : null,
-      shadow_started_at: seed.shadowDays ? fromNow(-seed.shadowDays * DAY) : null,
-      shadow_ends_at: seed.shadowDays ? fromNow((60 - seed.shadowDays) * DAY) : null,
-      trend: headline?.value ? trend(Number(headline.value)) : [],
+      mode_label: MODE_LABELS[seed.mode],
+      runs: seed.runs,
+      compared,
+      pending: seed.pending,
+      verdicts: { match, partial, miss, false_positive, no_human_action },
+      match_rate: rate(match, scored),
+      field_accuracy: seed.fields ? rate(...seed.fields) : null,
+      critical_errors: seed.critical,
+      critical_error_rate: rate(seed.critical, compared),
+      slices: [],
+      last_run_at: seed.lastRunHours === null ? null : fromNow(-seed.lastRunHours * HOUR),
+    };
+  });
+  return { date_from: dayFromNow(-29), date_to: dayFromNow(0), confidence: 0.95, jobs, method: "Match rate is the share of compared runs where AI and your team agreed, with a 95% Wilson interval." };
+}
+
+/* ------------------------------------------------------------------ shadow samples */
+
+type Out = ShadowSample["output"];
+type SampleSeed = {
+  job: JobKey;
+  hoursAgo: number;
+  subject: "shipment" | "invoice" | "document" | "conversation";
+  output: Out;
+  /** Absent: not compared yet (pending). */
+  verdict?: ShadowVerdict;
+  critical?: boolean;
+  scores?: Record<string, number>;
+  action_type?: string;
+  recipient_class?: string;
+};
+
+const SAMPLE_SEEDS: SampleSeed[] = [
+  { job: "follow_ups", hoursAgo: 3, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Chase BlueWave Logistics for the VGM (cut-off in 30 h)", channel: "email", route: "ask" }, verdict: "match", scores: { recipient: 1, timing: 1 } },
+  { job: "follow_ups", hoursAgo: 9, subject: "shipment", action_type: "send_reminder", recipient_class: "supplier", output: { automation: "follow_ups", summary: "Chase Mombasa Agro Inspect for the phytosanitary certificate", channel: "email", route: "ask" }, verdict: "partial", scores: { recipient: 1, timing: 0.5 } },
+  { job: "follow_ups", hoursAgo: 15, subject: "shipment", action_type: "send_reminder", recipient_class: "other", output: { automation: "follow_ups", summary: "Remind Ho Chi Minh Spice Co. about the cargo-ready date", channel: "email", route: "ask" }, verdict: "no_human_action" },
+  { job: "follow_ups", hoursAgo: 22, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Remind Saigon Cargo Partners about the delivery order", channel: "email", route: "ask" }, verdict: "false_positive" },
+  { job: "follow_ups", hoursAgo: 1, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Ask Hamburg Süd Agency to confirm the reefer plug-in", channel: "email", route: "ask" } },
+  { job: "document_reading", hoursAgo: 2, subject: "document", output: { document_type: "commercial_invoice", fields: [{ key: "invoice_number", value: "CI-0418", status: "auto_accepted" }, { key: "hs_code", value: "0904.21", status: "needs_review" }] }, verdict: "miss", critical: true, scores: { invoice_number: 1, total_amount: 1, hs_code: 0 } },
+  { job: "document_reading", hoursAgo: 8, subject: "document", output: { document_type: "bill_of_lading", fields: [{ key: "consignee", value: "Rhein Chemie Handel GmbH", status: "auto_accepted" }] }, verdict: "match", scores: { consignee: 1, vessel: 1, port_of_loading: 1 } },
+  { job: "document_reading", hoursAgo: 12, subject: "document", output: { document_type: "packing_list", fields: [{ key: "gross_weight", value: "18400 kg", status: "needs_review" }] }, verdict: "partial", scores: { gross_weight: 0.5, packages: 1 } },
+  { job: "intake_linking", hoursAgo: 4, subject: "conversation", output: { decision: "link", target_type: "shipment", score: 0.93 }, verdict: "match", scores: { target: 1 } },
+  { job: "intake_linking", hoursAgo: 19, subject: "conversation", output: { decision: "link", target_type: "shipment", score: 0.61 }, verdict: "miss", scores: { target: 0 } },
+  { job: "intake_intent", hoursAgo: 6, subject: "conversation", output: { intent: "payment_advice", status: "classified", would_hold: false, record_payment: true }, verdict: "miss", critical: true, scores: { intent: 0, record_payment: 0 } },
+  { job: "intake_intent", hoursAgo: 26, subject: "conversation", output: { intent: "quote_request", status: "classified", would_hold: false }, verdict: "match", scores: { intent: 1 } },
+  { job: "payment_matching", hoursAgo: 11, subject: "invoice", output: { is_payment_advice: true, amount: "12480.00", invoices: [{ matched_by: "reference" }] }, verdict: "partial", scores: { amount: 1, invoice: 0.5 } },
+  { job: "payment_matching", hoursAgo: 30, subject: "invoice", output: { is_payment_advice: true, amount: "3100.00", invoices: [{ matched_by: "amount" }] }, verdict: "match", scores: { amount: 1, invoice: 1 } },
+  { job: "freight_quote_reading", hoursAgo: 14, subject: "conversation", output: { carrier_name: "Gulf Line Agencies", transit_days: 18, container_count: 2, charges: [{ code: "ocean_freight", unit_amount: "1250.00", currency: "USD" }] }, verdict: "match", scores: { carrier: 1, transit_days: 1, ocean_freight: 1 } },
+];
+
+const VERDICT_LABELS: Record<ShadowVerdict, string> = { match: "Same", partial: "Partly the same", miss: "Missed", false_positive: "Not needed", no_human_action: "Nobody acted" };
+
+export function sampleFixtures(): ShadowSample[] {
+  return SAMPLE_SEEDS.map((x, i): ShadowSample => {
+    const created = fromNow(-x.hoursAgo * HOUR - i * 7 * MIN);
+    const scores = x.scores ?? {};
+    const match: ShadowSample["match"] = x.verdict
+      ? {
+          verdict: x.verdict,
+          verdict_label: VERDICT_LABELS[x.verdict],
+          critical_error: !!x.critical,
+          field_scores: scores,
+          fields_scored: Object.keys(scores).length,
+          fields_matched: Object.values(scores).filter((v) => v >= 1).length,
+          details: {},
+          human_action_at: x.verdict === "no_human_action" ? null : created,
+          compared_at: fromNow(-x.hoursAgo * HOUR + 30 * MIN),
+        }
+      : null;
+    return {
+      id: fixtureId(0xb5, i + 1),
+      job: x.job,
+      created_at: created,
+      subject_type: x.subject,
+      subject_id: fixtureId(0xd0, i + 1),
+      action_type: x.action_type ?? null,
+      recipient_class: x.recipient_class ?? null,
+      output: x.output,
+      confidence: x.verdict ? "0.9100" : null,
+      model: "decide-1",
+      prompt_version: "2026-11",
+      status: match ? "compared" : "pending",
+      reviewed: false,
+      review_note: null,
+      reviewed_at: null,
+      reviewed_by: null,
+      observe_until: fromNow(-x.hoursAgo * HOUR + 3 * DAY),
+      match,
     };
   });
 }
 
-/* ------------------------------------------------------------------ disagreement samples */
-
-type SampleSeed = [job: JobKey, hoursAgo: number, ref: string | null, aiWould: string, personDid: string | null, verdict: ShadowVerdict, critical?: boolean, fields?: ShadowSample["field_scores"]];
-
-const SAMPLE_SEEDS: SampleSeed[] = [
-  ["logistics_desk", 3, "EXP-0418", "Chase BlueWave Logistics for the VGM (cut-off in 30 h)", "Chased BlueWave Logistics for the VGM 40 minutes later", "match"],
-  ["logistics_desk", 6, "EXP-0422", "Ask Hamburg Süd Agency to confirm the reefer plug-in", "Called the terminal instead", "partial"],
-  ["logistics_desk", 9, "EXP-0425", "Send ETA slip update to Rhein Chemie Handel GmbH", null, "no_human_action"],
-  ["logistics_desk", 14, "IMP-0107", "Remind Saigon Cargo Partners about the delivery order", "Nothing: the delivery order had already arrived by WhatsApp", "false_positive"],
-  ["logistics_desk", 20, "EXP-0431", "Wait: SI cut-off is in 4 days", "Sent the shipping instructions to Gulf Line Agencies the same day", "miss"],
-  ["documentation_desk", 2, "EXP-0418", "Request BL correction: consignee name differs from the LC", "Requested the same correction from BlueWave Logistics", "match"],
-  ["documentation_desk", 5, "EXP-0419", "Request certificate of origin from Nairobi Fresh Produce Ltd", "Requested it, with a different deadline", "partial", false, [
-    { field: "deadline", ai: "in 3 days", person: "in 5 days", match: false },
-    { field: "recipient", ai: "Nairobi Fresh Produce Ltd", person: "Nairobi Fresh Produce Ltd", match: true },
-  ]],
-  ["documentation_desk", 11, "EXP-0427", "Finalize the commercial invoice", "Corrected the HS code first, then finalized", "miss", true, [
-    { field: "hs_code", ai: "0904.21", person: "0904.22", match: false },
-  ]],
-  ["documentation_desk", 30, "EXP-0402", "Start the LC presentation checklist (21 days left)", "Started it the next morning", "match"],
-  ["collections_desk", 4, "INV-26-0091", "Send payment reminder (rung 1) to Al Noor Foodstuff Trading LLC", "Sent rung 1 reminder", "match"],
-  ["collections_desk", 18, "INV-26-0084", "Send payment reminder (rung 2) to Paulista Importadora Ltda", "Called the buyer: a dispute is open about short shipment", "miss", true],
-  ["collections_desk", 28, "INV-26-0077", "Wait: payment advice expected Friday", "Recorded the receipt on Thursday", "partial"],
-  ["follow_ups", 1, "EXP-0418", "Chase VGM from BlueWave Logistics", "Same reminder, same contact", "match"],
-  ["follow_ups", 7, "EXP-0420", "Chase the phytosanitary certificate from Mombasa Agro Inspect", "Chased by phone", "partial"],
-  ["follow_ups", 15, "PO-26-0033", "Remind Ho Chi Minh Spice Co. about the cargo-ready date", null, "no_human_action"],
-  ["live_tracking", 2, "EXP-0412", "Tell Lakeshore Gourmet Inc. the ETA moved to 14 Dec", "Sent the same update", "match"],
-  ["live_tracking", 26, "EXP-0409", "Tell Rhein Chemie Handel GmbH the vessel departed", "Sent the update with a container list", "partial"],
-];
-
-export function sampleFixtures(): ShadowSample[] {
-  return SAMPLE_SEEDS.map(([job, hoursAgo, ref, aiWould, personDid, verdict, critical, fields], i) => ({
-    id: fixtureId(0xb5, i + 1),
-    job,
-    at: fromNow(-hoursAgo * HOUR - i * 7 * MIN),
-    subject_type: ref?.startsWith("INV") ? "invoice" : ref?.startsWith("PO") ? "purchase_order" : ref ? "shipment" : null,
-    subject_id: ref ? fixtureId(0xd0, i + 1) : null,
-    subject_ref: ref,
-    ai_would: aiWould,
-    person_did: personDid,
-    verdict,
-    critical_error: !!critical,
-    field_scores: fields ?? [],
-    ai_run_id: fixtureId(0xe0, i + 1),
-    reviewed: i % 4 === 0 && verdict === "match",
-    review_note: null,
-  }));
-}
-
 export function settingsFixture(): AiWorkspaceSettings {
-  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", version: 2, updated_at: fromNow(-14 * DAY) };
+  return { daily_auto_cap: 100, anomaly_hold: true, digest: "daily", desk_case_budget_usd: "0.50", purser_roles: null, purser_custom_role_ids: [], version: 2, updated_at: fromNow(-14 * DAY), updated_by: null };
 }

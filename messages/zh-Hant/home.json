@@ -1,0 +1,544 @@
+{
+  "title": "營運",
+  "greeting": "{greeting}，{name}",
+  "actions": {
+    "import": "從 Excel 匯入",
+    "newShipment": "新增貨運",
+    "newShipmentKw": "建立 貨運 訂艙 出口 進口 新增"
+  },
+  "shortcuts": {
+    "refresh": "重新整理營運首頁",
+    "next": "下一項",
+    "prev": "上一項"
+  },
+  "errors": {
+    "summary": "無法載入營運摘要"
+  },
+  "decisions": {
+    "cta": "{count, plural, other {# 項待你決定}}",
+    "line": "{count, plural, other {# 項待你決定。}}",
+    "none": "目前沒有等待你決定的事項。",
+    "review": "檢視",
+    "oldest": "最舊"
+  },
+  "overnight": {
+    "done": "{count, plural, other {隔夜已完成 # 項工作。}}",
+    "by": "{name} · {count}"
+  },
+  "cutoff": {
+    "title": "下一個截止時間",
+    "left": "{label}：尚餘 {time}",
+    "calendar": "所有截止日期",
+    "none": "暫時沒有即將到期的截止時間",
+    "noneBody": "你的訂艙所對應的截止時間會顯示於此，並附即時倒數。"
+  },
+  "documents": {
+    "title": "待出貨的文件",
+    "all": "文件",
+    "ringLabel": "{pct}% 的文件已準備就緒",
+    "mismatches": "阻礙出貨的不符之處",
+    "awaited": "等待他人提供",
+    "inReview": "審閱中",
+    "ready": "已核對並準備就緒",
+    "reviewMismatches": "{count, plural, other {檢視 # 項不符之處}}"
+  },
+  "money": {
+    "title": "資金流動",
+    "all": "付款",
+    "unavailable": "暫時無法查看應收款項。",
+    "outstanding": "未收應收款項",
+    "nothingOutstanding": "沒有未收款項。",
+    "hidden": "因你的身份而隱藏",
+    "invoices": "{count, plural, other {# 張發票}}",
+    "overdue": "{count, plural, =0 {沒有逾期發票} other {# 張逾期發票}}",
+    "reminders": "{count, plural, =0 {沒有待發的提醒} other {# 則提醒待發}}",
+    "remindersHint": "已擬稿，等待批准",
+    "realisation": "{count, plural, other {# 批出口貨待確認收匯}}"
+  },
+  "atRisk": {
+    "title": "有風險",
+    "all": "所有貨運",
+    "none": "沒有有風險的項目",
+    "noneBody": "可能錯過截止時間、文件或付款的貨運會顯示於此。",
+    "noReason": "需要留意",
+    "etd": "預計開航 {date}",
+    "noEtd": "未有預計開航日"
+  },
+  "tasks": {
+    "title": "我的到期任務",
+    "all": "所有任務",
+    "completed": "已完成「{title}」",
+    "failed": "無法更新任務。請再試一次。",
+    "none": "今日及明日沒有到期的任務",
+    "noneBody": "分配給你且設有到期日的任務會顯示於此。",
+    "more": "{count, plural, other {另有 # 項即將到期}}",
+    "new": "新增任務",
+    "group": {
+      "overdue": "已逾期",
+      "today": "今日",
+      "tomorrow": "明日"
+    }
+  },
+  "phases": {
+    "title": "按階段劃分的貨運",
+    "all": "{count, plural, other {# 批貨運}}"
+  },
+  "ai": {
+    "title": "人工智能運作中",
+    "all": "人工智能活動",
+    "none": "自昨日起沒有人工智能工作。",
+    "byAutomation": "按自動化功能劃分的工作"
+  },
+  "activity": {
+    "title": "近期活動",
+    "all": "所有活動",
+    "none": "今日尚未有任何活動。",
+    "someone": "某位成員",
+    "ai": "人工智能",
+    "system": "EximFlow",
+    "viewRun": "查看人工智能紀錄",
+    "subject": {
+      "shipment": "貨運",
+      "sales_order": "銷售訂單",
+      "purchase_order": "採購訂單",
+      "quotation": "報價單",
+      "invoice": "發票",
+      "party": "客戶及夥伴",
+      "document": "文件",
+      "message_thread": "對話",
+      "task": "任務",
+      "letter_of_credit": "信用證",
+      "payment": "付款",
+      "approval": "審批",
+      "other": "記錄"
+    }
+  },
+  "firstRun": {
+    "title": "隨著你的工作，營運首頁會逐漸充實",
+    "body": "新增一批貨運，或從 Excel 匯入未完成的貨運。截止時間、文件、款項及任務其後每天早上都會顯示於此。",
+    "hint": "未經你批准，此處的任何內容都不會發送。"
+  },
+  "days": {
+    "today": "今日",
+    "yesterday": "昨日",
+    "tomorrow": "明日"
+  },
+  "activityPage": {
+    "title": "活動",
+    "noun": "個事件",
+    "meta": "人員、人工智能及 EximFlow 所做的一切，最新的排在最前。",
+    "search": "搜尋活動",
+    "empty": "此時段內沒有任何活動",
+    "emptyBody": "貨運、訂單、文件、款項及任務的更改會在發生時顯示於此。",
+    "loadMore": "載入較早的活動",
+    "filteredNote": "篩選只適用於目前已載入的活動。如需查看更早的記錄，請載入較早的活動。",
+    "fields": {
+      "person": "人員",
+      "record": "記錄類型",
+      "when": "日期"
+    },
+    "quick": {
+      "ai": "人工智能",
+      "people": "人員",
+      "shipments": "貨運",
+      "week": "過去 7 日"
+    },
+    "tabsLabel": "活動檢視",
+    "tabFeed": "全部"
+  },
+  "notifications": {
+    "title": "通知",
+    "unreadMeta": "{count, plural, other {# 則未讀}}",
+    "caughtUp": "你已閱覽所有通知",
+    "preferences": "通知設定",
+    "markAll": "全部標示為已讀",
+    "allRead": "已將所有通知標示為已讀",
+    "failed": "無法更新通知。請再試一次。",
+    "tabsLabel": "顯示通知",
+    "tabs": {
+      "all": "全部",
+      "unread": "未讀"
+    },
+    "empty": "暫時沒有通知",
+    "emptyUnread": "你已閱覽所有通知",
+    "emptyBody": "需要你處理的指派、提及、審批及到期事項會顯示於此。",
+    "unread": "未讀",
+    "open": "開啟",
+    "markRead": "將「{title}」標示為已讀",
+    "loadMore": "載入較早的通知"
+  },
+  "calendar": {
+    "title": "到期日",
+    "meta": "截止時間、開航、信用證日期、付款及到期事項，全部於同一月曆內。",
+    "viewLabel": "月曆檢視",
+    "month": "月",
+    "agenda": "議程",
+    "prev": "上個月",
+    "next": "下個月",
+    "today": "今日",
+    "count": "{count, plural, =0 {沒有到期事項} other {# 項到期事項}}",
+    "kindsLabel": "顯示到期事項類別",
+    "clearKinds": "顯示所有類別",
+    "more": "另有 {count} 項",
+    "dayPanel": "所選日期的到期事項",
+    "closeDay": "關閉",
+    "allDay": "全日",
+    "zones": "{place} · 你的時間 {viewer}",
+    "nextWeek": "未來 7 日",
+    "nothingNextWeek": "未來 7 日沒有到期事項。",
+    "empty": "本月沒有到期事項",
+    "emptyBody": "請更改月份，或顯示更多到期事項類別。",
+    "kinds": {
+      "cutoff": "截止時間",
+      "etd": "預計開航",
+      "eta": "預計抵達",
+      "lc_presentation": "信用證交單",
+      "lc_expiry": "信用證到期",
+      "payment_due": "應付款項",
+      "realisation_due": "收益變現到期",
+      "licence_expiry": "牌照到期",
+      "certificate_expiry": "證書到期",
+      "task_due": "任務"
+    }
+  },
+  "attention": {
+    "held": "一則可疑訊息已被扣留，等待你檢查",
+    "reminder": "提醒：{title}",
+    "promiseLate": "對話中的一項承諾已逾期；後續跟進已擬稿"
+  },
+  "myCalls": {
+    "tab": "我的通話及會議",
+    "meta": "你在各項記錄中記錄的通話及會議。",
+    "kind": "類別",
+    "allKinds": "所有類別",
+    "from": "由",
+    "to": "至",
+    "clear": "清除篩選",
+    "empty": "未有記錄任何通話或會議",
+    "emptyBody": "你在記錄上記錄的通話及會議會顯示於此。",
+    "utcHint": "世界協調時間日期"
+  },
+  "owner": {
+    "title": "負責人儀表板",
+    "loading": "正在載入負責人儀表板",
+    "period": {
+      "label": "週期",
+      "month": "月",
+      "quarter": "季度",
+      "year": "年"
+    },
+    "errors": {
+      "needs": "檢視此頁面需要 {first} 或 {second} 權限。"
+    },
+    "figure": {
+      "converted": "≈ {amount}（按登記匯率）",
+      "notConverted": "未折算：缺少 {currencies} 的匯率",
+      "none": "無"
+    },
+    "turnover": {
+      "title": "出口營業額",
+      "fiscalYear": "自 {date} 起的財政年度",
+      "empty": {
+        "month": "本月沒有出口發票",
+        "quarter": "本季度沒有出口發票",
+        "year": "本財務年度沒有出口發票",
+        "fiscalYear": "本財政年度沒有出口發票"
+      }
+    },
+    "buyers": {
+      "title": "主要買家",
+      "empty": "本財政年度沒有出口發票",
+      "share": "佔營業額的 {pct}%"
+    },
+    "incentives": {
+      "title": "待領取的出口獎勵",
+      "view": "檢視出口獎勵",
+      "empty": "沒有待領取的出口獎勵",
+      "claims": "{count, plural, other {# 筆申請}}"
+    },
+    "pipeline": {
+      "title": "銷售管道"
+    },
+    "attention": {
+      "title": "需要關注",
+      "none": "沒有需要關注的事項",
+      "critical": "{count} 項嚴重",
+      "warning": "{count} 項警告",
+      "info": "{count} 項提示",
+      "assigned": "{count} 項分配給你",
+      "view": "檢視提醒"
+    },
+    "orderBook": {
+      "title": "手持訂單",
+      "view": "銷售訂單",
+      "empty": "沒有未結訂單",
+      "open": "{count, plural, other {# 個未結訂單}}",
+      "delayed": "{count} 個延誤",
+      "unpriced": "{count} 個未定價",
+      "value": "訂單金額",
+      "invoiced": "已開票",
+      "balance": "待開票餘額"
+    },
+    "cash": {
+      "title": "現金",
+      "view": "收據",
+      "empty": "此期間沒有資金往來",
+      "received": "已收款",
+      "expected": "未來 30 天預計收款",
+      "advances": "代管預收款",
+      "unmatched": "未核銷的收款"
+    },
+    "overdue": {
+      "title": "逾期",
+      "view": "發票",
+      "empty": "沒有逾期發票",
+      "count": "{count, plural, other {# 張逾期發票}}",
+      "invoices": "{count, plural, other {# 張發票}}"
+    },
+    "proceeds": {
+      "title": "出口收匯期限",
+      "view": "收匯",
+      "empty": "未來 {days} 天內沒有收匯期限",
+      "passed": "{count} 筆已逾期限",
+      "near": "{count} 筆即將到期",
+      "overdue": "{count, plural, other {逾期 # 天}}",
+      "left": "{count, plural, =0 {今天} other {# 天後}}"
+    },
+    "atRisk": {
+      "title": "有風險的貨運",
+      "view": "貨運",
+      "empty": "沒有有風險的貨運",
+      "blocking": "{count} 項阻塞",
+      "watch": "{count} 項需關注"
+    },
+    "approvals": {
+      "title": "待審批",
+      "view": "檢視",
+      "empty": "沒有待審批事項",
+      "count": "{count, plural, other {# 項審批}}",
+      "overDay": "{count} 項已等待超過一天"
+    },
+    "rates": {
+      "title": "使用的匯率",
+      "line": "{currency} {rate}（截至 {date}，{basis}）",
+      "none": "無需折算；所有金額均為 {base}。",
+      "missing": "{currencies} 沒有登記匯率：這些金額未折算。"
+    },
+    "profit": {
+      "title": "貨運利潤",
+      "loading": "正在載入貨運利潤",
+      "revenue": "收入",
+      "margin": "實際毛利",
+      "marginPct": "毛利率 %",
+      "counts": "{shipments, plural, other {# 筆貨運}} · {provisional} 筆暫定",
+      "provisional": "暫定",
+      "best": "利潤最高的貨運",
+      "worst": "利潤最低的貨運",
+      "hiddenList": "貨運金額對你的角色不可見",
+      "excluded": "{count} 筆未計入（尚無收入或缺少匯率）",
+      "truncated": "顯示最近的 200 筆貨運",
+      "shipments": "{shipments, plural, other {# 筆貨運}}",
+      "empty": {
+        "month": "本月沒有已開票的貨運",
+        "quarter": "本季沒有已開票的貨運",
+        "year": "本財年沒有已開票的貨運"
+      }
+    }
+  },
+  "moneyAtRisk": {
+    "title": "面臨風險的資金",
+    "loading": "正在載入面臨風險的資金",
+    "total": "風險總額",
+    "totalSelected": "所選類型合計",
+    "recovered": "自 {date} 起已追回",
+    "recoveredSelected": "自 {date} 起已追回（所選類型）",
+    "recoveredCard": "今年已追回",
+    "asOf": "截至 {date}",
+    "lastChecked": "上次檢查 {when}",
+    "items": "{count, plural, other {# 項}}",
+    "seeAll": "查看全部",
+    "checkAgain": "再次檢查",
+    "checking": "正在檢查…",
+    "checked": "已再次檢查",
+    "kindsLabel": "依類型篩選",
+    "kindsAll": "全部",
+    "nothingTitle": "目前沒有面臨風險的資金",
+    "nothingBody": "上次檢查 {when}。",
+    "nothingKindTitle": "沒有此類項目",
+    "nothingKindClear": "顯示所有類型",
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天後}}"
+    },
+    "firstFlagged": "首次標記於 {date}",
+    "next": "下一步：{action}",
+    "notConverted": "未換算",
+    "alreadyCounted": "已計入上方合計",
+    "openCountdown": "開啟倒數",
+    "record": "開啟記錄",
+    "truncated": "共 {count} 項，顯示金額最大的 {shown} 項",
+    "listLabel": "風險項目",
+    "ai": {
+      "orderLabel": "排序",
+      "orderDefault": "金額最大的優先",
+      "orderAi": "最重要的優先",
+      "rankedBy": "人工智能排序於 {when}",
+      "suggestedBy": "人工智能建議",
+      "fromTemplate": "根據範本起草",
+      "draftNext": "起草下一步",
+      "draftTitle": "起草下一步",
+      "draftDescription": "EximFlow 會撰寫訊息。訊息會在審批中等待，在有人批准之前不會發送任何內容。",
+      "recipient": "收件人",
+      "recipientPlaceholder": "選擇發送給誰",
+      "channel": "渠道",
+      "channelEmail": "電郵",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "聯絡方式",
+      "contactAny": "此渠道的第一位聯絡人",
+      "note": "給訊息的備註",
+      "noteCount": "{max} 個字元中已用 {count} 個",
+      "submit": "起草並提交審批",
+      "cancel": "取消",
+      "drafted": "草稿正在審批中等待",
+      "openApprovals": "開啟",
+      "noContact": "此往來方沒有 {channel} 聯絡人",
+      "noContactAddress": "此聯絡人沒有 {channel} 地址",
+      "partyUnavailable": "此往來方無法用於起草。請選擇其他往來方。",
+      "noLongerAtRisk": "此項目已不再有風險",
+      "noPermission": "起草下一步需要編輯財務記錄的權限。",
+      "failed": "無法建立草稿。請重試。"
+    }
+  },
+  "owedByGovernment": {
+    "title": "政府欠付的款項",
+    "loading": "正在載入政府欠付的款項",
+    "viewLabel": "檢視",
+    "viewAll": "全部面臨風險的資金",
+    "viewGovernment": "政府欠付的款項",
+    "total": "欠付總額",
+    "totalSelected": "所選群組合計",
+    "listLabel": "政府欠付的項目",
+    "groupsLabel": "依群組篩選",
+    "groupsAll": "全部",
+    "oldestDays": "{count, plural, =0 {最久：從今天起} other {最久：# 天}}",
+    "items": "{count, plural, other {# 項}}",
+    "asOf": "截至 {date}",
+    "waiting": "{count, plural, =0 {自今天起等待} other {已等待 # 天}}",
+    "since": "自 {date} 起",
+    "status": "狀態：{status}",
+    "next": "下一步：{action}",
+    "truncated": "顯示最久的 {shown} 項",
+    "nothingTitle": "目前政府沒有欠付的款項",
+    "nothingBody": "上次檢查 {when}。",
+    "nothingGroupTitle": "此群組沒有項目",
+    "nothingGroupClear": "顯示所有群組",
+    "seeAll": "查看全部",
+    "cardNothing": "目前沒有欠付的款項",
+    "cardOldest": "最久：{group}",
+    "cardWaiting": "{count, plural, =0 {自今天起等待} other {已等待 # 天}}"
+  },
+  "alerts": {
+    "title": "提醒",
+    "loading": "正在載入提醒",
+    "listLabel": "需要關注的提醒",
+    "counts": {
+      "label": "提醒數量",
+      "critical": "嚴重 {count} 則",
+      "warning": "警告 {count} 則",
+      "info": "資訊 {count} 則",
+      "assignedToYou": "指派給你 {count} 則",
+      "snoozed": "已延後 {count} 則"
+    },
+    "filters": {
+      "open": "篩選",
+      "title": "篩選提醒",
+      "kind": "類型",
+      "kindAll": "所有類型",
+      "severity": "嚴重程度",
+      "severityAll": "所有嚴重程度",
+      "assignee": "指派給",
+      "anyone": "任何人",
+      "me": "我",
+      "nobody": "無人",
+      "dueBefore": "到期日不晚於",
+      "showSnoozed": "顯示已延後的提醒",
+      "clear": "清除篩選",
+      "show": "顯示提醒"
+    },
+    "severity": {
+      "critical": "嚴重",
+      "warning": "警告",
+      "info": "資訊"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "收款期限已過",
+      "proceeds_deadline_near": "收款期限將至",
+      "lot_expiring_unallocated": "批次即將到期且未分配",
+      "registration_expiring": "登記即將到期",
+      "ebrc_missing": "缺少核銷證明",
+      "lc_shipment_date_near": "信用狀裝運日期將至",
+      "lc_presentation_closing": "信用狀交單即將截止",
+      "lc_amendment_pending": "信用狀修改待處理",
+      "forward_cover_maturing": "遠期結匯即將到期",
+      "incentive_not_credited": "獎勵款未入帳",
+      "quotation_below_margin_floor": "報價低於最低利潤率",
+      "documents_incomplete": "文件不完整",
+      "scrip_expiring": "退稅憑證（Scrip）即將到期",
+      "incentive_unclaimed": "獎勵款未申領",
+      "proceeds_caution_risk": "未收回的款項接近監管限額"
+    },
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天後}}"
+    },
+    "assignedTo": "指派給 {name}",
+    "unassigned": "未指派",
+    "snoozedUntil": "已延後至 {date}",
+    "record": "開啟記錄",
+    "cancel": "取消",
+    "actions": {
+      "open": "開啟",
+      "snooze": "延後",
+      "assign": "指派",
+      "more": "更多操作"
+    },
+    "snooze": {
+      "day1": "1 天",
+      "days3": "3 天",
+      "week1": "1 週",
+      "until": "延後到…",
+      "untilTitle": "延後至",
+      "untilDate": "日期",
+      "untilHint": "提醒將在當天 9:00 重新出現。",
+      "confirm": "延後",
+      "tooSoon": "請選擇至少一小時之後的日期。",
+      "tooFar": "請選擇 90 天內的日期。",
+      "invalid": "請選擇日期。",
+      "done": "已延後至 {date}",
+      "undone": "已復原延後"
+    },
+    "assign": {
+      "title": "指派提醒",
+      "member": "成員",
+      "placeholder": "選擇成員",
+      "unassign": "取消指派",
+      "confirm": "指派",
+      "done": "已指派給 {name}",
+      "cleared": "已取消提醒的指派"
+    },
+    "gone": "此提醒已不再適用",
+    "forbidden": "你的角色無法變更此提醒。",
+    "empty": {
+      "title": "目前沒有需要關注的事項",
+      "filtered": "沒有符合這些篩選條件的提醒"
+    },
+    "more": "顯示更多",
+    "card": {
+      "title": "重點提醒",
+      "viewAll": "查看全部（{total} 則）",
+      "loading": "正在載入重點提醒"
+    }
+  }
+}

@@ -12,7 +12,8 @@
     "requests": "التمديدات والشطب",
     "incentivesLabel": "الحوافز والتراخيص",
     "claims": "المطالبات",
-    "calendar": "تقويم الامتثال"
+    "calendar": "تقويم الامتثال",
+    "countdown": "العدّ التنازلي"
   },
   "realisation": {
     "title": "التحصيل",
@@ -217,7 +218,34 @@
       "rejected": "رفض البنك الطلب.",
       "withdrawn": "أوقف الطلب. لا يمكن التراجع عن ذلك.",
       "draft": "عُد إلى مسودة يمكنك تغييرها."
-    }
+    },
+    "waiting": "في انتظار الموافقة",
+    "warningsLabel": "ملاحظات",
+    "noRules": "حزمة بلدك لا تتضمن قواعد للطلبات بعد",
+    "askBank": "اطلب من البنك: {kind}",
+    "letterDrafted": "تمت صياغة خطاب {ref}",
+    "draftLetterAction": "صياغة الخطاب",
+    "redraftLetter": "إعادة صياغة الخطاب",
+    "sendAction": "إرسال للموافقة",
+    "sendTitle": "إرسال {ref} إلى البنك",
+    "sendDescription": "اختر البنك ومن يستلم الخطاب. يمر الخطاب عبر الموافقات قبل إرسال أي شيء.",
+    "bank": "البنك",
+    "bankRequired": "اختر البنك",
+    "contacts": "إرسال إلى",
+    "contactsRequired": "اختر جهة اتصال واحدة على الأقل",
+    "message": "ملاحظة مرافقة",
+    "sentToast": "أُرسل للموافقة",
+    "sentToastBody": "يصل الخطاب إلى البنك بعد الموافقة عليه.",
+    "bankReferenceRequired": "أدخل مرجع البنك",
+    "decisionNote": "ملاحظة",
+    "warn": {
+      "above_pack_limit": "أعلى من الحد الذي يسمح به البنك عادةً",
+      "limit_not_checked": "تعذّرت مقارنته بحد البنك",
+      "source": "المصدر",
+      "newTab": "(يفتح في علامة تبويب جديدة)",
+      "detail": "المطلوب {actual} {unit}؛ الحد {limit} {unit}"
+    },
+    "openedOne": "يُعرض الطلب الذي فتحته."
   },
   "incentive": {
     "title": "الحوافز",
@@ -286,6 +314,11 @@
       "invoice_value": "قيمة الفاتورة المصرّح بها",
       "invoice_currency": "عملة الفاتورة المصرّح بها",
       "drawback_sr_no": "الرقم التسلسلي لاسترداد الرسوم"
+    },
+    "source": {
+      "declaration": "من بيان الشحن {ref}",
+      "person": "أُدخل يدويًا",
+      "replaceHint": "كتابة مبلغ تحلّ محل مبلغ بيان الشحن ({amount})، ولن تحدّثه تغييرات بيان الشحن اللاحقة."
     }
   },
   "scrip": {
@@ -449,5 +482,192 @@
     "fira_number": "رقم IRM / FIRA",
     "buyer_name": "المشتري",
     "buyer_country": "دولة المشتري"
+  },
+  "igstCheck": {
+    "tab": "فحص استرداد IGST",
+    "title": "فحص استرداد IGST",
+    "noun": "بيانات الشحن",
+    "monthLabel": "الشهر",
+    "prevMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "notAvailableTitle": "فحص استرداد IGST غير متاح في بلدك",
+    "notAvailableBody": "يقارن هذا الفحص نموذج GSTR-1 الخاص بك مع مبالغ استرداد IGST على الصادرات من الهند.",
+    "summary": "ملخص المطابقة",
+    "uploadTitle": "GSTR-1 لشهر {month}",
+    "noUpload": "لم يُرفع أي GSTR-1 لشهر {month}",
+    "noUploadHint": "ارفع GSTR-1 لهذا الشهر لترى أي بيانات شحن مطابقة قبل أن تفحص الجمارك الاسترداد.",
+    "gstin": "GSTIN {gstin}",
+    "version": "الإصدار {version}",
+    "lineCount": "{count, plural, one {سطر واحد} two {سطران} few {# أسطر} many {# سطرًا} other {# سطر}}",
+    "uploadedAt": "رُفع {when}",
+    "dropHint": "نزّل ملف JSON الخاص بـ GSTR-1 من بوابة GST",
+    "chosen": "المحدد: {name}",
+    "replaces": "يحل محل الإصدار {version}؛ ويُحفظ الإصدار السابق.",
+    "uploadButton": "رفع GSTR-1",
+    "uploading": "جارٍ رفع GSTR-1…",
+    "uploaded": "رُفع GSTR-1 بوصفه الإصدار {version}.",
+    "alreadyCurrent": "هذا الملف هو الإصدار الحالي بالفعل.",
+    "otherMonth": "هذا الملف يخص {month}، لذلك يُعرض ذلك الشهر الآن.",
+    "earlierVersions": "الإصدارات السابقة ({count})",
+    "earlierItem": "الإصدار {version} · {gstin} · {filename} · رُفع {when}",
+    "status": {
+      "matched": "مطابق",
+      "mismatch": "غير مطابق",
+      "missing_from_return": "غير موجود في GSTR-1",
+      "not_in_records": "غير موجود في السجلات",
+      "no_return_uploaded": "لم يُرفع GSTR-1"
+    },
+    "col": {
+      "status": "الحالة",
+      "shippingBill": "بيان الشحن",
+      "invoice": "رقم الفاتورة",
+      "returnIgst": "IGST في GSTR-1",
+      "ourIgst": "IGST لدينا",
+      "problems": "المشكلات"
+    },
+    "problems": "{count, plural, one {مشكلة واحدة} two {مشكلتان} few {# مشكلات} many {# مشكلةً} other {# مشكلة}}",
+    "emptyTitle": "لا توجد هذا الشهر بيانات شحن دُفعت عليها IGST ولا صادرات في GSTR-1",
+    "panelTitle": "بيان الشحن {number}",
+    "diff": {
+      "field": "الحقل",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "خطأ الاسترداد المرجّح",
+      "fix": "الحل"
+    },
+    "field": {
+      "declarationNumber": "رقم بيان الشحن",
+      "declarationDate": "تاريخ بيان الشحن",
+      "portCode": "رمز الميناء",
+      "invoiceNumber": "رقم الفاتورة",
+      "invoiceDate": "تاريخ الفاتورة",
+      "taxAmount": "مبلغ IGST",
+      "taxPaid": "IGST المدفوعة",
+      "other": "أخرى"
+    },
+    "yes": "نعم",
+    "no": "لا",
+    "noDiffs": {
+      "matched": "جميع الحقول المفحوصة متطابقة في GSTR-1 وفي EximFlow.",
+      "mismatch": "لم تُسجَّل أي فروق في الحقول لبيان الشحن هذا.",
+      "missing_from_return": "بيان الشحن هذا عليه IGST مدفوعة في EximFlow لكنه غير موجود في GSTR-1 لهذا الشهر. من المرجح أن تحتجز الجمارك الاسترداد إلى أن يُبلَّغ عنه.",
+      "not_in_records": "هذه الصادرات موجودة في GSTR-1 لكن EximFlow لا يملك بيان شحن لها. راجع رقم بيان الشحن وتاريخه، أو أضف بيان الشحن هنا.",
+      "no_return_uploaded": "ارفع GSTR-1 لهذا الشهر لفحص بيان الشحن هذا."
+    },
+    "openShipment": "افتح الشحنة",
+    "openClaim": "افتح المطالبة",
+    "error": {
+      "tooLarge": "حجم الملف أكبر من أن يُرفع.",
+      "format": "لا يمكن رفع سوى ملف JSON الخاص بـ GSTR-1 من بوابة GST؛ ولا تُقبل ملفات Excel.",
+      "unreadable": "تعذّرت قراءة الملف بوصفه GSTR-1.",
+      "unreadableReason": "تعذّرت قراءة الملف بوصفه GSTR-1: {reason}",
+      "kindUnknown": "هذا النوع من الإقرارات غير مدعوم.",
+      "taxIdUnknown": "رقم GSTIN {taxId} غير مسجل لدى أي من شركاتك. أضفه من الإعدادات ← التسجيلات.",
+      "taxIdAmbiguous": "رقم GSTIN {taxId} مسجل لدى أكثر من شركة من شركاتك، لذلك لا يمكننا تحديد الشركة التي يخصها الإقرار.",
+      "generic": "لم تكتمل عملية الرفع. حاول مرة أخرى.",
+      "conflict": "رفع شخص آخر GSTR-1 لهذا الشهر في اللحظة نفسها. حاول مرة أخرى."
+    },
+    "alreadyCurrentMonth": "هذا الملف هو الإصدار الحالي بالفعل لشهر {month}.",
+    "openRegistrations": "افتح التسجيلات"
+  },
+  "countdown": {
+    "title": "العدّ التنازلي لمتحصلات التصدير",
+    "asOf": "حتى {date}",
+    "customer": "العميل",
+    "bankCode": "رمز البنك",
+    "bankAdvice": "إشعار البنك",
+    "outstanding": "ما زال مستحقًا",
+    "invoiced": "المفوتر",
+    "received": "المستلَم",
+    "awaitingProof": "بانتظار الإثبات",
+    "due": "حصّل بحلول",
+    "nextStep": "الخطوة التالية",
+    "risk": "المخاطر",
+    "missing": "ناقص: {step}",
+    "none": "لا شيء بعد",
+    "daysLeft": "{count, plural, one {متبقٍ يوم واحد} two {متبقٍ يومان} few {متبقٍ # أيام} many {متبقٍ # يومًا} other {متبقٍ # يوم}}",
+    "daysOverdue": "{count, plural, one {متأخر بيوم واحد} two {متأخر بيومين} few {متأخر بـ # أيام} many {متأخر بـ # يومًا} other {متأخر بـ # يوم}}",
+    "band": {
+      "ok": "في الموعد",
+      "due_soon": "يستحق قريبًا",
+      "overdue": "متأخرة",
+      "caution": "خطر الإدراج في قائمة التنبيه",
+      "no_due_date": "لا يوجد تاريخ استحقاق بعد"
+    },
+    "bandFilter": "التصفية حسب مستوى المخاطر",
+    "clearFilters": "مسح عوامل التصفية",
+    "next": {
+      "add_invoice": "إضافة الفاتورة",
+      "collect_payment": "تحصيل الدفعة",
+      "get_bank_advice": "الحصول على إشعار البنك",
+      "complete_stage": "إكمال الخطوة التالية",
+      "request_extension": "طلب مهلة إضافية من البنك"
+    },
+    "mapAdvice": "ربط {advice} ({term})",
+    "openDetails": "فتح التفاصيل",
+    "drawerTitle": "تفاصيل {term} {number}",
+    "openShippingBill": "فتح {term}",
+    "chain": "السلسلة",
+    "step": {
+      "done": "تم",
+      "partial": "تم جزئيًا",
+      "missing": "ناقص",
+      "not_yet": "لم يحن بعد"
+    },
+    "basis": {
+      "extension": "الاستحقاق من تمديد البنك",
+      "realisation_record": "الاستحقاق من سجل التحصيل",
+      "invoice_date": "الاستحقاق من تاريخ الفاتورة"
+    },
+    "realisationRecord": "سجل التحصيل",
+    "requests": "الطلبات",
+    "requestKind": {
+      "extension": "تمديد المهلة",
+      "write_off": "شطب",
+      "reduction": "تخفيض القيمة"
+    },
+    "draft": {
+      "extension": "صياغة طلب تمديد",
+      "write_off": "صياغة طلب شطب",
+      "reduction": "صياغة طلب تخفيض"
+    },
+    "openRequest": "فتح الطلب {ref}",
+    "emptyTitle": "لا توجد سجلات مفتوحة لـ {term}",
+    "emptyBody": "كل {term} تم تحصيله.",
+    "noMatchTitle": "لا توجد سجلات {term} مطابقة",
+    "noMatchBody": "امسح عوامل التصفية لرؤية كل سجلات {term} المفتوحة.",
+    "truncated": "يُعرض أقدم 2,000 سجل مفتوح لـ {term}",
+    "noCautionRule": "ليس في حزمة دولتك حدّ مؤكد بعد لقائمة التنبيه، لذلك تظهر البنود المتأخرة على أنها متأخرة فقط.",
+    "ruleSource": "مصدر القاعدة",
+    "newTab": "(يفتح في علامة تبويب جديدة)",
+    "notVerified": "لم يؤكده خبير بعد",
+    "completeStage": "إكمال {stage}",
+    "invoiceDraftNote": "{count, plural, one {تشمل هذه المسودة فاتورة واحدة من المستند.} two {تشمل هذه المسودة فاتورتين من المستند.} few {تشمل هذه المسودة # فواتير من المستند.} many {تشمل هذه المسودة # فاتورة من المستند.} other {تشمل هذه المسودة # فاتورة من المستند.}}",
+    "missingStepSr": "الخطوة الناقصة التالية",
+    "applyFilters": "تطبيق عوامل التصفية",
+    "bankView": {
+      "title": "رأي البنك",
+      "notChecked": "لم يُتحقق منه مع البنك",
+      "shownOpen": "البنك يعرضه مفتوحًا، تم التحقق في {date}",
+      "shownClosed": "البنك يعرضه مغلقًا، تم التحقق في {date}",
+      "differs": "يختلف عن سجلاتنا",
+      "closedButBankOpen": "نعرضه نحن مغلقًا، لكن البنك لا يزال يعرضه مفتوحًا.",
+      "record": "تسجيل ما يعرضه البنك",
+      "description": "ما يعرضه نظام تتبع الصادرات لدى البنك بشأن {number}.",
+      "statusLabel": "ما يعرضه البنك",
+      "statusOpen": "البنك يعرضه مفتوحًا",
+      "statusClosed": "البنك يعرضه مغلقًا",
+      "checkedOn": "تاريخ التحقق",
+      "note": "ملاحظة",
+      "history": "لتغييره، سجّل إجابة جديدة؛ تبقى الإجابات السابقة في السجل.",
+      "save": "حفظ ما يعرضه البنك",
+      "saved": "تم حفظ ما يعرضه البنك بشأن {number}",
+      "dateRequired": "اختر تاريخ التحقق.",
+      "futureDate": "لا يمكن أن يكون التاريخ في المستقبل.",
+      "changed": "تغيّر هذا. تُعرض أحدث نسخة، راجعها ثم احفظ مرة أخرى.",
+      "filter": "يختلف عن البنك"
+    },
+    "unavailable": "هذا السجل لم يعد متاحًا.",
+    "seeBankChase": "عرض متابعة البنك"
   }
 }

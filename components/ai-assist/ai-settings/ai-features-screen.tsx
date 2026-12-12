@@ -7,6 +7,7 @@ import { formatDecimal, formatRelative } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { usePermission } from "@/lib/permissions";
+import { getApiMode } from "@/lib/api/core/config";
 import {
   EXTENDED_FEATURES,
   groupFeatures,
@@ -26,6 +27,7 @@ import { IconAlert, IconArrowRight } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Section } from "../shared";
+import { PurserRoles } from "./purser-roles";
 
 function FeatureRow({ name, description, manual, reason, on, blocker, pending, onToggle }: { name: string; description: string; manual: string; reason: string | null; on: boolean; blocker: string | null; pending?: boolean; onToggle: (on: boolean) => void }) {
   const t = useT("purser");
@@ -79,11 +81,14 @@ export function AiFeaturesScreen() {
   const errorText = useErrorText();
   const canManage = usePermission("settings:manage");
   const q = useAiFeatures();
-  const usage = useAiUsage();
+  const usage = useAiUsage(undefined, { enabled: canManage });
   const setFeature = useSetAiFeature();
   const setWorkspace = useSetWorkspaceAi();
   const data = q.data;
   const groups = data ? groupFeatures(data.features as AiFeatureRead[]) : [];
+  // Switches for keys the backend doesn't list yet stay in demo mode only; with the real API they're hidden.
+  const listedKeys = new Set((data?.features ?? []).map((f) => f.key as string));
+  const extended = EXTENDED_FEATURES.filter((k) => getApiMode() === "mock" || listedKeys.has(k));
 
   const toggle = (f: AiFeatureRead, on: boolean) =>
     setFeature.mutate(
@@ -162,6 +167,7 @@ export function AiFeaturesScreen() {
                     );
                   })}
                 </ul>
+                {g.id === "assistant" && <PurserRoles />}
                 {g.features.some((f) => f.updated_at) && (
                   <p className="m-0 border-t border-line-soft px-5 py-2.5 text-[11.5px] text-ink-4">
                     {t("switches.lastChange", { date: formatRelative(g.features.map((f) => f.updated_at ?? "").sort().at(-1) ?? new Date().toISOString()) })}
@@ -170,13 +176,15 @@ export function AiFeaturesScreen() {
               </Section>
             ))}
 
-            <Section id="switch-group-new" title={t("switches.group.connected")} description={t("switches.connectedHint")}>
-              <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
-                {EXTENDED_FEATURES.map((k) => (
-                  <ExtendedRow key={k} k={k} canManage={canManage} workspaceOn={data.enabled} />
-                ))}
-              </ul>
-            </Section>
+            {extended.length > 0 && (
+              <Section id="switch-group-new" title={t("switches.group.connected")} description={t("switches.connectedHint")}>
+                <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
+                  {extended.map((k) => (
+                    <ExtendedRow key={k} k={k} canManage={canManage} workspaceOn={data.enabled} />
+                  ))}
+                </ul>
+              </Section>
+            )}
           </>
         ) : null}
       </PageBody>

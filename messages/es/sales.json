@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "Teléfono",
     "portal": "Portal del comprador",
-    "manual": "Introducida a mano"
+    "manual": "Introducida a mano",
+    "website": "Sitio web",
+    "marketplace": "Marketplace"
   },
   "paymentMethod": {
     "advance": "Pago anticipado",
@@ -157,7 +159,11 @@
     "destinationCountry": "País de destino",
     "destinationPort": "Puerto de descarga",
     "notes": "Notas",
-    "source": "Origen"
+    "source": "Origen",
+    "taxRate": "Tipo impositivo",
+    "taxRatePct": "Tipo impositivo %",
+    "taxRateNotStated": "No indicado",
+    "taxRateRange": "Introduce un tipo de 0 a 100 con hasta 4 decimales"
   },
   "tabs": {
     "overview": "Resumen",
@@ -232,7 +238,11 @@
     "attachment": "Adjunto: {name}",
     "scheduled": "Se envía en {time}",
     "sentForYou": "Enviada",
-    "markedSentMessageFailed": "Marcada como enviada — el mensaje no pudo salir. Vuelve a enviarlo.",
+    "stillQueued": "La cotización no se envió, pero su mensaje sigue en cola. Deshazlo para retirarlo.",
+    "unnamedContact": "Un contacto",
+    "firstContactTitle": "Primer mensaje a este contacto",
+    "firstContactBody": "Todavía no has escrito a estos contactos. Comprueba que la dirección sea correcta antes de enviar:",
+    "firstContactConfirm": "Enviar de todos modos",
     "defaultSubject": "Cotización {ref}",
     "defaultBody": "Estimado comprador:\n\nAdjuntamos nuestra cotización {ref}, válida hasta el {validUntil}.\n\nUn cordial saludo",
     "description": "Tu envío es la aprobación. Sale después de un breve margen para deshacer.",
@@ -275,9 +285,12 @@
     "overLimit": "Por encima del límite de crédito del comprador",
     "noLimit": "No hay límite de crédito para este comprador",
     "decide": "Confirmar es decisión tuya; los propietarios aprueban los pedidos por encima del límite.",
-    "otherCurrency": "El límite del comprador está en {currency}; este pedido no se suma a él.",
+    "otherCurrency": "La exposición se muestra en {currency}, la moneda base del espacio de trabajo. Este pedido está en otra moneda, así que no se suma.",
     "overdue": "{amount} vencido",
-    "used": "{pct} % del límite usado"
+    "used": "{pct} % del límite usado",
+    "unconverted": "{amounts} no se cuenta: no hay tipo de cambio.",
+    "heldTitle": "Retenido para aprobación de crédito",
+    "heldBody": "Este pedido supera el límite de crédito del comprador, por lo que no se confirmó. Las cifras de abajo son la exposición actual del comprador; una aprobación de crédito lo confirma."
   },
   "lostReasons": {
     "price": "Precio demasiado alto",
@@ -410,7 +423,23 @@
     "openInInbox": "Abrir en la bandeja de entrada",
     "quotationDrafted": "Se redactó la cotización {ref}",
     "sourceMessage": "Esta consulta llegó por {source}.",
-    "terms": "Condiciones"
+    "terms": "Condiciones",
+    "owner": {
+      "label": "Responsable",
+      "mine": "Mis consultas",
+      "unassigned": "Sin asignar",
+      "former": "Antiguo miembro",
+      "hint": "La persona que gestiona esta consulta. Empieza siendo usted.",
+      "changed": "Responsable cambiado a {name}",
+      "cleared": "Se quitó el responsable. La consulta está sin asignar.",
+      "notMember": "Esa persona no es un miembro activo de este espacio de trabajo.",
+      "stale": "Otra persona modificó esta consulta. Recargue para ver lo último.",
+      "reload": "Recargar",
+      "emptyTitle": "No tiene consultas asignadas",
+      "emptyBody": "Las consultas de las que sea responsable aparecerán aquí.",
+      "showAll": "Mostrar todas",
+      "loadedOnly": "Con varias personas elegidas, el filtro se aplica solo a las filas ya cargadas."
+    }
   },
   "filters": {
     "dates": "Fechas",
@@ -602,6 +631,9 @@
     "toConfirm": "Por confirmar"
   },
   "quotation": {
+    "fromApproval": "Redactada con Purser y aprobada en Aprobaciones",
+    "fromPurserMark": "Redactada con Purser",
+    "openApproval": "Abrir aprobación",
     "revision": "Revisión {n}",
     "addLines": "Añade líneas para fijar el precio de la cotización.",
     "byAmount": "Importe",
@@ -751,6 +783,40 @@
       "per_lot": "Por lote",
       "per_unit": "Por unidad",
       "percent": "Porcentaje"
+    },
+    "pack": {
+      "howLabel": "Tasa de {programme}",
+      "manual": "Escribir una tasa",
+      "pack": "Tasa del paquete de tu país",
+      "asOf": "Tasas vigentes el {date} para mercancías a {country}",
+      "asOfNoDestination": "Tasas vigentes el {date}. El comprador no tiene país, así que solo se aplican las tasas sin límite de destino.",
+      "loadFailed": "No se pudieron cargar las tasas del paquete de tu país. Aún puedes escribir una tasa.",
+      "noLongerInPack": "El paquete de tu país ya no tiene tasas para {programme}. Escribe una tasa en su lugar.",
+      "matched": "coincide con {prefix}",
+      "fromHs": "Código SA: el producto no tiene código nacional de exportación",
+      "notified": "notificada {rate}%",
+      "cap": "Tope",
+      "inForce": "Vigente del {from} al {to}",
+      "inForceOpen": "Vigente desde el {from}",
+      "sources": "Fuentes",
+      "addCode": "Añadir el código de exportación",
+      "status": {
+        "applied": "Aplicada",
+        "unverified": "No aplicada: la tasa aún no se ha comprobado con su fuente",
+        "no_code": "Este producto no tiene código de exportación para tu país",
+        "no_rate": "No hay tasa vigente para este código, fecha y destino",
+        "cap_unit": "No aplicada: el tope es por una unidad a la que esta línea no se puede convertir",
+        "fx_missing": "No aplicada: falta el tipo de cambio de la moneda del tope"
+      },
+      "unverifiedBanner": "Las tasas de {n} línea(s) aún no se han comprobado con su fuente, así que no se cuentan. Revisa las fuentes y úsalas si son correctas.",
+      "useAnyway": "Usar las tasas sin comprobar de todos modos",
+      "undoConfirm": "No usarlas",
+      "confirmedPending": "Confirmaste esta tasa. Cuenta cuando guardes la hoja de costes.",
+      "confirmedSaved": "Aplicada: confirmaste esta tasa",
+      "ladderPending": "Las tasas del paquete de tu país se suman a «Con incentivos» cuando guardes la hoja de costes.",
+      "capPer": "por {unit}",
+      "rate": "{rate} %",
+      "packKept": "{programme} sigue con la tasa del paquete de tu país y la hoja de costes la mantiene al guardar."
     }
   },
   "marginDialog": {
@@ -944,5 +1010,282 @@
     "on_hold": "En pausa",
     "closed": "Cerrado",
     "cancelled": "Cancelado"
+  },
+  "exportControl": {
+    "title": "Control de exportaciones",
+    "subtitle": "Los productos controlados o aún sin clasificar de este pedido necesitan una decisión antes de poder confirmarlo.",
+    "line": "Línea {n}",
+    "regimeUnknown": "Lista de control",
+    "status": {
+      "ok": "Despejado",
+      "needs_classification": "Falta clasificar",
+      "needs_decision": "Falta decidir",
+      "licence_insufficient": "Licencia insuficiente",
+      "catch_all_flagged": "Marcado para revisión",
+      "unknown": "Requiere atención"
+    },
+    "actions": {
+      "classify": "Clasificar",
+      "decide": "Decidir",
+      "change": "Cambiar"
+    },
+    "blockedTitle": "El control de exportaciones detuvo la confirmación",
+    "blockedBody": "Estas líneas aún necesitan atención:",
+    "blockedLine": "Línea {n} · {regime} · {status}",
+    "blockedGeneric": "Algunas líneas aún necesitan una decisión de control de exportaciones. Resuelva cada fila de abajo y vuelva a confirmar.",
+    "noDecideAccess": "Su rol puede ver el control de exportaciones pero no decidirlo.",
+    "loadError": "No se pudo cargar el control de exportaciones.",
+    "decision": {
+      "licence": "Licencia {number}",
+      "noLicence": "No necesita licencia: {reason}",
+      "catchAll": "Catch-all respondido",
+      "overridden": "Aprobado por un aprobador"
+    },
+    "dialog": {
+      "title": "Control de exportaciones · línea {n}",
+      "subtitle": "{regime} · {code}",
+      "notListed": "No está en la lista",
+      "needLicence": "¿Necesita una licencia?",
+      "licenceNo": "No necesita licencia",
+      "licenceYes": "Requiere licencia",
+      "reason": "Por qué no necesita licencia",
+      "reasonOptional": "Nota (opcional)",
+      "pickLicence": "Licencia que cubre esta línea",
+      "noLicences": "Aún no hay ninguna licencia registrada para {regime}. Añada una en Cumplimiento y vuelva.",
+      "balance": "Saldo {amount}",
+      "balanceNone": "Sin límite",
+      "validTo": "válida hasta {date}",
+      "why": {
+        "expired": "Caducada",
+        "not_valid": "Aún no es válida",
+        "exhausted": "Sin saldo",
+        "country": "No cubre {country}",
+        "regime": "Otra lista de control",
+        "end_users": "No nombra a ningún usuario final de este pedido",
+        "items": "No nombra este artículo"
+      },
+      "catchAllIntro": "Este producto no está en la lista de control. Responda las preguntas catch-all para el comprador en {country}.",
+      "countryUnknown": "el país del comprador",
+      "questions": {
+        "military_end_use": "¿Es para un uso final militar?",
+        "wmd_concern": "¿Hay preocupación por armas de destrucción masiva?",
+        "sanctioned_end_user": "¿El usuario final está sancionado?"
+      },
+      "overrideReason": "Por qué puede continuar",
+      "needsApprover": "Un «sí» necesita a alguien que pueda aprobar decisiones. Pida a un aprobador que responda por esta línea.",
+      "overrideNote": "Un «sí» se registra como excepción de un aprobador.",
+      "save": "Guardar decisión",
+      "saved": "Decisión guardada para la línea {n}"
+    }
+  },
+  "poDraft": {
+    "button": "Redactar con IA",
+    "suggested": "Sugerido por IA: número y fecha del pedido del comprador. Revíselos y adjúntelos."
+  },
+  "returns": {
+    "title": "Devoluciones",
+    "one": "Devolución",
+    "noun": "devoluciones",
+    "returnGoods": "Devolver mercancía",
+    "emptyTitle": "Aún no hay devoluciones",
+    "emptyBody": "Cuando un comprador rechaza mercancía, abre una devolución desde el menú Más del envío. Aparecerá aquí.",
+    "emptyAction": "Abrir envíos",
+    "cols": {
+      "ref": "Devolución",
+      "buyer": "Comprador",
+      "shipment": "Envío",
+      "resolution": "Resolución",
+      "value": "Valor",
+      "created": "Abierta",
+      "status": "Estado"
+    },
+    "quick": {
+      "open": "Sin terminar",
+      "coming": "Mercancía de vuelta"
+    },
+    "status": {
+      "open": "Abierta",
+      "agreed": "Acordada",
+      "in_transit": "En tránsito",
+      "received": "Recibida",
+      "closed": "Cerrada",
+      "cancelled": "Cancelada"
+    },
+    "reason": {
+      "quality": "Calidad",
+      "damage": "Daños",
+      "wrong_item": "Artículo equivocado",
+      "short_shelf_life": "Caducidad corta",
+      "excess": "Cantidad excedente",
+      "other": "Otro"
+    },
+    "resolution": {
+      "credit_note": "Nota de crédito",
+      "replacement": "Reposición",
+      "repair": "Reparación",
+      "discount_kept": "El comprador se queda la mercancía con descuento",
+      "write_off": "Baja contable"
+    },
+    "tabs": {
+      "resolution": "Resolución",
+      "lines": "Líneas"
+    },
+    "lines": {
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "reason": "Motivo",
+      "value": "Valor",
+      "total": "Total"
+    },
+    "panel": {
+      "physical": "La mercancía vuelve",
+      "physicalYes": "Sí, la mercancía se nos devuelve",
+      "physicalNo": "No, el comprador la conserva o la desecha",
+      "reason": "Motivo",
+      "creditNote": "Nota de crédito",
+      "onInvoice": "factura {number}",
+      "noCreditNote": "Se crea al acordar la devolución",
+      "reimport": "Envío de reimportación",
+      "noReimport": "Aún no creado",
+      "replacementTitle": "Reposición",
+      "replacementAction": "Crear un pedido de reposición",
+      "replacementBody": "Los pedidos parten de una cotización. Inicia una para {buyer} con los mismos productos; no se rellena nada por ti.",
+      "repair": "Repara la mercancía y envíala de nuevo al comprador.",
+      "stock": "La mercancía recibida aún no se registra en el stock. Regístrala a mano como lote, retenida hasta su revisión."
+    },
+    "agree": {
+      "action": "Acordar",
+      "needsFinance": "Acordar una nota de crédito requiere acceso a finanzas. Pide a alguien de finanzas que acuerde esta devolución.",
+      "needsTrade": "Acordar una devolución requiere acceso a comercio."
+    },
+    "reimport": {
+      "action": "Crear envío de reimportación"
+    },
+    "move": {
+      "in_transit": "Registrar en tránsito",
+      "received": "Marcar como recibida",
+      "closed": "Cerrar devolución",
+      "cancelled": "Cancelar devolución",
+      "done": {
+        "in_transit": "La devolución está en tránsito",
+        "received": "Devolución recibida",
+        "closed": "Devolución cerrada",
+        "cancelled": "Devolución cancelada"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Nota de crédito {number} creada",
+      "agreed": "Devolución acordada",
+      "reimportCreated": "Envío de reimportación {ref} creado",
+      "working": "Trabajando…",
+      "conflictTitle": "Cambiada por otra persona",
+      "conflictBody": "Esta devolución cambió después de que la abrieras. Recarga para ver lo último y vuelve a intentarlo.",
+      "reload": "Recargar"
+    },
+    "invoice": {
+      "label": "Factura de la nota de crédito",
+      "hint": "La nota de crédito se emite contra esta factura.",
+      "none": "Este envío aún no tiene factura. Crea primero la factura.",
+      "placeholder": "Sin factura elegida",
+      "save": "Guardar factura",
+      "saved": "Factura guardada"
+    },
+    "cancel": {
+      "title": "¿Cancelar esta devolución?",
+      "description": "Una devolución cancelada no se puede reabrir.",
+      "keep": "Mantener devolución",
+      "confirm": "Cancelar devolución",
+      "reason": "¿Por qué se cancela?",
+      "required": "Indica por qué cancelas esta devolución."
+    },
+    "drawer": {
+      "title": "Devolver mercancía de {ref}",
+      "description": "Elige qué vuelve, por qué y cómo se liquida.",
+      "cancel": "Cancelar",
+      "submit": "Abrir devolución",
+      "loading": "Comprobando qué se puede devolver…",
+      "retry": "Reintentar",
+      "nothing": "Ya no se puede devolver nada de este envío.",
+      "lines": "Líneas del envío",
+      "lineFact": "Enviado {shipped} {unit} · devolvible {returnable}",
+      "quantity": "Cantidad",
+      "reason": "Motivo",
+      "note": "Nota",
+      "resolution": "Resolución",
+      "physical": "La mercancía vuelve",
+      "physicalHint": "Actívalo si la mercancía se te devuelve. Después podrás crear el envío de reimportación.",
+      "created": "Devolución {ref} abierta",
+      "errors": {
+        "noLines": "Elige al menos una línea para devolver.",
+        "quantity": "Introduce una cantidad entre 0 y {available} {unit}.",
+        "exceeds": "Solo pueden volver {available} {unit}."
+      }
+    }
+  },
+  "lead": {
+    "title": "Del lead (no verificado)",
+    "note": "Esto es lo que escribió el remitente. Nada de esto se ha comprobado y no se le envía nada automáticamente. Elija al comprador antes de continuar.",
+    "via": "Recibido a través de {source}",
+    "duplicates": "Duplicados: {count}",
+    "duplicatesHint": "Se ignoraron {count} envíos repetidos de este lead.",
+    "marketplaceName": "Marketplace · {name}",
+    "field": {
+      "contact_name": "Nombre de contacto",
+      "company": "Empresa",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "country": "País",
+      "message": "Mensaje",
+      "product": "Producto",
+      "quantity": "Cantidad",
+      "source_ref": "Referencia"
+    },
+    "setBuyer": "Definir comprador",
+    "createParty": "Crear tercero a partir de este lead",
+    "pickTitle": "Definir el comprador",
+    "pickBody": "Elija el tercero del que procede este lead. La consulta mostrará entonces a ese tercero como comprador.",
+    "pickLabel": "Comprador",
+    "pickConfirm": "Definir comprador",
+    "pickCancel": "Cancelar",
+    "linked": "Comprador definido: {name}",
+    "stale": "Alguien cambió esta consulta. Vuelva a cargarla e inténtelo de nuevo.",
+    "reload": "Volver a cargar",
+    "confirmTitle": "Compruebe los datos del lead",
+    "confirmBody": "No se copia nada al nuevo tercero por usted, salvo el nombre de la empresa como punto de partida. Compruebe usted mismo cada dato de abajo y escriba los que considere fiables.",
+    "confirmCheck": "He comprobado estos datos yo mismo",
+    "confirmOpen": "Abrir el formulario de nuevo tercero",
+    "confirmCancel": "Cancelar",
+    "linkedPlain": "Comprador definido"
+  },
+  "rep": {
+    "label": "Representante de ventas",
+    "choose": "Elegir un representante",
+    "agreement": "Acuerdo: {name}",
+    "noAgreement": "Sin acuerdo",
+    "noMatch": "Ningún acuerdo activo coincide con este pedido; no se calculará la comisión.",
+    "saved": "Representante asignado a {ref}.",
+    "removed": "Representante quitado de {ref}.",
+    "chooserTitle": "¿Qué acuerdo se aplica?",
+    "chooserBody": "{name} tiene más de un acuerdo que cubre este pedido. Elige el que se usará.",
+    "candidate": "{name} · desde el {from}",
+    "candidateUntil": "{name} · del {from} al {to}",
+    "useAgreement": "Usar este acuerdo",
+    "conflict": "Alguien cambió este pedido mientras lo editabas. Vuelve a cargarlo e inténtalo de nuevo.",
+    "reload": "Recargar pedido",
+    "editLabel": "Representante de ventas de {ref}"
+  },
+  "procurement": {
+    "coverage": "Cobertura de compras {pct} %",
+    "coverageLabel": "Cobertura de compras",
+    "none": "No hay componentes que comprar para este pedido",
+    "openDemand": "Demanda abierta",
+    "component": "Componente",
+    "required": "Necesario",
+    "covered": "Cubierto",
+    "open": "Abierto",
+    "needBy": "Necesario antes del",
+    "noShipDate": "Sin fecha de envío",
+    "rows": "Filas de componentes",
+    "markReviewed": "Marcar como revisado"
   }
 }

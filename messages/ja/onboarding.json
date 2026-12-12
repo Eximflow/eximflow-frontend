@@ -1,0 +1,497 @@
+{
+  "title": "{name}のセットアップ",
+  "subtitle": "所要時間は約15分です",
+  "finishLater": "後で完了する",
+  "stepsLabel": "セットアップの手順",
+  "stepOf": "手順 {n} / {total}",
+  "percent": "{pct}% 完了",
+  "optional": "任意",
+  "required": "書類の発行に必要",
+  "lastStep": "準備完了",
+  "help": "ここで入力した内容は、後から設定画面で変更できます。",
+  "loading": "読み込み中",
+  "back": "戻る",
+  "skip": "今はスキップ",
+  "continue": "続ける",
+  "cancel": "キャンセル",
+  "stepDone": "完了",
+  "status": {
+    "done": "完了",
+    "skipped": "スキップ済み",
+    "todo": "未完了"
+  },
+  "finishStep": "この手順を完了",
+  "checklistTitle": "利用開始後",
+  "requiredLeft": "書類を発行する前に、会社情報と銀行口座の登録が必要です。",
+  "open": "ワークスペースを開く",
+  "steps": {
+    "company": {
+      "short": "会社情報",
+      "title": "会社情報",
+      "body": "すべての書類に記載される基本情報です。正式名称、住所、各国で必要な番号、金額と時刻の扱い方を設定します。",
+      "needed": "先に会社情報を保存してください。"
+    },
+    "bank": {
+      "short": "銀行口座",
+      "title": "買主からの入金先",
+      "body": "プロフォーマインボイスと請求書に記載される口座です。入金を受ける通貨ごとに1つ追加してください。",
+      "needed": "先に銀行口座を追加してください。"
+    },
+    "team": {
+      "short": "チーム",
+      "title": "チームを招待",
+      "body": "メンバーごとに、閲覧と承認ができる範囲を決める役割を設定します。後から行うこともできます。",
+      "needed": ""
+    },
+    "import": {
+      "short": "データ取り込み",
+      "title": "取引先と製品を取り込む",
+      "body": "既存の表をアップロードしてください。列は自動で照合されます。確認するまで、何も作成されません。",
+      "needed": ""
+    },
+    "connect": {
+      "short": "メールとWhatsApp",
+      "title": "出荷情報の接続先",
+      "body": "メールボックスとWhatsAppを接続すると、メッセージが正しい取引に届きます。承認なしで送信されることはありません。",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "貿易ルート",
+      "title": "取り扱う製品と仕向地",
+      "body": "主な製品と仕向地によって、出荷ごとに必要な書類と、有効にする国別パックが決まります。",
+      "needed": ""
+    },
+    "ready": {
+      "short": "準備完了",
+      "title": "準備が整いました",
+      "body": "設定内容は以下のとおりです。スキップした項目は、設定画面からいつでも完了できます。",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "登録番号"
+    }
+  },
+  "company": {
+    "title": "会社情報",
+    "legalName": "正式名称",
+    "legalNameHelp": "登録されているとおりに入力してください。書類に印字されます。",
+    "name": "通称",
+    "tradeName": "取引上の名称",
+    "howYouTrade": "取引の形態",
+    "roles": {
+      "exporter": "輸出者",
+      "importer": "輸入者",
+      "trader": "商社"
+    },
+    "address": "登記住所",
+    "country": "国",
+    "line1": "番地",
+    "city": "市区町村",
+    "postalCode": "郵便番号",
+    "moneyTime": "金額と時刻",
+    "baseCurrency": "基準通貨",
+    "fyStart": "会計年度の開始月",
+    "timezone": "タイムゾーン",
+    "badZone": "一覧からタイムゾーンを選択してください。",
+    "save": "会社情報を保存",
+    "saved": "会社情報を保存しました",
+    "noPermission": "会社情報は、オーナーまたは管理者が入力します。内容は確認でき、入力が完了したら次に進めます。",
+    "preview": "印字イメージ",
+    "previewDoc": "プロフォーマインボイス",
+    "previewFy": "会計年度 {fy} · 金額の通貨 {currency}",
+    "registrations": "登録番号",
+    "registrationsMeta": "{country}のパックで必要な番号です。入力中に形式を確認します。",
+    "saveRegistrations": "登録番号を保存"
+  },
+  "bank": {
+    "added": "{count, plural, other {# 件の口座を追加しました}}",
+    "default": "既定",
+    "another": "別の通貨を追加",
+    "formTitle": "銀行口座",
+    "formMeta": "通貨ごとに最初に追加した口座が、自動的に既定になります。",
+    "save": "銀行口座を追加",
+    "saved": "銀行口座を追加しました",
+    "noPermission": "銀行口座は、経理担当者またはオーナーが追加します。この手順を共有してください。メニューの「ワークスペースを設定」から開けます。"
+  },
+  "team": {
+    "invite": "メンバーを招待",
+    "inviteMeta": "メールアドレスを貼り付け、それぞれの役割を選択してください。",
+    "already": "現在 {count, plural, other {# 名}}",
+    "invited": "招待済み",
+    "noPermission": "メンバーの招待は、オーナーまたは管理者が行います。"
+  },
+  "import": {
+    "kinds": {
+      "parties": "取引先",
+      "products": "製品",
+      "contacts": "連絡先"
+    },
+    "kindHelp": {
+      "parties": "買主、仕入先、フォワーダー、銀行。",
+      "products": "HSコード、単位、原産地を含む品目。",
+      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。"
+    },
+    "start": "取り込みを開始",
+    "planned": "近日対応予定：{list}。",
+    "help": "お困りですか？当社チームがデータの取り込みを代行できます。",
+    "done": "取り込み済み",
+    "plannedKinds": {
+      "price_lists": "価格表",
+      "open_orders": "未完了の受注",
+      "open_shipments": "未完了の出荷",
+      "open_invoices": "未払いの請求書",
+      "open_realisation_entries": "未完了の輸出代金回収",
+      "open_lcs": "未決済の信用状"
+    }
+  },
+  "connect": {
+    "note": "各メンバーは後から、設定画面で自分のメールボックスを接続できます。Tallyをお使いですか？",
+    "tally": "Tallyブリッジを設定",
+    "noPermission": "サービスの接続は、オーナーまたは管理者が行います。"
+  },
+  "lanes": {
+    "suggested": "AIの提案",
+    "suggestedBody": "取り込んだ出荷から作成しました。誤りがあれば変更してください。",
+    "product": "製品",
+    "hs": "HS分類（章）",
+    "destination": "仕向地",
+    "incoterm": "インコタームズ",
+    "mode": "輸送手段",
+    "remove": "ルート{n}を削除",
+    "add": "ルートを追加",
+    "save": "ルートを保存",
+    "saveWithPacks": "{count, plural, other {ルートを保存し、国別パック # 件を有効にする}}",
+    "saved": "{count, plural, =0 {ルートを保存しました} other {ルートを保存し、国別パック # 件を有効にしました}}",
+    "packs": "これらのルートに必要な国別パック：",
+    "categories": {
+      "chemicals": "化学品",
+      "pharma": "医薬品",
+      "textiles": "繊維",
+      "agri": "農産物",
+      "food": "食品",
+      "engineering": "機械・工業製品",
+      "ceramics": "陶磁器",
+      "electronics": "電子機器",
+      "other": "その他"
+    },
+    "modes": {
+      "sea": "海上",
+      "air": "航空",
+      "road": "陸送",
+      "rail": "鉄道"
+    },
+    "stages": {
+      "planning": "計画",
+      "booking": "ブッキング",
+      "docs": "書類",
+      "customs": "通関",
+      "at_sea": "航行中",
+      "arrived": "到着",
+      "payment": "支払"
+    },
+    "errors": {
+      "hs": "2桁から8桁で入力してください。",
+      "destination": "仕向地を選択してください。"
+    },
+    "previewTitle": "このルートに必要な書類",
+    "previewMeta": "{from} から {to} まで",
+    "previewEmpty": "仕向地を選択してください",
+    "pickDestination": "仕向地を選択すると、必要な書類が表示されます。",
+    "previewFoot": "{packs}から、書類 {count, plural, other {# 件}}",
+    "apply": "これらのルートのルールを有効にする",
+    "applyWithPacks": "{count, plural, other {ルールをインストールし、国別パック # 件を有効にする}}",
+    "applied": "{count, plural, =0 {ルールをインストールしました} other {ルールをインストールし、国別パック # 件を有効にしました}}",
+    "guide": "これらのルートは参考情報です。それぞれに必要な書類を示します。まだ保存はされていません。有効になるルールと国別パックは保存されます。"
+  },
+  "checklist": {
+    "title": "はじめに",
+    "progress": "{done}/{total} 完了",
+    "dismiss": "チェックリストを非表示",
+    "resume": "セットアップを完了する",
+    "first_quote": "最初の見積を送信",
+    "first_shipment": "最初の出荷を作成",
+    "first_document": "最初の書類を作成",
+    "invite_team": "チームを招待",
+    "showAgain": "ホームにはじめのチェックリストを表示",
+    "restored": "チェックリストをホームに再表示しました。"
+  },
+  "requiredCompany": "書類を発行する前に、会社情報の入力が必要です。",
+  "missing": {
+    "company": {
+      "legal_name": "会社の正式名称を入力してください。",
+      "address": "登記住所を入力してください。",
+      "country": "会社の国を選択してください。",
+      "currency": "基準通貨を選択してください。"
+    },
+    "registrations": "登録番号（税番号、輸出許可など）を1つ以上入力してください。",
+    "bank": "買主からの入金先となる銀行口座を追加してください。",
+    "team": "同僚を招待してください。",
+    "data_import": "取引先と製品を取り込むか、追加してください。",
+    "channels": "メールまたはWhatsAppのアカウントを接続してください。",
+    "trade_lanes": "貿易ルートに必要な書類ルールをインストールしてください。"
+  },
+  "onboardingImport": {
+    "title": "データを取り込む",
+    "entry": {
+      "title": "過去の書類を取り込む",
+      "body": "過去の請求書、パッキングリスト、Excelの一覧、またはTallyのエクスポートをアップロードしてください。取引先（買い手・仕入先）と製品の候補を提案しますので、確認してください。",
+      "open": "開始"
+    },
+    "list": {
+      "intro": "過去の書類をアップロードし、何かが追加される前に見つかった内容を確認してください。",
+      "start": "取り込みを開始",
+      "heading": "取り込み一覧",
+      "emptyTitle": "取り込みはまだありません",
+      "emptyBody": "過去の請求書や一覧、またはTallyのエクスポートをアップロードすると、買い手・仕入先・製品の候補を提案します",
+      "untitled": "{date}の取り込み",
+      "filesRead": "{total}件中{read}件のファイルを読み取り済み",
+      "toReview": "確認待ち{count}件",
+      "created": "{when}に開始",
+      "more": "さらに表示"
+    },
+    "status": {
+      "reading": "ファイルを読み取り中",
+      "open": "進行中",
+      "closed": "完了"
+    },
+    "noAccess": {
+      "title": "取り込みにアクセスできません",
+      "body": "マスターデータを編集できる人に依頼してください"
+    },
+    "tabs": {
+      "label": "取り込みのセクション",
+      "files": "ファイル",
+      "review": "確認"
+    },
+    "batch": {
+      "done": "すべての取り込み",
+      "finish": "この取り込みを完了",
+      "finished": "完了",
+      "finishedNote": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
+      "finishWait": "読み取りが終わると完了できます。",
+      "closeReading": "まだ読み取り中のファイルがあります。読み取りが終わってからこの取り込みを完了してください。",
+      "closeChanged": "この取り込みは、開いた後に変更されました。最新の状態を読み込みました。もう一度完了してください。",
+      "notFoundTitle": "この取り込みは存在しません",
+      "notFoundBody": "削除されたか、リンクが間違っている可能性があります。"
+    },
+    "ai": {
+      "off": "PDFとスキャンの読み取りは現在オフです。スプレッドシートとTallyのエクスポートは引き続き利用できます。PDFは手入力用に一覧表示されます。",
+      "reason": {
+        "ai_off_for_deployment": "AIによる読み取りは、EximFlowではまだオンになっていません。",
+        "feature_off_for_deployment": "過去の書類の読み取りは、EximFlowではまだオンになっていません。",
+        "ai_off_for_workspace": "このワークスペースではAIがオフです。",
+        "feature_off_for_workspace": "このワークスペースでは過去の書類の読み取りがオフです。",
+        "allowance_exhausted": "AIの読み取り枠を使い切りました。"
+      }
+    },
+    "upload": {
+      "title": "過去のファイルをここにドロップするか、ファイルを選択してください",
+      "hint": "PDF、画像、Excel、CSV、またはTally XMLのエクスポート。1回の取り込みにつき最大200ファイル。",
+      "progress": "{total}件中{sent}件のファイルをアップロード中",
+      "added": "{count, plural, other {#件のファイルを追加しました}}",
+      "skipped": "{name}は追加されませんでした：{reason}",
+      "notSent": "{count, plural, other {#件のファイルはアップロードされませんでした。}}",
+      "error": {
+        "onboarding_import_too_many_files": "1回の取り込みは最大{limit}ファイルです。",
+        "onboarding_import_closed": "この取り込みは完了しています。ファイルを追加するには新しい取り込みを開始してください。",
+        "no_files": "アップロードするファイルを1つ以上選択してください。",
+        "onboarding_import_too_many_files_in_request": "一度にアップロードできるのは最大{limit}ファイルです。"
+      }
+    },
+    "files": {
+      "heading": "ファイル",
+      "emptyTitle": "ファイルはまだありません",
+      "emptyBody": "過去の書類を上にドロップすると、読み取りを始めます。",
+      "pages": "{count, plural, other {#ページ}}"
+    },
+    "file": {
+      "status": {
+        "queued": "待機中",
+        "reading": "読み取り中…",
+        "read": "読み取り済み",
+        "readCount": "読み取り済み · {count, plural, other {#件の記録}}",
+        "needs_manual": "手入力",
+        "failed": "失敗"
+      },
+      "needsManualHint": "手入力で追加するか、スプレッドシートをアップロードしてください。",
+      "mapColumns": "列を対応付ける",
+      "openWizard": "取り込みウィザードを開く",
+      "open": "ファイルを開く",
+      "notKept": "このファイルは保存されていません",
+      "openNamed": "ファイル「{name}」を開く",
+      "mapColumnsNamed": "「{name}」の列を対応付ける",
+      "openWizardNamed": "「{name}」の取り込みウィザードを開く"
+    },
+    "reason": {
+      "ai_off": "PDFの読み取りはオフです。手入力で追加してください",
+      "budget_reached": "この取り込みの読み取り枠を使い切りました。残りは手入力で追加するか、新しい取り込みを開始してください",
+      "no_text": "このファイルにはテキストが見つかりませんでした",
+      "render_failed": "このファイルは読み取りのために開けませんでした",
+      "too_large": "このファイルは大きすぎて読み取れません",
+      "too_many_pages": "このファイルはページ数が多すぎて読み取れません",
+      "unsupported_type": "この種類のファイルは読み取れません。PDF、画像、Excel、CSV、またはTally XMLのエクスポートをアップロードしてください。",
+      "virus_found": "このファイルはウイルスチェックでブロックされ、保存されていません",
+      "empty": "このファイルは空です",
+      "spreadsheet_kind_unclear": "このスプレッドシートの内容を判別できませんでした。取り込みウィザードを開いて選択してください。",
+      "spreadsheet_unreadable": "このスプレッドシートは読み取れませんでした",
+      "tally_unreadable": "このTallyのエクスポートは読み取れませんでした",
+      "read_failed": "このファイルの読み取りに失敗しました。もう一度アップロードしてください。",
+      "not_supported_yet": "この種類のファイルの読み取りにはまだ対応していません",
+      "unknown": "このファイルは読み取れませんでした"
+    },
+    "review": {
+      "reading": "ファイルの読み取りが終わるたびに、新しいレコードがここに表示されます。",
+      "line": "{kind} 確認待ち{count}件",
+      "kind": {
+        "party": "取引先",
+        "product": "製品",
+        "company_registration": "登録番号",
+        "company_bank_account": "銀行口座",
+        "numbering_series": "採番"
+      },
+      "filter": {
+        "label": "絞り込み",
+        "status": "ステータス",
+        "errors": "エラーあり",
+        "duplicates": "重複の可能性"
+      },
+      "status": {
+        "proposed": "確認待ち",
+        "all": "すべて",
+        "created": "作成済み",
+        "linked": "リンク済み",
+        "rejected": "却下済み"
+      },
+      "kindsLabel": "レコードの種類",
+      "listLabel": "提案されたレコード",
+      "untitled": "名称なしのレコード",
+      "seen": "{count, plural, other {#件のファイルに出現}}",
+      "source": {
+        "tally": "Tallyのエクスポートから",
+        "rules": "書類のテキストから読み取り"
+      },
+      "errorsCount": "{count, plural, other {エラー#件}}",
+      "warningsCount": "{count, plural, other {警告#件}}",
+      "duplicate": "重複の可能性",
+      "alreadyHave": "EximFlowに登録済み: {label}",
+      "openRecord": "レコードを開く",
+      "emptyDone": "確認するものはもうありません",
+      "emptyReading": "まだ提案はありません。ファイルを読み取り中です",
+      "emptyFiltered": "この条件に一致するレコードはありません",
+      "loading": "提案されたレコードを読み込み中",
+      "action": {
+        "review": "確認",
+        "accept": "承認",
+        "reject": "却下",
+        "linkExisting": "既存にリンク",
+        "addNew": "新規として追加",
+        "save": "変更を保存",
+        "saved": "変更を保存しました"
+      },
+      "named": {
+        "review": "{name}を確認",
+        "accept": "{name}を承認",
+        "reject": "{name}を却下",
+        "link": "{name}を既存のレコードにリンク",
+        "addNew": "{name}を新規として追加",
+        "select": "{name}を選択"
+      },
+      "saveFirst": "先に変更を保存してください",
+      "edited": "編集済み",
+      "issue": {
+        "from_document_terms": "書類の条件から推定",
+        "sku_generated": "提案: SKUが見つからなかったため、自動で作成しました",
+        "hs_not_in_home_schedule": "このHSコードはお住まいの国の関税率表にありません",
+        "registration_invalid": "この登録番号は正しくないようです",
+        "registration_valid_to_required": "有効期限の日付を追加してください",
+        "required": "この項目は必須です"
+      },
+      "sheet": {
+        "details": "詳細",
+        "evidence": "情報の出どころ",
+        "noEvidence": "このレコードには引用が保存されていません。",
+        "evidencePage": "{file} · {page}ページ",
+        "openFile": "ファイルを開く",
+        "fixes": "承認する前に修正してください",
+        "masked": "お使いのロールでは非表示です"
+      },
+      "needs": {
+        "company_bank_account": "銀行口座の承認には経理の権限が必要です",
+        "company_registration": "登録番号の承認には設定の権限が必要です",
+        "numbering_series": "採番の承認には設定の権限が必要です"
+      },
+      "bulk": {
+        "label": "一括操作",
+        "selected": "{count, plural, other {#件を選択中}}",
+        "accept": "選択分を承認",
+        "reject": "選択分を却下",
+        "selectAll": "このページをすべて選択",
+        "clear": "選択を解除",
+        "limit": "一度に最大200件まで",
+        "summaryAccept": "作成{created}件 · リンク{linked}件 · 要修正{failed}件",
+        "summaryReject": "却下{rejected}件 · 要修正{failed}件"
+      },
+      "errors": {
+        "proposal_decided": "このレコードはすでに他の人が決定しました",
+        "onboarding_import_closed": "この取り込みは完了しています",
+        "field_unknown": "この項目はここでは設定できません",
+        "value_too_long": "2,000文字以内にしてください",
+        "proposal_invalid": "{count, plural, other {承認する前に#項目を修正してください}}",
+        "changed": "他の人が変更しました。再読み込みしてください",
+        "reload": "再読み込み",
+        "duplicate_not_found": "既存のレコードはもう利用できません。これを新規として追加するか、却下してください。"
+      },
+      "fields": {
+        "legal_name": "正式名称",
+        "display_name": "表示名",
+        "roles": "ロール",
+        "country": "国",
+        "tax_id": "税番号",
+        "email": "メール",
+        "website": "ウェブサイト",
+        "phone": "電話",
+        "whatsapp": "WhatsApp",
+        "contact_name": "担当者",
+        "address_line1": "住所1行目",
+        "address_line2": "住所2行目",
+        "city": "市区町村",
+        "region": "都道府県・地域",
+        "postal_code": "郵便番号",
+        "default_currency": "既定の通貨",
+        "payment_terms_days": "支払条件(日数)",
+        "default_incoterm": "既定のインコタームズ",
+        "default_incoterm_place": "インコタームズの場所",
+        "notes": "メモ",
+        "sku": "SKUコード",
+        "name": "名称",
+        "description": "説明",
+        "hs_code": "HSコード",
+        "unit": "単位",
+        "origin_country": "原産国",
+        "default_packing": "既定の梱包",
+        "net_weight_per_unit": "単位あたり正味重量",
+        "weight_unit": "重量の単位",
+        "type_code": "登録の種類",
+        "number": "番号",
+        "issuer": "発行元",
+        "valid_to": "有効期限",
+        "label": "口座ラベル",
+        "currency": "通貨",
+        "account_holder": "口座名義",
+        "bank_name": "銀行名",
+        "bank_address": "銀行の住所",
+        "account_number": "口座番号",
+        "iban": "IBAN",
+        "swift_bic": "SWIFT/BICコード",
+        "routing_code": "ルーティングコード",
+        "routing_type": "ルーティングコードの種類",
+        "ad_code": "ADコード",
+        "key": "採番",
+        "template": "番号の形式",
+        "reset": "リセット",
+        "next_value": "次の番号"
+      },
+      "alreadyHaveShort": "EximFlowに登録済み"
+    }
+  }
+}

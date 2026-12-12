@@ -41,6 +41,7 @@ import type {
   ShipmentDetail,
   ShipmentDocument,
   ShipmentDuplicateRequest,
+  ShipmentDuplicateResult,
   ShipmentException,
   ShipmentFromOrder,
   ShipmentGantt,
@@ -197,18 +198,18 @@ export interface ShipmentsApi {
   /** parse_reply: AI reads the forwarder's reply into the quote (needs_review until confirmed). */
   parseReply(quoteId: string, messageId: string): Promise<FreightQuote>;
 
-  /* ---- P1, not in openapi.json yet (MOCK) ---- */
-  /** MOCK: POST /shipments/{id}/split (SHP-17). */
+  /* ---- split, merge, duplicate, trips (SHP-17, 18, 22); share links below are not in openapi.json yet (MOCK) ---- */
+  /** split_shipment: POST /shipments/{id}/split (SHP-17); If-Match + Idempotency-Key. */
   split(id: string, body: ShipmentSplitRequest, opts: WriteOpts): Promise<ShipmentSplitResult>;
-  /** MOCK: POST /shipments/merge (SHP-17). */
+  /** merge_shipments: POST /shipments/merge (SHP-17); `into_version` is the target's version you last saw. */
   merge(body: ShipmentMergeRequest, opts?: WriteOpts): Promise<ShipmentMergeResult>;
-  /** MOCK: POST /shipments/{id}/duplicate (SHP-22). */
-  duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<Shipment>;
-  /** MOCK: GET /shipments/{id}/trips (SHP-18). */
+  /** duplicate_shipment: POST /shipments/{id}/duplicate (SHP-22); answers the new shipment and what was skipped. */
+  duplicate(id: string, body: ShipmentDuplicateRequest, opts?: WriteOpts): Promise<ShipmentDuplicateResult>;
+  /** GET /shipments/{id}/trips (SHP-18). */
   listTrips(id: string, opts?: ReadOpts): Promise<InlandTrip[]>;
-  /** MOCK: POST /shipments/{id}/trips. */
+  /** POST /shipments/{id}/trips. */
   createTrip(id: string, body: InlandTripCreate, opts?: WriteOpts): Promise<InlandTrip>;
-  /** MOCK: PATCH /shipments/{id}/trips/{trip_id}. */
+  /** PATCH /shipments/{id}/trips/{trip_id}. */
   updateTrip(id: string, tripId: string, body: InlandTripUpdate, opts: WriteOpts): Promise<InlandTrip>;
   /** MOCK: GET /share-links?subject_type=shipment&subject_id= (SHP-21). */
   listShareLinks(id: string, opts?: ReadOpts): Promise<ShareLink[]>;
@@ -216,7 +217,7 @@ export interface ShipmentsApi {
   createShareLink(body: ShareLinkCreate, opts?: WriteOpts): Promise<ShareLink>;
   /** MOCK: DELETE /share-links/{id}. */
   revokeShareLink(linkId: string): Promise<void>;
-  /** MOCK: GET /shipments/{id}/costs (SHP-03i: costed vs actual). */
+  /** get_shipment_costs (SHP-03i: costed vs actual). */
   costs(id: string, opts?: ReadOpts): Promise<ShipmentCosts>;
 
   /* ---- related reads: records other modules own, filtered by shipment ---- */

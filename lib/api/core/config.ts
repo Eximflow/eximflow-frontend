@@ -1,10 +1,12 @@
+import { isProductionDeploy } from "@/lib/deploy";
+
 export type ApiMode = "mock" | "http";
 
 /**
  * Legacy switch for domains that still have a mock adapter (see docs/frontend-patterns.md, "Mocks that remain").
  * Rewired domains (parties, shipments list, shared records, shell) always call the API and ignore it.
  */
-export const apiMode: ApiMode = process.env.NEXT_PUBLIC_API_MODE === "http" ? "http" : "mock";
+export const apiMode: ApiMode = isProductionDeploy || process.env.NEXT_PUBLIC_API_MODE === "http" ? "http" : "mock";
 
 /**
  * Base URL of the backend's `/api/v1`.
@@ -15,13 +17,18 @@ export const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || "/api/v1").replace
 
 let modeOverride: ApiMode | null = null;
 
-/** The mode new code reads (typed operations, stream, auth). Tests and the dev catalogue can override it. */
+/**
+ * The mode new code reads (typed operations, stream, auth). Tests and the dev catalogue can override it.
+ * A production build (NEXT_PUBLIC_DEPLOY_TARGET=production) is always `http` (#6: fail closed).
+ */
 export function getApiMode(): ApiMode {
+  if (isProductionDeploy) return "http";
   return modeOverride ?? apiMode;
 }
 
-/** Override the mode (tests, `(dev)` catalogue). `null` restores the env setting. */
+/** Override the mode (tests, `(dev)` catalogue). `null` restores the env setting. Ignored in a production build. */
 export function setApiMode(mode: ApiMode | null): void {
+  if (isProductionDeploy) return;
   modeOverride = mode;
 }
 

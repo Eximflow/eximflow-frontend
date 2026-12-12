@@ -1,0 +1,1 @@
+{ "doc": { "kind": "{kind, select, ci {Commercial invoice} pl {Packing list} other {Document}}", "date": "Issued {at, date, medium}" } }

@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "Batal",
+    "save": "Simpan perubahan",
+    "saving": "Sedang menyimpan…",
+    "saved": "Disimpan",
+    "edit": "Sunting",
+    "add": "Tambah",
+    "archive": "Arkib",
+    "restore": "Pulihkan",
+    "remove": "Buang",
+    "close": "Tutup",
+    "back": "Kembali",
+    "retry": "Cuba lagi",
+    "copy": "Salin",
+    "copied": "Disalin",
+    "notStated": "Tidak dinyatakan",
+    "comingSoon": "Akan datang",
+    "showArchived": "Tunjuk yang diarkibkan",
+    "default": "Lalai",
+    "makeDefault": "Jadikan lalai",
+    "readOnly": "Peranan anda boleh melihat ini tetapi tidak boleh menukarnya.",
+    "readOnlyNamed": "Hanya {who} boleh menukar ini.",
+    "archived": "Diarkibkan",
+    "active": "Aktif",
+    "you": "anda",
+    "open": "Buka",
+    "more": "Lagi",
+    "yes": "Ya",
+    "no": "Tidak",
+    "optional": "Pilihan",
+    "search": "Cari",
+    "discard": "Buang perubahan",
+    "done": "Selesai",
+    "archivedToast": "{name} diarkibkan",
+    "restoredToast": "{name} dipulihkan",
+    "savedToast": "Disimpan",
+    "createdToast": "{name} ditambah"
+  },
+  "groups": {
+    "company": "Syarikat",
+    "people": "Orang dan akses",
+    "documents": "Dokumen dan mesej",
+    "money": "Wang",
+    "rules": "Peraturan dan negara",
+    "data": "Data dan sambungan",
+    "account": "Akaun"
+  },
+  "sections": {
+    "company": {
+      "label": "Syarikat",
+      "description": "Nama sah, alamat, logo, penandatangan, mata wang, tahun kewangan, zon masa"
+    },
+    "registrations": {
+      "label": "Pendaftaran",
+      "description": "Nombor cukai dan perdagangan daripada pek negara anda, dengan peringatan tarikh luput"
+    },
+    "bank-accounts": {
+      "label": "Akaun bank",
+      "description": "Akaun yang menerima bayaran dan dicetak pada invois proforma dan invois"
+    },
+    "locations": {
+      "label": "Cawangan dan lokasi",
+      "description": "Pejabat, kilang dan gudang; nombor cukai bagi setiap tapak"
+    },
+    "entities": {
+      "label": "Entiti sah",
+      "description": "Syarikat yang kumpulan anda berdagang melalui: profil, penomboran, ringkasan kumpulan"
+    },
+    "users": {
+      "label": "Pengguna",
+      "description": "Jemput orang, tukar peranan dan had kelulusan, nyahaktifkan"
+    },
+    "roles": {
+      "label": "Peranan dan kebenaran",
+      "description": "Apa yang boleh dilihat dan dilakukan oleh setiap peranan"
+    },
+    "approval-limits": {
+      "label": "Had kelulusan",
+      "description": "Had mengikut peranan, had margin minimum, bayaran yang diluluskan oleh pemilik"
+    },
+    "numbering": {
+      "label": "Penomboran",
+      "description": "Siri rujukan bagi setiap dokumen dengan tetapan semula mengikut tahun kewangan"
+    },
+    "templates": {
+      "label": "Templat dokumen",
+      "description": "Kepala surat, susun atur dan teks mengikut jenis dokumen dan bahasa"
+    },
+    "message-templates": {
+      "label": "Templat mesej",
+      "description": "Teks e-mel dan WhatsApp dengan medan gabungan"
+    },
+    "lists": {
+      "label": "Terma pembayaran dan senarai",
+      "description": "Terma pembayaran, unit, jenis bungkusan, pelabuhan tersuai"
+    },
+    "fx-rates": {
+      "label": "Kadar pertukaran",
+      "description": "Kadar mengikut tarikh dan sumber; tambah atau import"
+    },
+    "country-packs": {
+      "label": "Pek negara",
+      "description": "Negara yang peraturannya anda gunakan dan parameter bertarikhnya"
+    },
+    "rule-packs": {
+      "label": "Pek peraturan",
+      "description": "Dokumen yang diperlukan oleh setiap laluan; versi; cadangan oleh AI"
+    },
+    "integrations": {
+      "label": "Integrasi",
+      "description": "E-mel, WhatsApp, Tally dan lain-lain"
+    },
+    "api-keys": {
+      "label": "Kunci API",
+      "description": "Kunci untuk sistem anda sendiri: skop, pertukaran dan log permintaan"
+    },
+    "webhooks": {
+      "label": "Webhook",
+      "description": "Hantar peristiwa ke sistem anda sendiri: langganan, rahsia tandatangan, penghantaran"
+    },
+    "data": {
+      "label": "Import dan eksport",
+      "description": "Bawa data masuk daripada Excel; import dan eksport yang lepas"
+    },
+    "audit": {
+      "label": "Log audit",
+      "description": "Setiap perubahan: siapa, bila, apa"
+    },
+    "security": {
+      "label": "Keselamatan",
+      "description": "Log masuk dua langkah, sesi, kaedah log masuk, rantau data"
+    },
+    "billing": {
+      "label": "Penggunaan dan kredit",
+      "description": "Kredit AI, penggunaan bulan ini dan permohonan"
+    },
+    "purchasing": {
+      "label": "Perolehan",
+      "description": "Toleransi padanan, amaran lebihan terima dan tarikh luput"
+    },
+    "holidays": {
+      "label": "Hari perniagaan dan cuti",
+      "description": "Cuti mengikut negara, tambahan dan buang anda sendiri, serta pengira hari perniagaan"
+    }
+  },
+  "home": {
+    "title": "Tetapan",
+    "meta": "Persediaan ruang kerja",
+    "rail": "Bahagian tetapan",
+    "intro": "Semua yang membentuk cara ruang kerja anda berfungsi: fakta syarikat, orang, dokumen, wang, peraturan perdagangan anda dan apa yang anda sambungkan.",
+    "search": "Cari tetapan",
+    "searchPlaceholder": "Cari tetapan — cuba “gstin” atau “jemput”",
+    "searchShortcut": "Cari tetapan",
+    "noMatch": "Tiada yang sepadan dengan “{q}”",
+    "noMatchBody": "Cuba perkataan lain, seperti nama nombor id, dokumen atau seseorang.",
+    "hints": {
+      "registrations": "{count, plural, one {# perlu perhatian} other {# perlu perhatian}}",
+      "integrationsAttention": "{count, plural, one {# perlu disambung semula} other {# perlu disambung semula}}",
+      "integrationsConnected": "{count} disambungkan"
+    },
+    "ai": {
+      "title": "Ciri AI",
+      "metaOn": "{count} daripada {total} dihidupkan",
+      "offBody": "AI dimatikan untuk ruang kerja ini. Setiap kerja masih berfungsi secara manual; hidupkan satu ciri untuk membenarkan AI membantu.",
+      "manual": "Secara manual:",
+      "toggle": "AI untuk {name}",
+      "turnedOn": "{name} dihidupkan",
+      "turnedOff": "{name} dimatikan. Cara manual kekal.",
+      "readOnly": "Pemilik dan pentadbir menghidupkan atau mematikan ciri AI."
+    }
+  },
+  "delete": {
+    "title": "Padam ruang kerja ini",
+    "description": "Semuanya dibuang selepas tempoh tangguh {days} hari. Anda boleh membatalkan sehingga itu.",
+    "point1": "Tiada apa dipadamkan selama {days} hari. Pemilik boleh membatalkan sehingga itu.",
+    "point2": "Selepas itu, rekod, fail dan mesej dibuang sepenuhnya.",
+    "point3": "Rekod yang undang-undang mewajibkan kami simpan (invois, jejak audit) disimpan selagi diperlukan sahaja, kemudian dibuang.",
+    "exportFirst": "Muat turun eksport penuh dahulu jika anda mungkin memerlukan data anda kelak.",
+    "typeName": "Taip nama ruang kerja, {name}, untuk mengesahkan",
+    "confirm": "Jadualkan pemadaman",
+    "scheduled": "Ruang kerja ini akan dipadamkan pada {date} ({count, plural, one {# hari} other {# hari}} lagi).",
+    "running": "Ruang kerja ini sedang dipadamkan.",
+    "cancel": "Batalkan pemadaman",
+    "cancelled": "Pemadaman dibatalkan. Ruang kerja anda kekal."
+  },
+  "company": {
+    "intro": "Fakta yang dicetak pada setiap dokumen: siapa anda, di mana anda didaftarkan, siapa yang menandatangani, dan cara wang serta masa dikira.",
+    "readOnly": "Pemilik dan pentadbir menukar butiran syarikat.",
+    "identity": "Identiti",
+    "identityMeta": "Nama pada dokumen dan cara anda berdagang",
+    "editIdentity": "Sunting identiti",
+    "address": "Alamat berdaftar",
+    "addressMeta": "Dicetak pada setiap dokumen",
+    "editAddress": "Sunting alamat berdaftar",
+    "draftElsewhere": "{fields}: tidak digunakan di sini. Buka “{where}” dan draf di sana.",
+    "money": "Wang dan masa",
+    "moneyMeta": "Mata wang asas, tahun kewangan, zon masa",
+    "editMoney": "Sunting wang dan masa",
+    "signatories": "Penandatangan",
+    "signatoriesMeta": "Orang yang menandatangani dokumen; lalai menandatangani melainkan anda pilih yang lain",
+    "editSignatories": "Sunting penandatangan",
+    "signatoriesHelp": "Tambah semua orang yang boleh menandatangani invois proforma, invois dan perisytiharan. Penandatangan lalai digunakan melainkan seseorang memilih yang lain.",
+    "noSignatories": "Belum ada penandatangan. Dokumen tidak dapat dikeluarkan sehingga seseorang dinamakan untuk menandatanganinya.",
+    "addSignatory": "Tambah penandatangan",
+    "saveSignatories": "Simpan penandatangan",
+    "defaultSignatory": "Penandatangan lalai",
+    "removeSignatory": "Buang {name}",
+    "thisSignatory": "penandatangan ini",
+    "designationPlaceholder": "Pengarah, Pengurus eksport…",
+    "notLinked": "Tidak dipautkan kepada pengguna",
+    "linkedTo": "pengguna {name}",
+    "hasSignature": "Tandatangan direkodkan",
+    "noSignature": "Tiada imej tandatangan",
+    "region": "Rantau data",
+    "regionMeta": "Tempat data anda disimpan. Hubungi kami untuk memindahkannya.",
+    "createdOn": "Ruang kerja dicipta",
+    "slug": "Alamat ruang kerja",
+    "fyValue": "{month} · tahun ini ialah {fy}",
+    "fields": {
+      "name": "Nama syarikat",
+      "legalName": "Nama sah",
+      "tradeName": "Nama perdagangan",
+      "tradeRoles": "Cara anda berdagang",
+      "country": "Negara",
+      "line1": "Alamat jalan",
+      "line2": "Alamat baris 2",
+      "city": "Bandar",
+      "region": "Negeri atau wilayah",
+      "postalCode": "Poskod",
+      "baseCurrency": "Mata wang asas",
+      "fyStart": "Tahun kewangan bermula pada",
+      "timezone": "Zon masa",
+      "locale": "Format nombor dan tarikh",
+      "signatoryName": "Nama",
+      "designation": "Jawatan",
+      "linkedMember": "Pengguna dipautkan"
+    },
+    "help": {
+      "name": "Nama yang orang gunakan untuk anda; dipaparkan dalam aplikasi dan e-mel.",
+      "legalName": "Tepat seperti yang didaftarkan; dicetak pada dokumen.",
+      "baseCurrency": "Laporan dan had kelulusan dalam mata wang ini.",
+      "fyStart": "Siri penomboran ditetapkan semula dan laporan dikumpulkan mengikut tahun ini.",
+      "locale": "Cara nombor dan tarikh kelihatan pada dokumen.",
+      "linkedMember": "Imej tandatangan mereka dicetak apabila mereka menandatangani."
+    },
+    "roles": {
+      "exporter": "Pengeksport",
+      "importer": "Pengimport",
+      "trader": "Pedagang"
+    },
+    "roleHelp": {
+      "exporter": "Anda menjual barangan ke luar negara.",
+      "importer": "Anda membeli barangan dari luar negara.",
+      "trader": "Anda membeli di luar negara dan menjual di luar negara tanpa barangan melalui negara anda."
+    },
+    "months": {
+      "january": "Januari",
+      "february": "Februari",
+      "march": "Mac",
+      "april": "April",
+      "may": "Mei",
+      "june": "Jun",
+      "july": "Julai",
+      "august": "Ogos",
+      "september": "September",
+      "october": "Oktober",
+      "november": "November",
+      "december": "Disember"
+    },
+    "errors": {
+      "required": "Masukkan {field}.",
+      "timezone": "{zone} bukan zon masa yang kami kenali. Pilih satu daripada senarai.",
+      "tradeRoles": "Pilih sekurang-kurangnya satu: pengeksport, pengimport atau pedagang.",
+      "signatoryFields": "Setiap penandatangan memerlukan nama dan jawatan.",
+      "signatoryDefault": "Tandakan tepat satu penandatangan sebagai lalai."
+    },
+    "gaps": {
+      "title": "Sebelum anda mengeluarkan dokumen",
+      "legal_name": "Tambah nama sah",
+      "registered_address": "Tambah alamat berdaftar",
+      "signatories": "Namakan penandatangan",
+      "logo": "Muat naik logo anda"
+    },
+    "confirmMoney": {
+      "title": "Tukar mata wang asas atau tahun kewangan?",
+      "body": "Nombor yang telah dikeluarkan mengekalkan label tahun kewangannya dan amaun mengekalkan mata wangnya. Laporan, had dan siri baharu mengikut tetapan baharu.",
+      "confirm": "Tukarkannya"
+    },
+    "brand": {
+      "title": "Logo dan kepala surat",
+      "meta": "Dicetak pada dokumen yang dijana",
+      "logo": "Logo",
+      "letterhead": "Kepala surat",
+      "logoAlt": "Logo syarikat",
+      "letterheadAlt": "Kepala surat syarikat",
+      "none": "Belum ada",
+      "upload": "Muat naik imej",
+      "replace": "Ganti imej",
+      "limit": "PNG atau JPEG, sehingga {kb} KB",
+      "tooLarge": "Imej itu lebih besar daripada {kb} KB.",
+      "wrongType": "Muat naik imej PNG atau JPEG.",
+      "logoSaved": "Logo dikemas kini",
+      "letterheadSaved": "Kepala surat dikemas kini"
+    }
+  },
+  "registrations": {
+    "intro": "Nombor cukai dan perdagangan yang dibawa oleh dokumen anda, daripada pek {country}. Nombor yang tamat tempoh mendapat peringatan 30 hari sebelumnya.",
+    "readOnly": "Pemilik dan pentadbir menambah dan menukar pendaftaran.",
+    "add": "Tambah pendaftaran",
+    "addConfirm": "Tambah pendaftaran",
+    "fillFromPack": "Isi daripada pek negara",
+    "editTitle": "Sunting {name}",
+    "count": "{count, plural, =0 {Tiada pendaftaran} one {# pendaftaran} other {# pendaftaran}}",
+    "attention": "{count, plural, one {# pendaftaran perlu perhatian} other {# pendaftaran perlu perhatian}}",
+    "renew": "Perbaharui",
+    "wholeCompany": "Seluruh syarikat",
+    "noExpiry": "Tiada tarikh luput",
+    "printToggle": "Cetak {name} pada dokumen",
+    "willPrint": "{name} dicetak pada dokumen",
+    "wontPrint": "{name} tidak lagi dicetak pada dokumen",
+    "col": {
+      "type": "Pendaftaran",
+      "number": "Nombor",
+      "scope": "Terpakai untuk",
+      "valid": "Sah",
+      "status": "Status",
+      "print": "Pada dokumen",
+      "entity": "Entiti sah"
+    },
+    "status": {
+      "active": "Aktif",
+      "not_yet_valid": "Belum sah",
+      "expired": "Tamat tempoh {days, plural, =0 {hari ini} one {# hari lalu} other {# hari lalu}}",
+      "expiring": "Tamat tempoh {days, plural, =0 {hari ini} one {dalam # hari} other {dalam # hari}}"
+    },
+    "fields": {
+      "country": "Dikeluarkan di",
+      "type": "Jenis",
+      "number": "Nombor",
+      "validFrom": "Sah dari",
+      "validTo": "Tamat tempoh pada",
+      "issuer": "Dikeluarkan oleh",
+      "scope": "Terpakai untuk",
+      "print": "Cetak pada invois proforma dan invois",
+      "notes": "Nota",
+      "entity": "Entiti sah"
+    },
+    "help": {
+      "country": "Biasanya negara asal anda; tambah yang lain untuk cawangan dan gudang di luar negara.",
+      "number": "Seperti yang tertera pada sijil. Ruang akan dibuang.",
+      "scope": "Pelabuhan, cawangan atau kumpulan produk, jika ia tidak meliputi seluruh syarikat.",
+      "print": "Dipaparkan dalam blok penjual pada dokumen perdagangan selagi sah.",
+      "entity": "Syarikat yang memiliki pendaftaran ini."
+    },
+    "placeholders": {
+      "issuer": "DGFT, IRS, FTA…",
+      "scope": "Mundra (INMUN1)"
+    },
+    "errors": {
+      "dates": "Tarikh tamat tempoh tidak boleh lebih awal daripada tarikh mula."
+    },
+    "chooseType": "Pilih jenis",
+    "loadingTypes": "Sedang memuatkan jenis pek…",
+    "archiveTitle": "Arkibkan {name}?",
+    "archiveConfirm": "Arkibkan pendaftaran",
+    "archiveBody": "Ia berhenti dicetak pada dokumen dan keluar daripada peringatan. Dokumen yang telah dikeluarkan tetap mengekalkannya.",
+    "packTitle": "Pendaftaran {country}",
+    "packBody": "Setiap ID yang diketahui oleh pek negara. Isi apa yang anda miliki; nombor baharu ditambah dan yang berubah dikemas kini.",
+    "packSave": "Simpan pendaftaran",
+    "empty": {
+      "title": "Belum ada pendaftaran",
+      "body": "Pek negara anda meminta ID seperti {names}. Tambahkannya supaya dokumen mencetaknya.",
+      "yourIds": "nombor cukai dan perdagangan anda"
+    },
+    "addRex": "Tambah nombor REX"
+  },
+  "bank": {
+    "intro": "Akaun tempat pembeli anda membayar. Setiap mata wang mempunyai satu akaun lalai, yang dicetak pada invois proforma dan invois dalam mata wang itu.",
+    "readOnly": "Kewangan dan pemilik menambah dan menukar akaun bank. Nombor penuh hanya ditunjukkan kepada peranan yang dibenarkan melihatnya.",
+    "add": "Tambah akaun bank",
+    "addConfirm": "Tambah akaun",
+    "editTitle": "Sunting {name}",
+    "currencyMeta": "{count, plural, one {# akaun} other {# akaun}}",
+    "noDefault": "Tiada akaun lalai untuk {currencies}. Dokumen dalam mata wang ini tidak akan menunjukkan butiran bank sehingga anda memilih satu.",
+    "nowDefault": "{name} kini akaun {currency} lalai",
+    "makeDefault": "Jadikan lalai untuk {currency}",
+    "actionsFor": "Tindakan untuk {name}",
+    "showNumber": "Tunjuk nombor penuh",
+    "hideNumber": "Sembunyikan nombor",
+    "maskedHint": "Disembunyikan untuk peranan anda",
+    "printsOn": "Dicetak pada invois proforma dan invois {currency}",
+    "archiveTitle": "Arkibkan {name}?",
+    "archiveConfirm": "Arkibkan akaun",
+    "archiveBody": "Ia tidak akan ditawarkan pada dokumen baharu. Dokumen yang telah dikeluarkan tetap mengekalkannya.",
+    "archiveDefault": "Ini akaun {currency} lalai. Dokumen dalam {currency} tidak akan menunjukkan butiran bank sehingga anda memilih lalai yang lain.",
+    "empty": {
+      "title": "Belum ada akaun bank",
+      "body": "Tambah akaun tempat pembeli membayar. Akaun pertama dalam sesuatu mata wang menjadi lalainya."
+    },
+    "kinds": {
+      "current": "Semasa",
+      "savings": "Simpanan",
+      "foreign_currency": "Mata wang asing",
+      "eefc": "EEFC (India)",
+      "other": "Lain-lain"
+    },
+    "sections": {
+      "more": "Alamat bank dan bank perantara"
+    },
+    "fields": {
+      "label": "Nama akaun",
+      "country": "Negara bank",
+      "currency": "Mata wang",
+      "bankName": "Bank",
+      "holder": "Pemegang akaun",
+      "iban": "IBAN",
+      "accountNumber": "Nombor akaun",
+      "swift": "SWIFT / BIC",
+      "routing": "Kod penghalaan",
+      "adCode": "Kod AD",
+      "kind": "Jenis akaun",
+      "bankAddress": "Alamat bank",
+      "intermediaryBank": "Bank perantara",
+      "intermediarySwift": "SWIFT perantara",
+      "isDefault": "Akaun lalai untuk mata wang ini",
+      "bankParty": "Bank (untuk menjejak notis pembayaran)",
+      "bankPartyShort": "Bank untuk notis pembayaran"
+    },
+    "placeholders": {
+      "label": "Kutipan USD – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "Hanya anda yang melihat nama ini.",
+      "holder": "Tepat seperti yang dimiliki oleh bank; bank pembeli memadankannya.",
+      "iban": "Disemak semasa anda menaip (negara, panjang, digit semak).",
+      "swift": "8 atau 11 aksara; mesti sepadan dengan negara bank.",
+      "routing": "IFSC di India, ABA di Amerika Syarikat, sort code di United Kingdom.",
+      "adCode": "Kod pedagang diberi kuasa yang diberikan oleh bank anda untuk kastam.",
+      "isDefault": "Akaun pertama dalam sesuatu mata wang menjadi lalainya secara automatik.",
+      "bankParty": "EximFlow menggunakan kenalan ini untuk meminta notis pembayaran daripada bank apabila bayaran eksport tiba tanpa notis."
+    },
+    "errors": {
+      "bankParty": "Pilih rakan niaga yang mempunyai peranan Bank."
+    }
+  },
+  "roleNames": {
+    "owner": "Pemilik",
+    "admin": "Pentadbir",
+    "sales": "Jualan",
+    "operations": "Operasi",
+    "purchasing": "Perolehan",
+    "finance": "Kewangan",
+    "viewer": "Pemerhati"
+  },
+  "roleDescriptions": {
+    "owner": "Semua perkara, termasuk bil, eksport ruang kerja dan pemadaman.",
+    "admin": "Menguruskan ruang kerja: tetapan, pengguna, automasi. Tidak memindahkan wang atau melihat nombor bank penuh.",
+    "sales": "Pertanyaan, sebut harga, pesanan jualan dan dokumen yang berkaitan dengannya.",
+    "operations": "Penghantaran, tempahan, dokumen dan kastam.",
+    "purchasing": "Pembekal, pesanan belian dan butiran bank pembekal (disahkan oleh kewangan).",
+    "finance": "Invois, pembayaran, akaun bank, kelulusan wang dan semakan butiran bank.",
+    "viewer": "Membaca apa yang ditunjukkan kepadanya; tidak mengubah apa-apa."
+  },
+  "perm": {
+    "tenant_read": "Lihat ruang kerja",
+    "tenant_manage": "Urus ruang kerja",
+    "members_manage": "Jemput dan urus pengguna",
+    "audit_read": "Baca log audit",
+    "master_read": "Lihat rakan niaga dan produk",
+    "master_write": "Tukar rakan niaga dan produk",
+    "trade_read": "Lihat pesanan dan penghantaran",
+    "trade_write": "Tukar pesanan dan penghantaran",
+    "documents_write": "Cipta dan tukar dokumen",
+    "approvals_decide": "Luluskan atau tolak tindakan",
+    "automations_manage": "Konfigurasi automasi",
+    "finance_read": "Lihat invois, pembayaran dan kos",
+    "finance_write": "Rekodkan pembayaran dan tukar tetapan wang",
+    "integrations_manage": "Sambungkan e-mel, WhatsApp dan perkhidmatan lain",
+    "settings_manage": "Tukar tetapan syarikat",
+    "workspace_data": "Eksport atau padam ruang kerja",
+    "bank_reveal": "Lihat nombor akaun bank penuh",
+    "bank_write": "Tambah dan tukar akaun bank rakan niaga",
+    "bank_verify": "Sahkan akaun bank rakan niaga",
+    "records_archived": "Lihat dan pulihkan rekod yang diarkibkan",
+    "documents_finalize": "Muktamadkan dokumen"
+  },
+  "permGroups": {
+    "workspace": "Ruang kerja",
+    "records": "Rekod",
+    "documents": "Dokumen",
+    "money": "Wang dan bank",
+    "ai": "Kelulusan dan automasi"
+  },
+  "users": {
+    "intro": "Semua orang dalam ruang kerja ini dan apa yang dibenarkan oleh peranan mereka. AI tidak pernah mendapat akses lebih daripada orang yang dibantunya.",
+    "readOnly": "Pemilik dan pentadbir menjemput orang dan menukar peranan.",
+    "invite": "Jemput orang",
+    "inviteTitle": "Jemput orang",
+    "inviteBody": "Mereka akan menerima e-mel dengan pautan yang sah selama 7 hari.",
+    "tabs": {
+      "label": "Tunjuk",
+      "members": "Ahli",
+      "invitations": "Jemputan"
+    },
+    "search": "Cari orang",
+    "searchPlaceholder": "Nama, e-mel atau peranan",
+    "count": "{count, plural, one {# ahli aktif} other {# ahli aktif}}",
+    "noMatch": "Tiada seorang pun yang sepadan dengan carian ini.",
+    "col": {
+      "person": "Orang",
+      "role": "Peranan",
+      "limit": "Had kelulusan",
+      "status": "Status",
+      "email": "E-mel",
+      "sent": "Dihantar",
+      "expires": "Tamat tempoh"
+    },
+    "status": {
+      "active": "Aktif",
+      "invited": "Dijemput",
+      "disabled": "Dinyahaktifkan"
+    },
+    "invitationStatus": {
+      "pending": "Sedang menghantar…",
+      "sent": "Menunggu penerimaan",
+      "accepted": "Diterima",
+      "revoked": "Dibatalkan",
+      "expired": "Tamat tempoh",
+      "failed": "Tidak dapat dihantar"
+    },
+    "roleFor": "Peranan untuk {name}",
+    "noLimit": "Tiada had (pemilik)",
+    "limitNone": "Belum ditetapkan",
+    "fromRole": "daripada peranan",
+    "personal": "peribadi",
+    "setLimit": "Tetapkan had kelulusan",
+    "limitTitle": "Had kelulusan untuk {name}",
+    "limitAmount": "Had",
+    "limitCurrency": "Mata wang",
+    "limitHelp": "Biarkan kosong untuk menggunakan had peranan {role}.",
+    "deactivate": "Nyahaktifkan",
+    "reactivate": "Aktifkan semula",
+    "deactivated": "{name} tidak lagi boleh log masuk",
+    "reactivated": "{name} boleh log masuk semula",
+    "remove": "Buang daripada ruang kerja",
+    "removeTitle": "Buang {name}?",
+    "removeConfirm": "Buang",
+    "removeBody": "Mereka kehilangan akses serta-merta. Kerja lalu mereka kekal, dengan nama mereka padanya.",
+    "removed": "{name} dibuang",
+    "changeRoleTitle": "Jadikan {name} {role}?",
+    "changeRoleConfirm": "Jadikan {role}",
+    "roleChanged": "{name} kini {role}",
+    "gains": "Mendapat",
+    "loses": "Kehilangan",
+    "nothing": "Tiada apa",
+    "refusals": {
+      "lastOwner": "Ruang kerja memerlukan sekurang-kurangnya seorang pemilik. Jadikan orang lain pemilik dahulu.",
+      "ownerOnly": "Hanya pemilik boleh menjadikan atau menukar pemilik."
+    },
+    "resend": "Hantar semula",
+    "resent": "Jemputan dihantar semula kepada {email}",
+    "revoke": "Batalkan jemputan",
+    "revoked": "Jemputan kepada {email} dibatalkan",
+    "noInvitations": "Belum ada jemputan",
+    "emails": "Alamat e-mel",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "Asingkan dengan koma, ruang atau baris baharu.",
+    "roleLabel": "Peranan",
+    "parse": {
+      "valid": "{count, plural, one {# alamat baharu} other {# alamat baharu}} akan dijemput",
+      "invalid": "Bukan alamat e-mel: {list}",
+      "members": "Sudah menjadi ahli: {list}",
+      "invited": "Sudah dijemput: {list}"
+    },
+    "sendN": "{count, plural, one {Hantar # jemputan} other {Hantar # jemputan}}",
+    "sendNone": "Hantar jemputan",
+    "sentCount": "{count, plural, one {# jemputan dihantar} other {# jemputan dihantar}}"
+  },
+  "roles": {
+    "intro": "Peranan menentukan apa yang boleh dilihat, diubah dan diluluskan oleh setiap orang. Pelayan menguatkuasakan setiap satu; AI bertindak dengan kebenaran orang yang dibantunya.",
+    "newRole": "Peranan tersuai baharu",
+    "create": "Cipta peranan",
+    "editTitle": "Sunting {name}",
+    "members": "{count, plural, =0 {Tiada seorang pun} one {# orang} other {# orang}}",
+    "seesBank": "Melihat nombor bank penuh",
+    "matrixTitle": "Apa yang boleh dilakukan oleh setiap peranan",
+    "matrixMeta": "Peraturan yang sama seperti pelayan",
+    "permission": "Kebenaran",
+    "yes": "Dibenarkan",
+    "no": "Tidak dibenarkan",
+    "customTitle": "Peranan tersuai",
+    "customMeta": "Pilih kebenaran dan sembunyikan medan sensitif. Tiada seorang pun boleh memberi peranan lebih daripada yang dimilikinya.",
+    "customEmpty": "Belum ada peranan tersuai. Tujuh peranan di atas memadai untuk kebanyakan pasukan.",
+    "hides": "Menyembunyikan {what}",
+    "permCount": "{count} kebenaran",
+    "drawerBody": "Orang yang memegang peranan tersuai bertindak dengan kebenaran tepat yang anda tandakan. Peranan tetap mereka masih menetapkan had kelulusan mereka.",
+    "fields": {
+      "name": "Nama peranan",
+      "description": "Tujuannya",
+      "basedOn": "Mula daripada",
+      "permissions": "Kebenaran",
+      "hidden": "Sembunyikan daripada peranan ini"
+    },
+    "placeholders": {
+      "name": "Penyelaras logistik"
+    },
+    "help": {
+      "basedOn": "Memilih kebenaran permulaan; tukar di bawah.",
+      "ownerOnly": "Mengeksport atau memadam ruang kerja kekal dengan pemilik.",
+      "notYours": "Anda hanya boleh memberi kebenaran yang anda sendiri miliki."
+    },
+    "hidden": {
+      "cost": "kos pembekal",
+      "margin": "margin",
+      "supplier": "nama pembekal",
+      "bank": "butiran bank",
+      "costs": "kos pembekal",
+      "margins": "margin",
+      "supplier_identity": "nama pembekal",
+      "bank_details": "butiran bank"
+    },
+    "hiddenHelp": {
+      "cost": "Harga belian dan kos mendarat dipaparkan sebagai tersembunyi.",
+      "margin": "Angka margin dan untung dipaparkan sebagai tersembunyi.",
+      "supplier": "Nama pembekal dipaparkan sebagai tersembunyi.",
+      "bank": "Nombor bank penuh kekal disembunyikan.",
+      "costs": "Harga belian dan kos mendarat dipaparkan sebagai tersembunyi.",
+      "margins": "Angka margin dan untung dipaparkan sebagai tersembunyi.",
+      "supplier_identity": "Nama pembekal digantikan dengan kod.",
+      "bank_details": "Nombor bank kekal disembunyikan."
+    },
+    "errors": {
+      "name": "Berikan peranan itu satu nama.",
+      "nameLong": "Pastikan nama tidak melebihi {max} aksara.",
+      "descriptionLong": "Pastikan penerangan tidak melebihi {max} aksara."
+    },
+    "archiveTitle": "Arkibkan {name}?",
+    "archiveConfirm": "Arkibkan peranan",
+    "archiveBody": "Tiada seorang pun memegang peranan ini. Ia boleh dipulihkan kemudian.",
+    "archiveInUse": "{count, plural, one {# orang memegang} other {# orang memegang}} peranan ini. Pindahkan mereka ke peranan lain dahulu.",
+    "fixedTitle": "Peranan tetap",
+    "fixedReadOnly": "Peranan tetap disediakan bersama EximFlow dan tidak boleh diubah. Buat peranan tersuai untuk menyesuaikan satu.",
+    "kind": {
+      "fixed": "Tetap",
+      "custom": "Tersuai"
+    },
+    "hidesSome": "Menyembunyikan {what} di sesetengah tempat",
+    "wider": "Mempunyai akses yang anda tidak miliki, jadi hanya seseorang dengan akses itu boleh mengubahnya.",
+    "permGroupOther": "Saringan dan lain-lain",
+    "fieldClass": {
+      "cost": "Sembunyikan kos pembekal",
+      "margin": "Sembunyikan margin",
+      "supplier": "Sembunyikan nama pembekal",
+      "bank": "Sembunyikan butiran bank penuh"
+    },
+    "hiddenYours": "Turut disembunyikan daripada anda, jadi ia kekal tersembunyi pada peranan yang anda buat.",
+    "hiddenOnly": "Sembunyikan hanya pada sesetengah rekod",
+    "hiddenSome": "{count, plural, one {Disembunyikan pada # jenis rekod} other {Disembunyikan pada # jenis rekod}}",
+    "resource": {
+      "quotation": "Sebut harga",
+      "sales_order": "Pesanan jualan",
+      "purchase_order": "Pesanan belian",
+      "cost_sheet": "Helaian kos",
+      "freight": "Sebut harga tambang dan kos pendaratan",
+      "customs_job": "Kerja ejen kastam",
+      "document": "Dokumen",
+      "approval": "Kelulusan",
+      "bank_account": "Akaun bank",
+      "vendor_bill": "Bil pembekal",
+      "outgoing_payment": "Pembayaran kepada pembekal",
+      "stock": "Lot dan penerimaan barang",
+      "sample": "Permintaan sampel",
+      "product_supplier": "Pembekal diluluskan bagi produk"
+    },
+    "archiveBlocked": "{count, plural, one {# orang masih memegang} other {# orang masih memegang}} peranan ini.",
+    "pickerFixed": "Peranan tetap",
+    "pickerCustom": "Peranan tersuai",
+    "basedOn": "Berdasarkan {role}"
+  },
+  "limits": {
+    "intro": "Setakat mana setiap peranan boleh membuat komitmen sendiri. Melebihi had, kerja diserahkan kepada seseorang yang boleh meluluskannya. Had peribadi seseorang menggantikan had peranannya.",
+    "readOnly": "Hanya pemilik (tetapan dan kewangan bersama) menukar had kelulusan.",
+    "byRole": "Had mengikut peranan",
+    "byRoleMeta": "Sebut harga, pesanan dan pesanan belian sehingga nilai ini tidak memerlukan sesiapa lain",
+    "ownerNoLimit": "Tiada had: pemilik meluluskan apa-apa",
+    "limitFor": "Had untuk {role}",
+    "currencyFor": "Mata wang untuk {role}",
+    "noneSet": "Tiada had ditetapkan",
+    "marginTitle": "Margin minimum",
+    "marginBody": "Sebut harga di bawah margin ini memerlukan kelulusan pemilik, siapa pun yang menghantarnya.",
+    "marginFloor": "Margin terendah tanpa kelulusan",
+    "noFloor": "Tiada minimum",
+    "thresholdTitle": "Pembayaran yang diluluskan oleh pemilik",
+    "thresholdBody": "Pembayaran keluar pada amaun ini atau lebih sentiasa memerlukan pemilik.",
+    "thresholdAmount": "Dari",
+    "thresholdCurrency": "Mata wang",
+    "noThreshold": "Tiada ambang",
+    "save": "Simpan had",
+    "saved": "Had kelulusan disimpan",
+    "updated": "Kali terakhir diubah {when}",
+    "conflictTitle": "Seseorang lain telah menukar had ini",
+    "conflictBody": "Perubahan anda tidak disimpan. Muat had terkini, kemudian buat perubahan anda semula.",
+    "loadLatest": "Muat yang terkini",
+    "try": {
+      "title": "Cuba",
+      "body": "Semak siapa yang boleh meluluskan apa, dengan had di atas (sama ada disimpan atau tidak).",
+      "who": "Orang",
+      "amount": "Nilai ({currency})",
+      "kind": "Apa",
+      "commitment": "Sebut harga atau pesanan",
+      "payment": "Pembayaran keluar",
+      "yes": "{name} boleh meluluskan ini sendiri.",
+      "no": "{name} memerlukan kelulusan: {reason}",
+      "over_limit": "ia melebihi had mereka.",
+      "owner_threshold": "pembayaran sebesar ini memerlukan pemilik.",
+      "currency_mismatch": "had mereka dalam mata wang lain.",
+      "no_limit": "tiada had ditetapkan untuk mereka atau peranan mereka."
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "Penghantaran eksport",
+      "import_shipment": "Penghantaran import",
+      "rfq": "Pertanyaan",
+      "quotation": "Sebut harga",
+      "proforma": "Invois proforma",
+      "sales_order": "Pesanan jualan",
+      "purchase_order": "Pesanan belian",
+      "invoice": "Invois komersial",
+      "credit_note": "Nota kredit",
+      "debit_note": "Nota debit",
+      "packing_list": "Senarai pembungkusan",
+      "shipping_instructions": "Arahan penghantaran",
+      "vgm_declaration": "Perisytiharan VGM",
+      "coo_application": "Permohonan sijil asal",
+      "dg_declaration": "Perisytiharan barang berbahaya",
+      "insurance_declaration": "Perisytiharan insurans",
+      "lc_presentation": "Penyerahan L/C",
+      "bill_of_exchange": "Bil pertukaran",
+      "bank_submission": "Penyerahan bank",
+      "price_list": "Senarai harga"
+    },
+    "intro": "Cara rujukan dibina untuk setiap dokumen. Nombor tidak pernah berulang; siri boleh bermula semula setiap tahun takwim atau tahun kewangan.",
+    "readOnly": "Pemilik dan pentadbir menukar penomboran.",
+    "col": {
+      "document": "Dokumen",
+      "template": "Templat",
+      "reset": "Bermula semula",
+      "next": "Nombor seterusnya"
+    },
+    "reset": {
+      "never": "Tidak pernah",
+      "calendar_year": "Setiap tahun takwim",
+      "fiscal_year": "Setiap tahun kewangan"
+    },
+    "edit": "Sunting siri",
+    "editTitle": "Penomboran {name}",
+    "drawerBody": "Tukar corak untuk nombor baharu. Nombor yang telah dikeluarkan kekal seperti sediakala.",
+    "fields": {
+      "template": "Templat",
+      "reset": "Mulakan semula kiraan",
+      "next": "Nombor seterusnya dalam kiraan"
+    },
+    "help": {
+      "template": "Teks dengan pemegang tempat. Tepat satu '{seq:N}', dengan N ialah bilangan digit.",
+      "reset": "Kiraan kembali kepada 1 apabila tempoh berubah.",
+      "next": "Biasanya biarkan ini. Naikkan untuk meneruskan daripada nombor yang dikeluarkan dalam sistem lain."
+    },
+    "insertToken": "Masukkan pemegang tempat",
+    "tokens": {
+      "seq": "Nombor berjalan dengan 4 digit",
+      "fy": "Tahun kewangan, ringkas (26-27)",
+      "fyyyy": "Tahun kewangan, penuh (2026-27)",
+      "yyyy": "Tahun takwim (2026)",
+      "yy": "Tahun takwim, ringkas (26)"
+    },
+    "lowers": "Nombor {from} hingga {to} mungkin telah digunakan. Menurunkan pembilang boleh mencipta rujukan berganda.",
+    "overflow": "Kiraan mempunyai lebih banyak digit daripada yang dibenarkan oleh templat. Nombor masih berfungsi tetapi tidak akan sejajar; pertimbangkan '{seq:N}' yang lebih lebar.",
+    "preview": "Pratonton",
+    "sampleNext": "seterusnya",
+    "sampleAfter": "selepas itu",
+    "sampleNewPeriod": "pertama bagi tempoh seterusnya",
+    "fixTemplate": "Betulkan templat untuk melihat pratonton.",
+    "save": "Simpan siri",
+    "saved": "Penomboran disimpan",
+    "conflict": "Seseorang lain telah menukar siri ini. Tutup dan buka semula untuk melihat perubahan mereka."
+  },
+  "lists": {
+    "intro": "Senarai yang dipilih oleh dokumen anda. Terma pembayaran dicetak pada sebut harga, invois proforma dan invois. Unit, jenis bungkusan dan tempat menambah entri anda sendiri pada senarai standard.",
+    "readOnly": "Pemilik, pentadbir dan kewangan menukar terma pembayaran.",
+    "tabs": {
+      "label": "Senarai",
+      "terms": "Terma pembayaran",
+      "units": "Unit",
+      "packages": "Jenis bungkusan",
+      "ports": "Pelabuhan dan tempat"
+    },
+    "col": {
+      "name": "Nama",
+      "wording": "Dicetak sebagai",
+      "advance": "Bayaran pendahuluan",
+      "credit": "Kredit"
+    },
+    "days": "{count, plural, one {# hari} other {# hari}}",
+    "presets": "Terma pembayaran lazim",
+    "addCommon": "Tambah terma lazim",
+    "newTerm": "Terma pembayaran baharu",
+    "create": "Cipta terma pembayaran",
+    "editTitle": "Sunting {name}",
+    "drawerBody": "Pecahkan pembayaran kepada bahagian yang berjumlah 100%. Rakan niaga menggunakan satu terma sebagai lalai mereka; dokumen menyalinnya.",
+    "fields": {
+      "name": "Nama",
+      "parts": "Bahagian",
+      "kind": "Cara",
+      "percent": "%",
+      "days": "Hari",
+      "from": "Dikira dari",
+      "milestone": "Bila",
+      "wording": "Teks pada dokumen"
+    },
+    "placeholders": {
+      "name": "30% bayaran pendahuluan, baki terhadap salinan B/L",
+      "milestone": "terhadap salinan B/L"
+    },
+    "help": {
+      "wording": "Biarkan kosong untuk mencetak teks yang dibina daripada bahagian-bahagian."
+    },
+    "allocated": "100% diperuntukkan",
+    "left": "{pct}% lagi untuk diperuntukkan",
+    "addPart": "Tambah bahagian",
+    "removePart": "Buang bahagian {n}",
+    "kinds": {
+      "advance": "Bayaran pendahuluan",
+      "lc_sight": "L/C atas unjuk",
+      "lc_usance": "L/C bertempoh",
+      "dp": "Dokumen terhadap bayaran (D/P)",
+      "da": "Dokumen terhadap penerimaan (D/A)",
+      "open_account": "Akaun terbuka",
+      "milestone": "Peringkat"
+    },
+    "triggers": {
+      "order": "Pesanan",
+      "bl_date": "Tarikh B/L",
+      "invoice_date": "Tarikh invois",
+      "sight": "Penglihatan",
+      "arrival": "Ketibaan",
+      "delivery": "Penghantaran"
+    },
+    "problems": {
+      "percent": "Setiap bahagian memerlukan peratusan antara 0 dan 100.",
+      "days_required": "L/C tempoh, D/A dan akaun terbuka memerlukan bilangan hari.",
+      "days_not_allowed": "L/C penglihatan dan D/P dibayar semasa penyerahan: buang hari.",
+      "label_required": "Terangkan setiap peringkat.",
+      "total": "Bahagian mesti berjumlah 100%.",
+      "empty": "Tambah sekurang-kurangnya satu bahagian."
+    },
+    "errors": {
+      "name": "Berikan terma itu satu nama."
+    },
+    "example": "Bagi pesanan {amount} {currency}",
+    "usedNote": "Perubahan digunakan pada dokumen baharu; yang telah dikeluarkan kekal dengan terma mereka",
+    "archiveTitle": "Arkibkan {name}?",
+    "archiveConfirm": "Arkibkan terma",
+    "archiveBody": "Ia tidak akan ditawarkan pada dokumen baharu. Dokumen yang telah dikeluarkan tetap mengekalkannya.",
+    "inUse": "Rakan niaga menggunakan terma ini sebagai lalai mereka. Tukar lalai mereka dahulu:",
+    "empty": {
+      "title": "Belum ada terma pembayaran",
+      "body": "Mula daripada terma lazim seperti 30% bayaran pendahuluan atau L/C penglihatan."
+    },
+    "master": {
+      "readOnly": "Pemilik dan pentadbir menambah pada senarai ini.",
+      "searchOwn": "Cari entri anda",
+      "searchOwnPlaceholder": "Cari kod atau nama",
+      "standardTitle": "Senarai standard",
+      "allKinds": "Semua jenis",
+      "showingOf": "Menunjukkan {shown} daripada {total}",
+      "matches": "{count, plural, =0 {Tiada padanan} one {# padanan} other {# padanan}}",
+      "noMatch": "Tiada yang sepadan",
+      "noMatchBody": "Cuba kod atau nama lain.",
+      "noMatchStandard": "Cuba kod atau nama lain, atau tambah entri anda sendiri di atas.",
+      "base": "Unit asas",
+      "restore": "Pulihkan",
+      "restored": "{code} dipulihkan",
+      "editTitle": "Sunting {code}",
+      "archiveTitle": "Arkibkan {code} · {name}?",
+      "archiveConfirm": "Arkibkan entri",
+      "archiveBody": "Ia tidak akan ditawarkan dalam pemilih. Rekod yang telah menggunakannya tetap mengekalkannya.",
+      "inUse": "Rekod masih menggunakan entri ini. Tukarkannya dahulu:",
+      "chooseBase": "Pilih unit",
+      "chooseKindFirst": "Pilih apa yang diukurnya dahulu",
+      "col": {
+        "code": "Kod",
+        "name": "Nama",
+        "measures": "Mengukur",
+        "equals": "Bersamaan",
+        "symbol": "Simbol",
+        "factor": "Kepada unit asas",
+        "size": "Saiz luar",
+        "volume": "Isi padu",
+        "tare": "Berat kosong",
+        "placeKind": "Jenis",
+        "region": "Rantau",
+        "via": "Dihantar melalui",
+        "functions": "Mengendalikan"
+      },
+      "fields": {
+        "code": "Kod",
+        "name": "Nama",
+        "unitKind": "Mengukur",
+        "symbol": "Simbol",
+        "base": "Ditukar kepada",
+        "factor": "Berapa banyak unit asas",
+        "length": "Panjang",
+        "width": "Lebar",
+        "height": "Tinggi",
+        "tare": "Berat kosong",
+        "placeKind": "Jenis tempat",
+        "country": "Negara",
+        "subdivision": "Negeri atau wilayah",
+        "via": "Dihantar melalui pelabuhan",
+        "notes": "Nota"
+      },
+      "sections": {
+        "size": "Saiz dan berat"
+      },
+      "help": {
+        "factor": "1 unit ini bersamaan dengan sekian banyak unit asas, contohnya 25 bagi beg 25 kg.",
+        "tare": "Digunakan untuk mengira berat kasar pada senarai pembungkusan.",
+        "via": "Pelabuhan UN/LOCODE yang disalurkan oleh tempat ini. Dokumen mencetaknya sebagai pelabuhan pemuatan."
+      },
+      "unitKinds": {
+        "weight": "Berat",
+        "volume": "Isi padu",
+        "length": "Panjang",
+        "area": "Luas",
+        "count": "Bilangan",
+        "packaging": "Pembungkusan"
+      },
+      "placeKinds": {
+        "icd": "Depoh kontena pedalaman",
+        "cfs": "Stesen kargo kontena",
+        "terminal": "Terminal atau jeti persendirian",
+        "warehouse": "Gudang berlesen",
+        "border": "Pos sempadan darat"
+      },
+      "portFunctions": {
+        "seaport": "Pelabuhan laut",
+        "rail": "Kereta api",
+        "road": "Jalan raya",
+        "airport": "Lapangan terbang",
+        "icd": "Depoh pedalaman"
+      },
+      "problems": {
+        "code_required": "Masukkan kod.",
+        "code_format": "Gunakan 2 hingga 6 huruf besar atau digit.",
+        "port_code_format": "Gunakan lima aksara: kod negara dan tiga huruf atau digit 2–9.",
+        "port_code_country": "Kod bermula dengan kod negara tempat itu.",
+        "code_standard": "Kod itu sudah ada dalam senarai standard. Pilih daripadanya, atau pilih kod lain.",
+        "name_required": "Berikan nama.",
+        "unit_kind_required": "Pilih apa yang diukur oleh unit.",
+        "base_required": "Pilih unit standard yang ditukar kepadanya.",
+        "base_kind": "Tukar kepada unit standard daripada jenis yang sama.",
+        "factor_positive": "Masukkan nombor lebih daripada sifar.",
+        "dimension_positive": "Masukkan nombor lebih daripada sifar, atau biarkan kosong.",
+        "country_required": "Pilih negara.",
+        "place_kind_required": "Pilih jenis tempat ini.",
+        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA.",
+        "package_code_format": "Gunakan 2 hingga 8 huruf besar, digit, _ atau -, bermula dengan huruf atau digit.",
+        "package_code_too_long": "Kod jenis bungkusan paling banyak 8 aksara."
+      },
+      "units": {
+        "ownTitle": "Unit anda",
+        "ownMeta": "{count, plural, =0 {Belum ada lagi} one {# unit} other {# unit}} · unit perdagangan yang ditukar tepat kepada unit standard",
+        "add": "Tambah unit",
+        "addConfirm": "Tambah unit",
+        "codeHelp": "2 hingga 6 huruf besar atau digit, bukan kod standard.",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "Beg 25 kg",
+        "empty": {
+          "title": "Tiada unit milik anda",
+          "body": "Tambah unit perdagangan seperti beg 25 kg atau karton 12; ia ditukar tepat kepada kilogram atau keping pada dokumen."
+        },
+        "standardMeta": "Cadangan UN/ECE 20 · {count} unit",
+        "searchStandard": "Cari unit"
+      },
+      "package_types": {
+        "ownTitle": "Jenis bungkusan anda",
+        "ownMeta": "{count, plural, =0 {Belum ada lagi} one {# jenis bungkusan} other {# jenis bungkusan}} · dengan saiz dan berat kosong untuk senarai pembungkusan",
+        "add": "Tambah jenis bungkusan",
+        "addConfirm": "Tambah jenis bungkusan",
+        "codeHelp": "2 hingga 8 huruf besar, digit, _ atau -, bukan kod standard.",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "Palet Euro, dirawat haba",
+        "empty": {
+          "title": "Tiada jenis bungkusan milik anda",
+          "body": "Tambah palet, peti dan beg yang anda gunakan, dengan saiz dan berat kosongnya, supaya senarai pembungkusan terisi sendiri."
+        },
+        "standardMeta": "Cadangan UN/ECE 21 · {count} jenis bungkusan",
+        "searchStandard": "Cari jenis bungkusan"
+      },
+      "ports": {
+        "ownTitle": "Tempat anda",
+        "ownMeta": "{count, plural, =0 {Belum ada lagi} one {# tempat} other {# tempat}} · depoh, terminal dan pos sempadan yang tiada dalam UN/LOCODE",
+        "add": "Tambah tempat",
+        "addConfirm": "Tambah tempat",
+        "codeHelp": "Lima aksara bermula dengan kod negara, bukan UN/LOCODE sedia ada.",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Landasan sisi persendirian Ankleshwar",
+        "empty": {
+          "title": "Tiada tempat milik anda",
+          "body": "Tambah depoh pedalaman, landasan sisi persendirian atau pos sempadan yang tidak disenaraikan oleh UN/LOCODE, serta pelabuhan ia dihantar melaluinya."
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "Setiap pelabuhan, lapangan terbang dan depoh pedalaman dalam senarai UN",
+        "searchStandard": "Cari pelabuhan mengikut nama atau kod",
+        "typeToSearch": "Taip sekurang-kurangnya dua huruf untuk mencari dalam senarai UN/LOCODE.",
+        "noPort": "Tiada pelabuhan yang sepadan. Tambahkannya sebagai tempat anda sendiri di atas."
+      },
+      "showMore": "Tunjuk {count} lagi",
+      "inUseArchiveHint": "Arkibkannya selepas rekod itu selesai, atau biarkan ia digunakan dan tambah entri baharu.",
+      "inUseEdit": "{count, plural, one {# rekod menggunakan {code}, jadi kod dan penukarannya tidak boleh diubah. Tambah entri baharu sebagai gantinya.} other {# rekod menggunakan {code}, jadi kod dan penukarannya tidak boleh diubah. Tambah entri baharu sebagai gantinya.}}",
+      "inUseField": "Digunakan oleh rekod. Tambah entri baharu sebagai gantinya.",
+      "tooLong": "Terlalu panjang untuk digunakan pada rekod"
+    }
+  },
+  "fx": {
+    "intro": "Kadar yang digunakan untuk menunjukkan amaun dalam mata wang asas anda dan untuk menyelesaikan pembayaran. Skrin wang menggunakan kadar terkini dalam tempoh 7 hari dari sesuatu tarikh.",
+    "readOnly": "Kewangan dan pemilik merekodkan kadar pertukaran.",
+    "add": "Tambah kadar",
+    "import": "Tampal kadar",
+    "latest": "Kadar terkini bagi setiap pasangan",
+    "asOf": "setakat {date}",
+    "col": {
+      "date": "Tarikh",
+      "pair": "Pasangan",
+      "rate": "Kadar",
+      "inverse": "Songsang",
+      "source": "Sumber"
+    },
+    "sources": {
+      "manual": "Dimasukkan secara manual",
+      "bank": "Kadar bank",
+      "reference": "Kadar rujukan"
+    },
+    "filterBase": "Dari",
+    "filterQuote": "Kepada",
+    "any": "Mana-mana",
+    "clear": "Kosongkan",
+    "empty": "Belum ada kadar pertukaran. Tambah kadar yang diberikan oleh bank anda.",
+    "noneForPair": "Tiada kadar untuk pasangan ini.",
+    "correct": "Betulkan kadar",
+    "correctTitle": "Betulkan kadar {pair}",
+    "drawerBody": "Satu kadar bagi setiap pasangan, tarikh dan sumber. Merekodkan semula pasangan, tarikh dan sumber yang sama akan menggantikannya.",
+    "fields": {
+      "base": "Dari",
+      "quote": "Kepada",
+      "rate": "1 {base} = ? {quote}",
+      "date": "Tarikh kadar",
+      "source": "Sumber"
+    },
+    "rateHint": "Sehingga 8 perpuluhan, tepat seperti yang dinyatakan.",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "Pilih dua mata wang yang berbeza.",
+      "quote": "Pilih mata wang yang anda tukar kepadanya.",
+      "rate": "Masukkan kadar lebih daripada sifar, seperti 84.62.",
+      "date": "Pilih tarikh bagi kadar ini."
+    },
+    "jumpTitle": "Semak nombor ini",
+    "jumpConfirm": "Menyimpan kadar yang berbeza sebanyak ini boleh menyebabkan amaun yang ditukar tersalah nyata. Simpan hanya jika betul.",
+    "save": "Simpan kadar",
+    "saveCorrection": "Simpan pembetulan",
+    "saveAnyway": "Simpan juga",
+    "inUse": "Satu pembayaran telah dipadankan dengan kadar ini, jadi ia tidak boleh berubah. Rekodkan kadar baharu sebagai ganti.",
+    "archiveTitle": "Arkibkan kadar {pair} pada {date}?",
+    "archiveConfirm": "Arkibkan kadar",
+    "archiveBody": "Penukaran berhenti menggunakannya. Pembayaran yang telah dipadankan mengekalkan kadarnya.",
+    "archived": "Kadar diarkibkan",
+    "importTitle": "Tampal kadar",
+    "importBody": "Satu kadar setiap baris: tarikh, dari, kepada, kadar. Salin lajur daripada hamparan atau e-mel bank anda.",
+    "pasteLabel": "Kadar",
+    "parsed": "{count, plural, =0 {Belum ada kadar dibaca} one {# kadar sedia} other {# kadar sedia}}",
+    "lineError": "Baris {line}: {message}",
+    "importN": "{count, plural, =0 {Simpan kadar} one {Simpan # kadar} other {Simpan # kadar}}",
+    "imported": "{count, plural, one {# kadar disimpan} other {# kadar disimpan}}"
+  },
+  "packs": {
+    "intro": "Pek negara menyimpan ID, perisytiharan, skim insentif dan peraturan bertarikh bagi sesebuah negara. Pek negara asal anda sentiasa dihidupkan; hidupkan pek bagi negara yang anda hantar ke sana.",
+    "readOnly": "Pemilik dan pentadbir menghidupkan atau mematikan pek.",
+    "search": "Cari pek",
+    "searchPlaceholder": "Negara atau kod",
+    "enabledCount": "{count, plural, =0 {Hanya pek negara asal anda} one {# pek destinasi dihidupkan} other {# pek destinasi dihidupkan}}",
+    "noMatch": "Tiada pek yang sepadan dengan carian ini.",
+    "home": "Asal",
+    "realises": "menjejak hasil eksport",
+    "summary": "{currency} · {params, plural, =0 {tiada peraturan bertarikh} one {# peraturan bertarikh} other {# peraturan bertarikh}} · {programmes, plural, =0 {tiada skim insentif} one {# skim insentif} other {# skim insentif}}",
+    "toggle": "Guna pek {name}",
+    "homeLocked": "{name} ialah pek asal anda dan kekal dihidupkan",
+    "turnedOn": "Pek {name} dihidupkan: dokumen dan semakannya kini terpakai",
+    "turnedOff": "Pek {name} dimatikan",
+    "drawerBody": "Apa yang ditambah oleh pek ini: ID, perisytiharan, skim dan peraturan yang berubah dari masa ke masa.",
+    "currency": "Mata wang",
+    "tariff": "Tarif",
+    "customsSystems": "Sistem kastam",
+    "verifyTitle": "{count, plural, one {# nilai untuk disahkan} other {# nilai untuk disahkan}} berbanding sumber",
+    "taxIds": "Nombor cukai",
+    "registrations": "Pendaftaran",
+    "declarations": "Perisytiharan",
+    "programmes": "Skim insentif",
+    "realisation": "Hasil eksport",
+    "remittance": "Pindahan masuk",
+    "parameters": "Peraturan bertarikh",
+    "notes": "Nota",
+    "months": "{count, plural, one {# bulan} other {# bulan}} untuk direalisasikan",
+    "sources": "Sumber: {list}",
+    "range": "{from} hingga {to}",
+    "since": "Sejak {date}",
+    "until": "Sehingga {date}",
+    "always": "Tiada tarikh tamat",
+    "announced": "Diumumkan: {value}, {when}",
+    "before": "Sebelum ini {value}, {when}",
+    "requiredDocuments": "Dokumen yang diperlukan",
+    "fiscalYear": "Tahun kewangan bermula",
+    "direction": {
+      "export": "Eksport",
+      "import": "Import"
+    }
+  },
+  "locations": {
+    "intro": "Tempat anda bekerja dan menghantar: pejabat, cawangan, loji dan gudang bagi setiap entiti sah. Pendaftaran cukai dipaparkan pada setiap tapak dan diuruskan di bawah Pendaftaran.",
+    "readOnly": "Pemilik dan pentadbir menguruskan tapak.",
+    "add": "Tambah tapak",
+    "addConfirm": "Tambah tapak",
+    "editTitle": "Sunting {name}",
+    "actionsFor": "Tindakan untuk {name}",
+    "kinds": {
+      "head_office": "Ibu pejabat",
+      "branch": "Cawangan",
+      "plant": "Loji",
+      "warehouse": "Gudang",
+      "other": "Lain-lain",
+      "office": "Pejabat",
+      "factory": "Kilang"
+    },
+    "sections": {
+      "address": "Alamat",
+      "contact": "Hubungan",
+      "tax": "Pendaftaran cukai bagi tapak ini"
+    },
+    "fields": {
+      "name": "Nama tapak",
+      "kind": "Jenis",
+      "country": "Negara",
+      "code": "Kod",
+      "entity": "Entiti sah",
+      "timezone": "Zon masa",
+      "email": "E-mel",
+      "phone": "Telefon",
+      "notes": "Nota",
+      "port": "Pelabuhan biasa",
+      "taxIdType": "Jenis ID",
+      "taxId": "Nombor",
+      "registered": "Ini ialah pejabat berdaftar"
+    },
+    "placeholders": {
+      "name": "Kilang Ankleshwar"
+    },
+    "help": {
+      "code": "Kod pendek yang unik dalam entiti sah.",
+      "port": "Penghantaran dari tapak ini menggunakan pelabuhan atau ICD ini secara lalai.",
+      "taxId": "Disemak berbanding pek negara; di India, negeri GSTIN mesti sepadan dengan tapak.",
+      "registered": "Hanya satu tapak boleh menjadi pejabat berdaftar."
+    },
+    "archiveTitle": "Arkibkan {name}?",
+    "archiveConfirm": "Arkibkan tapak",
+    "archiveBody": "Ia tidak akan ditawarkan pada penghantaran baharu.",
+    "empty": {
+      "title": "Belum ada tapak",
+      "body": "Tambah pejabat, kilang dan gudang anda supaya penghantaran dan dokumen memilih alamat dan nombor cukai yang betul."
+    },
+    "filters": {
+      "label": "Tapis tapak",
+      "search": "Cari mengikut nama, kod atau bandar",
+      "kind": "Jenis",
+      "allKinds": "Semua jenis",
+      "country": "Negara",
+      "allCountries": "Semua negara",
+      "entity": "Entiti sah",
+      "allEntities": "Semua entiti",
+      "showArchived": "Tunjuk yang diarkibkan",
+      "clear": "Kosongkan penapis"
+    },
+    "view": "Lihat butiran",
+    "archivedBadge": "Diarkibkan",
+    "loadMore": "Tunjuk lagi",
+    "noMatch": {
+      "title": "Tiada tapak yang sepadan",
+      "body": "Cuba carian lain atau kosongkan penapis."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Sunting tapak",
+      "registrations": "Pendaftaran",
+      "noRegistrations": "Belum ada pendaftaran pada tapak ini.",
+      "manageRegistrations": "Urus pendaftaran",
+      "validTo": "sehingga {date}",
+      "status": {
+        "active": "Aktif",
+        "expiring": "Akan tamat tempoh tidak lama lagi",
+        "expired": "Tamat tempoh",
+        "not_yet_valid": "Belum sah"
+      }
+    },
+    "inUse": "Kerja terbuka atau pendaftaran masih menggunakan tapak ini:",
+    "registeredOffice": "Pejabat berdaftar",
+    "makeRegistered": "Jadikan pejabat berdaftar",
+    "nowRegistered": "{name} kini pejabat berdaftar",
+    "shipsFrom": "Menghantar dari"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "Syarikat",
+      "company_registration": "Pendaftaran",
+      "company_bank_account": "Akaun bank",
+      "membership": "Pengguna",
+      "invitation": "Jemputan",
+      "approval_limits": "Had kelulusan",
+      "numbering_series": "Penomboran",
+      "payment_term": "Terma pembayaran",
+      "document_template": "Templat dokumen",
+      "message_template": "Templat mesej",
+      "fx_rate": "Kadar pertukaran",
+      "rule_pack": "Pek peraturan",
+      "rule_suggestion": "Cadangan peraturan",
+      "check_rule": "Semakan dokumen",
+      "integration": "Integrasi",
+      "import": "Import",
+      "export": "Eksport",
+      "tenant_data_request": "Data ruang kerja",
+      "location": "Lokasi",
+      "role": "Peranan",
+      "shipment": "Penghantaran",
+      "party": "Rakan niaga",
+      "invoice": "Invois",
+      "document": "Dokumen"
+    },
+    "intro": "Setiap perubahan dalam ruang kerja: siapa yang membuatnya (seseorang, AI atau sistem), bila, dan apa yang berubah medan demi medan. Entri tidak boleh disunting atau dibuang.",
+    "export": "Eksport CSV",
+    "search": "Cari dalam log",
+    "searchPlaceholder": "Cari apa yang berubah",
+    "kind": "Siapa",
+    "kinds": {
+      "all": "Semua",
+      "human": "Orang",
+      "ai": "AI",
+      "system": "Sistem"
+    },
+    "person": "Orang",
+    "anyone": "Sesiapa",
+    "record": "Jenis rekod",
+    "anyRecord": "Mana-mana rekod",
+    "clear": "Kosongkan penapis",
+    "loadedOnly": "Carian dan penapis Siapa digunakan pada entri yang telah dimuatkan. Muat lagi untuk mencari lebih jauh ke belakang.",
+    "noMatch": "Tiada entri yang sepadan dengan penapis ini.",
+    "empty": "Belum ada apa-apa yang berubah.",
+    "loadMore": "Muat entri yang lebih lama",
+    "someone": "Seseorang",
+    "ai": "AI",
+    "system": "EximFlow",
+    "seeRun": "Lihat larian AI",
+    "changes": "{count, plural, one {# perubahan} other {# perubahan}}",
+    "hidden": "Diubah (disembunyikan untuk peranan anda)"
+  },
+  "security": {
+    "intro": "Cara orang log masuk ke ruang kerja ini, di mana datanya disimpan, dan peranti yang anda log masuk.",
+    "readOnly": "Hanya pemilik menukar dasar log masuk.",
+    "policy": {
+      "title": "Dasar log masuk",
+      "meta": "Terpakai kepada setiap orang dalam ruang kerja ini"
+    },
+    "twoFactor": "Perlukan log masuk dua langkah",
+    "twoFactorHelp": "Setiap orang mengesahkan log masuk dengan aplikasi pengesah atau kunci laluan.",
+    "lockOut": "{count, plural, one {# orang belum} other {# orang belum}} menyediakan log masuk dua langkah. Mereka akan diminta sebelum boleh meneruskan.",
+    "methods": "Cara log masuk",
+    "methodsError": "Kekalkan sekurang-kurangnya satu cara untuk log masuk.",
+    "methodNames": {
+      "password": "E-mel dan kata laluan",
+      "email_code": "Kod e-mel",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "Log masuk tunggal (SAML)"
+    },
+    "sessionLength": "Log keluarkan orang selepas",
+    "sessionHelp": "Tidak aktif. Lebih pendek lebih selamat pada komputer kongsi.",
+    "hours": "{count, plural, one {# jam} other {# jam}}",
+    "days": "{count, plural, one {# hari} other {# hari}}",
+    "region": "Rantau data",
+    "training": "Digunakan untuk melatih model AI",
+    "trainingValue": "Tidak sekali-kali. Data anda hanya digunakan untuk melaksanakan kerja anda.",
+    "save": "Simpan dasar",
+    "saved": "Dasar log masuk disimpan",
+    "conflict": "Seseorang lain telah menukar dasar. Muat semula untuk melihat perubahan mereka.",
+    "sessions": {
+      "title": "Di mana anda log masuk",
+      "meta": "Peranti anda sahaja",
+      "device": "{device} · {browser}",
+      "thisDevice": "Peranti ini",
+      "activeNow": "aktif sekarang",
+      "lastActive": "aktif kali terakhir {when}",
+      "signOut": "Log keluar",
+      "signedOut": "Telah log keluar daripada {device}",
+      "signOutOthers": "Log keluar di tempat lain",
+      "allOut": "Telah log keluar daripada peranti lain anda",
+      "unknownDevice": "Peranti tidak diketahui",
+      "unknownLocation": "Lokasi tidak diketahui",
+      "loadFailed": "Tidak dapat memuatkan tempat anda log masuk. Cuba lagi."
+    },
+    "danger": {
+      "title": "Padam ruang kerja",
+      "meta": "Pemilik sahaja",
+      "body": "Membuang setiap rekod, fail dan mesej selepas tempoh tangguh 30 hari. Muat turun eksport penuh dahulu jika anda mungkin memerlukan data anda."
+    },
+    "twoStep": {
+      "on": "Log masuk dua langkah kini diperlukan",
+      "off": "Log masuk dua langkah tidak lagi diperlukan",
+      "confirmTitle": "Perlukan log masuk dua langkah untuk semua orang?",
+      "confirmBody": "Sesiapa yang belum menyediakan log masuk dua langkah akan dilog keluar pada tindakan seterusnya mereka dan diminta menyediakannya sebelum boleh meneruskan.",
+      "confirm": "Perlukannya",
+      "ownFirst": "Sediakan log masuk dua langkah pada akaun anda sendiri dahulu, kemudian log masuk semula. Anda tidak boleh memerlukannya selagi log masuk anda sendiri tidak menggunakannya."
+    },
+    "readOnlyAdmins": "Pemilik dan pentadbir menukar dasar log masuk.",
+    "sso": "Log masuk tunggal",
+    "sessionsManagedElsewhere": "Peranti dan log masuk anda diurus dalam tetapan akaun anda."
+  },
+  "billing": {
+    "intro": "Pelan anda, apa yang telah digunakan dalam tempoh ini, dan invois langganan anda.",
+    "currentPlan": "Pelan semasa",
+    "status": {
+      "trialing": "Percubaan",
+      "active": "Aktif",
+      "past_due": "Bayaran perlu dibuat",
+      "cancelled": "Dibatalkan"
+    },
+    "per": {
+      "month": "sebulan",
+      "year": "setahun"
+    },
+    "renews": "diperbaharui {date}",
+    "trial": "{count, plural, =0 {Percubaan anda tamat hari ini} one {# hari berbaki dalam percubaan anda} other {# hari berbaki dalam percubaan anda}}",
+    "trialBody": "Tambah kaedah pembayaran untuk mengekalkan ruang kerja anda selepas percubaan.",
+    "pastDue": "Pembayaran terakhir anda tidak berjaya",
+    "pastDueBody": "Kemas kini kaedah pembayaran untuk mengelak gangguan.",
+    "paymentMethod": "Kaedah pembayaran",
+    "card": "{brand} berakhir {last4}, tamat tempoh {expires}",
+    "email": "E-mel bil",
+    "changePlan": "Untuk menukar pelan atau kaedah pembayaran, hubungi kami. Bil layan diri akan datang tidak lama lagi.",
+    "usage": "Penggunaan dalam tempoh ini",
+    "period": "{from} hingga {to}",
+    "seats": "Tempat duduk",
+    "shipments": "Penghantaran aktif",
+    "aiRuns": "Larian AI",
+    "ofIncluded": "{used} daripada {included}",
+    "extraSeats": "{count, plural, one {# tempat duduk} other {# tempat duduk}} melebihi pelan anda",
+    "aiNote": "Tiada caj mengikut token pada pelan anda.",
+    "invoices": "Invois langganan",
+    "noInvoices": "Belum ada invois.",
+    "olderInvoices": "Tunjuk invois yang lebih lama",
+    "downloadInvoice": "Muat turun invois {number}",
+    "invoiceStatus": {
+      "paid": "Dibayar",
+      "open": "Terbuka",
+      "void": "Batal"
+    }
+  },
+  "rulePacks": {
+    "intro": "Pek peraturan menentukan dokumen yang diperlukan oleh penghantaran: untuk laluan mana, bila, dan daripada siapa. Sunting draf, uji pada satu laluan, kemudian terbitkan versi baharu; penghantaran akan menggunakannya dari situ.",
+    "readOnly": "Pemilik dan pentadbir menukar pek peraturan.",
+    "newPack": "Pek peraturan baharu",
+    "create": "Cipta pek",
+    "allPacks": "Semua pek",
+    "packCount": "{count, plural, one {# pek} other {# pek}}",
+    "suggestionsBadge": "{count} dicadangkan",
+    "tabs": {
+      "label": "Tunjuk",
+      "packs": "Pek peraturan",
+      "checks": "Semakan dokumen"
+    },
+    "origin": {
+      "starter": "Permulaan",
+      "custom": "Tersuai"
+    },
+    "state": {
+      "draftOnly": "Draf, belum diterbitkan",
+      "withDraft": "v{version} + draf",
+      "published": "Diterbitkan v{version}"
+    },
+    "fields": {
+      "name": "Nama",
+      "code": "Kod",
+      "jurisdiction": "Terpakai di",
+      "description": "Penerangan"
+    },
+    "placeholders": {
+      "name": "Makanan dan pertanian Vietnam"
+    },
+    "help": {
+      "code": "Pendek dan unik, seperti vn_agri.",
+      "jurisdiction": "Kod negara, rantau (EU, GCC, ASEAN, USMCA) atau _global."
+    },
+    "errors": {
+      "code": "Gunakan huruf, digit, . _ atau - (sehingga 40)."
+    },
+    "empty": {
+      "title": "Belum ada pek peraturan",
+      "body": "Mulakan dengan pek permulaan: dokumen perdagangan teras, EU, Amerika Syarikat, GCC dan lain-lain. Anda boleh menyuntingnya atau menulis sendiri.",
+      "install": "Pasang pek permulaan",
+      "installed": "Pek permulaan dipasang"
+    },
+    "stages": {
+      "planning": "Perancangan",
+      "booking": "Tempahan",
+      "docs": "Dokumen",
+      "customs": "Kastam",
+      "at_sea": "Di laut",
+      "arrived": "Tiba",
+      "payment": "Pembayaran"
+    },
+    "providers": {
+      "seller": "Penjual",
+      "buyer": "Pembeli",
+      "supplier": "Pembekal",
+      "forwarder": "Pengurus penghantaran",
+      "carrier": "Pembawa",
+      "broker": "Ejen kastam",
+      "authority": "Pihak berkuasa",
+      "inspection_agency": "Agensi pemeriksaan",
+      "insurer": "Syarikat insurans",
+      "bank": "Bank",
+      "us": "Kami",
+      "exporter": "Pengeksport",
+      "importer": "Pengimport"
+    },
+    "levels": {
+      "mandatory": "Diperlukan",
+      "conditional": "Jika berkenaan"
+    },
+    "sides": {
+      "any": "Mana-mana hujung",
+      "origin": "Di asal",
+      "destination": "Di destinasi"
+    },
+    "directions": {
+      "export": "Eksport",
+      "import": "Import"
+    },
+    "modes": {
+      "sea": "Laut",
+      "air": "Udara",
+      "road": "Jalan raya",
+      "rail": "Kereta api",
+      "multimodal": "Pelbagai mod"
+    },
+    "categories": {
+      "chemicals": "Bahan kimia",
+      "pharma": "Farmaseutikal",
+      "textiles": "Tekstil",
+      "agri": "Pertanian",
+      "food": "Makanan",
+      "engineering": "Kejuruteraan",
+      "ceramics": "Seramik",
+      "electronics": "Elektronik",
+      "other": "Lain-lain"
+    },
+    "flags": {
+      "dangerous_goods": "Barang berbahaya",
+      "perishable": "Mudah rosak",
+      "organic": "Organik",
+      "plant_origin": "Asal tumbuhan",
+      "animal_origin": "Asal haiwan",
+      "food": "Makanan",
+      "pharma_api": "API farmaseutikal",
+      "childrens_product": "Produk kanak-kanak",
+      "metal_scrap": "Sisa logam",
+      "temperature_controlled": "Suhu terkawal"
+    },
+    "payments": {
+      "advance": "Bayaran pendahuluan",
+      "lc_sight": "L/C atas unjuk",
+      "lc_usance": "L/C bertempoh",
+      "dp": "D/P",
+      "da": "D/A",
+      "open_account": "Akaun terbuka",
+      "mixed": "Bercampur"
+    },
+    "packing": {
+      "wood": "Kayu",
+      "non_wood": "Tiada kayu",
+      "mixed": "Bercampur"
+    },
+    "tri": {
+      "any": "Tidak penting",
+      "yes": "Ya",
+      "no": "Tidak"
+    },
+    "editor": {
+      "editingDraft": "Menyunting draf v{version} · bermula {when}",
+      "publishedMeta": "Diterbitkan v{version} · {when}",
+      "empty": "Belum ada peraturan",
+      "test": "Uji pada satu laluan",
+      "versions": "Versi",
+      "publish": "Terbitkan v{version}",
+      "rules": "{count, plural, one {# peraturan} other {# peraturan}}",
+      "addRule": "Tambah peraturan",
+      "noRules": "Belum ada peraturan. Tambah dokumen pertama yang diminta oleh pek ini.",
+      "lead": "{count, plural, one {# hari lebih awal} other {# hari lebih awal}}",
+      "dependencies": "Urutan dokumen",
+      "dependenciesMeta": "Satu dokumen boleh menunggu data dokumen lain",
+      "cycle": "Dokumen ini saling menunggu: {path}. Buang salah satu pautan.",
+      "dependsOn": "{doc} memerlukan {on} dahulu",
+      "noDependencies": "Tiada urutan ditetapkan: dokumen boleh disediakan dalam sebarang urutan.",
+      "document": "Dokumen",
+      "needsFirst": "Diperlukan dahulu",
+      "choose": "Pilih",
+      "addDependency": "Tambah",
+      "ruleSaved": "{name} disimpan ke draf",
+      "archiveTitle": "Arkibkan {name}?",
+      "archiveConfirm": "Arkibkan pek",
+      "archiveBody": "Penghantaran berhenti menggunakannya untuk keperluan baharu. Ia boleh dipulihkan."
+    },
+    "diff": {
+      "none": "Tiada perubahan pada peraturan.",
+      "added": "Ditambah",
+      "changed": "Diubah",
+      "removed": "Dibuang"
+    },
+    "publish": {
+      "title": "Terbitkan versi {version}",
+      "body": "Penghantaran baharu dan yang terbuka menggunakan versi ini mulai sekarang. Dokumen yang telah dikeluarkan tidak berubah.",
+      "changes": "Perubahan sejak v{from}",
+      "notes": "Apa yang berubah dan sebabnya",
+      "notesPlaceholder": "Vietnam kini meminta sijil fitosanitari pada palet kayu.",
+      "confirm": "Terbitkan v{version}",
+      "done": "{name} v{version} diterbitkan",
+      "conflict": "Seseorang lain telah menukar pek ini. Muat semulanya, kemudian terbitkan."
+    },
+    "test": {
+      "title": "Uji pada satu laluan",
+      "body": "Menjalankan versi {version} (draf jika ada) pada laluan di bawah, sebelum apa-apa diterbitkan.",
+      "from": "Dari",
+      "to": "Kepada",
+      "mode": "Pengangkutan",
+      "incoterm": "Incoterm",
+      "payment": "Pembayaran",
+      "hs": "Kod HS",
+      "flags": "Bendera produk",
+      "wood": "Pembungkusan kayu (palet, peti)",
+      "preference": "Asal pilihan dituntut",
+      "result": "{count, plural, =0 {Tiada dokumen} one {# dokumen diperlukan} other {# dokumen diperlukan}}",
+      "none": "Pek ini tidak meminta apa-apa pada laluan ini.",
+      "after": "selepas {list}"
+    },
+    "versions": {
+      "title": "Versi {name}",
+      "version": "Versi {version}",
+      "published": "Diterbitkan {date}",
+      "draft": "Draf"
+    },
+    "rule": {
+      "newTitle": "Peraturan baharu",
+      "editTitle": "Sunting {name}",
+      "description": "Apabila syarat sepadan dengan penghantaran, ia memerlukan dokumen ini.",
+      "save": "Simpan ke draf",
+      "fields": {
+        "name": "Nama peraturan",
+        "key": "Kunci",
+        "document": "Dokumen",
+        "stage": "Diperlukan oleh",
+        "provider": "Disediakan oleh",
+        "level": "Keperluan",
+        "side": "Hujung mana",
+        "lead": "Masa awal (hari)",
+        "active": "Aktif",
+        "note": "Nota untuk pasukan",
+        "source": "Sumber",
+        "directions": "Arah",
+        "destCountries": "Ke negara",
+        "destRegions": "Ke rantau",
+        "originCountries": "Dari negara",
+        "originRegions": "Dari rantau",
+        "hs": "Kod HS bermula dengan",
+        "categories": "Kategori produk",
+        "flagsAny": "Produk yang merupakan",
+        "incoterms": "Incoterms",
+        "payments": "Kaedah pembayaran",
+        "modes": "Pengangkutan",
+        "packing": "Pembungkusan",
+        "lc": "Di bawah surat kredit",
+        "preference": "Asal pilihan dituntut"
+      },
+      "placeholders": {
+        "name": "Sijil fitosanitari untuk palet kayu ke Vietnam",
+        "source": "Circular 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "Tetapkan sekali; versi membandingkan peraturan mengikut kunci.",
+        "lead": "Berapa hari sebelum peringkat ia mesti sedia.",
+        "hs": "Awalan atau julat, dipisahkan dengan koma: 29, 3301, 8501-8504."
+      },
+      "conditions": "Terpakai apabila",
+      "conditionsHelp": "Biarkan medan kosong untuk memadankan mana-mana penghantaran.",
+      "chooseDocument": "Pilih dokumen",
+      "errors": {
+        "name": "Namakan peraturan.",
+        "rule_key": "Gunakan huruf kecil, digit, . _ atau - (2 hingga 100); kunci unik dalam setiap pek.",
+        "document_type_code": "Pilih dokumen yang diminta oleh peraturan ini.",
+        "needed_by_stage": "Pilih bila ia diperlukan.",
+        "provider": "Pilih siapa yang menyediakannya.",
+        "lead_time_days": "Masa awal ialah 0 hingga 365 hari."
+      }
+    },
+    "ai": {
+      "title": "{count, plural, one {# peraturan dicadangkan} other {# peraturan dicadangkan}}",
+      "label": "Dicadangkan oleh AI daripada penghantaran anda",
+      "addTo": "Tambah ke",
+      "choosePack": "Pilih pek",
+      "into": "Dimasukkan ke dalam draf {pack}",
+      "add": "Tambah ke draf",
+      "editFirst": "Sunting dahulu",
+      "reject": "Tolak",
+      "accepted": "Ditambah ke draf {pack}. Terbitkan untuk menggunakannya.",
+      "footer": "Menerima menambah peraturan ke draf. Tiada perubahan untuk penghantaran sehingga seseorang menerbitkannya.",
+      "rejectTitle": "Tolak cadangan ini?",
+      "rejectBody": "Nyatakan sebabnya supaya AI mencadangkan peraturan yang lebih baik pada masa akan datang.",
+      "reason": "Sebab",
+      "reasonPlaceholder": "Vietnam tidak memintanya apabila palet dirawat haba dan dicop.",
+      "rejectConfirm": "Tolak cadangan",
+      "rejected": "Cadangan ditolak"
+    },
+    "checks": {
+      "title": "Semakan dokumen",
+      "meta": "Apa yang dibandingkan oleh Semakan dokumen merentasi dokumen penghantaran",
+      "lcOnly": "L/C sahaja",
+      "severity": "Tahap",
+      "saved": "Semakan dikemas kini",
+      "toggle": "Guna {name}",
+      "on": "{name} dihidupkan",
+      "off": "{name} dimatikan",
+      "severities": {
+        "blocking": "Menghalang penghantaran",
+        "warning": "Memberi amaran",
+        "info": "Nota sahaja"
+      },
+      "operators": {
+        "exact": "mesti sepadan tepat",
+        "normalized_text": "mesti sepadan (abaikan huruf besar dan ruang)",
+        "fuzzy_text": "mesti hampir",
+        "numeric_tolerance": "mesti sepadan dalam had toleransi",
+        "as_set": "item yang sama dalam mana-mana urutan",
+        "date_order": "tarikh dalam urutan",
+        "presence": "mesti ada",
+        "lc_term": "mesti mengikut L/C",
+        "consistency": "mesti konsisten"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {Belum ada yang disambungkan.} one {# sambungan.} other {# sambungan.}} AI hanya berfungsi dengan apa yang anda sambungkan di sini, dan tiada apa dihantar tanpa seseorang meluluskannya.",
+    "readOnly": "Pemilik dan pentadbir menyambungkan perkhidmatan.",
+    "categories": {
+      "email": "E-mel",
+      "messaging": "Pemesejan",
+      "accounting": "Perakaunan",
+      "carriers": "Pembawa dan penjejakan",
+      "storage": "Fail"
+    },
+    "states": {
+      "connected": "Bersambung",
+      "connecting": "Menunggu untuk selesai",
+      "needs_attention": "Perlu disambung semula",
+      "not_connected": "Tidak bersambung",
+      "unavailable": "Belum tersedia"
+    },
+    "planned": {
+      "quickbooks": "Pos invois dan pembayaran ke QuickBooks Online.",
+      "xero": "Pos invois dan pembayaran ke Xero.",
+      "zoho_books": "Pos invois dan pembayaran ke Zoho Books.",
+      "google_drive": "Simpan fail penghantaran dalam Drive anda.",
+      "carrier_tracking": "Jejak kontena dan kapal terus daripada pembawa."
+    },
+    "pendingAccount": "Akaun belum disahkan",
+    "synced": "disegerakkan {when}",
+    "connect": "Sambungkan {name}",
+    "finish": "Selesaikan sambungan",
+    "reconnect": "Sambung semula",
+    "sync": "Segerakkan sekarang",
+    "syncStarted": "Penyegerakan dimulakan",
+    "disconnect": "Putuskan sambungan",
+    "connected": "{name} disambungkan",
+    "notAvailable": "Belum tersedia dalam ruang kerja ini",
+    "disconnectTitle": "Putuskan sambungan {name}?",
+    "disconnectBody": "Mesej baharu berhenti sampai dan draf tidak boleh dihantar daripada akaun ini. Mesej yang sudah ada dalam EximFlow kekal.",
+    "disconnected": "{name} diputuskan sambungannya",
+    "footer": "Setiap orang menyambungkan peti mel sendiri; EximFlow membaca apa yang diperlukan untuk memfailkan mesej terhadap perdagangan. Balasan dan susulan dibuat draf untuk anda dan hanya dihantar selepas kelulusan.",
+    "tally": {
+      "company": "Menulis kepada {company}",
+      "noCompany": "Jambatan belum disediakan",
+      "lastSync": "penyegerakan terakhir {when}",
+      "failed": "{count, plural, one {# gagal} other {# gagal}}",
+      "syncNow": "Segerakkan sekarang",
+      "syncing": "Penyegerakan beratur",
+      "open": "Tetapan Tally"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "Jambatan dalam talian",
+      "offline": "Jambatan luar talian",
+      "never_connected": "Tidak bersambung"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "Pilih mata wang.",
+      "street": "Masukkan alamat jalan.",
+      "city": "Masukkan bandar.",
+      "country": "Pilih negara.",
+      "unlocode": "Gunakan UN/LOCODE pelabuhan, seperti INNSA."
+    },
+    "company": {
+      "signatory_fields": "Setiap penandatangan memerlukan nama dan jawatan.",
+      "one_default": "Tandakan tepat satu penandatangan sebagai lalai.",
+      "name": "Masukkan nama yang orang gunakan untuk syarikat.",
+      "legal_name": "Masukkan nama sah seperti yang didaftarkan.",
+      "timezone": "{zone} bukan zon masa yang kami kenali (guna nama IANA seperti Asia/Kolkata).",
+      "fy_month": "Pilih bulan permulaan tahun kewangan anda.",
+      "trade_roles": "Pilih sekurang-kurangnya satu: pengeksport, pengimport atau pedagang.",
+      "image_type": "Muat naik imej PNG atau JPEG.",
+      "image_size": "Imej itu lebih besar daripada {kb} KB."
+    },
+    "limits": {
+      "owner_threshold": "Pembayaran {amount} {currency} atau lebih memerlukan kelulusan pemilik.",
+      "no_limit": "Tiada had kelulusan ditetapkan untuk orang ini atau peranannya.",
+      "currency_mismatch": "Had dalam {limit}; ini dalam {value}.",
+      "over_limit": "Melebihi had {amount} {currency}.",
+      "margin_below": "Margin {margin}% berada di bawah minimum ruang kerja {floor}%. Naikkan harga atau minta pemilik menurunkan minimum.",
+      "owner_row": "Pemilik meluluskan tanpa had.",
+      "role_twice": "Tetapkan satu had bagi setiap peranan ({role} muncul dua kali).",
+      "amount_min": "Masukkan amaun sifar atau lebih.",
+      "floor_range": "Masukkan peratusan dari 0 hingga 99.99.",
+      "amount_positive": "Masukkan amaun lebih daripada sifar."
+    },
+    "bank": {
+      "bic_format": "SWIFT/BIC ini tidak sah (8 atau 11 aksara: bank, negara, lokasi).",
+      "bic_country": "SWIFT/BIC ini untuk {bic}, tetapi akaun berada di {account}.",
+      "ifsc": "IFSC mempunyai 11 aksara: 4 huruf, sifar, kemudian 6 huruf atau digit.",
+      "aba_length": "Nombor penghalaan ABA mempunyai 9 digit.",
+      "aba_check": "Digit semak nombor penghalaan ABA ini tidak sepadan.",
+      "account_number": "Nombor akaun mempunyai 4 hingga 34 huruf dan digit.",
+      "iban_start": "IBAN bermula dengan kod negara dan dua digit semak",
+      "iban_length": "IBAN dari {country} mempunyai {length} aksara",
+      "iban_check": "digit semak tidak sepadan",
+      "iban_invalid": "IBAN ini tidak sah: {reason}",
+      "label": "Berikan akaun nama yang anda akan kenali.",
+      "bank_name": "Masukkan nama bank.",
+      "holder": "Masukkan pemegang akaun seperti yang dimiliki oleh bank.",
+      "currency": "Pilih mata wang akaun.",
+      "country": "Pilih negara bank.",
+      "number_or_iban": "Tambah nombor akaun atau IBAN."
+    },
+    "rules": {
+      "name": "Namakan peraturan.",
+      "key_format": "Gunakan huruf kecil, digit, . _ atau - (2–100).",
+      "key_taken": "Dua peraturan menggunakan kunci yang sama: {key}.",
+      "document": "Pilih dokumen yang diminta oleh peraturan ini.",
+      "stage": "Pilih bila dokumen diperlukan.",
+      "provider": "Pilih siapa yang menyediakannya.",
+      "lead_time": "Masa awal ialah 0 hingga 365 hari.",
+      "country_code": "{code} bukan kod negara.",
+      "pack_code": "Kod pek menggunakan huruf, digit, . _ atau - (sehingga 40).",
+      "pack_name": "Namakan pek.",
+      "jurisdiction": "Pilih negara, rantau (EU, GCC, ASEAN, USMCA) atau Global.",
+      "summary": {
+        "every": "Setiap penghantaran",
+        "export": "Eksport",
+        "import": "Import",
+        "from": "Dari {list}",
+        "to": "Ke {list}",
+        "not": "bukan {list}",
+        "by": "oleh {list}",
+        "packing": "pembungkusan {list}",
+        "lc": "di bawah L/C",
+        "no_lc": "tiada L/C",
+        "preference": "asal pilihan dituntut",
+        "no_preference": "tiada asal pilihan"
+      }
+    },
+    "messages": {
+      "name": "Berikan templat satu nama.",
+      "body": "Tulis mesej.",
+      "unknown": "Medan gabungan ini tidak wujud: {fields}.",
+      "subject_email": "Hanya templat e-mel mempunyai subjek.",
+      "wa_name": "Gunakan nama templat yang diluluskan: huruf kecil, digit dan _.",
+      "wa_language": "Berikan bahasa templat WhatsApp juga.",
+      "wa_param": "{field} bukan medan gabungan."
+    },
+    "fx": {
+      "jump": "Ini ialah {pct}% daripada kadar {date} ({rate}). Semak nombor sebelum menyimpan.",
+      "base": "Pilih mata wang yang anda tukar daripadanya.",
+      "quote": "Pilih mata wang yang anda tukar kepadanya.",
+      "same": "Pilih dua mata wang yang berbeza.",
+      "rate": "Masukkan kadar, seperti 83.33.",
+      "rate_positive": "Kadar {pair} mesti lebih daripada sifar.",
+      "date": "Pilih tarikh bagi kadar ini.",
+      "date_format": "Tulis tarikh sebagai YYYY-MM-DD."
+    },
+    "numbering": {
+      "too_short": "Templat perlu sekurang-kurangnya 6 aksara, seperti EXP-'{seq:4}'.",
+      "too_long": "Pastikan templat kurang daripada 80 aksara.",
+      "unknown": "Pemegang tempat tidak dikenali: {tokens}.",
+      "one_seq": "Templat perlu tepat satu pemegang tempat '{seq:N}'.",
+      "width": "Berikan jujukan lebar dari 1 hingga 9, seperti '{seq:4}'.",
+      "braces": "Kurungan kerinting hanya dibenarkan di sekeliling pemegang tempat.",
+      "lowers": "Nombor {from} hingga {to} mungkin telah digunakan. Menurunkan pembilang boleh mencipta rujukan berganda."
+    },
+    "locations": {
+      "name": "Berikan tapak satu nama.",
+      "code": "Berikan tapak kod pendek.",
+      "kind": "Pilih jenis tapak ini.",
+      "phone": "Gunakan format antarabangsa, seperti +912255500100.",
+      "email": "Masukkan alamat e-mel yang sah.",
+      "timezone": "Pilih zon masa.",
+      "gstin_state": "GSTIN ini didaftarkan di {state}, tetapi tapak berada di {region}."
+    },
+    "users": {
+      "make_owner": "Hanya pemilik boleh menjadikan seseorang pemilik.",
+      "change_owner": "Hanya pemilik boleh menukar pemilik lain.",
+      "last_owner": "Ruang kerja memerlukan sekurang-kurangnya seorang pemilik.",
+      "remove_self": "Anda tidak boleh membuang diri sendiri. Minta pemilik atau pentadbir lain.",
+      "remove_owner": "Hanya pemilik boleh membuang pemilik lain.",
+      "invite_owner": "Hanya pemilik boleh menjemput pemilik lain.",
+      "already_member": "{email} sudah menjadi ahli ruang kerja ini.",
+      "invitation_open": "{email} sudah mempunyai jemputan terbuka."
+    },
+    "templates": {
+      "empty": "Templat ini kosong.",
+      "too_long": "Templat terlalu panjang (paling banyak 200,000 aksara).",
+      "placeholder_open": "Pemegang tempat '{{' '}}' tidak ditutup.",
+      "tag_open": "Teg '{%' '%}' tidak ditutup.",
+      "tag_mismatch": "Teg '{%' {tag} '%}' tidak sepadan dengan '{%' {want} '%}' yang terbuka.",
+      "tag_unclosed": "Teg '{%' {tag} '%}' tidak pernah ditutup.",
+      "letterhead_long": "Baris {line} lebih panjang daripada 300 aksara."
+    },
+    "onboarding": {
+      "product": "Pilih apa yang anda hantar.",
+      "destination": "Pilih ke mana ia pergi.",
+      "hs": "Bab atau pengepala HS ialah 2 hingga 8 digit."
+    },
+    "registrations": {
+      "required": "Masukkan {name}.",
+      "format": "{name} ini kelihatan tidak betul: {hint}.",
+      "prefix": "{prefix} bukan awalan {name} yang sah.",
+      "checksum_warn": "Digit semak {name} tidak sepadan; semak dengan sijil.",
+      "checksum": "Aksara semak {name} ini tidak sepadan. Semak sama ada ada kesilapan menaip.",
+      "type": "Pilih jenis pendaftaran ini.",
+      "number": "Masukkan nombor seperti yang tertera pada sijil.",
+      "expiry": "{name} tamat tempoh: tambah tarikh tamat tempohnya.",
+      "dates": "Tarikh tamat tempoh tidak boleh lebih awal daripada tarikh mula."
+    }
+  },
+  "language": {
+    "machineTranslated": "Diterjemahkan oleh mesin — semakan sedang dijalankan"
+  },
+  "retention": {
+    "title": "Disimpan selepas pemadaman",
+    "meta": "Rekod yang undang-undang mewajibkan kami simpan, dan sehingga bila",
+    "empty": "Tiada yang disimpan: tiada rekod berkanun.",
+    "count": "{count, plural, one {# rekod} other {# rekod}}",
+    "until": "disimpan sehingga {date}",
+    "defaultBasis": "Lalai EximFlow: {years} tahun",
+    "startAssumed": "tarikh mula dianggap"
+  },
+  "residency": {
+    "title": "Rantau data",
+    "meta": "Ruang kerja anda dihoskan di {region}",
+    "metaNone": "Di mana data anda dihoskan",
+    "empty": "Belum ada entiti sah.",
+    "entity": "Entiti sah di {country}",
+    "suggested": "Rantau yang dicadangkan: {regions}",
+    "noSuggestion": "Tiada rantau dicadangkan untuk negara ini.",
+    "mismatch": "Ruang kerja anda dihoskan di {region}, bukan di rantau yang dicadangkan ({regions}). Semak sama ada peraturan tempatan anda memerlukan rantau yang berbeza.",
+    "noRules": "Tiada peraturan kediaman yang terpakai.",
+    "toVerify": "Peraturan untuk disahkan",
+    "duty": "Tanggungjawab anda sebagai pengawal data:",
+    "source": "Sumber {n}"
+  },
+  "signing": {
+    "title": "Sijil tandatangan",
+    "help": "Fail PKCS#12 (.p12 atau .pfx) dengan kunci dan sijil penandatangan ini. Dokumen yang dimuktamadkan dengan \"Tandatangan secara digital\" ditandatangani dengannya.",
+    "none": "Tiada sijil tandatangan",
+    "loading": "Sedang memuatkan sijil tandatangan…",
+    "subject": "Subjek",
+    "issuer": "Pengeluar",
+    "validity": "Sah",
+    "validRange": "{from} hingga {to}",
+    "fingerprint": "Cap jari SHA-256",
+    "serial": "Nombor siri",
+    "uploadedOn": "Dimuat naik {date}",
+    "valid": "Sah",
+    "expired": "Tamat tempoh",
+    "file": "Fail sijil",
+    "fileHint": "PKCS#12 (.p12 atau .pfx)",
+    "chosen": "Dipilih: {name}",
+    "password": "Kata laluan sijil",
+    "passwordHint": "Digunakan sekali untuk membuka fail. EximFlow tidak menyimpannya.",
+    "upload": "Muat naik sijil",
+    "replace": "Ganti sijil",
+    "remove": "Buang",
+    "removeLabel": "Buang sijil tandatangan {name}",
+    "removeTitle": "Buang sijil tandatangan {name}?",
+    "removeBody": "Dokumen tidak lagi ditandatangani dengannya. Sijil itu diarkibkan, bukan dipadamkan.",
+    "removeConfirm": "Buang sijil",
+    "removed": "Sijil tandatangan dibuang",
+    "saved": "Sijil tandatangan disimpan",
+    "readOnly": "Hanya orang yang menguruskan tetapan boleh menukar sijil tandatangan.",
+    "noAccess": "Anda tidak mempunyai akses kepada sijil tandatangan.",
+    "saveFirst": "Simpan penandatangan ini dahulu, kemudian tambah sijil tandatangan.",
+    "errors": {
+      "fileRequired": "Pilih fail .p12 atau .pfx.",
+      "fileType": "Pilih fail PKCS#12 (.p12 atau .pfx).",
+      "certificate_invalid": "Sijil ini tidak dapat dibuka - semak fail dan kata laluan",
+      "certificate_expired": "Sijil ini telah tamat tempoh. Muat naik yang masih sah.",
+      "not_signatory": "Hanya penandatangan ini atau pemilik boleh menandatangani bagi pihaknya.",
+      "sign_requires_final": "Hanya dokumen yang dimuktamadkan boleh ditandatangani.",
+      "no_certificate": "Penandatangan ini tidak mempunyai sijil tandatangan."
+    },
+    "summary": "Sijil tandatangan: {holder} · sah sehingga {date}",
+    "unavailable": "Sijil tandatangan tidak tersedia"
+  },
+  "holidays": {
+    "intro": "Tarikh akhir, tarikh matang dan semakan invois dikira mengikut hari perniagaan. Tambah cuti yang diumumkan, atau tandakan satu hari yang pelabuhan anda beroperasi. Perubahan berkuat kuasa mulai sekarang dan disimpan dalam log audit.",
+    "readOnly": "Pemilik dan pentadbir menukar cuti.",
+    "country": "Negara",
+    "year": "Tahun",
+    "noCountries": "Ruang kerja anda belum mempunyai negara. Pilih negara asal dalam Syarikat dahulu.",
+    "noCalendar": {
+      "title": "Belum ada kalendar cuti untuk {country}",
+      "body": "Hanya Sabtu dan Ahad dikira sebagai hari bukan bekerja sehingga anda menambah cuti. Tambah hari pelabuhan atau pejabat anda tutup."
+    },
+    "listTitle": "Cuti di {country}, {year}",
+    "count": "{count, plural, one {# cuti} other {# cuti}}",
+    "list": "Cuti",
+    "empty": {
+      "title": "Tiada cuti disenaraikan",
+      "body": "Tiada apa disenaraikan untuk negara dan tahun ini. Tambah cuti jika ia telah diumumkan."
+    },
+    "add": "Tambah cuti",
+    "remove": "Buang",
+    "removeAria": "Buang {name} pada {day}",
+    "undo": "Buat asal",
+    "undoAria": "Buat asal perubahan untuk {name} pada {day}",
+    "restore": "Pulihkan",
+    "restoreAria": "Pulihkan {name} pada {day}",
+    "source": {
+      "library": "Perpustakaan",
+      "workspace": "Ruang kerja anda",
+      "removed": "Dibuang oleh ruang kerja anda"
+    },
+    "added": "{day} ditambah sebagai cuti",
+    "removed": "{name} dibuang daripada kalendar",
+    "undone": "{day} kembali kepada tetapan perpustakaan",
+    "undoTitle": "Buat asal perubahan ini untuk {name}?",
+    "undoBody": "Hari itu kembali kepada kalendar perpustakaan. Tarikh akhir yang telah menggunakannya akan dikira semula.",
+    "undoConfirm": "Buat asal perubahan",
+    "restoreTitle": "Pulihkan {name}?",
+    "restoreBody": "Hari itu dikira sebagai cuti semula. Tarikh akhir yang telah menggunakannya akan dikira semula.",
+    "restoreConfirm": "Pulihkan cuti",
+    "dialog": {
+      "addTitle": "Tambah cuti",
+      "addBody": "Untuk {country}. Tambah cuti yang diumumkan atau yang tidak diketahui oleh perpustakaan.",
+      "addConfirm": "Tambah cuti",
+      "removeTitle": "Teruskan tanpa {name}",
+      "removeBody": "{day} berhenti dikira sebagai cuti bagi ruang kerja anda. Sebabnya disimpan dalam log audit.",
+      "removeConfirm": "Buang daripada kalendar",
+      "day": "Tarikh",
+      "nameReason": "Nama dan sebab",
+      "nameReasonHint": "Contohnya: Hari Raya Aidilfitri (diumumkan)",
+      "reason": "Sebab",
+      "reasonHint": "Contohnya: pelabuhan beroperasi pada hari ini"
+    },
+    "errors": {
+      "dayRequired": "Pilih tarikh.",
+      "dayYear": "Pilih tarikh dalam {year}.",
+      "reasonRequired": "Masukkan sebab: ia disimpan dalam log audit.",
+      "exists": "Ruang kerja anda sudah mempunyai perubahan untuk hari ini. Buat asalnya dahulu."
+    },
+    "calc": {
+      "title": "Hari perniagaan dari satu tarikh",
+      "intro": "Kira dari satu tarikh di {country}, melangkau hujung minggu dan cuti.",
+      "from": "Dari",
+      "days": "Hari perniagaan",
+      "go": "Kira",
+      "result": "{days, plural, one {# hari perniagaan} other {# hari perniagaan}} selepas {from} ialah {date}",
+      "weekendsOnly": "Tiada kalendar cuti untuk negara ini, jadi hanya Sabtu dan Ahad dilangkau.",
+      "failed": "Kami tidak dapat mengira itu. Cuba lagi."
+    },
+    "reasonLine": "Sebab: {reason}"
+  },
+  "eInvoicing": {
+    "title": "E-invois",
+    "intro": "Nyatakan skim e-invois negara setiap entiti yang terpakai kepadanya, dan sejak bila. Semakan invois dan tarikh akhir menggunakan jawapan anda.",
+    "readOnly": "Pemilik dan pentadbir menukar jawapan e-invois.",
+    "noAccess": "Anda memerlukan akses kepada tetapan ruang kerja untuk melihat e-invois.",
+    "noEntities": "Belum ada entiti sah.",
+    "noSchemes": "Belum ada skim e-invois untuk {country}.",
+    "list": "Skim e-invois bagi {name}",
+    "issuedThrough": "Dikeluarkan melalui {name}",
+    "phases": "Fasa bagi {name}",
+    "phase": "Dari {date}: {scope}",
+    "phaseWithThreshold": "Dari {date}: {scope} (ambang {amount})",
+    "unansweredHint": "Belum dijawab: semakan invois tidak dapat menentukan sama ada skim ini terpakai.",
+    "choice": "Adakah entiti ini termasuk dalam {name}?",
+    "state": {
+      "in": "Termasuk",
+      "inSince": "Termasuk sejak {date}",
+      "out": "Tidak termasuk",
+      "unanswered": "Belum dijawab"
+    },
+    "since": "Termasuk sejak",
+    "basis": "Asas",
+    "basisHint": "Sebab ia terpakai, contohnya jualan melebihi ambang.",
+    "basisLine": "Asas: {basis}",
+    "save": "Simpan",
+    "saved": "{name} disimpan",
+    "sinceRequired": "Masukkan tarikh entiti ini termasuk dalam skop."
+  },
+  "drives": {
+    "empty": "Belum ada pemacu awan tersedia untuk ruang kerja ini.",
+    "cancel": "Batal",
+    "states": {
+      "connected": "Bersambung",
+      "connecting": "Menunggu untuk selesai",
+      "needs_attention": "Perlu disambung semula",
+      "not_connected": "Tidak bersambung",
+      "unavailable": "Belum tersedia"
+    },
+    "tileHelp": "Simpan dokumen muktamad penghantaran anda ke {name}, dan pilih fail daripadanya apabila anda memuat naik.",
+    "connect": "Sambungkan {name}",
+    "openAgain": "Mula log masuk semula",
+    "reconnect": "Sambung semula",
+    "finishHint": "Selesaikan log masuk ke {name} dalam tab baharu. Halaman ini dikemas kini dengan sendirinya.",
+    "reconnectHint": "{name} berhenti memberi respons. Sambung semula untuk terus menyimpan dokumen.",
+    "folder": "Folder: {folder}",
+    "noFolder": "Belum ada folder dipilih",
+    "chooseFolder": "Pilih folder",
+    "changeFolder": "Tukar",
+    "folderSet": "Folder penghantaran ditetapkan kepada {folder}",
+    "disconnect": "Putuskan sambungan",
+    "disconnectTitle": "Putuskan sambungan {name}?",
+    "disconnectBody": "EximFlow berhenti menyimpan dokumen ke {name}. Fail yang sudah ada dalam pemacu kekal di tempatnya.",
+    "disconnected": "{name} diputuskan sambungannya",
+    "folderDialog": {
+      "title": "Pilih folder {name} untuk penghantaran",
+      "description": "Setiap penghantaran disimpan dalam folder sendiri di dalamnya: folder / tahun / rujukan penghantaran.",
+      "use": "Guna \"{folder}\"",
+      "useNone": "Pilih folder"
+    },
+    "browser": {
+      "top": "Pemacu",
+      "path": "Laluan folder",
+      "emptyFolders": "Tiada folder di sini.",
+      "emptyFiles": "Belum ada apa-apa di sini.",
+      "more": "Muat lagi"
+    },
+    "save": {
+      "title": "Pemacu awan",
+      "description": "Dokumen muktamad penghantaran ini, disimpan ke pemacu anda sendiri.",
+      "action": "Simpan ke pemacu",
+      "none": "Belum ada apa-apa disimpan ke pemacu.",
+      "openIntegrations": "Buka integrasi",
+      "openApprovals": "Buka kelulusan",
+      "waiting": "Menunggu kelulusan",
+      "waitingToast": "Menunggu kelulusan sebelum apa-apa disimpan",
+      "startedToast": "Sedang menyimpan ke pemacu anda",
+      "scheduled": "Sedang menyimpan ke {provider}",
+      "saved": "Disimpan ke {provider} · disegerakkan {when}",
+      "keep": "Kekalkan penyegerakan",
+      "keepHint": "Simpan dokumen muktamad baharu bagi penghantaran ini secara automatik.",
+      "keepOn": "Penyegerakan dikekalkan",
+      "keepOff": "Penyegerakan dimatikan",
+      "failed": "{count, plural, one {# dokumen} other {# dokumen}} tidak dapat disimpan",
+      "dialogTitle": "Simpan dokumen ke pemacu anda",
+      "dialogDescription": "Hanya dokumen muktamad disimpan. Tiada apa dalam pemacu diubah atau dipadamkan.",
+      "drive": "Pemacu",
+      "where": "Ia pergi ke {provider}: {folder} / tahun / rujukan penghantaran.",
+      "rootMissing": "Pilih folder untuk penghantaran dalam Integrasi dahulu.",
+      "submit": "Simpan",
+      "approvalNote": "Simpanan pertama bagi penghantaran memerlukan kelulusan.",
+      "again": "Simpan semula",
+      "nothingToSave": "Belum ada dokumen muktamad untuk disimpan.",
+      "upToDateToast": "Semua yang muktamad sudah ada dalam pemacu anda.",
+      "staleToast": "Ini diubah di tempat lain. Tab ini kini menunjukkan tetapan semasa.",
+      "notConnected": "Pemacu ini tidak lagi disambungkan. Sambungkannya semula dalam Integrasi, kemudian simpan penghantaran ini sekali lagi.",
+      "disconnectedNote": "Disimpan ke {provider} · pemacu itu telah diputuskan"
+    },
+    "picker": {
+      "none": "Belum ada pemacu disambungkan.",
+      "error": "Pemacu anda tidak dapat dimuatkan. Cuba lagi.",
+      "hint": "Pilih satu fail. Hanya fail itu disalin ke EximFlow; pemacu tidak diubah."
+    },
+    "continue": "Teruskan ke {name}"
+  },
+  "leadSources": {
+    "title": "Sumber prospek",
+    "intro": "Sambungkan borang laman web anda atau pasaran seperti IndiaMART. Setiap prospek tiba sebagai pertanyaan yang ditandakan dengan sumbernya. Butiran prospek belum disahkan sehingga seorang ahli memilih pembeli.",
+    "create": "Tambah sumber prospek",
+    "showArchived": "Tunjuk yang diarkibkan",
+    "tableLabel": "Sumber prospek",
+    "col": {
+      "name": "Nama",
+      "kind": "Sumber",
+      "status": "Status",
+      "lastLead": "Prospek terakhir"
+    },
+    "kind": {
+      "website": "Laman web",
+      "marketplace": "Pasaran",
+      "other": "Lain-lain"
+    },
+    "marketplaceName": "Pasaran · {name}",
+    "state": {
+      "active": "Aktif",
+      "disabled": "Dinyahaktifkan",
+      "archived": "Diarkibkan"
+    },
+    "values": {
+      "never": "Belum ada prospek",
+      "unassigned": "Belum diberikan"
+    },
+    "empty": {
+      "title": "Belum ada sumber prospek",
+      "body": "Tambah borang laman web anda atau pasaran, dan prospeknya akan muncul sebagai pertanyaan."
+    },
+    "actions": {
+      "details": "Butiran",
+      "edit": "Sunting",
+      "enable": "Hidupkan",
+      "disable": "Matikan",
+      "rotate": "Tukar rahsia",
+      "archive": "Arkib"
+    },
+    "form": {
+      "createTitle": "Tambah sumber prospek",
+      "editTitle": "Sunting sumber prospek",
+      "createBody": "Namakan sumber, pilih cara ia membuktikan prospek itu sahih dan nyatakan medan mana yang perlu kami baca.",
+      "name": "Nama",
+      "namePlaceholder": "Borang hubungan laman web",
+      "kind": "Jenis",
+      "marketplace": "Nama pasaran",
+      "marketplaceHelp": "Kod pendek huruf kecil, contohnya indiamart atau alibaba.",
+      "authMode": "Cara prospek disemak",
+      "auth": {
+        "hmac": "Bertanda tangan (disyorkan)",
+        "token": "Token dalam URL (lebih lemah)"
+      },
+      "authHelp": "Sumber yang bertanda tangan menghantar tandatangan yang dibuat dengan rahsia yang hanya anda dan sumber itu ketahui.",
+      "tokenWarning": "Keselamatan lebih lemah: sesiapa yang mengetahui URL kemasukan boleh menghantar prospek. Gunakan ini hanya apabila sumber tidak dapat menandatangani permintaannya, dan arkibkan sumber jika URL bocor.",
+      "preset": "Mula daripada",
+      "presets": {
+        "generic": "Borang generik",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Mengisi pemetaan medan di bawah. Anda masih boleh menukar setiap kunci.",
+      "mapTitle": "Pemetaan medan",
+      "mapHelp": "Bagi setiap medan kami, taip kunci yang dihantar oleh sumber di bawahnya. Biarkan medan kosong untuk mengabaikannya.",
+      "theirKey": "Kunci mereka",
+      "keyPlaceholder": "Tidak dipetakan",
+      "ownerHelp": "Pertanyaan baharu daripada sumber ini diberikan kepada orang ini.",
+      "enabled": "Terima prospek daripada sumber ini",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "submitCreate": "Tambah sumber",
+      "conflict": "Seseorang telah menukar sumber ini semasa anda menyunting. Muat semulanya untuk melihat perubahan mereka.",
+      "reload": "Muat semula"
+    },
+    "field": {
+      "contact_name": "Nama kenalan",
+      "company": "Syarikat",
+      "email": "E-mel",
+      "phone": "Telefon",
+      "country": "Negara",
+      "message": "Mesej",
+      "product": "Produk",
+      "quantity": "Kuantiti",
+      "source_ref": "Rujukan"
+    },
+    "issues": {
+      "name_required": "Masukkan nama untuk sumber ini.",
+      "name_long": "Gunakan paling banyak {max} aksara.",
+      "marketplace_format": "Gunakan huruf kecil, nombor, sengkang dan garis bawah, sehingga {max} aksara.",
+      "map_empty": "Petakan sekurang-kurangnya satu medan.",
+      "key_long": "Kunci boleh mempunyai paling banyak {max} aksara."
+    },
+    "detail": {
+      "facts": "Fakta tentang sumber prospek ini",
+      "intakeUrl": "URL kemasukan",
+      "intakeHelp": "Borang atau pasaran anda menghantar setiap prospek ke alamat ini.",
+      "copy": "Salin URL",
+      "authMode": "Disemak oleh",
+      "owner": "Pemilik lalai",
+      "lastLead": "Prospek terakhir",
+      "created": "Ditambah",
+      "mapping": "Pemetaan medan",
+      "ours": "Medan kami",
+      "theirs": "Kunci mereka",
+      "secretNote": "Rahsia tandatangan tidak ditunjukkan semula. Tukarkannya untuk mendapat yang baharu.",
+      "tokenNote": "Sumber ini disemak oleh token dalam URLnya, jadi tiada rahsia tandatangan."
+    },
+    "secret": {
+      "createdTitle": "Sumber prospek ditambah",
+      "rotatedTitle": "Rahsia tandatangan baharu",
+      "warning": "Salin rahsia sekarang. Ia hanya ditunjukkan sekali dan tidak boleh dipulihkan; jika hilang, tukarkannya.",
+      "label": "Rahsia tandatangan",
+      "urlLabel": "URL kemasukan",
+      "copy": "Salin",
+      "copyUrl": "Salin URL",
+      "copyFailed": "Tidak dapat menyalin. Pilih teks dan salin secara manual.",
+      "done": "Saya sudah menyimpannya",
+      "howTo": "Tandatangani setiap permintaan: hantar pengepala X-EximFlow-Signature dengan nilai sha256= diikuti HMAC-SHA256 bagi badan permintaan mentah, dengan rahsia ini sebagai kunci.",
+      "tokenOnly": "Sumber ini disemak oleh token dalam URLnya, jadi tiada rahsia tandatangan untuk disimpan. Simpan URL ini secara peribadi."
+    },
+    "rotate": {
+      "title": "Tukar rahsia tandatangan?",
+      "body": "Rahsia baharu dibuat dan yang lama berhenti berfungsi serta-merta. Kemas kininya di mana sahaja sumber menandatangani permintaannya.",
+      "confirm": "Tukar rahsia"
+    },
+    "archive": {
+      "title": "Arkibkan sumber prospek ini?",
+      "body": "URL kemasukannya berhenti memberi respons. Pertanyaan yang telah dibuatnya kekal seperti sediakala.",
+      "confirm": "Arkibkan"
+    },
+    "toast": {
+      "copied": "Disalin",
+      "saved": "Disimpan",
+      "enabled": "Sumber prospek dihidupkan",
+      "disabled": "Sumber prospek dimatikan",
+      "archived": "Sumber prospek diarkibkan"
+    }
+  },
+  "credits": {
+    "intro": "Kredit AI untuk ruang kerja ini: baki, cara ia digunakan dan cara memohon tambahan.",
+    "earlyAccess": "Percuma semasa akses awal",
+    "amount": "{count, plural, other {{value} kredit}}",
+    "balance": {
+      "title": "Baki",
+      "left": "Baki {amount}",
+      "cycle": "daripada {amount} bulan ini · ditetapkan semula pada {date}"
+    },
+    "state": {
+      "ok": "Masih banyak",
+      "low": "Hampir habis",
+      "exhausted": "Habis: AI dijeda sehingga lebih banyak kredit ditambah. Anda masih boleh bekerja secara manual.",
+      "exhaustedContinues": "Habis: AI terus berjalan, tetapi penggunaan tambahan tidak dilindungi. Mohon tambahan kredit untuk melindunginya.",
+      "notMetered": "Kredit belum dihidupkan untuk ruang kerja ini."
+    },
+    "request": {
+      "button": "Mohon tambahan kredit",
+      "waiting": "Permohonan {reference} menunggu semakan"
+    },
+    "usage": {
+      "title": "Penggunaan bulan ini",
+      "used": "{amount} digunakan",
+      "byFeature": "Mengikut ciri",
+      "byMeter": "Mengikut pengukur",
+      "share": "{percent} daripada penggunaan",
+      "colMeter": "Pengukur",
+      "colUsed": "Digunakan",
+      "colCredits": "Kredit",
+      "empty": "Belum ada penggunaan AI bulan ini.",
+      "unfunded": "{amount} tidak dilindungi"
+    },
+    "rates": {
+      "title": "Cara kredit dikira",
+      "body": "Setiap kerja AI menggunakan kredit pada kadar ini.",
+      "perUnit": {
+        "page": "{amount} setiap halaman",
+        "message": "{amount} setiap mesej",
+        "draft": "{amount} setiap draf",
+        "action": "{amount} setiap tindakan",
+        "question": "{amount} setiap soalan",
+        "minute": "{amount} setiap minit",
+        "record_month": "{amount} setiap rekod sebulan",
+        "call": "{amount} setiap panggilan",
+        "container_month": "{amount} setiap kontena sebulan"
+      }
+    },
+    "history": {
+      "title": "Sejarah",
+      "label": "Sejarah kredit",
+      "colDate": "Tarikh",
+      "colWhat": "Apa",
+      "colChange": "Perubahan",
+      "colBalance": "Baki selepas itu",
+      "empty": "Belum ada perubahan kredit.",
+      "loadMore": "Muat lagi"
+    },
+    "dialog": {
+      "title": "Mohon tambahan kredit",
+      "body": "Beritahu pasukan EximFlow untuk apa anda memerlukan kredit. Pasukan menyemak setiap permohonan dan menghantar e-mel kepada anda.",
+      "reason": "Untuk apa anda memerlukan kredit?",
+      "send": "Hantar permohonan",
+      "cancel": "Batal",
+      "sent": "Permohonan dihantar. Pasukan EximFlow akan menyemaknya dan menghantar e-mel kepada anda.",
+      "open": "Anda sudah mempunyai permohonan yang menunggu semakan.",
+      "notEnabled": "Kredit belum dihidupkan untuk ruang kerja ini.",
+      "required": "Beritahu kami untuk apa anda memerlukan kredit."
+    }
+  }
+}

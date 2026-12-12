@@ -4,11 +4,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { useAiEnabled } from "@/lib/api/me";
-import { useDesk, useDeskCases, useDeskTurns, type DeskKey } from "@/lib/api/desks";
+import { useDesk, useDeskAccuracy, useDeskCases, useDeskTurns, type DeskKey } from "@/lib/api/desks";
 import { useApprovalQueue } from "@/lib/api/approvals";
 import { deskGroupOf, urgencyOf } from "@/lib/api/approvals/logic";
 import { useAutomations } from "@/lib/api/automations";
-import { useAccuracy } from "@/lib/api/autonomy";
 import { buildMatrix } from "@/lib/api/autonomy/logic/matrix";
 import { DESK_ACTIONS, DESK_JOBS, RECIPIENT_CLASSES } from "@/lib/api/autonomy/catalogue";
 import { formatCountdown } from "@/lib/format";
@@ -32,13 +31,14 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
   const turns = useDeskTurns(ai.enabled ? desk : null);
   const queue = useApprovalQueue({}, { enabled: ai.enabled });
   const automations = useAutomations(ai.enabled);
-  const accuracy = useAccuracy(ai.enabled);
+  const accuracy = useDeskAccuracy(ai.enabled);
   const now = useNow(60_000);
   useBreadcrumb(deskName(desk));
   const waiting = useMemo(() => queue.items.filter((a) => deskGroupOf(a) === desk), [queue.items, desk]);
   const matrix = useMemo(() => buildMatrix(automations.data ?? [], [], { actions: DESK_ACTIONS[desk], columns: RECIPIENT_CLASSES }), [automations.data, desk]);
   const jobs = (accuracy.data?.jobs ?? []).filter((j) => j.job === `${desk}_desk` || (DESK_JOBS[desk] as readonly string[]).includes(j.job));
   const active = cases.items.filter((c) => c.status !== "closed");
+  const caseRefs = useMemo(() => new Map(cases.items.map((c) => [c.id, c.subject_ref])), [cases.items]);
 
   if (!ai.loading && !ai.enabled)
     return (
@@ -52,12 +52,12 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
     <div data-screen="AI-DSK-D">
       <PageHeader
         title={deskName(desk)}
-        meta={d.data ? tx(`modeHints.${d.data.mode}`) : undefined}
+        meta={d.data ? (d.data.available ? tx(`modeHints.${d.data.mode}`) : t("desks.notAvailable")) : undefined}
         crumbs={[{ label: t("desks.title"), href: "/ai/desks" }, { label: deskName(desk) }]}
-        actions={d.data && (actor.permissions.includes("settings:manage") ? <ModeControl desk={desk} mode={d.data.mode} /> : <ModeChip mode={d.data.mode} />)}
+        actions={d.data && (actor.permissions.includes("settings:manage") ? <ModeControl desk={desk} mode={d.data.mode} disabled={!d.data.available} /> : <ModeChip mode={d.data.mode} />)}
       />
       <PageBody>
-        {d.data?.mode === "off" && <p className="m-0 rounded-control border border-line bg-subtle px-3 py-2.5 text-[13px] text-ink-3">{t("desks.offNote")}</p>}
+        {d.data?.mode === "off" && d.data.available && <p className="m-0 rounded-control border border-line bg-subtle px-3 py-2.5 text-[13px] text-ink-3">{t("desks.offNote")}</p>}
         {d.data?.mode === "shadow" && <p className="m-0 rounded-control border border-transparent px-3 py-2.5 text-[13px] text-ink-2 ring-ai">{t("desks.shadowNote")}</p>}
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_400px]">
           <div className="flex min-w-0 flex-col gap-5">
@@ -71,7 +71,9 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
               ) : cases.query.error ? (
                 <ErrorPanel error={cases.query.error} onRetry={() => cases.query.refetch()} compact />
               ) : !active.length ? (
-                <p className="m-0 px-4 py-8 text-center text-[13px] text-ink-4">{t("desks.noCases")}</p>
+                <p className="m-0 px-4 py-8 text-center text-[13px] text-ink-4" data-empty-cases={d.data?.mode === "off" ? "off" : !d.data ? "none" : "idle"}>
+                  {d.data?.mode === "off" ? t("desks.noCasesOff") : !d.data ? t("desks.noCasesNone") : t("desks.noCases")}
+                </p>
               ) : (
                 <ul className="m-0 list-none divide-y divide-hairline p-0">
                   {active.map((c) => (
@@ -90,7 +92,7 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
               ) : (
                 <ul className="m-0 list-none divide-y divide-hairline p-0">
                   {turns.items.slice(0, 12).map((x) => (
-                    <TurnRow key={x.id} turn={x} showCase />
+                    <TurnRow key={x.id} turn={caseRefs.has(x.case_id) ? { ...x, subject_ref: caseRefs.get(x.case_id) ?? "" } : x} showCase />
                   ))}
                 </ul>
               )}

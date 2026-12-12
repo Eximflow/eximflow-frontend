@@ -16,5 +16,6 @@ export { mockDocumentsApi } from "./mock/adapter";
 export { resetDocumentsMock, settleMockExtractions, MOCK_IDS as DOCUMENTS_MOCK_IDS } from "./mock/state";
 export { documentsKeys, documentEventKeys, invalidateForDocumentEvent, registerDocumentsStream, type DocumentPart, type DocumentStreamEvent } from "./keys";
 export * from "./hooks";
-export { recordsApi, type RecordKind, type RecordBrief, type PartyBrief, type ContactBrief } from "./records";
+export { recordsApi, type RecordKind, type RecordBrief, type PartyBrief, type PartyRole, type ContactBrief } from "./records";
 export * from "./records-hooks";
+export * from "./template-sample";

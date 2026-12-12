@@ -9,7 +9,7 @@ import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
 import type { Subject } from "@/lib/api/core/keys";
 import type { Schema } from "@/lib/api/core/typed";
 import { versionOf } from "@/lib/api/core/etag";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 
 export type Task = Schema<"app__schemas__records__TaskRead">;
 export type TaskStatus = Schema<"TaskStatus">;
@@ -39,13 +39,13 @@ function task(subject: Subject, title: string, o: Partial<Task> = {}): Task {
     priority: "normal",
     source: "manual",
     assignee_type: "human",
-    assignee_user_id: demoUser.id,
+    assignee_user_id: demoPerson().id,
     due_at: due,
     remind_at: null,
     overdue: !!due && Date.parse(due) < Date.now() && status !== "done",
     completed_at: null,
     created_at: fromNow(-2 * DAY),
-    created_by: demoUser.id,
+    created_by: demoPerson().id,
     archived_at: null,
     version: 1,
     ...o,
@@ -64,7 +64,7 @@ function tasksOf(subject: Subject): Task[] {
         due_at: fromNow(2 * DAY),
         status: "waiting_external",
         checklist: [
-          { id: "chk_1", label: "Latest shipment date matches the booking", done: true, done_at: fromNow(-HOUR), done_by: demoUser.id, position: 0 },
+          { id: "chk_1", label: "Latest shipment date matches the booking", done: true, done_at: fromNow(-HOUR), done_by: demoPerson().id, position: 0 },
           { id: "chk_2", label: "Partial shipments allowed", done: false, done_at: null, done_by: null, position: 1 },
           { id: "chk_3", label: "Documents required list agreed", done: false, done_at: null, done_by: null, position: 2 },
         ],
@@ -110,7 +110,7 @@ if (!hasMockOp("create_task"))
     const subject = { type: body.subject_type, id: body.subject_id };
     const item = task(subject, body.title.trim(), {
       due_at: body.due_at ?? null,
-      assignee_user_id: body.assignee_user_id ?? demoUser.id,
+      assignee_user_id: body.assignee_user_id ?? demoPerson().id,
       priority: body.priority ?? "normal",
       detail: body.detail ?? null,
       created_at: new Date().toISOString(),
@@ -154,7 +154,7 @@ if (!hasMockOp("update_checklist_item"))
         {
           ...cur,
           checklist: cur.checklist.map((x) =>
-            x.id === path!.checklist_item_id ? { ...x, label: body?.label ?? x.label, done: body?.done ?? x.done, done_at: body?.done ? new Date().toISOString() : body?.done === false ? null : x.done_at, done_by: body?.done ? demoUser.id : x.done_by } : x,
+            x.id === path!.checklist_item_id ? { ...x, label: body?.label ?? x.label, done: body?.done ?? x.done, done_at: body?.done ? new Date().toISOString() : body?.done === false ? null : x.done_at, done_by: body?.done ? demoPerson().id : x.done_by } : x,
           ),
         },
         ifMatch,

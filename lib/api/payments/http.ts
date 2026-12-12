@@ -4,7 +4,8 @@ import { etagFor } from "@/lib/api/core/etag";
 import { request } from "@/lib/api/core/http";
 import type { Query } from "@/lib/api/core/config";
 import type { PaymentsApi } from "./api";
-import type { ForwardContract, Page, ShipmentMargin, VendorBill } from "./types";
+import { lineAllocationEdits, serviceBillCreateToApi, serviceBillHeaderToApi, vendorBillFromApi, vendorBillQueryToApi, type RealVendorBill } from "./real-bills";
+import type { ForwardContract, Page, VendorBill } from "./types";
 
 const id = (v: string) => encodeURIComponent(v);
 const q = (o: object | undefined) => o as Query | undefined;
@@ -15,30 +16,50 @@ export const paymentsHttp: PaymentsApi = {
   settings: () => callOp("get_payment_settings"),
   updateSettings: (body, version) => callOp("update_payment_settings", { body, ifMatch: version === undefined ? undefined : etagFor(version) }),
 
-  // MOCK: GET /fx-contracts not in openapi.json (API_PLAN §11 FX-02, status "new").
-  forwards: (query) => request<Page<ForwardContract>>("/fx-contracts", { query: q(query) }),
-  // MOCK: GET /fx-contracts/{id} not in openapi.json.
-  forward: (fid) => request<ForwardContract>(`/fx-contracts/${id(fid)}`),
-  // MOCK: POST /fx-contracts not in openapi.json.
-  bookForward: (body, opts) => request<ForwardContract>("/fx-contracts", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: POST /fx-contracts/{id}/utilise not in openapi.json.
-  utiliseForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/utilise`, { method: "POST", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /fx-contracts/{id}/rollover not in openapi.json.
-  rolloverForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/rollover`, { method: "POST", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /fx-contracts/{id}/cancel not in openapi.json.
-  cancelForward: (fid, body, version) => request<ForwardContract>(`/fx-contracts/${id(fid)}/cancel`, { method: "POST", body, ifMatch: etagFor(version) }),
+  forwards: (query) => callOp("list_fx_contracts", { query }) as Promise<Page<ForwardContract>>,
+  forward: (fid) => callOp("get_fx_contract", { path: { fx_contract_id: fid } }),
+  bookForward: (body, opts) => callOp("create_fx_contract", { body, idempotencyKey: opts?.idempotencyKey }),
+  utiliseForward: (fid, body, version) => callOp("utilise_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  rolloverForward: (fid, body, version) => callOp("rollover_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  cancelForward: (fid, body, version) => callOp("cancel_fx_contract", { path: { fx_contract_id: fid }, body, ifMatch: etagFor(version) }),
+  undoForwardUtilisation: (fid, utilisationId, reason, version) =>
+    callOp("undo_fx_contract_utilisation", { path: { fx_contract_id: fid, utilisation_id: utilisationId }, query: { reason }, ifMatch: etagFor(version) }),
 
-  // MOCK: GET /vendor-bills not in openapi.json (API_PLAN §11 CST-01/02, status "new").
-  vendorBills: (query) => request<Page<VendorBill>>("/vendor-bills", { query: q(query) }),
-  // MOCK: GET /vendor-bills/{id} not in openapi.json.
-  vendorBill: (bid) => request<VendorBill>(`/vendor-bills/${id(bid)}`),
-  // MOCK: POST /vendor-bills not in openapi.json.
-  createVendorBill: (body, opts) => request<VendorBill>("/vendor-bills", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /vendor-bills/{id} not in openapi.json.
-  updateVendorBill: (bid, body, version) => request<VendorBill>(`/vendor-bills/${id(bid)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
-  // MOCK: DELETE /vendor-bills/{id} not in openapi.json.
-  archiveVendorBill: (bid, version) => request<VendorBill>(`/vendor-bills/${id(bid)}`, { method: "DELETE", ifMatch: etagFor(version) }),
+  // The list maps the backend's real bill rows (no lines or allocations on a list row).
+  vendorBills: (query) => {
+    const params = vendorBillQueryToApi(query);
+    // The backend has no "disputed" status: asking for only that matches nothing (an empty status list would match everything).
+    if (query?.status?.length && params.status.length === 0) return Promise.resolve<Page<VendorBill>>({ items: [], next_cursor: null });
+    return request<Page<RealVendorBill>>("/vendor-bills", { query: q(params) }).then((p) => ({ ...p, items: p.items.map((r) => ({ ...vendorBillFromApi(r), listed_category: query?.category ?? null, listed_shipment_id: query?.shipment_id ?? null })) }));
+  },
+  vendorBill: (bid) => request<RealVendorBill>(`/vendor-bills/${id(bid)}`).then(vendorBillFromApi),
+  // --- #79: shipment-cost (service) bills on the generated operations.
+  createVendorBill: (body, opts) => callOp("create_vendor_bill", { body: serviceBillCreateToApi(body), idempotencyKey: opts?.idempotencyKey }).then(vendorBillFromApi),
+  // A saved service bill's PATCH takes header fields only; what each line is charged to is replaced line by line (`If-Match` moves on with each write).
+  updateVendorBill: async (bid, body, version) => {
+    const saved = vendorBillFromApi(await callOp("get_vendor_bill", { path: { vendor_bill_id: bid } }));
+    let current = version;
+    let last: RealVendorBill | null = null;
+    const header = serviceBillHeaderToApi(body, saved);
+    if (header) {
+      last = await callOp("update_vendor_bill", { path: { vendor_bill_id: bid }, body: header, ifMatch: etagFor(current) });
+      current = last.version;
+    }
+    for (const edit of lineAllocationEdits(body, saved)) {
+      last = await callOp("put_vendor_bill_allocations", { path: { vendor_bill_id: bid, line_id: edit.line_id }, body: edit.body, ifMatch: etagFor(current) });
+      current = last.version;
+    }
+    return last ? vendorBillFromApi(last) : saved;
+  },
+  transitionVendorBill: (bid, body, version) =>
+    callOp("transition_vendor_bill", { path: { vendor_bill_id: bid }, body: { to: body.to, reason: body.reason ?? null }, ifMatch: etagFor(version) }).then(vendorBillFromApi),
+  // The 204 has no body and the hooks refetch: answer a minimal archived bill.
+  archiveVendorBill: async (bid, version) => {
+    await callOp("delete_vendor_bill", { path: { vendor_bill_id: bid }, ifMatch: etagFor(version) });
+    return { id: bid, archived_at: new Date().toISOString(), version: version + 1 } as VendorBill;
+  },
+  // --- end #79
 
-  // MOCK: GET /shipments/{id}/margin not in openapi.json (API_PLAN §11 MRG-01, status "new").
-  shipmentMargin: (sid) => request<ShipmentMargin>(`/shipments/${id(sid)}/margin`),
+  shipmentMargin: (sid) => callOp("get_shipment_margin", { path: { shipment_id: sid } }),
+  salesOrderMargin: (oid) => callOp("get_sales_order_margin", { path: { sales_order_id: oid } }),
 };

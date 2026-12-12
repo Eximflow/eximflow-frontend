@@ -17,7 +17,7 @@ import type {
   CheckRun,
   CheckRunRequest,
   CheckWorkflow,
-  ConsistencyMatrix,
+  ConsistencyRead,
   CorrectionRequestCreate,
   CourierDispatch,
   CourierDispatchCreate,
@@ -37,7 +37,9 @@ import type {
   DocumentReview,
   DocumentSet,
   DocumentSetCreate,
+  DocumentSetReissue,
   DocumentSetSend,
+  DocumentSetSendResult,
   DocumentSetUpdate,
   DocumentTemplate,
   DocumentTemplateCreate,
@@ -59,8 +61,11 @@ import type {
   RequirementCreate,
   RequirementUpdate,
   Revision,
+  ReissueRead,
+  ReissueRequest,
   ShipmentRequirements,
   SignedUrl,
+  TemplateLayoutSchema,
   TemplatePreviewRequest,
   TemplateVariant,
   TemplateVariantCreate,
@@ -144,6 +149,10 @@ export interface DocumentsApi {
   generated(id: string, opts?: ReadOpts): Promise<GeneratedDocument>;
   /** generated_document_html: GET /generated-documents/{id}/html */
   generatedHtml(id: string, opts?: ReadOpts): Promise<string>;
+  // #229 out-of-date start
+  /** reissue_generated_document: POST /generated-documents/{id}/reissue (If-Match = etagFor(generated.version)) → the new proposed version and the changes it dropped. */
+  reissue(id: string, body: ReissueRequest, opts: WriteOpts): Promise<ReissueRead>;
+  // #229 out-of-date end
   /** export_generated_document: GET /generated-documents/{id}/export?format= → a file. */
   exportGenerated(id: string, format: ExportFormat): Promise<Blob>;
   /** get_document_data: GET /documents/{id}/data */
@@ -178,8 +187,8 @@ export interface DocumentsApi {
   requestCorrection(id: string, body: CorrectionRequestCreate, opts?: WriteOpts): Promise<ProposalOutcome>;
   /** ai_check_shipment: POST /shipments/{id}/ai-check (needs Document check switched on). */
   aiCheckShipment(shipmentId: string): Promise<CheckWorkflow>;
-  /** MOCK: GET /shipments/{id}/consistency not in openapi.json. */
-  consistency(shipmentId: string, opts?: ReadOpts): Promise<ConsistencyMatrix>;
+  /** get_shipment_consistency: GET /shipments/{id}/consistency (computed when asked; works with AI off). */
+  consistency(shipmentId: string, opts?: ReadOpts): Promise<ConsistencyRead>;
 
   /* required documents (DOC-12) */
   /** shipment_requirements: GET /shipments/{id}/requirements */
@@ -202,6 +211,8 @@ export interface DocumentsApi {
   template(id: string, opts?: ReadOpts): Promise<DocumentTemplate>;
   /** list_builtin_templates: GET /document-templates/builtin */
   builtinTemplates(opts?: ReadOpts): Promise<BuiltinTemplate[]>;
+  /** get_template_layout_schema: GET /document-templates/layout-schema — what each designer block can print. */
+  templateLayoutSchema(opts?: ReadOpts): Promise<TemplateLayoutSchema>;
   /** create_template: POST /document-templates */
   createTemplate(body: DocumentTemplateCreate, opts?: WriteOpts): Promise<DocumentTemplate>;
   /** update_template: PATCH /document-templates/{id} (If-Match). */
@@ -219,22 +230,28 @@ export interface DocumentsApi {
   /** put_letterhead: PUT /workspace/letterhead (multipart) */
   uploadLetterhead(file: Blob, filename?: string): Promise<BrandImage>;
 
-  /* MOCK: buyer variants (TPL-03) */
+  /* buyer variants (TPL-03) */
   variants(type: ComposeDocType, opts?: ReadOpts): Promise<TemplateVariant[]>;
   createVariant(type: ComposeDocType, body: TemplateVariantCreate, opts?: WriteOpts): Promise<TemplateVariant>;
   updateVariant(type: ComposeDocType, id: string, body: TemplateVariantUpdate, opts: WriteOpts): Promise<TemplateVariant>;
   archiveVariant(type: ComposeDocType, id: string, opts: WriteOpts): Promise<void>;
 
-  /* MOCK: document sets (DOC-10) */
+  /* document sets (DOC-10) */
   documentSets(shipmentId: string | null, opts?: ListOpts): Promise<{ items: DocumentSet[]; next_cursor: string | null }>;
   documentSet(id: string, opts?: ReadOpts): Promise<DocumentSet>;
   createDocumentSet(body: DocumentSetCreate, opts?: WriteOpts): Promise<DocumentSet>;
   updateDocumentSet(id: string, body: DocumentSetUpdate, opts: WriteOpts): Promise<DocumentSet>;
-  mergeDocumentSet(id: string): Promise<DocumentSet>;
-  sendDocumentSet(id: string, body: DocumentSetSend, opts?: WriteOpts): Promise<ProposalOutcome>;
+  /** merge_document_set: POST /document-sets/{id}/merge (If-Match). Run again after items change. */
+  mergeDocumentSet(id: string, opts?: WriteOpts): Promise<DocumentSet>;
+  /** send_document_set: POST /document-sets/{id}/send (202, Idempotency-Key) → the outbound message. */
+  sendDocumentSet(id: string, body: DocumentSetSend, opts?: WriteOpts): Promise<DocumentSetSendResult>;
+  // set reissue start
+  /** reissue_document_set: POST /document-sets/{id}/reissue (If-Match = etagFor(set.version), Idempotency-Key) → the set back in draft and what was redrafted. All or nothing. */
+  reissueDocumentSet(id: string, opts: WriteOpts): Promise<DocumentSetReissue>;
+  // set reissue end
   archiveDocumentSet(id: string, opts: WriteOpts): Promise<void>;
 
-  /* MOCK: courier dispatches (DOC-11) */
+  /* courier dispatches (DOC-11) */
   dispatches(shipmentId: string | null, opts?: ListOpts): Promise<{ items: CourierDispatch[]; next_cursor: string | null }>;
   dispatch(id: string, opts?: ReadOpts): Promise<CourierDispatch>;
   createDispatch(body: CourierDispatchCreate, opts?: WriteOpts): Promise<CourierDispatch>;

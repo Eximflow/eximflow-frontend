@@ -472,7 +472,8 @@
     "removeBody": "Solo se quita de este registro. El documento sigue en Documentos y en otros registros.",
     "removeConfirm": "Quitar archivo",
     "removed": "Archivo quitado de este registro",
-    "downloadUnavailable": "Este archivo de demostración no tiene contenido para descargar."
+    "downloadUnavailable": "Este archivo de demostración no tiene contenido para descargar.",
+    "openFile": "Abrir archivo"
   },
   "comments": {
     "mention": "Personas que mencionar",
@@ -624,6 +625,10 @@
       "parties": "contrapartes",
       "products": "productos",
       "contacts": "contactos"
+    },
+    "unavailable": {
+      "title": "Esta importación aún no se puede abrir aquí",
+      "body": "{file} importa registros que esta pantalla aún no gestiona. No se ha cambiado nada."
     },
     "title": "Importar {noun}",
     "steps": "Pasos de la importación",
@@ -838,6 +843,17 @@
   },
   "viewsUi": {
     "today": "Hoy",
+    "toolbar": {
+      "filter": "Filtrar",
+      "filterActive": "Filtrar, {count} activos",
+      "display": "Opciones de visualización",
+      "groupBy": "Agrupar por",
+      "showEmpty": "Mostrar grupos vacíos",
+      "savedHint": "Guardado como tu vista de esta página. Los administradores pueden definir la vista predeterminada del equipo en Ajustes."
+    },
+    "grouped": {
+      "empty": "No hay nada aquí"
+    },
     "board": {
       "stays": "{item} se queda en {column}.",
       "moved": "{item} se movió a {column}.",

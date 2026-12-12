@@ -4,18 +4,22 @@
  * (`pricing_status: incomplete` + what's missing); only drafts change lines and terms; supplier dates while open;
  * recording `acknowledged_on` on an issued order moves it to acknowledged; the status table with a reason to
  * cancel; archive drafts only (409 `not_a_draft`), restore for owners/admins; amounts hidden from roles that may
- * not see costs. Supplier advances (PO-05) wait for an approval unless recorded as already paid.
+ * not see costs. Supplier advances and payments (PO-05, ADR 0122) are recorded, never sent: drafted, then recorded or cancelled with a reason.
  */
 import type { Dependent } from "@/lib/api/core/errors";
 import { mockResponse } from "@/lib/api/core/mock";
-import { toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
+import { cmp, toFixed, toPlain, tryDec } from "@/lib/api/products/decimal";
 import { checkVersion, conflict, fieldError, forbidden, hasDependents, matchesQuery, mockCan, mockCostsVisible, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct, registerProductDependents } from "@/lib/api/products/mock";
 import { partyById, partyHasRole } from "@/lib/api/products/parties";
 import { advanceIssue, advancesTotal, minorUnits, OPEN, priceOrder, STATUS_LABEL, totalsByCurrency, transitionIssue, updateIssue } from "./logic";
 import { PO, purchaseOrderFixtures, type StoredPo, type StoredPoLine } from "./fixtures";
 import type { PurchaseOrderBoardParams, PurchaseOrderListParams, PurchasingApi } from "./api";
-import type { OutgoingPayment, PurchaseOrderDetail, PurchaseOrderLineIn, PurchaseOrderLineRead, PurchaseOrderRead, PurchaseOrderStatus } from "./types";
+import type { OutgoingPayment, OutgoingPaymentCreate, OutgoingPaymentTransition, OutgoingPaymentUpdate, PurchaseOrderDetail, PurchaseOrderLineIn, PurchaseOrderLineRead, PurchaseOrderRead, PurchaseOrderStatus } from "./types";
+
+const KIND_LABEL: Record<OutgoingPayment["kind"], string> = { advance: "Advance", payment: "Payment" };
+const METHOD_LABEL: Record<OutgoingPayment["method"], string> = { bank_transfer: "Bank transfer", cheque: "Cheque", card: "Card", cash: "Cash", other: "Other" };
+const PAYMENT_STATUS_LABEL: Record<OutgoingPayment["status"], string> = { drafted: "Draft", recorded: "Recorded", cancelled: "Cancelled" };
 
 let orders: StoredPo[] = purchaseOrderFixtures();
 let payments: OutgoingPayment[] = paymentFixtures();
@@ -76,33 +80,44 @@ function paymentFixtures(): OutgoingPayment[] {
     const p = fx[poN - 1];
     return {
       id: `00000043-0000-7000-8000-${n.toString(16).padStart(12, "0")}`,
-      ref: `OP-26-${String(n).padStart(4, "0")}`,
+      ref: `OP/26-27/${String(n).padStart(4, "0")}`,
       kind: "advance",
+      kind_label: KIND_LABEL.advance,
+      status,
+      status_label: PAYMENT_STATUS_LABEL[status],
+      payee_party_id: p.supplier_id,
+      payee_name: partyById(p.supplier_id)?.name ?? null,
       purchase_order_id: p.id,
       purchase_order_ref: p.ref,
-      supplier_id: p.supplier_id,
-      supplier_name: partyById(p.supplier_id)?.name ?? "",
+      bill_reference: null,
       amount,
       currency: p.currency,
-      paid_on: null,
-      reference: null,
-      status,
-      approval_id: status === "recorded" ? null : `0000a110-0000-7000-8000-${n.toString(16).padStart(12, "0")}`,
-      requested_by: "Priya Raman",
-      decided_by: null,
-      decided_at: null,
-      reason: null,
+      payment_date: todayIsoOffset(-n),
+      method: "bank_transfer",
+      method_label: METHOD_LABEL.bank_transfer,
+      bank_reference: null,
+      bank_account_id: null,
+      bank_charges: null,
+      converted_amount: null,
+      converted_currency: null,
+      fx_rate: null,
+      fx_rate_date: null,
       notes: null,
-      version: 1,
+      recorded_at: null,
+      recorded_by: null,
+      cancelled_at: null,
+      cancel_reason: null,
       created_at: fromNowDays(-n),
-      updated_at: fromNowDays(-n),
+      version: 1,
+      vendor_bill_id: null,
+      vendor_bill_number: null,
       ...o,
     };
   };
   return [
-    pay(1, 2, "4284000.00", "awaiting_approval", { notes: "50% advance per terms." }),
-    pay(2, 5, "2480.40", "recorded", { paid_on: todayIsoOffset(-28), reference: "SWIFT MT103 TRK2611045" }),
-    pay(3, 7, "4700000.00", "paid", { kind: "balance", paid_on: todayIsoOffset(-55), reference: "UTR HDFCN52611190044", decided_by: "Arjun Mehta", decided_at: fromNowDays(-56) }),
+    pay(1, 2, "4284000.00", "drafted", { notes: "50% advance per terms." }),
+    pay(2, 5, "2480.40", "recorded", { payment_date: todayIsoOffset(-28), bank_reference: "SWIFT MT103 TRK2611045", recorded_at: fromNowDays(-28), recorded_by: "Priya Raman" }),
+    pay(3, 7, "4700000.00", "recorded", { kind: "payment", payment_date: todayIsoOffset(-55), bank_reference: "UTR HDFCN52611190044", recorded_at: fromNowDays(-55), recorded_by: "Arjun Mehta" }),
   ];
 }
 
@@ -139,6 +154,7 @@ function read(o: StoredPo): PurchaseOrderRead {
     id: o.id,
     ref: o.ref,
     trade_direction: o.trade_direction,
+    trade_flow: o.trade_flow,
     currency: o.currency,
     minor_units: minorUnits(o.currency) ?? 2,
     incoterm: o.incoterm as PurchaseOrderRead["incoterm"],
@@ -195,8 +211,13 @@ function detail(o: StoredPo): PurchaseOrderDetail {
     line_discount: visible ? (lineResults[i]?.discount ?? null) : null,
     line_total: visible ? (lineResults[i]?.net ?? null) : null,
     sales_order_line_id: l.sales_order_line_id,
+    // Goods receipts live in the stock mock; here nothing is received yet (balance = ordered - accepted).
+    received_qty: "0",
+    accepted_qty: "0",
+    rejected_qty: "0",
+    balance_qty: l.quantity,
   }));
-  return { ...read(o), lines, document: poDocuments.get(o.id) ?? null };
+  return { ...read(o), lines, document: poDocuments.get(o.id) ?? null, receipt_status: "not_received" };
 }
 
 function filtered(q: PurchaseOrderListParams): StoredPo[] {
@@ -309,6 +330,7 @@ export const mockPurchasingApi: PurchasingApi = {
       status: "draft",
       status_reason: null,
       trade_direction: body.trade_direction ?? "export",
+      trade_flow: body.trade_flow ?? "direct",
       supplier_id: body.supplier_id,
       sales_order_id: body.sales_order_id ?? null,
       currency: body.currency,
@@ -393,92 +415,163 @@ export const mockPurchasingApi: PurchasingApi = {
     return mockResponse(detail(save({ ...o, archived_at: null, version: o.version + 1, updated_at: nowIso() })));
   },
 
-  // MOCK: GET /outgoing-payments?purchase_order_id= not in openapi.json
   async payments(poId) {
-    requirePermission("trade:read");
     requireOrder(poId);
-    if (!mockCostsVisible()) throw forbidden("Your role can't see supplier costs.", "costs_hidden");
-    return mockResponse(payments.filter((p) => p.purchase_order_id === poId).sort((a, b) => b.created_at.localeCompare(a.created_at)));
+    return (await listPaymentsOp({ purchase_order_id: poId, limit: 200 })).items;
   },
-
-  // MOCK: POST /outgoing-payments not in openapi.json
-  async createPayment(body) {
-    if (!mockCan("finance:write") && !mockCan("trade:write")) throw forbidden("Your role doesn't allow this.");
-    const o = requireOrder(body.purchase_order_id);
-    if (o.archived_at) throw conflict("subject_archived", "This record is archived.");
-    if (!OPEN.has(o.status) || o.status === "draft") throw conflict("not_payable", "Advances go against an issued, open purchase order.");
-    const total = read(o).total_amount;
-    const counted = advancesTotal(payments.filter((p) => p.purchase_order_id === o.id), o.currency);
-    const issue = advanceIssue(body, { currency: o.currency, total_amount: total }, counted);
-    if (issue) throw fieldError(issue.field ?? "amount", issue.code, issue.code);
-    refSeq += 1;
-    const now = nowIso();
-    const recorded = !!body.paid_on && !!body.reference;
-    if (recorded && body.paid_on! > todayIso()) throw fieldError("paid_on", "paid_on_future", "paid_on_future");
-    const p: OutgoingPayment = {
-      id: newId(PO.payment),
-      ref: `OP-26-${String(refSeq).padStart(4, "0")}`,
-      kind: body.kind ?? "advance",
-      purchase_order_id: o.id,
-      purchase_order_ref: o.ref,
-      supplier_id: o.supplier_id,
-      supplier_name: partyById(o.supplier_id)?.name ?? "",
-      amount: toFixed(tryDec(body.amount)!, minorUnits(o.currency) ?? 2),
-      currency: o.currency,
-      paid_on: recorded ? body.paid_on! : null,
-      reference: recorded ? body.reference! : null,
-      // Nothing leaves without approval: a request to pay waits in Approvals.
-      status: recorded ? "recorded" : "awaiting_approval",
-      approval_id: recorded ? null : newId(0xa110),
-      requested_by: "You",
-      decided_by: null,
-      decided_at: null,
-      reason: null,
-      notes: body.notes ?? null,
-      version: 1,
-      created_at: now,
-      updated_at: now,
-    };
-    payments = [p, ...payments];
-    return mockResponse(p);
-  },
-
-  // MOCK: decided through POST /approvals/{approval_id}/approve|reject (the approvals module)
-  async decidePayment(id, decision, reason) {
-    requirePermission("approvals:decide");
-    const p = payments.find((x) => x.id === id);
-    if (!p) throw notFound("Payment");
-    if (p.status !== "awaiting_approval") throw conflict("not_pending", "This payment isn't waiting for a decision.");
-    if (decision === "reject" && !reason?.trim()) throw conflict("reason_required", "Give a reason to reject.");
-    const next: OutgoingPayment = { ...p, status: decision === "approve" ? "approved" : "rejected", decided_by: "You", decided_at: nowIso(), reason: reason ?? null, version: p.version + 1, updated_at: nowIso() };
-    payments = payments.map((x) => (x.id === id ? next : x));
-    return mockResponse(next);
-  },
-
-  // MOCK: PATCH /outgoing-payments/{id} not in openapi.json
-  async markPaymentPaid(id, body, version) {
-    if (!mockCan("finance:write")) throw forbidden("Only finance can mark a payment paid.");
-    const p = payments.find((x) => x.id === id);
-    if (!p) throw notFound("Payment");
-    checkVersion(p.version, version);
-    if (p.status !== "approved") throw conflict("not_approved", "Only an approved payment can be marked paid.");
-    if (!body.reference?.trim()) throw fieldError("reference", "reference_required", "reference_required");
-    if (!body.paid_on || body.paid_on > todayIso()) throw fieldError("paid_on", "paid_on_future", "paid_on_future");
-    const next: OutgoingPayment = { ...p, status: "paid", paid_on: body.paid_on, reference: body.reference.trim(), version: p.version + 1, updated_at: nowIso() };
-    payments = payments.map((x) => (x.id === id ? next : x));
-    return mockResponse(next);
-  },
-
-  // MOCK: POST /outgoing-payments/{id}/cancel not in openapi.json
-  async cancelPayment(id, reason, version) {
-    if (!mockCan("finance:write") && !mockCan("trade:write")) throw forbidden("Your role doesn't allow this.");
-    const p = payments.find((x) => x.id === id);
-    if (!p) throw notFound("Payment");
-    checkVersion(p.version, version);
-    if (p.status === "paid" || p.status === "recorded") throw conflict("already_paid", "A paid payment can't be cancelled; record a refund instead.");
-    if (!reason.trim()) throw conflict("reason_required", "Give a reason for this change.");
-    const next: OutgoingPayment = { ...p, status: "cancelled", reason, version: p.version + 1, updated_at: nowIso() };
-    payments = payments.map((x) => (x.id === id ? next : x));
-    return mockResponse(next);
-  },
+  createPayment: (body) => createPayment(body),
+  updatePayment: (id, body, version) => updatePayment(id, body, version),
+  transitionPayment: (id, body, version) => transitionPayment(id, body, version),
 };
+
+/* ---------------- /outgoing-payments (recorded, never sent) ---------------- */
+
+function readAccess(): void {
+  if (!mockCan("finance:read") && !mockCan("trade:read")) throw forbidden("Your role doesn't allow this.", "forbidden");
+  if (!mockCostsVisible()) throw forbidden("Your role can't see supplier costs.", "costs_hidden");
+}
+
+function writeAccess(): void {
+  if (!mockCan("finance:write")) throw forbidden("Your role doesn't allow this (needs finance:write).");
+}
+
+function requirePayment(id: string): OutgoingPayment {
+  const p = payments.find((x) => x.id === id);
+  if (!p) throw notFound("Payment");
+  return p;
+}
+
+function savePayment(p: OutgoingPayment): OutgoingPayment {
+  payments = payments.map((x) => (x.id === p.id ? p : x));
+  return structuredClone(p);
+}
+
+export interface PaymentListQuery {
+  purchase_order_id?: string | null;
+  status?: readonly string[] | null;
+  kind?: readonly string[] | null;
+  payee_party_id?: string | null;
+  currency?: string | null;
+  cursor?: string | null;
+  limit?: number | null;
+}
+
+export async function listPaymentsOp(q: PaymentListQuery) {
+  readAccess();
+  const rows = payments
+    .filter((p) => (!q.purchase_order_id || p.purchase_order_id === q.purchase_order_id) && (!q.status?.length || q.status.includes(p.status)) && (!q.kind?.length || q.kind.includes(p.kind)) && (!q.payee_party_id || p.payee_party_id === q.payee_party_id) && (!q.currency || p.currency === q.currency))
+    .sort((a, b) => b.created_at.localeCompare(a.created_at));
+  return mockResponse(pageOf(rows, q.cursor, q.limit));
+}
+
+export async function getPayment(id: string) {
+  readAccess();
+  return mockResponse(structuredClone(requirePayment(id)));
+}
+
+/** Drafts and recorded payments in the order's currency count against its total (ADR 0122 §3). */
+function checkAgainstOrder(o: StoredPo, payee: string, amount: string, currency: string, ignoreId?: string): void {
+  if (o.archived_at) throw conflict("subject_archived", "This record is archived.");
+  if (!OPEN.has(o.status) || o.status === "draft") throw conflict("not_payable", "Advances go against an issued, open purchase order.");
+  if (payee !== o.supplier_id) throw conflict("payee_not_supplier", "The payee must be the order's supplier.");
+  const total = read(o).total_amount;
+  const counted = advancesTotal(payments.filter((p) => p.purchase_order_id === o.id && p.id !== ignoreId), o.currency);
+  const issue = advanceIssue({ amount, currency }, { currency: o.currency, total_amount: total }, counted);
+  if (issue) throw issue.code === "advance_exceeds_total" ? conflict("exceeds_purchase_order", "That's more than what's left to pay.", issue.params) : fieldError(issue.field ?? "amount", issue.code, issue.code);
+}
+
+function checkDate(d: string): void {
+  if (d > todayIso()) throw fieldError("payment_date", "paid_on_future", "paid_on_future");
+}
+
+export async function createPayment(body: OutgoingPaymentCreate) {
+  writeAccess();
+  if (!partyById(body.payee_party_id)) throw notFound("Payee");
+  const amount = String(body.amount);
+  if (!tryDec(amount)) throw fieldError("amount", "amount_positive", "amount_positive");
+  const o = body.purchase_order_id ? requireOrder(body.purchase_order_id) : null;
+  if (o) checkAgainstOrder(o, body.payee_party_id, amount, body.currency);
+  else {
+    const issue = advanceIssue({ amount, currency: body.currency }, { currency: body.currency, total_amount: null }, "0");
+    if (issue) throw fieldError(issue.field ?? "amount", issue.code, issue.code);
+  }
+  if (body.record) checkDate(body.payment_date);
+  refSeq += 1;
+  const now = nowIso();
+  const method = body.method ?? "bank_transfer";
+  const kind = body.kind ?? "payment";
+  const num = (v: unknown) => (v === null || v === undefined || v === "" ? null : String(v));
+  const p: OutgoingPayment = {
+    id: newId(PO.payment),
+    ref: `OP/26-27/${String(refSeq).padStart(4, "0")}`,
+    kind,
+    kind_label: KIND_LABEL[kind],
+    status: body.record ? "recorded" : "drafted",
+    status_label: PAYMENT_STATUS_LABEL[body.record ? "recorded" : "drafted"],
+    payee_party_id: body.payee_party_id,
+    payee_name: partyById(body.payee_party_id)?.name ?? null,
+    purchase_order_id: o?.id ?? null,
+    purchase_order_ref: o?.ref ?? null,
+    bill_reference: body.bill_reference ?? null,
+    amount: toFixed(tryDec(amount)!, minorUnits(body.currency) ?? 2),
+    currency: body.currency,
+    payment_date: body.payment_date,
+    method,
+    method_label: METHOD_LABEL[method],
+    bank_reference: body.bank_reference ?? null,
+    bank_account_id: body.bank_account_id ?? null,
+    bank_charges: num(body.bank_charges),
+    converted_amount: num(body.converted_amount),
+    converted_currency: body.converted_currency ?? null,
+    fx_rate: num(body.fx_rate),
+    fx_rate_date: body.fx_rate_date ?? null,
+    notes: body.notes ?? null,
+    recorded_at: body.record ? now : null,
+    recorded_by: body.record ? "You" : null,
+    cancelled_at: null,
+    cancel_reason: null,
+    created_at: now,
+    version: 1,
+    vendor_bill_id: null,
+    vendor_bill_number: null,
+  };
+  payments = [p, ...payments];
+  return mockResponse(structuredClone(p));
+}
+
+export async function updatePayment(id: string, body: OutgoingPaymentUpdate, version: number) {
+  writeAccess();
+  const p = requirePayment(id);
+  checkVersion(p.version, version);
+  if (p.status === "cancelled") throw conflict("outgoing_payment_locked", "A cancelled payment can't change.");
+  const patch = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)) as Partial<OutgoingPayment>;
+  if (p.status === "recorded") {
+    const locked = Object.keys(patch).filter((k) => !["notes", "bank_reference", "bill_reference"].includes(k));
+    if (locked.length) throw conflict("outgoing_payment_locked", "A recorded payment takes notes and references only. Cancel it and record again.");
+  }
+  const next: OutgoingPayment = { ...p, ...patch };
+  if (patch.amount !== undefined) next.amount = toFixed(tryDec(String(patch.amount)) ?? tryDec("0")!, minorUnits(next.currency) ?? 2);
+  if (patch.method) next.method_label = METHOD_LABEL[patch.method];
+  if (patch.kind) next.kind_label = KIND_LABEL[patch.kind];
+  if (p.status === "drafted") {
+    const amt = tryDec(next.amount);
+    if (!amt || cmp(amt, 0) <= 0) throw fieldError("amount", "amount_positive", "amount_positive");
+    const o = next.purchase_order_id ? requireOrder(next.purchase_order_id) : null;
+    if (o) checkAgainstOrder(o, next.payee_party_id, next.amount, next.currency, p.id);
+  }
+  return mockResponse(savePayment({ ...next, version: p.version + 1 }));
+}
+
+export async function transitionPayment(id: string, body: OutgoingPaymentTransition, version: number) {
+  writeAccess();
+  const p = requirePayment(id);
+  checkVersion(p.version, version);
+  if (body.to === "cancelled") {
+    if (p.status === "cancelled") throw conflict("bad_transition", "Already cancelled.", { current: p.status, target: body.to });
+    if (!body.reason?.trim()) throw conflict("reason_required", "Give a reason for this change.");
+    return mockResponse(savePayment({ ...p, status: "cancelled", status_label: PAYMENT_STATUS_LABEL.cancelled, cancelled_at: nowIso(), cancel_reason: body.reason.trim(), version: p.version + 1 }));
+  }
+  if (p.status !== "drafted") throw conflict("bad_transition", "Only a draft can be recorded.", { current: p.status, target: body.to });
+  checkDate(p.payment_date);
+  return mockResponse(savePayment({ ...p, status: "recorded", status_label: PAYMENT_STATUS_LABEL.recorded, recorded_at: nowIso(), recorded_by: "You", version: p.version + 1 }));
+}

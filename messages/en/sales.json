@@ -41,7 +41,9 @@
     "whatsapp": "WhatsApp",
     "phone": "Phone",
     "portal": "Buyer portal",
-    "manual": "Typed in"
+    "manual": "Typed in",
+    "website": "Website",
+    "marketplace": "Marketplace"
   },
   "paymentMethod": {
     "advance": "Advance payment",
@@ -157,7 +159,11 @@
     "destinationCountry": "Destination country",
     "destinationPort": "Port of discharge",
     "notes": "Notes",
-    "source": "Source"
+    "source": "Source",
+    "taxRate": "Tax rate",
+    "taxRatePct": "Tax rate %",
+    "taxRateNotStated": "Not stated",
+    "taxRateRange": "Enter a rate from 0 to 100 with up to 4 decimals"
   },
   "tabs": {
     "overview": "Overview",
@@ -232,7 +238,11 @@
     "attachment": "Attached: {name}",
     "scheduled": "Sending in {time}",
     "sentForYou": "Sent",
-    "markedSentMessageFailed": "Marked sent — the message couldn't go. Send again.",
+    "stillQueued": "The quotation was not sent, but its message is still queued. Undo it to call it back.",
+    "unnamedContact": "A contact",
+    "firstContactTitle": "First message to this contact",
+    "firstContactBody": "You haven't written to these contacts before. Check the address is right before sending:",
+    "firstContactConfirm": "Send anyway",
     "defaultSubject": "Quotation {ref}",
     "defaultBody": "Dear buyer,\n\nPlease find our quotation {ref} attached, valid until {validUntil}.\n\nKind regards",
     "description": "Your send is the approval. It goes out after a short undo window.",
@@ -275,9 +285,12 @@
     "overLimit": "Over the buyer's credit limit",
     "noLimit": "No credit limit set for this buyer",
     "decide": "Confirming is your call; owners approve orders over the limit.",
-    "otherCurrency": "The buyer's limit is in {currency}; this order isn't added to it.",
+    "otherCurrency": "Exposure is shown in {currency}, the workspace's base currency. This order is in another currency, so it isn't added.",
     "overdue": "{amount} overdue",
-    "used": "{pct}% of the limit used"
+    "used": "{pct}% of the limit used",
+    "unconverted": "{amounts} not counted: no exchange rate.",
+    "heldTitle": "Held for credit approval",
+    "heldBody": "This order is over the buyer's credit limit, so it wasn't confirmed. The figures below are the buyer's live exposure; a credit approval confirms it."
   },
   "lostReasons": {
     "price": "Price too high",
@@ -410,7 +423,23 @@
     "openInInbox": "Open in Inbox",
     "quotationDrafted": "Quotation {ref} drafted",
     "sourceMessage": "This enquiry came in by {source}.",
-    "terms": "Terms"
+    "terms": "Terms",
+    "owner": {
+      "label": "Owner",
+      "mine": "My enquiries",
+      "unassigned": "Unassigned",
+      "former": "Former member",
+      "hint": "The person who handles this enquiry. It starts with you.",
+      "changed": "Owner changed to {name}",
+      "cleared": "Owner removed. The enquiry is unassigned.",
+      "notMember": "That person isn't an active member of this workspace.",
+      "stale": "This enquiry was changed by someone else. Reload to see the latest.",
+      "reload": "Reload",
+      "emptyTitle": "No enquiries assigned to you",
+      "emptyBody": "Enquiries you own will appear here.",
+      "showAll": "Show all",
+      "loadedOnly": "With several people chosen, the filter applies to the rows already loaded."
+    }
   },
   "filters": {
     "dates": "Dates",
@@ -602,6 +631,9 @@
     "toConfirm": "To confirm"
   },
   "quotation": {
+    "fromApproval": "Drafted with Purser and approved in Approvals",
+    "fromPurserMark": "Drafted with Purser",
+    "openApproval": "Open approval",
     "revision": "Revision {n}",
     "addLines": "Add lines to price the quotation.",
     "byAmount": "Amount",
@@ -751,6 +783,40 @@
       "per_lot": "Per lot",
       "per_unit": "Per unit",
       "percent": "Percent"
+    },
+    "pack": {
+      "howLabel": "Rate for {programme}",
+      "manual": "Type a rate",
+      "pack": "Rate from your country pack",
+      "asOf": "Rates in force on {date} for goods to {country}",
+      "asOfNoDestination": "Rates in force on {date}. The buyer has no country, so only rates without a destination limit apply.",
+      "loadFailed": "Your country pack's rates couldn't load. You can still type a rate.",
+      "noLongerInPack": "Your country pack no longer has rates for {programme}. Type a rate instead.",
+      "matched": "matches {prefix}",
+      "fromHs": "HS code: no national export code on the product",
+      "notified": "notified {rate}%",
+      "cap": "Cap",
+      "inForce": "In force {from} to {to}",
+      "inForceOpen": "In force from {from}",
+      "sources": "Sources",
+      "addCode": "Add the export code",
+      "status": {
+        "applied": "Applied",
+        "unverified": "Not applied: the rate hasn't been checked against its source yet",
+        "no_code": "No export code on this product for your country",
+        "no_rate": "No rate in force for this code, date and destination",
+        "cap_unit": "Not applied: the cap is per a unit this line can't be converted to",
+        "fx_missing": "Not applied: no exchange rate for the cap's currency"
+      },
+      "unverifiedBanner": "Rates on {n} line(s) haven't been checked against their source yet, so they aren't counted. Check the sources, then use them if they're right.",
+      "useAnyway": "Use the unchecked rates anyway",
+      "undoConfirm": "Don't use them",
+      "confirmedPending": "You confirmed this rate. It counts when you save the cost sheet.",
+      "confirmedSaved": "Applied: you confirmed this rate",
+      "ladderPending": "Rates from your country pack are added to \"With incentives\" when you save the cost sheet.",
+      "capPer": "per {unit}",
+      "rate": "{rate}%",
+      "packKept": "{programme} stays on your country pack's rate, and the sheet keeps it when you save."
     }
   },
   "marginDialog": {
@@ -944,5 +1010,282 @@
     "on_hold": "On hold",
     "closed": "Closed",
     "cancelled": "Cancelled"
+  },
+  "exportControl": {
+    "title": "Export control",
+    "subtitle": "Controlled or not yet classified products on this order need a decision before it can be confirmed.",
+    "line": "Line {n}",
+    "regimeUnknown": "Control list",
+    "status": {
+      "ok": "Cleared",
+      "needs_classification": "Needs classification",
+      "needs_decision": "Needs decision",
+      "licence_insufficient": "Licence not enough",
+      "catch_all_flagged": "Flagged for review",
+      "unknown": "Needs attention"
+    },
+    "actions": {
+      "classify": "Classify",
+      "decide": "Decide",
+      "change": "Change"
+    },
+    "blockedTitle": "Confirming was stopped by export control",
+    "blockedBody": "These lines still need attention:",
+    "blockedLine": "Line {n} · {regime} · {status}",
+    "blockedGeneric": "Some lines still need an export-control decision. Resolve each row below, then confirm again.",
+    "noDecideAccess": "Your role can view export control but not decide it.",
+    "loadError": "Export control could not be loaded.",
+    "decision": {
+      "licence": "Licence {number}",
+      "noLicence": "No licence needed: {reason}",
+      "catchAll": "Catch-all answered",
+      "overridden": "Approved by an approver"
+    },
+    "dialog": {
+      "title": "Export control · line {n}",
+      "subtitle": "{regime} · {code}",
+      "notListed": "Not on the list",
+      "needLicence": "Does this need a licence?",
+      "licenceNo": "No licence needed",
+      "licenceYes": "Licence required",
+      "reason": "Why no licence is needed",
+      "reasonOptional": "Note (optional)",
+      "pickLicence": "Licence that covers this line",
+      "noLicences": "No licence is registered for {regime} yet. Add one in Compliance, then come back.",
+      "balance": "Balance {amount}",
+      "balanceNone": "No cap",
+      "validTo": "valid to {date}",
+      "why": {
+        "expired": "Expired",
+        "not_valid": "Not valid yet",
+        "exhausted": "No balance left",
+        "country": "Does not cover {country}",
+        "regime": "Another control list",
+        "end_users": "Names no end user for this order",
+        "items": "Does not name this item"
+      },
+      "catchAllIntro": "This product is not on the control list. Answer the catch-all questions for the buyer in {country}.",
+      "countryUnknown": "the buyer's country",
+      "questions": {
+        "military_end_use": "Is it for a military end use?",
+        "wmd_concern": "Is there a concern about weapons of mass destruction?",
+        "sanctioned_end_user": "Is the end user sanctioned?"
+      },
+      "overrideReason": "Why it can go ahead",
+      "needsApprover": "A \"yes\" needs someone who can approve decisions. Ask an approver to answer for this line.",
+      "overrideNote": "A \"yes\" is recorded as an approver's override.",
+      "save": "Save decision",
+      "saved": "Decision saved for line {n}"
+    }
+  },
+  "poDraft": {
+    "button": "Draft with AI",
+    "suggested": "Suggested by AI: buyer PO number and date. Review them, then attach."
+  },
+  "returns": {
+    "title": "Returns",
+    "one": "Return",
+    "noun": "returns",
+    "returnGoods": "Return goods",
+    "emptyTitle": "No returns yet",
+    "emptyBody": "When a buyer rejects goods, open a return from the shipment’s More menu. It will appear here.",
+    "emptyAction": "Open shipments",
+    "cols": {
+      "ref": "Return",
+      "buyer": "Buyer",
+      "shipment": "Shipment",
+      "resolution": "Resolution",
+      "value": "Value",
+      "created": "Opened",
+      "status": "Status"
+    },
+    "quick": {
+      "open": "Not finished",
+      "coming": "Goods coming back"
+    },
+    "status": {
+      "open": "Open",
+      "agreed": "Agreed",
+      "in_transit": "In transit",
+      "received": "Received",
+      "closed": "Closed",
+      "cancelled": "Cancelled"
+    },
+    "reason": {
+      "quality": "Quality",
+      "damage": "Damage",
+      "wrong_item": "Wrong item",
+      "short_shelf_life": "Short shelf life",
+      "excess": "Excess quantity",
+      "other": "Other"
+    },
+    "resolution": {
+      "credit_note": "Credit note",
+      "replacement": "Replacement",
+      "repair": "Repair",
+      "discount_kept": "Buyer keeps the goods at a discount",
+      "write_off": "Write-off"
+    },
+    "tabs": {
+      "resolution": "Resolution",
+      "lines": "Lines"
+    },
+    "lines": {
+      "product": "Product",
+      "quantity": "Quantity",
+      "reason": "Reason",
+      "value": "Value",
+      "total": "Total"
+    },
+    "panel": {
+      "physical": "Goods come back",
+      "physicalYes": "Yes, the goods are sent back to us",
+      "physicalNo": "No, the buyer keeps or disposes of them",
+      "reason": "Reason",
+      "creditNote": "Credit note",
+      "onInvoice": "invoice {number}",
+      "noCreditNote": "Created when the return is agreed",
+      "reimport": "Re-import shipment",
+      "noReimport": "Not created yet",
+      "replacementTitle": "Replacement",
+      "replacementAction": "Create a replacement order",
+      "replacementBody": "Orders start from a quotation. Start one for {buyer} with the same products; nothing is filled in for you.",
+      "repair": "Repair the goods and ship them back to the buyer.",
+      "stock": "Goods received back are not booked into stock yet. Record them as a lot by hand, on hold until checked."
+    },
+    "agree": {
+      "action": "Agree",
+      "needsFinance": "Agreeing a credit note needs finance access. Ask someone in finance to agree this return.",
+      "needsTrade": "Agreeing a return needs trade access."
+    },
+    "reimport": {
+      "action": "Create re-import shipment"
+    },
+    "move": {
+      "in_transit": "Record in transit",
+      "received": "Mark received",
+      "closed": "Close return",
+      "cancelled": "Cancel return",
+      "done": {
+        "in_transit": "Return is in transit",
+        "received": "Return received",
+        "closed": "Return closed",
+        "cancelled": "Return cancelled"
+      }
+    },
+    "record": {
+      "creditNoteCreated": "Credit note {number} created",
+      "agreed": "Return agreed",
+      "reimportCreated": "Re-import shipment {ref} created",
+      "working": "Working…",
+      "conflictTitle": "Changed by someone else",
+      "conflictBody": "This return changed after you opened it. Reload to see the latest, then try again.",
+      "reload": "Reload"
+    },
+    "invoice": {
+      "label": "Invoice for the credit note",
+      "hint": "The credit note is raised against this invoice.",
+      "none": "This shipment has no invoice yet. Create the invoice first.",
+      "placeholder": "No invoice chosen",
+      "save": "Save invoice",
+      "saved": "Invoice saved"
+    },
+    "cancel": {
+      "title": "Cancel this return?",
+      "description": "A cancelled return can’t be reopened.",
+      "keep": "Keep return",
+      "confirm": "Cancel return",
+      "reason": "Why is it cancelled?",
+      "required": "Say why you are cancelling this return."
+    },
+    "drawer": {
+      "title": "Return goods from {ref}",
+      "description": "Choose what comes back, why, and how it is settled.",
+      "cancel": "Cancel",
+      "submit": "Open return",
+      "loading": "Checking what is still returnable…",
+      "retry": "Try again",
+      "nothing": "Nothing on this shipment can still be returned.",
+      "lines": "Shipment lines",
+      "lineFact": "Shipped {shipped} {unit} · returnable {returnable}",
+      "quantity": "Quantity",
+      "reason": "Reason",
+      "note": "Note",
+      "resolution": "Resolution",
+      "physical": "Goods come back",
+      "physicalHint": "Switch on if the goods are sent back to you. You can then create the re-import shipment.",
+      "created": "Return {ref} opened",
+      "errors": {
+        "noLines": "Choose at least one line to return.",
+        "quantity": "Enter a quantity between 0 and {available} {unit}.",
+        "exceeds": "Only {available} {unit} can still come back."
+      }
+    }
+  },
+  "lead": {
+    "title": "From the lead (not verified)",
+    "note": "This is what the sender typed. Nothing here has been checked, and nothing is sent back to them automatically. Choose the buyer before you go further.",
+    "via": "Received through {source}",
+    "duplicates": "Duplicates: {count}",
+    "duplicatesHint": "{count} repeat deliveries of this lead were ignored.",
+    "marketplaceName": "Marketplace · {name}",
+    "field": {
+      "contact_name": "Contact name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "message": "Message",
+      "product": "Product",
+      "quantity": "Quantity",
+      "source_ref": "Reference"
+    },
+    "setBuyer": "Set buyer",
+    "createParty": "Create party from this lead",
+    "pickTitle": "Set the buyer",
+    "pickBody": "Pick the party this lead is from. The enquiry then shows that party as its buyer.",
+    "pickLabel": "Buyer",
+    "pickConfirm": "Set buyer",
+    "pickCancel": "Cancel",
+    "linked": "Buyer set to {name}",
+    "stale": "Someone changed this enquiry. Reload it and try again.",
+    "reload": "Reload",
+    "confirmTitle": "Check the lead's details",
+    "confirmBody": "Nothing is copied into the new party for you except the company name as a starting point. Check each detail below yourself and type the ones you trust.",
+    "confirmCheck": "I have checked these details myself",
+    "confirmOpen": "Open the new party form",
+    "confirmCancel": "Cancel",
+    "linkedPlain": "Buyer set"
+  },
+  "rep": {
+    "label": "Sales representative",
+    "choose": "Choose a representative",
+    "agreement": "Agreement: {name}",
+    "noAgreement": "No agreement",
+    "noMatch": "No active agreement matches this order; commission won't be calculated.",
+    "saved": "Representative set on {ref}.",
+    "removed": "Representative removed from {ref}.",
+    "chooserTitle": "Which agreement applies?",
+    "chooserBody": "{name} has more than one agreement that covers this order. Choose the one to use.",
+    "candidate": "{name} · from {from}",
+    "candidateUntil": "{name} · {from} to {to}",
+    "useAgreement": "Use this agreement",
+    "conflict": "Someone changed this order while you were editing. Reload it and try again.",
+    "reload": "Reload order",
+    "editLabel": "Sales representative of {ref}"
+  },
+  "procurement": {
+    "coverage": "Procurement coverage {pct}%",
+    "coverageLabel": "Procurement coverage",
+    "none": "No components to buy for this order",
+    "openDemand": "Open demand",
+    "component": "Component",
+    "required": "Required",
+    "covered": "Covered",
+    "open": "Open",
+    "needBy": "Need by",
+    "noShipDate": "No ship date",
+    "rows": "Component rows",
+    "markReviewed": "Mark reviewed"
   }
 }

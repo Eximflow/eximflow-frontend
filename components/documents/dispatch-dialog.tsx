@@ -109,6 +109,18 @@ function DispatchForm({ open, onClose, shipmentId, dispatch }: { open: boolean; 
   const setCount = (docId: string | null, key: "originals" | "copies", v: string) => setContents((c) => c.map((x) => (x.document_id === docId ? { ...x, [key]: Math.max(0, Math.min(key === "originals" ? 10 : 20, Number(v) || 0)) } : x)));
 
   const fail = (e: unknown) => {
+    // `illegal_move` is the spelling an existing mock test pins; the backend's is dispatch_transition_invalid.
+    const code = isApiError(e) ? (e.code === "illegal_move" ? "dispatch_transition_invalid" : e.code) : undefined;
+    if (code === "courier_name_required") {
+      setFieldErrors({ courier_name: t("dispatch.errors.courier_name_required") });
+      return setProblem(t("dispatch.errors.courier_name_required"));
+    }
+    if (code === "dispatch_document_foreign" || code === "dispatch_set_foreign" || code === "dispatch_archived" || code === "dispatch_dates_invalid") return setProblem(t(`dispatch.errors.${code}`));
+    if (code === "dispatch_transition_invalid") {
+      const d = isApiError(e) ? e.problem.details : null;
+      const name = (v: unknown) => (typeof v === "string" && ["prepared", "sent", "delivered", "returned"].includes(v) ? t(`courier.status.${v as DispatchStatus}`) : String(v ?? ""));
+      return setProblem(t("dispatch.errors.dispatch_transition_invalid", { current: name(d?.current), target: name(d?.target) }));
+    }
     if (isApiError(e, "validation")) setFieldErrors(e.fieldErrors);
     setProblem(errorText(e));
   };
@@ -118,6 +130,7 @@ function DispatchForm({ open, onClose, shipmentId, dispatch }: { open: boolean; 
     setAwbTouched(true);
     if (!fixedTracking && awbProblem) return;
     if (!name.trim()) return setFieldErrors({ recipient_name: t("dispatch.recipientRequired") });
+    if (contents.length === 0) return setProblem(t("dispatch.contentsRequired"));
     const body = {
       courier,
       courier_name: courier === "other" ? courierName.trim() || null : null,
@@ -260,7 +273,7 @@ function DispatchForm({ open, onClose, shipmentId, dispatch }: { open: boolean; 
             autoComplete="off"
           />
         </div>
-        {courier === "other" && <TextInput label={t("dispatch.courierName")} value={courierName} onChange={setCourierName} disabled={readOnly} />}
+        {courier === "other" && <TextInput label={t("dispatch.courierName")} value={courierName} onChange={setCourierName} disabled={readOnly} error={fieldErrors.courier_name} />}
         {!fixedTracking && track && (
           <a href={track} target="_blank" rel="noopener noreferrer" className="-mt-2 inline-flex items-center gap-1 self-start text-[12.5px] font-medium text-action hover:underline">
             {t("dispatch.checkTracking")}

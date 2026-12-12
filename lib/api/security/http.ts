@@ -1,15 +1,13 @@
-import { request } from "@/lib/api/core/http";
-import type { SecurityApi, SecurityPolicy, SessionInfo } from "./api";
+import { api } from "@/lib/api/core/typed";
+import type { SecurityApi } from "./api";
 
 export const securityHttp: SecurityApi = {
-  // MOCK: GET /workspace/security not in openapi.json (API_PLAN §2: SET-15 has no API yet)
-  policy: () => request<SecurityPolicy>("/workspace/security"),
-  // MOCK: PUT /workspace/security not in openapi.json
-  savePolicy: (body, ifMatch) => request<SecurityPolicy>("/workspace/security", { method: "PUT", body, ifMatch }),
-  // MOCK: GET /me/sessions not in openapi.json (Clerk's session list is the real source)
-  sessions: () => request<SessionInfo[]>("/me/sessions"),
-  // MOCK: DELETE /me/sessions/{id} not in openapi.json (Clerk revokes sessions)
-  revokeSession: async (id) => {
-    await request<void>(`/me/sessions/${encodeURIComponent(id)}`, { method: "DELETE" });
+  policy: () => api.get("/workspace/security"),
+  savePolicy: (body) => api.put("/workspace/security", { body }),
+  // Sessions are Clerk-owned (E03, backend #4) and there is no backend route: in Clerk mode Security reads them
+  // through components/settings/security/clerk-sessions.tsx (Clerk's client SDK). Nothing here calls the backend.
+  sessions: async () => [],
+  revokeSession: async () => {
+    throw new Error("Sessions are managed by the sign-in provider.");
   },
 };

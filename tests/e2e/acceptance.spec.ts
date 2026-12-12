@@ -185,6 +185,8 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     const send = page.getByRole("dialog", { name: /Send quotation QT-26-/ });
     await expect(send).toBeVisible();
     await send.getByRole("button", { name: "Approve & send" }).click();
+    // The buyer's contact has never been written to: confirm the first message.
+    await page.getByRole("button", { name: "Send anyway" }).click();
     await expect(page.getByText(/Sending QT-26-\d+ to/).first()).toBeVisible();
     await expect(page.getByText("Sent").first()).toBeVisible();
 
@@ -342,8 +344,9 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     await expect(page.getByText("MSC Gülsün · 2648W").first()).toBeVisible();
     await page.getByTestId("td-card").getByRole("button", { name: "Approve draft" }).click();
     await page.getByRole("dialog").filter({ hasText: "Check and approve the draft" }).getByRole("button", { name: "Approve draft" }).click();
-    await expect(page.getByText("Draft approved").first()).toBeVisible();
+    await expect(page.getByRole("status").getByText("Draft approved")).toBeVisible();
     await page.getByRole("dialog").filter({ hasText: "Record the issued document" }).getByRole("button", { name: "Record issue" }).click();
+    await expect(page.getByRole("status").getByText("Issue recorded")).toBeVisible();
     await page.getByRole("dialog").filter({ hasText: "Record the release" }).getByRole("button", { name: "Record release" }).click();
     await expect(page.getByRole("dialog").getByText("Released", { exact: true }).first()).toBeVisible();
 

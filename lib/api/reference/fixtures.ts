@@ -15,6 +15,9 @@ export type PartyRole = S["PartyRole"];
 
 const T0 = "2026-06-01T09:00:00Z";
 
+/** A tax id as the API reads it back when its pack didn't assess it (the backend's defaults). */
+const taxId = (type: string, value: string): S["TaxIdRead"] => ({ type, value, status: "unverified", check: "none" });
+
 function party(id: string, legal_name: string, country: string, roles: PartyRole[], extra: Partial<PartyRead> = {}): PartyRead {
   return {
     id,
@@ -44,12 +47,12 @@ function party(id: string, legal_name: string, country: string, roles: PartyRole
 }
 
 export const PICKER_PARTIES: PartyRead[] = [
-  party("pty_rheinfeld", "Rheinfeld Chemie GmbH", "DE", ["customer"], { display_name: "Rheinfeld Chemie", tax_ids: [{ type: "eu_vat", value: "DE 811 204 337" }], default_currency: "EUR", language: "de" }),
-  party("pty_noor", "Noor Al Khaleej Trading LLC", "AE", ["customer"], { display_name: "Noor Al Khaleej", tax_ids: [{ type: "trn", value: "100 3349 8812 0003" }], default_currency: "USD", language: "ar", preferred_channel: "whatsapp" }),
-  party("pty_vale", "Vale Verde Alimentos Ltda", "BR", ["customer"], { display_name: "Vale Verde", tax_ids: [{ type: "cnpj", value: "12.345.678/0001-90" }], default_currency: "USD", language: "pt" }),
+  party("pty_rheinfeld", "Rheinfeld Chemie GmbH", "DE", ["customer"], { display_name: "Rheinfeld Chemie", tax_ids: [taxId("eu_vat", "DE 811 204 337")], default_currency: "EUR", language: "de" }),
+  party("pty_noor", "Noor Al Khaleej Trading LLC", "AE", ["customer"], { display_name: "Noor Al Khaleej", tax_ids: [taxId("trn", "100 3349 8812 0003")], default_currency: "USD", language: "ar", preferred_channel: "whatsapp" }),
+  party("pty_vale", "Vale Verde Alimentos Ltda", "BR", ["customer"], { display_name: "Vale Verde", tax_ids: [taxId("cnpj", "12.345.678/0001-90")], default_currency: "USD", language: "pt" }),
   party("pty_savanna", "Savanna Fresh Produce Ltd", "KE", ["customer", "consignee"], { display_name: "Savanna Fresh", default_currency: "USD" }),
   party("pty_mekong", "Mekong Textile JSC", "VN", ["supplier"], { display_name: "Mekong Textile", default_currency: "USD", language: "vi" }),
-  party("pty_harbor", "Harborline Imports Inc.", "US", ["customer", "notify_party"], { display_name: "Harborline Imports", tax_ids: [{ type: "ein", value: "84-2219031" }], default_currency: "USD" }),
+  party("pty_harbor", "Harborline Imports Inc.", "US", ["customer", "notify_party"], { display_name: "Harborline Imports", tax_ids: [taxId("ein", "84-2219031")], default_currency: "USD" }),
   party("pty_kestrel", "Kestrel Freight Forwarding Pte Ltd", "SG", ["freight_forwarder"], { display_name: "Kestrel Freight" }),
   party("pty_azure", "Azure Line Shipping", "DK", ["shipping_line"], { display_name: "Azure Line" }),
   party("pty_atlas", "Atlas Customs Brokers", "IN", ["customs_broker"], { display_name: "Atlas Customs" }),

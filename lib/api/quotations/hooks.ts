@@ -25,7 +25,7 @@ import type {
   QuotationUpdate,
 } from "@/lib/api/sales/types";
 import type { PriceLookupQuery, QuotationBoardQuery, QuotationListQuery, SendMessageInput } from "./api";
-import { quotationsApi } from "./mock";
+import { forgetQueuedContacts, quotationsApi } from "./mock";
 
 export const quotationKeys = {
   list: (q: QuotationListQuery) => [...opKey("list_quotations", { query: q }), "infinite"] as const,
@@ -33,6 +33,7 @@ export const quotationKeys = {
   detail: (id: string) => opKey("get_quotation", { path: { quotation_id: id } }),
   versions: (id: string) => opKey("list_quotation_versions", { path: { quotation_id: id } }),
   costSheet: (id: string) => opKey("get_cost_sheet", { path: { quotation_id: id } }),
+  incentiveRates: (id: string) => opKey("list_quotation_incentive_rates", { path: { quotation_id: id } }),
   costing: (body: CostingRequest) => opKey("calculate_costing", { query: body as unknown as Record<string, unknown> }),
   price: (q: PriceLookupQuery) => opKey("lookup_price", { query: q }),
 };
@@ -61,6 +62,11 @@ export function useQuotationVersions(id: string | null | undefined) {
 /** QUO-03 the saved (or prefilled) cost sheet. */
 export function useCostSheet(id: string | null | undefined, opts: { enabled?: boolean } = {}) {
   return useQuery({ queryKey: quotationKeys.costSheet(id ?? ""), queryFn: () => quotationsApi.costSheet(id as string), enabled: !!id && (opts.enabled ?? true) });
+}
+
+/** QUO-03 the pack's rate per programme and line (ADR 0138); a read-only preview. */
+export function useQuotationIncentiveRates(id: string | null | undefined, opts: { enabled?: boolean } = {}) {
+  return useQuery({ queryKey: quotationKeys.incentiveRates(id ?? ""), queryFn: () => quotationsApi.incentiveRates(id as string), enabled: !!id && (opts.enabled ?? true), staleTime: 60_000, retry: false });
 }
 
 /** QUO-03 live ladder while editing (stateless; keeps the last result while the next one loads). */
@@ -147,7 +153,7 @@ export function useSendQuotation() {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
   return useMutation({
-    mutationFn: ({ id, version, message }: { id: string; version: number; message: SendMessageInput | null }) => quotationsApi.send(id, version, message, { idempotencyKey: idem.key() }),
+    mutationFn: ({ id, version, message }: { id: string; version: number; message: SendMessageInput | null }) => quotationsApi.send(id, version, message, { idempotencyKey: idem.key(), onMessageCalledBack: idem.reset }),
     onSuccess: (r) => {
       idem.reset();
       qc.setQueryData(quotationKeys.detail(r.quotation.id), r.quotation);
@@ -239,7 +245,10 @@ export function useUndoSend() {
   return useMutation({
     mutationFn: async (outboxItemId: string) => {
       // Mock: sales answers undo for the items its own send mocks created (see lib/api/sales/outbox.ts).
-      if (getApiMode() === "mock" && takeSalesOutboxItem(outboxItemId)) return mockResponse({ approval_status: "cancelled", outbox_item: { id: outboxItemId, status: "cancelled" } } as unknown as OpResult<"undo">);
+      if (getApiMode() === "mock" && takeSalesOutboxItem(outboxItemId)) {
+        forgetQueuedContacts(outboxItemId);
+        return mockResponse({ approval_status: "cancelled", outbox_item: { id: outboxItemId, status: "cancelled" } } as unknown as OpResult<"undo">);
+      }
       return callOp("undo", { path: { outbox_item_id: outboxItemId } });
     },
     onSettled: () => invalidateSales(qc, [["interactions"], ["outbox"], ["messages"]]),

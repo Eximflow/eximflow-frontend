@@ -4,11 +4,10 @@
  * Every hook works in mock mode (lib/api/me/mock.ts answers as the demo person signed in) and http mode.
  */
 import { useQuery } from "@tanstack/react-query";
-import { getApiMode, mockResponse, request } from "@/lib/api/core";
 import { useOp, useOpMutation } from "@/lib/api/core/hooks";
-import type { OpResult } from "@/lib/api/core/ops";
+import { callOp, type OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
-import { listApprovals as listApprovalsMock } from "@/lib/api/approvals/mock/state";
+import { useAiFeatures } from "./ai-features";
 import { registerMeMocks } from "./mock";
 
 registerMeMocks();
@@ -44,66 +43,19 @@ export function useWorkspaces() {
 
 /* ---------------- nav counts ---------------- */
 
-/** Sidebar badges. */
-export interface NavCounts {
-  approvals: number;
-  shipments: number;
-  orders: number;
-  inbox: number;
-  tasks: number;
-}
-
-export interface MeApi {
-  navCounts(): Promise<NavCounts>;
-}
-
-const http: MeApi = {
-  // MOCK: GET /me/nav-counts not in openapi.json
-  navCounts: () => request<NavCounts>("/me/nav-counts"),
-};
-
-const mock: MeApi = {
-  navCounts: () => mockResponse({ approvals: listApprovalsMock({ status: "pending" }).counts.all, shipments: 38, orders: 9, inbox: 14, tasks: 6 }),
-};
-
-export const meApi: MeApi = { navCounts: () => (getApiMode() === "http" ? http : mock).navCounts() };
+/** Sidebar and phone-bar badges: `{ approvals, inbox, tasks }` (GET /me/nav-counts). */
+export type NavCounts = Schema<"NavCountsRead">;
 
 export const meKeys = { me: ["me"] as const, navCounts: ["me", "nav-counts"] as const };
 
+/** Kept on its own key (`["me", "nav-counts"]`): the stream registry and approvals hooks invalidate it. */
 export function useNavCounts() {
-  return useQuery({ queryKey: meKeys.navCounts, queryFn: meApi.navCounts, staleTime: 30_000 });
+  return useQuery({ queryKey: meKeys.navCounts, queryFn: () => callOp("get_my_nav_counts"), staleTime: 30_000 });
 }
 
 /* ---------------- AI features ---------------- */
 
-/** Every AI feature and the workspace-wide switch. */
-export function useAiFeatures() {
-  return useOp("list_ai_features", undefined, { staleTime: FIVE_MIN });
-}
-
-export interface AiGate {
-  /** The feature runs now (workspace AI on and this feature on). False while loading. */
-  enabled: boolean;
-  loading: boolean;
-  /** Why it is off, in the backend's words ("AI is off for this workspace"). */
-  reason: string | null;
-  /** The manual way to do the same job, shown where the AI surface would be. */
-  manual: string | null;
-  feature: AiFeature | null;
-}
-
-/** Gate for one AI surface: `const ai = useAiFeature("document_check"); if (!ai.enabled) show the manual path`. */
-export function useAiFeature(key: AiFeatureKey): AiGate {
-  const q = useAiFeatures();
-  const feature = q.data?.features.find((f) => f.key === key) ?? null;
-  return {
-    enabled: !!feature?.enabled,
-    loading: q.isPending,
-    reason: feature && !feature.enabled ? feature.reason_label : q.data && !q.data.enabled ? q.data.reason_label : null,
-    manual: feature?.manual ?? null,
-    feature,
-  };
-}
+export { useAiFeatures, useAiFeature, type AiGate } from "./ai-features";
 
 /** Workspace-wide AI switch. */
 export function useAiEnabled(): { enabled: boolean; loading: boolean; reason: string | null } {

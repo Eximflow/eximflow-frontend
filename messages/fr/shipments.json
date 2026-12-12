@@ -412,7 +412,8 @@
       "gross": "Poids brut",
       "volume": "Volume",
       "value": "Valeur",
-      "marks": "Marques et numéros"
+      "marks": "Marques et numéros",
+      "taxRate": "Taux de taxe"
     },
     "totals": {
       "title": "Totaux",
@@ -440,8 +441,12 @@
       "net_over_gross": "Le poids net dépasse le poids brut.",
       "negative": "Ne peut pas être négatif.",
       "not_a_number": "Saisissez un nombre.",
-      "hs_code_format": "Un code SH comporte de 6 à 10 chiffres, comme 3204.17 ou 32041700."
-    }
+      "hs_code_format": "Un code SH comporte de 6 à 10 chiffres, comme 3204.17 ou 32041700.",
+      "tax_rate_range": "Saisissez un taux de 0 à 100 avec au plus 4 décimales"
+    },
+    "taxRateLabel": "Taux de taxe %",
+    "taxRateHint": "Taux de GST, de TVA ou de taxe de vente applicable à ces marchandises dans votre pays",
+    "taxRateNotStated": "Non renseigné"
   },
   "milestones": {
     "addTitle": "Ajouter une étape",
@@ -516,7 +521,7 @@
     "save": "Enregistrer le trajet",
     "created": "Trajet ajouté",
     "saved": "Trajet enregistré",
-    "empty": "Aucun camionnage prévu pour l’instant.",
+    "empty": "Aucun transport terrestre pour l'instant",
     "leg": "Segment",
     "legs": {
       "pre_carriage": "Vers le port (pré-acheminement)",
@@ -553,13 +558,32 @@
     "permitNo": "Numéro de {permit}",
     "permitValid": "Valable jusqu’au",
     "permitHint": "Nécessaire avant le départ du camion.",
+    "toPostalCode": {
+      "default": "Code postal de destination",
+      "IN": "Code PIN de destination"
+    },
+    "toRegion": {
+      "default": "Région de destination",
+      "IN": "État de destination"
+    },
+    "toRegionHint": "Code pays et région, p. ex. {example}",
+    "distanceKm": "Distance (km)",
+    "ewayInputsHint": "Nécessaire pour le fichier {permit}",
+    "toPlace": "vers {place}",
     "permitNeeded": "{permit} est nécessaire avant le départ du camion.",
     "move": "Marquer {status}",
     "issue": {
       "transporter_name": "Choisissez ou nommez le transporteur.",
       "from_place": "Où commence le trajet ?",
-      "to_place": "Où se termine le trajet ?"
-    }
+      "to_place": "Où se termine le trajet ?",
+      "to_postal_code": "Utilisez des lettres, chiffres, espaces ou tirets, 16 caractères au maximum.",
+      "to_region": "Utilisez le code pays et région, comme {example}.",
+      "distance_km": "Saisissez un nombre entier de km entre 0 et 10000."
+    },
+    "cancelReason": "Motif de l'annulation",
+    "cancelReasonNeeded": "Indiquez pourquoi ce trajet est annulé.",
+    "conflict": "Quelqu'un d'autre a modifié ce trajet",
+    "conflictBody": "Rechargez pour voir ses modifications, puis réessayez."
   },
   "share": {
     "title": "Partager {ref}",
@@ -606,7 +630,11 @@
     "lines": "Lignes de marchandise",
     "linesHint": "{count, plural, =0 {Aucune ligne à copier.} one {# ligne, avec quantités et valeurs.} other {# lignes, avec quantités et valeurs.}}",
     "etd": "Nouvelle ETD",
-    "never": "Les dates, le crédit documentaire, la commande client, les réservations et les statuts ne sont jamais copiés."
+    "never": "Les dates, le crédit documentaire, la commande client, les réservations et les statuts ne sont jamais copiés.",
+    "skipped": "Omis car archivés : {items}.",
+    "skippedHint": "Ajoutez-les de nouveau sur la nouvelle expédition si vous en avez encore besoin.",
+    "skippedParties": "{count, plural, one {# partie} other {# parties}}",
+    "skippedProducts": "{count, plural, one {# produit} other {# produits}}"
   },
   "plan": {
     "edit": "Modifier",
@@ -846,6 +874,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Temps de franchise",
+    "kind": {
+      "origin_detention": "Surestaries à l’origine",
+      "demurrage": "Surestaries à destination",
+      "combined": "Temps de franchise à destination"
+    },
+    "daysLeft": "{count, plural, =0 {Se termine aujourd’hui} one {# jour restant} other {# jours restants}}",
+    "daysOver": "{count, plural, one {# jour de dépassement} other {# jours de dépassement}}",
+    "stopped": "Arrêté",
+    "perDay": "{money}/jour",
+    "soFar": "{money} à ce jour",
+    "rateUnknown": "Tarif inconnu",
+    "totalLabel": "Coût à ce jour, tous conteneurs :",
+    "freeDays": "{count, plural, one {# jour de franchise} other {# jours de franchise}}",
+    "tone": {
+      "neutral": "en cours",
+      "warn": "bientôt terminé",
+      "block": "franchise dépassée",
+      "stopped": "arrêté"
+    }
+  },
   "freight": {
     "title": "Offres de fret",
     "lane": "{lane} · {count} × {equipment}",
@@ -970,6 +1020,8 @@
     "noCosts": "Aucun coût enregistré pour l’instant.",
     "notCosted": "Non chiffré",
     "notBilled": "Non facturé",
+    "totalsBase": "Total en {currency}",
+    "unconverted": "Certains montants n'ont pas de taux de change et ne figurent pas dans les totaux.",
     "over": "Au-dessus",
     "under": "En dessous",
     "same": "Comme prévu",
@@ -982,11 +1034,13 @@
       "insurance": "Assurance",
       "inspection": "Inspection",
       "bank_charges": "Frais bancaires",
-      "other": "Autre"
+      "other": "Autre",
+      "port": "Frais portuaires",
+      "transport": "Transport",
+      "product_cost": "Coût du produit"
     },
     "marginCosted": "Marge prévisionnelle",
     "marginActual": "Marge à ce jour",
-    "needsRate": "Nécessite un taux de change",
     "importNote": "Les dettes sur les importations sont saisies manuellement en attendant les dettes fournisseurs des achats. L’axe Argent est à {state} ; faites-le avancer depuis Changer le statut.",
     "scroll": "Tableau, défilement horizontal"
   },
@@ -1005,7 +1059,38 @@
     "noIncentives": "Aucune demande d’incitation pour cette expédition.",
     "expected": "Attendu",
     "receivedTotal": "Reçu",
-    "claimBy": "À demander avant le {date}"
+    "claimBy": "À demander avant le {date}",
+    "dest": {
+      "title": "Exigences de destination",
+      "description": "Ce que la destination demande en plus des documents.",
+      "empty": "La destination ne demande rien de plus que les documents.",
+      "references": "Références",
+      "registrations": "Enregistrements",
+      "statements": "Mentions imprimées",
+      "source": "Source : {source}",
+      "blocks": "Bloque : {stage}",
+      "stage": {
+        "planning": "Planification",
+        "booking": "Réservation",
+        "docs": "Prêt à expédier",
+        "customs": "Douane",
+        "at_sea": "En mer",
+        "arrived": "À l'arrivée",
+        "payment": "Paiement"
+      },
+      "verify": "Règle à vérifier",
+      "statusRecorded": "Reçue",
+      "statusNotRecorded": "Non enregistrée",
+      "enter": "Saisir la référence",
+      "recorded": "{label} enregistré",
+      "held": "Détenu",
+      "missing": "Manquant",
+      "openRegistrations": "Ouvrir nos enregistrements",
+      "openKyc": "Ouvrir le KYC de la partie",
+      "willPrint": "Sera imprimé",
+      "openToast": "Une exigence de destination est encore ouverte. Enregistrez-la pour faire avancer l'expédition.",
+      "openToastAction": "Ouvrir la conformité"
+    }
   },
   "tasks": {
     "title": "Tâches",
@@ -1206,5 +1291,48 @@
     "action": "Créer l’expédition",
     "created": "{ref} créée",
     "useOrder": "Partir plutôt d’une commande client"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "Cette expédition ne peut pas être scindée ni fusionnée.",
+      "not_splittable_closed": "{ref} est clôturée ou annulée : elle ne peut être ni scindée ni fusionnée.",
+      "not_splittable_sailed": "{ref} a dépassé « cargaison prête » : elle ne peut plus être scindée ni fusionnée.",
+      "not_splittable_final_document": "{ref} a un document finalisé : elle ne peut plus être scindée ni fusionnée.",
+      "line_packed": "La ligne {line} est empotée dans {containers}. Dépotez-la d'abord.",
+      "line_packed_listed": "La ligne {line} figure sur la liste de colisage. Dépotez-la d'abord.",
+      "line_reserved": "La ligne {line} a encore {kinds}. Libérez-le d'abord.",
+      "line_reserved_on": "La ligne {line} de {ref} a encore {kinds}. Libérez-le d'abord.",
+      "onLine": "Ligne {line} : {message}",
+      "quantity_not_positive": "Déplacez une quantité supérieure à zéro.",
+      "quantity_above_line": "Vous ne pouvez pas déplacer plus que ce que contient la ligne.",
+      "quantity_precision": "La quantité a plus de décimales que son unité ne le permet.",
+      "quantity_packages": "Le nombre de colis doit être un nombre entier de 0 aux colis de la ligne.",
+      "quantity_unknown_line": "L'une des lignes n'est pas sur cette expédition.",
+      "quantity_duplicate_line": "Indiquez chaque ligne une seule fois.",
+      "split_quantity_invalid": "Vérifiez les quantités à déplacer.",
+      "split_takes_everything": "Cela déplacerait toutes les lignes. Laissez au moins une partie d'une ligne sur cette expédition.",
+      "merge_source_not_planning": "{ref} a dépassé la planification ou n'est plus ouverte : elle ne peut pas être fusionnée dans une autre.",
+      "merge_incompatible": "Ces expéditions ne peuvent pas être fusionnées : {fields} diffèrent.",
+      "merge_has_children": "{ref} a encore {kinds}, qui resteraient en arrière. Retirez-les d'abord."
+    },
+    "field": {
+      "customer": "le client",
+      "consignee": "le destinataire",
+      "trade_direction": "le sens des échanges",
+      "currency": "la devise",
+      "incoterm": "l'Incoterm",
+      "entity": "l'entité juridique"
+    },
+    "child": {
+      "booking": "une réservation",
+      "container": "des conteneurs",
+      "document": "des documents",
+      "task": "des tâches ouvertes",
+      "licence_drawdown": "des imputations de licence d'exportation"
+    },
+    "kind": {
+      "lot_allocation": "du stock réservé sur un lot",
+      "licence_drawdown": "une imputation de licence d'exportation"
+    }
   }
 }

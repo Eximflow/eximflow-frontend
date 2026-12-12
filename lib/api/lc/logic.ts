@@ -8,14 +8,18 @@ import type { Money, Tone } from "@/lib/api/core/types";
 import { add, cmp, dec, gt, isZero, lt, max, money, percentOf, plusPercent, sub, sum, toFixed, toPlain, tryDec } from "./decimal";
 import { UCP_DEFAULT_PRESENTATION_DAYS, type ParsedAmendment } from "./mt700";
 import {
+  LC_APPLICANT_STATUSES,
   LC_ENDED_STATUSES,
   LC_STATUSES,
   type Drawing,
   type LCCondition,
   type LCRequiredDocument,
+  type LCRole,
   type LCStatus,
   type LCUpdate,
   type LetterOfCredit,
+  type PresentationReceived,
+  type PresentationUnderReview,
   type ScrutinyDecision,
   type ScrutinyItem,
   type ScrutinyItemIn,
@@ -65,12 +69,17 @@ export const isEnded = (status: LCStatus) => LC_ENDED_STATUSES.includes(status);
 export function transitionRefusal(
   current: LCStatus,
   to: LCStatus,
-  o: { reason?: string | null; expiryDate: string; today: string; drawings: DrawingCounts },
+  o: { reason?: string | null; expiryDate: string; today: string; drawings: DrawingCounts; role?: LCRole },
 ): LCTransitionCode | null {
   if (to === current) return "illegal_transition";
   if (current === "closed" || current === "cancelled") return "illegal_transition";
   if (current === "expired" && to !== "closed") return "illegal_transition";
   if (to === "draft_received") return "illegal_transition";
+  if (o.role === "applicant") {
+    if (!APPLICANT_MOVES[current]?.includes(to)) return "illegal_transition";
+  } else if (LC_APPLICANT_STATUSES.includes(to) || LC_APPLICANT_STATUSES.includes(current)) {
+    return "illegal_transition";
+  }
   switch (to) {
     case "cancelled":
       if (!(o.reason ?? "").trim()) return "reason_required";
@@ -85,9 +94,23 @@ export function transitionRefusal(
   }
 }
 
+/**
+ * An import LC (we are the applicant), as the backend allows it: application_draft → applied (submitting sends the
+ * application to Approvals; the LC moves when it is approved) → issued, which can go to amendment_requested or
+ * utilized and back to issued; the bank can return an applied LC to application_draft. It ends like any other LC.
+ */
+const APPLICANT_MOVES: Partial<Record<LCStatus, readonly LCStatus[]>> = {
+  application_draft: ["applied", "cancelled"],
+  applied: ["issued", "application_draft", "cancelled"],
+  issued: ["amendment_requested", "utilized", "closed", "expired", "cancelled"],
+  amendment_requested: ["issued", "cancelled"],
+  utilized: ["issued", "closed", "expired", "cancelled"],
+  expired: ["closed"],
+};
+
 /** Moves the LC page can offer now (a reason is assumed where one is needed). */
-export function allowedTargets(current: LCStatus, o: { expiryDate: string; today: string; drawings: DrawingCounts }): LCStatus[] {
-  return LC_STATUSES.filter((to) => transitionRefusal(current, to, { ...o, reason: "x" }) === null);
+export function allowedTargets(current: LCStatus, o: { expiryDate: string; today: string; drawings: DrawingCounts; role?: LCRole }): LCStatus[] {
+  return (o.role === "applicant" ? [...LC_APPLICANT_STATUSES, ...LC_STATUSES] : LC_STATUSES).filter((to) => transitionRefusal(current, to, { ...o, reason: "x" }) === null);
 }
 
 /** Moves that need a reason in the dialog. */
@@ -321,8 +344,8 @@ export function scrutinyClauses(
 /** The decision on a clause no longer applies when the clause text changed since (an edit, an amendment). */
 export const isStale = (clauseText: string, decidedOnText: string | null | undefined) => decidedOnText !== null && decidedOnText !== undefined && decidedOnText !== clauseText;
 
-/** Counts as the backend makes them: stale decisions count as pending. */
-export function scrutinySummary(items: readonly Pick<ScrutinyItem, "decision" | "stale">[]): ScrutinySummary {
+/** Decision counts as the backend makes them: stale decisions count as pending. (`deviations` comes from the terms-sheet check.) */
+export function scrutinySummary(items: readonly Pick<ScrutinyItem, "decision" | "stale">[]): Omit<ScrutinySummary, "deviations"> {
   const counted = items.filter((i) => i.decision !== null && !i.stale);
   return {
     total: items.length,
@@ -604,6 +627,18 @@ export function presentationCheck(o: {
 }
 
 /* ------------------------------------------------------------------ */
+/* presentations received (import LCs)                                  */
+/* ------------------------------------------------------------------ */
+
+/** 202 to `accept` carries the approval and no `id`; a presentation always has one. */
+export const isPresentationUnderReview = (r: PresentationReceived | PresentationUnderReview): r is PresentationUnderReview => !("id" in r);
+
+/** What a person can still do with a presentation received. */
+export function presentationMoves(p: Pick<PresentationReceived, "status">): { decide: boolean; payable: boolean } {
+  return { decide: p.status === "received", payable: p.status === "accepted" };
+}
+
+/* ------------------------------------------------------------------ */
 /* register rows (LC-01)                                               */
 /* ------------------------------------------------------------------ */
 
@@ -615,7 +650,7 @@ export function firstLine(text: string | null | undefined): string | null {
 
 export interface LCRow {
   id: string;
-  number: string;
+  number: string | null;
   status: LCStatus;
   applicant: string | null;
   issuingBank: string | null;
@@ -628,6 +663,11 @@ export interface LCRow {
   amendments: number;
   links: { type: string; ref: string | null }[];
   ended: boolean;
+  /** `applicant` for an import LC we open, `beneficiary` for an export LC we receive. */
+  role: LCRole;
+  /** The supplier (beneficiary) of an import LC. */
+  beneficiary: string | null;
+  purchaseOrderRef: string | null;
   /** Something wants a person: expiring within 10 days, latest shipment passed but not expired, parse warnings. */
   attention: ("expiring" | "shipment_date_passed" | "parse_warnings")[];
 }
@@ -656,6 +696,9 @@ export function lcRow(lc: LetterOfCredit, today: string): LCRow {
     amendments: lc.amendment_count,
     links: (lc.links ?? []).map((l) => ({ type: l.subject_type, ref: l.ref })),
     ended,
+    role: lc.role ?? "beneficiary",
+    beneficiary: lc.beneficiary_party_name ?? firstLine(lc.beneficiary),
+    purchaseOrderRef: lc.purchase_order_ref ?? null,
     attention,
   };
 }

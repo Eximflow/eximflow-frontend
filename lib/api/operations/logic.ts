@@ -300,7 +300,8 @@ export function notificationsByDay(list: readonly Notification[], timeZone = "UT
   return [...by.entries()].map(([day, items]) => ({ day, items }));
 }
 
-export const NOTIFICATION_TONE: Record<Notification["kind"], Tone> = {
+/** Partial: kinds the backend added later have no tone yet (their chip stays plain). */
+export const NOTIFICATION_TONE: Partial<Record<Notification["kind"], Tone>> = {
   task_assigned: "info",
   task_reminder: "warn",
   mention: "info",
@@ -433,11 +434,12 @@ export function planPlaybook(
   const now = ctx.now ?? Date.now();
   return steps.map((s) => {
     const anchor = dates[s.anchor];
-    const assignee = s.assignee === "owner" ? ctx.ownerId : s.assignee;
-    if (!anchor) return { step_id: s.id, title: s.title, due_at: null, unresolved_anchor: s.anchor, in_past: false, priority: s.priority, assignee_user_id: assignee, checklist: s.checklist };
+    const assignee = s.assignee === "owner" ? ctx.ownerId : (s.assignee ?? null);
+    const checklist = s.checklist ?? [];
+    if (!anchor) return { step_id: s.id, title: s.title, due_at: null, unresolved_anchor: s.anchor, in_past: false, priority: s.priority, assignee_user_id: assignee, checklist };
     const day = addDaysTo(dayIn(anchor, ctx.timeZone), s.offset_days);
     const due = zonedInstant(day, s.at_hour, ctx.timeZone);
-    return { step_id: s.id, title: s.title, due_at: due, unresolved_anchor: null, in_past: Date.parse(due) < now, priority: s.priority, assignee_user_id: assignee, checklist: s.checklist };
+    return { step_id: s.id, title: s.title, due_at: due, unresolved_anchor: null, in_past: Date.parse(due) < now, priority: s.priority, assignee_user_id: assignee, checklist };
   });
 }
 
@@ -454,11 +456,26 @@ export function stepIssues(s: Omit<PlaybookStep, "id">): ("title_required" | "of
   if (!s.title.trim()) out.push("title_required");
   if (!Number.isInteger(s.offset_days) || Math.abs(s.offset_days) > 365) out.push("offset_range");
   if (!Number.isInteger(s.at_hour) || s.at_hour < 0 || s.at_hour > 23) out.push("hour_range");
-  if (s.checklist.length > 100) out.push("checklist_too_long");
+  if ((s.checklist?.length ?? 0) > 100) out.push("checklist_too_long");
   return out;
 }
 
 /** Hours until an instant (negative when past), for "in 3 h" style chips. */
 export function hoursUntil(at: string, now = Date.now()): number {
   return (Date.parse(at) - now) / HOUR;
+}
+
+/**
+ * The highest task version this tab's own successful writes produced, per task id (never reads: a version that only a refetch showed us may hold another user's change, and the write must still 412 on it). Writes are
+ * sent with it so an older click-time version, or a rolled-back snapshot, can never lower the If-Match (#321).
+ */
+const seenVersions = new Map<string, number>();
+export function noteTaskVersion(id: string, version: number): void {
+  if (version > (seenVersions.get(id) ?? 0)) seenVersions.set(id, version);
+}
+export function highestTaskVersion(id: string, clicked = 0): number {
+  return Math.max(clicked, seenVersions.get(id) ?? 0);
+}
+export function resetTaskVersions(): void {
+  seenVersions.clear();
 }

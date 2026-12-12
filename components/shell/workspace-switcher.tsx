@@ -1,6 +1,7 @@
 "use client";
 
-// ACC-05 Workspace switcher: switch between companies the person belongs to (GET /me/workspaces).
+// ACC-05 Workspace switcher: switch between companies the person belongs to (GET /me/workspaces). Clerk mode activates
+// the workspace's Clerk organisation (the backend reads the tenant from the token's org); demo re-signs into the demo org.
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -13,6 +14,11 @@ import { menuKeyDown } from "./menu-keys";
 import { useShellSession as useSession, useSwitchWorkspace, type ShellWorkspace as Workspace } from "./session";
 import { useT } from "./i18n";
 import { uiLanguage } from "@/lib/format";
+import { useSession as useAuthSession } from "@/lib/auth/session-context";
+import { resolveDemoSubject } from "@/lib/auth/demo-subjects";
+import { DEMO_IDENTITIES } from "@/lib/auth/demo";
+import { ClerkOrgBridge } from "./access/clerk";
+import { useClerkOrgApi } from "./access/clerk-org-api";
 
 /** "Germany", "Allemagne", "ألمانيا": the country in the viewer's language (pseudo-locales read English). */
 function regionName(code: string): string {
@@ -39,21 +45,49 @@ export function WorkspaceMark({ ws, size = 20 }: { ws: Pick<Workspace, "initial"
 export function WorkspaceList({ onDone }: { onDone?: () => void }) {
   const t = useT("shell");
   const session = useSession();
+  // The backend picks the workspace from the Clerk token's organisation, so Clerk mode activates that organisation.
+  const auth = useAuthSession();
+  const clerkMode = auth.kind === "clerk";
+  const { org, onReady } = useClerkOrgApi();
   const client = useQueryClient();
   const router = useRouter();
   const toast = useToast();
   const switchWorkspace = useSwitchWorkspace();
-  const choose = (ws: Workspace) => {
+  const notReady = clerkMode && !org;
+  const choose = async (ws: Workspace) => {
+    if (notReady) return;
+    if (ws.id === session.workspace.id) return onDone?.();
+    if (clerkMode) {
+      try {
+        if (!ws.org || !org) throw new Error("No Clerk organisation for this workspace.");
+        await org.setActiveOrg(ws.org);
+      } catch {
+        onDone?.();
+        toast(t("workspace.switchFailed", { name: ws.name }), { tone: "block" });
+        return;
+      }
+      // Everything cached belongs to the old workspace: drop it all to its initial state (nothing from the old
+      // workspace stays on screen) and refetch what's mounted with the new organisation's token, even on "/".
+      void client.resetQueries();
+      router.push("/");
+      onDone?.();
+      toast(t("workspace.switched", { name: ws.name }));
+      return;
+    }
     onDone?.();
-    if (ws.id === session.workspace.id) return;
     // Everything cached belongs to the old workspace.
     client.removeQueries();
+    // Demo: a person who is not in the other workspace signs in as its owner; say so.
+    const wanted = auth.kind === "demo" && ws.org ? auth.subject : null;
+    const fell = wanted && ws.org ? resolveDemoSubject(wanted, ws.org).fellBack : false;
     switchWorkspace(ws);
     router.push("/");
     toast(t("workspace.switched", { name: ws.name }));
+    if (fell && wanted) toast(t("workspace.demoFallback", { role: t(`roles.${DEMO_IDENTITIES[wanted].role}`) }), { tone: "warn" });
   };
   return (
     <div role="menu" aria-label={t("workspace.switch")} onKeyDown={menuKeyDown}>
+      {clerkMode && <ClerkOrgBridge onReady={onReady} />}
       <div className="px-3 pb-1.5 pt-2.5 text-[11.5px] font-medium text-ink-4">{t("workspace.yours")}</div>
       <ul className="m-0 flex list-none flex-col gap-px p-1 pt-0">
         {session.workspaces.map((ws) => {
@@ -64,7 +98,8 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
                 type="button"
                 role="menuitemradio"
                 aria-checked={current}
-                onClick={() => choose(ws)}
+                aria-disabled={notReady || undefined}
+                onClick={() => void choose(ws)}
                 className="flex min-h-11 w-full items-center gap-2.5 rounded-control px-2 py-1.5 text-start hover:bg-hover focus-visible:bg-hover shell:min-h-10"
               >
                 <WorkspaceMark ws={ws} size={26} />

@@ -1,0 +1,507 @@
+{
+  "ui": {
+    "gallery": {
+      "title": "打印版式",
+      "subtitle": "二十种贸易单证，每种均可按 A4 或 Letter 纸张打印，支持七种语言。",
+      "search": "搜索版式或 PRN 编号",
+      "searchLabel": "搜索版式",
+      "previewIn": "预览语言",
+      "all": "全部",
+      "count": "{count, plural, other {# 种版式}}",
+      "samples": "{count, plural, other {# 个样本}}",
+      "open": "打开{title}",
+      "emptyTitle": "没有与“{query}”匹配的版式",
+      "emptyBody": "可尝试搜索单证名称（如“商业发票”）、屏幕编号（如 PRN-04）或国家。",
+      "clear": "清除搜索",
+      "pages": "各页重复表头，合计逐页结转",
+      "back": "单证",
+      "groupLabel": "单证分类"
+    },
+    "group": {
+      "sales": "销售",
+      "shipping": "货运",
+      "bank": "银行",
+      "compliance": "合规"
+    },
+    "preview": {
+      "back": "全部版式",
+      "language": "单证语言",
+      "paper": "纸张",
+      "zoom": "缩放",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fit": "适合宽度",
+      "print": "打印或保存为 PDF",
+      "printShort": "打印",
+      "sample": "样本",
+      "pages": "{count, plural, other {# 页}}",
+      "buyerLanguage": "买方语言",
+      "loading": "正在准备单证…",
+      "notFoundTitle": "该单证不存在",
+      "notFoundBody": "该单证可能已被新版本取代。请打开版式列表选择其他单证。",
+      "forbiddenTitle": "您的角色无法查看",
+      "forbiddenBody": "您的角色无法打开此单证。请向工作区管理员申请单证的访问权限。",
+      "errorTitle": "无法加载单证",
+      "errorBody": "单证服务暂无响应。请检查网络连接后重试。",
+      "retry": "重试",
+      "unknownKindTitle": "没有名为“{kind}”的打印版式",
+      "shortcuts": "快捷键：+ 和 − 缩放，0 适合宽度，P 打印",
+      "rtl": "从右到左"
+    },
+    "paperSize": {
+      "A4": "A4",
+      "Letter": "Letter（信纸）"
+    }
+  },
+  "kinds": {
+    "quotation": "报价单",
+    "proforma-invoice": "形式发票",
+    "purchase-order": "采购订单",
+    "commercial-invoice": "商业发票",
+    "packing-list": "装箱单",
+    "shipping-instructions": "托运单",
+    "vgm": "VGM 声明",
+    "bill-of-exchange": "汇票",
+    "bank-covering-letter": "银行交单函",
+    "beneficiary-certificate": "受益人证明",
+    "shipment-advice": "装运通知",
+    "certificate-of-origin": "原产地证明数据",
+    "non-hazardous-declaration": "非危险品声明",
+    "cha-authority": "报关行委托书",
+    "dg-declaration": "危险货物申报单",
+    "insurance-declaration": "保险申报",
+    "certificate-of-analysis": "分析证书",
+    "customs-invoice": "海关发票",
+    "labels": "标签与唛头",
+    "bank-letter": "致银行函"
+  },
+  "doc": {
+    "page": "第 {page} 页，共 {pages} 页",
+    "yes": "是",
+    "no": "否",
+    "unit": {
+      "kg": "kg"
+    },
+    "label": {
+      "number": "编号",
+      "date": "日期",
+      "buyer": "买方",
+      "supplier": "供应商",
+      "consignee": "收货人",
+      "notify": "通知方",
+      "sameAsConsignee": "同收货人",
+      "shipper": "发货人",
+      "preparedFor": "致",
+      "deliverTo": "交货地址",
+      "deliveryDate": "交货日期",
+      "vendor": "卖方（出口商）",
+      "purchaser": "买方",
+      "terms": "条款",
+      "incoterm": "Incoterm",
+      "payment": "付款条件",
+      "validUntil": "有效期至",
+      "leadTime": "交货期",
+      "mode": "运输方式",
+      "pol": "装运港",
+      "pod": "卸货港",
+      "finalDestination": "最终目的地",
+      "vessel": "船名 / 航次",
+      "etd": "预计离港（ETD）",
+      "eta": "预计到港（ETA）",
+      "bl": "提单号",
+      "booking": "订舱号",
+      "carrier": "承运人",
+      "countryOfOrigin": "原产国",
+      "countryOfDestination": "目的国",
+      "currency": "币种",
+      "packages": "件数",
+      "netWeight": "净重",
+      "grossWeight": "毛重",
+      "marks": "唛头及编号",
+      "containers": "集装箱",
+      "amount": "金额",
+      "amountInWords": "大写金额",
+      "bankDetails": "收款银行信息",
+      "lcBeneficiary": "信用证开立信息",
+      "termsConditions": "条款与条件",
+      "declarations": "声明"
+    },
+    "ref": {
+      "buyerPo": "买方订单",
+      "enquiry": "贵方询价",
+      "shippingBill": "出口报关单",
+      "lc": "信用证",
+      "policy": "预约保单",
+      "supplierQuote": "贵方报价",
+      "commercialInvoice": "商业发票",
+      "shipment": "货运"
+    },
+    "mode": {
+      "sea": "海运",
+      "air": "空运",
+      "road": "公路",
+      "rail": "铁路"
+    },
+    "col": {
+      "description": "货物描述",
+      "hs": "HS 编码",
+      "origin": "原产地",
+      "quantity": "数量",
+      "unitPrice": "单价 {currency}",
+      "amount": "金额 {currency}",
+      "packages": "件数",
+      "batch": "批号",
+      "netKg": "净重 kg",
+      "grossKg": "毛重 kg",
+      "cbm": "体积 CBM",
+      "container": "集装箱",
+      "type": "箱型",
+      "seal": "封条号"
+    },
+    "table": {
+      "carriedForward": "转下页",
+      "broughtForward": "承上页",
+      "continued": "续",
+      "empty": "本单据无明细"
+    },
+    "charge": {
+      "freight": "运费",
+      "insurance": "保险费",
+      "packing": "包装费",
+      "discount": "折扣",
+      "handling": "操作费",
+      "tax": "税费",
+      "advance": "应付预付款"
+    },
+    "total": {
+      "subtotal": "小计",
+      "total": "合计{incoterm}",
+      "balance": "装运时应付余款",
+      "quantity": "总数量"
+    },
+    "bank": {
+      "beneficiary": "收款人",
+      "bank": "银行",
+      "account": "账号",
+      "routing": "清算代码",
+      "intermediary": "中转行",
+      "advisingBank": "通知行"
+    },
+    "sign": {
+      "for": "代表 {company}",
+      "seal": "公司印章",
+      "placeDate": "{place}，{date}",
+      "placeDateLabel": "地点及日期"
+    },
+    "note": {
+      "quotation": "本报价有效期至 {date}。价格以上述条款为准。",
+      "proforma": "本形式发票用于预付款及进口手续，有效期至 {date}，不作为缴纳税费的凭证。",
+      "purchaseOrder": "请在发票、送货单及每件货物上注明 {number}。"
+    },
+    "letter": {
+      "to": "致",
+      "attn": "联系人：{name}",
+      "salutation": "敬启者："
+    },
+    "pl": {
+      "packagesTotal": "{count} 件"
+    },
+    "si": {
+      "subtitle": "致 {carrier}",
+      "blInstructions": "提单要求",
+      "blType": "单据类型",
+      "bl": {
+        "original": "正本提单",
+        "seaway": "海运单",
+        "telex": "电放"
+      },
+      "originals": "正本及副本",
+      "originalsCopies": "正本 {originals} 份，副本 {copies} 份",
+      "freight": "运费",
+      "freightPrepaid": "预付",
+      "freightCollect": "到付",
+      "payableAt": "付款地",
+      "goods": "件数及包装种类；货物描述",
+      "special": "特殊要求",
+      "note": "请严格按所示内容缮制提单。签发正本前请先发送提单样稿供确认。"
+    },
+    "vgm": {
+      "subtitle": "依据 SOLAS 公约第 VI 章第 2 条核实的总重",
+      "method": "称重方法",
+      "method1": "方法 1",
+      "method2": "方法 2",
+      "method1Detail": "已装货集装箱整箱在经校准的设备上称重。",
+      "method2Detail": "所有包件及货物分别称重并加上集装箱皮重。",
+      "cargo": "货重 kg",
+      "tare": "皮重 kg",
+      "vgm": "VGM kg",
+      "maxGross": "最大总重 kg",
+      "weighbridge": "称重",
+      "station": "称重站",
+      "certificate": "地磅证书",
+      "weighed": "称重日期",
+      "statement": "{company} 声明，上述核实总重系依据 SOLAS 公约第 VI 章第 2 条取得，真实准确。",
+      "signatory": "发货人授权签字人"
+    },
+    "advice": {
+      "subject": "发票 {invoice} 装运通知",
+      "subjectInsurer": "预约保单 {policy} 项下装运申报，发票 {invoice}",
+      "body": "兹通知，我方发票 {invoice} 项下货物已按下列明细装运。装运单据将通过约定渠道寄送。",
+      "bodyInsurer": "兹于预约保单 {policy} 项下申报下列货物，自装运之日起承保。随附发票 {invoice}。",
+      "goods": "货物",
+      "invoiceValue": "发票金额",
+      "closing": "请安排清关，如到货时有任何差异请告知我方。感谢惠顾。"
+    },
+    "tenor": {
+      "sight": "即期",
+      "days-after-sight": "见票后 {days} 天",
+      "days-after-bl": "提单日后 {days} 天",
+      "days-after-invoice": "发票日后 {days} 天"
+    },
+    "boe": {
+      "first": "第一联汇票（第二联未付）",
+      "second": "第二联汇票（第一联未付）",
+      "firstOf": "第一联汇票",
+      "secondOf": "第二联汇票",
+      "exchangeFor": "汇票金额",
+      "body": "凭本{copy}，{tenor}付 {payee} 或其指定人 {amount}，即",
+      "value": "对价已收。",
+      "drawnUnder": "根据 {bank} 开立的信用证 {lc}（开证日期 {date}）出具。",
+      "invoice": "对应发票 {invoice}。",
+      "drawee": "付款人",
+      "tenor": "期限",
+      "drawer": "出票人：{company}",
+      "footnote": "一式两份，付讫其一，另一份即失效。"
+    },
+    "collection": {
+      "lc": "信用证项下议付",
+      "dp": "付款交单",
+      "da": "承兑交单"
+    },
+    "cover": {
+      "subject": "{route}：发票 {invoice}，金额 {amount}",
+      "bodyLc": "随函附上信用证 {lc} 项下单据，请予议付并按指示入账。",
+      "bodyCollection": "随函附上下列单据，请按 {route} 方式托收，并连同以下指示转交代收行。",
+      "collectingBank": "代收行",
+      "creditAccount": "入账账户",
+      "document": "单据",
+      "originals": "正本",
+      "copies": "副本",
+      "totalDocs": "共 {count} 种单据",
+      "instructions": "指示",
+      "rules": "适用规则",
+      "ucp": "适用国际商会第 600 号出版物《跟单信用证统一惯例》。",
+      "urc": "适用国际商会第 522 号出版物《托收统一规则》。"
+    },
+    "docs": {
+      "billOfExchange": "汇票",
+      "commercialInvoice": "商业发票",
+      "packingList": "装箱单",
+      "billOfLading": "提单",
+      "certificateOfOrigin": "原产地证书",
+      "insuranceCertificate": "保险凭证",
+      "beneficiaryCertificate": "受益人证明",
+      "certificateOfAnalysis": "分析证书"
+    },
+    "instr": {
+      "negotiate": "请按信用证议付单据，并按其条款索偿。",
+      "discrepancies": "如有不符点，请在寄单前联系我方；未经我方同意，请勿凭保函议付。",
+      "release-dp": "仅在付款人付款后交单。",
+      "protest-no": "拒付时请勿作成拒绝证书，请以 SWIFT 告知我方并说明原因。",
+      "advise-swift": "请以 SWIFT 通知付款或拒付情况。",
+      "storage": "货物到港后，未经我方指示请勿仓储或投保。",
+      "charges-drawee": "我国境外费用由付款人承担。",
+      "charges-drawer": "所有费用由我方承担。",
+      "credit": "请将款项存入我方账户 {account}。"
+    },
+    "cert": {
+      "heading": "受益人证明",
+      "intro": "我方 {company} 作为信用证 {lc} 的受益人，兹证明：",
+      "applicant": "开证申请人",
+      "lcDate": "开证日期",
+      "issuingBank": "开证行",
+      "docs-sent": "已于装运后 {days} 天内将一套不可议付的装运单据以快递寄交 {applicant}。",
+      "origin": "货物原产于{country}。",
+      "packing": "货物采用适合出口及海运的全新包装。",
+      "advice-insurer": "已于装运后 {days} 天内将装运通知发送至开证申请人的保险公司。",
+      "vessel-age": "承运船舶船龄不超过 {years} 年。",
+      "labels": "每件货物均标有订单号及净重、毛重。"
+    },
+    "bankLetter": {
+      "account": "我方账户",
+      "field": "栏位",
+      "from": "现为",
+      "to": "请修改为",
+      "enclosures": "附件",
+      "closing": "恳请尽快办理，谢谢支持。",
+      "realisation-extension": {
+        "title": "出口收汇展期申请",
+        "ref": "出口报关单及发票",
+        "subject": "出口收汇期限展期：{sb}，发票 {invoice}",
+        "body": "{sb}（日期 {sbDate}，发票 {invoice}，买方 {buyer}）项下出口收汇 {amount} 应于 {due} 前收妥。特申请展期至 {newDate}。",
+        "reason": "买方已确认付款，但因目的港延误需要更多时间；随附买方确认函。",
+        "enclosures": "出口报关单及发票复印件；买方付款确认函；未结汇票清单。"
+      },
+      "write-off": {
+        "title": "未收汇款核销申请",
+        "ref": "出口报关单及发票",
+        "subject": "核销 {sb} 项下未收款项 {amount}，发票 {invoice}",
+        "body": "{sb}（日期 {sbDate}）项下发票 {invoice} 金额 {total}，买方 {buyer} 已付清，仅余 {amount}（占发票金额 {percent}%）未付。特申请核销该款项。",
+        "reason": "差额源于已与买方协商解决的质量索赔；随附和解协议及证明文件。",
+        "enclosures": "出口报关单及发票复印件；质量索赔及和解协议；已收款项的银行证明。"
+      },
+      "lc-amendment": {
+        "title": "信用证修改申请",
+        "ref": "信用证",
+        "subject": "修改信用证 {lc}，开证申请人 {applicant}",
+        "body": "请通知开证行按下表修改信用证 {lc}，其他条款不变。",
+        "reason": "船期已变更，开证申请人已同意新的日期。",
+        "enclosures": "开证申请人同意修改的确认函；修订后的船期表。"
+      }
+    },
+    "coo": {
+      "subtitle": "{scheme} · 向 {body} 申请用",
+      "exporter": "出口商",
+      "scheme": "原产地规则",
+      "issuingBody": "签发机构",
+      "criterion": "原产地标准",
+      "invoice": "发票",
+      "declaration": "下列签字人声明，上述货物原产于{origin}，符合出口至{destination}的原产地要求。",
+      "note": "向 {body} 申请所用数据表，并非原产地证书。"
+    },
+    "nonhaz": {
+      "intro": "{company} 就下列货物声明如下：",
+      "product": "产品",
+      "cas": "CAS 号",
+      "packing": "包装",
+      "statement1": "根据《国际海运危险货物规则》、国际航协《危险品规则》及 ADR，上述货物不属于危险货物，不受其规定约束。",
+      "statement2": "货物不易燃、无毒、无腐蚀性、无放射性、不爆炸、不具氧化性，可按普通货物装卸和运输。",
+      "statement3": "如需安全数据表，可应要求提供。我方对本声明承担全部责任。"
+    },
+    "cha": {
+      "licence": "报关行许可证号",
+      "station": "报关口岸",
+      "subject": "委托办理货物 {shipment} 报关事宜",
+      "body": "我方 {company} 兹委托 {broker} 代表我方就上述货物在 {station} 向海关办理以下事项：",
+      "scope": "委托事项",
+      "validity": "本委托书有效期至 {date}，除非事先书面撤销。",
+      "responsibility": "我方确认所提供的单据和信息真实完整，并对其承担责任。",
+      "accepted": "{broker} 接受委托",
+      "brokerSign": "报关行签章"
+    },
+    "scope": {
+      "file": "代我方申报出口报关单并提交随附单证。",
+      "examine": "陪同海关查验货物并签署查验记录。",
+      "duty": "代缴税费，由我方凭票据偿付。",
+      "drawback": "申请退税及出口激励。",
+      "liaise": "与承运人、码头及港口当局联络。",
+      "collect": "领取出口报关单副本及放行令。"
+    },
+    "dg": {
+      "subtitle": "多式联运危险货物申报单（IMDG 规则 5.4）",
+      "un": "联合国编号",
+      "properName": "正确运输名称",
+      "class": "类别",
+      "pg": "包装类",
+      "flashPoint": "闪点",
+      "weights": "净重 / 毛重 kg",
+      "marinePollutant": "海洋污染物",
+      "limitedQuantity": "有限数量",
+      "emergency": "24 小时应急联系人",
+      "shipperDeclaration": "托运人声明",
+      "shipperText": "本人声明，本批货物已按正确运输名称完整、准确地描述如上，并已按照适用的国际和国家政府规定进行分类、包装、标记及贴签/挂牌，在各方面均处于适合运输的状态。",
+      "packingCertificate": "集装箱装箱证明",
+      "packingText": "本人声明，上述货物已按照 IMDG 规则的规定装入集装箱。",
+      "handling": "操作要求",
+      "handlingText": "远离热源和火源。按 IMDG 规则隔离表积载。"
+    },
+    "ins": {
+      "subtitle": "预约保单 {policy} 项下申报",
+      "insurer": "保险人",
+      "policy": "预约保单",
+      "declaration": "申报编号",
+      "insured": "被保险人",
+      "subject": "保险标的",
+      "invoiceValue": "发票金额",
+      "sumInsured": "保险金额（发票 + {uplift}%）",
+      "clauses": "保险条件",
+      "claimsPayable": "赔款偿付地",
+      "statement": "本申报依据预约保单 {policy} 作出，并受其条款和条件约束。"
+    },
+    "coa": {
+      "product": "产品",
+      "manufactured": "生产日期",
+      "expiry": "复验期 / 有效期",
+      "parameter": "检验项目",
+      "method": "检验方法",
+      "unit": "单位",
+      "spec": "标准",
+      "result": "结果",
+      "verdict": "结论",
+      "pass": "合格",
+      "fail": "不合格",
+      "conforms": "符合",
+      "deviates": "不符合",
+      "statement": "批号 {batch} 已按上述标准检验，各项均符合要求。",
+      "statementFail": "批号 {batch} 中标注为不合格的项目不符合标准，放行须经买方书面同意。",
+      "analyst": "检验人",
+      "qc": "质量控制",
+      "approved": "批准放行"
+    },
+    "customs": {
+      "titleCA": "加拿大海关发票",
+      "subtitle": "进口至{country}的价格申报",
+      "valuation": "估价",
+      "relatedParties": "买卖双方是否存在特殊关系？",
+      "includedInPrice": "已包含在实付价格中",
+      "transport": "至进口地的运费",
+      "insurance": "保险费",
+      "commissions": "购货佣金以外的佣金",
+      "royalties": "特许权使用费",
+      "certify": "我方证明本发票所列为实付或应付价格，所有内容真实准确。"
+    },
+    "labels": {
+      "subtitle": "本批货物共 {count} 件",
+      "package": "件号",
+      "product": "产品",
+      "net": "净重",
+      "gross": "毛重",
+      "dims": "尺寸",
+      "handling": {
+        "fragile": "易碎",
+        "this-way-up": "向上",
+        "keep-dry": "怕湿",
+        "no-hooks": "禁用手钩"
+      }
+    }
+  },
+  "decl": {
+    "gen": {
+      "true-correct": "我方证明本发票所列为所述货物的实际价格，所有内容真实准确。"
+    },
+    "in": {
+      "lut": "本批出口货物依据保证书（ARN {arn}，日期 {lutDate}）出口，未缴纳综合商品及服务税（IGST）。",
+      "igst": "本批出口货物已缴纳综合商品及服务税（IGST），将申请退还。",
+      "rodtep": "我方拟申请出口产品关税及税收减免（RoDTEP）计划下的退税。"
+    },
+    "eu": {
+      "vat-export": "根据第 2006/112/EC 号指令第 146 条，本出口供货免征增值税。",
+      "origin-rex": "本单据所列产品的出口商（注册出口商编号 {rex}）声明，除另有明确说明外，上述产品具有{origin}优惠原产资格。"
+    },
+    "us": {
+      "ear": "上述物项受美国政府管制，仅获准出口至最终目的国，供最终收货人使用。未经授权，不得转售、转让或以其他方式处置给任何其他国家或个人，此为美国法律所要求。"
+    },
+    "ae": {
+      "zero-rated": "根据阿联酋增值税法，本出口货物适用零税率。供应商税号 {trn}。"
+    },
+    "vn": {
+      "vat-zero": "出口货物适用 0% 增值税。税号（MST）{mst}。"
+    },
+    "br": {
+      "export-exempt": "本出口交易免征 IPI、PIS 及 COFINS，且不属于 ICMS 征税范围。"
+    },
+    "ke": {
+      "zero-rated": "根据增值税法，本出口供货适用零税率。KRA PIN {pin}。"
+    }
+  }
+}

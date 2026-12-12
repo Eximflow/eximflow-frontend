@@ -131,7 +131,53 @@ node scripts/http-smoke.mjs demo_owner smoke-owner.json      # then demo_viewer
 
 The fake auth token is `Bearer fake:org_demo_meridian:<subject>`; the demo sign-in sets it from the `ef_demo_subject` cookie. LLM and embeddings run as fakes, so AI features answer with fake output and cost nothing. `scripts/http-smoke.mjs` takes dynamic-route ids from the API and writes one JSON record per visit (status, h1, error text, failing calls with bodies, console errors).
 
-Not covered: write flows (create, approve, upload). This pass covers reads and rendering. The 68 "partial" routes are complete only when their `// MOCK:` endpoints ship.
+Write flows are covered by `--writes` (see CI below); this pass itself covered reads and rendering. The 68 "partial" routes are complete only when their `// MOCK:` endpoints ship.
+
+## CI: the `smoke` job
+
+The `smoke` job in `.github/workflows/ci.yml` runs on every push to `dev` and every PR into `dev`. It checks out `Eximflow/eximflow-backend@dev` next to this repo, starts it with fake providers and the demo seed, runs this app in `http` mode, runs the smoke three times (owner, viewer, owner `--writes`) and compares each result with `docs/build/smoke-baseline.json`. It needs no secrets and times out at 40 minutes. The three result files, `backend.log` and `web.log` are uploaded as the `http-smoke` artifact.
+
+**What fails the job** (`scripts/smoke-compare.mjs`): a route with a failing API call that its baseline entry doesn't list, or a route that shows its error state (error text, navigation error, 4xx/5xx page) without `@error` in its entry. Failing calls are compared as `METHOD path status` with ids replaced by `{id}` and the query dropped. A route the run **skipped** (no sample, or a write whose input write failed) and a route listed in the baseline that the run no longer has also fail, unless the baseline entry says `@skipped`: a skip must not hide a break. A route that got better passes and prints `baseline can shrink: …`.
+
+**Key writes** (`--writes`, API only, no browser; records are `write:<step>` routes): create a party, a product, an enquiry and a quotation (priced below cost so its margin needs approval), request and decide that margin approval (`If-Match` from the quotation's version), upload a PDF to the demo shipment, add a comment and a task. Creates send an `Idempotency-Key`. Each write checks its status and then that the record is in its list (`verify` in the JSON; the approvals check the status the response reports). A write whose input came from a failed earlier write is `skipped`.
+
+### Run the job's steps locally
+
+```
+# 1. backend (in eximflow-backend, branch dev)
+docker compose up -d --wait postgres redis qdrant rustfs
+uv sync --frozen && make migrate
+uv run python -m app.seed reference && uv run python -m app.seed demo
+APP_ENV=development AUTH_PROVIDER=fake LLM_PROVIDER_MODE=fake EMBEDDING_PROVIDER=fake \
+  CORS_ORIGINS='["http://localhost:3098"]' uv run uvicorn app.main:app --port 8000
+
+# 2. web app (this repo)
+NEXT_PUBLIC_API_MODE=http NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1 pnpm build
+pnpm start --port 3098   # the job builds and starts the production build; `pnpm dev --port 3098` also works locally
+
+# 3. smoke, then compare (one browser run at a time)
+mkdir -p smoke-out
+node scripts/http-smoke.mjs demo_owner smoke-out/smoke-owner.json
+node scripts/http-smoke.mjs demo_viewer smoke-out/smoke-viewer.json
+node scripts/http-smoke.mjs demo_owner smoke-out/smoke-writes.json --writes
+node scripts/smoke-compare.mjs smoke-out/smoke-owner.json docs/build/smoke-baseline.json demo_owner
+node scripts/smoke-compare.mjs smoke-out/smoke-viewer.json docs/build/smoke-baseline.json demo_viewer
+node scripts/smoke-compare.mjs smoke-out/smoke-writes.json docs/build/smoke-baseline.json demo_owner
+```
+
+If the backend fails its migration for the screening role, create it before `make migrate`: `CREATE ROLE eximflow_screening_lists NOLOGIN NOBYPASSRLS;` (the compose init script does this on a fresh volume; the job also creates it when missing).
+
+### Regenerate the baseline
+
+Run steps 1 to 3 (the smokes, not the compares), then write each run's failures into its section. `--init` replaces the routes a run visited and keeps the rest, so owner reads and owner writes share the `demo_owner` section:
+
+```
+node scripts/smoke-compare.mjs --init smoke-out/smoke-owner.json  docs/build/smoke-baseline.json demo_owner
+node scripts/smoke-compare.mjs --init smoke-out/smoke-writes.json  docs/build/smoke-baseline.json demo_owner
+node scripts/smoke-compare.mjs --init smoke-out/smoke-viewer.json  docs/build/smoke-baseline.json demo_viewer
+```
+
+Review the diff before committing: every line is a call or screen that is allowed to fail today (`// MOCK:` endpoints, handled 404s and 403s for the viewer, `@error` for screens that show their error state, `@skipped` for routes with no sample in the demo data). When a ticket makes one work, delete its line when the job prints `baseline can shrink`. The baseline starts with empty sections: until the first real run is written into it, the job fails on every known gap.
 
 ## Per-route results
 

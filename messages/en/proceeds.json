@@ -12,7 +12,8 @@
     "requests": "Extensions and write-offs",
     "incentivesLabel": "Incentives and licences",
     "claims": "Claims",
-    "calendar": "Compliance calendar"
+    "calendar": "Compliance calendar",
+    "countdown": "Countdown"
   },
   "realisation": {
     "title": "Realisation",
@@ -217,7 +218,34 @@
       "rejected": "The bank refused the request.",
       "withdrawn": "Stop the request. This can't be undone.",
       "draft": "Back to a draft you can still change."
-    }
+    },
+    "waiting": "Waiting for approval",
+    "warningsLabel": "Notes",
+    "noRules": "Your country pack has no request rules yet",
+    "askBank": "Ask the bank: {kind}",
+    "letterDrafted": "Letter for {ref} drafted",
+    "draftLetterAction": "Draft letter",
+    "redraftLetter": "Draft the letter again",
+    "sendAction": "Send for approval",
+    "sendTitle": "Send {ref} to the bank",
+    "sendDescription": "Choose the bank and who gets the letter. It goes to Approvals before anything is sent.",
+    "bank": "Bank",
+    "bankRequired": "Choose the bank",
+    "contacts": "Send to",
+    "contactsRequired": "Choose at least one contact",
+    "message": "Covering note",
+    "sentToast": "Sent for approval",
+    "sentToastBody": "The letter goes to the bank once it is approved.",
+    "bankReferenceRequired": "Enter the bank's reference",
+    "decisionNote": "Note",
+    "warn": {
+      "above_pack_limit": "Above the limit the bank usually allows",
+      "limit_not_checked": "We couldn't check this against the bank's limit",
+      "source": "source",
+      "newTab": "(opens in a new tab)",
+      "detail": "Asked {actual} {unit}; limit {limit} {unit}"
+    },
+    "openedOne": "Showing the request you opened."
   },
   "incentive": {
     "title": "Incentives",
@@ -286,6 +314,11 @@
       "invoice_value": "Invoice value declared",
       "invoice_currency": "Invoice currency declared",
       "drawback_sr_no": "Drawback serial number"
+    },
+    "source": {
+      "declaration": "From shipping bill {ref}",
+      "person": "Typed",
+      "replaceHint": "Typing an amount replaces the shipping bill's {amount}; later shipping bill changes won't update it."
     }
   },
   "scrip": {
@@ -449,5 +482,192 @@
     "fira_number": "IRM / FIRA number",
     "buyer_name": "Buyer",
     "buyer_country": "Buyer's country"
+  },
+  "igstCheck": {
+    "tab": "IGST refund check",
+    "title": "IGST refund check",
+    "noun": "shipping bills",
+    "monthLabel": "Month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "notAvailableTitle": "The IGST refund check isn't available in your country",
+    "notAvailableBody": "It compares your GSTR-1 with the IGST refunds on exports from India.",
+    "summary": "Match summary",
+    "uploadTitle": "GSTR-1 for {month}",
+    "noUpload": "No GSTR-1 uploaded for {month}",
+    "noUploadHint": "Upload this month's GSTR-1 to see which shipping bills match before customs checks the refund.",
+    "gstin": "GSTIN {gstin}",
+    "version": "Version {version}",
+    "lineCount": "{count, plural, one {# line} other {# lines}}",
+    "uploadedAt": "Uploaded {when}",
+    "dropHint": "Download the GSTR-1 JSON from the GST portal",
+    "chosen": "Selected: {name}",
+    "replaces": "Replaces version {version}; the earlier version is kept.",
+    "uploadButton": "Upload GSTR-1",
+    "uploading": "Uploading the GSTR-1…",
+    "uploaded": "GSTR-1 uploaded as version {version}.",
+    "alreadyCurrent": "This file is already the current version.",
+    "otherMonth": "That file is for {month}, so that month is shown now.",
+    "earlierVersions": "Earlier versions ({count})",
+    "earlierItem": "Version {version} · {gstin} · {filename} · uploaded {when}",
+    "status": {
+      "matched": "Matched",
+      "mismatch": "Mismatch",
+      "missing_from_return": "Missing from GSTR-1",
+      "not_in_records": "Not in records",
+      "no_return_uploaded": "No GSTR-1 uploaded"
+    },
+    "col": {
+      "status": "Status",
+      "shippingBill": "Shipping bill",
+      "invoice": "Invoice no.",
+      "returnIgst": "GSTR-1 IGST",
+      "ourIgst": "Our IGST",
+      "problems": "Problems"
+    },
+    "problems": "{count, plural, one {# problem} other {# problems}}",
+    "emptyTitle": "No IGST-paid shipping bills or GSTR-1 exports this month",
+    "panelTitle": "Shipping bill {number}",
+    "diff": {
+      "field": "Field",
+      "returnValue": "GSTR-1",
+      "ourValue": "EximFlow",
+      "refundError": "Likely refund error",
+      "fix": "Fix"
+    },
+    "field": {
+      "declarationNumber": "Shipping bill number",
+      "declarationDate": "Shipping bill date",
+      "portCode": "Port code",
+      "invoiceNumber": "Invoice number",
+      "invoiceDate": "Invoice date",
+      "taxAmount": "IGST amount",
+      "taxPaid": "IGST paid",
+      "other": "Other"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "noDiffs": {
+      "matched": "Every checked field is the same in your GSTR-1 and in EximFlow.",
+      "mismatch": "No field differences were reported for this shipping bill.",
+      "missing_from_return": "This shipping bill has IGST paid in EximFlow but isn't in your GSTR-1 for the month. Customs is likely to hold the refund until it is reported.",
+      "not_in_records": "This export is in your GSTR-1 but EximFlow has no shipping bill for it. Check the shipping bill number and date, or add the shipping bill here.",
+      "no_return_uploaded": "Upload the GSTR-1 for this month to check this shipping bill."
+    },
+    "openShipment": "Open shipment",
+    "openClaim": "Open claim",
+    "error": {
+      "tooLarge": "That file is too large to upload.",
+      "format": "Only the GSTR-1 JSON from the GST portal can be uploaded; Excel files aren't accepted.",
+      "unreadable": "The file couldn't be read as a GSTR-1.",
+      "unreadableReason": "The file couldn't be read as a GSTR-1: {reason}",
+      "kindUnknown": "This kind of return isn't supported.",
+      "taxIdUnknown": "The GSTIN {taxId} isn't registered on any of your companies. Add it under Settings → Registrations.",
+      "taxIdAmbiguous": "The GSTIN {taxId} is registered on more than one of your companies, so we can't tell which one the return belongs to.",
+      "generic": "The upload didn't go through. Try again.",
+      "conflict": "Someone uploaded a GSTR-1 for this month at the same moment. Try again."
+    },
+    "alreadyCurrentMonth": "This file is already the current version for {month}.",
+    "openRegistrations": "Open registrations"
+  },
+  "countdown": {
+    "title": "Export proceeds countdown",
+    "asOf": "As of {date}",
+    "customer": "Customer",
+    "bankCode": "Bank code",
+    "bankAdvice": "bank advice",
+    "outstanding": "Outstanding",
+    "invoiced": "Invoiced",
+    "received": "Received",
+    "awaitingProof": "Awaiting proof",
+    "due": "Realise by",
+    "nextStep": "Next step",
+    "risk": "Risk",
+    "missing": "Missing: {step}",
+    "none": "None yet",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "daysOverdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+    "band": {
+      "ok": "On track",
+      "due_soon": "Due soon",
+      "overdue": "Overdue",
+      "caution": "Caution-list risk",
+      "no_due_date": "No due date yet"
+    },
+    "bandFilter": "Filter by risk band",
+    "clearFilters": "Clear filters",
+    "next": {
+      "add_invoice": "Add the invoice",
+      "collect_payment": "Collect the payment",
+      "get_bank_advice": "Get the bank's advice",
+      "complete_stage": "Complete the next step",
+      "request_extension": "Ask the bank for more time"
+    },
+    "mapAdvice": "Map the {advice} to this {term}",
+    "openDetails": "Open details",
+    "drawerTitle": "{term} {number} details",
+    "openShippingBill": "Open {term}",
+    "chain": "Chain",
+    "step": {
+      "done": "Done",
+      "partial": "Partly done",
+      "missing": "Missing",
+      "not_yet": "Not yet"
+    },
+    "basis": {
+      "extension": "Due date from the bank's extension",
+      "realisation_record": "Due date from the realisation record",
+      "invoice_date": "Due date from the invoice date"
+    },
+    "realisationRecord": "Realisation record",
+    "requests": "Requests",
+    "requestKind": {
+      "extension": "Extension",
+      "write_off": "Write-off",
+      "reduction": "Reduction"
+    },
+    "draft": {
+      "extension": "Draft extension",
+      "write_off": "Draft write-off",
+      "reduction": "Draft reduction"
+    },
+    "openRequest": "Open request {ref}",
+    "emptyTitle": "No open {term} records",
+    "emptyBody": "Every {term} is realised.",
+    "noMatchTitle": "No {term} records match",
+    "noMatchBody": "Clear the filters to see every open {term} record.",
+    "truncated": "Showing the 2,000 oldest open {term} records",
+    "noCautionRule": "Your country pack has no confirmed caution-list threshold yet, so overdue bills show as overdue.",
+    "ruleSource": "Rule source",
+    "newTab": "(opens in a new tab)",
+    "notVerified": "Not yet confirmed by an expert",
+    "completeStage": "Complete {stage}",
+    "invoiceDraftNote": "{count, plural, one {This draft covers # invoice of the bill.} other {This draft covers # invoices of the bill.}}",
+    "missingStepSr": "Next missing step",
+    "applyFilters": "Apply filters",
+    "bankView": {
+      "title": "Bank view",
+      "notChecked": "Not checked with the bank",
+      "shownOpen": "Bank shows open, checked {date}",
+      "shownClosed": "Bank shows closed, checked {date}",
+      "differs": "Differs from our records",
+      "closedButBankOpen": "We show this closed; the bank still shows it open.",
+      "record": "Record the bank's view",
+      "description": "What the bank's export tracking shows for {number}.",
+      "statusLabel": "What the bank shows",
+      "statusOpen": "Bank shows open",
+      "statusClosed": "Bank shows closed",
+      "checkedOn": "Checked on",
+      "note": "Note",
+      "history": "To change it, record a new answer; earlier answers stay in the history.",
+      "save": "Save the bank's view",
+      "saved": "Bank's view saved for {number}",
+      "dateRequired": "Choose the date you checked.",
+      "futureDate": "The date can't be in the future.",
+      "changed": "This changed. The latest is shown, check it and save again.",
+      "filter": "Differs from the bank"
+    },
+    "unavailable": "This record is no longer available.",
+    "seeBankChase": "See the bank chase"
   }
 }

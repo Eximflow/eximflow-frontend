@@ -50,6 +50,14 @@ export function FieldReview({ documentId, fields: doc, readOnlyReason, ai, mode,
   const [adding, setAdding] = useState<string | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const readOnly = !!readOnlyReason;
+  // Esc or Cancel closes the correction and gives focus back to the finding it was opened from.
+  const cancelEdit = useCallback((id: string) => {
+    setEditing(null);
+    requestAnimationFrame(() => {
+      const row = list.current?.querySelector<HTMLElement>(`[data-field="${CSS.escape(id)}"]`);
+      row?.querySelector<HTMLElement>("button")?.focus();
+    });
+  }, []);
 
   const all = useMemo(() => allFields(doc), [doc]);
   const queue = useMemo(() => reviewQueue(all), [all]);
@@ -173,7 +181,7 @@ export function FieldReview({ documentId, fields: doc, readOnlyReason, ai, mode,
               onSelect={() => onActive(fieldId(f))}
               onConfirm={() => doConfirm(f)}
               onEdit={() => setEditing(fieldId(f))}
-              onCancel={() => setEditing(null)}
+              onCancel={() => cancelEdit(fieldId(f))}
               onSave={(value, reason) =>
                 correct.mutate(
                   { field: f, value, reason },
@@ -284,7 +292,7 @@ function FieldRow({
             {f.is_high_stakes && <span className="shrink-0 rounded-[4px] bg-subtle px-1 text-[10.5px] font-medium uppercase tracking-[0.04em] text-ink-4 ring-1 ring-inset ring-hairline">{t("fields.highStakes")}</span>}
           </div>
           {editing ? null : (
-            <button type="button" onClick={onSelect} className={cn("hit-y", "mt-0.5 block max-w-full text-start text-[14px] leading-5 text-ink [overflow-wrap:anywhere]", MONO.has(f.data_type) && "mono text-[13px]")}>
+            <button type="button" onClick={onSelect} className={cn("hit-y", "mt-0.5 block min-w-6 max-w-full text-start text-[14px] leading-5 text-ink [overflow-wrap:anywhere]", MONO.has(f.data_type) && "mono text-[13px]")}>
               {f.value ?? <span className="text-ink-4">{t("fields.empty")}</span>}
             </button>
           )}

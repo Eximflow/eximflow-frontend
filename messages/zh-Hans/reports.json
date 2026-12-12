@@ -1,0 +1,1001 @@
+{
+  "catalogue": {
+    "title": "报表",
+    "subtitle": "您已保存的记录中的全部数据。可筛选、分组、制图、导出、保存并定期发送。",
+    "search": "查找报表",
+    "categories": {
+      "sales": "销售",
+      "shipments": "货运",
+      "money": "资金",
+      "compliance": "合规"
+    },
+    "savedViews": "{count, plural, =0 {尚无已保存视图} other {# 个已保存视图}}",
+    "schedules": "{count, plural, =0 {未设定定期发送} other {定期发送 # 个计划}}",
+    "unavailable": {
+      "forbidden": "您的角色无法打开此报表",
+      "pack_not_enabled": "您的国家规则包未使用此报表"
+    },
+    "hiddenColumns": "{count, plural, other {您的角色隐藏了 # 列}}",
+    "dashboards": "仪表板",
+    "schedulesLink": "定期报表",
+    "ask": "用文字提问",
+    "allReports": "全部报表",
+    "allSchedules": "全部定期报表",
+    "noMatch": "没有与“{q}”匹配的报表。",
+    "noSchedules": "尚未设定定期发送。请打开报表并选择“定期发送此报表”。",
+    "noViews": "在任一报表中保存视图，即可在此找到。",
+    "openReport": "打开报表：{name}",
+    "pausedCount": "{count, plural, other {# 个计划已暂停}}",
+    "scheduled": "即将发送",
+    "subtitleShort": "您已保存的记录中的数据",
+    "waitingApproval": "{count, plural, other {# 个计划等待审批}}"
+  },
+  "reports": {
+    "order-book": {
+      "title": "订单簿",
+      "description": "未完成销售订单的逐行明细：已订、已发运及余量，以及相对承诺日期的延误。"
+    },
+    "shipment-register": {
+      "title": "货运登记簿",
+      "description": "每票货运的日期、四条状态轨道及未结异常事项。"
+    },
+    "pending-documents": {
+      "title": "待办单证",
+      "description": "尚未就绪的必需单证，按货运、负责人及截止日期列出。"
+    },
+    "ageing": {
+      "title": "应收账款账龄",
+      "description": "各买方的欠款，按账龄区间列出，分别以发票币种及您的本位币计。"
+    },
+    "realisation": {
+      "title": "待收汇",
+      "description": "尚未全额收汇的出口报关单，按到期日列出。"
+    },
+    "incentives": {
+      "title": "待收出口激励",
+      "description": "按计划及状态列出的出口激励申请，并注明尚待收取的金额。"
+    },
+    "export-register": {
+      "title": "出口登记簿",
+      "description": "每张出口发票及其报关单、口岸、买方、HS 编码、FOB 金额、提单及收汇情况。"
+    },
+    "lc": {
+      "title": "信用证登记簿",
+      "description": "信用证（L/C）的未使用余额及重要截止日期：到期日、最迟装运日期、交单期限。"
+    },
+    "sales": {
+      "title": "销售分析",
+      "description": "按产品、国家、买方、销售员或期间统计订单，并与上一期间对比。"
+    },
+    "margin": {
+      "title": "各货运利润",
+      "description": "每票货运的核算利润与实际利润对比，以及差异来源。"
+    },
+    "freight": {
+      "title": "运费及物流成本",
+      "description": "按航线、承运人及货运代理统计的货物运输成本：每箱、运输时间及准时率。"
+    },
+    "licences": {
+      "title": "许可证义务",
+      "description": "出口义务与免税进口许可证的对应关系：应履行、已履行、余量及期限。"
+    }
+  },
+  "columns": {
+    "order-book": {
+      "order": "订单",
+      "buyer": "买方",
+      "product": "产品",
+      "ordered": "已订",
+      "shipped": "已发运",
+      "balance": "余量",
+      "fulfilment": "已发运 %",
+      "balance_value": "余额金额",
+      "balance_value_base": "余额金额（本位币）",
+      "promised": "承诺发运日期",
+      "delay_days": "延误",
+      "salesperson": "销售员",
+      "status": "状态",
+      "order_date": "订单日期"
+    },
+    "shipment-register": {
+      "shipment": "货运",
+      "buyer": "买方",
+      "phase": "阶段",
+      "tracks": "状态轨道",
+      "pol": "装运港",
+      "pod": "卸货港",
+      "mode": "运输方式",
+      "carrier": "承运人",
+      "etd": "ETD",
+      "eta": "ETA",
+      "atd": "实际开航",
+      "containers": "集装箱",
+      "exceptions": "异常",
+      "value": "金额",
+      "value_base": "金额（本位币）",
+      "owner": "负责人"
+    },
+    "pending-documents": {
+      "shipment": "货运",
+      "document": "单证",
+      "status": "状态",
+      "owner": "负责人",
+      "due": "截止日期",
+      "blocking": "阻碍发运",
+      "buyer": "买方",
+      "etd": "ETD"
+    },
+    "ageing": {
+      "buyer": "买方",
+      "currency": "币种",
+      "invoices": "发票",
+      "current": "未到期",
+      "1_30": "1–30 天",
+      "31_60": "31–60 天",
+      "61_90": "61–90 天",
+      "90_plus": "超过 90 天",
+      "total": "合计",
+      "total_base": "合计（本位币）",
+      "secured": "信用证担保"
+    },
+    "realisation": {
+      "declaration": "报关单",
+      "declaration_date": "报关日期",
+      "shipment": "货运",
+      "buyer": "买方",
+      "invoice_value": "发票金额",
+      "realised": "已收汇",
+      "outstanding": "未收",
+      "outstanding_base": "未收（本位币）",
+      "due": "截止收汇",
+      "status": "状态",
+      "certificate": "收汇证明"
+    },
+    "incentives": {
+      "declaration": "报关单",
+      "shipment": "货运",
+      "scheme": "计划",
+      "amount": "金额",
+      "status": "状态",
+      "claimed_on": "申请日期",
+      "credited_on": "到账日期",
+      "age_days": "装运后天数"
+    },
+    "export-register": {
+      "invoice": "发票",
+      "invoice_date": "发票日期",
+      "declaration": "报关单",
+      "declaration_date": "报关日期",
+      "port": "口岸",
+      "buyer": "买方",
+      "country": "目的地",
+      "hs_code": "HS 编码",
+      "fob": "FOB",
+      "fob_base": "FOB（本位币）",
+      "bl": "提单",
+      "realisation": "收汇",
+      "certificate": "收汇证明"
+    },
+    "lc": {
+      "lc": "信用证（L/C）",
+      "buyer": "申请人",
+      "bank": "开证行",
+      "amount": "金额",
+      "utilised": "已使用",
+      "balance": "余额",
+      "balance_base": "余额（本位币）",
+      "latest_shipment": "最迟装运日期",
+      "expiry": "到期日",
+      "presentation_days": "交单天数",
+      "status": "状态",
+      "currency": "币种"
+    },
+    "sales": {
+      "dimension": "名称",
+      "orders": "订单",
+      "quantity": "数量",
+      "value_base": "金额（本位币）",
+      "previous_base": "上一期间（本位币）",
+      "change": "变化",
+      "share": "占比",
+      "last_order": "最近订单",
+      "unit": "单位"
+    },
+    "margin": {
+      "shipment": "货运",
+      "buyer": "买方",
+      "revenue_base": "收入（本位币）",
+      "costed_cost_base": "核算成本（本位币）",
+      "costed_margin": "核算利润",
+      "actual_cost_base": "实际成本（本位币）",
+      "actual_margin": "实际利润",
+      "variance_base": "差异（本位币）",
+      "variance_driver": "主要原因",
+      "etd": "ETD"
+    },
+    "freight": {
+      "shipment": "货运",
+      "lane": "航线",
+      "carrier": "承运人",
+      "forwarder": "货运代理",
+      "teu": "TEU",
+      "freight_base": "运费（本位币）",
+      "local_base": "本地费用（本位币）",
+      "per_teu_base": "每 TEU（本位币）",
+      "transit_days": "运输天数",
+      "on_time": "准时",
+      "etd": "ETD"
+    },
+    "licences": {
+      "licence": "许可证",
+      "type": "类型",
+      "issued": "签发日期",
+      "eo_required_base": "义务（本位币）",
+      "eo_fulfilled_base": "已履行（本位币）",
+      "eo_balance_base": "待出口余量（本位币）",
+      "fulfilled": "履行 %",
+      "eo_deadline": "义务截止",
+      "status": "状态"
+    }
+  },
+  "filters": {
+    "order-book": {
+      "buyer": "买方",
+      "country": "买方国家",
+      "salesperson": "销售员",
+      "status": "状态",
+      "promised": "承诺发运日期",
+      "delayed": "仅显示延误",
+      "currency": "币种"
+    },
+    "shipment-register": {
+      "phase": "阶段",
+      "etd": "ETD",
+      "buyer": "买方",
+      "country": "目的国家",
+      "carrier": "承运人",
+      "mode": "运输方式",
+      "has_exceptions": "仅显示有异常的货运"
+    },
+    "pending-documents": {
+      "owner": "负责人",
+      "document": "单证",
+      "status": "状态",
+      "due": "截止日期",
+      "overdue": "仅显示逾期",
+      "blocking": "仅显示阻碍发运"
+    },
+    "ageing": {
+      "currency": "币种",
+      "overdue_only": "仅显示逾期"
+    },
+    "realisation": {
+      "due": "截止收汇",
+      "status": "状态",
+      "buyer": "买方",
+      "currency": "币种",
+      "overdue": "仅显示逾期"
+    },
+    "incentives": {
+      "scheme": "计划",
+      "status": "状态",
+      "shipped": "装运"
+    },
+    "export-register": {
+      "invoice_date": "发票日期",
+      "buyer": "买方",
+      "country": "目的地",
+      "port": "口岸",
+      "currency": "币种",
+      "hs_code": "HS 编码以…开头",
+      "realisation": "收汇"
+    },
+    "lc": {
+      "status": "状态",
+      "expiry": "到期日",
+      "buyer": "申请人",
+      "currency": "币种"
+    },
+    "sales": {
+      "period": "期间",
+      "compare": "对比",
+      "country": "买方国家",
+      "category": "产品类别",
+      "salesperson": "销售员"
+    },
+    "margin": {
+      "etd": "ETD",
+      "buyer": "买方",
+      "below_costed": "低于核算利润"
+    },
+    "freight": {
+      "etd": "ETD",
+      "carrier": "承运人",
+      "forwarder": "货运代理",
+      "mode": "运输方式"
+    },
+    "licences": {
+      "type": "类型",
+      "status": "状态",
+      "eo_deadline": "义务截止"
+    },
+    "ui": {
+      "any": "任意",
+      "clearOne": "清除{name}",
+      "contains": "包含…",
+      "filters": "筛选",
+      "filtersCount": "筛选（{count}）",
+      "find": "查找",
+      "from": "自 {date}",
+      "noChoices": "无可选项",
+      "openSheet": "{count, plural, =0 {打开筛选} other {打开筛选，# 组}}",
+      "showResults": "显示结果",
+      "startsWith": "以…开头",
+      "until": "至 {date}"
+    }
+  },
+  "groupBy": {
+    "order-book": {
+      "buyer": "买方",
+      "product": "产品",
+      "salesperson": "销售员",
+      "country": "买方国家",
+      "promised_month": "承诺发运月份"
+    },
+    "shipment-register": {
+      "phase": "阶段",
+      "buyer": "买方",
+      "carrier": "承运人",
+      "country": "目的国家",
+      "etd_month": "ETD 月份"
+    },
+    "pending-documents": {
+      "shipment": "货运",
+      "owner": "负责人",
+      "document": "单证",
+      "status": "状态"
+    },
+    "ageing": {
+      "currency": "币种"
+    },
+    "realisation": {
+      "due_month": "截止收汇月份",
+      "buyer": "买方",
+      "currency": "币种",
+      "status": "状态"
+    },
+    "incentives": {
+      "scheme": "计划",
+      "status": "状态",
+      "shipped_month": "装运月份"
+    },
+    "export-register": {
+      "invoice_month": "发票月份",
+      "buyer": "买方",
+      "country": "目的地",
+      "port": "口岸",
+      "hs_chapter": "HS 章"
+    },
+    "lc": {
+      "buyer": "申请人",
+      "bank": "开证行",
+      "currency": "币种",
+      "status": "状态",
+      "expiry_month": "到期月份"
+    },
+    "sales": {
+      "product": "产品",
+      "category": "类别",
+      "country": "国家",
+      "buyer": "买方",
+      "salesperson": "销售员",
+      "month": "月份",
+      "quarter": "季度"
+    },
+    "margin": {
+      "buyer": "买方",
+      "etd_month": "ETD 月份",
+      "variance_driver": "主要原因"
+    },
+    "freight": {
+      "lane": "航线",
+      "carrier": "承运人",
+      "forwarder": "货运代理",
+      "etd_month": "ETD 月份"
+    },
+    "licences": {
+      "type": "类型",
+      "status": "状态"
+    }
+  },
+  "status": {
+    "planning": "计划中",
+    "pre_shipment": "装运前",
+    "in_transit": "运输中",
+    "post_shipment": "装运后",
+    "closed": "已关闭",
+    "on_hold": "已暂停",
+    "confirmed": "已确认",
+    "part_shipped": "部分发运",
+    "missing": "缺失",
+    "draft": "草稿",
+    "in_review": "审核中",
+    "rejected": "已退回",
+    "open": "进行中",
+    "part_realised": "部分已收汇",
+    "overdue": "已逾期",
+    "extension_requested": "已申请展期",
+    "realised": "已收汇",
+    "not_claimed": "未申请",
+    "claimed": "已申请",
+    "sanctioned": "已批准",
+    "credited": "已到账",
+    "expired": "已过期",
+    "sea_fcl": "海运整箱",
+    "sea_lcl": "海运拼箱",
+    "air": "空运",
+    "freight": "运费",
+    "purchase": "采购成本",
+    "fx": "汇率",
+    "other": "其他",
+    "none": "无变化",
+    "received": "已收到",
+    "accepted": "已接受",
+    "utilized": "已使用",
+    "draft_received": "已收到草稿",
+    "under_review": "审核中",
+    "amendment_requested": "已申请修改",
+    "cancelled": "已取消",
+    "application_draft": "申请草稿",
+    "applied": "已向银行申请",
+    "issued": "已开立",
+    "active": "有效",
+    "obligation_fulfilled": "义务已履行",
+    "closure_applied": "已申请结案",
+    "local": "当地费用"
+  },
+  "documents": {
+    "commercial_invoice": "商业发票",
+    "packing_list": "装箱单",
+    "certificate_of_origin": "原产地证明",
+    "bill_of_lading": "提单",
+    "insurance_certificate": "保险凭证",
+    "phytosanitary": "植物检疫证书",
+    "inspection_certificate": "检验证书",
+    "shipping_instructions": "托运单（SI）",
+    "vgm": "核实总重（VGM）"
+  },
+  "schemes": {
+    "rodtep": "RoDTEP（出口产品关税及税收减免计划）",
+    "drawback": "关税退还（Duty drawback）",
+    "rosctl": "RoSCTL（出口产品州税及消费税减免）"
+  },
+  "licenceTypes": {
+    "advance_authorisation": "预先授权（Advance Authorisation）",
+    "epcg": "EPCG（出口促进资本货物计划）",
+    "eou_sez": "EOU / SEZ 计划"
+  },
+  "buckets": {
+    "current": "未到期",
+    "1_30": "1–30 天",
+    "31_60": "31–60 天",
+    "61_90": "61–90 天",
+    "90_plus": "超过 90 天"
+  },
+  "compare": {
+    "previous_period": "上一期间",
+    "previous_year": "去年同期",
+    "none": "不对比"
+  },
+  "presets": {
+    "today": "今天",
+    "last_7": "最近 7 天",
+    "last_30": "最近 30 天",
+    "last_90": "最近 90 天",
+    "next_30": "未来 30 天",
+    "this_month": "本月",
+    "last_month": "上月",
+    "this_quarter": "本季度",
+    "last_quarter": "上季度",
+    "this_fy": "本财年",
+    "last_fy": "上一财年",
+    "ytd": "年初至今",
+    "custom": "自定义范围"
+  },
+  "viewer": {
+    "asOf": "截至 {date} · {zone}",
+    "rows": "{count, plural, =0 {无数据行} other {# 行}}",
+    "groupBy": "分组",
+    "noGrouping": "不分组",
+    "sort": "排序",
+    "columns": "列",
+    "show": {
+      "table": "表格",
+      "chart": "图表",
+      "both": "图表和表格",
+      "bothShort": "两者"
+    },
+    "total": "合计",
+    "subtotal": "小计",
+    "other": "其他",
+    "baseNote": "本位币金额按 {source} 于 {date} 的汇率计算",
+    "notes": "关于这些数字的说明",
+    "chartPartial": "图表仅显示前 {count} 行。请缩小筛选范围以查看全部。",
+    "missingRates": "{currencies} 没有汇率。这些金额未计入本位币合计。",
+    "hiddenForRole": "您的角色无法查看",
+    "loadMore": "显示更多行",
+    "empty": {
+      "title": "没有符合这些筛选条件的内容",
+      "body": "请清除某个筛选条件或扩大日期范围。",
+      "clear": "清除筛选",
+      "nothing": "此报表目前没有任何内容。"
+    },
+    "notAvailable": {
+      "forbidden": "此报表需要您的角色没有的权限。",
+      "pack": "此报表仅适用于{packs}。",
+      "packTitle": "此工作区未使用",
+      "packNone": "此报表不适用于您工作区所在的国家/地区。"
+    },
+    "openRecord": "打开{ref}",
+    "days": "{count, plural, other {# 天}}",
+    "late": "{count, plural, other {晚 # 天}}",
+    "left": "{count, plural, other {剩余 # 天}}",
+    "rate": "{date}的{rate}",
+    "addRate": "添加汇率",
+    "agg": {
+      "avg": "平均",
+      "max": "最长"
+    },
+    "analyseBy": "分析维度",
+    "backToReports": "返回报表",
+    "chartLabel": "图表",
+    "copyLink": "复制链接",
+    "inTime": "{when}内",
+    "linkCopied": "链接已复制",
+    "linkFailed": "无法复制链接",
+    "matching": "行",
+    "missed": "晚 {when}",
+    "more": "更多操作",
+    "no": "否",
+    "yes": "是",
+    "notStated": "未注明",
+    "print": "打印",
+    "rateItem": "1 {currency} = {rate} {base}",
+    "rateSource": "汇率",
+    "resetColumns": "恢复默认",
+    "rowsOf": "{count} / {total} 行",
+    "search": "搜索本报表",
+    "searchPlaceholder": "搜索",
+    "showLabel": "显示",
+    "tableLabel": "行",
+    "today": "今日到期",
+    "tryAgain": "重试",
+    "updated": "刚刚更新",
+    "lanes": {
+      "ops": "运营",
+      "documents": "单证",
+      "money": "资金",
+      "regulatory": "监管"
+    },
+    "trackState": {
+      "done": "已完成",
+      "active": "进行中",
+      "waiting": "等待中",
+      "blocked": "受阻",
+      "not_started": "未开始"
+    },
+    "salesPeriodHint": "选择一个期间，将每个数字与上一期间比较。",
+    "salesCompareFy": "本财年与上一财年对比"
+  },
+  "views": {
+    "title": "已保存视图",
+    "save": "保存视图",
+    "saveChanges": "保存更改",
+    "saveAs": "另存为新视图",
+    "rename": "重命名",
+    "delete": "删除视图",
+    "name": "视图名称",
+    "scope": {
+      "user": "仅自己",
+      "team": "工作区全体成员"
+    },
+    "deleteConfirm": "删除“{name}”？",
+    "inUse": "仍有定期报表或仪表板在使用此视图。请先更改它们。",
+    "saved": "视图已保存",
+    "deleted": "视图已删除",
+    "unsaved": "未保存的更改",
+    "cancel": "取消",
+    "default": "默认视图",
+    "deleteHelp": "与其共享的所有人都将失去此视图。报表及其数据不会更改。",
+    "gotIt": "知道了",
+    "inUseTitle": "此视图仍在使用中",
+    "menuLabel": "已保存视图：{name}",
+    "nameRequired": "请为视图命名",
+    "teamRestricted": "团队视图不能包含金额或成本列",
+    "saveHelp": "保留筛选、分组、排序、列及图表。",
+    "saveTitle": "保存此视图",
+    "teamShort": "团队",
+    "updatedAgo": "更新于 {when}",
+    "who": "可见对象"
+  },
+  "export": {
+    "action": "导出",
+    "format": {
+      "xlsx": "Excel",
+      "csv": "CSV",
+      "pdf": "PDF"
+    },
+    "preparing": "正在准备{name}…",
+    "ready": "{name}已就绪",
+    "download": "下载",
+    "failed": "导出未完成。请重试。",
+    "scope": "按所示列导出，并应用筛选",
+    "errors": {
+      "formatNotAllowed": "此报表不能以该格式导出。",
+      "tooManyRowsForPdf": "PDF 最多容纳 2,000 行。请改为导出 Excel。",
+      "tooManyColumnsForPdf": "PDF 最多容纳 14 列。请隐藏部分列，或导出 Excel。",
+      "nothingToExport": "没有可导出的行。"
+    },
+    "short": {
+      "formatNotAllowed": "不适用于此报表",
+      "tooManyRowsForPdf": "行数过多",
+      "tooManyColumnsForPdf": "列数过多",
+      "nothingToExport": "无行"
+    }
+  },
+  "schedule": {
+    "title": "定期发送报表",
+    "list": "定期报表",
+    "new": "定期发送此报表",
+    "edit": "编辑计划",
+    "name": "名称",
+    "report": "报表",
+    "view": "已保存视图",
+    "dashboard": "仪表板",
+    "frequency": {
+      "daily": "每天",
+      "weekly": "每周",
+      "monthly": "每月"
+    },
+    "weekdays": "发送日",
+    "dayOfMonth": "每月发送日",
+    "lastDay": "每月最后一天",
+    "time": "时间",
+    "timezone": "时区",
+    "format": "发送格式",
+    "recipients": "收件人",
+    "addRecipient": "添加人员或邮箱",
+    "subject": "主题",
+    "message": "消息",
+    "skipIfEmpty": "报表为空时不发送",
+    "external": "公司外部",
+    "needsApproval": "发往公司外部的邮件须先获批准，方可首次发送。",
+    "create": "定期发送报表",
+    "createForApproval": "定期发送并申请审批",
+    "saveChanges": "保存更改",
+    "pause": "暂停",
+    "resume": "恢复",
+    "sendNow": "立即发送",
+    "archive": "归档",
+    "restore": "恢复",
+    "approve": "批准计划",
+    "reject": "退回",
+    "rejectReason": "不予批准的原因？",
+    "nextRun": "下次：{when}",
+    "lastRun": "上次发送于 {when}",
+    "never": "尚未发送",
+    "status": {
+      "pending_approval": "等待审批",
+      "active": "生效中",
+      "paused": "已暂停",
+      "rejected": "已退回",
+      "archived": "已归档"
+    },
+    "runStatus": {
+      "sent": "已发送",
+      "skipped_empty": "已跳过（无数据行）",
+      "failed": "发送失败"
+    },
+    "runs": "最近发送记录",
+    "runsMore": "显示更早的发送",
+    "viewApproval": "查看审批",
+    "runError": {
+      "creator_no_access": "设置此计划的人已无法打开此报表。",
+      "saved_view_unavailable": "已保存的视图已被删除。",
+      "report_unavailable": "此报表在工作区中已不可用。",
+      "too_many_rows": "报表行数过多，无法发送。请用已保存的视图缩小范围。",
+      "target_not_supported": "此内容无法按计划发送。",
+      "external_not_sent": "已发送给你的团队。公司外部收件人因审批已失效而被跳过。",
+      "render_failed": "无法生成文件，下次将重试。",
+      "unknown": "本次发送未完成。"
+    },
+    "trigger": {
+      "schedule": "按计划",
+      "manual": "手动发送"
+    },
+    "sent": "已发送给{count, plural, other {# 人}}",
+    "skippedEmpty": "未发送：报表没有行。",
+    "errors": {
+      "nameRequired": "请为计划命名",
+      "nameTooLong": "请缩短名称",
+      "targetRequired": "请选择报表或仪表板",
+      "cadenceRequired": "请选择发送时间",
+      "timeInvalid": "请使用类似 08:30 的时间",
+      "timezoneInvalid": "请选择时区",
+      "weekdaysRequired": "请至少选择一天",
+      "weekdaysInvalid": "请选择星期几",
+      "dayOfMonthInvalid": "请选择 1 至 28 日，或最后一天",
+      "frequencyInvalid": "请选择每天、每周或每月",
+      "formatNotAllowed": "此报表不能以该格式发送",
+      "recipientsRequired": "请至少添加一位收件人",
+      "tooManyRecipients": "收件人最多 20 位",
+      "emailInvalid": "请输入邮箱地址",
+      "emailDuplicate": "此地址已在列表中",
+      "subjectTooLong": "请缩短主题",
+      "messageTooLong": "请缩短消息"
+    },
+    "actionsFor": "{name} 的操作",
+    "approved": "已批准。现按计划发送。",
+    "archived": "计划已归档",
+    "cadence": {
+      "daily": "每天 {time} 发送",
+      "weekly": "每周{days} {time} 发送",
+      "monthly": "每月 {day} 日 {time} 发送",
+      "monthlyLast": "每月最后一天 {time} 发送"
+    },
+    "chooseReport": "选择报表",
+    "cols": {
+      "name": "名称",
+      "what": "发送内容",
+      "when": "时间",
+      "to": "收件人",
+      "status": "状态",
+      "next": "下次发送",
+      "last": "上次发送",
+      "actions": "操作"
+    },
+    "days": {
+      "1": "星期一",
+      "2": "星期二",
+      "3": "星期三",
+      "4": "星期四",
+      "5": "星期五",
+      "6": "星期六",
+      "7": "星期日"
+    },
+    "daysShort": {
+      "1": "周一",
+      "2": "周二",
+      "3": "周三",
+      "4": "周四",
+      "5": "周五",
+      "6": "周六",
+      "7": "周日"
+    },
+    "defaultView": "打开时的报表",
+    "editAndAsk": "编辑计划",
+    "help": "报表将以附件形式发送，并采用所选视图的筛选条件。",
+    "insideOnly": "仅工作区内的人员会收到。",
+    "listMeta": "按计划以邮件发送的报表及仪表板",
+    "namePlaceholder": "例如：周一订单簿",
+    "noNextRun": "选择发送时间后即可查看下次发送。",
+    "none": "尚无定期计划",
+    "noneMatch": "没有匹配的计划",
+    "noneBody": "每天、每周或每月以邮件发送报表或仪表板。发往外部地址须先经审批。",
+    "outsideCount": "{count, plural, other {# 个外部地址}}",
+    "paused": "定期发送已暂停",
+    "pendingBanner": "等待审批人批准。在此之前不会发送。",
+    "quick": {
+      "all": "全部",
+      "mine": "我的",
+      "archived": "已归档",
+      "label": "显示"
+    },
+    "recipientsHint": "工作区内的人员，或任何邮箱地址。每输入一个后按 Enter。",
+    "rejectTitle": "退回“{name}”？",
+    "rejected": "计划已退回",
+    "rejectedBanner": "已退回：{reason}",
+    "removeRecipient": "移除{name}",
+    "reopens": "此更改需要重新审批。审批通过前，计划不会发送。",
+    "restored": "已恢复计划。",
+    "resumed": "计划已恢复",
+    "saveForApproval": "保存并申请审批",
+    "saved": "报表已加入定期发送",
+    "savedPending": "已加入定期发送。首次发送前需等待审批。",
+    "search": "查找计划",
+    "sendBlocked": "等待审批",
+    "short": "定期发送",
+    "unsavedView": "您对此视图未保存的更改不属于该计划。请先保存视图，以确保发送的内容与您所见一致。",
+    "what": "发送内容",
+    "when": "发送时间",
+    "whenEmpty": "未设定",
+    "yourTime": "{when}（您的时间）",
+    "noneMatchBody": "请尝试其他筛选条件，或清除搜索。",
+    "showAll": "显示全部计划"
+  },
+  "dashboard": {
+    "title": "仪表板",
+    "new": "新建仪表板",
+    "edit": "编辑仪表板",
+    "done": "完成",
+    "addWidget": "添加组件",
+    "removeWidget": "移除组件",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "makeDefault": "设为团队默认",
+    "default": "团队默认",
+    "scope": {
+      "user": "仅自己",
+      "team": "工作区全体成员"
+    },
+    "kinds": {
+      "kpi": "数字",
+      "chart": "图表",
+      "table": "表格"
+    },
+    "sizes": {
+      "s": "小",
+      "m": "中",
+      "l": "宽"
+    },
+    "measure": "显示",
+    "groupBy": "按",
+    "compare": "与上一期间对比",
+    "vsPrevious": "较上一期间 {change}",
+    "archive": "归档仪表板",
+    "archived": "仪表板已归档",
+    "inUse": "仍有定期报表以邮件发送此仪表板。请先更改它们。",
+    "empty": {
+      "title": "尚无组件",
+      "body": "从任何报表中添加数字、图表及表格。"
+    },
+    "errors": {
+      "nameRequired": "请为仪表板命名",
+      "nameTooLong": "请缩短名称",
+      "nameTaken": "已有同名仪表板",
+      "tooManyWidgets": "仪表板最多包含 12 个组件",
+      "unknownReport": "请选择报表",
+      "kindInvalid": "请选择组件类型",
+      "measureInvalid": "请选择要显示的数字",
+      "groupByInvalid": "此报表无法按此方式分组",
+      "groupByRequired": "请选择图表的分组依据",
+      "teamNotAllowed": "只有工作区管理员可以为全体成员创建仪表板。",
+      "defaultNotAllowed": "只有工作区管理员可以设置团队默认仪表板。"
+    },
+    "add": "添加组件",
+    "addHelp": "选择报表、显示内容及大小。",
+    "all": "全部仪表板",
+    "anyTime": "任意时间",
+    "archiveConfirm": "归档“{name}”？",
+    "archiveHelp": "所有人的列表中都将不再显示。之后可以恢复。",
+    "archivedBanner": "此仪表板已归档。恢复后方可再次使用。",
+    "compareNeedsPeriod": "请先选择期间。",
+    "copyOf": "{name}的副本",
+    "count": "行数",
+    "create": "创建仪表板",
+    "defaultSet": "现已设为团队默认仪表板",
+    "duplicate": "复制",
+    "editHelp": "{count, plural, other {# 个组件}} · 更改即时保存。按 Alt 加方向键可移动组件。",
+    "inUseTitle": "仍在定期发送",
+    "kind": "显示为",
+    "moveDownNamed": "下移{name}",
+    "moveUpNamed": "上移{name}",
+    "name": "名称",
+    "noPrevious": "上一期间没有数据",
+    "none": "尚无仪表板",
+    "notAvailable": "此报表在本工作区不可用。",
+    "openFull": "打开仪表板",
+    "openReport": "打开报表",
+    "openReportFor": "打开{name}所依据的报表",
+    "period": "期间",
+    "removeNamed": "移除{name}",
+    "rename": "重命名",
+    "restored": "仪表板已恢复",
+    "schedule": "定期发送",
+    "showArchived": "显示已归档",
+    "size": "大小",
+    "subtitle": "一目了然地查看任何报表中的数字、图表及表格",
+    "switch": "仪表板",
+    "teamNeedsManage": "只有工作区管理员可以与全体成员共享仪表板。",
+    "updated": "更新于 {when}",
+    "widgetActions": "调整{name}",
+    "widgetCount": "{count, plural, =0 {无组件} other {# 个组件}}",
+    "widgetFailed": "此组件未能加载。",
+    "widgetTitle": "标题",
+    "explain": "用 Purser 解释",
+    "explainQuestion": "请解释“{name}”仪表板：有哪些变化，哪些需要关注？",
+    "byTitle": "{report}（按{by}）",
+    "moreRows": "报表中另有 {count, plural, other {# 行}}",
+    "widgetInvalid": "此组件有问题。请更改或移除后再保存。",
+    "staleTitle": "此仪表板已变更",
+    "staleBody": "他人已保存较新版本。请重新加载查看，然后再进行您的修改。",
+    "reload": "重新加载"
+  },
+  "ai": {
+    "ask": "用文字提问",
+    "askPlaceholder": "例如：德国哪些买方已逾期？",
+    "askAction": "查找报表",
+    "readAs": "理解为：{explanation}",
+    "open": "打开此报表",
+    "notWhatIMeant": "其他理解",
+    "summary": "要点",
+    "summarise": "用 AI 总结",
+    "suggested": "AI 建议",
+    "evidence": "显示{count, plural, one {该行} other {# 行}}",
+    "off": "本工作区已关闭 AI。请从列表中选择报表。",
+    "askHelp": "就您的数字提问。系统会打开正确的报表并填好筛选条件；不会执行其他操作。",
+    "hide": "隐藏",
+    "hideEvidence": "隐藏行",
+    "nothing": "这些行中没有明显异常。",
+    "question": "您的问题",
+    "unsupported": "目前没有报表能回答该问题。",
+    "closest": "最接近的报表：{title}",
+    "tryInstead": "可尝试的其他报表",
+    "dropped": "未应用：{items}"
+  },
+  "chart": {
+    "abovePlan": "优于核算",
+    "belowPlan": "劣于核算",
+    "category": "类别",
+    "empty": "这些筛选条件下没有可绘制的内容。",
+    "failed": "图表未能加载。下方表格仍包含全部行。",
+    "filterTo": "筛选为{name}",
+    "of": "占",
+    "open": "打开{name}",
+    "previousPeriod": "上一期间",
+    "showChart": "显示图表",
+    "showTable": "显示表格",
+    "thisPeriod": "本期间",
+    "value": "数值"
+  },
+  "charts": {
+    "order-book": "按买方的余额金额",
+    "shipment-register": "按 ETD 月份及阶段的货运",
+    "pending-documents": "按负责人及状态的单证",
+    "ageing": "按买方及账龄的应收款",
+    "realisation": "按截止月份的未收金额",
+    "incentives": "按计划及状态的激励",
+    "export-register": "按发票月份的 FOB 金额",
+    "lc": "按到期月份的待使用余额",
+    "sales": "销售金额",
+    "margin": "与核算利润的差异",
+    "freight": "按航线的每 TEU 成本",
+    "licences": "已履行的义务"
+  },
+  "facts": {
+    "balance_value_base": "余额金额"
+  },
+  "packs": {
+    "IN": "印度",
+    "BD": "孟加拉国",
+    "LK": "斯里兰卡",
+    "PK": "巴基斯坦",
+    "NG": "尼日利亚",
+    "EG": "埃及",
+    "EU": "欧盟",
+    "US": "美国"
+  },
+  "rates": {
+    "reference": "参考汇率",
+    "bank": "银行汇率",
+    "manual": "手工汇率"
+  },
+  "shortcuts": {
+    "export": "导出报表",
+    "filters": "打开筛选",
+    "group": "更改分组",
+    "rows": "在行之间移动（J / K）",
+    "save": "保存视图",
+    "search": "搜索报表"
+  },
+  "productCategories": {
+    "food": "食品",
+    "textiles": "纺织品",
+    "chemicals": "化工品",
+    "engineering": "工程机械",
+    "agri": "农产品",
+    "pharma": "医药品",
+    "ceramics": "陶瓷",
+    "electronics": "电子产品"
+  }
+}

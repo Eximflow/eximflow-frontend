@@ -6,6 +6,11 @@
  *
  *   NEXT_PUBLIC_API_MODE=http NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1 pnpm dev --port 3098
  *   node scripts/http-smoke.mjs demo_owner smoke-owner.json [routeRegex]
+ *   node scripts/http-smoke.mjs demo_owner smoke-writes.json --writes     (API only, no browser: the key writes)
+ *
+ * `--writes` creates a party, product, enquiry and quotation, requests and decides the margin approval, uploads a
+ * PDF to a shipment and adds a comment and a task. Each write is checked by status and by finding the record in its
+ * list afterwards. In CI, scripts/smoke-compare.mjs judges the JSON against docs/build/smoke-baseline.json.
  *
  * Env: SMOKE_BASE (default http://localhost:3098), SMOKE_API (http://localhost:8000), CONC (parallel pages, 4).
  * The API must allow the app's origin (CORS_ORIGINS).
@@ -15,9 +20,11 @@ import { join, relative, sep } from "node:path";
 import { chromium } from "@playwright/test";
 
 const ROOT = process.cwd();
-const subject = process.argv[2] ?? "demo_owner";
-const out = process.argv[3] ?? "smoke.json";
-const filter = process.argv[4] ? new RegExp(process.argv[4]) : null;
+const WRITES = process.argv.includes("--writes");
+const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const subject = args[0] ?? "demo_owner";
+const out = args[1] ?? "smoke.json";
+const filter = args[2] ? new RegExp(args[2]) : null;
 const BASE = process.env.SMOKE_BASE ?? "http://localhost:3098";
 const API = process.env.SMOKE_API ?? "http://localhost:8000";
 
@@ -31,6 +38,13 @@ const first = async (path) => (await list(path))[0]?.id ?? null;
 const ships = await list("/shipments?limit=100");
 const SHIP = (ships.find((s) => s.ref === "EXP-0418") ?? ships[0])?.id;
 const SHIP_REF = (ships.find((s) => s.ref === "EXP-0418") ?? ships[0])?.ref;
+if (WRITES) {
+  const { runWrites } = await import("./http-smoke-writes.mjs");
+  const results = await runWrites({ api: API, subject, shipmentId: SHIP });
+  writeFileSync(out, JSON.stringify(results, null, 2));
+  console.log(`done ${results.length} writes, ${results.filter((r) => r.failing?.length).length} failed`);
+  process.exit(0);
+}
 const PARTY = await first("/parties?limit=1");
 const found = {
   "/shipments/[id]": [SHIP, SHIP_REF],
@@ -49,6 +63,7 @@ const found = {
   "/price-lists/[id]": [await first("/price-lists?limit=1")],
   "/purchasing/orders/[id]": [await first("/orders/purchase-orders?limit=1")],
   "/settings/ai/skills/[id]": [await first("/skills?limit=1")],
+  "/cases/[id]": [await first("/cases?limit=1")],
 };
 const SAMPLES = {
   "/settings/templates/[type]": ["CI"],
@@ -72,6 +87,11 @@ const SAMPLES = {
   "/purchasing/orders/[id]": ["00000041-0000-7000-8000-000000000001"],
   "/settings/ai/skills/[id]": ["5c000000-0000-4000-8000-000000000002"],
   "/invite/[token]": ["inv-demo-token"],
+  // Fixed ids, not from the API. The accounting route has nothing to sample from: the provider is a fixed key, and quickbooks
+  // renders its not-connected screen. /ops answers 403 `operator_only` to the demo subjects (no staff organisation on the smoke
+  // backend), so no workspace can be listed and the id is made up.
+  "/integrations/accounting/[provider]": ["quickbooks"],
+  "/ops/insights/[workspaceId]": ["72646200-0000-4000-8000-0000000000a1"],
 };
 for (const [route, ids] of Object.entries(found)) {
   const real = ids.filter(Boolean);

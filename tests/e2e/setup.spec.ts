@@ -54,7 +54,7 @@ test.describe("settings home (SET-01)", () => {
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
     await expect(screen.getByRole("link", { name: /locations/i })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await screen.getByRole("link", { name: /Registrations/ }).focus();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/settings\/registrations/);
@@ -80,7 +80,7 @@ test.describe("settings home (SET-01)", () => {
     await page.goto("/settings");
     const screen = page.locator('[data-screen="SET-01"]');
     await expect(screen.getByRole("link", { name: /Registrations/ })).toBeVisible();
-    await expect(screen.getByRole("link", { name: /Billing and plan/ })).toHaveCount(0);
+    await expect(screen.getByRole("link", { name: /Usage & credits/ })).toHaveCount(0);
     await expect(screen.getByRole("link", { name: /Audit log/ })).toHaveCount(0);
   });
 
@@ -257,9 +257,11 @@ test.describe("integrations and Tally (SET-13, TLY-01)", () => {
   test("retries a failed Tally voucher and saves the mapping", async ({ page }) => {
     test.skip(isPhone(page));
     await page.goto("/integrations/tally");
-    await page.getByRole("button", { name: "Retry" }).first().click();
-    await toast(page, /Retrying/);
-    await page.getByLabel("Export sales").fill("Export Sales (LUT) 2026");
+    const log = page.getByRole("region", { name: "Sync log" });
+    await log.getByRole("button", { name: "Retry" }).first().click();
+    await toast(page, /Queued again/);
+    await expect(page.getByRole("button", { name: /Sync now/ })).toHaveCount(0);
+    await page.getByLabel("Customer ledger name").fill("{display_name}");
     await page.getByRole("button", { name: "Save mapping" }).click();
     await toast(page, /Mapping saved/);
   });
@@ -380,12 +382,12 @@ test.describe("master lists (SET-10)", () => {
 });
 
 test.describe("locations, packs, templates, messages (SET-05, SET-11, TPL-01/02, MSG-02)", () => {
-  test("the registered office can't be archived", async ({ page }) => {
+  test("a site in use can't be archived", async ({ page }) => {
     await page.goto("/settings/locations");
-    await page.getByRole("button", { name: "Actions for Head office, Mumbai" }).click();
+    await page.getByRole("button", { name: "Actions for Ankleshwar plant" }).click();
     await page.getByRole("menuitem", { name: "Archive" }).click();
     await page.getByRole("button", { name: "Archive site" }).click();
-    await expect(page.getByText(/registered office can't be archived/)).toBeVisible();
+    await expect(page.getByText("Open shipments")).toBeVisible();
   });
 
   test("a country pack opens with its dated rules", async ({ page }) => {
@@ -418,10 +420,24 @@ test.describe("audit, security, billing (SET-14, SET-15, SET-16, SET-17)", () =>
     await page.keyboard.press("Escape");
   });
 
-  test("billing shows usage against the plan", async ({ page }) => {
+  test("requiring two-step sign-in asks first", async ({ page }) => {
+    await page.goto("/settings/security");
+    const sw = page.getByRole("switch", { name: /^Require two-step sign-in/ });
+    await expect(sw).toHaveAttribute("aria-checked", "false");
+    await expect(sw).toBeEnabled();
+    await sw.click();
+    const d = page.getByRole("dialog", { name: "Require two-step sign-in for everyone?" });
+    await expect(d.getByText(/signed out on their next action/)).toBeVisible();
+    await d.getByRole("button", { name: "Require it" }).click();
+    await expect(d).toBeHidden();
+    await expect(sw).toHaveAttribute("aria-checked", "true");
+    await noHorizontalScroll(page);
+  });
+
+  test("usage and credits shows the balance (SET-16; the full flows are in settings-credits.spec.ts)", async ({ page }) => {
     await page.goto("/settings/billing");
-    await expect(page.getByRole("meter", { name: /Seats/ })).toBeVisible();
-    await expect(page.getByText("1 seat above your plan")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Usage & credits" })).toBeVisible();
+    await expect(page.getByText("1,240 credits left")).toBeVisible();
   });
 });
 

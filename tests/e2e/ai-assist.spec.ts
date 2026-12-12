@@ -402,16 +402,15 @@ test.describe("AI features and usage (AIA-06)", () => {
     }
   });
 
-  test("usage: meters with tone, budget validation, costs hidden for sales", async ({ page }) => {
+  test("usage: meters with tone, per-meter behaviour at 100%, fits the phone", async ({ page }) => {
     await page.goto("/settings/ai/usage");
     await expect(page.getByText("Records AI looked after").first()).toBeVisible();
     await expect(page.getByText(/is at \d+% of your plan/).first()).toBeVisible();
-    const budget = page.getByRole("textbox", { name: "Daily AI budget" });
-    await budget.fill("abc");
-    await expect(page.getByText("Enter an amount in USD, like 25 or 25.50.")).toBeVisible();
-    await budget.fill("40");
-    await page.getByRole("button", { name: "Save settings" }).click();
+    const voice = page.getByRole("combobox", { name: /Voice minutes: At 100% of a meter/ });
+    await voice.click();
+    await page.getByRole("option", { name: "Keeps going at 100%" }).click();
     await expect(page.getByText("Usage settings saved").first()).toBeVisible();
+    await expect(voice).toContainText("Keeps going at 100%");
     await noHorizontalScroll(page);
   });
 
@@ -423,11 +422,11 @@ test.describe("AI features and usage (AIA-06)", () => {
     await expect(page.getByText("Each record counts once this month, however often AI works on it")).toBeVisible();
   });
 
-  test("sales sees quantities without cost", async ({ page }) => {
+  test("sales has no access to usage, like the real API", async ({ page }) => {
     await as(page, "demo_sales");
     await page.goto("/settings/ai/usage");
-    await expect(page.getByText("Records AI looked after").first()).toBeVisible();
-    await expect(page.getByText("Hidden for your role").first()).toBeVisible();
+    await expect(page.getByText("You don't have access to this")).toBeVisible();
+    await noHorizontalScroll(page);
   });
 });
 

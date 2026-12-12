@@ -16,7 +16,7 @@ import {
   type ActionView,
   type PolicyView,
 } from "../logic/policy";
-import { evaluateGate, highestAllowed, raiseRefusal } from "../logic/gates";
+import { evaluateGate, highestAllowed, missingFrom, parseMissing, raiseRefusal } from "../logic/gates";
 import { buildMatrix, cellLock, neverAutomaticList } from "../logic/matrix";
 import { conditionsOf, findPolicy, toPolicyWrite, withPolicyLevel } from "../logic/writes";
 import type { GateEvidence, Policy } from "../types";
@@ -74,7 +74,7 @@ describe("Wilson intervals", () => {
 
 describe("catalogue", () => {
   it("mirrors the backend's never-automatic set and automation actions", () => {
-    expect([...NEVER_AUTOMATIC].sort()).toEqual(["accept_lc_amendment", "adopt_rule", "change_bank_details", "change_buyer_commitment", "confirm_memory", "delete_data", "government_filing", "move_money"]);
+    expect([...NEVER_AUTOMATIC].sort()).toEqual(["accept_lc_amendment", "accept_lc_discrepancies", "adopt_rule", "approve_report_schedule", "change_bank_details", "change_buyer_commitment", "confirm_memory", "delete_data", "government_filing", "move_money", "submit_booking_request", "submit_lc_application", "verify_agent_endpoint"]);
     expect(mayPropose("follow_ups", "send_reminder")).toBe(true);
     expect(mayPropose("follow_ups", "move_money")).toBe(false);
     expect(AUTOMATION_ACTIONS.purser).toHaveLength(ACTION_TYPES.length);
@@ -243,7 +243,7 @@ describe("matrix and writes", () => {
     expect(m.rows.find((r) => r.action_type === "move_money")!.never).toBe(true);
     expect(cellLock("send_reminder", "government")).toBe("sensitive_recipient");
     expect(cellLock("send_document", "customer")).toBe("no_gate");
-    expect(neverAutomaticList()).toHaveLength(8);
+    expect(neverAutomaticList()).toHaveLength(13);
   });
 
   it("keeps threshold and known conditions when changing a level", () => {
@@ -258,5 +258,25 @@ describe("matrix and writes", () => {
     expect(next[0].policies[0].level_label).toBe("Always ask");
     expect(findPolicy(next, "pol-3")?.automation).toBe("live_tracking");
     expect(findPolicy(next, "missing")).toBeNull();
+  });
+});
+
+describe("the 409's missing lines", () => {
+  it("reads the backend's wording into items", () => {
+    expect(parseMissing("samples: 12 of 50")).toEqual({ kind: "samples", more: 38 });
+    expect(parseMissing("lower_bound: 0.8100 < 0.95")).toEqual({ kind: "lower_bound", actual: 81, need: 95 });
+    expect(parseMissing("critical_errors: 2 in the last 200")).toEqual({ kind: "critical_errors", count: 2 });
+    expect(parseMissing("golden_pass5: not run (needs 0.95)")).toEqual({ kind: "golden_not_run", need: 95 });
+    expect(parseMissing("golden_pass5: 0.90 < 0.95")).toEqual({ kind: "golden", actual: 90, need: 95 });
+    expect(parseMissing("max_auto_per_day: 80 above 50")).toEqual({ kind: "max_auto_per_day", actual: 80, need: 50 });
+    expect(parseMissing("gate: none for this action and recipient class")).toEqual({ kind: "no_gate" });
+    expect(parseMissing("lower_bound: 0.9460 < 0.95")).toEqual({ kind: "lower_bound", actual: 94.6, need: 95 });
+    expect(parseMissing("level: act_then_tell only after ask_if_unsure")).toEqual({ kind: "level_after_ask_if_unsure" });
+    expect(parseMissing("level: act_then_tell above ask_if_unsure")).toEqual({ kind: "level_above" });
+    expect(parseMissing("something new")).toEqual({ kind: "raw", text: "something new" });
+  });
+  it("takes them from a problem's details, tolerating none", () => {
+    expect(missingFrom({ missing: ["samples: 1 of 2", 5] })).toEqual([{ kind: "samples", more: 1 }]);
+    expect(missingFrom(null)).toEqual([]);
   });
 });

@@ -412,7 +412,8 @@
       "gross": "Gross weight",
       "volume": "Volume",
       "value": "Value",
-      "marks": "Marks and numbers"
+      "marks": "Marks and numbers",
+      "taxRate": "Tax rate"
     },
     "totals": {
       "title": "Totals",
@@ -440,8 +441,12 @@
       "net_over_gross": "Net weight is more than the gross weight.",
       "negative": "This can't be negative.",
       "not_a_number": "Enter a number.",
-      "hs_code_format": "An HS code has 6 to 10 digits, like 3204.17 or 32041700."
-    }
+      "hs_code_format": "An HS code has 6 to 10 digits, like 3204.17 or 32041700.",
+      "tax_rate_range": "Enter a rate from 0 to 100 with up to 4 decimals"
+    },
+    "taxRateLabel": "Tax rate %",
+    "taxRateHint": "GST, VAT or sales tax rate on these goods in your country",
+    "taxRateNotStated": "Not stated"
   },
   "milestones": {
     "addTitle": "Add milestone",
@@ -516,7 +521,7 @@
     "save": "Save trip",
     "created": "Trip added",
     "saved": "Trip saved",
-    "empty": "No trucking planned yet.",
+    "empty": "No inland trips yet",
     "leg": "Leg",
     "legs": {
       "pre_carriage": "To the port (pre-carriage)",
@@ -553,13 +558,32 @@
     "permitNo": "{permit} number",
     "permitValid": "Valid until",
     "permitHint": "Needed before the truck leaves.",
+    "toPostalCode": {
+      "default": "Destination postal code",
+      "IN": "Destination PIN code"
+    },
+    "toRegion": {
+      "default": "Destination region",
+      "IN": "Destination state"
+    },
+    "toRegionHint": "Country and region code, e.g. {example}",
+    "distanceKm": "Distance (km)",
+    "ewayInputsHint": "Needed for the {permit} file",
+    "toPlace": "to {place}",
     "permitNeeded": "{permit} is needed before the truck leaves.",
     "move": "Mark {status}",
     "issue": {
       "transporter_name": "Choose or name the transporter.",
       "from_place": "Where does the trip start?",
-      "to_place": "Where does the trip end?"
-    }
+      "to_place": "Where does the trip end?",
+      "to_postal_code": "Use letters, digits, spaces or hyphens, up to 16 characters.",
+      "to_region": "Use the country and region code, like {example}.",
+      "distance_km": "Enter a whole number of km from 0 to 10000."
+    },
+    "cancelReason": "Reason for cancelling",
+    "cancelReasonNeeded": "Say why this trip is cancelled.",
+    "conflict": "Someone else changed this trip",
+    "conflictBody": "Reload to see their changes, then try again."
   },
   "share": {
     "title": "Share {ref}",
@@ -606,7 +630,11 @@
     "lines": "Cargo lines",
     "linesHint": "{count, plural, =0 {No lines to copy.} one {# line, with quantities and values.} other {# lines, with quantities and values.}}",
     "etd": "New ETD",
-    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied."
+    "never": "Dates, the letter of credit, the sales order, bookings and statuses are never copied.",
+    "skipped": "Left out because they are archived: {items}.",
+    "skippedHint": "Add them again on the new shipment if you still need them.",
+    "skippedParties": "{count, plural, one {# party} other {# parties}}",
+    "skippedProducts": "{count, plural, one {# product} other {# products}}"
   },
   "plan": {
     "edit": "Edit",
@@ -846,6 +874,28 @@
       }
     }
   },
+  "freeTime": {
+    "title": "Free time",
+    "kind": {
+      "origin_detention": "Detention at origin",
+      "demurrage": "Demurrage at destination",
+      "combined": "Free time at destination"
+    },
+    "daysLeft": "{count, plural, =0 {Ends today} one {# day left} other {# days left}}",
+    "daysOver": "{count, plural, one {# day over} other {# days over}}",
+    "stopped": "Stopped",
+    "perDay": "{money}/day",
+    "soFar": "{money} so far",
+    "rateUnknown": "Rate unknown",
+    "totalLabel": "Cost so far, all containers:",
+    "freeDays": "{count, plural, one {# free day} other {# free days}}",
+    "tone": {
+      "neutral": "running",
+      "warn": "ending soon",
+      "block": "over the free time",
+      "stopped": "stopped"
+    }
+  },
   "freight": {
     "title": "Freight quotes",
     "lane": "{lane} · {count} × {equipment}",
@@ -970,6 +1020,8 @@
     "noCosts": "No costs recorded yet.",
     "notCosted": "Not costed",
     "notBilled": "Not billed",
+    "totalsBase": "Total in {currency}",
+    "unconverted": "Some amounts have no exchange rate and aren't in the totals",
     "over": "Over",
     "under": "Under",
     "same": "As costed",
@@ -982,11 +1034,13 @@
       "insurance": "Insurance",
       "inspection": "Inspection",
       "bank_charges": "Bank charges",
-      "other": "Other"
+      "other": "Other",
+      "port": "Port charges",
+      "transport": "Transport",
+      "product_cost": "Product cost"
     },
     "marginCosted": "Margin as costed",
     "marginActual": "Margin so far",
-    "needsRate": "Needs an exchange rate",
     "importNote": "Payables on imports are recorded by hand until purchasing payables arrive. Money is at {state}; move it from Change status.",
     "scroll": "Table, scrolls sideways"
   },
@@ -1005,7 +1059,38 @@
     "noIncentives": "No incentive claims for this shipment.",
     "expected": "Expected",
     "receivedTotal": "Received",
-    "claimBy": "Claim by {date}"
+    "claimBy": "Claim by {date}",
+    "dest": {
+      "title": "Destination requirements",
+      "description": "What the destination asks for beyond documents.",
+      "empty": "The destination asks for nothing beyond documents.",
+      "references": "References",
+      "registrations": "Registrations",
+      "statements": "Printed statements",
+      "source": "Source: {source}",
+      "blocks": "Blocks: {stage}",
+      "stage": {
+        "planning": "Planning",
+        "booking": "Booking",
+        "docs": "Ready to ship",
+        "customs": "Customs",
+        "at_sea": "At sea",
+        "arrived": "On arrival",
+        "payment": "Payment"
+      },
+      "verify": "Rule to verify",
+      "statusRecorded": "Received",
+      "statusNotRecorded": "Not recorded",
+      "enter": "Enter reference",
+      "recorded": "{label} recorded",
+      "held": "Held",
+      "missing": "Missing",
+      "openRegistrations": "Open our registrations",
+      "openKyc": "Open the party's KYC",
+      "willPrint": "Will print",
+      "openToast": "A destination requirement is still open. Record it to move the shipment on.",
+      "openToastAction": "Open compliance"
+    }
   },
   "tasks": {
     "title": "Tasks",
@@ -1206,5 +1291,48 @@
     "action": "Create shipment",
     "created": "Created {ref}",
     "useOrder": "Start from a sales order instead"
+  },
+  "splitMerge": {
+    "error": {
+      "shipment_not_splittable": "This shipment can't be split or merged.",
+      "not_splittable_closed": "{ref} is closed or cancelled, so it can't be split or merged.",
+      "not_splittable_sailed": "{ref} is past cargo ready, so it can't be split or merged any more.",
+      "not_splittable_final_document": "{ref} has a finalised document, so it can't be split or merged any more.",
+      "line_packed": "Line {line} is packed in {containers}. Unpack it first.",
+      "line_packed_listed": "Line {line} is on the packing list. Unpack it first.",
+      "line_reserved": "Line {line} still has {kinds}. Release that first.",
+      "line_reserved_on": "Line {line} of {ref} still has {kinds}. Release that first.",
+      "onLine": "Line {line}: {message}",
+      "quantity_not_positive": "Move a quantity above zero.",
+      "quantity_above_line": "You can't move more than the line holds.",
+      "quantity_precision": "The quantity has more decimals than its unit allows.",
+      "quantity_packages": "The number of packages must be a whole number from 0 to the line's packages.",
+      "quantity_unknown_line": "One of the lines isn't on this shipment.",
+      "quantity_duplicate_line": "List each line once.",
+      "split_quantity_invalid": "Check the quantities to move.",
+      "split_takes_everything": "That would move every line. Leave at least part of one line on this shipment.",
+      "merge_source_not_planning": "{ref} is past planning or no longer open, so it can't be merged into another.",
+      "merge_incompatible": "These shipments can't be merged: their {fields} differ.",
+      "merge_has_children": "{ref} still has {kinds}, which would stay behind. Remove them first."
+    },
+    "field": {
+      "customer": "customer",
+      "consignee": "consignee",
+      "trade_direction": "trade direction",
+      "currency": "currency",
+      "incoterm": "Incoterm",
+      "entity": "legal entity"
+    },
+    "child": {
+      "booking": "a booking",
+      "container": "containers",
+      "document": "documents",
+      "task": "open tasks",
+      "licence_drawdown": "export licence drawdowns"
+    },
+    "kind": {
+      "lot_allocation": "stock reserved from a lot",
+      "licence_drawdown": "an export licence drawdown"
+    }
   }
 }

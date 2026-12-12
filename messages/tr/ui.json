@@ -1,0 +1,569 @@
+{
+  "field": {
+    "optional": "İsteğe bağlı",
+    "hiddenForRole": "Rolünüz için gizli",
+    "notStated": "Belirtilmemiş"
+  },
+  "dialog": {
+    "close": "Kapat",
+    "cancel": "İptal"
+  },
+  "confirm": {
+    "typeToConfirm": "Onaylamak için {text} yazın"
+  },
+  "button": {
+    "moreOptions": "Diğer seçenekler"
+  },
+  "toast": {
+    "undo": "Geri al",
+    "dismiss": "Kapat"
+  },
+  "input": {
+    "clear": "Temizle",
+    "emailInvalid": "name@company.com gibi bir e-posta girin",
+    "tooManyDecimals": "{scale, plural, =0 {Yalnızca tam sayılar} one {En fazla # ondalık basamak kullanın} other {En fazla # ondalık basamak kullanın}}",
+    "between": "{min} ile {max} arasında bir değer girin",
+    "atLeast": "{min} ya da daha fazla girin",
+    "atMost": "{max} ya da daha az girin",
+    "increase": "Artır",
+    "decrease": "Azalt"
+  },
+  "ai": {
+    "label": "YZ",
+    "confident": "%{pct} güven",
+    "checkThis": "Bunu kontrol edin",
+    "page": "s. {page}",
+    "unverified": "Doğrulanmadı",
+    "openEvidence": "Kanıtı aç: {source}",
+    "why": "Neden?",
+    "whyTitle": "Bu değerin nedeni",
+    "noReasoning": "Kaydedilmiş bir açıklama yok.",
+    "sources": "Kaynaklar",
+    "details": "Ayrıntılar",
+    "model": "Model",
+    "prompt": "İstem",
+    "run": "Çalıştırma",
+    "suggested": "Yapay zekâ önerisi",
+    "suggestedValue": "Yapay zekâ önerisi: {value}",
+    "editedSuggestion": "Yapay zekâ önerisi, düzenlendi",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "draft": {
+      "button": "Yapay zekâyla taslak hazırla",
+      "drafting": "Taslak hazırlanıyor…",
+      "nothing": "Eklenecek bir şey yok: form zaten yapay zekânın bulduklarıyla eşleşiyor",
+      "failed": "Bu form için taslak hazırlanamadı",
+      "applied": "{count, plural, one {Yapay zekânın doldurduğu # alan} other {Yapay zekânın doldurduğu # alan}}",
+      "reviewThenSave": "Formu gözden geçirin, sonra her zamanki gibi kaydedin.",
+      "reviewTitle": "Yapay zekâyla taslak",
+      "reviewDescription": "{count, plural, one {Yapay zekâ # alan öneriyor.} other {Yapay zekâ # alan öneriyor.}} Kullanmak istediklerinizi seçin; formu kaydedene kadar hiçbir şey kaydedilmez.",
+      "nothingSaved": "Formu kaydedene kadar hiçbir şey kaydedilmez",
+      "discard": "Taslağı at",
+      "apply": "{count, plural, =0 {Kullanılacak alanları seçin} one {# alanı kullan} other {# alanı kullan}}",
+      "selectAll": "Tümünü seç",
+      "selected": "{total} alanın {n} tanesi seçili",
+      "useField": "Önerilen {label} alanını kullan",
+      "busy": "Taslak hazırlama şu anda meşgul. Birkaç dakika sonra yeniden deneyin.",
+      "unverifiedNote": "Taranmış bir görüntüden okundu ve belgenin metninde bulunamadı. Kullanmadan önce kaynakla karşılaştırın.",
+      "fromSourceNote": "Kaynaktan okunan bir tutar. Kaydetmeden önce kontrol edin.",
+      "missing": {
+        "unsupported_fact": "Atlandı: kaynakta olmayan bir rakamdan ya da bağlantıdan söz ediyordu",
+        "invalid_value": "Bulundu, ama geçerli bir değer değil",
+        "no_catalogue_match": "Kataloğunuzda eşleşen bir ürün yok",
+        "no_list_price": "Geçerli bir liste fiyatı yok",
+        "tax_id_invalid": "Bulundu, ama kayıt denetimini geçemedi",
+        "supplier_required": "Henüz bir tedarikçi seçilmedi",
+        "no_cost_price": "Satış siparişinde maliyet fiyatı yok",
+        "no_valid_hs_code": "Geçerli bir HS kodu bulunamadı",
+        "hs_suggest_unavailable": "HS kodu önerisi şu anda kullanılamıyor",
+        "registration_type_unknown": "Bu ülke için kayıt türü tanınmadı",
+        "registration_invalid": "Bulundu, ama numara ülkenin denetimini geçemedi",
+        "port_timezone_unknown": "Atlandı: limanın saat dilimi bilinmiyor",
+        "ambiguous_date": "Atlandı: tarih birden fazla şekilde okunabilir",
+        "no_shipment_line": "Eşleşen yük satırı yok: kendiniz seçin",
+        "un_number_unknown": "UN numarası tehlikeli madde listesinde bulunamadı",
+        "document_type_unknown": "Belge türü tanınmadı",
+        "amount_not_in_quote": "Kaynak bu tutarı belirtmiyor",
+        "currency_mismatch": "Bu formdan farklı bir para biriminde yazılmış"
+      },
+      "source": {
+        "description": "Neyden taslak hazırlanacağını seçin. Yalnızca boş alanlar doldurulur; formu kaydedene kadar hiçbir şey kaydedilmez.",
+        "label": "Taslağın kaynağı",
+        "enquiry": "Talep {ref}",
+        "message": "Yanıtladığınız e-posta",
+        "document": "Bir belge",
+        "documentPlaceholder": "Belgelerde ara",
+        "text": "Yapıştırılan metin",
+        "textLabel": "Taslak hazırlanacak metin",
+        "textHint": "Bir e-posta, imza ya da sipariş yapıştırın. En fazla 20.000 karakter.",
+        "submit": "Taslak hazırla",
+        "cancel": "İptal"
+      }
+    },
+    "autonomy": {
+      "always_ask": "Her zaman sor",
+      "ask_if_unsure": "Emin değilse sor",
+      "act_then_tell": "Yap, sonra bildir",
+      "never": "Asla otomatik değil",
+      "hint": {
+        "always_ask": "Yapay zekâ hazırlar; her seferinde bir kişi onaylar.",
+        "ask_if_unsure": "Yapay zekâ emin olduğunda işlem yapar, emin olmadığında sorar.",
+        "act_then_tell": "Yapay zekâ bunu yapar ve sonra size bildirir. Geri alabilirsiniz.",
+        "never": "Her zaman bir kişi yapar: para gönderme, banka bilgisi değiştirme, ilk temas, resmî bildirimler."
+      }
+    },
+    "activity": {
+      "read": "okudu",
+      "checked": "denetledi",
+      "decided": "karar verdi",
+      "proposed": "önerdi",
+      "drafted": "taslak hazırladı",
+      "acted": "işlem yaptı"
+    },
+    "outcome": {
+      "pending": "Sizi bekliyor",
+      "approved": "Onaylandı",
+      "edited": "Düzenlendi",
+      "rejected": "Reddedildi",
+      "sent": "Sizin adınıza gönderildi",
+      "undone": "Geri alındı"
+    },
+    "outcomeBy": "{outcome} · {by}",
+    "approval": {
+      "to": "Kime",
+      "risks": "Risk işaretleri",
+      "approve": "Onayla ve gönder",
+      "edit": "Düzenle",
+      "reject": "Reddet",
+      "rejectConfirm": "Öneriyi reddet",
+      "reasonLabel": "Bunu neden reddediyorsunuz?",
+      "reasonPlaceholder": "ör. Yanlış alıcı kişisi, Hamburg ofisini kullanın",
+      "reasonHint": "Yapay zekâ nedeninizden öğrenir.",
+      "sendingIn": "{time} içinde gönderilecek",
+      "sent": "Sizin adınıza gönderildi",
+      "rejected": "Reddedildi. Yapay zekâ bunu göndermeyecek.",
+      "risk": {
+        "first_contact": "İlk temas",
+        "bank_change": "Banka bilgileri değişti",
+        "above_limit": "Limitinizin üzerinde",
+        "new_recipient": "Yeni muhatap"
+      }
+    }
+  },
+  "party": {
+    "outside": "Şirketinizin dışında"
+  },
+  "route": {
+    "label": "{pol} → {pod}, yolculuğun %{pct} kadarı"
+  },
+  "docs": {
+    "notStarted": "başlamadı",
+    "awaited": "bekleniyor",
+    "verified": "doğrulandı",
+    "mismatch": "uyuşmazlık"
+  },
+  "error": {
+    "title": "Bu yüklenemedi",
+    "generic": "Bir şeyler ters gitti. Birazdan yeniden deneyin.",
+    "retry": "Yeniden dene"
+  },
+  "combobox": {
+    "choose": "Seç",
+    "loading": "Yükleniyor…",
+    "noMatches": "Eşleşme yok",
+    "nothingToChoose": "Seçilecek bir şey yok",
+    "search": "Ara"
+  },
+  "multiselect": {
+    "more": "+{count} daha",
+    "remove": "Kaldır: {label}"
+  },
+  "countdown": {
+    "dh": "{d} g {h} sa",
+    "hm": "{h} sa {m} dk",
+    "m": "{m} dk",
+    "missed": "Kaçırıldı · {ago}",
+    "yourTime": "Sizin saatiniz"
+  },
+  "date": {
+    "anyDate": "Herhangi bir tarih",
+    "invalid": "2 Ara 2026 gibi bir tarih girin",
+    "invalidTime": "14:30 gibi bir saat girin",
+    "last7": "Son 7 gün",
+    "last30": "Son 30 gün",
+    "thisMonth": "Bu ay",
+    "lastMonth": "Geçen ay",
+    "next14": "Sonraki 14 gün",
+    "prevMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "openCalendar": "Takvimi aç",
+    "outOfRange": "Bu tarih izin verilen aralığın dışında",
+    "placeholder": "Tarih",
+    "time": "Saat",
+    "timeZone": "Saat dilimi",
+    "today": "Bugün",
+    "yourTime": "= sizin saatinizle {time}, {date}"
+  },
+  "diff": {
+    "caption": "Değişen alanlar",
+    "field": "Alan",
+    "before": "Önce",
+    "after": "Sonra"
+  },
+  "files": {
+    "drop": "Dosyaları buraya bırakın ya da",
+    "browse": "göz atın",
+    "rejected": "{count, plural, one {{names} eklenemedi} other {# dosya eklenemedi: {names}}}. Dosya türünü ve boyutunu kontrol edin.",
+    "maxSize": "Her biri en fazla {max}."
+  },
+  "lanes": {
+    "ops": "Operasyon",
+    "documents": "Belgeler",
+    "money": "Para",
+    "regulatory": "Mevzuat",
+    "summary": "{name}: {steps} adımın {done} tanesi tamamlandı. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency} · kur {rate} · tarih {date}",
+    "currency": "Para birimi",
+    "noNegative": "Sıfır ya da daha büyük bir tutar girin",
+    "tooPrecise": "{currency} için {scale, plural, =0 {ondalık basamak yok} one {# ondalık basamak} other {# ondalık basamak}} var. Fazla basamakları kaldırın."
+  },
+  "phone": {
+    "country": "Ülke kodu",
+    "invalid": "Ülke koduyla birlikte tam bir numara girin, örneğin +49 621 555 0142",
+    "placeholder": "Telefon numarası"
+  },
+  "quantity": {
+    "converted": "{from} biriminden çevrildi",
+    "unit": "Birim"
+  },
+  "ref": {
+    "copied": "{value} kopyalandı",
+    "copy": "Kopyala",
+    "copyLabel": "Kopyala: {value}",
+    "openLabel": "Aç: {value}"
+  },
+  "slider": {
+    "min": "En düşük {label}",
+    "max": "En yüksek {label}"
+  },
+  "phase": {
+    "planning": "Planlama",
+    "pre_shipment": "Sevk öncesi",
+    "in_transit": "Yolda",
+    "post_shipment": "Sevk sonrası",
+    "closed": "Kapandı",
+    "on_hold": "Beklemede"
+  },
+  "unit": {
+    "XBX": "{count, plural, one {kutu} other {kutu}}",
+    "XCT": "{count, plural, one {koli} other {koli}}",
+    "XCS": "{count, plural, one {kasa} other {kasa}}",
+    "XCR": "{count, plural, one {sandık} other {sandık}}",
+    "XPK": "{count, plural, one {paket} other {paket}}",
+    "XPX": "{count, plural, one {palet} other {palet}}",
+    "XBG": "{count, plural, one {torba} other {torba}}",
+    "XSA": "{count, plural, one {çuval} other {çuval}}",
+    "XBA": "{count, plural, one {varil} other {varil}}",
+    "XDR": "{count, plural, one {fıçı} other {fıçı}}",
+    "XBE": "{count, plural, one {demet} other {demet}}",
+    "XRO": "{count, plural, one {rulo} other {rulo}}",
+    "NAR": "{count, plural, one {adet} other {adet}}",
+    "PR": "{count, plural, one {çift} other {çift}}",
+    "CEN": "{count, plural, one {yüz} other {yüz}}",
+    "MIL": "{count, plural, one {bin} other {bin}}",
+    "SET": "{count, plural, one {takım} other {takım}}"
+  },
+  "kbd": {
+    "then": ", sonra "
+  },
+  "pickers": {
+    "country": "Ülke",
+    "currency": "Para birimi",
+    "common": "Yaygın",
+    "allCurrencies": "Tüm para birimleri",
+    "minorUnits": "{n, plural, =0 {Ondalık yok} one {# ondalık basamak} other {# ondalık basamak}}",
+    "port": "Liman, şehir ya da UN/LOCODE",
+    "noPorts": "Eşleşen liman yok. Şehri ya da 5 harfli UN/LOCODE'u deneyin.",
+    "portFn": {
+      "seaport": "Deniz limanı",
+      "rail": "Demiryolu",
+      "road": "Karayolu",
+      "airport": "Havalimanı",
+      "icd": "İç terminal"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "Risk devri:",
+      "cost": "Maliyet:",
+      "seaOnly": "Yalnızca deniz ve iç suyolu. Konteynerler için genellikle FCA ya da CPT daha uygundur.",
+      "groupSea": "Deniz ve iç suyolu",
+      "groupAny": "Her taşıma türü",
+      "place": {
+        "place_of_delivery": "Belirtilen teslim yeri",
+        "place_of_destination": "Belirtilen varış yeri",
+        "port_of_shipment": "Belirtilen yükleme limanı",
+        "port_of_destination": "Belirtilen boşaltma limanı"
+      }
+    },
+    "hs": {
+      "placeholder": "HS kodu ya da açıklama",
+      "wco": "HS (WCO)",
+      "national": "{country} · {schedule}",
+      "unit": "Birim {unit}",
+      "level": {
+        "section": "Bölüm",
+        "chapter": "Fasıl",
+        "heading": "Pozisyon"
+      }
+    },
+    "unit": "Birim",
+    "unitKind": {
+      "weight": "Ağırlık",
+      "volume": "Hacim",
+      "length": "Uzunluk",
+      "area": "Alan",
+      "count": "Adet",
+      "packaging": "Ambalaj"
+    },
+    "package": "Ambalaj türü",
+    "container": "Konteyner türü",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "Genel amaçlı",
+      "reefer": "Soğutmalı",
+      "open_top": "Açık üstlü",
+      "flat_rack": "Platform",
+      "tank": "Tank",
+      "ventilated": "Havalandırmalı",
+      "bulk": "Dökme yük"
+    },
+    "paymentTerm": "Ödeme koşulları",
+    "party": "Ada ya da vergi numarasına göre ara",
+    "createParty": "“{name}” kaydını {role} olarak ekle",
+    "role": {
+      "party": "cari",
+      "customer": "Müşteri",
+      "supplier": "Tedarikçi",
+      "shipping_line": "Armatör",
+      "freight_forwarder": "Nakliye komisyoncusu",
+      "customs_broker": "Gümrük müşaviri",
+      "certifying_body": "Sertifikalandırma kuruluşu",
+      "inspection_agency": "Denetim kuruluşu",
+      "bank": "Banka",
+      "insurer": "Sigortacı",
+      "notify_party": "Notify (ihbar tarafı)",
+      "consignee": "Alıcı",
+      "trucker": "Kara nakliyecisi",
+      "other": "Diğer",
+      "agent": "Satış temsilcisi"
+    },
+    "newParty": {
+      "title": "Yeni cari",
+      "description": "Şimdilik temel bilgileri ekleyin; vergi numaralarını ve kişileri daha sonra doldurun.",
+      "create": "Oluştur: {name}",
+      "legalName": "Resmî ünvan",
+      "country": "Ülke",
+      "role": "Rol",
+      "nameRequired": "Resmî ünvanı girin",
+      "countryRequired": "Ülkeyi seçin"
+    },
+    "primary": "Birincil",
+    "contact": "Kişi",
+    "contactNeedsParty": "Önce bir cari seçin",
+    "noContacts": "Henüz kişi yok",
+    "product": "Ürün, SKU ya da HS kodu",
+    "dg": "Tehlikeli madde",
+    "user": "Kişi",
+    "users": "Kişi ekleyin",
+    "memberRole": {
+      "owner": "Sahip",
+      "admin": "Yönetici",
+      "sales": "Satış",
+      "operations": "Operasyon",
+      "purchasing": "Satın alma",
+      "finance": "Finans",
+      "viewer": "Görüntüleyici"
+    },
+    "record": "Referans ya da ad",
+    "recordHint": "EXP-0418 gibi bir referans ya da ad yazın",
+    "packageGroup": {
+      "standard": "Standart",
+      "custom": "Kendi ambalaj türleriniz"
+    },
+    "packageArchived": "Arşivlenmiş ambalaj türü",
+    "packageTooLong": "Kayıtlarda kullanılamayacak kadar uzun",
+    "place": {
+      "placeholder": "Bir yer arayın ya da yazın",
+      "empty": "Yer bulunamadı",
+      "error": "Yerler aranamadı. Yine de yeri yazabilirsiniz.",
+      "groupCustom": "Kendi yerleriniz",
+      "groupUnlocode": "UN/LOCODE konumları",
+      "use": "“{text}” kullan",
+      "kind": {
+        "icd": "İç konteyner deposu",
+        "cfs": "Konteyner yük istasyonu",
+        "terminal": "Özel terminal ya da iskele",
+        "warehouse": "Gümrük antreposu",
+        "border": "Kara sınır kapısı"
+      }
+    }
+  },
+  "chart": {
+    "category": "Kategori",
+    "value": "Değer",
+    "total": "Toplam",
+    "showTable": "Tabloyu göster",
+    "showChart": "Grafiği göster"
+  },
+  "map": {
+    "keys": "Ok tuşları kaydırır, artı ve eksi yakınlaştırır, 0 sıfırlar.",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "reset": "İşaretçilere sığdır",
+    "port": "{name} ({code})",
+    "vessel": "{name}, {from} → {to}, yolculuğun %{pct} kadarı. {label}"
+  },
+  "pdf": {
+    "prevPage": "Önceki sayfa",
+    "nextPage": "Sonraki sayfa",
+    "pageOf": "{total} sayfadan {page}. sayfa",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "fitWidth": "Genişliğe sığdır",
+    "fit": "Sığdır",
+    "download": "PDF'yi indir",
+    "failed": "Bu PDF açılamadı. Görüntülemek için indirin ya da yeniden deneyin.",
+    "pageLabel": "{total} sayfanın {page}. sayfası, {title}"
+  },
+  "paper": {
+    "draft": "Taslak",
+    "billTo": "Fatura edilecek",
+    "date": "Tarih",
+    "description": "Açıklama",
+    "hs": "HS kodu",
+    "qty": "Miktar",
+    "price": "Birim fiyat",
+    "amount": "Tutar ({currency})"
+  },
+  "fields": {
+    "title": "Yapay zekâ okudu",
+    "needReview": "{count, plural, one {# inceleme bekliyor} other {# inceleme bekliyor}}",
+    "allGood": "Tüm alanlar doğru",
+    "mismatch": "Uyuşmuyor",
+    "matches": "Kayıtla eşleşiyor",
+    "save": "Kaydet",
+    "edit": "Düzenle: {label}",
+    "expected": "Kayıttaki değer: {value}"
+  },
+  "upload": {
+    "hint": "PDF, görüntü, Office dosyaları ya da e-postalar; her biri en fazla {max}",
+    "listLabel": "Yüklemeler",
+    "progress": "{name} yükleniyor",
+    "failed": "Yükleme başarısız. Bağlantınızı kontrol edip yeniden deneyin.",
+    "cancelled": "Yükleme iptal edildi",
+    "type": "Tür",
+    "typeFor": "{name} için belge türü",
+    "cancel": "{name} yüklemesini iptal et",
+    "retry": "{name} için yeniden dene",
+    "remove": "Kaldır: {name}",
+    "done": "Yüklendi",
+    "kind": {
+      "commercial_invoice": "Ticari fatura",
+      "packing_list": "Çeki listesi",
+      "bill_of_lading": "Konşimento",
+      "certificate_of_origin": "Menşe şahadetnamesi",
+      "purchase_order": "Satın alma siparişi",
+      "letter_of_credit": "Akreditif",
+      "insurance": "Sigorta belgesi",
+      "shipping_bill": "İhracat beyannamesi",
+      "other": "Diğer belge"
+    }
+  },
+  "catalogue": {
+    "title": "Bileşen kataloğu",
+    "subtitle": "Her temel bileşen durumlarıyla · tema, yoğunluk, yön ve yapay zekâyı değiştirin",
+    "theme": "Tema",
+    "light": "Açık",
+    "dark": "Koyu",
+    "system": "Sistem",
+    "density": "Yoğunluk",
+    "comfortable": "Rahat",
+    "compact": "Sıkı",
+    "direction": "Yön",
+    "ai": "Yapay zekâ açık",
+    "jump": "Gruba git",
+    "groupsNav": "Gruplar",
+    "groups": {
+      "actions": "İşlemler",
+      "inputs": "Girişler",
+      "pickers": "Alana özgü seçiciler",
+      "display": "Görüntüleme",
+      "overlays": "Katmanlar",
+      "charts": "Grafikler",
+      "map": "Harita",
+      "documents": "Belgeler",
+      "ai": "Yapay zekâ"
+    },
+    "desc": {
+      "actions": "Sonucu adlandıran fiil öncelikli etiketler. Görünüm başına bir birincil işlem; yapay zekâ varyantı yalnızca yapay zekâ işleri için.",
+      "inputs": "Kesin değerler: para ve miktarlar ondalık metin olarak tutulur, tarihler saat dilimini açıkça belirtir.",
+      "pickers": "API'den referans verileri (demoda sentetik veri kümeleri): ISO ülkeleri ve para birimleri, UN/LOCODE limanları, Incoterms 2020, HS, birimler, ISO 6346 konteynerleri.",
+      "display": "Renk yalnızca anlam taşır. Eksik değerler “Belirtilmemiş”, gizlenenler “Rolünüz için gizli” olarak okunur.",
+      "overlays": "Esc kapatır, odak tetikleyiciye döner, telefonlarda tam genişlikte paneller açılır.",
+      "charts": "İnce çizgiler, tek eksen, iki ya da daha fazla seri için açıklama ve her grafik için tablo görünümü. Gecikmeli yüklenir.",
+      "map": "Limanlar ve gemiler sakin noktalı bir dünya üzerinde. Gecikmeli yüklenir.",
+      "documents": "Belgeleri kanıt kutularıyla okuyun; beyaz kâğıtta oluşturulmuş önizlemeler ve ilerleme göstergeli yüklemeler.",
+      "ai": "Gradyan yalnızca yapay zekâ işini işaretler. Her yapay zekâ değerinin kanıtı ve güveni vardır; hiçbir şey kendiliğinden kaydedilmez ya da gönderilmez."
+    },
+    "states": {
+      "variants": "Varyantlar",
+      "sizes": "Boyutlar",
+      "states": "Durumlar"
+    },
+    "notes": {
+      "iconButton": "etiketli + ipucu",
+      "split": "ana işlem + alternatifler",
+      "buttonLink": "gezinme",
+      "kbd": "Mac'te ⌘, diğerlerinde Ctrl",
+      "exact": "ondalık metin, asla kayan nokta değil",
+      "money": "ISO 4217 küçük birimleri",
+      "quantity": "kesin dönüşümler",
+      "dates": "klavyeyle takvim · saat dilimleri",
+      "combobox": "filtrelemek için yazın · yeni oluşturun",
+      "slider": "nadir",
+      "fileDrop": "bırakın, göz atın ya da yapıştırın",
+      "party": "ada ya da vergi numarasına göre ara · satır içinde oluştur",
+      "port": "yaklaşık 300 büyük liman",
+      "incoterm": "risk ve maliyet ipucu",
+      "hs": "WCO + ulusal tarife",
+      "tracks": "Operasyon · Belgeler · Para · Mevzuat",
+      "moneyText": "kesin, kod sonrasında soluk",
+      "countdown": "> 48 sa mürekkep · ≤ 48 sa uyarı · ≤ 6 sa engel",
+      "kv": "Belirtilmemiş · Rolünüz için gizli",
+      "diff": "alan eski → yeni",
+      "dialog": "geri alınamayan işlemler için yazılı onay",
+      "menus": "oklar, yazarak arama, alt menüler",
+      "toast": "geri alma sayacıyla",
+      "chartTable": "üzerine gelin, ← → tuşları ya da Tabloyu göster",
+      "map": "sürükleyin, +/−, ok tuşları",
+      "pdf": "bir alana ya da kutuya tıklayın",
+      "paper": "her zaman beyaz",
+      "uploader": "bir dosyaya *fail* adını verin, hatayı görün",
+      "suggestion": "Tab kabul eder · Esc reddeder",
+      "draft": "POST /ai/drafts · hiçbir şey kaydedilmez",
+      "approval": "bir karta odaklanın: A · E · R"
+    }
+  },
+  "find": {
+    "search": "Ara",
+    "clear": "Aramayı temizle",
+    "bar": "Bu sayfada bul",
+    "previous": "Önceki eşleşme",
+    "next": "Sonraki eşleşme",
+    "close": "Aramayı kapat",
+    "position": "{current} / {total}",
+    "none": "Eşleşme yok"
+  }
+}

@@ -4,7 +4,7 @@
 // them), Incoterm with the freight terms and insurance that follow from it (editable), payment, mode and places.
 // Saved with If-Match; a 412 opens the field-by-field conflict dialog (W-05, "Keep mine / Take theirs").
 import { useId, useMemo, useState } from "react";
-import { Drawer, IncotermPicker, PartyPicker, PortPicker, Select, TextInput, Textarea, DateInput, NumberInput, Button, Checkbox, useToast, type Option } from "@/components/ui";
+import { Drawer, IncotermPicker, PartyPicker, PlacePicker, PortPicker, Select, TextInput, Textarea, DateInput, NumberInput, Button, Checkbox, useToast, type Option } from "@/components/ui";
 import { DraftWithAiButton } from "@/components/ai";
 import { useRecordWrite, type ConflictField } from "@/components/patterns";
 import { useShipmentPeople, useShipmentWriter, type ShipmentDetail, type ShipmentUpdate } from "@/lib/api/shipments";
@@ -114,6 +114,8 @@ export function TermsDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx; op
       <Drawer
         open={open}
         onClose={onClose}
+        // A modal drawer blocks and dismisses on clicks in the conflict dialog (#337): go non-modal while it is open.
+        modal={!write.conflictOpen}
         size="md"
         title={t("parties.editTitle")}
         description={t("parties.editDescription", { ref: d.ref })}
@@ -192,8 +194,8 @@ export function TermsDialog({ ctx, open, onClose }: { ctx: ShipmentRecordCtx; op
               <PortPicker label={t("parties.pod")} value={v.pod ?? ""} onChange={(x) => set("pod", x || null)} error={errors.pod} />
               <DateInput label={t("parties.etd")} value={day(v.etd)} onChange={(x) => set("etd", x ? `${x}T00:00:00Z` : null)} error={errors.etd} />
               <DateInput label={t("parties.eta")} value={day(v.eta)} onChange={(x) => set("eta", x ? `${x}T00:00:00Z` : null)} min={day(v.etd) ?? undefined} error={errors.eta} />
-              <TextInput label={t("parties.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} />
-              <TextInput label={t("parties.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} />
+              <PlacePicker label={t("parties.placeOfReceipt")} value={v.place_of_receipt ?? ""} onChange={(x) => set("place_of_receipt", x || null)} />
+              <PlacePicker label={t("parties.placeOfDelivery")} value={v.place_of_delivery ?? ""} onChange={(x) => set("place_of_delivery", x || null)} />
               <Select label={t("parties.packing")} value={v.packing_material ?? ""} onChange={(x) => set("packing_material", (x || null) as Form["packing_material"])} options={opt(["wood_ispm15", "non_wood", "mixed", "bulk", "unknown"], "packing")} />
               <Select label={t("parties.owner")} value={v.owner_user_id ?? ""} onChange={(x) => set("owner_user_id", x || null)} options={people.people.map((p) => ({ value: p.id, label: p.name }))} />
             </div>

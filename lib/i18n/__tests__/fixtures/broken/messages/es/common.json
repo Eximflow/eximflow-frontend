@@ -1,0 +1,8 @@
+{
+  "greeting": "Hola {nombre}",
+  "count": "{count, plural, one {# artículo} other {# artículos}}",
+  "kind": "{kind, select, factura {Factura} other {Documento}}",
+  "title": "",
+  "help": "Lee la guía primero.",
+  "extra": "Clave sobrante"
+}

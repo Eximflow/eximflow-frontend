@@ -50,7 +50,7 @@ export function PackEditor({ pack, canEdit, openRuleKey, onRuleOpened }: { pack:
     : pack.published
       ? t("rulePacks.editor.publishedMeta", { version: pack.published.version_no, when: pack.published.published_at ? formatDate(pack.published.published_at) : "" })
       : t("rulePacks.editor.empty");
-  const docOptions = [...new Set(rules.map((r) => r.document_type_code))].map((c) => ({ value: c, label: documentName(c) }));
+  const docOptions = [...new Set(rules.flatMap((r) => (r.document_type_code ? [r.document_type_code] : [])))].map((c) => ({ value: c, label: documentName(c) }));
   const cycle = findDependencyCycle(deps);
   const fromValue = depFrom || docOptions[0]?.value || "";
   const onOptions = docOptions.filter((o) => o.value !== fromValue);
@@ -115,7 +115,7 @@ export function PackEditor({ pack, canEdit, openRuleKey, onRuleOpened }: { pack:
                       <span className="block truncate text-[12px] text-ink-4">{conditionSummary(r.conditions)}</span>
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-[13px] text-ink-2">{documentName(r.document_type_code)}</span>
+                      <span className="block truncate text-[13px] text-ink-2">{documentName(r.document_type_code ?? "")}</span>
                       <span className="block truncate text-[12px] text-ink-4">{tx(`rulePacks.providers.${r.provider}`)}</span>
                     </span>
                     <span className="text-[12.5px] text-ink-3">

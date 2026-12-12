@@ -1,8 +1,11 @@
 import type { SubjectType } from "@/lib/api/core/keys";
 import type { ShellIconName } from "./nav-icons";
 
-/** Where a record opens. Record pages own their routes; this is the one map every shell surface uses. */
-const ROUTE: Record<SubjectType | "approval", (id: string) => string> = {
+/**
+ * Where a record opens. Record pages own their routes; this is the one map every shell surface uses.
+ * Partial: subject types the backend added later (lots, samples, supplier bills…) have no link yet and open nothing.
+ */
+const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> = {
   party: (id) => `/parties/${id}`,
   product: (id) => `/products/${id}`,
   requirement: (id) => `/sales/enquiries/${id}`,
@@ -23,6 +26,7 @@ const ROUTE: Record<SubjectType | "approval", (id: string) => string> = {
   customs_declaration: (id) => `/customs?id=${id}`,
   bank_submission: (id) => `/bank-submissions?id=${id}`,
   price_list: (id) => `/price-lists/${id}`,
+  bank_guarantee: (id) => `/guarantees/${id}`,
   approval: (id) => `/approvals?id=${id}`,
 };
 
@@ -50,4 +54,5 @@ export const SUBJECT_ICON: Partial<Record<SubjectType, ShellIconName>> = {
   message_thread: "inbox",
   task: "tasks",
   bank_submission: "bank",
+  bank_guarantee: "bank",
 };

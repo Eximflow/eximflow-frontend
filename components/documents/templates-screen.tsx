@@ -15,7 +15,8 @@ import { Button, Switch } from "@/components/ui";
 import { IconArchive, IconRestore } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { useArchivedTemplates, useBuiltinTemplates, useRestoreTemplate, useTemplateVariants, useTemplates, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
-import { COMPOSE_TYPES, baseLanguage } from "@/lib/api/documents/logic";
+import { COMPOSE_TYPES, baseLanguage, offeredTypes } from "@/lib/api/documents/logic";
+import { useWorkspace } from "@/lib/api/workspace/hooks"; // new document types
 import { useLanguageName } from "./generate-dialog";
 import { useDocT, useErrorCopy, useTypeNames } from "./shared";
 
@@ -32,12 +33,14 @@ export function TemplatesScreen() {
   const typeName = useTypeNames();
   const templates = useTemplates(null, { limit: 200 });
   const builtins = useBuiltinTemplates();
+  const country = useWorkspace().data?.country; // new document types: the pack documents follow the home country
   const [showArchived, setShowArchived] = useState(false);
-  const archived = useArchivedTemplates(showArchived);
+  const canSeeArchived = usePermission("records:archived");
+  const archived = useArchivedTemplates(showArchived && canSeeArchived);
 
   const rows = useMemo<Row[]>(
     () =>
-      COMPOSE_TYPES.map(({ type }) => {
+      offeredTypes(COMPOSE_TYPES, builtins.data, country).map(({ type }) => {
         const mine = templates.items.filter((x) => x.document_type_code === type && !x.archived_at);
         return {
           type,
@@ -47,7 +50,7 @@ export function TemplatesScreen() {
           updated: mine.map((x) => x.updated_at).sort().pop() ?? null,
         };
       }),
-    [templates.items, builtins.data, typeName],
+    [templates.items, builtins.data, typeName, country],
   );
 
   const columns = useMemo<TableColumn<Row>[]>(
@@ -62,7 +65,7 @@ export function TemplatesScreen() {
 
   return (
     <div data-screen="TPL-01">
-      <PageHeader title={t("templates.title")} crumbs={[{ label: t("templates.settings"), href: "/settings" }, { label: t("templates.title") }]} meta={t("templates.meta")} actions={<Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("templates.showArchived")} />} />
+      <PageHeader title={t("templates.title")} crumbs={[{ label: t("templates.settings"), href: "/settings" }, { label: t("templates.title") }]} meta={t("templates.meta")} actions={canSeeArchived ? <Switch size="sm" checked={showArchived} onChange={setShowArchived} label={t("templates.showArchived")} /> : undefined} />
       <PageBody>
         {templates.query.error ? (
           <ErrorPanel error={templates.query.error} onRetry={() => templates.query.refetch()} />
@@ -71,7 +74,7 @@ export function TemplatesScreen() {
         ) : (
           <DataTable label={t("templates.title")} rows={rows} columns={columns} getRowId={(r) => r.type} rowHref={(r) => `/settings/templates/${r.type}`} sorting="client" fill={false} persistKey="templates" />
         )}
-        {showArchived && <ArchivedTemplates rows={archived.data ?? []} loading={archived.isLoading} error={archived.error} />}
+        {showArchived && canSeeArchived && <ArchivedTemplates rows={archived.data ?? []} loading={archived.isLoading} error={archived.error} />}
         <p className="m-0 max-w-3xl text-[12.5px] leading-[18px] text-ink-4">{t("templates.footnote")}</p>
       </PageBody>
     </div>
@@ -94,7 +97,7 @@ function LanguageChips({ row }: { row: Row }) {
         return (
           <span
             key={l}
-            title={own ? `${languageName(l)} · ${def?.name}${off ? ` · ${t("templates.off")}` : ""}` : `${languageName(l)} · ${t("templates.standard")}`}
+            title={own ? `${languageName(l)} · ${def?.name}${def?.source_generated ? ` · ${t("templates.designed")}` : ""}${off ? ` · ${t("templates.off")}` : ""}` : `${languageName(l)} · ${t("templates.standard")}`}
             className={cn(
               "mono inline-flex h-5 items-center rounded-[5px] px-1.5 text-[11px] font-medium uppercase ring-1 ring-inset",
               own ? (off ? "bg-subtle text-ink-3 ring-hairline line-through" : "bg-subtle font-semibold text-ink ring-line") : "border border-dashed border-line bg-panel text-ink-3 ring-transparent",
@@ -105,6 +108,7 @@ function LanguageChips({ row }: { row: Row }) {
         );
       })}
       {langs.length > 7 && <span className="text-[11.5px] text-ink-4">+{langs.length - 7}</span>}
+      {row.templates.some((x) => x.source_generated) && <span className="text-[11.5px] text-ink-3">{t("templates.designed")}</span>}
     </span>
   );
 }

@@ -306,7 +306,110 @@
     "review": "Review",
     "typeInstead": "Type a different value",
     "uploaded": "Checklist version {n} added",
-    "versions": "Checklist versions"
+    "versions": "Checklist versions",
+    "correctionNote": {
+      "draft": "Draft note to broker",
+      "title": "Draft the note to the broker",
+      "description": "We fill in the corrections from this checklist and attach it. The note waits in Approvals; nothing is sent until a person approves it.",
+      "closingLine": "Closing line",
+      "closingHint": "Optional, for example \"Please send the revised checklist today.\"",
+      "cancel": "Cancel",
+      "submit": "Draft note",
+      "drafted": "Correction note drafted for approval",
+      "alreadyDrafted": "The note was already drafted",
+      "open": "Open note in Approvals",
+      "status": "Note status: {status}",
+      "to": {
+        "email": "To the broker by email, after approval",
+        "whatsapp": "To the broker by WhatsApp, after approval",
+        "phone": "To the broker by phone, after approval",
+        "portal": "To the broker through their portal, after approval"
+      },
+      "errors": {
+        "broker_missing": "Add the customs broker on the Job tab first.",
+        "broker_contact_missing": "The broker has no email or WhatsApp contact. Add one on the broker's party record.",
+        "checklist_not_returned": "Return the checklist first.",
+        "correction_note_too_long": "The closing line is too long. Keep it under 2,000 characters."
+      },
+      "goToJob": "Go to the Job tab",
+      "openBroker": "Open the broker's party record",
+      "statusLine": {
+        "approved": "Note approved",
+        "edited_and_approved": "Note approved with edits",
+        "rejected": "Note declined",
+        "expired": "Note expired",
+        "cancelled": "Note undone"
+      }
+    },
+    "check": {
+      "loading": "Checking the checklist",
+      "reading": {
+        "title": "Still reading the checklist",
+        "body": "We are still reading the file. Try again in a moment."
+      },
+      "retry": "Try again",
+      "notCompared": "Not compared yet",
+      "compareAgain": "Compare again",
+      "manualHint": "Type what the checklist says for any value we could not read; the check runs again.",
+      "viewOnly": "You can view this checklist; a person with trade write access decides it",
+      "empty": {
+        "title": "Nothing to compare yet",
+        "body": "No fields of the checklist could be compared with our records."
+      },
+      "filterLabel": "Show",
+      "filterEmpty": "Nothing here with this filter.",
+      "filters": {
+        "needs": "Needs a decision",
+        "all": "All",
+        "changes": "Changes since version {n}"
+      },
+      "results": {
+        "match": "Match",
+        "blocking": "Blocking",
+        "check": "Worth a check",
+        "not_read": "Not read",
+        "no_reference": "Nothing to compare with"
+      },
+      "rounds": {
+        "fixed": "Fixed",
+        "still_open": "Asked for, still open",
+        "changed_unasked": "Changed without being asked"
+      },
+      "since": "Since version {n}",
+      "sources": {
+        "CI": "Invoice",
+        "PL": "Packing list",
+        "MASTER": "Shipment",
+        "declaration": "Declaration",
+        "registration": "Registration: {name}",
+        "incentive": "Incentive: {name}",
+        "rule": "Rule"
+      },
+      "aiUnchecked": "Read by AI, not checked yet",
+      "save": "Save",
+      "saved": "Saved",
+      "decide": "Decide",
+      "decideFor": "Decide {field}",
+      "actions": {
+        "ask_broker": "Ask the broker to correct",
+        "broker_right": "Broker is right",
+        "dismissed": "Not important"
+      },
+      "decisions": {
+        "ask_broker": "Asked of the broker",
+        "broker_right": "Broker is right",
+        "dismissed": "Not important"
+      },
+      "decisionNote": "Note",
+      "saveDecision": "Save decision",
+      "changed": "Changed by someone else; review again",
+      "errors": {
+        "finding_not_decidable": "Only a blocking difference or a value worth a check can be decided.",
+        "checklist_decided": "This version is already decided."
+      },
+      "blocked": "{count, plural, one {# blocking difference still open: decide each one first} other {# blocking differences still open: decide each one first}}",
+      "returnNone": "Ask the broker to correct at least one difference first"
+    }
   },
   "errors": {
     "declaration_invalid": "Some fields need attention.",
@@ -361,5 +464,76 @@
     "egm_filed": "Exit filed (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Out of charge"
+  },
+  "sbImport": {
+    "action": "Import filed {doc}",
+    "title": "Import the filed {doc}",
+    "description": "Upload the {doc} as filed (the broker's PDF or the ICEGATE print). We read it and propose the declaration. Nothing is recorded until you save.",
+    "drop": "Drop the {doc} here (PDF or image)",
+    "dropHint": "Up to 25 MB",
+    "uploading": "Uploading {name}…",
+    "reading": "Reading the {doc}…",
+    "readingHint": "This takes a few seconds. Keep this open, or type the values yourself.",
+    "typeValues": "Type the values instead",
+    "manualTitle": "Type the values on the document, then come back to propose",
+    "manualHint": "Document reading is off for this workspace. Open the document in a new tab, type the {doc}'s fields, then come back here.",
+    "propose": "Propose the declaration",
+    "proposing": "Preparing the proposal…",
+    "tryAgain": "Try again",
+    "chooseAnother": "Choose another file",
+    "stale": "The declaration changed; review the {doc} again",
+    "bannerCreate": "Values read from the {doc}",
+    "bannerUpdate": "Changes from the {doc}: {n, plural, one {# field} other {# fields}}",
+    "bannerHint": "Check them against the filed copy. Nothing is recorded until you save.",
+    "errors": {
+      "document_not_export_declaration": "This document isn't the filed {doc}. Choose the {doc} as filed.",
+      "document_without_shipment": "This document isn't linked to a shipment yet. Link it to the shipment, then propose again.",
+      "no_export_declaration_type": "The country this shipment ships from has no export declaration type in EximFlow yet. Record the declaration by hand."
+    },
+    "sections": {
+      "values": "Proposed values",
+      "items": "Items",
+      "notRead": "Not read",
+      "issues": "Checks for {country}",
+      "mismatches": "Compared with the invoice"
+    },
+    "forDocument": "Read from {name}",
+    "changesFor": "Changes to the recorded {name}",
+    "was": "was {value}",
+    "item": "Item {n}",
+    "itemTitle": "Item {n}: {description}",
+    "marker": {
+      "ai": "Read by AI",
+      "checked": "Checked"
+    },
+    "source": "“{quote}”",
+    "sourcePage": "page {page}",
+    "notRead": "Not read: {list}",
+    "nothingNotRead": "Every value was read.",
+    "noIssues": "Nothing to fix before you save.",
+    "issue": {
+      "error": "Fix before saving",
+      "warning": "Check"
+    },
+    "matches": "Matches the invoice",
+    "mismatchRow": "{label} — {doc} {declared} · Invoice {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Blocking",
+      "check": "Check"
+    },
+    "holdsIgst": "Holds up the IGST refund",
+    "noValue": "not stated",
+    "nothingToChange": "The recorded {doc} already matches this file",
+    "nothingToChangeHint": "There is nothing to save. Close this, or choose another file.",
+    "record": "Check and record",
+    "recorded": "{doc} {number} recorded",
+    "recordedNoNumber": "{doc} recorded",
+    "incentives": "Incentive claims update from the recorded {doc}",
+    "seeIncentives": "See incentive claims",
+    "done": "Done",
+    "documentLink": "Open the document",
+    "stillReading": "The {doc} is still being read. Try again in a moment.",
+    "useExisting": "Or use a {doc} already uploaded",
+    "readFailed": "We couldn't read this file"
   }
 }

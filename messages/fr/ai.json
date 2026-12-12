@@ -16,7 +16,14 @@
     "change_buyer_commitment": "Modifier le prix, la quantité ou les dates convenus avec l’acheteur",
     "delete_data": "Supprimer des données",
     "confirm_memory": "Mémoriser un fait appris par l’IA",
-    "adopt_rule": "Ajouter une règle documentaire suggérée"
+    "adopt_rule": "Ajouter une règle documentaire suggérée",
+    "apply_record_change": "Mettre à jour un enregistrement avec ce que l’IA a lu",
+    "submit_lc_application": "Soumettre une demande de crédit documentaire à la banque",
+    "save_to_drive": "Enregistrer les documents dans votre espace de stockage",
+    "accept_lc_discrepancies": "Accepter des documents avec réserves sous un crédit documentaire",
+    "submit_booking_request": "Envoyer une demande de réservation à l'IA d'un partenaire",
+    "verify_agent_endpoint": "Vérifier l'adresse d'une IA connectée",
+    "approve_report_schedule": "Approuver un envoi de rapports planifié vers une adresse externe"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitaires et partenaires logistiques",
@@ -25,7 +32,8 @@
     "bank": "Banques",
     "government": "Systèmes officiels",
     "new_recipient": "Nouveaux destinataires",
-    "other": "Interne"
+    "other": "Interne",
+    "own_storage": "Votre propre espace de stockage"
   },
   "levels": {
     "always_ask": "Toujours demander",
@@ -57,7 +65,14 @@
     "low_confidence": "L’IA n’est pas assez sûre pour le faire seule.",
     "conditions_not_met": "Cela dépasse ce que vous avez autorisé à s’exécuter seul.",
     "policy_allows": "Fait pour vous, comme vous l’avez autorisé.",
-    "sent_by_person": "Rédigé et envoyé par une personne."
+    "sent_by_person": "Rédigé et envoyé par une personne.",
+    "allowance_exhausted": "L’allocation d’actions automatiques de ce mois est épuisée, cette action attend donc votre validation.",
+    "untrusted_trigger": "Déclenché par un message ou un document externe, donc une personne le vérifie d’abord.",
+    "ai_free_text": "Rédigé par l’IA plutôt qu’avec votre propre modèle, donc une personne le relit d’abord.",
+    "no_gate": "Cela ne peut pas encore s’exécuter seul : ce niveau n’est pas encore atteint.",
+    "policy_daily_cap": "Il a atteint la limite du jour pour s’exécuter seul, donc une personne le vérifie.",
+    "workspace_daily_cap": "Votre espace de travail a atteint la limite du jour pour les actions automatiques, donc une personne le vérifie.",
+    "anomaly_hold": "Beaucoup plus d’actions que d’habitude se sont exécutées seules aujourd’hui, donc une personne vérifie celle-ci d’abord."
   },
   "automations": {
     "title": "Automatisations",
@@ -117,7 +132,12 @@
     "freight_quotes": "Offres de fret",
     "live_tracking": "Suivi en direct",
     "collections": "Recouvrement",
-    "purser": "Purser"
+    "purser": "Purser",
+    "documentation_desk": "Poste documentation",
+    "logistics_desk": "Poste logistique",
+    "collections_desk": "Poste recouvrement",
+    "sales_desk": "Poste ventes",
+    "external_agents": "IA connectée"
   },
   "deskNames": {
     "documentation": "Poste documentation",
@@ -162,7 +182,10 @@
       "dry_run": "Aurait agi (mode fantôme)"
     },
     "nextSteps": "Prochaines étapes",
-    "nextStepsManual": "Liste de contrôle (IA désactivée pour ce poste)",
+    "nextStepsManual": "Liste de contrôle",
+    "plannedBy": "Planifié par {desk}",
+    "plannedByDesks": "Planifié par les postes",
+    "notAvailable": "Pas encore disponible.",
     "subtitle": "Des postes d’IA calqués sur les rôles de votre équipe",
     "purpose": {
       "documentation": "Lit, vérifie et rédige les documents ; relance les corrections et les dépôts.",
@@ -198,6 +221,11 @@
     "offNote": "Ce poste est désactivé. Ses plans restent consultables et la liste « Prochaines étapes » de chaque enregistrement fonctionne manuellement.",
     "shadowNote": "Mode fantôme : le poste planifie sans rien afficher ni envoyer, pour mesurer sa précision.",
     "noCases": "Aucun travail en cours pour le moment.",
+    "linkHidden": "Un enregistrement lié",
+    "caseChanged": "Ce dossier a changé — rechargez",
+    "wakeAiOff": "Activez le bureau dans les réglages IA pour le réveiller",
+    "noCasesNone": "Aucun bureau n'est encore en service.",
+    "noCasesOff": "Ce bureau est désactivé.",
     "noTurns": "Rien pour l’instant.",
     "changeAutonomy": "Modifier",
     "progress": "{done} sur {total} effectués",
@@ -228,7 +256,7 @@
     "planDone": "Avancement",
     "nextWakeLabel": "Prochaine exécution",
     "turnsToday": "Exécutions aujourd’hui",
-    "turnsOf": "{count} sur 12",
+    "turnsOf": "{count} sur {cap}",
     "budgetLabel": "Budget",
     "plan": "Plan",
     "turns": "Ce qui a été fait",
@@ -237,7 +265,14 @@
     "resumedToast": "Plan repris.",
     "ran": "Exécution en cours.",
     "ranShadow": "Exécution en cours en mode fantôme : rien n’est envoyé.",
-    "nothingNext": "Rien à faire ensuite."
+    "nothingNext": "Rien à faire ensuite.",
+    "waitingOn": {
+      "bank": "En attente de la banque",
+      "person": "En attente d'une personne",
+      "forwarder": "En attente du transitaire",
+      "buyer": "En attente de l'acheteur",
+      "supplier": "En attente du fournisseur"
+    }
   },
   "risks": {
     "first_contact": "Premier message à ce destinataire",
@@ -287,6 +322,7 @@
     "on": "Planifie et propose ; tout ce qui sort attend une validation, sauf si vous l’avez autorisé."
   },
   "approvals": {
+    "outOfDate": "Obsolète",
     "title": "En attente de vous",
     "empty": "Rien ne vous attend.",
     "emptyHint": "Les nouvelles suggestions de l’IA apparaissent ici à mesure qu’elles arrivent.",
@@ -325,7 +361,8 @@
       "wrong_language": "Mauvaise langue",
       "duplicate": "Déjà fait",
       "not_needed": "Pas nécessaire",
-      "tone": "Ton ou formulation"
+      "tone": "Ton ou formulation",
+      "other": "Autre raison"
     },
     "allowSimilar": "Laisser les cas similaires s’exécuter seuls",
     "allowSimilarHint": "La prochaine fois, les messages de ce type à {name} partiront sans demander.",
@@ -466,13 +503,27 @@
       "rejected": "Rejeté",
       "done": "Terminé",
       "dismiss": "Ignorer"
-    }
+    },
+    "reportWrong": {
+      "action": "C'était une erreur",
+      "title": "Signaler une erreur",
+      "whatWasWrong": "Qu'est-ce qui n'allait pas ?",
+      "required": "Choisissez ce qui n'allait pas.",
+      "noteLabel": "Autre chose à nous dire ? (facultatif)",
+      "noteHint": "Votre note est transmise aux personnes qui ajustent cette automatisation.",
+      "noteTooLong": "2 000 caractères maximum.",
+      "confirm": "Signaler l'erreur",
+      "criticalTitle": "L'automatisation passera en « Toujours demander »",
+      "criticalBody": "Un mauvais destinataire, dossier, fait ou une mauvaise langue est une erreur grave : les actions similaires demanderont l'accord d'une personne tant que quelqu'un ne le rétablit pas.",
+      "demotedToast": "{automation} : « {action} » demandera désormais toujours avant d'envoyer",
+      "reported": "Merci, signalé comme erreur.",
+      "demotedToastTo": "{automation} : « {action} » pour {recipient} demandera désormais toujours avant d'envoyer"
+    },
+    "outOfDateInSet": "{count, plural, one {# document d'un lot joint est obsolète} other {# documents d'un lot joint sont obsolètes}}"
   },
   "runs": {
     "title": "Exécutions de l’IA",
     "detail": "Exécution",
-    "steps": "Étapes",
-    "tools": "Outils utilisés",
     "calls": "Appels au modèle",
     "cost": "Coût",
     "timing": "Durée",
@@ -481,7 +532,6 @@
       "waiting": "En attente de vous",
       "approved": "Approuvé",
       "edited": "Modifié et approuvé",
-      "done_for_you": "Fait pour vous",
       "rejected": "Rejeté",
       "undone": "Annulé",
       "expired": "Expiré",
@@ -497,15 +547,6 @@
       "needs_review": "À examiner",
       "deferred": "Reportée",
       "failed": "Échec"
-    },
-    "stepKinds": {
-      "read": "A lu",
-      "check": "A vérifié",
-      "decide": "A décidé",
-      "tool": "A consulté",
-      "propose": "A proposé",
-      "write": "A écrit",
-      "wait": "A attendu"
     },
     "activity": "Activité de l’IA",
     "activityEmpty": "Aucune activité de l’IA sur cet enregistrement pour l’instant.",
@@ -565,16 +606,12 @@
     "attempts": "{count, plural, one {# tentative} other {# tentatives}}",
     "tokens": "Jetons",
     "cached": "{pct} % depuis le cache",
-    "confidence": "Confiance",
     "tiers": {
       "decide": "Petit modèle",
       "fast": "Modèle rapide",
       "frontier": "Grand modèle"
     },
-    "output": "Ce qui a été produit",
     "stepTiming": "A pris {time}",
-    "noTools": "Aucun outil utilisé.",
-    "noEvidence": "Aucune preuve enregistrée.",
     "noCalls": "Aucun appel au modèle : les règles ont décidé.",
     "purpose": "Objet",
     "purposes": {
@@ -592,16 +629,19 @@
       "invalid": "Sortie invalide"
     },
     "latency": "Durée",
-    "workflow": "Workflow",
-    "traceId": "Identifiant de trace",
-    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés."
+    "noPrompts": "Les prompts et les sorties brutes du modèle ne sont jamais affichés.",
+    "task": "Tâche",
+    "links": {
+      "title": "Lié",
+      "document": "Document {n}",
+      "audit": "{count, plural, one {# entrée d’audit} other {# entrées d’audit}}"
+    }
   },
   "accuracy": {
     "title": "Précision",
     "shadow": "Mode fantôme",
-    "disagreements": "Désaccords",
     "aiWould": "Ce qu’aurait fait l’IA",
-    "personDid": "Ce que vous avez fait",
+    "personDid": "Ce qu’a fait votre équipe",
     "interval": "{value} ({lower}–{upper}, {n} éléments)",
     "early": "Préliminaire : moins de 30 éléments",
     "promote": "Changer de niveau",
@@ -611,7 +651,8 @@
       "partial": "Partiellement identique",
       "miss": "Manqué",
       "false_positive": "Pas nécessaire",
-      "no_human_action": "Personne n’a agi"
+      "no_human_action": "Personne n’a agi",
+      "pending": "En attente de comparaison"
     },
     "metrics": {
       "approve_as_is": "Approuvé tel quel",
@@ -622,7 +663,7 @@
     },
     "range": "{lower}–{upper} % · {n, plural, one {# élément} other {# éléments}}",
     "earlyShort": "Préliminaire",
-    "subtitle": "{days} derniers jours, mesurés dans cet espace de travail",
+    "subtitle": "{from} – {to}, mesuré dans cet espace de travail",
     "intro": "La fréquence à laquelle le travail de chaque tâche est approuvé tel quel ou (en mode fantôme) correspond à ce qu’a fait votre équipe. Chaque taux indique sa fourchette et le nombre d’éléments sur lequel il repose.",
     "synthetic": "Chiffres de démonstration : fictifs, pas une précision publiée.",
     "jobs": "Tâches",
@@ -630,24 +671,42 @@
     "critical": "{count, plural, one {# erreur critique} other {# erreurs critiques}}",
     "criticalBadge": "Critique",
     "noCritical": "Aucune erreur critique",
-    "shadowWindow": "Mode fantôme du {start} au {end}",
     "noComparisons": "Pas encore de comparaison : cette tâche ne s’est pas exécutée en mode fantôme",
-    "trend": "Tendance sur 14 jours",
     "open": "Précision",
     "planner": "Planificateur",
-    "samplesTitle": "{job} · désaccords",
-    "samplesHint": "Là où l’IA aurait agi différemment de votre équipe.",
-    "noDisagreements": "Aucun désaccord à examiner.",
+    "samplesTitle": "{job} · échantillons",
+    "samplesHint": "Ce que l’IA aurait fait, à côté de ce qu’a fait votre équipe.",
     "promoteHint": "Prêt à lui en confier davantage ? Changez son niveau depuis sa maturité.",
-    "nothing": "Rien",
     "field": "Champ",
-    "aiValue": "IA",
-    "personValue": "Personne",
-    "reviewNote": "Note (facultatif)",
     "markReviewed": "Marquer comme examiné",
     "reviewedToast": "Marqué comme examiné.",
     "publishing": "La précision n’est publiée que sur de nombreux espaces de travail et au moins 30 jours ; ces chiffres ne concernent que cet espace de travail.",
-    "fieldsCompared": "Champs comparés"
+    "fieldsCompared": "Champs comparés",
+    "samples": "Échantillons",
+    "noSamples": "Aucun échantillon ne correspond.",
+    "all": "Tous",
+    "filterVerdict": "Afficher les échantillons",
+    "criticalOnly": "Erreurs critiques uniquement",
+    "emptyTitle": "Rien de mesuré pour l’instant",
+    "emptyBody": "Passez une tâche sur « Mesurer en arrière-plan » dans les réglages IA.",
+    "settingsLink": "Réglages IA",
+    "lastRun": "Dernière exécution {when}",
+    "noRuns": "Pas d’exécution sur cette période",
+    "pendingCount": "{count} en attente de comparaison",
+    "openRecord": "Ouvrir le dossier",
+    "teamActed": "Votre équipe a agi {when}",
+    "teamDidNothing": "Personne n’a agi",
+    "fieldsMatched": "{matched} champs sur {scored} identiques",
+    "notCompared": "Pas encore comparé. L’IA observe jusqu’au {when}.",
+    "score": "Score",
+    "scoreSame": "Identique",
+    "scoreDifferent": "Différent",
+    "reviewNote": "Note de revue",
+    "reviewNoteHint": "Pourquoi le résultat est ainsi, par exemple la personne avait raison.",
+    "reviewNoteRequired": "Écrivez une courte note.",
+    "reviewSave": "Enregistrer la revue",
+    "reviewCancel": "Annuler",
+    "reviewedOnly": "Revues uniquement"
   },
   "autonomy": {
     "title": "Autonomie",
@@ -664,7 +723,8 @@
       "lower_bound": "Borne inférieure {value} (requis : {need})",
       "critical": "{value, plural, =0 {Aucune erreur critique} one {# erreur critique} other {# erreurs critiques}}",
       "golden": "Jeu de référence {value} (requis : {need})",
-      "none": "Ne peut pas s’exécuter seul : aucun seuil défini"
+      "none": "Ne peut pas s’exécuter seul : aucun seuil défini",
+      "alwaysAsks": "Demande toujours : cette action ne peut pas s'exécuter seule"
     },
     "refusals": {
       "never_automatic": "Cette action nécessite toujours la validation d’une personne.",
@@ -696,7 +756,7 @@
       "hint": "Des limites de sécurité au-dessus de chaque niveau.",
       "cap": "Actions automatiques par jour",
       "capHint": "Sur l’ensemble de l’espace de travail. Au-delà, tout attend une personne jusqu’au lendemain.",
-      "capError": "Un nombre entier de 0 à 500.",
+      "capError": "Un nombre entier de 1 à 1 000.",
       "budget": "Budget mensuel par plan de poste",
       "budgetHint": "Au-delà, un plan continue dans son ordre par défaut sans modèle.",
       "hold": "Suspendre les actions automatiques lors d’une journée inhabituelle",
@@ -710,7 +770,25 @@
       },
       "save": "Enregistrer les limites",
       "saved": "Limites enregistrées.",
-      "conflict": "Quelqu’un a modifié ces limites après leur ouverture. Les dernières valeurs sont affichées ; refaites votre modification."
+      "conflict": "Quelqu'un a modifié ces limites après votre ouverture. Rechargez pour voir les dernières valeurs, puis refaites votre modification.",
+      "budgetError": "Un montant de 0,50 à 100,00.",
+      "reload": "Recharger"
+    },
+    "demotedReasons": {
+      "critical_error": "Abaissé après une erreur signalée",
+      "scan_blocked": "Le contrôle de sécurité a bloqué un message",
+      "gate_reset": "Réinitialisé au démarrage des contrôles de sécurité"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Il manque # échantillon} other {Il manque # échantillons}}",
+      "lower_bound": "Borne inférieure de précision {actual} % < {need} %",
+      "critical_errors": "{count, plural, one {# erreur critique parmi les derniers éléments} other {# erreurs critiques parmi les derniers éléments}}",
+      "golden_not_run": "Jeu de référence pas encore exécuté (il faut {need} %)",
+      "golden": "Jeu de référence {actual} % < {need} %",
+      "max_auto_per_day": "La limite quotidienne {actual} dépasse les {need} autorisés",
+      "no_gate": "Cette action n'a pas de seuil",
+      "level_after_ask_if_unsure": "Ce niveau ne peut être défini qu'après avoir gagné « Demander en cas de doute »",
+      "level_above": "Ce niveau est supérieur à ce que le seuil permet"
     }
   },
   "memory": {

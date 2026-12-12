@@ -35,6 +35,22 @@ export const TYPE_LABEL: Record<SubjectType, string> = {
   customs_declaration: "Export declaration",
   bank_submission: "Bank submission",
   price_list: "Price list",
+  outgoing_payment: "Payment out",
+  sample: "Sample",
+  goods_receipt: "Goods receipt",
+  lot: "Lot",
+  commission_agreement: "Commission agreement",
+  supplier_rfq: "Request for quotation",
+  return: "Return",
+  case: "Case",
+  bank_guarantee: "Bank guarantee",
+  job_work_order: "Job work order",
+  vendor_bill: "Supplier bill",
+  product_certificate: "Product certificate",
+  inspection: "Quality check",
+  fx_contract: "Forward contract",
+  scrip: "Duty-credit scrip",
+  claim: "Claim",
 };
 
 /** Synthetic records from many countries (global from day 1). */

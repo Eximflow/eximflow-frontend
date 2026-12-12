@@ -1,0 +1,569 @@
+{
+  "field": {
+    "optional": "Opsional",
+    "hiddenForRole": "Disembunyikan untuk peran Anda",
+    "notStated": "Belum dicantumkan"
+  },
+  "dialog": {
+    "close": "Tutup",
+    "cancel": "Batal"
+  },
+  "confirm": {
+    "typeToConfirm": "Ketik {text} untuk mengonfirmasi"
+  },
+  "button": {
+    "moreOptions": "Opsi lainnya"
+  },
+  "toast": {
+    "undo": "Batalkan",
+    "dismiss": "Tutup"
+  },
+  "input": {
+    "clear": "Hapus",
+    "emailInvalid": "Masukkan email seperti nama@perusahaan.com",
+    "tooManyDecimals": "{scale, plural, =0 {Hanya bilangan bulat} other {Gunakan paling banyak # desimal}}",
+    "between": "Masukkan nilai dari {min} sampai {max}",
+    "atLeast": "Masukkan {min} atau lebih",
+    "atMost": "Masukkan {max} atau kurang",
+    "increase": "Tambah",
+    "decrease": "Kurangi"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "keyakinan {pct}%",
+    "checkThis": "Periksa ini",
+    "page": "hlm. {page}",
+    "unverified": "Belum diverifikasi",
+    "openEvidence": "Buka bukti: {source}",
+    "why": "Mengapa?",
+    "whyTitle": "Mengapa nilai ini",
+    "noReasoning": "Tidak ada penjelasan yang tercatat.",
+    "sources": "Sumber",
+    "details": "Rincian",
+    "model": "Model",
+    "prompt": "Perintah",
+    "run": "Proses",
+    "suggested": "Disarankan oleh AI",
+    "suggestedValue": "Disarankan oleh AI: {value}",
+    "editedSuggestion": "Disarankan oleh AI, sudah diubah",
+    "accept": "Terima",
+    "reject": "Tolak",
+    "draft": {
+      "button": "Susun dengan AI",
+      "drafting": "Menyusun…",
+      "nothing": "Tidak ada yang perlu ditambahkan: formulir sudah sesuai dengan yang ditemukan AI",
+      "failed": "Formulir ini tidak dapat disusun",
+      "applied": "{count, plural, other {# kolom diisi oleh AI}}",
+      "reviewThenSave": "Tinjau formulir, lalu simpan seperti biasa.",
+      "reviewTitle": "Susun dengan AI",
+      "reviewDescription": "{count, plural, other {AI menyarankan # kolom.}} Pilih yang akan digunakan; tidak ada yang disimpan sampai Anda menyimpan formulir.",
+      "nothingSaved": "Tidak ada yang disimpan sampai Anda menyimpan formulir",
+      "discard": "Buang draf",
+      "apply": "{count, plural, =0 {Pilih kolom untuk digunakan} other {Gunakan # kolom}}",
+      "selectAll": "Pilih semua",
+      "selected": "{n} dari {total} dipilih",
+      "useField": "Gunakan {label} yang disarankan",
+      "busy": "Penyusunan sedang sibuk. Coba lagi dalam beberapa menit.",
+      "unverifiedNote": "Dibaca dari gambar hasil pindai dan tidak ditemukan dalam teks dokumen. Periksa terhadap sumbernya sebelum digunakan.",
+      "fromSourceNote": "Jumlah yang dibaca dari sumber. Periksa sebelum Anda menyimpan.",
+      "missing": {
+        "unsupported_fact": "Dilewati: menyebutkan angka atau tautan yang tidak ada di sumber",
+        "invalid_value": "Ditemukan, tetapi bukan nilai yang valid",
+        "no_catalogue_match": "Tidak ada produk yang cocok di katalog Anda",
+        "no_list_price": "Tidak ada harga daftar yang berlaku",
+        "tax_id_invalid": "Ditemukan, tetapi gagal pemeriksaan registrasi",
+        "supplier_required": "Belum ada pemasok yang dipilih",
+        "no_cost_price": "Tidak ada harga pokok pada pesanan penjualan",
+        "no_valid_hs_code": "Kode HS yang valid tidak ditemukan",
+        "hs_suggest_unavailable": "Saran kode HS tidak tersedia saat ini",
+        "registration_type_unknown": "Jenis registrasi tidak dikenali untuk negara ini",
+        "registration_invalid": "Ditemukan, tetapi nomornya gagal pemeriksaan negara",
+        "port_timezone_unknown": "Dilewati: zona waktu pelabuhan tidak diketahui",
+        "ambiguous_date": "Dilewati: tanggal bisa dibaca lebih dari satu cara",
+        "no_shipment_line": "Tidak ada baris kargo yang cocok: pilih sendiri",
+        "un_number_unknown": "Nomor UN tidak ada di daftar barang berbahaya",
+        "document_type_unknown": "Jenis dokumen tidak dikenali",
+        "amount_not_in_quote": "Sumber tidak menyebutkan jumlah ini",
+        "currency_mismatch": "Tertulis dalam mata uang yang berbeda dari formulir ini"
+      },
+      "source": {
+        "description": "Pilih dari apa penyusunan dibuat. Hanya kolom kosong yang diisi, dan tidak ada yang disimpan sampai Anda menyimpan formulir.",
+        "label": "Susun dari",
+        "enquiry": "Permintaan {ref}",
+        "message": "Email yang Anda balas",
+        "document": "Sebuah dokumen",
+        "documentPlaceholder": "Cari dokumen",
+        "text": "Teks yang ditempel",
+        "textLabel": "Teks untuk disusun",
+        "textHint": "Tempel email, tanda tangan, atau pesanan. Hingga 20.000 karakter.",
+        "submit": "Susun",
+        "cancel": "Batal"
+      }
+    },
+    "autonomy": {
+      "always_ask": "Selalu tanyakan",
+      "ask_if_unsure": "Tanyakan jika ragu",
+      "act_then_tell": "Lakukan, lalu beri tahu saya",
+      "never": "Tidak pernah otomatis",
+      "hint": {
+        "always_ask": "AI menyiapkan ini; seseorang menyetujui setiap kali.",
+        "ask_if_unsure": "AI bertindak saat yakin dan bertanya saat tidak yakin.",
+        "act_then_tell": "AI melakukan ini dan memberi tahu Anda setelahnya. Anda dapat membatalkannya.",
+        "never": "Selalu dilakukan oleh seseorang: mengirim uang, mengubah data bank, kontak pertama, pelaporan pemerintah."
+      }
+    },
+    "activity": {
+      "read": "dibaca",
+      "checked": "diperiksa",
+      "decided": "diputuskan",
+      "proposed": "diusulkan",
+      "drafted": "disusun",
+      "acted": "dilakukan"
+    },
+    "outcome": {
+      "pending": "Menunggu Anda",
+      "approved": "Disetujui",
+      "edited": "Diubah",
+      "rejected": "Ditolak",
+      "sent": "Dikirim atas nama Anda",
+      "undone": "Dibatalkan"
+    },
+    "outcomeBy": "{outcome} oleh {by}",
+    "approval": {
+      "to": "Kepada",
+      "risks": "Tanda risiko",
+      "approve": "Setujui & kirim",
+      "edit": "Ubah",
+      "reject": "Tolak",
+      "rejectConfirm": "Tolak saran",
+      "reasonLabel": "Mengapa menolak ini?",
+      "reasonPlaceholder": "mis. Kontak pembeli salah, gunakan kantor Hamburg",
+      "reasonHint": "AI belajar dari alasan Anda.",
+      "sendingIn": "Mengirim dalam {time}",
+      "sent": "Dikirim atas nama Anda",
+      "rejected": "Ditolak. AI tidak akan mengirim ini.",
+      "risk": {
+        "first_contact": "Kontak pertama",
+        "bank_change": "Data bank berubah",
+        "above_limit": "Di atas batas Anda",
+        "new_recipient": "Penerima baru"
+      }
+    }
+  },
+  "party": {
+    "outside": "Di luar perusahaan Anda"
+  },
+  "route": {
+    "label": "{pol} ke {pod}, {pct}% dari pelayaran"
+  },
+  "docs": {
+    "notStarted": "belum dimulai",
+    "awaited": "menunggu",
+    "verified": "terverifikasi",
+    "mismatch": "tidak sesuai"
+  },
+  "error": {
+    "title": "Tidak dapat memuat ini",
+    "generic": "Terjadi kesalahan. Coba lagi sebentar lagi.",
+    "retry": "Coba lagi"
+  },
+  "combobox": {
+    "choose": "Pilih",
+    "loading": "Memuat…",
+    "noMatches": "Tidak ada yang cocok",
+    "nothingToChoose": "Tidak ada yang bisa dipilih",
+    "search": "Cari"
+  },
+  "multiselect": {
+    "more": "+{count} lainnya",
+    "remove": "Hapus {label}"
+  },
+  "countdown": {
+    "dh": "{d} h {h} j",
+    "hm": "{h} j {m} mnt",
+    "m": "{m} mnt",
+    "missed": "Terlewat · {ago}",
+    "yourTime": "Waktu Anda"
+  },
+  "date": {
+    "anyDate": "Tanggal apa pun",
+    "invalid": "Masukkan tanggal seperti 2 Des 2026",
+    "invalidTime": "Masukkan waktu seperti 14:30",
+    "last7": "7 hari terakhir",
+    "last30": "30 hari terakhir",
+    "thisMonth": "Bulan ini",
+    "lastMonth": "Bulan lalu",
+    "next14": "14 hari berikutnya",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "openCalendar": "Buka kalender",
+    "outOfRange": "Tanggal ini di luar rentang yang diizinkan",
+    "placeholder": "Tanggal",
+    "time": "Waktu",
+    "timeZone": "Zona waktu",
+    "today": "Hari ini",
+    "yourTime": "= {time} waktu Anda, {date}"
+  },
+  "diff": {
+    "caption": "Kolom yang berubah",
+    "field": "Kolom",
+    "before": "Sebelum",
+    "after": "Sesudah"
+  },
+  "files": {
+    "drop": "Taruh berkas di sini atau",
+    "browse": "telusuri",
+    "rejected": "{count, plural, one {Tidak dapat menambahkan {names}} other {Tidak dapat menambahkan # berkas: {names}}}. Periksa jenis dan ukuran berkas.",
+    "maxSize": "Hingga {max} masing-masing."
+  },
+  "lanes": {
+    "ops": "Operasional",
+    "documents": "Dokumen",
+    "money": "Uang",
+    "regulatory": "Regulasi",
+    "summary": "{name}: {done} dari {steps} langkah selesai. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {amount} {currency} pada {rate} tanggal {date}",
+    "currency": "Mata uang",
+    "noNegative": "Masukkan jumlah nol atau lebih",
+    "tooPrecise": "{currency} memiliki {scale, plural, =0 {tanpa desimal} other {# desimal}}. Hapus digit tambahan."
+  },
+  "phone": {
+    "country": "Kode negara",
+    "invalid": "Masukkan nomor lengkap dengan kode negara, seperti +49 621 555 0142",
+    "placeholder": "Nomor telepon"
+  },
+  "quantity": {
+    "converted": "Dikonversi dari {from}",
+    "unit": "Satuan"
+  },
+  "ref": {
+    "copied": "{value} disalin",
+    "copy": "Salin",
+    "copyLabel": "Salin {value}",
+    "openLabel": "Buka {value}"
+  },
+  "slider": {
+    "min": "Minimum {label}",
+    "max": "Maksimum {label}"
+  },
+  "phase": {
+    "planning": "Perencanaan",
+    "pre_shipment": "Sebelum pengiriman",
+    "in_transit": "Dalam perjalanan",
+    "post_shipment": "Setelah pengiriman",
+    "closed": "Ditutup",
+    "on_hold": "Ditahan"
+  },
+  "unit": {
+    "XBX": "{count, plural, other {kotak}}",
+    "XCT": "{count, plural, other {karton}}",
+    "XCS": "{count, plural, other {peti}}",
+    "XCR": "{count, plural, other {peti kayu}}",
+    "XPK": "{count, plural, other {kemasan}}",
+    "XPX": "{count, plural, other {palet}}",
+    "XBG": "{count, plural, other {karung kecil}}",
+    "XSA": "{count, plural, other {karung}}",
+    "XBA": "{count, plural, other {tong}}",
+    "XDR": "{count, plural, other {drum}}",
+    "XBE": "{count, plural, other {bundel}}",
+    "XRO": "{count, plural, other {gulungan}}",
+    "NAR": "{count, plural, other {artikel}}",
+    "PR": "{count, plural, other {pasang}}",
+    "CEN": "{count, plural, other {ratusan}}",
+    "MIL": "{count, plural, other {ribuan}}",
+    "SET": "{count, plural, other {set}}"
+  },
+  "kbd": {
+    "then": ", lalu "
+  },
+  "pickers": {
+    "country": "Negara",
+    "currency": "Mata uang",
+    "common": "Umum",
+    "allCurrencies": "Semua mata uang",
+    "minorUnits": "{n, plural, =0 {Tanpa desimal} other {# desimal}}",
+    "port": "Pelabuhan, kota, atau UN/LOCODE",
+    "noPorts": "Tidak ada pelabuhan yang cocok. Coba nama kota atau UN/LOCODE 5 huruf.",
+    "portFn": {
+      "seaport": "Pelabuhan laut",
+      "rail": "Kereta api",
+      "road": "Darat",
+      "airport": "Bandara",
+      "icd": "Depo darat"
+    },
+    "incoterm": {
+      "placeholder": "Incoterm",
+      "risk": "Risiko:",
+      "cost": "Biaya:",
+      "seaOnly": "Hanya laut dan perairan darat. Untuk kontainer, FCA atau CPT biasanya lebih sesuai.",
+      "groupSea": "Laut dan perairan darat",
+      "groupAny": "Moda angkut apa pun",
+      "place": {
+        "place_of_delivery": "Tempat penyerahan yang ditentukan",
+        "place_of_destination": "Tempat tujuan yang ditentukan",
+        "port_of_shipment": "Pelabuhan pengapalan yang ditentukan",
+        "port_of_destination": "Pelabuhan tujuan yang ditentukan"
+      }
+    },
+    "hs": {
+      "placeholder": "Kode HS atau deskripsi",
+      "wco": "HS (WCO)",
+      "national": "{country} · {schedule}",
+      "unit": "Satuan {unit}",
+      "level": {
+        "section": "Seksi",
+        "chapter": "Bab",
+        "heading": "Pos"
+      }
+    },
+    "unit": "Satuan",
+    "unitKind": {
+      "weight": "Berat",
+      "volume": "Volume",
+      "length": "Panjang",
+      "area": "Luas",
+      "count": "Jumlah",
+      "packaging": "Kemasan"
+    },
+    "package": "Jenis kemasan",
+    "container": "Jenis kontainer",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "Tujuan umum",
+      "reefer": "Pendingin",
+      "open_top": "Atap terbuka",
+      "flat_rack": "Rak datar",
+      "tank": "Tangki",
+      "ventilated": "Berventilasi",
+      "bulk": "Curah"
+    },
+    "paymentTerm": "Syarat pembayaran",
+    "party": "Cari dengan nama atau NPWP",
+    "createParty": "Tambahkan “{name}” sebagai {role}",
+    "role": {
+      "party": "mitra",
+      "customer": "Pelanggan",
+      "supplier": "Pemasok",
+      "shipping_line": "Perusahaan pelayaran",
+      "freight_forwarder": "Freight forwarder",
+      "customs_broker": "PPJK",
+      "certifying_body": "Lembaga sertifikasi",
+      "inspection_agency": "Lembaga inspeksi",
+      "bank": "Bank",
+      "insurer": "Perusahaan asuransi",
+      "notify_party": "Pihak yang diberi tahu (notify party)",
+      "consignee": "Penerima barang",
+      "trucker": "Pengangkut darat",
+      "other": "Lainnya",
+      "agent": "Perwakilan penjualan"
+    },
+    "newParty": {
+      "title": "Mitra baru",
+      "description": "Tambahkan data dasarnya sekarang; isi NPWP dan kontak nanti.",
+      "create": "Buat {name}",
+      "legalName": "Nama resmi",
+      "country": "Negara",
+      "role": "Peran",
+      "nameRequired": "Masukkan nama resmi",
+      "countryRequired": "Pilih negara"
+    },
+    "primary": "Utama",
+    "contact": "Kontak",
+    "contactNeedsParty": "Pilih mitra terlebih dahulu",
+    "noContacts": "Belum ada kontak",
+    "product": "Produk, SKU, atau kode HS",
+    "dg": "Barang berbahaya",
+    "user": "Orang",
+    "users": "Tambahkan orang",
+    "memberRole": {
+      "owner": "Pemilik",
+      "admin": "Admin",
+      "sales": "Penjualan",
+      "operations": "Operasional",
+      "purchasing": "Pembelian",
+      "finance": "Keuangan",
+      "viewer": "Pengamat"
+    },
+    "record": "Referensi atau nama",
+    "recordHint": "Ketik referensi seperti EXP-0418 atau nama",
+    "packageGroup": {
+      "standard": "Standar",
+      "custom": "Jenis kemasan Anda"
+    },
+    "packageArchived": "Jenis kemasan yang diarsipkan",
+    "packageTooLong": "Terlalu panjang untuk dipakai di data",
+    "place": {
+      "placeholder": "Cari tempat, atau ketik sendiri",
+      "empty": "Tempat tidak ditemukan",
+      "error": "Pencarian tempat gagal. Anda tetap bisa mengetik tempatnya.",
+      "groupCustom": "Tempat Anda",
+      "groupUnlocode": "Lokasi UN/LOCODE",
+      "use": "Pakai \"{text}\"",
+      "kind": {
+        "icd": "Depo kontainer darat",
+        "cfs": "Container freight station (CFS)",
+        "terminal": "Terminal atau dermaga pribadi",
+        "warehouse": "Gudang berikat",
+        "border": "Pos perbatasan darat"
+      }
+    }
+  },
+  "chart": {
+    "category": "Kategori",
+    "value": "Nilai",
+    "total": "Total",
+    "showTable": "Tampilkan tabel",
+    "showChart": "Tampilkan grafik"
+  },
+  "map": {
+    "keys": "Tombol panah menggeser, plus dan minus memperbesar, 0 mengatur ulang.",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "reset": "Sesuaikan ke penanda",
+    "port": "{name} ({code})",
+    "vessel": "{name}, {from} sampai {to}, {pct}% dari pelayaran. {label}"
+  },
+  "pdf": {
+    "prevPage": "Halaman sebelumnya",
+    "nextPage": "Halaman berikutnya",
+    "pageOf": "Halaman {page} dari {total}",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "fitWidth": "Sesuaikan lebar",
+    "fit": "Sesuaikan",
+    "download": "Unduh PDF",
+    "failed": "PDF ini tidak dapat dibuka. Unduh untuk melihatnya, atau coba lagi.",
+    "pageLabel": "Halaman {page} dari {total}, {title}"
+  },
+  "paper": {
+    "draft": "Draf",
+    "billTo": "Tagihan kepada",
+    "date": "Tanggal",
+    "description": "Deskripsi",
+    "hs": "Kode HS",
+    "qty": "Jumlah",
+    "price": "Harga satuan",
+    "amount": "Jumlah ({currency})"
+  },
+  "fields": {
+    "title": "Dibaca oleh AI",
+    "needReview": "{count, plural, other {# untuk ditinjau}}",
+    "allGood": "Semua kolom sudah sesuai",
+    "mismatch": "Tidak sesuai",
+    "matches": "Sesuai dengan data",
+    "save": "Simpan",
+    "edit": "Ubah {label}",
+    "expected": "Data menyebutkan {value}"
+  },
+  "upload": {
+    "hint": "PDF, gambar, berkas Office, atau email, hingga {max} masing-masing",
+    "listLabel": "Unggahan",
+    "progress": "Mengunggah {name}",
+    "failed": "Unggahan gagal. Periksa koneksi Anda lalu coba lagi.",
+    "cancelled": "Unggahan dibatalkan",
+    "type": "Jenis",
+    "typeFor": "Jenis dokumen untuk {name}",
+    "cancel": "Batalkan unggahan {name}",
+    "retry": "Coba lagi {name}",
+    "remove": "Hapus {name}",
+    "done": "Terunggah",
+    "kind": {
+      "commercial_invoice": "Faktur komersial",
+      "packing_list": "Daftar kemasan",
+      "bill_of_lading": "Konosemen",
+      "certificate_of_origin": "Surat Keterangan Asal (SKA)",
+      "purchase_order": "Pesanan pembelian",
+      "letter_of_credit": "Surat kredit (L/C)",
+      "insurance": "Sertifikat asuransi",
+      "shipping_bill": "Pemberitahuan Ekspor Barang (PEB)",
+      "other": "Dokumen lainnya"
+    }
+  },
+  "catalogue": {
+    "title": "Katalog komponen",
+    "subtitle": "Setiap primitif dengan statusnya · ganti tema, kerapatan, arah, dan AI",
+    "theme": "Tema",
+    "light": "Terang",
+    "dark": "Gelap",
+    "system": "Sistem",
+    "density": "Kerapatan",
+    "comfortable": "Longgar",
+    "compact": "Ringkas",
+    "direction": "Arah",
+    "ai": "AI aktif",
+    "jump": "Lompat ke grup",
+    "groupsNav": "Grup",
+    "groups": {
+      "actions": "Tindakan",
+      "inputs": "Masukan",
+      "pickers": "Pemilih domain",
+      "display": "Tampilan",
+      "overlays": "Lapisan",
+      "charts": "Grafik",
+      "map": "Peta",
+      "documents": "Dokumen",
+      "ai": "AI"
+    },
+    "desc": {
+      "actions": "Label berawalan kata kerja yang menyebut hasilnya. Satu utama per tampilan; varian AI hanya untuk pekerjaan AI.",
+      "inputs": "Nilai yang tepat: uang dan jumlah berupa string desimal, tanggal menyatakan zona waktunya secara eksplisit.",
+      "pickers": "Data acuan dari API (dataset tiruan dalam demo): negara dan mata uang ISO, pelabuhan UN/LOCODE, Incoterms 2020, HS, satuan, dan kontainer ISO 6346.",
+      "display": "Warna hanya membawa makna. Nilai yang kosong terbaca “Belum dicantumkan”; yang disembunyikan terbaca “Disembunyikan untuk peran Anda”.",
+      "overlays": "Esc menutup, fokus kembali ke pemicu, dan ponsel mendapat lembar lebar penuh.",
+      "charts": "Garis tipis, satu sumbu, legenda untuk dua seri atau lebih, dan tampilan tabel untuk setiap grafik. Dimuat secara lazy.",
+      "map": "Pelabuhan dan kapal di dunia bertitik-titik yang tenang. Dimuat secara lazy.",
+      "documents": "Baca dokumen dengan kotak bukti, pratinjau yang dihasilkan di kertas putih, dan unggahan dengan kemajuan.",
+      "ai": "Gradien hanya menandai pekerjaan AI. Setiap nilai AI memiliki bukti dan keyakinan; tidak ada yang menyimpan atau mengirim sendiri."
+    },
+    "states": {
+      "variants": "Varian",
+      "sizes": "Ukuran",
+      "states": "Status"
+    },
+    "notes": {
+      "iconButton": "berlabel + tooltip",
+      "split": "tindakan utama + alternatif",
+      "buttonLink": "navigasi",
+      "kbd": "⌘ di Mac, Ctrl di tempat lain",
+      "exact": "string desimal, tidak pernah float",
+      "money": "satuan minor ISO 4217",
+      "quantity": "konversi yang tepat",
+      "dates": "kalender keyboard · zona",
+      "combobox": "ketik untuk memfilter · buat baru",
+      "slider": "jarang",
+      "fileDrop": "taruh, telusuri, atau tempel",
+      "party": "cari dengan nama atau NPWP · buat di tempat",
+      "port": "sekitar 300 pelabuhan utama",
+      "incoterm": "petunjuk risiko dan biaya",
+      "hs": "WCO + tarif nasional",
+      "tracks": "Operasional · Dokumen · Uang · Regulasi",
+      "moneyText": "tepat, kode redup setelahnya",
+      "countdown": "> 48 j tinta · ≤ 48 j peringatan · ≤ 6 j blokir",
+      "kv": "Belum dicantumkan · Disembunyikan untuk peran Anda",
+      "diff": "kolom lama → baru",
+      "dialog": "konfirmasi dengan mengetik untuk tindakan yang tidak dapat dibatalkan",
+      "menus": "panah, ketik untuk mencari, submenu",
+      "toast": "dengan hitung mundur batal",
+      "chartTable": "arahkan kursor, tombol ← →, atau Tampilkan tabel",
+      "map": "seret, +/−, tombol panah",
+      "pdf": "klik kolom atau kotak",
+      "paper": "selalu putih",
+      "uploader": "beri nama berkas *gagal* untuk melihat kesalahan",
+      "suggestion": "Tab menerima · Esc menolak",
+      "draft": "POST /ai/drafts · tidak ada yang disimpan",
+      "approval": "fokus ke kartu: A · E · R"
+    }
+  },
+  "find": {
+    "search": "Cari",
+    "clear": "Hapus pencarian",
+    "bar": "Cari di halaman ini",
+    "previous": "Hasil sebelumnya",
+    "next": "Hasil berikutnya",
+    "close": "Tutup pencarian",
+    "position": "{current} dari {total}",
+    "none": "Tidak ada hasil"
+  }
+}

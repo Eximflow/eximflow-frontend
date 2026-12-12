@@ -3,10 +3,11 @@
  * filter, run as a job (queued → running → ready, download link that expires).
  */
 import type { Schema } from "@/lib/api/core/typed";
+import type { ExportFilters as ListExportFilters } from "@/lib/api/exports";
 
 export type ExportJob = Schema<"ExportRead">;
 /** The list's filter: every field optional (the server fills `include_inactive: false`). */
-export type ExportFilters = Partial<Schema<"ExportFilters">>;
+export type ExportFilters = Partial<ListExportFilters>;
 /** Create body; `format` defaults to CSV on the server. */
 export type ExportCreate = Omit<Schema<"ExportCreate">, "format" | "filters"> & { format?: ExportFormat; filters?: ExportFilters };
 export type ExportResource = Schema<"ExportResource">;
@@ -14,7 +15,7 @@ export type ExportResourceInfo = Schema<"ExportResourceRead">;
 export type ExportStatus = Schema<"ExportStatus">;
 export type ExportFormat = Schema<"app__core__record_constants__ExportFormat">;
 
-export const FORMAT_LABELS: Record<ExportFormat, string> = { csv: "CSV", xlsx: "Excel (.xlsx)" };
+export const FORMAT_LABELS: Record<ExportFormat, string> = { csv: "CSV", xlsx: "Excel (.xlsx)", pdf: "PDF" };
 
 export function isRunning(e: Pick<ExportJob, "status">): boolean {
   return e.status === "queued" || e.status === "running";

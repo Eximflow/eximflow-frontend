@@ -16,8 +16,15 @@ import { useShipmentDocuments, useShipmentInfo } from "@/lib/api/customs/lookup"
 import { DayCount, Panel, useToday } from "@/components/customs/shared";
 import { formatDate } from "@/lib/format";
 import { BILL_TONE, isDocType } from "./labels";
+import { PresentationsReceived } from "./presentations-received";
 
 export function PresentationsTab({ lc, readOnly }: { lc: LetterOfCredit; readOnly: boolean }) {
+  // An import LC (we are the applicant) has the supplier's presentations our bank notifies us of, not our own bills.
+  if (lc.role === "applicant") return <PresentationsReceived lc={lc} readOnly={readOnly} />;
+  return <BeneficiaryPresentations lc={lc} readOnly={readOnly} />;
+}
+
+function BeneficiaryPresentations({ lc, readOnly }: { lc: LetterOfCredit; readOnly: boolean }) {
   const t = useT("lc");
   const today = useToday();
   const bills = useBankSubmissions({ lc_id: lc.id });

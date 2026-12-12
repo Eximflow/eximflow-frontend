@@ -1,0 +1,320 @@
+{
+  "title": "Le mie attività",
+  "noun": "attività",
+  "search": "Cerca attività",
+  "loadMore": "Carica altre attività",
+  "actions": {
+    "new": "Nuova attività",
+    "newKw": "aggiungi attività da fare promemoria seguito"
+  },
+  "scopes": {
+    "label": "Attività di chi",
+    "mine": "Mie",
+    "team": "Team",
+    "unassigned": "Non assegnate",
+    "overdue": "In ritardo",
+    "done": "Completate"
+  },
+  "groupBy": {
+    "due": "Data di scadenza",
+    "record": "Scheda",
+    "status": "Stato"
+  },
+  "groups": {
+    "noRecord": "Nessun record"
+  },
+  "buckets": {
+    "overdue": "In ritardo",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "this_week": "Questa settimana",
+    "later": "Più tardi",
+    "no_date": "Nessuna scadenza",
+    "closed": "Concluse"
+  },
+  "status": {
+    "open": "Aperta",
+    "in_progress": "In corso",
+    "waiting_external": "In attesa di altri",
+    "blocked": "Bloccata",
+    "done": "Completata",
+    "cancelled": "Annullata"
+  },
+  "priority": {
+    "urgent": "Urgente",
+    "high": "Alta",
+    "normal": "Normale",
+    "low": "Bassa"
+  },
+  "source": {
+    "ai": "Suggerita dall'IA",
+    "aiCreated": "Creata da Solleciti",
+    "timer": "Creata da un timer di scadenza",
+    "tracking": "Creata da Tracciamento in tempo reale"
+  },
+  "sources": {
+    "manual": "Persone",
+    "ai": "IA",
+    "timer": "Timer di scadenza",
+    "tracking": "Tracciamento in tempo reale"
+  },
+  "recordTypes": {
+    "shipment": "Spedizione",
+    "sales_order": "Ordine di vendita",
+    "purchase_order": "Ordine di acquisto",
+    "quotation": "Offerta",
+    "invoice": "Fattura",
+    "party": "Soggetto",
+    "letter_of_credit": "Lettera di credito",
+    "document": "Documento"
+  },
+  "quick": {
+    "urgent": "Urgenti e alte",
+    "week": "In scadenza questa settimana",
+    "blocked": "Bloccate o in attesa",
+    "ai": "Dall'IA"
+  },
+  "fields": {
+    "title": "Attività",
+    "status": "Stato",
+    "priority": "Priorità",
+    "assignee": "Assegnatario",
+    "due": "Scadenza",
+    "remind": "Ricordamelo",
+    "remindDone": "Le attività completate non inviano promemoria.",
+    "detail": "Dettagli",
+    "detailPlaceholder": "Cosa va fatto, link, a chi chiedere",
+    "noDate": "Nessuna data",
+    "record": "Scheda",
+    "recordType": "Tipo di record",
+    "source": "Creata da"
+  },
+  "row": {
+    "complete": "Completa “{title}”",
+    "reopen": "Riapri “{title}”",
+    "select": "Seleziona “{title}”",
+    "overdue": "In ritardo · {when}",
+    "checklistLabel": "Lista di controllo: {done} di {total} completati",
+    "archived": "Archiviata",
+    "aiOwner": "Gestita dall'IA",
+    "unassigned": "Non assegnata",
+    "swipeHint": "Completa",
+    "noDue": "Nessuna scadenza"
+  },
+  "keys": {
+    "next": "Attività successiva",
+    "prev": "Attività precedente",
+    "complete": "Completa o riapri l'attività",
+    "open": "Apri l'attività",
+    "assign": "Assegna l'attività",
+    "due": "Cambia la data di scadenza",
+    "select": "Seleziona l'attività",
+    "short": {
+      "move": "sposta",
+      "complete": "completa",
+      "open": "apri",
+      "assign": "assegna",
+      "due": "scadenza",
+      "select": "seleziona",
+      "new": "nuova attività"
+    },
+    "label": "Scorciatoie da tastiera"
+  },
+  "toast": {
+    "completed": "Completata “{title}”",
+    "reload": "Ricarica",
+    "bulkCompleted": "{count, plural, one {# attività completata} other {# attività completate}}",
+    "bulkAssigned": "{count, plural, one {# attività riassegnata} other {# attività riassegnate}}",
+    "bulkRescheduled": "{count, plural, one {# attività rinviata} other {# attività rinviate}}",
+    "bulkPriority": "{count, plural, one {Priorità impostata su # attività} other {Priorità impostata su # attività}}",
+    "bulkArchived": "{count, plural, one {# attività archiviata} other {# attività archiviate}}",
+    "bulkPartial": "{ok} completate · {failed, plural, one {# non modificata (la ha cambiata qualcun altro). Resta selezionata.} other {# non modificate (le ha cambiate qualcun altro). Restano selezionate.}}"
+  },
+  "bulk": {
+    "complete": "Completa",
+    "allDone": "Queste attività sono già completate",
+    "assign": "Riassegna…",
+    "reschedule": "Rinvia…",
+    "priority": "Imposta priorità…",
+    "archive": "Archivia",
+    "assignTitle": "{count, plural, one {Riassegna # attività} other {Riassegna # attività}}",
+    "rescheduleTitle": "{count, plural, one {Rinvia # attività} other {Rinvia # attività}}",
+    "priorityTitle": "{count, plural, one {Imposta priorità su # attività} other {Imposta priorità su # attività}}",
+    "assignApply": "{count, plural, one {Riassegna attività} other {Riassegna # attività}}",
+    "rescheduleApply": "{count, plural, one {Rinvia attività} other {Rinvia # attività}}",
+    "priorityApply": "{count, plural, one {Imposta priorità} other {Imposta priorità su # attività}}"
+  },
+  "board": {
+    "label": "Attività per stato",
+    "empty": "Nessuna attività",
+    "readOnly": "Il Suo ruolo non può modificare le attività."
+  },
+  "empty": {
+    "filtered": "Nessuna attività corrisponde a questi filtri",
+    "mine": {
+      "title": "Nulla nella Sua lista",
+      "body": "Le attività che crea o che Le vengono assegnate compaiono qui, ordinate per scadenza."
+    },
+    "team": {
+      "title": "Il team non ha attività aperte",
+      "body": "Qui compaiono le attività aperte di ogni spedizione, ordine e soggetto."
+    },
+    "unassigned": {
+      "title": "Ogni attività ha un responsabile",
+      "body": "Qui compaiono le attività che nessuno ha ancora preso in carico."
+    },
+    "overdue": {
+      "title": "Nulla è in ritardo",
+      "body": "Qui compaiono le attività aperte oltre la data di scadenza."
+    },
+    "done": {
+      "title": "Nessuna attività ancora completata",
+      "body": "Le attività che completa finiscono qui."
+    }
+  },
+  "drawer": {
+    "title": "Attività",
+    "noun": "attività",
+    "notFound": "Questa attività non esiste o è stata rimossa.",
+    "loadFailed": "Impossibile caricare questa attività. Riprovi.",
+    "more": "Altre azioni sull'attività",
+    "copyLink": "Copia link",
+    "linkCopied": "Link all'attività copiato",
+    "archive": "Archivia attività",
+    "archived": "Archiviata “{title}”",
+    "restore": "Ripristina",
+    "archivedBanner": "Archiviata il {when}. La ripristini per modificarla.",
+    "tabsLabel": "Commenti e cronologia",
+    "comments": "Commenti",
+    "history": "Cronologia",
+    "created": "Creata il {when}",
+    "completedAt": "completata il {when}",
+    "overdue": "In ritardo",
+    "close": "Chiudi",
+    "complete": "Completa attività",
+    "reopen": "Riapri attività"
+  },
+  "checklist": {
+    "title": "Lista di controllo",
+    "progress": "{done} di {total} completati",
+    "remove": "Rimuovi “{label}”",
+    "add": "Nuovo elemento della lista",
+    "addPlaceholder": "Aggiunga un elemento e prema Invio",
+    "addButton": "Aggiungi elemento"
+  },
+  "create": {
+    "title": "Nuova attività",
+    "titlePlaceholder": "Chiami il cliente per la modifica della lettera di credito",
+    "recordPlaceholder": "Spedizione, ordine, soggetto…",
+    "checklistHint": "Un elemento per riga",
+    "another": "Crea un'altra",
+    "cancel": "Annulla",
+    "submit": "Crea attività",
+    "created": "Creata “{title}”"
+  },
+  "errors": {
+    "titleRequired": "Dia un nome all'attività",
+    "recordRequired": "Scelga il record a cui si riferisce questa attività",
+    "remindPast": "Scelga un orario di promemoria futuro",
+    "checklistFull": "Una lista di controllo può avere fino a {max} elementi"
+  },
+  "anchors": {
+    "booking_confirmed": "Prenotazione confermata",
+    "si_cutoff": "Termine SI",
+    "vgm_cutoff": "Termine VGM",
+    "cy_cutoff": "Termine CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Consegnata"
+  },
+  "anchorsShort": {
+    "booking_confirmed": "Prenotazione",
+    "si_cutoff": "SI",
+    "vgm_cutoff": "VGM",
+    "cy_cutoff": "CY",
+    "etd": "ETD",
+    "eta": "ETA",
+    "delivered": "Consegna"
+  },
+  "playbooks": {
+    "title": "Playbook",
+    "meta": "Modelli di attività per le spedizioni",
+    "intro": "Un playbook aggiunge le stesse attività a ogni spedizione a cui si applica, con scadenza relativa alle date della spedizione, ad esempio VGM un giorno prima del termine VGM.",
+    "new": "Nuovo playbook",
+    "showArchived": "Mostra archiviati",
+    "empty": "Nessun playbook ancora",
+    "emptyBody": "Ne crei uno per i passaggi che ripete su ogni spedizione.",
+    "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
+    "updated": "Aggiornato {when}",
+    "archived": "Archiviato",
+    "actions": "Azioni per {name}",
+    "apply": "Applica a una spedizione…",
+    "archive": "Archivia",
+    "archiveTitle": "Archiviare “{name}”?",
+    "archiveBody": "Le attività già create restano sulle loro spedizioni. I playbook archiviati non possono essere applicati.",
+    "archiveConfirm": "Archivia playbook",
+    "archivedToast": "Archiviato “{name}”",
+    "timeline": "Passaggi in ordine",
+    "offsetChip": "{anchor} {direction, select, before {−} other {+}}{count}g",
+    "editorHint": "Le scadenze si calcolano dalle date della spedizione, nel fuso orario dello spazio di lavoro.",
+    "name": "Nome",
+    "appliesTo": "Si applica a",
+    "appliesToPlaceholder": "Esportazione · FCL",
+    "description": "Descrizione",
+    "stepsTitle": "Passaggi",
+    "stepTitle": "Attività",
+    "anchor": "Conta da",
+    "offset": "Giorni",
+    "hour": "Ora",
+    "shipmentOwner": "Responsabile della spedizione",
+    "removeStep": "Rimuovi passaggio {n}",
+    "addStep": "Aggiungi passaggio",
+    "stepSummary": "{count, plural, =0 {Il giorno stesso di} one {# giorno {direction, select, before {prima} other {dopo}}} other {# giorni {direction, select, before {prima} other {dopo}}}} {anchor}, alle {hour}:00",
+    "save": "Salva playbook",
+    "create": "Crea playbook",
+    "saved": "“{name}” salvato",
+    "created": "“{name}” creato",
+    "errors": {
+      "name": "Dia un nome al playbook",
+      "nameTaken": "Esiste già un altro playbook con questo nome",
+      "stepTitle": "Dia un nome all'attività",
+      "offset": "Tra −365 e 365 giorni",
+      "hour": "Un'ora da 0 a 23",
+      "noSteps": "Aggiunga almeno un passaggio",
+      "stale": "Qualcuno ha modificato questo playbook. Ricarichi per vedere le modifiche.",
+      "reload": "Ricarica",
+      "assigneeNotMember": "Questa persona non è un membro di questo spazio di lavoro",
+      "gone": "Un’altra persona ha archiviato o rimosso questo playbook."
+    }
+  },
+  "apply": {
+    "title": "Applica un playbook",
+    "description": "Scelga una spedizione e un playbook per vedere in anteprima le attività che aggiunge.",
+    "descriptionFor": "Visualizza in anteprima le attività che il playbook aggiunge a {ref}.",
+    "shipment": "Spedizione",
+    "shipmentPlaceholder": "Cerca spedizioni",
+    "playbook": "Playbook",
+    "playbookPlaceholder": "Scelga un playbook",
+    "previewCaption": "Attività che il playbook creerà",
+    "colTask": "Attività",
+    "colDue": "Scadenza",
+    "colOwner": "Assegnatario",
+    "checklist": "{count, plural, one {# elemento della lista} other {# elementi della lista}}",
+    "inPast": "Già passata",
+    "whenKnown": "Quando si conosce {anchor}",
+    "summary": "{count, plural, =0 {Nessuna attività può ancora avere una data.} one {Sarà creata # attività.} other {Saranno create # attività.}}",
+    "waitingNote": "{count, plural, one {# attende la sua data.} other {# attendono le loro date.}}",
+    "alreadyNote": "{count, plural, one {# era già stata applicata.} other {# erano già state applicate.}}",
+    "pastNote": "Alcune scadenze sono già passate; compariranno come in ritardo.",
+    "submit": "{count, plural, =0 {Crea attività} one {Crea # attività} other {Crea # attività}}",
+    "done": "{count, plural, =0 {Nessuna nuova attività aggiunta} one {# attività aggiunta} other {# attività aggiunte}}",
+    "readOnly": "Il Suo ruolo non può aggiungere attività alle spedizioni.",
+    "skippedTitle": "Passaggi saltati",
+    "skipped": {
+      "anchor_unknown": "{step} attende la sua data ({anchor} non è ancora noto)",
+      "already_applied": "{step}: già applicata a questa spedizione"
+    },
+    "archived": "Questo playbook è archiviato, quindi non può essere applicato.",
+    "close": "Fatto"
+  }
+}

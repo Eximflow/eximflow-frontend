@@ -228,7 +228,10 @@ export function ReportTable({
     const party = columns.find(
       (c) => c !== title && (c.type === "party" || c.type === "person"),
     );
-    const status = columns.find((c) => c !== title && c.type === "status");
+    // The state column wins the badge slot over kinds (a licence's programme, a document's type).
+    const status =
+      columns.find((c) => c !== title && c.type === "status" && c.key === "status") ??
+      columns.find((c) => c !== title && c.type === "status");
     const primary =
       [...columns].reverse().find((c) => c.type === "money_base") ??
       columns.find((c) => isNumericColumn(c) && c !== title);
@@ -357,7 +360,7 @@ export function ReportTable({
                           </div>
                         )}
                       </div>
-                      <div className="flex shrink-0 flex-col items-end gap-1 text-[13px]">
+                      <div className="flex max-w-[45%] shrink-0 flex-col items-end gap-1 text-[13px] [&>*]:max-w-full [&>*]:truncate">
                         {primary && (
                           <ReportCell
                             col={primary}

@@ -98,7 +98,7 @@ test.describe("RPT-01 catalogue", () => {
     await axe(page);
   });
 
-  test("a workspace without the India pack never sees realisation, incentives or licences", async ({
+  test("a workspace without the India pack never sees realisation or incentives, and sees licences for its own relief programmes", async ({
     page,
   }) => {
     await page.goto("/reports");
@@ -111,7 +111,8 @@ test.describe("RPT-01 catalogue", () => {
     await expect(page.locator('[data-report-card="incentives"]')).toHaveCount(
       0,
     );
-    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(0);
+    // The EU pack has duty-relief programmes (inward processing, customs warehousing ...), so it has the licences report.
+    await expect(page.locator('[data-report-card="licences"]')).toHaveCount(1);
     await expect(
       page.locator('[data-report-card="export-register"]'),
     ).toHaveCount(1);
@@ -144,6 +145,32 @@ test.describe("RPT-01 catalogue", () => {
     await expect(page.locator("[data-row-id]").first()).toBeVisible();
     await expect(
       page.getByRole("button", { name: "Summarise with AI" }),
+    ).toHaveCount(0);
+  });
+
+  test("Ask in words opens the report with the filters set; an unsupported question links the closest report", async ({
+    page,
+  }) => {
+    test.skip(isPhone(page), "desktop flow");
+    await page.goto("/reports");
+    await page.getByRole("button", { name: "Ask in words" }).click();
+    const box = page.getByRole("textbox", { name: "Your question" });
+    await box.fill("Which buyers in Germany owe us money overdue?");
+    await page.getByRole("button", { name: "Find the report" }).click();
+    await page.getByRole("button", { name: "Open this report" }).click();
+    await expect(page).toHaveURL(/\/reports\/ageing\?.*overdue_only=true/);
+    await expect(page.locator("[data-row-id]").first()).toBeVisible();
+
+    await page.goto("/reports");
+    await page.getByRole("button", { name: "Ask in words" }).click();
+    await page.getByRole("textbox", { name: "Your question" }).fill("what's going on?");
+    await page.getByRole("button", { name: "Find the report" }).click();
+    await expect(
+      page.getByText("No report answers that question yet."),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Closest report:/ })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Open this report" }),
     ).toHaveCount(0);
   });
 });
@@ -277,6 +304,20 @@ test.describe("RPT-02 viewer", () => {
     await axe(page);
   });
 
+  test("phone: licence cards show the state, not the programme, in the badge slot (Gulfgate, AE)", async ({
+    page,
+  }) => {
+    test.skip(!isPhone(page), "phone only");
+    await page.goto("/reports");
+    await as(page, "demo_owner", "org_demo_gulfgate");
+    await page.goto("/reports/licences");
+    const card = page.locator("[data-row-id]").first();
+    await expect(card).toBeVisible();
+    // The status (Active, Obligation fulfilled ...) is on the card; the long programme name is only a truncated fact.
+    await expect(card).toContainText(/Active|Obligation fulfilled|Closed|Expired/);
+    await noHorizontalScroll(page);
+  });
+
   test("phone: cards, filter sheet, sticky export, no sideways scroll", async ({
     page,
   }) => {
@@ -294,6 +335,31 @@ test.describe("RPT-02 viewer", () => {
       page.getByRole("button", { name: "Export" }).last(),
     ).toBeVisible();
     await noHorizontalScroll(page);
+  });
+});
+
+test.describe("saved views contract (#207)", () => {
+  test("a saved view keeps its sort and grouping as view fields and reopens the same", async ({
+    page,
+  }) => {
+    test.skip(isPhone(page), "desktop flow");
+    await page.goto("/reports/order-book?sort=-balance_value_base&group_by=buyer");
+    await expect(page.locator("table tbody tr").first()).toBeVisible();
+    await page.getByRole("button", { name: /Saved views:/ }).click();
+    await page.getByRole("menuitem", { name: "Save view" }).click();
+    const save = page.getByRole("dialog", { name: "Save this view" });
+    await save.getByRole("textbox", { name: "View name" }).fill("Biggest balance by buyer");
+    await save.getByRole("button", { name: "Save view" }).click();
+    await expect(page).toHaveURL(/view=/);
+    // The request shape (sort/columns/display as view fields) is asserted on the mock store in
+    // lib/api/reports/__tests__/saved-views-contract.test.ts; here: the view reopens with its sort and grouping.
+    // Client-side navigation: the mock store is in memory, so a full reload would drop the saved view.
+    await page.locator('a[href="/reports"]:visible').first().click();
+    await page.getByRole("link", { name: /Biggest balance by buyer/ }).click();
+    await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue("buyer");
+    // `?view=` applies the saved sort without writing it to the URL: assert on the rendered sort.
+    await expect(page.getByRole("columnheader", { name: /^Balance value \(base\)/ })).toHaveAttribute("aria-sort", "descending");
+    await expect(page.getByRole("columnheader", { name: /^Delay/ })).not.toHaveAttribute("aria-sort", /.+/);
   });
 });
 

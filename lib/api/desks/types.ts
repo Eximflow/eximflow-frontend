@@ -1,14 +1,11 @@
 /**
  * Desks (plan §6.5, ADR 0210 §4): role-shaped AI workers that plan over a record and its linked records for weeks.
- * None of these endpoints is in openapi.json yet (backend waves AG1.1 runtime and AG2 desks); the shapes follow
- * `docs/plans/AI-agentic.md` N1–N5 and ADR 0210 §4.2. Every type here is MOCK until `pnpm api:types` has them.
+ * Every operation is on the contract and mapped in `http.ts`, except desk planner accuracy (mock-only, no endpoint):
  *
- *   GET  /desks                                  desk list with counts and switches         (MOCK)
- *   GET  /desks/{desk}/turns                     what a desk did recently                    (MOCK)
- *   PUT  /ai/features/{desk}_desk  {mode}        off | shadow | on                           (MOCK: AIFeature lacks desk keys)
- *   GET  /desk-cases  ?desk&status&subject_type&subject_id                                    (planned N1)
- *   GET  /desk-cases/{case_id} · GET …/turns · POST …/pause · …/resume · …/wake              (planned N1)
- *   GET  /shipments/{id}/next-steps · /invoices/{id}/next-steps · /orders/requirements/{id}/next-steps (planned N2–N5)
+ *   GET  /desks · GET /desks/{desk}/turns                    list_desks · list_desk_turns
+ *   PUT  /ai/features/{desk}_desk  {mode}                    set_ai_feature (off | shadow | on)
+ *   GET  /desk-cases … pause · resume · wake                 the case operations
+ *   GET  /shipments/{id}/next-steps · /invoices/{id}/next-steps · /orders/requirements/{id}/next-steps
  */
 import type { ActionType, AutomationKey, DeskKey, FeatureMode } from "@/lib/api/autonomy/catalogue";
 import type { MeasuredRate } from "@/lib/api/autonomy/types";
@@ -42,6 +39,10 @@ export interface OpenItem {
   /** Attribution once done: "Proposed by Logistics desk · approved by Priya". */
   proposed_by_desk: boolean;
   decided_by_name: string | null;
+  // --- #367 waiting on the bank
+  /** Who the item waits on, as the server names it ("bank"); absent on most items. */
+  waiting_on?: string | null;
+  // --- end #367
 }
 
 export type DeskCaseStatus = "active" | "paused" | "closed";
@@ -49,7 +50,9 @@ export type DeskCaseStatus = "active" | "paused" | "closed";
 export interface CaseLink {
   subject_type: string;
   subject_id: string;
-  ref: string;
+  /** Null when the caller can't read that kind of record (the link is still listed). */
+  ref: string | null;
+  label?: string | null;
   /** "sales_order", "letter_of_credit", "booking". */
   role: string;
 }
@@ -72,6 +75,8 @@ export interface DeskCase {
   spent_usd_month: string;
   /** At most 12 per case per day. */
   turns_today: number;
+  /** The daily cap (12 today); absent in mock data. */
+  turns_per_day?: number;
   last_turn_at: string | null;
   paused_at: string | null;
   paused_by_name: string | null;
@@ -85,7 +90,7 @@ export interface DeskCasePage {
   next_cursor: string | null;
 }
 
-export type TurnStatus = "completed" | "stale" | "deferred" | "failed" | "skipped";
+export type TurnStatus = "completed" | "stale" | "deferred" | "failed" | "skipped" | "needs_review";
 export type TurnResult = "proposed" | "submitted" | "started" | "asked" | "waited" | "refused" | "dry_run";
 
 export interface TurnSelection {
@@ -127,6 +132,8 @@ export interface DeskRead {
   key: DeskKey;
   name: string;
   feature_key: `${DeskKey}_desk`;
+  /** False while the desk isn't built: it reads "off" whatever its switch says, so it can't be switched. */
+  available: boolean;
   mode: FeatureMode;
   /** Why it's in this mode ("Off for this workspace"). */
   mode_label: string;
@@ -160,4 +167,35 @@ export interface NextSteps {
   /** Whether a desk is planning over it (false: the list is the manual checklist). */
   ai_planning: boolean;
   generated_at: string;
+}
+
+/* ------------------------------------------------------------------ desk accuracy (mock-only) */
+
+/**
+ * The backend measures 7 shadow-mode jobs (`GET /ai/accuracy`, generated types in `lib/api/autonomy`); it has no
+ * numbers for desk planners. The desk page's accuracy card keeps this mock-only shape until it has.
+ */
+export type DeskVerdict = "match" | "partial" | "miss" | "false_positive" | "no_human_action";
+export type DeskAccuracyMetric = "approve_as_is" | "shadow_match" | "precision_blocking" | "field_accuracy" | "coverage";
+/** A desk's job is an automation or the desk planner. */
+export type DeskJobKey = Exclude<AutomationKey, "external_agents"> | `${DeskKey}_desk`;
+
+export interface JobAccuracy {
+  job: DeskJobKey;
+  job_label: string;
+  mode: FeatureMode;
+  metrics: Partial<Record<DeskAccuracyMetric, MeasuredRate>>;
+  verdicts: Partial<Record<DeskVerdict, number>>;
+  critical_errors: number;
+  last_critical_at: string | null;
+  shadow_started_at: string | null;
+  shadow_ends_at: string | null;
+  /** Points for the trend line: one per day, oldest first. */
+  trend: { day: string; value: string | null; n: number }[];
+}
+
+export interface DeskAccuracyOverview {
+  window_days: number;
+  as_of: string;
+  jobs: JobAccuracy[];
 }

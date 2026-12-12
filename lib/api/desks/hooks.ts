@@ -12,6 +12,11 @@ export function useDesks(enabled = true) {
   return useQuery({ queryKey: desksKeys.list(), queryFn: ({ signal }) => desksApi.desks({ signal }), enabled });
 }
 
+/** Accuracy of the desk planners and their jobs (mock only; empty over http until the backend measures desks). */
+export function useDeskAccuracy(enabled = true) {
+  return useQuery({ queryKey: desksKeys.accuracy(), queryFn: ({ signal }) => desksApi.accuracy({ signal }), enabled, staleTime: 60_000 });
+}
+
 export function useDesk(desk: DeskKey | null | undefined) {
   const q = useDesks(!!desk);
   return { ...q, data: q.data?.find((d) => d.key === desk) };

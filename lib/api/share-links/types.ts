@@ -8,7 +8,7 @@
 import type { Schema } from "@/lib/api/core/typed";
 
 export type Money = Schema<"MoneyRead">;
-export type TransportMode = Schema<"TransportMode">;
+export type TransportMode = Schema<"app__core__shipment_constants__TransportMode">;
 export type MilestoneCode = Schema<"MilestoneCode">;
 export type DocumentCategory = Schema<"DocumentCategory">;
 export type { ListOpts, Page, WriteOpts } from "@/lib/api/risk/types";

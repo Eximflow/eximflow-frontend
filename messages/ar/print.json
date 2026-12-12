@@ -79,6 +79,9 @@
     "page": "صفحة {page} من {pages}",
     "yes": "نعم",
     "no": "لا",
+    "unit": {
+      "kg": "kg"
+    },
     "label": {
       "number": "رقم",
       "date": "التاريخ",

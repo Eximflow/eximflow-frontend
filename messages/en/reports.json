@@ -187,7 +187,8 @@
       "latest_shipment": "Latest shipment",
       "expiry": "Expiry",
       "presentation_days": "Presentation days",
-      "status": "Status"
+      "status": "Status",
+      "currency": "Currency"
     },
     "sales": {
       "dimension": "Name",
@@ -196,7 +197,9 @@
       "value_base": "Value (base)",
       "previous_base": "Previous period",
       "change": "Change",
-      "share": "Share"
+      "share": "Share",
+      "last_order": "Last order",
+      "unit": "Unit"
     },
     "margin": {
       "shipment": "Shipment",
@@ -427,22 +430,29 @@
     "claimed": "Claimed",
     "sanctioned": "Sanctioned",
     "credited": "Credited",
-    "advised": "Advised",
-    "partly_utilised": "Partly drawn",
-    "fully_utilised": "Fully drawn",
     "expired": "Expired",
-    "eo_fulfilled": "Obligation met",
-    "redeemed": "Redeemed",
-    "lapsed": "Lapsed",
     "sea_fcl": "Sea, full container",
     "sea_lcl": "Sea, shared container",
     "air": "Air",
     "freight": "Freight",
     "purchase": "Purchase cost",
     "fx": "Exchange rate",
-    "duties": "Duties",
     "other": "Other",
-    "none": "No change"
+    "none": "No change",
+    "received": "Received",
+    "accepted": "Accepted",
+    "utilized": "Utilised",
+    "draft_received": "Draft received",
+    "under_review": "Under review",
+    "amendment_requested": "Amendment requested",
+    "cancelled": "Cancelled",
+    "application_draft": "Application draft",
+    "applied": "Applied to the bank",
+    "issued": "Issued",
+    "active": "Active",
+    "obligation_fulfilled": "Obligation fulfilled",
+    "closure_applied": "Closure applied",
+    "local": "Local charges"
   },
   "documents": {
     "commercial_invoice": "Commercial invoice",
@@ -462,7 +472,8 @@
   },
   "licenceTypes": {
     "advance_authorisation": "Advance Authorisation",
-    "epcg": "EPCG"
+    "epcg": "EPCG",
+    "eou_sez": "EOU / SEZ schemes"
   },
   "buckets": {
     "current": "Not due",
@@ -508,6 +519,8 @@
     "subtotal": "Subtotal",
     "other": "Other",
     "baseNote": "Base-currency figures at {source} rates of {date}",
+    "notes": "Notes on these figures",
+    "chartPartial": "Chart covers the first {count} rows. Narrow the filters to see all of them.",
     "missingRates": "No exchange rate for {currencies}. Those amounts are left out of base-currency totals.",
     "hiddenForRole": "Hidden for your role",
     "loadMore": "Show more rows",
@@ -520,7 +533,8 @@
     "notAvailable": {
       "forbidden": "This report needs a permission your role doesn't have.",
       "pack": "This report applies to {packs} only.",
-      "packTitle": "Not used in this workspace"
+      "packTitle": "Not used in this workspace",
+      "packNone": "This report isn't available for your workspace's country."
     },
     "openRecord": "Open {ref}",
     "days": "{count, plural, one {# day} other {# days}}",
@@ -597,6 +611,7 @@
     "inUseTitle": "This view is still in use",
     "menuLabel": "Saved views: {name}",
     "nameRequired": "Name the view",
+    "teamRestricted": "Team views can't include amount or cost columns",
     "saveHelp": "Keeps the filters, grouping, sort, columns and chart.",
     "saveTitle": "Save this view",
     "teamShort": "Team",
@@ -682,11 +697,24 @@
       "failed": "Failed"
     },
     "runs": "Recent sends",
+    "runsMore": "Show older sends",
+    "viewApproval": "View approval",
+    "runError": {
+      "creator_no_access": "The person who set this up can no longer open this report.",
+      "saved_view_unavailable": "The saved view was removed.",
+      "report_unavailable": "This report isn't available in the workspace any more.",
+      "too_many_rows": "The report has too many rows to send. Narrow it with a saved view.",
+      "target_not_supported": "This can't be sent on a schedule.",
+      "external_not_sent": "Sent to your team. Outside recipients were left out because their approval isn't current.",
+      "render_failed": "The file couldn't be made. It will try again next time.",
+      "unknown": "This send didn't complete."
+    },
     "trigger": {
       "schedule": "On schedule",
       "manual": "Sent by hand"
     },
     "sent": "Sent to {count, plural, one {# person} other {# people}}",
+    "skippedEmpty": "Nothing sent: the report has no rows.",
     "errors": {
       "nameRequired": "Name it",
       "nameTooLong": "Keep the name shorter",
@@ -745,7 +773,7 @@
       "7": "Sun"
     },
     "defaultView": "The report as it opens",
-    "editAndAsk": "Edit and ask again",
+    "editAndAsk": "Edit schedule",
     "help": "The report goes out as a file with the filters of the view you pick.",
     "insideOnly": "Only people in your workspace get it.",
     "listMeta": "Reports and dashboards emailed on a schedule",
@@ -768,8 +796,8 @@
     "rejected": "Schedule rejected",
     "rejectedBanner": "Rejected: {reason}",
     "removeRecipient": "Remove {name}",
-    "reopens": "You added an address outside the company. The schedule waits for an approval again before it sends.",
-    "restored": "Schedule restored. It's paused until you resume it.",
+    "reopens": "This change needs an approval again. The schedule waits for one before it sends.",
+    "restored": "Schedule restored.",
     "resumed": "Schedule resumed",
     "saveForApproval": "Save and ask for approval",
     "saved": "Report scheduled",
@@ -830,7 +858,9 @@
       "kindInvalid": "Choose a widget type",
       "measureInvalid": "Choose a number to show",
       "groupByInvalid": "This report can't be grouped that way",
-      "groupByRequired": "Choose what to chart by"
+      "groupByRequired": "Choose what to chart by",
+      "teamNotAllowed": "Only workspace admins can make dashboards for everyone.",
+      "defaultNotAllowed": "Only workspace admins can set the team's default dashboard."
     },
     "add": "Add widget",
     "addHelp": "Pick a report, what to show and how big.",
@@ -875,7 +905,11 @@
     "explain": "Explain with Purser",
     "explainQuestion": "Explain the {name} dashboard: what changed and what needs attention?",
     "byTitle": "{report} by {by}",
-    "moreRows": "{count, plural, one {# more row} other {# more rows}} in the report"
+    "moreRows": "{count, plural, one {# more row} other {# more rows}} in the report",
+    "widgetInvalid": "This widget has a problem. Change it or remove it, then save again.",
+    "staleTitle": "This dashboard changed",
+    "staleBody": "Someone saved a newer version. Reload to see it, then make your change again.",
+    "reload": "Reload"
   },
   "ai": {
     "ask": "Ask in words",
@@ -893,7 +927,11 @@
     "hide": "Hide",
     "hideEvidence": "Hide rows",
     "nothing": "Nothing stands out in these rows.",
-    "question": "Your question"
+    "question": "Your question",
+    "unsupported": "No report answers that question yet.",
+    "closest": "Closest report: {title}",
+    "tryInstead": "Other reports to try",
+    "dropped": "Not applied: {items}"
   },
   "chart": {
     "abovePlan": "Better than costed",
@@ -951,10 +989,13 @@
     "search": "Search the report"
   },
   "productCategories": {
-    "spices": "Spices",
     "food": "Food",
     "textiles": "Textiles",
     "chemicals": "Chemicals",
-    "engineering": "Engineering goods"
+    "engineering": "Engineering goods",
+    "agri": "Agricultural products",
+    "pharma": "Pharmaceuticals",
+    "ceramics": "Ceramics",
+    "electronics": "Electronics"
   }
 }

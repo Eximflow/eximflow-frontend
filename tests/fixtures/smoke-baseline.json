@@ -1,0 +1,10 @@
+{
+  "demo_owner": {
+    "/": ["GET /api/v1/me/nav-counts 404"],
+    "/ai/accuracy": ["GET /api/v1/ai/accuracy 404"],
+    "/calendar": ["GET /api/v1/calendar 404", "@error"],
+    "/shipments/[id]": ["GET /api/v1/shipments/{id}/trips 404"],
+    "/reports": ["GET /api/v1/dashboards 404", "GET /api/v1/reports 404"],
+    "/customs/[id]": ["@skipped"]
+  }
+}

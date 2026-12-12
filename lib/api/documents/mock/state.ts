@@ -7,6 +7,8 @@
  */
 import { etagFor, versionOf } from "@/lib/api/core/etag";
 import { mockError, mockNotFound } from "@/lib/api/core/mock";
+import { shipmentsDb } from "@/lib/api/shipments/mock/state";
+import { isShipmentId } from "@/lib/api/shipments/shipment-key";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { currentDemo } from "@/lib/auth/demo";
 import { mockAiFeatures } from "@/lib/api/me/mock";
@@ -14,12 +16,16 @@ import { ROLE_PERMISSIONS, type Permission } from "@/lib/permissions-map";
 import { evaluate, matrix, reconcile, similarity, type CheckFinding, type CheckSource, type CheckValue } from "../logic/consistency";
 import { dispatchMoveProblem, trackingUrl, validateAwb, canArchiveDispatch } from "../logic/courier";
 import { canArchive, canReviewFields, canDecideDiscrepancy, canEditData, canEditMetadata, canExtract, canFinalize, canReview, canRevise, statusAfterConfirm, statusAfterCorrect, aiMayOverwrite, type Guard, GENERATED_FIXED_FIELDS, validateRevisionReason } from "../logic/guards";
+import { REISSUE_NOT_SUPPORTED } from "../logic/staleness";
 import { allFields, calibrate, summarize, validateThreshold } from "../logic/fields";
 import { apply as applyOverrides, carried, changes as overrideChanges, diff as dataDiff, jsonEqual, OverrideError, pathLabel, valueAt } from "../logic/overrides";
 import { applyUpdate, isOverdue, refusedFields, settled, statusFromDocument, validateCreate, validateWaive } from "../logic/requirements";
 import { notFinal, renumber, validateItems } from "../logic/sets";
 import { composeSubject, FIELD_GROUP_ORDER } from "../logic/status";
-import { applyDefault, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
+import { isPackDocType } from "../logic/offered"; // new document types
+import { PACK_REFUSAL_TEXT, packRefusal } from "./pack"; // new document types
+import { mockHome } from "@/lib/api/setup/mock-kit"; // new document types
+import { TemplateError, applyDefault, availableLanguages, documentLocale, findKeyClash, pickTemplate, validateLetterhead, validateTemplate, variantFor } from "../logic/templates";
 import { mimeOf, validateFile, validateUploadMeta, UPLOAD_MAX_BYTES, UPLOAD_MIME_TYPES } from "../logic/upload";
 import type {
   ApprovalRead,
@@ -31,7 +37,7 @@ import type {
   CheckRunRequest,
   CheckWorkflow,
   ComposeDocType,
-  ConsistencyMatrix,
+  ConsistencyRead,
   CorrectionRequestCreate,
   CourierDispatch,
   CourierDispatchCreate,
@@ -50,7 +56,9 @@ import type {
   DocumentSet,
   DocumentSetCreate,
   DocumentSetItem,
+  DocumentSetReissue,
   DocumentSetSend,
+  DocumentSetSendResult,
   DocumentSetUpdate,
   DocumentTemplate,
   DocumentTemplateCreate,
@@ -81,10 +89,15 @@ import type {
   ThresholdSet,
   UploadDocumentInput,
 } from "../types";
+import { checkLayoutShape, layoutAndSource, layoutOrSource, mockLayoutSchema, renderLayout } from "./layout";
 import { BUILTIN_TEMPLATES, builtinSource, composeContext, documentHtml, sampleContext, templateView as templateViewOf } from "./compose";
+import { mockContacts } from "../records";
 import { documentId, newId, partyId, uid, USERS } from "./ids";
+import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
+import { opsOf } from "@/lib/api/shipment-ops/state";
+import { outOfDateDocumentIds, type StaleSource } from "../mock-out-of-date";
 import { generatedPages, receivedPages, slotBox } from "./pages";
-import { buildSeed, DAY_MS, extractionFor, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
+import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
 
 /* ---------------- state ---------------- */
@@ -95,6 +108,8 @@ interface State extends Seed {
   approvals: ApprovalRead[];
   brand: Brand;
   idem: Map<string, unknown>;
+  /** Contacts a set was sent to since the demo started (the first send to a new contact needs confirming). */
+  contacted: Set<string>;
   seq: number;
 }
 
@@ -103,7 +118,7 @@ let state = {} as State;
 
 function fresh(): State {
   const seed = buildSeed();
-  const s: State = { ...seed, discrepancies: [], checkRuns: [], approvals: [], brand: { logo: null, letterhead: null }, idem: new Map(), seq: 412 };
+  const s: State = { ...seed, discrepancies: [], checkRuns: [], approvals: [], brand: { logo: null, letterhead: null }, idem: new Map(), contacted: new Set(), seq: 412 };
   state = s;
   for (const row of s.gens) refreshFindings(row);
   for (const ship of SHIPMENTS) runCheck(ship.id, "scheduled");
@@ -475,6 +490,7 @@ export function uploadDocument(input: Omit<UploadDocumentInput, "file"> & { file
     const ship = input.shipment_id ? shipmentSpec(input.shipment_id) : undefined;
     if (input.shipment_id && !ship) throw mockError(422, "We couldn't find the shipment to link this document to.", { field: "shipment_id" });
     const doc: DocumentRead = {
+      signed: false,
       id,
       lineage_id: previous?.lineage_id ?? id,
       document_type_code: type,
@@ -816,6 +832,43 @@ interface Subject {
   kind: "shipment" | "sales_order" | "quotation" | "purchase_order";
 }
 
+/** A shipment by its documents id, its ref, or the id shipment-ops uses for the same shipment. */
+function specFor(idOrRef: string): ShipmentSpec | undefined {
+  return shipmentSpec(idOrRef) ?? (findShipmentContext(idOrRef) ? shipmentSpec(findShipmentContext(idOrRef)!.ref) : undefined);
+}
+
+/** The package numbers on a packing list and its pallet count, for LABELS (`generate_document` options). */
+function labelsPlan(req: GenerateRequest, subj: Subject): { count: number; perPage: number } {
+  const o = req.options;
+  const ctx = listShipmentContexts().find((c) => c.ref === subj.spec.ref);
+  const rows = ctx ? (opsOf(ctx.id).packing?.rows ?? []) : [];
+  if (!rows.length) throw mockError(409, "Save the packing list first.", { code: "no_packing_list" });
+  const numbers = new Set<number>();
+  for (const r of rows) for (let n = r.package_from; n <= r.package_to; n++) numbers.add(n);
+  const spec = (o?.package_range ?? "").trim();
+  let picked = numbers;
+  if (spec) {
+    const bad = () => mockError(422, "The package range isn't valid.", { code: "package_range_invalid" });
+    if (spec.length > 200) throw bad();
+    picked = new Set();
+    for (const part of spec.split(",")) {
+      const m = /^\s*(\d+)\s*(?:-\s*(\d+))?\s*$/.exec(part);
+      if (!m) throw bad();
+      const from = Number(m[1]);
+      const to = m[2] ? Number(m[2]) : from;
+      if (to < from) throw bad();
+      for (let n = from; n <= to; n++) {
+        if (!numbers.has(n)) throw bad();
+        picked.add(n);
+      }
+    }
+  }
+  const pallets = new Set(rows.filter((r) => r.pallet_no).map((r) => r.pallet_no));
+  const count = o?.per === "pallet" ? Math.max(pallets.size, 1) : picked.size;
+  if (count > 2000) throw mockError(422, "More than 2,000 labels.", { code: "labels_too_many" });
+  return { count, perPage: o?.page_size === "100x150mm" ? 1 : (o?.labels_per_page ?? 4) };
+}
+
 function resolveSubject(req: GenerateRequest): Subject {
   const given = (["shipment_id", "sales_order_id", "quotation_id", "purchase_order_id"] as const).filter((k) => req[k]);
   if (!given.length) throw mockError(422, "Choose the shipment or the sales order this document is for.", { code: "subject_required" });
@@ -824,7 +877,7 @@ function resolveSubject(req: GenerateRequest): Subject {
   const kind = given[0].replace("_id", "") as Subject["kind"];
   if (kind !== want) throw mockError(422, `A ${typeName(req.type).toLowerCase()} is drafted from its ${want.replace("_", " ")}.`, { code: "wrong_subject" });
   if (kind === "shipment") {
-    const spec = shipmentSpec(req.shipment_id!);
+    const spec = specFor(req.shipment_id!);
     if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
     return { spec, kind, shipment_id: spec.id, sales_order_id: spec.direction === "export" ? spec.sales_order_id : null, quotation_id: null, purchase_order_id: null };
   }
@@ -842,6 +895,27 @@ function resolveSubject(req: GenerateRequest): Subject {
   if (!po) throw mockError(404, "Purchase order not found.", undefined, "Not found");
   return { spec: { ...po.shipment, buyer: po.supplier, consignee: [po.shipment.seller.name, ...po.shipment.seller.address], notify: [] }, kind, shipment_id: null, sales_order_id: null, quotation_id: null, purchase_order_id: po.id };
 }
+
+// new document types
+const PACK_PURPOSES = ["bill_submission", "irm_realisation", "edpms_closure"];
+
+/** What the API refuses for the pack documents, in its order: country, purpose, then what the shipment lacks. */
+function checkPack(req: GenerateRequest, subj: Subject): void {
+  const type = req.type;
+  const purposes = type === "AD_LETTER" ? PACK_PURPOSES : [];
+  const home = mockHome().country;
+  const rows = BUILTIN_TEMPLATES.filter((b) => b.document_type_code === type);
+  if (rows.length && rows.every((b) => b.countries && !b.countries.includes(home))) throw mockError(422, "This document isn't offered for your country.", { code: "doc_type_not_offered", type, country: home });
+  if (req.purpose && type !== "AD_LETTER") throw mockError(422, `A ${typeName(type).toLowerCase()} takes no purpose.`, { code: "purpose_not_supported", type, purpose: req.purpose, purposes });
+  if (type === "AD_LETTER") {
+    if (!req.purpose) throw mockError(422, "Say what the letter is for.", { code: "purpose_required", type, purposes });
+    if (!PACK_PURPOSES.includes(req.purpose)) throw mockError(422, "This letter has no such purpose.", { code: "purpose_unknown", type, purpose: req.purpose, purposes });
+  }
+  if (!isPackDocType(type) || subj.kind !== "shipment") return;
+  const code = packRefusal(subj.spec, type, req.purpose);
+  if (code) throw mockError(409, PACK_REFUSAL_TEXT[code], { code });
+}
+// end new document types
 
 function currentGenFor(type: ComposeDocType, subj: Subject): GenRow | undefined {
   return state.gens.find((g) => {
@@ -878,7 +952,7 @@ function nextNumber(type: ComposeDocType, subj: Subject): string {
   }
   if (type === "SUPPLIER_PO") return PURCHASE_ORDERS.find((o) => o.id === subj.purchase_order_id)!.ref;
   state.seq += 1;
-  const series: Partial<Record<ComposeDocType, string>> = { CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
+  const series: Partial<Record<ComposeDocType, string>> = { LABELS: "LBL", CI: "INV", PL: "PL", SI: "SI", VGM: "VGM", COO: "COO", DGD: "DGD", INS: "INS", LC_COVER: "CVR", DRAFT: "BOE" };
   return `${series[type] ?? type}/${new Date().getFullYear()}/${String(state.seq).padStart(4, "0")}`;
 }
 
@@ -891,13 +965,15 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
   if (req.type === "SUPPLIER_PO" && !(permissions().includes("finance:read") || permissions().includes("trade:write"))) throw mockError(403, "Your role can't see what we pay suppliers.", { code: "costs_hidden" });
   return once(idempotencyKey, () => {
     const subj = resolveSubject(req);
+    checkPack(req, subj); // new document types
+    const labels = req.type === "LABELS" ? labelsPlan(req, subj) : null;
     const tpl = chooseTemplate(req, subj);
     const existing = currentGenFor(req.type, subj);
     const existingDoc = existing ? docOf(existing.gen.document_id) : undefined;
     if (existingDoc?.locked_at) enforce({ ok: false, reason: "locked" });
     const number = existing?.gen.doc_number ?? nextNumber(req.type, subj);
     const date = req.doc_date ?? now().slice(0, 10);
-    const base = composeContext(subj.spec, req.type, number, date);
+    const base = composeContext(subj.spec, req.type, number, date, undefined, req.purpose ?? undefined); // new document types: purpose
     let aiExplanation: string | null = null;
     let aiRun: string | null = null;
     if (req.ai_assist) {
@@ -911,6 +987,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
     const id = newId("document");
     const created = now();
     const doc: DocumentRead = {
+      signed: false,
       id,
       lineage_id: existingDoc?.lineage_id ?? id,
       document_type_code: req.type,
@@ -934,7 +1011,7 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
       issuer_name: subj.spec.seller.name,
       issuer_party_id: partyId(subj.spec.seller.key),
       has_text_layer: true,
-      page_count: 1 + Math.floor(subj.spec.lines.length / 3),
+      page_count: labels ? Math.max(1, Math.ceil(labels.count / labels.perPage)) : 1 + Math.floor(subj.spec.lines.length / 3),
       render_status: "ready",
       rendered_at: created,
       render_error: null,
@@ -982,6 +1059,9 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
       ai_run_id: aiRun,
       ai_explanation: aiExplanation,
       issued_at: null,
+      changed_fields: [],
+      out_of_date: false,
+      version: 1,
       created_at: created,
     };
     const row: GenRow = { gen, base, overrides: {}, data: structuredClone(base), history: [], source: tpl.source };
@@ -997,9 +1077,11 @@ export function generate(req: GenerateRequest, idempotencyKey?: string): Generat
 
 export function preview(req: GenerateRequest): string {
   const subj = resolveSubject(req);
+  if (req.type === "LABELS") labelsPlan(req, subj);
+  checkPack(req, subj); // new document types
   const tpl = chooseTemplate(req, subj);
   const existing = currentGenFor(req.type, subj);
-  const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10));
+  const ctx = composeContext(subj.spec, req.type, existing?.gen.doc_number ?? "—", req.doc_date ?? now().slice(0, 10), undefined, req.purpose ?? undefined); // new document types: purpose
   return documentHtml(tpl.source, ctx, { draft: true });
 }
 
@@ -1011,6 +1093,9 @@ export function listGenerated(f: GeneratedFilters, cursor?: string | null, limit
     .filter((g) => !f.quotation_id || g.quotation_id === f.quotation_id)
     .filter((g) => !f.purchase_order_id || g.purchase_order_id === f.purchase_order_id)
     .filter((g) => !f.type || g.document_type_code === f.type)
+    // #229 out-of-date start
+    .filter((g) => f.out_of_date === undefined || f.out_of_date === null || g.out_of_date === f.out_of_date)
+    // #229 out-of-date end
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
   return page(rows, cursor, limit);
 }
@@ -1150,6 +1235,27 @@ export function finalize(id: string): FinalizeResult {
   return { document: structuredClone(doc), generated_document: row ? structuredClone(row.gen) : null, closed_approval_ids: closed };
 }
 
+// --- #134 signing: signed version (begin) ---------------------------------------------------------------------
+/**
+ * The signed file of a finalised document is its next version (E08, `finalize_document` with `sign`): a new current
+ * document, locked and `signed: true`, that supersedes the finalised one. Called by the signing mock after
+ * `finalize`; a generated document's data goes with it so the new version opens like the old one.
+ */
+export function addSignedVersion(id: string): DocumentRead {
+  const doc = docOf(id);
+  const at = now();
+  const newDocId = newId("document");
+  const version = Math.max(...lineage(doc).map((v) => v.version)) + 1;
+  const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, signed: true, created_at: at, updated_at: at, row_version: 1, sha256: sha(newDocId) };
+  for (const v of lineage(doc)) if (v.is_current) touch(v, { is_current: false });
+  state.docs.push(next);
+  const row = genOfDoc(id);
+  if (row) state.gens.push({ ...structuredClone(row), gen: { ...structuredClone(row.gen), id: newId("generated"), document_id: newDocId, document_version: version } });
+  emit("document.signed", "document", newDocId, { supersedes_id: doc.id, document_type_code: doc.document_type_code, doc_number: doc.doc_number, shipment_id: doc.shipment_id });
+  return structuredClone(next);
+}
+// --- #134 signing: signed version (end) -----------------------------------------------------------------------
+
 export function revise(id: string, reason: string, idempotencyKey?: string): Revision {
   require("documents:write", "revise documents");
   return once(idempotencyKey, () => {
@@ -1180,6 +1286,48 @@ export function revise(id: string, reason: string, idempotencyKey?: string): Rev
     return { document: structuredClone(next), generated_document: structuredClone(gen), previous_document_id: id, dropped_overrides: dropped };
   });
 }
+
+// --- #229 out-of-date: reissue (begin) --------------------------------------------------------------------------
+/**
+ * `reissue_generated_document`: drafts the next version of an issued document from today's data (master data
+ * replaces the person's changes; their paths come back as `dropped_overrides`). Same lineage, proposed, with its own
+ * finalise approval; the old version stops being current.
+ */
+export function reissueGenerated(id: string, body: { doc_date?: string | null }, ifMatch: string | undefined, idempotencyKey?: string): { generated_document: GeneratedDocument; dropped_overrides: string[] } {
+  require("documents:write", "reissue documents");
+  return once(idempotencyKey, () => {
+    const old = genRow(id);
+    const doc = docOf(old.gen.document_id);
+    // as the backend: the document's state is checked before the precondition
+    if (old.gen.status === "superseded" || !doc.is_current) throw mockError(409, "A newer version of this document exists. Open the latest one.", { code: "document_superseded" });
+    if (old.gen.status !== "issued") throw mockError(409, "Only an issued document is reissued. Finalise this draft instead.", { code: "document_not_issued" });
+    if (REISSUE_NOT_SUPPORTED.has(old.gen.document_type_code)) throw mockError(422, "This document type can't be reissued.", { code: "reissue_not_supported" });
+    checkIfMatch(old.gen.version, ifMatch);
+    // as the backend: nothing changed since issue and nothing was edited by hand = nothing to reissue
+    if (!old.gen.out_of_date && Object.keys(old.overrides).length === 0) throw mockError(409, "Nothing has changed since this document was issued.", { code: "reissue_unchanged" });
+    const at = now();
+    const date = body.doc_date ?? at.slice(0, 10);
+    const spec = old.gen.shipment_id ? shipmentSpec(old.gen.shipment_id) : SALES_ORDERS.find((o) => o.id === old.gen.sales_order_id)?.shipment;
+    const base = spec ? composeContext(spec, old.gen.document_type_code, old.gen.doc_number, date) : structuredClone(old.base);
+    const dropped = Object.keys(old.overrides).sort();
+    const newDocId = newId("document");
+    const version = Math.max(...lineage(doc).map((v) => v.version)) + 1;
+    const next: DocumentRead = { ...structuredClone(doc), id: newDocId, version, supersedes_id: doc.id, is_current: true, locked_at: null, locked_by: null, status: "in_review", issued_on: null, revision_reason: null, created_at: at, created_by: actor(), updated_at: at, row_version: 1, sha256: sha(newDocId) };
+    touch(doc, { is_current: false });
+    state.docs.push(next);
+    // as the backend: the old row stays issued (and flagged); only its Document stops being current
+    const gen: GeneratedDocument = { ...structuredClone(old.gen), id: newId("generated"), document_id: newDocId, document_version: version, doc_date: date, status: "proposed", issued_at: null, findings: [], blocking_count: 0, approval_id: null, approval_status: null, created_at: at, ai_run_id: null, ai_explanation: null, out_of_date: false, changed_fields: [], staleness_checked_at: null, version: 1 };
+    const row: GenRow = { gen, base, overrides: {}, data: structuredClone(base), history: [], source: old.source };
+    state.gens.push(row);
+    refreshFindings(row);
+    const a = approval({ action: "finalize_document", label: "Finalize", summary: `Finalize ${typeName(gen.document_type_code)} ${gen.doc_number}`, subject_type: "document", subject_id: newDocId, payload: { document_id: newDocId }, reasoning: "A new version drafted from today's records." });
+    gen.approval_id = a.id;
+    gen.approval_status = "pending";
+    emit("document.reissued", "document", newDocId, { previous_document_id: doc.id, version, shipment_id: next.shipment_id });
+    return { generated_document: structuredClone(gen), dropped_overrides: dropped };
+  });
+}
+// --- #229 out-of-date: reissue (end) ----------------------------------------------------------------------------
 
 export function versions(id: string): DocumentVersion[] {
   const doc = docOf(id);
@@ -1360,11 +1508,21 @@ export function aiCheckShipment(shipmentId: string): CheckWorkflow {
   return structuredClone({ shipment_id: run.shipment_id, check_run: run, ai_reviews: reviews, corrections, ai_run_ids: [aiRun], cost_usd: (0.004 * Math.max(1, reviews.length)).toFixed(4) });
 }
 
-export function consistency(shipmentId: string): ConsistencyMatrix {
-  const spec = shipmentSpec(shipmentId);
+/** The shipment for a path id: an id, never a reference (the backend answers 422 for anything that isn't a UUID). The shipments demo's ids resolve through their reference. */
+function shipmentByPathId(id: string): ShipmentSpec | undefined {
+  const own = SHIPMENTS.find((s) => s.id === id);
+  if (own) return own;
+  const ref = shipmentsDb().shipments.get(id)?.row.ref;
+  if (ref) return shipmentSpec(ref);
+  if (!isShipmentId(id)) throw mockError(422, "The shipment id must be a UUID.", { field: "shipment_id" }, "Invalid request");
+  return undefined;
+}
+
+export function consistency(shipmentId: string): ConsistencyRead {
+  const spec = shipmentByPathId(shipmentId);
   if (!spec) throw mockError(404, "Shipment not found.", undefined, "Not found");
   const last = [...state.checkRuns].reverse().find((r) => r.shipment_id === spec.id);
-  return matrix(spec.id, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last?.id ?? null);
+  return matrix({ id: spec.id, ref: spec.ref }, CHECK_RULES, sourcesFor(spec), state.discrepancies.filter((d) => d.shipment_id === spec.id), last ? { id: last.id, at: last.finished_at ?? last.started_at } : null);
 }
 
 /* ---------------- required documents (DOC-12) ---------------- */
@@ -1456,6 +1614,9 @@ export function requirements(shipmentId: string): ShipmentRequirements {
       note: null,
       buyer_instructions: null,
       overdue: false,
+      requirement_kind: "document",
+      statement_documents: [],
+      holds_shipment: false,
     };
     const next = applyUpdate(base, edit as RequirementUpdate);
     next.overdue = isOverdue(next, at);
@@ -1567,7 +1728,8 @@ function checkSource(type: ComposeDocType, source: string, letterhead: readonly 
   const lh = validateLetterhead(letterhead);
   if (lh) throw mockError(422, lh === "too_many" ? "Use at most 6 letterhead lines." : "Letterhead lines must be at most 120 characters, with no blank lines in between.", { field: "letterhead_lines" });
   const sample = sampleContext(type, SHIPMENTS[0]);
-  const res = validateTemplate(type, source, { ...templateViewOf(sample), letterhead_lines: letterhead });
+  const view = templateViewOf(sample);
+  const res = validateTemplate(type, source, { ...view, letterhead: { ...view.letterhead, lines: [...letterhead] } });
   if (!res.ok) {
     const e = res.error!;
     if (e.code === "template_disagrees") throw mockError(422, `The template doesn't print these values exactly as in your records: ${e.fields.join(", ")}.`, { kind: "agreement", fields: e.fields });
@@ -1592,7 +1754,13 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     if (!body.name?.trim()) throw mockError(422, "Give the template a name.", { field: "name" });
-    checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
+    // #333: the request shape is checked before anything else (the backend validates the body first); a layout writes the source, both or neither is refused.
+    checkLayoutShape(body.layout);
+    if (body.layout != null && body.source != null) throw layoutAndSource();
+    if (body.layout == null && body.source == null) throw layoutOrSource();
+    const made = body.layout != null ? renderLayout(body.layout, body.locale ?? "en") : null;
+    const source = made?.source ?? body.source ?? "";
+    checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
     const t: DocumentTemplate = {
       id: newId("template"),
       document_type_code: body.document_type_code,
@@ -1604,7 +1772,10 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
       is_active: body.is_active ?? true,
       letterhead_lines: body.letterhead_lines ?? [],
       logo_document_id: body.logo_document_id ?? null,
-      source: body.source,
+      source,
+      layout: made?.layout ?? null,
+      layout_version: made ? 1 : null,
+      source_generated: !!made,
       version: 1,
       created_at: now(),
       updated_at: now(),
@@ -1620,10 +1791,20 @@ export function createTemplate(body: DocumentTemplateCreate, idempotencyKey?: st
 
 export function updateTemplate(id: string, body: DocumentTemplateUpdate, ifMatch?: string): DocumentTemplate {
   require("settings:manage", "change templates");
+  checkLayoutShape(body.layout);
   const t = templateOf(id);
   checkIfMatch(t.version, ifMatch);
-  if (body.source !== undefined || body.letterhead_lines !== undefined) checkSource(t.document_type_code, body.source ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
-  for (const [k, v] of Object.entries(body)) {
+  // #333: a layout writes the source; a hand-written source (or `layout: null`) drops the layout.
+  const changes: Record<string, unknown> = { ...body };
+  if (body.layout != null) {
+    if (body.source != null) throw layoutAndSource();
+    const made = renderLayout(body.layout, t.locale);
+    Object.assign(changes, { source: made.source, layout: made.layout, layout_version: 1, source_generated: true });
+  } else if (body.source != null || "layout" in body) {
+    Object.assign(changes, { layout: null, layout_version: null, source_generated: false });
+  }
+  if (changes.source != null || body.letterhead_lines !== undefined) checkSource(t.document_type_code, (changes.source as string | undefined) ?? t.source, body.letterhead_lines ?? t.letterhead_lines);
+  for (const [k, v] of Object.entries(changes)) {
     if (v === null && ["name", "source", "is_default", "is_active"].includes(k)) continue;
     if (v !== undefined) (t as unknown as Record<string, unknown>)[k] = v;
   }
@@ -1652,11 +1833,24 @@ export function restoreTemplate(id: string): DocumentTemplate {
   return structuredClone(t);
 }
 
+export const templateLayoutSchema = () => mockLayoutSchema();
+
 export function previewTemplate(body: TemplatePreviewRequest): string {
-  checkSource(body.document_type_code, body.source, body.letterhead_lines ?? []);
+  checkLayoutShape(body.layout);
+  if (body.layout != null && body.source != null) throw layoutAndSource();
+  if (body.layout == null && body.source == null) throw layoutOrSource();
+  const source = body.layout != null ? renderLayout(body.layout, body.locale ?? "en").source : (body.source ?? "");
+  checkSource(body.document_type_code, source, body.letterhead_lines ?? []);
   const ctx = sampleContext(body.document_type_code, SHIPMENTS[0]);
   (ctx.master as Record<string, Json>).letterhead_lines = body.letterhead_lines ?? [];
-  return documentHtml(body.source, ctx, { draft: true });
+  try {
+    return documentHtml(source, ctx, { draft: true });
+  } catch (e) {
+    // Valid Jinja the mock's small renderer cannot run (extends, macros, filters…): the real preview renders it, so
+    // the mock shows a placeholder instead of an error the backend would not give.
+    if (!(e instanceof TemplateError)) throw e;
+    return `<!doctype html><html><body><p style="font:13px system-ui;color:#55554f;padding:32px">Preview of this template needs the live service.</p></body></html>`;
+  }
 }
 
 export const getBrand = () => structuredClone(state.brand);
@@ -1686,15 +1880,27 @@ function variantOf(type: ComposeDocType, id: string): TemplateVariant {
 
 export const listVariants = (type: ComposeDocType) => structuredClone(state.variants.filter((v) => v.document_type_code === type && !v.archived_at).sort((a, b) => a.party_name.localeCompare(b.party_name)));
 
+/** Same checks as the backend: wording can't carry template syntax; the language must be one compose can print. */
+function checkVariantInput(type: ComposeDocType, body: { locale?: string | null; wording?: TemplateVariantUpdate["wording"] }) {
+  for (const text of Object.values(body.wording ?? {})) {
+    if (typeof text === "string" && (text.includes("{{") || text.includes("{%"))) throw mockError(422, "Remove {{ or {% from the wording.", { code: "variant_wording_invalid" });
+  }
+  if (body.locale) {
+    const available = availableLanguages(state.templates, BUILTIN_TEMPLATES, type);
+    if (!available.includes(body.locale.split("-")[0])) throw mockError(422, `Documents can't print in ${body.locale} yet.`, { code: "language_unavailable", available });
+  }
+}
+
 export function createVariant(type: ComposeDocType, body: TemplateVariantCreate, idempotencyKey?: string): TemplateVariant {
   require("settings:manage", "change templates");
   return once(idempotencyKey, () => {
     const party = Object.values(PARTIES).find((p) => partyId(p.key) === body.party_id);
-    if (!party) throw mockError(422, "Choose a buyer from your parties.", { field: "party_id" });
+    if (!party) throw mockError(422, "Choose a customer or consignee.", { code: "variant_party_invalid", field: "party_id" });
+    checkVariantInput(type, body);
     if (variantFor(state.variants, type, body.party_id)) throw mockError(409, `${party.name} already has a variant for this document.`, { code: "variant_exists" });
     if (body.template_id) {
       const t = templateOf(body.template_id);
-      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+      if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
     }
     const v: TemplateVariant = {
       id: newId("variant"),
@@ -1705,7 +1911,7 @@ export function createVariant(type: ComposeDocType, body: TemplateVariantCreate,
       locale: body.locale ?? party.language,
       template_id: body.template_id ?? null,
       options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI" || type === "PI", ...(body.options ?? {}) },
-      wording: body.wording ?? {},
+      wording: fullWording(body.wording ?? {}),
       notes: body.notes ?? null,
       version: 1,
       created_at: now(),
@@ -1722,14 +1928,17 @@ export function updateVariant(type: ComposeDocType, id: string, body: TemplateVa
   require("settings:manage", "change templates");
   const v = variantOf(type, id);
   checkIfMatch(v.version, ifMatch);
+  checkVariantInput(type, body);
   if (body.template_id) {
     const t = templateOf(body.template_id);
-    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { field: "template_id" });
+    if (t.document_type_code !== type) throw mockError(422, "Choose a template for the same document type.", { code: "variant_template_mismatch", field: "template_id" });
   }
-  if (body.locale !== undefined) v.locale = body.locale;
+  // null puts the language back to the buyer's own.
+  if (body.locale !== undefined) v.locale = body.locale ?? Object.values(PARTIES).find((p) => partyId(p.key) === v.party_id)?.language ?? "en";
   if (body.template_id !== undefined) v.template_id = body.template_id;
   if (body.options) v.options = { ...v.options, ...body.options };
-  if (body.wording) v.wording = { ...v.wording, ...body.wording };
+  // Only slots that are sent change; null clears one.
+  if (body.wording) v.wording = fullWording({ ...v.wording, ...Object.fromEntries(Object.entries(body.wording).filter(([, x]) => x !== undefined)) });
   if (body.notes !== undefined) v.notes = body.notes;
   v.version += 1;
   v.updated_at = now();
@@ -1762,7 +1971,7 @@ function itemsFrom(inputs: DocumentSetCreate["items"], shipmentId: string): Docu
   return renumber(
     inputs.map((it, i) => {
       const d = state.docs.find((x) => x.id === it.document_id)!;
-      return { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: i + 1, originals: it.originals ?? 1, copies: it.copies ?? 0, page_count: d.page_count, final: !!d.locked_at };
+      return { document_id: d.id, document_type_code: d.document_type_code, doc_number: d.doc_number, position: i + 1, originals: it.originals ?? 1, copies: it.copies ?? 0, page_count: d.page_count, final: !!d.locked_at, changed_fields: [], out_of_date: false };
     }),
   );
 }
@@ -1774,9 +1983,72 @@ export function listSets(shipmentId: string | null, cursor?: string | null, limi
 
 /** Item finality follows the documents (a document finalised after the set was saved counts as final). */
 function refreshSet(s: DocumentSet): DocumentSet {
-  s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at }));
+  // set reissue start: the flags come from itemFlags
+  s.items = s.items.map((i) => ({ ...i, final: !!state.docs.find((d) => d.id === i.document_id)?.locked_at, ...itemFlags(i) }));
+  // set reissue end
   return s;
 }
+
+// set reissue start
+/**
+ * Item flags, derived the backend way (repositories/document_set.py `staleness_flags`, BE #1045): on every read an item is
+ * out of date only when its generated document is issued, current and itself out of date, and `changed_fields` is the
+ * document's list then and [] otherwise. Uploaded documents (no generated row) are never out of date.
+ */
+function itemFlags(i: DocumentSetItem): { out_of_date: boolean; changed_fields: string[] } {
+  const row = genOfDoc(i.document_id);
+  const doc = state.docs.find((d) => d.id === i.document_id);
+  const out = !!row && row.gen.status === "issued" && !!row.gen.out_of_date && !!doc?.is_current;
+  return { out_of_date: out, changed_fields: out ? [...row!.gen.changed_fields] : [] };
+}
+
+/** What this mock knows for the send-time out-of-date rule (#551): its generated rows, current flags and merged set files. */
+export const documentsStaleSource: StaleSource = {
+  fact(id) {
+    const row = genOfDoc(id);
+    if (!row) return undefined;
+    return { status: row.gen.status, out_of_date: !!row.gen.out_of_date, is_current: !!state.docs.find((d) => d.id === id)?.is_current };
+  },
+  setItems(id) {
+    return state.sets.filter((s) => s.merged_document_id === id).flatMap((s) => s.items.map((i) => i.document_id));
+  },
+};
+
+/**
+ * `reissue_document_set`. Order here: set not found (404), If-Match missing (428) or stale (412), a set that can't change
+ * (409), nothing out of date (409 `nothing_out_of_date`), then each out-of-date item (its error names `document_id`).
+ * (The backend parses If-Match before the lookup, and has no awaiting_approval guard; the mock follows its own
+ * `updateSet` here.) All or nothing: every item is checked before any is redrafted. `unchanged` is [] (the backend
+ * lists out-of-date items whose redraft came out identical; the mock always produces a new version).
+ */
+export function reissueSet(id: string, ifMatch: string | undefined, idempotencyKey?: string): DocumentSetReissue {
+  require("documents:write", "reissue document sets");
+  return once(idempotencyKey, () => {
+    const s = refreshSet(setOf(id));
+    checkIfMatch(s.version, ifMatch);
+    if (s.archived_at) throw mockError(409, "This set is archived.", { code: "set_archived" });
+    if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
+    const due = s.items.filter((i) => i.out_of_date);
+    if (!due.length) throw mockError(409, "Nothing in this set is out of date.", { code: "nothing_out_of_date" });
+    for (const it of due) {
+      if (REISSUE_NOT_SUPPORTED.has(it.document_type_code)) throw mockError(422, "This document type can't be reissued.", { code: "reissue_not_supported", document_id: it.document_id }, "Validation failed");
+    }
+    const reissued: DocumentSetReissue["reissued"] = [];
+    const next = new Map<string, DocumentSetItem>();
+    for (const it of due) {
+      const old = genOfDoc(it.document_id)!;
+      const res = reissueGenerated(old.gen.id, {}, etagFor(old.gen.version));
+      const doc = docOf(res.generated_document.document_id);
+      reissued.push({ previous_document_id: it.document_id, document_id: doc.id, generated_document_id: res.generated_document.id });
+      next.set(it.document_id, { ...it, document_id: doc.id, doc_number: doc.doc_number, page_count: doc.page_count, final: false, out_of_date: false, changed_fields: [] });
+    }
+    s.items = s.items.map((i) => next.get(i.document_id) ?? i);
+    Object.assign(s, { status: "draft", merged_document_id: null, version: s.version + 1, updated_at: now() });
+    emit("document_set.reissued", "shipment", s.shipment_id, { document_set_id: s.id });
+    return { document_set: structuredClone(refreshSet(s)), reissued, unchanged: [] };
+  });
+}
+// set reissue end
 
 export const getSet = (id: string) => structuredClone(refreshSet(setOf(id)));
 
@@ -1808,20 +2080,27 @@ export function createSet(body: DocumentSetCreate, idempotencyKey?: string): Doc
     };
     state.sets.push(s);
     emit("document_set.created", "shipment", s.shipment_id, { document_set_id: s.id });
-    return structuredClone(s);
+    return structuredClone(refreshSet(s));
   });
 }
 
 export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string): DocumentSet {
   require("documents:write", "change document sets");
   const s = setOf(id);
-  if (s.archived_at) throw mockError(409, "This set is archived. Restore it to change it.", { code: "subject_archived" });
+  if (s.archived_at) throw mockError(409, "This set is archived. Restore it to change it.", { code: "set_archived" });
   checkIfMatch(s.version, ifMatch);
-  if (s.status === "awaiting_approval" || s.status === "sent") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
+  if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval. Make a new set to change it.", { code: "set_sent" });
+  // What the merged file shows: the name, purpose, LC and items. Changing any of them means merging again.
+  let coverChanged = false;
   if (body.items) {
     s.items = itemsFrom(body.items, s.shipment_id);
-    if (s.status === "merged") Object.assign(s, { status: "draft", merged_document_id: null, merged_at: null });
+    coverChanged = true;
   }
+  if (body.name !== undefined && body.name.trim() && body.name.trim() !== s.name) coverChanged = true;
+  if (body.purpose !== undefined && body.purpose !== s.purpose) coverChanged = true;
+  if (body.lc_id !== undefined && body.lc_id !== s.lc_id) coverChanged = true;
+  // `merged_at` keeps the last merge.
+  if (coverChanged && (s.status === "merged" || s.status === "sent")) Object.assign(s, { status: "draft", merged_document_id: null });
   if (body.name !== undefined) s.name = body.name.trim() || s.name;
   if (body.purpose !== undefined) s.purpose = body.purpose;
   if (body.lc_id !== undefined) s.lc_id = body.lc_id;
@@ -1833,15 +2112,16 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   s.version += 1;
   s.updated_at = now();
   emit("document_set.updated", "shipment", s.shipment_id, { document_set_id: s.id });
-  return structuredClone(s);
+  return structuredClone(refreshSet(s));
 }
 
-export function mergeSet(id: string): DocumentSet {
+export function mergeSet(id: string, ifMatch?: string): DocumentSet {
   require("documents:write", "merge document sets");
   const s = refreshSet(setOf(id));
-  if (s.archived_at) throw mockError(409, "This set is archived.", { code: "subject_archived" });
-  if (s.status !== "draft" && s.status !== "merged") throw mockError(409, "This set has been sent for approval.", { code: "set_sent" });
-  const pending = notFinal(s.items);
+  if (ifMatch) checkIfMatch(s.version, ifMatch);
+  if (s.archived_at) throw mockError(409, "This set is archived.", { code: "set_archived" });
+  if (s.status === "awaiting_approval") throw mockError(409, "This set has been sent for approval.", { code: "set_sent" });
+  const pending = s.purpose === "bank_presentation" ? notFinal(s.items) : [];
   if (pending.length) {
     const names = pending.map((pid) => {
       const d = state.docs.find((x) => x.id === pid)!;
@@ -1853,6 +2133,7 @@ export function mergeSet(id: string): DocumentSet {
   const mergedId = newId("document");
   const at = now();
   state.docs.push({
+    signed: false,
     id: mergedId,
     lineage_id: mergedId,
     document_type_code: "OTHER",
@@ -1894,12 +2175,20 @@ export function mergeSet(id: string): DocumentSet {
   return structuredClone(s);
 }
 
-export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: string): ProposalOutcome {
+export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: string): DocumentSetSendResult {
   require("documents:write", "send document sets");
   return once(idempotencyKey, () => {
     const s = setOf(id);
-    if (s.status !== "merged") throw mockError(409, "Merge the set into one PDF before sending it.", { code: "not_merged" });
+    if (body.channel === "portal") throw mockError(422, "Document sets can't be sent through portal yet.", { code: "channel_unavailable", field: "channel" }, "Validation failed");
+    if (s.status !== "merged" && s.status !== "sent") throw mockError(409, "Merge the set into one PDF before sending it.", { code: "not_merged" });
     if (!body.recipient_party_id) throw mockError(422, "Choose who receives the documents.", { field: "recipient_party_id" });
+    const contacts = mockContacts(body.recipient_party_id);
+    const newcomers = body.recipient_contact_ids.map((cid) => contacts.find((c) => c.id === cid)).filter((c): c is NonNullable<typeof c> => !!c && c.id === contacts[1]?.id && !state.contacted.has(c.id));
+    if (newcomers.length && !body.confirm_first_contact) {
+      throw mockError(409, `This is the first message to ${newcomers.map((c) => c.name).join(", ")}. Confirm that you want to write to them.`, { code: "first_contact_unconfirmed", contacts: newcomers.map((c) => ({ id: c.id, name: c.name })) });
+    }
+    for (const cid of body.recipient_contact_ids) state.contacted.add(cid);
+    const staleIds = outOfDateDocumentIds(s.merged_document_id ? [s.merged_document_id] : [], documentsStaleSource);
     const a = approval({
       action: "send_document",
       label: "Send documents",
@@ -1909,13 +2198,42 @@ export function sendSet(id: string, body: DocumentSetSend, idempotencyKey?: stri
       party_id: body.recipient_party_id,
       party_name: s.recipient_name,
       contacts: body.recipient_contact_ids,
-      payload: { document_set_id: s.id, document_id: s.merged_document_id, channel: body.channel ?? "email", note: body.note ?? null },
+      payload: { document_set_id: s.id, document_id: s.merged_document_id, channel: body.channel ?? "email", note: body.note ?? null, out_of_date_document_ids: staleIds },
       reasoning: "You asked to send this set. Nothing leaves until you approve.",
       first_contact: !Object.values(PARTIES).some((p) => partyId(p.key) === body.recipient_party_id),
     });
-    Object.assign(s, { status: "awaiting_approval", approval_id: a.id, version: s.version + 1, updated_at: now() });
+    // Kept as the existing mock tests read it (the backend answers `sent`: a person's send is the approval).
+    Object.assign(s, { status: "awaiting_approval", approval_id: a.id, recipient_party_id: body.recipient_party_id, version: s.version + 1, updated_at: now() });
     emit("document_set.sent_for_approval", "shipment", s.shipment_id, { document_set_id: s.id, approval_id: a.id });
-    return proposal(a);
+    const at = now();
+    const message: DocumentSetSendResult = {
+      id: newId("message"),
+      subject_type: "shipment",
+      subject_id: s.shipment_id,
+      channel: body.channel === "whatsapp" ? "whatsapp" : "email",
+      party_id: body.recipient_party_id,
+      party_name: s.recipient_name,
+      contacts: body.recipient_contact_ids.map((cid) => ({ id: cid, name: contacts.find((c) => c.id === cid)?.name ?? null })),
+      subject: s.name,
+      body: body.note ?? "",
+      attachments: s.merged_document_id ? [{ document_id: s.merged_document_id, document_type_code: "OTHER", filename: null, out_of_date: staleIds.includes(s.merged_document_id) }] : [],
+      template_id: null,
+      whatsapp_template_name: null,
+      thread_id: null,
+      // As the backend answers: queued, with a short window to undo.
+      status: "queued",
+      status_label: "Queued",
+      send_at: null,
+      undo_until: new Date(Date.parse(at) + 30_000).toISOString(),
+      sent_at: null,
+      error: null,
+      approval_id: a.id,
+      outbox_item_id: newId("outbox"),
+      sent_by: actor(),
+      created_at: at,
+    };
+    // The approval outcome rides along (`route`, `approval`) for the tests that read the mock's approval.
+    return { ...proposal(a), ...message };
   });
 }
 
@@ -1958,6 +2276,7 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
     const spec = shipmentSpec(body.shipment_id);
     if (!spec) throw mockError(422, "Choose the shipment.", { field: "shipment_id" });
     awbError(body.courier, body.awb);
+    if (body.courier === "other" && !body.courier_name?.trim()) throw mockError(422, "Give the courier's name.", { code: "courier_name_required", field: "courier_name" }, "Validation failed");
     if (!body.recipient_name?.trim()) throw mockError(422, "Who receives the documents?", { field: "recipient_name" });
     if (body.document_set_id) setOf(body.document_set_id);
     const awb = body.awb.replace(/[\s-]/g, "").toUpperCase();
@@ -1972,7 +2291,7 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
       recipient_party_id: body.recipient_party_id ?? null,
       recipient_name: body.recipient_name.trim(),
       recipient_country: body.recipient_country,
-      contents: body.contents,
+      contents: body.contents.map((c) => ({ document_id: c.document_id ?? null, label: c.label, originals: c.originals ?? 1, copies: c.copies ?? 0 })),
       status: "prepared",
       sent_at: null,
       delivered_at: null,
@@ -1992,12 +2311,13 @@ export function createDispatch(body: CourierDispatchCreate, idempotencyKey?: str
 export function updateDispatch(id: string, body: CourierDispatchUpdate, ifMatch?: string): CourierDispatch {
   require("documents:write", "change courier dispatches");
   const d = dispatchOf(id);
-  if (d.archived_at) throw mockError(409, "This dispatch is archived.", { code: "subject_archived" });
+  if (d.archived_at) throw mockError(409, "This dispatch is archived.", { code: "dispatch_archived" });
   checkIfMatch(d.version, ifMatch);
   if (body.status && body.status !== d.status) {
     const sent_at = body.sent_at ?? (body.status === "sent" ? now() : undefined);
     const p = dispatchMoveProblem(d, body.status, { sent_at, delivered_at: body.delivered_at });
-    if (p) throw mockError(409, p === "illegal_move" ? `A dispatch that is ${d.status} can't become ${body.status}.` : "Those dates don't fit: sent before delivered, neither in the future.", { code: p });
+    if (p === "illegal_move") throw mockError(409, `A dispatch that is ${d.status} can't become ${body.status}.`, { code: p, current: d.status, target: body.status });
+    if (p) throw mockError(422, "Those dates don't fit: sent before delivered, neither in the future.", { code: "dispatch_dates_invalid" }, "Validation failed");
     if (body.status === "sent") d.sent_at = sent_at!;
     if (body.status === "delivered") d.delivered_at = body.delivered_at ?? now();
     d.status = body.status;

@@ -82,11 +82,11 @@ export function budgetState(c: Pick<DeskCase, "spent_usd_month" | "budget_usd_mo
 export type WakeRefusal = "desk_off" | "paused" | "closed" | "turn_cap";
 
 /** Why "Run now" (wake) is unavailable; null when it can run. Shadow mode can still run (dry run). */
-export function wakeRefusal(c: Pick<DeskCase, "status" | "turns_today">, deskMode: FeatureMode): WakeRefusal | null {
+export function wakeRefusal(c: Pick<DeskCase, "status" | "turns_today" | "turns_per_day">, deskMode: FeatureMode): WakeRefusal | null {
   if (deskMode === "off") return "desk_off";
   if (c.status === "closed") return "closed";
   if (c.status === "paused") return "paused";
-  if (c.turns_today >= TURNS_PER_DAY) return "turn_cap";
+  if (c.turns_today >= (c.turns_per_day ?? TURNS_PER_DAY)) return "turn_cap";
   return null;
 }
 

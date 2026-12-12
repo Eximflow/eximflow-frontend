@@ -1,8 +1,8 @@
 import { compareMoney } from "@/lib/api/payments/money";
 import { roleInfo, type ApprovalKind, type ApprovalLimit, type RoleKey } from "@/lib/api/settings/types";
-import type { SessionUser } from "@/lib/auth/session";
 import { addDays, dayKey, weekStart } from "@/lib/dates";
 import { formatMoney } from "@/lib/format";
+import type { Role } from "@/lib/auth/demo";
 import type { Approval, ApprovalFilter, RiskFlag } from "./types";
 
 /** Backend brief §10: never automatic, whatever the policy. Order = which reason wins when several apply. */
@@ -19,7 +19,7 @@ export type Eligibility = { allowed: true } | { allowed: false; reason: string }
  * Can this person turn on "Allow this from now on" for this approval?
  * Requires owner/admin and an action outside the never-automatic list.
  */
-export function autonomyEligibility(a: Pick<Approval, "risk_flags" | "action_type">, role: SessionUser["role"]): Eligibility {
+export function autonomyEligibility(a: Pick<Approval, "risk_flags" | "action_type">, role: Role | RoleKey): Eligibility {
   const flags = new Set<RiskFlag>(a.risk_flags);
   if (a.action_type === "payment_reminder" || a.action_type === "book_freight") flags.add("money");
   if (a.action_type === "government_filing") flags.add("government_filing");

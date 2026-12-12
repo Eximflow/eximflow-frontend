@@ -1,0 +1,497 @@
+{
+  "title": "{name} einrichten",
+  "subtitle": "Etwa 15 Minuten",
+  "finishLater": "Später fertigstellen",
+  "stepsLabel": "Einrichtungsschritte",
+  "stepOf": "Schritt {n} von {total}",
+  "percent": "{pct} % erledigt",
+  "optional": "Optional",
+  "required": "Für Dokumente erforderlich",
+  "lastStep": "Alles bereit",
+  "help": "Alles hier lässt sich später in den Einstellungen ändern.",
+  "loading": "Wird geladen",
+  "back": "Zurück",
+  "skip": "Vorerst überspringen",
+  "continue": "Weiter",
+  "cancel": "Abbrechen",
+  "stepDone": "Fertig",
+  "status": {
+    "done": "Erledigt",
+    "skipped": "Übersprungen",
+    "todo": "Offen"
+  },
+  "finishStep": "Das abschließen",
+  "checklistTitle": "Sobald Sie drin sind",
+  "requiredLeft": "Firmendaten und ein Bankkonto werden benötigt, bevor Sie Dokumente ausstellen können.",
+  "open": "Meinen Arbeitsbereich öffnen",
+  "steps": {
+    "company": {
+      "short": "Firmendaten",
+      "title": "Ihr Unternehmen",
+      "body": "Die Angaben, die jedes Dokument druckt: Firmenname, Anschrift, die Kennungen, die Ihr Land verlangt, sowie wie Geld und Zeit gezählt werden.",
+      "needed": "Speichern Sie zuerst Ihre Firmendaten."
+    },
+    "bank": {
+      "short": "Bankkonto",
+      "title": "Wohin Käufer Sie bezahlen",
+      "body": "Das Konto, das auf Proforma-Rechnungen und Rechnungen steht. Fügen Sie eines pro Währung hinzu, in der Sie bezahlt werden.",
+      "needed": "Fügen Sie zuerst ein Bankkonto hinzu."
+    },
+    "team": {
+      "short": "Team",
+      "title": "Laden Sie Ihr Team ein",
+      "body": "Jede Person erhält eine Rolle, die bestimmt, was sie sehen und freigeben kann. Das können Sie auch später tun.",
+      "needed": ""
+    },
+    "import": {
+      "short": "Daten importieren",
+      "title": "Bringen Sie Ihre Geschäftspartner und Produkte ein",
+      "body": "Laden Sie die Tabellen hoch, die Sie bereits führen. Die Spalten werden für Sie zugeordnet; bestätigen Sie, bevor etwas angelegt wird.",
+      "needed": ""
+    },
+    "connect": {
+      "short": "E-Mail und WhatsApp",
+      "title": "Verbinden Sie die Orte, an denen Sendungen laufen",
+      "body": "Verbinden Sie Ihr Postfach und WhatsApp, damit Nachrichten beim richtigen Handelsvorgang landen. Ohne Ihre Freigabe wird nichts gesendet.",
+      "needed": ""
+    },
+    "lanes": {
+      "short": "Handelsrouten",
+      "title": "Was Sie versenden und wohin",
+      "body": "Ihre wichtigsten Produkte und Ziele bestimmen, welche Dokumente jede Sendung braucht und welche Länderpakete aktiv werden.",
+      "needed": ""
+    },
+    "ready": {
+      "short": "Bereit",
+      "title": "Sie sind bereit",
+      "body": "Hier ist, was eingerichtet ist. Alles Übersprungene können Sie unter Einstellungen fertigstellen.",
+      "needed": ""
+    },
+    "registrations": {
+      "short": "Registrierungen"
+    }
+  },
+  "company": {
+    "title": "Firmendaten",
+    "legalName": "Firmenname laut Handelsregister",
+    "legalNameHelp": "Genau so wie eingetragen; wird auf Dokumenten gedruckt.",
+    "name": "Name, unter dem Sie bekannt sind",
+    "tradeName": "Handelsname",
+    "howYouTrade": "Ihre Handelsart",
+    "roles": {
+      "exporter": "Exporteur",
+      "importer": "Importeur",
+      "trader": "Handelsunternehmen"
+    },
+    "address": "Firmenanschrift",
+    "country": "Land",
+    "line1": "Straße und Hausnummer",
+    "city": "Ort",
+    "postalCode": "Postleitzahl",
+    "moneyTime": "Geld und Zeit",
+    "baseCurrency": "Basiswährung",
+    "fyStart": "Geschäftsjahr beginnt im",
+    "timezone": "Zeitzone",
+    "badZone": "Wählen Sie eine Zeitzone aus der Liste.",
+    "save": "Firmendaten speichern",
+    "saved": "Firmendaten gespeichert",
+    "noPermission": "Inhaber und Administratoren pflegen die Firmendaten. Sie können sich das ansehen und weitermachen, wenn sie fertig sind.",
+    "preview": "So wird es gedruckt",
+    "previewDoc": "Proforma-Rechnung",
+    "previewFy": "Geschäftsjahr {fy} · Beträge in {currency}",
+    "registrations": "Registrierungen",
+    "registrationsMeta": "Was das Paket {country} verlangt. Nummern werden während der Eingabe geprüft.",
+    "saveRegistrations": "Registrierungen speichern"
+  },
+  "bank": {
+    "added": "{count, plural, one {# Konto hinzugefügt} other {# Konten hinzugefügt}}",
+    "default": "Standard",
+    "another": "Weitere Währung hinzufügen",
+    "formTitle": "Bankkonto",
+    "formMeta": "Das erste Konto in einer Währung wird automatisch ihr Standardkonto.",
+    "save": "Bankkonto hinzufügen",
+    "saved": "Bankkonto hinzugefügt",
+    "noPermission": "Finanzen oder der Inhaber fügen Bankkonten hinzu. Teilen Sie diesen Schritt mit ihnen: Sie können über ihr Menü „Arbeitsbereich einrichten“ öffnen."
+  },
+  "team": {
+    "invite": "Personen einladen",
+    "inviteMeta": "Adressen einfügen; für jede eine Rolle wählen.",
+    "already": "{count, plural, one {# Person} other {# Personen}} bisher",
+    "invited": "Eingeladen",
+    "noPermission": "Inhaber und Administratoren laden Personen ein."
+  },
+  "import": {
+    "kinds": {
+      "parties": "Geschäftspartner",
+      "products": "Produkte",
+      "contacts": "Kontakte"
+    },
+    "kindHelp": {
+      "parties": "Käufer, Lieferanten, Spediteure und Banken.",
+      "products": "Artikel mit HS-Codes, Einheiten und Ursprung.",
+      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon."
+    },
+    "start": "Import starten",
+    "planned": "Demnächst: {list}.",
+    "help": "Brauchen Sie Hilfe? Unser Team kann Ihre Daten für Sie importieren.",
+    "done": "Bisher importiert",
+    "plannedKinds": {
+      "price_lists": "Preislisten",
+      "open_orders": "offene Aufträge",
+      "open_shipments": "offene Sendungen",
+      "open_invoices": "offene Rechnungen",
+      "open_realisation_entries": "offene Erlösrealisierungen",
+      "open_lcs": "offene Akkreditive"
+    }
+  },
+  "connect": {
+    "note": "Jede Person kann ihr eigenes Postfach später unter Einstellungen verbinden. Verwenden Sie Tally?",
+    "tally": "Tally-Bridge einrichten",
+    "noPermission": "Inhaber und Administratoren verbinden Dienste."
+  },
+  "lanes": {
+    "suggested": "Von KI vorgeschlagen",
+    "suggestedBody": "Aus den importierten Sendungen. Ändern Sie alles, was falsch ist.",
+    "product": "Produkt",
+    "hs": "HS-Kapitel",
+    "destination": "Zielort",
+    "incoterm": "Incoterm",
+    "mode": "Transportart",
+    "remove": "Handelsroute {n} entfernen",
+    "add": "Handelsroute hinzufügen",
+    "save": "Handelsrouten speichern",
+    "saveWithPacks": "{count, plural, one {Handelsrouten speichern und # Länderpaket aktivieren} other {Handelsrouten speichern und # Länderpakete aktivieren}}",
+    "saved": "{count, plural, =0 {Handelsrouten gespeichert} one {Handelsrouten gespeichert; # Länderpaket aktiv} other {Handelsrouten gespeichert; # Länderpakete aktiv}}",
+    "packs": "Diese Handelsrouten benötigen folgende Länderpakete:",
+    "categories": {
+      "chemicals": "Chemie",
+      "pharma": "Pharma",
+      "textiles": "Textilien",
+      "agri": "Agrar",
+      "food": "Lebensmittel",
+      "engineering": "Maschinenbau",
+      "ceramics": "Keramik",
+      "electronics": "Elektronik",
+      "other": "Sonstiges"
+    },
+    "modes": {
+      "sea": "See",
+      "air": "Luft",
+      "road": "Straße",
+      "rail": "Schiene"
+    },
+    "stages": {
+      "planning": "Planung",
+      "booking": "Buchung",
+      "docs": "Dokumente",
+      "customs": "Zoll",
+      "at_sea": "Auf See",
+      "arrived": "Angekommen",
+      "payment": "Zahlung"
+    },
+    "errors": {
+      "hs": "2 bis 8 Ziffern.",
+      "destination": "Wählen Sie das Ziel."
+    },
+    "previewTitle": "Dokumente, die diese Handelsroute benötigt",
+    "previewMeta": "{from} nach {to}",
+    "previewEmpty": "Wählen Sie ein Ziel",
+    "pickDestination": "Wählen Sie ein Ziel, um die Dokumente zu sehen.",
+    "previewFoot": "{count, plural, one {# Dokument} other {# Dokumente}} aus {packs}",
+    "apply": "Regeln für diese Handelsrouten aktivieren",
+    "applyWithPacks": "{count, plural, one {Regeln installieren und # Länderpaket aktivieren} other {Regeln installieren und # Länderpakete aktivieren}}",
+    "applied": "{count, plural, =0 {Regeln installiert} one {Regeln installiert; # Länderpaket aktiv} other {Regeln installiert; # Länderpakete aktiv}}",
+    "guide": "Diese Handelsrouten dienen als Orientierung: Sie zeigen die Dokumente, die jede benötigt. Sie werden noch nicht gespeichert. Die Regeln und Länderpakete, die sie aktivieren, schon."
+  },
+  "checklist": {
+    "title": "Erste Schritte",
+    "progress": "{done} von {total} erledigt",
+    "dismiss": "Checkliste ausblenden",
+    "resume": "Einrichtung abschließen",
+    "first_quote": "Senden Sie Ihr erstes Angebot",
+    "first_shipment": "Öffnen Sie Ihre erste Sendung",
+    "first_document": "Erstellen Sie Ihr erstes Dokument",
+    "invite_team": "Laden Sie Ihr Team ein",
+    "showAgain": "Checkliste „Erste Schritte“ auf der Startseite anzeigen",
+    "restored": "Die Checkliste ist wieder auf der Startseite."
+  },
+  "requiredCompany": "Ihre Firmendaten werden benötigt, bevor Sie Dokumente ausstellen können.",
+  "missing": {
+    "company": {
+      "legal_name": "Tragen Sie den Firmennamen laut Handelsregister ein.",
+      "address": "Tragen Sie die eingetragene Anschrift ein.",
+      "country": "Wählen Sie das Land des Unternehmens.",
+      "currency": "Wählen Sie die Basiswährung."
+    },
+    "registrations": "Tragen Sie mindestens eine Registrierung ein (Steuer-ID, Ausfuhrlizenz …).",
+    "bank": "Tragen Sie das Bankkonto ein, auf das Käufer zahlen.",
+    "team": "Laden Sie eine Kollegin oder einen Kollegen ein.",
+    "data_import": "Importieren oder erfassen Sie Ihre Geschäftspartner und Produkte.",
+    "channels": "Verbinden Sie ein E-Mail- oder WhatsApp-Konto.",
+    "trade_lanes": "Installieren Sie die Dokumentenregeln für Ihre Handelsrouten."
+  },
+  "onboardingImport": {
+    "title": "Daten übernehmen",
+    "entry": {
+      "title": "Alte Dokumente übernehmen",
+      "body": "Laden Sie alte Rechnungen, Packlisten, Excel-Listen oder einen Tally-Export hoch. Wir schlagen Ihre Kunden, Lieferanten und Produkte zur Prüfung vor.",
+      "open": "Starten"
+    },
+    "list": {
+      "intro": "Laden Sie Ihre alten Dokumente hoch und prüfen Sie, was wir gefunden haben, bevor etwas angelegt wird.",
+      "start": "Import starten",
+      "heading": "Ihre Importe",
+      "emptyTitle": "Noch keine Importe",
+      "emptyBody": "Laden Sie Ihre alten Rechnungen, Listen oder einen Tally-Export hoch, und wir schlagen Ihre Kunden, Lieferanten und Produkte vor",
+      "untitled": "Import vom {date}",
+      "filesRead": "{read} von {total} Dateien gelesen",
+      "toReview": "{count} zu prüfen",
+      "created": "Gestartet {when}",
+      "more": "Mehr anzeigen"
+    },
+    "status": {
+      "reading": "Dateien werden gelesen",
+      "open": "Offen",
+      "closed": "Abgeschlossen"
+    },
+    "noAccess": {
+      "title": "Kein Zugriff auf Importe",
+      "body": "Fragen Sie jemanden, der Stammdaten bearbeiten darf"
+    },
+    "tabs": {
+      "label": "Bereiche des Imports",
+      "files": "Dateien",
+      "review": "Prüfen"
+    },
+    "batch": {
+      "done": "Alle Importe",
+      "finish": "Diesen Import abschließen",
+      "finished": "Abgeschlossen",
+      "finishedNote": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
+      "finishWait": "Sie können abschließen, wenn das Lesen beendet ist.",
+      "closeReading": "Einige Dateien werden noch gelesen. Schließen Sie diesen Import ab, wenn das Lesen beendet ist.",
+      "closeChanged": "Dieser Import wurde geändert, nachdem Sie ihn geöffnet haben. Wir haben die neueste Version geladen; versuchen Sie es erneut.",
+      "notFoundTitle": "Diesen Import gibt es nicht",
+      "notFoundBody": "Er wurde möglicherweise entfernt, oder der Link ist falsch."
+    },
+    "ai": {
+      "off": "Das Lesen von PDFs und Scans ist vorerst aus. Tabellen und Tally-Exporte funktionieren weiterhin; PDFs werden zum manuellen Erfassen aufgelistet.",
+      "reason": {
+        "ai_off_for_deployment": "Das Lesen per KI ist für EximFlow noch nicht eingeschaltet.",
+        "feature_off_for_deployment": "Das Lesen alter Dokumente ist für EximFlow noch nicht eingeschaltet.",
+        "ai_off_for_workspace": "KI ist für Ihren Arbeitsbereich aus.",
+        "feature_off_for_workspace": "Das Lesen alter Dokumente ist für Ihren Arbeitsbereich aus.",
+        "allowance_exhausted": "Das KI-Lesekontingent ist aufgebraucht."
+      }
+    },
+    "upload": {
+      "title": "Ziehen Sie Ihre alten Dateien hierher oder wählen Sie Dateien aus",
+      "hint": "PDF, Bilder, Excel, CSV oder ein Tally-XML-Export. Bis zu 200 Dateien pro Import.",
+      "progress": "{sent} von {total} Dateien werden hochgeladen",
+      "added": "{count, plural, one {# Datei hinzugefügt} other {# Dateien hinzugefügt}}",
+      "skipped": "{name} wurde nicht hinzugefügt: {reason}",
+      "notSent": "{count, plural, one {# Datei wurde nicht hochgeladen.} other {# Dateien wurden nicht hochgeladen.}}",
+      "error": {
+        "onboarding_import_too_many_files": "Ein Import nimmt höchstens {limit} Dateien auf.",
+        "onboarding_import_closed": "Dieser Import ist abgeschlossen. Starten Sie einen neuen, um weitere Dateien hinzuzufügen.",
+        "no_files": "Wählen Sie mindestens eine Datei zum Hochladen aus.",
+        "onboarding_import_too_many_files_in_request": "Laden Sie höchstens {limit} Dateien auf einmal hoch."
+      }
+    },
+    "files": {
+      "heading": "Dateien",
+      "emptyTitle": "Noch keine Dateien",
+      "emptyBody": "Legen Sie oben Ihre alten Dokumente ab, dann beginnen wir mit dem Lesen.",
+      "pages": "{count, plural, one {# Seite} other {# Seiten}}"
+    },
+    "file": {
+      "status": {
+        "queued": "In Warteschlange",
+        "reading": "Wird gelesen …",
+        "read": "Gelesen",
+        "readCount": "Gelesen · {count, plural, one {# Datensatz} other {# Datensätze}}",
+        "needs_manual": "Manuell erfassen",
+        "failed": "Fehlgeschlagen"
+      },
+      "needsManualHint": "Erfassen Sie diese manuell oder laden Sie eine Tabelle hoch.",
+      "mapColumns": "Spalten zuordnen",
+      "openWizard": "Import-Assistent öffnen",
+      "open": "Datei öffnen",
+      "notKept": "Diese Datei wurde nicht aufbewahrt",
+      "openNamed": "Datei {name} öffnen",
+      "mapColumnsNamed": "Spalten von {name} zuordnen",
+      "openWizardNamed": "Import-Assistent für {name} öffnen"
+    },
+    "reason": {
+      "ai_off": "Das Lesen von PDFs ist aus – bitte manuell erfassen",
+      "budget_reached": "Das Lesekontingent für diesen Import ist aufgebraucht; erfassen Sie den Rest manuell oder starten Sie einen neuen Import",
+      "no_text": "In dieser Datei wurde kein Text gefunden",
+      "render_failed": "Diese Datei konnte zum Lesen nicht geöffnet werden",
+      "too_large": "Diese Datei ist zu groß zum Lesen",
+      "too_many_pages": "Diese Datei hat zu viele Seiten zum Lesen",
+      "unsupported_type": "Dieser Dateityp kann nicht gelesen werden. Laden Sie PDF, Bilder, Excel, CSV oder einen Tally-XML-Export hoch.",
+      "virus_found": "Diese Datei wurde von der Virenprüfung blockiert und nicht aufbewahrt",
+      "empty": "Diese Datei ist leer",
+      "spreadsheet_kind_unclear": "Wir konnten nicht erkennen, was diese Tabelle auflistet. Öffnen Sie den Import-Assistenten und wählen Sie es aus.",
+      "spreadsheet_unreadable": "Diese Tabelle konnte nicht gelesen werden",
+      "tally_unreadable": "Dieser Tally-Export konnte nicht gelesen werden",
+      "read_failed": "Das Lesen dieser Datei ist fehlgeschlagen. Laden Sie sie erneut hoch.",
+      "not_supported_yet": "Dieser Dateityp kann noch nicht gelesen werden",
+      "unknown": "Diese Datei konnte nicht gelesen werden"
+    },
+    "review": {
+      "reading": "Neue Datensätze erscheinen hier, sobald jede Datei gelesen ist.",
+      "line": "{kind} {count} zu prüfen",
+      "kind": {
+        "party": "Geschäftspartner",
+        "product": "Produkte",
+        "company_registration": "Registrierungen",
+        "company_bank_account": "Bankkonten",
+        "numbering_series": "Nummernkreise"
+      },
+      "filter": {
+        "label": "Filter",
+        "status": "Status",
+        "errors": "Mit Fehlern",
+        "duplicates": "Mögliche Duplikate"
+      },
+      "status": {
+        "proposed": "Zu prüfen",
+        "all": "Alle",
+        "created": "Angelegt",
+        "linked": "Verknüpft",
+        "rejected": "Abgelehnt"
+      },
+      "kindsLabel": "Arten von Datensätzen",
+      "listLabel": "Vorgeschlagene Datensätze",
+      "untitled": "Unbenannter Datensatz",
+      "seen": "{count, plural, one {In # Datei gesehen} other {In # Dateien gesehen}}",
+      "source": {
+        "tally": "Aus Ihrem Tally-Export",
+        "rules": "Aus dem Dokumenttext gelesen"
+      },
+      "errorsCount": "{count, plural, one {# Fehler} other {# Fehler}}",
+      "warningsCount": "{count, plural, one {# Warnung} other {# Warnungen}}",
+      "duplicate": "Mögliches Duplikat",
+      "alreadyHave": "Bereits in EximFlow: {label}",
+      "openRecord": "Datensatz öffnen",
+      "emptyDone": "Nichts mehr zu prüfen",
+      "emptyReading": "Noch nichts vorgeschlagen — die Dateien werden noch gelesen",
+      "emptyFiltered": "Keine Datensätze für diese Filter",
+      "loading": "Vorgeschlagene Datensätze werden geladen",
+      "action": {
+        "review": "Prüfen",
+        "accept": "Übernehmen",
+        "reject": "Ablehnen",
+        "linkExisting": "Mit vorhandenem verknüpfen",
+        "addNew": "Als neu anlegen",
+        "save": "Änderungen speichern",
+        "saved": "Änderungen gespeichert"
+      },
+      "named": {
+        "review": "{name} prüfen",
+        "accept": "{name} übernehmen",
+        "reject": "{name} ablehnen",
+        "link": "{name} mit dem vorhandenen Datensatz verknüpfen",
+        "addNew": "{name} als neu anlegen",
+        "select": "{name} auswählen"
+      },
+      "saveFirst": "Speichern Sie zuerst Ihre Änderungen",
+      "edited": "Geändert",
+      "issue": {
+        "from_document_terms": "Aus den Konditionen Ihrer Dokumente vorgeschlagen",
+        "sku_generated": "Vorschlag: Es wurde keine SKU gefunden, daher wurde eine erzeugt",
+        "hs_not_in_home_schedule": "Dieser HS-Code steht nicht im Zolltarif Ihres Landes",
+        "registration_invalid": "Diese Registrierungsnummer sieht nicht richtig aus",
+        "registration_valid_to_required": "Gültigkeitsdatum ergänzen",
+        "required": "Dieses Feld ist erforderlich"
+      },
+      "sheet": {
+        "details": "Details",
+        "evidence": "Woher es stammt",
+        "noEvidence": "Für diesen Datensatz wurden keine Zitate gespeichert.",
+        "evidencePage": "{file} · Seite {page}",
+        "openFile": "Datei öffnen",
+        "fixes": "Vor dem Übernehmen beheben",
+        "masked": "Für Ihre Rolle ausgeblendet"
+      },
+      "needs": {
+        "company_bank_account": "Für das Übernehmen von Bankkonten ist Finanzzugriff nötig",
+        "company_registration": "Für das Übernehmen von Registrierungen ist Zugriff auf die Einstellungen nötig",
+        "numbering_series": "Für das Übernehmen von Nummernkreisen ist Zugriff auf die Einstellungen nötig"
+      },
+      "bulk": {
+        "label": "Sammelaktionen",
+        "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
+        "accept": "Auswahl übernehmen",
+        "reject": "Auswahl ablehnen",
+        "selectAll": "Alle auf dieser Seite auswählen",
+        "clear": "Auswahl aufheben",
+        "limit": "Bis zu 200 auf einmal",
+        "summaryAccept": "{created} angelegt · {linked} verknüpft · {failed} zu korrigieren",
+        "summaryReject": "{rejected} abgelehnt · {failed} zu korrigieren"
+      },
+      "errors": {
+        "proposal_decided": "Jemand hat diesen Datensatz bereits entschieden",
+        "onboarding_import_closed": "Dieser Import ist abgeschlossen",
+        "field_unknown": "Dieses Feld kann hier nicht gesetzt werden",
+        "value_too_long": "Bitte unter 2.000 Zeichen bleiben",
+        "proposal_invalid": "{count, plural, one {# Feld vor dem Übernehmen korrigieren} other {# Felder vor dem Übernehmen korrigieren}}",
+        "changed": "Von jemand anderem geändert — neu laden",
+        "reload": "Neu laden",
+        "duplicate_not_found": "Der vorhandene Datensatz ist nicht mehr verfügbar. Legen Sie diesen als neu an oder lehnen Sie ihn ab."
+      },
+      "fields": {
+        "legal_name": "Rechtlicher Name",
+        "display_name": "Anzeigename",
+        "roles": "Rollen",
+        "country": "Land",
+        "tax_id": "Steuer-ID",
+        "email": "E-Mail",
+        "website": "Website",
+        "phone": "Telefon",
+        "whatsapp": "WhatsApp",
+        "contact_name": "Ansprechpartner",
+        "address_line1": "Adresszeile 1",
+        "address_line2": "Adresszeile 2",
+        "city": "Ort",
+        "region": "Bundesland oder Region",
+        "postal_code": "Postleitzahl",
+        "default_currency": "Standardwährung",
+        "payment_terms_days": "Zahlungsziel (Tage)",
+        "default_incoterm": "Standard-Incoterm",
+        "default_incoterm_place": "Incoterm-Ort",
+        "notes": "Notizen",
+        "sku": "SKU",
+        "name": "Name",
+        "description": "Beschreibung",
+        "hs_code": "HS-Code",
+        "unit": "Einheit",
+        "origin_country": "Ursprungsland",
+        "default_packing": "Standardverpackung",
+        "net_weight_per_unit": "Nettogewicht je Einheit",
+        "weight_unit": "Gewichtseinheit",
+        "type_code": "Registrierungsart",
+        "number": "Nummer",
+        "issuer": "Ausgestellt von",
+        "valid_to": "Gültig bis",
+        "label": "Kontobezeichnung",
+        "currency": "Währung",
+        "account_holder": "Kontoinhaber",
+        "bank_name": "Bankname",
+        "bank_address": "Bankadresse",
+        "account_number": "Kontonummer",
+        "iban": "IBAN",
+        "swift_bic": "SWIFT/BIC",
+        "routing_code": "Routing-Code",
+        "routing_type": "Art des Routing-Codes",
+        "ad_code": "AD-Code",
+        "key": "Nummernkreis",
+        "template": "Nummernformat",
+        "reset": "Zurücksetzen",
+        "next_value": "Nächste Nummer"
+      },
+      "alreadyHaveShort": "Bereits in EximFlow"
+    }
+  }
+}

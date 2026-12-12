@@ -306,7 +306,110 @@
     "review": "Examiner",
     "typeInstead": "Saisir une autre valeur",
     "uploaded": "Version {n} de la check-list ajoutée",
-    "versions": "Versions de la check-list"
+    "versions": "Versions de la check-list",
+    "correctionNote": {
+      "draft": "Rédiger la note au courtier",
+      "title": "Rédiger la note au courtier",
+      "description": "Nous reprenons les corrections de cette checklist et la joignons. La note attend dans les approbations ; rien n'est envoyé tant qu'une personne ne l'a pas approuvée.",
+      "closingLine": "Phrase de fin",
+      "closingHint": "Facultatif, par exemple « Merci d'envoyer la checklist corrigée aujourd'hui. »",
+      "cancel": "Annuler",
+      "submit": "Rédiger la note",
+      "drafted": "Note de correction rédigée, en attente d'approbation",
+      "alreadyDrafted": "La note était déjà rédigée",
+      "open": "Ouvrir la note dans les approbations",
+      "status": "Statut de la note : {status}",
+      "to": {
+        "email": "Au courtier par e-mail, après approbation",
+        "whatsapp": "Au courtier par WhatsApp, après approbation",
+        "phone": "Au courtier par téléphone, après approbation",
+        "portal": "Au courtier via son portail, après approbation"
+      },
+      "errors": {
+        "broker_missing": "Ajoutez d'abord le courtier en douane dans l'onglet Dossier.",
+        "broker_contact_missing": "Le courtier n'a ni e-mail ni contact WhatsApp. Ajoutez-en un sur sa fiche partenaire.",
+        "checklist_not_returned": "Renvoyez d'abord la checklist.",
+        "correction_note_too_long": "La phrase de fin est trop longue. Gardez-la sous 2 000 caractères."
+      },
+      "goToJob": "Aller à l'onglet Dossier",
+      "openBroker": "Ouvrir la fiche du courtier",
+      "statusLine": {
+        "approved": "Note approuvée",
+        "edited_and_approved": "Note approuvée avec modifications",
+        "rejected": "Note refusée",
+        "expired": "Note expirée",
+        "cancelled": "Note annulée"
+      }
+    },
+    "check": {
+      "loading": "Vérification de la check-list",
+      "reading": {
+        "title": "La check-list est encore en cours de lecture",
+        "body": "Nous lisons encore le fichier. Réessayez dans un instant."
+      },
+      "retry": "Réessayer",
+      "notCompared": "Pas encore comparée",
+      "compareAgain": "Comparer à nouveau",
+      "manualHint": "Saisissez ce qu’indique la check-list pour toute valeur non lue ; la vérification se relance.",
+      "viewOnly": "Vous pouvez consulter cette check-list ; la décision revient à une personne ayant le droit d’écriture sur les opérations.",
+      "empty": {
+        "title": "Rien à comparer pour le moment",
+        "body": "Aucun champ de la check-list n’a pu être comparé à nos données."
+      },
+      "filterLabel": "Afficher",
+      "filterEmpty": "Rien ne correspond à ce filtre.",
+      "filters": {
+        "needs": "À trancher",
+        "all": "Toutes",
+        "changes": "Changements depuis la version {n}"
+      },
+      "results": {
+        "match": "Concordant",
+        "blocking": "Bloquant",
+        "check": "À vérifier",
+        "not_read": "Non lu",
+        "no_reference": "Rien à comparer"
+      },
+      "rounds": {
+        "fixed": "Corrigé",
+        "still_open": "Demandé, toujours ouvert",
+        "changed_unasked": "Modifié sans demande"
+      },
+      "since": "Depuis la version {n}",
+      "sources": {
+        "CI": "Facture",
+        "PL": "Liste de colisage",
+        "MASTER": "Expédition",
+        "declaration": "Déclaration",
+        "registration": "Enregistrement : {name}",
+        "incentive": "Incitation : {name}",
+        "rule": "Règle"
+      },
+      "aiUnchecked": "Lu par l’IA, pas encore vérifié",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "decide": "Trancher",
+      "decideFor": "Trancher {field}",
+      "actions": {
+        "ask_broker": "Demander au commissionnaire de corriger",
+        "broker_right": "Le commissionnaire a raison",
+        "dismissed": "Sans importance"
+      },
+      "decisions": {
+        "ask_broker": "Correction demandée au commissionnaire",
+        "broker_right": "Le commissionnaire a raison",
+        "dismissed": "Sans importance"
+      },
+      "decisionNote": "Note",
+      "saveDecision": "Enregistrer la décision",
+      "changed": "Modifié par quelqu’un d’autre ; examinez à nouveau",
+      "errors": {
+        "finding_not_decidable": "Seule une différence bloquante ou une valeur à vérifier peut être tranchée.",
+        "checklist_decided": "Cette version a déjà fait l’objet d’une décision."
+      },
+      "blocked": "{count, plural, one {# différence bloquante reste ouverte : tranchez d’abord chacune} other {# différences bloquantes restent ouvertes : tranchez d’abord chacune}}",
+      "returnNone": "Demandez d’abord au commissionnaire de corriger au moins une différence"
+    }
   },
   "errors": {
     "declaration_invalid": "Certains champs sont à vérifier.",
@@ -361,5 +464,76 @@
     "egm_filed": "Sortie déclarée (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Mainlevée"
+  },
+  "sbImport": {
+    "action": "Importer la {doc} déposée",
+    "title": "Importer la {doc} déposée",
+    "description": "Importez la {doc} telle qu'elle a été déposée (le PDF du transitaire ou l'impression ICEGATE). Nous la lisons et proposons la déclaration. Rien n'est enregistré avant que vous sauvegardiez.",
+    "drop": "Déposez ici la {doc} (PDF ou image)",
+    "dropHint": "Jusqu'à 25 Mo",
+    "uploading": "Envoi de {name}…",
+    "reading": "Lecture de la {doc}…",
+    "readingHint": "Cela prend quelques secondes. Laissez cette fenêtre ouverte ou saisissez vous-même les valeurs.",
+    "typeValues": "Saisir les valeurs à la place",
+    "manualTitle": "Saisissez les valeurs sur le document, puis revenez pour proposer",
+    "manualHint": "La lecture des documents est désactivée pour cet espace de travail. Ouvrez le document dans un nouvel onglet, saisissez les champs de la {doc}, puis revenez ici.",
+    "propose": "Proposer la déclaration",
+    "proposing": "Préparation de la proposition…",
+    "tryAgain": "Réessayer",
+    "chooseAnother": "Choisir un autre fichier",
+    "stale": "La déclaration a changé ; vérifiez à nouveau la {doc}",
+    "bannerCreate": "Valeurs lues dans la {doc}",
+    "bannerUpdate": "Modifications issues de la {doc} : {n, plural, one {# champ} other {# champs}}",
+    "bannerHint": "Vérifiez-les avec la copie déposée. Rien n'est enregistré avant que vous sauvegardiez.",
+    "errors": {
+      "document_not_export_declaration": "Ce document n'est pas la {doc} déposée. Choisissez la {doc} telle que déposée.",
+      "document_without_shipment": "Ce document n'est pas encore lié à un envoi. Liez-le à l'envoi, puis proposez à nouveau.",
+      "no_export_declaration_type": "Le pays de départ de cet envoi n'a pas encore de type de déclaration d'exportation dans EximFlow. Enregistrez la déclaration à la main."
+    },
+    "sections": {
+      "values": "Valeurs proposées",
+      "items": "Articles",
+      "notRead": "Non lu",
+      "issues": "Contrôles pour {country}",
+      "mismatches": "Comparé à la facture"
+    },
+    "forDocument": "Lu dans {name}",
+    "changesFor": "Modifications de la déclaration enregistrée ({name})",
+    "was": "était {value}",
+    "item": "Article {n}",
+    "itemTitle": "Article {n} : {description}",
+    "marker": {
+      "ai": "Lu par l'IA",
+      "checked": "Vérifié"
+    },
+    "source": "« {quote} »",
+    "sourcePage": "page {page}",
+    "notRead": "Non lu : {list}",
+    "nothingNotRead": "Toutes les valeurs ont été lues.",
+    "noIssues": "Rien à corriger avant d'enregistrer.",
+    "issue": {
+      "error": "À corriger avant d'enregistrer",
+      "warning": "À vérifier"
+    },
+    "matches": "Concorde avec la facture",
+    "mismatchRow": "{label} — {doc} {declared} · Facture {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Bloquant",
+      "check": "À vérifier"
+    },
+    "holdsIgst": "Retarde le remboursement de l'IGST",
+    "noValue": "non indiqué",
+    "nothingToChange": "La {doc} enregistrée correspond déjà à ce fichier",
+    "nothingToChangeHint": "Il n'y a rien à enregistrer. Fermez cette fenêtre ou choisissez un autre fichier.",
+    "record": "Vérifier et enregistrer",
+    "recorded": "{doc} {number} enregistrée",
+    "recordedNoNumber": "{doc} enregistrée",
+    "incentives": "Les incitations se mettent à jour à partir de la {doc} enregistrée",
+    "seeIncentives": "Voir les demandes d'incitation",
+    "done": "Terminé",
+    "documentLink": "Ouvrir le document",
+    "stillReading": "La {doc} est encore en cours de lecture. Réessayez dans un instant.",
+    "useExisting": "Ou utiliser une {doc} déjà importée",
+    "readFailed": "Nous n'avons pas pu lire ce fichier"
   }
 }

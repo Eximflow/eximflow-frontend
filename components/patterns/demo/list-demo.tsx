@@ -4,7 +4,7 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { etagFor } from "@/lib/api/core";
-import { demoUser } from "@/lib/auth/session";
+import { useCurrentPerson } from "@/lib/auth/use-current-person";
 import { dayKey } from "@/lib/dates";
 import { useNow } from "@/lib/use-now";
 import { Board, Calendar, Timeline, type BoardColumn, type CalendarEvent, type TimelineRow } from "@/components/views";
@@ -26,7 +26,7 @@ import {
   ORDER_FIELDS,
   ORDER_STATUSES,
   ORDER_TRANSITIONS,
-  OWNERS,
+  owners,
   statusLabel,
   statusTone,
   useArchiveDemoOrder,
@@ -55,6 +55,7 @@ export function ListDemo() {
   const params = useSearchParams();
   const demoState = params.get("state"); // loading | empty | error | forbidden
   const now = useNow(60_000);
+  const meId = useCurrentPerson()?.id;
   const list = useListState<DemoOrder>({
     page: "patterns-demo",
     fields: ORDER_FIELDS,
@@ -90,7 +91,7 @@ export function ListDemo() {
         id: "owner",
         header: "Owner",
         value: (r) => r.owner?.name ?? null,
-        cell: (r) => (r.owner ? <span className="truncate">{r.owner.id === demoUser.id ? `${r.owner.name} (${t("common.you")})` : r.owner.name}</span> : <NotStated />),
+        cell: (r) => (r.owner ? <span className="truncate">{meId && r.owner.id === meId ? `${r.owner.name} (${t("common.you")})` : r.owner.name}</span> : <NotStated />),
         card: "hidden",
       },
       {
@@ -124,7 +125,7 @@ export function ListDemo() {
       { id: "pod", header: "Port of discharge", value: (r) => r.pod, cell: (r) => <span className="mono text-ink-3">{r.pod}</span>, hidden: true },
       { id: "created", header: "Created", kind: "date", value: (r) => r.created_at, cell: (r) => <DateText value={r.created_at} />, hidden: true },
     ],
-    [now, t, update],
+    [now, t, update, meId],
   );
 
   const bulkActions: BulkAction<DemoOrder>[] = [
@@ -281,7 +282,7 @@ export function ListDemo() {
           noun={t("demo.noun")}
           rowLabel={(o) => o.ref}
           fields={[
-            { id: "owner", label: "Owner", type: "select", options: OWNERS.map((o) => ({ value: o.id, label: o.name })), clearable: true },
+            { id: "owner", label: "Owner", type: "select", options: owners().map((o) => ({ value: o.id, label: o.name })), clearable: true },
             { id: "status", label: "Status", type: "select", options: ORDER_STATUSES.map((s) => ({ value: s.value, label: s.label })) },
             { id: "due", label: "Due", type: "date" },
             { id: "incoterm", label: "Incoterm", type: "select", options: ["EXW", "FCA", "FOB", "CFR", "CIF", "DAP"].map((v) => ({ value: v, label: v })) },
@@ -289,7 +290,7 @@ export function ListDemo() {
           apply={async (o, field, value) => {
             if (field === "status" && value && !ORDER_TRANSITIONS[o.status].includes(value as OrderStatus) && o.status !== value) throw new Error(t("demo.illegalMove", { from: statusLabel(o.status), to: statusLabel(value) }));
             const patch: Partial<DemoOrder> =
-              field === "owner" ? { owner: value ? (OWNERS.find((x) => x.id === value) ?? null) : null } : ({ [field]: value } as Partial<DemoOrder>);
+              field === "owner" ? { owner: value ? (owners().find((x) => x.id === value) ?? null) : null } : ({ [field]: value } as Partial<DemoOrder>);
             await update.mutateAsync({ id: o.id, patch, ifMatch: etagFor(o.version) });
           }}
         />

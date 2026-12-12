@@ -2,8 +2,8 @@
 
 // AI-11 Desk case view — a desk's plan over one record: steps and their state, what each waits for, turns, budget.
 import Link from "next/link";
-import { useMemo } from "react";
-import { isApiError } from "@/lib/api/core/errors";
+import { useMemo, useState } from "react";
+import { ApiError, isApiError, isConflictError } from "@/lib/api/core/errors";
 import { useAiEnabled } from "@/lib/api/me";
 import { canPauseCase, canResumeCase, orderItems, planProgress, useCaseTurns, useDesk, useDeskCase, usePauseCase, useResumeCase, useWakeCase, wakeRefusal } from "@/lib/api/desks";
 import { useApproval } from "@/lib/api/approvals";
@@ -54,7 +54,9 @@ export function CaseScreen({ id }: { id: string }) {
   const toast = useToast();
   const errorText = useErrorText();
   const now = useNow(30_000);
-  useBreadcrumb(c.data ? `${c.data.subject_ref} · ${deskName(c.data.desk)}` : null);
+  // A 409 ai_feature_disabled on wake: the desk is off whatever the (still mocked) desk list says; say so inline, no toast.
+  const [aiOff, setAiOff] = useState(false);
+  useBreadcrumb(c.data ? `${c.data.subject_ref || t("desks.linkHidden")} · ${deskName(c.data.desk)}` : null);
   const items = useMemo(() => orderItems(c.data?.open_items ?? []), [c.data]);
 
   if (c.isLoading) return <RecordPageSkeleton />;
@@ -78,26 +80,31 @@ export function CaseScreen({ id }: { id: string }) {
     );
 
   const k = c.data;
-  const mode = desk.data?.mode ?? "on";
+  const mode = aiOff ? "off" : (desk.data?.mode ?? "on");
   const refusal = wakeRefusal(k, mode);
   const p = planProgress(k.open_items);
   const canAct = actor.permissions.includes("trade:write");
   const href = subjectHref(k.subject_type, k.subject_id);
-  const onErr = (e: unknown) => toast(errorText(e), { tone: "block" });
+  // 412: someone changed the case first (the hook refetches it); the desk off: say how to turn it on, not an error.
+  const onErr = (e: unknown) => {
+    if (isConflictError(e) || (e instanceof ApiError && e.kind === "precondition_failed")) toast(t("desks.caseChanged"), { tone: "warn" });
+    else if (e instanceof ApiError && e.kind === "ai_disabled") setAiOff(true);
+    else toast(errorText(e), { tone: "block" });
+  };
 
   if (!ai.loading && !ai.enabled)
     return (
       <div data-screen="AI-11">
-        <PageHeader title={k.subject_ref} />
-        <AiOffState feature={deskName(k.desk)} reason={ai.reason} manual={t("desks.manualWay")} links={href ? [{ href, label: k.subject_ref }] : []} />
+        <PageHeader title={k.subject_ref || t("desks.linkHidden")} />
+        <AiOffState feature={deskName(k.desk)} reason={ai.reason} manual={t("desks.manualWay")} links={href && k.subject_ref ? [{ href, label: k.subject_ref }] : []} />
       </div>
     );
 
   return (
     <div data-screen="AI-11">
       <PageHeader
-        title={t("desks.caseHeading", { ref: k.subject_ref, desk: deskName(k.desk) })}
-        crumbs={[{ label: t("desks.title"), href: "/ai/desks" }, { label: deskName(k.desk), href: `/ai/desks/${k.desk}` }, { label: k.subject_ref, mono: true }]}
+        title={t("desks.caseHeading", { ref: k.subject_ref || t("desks.linkHidden"), desk: deskName(k.desk) })}
+        crumbs={[{ label: t("desks.title"), href: "/ai/desks" }, { label: deskName(k.desk), href: `/ai/desks/${k.desk}` }, { label: k.subject_ref || t("desks.linkHidden"), mono: !!k.subject_ref }]}
         actions={
           canAct && (
             <>
@@ -123,8 +130,8 @@ export function CaseScreen({ id }: { id: string }) {
       <PageBody>
         <section aria-label={t("desks.caseSummary")} className="flex flex-col gap-3 rounded-card border border-hairline bg-panel px-4 py-3.5 shadow-raise">
           <div className="flex flex-wrap items-center gap-2">
-            {href ? <RefChip value={k.subject_ref} href={href} /> : <RefChip value={k.subject_ref} />}
-            <span className="min-w-0 text-[14px] font-medium text-ink max-md:order-last max-md:basis-full">{k.subject_label}</span>
+            {k.subject_ref ? (href ? <RefChip value={k.subject_ref} href={href} /> : <RefChip value={k.subject_ref} />) : <span className="text-[12.5px] text-ink-4" data-link-hidden>{t("desks.linkHidden")}</span>}
+            {k.subject_label && <span className="min-w-0 text-[14px] font-medium text-ink max-md:order-last max-md:basis-full">{k.subject_label}</span>}
             <span className="ms-auto flex items-center gap-2">
               <ModeChip mode={mode} />
               <Chip tone={k.status === "active" ? "ok" : k.status === "paused" ? "warn" : "neutral"}>{tx(`desks.caseStatuses.${k.status}`)}</Chip>
@@ -135,6 +142,7 @@ export function CaseScreen({ id }: { id: string }) {
               <span>{t("desks.linked")}</span>
               {k.links.map((l) => {
                 const lh = subjectHref(l.subject_type, l.subject_id);
+                if (!l.ref) return <span key={l.subject_id} className="text-ink-4" data-link-hidden>{t("desks.linkHidden")}</span>;
                 return lh ? <RefChip key={l.subject_id} value={l.ref} href={lh} size="sm" /> : <RefChip key={l.subject_id} value={l.ref} size="sm" />;
               })}
             </div>
@@ -152,7 +160,7 @@ export function CaseScreen({ id }: { id: string }) {
             </div>
             <div>
               <dt className="text-[11.5px] text-ink-4">{t("desks.turnsToday")}</dt>
-              <dd className="m-0 mt-0.5 tabular-nums text-ink-2">{t("desks.turnsOf", { count: k.turns_today })}</dd>
+              <dd className="m-0 mt-0.5 tabular-nums text-ink-2">{t("desks.turnsOf", { count: k.turns_today, cap: k.turns_per_day ?? 12 })}</dd>
             </div>
             <div className="min-w-0">
               <dt className="text-[11.5px] text-ink-4">{t("desks.budgetLabel")}</dt>
@@ -161,7 +169,11 @@ export function CaseScreen({ id }: { id: string }) {
               </dd>
             </div>
           </dl>
-          {refusal && <p className="m-0 text-[12.5px] text-ink-3">{tx(`desks.wakeRefusals.${refusal}`)}</p>}
+          {aiOff ? (
+            <p className="m-0 text-[12.5px] text-ink-3" data-wake-ai-off>{t("desks.wakeAiOff")}</p>
+          ) : (
+            refusal && <p className="m-0 text-[12.5px] text-ink-3">{tx(`desks.wakeRefusals.${refusal}`)}</p>
+          )}
         </section>
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_420px]">
           <Panel title={t("desks.plan")} count={p.total} id="plan" description={t("desks.oneWriterShort")}>

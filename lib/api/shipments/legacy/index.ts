@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, DAY, mockNotFound, mockResponse, pickAdapter, request } from "@/lib/api/core";
-import { demoTenant, demoUser } from "@/lib/auth/session";
-import { newShipmentBundle, PEOPLE, PORTS, shipmentBundles, type ShipmentBundle } from "./fixtures";
-import { BUILT_IN_VIEWS, DEFAULT_PREFERENCE, STAGE_META, dayKey, filterShipments, groupShipments, moveInList, timelineRow, transitionRefusal, weekStart, withStage } from "./logic";
+import { demoPerson } from "@/lib/auth/demo-person";
+import { useCurrentPerson } from "@/lib/auth/use-current-person";
+import { newShipmentBundle, PORTS, registerPerson, shipmentBundles, type ShipmentBundle } from "./fixtures";
+import { BUILT_IN_VIEWS, DEFAULT_PREFERENCE, STAGE_META, dayKey, filterShipments, groupShipments, moveInList, timeLabel, timelineRow, transitionRefusal, weekStart, withStage } from "./logic";
 import type {
   ActionResult,
   CalendarEvent,
@@ -146,7 +147,7 @@ function allSummaries(): ShipmentSummary[] {
 }
 
 function filtered(f: ShipmentFilters): ShipmentSummary[] {
-  return filterShipments(allSummaries(), f, demoUser.initials);
+  return filterShipments(allSummaries(), f, demoPerson());
 }
 
 function bundleOf(id: string): ShipmentBundle {
@@ -177,19 +178,13 @@ function calendarEvents(rows: ShipmentSummary[]): CalendarEvent[] {
   return out;
 }
 
-const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: demoTenant.timeZone });
-
-function timeLabel(iso: string): string {
-  return clock.format(new Date(iso));
-}
-
 const STAGE_PILL_TONE: Record<ShipmentDetail["stage"], ShipmentDetail["pills"][number]["tone"]> = { planning: "neutral", booking: "info", docs: "info", customs: "warn", at_sea: "info", arrived: "ok", payment: "ok" };
 
 const mock: ShipmentsApi = {
   list: (f, groupBy) => {
     const all = allSummaries();
     const rows = filtered(f);
-    const me = demoUser.initials;
+    const me = demoPerson();
     const views = [
       ...BUILT_IN_VIEWS.map((v) => ({ key: v.key, label: v.label, count: filterShipments(all, { view: v.key }, me).length })),
       ...store().pref.saved_views.map((v) => ({ key: `custom:${v.id}`, label: v.label, count: filterShipments(all, v.filters, me).length, custom: true })),
@@ -266,7 +261,7 @@ const mock: ShipmentsApi = {
       ref,
       // Whole dollars for the demo plan; the decimal string itself is never parsed as a float.
       { ...input, usd: Number((input.value?.amount ?? "0").split(".")[0] || "0") },
-      demoUser.initials in PEOPLE ? (demoUser.initials as keyof typeof PEOPLE) : "PK",
+      registerPerson(demoPerson()),
     );
     s.bundles = new Map([[ref, b], ...s.bundles]);
     return mockResponse(summaryOf(b.detail));
@@ -413,6 +408,8 @@ type ListKey = ReturnType<typeof shipmentsKeys.list>;
  */
 export function useMoveShipment() {
   const qc = useQueryClient();
+  const person = useCurrentPerson();
+  const me = { id: person?.id ?? "", initials: person?.initials ?? "" };
   return useMutation({
     mutationFn: ({ id, to, reason }: { id: string } & TransitionInput) => shipmentsApi.transition(id, { to, reason }),
     onMutate: async ({ id, to }) => {
@@ -422,7 +419,7 @@ export function useMoveShipment() {
       const prev = qc.getQueriesData<ShipmentList>({ queryKey: lists });
       for (const [key, data] of prev) {
         const [, , filters, groupBy] = key as unknown as ListKey;
-        if (data) qc.setQueryData(key, moveInList(data, filters, groupBy, id, to, demoUser.initials));
+        if (data) qc.setQueryData(key, moveInList(data, filters, groupBy, id, to, me));
       }
       const file = qc.getQueryData<ShipmentDetail>(shipmentsKeys.detail(id));
       if (file) qc.setQueryData(shipmentsKeys.detail(id), withStage(file, to));

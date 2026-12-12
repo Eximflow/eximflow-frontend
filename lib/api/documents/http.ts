@@ -1,16 +1,15 @@
 /**
  * The documents http adapter: the typed client (`api`, paths and types from openapi.json) for everything the backend
- * publishes; `request()` with hand-written types for the P1 endpoints marked `// MOCK:`; and a small raw fetch for
+ * publishes; and a small raw fetch for
  * the three endpoints that answer HTML or a file instead of JSON.
  */
 import { emitUnauthenticated, getAccessToken, tenantHeaders } from "@/lib/auth/token";
 import { apiBaseUrl, apiUrl, type Query } from "@/lib/api/core/config";
 import { apiErrorFrom, ApiError, type Problem } from "@/lib/api/core/errors";
-import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import { getLocaleContext } from "@/lib/locale-context";
 import type { DocumentsApi } from "./api";
-import type { ConsistencyMatrix, CourierDispatch, DocumentSet, ProposalOutcome, TemplateVariant } from "./types";
+import type { CourierDispatch, DocumentSet, DocumentSetReissue, TemplateVariant } from "./types";
 
 const enc = encodeURIComponent;
 // `body: body as never` below: our inputs leave server-defaulted fields optional (`WithDefaults` in types.ts);
@@ -94,10 +93,13 @@ export const httpDocumentsApi: DocumentsApi = {
   generatedList: (filters, opts = {}) => api.get("/generated-documents", { query: { ...filters, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
   generated: (id, opts = {}) => api.get("/generated-documents/{generated_document_id}", { path: { generated_document_id: id }, signal: opts.signal }),
   generatedHtml: (id, opts = {}) => html(`/generated-documents/${enc(id)}/html`, { signal: opts.signal }),
+  // #229 out-of-date start
+  reissue: (id, body, opts) => api.post("/generated-documents/{generated_document_id}/reissue", { path: { generated_document_id: id }, body, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
+  // #229 out-of-date end
   exportGenerated: async (id, format) => (await raw(`/generated-documents/${enc(id)}/export`, { query: { format }, as: "blob" })).blob(),
   data: (id, opts = {}) => api.get("/documents/{document_id}/data", { path: { document_id: id }, signal: opts.signal }),
   updateData: (id, body, opts) => api.put("/documents/{document_id}/data", { path: { document_id: id }, body, ifMatch: opts.ifMatch }),
-  finalize: (id) => api.post("/documents/{document_id}/finalize", { path: { document_id: id } }),
+  finalize: (id) => api.post("/documents/{document_id}/finalize", { path: { document_id: id }, body: {} }),
   revise: (id, reason, opts = {}) => api.post("/documents/{document_id}/revise", { path: { document_id: id }, body: { reason }, idempotencyKey: opts.idempotencyKey }),
   versions: (id, opts = {}) => api.get("/documents/{document_id}/versions", { path: { document_id: id }, signal: opts.signal }),
   diff: (id, against, opts = {}) => api.get("/documents/{document_id}/diff", { path: { document_id: id }, query: { against: against ?? undefined }, signal: opts.signal }),
@@ -112,8 +114,7 @@ export const httpDocumentsApi: DocumentsApi = {
   dismissDiscrepancy: (id, note) => api.post("/discrepancies/{discrepancy_id}/dismiss", { path: { discrepancy_id: id }, body: { note: note ?? null } }),
   requestCorrection: (id, body, opts = {}) => api.post("/discrepancies/{discrepancy_id}/request-correction", { path: { discrepancy_id: id }, body: body as never, idempotencyKey: opts.idempotencyKey }),
   aiCheckShipment: (shipmentId) => api.post("/shipments/{shipment_id}/ai-check", { path: { shipment_id: shipmentId } }),
-  // MOCK: GET /shipments/{shipment_id}/consistency not in openapi.json
-  consistency: (shipmentId, opts = {}) => request<ConsistencyMatrix>(`/shipments/${enc(shipmentId)}/consistency`, { signal: opts.signal }),
+  consistency: (shipmentId, opts = {}) => api.get("/shipments/{shipment_id}/consistency", { path: { shipment_id: shipmentId }, signal: opts.signal }),
 
   requirements: (shipmentId, opts = {}) => api.get("/shipments/{shipment_id}/requirements", { path: { shipment_id: shipmentId }, signal: opts.signal }),
   addRequirement: (shipmentId, body, opts = {}) => api.post("/shipments/{shipment_id}/requirements", { path: { shipment_id: shipmentId }, body: body as never, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey }),
@@ -127,6 +128,7 @@ export const httpDocumentsApi: DocumentsApi = {
   templates: (type, opts = {}) => api.get("/document-templates", { query: { type, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
   template: (id, opts = {}) => api.get("/document-templates/{document_template_id}", { path: { document_template_id: id }, signal: opts.signal }),
   builtinTemplates: (opts = {}) => api.get("/document-templates/builtin", { signal: opts.signal }),
+  templateLayoutSchema: (opts = {}) => api.get("/document-templates/layout-schema", { signal: opts.signal }),
   createTemplate: (body, opts = {}) => api.post("/document-templates", { body: body as never, idempotencyKey: opts.idempotencyKey }),
   updateTemplate: (id, body, opts) => api.patch("/document-templates/{document_template_id}", { path: { document_template_id: id }, body, ifMatch: opts.ifMatch }),
   archiveTemplate: async (id, opts) => {
@@ -138,33 +140,31 @@ export const httpDocumentsApi: DocumentsApi = {
   uploadLogo: (file, filename) => api.put("/workspace/logo", { form: form(file, filename) }),
   uploadLetterhead: (file, filename) => api.put("/workspace/letterhead", { form: form(file, filename) }),
 
-  // MOCK: GET/POST /templates/{doc_type}/variants, PATCH/DELETE /templates/{doc_type}/variants/{id} not in openapi.json
-  variants: (type, opts = {}) => request<TemplateVariant[]>(`/templates/${enc(type)}/variants`, { signal: opts.signal }),
-  createVariant: (type, body, opts = {}) => request<TemplateVariant>(`/templates/${enc(type)}/variants`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateVariant: (type, id, body, opts) => request<TemplateVariant>(`/templates/${enc(type)}/variants/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  variants: async (type, opts = {}) => (await api.get("/templates/{doc_type}/variants", { path: { doc_type: type }, signal: opts.signal })) as TemplateVariant[],
+  createVariant: async (type, body, opts = {}) => (await api.post("/templates/{doc_type}/variants", { path: { doc_type: type }, body, idempotencyKey: opts.idempotencyKey })) as TemplateVariant,
+  updateVariant: async (type, id, body, opts) => (await api.patch("/templates/{doc_type}/variants/{variant_id}", { path: { doc_type: type, variant_id: id }, body, ifMatch: opts.ifMatch })) as TemplateVariant,
   archiveVariant: async (type, id, opts) => {
-    await request<void>(`/templates/${enc(type)}/variants/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/templates/{doc_type}/variants/{variant_id}", { path: { doc_type: type, variant_id: id }, ifMatch: opts.ifMatch });
   },
 
-  // MOCK: /document-sets (CRUD, POST …/{id}/merge, POST …/{id}/send) not in openapi.json
-  documentSets: (shipmentId, opts = {}) =>
-    request<{ items: DocumentSet[]; next_cursor: string | null }>("/document-sets", { query: { shipment_id: shipmentId, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
-  documentSet: (id, opts = {}) => request<DocumentSet>(`/document-sets/${enc(id)}`, { signal: opts.signal }),
-  createDocumentSet: (body, opts = {}) => request<DocumentSet>("/document-sets", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateDocumentSet: (id, body, opts) => request<DocumentSet>(`/document-sets/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
-  mergeDocumentSet: (id) => request<DocumentSet>(`/document-sets/${enc(id)}/merge`, { method: "POST" }),
-  sendDocumentSet: (id, body, opts = {}) => request<ProposalOutcome>(`/document-sets/${enc(id)}/send`, { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
+  documentSets: (shipmentId, opts = {}) => api.get("/document-sets", { query: { shipment_id: shipmentId ?? undefined, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }) as Promise<{ items: DocumentSet[]; next_cursor: string | null }>,
+  documentSet: async (id, opts = {}) => (await api.get("/document-sets/{set_id}", { path: { set_id: id }, signal: opts.signal })) as DocumentSet,
+  createDocumentSet: async (body, opts = {}) => (await api.post("/document-sets", { body: body as never, idempotencyKey: opts.idempotencyKey })) as DocumentSet,
+  updateDocumentSet: async (id, body, opts) => (await api.patch("/document-sets/{set_id}", { path: { set_id: id }, body: body as never, ifMatch: opts.ifMatch })) as DocumentSet,
+  mergeDocumentSet: async (id, opts = {}) => (await api.post("/document-sets/{set_id}/merge", { path: { set_id: id }, ifMatch: opts.ifMatch })) as DocumentSet,
+  sendDocumentSet: (id, body, opts = {}) => api.post("/document-sets/{set_id}/send", { path: { set_id: id }, body: body as never, idempotencyKey: opts.idempotencyKey }),
+  // set reissue start
+  reissueDocumentSet: async (id, opts) => (await api.post("/document-sets/{set_id}/reissue", { path: { set_id: id }, ifMatch: opts.ifMatch, idempotencyKey: opts.idempotencyKey })) as DocumentSetReissue,
+  // set reissue end
   archiveDocumentSet: async (id, opts) => {
-    await request<void>(`/document-sets/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/document-sets/{set_id}", { path: { set_id: id }, ifMatch: opts.ifMatch });
   },
 
-  // MOCK: /courier-dispatches (CRUD) not in openapi.json
-  dispatches: (shipmentId, opts = {}) =>
-    request<{ items: CourierDispatch[]; next_cursor: string | null }>("/courier-dispatches", { query: { shipment_id: shipmentId, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
-  dispatch: (id, opts = {}) => request<CourierDispatch>(`/courier-dispatches/${enc(id)}`, { signal: opts.signal }),
-  createDispatch: (body, opts = {}) => request<CourierDispatch>("/courier-dispatches", { method: "POST", body, idempotencyKey: opts.idempotencyKey }),
-  updateDispatch: (id, body, opts) => request<CourierDispatch>(`/courier-dispatches/${enc(id)}`, { method: "PATCH", body, ifMatch: opts.ifMatch }),
+  dispatches: (shipmentId, opts = {}) => api.get("/courier-dispatches", { query: { shipment_id: shipmentId ?? undefined, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }) as Promise<{ items: CourierDispatch[]; next_cursor: string | null }>,
+  dispatch: (id, opts = {}) => api.get("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, signal: opts.signal }),
+  createDispatch: (body, opts = {}) => api.post("/courier-dispatches", { body: body as never, idempotencyKey: opts.idempotencyKey }),
+  updateDispatch: (id, body, opts) => api.patch("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, body: body as never, ifMatch: opts.ifMatch }),
   archiveDispatch: async (id, opts) => {
-    await request<void>(`/courier-dispatches/${enc(id)}`, { method: "DELETE", ifMatch: opts.ifMatch });
+    await api.delete("/courier-dispatches/{dispatch_id}", { path: { dispatch_id: id }, ifMatch: opts.ifMatch });
   },
 };

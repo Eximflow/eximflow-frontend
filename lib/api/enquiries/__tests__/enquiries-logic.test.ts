@@ -89,6 +89,7 @@ describe("follow-ups and value", () => {
     contact_id: null,
     created_at: at(occurred),
     created_by: null,
+    version: 1,
   });
 
   it("uses the latest interaction's next step; overdue when past", () => {

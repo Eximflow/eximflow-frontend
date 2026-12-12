@@ -5,7 +5,9 @@
  */
 import { etagFor } from "@/lib/api/core/etag";
 import { dhlValid } from "../logic/courier";
-import { addBlock, defaultLayout, layoutSource, updateBlock, type Layout } from "../logic/layout";
+import { addBlock, defaultLayout, toWire, updateBlock, type Layout } from "../logic/layout";
+import { normaliseLayout } from "./layout";
+import { generateSource } from "../logic/layout-source";
 import { apply as applyOverrides } from "../logic/overrides";
 import type {
   ComposeDocType,
@@ -155,17 +157,19 @@ interface GenSpec {
   current?: boolean;
   reason?: string;
   subject?: "quotation" | "purchase_order";
+  // #229 out-of-date: the source data changed after issue (paths as the API sends them)
+  stale?: string[];
 }
 
 const GENERATED: GenSpec[] = [
   { key: "0409-pi", ship: "EXP-0409", type: "PI", status: "issued", days: -40, number: "PI/2026/0141" },
   { key: "0409-ci", ship: "EXP-0409", type: "CI", status: "blocked", days: -1, number: "INV/0409/26", template: "ci-en", overrides: { "master.consignee_lines": ["Rhein Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany"] } },
-  { key: "0409-pl", ship: "EXP-0409", type: "PL", status: "issued", days: -2, number: "PL/0409/26", template: "pl-en" },
+  { key: "0409-pl", ship: "EXP-0409", type: "PL", status: "issued", days: -2, number: "PL/0409/26", template: "pl-en", stale: ["master.lines.1.quantity", "master.lines"] },
   { key: "0409-si", ship: "EXP-0409", type: "SI", status: "issued", days: -4, number: "SI/0409/26" },
   { key: "0409-vgm", ship: "EXP-0409", type: "VGM", status: "issued", days: -4, number: "VGM/0409/26" },
   { key: "0409-ins", ship: "EXP-0409", type: "INS", status: "proposed", days: -1, number: "INS/0409/26" },
-  { key: "0415-ci", ship: "EXP-0415", type: "CI", status: "issued", days: -13, number: "INV/0415/26", template: "ci-en" },
-  { key: "0415-pl", ship: "EXP-0415", type: "PL", status: "issued", days: -13, number: "PL/0415/26", template: "pl-en" },
+  { key: "0415-ci", ship: "EXP-0415", type: "CI", status: "issued", days: -13, number: "INV/0415/26", template: "ci-en", stale: ["master.consignee_lines.0", "master.lines.0.quantity", "master.payment_terms"] },
+  { key: "0415-pl", ship: "EXP-0415", type: "PL", status: "issued", days: -13, number: "PL/0415/26", template: "pl-en", stale: ["master.notify_lines.0", "master.lines.1.quantity"] },
   { key: "0415-si", ship: "EXP-0415", type: "SI", status: "issued", days: -15, number: "SI/0415/26" },
   { key: "0415-vgm", ship: "EXP-0415", type: "VGM", status: "issued", days: -14, number: "VGM/0415/26" },
   { key: "0421-si", ship: "EXP-0421", type: "SI", status: "issued", days: -9, number: "SI/0421/26" },
@@ -189,13 +193,13 @@ const GENERATED: GenSpec[] = [
     reason: "Buyer asked for their PO number with the amendment suffix on the invoice",
     overrides: { "master.customer_po_number": "SAS/PO/2026/118-A" },
   },
-  { key: "0421-pl", ship: "EXP-0421", type: "PL", status: "issued", days: -8, number: "PL/0421/26", template: "pl-en" },
+  { key: "0421-pl", ship: "EXP-0421", type: "PL", status: "issued", days: -8, number: "PL/0421/26", template: "pl-en", stale: ["master.notify_lines.0"] },
   { key: "0421-ins", ship: "EXP-0421", type: "INS", status: "issued", days: -7, number: "INS/0421/26" },
-  { key: "0402-ci", ship: "EXP-0402", type: "CI", status: "issued", days: -31, number: "INV/0402/26", template: "ci-en" },
+  { key: "0402-ci", ship: "EXP-0402", type: "CI", status: "issued", days: -31, number: "INV/0402/26", template: "ci-en", stale: ["master.pol_name"] },
   { key: "0402-pl", ship: "EXP-0402", type: "PL", status: "issued", days: -31, number: "PL/0402/26", template: "pl-en" },
   { key: "0402-draft", ship: "EXP-0402", type: "DRAFT", status: "issued", days: -28, number: "BOE/0402/26" },
   { key: "0402-cover", ship: "EXP-0402", type: "LC_COVER", status: "issued", days: -28, number: "CVR/0402/26" },
-  { key: "0425-ci", ship: "EXP-0425", type: "CI", status: "issued", days: -1, number: "INV/0425/26", template: "ci-en" },
+  { key: "0425-ci", ship: "EXP-0425", type: "CI", status: "issued", days: -1, number: "INV/0425/26", template: "ci-en", stale: ["master.customer_po_number"] },
   { key: "0425-pl", ship: "EXP-0425", type: "PL", status: "proposed", days: 0, number: "PL/0425/26", template: "pl-en" },
   { key: "0430-ci", ship: "EXP-0430", type: "CI", status: "proposed", days: 0, number: "INV/0430/26", template: "ci-es", locale: "es" },
   { key: "0430-pl", ship: "EXP-0430", type: "PL", status: "proposed", days: 0, number: "PL/0430/26", template: "pl-en" },
@@ -222,11 +226,16 @@ interface TplSpec {
 /** Meridian's English invoice, made in the designer: the standard blocks plus the route and a registered-office footer. */
 function meridianInvoiceLayout(): Layout {
   let l = defaultLayout("CI", "en");
-  const refs = l.blocks.findIndex((b) => b.kind === "references");
-  l = addBlock(l, "route", refs + 1, "CI").layout;
+  // The default invoice layout already carries the route (the ports are agreed values).
+  if (!l.blocks.some((b) => b.kind === "route")) l = addBlock(l, "route", l.blocks.findIndex((b) => b.kind === "references") + 1, "CI").layout;
   const r = addBlock(l, "footer", l.blocks.length, "CI");
   l = updateBlock(r.layout, r.id, { text: "Meridian Exports Private Limited · Registered office: Lotus Corporate Park, Goregaon (E), Mumbai 400063\nThis invoice is issued electronically and is valid without a signature when sent through EximFlow." });
   return l;
+}
+
+function designed(layout: Layout, locale: string) {
+  const l = { ...layout, lang: locale };
+  return { source: generateSource(l), layout: normaliseLayout(toWire(l)), layout_version: 1, source_generated: true };
 }
 
 const TEMPLATES: TplSpec[] = [
@@ -285,7 +294,7 @@ function receivedFields(spec: RecvSpec, s: ShipmentSpec, docId: string, now: num
   return out;
 }
 
-export function extractionFor(docId: string, docType: string, fields: readonly FieldRow[], status: ExtractionStatus, createdAt: string, opts: { trigger?: "rendered" | "manual"; finished?: boolean } = {}): ExtractionRun {
+export function extractionFor(docId: string, docType: string, fields: readonly FieldRow[], status: ExtractionStatus, createdAt: string, opts: { trigger?: ExtractionRun["trigger"]; finished?: boolean } = {}): ExtractionRun {
   const done = opts.finished ?? !(status === "queued" || status === "running");
   return {
     id: uid(`extraction:${docId}:${createdAt}`),
@@ -342,6 +351,7 @@ export function extractionFor(docId: string, docType: string, fields: readonly F
 
 function docRow(o: Partial<DocumentRead> & Pick<DocumentRead, "id" | "document_type_code" | "source" | "status" | "original_filename" | "created_at">): DocumentRead {
   return {
+    signed: false,
     archived_at: null,
     created_by: USERS.ops,
     doc_number: null,
@@ -404,6 +414,9 @@ export interface Seed {
   waitingMessages: Map<string, string>;
 }
 
+/** The backend returns all four wording slots, null for the ones that aren't set. */
+export const fullWording = (w: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string | null>> = {}): TemplateVariant["wording"] => ({ declaration: w.declaration ?? null, payment_note: w.payment_note ?? null, marks_note: w.marks_note ?? null, footer: w.footer ?? null });
+
 export function buildSeed(now = Date.now()): Seed {
   const docs: DocumentRead[] = [];
   const gens: GenRow[] = [];
@@ -422,7 +435,8 @@ export function buildSeed(now = Date.now()): Seed {
     is_active: t.is_active ?? true,
     letterhead_lines: LETTERHEAD,
     logo_document_id: null,
-    source: t.layout ? layoutSource(t.layout()) : builtinSource(t.type, t.locale.slice(0, 2)),
+    // A designed template stores its layout and has the source written from it (#333).
+    ...(t.layout ? designed(t.layout(), t.locale) : { source: builtinSource(t.type, t.locale.slice(0, 2)), layout: null, layout_version: null, source_generated: false }),
     version: t.version ?? 1,
     created_at: iso(now, -200),
     updated_at: iso(now, -20 - (t.version ?? 1)),
@@ -551,13 +565,17 @@ export function buildSeed(now = Date.now()): Seed {
       ai_run_id: null,
       ai_explanation: null,
       issued_at: locked,
+      changed_fields: g.stale ?? [],
+      out_of_date: !!g.stale,
+      staleness_checked_at: g.stale ? new Date(now - 120_000).toISOString() : null,
+      version: 1,
       created_at: created,
     };
     gens.push({ gen, base, overrides, data, history, source: tpl?.source ?? builtinSource(g.type, (g.locale ?? "en").slice(0, 2)) });
   }
 
   /* buyer variants (TPL-03) */
-  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: TemplateVariant["wording"], notes: string | null, tpl: string | null): TemplateVariant => ({
+  const variant = (key: string, type: ComposeDocType, party: keyof typeof PARTIES, locale: string, options: Partial<TemplateVariant["options"]>, wording: Partial<Record<"declaration" | "payment_note" | "marks_note" | "footer", string>>, notes: string | null, tpl: string | null): TemplateVariant => ({
     id: uid(`variant:${key}`),
     document_type_code: type,
     party_id: partyId(PARTIES[party].key),
@@ -566,7 +584,7 @@ export function buildSeed(now = Date.now()): Seed {
     locale,
     template_id: tpl ? templateId(tpl) : null,
     options: { show_hs_codes: true, show_net_weight: true, show_origin_per_line: false, show_unit_prices: type !== "PL", show_buyer_po: true, amount_in_words: type === "CI", ...options },
-    wording,
+    wording: fullWording(wording),
     notes,
     version: 1,
     created_at: iso(now, -90),
@@ -623,6 +641,7 @@ export function buildSeed(now = Date.now()): Seed {
   const set = (key: string, o: Omit<DocumentSet, "id" | "version" | "created_at" | "updated_at" | "archived_at">, days: number): DocumentSet => ({ ...o, id: uid(`set:${key}`), version: 2, created_at: iso(now, days), updated_at: iso(now, days + 1), archived_at: null });
   const s0409 = shipmentSpec("EXP-0409")!;
   const s0430 = shipmentSpec("EXP-0430")!;
+  const s0415set = shipmentSpec("EXP-0415")!;
   const sets: DocumentSet[] = [
     set(
       "0402-lc",
@@ -680,6 +699,26 @@ export function buildSeed(now = Date.now()): Seed {
         note: "Copies only; originals go to the bank.",
       },
       0,
+    ),
+    // set reissue: a draft set with two issued documents whose data changed since (the item flags are derived on read; DOC-10 "Reissue out-of-date documents")
+    set(
+      "0415-buyer",
+      {
+        name: "Documents for Al Noor Trading",
+        shipment_id: s0415set.id,
+        shipment_ref: s0415set.ref,
+        purpose: "buyer",
+        lc_id: null,
+        recipient_party_id: partyId("alnoor"),
+        recipient_name: PARTIES.alnoor.name,
+        items: [item("0415-ci", 1, 3, 1), item("0415-pl", 2, 1, 1), item("0415-si", 3, 0, 1)],
+        status: "draft",
+        merged_document_id: null,
+        merged_at: null,
+        approval_id: null,
+        note: null,
+      },
+      -2,
     ),
   ];
 

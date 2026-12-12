@@ -6,7 +6,17 @@
 import type { Schema } from "@/lib/api/core/typed";
 
 export type ImportRecord = Schema<"ImportRead">;
-export type ImportKind = Schema<"ImportKind">;
+/**
+ * The kinds these screens import today. The backend also accepts price lists and open records (see `PLANNED_KINDS`,
+ * not wired here yet). Known drift: `PLANNED_KINDS` says `open_realisation_entries` where the contract's
+ * `ImportKind` says `open_realisations`; onboarding's message keys use the old name, so it is renamed with them.
+ */
+export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts">;
+/** An import of one of those kinds (what the mock creates and stores). */
+export type ImportRecordOfKind = ImportRecord & { kind: ImportKind };
+export function isImportKind(kind: Schema<"ImportKind">): kind is ImportKind {
+  return kind === "parties" || kind === "products" || kind === "contacts";
+}
 export type ImportField = Schema<"ImportField">;
 export type ImportStatus = Schema<"ImportStatus">;
 export type ImportTemplate = Schema<"ImportTemplate">;
@@ -24,7 +34,8 @@ export const KIND_LABELS: Record<ImportKind, string> = { parties: "Parties (buye
 export const PLANNED_KINDS = ["price_lists", "open_orders", "open_shipments", "open_invoices", "open_realisation_entries", "open_lcs"] as const;
 export const PLANNED_LABELS: Record<(typeof PLANNED_KINDS)[number], string> = { price_lists: "Price lists", open_orders: "Open orders", open_shipments: "Open shipments", open_invoices: "Open invoices", open_realisation_entries: "Open realisation entries", open_lcs: "Open letters of credit" };
 
-export const FIELD_LABELS: Record<ImportField, string> = {
+/** Labels for the fields of the kinds above (the backend's `ImportField` also lists the planned kinds' fields). */
+export const FIELD_LABELS: Partial<Record<ImportField, string>> = {
   ignore: "Don't import",
   legal_name: "Legal name",
   display_name: "Short name",
@@ -59,7 +70,8 @@ export const FIELD_LABELS: Record<ImportField, string> = {
   is_primary: "Primary contact",
 };
 
-const f = (field: ImportField, example: string, required = false, note = ""): ImportTemplateField => ({ field, header: FIELD_LABELS[field], example, required, note });
+const fieldLabel = (field: ImportField): string => FIELD_LABELS[field] ?? field;
+const f = (field: ImportField, example: string, required = false, note = ""): ImportTemplateField => ({ field, header: fieldLabel(field), example, required, note });
 
 /** The kinds' columns (backend `imports/kinds.py`). */
 export const TEMPLATES: Record<ImportKind, ImportTemplate> = {
@@ -164,10 +176,10 @@ export function mappingProblem(kind: ImportKind, columns: readonly ColumnChoice[
   const t = TEMPLATES[kind];
   const mapped = new Set<ImportField>(columns.map((c) => c.field).filter((x) => x !== "ignore"));
   const missing = t.mapping_required.filter((x) => !mapped.has(x));
-  if (missing.length) return `Map a column to ${missing.map((m) => FIELD_LABELS[m]).join(", ")} before importing.`;
-  for (const group of t.mapping_one_of) if (!group.some((x) => mapped.has(x))) return `Map a column to one of ${group.map((m) => FIELD_LABELS[m]).join(", ")} before importing.`;
+  if (missing.length) return `Map a column to ${missing.map(fieldLabel).join(", ")} before importing.`;
+  for (const group of t.mapping_one_of) if (!group.some((x) => mapped.has(x))) return `Map a column to one of ${group.map(fieldLabel).join(", ")} before importing.`;
   const dup = [...mapped].find((x) => columns.filter((c) => c.field === x).length > 1);
-  if (dup) return `Two columns are mapped to ${FIELD_LABELS[dup]}.`;
+  if (dup) return `Two columns are mapped to ${fieldLabel(dup)}.`;
   return null;
 }
 
@@ -225,7 +237,7 @@ const err = (field: ImportField | null, code: string, message: string): RowError
 export function validateRow(kind: ImportKind, values: Record<string, string>): RowError[] {
   const v = (k: ImportField) => (values[k] ?? "").trim();
   const out: RowError[] = [];
-  for (const field of TEMPLATES[kind].fields.filter((x) => x.required).map((x) => x.field)) if (!v(field)) out.push(err(field, "required", `${FIELD_LABELS[field]} is required.`));
+  for (const field of TEMPLATES[kind].fields.filter((x) => x.required).map((x) => x.field)) if (!v(field)) out.push(err(field, "required", `${fieldLabel(field)} is required.`));
   if (kind === "contacts" && !v("legal_name") && !v("tax_id")) out.push(err(null, "party_required", "Give the company name or tax id of the party this contact belongs to."));
   if (v("country") && !countryCode(v("country"))) out.push(err("country", "country_unknown", `We don't recognise the country "${v("country")}".`));
   if (v("origin_country") && !countryCode(v("origin_country"))) out.push(err("origin_country", "country_unknown", `We don't recognise the country "${v("origin_country")}".`));
@@ -241,6 +253,18 @@ export function validateRow(kind: ImportKind, values: Record<string, string>): R
 /** The wizard's step for an import's status. */
 export function wizardStep(status: ImportStatus): "map" | "fix" | "done" | "failed" {
   return status === "mapping_proposed" ? "map" : status === "validated" ? "fix" : status === "completed" ? "done" : "failed";
+}
+
+/**
+ * What a past import's row offers: reopen it, import its failed rows again, or nothing. An unfinished import of a
+ * kind these screens don't offer yet (e.g. price lists, started through the API) is `unavailable`, never reopened.
+ */
+export function importRowAction(i: Pick<ImportRecord, "kind" | "status" | "summary">): "continue" | "import_again" | "unavailable" | null {
+  const step = wizardStep(i.status);
+  const open = step === "map" || step === "fix";
+  if (!isImportKind(i.kind)) return open ? "unavailable" : null;
+  if (open) return "continue";
+  return step === "done" && (i.summary.invalid ?? 0) > 0 ? "import_again" : null;
 }
 
 /** "18 ready, 3 to fix, 2 already exist" (backend `validated_summary`). */

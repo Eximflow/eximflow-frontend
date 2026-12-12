@@ -1,0 +1,1 @@
+{ "doc": { "kind": "{kind, select, ci {Factura comercial} pl {Lista de empaque} other {Documento}}", "date": "Emitida {at, date, medium}" } }

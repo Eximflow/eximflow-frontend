@@ -2,7 +2,7 @@ import { fromNow, DAY } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
 import type { BankAccount } from "./logic";
 
-const base = { archived_at: null, account_last4: null, bank_address: null, iban: null, intermediary_bank: null, intermediary_swift: null, ad_code: null, routing_code: null, routing_type: null, masked: false } as const;
+const base = { archived_at: null, account_last4: null, bank_address: null, iban: null, intermediary_bank: null, intermediary_swift: null, ad_code: null, refund_account_status: "none", routing_code: null, routing_type: null, masked: false } as const;
 
 /** Meridian Exports' company accounts (synthetic): India home bank, plus accounts abroad. */
 export function bankAccountFixtures(): BankAccount[] {

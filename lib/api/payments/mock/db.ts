@@ -891,7 +891,8 @@ export function summary(): PaymentsSummary {
 
 export function ageing(q: AgeingQuery = {}): AgeingReport {
   requireRead(true);
-  const items = openInvoices().map((inv) => ({
+  // Like the backend: `currency` filters the invoices by their own currency (ADR 0103); the base is always the workspace's.
+  const items = openInvoices().filter((inv) => !q.currency || inv.currency === q.currency).map((inv) => ({
     customer_id: inv.customer_id,
     customer_name: customer(inv.customer_id)?.name ?? null,
     currency: inv.currency,
@@ -901,7 +902,7 @@ export function ageing(q: AgeingQuery = {}): AgeingReport {
   }));
   return buildAgeingReport(items, {
     today: today(),
-    baseCurrency: q.currency ?? WORKSPACE.baseCurrency,
+    baseCurrency: WORKSPACE.baseCurrency,
     rates: db().rates,
     groupBy: q.group_by ?? null,
     rateSource: q.rate_source ?? null,
@@ -928,12 +929,23 @@ function paymentRead(p: PaymentRec): Payment {
   };
 }
 
+let forwardLookup: ((paymentId: string) => PaymentDetail["forward_utilisations"]) | null = null;
+
+/** The forward-contract mock (p1.ts) says which utilisations a receipt carries (RCP-01). */
+export function setForwardUtilisationLookup(fn: (paymentId: string) => PaymentDetail["forward_utilisations"]): void {
+  forwardLookup = fn;
+}
+
 export function paymentDetail(p: PaymentRec): PaymentDetail {
   const all = db().allocations.filter((a) => a.payment_id === p.id);
   return {
     ...paymentRead(p),
+    forward_utilisations: forwardLookup?.(p.id) ?? [],
     allocations: all.filter((a) => !a.reversed_at).map(allocationRead),
     reversed_allocations: all.filter((a) => a.reversed_at).map(allocationRead),
+    // BE #910: the mock seeds no scrip sales; the backend default is 0 and an empty list (FE #563 builds the real ones).
+    scrip_sale_uses: [],
+    scrip_sales_amount: "0.0000",
   };
 }
 
@@ -1042,7 +1054,7 @@ export function paymentSuggestions(id: string): SuggestionList {
   return { label, payment: paymentRead(p), suggestions };
 }
 
-function filingFacts(r: RealisationRec, inv: InvoiceRec, payment: PaymentRec): FilingFacts {
+function filingFacts(r: RealisationRec, inv: InvoiceRec, payment: PaymentRec | null): FilingFacts {
   const c = customer(inv.customer_id);
   return {
     declaration_ref: r.declaration_ref,
@@ -1053,7 +1065,7 @@ function filingFacts(r: RealisationRec, inv: InvoiceRec, payment: PaymentRec): F
     invoice_amount: D.roundMoney(inv.total, inv.currency),
     realised_amount: r.amount ?? "0",
     realised_on: r.realised_on,
-    payment_reference: payment.bank_reference,
+    payment_reference: payment?.bank_reference ?? null,
     bank_advice_ref: null,
     buyer_name: c?.name ?? null,
     buyer_country: c?.country ?? null,
@@ -1204,7 +1216,7 @@ export function importStatement(text: string, currency?: string | null): Stateme
       issues.push({ line_no: row.line_no, code: "rejected", detail: err instanceof Error ? err.message : "Rejected" });
     }
   }
-  return { account: null, created, format: parsed.format, issues, skipped_debits: parsed.skipped_debits, skipped_duplicates: duplicates };
+  return { account: null, already_imported: false, created, format: parsed.format, issues, skipped_debits: parsed.skipped_debits, skipped_duplicates: duplicates };
 }
 
 /** AI twin of RCP-02: a bank advice email read into a payment for a person to check. Synthetic but consistent. */
@@ -1270,7 +1282,8 @@ export function recordStage(id: string, body: StageRecord, ifMatch?: string | nu
   const p = stageProblem(r, body.stage, scheme);
   if (p) raise(p);
   const inv = findInvoice(r.invoice_id);
-  const payment = findPayment(r.payment_id);
+  // An opening realisation (imported, ADR 0114) has no payment recorded here.
+  const payment = r.payment_id ? findPayment(r.payment_id) : null;
   const next = applyStage({ ...realisationRead(r), amount: r.amount }, body, scheme!, today(), filingFacts(r, inv, payment));
   Object.assign(r, { ...next, allocation_id: r.allocation_id });
   delete (r as Partial<Realisation>).amounts_visible;
@@ -1390,9 +1403,10 @@ export function createIrm(body: RemittanceCreate, at?: string): RemittanceDetail
   return remittanceRead(rec);
 }
 
-export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): RemittanceDetail {
+export function allocateIrm(id: string, body: RemittanceAllocate, ifMatch?: string | number | null, at?: string): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const available = D.sub(r.amount, D.sum(irmLive(r.id).map((a) => a.amount)));
   const mappable = new Map<string, MappableInvoice>(
     db().invoices.map((i) => [
@@ -1442,9 +1456,10 @@ export function allocateIrm(id: string, body: RemittanceAllocate, at?: string): 
   return remittanceRead(r);
 }
 
-export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null): RemittanceDetail {
+export function undoIrmAllocation(id: string, allocationId: string, reason?: string | null, ifMatch?: string | number | null): RemittanceDetail {
   requireWrite();
   const r = findIrm(id);
+  checkVersion(r.version, ifMatch, true);
   const a = db().remittanceAllocations.find((x) => x.id === allocationId && x.remittance_id === id);
   if (!a) throw notFound("remittance_allocation_not_found");
   if (a.reversed_at) throw conflict("remittance_allocation_reversed");
@@ -1626,6 +1641,7 @@ export function createIncentive(body: IncentiveCreate, at?: string): Incentive {
     pack_code: WORKSPACE.pack,
     programme_code: programme.code,
     programme_name: programme.name,
+    programme_kind: programme.kind,
     shipment_id: s.id,
     invoice_id: invoice?.id ?? null,
     customs_declaration_id: body.customs_declaration_id ?? (body.declaration_ref ? null : s.declaration_id),
@@ -1636,6 +1652,7 @@ export function createIncentive(body: IncentiveCreate, at?: string): Incentive {
     currency,
     expected_amount: body.expected_amount === undefined || body.expected_amount === null ? null : D.roundMoney(String(body.expected_amount), currency!),
     claimed_amount: body.claimed_amount === undefined || body.claimed_amount === null ? null : D.roundMoney(String(body.claimed_amount), currency!),
+    claimed_amount_source: body.claimed_amount === undefined || body.claimed_amount === null ? null : "person",
     received_amount: body.received_amount === undefined || body.received_amount === null ? null : D.roundMoney(String(body.received_amount), currency!),
     claim_deadline: body.claim_deadline ?? null,
     broker_party_id: body.broker_party_id ?? null,
@@ -1675,6 +1692,14 @@ export function updateIncentive(id: string, body: IncentiveUpdate, ifMatch?: str
   }
   for (const k of ["expected_amount", "claimed_amount", "received_amount"] as const) {
     if (body[k] !== undefined) next[k] = body[k] === null ? null : D.normalize(String(body[k]));
+  }
+  // A typed amount (or a clear) takes the source over; a body without the key leaves amount and source alone.
+  if (body.claimed_amount !== undefined) next.claimed_amount_source = body.claimed_amount === null ? null : "person";
+  // Backend #703: a currency change on a claim whose amount came from the shipping bill drops that amount and its source
+  // (the copied value was in the old currency). A person's own amount in the same request wins, so it is left alone.
+  if (body.claimed_amount === undefined && body.currency !== undefined && body.currency !== c.currency && c.claimed_amount_source === "declaration") {
+    next.claimed_amount = null;
+    next.claimed_amount_source = null;
   }
   if (body.declaration_data !== undefined && body.declaration_data !== null) next.declaration_data = { ...body.declaration_data } as Incentive["declaration_data"];
   const blockers = evaluateBlockers(programme, factsFor(next));

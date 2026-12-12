@@ -20,7 +20,8 @@ pnpm test                      # vitest (tests/unit + **/__tests__)
 pnpm e2e                       # playwright: builds, then every route at desktop + phone
 pnpm check:wording             # fails if UI text says "agent"
 pnpm check                     # typecheck + lint + test + wording (the gate)
-pnpm api:types                 # openapi-typescript from the backend's openapi.json → lib/api/schema.d.ts
+pnpm contract:sync [path]      # copy the backend contract to contracts/openapi.json and regenerate the client
+pnpm api:check                 # generated client matches contracts/openapi.json (runs in CI)
 ```
 
 ## Layout
@@ -39,7 +40,7 @@ lib/format.ts  lib/tone.ts  lib/cn.ts  lib/use-now.ts  lib/auth/session.ts
 
 ## Data: one interface, two adapters
 
-Each domain module exports an interface (`OperationsApi`), an `http` adapter that calls the endpoint from backend brief §5 with `request()`, a `mock` adapter that serves synthetic fixtures through `mockResponse()`, and TanStack Query hooks. `NEXT_PUBLIC_API_MODE=http` switches every domain to the backend. Mock mutations update module-level state so the UI reacts (approve → item leaves the queue). Fixture times are relative to now (`fromNow`) so clocks stay live. When the backend publishes `openapi.json`, run `pnpm api:types` and replace hand-written types with the generated ones.
+Each domain module exports an interface (`OperationsApi`), an `http` adapter that calls the endpoint from backend brief §5 with `request()`, a `mock` adapter that serves synthetic fixtures through `mockResponse()`, and TanStack Query hooks. `NEXT_PUBLIC_API_MODE=http` switches every domain to the backend. Mock mutations update module-level state so the UI reacts (approve → item leaves the queue). Fixture times are relative to now (`fromNow`) so clocks stay live. Types come from the committed contract `contracts/openapi.json`: update it with `pnpm contract:sync <backend openapi.json>` (CI checks it with `pnpm api:check`) and replace hand-written types with the generated ones.
 
 ## Rules
 

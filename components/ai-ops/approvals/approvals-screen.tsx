@@ -196,6 +196,8 @@ export function ApprovalsScreen() {
 
   // Keyboard (J/K/A/E/R, ⌘↵): only while nothing modal is open.
   const blocked = !!rejecting || batchOpen || !!confirming;
+  // A / E / R decide the selected item, so they fire only while focus is in the queue (not on a detail-pane button).
+  const inQueue = () => !!document.activeElement?.closest("[data-queue-scroll]");
   const move = (dir: 1 | -1) => {
     const id = stepSelection(order, effectiveId, dir);
     if (id) select(id);
@@ -210,15 +212,15 @@ export function ApprovalsScreen() {
   };
   useShortcut({ id: "approvals-next", keys: "j", group: "approvals", label: tx("approvals.keyboard.next"), run: () => !blocked && move(1) });
   useShortcut({ id: "approvals-prev", keys: "k", group: "approvals", label: tx("approvals.keyboard.previous"), run: () => !blocked && move(-1) });
-  useShortcut({ id: "approvals-approve", keys: "a", group: "approvals", label: tx("approvals.keyboard.approve"), run: () => !blocked && approvable(selected) && void doApprove(selected) });
+  useShortcut({ id: "approvals-approve", keys: "a", group: "approvals", label: tx("approvals.keyboard.approve"), run: () => !blocked && inQueue() && approvable(selected) && void doApprove(selected) });
   useShortcut({ id: "approvals-approve-mod", keys: "mod+enter", group: "approvals", allowInInput: true, label: tx("approvals.keyboard.approve"), run: () => !blocked && approvable(selected) && void doApprove(selected) });
-  useShortcut({ id: "approvals-edit", keys: "e", group: "approvals", label: tx("approvals.keyboard.edit"), run: () => !blocked && canDecide && toggleEdit() });
+  useShortcut({ id: "approvals-edit", keys: "e", group: "approvals", label: tx("approvals.keyboard.edit"), run: () => !blocked && inQueue() && canDecide && toggleEdit() });
   useShortcut({
     id: "approvals-reject",
     keys: "r",
     group: "approvals",
     label: tx("approvals.keyboard.reject"),
-    run: () => !blocked && canDecide && selected?.status === "pending" && setRejecting(selected),
+    run: () => !blocked && inQueue() && canDecide && selected?.status === "pending" && setRejecting(selected),
   });
   usePaletteAction(
     pending && canDecide && eligible.length > 0

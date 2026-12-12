@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "Requiere decisión",
       "cleared": "Descartada",
-      "confirmed": "Confirmada"
+      "confirmed": "Confirmada",
+      "authorised": "Autorizada",
+      "superseded": "Sustituida por una verificación más reciente"
     },
     "entityType": {
       "individual": "Persona física",
@@ -72,7 +74,8 @@
       "clear": "Descartar coincidencia",
       "confirm": "Confirmar coincidencia",
       "viewEntry": "Ver entrada de la lista",
-      "screenParty": "Verificar una contraparte"
+      "screenParty": "Verificar una contraparte",
+      "authorise": "Autorizar la operación"
     },
     "decide": {
       "title": "Decidir esta coincidencia",
@@ -83,7 +86,12 @@
       "clearTitle": "Descartar esta coincidencia",
       "confirmTitle": "Confirmar esta coincidencia",
       "clearedToast": "Coincidencia descartada. {party} ya no está retenida por ella.",
-      "confirmedToast": "Coincidencia confirmada para {party}. Decide qué pasa con la operación."
+      "confirmedToast": "Coincidencia confirmada para {party}. Decide qué pasa con la operación.",
+      "authoriseTitle": "Autorizar esta operación",
+      "authoriseHelp": "Es la parte de la lista, pero esta operación está permitida (una licencia, una licencia general o mercancías fuera de las medidas). Se levanta la retención de esta parte.",
+      "authorisedToast": "Operación autorizada para {party}. Se levanta la retención.",
+      "referenceLabel": "Licencia o base legal",
+      "referenceHelp": "El número de licencia, la licencia general o el dictamen jurídico que permite esta operación."
     },
     "hold": {
       "title": "Retenida por verificación",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "Requieren decisión",
-      "all": "Todas las verificaciones"
+      "all": "Todas las verificaciones",
+      "unresolved": "Sin resolver",
+      "latestOnly": "La más reciente por parte"
     },
     "summary": {
       "pending": "{count, plural, one {# coincidencia requiere decisión} other {# coincidencias requieren decisión}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "Elige si es la parte de la lista.",
       "reason_too_short": "Indica el motivo en al menos 10 caracteres, para que alguien pueda seguirlo más adelante.",
-      "already_decided": "Otra persona ya decidió esta coincidencia."
+      "already_decided": "Otra persona ya decidió esta coincidencia.",
+      "authorisation_reference_required": "Indique la licencia o la base legal que permite esta operación."
     },
     "noun": "verificaciones",
     "col": {
@@ -123,7 +134,8 @@
       "country": "País",
       "when": "Verificada",
       "matches": "Coincidencias",
-      "by": "Verificada por"
+      "by": "Verificada por",
+      "confirmed": "Confirmadas"
     },
     "listsCount": "{count, plural, one {# lista} other {# listas}}",
     "noMatches": "Sin coincidencias",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {# posible coincidencia} other {# posibles coincidencias}}",
     "drawerTitle": "Verificación",
     "drawerSubtitle": "Verificada {when}",
-    "decidingFor": "Decidiendo: {name}"
+    "decidingFor": "Decidiendo: {name}",
+    "carried": "Decisión trasladada de una verificación anterior",
+    "authorisation": "Autorización: {ref}",
+    "noAuthorise": "Solo un propietario puede autorizar una coincidencia confirmada.",
+    "confirmedHold": {
+      "title": "Coincidencia confirmada",
+      "body": "{party} es una coincidencia confirmada. Los pedidos y documentos siguen retenidos hasta que un propietario autorice la operación."
+    },
+    "confirmedOf": "{count, plural, one {# confirmada} other {# confirmadas}}",
+    "entryRef": "Referencia de la entrada",
+    "subList": "Sublista",
+    "listsPanel": {
+      "title": "Listas verificadas",
+      "on": "Activa",
+      "off": "Desactivada",
+      "licenceUnverified": "Licencia sin verificar",
+      "version": "Versión {version} · {count, plural, one {# entrada} other {# entradas}}",
+      "noVersion": "Aún no cargada",
+      "source": "Archivo del editor"
+    },
+    "tab": {
+      "title": "Verificaciones",
+      "empty": "Aún sin verificar. Las partes se verifican al añadirse, al cambiar y cada vez que se actualiza una lista.",
+      "latest": "Más reciente",
+      "open": "Abrir la verificación",
+      "more": "Mostrar más",
+      "state": "Verificación"
+    }
   },
   "insurance": {
     "title": "Pólizas de seguro",
@@ -267,7 +306,6 @@
       "declarations": "Declaraciones"
     },
     "showArchived": "Mostrar archivadas",
-    "readOnly": "Solo un propietario o un administrador puede añadir o modificar pólizas.",
     "emptyTitle": "Aún no hay pólizas",
     "added": "Se añadió la póliza {no}",
     "saved": "Se guardó la póliza {no}",
@@ -396,7 +434,32 @@
       "emptyTitle": "No hay declaraciones",
       "empty": "Declara los embarques bajo tu póliza flotante antes de que salgan.",
       "emptyFiltered": "Ninguna declaración coincide con estos filtros."
-    }
+    },
+    "readOnlyFinance": "Solo las personas con acceso a finanzas pueden añadir o modificar pólizas y declaraciones.",
+    "estimate": "Estimación",
+    "estimateNote": "Es una estimación. Las cifras de EximFlow la sustituyen al guardar.",
+    "restorePolicy": "Restaurar póliza",
+    "restoredToast": "Póliza {no} restaurada",
+    "reload": "Recargar",
+    "staleNote": "Otra persona modificó esta declaración. Recarga para ver su versión.",
+    "errors": {
+      "policy_terms_mismatch": "Las condiciones de cobertura no coinciden con el tipo de póliza: las pólizas de transporte necesitan condiciones de transporte y las de crédito, condiciones de crédito.",
+      "policy_currency_mismatch": "Usa la moneda de la póliza.",
+      "policy_no_taken": "Otra póliza ya usa este número de póliza.",
+      "policy_in_use": "Hay declaraciones o reclamaciones abiertas que usan esta póliza, así que no se puede archivar.",
+      "declaration_exists": "Este embarque ya está declarado bajo esta póliza.",
+      "policy_not_marine": "Las declaraciones se hacen bajo una póliza flotante de transporte.",
+      "policy_not_valid_on_date": "La fecha de salida está fuera del periodo de la póliza.",
+      "freight_required": "Introduce el flete: el Incoterm no lo incluye.",
+      "declaration_currency_mismatch": "Declara en la moneda de la póliza.",
+      "certificate_no_required": "Introduce el número de certificado que emitió la aseguradora.",
+      "declaration_transition_invalid": "La declaración no puede pasar a ese estado desde aquí."
+    },
+    "overLimit": {
+      "per_shipment": "Supera el límite por embarque",
+      "annual": "Supera el límite anual"
+    },
+    "stalePolicyNote": "Otra persona modificó esta póliza. Recarga para ver su versión."
   },
   "claims": {
     "title": "Reclamaciones",
@@ -770,5 +833,94 @@
     "clearFilters": "Borrar filtros",
     "downloadCsv": "Descargar como CSV",
     "fixFields": "{count, plural, one {# campo requiere atención} other {# campos requieren atención}}"
+  },
+  "exportLicences": {
+    "title": "Licencias de exportación",
+    "subtitle": "Licencias para bienes controlados: saldos, vigencia, países y usuarios finales permitidos.",
+    "noun": "licencia de exportación",
+    "one": "Licencia de exportación",
+    "emptyTitle": "Aún no hay licencias de exportación",
+    "emptyBody": "Las licencias registradas para bienes controlados aparecen aquí con lo que queda en cada una.",
+    "number": "Licencia",
+    "regime": "Lista de control",
+    "authority": "Autoridad",
+    "kindLabel": "Tipo",
+    "kind": {
+      "individual": "Individual",
+      "global": "Global",
+      "general": "General"
+    },
+    "statusLabel": "Estado",
+    "status": {
+      "valid": "Vigente",
+      "not_yet_valid": "Aún no vigente",
+      "expired": "Vencida",
+      "exhausted": "Agotada"
+    },
+    "quick": {
+      "valid": "Vigentes",
+      "expiring": "Vencen en 60 días"
+    },
+    "validity": "Vigencia",
+    "validFrom": "Vigente desde",
+    "validTo": "Vigente hasta",
+    "openEnded": "Sin fecha de fin",
+    "valueLeft": "Valor restante",
+    "quantityLeft": "Cantidad restante",
+    "ofCap": "de {cap}",
+    "noCap": "Sin tope",
+    "balances": "Saldos",
+    "balanceLabel": "{what}: queda el {pct}%",
+    "countries": "Países permitidos",
+    "endUsers": "Usuarios finales permitidos",
+    "anyCountry": "Sin restricción de países",
+    "anyEndUser": "Sin restricción de usuarios finales",
+    "tabs": {
+      "overview": "Resumen",
+      "drawdowns": "Consumos",
+      "statements": "Declaraciones de usuario final"
+    },
+    "drawdown": {
+      "date": "Fecha",
+      "note": "Uso",
+      "value": "Valor",
+      "quantity": "Cantidad",
+      "source": "Origen",
+      "reversed": "Revertido: {reason}",
+      "emptyTitle": "Aún no se ha consumido nada",
+      "emptyBody": "Aquí aparecen los envíos que usan esta licencia.",
+      "caption": "Consumos de esta licencia"
+    },
+    "statement": {
+      "add": "Añadir declaración",
+      "title": "Añadir una declaración de usuario final",
+      "hint": "La declaración firmada del usuario final. El archivo se guarda como documento en su ficha.",
+      "party": "Usuario final",
+      "signedOn": "Firmada el",
+      "validTo": "Válida hasta",
+      "drop": "Suelta aquí la declaración firmada",
+      "dropHint": "PDF o imagen, hasta 25 MB",
+      "save": "Subir y añadir",
+      "cancel": "Cancelar",
+      "fileRequired": "Elige la declaración firmada.",
+      "partyRequired": "Elige el usuario final.",
+      "added": "Declaración añadida",
+      "remove": "Quitar",
+      "removed": "Declaración eliminada",
+      "signed": "Firmada {date}",
+      "until": "válida hasta {date}",
+      "document": "Declaración firmada",
+      "emptyTitle": "Sin declaraciones de usuario final",
+      "emptyBody": "Sube la declaración firmada de cada usuario final que cubre esta licencia.",
+      "expired": "Vencida",
+      "uploadLabel": "Declaración de usuario final {number}",
+      "removeTitle": "¿Quitar esta declaración?",
+      "removeBody": "La declaración se separa de la licencia. El documento sigue en la ficha del usuario final.",
+      "removeConfirm": "Quitar declaración"
+    },
+    "linkCard": {
+      "title": "Licencias de exportación",
+      "body": "Saldos, vigencia y declaraciones de usuario final para bienes controlados."
+    }
   }
 }

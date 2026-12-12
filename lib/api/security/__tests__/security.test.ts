@@ -1,26 +1,49 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { etagFor } from "@/lib/api/core";
-import { fixtureId, resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
+import { fixtureId, mockAuditRows, resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
-import { otherSessions, policyErrors, regionLabel, securityMock as m, twoFactorImpact } from "@/lib/api/security";
+import { otherSessions, regionLabel, securityMock as m, setMockSessionTwoFactor } from "@/lib/api/security";
 
 beforeEach(() => resetSetupMocks());
 
 describe("security", () => {
-  it("explains the impact of requiring two-step sign-in", async () => {
+  it("ac5_mock_matches_the_contract_shape", async () => {
     const p = await m.policy();
-    expect(twoFactorImpact(p, true)).toBe("3 people will be asked to set up two-step sign-in next time they sign in.");
-    expect(twoFactorImpact(p, false)).toBeNull();
-    expect(regionLabel(p.data_region)).toBe("India (Mumbai)");
-    expect(policyErrors({ allowed_sign_in: [], session_timeout_hours: 5 })).toEqual({ allowed_sign_in: "Keep at least one way to sign in.", session_timeout_hours: "Choose one of the listed session lengths." });
+    expect(Object.keys(p).sort()).toEqual(["require_two_factor", "session_two_factor", "sso"]);
+    expect(p).toMatchObject({ require_two_factor: false, session_two_factor: true });
+    expect(typeof p.sso).toBe("string");
+    expect(regionLabel("in-west-1")).toBe("India (Mumbai)");
+    expect(regionLabel("xx-1")).toBe("xx-1");
+    const before = mockAuditRows().length;
+    expect(await m.savePolicy({ require_two_factor: true })).toMatchObject({ require_two_factor: true, session_two_factor: true });
+    expect(mockAuditRows().length).toBe(before + 1);
+    await m.savePolicy({ require_two_factor: true }); // same value: no audit
+    expect(mockAuditRows().length).toBe(before + 1);
+    expect((await m.savePolicy({ require_two_factor: false })).require_two_factor).toBe(false);
   });
-  it("saves the policy with versions; owners and admins only", async () => {
-    const p = await m.policy();
-    const saved = await m.savePolicy({ require_two_factor: true, allowed_sign_in: ["google"], session_timeout_hours: 24 }, etagFor(p.version));
-    expect(saved).toMatchObject({ require_two_factor: true, version: p.version + 1 });
-    expect((await fails(m.savePolicy({ require_two_factor: false, allowed_sign_in: ["google"], session_timeout_hours: 24 }, etagFor(p.version)))).status).toBe(412);
-    setMockActor({ role: "finance" });
-    expect((await fails(m.savePolicy({ require_two_factor: false, allowed_sign_in: ["google"], session_timeout_hours: 24 }, etagFor(saved.version)))).status).toBe(403);
+  it("ac5_mock_refuses_enabling_without_own_second_factor", async () => {
+    setMockSessionTwoFactor(false);
+    expect((await m.policy()).session_two_factor).toBe(false);
+    const e = await fails(m.savePolicy({ require_two_factor: true }));
+    expect(e.status).toBe(409);
+    expect(e.code).toBe("two_factor_enable_first");
+    expect((await m.policy()).require_two_factor).toBe(false);
+    resetSetupMocks();
+    expect((await m.policy()).session_two_factor).toBe(true);
+  });
+  it("ac5_mock_refuses_true_without_own_second_factor_even_when_already_on", async () => {
+    await m.savePolicy({ require_two_factor: true });
+    setMockSessionTwoFactor(false);
+    const e = await fails(m.savePolicy({ require_two_factor: true }));
+    expect(e.status).toBe(409);
+    expect(e.code).toBe("two_factor_enable_first");
+    expect((await m.savePolicy({ require_two_factor: false })).require_two_factor).toBe(false);
+  });
+  it("ac4_mock_save_needs_settings_manage", async () => {
+    setMockActor({ role: "admin" });
+    expect((await m.savePolicy({ require_two_factor: true })).require_two_factor).toBe(true);
+    setMockActor({ role: "viewer" });
+    expect((await fails(m.savePolicy({ require_two_factor: false }))).status).toBe(403);
+    expect((await m.policy()).require_two_factor).toBe(true);
   });
   it("revokes other sessions, not this one", async () => {
     const s = await m.sessions();

@@ -125,6 +125,8 @@ function SendDialog({ po, onClose }: { po: PurchaseOrderDetail; onClose: () => v
   const [body, setBody] = useState(t("send.defaultBody", { ref: po.ref }));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Null when the supplier is withheld from this role; then there is no one to send to.
+  const supplierId = po.supplier_id;
   return (
     <Dialog
       open
@@ -140,12 +142,13 @@ function SendDialog({ po, onClose }: { po: PurchaseOrderDetail; onClose: () => v
           <Button
             variant="primary"
             loading={busy}
-            disabled={!contact}
+            disabled={!contact || !supplierId}
             onClick={async () => {
+              if (!supplierId) return;
               setBusy(true);
               setError(null);
               try {
-                await callOp("send_message", { body: { channel, contact_ids: [contact], party_id: po.supplier_id, subject_type: "purchase_order", subject_id: po.id, subject: channel === "email" ? subject : null, body, document_ids: po.document ? [po.document.document_id] : [], confirm_first_contact: true } });
+                await callOp("send_message", { body: { channel, contact_ids: [contact], party_id: supplierId, subject_type: "purchase_order", subject_id: po.id, subject: channel === "email" ? subject : null, body, document_ids: po.document ? [po.document.document_id] : [], confirm_first_contact: true } });
                 toast(t("send.queued", { ref: po.ref }), { tone: "ok", description: t("send.queuedHint"), undo: () => toast(t("send.undone"), { tone: "info" }) });
                 onClose();
               } catch (err) {

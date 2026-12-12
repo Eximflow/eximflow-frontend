@@ -1,7 +1,7 @@
 /**
  * Shipments (Group H) types. Everything the backend publishes comes from the generated contract
- * (`lib/api/schema.d.ts`); only the P1 endpoints that aren't in openapi.json yet (split, merge, duplicate, inland
- * trips, share links, shipment costs) have hand-written shapes, each marked `MOCK:` with the endpoint it stands for.
+ * (`lib/api/schema.d.ts`); only the share-link endpoints, which aren't in openapi.json yet, have hand-written shapes, each marked
+ * `MOCK:` with the endpoint it stands for.
  */
 import type { OpInit, OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
@@ -24,7 +24,7 @@ export type ShipmentPhase = Schema<"ShipmentPhase">;
 export type ShipmentStage = Schema<"ShipmentStage">;
 export type ShipmentStatus = Schema<"ShipmentStatus">;
 export type TradeDirection = Schema<"TradeDirection">;
-export type TransportMode = Schema<"TransportMode">;
+export type TransportMode = Schema<"app__core__shipment_constants__TransportMode">;
 export type Incoterm = Schema<"app__core__shipment_constants__IncotermCode">;
 export type PaymentMethod = Schema<"app__core__shipment_constants__PaymentMethod">;
 export type PackingMaterial = Schema<"app__core__shipment_constants__PackingMaterial">;
@@ -34,7 +34,7 @@ export type RiskLevel = Schema<"RiskLevel">;
 export type RiskReason = Schema<"RiskReasonRead">;
 export type MoneyAmount = Schema<"MoneyAmount">;
 export type MoneyTotal = Schema<"app__schemas__shipment__MoneyTotal">;
-export type DeadlineRead = Schema<"DeadlineRead">;
+export type DeadlineRead = Schema<"app__schemas__shipment_execution__DeadlineRead">;
 export type DeadlineKind = Schema<"DeadlineKind">;
 export type ProductCategory = Schema<"ProductCategory">;
 
@@ -115,7 +115,7 @@ export type TaskCreate = Schema<"TaskCreate">;
 export type TaskUpdate = Schema<"TaskUpdate">;
 export type TaskStatus = Schema<"TaskStatus">;
 export type TaskPriority = Schema<"TaskPriority">;
-export type ChecklistItem = Schema<"ChecklistItemRead">;
+export type ChecklistItem = Schema<"app__schemas__records__ChecklistItemRead">;
 
 export type CommunicationLog = Schema<"CommunicationLog">;
 export type CommunicationEntry = Schema<"CommunicationEntry">;
@@ -151,76 +151,29 @@ export type Incentive = Schema<"IncentiveRead">;
 export type ShipmentDocument = Schema<"DocumentRead">;
 export type CheckRun = Schema<"CheckRunRead">;
 
-/* ---------------- P1 endpoints not in openapi.json (MOCK) ---------------- */
+/* ---------------- split, merge, duplicate ---------------- */
 
-/** MOCK: body of POST /shipments/{id}/split — the lines (or part quantities) that move to a new shipment. */
-export interface ShipmentSplitRequest {
-  lines: { line_id: string; quantity: string; packages_count?: number | null }[];
-  /** Copy the parties, route and terms (default) and start the new shipment in planning. */
-  reason?: string | null;
-}
-
-/** MOCK: response of POST /shipments/{id}/split. */
-export interface ShipmentSplitResult {
-  source: Shipment;
-  created: Shipment;
-}
-
-/** MOCK: body of POST /shipments/merge — `from` shipments are folded into `into` and cancelled. */
-export interface ShipmentMergeRequest {
-  into_shipment_id: string;
-  from_shipment_ids: string[];
-  reason: string;
-}
-
-export interface ShipmentMergeResult {
-  shipment: Shipment;
-  merged: { id: string; ref: string }[];
-}
-
-/** MOCK: body of POST /shipments/{id}/duplicate (SHP-22). */
-export interface ShipmentDuplicateRequest {
-  copy_parties?: boolean;
-  copy_route?: boolean;
-  copy_lines?: boolean;
-  etd?: string | null;
-}
-
-export type InlandTripStatus = "planned" | "dispatched" | "in_transit" | "delivered" | "cancelled";
-export type InlandTripLeg = "pre_carriage" | "on_carriage";
-
-/** MOCK: GET /shipments/{id}/trips item (SHP-18). The vehicle document fields follow the country pack. */
-export interface InlandTrip {
-  id: string;
-  shipment_id: string;
-  leg: InlandTripLeg;
-  transporter_party_id: string | null;
-  transporter_name: string | null;
-  vehicle_number: string | null;
-  driver_name: string | null;
-  driver_phone: string | null;
-  /** Consignment note / lorry receipt number (LR in India, CMR in Europe). */
-  consignment_note_no: string | null;
-  /** Pack-specific transport permit, e.g. India's e-way bill; null where the pack has none. */
-  transport_permit_no: string | null;
-  transport_permit_valid_until: string | null;
-  container_ids: string[];
-  from_place: string;
-  to_place: string;
-  planned_departure_at: string | null;
-  departed_at: string | null;
-  arrived_at: string | null;
-  status: InlandTripStatus;
-  notes: string | null;
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export type InlandTripCreate = Omit<InlandTrip, "id" | "shipment_id" | "status" | "version" | "created_at" | "updated_at" | "departed_at" | "arrived_at"> & {
-  status?: InlandTripStatus;
+/** Body of POST /shipments/{id}/split: the lines (or part quantities, decimal strings) that move to a new shipment. */
+export type ShipmentSplitRequest = Omit<Schema<"ShipmentSplitRequest">, "lines"> & {
+  lines: (Omit<Schema<"ShipmentSplitLine">, "quantity"> & { quantity: string })[];
 };
-export type InlandTripUpdate = Partial<Omit<InlandTrip, "id" | "shipment_id" | "version" | "created_at" | "updated_at">>;
+export type ShipmentSplitResult = Schema<"ShipmentSplitResult">;
+/** Body of POST /shipments/merge: `from` shipments are folded into `into` (at `into_version`) and cancelled. */
+export type ShipmentMergeRequest = Schema<"ShipmentMergeRequest">;
+export type ShipmentMergeResult = Schema<"ShipmentMergeResult">;
+/** Body of POST /shipments/{id}/duplicate (SHP-22). */
+export type ShipmentDuplicateRequest = Partial<Schema<"ShipmentDuplicateRequest">>;
+/** `{shipment, skipped}`: the archived parties and products that were left out of the copy. */
+export type ShipmentDuplicateResult = Schema<"ShipmentDuplicateResult">;
+export type SkippedReference = Schema<"SkippedReference">;
+
+export type InlandTripStatus = Schema<"TripStatus">;
+export type InlandTripLeg = Schema<"TripLeg">;
+/** One inland trip. The vehicle document fields follow the country pack (LR / CMR, e-way bill). */
+export type InlandTrip = Schema<"InlandTripRead">;
+/** A trip is always created `planned`; later statuses come from the update. */
+export type InlandTripCreate = Schema<"InlandTripCreate">;
+export type InlandTripUpdate = Schema<"InlandTripUpdate">;
 
 export type ShareScope = "shipment" | "document_set";
 
@@ -254,32 +207,31 @@ export interface ShareLink {
   view_count: number;
 }
 
-export type CostCategory = "freight" | "origin_charges" | "destination_charges" | "customs_broker" | "inland_transport" | "insurance" | "inspection" | "bank_charges" | "other";
+/** SHP-03i: `GET /shipments/{id}/costs`, the generated shapes. */
+export type ShipmentCostItemRead = Schema<"ShipmentCostItemRead">;
+export type ShipmentCostsRead = Schema<"ShipmentCostsRead">;
+export type ShipmentCostTotals = Schema<"ShipmentCostTotals">;
 
-/** MOCK: GET /shipments/{id}/costs item (SHP-03i): what the shipment cost, costed (from the cost sheet) and actual. */
-export interface ShipmentCost {
-  id: string;
+/** The categories the backend sends today; the older cost-sheet names stay valid for the mock's and the margin's inputs. */
+export type CostCategory = ShipmentCostItemRead["category"] | "origin_charges" | "destination_charges" | "inland_transport";
+
+/**
+ * What the shipment cost, costed (from the cost sheet) and actual (from bills). The backend's item, with the three
+ * fields the mock and older callers may leave out (`category_label`, `vendor_bill_id`) optional.
+ */
+export type ShipmentCost = Omit<ShipmentCostItemRead, "category" | "category_label" | "vendor_bill_id"> & {
   category: CostCategory;
-  description: string;
-  /** From the quotation's cost sheet; null when it wasn't costed. */
-  costed: MoneyAmount | null;
-  /** From supplier bills and charges recorded; null until billed. */
-  actual: MoneyAmount | null;
-  /** Rate to the base currency, for the margin. */
-  fx_rate: string | null;
-  party_name: string | null;
-  source_ref: string | null;
-}
+  category_label?: string;
+  vendor_bill_id?: string | null;
+};
 
-/** MOCK: GET /shipments/{id}/costs (amounts only with `finance:read`; `visible: false` hides them). */
-export interface ShipmentCosts {
-  shipment_id: string;
-  visible: boolean;
-  base_currency: string;
-  /** Rate from the shipment's value currency to the base currency (for the margin); null when not known. */
-  value_fx_rate?: string | null;
+/** Amounts only with `finance:read`; `visible: false` hides them. `totals` and `unconverted` come with the real API. */
+export type ShipmentCosts = Omit<ShipmentCostsRead, "items" | "totals" | "unconverted"> & {
   items: ShipmentCost[];
-}
+  totals?: ShipmentCostTotals;
+  /** True when some amounts have no exchange rate and aren't in the totals. */
+  unconverted?: boolean;
+};
 
 /* ---------------- request inputs ---------------- */
 

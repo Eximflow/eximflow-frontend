@@ -3,8 +3,9 @@ import { Geist, Geist_Mono, Poppins } from "next/font/google";
 import { htmlLang, localeDir, scriptFont } from "@/lib/i18n/config";
 import { scriptFontClass } from "@/lib/i18n/fonts";
 import { getLocale, loadMessages } from "@/lib/i18n/server";
+import { CORE_NAMESPACES } from "@/lib/i18n/catalogue";
 import { cookies } from "next/headers";
-import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject } from "@/lib/auth/demo-subjects";
+import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject, resolveDemoSubject } from "@/lib/auth/demo-subjects";
 import { DENSITY_COOKIE, THEME_COOKIE, THEME_COLOR, isDensity, isThemePreference } from "@/lib/theme/config";
 import { ThemeScript } from "@/lib/theme/theme-script";
 import { Providers } from "./providers";
@@ -35,14 +36,15 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
-  const messages = await loadMessages(locale);
+  const messages = await loadMessages(locale, CORE_NAMESPACES); // #133: the rest load per screen
   const jar = await cookies();
   const themePref = jar.get(THEME_COOKIE)?.value;
   const theme = isThemePreference(themePref) ? themePref : "system";
   const densityPref = jar.get(DENSITY_COOKIE)?.value;
   const density = isDensity(densityPref) ? densityPref : "comfortable";
   const subject = jar.get(DEMO_SUBJECT_COOKIE)?.value;
-  const demo = { subject: isDemoSubject(subject) ? subject : null, org: jar.get(DEMO_ORG_COOKIE)?.value ?? null };
+  const demoOrg = jar.get(DEMO_ORG_COOKIE)?.value ?? null;
+  const demo = { subject: isDemoSubject(subject) ? (demoOrg ? resolveDemoSubject(subject, demoOrg).subject : subject) : null, org: demoOrg };
   const fonts = [geist.variable, geistMono.variable, poppins.variable, scriptFontClass(scriptFont(locale))].filter(Boolean).join(" ");
   return (
     <html

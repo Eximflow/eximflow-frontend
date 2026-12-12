@@ -16,7 +16,14 @@
     "change_buyer_commitment": "Cambiar precio, cantidad o fechas acordados con el comprador",
     "delete_data": "Eliminar datos",
     "confirm_memory": "Recordar un dato aprendido por la IA",
-    "adopt_rule": "Añadir una regla de documentos sugerida"
+    "adopt_rule": "Añadir una regla de documentos sugerida",
+    "apply_record_change": "Actualizar un registro con lo que leyó la IA",
+    "submit_lc_application": "Presentar una solicitud de carta de crédito al banco",
+    "save_to_drive": "Guardar documentos en tu unidad",
+    "accept_lc_discrepancies": "Aceptar documentos con discrepancias bajo una carta de crédito",
+    "submit_booking_request": "Enviar una solicitud de reserva a la IA de un socio",
+    "verify_agent_endpoint": "Verificar la dirección de una IA conectada",
+    "approve_report_schedule": "Aprobar una programación de informes a una dirección externa"
   },
   "recipientClasses": {
     "regular_forwarder": "Transitarios y socios logísticos",
@@ -25,7 +32,8 @@
     "bank": "Bancos",
     "government": "Sistemas del gobierno",
     "new_recipient": "Destinatarios nuevos",
-    "other": "Internos"
+    "other": "Internos",
+    "own_storage": "Tu propia unidad"
   },
   "levels": {
     "always_ask": "Preguntar siempre",
@@ -57,7 +65,14 @@
     "low_confidence": "La IA no tiene suficiente seguridad para hacerlo sola.",
     "conditions_not_met": "Esto queda fuera de lo que permitiste que se ejecute solo.",
     "policy_allows": "Hecho por ti, como lo permitiste.",
-    "sent_by_person": "Escrito y enviado por una persona."
+    "sent_by_person": "Escrito y enviado por una persona.",
+    "allowance_exhausted": "La asignación de acciones automáticas de este mes se agotó, así que queda pendiente de tu aprobación.",
+    "untrusted_trigger": "Surgió de un mensaje o documento externo, así que una persona lo revisa primero.",
+    "ai_free_text": "Redactado por la IA y no con tu propia plantilla, así que una persona lo lee primero.",
+    "no_gate": "Esto aún no puede ejecutarse solo: todavía no ha alcanzado ese nivel.",
+    "policy_daily_cap": "Alcanzó el límite de hoy para ejecutarse solo, así que lo revisa una persona.",
+    "workspace_daily_cap": "Tu espacio de trabajo alcanzó el límite de hoy para acciones automáticas, así que lo revisa una persona.",
+    "anomaly_hold": "Hoy se ejecutó solo mucho más de lo habitual, así que una persona revisa este primero."
   },
   "automations": {
     "title": "Automatizaciones",
@@ -117,7 +132,12 @@
     "freight_quotes": "Cotizaciones de flete",
     "live_tracking": "Seguimiento en vivo",
     "collections": "Cobranza",
-    "purser": "Purser"
+    "purser": "Purser",
+    "documentation_desk": "Puesto de documentación",
+    "logistics_desk": "Puesto de logística",
+    "collections_desk": "Puesto de cobranza",
+    "sales_desk": "Puesto de ventas",
+    "external_agents": "IA conectada"
   },
   "deskNames": {
     "documentation": "Puesto de documentación",
@@ -162,7 +182,10 @@
       "dry_run": "Lo habría hecho (modo sombra)"
     },
     "nextSteps": "Próximos pasos",
-    "nextStepsManual": "Lista de comprobación (la IA está desactivada en este puesto)",
+    "nextStepsManual": "Lista de comprobación",
+    "plannedBy": "Planificado por {desk}",
+    "plannedByDesks": "Planificado por los puestos",
+    "notAvailable": "Aún no disponible.",
     "subtitle": "Puestos de IA organizados como los roles de tu equipo",
     "purpose": {
       "documentation": "Lee, revisa y redacta documentos; persigue correcciones y presentaciones.",
@@ -198,6 +221,11 @@
     "offNote": "Este puesto está desactivado. Sus planes siguen siendo legibles y la lista de Próximos pasos de cada registro funciona a mano.",
     "shadowNote": "Modo sombra: el puesto planifica sin mostrar ni enviar nada, para poder medir su precisión.",
     "noCases": "No está trabajando en nada ahora mismo.",
+    "linkHidden": "Un registro vinculado",
+    "caseChanged": "Este caso cambió — recarga",
+    "wakeAiOff": "Activa el equipo en los ajustes de IA para despertarlo",
+    "noCasesNone": "Todavía no hay ningún equipo en marcha.",
+    "noCasesOff": "Este equipo está desactivado.",
     "noTurns": "Todavía nada.",
     "changeAutonomy": "Cambiar",
     "progress": "{done} de {total} hechos",
@@ -228,7 +256,7 @@
     "planDone": "Progreso",
     "nextWakeLabel": "Próxima ejecución",
     "turnsToday": "Ejecuciones de hoy",
-    "turnsOf": "{count} de 12",
+    "turnsOf": "{count} de {cap}",
     "budgetLabel": "Presupuesto",
     "plan": "Plan",
     "turns": "Lo que hizo",
@@ -237,7 +265,14 @@
     "resumedToast": "Plan reanudado.",
     "ran": "Ejecutándose ahora.",
     "ranShadow": "Ejecutándose ahora en modo sombra: no se envía nada.",
-    "nothingNext": "No hay nada que hacer a continuación."
+    "nothingNext": "No hay nada que hacer a continuación.",
+    "waitingOn": {
+      "bank": "Esperando al banco",
+      "person": "Esperando a una persona",
+      "forwarder": "Esperando al transitario",
+      "buyer": "Esperando al comprador",
+      "supplier": "Esperando al proveedor"
+    }
   },
   "risks": {
     "first_contact": "Primer mensaje a este destinatario",
@@ -287,6 +322,7 @@
     "on": "Planifica y propone; todo lo que sale espera aprobación salvo que lo hayas permitido."
   },
   "approvals": {
+    "outOfDate": "Desactualizado",
     "title": "Pendiente para ti",
     "empty": "No hay nada pendiente para ti.",
     "emptyHint": "Las nuevas sugerencias de la IA aparecen aquí a medida que llegan.",
@@ -325,7 +361,8 @@
       "wrong_language": "Idioma equivocado",
       "duplicate": "Ya está hecho",
       "not_needed": "No hace falta",
-      "tone": "Tono o redacción"
+      "tone": "Tono o redacción",
+      "other": "Otro motivo"
     },
     "allowSimilar": "Permitir que los similares se ejecuten solos",
     "allowSimilarHint": "La próxima vez, los mensajes como este a {name} saldrán sin preguntar.",
@@ -466,13 +503,27 @@
       "rejected": "Rechazado",
       "done": "Hecho",
       "dismiss": "Descartar"
-    }
+    },
+    "reportWrong": {
+      "action": "Esto fue un error",
+      "title": "Informar de que fue un error",
+      "whatWasWrong": "¿Qué fue lo incorrecto?",
+      "required": "Elige qué fue lo incorrecto.",
+      "noteLabel": "¿Algo más que debamos saber? (opcional)",
+      "noteHint": "Tu nota llega a quienes ajustan esta automatización.",
+      "noteTooLong": "Máximo 2.000 caracteres.",
+      "confirm": "Informar del error",
+      "criticalTitle": "Esto hará que la automatización pregunte siempre",
+      "criticalBody": "Un destinatario, registro, dato o idioma incorrecto es un error grave, así que las acciones similares pedirán la aprobación de una persona hasta que alguien lo vuelva a permitir.",
+      "demotedToast": "{automation}: «{action}» ahora preguntará siempre antes de enviar",
+      "reported": "Gracias, queda informado como error.",
+      "demotedToastTo": "{automation}: «{action}» para {recipient} ahora preguntará siempre antes de enviar"
+    },
+    "outOfDateInSet": "{count, plural, one {# documento de un conjunto adjunto está desactualizado} other {# documentos de un conjunto adjunto están desactualizados}}"
   },
   "runs": {
     "title": "Ejecuciones de IA",
     "detail": "Ejecución",
-    "steps": "Pasos",
-    "tools": "Herramientas usadas",
     "calls": "Llamadas al modelo",
     "cost": "Costo",
     "timing": "Tiempos",
@@ -481,7 +532,6 @@
       "waiting": "Pendiente para ti",
       "approved": "Aprobado",
       "edited": "Editado y aprobado",
-      "done_for_you": "Hecho por ti",
       "rejected": "Rechazado",
       "undone": "Deshecho",
       "expired": "Caducado",
@@ -497,15 +547,6 @@
       "needs_review": "Requiere revisión",
       "deferred": "Aplazada",
       "failed": "Fallida"
-    },
-    "stepKinds": {
-      "read": "Leyó",
-      "check": "Revisó",
-      "decide": "Decidió",
-      "tool": "Consultó",
-      "propose": "Propuso",
-      "write": "Escribió",
-      "wait": "Esperó"
     },
     "activity": "Actividad de IA",
     "activityEmpty": "Todavía no hay actividad de IA en este registro.",
@@ -565,16 +606,12 @@
     "attempts": "{count, plural, one {# intento} other {# intentos}}",
     "tokens": "Tokens",
     "cached": "{pct} % de caché",
-    "confidence": "Confianza",
     "tiers": {
       "decide": "Modelo pequeño",
       "fast": "Modelo rápido",
       "frontier": "Modelo grande"
     },
-    "output": "Lo que produjo",
     "stepTiming": "Tardó {time}",
-    "noTools": "No se usaron herramientas.",
-    "noEvidence": "No se registró evidencia.",
     "noCalls": "Sin llamadas al modelo: decidieron las reglas.",
     "purpose": "Finalidad",
     "purposes": {
@@ -592,16 +629,19 @@
       "invalid": "Salida no válida"
     },
     "latency": "Tiempo",
-    "workflow": "Flujo de trabajo",
-    "traceId": "Id de traza",
-    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo."
+    "noPrompts": "Nunca se muestran las instrucciones ni la salida bruta del modelo.",
+    "task": "Tarea",
+    "links": {
+      "title": "Vinculado",
+      "document": "Documento {n}",
+      "audit": "{count, plural, one {# registro de auditoría} other {# registros de auditoría}}"
+    }
   },
   "accuracy": {
     "title": "Precisión",
     "shadow": "Modo sombra",
-    "disagreements": "Discrepancias",
     "aiWould": "Lo que habría hecho la IA",
-    "personDid": "Lo que hiciste",
+    "personDid": "Lo que hizo tu equipo",
     "interval": "{value} ({lower}–{upper}, {n} elementos)",
     "early": "Preliminar: menos de 30 elementos",
     "promote": "Cambiar nivel",
@@ -611,7 +651,8 @@
       "partial": "Igual en parte",
       "miss": "Fallo",
       "false_positive": "No hacía falta",
-      "no_human_action": "Nadie actuó"
+      "no_human_action": "Nadie actuó",
+      "pending": "Pendiente de comparar"
     },
     "metrics": {
       "approve_as_is": "Aprobado tal cual",
@@ -622,7 +663,7 @@
     },
     "range": "{lower}–{upper} % · {n, plural, one {# elemento} other {# elementos}}",
     "earlyShort": "Preliminar",
-    "subtitle": "Últimos {days} días, medido en este espacio de trabajo",
+    "subtitle": "{from} – {to}, medido en este espacio de trabajo",
     "intro": "Con qué frecuencia el trabajo de cada tarea se aprueba tal cual o (en modo sombra) coincide con lo que hizo tu equipo. Cada tasa muestra su rango y en cuántos elementos se basa.",
     "synthetic": "Cifras de demostración: sintéticas, no precisión publicada.",
     "jobs": "Tareas",
@@ -630,24 +671,42 @@
     "critical": "{count, plural, one {# error crítico} other {# errores críticos}}",
     "criticalBadge": "Crítico",
     "noCritical": "Sin errores críticos",
-    "shadowWindow": "Modo sombra {start} – {end}",
     "noComparisons": "Todavía no hay comparaciones lado a lado: esta tarea no se ha ejecutado en modo sombra",
-    "trend": "Tendencia de 14 días",
     "open": "Precisión",
     "planner": "Planificador",
-    "samplesTitle": "{job} · discrepancias",
-    "samplesHint": "Donde la IA habría hecho algo distinto de tu equipo.",
-    "noDisagreements": "No hay discrepancias que revisar.",
+    "samplesTitle": "{job} · muestras",
+    "samplesHint": "Lo que habría hecho la IA, junto a lo que hizo tu equipo.",
     "promoteHint": "¿Listo para que haga más? Cambia su nivel desde su preparación.",
-    "nothing": "Nada",
     "field": "Campo",
-    "aiValue": "IA",
-    "personValue": "Persona",
-    "reviewNote": "Nota (opcional)",
     "markReviewed": "Marcar como revisado",
     "reviewedToast": "Marcado como revisado.",
     "publishing": "La precisión solo se publica entre muchos espacios de trabajo y durante al menos 30 días; estas cifras son solo de este espacio de trabajo.",
-    "fieldsCompared": "Campos comparados"
+    "fieldsCompared": "Campos comparados",
+    "samples": "Muestras",
+    "noSamples": "Ninguna muestra coincide.",
+    "all": "Todas",
+    "filterVerdict": "Mostrar muestras",
+    "criticalOnly": "Solo errores críticos",
+    "emptyTitle": "Todavía no se ha medido nada",
+    "emptyBody": "Pon una tarea en «Medir en segundo plano» en los ajustes de IA.",
+    "settingsLink": "Ajustes de IA",
+    "lastRun": "Última ejecución {when}",
+    "noRuns": "No se ha ejecutado en este periodo",
+    "pendingCount": "{count} pendientes de comparar",
+    "openRecord": "Abrir registro",
+    "teamActed": "Tu equipo actuó {when}",
+    "teamDidNothing": "Nadie actuó",
+    "fieldsMatched": "{matched} de {scored} campos coinciden",
+    "notCompared": "Todavía sin comparar. La IA observa hasta el {when}.",
+    "score": "Puntuación",
+    "scoreSame": "Igual",
+    "scoreDifferent": "Distinto",
+    "reviewNote": "Nota de revisión",
+    "reviewNoteHint": "Por qué salió así, por ejemplo que la persona tenía razón.",
+    "reviewNoteRequired": "Escribe una nota breve.",
+    "reviewSave": "Guardar revisión",
+    "reviewCancel": "Cancelar",
+    "reviewedOnly": "Solo revisadas"
   },
   "autonomy": {
     "title": "Autonomía",
@@ -664,7 +723,8 @@
       "lower_bound": "Límite inferior {value} (requiere {need})",
       "critical": "{value, plural, =0 {Sin errores críticos} one {# error crítico} other {# errores críticos}}",
       "golden": "Conjunto de referencia {value} (requiere {need})",
-      "none": "No puede ejecutarse solo: no hay umbral para esto"
+      "none": "No puede ejecutarse solo: no hay umbral para esto",
+      "alwaysAsks": "Siempre pregunta: esta acción no puede ejecutarse sola"
     },
     "refusals": {
       "never_automatic": "Esto siempre necesita la aprobación de una persona.",
@@ -696,7 +756,7 @@
       "hint": "Límites de seguridad por encima de cualquier nivel.",
       "cap": "Acciones automáticas por día",
       "capHint": "En todo el espacio de trabajo. Después, todo espera a una persona hasta mañana.",
-      "capError": "Un número entero de 0 a 500.",
+      "capError": "Un número entero de 1 a 1.000.",
       "budget": "Presupuesto mensual por plan de puesto",
       "budgetHint": "Si se supera, el plan sigue en su orden predeterminado sin modelo.",
       "hold": "Retener las acciones automáticas en un día inusual",
@@ -710,7 +770,25 @@
       },
       "save": "Guardar límites",
       "saved": "Límites guardados.",
-      "conflict": "Otra persona cambió estos límites después de que los abrieras. Se muestran los valores más recientes; vuelve a hacer tu cambio."
+      "conflict": "Alguien cambió estos límites después de que los abrieras. Recarga para ver los valores más recientes y vuelve a hacer tu cambio.",
+      "budgetError": "Un importe de 0,50 a 100,00.",
+      "reload": "Recargar"
+    },
+    "demotedReasons": {
+      "critical_error": "Bajado tras informar de un error",
+      "scan_blocked": "La comprobación de seguridad detuvo un mensaje",
+      "gate_reset": "Restablecido al iniciarse las comprobaciones de seguridad"
+    },
+    "missing": {
+      "samples": "{count, plural, one {Falta # muestra más} other {Faltan # muestras más}}",
+      "lower_bound": "Límite inferior de precisión {actual}% < {need}%",
+      "critical_errors": "{count, plural, one {# error crítico entre los últimos elementos} other {# errores críticos entre los últimos elementos}}",
+      "golden_not_run": "Conjunto de referencia aún sin ejecutar (requiere {need}%)",
+      "golden": "Conjunto de referencia {actual}% < {need}%",
+      "max_auto_per_day": "El límite diario {actual} supera el {need} permitido",
+      "no_gate": "Esta acción no tiene umbral",
+      "level_after_ask_if_unsure": "Este nivel solo se puede fijar después de ganar «Preguntar si hay dudas»",
+      "level_above": "Este nivel es superior al que permite el umbral"
     }
   },
   "memory": {

@@ -10,7 +10,8 @@ import type { Permission } from "@/lib/api/roles/logic";
 import type { ExportsApi } from "./api";
 import type { ExportResource } from "./logic";
 
-const PERMISSION: Record<ExportResource, Permission> = { parties: "master:read", products: "master:read", shipments: "trade:read", quotations: "trade:read", sales_orders: "trade:read", invoices: "finance:read", price_lists: "master:read" };
+/** List exports (a report export is checked against its report, which this adapter doesn't create). */
+const PERMISSION: Record<Exclude<ExportResource, "report">, Permission> = { parties: "master:read", products: "master:read", shipments: "trade:read", quotations: "trade:read", sales_orders: "trade:read", invoices: "finance:read", price_lists: "master:read" };
 
 export const exportsMock: ExportsApi = {
   list: (query) => callOp("list_exports", { query }),
@@ -22,7 +23,7 @@ export const exportsMock: ExportsApi = {
   },
   create: async (body) => {
     // The resource's read permission, as the server checks it (`export_service`).
-    requirePermission(PERMISSION[body.resource]);
+    if (body.resource && body.resource !== "report") requirePermission(PERMISSION[body.resource]);
     return callOp("create_export", { body: body as Schema<"ExportCreate"> });
   },
 };

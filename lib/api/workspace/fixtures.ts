@@ -26,6 +26,7 @@ export function tenantFixture(): Tenant {
     ],
     has_logo: true,
     has_letterhead: false,
+    require_two_factor: false,
     created_at: fromNow(-420 * DAY),
   };
 }

@@ -14,7 +14,7 @@ import type { Schema } from "@/lib/api/core/typed";
 import { getAccessToken, getTenantId } from "@/lib/auth/token";
 import { apiErrorFrom } from "@/lib/api/core/errors";
 import { getLocaleContext } from "@/lib/locale-context";
-import { demoUser } from "@/lib/auth/session";
+import { demoPerson } from "@/lib/auth/demo-person";
 import { SAMPLE_FIELDS, boxOf, quoteOf } from "./sample";
 
 export type GenerateRequest = Schema<"GenerateRequest">;
@@ -48,7 +48,7 @@ function version(id: string, v: number, o: Partial<DocumentVersion> = {}): Docum
     generated_document_id: null,
     generated_status: "proposed",
     created_at: fromNow(-(3 - v) * DAY),
-    created_by: demoUser.id,
+    created_by: demoPerson().id,
     locked_at: null,
     locked_by: null,
     archived_at: null,
@@ -137,7 +137,7 @@ if (!hasMockOp("finalize_document"))
     const d = mockDoc(path!.document_id);
     if (d.locked) throw mockError(409, "This version is already final.");
     d.locked = true;
-    d.versions = d.versions.map((v) => (v.is_current ? { ...v, status: "issued", generated_status: "issued", locked_at: new Date().toISOString(), locked_by: demoUser.id } : v));
+    d.versions = d.versions.map((v) => (v.is_current ? { ...v, status: "issued", generated_status: "issued", locked_at: new Date().toISOString(), locked_by: demoPerson().id } : v));
     return mockResponse({ document: docRead(path!.document_id), closed_approval_ids: [] } as unknown as Schema<"FinalizeResult">);
   });
 if (!hasMockOp("revise_document"))
@@ -192,7 +192,7 @@ if (!hasMockOp("confirm_document_field"))
     const d = mockDoc(path!.document_id);
     const i = d.fields.findIndex((f) => f.key === path!.field_key);
     if (i < 0) throw mockError(404, "Field not found");
-    d.fields[i] = { ...d.fields[i], status: "confirmed", reviewed_at: new Date().toISOString(), reviewed_by: demoUser.id, version: d.fields[i].version + 1 };
+    d.fields[i] = { ...d.fields[i], status: "confirmed", reviewed_at: new Date().toISOString(), reviewed_by: demoPerson().id, version: d.fields[i].version + 1 };
     return mockResponse(d.fields[i]);
   });
 if (!hasMockOp("correct_document_field"))
@@ -200,7 +200,7 @@ if (!hasMockOp("correct_document_field"))
     const d = mockDoc(path!.document_id);
     const i = d.fields.findIndex((f) => f.key === path!.field_key);
     if (i < 0) throw mockError(404, "Field not found");
-    d.fields[i] = { ...d.fields[i], value: body?.value ?? null, normalized: body?.value ?? null, status: "corrected", reviewed_at: new Date().toISOString(), reviewed_by: demoUser.id, version: d.fields[i].version + 1 };
+    d.fields[i] = { ...d.fields[i], value: body?.value ?? null, normalized: body?.value ?? null, status: "corrected", reviewed_at: new Date().toISOString(), reviewed_by: demoPerson().id, version: d.fields[i].version + 1 };
     return mockResponse(d.fields[i]);
   });
 

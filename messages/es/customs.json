@@ -306,7 +306,110 @@
     "review": "Revisar",
     "typeInstead": "Escribir otro valor",
     "uploaded": "Se añadió la versión {n} de la lista de control",
-    "versions": "Versiones de la lista de control"
+    "versions": "Versiones de la lista de control",
+    "correctionNote": {
+      "draft": "Redactar nota al representante",
+      "title": "Redactar la nota al representante",
+      "description": "Rellenamos las correcciones de esta checklist y la adjuntamos. La nota espera en Aprobaciones; no se envía nada hasta que una persona la apruebe.",
+      "closingLine": "Frase final",
+      "closingHint": "Opcional, por ejemplo «Envíe hoy la checklist corregida».",
+      "cancel": "Cancelar",
+      "submit": "Redactar nota",
+      "drafted": "Nota de corrección redactada para aprobación",
+      "alreadyDrafted": "La nota ya estaba redactada",
+      "open": "Abrir la nota en Aprobaciones",
+      "status": "Estado de la nota: {status}",
+      "to": {
+        "email": "Al representante por correo electrónico, tras la aprobación",
+        "whatsapp": "Al representante por WhatsApp, tras la aprobación",
+        "phone": "Al representante por teléfono, tras la aprobación",
+        "portal": "Al representante a través de su portal, tras la aprobación"
+      },
+      "errors": {
+        "broker_missing": "Añada primero el representante aduanero en la pestaña Trabajo.",
+        "broker_contact_missing": "El representante no tiene correo ni contacto de WhatsApp. Añada uno en su ficha de tercero.",
+        "checklist_not_returned": "Devuelva primero la checklist.",
+        "correction_note_too_long": "La frase final es demasiado larga. Manténgala por debajo de 2000 caracteres."
+      },
+      "goToJob": "Ir a la pestaña Trabajo",
+      "openBroker": "Abrir la ficha del representante",
+      "statusLine": {
+        "approved": "Nota aprobada",
+        "edited_and_approved": "Nota aprobada con cambios",
+        "rejected": "Nota rechazada",
+        "expired": "Nota caducada",
+        "cancelled": "Nota deshecha"
+      }
+    },
+    "check": {
+      "loading": "Comprobando la lista de control",
+      "reading": {
+        "title": "Todavía se está leyendo la lista de control",
+        "body": "Seguimos leyendo el archivo. Vuelve a intentarlo en un momento."
+      },
+      "retry": "Reintentar",
+      "notCompared": "Aún sin comparar",
+      "compareAgain": "Comparar de nuevo",
+      "manualHint": "Escribe lo que dice la lista de control en los valores que no se pudieron leer; la comprobación se repite.",
+      "viewOnly": "Puedes ver esta lista de control; la decide una persona con acceso de escritura a operaciones.",
+      "empty": {
+        "title": "Todavía no hay nada que comparar",
+        "body": "No se pudo comparar ningún campo de la lista de control con nuestros registros."
+      },
+      "filterLabel": "Mostrar",
+      "filterEmpty": "No hay nada con este filtro.",
+      "filters": {
+        "needs": "Requieren una decisión",
+        "all": "Todas",
+        "changes": "Cambios desde la versión {n}"
+      },
+      "results": {
+        "match": "Coincide",
+        "blocking": "Bloqueante",
+        "check": "Conviene revisar",
+        "not_read": "Sin leer",
+        "no_reference": "Nada con qué comparar"
+      },
+      "rounds": {
+        "fixed": "Corregido",
+        "still_open": "Pedido, aún abierto",
+        "changed_unasked": "Cambiado sin pedirlo"
+      },
+      "since": "Desde la versión {n}",
+      "sources": {
+        "CI": "Factura",
+        "PL": "Lista de empaque",
+        "MASTER": "Embarque",
+        "declaration": "Declaración",
+        "registration": "Registro: {name}",
+        "incentive": "Incentivo: {name}",
+        "rule": "Regla"
+      },
+      "aiUnchecked": "Leído por IA, aún sin comprobar",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "decide": "Decidir",
+      "decideFor": "Decidir {field}",
+      "actions": {
+        "ask_broker": "Pedir al representante que corrija",
+        "broker_right": "El representante tiene razón",
+        "dismissed": "No es importante"
+      },
+      "decisions": {
+        "ask_broker": "Pedido al representante",
+        "broker_right": "El representante tiene razón",
+        "dismissed": "No es importante"
+      },
+      "decisionNote": "Nota",
+      "saveDecision": "Guardar decisión",
+      "changed": "Otra persona lo cambió; revísalo de nuevo",
+      "errors": {
+        "finding_not_decidable": "Solo se puede decidir una diferencia bloqueante o un valor que conviene revisar.",
+        "checklist_decided": "Esta versión ya está decidida."
+      },
+      "blocked": "{count, plural, one {Queda # diferencia bloqueante abierta: decide cada una primero} other {Quedan # diferencias bloqueantes abiertas: decide cada una primero}}",
+      "returnNone": "Pide primero al representante que corrija al menos una diferencia"
+    }
   },
   "errors": {
     "declaration_invalid": "Algunos campos requieren atención.",
@@ -361,5 +464,76 @@
     "egm_filed": "Salida presentada (EGM)",
     "igst_status": "IGST",
     "ooc_granted": "Levante concedido"
+  },
+  "sbImport": {
+    "action": "Importar {doc} presentada",
+    "title": "Importar {doc} presentada",
+    "description": "Sube la {doc} tal como se presentó (el PDF del despachante de aduanas o la impresión de ICEGATE). La leemos y proponemos la declaración. No se registra nada hasta que guardes.",
+    "drop": "Suelta aquí la {doc} (PDF o imagen)",
+    "dropHint": "Hasta 25 MB",
+    "uploading": "Subiendo {name}…",
+    "reading": "Leyendo la {doc}…",
+    "readingHint": "Tarda unos segundos. Deja esto abierto o escribe tú mismo los valores.",
+    "typeValues": "Escribir los valores en su lugar",
+    "manualTitle": "Escribe los valores en el documento y vuelve para proponer",
+    "manualHint": "La lectura de documentos está desactivada en este espacio de trabajo. Abre el documento en una pestaña nueva, escribe los campos de la {doc} y vuelve aquí.",
+    "propose": "Proponer la declaración",
+    "proposing": "Preparando la propuesta…",
+    "tryAgain": "Reintentar",
+    "chooseAnother": "Elegir otro archivo",
+    "stale": "La declaración cambió; revisa de nuevo la {doc}",
+    "bannerCreate": "Valores leídos de la {doc}",
+    "bannerUpdate": "Cambios de la {doc}: {n, plural, one {# campo} other {# campos}}",
+    "bannerHint": "Compáralos con la copia presentada. No se registra nada hasta que guardes.",
+    "errors": {
+      "document_not_export_declaration": "Este documento no es la {doc} presentada. Elige la {doc} tal como se presentó.",
+      "document_without_shipment": "Este documento aún no está vinculado a un envío. Vincúlalo al envío y vuelve a proponer.",
+      "no_export_declaration_type": "El país de origen de este envío aún no tiene un tipo de declaración de exportación en EximFlow. Registra la declaración a mano."
+    },
+    "sections": {
+      "values": "Valores propuestos",
+      "items": "Artículos",
+      "notRead": "No leído",
+      "issues": "Comprobaciones para {country}",
+      "mismatches": "Comparado con la factura"
+    },
+    "forDocument": "Leído de {name}",
+    "changesFor": "Cambios en la declaración registrada ({name})",
+    "was": "antes {value}",
+    "item": "Artículo {n}",
+    "itemTitle": "Artículo {n}: {description}",
+    "marker": {
+      "ai": "Leído por IA",
+      "checked": "Revisado"
+    },
+    "source": "«{quote}»",
+    "sourcePage": "página {page}",
+    "notRead": "No leído: {list}",
+    "nothingNotRead": "Se leyeron todos los valores.",
+    "noIssues": "No hay nada que corregir antes de guardar.",
+    "issue": {
+      "error": "Corregir antes de guardar",
+      "warning": "Revisar"
+    },
+    "matches": "Coincide con la factura",
+    "mismatchRow": "{label} — {doc} {declared} · Factura {invoiced} · {result}",
+    "mismatchResult": {
+      "blocking": "Bloqueante",
+      "check": "Revisar"
+    },
+    "holdsIgst": "Retrasa la devolución del IGST",
+    "noValue": "no indicado",
+    "nothingToChange": "La {doc} registrada ya coincide con este archivo",
+    "nothingToChangeHint": "No hay nada que guardar. Cierra esto o elige otro archivo.",
+    "record": "Revisar y registrar",
+    "recorded": "{doc} {number} registrada",
+    "recordedNoNumber": "{doc} registrada",
+    "incentives": "Los incentivos se actualizan a partir de la {doc} registrada",
+    "seeIncentives": "Ver reclamaciones de incentivos",
+    "done": "Listo",
+    "documentLink": "Abrir el documento",
+    "stillReading": "La {doc} aún se está leyendo. Inténtalo de nuevo en un momento.",
+    "useExisting": "O usar una {doc} ya subida",
+    "readFailed": "No pudimos leer este archivo"
   }
 }

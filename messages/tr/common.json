@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "save": "Değişiklikleri kaydet",
+    "saving": "Kaydediliyor…",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "back": "Geri",
+    "edit": "Düzenle",
+    "create": "Oluştur",
+    "archive": "Arşivle",
+    "restore": "Geri yükle",
+    "delete": "Sil",
+    "retry": "Yeniden dene",
+    "reload": "Yeniden yükle",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "open": "Aç",
+    "more": "Daha fazla",
+    "showMore": "Daha fazlasını göster",
+    "showLess": "Daha azını göster",
+    "loadMore": "Daha fazla yükle",
+    "clearFilters": "Filtreleri temizle",
+    "discard": "Değişiklikleri at",
+    "keepEditing": "Düzenlemeye devam et",
+    "signOut": "Oturumu kapat"
+  },
+  "values": {
+    "notStated": "Belirtilmemiş",
+    "hiddenForRole": "Rolünüz için gizli",
+    "none": "Yok",
+    "yes": "Evet",
+    "no": "Hayır",
+    "unknown": "Bilinmiyor"
+  },
+  "states": {
+    "loading": "Yükleniyor…",
+    "empty": "Henüz burada bir şey yok",
+    "noResults": "Bu filtrelerle eşleşen sonuç yok",
+    "offline": "Çevrimdışısınız. Yeniden bağlandığınızda değişiklikler eşitlenecek.",
+    "reconnecting": "Yeniden bağlanılıyor…",
+    "live": "Canlı",
+    "archived": "Arşivlendi",
+    "aiOff": "Bu çalışma alanında yapay zekâ kapalı"
+  },
+  "errors": {
+    "title": "Bir şeyler ters gitti",
+    "network": "EximFlow'a ulaşılamıyor. Bağlantınızı kontrol edip yeniden deneyin.",
+    "unauthenticated": "Oturumunuz sona erdi. Devam etmek için yeniden oturum açın.",
+    "forbidden": "Rolünüz bunu yapmanıza izin vermiyor. Erişim için bir yöneticiye başvurun.",
+    "costs_hidden": "Rolünüz tedarikçi maliyetlerini göremiyor.",
+    "not_found": "Bu kayıt mevcut değil ya da kaldırıldı.",
+    "has_dependents": "Bu kayıt hâlâ açık işler tarafından kullanılıyor. Önce o işleri kapatın ya da taşıyın.",
+    "archived": "Bu kayıt arşivlendi. Değiştirmek için geri yükleyin.",
+    "ai_disabled": "Bu yapay zekâ özelliği çalışma alanınız için kapalı.",
+    "conflict": "Bu, kaydın mevcut durumuyla çakışıyor. Yeniden yükleyip tekrar deneyin.",
+    "precondition_failed": "Düzenlerken başka biri bunu değiştirdi. Onun sürümünü gözden geçirip yeniden kaydedin.",
+    "precondition_required": "Değiştirmeden önce kaydı yeniden yükleyin.",
+    "validation": "Bazı alanlara bakmanız gerekiyor.",
+    "too_large": "Bu dosya çok büyük.",
+    "rate_limited": "Çok fazla istek var. Bir süre bekleyip yeniden deneyin.",
+    "unavailable": "Bağlı bir hizmet yanıt vermiyor. Bir dakika sonra yeniden deneyin.",
+    "server": "EximFlow tarafında bir sorun oluştu. Bir dakika sonra yeniden deneyin.",
+    "unknown": "Bir şeyler ters gitti. Yeniden deneyin.",
+    "reference": "Referans {traceId}",
+    "conflictVersion": "Sürüm {version} en son sürümdür."
+  },
+  "time": {
+    "now": "şimdi",
+    "overdue": "Gecikmiş",
+    "missed": "{duration} gecikti",
+    "inDuration": "{duration} içinde",
+    "agoDuration": "{duration} önce"
+  },
+  "count": {
+    "items": "{count, plural, =0 {Öğe yok} one {# öğe} other {# öğe}}",
+    "selected": "{count, plural, one {# seçili} other {# seçili}}"
+  },
+  "theme": {
+    "label": "Tema",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  },
+  "density": {
+    "label": "Satır yoğunluğu",
+    "comfortable": "Rahat",
+    "compact": "Sıkı"
+  },
+  "language": {
+    "label": "Dil"
+  },
+  "permission": {
+    "hidden": "Rolünüz için gizli",
+    "noAccess": "Buna erişiminiz yok",
+    "askAdmin": "Rolünüzü değiştirmek için bir çalışma alanı yöneticisine başvurun."
+  },
+  "stream": {
+    "connected": "Canlı güncellemeler açık",
+    "connecting": "Bağlanılıyor…",
+    "reconnecting": "Yeniden bağlanılıyor…",
+    "offline": "Canlı güncellemeler duraklatıldı",
+    "attention": {
+      "approval": "Yeni onay bekliyor: {title}",
+      "approvalGeneric": "Yeni onay bekliyor",
+      "reset": "Canlı güncellemeler yetişti. Sayfa yenilendi."
+    },
+    "view": "Görüntüle"
+  },
+  "format": {
+    "confident": "%{percent} güven",
+    "baseEquivalent": "{amount}, kur: {rate}, tarih: {date}",
+    "overdue": "{duration} gecikmiş",
+    "duration": {
+      "dh": "{d}g {h}sa",
+      "d": "{d}g",
+      "hm": "{h}sa {m}dk",
+      "m": "{m}dk"
+    },
+    "greeting": {
+      "morning": "Günaydın",
+      "afternoon": "İyi öğleden sonralar",
+      "evening": "İyi akşamlar"
+    },
+    "inZone": "{time} {zone}",
+    "yourTime": "Sizin saatinizle {time}",
+    "fiscalYear": "Mali yıl {year}",
+    "fiscalYearSpan": "Mali yıl {start}–{end}"
+  }
+}

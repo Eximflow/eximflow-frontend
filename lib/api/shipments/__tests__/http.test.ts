@@ -41,7 +41,7 @@ describe("http adapter: real paths from openapi.json", () => {
     await shipmentsApi.transition("s1", { track: "ops", to: "booked" }, { ifMatch: 'W/"4"' });
     expect(last()).toMatchObject({ url: `${BASE}/shipments/s1/transitions`, method: "POST", body: { track: "ops", to: "booked" } });
     expect(last().headers.get("If-Match")).toBe('W/"4"');
-    await shipmentsApi.create({ customer_id: "c", destination_country: "DE", incoterm: "CIF", payment_method: "dp" }, { idempotencyKey: "k-1" });
+    await shipmentsApi.create({ customer_id: "c", trade_flow: "direct", destination_country: "DE", incoterm: "CIF", payment_method: "dp" }, { idempotencyKey: "k-1" });
     expect(last().body).toMatchObject({ mode: "sea", is_fcl: true, trade_direction: "export" });
     expect(last().headers.get("Idempotency-Key")).toBe("k-1");
     await shipmentsApi.recordMilestone("s1", { code: "SAILED", actual_at: "2026-12-01T00:00:00Z" }, {});
@@ -77,7 +77,7 @@ describe("http adapter: real paths from openapi.json", () => {
   it("calls the expected paths for the P1 endpoints not in openapi.json yet", async () => {
     await shipmentsApi.split("s1", { lines: [{ line_id: "l1", quantity: "1" }] }, {});
     expect(last()).toMatchObject({ url: `${BASE}/shipments/s1/split`, method: "POST" });
-    await shipmentsApi.merge({ into_shipment_id: "s1", from_shipment_ids: ["s2"], reason: "x" });
+    await shipmentsApi.merge({ into_shipment_id: "s1", from_shipment_ids: ["s2"], reason: "x", into_version: 1 });
     expect(last().url).toBe(`${BASE}/shipments/merge`);
     await shipmentsApi.duplicate("s1", {});
     expect(last().url).toBe(`${BASE}/shipments/s1/duplicate`);

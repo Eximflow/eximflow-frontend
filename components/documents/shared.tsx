@@ -13,7 +13,8 @@ import { usePermissions } from "@/lib/permissions";
 import { StatusText, ErrorPanel } from "@/components/patterns";
 import { IconMinus, IconPlus } from "@/components/ui/icons";
 import { useDocumentTypes, type DocumentRead, type DocumentStatus, type GeneratedStatus } from "@/lib/api/documents";
-import { DOCUMENT_STATUS_TONE, GENERATED_STATUS_TONE, type Guard } from "@/lib/api/documents/logic";
+import { DOCUMENT_STATUS_TONE, GENERATED_STATUS_TONE, PACK_REFUSALS, type Guard } from "@/lib/api/documents/logic";
+import { ApiError } from "@/lib/api/core/errors";
 
 export const useDocT = () => useT("documents");
 export type DocT = ReturnType<typeof useDocT>;
@@ -97,7 +98,18 @@ export function useUrlDialogs() {
 }
 
 /** Error copy for a failed write: the server's words when written for people, else the catalogue's. */
-export const useErrorCopy = useErrorText;
+export function useErrorCopy(): (err: unknown) => string {
+  const base = useErrorText();
+  const t = useDocT();
+  return useCallback(
+    (err: unknown) => {
+      // new document types: the pack documents' refusals read as one sentence that says what to fix
+      if (err instanceof ApiError && err.code && Object.hasOwn(PACK_REFUSALS, err.code)) return t(`errors.${err.code}` as "errors.forwarder_required");
+      return base(err);
+    },
+    [base, t],
+  );
+}
 
 /**
  * Clean document HTML for display: parsed inertly (nothing runs), then scripts, frames, embeds, base/meta tags,

@@ -42,8 +42,11 @@ export const NAV: NavGroup[] = [
     icon: "home",
     items: [
       { id: "operations", href: "/", icon: "pulse", screens: ["HOM-01", "HOM-02"] },
+      { id: "ownerDashboard", href: "/dashboards/owner", icon: "dashboards", permission: "trade:read", screens: ["HOM-04"] },
+      { id: "alerts", href: "/alerts", icon: "bell", permission: "trade:read", screens: ["HOM-04"] },
       { id: "tasks", href: "/tasks", icon: "tasks", count: "tasks", screens: ["TSK-01"] },
       { id: "inbox", href: "/inbox", icon: "inbox", count: "inbox", screens: ["INB-01"] },
+      { id: "cases", href: "/cases", icon: "inbox", permission: "trade:read", screens: ["CAS-01", "CAS-02"] }, // #149
       { id: "notifications", href: "/notifications", icon: "bell", count: "notifications", action: "notifications", screens: ["SH-05"] },
       { id: "calendar", href: "/calendar", icon: "calendar", screens: ["CAL-01"] },
       { id: "activity", href: "/activity", icon: "activity", screens: ["HOM-03"] },
@@ -57,6 +60,7 @@ export const NAV: NavGroup[] = [
       { id: "enquiries", href: "/sales/enquiries", icon: "enquiry", permission: "trade:read", screens: ["ENQ-01"] },
       { id: "quotations", href: "/sales/quotations", icon: "quote", permission: "trade:read", screens: ["QUO-01"] },
       { id: "salesOrders", href: "/sales/orders", icon: "order", permission: "trade:read", match: ["/orders"], screens: ["SO-01"] },
+      { id: "returns", href: "/returns", icon: "order", permission: "trade:read", screens: ["RET-01"] }, // #147
     ],
   },
   {
@@ -64,7 +68,9 @@ export const NAV: NavGroup[] = [
     icon: "po",
     items: [
       { id: "purchaseOrders", href: "/purchasing/orders", icon: "po", permission: "trade:read", screens: ["PO-01"] },
+      { id: "openDemand", href: "/purchasing/demand", icon: "po", permission: "trade:read", screens: ["PO-01"] }, // #242
       { id: "goodsReceipts", href: "/purchasing/receipts", icon: "receipt", permission: "trade:read", screens: ["GRN-01"] },
+      { id: "jobWork", href: "/purchasing/job-work", icon: "po", permission: "trade:read", screens: ["JW-01"] }, // #148
       { id: "rfqs", href: "/purchasing/rfqs", icon: "rfq", permission: "trade:read", screens: ["RFQ-01"] },
       { id: "stock", href: "/stock", icon: "stock", permission: "trade:read", screens: ["STK-01"] },
     ],
@@ -78,6 +84,7 @@ export const NAV: NavGroup[] = [
       { id: "customs", href: "/customs", icon: "customs", permission: "trade:read", screens: ["CUS-01"] },
       { id: "lettersOfCredit", href: "/letters-of-credit", icon: "lc", permission: "trade:read", screens: ["LC-01"] },
       { id: "bankSubmissions", href: "/bank-submissions", icon: "bank", permission: "trade:read", screens: ["BNK-01"] },
+      { id: "guarantees", href: "/guarantees", icon: "bank", permission: "finance:read", screens: ["GTE-01"] }, // #146
       { id: "compliance", href: "/compliance", icon: "compliance", permission: "trade:read", screens: ["CMP-01"] },
       { id: "screening", href: "/compliance/screening", icon: "compliance", permission: "master:read", screens: ["SCR-01"] },
       { id: "claims", href: "/claims", icon: "claims", permission: "trade:read", screens: ["CLM-01"] },
@@ -95,6 +102,7 @@ export const NAV: NavGroup[] = [
       { id: "incentives", href: "/payments/incentives", icon: "incentive", permission: "finance:read", screens: ["INC-01"] },
       { id: "costs", href: "/payments/costs", icon: "costs", permission: "finance:read", screens: ["CST-01"] },
       { id: "forwards", href: "/payments/forwards", icon: "forwards", permission: "finance:read", screens: ["FX-02"] },
+      { id: "commissions", href: "/payments/commissions", icon: "cash", permission: "finance:read", screens: ["AGT-02"] }, // #144
       { id: "licences", href: "/licences", icon: "licence", permission: "finance:read", screens: ["LIC-01"] },
     ],
   },
@@ -141,7 +149,7 @@ export const NAV: NavGroup[] = [
       { id: "profile", href: "/settings/profile", icon: "user", screens: ["SH-07"] },
       { id: "company", href: "/settings/company", icon: "building", permission: "settings:manage", screens: ["SET-02"] },
       { id: "registrations", href: "/settings/registrations", icon: "licence", permission: "settings:manage", screens: ["SET-03"] },
-      { id: "bankAccounts", href: "/settings/bank-accounts", icon: "bank", permission: "settings:manage", screens: ["SET-04"] },
+      { id: "bankAccounts", href: "/settings/bank-accounts", icon: "bank", permission: "finance:read", screens: ["SET-04"] },
       { id: "locations", href: "/settings/locations", icon: "building", permission: "settings:manage", screens: ["SET-05"] },
       { id: "users", href: "/settings/users", icon: "parties", permission: "members:manage", screens: ["SET-06"] },
       { id: "outsidePeople", href: "/settings/outside-people", icon: "parties", permission: "members:manage", screens: ["SET-06b"] },
@@ -159,8 +167,9 @@ export const NAV: NavGroup[] = [
       { id: "aiFeatures", href: "/settings/ai", icon: "sparkle", screens: ["AIA-06"] },
       { id: "aiSkills", href: "/settings/ai/skills", icon: "rules", screens: ["AIA-05"] },
       { id: "externalSystems", href: "/settings/external-systems", icon: "external", permission: "integrations:manage", screens: ["AIA-04"] },
+      { id: "leadSources", href: "/settings/lead-sources", icon: "plug", permission: "settings:manage", screens: ["LEAD-01"] }, // #150
       { id: "bankFacilities", href: "/settings/bank-facilities", icon: "lc", permission: "finance:read", screens: ["BNK-05"] },
-      { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "settings:manage", screens: ["INS-01"] },
+      { id: "insurance", href: "/settings/insurance", icon: "customs", permission: "finance:read", screens: ["INS-01"] },
       { id: "data", href: "/settings/data", icon: "download", permission: "workspace:data", screens: ["IMX-01", "IMX-02"] },
       { id: "audit", href: "/settings/audit", icon: "activity", permission: "audit:read", screens: ["SET-14"] },
       { id: "security", href: "/settings/security", icon: "lock", permission: "tenant:manage", screens: ["SET-15"] },

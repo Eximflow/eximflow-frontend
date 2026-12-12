@@ -11,27 +11,23 @@ import {
   aiAdminApi,
   contentHash,
   diffLines,
-  diffVersions,
   gateOk,
   groupFeatures,
   meterTone,
   meterView,
-  projectMonthEnd,
   resetAiAdminMock,
   rollbackTarget,
   runMockSuite,
   switchBlocker,
-  totalCostUsd,
   usageMock,
   useActivateVersion,
   useAiUsage,
   useSkill,
-  validateBudget,
   validateVersion,
   versionGate,
   voiceMinutes,
-  budgetLeftToday,
   type SkillVersionCreate,
+  type UsageMeterRead,
 } from "@/lib/api/ai-admin";
 import { SKILL_IDS } from "@/lib/api/ai-admin/fixtures";
 
@@ -174,51 +170,40 @@ describe("AI switches", () => {
 });
 
 describe("usage meter", () => {
-  it("computes percentages, tones, projections and overage exactly", () => {
-    const u = { period_start: "2026-12-01", period_end: "2026-12-31", days_elapsed: 10 };
-    const v = meterView({ meter: "voice_minutes", unit: "minute", quantity: "96.04", allowance: "120", cost_usd: "0.5762", daily: [] }, u);
-    expect(v).toMatchObject({ quantity: "96.0", pct: "80.0", tone: "warn", projected: "297.7", projectedOver: true, overage: "0.0" });
-    const over = meterView({ meter: "ai_drafts", unit: "draft", quantity: "512", allowance: "500", cost_usd: null, daily: [] }, u);
-    expect(over).toMatchObject({ tone: "block", overage: "12" });
-    const unlimited = meterView({ meter: "external_agent_calls", unit: "call", quantity: "350", allowance: null, cost_usd: "0.28", daily: [] }, u);
-    expect(unlimited).toMatchObject({ pct: null, tone: "neutral", projectedOver: false, distinct: false });
-    // Record-month meters count each record once: the month-end figure is what's counted so far, not a daily trend.
-    const records = meterView({ meter: "ai_managed_records", unit: "record_month", quantity: "138", allowance: "150", cost_usd: null, daily: [] }, u);
-    expect(records).toMatchObject({ distinct: true, projected: "138", projectedOver: false, pct: "92.0", tone: "warn" });
-    expect(meterTone("79.9")).toBe("neutral");
-    expect(projectMonthEnd("10", 0, 31)).toBe("10");
+  const read = (o: Partial<UsageMeterRead>): UsageMeterRead => ({ meter: "ai_drafts", name: "Drafts", description: "", unit: "draft", unit_label: "drafts", used: "10", included: "500", remaining: "490", overage: "0", percent_used: 2, status: "within", status_label: "", behaviour: "pause", behaviour_label: "", locked: false, paused: false, pauses: [], events: 10, ...o });
+
+  it("shows used, included, percent, tone and overage from the contract's meter", () => {
+    const warn = meterView(read({ meter: "voice_minutes", unit: "minute", used: "96.04", included: "120", percent_used: 80, status: "warning" }));
+    expect(warn).toMatchObject({ quantity: "96.0", allowance: "120.0", pct: "80", tone: "warn", overage: "0.0", distinct: false });
+    const over = meterView(read({ used: "512", overage: "12", percent_used: 102, status: "exhausted", paused: true }));
+    expect(over).toMatchObject({ tone: "block", overage: "12", paused: true });
+    const unlimited = meterView(read({ meter: "external_agent_calls", unit: "call", used: "350", included: null, percent_used: null, status: "no_allowance" }));
+    expect(unlimited).toMatchObject({ pct: null, tone: "neutral", allowance: null });
+    expect(meterView(read({ meter: "ai_managed_records", unit: "record_month" })).distinct).toBe(true);
+    expect(meterTone("within")).toBe("neutral");
+    expect(meterTone("warning")).toBe("warn");
   });
 
-  it("sums cost, hides it when any meter is hidden, and bills voice in tenths of a minute", () => {
-    expect(totalCostUsd([{ cost_usd: "0.5762" }, { cost_usd: "1.10" }])).toBe("1.68");
-    expect(totalCostUsd([{ cost_usd: "1" }, { cost_usd: null }])).toBeNull();
+  it("bills voice in tenths of a minute", () => {
     expect(voiceMinutes("61")).toBe("1.1");
     expect(voiceMinutes("60")).toBe("1.0");
     expect(voiceMinutes("3")).toBe("0.1");
-    expect(budgetLeftToday({ daily_budget_usd: "25.00", spent_today_usd: "7.42" })).toBe("17.58");
-    expect(budgetLeftToday({ daily_budget_usd: "5.00", spent_today_usd: "7.42" })).toBe("0.00");
-    expect(validateBudget("25.5")).toBeNull();
-    expect(validateBudget("-1")).toBe("notPositive");
-    expect(validateBudget("abc")).toBe("invalid");
-    expect(validateBudget("0")).toBe("notPositive");
   });
 
-  it("serves this month with costs for admins only", async () => {
+  it("serves this month's nine meters", async () => {
     const u = await aiAdminApi.usage();
     expect(u.meters).toHaveLength(9);
-    expect(u.meters.every((m) => m.cost_usd !== null)).toBe(true);
-    setCurrentDemo("demo_sales");
-    const hidden = await aiAdminApi.usage();
-    expect(hidden.meters.every((m) => m.cost_usd === null)).toBe(true);
-    expect(hidden.daily_budget_usd).toBeNull();
+    expect(u.current).toBe(true);
+    const past = await aiAdminApi.usage("2026-01");
+    expect(past).toMatchObject({ period: "2026-01", current: false });
   });
 
-  it("changes settings (owners) and validates the budget", async () => {
-    const u = await aiAdminApi.updateUsageSettings({ behaviour: "continue", daily_budget_usd: "40.00" });
-    expect(u).toMatchObject({ behaviour: "continue", daily_budget_usd: "40.00" });
-    expect((await failure(aiAdminApi.updateUsageSettings({ daily_budget_usd: "abc" }))).kind).toBe("validation");
+  it("changes one meter's behaviour (admins only)", async () => {
+    const u = await aiAdminApi.updateUsageSettings({ meter: "voice_minutes", behaviour: "continue" });
+    expect(u.meters.find((m) => m.meter === "voice_minutes")?.behaviour).toBe("continue");
+    expect(u.meters.find((m) => m.meter === "ai_drafts")?.behaviour).toBe("pause");
     setCurrentDemo("demo_ops");
-    expect((await failure(aiAdminApi.updateUsageSettings({ behaviour: "pause" }))).kind).toBe("forbidden");
+    expect((await failure(aiAdminApi.updateUsageSettings({ meter: "ai_drafts", behaviour: "pause" }))).kind).toBe("forbidden");
   });
 
   it("flags meters at 80% and over in the hook", async () => {
@@ -226,18 +211,6 @@ describe("usage meter", () => {
     const { result } = renderHook(() => useAiUsage(), { wrapper: makeWrapper() });
     await waitFor(() => expect(result.current.meters).toHaveLength(9));
     expect(result.current.attention[0]).toMatchObject({ meter: "assistant_questions", tone: "block" });
-    expect(result.current.totalCostUsd).toMatch(/^\d+\.\d{2}$/);
-  });
-
-  it("http adapter calls the expected (not yet contracted) paths", async () => {
-    setApiMode("http");
-    const urls: string[] = [];
-    vi.stubGlobal("fetch", vi.fn(async (url: string) => (urls.push(url), new Response("{}", { status: 200 }))));
-    await aiAdminApi.usage("2026-11");
-    await aiAdminApi.skills();
-    expect(urls[0]).toMatch(/\/api\/v1\/ai\/usage\?month=2026-11$/);
-    expect(urls[1]).toMatch(/\/api\/v1\/skills$/);
-    expect(aiAdminApi.usageExportUrl("2026-11")).toMatch(/\/ai\/usage\/export\?month=2026-11&format=csv$/);
-    expect(diffVersions).toBeTypeOf("function");
+    expect(result.current.paused).toBe(true);
   });
 });

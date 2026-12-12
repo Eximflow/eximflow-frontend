@@ -5,6 +5,7 @@ import type { DeskCaseFilters, DeskKey } from "./types";
 export const desksKeys = {
   all: ["desks"] as const,
   list: () => ["desks", "list"] as const,
+  accuracy: () => ["desks", "accuracy"] as const,
   cases: (f: DeskCaseFilters) => ["desks", "cases", f] as const,
   caseDetail: (id: string) => ["desks", "case", id] as const,
   caseTurns: (id: string) => ["desks", "case", id, "turns"] as const,

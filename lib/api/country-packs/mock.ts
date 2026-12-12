@@ -35,7 +35,7 @@ function list(): CountryPackList {
   return {
     home: mockHomePack(),
     enabled: [...enabledNow()],
-    items: details().map((d) => ({ code: d.code, name: d.name, default_currency: d.default_currency, home: d.home, enabled: d.enabled, realises_proceeds: d.realises_proceeds, incentive_programmes: d.incentive_programmes, parameters: d.parameters })),
+    items: details().map((d) => ({ code: d.code, name: d.name, default_currency: d.default_currency, home: d.home, enabled: d.enabled, realises_proceeds: d.realises_proceeds, incentive_programmes: d.incentive_programmes, parameters: d.parameters, capabilities: d.capabilities, tier: d.tier, tier_label: d.tier_label, facts_verified: d.facts_verified, facts_to_verify: d.facts_to_verify })),
   };
 }
 

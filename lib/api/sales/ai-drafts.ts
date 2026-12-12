@@ -3,10 +3,9 @@
  * {kind, subject}): the AI returns a filled form payload and a field-by-field summary; nothing is
  * saved. The person accepts all or per field (ghost values), then saves as usual.
  *
- * MOCK: POST /ai/drafts not in openapi.json — the request and response types are written here until
- * the backend publishes them (API_PLAN §AI-09, status "new").
+ * Mock mode only: in http mode these reject without a request (real drafts: lib/api/ai-drafts/form-drafts.ts).
  */
-import { request } from "@/lib/api/core/http";
+import { draftKindUnavailable } from "@/lib/api/ai-drafts";
 import { getApiMode } from "@/lib/api/core/config";
 import { dec } from "./decimal";
 import { mocked } from "./adapter";
@@ -189,8 +188,8 @@ export function requestAiDraft(body: AiDraftRequest & { kind: "quotation" }): Pr
 export function requestAiDraft(body: AiDraftRequest & { kind: "proforma" }): Promise<AiDraft<ProformaDraftPayload>>;
 export function requestAiDraft(body: AiDraftRequest): Promise<AiDraft<QuotationDraftPayload | ProformaDraftPayload>> {
   if (getApiMode() === "http") {
-    // MOCK: POST /ai/drafts not in openapi.json
-    return request<AiDraft<QuotationDraftPayload | ProformaDraftPayload>>("/ai/drafts", { method: "POST", body, idempotencyKey: false });
+    // The real quotation draft is `useFormDraft`; the proforma has no backend kind yet.
+    return Promise.reject(draftKindUnavailable());
   }
   return mocked(() => {
     ensureAi();

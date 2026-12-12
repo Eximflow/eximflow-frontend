@@ -3,10 +3,12 @@
  * backend's rules (app/services/message_service.py, message_template_service.py, approval_service.py undo,
  * interaction_service.py). Mutations change module state, so the UI reacts; `resetMessagesMock()` for tests.
  */
-import { mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
+import { callOp, etagFor, mockError, mockResponse, type Subject, type SubjectType } from "@/lib/api/core";
 import { badRequest, byNewest, checkIfMatch, conflict, emitMock, invalid, memberById, mockSession, newUid, notFound, pageOf, requirePermission } from "@/lib/api/operations/mock-kit";
+import { chainSources, outOfDateDocumentIds, type StaleSource } from "@/lib/api/documents/mock-out-of-date";
+import { documentsStaleSource } from "@/lib/api/documents/mock/state";
 import type { MessagesApi, WriteOpts } from "./api";
-import { MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
+import { INTERACTION_EDIT_DAYS, MAX_ATTACHMENT_BYTES, MAX_SCHEDULE_DAYS, MERGE_CATALOGUE, SUBJECT_GROUPS, WHATSAPP_CAPTION_MAX, WHATSAPP_MEDIA, hasMissingMarker, renderTemplate, statusAt, syntaxError, undoUntil, unknownFields, type MergeValues } from "./logic";
 import { baseValues, documentsSeed, interactionsSeed, partiesSeed, receivedSeed, sentSeed, subjectsSeed, templatesSeed, type SeedContact, type SeedDocument, type SeedParty, type SeedSubject } from "./seed";
 import type {
   AttachmentOption,
@@ -22,6 +24,7 @@ import type {
 } from "./types";
 
 const STATUS_LABEL: Record<OutboundStatus, string> = { scheduled: "Scheduled", queued: "Waiting to send", sending: "Sending", sent: "Sent", failed: "Not sent", cancelled: "Undone" };
+const archivedError = () => mockError(409, "This log was removed. Nothing about it can change.", { code: "interaction_archived" }, "Conflict");
 const KIND_LABEL: Record<Interaction["kind"], string> = { call: "Call", meeting: "Meeting", visit: "Visit", email: "Email", whatsapp: "WhatsApp", follow_up: "Follow-up", note: "Note" };
 const PURPOSE_LABEL: Record<MessageTemplate["purpose"], string> = {
   quote_cover: "Quotation cover",
@@ -59,6 +62,26 @@ function seed(): State {
 
 let state: State = seed();
 
+/** This mock's documents for the send-time out-of-date rule (#551), then the documents mock's generated rows. */
+function ownStaleSource(): StaleSource {
+  const own: StaleSource = {
+    fact: (id) => {
+      const d = state.documents.find((x) => x.id === id);
+      return d?.generated ? { ...d.generated, is_current: d.is_current } : undefined;
+    },
+    setItems: (id) => state.documents.find((x) => x.id === id)?.set_item_ids ?? [],
+  };
+  return chainSources(own, documentsStaleSource);
+}
+
+/** Test hook (#551): make a seeded document a generated one (issued, flagged out of date or not), or a merged set file. */
+export function setMockDocumentGenerated(id: string, generated: { status: string; out_of_date: boolean } | undefined, setItemIds?: string[]): void {
+  const d = state.documents.find((x) => x.id === id);
+  if (!d) throw new Error(`no seeded document ${id}`);
+  d.generated = generated;
+  d.set_item_ids = setItemIds;
+}
+
 export function resetMessagesMock(): void {
   state = seed();
 }
@@ -75,9 +98,11 @@ export function mockParty(id: string): SeedParty | undefined {
 }
 
 /** A party's contact who wrote from `address` (email or WhatsApp number), else the first one reachable on the channel. */
-export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp"): SeedContact | undefined {
+export function mockReplyContact(partyId: string, address: string | null | undefined, channel: "email" | "whatsapp" | "a2a"): SeedContact | undefined {
   const p = mockParty(partyId);
   if (!p) return undefined;
+  // An outside AI agent (a2a) is not a person: no contact to reply to.
+  if (channel === "a2a") return undefined;
   const on = (c: SeedContact) => (channel === "email" ? c.email : c.whatsapp);
   const a = address?.toLowerCase();
   return p.contacts.find((c) => a && on(c)?.toLowerCase() === a) ?? p.contacts.find((c) => !!on(c));
@@ -264,6 +289,7 @@ export function mockSend(body: MessageCreate, opts: WriteOpts = {}, thread?: { i
   }
   for (const c of contacts) c.written_before = true;
   const created = new Date(now).toISOString();
+  const staleIds = outOfDateDocumentIds(docs.map((d) => d.id), ownStaleSource());
   const scheduled = !!body.send_at && Date.parse(body.send_at) > now;
   const message: OutboundMessage = {
     id: newUid("out"),
@@ -277,7 +303,7 @@ export function mockSend(body: MessageCreate, opts: WriteOpts = {}, thread?: { i
     contacts: contacts.map((c) => ({ id: c.id, name: c.name })),
     subject: body.channel === "email" ? subjectLine : null,
     body: text,
-    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename })),
+    attachments: docs.map((d) => ({ document_id: d.id, document_type_code: d.document_type_code, filename: d.filename, out_of_date: staleIds.includes(d.id) })),
     template_id: template?.id ?? null,
     whatsapp_template_name: whatsappTemplateName,
     thread_id: thread?.id ?? null,
@@ -414,8 +440,56 @@ export const messagesMock: MessagesApi = {
   },
 
   listInteractions: async (q) => {
-    const list = state.interactions.filter((i) => i.subject_type === q.subject_type && i.subject_id === q.subject_id).sort(byNewest((i) => i.occurred_at));
+    if (q.include_archived) requirePermission("records:archived");
+    const who = q.created_by === "me" ? mockSession.meId : q.created_by;
+    const day = (iso: string) => iso.slice(0, 10);
+    const list = state.interactions
+      .filter((i) => (!q.subject_type || i.subject_type === q.subject_type) && (!q.subject_id || i.subject_id === q.subject_id))
+      .filter((i) => (!who || i.created_by === who) && (!q.kind?.length || q.kind.includes(i.kind)) && (!q.contact_id || i.contact_id === q.contact_id))
+      .filter((i) => (!q.from || day(i.occurred_at) >= q.from) && (!q.to || day(i.occurred_at) <= q.to))
+      .filter((i) => q.include_archived || !i.archived_at)
+      .sort(byNewest((i) => i.occurred_at));
     return mockResponse(pageOf(list, q.cursor, q.limit));
+  },
+  getInteraction: async (id) => {
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    return mockResponse(row);
+  },
+  updateInteraction: async (id, body, ifMatch) => {
+    requirePermission("trade:write");
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    if (row.created_by !== mockSession.meId) throw mockError(403, "Only the person who logged this can change it.", { code: "interaction_not_author" }, "Forbidden");
+    if (row.archived_at) throw archivedError();
+    if (Date.now() - Date.parse(row.created_at) > INTERACTION_EDIT_DAYS * 86_400_000) throw mockError(409, "This can only be edited for 7 days after it was logged.", { code: "interaction_edit_window_closed" }, "Conflict");
+    checkIfMatch(ifMatch, row.version);
+    if (body.summary !== undefined && !body.summary?.trim()) throw invalid("Write what was discussed.", { field: "summary" });
+    if (body.occurred_at && Date.parse(body.occurred_at) > Date.now() + 86_400_000) throw badRequest("An interaction can't be logged more than a day ahead.");
+    if (body.duration_minutes != null && (body.duration_minutes < 0 || body.duration_minutes > 1440)) throw invalid("Duration is 0 to 1,440 minutes.", { field: "duration_minutes" });
+    const next: Interaction = { ...row, ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined)), summary: body.summary?.trim() || row.summary, version: row.version + 1 };
+    state.interactions = state.interactions.map((i) => (i.id === id ? next : i));
+    if (row.task_id && body.next_step_at && body.next_step_at !== row.next_step_at) {
+      // The backend moves the follow-up task's due date with the next step (while the task is open).
+      try {
+        const task = await callOp("get_task", { path: { task_id: row.task_id } });
+        if (!["done", "cancelled"].includes(task.status)) await callOp("update_task", { path: { task_id: row.task_id }, body: { due_at: body.next_step_at }, ifMatch: etagFor(task.version) });
+      } catch {
+        /* a task that is gone or closed stays as it is */
+      }
+    }
+    return mockResponse(next);
+  },
+  archiveInteraction: async (id, ifMatch) => {
+    const row = state.interactions.find((i) => i.id === id);
+    if (!row) throw notFound("We couldn't find that call or meeting.");
+    if (row.created_by !== mockSession.meId && !mockSession.can("settings:manage")) throw mockError(403, "Only the person who logged this or a settings manager can archive it.", { code: "interaction_not_author" }, "Forbidden");
+    if (row.archived_at) throw archivedError();
+    checkIfMatch(ifMatch, row.version);
+    const now = new Date().toISOString();
+    state.interactions = state.interactions.map((i) => (i.id === id ? { ...i, archived_at: now, version: i.version + 1 } : i));
+    emitMock("interaction.archived", row.subject_type, row.subject_id, { id });
+    await mockResponse(null);
   },
   logInteraction: async (body) => {
     requirePermission("trade:write");
@@ -423,6 +497,12 @@ export const messagesMock: MessagesApi = {
     if (Date.parse(body.occurred_at) > Date.now() + 86_400_000) throw badRequest("An interaction can't be logged more than a day ahead.");
     if (body.duration_minutes != null && (body.duration_minutes < 0 || body.duration_minutes > 1440)) throw invalid("Duration is 0 to 1,440 minutes.", { field: "duration_minutes" });
     if (body.contact_id && !state.parties.some((p) => p.contacts.some((c) => c.id === body.contact_id))) throw badRequest("We couldn't find that contact.");
+    if (body.create_task && !body.next_step_at) throw mockError(422, "Pick a date for the next step to create a follow-up task.", { code: "next_step_at_required" }, "Unprocessable");
+    let taskId: string | null = null;
+    if (body.create_task && body.next_step_at) {
+      const task = await callOp("create_task", { body: { subject_type: body.subject_type, subject_id: body.subject_id, title: body.next_step?.trim() || `Follow up: ${KIND_LABEL[body.kind]}`, assignee_user_id: mockSession.meId, due_at: body.next_step_at, priority: "normal" } });
+      taskId = task.id;
+    }
     const now = new Date().toISOString();
     const row: Interaction = {
       id: newUid("int"),
@@ -440,6 +520,10 @@ export const messagesMock: MessagesApi = {
       contact_id: body.contact_id ?? null,
       created_at: now,
       created_by: mockSession.meId,
+      created_by_name: memberById(mockSession.meId)?.name ?? null,
+      archived_at: null,
+      task_id: taskId,
+      version: 1,
     };
     state.interactions = [row, ...state.interactions];
     emitMock("interaction.logged", row.subject_type, row.subject_id, { id: row.id });

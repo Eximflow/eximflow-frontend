@@ -7,19 +7,18 @@
 import { defineMockOp } from "@/lib/api/core/ops";
 import { mockNotFound, mockResponse } from "@/lib/api/core/mock";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
-import * as D from "./decimal";
-import { skillsFixture, usageFixture } from "./fixtures";
+import { skillsFixture, usageFixture, type UsageOverrides } from "./fixtures";
 import { newUuid } from "./ids";
 import { activateBlocker, contentHash, isKnownSuite, rollbackTarget, runMockSuite, unknownTools, validateVersion, SKILL_NAME } from "./logic";
-import { badRequest, conflict, mockHas, requireAi, requirePermission, validationError } from "./mock-gates";
-import type { SkillDetail, SkillRead, SkillVersionCreate, SkillVersionRead, UsageRead, UsageSettingsUpdate } from "./types";
+import { badRequest, conflict, requireAi, requirePermission, validationError } from "./mock-gates";
+import type { SkillDetail, SkillRead, SkillVersionCreate, SkillVersionRead, AllowanceBehaviour, UsageMeter, UsageRead } from "./types";
 
 let skills: SkillDetail[] = skillsFixture();
-let usage: UsageRead = usageFixture();
+let overrides: UsageOverrides = {};
 
 export function resetAiAdminMock(): void {
   skills = skillsFixture();
-  usage = usageFixture();
+  overrides = {};
 }
 
 /** Read access for other mocks (Purser checks a conversation's skill is active). */
@@ -153,6 +152,10 @@ export function registerAiAdminMocks(): void {
     return mockResponse(switchTo(s, v));
   });
 
+  defineMockOp("get_ai_usage", ({ query }) => usageMock.get(query?.period));
+
+  defineMockOp("set_ai_usage_behaviour", ({ path, body }) => usageMock.setBehaviour(path!.meter, body!.behaviour));
+
   defineMockOp("rollback", ({ path }) => {
     requirePermission("automations:manage");
     const s = find(path!.skill_id);
@@ -162,40 +165,44 @@ export function registerAiAdminMocks(): void {
   });
 }
 
-/* ---------------------------------------------------------------- usage (not in the contract) */
+/* ---------------------------------------------------------------- usage (contract operations) */
 
-function withCostVisibility(u: UsageRead): UsageRead {
-  // Internal model cost is for owners and admins who manage AI; everyone else sees quantities only.
-  if (mockHas("automations:manage")) return u;
-  return { ...u, daily_budget_usd: null, spent_today_usd: null, meters: u.meters.map((m) => ({ ...m, cost_usd: null })) };
+const METER_KEYS = new Set<string>(["document_pages_read", "messages_analysed", "ai_drafts", "autonomous_actions", "assistant_questions", "voice_minutes", "ai_managed_records", "external_agent_calls", "tracked_containers"]);
+
+function currentUsage(): UsageRead {
+  return usageFixture(new Date(), overrides);
+}
+
+/** Behaviour is a workspace setting per meter, so earlier months show it too (the figures are fully elapsed). */
+function usageFor(period?: string | null): UsageRead {
+  const cur = currentUsage();
+  if (!period || period === cur.period) return cur;
+  const [y, m] = period.split("-").map(Number);
+  if (!/^\d{4}-\d{2}$/.test(period) || m < 1 || m > 12) throw validationError({ period: "Use a month like 2026-11." });
+  const behaviours = Object.fromEntries(Object.entries(overrides).map(([k, v]) => [k, { behaviour: v?.behaviour }]));
+  return usageFixture(new Date(Date.UTC(y, m - 1, 15)), behaviours, false);
 }
 
 export const usageMock = {
-  async get(month?: string): Promise<UsageRead> {
-    requirePermission("tenant:read");
-    if (month && month !== usage.month) {
-      // Earlier months: the same shape, fully elapsed and a little lower.
-      const [y, m] = month.split("-").map(Number);
-      const end = new Date(Date.UTC(y, m, 0));
-      const past = usageFixture(end);
-      return mockResponse(withCostVisibility({ ...past, days_elapsed: end.getUTCDate(), spent_today_usd: null }));
-    }
-    return mockResponse(withCostVisibility(usage));
+  async get(period?: string | null): Promise<UsageRead> {
+    requirePermission("settings:manage");
+    return mockResponse(usageFor(period));
   },
-  async updateSettings(body: UsageSettingsUpdate): Promise<UsageRead> {
-    requirePermission("tenant:manage");
-    if (body.daily_budget_usd !== undefined && body.daily_budget_usd !== null && !/^\d+(\.\d{1,2})?$/.test(body.daily_budget_usd)) {
-      throw validationError({ daily_budget_usd: "Enter an amount in USD, like 25 or 25.50." });
-    }
-    if (body.daily_budget_usd !== undefined && body.daily_budget_usd !== null && D.compare(body.daily_budget_usd, "0") <= 0) {
-      throw validationError({ daily_budget_usd: "The budget must be more than zero." });
-    }
-    usage = { ...usage, behaviour: body.behaviour ?? usage.behaviour, daily_budget_usd: body.daily_budget_usd === undefined ? usage.daily_budget_usd : body.daily_budget_usd };
+  async setBehaviour(meter: string, behaviour: AllowanceBehaviour): Promise<UsageRead> {
+    requirePermission("settings:manage");
+    if (!METER_KEYS.has(meter)) throw mockNotFound("Meter");
+    overrides = { ...overrides, [meter]: { ...overrides[meter as UsageMeter], behaviour } };
     emitMockStreamEvent({ type: "ai_usage.settings_updated", subject_type: null, subject_id: null });
-    return mockResponse(withCostVisibility(usage));
+    return mockResponse(currentUsage());
+  },
+  /** The month's usage as CSV (the mock download). */
+  csv(period?: string | null, meter?: string | null): string {
+    const u = usageFor(period);
+    const rows = u.meters.filter((m) => !meter || m.meter === meter).map((m) => `${u.period},${m.meter},${m.used},${m.included ?? ""}`);
+    return ["month,meter,used,included", ...rows].join("\n") + "\n";
   },
   /** Test helper: set a meter's quantity (to drive 80% / 100% states). */
-  setQuantity(meter: UsageRead["meters"][number]["meter"], quantity: string): void {
-    usage = { ...usage, meters: usage.meters.map((m) => (m.meter === meter ? { ...m, quantity } : m)) };
+  setQuantity(meter: UsageMeter, quantity: string): void {
+    overrides = { ...overrides, [meter]: { ...overrides[meter], used: quantity } };
   },
 };

@@ -1,7 +1,7 @@
 "use client";
 
 /** TanStack Query hooks for the payments overview, ageing, settings and the P1 money resources. */
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, type QueryClient } from "@tanstack/react-query";
 import { opKey } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { paymentsApi } from "./adapters";
@@ -20,6 +20,7 @@ import type {
   VendorBill,
   VendorBillCreate,
   VendorBillQuery,
+  VendorBillTransitionInput,
   VendorBillUpdate,
 } from "./types";
 
@@ -32,6 +33,7 @@ export const paymentKeys = {
   vendorBills: (q: VendorBillQuery) => ["money", "vendor-bills", q] as const,
   vendorBill: (id: string) => ["money", "vendor-bills", "detail", id] as const,
   margin: (shipmentId: string) => ["money", "margin", shipmentId] as const,
+  orderMargin: (salesOrderId: string) => ["money", "margin", "order", salesOrderId] as const,
 };
 
 /** PAY-01. */
@@ -58,7 +60,7 @@ export function useUpdatePaymentSettings() {
   });
 }
 
-// ---------------------------------------------------------------- FX-02 forward contracts (MOCK endpoints)
+// ---------------------------------------------------------------- FX-02 forward contracts (/fx-contracts)
 
 export function useForwardContracts(query: ForwardQuery = {}) {
   return useCursorList<ForwardContract, Page<ForwardContract>>({ queryKey: paymentKeys.forwards(query), fetchPage: (cursor) => paymentsApi.forwards({ ...query, cursor }) });
@@ -76,7 +78,7 @@ const forwardWrite = <B,>(fn: (id: string, body: B, version: number) => Promise<
   function useForwardWrite() {
     return useMoneyMutation<{ id: string; version: number; body: B }, ForwardContract>({
       mutationFn: ({ id, body, version }) => fn(id, body, version),
-      affects: ["p1"],
+      affects: ["p1", "payment"],
       onSuccess: (qc, c) => qc.setQueryData(paymentKeys.forward(c.id), c),
     });
   };
@@ -84,6 +86,7 @@ const forwardWrite = <B,>(fn: (id: string, body: B, version: number) => Promise<
 export const useUtiliseForward = forwardWrite<ForwardUtilise>((id, body, v) => paymentsApi.utiliseForward(id, body, v));
 export const useRolloverForward = forwardWrite<ForwardRolloverRequest>((id, body, v) => paymentsApi.rolloverForward(id, body, v));
 export const useCancelForward = forwardWrite<ForwardCancel>((id, body, v) => paymentsApi.cancelForward(id, body, v));
+export const useUndoForwardUtilisation = forwardWrite<{ utilisationId: string; reason: string }>((id, body, v) => paymentsApi.undoForwardUtilisation(id, body.utilisationId, body.reason, v));
 
 // ---------------------------------------------------------------- CST-01/02 vendor bills (MOCK endpoints)
 
@@ -95,8 +98,15 @@ export function useVendorBill(id: string | null | undefined) {
   return useQuery({ queryKey: paymentKeys.vendorBill(id ?? ""), queryFn: () => paymentsApi.vendorBill(id as string), enabled: !!id });
 }
 
+// --- #79: a bill write also changes the supplier-bills list (`/vendor-bills`) and the shipments' costs.
+const refreshBillReaders = (qc: QueryClient) => {
+  void qc.invalidateQueries({ queryKey: ["vendor-bills"] });
+  void qc.invalidateQueries({ queryKey: ["shipments"] });
+};
+// --- end #79
+
 export function useCreateVendorBill() {
-  return useMoneyMutation<VendorBillCreate, VendorBill>({ mutationFn: (body, idempotencyKey) => paymentsApi.createVendorBill(body, { idempotencyKey }), affects: ["p1"], idempotent: true });
+  return useMoneyMutation<VendorBillCreate, VendorBill>({ mutationFn: (body, idempotencyKey) => paymentsApi.createVendorBill(body, { idempotencyKey }), affects: ["p1"], idempotent: true, onSuccess: (qc) => refreshBillReaders(qc) });
 }
 
 export function useUpdateVendorBill() {
@@ -104,16 +114,37 @@ export function useUpdateVendorBill() {
     mutationFn: ({ id, body, version }) => paymentsApi.updateVendorBill(id, body, version),
     affects: ["p1"],
     optimistic: (qc, { id, body }) => patchQueries<VendorBill>(qc, paymentKeys.vendorBill(id), (b) => ({ ...b, ...(body.notes !== undefined ? { notes: body.notes ?? null } : {}), ...(body.status ? { status: body.status } : {}) })),
-    onSuccess: (qc, b) => qc.setQueryData(paymentKeys.vendorBill(b.id), b),
+    onSuccess: (qc, b) => {
+      qc.setQueryData(paymentKeys.vendorBill(b.id), b);
+      refreshBillReaders(qc);
+    },
   });
 }
 
 export function useArchiveVendorBill() {
-  return useMoneyMutation<{ id: string; version: number }, VendorBill>({ mutationFn: ({ id, version }) => paymentsApi.archiveVendorBill(id, version), affects: ["p1"] });
+  return useMoneyMutation<{ id: string; version: number }, VendorBill>({ mutationFn: ({ id, version }) => paymentsApi.archiveVendorBill(id, version), affects: ["p1"], onSuccess: (qc) => refreshBillReaders(qc) });
 }
 
-// ---------------------------------------------------------------- MRG-01 shipment margin (MOCK endpoint)
+// --- #79
+/** Approve, cancel or reopen a bill (needs the bill's version for `If-Match`). */
+export function useTransitionVendorBill() {
+  return useMoneyMutation<{ id: string; version: number; body: VendorBillTransitionInput }, VendorBill>({
+    mutationFn: ({ id, body, version }) => paymentsApi.transitionVendorBill(id, body, version),
+    affects: ["p1"],
+    onSuccess: (qc, b) => {
+      qc.setQueryData(paymentKeys.vendorBill(b.id), b);
+      refreshBillReaders(qc);
+    },
+  });
+}
+// --- end #79
 
-export function useShipmentMargin(shipmentId: string | null | undefined) {
-  return useQuery({ queryKey: paymentKeys.margin(shipmentId ?? ""), queryFn: () => paymentsApi.shipmentMargin(shipmentId as string), enabled: !!shipmentId });
+// ---------------------------------------------------------------- MRG-01 margin (shipment and sales order)
+
+export function useShipmentMargin(shipmentId: string | null | undefined, opts?: { enabled?: boolean }) {
+  return useQuery({ queryKey: paymentKeys.margin(shipmentId ?? ""), queryFn: () => paymentsApi.shipmentMargin(shipmentId as string), enabled: !!shipmentId && opts?.enabled !== false });
+}
+
+export function useSalesOrderMargin(salesOrderId: string | null | undefined, opts?: { enabled?: boolean }) {
+  return useQuery({ queryKey: paymentKeys.orderMargin(salesOrderId ?? ""), queryFn: () => paymentsApi.salesOrderMargin(salesOrderId as string), enabled: !!salesOrderId && opts?.enabled !== false });
 }

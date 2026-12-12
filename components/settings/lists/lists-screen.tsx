@@ -14,16 +14,19 @@ import { IconPlus, IconTrash, IconChevronDown } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { DrawerBody, Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 import { MasterListTab } from "./master-list-tab";
+import { CaseResponseTargets } from "@/components/cases/case-settings"; // #149
+import { useT } from "@/lib/i18n"; // #149
 
 const KINDS: TermKind[] = ["advance", "lc_sight", "lc_usance", "dp", "da", "open_account", "milestone"];
 const TRIGGERS: TermTrigger[] = ["order", "bl_date", "invoice_date", "sight", "arrival", "delivery"];
-type Tab = "terms" | "units" | "packages" | "ports";
+type Tab = "terms" | "units" | "packages" | "ports" | "cases"; // #149
 
-const TABS: Tab[] = ["terms", "units", "packages", "ports"];
+const TABS: Tab[] = ["terms", "units", "packages", "ports", "cases"]; // #149
 const TAB_KIND = { units: "units", packages: "package_types", ports: "ports" } as const;
 
 export function ListsScreen() {
   const { t } = useSettingsT();
+  const casesTab = useT("inbox")("cases.settings.tab"); // #149
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -48,9 +51,10 @@ export function ListsScreen() {
           { key: "units", label: t("lists.tabs.units") },
           { key: "packages", label: t("lists.tabs.packages") },
           { key: "ports", label: t("lists.tabs.ports") },
+          { key: "cases", label: casesTab }, // #149
         ]}
       />
-      {tab === "terms" ? <PaymentTerms /> : <MasterListTab key={tab} kind={TAB_KIND[tab]} />}
+      {tab === "terms" ? <PaymentTerms /> : tab === "cases" ? <CaseResponseTargets /> : <MasterListTab key={tab} kind={TAB_KIND[tab]} />}
     </SettingsPage>
   );
 }

@@ -6,7 +6,7 @@
  */
 import type { QueryClient } from "@tanstack/react-query";
 import { opKey } from "@/lib/api/core/ops";
-import { makeTranslator, matchLocale } from "@/lib/i18n";
+import { makeTranslator, matchLocale, preloadNamespaces } from "@/lib/i18n";
 import { getLocaleContext } from "@/lib/locale-context";
 import { registerStreamAttention, registerStreamInvalidation } from "@/lib/api/stream/registry";
 import type { ComposeDocType, DiscrepancyFilters, DocumentFilters, GenerateRequest, GeneratedFilters } from "./types";
@@ -21,6 +21,8 @@ export const documentsKeys = {
   part: (id: string, part: DocumentPart, params?: Record<string, unknown>) => (params ? ["documents", "detail", id, part, params] : ["documents", "detail", id, part]) as readonly unknown[],
   preview: (req: GenerateRequest) => ["documents", "preview", req] as const,
   types: ["document-types"] as const,
+  /** Outside `templates.all` on purpose: saving a template must not refetch what only a release changes. */
+  templateLayoutSchema: ["document-template-layout-schema"] as const,
   canonicalFields: ["canonical-fields"] as const,
   thresholds: ["extraction", "thresholds"] as const,
 
@@ -123,6 +125,9 @@ export function registerDocumentsStream(): void {
   if (streamRegistered) return;
   streamRegistered = true;
   for (const prefix of DOCUMENT_STREAM_PREFIXES) registerStreamInvalidation(prefix, (e) => documentEventKeys(e));
+  // The toast below is built outside React, from the lazily loaded `documents` catalogue (#133): fetch it now, so it
+  // is there by the time an extraction finishes (makeTranslator would otherwise load it on the first event).
+  if (typeof window !== "undefined") void preloadNamespaces(matchLocale(getLocaleContext().uiLocale), ["documents"]);
   // A person needs to know when a received document is read and waiting for review (not for routine updates).
   registerStreamAttention("extraction.completed", (e) =>
     e.payload?.status === "needs_review" && e.subject_id ? { text: makeTranslator("documents", matchLocale(getLocaleContext().uiLocale))("stream.readyForReview"), tone: "info", href: `/documents/${e.subject_id}/review` } : null,

@@ -4,7 +4,7 @@
  * maths in exact decimals.
  */
 import * as D from "./decimal";
-import type { AiFeatureRead, EvalResult, MeterView, SkillDetail, SkillVersionCreate, SkillVersionRead, UsageMeter, UsageRead, VersionGate } from "./types";
+import type { AiFeatureRead, AllowanceStatus, EvalResult, MeterView, SkillDetail, SkillVersionCreate, SkillVersionRead, UsageMeter, UsageMeterRead, VersionGate } from "./types";
 
 /* ---------------------------------------------------------------- skills */
 
@@ -227,56 +227,32 @@ export function meterDecimals(meter: UsageMeter): number {
   return meter === "voice_minutes" ? 1 : 0;
 }
 
-/** 80% warns, 100% blocks (ADR 0210 §9: the owner is notified at 80%). */
-export function meterTone(pct: string | null): MeterView["tone"] {
-  if (pct === null) return "neutral";
-  if (D.compare(pct, "100") >= 0) return "block";
-  if (D.compare(pct, "80") >= 0) return "warn";
+/** The server's allowance status decides the tone: 80% warns, 100% blocks (ADR 0210 §9). */
+export function meterTone(status: AllowanceStatus): MeterView["tone"] {
+  if (status === "exhausted") return "block";
+  if (status === "warning") return "warn";
   return "neutral";
 }
 
-/** Linear month-end projection: quantity / days elapsed × days in period. */
-export function projectMonthEnd(quantity: string, daysElapsed: number, daysInPeriod: number, decimals = 0): string {
-  if (daysElapsed <= 0) return D.format(D.parse(quantity), decimals);
-  const perDay = D.divide(quantity, String(daysElapsed), 8) ?? "0";
-  return D.multiply(perDay, String(daysInPeriod), decimals);
-}
-
-export function daysInPeriod(u: Pick<UsageRead, "period_start" | "period_end">): number {
-  const a = Date.parse(`${u.period_start}T00:00:00Z`);
-  const b = Date.parse(`${u.period_end}T00:00:00Z`);
-  return Math.round((b - a) / 86_400_000) + 1;
-}
-
-export function meterView(m: UsageRead["meters"][number], u: Pick<UsageRead, "period_start" | "period_end" | "days_elapsed">): MeterView {
+export function meterView(m: UsageMeterRead): MeterView {
   const dec = meterDecimals(m.meter);
-  const pct = m.allowance && !D.isZero(m.allowance) ? D.percent(m.quantity, m.allowance, 1) : null;
-  // Record-month and container-month meters count each record once a month: they don't grow per day.
-  const distinct = m.unit === "record_month" || m.unit === "container_month";
-  const projected = distinct ? D.format(D.parse(m.quantity), dec) : projectMonthEnd(m.quantity, u.days_elapsed, daysInPeriod(u), dec);
-  const over = m.allowance ? D.subtract(m.quantity, m.allowance, dec) : D.format(BigInt(0), dec);
+  const overage = D.format(D.parse(m.overage), dec);
   return {
     meter: m.meter,
     unit: m.unit,
-    quantity: D.format(D.parse(m.quantity), dec),
-    allowance: m.allowance ? D.format(D.parse(m.allowance), dec) : null,
-    pct,
-    tone: meterTone(pct),
-    projected,
-    distinct,
-    projectedOver: !!m.allowance && D.compare(projected, m.allowance) > 0,
-    overage: D.isNegative(over) ? D.format(BigInt(0), dec) : over,
-    costUsd: m.cost_usd,
+    quantity: D.format(D.parse(m.used), dec),
+    allowance: m.included ? D.format(D.parse(m.included), dec) : null,
+    pct: m.percent_used === null ? null : String(m.percent_used),
+    tone: meterTone(m.status),
+    // Record-month and container-month meters count each record once a month.
+    distinct: m.unit === "record_month" || m.unit === "container_month",
+    overage: D.isNegative(overage) ? D.format(BigInt(0), dec) : overage,
+    behaviour: m.behaviour,
+    paused: m.paused,
   };
 }
 
-/** Total internal cost in USD (2 decimals), or null when any meter's cost is hidden for the role. */
-export function totalCostUsd(meters: readonly { cost_usd: string | null }[]): string | null {
-  if (meters.some((m) => m.cost_usd === null)) return null;
-  return D.add(meters.map((m) => m.cost_usd as string), 2);
-}
-
-/** Meters at or over 80% (the banner on the usage page and the AI switches page). */
+/** Meters at or over 80% (the banner on the usage page and the AI switches page), fullest first. */
 export function metersNeedingAttention(views: readonly MeterView[]): MeterView[] {
   return views.filter((v) => v.tone !== "neutral").sort((a, b) => D.compare(b.pct ?? "0", a.pct ?? "0"));
 }
@@ -285,20 +261,4 @@ export function metersNeedingAttention(views: readonly MeterView[]): MeterView[]
 export function voiceMinutes(durationSeconds: string): string {
   const minutes = D.divide(durationSeconds, "60", 6) ?? "0";
   return D.roundUpTo(minutes, "0.1");
-}
-
-/** Budget left today in USD (never negative), or null when no daily budget is set. */
-export function budgetLeftToday(u: Pick<UsageRead, "daily_budget_usd" | "spent_today_usd">): string | null {
-  if (!u.daily_budget_usd || u.spent_today_usd === null) return null;
-  const left = D.subtract(u.daily_budget_usd, u.spent_today_usd, 2);
-  return D.isNegative(left) ? "0.00" : left;
-}
-
-/** Validation for the usage settings form (daily budget is a positive decimal or empty). */
-export function validateBudget(value: string): "invalid" | "notPositive" | null {
-  const v = value.trim();
-  if (!v) return null;
-  if (!D.isDecimal(v)) return "invalid";
-  if (D.compare(v, "0") <= 0) return "notPositive";
-  return null;
 }

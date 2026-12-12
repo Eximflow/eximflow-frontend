@@ -20,7 +20,7 @@ const S15 = shipmentId(15); // EXP-0380, on hold
 const S17 = shipmentId(17); // EXP-0366, ready to close
 const S20 = shipmentId(20); // EXP-0436, LCL quotes
 /** Fields the contract gives defaults (the generated type lists them as required). */
-const NEW = { mode: "sea", is_fcl: true, trade_direction: "export" } as const;
+const NEW = { mode: "sea", is_fcl: true, trade_direction: "export", trade_flow: "direct" } as const;
 
 async function rejects(p: Promise<unknown>): Promise<ApiError> {
   try {
@@ -123,7 +123,7 @@ describe("record", () => {
     expect(s).toMatchObject({ phase: "planning", status: "open", freight_terms: "prepaid", insurance_responsibility: "seller", consignee_id: partyId("lyon"), version: 1 });
     expect((await api.requirements(s.id)).documents.map((d) => d.document_type_code)).toEqual(expect.arrayContaining(["CI", "PL", "BL", "INS", "LC_COVER"]));
     expect(events.some((e) => e.type === "shipment.created" && e.subject_id === s.id)).toBe(true);
-    const imp = await api.create({ customer_id: partyId("ningbo"), destination_country: "IN", origin_country: "CN", incoterm: "FOB", payment_method: "advance", mode: "sea", is_fcl: true, trade_direction: "import" });
+    const imp = await api.create({ trade_flow: "direct", customer_id: partyId("ningbo"), destination_country: "IN", origin_country: "CN", incoterm: "FOB", payment_method: "advance", mode: "sea", is_fcl: true, trade_direction: "import" });
     expect(imp.ref).toBe("IMP-0061");
     expect(imp.freight_terms).toBe("collect");
     expect(imp.insurance_responsibility).toBe("buyer");
@@ -426,22 +426,23 @@ describe("P1: split, merge, duplicate, trips, share links, costs (MOCK endpoints
 
   it("refuses to split gated-in cargo", async () => {
     const d = await api.get(S1);
-    expect((await rejects(api.split(S1, { lines: [{ line_id: d.lines[0].id, quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "too_late" });
+    expect((await rejects(api.split(S1, { lines: [{ line_id: d.lines[0].id, quantity: "1" }] }, {}))).problem.details).toMatchObject({ code: "shipment_not_splittable", reason: "sailed", shipment_id: S1 });
   });
 
   it("merges a matching shipment and cancels it with the reason", async () => {
-    const a = await api.create({ customer_id: partyId("rhein-chemie"), destination_country: "DE", incoterm: "CIF", payment_method: "lc_sight", pol: "INNSA", pod: "DEHAM" });
+    const a = await api.create({ trade_flow: "direct", customer_id: partyId("rhein-chemie"), destination_country: "DE", incoterm: "CIF", payment_method: "lc_sight", pol: "INNSA", pod: "DEHAM" });
     await api.addLine(a.id, { description: "Reactive dye", quantity: "500", quantity_unit: "KGM", value_amount: "4475.00", value_currency: "EUR" }, {});
-    const res = await api.merge({ into_shipment_id: S2, from_shipment_ids: [a.id], reason: "Same sailing" });
+    const res = await api.merge({ into_shipment_id: S2, from_shipment_ids: [a.id], reason: "Same sailing", into_version: (await api.get(S2)).version });
     expect(res.merged).toEqual([{ id: a.id, ref: a.ref }]);
     expect((await api.listLines(S2)).length).toBe(2);
     expect((await api.get(a.id))).toMatchObject({ status: "cancelled", cancel_reason: `Merged into EXP-0431: Same sailing` });
-    const other = await api.create({ customer_id: partyId("veldhuis"), destination_country: "NL", incoterm: "FCA", payment_method: "dp", pol: "INNSA", pod: "NLRTM" });
-    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "x" }))).problem.details).toMatchObject({ code: "different" });
+    const other = await api.create({ trade_flow: "direct", customer_id: partyId("veldhuis"), destination_country: "NL", incoterm: "FCA", payment_method: "dp", pol: "INNSA", pod: "NLRTM" });
+    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "x", into_version: (await api.get(S2)).version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: expect.arrayContaining(["customer"]) });
   });
 
   it("duplicates parties, route and lines into a new planning shipment", async () => {
-    const copy = await api.duplicate(S1, { copy_lines: true });
+    const { shipment: copy, skipped } = await api.duplicate(S1, { copy_lines: true });
+    expect(skipped).toEqual([]);
     expect(copy).toMatchObject({ customer_id: partyId("rhein-chemie"), pol: "INNSA", pod: "DEHAM", phase: "planning", etd: null, lc_id: null });
     expect((await api.listLines(copy.id)).map((l) => l.description)).toEqual((await api.listLines(S1)).map((l) => l.description));
   });

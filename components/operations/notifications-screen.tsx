@@ -15,7 +15,8 @@ import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotificationsP
 import { useShortcut } from "@/components/shell/shortcuts";
 import { When, dayLabel } from "./shared";
 
-const ICON: Record<NotificationKind, typeof IconClock> = {
+/** Partial: kinds the backend added later (AI allowance, expiry reminders, failed integrations) use the alert icon. */
+const ICON: Partial<Record<NotificationKind, typeof IconClock>> = {
   task_assigned: IconClipboard,
   task_reminder: IconClock,
   mention: IconAt,
@@ -144,7 +145,7 @@ export function NotificationsScreen() {
                     const unreadRow = !n.read_at;
                     return (
                       <li key={n.id} className={cn("group/n relative flex items-start gap-3 border-b border-line-soft px-4 py-3 transition-colors last:border-b-0 hover:bg-subtle has-[:focus-visible]:bg-subtle", unreadRow && "bg-action-tint/25")}>
-                        <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full", TONE_CHIP[tone])} aria-hidden="true">
+                        <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full", tone && TONE_CHIP[tone])} aria-hidden="true">
                           <Icon size={15} />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-0.5">

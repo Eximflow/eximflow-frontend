@@ -10,6 +10,8 @@ import { dec } from "../decimal";
 import { calculateCosting } from "../costing";
 import type { IncotermCode } from "../incoterms";
 import { applyPricing } from "../mock/priced";
+import { DEMO_IDENTITIES, type DemoSubject } from "@/lib/auth/demo";
+import { APPROVAL_IDS } from "@/lib/api/approvals/mock/fixtures";
 import { CUSTOMERS, MOCK_WORKSPACE, PRODUCTS, USD_PER, sid, type MockProduct } from "./directory";
 import type {
   CostSheet,
@@ -57,6 +59,8 @@ const ev = (quote: string, confidence: string | null = "0.96", status: FieldAnal
 
 interface ReqSpec {
   n: number;
+  /** The member who handles it (a demo sign-in person); none = unassigned. */
+  owner?: DemoSubject;
   customer: number | null;
   status: RequirementStatus;
   source: RequirementSource;
@@ -72,6 +76,8 @@ interface ReqSpec {
   notes?: string;
   analysis?: Partial<Record<RequirementField, FieldAnalysisRead>>;
   archived?: boolean;
+  /** #150: an enquiry made from a lead (website form or marketplace): unverified lead block, source and repeat deliveries. */
+  lead?: { source: string; duplicates: number; block: NonNullable<Requirement["lead"]> };
 }
 
 function requirement(s: ReqSpec): Requirement {
@@ -98,6 +104,10 @@ function requirement(s: ReqSpec): Requirement {
     ref: `RFQ-26-${String(230 + s.n).padStart(4, "0")}`,
     status: s.status,
     source_channel: s.source,
+    lead_duplicates: s.lead?.duplicates ?? 0,
+    lead: s.lead?.block ?? null,
+    lead_source_id: s.lead ? sid("ls", s.n) : null,
+    lead_source_name: s.lead?.source ?? null,
     source_message_id: s.source === "email" || s.source === "whatsapp" ? sid("m", s.n) : null,
     customer_id: s.customer ? cust(s.customer).id : null,
     customer_name: s.customer ? cust(s.customer).name : null,
@@ -119,12 +129,15 @@ function requirement(s: ReqSpec): Requirement {
     lines,
     quotations: [],
     archived_at: s.archived ? fromNow(-DAY) : null,
+    owner_user_id: s.owner ? DEMO_IDENTITIES[s.owner].userId : null,
+    owner_name: s.owner ? DEMO_IDENTITIES[s.owner].name : null,
     version: 3,
   };
 }
 
 const REQUIREMENTS: ReqSpec[] = [
   {
+    owner: "demo_owner",
     n: 1, customer: 1, status: "quoted", source: "email", receivedAgo: 12 * DAY,
     lines: [{ product: 1, qty: "19000", unit: "pcs", target: "2.70" }, { product: 8, qty: "4000", unit: "pcs" }],
     incoterm: "CIF", place: "Hamburg", currency: "EUR", destination: ["DE", "DEHAM"], delivery: [30, 45],
@@ -132,16 +145,19 @@ const REQUIREMENTS: ReqSpec[] = [
     analysis: { quantity: ev("19,000 pcs of the 24 cm bowl"), incoterm: ev("CIF Hamburg please"), currency: ev("prices in EUR") },
   },
   {
+    owner: "demo_sales",
     n: 2, customer: 2, status: "won", source: "whatsapp", receivedAgo: 30 * DAY,
     lines: [{ product: 2, qty: "50000", unit: "pcs", target: "2.30" }],
     incoterm: "CFR", place: "Jebel Ali", currency: "USD", destination: ["AE", "AEJEA"], payment: "LC at sight",
   },
   {
+    owner: "demo_owner",
     n: 3, customer: 3, status: "quoted", source: "email", receivedAgo: 9 * DAY,
     lines: [{ product: 3, qty: "12000", unit: "pcs", target: "3.60", grade: "Combed cotton, white" }],
     incoterm: "FOB", place: "Nhava Sheva", currency: "USD", destination: ["BR", "BRSSZ"], delivery: [35, 50], payment: "CAD",
   },
   {
+    owner: "demo_owner",
     n: 4, customer: 4, status: "new", source: "email", receivedAgo: 2 * HOUR,
     lines: [
       { product: 4, qty: "18000", unit: "kg", target: "2.45", grade: "Curcumin 3% min" },
@@ -161,27 +177,32 @@ const REQUIREMENTS: ReqSpec[] = [
     },
   },
   {
+    owner: "demo_ops",
     n: 5, customer: 5, status: "analysing", source: "portal", receivedAgo: 2 * DAY,
     lines: [{ product: 6, qty: "3000", unit: "pcs", target: "8.60" }],
     incoterm: "DAP", place: "Ho Chi Minh City", currency: "USD", destination: ["VN", "VNSGN"], delivery: [40, 55], payment: "LC 60 days from BL",
     analysis: { quantity: ev("3,000 skillets"), incoterm: ev("DAP our warehouse HCMC", "0.81", "inferred") },
   },
   {
+    owner: "demo_sales",
     n: 6, customer: 6, status: "won", source: "email", receivedAgo: 45 * DAY,
     lines: [{ product: 2, qty: "75000", unit: "pcs" }],
     incoterm: "FCA", place: "Nhava Sheva", currency: "USD", destination: ["US", "USNYC"], payment: "Net 45 from invoice",
   },
   {
+    owner: "demo_owner",
     n: 7, customer: 7, status: "quoted", source: "email", receivedAgo: 5 * DAY,
     lines: [{ product: 3, qty: "8000", unit: "pcs", target: "2.95" }],
     incoterm: "CFR", place: "Felixstowe", currency: "GBP", destination: ["GB", "GBFXT"], payment: "30 days from BL date",
   },
   {
+    owner: "demo_sales",
     n: 8, customer: 8, status: "won", source: "email", receivedAgo: 60 * DAY,
     lines: [{ product: 8, qty: "6000", unit: "pcs" }, { product: 1, qty: "6000", unit: "pcs" }],
     incoterm: "CIF", place: "Kobe", currency: "JPY", destination: ["JP", "JPUKB"], payment: "TT 30 days after arrival",
   },
   {
+    owner: "demo_owner",
     n: 9, customer: 9, status: "quoted", source: "whatsapp", receivedAgo: 20 * DAY,
     lines: [{ product: 6, qty: "2000", unit: "pcs" }],
     incoterm: "CFR", place: "Shuwaikh", currency: "KWD", destination: ["KW", "KWSWK"], payment: "LC at sight",
@@ -198,6 +219,7 @@ const REQUIREMENTS: ReqSpec[] = [
     incoterm: null, place: null, currency: "USD", destination: ["MX", "MXZLO"],
   },
   {
+    owner: "demo_owner",
     n: 12, customer: 12, status: "quoted", source: "email", receivedAgo: 4 * DAY,
     lines: [{ product: 8, qty: "2500", unit: "pcs" }, { product: 6, qty: "1200", unit: "pcs" }],
     incoterm: "CIF", place: "Melbourne", currency: "AUD", destination: ["AU", "AUMEL"], payment: "Net 30 from BL",
@@ -209,10 +231,23 @@ const REQUIREMENTS: ReqSpec[] = [
     notes: "Prospect: Lagos Prime Merchants (called in, not yet set up as a customer).",
   },
   {
+    owner: "demo_sales",
     n: 14, customer: 2, status: "cancelled", source: "email", receivedAgo: 15 * DAY,
     lines: [{ product: 5, qty: "10000", unit: "kg" }],
     incoterm: "CFR", place: "Jebel Ali", currency: "USD", destination: ["AE", "AEJEA"],
     notes: "Cancelled: the buyer's tender was withdrawn.",
+  },
+  {
+    n: 15, customer: null, status: "new", source: "website", receivedAgo: 2 * HOUR,
+    lines: [{ product: 5, description: "Cumin seeds, 2 FCL monthly", qty: null, unit: null }],
+    incoterm: null, place: null, currency: null, destination: ["AE", "AEJEA"],
+    lead: { source: "Website form", duplicates: 2, block: { contact_name: "Omar Synthetic", company: "Synthetic Foods LLC", country: "AE", email: "omar@synthetic.example", message: "Need 2 FCL cumin seeds monthly.", verified: false, via: "intake", source_name: "Website form" } },
+  },
+  {
+    n: 16, customer: null, status: "new", source: "marketplace", receivedAgo: 5 * HOUR,
+    lines: [{ product: 7, description: "Steel bowls", qty: null, unit: null }],
+    incoterm: null, place: null, currency: null, destination: null,
+    lead: { source: "IndiaMART", duplicates: 0, block: { contact_name: "Test Buyer", company: "Example Trading Co", country: "KE", phone: "+000 0000 0000", message: "Price for 5000 pcs?", verified: false, via: "intake", source_name: "IndiaMART" } },
   },
 ];
 
@@ -249,6 +284,7 @@ interface QuoteSpec {
   validDays?: number | null;
   supersedes?: string | null;
   revisionReason?: string;
+  sourceApproval?: string;
   salesOrder?: string;
   marginApproval?: Quotation["margin_approval"];
   createdBy?: string;
@@ -313,6 +349,7 @@ function quotation(s: QuoteSpec): Quotation {
     decision_reason: s.decisionReason ?? null,
     supersedes_id: s.supersedes ?? null,
     revision_reason: s.revisionReason ?? null,
+    source_approval_id: s.sourceApproval ?? null,
     sales_order_id: s.salesOrder ?? null,
     margin_approval: s.marginApproval ?? null,
     margin_approval_status: s.marginApproval?.status ?? null,
@@ -350,8 +387,8 @@ const QUOTES: QuoteSpec[] = [
   // A revision chain: r1 countered by the buyer and superseded, r2 sent from the counter-offer.
   { id: Q(3), ref: "QT-26-0121", status: "superseded", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000" }], createdAgo: 8 * DAY, sentAgo: 8 * DAY, validDays: 22 },
   { id: Q(4), ref: "QT-26-0121", revision: 2, status: "sent", req: 3, customer: 3, currency: "USD", incoterm: "FOB", place: "Nhava Sheva", lines: [{ product: 3, qty: "12000", price: "3.7500" }], createdAgo: 5 * DAY, sentAgo: 5 * DAY, validDays: 25, supersedes: Q(3), revisionReason: "Buyer's counter-offer on the towel price" },
-  // Draft from the AI analysis, priced, waiting to be sent.
-  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29 },
+  // Draft from the AI analysis, priced, waiting to be sent: Purser drafted it and a person approved it in Approvals (#255).
+  { id: Q(5), ref: "QT-26-0125", status: "draft", req: 5, customer: 5, currency: "USD", incoterm: "DAP", place: "Ho Chi Minh City", lines: [{ product: 6, qty: "3000" }], freight: "1850.00", createdAgo: 1 * DAY, validDays: 29, sourceApproval: APPROVAL_IDS.quotationDrafted },
   { id: Q(6), ref: "QT-26-0097", status: "accepted", req: 6, customer: 6, currency: "USD", incoterm: "FCA", place: "Nhava Sheva", lines: [{ product: 2, qty: "75000" }], createdAgo: 44 * DAY, sentAgo: 43 * DAY, decidedAgo: 38 * DAY, validDays: -10, salesOrder: SO(2) },
   // Margin below the floor: approval requested by a colleague.
   {
@@ -413,8 +450,10 @@ function salesOrder(s: SoSpec, quotes: Quotation[]): SalesOrder {
     cost_source: l.cost_source ?? null,
     cost_source_ref: l.cost_source_ref ?? null,
     supplier_id: l.supplier_id ?? null,
+    tax_rate_pct: i === 0 ? "18.0000" : i === 1 ? "0.0000" : null,
     quotation_line_id: q ? l.id : null,
     cancelled_qty: "0",
+    opening_shipped_qty: "0",
     line_amount: null,
     line_discount: null,
     line_total: null,
@@ -432,6 +471,7 @@ function salesOrder(s: SoSpec, quotes: Quotation[]): SalesOrder {
     customer_po_number: s.poNumber ?? null,
     customer_po_date: s.poNumber ? dayFromNow(-Math.round(s.createdAgo / DAY)) : null,
     trade_direction: "export" as const,
+    trade_flow: "direct" as const,
     currency: s.currency,
     incoterm: s.incoterm,
     incoterm_place: s.place,
@@ -746,10 +786,10 @@ export function seedSales(): SalesSeed {
   ];
 
   const interactions: Interaction[] = [
-    { id: sid("i", 1), subject_type: "requirement", subject_id: sid("r", 1), kind: "call", kind_label: "Call", direction: "outbound", summary: "Jonas wants the bowl price closer to EUR 2.70; asked for the pans' gauge.", outcome: "Will review after the cost sheet", next_step: "Send a revised offer if freight drops", next_step_at: fromNow(1 * DAY), occurred_at: fromNow(-3 * DAY), duration_minutes: 14, contact_id: cust(1).contact.id, created_at: fromNow(-3 * DAY), created_by: MOCK_WORKSPACE.me },
-    { id: sid("i", 2), subject_type: "requirement", subject_id: sid("r", 3), kind: "email", kind_label: "Email", direction: "inbound", summary: "Counter-offer at USD 3.75 received.", outcome: "Revised quotation sent", next_step: "Chase for the PO", next_step_at: fromNow(-1 * DAY), occurred_at: fromNow(-6 * DAY), duration_minutes: null, contact_id: cust(3).contact.id, created_at: fromNow(-6 * DAY), created_by: MOCK_WORKSPACE.me },
-    { id: sid("i", 3), subject_type: "requirement", subject_id: sid("r", 4), kind: "follow_up", kind_label: "Follow-up", direction: "internal", summary: "Ask Malabar Spice Collective for a cumin sample.", outcome: null, next_step: "Courier sample to Nairobi", next_step_at: fromNow(2 * DAY), occurred_at: fromNow(-1 * HOUR), duration_minutes: null, contact_id: null, created_at: fromNow(-1 * HOUR), created_by: MOCK_WORKSPACE.colleague },
-    { id: sid("i", 4), subject_type: "quotation", subject_id: Q(7), kind: "meeting", kind_label: "Meeting", direction: "outbound", summary: "Video call with Oliver: they have a Turkish offer at £2.90.", outcome: "Price below floor needs approval", next_step: "Answer by Friday", next_step_at: fromNow(3 * DAY), occurred_at: fromNow(-2 * DAY), duration_minutes: 30, contact_id: cust(7).contact.id, created_at: fromNow(-2 * DAY), created_by: MOCK_WORKSPACE.colleague },
+    { id: sid("i", 1), subject_type: "requirement", subject_id: sid("r", 1), kind: "call", kind_label: "Call", direction: "outbound", summary: "Jonas wants the bowl price closer to EUR 2.70; asked for the pans' gauge.", outcome: "Will review after the cost sheet", next_step: "Send a revised offer if freight drops", next_step_at: fromNow(1 * DAY), occurred_at: fromNow(-3 * DAY), duration_minutes: 14, contact_id: cust(1).contact.id, created_at: fromNow(-3 * DAY), created_by: MOCK_WORKSPACE.me, version: 1 },
+    { id: sid("i", 2), subject_type: "requirement", subject_id: sid("r", 3), kind: "email", kind_label: "Email", direction: "inbound", summary: "Counter-offer at USD 3.75 received.", outcome: "Revised quotation sent", next_step: "Chase for the PO", next_step_at: fromNow(-1 * DAY), occurred_at: fromNow(-6 * DAY), duration_minutes: null, contact_id: cust(3).contact.id, created_at: fromNow(-6 * DAY), created_by: MOCK_WORKSPACE.me, version: 1 },
+    { id: sid("i", 3), subject_type: "requirement", subject_id: sid("r", 4), kind: "follow_up", kind_label: "Follow-up", direction: "internal", summary: "Ask Malabar Spice Collective for a cumin sample.", outcome: null, next_step: "Courier sample to Nairobi", next_step_at: fromNow(2 * DAY), occurred_at: fromNow(-1 * HOUR), duration_minutes: null, contact_id: null, created_at: fromNow(-1 * HOUR), created_by: MOCK_WORKSPACE.colleague, version: 1 },
+    { id: sid("i", 4), subject_type: "quotation", subject_id: Q(7), kind: "meeting", kind_label: "Meeting", direction: "outbound", summary: "Video call with Oliver: they have a Turkish offer at £2.90.", outcome: "Price below floor needs approval", next_step: "Answer by Friday", next_step_at: fromNow(3 * DAY), occurred_at: fromNow(-2 * DAY), duration_minutes: 30, contact_id: cust(7).contact.id, created_at: fromNow(-2 * DAY), created_by: MOCK_WORKSPACE.colleague, version: 1 },
   ];
 
   const purchaseOrders: PurchaseOrderDetail[] = [];

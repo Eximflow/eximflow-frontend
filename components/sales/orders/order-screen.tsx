@@ -29,9 +29,16 @@ import {
   useSalesOrder,
   useSalesOrderVersions,
   useTransitionSalesOrder,
+  creditHeld,
+  salesOrderKeys,
   useUpdateSalesOrder,
+  taxRateText,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
+import { ProcurementPanel } from "./procurement-panel";
+import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
+import { ExportControlPanel } from "./export-control-panel";
+import { AgentField } from "./agent-field"; // #143
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
 import { AmendDialog } from "./amend-dialog";
 import { ShipmentDialog } from "./shipment-dialog";
@@ -100,6 +107,38 @@ export function SalesOrderScreen({ id }: { id: string }) {
   const runTransition = (to: SalesOrder["status"], reason?: string) =>
     transition.mutateAsync({ id, body: { to, reason: reason ?? null }, version: so?.version }).then(() => toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx(`status.${to}`) }), { tone: "ok" }));
 
+  // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold): keep the
+  // dialog open and show the backend's live exposure for this buyer.
+  const [held, setHeld] = useState(false);
+  const [ecProblems, setEcProblems] = useState<UnresolvedProblem[] | null>(null);
+  const [ecAttention, setEcAttention] = useState(0);
+  const showHold = () => {
+    setHeld(true);
+    void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
+  };
+  const clearExportControl = () => {
+    setEcProblems(null);
+    setEcAttention(0);
+  };
+  const confirmOrder = () =>
+    transition
+      .mutateAsync({ id, body: { to: "confirmed", reason: null }, version: so?.version })
+      .then((res) => {
+        if (creditHeld(res)) return showHold();
+        toast(t("pipeline.moved", { ref: so?.ref ?? "", status: tx("status.confirmed") }), { tone: "ok" });
+        clearExportControl();
+        setDialog(null);
+      })
+      .catch((err) => {
+        // Export control refused it (409 export_control_unresolved): show the panel with the lines the server listed.
+        const unresolved = unresolvedProblems(err);
+        if (!unresolved) return toast(errorText(err), { tone: "block" });
+        setEcProblems(unresolved);
+        setEcAttention((n) => n + 1);
+        setDialog(null);
+        void qc.invalidateQueries({ queryKey: orderExportControlKey(id) });
+      });
+
   const issuePi = () =>
     issue.mutate(
       { body: null, version: so?.version },
@@ -115,7 +154,10 @@ export function SalesOrderScreen({ id }: { id: string }) {
       case "issue_pi":
         return { label: t("actions.issueProforma"), hidden: !access.canWrite, onClick: issuePi, disabledReason: issue.isPending ? t("common.loading") : actions.issuePi.allowed ? null : actions.issuePi.reason };
       case "confirm":
-        return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => setDialog("confirm"), disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
+        return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => {
+            setHeld(false);
+            setDialog("confirm");
+          }, disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
       case "create_purchase_orders":
         return { label: t("actions.createPurchaseOrders"), hidden: !access.canWrite || !access.canSeeCosts, onClick: () => setDialog("pos"), disabledReason: actions.createPurchaseOrders.allowed ? null : actions.createPurchaseOrders.reason };
       case "create_shipment":
@@ -166,6 +208,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                   { label: t("fields.advance"), value: so.advance_amount ? <Amount amount={so.advance_amount} currency={so.currency} /> : <NotStated /> },
                   { label: t("fields.latestShipDate"), value: so.latest_ship_date ? <DateText value={so.latest_ship_date} /> : <NotStated /> },
                   { label: t("fields.paymentMethod"), value: so.payment_method ? tx(`paymentMethod.${so.payment_method}`) : <NotStated /> },
+                  { label: t("rep.label"), value: <AgentField so={so} /> }, // #143
                   ...(summary?.shippedShare !== undefined && summary?.shippedShare !== null ? [{ label: t("cols.shipped"), value: <ShippedBar share={summary.shippedShare} shipped={summary.shippedValue} balance={summary.balanceValue} className="w-36" /> }] : []),
                 ],
                 primary,
@@ -190,6 +233,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
           so ? (
             <div className="flex flex-col gap-2">
               <ChainStrip links={chain} />
+              <ExportControlPanel so={so} problems={ecProblems} attention={ecAttention} onClear={clearExportControl} />
               {(so.status === "closed" || so.status === "cancelled") && <Banner tone="neutral">{so.status_reason ? t("order.closedWithReason", { status: tx(`status.${so.status}`), reason: so.status_reason }) : t("order.closedBanner", { status: tx(`status.${so.status}`) })}</Banner>}
               {so.status !== "draft" && actions?.amend.allowed && <Banner tone="neutral">{t("order.amendHint")}</Banner>}
             </div>
@@ -268,6 +312,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                         ) : undefined
                       }
                     >
+                      <ProcurementPanel soId={so.id} />
                       {so.purchase_orders.length ? (
                         <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
                           {so.purchase_orders.map((po) => (
@@ -368,11 +413,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                 <Button
                   variant="primary"
                   loading={transition.isPending}
-                  onClick={() =>
-                    void runTransition("confirmed")
-                      .then(() => setDialog(null))
-                      .catch((err) => toast(errorText(err), { tone: "block" }))
-                  }
+                  onClick={() => void confirmOrder()}
                 >
                   {t("actions.confirmOrder")}
                 </Button>
@@ -380,13 +421,19 @@ export function SalesOrderScreen({ id }: { id: string }) {
             }
           >
             <DialogBody>
-              <CreditPanel partyId={so.customer_id} order={so} />
+              <CreditPanel partyId={so.customer_id} order={so} held={held} />
             </DialogBody>
           </Dialog>
         </>
       )}
     </>
   );
+}
+
+function TaxRate({ value }: { value: string | null | undefined }) {
+  const t = useSalesT();
+  const text = taxRateText(value);
+  return text ? <span className="tabular-nums">{text}</span> : <span className="text-ink-4">{t("fields.taxRateNotStated")}</span>;
 }
 
 function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
@@ -401,6 +448,7 @@ function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
             <th className="px-2 py-2 text-end font-medium">{t("fields.quantity")}</th>
             <th className="px-2 py-2 text-end font-medium">{t("fields.unitPrice")}</th>
             {costs && <th className="px-2 py-2 text-end font-medium">{t("fields.unitCost")}</th>}
+            <th className="px-2 py-2 text-end font-medium">{t("fields.taxRate")}</th>
             <th className="px-4 py-2 text-end font-medium md:pe-5">{t("fields.lineTotal")}</th>
           </tr>
         </thead>
@@ -417,13 +465,16 @@ function OrderLinesTable({ so, costs }: { so: SalesOrder; costs: boolean }) {
               </td>
               <td data-label={t("fields.unitPrice")} className="mono px-2 py-2.5 text-end">{l.unit_price ?? "—"}</td>
               {costs && <td data-label={t("fields.unitCost")} className="mono px-2 py-2.5 text-end text-ink-3">{l.unit_cost ?? "—"}</td>}
+              <td data-label={t("fields.taxRate")} className="px-2 py-2.5 text-end">
+                <TaxRate value={l.tax_rate_pct} />
+              </td>
               <td data-label={t("fields.lineTotal")} className="px-4 py-2.5 text-end md:pe-5">
                 <Amount amount={l.line_total} currency={so.currency} size="sm" />
               </td>
             </tr>
           ))}
           <tr className="border-t border-line">
-            <td data-stack="hide" colSpan={costs ? 5 : 4} className="px-4 py-2.5 text-end font-medium md:ps-5">
+            <td data-stack="hide" colSpan={costs ? 6 : 5} className="px-4 py-2.5 text-end font-medium md:ps-5">
               {t("quotation.totalTerm", { incoterm: so.incoterm ?? "" })}
             </td>
             <td data-label={t("quotation.totalTerm", { incoterm: so.incoterm ?? "" })} className="px-4 py-2.5 text-end font-semibold md:pe-5">

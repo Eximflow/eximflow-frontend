@@ -5,6 +5,7 @@
  * PI as the one way to number a proforma, one PO per supplier, shipments only once confirmed.
  */
 import { defineMockOp } from "@/lib/api/core/ops";
+import { mockEnsureOrderClear } from "@/lib/api/export-controls/decisions-mock";
 import { dec, Dec, sum } from "@/lib/api/sales/decimal";
 import { mocked, switchable } from "@/lib/api/sales/adapter";
 import { registerSalesStream, withEvents } from "@/lib/api/sales/stream";
@@ -68,6 +69,7 @@ import type {
 import type { CreditExposure, OrderInvoice, OrderLc, OrderPayments, SalesOrdersApi, ShipmentPick } from "./api";
 import { salesOrdersHttp } from "./http";
 import { pickValue } from "./logic";
+import { isTaxRate } from "@/lib/api/core/tax-rate";
 import { adoptShipmentFromOrder, nextShipmentRef } from "@/lib/api/shipments/mock/adapter";
 
 const ALL_STATUSES: SalesOrderStatus[] = ["draft", "pi_issued", "confirmed", "partially_shipped", "shipped", "closed", "cancelled"];
@@ -158,6 +160,11 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
   ensureLive(so);
   checkVersion(so.version, ifMatch);
   if (to === "pi_issued") return issueProforma(so, null);
+  if (to === "confirmed" && so.status !== "confirmed") {
+    mockEnsureOrderClear(id); // 409 export_control_unresolved while a controlled line has no decision (BE #116)
+    const held = creditHold(so);
+    if (held) return d.salesOrders.update(id, { credit_hold: held } as Partial<SalesOrder>);
+  }
   const refusal = transitionRefusal("sales order", SALES_ORDER_TRANSITIONS, so.status, to, reason);
   if (refusal) throw conflict(refusal.message, refusal.code === "bad_transition" ? { from: so.status, to } : { to });
   return d.salesOrders.update(id, {
@@ -165,6 +172,40 @@ function transition(id: string, to: SalesOrderStatus, reason: string | null | un
     confirmed_at: to === "confirmed" ? nowIso() : so.confirmed_at,
     status_reason: reason ?? so.status_reason,
   });
+}
+
+/**
+ * Confirming over the buyer's limit doesn't confirm: the order stays as it is with a pending `credit_hold`, and the
+ * backend answers 202 (ADR 0132). Only orders in the buyer's base currency count here.
+ */
+function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
+  if (so.credit_hold?.status === "pending") return so.credit_hold;
+  const x = creditExposure(so.customer_id);
+  const limit = x.limits.find((l) => l.id === x.binding_limit_id)?.base_amount;
+  if (!limit || !so.total_amount || so.currency !== x.base_currency) return null;
+  // The exposure already counts this order once it is open (proforma issued), so don't add it a second time.
+  const own = SALES_ORDER_OPEN.has(so.status) && so.status !== "draft" ? dec(so.total_amount) : Dec.ZERO;
+  const exposure = dec(x.total).sub(own);
+  const after = exposure.add(so.total_amount);
+  if (!after.gt(limit)) return null;
+  return {
+    amounts_visible: true,
+    currency: x.base_currency,
+    decided_at: null,
+    decided_by: null,
+    decision_note: null,
+    exposure_amount: exposure.toFixed(digitsOf(x.base_currency)),
+    id: `hold-${so.id}`,
+    limit_amount: limit,
+    limit_id: x.binding_limit_id,
+    order_amount: so.total_amount,
+    over_by: after.sub(limit).toFixed(digitsOf(x.base_currency)),
+    reason: "over_limit",
+    requested_at: nowIso(),
+    requested_by: null,
+    status: "pending",
+    status_label: "Waiting for credit approval",
+  };
 }
 
 function issuePi(id: string, piDate: string | null | undefined, ifMatch?: string): SalesOrder {
@@ -240,6 +281,7 @@ function amend(id: string, body: SalesOrderAmend, ifMatch: string | undefined): 
     let nextNo = Math.max(0, ...so.lines.map((l) => l.line_no)) + 1;
     const out: SalesOrderLine[] = [];
     for (const item of c.lines) {
+      if (item.tax_rate_pct !== null && item.tax_rate_pct !== undefined && item.tax_rate_pct !== "" && !isTaxRate(String(item.tax_rate_pct))) throw unprocessable("Enter a rate from 0 to 100 with up to 4 decimals.", "tax_rate_range");
       if (!item.id) {
         out.push({ ...buildSalesOrderLines([item])[0], line_no: nextNo++ });
         continue;
@@ -257,7 +299,7 @@ function amend(id: string, body: SalesOrderAmend, ifMatch: string | undefined): 
         throw conflict(`Line ${line.line_no} can't go below ${floor.toString()} ${line.unit} (shipped, allocated or cancelled).`, { code: "quantity_below_committed", line_no: line.line_no, minimum: floor.toString() });
       }
       const rebuilt = buildSalesOrderLines([item])[0];
-      out.push({ ...line, ...rebuilt, id: line.id, line_no: line.line_no, cancelled_qty: line.cancelled_qty, quotation_line_id: line.quotation_line_id, cost_source: item.unit_cost !== line.unit_cost ? rebuilt.cost_source : line.cost_source, cost_source_ref: item.unit_cost !== line.unit_cost ? null : line.cost_source_ref });
+      out.push({ ...line, ...rebuilt, tax_rate_pct: item.tax_rate_pct === undefined ? (line.tax_rate_pct ?? null) : rebuilt.tax_rate_pct, id: line.id, line_no: line.line_no, cancelled_qty: line.cancelled_qty, quotation_line_id: line.quotation_line_id, cost_source: item.unit_cost !== line.unit_cost ? rebuilt.cost_source : line.cost_source, cost_source_ref: item.unit_cost !== line.unit_cost ? null : line.cost_source_ref });
     }
     for (const [lineId, line] of existing) {
       if (seen.has(lineId)) continue;
@@ -358,6 +400,8 @@ function fulfilment(id: string): Fulfilment {
       cancelled: cancelled.toString(),
       allocated: allocated.toString(),
       shipped: shipped.toString(),
+      // Orders started here; an imported open order would carry what shipped before.
+      opening_shipped: "0",
       balance: dec(ln.quantity).sub(cancelled).sub(shipped).toString(),
       unallocated: dec(ln.quantity).sub(cancelled).sub(allocated).toString(),
       purchased: bought.toString(),
@@ -480,6 +524,7 @@ function requiredDocuments(id: string, mode: TransportMode = "sea"): OrderRequir
     reasons,
     sources: reasons.map((r) => r.pack_code),
     status: "missing",
+    requirement_kind: "document" as const,
   });
   const documents = [
     doc("CI", "Commercial invoice", "us", "docs", [hit("CORE", "always.ci", "Every export")]),
@@ -533,7 +578,7 @@ function createPurchaseOrders(id: string, body: PurchaseOrderSplitRequest | null
       const now = nowIso();
       const poLines = lines.map((l, i) => {
         const amount = dec(l.quantity).mul(l.unit_cost as string).round(digits).toFixed(digits);
-        return { id: newId(), line_no: i + 1, sales_order_line_id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_cost ?? null, discount_pct: "0", line_amount: amount, line_discount: Dec.ZERO.toFixed(digits), line_total: amount };
+        return { id: newId(), line_no: i + 1, sales_order_line_id: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing, unit_price: l.unit_cost ?? null, discount_pct: "0", line_amount: amount, line_discount: Dec.ZERO.toFixed(digits), line_total: amount, received_qty: "0", accepted_qty: "0", rejected_qty: "0", balance_qty: l.quantity };
       });
       const total = sum(poLines.map((l) => l.line_total)).toFixed(digits);
       const po: PurchaseOrderDetail = {
@@ -545,6 +590,7 @@ function createPurchaseOrders(id: string, body: PurchaseOrderSplitRequest | null
         supplier_name: supplierById(supplierId)?.name ?? null,
         sales_order_id: so.id,
         trade_direction: so.trade_direction,
+        trade_flow: so.trade_flow,
         currency: so.currency,
         incoterm: body?.incoterm ?? null,
         incoterm_place: body?.incoterm_place ?? null,
@@ -555,6 +601,7 @@ function createPurchaseOrders(id: string, body: PurchaseOrderSplitRequest | null
         notes: null,
         lines: poLines,
         document: null,
+        receipt_status: "not_received",
         freight_amount: null,
         insurance_amount: null,
         insurance_rate_pct: null,
@@ -622,6 +669,7 @@ function createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPic
     ref,
     version: 1,
     trade_direction: so.trade_direction,
+    trade_flow: so.trade_flow,
     customer_id: so.customer_id,
     sales_order_id: so.id,
     mode: body.mode ?? "sea",
@@ -674,7 +722,7 @@ function createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPic
     shipment,
     checked.map(({ p, order, line }) => {
       const v = pickValue(line, p.quantity, order.currency);
-      return { sales_order_line_id: line.id, description: line.description, quantity: dec(p.quantity).toString(), unit: line.unit, product_id: line.product_id ?? null, value_amount: v ?? null, value_currency: v ? order.currency : null };
+      return { sales_order_line_id: line.id, description: line.description, quantity: dec(p.quantity).toString(), unit: line.unit, product_id: line.product_id ?? null, value_amount: v ?? null, value_currency: v ? order.currency : null, tax_rate_pct: line.tax_rate_pct ?? null };
     }),
   );
   return shipment;
@@ -690,20 +738,26 @@ function creditExposure(partyId: string): CreditExposure {
   const digits = digitsOf(c.currency);
   const inCur = (amount: string, cur: string) => (cur === c.currency ? dec(amount) : dec(amount).mul(USD_PER[cur] ?? "1").div(USD_PER[c.currency] ?? "1")).round(digits);
   const ordersAmount = sum(open.map((s) => inCur(s.total_amount as string, s.currency)));
-  const exposure = ordersAmount;
   const limit = c.credit_limit ? dec(c.credit_limit) : null;
+  const headroom = limit ? limit.sub(ordersAmount) : null;
+  const status = !limit ? "no_limit" : ordersAmount.gt(limit) ? "over_limit" : "within_limit";
   return {
     party_id: partyId,
-    currency: c.currency,
-    limit: limit ? limit.toFixed(digits) : null,
-    open_orders_amount: ordersAmount.toFixed(digits),
-    open_invoices_amount: Dec.ZERO.toFixed(digits),
-    overdue_amount: Dec.ZERO.toFixed(digits),
-    exposure: exposure.toFixed(digits),
-    available: limit ? limit.sub(exposure).toFixed(digits) : null,
-    over_limit: limit ? exposure.gt(limit) : false,
-    orders: open.map((s) => ({ id: s.id, ref: s.ref, status: s.status, amount: s.total_amount as string, currency: s.currency })),
-    as_of: nowIso(),
+    as_of: nowIso().slice(0, 10),
+    base_currency: c.currency,
+    binding_limit_id: limit ? `limit-${partyId}` : null,
+    headroom: headroom ? headroom.toFixed(digits) : null,
+    limits: limit
+      ? [{ id: `limit-${partyId}`, amount: limit.toFixed(digits), currency: c.currency, base_amount: limit.toFixed(digits), headroom: (headroom as Dec).toFixed(digits), utilisation_pct: limit.isPositive() ? ordersAmount.div(limit).mul(100).round(2).toString() : null, source: "internal", valid_to: null }]
+      : [],
+    open_orders: open.length ? [{ amount: ordersAmount.toFixed(digits), currency: c.currency, count: open.length, base_amount: ordersAmount.toFixed(digits) }] : [],
+    shipped_not_invoiced: [],
+    unpaid_invoices: [],
+    unconverted: [],
+    unvalued_shipments: [],
+    total: ordersAmount.toFixed(digits),
+    status,
+    status_label: status === "no_limit" ? "No credit limit set" : status === "over_limit" ? "Over the limit" : "Within the limit",
   };
 }
 

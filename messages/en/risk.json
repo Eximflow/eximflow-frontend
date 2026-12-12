@@ -43,7 +43,9 @@
     "matchStatus": {
       "pending": "Needs a decision",
       "cleared": "Cleared",
-      "confirmed": "Confirmed"
+      "confirmed": "Confirmed",
+      "authorised": "Authorised",
+      "superseded": "Replaced by a newer screening"
     },
     "entityType": {
       "individual": "Individual",
@@ -72,7 +74,8 @@
       "clear": "Clear match",
       "confirm": "Confirm match",
       "viewEntry": "View listing",
-      "screenParty": "Screen a party"
+      "screenParty": "Screen a party",
+      "authorise": "Authorise trade"
     },
     "decide": {
       "title": "Decide this match",
@@ -83,7 +86,12 @@
       "clearTitle": "Clear this match",
       "confirmTitle": "Confirm this match",
       "clearedToast": "Match cleared. {party} is no longer held for it.",
-      "confirmedToast": "Match confirmed for {party}. Decide what happens to the trade."
+      "confirmedToast": "Match confirmed for {party}. Decide what happens to the trade.",
+      "authoriseTitle": "Authorise this trade",
+      "authoriseHelp": "This is the listed party, but this trade is permitted (a licence, a general licence, or goods outside the measures). The hold on this party is released.",
+      "authorisedToast": "Trade authorised for {party}. The hold is released.",
+      "referenceLabel": "Licence or legal basis",
+      "referenceHelp": "The licence number, general licence or legal opinion that permits this trade."
     },
     "hold": {
       "title": "On hold for screening",
@@ -92,7 +100,9 @@
     },
     "filters": {
       "needsDecision": "Needs a decision",
-      "all": "All screenings"
+      "all": "All screenings",
+      "unresolved": "Unresolved",
+      "latestOnly": "Latest per party"
     },
     "summary": {
       "pending": "{count, plural, one {# match needs a decision} other {# matches need a decision}}",
@@ -110,7 +120,8 @@
     "issues": {
       "decision_required": "Choose whether this is the listed party.",
       "reason_too_short": "Say why in at least 10 characters, so a reviewer can follow it later.",
-      "already_decided": "Someone already decided this match."
+      "already_decided": "Someone already decided this match.",
+      "authorisation_reference_required": "Enter the licence or legal basis that permits this trade."
     },
     "noun": "screenings",
     "col": {
@@ -123,7 +134,8 @@
       "country": "Country",
       "when": "Screened",
       "matches": "Matches",
-      "by": "Screened by"
+      "by": "Screened by",
+      "confirmed": "Confirmed"
     },
     "listsCount": "{count, plural, one {# list} other {# lists}}",
     "noMatches": "No matches",
@@ -164,7 +176,34 @@
     "matchesCount": "{count, plural, one {# potential match} other {# potential matches}}",
     "drawerTitle": "Screening",
     "drawerSubtitle": "Screened {when}",
-    "decidingFor": "Deciding: {name}"
+    "decidingFor": "Deciding: {name}",
+    "carried": "Decision carried from an earlier screening",
+    "authorisation": "Authorisation: {ref}",
+    "noAuthorise": "Only an owner can authorise a confirmed match.",
+    "confirmedHold": {
+      "title": "Confirmed match",
+      "body": "{party} is a confirmed match. Orders and documents stay held until an owner authorises the trade."
+    },
+    "confirmedOf": "{count, plural, one {# confirmed} other {# confirmed}}",
+    "entryRef": "Entry reference",
+    "subList": "Sub-list",
+    "listsPanel": {
+      "title": "Lists screened against",
+      "on": "On",
+      "off": "Off",
+      "licenceUnverified": "Licence not verified",
+      "version": "Version {version} · {count, plural, one {# entry} other {# entries}}",
+      "noVersion": "Not loaded yet",
+      "source": "Publisher's file"
+    },
+    "tab": {
+      "title": "Screenings",
+      "empty": "Not screened yet. Parties are screened when they're added, when they change and whenever a list updates.",
+      "latest": "Latest",
+      "open": "Open the screening",
+      "state": "Screening",
+      "more": "Show more"
+    }
   },
   "insurance": {
     "title": "Insurance policies",
@@ -267,7 +306,6 @@
       "declarations": "Declarations"
     },
     "showArchived": "Show archived",
-    "readOnly": "Only an owner or an admin can add or change policies.",
     "emptyTitle": "No policies yet",
     "added": "Policy {no} added",
     "saved": "Policy {no} saved",
@@ -396,7 +434,32 @@
       "emptyTitle": "No declarations",
       "empty": "Declare shipments under your open cover before they leave.",
       "emptyFiltered": "No declarations match these filters."
-    }
+    },
+    "readOnlyFinance": "Only people with finance access can add or change policies and declarations.",
+    "estimate": "Estimate",
+    "estimateNote": "This is an estimate. EximFlow's figures replace it when you save.",
+    "restorePolicy": "Restore policy",
+    "restoredToast": "Policy {no} restored",
+    "reload": "Reload",
+    "staleNote": "Someone else changed this declaration. Reload to see their version.",
+    "errors": {
+      "policy_terms_mismatch": "The cover terms don't match the policy kind: marine policies need marine terms and credit policies need credit terms.",
+      "policy_currency_mismatch": "Use the policy currency.",
+      "policy_no_taken": "Another policy already uses this policy number.",
+      "policy_in_use": "Open declarations or claims still use this policy, so it can't be archived.",
+      "declaration_exists": "This shipment is already declared under this policy.",
+      "policy_not_marine": "Declarations are made under an open marine cover.",
+      "policy_not_valid_on_date": "The departure date is outside the policy period.",
+      "freight_required": "Enter the freight: the Incoterm doesn't include it.",
+      "declaration_currency_mismatch": "Declare in the policy currency.",
+      "certificate_no_required": "Enter the certificate number the insurer issued.",
+      "declaration_transition_invalid": "The declaration can't move to that state from here."
+    },
+    "overLimit": {
+      "per_shipment": "Over the shipment limit",
+      "annual": "Over the annual limit"
+    },
+    "stalePolicyNote": "Someone else changed this policy. Reload to see their version."
   },
   "claims": {
     "title": "Claims",
@@ -770,5 +833,94 @@
     "clearFilters": "Clear filters",
     "downloadCsv": "Download as CSV",
     "fixFields": "{count, plural, one {# field needs attention} other {# fields need attention}}"
+  },
+  "exportLicences": {
+    "title": "Export licences",
+    "subtitle": "Licences for controlled goods: balances, validity, permitted countries and end users.",
+    "noun": "export licence",
+    "one": "Export licence",
+    "emptyTitle": "No export licences yet",
+    "emptyBody": "Licences recorded for controlled goods appear here with what is left on each.",
+    "number": "Licence",
+    "regime": "Control list",
+    "authority": "Authority",
+    "kindLabel": "Type",
+    "kind": {
+      "individual": "Individual",
+      "global": "Global",
+      "general": "General"
+    },
+    "statusLabel": "Status",
+    "status": {
+      "valid": "Valid",
+      "not_yet_valid": "Not yet valid",
+      "expired": "Expired",
+      "exhausted": "Exhausted"
+    },
+    "quick": {
+      "valid": "Valid",
+      "expiring": "Expiring in 60 days"
+    },
+    "validity": "Validity",
+    "validFrom": "Valid from",
+    "validTo": "Valid to",
+    "openEnded": "No end date",
+    "valueLeft": "Value left",
+    "quantityLeft": "Quantity left",
+    "ofCap": "of {cap}",
+    "noCap": "No cap",
+    "balances": "Balances",
+    "balanceLabel": "{what}: {pct}% left",
+    "countries": "Permitted countries",
+    "endUsers": "Permitted end users",
+    "anyCountry": "Not restricted to countries",
+    "anyEndUser": "Not restricted to named end users",
+    "tabs": {
+      "overview": "Overview",
+      "drawdowns": "Drawdowns",
+      "statements": "End-user statements"
+    },
+    "drawdown": {
+      "date": "Date",
+      "note": "Used for",
+      "value": "Value",
+      "quantity": "Quantity",
+      "source": "Source",
+      "reversed": "Reversed: {reason}",
+      "emptyTitle": "Nothing drawn yet",
+      "emptyBody": "Shipments that use this licence are listed here.",
+      "caption": "Drawdowns on this licence"
+    },
+    "statement": {
+      "add": "Add statement",
+      "title": "Add an end-user statement",
+      "hint": "The signed statement from the end user. The file is stored as a document on their record.",
+      "party": "End user",
+      "signedOn": "Signed on",
+      "validTo": "Valid to",
+      "drop": "Drop the signed statement or drag it here",
+      "dropHint": "PDF or image, up to 25 MB",
+      "save": "Upload and add",
+      "cancel": "Cancel",
+      "fileRequired": "Choose the signed statement.",
+      "partyRequired": "Choose the end user.",
+      "added": "Statement added",
+      "remove": "Remove",
+      "removed": "Statement removed",
+      "signed": "Signed {date}",
+      "until": "valid to {date}",
+      "document": "Signed statement",
+      "emptyTitle": "No end-user statements",
+      "emptyBody": "Upload the signed statement for each end user this licence covers.",
+      "expired": "Expired",
+      "uploadLabel": "End-user statement {number}",
+      "removeTitle": "Remove this statement?",
+      "removeBody": "The statement is detached from the licence. The document stays on the end user's record.",
+      "removeConfirm": "Remove statement"
+    },
+    "linkCard": {
+      "title": "Export licences",
+      "body": "Balances, validity and end-user statements for controlled goods."
+    }
   }
 }

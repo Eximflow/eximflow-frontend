@@ -15,9 +15,12 @@ import { useShell } from "./shell-context";
 import { subjectHref } from "./subject-links";
 import { useT } from "./i18n";
 
-const KIND: Record<NotificationKind, { icon: ShellIconName; tone: string }> = {
+type KindStyle = { icon: ShellIconName; tone: string };
+const REMINDER: KindStyle = { icon: "clock", tone: "text-ink-3 bg-subtle" };
+/** Partial: kinds the backend added later (AI allowance, expiry reminders, failed integrations) use the reminder style. */
+const KIND: Partial<Record<NotificationKind, KindStyle>> = {
   task_assigned: { icon: "tasks", tone: "text-ink-3 bg-subtle" },
-  task_reminder: { icon: "clock", tone: "text-ink-3 bg-subtle" },
+  task_reminder: REMINDER,
   mention: { icon: "chat", tone: "text-action bg-action-tint" },
   approval_waiting: { icon: "approvals", tone: "text-white bg-gradient-to-br from-ai-cyan to-ai-blue" },
   cutoff_near: { icon: "clock", tone: "text-warn-ink bg-warn-tint" },
@@ -38,7 +41,7 @@ function dayKey(iso: string, now: number): "today" | "yesterday" | "earlier" {
 function Item({ n, now, onOpen }: { n: NotificationRead; now: number; onOpen: (n: NotificationRead) => void }) {
   const t = useT("shell");
   const markRead = useMarkNotificationRead();
-  const kind = KIND[n.kind] ?? KIND.task_reminder;
+  const kind = KIND[n.kind] ?? REMINDER;
   const unread = !n.read_at;
   const href = subjectHref(n.subject_type, n.subject_id);
   return (

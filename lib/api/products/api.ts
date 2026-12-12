@@ -7,6 +7,9 @@
  */
 import type { Dependent } from "@/lib/api/core/errors";
 import type {
+  Bom,
+  BomRevisionList,
+  BomWrite,
   ClassificationRead,
   ClassificationWrite,
   DGInfoRead,
@@ -24,13 +27,19 @@ import type {
   ProductListQuery,
   ProductPage,
   ProductRead,
-  ProductSpec,
-  ProductSpecWrite,
   ProductSupplier,
-  ProductSupplierWrite,
   ProductUnitsRead,
   ProductUnitsWrite,
   ProductUpdate,
+  SpecCreate,
+  SpecListQuery,
+  SpecPage,
+  SpecRevision,
+  SpecUpdate,
+  SupplierCreate,
+  SupplierListQuery,
+  SupplierPage,
+  SupplierUpdate,
 } from "./types";
 
 export interface WriteOptions {
@@ -76,15 +85,33 @@ export interface ProductsApi {
 
   priceHistory(productId: string, query?: PriceHistoryQuery, signal?: AbortSignal): Promise<PriceHistoryPage>;
 
-  /* P1, not in openapi.json yet (MOCK) */
-  specs(productId: string, signal?: AbortSignal): Promise<ProductSpec[]>;
-  createSpec(productId: string, body: ProductSpecWrite, opts?: WriteOptions): Promise<ProductSpec>;
-  updateSpec(productId: string, specId: string, body: Partial<ProductSpecWrite>, version: number): Promise<ProductSpec>;
+  /** Specification revisions (draft, active, superseded) of every grade; archived ones only with `include_archived`. */
+  specs(productId: string, query?: SpecListQuery, signal?: AbortSignal): Promise<SpecPage>;
+  spec(productId: string, specId: string, signal?: AbortSignal): Promise<SpecRevision>;
+  /** A new draft; with `based_on_spec_id` it copies that revision's grade and parameters. */
+  createSpec(productId: string, body: SpecCreate, opts?: WriteOptions): Promise<SpecRevision>;
+  /** Edit a draft, or put it in force (`status: "active"`, which supersedes the one in force for the grade). */
+  updateSpec(productId: string, specId: string, body: SpecUpdate, version: number): Promise<SpecRevision>;
+  /** Archive a revision; 409 while checks use it. */
   deleteSpec(productId: string, specId: string, version: number): Promise<void>;
-  suppliers(productId: string, signal?: AbortSignal): Promise<ProductSupplier[]>;
-  addSupplier(productId: string, body: ProductSupplierWrite, opts?: WriteOptions): Promise<ProductSupplier>;
-  updateSupplier(productId: string, linkId: string, body: Partial<ProductSupplierWrite>, version: number): Promise<ProductSupplier>;
+
+  suppliers(productId: string, query?: SupplierListQuery, signal?: AbortSignal): Promise<SupplierPage>;
+  addSupplier(productId: string, body: SupplierCreate, opts?: WriteOptions): Promise<ProductSupplier>;
+  updateSupplier(productId: string, linkId: string, body: SupplierUpdate, version: number): Promise<ProductSupplier>;
+  /** Archive the approved-supplier link. */
   removeSupplier(productId: string, linkId: string, version: number): Promise<void>;
+
+  /** The active bill of materials, or null when the product has none (the API answers 404 `bom_not_found`). */
+  bom(productId: string, signal?: AbortSignal): Promise<Bom | null>;
+  /**
+   * Save the whole bill of materials as the next revision. `revision` is the active one from the last read
+   * (sent as If-Match); null for the first save.
+   */
+  saveBom(productId: string, body: BomWrite, revision: number | null): Promise<Bom>;
+  /** Retire the active bill of materials (its last revision stays in the history). */
+  retireBom(productId: string, revision: number): Promise<void>;
+  /** Every revision, newest first. */
+  bomRevisions(productId: string, signal?: AbortSignal): Promise<BomRevisionList>;
 }
 
 /**

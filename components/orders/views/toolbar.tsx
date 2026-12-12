@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/i18n";
 
 export interface Option<K extends string> {
   key: K;
@@ -145,6 +146,7 @@ export function ViewToolbar<G extends string>({
   filterCount?: number;
   display?: DisplayOptions<G>;
 }) {
+  const t = useT("patterns");
   const [open, setOpen] = useState<"display" | "filter" | null>(null);
   const close = () => setOpen(null);
   return (
@@ -158,30 +160,30 @@ export function ViewToolbar<G extends string>({
         {search}
         {filter !== undefined && (
           <span data-popover-trigger>
-            <IconButton label={filterCount ? `Filter, ${filterCount} active` : "Filter"} active={open === "filter" || filterCount > 0} expanded={open === "filter"} onClick={() => setOpen(open === "filter" ? null : "filter")} badge={filterCount}>
+            <IconButton label={filterCount ? t("viewsUi.toolbar.filterActive", { count: filterCount }) : t("viewsUi.toolbar.filter")} active={open === "filter" || filterCount > 0} expanded={open === "filter"} onClick={() => setOpen(open === "filter" ? null : "filter")} badge={filterCount}>
               <FilterIcon />
             </IconButton>
           </span>
         )}
         {display && (
           <span data-popover-trigger>
-            <IconButton label="Display options" active={open === "display"} expanded={open === "display"} onClick={() => setOpen(open === "display" ? null : "display")}>
+            <IconButton label={t("viewsUi.toolbar.display")} active={open === "display"} expanded={open === "display"} onClick={() => setOpen(open === "display" ? null : "display")}>
               <DisplayIcon />
             </IconButton>
           </span>
         )}
       </div>
-      <Popover open={open === "filter"} onClose={close} label="Filter">
+      <Popover open={open === "filter"} onClose={close} label={t("viewsUi.toolbar.filter")}>
         {filter}
       </Popover>
       {display && (
-        <Popover open={open === "display"} onClose={close} label="Display options">
+        <Popover open={open === "display"} onClose={close} label={t("viewsUi.toolbar.display")}>
           <div className="flex flex-col gap-1.5">
-            <span className="text-[12px] text-ink-4">Group by</span>
-            <Seg options={display.groupOptions} value={display.groupBy} onChange={display.onGroupBy} label="Group by" />
+            <span className="text-[12px] text-ink-4">{t("viewsUi.toolbar.groupBy")}</span>
+            <Seg options={display.groupOptions} value={display.groupBy} onChange={display.onGroupBy} label={t("viewsUi.toolbar.groupBy")} />
           </div>
-          <Switch checked={display.showEmpty} onChange={display.onShowEmpty} label="Show empty groups" />
-          <div className="border-t border-line-soft pt-2.5 text-[12px] text-ink-4">Saved as your view for this page. Admins can set the team default in Settings.</div>
+          <Switch checked={display.showEmpty} onChange={display.onShowEmpty} label={t("viewsUi.toolbar.showEmpty")} />
+          <div className="border-t border-line-soft pt-2.5 text-[12px] text-ink-4">{t("viewsUi.toolbar.savedHint")}</div>
         </Popover>
       )}
     </div>

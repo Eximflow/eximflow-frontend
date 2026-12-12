@@ -23,6 +23,13 @@ export const ACTION_LABELS: Record<ActionType, string> = {
   delete_data: "Delete data",
   confirm_memory: "Remember a fact learned by AI",
   adopt_rule: "Add a suggested document rule",
+  apply_record_change: "Update a record with what AI read",
+  submit_lc_application: "Submit an LC application to the bank",
+  save_to_drive: "Save documents to your drive",
+  accept_lc_discrepancies: "Accept documents with discrepancies under an LC",
+  submit_booking_request: "Send a booking request to a partner's AI",
+  verify_agent_endpoint: "Verify a connected AI's address",
+  approve_report_schedule: "Approve a report schedule to an outside address",
 };
 
 export const RECIPIENT_CLASS_LABELS: Record<RecipientClass, string> = {
@@ -32,6 +39,7 @@ export const RECIPIENT_CLASS_LABELS: Record<RecipientClass, string> = {
   bank: "Banks",
   government: "Government systems",
   new_recipient: "New recipients",
+  own_storage: "Your own drive",
   other: "Internal",
 };
 
@@ -62,6 +70,13 @@ export const ROUTE_REASON_LABELS: Record<RouteReason, string> = {
   conditions_not_met: "This falls outside what you allowed to run on its own.",
   policy_allows: "Done for you, as you allowed.",
   sent_by_person: "Written and sent by a person.",
+  allowance_exhausted: "This month's allowance for automatic actions is used up, so this waits for you.",
+  untrusted_trigger: "Prompted by an outside message or document, so a person checks it first.",
+  ai_free_text: "Worded by AI rather than your own template, so a person reads it first.",
+  no_gate: "This can't run on its own yet: it hasn't earned that level.",
+  policy_daily_cap: "It reached today's limit for running on its own, so a person checks it.",
+  workspace_daily_cap: "Your workspace reached today's limit for actions run on their own, so a person checks it.",
+  anomaly_hold: "Far more ran on its own today than usual, so a person checks this one first.",
 };
 
 export const AUTOMATION_NAMES: Record<AutomationKey, string> = {
@@ -74,6 +89,11 @@ export const AUTOMATION_NAMES: Record<AutomationKey, string> = {
   live_tracking: "Live tracking",
   collections: "Collections",
   purser: "Purser",
+  documentation_desk: "Documentation desk",
+  logistics_desk: "Logistics desk",
+  collections_desk: "Collections desk",
+  sales_desk: "Sales desk",
+  external_agents: "Connected AI",
 };
 
 export const DESK_NAMES: Record<DeskKey, string> = {

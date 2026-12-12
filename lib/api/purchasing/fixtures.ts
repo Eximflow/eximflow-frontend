@@ -44,6 +44,7 @@ export interface StoredPo {
   status: PurchaseOrderStatus;
   status_reason: string | null;
   trade_direction: "export" | "import";
+  trade_flow: "direct" | "re_export" | "transshipment" | "merchant";
   supplier_id: string;
   sales_order_id: string | null;
   currency: string;
@@ -79,6 +80,7 @@ function po(n: number, s: Partial<StoredPo> & Pick<StoredPo, "status" | "supplie
     ref: `PO-26-${String(30 + n).padStart(4, "0")}`,
     status_reason: null,
     trade_direction: "export",
+    trade_flow: "direct",
     sales_order_id: null,
     incoterm: null,
     incoterm_place: null,

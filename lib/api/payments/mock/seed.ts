@@ -4,7 +4,10 @@
  * today, so ageing buckets, countdowns and deadlines stay live.
  */
 import { dayFromNow } from "@/lib/api/core/mock";
+import { commissionAccrualFixtures, REP2_PARTY_ID } from "@/lib/api/commissions/fixtures";
+import { addDays, dayKey } from "@/lib/dates";
 import * as D from "../decimal";
+import { INVOICE_NOTE_KIND_LABELS, INVOICE_NOTE_STATUS_LABELS } from "../copy";
 import {
   allocatePayment,
   allocateIrm,
@@ -149,7 +152,7 @@ export function buildMoneySeed(): MoneyState {
         { reference: "IRM0026118871", amount: "48600.00", currency: "EUR", remittance_date: day(-27), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Rhein Chemie Handel GmbH", remitter_country: "DE", payment_id: p1.id },
         at(-27),
       );
-      allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, at(-26));
+      allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, undefined, at(-26));
       createIrm(
         { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
         at(-2),
@@ -158,12 +161,12 @@ export function buildMoneySeed(): MoneyState {
         { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
         at(-168),
       );
-      allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, at(-166));
+      allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, undefined, at(-166));
       const irm4 = createIrm(
         { reference: "IRM0026129977", amount: "20000.00", currency: "USD", remittance_date: day(-11), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Al Noor Trading LLC", remitter_country: "AE", payment_id: p2.id },
         at(-11),
       );
-      allocateIrm(irm4.id, { lines: [{ invoice_id: i142.id, amount: "12000.00" }] }, at(-10));
+      allocateIrm(irm4.id, { lines: [{ invoice_id: i142.id, amount: "12000.00" }] }, undefined, at(-10));
 
       // ---------------------------------------------------------------- certificates
       db().certificates.push(
@@ -232,6 +235,11 @@ export function buildMoneySeed(): MoneyState {
       createIncentive({ programme_code: "IGST_REFUND", shipment_id: ship(3), currency: "INR", expected_amount: "62880.00" }, at(-95));
       const c6 = createIncentive({ programme_code: "RODTEP", shipment_id: ship(6), currency: "INR", expected_amount: "115200.00", claim_deadline: day(330) }, at(-30));
       updateIncentive(c6.id, { status: "claimed", claimed_amount: "115200.00" }, c6.version);
+      // One claim whose amount the backend copied from the recorded shipping bill (#703): source "declaration".
+      const c6rec = db().incentives.find((x) => x.id === c6.id)!;
+      c6rec.claimed_amount_source = "declaration";
+      c6rec.declaration_ref ??= "4821937";
+      c6rec.declaration_date ??= day(-28);
       const c11 = createIncentive({ programme_code: "RODTEP", shipment_id: ship(11), currency: "INR", expected_amount: "27000.00" }, at(-190));
       const c11a = updateIncentive(c11.id, { status: "claimed", claimed_amount: "27000.00" }, c11.version);
       const c11b = updateIncentive(c11.id, { status: "sanctioned", scrip_ref: "RODTEP-SCRIP-2026-000814" }, c11a.version);
@@ -241,9 +249,89 @@ export function buildMoneySeed(): MoneyState {
       updateIncentive(d11.id, { status: "sanctioned" }, d11a.version);
       createIncentive({ programme_code: "RODTEP", shipment_id: ship(8), currency: "INR", expected_amount: "18400.00" }, at(-65));
 
+      seedCommissionInvoices();
+
       return s;
     }),
   );
+}
+
+/**
+ * The invoices (and the credit note) that the commissions fixtures link to (#539), so "Reversed by credit note
+ * CN-26-0004" opens a real invoice in mock and demo mode. Rows earned on a payment (`payment_allocated`) are paid by
+ * one receipt each, issued 30 days before the accrual; rows earned on the invoice (`invoice_finalised`) stay open.
+ * The invoice's amount is the accrual's basis amount, and the credit note is the reversing row's basis amount.
+ * They carry no sales order: the demo's orders are fully invoiced already, so linking one would over-invoice it.
+ */
+function seedCommissionInvoices(): void {
+  const rows = commissionAccrualFixtures();
+  const seen = new Set<string>();
+  for (const r of rows) {
+    if (r.source_event === "credit_note" || seen.has(r.invoice_id)) continue;
+    seen.add(r.invoice_id);
+    const paid = r.source_event === "payment_allocated";
+    const customerId = uid(KIND.customer, r.agent_id === REP2_PARTY_ID ? 1 : 2);
+    const total = D.roundMoney(r.basis_amount ?? "0", r.currency);
+    const accrued = dayKey(r.created_at);
+    const issue = paid ? addDays(accrued, -30) : accrued;
+    const reversal = rows.find((x) => x.invoice_id === r.invoice_id && x.reversed_by_note_id);
+    const credited = reversal ? D.roundMoney(D.sub("0", reversal.basis_amount ?? "0"), r.currency) : "0";
+    const issuedAt = `${issue}T09:30:00.000Z`;
+    db().invoices.push({
+      id: r.invoice_id,
+      ref: r.invoice_number,
+      kind: "commercial",
+      status: "open",
+      customer_id: customerId,
+      sales_order_id: null,
+      shipment_id: null,
+      currency: r.currency,
+      total,
+      credited,
+      debited: "0",
+      settled: "0",
+      issue_date: issue,
+      due_date: addDays(issue, 30),
+      payment_terms_days: 30,
+      buyer_reference: null,
+      pi_number: null,
+      notes: null,
+      finalized_at: issuedAt,
+      cancel_reason: null,
+      settled_on: null,
+      expected_payment_date: null,
+      created_at: issuedAt,
+      version: 1,
+    });
+    if (reversal?.reversed_by_note_id) {
+      db().notes.push({
+        id: reversal.reversed_by_note_id,
+        invoice_id: r.invoice_id,
+        kind: "credit",
+        kind_label: INVOICE_NOTE_KIND_LABELS.credit,
+        ref: reversal.reversed_by_note_number!,
+        status: "issued",
+        status_label: INVOICE_NOTE_STATUS_LABELS.issued,
+        note_date: dayKey(reversal.created_at),
+        currency: r.currency,
+        amount: credited,
+        tax_amount: null,
+        reason: "Quality claim: short shipment",
+        cancel_reason: null,
+        cancelled_at: null,
+        created_at: reversal.created_at,
+        version: 1,
+      });
+    }
+    if (paid) {
+      const received = D.sub(total, credited);
+      const pay = recordPayment(
+        { amount: received, currency: r.currency, value_date: accrued, payer_party_id: customerId, bank_reference: `COMM-${r.invoice_number}`, remitter_text: r.invoice_number, source: "manual" },
+        r.created_at,
+      );
+      allocatePayment(pay.id, { lines: [{ invoice_id: r.invoice_id, amount: received, bank_charges: "0" }] }, null, r.created_at);
+    }
+  }
 }
 
 setMoneySeeder(buildMoneySeed);

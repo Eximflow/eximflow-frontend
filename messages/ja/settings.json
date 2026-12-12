@@ -1,0 +1,2320 @@
+{
+  "common": {
+    "cancel": "キャンセル",
+    "save": "変更を保存",
+    "saving": "保存中…",
+    "saved": "保存しました",
+    "edit": "編集",
+    "add": "追加",
+    "archive": "アーカイブ",
+    "restore": "復元",
+    "remove": "削除",
+    "close": "閉じる",
+    "back": "戻る",
+    "retry": "再試行",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "notStated": "未記載",
+    "comingSoon": "近日公開",
+    "showArchived": "アーカイブ済みを表示",
+    "default": "既定",
+    "makeDefault": "既定にする",
+    "readOnly": "お使いの役割では閲覧のみ可能です。変更はできません。",
+    "readOnlyNamed": "変更できるのは{who}のみです。",
+    "archived": "アーカイブ済み",
+    "active": "有効",
+    "you": "自分",
+    "open": "開く",
+    "more": "その他",
+    "yes": "はい",
+    "no": "いいえ",
+    "optional": "任意",
+    "search": "検索",
+    "discard": "変更を破棄",
+    "done": "完了",
+    "archivedToast": "{name}をアーカイブしました",
+    "restoredToast": "{name}を復元しました",
+    "savedToast": "保存しました",
+    "createdToast": "{name}を追加しました"
+  },
+  "groups": {
+    "company": "会社",
+    "people": "メンバーとアクセス権",
+    "documents": "書類とメッセージ",
+    "money": "資金",
+    "rules": "ルールと国",
+    "data": "データと連携",
+    "account": "アカウント"
+  },
+  "sections": {
+    "company": {
+      "label": "会社",
+      "description": "正式名称、住所、ロゴ、署名者、通貨、会計年度、タイムゾーン"
+    },
+    "registrations": {
+      "label": "登録番号",
+      "description": "国別パックの税番号と貿易用の番号。有効期限の通知付き"
+    },
+    "bank-accounts": {
+      "label": "銀行口座",
+      "description": "入金を受ける口座。プロフォーマインボイスと請求書に印字されます"
+    },
+    "locations": {
+      "label": "拠点",
+      "description": "事務所、工場、倉庫。拠点ごとの税番号"
+    },
+    "entities": {
+      "label": "法人",
+      "description": "グループが取引に使用する会社：プロフィール、採番、グループの概要"
+    },
+    "users": {
+      "label": "ユーザー",
+      "description": "メンバーの招待、役割と承認上限の変更、無効化"
+    },
+    "roles": {
+      "label": "役割と権限",
+      "description": "各役割が閲覧と操作できる内容"
+    },
+    "approval-limits": {
+      "label": "承認上限",
+      "description": "役割ごとの上限、利益率の下限、オーナーが承認する支払"
+    },
+    "numbering": {
+      "label": "採番",
+      "description": "書類ごとの番号体系。会計年度ごとにリセット"
+    },
+    "templates": {
+      "label": "書類テンプレート",
+      "description": "書類の種類と言語ごとのレターヘッド、レイアウト、文言"
+    },
+    "message-templates": {
+      "label": "メッセージのテンプレート",
+      "description": "差し込み項目付きのメールとWhatsAppの文面"
+    },
+    "lists": {
+      "label": "支払条件とリスト",
+      "description": "支払条件、単位、包装の種類、独自の港"
+    },
+    "fx-rates": {
+      "label": "為替レート",
+      "description": "日付と情報源ごとのレート。追加または取り込み"
+    },
+    "country-packs": {
+      "label": "国別パック",
+      "description": "利用するルールのある国と、その日付付きパラメーター"
+    },
+    "rule-packs": {
+      "label": "ルールパック",
+      "description": "各貿易ルートに必要な書類、バージョン、AIの提案"
+    },
+    "integrations": {
+      "label": "連携",
+      "description": "メール、WhatsApp、Tallyなど"
+    },
+    "api-keys": {
+      "label": "APIキー",
+      "description": "自社システム用のキー：スコープ、ローテーション、リクエストログ"
+    },
+    "webhooks": {
+      "label": "Webhook（イベント通知）",
+      "description": "自社システムへイベントを送信：購読、署名用シークレット、配信履歴"
+    },
+    "data": {
+      "label": "取り込みと書き出し",
+      "description": "Excelからのデータ取り込み。過去の取り込みと書き出し"
+    },
+    "audit": {
+      "label": "監査ログ",
+      "description": "すべての変更：誰が、いつ、何を"
+    },
+    "security": {
+      "label": "セキュリティ",
+      "description": "二段階認証、セッション、サインイン方法、データの保管地域"
+    },
+    "billing": {
+      "label": "利用状況とクレジット",
+      "description": "AIクレジット、今月の利用状況、依頼"
+    },
+    "purchasing": {
+      "label": "購買",
+      "description": "照合の許容範囲、過剰受領と期限切れの通知"
+    },
+    "holidays": {
+      "label": "営業日と休日",
+      "description": "国ごとの休日、独自の追加と削除、営業日の計算"
+    }
+  },
+  "home": {
+    "title": "設定",
+    "meta": "ワークスペースの設定",
+    "rail": "設定のセクション",
+    "intro": "ワークスペースの動きを決めるすべての設定です。会社の基本情報、メンバー、書類、資金、取引のルール、接続する外部サービスを管理します。",
+    "search": "設定を検索",
+    "searchPlaceholder": "設定を検索 — 「GSTIN」や「招待」などで検索",
+    "searchShortcut": "設定を検索",
+    "noMatch": "「{q}」に一致する項目はありません",
+    "noMatchBody": "別の言葉で試してください。番号、書類、担当者の名前などで検索できます。",
+    "hints": {
+      "registrations": "{count, plural, other {# 件に確認が必要}}",
+      "integrationsAttention": "{count, plural, other {# 件の再接続が必要}}",
+      "integrationsConnected": "{count} 件接続中"
+    },
+    "ai": {
+      "title": "AI機能",
+      "metaOn": "{total} 件中 {count} 件オン",
+      "offBody": "このワークスペースではAIがオフです。すべての作業は手動で行えます。機能をオンにすると、AIが支援します。",
+      "manual": "手動の場合：",
+      "toggle": "{name}でAIを使用",
+      "turnedOn": "{name}はオンです",
+      "turnedOff": "{name}はオフです。手動の方法は引き続き利用できます。",
+      "readOnly": "AI機能のオン・オフは、オーナーまたは管理者が切り替えます。"
+    }
+  },
+  "delete": {
+    "title": "このワークスペースを削除",
+    "description": "{days}日間の猶予期間の後、すべてのデータが削除されます。それまではキャンセルできます。",
+    "point1": "{days}日間は何も削除されません。その間、オーナーはキャンセルできます。",
+    "point2": "その後、記録、ファイル、メッセージは完全に削除されます。",
+    "point3": "法律で保存が義務付けられている記録（請求書、監査ログ）は、必要な期間だけ保管され、その後削除されます。",
+    "exportFirst": "後でデータが必要になる可能性がある場合は、先に全体を書き出してください。",
+    "typeName": "確認のため、ワークスペース名 {name} を入力してください",
+    "confirm": "削除を予約",
+    "scheduled": "このワークスペースは {date} に削除されます（残り {count, plural, other {# 日}}）。",
+    "running": "このワークスペースを削除しています。",
+    "cancel": "削除をキャンセル",
+    "cancelled": "削除をキャンセルしました。ワークスペースは残ります。"
+  },
+  "company": {
+    "intro": "すべての書類に印字される基本情報です。会社の正体、登記国、署名者、金額と時刻の扱い方を設定します。",
+    "readOnly": "会社情報を変更できるのは、オーナーと管理者です。",
+    "identity": "基本情報",
+    "identityMeta": "書類に記載される名称と取引の形態",
+    "editIdentity": "基本情報を編集",
+    "address": "登記住所",
+    "addressMeta": "すべての書類に印字されます",
+    "editAddress": "登記住所を編集",
+    "draftElsewhere": "{fields}: ここには反映されません。「{where}」を開いて、そちらで下書きしてください。",
+    "money": "金額と時刻",
+    "moneyMeta": "基準通貨、会計年度、タイムゾーン",
+    "editMoney": "金額と時刻を編集",
+    "signatories": "署名者",
+    "signatoriesMeta": "書類に署名する方。別の方を選ばない限り、既定の署名者が署名します",
+    "editSignatories": "署名者を編集",
+    "signatoriesHelp": "プロフォーマインボイス、請求書、申告書に署名できる方をすべて追加してください。別の方が選ばれない限り、既定の署名者が使われます。",
+    "noSignatories": "署名者がまだいません。署名者を指定するまで、書類は発行できません。",
+    "addSignatory": "署名者を追加",
+    "saveSignatories": "署名者を保存",
+    "defaultSignatory": "既定の署名者",
+    "removeSignatory": "{name}を削除",
+    "thisSignatory": "この署名者",
+    "designationPlaceholder": "取締役、輸出部長…",
+    "notLinked": "ユーザーと紐付けされていません",
+    "linkedTo": "ユーザー {name}",
+    "hasSignature": "署名画像が登録されています",
+    "noSignature": "署名画像はありません",
+    "region": "データの保管地域",
+    "regionMeta": "データの保管場所です。変更する場合はお問い合わせください。",
+    "createdOn": "ワークスペース作成日",
+    "slug": "ワークスペースのアドレス",
+    "fyValue": "{month} · 今年度は {fy}",
+    "fields": {
+      "name": "会社名",
+      "legalName": "正式名称",
+      "tradeName": "取引上の名称",
+      "tradeRoles": "取引の形態",
+      "country": "国",
+      "line1": "番地",
+      "line2": "住所（続き）",
+      "city": "市区町村",
+      "region": "都道府県・州",
+      "postalCode": "郵便番号",
+      "baseCurrency": "基準通貨",
+      "fyStart": "会計年度の開始月",
+      "timezone": "タイムゾーン",
+      "locale": "数値と日付の形式",
+      "signatoryName": "氏名",
+      "designation": "役職",
+      "linkedMember": "紐付けるユーザー"
+    },
+    "help": {
+      "name": "一般的に使われる名称です。アプリとメールに表示されます。",
+      "legalName": "登録されているとおりに入力してください。書類に印字されます。",
+      "baseCurrency": "レポートと承認上限は、この通貨で管理されます。",
+      "fyStart": "採番はこの年度ごとにリセットされ、レポートもこの年度で集計されます。",
+      "locale": "書類に表示される数値と日付の形式です。",
+      "linkedMember": "署名時に、この方の署名画像が印字されます。"
+    },
+    "roles": {
+      "exporter": "輸出者",
+      "importer": "輸入者",
+      "trader": "商社"
+    },
+    "roleHelp": {
+      "exporter": "海外へ商品を販売します。",
+      "importer": "海外から商品を仕入れます。",
+      "trader": "商品が自国を経由せずに、海外から仕入れて海外へ販売します。"
+    },
+    "months": {
+      "january": "1月",
+      "february": "2月",
+      "march": "3月",
+      "april": "4月",
+      "may": "5月",
+      "june": "6月",
+      "july": "7月",
+      "august": "8月",
+      "september": "9月",
+      "october": "10月",
+      "november": "11月",
+      "december": "12月"
+    },
+    "errors": {
+      "required": "{field}を入力してください。",
+      "timezone": "{zone}は対応しているタイムゾーンではありません。一覧から選択してください。",
+      "tradeRoles": "輸出者、輸入者、商社のいずれかを1つ以上選択してください。",
+      "signatoryFields": "署名者ごとに氏名と役職が必要です。",
+      "signatoryDefault": "既定の署名者は1名だけ選択してください。"
+    },
+    "gaps": {
+      "title": "書類を発行する前に",
+      "legal_name": "正式名称を追加",
+      "registered_address": "登記住所を追加",
+      "signatories": "署名者を指定",
+      "logo": "ロゴをアップロード"
+    },
+    "confirmMoney": {
+      "title": "基準通貨または会計年度を変更しますか？",
+      "body": "発行済みの番号は、既存の会計年度ラベルと金額の通貨を保持します。新しいレポート、上限、採番は、新しい設定に従います。",
+      "confirm": "変更する"
+    },
+    "brand": {
+      "title": "ロゴとレターヘッド",
+      "meta": "生成された書類に印字されます",
+      "logo": "ロゴ",
+      "letterhead": "レターヘッド",
+      "logoAlt": "会社のロゴ",
+      "letterheadAlt": "会社のレターヘッド",
+      "none": "まだありません",
+      "upload": "画像をアップロード",
+      "replace": "画像を差し替え",
+      "limit": "PNGまたはJPEG、{kb} KBまで",
+      "tooLarge": "画像は {kb} KB を超えています。",
+      "wrongType": "PNGまたはJPEGの画像をアップロードしてください。",
+      "logoSaved": "ロゴを更新しました",
+      "letterheadSaved": "レターヘッドを更新しました"
+    }
+  },
+  "registrations": {
+    "intro": "書類に記載される税番号と貿易用の番号です。{country}のパックから取得します。有効期限のある番号は、期限の30日前に通知されます。",
+    "readOnly": "登録番号を追加・変更できるのは、オーナーと管理者です。",
+    "add": "登録番号を追加",
+    "addConfirm": "登録番号を追加",
+    "fillFromPack": "国別パックから入力",
+    "editTitle": "{name}を編集",
+    "count": "{count, plural, =0 {登録番号はありません} other {# 件の登録番号}}",
+    "attention": "{count, plural, other {# 件の登録番号に確認が必要}}",
+    "renew": "更新",
+    "wholeCompany": "会社全体",
+    "noExpiry": "期限なし",
+    "printToggle": "{name}を書類に印字",
+    "willPrint": "{name}は書類に印字されます",
+    "wontPrint": "{name}は書類に印字されなくなりました",
+    "col": {
+      "type": "登録の種類",
+      "number": "番号",
+      "scope": "適用範囲",
+      "valid": "有効期間",
+      "status": "状態",
+      "print": "書類に印字",
+      "entity": "法人"
+    },
+    "status": {
+      "active": "有効",
+      "not_yet_valid": "有効前",
+      "expired": "{days, plural, =0 {本日期限切れ} other {# 日前に期限切れ}}",
+      "expiring": "{days, plural, =0 {本日期限} other {あと # 日で期限}}"
+    },
+    "fields": {
+      "country": "発行国",
+      "type": "種類",
+      "number": "番号",
+      "validFrom": "有効開始日",
+      "validTo": "有効期限",
+      "issuer": "発行機関",
+      "scope": "適用範囲",
+      "print": "プロフォーマインボイスと請求書に印字",
+      "notes": "備考",
+      "entity": "法人"
+    },
+    "help": {
+      "country": "通常は本国です。海外の拠点や倉庫がある場合は、それらの国も追加してください。",
+      "number": "証明書に記載されているとおりに入力してください。スペースは削除されます。",
+      "scope": "会社全体を対象としない場合のみ、港、拠点、または製品グループを入力してください。",
+      "print": "有効な間、貿易書類の売り手欄に表示されます。",
+      "entity": "この登録が属する会社です。"
+    },
+    "placeholders": {
+      "issuer": "DGFT、IRS、FTAなど",
+      "scope": "Mundra（INMUN1）の拠点"
+    },
+    "errors": {
+      "dates": "有効期限は有効開始日より前にできません。"
+    },
+    "chooseType": "種類を選択",
+    "loadingTypes": "パックの種類を読み込んでいます…",
+    "archiveTitle": "{name}をアーカイブしますか？",
+    "archiveConfirm": "登録番号をアーカイブ",
+    "archiveBody": "書類への印字と通知の対象から外れます。発行済みの書類には引き続き記載されます。",
+    "packTitle": "{country}の登録番号",
+    "packBody": "その国のパックで扱うすべての番号です。お持ちの番号を入力してください。新しい番号は追加され、変更された番号は更新されます。",
+    "packSave": "登録番号を保存",
+    "empty": {
+      "title": "登録番号はまだありません",
+      "body": "お使いの国別パックでは {names} などの番号が必要です。追加すると、書類に印字されます。",
+      "yourIds": "税番号と貿易用の番号"
+    },
+    "addRex": "REX番号を追加"
+  },
+  "bank": {
+    "intro": "買主からの入金先となる口座です。通貨ごとに既定の口座が1つあり、その通貨のプロフォーマインボイスと請求書に印字されます。",
+    "readOnly": "銀行口座を追加・変更できるのは、経理とオーナーです。口座番号の全体は、閲覧が許可された役割にのみ表示されます。",
+    "add": "銀行口座を追加",
+    "addConfirm": "口座を追加",
+    "editTitle": "{name}を編集",
+    "currencyMeta": "{count, plural, other {# 口座}}",
+    "noDefault": "{currencies}の既定の口座がありません。既定を選択するまで、これらの通貨の書類には銀行情報が表示されません。",
+    "nowDefault": "{name}を{currency}の既定の口座にしました",
+    "makeDefault": "{currency}の既定にする",
+    "actionsFor": "{name}の操作",
+    "showNumber": "口座番号の全体を表示",
+    "hideNumber": "番号を隠す",
+    "maskedHint": "お使いの役割では非表示",
+    "printsOn": "{currency}のプロフォーマインボイスと請求書に印字されます",
+    "archiveTitle": "{name}をアーカイブしますか？",
+    "archiveConfirm": "口座をアーカイブ",
+    "archiveBody": "新しい書類では選択できなくなります。発行済みの書類には引き続き記載されます。",
+    "archiveDefault": "これは{currency}の既定の口座です。別の既定を選ぶまで、{currency}の書類には銀行情報が表示されません。",
+    "empty": {
+      "title": "銀行口座はまだありません",
+      "body": "買主からの入金先となる口座を追加してください。通貨ごとに最初に追加した口座が既定になります。"
+    },
+    "kinds": {
+      "current": "当座",
+      "savings": "普通",
+      "foreign_currency": "外貨",
+      "eefc": "EEFC（インド）",
+      "other": "その他"
+    },
+    "sections": {
+      "more": "銀行の住所と中継銀行"
+    },
+    "fields": {
+      "label": "口座名",
+      "country": "銀行の所在国",
+      "currency": "通貨",
+      "bankName": "銀行名",
+      "holder": "口座名義",
+      "iban": "IBAN",
+      "accountNumber": "口座番号",
+      "swift": "SWIFT / BIC",
+      "routing": "ルーティングコード",
+      "adCode": "ADコード",
+      "kind": "口座の種類",
+      "bankAddress": "銀行の住所",
+      "intermediaryBank": "中継銀行",
+      "intermediarySwift": "中継銀行のSWIFT",
+      "isDefault": "この通貨の既定の口座",
+      "bankParty": "銀行（入金通知の催促先）",
+      "bankPartyShort": "入金通知の確認先の銀行"
+    },
+    "placeholders": {
+      "label": "USD入金口座 – Citi",
+      "bankName": "Citibank N.A."
+    },
+    "help": {
+      "label": "この名称は、お使いのアカウントだけに表示されます。",
+      "holder": "銀行に登録されているとおりに入力してください。買主の銀行はこの名義と照合します。",
+      "iban": "入力中に、国、桁数、チェックデジットを確認します。",
+      "swift": "8文字または11文字。銀行の所在国と一致する必要があります。",
+      "routing": "インドはIFSC、米国はABA、英国はソートコード。",
+      "adCode": "税関向けに、取引銀行から発行されたADコードです。",
+      "isDefault": "通貨ごとに最初に追加した口座は、自動的に既定になります。",
+      "bankParty": "輸出代金が入金通知なしで着金したとき、EximFlow はこの連絡先を使って銀行に入金通知を依頼します。"
+    },
+    "errors": {
+      "bankParty": "「銀行」の役割を持つ取引先を選んでください。"
+    }
+  },
+  "roleNames": {
+    "owner": "オーナー",
+    "admin": "管理者",
+    "sales": "営業",
+    "operations": "業務",
+    "purchasing": "購買",
+    "finance": "経理",
+    "viewer": "閲覧者"
+  },
+  "roleDescriptions": {
+    "owner": "請求、ワークスペースの書き出し、削除を含むすべての機能。",
+    "admin": "ワークスペースを運用します：設定、ユーザー、自動処理。資金の移動や銀行口座の全体表示はできません。",
+    "sales": "問い合わせ、見積、受注、およびそれに伴う書類。",
+    "operations": "出荷、ブッキング、書類、通関。",
+    "purchasing": "仕入先、発注書、仕入先の銀行情報（経理が確認）。",
+    "finance": "請求書、支払、銀行口座、資金の承認、銀行情報の確認。",
+    "viewer": "表示される内容をすべて閲覧できますが、変更はできません。"
+  },
+  "perm": {
+    "tenant_read": "ワークスペースを閲覧",
+    "tenant_manage": "ワークスペースを管理",
+    "members_manage": "ユーザーを招待・管理",
+    "audit_read": "監査ログを閲覧",
+    "master_read": "取引先と製品を閲覧",
+    "master_write": "取引先と製品を変更",
+    "trade_read": "受注と出荷を閲覧",
+    "trade_write": "受注と出荷を変更",
+    "documents_write": "書類を作成・変更",
+    "approvals_decide": "操作を承認・却下",
+    "automations_manage": "自動処理を設定",
+    "finance_read": "請求書、支払、原価を閲覧",
+    "finance_write": "支払を記録し、資金の設定を変更",
+    "integrations_manage": "メール、WhatsApp、その他のサービスを接続",
+    "settings_manage": "会社の設定を変更",
+    "workspace_data": "ワークスペースを書き出し・削除",
+    "bank_reveal": "銀行口座番号の全体を表示",
+    "bank_write": "取引先の銀行口座を追加・変更",
+    "bank_verify": "取引先の銀行口座を確認",
+    "records_archived": "アーカイブ済みの記録を閲覧・復元",
+    "documents_finalize": "書類を確定"
+  },
+  "permGroups": {
+    "workspace": "ワークスペース",
+    "records": "記録",
+    "documents": "書類",
+    "money": "資金と銀行",
+    "ai": "承認と自動処理"
+  },
+  "users": {
+    "intro": "このワークスペースのメンバーと、役割ごとにできることの一覧です。AIが得られるアクセス権は、AIが代わって作業する本人を超えることはありません。",
+    "readOnly": "メンバーの招待と役割の変更は、オーナーと管理者が行います。",
+    "invite": "メンバーを招待",
+    "inviteTitle": "メンバーを招待",
+    "inviteBody": "7日間有効なリンクを記載したメールが届きます。",
+    "tabs": {
+      "label": "表示",
+      "members": "メンバー",
+      "invitations": "招待"
+    },
+    "search": "メンバーを検索",
+    "searchPlaceholder": "氏名、メールアドレス、役割",
+    "count": "{count, plural, other {有効なメンバー # 名}}",
+    "noMatch": "該当するメンバーはいません。",
+    "col": {
+      "person": "メンバー",
+      "role": "役割",
+      "limit": "承認上限",
+      "status": "状態",
+      "email": "メールアドレス",
+      "sent": "送信日",
+      "expires": "期限"
+    },
+    "status": {
+      "active": "有効",
+      "invited": "招待中",
+      "disabled": "無効化済み"
+    },
+    "invitationStatus": {
+      "pending": "送信中…",
+      "sent": "承諾待ち",
+      "accepted": "承諾済み",
+      "revoked": "取り消し済み",
+      "expired": "期限切れ",
+      "failed": "配信できませんでした"
+    },
+    "roleFor": "{name}の役割",
+    "noLimit": "上限なし（オーナー）",
+    "limitNone": "未設定",
+    "fromRole": "役割による",
+    "personal": "個別設定",
+    "setLimit": "承認上限を設定",
+    "limitTitle": "{name}の承認上限",
+    "limitAmount": "上限額",
+    "limitCurrency": "通貨",
+    "limitHelp": "空欄にすると、{role}の役割の上限が使われます。",
+    "deactivate": "無効化",
+    "reactivate": "再有効化",
+    "deactivated": "{name}はサインインできなくなりました",
+    "reactivated": "{name}は再びサインインできます",
+    "remove": "ワークスペースから削除",
+    "removeTitle": "{name}を削除しますか？",
+    "removeConfirm": "削除",
+    "removeBody": "すぐにアクセス権を失います。過去の作業は、作成者の名前付きで残ります。",
+    "removed": "{name}を削除しました",
+    "changeRoleTitle": "{name}を{role}にしますか？",
+    "changeRoleConfirm": "{role}にする",
+    "roleChanged": "{name}は{role}になりました",
+    "gains": "追加される権限",
+    "loses": "失われる権限",
+    "nothing": "なし",
+    "refusals": {
+      "lastOwner": "ワークスペースにはオーナーが少なくとも1名必要です。先に別の方をオーナーに設定してください。",
+      "ownerOnly": "オーナーを設定・変更できるのはオーナーのみです。"
+    },
+    "resend": "再送信",
+    "resent": "{email}に招待を再送信しました",
+    "revoke": "招待を取り消す",
+    "revoked": "{email}への招待を取り消しました",
+    "noInvitations": "招待はまだありません",
+    "emails": "メールアドレス",
+    "emailsPlaceholder": "lena@rhein-chemie.example, rafael@saopaulo-trading.example",
+    "emailsHint": "カンマ、スペース、または改行で区切ってください。",
+    "roleLabel": "役割",
+    "parse": {
+      "valid": "{count, plural, other {新しいアドレス # 件}}に招待を送信します",
+      "invalid": "メールアドレスではありません：{list}",
+      "members": "すでにメンバーです：{list}",
+      "invited": "すでに招待済みです：{list}"
+    },
+    "sendN": "{count, plural, other {招待を # 件送信}}",
+    "sendNone": "招待を送信",
+    "sentCount": "{count, plural, other {招待を # 件送信しました}}"
+  },
+  "roles": {
+    "intro": "役割によって、各メンバーが閲覧、変更、承認できる内容が決まります。すべての権限はサーバーで強制されます。AIは、代わって作業する本人の権限で動作します。",
+    "newRole": "新しいカスタム役割",
+    "create": "役割を作成",
+    "editTitle": "{name}を編集",
+    "members": "{count, plural, =0 {該当者なし} other {# 名}}",
+    "seesBank": "銀行口座番号の全体を表示",
+    "matrixTitle": "各役割でできること",
+    "matrixMeta": "サーバーと同じルールです",
+    "permission": "権限",
+    "yes": "許可",
+    "no": "不許可",
+    "customTitle": "カスタム役割",
+    "customMeta": "権限を選び、機密項目を非表示にできます。自分が持たない権限は、役割に設定できません。",
+    "customEmpty": "カスタム役割はまだありません。上の7つの役割で、ほとんどのチームに対応できます。",
+    "hides": "{what}を非表示",
+    "permCount": "{count} 件の権限",
+    "drawerBody": "カスタム役割のメンバーは、チェックした権限だけで操作できます。承認上限は、固定の役割によって決まります。",
+    "fields": {
+      "name": "役割名",
+      "description": "用途",
+      "basedOn": "ベースにする役割",
+      "permissions": "権限",
+      "hidden": "この役割から非表示にする項目"
+    },
+    "placeholders": {
+      "name": "物流コーディネーター"
+    },
+    "help": {
+      "basedOn": "開始時の権限を選びます。下で変更できます。",
+      "ownerOnly": "ワークスペースの書き出しと削除は、引き続きオーナーのみが行えます。",
+      "notYours": "自分が持っている権限のみ付与できます。"
+    },
+    "hidden": {
+      "cost": "仕入先の原価",
+      "margin": "利益率",
+      "supplier": "仕入先名",
+      "bank": "銀行情報",
+      "costs": "仕入先の原価",
+      "margins": "利益率",
+      "supplier_identity": "仕入先名",
+      "bank_details": "銀行情報"
+    },
+    "hiddenHelp": {
+      "cost": "仕入価格と着地原価は非表示になります。",
+      "margin": "利益率と利益の数値は非表示になります。",
+      "supplier": "仕入先名は非表示になります。",
+      "bank": "銀行口座番号の全体は引き続きマスクされます。",
+      "costs": "仕入価格と着地原価は非表示になります。",
+      "margins": "利益率と利益の数値は非表示になります。",
+      "supplier_identity": "仕入先名はコードに置き換えられます。",
+      "bank_details": "銀行口座番号はマスクされたままです。"
+    },
+    "errors": {
+      "name": "役割の名称を入力してください。",
+      "nameLong": "名称は{max}文字以内にしてください。",
+      "descriptionLong": "説明は{max}文字以内にしてください。"
+    },
+    "archiveTitle": "{name}をアーカイブしますか？",
+    "archiveConfirm": "役割をアーカイブ",
+    "archiveBody": "この役割のメンバーはいません。後から復元できます。",
+    "archiveInUse": "{count, plural, other {# 名}}がこの役割です。先に別の役割へ移動してください。",
+    "fixedTitle": "固定の役割",
+    "fixedReadOnly": "固定の役割はEximFlowに標準で含まれ、変更できません。調整する場合は、カスタム役割を作成してください。",
+    "kind": {
+      "fixed": "固定",
+      "custom": "カスタム"
+    },
+    "hidesSome": "一部の画面で{what}を非表示",
+    "wider": "お使いの役割が持たないアクセス権を含むため、そのアクセス権を持つ方のみ変更できます。",
+    "permGroupOther": "スクリーニングとその他",
+    "fieldClass": {
+      "cost": "仕入先の原価を非表示",
+      "margin": "利益率を非表示",
+      "supplier": "仕入先名を非表示",
+      "bank": "銀行情報の全体を非表示"
+    },
+    "hiddenYours": "お使いの役割でも非表示のため、作成する役割でも非表示のままになります。",
+    "hiddenOnly": "一部の記録のみ非表示",
+    "hiddenSome": "{count, plural, other {# 種類の記録で非表示}}",
+    "resource": {
+      "quotation": "見積",
+      "sales_order": "受注",
+      "purchase_order": "発注書",
+      "cost_sheet": "原価表",
+      "freight": "運賃見積と着地原価",
+      "customs_job": "通関業者への依頼",
+      "document": "書類",
+      "approval": "承認",
+      "bank_account": "銀行口座",
+      "vendor_bill": "仕入先の請求書",
+      "outgoing_payment": "仕入先への支払",
+      "stock": "ロットと入荷",
+      "sample": "サンプル依頼",
+      "product_supplier": "製品の承認済み仕入先"
+    },
+    "archiveBlocked": "{count, plural, other {# 名}}がまだこの役割です。",
+    "pickerFixed": "固定の役割",
+    "pickerCustom": "カスタム役割",
+    "basedOn": "{role}をベースにする"
+  },
+  "limits": {
+    "intro": "各役割が単独で確約できる金額の上限です。上限を超える作業は、承認できる方に回ります。個人に設定された上限は、その人の役割の上限より優先されます。",
+    "readOnly": "承認上限を変更できるのは、オーナーのみです（設定と経理の両方を扱うため）。",
+    "byRole": "役割ごとの上限",
+    "byRoleMeta": "この金額以下の見積、受注、発注書は、他の承認を必要としません",
+    "ownerNoLimit": "上限なし：オーナーはすべてを承認できます",
+    "limitFor": "{role}の上限",
+    "currencyFor": "{role}の通貨",
+    "noneSet": "上限は設定されていません",
+    "marginTitle": "利益率の下限",
+    "marginBody": "この利益率を下回る見積は、誰が送信する場合でもオーナーの承認が必要です。",
+    "marginFloor": "承認なしで許容される最低利益率",
+    "noFloor": "下限なし",
+    "thresholdTitle": "オーナーが承認する支払",
+    "thresholdBody": "この金額以上の支払は、常にオーナーの承認が必要です。",
+    "thresholdAmount": "以上",
+    "thresholdCurrency": "通貨",
+    "noThreshold": "しきい値なし",
+    "save": "上限を保存",
+    "saved": "承認上限を保存しました",
+    "updated": "最終変更 {when}",
+    "conflictTitle": "他の方がこの上限を変更しました",
+    "conflictBody": "変更は保存されていません。最新の上限を読み込んでから、もう一度変更してください。",
+    "loadLatest": "最新を読み込む",
+    "try": {
+      "title": "試してみる",
+      "body": "上の上限（保存前でも可）に基づき、誰が何を単独で承認できるかを確認します。",
+      "who": "メンバー",
+      "amount": "金額（{currency}）",
+      "kind": "内容",
+      "commitment": "見積または受注",
+      "payment": "仕入先への支払",
+      "yes": "{name}は単独で承認できます。",
+      "no": "{name}は承認が必要です：{reason}",
+      "over_limit": "上限を超えています。",
+      "owner_threshold": "この金額の支払は、オーナーの承認が必要です。",
+      "currency_mismatch": "上限は別の通貨で設定されています。",
+      "no_limit": "本人または役割に上限が設定されていません。"
+    }
+  },
+  "numbering": {
+    "series": {
+      "shipment": "輸出出荷",
+      "import_shipment": "輸入出荷",
+      "rfq": "問い合わせ",
+      "quotation": "見積",
+      "proforma": "プロフォーマインボイス",
+      "sales_order": "受注",
+      "purchase_order": "発注書",
+      "invoice": "コマーシャルインボイス",
+      "credit_note": "貸方票",
+      "debit_note": "借方票",
+      "packing_list": "パッキングリスト",
+      "shipping_instructions": "船積指図書（SI）",
+      "vgm_declaration": "VGM申告",
+      "coo_application": "原産地証明書の申請",
+      "dg_declaration": "危険物申告",
+      "insurance_declaration": "保険申告",
+      "lc_presentation": "信用状の呈示",
+      "bill_of_exchange": "為替手形",
+      "bank_submission": "銀行への提出",
+      "price_list": "価格表"
+    },
+    "intro": "各書類の参照番号の作り方です。番号が重複することはありません。番号体系は、暦年または会計年度ごとにリセットできます。",
+    "readOnly": "採番を変更できるのは、オーナーと管理者です。",
+    "col": {
+      "document": "書類",
+      "template": "テンプレート",
+      "reset": "リセット",
+      "next": "次の番号"
+    },
+    "reset": {
+      "never": "リセットしない",
+      "calendar_year": "毎年（暦年）",
+      "fiscal_year": "毎会計年度"
+    },
+    "edit": "番号体系を編集",
+    "editTitle": "{name}の採番",
+    "drawerBody": "新しい番号の形式を変更します。発行済みの番号はそのまま残ります。",
+    "fields": {
+      "template": "テンプレート",
+      "reset": "カウントをリセット",
+      "next": "カウントの次の番号"
+    },
+    "help": {
+      "template": "文字列と差し込み項目を組み合わせます。'{seq:N}' を1つだけ含めてください。Nは桁数です。",
+      "reset": "期間が変わると、カウントは1に戻ります。",
+      "next": "通常はそのままにしてください。他のシステムで発行された番号から続ける場合にのみ変更します。"
+    },
+    "insertToken": "差し込み項目を挿入",
+    "tokens": {
+      "seq": "4桁の連番",
+      "fy": "会計年度（短い形式：26-27）",
+      "fyyyy": "会計年度（長い形式：2026-27）",
+      "yyyy": "暦年（2026）",
+      "yy": "暦年（短い形式：26）"
+    },
+    "lowers": "{from}から{to}までの番号は、すでに使用されている可能性があります。カウンターを下げると、参照番号が重複するおそれがあります。",
+    "overflow": "カウントの桁数がテンプレートの桁数を超えています。番号は機能しますが、揃って表示されません。より多い桁数の '{seq:N}' を検討してください。",
+    "preview": "プレビュー",
+    "sampleNext": "次",
+    "sampleAfter": "その次",
+    "sampleNewPeriod": "次の期間の最初",
+    "fixTemplate": "プレビューを表示するには、テンプレートを修正してください。",
+    "save": "番号体系を保存",
+    "saved": "採番を保存しました",
+    "conflict": "他の方がこの番号体系を変更しました。閉じてから開き直すと、変更内容を確認できます。"
+  },
+  "lists": {
+    "intro": "書類で選択する一覧です。支払条件は見積、プロフォーマインボイス、請求書に印字されます。単位、包装の種類、拠点は、標準の一覧に独自の項目を追加します。",
+    "readOnly": "支払条件を変更できるのは、オーナー、管理者、経理です。",
+    "tabs": {
+      "label": "一覧",
+      "terms": "支払条件",
+      "units": "単位",
+      "packages": "包装の種類",
+      "ports": "港と拠点"
+    },
+    "col": {
+      "name": "名称",
+      "wording": "印字される文言",
+      "advance": "前払",
+      "credit": "信用"
+    },
+    "days": "{count, plural, other {# 日}}",
+    "presets": "よく使う支払条件",
+    "addCommon": "よく使う条件を追加",
+    "newTerm": "新しい支払条件",
+    "create": "支払条件を作成",
+    "editTitle": "{name}を編集",
+    "drawerBody": "支払を、合計100%になるよう複数に分けてください。取引先は条件を既定として使用でき、書類には条件がコピーされます。",
+    "fields": {
+      "name": "名称",
+      "parts": "区分",
+      "kind": "方法",
+      "percent": "%",
+      "days": "日数",
+      "from": "起算日",
+      "milestone": "時期",
+      "wording": "書類に記載する文言"
+    },
+    "placeholders": {
+      "name": "30%前払、残金はB/L写しと引換え",
+      "milestone": "B/L写しと引換え"
+    },
+    "help": {
+      "wording": "空欄にすると、区分から作成した文言が印字されます。"
+    },
+    "allocated": "100%割当済み",
+    "left": "割当残り {pct}%",
+    "addPart": "区分を追加",
+    "removePart": "区分{n}を削除",
+    "kinds": {
+      "advance": "前払",
+      "lc_sight": "一覧払信用状（L/C）",
+      "lc_usance": "期限付信用状（L/C）",
+      "dp": "支払渡し（D/P）",
+      "da": "引受渡し（D/A）",
+      "open_account": "掛け取引",
+      "milestone": "マイルストーン"
+    },
+    "triggers": {
+      "order": "受注",
+      "bl_date": "B/L日付",
+      "invoice_date": "請求書日付",
+      "sight": "一覧",
+      "arrival": "到着",
+      "delivery": "引渡し"
+    },
+    "problems": {
+      "percent": "各区分には、0から100までの割合が必要です。",
+      "days_required": "期限付信用状（L/C）、引受渡し（D/A）、掛け取引には日数が必要です。",
+      "days_not_allowed": "一覧払信用状（L/C）と支払渡し（D/P）は呈示時に支払われるため、日数を削除してください。",
+      "label_required": "各マイルストーンを説明してください。",
+      "total": "区分の合計は100%にしてください。",
+      "empty": "区分を1つ以上追加してください。"
+    },
+    "errors": {
+      "name": "条件の名称を入力してください。"
+    },
+    "example": "{amount} {currency} の受注の場合",
+    "usedNote": "変更は新しい書類に適用されます。発行済みの書類は、元の条件を保持します",
+    "archiveTitle": "{name}をアーカイブしますか？",
+    "archiveConfirm": "条件をアーカイブ",
+    "archiveBody": "新しい書類では選択できなくなります。発行済みの書類には引き続き記載されます。",
+    "inUse": "取引先がこの条件を既定として使用しています。先に既定を変更してください：",
+    "empty": {
+      "title": "支払条件はまだありません",
+      "body": "「前払30%」や「一覧払信用状（L/C）」などのよく使う条件から始めてください。"
+    },
+    "master": {
+      "readOnly": "これらの一覧に追加できるのは、オーナーと管理者です。",
+      "searchOwn": "独自の項目を検索",
+      "searchOwnPlaceholder": "コードまたは名称で検索",
+      "standardTitle": "標準の一覧",
+      "allKinds": "すべての種類",
+      "showingOf": "{total} 件中 {shown} 件を表示",
+      "matches": "{count, plural, =0 {一致する項目はありません} other {# 件一致}}",
+      "noMatch": "一致する項目がありません",
+      "noMatchBody": "別のコードまたは名称で試してください。",
+      "noMatchStandard": "別のコードまたは名称で試すか、上で独自の項目を追加してください。",
+      "base": "基準単位",
+      "restore": "復元",
+      "restored": "{code}を復元しました",
+      "editTitle": "{code}を編集",
+      "archiveTitle": "{code} · {name}をアーカイブしますか？",
+      "archiveConfirm": "項目をアーカイブ",
+      "archiveBody": "選択肢には表示されなくなります。すでに使用している記録は、そのまま残ります。",
+      "inUse": "この項目を使用している記録があります。先に変更してください：",
+      "chooseBase": "単位を選択",
+      "chooseKindFirst": "まず測定する対象を選択してください",
+      "col": {
+        "code": "コード",
+        "name": "名称",
+        "measures": "測定対象",
+        "equals": "換算",
+        "symbol": "記号",
+        "factor": "基準単位への換算",
+        "size": "外形寸法",
+        "volume": "容積",
+        "tare": "風袋重量",
+        "placeKind": "種類",
+        "region": "地域",
+        "via": "積出港",
+        "functions": "取扱い"
+      },
+      "fields": {
+        "code": "コード",
+        "name": "名称",
+        "unitKind": "測定対象",
+        "symbol": "記号",
+        "base": "換算先",
+        "factor": "基準単位の数量",
+        "length": "長さ",
+        "width": "幅",
+        "height": "高さ",
+        "tare": "風袋重量",
+        "placeKind": "場所の種類",
+        "country": "国",
+        "subdivision": "都道府県・州",
+        "via": "積出港",
+        "notes": "備考"
+      },
+      "sections": {
+        "size": "寸法と重量"
+      },
+      "help": {
+        "factor": "この単位1つが基準単位の何個分かを入力します。例：25 kgの袋なら 25。",
+        "tare": "包装明細書の総重量の計算に使用します。",
+        "via": "この場所が接続するUN/LOCODEの港です。書類では船積港として印字されます。"
+      },
+      "unitKinds": {
+        "weight": "重量",
+        "volume": "容積",
+        "length": "長さ",
+        "area": "面積",
+        "count": "数量",
+        "packaging": "包装"
+      },
+      "placeKinds": {
+        "icd": "内陸コンテナデポ（ICD）",
+        "cfs": "コンテナフレートステーション（CFS）",
+        "terminal": "専用ターミナルまたは桟橋",
+        "warehouse": "保税倉庫",
+        "border": "陸上国境の検問所"
+      },
+      "portFunctions": {
+        "seaport": "海港",
+        "rail": "鉄道",
+        "road": "陸上",
+        "airport": "空港",
+        "icd": "内陸デポ"
+      },
+      "problems": {
+        "code_required": "コードを入力してください。",
+        "code_format": "英大文字または数字を2〜6文字で入力してください。",
+        "port_code_format": "5文字で入力してください：国コード、続けて英字または2〜9の数字3文字。",
+        "port_code_country": "コードは場所の国コードから始まります。",
+        "code_standard": "そのコードは標準の一覧にすでにあります。一覧から選択するか、別のコードを入力してください。",
+        "name_required": "名称を入力してください。",
+        "unit_kind_required": "この単位が測定する対象を選択してください。",
+        "base_required": "換算先の標準単位を選択してください。",
+        "base_kind": "同じ種類の標準単位に換算してください。",
+        "factor_positive": "0より大きい数値を入力してください。",
+        "dimension_positive": "0より大きい数値を入力するか、空欄のままにしてください。",
+        "country_required": "国を選択してください。",
+        "place_kind_required": "場所の種類を選択してください。",
+        "nearest_port_format": "INNSAのように、港のUN/LOCODEを入力してください。",
+        "package_code_format": "英大文字、数字、_、- を2〜8文字で入力してください。先頭は英字か数字にします。",
+        "package_code_too_long": "包装の種類のコードは8文字までです。"
+      },
+      "units": {
+        "ownTitle": "独自の単位",
+        "ownMeta": "{count, plural, =0 {まだありません} other {# 件の単位}} · 標準単位に正確に換算される取引単位",
+        "add": "単位を追加",
+        "addConfirm": "単位を追加",
+        "codeHelp": "英大文字または数字を2〜6文字。標準コードは使用できません。",
+        "codePlaceholder": "BG25",
+        "namePlaceholder": "25 kgの袋",
+        "empty": {
+          "title": "独自の単位はありません",
+          "body": "25 kgの袋や12個入りのカートンなどの取引単位を追加してください。書類では、キログラムや個数に正確に換算されます。"
+        },
+        "standardMeta": "UN/ECE 勧告第20号 · {count} 件の単位",
+        "searchStandard": "単位を検索"
+      },
+      "package_types": {
+        "ownTitle": "独自の包装の種類",
+        "ownMeta": "{count, plural, =0 {まだありません} other {# 件の包装の種類}} · 包装明細書用の寸法と風袋重量付き",
+        "add": "包装の種類を追加",
+        "addConfirm": "包装の種類を追加",
+        "codeHelp": "英大文字、数字、_、- を2〜8文字。標準コードは使用できません。",
+        "codePlaceholder": "EPL",
+        "namePlaceholder": "ユーロパレット（熱処理済）",
+        "empty": {
+          "title": "独自の包装の種類はありません",
+          "body": "使用しているパレット、クレート、袋を寸法と風袋重量付きで追加すると、包装明細書が自動で入力されます。"
+        },
+        "standardMeta": "UN/ECE 勧告第21号 · {count} 件の包装の種類",
+        "searchStandard": "包装の種類を検索"
+      },
+      "ports": {
+        "ownTitle": "独自の場所",
+        "ownMeta": "{count, plural, =0 {まだありません} other {# 件の場所}} · UN/LOCODEにないデポ、ターミナル、国境の検問所",
+        "add": "場所を追加",
+        "addConfirm": "場所を追加",
+        "codeHelp": "国コードで始まる5文字。既存のUN/LOCODEは使用できません。",
+        "codePlaceholder": "INZAK",
+        "namePlaceholder": "Ankleshwar専用引込線",
+        "empty": {
+          "title": "独自の場所はありません",
+          "body": "UN/LOCODEに掲載されていない内陸デポ、専用引込線、国境の検問所と、そこから積み出す港を追加してください。"
+        },
+        "standardTitle": "UN/LOCODE",
+        "standardMeta": "UNリストにあるすべての港、空港、内陸デポ",
+        "searchStandard": "名称またはコードで港を検索",
+        "typeToSearch": "UN/LOCODEの一覧を検索するには、2文字以上入力してください。",
+        "noPort": "一致する港がありません。上の独自の場所として追加してください。"
+      },
+      "showMore": "さらに {count} 件を表示",
+      "inUseArchiveHint": "これらの記録が完了してからアーカイブするか、使用中のままにして新しい項目を追加してください。",
+      "inUseEdit": "{count, plural, one {{code} を使用している記録が # 件あるため、コードと換算は変更できません。代わりに新しい項目を追加してください。} other {{code} を使用している記録が # 件あるため、コードと換算は変更できません。代わりに新しい項目を追加してください。}}",
+      "inUseField": "記録で使用中です。代わりに新しい項目を追加してください。",
+      "tooLong": "長すぎるため記録では使えません"
+    }
+  },
+  "fx": {
+    "intro": "金額を基準通貨で表示し、支払を決済するために使用するレートです。金額を扱う画面では、日付から7日以内の最新のレートを使用します。",
+    "readOnly": "為替レートを記録できるのは、経理とオーナーです。",
+    "add": "レートを追加",
+    "import": "レートを貼り付け",
+    "latest": "通貨ペアごとの最新レート",
+    "asOf": "{date}時点",
+    "col": {
+      "date": "日付",
+      "pair": "通貨ペア",
+      "rate": "レート",
+      "inverse": "逆数",
+      "source": "情報源"
+    },
+    "sources": {
+      "manual": "手入力",
+      "bank": "銀行レート",
+      "reference": "参照レート"
+    },
+    "filterBase": "基準",
+    "filterQuote": "換算先",
+    "any": "すべて",
+    "clear": "解除",
+    "empty": "為替レートはまだありません。取引銀行から提供されるレートを追加してください。",
+    "noneForPair": "この通貨ペアのレートはありません。",
+    "correct": "レートを訂正",
+    "correctTitle": "{pair}のレートを訂正",
+    "drawerBody": "通貨ペア、日付、情報源ごとに1つのレートを記録します。同じ通貨ペア、日付、情報源で再度記録すると、置き換えられます。",
+    "fields": {
+      "base": "基準",
+      "quote": "換算先",
+      "rate": "1 {base} = ? {quote}",
+      "date": "レートの日付",
+      "source": "情報源"
+    },
+    "rateHint": "見積どおり、小数点以下8桁まで入力できます。",
+    "inverseHint": "1 {quote} = {rate} {base}",
+    "errors": {
+      "same": "異なる2つの通貨を選択してください。",
+      "quote": "換算先の通貨を選択してください。",
+      "rate": "84.62のように、0より大きいレートを入力してください。",
+      "date": "レートの対象日を選択してください。"
+    },
+    "jumpTitle": "この数値を確認してください",
+    "jumpConfirm": "これほど大きく異なるレートを保存すると、換算後の金額が誤るおそれがあります。正しい場合にのみ保存してください。",
+    "save": "レートを保存",
+    "saveCorrection": "訂正を保存",
+    "saveAnyway": "そのまま保存",
+    "inUse": "このレートで支払が照合されているため、変更できません。代わりに新しいレートを記録してください。",
+    "archiveTitle": "{date}の{pair}のレートをアーカイブしますか？",
+    "archiveConfirm": "レートをアーカイブ",
+    "archiveBody": "換算でこのレートを使用しなくなります。すでに照合済みの支払は、そのレートを保持します。",
+    "archived": "レートをアーカイブしました",
+    "importTitle": "レートを貼り付け",
+    "importBody": "1行に1レート：日付、基準、換算先、レート。表計算ソフトや銀行からのメールの列をコピーしてください。",
+    "pasteLabel": "レート",
+    "parsed": "{count, plural, =0 {まだレートを読み取っていません} other {# 件のレートを準備しました}}",
+    "lineError": "{line}行目：{message}",
+    "importN": "{count, plural, =0 {レートを保存} other {# 件のレートを保存}}",
+    "imported": "{count, plural, other {# 件のレートを保存しました}}"
+  },
+  "packs": {
+    "intro": "国別パックには、その国の税番号、申告、奨励制度、日付付きのルールが含まれます。自国のパックは常にオンです。出荷先の国のパックをオンにしてください。",
+    "readOnly": "国別パックのオン・オフを切り替えられるのは、オーナーと管理者です。",
+    "search": "パックを検索",
+    "searchPlaceholder": "国名またはコード",
+    "enabledCount": "{count, plural, =0 {自国のパックのみ} other {仕向国のパック # 件がオン}}",
+    "noMatch": "この検索に一致するパックはありません。",
+    "home": "自国",
+    "realises": "輸出代金回収を管理",
+    "summary": "{currency} · {params, plural, =0 {日付付きルールなし} other {日付付きルール # 件}} · {programmes, plural, =0 {奨励制度なし} other {奨励制度 # 件}}",
+    "toggle": "{name}パックを使用",
+    "homeLocked": "{name}は自国のパックのため、常にオンです",
+    "turnedOn": "{name}パックをオンにしました：書類と確認が適用されます",
+    "turnedOff": "{name}パックをオフにしました",
+    "drawerBody": "このパックが追加する内容：税番号、申告、制度、時間とともに変わるルール。",
+    "currency": "通貨",
+    "tariff": "関税",
+    "customsSystems": "税関システム",
+    "verifyTitle": "原典と照合して確認が必要な値：{count, plural, other {# 件}}",
+    "taxIds": "税番号",
+    "registrations": "登録番号",
+    "declarations": "申告",
+    "programmes": "奨励制度",
+    "realisation": "輸出代金回収",
+    "remittance": "送金受領",
+    "parameters": "日付付きルール",
+    "notes": "備考",
+    "months": "回収期限：{count, plural, other {# か月}}",
+    "sources": "情報源：{list}",
+    "range": "{from} から {to} まで",
+    "since": "{date}から",
+    "until": "{date}まで",
+    "always": "終了日なし",
+    "announced": "発表：{value}（{when}）",
+    "before": "従来：{value}（{when}）",
+    "requiredDocuments": "必要な書類",
+    "fiscalYear": "会計年度の開始",
+    "direction": {
+      "export": "輸出",
+      "import": "輸入"
+    }
+  },
+  "locations": {
+    "intro": "業務を行い、出荷する拠点です。各法人の事務所、支店、工場、倉庫です。拠点ごとの税務登録は表示され、登録番号で管理されます。",
+    "readOnly": "拠点を管理できるのは、オーナーと管理者です。",
+    "add": "拠点を追加",
+    "addConfirm": "拠点を追加",
+    "editTitle": "{name}を編集",
+    "actionsFor": "{name}の操作",
+    "kinds": {
+      "head_office": "本社",
+      "branch": "支店",
+      "plant": "工場",
+      "warehouse": "倉庫",
+      "other": "その他",
+      "office": "事務所",
+      "factory": "工場"
+    },
+    "sections": {
+      "address": "住所",
+      "contact": "連絡先",
+      "tax": "この拠点の税務登録"
+    },
+    "fields": {
+      "name": "拠点名",
+      "kind": "種類",
+      "country": "国",
+      "code": "コード",
+      "entity": "法人",
+      "timezone": "タイムゾーン",
+      "email": "メールアドレス",
+      "phone": "電話番号",
+      "notes": "備考",
+      "port": "通常の港",
+      "taxIdType": "番号の種類",
+      "taxId": "番号",
+      "registered": "登記上の本店である"
+    },
+    "placeholders": {
+      "name": "Ankleshwar工場"
+    },
+    "help": {
+      "code": "その法人内で一意の短いコードです。",
+      "port": "この拠点からの出荷は、既定でこの港またはICDを使用します。",
+      "taxId": "国別パックに照らして確認します。インドではGSTINの州が拠点と一致する必要があります。",
+      "registered": "登記上の本店に設定できるのは1拠点のみです。"
+    },
+    "archiveTitle": "{name}をアーカイブしますか？",
+    "archiveConfirm": "拠点をアーカイブ",
+    "archiveBody": "新しい出荷では選択できなくなります。",
+    "empty": {
+      "title": "拠点はまだありません",
+      "body": "事務所、工場、倉庫を追加すると、出荷と書類で正しい住所と税番号が選ばれます。"
+    },
+    "filters": {
+      "label": "拠点を絞り込み",
+      "search": "名称、コード、都市で検索",
+      "kind": "種類",
+      "allKinds": "すべての種類",
+      "country": "国",
+      "allCountries": "すべての国",
+      "entity": "法人",
+      "allEntities": "すべての法人",
+      "showArchived": "アーカイブ済みを表示",
+      "clear": "絞り込みを解除"
+    },
+    "view": "詳細を表示",
+    "archivedBadge": "アーカイブ済み",
+    "loadMore": "さらに表示",
+    "noMatch": {
+      "title": "一致する拠点はありません",
+      "body": "別の検索語を試すか、絞り込みを解除してください。"
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "拠点を編集",
+      "registrations": "登録番号",
+      "noRegistrations": "この拠点にはまだ登録番号がありません。",
+      "manageRegistrations": "登録番号を管理",
+      "validTo": "{date}まで",
+      "status": {
+        "active": "有効",
+        "expiring": "まもなく期限切れ",
+        "expired": "期限切れ",
+        "not_yet_valid": "まだ有効ではありません"
+      }
+    },
+    "inUse": "未完了の作業または登録番号がまだこの拠点を使用しています：",
+    "registeredOffice": "登記上の本店",
+    "makeRegistered": "登記上の本店に設定",
+    "nowRegistered": "{name}が登記上の本店になりました",
+    "shipsFrom": "出荷元"
+  },
+  "audit": {
+    "subjects": {
+      "tenant": "会社",
+      "company_registration": "登録番号",
+      "company_bank_account": "銀行口座",
+      "membership": "ユーザー",
+      "invitation": "招待",
+      "approval_limits": "承認上限",
+      "numbering_series": "採番",
+      "payment_term": "支払条件",
+      "document_template": "書類テンプレート",
+      "message_template": "メッセージのテンプレート",
+      "fx_rate": "為替レート",
+      "rule_pack": "ルールパック",
+      "rule_suggestion": "ルールの提案",
+      "check_rule": "書類チェック",
+      "integration": "連携",
+      "import": "取り込み",
+      "export": "書き出し",
+      "tenant_data_request": "ワークスペースのデータ",
+      "location": "拠点",
+      "role": "役割",
+      "shipment": "出荷",
+      "party": "取引先",
+      "invoice": "請求書",
+      "document": "書類"
+    },
+    "intro": "ワークスペース内のすべての変更です。誰が（担当者、AI、またはシステム）、いつ、どの項目を変更したかを記録します。記録は編集も削除もできません。",
+    "export": "CSVを書き出し",
+    "search": "ログを検索",
+    "searchPlaceholder": "変更内容を検索",
+    "kind": "実行者",
+    "kinds": {
+      "all": "すべて",
+      "human": "担当者",
+      "ai": "AI",
+      "system": "システム"
+    },
+    "person": "担当者",
+    "anyone": "全員",
+    "record": "記録の種類",
+    "anyRecord": "すべての記録",
+    "clear": "絞り込みを解除",
+    "loadedOnly": "検索と「実行者」の絞り込みは、読み込み済みの記録に適用されます。さらに過去を検索するには、続けて読み込んでください。",
+    "noMatch": "条件に一致する記録はありません。",
+    "empty": "まだ変更はありません。",
+    "loadMore": "古い記録を読み込む",
+    "someone": "担当者",
+    "ai": "AI",
+    "system": "EximFlow",
+    "seeRun": "AIの実行内容を確認",
+    "changes": "{count, plural, other {# 件の変更}}",
+    "hidden": "変更あり（お使いの役割では非表示）"
+  },
+  "security": {
+    "intro": "メンバーのサインイン方法、データの保管場所、サインイン中のデバイスを管理します。",
+    "readOnly": "サインインポリシーを変更できるのは、オーナーのみです。",
+    "policy": {
+      "title": "サインインポリシー",
+      "meta": "このワークスペースの全員に適用されます"
+    },
+    "twoFactor": "二段階認証を必須にする",
+    "twoFactorHelp": "全員が認証アプリまたはパスキーでサインインを確認します。",
+    "lockOut": "{count, plural, other {# 名}}がまだ二段階認証を設定していません。次へ進む前に設定が求められます。",
+    "methods": "サインイン方法",
+    "methodsError": "サインイン方法を1つ以上残してください。",
+    "methodNames": {
+      "password": "メールアドレスとパスワード",
+      "email_code": "メールで受け取るコード",
+      "google": "Google",
+      "microsoft": "Microsoft",
+      "saml_sso": "シングルサインオン（SAML）"
+    },
+    "sessionLength": "次の時間が経過したらサインアウト",
+    "sessionHelp": "操作がない時間です。共有のパソコンでは短いほど安全です。",
+    "hours": "{count, plural, other {# 時間}}",
+    "days": "{count, plural, other {# 日}}",
+    "region": "データの保管地域",
+    "training": "AIモデルの学習に使用",
+    "trainingValue": "使用しません。データは業務の遂行にのみ使用されます。",
+    "save": "ポリシーを保存",
+    "saved": "サインインポリシーを保存しました",
+    "conflict": "他の方がポリシーを変更しました。再読み込みすると、その変更を確認できます。",
+    "sessions": {
+      "title": "サインイン中のデバイス",
+      "meta": "お使いのデバイスのみ",
+      "device": "{device} · {browser}",
+      "thisDevice": "この端末",
+      "activeNow": "現在利用中",
+      "lastActive": "最終利用 {when}",
+      "signOut": "サインアウト",
+      "signedOut": "{device}からサインアウトしました",
+      "signOutOthers": "他のすべての場所からサインアウト",
+      "allOut": "他のデバイスからサインアウトしました",
+      "unknownDevice": "不明なデバイス",
+      "unknownLocation": "不明な場所",
+      "loadFailed": "サインイン中のデバイスを読み込めませんでした。もう一度お試しください。"
+    },
+    "danger": {
+      "title": "ワークスペースを削除",
+      "meta": "オーナーのみ",
+      "body": "30日間の猶予期間の後、すべての記録、ファイル、メッセージが削除されます。後でデータが必要になる可能性がある場合は、先に全体を書き出してください。"
+    },
+    "twoStep": {
+      "on": "二段階認証が必須になりました",
+      "off": "二段階認証は必須ではなくなりました",
+      "confirmTitle": "全員に二段階認証を必須にしますか？",
+      "confirmBody": "二段階認証を設定していない方は、次の操作時にサインアウトされ、続行する前に設定が求められます。",
+      "confirm": "必須にする",
+      "ownFirst": "先に自分のアカウントで二段階認証を設定してから、もう一度サインインしてください。自分のサインインで使用していない場合は、必須にできません。"
+    },
+    "readOnlyAdmins": "サインインポリシーを変更できるのは、オーナーと管理者です。",
+    "sso": "シングルサインオン",
+    "sessionsManagedElsewhere": "デバイスとサインインは、ご自身のアカウント設定で管理されます。"
+  },
+  "billing": {
+    "intro": "プラン、今期の利用状況、請求書です。",
+    "currentPlan": "現在のプラン",
+    "status": {
+      "trialing": "試用中",
+      "active": "有効",
+      "past_due": "支払期限切れ",
+      "cancelled": "解約済み"
+    },
+    "per": {
+      "month": "月額",
+      "year": "年額"
+    },
+    "renews": "{date}に更新",
+    "trial": "{count, plural, =0 {試用期間は本日で終了します} other {試用期間の残り # 日}}",
+    "trialBody": "試用期間後もワークスペースを利用し続けるには、支払方法を追加してください。",
+    "pastDue": "前回の支払が完了していません",
+    "pastDueBody": "利用を中断しないよう、支払方法を更新してください。",
+    "paymentMethod": "支払方法",
+    "card": "{brand}（末尾 {last4}）、有効期限 {expires}",
+    "email": "請求用メールアドレス",
+    "changePlan": "プランまたは支払方法を変更するには、お問い合わせください。セルフサービスの請求は近日公開予定です。",
+    "usage": "今期の利用状況",
+    "period": "{from} から {to} まで",
+    "seats": "席数",
+    "shipments": "有効な出荷",
+    "aiRuns": "AIの実行",
+    "ofIncluded": "{included} 件中 {used} 件",
+    "extraSeats": "プランを超える {count, plural, other {# 席}}",
+    "aiNote": "プランにはトークン単位の課金はありません。",
+    "invoices": "請求書",
+    "noInvoices": "請求書はまだありません。",
+    "olderInvoices": "過去の請求書を表示",
+    "downloadInvoice": "請求書 {number} をダウンロード",
+    "invoiceStatus": {
+      "paid": "支払済み",
+      "open": "未払い",
+      "void": "無効"
+    }
+  },
+  "rulePacks": {
+    "intro": "ルールパックは、どの貿易ルートで、いつ、誰から、どの書類が必要かを決めます。下書きを編集し、ルートでテストしてから新しいバージョンを公開してください。出荷は、その時点から新しいバージョンを使用します。",
+    "readOnly": "ルールパックを変更できるのは、オーナーと管理者です。",
+    "newPack": "新しいルールパック",
+    "create": "パックを作成",
+    "allPacks": "すべてのパック",
+    "packCount": "{count, plural, other {# 件のパック}}",
+    "suggestionsBadge": "{count} 件の提案",
+    "tabs": {
+      "label": "表示",
+      "packs": "ルールパック",
+      "checks": "書類チェック"
+    },
+    "origin": {
+      "starter": "スターター",
+      "custom": "カスタム"
+    },
+    "state": {
+      "draftOnly": "下書き（未公開）",
+      "withDraft": "v{version} + 下書き",
+      "published": "公開済み v{version}"
+    },
+    "fields": {
+      "name": "名称",
+      "code": "コード",
+      "jurisdiction": "適用範囲",
+      "description": "説明"
+    },
+    "placeholders": {
+      "name": "ベトナムの食品・農産物"
+    },
+    "help": {
+      "code": "vn_agriのように、短く一意の文字列にしてください。",
+      "jurisdiction": "国コード、地域（EU、GCC、ASEAN、USMCA）、または _global。"
+    },
+    "errors": {
+      "code": "英字、数字、. _ - を使用してください（40文字まで）。"
+    },
+    "empty": {
+      "title": "ルールパックはまだありません",
+      "body": "スターターパックから始めてください：基本的な貿易書類、EU、米国、GCCなど。編集することも、独自に作成することもできます。",
+      "install": "スターターパックをインストール",
+      "installed": "スターターパックをインストールしました"
+    },
+    "stages": {
+      "planning": "計画",
+      "booking": "ブッキング",
+      "docs": "書類",
+      "customs": "通関",
+      "at_sea": "航行中",
+      "arrived": "到着",
+      "payment": "支払"
+    },
+    "providers": {
+      "seller": "売り手",
+      "buyer": "買主",
+      "supplier": "仕入先",
+      "forwarder": "フォワーダー",
+      "carrier": "運送人",
+      "broker": "通関業者",
+      "authority": "当局",
+      "inspection_agency": "検査機関",
+      "insurer": "保険会社",
+      "bank": "銀行",
+      "us": "当社",
+      "exporter": "輸出者",
+      "importer": "輸入者"
+    },
+    "levels": {
+      "mandatory": "必須",
+      "conditional": "該当する場合"
+    },
+    "sides": {
+      "any": "どちらの側でも",
+      "origin": "仕出国側",
+      "destination": "仕向国側"
+    },
+    "directions": {
+      "export": "輸出",
+      "import": "輸入"
+    },
+    "modes": {
+      "sea": "海上",
+      "air": "航空",
+      "road": "陸送",
+      "rail": "鉄道",
+      "multimodal": "複合輸送"
+    },
+    "categories": {
+      "chemicals": "化学品",
+      "pharma": "医薬品",
+      "textiles": "繊維",
+      "agri": "農産物",
+      "food": "食品",
+      "engineering": "機械・工業製品",
+      "ceramics": "陶磁器",
+      "electronics": "電子機器",
+      "other": "その他"
+    },
+    "flags": {
+      "dangerous_goods": "危険物",
+      "perishable": "易腐敗性",
+      "organic": "有機",
+      "plant_origin": "植物由来",
+      "animal_origin": "動物由来",
+      "food": "食品",
+      "pharma_api": "医薬品原薬（API）",
+      "childrens_product": "子供向け製品",
+      "metal_scrap": "金属スクラップ",
+      "temperature_controlled": "温度管理が必要"
+    },
+    "payments": {
+      "advance": "前払",
+      "lc_sight": "一覧払信用状（L/C）",
+      "lc_usance": "期限付信用状（L/C）",
+      "dp": "支払渡し（D/P）",
+      "da": "引受渡し（D/A）",
+      "open_account": "掛け取引",
+      "mixed": "混合"
+    },
+    "packing": {
+      "wood": "木材",
+      "non_wood": "木材なし",
+      "mixed": "混合"
+    },
+    "tri": {
+      "any": "問わない",
+      "yes": "はい",
+      "no": "いいえ"
+    },
+    "editor": {
+      "editingDraft": "v{version}の下書きを編集中 · 開始 {when}",
+      "publishedMeta": "公開 v{version} · {when}",
+      "empty": "ルールはまだありません",
+      "test": "ルートでテスト",
+      "versions": "バージョン",
+      "publish": "v{version}を公開",
+      "rules": "{count, plural, other {# 件のルール}}",
+      "addRule": "ルールを追加",
+      "noRules": "ルールはまだありません。このパックで必要な最初の書類を追加してください。",
+      "lead": "{count, plural, other {# 日前}}",
+      "dependencies": "書類の順序",
+      "dependenciesMeta": "ある書類は、別の書類のデータを待つことができます",
+      "cycle": "これらの書類は互いに待ち合っています：{path}。どれか1つの関係を削除してください。",
+      "dependsOn": "{doc}は先に{on}が必要です",
+      "noDependencies": "順序は設定されていません：書類は任意の順序で準備できます。",
+      "document": "書類",
+      "needsFirst": "先に必要",
+      "choose": "選択",
+      "addDependency": "追加",
+      "ruleSaved": "{name}を下書きに保存しました",
+      "archiveTitle": "{name}をアーカイブしますか？",
+      "archiveConfirm": "パックをアーカイブ",
+      "archiveBody": "出荷は新しい要件にこのパックを使わなくなります。後から復元できます。"
+    },
+    "diff": {
+      "none": "ルールに変更はありません。",
+      "added": "追加",
+      "changed": "変更",
+      "removed": "削除"
+    },
+    "publish": {
+      "title": "バージョン {version} を公開",
+      "body": "今後、新規および未完了の出荷はこのバージョンを使用します。発行済みの書類は変わりません。",
+      "changes": "v{from} からの変更",
+      "notes": "変更内容と理由",
+      "notesPlaceholder": "ベトナムでは、木製パレットに植物検疫証明書が必要になりました。",
+      "confirm": "v{version}を公開",
+      "done": "{name} v{version} を公開しました",
+      "conflict": "他の方がこのパックを変更しました。再読み込みしてから公開してください。"
+    },
+    "test": {
+      "title": "ルートでテスト",
+      "body": "何かを公開する前に、下のルートでバージョン {version}（下書きがあればその下書き）を実行します。",
+      "from": "出発地",
+      "to": "仕向地",
+      "mode": "輸送手段",
+      "incoterm": "インコタームズ",
+      "payment": "支払",
+      "hs": "HSコード",
+      "flags": "製品の属性",
+      "wood": "木製の梱包（パレット、クレート）",
+      "preference": "特恵原産地を申請",
+      "result": "{count, plural, =0 {書類はありません} other {# 件の書類が必要}}",
+      "none": "このパックは、このルートでは何も要求しません。",
+      "after": "{list}の後"
+    },
+    "versions": {
+      "title": "{name}のバージョン",
+      "version": "バージョン {version}",
+      "published": "{date}に公開",
+      "draft": "下書き"
+    },
+    "rule": {
+      "newTitle": "新しいルール",
+      "editTitle": "{name}を編集",
+      "description": "出荷が条件に一致すると、この書類が必要になります。",
+      "save": "下書きに保存",
+      "fields": {
+        "name": "ルール名",
+        "key": "キー",
+        "document": "書類",
+        "stage": "必要となる段階",
+        "provider": "提供者",
+        "level": "要件",
+        "side": "対象の側",
+        "lead": "準備期間（日）",
+        "active": "有効",
+        "note": "チーム向けのメモ",
+        "source": "出典",
+        "directions": "方向",
+        "destCountries": "仕向国",
+        "destRegions": "仕向地域",
+        "originCountries": "仕出国",
+        "originRegions": "仕出地域",
+        "hs": "次で始まるHSコード",
+        "categories": "製品カテゴリー",
+        "flagsAny": "次に該当する製品",
+        "incoterms": "インコタームズ",
+        "payments": "支払方法",
+        "modes": "輸送手段",
+        "packing": "梱包",
+        "lc": "信用状に基づく",
+        "preference": "特恵原産地を申請"
+      },
+      "placeholders": {
+        "name": "ベトナム向け木製パレットの植物検疫証明書",
+        "source": "通達 15/2018/TT-BNNPTNT"
+      },
+      "help": {
+        "key": "一度設定したら変更しないでください。バージョン間の比較はキーで行われます。",
+        "lead": "必要な段階の何日前までに準備が必要かを指定します。",
+        "hs": "接頭辞または範囲をカンマで区切って入力します：29, 3301, 8501-8504。"
+      },
+      "conditions": "適用条件",
+      "conditionsHelp": "項目を空欄にすると、すべての出荷に一致します。",
+      "chooseDocument": "書類を選択",
+      "errors": {
+        "name": "ルールの名称を入力してください。",
+        "rule_key": "英小文字、数字、. _ - を使用してください（2〜100文字）。キーはパック内で一意である必要があります。",
+        "document_type_code": "このルールが要求する書類を選択してください。",
+        "needed_by_stage": "必要となる時期を選択してください。",
+        "provider": "提供者を選択してください。",
+        "lead_time_days": "準備期間は0〜365日です。"
+      }
+    },
+    "ai": {
+      "title": "{count, plural, other {# 件の提案ルール}}",
+      "label": "出荷内容からAIが提案",
+      "addTo": "追加先",
+      "choosePack": "パックを選択",
+      "into": "{pack}の下書きに追加されます",
+      "add": "下書きに追加",
+      "editFirst": "先に編集",
+      "reject": "却下",
+      "accepted": "{pack}の下書きに追加しました。使用するには公開してください。",
+      "footer": "採用すると、ルールは下書きに追加されます。誰かが公開するまで、出荷に変更はありません。",
+      "rejectTitle": "この提案を却下しますか？",
+      "rejectBody": "理由を入力すると、AIが次回より適切なルールを提案できるようになります。",
+      "reason": "理由",
+      "reasonPlaceholder": "パレットが熱処理され、刻印されている場合、ベトナムではこの書類は求められません。",
+      "rejectConfirm": "提案を却下",
+      "rejected": "提案を却下しました"
+    },
+    "checks": {
+      "title": "書類チェック",
+      "meta": "書類チェックが出荷の書類同士で比較する項目",
+      "lcOnly": "信用状のみ",
+      "severity": "重大度",
+      "saved": "チェックを更新しました",
+      "toggle": "{name}を使用",
+      "on": "{name}はオンです",
+      "off": "{name}はオフです",
+      "severities": {
+        "blocking": "送信を保留",
+        "warning": "警告",
+        "info": "注記のみ"
+      },
+      "operators": {
+        "exact": "完全に一致する必要があります",
+        "normalized_text": "一致する必要があります（大文字小文字と空白は無視）",
+        "fuzzy_text": "近い値である必要があります",
+        "numeric_tolerance": "許容範囲内で一致する必要があります",
+        "as_set": "順序を問わず同じ項目",
+        "date_order": "日付の順序が正しい必要があります",
+        "presence": "記載が必要です",
+        "lc_term": "信用状の条件に従う必要があります",
+        "consistency": "一貫している必要があります"
+      }
+    }
+  },
+  "integrations": {
+    "intro": "{count, plural, =0 {まだ接続されていません。} other {# 件の接続があります。}}AIはここで接続したものだけを扱い、誰かが承認するまで何も送信されません。",
+    "readOnly": "サービスを接続できるのは、オーナーと管理者です。",
+    "categories": {
+      "email": "メール",
+      "messaging": "メッセージ",
+      "accounting": "会計",
+      "carriers": "運送会社と追跡",
+      "storage": "ファイル"
+    },
+    "states": {
+      "connected": "接続済み",
+      "connecting": "完了待ち",
+      "needs_attention": "再接続が必要",
+      "not_connected": "未接続",
+      "unavailable": "まだ利用できません"
+    },
+    "planned": {
+      "quickbooks": "請求書と支払をQuickBooks Onlineに計上します。",
+      "xero": "請求書と支払をXeroに計上します。",
+      "zoho_books": "請求書と支払をZoho Booksに計上します。",
+      "google_drive": "出荷のファイルをGoogle ドライブに保存します。",
+      "carrier_tracking": "運送会社から直接、コンテナと船舶を追跡します。"
+    },
+    "pendingAccount": "アカウントはまだ確認されていません",
+    "synced": "{when}に同期",
+    "connect": "{name}を接続",
+    "finish": "接続を完了",
+    "reconnect": "再接続",
+    "sync": "今すぐ同期",
+    "syncStarted": "同期を開始しました",
+    "disconnect": "接続を解除",
+    "connected": "{name}を接続しました",
+    "notAvailable": "このワークスペースではまだ利用できません",
+    "disconnectTitle": "{name}の接続を解除しますか？",
+    "disconnectBody": "新しいメッセージは届かなくなり、このアカウントから下書きを送信できなくなります。EximFlowにすでにあるメッセージは残ります。",
+    "disconnected": "{name}の接続を解除しました",
+    "footer": "各メンバーが自分のメールボックスを接続します。EximFlowは、取引ごとにメッセージを整理するために必要な内容だけを読み取ります。返信とフォローアップはお客様のために下書きされ、承認後にのみ送信されます。",
+    "tally": {
+      "company": "{company}へ書き込み中",
+      "noCompany": "ブリッジが未設定です",
+      "lastSync": "最終同期 {when}",
+      "failed": "{count, plural, other {# 件失敗}}",
+      "syncNow": "今すぐ同期",
+      "syncing": "同期を待機中",
+      "open": "Tally設定"
+    }
+  },
+  "tally": {
+    "bridge": {
+      "online": "ブリッジはオンラインです",
+      "offline": "ブリッジはオフラインです",
+      "never_connected": "未接続"
+    }
+  },
+  "logic": {
+    "common": {
+      "currency": "通貨を選択してください。",
+      "street": "番地を入力してください。",
+      "city": "市区町村を入力してください。",
+      "country": "国を選択してください。",
+      "unlocode": "INNSAのように、港のUN/LOCODEを入力してください。"
+    },
+    "company": {
+      "signatory_fields": "署名者ごとに氏名と役職が必要です。",
+      "one_default": "既定の署名者は1名だけ選択してください。",
+      "name": "一般に使われている会社名を入力してください。",
+      "legal_name": "登録されている正式名称を入力してください。",
+      "timezone": "{zone}は対応しているタイムゾーンではありません（Asia/Kolkataのような IANA 名を使用してください）。",
+      "fy_month": "会計年度の開始月を選択してください。",
+      "trade_roles": "輸出者、輸入者、商社のいずれかを1つ以上選択してください。",
+      "image_type": "PNGまたはJPEGの画像をアップロードしてください。",
+      "image_size": "画像は {kb} KB を超えています。"
+    },
+    "limits": {
+      "owner_threshold": "{amount} {currency} 以上の支払には、オーナーの承認が必要です。",
+      "no_limit": "この方、またはその役割には承認上限が設定されていません。",
+      "currency_mismatch": "上限は{limit}で設定されていますが、これは{value}です。",
+      "over_limit": "{amount} {currency} の上限を超えています。",
+      "margin_below": "利益率 {margin}% は、ワークスペースの下限 {floor}% を下回っています。価格を引き上げるか、オーナーに下限の変更を依頼してください。",
+      "owner_row": "オーナーは上限なしで承認できます。",
+      "role_twice": "役割ごとに上限は1つだけ設定してください（{role}が2回出てきます）。",
+      "amount_min": "0以上の金額を入力してください。",
+      "floor_range": "0から99.99までの割合を入力してください。",
+      "amount_positive": "0より大きい金額を入力してください。"
+    },
+    "bank": {
+      "bic_format": "このSWIFT/BICは無効です（8文字または11文字：銀行、国、所在地）。",
+      "bic_country": "このSWIFT/BICは{bic}向けですが、口座は{account}にあります。",
+      "ifsc": "IFSCは11文字です：英字4文字、ゼロ、続けて英字または数字6文字。",
+      "aba_length": "ABAルーティング番号は9桁です。",
+      "aba_check": "このABAルーティング番号のチェックデジットが一致しません。",
+      "account_number": "口座番号は英字と数字で4〜34文字です。",
+      "iban_start": "IBANは国コードと2桁のチェックデジットで始まります",
+      "iban_length": "{country}のIBANは{length}文字です",
+      "iban_check": "チェックデジットが一致しません",
+      "iban_invalid": "このIBANは無効です：{reason}",
+      "label": "分かりやすい口座名を入力してください。",
+      "bank_name": "銀行名を入力してください。",
+      "holder": "銀行に登録されているとおりに口座名義を入力してください。",
+      "currency": "口座の通貨を選択してください。",
+      "country": "銀行の所在国を選択してください。",
+      "number_or_iban": "口座番号またはIBANを入力してください。"
+    },
+    "rules": {
+      "name": "ルールの名称を入力してください。",
+      "key_format": "英小文字、数字、. _ - を使用してください（2〜100文字）。",
+      "key_taken": "同じキーを持つルールが2つあります：{key}。",
+      "document": "このルールが要求する書類を選択してください。",
+      "stage": "書類が必要となる時期を選択してください。",
+      "provider": "提供者を選択してください。",
+      "lead_time": "準備期間は0〜365日です。",
+      "country_code": "{code}は国コードではありません。",
+      "pack_code": "パックのコードには、英字、数字、. _ - を使用してください（40文字まで）。",
+      "pack_name": "パックの名称を入力してください。",
+      "jurisdiction": "国、地域（EU、GCC、ASEAN、USMCA）、またはグローバルを選択してください。",
+      "summary": {
+        "every": "すべての出荷",
+        "export": "輸出",
+        "import": "輸入",
+        "from": "{list}から",
+        "to": "{list}向け",
+        "not": "{list}以外",
+        "by": "{list}による",
+        "packing": "{list}の梱包",
+        "lc": "信用状あり",
+        "no_lc": "信用状なし",
+        "preference": "特恵を申請",
+        "no_preference": "特恵なし"
+      }
+    },
+    "messages": {
+      "name": "テンプレートの名称を入力してください。",
+      "body": "メッセージを入力してください。",
+      "unknown": "次の差し込み項目は存在しません：{fields}。",
+      "subject_email": "件名を設定できるのはメールのテンプレートのみです。",
+      "wa_name": "承認済みテンプレートの名称を使用してください：英小文字、数字、_。",
+      "wa_language": "WhatsAppテンプレートの言語も入力してください。",
+      "wa_param": "{field}は差し込み項目ではありません。"
+    },
+    "fx": {
+      "jump": "{date}のレート（{rate}）から {pct}% 離れています。保存前に数値を確認してください。",
+      "base": "換算元の通貨を選択してください。",
+      "quote": "換算先の通貨を選択してください。",
+      "same": "異なる2つの通貨を選択してください。",
+      "rate": "83.33のように、レートを入力してください。",
+      "rate_positive": "{pair}のレートは0より大きい必要があります。",
+      "date": "レートの対象日を選択してください。",
+      "date_format": "日付はYYYY-MM-DD形式で入力してください。"
+    },
+    "numbering": {
+      "too_short": "テンプレートは6文字以上必要です。例：EXP-'{seq:4}'。",
+      "too_long": "テンプレートは80文字未満にしてください。",
+      "unknown": "不明な差し込み項目：{tokens}。",
+      "one_seq": "テンプレートには '{seq:N}' の差し込み項目を1つだけ含めてください。",
+      "width": "連番の桁数は1〜9で指定してください。例：'{seq:4}'。",
+      "braces": "波括弧は差し込み項目の周りでのみ使用できます。",
+      "lowers": "{from}から{to}までの番号は、すでに使用されている可能性があります。カウンターを下げると、参照番号が重複するおそれがあります。"
+    },
+    "locations": {
+      "name": "拠点名を入力してください。",
+      "code": "拠点の短いコードを入力してください。",
+      "kind": "拠点の種類を選択してください。",
+      "phone": "+912255500100のような国際形式で入力してください。",
+      "email": "有効なメールアドレスを入力してください。",
+      "timezone": "タイムゾーンを選択してください。",
+      "gstin_state": "このGSTINは{state}で登録されていますが、拠点は{region}にあります。"
+    },
+    "users": {
+      "make_owner": "オーナーを設定できるのはオーナーのみです。",
+      "change_owner": "別のオーナーを変更できるのはオーナーのみです。",
+      "last_owner": "ワークスペースにはオーナーが少なくとも1名必要です。",
+      "remove_self": "自分自身を削除することはできません。別のオーナーまたは管理者に依頼してください。",
+      "remove_owner": "別のオーナーを削除できるのはオーナーのみです。",
+      "invite_owner": "別のオーナーを招待できるのはオーナーのみです。",
+      "already_member": "{email}はすでにこのワークスペースのメンバーです。",
+      "invitation_open": "{email}にはすでに未承諾の招待があります。"
+    },
+    "templates": {
+      "empty": "テンプレートが空です。",
+      "too_long": "テンプレートが長すぎます（最大200,000文字）。",
+      "placeholder_open": "'{{' の差し込み項目が '}}' で閉じられていません。",
+      "tag_open": "'{%' のタグが '%}' で閉じられていません。",
+      "tag_mismatch": "'{%' {tag} '%}' が、開いている '{%' {want} '%}' と対応していません。",
+      "tag_unclosed": "'{%' {tag} '%}' が閉じられていません。",
+      "letterhead_long": "{line}行目が300文字を超えています。"
+    },
+    "onboarding": {
+      "product": "出荷する製品を選択してください。",
+      "destination": "仕向地を選択してください。",
+      "hs": "HS分類の章または項は2〜8桁です。"
+    },
+    "registrations": {
+      "required": "{name}を入力してください。",
+      "format": "この{name}の形式が正しくないようです：{hint}。",
+      "prefix": "{prefix}は有効な{name}の接頭辞ではありません。",
+      "checksum_warn": "{name}のチェックデジットが一致しません。証明書と照合してください。",
+      "checksum": "この{name}のチェック文字が一致しません。入力ミスがないか確認してください。",
+      "type": "登録の種類を選択してください。",
+      "number": "証明書に記載されているとおりに番号を入力してください。",
+      "expiry": "{name}には有効期限があります：期限日を入力してください。",
+      "dates": "有効期限は有効開始日より前にできません。"
+    }
+  },
+  "language": {
+    "machineTranslated": "機械翻訳です。確認作業を進めています"
+  },
+  "retention": {
+    "title": "削除後も保管される記録",
+    "meta": "法律により保管が義務付けられている記録と、その保管期限",
+    "empty": "保管される記録はありません：法定の保存対象記録はありません。",
+    "count": "{count, plural, other {# 件の記録}}",
+    "until": "{date}まで保管",
+    "defaultBasis": "EximFlowの既定：{years} 年",
+    "startAssumed": "開始日は想定"
+  },
+  "residency": {
+    "title": "データの保管地域",
+    "meta": "ワークスペースは{region}でホストされています",
+    "metaNone": "データのホスト先",
+    "empty": "法人はまだありません。",
+    "entity": "{country}の法人",
+    "suggested": "推奨される地域：{regions}",
+    "noSuggestion": "この国に推奨される地域はありません。",
+    "mismatch": "ワークスペースは{region}でホストされており、推奨される地域（{regions}）ではありません。現地の規則で別の地域が必要か確認してください。",
+    "noRules": "適用されるデータ保管のルールはありません。",
+    "toVerify": "確認が必要なルール",
+    "duty": "データ管理者としての義務：",
+    "source": "出典 {n}"
+  },
+  "signing": {
+    "title": "署名用証明書",
+    "help": "この署名者の鍵と証明書を含むPKCS#12ファイル（.p12または.pfx）です。「電子署名」で確定した書類には、この証明書で署名されます。",
+    "none": "署名用証明書はありません",
+    "loading": "署名用証明書を読み込んでいます…",
+    "subject": "発行対象",
+    "issuer": "発行者",
+    "validity": "有効期間",
+    "validRange": "{from} から {to} まで",
+    "fingerprint": "SHA-256 フィンガープリント",
+    "serial": "シリアル番号",
+    "uploadedOn": "{date}にアップロード",
+    "valid": "有効",
+    "expired": "期限切れ",
+    "file": "証明書ファイル",
+    "fileHint": "PKCS#12（.p12または.pfx）",
+    "chosen": "選択済み：{name}",
+    "password": "証明書のパスワード",
+    "passwordHint": "ファイルを開くためだけに一度使用します。EximFlowは保存しません。",
+    "upload": "証明書をアップロード",
+    "replace": "証明書を差し替え",
+    "remove": "削除",
+    "removeLabel": "{name}の署名用証明書を削除",
+    "removeTitle": "{name}の署名用証明書を削除しますか？",
+    "removeBody": "この証明書による署名は行われなくなります。証明書は削除されずアーカイブされます。",
+    "removeConfirm": "証明書を削除",
+    "removed": "署名用証明書を削除しました",
+    "saved": "署名用証明書を保存しました",
+    "readOnly": "署名用証明書を変更できるのは、設定を管理できる方のみです。",
+    "noAccess": "署名用証明書へのアクセス権がありません。",
+    "saveFirst": "先にこの署名者を保存してから、署名用証明書を追加してください。",
+    "errors": {
+      "fileRequired": ".p12または.pfxファイルを選択してください。",
+      "fileType": "PKCS#12ファイル（.p12または.pfx）を選択してください。",
+      "certificate_invalid": "この証明書を開けませんでした。ファイルとパスワードを確認してください",
+      "certificate_expired": "この証明書は期限切れです。まだ有効な証明書をアップロードしてください。",
+      "not_signatory": "この署名者本人またはオーナーのみが、この署名者として署名できます。",
+      "sign_requires_final": "確定済みの書類のみ署名できます。",
+      "no_certificate": "この署名者には署名用証明書がありません。"
+    },
+    "summary": "署名用証明書：{holder} · 有効期限 {date}",
+    "unavailable": "署名用証明書は利用できません"
+  },
+  "holidays": {
+    "intro": "期限、支払期日、請求書のチェックは営業日で計算されます。発表された休日を追加するか、港が稼働する休日を指定してください。変更は今後から適用され、監査ログに記録されます。",
+    "readOnly": "休日を変更できるのは、オーナーと管理者です。",
+    "country": "国",
+    "year": "年",
+    "noCountries": "ワークスペースにはまだ国がありません。先に「会社」で自国を選択してください。",
+    "noCalendar": {
+      "title": "{country}の休日カレンダーはまだありません",
+      "body": "休日を追加するまで、非営業日は土曜日と日曜日のみです。港または事務所が休業する日を追加してください。"
+    },
+    "listTitle": "{country}の休日、{year}年",
+    "count": "{count, plural, other {# 日}}",
+    "list": "休日",
+    "empty": {
+      "title": "休日はありません",
+      "body": "この国と年の休日は登録されていません。休日が発表された場合は追加してください。"
+    },
+    "add": "休日を追加",
+    "remove": "削除",
+    "removeAria": "{day}の{name}を削除",
+    "undo": "元に戻す",
+    "undoAria": "{day}の{name}の変更を元に戻す",
+    "restore": "復元",
+    "restoreAria": "{day}の{name}を復元",
+    "source": {
+      "library": "ライブラリ",
+      "workspace": "ワークスペース",
+      "removed": "ワークスペースにより削除"
+    },
+    "added": "{day}を休日として追加しました",
+    "removed": "{name}をカレンダーから削除しました",
+    "undone": "{day}はライブラリの設定に戻りました",
+    "undoTitle": "{name}の変更を元に戻しますか？",
+    "undoBody": "この日はライブラリのカレンダーに戻ります。すでにこの日を使用している期限は再計算されます。",
+    "undoConfirm": "変更を元に戻す",
+    "restoreTitle": "{name}を復元しますか？",
+    "restoreBody": "この日は再び休日として扱われます。すでにこの日を使用している期限は再計算されます。",
+    "restoreConfirm": "休日を復元",
+    "dialog": {
+      "addTitle": "休日を追加",
+      "addBody": "{country}向けです。発表された休日、またはライブラリにない休日を追加してください。",
+      "addConfirm": "休日を追加",
+      "removeTitle": "{name}は営業する",
+      "removeBody": "{day}は、ワークスペースでは休日として扱われなくなります。理由は監査ログに保存されます。",
+      "removeConfirm": "カレンダーから削除",
+      "day": "日付",
+      "nameReason": "名称と理由",
+      "nameReasonHint": "例：イード・アル＝フィトル（発表済み）",
+      "reason": "理由",
+      "reasonHint": "例：この日は港が稼働します"
+    },
+    "errors": {
+      "dayRequired": "日付を選択してください。",
+      "dayYear": "{year}年の日付を選択してください。",
+      "reasonRequired": "理由を入力してください。監査ログに保存されます。",
+      "exists": "ワークスペースにはこの日の変更がすでにあります。先に元に戻してください。"
+    },
+    "calc": {
+      "title": "日付からの営業日数",
+      "intro": "{country}の日付から、週末と休日を除いて数えます。",
+      "from": "起算日",
+      "days": "営業日数",
+      "go": "計算",
+      "result": "{from}から{days, plural, other {# 営業日後}}は {date}",
+      "weekendsOnly": "この国の休日カレンダーはないため、土曜日と日曜日のみを除外しました。",
+      "failed": "計算できませんでした。もう一度お試しください。"
+    },
+    "reasonLine": "理由：{reason}"
+  },
+  "eInvoicing": {
+    "title": "電子インボイス",
+    "intro": "各法人が、その国のどの電子インボイス制度の対象になるか、またいつから対象になるかを選択してください。請求書のチェックと期限は、この回答に基づきます。",
+    "readOnly": "電子インボイスの回答を変更できるのは、オーナーと管理者です。",
+    "noAccess": "電子インボイスを確認するには、ワークスペースの設定へのアクセス権が必要です。",
+    "noEntities": "法人はまだありません。",
+    "noSchemes": "{country}の電子インボイス制度はまだありません。",
+    "list": "{name}の電子インボイス制度",
+    "issuedThrough": "{name}を通じて発行",
+    "phases": "{name}の段階",
+    "phase": "{date}から：{scope}",
+    "phaseWithThreshold": "{date}から：{scope}（しきい値 {amount}）",
+    "unansweredHint": "未回答：この制度が適用されるかどうか、請求書チェックでは判断できません。",
+    "choice": "この法人は{name}の対象ですか？",
+    "state": {
+      "in": "対象",
+      "inSince": "{date}から対象",
+      "out": "対象外",
+      "unanswered": "未回答"
+    },
+    "since": "対象となった日",
+    "basis": "根拠",
+    "basisHint": "適用される理由。例：売上がしきい値を超えている。",
+    "basisLine": "根拠：{basis}",
+    "save": "保存",
+    "saved": "{name}を保存しました",
+    "sinceRequired": "この法人が対象となった日付を入力してください。"
+  },
+  "drives": {
+    "empty": "このワークスペースで利用できるクラウドドライブはまだありません。",
+    "cancel": "キャンセル",
+    "states": {
+      "connected": "接続済み",
+      "connecting": "完了待ち",
+      "needs_attention": "再接続が必要",
+      "not_connected": "未接続",
+      "unavailable": "まだ利用できません"
+    },
+    "tileHelp": "出荷の確定書類を{name}に保存し、アップロード時にはそこからファイルを選択できます。",
+    "connect": "{name}を接続",
+    "openAgain": "サインインをやり直す",
+    "reconnect": "再接続",
+    "finishHint": "新しいタブで{name}へのサインインを完了してください。このページは自動で更新されます。",
+    "reconnectHint": "{name}が応答しなくなりました。書類の保存を続けるには、再接続してください。",
+    "folder": "フォルダー：{folder}",
+    "noFolder": "フォルダーはまだ選択されていません",
+    "chooseFolder": "フォルダーを選択",
+    "changeFolder": "変更",
+    "folderSet": "出荷フォルダーを {folder} に設定しました",
+    "disconnect": "接続を解除",
+    "disconnectTitle": "{name}の接続を解除しますか？",
+    "disconnectBody": "EximFlowは{name}への書類の保存を停止します。ドライブ上にすでにあるファイルはそのまま残ります。",
+    "disconnected": "{name}の接続を解除しました",
+    "folderDialog": {
+      "title": "出荷用の{name}フォルダーを選択",
+      "description": "各出荷は、その中の専用フォルダーに保存されます：フォルダー / 年 / 出荷の参照番号。",
+      "use": "「{folder}」を使用",
+      "useNone": "フォルダーを選択"
+    },
+    "browser": {
+      "top": "ドライブ",
+      "path": "フォルダーのパス",
+      "emptyFolders": "フォルダーはありません。",
+      "emptyFiles": "まだ何もありません。",
+      "more": "さらに読み込む"
+    },
+    "save": {
+      "title": "クラウドドライブ",
+      "description": "この出荷の確定書類を、お使いのドライブに保存します。",
+      "action": "ドライブに保存",
+      "none": "ドライブにはまだ何も保存されていません。",
+      "openIntegrations": "連携を開く",
+      "openApprovals": "承認を開く",
+      "waiting": "承認待ち",
+      "waitingToast": "承認されるまで、何も保存されません",
+      "startedToast": "ドライブに保存しています",
+      "scheduled": "{provider}に保存中",
+      "saved": "{provider}に保存しました · {when}に同期",
+      "keep": "同期を維持",
+      "keepHint": "この出荷の新しい確定書類を自動で保存します。",
+      "keepOn": "同期を維持中",
+      "keepOff": "同期はオフです",
+      "failed": "{count, plural, other {# 件の書類を保存できませんでした}}",
+      "dialogTitle": "書類をドライブに保存",
+      "dialogDescription": "保存されるのは確定済みの書類のみです。ドライブ上の内容は変更も削除もされません。",
+      "drive": "ドライブ",
+      "where": "保存先は {provider}：{folder} / 年 / 出荷の参照番号です。",
+      "rootMissing": "先に連携で出荷用のフォルダーを選択してください。",
+      "submit": "保存",
+      "approvalNote": "出荷の最初の保存には承認が必要です。",
+      "again": "再度保存",
+      "nothingToSave": "保存できる確定書類はまだありません。",
+      "upToDateToast": "確定済みの書類はすべてドライブに保存済みです。",
+      "staleToast": "この設定は別の場所で変更されました。タブには現在の設定が表示されています。",
+      "notConnected": "このドライブは接続されなくなりました。連携でもう一度接続してから、この出荷をもう一度保存してください。",
+      "disconnectedNote": "{provider}に保存しました · そのドライブは切断されました"
+    },
+    "picker": {
+      "none": "ドライブはまだ接続されていません。",
+      "error": "ドライブを読み込めませんでした。もう一度お試しください。",
+      "hint": "ファイルを1つ選択してください。選択したファイルのみEximFlowにコピーされ、ドライブは変更されません。"
+    },
+    "continue": "{name}へ進む"
+  },
+  "leadSources": {
+    "title": "リードの獲得元",
+    "intro": "ウェブサイトのフォーム、またはIndiaMARTなどのマーケットプレイスを接続してください。各リードは、獲得元が記された問い合わせとして届きます。買主をメンバーが選ぶまで、リードの詳細は確認されません。",
+    "create": "リードの獲得元を追加",
+    "showArchived": "アーカイブ済みを表示",
+    "tableLabel": "リードの獲得元",
+    "col": {
+      "name": "名称",
+      "kind": "獲得元",
+      "status": "状態",
+      "lastLead": "最新のリード"
+    },
+    "kind": {
+      "website": "ウェブサイト",
+      "marketplace": "マーケットプレイス",
+      "other": "その他"
+    },
+    "marketplaceName": "マーケットプレイス · {name}",
+    "state": {
+      "active": "有効",
+      "disabled": "無効",
+      "archived": "アーカイブ済み"
+    },
+    "values": {
+      "never": "リードはまだありません",
+      "unassigned": "未割当"
+    },
+    "empty": {
+      "title": "リードの獲得元はまだありません",
+      "body": "ウェブサイトのフォームまたはマーケットプレイスを追加すると、そこからのリードが問い合わせとして表示されます。"
+    },
+    "actions": {
+      "details": "詳細",
+      "edit": "編集",
+      "enable": "オンにする",
+      "disable": "オフにする",
+      "rotate": "シークレットを更新",
+      "archive": "アーカイブ"
+    },
+    "form": {
+      "createTitle": "リードの獲得元を追加",
+      "editTitle": "リードの獲得元を編集",
+      "createBody": "獲得元の名称を入力し、リードが正規のものであることをどのように確認するか、どの項目を読み取るかを指定してください。",
+      "name": "名称",
+      "namePlaceholder": "ウェブサイトのお問い合わせフォーム",
+      "kind": "種類",
+      "marketplace": "マーケットプレイス名",
+      "marketplaceHelp": "indiamartやalibabaのような、短い英小文字のコードです。",
+      "authMode": "リードの確認方法",
+      "auth": {
+        "hmac": "署名付き（推奨）",
+        "token": "URL内のトークン（安全性が低い）"
+      },
+      "authHelp": "署名付きの獲得元は、お客様と獲得元だけが知るシークレットで作成された署名を送信します。",
+      "tokenWarning": "安全性が低い方法です：受付URLを知った人は誰でもリードを送信できます。獲得元が署名できない場合にのみ使用し、URLが漏えいした場合は獲得元をアーカイブしてください。",
+      "preset": "テンプレート",
+      "presets": {
+        "generic": "汎用フォーム",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "下の項目の対応を自動入力します。すべてのキーは後から変更できます。",
+      "mapTitle": "項目の対応",
+      "mapHelp": "当社の各項目について、獲得元が送信するキーを入力してください。無視する項目は空欄のままにします。",
+      "theirKey": "獲得元のキー",
+      "keyPlaceholder": "未対応",
+      "ownerHelp": "この獲得元からの新しい問い合わせは、この方に割り当てられます。",
+      "enabled": "この獲得元からのリードを受け付ける",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "submitCreate": "獲得元を追加",
+      "conflict": "編集中に、他の方がこの獲得元を変更しました。再読み込みすると、その変更を確認できます。",
+      "reload": "再読み込み"
+    },
+    "field": {
+      "contact_name": "連絡先の氏名",
+      "company": "会社",
+      "email": "メールアドレス",
+      "phone": "電話番号",
+      "country": "国",
+      "message": "メッセージ",
+      "product": "製品",
+      "quantity": "数量",
+      "source_ref": "参照番号"
+    },
+    "issues": {
+      "name_required": "この獲得元の名称を入力してください。",
+      "name_long": "{max}文字以内で入力してください。",
+      "marketplace_format": "英小文字、数字、ハイフン、アンダースコアを使用し、{max}文字以内で入力してください。",
+      "map_empty": "項目を1つ以上対応付けてください。",
+      "key_long": "キーは{max}文字以内で入力してください。"
+    },
+    "detail": {
+      "facts": "このリードの獲得元について",
+      "intakeUrl": "受付URL",
+      "intakeHelp": "フォームまたはマーケットプレイスは、各リードをこのアドレスに送信します。",
+      "copy": "URLをコピー",
+      "authMode": "確認方法",
+      "owner": "既定の担当者",
+      "lastLead": "最新のリード",
+      "created": "追加日",
+      "mapping": "項目の対応",
+      "ours": "当社の項目",
+      "theirs": "獲得元のキー",
+      "secretNote": "署名用シークレットは再表示されません。新しいシークレットを取得するには、更新してください。",
+      "tokenNote": "この獲得元はURL内のトークンで確認されるため、署名用シークレットはありません。"
+    },
+    "secret": {
+      "createdTitle": "リードの獲得元を追加しました",
+      "rotatedTitle": "新しい署名用シークレット",
+      "warning": "今すぐシークレットをコピーしてください。表示は一度きりで、再発行できません。紛失した場合は、更新してください。",
+      "label": "署名用シークレット",
+      "urlLabel": "受付URL",
+      "copy": "コピー",
+      "copyUrl": "URLをコピー",
+      "copyFailed": "コピーできませんでした。文字を選択して手動でコピーしてください。",
+      "done": "保存しました",
+      "howTo": "各リクエストに署名してください：ヘッダー X-EximFlow-Signature に、sha256= に続けて、このシークレットで生成したリクエスト本文のHMAC-SHA256を設定して送信します。",
+      "tokenOnly": "この獲得元はURL内のトークンで確認されるため、保管する署名用シークレットはありません。URLは非公開にしてください。"
+    },
+    "rotate": {
+      "title": "署名用シークレットを更新しますか？",
+      "body": "新しいシークレットが作成され、古いシークレットは直ちに使用できなくなります。獲得元がリクエストに署名している箇所で、更新してください。",
+      "confirm": "シークレットを更新"
+    },
+    "archive": {
+      "title": "このリードの獲得元をアーカイブしますか？",
+      "body": "受付URLは応答しなくなります。すでに作成された問い合わせはそのまま残ります。",
+      "confirm": "アーカイブ"
+    },
+    "toast": {
+      "copied": "コピーしました",
+      "saved": "保存しました",
+      "enabled": "リードの獲得元をオンにしました",
+      "disabled": "リードの獲得元をオフにしました",
+      "archived": "リードの獲得元をアーカイブしました"
+    }
+  },
+  "credits": {
+    "intro": "このワークスペースのAIクレジット：残り、使い道、追加の依頼方法をご確認いただけます。",
+    "earlyAccess": "アーリーアクセス期間中は無料",
+    "amount": "{count, plural, other {{value}クレジット}}",
+    "balance": {
+      "title": "残高",
+      "left": "残り{amount}",
+      "cycle": "今月の{amount}のうち · {date}にリセット"
+    },
+    "state": {
+      "ok": "十分に残っています",
+      "low": "残りわずかです",
+      "exhausted": "使い切りました：クレジットが追加されるまでAIは一時停止します。手作業で作業を続けられます。",
+      "exhaustedContinues": "使い切りました：AIは動き続けますが、超過分は対象外です。対象にするには、クレジットの追加を依頼してください。",
+      "notMetered": "このワークスペースではクレジットがまだ有効になっていません。"
+    },
+    "request": {
+      "button": "クレジットの追加を依頼",
+      "waiting": "依頼{reference}は審査待ちです"
+    },
+    "usage": {
+      "title": "今月の利用状況",
+      "used": "{amount}を使用",
+      "byFeature": "機能別",
+      "byMeter": "メーター別",
+      "share": "利用の{percent}",
+      "colMeter": "メーター",
+      "colUsed": "使用量",
+      "colCredits": "クレジット",
+      "empty": "今月はまだAIを利用していません。",
+      "unfunded": "{amount}は対象外"
+    },
+    "rates": {
+      "title": "クレジットの数え方",
+      "body": "AIの作業ごとに、次のレートでクレジットを使用します。",
+      "perUnit": {
+        "page": "1ページあたり{amount}",
+        "message": "1メッセージあたり{amount}",
+        "draft": "1下書きあたり{amount}",
+        "action": "1アクションあたり{amount}",
+        "question": "1質問あたり{amount}",
+        "minute": "1分あたり{amount}",
+        "record_month": "1レコードあたり月{amount}",
+        "call": "1回の呼び出しあたり{amount}",
+        "container_month": "1コンテナあたり月{amount}"
+      }
+    },
+    "history": {
+      "title": "履歴",
+      "label": "クレジット履歴",
+      "colDate": "日付",
+      "colWhat": "内容",
+      "colChange": "増減",
+      "colBalance": "変更後の残高",
+      "empty": "クレジットの変更はまだありません。",
+      "loadMore": "さらに読み込む"
+    },
+    "dialog": {
+      "title": "クレジットの追加を依頼",
+      "body": "クレジットが必要な理由をEximFlowチームにお知らせください。チームが依頼を確認し、メールでご連絡します。",
+      "reason": "クレジットは何に必要ですか？",
+      "send": "依頼を送信",
+      "cancel": "キャンセル",
+      "sent": "依頼を送信しました。EximFlowチームが確認し、メールでご連絡します。",
+      "open": "審査待ちの依頼がすでにあります。",
+      "notEnabled": "このワークスペースではクレジットがまだ有効になっていません。",
+      "required": "クレジットが必要な理由をご入力ください。"
+    }
+  }
+}

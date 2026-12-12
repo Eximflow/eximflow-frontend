@@ -1,0 +1,569 @@
+{
+  "field": {
+    "optional": "선택 사항",
+    "hiddenForRole": "역할에 따라 숨겨짐",
+    "notStated": "기재되지 않음"
+  },
+  "dialog": {
+    "close": "닫기",
+    "cancel": "취소"
+  },
+  "confirm": {
+    "typeToConfirm": "확인하려면 {text}을(를) 입력하세요"
+  },
+  "button": {
+    "moreOptions": "더 많은 옵션"
+  },
+  "toast": {
+    "undo": "실행 취소",
+    "dismiss": "닫기"
+  },
+  "input": {
+    "clear": "지우기",
+    "emailInvalid": "name@company.com 형식으로 이메일을 입력하세요",
+    "tooManyDecimals": "{scale, plural, =0 {정수만 입력하세요} other {소수점 이하 #자리까지 입력하세요}}",
+    "between": "{min}에서 {max} 사이의 값을 입력하세요",
+    "atLeast": "{min} 이상을 입력하세요",
+    "atMost": "{max} 이하를 입력하세요",
+    "increase": "늘리기",
+    "decrease": "줄이기"
+  },
+  "ai": {
+    "label": "AI",
+    "confident": "신뢰도 {pct}%",
+    "checkThis": "확인 필요",
+    "page": "{page}쪽",
+    "unverified": "미확인",
+    "openEvidence": "근거 열기: {source}",
+    "why": "근거 보기",
+    "whyTitle": "이 값의 근거",
+    "noReasoning": "기록된 설명이 없습니다.",
+    "sources": "출처",
+    "details": "상세",
+    "model": "모델",
+    "prompt": "프롬프트",
+    "run": "실행",
+    "suggested": "AI 추천",
+    "suggestedValue": "AI 추천: {value}",
+    "editedSuggestion": "AI 추천, 수정됨",
+    "accept": "수락",
+    "reject": "거절",
+    "draft": {
+      "button": "AI로 초안 작성",
+      "drafting": "초안 작성 중…",
+      "nothing": "추가할 내용이 없습니다. 양식이 이미 AI가 찾은 내용과 일치합니다",
+      "failed": "이 양식의 초안을 작성하지 못했습니다",
+      "applied": "{count, plural, other {AI가 채운 항목 #개}}",
+      "reviewThenSave": "양식을 검토한 뒤 평소처럼 저장하세요.",
+      "reviewTitle": "AI로 초안 작성",
+      "reviewDescription": "AI가 {count, plural, other {항목 #개}}을(를) 추천합니다. 사용할 항목을 고르세요. 양식을 저장하기 전에는 아무것도 저장되지 않습니다.",
+      "nothingSaved": "양식을 저장하기 전에는 아무것도 저장되지 않습니다",
+      "discard": "초안 버리기",
+      "apply": "{count, plural, =0 {사용할 항목 선택} other {항목 #개 사용}}",
+      "selectAll": "전체 선택",
+      "selected": "{total}개 중 {n}개 선택됨",
+      "useField": "추천된 {label} 사용",
+      "busy": "지금은 초안 작성이 몰려 있습니다. 몇 분 뒤 다시 시도하세요.",
+      "unverifiedNote": "스캔 이미지에서 읽었으며 문서 텍스트에서는 찾지 못했습니다. 사용하기 전에 원본과 대조하세요.",
+      "fromSourceNote": "원본에서 읽은 금액입니다. 저장하기 전에 확인하세요.",
+      "missing": {
+        "unsupported_fact": "제외됨: 원본에 없는 수치나 링크를 포함하고 있었습니다",
+        "invalid_value": "찾았지만 올바른 값이 아닙니다",
+        "no_catalogue_match": "품목 목록에 일치하는 제품이 없습니다",
+        "no_list_price": "적용되는 정가가 없습니다",
+        "tax_id_invalid": "찾았지만 등록 정보 확인에 실패했습니다",
+        "supplier_required": "아직 공급업체를 선택하지 않았습니다",
+        "no_cost_price": "수주에 원가가 없습니다",
+        "no_valid_hs_code": "올바른 HS 코드를 찾지 못했습니다",
+        "hs_suggest_unavailable": "지금은 HS 코드 제안을 사용할 수 없습니다",
+        "registration_type_unknown": "이 국가에서 인식되지 않는 등록 유형입니다",
+        "registration_invalid": "찾았지만 번호가 국가별 확인에 실패했습니다",
+        "port_timezone_unknown": "제외됨: 항구의 시간대를 알 수 없습니다",
+        "ambiguous_date": "제외됨: 날짜를 여러 방식으로 읽을 수 있습니다",
+        "no_shipment_line": "일치하는 화물 품목이 없습니다. 직접 선택하세요",
+        "un_number_unknown": "위험물 목록에서 UN 번호를 찾을 수 없습니다",
+        "document_type_unknown": "서류 유형을 인식할 수 없습니다",
+        "amount_not_in_quote": "원본에 이 금액이 명시되어 있지 않습니다",
+        "currency_mismatch": "이 양식과 다른 통화로 적혀 있습니다"
+      },
+      "source": {
+        "description": "초안을 작성할 출처를 고르세요. 비어 있는 항목만 채워지며, 양식을 저장하기 전에는 아무것도 저장되지 않습니다.",
+        "label": "초안 출처",
+        "enquiry": "문의 {ref}",
+        "message": "회신 중인 이메일",
+        "document": "문서",
+        "documentPlaceholder": "문서 검색",
+        "text": "붙여넣은 텍스트",
+        "textLabel": "초안을 작성할 텍스트",
+        "textHint": "이메일, 서명 또는 주문서를 붙여넣으세요. 최대 20,000자.",
+        "submit": "초안 작성",
+        "cancel": "취소"
+      }
+    },
+    "autonomy": {
+      "always_ask": "항상 확인",
+      "ask_if_unsure": "확신이 없으면 확인",
+      "act_then_tell": "처리 후 알림",
+      "never": "자동 처리 안 함",
+      "hint": {
+        "always_ask": "AI가 준비하고, 매번 사람이 승인합니다.",
+        "ask_if_unsure": "AI는 확신이 있을 때 처리하고, 확신이 없으면 묻습니다.",
+        "act_then_tell": "AI가 처리한 뒤 알려 줍니다. 실행을 취소할 수 있습니다.",
+        "never": "항상 사람이 처리합니다: 송금, 은행 정보 변경, 첫 연락, 관공서 신고."
+      }
+    },
+    "activity": {
+      "read": "읽음",
+      "checked": "확인함",
+      "decided": "결정함",
+      "proposed": "제안함",
+      "drafted": "초안 작성함",
+      "acted": "처리함"
+    },
+    "outcome": {
+      "pending": "사용자 확인 대기",
+      "approved": "승인됨",
+      "edited": "수정됨",
+      "rejected": "거절됨",
+      "sent": "대신 전송됨",
+      "undone": "실행 취소됨"
+    },
+    "outcomeBy": "{by}님이 {outcome}",
+    "approval": {
+      "to": "받는 사람",
+      "risks": "위험 표시",
+      "approve": "승인 후 보내기",
+      "edit": "수정",
+      "reject": "거절",
+      "rejectConfirm": "추천 거절",
+      "reasonLabel": "거절 이유는 무엇인가요?",
+      "reasonPlaceholder": "예: 바이어 담당자가 잘못됨, 함부르크 사무소를 사용",
+      "reasonHint": "AI는 입력한 이유로 학습합니다.",
+      "sendingIn": "{time} 후 전송",
+      "sent": "대신 전송되었습니다",
+      "rejected": "거절되었습니다. AI는 이 내용을 보내지 않습니다.",
+      "risk": {
+        "first_contact": "첫 연락",
+        "bank_change": "은행 정보 변경됨",
+        "above_limit": "한도 초과",
+        "new_recipient": "새 수신자"
+      }
+    }
+  },
+  "party": {
+    "outside": "회사 외부"
+  },
+  "route": {
+    "label": "{pol}에서 {pod}까지, 항해 {pct}%"
+  },
+  "docs": {
+    "notStarted": "시작 전",
+    "awaited": "대기 중",
+    "verified": "검증됨",
+    "mismatch": "불일치"
+  },
+  "error": {
+    "title": "이 내용을 불러오지 못했습니다",
+    "generic": "문제가 발생했습니다. 잠시 후 다시 시도하세요.",
+    "retry": "다시 시도"
+  },
+  "combobox": {
+    "choose": "선택",
+    "loading": "불러오는 중…",
+    "noMatches": "일치하는 항목이 없습니다",
+    "nothingToChoose": "선택할 항목이 없습니다",
+    "search": "검색"
+  },
+  "multiselect": {
+    "more": "+{count}개 더",
+    "remove": "{label} 삭제"
+  },
+  "countdown": {
+    "dh": "{d}일 {h}시간",
+    "hm": "{h}시간 {m}분",
+    "m": "{m}분",
+    "missed": "놓침 · {ago}",
+    "yourTime": "내 시간"
+  },
+  "date": {
+    "anyDate": "모든 날짜",
+    "invalid": "2026년 12월 2일 형식으로 입력하세요",
+    "invalidTime": "14:30 형식으로 시간을 입력하세요",
+    "last7": "최근 7일",
+    "last30": "최근 30일",
+    "thisMonth": "이번 달",
+    "lastMonth": "지난달",
+    "next14": "다음 14일",
+    "prevMonth": "이전 달",
+    "nextMonth": "다음 달",
+    "openCalendar": "캘린더 열기",
+    "outOfRange": "허용된 범위를 벗어난 날짜입니다",
+    "placeholder": "날짜",
+    "time": "시간",
+    "timeZone": "시간대",
+    "today": "오늘",
+    "yourTime": "= 내 시간 {time}, {date}"
+  },
+  "diff": {
+    "caption": "변경된 항목",
+    "field": "항목",
+    "before": "변경 전",
+    "after": "변경 후"
+  },
+  "files": {
+    "drop": "여기에 파일을 끌어다 놓거나",
+    "browse": "파일 찾아보기",
+    "rejected": "{count, plural, other {파일 #개를 추가하지 못했습니다: {names}}}. 파일 형식과 크기를 확인하세요.",
+    "maxSize": "파일당 최대 {max}."
+  },
+  "lanes": {
+    "ops": "운영",
+    "documents": "문서",
+    "money": "자금",
+    "regulatory": "규제",
+    "summary": "{name}: {steps}단계 중 {done}단계 완료. {status}"
+  },
+  "money": {
+    "baseEquivalent": "≈ {date} 환율 {rate} 기준 {amount} {currency}",
+    "currency": "통화",
+    "noNegative": "0 이상의 금액을 입력하세요",
+    "tooPrecise": "{currency}은(는) {scale, plural, =0 {소수점이 없습니다} other {소수점 이하 #자리입니다}}. 초과 자릿수를 지우세요."
+  },
+  "phone": {
+    "country": "국가번호",
+    "invalid": "+49 621 555 0142처럼 국가번호를 포함한 전체 번호를 입력하세요",
+    "placeholder": "전화번호"
+  },
+  "quantity": {
+    "converted": "{from}에서 환산됨",
+    "unit": "단위"
+  },
+  "ref": {
+    "copied": "{value} 복사됨",
+    "copy": "복사",
+    "copyLabel": "{value} 복사",
+    "openLabel": "{value} 열기"
+  },
+  "slider": {
+    "min": "최소 {label}",
+    "max": "최대 {label}"
+  },
+  "phase": {
+    "planning": "계획",
+    "pre_shipment": "선적 전",
+    "in_transit": "운송 중",
+    "post_shipment": "선적 후",
+    "closed": "종료",
+    "on_hold": "보류"
+  },
+  "unit": {
+    "XBX": "{count, plural, other {상자}}",
+    "XCT": "{count, plural, other {카톤}}",
+    "XCS": "{count, plural, other {케이스}}",
+    "XCR": "{count, plural, other {크레이트}}",
+    "XPK": "{count, plural, other {포장}}",
+    "XPX": "{count, plural, other {팔레트}}",
+    "XBG": "{count, plural, other {포대}}",
+    "XSA": "{count, plural, other {마대}}",
+    "XBA": "{count, plural, other {배럴}}",
+    "XDR": "{count, plural, other {드럼}}",
+    "XBE": "{count, plural, other {묶음}}",
+    "XRO": "{count, plural, other {롤}}",
+    "NAR": "{count, plural, other {개}}",
+    "PR": "{count, plural, other {켤레}}",
+    "CEN": "{count, plural, other {백 개}}",
+    "MIL": "{count, plural, other {천 개}}",
+    "SET": "{count, plural, other {세트}}"
+  },
+  "kbd": {
+    "then": ", 그다음 "
+  },
+  "pickers": {
+    "country": "국가",
+    "currency": "통화",
+    "common": "자주 쓰는 항목",
+    "allCurrencies": "모든 통화",
+    "minorUnits": "{n, plural, =0 {소수점 없음} other {소수점 이하 #자리}}",
+    "port": "항구, 도시 또는 UN/LOCODE",
+    "noPorts": "일치하는 항구가 없습니다. 도시 이름이나 5자리 UN/LOCODE로 검색해 보세요.",
+    "portFn": {
+      "seaport": "항구",
+      "rail": "철도",
+      "road": "도로",
+      "airport": "공항",
+      "icd": "내륙 컨테이너 기지"
+    },
+    "incoterm": {
+      "placeholder": "인코텀즈",
+      "risk": "위험:",
+      "cost": "비용:",
+      "seaOnly": "해상 및 내륙 수로 전용입니다. 컨테이너에는 보통 FCA 또는 CPT가 더 적합합니다.",
+      "groupSea": "해상 및 내륙 수로",
+      "groupAny": "모든 운송 방식",
+      "place": {
+        "place_of_delivery": "지정 인도 장소",
+        "place_of_destination": "지정 목적지",
+        "port_of_shipment": "지정 선적항",
+        "port_of_destination": "지정 도착항"
+      }
+    },
+    "hs": {
+      "placeholder": "HS 코드 또는 품명",
+      "wco": "HS (WCO)",
+      "national": "{country} · {schedule}",
+      "unit": "단위 {unit}",
+      "level": {
+        "section": "부",
+        "chapter": "류",
+        "heading": "호"
+      }
+    },
+    "unit": "단위",
+    "unitKind": {
+      "weight": "중량",
+      "volume": "부피",
+      "length": "길이",
+      "area": "면적",
+      "count": "수량",
+      "packaging": "포장"
+    },
+    "package": "포장 유형",
+    "container": "컨테이너 유형",
+    "teu": "{teu} TEU",
+    "containerGroup": {
+      "general": "일반",
+      "reefer": "냉동",
+      "open_top": "오픈탑",
+      "flat_rack": "플랫랙",
+      "tank": "탱크",
+      "ventilated": "환기형",
+      "bulk": "벌크"
+    },
+    "paymentTerm": "결제 조건",
+    "party": "이름 또는 사업자번호로 검색",
+    "createParty": "“{name}”을(를) {role}(으)로 추가",
+    "role": {
+      "party": "거래처",
+      "customer": "고객",
+      "supplier": "공급업체",
+      "shipping_line": "선사",
+      "freight_forwarder": "포워더",
+      "customs_broker": "관세사",
+      "certifying_body": "인증 기관",
+      "inspection_agency": "검사 기관",
+      "bank": "은행",
+      "insurer": "보험사",
+      "notify_party": "통지처",
+      "consignee": "수하인",
+      "trucker": "운송업체",
+      "other": "기타",
+      "agent": "영업 담당자"
+    },
+    "newParty": {
+      "title": "새 거래처",
+      "description": "기본 정보만 먼저 입력하세요. 사업자번호와 연락처는 나중에 채울 수 있습니다.",
+      "create": "{name} 만들기",
+      "legalName": "법적 상호",
+      "country": "국가",
+      "role": "역할",
+      "nameRequired": "법적 상호를 입력하세요",
+      "countryRequired": "국가를 선택하세요"
+    },
+    "primary": "기본",
+    "contact": "담당자",
+    "contactNeedsParty": "먼저 거래처를 선택하세요",
+    "noContacts": "아직 담당자가 없습니다",
+    "product": "제품, SKU 또는 HS 코드",
+    "dg": "위험물",
+    "user": "사용자",
+    "users": "사람 추가",
+    "memberRole": {
+      "owner": "소유자",
+      "admin": "관리자",
+      "sales": "영업",
+      "operations": "운영",
+      "purchasing": "구매",
+      "finance": "재무",
+      "viewer": "조회자"
+    },
+    "record": "참조 번호 또는 이름",
+    "recordHint": "EXP-0418 같은 참조 번호나 이름을 입력하세요",
+    "packageGroup": {
+      "standard": "표준",
+      "custom": "내 포장 유형"
+    },
+    "packageArchived": "보관된 포장 유형",
+    "packageTooLong": "너무 길어서 기록에 사용할 수 없습니다",
+    "place": {
+      "placeholder": "장소를 검색하거나 직접 입력",
+      "empty": "장소를 찾을 수 없습니다",
+      "error": "장소를 검색하지 못했습니다. 장소는 직접 입력할 수 있습니다.",
+      "groupCustom": "내 장소",
+      "groupUnlocode": "UN/LOCODE 장소",
+      "use": "\"{text}\" 사용",
+      "kind": {
+        "icd": "내륙 컨테이너 기지",
+        "cfs": "컨테이너 화물 집하장",
+        "terminal": "전용 터미널 또는 부두",
+        "warehouse": "보세창고",
+        "border": "육로 국경 검문소"
+      }
+    }
+  },
+  "chart": {
+    "category": "분류",
+    "value": "값",
+    "total": "합계",
+    "showTable": "표 보기",
+    "showChart": "차트 보기"
+  },
+  "map": {
+    "keys": "방향키로 이동, +와 −로 확대·축소, 0으로 초기화합니다.",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "reset": "마커에 맞추기",
+    "port": "{name}({code})",
+    "vessel": "{name}, {from}에서 {to}까지, 항해 {pct}%. {label}"
+  },
+  "pdf": {
+    "prevPage": "이전 쪽",
+    "nextPage": "다음 쪽",
+    "pageOf": "{total}쪽 중 {page}쪽",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "fitWidth": "너비에 맞추기",
+    "fit": "맞추기",
+    "download": "PDF 다운로드",
+    "failed": "이 PDF를 열 수 없습니다. 다운로드해서 보거나 다시 시도하세요.",
+    "pageLabel": "{total}쪽 중 {page}쪽, {title}"
+  },
+  "paper": {
+    "draft": "초안",
+    "billTo": "청구처",
+    "date": "날짜",
+    "description": "품명",
+    "hs": "HS 코드",
+    "qty": "수량",
+    "price": "단가",
+    "amount": "금액({currency})"
+  },
+  "fields": {
+    "title": "AI 판독",
+    "needReview": "{count, plural, other {검토 필요 #건}}",
+    "allGood": "모든 항목이 확인되었습니다",
+    "mismatch": "일치하지 않음",
+    "matches": "기록과 일치함",
+    "save": "저장",
+    "edit": "{label} 수정",
+    "expected": "기록 값: {value}"
+  },
+  "upload": {
+    "hint": "PDF, 이미지, Office 파일 또는 이메일, 각각 최대 {max}",
+    "listLabel": "업로드 목록",
+    "progress": "{name} 업로드 중",
+    "failed": "업로드에 실패했습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "cancelled": "업로드를 취소했습니다",
+    "type": "유형",
+    "typeFor": "{name}의 문서 유형",
+    "cancel": "{name} 업로드 취소",
+    "retry": "{name} 다시 시도",
+    "remove": "{name} 삭제",
+    "done": "업로드됨",
+    "kind": {
+      "commercial_invoice": "상업 송장",
+      "packing_list": "포장명세서",
+      "bill_of_lading": "선하증권",
+      "certificate_of_origin": "원산지증명서",
+      "purchase_order": "발주서",
+      "letter_of_credit": "신용장",
+      "insurance": "보험증권",
+      "shipping_bill": "수출신고서",
+      "other": "기타 문서"
+    }
+  },
+  "catalogue": {
+    "title": "컴포넌트 카탈로그",
+    "subtitle": "모든 기본 요소와 상태 · 테마, 밀도, 방향 및 AI를 전환해 보세요",
+    "theme": "테마",
+    "light": "밝게",
+    "dark": "어둡게",
+    "system": "시스템 설정",
+    "density": "밀도",
+    "comfortable": "넉넉하게",
+    "compact": "촘촘하게",
+    "direction": "방향",
+    "ai": "AI 켜기",
+    "jump": "그룹으로 이동",
+    "groupsNav": "그룹",
+    "groups": {
+      "actions": "작업",
+      "inputs": "입력",
+      "pickers": "도메인 선택기",
+      "display": "표시",
+      "overlays": "오버레이",
+      "charts": "차트",
+      "map": "지도",
+      "documents": "문서",
+      "ai": "AI"
+    },
+    "desc": {
+      "actions": "결과를 설명하는 동사형 레이블입니다. 화면마다 기본 버튼은 하나만 둡니다. AI 변형은 AI 작업에만 씁니다.",
+      "inputs": "정확한 값을 씁니다. 금액과 수량은 소수 문자열이며, 날짜는 시간대를 명확히 표시합니다.",
+      "pickers": "API의 참조 데이터(데모에서는 모의 데이터셋)입니다. ISO 국가 및 통화, UN/LOCODE 항구, Incoterms 2020, HS, 단위, ISO 6346 컨테이너.",
+      "display": "색은 의미만 나타냅니다. 값이 없으면 “기재되지 않음”, 역할에 따라 가려진 값은 “역할에 따라 숨겨짐”으로 표시합니다.",
+      "overlays": "Esc로 닫으면 포커스가 트리거로 돌아가며, 휴대폰에서는 전체 너비 시트로 표시됩니다.",
+      "charts": "얇은 표시, 축 하나, 시리즈가 둘 이상이면 범례, 모든 차트에는 표 보기가 있습니다. 지연 로드됩니다.",
+      "map": "점선으로 그린 차분한 세계 지도 위에 항구와 선박을 표시합니다. 지연 로드됩니다.",
+      "documents": "증거 상자가 있는 문서 판독, 흰 종이에 생성된 미리보기, 진행률이 있는 업로드를 보여 줍니다.",
+      "ai": "그라데이션은 AI 작업에만 씁니다. 모든 AI 값에는 근거와 확신도가 있으며, 스스로 저장하거나 전송하지 않습니다."
+    },
+    "states": {
+      "variants": "변형",
+      "sizes": "크기",
+      "states": "상태"
+    },
+    "notes": {
+      "iconButton": "레이블 + 툴팁",
+      "split": "기본 작업 + 대안",
+      "buttonLink": "이동",
+      "kbd": "Mac에서는 ⌘, 그 외에는 Ctrl",
+      "exact": "소수 문자열, 부동소수점 사용 안 함",
+      "money": "ISO 4217 최소 단위",
+      "quantity": "정확한 환산",
+      "dates": "키보드 캘린더 · 시간대",
+      "combobox": "입력하여 필터링 · 새로 만들기",
+      "slider": "드묾",
+      "fileDrop": "끌어다 놓기, 찾아보기 또는 붙여넣기",
+      "party": "이름 또는 사업자번호로 검색 · 즉시 만들기",
+      "port": "주요 항구 약 300곳",
+      "incoterm": "위험과 비용 안내",
+      "hs": "WCO + 국가별 관세율표",
+      "tracks": "운영 · 문서 · 자금 · 규제",
+      "moneyText": "정확한 금액, 뒤에 흐린 통화 코드",
+      "countdown": "> 48시간 기본색 · ≤ 48시간 경고 · ≤ 6시간 차단",
+      "kv": "기재되지 않음 · 역할에 따라 숨겨짐",
+      "diff": "항목 이전 → 이후",
+      "dialog": "되돌릴 수 없는 작업은 입력으로 확인",
+      "menus": "화살표, 입력 미리보기, 하위 메뉴",
+      "toast": "실행 취소 카운트다운 포함",
+      "chartTable": "마우스 오버, ← → 키 또는 표 보기",
+      "map": "드래그, +/−, 방향키",
+      "pdf": "항목이나 상자를 클릭하세요",
+      "paper": "항상 흰색",
+      "uploader": "파일 이름에 *fail*을 넣어 오류를 확인하세요",
+      "suggestion": "Tab으로 수락 · Esc로 거절",
+      "draft": "POST /ai/drafts · 자동 저장 안 됨",
+      "approval": "카드에 포커스: A · E · R"
+    }
+  },
+  "find": {
+    "search": "검색",
+    "clear": "검색 지우기",
+    "bar": "이 페이지에서 찾기",
+    "previous": "이전 일치 항목",
+    "next": "다음 일치 항목",
+    "close": "찾기 닫기",
+    "position": "{total}개 중 {current}번째",
+    "none": "일치하는 항목이 없습니다"
+  }
+}

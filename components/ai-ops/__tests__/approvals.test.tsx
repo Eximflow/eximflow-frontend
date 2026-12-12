@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import "@/components/ui/__tests__/helpers";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { APPROVAL_IDS } from "@/lib/api/approvals";
@@ -84,6 +84,24 @@ describe("AI-03 approval detail", () => {
   });
 });
 
+describe("AI-03 report wrong (action placement)", () => {
+  it("offers 'This was wrong' on an automatic item", () => {
+    renderDetail(APPROVAL_IDS.autoSent, actor("owner"));
+    expect(screen.getByRole("button", { name: "This was wrong" })).toBeInTheDocument();
+  });
+
+  it("does not offer it on an item a person approved", () => {
+    renderDetail(APPROVAL_IDS.approvedPriya, actor("owner"));
+    expect(screen.queryByRole("button", { name: "This was wrong" })).toBeNull();
+  });
+
+  it("does not offer it on a pending one", () => {
+    renderDetail(APPROVAL_IDS.blCorrection, actor("owner"));
+    expect(getApproval(APPROVAL_IDS.blCorrection).status).toBe("pending");
+    expect(screen.queryByRole("button", { name: "This was wrong" })).toBeNull();
+  });
+});
+
 describe("AI-04 reject dialog", () => {
   it("needs a reason and explains what a critical reason code does", () => {
     const onReject = vi.fn();
@@ -109,5 +127,15 @@ describe("AI activity in the assist panel", () => {
     expect(subjectFromPath("/payments/invoices/inv_1/edit")).toEqual({ type: "invoice", id: "inv_1" });
     expect(subjectFromPath("/sales/quotations/new")).toBeNull();
     expect(subjectFromPath("/approvals")).toBeNull();
+  });
+});
+
+describe("#551 out-of-date attachments in the approval preview", () => {
+  it("marks the seeded stale attachment and only that one", () => {
+    renderDetail(APPROVAL_IDS.invoiceGerman, actor("owner"));
+    const stale = screen.getByText("PL_EXP-0409.pdf").closest("li") as HTMLElement;
+    const fresh = screen.getByText("CI_EXP-0409.pdf").closest("li") as HTMLElement;
+    expect(within(stale).getByText("Out of date")).toBeInTheDocument();
+    expect(within(fresh).queryByText("Out of date")).toBeNull();
   });
 });

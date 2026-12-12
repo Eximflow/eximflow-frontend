@@ -12,6 +12,7 @@ import { DEFAULT_PAGE_SIZE, useCursorList } from "@/lib/api/core/pagination";
 import { documentsApi } from "./adapter";
 import { documentsKeys } from "./keys";
 import { documentEtag } from "./logic/guards";
+import { outOfDateMap } from "./logic/staleness"; // #229 out-of-date
 import { replaceField } from "./logic/fields";
 import { apply as applyOverrides, OverrideError } from "./logic/overrides";
 import { applyUpdate } from "./logic/requirements";
@@ -47,6 +48,7 @@ import type {
   GenerateRequest,
   GeneratedDocumentPage,
   GeneratedFilters,
+  ReissueRequest,
   Json,
   RequirementCreate,
   RequirementUpdate,
@@ -336,6 +338,46 @@ export function useGeneratedHtml(id: string | null | undefined) {
   return useQuery({ queryKey: documentsKeys.generated.html(id ?? ""), queryFn: ({ signal }) => documentsApi.generatedHtml(id as string, { signal }), enabled: !!id });
 }
 
+// #229 out-of-date start
+/**
+ * The out-of-date issued documents (optionally of one shipment) as a map by document id: one extra query beside the
+ * list, never blocking it. Pages through the filtered list (it is short). Flags are eventually consistent (~1.5 min).
+ */
+export function useOutOfDateDocuments(shipmentId?: string | null, options: { enabled?: boolean } = {}) {
+  const filters: GeneratedFilters = { shipment_id: shipmentId ?? null, out_of_date: true };
+  return useQuery({
+    queryKey: [...documentsKeys.generated.list(filters), "out-of-date-map"],
+    queryFn: async ({ signal }) => {
+      const items: GeneratedDocumentPage["items"] = [];
+      let cursor: string | null = null;
+      for (let i = 0; i < 20; i++) {
+        const page: GeneratedDocumentPage = await documentsApi.generatedList(filters, { cursor, limit: 200, signal });
+        items.push(...page.items);
+        cursor = page.next_cursor ?? null;
+        if (!cursor) break;
+      }
+      return items;
+    },
+    select: outOfDateMap,
+    enabled: options.enabled,
+  });
+}
+
+/** Reissue an issued document from today's data: a new proposed version in the same lineage (If-Match = its version). */
+export function useReissueDocument() {
+  const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: ({ id, version, body }: { id: string; version: number; body?: ReissueRequest }) => documentsApi.reissue(id, body ?? {}, { ifMatch: etagFor(version), idempotencyKey: idem.key() }),
+    onSuccess: (res) => {
+      idem.reset();
+      const gen = res.generated_document;
+      return invalidate(qc, documentsKeys.lists(), documentsKeys.generated.all, documentsKeys.approvals, documentsKeys.sets.all, ...(gen.shipment_id ? [documentsKeys.requirements(gen.shipment_id)] : []));
+    },
+  });
+}
+// #229 out-of-date end
+
 /** Word/Excel copy of an invoice, packing list or proforma (a file, fetched on click). */
 export function useExportGenerated() {
   return useMutation({ mutationFn: ({ id, format }: { id: string; format: ExportFormat }) => documentsApi.exportGenerated(id, format) });
@@ -568,6 +610,11 @@ export function useBuiltinTemplates() {
   return useQuery({ queryKey: documentsKeys.templates.builtin, queryFn: ({ signal }) => documentsApi.builtinTemplates({ signal }), staleTime: STATIC });
 }
 
+/** What each designer block can print (get_template_layout_schema): fetched once per session, it only changes with a release. */
+export function useTemplateLayoutSchema() {
+  return useQuery({ queryKey: documentsKeys.templateLayoutSchema, queryFn: ({ signal }) => documentsApi.templateLayoutSchema({ signal }), staleTime: Infinity });
+}
+
 export function useCreateTemplate() {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();
@@ -657,7 +704,7 @@ export function useUpdateVariant(type: ComposeDocType) {
     onMutate: async ({ id, body }) => {
       const snap = await snapshot(qc, key);
       qc.setQueryData<TemplateVariant[]>(key, (list) =>
-        list?.map((v) => (v.id === id ? { ...v, ...(body.locale !== undefined ? { locale: body.locale } : {}), options: { ...v.options, ...(body.options ?? {}) }, wording: { ...v.wording, ...(body.wording ?? {}) } } : v)),
+        list?.map((v) => (v.id === id ? { ...v, ...(body.locale ? { locale: body.locale } : {}), options: { ...v.options, ...(body.options ?? {}) }, wording: { ...v.wording, ...Object.fromEntries(Object.entries(body.wording ?? {}).filter(([, x]) => x !== undefined)) } } : v)),
       );
       return { snap };
     },
@@ -718,13 +765,35 @@ export function useUpdateDocumentSet(id: string) {
   });
 }
 
-/** Merge into one PDF (every document must be finalised; 409 lists the ones that aren't). */
+/** Merge into one PDF (If-Match). Run again after items change; 409 `set_has_drafts` lists the documents that aren't final. */
 export function useMergeDocumentSet(id: string) {
   const qc = useQueryClient();
-  return useMutation({ mutationFn: () => documentsApi.mergeDocumentSet(id), onSuccess: (s) => (qc.setQueryData(documentsKeys.sets.detail(id), s), invalidate(qc, documentsKeys.sets.all, documentsKeys.lists())) });
+  return useMutation({
+    mutationFn: (version: number) => documentsApi.mergeDocumentSet(id, { ifMatch: etagFor(version) }),
+    onSuccess: (s) => (qc.setQueryData(documentsKeys.sets.detail(id), s), invalidate(qc, documentsKeys.sets.all, documentsKeys.lists())),
+  });
 }
 
-/** Send through Approvals (never directly). */
+// set reissue start
+/**
+ * Redraft every out-of-date document of the set from today's data (If-Match = the set's version; one key per attempt).
+ * All or nothing: on success the set comes back in draft with the new versions in the same positions.
+ */
+export function useReissueDocumentSet(id: string) {
+  const qc = useQueryClient();
+  const idem = useIdempotencyKey();
+  return useMutation({
+    mutationFn: (version: number) => documentsApi.reissueDocumentSet(id, { ifMatch: etagFor(version), idempotencyKey: idem.key() }),
+    onSuccess: (res) => {
+      idem.reset();
+      qc.setQueryData(documentsKeys.sets.detail(id), res.document_set);
+      return invalidate(qc, documentsKeys.sets.all, documentsKeys.lists(), documentsKeys.generated.all, documentsKeys.approvals);
+    },
+  });
+}
+// set reissue end
+
+/** Send the merged file; the backend answers with the outbound message (its status says what happened to it). */
 export function useSendDocumentSet(id: string) {
   const qc = useQueryClient();
   const idem = useIdempotencyKey();

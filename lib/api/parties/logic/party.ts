@@ -6,7 +6,7 @@
 import { compareDecimal, isPositive, sumMoney } from "./decimal";
 import { validateTaxIds, type TaxIdIssue } from "./tax-ids";
 import type { Money } from "@/lib/api/core/types";
-import type { Party, PartyCreate, PartyGroupBy, PartyRole, PartySummary, PartyUpdate } from "../types";
+import type { Party, PartyCreate, PartyGroupBy, PartyRole, PartySummary, PartyUpdate, TaxId } from "../types";
 
 export const PARTY_ROLES: readonly PartyRole[] = [
   "customer",
@@ -22,7 +22,11 @@ export const PARTY_ROLES: readonly PartyRole[] = [
   "consignee",
   "trucker",
   "other",
+  "agent",
 ];
+
+/** The role of a sales representative: the party commission agreements belong to (the contract's `agent`). */
+export const REPRESENTATIVE_ROLE: PartyRole = "agent";
 
 /** Roles you trade with (orders, invoices, receivables); the others provide services on shipments. */
 export const TRADE_ROLES: ReadonlySet<PartyRole> = new Set(["customer", "supplier", "consignee", "notify_party"]);
@@ -252,8 +256,8 @@ export function nameSimilarity(a: string, b: string): number {
 }
 
 /** Parties that look like `candidate` (same tax id, same or similar name in the same country, shared email domain). */
-export function findDuplicates<P extends Pick<Party, "id" | "legal_name" | "display_name" | "country" | "tax_ids" | "email_domains" | "archived_at">>(
-  candidate: Pick<Party, "legal_name" | "country" | "tax_ids" | "email_domains"> & { id?: string },
+export function findDuplicates<P extends Pick<Party, "id" | "legal_name" | "display_name" | "country" | "email_domains" | "archived_at"> & { tax_ids: readonly TaxId[] }>(
+  candidate: Pick<Party, "legal_name" | "country" | "email_domains"> & { tax_ids: readonly TaxId[]; id?: string },
   parties: readonly P[],
 ): DuplicateMatch<P>[] {
   const ids = new Set(candidate.tax_ids.map((t) => `${t.type}:${t.value}`.toUpperCase()));

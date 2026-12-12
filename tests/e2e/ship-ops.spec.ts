@@ -121,10 +121,12 @@ test.describe("SHP-03d Booking", () => {
     await page.getByTestId("td-card").getByRole("button", { name: "Approve draft" }).click();
     const drawer = page.getByRole("dialog").filter({ hasText: "Check and approve the draft" });
     await drawer.getByRole("button", { name: "Approve draft" }).click();
-    await expect(page.getByText("Draft approved").first()).toBeVisible();
+    // The toast comes once the write and its refetch have settled. Until then the issue step is rebuilt under the pointer.
+    await expect(page.getByRole("status").getByText("Draft approved")).toBeVisible();
     const issue = page.getByRole("dialog").filter({ hasText: "Record the issued document" });
     await expect(issue.getByRole("textbox", { name: /^Issue date/ })).not.toHaveValue("");
     await issue.getByRole("button", { name: "Record issue" }).click();
+    await expect(page.getByRole("status").getByText("Issue recorded")).toBeVisible();
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Record the release" })).toBeVisible();
     const release = page.getByRole("dialog").filter({ hasText: "Record the release" });
     await expect(release.getByRole("combobox", { name: "Release method" })).toContainText("Presented to the bank");
@@ -190,6 +192,24 @@ test.describe("Closed shipment", () => {
 });
 
 test.describe("SHP-03e Containers and packing", () => {
+  test.describe("load plan at 390px", () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+    test("EXP-0418: the load plan fits the phone and Print load plan is visible", async ({ page, isMobile }) => {
+      test.skip(!isMobile, "phone project only (the desktop project keeps its desktop layout)");
+      await ready(page, "/shipments/EXP-0418/containers", "Load plan");
+      const panel = page.getByTestId("load-plan-panel");
+      await expect(panel.getByTestId("load-plan-container").first()).toBeVisible();
+      await expect(panel.getByRole("button", { name: "Print load plan" })).toBeVisible();
+      // noHorizontalScroll is blind on a phone (an overflowing page widens innerWidth too), so measure the panel itself.
+      const spill = await panel.evaluate((el) => {
+        const right = el.getBoundingClientRect().right;
+        return Math.max(...[...el.querySelectorAll("*")].map((n) => n.getBoundingClientRect().right)) - right;
+      });
+      expect(spill).toBeLessThanOrEqual(1);
+      await noHorizontalScroll(page);
+    });
+  });
+
   test("EXP-0418: two 20′ GP, VGM states, removing a used container lists dependents", async ({ page }) => {
     await ready(page, "/shipments/EXP-0418/containers", "2 containers · 2 TEU");
     const cards = page.getByTestId("container-card");
@@ -331,9 +351,11 @@ test.describe("SHP-20 DG declaration", () => {
   test("EXP-0418: UN 1173 in two containers; finalize needs a signatory", async ({ page }) => {
     await ready(page, "/shipments/EXP-0418/dg-declaration", "UN 1173, ETHYL ACETATE, 3, PG II");
     await expect(page.getByTestId("dg-line")).toContainText("HLXU 234011 0");
-    await expect(page.getByTestId("dg-issues")).toContainText("Give the name of the person signing.");
+    await expect(page.getByTestId("dg-missing")).toContainText("Name of the person signing");
+    for (const b of await page.getByRole("button", { name: "Finalize & draft DGD" }).all()) await expect(b).toBeDisabled();
     await page.getByRole("textbox", { name: /^Signed by/ }).fill("Priya Kulkarni");
-    await expect(page.getByTestId("dg-issues")).toContainText("Complete");
+    await expect(page.getByTestId("dg-missing")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Finalize & draft DGD" }).last()).toBeEnabled();
     await page.getByRole("button", { name: "Finalize & draft DGD" }).last().click();
     await expect(page.getByText(/^DGD .* drafted$/)).toBeVisible();
     await noHorizontalScroll(page);

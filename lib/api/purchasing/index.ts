@@ -1,6 +1,6 @@
 /**
  * Purchasing (screen group G: PO-01…PO-05). Purchase orders on /orders/purchase-orders; supplier advances on
- * /outgoing-payments (MOCK until the backend ships it). Screens use ./hooks.
+ * /outgoing-payments (recorded, never sent). Screens use ./hooks.
  */
 import { getApiMode } from "@/lib/api/core/config";
 import { defineMockOp, hasMockOp, opKey } from "@/lib/api/core/ops";
@@ -9,7 +9,7 @@ import { registerStreamInvalidation } from "@/lib/api/stream/registry";
 import { newId, nowIso, todayIso, versionFrom } from "@/lib/api/products/mock-kit";
 import type { PurchaseOrderBoardParams, PurchaseOrderListParams, PurchasingApi } from "./api";
 import { httpPurchasingApi } from "./http";
-import { generateMockPoDocument, mockPurchasingApi as m } from "./mock";
+import { createPayment, generateMockPoDocument, getPayment, listPaymentsOp, mockPurchasingApi as m, transitionPayment, updatePayment } from "./mock";
 import type { PurchaseOrderBoard, PurchaseOrderPage } from "./types";
 
 export type * from "./types";
@@ -34,6 +34,11 @@ export function registerPurchasingMockOps(): void {
   defineMockOp("transition_purchase_order", ({ path, body, ifMatch }) => m.transition(path!.purchase_order_id, body!, ifMatch ? versionFrom(ifMatch) : null));
   defineMockOp("delete_purchase_order", async ({ path, ifMatch }) => void (await m.archive(path!.purchase_order_id, versionFrom(ifMatch))));
   defineMockOp("restore_purchase_order", ({ path }) => m.restore(path!.purchase_order_id));
+  defineMockOp("list_outgoing_payments", ({ query }) => listPaymentsOp(query ?? {}));
+  defineMockOp("create_outgoing_payment", ({ body }) => createPayment(body!));
+  defineMockOp("get_outgoing_payment", ({ path }) => getPayment(path!.outgoing_payment_id));
+  defineMockOp("update_outgoing_payment", ({ path, body, ifMatch }) => updatePayment(path!.outgoing_payment_id, body!, versionFrom(ifMatch)));
+  defineMockOp("transition_outgoing_payment", ({ path, body, ifMatch }) => transitionPayment(path!.outgoing_payment_id, body!, versionFrom(ifMatch)));
   // PO-03: generate the supplier PO and send it. The documents and messages modules own these operations; these
   // stand in only until they register theirs.
   if (!hasMockOp("generate_document"))
@@ -60,8 +65,7 @@ export const purchasingKeys = {
 
 /**
  * Live updates. The default rule refetches `["purchase-orders"]` (DOMAIN_OF), but these queries live under the
- * operations' `orders` domain, narrowed to purchase orders so sales lists don't refetch; and an approval decided
- * on a supplier payment refetches the payments.
+ * operations' `orders` domain, narrowed to purchase orders so sales lists don't refetch; supplier payments refetch on `outgoing_payment.` events.
  */
 let streamRegistered = false;
 export function registerPurchasingStream(): void {
@@ -69,6 +73,5 @@ export function registerPurchasingStream(): void {
   streamRegistered = true;
   registerStreamInvalidation("purchase_order.", (e) => [purchasingKeys.all, e.subject_id ? purchasingKeys.detail(e.subject_id) : ["orders", "get_purchase_order"]]);
   registerStreamInvalidation("outgoing_payment.", () => [["outgoing-payments"]]);
-  registerStreamInvalidation("approval.", (e) => (e.payload?.subject_type === "outgoing_payment" ? [["outgoing-payments"]] : null));
 }
 registerPurchasingStream();

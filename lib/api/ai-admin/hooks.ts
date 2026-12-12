@@ -13,20 +13,21 @@ import { opKey } from "@/lib/api/core/ops";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { registerStreamInvalidation } from "@/lib/api/stream/registry";
 import { aiAdminApi } from "./api";
-import { meterView, metersNeedingAttention, rollbackTarget, totalCostUsd } from "./logic";
-import type { SkillCreate, SkillDetail, SkillVersionCreate, UsageRead, UsageSettingsUpdate } from "./types";
+import { meterView, metersNeedingAttention, rollbackTarget } from "./logic";
+import type { SkillCreate, SkillDetail, SkillVersionCreate, UsageMeter, UsageRead, UsageSettingsUpdate } from "./types";
 
 export { useAiFeatures, useSetAiFeature, useAiFeature, useAiEnabled } from "@/lib/api/me";
 
 export const aiAdminKeys = {
   skills: () => opKey("list_skills"),
   skill: (skill_id: string) => opKey("get_skill", { path: { skill_id } }),
-  usage: (month?: string) => ["ai-usage", month ?? "current"] as const,
+  usage: (period?: string) => opKey("get_ai_usage", { query: { period } }),
 };
+const USAGE_PREFIX = opKey("get_ai_usage");
 
 // Live updates: skill changes refresh the skills domain; usage changes refresh the meter.
 registerStreamInvalidation("skill.", () => [["skills"]]);
-registerStreamInvalidation("ai_usage.", () => [["ai-usage"]]);
+registerStreamInvalidation("ai_usage.", () => [USAGE_PREFIX]);
 
 export function useSkills() {
   return useQuery({ queryKey: aiAdminKeys.skills(), queryFn: () => aiAdminApi.skills() });
@@ -121,40 +122,33 @@ export function useRollbackSkill(skillId: string) {
 
 /* ---------------------------------------------------------------- usage */
 
-export function useAiUsage(month?: string) {
-  const query = useQuery({ queryKey: aiAdminKeys.usage(month), queryFn: () => aiAdminApi.usage(month) });
+export function useAiUsage(period?: string, opts: { enabled?: boolean } = {}) {
+  const query = useQuery({ queryKey: aiAdminKeys.usage(period), queryFn: () => aiAdminApi.usage(period), enabled: opts.enabled ?? true });
   const u = query.data;
-  const views = u ? u.meters.map((m) => meterView(m, u)) : [];
-  return { ...query, meters: views, attention: metersNeedingAttention(views), totalCostUsd: u ? totalCostUsd(u.meters) : null };
+  const views = u ? u.meters.map(meterView) : [];
+  return { ...query, meters: views, attention: metersNeedingAttention(views), paused: views.some((v) => v.paused) };
 }
 
+/** Change what happens at 100% for one meter (`set_ai_usage_behaviour`); the other meters are untouched. */
 export function useUpdateUsageSettings() {
   const qc = useQueryClient();
-  const key = aiAdminKeys.usage();
   return useMutation({
     mutationFn: (body: UsageSettingsUpdate) => aiAdminApi.updateUsageSettings(body),
-    onMutate: async (body) => {
-      await qc.cancelQueries({ queryKey: key });
-      const before = qc.getQueryData<UsageRead>(key);
-      if (before) {
-        qc.setQueryData<UsageRead>(key, {
-          ...before,
-          behaviour: body.behaviour ?? before.behaviour,
-          daily_budget_usd: body.daily_budget_usd === undefined ? before.daily_budget_usd : body.daily_budget_usd,
-        });
-      }
+    onMutate: async ({ meter, behaviour }) => {
+      await qc.cancelQueries({ queryKey: USAGE_PREFIX });
+      const before = qc.getQueriesData<UsageRead>({ queryKey: USAGE_PREFIX });
+      qc.setQueriesData<UsageRead>({ queryKey: USAGE_PREFIX }, (u) => (u ? { ...u, meters: u.meters.map((m) => (m.meter === meter ? { ...m, behaviour } : m)) } : u));
       return { before };
     },
     onError: (_e, _v, ctx) => {
-      if (ctx?.before) qc.setQueryData(key, ctx.before);
+      ctx?.before.forEach(([key, data]) => qc.setQueryData(key, data));
     },
-    onSuccess: (u) => qc.setQueryData(key, u),
-    onSettled: () => qc.invalidateQueries({ queryKey: ["ai-usage"] }),
+    onSettled: () => qc.invalidateQueries({ queryKey: USAGE_PREFIX }),
   });
 }
 
-export function useUsageExportUrl(month: string): string {
-  return aiAdminApi.usageExportUrl(month);
+export function useUsageExportUrl(period: string, meter?: UsageMeter): string {
+  return aiAdminApi.usageExportUrl(period, meter);
 }
 
 /* ---------------------------------------------------------------- switches beyond the contract */

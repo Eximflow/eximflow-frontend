@@ -63,6 +63,10 @@
       "label": "Branches and locations",
       "description": "Offices, factories and warehouses; tax ids per site"
     },
+    "entities": {
+      "label": "Legal entities",
+      "description": "The companies your group trades through: profile, numbering, group summary"
+    },
     "users": {
       "label": "Users",
       "description": "Invite people, change roles and approval limits, deactivate"
@@ -107,6 +111,14 @@
       "label": "Integrations",
       "description": "Email, WhatsApp, Tally and more"
     },
+    "api-keys": {
+      "label": "API keys",
+      "description": "Keys for your own systems: scopes, rotation and request log"
+    },
+    "webhooks": {
+      "label": "Webhooks",
+      "description": "Send events to your own systems: subscriptions, signing secret, deliveries"
+    },
     "data": {
       "label": "Import and export",
       "description": "Bring data in from Excel; past imports and exports"
@@ -120,8 +132,16 @@
       "description": "Two-step sign-in, sessions, sign-in methods, data region"
     },
     "billing": {
-      "label": "Billing and plan",
-      "description": "Plan, seats, usage and invoices"
+      "label": "Usage & credits",
+      "description": "AI credits, usage this month and requests"
+    },
+    "purchasing": {
+      "label": "Purchasing",
+      "description": "Matching tolerances, over-receipt and expiry alerts"
+    },
+    "holidays": {
+      "label": "Business days and holidays",
+      "description": "Holidays per country, your own additions and removals, and a business-day calculator"
     }
   },
   "home": {
@@ -173,6 +193,7 @@
     "address": "Registered address",
     "addressMeta": "Printed on every document",
     "editAddress": "Edit registered address",
+    "draftElsewhere": "{fields}: not applied here. Open “{where}” and draft there.",
     "money": "Money and time",
     "moneyMeta": "Base currency, financial year, time zone",
     "editMoney": "Edit money and time",
@@ -304,7 +325,8 @@
       "scope": "Applies to",
       "valid": "Valid",
       "status": "Status",
-      "print": "On documents"
+      "print": "On documents",
+      "entity": "Legal entity"
     },
     "status": {
       "active": "Active",
@@ -321,13 +343,15 @@
       "issuer": "Issued by",
       "scope": "Applies to",
       "print": "Print on proformas and invoices",
-      "notes": "Notes"
+      "notes": "Notes",
+      "entity": "Legal entity"
     },
     "help": {
       "country": "Usually your home country; add others for branches and warehouses abroad.",
       "number": "As it appears on the certificate. Spaces are removed.",
       "scope": "A port, branch or product group, if it doesn't cover the whole company.",
-      "print": "Shown in the seller block of trade documents while valid."
+      "print": "Shown in the seller block of trade documents while valid.",
+      "entity": "The company this registration belongs to."
     },
     "placeholders": {
       "issuer": "DGFT, IRS, FTA…",
@@ -348,7 +372,8 @@
       "title": "No registrations yet",
       "body": "Your country pack asks for ids like {names}. Add them so documents print them.",
       "yourIds": "your tax and trade ids"
-    }
+    },
+    "addRex": "Add REX number"
   },
   "bank": {
     "intro": "Accounts your buyers pay into. Each currency has one default account, printed on proformas and invoices in that currency.",
@@ -398,7 +423,9 @@
       "bankAddress": "Bank address",
       "intermediaryBank": "Intermediary bank",
       "intermediarySwift": "Intermediary SWIFT",
-      "isDefault": "Default account for this currency"
+      "isDefault": "Default account for this currency",
+      "bankParty": "Bank (for chasing payment advice)",
+      "bankPartyShort": "Bank for payment advice"
     },
     "placeholders": {
       "label": "USD collections – Citi",
@@ -411,7 +438,11 @@
       "swift": "8 or 11 characters; must match the bank's country.",
       "routing": "IFSC in India, ABA in the US, sort code in the UK.",
       "adCode": "The authorised-dealer code your bank gave you for customs.",
-      "isDefault": "The first account in a currency becomes its default automatically."
+      "isDefault": "The first account in a currency becomes its default automatically.",
+      "bankParty": "EximFlow uses this contact to ask the bank for the payment advice when an export payment arrives without one."
+    },
+    "errors": {
+      "bankParty": "Choose a party with the Bank role."
     }
   },
   "roleNames": {
@@ -560,12 +591,11 @@
     "yes": "Allowed",
     "no": "Not allowed",
     "customTitle": "Custom roles",
-    "customMeta": "Start from a role, adjust permissions and hide sensitive fields",
+    "customMeta": "Pick permissions and hide sensitive fields. Nobody can give a role more than they have.",
     "customEmpty": "No custom roles yet. The seven roles above cover most teams.",
-    "basedOn": "Based on {role}",
     "hides": "Hides {what}",
     "permCount": "{count} permissions",
-    "drawerBody": "A custom role starts from a fixed role. People holding it act with exactly the permissions you tick.",
+    "drawerBody": "People holding a custom role act with exactly the permissions you tick. Their fixed role still sets their approval limit.",
     "fields": {
       "name": "Role name",
       "description": "What it's for",
@@ -578,27 +608,76 @@
     },
     "help": {
       "basedOn": "Picks the starting permissions; change them below.",
-      "ownerOnly": "Exporting or deleting the workspace stays with owners."
+      "ownerOnly": "Exporting or deleting the workspace stays with owners.",
+      "notYours": "You can only give permissions you hold yourself."
     },
     "hidden": {
+      "cost": "supplier costs",
+      "margin": "margins",
+      "supplier": "supplier names",
+      "bank": "bank details",
       "costs": "supplier costs",
       "margins": "margins",
       "supplier_identity": "supplier names",
       "bank_details": "bank details"
     },
     "hiddenHelp": {
+      "cost": "Purchase prices and landed cost show as hidden.",
+      "margin": "Margin and profit figures show as hidden.",
+      "supplier": "Supplier names show as hidden.",
+      "bank": "Full bank numbers stay masked.",
       "costs": "Purchase prices and landed cost show as hidden.",
       "margins": "Margin and profit figures show as hidden.",
       "supplier_identity": "Supplier names are replaced with a code.",
       "bank_details": "Bank numbers stay masked."
     },
     "errors": {
-      "name": "Give the role a name."
+      "name": "Give the role a name.",
+      "nameLong": "Keep the name to {max} characters or fewer.",
+      "descriptionLong": "Keep the description to {max} characters or fewer."
     },
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive role",
     "archiveBody": "No one holds this role. It can be restored later.",
-    "archiveInUse": "{count, plural, one {# person holds} other {# people hold}} this role. Move them to another role first."
+    "archiveInUse": "{count, plural, one {# person holds} other {# people hold}} this role. Move them to another role first.",
+    "fixedTitle": "Fixed roles",
+    "fixedReadOnly": "Fixed roles come with EximFlow and can't be changed. Make a custom role to adjust one.",
+    "kind": {
+      "fixed": "Fixed",
+      "custom": "Custom"
+    },
+    "hidesSome": "Hides {what} in some places",
+    "wider": "Has access you don't have, so only someone with that access can change it.",
+    "permGroupOther": "Screening and other",
+    "fieldClass": {
+      "cost": "Hide supplier costs",
+      "margin": "Hide margins",
+      "supplier": "Hide supplier names",
+      "bank": "Hide full bank details"
+    },
+    "hiddenYours": "Hidden from you too, so it stays hidden on roles you make.",
+    "hiddenOnly": "Hide only on some records",
+    "hiddenSome": "{count, plural, one {Hidden on # kind of record} other {Hidden on # kinds of record}}",
+    "resource": {
+      "quotation": "Quotations",
+      "sales_order": "Sales orders",
+      "purchase_order": "Purchase orders",
+      "cost_sheet": "Cost sheets",
+      "freight": "Freight quotes and landed cost",
+      "customs_job": "Customs broker jobs",
+      "document": "Documents",
+      "approval": "Approvals",
+      "bank_account": "Bank accounts",
+      "vendor_bill": "Supplier bills",
+      "outgoing_payment": "Payments to suppliers",
+      "stock": "Lots and goods receipts",
+      "sample": "Sample requests",
+      "product_supplier": "Approved suppliers of products"
+    },
+    "archiveBlocked": "{count, plural, one {# person still holds} other {# people still hold}} this role.",
+    "pickerFixed": "Fixed roles",
+    "pickerCustom": "Custom roles",
+    "basedOn": "Based on {role}"
   },
   "limits": {
     "intro": "How much each role may commit alone. Above the limit, the work goes to someone who can approve it. A person's own limit replaces their role's.",
@@ -887,7 +966,9 @@
         "dimension_positive": "Enter a number above zero, or leave it empty.",
         "country_required": "Choose the country.",
         "place_kind_required": "Choose what kind of place it is.",
-        "nearest_port_format": "Use the port's UN/LOCODE, like INNSA."
+        "nearest_port_format": "Use the port's UN/LOCODE, like INNSA.",
+        "package_code_format": "Use 2 to 8 capital letters, digits, _ or -, starting with a letter or digit.",
+        "package_code_too_long": "A package type code can be at most 8 characters."
       },
       "units": {
         "ownTitle": "Your units",
@@ -909,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {None yet} one {# package type} other {# package types}} · with size and empty weight for packing lists",
         "add": "Add package type",
         "addConfirm": "Add package type",
-        "codeHelp": "2 to 6 capital letters or digits, not a standard code.",
+        "codeHelp": "2 to 8 capital letters, digits, _ or -, not a standard code.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Euro pallet, heat-treated",
         "empty": {
@@ -937,7 +1018,11 @@
         "typeToSearch": "Type at least two letters to search the UN/LOCODE list.",
         "noPort": "No port matches. Add it as your own place above."
       },
-      "showMore": "Show {count} more"
+      "showMore": "Show {count} more",
+      "inUseArchiveHint": "Archive it after those records are finished, or leave it in use and add a new entry.",
+      "inUseEdit": "{count, plural, one {# record uses {code}, so its code and conversion can't change. Add a new entry instead.} other {# records use {code}, so its code and conversion can't change. Add a new entry instead.}}",
+      "inUseField": "Used by records. Add a new entry instead.",
+      "tooLong": "Too long to use on records"
     }
   },
   "fx": {
@@ -1044,29 +1129,36 @@
     }
   },
   "locations": {
-    "intro": "Where you work and ship from. Each site can carry its own tax id (a GSTIN per state in India, a VAT number for an EU warehouse); the registered office prints on documents.",
+    "intro": "Where you work and ship from: offices, branches, plants and warehouses of each legal entity. Tax registrations show on each site and are managed under Registrations.",
     "readOnly": "Owners and admins manage sites.",
     "add": "Add site",
     "addConfirm": "Add site",
     "editTitle": "Edit {name}",
     "actionsFor": "Actions for {name}",
-    "registeredOffice": "Registered office",
-    "makeRegistered": "Make registered office",
-    "nowRegistered": "{name} is now the registered office",
-    "shipsFrom": "Ships from",
     "kinds": {
-      "office": "Office",
-      "factory": "Factory",
+      "head_office": "Head office",
+      "branch": "Branch",
+      "plant": "Plant",
       "warehouse": "Warehouse",
-      "branch": "Branch"
+      "other": "Other",
+      "office": "Office",
+      "factory": "Factory"
     },
     "sections": {
+      "address": "Address",
+      "contact": "Contact",
       "tax": "Tax registration for this site"
     },
     "fields": {
       "name": "Site name",
       "kind": "Kind",
       "country": "Country",
+      "code": "Code",
+      "entity": "Legal entity",
+      "timezone": "Time zone",
+      "email": "Email",
+      "phone": "Phone",
+      "notes": "Notes",
       "port": "Usual port",
       "taxIdType": "Id type",
       "taxId": "Number",
@@ -1076,6 +1168,7 @@
       "name": "Ankleshwar factory"
     },
     "help": {
+      "code": "A short code that is unique within the legal entity.",
       "port": "Shipments from this site default to this port or ICD.",
       "taxId": "Checked against the country pack; in India the GSTIN's state must match the site.",
       "registered": "Only one site can be the registered office."
@@ -1083,11 +1176,48 @@
     "archiveTitle": "Archive {name}?",
     "archiveConfirm": "Archive site",
     "archiveBody": "It won't be offered on new shipments.",
-    "inUse": "Open work still uses this site:",
     "empty": {
       "title": "No sites yet",
       "body": "Add your offices, factories and warehouses so shipments and documents pick the right address and tax id."
-    }
+    },
+    "filters": {
+      "label": "Filter sites",
+      "search": "Search by name, code or city",
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "country": "Country",
+      "allCountries": "All countries",
+      "entity": "Legal entity",
+      "allEntities": "All entities",
+      "showArchived": "Show archived",
+      "clear": "Clear filters"
+    },
+    "view": "View details",
+    "archivedBadge": "Archived",
+    "loadMore": "Show more",
+    "noMatch": {
+      "title": "No sites match",
+      "body": "Try a different search or clear the filters."
+    },
+    "detail": {
+      "title": "{name}",
+      "edit": "Edit site",
+      "registrations": "Registrations",
+      "noRegistrations": "No registrations on this site yet.",
+      "manageRegistrations": "Manage registrations",
+      "validTo": "until {date}",
+      "status": {
+        "active": "Active",
+        "expiring": "Expiring soon",
+        "expired": "Expired",
+        "not_yet_valid": "Not valid yet"
+      }
+    },
+    "inUse": "Open work or registrations still use this site:",
+    "registeredOffice": "Registered office",
+    "makeRegistered": "Make registered office",
+    "nowRegistered": "{name} is now the registered office",
+    "shipsFrom": "Ships from"
   },
   "audit": {
     "subjects": {
@@ -1182,13 +1312,27 @@
       "signOut": "Sign out",
       "signedOut": "Signed out of {device}",
       "signOutOthers": "Sign out everywhere else",
-      "allOut": "Signed out of your other devices"
+      "allOut": "Signed out of your other devices",
+      "unknownDevice": "Unknown device",
+      "unknownLocation": "Unknown location",
+      "loadFailed": "Couldn't load where you're signed in. Try again."
     },
     "danger": {
       "title": "Delete workspace",
       "meta": "Owners only",
       "body": "Removes every record, file and message after a 30-day grace period. Download a full export first if you may need your data."
-    }
+    },
+    "twoStep": {
+      "on": "Two-step sign-in is now required",
+      "off": "Two-step sign-in is no longer required",
+      "confirmTitle": "Require two-step sign-in for everyone?",
+      "confirmBody": "Anyone who hasn't set up two-step sign-in is signed out on their next action and asked to set it up before they can continue.",
+      "confirm": "Require it",
+      "ownFirst": "Set up two-step sign-in on your own account first, then sign in again. You can't require it while your own sign-in doesn't use it."
+    },
+    "readOnlyAdmins": "Owners and admins change the sign-in policy.",
+    "sso": "Single sign-on",
+    "sessionsManagedElsewhere": "Your devices and sign-ins are managed in your account settings."
   },
   "billing": {
     "intro": "Your plan, what you've used this period, and your invoices.",
@@ -1681,8 +1825,13 @@
       "lowers": "Numbers {from} to {to} may already be in use. Lowering the counter can create duplicate references."
     },
     "locations": {
-      "gstin_state": "This GSTIN is registered in {state}, but the site is in {region}.",
-      "name": "Give the site a name."
+      "name": "Give the site a name.",
+      "code": "Give the site a short code.",
+      "kind": "Choose what kind of site this is.",
+      "phone": "Use the international format, like +912255500100.",
+      "email": "Enter a valid email address.",
+      "timezone": "Choose a time zone.",
+      "gstin_state": "This GSTIN is registered in {state}, but the site is in {region}."
     },
     "users": {
       "make_owner": "Only an owner can make someone an owner.",
@@ -1718,6 +1867,454 @@
       "number": "Enter the number as it appears on the certificate.",
       "expiry": "{name} expires: add its expiry date.",
       "dates": "The expiry date can't be before the start date."
+    }
+  },
+  "language": {
+    "machineTranslated": "Machine-translated — review in progress"
+  },
+  "retention": {
+    "title": "Kept after deletion",
+    "meta": "Records the law makes us keep, and until when",
+    "empty": "Nothing is kept: no statutory records.",
+    "count": "{count, plural, one {# record} other {# records}}",
+    "until": "kept until {date}",
+    "defaultBasis": "EximFlow default: {years} years",
+    "startAssumed": "start date assumed"
+  },
+  "residency": {
+    "title": "Data region",
+    "meta": "Your workspace is hosted in {region}",
+    "metaNone": "Where your data is hosted",
+    "empty": "No legal entities yet.",
+    "entity": "Legal entity in {country}",
+    "suggested": "Suggested regions: {regions}",
+    "noSuggestion": "No region is suggested for this country.",
+    "mismatch": "Your workspace is hosted in {region}, not in a suggested region ({regions}). Check whether your local rules need a different region.",
+    "noRules": "No residency rules apply.",
+    "toVerify": "Rule to verify",
+    "duty": "Your duty as data controller:",
+    "source": "Source {n}"
+  },
+  "signing": {
+    "title": "Signing certificate",
+    "help": "A PKCS#12 file (.p12 or .pfx) with this signatory's key and certificate. Documents finalised with \"Sign digitally\" are signed with it.",
+    "none": "No signing certificate",
+    "loading": "Loading the signing certificate…",
+    "subject": "Subject",
+    "issuer": "Issuer",
+    "validity": "Valid",
+    "validRange": "{from} to {to}",
+    "fingerprint": "SHA-256 fingerprint",
+    "serial": "Serial number",
+    "uploadedOn": "Uploaded {date}",
+    "valid": "Valid",
+    "expired": "Expired",
+    "file": "Certificate file",
+    "fileHint": "PKCS#12 (.p12 or .pfx)",
+    "chosen": "Chosen: {name}",
+    "password": "Certificate password",
+    "passwordHint": "Used once to open the file. EximFlow doesn't keep it.",
+    "upload": "Upload certificate",
+    "replace": "Replace certificate",
+    "remove": "Remove",
+    "removeLabel": "Remove {name}'s signing certificate",
+    "removeTitle": "Remove {name}'s signing certificate?",
+    "removeBody": "Documents are no longer signed with it. The certificate is archived, not deleted.",
+    "removeConfirm": "Remove certificate",
+    "removed": "Signing certificate removed",
+    "saved": "Signing certificate saved",
+    "readOnly": "Only people who manage settings can change signing certificates.",
+    "noAccess": "You don't have access to signing certificates.",
+    "saveFirst": "Save this signatory first, then add a signing certificate.",
+    "errors": {
+      "fileRequired": "Choose a .p12 or .pfx file.",
+      "fileType": "Choose a PKCS#12 file (.p12 or .pfx).",
+      "certificate_invalid": "Couldn't open this certificate - check the file and password",
+      "certificate_expired": "This certificate has expired. Upload one that is still valid.",
+      "not_signatory": "Only this signatory or an owner can sign as them.",
+      "sign_requires_final": "Only a finalised document can be signed.",
+      "no_certificate": "This signatory has no signing certificate."
+    },
+    "summary": "Signing certificate: {holder} · valid until {date}",
+    "unavailable": "Signing certificate unavailable"
+  },
+  "holidays": {
+    "intro": "Deadlines, due dates and invoice checks count business days. Add a holiday that was announced, or mark one your port works through. The change applies from now on and is kept in the audit log.",
+    "readOnly": "Owners and admins change holidays.",
+    "country": "Country",
+    "year": "Year",
+    "noCountries": "Your workspace has no countries yet. Choose a home country in Company first.",
+    "noCalendar": {
+      "title": "No holiday calendar for {country} yet",
+      "body": "Only Saturdays and Sundays count as non-working days until you add holidays. Add the days your port or office closes."
+    },
+    "listTitle": "Holidays in {country}, {year}",
+    "count": "{count, plural, one {# holiday} other {# holidays}}",
+    "list": "Holidays",
+    "empty": {
+      "title": "No holidays listed",
+      "body": "Nothing is listed for this country and year. Add a holiday if one has been announced."
+    },
+    "add": "Add a holiday",
+    "remove": "Remove",
+    "removeAria": "Remove {name} on {day}",
+    "undo": "Undo",
+    "undoAria": "Undo the change for {name} on {day}",
+    "restore": "Restore",
+    "restoreAria": "Restore {name} on {day}",
+    "source": {
+      "library": "Library",
+      "workspace": "Your workspace",
+      "removed": "Removed by your workspace"
+    },
+    "added": "{day} added as a holiday",
+    "removed": "{name} removed from the calendar",
+    "undone": "{day} is back to its library setting",
+    "undoTitle": "Undo this change for {name}?",
+    "undoBody": "The day goes back to the library calendar. Deadlines that already use it are recalculated.",
+    "undoConfirm": "Undo change",
+    "restoreTitle": "Restore {name}?",
+    "restoreBody": "The day counts as a holiday again. Deadlines that already use it are recalculated.",
+    "restoreConfirm": "Restore holiday",
+    "dialog": {
+      "addTitle": "Add a holiday",
+      "addBody": "For {country}. Add a holiday that was announced or one the library does not know.",
+      "addConfirm": "Add holiday",
+      "removeTitle": "Work through {name}",
+      "removeBody": "{day} stops counting as a holiday for your workspace. The reason is kept in the audit log.",
+      "removeConfirm": "Remove from calendar",
+      "day": "Date",
+      "nameReason": "Name and reason",
+      "nameReasonHint": "For example: Eid al-Fitr (announced)",
+      "reason": "Reason",
+      "reasonHint": "For example: the port works on this day"
+    },
+    "errors": {
+      "dayRequired": "Choose a date.",
+      "dayYear": "Choose a date in {year}.",
+      "reasonRequired": "Enter a reason: it is kept in the audit log.",
+      "exists": "Your workspace already has a change for this day. Undo it first."
+    },
+    "calc": {
+      "title": "Business days from a date",
+      "intro": "Count from a date in {country}, skipping weekends and holidays.",
+      "from": "From",
+      "days": "Business days",
+      "go": "Calculate",
+      "result": "{days, plural, one {# business day} other {# business days}} after {from} is {date}",
+      "weekendsOnly": "No holiday calendar for this country, so only Saturdays and Sundays were skipped.",
+      "failed": "We could not work that out. Try again."
+    },
+    "reasonLine": "Reason: {reason}"
+  },
+  "eInvoicing": {
+    "title": "E-invoicing",
+    "intro": "Say which e-invoicing schemes of each entity's country apply to it, and since when. Invoice checks and deadlines use your answer.",
+    "readOnly": "Owners and admins change e-invoicing answers.",
+    "noAccess": "You need access to workspace settings to see e-invoicing.",
+    "noEntities": "No legal entities yet.",
+    "noSchemes": "No e-invoicing schemes for {country} yet.",
+    "list": "E-invoicing schemes of {name}",
+    "issuedThrough": "Issued through {name}",
+    "phases": "Phases of {name}",
+    "phase": "From {date}: {scope}",
+    "phaseWithThreshold": "From {date}: {scope} (threshold {amount})",
+    "unansweredHint": "Not answered: invoice checks cannot tell whether this scheme applies.",
+    "choice": "Is this entity in scope of {name}?",
+    "state": {
+      "in": "In scope",
+      "inSince": "In scope since {date}",
+      "out": "Not in scope",
+      "unanswered": "Not answered"
+    },
+    "since": "In scope since",
+    "basis": "Basis",
+    "basisHint": "Why it applies, for example turnover above the threshold.",
+    "basisLine": "Basis: {basis}",
+    "save": "Save",
+    "saved": "{name} saved",
+    "sinceRequired": "Enter the date this entity came into scope."
+  },
+  "drives": {
+    "empty": "No cloud drives are available for this workspace yet.",
+    "cancel": "Cancel",
+    "states": {
+      "connected": "Connected",
+      "connecting": "Waiting to finish",
+      "needs_attention": "Needs reconnecting",
+      "not_connected": "Not connected",
+      "unavailable": "Not available yet"
+    },
+    "tileHelp": "Save your shipments' final documents to {name}, and pick files from it when you upload.",
+    "connect": "Connect {name}",
+    "openAgain": "Start sign-in again",
+    "reconnect": "Reconnect",
+    "finishHint": "Finish signing in to {name} in the new tab. This page updates by itself.",
+    "reconnectHint": "{name} stopped answering. Reconnect to keep saving documents.",
+    "folder": "Folder: {folder}",
+    "noFolder": "No folder chosen yet",
+    "chooseFolder": "Choose folder",
+    "changeFolder": "Change",
+    "folderSet": "Shipment folder set to {folder}",
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect {name}?",
+    "disconnectBody": "EximFlow stops saving documents to {name}. Files already on the drive stay where they are.",
+    "disconnected": "{name} disconnected",
+    "folderDialog": {
+      "title": "Choose the {name} folder for shipments",
+      "description": "Each shipment is saved in its own folder inside it: folder / year / shipment reference.",
+      "use": "Use \"{folder}\"",
+      "useNone": "Choose a folder"
+    },
+    "browser": {
+      "top": "Drive",
+      "path": "Folder path",
+      "emptyFolders": "No folders here.",
+      "emptyFiles": "Nothing here yet.",
+      "more": "Load more"
+    },
+    "save": {
+      "title": "Cloud drive",
+      "description": "Final documents of this shipment, saved to your own drive.",
+      "action": "Save to drive",
+      "none": "Nothing saved to a drive yet.",
+      "openIntegrations": "Open integrations",
+      "openApprovals": "Open approvals",
+      "waiting": "Waiting for approval",
+      "waitingToast": "Waiting for approval before anything is saved",
+      "startedToast": "Saving to your drive",
+      "scheduled": "Saving to {provider}",
+      "saved": "Saved to {provider} · synced {when}",
+      "keep": "Keep in sync",
+      "keepHint": "Save new final documents of this shipment automatically.",
+      "keepOn": "Keeping in sync",
+      "keepOff": "Sync turned off",
+      "failed": "{count, plural, one {# document} other {# documents}} could not be saved",
+      "dialogTitle": "Save documents to your drive",
+      "dialogDescription": "Only final documents are saved. Nothing on the drive is changed or deleted.",
+      "drive": "Drive",
+      "where": "They go to {provider}: {folder} / year / shipment reference.",
+      "rootMissing": "Choose the folder for shipments in Integrations first.",
+      "submit": "Save",
+      "approvalNote": "The first save of a shipment needs an approval.",
+      "again": "Save again",
+      "nothingToSave": "No final documents to save yet.",
+      "upToDateToast": "Everything final is already on your drive.",
+      "staleToast": "This changed somewhere else. The tab now shows the current setting.",
+      "notConnected": "This drive is no longer connected. Connect it again in Integrations, then save this shipment again.",
+      "disconnectedNote": "Saved to {provider} · that drive was disconnected"
+    },
+    "picker": {
+      "none": "No drive is connected yet.",
+      "error": "We couldn't load your drives. Try again.",
+      "hint": "Pick one file. Only the file is copied into EximFlow; the drive is not changed."
+    },
+    "continue": "Continue to {name}"
+  },
+  "leadSources": {
+    "title": "Lead sources",
+    "intro": "Connect your website form or a marketplace such as IndiaMART. Each lead arrives as an enquiry marked with its source. Lead details are not verified until a member picks the buyer.",
+    "create": "Add lead source",
+    "showArchived": "Show archived",
+    "tableLabel": "Lead sources",
+    "col": {
+      "name": "Name",
+      "kind": "Source",
+      "status": "Status",
+      "lastLead": "Last lead"
+    },
+    "kind": {
+      "website": "Website",
+      "marketplace": "Marketplace",
+      "other": "Other"
+    },
+    "marketplaceName": "Marketplace · {name}",
+    "state": {
+      "active": "Active",
+      "disabled": "Disabled",
+      "archived": "Archived"
+    },
+    "values": {
+      "never": "No leads yet",
+      "unassigned": "Unassigned"
+    },
+    "empty": {
+      "title": "No lead sources yet",
+      "body": "Add your website form or a marketplace, and its leads will show up as enquiries."
+    },
+    "actions": {
+      "details": "Details",
+      "edit": "Edit",
+      "enable": "Switch on",
+      "disable": "Switch off",
+      "rotate": "Rotate secret",
+      "archive": "Archive"
+    },
+    "form": {
+      "createTitle": "Add a lead source",
+      "editTitle": "Edit lead source",
+      "createBody": "Name the source, choose how it proves a lead is genuine and say which of its fields we should read.",
+      "name": "Name",
+      "namePlaceholder": "Website contact form",
+      "kind": "Type",
+      "marketplace": "Marketplace name",
+      "marketplaceHelp": "A short lowercase code, for example indiamart or alibaba.",
+      "authMode": "How leads are checked",
+      "auth": {
+        "hmac": "Signed (recommended)",
+        "token": "Token in the URL (weaker)"
+      },
+      "authHelp": "A signed source sends a signature made with a secret only you and the source know.",
+      "tokenWarning": "Weaker security: anyone who learns the intake URL can send leads. Use this only when the source cannot sign its requests, and archive the source if the URL leaks.",
+      "preset": "Start from",
+      "presets": {
+        "generic": "Generic form",
+        "indiamart": "IndiaMART"
+      },
+      "presetHelp": "Fills the field mapping below. You can still change every key.",
+      "mapTitle": "Field mapping",
+      "mapHelp": "For each of our fields, type the key the source sends it under. Leave a field empty to ignore it.",
+      "theirKey": "Their key",
+      "keyPlaceholder": "Not mapped",
+      "ownerHelp": "New enquiries from this source are assigned to this person.",
+      "enabled": "Accept leads from this source",
+      "cancel": "Cancel",
+      "save": "Save",
+      "submitCreate": "Add source",
+      "conflict": "Someone changed this source while you were editing. Reload it to see their changes.",
+      "reload": "Reload"
+    },
+    "field": {
+      "contact_name": "Contact name",
+      "company": "Company",
+      "email": "Email",
+      "phone": "Phone",
+      "country": "Country",
+      "message": "Message",
+      "product": "Product",
+      "quantity": "Quantity",
+      "source_ref": "Reference"
+    },
+    "issues": {
+      "name_required": "Enter a name for this source.",
+      "name_long": "Use at most {max} characters.",
+      "marketplace_format": "Use lowercase letters, numbers, dashes and underscores, up to {max} characters.",
+      "map_empty": "Map at least one field.",
+      "key_long": "Keys can be at most {max} characters."
+    },
+    "detail": {
+      "facts": "Facts about this lead source",
+      "intakeUrl": "Intake URL",
+      "intakeHelp": "Your form or marketplace posts each lead to this address.",
+      "copy": "Copy URL",
+      "authMode": "Checked by",
+      "owner": "Default owner",
+      "lastLead": "Last lead",
+      "created": "Added",
+      "mapping": "Field mapping",
+      "ours": "Our field",
+      "theirs": "Their key",
+      "secretNote": "The signing secret is not shown again. Rotate it to get a new one.",
+      "tokenNote": "This source is checked by the token in its URL, so it has no signing secret."
+    },
+    "secret": {
+      "createdTitle": "Lead source added",
+      "rotatedTitle": "New signing secret",
+      "warning": "Copy the secret now. It is shown only once and cannot be recovered; if you lose it, rotate it.",
+      "label": "Signing secret",
+      "urlLabel": "Intake URL",
+      "copy": "Copy",
+      "copyUrl": "Copy URL",
+      "copyFailed": "Could not copy. Select the text and copy it by hand.",
+      "done": "I've saved it",
+      "howTo": "Sign each request: send the header X-EximFlow-Signature with the value sha256= followed by the HMAC-SHA256 of the raw request body, keyed with this secret.",
+      "tokenOnly": "This source is checked by the token in its URL, so there is no signing secret to keep. Keep the URL private."
+    },
+    "rotate": {
+      "title": "Rotate the signing secret?",
+      "body": "A new secret is made and the old one stops working at once. Update it wherever the source signs its requests.",
+      "confirm": "Rotate secret"
+    },
+    "archive": {
+      "title": "Archive this lead source?",
+      "body": "Its intake URL stops answering. Enquiries it already made stay as they are.",
+      "confirm": "Archive"
+    },
+    "toast": {
+      "copied": "Copied",
+      "saved": "Saved",
+      "enabled": "Lead source switched on",
+      "disabled": "Lead source switched off",
+      "archived": "Lead source archived"
+    }
+  },
+  "credits": {
+    "intro": "The AI credits for this workspace: what is left, what was used and how to ask for more.",
+    "earlyAccess": "Free during early access",
+    "amount": "{count, plural, one {{value} credit} other {{value} credits}}",
+    "balance": {
+      "title": "Balance",
+      "left": "{amount} left",
+      "cycle": "of {amount} this month · resets {date}"
+    },
+    "state": {
+      "ok": "Plenty left",
+      "low": "Running low",
+      "exhausted": "Used up: AI is paused until more credits are added. You can keep working by hand.",
+      "exhaustedContinues": "Used up: AI keeps running, but the extra use is not covered. Ask for more credits to cover it.",
+      "notMetered": "Credits aren't switched on for this workspace yet."
+    },
+    "request": {
+      "button": "Request more credits",
+      "waiting": "Request {reference} waiting for review"
+    },
+    "usage": {
+      "title": "Usage this month",
+      "used": "{amount} used",
+      "byFeature": "By feature",
+      "byMeter": "By meter",
+      "share": "{percent} of use",
+      "colMeter": "Meter",
+      "colUsed": "Used",
+      "colCredits": "Credits",
+      "empty": "No AI use yet this month.",
+      "unfunded": "{amount} not covered"
+    },
+    "rates": {
+      "title": "How credits are counted",
+      "body": "Each piece of AI work uses credits at these rates.",
+      "perUnit": {
+        "page": "{amount} per page",
+        "message": "{amount} per message",
+        "draft": "{amount} per draft",
+        "action": "{amount} per action",
+        "question": "{amount} per question",
+        "minute": "{amount} per minute",
+        "record_month": "{amount} per record each month",
+        "call": "{amount} per call",
+        "container_month": "{amount} per container each month"
+      }
+    },
+    "history": {
+      "title": "History",
+      "label": "Credit history",
+      "colDate": "Date",
+      "colWhat": "What",
+      "colChange": "Change",
+      "colBalance": "Balance after",
+      "empty": "No credit changes yet.",
+      "loadMore": "Load more"
+    },
+    "dialog": {
+      "title": "Request more credits",
+      "body": "Tell the EximFlow team what you need the credits for. They review each request and email you.",
+      "reason": "What do you need the credits for?",
+      "send": "Send request",
+      "cancel": "Cancel",
+      "sent": "Request sent. The EximFlow team will review it and email you.",
+      "open": "You already have a request waiting for review.",
+      "notEnabled": "Credits aren't switched on for this workspace yet.",
+      "required": "Tell us what you need the credits for."
     }
   }
 }
