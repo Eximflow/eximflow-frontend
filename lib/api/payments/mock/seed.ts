@@ -4,7 +4,10 @@
  * today, so ageing buckets, countdowns and deadlines stay live.
  */
 import { dayFromNow } from "@/lib/api/core/mock";
+import { commissionAccrualFixtures } from "@/lib/api/commissions/fixtures";
+import { dayKey } from "@/lib/dates";
 import * as D from "../decimal";
+import { INVOICE_NOTE_KIND_LABELS, INVOICE_NOTE_STATUS_LABELS } from "../copy";
 import {
   allocatePayment,
   allocateIrm,
@@ -246,9 +249,75 @@ export function buildMoneySeed(): MoneyState {
       updateIncentive(d11.id, { status: "sanctioned" }, d11a.version);
       createIncentive({ programme_code: "RODTEP", shipment_id: ship(8), currency: "INR", expected_amount: "18400.00" }, at(-65));
 
+      seedCommissionInvoices();
+
       return s;
     }),
   );
+}
+
+/**
+ * The invoices (and the credit note) that the commissions fixtures link to (#539), so "Reversed by credit note
+ * CN-26-0004" opens a real invoice in mock and demo mode. They are issued with a due date a month out, so they sit in
+ * the current bucket and add no overdue amounts.
+ */
+function seedCommissionInvoices(): void {
+  const rows = commissionAccrualFixtures();
+  const seen = new Set<string>();
+  for (const r of rows) {
+    if (r.source_event === "credit_note" || seen.has(r.invoice_id)) continue;
+    seen.add(r.invoice_id);
+    const total = D.roundMoney(r.basis_amount ?? "0", r.currency);
+    const issue = dayKey(r.created_at);
+    const note = rows.find((x) => x.invoice_id === r.invoice_id && x.reversed_by_note_id);
+    const credited = note ? D.roundMoney(D.sub("0", note.amount ?? "0"), r.currency) : "0";
+    db().invoices.push({
+      id: r.invoice_id,
+      ref: r.invoice_number,
+      kind: "commercial",
+      status: "open",
+      customer_id: uid(KIND.customer, r.currency === "EUR" ? 7 : 6),
+      sales_order_id: null,
+      shipment_id: null,
+      currency: r.currency,
+      total,
+      credited,
+      debited: "0",
+      settled: "0",
+      issue_date: issue,
+      due_date: day(30),
+      payment_terms_days: 30,
+      buyer_reference: r.order_ref,
+      pi_number: null,
+      notes: null,
+      finalized_at: r.created_at,
+      cancel_reason: null,
+      settled_on: null,
+      expected_payment_date: null,
+      created_at: r.created_at,
+      version: 1,
+    });
+    if (note?.reversed_by_note_id) {
+      db().notes.push({
+        id: note.reversed_by_note_id,
+        invoice_id: r.invoice_id,
+        kind: "credit",
+        kind_label: INVOICE_NOTE_KIND_LABELS.credit,
+        ref: note.reversed_by_note_number ?? "CN-26-0004",
+        status: "issued",
+        status_label: INVOICE_NOTE_STATUS_LABELS.issued,
+        note_date: dayKey(note.created_at),
+        currency: r.currency,
+        amount: credited,
+        tax_amount: null,
+        reason: "Quality claim: short shipment",
+        cancel_reason: null,
+        cancelled_at: null,
+        created_at: note.created_at,
+        version: 1,
+      });
+    }
+  }
 }
 
 setMoneySeeder(buildMoneySeed);
