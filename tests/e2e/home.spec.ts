@@ -40,6 +40,29 @@ async function noHorizontalScroll(page: Page) {
 /* ------------------------------------------------------------------ HOM-01 / HOM-02 */
 
 test.describe("operations home", () => {
+  // #425: the per-PR guard for the home layout shift (Lighthouse's desktop size, budget 0.1).
+  test("the home layout does not shift while the tiles load (CLS < 0.1 at 1350x940)", async ({ page }) => {
+    test.skip(isPhone(page), "the budget is measured at the desktop size");
+    await page.setViewportSize({ width: 1350, height: 940 });
+    await page.addInitScript(() => {
+      const w = window as unknown as { __cls: number };
+      w.__cls = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!e.hadRecentInput) w.__cls += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "At risk" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Recent activity" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My tasks due" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Getting started" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /EXP-0409/ }).first()).toBeVisible();
+    await page.waitForTimeout(1500);
+    const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+    console.log(`HOME_LAYOUT_SHIFT ${cls}`);
+    expect(cls).toBeLessThan(0.1);
+  });
+
   test("tiles render, the cut-off ticks and every tile is a door", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1, name: "Operations" })).toBeAttached();

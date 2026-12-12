@@ -16,6 +16,7 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { GettingStartedPanel } from "@/components/onboarding/getting-started-panel";
+import { useOnboarding } from "@/lib/api/onboarding/hooks";
 import { ButtonLink, EmptyState, ErrorState, MoneyText, Ring, Tooltip, useToast } from "@/components/ui";
 import { TrackLanes } from "@/components/ui/display";
 import { AiMark } from "@/components/ai";
@@ -47,7 +48,9 @@ export function HomeScreen() {
   useHomeAttention();
   const ai = useAiEnabled();
   const me = useMe();
-  const s = summary.data;
+  // The getting-started panel and the tiles commit in one frame (#425): hold the tiles until the checklist query has answered too.
+  const onboarding = useOnboarding();
+  const s = onboarding.isPending ? undefined : summary.data;
   const firstName = (me.data?.full_name ?? "").split(/\s+/)[0];
   const tz = (getLocaleContext().workspaceTimeZone ?? getLocaleContext().timeZone);
 
@@ -85,7 +88,7 @@ export function HomeScreen() {
               {firstName ? t("greeting", { greeting: greeting(new Date(), tz), name: firstName }) : greeting(new Date(), tz)}
             </p>
           </div>
-          {s && <DecisionsStrip s={s} aiOn={ai.enabled} />}
+          {s ? <DecisionsStrip s={s} aiOn={ai.enabled} /> : <div className="h-[52px] w-[min(560px,100%)] max-shell:hidden" aria-hidden="true" />}
         </div>
 
         {/* #29 ONB-08 */}
@@ -107,13 +110,13 @@ export function HomeScreen() {
               ) : (
                 <>
                   <TileSkeleton className={HOME_TILE_MIN_H.hero} />
-                  <TileSkeleton className={HOME_TILE_MIN_H.hero} />
-                  <TileSkeleton className={cn(HOME_TILE_MIN_H.hero, "md:col-span-2 wide:col-span-1")} />
+                  <TileSkeleton className={cn(HOME_TILE_MIN_H.hero, "max-md:order-4")} />
+                  <TileSkeleton className={cn(HOME_TILE_MIN_H.hero, "max-md:order-5 md:col-span-2 wide:col-span-1")} />
                 </>
               )}
             </div>
             <div className="grid grid-cols-1 gap-3.5 max-md:contents wide:grid-cols-3">
-              {s ? <AtRiskTile s={s} className="max-md:order-2 wide:col-span-2" /> : <TileSkeleton className={cn(HOME_TILE_MIN_H.risk, "wide:col-span-2")} lines={5} />}
+              {s ? <AtRiskTile s={s} className="max-md:order-2 wide:col-span-2" /> : <TileSkeleton className={cn(HOME_TILE_MIN_H.risk, "max-md:order-2 wide:col-span-2")} lines={5} />}
               <TasksDueTile className="max-md:order-3" />
             </div>
             <div className="grid grid-cols-1 gap-3.5 max-md:order-6 md:grid-cols-2 wide:grid-cols-3">
@@ -187,7 +190,7 @@ function CutoffTile({ s }: { s: OperationsSummary }) {
   const next = nextCutoff(s.next_cutoffs, now);
   const rest = cutoffViews(s.next_cutoffs, now)
     .filter((c) => !c.passed && c !== next && !(next && c.at === next.at && c.ref === next.ref && c.kind === next.kind))
-    .slice(0, 3);
+    .slice(0, 2);
   return (
     <Tile title={t("cutoff.title")} aria-label={t("cutoff.title")} delay={1} className={HOME_TILE_MIN_H.hero} aside={next && next.tone === "block" ? <span className="size-2 animate-live rounded-full bg-block" aria-hidden="true" /> : null}>
       {next ? (
@@ -336,7 +339,7 @@ function MoneyTile({ s, className }: { s: OperationsSummary; className?: string 
 
 function AtRiskTile({ s, className }: { s: OperationsSummary; className?: string }) {
   const t = useT("home");
-  const rows = sortAtRisk(s.at_risk.shipments);
+  const rows = sortAtRisk(s.at_risk.shipments).slice(0, 4); // the badge and "See all" cover the rest (#425)
   return (
     <Tile
       title={t("atRisk.title")}
@@ -394,7 +397,7 @@ function TasksDueTile({ className }: { className?: string }) {
   const list = useTasks(q);
   const toggle = useToggleTaskDone();
   const groups = useMemo(() => groupByDue(list.items, now, tz).filter((g) => g.key === "overdue" || g.key === "today" || g.key === "tomorrow"), [list.items, now, tz]);
-  const shown = groups.flatMap((g) => g.tasks).slice(0, 6);
+  const shown = groups.flatMap((g) => g.tasks).slice(0, 4); // capped to fit the tile reserve (#425)
   const total = groups.reduce((n, g) => n + g.tasks.length, 0);
 
   const complete = (task: (typeof shown)[number]) => {

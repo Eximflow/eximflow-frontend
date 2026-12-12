@@ -324,8 +324,9 @@ jobs:
 
   # Performance budgets (#137): per-route JavaScript against perf/budgets.json (scripts/check-bundle.mjs, deterministic,
   # blocking), then Lighthouse CI on five key screens (lighthouserc.json) on full runs. Reuses the e2e build artifact
-  # when e2e-build ran (same env), and builds itself otherwise. The Lighthouse step is blocking (#425 fixed the
-  # dashboard layout shift).
+  # when e2e-build ran (same env), and builds itself otherwise. The Lighthouse step is blocking since #425, for the
+  # home route's layout shift only (other routes warn: #599); lighthouserc.json has the matrix. The per-PR guard is the
+  # layout-shift check in tests/e2e/home.spec.ts. CLS medians are in the #425 PR.
   perf:
     needs: [changes, check, e2e-build]
     if: ${{ !cancelled() && needs.changes.outputs.mode != 'none' && needs.check.result == 'success' && contains(fromJSON('["success","skipped"]'), needs.e2e-build.result) }}
