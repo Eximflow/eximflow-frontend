@@ -1846,5 +1846,70 @@
       "title": "No se pudo comprobar qué documentos están desactualizados",
       "body": "Inténtalo de nuevo en un momento."
     }
+  },
+  "fromSample": {
+    "button": "Crear a partir de una muestra",
+    "manual": "Copia una plantilla estándar y edítala en el diseñador.",
+    "title": "Crear una plantilla a partir de una muestra",
+    "description": "Sube un documento con tu formato o el de tu comprador. EximFlow redacta una plantilla a partir de él y la deja desactivada hasta que la actives.",
+    "dropTitle": "Suelta una muestra aquí o elige un archivo",
+    "dropHint": "Un PDF, una foto o un escaneo, un archivo de Word (.docx) o de Excel (.xlsx), de hasta 25 MB.",
+    "language": "Idioma de la plantilla",
+    "name": "Nombre (opcional)",
+    "namePlaceholder": "Por ejemplo, factura del comprador",
+    "start": "Crear plantilla",
+    "tryAgain": "Reintentar",
+    "chooseAnother": "Elegir otro archivo",
+    "progress": "Progreso",
+    "steps": {
+      "uploading": "Subiendo",
+      "preparing": "Preparando las páginas",
+      "drafting": "Redactando a partir de tu muestra"
+    },
+    "errors": {
+      "sample_format_unsupported": "Este tipo de archivo no se puede usar. Sube un PDF, una foto o un escaneo, un archivo de Word (.docx) o de Excel (.xlsx).",
+      "sample_too_long": "Usa una muestra de 10 páginas o menos.",
+      "document_not_ready": "El archivo aún se está preparando. Inténtalo de nuevo en un momento.",
+      "draft_failed": "No pudimos redactar una plantilla a partir de esta muestra. Prueba con una copia más nítida o empieza desde una plantilla estándar.",
+      "draft_deferred": "La redacción no está disponible ahora. No se guardó nada; inténtalo de nuevo en unos minutos.",
+      "not_found": "El archivo subido ya no está disponible. Súbelo de nuevo.",
+      "render_failed": "No se pudo abrir este archivo. Prueba con otra copia."
+    },
+    "panel": {
+      "title": "Valores que no pudimos ubicar",
+      "count": "{count, plural, one {# valor por asignar} other {# valores por asignar}}",
+      "empty": "Todos los valores de tu muestra encontraron un campo",
+      "loadError": "La lista de valores que no pudimos ubicar no está disponible. Aún puedes editar la plantilla.",
+      "page": "Página {page}",
+      "cell": "Celda {cell}",
+      "reasons": {
+        "no_field": "Ningún campo coincide",
+        "key_not_allowed": "Campo no permitido en ese bloque",
+        "text_too_long": "Demasiado largo para una etiqueta"
+      },
+      "add": "Añadir como campo",
+      "leaveOut": "Dejar fuera",
+      "hidden": "Oculto por ahora",
+      "showAgain": "Mostrar de nuevo",
+      "block": "Bloque",
+      "field": "Campo",
+      "confirm": "Añadir",
+      "cancel": "Cancelar",
+      "added": "Añadido a {block}",
+      "noKeys": "Ningún otro campo encaja en este bloque",
+      "hint": "Los valores ocultos vuelven al recargar. Nada de esto se guarda hasta que guardes la plantilla."
+    },
+    "banner": {
+      "title": "Redactada a partir de tu muestra · Desactivada",
+      "body": "Revísala, asigna lo que falta y luego actívala. No se publica nada hasta que lo hagas."
+    },
+    "publish": {
+      "turnOn": "Activar",
+      "makeDefault": "Hacerla la predeterminada para {language}",
+      "saveVariant": "Guardar como variante de comprador",
+      "saveFirst": "Guarda primero tus cambios",
+      "turnedOn": "{name} está activada",
+      "conflict": "Otra persona lo cambió — recarga"
+    }
   }
 }

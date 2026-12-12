@@ -1801,5 +1801,70 @@
       "title": "Impossibile verificare quali documenti non sono aggiornati",
       "body": "Riprovi tra un momento."
     }
+  },
+  "fromSample": {
+    "button": "Crea da un esempio",
+    "manual": "Copi un modello standard e lo modifichi nel designer.",
+    "title": "Crea un modello da un esempio",
+    "description": "Carichi un documento nel Suo formato o in quello del Suo acquirente. EximFlow ne ricava una bozza di modello e la lascia disattivata finché non la attiva.",
+    "dropTitle": "Trascini qui un esempio oppure scelga un file",
+    "dropHint": "Un PDF, una foto o una scansione, un file Word (.docx) o Excel (.xlsx), fino a 25 MB.",
+    "language": "Lingua del modello",
+    "name": "Nome (facoltativo)",
+    "namePlaceholder": "Ad esempio, fattura dell'acquirente",
+    "start": "Crea modello",
+    "tryAgain": "Riprova",
+    "chooseAnother": "Scegli un altro file",
+    "progress": "Avanzamento",
+    "steps": {
+      "uploading": "Caricamento",
+      "preparing": "Preparazione delle pagine",
+      "drafting": "Bozza dal Suo esempio"
+    },
+    "errors": {
+      "sample_format_unsupported": "Questo tipo di file non può essere usato. Carichi un PDF, una foto o una scansione, un file Word (.docx) o Excel (.xlsx).",
+      "sample_too_long": "Usi un esempio di 10 pagine al massimo.",
+      "document_not_ready": "Il file è ancora in preparazione. Riprovi tra un momento.",
+      "draft_failed": "Non siamo riusciti a ricavare un modello da questo esempio. Provi con una copia più nitida o parta da un modello standard.",
+      "draft_deferred": "La bozza non è disponibile al momento. Non è stato salvato nulla; riprovi tra qualche minuto.",
+      "not_found": "Il file caricato non è più disponibile. Lo carichi di nuovo.",
+      "render_failed": "Non è stato possibile aprire questo file. Provi con un'altra copia."
+    },
+    "panel": {
+      "title": "Valori che non siamo riusciti a collocare",
+      "count": "{count, plural, one {# valore da associare} other {# valori da associare}}",
+      "empty": "Ogni valore del Suo esempio ha trovato un campo",
+      "loadError": "L'elenco dei valori non collocati non è disponibile. Può comunque modificare il modello.",
+      "page": "Pagina {page}",
+      "cell": "Cella {cell}",
+      "reasons": {
+        "no_field": "Nessun campo corrispondente",
+        "key_not_allowed": "Campo non consentito in quel blocco",
+        "text_too_long": "Troppo lungo per un'etichetta"
+      },
+      "add": "Aggiungi come campo",
+      "leaveOut": "Lascia fuori",
+      "hidden": "Nascosto per ora",
+      "showAgain": "Mostra di nuovo",
+      "block": "Blocco",
+      "field": "Campo",
+      "confirm": "Aggiungi",
+      "cancel": "Annulla",
+      "added": "Aggiunto a {block}",
+      "noKeys": "Nessun altro campo si adatta a questo blocco",
+      "hint": "I valori nascosti tornano quando ricarica. Nulla qui è salvato finché non salva il modello."
+    },
+    "banner": {
+      "title": "Bozza dal Suo esempio · Disattivato",
+      "body": "La controlli, associ ciò che resta e poi la attivi. Non viene pubblicato nulla finché non lo fa."
+    },
+    "publish": {
+      "turnOn": "Attiva",
+      "makeDefault": "Imposta come predefinito per {language}",
+      "saveVariant": "Salva come variante acquirente",
+      "saveFirst": "Salvi prima le modifiche",
+      "turnedOn": "{name} è attivo",
+      "conflict": "Modificato da qualcun altro — ricarichi"
+    }
   }
 }

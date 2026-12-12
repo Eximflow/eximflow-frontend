@@ -1846,5 +1846,70 @@
       "title": "Não foi possível verificar quais documentos estão desatualizados",
       "body": "Tente de novo em instantes."
     }
+  },
+  "fromSample": {
+    "button": "Criar a partir de um exemplo",
+    "manual": "Copie um modelo padrão e edite no editor de layout.",
+    "title": "Criar um modelo a partir de um exemplo",
+    "description": "Envie um documento no seu formato ou no do seu comprador. O EximFlow cria um rascunho de modelo a partir dele e o deixa desligado até você ligar.",
+    "dropTitle": "Solte um exemplo aqui ou escolha um arquivo",
+    "dropHint": "Um PDF, uma foto ou digitalização, um arquivo do Word ou do Excel, de até 25 MB.",
+    "language": "Idioma do modelo",
+    "name": "Nome (opcional)",
+    "namePlaceholder": "Por exemplo, fatura do comprador",
+    "start": "Criar modelo",
+    "tryAgain": "Tentar de novo",
+    "chooseAnother": "Escolher outro arquivo",
+    "progress": "Andamento",
+    "steps": {
+      "uploading": "Enviando",
+      "preparing": "Preparando as páginas",
+      "drafting": "Montando o rascunho a partir do seu exemplo"
+    },
+    "errors": {
+      "sample_format_unsupported": "Este tipo de arquivo não pode ser usado. Envie um PDF, uma foto ou digitalização, um arquivo do Word ou do Excel.",
+      "sample_too_long": "Use um exemplo de até 10 páginas.",
+      "document_not_ready": "O arquivo ainda está sendo preparado. Tente de novo em instantes.",
+      "draft_failed": "Não foi possível montar um modelo a partir deste exemplo. Tente uma cópia mais nítida ou comece por um modelo padrão.",
+      "draft_deferred": "O rascunho não está disponível agora. Nada foi salvo; tente de novo em alguns minutos.",
+      "not_found": "O arquivo enviado não está mais disponível. Envie-o de novo.",
+      "render_failed": "Não foi possível abrir este arquivo. Tente outra cópia."
+    },
+    "panel": {
+      "title": "Valores que não conseguimos encaixar",
+      "count": "{count, plural, one {# valor para associar} other {# valores para associar}}",
+      "empty": "Todos os valores do seu exemplo encontraram um campo",
+      "loadError": "A lista de valores não encaixados não está disponível. Você ainda pode editar o modelo.",
+      "page": "Página {page}",
+      "cell": "Célula {cell}",
+      "reasons": {
+        "no_field": "Nenhum campo correspondente",
+        "key_not_allowed": "Campo não permitido nesse bloco",
+        "text_too_long": "Longo demais para um rótulo"
+      },
+      "add": "Adicionar como campo",
+      "leaveOut": "Deixar de fora",
+      "hidden": "Oculto por enquanto",
+      "showAgain": "Mostrar de novo",
+      "block": "Bloco",
+      "field": "Campo",
+      "confirm": "Adicionar",
+      "cancel": "Cancelar",
+      "added": "Adicionado a {block}",
+      "noKeys": "Nenhum outro campo cabe neste bloco",
+      "hint": "Os valores ocultos voltam ao recarregar. Nada aqui é salvo até você salvar o modelo."
+    },
+    "banner": {
+      "title": "Rascunho do seu exemplo · Desligado",
+      "body": "Confira, associe o que sobrou e depois ligue. Nada é publicado até você ligar."
+    },
+    "publish": {
+      "turnOn": "Ligar",
+      "makeDefault": "Tornar o padrão para {language}",
+      "saveVariant": "Salvar como variante de comprador",
+      "saveFirst": "Salve suas alterações primeiro",
+      "turnedOn": "{name} está ligado",
+      "conflict": "Alterado por outra pessoa — recarregue"
+    }
   }
 }

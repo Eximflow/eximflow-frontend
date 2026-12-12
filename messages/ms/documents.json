@@ -1846,5 +1846,70 @@
       "title": "Tidak dapat menyemak dokumen mana yang tidak terkini",
       "body": "Cuba lagi sebentar nanti."
     }
+  },
+  "fromSample": {
+    "button": "Cipta daripada contoh",
+    "manual": "Salin templat standard dan edit dalam pereka.",
+    "title": "Cipta templat daripada contoh",
+    "description": "Muat naik satu dokumen dalam format anda atau format pembeli anda. EximFlow menyediakan draf templat daripadanya dan membiarkannya dimatikan sehingga anda menghidupkannya.",
+    "dropTitle": "Lepaskan contoh di sini atau pilih fail",
+    "dropHint": "Fail PDF, foto atau imbasan, fail Word atau Excel, sehingga 25 MB.",
+    "language": "Bahasa templat",
+    "name": "Nama (pilihan)",
+    "namePlaceholder": "Contohnya, invois pembeli",
+    "start": "Cipta templat",
+    "tryAgain": "Cuba lagi",
+    "chooseAnother": "Pilih fail lain",
+    "progress": "Kemajuan",
+    "steps": {
+      "uploading": "Memuat naik",
+      "preparing": "Menyediakan halaman",
+      "drafting": "Menyediakan draf daripada contoh anda"
+    },
+    "errors": {
+      "sample_format_unsupported": "Jenis fail ini tidak boleh digunakan. Muat naik fail PDF, foto atau imbasan, fail Word atau fail Excel.",
+      "sample_too_long": "Gunakan contoh yang tidak melebihi 10 halaman.",
+      "document_not_ready": "Fail masih disediakan. Cuba lagi sebentar lagi.",
+      "draft_failed": "Kami tidak dapat menyediakan templat daripada contoh ini. Cuba salinan yang lebih jelas, atau mulakan daripada templat standard.",
+      "draft_deferred": "Penyediaan draf tidak tersedia sekarang. Tiada apa-apa disimpan; cuba lagi dalam beberapa minit.",
+      "not_found": "Fail yang dimuat naik tidak lagi tersedia. Muat naik semula.",
+      "render_failed": "Fail ini tidak dapat dibuka. Cuba salinan lain."
+    },
+    "panel": {
+      "title": "Nilai yang tidak dapat kami letakkan",
+      "count": "{count, plural, one {# nilai untuk dipetakan} other {# nilai untuk dipetakan}}",
+      "empty": "Setiap nilai dalam contoh anda menemui medannya",
+      "loadError": "Senarai nilai yang tidak dapat diletakkan tidak tersedia. Anda masih boleh mengedit templat.",
+      "page": "Halaman {page}",
+      "cell": "Sel {cell}",
+      "reasons": {
+        "no_field": "Tiada medan yang sepadan",
+        "key_not_allowed": "Medan tidak dibenarkan dalam blok itu",
+        "text_too_long": "Terlalu panjang untuk label"
+      },
+      "add": "Tambah sebagai medan",
+      "leaveOut": "Tinggalkan",
+      "hidden": "Disembunyikan buat sementara",
+      "showAgain": "Tunjuk semula",
+      "block": "Blok",
+      "field": "Medan",
+      "confirm": "Tambah",
+      "cancel": "Batal",
+      "added": "Ditambah ke {block}",
+      "noKeys": "Tiada medan lain yang sesuai dengan blok ini",
+      "hint": "Nilai yang disembunyikan kembali apabila anda memuat semula. Tiada apa-apa di sini disimpan sehingga anda menyimpan templat."
+    },
+    "banner": {
+      "title": "Draf daripada contoh anda · Mati",
+      "body": "Semak, petakan yang tinggal, kemudian hidupkan. Tiada apa-apa diterbitkan sehingga anda menghidupkannya."
+    },
+    "publish": {
+      "turnOn": "Hidupkan",
+      "makeDefault": "Jadikan lalai untuk {language}",
+      "saveVariant": "Simpan sebagai varian pembeli",
+      "saveFirst": "Simpan perubahan anda dahulu",
+      "turnedOn": "{name} dihidupkan",
+      "conflict": "Diubah oleh orang lain — muat semula"
+    }
   }
 }
