@@ -17,7 +17,6 @@ import { apiErrorFrom } from "@/lib/api/core/errors";
 import type { FormValues } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { ErrorPanel, FormSkeleton, StatusText } from "@/components/patterns";
-import { useToast } from "@/components/ui/toast";
 import { timeZoneOptions } from "@/components/ui/date-input";
 import { IconLock } from "@/components/ui/icons";
 import { groupSections, visibleSections, type SettingsSection } from "./sections";
@@ -51,25 +50,7 @@ export function useLabel(ns: "settings" | "onboarding" | "data" = "settings") {
   );
 }
 
-/** Run a write with the standard toasts: success text, or the error in plain words. Rejects again for forms. */
-export function useRun() {
-  const toast = useToast();
-  const errorText = useErrorText();
-  return useCallback(
-    async <R,>(fn: () => Promise<R>, opts: { success?: string; rethrow?: boolean } = {}): Promise<R | undefined> => {
-      try {
-        const r = await fn();
-        if (opts.success) toast(opts.success, { tone: "ok" });
-        return r;
-      } catch (err) {
-        if (opts.rethrow) throw err;
-        toast(errorText(err), { tone: "block" });
-        return undefined;
-      }
-    },
-    [toast, errorText],
-  );
-}
+export { useRun } from "./use-run";
 
 export function useHas() {
   const { permissions } = usePermissions();
