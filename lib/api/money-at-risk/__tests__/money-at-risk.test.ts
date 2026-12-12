@@ -76,7 +76,7 @@ describe("money at risk: mock", () => {
     const fromHttp = await moneyAtRiskApi.list();
     expect(fromHttp).toEqual(fromMock);
 
-    // All nine kinds, in the server's order, each with an item; the items are in the server's order (base amount, largest first).
+    // All ten kinds, in the server's order, each with an item; the items are in the server's order (base amount, largest first).
     expect(fromMock.kinds.map((k) => k.kind)).toEqual([...MONEY_AT_RISK_KINDS]);
     expect(new Set(fromMock.items.map((i) => i.kind)).size).toBe(10);
     const bases = fromMock.items.map((i) => (i.base_amount === null ? -1 : Number(i.base_amount)));
@@ -85,7 +85,9 @@ describe("money at risk: mock", () => {
     expect(fromMock.base_currency).toBe("INR");
     expect(new Set(fromMock.items.map((i) => i.currency))).toEqual(new Set(["INR", "USD", "AED", "EUR"]));
     expect(fromMock.items.filter((i) => i.base_amount === null).map((i) => i.currency)).toEqual(["EUR", "AED"]);
-    expect(fromMock.missing_rates).toEqual(["AED"]);
+    expect(fromMock.missing_rates).toEqual(["AED", "EUR"]); // every line counts here, caution lines too (the server's top-level missing_rates)
+    // No-base lines: the original amount, largest first (EUR 6,500 before AED 3,400), like the backend's order_key.
+    expect(fromMock.items.filter((i) => i.base_amount === null).map((i) => Number(i.amount))).toEqual([6500, 3400]);
     expect(fromMock.total.base).toBeNull();
     // Per-currency totals are the sum of that currency's items, never mixed.
     const usd = fromMock.items.filter((i) => i.currency === "USD" && i.kind !== "proceeds_caution_risk").reduce((s, i) => s + Number(i.amount), 0); // BE #998: the caution kind is not in the grand total
@@ -165,6 +167,9 @@ describe("money at risk: the caution kind (BE #998, #1058)", () => {
     setMockActor({ role: "finance" });
     const d = await moneyAtRiskApi.list({ kinds: ["proceeds_caution_risk"] });
     expect(d.items).toHaveLength(2);
+    expect(d.missing_rates).toEqual(["EUR"]);
+    expect(d.total.missing_rates).toEqual([]);
+    expect(d.items.every((i) => i.subject.id === "00000000-0000-4000-8061-000000000003" && i.subject.ref === "4410560")).toBe(true);
     expect(d.total.amounts).toEqual([]);
     expect(MONEY_AT_RISK_KINDS.at(-1)).toBe("proceeds_caution_risk");
     expect(countdownHref("abc")).toBe("/payments/realisation/countdown?declaration_id=abc");

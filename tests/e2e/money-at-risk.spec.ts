@@ -76,9 +76,12 @@ test.describe("money at risk", () => {
     await expect(page.locator('[data-risk-row$=":USD"]')).toHaveCount(1);
     await expect(page.locator('[data-risk-row$=":EUR"]')).toHaveCount(1);
     const link = page.locator('[data-risk-row$=":USD"]').getByRole("link", { name: "Open the countdown", exact: true });
-    await expect(link).toHaveAttribute("href", /\/payments\/realisation\/countdown\?declaration_id=d1000000-0000-4000-8000-000000000010$/);
+    await expect(link).toHaveAttribute("href", /\/payments\/realisation\/countdown\?declaration_id=00000000-0000-4000-8061-000000000003$/);
     await link.click();
     await expect(page).toHaveURL(/\/payments\/realisation\/countdown\?declaration_id=/);
+    const drawer = page.getByRole("dialog").filter({ has: page.getByRole("region", { name: "Chain", exact: true }) });
+    await expect(drawer).toBeVisible();
+    await expect(drawer).toContainText("4410560");
   });
 
   test("Check again shows progress, then Checked again, and refreshes Last checked", async ({ page }) => {
@@ -113,6 +116,8 @@ test.describe("money at risk", () => {
     }
     const link = await page.locator("[data-risk-row]").first().getByRole("link").first().boundingBox();
     expect(link!.height).toBeGreaterThanOrEqual(44);
+    const countdown = await page.locator("[data-countdown-link]").first().boundingBox();
+    expect(countdown!.height).toBeGreaterThanOrEqual(44);
     await page.goto("/dashboards/owner");
     await expect(page.locator('[data-block="money-at-risk"]')).toBeVisible();
     await noHorizontalScroll(page);

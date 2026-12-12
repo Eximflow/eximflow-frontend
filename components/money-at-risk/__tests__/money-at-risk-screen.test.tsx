@@ -71,7 +71,7 @@ describe("MoneyAtRiskScreen", () => {
     expect(totals.querySelector("[data-count]")!.textContent).toBe("9 items");
     // Rates used footer and the missing rate.
     expect(screen.getByText(/USD 84\.100000 \(as of/)).toBeInTheDocument();
-    expect(screen.getByRole("note").textContent).toBe("No listed rate for AED: those amounts are not converted.");
+    expect(screen.getByRole("note").textContent).toBe("No listed rate for AED, EUR: those amounts are not converted.");
     // Ten kind chips plus "All", each with its count and total from the server.
     const tabs = document.querySelector("[data-kind-tabs]") as HTMLElement;
     expect(within(tabs).getAllByRole("button")).toHaveLength(11);
@@ -105,6 +105,16 @@ describe("MoneyAtRiskScreen", () => {
     const totals = document.querySelector('[data-block="totals"]') as HTMLElement;
     expect(within(totals).getByText("USD 52,400.00")).toBeInTheDocument();
     expect(within(totals).queryByText(/EUR/)).toBeNull();
+  });
+
+  it("ac2_caution_only: with only the caution kind picked the total says already counted above, never nothing at risk or 0 items", async () => {
+    nav.params = new URLSearchParams("kind=proceeds_caution_risk");
+    renderWithProviders(<MoneyAtRiskScreen />);
+    await waitFor(() => expect(rows()).toHaveLength(2));
+    const totals = document.querySelector('[data-block="totals"]') as HTMLElement;
+    expect(totals.querySelector("[data-counted-above]")!.textContent).toBe("Already counted above");
+    expect(within(totals).queryByText("Nothing at risk right now")).toBeNull();
+    expect(totals.querySelector("[data-count]")!.textContent).toBe("2 items");
   });
 
   it("ac2_kind_filter", async () => {
@@ -179,7 +189,7 @@ describe("MoneyAtRiskScreen", () => {
       return { ...d, truncated: true, kinds: d.kinds.map((x, i) => (i === 0 ? { ...x, count: 132 } : x)) };
     };
     renderWithProviders(<MoneyAtRiskScreen />);
-    expect(await screen.findByText("Showing the 11 largest of 140 items")).toBeInTheDocument();
+    expect(await screen.findByText("Showing the 11 largest of 142 items")).toBeInTheDocument();
     expect(document.querySelector("[data-count]")!.textContent).toBe("140 items");
   });
 

@@ -1,6 +1,6 @@
 /**
  * Synthetic money at risk for Meridian (mock mode and tests): INR base, items in INR, USD and one in AED with no
- * listed rate (so "Not converted" shows), one per kind (all nine) and two caution lines for one bill (USD and EUR, BE #1058). Dates are relative to the workspace day (`dayKey`)
+ * listed rate (so "Not converted" shows), one per kind (all nine, plus the caution kind) and two caution lines for one bill (USD and EUR, BE #1058). Dates are relative to the workspace day (`dayKey`)
  * so countdowns stay live. Rate arithmetic happens here, in the fixture, the way the server does it; the screen
  * never adds money.
  */
@@ -45,7 +45,15 @@ const ACTION_LABELS: Record<SuggestedActionCode, string> = {
   chase_buyer_before_limit: "Chase the buyer before the limit", // BE #998
 };
 
-type Seed = { n: number; keySuffix?: string; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
+type Seed = { n: number; keySuffix?: string; subjectId?: string; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
+
+const CAUTION_BILL_ID = "00000000-0000-4000-8061-000000000003"; // lib/api/proceeds/mock.ts cdId(61, 3): Veldhuis Pharma B.V.
+const CAUTION_RULE = "further exports only against full advance payment or an irrevocable letter of credit";
+/** The backend's `proceeds_caution_risk` sentence: {amount} from {customer} ... from {date} ({when}) the limit applies: {rule}. */
+function cautionText(amount: string, days: number): string {
+  const date = new Date(`${day(days)}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return `${amount} from Veldhuis Pharma B.V. is still not realised; from ${date} (in ${days} days) the regulator's limit applies: ${CAUTION_RULE}. Chase the buyer before then.`;
+}
 
 const SEEDS: Seed[] = [
   { n: 1, kind: "incentive_unclaimed", currency: "INR", amount: 168500, due: 12, subject: ["shipping_bill", "SB-4821907", "/customs/shipping-bills"], code: "file_claim", text: "RoDTEP of INR 1,68,500.00 on shipping bill SB-4821907 is not claimed yet; the claim window closes soon.", seen: -20 },
@@ -57,9 +65,9 @@ const SEEDS: Seed[] = [
   { n: 7, kind: "lc_presentation_closing", currency: "USD", amount: 1400, due: 4, subject: ["letter_of_credit", "LC-2026-019", "/letters-of-credit"], code: "present_documents", text: "Documents under LC-2026-019 (USD 1,400.00) must be presented within 4 days.", seen: -2 },
   { n: 8, kind: "refund_held", currency: "INR", amount: 91000, due: null, subject: ["refund", "RFD-0007", "/payments/incentives"], code: "follow_up_refund", text: "An IGST refund of INR 91,000.00 has been held since filing.", seen: -52 },
   { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.00 more than the agreed tariff.", seen: -8 },
-  // --- BE #998/#1058: one caution line per bill and currency; the key ends in ":<CURRENCY>". Same bill, so same subject id.
-  { n: 10, keySuffix: "USD", kind: "proceeds_caution_risk", currency: "USD", amount: 5000, due: 21, subject: ["customs_declaration", "SB-4822110", countdownHref(id(10))], code: "chase_buyer_before_limit", text: "USD 5,000.00 from Northwind Trading GmbH is still not realised; from the limit date the regulator's limit applies. Chase the buyer before then.", seen: -5 },
-  { n: 10, keySuffix: "EUR", kind: "proceeds_caution_risk", currency: "EUR", amount: 2000, due: 21, subject: ["customs_declaration", "SB-4822110", countdownHref(id(10))], code: "chase_buyer_before_limit", text: "EUR 2,000.00 from Northwind Trading GmbH is still not realised; from the limit date the regulator's limit applies. Chase the buyer before then.", seen: -5 },
+  // --- BE #998/#1058: one caution line per bill and currency; the key ends in ":<CURRENCY>". The bill is one the proceeds mock serves (shipping bill 4410560, declaration cdId(61,3)), so the countdown link opens its drawer.
+  { n: 10, keySuffix: "USD", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "USD", amount: 8000, due: 9, subject: ["customs_declaration", "4410560", countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("USD 8,000.00", 9), seen: -5 },
+  { n: 10, keySuffix: "EUR", subjectId: CAUTION_BILL_ID, kind: "proceeds_caution_risk", currency: "EUR", amount: 6500, due: 9, subject: ["customs_declaration", "4410560", countdownHref(CAUTION_BILL_ID)], code: "chase_buyer_before_limit", text: cautionText("EUR 6,500.00", 9), seen: -5 },
 ];
 
 /** The backend's grand-total rule: the caution kind's money is listed under proceeds deadline too, so it is never added. */
@@ -85,7 +93,7 @@ const baseOf = (currency: string, amount: number): number | null => (currency ==
 function line(s: Seed): MoneyAtRiskLine {
   const base = baseOf(s.currency, s.amount);
   return {
-    key: `${s.kind}:${s.subject[0]}:${id(s.n)}${s.keySuffix ? `:${s.keySuffix}` : ""}`,
+    key: `${s.kind}:${s.subject[0]}:${s.subjectId ?? id(s.n)}${s.keySuffix ? `:${s.keySuffix}` : ""}`,
     kind: s.kind,
     kind_label: KIND_LABELS[s.kind],
     currency: s.currency,
@@ -93,7 +101,7 @@ function line(s: Seed): MoneyAtRiskLine {
     base_amount: base === null ? null : dec(base),
     due_on: s.due === null ? null : day(s.due),
     days_left: s.due,
-    subject: { type: s.subject[0], id: id(s.n), ref: s.subject[1], href: s.subject[2] },
+    subject: { type: s.subject[0], id: s.subjectId ?? id(s.n), ref: s.subject[1], href: s.subject[2] },
     explanation: s.text,
     suggested_action: { code: s.code, label: ACTION_LABELS[s.code] },
     first_seen_on: day(s.seen),
@@ -109,7 +117,10 @@ function byRisk(a: MoneyAtRiskLine, b: MoneyAtRiskLine): number {
   const x = a.base_amount === null ? -1 : Number(a.base_amount);
   const y = b.base_amount === null ? -1 : Number(b.base_amount);
   if (x !== y) return y - x;
-  return (a.due_on ?? "9999").localeCompare(b.due_on ?? "9999");
+  // No base on either side: the original amount, largest first, like the backend's `order_key`.
+  if (x === -1 && Number(a.amount) !== Number(b.amount)) return Number(b.amount) - Number(a.amount);
+  const due = (a.due_on ?? "9999").localeCompare(b.due_on ?? "9999");
+  return due !== 0 ? due : a.key.localeCompare(b.key);
 }
 
 /** A figure per currency (never summed across currencies) and, when every currency has a rate, in the base. */
@@ -151,7 +162,7 @@ export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], gener
     as_of: day(0),
     base_currency: "INR",
     rates: RATES(),
-    missing_rates: [...new Set(counted.filter((l) => l.base_amount === null).map((l) => l.currency))],
+    missing_rates: [...new Set(items.filter((l) => l.base_amount === null).map((l) => l.currency))].sort(), // every line, caution included (the grand-total figure's own missing_rates leaves them out)
     total: figureOf(counted),
     recovered: figureOf(recovered),
     recovered_since: periodStart(),
