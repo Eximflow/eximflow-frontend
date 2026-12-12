@@ -27,10 +27,10 @@ test.describe("package types in pickers (BE #894)", () => {
   test("the packing dialog lists your package types, hints what the type fills in, and saves it", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/products/${IPA}/packing`);
-    await page.getByRole("button", { name: "Add packing" }).first().click();
-    const dialog = page.getByRole("dialog", { name: "Add packing" });
+    await page.getByRole("button", { name: "Add packing", exact: true }).first().click();
+    const dialog = page.getByRole("dialog", { name: "Add packing", exact: true });
     await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Pallet of bags");
-    const picker = dialog.getByRole("combobox", { name: /^Package/ }).first();
+    const picker = dialog.getByRole("combobox", { name: /^Package/ }).filter({ visible: true }).first();
     await picker.click();
     await expect(page.getByRole("option", { name: /Euro pallet, heat-treated/ })).toBeVisible();
     await expect(page.getByText("Your package types", { exact: true }).first()).toBeVisible();
@@ -39,8 +39,8 @@ test.describe("package types in pickers (BE #894)", () => {
     await page.getByRole("option", { name: /Euro pallet, heat-treated/ }).click();
     await dialog.getByRole("textbox", { name: /Quantity per package/ }).fill("1000");
     await dialog.getByRole("textbox", { name: /^Net/ }).fill("1000");
-    await expect(dialog.getByText("Filled from Euro pallet, heat-treated (ISPM 15) when you save: tare 25 kg, size 120 × 80 × 14.4 cm")).toBeVisible();
-    await dialog.getByRole("button", { name: "Add packing" }).click();
+    await expect(dialog.getByText("Filled from Euro pallet, heat-treated (ISPM 15) when you save: tare 25 kg, 120 × 80 × 14.4 cm")).toBeVisible();
+    await dialog.getByRole("button", { name: "Add packing", exact: true }).click();
     await expect(dialog).toBeHidden();
     await expect(page.getByText("Pallet of bags").first()).toBeVisible();
     // what the backend filled in shows on the row
@@ -51,14 +51,14 @@ test.describe("package types in pickers (BE #894)", () => {
   test("a package type code over 8 characters is refused on Code", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto("/settings/lists?list=packages");
-    await page.getByRole("button", { name: "Add package type" }).first().click();
-    const d = page.getByRole("dialog", { name: "Add package type" });
-    await d.getByRole("textbox", { name: "Code" }).fill("crate-l09");
-    await d.getByRole("textbox", { name: "Name" }).fill("Large crate");
-    await d.getByRole("button", { name: "Add package type" }).click();
+    await page.getByRole("button", { name: "Add package type", exact: true }).first().click();
+    const d = page.getByRole("dialog", { name: "Add package type", exact: true });
+    await d.getByRole("textbox", { name: "Code", exact: true }).fill("crate-l09");
+    await d.getByRole("textbox", { name: "Name", exact: true }).fill("Large crate");
+    await d.getByRole("button", { name: "Add package type", exact: true }).click();
     await expect(d.getByText("A package type code can be at most 8 characters.").first()).toBeVisible();
-    await d.getByRole("textbox", { name: "Code" }).fill("crt_l");
-    await d.getByRole("button", { name: "Add package type" }).click();
+    await d.getByRole("textbox", { name: "Code", exact: true }).fill("crt_l");
+    await d.getByRole("button", { name: "Add package type", exact: true }).click();
     await expect(d).toBeHidden();
     await expect(page.getByText("CRT_L").first()).toBeVisible();
     await noHorizontalScroll(page);
@@ -72,7 +72,7 @@ test.describe("place pickers (BE #895)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "EXP-0418" })).toBeVisible({ timeout: 30_000 });
     await page.getByRole("button", { name: "Edit", exact: true }).first().click();
     const drawer = page.getByRole("dialog", { name: "Edit parties and terms" });
-    const receipt = drawer.getByRole("combobox", { name: "Place of receipt" });
+    const receipt = drawer.getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
     await receipt.click();
     await receipt.fill("ankle");
     const own = page.getByRole("option", { name: /Ankleshwar private siding/ });
@@ -81,10 +81,10 @@ test.describe("place pickers (BE #895)", () => {
     if (isPhone(page)) await noHorizontalScroll(page);
     await own.click();
     await expect(receipt).toHaveValue("Ankleshwar private siding");
-    const delivery = drawer.getByRole("combobox", { name: "Place of delivery" });
+    const delivery = drawer.getByRole("combobox", { name: "Place of delivery", exact: true }).filter({ visible: true }).first();
     await delivery.click();
     await delivery.fill("Zzqx yard 7");
-    await page.getByRole("option", { name: 'Use "Zzqx yard 7"' }).click();
+    await page.getByRole("option", { name: 'Use "Zzqx yard 7"', exact: true }).click();
     await expect(delivery).toHaveValue("Zzqx yard 7");
     await drawer.getByRole("button", { name: /^Save/ }).click();
     await expect(drawer).toBeHidden();
@@ -99,11 +99,11 @@ test.describe("place pickers (BE #895)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "EXP-0418" })).toBeVisible({ timeout: 30_000 });
     await page.getByRole("button", { name: "Edit", exact: true }).first().click();
     const drawer = page.getByRole("dialog", { name: "Edit parties and terms" });
-    const receipt = drawer.getByRole("combobox", { name: "Place of receipt" });
+    const receipt = drawer.getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
     await receipt.click();
     await receipt.fill("qqqqzzzz");
-    await expect(page.getByRole("option", { name: "No place found" })).toBeVisible();
-    await expect(page.getByRole("option", { name: 'Use "qqqqzzzz"' })).toBeVisible();
+    await expect(page.getByRole("option", { name: "No place found", exact: true })).toBeVisible();
+    await expect(page.getByRole("option", { name: 'Use "qqqqzzzz"', exact: true })).toBeVisible();
     await noHorizontalScroll(page);
   });
 
@@ -111,7 +111,7 @@ test.describe("place pickers (BE #895)", () => {
     await as(page, "demo_owner");
     await page.goto("/shipments/EXP-0415/si");
     await expect(page.getByText("Ready to send?").first()).toBeVisible({ timeout: 20_000 });
-    const receipt = page.getByRole("combobox", { name: "Place of receipt" }).filter({ visible: true }).first();
+    const receipt = page.getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
     await receipt.click();
     await receipt.fill("embak");
     await expect(page.getByRole("option", { name: /Embakasi CFS/ })).toBeVisible();
@@ -128,9 +128,9 @@ test.describe("in use on SET-10 (BE #896)", () => {
     await page.goto("/settings/lists?list=packages");
     const row = page.getByRole("row", { name: /Jumbo bag 1 t/ });
     await row.getByRole("button", { name: /actions/i }).click();
-    await page.getByRole("menuitem", { name: "Archive" }).click();
+    await page.getByRole("menuitem", { name: "Archive", exact: true }).click();
     const dlg = page.getByRole("dialog", { name: /Archive JBG/ });
-    await dlg.getByRole("button", { name: "Archive entry" }).click();
+    await dlg.getByRole("button", { name: "Archive entry", exact: true }).click();
     await expect(dlg.getByText("2 open records use JBG. Finish or change them first, then archive it.")).toBeVisible();
     await expect(dlg.getByText("Archive it after those records are finished, or leave it in use and add a new entry.")).toBeVisible();
     await page.keyboard.press("Escape");
@@ -143,13 +143,13 @@ test.describe("in use on SET-10 (BE #896)", () => {
     await page.getByText("Drum of 200 litres").first().click();
     const d = page.getByRole("dialog", { name: "Edit DR200" });
     await d.getByLabel("How many of the base unit").fill("0.5");
-    await d.getByRole("button", { name: "Save changes" }).click();
+    await d.getByRole("button", { name: "Save changes", exact: true }).click();
     await expect(d.getByText("3 records use DR200, so its code and conversion can't change. Add a new entry instead.")).toBeVisible();
     await expect(d.getByLabel("How many of the base unit")).toHaveAttribute("aria-invalid", "true");
     await noHorizontalScroll(page);
     await d.getByLabel("How many of the base unit").fill("200");
-    await d.getByRole("textbox", { name: "Name" }).fill("Drum of 200 litres, steel");
-    await d.getByRole("button", { name: "Save changes" }).click();
+    await d.getByRole("textbox", { name: "Name", exact: true }).fill("Drum of 200 litres, steel");
+    await d.getByRole("button", { name: "Save changes", exact: true }).click();
     await expect(d).toBeHidden();
     await expect(page.getByText("Drum of 200 litres, steel").first()).toBeVisible();
   });

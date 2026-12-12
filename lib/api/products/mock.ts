@@ -443,9 +443,10 @@ function fillFromPackageType(body: PackingCreate): PackingCreate {
   const entry = masterListsTable.all().find((e) => e.kind === "package_type" && !e.archived_at && e.code === body.package_type && !PACKAGE_CODES.has(e.code));
   if (!entry) return body;
   const out: PackingCreate = { ...body };
-  const blank = (v: unknown) => v === undefined || v === null || v === "";
-  if (entry.tare_kg && blank(out.tare_weight) && blank(out.gross_weight) && !blank(out.net_weight) && (out.weight_unit ?? "KGM") === "KGM") out.tare_weight = entry.tare_kg;
-  if (entry.length_cm && entry.width_cm && entry.height_cm && blank(out.length) && blank(out.width) && blank(out.height) && blank(out.dimension_unit)) {
+  // The backend counts a key that is sent as given, even when its value is null.
+  const given = (k: keyof PackingCreate) => k in body || body[k] != null;
+  if (entry.tare_kg && !given("tare_weight") && !given("gross_weight") && body.net_weight != null && body.net_weight !== "" && (out.weight_unit || "KGM") === "KGM") out.tare_weight = entry.tare_kg;
+  if (entry.length_cm && entry.width_cm && entry.height_cm && !given("length") && !given("width") && !given("height") && !given("dimension_unit")) {
     out.length = entry.length_cm;
     out.width = entry.width_cm;
     out.height = entry.height_cm;

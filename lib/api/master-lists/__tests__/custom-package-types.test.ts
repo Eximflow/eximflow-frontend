@@ -58,6 +58,23 @@ describe("package type code rule on SET-10", () => {
   });
 });
 
+describe("update order and long codes on the mock", () => {
+  it("validates before the in-use check, like the server", async () => {
+    const dr = (await m.list("units")).items.find((u) => u.id === fixtureId(47, 3))!;
+    const err = await fails(m.update("units", dr.id, { factor_to_base: "-1" }, etagOf(dr)));
+    expect(err.status).toBe(422);
+    expect(inUseOf(err)).toBeNull();
+  });
+  it("lets an entry with an older long code change its name when the code is not sent", async () => {
+    const crf = (await m.list("package_types")).items.find((e) => e.code === "CRF")!;
+    masterListsTable.put({ ...crf, code: "CRATE-FUMIGATED" });
+    const long = (await m.list("package_types")).items.find((e) => e.code === "CRATE-FUMIGATED")!;
+    expect((await m.update("package_types", long.id, { name: "Crate" }, etagOf(long))).name).toBe("Crate");
+    const again = (await m.list("package_types")).items.find((e) => e.id === long.id)!;
+    expect((await fails(m.update("package_types", long.id, { code: "CRATE-FUMIGATED2" }, etagOf(again)))).status).toBe(422);
+  });
+});
+
 describe("in use (BE #896) on the mock", () => {
   it("refuses archive and guarded edits of an entry that records use", async () => {
     const jbg = (await m.list("package_types")).items.find((e) => e.id === fixtureId(47, 12))!;

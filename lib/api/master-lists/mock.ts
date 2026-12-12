@@ -47,8 +47,10 @@ function normalise(kind: MasterListKind, body: MasterEntryPatch): MasterEntryPat
   return out;
 }
 
-function check(kind: MasterListKind, v: MasterDraft, standard: Awaited<ReturnType<typeof standardFor>>, selfId?: string) {
+function check(kind: MasterListKind, v: MasterDraft, standard: Awaited<ReturnType<typeof standardFor>>, selfId?: string, codeUnchanged = false) {
   const e = masterEntryProblems(kind, v, standard);
+  // Like the server, the code rules look at a code that is sent: an entry kept as it is can still change its name or size.
+  if (codeUnchanged) delete e.code;
   const [f] = Object.keys(e) as (keyof MasterEntryInput)[];
   // The server names the too-long package code by its own type.
   if (f) throw invalidField(f, PROBLEM_COPY[e[f]!], e[f] === "package_code_too_long" ? "package_type_code_too_long" : e[f]);
@@ -115,6 +117,9 @@ export const masterListsMock: MasterListsApi = {
       checkIfMatch(row.version, ifMatch);
       if (row.archived_at) throw problem(409, "This entry is archived. Restore it first.", { code: "subject_archived" });
       const patch = normalise(kind, body);
+      if (patch.code && patch.code !== row.code && MASTER_USAGE[id]) throw invalidField("code", "Records use this code. Add a new entry instead of renaming it.", "code_in_use");
+      const next: MasterEntry = { ...row, ...asRow(patch), version: row.version + 1, updated_at: nowIso() };
+      check(kind, next, standard, id, patch.code == null);
       // custom package types and places: the guarded fields of an entry that records use (BE #896).
       const inUse = MASTER_IN_USE[id];
       if (inUse) {
@@ -124,9 +129,6 @@ export const masterListsMock: MasterListsApi = {
         });
         if (changed.length) throw problem(409, `${inUse} records use ${row.code}, so its code and conversion can't change. Add a new entry instead.`, { code: "in_use", details: { count: inUse, fields: changed } });
       }
-      if (patch.code && patch.code !== row.code && MASTER_USAGE[id]) throw invalidField("code", "Records use this code. Add a new entry instead of renaming it.", "code_in_use");
-      const next: MasterEntry = { ...row, ...asRow(patch), version: row.version + 1, updated_at: nowIso() };
-      check(kind, next, standard, id);
       masterListsTable.put(next);
       const diffs = diffOf(row as unknown as Record<string, unknown>, next as unknown as Record<string, unknown>, { code: "Code", name: "Name", factor_to_base: "Factor", base_code: "Converts to", nearest_port: "Nearest port", notes: "Notes" });
       audit({ subject_type: SUBJECT[kind], subject_id: id, action: "update", summary: `Updated ${NOUN[kind]} ${next.code}`, diffs });

@@ -49,7 +49,7 @@ describe("packing with a custom package type", () => {
     const create = vi.spyOn(mockProductsApi, "createPacking");
     render(<PackingDialog product={product} units={undefined} packing={null} isFirst={false} onClose={() => {}} />, { wrapper: wrap });
     await fillNew();
-    expect(await screen.findByText("Filled from Large crate when you save: tare 12.5 kg, size 120 × 80 × 100 cm")).toBeInTheDocument();
+    expect(await screen.findByText("Filled from Large crate when you save: tare 12.5 kg, 120 × 80 × 100 cm")).toBeInTheDocument();
     await save();
     await waitFor(() => expect(create).toHaveBeenCalled());
     const body = create.mock.calls[0][1] as Record<string, unknown>;
@@ -73,6 +73,15 @@ describe("packing with a custom package type", () => {
     await waitFor(() => expect(create).toHaveBeenCalled());
     expect(create.mock.calls[0][1]).toMatchObject({ tare_weight: "3", length: "50", width: "40", height: "30", dimension_unit: "CMT" });
     await waitFor(() => expect(mockPackingsOf(product.id).find((p) => p.name === "Crate of 25")).toMatchObject({ tare_weight: "3", length: "50" }));
+  });
+
+  it("the mock fills only keys that were not sent: an explicit null counts as given, like the backend", async () => {
+    const base = { name: "Crate", package_type: "CRT-L", quantity_per_package: "25", net_weight: "25", weight_unit: "KGM", is_default: false };
+    const omitted = await mockProductsApi.createPacking(product.id, base as never);
+    expect(omitted).toMatchObject({ tare_weight: "12.5", length: "120" });
+    const nulls = await mockProductsApi.createPacking(product.id, { ...base, name: "Crate 2", tare_weight: null, gross_weight: null, length: null, width: null, height: null, dimension_unit: null } as never);
+    expect(nulls.tare_weight).toBeNull();
+    expect(nulls.length).toBeNull();
   });
 
   it("does not fill or hint on edit", async () => {
@@ -108,6 +117,12 @@ describe("packing with a custom package type", () => {
   });
 
   it("ac1_standard_only_when_lists_forbidden", async () => {
+    // Positive control: with access, the same picker lists the workspace's own type.
+    const open = render(<PackagePicker label="Package" value="" onChange={() => {}} />, { wrapper: wrap });
+    await userEvent.click(await screen.findByRole("combobox", { name: "Package" }));
+    expect(await screen.findByText("Large crate")).toBeInTheDocument();
+    open.unmount();
+    // Without access (the call answers 403) it falls back to the standard list and does not fail.
     vi.spyOn(masterListsMock, "list").mockRejectedValue(apiErrorFrom({ title: "Forbidden", status: 403, detail: "Your role doesn't allow this." }));
     render(<PackagePicker label="Package" value="" onChange={() => {}} />, { wrapper: wrap });
     await userEvent.click(await screen.findByRole("combobox", { name: "Package" }));

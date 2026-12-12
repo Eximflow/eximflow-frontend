@@ -273,7 +273,12 @@ function EntryDrawer({ kind, editing, onClose }: { kind: MasterListKind; editing
           ? { codes: new Set((packages.data ?? []).map((p) => p.code)) }
           : {};
     const problems = masterEntryProblems(kind, body, standard);
+    // An entry kept as it is (an older code of 9 to 16 characters) can still change its name or size.
+    const codeUnchanged = !!r && body.code === r.code;
+    if (codeUnchanged) delete problems.code;
     throwIfErrors(Object.fromEntries(Object.entries(problems).map(([f, code]) => [f, tx(`lists.master.problems.${code}`)])));
+    // The code is left out of the update when it has not changed.
+    if (codeUnchanged) delete (body as Partial<MasterEntryInput>).code;
     return body;
   };
 

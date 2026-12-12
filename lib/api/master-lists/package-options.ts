@@ -7,8 +7,8 @@
  */
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { callOp, opKey } from "@/lib/api/core";
 import { usePermission } from "@/lib/permissions";
-import { usePackageTypes } from "@/lib/api/reference";
 import type { MasterEntry } from "./api";
 import { masterListKeys, useMasterList } from "./hooks";
 import { masterListsApi } from "./index";
@@ -73,7 +73,13 @@ export function packageTypeFacts(entries: readonly MasterEntry[], code: string |
  * this never fails.
  */
 export function usePackageTypeOptions(keep?: string | null) {
-  const standard = usePackageTypes();
+  // The standard list: the same query (key and options) as `usePackageTypes` in lib/api/reference, so the cache is shared.
+  const standard = useQuery({
+    queryKey: opKey("list_package_types"),
+    queryFn: ({ signal }) => callOp("list_package_types", { signal }),
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
   const live = useMasterList("package_types");
   const canSeeArchived = usePermission("records:archived");
   const archived = useQuery({

@@ -1,11 +1,11 @@
 import { defineMockOp, mockResponse } from "@/lib/api/core";
 import { masterListsTable } from "@/lib/api/master-lists/mock";
-import { matchesQuery, rankByCode } from "@/lib/api/reference";
-import type { PlaceRead } from "./index";
+import type { PlaceRead } from "./hooks";
 
 /** The mock for `GET /places`: the workspace's own live places first (code starts with, or name contains, the query), then UN/LOCODE. */
 export async function searchPlacesMock(query: { q?: string | null; country?: string | null; limit?: number } = {}): Promise<PlaceRead[]> {
-  const q = (query.q ?? "").trim();
+  // Like the server: inner spaces collapse.
+  const q = (query.q ?? "").split(/\s+/).filter(Boolean).join(" ");
   const country = query.country?.toUpperCase();
   const limit = query.limit ?? 20;
   const own: PlaceRead[] = masterListsTable
@@ -16,8 +16,12 @@ export async function searchPlacesMock(query: { q?: string | null; country?: str
     .sort((a, b) => a.code.localeCompare(b.code))
     .map((e) => ({ code: e.code, name: e.name, country_code: e.country_code ?? "", subdivision: e.subdivision ?? null, source: "custom", place_kind: e.place_kind ?? null, functions: [], nearest_port: e.nearest_port ?? null }));
   const { PORTS } = await import("@/lib/api/reference/data/ports");
-  const hits = PORTS.filter((p) => (!country || p.country_code === country) && matchesQuery(q, p.unlocode, p.name, p.country_code, p.subdivision));
-  const standard: PlaceRead[] = rankByCode(hits, q, (p) => p.unlocode, (p) => p.name).map((p) => ({ code: p.unlocode, name: p.name, country_code: p.country_code, subdivision: p.subdivision ?? null, source: "unlocode", place_kind: null, functions: p.functions, nearest_port: null }));
+  // UN/LOCODE: the ASCII-folded name contains the phrase, or the code starts with it; ordered by name, then code.
+  const fold = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const phrase = fold(q);
+  const standard: PlaceRead[] = PORTS.filter((p) => (!country || p.country_code === country) && (!q || fold(p.name).includes(phrase) || p.unlocode.startsWith(q.toUpperCase())))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.unlocode.localeCompare(b.unlocode))
+    .map((p) => ({ code: p.unlocode, name: p.name, country_code: p.country_code, subdivision: p.subdivision ?? null, source: "unlocode", place_kind: null, functions: p.functions, nearest_port: null }));
   return [...own, ...standard].slice(0, limit);
 }
 

@@ -55,4 +55,15 @@ describe("place search", () => {
     // KEZEM is in use (409), so it is still live.
     expect((await callOp("search_places", { query: { q: "kezem" } }))[0].code).toBe("KEZEM");
   });
+
+  it("matches UN/LOCODE like the server: folded name contains the phrase or the code starts with it, ordered by name then code", async () => {
+    setApiMode("mock");
+    const byCode = await callOp("search_places", { query: { q: "inm", limit: 50 } });
+    expect(byCode.length).toBeGreaterThan(0);
+    expect(byCode.every((p) => p.code.startsWith("INM") || p.name.toLowerCase().includes("inm"))).toBe(true);
+    // the subdivision is not searched
+    expect((await callOp("search_places", { query: { q: "zzzz-no-such" } })).length).toBe(0);
+    const names = (await callOp("search_places", { query: { q: "port", limit: 50 } })).filter((p) => p.source === "unlocode").map((p) => p.name);
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+  });
 });

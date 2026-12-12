@@ -6,7 +6,7 @@ import { Button, Checkbox, ContainerTypePicker, Dialog, IconPlus, IconTrash, Num
 import { isConflictError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { checkPacking, packingCreate, type PackingDraft, type PackingRead, type ProductDetail, type ProductUnitsRead } from "@/lib/api/products";
-import { trimZeros } from "@/lib/api/master-lists";
+import { trimZeros } from "@/lib/api/master-lists/logic";
 import { usePackageTypeOptions } from "@/lib/api/master-lists/package-options";
 import { useCreatePacking, useUpdatePacking } from "@/lib/api/products/hooks";
 import { converterFor, useUnitReference } from "./packing-context";

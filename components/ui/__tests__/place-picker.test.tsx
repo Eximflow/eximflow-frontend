@@ -12,6 +12,8 @@ import { PlacePicker } from "../pickers";
 
 let calls: { q?: string | null; limit?: number }[] = [];
 let failing = false;
+let release: (() => void) | null = null;
+let hold = false;
 let restore: () => void = () => {};
 
 beforeEach(() => {
@@ -20,8 +22,11 @@ beforeEach(() => {
   setApiMode("mock");
   calls = [];
   failing = false;
+  hold = false;
+  release = null;
   restore = defineMockOp("search_places", async ({ query }) => {
     calls.push({ q: query?.q, limit: query?.limit });
+    if (hold) await new Promise<void>((r) => (release = r));
     if (failing) throw new Error("boom");
     return mockResponse(await searchPlacesMock(query ?? {}));
   });
@@ -88,14 +93,22 @@ describe("place picker", () => {
   it("ac7_states_and_errors", async () => {
     render(<Harness />);
     const input = screen.getByRole("combobox", { name: "Place of receipt" });
+    // loading: the list is marked busy while the search is out, and typing is not blocked
+    hold = true;
+    await userEvent.type(input, "mumb");
+    await waitFor(() => expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "true"));
+    expect((input as HTMLInputElement).value).toBe("mumb");
+    hold = false;
+    release?.();
+    await userEvent.clear(input);
     await userEvent.type(input, "qqqqzzzz");
     expect(await screen.findByRole("option", { name: "No place found" })).toHaveAttribute("aria-disabled", "true");
     await userEvent.clear(input);
     failing = true;
-    await userEvent.type(input, "mumb");
+    await userEvent.type(input, "kolk");
     expect(await screen.findByText("Couldn't search places. You can still type the place.")).toBeInTheDocument();
     // typing stays possible: the text can still be used as typed
-    await userEvent.click(await screen.findByRole("option", { name: /Use "mumb"/ }));
-    expect(value()).toBe("mumb");
+    await userEvent.click(await screen.findByRole("option", { name: /Use "kolk"/ }));
+    expect(value()).toBe("kolk");
   });
 });

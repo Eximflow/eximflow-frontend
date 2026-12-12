@@ -426,7 +426,7 @@
     "conflict": "Someone else changed this packing. Close and open it again to see their version.",
     "fromType": "Filled from {name} when you save: {values}",
     "fromTypeTare": "tare {value} kg",
-    "fromTypeSize": "size {size} cm"
+    "fromTypeSize": "{size} cm"
   },
   "plan": {
     "title": "Plan a quantity",

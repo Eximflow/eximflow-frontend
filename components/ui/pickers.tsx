@@ -32,7 +32,7 @@ import {
   type UnitKind,
 } from "@/lib/api/reference";
 import { usePackageTypeOptions } from "@/lib/api/master-lists/package-options";
-import { usePlaceSearch, type PlaceRead } from "@/lib/api/places";
+import { usePlaceSearch, type PlaceRead } from "@/lib/api/places/hooks";
 import { Button } from "./button";
 import { Combobox, MultiSelect, type Option } from "./combobox";
 import { Flag, countryName } from "./display";

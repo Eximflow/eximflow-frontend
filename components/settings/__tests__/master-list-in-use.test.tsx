@@ -81,3 +81,28 @@ describe("SET-10 in use (BE #896)", () => {
     expect((await masterListsMock.list("units")).items.find((e) => e.code === "DR200")?.name).toBe("Drum of 200 litres, steel");
   });
 });
+
+describe("SET-10 permissions (AC7)", () => {
+  it("ac7_actions_absent_without_settings_manage", async () => {
+    setCurrentDemo("demo_viewer");
+    renderTab("package_types");
+    await screen.findAllByText("JBG", { selector: "span.mono" });
+    expect(screen.queryByRole("button", { name: "Add package type" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /actions/i })).toBeNull();
+  });
+
+  it("lets an older 9 to 16 character code change its name (the code is left out of the update)", async () => {
+    const jbg = (await masterListsMock.list("package_types")).items.find((e) => e.code === "CRF")!;
+    const { masterListsTable } = await import("@/lib/api/master-lists/mock");
+    masterListsTable.put({ ...jbg, code: "CRATE-FUMIGATED", version: jbg.version });
+    renderTab("package_types");
+    await openRow("CRATE-FUMIGATED");
+    const drawer = await screen.findByRole("dialog", { name: /Edit CRATE-FUMIGATED/ });
+    const name = within(drawer).getByRole("textbox", { name: /^Name/ });
+    await userEvent.clear(name);
+    await userEvent.type(name, "Wooden crate, fumigated, 2 t");
+    await userEvent.click(within(drawer).getByRole("button", { name: "Save changes" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: /Edit CRATE-FUMIGATED/ })).toBeNull());
+    expect((await masterListsMock.list("package_types")).items.find((e) => e.code === "CRATE-FUMIGATED")?.name).toBe("Wooden crate, fumigated, 2 t");
+  });
+});
