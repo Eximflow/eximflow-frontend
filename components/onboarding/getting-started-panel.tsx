@@ -18,10 +18,12 @@ export function GettingStartedPanel({ className, force }: { className?: string; 
   const run = useRun();
   const router = useRouter();
   const s = q.data;
+  // Reserve the panel's slot while the checklist loads, so the tiles below it do not move when it arrives (#425).
+  if (q.isPending) return <div aria-hidden="true" className="min-h-tile-panel rounded-card border border-hairline bg-panel shadow-raise" />;
   if (!s || (!force && !showChecklist(s))) return null;
   const { done, total } = s.checklist;
   return (
-    <section data-screen="ONB-08" aria-labelledby="gs-h" className={cn("rounded-card border border-hairline bg-panel shadow-raise", className)}>
+    <section data-screen="ONB-08" aria-labelledby="gs-h" className={cn("min-h-tile-panel rounded-card border border-hairline bg-panel shadow-raise", className)}>
       <div className="flex items-start justify-between gap-3 px-4 pt-4">
         <div>
           <h2 id="gs-h" className="m-0 text-[14.5px] font-semibold text-ink">

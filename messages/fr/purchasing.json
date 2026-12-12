@@ -811,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Intrants",
-      "capital_goods": "Biens d'équipement"
+      "capital_goods": "Biens d'équipement",
+      "tools": "Moules, matrices et outillage"
     },
     "basis": {
       "per_unit": "Par unité produite",

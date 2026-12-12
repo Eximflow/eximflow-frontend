@@ -811,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Girdiler",
-      "capital_goods": "Sermaye malları"
+      "capital_goods": "Sermaye malları",
+      "tools": "Kalıplar, matrisler ve aletler"
     },
     "basis": {
       "per_unit": "Çıktı birimi başına",

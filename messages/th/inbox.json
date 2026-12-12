@@ -24,7 +24,8 @@
     "all": "ทั้งหมด",
     "email": "อีเมล",
     "whatsapp": "WhatsApp",
-    "a2a": "ผู้ช่วย AI"
+    "a2a": "ผู้ช่วย AI",
+    "whatsapp_member": "WhatsApp (ส่งต่อจากสมาชิก)"
   },
   "row": {
     "unread": "ยังไม่อ่าน",

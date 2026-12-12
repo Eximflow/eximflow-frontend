@@ -45,3 +45,36 @@ describe("HomeScreen (HOM-01)", () => {
     for (const box of within(tile).queryAllByRole("checkbox")) expect(box).toBeDisabled();
   });
 });
+
+// #425: the loading skeletons and the loaded tiles share one minimum height, so the dashboard does not shift when data arrives.
+describe("HomeScreen layout stability (#425)", () => {
+  const minH = (el: Element | null) => /min-h-tile-\w+/.exec(el?.className ?? "")?.[0];
+
+  it("each loading skeleton has the same min height as the tile that replaces it", async () => {
+    perms.granted = new Set(["trade:read", "trade:write", "finance:read"]);
+    const { container } = renderWithProviders(<HomeScreen />);
+    const skeletons = Array.from(container.querySelectorAll('[aria-hidden="true"].rounded-card')).filter((el) => minH(el));
+    const loading = skeletons.map(minH);
+    // Getting-started slot + three hero + at-risk + phases (+ AI tile when on): every one reserves its final height.
+    expect(loading).toContain("min-h-tile-panel");
+    expect(loading.filter((m) => m === "min-h-tile-hero")).toHaveLength(3);
+    expect(loading).toContain("min-h-tile-risk");
+    expect(loading).toContain("min-h-tile-lower");
+    await screen.findByRole("heading", { name: "At risk" });
+    const tile = (name: string) => minH(screen.getByRole("heading", { name }).closest("section"));
+    expect(tile("Next hard cut-off")).toBe("min-h-tile-hero");
+    expect(tile("Documents ready to ship")).toBe("min-h-tile-hero");
+    expect(tile("Money in motion")).toBe("min-h-tile-hero");
+    expect(tile("At risk")).toBe("min-h-tile-risk");
+    expect(tile("My tasks due")).toBe("min-h-tile-risk");
+    expect(tile("Recent activity")).toBe("min-h-tile-lower");
+    expect(minH(document.querySelector('[data-screen="ONB-08"]'))).toBe("min-h-tile-panel");
+  });
+
+  it("the phone skeletons use the loaded tiles' order classes", () => {
+    perms.granted = new Set(["trade:read"]);
+    const { container } = renderWithProviders(<HomeScreen />);
+    const orders = Array.from(container.querySelectorAll('[aria-hidden="true"].rounded-card')).map((el) => /max-md:order-\d/.exec(el.className)?.[0]);
+    expect(orders).toEqual(expect.arrayContaining(["max-md:order-2", "max-md:order-4", "max-md:order-5"]));
+  });
+});

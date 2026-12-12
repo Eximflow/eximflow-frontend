@@ -811,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Insumos",
-      "capital_goods": "Bienes de capital"
+      "capital_goods": "Bienes de capital",
+      "tools": "Moldes, matrices y herramientas"
     },
     "basis": {
       "per_unit": "Por unidad producida",

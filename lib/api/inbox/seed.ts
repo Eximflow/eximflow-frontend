@@ -164,6 +164,7 @@ function build(s: ThreadSpec): SeedThread {
       attachments,
       is_forwarded: !!m.forwardedBy,
       forwarded_by: m.forwardedBy ?? null,
+      sent_by_user_id: null,
       original_from: m.originalFrom ?? null,
     };
   });

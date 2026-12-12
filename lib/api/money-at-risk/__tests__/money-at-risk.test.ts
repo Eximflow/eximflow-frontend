@@ -163,7 +163,7 @@ describe("money at risk: the caution kind (BE #998, #1058)", () => {
     expect([...inGrandTotal(d.kinds)]).not.toContain("proceeds_caution_risk");
   });
 
-  it("filtering by the caution kind leaves a grand total of nothing; the kind is in the server's order, last", async () => {
+  it("filtering by the caution kind leaves a grand total of nothing; the kind is in the server's order, before the scrip sale kind", async () => {
     setMockActor({ role: "finance" });
     const d = await moneyAtRiskApi.list({ kinds: ["proceeds_caution_risk"] });
     expect(d.items).toHaveLength(2);
@@ -171,7 +171,7 @@ describe("money at risk: the caution kind (BE #998, #1058)", () => {
     expect(d.total.missing_rates).toEqual([]);
     expect(d.items.every((i) => i.subject.id === "00000000-0000-4000-8061-000000000003" && i.subject.ref === "4410560")).toBe(true);
     expect(d.total.amounts).toEqual([]);
-    expect(MONEY_AT_RISK_KINDS.at(-1)).toBe("proceeds_caution_risk");
+    expect(MONEY_AT_RISK_KINDS.indexOf("proceeds_caution_risk")).toBeLessThan(MONEY_AT_RISK_KINDS.indexOf("scrip_sale_unpaid"));
     expect(countdownHref("abc")).toBe("/payments/realisation/countdown?declaration_id=abc");
   });
 });

@@ -71,6 +71,10 @@
       "label": "Benutzer",
       "description": "Personen einladen, Rollen und Freigabelimits ändern, deaktivieren"
     },
+    "outside-people": {
+      "label": "Externe Personen",
+      "description": "Zollmakler, Spediteure, Käufer und Lieferanten mit Portalzugang und ihre zu prüfenden Uploads"
+    },
     "roles": {
       "label": "Rollen und Berechtigungen",
       "description": "Was jede Rolle sehen und tun darf"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Ereignisse an Ihre eigenen Systeme senden: Abonnements, Signaturschlüssel, Zustellungen"
     },
+    "lead-sources": {
+      "label": "Lead-Quellen",
+      "description": "Webformulare und weitere Kanäle, die neue Leads bringen, mit Schlüsseln und Rotation"
+    },
+    "external-systems": {
+      "label": "Externe Systeme",
+      "description": "Externe KI-Werkzeuge, die in Ihrem Arbeitsbereich lesen oder Entwürfe anlegen dürfen: Zugriff und Aktivität"
+    },
+    "insurance": {
+      "label": "Versicherungspolicen",
+      "description": "Transport- und andere Policen: Deckung, Ablauf und Schadenfälle"
+    },
+    "bank-facilities": {
+      "label": "Bankkreditlinien",
+      "description": "Kreditlinien und Limits bei Ihren Banken und wie viel davon genutzt ist"
+    },
     "data": {
       "label": "Import und Export",
       "description": "Daten aus Excel einbringen; frühere Importe und Exporte"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Einkauf",
       "description": "Abgleichstoleranzen, Mehrlieferungen und Ablaufwarnungen"
+    },
+    "playbooks": {
+      "label": "Playbooks",
+      "description": "Aufgabenvorlagen, die jeder passenden Sendung dieselben Schritte hinzufügen"
     },
     "holidays": {
       "label": "Werktage und Feiertage",

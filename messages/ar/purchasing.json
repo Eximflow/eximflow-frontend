@@ -811,7 +811,8 @@
     },
     "goodsClass": {
       "input": "مدخلات",
-      "capital_goods": "سلع رأسمالية"
+      "capital_goods": "سلع رأسمالية",
+      "tools": "قوالب وأدوات"
     },
     "basis": {
       "per_unit": "لكل وحدة إنتاج",
