@@ -379,7 +379,28 @@
       "viewer": "Visualizador"
     },
     "record": "Referência ou nome",
-    "recordHint": "Digite uma referência como EXP-0418 ou um nome"
+    "recordHint": "Digite uma referência como EXP-0418 ou um nome",
+    "packageGroup": {
+      "standard": "Padrão",
+      "custom": "Seus tipos de embalagem"
+    },
+    "packageArchived": "Tipo de embalagem arquivado",
+    "packageTooLong": "Longo demais para usar em registros",
+    "place": {
+      "placeholder": "Busque um local ou digite",
+      "empty": "Nenhum local encontrado",
+      "error": "Não foi possível buscar locais. Você ainda pode digitar o local.",
+      "groupCustom": "Seus locais",
+      "groupUnlocode": "Locais UN/LOCODE",
+      "use": "Usar “{text}”",
+      "kind": {
+        "icd": "Terminal de contêineres interior",
+        "cfs": "Estação de carga de contêineres (CFS)",
+        "terminal": "Terminal privado ou píer",
+        "warehouse": "Armazém alfandegado",
+        "border": "Posto de fronteira terrestre"
+      }
+    }
   },
   "chart": {
     "category": "Categoria",

@@ -960,7 +960,9 @@
         "dimension_positive": "Digite um número maior que zero, ou deixe vazio.",
         "country_required": "Escolha o país.",
         "place_kind_required": "Escolha que tipo de local é.",
-        "nearest_port_format": "Use o UN/LOCODE do porto, como BRSSZ."
+        "nearest_port_format": "Use o UN/LOCODE do porto, como BRSSZ.",
+        "package_code_format": "Use de 2 a 8 letras maiúsculas, dígitos, _ ou -, começando por uma letra ou um dígito.",
+        "package_code_too_long": "O código de um tipo de embalagem pode ter no máximo 8 caracteres."
       },
       "units": {
         "ownTitle": "Suas unidades",
@@ -982,7 +984,7 @@
         "ownMeta": "{count, plural, =0 {Nenhum ainda} one {# tipo de embalagem} other {# tipos de embalagem}} · com dimensão e peso vazio para os romaneios",
         "add": "Adicionar tipo de embalagem",
         "addConfirm": "Adicionar tipo de embalagem",
-        "codeHelp": "De 2 a 6 letras maiúsculas ou dígitos, sem ser um código padrão.",
+        "codeHelp": "De 2 a 8 letras maiúsculas, dígitos, _ ou -, sem ser um código padrão.",
         "codePlaceholder": "PAL",
         "namePlaceholder": "Pallet europeu, tratado termicamente",
         "empty": {
@@ -1010,7 +1012,11 @@
         "typeToSearch": "Digite pelo menos duas letras para pesquisar na lista UN/LOCODE.",
         "noPort": "Nenhum porto corresponde. Adicione-o como um local próprio acima."
       },
-      "showMore": "Mostrar mais {count}"
+      "showMore": "Mostrar mais {count}",
+      "inUseArchiveHint": "Arquive-o depois que esses registros forem concluídos, ou deixe-o em uso e adicione um novo item.",
+      "inUseEdit": "{count, plural, one {# registro usa {code}, então o código e a conversão não podem mudar. Adicione um novo item.} other {# registros usam {code}, então o código e a conversão não podem mudar. Adicione um novo item.}}",
+      "inUseField": "Usado por registros. Adicione um novo item.",
+      "tooLong": "Longo demais para usar em registros"
     }
   },
   "fx": {

@@ -379,7 +379,28 @@
       "viewer": "Betrachter"
     },
     "record": "Referenz oder Name",
-    "recordHint": "Geben Sie eine Referenz wie EXP-0418 oder einen Namen ein"
+    "recordHint": "Geben Sie eine Referenz wie EXP-0418 oder einen Namen ein",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Ihre Verpackungsarten"
+    },
+    "packageArchived": "Archivierte Verpackungsart",
+    "packageTooLong": "Zu lang für Datensätze",
+    "place": {
+      "placeholder": "Ort suchen oder eintippen",
+      "empty": "Kein Ort gefunden",
+      "error": "Die Ortssuche hat nicht geklappt. Sie können den Ort trotzdem eintippen.",
+      "groupCustom": "Ihre Orte",
+      "groupUnlocode": "UN/LOCODE-Orte",
+      "use": "„{text}“ verwenden",
+      "kind": {
+        "icd": "Binnencontainerdepot",
+        "cfs": "Container-Freight-Station",
+        "terminal": "Privatterminal oder Anlegestelle",
+        "warehouse": "Zolllager",
+        "border": "Grenzübergang"
+      }
+    }
   },
   "chart": {
     "category": "Kategorie",

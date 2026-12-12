@@ -423,7 +423,10 @@
     "create": "Adicionar embalagem",
     "saved": "{name} salva",
     "created": "{name} adicionada",
-    "conflict": "Outra pessoa alterou esta embalagem. Feche e abra de novo para ver a versão dela."
+    "conflict": "Outra pessoa alterou esta embalagem. Feche e abra de novo para ver a versão dela.",
+    "fromType": "Preenchido a partir de {name} ao salvar: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "tamanho {size} cm"
   },
   "plan": {
     "title": "Planejar uma quantidade",

@@ -16,6 +16,7 @@ import "@/lib/api/entities/mock";
 import "@/lib/api/payment-terms/mock";
 import "@/lib/api/locations/mock";
 import "@/lib/api/master-lists/mock";
+import "@/lib/api/places/mock"; // GET /places (BE #895)
 import "@/lib/api/fx-rates/mock";
 import "@/lib/api/country-packs/mock";
 import "@/lib/api/rule-packs/mock";

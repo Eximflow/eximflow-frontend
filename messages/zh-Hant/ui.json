@@ -379,7 +379,28 @@
       "viewer": "檢視者"
     },
     "record": "編號或名稱",
-    "recordHint": "請輸入編號（例如 EXP-0418）或名稱"
+    "recordHint": "請輸入編號（例如 EXP-0418）或名稱",
+    "packageGroup": {
+      "standard": "標準",
+      "custom": "你的包裝類型"
+    },
+    "packageArchived": "已封存的包裝類型",
+    "packageTooLong": "太長，無法用於記錄",
+    "place": {
+      "placeholder": "搜尋地點，或直接輸入",
+      "empty": "找不到地點",
+      "error": "無法搜尋地點。你仍可直接輸入地點。",
+      "groupCustom": "你的地點",
+      "groupUnlocode": "UN/LOCODE 地點",
+      "use": "使用「{text}」",
+      "kind": {
+        "icd": "內陸貨櫃場",
+        "cfs": "貨櫃貨運站",
+        "terminal": "私營碼頭或躉船",
+        "warehouse": "保稅倉庫",
+        "border": "陸路口岸"
+      }
+    }
   },
   "chart": {
     "category": "類別",

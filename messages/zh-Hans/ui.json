@@ -379,7 +379,28 @@
       "viewer": "查看者"
     },
     "record": "编号或名称",
-    "recordHint": "输入类似 EXP-0418 的编号或名称"
+    "recordHint": "输入类似 EXP-0418 的编号或名称",
+    "packageGroup": {
+      "standard": "标准",
+      "custom": "您的包装类型"
+    },
+    "packageArchived": "已归档的包装类型",
+    "packageTooLong": "太长，无法用于记录",
+    "place": {
+      "placeholder": "搜索地点，或直接输入",
+      "empty": "未找到地点",
+      "error": "无法搜索地点。您仍可直接输入地点。",
+      "groupCustom": "您的地点",
+      "groupUnlocode": "UN/LOCODE 地点",
+      "use": "使用“{text}”",
+      "kind": {
+        "icd": "内陆集装箱堆场",
+        "cfs": "集装箱货运站",
+        "terminal": "专用码头或栈桥",
+        "warehouse": "保税仓库",
+        "border": "陆路口岸"
+      }
+    }
   },
   "chart": {
     "category": "类别",

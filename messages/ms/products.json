@@ -423,7 +423,10 @@
     "create": "Tambah pembungkusan",
     "saved": "{name} disimpan",
     "created": "{name} ditambah",
-    "conflict": "Seseorang lain telah mengubah pembungkusan ini. Tutup dan buka semula untuk melihat versi mereka."
+    "conflict": "Seseorang lain telah mengubah pembungkusan ini. Tutup dan buka semula untuk melihat versi mereka.",
+    "fromType": "Diisi daripada {name} apabila anda menyimpan: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "saiz {size} cm"
   },
   "plan": {
     "title": "Rancang kuantiti",

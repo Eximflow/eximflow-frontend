@@ -379,7 +379,28 @@
       "viewer": "Viewer"
     },
     "record": "Reference or name",
-    "recordHint": "Type a reference like EXP-0418 or a name"
+    "recordHint": "Type a reference like EXP-0418 or a name",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Your package types"
+    },
+    "packageArchived": "Archived package type",
+    "packageTooLong": "Too long to use on records",
+    "place": {
+      "placeholder": "Search a place, or type one",
+      "empty": "No place found",
+      "error": "Couldn't search places. You can still type the place.",
+      "groupCustom": "Your places",
+      "groupUnlocode": "UN/LOCODE locations",
+      "use": "Use \"{text}\"",
+      "kind": {
+        "icd": "Inland container depot",
+        "cfs": "Container freight station",
+        "terminal": "Private terminal or jetty",
+        "warehouse": "Bonded warehouse",
+        "border": "Land border post"
+      }
+    }
   },
   "chart": {
     "category": "Category",

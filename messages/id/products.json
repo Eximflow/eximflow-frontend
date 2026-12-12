@@ -423,7 +423,10 @@
     "create": "Tambah kemasan",
     "saved": "{name} disimpan",
     "created": "{name} ditambahkan",
-    "conflict": "Orang lain mengubah kemasan ini. Tutup dan buka kembali untuk melihat versinya."
+    "conflict": "Orang lain mengubah kemasan ini. Tutup dan buka kembali untuk melihat versinya.",
+    "fromType": "Diisi dari {name} saat Anda menyimpan: {values}",
+    "fromTypeTare": "tara {value} kg",
+    "fromTypeSize": "ukuran {size} cm"
   },
   "plan": {
     "title": "Rencanakan jumlah",
