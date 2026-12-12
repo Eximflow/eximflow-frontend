@@ -246,7 +246,7 @@ const LATIN_ALLOWED = new Set([
   "AI", "AWB", "BIC", "BL", "CBM", "CIM", "CIF", "CMR", "CSC", "CY", "DG", "DGD", "EC", "EmS", "ETA", "ETD", "FCL",
   "FOB", "HC", "HS", "IGST", "IMDG", "IMO", "IRM", "EDPMS", "ISO", "ISPM", "KRA", "LCL", "LR", "PIN", "PRN", "PG", "SDS", "SI",
   "SOLAS", "TEU", "UN", "VGM", "ARN", "CAS", "ADR", "IPI", "PIS", "COFINS", "ICMS", "MST", "RoDTEP", "RoSCTL",
-  "EPCG", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
+  "EPCG", "EOU", "SEZ", "II", "III", "Incoterm", "Incoterms", "KYC", "ABCU", "Advance", "Authorisation", "Duty", "drawback",
   "Apostille", "MCP", "REX", "Rheinwerk", "E-way", "way", "bill", "VI", "R1", "G1",
   // Products, brands and carriers
   "EximFlow", "Purser", "WhatsApp", "DHL", "Express", "FedEx", "UPS", "Aramex", "TNT", "Blue", "Dart", "SWIFT",
@@ -382,6 +382,9 @@ describe("AC1 every part C key resolves to Simplified Chinese through useT", () 
 const KEYED_LATIN: Record<string, string[]> = {
   // India-only document name kept, TRANSLATION_GUIDE §7
   "documents.errors.shipping_bill_required": ["Shipping", "Bill"],
+  // the file extensions of the accepted Word and Excel files, shown as written
+  "documents.fromSample.dropHint": ["docx", "xlsx"],
+  "documents.fromSample.errors.sample_format_unsupported": ["docx", "xlsx"],
 };
 
 describe("AC1 no Latin word outside the allow-list in any Simplified value", () => {

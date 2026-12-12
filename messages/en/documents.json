@@ -1846,5 +1846,71 @@
       "title": "Couldn't check which documents are out of date",
       "body": "Try again in a moment."
     }
+  },
+  "fromSample": {
+    "button": "Create from a sample",
+    "manual": "Copy a standard template and edit it in the designer.",
+    "title": "Create a template from a sample",
+    "description": "Upload one document in your own or your buyer's format. EximFlow drafts a template from it and leaves it switched off until you turn it on.",
+    "dropTitle": "Drop a sample here or choose a file",
+    "dropHint": "A PDF, a photo or scan, a Word file (.docx) or an Excel file (.xlsx), up to 25 MB.",
+    "language": "Language of the template",
+    "name": "Name (optional)",
+    "namePlaceholder": "For example, Al Noor Trading invoice",
+    "start": "Create template",
+    "tryAgain": "Try again",
+    "chooseAnother": "Choose another file",
+    "progress": "Progress",
+    "steps": {
+      "uploading": "Uploading",
+      "preparing": "Preparing pages",
+      "drafting": "Drafting from your sample"
+    },
+    "errors": {
+      "sample_format_unsupported": "This kind of file can't be used. Upload a PDF, a photo or scan, a Word file (.docx) or an Excel file (.xlsx).",
+      "sample_too_long": "Use a sample of 10 pages or fewer.",
+      "document_not_ready": "The file is still being prepared. Try again in a moment.",
+      "draft_failed": "We couldn't draft a template from this sample. Try a clearer copy, or start from a standard template.",
+      "draft_deferred": "Drafting isn't available right now. Nothing was saved; try again in a few minutes.",
+      "not_found": "The uploaded file is no longer available. Upload it again.",
+      "render_failed": "This file couldn't be opened. Try another copy."
+    },
+    "panel": {
+      "title": "Values we couldn't place",
+      "count": "{count, plural, one {# value to map} other {# values to map}}",
+      "empty": "Every value in your sample found a field",
+      "loadError": "The list of values we couldn't place isn't available. You can still edit the template.",
+      "page": "Page {page}",
+      "cell": "Cell {cell}",
+      "reasons": {
+        "no_field": "No matching field",
+        "key_not_allowed": "Field not allowed in that block",
+        "text_too_long": "Too long for a label"
+      },
+      "add": "Add as field",
+      "leaveOut": "Leave out",
+      "hidden": "Hidden for now",
+      "showAgain": "Show again",
+      "block": "Block",
+      "field": "Field",
+      "confirm": "Add",
+      "cancel": "Cancel",
+      "added": "Added to {block}",
+      "noKeys": "No other field fits this block",
+      "hint": "Hidden values come back when you reload. Nothing here is saved until you save the template."
+    },
+    "banner": {
+      "title": "Drafted from your sample · Off",
+      "body": "Check it, map what is left, then turn it on. Nothing is published until you do."
+    },
+    "publish": {
+      "turnOn": "Turn on",
+      "makeDefault": "Make it the default for {language}",
+      "saveVariant": "Save as buyer variant",
+      "saveFirst": "Save your changes first",
+      "turnedOn": "{name} is on",
+      "conflict": "Changed by someone else — reload",
+      "reload": "Reload"
+    }
   }
 }

@@ -28,7 +28,7 @@ const OPTIONS: (keyof VariantOptions)[] = ["show_hs_codes", "show_net_weight", "
 const BUYER_ROLES: PartyRole[] = ["customer", "consignee"];
 const SLOTS: VariantWordingSlot[] = ["declaration", "payment_note", "marks_note", "footer"];
 
-export function VariantDialog({ type, variantId, templates, builtins, onClose }: { type: ComposeDocType; variantId: string | null; templates: DocumentTemplate[]; builtins: BuiltinTemplate[]; onClose: () => void }) {
+export function VariantDialog({ type, variantId, templates, builtins, onClose, initialTemplateId }: { type: ComposeDocType; variantId: string | null; templates: DocumentTemplate[]; builtins: BuiltinTemplate[]; onClose: () => void; /** The template a new variant starts on (a template just drafted from a sample). */ initialTemplateId?: string }) {
   const t = useDocT();
   const toast = useToast();
   const errorText = useErrorCopy();
@@ -44,7 +44,7 @@ export function VariantDialog({ type, variantId, templates, builtins, onClose }:
 
   const [party, setParty] = useState(existing?.party_id ?? "");
   const [locale, setLocale] = useState(existing?.locale ?? "");
-  const [templateId, setTemplateId] = useState(existing?.template_id ?? "");
+  const [templateId, setTemplateId] = useState(existing?.template_id ?? initialTemplateId ?? "");
   const [options, setOptions] = useState<VariantOptions>(existing?.options ?? defaultVariantOptions(type));
   const [wording, setWording] = useState<Partial<Record<VariantWordingSlot, string>>>(() => Object.fromEntries(SLOTS.map((k) => [k, existing?.wording[k] ?? ""])));
   const [notes, setNotes] = useState(existing?.notes ?? "");

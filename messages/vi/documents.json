@@ -1846,5 +1846,71 @@
       "title": "Không thể kiểm tra chứng từ nào đã lỗi thời",
       "body": "Hãy thử lại sau giây lát."
     }
+  },
+  "fromSample": {
+    "button": "Tạo từ tệp mẫu",
+    "manual": "Sao chép một mẫu chuẩn rồi chỉnh trong trình thiết kế.",
+    "title": "Tạo mẫu từ một tệp mẫu",
+    "description": "Tải lên một tài liệu theo định dạng của bạn hoặc của người mua. EximFlow soạn một mẫu nháp từ đó và để ở trạng thái tắt cho đến khi bạn bật.",
+    "dropTitle": "Thả tệp mẫu vào đây hoặc chọn một tệp",
+    "dropHint": "Tệp PDF, ảnh chụp hoặc bản quét, tệp Word (.docx) hoặc Excel (.xlsx), tối đa 25 MB.",
+    "language": "Ngôn ngữ của mẫu",
+    "name": "Tên (không bắt buộc)",
+    "namePlaceholder": "Ví dụ: hóa đơn của người mua",
+    "start": "Tạo mẫu",
+    "tryAgain": "Thử lại",
+    "chooseAnother": "Chọn tệp khác",
+    "progress": "Tiến trình",
+    "steps": {
+      "uploading": "Đang tải lên",
+      "preparing": "Đang chuẩn bị các trang",
+      "drafting": "Đang soạn nháp từ tệp mẫu của bạn"
+    },
+    "errors": {
+      "sample_format_unsupported": "Không dùng được loại tệp này. Hãy tải lên tệp PDF, ảnh chụp hoặc bản quét, tệp Word (.docx) hoặc Excel (.xlsx).",
+      "sample_too_long": "Hãy dùng tệp mẫu có tối đa 10 trang.",
+      "document_not_ready": "Tệp vẫn đang được chuẩn bị. Hãy thử lại sau giây lát.",
+      "draft_failed": "Chúng tôi không soạn được mẫu từ tệp này. Hãy thử bản rõ hơn hoặc bắt đầu từ một mẫu chuẩn.",
+      "draft_deferred": "Hiện chưa soạn nháp được. Chưa có gì được lưu; hãy thử lại sau vài phút.",
+      "not_found": "Tệp đã tải lên không còn nữa. Hãy tải lên lại.",
+      "render_failed": "Không mở được tệp này. Hãy thử bản khác."
+    },
+    "panel": {
+      "title": "Các giá trị chưa xếp được",
+      "count": "{count, plural, one {# giá trị cần gán} other {# giá trị cần gán}}",
+      "empty": "Mọi giá trị trong tệp mẫu của bạn đều đã có trường",
+      "loadError": "Không có danh sách các giá trị chưa xếp được. Bạn vẫn có thể chỉnh sửa mẫu.",
+      "page": "Trang {page}",
+      "cell": "Ô {cell}",
+      "reasons": {
+        "no_field": "Không có trường phù hợp",
+        "key_not_allowed": "Trường không được phép trong khối đó",
+        "text_too_long": "Quá dài cho một nhãn"
+      },
+      "add": "Thêm làm trường",
+      "leaveOut": "Bỏ qua",
+      "hidden": "Tạm ẩn",
+      "showAgain": "Hiện lại",
+      "block": "Khối",
+      "field": "Trường",
+      "confirm": "Thêm",
+      "cancel": "Hủy",
+      "added": "Đã thêm vào {block}",
+      "noKeys": "Không còn trường nào phù hợp với khối này",
+      "hint": "Các giá trị đã ẩn sẽ hiện lại khi bạn tải lại trang. Chưa có gì ở đây được lưu cho đến khi bạn lưu mẫu."
+    },
+    "banner": {
+      "title": "Nháp từ tệp mẫu của bạn · Tắt",
+      "body": "Hãy kiểm tra, gán những giá trị còn lại rồi bật mẫu. Không có gì được phát hành cho đến khi bạn bật."
+    },
+    "publish": {
+      "turnOn": "Bật",
+      "makeDefault": "Đặt làm mặc định cho {language}",
+      "saveVariant": "Lưu làm thiết lập cho người mua",
+      "saveFirst": "Hãy lưu các thay đổi của bạn trước",
+      "turnedOn": "{name} đã bật",
+      "conflict": "Người khác đã thay đổi — hãy tải lại",
+      "reload": "Tải lại"
+    }
   }
 }

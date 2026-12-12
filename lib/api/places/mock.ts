@@ -1,3 +1,4 @@
+import { asciiFold } from "@/lib/ascii-fold";
 import { defineMockOp, mockResponse } from "@/lib/api/core";
 import { masterListsTable } from "@/lib/api/master-lists/mock";
 import type { PlaceRead } from "./hooks";
@@ -17,7 +18,7 @@ export async function searchPlacesMock(query: { q?: string | null; country?: str
     .map((e) => ({ code: e.code, name: e.name, country_code: e.country_code ?? "", subdivision: e.subdivision ?? null, source: "custom", place_kind: e.place_kind ?? null, functions: [], nearest_port: e.nearest_port ?? null }));
   const { PORTS } = await import("@/lib/api/reference/data/ports");
   // UN/LOCODE: the ASCII-folded name contains the phrase, or the code starts with it; ordered by name, then code.
-  const fold = (x: string) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const fold = (x: string) => asciiFold(x).toLowerCase();
   const phrase = fold(q);
   const standard: PlaceRead[] = PORTS.filter((p) => (!country || p.country_code === country) && (!q || fold(p.name).includes(phrase) || p.unlocode.startsWith(q.toUpperCase())))
     .sort((a, b) => a.name.localeCompare(b.name) || a.unlocode.localeCompare(b.unlocode))

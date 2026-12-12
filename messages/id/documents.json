@@ -1846,5 +1846,71 @@
       "title": "Tidak dapat memeriksa dokumen mana yang tidak mutakhir",
       "body": "Coba lagi sebentar lagi."
     }
+  },
+  "fromSample": {
+    "button": "Buat dari contoh",
+    "manual": "Salin templat standar dan ubah di desainer.",
+    "title": "Buat templat dari contoh",
+    "description": "Unggah satu dokumen dalam format Anda atau format pembeli Anda. EximFlow menyusun draf templat darinya dan membiarkannya mati sampai Anda menyalakannya.",
+    "dropTitle": "Letakkan contoh di sini atau pilih berkas",
+    "dropHint": "Berkas PDF, foto atau hasil pindai, berkas Word (.docx) atau Excel (.xlsx), hingga 25 MB.",
+    "language": "Bahasa templat",
+    "name": "Nama (opsional)",
+    "namePlaceholder": "Misalnya, faktur pembeli",
+    "start": "Buat templat",
+    "tryAgain": "Coba lagi",
+    "chooseAnother": "Pilih berkas lain",
+    "progress": "Kemajuan",
+    "steps": {
+      "uploading": "Mengunggah",
+      "preparing": "Menyiapkan halaman",
+      "drafting": "Menyusun draf dari contoh Anda"
+    },
+    "errors": {
+      "sample_format_unsupported": "Jenis berkas ini tidak dapat dipakai. Unggah berkas PDF, foto atau hasil pindai, berkas Word (.docx), atau berkas Excel (.xlsx).",
+      "sample_too_long": "Gunakan contoh dengan paling banyak 10 halaman.",
+      "document_not_ready": "Berkas masih disiapkan. Coba lagi sebentar lagi.",
+      "draft_failed": "Kami tidak dapat menyusun templat dari contoh ini. Coba salinan yang lebih jelas, atau mulai dari templat standar.",
+      "draft_deferred": "Penyusunan draf sedang tidak tersedia. Tidak ada yang tersimpan; coba lagi dalam beberapa menit.",
+      "not_found": "Berkas yang diunggah tidak lagi tersedia. Unggah ulang.",
+      "render_failed": "Berkas ini tidak dapat dibuka. Coba salinan lain."
+    },
+    "panel": {
+      "title": "Nilai yang tidak dapat kami tempatkan",
+      "count": "{count, plural, one {# nilai untuk dipetakan} other {# nilai untuk dipetakan}}",
+      "empty": "Setiap nilai di contoh Anda menemukan bidangnya",
+      "loadError": "Daftar nilai yang tidak dapat ditempatkan tidak tersedia. Anda tetap dapat mengedit templat.",
+      "page": "Halaman {page}",
+      "cell": "Sel {cell}",
+      "reasons": {
+        "no_field": "Tidak ada bidang yang cocok",
+        "key_not_allowed": "Bidang tidak diizinkan di blok itu",
+        "text_too_long": "Terlalu panjang untuk label"
+      },
+      "add": "Tambahkan sebagai bidang",
+      "leaveOut": "Lewati",
+      "hidden": "Disembunyikan untuk sementara",
+      "showAgain": "Tampilkan lagi",
+      "block": "Blok",
+      "field": "Bidang",
+      "confirm": "Tambah",
+      "cancel": "Batal",
+      "added": "Ditambahkan ke {block}",
+      "noKeys": "Tidak ada bidang lain yang cocok untuk blok ini",
+      "hint": "Nilai yang disembunyikan muncul lagi saat halaman dimuat ulang. Tidak ada yang tersimpan di sini sampai Anda menyimpan templat."
+    },
+    "banner": {
+      "title": "Draf dari contoh Anda · Mati",
+      "body": "Periksa, petakan sisanya, lalu nyalakan. Tidak ada yang diterbitkan sampai Anda menyalakannya."
+    },
+    "publish": {
+      "turnOn": "Nyalakan",
+      "makeDefault": "Jadikan utama untuk {language}",
+      "saveVariant": "Simpan sebagai varian pembeli",
+      "saveFirst": "Simpan perubahan Anda dulu",
+      "turnedOn": "{name} menyala",
+      "conflict": "Diubah oleh orang lain — muat ulang",
+      "reload": "Muat ulang"
+    }
   }
 }

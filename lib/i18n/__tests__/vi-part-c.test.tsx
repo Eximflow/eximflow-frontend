@@ -205,6 +205,7 @@ const IDENTICAL_OK = new Map<string, string>([
 /** Keys whose whole Vietnamese value is ASCII, with the reason it has no diacritics. */
 const NO_DIACRITIC_OK = new Map<string, string>([
   ["shipments.record.actions.print", "no diacritics, English: Print"],
+  ["documents.fromSample.panel.page", "no diacritics, English: Page {page}"],
   ["shipments.record.tabs.containers", "no diacritics, English: Containers"],
   ["shipments.share.done", "no diacritics, English: Done"],
   ["shipments.documents.rules", "no diacritics, English: From {source}"],

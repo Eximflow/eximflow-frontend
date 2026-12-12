@@ -7,7 +7,7 @@
 import type { Permission } from "@/lib/permissions-map";
 import { mockError } from "@/lib/api/core/mock";
 import { buildAgeingReport, ageingToRows } from "./ageing";
-import { reportDefinition } from "./catalogue";
+import { LICENCE_PROGRAMMES, reportDefinition } from "./catalogue";
 import { BUYERS, PEOPLE, PORTS, fxRate, type FxDataset, type FxShipment } from "./fixtures";
 import {
   addDays,
@@ -42,6 +42,8 @@ export interface EngineContext {
   fiscalStartMonth: number;
   /** Realisation period in days for the home pack (India: 9 months). */
   realisationDays: number;
+  /** The workspace's home pack: its duty-relief programmes are the licence types (licences report). */
+  homePack?: string;
   rateSource?: FxRateUsed["source"];
 }
 
@@ -237,7 +239,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
         return {
           id: l.id,
           href: `/letters-of-credit/${l.id}`,
-          tone: l.status === "expired" || l.status === "fully_utilised" ? null : exp.tone === "neutral" ? null : exp.tone,
+          tone: l.status === "expired" || l.status === "closed" ? null : exp.tone === "neutral" ? null : exp.tone,
           cells: {
             lc: l.number,
             buyer: party(l.buyer),
@@ -250,6 +252,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
             expiry: l.expiry,
             presentation_days: l.presentation_days,
             status: l.status,
+            currency: l.currency,
           },
           dims: { status: l.status, expiry: l.expiry, buyer: l.buyer.id, currency: l.currency, bank: l.bank, expiry_month: monthKey(l.expiry) },
           labels: { buyer: l.buyer.name, bank: l.bank, currency: l.currency },
@@ -316,18 +319,23 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
           };
         });
 
-    case "licences":
-      return ds.licences.map((l) => {
+    case "licences": {
+      // The seed rows carry the Indian programmes; another pack's licences cycle through its own.
+      // A home pack without relief programmes has no licences report (the mock gates it; no rows here either).
+      const programmes = Object.keys(LICENCE_PROGRAMMES[ctx.homePack ?? "IN"] ?? {});
+      if (!programmes.length) return [];
+      return ds.licences.map((l, li) => {
+        const type = programmes.includes(l.type) ? l.type : programmes[li % programmes.length];
         const balance = subExact(l.eo_required_inr, l.eo_fulfilled_inr, 2);
         const dl = deadlineState(l.eo_deadline, today, 90, 30);
-        const open = l.status === "open";
+        const open = l.status === "active";
         return {
           id: l.id,
           href: `/licences/${l.id}`,
           tone: open && dl.tone !== "neutral" ? dl.tone : null,
           cells: {
             licence: l.number,
-            type: l.type,
+            type,
             issued: l.issued,
             eo_required_base: rates.convert(l.eo_required_inr, "INR"),
             eo_fulfilled_base: rates.convert(l.eo_fulfilled_inr, "INR"),
@@ -336,9 +344,10 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
             eo_deadline: l.eo_deadline,
             status: l.status,
           },
-          dims: { type: l.type, status: l.status, eo_deadline: l.eo_deadline },
+          dims: { type, status: l.status, eo_deadline: l.eo_deadline },
         };
       });
+    }
 
     case "ageing":
       return []; // served by runAgeing
