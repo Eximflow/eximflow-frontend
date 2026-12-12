@@ -7,9 +7,6 @@ import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
 import { addDays, dayKey } from "@/lib/dates";
-import { mockProduct } from "@/lib/api/products/mock";
-import { getParty } from "@/lib/api/parties/mock/state";
-import { findShipmentContext } from "@/lib/api/shipment-ops/context";
 import { isFilledValue } from "./paths";
 
 type Kind = "quotation" | "party" | "contact" | "message" | "sales_order" | "purchase_order" | "product" | "company_profile" | "registration" | "shipment_booking" | "packing_list" | "product_dg" | "party_document_requirements";
@@ -455,11 +452,15 @@ KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
 
 const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
 
-/** Whether a shipment, product or party exists in the mocks. */
-function subjectExists(type: string, id: string): boolean {
-  if (type === "shipment") return !!findShipmentContext(id);
-  if (type === "product") return !!mockProduct(id);
+/**
+ * Whether a shipment, product or party exists in the mocks. The record mocks load lazily: a static import would put
+ * the products, parties and shipment mocks in every page that uses AI drafts (the /shipments budget, #261).
+ */
+async function subjectExists(type: string, id: string): Promise<boolean> {
+  if (type === "shipment") return !!(await import("@/lib/api/shipment-ops/context")).findShipmentContext(id);
+  if (type === "product") return !!(await import("@/lib/api/products/mock")).mockProduct(id);
   if (type === "party") {
+    const { getParty } = await import("@/lib/api/parties/mock/state");
     try {
       getParty(id);
       return true;
@@ -489,7 +490,7 @@ function defineHandlers(): void {
     const b = body!;
     if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
     // --- 261 an unknown record is a 404, as in the backend (only the 261 kinds look their subject up)
-    if (b.subject && KIND_261.has(b.kind as Kind) && !subjectExists(b.subject.type, b.subject.id)) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
+    if (b.subject && KIND_261.has(b.kind as Kind) && !(await subjectExists(b.subject.type, b.subject.id))) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
     // --- end 261
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;
@@ -519,7 +520,7 @@ function defineHandlers(): void {
     if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, from_source: false, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
     // --- end 260
     // --- 261 the first packing row belongs to the shipment's first line
-    const line = b.kind === "packing_list" && b.subject ? findShipmentContext(b.subject.id)?.lines[0] : undefined;
+    const line = b.kind === "packing_list" && b.subject ? (await import("@/lib/api/shipment-ops/context")).findShipmentContext(b.subject.id)?.lines[0] : undefined;
     if (line && !filled(current, "packages.0.shipment_line_id")) fields.unshift({ path: "packages.0.shipment_line_id", label: "Shipment line", value: line.id, confidence: 0.9, display: line.description, reasoning: null, from_source: false, evidence: [{ ...src.make(line.description), verified: true }] });
     // --- end 261
     const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
