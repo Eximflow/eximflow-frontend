@@ -69,6 +69,10 @@ const PENDING_MOCKS: Readonly<Partial<Record<OperationId, string>>> = {
   set_accounting_mappings: UNTRACKED,
   sync_tally_now: UNTRACKED,
   upload_onboarding_files: UNTRACKED,
+  // TODO(sync): BE #266 bank statement CSV column rule per account: no screen or mock yet
+  set_bank_account_statement_rule: UNTRACKED,
+  preview_bank_account_statement_rule: UNTRACKED,
+  delete_bank_account_statement_rule: UNTRACKED,
   // drives (connect, browse, update)
   browse_drive: DRIVES,
   connect_drive: DRIVES,
