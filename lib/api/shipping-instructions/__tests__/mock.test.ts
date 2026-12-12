@@ -4,7 +4,8 @@ import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { SHIPMENT_IDS, PARTIES } from "@/lib/api/shipment-ops/fixtures";
-import { cutoffsRead, resetShipmentOps } from "@/lib/api/shipment-ops/state";
+import { ATTACHMENT_KEYS } from "@/lib/api/documents/__tests__/attachment-keys";
+import { cutoffsRead, opsOf, resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { apiError } from "@/lib/api/shipment-ops/__tests__/helpers";
 import { resetSiMock, shippingInstructionsApi } from "../index";
 
@@ -79,5 +80,18 @@ describe("shipping instructions mock", () => {
     expect(doc.document_type_code).toBe("SI");
     const msg = await callOp("send_shipping_instructions", { path: { shipment_id: S.s0418 }, body: { channel: "email", confirm_first_contact: false } });
     expect(msg.status).toBe("queued");
+  });
+});
+
+describe("send-time out-of-date attachment (#551)", () => {
+  it("flags the SI only when its generated document is issued, current and out of date", async () => {
+    const rec = [...opsOf(S.s0418).documents].reverse().find((x) => x.type === "SI")!;
+    expect((await shippingInstructionsApi.send(S.s0418, {})).attachments[0].out_of_date).toBe(false);
+    Object.assign(rec, { out_of_date: true }); // still a draft: a reissue does not act on it
+    expect((await shippingInstructionsApi.send(S.s0418, {})).attachments[0].out_of_date).toBe(false);
+    Object.assign(rec, { status: "issued" });
+    const msg = await shippingInstructionsApi.send(S.s0418, {});
+    expect(msg.attachments[0].out_of_date).toBe(true);
+    expect(Object.keys(msg.attachments[0]).sort()).toEqual(ATTACHMENT_KEYS);
   });
 });

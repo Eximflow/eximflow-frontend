@@ -685,11 +685,24 @@
       "failed": "失敗"
     },
     "runs": "最近發送",
+    "runsMore": "顯示較早的寄送",
+    "viewApproval": "查看核准",
+    "runError": {
+      "creator_no_access": "設定此排程的人已無法開啟此報表。",
+      "saved_view_unavailable": "已儲存的檢視已被移除。",
+      "report_unavailable": "此報表在工作區中已無法使用。",
+      "too_many_rows": "報表列數過多，無法寄送。請用已儲存的檢視縮小範圍。",
+      "target_not_supported": "此內容無法依排程寄送。",
+      "external_not_sent": "已寄給你的團隊。公司外部收件者因核准已失效而被略過。",
+      "render_failed": "無法產生檔案，下次將重試。",
+      "unknown": "本次寄送未完成。"
+    },
     "trigger": {
       "schedule": "按定時設定",
       "manual": "手動發送"
     },
     "sent": "已發送予 {count, plural, other {# 人}}",
+    "skippedEmpty": "未寄送：報表沒有列。",
     "errors": {
       "nameRequired": "請為定時命名",
       "nameTooLong": "請將名稱縮短",
@@ -748,7 +761,7 @@
       "7": "日"
     },
     "defaultView": "開啟時的報告",
-    "editAndAsk": "編輯並重新申請",
+    "editAndAsk": "編輯排程",
     "help": "報告會以檔案形式發出，並套用所選檢視的篩選條件。",
     "insideOnly": "只有工作區內的人士會收到。",
     "listMeta": "按定時以電郵發送的報告及儀表板",
@@ -771,8 +784,8 @@
     "rejected": "已拒絕定時",
     "rejectedBanner": "已拒絕：{reason}",
     "removeRecipient": "移除 {name}",
-    "reopens": "你新增了一個公司以外的地址。定時在發送前須重新獲得批准。",
-    "restored": "已還原定時。在恢復之前會保持暫停。",
+    "reopens": "此變更需要重新核准。核准前，排程不會寄送。",
+    "restored": "已還原排程。",
     "resumed": "已恢復定時",
     "saveForApproval": "儲存並申請批准",
     "saved": "已定時報告",

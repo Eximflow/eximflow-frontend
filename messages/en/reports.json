@@ -685,11 +685,24 @@
       "failed": "Failed"
     },
     "runs": "Recent sends",
+    "runsMore": "Show older sends",
+    "viewApproval": "View approval",
+    "runError": {
+      "creator_no_access": "The person who set this up can no longer open this report.",
+      "saved_view_unavailable": "The saved view was removed.",
+      "report_unavailable": "This report isn't available in the workspace any more.",
+      "too_many_rows": "The report has too many rows to send. Narrow it with a saved view.",
+      "target_not_supported": "This can't be sent on a schedule.",
+      "external_not_sent": "Sent to your team. Outside recipients were left out because their approval isn't current.",
+      "render_failed": "The file couldn't be made. It will try again next time.",
+      "unknown": "This send didn't complete."
+    },
     "trigger": {
       "schedule": "On schedule",
       "manual": "Sent by hand"
     },
     "sent": "Sent to {count, plural, one {# person} other {# people}}",
+    "skippedEmpty": "Nothing sent: the report has no rows.",
     "errors": {
       "nameRequired": "Name it",
       "nameTooLong": "Keep the name shorter",
@@ -748,7 +761,7 @@
       "7": "Sun"
     },
     "defaultView": "The report as it opens",
-    "editAndAsk": "Edit and ask again",
+    "editAndAsk": "Edit schedule",
     "help": "The report goes out as a file with the filters of the view you pick.",
     "insideOnly": "Only people in your workspace get it.",
     "listMeta": "Reports and dashboards emailed on a schedule",
@@ -771,8 +784,8 @@
     "rejected": "Schedule rejected",
     "rejectedBanner": "Rejected: {reason}",
     "removeRecipient": "Remove {name}",
-    "reopens": "You added an address outside the company. The schedule waits for an approval again before it sends.",
-    "restored": "Schedule restored. It's paused until you resume it.",
+    "reopens": "This change needs an approval again. The schedule waits for one before it sends.",
+    "restored": "Schedule restored.",
     "resumed": "Schedule resumed",
     "saveForApproval": "Save and ask for approval",
     "saved": "Report scheduled",
