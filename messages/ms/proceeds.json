@@ -644,6 +644,29 @@
     "completeStage": "Selesaikan {stage}",
     "invoiceDraftNote": "{count, plural, one {Draf ini meliputi # invois bagi dokumen.} other {Draf ini meliputi # invois bagi dokumen.}}",
     "missingStepSr": "Langkah seterusnya yang tiada",
-    "applyFilters": "Guna penapis"
+    "applyFilters": "Guna penapis",
+    "bankView": {
+      "title": "Pandangan bank",
+      "notChecked": "Belum disemak dengan bank",
+      "shownOpen": "Bank menunjukkan terbuka, disemak pada {date}",
+      "shownClosed": "Bank menunjukkan ditutup, disemak pada {date}",
+      "differs": "Berbeza daripada rekod kami",
+      "closedButBankOpen": "Kami tunjukkan ini sudah ditutup; bank masih menunjukkannya terbuka.",
+      "record": "Rekodkan pandangan bank",
+      "description": "Apa yang ditunjukkan penjejakan eksport bank untuk {number}.",
+      "statusLabel": "Apa yang ditunjukkan bank",
+      "statusOpen": "Bank menunjukkan terbuka",
+      "statusClosed": "Bank menunjukkan ditutup",
+      "checkedOn": "Disemak pada",
+      "note": "Nota",
+      "history": "Untuk mengubahnya, rekodkan jawapan baharu; jawapan terdahulu kekal dalam sejarah.",
+      "save": "Simpan pandangan bank",
+      "saved": "Pandangan bank disimpan untuk {number}",
+      "dateRequired": "Pilih tarikh anda menyemak.",
+      "futureDate": "Tarikh tidak boleh pada masa hadapan.",
+      "changed": "Ini telah berubah. Versi terkini dipaparkan, semak dan simpan semula.",
+      "filter": "Berbeza daripada bank"
+    },
+    "unavailable": "Rekod ini tidak lagi tersedia."
   }
 }
