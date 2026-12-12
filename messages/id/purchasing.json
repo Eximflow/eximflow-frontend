@@ -119,12 +119,9 @@
     "received_on_future": "Tanggal penerimaan tidak boleh di masa depan.",
     "warehouse_unknown": "Pilih gudang.",
     "receipt_reversed": "Penerimaan ini sudah dibalik.",
-    "lot_no_required": "Masukkan nomor lot.",
-    "lot_no_taken": "Nomor lot ini sudah digunakan untuk produk tersebut.",
     "quantity_positive": "Masukkan kuantitas di atas nol.",
-    "lot_not_released": "Lot ini belum dirilis untuk digunakan.",
     "lot_expired": "Lot ini sudah melewati tanggal kedaluwarsa.",
-    "insufficient_stock": "Hanya {free} yang tersedia pada lot ini.",
+    "insufficient_stock": "Hanya {available} {unit} yang tersedia pada lot ini.",
     "lot_allocated": "{reserved} dicadangkan dari lot ini. Lepaskan dahulu pencadangannya.",
     "subject_unknown": "Pilih pesanan penjualan atau pengiriman yang terbuka.",
     "agency_required": "Sebutkan lembaga inspeksi.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "Itu melebihi sisa yang harus dibayar ({left}).",
     "payee_not_supplier": "Penerima pembayaran harus pemasok pesanan ini.",
     "outgoing_payment_locked": "Pembayaran yang dicatat hanya menerima catatan dan referensi. Batalkan lalu catat ulang.",
-    "lot_on_hold": "Lot ini ditahan sehingga tidak dapat dicadangkan."
+    "lot_on_hold": "Lot ini ditahan sehingga tidak dapat dicadangkan.",
+    "over_allocation": "Baris ini membutuhkan {needed} {unit}, dan {allocated} {unit} sudah dicadangkan.",
+    "hold_reason": "Isi alasan lot ditahan.",
+    "order_not_open": "Stok hanya dapat dicadangkan untuk pesanan terbuka, bukan yang sudah dikirim, ditutup, atau dibatalkan.",
+    "product_mismatch": "Lot ini untuk produk yang berbeda dari baris."
   },
   "common": {
     "cancel": "Batal",
@@ -428,7 +429,6 @@
     "accepted": "Diterima baik",
     "rejected": "Ditolak",
     "rejectionReason": "Alasan ditolak",
-    "lotNo": "No. lot",
     "lotAuto": "Dibuat otomatis",
     "batchNo": "No. batch",
     "mfg": "Diproduksi pada",
@@ -484,7 +484,6 @@
     "warehouse": "Gudang",
     "mfg": "Diproduksi",
     "expiry": "Kedaluwarsa",
-    "qc": "QC",
     "receipt": "Penerimaan",
     "openLot": "Buka lot",
     "showLots": "Tampilkan lot",
@@ -532,7 +531,10 @@
     "files": "Berkas",
     "receipt": "Penerimaan barang",
     "unitCost": "Biaya satuan",
-    "received": "Diterima"
+    "received": "Diterima",
+    "holdReason": "Alasan penahanan",
+    "holdReasonRequired": "Isi alasan lot ditahan.",
+    "releaseReason": "Alasan"
   },
   "allocate": {
     "title": "Cadangkan stok",
@@ -549,7 +551,12 @@
     "reserve": "Cadangkan",
     "reserveFrom": "Cadangkan dari {lot}",
     "confirm": "{count, plural, =0 {Cadangkan} other {Cadangkan dari # lot}}",
-    "done": "{count, plural, other {Dicadangkan dari # lot}} untuk {ref}"
+    "done": "{count, plural, other {Dicadangkan dari # lot}} untuk {ref}",
+    "line": "Baris",
+    "pickLine": "Pilih baris",
+    "noLine": "Tidak ada baris pada pesanan atau pengiriman ini untuk produk ini.",
+    "noOrders": "Tidak ada pesanan terbuka.",
+    "noShipments": "Tidak ada pengiriman yang berjalan."
   },
   "opening": {
     "title": "Tambah stok awal",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Pilih gudang",
     "quantity": "Kuantitas ({unit})",
     "confirm": "Tambah lot",
-    "done": "Lot {lot} ditambahkan"
+    "done": "Lot {lot} ditambahkan",
+    "reason": "Alasan",
+    "reasonRequired": "Isi alasan menambahkan stok ini.",
+    "lotAssigned": "Nomor lot diberikan saat Anda menambahkan lot."
   },
   "inspect": {
     "title": "Catat inspeksi",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Bahan baku",
-      "capital_goods": "Barang modal"
+      "capital_goods": "Barang modal",
+      "tools": "Cetakan, die, dan perkakas"
     },
     "basis": {
       "per_unit": "Per satuan hasil",

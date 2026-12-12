@@ -119,12 +119,9 @@
     "received_on_future": "A data de recebimento não pode ser futura.",
     "warehouse_unknown": "Escolha um armazém.",
     "receipt_reversed": "Este recebimento foi estornado.",
-    "lot_no_required": "Informe o número do lote.",
-    "lot_no_taken": "Este número de lote já é usado para o produto.",
     "quantity_positive": "Digite uma quantidade acima de zero.",
-    "lot_not_released": "Este lote ainda não está liberado para uso.",
     "lot_expired": "A validade deste lote já passou.",
-    "insufficient_stock": "Só {free} está livre neste lote.",
+    "insufficient_stock": "Só {available} {unit} está livre neste lote.",
     "lot_allocated": "{reserved} está reservado deste lote. Libere as reservas primeiro.",
     "subject_unknown": "Escolha um pedido de venda ou embarque em aberto.",
     "agency_required": "Informe a empresa de inspeção.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "É mais do que o que resta pagar ({left}).",
     "payee_not_supplier": "O beneficiário precisa ser o fornecedor deste pedido.",
     "outgoing_payment_locked": "Um pagamento registrado aceita apenas notas e referências. Cancele-o e registre de novo.",
-    "lot_on_hold": "Este lote está retido, por isso não pode ser reservado."
+    "lot_on_hold": "Este lote está retido, por isso não pode ser reservado.",
+    "over_allocation": "A linha precisa de {needed} {unit}, e {allocated} {unit} já estão reservados.",
+    "hold_reason": "Diga por que o lote está retido.",
+    "order_not_open": "O estoque só pode ser reservado para pedidos abertos, não enviados, encerrados ou cancelados.",
+    "product_mismatch": "Este lote é de um produto diferente do da linha."
   },
   "common": {
     "cancel": "Cancelar",
@@ -428,7 +429,6 @@
     "accepted": "Aceito",
     "rejected": "Rejeitado",
     "rejectionReason": "Motivo da rejeição",
-    "lotNo": "Nº do lote",
     "lotAuto": "Gerado",
     "batchNo": "Nº do lote do fabricante",
     "mfg": "Fabricado em",
@@ -484,7 +484,6 @@
     "warehouse": "Armazém",
     "mfg": "Fabricado",
     "expiry": "Validade",
-    "qc": "QC",
     "receipt": "Recebimento",
     "openLot": "Abrir lote",
     "showLots": "Mostrar lotes",
@@ -532,7 +531,10 @@
     "files": "Arquivos",
     "receipt": "Recebimento de mercadoria",
     "unitCost": "Custo unitário",
-    "received": "Recebido"
+    "received": "Recebido",
+    "holdReason": "Motivo da retenção",
+    "holdReasonRequired": "Diga por que o lote está retido.",
+    "releaseReason": "Motivo"
   },
   "allocate": {
     "title": "Reservar estoque",
@@ -549,7 +551,12 @@
     "reserve": "Reservar",
     "reserveFrom": "Reservar do lote {lot}",
     "confirm": "{count, plural, =0 {Reservar} one {Reservar do # lote} other {Reservar dos # lotes}}",
-    "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}"
+    "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}",
+    "line": "Linha",
+    "pickLine": "Escolha uma linha",
+    "noLine": "Nenhuma linha deste pedido ou embarque é deste produto.",
+    "noOrders": "Nenhum pedido aberto.",
+    "noShipments": "Nenhum embarque em andamento."
   },
   "opening": {
     "title": "Adicionar estoque inicial",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Escolha o armazém",
     "quantity": "Quantidade ({unit})",
     "confirm": "Adicionar lote",
-    "done": "Lote {lot} adicionado"
+    "done": "Lote {lot} adicionado",
+    "reason": "Motivo",
+    "reasonRequired": "Diga por que você está adicionando este estoque.",
+    "lotAssigned": "O número do lote é atribuído ao adicionar o lote."
   },
   "inspect": {
     "title": "Registrar inspeção",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Insumos",
-      "capital_goods": "Bens de capital"
+      "capital_goods": "Bens de capital",
+      "tools": "Moldes, matrizes e ferramentas"
     },
     "basis": {
       "per_unit": "Por unidade produzida",

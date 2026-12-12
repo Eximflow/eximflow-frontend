@@ -817,6 +817,9 @@
       "capPer": "每 {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} 繼續沿用你的國家規則包比率，儲存成本表時會保留。"
+    },
+    "draft": {
+      "pickLine": "選擇報價項目"
     }
   },
   "marginDialog": {

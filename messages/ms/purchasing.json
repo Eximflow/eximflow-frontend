@@ -119,12 +119,9 @@
     "received_on_future": "Tarikh penerimaan tidak boleh pada masa hadapan.",
     "warehouse_unknown": "Pilih gudang.",
     "receipt_reversed": "Penerimaan ini telah dibalikkan.",
-    "lot_no_required": "Masukkan nombor lot.",
-    "lot_no_taken": "Nombor lot ini sudah digunakan untuk produk ini.",
     "quantity_positive": "Masukkan kuantiti melebihi sifar.",
-    "lot_not_released": "Lot ini belum dilepaskan untuk digunakan.",
     "lot_expired": "Lot ini telah melepasi tarikh tamatnya.",
-    "insufficient_stock": "Hanya {free} yang bebas dalam lot ini.",
+    "insufficient_stock": "Hanya {available} {unit} yang bebas dalam lot ini.",
     "lot_allocated": "{reserved} dirizabkan daripada lot ini. Lepaskan rizab dahulu.",
     "subject_unknown": "Pilih pesanan jualan atau penghantaran yang terbuka.",
     "agency_required": "Namakan agensi pemeriksaan.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "Itu lebih daripada yang berbaki untuk dibayar ({left}).",
     "payee_not_supplier": "Penerima bayaran mesti pembekal pesanan ini.",
     "outgoing_payment_locked": "Bayaran yang direkodkan hanya menerima nota dan rujukan. Batalkannya dan rekod semula.",
-    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan."
+    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan.",
+    "over_allocation": "Baris ini memerlukan {needed} {unit}, dan {allocated} {unit} sudah dirizabkan.",
+    "hold_reason": "Nyatakan sebab lot ditahan.",
+    "order_not_open": "Stok hanya boleh dirizabkan untuk pesanan terbuka, bukan yang telah dihantar, ditutup atau dibatalkan.",
+    "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris."
   },
   "common": {
     "cancel": "Batal",
@@ -428,7 +429,6 @@
     "accepted": "Diterima",
     "rejected": "Ditolak",
     "rejectionReason": "Sebab ditolak",
-    "lotNo": "No. lot",
     "lotAuto": "Dijana",
     "batchNo": "No. batch",
     "mfg": "Dibuat pada",
@@ -484,7 +484,6 @@
     "warehouse": "Gudang",
     "mfg": "Dibuat",
     "expiry": "Tamat",
-    "qc": "QC",
     "receipt": "Penerimaan",
     "openLot": "Buka lot",
     "showLots": "Tunjuk lot",
@@ -532,7 +531,10 @@
     "files": "Fail",
     "receipt": "Penerimaan barangan",
     "unitCost": "Kos seunit",
-    "received": "Diterima"
+    "received": "Diterima",
+    "holdReason": "Sebab ditahan",
+    "holdReasonRequired": "Nyatakan sebab lot ditahan.",
+    "releaseReason": "Sebab"
   },
   "allocate": {
     "title": "Rizab stok",
@@ -549,7 +551,12 @@
     "reserve": "Rizab",
     "reserveFrom": "Rizab daripada {lot}",
     "confirm": "{count, plural, =0 {Rizab} one {Rizab daripada # lot} other {Rizab daripada # lot}}",
-    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}"
+    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}",
+    "line": "Baris",
+    "pickLine": "Pilih baris",
+    "noLine": "Tiada baris dalam pesanan atau penghantaran ini untuk produk ini.",
+    "noOrders": "Tiada pesanan terbuka.",
+    "noShipments": "Tiada penghantaran aktif."
   },
   "opening": {
     "title": "Tambah stok pembukaan",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Pilih gudang",
     "quantity": "Kuantiti ({unit})",
     "confirm": "Tambah lot",
-    "done": "Lot {lot} ditambah"
+    "done": "Lot {lot} ditambah",
+    "reason": "Sebab",
+    "reasonRequired": "Nyatakan sebab anda menambah stok ini.",
+    "lotAssigned": "Nombor lot diberikan semasa anda menambah lot."
   },
   "inspect": {
     "title": "Rekod pemeriksaan",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Input",
-      "capital_goods": "Barangan modal"
+      "capital_goods": "Barangan modal",
+      "tools": "Acuan, die dan alatan"
     },
     "basis": {
       "per_unit": "Setiap unit keluaran",

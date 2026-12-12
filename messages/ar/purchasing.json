@@ -119,12 +119,9 @@
     "received_on_future": "لا يمكن أن يكون تاريخ الاستلام في المستقبل.",
     "warehouse_unknown": "اختر مستودعًا.",
     "receipt_reversed": "عُكس هذا الاستلام.",
-    "lot_no_required": "أدخل رقم الدفعة.",
-    "lot_no_taken": "رقم الدفعة هذا مستخدم بالفعل لهذا المنتج.",
     "quantity_positive": "أدخل كمية أكبر من صفر.",
-    "lot_not_released": "لم يُفرج عن هذه الدفعة للاستخدام بعد.",
     "lot_expired": "تجاوزت هذه الدفعة تاريخ انتهاء صلاحيتها.",
-    "insufficient_stock": "المتاح في هذه الدفعة {free} فقط.",
+    "insufficient_stock": "المتاح في هذه الدفعة {available} {unit} فقط.",
     "lot_allocated": "{reserved} محجوزة من هذه الدفعة. ألغِ الحجوزات أولًا.",
     "subject_unknown": "اختر أمر بيع أو شحنة مفتوحة.",
     "agency_required": "سمِّ جهة الفحص.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "هذا أكثر من المتبقي للدفع ({left}).",
     "payee_not_supplier": "يجب أن يكون المستفيد هو مورّد هذا الأمر.",
     "outgoing_payment_locked": "الدفعة المسجّلة تقبل الملاحظات والمراجع فقط. ألغِها وسجّلها من جديد.",
-    "lot_on_hold": "هذه الدفعة معلّقة، لذا لا يمكن حجزها."
+    "lot_on_hold": "هذه الدفعة معلّقة، لذا لا يمكن حجزها.",
+    "over_allocation": "يحتاج البند إلى {needed} {unit}، وقد حُجز {allocated} {unit} بالفعل.",
+    "hold_reason": "اذكر سبب تعليق الدفعة.",
+    "order_not_open": "لا يُحجز المخزون إلا للأوامر المفتوحة، لا المشحونة أو المغلقة أو الملغاة.",
+    "product_mismatch": "هذه الدفعة لمنتج مختلف عن منتج البند."
   },
   "common": {
     "cancel": "إلغاء",
@@ -428,7 +429,6 @@
     "accepted": "المقبول",
     "rejected": "المرفوض",
     "rejectionReason": "سبب الرفض",
-    "lotNo": "رقم الدفعة",
     "lotAuto": "مولَّد",
     "batchNo": "رقم التشغيلة",
     "mfg": "تاريخ الصنع",
@@ -484,7 +484,6 @@
     "warehouse": "المستودع",
     "mfg": "الصنع",
     "expiry": "الانتهاء",
-    "qc": "مراقبة الجودة",
     "receipt": "الاستلام",
     "openLot": "افتح الدفعة",
     "showLots": "اعرض الدفعات",
@@ -532,7 +531,10 @@
     "files": "الملفات",
     "receipt": "استلام البضائع",
     "unitCost": "تكلفة الوحدة",
-    "received": "المستلم"
+    "received": "المستلم",
+    "holdReason": "سبب التعليق",
+    "holdReasonRequired": "اذكر سبب تعليق الدفعة.",
+    "releaseReason": "السبب"
   },
   "allocate": {
     "title": "احجز مخزونًا",
@@ -549,7 +551,12 @@
     "reserve": "احجز",
     "reserveFrom": "احجز من {lot}",
     "confirm": "{count, plural, =0 {احجز} one {احجز من دفعة واحدة} two {احجز من دفعتين} few {احجز من # دفعات} many {احجز من # دفعة} other {احجز من # دفعة}}",
-    "done": "{count, plural, one {حُجز من دفعة واحدة} two {حُجز من دفعتين} few {حُجز من # دفعات} many {حُجز من # دفعة} other {حُجز من # دفعة}} لـ {ref}"
+    "done": "{count, plural, one {حُجز من دفعة واحدة} two {حُجز من دفعتين} few {حُجز من # دفعات} many {حُجز من # دفعة} other {حُجز من # دفعة}} لـ {ref}",
+    "line": "البند",
+    "pickLine": "اختر بندًا",
+    "noLine": "لا يوجد بند في هذا الأمر أو الشحنة لهذا المنتج.",
+    "noOrders": "لا توجد أوامر مفتوحة.",
+    "noShipments": "لا توجد شحنات جارية."
   },
   "opening": {
     "title": "أضف مخزونًا افتتاحيًا",
@@ -558,7 +565,10 @@
     "warehouseRequired": "اختر المستودع",
     "quantity": "الكمية ({unit})",
     "confirm": "أضف الدفعة",
-    "done": "تمت إضافة الدفعة {lot}"
+    "done": "تمت إضافة الدفعة {lot}",
+    "reason": "السبب",
+    "reasonRequired": "اذكر سبب إضافة هذا المخزون.",
+    "lotAssigned": "يُعطى رقم الدفعة عند إضافتها."
   },
   "inspect": {
     "title": "سجّل فحصًا",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "مدخلات",
-      "capital_goods": "سلع رأسمالية"
+      "capital_goods": "سلع رأسمالية",
+      "tools": "قوالب وأدوات"
     },
     "basis": {
       "per_unit": "لكل وحدة إنتاج",

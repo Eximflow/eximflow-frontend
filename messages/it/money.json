@@ -306,6 +306,11 @@
         "reference_long": "Usa al massimo 120 caratteri.",
         "notes_long": "Usa al massimo 500 caratteri."
       }
+    },
+    "draft": {
+      "button": "Redigi nota di credito",
+      "nothingOutstanding": "Questa fattura non ha importi da incassare, quindi non c'è alcun pagamento parziale da accreditare.",
+      "openMatching": "Apri l'abbinamento del pagamento ricevuto"
     }
   },
   "allocate": {

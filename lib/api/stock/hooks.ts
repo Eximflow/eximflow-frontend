@@ -1,12 +1,12 @@
 "use client";
 
-/** TanStack Query hooks for goods receipts, stock, lots, allocations and inspections. Lot and stock reads are the real API. */
-import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+/** TanStack Query hooks for goods receipts, stock, lots, allocations and inspections. Receipts, lots and stock (reads and writes) are the real API. */
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingKeys } from "@/lib/api/purchasing";
 import { stockApi, stockKeys } from "./index";
-import type { AllocationCreate, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
+import type { CoaResult, FefoQuery, FefoSuggestion, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCoa, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
 
 const PO_DETAILS = ["orders", "get_purchase_order"] as const;
 
@@ -111,6 +111,7 @@ export function useLotCoa(id: string | null | undefined) {
   return useQuery({ queryKey: stockKeys.coa(id ?? ""), queryFn: ({ signal }) => stockApi().lotCoa(id!, signal), enabled: !!id });
 }
 
+/** STK-01 opening stock. The backend numbers the lot; the new lot is in the answer. */
 export function useCreateLot() {
   return useOptimisticMutation<LotDetail, LotCreate>({
     mutationFn: (body, idempotencyKey) => stockApi().createLot(body, { idempotencyKey }),
@@ -118,7 +119,7 @@ export function useCreateLot() {
   });
 }
 
-/** QC status, dates, CoA results (QC-02). The lot is replaced by the server's answer (its status and quantities are derived). */
+/** STK-02 edit and hold: dates, batch, bin, notes, and `status` (`on_hold` needs `hold_reason`). The lot is replaced by the server's answer. */
 export function useUpdateLot(id: string) {
   return useOptimisticMutation<LotDetail, { body: LotUpdate; version: number }>({
     mutationFn: ({ body, version }) => stockApi().updateLot(id, body, version),
@@ -127,18 +128,17 @@ export function useUpdateLot(id: string) {
   });
 }
 
-/** STK-03 reserve (one lot at a time; the dialog may call it per FEFO pick). */
-export function useAllocateLot(lotId: string) {
-  return useOptimisticMutation<LotDetail, AllocationCreate>({
-    mutationFn: (body, idempotencyKey) => stockApi().allocate(lotId, body, { idempotencyKey }),
-    onData: (data, _v, set) => set(stockKeys.lot(lotId), data),
-    invalidate: () => [stockKeys.all],
+// TRANSITIONAL: removed by the QC-02 follow-up
+export function useSaveLotCoa(id: string) {
+  return useOptimisticMutation<LotCoa, { results?: CoaResult[]; coa_document_id?: string | null }>({
+    mutationFn: (body) => stockApi().saveLotCoa(id, body),
+    invalidate: () => [stockKeys.coa(id)],
   });
 }
 
 export function useDeallocateLot(lotId: string) {
-  return useOptimisticMutation<LotDetail, { allocationId: string }>({
-    mutationFn: ({ allocationId }) => stockApi().deallocate(lotId, allocationId),
+  return useOptimisticMutation<LotDetail, { allocationId: string; reason?: string | null; version: number }>({
+    mutationFn: ({ allocationId, reason, version }) => stockApi().deallocate(lotId, allocationId, reason ?? null, version),
     optimistic: ({ allocationId }) => [
       {
         key: stockKeys.lot(lotId),
@@ -151,6 +151,11 @@ export function useDeallocateLot(lotId: string) {
     onData: (data, _v, set) => set(stockKeys.lot(lotId), data),
     invalidate: () => [stockKeys.all],
   });
+}
+
+/** "Suggest lots": the backend's first-expiry-first-out plan for a quantity. Nothing is reserved. */
+export function useSuggestFefo() {
+  return useMutation<FefoSuggestion, Error, FefoQuery>({ mutationFn: (query) => stockApi().suggestFefo(query) });
 }
 
 export function useInspections(lotId?: string | null) {

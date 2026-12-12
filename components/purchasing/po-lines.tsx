@@ -1,7 +1,7 @@
 "use client";
 
 // PO-02 Lines tab: the lines grid (GridEditor) with the running total, and the order's terms.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { GridEditor, type GridColumn, type GridRow as EditorRow, type PickerOption } from "@/components/patterns";
 import { Button, useToast } from "@/components/ui";
 import { isConflictError } from "@/lib/api/core/errors";
@@ -131,6 +131,11 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
   const [base, setBase] = useState<{ version: number; rows: PoRow[] }>({ version: po.version, rows: initial });
   const [seen, setSeen] = useState({ version: po.version, catalogue: catalogue.items.length });
   const [error, setError] = useState<string | null>(null);
+  // The rows as they are now: a save whose refetch settles late must not replace rows edited meanwhile.
+  const rowsRef = useRef(rows);
+  useLayoutEffect(() => {
+    rowsRef.current = rows;
+  }, [rows]);
   const meaningful = (rs: PoRow[]) => rs.filter((r) => r.product_id || r.description || r.quantity || r.unit_price);
   const comparable = (rs: PoRow[]) => JSON.stringify(meaningful(rs).map((r) => [r.product_id, r.description, r.quantity, r.unit, r.packing, r.unit_price, r.discount_pct]));
   const dirty = comparable(rows) !== comparable(base.rows);
@@ -160,11 +165,13 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
 
   const save = async () => {
     setError(null);
+    const rowsAtSave = rowsRef.current;
     try {
       const saved = await update.mutateAsync({ body: { lines: toPoLinesIn(toGrid(live)) }, version: base.version });
       const next = toPoRows(saved.lines, skuOf);
       setSeen({ version: saved.version, catalogue: catalogue.items.length });
-      setRows(next);
+      // mutateAsync settles after the post-save refetch: rows edited meanwhile stay as typed, and unsaved.
+      if (rowsRef.current === rowsAtSave) setRows(next);
       setBase({ version: saved.version, rows: next });
       toast(t("lines.saved"), { tone: "ok" });
     } catch (err) {
@@ -198,7 +205,7 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 rounded-card border border-hairline bg-panel/95 px-3 py-2 shadow-raise backdrop-blur max-md:bottom-[calc(124px+env(safe-area-inset-bottom))]">
           <span className="text-[12.5px] text-ink-4">{dirty ? (issues.length ? t("lines.fixFirst", { count: issues.length }) : t("lines.unsaved")) : t("lines.hint")}</span>
           <div className="flex gap-2">
-            <Button size="sm" variant="ghost" disabled={!dirty} onClick={() => setRows(base.rows)}>
+            <Button size="sm" variant="ghost" disabled={!dirty || update.isPending} onClick={() => setRows(base.rows)}>
               {t("lines.discard")}
             </Button>
             <Button size="sm" variant="primary" disabled={!dirty || issues.length > 0} loading={update.isPending} onClick={() => void save()} aria-keyshortcuts="Meta+Enter">

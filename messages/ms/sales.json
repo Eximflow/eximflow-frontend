@@ -817,6 +817,9 @@
       "capPer": "setiap {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} kekal pada kadar pek negara anda, dan kad kos mengekalkannya apabila anda menyimpan."
+    },
+    "draft": {
+      "pickLine": "Pilih baris sebut harga"
     }
   },
   "marginDialog": {

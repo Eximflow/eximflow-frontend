@@ -817,6 +817,9 @@
       "capPer": "لكل {unit}",
       "rate": "{rate}%",
       "packKept": "يبقى {programme} على نسبة حزمة بلدك، وتحتفظ بها ورقة التكاليف عند الحفظ."
+    },
+    "draft": {
+      "pickLine": "اختر بند عرض السعر"
     }
   },
   "marginDialog": {

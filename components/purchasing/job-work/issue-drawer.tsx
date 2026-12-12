@@ -154,7 +154,7 @@ export function IssueDrawer({ order, onClose, onConflict }: { order: JobWorkOrde
           <DateInput label={t("jobWork.issue.issuedOn")} required value={issuedOn} onChange={(v) => setIssuedOn(v ?? today)} error={show("issued_on")} />
           <TextInput label={t("jobWork.issue.dispatchRef")} mono optional value={dispatchRef} onChange={setDispatchRef} />
         </div>
-        <Select label={t("jobWork.issue.goodsClass")} value={goodsClass} onChange={(v) => setGoodsClass(v as JobWorkGoodsClass)} options={(["input", "capital_goods"] as const).map((c) => ({ value: c, label: lt(`jobWork.goodsClass.${c}`) }))} />
+        <Select label={t("jobWork.issue.goodsClass")} value={goodsClass} onChange={(v) => setGoodsClass(v as JobWorkGoodsClass)} options={(["input", "capital_goods", "tools"] as const).map((c) => ({ value: c, label: lt(`jobWork.goodsClass.${c}`) }))} />
       </div>
     </Drawer>
   );

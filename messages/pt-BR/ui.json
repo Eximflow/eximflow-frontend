@@ -84,7 +84,9 @@
         "un_number_unknown": "Número UN não encontrado na lista de cargas perigosas",
         "document_type_unknown": "Tipo de documento não reconhecido",
         "amount_not_in_quote": "A fonte não informa este valor",
-        "currency_mismatch": "Escrito em uma moeda diferente da deste formulário"
+        "currency_mismatch": "Escrito em uma moeda diferente da deste formulário",
+        "no_quotation_line": "Nenhuma linha da cotação corresponde: escolha você mesmo",
+        "no_short_payment": "A fatura não tem saldo em aberto"
       },
       "source": {
         "description": "Escolha a partir do que rascunhar. Somente campos vazios são preenchidos, e nada é salvo até você salvar o formulário.",

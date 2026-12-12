@@ -29,6 +29,7 @@ const KIND_LABELS: Record<MoneyAtRiskKind, string> = {
   refund_held: "Refunds held",
   bank_overcharge: "Bank charges above tariff",
   proceeds_caution_risk: "Proceeds near the regulator's limit", // BE #998
+  scrip_sale_unpaid: "Scrip sales not paid", // BE #909
 };
 
 const ACTION_LABELS: Record<SuggestedActionCode, string> = {
@@ -44,6 +45,7 @@ const ACTION_LABELS: Record<SuggestedActionCode, string> = {
   follow_up_refund: "Follow up the refund",
   dispute_bank_charges: "Ask the bank to refund the excess",
   chase_buyer_before_limit: "Chase the buyer before the limit", // BE #998
+  chase_scrip_buyer: "Chase the scrip buyer", // BE #909
 };
 
 type Seed = { n: number; keySuffix?: string; subjectId?: string; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };

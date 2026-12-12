@@ -164,13 +164,13 @@ export function expiryState(expiry: string | null | undefined, today: string, wa
 }
 
 /** Only available lots can be reserved: not on hold or reversed, not expired, enough free. */
-export function allocationIssue(lot: Pick<Lot, "status" | "expires_on" | "on_hand_qty" | "allocated_qty">, quantity: DecInput, today: string): Issue | null {
+export function allocationIssue(lot: Pick<Lot, "status" | "expires_on" | "on_hand_qty" | "allocated_qty"> & { unit?: string }, quantity: DecInput, today: string): Issue | null {
   const q = tryDec(quantity);
   if (!q || cmp(q, 0) <= 0) return { code: "quantity_positive", field: "quantity" };
   if (lot.status !== "available") return { code: "lot_on_hold", params: { status: lot.status } };
   if (expiryState(lot.expires_on, today) === "expired") return { code: "lot_expired" };
   const free = freeOf(lot);
-  if (cmp(q, free) > 0) return { code: "insufficient_stock", field: "quantity", params: { free: toPlain(free) } };
+  if (cmp(q, free) > 0) return { code: "insufficient_stock", field: "quantity", params: { available: toPlain(free), unit: lot.unit ?? "" } };
   return null;
 }
 

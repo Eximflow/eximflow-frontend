@@ -817,6 +817,9 @@
       "capPer": "{unit}あたり",
       "rate": "{rate}%",
       "packKept": "{programme}は国別パックのレートのままで、原価表を保存しても維持されます。"
+    },
+    "draft": {
+      "pickLine": "見積の明細を選択"
     }
   },
   "marginDialog": {

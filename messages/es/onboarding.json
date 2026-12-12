@@ -492,6 +492,18 @@
         "next_value": "Siguiente número"
       },
       "alreadyHaveShort": "Ya está en EximFlow"
+    },
+    "templates": {
+      "title": "Tus documentos se parecen a estas plantillas",
+      "reading": "Las sugerencias aparecen cuando termina la lectura.",
+      "files": "{count, plural, one {# archivo se parece a este} other {# archivos se parecen a este}}",
+      "make": "Crear una plantilla a partir de esto",
+      "makeNamed": "Crear una plantilla a partir de esto: {type}, {name}",
+      "askAdmin": "Pide a un administrador que cree plantillas a partir de tus documentos.",
+      "manual": "Crea una plantilla a partir de una muestra en la página de plantillas.",
+      "notKept": "Este archivo no se conservó. Sube una muestra en la página de plantillas.",
+      "error": "No pudimos cargar las sugerencias.",
+      "retry": "Reintentar"
     }
   }
 }

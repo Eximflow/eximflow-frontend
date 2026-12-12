@@ -24,7 +24,8 @@
     "all": "All",
     "email": "Email",
     "whatsapp": "WhatsApp",
-    "a2a": "Assistant"
+    "a2a": "Assistant",
+    "whatsapp_member": "WhatsApp (member forward)"
   },
   "row": {
     "unread": "Unread",

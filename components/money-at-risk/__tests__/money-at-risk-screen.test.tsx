@@ -72,9 +72,9 @@ describe("MoneyAtRiskScreen", () => {
     // Rates used footer and the missing rate.
     expect(screen.getByText(/USD 84\.100000 \(as of/)).toBeInTheDocument();
     expect(screen.getByRole("note").textContent).toBe("No listed rate for AED, EUR: those amounts are not converted.");
-    // Ten kind chips plus "All", each with its count and total from the server.
+    // Eleven kind chips plus "All", each with its count and total from the server.
     const tabs = document.querySelector("[data-kind-tabs]") as HTMLElement;
-    expect(within(tabs).getAllByRole("button")).toHaveLength(11);
+    expect(within(tabs).getAllByRole("button")).toHaveLength(12);
     for (const k of d.kinds) {
       const chip = tabs.querySelector(`[data-kind-tab="${k.kind}"]`) as HTMLElement;
       expect(chip.textContent).toContain(k.label);

@@ -817,6 +817,9 @@
       "capPer": "per {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} stays on your country pack's rate, and the sheet keeps it when you save."
+    },
+    "draft": {
+      "pickLine": "Pick the quotation line"
     }
   },
   "marginDialog": {

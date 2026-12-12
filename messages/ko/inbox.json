@@ -24,7 +24,8 @@
     "all": "전체",
     "email": "이메일",
     "whatsapp": "WhatsApp",
-    "a2a": "어시스턴트"
+    "a2a": "어시스턴트",
+    "whatsapp_member": "WhatsApp(회원 전달)"
   },
   "row": {
     "unread": "읽지 않음",

@@ -308,6 +308,11 @@
         "reference_long": "120 caractères au maximum.",
         "notes_long": "500 caractères au maximum."
       }
+    },
+    "draft": {
+      "button": "Préremplir un avoir",
+      "nothingOutstanding": "Cette facture n’a aucun solde dû : il n’y a donc pas de paiement insuffisant à créditer.",
+      "openMatching": "Ouvrir le rapprochement de l’encaissement"
     }
   },
   "allocate": {

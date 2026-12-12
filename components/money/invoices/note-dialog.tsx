@@ -16,16 +16,26 @@ type Kind = "credit" | "debit";
 /** The note form's own fields a draft may fill (the kind is always set by the host). */
 const NOTE_DRAFT_PATHS: readonly string[] = ["amount", "tax_amount", "reason", "note_date"];
 
-export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: { invoice: InvoiceDetail; kind: Kind; note?: InvoiceNote | null; open: boolean; onClose: () => void }) {
+// --- draft with AI part 2: a credit note opened from a receipt starts with the applied draft
+export interface NotePrefill {
+  kind?: Kind;
+  amount?: string;
+  tax_amount?: string;
+  reason?: string;
+  note_date?: string;
+}
+// --- end draft with AI part 2
+
+export function NoteDialog({ invoice, kind: initialKind, note, open, onClose, prefill, onSaved }: { invoice: InvoiceDetail; kind: Kind; note?: InvoiceNote | null; open: boolean; onClose: () => void; prefill?: NotePrefill; onSaved?: (body: { kind: Kind; amount: string; tax_amount: string | null; note_date: string | null; reason: string }) => void }) {
   const t = useMoneyT();
   const ruleText = useRuleText();
   const errorText = useErrorText();
   const { today } = useWorkspaceDay();
-  const [kind, setKind] = useState<Kind>(initialKind);
-  const [amount, setAmount] = useState("");
-  const [tax, setTax] = useState("");
-  const [date, setDate] = useState<string | null>(today);
-  const [reason, setReason] = useState("");
+  const [kind, setKind] = useState<Kind>(prefill?.kind ?? initialKind);
+  const [amount, setAmount] = useState(prefill?.amount ?? "");
+  const [tax, setTax] = useState(prefill?.tax_amount ?? "");
+  const [date, setDate] = useState<string | null>(prefill?.note_date ?? today);
+  const [reason, setReason] = useState(prefill?.reason ?? "");
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wasOpen, setWasOpen] = useState(open);
@@ -38,11 +48,11 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setKind(note?.kind ?? initialKind);
-      setAmount(note?.amount ?? "");
-      setTax(note?.tax_amount ?? "");
-      setDate(note?.note_date ?? today);
-      setReason(note?.reason ?? "");
+      setKind(note?.kind ?? prefill?.kind ?? initialKind);
+      setAmount(note?.amount ?? prefill?.amount ?? "");
+      setTax(note?.tax_amount ?? prefill?.tax_amount ?? "");
+      setDate(note?.note_date ?? prefill?.note_date ?? today);
+      setReason(note?.reason ?? prefill?.reason ?? "");
       setTouched(false);
       setError(null);
       setSourced([]);
@@ -95,6 +105,7 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
       if (note) await update.mutateAsync({ noteId: note.id, version: note.version, body: { amount, tax_amount: tax || null, note_date: date, reason } });
       else await create.mutateAsync(body);
       outcome.saved(body);
+      if (!note) onSaved?.(body); // draft with AI part 2
       onClose();
     } catch (e) {
       setError(errorText(e));

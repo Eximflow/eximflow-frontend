@@ -84,7 +84,9 @@
         "un_number_unknown": "Nombor UN tiada dalam senarai barang berbahaya",
         "document_type_unknown": "Jenis dokumen tidak dikenali",
         "amount_not_in_quote": "Sumber tidak menyatakan jumlah ini",
-        "currency_mismatch": "Ditulis dalam mata wang yang berbeza daripada borang ini"
+        "currency_mismatch": "Ditulis dalam mata wang yang berbeza daripada borang ini",
+        "no_quotation_line": "Tiada baris sebut harga yang sepadan: pilih sendiri",
+        "no_short_payment": "Invois tiada baki tertunggak"
       },
       "source": {
         "description": "Pilih apa yang hendak dijadikan draf. Hanya medan kosong diisi, dan tiada apa disimpan sehingga anda menyimpan borang.",

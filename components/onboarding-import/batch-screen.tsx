@@ -14,6 +14,7 @@ import { FilesPanel } from "./files-panel";
 import { ImportNoAccess } from "./no-access";
 import { useOiT } from "./reasons";
 import { ReviewPanel } from "./review-panel";
+import { TemplateCandidates } from "./template-candidates";
 
 export function BatchScreen({ id }: { id: string }) {
   const { tx } = useOiT();
@@ -63,7 +64,9 @@ export function BatchScreen({ id }: { id: string }) {
               <ReviewPanel batch={batch.data} />
             </div>
             {/* --- slot: suggested templates (sibling ticket #251) renders here --- */}
-            <div data-slot="onboarding-import-templates" />
+            <div data-slot="onboarding-import-templates">
+              <TemplateCandidates batch={batch.data} />
+            </div>
             {/* --- end slot --- */}
           </>
         )}

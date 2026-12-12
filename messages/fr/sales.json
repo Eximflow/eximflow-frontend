@@ -817,6 +817,9 @@
       "capPer": "par {unit}",
       "rate": "{rate} %",
       "packKept": "{programme} reste sur le taux du pack de votre pays ; la feuille de coûts le conserve à l'enregistrement."
+    },
+    "draft": {
+      "pickLine": "Choisissez la ligne du devis"
     }
   },
   "marginDialog": {

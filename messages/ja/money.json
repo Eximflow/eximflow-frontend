@@ -308,6 +308,11 @@
         "reference_long": "120文字以内で入力してください。",
         "notes_long": "500文字以内で入力してください。"
       }
+    },
+    "draft": {
+      "button": "クレジットノートを下書き",
+      "nothingOutstanding": "この請求書には未収額がないため、クレジットの対象となる不足入金はありません。",
+      "openMatching": "入金の照合を開く"
     }
   },
   "allocate": {

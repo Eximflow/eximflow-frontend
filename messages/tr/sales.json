@@ -817,6 +817,9 @@
       "capPer": "{unit} başına",
       "rate": "%{rate}",
       "packKept": "{programme}, ülke paketinizin oranında kalır ve tablo kaydedildiğinde korunur."
+    },
+    "draft": {
+      "pickLine": "Teklif satırını seçin"
     }
   },
   "marginDialog": {
