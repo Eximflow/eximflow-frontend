@@ -246,6 +246,8 @@ const SHARED_WORDS = ["AWB", "BL", "CY", "ETA", "ETD", "FCL", "FOB", "HS", "IGST
 
 /** Keys whose pt-BR value differs from English and keeps a code or brand from SHARED_WORDS, with the reason. */
 const SHARED_WORD_KEYS: Record<string, string> = {
+  "documents.fromSample.dropHint": "keeps the file format name PDF as written",
+  "documents.fromSample.errors.sample_format_unsupported": "keeps the file format name PDF as written",
   "shipments.milestone.VGM_SUBMITTED": "keeps the code VGM as written",
   "shipments.cutoff.vgm": "keeps the code VGM as written",
   "shipments.cutoff.cy": "keeps the code CY as written",

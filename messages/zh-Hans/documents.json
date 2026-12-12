@@ -1846,5 +1846,71 @@
       "title": "无法确认哪些单证已过时",
       "body": "请稍后重试。"
     }
+  },
+  "fromSample": {
+    "button": "从样本创建",
+    "manual": "复制一份标准模板，在设计器中编辑。",
+    "title": "从样本创建模板",
+    "description": "上传一份您自己或买方格式的文件。EximFlow 会据此起草模板，并保持关闭，直到您打开。",
+    "dropTitle": "将样本拖放至此，或选择文件",
+    "dropHint": "PDF、照片或扫描件、Word 文件（.docx）或 Excel 文件（.xlsx），不超过 25 MB。",
+    "language": "模板语言",
+    "name": "名称（可选）",
+    "namePlaceholder": "例如：买方发票",
+    "start": "创建模板",
+    "tryAgain": "重试",
+    "chooseAnother": "选择其他文件",
+    "progress": "进度",
+    "steps": {
+      "uploading": "正在上传",
+      "preparing": "正在准备页面",
+      "drafting": "正在根据您的样本起草"
+    },
+    "errors": {
+      "sample_format_unsupported": "无法使用此类文件。请上传 PDF、照片或扫描件、Word 文件（.docx）或 Excel 文件（.xlsx）。",
+      "sample_too_long": "请使用不超过 10 页的样本。",
+      "document_not_ready": "文件仍在准备中，请稍后重试。",
+      "draft_failed": "无法根据此样本起草模板。请换一份更清晰的副本，或从标准模板开始。",
+      "draft_deferred": "目前无法起草。未保存任何内容，请几分钟后重试。",
+      "not_found": "上传的文件已不可用，请重新上传。",
+      "render_failed": "无法打开此文件，请换一份副本。"
+    },
+    "panel": {
+      "title": "未能放置的值",
+      "count": "{count, plural, one {有 # 个值待映射} other {有 # 个值待映射}}",
+      "empty": "样本中的每个值都找到了对应字段",
+      "loadError": "无法显示未能放置的值列表。您仍可编辑模板。",
+      "page": "第 {page} 页",
+      "cell": "单元格 {cell}",
+      "reasons": {
+        "no_field": "没有匹配的字段",
+        "key_not_allowed": "该区块不允许使用此字段",
+        "text_too_long": "过长，不适合作标签"
+      },
+      "add": "添加为字段",
+      "leaveOut": "不使用",
+      "hidden": "暂时隐藏",
+      "showAgain": "重新显示",
+      "block": "区块",
+      "field": "字段",
+      "confirm": "添加",
+      "cancel": "取消",
+      "added": "已添加到{block}",
+      "noKeys": "没有其他字段适合此区块",
+      "hint": "隐藏的值在刷新后会恢复。保存模板之前，这里的操作都不会被保存。"
+    },
+    "banner": {
+      "title": "根据您的样本起草 · 已关闭",
+      "body": "请检查，映射剩余的值，然后打开。在您打开之前，不会发布任何内容。"
+    },
+    "publish": {
+      "turnOn": "打开",
+      "makeDefault": "设为{language}的默认模板",
+      "saveVariant": "另存为买方版本",
+      "saveFirst": "请先保存您的更改",
+      "turnedOn": "{name}已打开",
+      "conflict": "已被他人修改 — 请刷新",
+      "reload": "刷新"
+    }
   }
 }

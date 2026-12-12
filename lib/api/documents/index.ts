@@ -18,3 +18,4 @@ export { documentsKeys, documentEventKeys, invalidateForDocumentEvent, registerD
 export * from "./hooks";
 export { recordsApi, type RecordKind, type RecordBrief, type PartyBrief, type PartyRole, type ContactBrief } from "./records";
 export * from "./records-hooks";
+export * from "./template-sample";

@@ -1846,5 +1846,71 @@
       "title": "Impossible de vérifier quels documents sont obsolètes",
       "body": "Réessayez dans un instant."
     }
+  },
+  "fromSample": {
+    "button": "Créer à partir d'un exemple",
+    "manual": "Copiez un modèle standard et modifiez-le dans le concepteur.",
+    "title": "Créer un modèle à partir d'un exemple",
+    "description": "Téléversez un document dans votre format ou celui de votre acheteur. EximFlow en tire un brouillon de modèle, laissé désactivé jusqu'à ce que vous l'activiez.",
+    "dropTitle": "Déposez un exemple ici ou choisissez un fichier",
+    "dropHint": "Un PDF, une photo ou un scan, un fichier Word (.docx) ou Excel (.xlsx), jusqu'à 25 Mo.",
+    "language": "Langue du modèle",
+    "name": "Nom (facultatif)",
+    "namePlaceholder": "Par exemple, facture de l'acheteur",
+    "start": "Créer le modèle",
+    "tryAgain": "Réessayer",
+    "chooseAnother": "Choisir un autre fichier",
+    "progress": "Progression",
+    "steps": {
+      "uploading": "Téléversement",
+      "preparing": "Préparation des pages",
+      "drafting": "Rédaction à partir de votre exemple"
+    },
+    "errors": {
+      "sample_format_unsupported": "Ce type de fichier ne peut pas être utilisé. Téléversez un PDF, une photo ou un scan, un fichier Word (.docx) ou Excel (.xlsx).",
+      "sample_too_long": "Utilisez un exemple de 10 pages ou moins.",
+      "document_not_ready": "Le fichier est encore en préparation. Réessayez dans un instant.",
+      "draft_failed": "Nous n'avons pas pu rédiger de modèle à partir de cet exemple. Essayez une copie plus nette ou partez d'un modèle standard.",
+      "draft_deferred": "La rédaction n'est pas disponible pour le moment. Rien n'a été enregistré ; réessayez dans quelques minutes.",
+      "not_found": "Le fichier téléversé n'est plus disponible. Téléversez-le à nouveau.",
+      "render_failed": "Ce fichier n'a pas pu être ouvert. Essayez une autre copie."
+    },
+    "panel": {
+      "title": "Valeurs que nous n'avons pas pu placer",
+      "count": "{count, plural, one {# valeur à associer} other {# valeurs à associer}}",
+      "empty": "Chaque valeur de votre exemple a trouvé un champ",
+      "loadError": "La liste des valeurs non placées n'est pas disponible. Vous pouvez tout de même modifier le modèle.",
+      "page": "Page {page}",
+      "cell": "Cellule {cell}",
+      "reasons": {
+        "no_field": "Aucun champ correspondant",
+        "key_not_allowed": "Champ non autorisé dans ce bloc",
+        "text_too_long": "Trop long pour un libellé"
+      },
+      "add": "Ajouter comme champ",
+      "leaveOut": "Laisser de côté",
+      "hidden": "Masquée pour l'instant",
+      "showAgain": "Afficher de nouveau",
+      "block": "Bloc",
+      "field": "Champ",
+      "confirm": "Ajouter",
+      "cancel": "Annuler",
+      "added": "Ajouté à {block}",
+      "noKeys": "Aucun autre champ ne convient à ce bloc",
+      "hint": "Les valeurs masquées reviennent au rechargement. Rien ici n'est enregistré avant que vous enregistriez le modèle."
+    },
+    "banner": {
+      "title": "Rédigé à partir de votre exemple · Désactivé",
+      "body": "Vérifiez-le, associez ce qui reste, puis activez-le. Rien n'est publié tant que vous ne l'avez pas fait."
+    },
+    "publish": {
+      "turnOn": "Activer",
+      "makeDefault": "En faire le modèle par défaut pour {language}",
+      "saveVariant": "Enregistrer comme variante acheteur",
+      "saveFirst": "Enregistrez d'abord vos modifications",
+      "turnedOn": "{name} est activé",
+      "conflict": "Modifié par quelqu'un d'autre — rechargez",
+      "reload": "Recharger"
+    }
   }
 }
