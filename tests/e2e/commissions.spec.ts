@@ -44,7 +44,9 @@ test("the summary shows what each representative is owed per currency, and the a
 });
 
 test("a credit-note reversal shows negative with its reason", async ({ page }) => {
-  await expect(page.getByText("Reversed by credit note on invoice INV-26-0115", { exact: true }).filter({ visible: true })).toBeVisible();
+  const link = page.getByRole("link", { name: "Reversed by credit note CN-26-0004", exact: true }).filter({ visible: true });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", /\/payments\/invoices\/[0-9a-f-]+\?tab=notes$/);
 });
 
 test("Settle stays disabled for a mixed selection and settles two owed items of one representative and currency", async ({ page }) => {
