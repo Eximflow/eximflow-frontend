@@ -10,7 +10,8 @@ import { minorUnits } from "@/components/ui";
 import { mockActor } from "@/lib/api/setup/mock-kit";
 import { checkVersion, conflict, fieldError, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
-import { evaluateOrigin, MOCK_AGREEMENTS } from "./evaluate";
+import { changedAfterEdition, evaluateOrigin, MOCK_AGREEMENTS } from "./evaluate";
+import { editionLabel, inForceFrom, needsPair } from "./logic";
 import type { OriginApi } from "./api";
 import type { OriginInput, OriginInputRead, OriginWorksheet } from "./types";
 
@@ -23,7 +24,7 @@ function seed(): OriginWorksheet[] {
     { description: "Catalyst", hs_code: "38151200", origin: "DE", value: "150", currency: "USD" },
   ];
   const at = new Date(Date.now() - 3 * 86_400_000).toISOString();
-  return [build({ id: SEED_ID, product_id: IPA, agreement_code: "SYN-FTA", hs_code: "29051220", price_basis: "FOB", price_amount: "1000.0000", price_currency: "USD", inputs, valid_from: todayIso(), valid_to: null, created_at: at })];
+  return [build({ id: SEED_ID, product_id: IPA, agreement_code: "SYN-FTA", hs_code: "29051220", price_basis: "FOB", price_amount: "1000.0000", price_currency: "USD", inputs, valid_from: todayIso(), valid_to: null, exporting_country: null, importing_country: null, created_at: at })];
 }
 
 let store: OriginWorksheet[] = seed();
@@ -32,7 +33,7 @@ export function resetOriginMock(): void {
   store = seed();
 }
 
-type Core = Pick<OriginWorksheet, "id" | "product_id" | "agreement_code" | "hs_code" | "price_basis" | "price_amount" | "price_currency" | "valid_from" | "valid_to"> & { inputs: OriginInput[]; created_at: string };
+type Core = Pick<OriginWorksheet, "id" | "product_id" | "agreement_code" | "hs_code" | "price_basis" | "price_amount" | "price_currency" | "valid_from" | "valid_to" | "exporting_country" | "importing_country"> & { inputs: OriginInput[]; created_at: string };
 
 function readInputs(inputs: OriginInput[], currency: string): OriginInputRead[] {
   return inputs.map((i) => ({
@@ -58,20 +59,55 @@ function checkCurrencies(inputs: readonly OriginInput[], currency: string): void
 }
 
 /** The backend's checks on the header, in its order (422 codes). */
-function checkHeader(c: Pick<Core, "agreement_code" | "hs_code" | "price_amount" | "price_currency" | "valid_from" | "valid_to">): void {
+function checkHeader(c: Pick<Core, "agreement_code" | "hs_code" | "price_amount" | "price_currency" | "valid_from" | "valid_to">, inputs: readonly OriginInput[]): void {
   if (!/^[A-Za-z]{3}$/.test(c.price_currency)) throw unprocessable("origin_currency_invalid", `${c.price_currency} isn't a currency code.`);
   const places = (String(c.price_amount).split(".")[1] ?? "").replace(/0+$/, "").length;
   if (places > minorUnits(c.price_currency)) throw unprocessable("origin_amount_precision", `${c.price_currency} has ${minorUnits(c.price_currency)} decimals.`);
   if (!c.hs_code) throw unprocessable("origin_hs_code_required", "The worksheet needs an HS code.");
+  agreementOf(c.agreement_code);
+  checkCurrencies(inputs, c.price_currency);
   if (c.valid_to && c.valid_from && c.valid_to < c.valid_from) throw unprocessable("origin_validity_order", "Valid until is before valid from.");
+}
+
+const baseName = (b: string) => (b === "EXW" ? "ex-works" : b);
+
+/** Price basis, countries are parties, trading parties required, party not in force, agreement not in force: the server's order. */
+function checkTrade(c: Pick<Core, "agreement_code" | "price_basis" | "valid_from" | "exporting_country" | "importing_country">): void {
   const a = agreementOf(c.agreement_code);
-  if (c.valid_from && c.valid_from < a.effective_from) throw unprocessable("origin_agreement_not_in_force", `${a.code} is in force from ${a.effective_from}.`);
+  if (!a.price_bases.includes(c.price_basis)) throw unprocessable("origin_price_basis_not_accepted", `${a.name} measures value on the ${a.price_bases.map(baseName).join(" or ")} price. Enter the price on that basis.`, { agreement_code: a.code });
+  const pair = [["exporting_country", c.exporting_country], ["importing_country", c.importing_country]] as const;
+  for (const [field, country] of pair) {
+    if (country && !a.party_countries.includes(country)) throw unprocessable("origin_country_not_party", `${country} isn't a party to ${a.name}.`, { field, agreement_code: a.code });
+  }
+  if (needsPair(a)) {
+    for (const [field, country] of pair) {
+      if (!country) throw unprocessable("origin_trading_parties_required", `${a.name} entered into force on different dates for different countries. Choose the exporting and importing countries.`, { field, agreement_code: a.code });
+    }
+  }
+  let start = a.effective_from;
+  for (const [, country] of pair) {
+    if (!country) continue;
+    const since = inForceFrom(a, country);
+    if (since === null) throw unprocessable("origin_party_not_in_force", `${a.name} isn't in force for ${country}. A preference can't be claimed under it for this trade.`, { country, agreement_code: a.code });
+    if (since > start) start = since;
+  }
+  if (c.valid_from && c.valid_from < start) throw unprocessable("origin_agreement_not_in_force", `${a.name} is in force from ${start}.`, { agreement_code: a.code });
+}
+
+/** The HS edition check: the product's code, then the first non-originating input's. */
+function checkEdition(c: Pick<Core, "agreement_code" | "hs_code" | "inputs">): void {
+  const a = agreementOf(c.agreement_code);
+  const hit = changedAfterEdition(a, c.hs_code, c.inputs);
+  if (!hit) return;
+  throw unprocessable("origin_hs_edition_changed", `HS ${hit.hs} changed after ${editionLabel(a.hs_edition)}, the edition ${a.name}'s rules are written in, so it can't be checked automatically. Ask a customs broker to check this worksheet.`, { agreement_code: a.code, ...(hit.index === null ? {} : { index: hit.index }) });
 }
 
 function build(c: Core & Partial<Pick<OriginWorksheet, "supersedes_id" | "revision_no" | "version">>): OriginWorksheet {
   const agreement = agreementOf(c.agreement_code);
-  checkHeader({ ...c, valid_from: c.valid_from ?? todayIso() });
-  checkCurrencies(c.inputs, c.price_currency);
+  const valid_from = c.valid_from ?? todayIso();
+  checkHeader({ ...c, valid_from }, c.inputs);
+  checkTrade({ ...c, valid_from });
+  checkEdition(c);
   const result = evaluateOrigin(agreement, c.hs_code, String(c.price_amount), c.inputs);
   const now = nowIso();
   return {
@@ -135,6 +171,8 @@ export const mockOriginApi: OriginApi = {
       inputs: body.inputs ?? [],
       valid_from: body.valid_from ?? todayIso(),
       valid_to: body.valid_to ?? null,
+      exporting_country: body.exporting_country ?? null,
+      importing_country: body.importing_country ?? null,
       created_at: nowIso(),
     });
     store = [w, ...store];
@@ -156,6 +194,8 @@ export const mockOriginApi: OriginApi = {
       inputs: body.inputs ?? asInputs(w),
       valid_from: body.valid_from ?? w.valid_from,
       valid_to: body.valid_to === undefined ? w.valid_to : body.valid_to,
+      exporting_country: body.exporting_country === undefined ? w.exporting_country : body.exporting_country,
+      importing_country: body.importing_country === undefined ? w.importing_country : body.importing_country,
       created_at: w.created_at,
     };
     if (w.locked) {

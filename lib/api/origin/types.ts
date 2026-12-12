@@ -16,3 +16,11 @@ export type InputFinding = Schema<"InputFinding">;
 export type PriceBasis = Schema<"PriceBasis">;
 
 export type OriginWorksheetQuery = NonNullable<OpInit<"list_origin_worksheets">["query"]>;
+export type HsEdition = Schema<"HsEdition">;
+
+/** The two countries a trade is between (ISO alpha-2, "" while not chosen). */
+export interface TradingPair {
+  exporting: string;
+  importing: string;
+}
+export type PairField = "exporting_country" | "importing_country";

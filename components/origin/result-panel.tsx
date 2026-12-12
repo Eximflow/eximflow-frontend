@@ -1,17 +1,24 @@
 "use client";
 
 // ORG-01 result panel: pass/fail with the rule, RVC % against its threshold, tariff shift, de minimis, per-input chips.
-import { Pill, Ring } from "@/components/ui";
+import { Callout, Pill, Ring } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/format";
 import { useLooseT } from "@/components/products/shared";
 import { useT } from "@/lib/i18n";
-import { findingKind, FINDING_TONE, rvcNumber, type OriginWorksheet } from "@/lib/api/origin";
+import { chapterOf, findingKind, FINDING_TONE, isExcludedChapter, rvcNumber, type OriginWorksheet } from "@/lib/api/origin";
+import { useOriginAgreements } from "@/lib/api/origin/hooks";
 
 export function ResultPanel({ worksheet: w, busy, stale }: { worksheet: OriginWorksheet; busy: boolean; stale: boolean }) {
   const t = useT("products");
   const lt = useLooseT("products");
   const r = w.result;
+  const agreement = useOriginAgreements().data?.find((a) => a.code === w.agreement_code);
+  const excluded = isExcludedChapter(agreement, w.hs_code);
+  // The API's own sentence when the result carries it, else the same words from here.
+  const own = /[^.·]*no value tolerance[^.]*\./.exec(r.explanation ?? "")?.[0].trim();
+  const level = lt(`origin.textile.level.${r.rule === "CC" ? "chapter" : r.rule === "CTSH" ? "subheading" : "heading"}`);
+  const textile = own ?? t("origin.textile.note", { agreement: w.agreement_name ?? w.agreement_code, chapter: chapterOf(w.hs_code), level });
   const pass = r.status === "pass";
   const rule = lt(`origin.rules.${r.rule}`);
   const hasRvc = r.rvc_pct !== null && r.rvc_pct !== undefined;
@@ -34,10 +41,16 @@ export function ResultPanel({ worksheet: w, busy, stale }: { worksheet: OriginWo
       </div>
       {stale && <p className="m-0 text-[12px] text-ink-4">{t("origin.result.stale")}</p>}
 
+      {excluded && (
+        <Callout tone="info">
+          <span data-testid="origin-textile-note">{textile}</span>
+        </Callout>
+      )}
+
       <dl className="m-0 grid grid-cols-1 gap-x-6 gap-y-2 text-[13px] sm:grid-cols-3">
         <Fact label={t("origin.result.rvc")}>{hasRvc ? (r.threshold_pct ? t("origin.result.rvcAgainst", { pct: r.rvc_pct!, threshold: r.threshold_pct }) : t("origin.result.rvcOnly", { pct: r.rvc_pct! })) : t("origin.result.shiftNone")}</Fact>
         <Fact label={t("origin.result.shift")}>{r.tariff_shift_ok === null || r.tariff_shift_ok === undefined ? t("origin.result.shiftNone") : r.tariff_shift_ok ? t("origin.result.shiftOk") : t("origin.result.shiftBad")}</Fact>
-        <Fact label={t("origin.result.deMinimis")}>{r.de_minimis_used ? t("origin.result.deMinimisUsed", { pct: r.de_minimis_pct }) : t("origin.result.deMinimisUnused", { pct: r.de_minimis_pct })}</Fact>
+        <Fact label={t("origin.result.deMinimis")}>{excluded || Number(r.de_minimis_pct) === 0 ? t("origin.textile.none") : r.de_minimis_used ? t("origin.result.deMinimisUsed", { pct: r.de_minimis_pct }) : t("origin.result.deMinimisUnused", { pct: r.de_minimis_pct })}</Fact>
       </dl>
 
       <div className="flex flex-col gap-2">
