@@ -2,13 +2,19 @@
 
 // INV-03 Credit or debit note — correct an issued invoice; credit lowers what the buyer owes, debit raises it.
 import { useState } from "react";
+import { useFormDraft } from "@/components/ai";
 import { Button, Callout, DateInput, MoneyInput, Segmented, Textarea } from "@/components/ui";
+import { useUiT } from "@/components/ui/i18n";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { balanceOf, noteProblem, notePreview, noteUpdateProblem, useCreateInvoiceNote, useUpdateInvoiceNote, type InvoiceDetail, type InvoiceNote } from "@/lib/api/invoices";
 import * as D from "@/lib/api/payments/decimal";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Dialog, Amount, useMoneyT, useRuleText, useWorkspaceDay } from "../shared";
 
 type Kind = "credit" | "debit";
+
+/** The note form's own fields a draft may fill (the kind is always set by the host). */
+const NOTE_DRAFT_PATHS: readonly string[] = ["amount", "tax_amount", "reason", "note_date"];
 
 export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: { invoice: InvoiceDetail; kind: Kind; note?: InvoiceNote | null; open: boolean; onClose: () => void }) {
   const t = useMoneyT();
@@ -23,6 +29,10 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [wasOpen, setWasOpen] = useState(open);
+  const ui = useUiT();
+  const outcome = useDraftOutcome();
+  // Amounts a draft read from the source stay marked until the person types over them.
+  const [sourced, setSourced] = useState<readonly ("amount" | "tax_amount")[]>([]);
   const create = useCreateInvoiceNote(invoice.id);
   const update = useUpdateInvoiceNote(invoice.id);
   if (open !== wasOpen) {
@@ -35,6 +45,7 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
       setReason(note?.reason ?? "");
       setTouched(false);
       setError(null);
+      setSourced([]);
     }
   }
   const balance = balanceOf(invoice);
@@ -50,6 +61,32 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
   const fieldErr = (f: string) => (touched && p?.field === f ? (ruleText(p) ?? undefined) : undefined);
   const busy = create.isPending || update.isPending;
 
+  // The source and review dialogs render beside this dialog, not inside it: a dialog nested in a dialog closes its parent.
+  // The button follows the kinds list (the role's draft permission), not this form's saving permission.
+  const draft = useFormDraft({
+    kind: "credit_note",
+    subject: { type: "invoice", id: invoice.id },
+    outcome,
+    only: (path) => NOTE_DRAFT_PATHS.includes(path),
+    current: () => ({ kind, ...(amount ? { amount } : {}), ...(tax ? { tax_amount: tax } : {}), ...(reason.trim() ? { reason } : {}), ...(date && date !== today ? { note_date: date } : {}) }),
+    apply: (picked) => {
+      const applied = picked.filter((f) => NOTE_DRAFT_PATHS.includes(f.path));
+      for (const f of applied) {
+        if (f.path === "amount") setAmount(f.value);
+        else if (f.path === "tax_amount") setTax(f.value);
+        else if (f.path === "reason") setReason(f.value);
+        else setDate(f.value);
+      }
+      setSourced((prev) => [...prev.filter((p) => !applied.some((f) => f.path === p)), ...applied.filter((f) => f.from_source && (f.path === "amount" || f.path === "tax_amount")).map((f) => f.path as "amount" | "tax_amount")]);
+      return applied;
+    },
+  });
+  const close = () => {
+    outcome.discarded();
+    onClose();
+  };
+  const fromSource = (field: "amount" | "tax_amount") => (sourced.includes(field) ? <span className="text-warn-ink">{ui("ai.draft.fromSourceNote")}</span> : undefined);
+
   async function submit() {
     setTouched(true);
     if (p) return;
@@ -57,6 +94,7 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
     try {
       if (note) await update.mutateAsync({ noteId: note.id, version: note.version, body: { amount, tax_amount: tax || null, note_date: date, reason } });
       else await create.mutateAsync(body);
+      outcome.saved(body);
       onClose();
     } catch (e) {
       setError(errorText(e));
@@ -64,16 +102,17 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
   }
 
   return (
+    <>
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={close}
       size="md"
       dismissible={!busy}
       title={note ? t("note.editTitle", { ref: note.ref }) : t("note.title", { kind })}
       description={t("note.description", { invoice: invoice.ref ?? "" })}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="ghost" onClick={close}>
             {t("common.cancel")}
           </Button>
           <Button variant="primary" onClick={submit} loading={busy}>
@@ -90,6 +129,11 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
           void submit();
         }}
       >
+        {!note && draft.available && (
+          <Button variant="ai" className="max-md:min-h-11 max-md:w-full md:self-start" onClick={draft.open} loading={draft.pending}>
+            {ui("ai.draft.button")}
+          </Button>
+        )}
         {!note && (
           <Segmented
             label={t("note.kindLabel")}
@@ -102,8 +146,8 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
           />
         )}
         <div className="grid grid-cols-2 gap-3 max-sm:grid-cols-1">
-          <MoneyInput label={t("note.amount")} required currencyLocked value={{ amount, currency: invoice.currency }} onChange={(m) => setAmount(m.amount)} error={fieldErr("amount")} />
-          <MoneyInput label={t("note.tax")} optional currencyLocked value={{ amount: tax, currency: invoice.currency }} onChange={(m) => setTax(m.amount)} error={fieldErr("tax_amount")} hint={t("note.taxHint")} />
+          <MoneyInput label={t("note.amount")} required currencyLocked value={{ amount, currency: invoice.currency }} onChange={(m) => { setAmount(m.amount); setSourced((s) => s.filter((x) => x !== "amount")); }} error={fieldErr("amount")} hint={fromSource("amount")} />
+          <MoneyInput label={t("note.tax")} optional currencyLocked value={{ amount: tax, currency: invoice.currency }} onChange={(m) => { setTax(m.amount); setSourced((s) => s.filter((x) => x !== "tax_amount")); }} error={fieldErr("tax_amount")} hint={fromSource("tax_amount") ?? t("note.taxHint")} />
         </div>
         <DateInput label={t("note.date")} value={date} onChange={setDate} />
         <Textarea label={t("note.reason")} required value={reason} onChange={setReason} maxLength={500} error={fieldErr("reason")} placeholder={kind === "credit" ? t("note.reasonCreditPlaceholder") : t("note.reasonDebitPlaceholder")} />
@@ -123,6 +167,8 @@ export function NoteDialog({ invoice, kind: initialKind, note, open, onClose }: 
         {error && <Callout tone="block">{error}</Callout>}
       </form>
     </Dialog>
+    {draft.element}
+    </>
   );
 }
 

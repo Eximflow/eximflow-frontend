@@ -4,6 +4,9 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DataTable, ListPage, NotStated, StatusText, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
+import { useFormDraft } from "@/components/ai";
+import { useUiT } from "@/components/ui/i18n";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { Button, CountryPicker, CurrencyPicker, DateInput, Dialog, Flag, IncotermPicker, PartyPicker, Tag, TextInput, useToast } from "@/components/ui";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { useShortcut } from "@/components/shell/shortcuts";
@@ -11,6 +14,7 @@ import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { checkHeader, daysToExpiry, listScope, priceListGuards, toPriceListRow, validityState, type IncotermCode, type PriceListRead } from "@/lib/api/price-lists";
 import { useCreatePriceList, usePriceLists } from "@/lib/api/price-lists/hooks";
+import { applyPriceListHeader, isHeaderDraftPath } from "./draft-adapter";
 import { issuesByField, useApiErrorText, useApiFieldErrors, useIssueText, useLooseT, usePermSet, useToday } from "../shared";
 import type { Tone } from "@/lib/api/core/types";
 import { useParty } from "@/lib/api/reference";
@@ -177,6 +181,8 @@ export function PriceListsScreen() {
 
 function NewPriceListDialog({ onClose }: { onClose: () => void }) {
   const t = useT("products");
+  const ui = useUiT();
+  const outcome = useDraftOutcome();
   const issueText = useIssueText("products");
   const errorText = useApiErrorText("products");
   const fieldErrorsOf = useApiFieldErrors("products");
@@ -191,6 +197,24 @@ function NewPriceListDialog({ onClose }: { onClose: () => void }) {
   const errs = { ...issuesByField(issues, issueText), ...server };
   const show = (k: string) => (submitted ? errs[k] : undefined);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
+  const close = () => {
+    outcome.discarded();
+    onClose();
+  };
+
+  // The lines come on the editor's grid: here the draft fills the header. The source and review dialogs render beside this one.
+  const draft = useFormDraft({
+    kind: "price_list",
+    outcome,
+    only: isHeaderDraftPath,
+    // The currency starts as USD: it counts as filled only once the person changed it.
+    current: () => ({ ...(f.name.trim() ? { name: f.name } : {}), ...(f.currency !== "USD" ? { currency: f.currency } : {}), ...(f.incoterm ? { incoterm: f.incoterm } : {}), ...(f.incoterm_place ? { incoterm_place: f.incoterm_place } : {}), ...(f.valid_from ? { valid_from: f.valid_from } : {}), ...(f.valid_to ? { valid_to: f.valid_to } : {}) }),
+    apply: (picked) => {
+      const r = applyPriceListHeader(picked);
+      setF((x) => ({ ...x, ...r.patch }));
+      return r.applied;
+    },
+  });
 
   const submit = async () => {
     setSubmitted(true);
@@ -207,6 +231,7 @@ function NewPriceListDialog({ onClose }: { onClose: () => void }) {
         buyer_ids: f.buyers.length ? f.buyers : null,
         countries: f.countries.length ? f.countries : null,
       });
+      outcome.saved({ name: f.name.trim(), currency: f.currency, incoterm: f.incoterm || null, incoterm_place: f.incoterm_place || null, valid_from: f.valid_from || null, valid_to: f.valid_to || null });
       toast(t("pl.created", { ref: created.ref }), { tone: "ok" });
       onClose();
       router.push(`/price-lists/${created.id}`);
@@ -218,15 +243,16 @@ function NewPriceListDialog({ onClose }: { onClose: () => void }) {
   };
 
   return (
+    <>
     <Dialog
       open
-      onClose={onClose}
+      onClose={close}
       size="lg"
       title={t("pl.newTitle")}
       description={t("pl.newHint")}
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="ghost" onClick={close}>
             {t("form.cancel")}
           </Button>
           <Button variant="primary" loading={create.isPending} onClick={() => void submit()}>
@@ -248,6 +274,11 @@ function NewPriceListDialog({ onClose }: { onClose: () => void }) {
             {formError}
           </p>
         )}
+        {draft.available && (
+          <Button variant="ai" className="col-span-full max-md:min-h-11 max-md:w-full sm:justify-self-start" onClick={draft.open} loading={draft.pending}>
+            {ui("ai.draft.button")}
+          </Button>
+        )}
         <TextInput label={t("pl.name")} required value={f.name} onChange={(v) => set("name", v)} error={show("name")} placeholder={t("pl.namePlaceholder")} autoFocus className="sm:col-span-2" />
         <CurrencyPicker label={t("pl.currency")} required value={f.currency} onChange={(v) => set("currency", v)} />
         <div className="grid grid-cols-[120px_minmax(0,1fr)] gap-2">
@@ -263,6 +294,8 @@ function NewPriceListDialog({ onClose }: { onClose: () => void }) {
         <CountriesField value={f.countries} onChange={(v) => set("countries", v)} className="sm:col-span-2" />
       </form>
     </Dialog>
+    {draft.element}
+    </>
   );
 }
 

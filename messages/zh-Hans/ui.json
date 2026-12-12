@@ -65,6 +65,7 @@
       "useField": "使用建议的{label}",
       "busy": "起草服务目前繁忙，请几分钟后再试。",
       "unverifiedNote": "从扫描图像中读取，且未在单证文本中找到。使用前请与原始文件核对。",
+      "fromSourceNote": "从原始资料中读取的金额。保存前请核对。",
       "missing": {
         "unsupported_fact": "已省略：其中提及的数字或链接不在原始资料中",
         "invalid_value": "已找到，但不是有效值",
@@ -81,7 +82,9 @@
         "ambiguous_date": "已忽略：该日期有多种读法",
         "no_shipment_line": "没有匹配的货物行：请自行选择",
         "un_number_unknown": "危险品清单中找不到该 UN 编号",
-        "document_type_unknown": "无法识别单证类型"
+        "document_type_unknown": "无法识别单证类型",
+        "amount_not_in_quote": "来源中未注明此金额",
+        "currency_mismatch": "所用币种与此表单不同"
       },
       "source": {
         "description": "选择起草所依据的内容。仅填写空白字段，在您保存表单之前不会保存任何内容。",
