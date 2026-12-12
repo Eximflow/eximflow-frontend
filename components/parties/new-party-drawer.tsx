@@ -11,6 +11,7 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { applyPartyDraft, partyOutcomeNormaliser } from "./draft-adapters";
 import { useDebounced, type FieldSpec, type FormState, type FormValues } from "@/components/patterns";
 import { ApiError } from "@/lib/api/core/errors";
+import { partiesApi } from "@/lib/api/parties/adapter";
 import { useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
 import { findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
 import { OTHER_FIELD, registrationWarnings, taxField, taxIdsFromValues, useRegistrationFields } from "./registrations";
@@ -183,18 +184,56 @@ function DuplicateHint({ form, onAcknowledge, acknowledged, onProbable }: { form
   );
 }
 
-export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { open: boolean; onClose: () => void; defaultRole?: PartyRole | null; initialName?: string }) {
+/** What a caller already knows about the party (a lead's details). Email and country prefill the form (the email's domain
+ * becomes the party's email domain); email and phone are kept as the party's first contact once it is created. */
+export type NewPartyInitial = { email?: string | null; phone?: string | null; country?: string | null; contactName?: string | null };
+
+const PHONE = /^\+[1-9]\d{6,14}$/;
+
+export function NewPartyDrawer({
+  open,
+  onClose,
+  defaultRole,
+  initialName,
+  initial: known,
+  onCreated,
+}: {
+  open: boolean;
+  onClose: () => void;
+  defaultRole?: PartyRole | null;
+  initialName?: string;
+  initial?: NewPartyInitial;
+  /** When set, the drawer does not open the new party: it closes and hands the party to the caller. */
+  onCreated?: (party: Party) => void;
+}) {
   const t = usePartiesT();
   const toast = useToast();
   const router = useRouter();
   const create = useCreateParty();
-  const [country, setCountry] = useState("");
+  const knownCountry = /^[A-Za-z]{2}$/.test(known?.country?.trim() ?? "") ? known!.country!.trim().toUpperCase() : "";
+  const [country, setCountry] = useState(knownCountry);
   const [ack, setAck] = useState(false);
   const [probable, setProbable] = useState(false);
   const openAfter = useRef<string | null>(null);
   const fields = usePartyFields(country, { mode: "create", onCountry: setCountry });
+  // The lead's email and phone become the first contact. Best effort: the party exists either way.
+  const addKnownContact = async (party: Party) => {
+    const email = knownEmail || null;
+    const phone = known?.phone?.replace(/[\s()-]/g, "") ?? "";
+    const validPhone = PHONE.test(phone) ? phone : null;
+    if (!email && !validPhone) return;
+    try {
+      await partiesApi.addContact(party.id, { name: known?.contactName?.trim() || partyName(party), email, phone: validPhone, is_primary: true });
+    } catch {
+      /* the member can add the contact from the party */
+    }
+  };
   const outcome = useDraftOutcome(partyOutcomeNormaliser);
-  const initial = useMemo<FormValues>(() => ({ roles: defaultRole ?? "customer", legal_name: initialName ?? "" }), [defaultRole, initialName]);
+  const knownEmail = known?.email?.trim() ?? "";
+  const initial = useMemo<FormValues>(() => {
+    const domain = knownEmail.includes("@") ? normalizeEmailDomain(knownEmail.slice(knownEmail.lastIndexOf("@") + 1)) : "";
+    return { roles: defaultRole ?? "customer", legal_name: initialName ?? "", ...(knownCountry ? { country: knownCountry } : {}), ...(domain ? { email_domains: domain } : {}) };
+  }, [defaultRole, initialName, knownCountry, knownEmail]);
 
   return (
     <FormDrawer
@@ -202,7 +241,7 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
       onClose={() => {
         outcome.discarded();
         setAck(false);
-        setCountry("");
+        setCountry(knownCountry);
         // After "Add party" the record opens; closing must not put the list URL back over it.
         const to = openAfter.current;
         openAfter.current = null;
@@ -253,8 +292,14 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
         try {
           const party = await create.mutateAsync(r.value as PartyCreate);
           outcome.saved(r.value);
-          toast(t("create.created", { name: partyName(party) }), { tone: "ok", action: { label: t("create.open"), onClick: () => router.push(`/parties/${party.id}`) } });
+          await addKnownContact(party);
           setAck(false);
+          if (onCreated) {
+            toast(t("create.created", { name: partyName(party) }), { tone: "ok" });
+            onCreated(party);
+            return;
+          }
+          toast(t("create.created", { name: partyName(party) }), { tone: "ok", action: { label: t("create.open"), onClick: () => router.push(`/parties/${party.id}`) } });
           if (!another) openAfter.current = `/parties/${party.id}`;
         } catch (err) {
           throw remapServerErrors(err, body);

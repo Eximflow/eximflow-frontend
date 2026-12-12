@@ -20,12 +20,19 @@ vi.mock("next/navigation", () => ({
     throw new Error("not found");
   },
 }));
-// The new-party drawer takes only a starting name; the test checks what it is opened with.
+// The test checks what the drawer is opened with; "Finish" stands in for a created party (onCreated).
 const drawer = vi.fn();
 vi.mock("@/components/parties/new-party-drawer", () => ({
-  NewPartyDrawer: (props: { open: boolean; initialName?: string; defaultRole?: string; onClose: () => void }) => {
+  NewPartyDrawer: (props: { open: boolean; initialName?: string; defaultRole?: string; onClose: () => void; onCreated?: (p: unknown) => void }) => {
     drawer(props);
-    return <div role="dialog" aria-label="New party drawer">{props.initialName}</div>;
+    return (
+      <div role="dialog" aria-label="New party drawer">
+        {props.initialName}
+        <button type="button" onClick={() => { props.onCreated?.({ id: sid("c", 1), legal_name: "Rheinland GmbH", display_name: null }); props.onClose(); }}>
+          Finish
+        </button>
+      </div>
+    );
   },
 }));
 
@@ -125,9 +132,45 @@ describe("ENQ-03 lead panel (#150)", () => {
     await user.click(within(confirm).getByRole("checkbox", { name: "I have checked these details myself" }));
     await user.click(open);
     expect(await screen.findByRole("dialog", { name: "New party drawer" })).toBeTruthy();
-    // Only the company name is a starting point; the lead's other fields are not copied in.
-    expect(drawer).toHaveBeenLastCalledWith(expect.objectContaining({ open: true, initialName: "Synthetic Foods LLC", defaultRole: "customer" }));
-    expect(Object.keys(drawer.mock.calls.at(-1)![0]).sort()).toEqual(["defaultRole", "initialName", "onClose", "open"]);
+    // The company name, email, phone and country start the form; contact_name becomes the first contact's name.
+    expect(drawer).toHaveBeenLastCalledWith(
+      expect.objectContaining({ open: true, initialName: "Synthetic Foods LLC", defaultRole: "customer", initial: { email: "omar@synthetic.example", phone: undefined, country: "AE", contactName: "Omar Synthetic" } }),
+    );
+    expect(Object.keys(drawer.mock.calls.at(-1)![0]).sort()).toEqual(["defaultRole", "initial", "initialName", "onClose", "onCreated", "open"]);
+  });
+
+  it("ac3_a_party_created_from_the_lead_is_linked_as_buyer_with_if_match_and_the_member_stays", async () => {
+    const user = userEvent.setup();
+    makeLead();
+    const before = salesDb().requirements.get(ID)!;
+    const update = vi.spyOn(enquiriesMock, "update");
+    renderWithProviders(<EnquiryScreen id={ID} />);
+    await user.click(await screen.findByRole("button", { name: "Create party from this lead" }));
+    const confirm = await screen.findByRole("dialog", { name: "Check the lead's details" });
+    await user.click(within(confirm).getByRole("checkbox", { name: "I have checked these details myself" }));
+    await user.click(within(confirm).getByRole("button", { name: "Open the new party form" }));
+    await user.click(await screen.findByRole("button", { name: "Finish" }));
+    await waitFor(() => expect(update).toHaveBeenCalledWith(ID, { customer_id: sid("c", 1) }, before.version));
+    await waitFor(() => expect(salesDb().requirements.get(ID)!.customer_id).toBe(sid("c", 1)));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "New party drawer" })).toBeNull());
+    // Still on the enquiry, now with the buyer set (the lead panel is gone).
+    await waitFor(() => expect(screen.queryByText("From the lead (not verified)")).toBeNull());
+    expect(await screen.findByText(/^Buyer set to Rheinland GmbH/)).toBeTruthy();
+  });
+
+  it("ac3_a_stale_enquiry_tells_the_member_instead_of_linking", async () => {
+    const user = userEvent.setup();
+    makeLead();
+    renderWithProviders(<EnquiryScreen id={ID} />);
+    await user.click(await screen.findByRole("button", { name: "Create party from this lead" }));
+    const confirm = await screen.findByRole("dialog", { name: "Check the lead's details" });
+    await user.click(within(confirm).getByRole("checkbox", { name: "I have checked these details myself" }));
+    await user.click(within(confirm).getByRole("button", { name: "Open the new party form" }));
+    const current = salesDb().requirements.get(ID)!;
+    salesDb().requirements.update(ID, { version: current.version + 3 } as never);
+    await user.click(await screen.findByRole("button", { name: "Finish" }));
+    expect(await screen.findByText("Someone changed this enquiry. Reload it and try again.")).toBeTruthy();
+    expect(salesDb().requirements.get(ID)!.customer_id).toBeNull();
   });
 
   it("a stale save shows the callout, Reload refetches and clears it, and the dialog stays up while saving", async () => {

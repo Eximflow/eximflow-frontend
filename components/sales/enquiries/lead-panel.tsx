@@ -9,6 +9,7 @@ import { isConflictError } from "@/lib/api/core/errors";
 import { useUpdateEnquiry } from "@/lib/api/enquiries/hooks";
 import { leadEntries } from "@/lib/api/lead-sources/logic";
 import { useErrorText } from "@/lib/i18n/errors";
+import type { Party } from "@/lib/api/parties/types";
 import type { Requirement } from "@/lib/api/sales";
 import { NewPartyDrawer } from "@/components/parties/new-party-drawer";
 import { Button, Callout, Checkbox, Dialog, DialogBody, useToast } from "@/components/ui";
@@ -57,6 +58,15 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
       closePick();
     } catch (err) {
       setError(isConflictError(err) ? { text: t("lead.stale"), stale: true } : { text: errorText(err), stale: false });
+    }
+  };
+
+  const linkCreated = async (party: Party) => {
+    try {
+      await update.mutateAsync({ body: { customer_id: party.id }, version: enquiry.version });
+      toast(t("lead.linked", { name: party.display_name ?? party.legal_name }), { tone: "ok" });
+    } catch (err) {
+      toast(isConflictError(err) ? t("lead.stale") : errorText(err), { tone: "block" });
     }
   };
 
@@ -177,12 +187,14 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
         </DialogBody>
       </Dialog>
 
-      {/* The drawer takes only a starting name today; the member types every other field themselves. */}
+      {/* The lead's company, country, email and phone start the form; the new party is linked as the buyer (If-Match) and the member stays here. */}
       {creating && (
         <NewPartyDrawer
           open
           defaultRole="customer"
           initialName={lead?.company ?? lead?.contact_name ?? ""}
+          initial={{ email: lead?.email, phone: lead?.phone, country: lead?.country, contactName: lead?.contact_name }}
+          onCreated={(party) => void linkCreated(party)}
           onClose={() => {
             setCreating(false);
             setChecked(false);
