@@ -54,7 +54,7 @@ describe("AC4: api() client", () => {
     const { calls, fetch } = recorder(200, { items: [], next_cursor: null });
     const page = await api("meridian", "owner", { baseUrl: BASE, fetch }).get("/parties", { query: { q: "Demo Noor", limit: 5 } });
     expect(page).toEqual({ items: [], next_cursor: null });
-    expect(calls[0].url).toBe(`${BASE}/parties?q=Al+Noor&limit=5`);
+    expect(calls[0].url).toBe(`${BASE}/parties?q=Demo+Noor&limit=5`);
     expect(calls[0].init.method).toBe("GET");
     const headers = calls[0].init.headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer fake:org_demo_meridian:demo_owner");
