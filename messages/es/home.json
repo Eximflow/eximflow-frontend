@@ -341,7 +341,12 @@
       "hiddenList": "Los importes de los embarques están ocultos para tu rol",
       "excluded": "{count} excluidos (aún sin ingresos o falta un tipo de cambio)",
       "truncated": "Se muestran los 200 embarques más recientes",
-      "empty": "Ningún embarque facturado en {period}"
+      "shipments": "{shipments, plural, one {# embarque} other {# embarques}}",
+      "empty": {
+        "month": "Ningún embarque facturado este mes",
+        "quarter": "Ningún embarque facturado este trimestre",
+        "year": "Ningún embarque facturado este ejercicio"
+      }
     }
   },
   "moneyAtRisk": {

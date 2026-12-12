@@ -341,7 +341,12 @@
       "hiddenList": "Die Beträge der Sendungen sind für Ihre Rolle ausgeblendet",
       "excluded": "{count} nicht berücksichtigt (noch kein Umsatz oder fehlender Kurs)",
       "truncated": "Es werden die 200 neuesten Sendungen angezeigt",
-      "empty": "Keine fakturierten Sendungen: {period}"
+      "shipments": "{shipments, plural, one {# Sendung} other {# Sendungen}}",
+      "empty": {
+        "month": "Keine fakturierten Sendungen in diesem Monat",
+        "quarter": "Keine fakturierten Sendungen in diesem Quartal",
+        "year": "Keine fakturierten Sendungen in diesem Geschäftsjahr"
+      }
     }
   },
   "moneyAtRisk": {

@@ -25,7 +25,7 @@ test.describe("owner dashboard: shipment profit", () => {
     await expect(card(page).getByText("3 shipments · 1 provisional", { exact: true })).toBeVisible();
     await expect(card(page).getByRole("heading", { name: "Best shipments", exact: true })).toBeVisible();
     await expect(card(page).getByRole("heading", { name: "Worst shipments", exact: true })).toBeVisible();
-    await expect(card(page).getByText("−INR 45,600.00", { exact: true })).toBeVisible();
+    await expect(card(page).getByText("−INR 45,600.00", { exact: true }).first()).toBeVisible();
     await noHorizontalScroll(page);
   });
 

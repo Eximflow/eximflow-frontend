@@ -115,6 +115,39 @@ describe("ProfitCard (HOM-04 shipment profit)", () => {
     expect(within(document.querySelector('[data-profit-list="best"]') as HTMLElement).getAllByRole("link")).toHaveLength(5);
   });
 
+  it("renders a backend-shaped body: 4-decimal percentages show to 2 places, null counts show the shipment count only", async () => {
+    // What app/schemas/common.py sends: Decimal4 strings, and null provisional/excluded when the amounts are hidden.
+    const wire = (visible: boolean): OwnerProfit => ({
+      period: "month",
+      period_label: "This month",
+      date_from: "2026-12-01",
+      date_to: "2026-12-09",
+      currency: "INR",
+      amounts_visible: visible,
+      shipments: 3,
+      provisional: visible ? 1 : null,
+      excluded: visible ? 0 : null,
+      truncated: false,
+      revenue: visible ? "7650000.0000" : null,
+      actual_margin: visible ? "968400.0000" : null,
+      margin_pct: visible ? "12.6600" : null,
+      best: visible ? [row5(1, "512000.0000", "13.4000")] : [],
+      worst: visible ? [row5(2, "-45600.0000", "-2.1000", true)] : [],
+    });
+    answer = () => wire(true);
+    renderWithProviders(<ProfitCard />);
+    await screen.findByText("12.66%");
+    expect(within(card()).getByText("13.40%")).toBeInTheDocument();
+    expect(within(card()).getByText("−2.10%")).toBeInTheDocument();
+    expect(within(card()).getByText("3 shipments · 1 provisional")).toBeInTheDocument();
+    expect(within(card()).queryByText(/left out/)).not.toBeInTheDocument();
+    cleanup();
+    answer = () => wire(false);
+    renderWithProviders(<ProfitCard />);
+    await screen.findByText("3 shipments");
+    expect(within(card()).queryByText(/provisional|left out|0 /)).not.toBeInTheDocument();
+  });
+
   it("ac3_hidden_for_role", async () => {
     answer = (p) => ownerProfitFixture(p, false);
     renderWithProviders(<ProfitCard />);
@@ -122,7 +155,10 @@ describe("ProfitCard (HOM-04 shipment profit)", () => {
     const c = within(card());
     // Actual margin, revenue and margin %: three hidden figures; the counts stay.
     expect(c.getAllByText("Hidden for your role")).toHaveLength(3);
-    expect(c.getByText("3 shipments · 1 provisional")).toBeInTheDocument();
+    // The backend sends null for the provisional and left-out counts without the amounts: only the shipment count stays.
+    expect(c.getByText("3 shipments")).toBeInTheDocument();
+    expect(c.queryByText(/provisional/i)).not.toBeInTheDocument();
+    expect(c.queryByText(/left out/)).not.toBeInTheDocument();
     expect(c.queryByText(/INR/)).not.toBeInTheDocument();
     expect(card().querySelector("[data-profit-list]")).toBeNull();
   });
@@ -154,7 +190,7 @@ describe("ProfitCard (HOM-04 shipment profit)", () => {
     // No shipments invoiced.
     answer = (p) => ({ ...ownerProfitFixture(p), shipments: 0, provisional: 0, excluded: 0, revenue: "0.0000", actual_margin: "0.0000", margin_pct: null, best: [], worst: [] });
     renderWithProviders(<ProfitCard />);
-    expect(await screen.findByText("No shipments invoiced in This month")).toBeInTheDocument();
+    expect(await screen.findByText("No shipments invoiced this month")).toBeInTheDocument();
     cleanup();
 
     // 403: the card is not rendered.

@@ -341,7 +341,12 @@
       "hiddenList": "Les montants des expéditions sont masqués pour votre rôle",
       "excluded": "{count} écartées (pas encore de chiffre d’affaires ou taux manquant)",
       "truncated": "Affichage des 200 expéditions les plus récentes",
-      "empty": "Aucune expédition facturée sur {period}"
+      "shipments": "{shipments, plural, one {# expédition} other {# expéditions}}",
+      "empty": {
+        "month": "Aucune expédition facturée ce mois-ci",
+        "quarter": "Aucune expédition facturée ce trimestre",
+        "year": "Aucune expédition facturée cet exercice"
+      }
     }
   },
   "moneyAtRisk": {

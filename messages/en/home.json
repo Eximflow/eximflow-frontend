@@ -341,7 +341,12 @@
       "hiddenList": "Shipment amounts are hidden for your role",
       "excluded": "{count} left out (no revenue yet or a missing rate)",
       "truncated": "Showing the 200 most recent shipments",
-      "empty": "No shipments invoiced in {period}"
+      "shipments": "{shipments, plural, one {# shipment} other {# shipments}}",
+      "empty": {
+        "month": "No shipments invoiced this month",
+        "quarter": "No shipments invoiced this quarter",
+        "year": "No shipments invoiced this financial year"
+      }
     }
   },
   "moneyAtRisk": {

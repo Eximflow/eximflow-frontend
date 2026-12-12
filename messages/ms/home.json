@@ -341,7 +341,12 @@
       "hiddenList": "Jumlah penghantaran disembunyikan untuk peranan anda",
       "excluded": "{count} ditinggalkan (belum ada hasil atau kadar tiada)",
       "truncated": "Memaparkan 200 penghantaran terkini",
-      "empty": "Tiada penghantaran yang diinvoiskan dalam {period}"
+      "shipments": "{shipments, plural, one {# penghantaran} other {# penghantaran}}",
+      "empty": {
+        "month": "Tiada penghantaran yang diinvoiskan bulan ini",
+        "quarter": "Tiada penghantaran yang diinvoiskan suku tahun ini",
+        "year": "Tiada penghantaran yang diinvoiskan tahun kewangan ini"
+      }
     }
   },
   "moneyAtRisk": {

@@ -341,7 +341,12 @@
       "hiddenList": "出荷の金額はあなたの権限では表示されません",
       "excluded": "{count} 件は対象外（売上が未計上、またはレートがありません）",
       "truncated": "直近200件の出荷を表示しています",
-      "empty": "{period}に請求済みの出荷はありません"
+      "shipments": "{shipments, plural, other {# 件の出荷}}",
+      "empty": {
+        "month": "今月に請求済みの出荷はありません",
+        "quarter": "今四半期に請求済みの出荷はありません",
+        "year": "今年度に請求済みの出荷はありません"
+      }
     }
   },
   "moneyAtRisk": {

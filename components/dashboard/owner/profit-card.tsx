@@ -5,6 +5,7 @@ import { isApiError } from "@/lib/api/core/errors";
 import { useOwnerProfit } from "@/lib/api/owner-dashboard/hooks";
 import type { OwnerProfit, ShipmentProfitRow } from "@/lib/api/owner-dashboard/types";
 import { cn } from "@/lib/cn";
+import * as D from "@/lib/api/payments/decimal";
 import { formatNumber } from "@/lib/format";
 import { ErrorPanel, HiddenForRole, NotStated } from "@/components/patterns";
 import { Tag } from "@/components/ui";
@@ -14,12 +15,11 @@ import { EmptyLine, Fact, RowLink, toneInk } from "./shared";
 import { useOwnerPeriod } from "./use-owner-period";
 import { useOwnerT, type OwnerT } from "./use-owner-t";
 
-const isNegative = (decimal: string) => decimal.trim().startsWith("-");
+const isNegative = D.isNegative;
 
-/** The server's percentage ("12.66", "-2.10") with the digits it sent and a "%"; never recomputed. */
+/** The server's percentage ("12.6600" on the wire) shown to 2 places like the shipment margin screen, with a "%"; never recomputed. */
 function pctText(pct: string): string {
-  const digits = pct.includes(".") ? pct.split(".")[1].length : 0;
-  return `${formatNumber(pct, digits)}%`;
+  return `${formatNumber(pct, 2)}%`;
 }
 
 /** A margin amount in the base currency; a negative one reads in `block` tone with a minus sign. */
@@ -37,7 +37,7 @@ function RowList({ title, rows, currency, t, kind }: { title: string; rows: Ship
   if (rows.length === 0) return null;
   return (
     <div data-profit-list={kind} className="flex min-w-0 flex-col">
-      <h3 className="m-0 text-[12.5px] font-medium text-ink-4">{title}</h3>
+      <h3 className="m-0 text-[12.5px] font-medium text-ink-3">{title}</h3>
       <ul className="m-0 flex list-none flex-col divide-y divide-hairline p-0">
         {rows.slice(0, 5).map((r) => (
           <li key={r.shipment_id} data-profit-row={r.ref}>
@@ -61,13 +61,14 @@ function RowList({ title, rows, currency, t, kind }: { title: string; rows: Ship
 }
 
 function ProfitBody({ d, t }: { d: OwnerProfit; t: OwnerT }) {
-  const provisional = d.provisional ?? 0;
+  // Without the amounts the backend sends null for both counts: say only how many shipments there are.
+  const provisional = d.provisional;
   const excluded = d.excluded ?? 0;
   const empty = d.shipments === 0 && d.best.length === 0 && d.worst.length === 0;
   return (
     <div className="flex flex-col gap-4">
       {empty ? (
-        <EmptyLine>{t("profit.empty", { period: d.period_label })}</EmptyLine>
+        <EmptyLine>{t(`profit.empty.${d.period}`)}</EmptyLine>
       ) : (
         <>
           <div data-profit-totals="" className="flex flex-col gap-3">
@@ -81,7 +82,7 @@ function ProfitBody({ d, t }: { d: OwnerProfit; t: OwnerT }) {
               <Fact label={t("profit.marginPct")}>{d.amounts_visible ? <PctText pct={d.margin_pct} /> : <HiddenForRole permission="finance:read" />}</Fact>
             </div>
             <p data-profit-counts="" className="m-0 text-[13px] text-ink-3">
-              {t("profit.counts", { shipments: d.shipments, provisional })}
+              {provisional === null ? t("profit.shipments", { shipments: d.shipments }) : t("profit.counts", { shipments: d.shipments, provisional })}
             </p>
           </div>
           {d.amounts_visible ? (
@@ -119,7 +120,7 @@ export function ProfitCard({ className }: { className?: string }) {
   const q = useOwnerProfit(period);
   if (q.isError && isApiError(q.error, "forbidden")) return null;
   return (
-    <Tile title={t("profit.title")} aside={q.data ? <span className="text-[12.5px] text-ink-4">{q.data.period_label}</span> : undefined} className={className} data-block="profit">
+    <Tile title={t("profit.title")} aside={q.data ? <span className="text-[12.5px] text-ink-3">{q.data.period_label}</span> : undefined} className={className} data-block="profit">
       {q.isError ? (
         <ErrorPanel error={q.error} onRetry={() => void q.refetch()} compact />
       ) : !q.data ? (

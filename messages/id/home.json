@@ -341,7 +341,12 @@
       "hiddenList": "Nilai pengiriman disembunyikan untuk peran Anda",
       "excluded": "{count} tidak dihitung (belum ada pendapatan atau kurs belum ada)",
       "truncated": "Menampilkan 200 pengiriman terbaru",
-      "empty": "Tidak ada pengiriman yang difakturkan pada {period}"
+      "shipments": "{shipments, plural, other {# pengiriman}}",
+      "empty": {
+        "month": "Tidak ada pengiriman yang difakturkan bulan ini",
+        "quarter": "Tidak ada pengiriman yang difakturkan kuartal ini",
+        "year": "Tidak ada pengiriman yang difakturkan tahun keuangan ini"
+      }
     }
   },
   "moneyAtRisk": {

@@ -341,7 +341,12 @@
       "hiddenList": "선적 금액은 내 역할에서는 표시되지 않습니다",
       "excluded": "{count}건 제외됨(아직 매출이 없거나 환율이 없음)",
       "truncated": "최근 선적 200건을 표시합니다",
-      "empty": "{period}에 송장 발행된 선적이 없습니다"
+      "shipments": "{shipments, plural, other {선적 #건}}",
+      "empty": {
+        "month": "이번 달에 송장 발행된 선적이 없습니다",
+        "quarter": "이번 분기에 송장 발행된 선적이 없습니다",
+        "year": "이번 회계연도에 송장 발행된 선적이 없습니다"
+      }
     }
   },
   "moneyAtRisk": {

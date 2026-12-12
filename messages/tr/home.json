@@ -341,7 +341,12 @@
       "hiddenList": "Sevkiyat tutarları rolünüz için gizli",
       "excluded": "{count} kapsam dışı (henüz gelir yok veya kur eksik)",
       "truncated": "En son 200 sevkiyat gösteriliyor",
-      "empty": "{period} için faturalanmış sevkiyat yok"
+      "shipments": "{shipments, plural, one {# sevkiyat} other {# sevkiyat}}",
+      "empty": {
+        "month": "Bu ay faturalanmış sevkiyat yok",
+        "quarter": "Bu çeyrekte faturalanmış sevkiyat yok",
+        "year": "Bu mali yılda faturalanmış sevkiyat yok"
+      }
     }
   },
   "moneyAtRisk": {

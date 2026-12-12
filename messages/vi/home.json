@@ -341,7 +341,12 @@
       "hiddenList": "Số tiền của lô hàng bị ẩn với vai trò của bạn",
       "excluded": "{count} bị loại (chưa có doanh thu hoặc thiếu tỷ giá)",
       "truncated": "Đang hiển thị 200 lô hàng gần nhất",
-      "empty": "Không có lô hàng nào đã xuất hóa đơn trong {period}"
+      "shipments": "{shipments, plural, one {# lô hàng} other {# lô hàng}}",
+      "empty": {
+        "month": "Tháng này không có lô hàng nào đã xuất hóa đơn",
+        "quarter": "Quý này không có lô hàng nào đã xuất hóa đơn",
+        "year": "Năm tài chính này không có lô hàng nào đã xuất hóa đơn"
+      }
     }
   },
   "moneyAtRisk": {

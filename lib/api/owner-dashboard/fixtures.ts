@@ -189,17 +189,20 @@ export function ownerProfitFixture(period: DashboardPeriod = "month", visible = 
     currency: "INR",
     amounts_visible: visible,
     shipments: 3 * k,
-    provisional: 1 * k,
-    excluded: 1,
+    provisional: visible ? 1 * k : null,
+    excluded: visible ? 1 : null,
     truncated: false,
   };
+  // The backend cannot know the provisional or left-out counts without the amounts, so it sends null for both.
   if (!visible) return { ...base, revenue: null, actual_margin: null, margin_pct: null, best: [], worst: [] };
   return {
     ...base,
     revenue: dec(7650000 * k),
     actual_margin: dec(968400 * k),
-    margin_pct: "12.66",
-    best: [profitRow(0, "EXP-0418", dec(512000 * k), "13.40"), profitRow(1, "EXP-0419", dec(501000 * k), "12.80", true)],
-    worst: [profitRow(2, "EXP-0420", dec(12000 * k), "1.10"), profitRow(3, "EXP-0421", `-${45600 * k}.0000`, "-2.10", true)],
+    margin_pct: "12.6600",
+    // Three shipments counted: 512,000 + 502,000 - 45,600 = 968,400. With fewer than ten counted the lists overlap:
+    // best runs largest first, worst most negative first. Percentages are 4-decimal strings, as the backend sends them.
+    best: [profitRow(0, "EXP-0418", dec(512000 * k), "13.4000"), profitRow(1, "EXP-0419", dec(502000 * k), "12.8000", true), profitRow(2, "EXP-0421", `-${45600 * k}.0000`, "-2.1000", true)],
+    worst: [profitRow(2, "EXP-0421", `-${45600 * k}.0000`, "-2.1000", true), profitRow(1, "EXP-0419", dec(502000 * k), "12.8000", true), profitRow(0, "EXP-0418", dec(512000 * k), "13.4000")],
   };
 }

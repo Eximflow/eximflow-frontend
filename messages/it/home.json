@@ -341,7 +341,12 @@
       "hiddenList": "Gli importi delle spedizioni sono nascosti per il tuo ruolo",
       "excluded": "{count} escluse (ancora nessun ricavo o tasso mancante)",
       "truncated": "Sono mostrate le 200 spedizioni più recenti",
-      "empty": "Nessuna spedizione fatturata in {period}"
+      "shipments": "{shipments, plural, one {# spedizione} other {# spedizioni}}",
+      "empty": {
+        "month": "Nessuna spedizione fatturata questo mese",
+        "quarter": "Nessuna spedizione fatturata questo trimestre",
+        "year": "Nessuna spedizione fatturata in questo esercizio"
+      }
     }
   },
   "moneyAtRisk": {

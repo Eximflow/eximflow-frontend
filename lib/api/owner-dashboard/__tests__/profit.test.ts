@@ -76,6 +76,11 @@ describe("owner profit: mock", () => {
     expect(fromMock.revenue).toMatch(/^\d+\.\d{4}$/);
     expect(fromMock.best.length).toBeLessThanOrEqual(5);
     expect(fromMock.worst.length).toBeLessThanOrEqual(5);
+    // Backend order: best largest first, worst most negative first; percentages are 4-decimal strings.
+    const margins = (rows: typeof fromMock.best) => rows.map((r) => Number(r.actual_margin));
+    expect(margins(fromMock.best)).toEqual([...margins(fromMock.best)].sort((a, b) => b - a));
+    expect(margins(fromMock.worst)).toEqual([...margins(fromMock.worst)].sort((a, b) => a - b));
+    expect(fromMock.margin_pct).toMatch(/^-?\d+\.\d{4}$/);
     expect(fromMock.worst.some((r) => r.actual_margin?.startsWith("-"))).toBe(true);
     expect([...fromMock.best, ...fromMock.worst].some((r) => r.provisional)).toBe(true);
     expect(fromMock.best[0].href).toBe(`/shipments/${fromMock.best[0].shipment_id}/money`);
@@ -94,6 +99,9 @@ describe("owner profit: mock", () => {
     const hidden = await ownerProfitApi.get("month");
     expect(hidden).toMatchObject({ amounts_visible: false, revenue: null, actual_margin: null, margin_pct: null, best: [], worst: [] });
     expect(hidden.shipments).toBeGreaterThan(0);
+    // The backend cannot know these without the amounts.
+    expect(hidden.provisional).toBeNull();
+    expect(hidden.excluded).toBeNull();
 
     setMockActor({ role: "finance" });
     expect((await ownerProfitApi.get("month")).amounts_visible).toBe(true);

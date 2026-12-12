@@ -341,7 +341,12 @@
       "hiddenList": "貨運金額對你的角色不可見",
       "excluded": "{count} 筆未計入（尚無收入或缺少匯率）",
       "truncated": "顯示最近的 200 筆貨運",
-      "empty": "{period}沒有已開票的貨運"
+      "shipments": "{shipments, plural, other {# 筆貨運}}",
+      "empty": {
+        "month": "本月沒有已開票的貨運",
+        "quarter": "本季沒有已開票的貨運",
+        "year": "本財年沒有已開票的貨運"
+      }
     }
   },
   "moneyAtRisk": {
