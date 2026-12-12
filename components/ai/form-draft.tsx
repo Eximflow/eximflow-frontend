@@ -205,7 +205,9 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
 
   /** True while the source dialog is open, even after the button went away (a refusal's sentence stays readable). */
   const showing = available || sourceOpen;
-  return { available, showing, open, pending, element };
+  /** True while the source or the review dialog is open (a host keeps its own modal from trapping focus under them). */
+  const active = sourceOpen || review !== null;
+  return { available, showing, active, open, pending, element };
 }
 
 export interface FormDraftButtonProps extends UseFormDraftOptions {
