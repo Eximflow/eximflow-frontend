@@ -966,7 +966,9 @@
         "dimension_positive": "請輸入大於零的數字，或留空。",
         "country_required": "請選擇國家或地區。",
         "place_kind_required": "請選擇此地點的類別。",
-        "nearest_port_format": "請使用港口的 UN/LOCODE，例如 INNSA。"
+        "nearest_port_format": "請使用港口的 UN/LOCODE，例如 INNSA。",
+        "package_code_format": "請使用 2 至 8 個大寫字母、數字、_ 或 -，並以字母或數字開頭。",
+        "package_code_too_long": "包裝類型代碼最多 8 個字元。"
       },
       "units": {
         "ownTitle": "你的單位",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {暫時沒有} other {# 種包裝類型}} · 附尺寸及空重，供裝箱單使用",
         "add": "新增包裝類型",
         "addConfirm": "新增包裝類型",
-        "codeHelp": "2 至 6 個大寫字母或數字，不可為標準代碼。",
+        "codeHelp": "2 至 8 個大寫字母、數字、_ 或 -，不可為標準代碼。",
         "codePlaceholder": "EPL",
         "namePlaceholder": "歐洲卡板，經熱處理",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "請輸入至少兩個字母，以搜尋 UN/LOCODE 清單。",
         "noPort": "沒有相符的港口。請在上方將其新增為你自己的地點。"
       },
-      "showMore": "再顯示 {count} 項"
+      "showMore": "再顯示 {count} 項",
+      "inUseArchiveHint": "待這些記錄辦結後再封存，或維持使用並新增一個項目。",
+      "inUseEdit": "{count, plural, one {有 # 筆記錄正在使用 {code}，因此不能更改其代碼和換算。請改為新增一個項目。} other {有 # 筆記錄正在使用 {code}，因此不能更改其代碼和換算。請改為新增一個項目。}}",
+      "inUseField": "正被記錄使用。請改為新增一個項目。",
+      "tooLong": "太長，無法用於記錄"
     }
   },
   "fx": {

@@ -966,7 +966,9 @@
         "dimension_positive": "Introduce un número mayor que cero o déjalo vacío.",
         "country_required": "Elige el país.",
         "place_kind_required": "Elige qué tipo de lugar es.",
-        "nearest_port_format": "Usa el UN/LOCODE del puerto, como INNSA."
+        "nearest_port_format": "Usa el UN/LOCODE del puerto, como INNSA.",
+        "package_code_format": "Usa de 2 a 8 letras mayúsculas, dígitos, _ o -, empezando por una letra o un dígito.",
+        "package_code_too_long": "El código de un tipo de bulto puede tener como máximo 8 caracteres."
       },
       "units": {
         "ownTitle": "Tus unidades",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Ninguno todavía} one {# tipo de bulto} other {# tipos de bulto}} · con medidas y peso en vacío para las listas de empaque",
         "add": "Añadir tipo de bulto",
         "addConfirm": "Añadir tipo de bulto",
-        "codeHelp": "De 2 a 6 letras mayúsculas o dígitos, que no sea un código estándar.",
+        "codeHelp": "De 2 a 8 letras mayúsculas, dígitos, _ o -, que no sea un código estándar.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Europalé, tratado térmicamente",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Escribe al menos dos letras para buscar en la lista UN/LOCODE.",
         "noPort": "Ningún puerto coincide. Añádelo arriba como lugar propio."
       },
-      "showMore": "Mostrar {count} más"
+      "showMore": "Mostrar {count} más",
+      "inUseArchiveHint": "Archívalo cuando esos registros estén terminados, o déjalo en uso y añade una entrada nueva.",
+      "inUseEdit": "{count, plural, one {# registro usa {code}, así que su código y su conversión no se pueden cambiar. Añade una entrada nueva.} other {# registros usan {code}, así que su código y su conversión no se pueden cambiar. Añade una entrada nueva.}}",
+      "inUseField": "Lo usan registros. Añade una entrada nueva.",
+      "tooLong": "Demasiado largo para usarlo en registros"
     }
   },
   "fx": {

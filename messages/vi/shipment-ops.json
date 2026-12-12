@@ -704,7 +704,6 @@
     "titleFor": "Phiếu đóng gói · {ref}"
   },
   "ai": {
-    "readConfirmation": "Điền từ xác nhận",
     "readContainer": "Đọc lệnh giao container",
     "readTicket": "Đọc phiếu cân",
     "readBlDraft": "Đọc bản nháp B/L",
@@ -725,6 +724,7 @@
     "reviseConfirm": "Điều chỉnh",
     "revised": "Phiếu đóng gói đã trở về bản nháp",
     "revisedBecause": "Đã điều chỉnh: {reason}",
+    "draftRows": "AI gợi ý: đã thêm {count, plural, one {# dòng} other {# dòng}}. Kiểm tra dòng hàng của từng dòng rồi lưu.",
     "finalTitle": "Đã chốt · bản điều chỉnh {revision}",
     "finalBody": "Chứng từ phiếu đóng gói được lập từ bản này. Hãy điều chỉnh kèm lý do để thay đổi.",
     "newTitle": "Phiếu đóng gói mới",

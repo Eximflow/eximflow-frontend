@@ -292,6 +292,8 @@
     "actionsFor": "{name} için işlemler",
     "showArchived": "Arşivlenenleri göster",
     "fromFact": "Öğrenilmiş bir bilgiden",
+    "draftTooLong": "Alanın izin verdiğinden uzun ({max} karakter), bu yüzden işaretlenmedi. Kaydetmeden önce kısaltın.",
+    "draftOverLimit": "{max} sınırını aşıyor, bu yüzden işaretlenmedi. Kaydetmeden önce kontrol edin.",
     "hasRule": "bir kuralı var",
     "emptyTitle": "Belge kuralı yok",
     "emptyBody": "Bu müşterinin neye ihtiyacı olduğunu ekleyin, örneğin onaylı bir menşe şahadetnamesi ya da faturadaki ifadeleri.",

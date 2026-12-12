@@ -8,6 +8,7 @@
 import { mockResponse } from "@/lib/api/core/mock";
 import type { Dependent } from "@/lib/api/core/errors";
 import { addDays } from "@/lib/dates";
+import { masterListsTable } from "@/lib/api/master-lists/mock";
 import { cmp, toPlain, tryDec } from "./decimal";
 import {
   checkConversions,
@@ -425,7 +426,33 @@ function unitsRead(p: ProductDetail) {
 }
 
 function packingName(code: string | null | undefined): string | null {
-  return PACKAGE_TYPES.find((t) => t.code === code)?.name ?? null;
+  return PACKAGE_TYPES.find((t) => t.code === code)?.name ?? masterListsTable.all().find((e) => e.kind === "package_type" && e.code === code)?.name ?? null;
+}
+
+// custom package types and places
+/** A packing takes a standard code, a live custom package type of the workspace, or a code it already stores (BE #894). */
+function packageCodesFor(stored: (string | null | undefined)[] = []): Set<string> {
+  const codes = new Set(PACKAGE_CODES);
+  for (const e of masterListsTable.all()) if (e.kind === "package_type" && !e.archived_at) codes.add(e.code);
+  for (const c of stored) if (c) codes.add(c);
+  return codes;
+}
+
+/** On create the backend fills what was left empty from a custom package type: the empty weight and the size. Updates never fill. */
+function fillFromPackageType(body: PackingCreate): PackingCreate {
+  const entry = masterListsTable.all().find((e) => e.kind === "package_type" && !e.archived_at && e.code === body.package_type && !PACKAGE_CODES.has(e.code));
+  if (!entry) return body;
+  const out: PackingCreate = { ...body };
+  // The backend counts a key that is sent as given, even when its value is null.
+  const given = (k: keyof PackingCreate) => k in body || body[k] != null;
+  if (entry.tare_kg && !given("tare_weight") && !given("gross_weight") && body.net_weight != null && body.net_weight !== "" && (out.weight_unit || "KGM") === "KGM") out.tare_weight = entry.tare_kg;
+  if (entry.length_cm && entry.width_cm && entry.height_cm && !given("length") && !given("width") && !given("height") && !given("dimension_unit")) {
+    out.length = entry.length_cm;
+    out.width = entry.width_cm;
+    out.height = entry.height_cm;
+    out.dimension_unit = "CMT";
+  }
+  return out;
 }
 
 type PackingValues = Pick<PackingRead, (typeof PACKING_FIELDS)[number]>;
@@ -436,7 +463,7 @@ function str(v: unknown): string | null {
   return d ? toPlain(d) : String(v);
 }
 
-function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> & { volume_cbm?: string | null }): PackingValues {
+function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> & { volume_cbm?: string | null }, stored: (string | null | undefined)[] = []): PackingValues {
   const converter = mockConverter(product.id)!;
   const r = checkPacking(
     {
@@ -449,7 +476,7 @@ function checkedPacking(product: ProductDetail, values: Partial<PackingCreate> &
       width: values.width as string | null,
       height: values.height as string | null,
     },
-    { packageTypes: PACKAGE_CODES, containerTypes: CONTAINER_CODES, converter },
+    { packageTypes: packageCodesFor(stored), containerTypes: CONTAINER_CODES, converter },
   );
   if (r.issues.length) issueError(r.issues[0]);
   const d = r.derived;
@@ -759,7 +786,7 @@ export const mockProductsApi: ProductsApi = {
 
   async createPacking(id, body) {
     const product = requireWritable(id);
-    const values = checkedPacking(product, body);
+    const values = checkedPacking(product, fillFromPackageType(body));
     const live = state.packings.filter((p) => p.product_id === id && !p.archived_at);
     if (!live.length) values.is_default = true;
     const now = nowIso();
@@ -778,7 +805,7 @@ export const mockProductsApi: ProductsApi = {
     const sent = Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined));
     const merged = rederiveWeights({ ...pickPacking(current), ...sent }, current, sent);
     // A changed dimension re-derives the volume.
-    const values = checkedPacking(product, { ...(merged as PackingCreate), volume_cbm: null });
+    const values = checkedPacking(product, { ...(merged as PackingCreate), volume_cbm: null }, [current.package_type, current.inner_package_type]);
     const next: PackingRead = { ...current, ...values, package_type_name: packingName(values.package_type), version: current.version + 1, updated_at: nowIso() };
     if (next.is_default) setDefault(id, packingId);
     state.packings = state.packings.map((p) => (p.id === packingId ? next : p));

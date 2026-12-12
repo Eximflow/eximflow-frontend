@@ -966,7 +966,9 @@
         "dimension_positive": "Enter a number above zero, or leave it empty.",
         "country_required": "Choose the country.",
         "place_kind_required": "Choose what kind of place it is.",
-        "nearest_port_format": "Use the port's UN/LOCODE, like INNSA."
+        "nearest_port_format": "Use the port's UN/LOCODE, like INNSA.",
+        "package_code_format": "Use 2 to 8 capital letters, digits, _ or -, starting with a letter or digit.",
+        "package_code_too_long": "A package type code can be at most 8 characters."
       },
       "units": {
         "ownTitle": "Your units",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {None yet} one {# package type} other {# package types}} · with size and empty weight for packing lists",
         "add": "Add package type",
         "addConfirm": "Add package type",
-        "codeHelp": "2 to 6 capital letters or digits, not a standard code.",
+        "codeHelp": "2 to 8 capital letters, digits, _ or -, not a standard code.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Euro pallet, heat-treated",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Type at least two letters to search the UN/LOCODE list.",
         "noPort": "No port matches. Add it as your own place above."
       },
-      "showMore": "Show {count} more"
+      "showMore": "Show {count} more",
+      "inUseArchiveHint": "Archive it after those records are finished, or leave it in use and add a new entry.",
+      "inUseEdit": "{count, plural, one {# record uses {code}, so its code and conversion can't change. Add a new entry instead.} other {# records use {code}, so its code and conversion can't change. Add a new entry instead.}}",
+      "inUseField": "Used by records. Add a new entry instead.",
+      "tooLong": "Too long to use on records"
     }
   },
   "fx": {

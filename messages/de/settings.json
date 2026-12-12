@@ -966,7 +966,9 @@
         "dimension_positive": "Geben Sie eine Zahl über null ein oder lassen Sie das Feld leer.",
         "country_required": "Wählen Sie das Land.",
         "place_kind_required": "Wählen Sie, um welche Art Ort es sich handelt.",
-        "nearest_port_format": "Verwenden Sie den UN/LOCODE des Hafens, z. B. INNSA."
+        "nearest_port_format": "Verwenden Sie den UN/LOCODE des Hafens, z. B. INNSA.",
+        "package_code_format": "Verwenden Sie 2 bis 8 Großbuchstaben, Ziffern, _ oder -, beginnend mit einem Buchstaben oder einer Ziffer.",
+        "package_code_too_long": "Ein Verpackungsart-Code darf höchstens 8 Zeichen haben."
       },
       "units": {
         "ownTitle": "Ihre Einheiten",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Noch keine} one {# Verpackungsart} other {# Verpackungsarten}} · mit Größe und Leergewicht für Packlisten",
         "add": "Verpackungsart hinzufügen",
         "addConfirm": "Verpackungsart hinzufügen",
-        "codeHelp": "2 bis 6 Großbuchstaben oder Ziffern, kein Standardcode.",
+        "codeHelp": "2 bis 8 Großbuchstaben, Ziffern, _ oder -, kein Standardcode.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Europalette, hitzebehandelt",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Geben Sie mindestens zwei Buchstaben ein, um die UN/LOCODE-Liste zu durchsuchen.",
         "noPort": "Kein Hafen passt. Fügen Sie ihn oben als eigenen Ort hinzu."
       },
-      "showMore": "{count} weitere anzeigen"
+      "showMore": "{count} weitere anzeigen",
+      "inUseArchiveHint": "Archivieren Sie ihn, sobald diese Datensätze abgeschlossen sind, oder lassen Sie ihn in Gebrauch und legen Sie einen neuen Eintrag an.",
+      "inUseEdit": "{count, plural, one {# Datensatz verwendet {code}, daher können Code und Umrechnung nicht geändert werden. Legen Sie stattdessen einen neuen Eintrag an.} other {# Datensätze verwenden {code}, daher können Code und Umrechnung nicht geändert werden. Legen Sie stattdessen einen neuen Eintrag an.}}",
+      "inUseField": "Wird in Datensätzen verwendet. Legen Sie stattdessen einen neuen Eintrag an.",
+      "tooLong": "Zu lang für Datensätze"
     }
   },
   "fx": {

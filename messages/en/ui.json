@@ -76,7 +76,12 @@
         "no_valid_hs_code": "No valid HS code found",
         "hs_suggest_unavailable": "HS suggestion unavailable right now",
         "registration_type_unknown": "Registration type not recognised for this country",
-        "registration_invalid": "Found, but the number fails the country’s check"
+        "registration_invalid": "Found, but the number fails the country’s check",
+        "port_timezone_unknown": "Left out: the port’s time zone isn’t known",
+        "ambiguous_date": "Left out: the date could be read more than one way",
+        "no_shipment_line": "No matching shipment line: choose it yourself",
+        "un_number_unknown": "UN number not found in the dangerous goods list",
+        "document_type_unknown": "Document type not recognised"
       },
       "source": {
         "description": "Choose what to draft from. Only empty fields are filled, and nothing is saved until you save the form.",
@@ -379,7 +384,28 @@
       "viewer": "Viewer"
     },
     "record": "Reference or name",
-    "recordHint": "Type a reference like EXP-0418 or a name"
+    "recordHint": "Type a reference like EXP-0418 or a name",
+    "packageGroup": {
+      "standard": "Standard",
+      "custom": "Your package types"
+    },
+    "packageArchived": "Archived package type",
+    "packageTooLong": "Too long to use on records",
+    "place": {
+      "placeholder": "Search a place, or type one",
+      "empty": "No place found",
+      "error": "Couldn't search places. You can still type the place.",
+      "groupCustom": "Your places",
+      "groupUnlocode": "UN/LOCODE locations",
+      "use": "Use \"{text}\"",
+      "kind": {
+        "icd": "Inland container depot",
+        "cfs": "Container freight station",
+        "terminal": "Private terminal or jetty",
+        "warehouse": "Bonded warehouse",
+        "border": "Land border post"
+      }
+    }
   },
   "chart": {
     "category": "Category",

@@ -966,7 +966,9 @@
         "dimension_positive": "Inserisca un numero maggiore di zero, oppure lasci vuoto.",
         "country_required": "Scelga il paese.",
         "place_kind_required": "Scelga di che tipo di luogo si tratta.",
-        "nearest_port_format": "Usi l'UN/LOCODE del porto, come INNSA."
+        "nearest_port_format": "Usi l'UN/LOCODE del porto, come INNSA.",
+        "package_code_format": "Usi da 2 a 8 lettere maiuscole, cifre, _ o -, iniziando con una lettera o una cifra.",
+        "package_code_too_long": "Il codice di un tipo di imballaggio può avere al massimo 8 caratteri."
       },
       "units": {
         "ownTitle": "Le Sue unità",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Nessuno ancora} one {# tipo di imballaggio} other {# tipi di imballaggio}} · con dimensioni e peso a vuoto per le packing list",
         "add": "Aggiungi tipo di imballaggio",
         "addConfirm": "Aggiungi tipo di imballaggio",
-        "codeHelp": "Da 2 a 6 lettere maiuscole o cifre, non un codice standard.",
+        "codeHelp": "Da 2 a 8 lettere maiuscole, cifre, _ o -, non un codice standard.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Pallet europeo, trattato termicamente",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Digiti almeno due lettere per cercare nell'elenco UN/LOCODE.",
         "noPort": "Nessun porto corrisponde. Lo aggiunga come luogo proprio sopra."
       },
-      "showMore": "Mostra altri {count}"
+      "showMore": "Mostra altri {count}",
+      "inUseArchiveHint": "Lo archivi quando quei record saranno conclusi, oppure lo lasci in uso e aggiunga una nuova voce.",
+      "inUseEdit": "{count, plural, one {# record usa {code}, quindi codice e conversione non possono cambiare. Aggiunga invece una nuova voce.} other {# record usano {code}, quindi codice e conversione non possono cambiare. Aggiunga invece una nuova voce.}}",
+      "inUseField": "Usato da alcuni record. Aggiunga invece una nuova voce.",
+      "tooLong": "Troppo lungo per essere usato nei record"
     }
   },
   "fx": {

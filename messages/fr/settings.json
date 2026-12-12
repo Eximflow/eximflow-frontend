@@ -966,7 +966,9 @@
         "dimension_positive": "Saisissez un nombre supérieur à zéro, ou laissez vide.",
         "country_required": "Choisissez le pays.",
         "place_kind_required": "Choisissez le type de lieu.",
-        "nearest_port_format": "Utilisez l’UN/LOCODE du port, comme INNSA."
+        "nearest_port_format": "Utilisez l’UN/LOCODE du port, comme INNSA.",
+        "package_code_format": "Utilisez 2 à 8 majuscules, chiffres, _ ou -, en commençant par une lettre ou un chiffre.",
+        "package_code_too_long": "Le code d’un type d’emballage ne peut pas dépasser 8 caractères."
       },
       "units": {
         "ownTitle": "Vos unités",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Aucun pour l’instant} one {# type d’emballage} other {# types d’emballage}} · avec dimensions et poids à vide pour les listes de colisage",
         "add": "Ajouter un type d’emballage",
         "addConfirm": "Ajouter le type d’emballage",
-        "codeHelp": "2 à 6 majuscules ou chiffres, hors codes standard.",
+        "codeHelp": "2 à 8 majuscules, chiffres, _ ou -, hors codes standard.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Palette Europe, traitée thermiquement",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Saisissez au moins deux lettres pour rechercher dans l’UN/LOCODE.",
         "noPort": "Aucun port ne correspond. Ajoutez-le comme lieu personnel ci-dessus."
       },
-      "showMore": "Afficher {count} de plus"
+      "showMore": "Afficher {count} de plus",
+      "inUseArchiveHint": "Archivez-le une fois ces enregistrements terminés, ou laissez-le en service et ajoutez une nouvelle entrée.",
+      "inUseEdit": "{count, plural, one {# enregistrement utilise {code} : son code et sa conversion ne peuvent donc pas changer. Ajoutez plutôt une nouvelle entrée.} other {# enregistrements utilisent {code} : son code et sa conversion ne peuvent donc pas changer. Ajoutez plutôt une nouvelle entrée.}}",
+      "inUseField": "Utilisé par des enregistrements. Ajoutez plutôt une nouvelle entrée.",
+      "tooLong": "Trop long pour être utilisé sur les enregistrements"
     }
   },
   "fx": {

@@ -966,7 +966,9 @@
         "dimension_positive": "Masukkan angka di atas nol, atau kosongkan.",
         "country_required": "Pilih negara.",
         "place_kind_required": "Pilih jenis tempat ini.",
-        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA."
+        "nearest_port_format": "Gunakan UN/LOCODE pelabuhan, seperti INNSA.",
+        "package_code_format": "Gunakan 2 sampai 8 huruf kapital, digit, _ atau -, diawali huruf atau digit.",
+        "package_code_too_long": "Kode jenis kemasan paling banyak 8 karakter."
       },
       "units": {
         "ownTitle": "Satuan Anda",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {Belum ada} other {# jenis kemasan}} · dengan ukuran dan berat kosong untuk daftar kemasan",
         "add": "Tambah jenis kemasan",
         "addConfirm": "Tambah jenis kemasan",
-        "codeHelp": "2 sampai 6 huruf kapital atau digit, bukan kode standar.",
+        "codeHelp": "2 sampai 8 huruf kapital, digit, _ atau -, bukan kode standar.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "Palet euro, perlakuan panas",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "Ketik setidaknya dua huruf untuk mencari dalam daftar UN/LOCODE.",
         "noPort": "Tidak ada pelabuhan yang cocok. Tambahkan sebagai tempat Anda di atas."
       },
-      "showMore": "Tampilkan {count} lainnya"
+      "showMore": "Tampilkan {count} lainnya",
+      "inUseArchiveHint": "Arsipkan setelah data tersebut selesai, atau biarkan tetap dipakai dan tambahkan entri baru.",
+      "inUseEdit": "{count, plural, one {# data memakai {code}, jadi kode dan konversinya tidak bisa diubah. Tambahkan entri baru sebagai gantinya.} other {# data memakai {code}, jadi kode dan konversinya tidak bisa diubah. Tambahkan entri baru sebagai gantinya.}}",
+      "inUseField": "Dipakai oleh data. Tambahkan entri baru sebagai gantinya.",
+      "tooLong": "Terlalu panjang untuk dipakai di data"
     }
   },
   "fx": {

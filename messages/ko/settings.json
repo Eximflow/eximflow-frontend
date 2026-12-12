@@ -966,7 +966,9 @@
         "dimension_positive": "0보다 큰 숫자를 입력하거나 비워 두세요.",
         "country_required": "국가를 선택하세요.",
         "place_kind_required": "장소의 유형을 선택하세요.",
-        "nearest_port_format": "INNSA처럼 항구의 UN/LOCODE를 사용하세요."
+        "nearest_port_format": "INNSA처럼 항구의 UN/LOCODE를 사용하세요.",
+        "package_code_format": "영문 대문자, 숫자, _, - 를 2~8자로 사용하세요. 첫 글자는 영문자나 숫자여야 합니다.",
+        "package_code_too_long": "포장 유형 코드는 최대 8자입니다."
       },
       "units": {
         "ownTitle": "내 단위",
@@ -988,7 +990,7 @@
         "ownMeta": "{count, plural, =0 {아직 없음} other {포장 유형 #개}} · 포장명세서용 크기와 빈 무게 포함",
         "add": "포장 유형 추가",
         "addConfirm": "포장 유형 추가",
-        "codeHelp": "영문 대문자 또는 숫자 2~6자이며, 표준 코드가 아니어야 합니다.",
+        "codeHelp": "영문 대문자, 숫자, _, - 2~8자이며, 표준 코드가 아니어야 합니다.",
         "codePlaceholder": "EPL",
         "namePlaceholder": "유로 팔레트, 열처리",
         "empty": {
@@ -1016,7 +1018,11 @@
         "typeToSearch": "UN/LOCODE 목록을 검색하려면 두 글자 이상 입력하세요.",
         "noPort": "일치하는 항구가 없습니다. 위에서 직접 장소로 추가하세요."
       },
-      "showMore": "{count}개 더 보기"
+      "showMore": "{count}개 더 보기",
+      "inUseArchiveHint": "해당 기록이 끝난 뒤에 보관하거나, 계속 사용하고 새 항목을 추가하세요.",
+      "inUseEdit": "{count, plural, one {기록 #건이 {code}을(를) 사용 중이라 코드와 환산을 바꿀 수 없습니다. 대신 새 항목을 추가하세요.} other {기록 #건이 {code}을(를) 사용 중이라 코드와 환산을 바꿀 수 없습니다. 대신 새 항목을 추가하세요.}}",
+      "inUseField": "기록에서 사용 중입니다. 대신 새 항목을 추가하세요.",
+      "tooLong": "너무 길어서 기록에 사용할 수 없습니다"
     }
   },
   "fx": {

@@ -318,10 +318,6 @@
       "count": "{count, plural, one {# Freigabe} other {# Freigaben}}",
       "overDay": "{count} warten seit über einem Tag"
     },
-    "alerts": {
-      "title": "Warnungen",
-      "empty": "Keine Warnungen"
-    },
     "rates": {
       "title": "Verwendete Kurse",
       "line": "{currency} {rate} (Stand {date}, {basis})",
