@@ -437,7 +437,7 @@ describe("P1: split, merge, duplicate, trips, share links, costs (MOCK endpoints
     expect((await api.listLines(S2)).length).toBe(2);
     expect((await api.get(a.id))).toMatchObject({ status: "cancelled", cancel_reason: `Merged into EXP-0431: Same sailing` });
     const other = await api.create({ trade_flow: "direct", customer_id: partyId("veldhuis"), destination_country: "NL", incoterm: "FCA", payment_method: "dp", pol: "INNSA", pod: "NLRTM" });
-    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "x", into_version: (await api.get(S2)).version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: expect.arrayContaining(["customer"]) });
+    expect((await rejects(api.merge({ into_shipment_id: S2, from_shipment_ids: [other.id], reason: "Same sailing", into_version: (await api.get(S2)).version }))).problem.details).toMatchObject({ code: "merge_incompatible", fields: expect.arrayContaining(["customer"]) });
   });
 
   it("duplicates parties, route and lines into a new planning shipment", async () => {
