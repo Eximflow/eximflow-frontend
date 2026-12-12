@@ -355,6 +355,19 @@
     "seeUsage": "Ver uso",
     "askMore": "Pedir más",
     "paused": "La IA está en pausa: los créditos de este mes se han agotado. Puedes seguir trabajando a mano.",
+    "pausedFor": {
+      "allowance_exhausted": "La IA está en pausa: la asignación de IA incluida este mes se ha agotado. Puedes seguir trabajando a mano.",
+      "credits_exhausted": "La IA está en pausa: los créditos de este mes se han agotado. Puedes seguir trabajando a mano.",
+      "credits_cap_reached": "La IA está en pausa: tu espacio de trabajo ha alcanzado su límite mensual de créditos. Puedes seguir trabajando a mano.",
+      "ai_off_for_deployment": "La IA está desactivada en esta instalación de EximFlow. Puedes seguir trabajando a mano.",
+      "feature_off_for_deployment": "Esta función de IA está desactivada en esta instalación de EximFlow. Puedes seguir trabajando a mano.",
+      "ai_off_for_workspace": "La IA está desactivada en este espacio de trabajo. Puedes seguir trabajando a mano.",
+      "feature_off_for_workspace": "Esta función de IA está desactivada en este espacio de trabajo. Puedes seguir trabajando a mano.",
+      "shadow_for_deployment": "La IA está en pausa: esta instalación de EximFlow solo le permite observar y sugerir por ahora. Puedes seguir trabajando a mano.",
+      "shadow_for_workspace": "La IA está en pausa: este espacio de trabajo solo le permite observar y sugerir por ahora. Puedes seguir trabajando a mano.",
+      "shadow_unsupported": "La IA está en pausa: esta función aún no puede funcionar en modo solo observación. Puedes seguir trabajando a mano.",
+      "platform_override": "El equipo de EximFlow ha puesto la IA en pausa en este espacio de trabajo. Puedes seguir trabajando a mano."
+    },
     "requestMore": "Pedir más créditos",
     "requestSent": "Solicitud enviada, pendiente de revisión",
     "dismiss": "Cerrar este aviso"

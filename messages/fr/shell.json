@@ -355,6 +355,19 @@
     "seeUsage": "Voir l’utilisation",
     "askMore": "En demander plus",
     "paused": "L’IA est en pause : les crédits de ce mois sont épuisés. Vous pouvez continuer à travailler à la main.",
+    "pausedFor": {
+      "allowance_exhausted": "L’IA est en pause : l’allocation d’IA incluse ce mois-ci est épuisée. Vous pouvez continuer à travailler à la main.",
+      "credits_exhausted": "L’IA est en pause : les crédits de ce mois sont épuisés. Vous pouvez continuer à travailler à la main.",
+      "credits_cap_reached": "L’IA est en pause : votre espace de travail a atteint sa limite mensuelle de crédits. Vous pouvez continuer à travailler à la main.",
+      "ai_off_for_deployment": "L’IA est désactivée pour cette installation d’EximFlow. Vous pouvez continuer à travailler à la main.",
+      "feature_off_for_deployment": "Cette fonction d’IA est désactivée pour cette installation d’EximFlow. Vous pouvez continuer à travailler à la main.",
+      "ai_off_for_workspace": "L’IA est désactivée pour cet espace de travail. Vous pouvez continuer à travailler à la main.",
+      "feature_off_for_workspace": "Cette fonction d’IA est désactivée pour cet espace de travail. Vous pouvez continuer à travailler à la main.",
+      "shadow_for_deployment": "L’IA est en pause : cette installation d’EximFlow ne lui permet pour l’instant que d’observer et de suggérer. Vous pouvez continuer à travailler à la main.",
+      "shadow_for_workspace": "L’IA est en pause : cet espace de travail ne lui permet pour l’instant que d’observer et de suggérer. Vous pouvez continuer à travailler à la main.",
+      "shadow_unsupported": "L’IA est en pause : cette fonction ne peut pas encore fonctionner en mode observation seule. Vous pouvez continuer à travailler à la main.",
+      "platform_override": "L’IA a été mise en pause pour cet espace de travail par l’équipe EximFlow. Vous pouvez continuer à travailler à la main."
+    },
     "requestMore": "Demander plus de crédits",
     "requestSent": "Demande envoyée, en attente de validation",
     "dismiss": "Fermer ce message"

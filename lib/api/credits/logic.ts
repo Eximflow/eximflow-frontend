@@ -1,4 +1,5 @@
 /** Display rules for credits. Credits are not money: they are decimal strings shown with at most two places. */
+import type { Schema } from "@/lib/api/core/typed";
 import { formatDate, formatNumber } from "@/lib/format";
 
 /** Credits shown with at most 2 decimals and none when whole: "1,240", "212.5", "0.5". */
@@ -49,3 +50,25 @@ export function shareOf(part: string, whole: string): number {
 
 export type CreditTone = "ok" | "warn" | "block" | "neutral";
 export const STATE_TONE: Record<"ok" | "low" | "exhausted" | "not_metered", CreditTone> = { ok: "ok", low: "warn", exhausted: "block", not_metered: "neutral" };
+
+/**
+ * Why AI is paused (#529, BE #1030 `paused_reason`): the message key under `shell:credits.pausedFor.*` for each reason
+ * that has its own sentence. `on` (AI is not paused), null, a missing field and a value this build does not know
+ * return null, so the banner keeps the generic "credits are used up" text.
+ */
+const PAUSED_REASONS: readonly Schema<"FeatureReason">[] = [
+  "allowance_exhausted",
+  "credits_exhausted",
+  "credits_cap_reached",
+  "ai_off_for_deployment",
+  "feature_off_for_deployment",
+  "ai_off_for_workspace",
+  "feature_off_for_workspace",
+  "shadow_for_deployment",
+  "shadow_for_workspace",
+  "shadow_unsupported",
+  "platform_override",
+];
+export function pausedReasonKey(reason: string | null | undefined): string | null {
+  return reason && (PAUSED_REASONS as readonly string[]).includes(reason) ? `credits.pausedFor.${reason}` : null;
+}

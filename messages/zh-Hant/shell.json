@@ -355,6 +355,19 @@
     "seeUsage": "查看用量",
     "askMore": "申請更多",
     "paused": "AI 已暫停：本月額度已用完。您仍可手動繼續工作。",
+    "pausedFor": {
+      "allowance_exhausted": "AI 已暫停：本月包含的 AI 額度已用完。您仍可手動繼續工作。",
+      "credits_exhausted": "AI 已暫停：本月額度已用完。您仍可手動繼續工作。",
+      "credits_cap_reached": "AI 已暫停：您的工作區已達到每月額度上限。您仍可手動繼續工作。",
+      "ai_off_for_deployment": "此 EximFlow 部署已關閉 AI。您仍可手動繼續工作。",
+      "feature_off_for_deployment": "此 EximFlow 部署已關閉這項 AI 功能。您仍可手動繼續工作。",
+      "ai_off_for_workspace": "此工作區已關閉 AI。您仍可手動繼續工作。",
+      "feature_off_for_workspace": "此工作區已關閉這項 AI 功能。您仍可手動繼續工作。",
+      "shadow_for_deployment": "AI 已暫停：此 EximFlow 部署目前只允許 AI 觀察並提出建議。您仍可手動繼續工作。",
+      "shadow_for_workspace": "AI 已暫停：此工作區目前只允許 AI 觀察並提出建議。您仍可手動繼續工作。",
+      "shadow_unsupported": "AI 已暫停：這項功能尚無法在僅觀察模式下運作。您仍可手動繼續工作。",
+      "platform_override": "EximFlow 團隊已為此工作區暫停 AI。您仍可手動繼續工作。"
+    },
     "requestMore": "申請更多額度",
     "requestSent": "申請已送出，等待審核",
     "dismiss": "關閉此訊息"
