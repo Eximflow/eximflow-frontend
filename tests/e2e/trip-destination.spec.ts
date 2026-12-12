@@ -9,7 +9,7 @@ test("EXP-0415: add a pre-carriage trip with PIN, state and distance", async ({ 
   const phone = (page.viewportSize()?.width ?? 1280) <= 430;
   await page.goto("/shipments/EXP-0415");
   await expect(page.getByRole("heading", { level: 1, name: "EXP-0415", exact: true })).toBeVisible({ timeout: 30_000 });
-  const section = page.locator("section", { has: page.getByRole("heading", { name: "Inland transport", exact: true }) });
+  const section = page.locator("section", { has: page.getByRole("heading", { name: /^Inland transport/ }) });
   await section.getByRole("button", { name: "Add trip", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Add inland trip", exact: true });
 
