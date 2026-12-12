@@ -129,4 +129,27 @@ describe("reissue the out-of-date documents of a set (DOC-10)", () => {
     // the seeded stale documents sit in more than the one reissue demo set (0409-lc and 0402-lc badge them too)
     expect(flagged).toBeGreaterThan(2);
   });
+
+  it("ac1_flags_follow_backend: create and update answer with the derived flags, like every read", async () => {
+    setApiMode("mock");
+    const set = await documentsApi.documentSet(SET_ID());
+    const updated = await documentsApi.updateDocumentSet(SET_ID(), { note: "touched" }, { ifMatch: etagFor(set.version) });
+    expect(updated.items.map((i) => i.out_of_date)).toEqual([true, true, false]);
+    expect(updated.items[0].changed_fields ?? []).not.toEqual([]);
+    const made = await documentsApi.createDocumentSet({ name: "Again", shipment_id: set.shipment_id, purpose: "buyer", items: [{ document_id: set.items[0].document_id, originals: 1 }] });
+    expect(made.items[0]).toMatchObject({ out_of_date: true });
+  });
+
+  it("ac1_flags_follow_backend: after a reissue the old versions are superseded and the new drafts are not flagged, whatever their stale history", async () => {
+    setApiMode("mock");
+    const set = await documentsApi.documentSet(SET_ID());
+    const old = set.items.slice(0, 2).map((i) => i.document_id);
+    const { document_set: after } = await documentsApi.reissueDocumentSet(SET_ID(), { ifMatch: etagFor(set.version) });
+    const gens = (await documentsApi.generatedList({}, { limit: 200 })).items;
+    // the old versions are no longer current (the backend would read them as not out of date) and the set no longer names them
+    for (const id of old) expect((await documentsApi.get(id)).is_current).toBe(false);
+    expect(after.items.map((i) => i.document_id)).not.toEqual(expect.arrayContaining(old));
+    expect(after.items.every((i) => !i.out_of_date && (i.changed_fields ?? []).length === 0)).toBe(true);
+    expect(gens.filter((g) => after.items.some((i) => i.document_id === g.document_id)).every((g) => g.status !== "issued" || !g.out_of_date)).toBe(true);
+  });
 });

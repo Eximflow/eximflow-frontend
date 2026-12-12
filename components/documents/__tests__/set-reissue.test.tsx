@@ -178,6 +178,19 @@ describe("set reissue (DOC-10, #247)", () => {
     expect(within(within(dialog).getByRole("list", { name: "Documents to redraft" })).getAllByRole("listitem")).toHaveLength(1);
   });
 
+  it("ac2_no_client_rule: the UI trusts the backend flag, so a flagged item counts even when its row reads not final or not current", async () => {
+    const real = documentsApi.documentSet.bind(documentsApi);
+    vi.spyOn(documentsApi, "documentSet").mockImplementation(async (...a) => {
+      const s = await real(...a);
+      s.items[1].final = false; // the old client rule would have dropped this one
+      return s;
+    });
+    await open();
+    expect(screen.getByText("2 documents in this set are out of date.")).toBeTruthy();
+    const dialog = await openDialog();
+    expect(within(within(dialog).getByRole("list", { name: "Documents to redraft" })).getAllByRole("listitem")).toHaveLength(2);
+  });
+
   it("ac3_errors: a failing item's refusal names that item, nothing changes and the dialog stays for another try", async () => {
     const set = await documentsApi.documentSet(SET());
     const ci = set.items[0].document_id;

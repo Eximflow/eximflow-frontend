@@ -2042,7 +2042,7 @@ export function createSet(body: DocumentSetCreate, idempotencyKey?: string): Doc
     };
     state.sets.push(s);
     emit("document_set.created", "shipment", s.shipment_id, { document_set_id: s.id });
-    return structuredClone(s);
+    return structuredClone(refreshSet(s));
   });
 }
 
@@ -2074,7 +2074,7 @@ export function updateSet(id: string, body: DocumentSetUpdate, ifMatch?: string)
   s.version += 1;
   s.updated_at = now();
   emit("document_set.updated", "shipment", s.shipment_id, { document_set_id: s.id });
-  return structuredClone(s);
+  return structuredClone(refreshSet(s));
 }
 
 export function mergeSet(id: string, ifMatch?: string): DocumentSet {

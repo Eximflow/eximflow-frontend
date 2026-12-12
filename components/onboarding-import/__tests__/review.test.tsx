@@ -90,8 +90,8 @@ describe("IMX-05 review: list (AC1)", () => {
     expect(alNoor).toHaveTextContent("From your Tally export");
     expect(alNoor.querySelector("[data-ai-mark]")).toBeNull();
     expect(alNoor).toHaveTextContent("Possible duplicate");
-    // the backend names a duplicate by type and id only: no label to show
-    expect(alNoor).toHaveTextContent("Already in EximFlow");
+    // the backend names the existing record (BE #1044): its name shows after the colon
+    expect(alNoor).toHaveTextContent("Already in EximFlow: Al Noor Trading L.L.C.");
     expect(alNoor).not.toHaveTextContent("Unnamed record");
     expect(within(alNoor).getByRole("link", { name: "Open record" }).getAttribute("href")).toMatch(/^\/parties\//);
     expect(rowOf("Sunrise Foods")).toHaveTextContent("1 error");
@@ -147,6 +147,19 @@ describe("IMX-05 review: list (AC1)", () => {
 });
 
 describe("IMX-05 review: detail and edit (AC2, AC3)", () => {
+  it("null_label: a duplicate whose record has no label (gone, other workspace, empty name) shows the short form, in the row and the sheet", async () => {
+    await readEverything();
+    await proposalsMock.seed(OPEN_BATCH_ID, [{ kind: "party", values: { legal_name: "Nameless Duplicate Ltd", country: "AE" }, duplicate_of: { type: "party", id: "00000058-0000-4000-8000-000000000002", label: null }, occurrences: 99 }]);
+    renderWithProviders(<Harness />);
+    await screen.findByRole("button", { name: "Review Nameless Duplicate Ltd" });
+    const row = rowOf("Nameless Duplicate Ltd");
+    expect(row).toHaveTextContent("Already in EximFlow");
+    expect(row.textContent).not.toMatch(/Already in EximFlow:/);
+    const sheet = await openRow("Nameless Duplicate Ltd");
+    expect(sheet).toHaveTextContent("Already in EximFlow");
+    expect(sheet.textContent).not.toMatch(/Already in EximFlow:/);
+  });
+
   it("ac2_detail_fields_and_evidence: every field of the kind with its value, field confidence, issues beside their fields and the quotes with Open file", async () => {
     await readEverything();
     renderWithProviders(<Harness />);
