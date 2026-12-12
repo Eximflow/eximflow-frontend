@@ -186,6 +186,8 @@ const JOB_SEEDS: Record<JobKey, JobSeed> = {
   payment_matching: { name: "Payment suggestions from bank advices", description: "The payment AI would have suggested from a bank advice, compared with the payment your team recorded.", feature: "collections", mode: "shadow", verdicts: [49, 5, 3, 1, 1], pending: 4, runs: 63, critical: 1, lastRunHours: 20 },
   freight_quote_reading: { name: "Freight quote reading", description: "The charges AI would have read from a forwarder's reply, compared with the quote your team entered.", feature: "freight_quotes", mode: "shadow", verdicts: [22, 3, 1, 1, 0], pending: 2, runs: 29, critical: 0, fields: [402, 415], lastRunHours: 30 },
   buyer_updates: { name: "Buyer updates from tracking", description: "Updates AI would have sent a buyer, compared with the updates your team sent.", feature: "live_tracking", mode: "off", verdicts: [0, 0, 0, 0, 0], pending: 0, runs: 0, critical: 0, lastRunHours: null },
+  // BE #127: copy from app/core/copy/voice_notes.py; no runs seeded.
+  voice_note_reading: { name: "Voice notes", description: "The tasks, notes and replies AI would have suggested from a voice note, compared with what your team did.", feature: "voice_notes", mode: "off", verdicts: [0, 0, 0, 0, 0], pending: 0, runs: 0, critical: 0, lastRunHours: null },
 };
 
 export function accuracyFixtures(): AccuracyRead {

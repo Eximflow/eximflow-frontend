@@ -319,7 +319,8 @@
       "declaration": "From shipping bill {ref}",
       "person": "Typed",
       "replaceHint": "Typing an amount replaces the shipping bill's {amount}; later shipping bill changes won't update it."
-    }
+    },
+    "fixIt": "Fix it"
   },
   "scrip": {
     "title": "Scrips",
@@ -669,5 +670,11 @@
     },
     "unavailable": "This record is no longer available.",
     "seeBankChase": "See the bank chase"
+  },
+  "refundBanner": {
+    "open": "Open bank accounts",
+    "warn": "No bank account is validated for IGST refunds. Customs only pays refunds into an account validated on ICEGATE.",
+    "blockTitle": "Your refund bank account is not validated",
+    "blockBody": "Customs can't pay IGST refunds into it. Where to check: {where}"
   }
 }

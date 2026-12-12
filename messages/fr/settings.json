@@ -443,6 +443,86 @@
     },
     "errors": {
       "bankParty": "Choisissez un tiers ayant le rôle Banque."
+    },
+    "refund": {
+      "action": "Définir le statut de remboursement",
+      "actionFor": "Définir le statut de remboursement de {name}",
+      "title": "Statut de remboursement de {name}",
+      "status": "Statut",
+      "option": {
+        "none": "Non configuré",
+        "registered": "Enregistré",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "chip": {
+        "none": "Non configuré pour {label}",
+        "registered": "Enregistré, non vérifié",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "checkedOn": "Vérifié le",
+      "note": "Note",
+      "noteHint": "500 caractères maximum.",
+      "whereToCheck": "Où vérifier :",
+      "sources": "Sources",
+      "unverified": "Pas encore confirmé par un expert",
+      "save": "Enregistrer le statut",
+      "saved": "Statut de remboursement de {name} enregistré",
+      "changed": "Ce compte a changé. Rechargez et réessayez.",
+      "recheck": "Les coordonnées de {name} ont changé. Vérifiez à nouveau son statut de remboursement."
+    },
+    "tariffs": {
+      "open": "Frais bancaires convenus",
+      "openFor": "Frais bancaires convenus pour {name}",
+      "title": "{label} : frais bancaires convenus",
+      "intro": "Ce que la banque a convenu de prélever sur un virement reçu sur ce compte. « Argent à risque » y compare les frais de chaque encaissement.",
+      "empty": "Aucun frais convenu pour l'instant. Ajoutez le tarif du barème de votre banque pour que les frais excessifs apparaissent dans « Argent à risque ».",
+      "readOnly": "La finance et le propriétaire modifient les frais convenus. Vous pouvez les consulter ici.",
+      "archivedAccount": "Ce compte bancaire est archivé : ses tarifs ne peuvent plus être modifiés.",
+      "add": "Ajouter un tarif",
+      "archive": "Archiver",
+      "archiveFor": "Archiver le tarif en {currency} du {date}",
+      "archiveTitle": "Archiver ce tarif ?",
+      "archiveBody": "« Argent à risque » utilisera le précédent.",
+      "archiveConfirm": "Archiver le tarif",
+      "archived": "Tarif archivé",
+      "added": "Tarif ajouté",
+      "from": "À partir du {date}",
+      "inEffect": "En vigueur",
+      "starts": "Commence le {date}",
+      "terms": {
+        "flat": "{amount} forfaitaires",
+        "percent": "{percent} % de la somme virée",
+        "join": "{first} + {second}",
+        "min": "au moins {amount}",
+        "max": "au plus {amount}",
+        "tax": "plus {percent} % de taxe",
+        "none": "Aucun frais"
+      },
+      "form": {
+        "title": "Ajouter un tarif",
+        "currency": "Devise",
+        "flat": "Montant forfaitaire",
+        "percent": "Pourcentage de la somme virée",
+        "min": "Minimum",
+        "max": "Maximum",
+        "tax": "Pourcentage de taxe",
+        "from": "En vigueur à partir du",
+        "notes": "Notes",
+        "example": "Pour un virement de {amount}, la banque peut retenir {fee}."
+      },
+      "issue": {
+        "required": "Ce champ est obligatoire.",
+        "number": "Saisissez un nombre.",
+        "negative": "Saisissez 0 ou plus.",
+        "decimals": "4 décimales au maximum.",
+        "percent_range": "Saisissez un pourcentage de 0 à 100.",
+        "tax_decimals": "2 décimales au maximum.",
+        "min_above_max": "Le minimum ne peut pas dépasser le maximum.",
+        "start_after": "Commencez après le {date}, date du dernier tarif en {currency}.",
+        "notes_long": "500 caractères au maximum."
+      }
     }
   },
   "roleNames": {

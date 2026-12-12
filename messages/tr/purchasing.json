@@ -409,7 +409,8 @@
     "reverseHint": "Partileri stoktan çıkar. Bunlardan biri rezerve edilmiş ya da kullanılmışsa yapılamaz.",
     "reason": "Neden",
     "reverseConfirm": "Teslim alımını geri al",
-    "reversed": "{ref} geri alındı"
+    "reversed": "{ref} geri alındı",
+    "reversedBy": "{date} tarihinde geri alındı · {reason}"
   },
   "grn": {
     "title": "Malları teslim al",
@@ -436,7 +437,11 @@
     "nothingIncluded": "Teslim almak için en az bir kalemi işaretleyin.",
     "post": "{count, plural, one {Teslim alımını kaydet (# kalem)} other {Teslim alımını kaydet (# kalem)}}",
     "posted": "{ref} kaydedildi",
-    "postedHint": "Partiler QC için bekliyor."
+    "postedHint": "Partiler QC için bekliyor.",
+    "bin": "Raf veya alan",
+    "lotAssigned": "Parti numaraları kaydettiğinizde verilir.",
+    "intro": "Kabul edilen miktarlar stokta parti olur; reddedilenler stoka hiç girmez.",
+    "postedLots": "{count, plural, one {# parti stokta.} other {# parti stokta.}}"
   },
   "grnList": {
     "title": "Mal teslim alımları",
@@ -448,7 +453,9 @@
     "lots": "Partiler",
     "status": "Durum",
     "emptyTitle": "Henüz mal teslim alınmadı",
-    "emptyBody": "Mallar verilmiş bir satın alma siparişine karşı teslim alınır; kabul edilen miktarlar partiye dönüşür."
+    "emptyBody": "Mallar verilmiş bir satın alma siparişine karşı teslim alınır; kabul edilen miktarlar partiye dönüşür.",
+    "place": "Yer",
+    "searchRef": "Teslim alım numarası veya teslimat referansı ara"
   },
   "stock": {
     "title": "Stok",

@@ -1,12 +1,13 @@
 /**
  * Pure stock logic: receipt line checks and receiving progress per PO line, lot availability and expiry, FEFO
  * allocation suggestions, stock summaries by product, and the certificate-of-analysis verdict (spec vs results).
- * The rules are the plan's (API_PLAN §6, P1); the backend will own them once its endpoints ship.
+ * Receiving rules are the backend's (ADR 0139); the checks here only give early feedback in the form.
  */
 import { add, cmp, dec, max, min, mul, sub, sum, toPlain, tryDec, type Dec, type DecInput } from "@/lib/api/products/decimal";
+import { isApiError } from "@/lib/api/core/errors";
 import type { Issue } from "@/lib/api/products/logic";
 import type { ProductSpec } from "@/lib/api/products/types";
-import type { CoaResult, GoodsReceipt, GoodsReceiptLineIn, Lot, QcStatus, StockRow } from "./types";
+import type { CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, Lot, QcStatus, ReceiptLineForm, StockRow } from "./types";
 
 /** Over-receipt tolerance on the ordered quantity (a supplier may ship a little more; beyond this it's refused). */
 export const OVER_RECEIPT_TOLERANCE_PCT = "5";
@@ -24,7 +25,7 @@ export interface ReceiptLineContext {
 }
 
 /** Checks one receipt line (GRN-01): received > 0, accepted + rejected = received, a reason for rejects, within tolerance, dates in order. */
-export function checkReceiptLine(l: GoodsReceiptLineIn, ctx: ReceiptLineContext, i = 0): Issue[] {
+export function checkReceiptLine(l: ReceiptLineForm, ctx: ReceiptLineContext, i = 0): Issue[] {
   const issues: Issue[] = [];
   const f = (k: string) => `lines.${i}.${k}`;
   const rec = tryDec(l.received_qty);
@@ -58,7 +59,7 @@ export interface LineProgress {
 }
 
 /** Receiving progress of each PO line over posted receipts (the PO record's Receipts tab). */
-export function receiptProgress(poLines: readonly { id: string; quantity: string }[], receipts: readonly Pick<GoodsReceipt, "status" | "lines">[]): LineProgress[] {
+export function receiptProgress(poLines: readonly { id: string; quantity: string }[], receipts: readonly Pick<GoodsReceiptDetail, "status" | "lines">[]): LineProgress[] {
   const posted = receipts.filter((r) => r.status === "posted").flatMap((r) => r.lines);
   return poLines.map((pl) => {
     const mine = posted.filter((l) => l.purchase_order_line_id === pl.id);
@@ -72,15 +73,79 @@ export function receiptProgress(poLines: readonly { id: string; quantity: string
 }
 
 /** The receipt form's defaults: what's still outstanding per line, all accepted. */
-export function receiptDraft(progress: readonly LineProgress[]): GoodsReceiptLineIn[] {
+export function receiptDraft(progress: readonly LineProgress[]): ReceiptLineForm[] {
   return progress
     .filter((p) => cmp(p.outstanding, 0) > 0)
-    .map((p) => ({ purchase_order_line_id: p.purchase_order_line_id, received_qty: p.outstanding, accepted_qty: p.outstanding, rejected_qty: "0", rejection_reason: null, lot_no: null, batch_no: null, mfg_date: null, expiry_date: null }));
+    .map((p) => ({ purchase_order_line_id: p.purchase_order_line_id, received_qty: p.outstanding, accepted_qty: p.outstanding, rejected_qty: "0", rejection_reason: null, batch_no: null, mfg_date: null, expiry_date: null }));
 }
 
-/** A lot number when the person leaves it empty: GRN ref + line number ("GRN-26-0012/1"). */
-export function defaultLotNo(receiptRef: string, lineNo: number): string {
-  return `${receiptRef}/${lineNo}`;
+export interface ReceiptHeader {
+  purchase_order_id: string;
+  received_on: string;
+  /** The warehouse (a location) the goods arrived in. */
+  location_id: string;
+  /** Bin or bay, free text. */
+  location_label?: string | null;
+  delivery_reference?: string | null;
+  notes?: string | null;
+}
+
+const blank = (v: string | null | undefined): string | null => (v && v.trim() ? v.trim() : null);
+
+/**
+ * The `GoodsReceiptCreate` body from the form: receives into a warehouse, quantities in the PO line's unit (`unit`
+ * omitted), and a lot `{batch_number, manufactured_on, expires_on}` or null when all three are empty. No lot number
+ * is sent: the backend numbers lots.
+ */
+export function toReceiptCreate(header: ReceiptHeader, lines: readonly ReceiptLineForm[]): GoodsReceiptCreate {
+  return {
+    purchase_order_id: header.purchase_order_id,
+    received_on: header.received_on,
+    destination: "warehouse",
+    location_id: header.location_id,
+    ...(blank(header.location_label) ? { location_label: blank(header.location_label) } : {}),
+    ...(blank(header.delivery_reference) ? { delivery_reference: blank(header.delivery_reference) } : {}),
+    ...(blank(header.notes) ? { notes: blank(header.notes) } : {}),
+    lines: lines.map((l) => {
+      const batch = blank(l.batch_no);
+      const mfg = blank(l.mfg_date);
+      const exp = blank(l.expiry_date);
+      return {
+        purchase_order_line_id: l.purchase_order_line_id,
+        received_qty: l.received_qty,
+        accepted_qty: l.accepted_qty,
+        rejected_qty: l.rejected_qty || "0",
+        rejection_reason: blank(l.rejection_reason),
+        lot: batch || mfg || exp ? { batch_number: batch, manufactured_on: mfg, expires_on: exp } : null,
+      };
+    }),
+  };
+}
+
+/** Business errors that name a line (`details.line`, 1-based) and carry a sentence written for that line. */
+const LINE_CODES: ReadonlySet<string> = new Set(["po_line_not_found", "quantities_dont_add_up", "rejection_reason", "expired_on_receipt", "over_receipt"]);
+
+export interface ReceiptLineError {
+  /** The form field the message belongs to, when the backend named one (`lines.N.<field>`). */
+  field?: string;
+  message: string;
+}
+
+/**
+ * Problems of a failed post, by line index (0-based). Request-validation errors arrive as `errors[]` and
+ * `fieldErrors` keys `lines.N.<field>`; the backend's business errors carry `details.line` (1-based) and a sentence
+ * (`detail`) that is already localised, so it is shown as is. `translate` maps a message that is an issue code.
+ */
+export function receiptLineErrors(err: unknown, translate: (message: string) => string = (m) => m): Record<number, ReceiptLineError> {
+  const out: Record<number, ReceiptLineError> = {};
+  if (!isApiError(err)) return out;
+  for (const [key, message] of Object.entries(err.fieldErrors)) {
+    const m = /^lines\.(\d+)\.(.+)$/.exec(key);
+    if (m) out[Number(m[1])] ??= { field: m[2], message: translate(message) };
+  }
+  const line = err.problem.details?.line;
+  if (typeof line === "number" && line >= 1 && err.code && LINE_CODES.has(err.code)) out[line - 1] ??= { message: err.message };
+  return out;
 }
 
 /* ================================================================ lots */

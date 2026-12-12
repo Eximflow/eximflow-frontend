@@ -212,6 +212,8 @@ const SHARED_ALLOW = new Set<string>(
     "email", "container", "pallet", "Excel", "tab", "Tab", "proforma", "checklist",
     // IGST refund check (#355): the Indian return, tax registration, portal and file format names
     "GSTR", "GSTIN", "GST", "JSON",
+    // refund account status (#366): the Indian customs portal name
+    "ICEGATE",
   ].map((w) => w.toLowerCase()),
 );
 
