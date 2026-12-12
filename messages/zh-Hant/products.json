@@ -941,10 +941,46 @@
       "origin_hs_code_required": "工作表需要產品的 HS 編碼。請先把它加入產品。",
       "origin_agreement_not_in_force": "該協定在有效起始日期尚未生效。",
       "origin_validity_order": "有效至日期不能早於有效起始日期。",
-      "origin_currency_invalid": "這不是貨幣代碼。"
+      "origin_currency_invalid": "這不是貨幣代碼。",
+      "origin_price_basis_not_accepted": "{agreement}以{accepted}價格衡量價值。請依該基準填寫價格。",
+      "origin_country_not_party": "{country}不是{agreement}的締約方。",
+      "origin_trading_parties_required": "{agreement}對各國的生效日期不同。請選擇出口國和進口國。",
+      "origin_party_not_in_force": "{agreement}對{country}尚未生效。本次貿易不能依據它申請優惠。",
+      "origin_agreement_not_in_force_from": "{agreement}自 {date} 起生效。",
+      "origin_hs_edition_changed": "HS 編碼 {hs_code} 在 {edition}（{agreement}規則所依據的版本）之後有變動，因此無法自動核查。請讓報關行核查此工作表。",
+      "origin_hs_edition_changed_input": "投入物料 {n}：HS 編碼 {hs_code} 在 {edition}（{agreement}規則所依據的版本）之後有變動，因此無法自動核查。請讓報關行核查此工作表。"
     },
     "confirmedBy": "{date} 由 {name} 確認",
-    "useCurrency": "所有投入物料均使用 {currency}"
+    "useCurrency": "所有投入物料均使用 {currency}",
+    "pair": {
+      "exporting": "出口國",
+      "importing": "進口國",
+      "choose": "選擇國家",
+      "chooseAgreement": "請先選擇協定",
+      "validFrom": "有效起始日",
+      "inForce": "對{country}自 {date} 起生效",
+      "notInForce": "{agreement}對{country}尚未生效。",
+      "basisOnly": "{agreement}以{basis}價格衡量價值。",
+      "fobUplift": "FOB 價格下，價值規則嚴格 {pct} 個百分點。",
+      "basisChanged": "已為{agreement}把價格基準改為{basis}。",
+      "useBasis": "使用{basis}",
+      "basisWord": {
+        "EXW": "工廠交貨",
+        "FOB": "船上交貨 (FOB)"
+      }
+    },
+    "edition": {
+      "note": "{agreement}的產品規則依 {edition} 撰寫。編碼此後有變動的產品，需要報關行核查。"
+    },
+    "textile": {
+      "note": "{agreement}對第 {chapter} 章產品不給予價值容差，因此每個非原產投入物料都必須改變{level}。",
+      "none": "無容差",
+      "level": {
+        "heading": "品目",
+        "subheading": "子目",
+        "chapter": "章"
+      }
+    }
   },
   "exportControl": {
     "title": "出口管制",

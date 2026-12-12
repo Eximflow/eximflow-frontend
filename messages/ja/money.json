@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "請求書 {invoice} のクレジットノートにより取消",
+      "credit_note_ref": "クレジットノート {number} により取消",
       "credit_note_changed": "請求書 {invoice} のクレジットノートが変更されました",
       "invoice_cancelled": "取消: 請求書 {invoice} が取り消されました",
       "allocation_reversed": "取消: 請求書 {invoice} の入金が取り消されました",

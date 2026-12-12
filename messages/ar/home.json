@@ -378,6 +378,8 @@
     "firstFlagged": "أُشير إليه أول مرة في {date}",
     "next": "الخطوة التالية: {action}",
     "notConverted": "غير محوَّل",
+    "alreadyCounted": "محتسب أعلاه بالفعل",
+    "openCountdown": "فتح العدّ التنازلي",
     "record": "فتح السجل",
     "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
     "listLabel": "عناصر معرّضة للخطر",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "لم يعد هذا البند معرّضًا للخطر",
       "noPermission": "تحتاج إلى صلاحية تعديل السجلات المالية لصياغة الخطوة التالية.",
       "failed": "تعذّرت صياغة المسودة. حاول مرة أخرى."
+    }
+  },
+  "alerts": {
+    "title": "التنبيهات",
+    "loading": "جارٍ تحميل التنبيهات",
+    "listLabel": "التنبيهات التي تحتاج إلى اهتمام",
+    "counts": {
+      "label": "أعداد التنبيهات",
+      "critical": "{count} حرجة",
+      "warning": "{count} تحذيرات",
+      "info": "{count} معلوماتية",
+      "assignedToYou": "{count} مُسندة إليك",
+      "snoozed": "{count} مؤجَّلة"
+    },
+    "filters": {
+      "open": "عوامل التصفية",
+      "title": "تصفية التنبيهات",
+      "kind": "النوع",
+      "kindAll": "كل الأنواع",
+      "severity": "الخطورة",
+      "severityAll": "كل مستويات الخطورة",
+      "assignee": "المُسنَد إليه",
+      "anyone": "أي شخص",
+      "me": "أنا",
+      "nobody": "لا أحد",
+      "dueBefore": "الاستحقاق في هذا التاريخ أو قبله",
+      "showSnoozed": "عرض المؤجَّلة",
+      "clear": "مسح عوامل التصفية",
+      "show": "عرض التنبيهات"
+    },
+    "severity": {
+      "critical": "حرج",
+      "warning": "تحذير",
+      "info": "معلومة"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "انقضى موعد استلام المتحصلات",
+      "proceeds_deadline_near": "اقترب موعد استلام المتحصلات",
+      "lot_expiring_unallocated": "دفعة قاربت على الانتهاء ولم تُخصَّص",
+      "registration_expiring": "تسجيل قارب على الانتهاء",
+      "ebrc_missing": "شهادة التحصيل مفقودة",
+      "lc_shipment_date_near": "اقترب تاريخ الشحن في الاعتماد المستندي",
+      "lc_presentation_closing": "قارب موعد تقديم مستندات الاعتماد المستندي على الانتهاء",
+      "lc_amendment_pending": "تعديل الاعتماد المستندي قيد الانتظار",
+      "forward_cover_maturing": "تغطية الصرف الآجل توشك على الاستحقاق",
+      "incentive_not_credited": "الحافز لم يُقيَّد بعد",
+      "quotation_below_margin_floor": "عرض سعر أقل من الحد الأدنى للهامش",
+      "documents_incomplete": "مستندات غير مكتملة",
+      "scrip_expiring": "سكريب يوشك على الانتهاء",
+      "incentive_unclaimed": "حافز لم تُقدَّم مطالبته",
+      "proceeds_caution_risk": "متحصلات غير محقَّقة قرب حدّ الجهة التنظيمية"
+    },
+    "due": {
+      "overdue": "{count, plural, one {متأخر يومًا واحدًا} two {متأخر يومين} few {متأخر # أيام} many {متأخر # يومًا} other {متأخر # يوم}}",
+      "today": "مستحق اليوم",
+      "upcoming": "{count, plural, one {خلال يوم واحد} two {خلال يومين} few {خلال # أيام} many {خلال # يومًا} other {خلال # يوم}}"
+    },
+    "assignedTo": "مُسنَد إلى {name}",
+    "unassigned": "غير مسندة",
+    "snoozedUntil": "مؤجَّل حتى {date}",
+    "record": "فتح السجل",
+    "cancel": "إلغاء",
+    "actions": {
+      "open": "فتح",
+      "snooze": "تأجيل",
+      "assign": "إسناد",
+      "more": "إجراءات أخرى"
+    },
+    "snooze": {
+      "day1": "يوم واحد",
+      "days3": "3 أيام",
+      "week1": "أسبوع واحد",
+      "until": "حتى…",
+      "untilTitle": "تأجيل حتى",
+      "untilDate": "اليوم",
+      "untilHint": "يعود التنبيه في هذا اليوم الساعة 9:00.",
+      "confirm": "تأجيل",
+      "tooSoon": "اختر يومًا يبعد ساعة واحدة على الأقل.",
+      "tooFar": "اختر يومًا خلال 90 يومًا.",
+      "invalid": "اختر يومًا.",
+      "done": "مؤجَّل حتى {date}",
+      "undone": "أُلغي التأجيل"
+    },
+    "assign": {
+      "title": "إسناد التنبيه",
+      "member": "عضو",
+      "placeholder": "اختر عضوًا",
+      "unassign": "إلغاء الإسناد",
+      "confirm": "إسناد",
+      "done": "أُسند إلى {name}",
+      "cleared": "أُلغي إسناد التنبيه"
+    },
+    "gone": "لم يعد هذا التنبيه ينطبق",
+    "forbidden": "لا يتيح دورك تغيير هذا التنبيه.",
+    "empty": {
+      "title": "لا شيء يحتاج إلى اهتمام الآن",
+      "filtered": "لا توجد تنبيهات تطابق عوامل التصفية هذه"
+    },
+    "more": "عرض المزيد",
+    "card": {
+      "title": "أهم التنبيهات",
+      "viewAll": "عرض الكل ({total})",
+      "loading": "جارٍ تحميل أهم التنبيهات"
     }
   }
 }

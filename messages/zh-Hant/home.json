@@ -378,6 +378,8 @@
     "firstFlagged": "首次標記於 {date}",
     "next": "下一步：{action}",
     "notConverted": "未換算",
+    "alreadyCounted": "已計入上方合計",
+    "openCountdown": "開啟倒數",
     "record": "開啟記錄",
     "truncated": "共 {count} 項，顯示金額最大的 {shown} 項",
     "listLabel": "風險項目",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "此項目已不再有風險",
       "noPermission": "起草下一步需要編輯財務記錄的權限。",
       "failed": "無法建立草稿。請重試。"
+    }
+  },
+  "alerts": {
+    "title": "提醒",
+    "loading": "正在載入提醒",
+    "listLabel": "需要關注的提醒",
+    "counts": {
+      "label": "提醒數量",
+      "critical": "嚴重 {count} 則",
+      "warning": "警告 {count} 則",
+      "info": "資訊 {count} 則",
+      "assignedToYou": "指派給你 {count} 則",
+      "snoozed": "已延後 {count} 則"
+    },
+    "filters": {
+      "open": "篩選",
+      "title": "篩選提醒",
+      "kind": "類型",
+      "kindAll": "所有類型",
+      "severity": "嚴重程度",
+      "severityAll": "所有嚴重程度",
+      "assignee": "指派給",
+      "anyone": "任何人",
+      "me": "我",
+      "nobody": "無人",
+      "dueBefore": "到期日不晚於",
+      "showSnoozed": "顯示已延後的提醒",
+      "clear": "清除篩選",
+      "show": "顯示提醒"
+    },
+    "severity": {
+      "critical": "嚴重",
+      "warning": "警告",
+      "info": "資訊"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "收款期限已過",
+      "proceeds_deadline_near": "收款期限將至",
+      "lot_expiring_unallocated": "批次即將到期且未分配",
+      "registration_expiring": "登記即將到期",
+      "ebrc_missing": "缺少核銷證明",
+      "lc_shipment_date_near": "信用狀裝運日期將至",
+      "lc_presentation_closing": "信用狀交單即將截止",
+      "lc_amendment_pending": "信用狀修改待處理",
+      "forward_cover_maturing": "遠期結匯即將到期",
+      "incentive_not_credited": "獎勵款未入帳",
+      "quotation_below_margin_floor": "報價低於最低利潤率",
+      "documents_incomplete": "文件不完整",
+      "scrip_expiring": "退稅憑證（Scrip）即將到期",
+      "incentive_unclaimed": "獎勵款未申領",
+      "proceeds_caution_risk": "未收回的款項接近監管限額"
+    },
+    "due": {
+      "overdue": "{count, plural, other {已逾期 # 天}}",
+      "today": "今天到期",
+      "upcoming": "{count, plural, other {# 天後}}"
+    },
+    "assignedTo": "指派給 {name}",
+    "unassigned": "未指派",
+    "snoozedUntil": "已延後至 {date}",
+    "record": "開啟記錄",
+    "cancel": "取消",
+    "actions": {
+      "open": "開啟",
+      "snooze": "延後",
+      "assign": "指派",
+      "more": "更多操作"
+    },
+    "snooze": {
+      "day1": "1 天",
+      "days3": "3 天",
+      "week1": "1 週",
+      "until": "延後到…",
+      "untilTitle": "延後至",
+      "untilDate": "日期",
+      "untilHint": "提醒將在當天 9:00 重新出現。",
+      "confirm": "延後",
+      "tooSoon": "請選擇至少一小時之後的日期。",
+      "tooFar": "請選擇 90 天內的日期。",
+      "invalid": "請選擇日期。",
+      "done": "已延後至 {date}",
+      "undone": "已復原延後"
+    },
+    "assign": {
+      "title": "指派提醒",
+      "member": "成員",
+      "placeholder": "選擇成員",
+      "unassign": "取消指派",
+      "confirm": "指派",
+      "done": "已指派給 {name}",
+      "cleared": "已取消提醒的指派"
+    },
+    "gone": "此提醒已不再適用",
+    "forbidden": "你的角色無法變更此提醒。",
+    "empty": {
+      "title": "目前沒有需要關注的事項",
+      "filtered": "沒有符合這些篩選條件的提醒"
+    },
+    "more": "顯示更多",
+    "card": {
+      "title": "重點提醒",
+      "viewAll": "查看全部（{total} 則）",
+      "loading": "正在載入重點提醒"
     }
   }
 }

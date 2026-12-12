@@ -644,6 +644,29 @@
     "completeStage": "{stage} abschließen",
     "invoiceDraftNote": "{count, plural, one {Dieser Entwurf betrifft # Rechnung des Belegs.} other {Dieser Entwurf betrifft # Rechnungen des Belegs.}}",
     "missingStepSr": "Nächster fehlender Schritt",
-    "applyFilters": "Filter anwenden"
+    "applyFilters": "Filter anwenden",
+    "bankView": {
+      "title": "Sicht der Bank",
+      "notChecked": "Nicht bei der Bank geprüft",
+      "shownOpen": "Bank zeigt offen, geprüft am {date}",
+      "shownClosed": "Bank zeigt abgeschlossen, geprüft am {date}",
+      "differs": "Weicht von unseren Unterlagen ab",
+      "closedButBankOpen": "Bei uns gilt dies als abgeschlossen; die Bank zeigt es weiterhin als offen.",
+      "record": "Sicht der Bank erfassen",
+      "description": "Was die Exportüberwachung der Bank für {number} anzeigt.",
+      "statusLabel": "Was die Bank anzeigt",
+      "statusOpen": "Bank zeigt offen",
+      "statusClosed": "Bank zeigt abgeschlossen",
+      "checkedOn": "Geprüft am",
+      "note": "Notiz",
+      "history": "Um sie zu ändern, erfassen Sie eine neue Antwort; frühere Antworten bleiben im Verlauf.",
+      "save": "Sicht der Bank speichern",
+      "saved": "Sicht der Bank für {number} gespeichert",
+      "dateRequired": "Wählen Sie das Datum der Prüfung.",
+      "futureDate": "Das Datum darf nicht in der Zukunft liegen.",
+      "changed": "Das wurde zwischenzeitlich geändert. Der aktuelle Stand wird angezeigt; prüfen Sie ihn und speichern Sie erneut.",
+      "filter": "Weicht von der Bank ab"
+    },
+    "unavailable": "Dieser Eintrag ist nicht mehr verfügbar."
   }
 }

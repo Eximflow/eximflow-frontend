@@ -15,7 +15,7 @@ import { getApiMode } from "@/lib/api/core";
 import { useOp } from "@/lib/api/core/hooks";
 import { opKey } from "@/lib/api/core/ops";
 import { useCreditStatus } from "@/lib/api/credits/hooks";
-import { formatCredits } from "@/lib/api/credits/logic";
+import { formatCredits, pausedReasonKey } from "@/lib/api/credits/logic";
 import { setCreditsScenario, type CreditsScenario } from "@/lib/api/credits/mock";
 import { RequestCreditsDialog } from "@/components/settings/credits/request-dialog";
 import { ShellIcon } from "./nav-icons";
@@ -123,9 +123,11 @@ export function CreditBanner() {
   let text: string;
   let action: React.ReactNode = null;
   let onDismiss: (() => void) | null = null;
-  if (data?.state === "exhausted" && pauses) {
+  // The runaway cap stops AI whatever the at-zero policy says, so a credit pause reason shows the banner in any state.
+  const creditPause = data?.paused_reason === "credits_cap_reached" || data?.paused_reason === "credits_exhausted";
+  if (data && ((data.state === "exhausted" && pauses) || creditPause)) {
     tone = "block";
-    text = t("credits.paused");
+    text = t(pausedReasonKey(data.paused_reason) ?? "credits.paused");
     action = data.open_request ? (
       <span className="px-3 text-[12.5px] font-semibold">{t("credits.requestSent")}</span>
     ) : (

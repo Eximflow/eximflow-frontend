@@ -644,6 +644,29 @@
     "completeStage": "Concluir {stage}",
     "invoiceDraftNote": "{count, plural, one {Este rascunho cobre # fatura do documento.} other {Este rascunho cobre # faturas do documento.}}",
     "missingStepSr": "Próximo passo que falta",
-    "applyFilters": "Aplicar filtros"
+    "applyFilters": "Aplicar filtros",
+    "bankView": {
+      "title": "Visão do banco",
+      "notChecked": "Não conferido com o banco",
+      "shownOpen": "O banco mostra aberto, conferido em {date}",
+      "shownClosed": "O banco mostra encerrado, conferido em {date}",
+      "differs": "Difere dos nossos registros",
+      "closedButBankOpen": "Aqui consta como encerrado; o banco ainda mostra como aberto.",
+      "record": "Registrar a visão do banco",
+      "description": "O que o acompanhamento de exportações do banco mostra para {number}.",
+      "statusLabel": "O que o banco mostra",
+      "statusOpen": "Banco mostra aberto",
+      "statusClosed": "Banco mostra encerrado",
+      "checkedOn": "Conferido em",
+      "note": "Observação",
+      "history": "Para alterar, registre uma nova resposta; as anteriores ficam no histórico.",
+      "save": "Salvar a visão do banco",
+      "saved": "Visão do banco salva para {number}",
+      "dateRequired": "Escolha a data da conferência.",
+      "futureDate": "A data não pode ser futura.",
+      "changed": "Isto mudou. A versão mais recente está aparecendo; confira e salve de novo.",
+      "filter": "Difere do banco"
+    },
+    "unavailable": "Este registro não está mais disponível."
   }
 }

@@ -941,10 +941,46 @@
       "origin_hs_code_required": "ワークシートには、商品のHSコードが必要です。先に商品に追加してください。",
       "origin_agreement_not_in_force": "その協定は、有効開始日には有効ではありません。",
       "origin_validity_order": "有効期限は有効開始日より前にはできません。",
-      "origin_currency_invalid": "その通貨コードは正しくありません。"
+      "origin_currency_invalid": "その通貨コードは正しくありません。",
+      "origin_price_basis_not_accepted": "{agreement}は{accepted}価格で価額を測ります。その基準で価格を入力してください。",
+      "origin_country_not_party": "{country}は{agreement}の締約国ではありません。",
+      "origin_trading_parties_required": "{agreement}は国ごとに発効日が異なります。輸出国と輸入国を選択してください。",
+      "origin_party_not_in_force": "{agreement}は{country}では発効していません。この取引では、この協定による特恵は請求できません。",
+      "origin_agreement_not_in_force_from": "{agreement}は{date}から有効です。",
+      "origin_hs_edition_changed": "HSコード{hs_code}は、{agreement}の規則が書かれている版（{edition}）の後に変更されたため、自動では確認できません。通関業者にこのワークシートの確認を依頼してください。",
+      "origin_hs_edition_changed_input": "投入材{n}：HSコード{hs_code}は、{agreement}の規則が書かれている版（{edition}）の後に変更されたため、自動では確認できません。通関業者にこのワークシートの確認を依頼してください。"
     },
     "confirmedBy": "{date}に{name}が確定",
-    "useCurrency": "すべての投入材に{currency}を使用"
+    "useCurrency": "すべての投入材に{currency}を使用",
+    "pair": {
+      "exporting": "輸出国",
+      "importing": "輸入国",
+      "choose": "国を選択",
+      "chooseAgreement": "先に協定を選択してください",
+      "validFrom": "有効開始日",
+      "inForce": "{country}では{date}から発効",
+      "notInForce": "{agreement}は{country}では発効していません。",
+      "basisOnly": "{agreement}は{basis}価格で価額を測ります。",
+      "fobUplift": "FOB価格では、価額ルールが{pct}ポイント厳しくなります。",
+      "basisChanged": "{agreement}に合わせて価格の基準を{basis}に変更しました。",
+      "useBasis": "{basis}を使用",
+      "basisWord": {
+        "EXW": "工場渡し",
+        "FOB": "本船渡し（FOB）"
+      }
+    },
+    "edition": {
+      "note": "{agreement}の品目別規則は{edition}で書かれています。それ以降にコードが変わった商品は、通関業者による確認が必要です。"
+    },
+    "textile": {
+      "note": "{agreement}では第{chapter}類の商品に価額の許容がないため、非原産の投入材はすべて{level}が変わる必要があります。",
+      "none": "許容なし",
+      "level": {
+        "heading": "項",
+        "subheading": "号",
+        "chapter": "類"
+      }
+    }
   },
   "exportControl": {
     "title": "輸出管理",

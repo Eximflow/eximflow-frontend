@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "{invoice} numaralı faturada alacak dekontuyla iptal edildi",
+      "credit_note_ref": "{number} numaralı alacak dekontuyla iptal edildi",
       "credit_note_changed": "{invoice} numaralı faturadaki alacak dekontu değişti",
       "invoice_cancelled": "İptal edildi: {invoice} numaralı fatura iptal edildi",
       "allocation_reversed": "İptal edildi: {invoice} numaralı faturadaki bir tahsilat geri alındı",

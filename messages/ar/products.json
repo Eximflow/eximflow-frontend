@@ -941,10 +941,46 @@
       "origin_hs_code_required": "تحتاج الورقة إلى الرمز الجمركي للمنتج. أضفه إلى المنتج أولًا.",
       "origin_agreement_not_in_force": "هذه الاتفاقية غير سارية في تاريخ بدء الصلاحية.",
       "origin_validity_order": "لا يمكن أن تنتهي الصلاحية قبل أن تبدأ.",
-      "origin_currency_invalid": "هذا ليس رمز عملة."
+      "origin_currency_invalid": "هذا ليس رمز عملة.",
+      "origin_price_basis_not_accepted": "تقيس {agreement} القيمة على أساس سعر {accepted}. أدخل السعر على هذا الأساس.",
+      "origin_country_not_party": "{country} ليست طرفًا في {agreement}.",
+      "origin_trading_parties_required": "دخلت {agreement} حيز التنفيذ في تواريخ مختلفة لكل بلد. اختر بلد التصدير وبلد الاستيراد.",
+      "origin_party_not_in_force": "{agreement} غير سارية بالنسبة إلى {country}. لا يمكن المطالبة بتفضيل بموجبها لهذه التجارة.",
+      "origin_agreement_not_in_force_from": "{agreement} سارية من {date}.",
+      "origin_hs_edition_changed": "تغيّر الرمز الجمركي {hs_code} بعد {edition}، وهي النسخة التي كُتبت بها قواعد {agreement}، لذا لا يمكن فحصه تلقائيًا. اطلب من مخلّص جمركي فحص ورقة العمل هذه.",
+      "origin_hs_edition_changed_input": "المدخل {n}: تغيّر الرمز الجمركي {hs_code} بعد {edition}، وهي النسخة التي كُتبت بها قواعد {agreement}، لذا لا يمكن فحصه تلقائيًا. اطلب من مخلّص جمركي فحص ورقة العمل هذه."
     },
     "confirmedBy": "أكّدها {name} في {date}",
-    "useCurrency": "استخدم {currency} لكل المدخلات"
+    "useCurrency": "استخدم {currency} لكل المدخلات",
+    "pair": {
+      "exporting": "بلد التصدير",
+      "importing": "بلد الاستيراد",
+      "choose": "اختر بلدًا",
+      "chooseAgreement": "اختر اتفاقية أولًا",
+      "validFrom": "ساري من",
+      "inForce": "ساري من {date} بالنسبة إلى {country}",
+      "notInForce": "{agreement} غير سارية بالنسبة إلى {country}.",
+      "basisOnly": "تقيس {agreement} القيمة على أساس سعر {basis}.",
+      "fobUplift": "على سعر FOB تكون قواعد القيمة أشد بمقدار {pct} نقطة.",
+      "basisChanged": "تم تغيير أساس السعر إلى {basis} لـ {agreement}.",
+      "useBasis": "استخدم {basis}",
+      "basisWord": {
+        "EXW": "تسليم أرض المصنع",
+        "FOB": "تسليم ظهر السفينة (FOB)"
+      }
+    },
+    "edition": {
+      "note": "قواعد المنتجات في {agreement} مكتوبة وفق {edition}. المنتجات التي تغيّر رمزها منذ ذلك الحين تحتاج إلى فحص من مخلّص جمركي."
+    },
+    "textile": {
+      "note": "لا تمنح {agreement} منتجات الفصل {chapter} أي هامش تسامح في القيمة، لذا يجب أن يغيّر كل مدخل غير منشأ {level}.",
+      "none": "بلا تسامح",
+      "level": {
+        "heading": "البند",
+        "subheading": "البند الفرعي",
+        "chapter": "الفصل"
+      }
+    }
   },
   "exportControl": {
     "title": "ضوابط التصدير",

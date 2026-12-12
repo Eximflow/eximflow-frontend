@@ -558,12 +558,27 @@
     "permitNo": "Nomor {permit}",
     "permitValid": "Berlaku sampai",
     "permitHint": "Diperlukan sebelum truk berangkat.",
+    "toPostalCode": {
+      "default": "Kode pos tujuan",
+      "IN": "Kode PIN tujuan"
+    },
+    "toRegion": {
+      "default": "Wilayah tujuan",
+      "IN": "Negara bagian tujuan"
+    },
+    "toRegionHint": "Kode negara dan wilayah, mis. {example}",
+    "distanceKm": "Jarak (kilometer)",
+    "ewayInputsHint": "Diperlukan untuk berkas {permit}",
+    "toPlace": "ke {place}",
     "permitNeeded": "{permit} diperlukan sebelum truk berangkat.",
     "move": "Tandai {status}",
     "issue": {
       "transporter_name": "Pilih atau sebutkan pengangkut darat.",
       "from_place": "Di mana perjalanan dimulai?",
-      "to_place": "Di mana perjalanan berakhir?"
+      "to_place": "Di mana perjalanan berakhir?",
+      "to_postal_code": "Gunakan huruf, angka, spasi, atau tanda hubung, maksimal 16 karakter.",
+      "to_region": "Gunakan kode negara dan wilayah, seperti {example}.",
+      "distance_km": "Masukkan bilangan bulat kilometer dari 0 sampai 10000."
     },
     "cancelReason": "Alasan pembatalan",
     "cancelReasonNeeded": "Sebutkan mengapa perjalanan ini dibatalkan.",

@@ -26,4 +26,8 @@ export const proceedsHttp: ProceedsApi = {
   exportProceeds: (query) => callOp("list_export_proceeds", { query }),
   exportProceedsDetail: (id) => callOp("get_export_proceeds", { path: { declaration_id: id } }),
   // --- end #353
+  // --- bank view (#488)
+  bankConfirmation: (id) => callOp("get_proceeds_bank_confirmation", { path: { declaration_id: id } }),
+  putBankConfirmation: (id, body, version) => callOp("put_proceeds_bank_confirmation", { path: { declaration_id: id }, body, ifMatch: version === undefined ? undefined : etagFor(version) }),
+  // --- end bank view
 };

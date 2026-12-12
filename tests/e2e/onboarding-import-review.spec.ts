@@ -42,7 +42,7 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   const north = row(page, "Northwind Trading GmbH");
   await expect(north).toContainText("Seen in 14 files");
   await expect(north).toContainText("90% confident");
-  await expect(row(page, "Al Noor Trading LLC")).toContainText("Already in EximFlow");
+  await expect(row(page, "Al Noor Trading LLC")).toContainText("Already in EximFlow: Al Noor Trading L.L.C.");
   if (phone) await noSidewaysScroll(page);
 
   // edit: open the sheet, change the city, save, then accept

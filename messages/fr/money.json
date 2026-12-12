@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Annulée par un avoir sur la facture {invoice}",
+      "credit_note_ref": "Annulée par l'avoir {number}",
       "credit_note_changed": "Avoir sur la facture {invoice} modifié",
       "invoice_cancelled": "Annulée : la facture {invoice} a été annulée",
       "allocation_reversed": "Annulée : un encaissement sur la facture {invoice} a été défait",

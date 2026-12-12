@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "Dibatalkan oleh nota kredit pada faktur {invoice}",
+      "credit_note_ref": "Dibatalkan oleh nota kredit {number}",
       "credit_note_changed": "Nota kredit pada faktur {invoice} diubah",
       "invoice_cancelled": "Dibatalkan: faktur {invoice} dibatalkan",
       "allocation_reversed": "Dibatalkan: penerimaan pada faktur {invoice} dibatalkan",

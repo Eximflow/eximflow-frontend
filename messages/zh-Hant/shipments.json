@@ -558,12 +558,27 @@
     "permitNo": "{permit} 編號",
     "permitValid": "有效至",
     "permitHint": "貨車離開前須具備。",
+    "toPostalCode": {
+      "default": "目的地郵政編碼",
+      "IN": "目的地 PIN 碼"
+    },
+    "toRegion": {
+      "default": "目的地地區",
+      "IN": "目的地邦"
+    },
+    "toRegionHint": "國家和地區代碼，例如 {example}",
+    "distanceKm": "距離（公里）",
+    "ewayInputsHint": "{permit} 檔案需要此項",
+    "toPlace": "至 {place}",
     "permitNeeded": "貨車離開前須具備 {permit}。",
     "move": "標記為 {status}",
     "issue": {
       "transporter_name": "請選擇或輸入運輸商名稱。",
       "from_place": "行程由哪裡開始？",
-      "to_place": "行程在哪裡結束？"
+      "to_place": "行程在哪裡結束？",
+      "to_postal_code": "可使用字母、數字、空格或連字號，最多 16 個字元。",
+      "to_region": "請使用國家和地區代碼，如 {example}。",
+      "distance_km": "請輸入 0 到 10000 之間的整數公里數。"
     },
     "cancelReason": "取消原因",
     "cancelReasonNeeded": "請說明此行程取消的原因。",

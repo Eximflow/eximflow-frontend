@@ -927,10 +927,46 @@
       "origin_hs_code_required": "Il foglio di calcolo richiede il codice HS del prodotto. Lo aggiunga prima al prodotto.",
       "origin_agreement_not_in_force": "Quell'accordo non è in vigore alla data di inizio validità.",
       "origin_validity_order": "Valido fino al non può precedere valido dal.",
-      "origin_currency_invalid": "Non è un codice valuta."
+      "origin_currency_invalid": "Non è un codice valuta.",
+      "origin_price_basis_not_accepted": "{agreement} misura il valore sul prezzo {accepted}. Inserisci il prezzo su quella base.",
+      "origin_country_not_party": "{country} non è parte di {agreement}.",
+      "origin_trading_parties_required": "{agreement} è entrato in vigore in date diverse per i diversi Paesi. Scegli il Paese esportatore e quello importatore.",
+      "origin_party_not_in_force": "{agreement} non è in vigore per {country}. Non si può chiedere una preferenza per questo scambio.",
+      "origin_agreement_not_in_force_from": "{agreement} è in vigore dal {date}.",
+      "origin_hs_edition_changed": "Il codice HS {hs_code} è cambiato dopo {edition}, l’edizione in cui sono scritte le regole di {agreement}, quindi non può essere verificato automaticamente. Chiedi a uno spedizioniere doganale di controllare questo foglio.",
+      "origin_hs_edition_changed_input": "Input {n}: il codice HS {hs_code} è cambiato dopo {edition}, l’edizione in cui sono scritte le regole di {agreement}, quindi non può essere verificato automaticamente. Chiedi a uno spedizioniere doganale di controllare questo foglio."
     },
     "confirmedBy": "Confermato il {date} da {name}",
-    "useCurrency": "Usa {currency} per tutti gli input"
+    "useCurrency": "Usa {currency} per tutti gli input",
+    "pair": {
+      "exporting": "Paese esportatore",
+      "importing": "Paese importatore",
+      "choose": "Scegli un Paese",
+      "chooseAgreement": "Scegli prima un accordo",
+      "validFrom": "Valido dal",
+      "inForce": "In vigore dal {date} per {country}",
+      "notInForce": "{agreement} non è in vigore per {country}.",
+      "basisOnly": "{agreement} misura il valore sul prezzo {basis}.",
+      "fobUplift": "Su un prezzo FOB le regole sul valore sono più severe di {pct} punti.",
+      "basisChanged": "Base del prezzo cambiata in {basis} per {agreement}.",
+      "useBasis": "Usa {basis}",
+      "basisWord": {
+        "EXW": "franco fabbrica",
+        "FOB": "franco a bordo (FOB)"
+      }
+    },
+    "edition": {
+      "note": "Le regole di prodotto di {agreement} sono scritte in {edition}. I prodotti il cui codice è cambiato da allora richiedono il controllo di uno spedizioniere doganale."
+    },
+    "textile": {
+      "note": "{agreement} non concede alcuna tolleranza di valore ai prodotti del capitolo {chapter}, quindi ogni input non originario deve cambiare {level}.",
+      "none": "Nessuna tolleranza",
+      "level": {
+        "heading": "voce",
+        "subheading": "sottovoce",
+        "chapter": "capitolo"
+      }
+    }
   },
   "exportControl": {
     "title": "Controllo export",

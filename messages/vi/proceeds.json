@@ -644,6 +644,29 @@
     "completeStage": "Hoàn thành {stage}",
     "invoiceDraftNote": "{count, plural, other {Bản nháp này bao gồm # hóa đơn của bộ chứng từ.}}",
     "missingStepSr": "Bước thiếu tiếp theo",
-    "applyFilters": "Áp dụng bộ lọc"
+    "applyFilters": "Áp dụng bộ lọc",
+    "bankView": {
+      "title": "Góc nhìn của ngân hàng",
+      "notChecked": "Chưa kiểm tra với ngân hàng",
+      "shownOpen": "Ngân hàng hiển thị đang mở, kiểm tra ngày {date}",
+      "shownClosed": "Ngân hàng hiển thị đã đóng, kiểm tra ngày {date}",
+      "differs": "Khác với hồ sơ của chúng tôi",
+      "closedButBankOpen": "Chúng tôi ghi là đã đóng; ngân hàng vẫn hiển thị là đang mở.",
+      "record": "Ghi nhận góc nhìn của ngân hàng",
+      "description": "Những gì hệ thống theo dõi xuất khẩu của ngân hàng hiển thị cho {number}.",
+      "statusLabel": "Ngân hàng đang hiển thị gì",
+      "statusOpen": "Ngân hàng hiển thị đang mở",
+      "statusClosed": "Ngân hàng hiển thị đã đóng",
+      "checkedOn": "Ngày kiểm tra",
+      "note": "Ghi chú",
+      "history": "Để thay đổi, hãy ghi nhận câu trả lời mới; các câu trả lời trước vẫn nằm trong lịch sử.",
+      "save": "Lưu góc nhìn của ngân hàng",
+      "saved": "Đã lưu góc nhìn của ngân hàng cho {number}",
+      "dateRequired": "Chọn ngày bạn đã kiểm tra.",
+      "futureDate": "Ngày không được ở tương lai.",
+      "changed": "Nội dung này đã thay đổi. Bản mới nhất đang hiển thị, hãy kiểm tra rồi lưu lại.",
+      "filter": "Khác với ngân hàng"
+    },
+    "unavailable": "Bản ghi này không còn khả dụng."
   }
 }

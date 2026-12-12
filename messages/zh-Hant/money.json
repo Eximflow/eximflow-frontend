@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "已因發票 {invoice} 的貸項通知單沖回",
+      "credit_note_ref": "已因貸項通知單 {number} 沖回",
       "credit_note_changed": "發票 {invoice} 的貸項通知單已變更",
       "invoice_cancelled": "已沖回：發票 {invoice} 已作廢",
       "allocation_reversed": "已沖回：發票 {invoice} 的一筆收款已撤銷",

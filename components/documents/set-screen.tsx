@@ -270,8 +270,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
 
   // set reissue start
   // The same rule as item changes (`editable`), and a set that was already sent is made anew, not redrafted.
-  // What the backend will redraft: issued (final) and current. The item flag alone can also be true for an older version.
-  const dueItems = items.filter((i) => i.out_of_date && i.final && docById.get(i.document_id)?.is_current !== false);
+  // The backend flags only issued, current documents out of date (BE #1045), so the flag is the whole rule.
+  const dueItems = items.filter((i) => i.out_of_date);
   const canReissue = !!set && editable && set.status !== "sent" && dueItems.length > 0;
   const labelOfItem = (it: Item) => docTitle(typeName(it.document_type_code), { doc_number: it.doc_number, original_filename: docById.get(it.document_id)?.original_filename ?? "" });
   // set reissue end

@@ -33,6 +33,7 @@
     },
     "operations": "운영",
     "ownerDashboard": "경영자 대시보드",
+    "alerts": "알림",
     "tasks": "내 업무",
     "inbox": "받은 메시지함",
     "cases": "케이스",
@@ -355,6 +356,18 @@
     "seeUsage": "사용량 보기",
     "askMore": "추가 요청",
     "paused": "AI가 일시 중지되었습니다: 이번 달 크레딧을 모두 사용했습니다. 직접 작업은 계속할 수 있습니다.",
+    "pausedFor": {
+      "allowance_exhausted": "일부 AI 기능이 일시 중지되었습니다: 해당 기능의 이번 달 기본 제공량을 모두 사용했습니다. 직접 작업은 계속할 수 있습니다.",
+      "credits_cap_reached": "AI가 일시 중지되었습니다: 워크스페이스가 월 크레딧 한도에 도달했습니다. 직접 작업은 계속할 수 있습니다.",
+      "ai_off_for_deployment": "이 EximFlow 설치 환경에서는 AI가 꺼져 있습니다. 직접 작업은 계속할 수 있습니다.",
+      "feature_off_for_deployment": "이 AI 기능은 이 EximFlow 설치 환경에서 꺼져 있습니다. 직접 작업은 계속할 수 있습니다.",
+      "ai_off_for_workspace": "이 워크스페이스에서는 AI가 꺼져 있습니다. 직접 작업은 계속할 수 있습니다.",
+      "feature_off_for_workspace": "이 AI 기능은 이 워크스페이스에서 꺼져 있습니다. 직접 작업은 계속할 수 있습니다.",
+      "shadow_for_deployment": "현재 AI는 백그라운드에서만 실행되며 결과는 아직 표시되지 않습니다. 직접 작업은 계속할 수 있습니다.",
+      "shadow_for_workspace": "현재 AI는 백그라운드에서만 실행되며 결과는 아직 표시되지 않습니다. 직접 작업은 계속할 수 있습니다.",
+      "shadow_unsupported": "AI가 일시 중지되었습니다: 이 기능은 아직 관찰 전용 모드로 실행할 수 없습니다. 직접 작업은 계속할 수 있습니다.",
+      "platform_override": "EximFlow 팀이 이 워크스페이스의 AI를 일시 중지했습니다. 직접 작업은 계속할 수 있습니다."
+    },
     "requestMore": "크레딧 추가 요청",
     "requestSent": "요청을 보냈습니다. 검토를 기다리는 중입니다",
     "dismiss": "이 메시지 닫기"

@@ -378,6 +378,8 @@
     "firstFlagged": "Detectado por primera vez el {date}",
     "next": "Siguiente paso: {action}",
     "notConverted": "Sin convertir",
+    "alreadyCounted": "Ya incluido arriba",
+    "openCountdown": "Abrir la cuenta atrás",
     "record": "Abrir el registro",
     "truncated": "Se muestran las {shown} partidas más grandes de {count}",
     "listLabel": "Partidas en riesgo",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "Este elemento ya no está en riesgo",
       "noPermission": "Necesitas permiso para editar registros financieros para redactar el siguiente paso.",
       "failed": "No se pudo crear el borrador. Inténtalo de nuevo."
+    }
+  },
+  "alerts": {
+    "title": "Alertas",
+    "loading": "Cargando alertas",
+    "listLabel": "Alertas que requieren atención",
+    "counts": {
+      "label": "Número de alertas",
+      "critical": "{count} críticas",
+      "warning": "{count} de aviso",
+      "info": "{count} informativas",
+      "assignedToYou": "{count} asignadas a ti",
+      "snoozed": "{count} pospuestas"
+    },
+    "filters": {
+      "open": "Filtros",
+      "title": "Filtrar alertas",
+      "kind": "Tipo",
+      "kindAll": "Todos los tipos",
+      "severity": "Gravedad",
+      "severityAll": "Todas las gravedades",
+      "assignee": "Asignada a",
+      "anyone": "Cualquiera",
+      "me": "Yo",
+      "nobody": "Nadie",
+      "dueBefore": "Vence el o antes de",
+      "showSnoozed": "Mostrar pospuestas",
+      "clear": "Borrar filtros",
+      "show": "Mostrar alertas"
+    },
+    "severity": {
+      "critical": "Crítica",
+      "warning": "Aviso",
+      "info": "Información"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Plazo de cobro vencido",
+      "proceeds_deadline_near": "Plazo de cobro próximo",
+      "lot_expiring_unallocated": "Lote por caducar sin asignar",
+      "registration_expiring": "Registro por caducar",
+      "ebrc_missing": "Falta el certificado de realización",
+      "lc_shipment_date_near": "Fecha de embarque de la carta de crédito próxima",
+      "lc_presentation_closing": "Presentación de la carta de crédito a punto de cerrar",
+      "lc_amendment_pending": "Modificación de la carta de crédito pendiente",
+      "forward_cover_maturing": "Cobertura a plazo por vencer",
+      "incentive_not_credited": "Incentivo sin acreditar",
+      "quotation_below_margin_floor": "Cotización por debajo del margen mínimo",
+      "documents_incomplete": "Documentos incompletos",
+      "scrip_expiring": "Scrip por caducar",
+      "incentive_unclaimed": "Incentivo sin reclamar",
+      "proceeds_caution_risk": "Cobros pendientes cerca del límite del regulador"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# día de retraso} other {# días de retraso}}",
+      "today": "Vence hoy",
+      "upcoming": "{count, plural, one {En # día} other {En # días}}"
+    },
+    "assignedTo": "Asignada a {name}",
+    "unassigned": "Sin asignar",
+    "snoozedUntil": "Pospuesta hasta {date}",
+    "record": "Abrir registro",
+    "cancel": "Cancelar",
+    "actions": {
+      "open": "Abrir",
+      "snooze": "Posponer",
+      "assign": "Asignar",
+      "more": "Más acciones"
+    },
+    "snooze": {
+      "day1": "1 día",
+      "days3": "3 días",
+      "week1": "1 semana",
+      "until": "Hasta…",
+      "untilTitle": "Posponer hasta",
+      "untilDate": "Día",
+      "untilHint": "La alerta vuelve ese día a las 9:00.",
+      "confirm": "Posponer",
+      "tooSoon": "Elige un día que esté al menos a una hora de distancia.",
+      "tooFar": "Elige un día dentro de los próximos 90 días.",
+      "invalid": "Elige un día.",
+      "done": "Pospuesta hasta {date}",
+      "undone": "Se deshizo el aplazamiento"
+    },
+    "assign": {
+      "title": "Asignar alerta",
+      "member": "Miembro",
+      "placeholder": "Elige un miembro",
+      "unassign": "Quitar asignación",
+      "confirm": "Asignar",
+      "done": "Asignada a {name}",
+      "cleared": "Alerta sin asignar"
+    },
+    "gone": "Esta alerta ya no se aplica",
+    "forbidden": "Tu rol no puede cambiar esta alerta.",
+    "empty": {
+      "title": "Nada requiere atención por ahora",
+      "filtered": "Ninguna alerta coincide con estos filtros"
+    },
+    "more": "Mostrar más",
+    "card": {
+      "title": "Alertas principales",
+      "viewAll": "Ver las {total}",
+      "loading": "Cargando alertas principales"
     }
   }
 }

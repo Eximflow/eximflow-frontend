@@ -378,6 +378,8 @@
     "firstFlagged": "Zuerst markiert am {date}",
     "next": "Nächster Schritt: {action}",
     "notConverted": "Nicht umgerechnet",
+    "alreadyCounted": "Oben bereits mitgezählt",
+    "openCountdown": "Countdown öffnen",
     "record": "Datensatz öffnen",
     "truncated": "Die {shown} größten von {count} Posten werden angezeigt",
     "listLabel": "Gefährdete Posten",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "Dieser Posten ist nicht mehr gefährdet",
       "noPermission": "Sie brauchen die Berechtigung, Finanzdaten zu bearbeiten, um den nächsten Schritt zu entwerfen.",
       "failed": "Der Entwurf konnte nicht erstellt werden. Versuchen Sie es erneut."
+    }
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "loading": "Warnungen werden geladen",
+    "listLabel": "Warnungen, die Aufmerksamkeit brauchen",
+    "counts": {
+      "label": "Anzahl der Warnungen",
+      "critical": "{count} kritisch",
+      "warning": "{count} Warnung",
+      "info": "{count} Info",
+      "assignedToYou": "{count} Ihnen zugewiesen",
+      "snoozed": "{count} zurückgestellt"
+    },
+    "filters": {
+      "open": "Filter",
+      "title": "Warnungen filtern",
+      "kind": "Art",
+      "kindAll": "Alle Arten",
+      "severity": "Schweregrad",
+      "severityAll": "Alle Schweregrade",
+      "assignee": "Zugewiesen an",
+      "anyone": "Alle",
+      "me": "Ich",
+      "nobody": "Niemand",
+      "dueBefore": "Fällig am oder vor",
+      "showSnoozed": "Zurückgestellte anzeigen",
+      "clear": "Filter zurücksetzen",
+      "show": "Warnungen anzeigen"
+    },
+    "severity": {
+      "critical": "Kritisch",
+      "warning": "Warnung",
+      "info": "Info"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Erlösfrist überschritten",
+      "proceeds_deadline_near": "Erlösfrist rückt näher",
+      "lot_expiring_unallocated": "Charge läuft ab, nicht zugeteilt",
+      "registration_expiring": "Registrierung läuft ab",
+      "ebrc_missing": "Realisierungsbescheinigung fehlt",
+      "lc_shipment_date_near": "Akkreditiv: Verladetermin rückt näher",
+      "lc_presentation_closing": "Akkreditiv: Vorlagefrist läuft ab",
+      "lc_amendment_pending": "Akkreditiv: Änderung offen",
+      "forward_cover_maturing": "Devisentermingeschäft läuft aus",
+      "incentive_not_credited": "Förderung nicht gutgeschrieben",
+      "quotation_below_margin_floor": "Angebot unter der Margenuntergrenze",
+      "documents_incomplete": "Dokumente unvollständig",
+      "scrip_expiring": "Scrip läuft ab",
+      "incentive_unclaimed": "Förderung nicht beantragt",
+      "proceeds_caution_risk": "Nicht realisierte Erlöse nahe der Behördengrenze"
+    },
+    "due": {
+      "overdue": "{count, plural, one {# Tag überfällig} other {# Tage überfällig}}",
+      "today": "Heute fällig",
+      "upcoming": "{count, plural, one {In # Tag} other {In # Tagen}}"
+    },
+    "assignedTo": "Zugewiesen an {name}",
+    "unassigned": "Nicht zugewiesen",
+    "snoozedUntil": "Zurückgestellt bis {date}",
+    "record": "Datensatz öffnen",
+    "cancel": "Abbrechen",
+    "actions": {
+      "open": "Öffnen",
+      "snooze": "Zurückstellen",
+      "assign": "Zuweisen",
+      "more": "Weitere Aktionen"
+    },
+    "snooze": {
+      "day1": "1 Tag",
+      "days3": "3 Tage",
+      "week1": "1 Woche",
+      "until": "Bis …",
+      "untilTitle": "Zurückstellen bis",
+      "untilDate": "Tag",
+      "untilHint": "Die Warnung kommt an diesem Tag um 9:00 Uhr zurück.",
+      "confirm": "Zurückstellen",
+      "tooSoon": "Wählen Sie einen Tag, der mindestens eine Stunde entfernt liegt.",
+      "tooFar": "Wählen Sie einen Tag innerhalb von 90 Tagen.",
+      "invalid": "Wählen Sie einen Tag.",
+      "done": "Zurückgestellt bis {date}",
+      "undone": "Zurückstellen rückgängig gemacht"
+    },
+    "assign": {
+      "title": "Warnung zuweisen",
+      "member": "Mitglied",
+      "placeholder": "Mitglied auswählen",
+      "unassign": "Zuweisung aufheben",
+      "confirm": "Zuweisen",
+      "done": "Zugewiesen an {name}",
+      "cleared": "Zuweisung aufgehoben"
+    },
+    "gone": "Diese Warnung gilt nicht mehr",
+    "forbidden": "Ihre Rolle darf diese Warnung nicht ändern.",
+    "empty": {
+      "title": "Derzeit braucht nichts Aufmerksamkeit",
+      "filtered": "Keine Warnungen entsprechen diesen Filtern"
+    },
+    "more": "Mehr anzeigen",
+    "card": {
+      "title": "Wichtigste Warnungen",
+      "viewAll": "Alle {total} anzeigen",
+      "loading": "Wichtigste Warnungen werden geladen"
     }
   }
 }

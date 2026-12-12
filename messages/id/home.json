@@ -378,6 +378,8 @@
     "firstFlagged": "Pertama kali ditandai {date}",
     "next": "Langkah berikutnya: {action}",
     "notConverted": "Belum dikonversi",
+    "alreadyCounted": "Sudah dihitung di atas",
+    "openCountdown": "Buka hitung mundur",
     "record": "Buka catatan",
     "truncated": "Menampilkan {shown} item terbesar dari {count} item",
     "listLabel": "Item yang berisiko",
@@ -410,6 +412,109 @@
       "noLongerAtRisk": "Item ini tidak lagi berisiko",
       "noPermission": "Anda perlu izin mengedit catatan keuangan untuk membuat draf langkah berikutnya.",
       "failed": "Draf tidak bisa dibuat. Coba lagi."
+    }
+  },
+  "alerts": {
+    "title": "Peringatan",
+    "loading": "Memuat peringatan",
+    "listLabel": "Peringatan yang perlu diperhatikan",
+    "counts": {
+      "label": "Jumlah peringatan",
+      "critical": "{count} kritis",
+      "warning": "{count} waspada",
+      "info": "{count} informasi",
+      "assignedToYou": "{count} ditugaskan kepada Anda",
+      "snoozed": "{count} ditunda"
+    },
+    "filters": {
+      "open": "Filter",
+      "title": "Filter peringatan",
+      "kind": "Jenis",
+      "kindAll": "Semua jenis",
+      "severity": "Tingkat keparahan",
+      "severityAll": "Semua tingkat",
+      "assignee": "Ditugaskan kepada",
+      "anyone": "Siapa pun",
+      "me": "Saya",
+      "nobody": "Tidak ada",
+      "dueBefore": "Jatuh tempo pada atau sebelum",
+      "showSnoozed": "Tampilkan yang ditunda",
+      "clear": "Hapus filter",
+      "show": "Tampilkan peringatan"
+    },
+    "severity": {
+      "critical": "Kritis",
+      "warning": "Peringatan",
+      "info": "Informasi"
+    },
+    "kinds": {
+      "proceeds_deadline_passed": "Batas waktu penerimaan dana terlewati",
+      "proceeds_deadline_near": "Batas waktu penerimaan dana mendekat",
+      "lot_expiring_unallocated": "Lot hampir kedaluwarsa dan belum dialokasikan",
+      "registration_expiring": "Registrasi hampir berakhir",
+      "ebrc_missing": "Sertifikat realisasi belum ada",
+      "lc_shipment_date_near": "Tanggal pengapalan surat kredit mendekat",
+      "lc_presentation_closing": "Penyerahan dokumen surat kredit hampir ditutup",
+      "lc_amendment_pending": "Perubahan surat kredit menunggu",
+      "forward_cover_maturing": "Perlindungan kurs berjangka hampir jatuh tempo",
+      "incentive_not_credited": "Insentif belum dikreditkan",
+      "quotation_below_margin_floor": "Penawaran di bawah batas margin",
+      "documents_incomplete": "Dokumen belum lengkap",
+      "scrip_expiring": "Skrip hampir kedaluwarsa",
+      "incentive_unclaimed": "Insentif belum diklaim",
+      "proceeds_caution_risk": "Dana belum diterima mendekati batas regulator"
+    },
+    "due": {
+      "overdue": "{count, plural, other {Terlambat # hari}}",
+      "today": "Jatuh tempo hari ini",
+      "upcoming": "{count, plural, other {# hari lagi}}"
+    },
+    "assignedTo": "Ditugaskan kepada {name}",
+    "unassigned": "Belum ditugaskan",
+    "snoozedUntil": "Ditunda hingga {date}",
+    "record": "Buka catatan",
+    "cancel": "Batal",
+    "actions": {
+      "open": "Buka",
+      "snooze": "Tunda",
+      "assign": "Tugaskan",
+      "more": "Tindakan lainnya"
+    },
+    "snooze": {
+      "day1": "1 hari",
+      "days3": "3 hari",
+      "week1": "1 minggu",
+      "until": "Hingga…",
+      "untilTitle": "Tunda hingga",
+      "untilDate": "Hari",
+      "untilHint": "Peringatan muncul kembali pada hari itu pukul 9.00.",
+      "confirm": "Tunda",
+      "tooSoon": "Pilih hari yang setidaknya satu jam dari sekarang.",
+      "tooFar": "Pilih hari dalam 90 hari ke depan.",
+      "invalid": "Pilih hari.",
+      "done": "Ditunda hingga {date}",
+      "undone": "Penundaan dibatalkan"
+    },
+    "assign": {
+      "title": "Tugaskan peringatan",
+      "member": "Anggota",
+      "placeholder": "Pilih anggota",
+      "unassign": "Batalkan penugasan",
+      "confirm": "Tugaskan",
+      "done": "Ditugaskan kepada {name}",
+      "cleared": "Penugasan peringatan dibatalkan"
+    },
+    "gone": "Peringatan ini sudah tidak berlaku",
+    "forbidden": "Peran Anda tidak dapat mengubah peringatan ini.",
+    "empty": {
+      "title": "Saat ini tidak ada yang perlu diperhatikan",
+      "filtered": "Tidak ada peringatan yang cocok dengan filter ini"
+    },
+    "more": "Tampilkan lainnya",
+    "card": {
+      "title": "Peringatan teratas",
+      "viewAll": "Lihat semua ({total})",
+      "loading": "Memuat peringatan teratas"
     }
   }
 }

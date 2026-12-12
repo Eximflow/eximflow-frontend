@@ -1265,9 +1265,7 @@
     "open": "Aperto",
     "needBy": "Necessaria entro",
     "noShipDate": "Nessuna data di spedizione",
-    "line": "Riga d'ordine {n}",
     "rows": "Righe dei componenti",
-    "markReviewed": "Segna come rivisto",
-    "componentFor": "Componente per {sku}"
+    "markReviewed": "Segna come rivisto"
   }
 }

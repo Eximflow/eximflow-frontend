@@ -1285,9 +1285,7 @@
     "open": "Terbuka",
     "needBy": "Dibutuhkan paling lambat",
     "noShipDate": "Tanpa tanggal pengiriman",
-    "line": "Baris pesanan {n}",
     "rows": "Baris komponen",
-    "markReviewed": "Tandai sudah ditinjau",
-    "componentFor": "Komponen untuk {sku}"
+    "markReviewed": "Tandai sudah ditinjau"
   }
 }
