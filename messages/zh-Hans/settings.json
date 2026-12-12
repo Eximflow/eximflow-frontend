@@ -71,6 +71,10 @@
       "label": "用户",
       "description": "邀请人员、更改角色和审批限额、停用账户"
     },
+    "outside-people": {
+      "label": "外部人员",
+      "description": "可访问门户的报关行、货代、买家和供应商，以及待审核的上传文件"
+    },
     "roles": {
       "label": "角色与权限",
       "description": "每个角色可以查看和执行的内容"
@@ -119,6 +123,22 @@
       "label": "Webhook 回调",
       "description": "将事件发送到您自有系统：订阅、签名密钥、投递记录"
     },
+    "lead-sources": {
+      "label": "线索来源",
+      "description": "带来新线索的网页表单和其他渠道：密钥与轮换"
+    },
+    "external-systems": {
+      "label": "外部系统",
+      "description": "您允许在工作区内读取或起草的外部 AI 工具：访问权限与活动"
+    },
+    "insurance": {
+      "label": "保险单",
+      "description": "货运险等保单：保障范围、到期日与理赔"
+    },
+    "bank-facilities": {
+      "label": "银行授信",
+      "description": "在各银行的授信额度和上限，以及已使用的部分"
+    },
     "data": {
       "label": "导入和导出",
       "description": "从 Excel 导入数据；查看过往的导入和导出"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "采购",
       "description": "匹配容差、超收和到期提醒"
+    },
+    "playbooks": {
+      "label": "操作手册",
+      "description": "为每个适用的货运添加相同步骤的任务模板"
     },
     "holidays": {
       "label": "工作日与节假日",
