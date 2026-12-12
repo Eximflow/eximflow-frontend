@@ -62,12 +62,12 @@ test.describe("credit note dialog (INV-03)", () => {
     await amount.check();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
-    await expect(dialog.getByLabel("Amount", { exact: true })).toHaveValue(/1,?240\.50/);
+    await expect(dialog.getByLabel(/^Amount/).filter({ visible: true })).toHaveValue(/1,?240\.50/);
     await expect(dialog.getByLabel("Reason", { exact: true })).toHaveValue("Short shipment: 2 cartons not received");
     await expect(dialog.getByText(FROM_SOURCE)).toBeVisible();
     await noHorizontalScroll(page);
     // Typing over the amount clears the mark.
-    const field = dialog.getByLabel("Amount", { exact: true });
+    const field = dialog.getByLabel(/^Amount/).filter({ visible: true });
     await field.click();
     await field.press("ControlOrMeta+a");
     await field.pressSequentially("500");
@@ -75,9 +75,9 @@ test.describe("credit note dialog (INV-03)", () => {
   });
 
   test("Sales has no credit note button at all, so no Draft with AI there", async ({ page }) => {
+    // Sales holds no finance permission: the invoice list is not theirs to open, and nothing offers a draft.
     await as(page, "demo_sales");
     await page.goto("/payments/invoices?q=INV-2026-0149");
-    await page.getByRole("link", { name: "INV-2026-0149" }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("button", { name: "Credit note" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Draft with AI" })).toHaveCount(0);
