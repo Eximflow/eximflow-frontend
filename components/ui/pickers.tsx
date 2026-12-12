@@ -135,7 +135,7 @@ export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
   const [q, setQ] = useState("");
   const search = usePlaceSearch(q);
   const [picked, setPicked] = useState<Option | undefined>();
-  // A reopened picker holds only the stored code: look the name up so it reads "name, code" like a fresh pick.
+  // A reopened picker holds only the stored code: look the name up so it reads the name (code as the hint) like a fresh pick.
   const stored = usePlaceByCode(picked?.value === value ? null : value);
   const toOption = (p: PlaceRead): Option => ({
     value: p.code,
@@ -183,15 +183,26 @@ export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
 }
 
 /** A stored place code shown as "code · name"; the stored text as it is when nothing resolves (older shipments hold free text). */
-export function PlaceName({ value, className }: { value: string | null | undefined; className?: string }) {
+export function PlaceCodeName({ value, className }: { value: string | null | undefined; className?: string }) {
   const { place } = usePlaceByCode(value);
   if (!value) return null;
-  return place ? (
-    <span className={cn("min-w-0", className)}>
-      <span className="mono text-[12.5px]">{place.code}</span> · {place.name}
+  return <CodeName code={value} name={place?.name} className={className} />;
+}
+
+/** A stored UN/LOCODE port (port of loading or discharge) shown as "code · name"; the stored code when it does not resolve. */
+export function PortCodeName({ value, className }: { value: string | null | undefined; className?: string }) {
+  const port = usePort(value);
+  if (!value) return null;
+  return <CodeName code={value} name={port.data?.unlocode === value ? port.data.name : undefined} className={className} />;
+}
+
+function CodeName({ code, name, className }: { code: string; name?: string; className?: string }) {
+  return name ? (
+    <span className={className}>
+      <span className="mono text-[12.5px]">{code}</span> · {name}
     </span>
   ) : (
-    <span className={className}>{value}</span>
+    <span className={className}>{code}</span>
   );
 }
 

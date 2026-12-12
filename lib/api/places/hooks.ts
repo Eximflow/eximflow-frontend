@@ -29,12 +29,13 @@ export function usePlaceSearch(q: string, opts: { country?: string; enabled?: bo
 
 /**
  * The place a stored code stands for, or `undefined` while it loads or when nothing matches (older shipments hold
- * free text, not a code). One search by the code, `limit` 1, kept like any place search; only an exact code match counts.
+ * free text, not a code). One search by the code, kept like any place search; only an exact code match counts.
+ * It asks for a full page, not one row: the workspace's own places come first, so an own place such as "INMUN-CFS"
+ * would take the only slot ahead of the port INMUN.
  */
 export function usePlaceByCode(code: string | null | undefined) {
   const text = (code ?? "").trim();
   // Free text with spaces is never a code.
-  const search = usePlaceSearch(text, { limit: 1, enabled: !!text && !/\s/.test(text) });
-  const hit = search.data?.find((p) => p.code.toUpperCase() === text.toUpperCase());
-  return { place: hit, isLoading: !!text && search.isPending && search.fetchStatus !== "idle" };
+  const search = usePlaceSearch(text, { limit: PLACE_LIMIT, enabled: !!text && !/\s/.test(text) });
+  return { place: search.data?.find((p) => p.code === text) };
 }

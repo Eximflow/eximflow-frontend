@@ -88,14 +88,20 @@ test.describe("place pickers (BE #895)", () => {
     await expect(delivery).toHaveValue("Zzqx yard 7");
     await drawer.getByRole("button", { name: /^Save/ }).click();
     await expect(drawer).toBeHidden();
-    // the code is stored, free text as typed
     // the parties tab shows "code · name", free text as typed, at desktop and phone
     await expect(page.getByText("INZAK", { exact: true }).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText(/· Ankleshwar private siding/).filter({ visible: true }).first()).toBeVisible();
     await expect(page.getByText("Zzqx yard 7").filter({ visible: true }).first()).toBeVisible();
-    if (isPhone(page)) await noHorizontalScroll(page);
+    // ports of loading and discharge read "code · name" too
+    await expect(page.getByText(/^INNSA · /).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText(/^DEHAM · Hamburg/).filter({ visible: true }).first()).toBeVisible();
+    if (isPhone(page)) {
+      await noHorizontalScroll(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      await noHorizontalScroll(page);
+    }
     // a reopened picker reads the name, not the code
-    await page.getByRole("button", { name: "Edit", exact: true }).first().click();
+    await page.getByRole("button", { name: "Edit", exact: true }).filter({ visible: true }).first().click();
     const again = page.getByRole("dialog", { name: "Edit parties and terms" }).getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
     await expect(again).toHaveValue("Ankleshwar private siding");
   });

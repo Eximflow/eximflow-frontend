@@ -8,7 +8,7 @@ import { defineMockOp, mockResponse, setApiMode } from "@/lib/api/core";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { masterListsMock } from "@/lib/api/master-lists/mock";
 import { searchPlacesMock } from "@/lib/api/places/mock";
-import { PlaceName, PlacePicker } from "../pickers";
+import { PlaceCodeName, PlacePicker, PortCodeName } from "../pickers";
 
 let calls: { q?: string | null; limit?: number }[] = [];
 let failing = false;
@@ -95,16 +95,42 @@ describe("place picker", () => {
     render(
       <Providers>
         <PlacePicker label="Place of receipt" value="INVDA" onChange={() => {}} />
-        <PlaceName value="INVDA" />
-        <PlaceName value="Old godown, Surat" />
+        <PlaceCodeName value="INVDA" />
+        <PlaceCodeName value="Old godown, Surat" />
       </Providers>,
     );
     await waitFor(() => expect((screen.getByRole("combobox", { name: "Place of receipt" }) as HTMLInputElement).value).toBe("Vadodara ICD"));
     expect(await screen.findByText(/· Vadodara ICD/)).toHaveTextContent("INVDA · Vadodara ICD");
-    // free text and unknown codes stay as stored; the lookup is one search by the code, limit 1
+    // free text and unknown codes stay as stored; the lookup is one search by the code
     expect(screen.getByText("Old godown, Surat")).toBeInTheDocument();
-    expect(calls.some((c) => c.q === "INVDA" && c.limit === 1)).toBe(true);
+    expect(calls.some((c) => c.q === "INVDA" && c.limit === 20)).toBe(true);
     expect(calls.some((c) => c.q === "Old godown, Surat")).toBe(false);
+  });
+
+  it("ac1_port_code_resolves_even_when_an_own_place_matches_first", async () => {
+    await masterListsMock.create("ports", { code: "INXYZ", name: "Inmun yard", country_code: "IN", place_kind: "cfs", nearest_port: "INMUN" });
+    render(
+      <Providers>
+        <PlaceCodeName value="INMUN" />
+        <PlacePicker label="Place of receipt" value="INMUN" onChange={() => {}} />
+      </Providers>,
+    );
+    expect(await screen.findByText(/· Mundra$/)).toHaveTextContent("INMUN · Mundra");
+    await waitFor(() => expect((screen.getByRole("combobox", { name: "Place of receipt" }) as HTMLInputElement).value).toBe("Mundra"));
+    expect(calls.find((c) => c.q === "INMUN")?.limit).toBe(20);
+  });
+
+  it("ac1_unknown_code_without_spaces_keeps_the_stored_text", async () => {
+    render(
+      <Providers>
+        <PlaceCodeName value="ZZQX9" />
+        <PortCodeName value="ZZQX9" />
+        <PortCodeName value="INMUN" />
+      </Providers>,
+    );
+    await waitFor(() => expect(calls.some((c) => c.q === "ZZQX9")).toBe(true));
+    expect(await screen.findByText(/· Mundra$/)).toHaveTextContent("INMUN · Mundra");
+    expect(screen.getAllByText("ZZQX9")).toHaveLength(2);
   });
 
   it("ac7_states_and_errors", async () => {

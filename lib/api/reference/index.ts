@@ -10,6 +10,7 @@
  *   In mock mode they use that domain's mock operation once it registers one (`defineMockOp`), and until then
  *   the small synthetic set in `fixtures.ts`.
  */
+import { asciiFold } from "@/lib/ascii-fold";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { components } from "@/lib/api/schema";
 import { callOp, defineMockOp, getApiMode, hasMockOp, mockPage, mockResponse, opKey, type OperationId, type OpInit, type OpResult } from "@/lib/api/core";
@@ -44,21 +45,6 @@ export function fold(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
 
-/** Exact code matches first, then prefix, then the rest (stable). */
-export function rankByCode<T>(items: T[], q: string, code: (t: T) => string, name: (t: T) => string): T[] {
-  const f = fold(q.trim());
-  if (!f) return items;
-  const score = (t: T) => {
-    const c = fold(code(t));
-    const n = fold(name(t));
-    if (c === f) return 0;
-    if (c.startsWith(f)) return 1;
-    if (n.startsWith(f)) return 2;
-    return 3;
-  };
-  return items.map((t, i) => [t, score(t), i] as const).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(([t]) => t);
-}
-
 /* ---------------------------------------------------- mock: /reference/* */
 
 const data = {
@@ -91,12 +77,12 @@ export function registerReferenceMocks(): void {
     const all = await data.ports();
     // Like the server: spaces collapse; the folded name contains the phrase, or the code starts with it; ordered by name, then code.
     const q = (query?.q ?? "").split(/\s+/).filter(Boolean).join(" ");
-    const phrase = fold(q);
+    const phrase = asciiFold(q).toLowerCase();
     const hits = all
-      .filter((p) => (!query?.country || p.country_code === query.country.toUpperCase()) && (!query?.function || p.functions.includes(query.function)) && (!q || fold(p.name).includes(phrase) || p.unlocode.startsWith(q.toUpperCase())))
-      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.unlocode < b.unlocode ? -1 : a.unlocode > b.unlocode ? 1 : 0));
+      .filter((p) => (!query?.country || p.country_code === query.country.toUpperCase()) && (!query?.function || p.functions.includes(query.function)) && (!q || asciiFold(p.name).toLowerCase().includes(phrase) || p.unlocode.startsWith(q.toUpperCase())))
+      .sort((a, b) => a.name.localeCompare(b.name) || a.unlocode.localeCompare(b.unlocode));
     await mockResponse(null);
-    return mockPage(hits, { cursor: query?.cursor, limit: query?.limit ?? 50 });
+    return mockPage(hits, { cursor: query?.cursor, limit: Math.min(query?.limit ?? 50, 200) });
   });
   defineMockOp("get_port", async ({ path }) => {
     const p = (await data.ports()).find((x) => x.unlocode === path?.unlocode?.toUpperCase());

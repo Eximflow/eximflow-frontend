@@ -2,8 +2,9 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { asciiFold } from "@/lib/ascii-fold";
 import { callOp, setApiMode } from "@/lib/api/core";
-import { displayName, matchesQuery, minorUnits, rankByCode, useCountries, useMembers, usePartySearch, usePaymentTerms, useRecordSearch } from "@/lib/api/reference";
+import { displayName, matchesQuery, minorUnits, useCountries, useMembers, usePartySearch, usePaymentTerms, useRecordSearch } from "@/lib/api/reference";
 
 function wrapper({ children }: { children: ReactNode }) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -43,6 +44,12 @@ describe("reference datasets (mock adapter)", () => {
     const asciiName = await callOp("list_ports", { query: { q: "  hambu  ", limit: 200 } });
     expect(asciiName.items.length).toBeGreaterThan(0);
     expect(asciiName.items.every((p) => p.name.toLowerCase().includes("hambu") || p.unlocode.startsWith("HAMBU"))).toBe(true);
+    // folded like the server's ascii_fold: ø -> o, å -> a
+    expect((await callOp("list_ports", { query: { q: "kobenhavn" } })).items.map((p) => p.name)).toContain("København");
+    expect((await callOp("list_ports", { query: { q: "København" } })).items.length).toBeGreaterThan(0);
+    expect(asciiFold("Østerby ß æ Łódź İ")).toBe("Osterby ss ae Lodz I");
+    // the limit is clamped to 200 like the server
+    expect((await callOp("list_ports", { query: { limit: 500 } })).items.length).toBe(200);
     // the country and subdivision are not searched
     expect((await callOp("list_ports", { query: { q: "germany" } })).items.length).toBe(0);
     // words do not match apart
@@ -101,7 +108,6 @@ describe("picker hooks", () => {
   it("helpers", () => {
     expect(matchesQuery("são", "Vale Verde São Paulo")).toBe(true);
     expect(matchesQuery("ham de", "Hamburg", "DE")).toBe(true);
-    expect(rankByCode([{ c: "XDEHAM" }, { c: "DEHAM" }], "deham", (x) => x.c, (x) => x.c)[0].c).toBe("DEHAM");
     expect(minorUnits("JPY")).toBe(0);
     expect(displayName("region", "DE", "en")).toBe("Germany");
   });
