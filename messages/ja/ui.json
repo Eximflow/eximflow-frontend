@@ -72,7 +72,11 @@
         "no_list_price": "適用できる定価がありません",
         "tax_id_invalid": "見つかりましたが、登録番号の確認に通りませんでした",
         "supplier_required": "仕入先がまだ選択されていません",
-        "no_cost_price": "受注に原価が登録されていません"
+        "no_cost_price": "受注に原価が登録されていません",
+        "no_valid_hs_code": "有効なHSコードが見つかりませんでした",
+        "hs_suggest_unavailable": "HSコードの提案は現在利用できません",
+        "registration_type_unknown": "この国では認識できない登録の種類です",
+        "registration_invalid": "見つかりましたが、番号が国ごとの確認に通りませんでした"
       },
       "source": {
         "description": "下書きの元にする情報を選択してください。空欄の項目のみ入力され、フォームを保存するまで何も保存されません。",

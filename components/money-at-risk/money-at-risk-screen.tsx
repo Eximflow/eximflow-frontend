@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { isApiError } from "@/lib/api/core/errors";
 import { kindsFromParams, paramsWithKinds, toggleKind, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
 import { useMoneyAtRisk, useRefreshMoneyAtRisk } from "@/lib/api/money-at-risk/hooks";
+import { useAiFeature } from "@/lib/api/me/ai-features"; // #248
 import { formatRelative } from "@/lib/format";
 import { usePermission, usePermissions } from "@/lib/permissions";
 import { dayText, Fact } from "@/components/dashboard/owner/shared";
@@ -16,7 +17,9 @@ import { ErrorPanel, ListEmpty, NoAccess } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { Button, useToast } from "@/components/ui";
 import { IconRefresh } from "@/components/ui/icons";
+import { DraftNextStep } from "./draft-dialog"; // #248
 import { KindTabs } from "./kind-tabs";
+import { AiSentence, OrderToggle, orderFromParams, paramsWithOrder } from "./order-toggle"; // #248
 import { RatesFooter } from "./rates-footer";
 import { RiskRow } from "./risk-row";
 import { useMoneyT } from "./use-money-t";
@@ -43,7 +46,10 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
   const canWrite = usePermission("finance:write");
   const kinds = useMemo(() => kindsFromParams(params), [params]);
   const enabled = ready && canRead;
-  const q = useMoneyAtRisk({ kinds }, { enabled });
+  // #248: the AI's order is the person's choice (`?order=ai`), offered only when the collections feature is on.
+  const aiGate = useAiFeature("collections");
+  const order = orderFromParams(params) === "ai" && (aiGate.loading || aiGate.enabled) ? "ai" : "default";
+  const q = useMoneyAtRisk({ kinds, order }, { enabled });
   // The chip row always shows every kind's own count and total: those come from the unfiltered list (the server
   // counts the filtered items only), which is the same query as the owner dashboard card's.
   const everything = useMoneyAtRisk({}, { enabled });
@@ -58,6 +64,12 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
     },
     [params, pathname, router],
   );
+
+  // #248
+  const setOrder = (next: "default" | "ai") => {
+    const qs = paramsWithOrder(params, next);
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
 
   const checkAgain = () => {
     refresh.mutate(
@@ -122,6 +134,8 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
           </Fact>
         </section>
         <KindTabs kinds={chips} baseCurrency={data.base_currency} selected={kinds} onToggle={(k) => setKinds(toggleKind(kinds, k))} onClear={() => setKinds([])} />
+        {/* #248 */}
+        {data.ai && aiGate.enabled && <OrderToggle order={order} ai={data.ai} onChange={setOrder} />}
         {data.items.length === 0 ? (
           filtered ? (
             <ListEmpty title={t("nothingKindTitle")} filtered={false} primary={{ label: t("nothingKindClear"), onClick: () => setKinds([]) }} />
@@ -131,7 +145,13 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
         ) : (
           <ul aria-label={t("listLabel")} aria-busy={q.isPlaceholderData} className="m-0 flex list-none flex-col gap-3 p-0">
             {data.items.map((line) => (
-              <RiskRow key={line.key} line={line} baseCurrency={data.base_currency} actions={renderActions?.(line)} />
+              <RiskRow
+                key={line.key}
+                line={line}
+                baseCurrency={data.base_currency}
+                actions={renderActions?.(line) ?? (canWrite ? <DraftNextStep line={line} /> : undefined)}
+                aside={data.ai && aiGate.enabled ? <AiSentence line={line} /> : undefined}
+              />
             ))}
           </ul>
         )}

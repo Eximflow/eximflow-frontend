@@ -360,6 +360,36 @@
     "notConverted": "Chưa quy đổi",
     "record": "Mở bản ghi",
     "truncated": "Đang hiển thị {shown} mục lớn nhất trong {count} mục",
-    "listLabel": "Các mục có rủi ro"
+    "listLabel": "Các mục có rủi ro",
+    "ai": {
+      "orderLabel": "Thứ tự",
+      "orderDefault": "Số tiền lớn nhất trước",
+      "orderAi": "Quan trọng nhất trước",
+      "rankedBy": "AI sắp xếp {when}",
+      "suggestedBy": "AI đề xuất",
+      "fromTemplate": "Soạn từ mẫu",
+      "draftNext": "Soạn bước tiếp theo",
+      "draftTitle": "Soạn bước tiếp theo",
+      "draftDescription": "EximFlow viết tin nhắn. Tin nhắn chờ trong Phê duyệt và sẽ không có gì được gửi cho đến khi có người phê duyệt.",
+      "recipient": "Người nhận",
+      "recipientPlaceholder": "Chọn người nhận",
+      "channel": "Kênh",
+      "channelEmail": "Email",
+      "channelWhatsapp": "WhatsApp",
+      "contact": "Liên hệ",
+      "contactAny": "Liên hệ đầu tiên của kênh này",
+      "note": "Ghi chú cho tin nhắn",
+      "noteCount": "{count} trên {max} ký tự",
+      "submit": "Soạn để phê duyệt",
+      "cancel": "Hủy",
+      "drafted": "Bản nháp đang chờ trong Phê duyệt",
+      "openApprovals": "Mở",
+      "noContact": "Đối tác này không có liên hệ {channel}",
+      "noContactAddress": "Liên hệ này không có địa chỉ {channel}",
+      "partyUnavailable": "Không thể dùng đối tác này cho bản nháp. Hãy chọn đối tác khác.",
+      "noLongerAtRisk": "Mục này không còn rủi ro",
+      "noPermission": "Bạn cần quyền chỉnh sửa hồ sơ tài chính để soạn bước tiếp theo.",
+      "failed": "Không thể tạo bản nháp. Hãy thử lại."
+    }
   }
 }
