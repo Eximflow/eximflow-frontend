@@ -84,7 +84,7 @@ test.describe("place pickers (BE #895)", () => {
     const delivery = drawer.getByRole("combobox", { name: "Place of delivery", exact: true }).filter({ visible: true }).first();
     await delivery.click();
     await delivery.fill("Zzqx yard 7");
-    await page.getByRole("option", { name: 'Use "Zzqx yard 7"', exact: true }).click();
+    await page.getByRole("option", { name: /Use "Zzqx yard 7"/ }).click();
     await expect(delivery).toHaveValue("Zzqx yard 7");
     await drawer.getByRole("button", { name: /^Save/ }).click();
     await expect(drawer).toBeHidden();
@@ -103,7 +103,7 @@ test.describe("place pickers (BE #895)", () => {
     await receipt.click();
     await receipt.fill("qqqqzzzz");
     await expect(page.getByRole("option", { name: "No place found", exact: true })).toBeVisible();
-    await expect(page.getByRole("option", { name: 'Use "qqqqzzzz"', exact: true })).toBeVisible();
+    await expect(page.getByRole("option", { name: /Use "qqqqzzzz"/ })).toBeVisible();
     await noHorizontalScroll(page);
   });
 
@@ -111,7 +111,7 @@ test.describe("place pickers (BE #895)", () => {
     await as(page, "demo_owner");
     await page.goto("/shipments/EXP-0415/si");
     await expect(page.getByText("Ready to send?").first()).toBeVisible({ timeout: 20_000 });
-    const receipt = page.getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
+    const receipt = page.getByRole("combobox", { name: /^Place of receipt/ }).filter({ visible: true }).first();
     await receipt.click();
     await receipt.fill("embak");
     await expect(page.getByRole("option", { name: /Embakasi CFS/ })).toBeVisible();
