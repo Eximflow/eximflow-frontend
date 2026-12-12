@@ -465,11 +465,10 @@
       "terms": {
         "flat": "固定{amount}",
         "percent": "匯款金額的{percent}%",
-        "join": "{first} + {second}",
+        "join": "{first}加{second}",
         "min": "最低{amount}",
         "max": "最高{amount}",
         "tax": "另加{percent}%稅",
-        "sep": "，",
         "none": "無費用"
       },
       "form": {

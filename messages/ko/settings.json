@@ -469,7 +469,6 @@
         "min": "최소 {amount}",
         "max": "최대 {amount}",
         "tax": "세금 {percent}% 별도",
-        "sep": ", ",
         "none": "수수료 없음"
       },
       "form": {

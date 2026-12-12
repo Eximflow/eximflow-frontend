@@ -469,7 +469,6 @@
         "min": "tối thiểu {amount}",
         "max": "tối đa {amount}",
         "tax": "cộng thuế {percent}%",
-        "sep": ", ",
         "none": "Không có phí"
       },
       "form": {

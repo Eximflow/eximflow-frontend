@@ -469,7 +469,6 @@
         "min": "mindestens {amount}",
         "max": "höchstens {amount}",
         "tax": "zuzüglich {percent} % Steuer",
-        "sep": ", ",
         "none": "Keine Gebühr"
       },
       "form": {

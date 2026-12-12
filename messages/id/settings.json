@@ -469,7 +469,6 @@
         "min": "minimal {amount}",
         "max": "maksimal {amount}",
         "tax": "ditambah pajak {percent}%",
-        "sep": ", ",
         "none": "Tanpa biaya"
       },
       "form": {
@@ -477,8 +476,8 @@
         "currency": "Mata uang",
         "flat": "Jumlah tetap",
         "percent": "Persen dari jumlah yang dikirim",
-        "min": "Minimum",
-        "max": "Maksimum",
+        "min": "Jumlah minimum",
+        "max": "Jumlah maksimum",
         "tax": "Persen pajak",
         "from": "Berlaku mulai",
         "notes": "Catatan",

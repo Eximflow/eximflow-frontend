@@ -469,7 +469,6 @@
         "min": "at least {amount}",
         "max": "at most {amount}",
         "tax": "plus {percent}% tax",
-        "sep": ", ",
         "none": "No charge"
       },
       "form": {

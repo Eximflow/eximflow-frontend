@@ -469,7 +469,6 @@
         "min": "sekurang-kurangnya {amount}",
         "max": "paling banyak {amount}",
         "tax": "campur cukai {percent}%",
-        "sep": ", ",
         "none": "Tiada caj"
       },
       "form": {
@@ -477,8 +476,8 @@
         "currency": "Mata wang",
         "flat": "Jumlah tetap",
         "percent": "Peratus daripada jumlah yang dikirim",
-        "min": "Minimum",
-        "max": "Maksimum",
+        "min": "Jumlah minimum",
+        "max": "Jumlah maksimum",
         "tax": "Peratus cukai",
         "from": "Berkuat kuasa mulai",
         "notes": "Nota",

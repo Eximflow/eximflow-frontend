@@ -469,7 +469,6 @@
         "min": "بحد أدنى {amount}",
         "max": "وبحد أقصى {amount}",
         "tax": "مع ضريبة {percent}%",
-        "sep": "، ",
         "none": "بلا رسوم"
       },
       "form": {

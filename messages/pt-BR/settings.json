@@ -469,7 +469,6 @@
         "min": "no mínimo {amount}",
         "max": "no máximo {amount}",
         "tax": "mais {percent}% de imposto",
-        "sep": ", ",
         "none": "Sem tarifa"
       },
       "form": {

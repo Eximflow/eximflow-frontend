@@ -465,11 +465,10 @@
       "terms": {
         "flat": "{amount} sabit",
         "percent": "gönderilen tutar üzerinden %{percent}",
-        "join": "{first} + {second}",
+        "join": "{first} artı {second}",
         "min": "en az {amount}",
         "max": "en çok {amount}",
         "tax": "artı %{percent} vergi",
-        "sep": ", ",
         "none": "Masraf yok"
       },
       "form": {

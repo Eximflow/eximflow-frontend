@@ -13,6 +13,7 @@ import { agreedCharge, groupTariffs, tariffBody, tariffInEffect, tariffIssues, t
 import { dayKey } from "@/lib/dates";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
+import { getLocaleContext } from "@/lib/locale-context";
 import { ReadOnlyNote, useHas, useSettingsT } from "../kit";
 
 /** One tariff as a sentence: "15.00 USD flat + 0.125% of the remitted sum, at least 10.00, at most 50.00, plus 18% tax". */
@@ -24,7 +25,7 @@ export function useTariffText() {
     const head = [p.flat ? t("bank.tariffs.terms.flat", { amount: money(p.flat, "code") }) : null, p.percent ? t("bank.tariffs.terms.percent", { percent: p.percent }) : null].filter((x): x is string => !!x);
     const first = head.length === 2 ? t("bank.tariffs.terms.join", { first: head[0], second: head[1] }) : (head[0] ?? null);
     const parts = [first, p.min ? t("bank.tariffs.terms.min", { amount: money(p.min, "none") }) : null, p.max ? t("bank.tariffs.terms.max", { amount: money(p.max, "none") }) : null, p.tax ? t("bank.tariffs.terms.tax", { percent: p.tax }) : null].filter((x): x is string => !!x);
-    return parts.length ? parts.join(t("bank.tariffs.terms.sep")) : t("bank.tariffs.terms.none");
+    return parts.length ? new Intl.ListFormat(getLocaleContext().uiLocale, { type: "unit", style: "long" }).format(parts) : t("bank.tariffs.terms.none");
   };
 }
 

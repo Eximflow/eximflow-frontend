@@ -465,11 +465,10 @@
       "terms": {
         "flat": "{amount}（定額）",
         "percent": "送金額の{percent}%",
-        "join": "{first} + {second}",
+        "join": "{first}に{second}を加算",
         "min": "最低{amount}",
         "max": "上限{amount}",
         "tax": "別途税{percent}%",
-        "sep": "、",
         "none": "手数料なし"
       },
       "form": {
