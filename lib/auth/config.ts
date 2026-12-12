@@ -23,6 +23,11 @@ export function isPublicPath(pathname: string): boolean {
   return PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
+/** Outside-people portal paths: no member session data (/me, the member event stream) is loaded or opened here (#440). */
+export function isPortalPath(pathname: string | null | undefined): boolean {
+  return pathname === "/portal" || (pathname ?? "").startsWith("/portal/");
+}
+
 /** A safe in-app return path from `?next=` (never another origin). */
 export function safeNext(next: string | null | undefined, fallback = "/"): string {
   if (!next || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return fallback;

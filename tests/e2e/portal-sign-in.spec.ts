@@ -84,4 +84,19 @@ test.describe("#95 portal sign-in", () => {
     await expect(page.getByRole("navigation")).toHaveCount(0);
     await noHorizontalScroll(page);
   });
+
+  test("#440 portal pages never request member /me or the member event stream", async ({ page }) => {
+    const member: string[] = [];
+    page.on("request", (r) => {
+      const { pathname } = new URL(r.url());
+      if (/\/me(\/|$)/.test(pathname) || /\/stream$/.test(pathname)) member.push(`${r.method()} ${pathname}`);
+    });
+    await as(page, { ef_portal_viewer: "buyer" });
+    await page.goto("/portal");
+    await expect(page.getByRole("navigation", { name: "Portal sections" })).toBeVisible();
+    await page.getByRole("link", { name: "Invoices" }).click();
+    await expect(page.getByRole("link", { name: "Invoices" })).toHaveAttribute("aria-current", "page");
+    await page.waitForTimeout(500);
+    expect(member).toEqual([]);
+  });
 });

@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isPortalPath } from "@/lib/auth/config";
 import { setTenantId } from "@/lib/auth/token";
 import { useSession } from "@/lib/auth/session-context";
 import { LOCALE_COOKIE, isLocale, matchLocale } from "@/lib/i18n/config";
@@ -18,12 +19,14 @@ import { readWeekStart } from "./preferences";
  */
 export function MeSync() {
   const { status } = useSession();
-  const me = useMe({ enabled: status === "signed-in" });
+  // Outside people on /portal are not members: the backend refuses member /me for them, so never ask (#440).
+  const onPortal = isPortalPath(usePathname());
+  const me = useMe({ enabled: status === "signed-in" && !onPortal });
   const locale = useLocale();
   const router = useRouter();
   const switched = useRef(false);
 
-  const data = me.data;
+  const data = onPortal ? undefined : me.data;
   useEffect(() => {
     if (!data) return;
     setTenantId(data.tenant.id);
