@@ -1285,9 +1285,7 @@
     "open": "Em aberto",
     "needBy": "Necessário até",
     "noShipDate": "Sem data de embarque",
-    "line": "Linha do pedido {n}",
     "rows": "Linhas de componentes",
-    "markReviewed": "Marcar como revisado",
-    "componentFor": "Componente de {sku}"
+    "markReviewed": "Marcar como revisado"
   }
 }
