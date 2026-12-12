@@ -409,7 +409,9 @@
     "reverseHint": "Its lots leave stock. Not possible once any of them is reserved or used.",
     "reason": "Reason",
     "reverseConfirm": "Reverse receipt",
-    "reversed": "{ref} reversed"
+    "reversed": "{ref} reversed",
+    "reversedBy": "Reversed {date} · {reason}",
+    "lots": "Lots"
   },
   "grn": {
     "title": "Receive goods",
@@ -436,7 +438,12 @@
     "nothingIncluded": "Tick at least one line to receive.",
     "post": "{count, plural, one {Post receipt (# line)} other {Post receipt (# lines)}}",
     "posted": "{ref} posted",
-    "postedHint": "The lots are waiting for QC."
+    "postedHint": "The lots are waiting for QC.",
+    "bin": "Bin or area",
+    "binHint": "Optional, e.g. Bay 4",
+    "lotAssigned": "Lot numbers are assigned when you post.",
+    "intro": "Accepted quantities become lots in stock; rejected ones never enter stock.",
+    "postedLots": "{count, plural, one {# lot is in stock.} other {# lots are in stock.}}"
   },
   "grnList": {
     "title": "Goods receipts",
@@ -448,7 +455,9 @@
     "lots": "Lots",
     "status": "Status",
     "emptyTitle": "No goods received yet",
-    "emptyBody": "Receive goods against an issued purchase order; accepted quantities become lots."
+    "emptyBody": "Receive goods against an issued purchase order; accepted quantities become lots.",
+    "place": "Place",
+    "searchRef": "Search receipt number or delivery reference"
   },
   "stock": {
     "title": "Stock",

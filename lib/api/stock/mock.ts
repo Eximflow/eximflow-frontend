@@ -2,32 +2,33 @@
  * Mock adapter for goods receipts, lots, allocations and inspections. Lots and stock rows have the backend's shapes
  * (`LotRead`, `LotDetail`, `StockRowRead`). Rules (API_PLAN §6 + ADR 0140): receipts only against issued, open
  * purchase orders, accepted + rejected = received, over-receipt beyond tolerance refused, accepted quantities become
- * lots on hold until QC; reversing needs a reason and untouched lots; only available (not on hold, unexpired) free
+ * available lots numbered LOT-yy-nnnn (a QC hold is a separate action); reversing needs a reason and untouched lots; only available (not on hold, unexpired) free
  * stock can be reserved; holding a reserved lot is refused; inspections set lots' status (the old QC verdict becomes
  * the lot status here, in the mock only). Available quantity is 0 for held, reversed and expired lots.
  */
 import { mockResponse } from "@/lib/api/core/mock";
-import { add, cmp, sub, sum, toPlain, tryDec } from "@/lib/api/products/decimal";
-import { checkVersion, conflict, fieldError, hasDependents, matchesQuery, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
+import { add, cmp, mul, sub, sum, toPlain, tryDec, type Dec } from "@/lib/api/products/decimal";
+import { checkVersion, conflict, fieldError, matchesQuery, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockProduct } from "@/lib/api/products/mock";
 import { partyById } from "@/lib/api/products/parties";
 import { mockPurchaseOrder, registerPurchaseOrderDependents } from "@/lib/api/purchasing/mock";
 import { SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing/fixtures";
 import { locationNames } from "./real";
-import { allocationIssue, checkReceiptLine, defaultLotNo, expiryState, qcChangeIssue, qcFromInspection, stockByProduct } from "./logic";
+import { allocationIssue, expiryState, OVER_RECEIPT_TOLERANCE_PCT, qcChangeIssue, qcFromInspection, stockByProduct } from "./logic";
 import { coaResultFixtures, deriveLot, inspectionFixtures, lotFixtures, lotStatusFromQc, movementLabel, receiptFixtures, ST, warehouseFixtures } from "./fixtures";
 import type { StockApi } from "./api";
-import type { CoaResult, GoodsReceipt, Inspection, Lot, LotCoa, LotDetail, LotMovement } from "./types";
+import type { CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptLine, Inspection, Lot, LotCoa, LotDetail, LotMovement } from "./types";
 
 const RECEIVABLE = new Set(["issued", "acknowledged", "in_production", "ready", "dispatched"]);
 
 let warehouses = warehouseFixtures();
-let receipts: GoodsReceipt[] = receiptFixtures();
+let receipts: GoodsReceiptDetail[] = receiptFixtures();
 let lots: LotDetail[] = lotFixtures();
 // TRANSITIONAL: removed by the QC-02 follow-up. CoA results and document by lot id (the backend keeps them on inspections).
 let coaByLot: Record<string, { results: CoaResult[]; coa_document_id: string | null }> = seedCoa();
 let inspections: Inspection[] = inspectionFixtures();
 let grnSeq = 100;
+let lotSeq = 100;
 let insSeq = 100;
 
 // TRANSITIONAL: removed by the QC-02 follow-up
@@ -42,6 +43,7 @@ export function resetStockMock(): void {
   coaByLot = seedCoa();
   inspections = inspectionFixtures();
   grnSeq = 100;
+  lotSeq = 100;
   insSeq = 100;
 }
 
@@ -86,6 +88,28 @@ function qcOf(l: Pick<LotDetail, "status">): "passed" | "on_hold" {
   return l.status === "available" ? "passed" : "on_hold";
 }
 
+function requireReceipt(id: string): GoodsReceiptDetail {
+  const r = receipts.find((x) => x.id === id);
+  if (!r) throw notFound("Goods receipt");
+  return r;
+}
+
+/** Request validation (the backend's 422 with `errors[]`): the shapes `GoodsReceiptCreate` allows. */
+function validateReceiptBody(body: GoodsReceiptCreate): void {
+  if (body.destination !== "container" && !body.location_id) throw fieldError("location_id", "A warehouse is required.", "value_error");
+  if (!body.lines.length) throw fieldError("lines", "List should have at least 1 item.", "too_short");
+  body.lines.forEach((l, i) => {
+    const q = (k: "received_qty" | "accepted_qty" | "rejected_qty") => tryDec(String(l[k] ?? "0"));
+    const received = q("received_qty");
+    const accepted = q("accepted_qty");
+    const rejected = q("rejected_qty");
+    if (!received || cmp(received, 0) <= 0) throw fieldError(["lines", i, "received_qty"], "Input should be greater than 0", "greater_than");
+    if (!accepted || cmp(accepted, 0) < 0) throw fieldError(["lines", i, "accepted_qty"], "Input should be greater than or equal to 0", "greater_than_equal");
+    if (!rejected || cmp(rejected, 0) < 0) throw fieldError(["lines", i, "rejected_qty"], "Input should be greater than or equal to 0", "greater_than_equal");
+    if (l.lot?.manufactured_on && l.lot.expires_on && l.lot.expires_on < l.lot.manufactured_on) throw fieldError(["lines", i, "lot", "expires_on"], "Manufactured date must not be after the expiry date.", "value_error");
+  });
+}
+
 export const mockStockApi: StockApi = {
   // MOCK: GET /warehouses not in openapi.json
   async warehouses() {
@@ -93,49 +117,66 @@ export const mockStockApi: StockApi = {
     return mockResponse(warehouses);
   },
 
-  // MOCK: GET /goods-receipts not in openapi.json
   async receipts(q = {}) {
     requirePermission("trade:read");
+    const statuses = q.status ?? null;
     const rows = receipts
       .filter((r) => !q.purchase_order_id || r.purchase_order_id === q.purchase_order_id)
-      .filter((r) => !q.warehouse_id || r.warehouse_id === q.warehouse_id)
-      .filter((r) => !q.status || r.status === q.status)
-      .sort((a, b) => b.received_on.localeCompare(a.received_on) || b.ref.localeCompare(a.ref));
+      .filter((r) => !q.supplier_id || r.supplier_id === q.supplier_id)
+      .filter((r) => !statuses?.length || statuses.includes(r.status))
+      // The backend's `q` matches the receipt number and the delivery reference only.
+      .filter((r) => matchesQuery(q.q, r.ref, r.delivery_reference))
+      .sort((a, b) => b.received_on.localeCompare(a.received_on) || b.ref.localeCompare(a.ref))
+      .map(({ lines, ...row }) => {
+        void lines;
+        return row;
+      });
     return mockResponse(pageOf(rows, q.cursor, q.limit));
   },
 
-  // MOCK: GET /goods-receipts/{id} not in openapi.json
   async receipt(id) {
     requirePermission("trade:read");
-    const r = receipts.find((x) => x.id === id);
-    if (!r) throw notFound("Goods receipt");
-    return mockResponse(r);
+    return mockResponse(requireReceipt(id));
   },
 
-  // MOCK: POST /goods-receipts not in openapi.json
+  // Check order of the backend's `GoodsReceiptService.create` (ADR 0139).
   async createReceipt(body) {
     requirePermission("trade:write");
+    validateReceiptBody(body);
     const po = mockPurchaseOrder(body.purchase_order_id);
-    if (!po) throw notFound("Purchase order");
-    if (po.archived_at || !RECEIVABLE.has(po.status)) throw conflict("po_not_receivable", "Goods can be received only against an issued, open purchase order.", { status: po.status });
-    const whName = warehouseName(body.warehouse_id);
-    if (!body.received_on || body.received_on > todayIso()) throw fieldError("received_on", "received_on_future", "received_on_future");
-    if (!body.lines.length) throw unprocessable("no_lines", "Add at least one line.");
-    const posted = receipts.filter((r) => r.purchase_order_id === po.id && r.status === "posted").flatMap((r) => r.lines);
-    const seen = new Set<string>();
+    if (!po || po.archived_at) throw unprocessable("po_not_found", "Choose an open purchase order in this workspace.");
+    if (!RECEIVABLE.has(po.status)) throw conflict("po_not_receivable", "Goods can be received only against an issued, open purchase order.", { status: po.status });
+    const receivedOn = body.received_on ?? todayIso();
+    if (receivedOn > todayIso()) throw unprocessable("future_date", "The received date can't be in the future.");
+    if (body.destination === "container") throw unprocessable("container_not_found", "Choose a live container.");
+    if (body.location_id && !warehouses.some((w) => w.id === body.location_id)) throw unprocessable("location_invalid", "Choose a live warehouse of this purchase order's company.", { location_id: body.location_id });
+    // Per line, in order; the first failing line stops the receipt.
     body.lines.forEach((l, i) => {
-      const pl = po.lines.find((x) => x.id === l.purchase_order_line_id);
-      if (!pl) throw fieldError(["lines", i, "purchase_order_line_id"], "po_line_unknown", "po_line_unknown");
-      if (seen.has(pl.id)) throw fieldError(["lines", i, "purchase_order_line_id"], "po_line_duplicate", "po_line_duplicate");
-      seen.add(pl.id);
-      const acceptedSoFar = toPlain(sum(posted.filter((x) => x.purchase_order_line_id === pl.id).map((x) => x.accepted_qty)));
-      const issues = checkReceiptLine(l, { ordered: pl.quantity, acceptedSoFar }, i);
-      if (issues.length) {
-        const first = issues[0];
-        if (first.code === "over_receipt") throw unprocessable("over_receipt", `Line ${i + 1}: more than ordered (${first.params?.ordered}); at most ${first.params?.left} more can be accepted.`, { line: i + 1, ...first.params });
-        throw fieldError(first.field!.split("."), first.code, first.code);
-      }
+      const n = i + 1;
+      const line = (code: string, detail: string) => unprocessable(code, `Line ${n}: ${detail}`, { line: n });
+      if (!po.lines.some((x) => x.id === l.purchase_order_line_id)) throw line("po_line_not_found", "this line is not on the purchase order.");
+      const received = tryDec(l.received_qty)!;
+      const accepted = tryDec(l.accepted_qty)!;
+      const rejected = tryDec(l.rejected_qty ?? "0")!;
+      if (cmp(received, add(accepted, rejected)) !== 0) throw line("quantities_dont_add_up", "received must equal accepted plus rejected.");
+      if (cmp(rejected, 0) > 0 && !l.rejection_reason?.trim()) throw line("rejection_reason", "say why the rejected goods were refused.");
+      if (cmp(accepted, 0) > 0 && l.lot?.expires_on && l.lot.expires_on < receivedOn) throw line("expired_on_receipt", `the goods expired on ${l.lot.expires_on}.`);
     });
+    // Accepted so far plus this receipt's accepted, summed per PO line, after every line passed (rejected goods are replaced).
+    const posted = receipts.filter((r) => r.purchase_order_id === po.id && r.status === "posted").flatMap((r) => r.lines);
+    const incoming = new Map<string, { total: Dec; n: number }>();
+    body.lines.forEach((l, i) => {
+      const prior = incoming.get(l.purchase_order_line_id);
+      const base = prior?.total ?? sum(posted.filter((x) => x.purchase_order_line_id === l.purchase_order_line_id).map((x) => x.po_accepted_qty));
+      incoming.set(l.purchase_order_line_id, { total: add(base, tryDec(l.accepted_qty)!), n: prior?.n ?? i + 1 });
+    });
+    for (const [lineId, { total, n }] of incoming) {
+      const pl = po.lines.find((x) => x.id === lineId)!;
+      const limit = mul(pl.quantity, add(1, mul(OVER_RECEIPT_TOLERANCE_PCT, "0.01")));
+      if (cmp(total, limit) > 0) {
+        throw conflict("over_receipt", `Line ${n}: ${toPlain(total)} ${pl.unit} would be accepted against ${toPlain(pl.quantity)} ordered (allowance ${OVER_RECEIPT_TOLERANCE_PCT}%).`, { line: n, received: toPlain(total), ordered: toPlain(pl.quantity), unit: pl.unit });
+      }
+    }
     grnSeq += 1;
     const ref = `GRN-26-${String(grnSeq).padStart(4, "0")}`;
     const now = nowIso();
@@ -145,17 +186,21 @@ export const mockStockApi: StockApi = {
     const lines = body.lines.map((l, i) => {
       const pl = po.lines.find((x) => x.id === l.purchase_order_line_id)!;
       const product = mockProduct(pl.product_id)!;
+      const received = toPlain(tryDec(l.received_qty)!);
       const accepted = toPlain(tryDec(l.accepted_qty)!);
+      const rejected = toPlain(tryDec(l.rejected_qty ?? "0")!);
       let lotIdValue: string | null = null;
-      const lotNo = l.lot_no?.trim() || defaultLotNo(ref, i + 1);
+      let lotRef: string | null = null;
       if (cmp(accepted, 0) > 0) {
+        lotSeq += 1;
+        lotRef = `LOT-26-${String(lotSeq).padStart(4, "0")}`;
         lotIdValue = newId(ST.lot);
         newLots.push(
           deriveLot(
             {
               id: lotIdValue,
-              ref: lotNo,
-              batch_number: l.batch_no ?? null,
+              ref: lotRef,
+              batch_number: l.lot?.batch_number ?? null,
               product_id: product.id,
               product_sku: product.sku,
               product_name: product.name,
@@ -164,22 +209,23 @@ export const mockStockApi: StockApi = {
               on_hand_qty: accepted,
               allocated_qty: "0",
               available_qty: "0",
-              manufactured_on: l.mfg_date ?? null,
-              expires_on: l.expiry_date ?? null,
+              manufactured_on: l.lot?.manufactured_on ?? null,
+              expires_on: l.lot?.expires_on ?? null,
               expiry_state: "no_expiry",
               expiry_state_label: "",
-              ...lotStatusFromQc("pending"),
+              status: "available",
+              hold_reason: null,
               status_label: "",
               supplier_id: po.supplier_id,
               supplier_name: supplier?.name ?? null,
               goods_receipt_id: receiptId,
               goods_receipt_ref: ref,
               purchase_order_line_id: pl.id,
-              location_id: body.warehouse_id,
-              location_label: null,
+              location_id: body.location_id ?? null,
+              location_label: body.location_label ?? null,
               container_id: null,
               destination: "warehouse",
-              origin_country: null,
+              origin_country: l.lot?.origin_country ?? null,
               source: "receipt",
               notes: null,
               costs_visible: true,
@@ -195,36 +241,45 @@ export const mockStockApi: StockApi = {
           ),
         );
       }
-      return {
+      const line: GoodsReceiptLine = {
         id: newId(ST.receiptLine),
+        line_no: i + 1,
         purchase_order_line_id: pl.id,
         product_id: product.id,
-        sku: product.sku,
+        product_sku: product.sku,
         product_name: product.name,
         unit: pl.unit,
-        received_qty: toPlain(tryDec(l.received_qty)!),
+        received_qty: received,
         accepted_qty: accepted,
-        rejected_qty: toPlain(tryDec(l.rejected_qty || "0")!),
-        rejection_reason: l.rejection_reason ?? null,
+        rejected_qty: rejected,
+        rejection_reason: l.rejection_reason?.trim() || null,
         lot_id: lotIdValue,
-        lot_no: lotIdValue ? lotNo : null,
-        batch_no: l.batch_no ?? null,
-        mfg_date: l.mfg_date ?? null,
-        expiry_date: l.expiry_date ?? null,
+        lot_ref: lotRef,
+        po_unit: pl.unit,
+        po_received_qty: received,
+        po_accepted_qty: accepted,
+        po_rejected_qty: rejected,
       };
+      return line;
     });
-    const r: GoodsReceipt = {
+    const r: GoodsReceiptDetail = {
       id: receiptId,
       ref,
       purchase_order_id: po.id,
       purchase_order_ref: po.ref,
       supplier_id: po.supplier_id,
-      supplier_name: supplier?.name ?? "",
-      warehouse_id: body.warehouse_id,
-      warehouse_name: whName,
-      received_on: body.received_on,
+      supplier_name: supplier?.name ?? null,
+      received_on: receivedOn,
       status: "posted",
+      destination: "warehouse",
+      location_id: body.location_id ?? null,
+      location_label: body.location_label ?? null,
+      container_id: null,
+      container_number: null,
+      delivery_reference: body.delivery_reference ?? null,
       reversal_reason: null,
+      reversed_at: null,
+      reversed_by: null,
       notes: body.notes ?? null,
       lines,
       version: 1,
@@ -236,34 +291,41 @@ export const mockStockApi: StockApi = {
     return mockResponse(r);
   },
 
-  // MOCK: PATCH /goods-receipts/{id} not in openapi.json
+  // 404, then reversed (409), then If-Match (428 / 412).
   async updateReceipt(id, body, version) {
     requirePermission("trade:write");
-    const r = receipts.find((x) => x.id === id);
-    if (!r) throw notFound("Goods receipt");
-    checkVersion(r.version, version);
+    if (!Object.values(body).some((v) => v !== undefined)) throw unprocessable("empty_update", "Say what changes.");
+    const r = requireReceipt(id);
     if (r.status === "reversed") throw conflict("receipt_reversed", "This receipt was reversed.");
-    if (body.received_on && body.received_on > todayIso()) throw fieldError("received_on", "received_on_future", "received_on_future");
-    const next = { ...r, notes: body.notes !== undefined ? body.notes : r.notes, received_on: body.received_on ?? r.received_on, version: r.version + 1, updated_at: nowIso() };
+    checkVersion(r.version, version);
+    const next: GoodsReceiptDetail = {
+      ...r,
+      notes: body.notes !== undefined ? body.notes : r.notes,
+      delivery_reference: body.delivery_reference !== undefined ? body.delivery_reference : r.delivery_reference,
+      location_label: body.location_label !== undefined ? body.location_label : r.location_label,
+      version: r.version + 1,
+      updated_at: nowIso(),
+    };
     receipts = receipts.map((x) => (x.id === id ? next : x));
     return mockResponse(next);
   },
 
-  // MOCK: POST /goods-receipts/{id}/reverse not in openapi.json
+  // 404, If-Match (checked when sent), already reversed, lots in use, then an approved bill that needs the goods.
   async reverseReceipt(id, reason, version) {
     requirePermission("trade:write");
-    const r = receipts.find((x) => x.id === id);
-    if (!r) throw notFound("Goods receipt");
-    checkVersion(r.version, version);
-    if (r.status === "reversed") throw conflict("receipt_reversed", "This receipt was reversed already.");
-    if (!reason.trim()) throw conflict("reason_required", "Give a reason for this change.");
+    if (!reason.trim()) throw fieldError("reason", "String should have at least 1 character", "string_too_short");
+    const r = requireReceipt(id);
+    checkVersion(r.version, version, false);
+    if (r.status === "reversed") throw conflict("already_reversed", "This receipt was reversed already.");
     const mine = lots.filter((l) => l.goods_receipt_id === id);
-    const used = mine.filter((l) => cmp(l.allocated_qty, 0) > 0 || cmp(l.on_hand_qty, l.received_qty) !== 0);
+    const used = mine.filter((l) => cmp(l.allocated_qty, 0) > 0 || cmp(l.on_hand_qty, l.received_qty) !== 0 || l.movements.some((m) => m.kind !== "receipt"));
     if (used.length) {
-      throw hasDependents("Stock from this receipt is already reserved or used.", [{ subject_type: "lot", label: "Lots in use", count: used.length, refs: used.map((l) => l.ref) }]);
+      const refs = used.map((l) => l.ref).slice(0, 5);
+      throw conflict("lots_in_use", `Stock from this receipt is already reserved or used: ${refs.join(", ")}.`, { refs });
     }
-    lots = lots.map((l) => (l.goods_receipt_id === id ? deriveLot({ ...l, on_hand_qty: "0", status: "reversed", hold_reason: null, movements: [...l.movements, movement("receipt_reversal", `-${l.on_hand_qty}`, "0", l.unit, r.ref, reason, id)], version: l.version + 1, updated_at: nowIso() }, todayIso()) : l));
-    const next: GoodsReceipt = { ...r, status: "reversed", reversal_reason: reason, version: r.version + 1, updated_at: nowIso() };
+    const now = nowIso();
+    lots = lots.map((l) => (l.goods_receipt_id === id ? deriveLot({ ...l, on_hand_qty: "0", status: "reversed", hold_reason: null, movements: [...l.movements, movement("receipt_reversal", `-${l.on_hand_qty}`, "0", l.unit, r.ref, reason.trim(), id)], version: l.version + 1, updated_at: now }, todayIso()) : l));
+    const next: GoodsReceiptDetail = { ...r, status: "reversed", reversal_reason: reason.trim(), reversed_at: now, reversed_by: null, version: r.version + 1, updated_at: now };
     receipts = receipts.map((x) => (x.id === id ? next : x));
     return mockResponse(next);
   },

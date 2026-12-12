@@ -121,43 +121,50 @@ describe("stock logic", () => {
 });
 
 describe("stock mock: receipts", () => {
-  it("posts a receipt against an issued order; accepted goods become a lot pending QC", async () => {
+  it("posts a receipt against an issued order; accepted goods become an available lot", async () => {
     const r = await api.createReceipt({
       purchase_order_id: poId(2),
-      warehouse_id: whId(2),
+      destination: "warehouse",
+      location_id: whId(2),
       received_on: new Date().toISOString().slice(0, 10),
-      lines: [{ purchase_order_line_id: poLine(2), received_qty: "7000", accepted_qty: "6950", rejected_qty: "50", rejection_reason: "Torn bags", batch_no: "KSG/26/131" }],
+      lines: [{ purchase_order_line_id: poLine(2), received_qty: "7000", accepted_qty: "6950", rejected_qty: "50", rejection_reason: "Torn bags", lot: { batch_number: "KSG/26/131" } }],
     });
     expect(r).toMatchObject({ status: "posted", purchase_order_ref: "PO-26-0032", supplier_name: "Kerala Spice Growers Co-op" });
-    expect(r.lines[0]).toMatchObject({ accepted_qty: "6950", lot_no: `${r.ref}/1` });
+    expect(r.lines[0]).toMatchObject({ accepted_qty: "6950", lot_ref: expect.stringMatching(/^LOT-/) });
     const lot = await api.lot(r.lines[0].lot_id!);
-    expect(lot).toMatchObject({ status: "on_hold", on_hand_qty: "6950", available_qty: "0", goods_receipt_ref: r.ref });
-    expect((await err(api.allocate(lot.id, { subject_type: "sales_order", subject_id: SALES_ORDERS[0].id, quantity: "1" }))).code).toBe("lot_on_hold");
+    expect(lot).toMatchObject({ status: "available", source: "receipt", on_hand_qty: "6950", available_qty: "6950", goods_receipt_ref: r.ref });
   });
 
   it("refuses drafts, over-receipts and mismatched quantities", async () => {
-    const base = { warehouse_id: whId(1), received_on: "2026-11-01" };
+    const base = { destination: "warehouse", location_id: whId(1), received_on: "2026-11-01" } as const;
     expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(1), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }))).code).toBe("po_not_receivable");
     // PO-26-0033 white poplin: 8,000 ordered, 4,900 accepted already; 5% tolerance allows 3,500 more.
     expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "3600", accepted_qty: "3600", rejected_qty: "0" }] }))).code).toBe("over_receipt");
-    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "10", accepted_qty: "9", rejected_qty: "0" }] }))).fieldErrors).toEqual({ "lines.0.accepted_qty": "qty_mismatch" });
-    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }))).fieldErrors).toEqual({ "lines.0.purchase_order_line_id": "po_line_unknown" });
+    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "10", accepted_qty: "9", rejected_qty: "0" }] }))).code).toBe("quantities_dont_add_up");
+    const mismatch = await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(4), received_qty: "10", accepted_qty: "9", rejected_qty: "0" }] }));
+    expect(mismatch.problem.details?.line).toBe(1);
+    expect((await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }))).code).toBe("po_line_not_found");
+    const unknown = await err(api.createReceipt({ ...base, purchase_order_id: poId(3), lines: [{ purchase_order_line_id: poLine(1), received_qty: "1", accepted_qty: "1", rejected_qty: "0" }] }));
+    expect(unknown.problem.details?.line).toBe(1);
   });
 
   it("reverses an untouched receipt; a used one is blocked", async () => {
     const used = await api.receipt(grnId(1));
-    expect((await err(api.reverseReceipt(used.id, "Wrong PO", used.version))).kind).toBe("has_dependents");
+    const blocked = await err(api.reverseReceipt(used.id, "Wrong PO", used.version));
+    expect(blocked.code).toBe("lots_in_use");
+    expect(blocked.problem.details?.refs).toContain("CRD-2611-A");
     const fresh = await api.receipt(grnId(2));
-    expect((await err(api.reverseReceipt(fresh.id, " ", fresh.version))).code).toBe("reason_required");
+    expect((await err(api.reverseReceipt(fresh.id, " ", fresh.version))).fieldErrors).toHaveProperty("reason");
     const rev = await api.reverseReceipt(fresh.id, "Booked to the wrong warehouse", fresh.version);
     expect(rev.status).toBe("reversed");
+    expect(rev.reversed_at).not.toBeNull();
     expect((await api.lot(lotId(6))).on_hand_qty).toBe("0");
   });
 
   it("lists the receipts of a purchase order once it's issued", async () => {
     const po = await mockPurchasingApi.get(poId(1));
     await mockPurchasingApi.transition(po.id, { to: "issued" }, po.version);
-    await api.createReceipt({ purchase_order_id: po.id, warehouse_id: whId(1), received_on: "2026-11-01", lines: [{ purchase_order_line_id: poLine(1), received_qty: "100", accepted_qty: "100", rejected_qty: "0" }] });
+    await api.createReceipt({ purchase_order_id: po.id, destination: "warehouse", location_id: whId(1), received_on: "2026-11-01", lines: [{ purchase_order_line_id: poLine(1), received_qty: "100", accepted_qty: "100", rejected_qty: "0" }] });
     const list = await api.receipts({ purchase_order_id: po.id });
     expect(list.items).toHaveLength(1);
   });
