@@ -160,22 +160,23 @@ function CommissionCell({ row }: { row: CommissionAccrual }) {
   const { canRead } = useMoneyAccess();
   const reason = reversalReason(row);
   const note = reason === "credit_note" ? reversingNote(row, canRead) : null;
+  const noteLabel = note ? t("commissions.reversal.credit_note_ref", { number: note.number }) : null;
   return (
     <span className="flex flex-col items-end gap-0.5">
       <Amount amount={row.amount} currency={row.currency} visible={row.costs_visible} />
       {reason &&
         (note ? (
-          <span className="text-[12px] text-ink-4">
+          <span className="text-[12px] text-ink-3">
             {note.href ? (
               <Link href={note.href} className="text-action hover:underline relative max-md:after:absolute max-md:after:-inset-x-1 max-md:after:top-1/2 max-md:after:h-11 max-md:after:-translate-y-1/2 max-md:after:content-[''] pointer-coarse:after:absolute pointer-coarse:after:-inset-x-1 pointer-coarse:after:top-1/2 pointer-coarse:after:h-11 pointer-coarse:after:-translate-y-1/2 pointer-coarse:after:content-['']">
-                {t("commissions.reversal.credit_note_ref", { number: note.number })}
+                {noteLabel}
               </Link>
             ) : (
-              t("commissions.reversal.credit_note_ref", { number: note.number })
+              noteLabel
             )}
           </span>
         ) : (
-          <span className="text-[12px] text-ink-4">{t(`commissions.reversal.${reason}`, { invoice: row.invoice_number ?? "" })}</span>
+          <span className="text-[12px] text-ink-3">{t(`commissions.reversal.${reason}`, { invoice: row.invoice_number ?? "" })}</span>
         ))}
     </span>
   );
