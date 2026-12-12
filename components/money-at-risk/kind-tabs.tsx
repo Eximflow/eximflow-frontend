@@ -25,7 +25,11 @@ export function KindTabs({ kinds, baseCurrency, selected, onToggle, onClear }: {
               <span>{k.label}</span>
               <span className="mono tabular text-[12px] text-ink-4">{k.count}</span>
             </span>
-            <MoneyFigureText figure={k.total} baseCurrency={baseCurrency} className="text-[12.5px]" />
+            {k.in_grand_total ? (
+              <MoneyFigureText figure={k.total} baseCurrency={baseCurrency} className="text-[12.5px]" />
+            ) : (
+              <span data-counted-above="" className="text-[12.5px] text-ink-3">{t("alreadyCounted")}</span>
+            )}
           </button>
         );
       })}

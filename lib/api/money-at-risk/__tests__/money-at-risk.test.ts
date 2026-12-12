@@ -3,7 +3,7 @@ import { setApiMode } from "@/lib/api/core/config";
 import { setMockActor } from "@/lib/api/setup/mock-kit";
 import { ownerDashboardFixture } from "@/lib/api/owner-dashboard/fixtures";
 import { setTokenSource } from "@/lib/auth/token";
-import { moneyAtRiskApi, MONEY_AT_RISK_KINDS, dueState, kindsFromParams, paramsWithKinds, toggleKind } from "..";
+import { moneyAtRiskApi, MONEY_AT_RISK_KINDS, countdownHref, dueState, grandTotalCount, inGrandTotal, kindsFromParams, paramsWithKinds, toggleKind } from "..";
 import { moneyAtRiskBlockFixture, moneyAtRiskFixture } from "../fixtures";
 import { moneyAtRiskKeys } from "../keys";
 import { resetMoneyAtRiskMock } from "../mock";
@@ -76,19 +76,21 @@ describe("money at risk: mock", () => {
     const fromHttp = await moneyAtRiskApi.list();
     expect(fromHttp).toEqual(fromMock);
 
-    // All nine kinds, in the server's order, each with an item; the items are in the server's order (base amount, largest first).
+    // All ten kinds, in the server's order, each with an item; the items are in the server's order (base amount, largest first).
     expect(fromMock.kinds.map((k) => k.kind)).toEqual([...MONEY_AT_RISK_KINDS]);
-    expect(new Set(fromMock.items.map((i) => i.kind)).size).toBe(9);
+    expect(new Set(fromMock.items.map((i) => i.kind)).size).toBe(10);
     const bases = fromMock.items.map((i) => (i.base_amount === null ? -1 : Number(i.base_amount)));
     expect(bases).toEqual([...bases].sort((a, b) => b - a));
     // INR base, INR and USD items, one AED item with no rate (base null, listed in missing_rates).
     expect(fromMock.base_currency).toBe("INR");
-    expect(new Set(fromMock.items.map((i) => i.currency))).toEqual(new Set(["INR", "USD", "AED"]));
-    expect(fromMock.items.filter((i) => i.base_amount === null).map((i) => i.currency)).toEqual(["AED"]);
-    expect(fromMock.missing_rates).toEqual(["AED"]);
+    expect(new Set(fromMock.items.map((i) => i.currency))).toEqual(new Set(["INR", "USD", "AED", "EUR"]));
+    expect(fromMock.items.filter((i) => i.base_amount === null).map((i) => i.currency)).toEqual(["EUR", "AED"]);
+    expect(fromMock.missing_rates).toEqual(["AED", "EUR"]); // every line counts here, caution lines too (the server's top-level missing_rates)
+    // No-base lines: the original amount, largest first (EUR 6,500 before AED 3,400), like the backend's order_key.
+    expect(fromMock.items.filter((i) => i.base_amount === null).map((i) => Number(i.amount))).toEqual([6500, 3400]);
     expect(fromMock.total.base).toBeNull();
     // Per-currency totals are the sum of that currency's items, never mixed.
-    const usd = fromMock.items.filter((i) => i.currency === "USD").reduce((s, i) => s + Number(i.amount), 0);
+    const usd = fromMock.items.filter((i) => i.currency === "USD" && i.kind !== "proceeds_caution_risk").reduce((s, i) => s + Number(i.amount), 0); // BE #998: the caution kind is not in the grand total
     expect(Number(fromMock.total.amounts.find((a) => a.currency === "USD")!.amount)).toBeCloseTo(usd);
     // Days left agree with the due date (workspace days).
     for (const i of fromMock.items) if (i.due_on) expect(Math.round((Date.parse(i.due_on) - Date.parse(fromMock.as_of)) / 86_400_000)).toBe(i.days_left);
@@ -138,6 +140,39 @@ describe("money at risk: mock", () => {
     expect(b.recovered).not.toBeNull();
     expect(ownerDashboardFixture("month", false).money_at_risk).toBeNull();
     expect(ownerDashboardFixture("month", true).money_at_risk).toEqual(b);
+  });
+});
+
+describe("money at risk: the caution kind (BE #998, #1058)", () => {
+  it("seeds one caution line per currency, keys ending in :<CURRENCY>, and keeps it out of the grand total", () => {
+    const d = moneyAtRiskFixture();
+    const caution = d.items.filter((i) => i.kind === "proceeds_caution_risk");
+    expect(caution.map((i) => i.key.split(":").at(-1)).sort()).toEqual(["EUR", "USD"]);
+    expect(new Set(caution.map((i) => i.suggested_action.code))).toEqual(new Set(["chase_buyer_before_limit"]));
+    expect(caution[0].subject.href).toBe(countdownHref(caution[0].subject.id));
+    // Kind totals: in_grand_total false only for the caution kind, which still has its own total and count.
+    expect(d.kinds.filter((k) => !k.in_grand_total).map((k) => k.kind)).toEqual(["proceeds_caution_risk"]);
+    const k = d.kinds.find((x) => x.kind === "proceeds_caution_risk")!;
+    expect(k.count).toBe(2);
+    expect(k.total.amounts.map((a) => a.currency).sort()).toEqual(["EUR", "USD"]);
+    // The grand total is what it was without those lines; the dashboard block count too.
+    expect(d.total.amounts.find((a) => a.currency === "USD")!.amount).toBe("52400.0000");
+    expect(d.total.amounts.some((a) => a.currency === "EUR")).toBe(false);
+    expect(moneyAtRiskBlockFixture().count).toBe(9);
+    expect(grandTotalCount(d.kinds)).toBe(9);
+    expect([...inGrandTotal(d.kinds)]).not.toContain("proceeds_caution_risk");
+  });
+
+  it("filtering by the caution kind leaves a grand total of nothing; the kind is in the server's order, last", async () => {
+    setMockActor({ role: "finance" });
+    const d = await moneyAtRiskApi.list({ kinds: ["proceeds_caution_risk"] });
+    expect(d.items).toHaveLength(2);
+    expect(d.missing_rates).toEqual(["EUR"]);
+    expect(d.total.missing_rates).toEqual([]);
+    expect(d.items.every((i) => i.subject.id === "00000000-0000-4000-8061-000000000003" && i.subject.ref === "4410560")).toBe(true);
+    expect(d.total.amounts).toEqual([]);
+    expect(MONEY_AT_RISK_KINDS.at(-1)).toBe("proceeds_caution_risk");
+    expect(countdownHref("abc")).toBe("/payments/realisation/countdown?declaration_id=abc");
   });
 });
 

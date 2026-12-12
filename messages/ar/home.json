@@ -378,6 +378,8 @@
     "firstFlagged": "أُشير إليه أول مرة في {date}",
     "next": "الخطوة التالية: {action}",
     "notConverted": "غير محوَّل",
+    "alreadyCounted": "محتسب أعلاه بالفعل",
+    "openCountdown": "فتح العدّ التنازلي",
     "record": "فتح السجل",
     "truncated": "عرض أكبر {shown} عنصرًا من أصل {count}",
     "listLabel": "عناصر معرّضة للخطر",
