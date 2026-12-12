@@ -30,13 +30,10 @@ export function useCreditNoteDraft(paymentId: string | null, onOpenMatching: () 
   const invoice = useInvoice(open?.invoiceId);
   const errorText = useErrorText();
   // The invoice could not be read: say so, report the draft as not used and let the drawer be modal again.
-  const invoiceError = invoice.error;
+  const failed = !!open && !!invoice.error;
   useEffect(() => {
-    if (!invoiceError || !open) return;
-    outcome.discarded();
-    setOpen(null);
-    setNotice({ text: errorText(invoiceError), tone: "block" });
-  }, [invoiceError, open, outcome, errorText]);
+    if (failed) outcome.discarded();
+  }, [failed, outcome]);
   const draft = useFormDraft({
     kind: "credit_note",
     subject: { type: "payment", id: paymentId ?? "" },
@@ -76,21 +73,21 @@ export function useCreditNoteDraft(paymentId: string | null, onOpenMatching: () 
     setOpen(null);
   };
   return {
-    active: draft.active || !!open,
-    button: !(canWrite && draft.available && paymentId) && !notice ? null : (
+    active: draft.active || (!!open && !failed),
+    button: !(canWrite && draft.available && paymentId) && !notice && !failed ? null : (
       <div className="flex flex-col gap-2">
         {canWrite && draft.available && paymentId && (
           <Button variant="ai" className="max-md:min-h-11 max-md:w-full md:self-start" onClick={draft.open} loading={draft.pending || (!!open && invoice.isLoading)}>
             {t("receipt.draft.button")}
           </Button>
         )}
-        {notice && <Callout tone={notice.tone}>{notice.text}</Callout>}
+        {failed ? <Callout tone="block">{errorText(invoice.error)}</Callout> : notice && <Callout tone={notice.tone}>{notice.text}</Callout>}
       </div>
     ),
     element: (
       <>
         {draft.element}
-        {open && invoice.data && <NoteDialog invoice={invoice.data} kind="credit" open prefill={open.prefill} onClose={leave} onSaved={(body) => { outcome.saved(body); setOpen(null); }} />}
+        {open && !failed && invoice.data && <NoteDialog invoice={invoice.data} kind="credit" open prefill={open.prefill} onClose={leave} onSaved={(body) => { outcome.saved(body); setOpen(null); }} />}
       </>
     ),
   };
