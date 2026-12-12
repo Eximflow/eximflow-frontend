@@ -65,6 +65,7 @@
       "useField": "Guna {label} yang dicadangkan",
       "busy": "Penyediaan draf sibuk buat masa ini. Cuba lagi dalam beberapa minit.",
       "unverifiedNote": "Dibaca daripada imej yang diimbas dan tidak dijumpai dalam teks dokumen. Semak dengan sumber sebelum anda menggunakannya.",
+      "fromSourceNote": "Jumlah yang dibaca daripada sumber. Semak sebelum anda menyimpan.",
       "missing": {
         "unsupported_fact": "Ditinggalkan: ia menyebut angka atau pautan yang tiada dalam sumber",
         "invalid_value": "Dijumpai, tetapi bukan nilai yang sah",

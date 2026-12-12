@@ -65,6 +65,7 @@
       "useField": "Önerilen {label} alanını kullan",
       "busy": "Taslak hazırlama şu anda meşgul. Birkaç dakika sonra yeniden deneyin.",
       "unverifiedNote": "Taranmış bir görüntüden okundu ve belgenin metninde bulunamadı. Kullanmadan önce kaynakla karşılaştırın.",
+      "fromSourceNote": "Kaynaktan okunan bir tutar. Kaydetmeden önce kontrol edin.",
       "missing": {
         "unsupported_fact": "Atlandı: kaynakta olmayan bir rakamdan ya da bağlantıdan söz ediyordu",
         "invalid_value": "Bulundu, ama geçerli bir değer değil",

@@ -65,6 +65,7 @@
       "useField": "採用建議的{label}",
       "busy": "目前擬稿服務繁忙。請於數分鐘後再試。",
       "unverifiedNote": "此內容由掃描圖像讀取，並未在文件文字中找到。使用前請與原始資料核對。",
+      "fromSourceNote": "從原始資料讀取的金額。儲存前請核對。",
       "missing": {
         "unsupported_fact": "已略去：內容提及的數字或連結不見於來源",
         "invalid_value": "已找到，但並非有效的數值",

@@ -65,6 +65,7 @@
       "useField": "Usar el valor sugerido de {label}",
       "busy": "La redacción está ocupada ahora mismo. Inténtalo de nuevo en unos minutos.",
       "unverifiedNote": "Leído de una imagen escaneada y no encontrado en el texto del documento. Compruébalo con la fuente antes de usarlo.",
+      "fromSourceNote": "Un importe leído de la fuente. Compruébalo antes de guardar.",
       "missing": {
         "unsupported_fact": "Omitido: mencionaba una cifra o un enlace que no está en la fuente",
         "invalid_value": "Encontrado, pero no es un valor válido",

@@ -65,6 +65,7 @@
       "useField": "Gunakan {label} yang disarankan",
       "busy": "Penyusunan sedang sibuk. Coba lagi dalam beberapa menit.",
       "unverifiedNote": "Dibaca dari gambar hasil pindai dan tidak ditemukan dalam teks dokumen. Periksa terhadap sumbernya sebelum digunakan.",
+      "fromSourceNote": "Jumlah yang dibaca dari sumber. Periksa sebelum Anda menyimpan.",
       "missing": {
         "unsupported_fact": "Dilewati: menyebutkan angka atau tautan yang tidak ada di sumber",
         "invalid_value": "Ditemukan, tetapi bukan nilai yang valid",

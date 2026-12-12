@@ -65,6 +65,7 @@
       "useField": "Dùng {label} được gợi ý",
       "busy": "AI đang bận soạn. Thử lại sau vài phút.",
       "unverifiedNote": "Đọc từ ảnh quét và không thấy trong nội dung tài liệu. Hãy đối chiếu với nguồn trước khi dùng.",
+      "fromSourceNote": "Số tiền được đọc từ nguồn. Hãy kiểm tra trước khi lưu.",
       "missing": {
         "unsupported_fact": "Đã bỏ qua: có con số hoặc liên kết không có trong nguồn",
         "invalid_value": "Có nhưng không phải giá trị hợp lệ",

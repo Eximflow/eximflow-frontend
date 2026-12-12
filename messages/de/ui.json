@@ -65,6 +65,7 @@
       "useField": "Den vorgeschlagenen Wert {label} übernehmen",
       "busy": "Das Entwerfen ist gerade ausgelastet. Versuchen Sie es in einigen Minuten erneut.",
       "unverifiedNote": "Aus einem gescannten Bild gelesen und im Dokumenttext nicht gefunden. Prüfen Sie den Wert anhand der Quelle, bevor Sie ihn verwenden.",
+      "fromSourceNote": "Ein aus der Quelle gelesener Betrag. Prüfen Sie ihn, bevor Sie speichern.",
       "missing": {
         "unsupported_fact": "Weggelassen: Es nannte eine Zahl oder einen Link, der in der Quelle nicht vorkommt",
         "invalid_value": "Gefunden, aber kein gültiger Wert",
