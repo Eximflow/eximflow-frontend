@@ -13,6 +13,7 @@ import { useTaxReturnCheck } from "@/lib/api/tax-returns/hooks";
 import { countRows, IGST_REFUND, monthText, ourIgst, periodFromUrl, returnIgst, rowDeclarationDate, rowDeclarationNumber, rowInvoiceNumber, rowKey, shiftMonth, STATUS_TONE } from "@/lib/api/tax-returns/logic";
 import { Drawer, Figure, IncentiveTabs, StatusPill, TableMoney, useFittedColumns, useHomePack, useMoneyAccess, useProceedsT, useSetParams, useWorkspaceDay } from "../shared";
 import { RowDetail, UploadCard } from "./igst-check-parts";
+import { RefundAccountBanner } from "./refund-account-banner"; // #366
 
 type Row = TaxReturnCheckRow & { key: string };
 
@@ -129,6 +130,9 @@ function Check() {
         }
       >
         <div className="flex flex-col gap-4 px-4 py-4 md:px-6">
+          {/* #366 */}
+          <RefundAccountBanner />
+          {/* end #366 */}
           <UploadCard period={period} monthLabel={month} check={check} loading={q.isLoading} canWrite={canWrite} onOtherMonth={setMonth} />
           {q.error ? (
             <ErrorPanel error={q.error} onRetry={() => q.refetch()} />

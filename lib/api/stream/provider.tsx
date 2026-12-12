@@ -1,10 +1,11 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { useToast } from "@/components/ui/toast";
 import { apiUrl, getApiMode } from "@/lib/api/core/config";
+import { isPortalPath } from "@/lib/auth/config";
 import { useSession } from "@/lib/auth/session-context";
 import { emitUnauthenticated, getAccessToken, tenantHeaders } from "@/lib/auth/token";
 import { useT } from "@/lib/i18n/provider";
@@ -48,6 +49,8 @@ export function StreamProvider({ children }: { children: ReactNode }) {
   const toast = useToast();
   const t = useT("common");
   const router = useRouter();
+  // No member event stream for outside people on /portal (#440).
+  const onPortal = isPortalPath(usePathname());
   const [state, setState] = useState<StreamState>("idle");
   const tRef = useRef(t);
   const toastRef = useRef(toast);
@@ -67,7 +70,7 @@ export function StreamProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    if (status !== "signed-in") return;
+    if (status !== "signed-in" || onPortal) return;
     const handle = (e: StreamEvent) => {
       for (const key of keysForEvent(e)) void qc.invalidateQueries({ queryKey: key });
       for (const a of attentionForEvent(e)) {
@@ -111,7 +114,7 @@ export function StreamProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("offline", offline);
       conn.close();
     };
-  }, [status, qc, router]);
+  }, [status, onPortal, qc, router]);
 
   return <StreamContext.Provider value={{ state, subscribe: (fn) => (listeners.add(fn), () => listeners.delete(fn)) }}>{children}</StreamContext.Provider>;
 }

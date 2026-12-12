@@ -26,11 +26,12 @@ export function useTaxReturnUploads(period: string, includeSuperseded = false, o
   });
 }
 
-/** Upload a GSTR-1; the match and the uploads of every month are read again after it. */
+/** Upload a GSTR-1; the match, the uploads of every month and the incentive claims are read again after it. */
 export function useUploadTaxReturn() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (file: Blob & { name?: string }) => taxReturnsApi.upload(file, GSTR1_KIND),
-    onSuccess: () => qc.invalidateQueries({ queryKey: taxReturnKeys.all }),
+    // #366: a new return re-evaluates the claims on the server (tax_return_mismatch / tax_return_missing), so read them again too.
+    onSuccess: () => Promise.all([qc.invalidateQueries({ queryKey: taxReturnKeys.all }), qc.invalidateQueries({ queryKey: ["incentives"] })]),
   });
 }

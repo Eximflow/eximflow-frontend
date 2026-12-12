@@ -443,6 +443,86 @@
     },
     "errors": {
       "bankParty": "Escolha um parceiro com a função Banco."
+    },
+    "refund": {
+      "action": "Definir status do reembolso",
+      "actionFor": "Definir o status do reembolso de {name}",
+      "title": "Status do reembolso de {name}",
+      "status": "Situação",
+      "option": {
+        "none": "Não configurada",
+        "registered": "Registrada",
+        "validated": "Validada",
+        "not_validated": "Não validada"
+      },
+      "chip": {
+        "none": "Não configurada para {label}",
+        "registered": "Registrada, não conferida",
+        "validated": "Validada",
+        "not_validated": "Não validada"
+      },
+      "checkedOn": "Conferida em",
+      "note": "Observação",
+      "noteHint": "Até 500 caracteres.",
+      "whereToCheck": "Onde conferir:",
+      "sources": "Fontes",
+      "unverified": "Ainda não confirmado por um especialista",
+      "save": "Salvar status",
+      "saved": "Status do reembolso de {name} salvo",
+      "changed": "Esta conta foi alterada. Recarregue e tente de novo.",
+      "recheck": "Os dados de {name} mudaram. Confira o status do reembolso de novo."
+    },
+    "tariffs": {
+      "open": "Tarifas bancárias acordadas",
+      "openFor": "Tarifas bancárias acordadas de {name}",
+      "title": "{label}: tarifas bancárias acordadas",
+      "intro": "O que o banco acordou descontar de uma remessa recebida nesta conta. «Dinheiro em risco» compara com isso as tarifas de cada recebimento.",
+      "empty": "Ainda não há tarifas acordadas. Adicione a tabela de tarifas do seu banco para que cobranças excessivas apareçam em «Dinheiro em risco».",
+      "readOnly": "O financeiro e o proprietário alteram as tarifas acordadas. Você pode vê-las aqui.",
+      "archivedAccount": "Esta conta bancária está arquivada, então as tarifas dela não podem ser alteradas.",
+      "add": "Adicionar tarifa",
+      "archive": "Arquivar",
+      "archiveFor": "Arquivar a tarifa em {currency} desde {date}",
+      "archiveTitle": "Arquivar esta tarifa?",
+      "archiveBody": "«Dinheiro em risco» passará a usar a anterior.",
+      "archiveConfirm": "Arquivar tarifa",
+      "archived": "Tarifa arquivada",
+      "added": "Tarifa adicionada",
+      "from": "A partir de {date}",
+      "inEffect": "Em vigor",
+      "starts": "Começa em {date}",
+      "terms": {
+        "flat": "{amount} fixos",
+        "percent": "{percent}% do valor remetido",
+        "join": "{first} + {second}",
+        "min": "no mínimo {amount}",
+        "max": "no máximo {amount}",
+        "tax": "mais {percent}% de imposto",
+        "none": "Sem tarifa"
+      },
+      "form": {
+        "title": "Adicionar uma tarifa",
+        "currency": "Moeda",
+        "flat": "Valor fixo",
+        "percent": "Percentual do valor remetido",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "tax": "Percentual de imposto",
+        "from": "Em vigor a partir de",
+        "notes": "Observações",
+        "example": "Em uma remessa de {amount}, o banco pode reter {fee}."
+      },
+      "issue": {
+        "required": "Este campo é obrigatório.",
+        "number": "Informe um número.",
+        "negative": "Informe 0 ou mais.",
+        "decimals": "Use no máximo 4 casas decimais.",
+        "percent_range": "Informe um percentual de 0 a 100.",
+        "tax_decimals": "Use no máximo 2 casas decimais.",
+        "min_above_max": "O mínimo não pode ser maior que o máximo.",
+        "start_after": "Comece depois de {date}, a última tarifa em {currency}.",
+        "notes_long": "Use no máximo 500 caracteres."
+      }
     }
   },
   "roleNames": {

@@ -319,7 +319,8 @@
       "declaration": "来自出口报关单 {ref}",
       "person": "手动输入",
       "replaceHint": "输入金额将替换报关单上的金额（{amount}）；报关单之后的变更不会更新该金额。"
-    }
+    },
+    "fixIt": "去处理"
   },
   "scrip": {
     "title": "凭证",
@@ -669,5 +670,11 @@
     },
     "unavailable": "此记录已不可用。",
     "seeBankChase": "查看银行跟进"
+  },
+  "refundBanner": {
+    "open": "打开银行账户",
+    "warn": "没有为 IGST 退税验证过的银行账户。海关只会把退税款付到已在 ICEGATE 验证的账户。",
+    "blockTitle": "您的退税银行账户未通过验证",
+    "blockBody": "海关无法把 IGST 退税款付到该账户。查看位置：{where}"
   }
 }

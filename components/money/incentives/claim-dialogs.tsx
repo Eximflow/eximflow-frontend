@@ -10,6 +10,7 @@ import { useShipmentRefs } from "@/lib/api/payments";
 import { packTerm } from "@/lib/packs";
 import { formatMoney } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
+import { BlockerFixLink } from "./blocker-fix"; // #366
 import { Dialog, StatusPill, useHomePack, useMoneyT, useProceedsT, useWorkspaceDay } from "../shared";
 
 /** Where a claimed amount came from: copied from the recorded shipping bill, or typed by a person. Nothing for no amount. */
@@ -99,7 +100,9 @@ export function UpdateClaimDialog({ claim: c, readOnly, onClose }: { claim: Ince
           <Callout tone="block" title={t("incentive.blockersTitle", { count: c.blockers.length })}>
             <ul className="m-0 flex list-disc flex-col gap-1 ps-4">
               {c.blockers.map((b) => (
-                <li key={b.code}>{b.message}</li>
+                <li key={b.code}>
+                  {b.message} <BlockerFixLink claim={c} blocker={b} />
+                </li>
               ))}
             </ul>
             {c.amendment_approval_id ? (

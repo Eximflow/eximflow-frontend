@@ -319,7 +319,8 @@
       "declaration": "Dari shipping bill {ref}",
       "person": "Diketik",
       "replaceHint": "Mengetik jumlah akan menggantikan jumlah dari shipping bill ({amount}); perubahan shipping bill berikutnya tidak akan memperbaruinya."
-    }
+    },
+    "fixIt": "Perbaiki"
   },
   "scrip": {
     "title": "Scrip",
@@ -669,5 +670,11 @@
     },
     "unavailable": "Data ini tidak tersedia lagi.",
     "seeBankChase": "Lihat tindak lanjut ke bank"
+  },
+  "refundBanner": {
+    "open": "Buka rekening bank",
+    "warn": "Tidak ada rekening bank yang tervalidasi untuk pengembalian IGST. Bea cukai hanya membayar pengembalian ke rekening yang tervalidasi di ICEGATE.",
+    "blockTitle": "Rekening pengembalian Anda belum tervalidasi",
+    "blockBody": "Bea cukai tidak dapat membayar pengembalian IGST ke rekening ini. Tempat memeriksa: {where}"
   }
 }

@@ -1,6 +1,6 @@
 /**
- * HTTP adapter for stock. Lot and stock reads (GET /stock, /lots, /lots/{id}) use the typed client and return the
- * backend's schema types as they are. Receipt writes, lot writes and inspections are still MOCK (not wired to the
+ * HTTP adapter for stock. Goods receipts and lot and stock reads (GET /stock, /lots, /lots/{id}) use the typed client and return the
+ * backend's schema types as they are. Lot writes and inspections are still MOCK (not wired to the
  * contract yet): the paths the plan names, with the same conventions (cursor pages, If-Match, Idempotency-Key).
  */
 import { etagFor } from "@/lib/api/core/etag";
@@ -8,8 +8,8 @@ import { request } from "@/lib/api/core/http";
 import { api } from "@/lib/api/core/typed";
 import { ApiError } from "@/lib/api/core/errors";
 import type { StockApi } from "./api";
-import { locationNames, type LocationNames, receiptFromApi, warehouseFromApi, type RealLocation, type RealReceipt } from "./real";
-import type { GoodsReceipt, Inspection, LotCoa, LotDetail, Page } from "./types";
+import { locationNames, type LocationNames, warehouseFromApi, type RealLocation } from "./real";
+import type { Inspection, LotCoa, LotDetail } from "./types";
 
 const enc = encodeURIComponent;
 
@@ -47,19 +47,13 @@ const names = (): Promise<LocationNames> => {
 export const httpStockApi: StockApi = {
   // Warehouses are locations of kind warehouse; the same lookup names the rows' warehouses.
   warehouses: loadWarehouses,
-  // The list rows have no lines or warehouse filter; the backend filters by purchase order, status and cursor.
   receipts: (query = {}, signal) =>
-    request<Page<RealReceipt>>("/goods-receipts", { query: { purchase_order_id: query.purchase_order_id, status: query.status, cursor: query.cursor, limit: query.limit }, signal }).then(async (p) => {
-      const n = await names();
-      return { ...p, items: p.items.map((r) => receiptFromApi(r, n)) };
-    }),
-  receipt: (id, signal) => Promise.all([request<RealReceipt>(`/goods-receipts/${enc(id)}`, { signal }), names()]).then(([r, n]) => receiptFromApi(r, n)),
-  // MOCK: POST /goods-receipts not in openapi.json
-  createReceipt: (body, opts) => request<GoodsReceipt>("/goods-receipts", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /goods-receipts/{id} not in openapi.json
-  updateReceipt: (id, body, version) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}`, { method: "PATCH", body, ifMatch: etagFor(version) }),
-  // MOCK: POST /goods-receipts/{id}/reverse not in openapi.json
-  reverseReceipt: (id, reason, version) => request<GoodsReceipt>(`/goods-receipts/${enc(id)}/reverse`, { method: "POST", body: { reason }, ifMatch: etagFor(version), idempotencyKey: false }),
+    api.get("/goods-receipts", { query: { purchase_order_id: query.purchase_order_id, supplier_id: query.supplier_id, status: query.status, q: query.q, cursor: query.cursor, limit: query.limit }, signal }),
+  receipt: (goods_receipt_id, signal) => api.get("/goods-receipts/{goods_receipt_id}", { path: { goods_receipt_id }, signal }),
+  createReceipt: (body, opts) => api.post("/goods-receipts", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
+  updateReceipt: (goods_receipt_id, body, version) => api.patch("/goods-receipts/{goods_receipt_id}", { path: { goods_receipt_id }, body, ifMatch: etagFor(version) }),
+  reverseReceipt: (goods_receipt_id, reason, version) =>
+    api.post("/goods-receipts/{goods_receipt_id}/reverse", { path: { goods_receipt_id }, body: { reason }, ifMatch: etagFor(version), idempotencyKey: false }),
   locationNames: () => names(),
   stock: (query = {}, signal) =>
     api.get("/stock", {
