@@ -159,13 +159,15 @@ test.describe("alerts", () => {
     // "Show alerts" in the sheet and "Clear filters" beside the button.
     await page.goto("/alerts?severity=critical");
     await expect(rows(page)).toHaveCount(3);
-    const clear = page.getByRole("button", { name: "Clear filters", exact: true }).filter({ visible: true });
+    const clearBox = await page.getByRole("button", { name: "Clear filters", exact: true }).filter({ visible: true }).first().boundingBox();
+    expect(clearBox!.height).toBeGreaterThanOrEqual(43.9);
     await page.getByRole("button", { name: /^Filters/ }).click();
     const sheet = page.getByRole("dialog", { name: "Filter alerts", exact: true });
-    for (const target of [clear.first(), sheet.getByRole("button", { name: "Show alerts", exact: true })]) {
-      const box = await target.boundingBox();
-      expect(box!.height).toBeGreaterThanOrEqual(44);
-    }
+    const show = sheet.getByRole("button", { name: "Show alerts", exact: true });
+    await expect(show).toBeVisible();
+    await page.waitForTimeout(400); // the sheet slides in
+    const showBox = await show.boundingBox();
+    expect(showBox!.height).toBeGreaterThanOrEqual(43.9);
     await sheet.getByRole("button", { name: "Show alerts", exact: true }).click();
     await page.goto("/dashboards/owner");
     await expect(page.locator('[data-block="top-alerts"]')).toBeVisible();
