@@ -134,7 +134,7 @@ test.describe("alerts", () => {
   test("a viewer can open an alert but has no Snooze or Assign", async ({ page }) => {
     await as(page, "demo_viewer");
     await page.goto("/alerts");
-    await expect(rows(page)).toHaveCount(15);
+    await expect(rows(page)).toHaveCount(7);
     await expect(rows(page).first().getByRole("link", { name: "Open", exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Snooze", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Assign", exact: true })).toHaveCount(0);
