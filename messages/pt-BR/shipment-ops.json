@@ -704,7 +704,6 @@
     "titleFor": "Romaneio de embarque · {ref}"
   },
   "ai": {
-    "readConfirmation": "Preencher a partir da confirmação",
     "readContainer": "Ler a ordem de liberação",
     "readTicket": "Ler o ticket da balança",
     "readBlDraft": "Ler o rascunho do BL",

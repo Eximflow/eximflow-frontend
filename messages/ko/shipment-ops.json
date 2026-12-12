@@ -704,7 +704,6 @@
     "titleFor": "포장명세서 · {ref}"
   },
   "ai": {
-    "readConfirmation": "확인서에서 채우기",
     "readContainer": "출고 지시서 읽기",
     "readTicket": "계량표 읽기",
     "readBlDraft": "BL 초안 읽기",

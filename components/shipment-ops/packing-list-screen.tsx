@@ -200,7 +200,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const write = useOpsWrite(facts);
   const ui = useUiT();
   const outcome = useDraftOutcome(packingOutcomeNormaliser);
-  const [draftedRows, setDraftedRows] = useState(0);
+  const [draftedIds, setDraftedIds] = useState<string[]>([]);
   const [draftedMarks, setDraftedMarks] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
@@ -234,6 +234,8 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const contents = useMemo(() => (containers.data ?? []).flatMap((c) => c.contents ?? []), [containers.data]);
 
   const rows = useMemo(() => draft?.rows ?? [], [draft]);
+  // The drafted rows still in the grid: deleting one lowers the count.
+  const draftedRows = useMemo(() => rows.filter((r) => draftedIds.includes(r.id)).length, [rows, draftedIds]);
   const writeRows = useMemo(() => rows.filter((r) => !isBlank(r)).map(toWriteFromRow), [rows]);
   const assessment = useMemo(() => assessPacking(writeRows, lines, contents, { net_kg: draft?.net || null, gross_kg: draft?.gross || null, volume_m3: draft?.volume || null }, numbers), [writeRows, lines, contents, draft?.net, draft?.gross, draft?.volume, numbers]);
   const checks: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
@@ -270,7 +272,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }));
         if (!r) return false;
         outcome.saved({ ...body, ...extra });
-        setDraftedRows(0);
+        setDraftedIds([]);
         setDraftedMarks(null);
         setServerRows({});
         setDirty(false);
@@ -525,11 +527,12 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                         apply={(picked) => {
                           const r = applyPackingDraft(picked, writeRows, new Set(lines.map((l) => l.id)));
                           const patch: Partial<Draft> = {};
-                          if (r.rows.length) patch.rows = [...rows.filter((x) => !isBlank(x)), ...r.rows.map(toRow)];
+                          const added = r.rows.map(toRow);
+                          if (added.length) patch.rows = [...rows.filter((x) => !isBlank(x)), ...added];
                           if (r.shippingMarks !== null) patch.marks = r.shippingMarks;
                           if (!r.applied.length) return [];
                           update(patch);
-                          setDraftedRows((c) => c + r.rows.length);
+                          setDraftedIds((ids) => [...ids, ...added.map((x) => x.id)]);
                           if (r.shippingMarks !== null) setDraftedMarks(r.shippingMarks);
                           return r.applied;
                         }}

@@ -704,7 +704,6 @@
     "titleFor": "ใบบรรจุหีบห่อ · {ref}"
   },
   "ai": {
-    "readConfirmation": "กรอกจากใบยืนยัน",
     "readContainer": "อ่านใบสั่งปล่อยตู้",
     "readTicket": "อ่านใบชั่งน้ำหนัก",
     "readBlDraft": "อ่านฉบับร่าง B/L",

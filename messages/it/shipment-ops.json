@@ -704,7 +704,6 @@
     "titleFor": "Packing list · {ref}"
   },
   "ai": {
-    "readConfirmation": "Compila dalla conferma",
     "readContainer": "Leggi l'ordine di rilascio",
     "readTicket": "Leggi il biglietto della pesa",
     "readBlDraft": "Leggi la bozza B/L",

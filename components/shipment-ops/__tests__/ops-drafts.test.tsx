@@ -306,8 +306,7 @@ describe("phone and mock", () => {
     expect(d.fields.map((x) => x.path).join(",")).not.toMatch(/total/);
     expect(d.fields.find((x) => x.path === "packages.0.shipment_line_id")?.value).toBe(facts().lines[0].id);
     expect(d.missing).toContainEqual(expect.objectContaining({ path: "packages.1.shipment_line_id", reason: "no_shipment_line" }));
-    // A booking draft needs its shipment.
-    await expect(callOp("create_ai_draft", { body: { kind: "shipment_booking", source: { text: "x" }, current: {} } })).rejects.toMatchObject({ code: "draft_subject_required" });
+    // An unknown shipment is a 404 (the backend does not require a subject, so there is no 422 for a missing one).
     await expect(callOp("create_ai_draft", { body: { kind: "shipment_booking", subject: { type: "shipment", id: "00000000-0000-4000-8000-000000000000" }, source: { text: "x" }, current: {} } })).rejects.toMatchObject({ status: 404 });
 
     // The button is in the drawer's header row: 44 px high on a phone.
@@ -332,8 +331,9 @@ describe("ops draft adapters", () => {
 
   it("booking: UTC date-times go in as they are; text, IMO and free days are cleaned; carrier and forwarder are never applied", () => {
     const r = applyBookingDraft([f("booking_number", " 4471209 "), f("vessel_imo", "IMO 9 395 044"), f("si_cutoff", "2026-12-12T06:30:00Z"), f("etd", "not a date"), f("free_days_origin", "7"), f("free_days_destination", "999"), f("carrier_id", "c1"), f("forwarder_id", "f1")]);
-    expect(r.patch).toEqual({ booking_number: "4471209", vessel_imo: "9395044", si_cutoff: "2026-12-12T06:30:00Z", free_days_origin: 7 });
-    expect(r.applied.map((x) => x.path)).toEqual(["booking_number", "vessel_imo", "si_cutoff", "free_days_origin"]);
+    expect(r.patch).toEqual({ booking_number: "4471209", vessel_imo: "9395044", si_cutoff: "2026-12-12T06:30:00Z", free_days_origin: 7, free_days_destination: 999 });
+    // A count past the drawer's limit is applied as drafted: the form's own check shows the error.
+    expect(r.applied.map((x) => x.path)).toEqual(["booking_number", "vessel_imo", "si_cutoff", "free_days_origin", "free_days_destination"]);
   });
 
   it("booking: current has the filled drafted fields only; cut-offs compare as instants; marks drop once edited", () => {
@@ -362,9 +362,9 @@ describe("ops draft adapters", () => {
     expect(r.applied.find((x) => x.path === "packages.0.package_from")?.value).toBe("11");
   });
 
-  it("packing: at most 50 rows; current is the shipping marks only; the outcome finds a row by its first package number", () => {
+  it("packing: at most 33 rows; current is the shipping marks only; the outcome finds a row by its first package number", () => {
     const many = Array.from({ length: 60 }, (_, i) => f(`packages.${i}.package_type`, "BOX"));
-    expect(applyPackingDraft(many, [], new Set()).rows).toHaveLength(50);
+    expect(applyPackingDraft(many, [], new Set()).rows).toHaveLength(33);
     expect(packingDraftCurrent("  ")).toEqual({});
     expect(packingDraftCurrent("M1")).toEqual({ shipping_marks: "M1" });
     const saved = { packages: [{ package_from: 1, package_type: "CTN" }, { package_from: 11, package_type: "BOX" }] };

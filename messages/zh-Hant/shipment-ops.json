@@ -704,7 +704,6 @@
     "titleFor": "裝箱單 · {ref}"
   },
   "ai": {
-    "readConfirmation": "從確認書填入",
     "readContainer": "讀取放櫃指示",
     "readTicket": "讀取地磅單",
     "readBlDraft": "讀取提單草稿",

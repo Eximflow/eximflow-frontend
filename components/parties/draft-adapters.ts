@@ -92,6 +92,15 @@ export function ruleDraftCurrent(values: Record<string, string | boolean | null 
 }
 
 const WHOLE: Record<string, number> = { originals: 20, copies: 50, lead_time_days: 365 };
+const TEXT_MAX = 1000;
+
+/** Rows the form can't take as drafted: text longer than its field, a count past its limit. They are applied as they are (never cut or dropped) and the form's own check shows the error. */
+export function ruleDraftOverLimit(f: Pick<DraftField, "path" | "value">): { kind: "text" | "count"; max: number } | null {
+  const value = f.value.trim();
+  if ((f.path === "wording" || f.path === "labelling" || f.path === "notes") && value.length > TEXT_MAX) return { kind: "text", max: TEXT_MAX };
+  if (f.path in WHOLE && /^\d+$/.test(value) && Number(value) > WHOLE[f.path]) return { kind: "count", max: WHOLE[f.path] };
+  return null;
+}
 
 /** The rule form takes the drafted values as they are, when each is one the form can hold. Returns the fields used. */
 export function applyDocumentRequirementDraft(form: FormState, fields: readonly DraftField[]): DraftField[] {
@@ -105,12 +114,12 @@ export function applyDocumentRequirementDraft(form: FormState, fields: readonly 
       if (!(code in DOCUMENT_TYPES)) continue;
       next[f.path] = code;
     } else if (f.path in WHOLE) {
-      if (!/^\d+$/.test(value) || Number(value) > WHOLE[f.path]) continue;
+      if (!/^\d+$/.test(value)) continue;
       next[f.path] = String(Number(value));
     } else if (f.path === "legalisation") {
       if (!(LEGALISATIONS as readonly string[]).includes(value)) continue;
       next[f.path] = value;
-    } else if (f.path === "wording" || f.path === "labelling" || f.path === "notes") next[f.path] = value.slice(0, 1000);
+    } else if (f.path === "wording" || f.path === "labelling" || f.path === "notes") next[f.path] = value;
     else continue;
     applied.push(f);
   }

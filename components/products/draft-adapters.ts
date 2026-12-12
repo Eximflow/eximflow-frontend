@@ -81,11 +81,13 @@ export interface DgDraftValues {
 /** The most subsidiary risks a product takes. */
 export const DG_MAX_RISKS = 3;
 
-/** Every filled DG input, in the write-body shape (never `marine_pollutant`). */
+/**
+ * Every filled DG input, in the write-body shape (never `marine_pollutant`, never the subsidiary risks: both the backend and
+ * `skipFilled` treat `subsidiary_risks.N` as filled by position, which would drop a drafted risk the form doesn't have yet).
+ */
 export function dgDraftCurrent(f: DgDraftValues): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const k of ["un_number", "proper_shipping_name", "imdg_class", "packing_group", "flash_point_c", "ems"] as const) if (f[k].trim()) out[k] = f[k].trim();
-  if (f.subsidiary_risks.length) out.subsidiary_risks = f.subsidiary_risks;
   return out;
 }
 

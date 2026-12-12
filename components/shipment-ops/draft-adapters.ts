@@ -37,7 +37,8 @@ export function applyBookingDraft(fields: readonly DraftField[]): { patch: Booki
       patch[f.path] = value;
     } else if ((BOOKING_DAYS as readonly string[]).includes(f.path)) {
       const n = Number(value);
-      if (!Number.isInteger(n) || n < 0 || n > 365) continue;
+      // A count past the drawer's limit is applied as it is: the form's own check shows the error.
+      if (!Number.isInteger(n) || n < 0) continue;
       patch[f.path] = n;
     } else continue;
     applied.push(f);
@@ -67,8 +68,8 @@ export function stillSuggestedBooking(applied: readonly DraftField[], v: Booking
 const ROW_TEXT = ["package_type", "marks", "batch", "quantity_unit", "weight_unit", "dimension_unit"] as const;
 const ROW_NUMBER = ["quantity_per_package", "net_weight_per_package", "gross_weight_per_package", "length", "width", "height"] as const;
 const DECIMAL = /^\d+(\.\d+)?$/;
-/** The most rows the backend drafts (and the packing list takes in one draft). */
-export const PACKING_DRAFT_ROWS = 50;
+/** The most rows the backend drafts in one go (`MAX_PACKING_ROWS` in app/ai/drafts/kinds.py). */
+export const PACKING_DRAFT_ROWS = 33;
 
 /** What the packing editor holds that the draft may fill: only the shipping marks. Rows are only ever added, so they are never sent as `current`. */
 export function packingDraftCurrent(shippingMarks: string): Record<string, unknown> {

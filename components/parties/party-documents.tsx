@@ -3,11 +3,11 @@
 // PTY-03f Document requirements — what this customer needs on every shipment (or only when…), by stage, and who
 // provides it. Every change re-plans the customer's open shipments. PTY-08 Document rule.
 import { useMemo, useState } from "react";
-import { AiMark, FormDraftButton } from "@/components/ai";
+import { AiMark, FormDraftButton, LOW_CONFIDENCE } from "@/components/ai";
 import type { DraftField } from "@/lib/api/ai-drafts";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { DraftMarksSync, withMarks, type DraftMarks } from "@/components/settings/draft-marks";
-import { applyDocumentRequirementDraft, ruleDraftCurrent, ruleDraftedValue } from "./draft-adapters";
+import { applyDocumentRequirementDraft, ruleDraftCurrent, ruleDraftedValue, ruleDraftOverLimit } from "./draft-adapters";
 import { Button, DropdownMenu, EmptyState, IconButton, MultiSelect, Skeleton, Switch, countryName, useToast } from "@/components/ui";
 import { IconMore, IconPlus } from "@/components/ui/icons";
 import { ErrorPanel, type FieldSpec, type FormValues } from "@/components/patterns";
@@ -324,6 +324,14 @@ export function RuleDrawer({ party, rule, live, open, onClose }: { party: PartyD
                   outcome={outcome}
                   size="sm"
                   className="max-md:min-h-11 max-md:w-full"
+                  prepare={(d) => ({
+                    ...d,
+                    // Text longer than its field and counts past their limit are not ticked for you: the note says why, and the form's own check shows the error if you use them.
+                    fields: d.fields.map((f) => {
+                      const over = ruleDraftOverLimit(f);
+                      return over ? { ...f, confidence: Math.min(f.confidence, LOW_CONFIDENCE - 0.01), reasoning: t(over.kind === "text" ? "documentRules.draftTooLong" : "documentRules.draftOverLimit", { max: over.max }) } : f;
+                    }),
+                  })}
                   current={() => ruleDraftCurrent(form.values, String(initial.document_type_code ?? ""))}
                   apply={(picked) => {
                     const applied = applyDocumentRequirementDraft(form, picked);

@@ -704,7 +704,6 @@
     "titleFor": "Packing list · {ref}"
   },
   "ai": {
-    "readConfirmation": "Fill from confirmation",
     "readContainer": "Read release order",
     "readTicket": "Read weighbridge ticket",
     "readBlDraft": "Read BL draft",

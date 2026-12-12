@@ -704,7 +704,6 @@
     "titleFor": "Phiếu đóng gói · {ref}"
   },
   "ai": {
-    "readConfirmation": "Điền từ xác nhận",
     "readContainer": "Đọc lệnh giao container",
     "readTicket": "Đọc phiếu cân",
     "readBlDraft": "Đọc bản nháp B/L",

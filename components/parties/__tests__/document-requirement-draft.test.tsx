@@ -16,7 +16,7 @@ import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { partiesApi, resetPartiesMock, type DocumentRequirement, type PartyDetail } from "@/lib/api/parties";
 import { PARTY_IDS } from "@/lib/api/parties/mock/fixtures";
-import { applyDocumentRequirementDraft, ruleDraftCurrent, ruleDraftedValue } from "../draft-adapters";
+import { applyDocumentRequirementDraft, ruleDraftCurrent, ruleDraftedValue, ruleDraftOverLimit } from "../draft-adapters";
 import { RuleDrawer } from "../party-documents";
 
 beforeEach(() => {
@@ -191,6 +191,31 @@ describe("buyer document requirement draft", () => {
     expect(o.kept).toEqual(expect.arrayContaining(["document_type_code", "legalisation"]));
   });
 
+  it("text longer than its field and counts past their limit are not ticked, and are never cut or dropped", async () => {
+    const long = "W".repeat(1100);
+    defineMockOp("create_ai_draft", () =>
+      mockResponse({
+        draft_id: "99999999-9999-4999-8999-999999999997",
+        kind: "party_document_requirements",
+        fields: [field("wording", "Wording", long), field("copies", "Copies", "99"), field("originals", "Originals", "3")],
+        missing: [],
+        run: { id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaac", model: "m", prompt_version: "party_document_requirements@1" },
+      } as never),
+    );
+    await renderDrawer();
+    await draftFromText();
+    await screen.findByRole("button", { name: /^Use \d+ fields?$/ });
+    expect(screen.getByRole("checkbox", { name: "Use the suggested Wording" })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Use the suggested Copies" })).not.toBeChecked();
+    expect(screen.getByRole("checkbox", { name: "Use the suggested Originals" })).toBeChecked();
+    // Ticked on purpose, they are applied as drafted: the form's own check says what is wrong.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Use the suggested Wording" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Use the suggested Copies" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Use \d+ fields?$/ }));
+    await waitFor(() => expect(screen.getByRole("textbox", { name: /^Wording/ })).toHaveValue(long));
+    expect(screen.getByRole("textbox", { name: /^Copies/ })).toHaveValue("99");
+  });
+
   it("the mock lists the kind, needs a party and never offers level, stage or provider", async () => {
     const kinds = (await callOp("list_ai_draft_kinds", {})) as { kind: string; fields: { path: string }[] }[];
     const k = kinds.find((x) => x.kind === "party_document_requirements")!;
@@ -198,7 +223,8 @@ describe("buyer document requirement draft", () => {
     const d = (await callOp("create_ai_draft", { body: { kind: "party_document_requirements", subject: { type: "party", id: PARTY_IDS.savannah }, source: { text: "3 originals" }, current: { copies: "1" } } })) as { fields: { path: string }[] };
     expect(d.fields.map((x) => x.path)).not.toContain("copies");
     expect(d.fields.map((x) => x.path)).toContain("legalisation");
-    await expect(callOp("create_ai_draft", { body: { kind: "party_document_requirements", source: { text: "x" }, current: {} } })).rejects.toMatchObject({ code: "draft_subject_required" });
+    // An unknown party is a 404, as in the backend.
+    await expect(callOp("create_ai_draft", { body: { kind: "party_document_requirements", subject: { type: "party", id: "00000000-0000-4000-8000-000000000000" }, source: { text: "x" }, current: {} } })).rejects.toMatchObject({ status: 404 });
   });
 });
 
@@ -211,11 +237,21 @@ describe("document requirement adapters", () => {
 
   it("takes the values the form can hold and leaves level, stage and provider alone", () => {
     const form = fakeForm({ level: "mandatory", needed_by_stage: "docs", provider: "seller" });
-    const applied = applyDocumentRequirementDraft(form, [f("document_type_code", "coo"), f("originals", "3"), f("copies", "99"), f("legalisation", "chamber"), f("lead_time_days", "5"), f("wording", "Goods are of Indian origin"), f("level", "conditional"), f("provider", "buyer")]);
+    const applied = applyDocumentRequirementDraft(form, [f("document_type_code", "coo"), f("originals", "3"), f("copies", "x9"), f("legalisation", "chamber"), f("lead_time_days", "5"), f("wording", "Goods are of Indian origin"), f("level", "conditional"), f("provider", "buyer")]);
     expect(applied.map((x) => x.path)).toEqual(["document_type_code", "originals", "lead_time_days", "wording"]);
     expect(form.values).toEqual({ level: "mandatory", needed_by_stage: "docs", provider: "seller", document_type_code: "COO", originals: "3", lead_time_days: "5", wording: "Goods are of Indian origin" });
     expect(applyDocumentRequirementDraft(fakeForm({}), [f("document_type_code", "ZZZ")])).toEqual([]);
     expect(applyDocumentRequirementDraft(fakeForm({}), [f("legalisation", "chamber_of_commerce")])).toHaveLength(1);
+  });
+
+  it("flags what the form can't take as drafted without changing it", () => {
+    expect(ruleDraftOverLimit(f("wording", "x".repeat(1001)))).toEqual({ kind: "text", max: 1000 });
+    expect(ruleDraftOverLimit(f("wording", "x".repeat(1000)))).toBeNull();
+    expect(ruleDraftOverLimit(f("copies", "51"))).toEqual({ kind: "count", max: 50 });
+    expect(ruleDraftOverLimit(f("originals", "20"))).toBeNull();
+    const form = fakeForm({});
+    applyDocumentRequirementDraft(form, [f("notes", "n".repeat(1500)), f("lead_time_days", "400")]);
+    expect(form.values).toEqual({ notes: "n".repeat(1500), lead_time_days: "400" });
   });
 
   it("current skips the starting document choice and blank values", () => {

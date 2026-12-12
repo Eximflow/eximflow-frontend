@@ -292,6 +292,8 @@
     "actionsFor": "{name} 的操作",
     "showArchived": "顯示已封存",
     "fromFact": "來自已學習的資料",
+    "draftTooLong": "超過欄位允許的長度（{max} 個字元），因此未勾選。儲存前請縮短。",
+    "draftOverLimit": "超過 {max} 的上限，因此未勾選。儲存前請核對。",
     "hasRule": "已有規則",
     "emptyTitle": "未有文件規則",
     "emptyBody": "新增此客戶所需的文件，例如經認證的產地證明，或發票上的指定字句。",

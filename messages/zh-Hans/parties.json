@@ -292,6 +292,8 @@
     "actionsFor": "{name} 的操作",
     "showArchived": "显示已归档",
     "fromFact": "来自已学习的事实",
+    "draftTooLong": "超过字段允许的长度（{max} 个字符），因此未勾选。保存前请缩短。",
+    "draftOverLimit": "超过 {max} 的上限，因此未勾选。保存前请核对。",
     "hasRule": "已有规则",
     "emptyTitle": "暂无单证规则",
     "emptyBody": "添加此客户需要的内容，例如经认证的原产地证书，或发票上的指定措辞。",

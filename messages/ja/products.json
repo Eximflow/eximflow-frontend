@@ -461,7 +461,6 @@
     "addTitle": "危険物の詳細",
     "editTitle": "危険物の詳細を編集",
     "formHint": "安全データシートの第14項と同じ内容を入力してください。",
-    "readSds": "SDSから読み取る",
     "psn": "正式輸送名",
     "pickClass": "クラスを選択",
     "pgNone": "なし",

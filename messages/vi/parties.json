@@ -292,6 +292,8 @@
     "actionsFor": "Thao tác cho {name}",
     "showArchived": "Hiện đã lưu trữ",
     "fromFact": "Từ một thông tin đã học",
+    "draftTooLong": "Dài hơn mức ô cho phép ({max} ký tự) nên chưa được chọn. Hãy rút gọn trước khi lưu.",
+    "draftOverLimit": "Vượt giới hạn {max} nên chưa được chọn. Hãy kiểm tra trước khi lưu.",
     "hasRule": "đã có quy tắc",
     "emptyTitle": "Chưa có quy tắc chứng từ",
     "emptyBody": "Thêm những gì khách hàng này cần, ví dụ giấy chứng nhận xuất xứ đã hợp pháp hóa hoặc nội dung họ yêu cầu ghi trên hóa đơn.",

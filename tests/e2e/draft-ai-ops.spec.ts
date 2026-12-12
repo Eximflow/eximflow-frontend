@@ -67,9 +67,9 @@ function suite(label: string) {
       await noHorizontalScroll(page);
       // Nothing is saved yet: the drawer is still open.
       await expect(drawer).toBeVisible();
-      await expect(page.getByText("Booking recorded")).toHaveCount(0);
+      await expect(page.getByText("Booking recorded", { exact: true })).toHaveCount(0);
       await drawer.getByRole("button", { name: "Record booking", exact: true }).click();
-      await expect(page.getByText("Booking recorded")).toBeVisible();
+      await expect(page.getByText("Booking recorded", { exact: true })).toBeVisible();
       await expect(page.getByTestId("vessel-voyage")).toHaveText("NORTHERN JADE · 612E");
     });
   });
@@ -82,9 +82,11 @@ function suite(label: string) {
       await expect(review.getByText("No matching shipment line: choose it yourself", { exact: true })).toBeVisible();
       await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
       await expect(page.getByTestId("packing-draft-suggested")).toContainText("Suggested by AI: 2 rows added");
-      // 20 x 25 + 10 x 12.5 = 625 kg net: the figure the source states (600 kg) is not used.
-      await expect(page.getByText(/625/).first()).toBeVisible();
-      await expect(page.getByTestId("packing-draft-suggested")).not.toContainText("600");
+      // The grid adds up the rows itself: 20 x 25 = 500.00 and 10 x 12.5 = 125.00 kg net. The 600 kg the source states is not used.
+      const grid = page.getByRole("grid");
+      await expect(grid).toContainText("500.00");
+      await expect(grid).toContainText("125.00");
+      await expect(grid).not.toContainText("600");
       await noHorizontalScroll(page);
     });
   });
@@ -94,16 +96,16 @@ function suite(label: string) {
       await page.goto(`/products/${PEPPER}/dg`);
       await page.getByRole("button", { name: "Add DG details", exact: true }).click();
       const review = await draftFromText(page, page.getByRole("button", { name: "Draft with AI", exact: true }).filter({ visible: true }), "UN 1219 ISOPROPANOL, class 3, PG II, flash point 73 F");
-      await expect(review.getByText("UN number not found in the dangerous goods list", { exact: true })).toBeVisible();
+      await expect(review.getByText("Subsidiary risk", { exact: true })).toBeVisible();
       await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
       await expect(page.getByRole("textbox", { name: /^UN number/ })).toHaveValue("1219");
       await expect(page.getByRole("textbox", { name: /^Proper shipping name/ })).toHaveValue("ISOPROPANOL");
       await expect(page.getByTestId("dg-draft-suggested")).toContainText("Suggested by AI");
       await expect(page.getByRole("checkbox", { name: "Marine pollutant", exact: true })).not.toBeChecked();
       await noHorizontalScroll(page);
-      await expect(page.getByText("DG details saved")).toHaveCount(0);
+      await expect(page.getByText("DG details saved", { exact: true })).toHaveCount(0);
       await page.getByRole("button", { name: "Save DG details", exact: true }).click();
-      await expect(page.getByText("DG details saved")).toBeVisible();
+      await expect(page.getByText("DG details saved", { exact: true })).toBeVisible();
     });
   });
 

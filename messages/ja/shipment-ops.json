@@ -704,7 +704,6 @@
     "titleFor": "パッキングリスト · {ref}"
   },
   "ai": {
-    "readConfirmation": "確認書から入力",
     "readContainer": "引渡し指図書を読み取り",
     "readTicket": "計量票を読み取り",
     "readBlDraft": "B/L草案を読み取り",

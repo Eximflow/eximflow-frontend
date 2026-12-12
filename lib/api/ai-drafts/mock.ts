@@ -6,6 +6,9 @@ import { defineMockOp, type OpResult } from "@/lib/api/core/ops";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { requireAi, requirePermission, validationError } from "@/lib/api/ai-admin/mock-gates";
 import { newUuid } from "@/lib/api/ai-admin/ids";
+import { addDays, dayKey } from "@/lib/dates";
+import { mockProduct } from "@/lib/api/products/mock";
+import { getParty } from "@/lib/api/parties/mock/state";
 import { findShipmentContext } from "@/lib/api/shipment-ops/context";
 import { isFilledValue } from "./paths";
 
@@ -353,12 +356,12 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
       f("booking_number", "Booking number", "4471209", 0.98, "Booking 4471209"),
       f("vessel_name", "Vessel", "NORTHERN JADE", 0.96, "MV NORTHERN JADE"),
       f("voyage_no", "Voyage", "612E", 0.95, "V. 612E"),
-      f("etd", "ETD", "2026-12-14T12:30:00Z", 0.9, "ETD 14-Dec 18:00", { display: "14 Dec 2026, 18:00 (port time)" }),
-      f("si_cutoff", "SI cut-off", "2026-12-12T06:30:00Z", 0.92, "SI cut-off 12 Dec 12:00", { display: "12 Dec 2026, 12:00 (port time)" }),
-      f("vgm_cutoff", "VGM cut-off", "2026-12-13T04:30:00Z", 0.92, "VGM 13/12 10:00", { display: "13 Dec 2026, 10:00 (port time)" }),
+      // Relative to the workspace day, at fixed UTC times: 06:30Z is 12:00 and 04:30Z is 10:00 at Nhava Sheva (+05:30).
+      f("etd", "ETD", `${addDays(dayKey(Date.now()), 5)}T12:30:00Z`, 0.9, "ETD 18:00"),
+      f("si_cutoff", "SI cut-off", `${addDays(dayKey(Date.now()), 2)}T06:30:00Z`, 0.92, "SI cut-off 12:00"),
+      f("vgm_cutoff", "VGM cut-off", `${addDays(dayKey(Date.now()), 3)}T04:30:00Z`, 0.92, "VGM 10:00"),
     ],
     missing: [
-      { path: "dg_cutoff", label: "DG cut-off", reason: "port_timezone_unknown" },
       { path: "doc_cutoff", label: "Document cut-off", reason: "ambiguous_date" },
       { path: "vessel_imo", label: "IMO number", reason: "not_stated" },
     ],
@@ -367,15 +370,15 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
     fields: [
       f("packages.0.package_from", "Packages from", "1", 0.95, "Cartons 1-20"),
       f("packages.0.package_to", "Packages to", "20", 0.95, "Cartons 1-20"),
-      f("packages.0.package_type", "Package type", "BOX", 0.93, "20 BOX x 25 kg net / 26 kg gross, total 600 kg"),
-      f("packages.0.net_weight_per_package", "Net weight per package", "25", 0.94, "20 BOX x 25 kg net / 26 kg gross, total 600 kg"),
-      f("packages.0.gross_weight_per_package", "Gross weight per package", "26", 0.94, "20 BOX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.package_type", "Package type", "BX", 0.93, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.net_weight_per_package", "Net weight per package", "25", 0.94, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
+      f("packages.0.gross_weight_per_package", "Gross weight per package", "26", 0.94, "20 BX x 25 kg net / 26 kg gross, total 600 kg"),
       f("packages.0.weight_unit", "Weight unit", "KGM", 0.9, "25 kg net"),
       f("packages.1.package_from", "Packages from", "21", 0.9, "Cartons 21-30"),
       f("packages.1.package_to", "Packages to", "30", 0.9, "Cartons 21-30"),
-      f("packages.1.package_type", "Package type", "BOX", 0.9, "Cartons 21-30"),
-      f("packages.1.net_weight_per_package", "Net weight per package", "12.5", 0.9, "10 BOX x 12.5 kg net"),
-      f("packages.1.gross_weight_per_package", "Gross weight per package", "13", 0.9, "10 BOX x 12.5 kg net"),
+      f("packages.1.package_type", "Package type", "BX", 0.9, "Cartons 21-30"),
+      f("packages.1.net_weight_per_package", "Net weight per package", "12.5", 0.9, "10 BX x 12.5 kg net"),
+      f("packages.1.gross_weight_per_package", "Gross weight per package", "13", 0.9, "10 BX x 12.5 kg net"),
       f("shipping_marks", "Shipping marks", "MERIDIAN / HAMBURG / 1-30", 0.9, "Marks: MERIDIAN / HAMBURG / 1-30"),
     ],
     missing: [{ path: "packages.1.shipment_line_id", label: "Shipment line", reason: "no_shipment_line" }],
@@ -389,7 +392,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
       f("flash_point_c", "Flash point (\u00b0C)", "22.8", 0.88, "Flash point: 73 \u00b0F (closed cup)", { reasoning: "Converted from 73 \u00b0F." }),
       f("ems", "EmS", "F-E, S-D", 0.84, "EmS F-E, S-D"),
     ],
-    missing: [{ path: "subsidiary_risks.0", label: "Subsidiary risk", reason: "un_number_unknown" }],
+    missing: [{ path: "subsidiary_risks.0", label: "Subsidiary risk", reason: "not_stated" }],
   },
   party_document_requirements: {
     fields: [
@@ -400,7 +403,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
       f("wording", "Required wording", "Goods are of Indian origin", 0.86, "stating \u201cGoods are of Indian origin\u201d"),
       f("lead_time_days", "Lead time (days)", "5", 0.8, "allow 5 days"),
     ],
-    missing: [{ path: "labelling", label: "Labelling", reason: "document_type_unknown" }],
+    missing: [{ path: "labelling", label: "Labelling", reason: "not_stated" }],
   },
   // --- end 261
 };
@@ -442,14 +445,30 @@ KIND_SUBJECTS.product = new Set(["document"]);
 KIND_SUBJECTS.registration = new Set(["document"]);
 KIND_SUBJECTS.company_profile = new Set();
 // --- end 260
-// --- 261 the subject is required and fixed per kind
+// --- 261 the subject type is fixed per kind (the backend does not require one)
 KIND_SUBJECTS.shipment_booking = new Set(["shipment"]);
 KIND_SUBJECTS.packing_list = new Set(["shipment"]);
 KIND_SUBJECTS.product_dg = new Set(["product"]);
 KIND_SUBJECTS.party_document_requirements = new Set(["party"]);
-const SUBJECT_REQUIRED = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
 // --- end 261
 
+
+const KIND_261 = new Set<Kind>(["shipment_booking", "packing_list", "product_dg", "party_document_requirements"]);
+
+/** Whether a shipment, product or party exists in the mocks. */
+function subjectExists(type: string, id: string): boolean {
+  if (type === "shipment") return !!findShipmentContext(id);
+  if (type === "product") return !!mockProduct(id);
+  if (type === "party") {
+    try {
+      getParty(id);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
 
 let registered = false;
 export function registerDraftMocks(): void {
@@ -469,9 +488,8 @@ function defineHandlers(): void {
     requireAi("form_drafts");
     const b = body!;
     if (b.subject && b.kind !== "message" && !(KIND_SUBJECTS[b.kind as Kind] ?? SUBJECTS).has(b.subject.type)) throw mockError(422, "This kind of record can't be a draft source.", { code: "draft_subject_unsupported" }, "Unprocessable");
-    // --- 261 these kinds need their record
-    if (SUBJECT_REQUIRED.has(b.kind as Kind) && !b.subject) throw mockError(422, "This draft needs the record it belongs to.", { code: "draft_subject_required" }, "Unprocessable");
-    if (b.subject?.type === "shipment" && !findShipmentContext(b.subject.id)) throw mockError(404, "That shipment was not found.", { code: "not_found" }, "Not found");
+    // --- 261 an unknown record is a 404, as in the backend (only the 261 kinds look their subject up)
+    if (b.subject && KIND_261.has(b.kind as Kind) && !subjectExists(b.subject.type, b.subject.id)) throw mockError(404, "That record was not found.", { code: "not_found" }, "Not found");
     // --- end 261
     const s = b.source;
     const given = s ? [s.message_id, s.document_id, s.text].filter((x) => x !== undefined && x !== null).length : 0;

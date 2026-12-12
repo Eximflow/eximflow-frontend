@@ -162,6 +162,30 @@ describe("dangerous goods draft", () => {
     expect(o.kept).toEqual(["un_number", "proper_shipping_name", "imdg_class"]);
   });
 
+  it("a drafted subsidiary risk joins the one the form already has", async () => {
+    const seen: Req[] = [];
+    defineMockOp("create_ai_draft", ({ body }) => {
+      seen.push(structuredClone(body) as Req);
+      return mockResponse({
+        draft_id: "77777777-7777-4777-8777-777777777778",
+        kind: "product_dg",
+        fields: [field("subsidiary_risks.0", "Subsidiary risk", "6.1")],
+        missing: [],
+        run: { id: "88888888-8888-4888-8888-888888888889", model: "m", prompt_version: "product_dg@1" },
+      } as never);
+    });
+    const user = userEvent.setup();
+    // Fixture product 2 is dangerous goods with the subsidiary risk 3.
+    render(<DangerousGoodsTab product={mockProduct(pid(2))!} readOnly={false} />, { wrapper: Providers });
+    await user.click(await screen.findByRole("button", { name: "Edit" }));
+    await draftFromText();
+    fireEvent.click(await screen.findByRole("button", { name: /^Use \d+ fields?$/ }));
+    expect(await screen.findByText("1 field filled by AI")).toBeInTheDocument();
+    // Not sent as current, so the drafted 6.1 was not dropped as "filled".
+    expect(seen[0].current).not.toHaveProperty("subsidiary_risks");
+    expect(screen.getByTestId("dg-draft-suggested")).toHaveTextContent("Subsidiary risk");
+  });
+
   it("the mock lists product_dg and drafts it for a product only", async () => {
     const kinds = (await callOp("list_ai_draft_kinds", {})) as { kind: string }[];
     expect(kinds.map((k) => k.kind)).toContain("product_dg");
@@ -169,8 +193,9 @@ describe("dangerous goods draft", () => {
     expect(d.fields.map((x) => x.path)).not.toContain("un_number");
     expect(d.fields.map((x) => x.path)).not.toContain("marine_pollutant");
     expect(d.fields.find((x) => x.path === "flash_point_c")?.value).toBe("22.8");
-    expect(d.missing.map((m) => m.reason)).toContain("un_number_unknown");
-    await expect(callOp("create_ai_draft", { body: { kind: "product_dg", source: { text: "x" }, current: {} } })).rejects.toMatchObject({ code: "draft_subject_required" });
+    expect(d.missing.map((m) => m.reason)).toEqual(["not_stated"]);
+    // An unknown product is a 404, as in the backend.
+    await expect(callOp("create_ai_draft", { body: { kind: "product_dg", subject: { type: "product", id: "00000000-0000-4000-8000-000000000000" }, source: { text: "x" }, current: {} } })).rejects.toMatchObject({ status: 404 });
     await expect(callOp("create_ai_draft", { body: { kind: "product_dg", subject: { type: "party", id: "p1" }, source: { text: "x" }, current: {} } })).rejects.toMatchObject({ code: "draft_subject_unsupported" });
   });
 });
@@ -193,7 +218,8 @@ describe("dg adapters", () => {
   });
 
   it("current has the filled inputs only", () => {
-    expect(dgDraftCurrent({ ...blank, un_number: "1219", subsidiary_risks: ["3"], ems: " " })).toEqual({ un_number: "1219", subsidiary_risks: ["3"] });
+    // The subsidiary risks are never sent as current: the draft joins them to the form's.
+    expect(dgDraftCurrent({ ...blank, un_number: "1219", subsidiary_risks: ["3"], ems: " " })).toEqual({ un_number: "1219" });
   });
 
   it("outcome compares subsidiary risks at any index; marks drop once edited", () => {

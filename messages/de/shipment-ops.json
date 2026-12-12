@@ -704,7 +704,6 @@
     "titleFor": "Packliste · {ref}"
   },
   "ai": {
-    "readConfirmation": "Aus Bestätigung ausfüllen",
     "readContainer": "Freigabeauftrag lesen",
     "readTicket": "Wiegeticket lesen",
     "readBlDraft": "BL-Entwurf lesen",

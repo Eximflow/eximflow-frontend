@@ -704,7 +704,6 @@
     "titleFor": "Lista de empaque · {ref}"
   },
   "ai": {
-    "readConfirmation": "Completar desde la confirmación",
     "readContainer": "Leer la orden de liberación",
     "readTicket": "Leer el ticket de báscula",
     "readBlDraft": "Leer el borrador de BL",

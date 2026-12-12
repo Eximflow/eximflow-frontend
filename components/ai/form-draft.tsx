@@ -31,15 +31,16 @@ export interface UseFormDraftOptions {
   /** Put the chosen fields into the form; return what was applied. The second argument is the whole draft. */
   apply: (fields: DraftField[], draft: AiDraft) => DraftField[];
   outcome: DraftOutcomeSession;
+  /** Adjust the draft before the review shows it (a host flags the rows it can't take as they are). */
+  prepare?: (draft: AiDraft) => AiDraft;
 }
-
 type Choice = "enquiry" | "message" | "document" | "text";
 
 /** Price provenance rides with its price: it isn't a row the person chooses. */
 const COMPANION = /\.price_source(_ref)?$/;
 
 /** "Draft with AI" for a real kind: pick a source, review the fields, put the chosen ones in the form. Saves nothing. */
-export function useFormDraft({ kind, subject, enquiry, message, current, apply, outcome }: UseFormDraftOptions) {
+export function useFormDraft({ kind, subject, enquiry, message, current, apply, outcome, prepare }: UseFormDraftOptions) {
   const t = useUiT();
   const toast = useToast();
   const errorText = useErrorText();
@@ -101,7 +102,7 @@ export function useFormDraft({ kind, subject, enquiry, message, current, apply, 
     abort.current = ctl;
     try {
       const d = await createFormDraft(kind, s, before, subject, ctl.signal);
-      const ui = toUiDraft(d);
+      const ui = prepare ? prepare(toUiDraft(d)) : toUiDraft(d);
       if (!alive.current) return outcome.discardNow(ui.draft_id);
       setSourceOpen(false);
       if (!ui.fields.length && !ui.missing.length) {
