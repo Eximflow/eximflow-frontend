@@ -63,7 +63,7 @@ test.describe("credit note dialog (INV-03)", () => {
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
     await expect(dialog.getByLabel(/^Amount/).filter({ visible: true })).toHaveValue(/1,?240\.50/);
-    await expect(dialog.getByLabel("Reason", { exact: true })).toHaveValue("Short shipment: 2 cartons not received");
+    await expect(dialog.getByLabel(/^Reason/).filter({ visible: true })).toHaveValue("Short shipment: 2 cartons not received");
     await expect(dialog.getByText(FROM_SOURCE)).toBeVisible();
     await noHorizontalScroll(page);
     // Typing over the amount clears the mark.
