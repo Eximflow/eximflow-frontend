@@ -443,6 +443,58 @@
     },
     "errors": {
       "bankParty": "Choose a party with the Bank role."
+    },
+    "tariffs": {
+      "open": "Agreed bank charges",
+      "openFor": "Agreed bank charges for {name}",
+      "title": "{label}: agreed bank charges",
+      "intro": "What the bank agreed to deduct from an inward remittance on this account. Money at risk compares each receipt's charges with it.",
+      "empty": "No agreed charges yet. Add the tariff from your bank's schedule so overcharges show in Money at risk.",
+      "readOnly": "Finance and the owner change agreed charges. You can see them here.",
+      "archivedAccount": "This bank account is archived, so its tariffs can't change.",
+      "add": "Add tariff",
+      "archive": "Archive",
+      "archiveFor": "Archive the {currency} tariff from {date}",
+      "archiveTitle": "Archive this tariff?",
+      "archiveBody": "Money at risk will use the one before it.",
+      "archiveConfirm": "Archive tariff",
+      "archived": "Tariff archived",
+      "from": "From {date}",
+      "inEffect": "In effect",
+      "starts": "Starts {date}",
+      "terms": {
+        "flat": "{amount} flat",
+        "percent": "{percent}% of the remitted sum",
+        "join": "{first} + {second}",
+        "min": "at least {amount}",
+        "max": "at most {amount}",
+        "tax": "plus {percent}% tax",
+        "sep": ", ",
+        "none": "No charge"
+      },
+      "form": {
+        "title": "Add a tariff",
+        "currency": "Currency",
+        "flat": "Flat amount",
+        "percent": "Percent of the remitted sum",
+        "min": "Minimum",
+        "max": "Maximum",
+        "tax": "Tax percent",
+        "from": "Effective from",
+        "notes": "Notes",
+        "example": "On a {amount} remittance the bank may keep {fee}."
+      },
+      "issue": {
+        "required": "This field is required.",
+        "number": "Enter a number.",
+        "negative": "Enter 0 or more.",
+        "decimals": "Use at most 4 decimal places.",
+        "percent_range": "Enter a percent from 0 to 100.",
+        "tax_decimals": "Use at most 2 decimal places.",
+        "min_above_max": "The minimum can't be more than the maximum.",
+        "start_after": "Start after {date}, the latest tariff for {currency}.",
+        "notes_long": "Use at most 500 characters."
+      }
     }
   },
   "roleNames": {

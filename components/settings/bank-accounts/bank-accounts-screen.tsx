@@ -12,6 +12,7 @@ import { cn } from "@/lib/cn";
 import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
 import { bankBody, bankInitial, bankPartyError, bankPartyPatch, useBankFields } from "./fields";
 import { useParty } from "@/lib/api/parties/hooks"; // #367
+import { TariffsSheet } from "./tariffs"; // #364
 
 export function BankAccountsScreen() {
   const { t } = useSettingsT();
@@ -27,6 +28,9 @@ export function BankAccountsScreen() {
   const fields = useBankFields();
   const [editing, setEditing] = useState<BankAccount | "new" | null>(null);
   const [archiving, setArchiving] = useState<BankAccount | null>(null);
+  // --- #364 agreed bank charges
+  const [tariffsFor, setTariffsFor] = useState<BankAccount | null>(null);
+  // --- end #364
 
   const accounts = useMemo(() => q.data ?? [], [q.data]);
   const byCurrency = useMemo(() => {
@@ -72,6 +76,8 @@ export function BankAccountsScreen() {
                 canReveal={canReveal}
                 onEdit={() => setEditing(a)}
                 onArchive={() => setArchiving(a)}
+                canReadTariffs={has("finance:read")} // #364
+                onTariffs={() => setTariffsFor(a)} // #364
                 onDefault={() => run(() => update.mutateAsync({ account: a, patch: { is_default: true } }), { success: t("bank.nowDefault", { name: a.label, currency: a.currency }) })}
               />
             </li>
@@ -102,6 +108,9 @@ export function BankAccountsScreen() {
             });
         }}
       />
+      {/* --- #364 agreed bank charges */}
+      <TariffsSheet account={tariffsFor} onClose={() => setTariffsFor(null)} />
+      {/* --- end #364 */}
       <ConfirmDialog
         open={!!archiving}
         onClose={() => setArchiving(null)}
@@ -120,7 +129,7 @@ export function BankAccountsScreen() {
   );
 }
 
-function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void }) {
+function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDefault, canReadTariffs, onTariffs }: { account: BankAccount; canWrite: boolean; canReveal: boolean; onEdit: () => void; onArchive: () => void; onDefault: () => void; canReadTariffs: boolean; onTariffs: () => void }) {
   const { t, tx } = useSettingsT();
   const [shown, setShown] = useState(false);
   const number = a.iban ?? a.account_number;
@@ -209,6 +218,15 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
         )}
       </dl>
       {a.is_default && <p className="m-0 mt-auto text-[12px] text-ink-4">{t("bank.printsOn", { currency: a.currency })}</p>}
+      {/* --- #364 agreed bank charges */}
+      {canReadTariffs && (
+        <div className={cn(!a.is_default && "mt-auto")}>
+          <Button variant="secondary" size="sm" aria-label={t("bank.tariffs.openFor", { name: a.label })} onClick={onTariffs}>
+            {t("bank.tariffs.open")}
+          </Button>
+        </div>
+      )}
+      {/* --- end #364 */}
     </Panel>
   );
 }
