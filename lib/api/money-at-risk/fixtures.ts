@@ -27,6 +27,7 @@ const KIND_LABELS: Record<MoneyAtRiskKind, string> = {
   lc_presentation_closing: "LC presentation closing",
   refund_held: "Refunds held",
   bank_overcharge: "Bank charges above tariff",
+  proceeds_caution_risk: "Proceeds near the regulator's limit", // BE #998
 };
 
 const ACTION_LABELS: Record<SuggestedActionCode, string> = {
@@ -41,6 +42,7 @@ const ACTION_LABELS: Record<SuggestedActionCode, string> = {
   present_documents: "Present the documents",
   follow_up_refund: "Follow up the refund",
   dispute_bank_charges: "Ask the bank to refund the excess",
+  chase_buyer_before_limit: "Chase the buyer before the limit", // BE #998
 };
 
 type Seed = { n: number; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
@@ -148,7 +150,7 @@ export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], gener
     recovered_since: periodStart(),
     kinds: MONEY_AT_RISK_KINDS.map((kind) => {
       const of = items.filter((l) => l.kind === kind);
-      return { kind, label: KIND_LABELS[kind], count: of.length, total: figureOf(of) };
+      return { kind, label: KIND_LABELS[kind], count: of.length, total: figureOf(of), in_grand_total: true }; // BE #998: only proceeds_caution_risk is false; the mock does not seed that kind yet
     }),
     items,
     truncated: false,
