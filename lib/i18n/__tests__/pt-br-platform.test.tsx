@@ -264,6 +264,8 @@ const SHARED_WORD_ALLOWED = new Set([
   // Codes, standards and identifiers
   "gstin", "iban", "ifsc", "eefc", "citi", "locode", "jpeg", "pkcs", "saml", "hmac", "iana", "asean", "usmca", "agri",
   "signature", "stock",
+  // The Indian duty-credit certificate's own name (alerts: scrip expiring), kept as the authority writes it
+  "scrip",
 ]);
 
 const ptMessages = { ...portuguese } as unknown as Messages;
