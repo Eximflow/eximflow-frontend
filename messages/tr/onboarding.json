@@ -492,6 +492,18 @@
         "next_value": "Sonraki numara"
       },
       "alreadyHaveShort": "EximFlow'da zaten var"
+    },
+    "templates": {
+      "title": "Belgeleriniz bu şablonlara benziyor",
+      "reading": "Öneriler, okuma bittiğinde görünür.",
+      "files": "{count, plural, one {# dosya buna benziyor} other {# dosya buna benziyor}}",
+      "make": "Bundan şablon oluştur",
+      "makeNamed": "{name} dosyasından {type} şablonu oluştur",
+      "askAdmin": "Belgelerinizden şablon oluşturması için bir yöneticiden isteyin.",
+      "manual": "Şablon sayfasında bir örnekten şablon oluşturun.",
+      "notKept": "Bu dosya saklanmadı. Bunun yerine şablon sayfasında bir örnek yükleyin.",
+      "error": "Öneriler yüklenemedi.",
+      "retry": "Tekrar dene"
     }
   }
 }

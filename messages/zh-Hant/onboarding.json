@@ -492,6 +492,18 @@
         "next_value": "下一個編號"
       },
       "alreadyHaveShort": "EximFlow 中已有"
+    },
+    "templates": {
+      "title": "您的單據與這些範本相似",
+      "reading": "讀取完成後會顯示建議。",
+      "files": "{count, plural, other {有 # 個檔案與此相似}}",
+      "make": "用此檔案製作範本",
+      "makeNamed": "用 {name} 製作{type}範本",
+      "askAdmin": "請讓管理員根據您的單據製作範本。",
+      "manual": "請在範本頁面從樣本建立範本。",
+      "notKept": "此檔案未保留。請改為在範本頁面上傳樣本。",
+      "error": "無法載入建議。",
+      "retry": "重試"
     }
   }
 }

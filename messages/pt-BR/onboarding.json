@@ -492,6 +492,18 @@
         "next_value": "Próximo número"
       },
       "alreadyHaveShort": "Já está no EximFlow"
+    },
+    "templates": {
+      "title": "Seus documentos parecem com estes modelos",
+      "reading": "As sugestões aparecem quando a leitura termina.",
+      "files": "{count, plural, one {# arquivo parece com este} other {# arquivos parecem com este}}",
+      "make": "Criar um modelo a partir disto",
+      "makeNamed": "Criar um modelo de {type} a partir de {name}",
+      "askAdmin": "Peça a um administrador para criar modelos a partir dos seus documentos.",
+      "manual": "Crie um modelo a partir de um exemplo na página de modelos.",
+      "notKept": "Este arquivo não foi guardado. Envie um exemplo na página de modelos.",
+      "error": "Não foi possível carregar as sugestões.",
+      "retry": "Tentar novamente"
     }
   }
 }

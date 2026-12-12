@@ -492,6 +492,18 @@
         "next_value": "Nomor berikutnya"
       },
       "alreadyHaveShort": "Sudah ada di EximFlow"
+    },
+    "templates": {
+      "title": "Dokumen Anda mirip dengan templat ini",
+      "reading": "Saran muncul setelah pembacaan selesai.",
+      "files": "{count, plural, other {# file mirip dengan ini}}",
+      "make": "Buat templat dari ini",
+      "makeNamed": "Buat templat {type} dari {name}",
+      "askAdmin": "Minta admin untuk membuat templat dari dokumen Anda.",
+      "manual": "Buat templat dari contoh di halaman templat.",
+      "notKept": "File ini tidak disimpan. Unggah contoh di halaman templat sebagai gantinya.",
+      "error": "Saran tidak dapat dimuat.",
+      "retry": "Coba lagi"
     }
   }
 }
