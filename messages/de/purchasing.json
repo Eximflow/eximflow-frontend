@@ -113,9 +113,7 @@
     "insufficient_stock": "In diesem Los ist nur {available} {unit} frei.",
     "lot_allocated": "Aus diesem Los sind {reserved} reserviert. Heben Sie zuerst die Reservierungen auf.",
     "subject_unknown": "Wählen Sie einen offenen Verkaufsauftrag oder eine Sendung.",
-    "agency_required": "Nennen Sie die Prüfgesellschaft.",
     "date_future": "Das Datum darf nicht in der Zukunft liegen.",
-    "lots_required": "Wählen Sie mindestens ein Los.",
     "has_dependents": "Andere Datensätze verwenden diesen noch.",
     "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert.",
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Geben Sie an, warum das Los gesperrt ist.",
     "order_not_open": "Bestand kann nur für offene Aufträge reserviert werden, nicht für versandte, abgeschlossene oder stornierte.",
     "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position.",
-    "concession_reason_required": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund."
+    "concession_reason_required": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund.",
+    "inspection_no_results": "Tragen Sie die Ergebnisse ein, bevor Sie die Prüfung abschließen.",
+    "results_need_review": "Einige aus einem Dokument übernommene Ergebnisse muss noch eine Person prüfen, bevor die Prüfung abgeschlossen werden kann.",
+    "inspection_closed": "Diese Prüfung ist abgeschlossen oder storniert und kann nicht mehr geändert werden.",
+    "spec_none_on_date": "Für das Prüfdatum gilt keine Spezifikation dieses Produkts.",
+    "spec_choose": "An diesem Datum gelten mehrere Güteklassen. Wählen Sie die Spezifikation.",
+    "parameter_unknown": "Ein Ergebnis gehört zu einem Parameter, der nicht in dieser Spezifikationsversion steht. Öffnen Sie das Formular erneut und versuchen Sie es noch einmal.",
+    "inspection_spec_change": "Die Spezifikation kann nur geändert werden, solange noch keine Ergebnisse eingetragen sind.",
+    "quantity_unit": "Geben Sie die Menge mit ihrer Einheit an."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Entscheidung gespeichert",
     "needsReview": "Prüfung nötig",
     "notTested": "Nicht geprüft",
-    "close": "Schließen"
+    "close": "Schließen",
+    "reportOnly": "Nur angeben",
+    "openRef": "{ref} öffnen"
   },
   "coaScreen": {
     "title": "Analysenzertifikat · {lot}",

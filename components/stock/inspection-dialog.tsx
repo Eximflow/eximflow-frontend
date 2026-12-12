@@ -4,10 +4,10 @@
 import { useState } from "react";
 import { Button, DateInput, Dialog, PartyPicker, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { defaultSpec, resultsBody } from "@/lib/api/stock";
+import { defaultSpec, limitText, REPORT_ONLY, resultsBody } from "@/lib/api/stock";
 import type { InspectionCreate, InspectionType } from "@/lib/api/stock";
 import { useCreateInspection, useLot } from "@/lib/api/stock/hooks";
-import { useSpecRevisions } from "@/lib/api/products/hooks";
+import { useProduct, useSpecRevisions } from "@/lib/api/products/hooks";
 import { useApiErrorText, useLooseT, useToday } from "@/components/products/shared";
 
 const TYPES: readonly InspectionType[] = ["incoming", "pre_shipment", "production", "retest"];
@@ -20,6 +20,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
   const today = useToday();
   const lot = useLot(lotId).data;
   const revisions = useSpecRevisions(lot?.product_id).data;
+  const grade = useProduct(lot?.product_id).data?.grade;
   const create = useCreateInspection();
   const [type, setType] = useState<InspectionType>("incoming");
   const [on, setOn] = useState(today);
@@ -35,7 +36,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
 
   const usable = (revisions ?? []).filter((r) => r.status !== "draft" && !r.archived_at);
   const picked = specId ? usable.find((r) => r.id === specId) : undefined;
-  const fallback = defaultSpec(revisions ?? [], on);
+  const fallback = defaultSpec(revisions ?? [], on, grade);
   const spec = picked ?? fallback.spec;
   const parameters = [...(spec?.parameters ?? [])].sort((a, b) => a.position - b.position);
   const errs: Record<string, string> = {};
@@ -58,14 +59,16 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
       manufactured_on: lot.manufactured_on,
       expires_on: lot.expires_on,
       inspected_on: on,
-      spec_id: specId || null,
+      // The version whose parameters are on screen (the one in force on the date unless another was picked).
+      spec_id: spec?.id ?? null,
       agency_party_id: agency || null,
       inspector_name: inspector.trim() || null,
       sample_reference: sample.trim() || null,
       quantity: qty.trim() || null,
       quantity_unit: qty.trim() ? lot.unit : null,
       notes: notes.trim() || null,
-      results: resultsBody(typed),
+      // Only the parameters shown: results typed against another version are dropped.
+      results: resultsBody(Object.fromEntries(parameters.flatMap((p) => (typed[p.id] ? [[p.id, typed[p.id]]] : [])))),
     };
     try {
       const ins = await create.mutateAsync(body);
@@ -122,7 +125,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
               <span className="flex flex-col">
                 <span className="text-[13.5px] text-ink">{p.name}</span>
                 <span className="text-[12px] text-ink-4">
-                  {t("inspect.limit")}: {p.accepted_values.length ? p.accepted_values.join(" / ") : [p.min_value, p.max_value].filter(Boolean).join(" – ")} {p.unit ?? ""}
+                  {t("inspect.limit")}: {limitText(p) === REPORT_ONLY ? t("inspect.reportOnly") : limitText(p)}
                 </span>
               </span>
               <TextInput label={t("inspect.resultFor", { name: p.name })} labelHidden value={typed[p.id]?.result ?? ""} onChange={(v) => setResult(p.id, { result: v })} mono={p.kind === "numeric"} />

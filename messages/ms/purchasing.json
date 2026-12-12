@@ -113,9 +113,7 @@
     "insufficient_stock": "Hanya {available} {unit} yang bebas dalam lot ini.",
     "lot_allocated": "{reserved} dirizabkan daripada lot ini. Lepaskan rizab dahulu.",
     "subject_unknown": "Pilih pesanan jualan atau penghantaran yang terbuka.",
-    "agency_required": "Namakan agensi pemeriksaan.",
     "date_future": "Tarikh tidak boleh pada masa hadapan.",
-    "lots_required": "Pilih sekurang-kurangnya satu lot.",
     "has_dependents": "Rekod lain masih menggunakan rekod ini.",
     "supplier_not_invited": "Pembekal itu tidak diminta untuk memberi sebut harga.",
     "exceeds_purchase_order": "Itu lebih daripada yang berbaki untuk dibayar ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Nyatakan sebab lot ditahan.",
     "order_not_open": "Stok hanya boleh dirizabkan untuk pesanan terbuka, bukan yang telah dihantar, ditutup atau dibatalkan.",
     "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris.",
-    "concession_reason_required": "Menerima barang yang tidak lulus memerlukan sebab."
+    "concession_reason_required": "Menerima barang yang tidak lulus memerlukan sebab.",
+    "inspection_no_results": "Masukkan keputusan sebelum menyelesaikan pemeriksaan.",
+    "results_need_review": "Beberapa keputusan yang diambil daripada dokumen masih perlu disemak oleh seseorang sebelum pemeriksaan diselesaikan.",
+    "inspection_closed": "Pemeriksaan ini sudah selesai atau dibatalkan dan tidak boleh diubah.",
+    "spec_none_on_date": "Tiada spesifikasi produk ini yang terpakai pada tarikh pemeriksaan.",
+    "spec_choose": "Beberapa gred terpakai pada tarikh ini. Pilih spesifikasi.",
+    "parameter_unknown": "Satu keputusan ialah untuk parameter yang tiada dalam versi spesifikasi ini. Buka borang semula dan cuba lagi.",
+    "inspection_spec_change": "Spesifikasi hanya boleh diubah selagi tiada keputusan dimasukkan.",
+    "quantity_unit": "Berikan kuantiti beserta unitnya."
   },
   "common": {
     "cancel": "Batal",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Keputusan disimpan",
     "needsReview": "Perlu disemak",
     "notTested": "Tidak diuji",
-    "close": "Tutup"
+    "close": "Tutup",
+    "reportOnly": "Laporan sahaja",
+    "openRef": "Buka {ref}"
   },
   "coaScreen": {
     "title": "Sijil analisis · {lot}",

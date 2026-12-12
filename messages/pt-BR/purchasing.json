@@ -113,9 +113,7 @@
     "insufficient_stock": "Só {available} {unit} está livre neste lote.",
     "lot_allocated": "{reserved} está reservado deste lote. Libere as reservas primeiro.",
     "subject_unknown": "Escolha um pedido de venda ou embarque em aberto.",
-    "agency_required": "Informe a empresa de inspeção.",
     "date_future": "A data não pode ser futura.",
-    "lots_required": "Escolha pelo menos um lote.",
     "has_dependents": "Outros registros ainda usam este.",
     "supplier_not_invited": "Esse fornecedor não foi convidado a cotar.",
     "exceeds_purchase_order": "É mais do que o que resta pagar ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Diga por que o lote está retido.",
     "order_not_open": "O estoque só pode ser reservado para pedidos abertos, não enviados, encerrados ou cancelados.",
     "product_mismatch": "Este lote é de um produto diferente do da linha.",
-    "concession_reason_required": "Aceitar mercadoria que não passou exige um motivo."
+    "concession_reason_required": "Aceitar mercadoria que não passou exige um motivo.",
+    "inspection_no_results": "Informe os resultados antes de concluir a inspeção.",
+    "results_need_review": "Uma pessoa ainda precisa conferir alguns resultados tirados de um documento antes de concluir a inspeção.",
+    "inspection_closed": "Esta inspeção está concluída ou cancelada e não pode mudar.",
+    "spec_none_on_date": "Nenhuma especificação deste produto vale na data da inspeção.",
+    "spec_choose": "Vários graus valem nesta data. Escolha a especificação.",
+    "parameter_unknown": "Um resultado é de um parâmetro que não está nesta versão da especificação. Abra o formulário de novo e tente outra vez.",
+    "inspection_spec_change": "A especificação só pode mudar enquanto não houver resultados informados.",
+    "quantity_unit": "Informe a quantidade com a unidade."
   },
   "common": {
     "cancel": "Cancelar",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Decisão salva",
     "needsReview": "Precisa de revisão",
     "notTested": "Não ensaiado",
-    "close": "Fechar"
+    "close": "Fechar",
+    "reportOnly": "Somente informar",
+    "openRef": "Abrir {ref}"
   },
   "coaScreen": {
     "title": "Certificado de análise · {lot}",

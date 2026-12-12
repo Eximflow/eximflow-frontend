@@ -7,7 +7,7 @@ import { add, cmp, dec, max, min, mul, sub, sum, toPlain, tryDec, type Dec, type
 import { isApiError } from "@/lib/api/core/errors";
 import type { Issue } from "@/lib/api/products/logic";
 import type { ProductSpec } from "@/lib/api/products/types";
-import type { SpecRevision } from "@/lib/api/products/types";
+import type { SpecParameter, SpecRevision } from "@/lib/api/products/types";
 import type { CoaResult, Disposition, GoodsReceiptCreate, GoodsReceiptDetail, InspectionOutcome, InspectionResultIn, Lot, ReceiptLineForm, StockRow } from "./types";
 
 /** Over-receipt tolerance on the ordered quantity (a supplier may ship a little more; beyond this it's refused). */
@@ -309,4 +309,21 @@ export function resultsBody(typed: Readonly<Record<string, { result: string; rem
 /** Accepting goods whose outcome isn't a pass needs a reason (a concession): early feedback; the backend refuses with 422 `concession_reason_required`. */
 export function concessionIssue(outcome: InspectionOutcome, disposition: Disposition | null, reason: string): Issue | null {
   return disposition === "accepted" && outcome !== "pass" && !reason.trim() ? { code: "concession_reason_required", field: "disposition_reason" } : null;
+}
+
+/** What a report-only parameter prints in `limitText` (the backend's own word; screens translate it). */
+export const REPORT_ONLY = "Report";
+
+/** How a parameter's limits print (the backend's `specification_text`): `99.5 to 100.5 %`, `>= 99.5 %`, `Complies`, or `Report`. */
+export function limitText(p: Pick<SpecParameter, "kind" | "accepted_values" | "min_value" | "max_value" | "min_inclusive" | "max_inclusive" | "unit">): string {
+  if (p.kind === "text") return p.accepted_values.length ? p.accepted_values.join(" / ") : REPORT_ONLY;
+  const lo = tryDec(p.min_value);
+  const hi = tryDec(p.max_value);
+  if (!lo && !hi) return REPORT_ONLY;
+  const unit = p.unit ? ` ${p.unit}` : "";
+  if (lo && hi && p.min_inclusive && p.max_inclusive) return `${toPlain(lo)} to ${toPlain(hi)}${unit}`;
+  const parts: string[] = [];
+  if (lo) parts.push(`${p.min_inclusive ? ">=" : ">"} ${toPlain(lo)}`);
+  if (hi) parts.push(`${p.max_inclusive ? "<=" : "<"} ${toPlain(hi)}`);
+  return parts.join(" and ") + unit;
 }

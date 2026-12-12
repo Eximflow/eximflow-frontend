@@ -113,9 +113,7 @@
     "insufficient_stock": "Trong lô này chỉ còn {available} {unit} khả dụng.",
     "lot_allocated": "{reserved} đang được giữ chỗ từ lô này. Hãy giải phóng các giữ chỗ trước.",
     "subject_unknown": "Chọn đơn bán hàng hoặc lô hàng còn mở.",
-    "agency_required": "Nêu tên đơn vị kiểm định.",
     "date_future": "Ngày không thể ở tương lai.",
-    "lots_required": "Chọn ít nhất một lô.",
     "has_dependents": "Các bản ghi khác vẫn đang dùng bản ghi này.",
     "supplier_not_invited": "Nhà cung cấp đó chưa được mời báo giá.",
     "exceeds_purchase_order": "Số này lớn hơn số còn phải trả ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Hãy nêu lý do lô đang tạm giữ.",
     "order_not_open": "Chỉ có thể giữ chỗ tồn kho cho đơn đang mở, không phải đơn đã giao, đã đóng hoặc đã hủy.",
     "product_mismatch": "Lô này là mặt hàng khác với dòng.",
-    "concession_reason_required": "Chấp nhận hàng không đạt cần có lý do."
+    "concession_reason_required": "Chấp nhận hàng không đạt cần có lý do.",
+    "inspection_no_results": "Hãy nhập kết quả trước khi hoàn tất kiểm tra.",
+    "results_need_review": "Một số kết quả lấy từ tài liệu vẫn cần có người xem lại trước khi hoàn tất kiểm tra.",
+    "inspection_closed": "Lần kiểm tra này đã hoàn tất hoặc đã hủy nên không thể thay đổi.",
+    "spec_none_on_date": "Không có đặc tả nào của sản phẩm này áp dụng vào ngày kiểm tra.",
+    "spec_choose": "Nhiều hạng cùng áp dụng vào ngày này. Hãy chọn đặc tả.",
+    "parameter_unknown": "Có một kết quả thuộc về thông số không nằm trong phiên bản đặc tả này. Hãy mở lại biểu mẫu và thử lại.",
+    "inspection_spec_change": "Chỉ đổi được đặc tả khi chưa nhập kết quả nào.",
+    "quantity_unit": "Hãy nhập số lượng kèm đơn vị."
   },
   "common": {
     "cancel": "Hủy",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Đã lưu quyết định",
     "needsReview": "Cần xem lại",
     "notTested": "Chưa thử",
-    "close": "Đóng"
+    "close": "Đóng",
+    "reportOnly": "Chỉ ghi nhận",
+    "openRef": "Mở {ref}"
   },
   "coaScreen": {
     "title": "Giấy chứng nhận phân tích · {lot}",

@@ -113,9 +113,7 @@
     "insufficient_stock": "Solo hay {available} {unit} libre en este lote.",
     "lot_allocated": "Hay {reserved} reservado de este lote. Libera primero las reservas.",
     "subject_unknown": "Elige un pedido de venta o embarque abierto.",
-    "agency_required": "Indica la empresa de inspección.",
     "date_future": "La fecha no puede ser futura.",
-    "lots_required": "Elige al menos un lote.",
     "has_dependents": "Otros registros todavía usan este.",
     "supplier_not_invited": "Ese proveedor no fue invitado a cotizar.",
     "exceeds_purchase_order": "Es más de lo que queda por pagar ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Indica por qué el lote está en espera.",
     "order_not_open": "El inventario solo se puede reservar para pedidos abiertos, no enviados, cerrados ni cancelados.",
     "product_mismatch": "Este lote es de un producto distinto al de la línea.",
-    "concession_reason_required": "Aceptar mercancía que no superó el ensayo requiere un motivo."
+    "concession_reason_required": "Aceptar mercancía que no superó el ensayo requiere un motivo.",
+    "inspection_no_results": "Introduzca los resultados antes de completar la inspección.",
+    "results_need_review": "Una persona debe revisar algunos resultados tomados de un documento antes de completar la inspección.",
+    "inspection_closed": "Esta inspección está completada o cancelada y no puede cambiar.",
+    "spec_none_on_date": "Ninguna especificación de este producto se aplica en la fecha de la inspección.",
+    "spec_choose": "En esta fecha se aplican varias calidades. Elija la especificación.",
+    "parameter_unknown": "Un resultado corresponde a un parámetro que no está en esta versión de la especificación. Vuelva a abrir el formulario e inténtelo de nuevo.",
+    "inspection_spec_change": "La especificación solo puede cambiar mientras no haya resultados introducidos.",
+    "quantity_unit": "Indique la cantidad con su unidad."
   },
   "common": {
     "cancel": "Cancelar",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Decisión guardada",
     "needsReview": "Requiere revisión",
     "notTested": "No ensayado",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "reportOnly": "Solo informar",
+    "openRef": "Abrir {ref}"
   },
   "coaScreen": {
     "title": "Certificado de análisis · {lot}",

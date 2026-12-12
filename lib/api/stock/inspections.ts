@@ -3,7 +3,8 @@
  * entered), the counts and the list row. The judging itself is `./judge` (the backend's rules).
  */
 import type { Schema } from "@/lib/api/core/typed";
-import { INSPECTION_OUTCOME_LABELS, INSPECTION_STATUS_LABELS, RESULT_OUTCOME_LABELS, RESULT_REASONS, inspectionOutcomeOf, judgeResult, limitText } from "./judge";
+import { INSPECTION_OUTCOME_LABELS, INSPECTION_STATUS_LABELS, RESULT_OUTCOME_LABELS, RESULT_REASONS, inspectionOutcomeOf, judgeResult } from "./judge";
+import { limitText } from "./logic";
 import type { Inspection, InspectionResultIn, InspectionResultRead, InspectionSummary } from "./types";
 
 type Parameter = Schema<"SpecParameterRead">;

@@ -113,9 +113,7 @@
     "insufficient_stock": "Only {available} {unit} is free in this lot.",
     "lot_allocated": "{reserved} is reserved from this lot. Release the reservations first.",
     "subject_unknown": "Choose an open sales order or shipment.",
-    "agency_required": "Name the inspection agency.",
     "date_future": "The date can't be in the future.",
-    "lots_required": "Choose at least one lot.",
     "has_dependents": "Other records still use this one.",
     "supplier_not_invited": "That supplier wasn't asked to quote.",
     "exceeds_purchase_order": "That's more than what's left to pay ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Say why the lot is on hold.",
     "order_not_open": "Stock can be reserved for open orders only, not shipped, closed or cancelled ones.",
     "product_mismatch": "This lot is for a different product than the line.",
-    "concession_reason_required": "Accepting goods that did not pass needs a reason."
+    "concession_reason_required": "Accepting goods that did not pass needs a reason.",
+    "inspection_no_results": "Enter the results before completing the inspection.",
+    "results_need_review": "Some results taken from a document still need a person to check them before completing.",
+    "inspection_closed": "This inspection is completed or cancelled; it can't change.",
+    "spec_none_on_date": "No specification of this product applies on the inspection date.",
+    "spec_choose": "Several grades apply on this date. Choose the specification.",
+    "parameter_unknown": "A result is for a parameter that is not in this specification version. Reopen the form and try again.",
+    "inspection_spec_change": "The specification can only change while no results are entered.",
+    "quantity_unit": "Give the quantity with its unit."
   },
   "common": {
     "cancel": "Cancel",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Decision saved",
     "needsReview": "Needs review",
     "notTested": "Not tested",
-    "close": "Close"
+    "close": "Close",
+    "reportOnly": "Report only",
+    "openRef": "Open {ref}"
   },
   "coaScreen": {
     "title": "Certificate of analysis · {lot}",

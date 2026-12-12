@@ -121,7 +121,12 @@ describe("QC-01 logic", () => {
     expect(judgeResult(purity, "NLT 99.9")).toMatchObject({ outcome: "pass" });
     expect(judgeResult(purity, "99.8")).toMatchObject({ outcome: "fail", reason: "below_min", value: "99.8" });
     expect(judgeResult(purity, "high")).toMatchObject({ outcome: "not_evaluated", reason: "unreadable" });
-    expect(judgeResult(purity, "99.95", "ppm")).toMatchObject({ outcome: "not_evaluated", reason: "unit_not_convertible" });
+    // Units are converted like the backend: 99.95 ppm is 0.009995 %, below the 99.9 % minimum.
+    expect(judgeResult(purity, "99.95", "ppm")).toMatchObject({ outcome: "fail", reason: "below_min" });
+    expect(judgeResult(water, "0.05 % w/w")).toMatchObject({ outcome: "pass" });
+    expect(judgeResult(water, "500 mg/kg")).toMatchObject({ outcome: "pass" });
+    expect(judgeResult(water, "2000 ppm")).toMatchObject({ outcome: "fail", reason: "above_max" });
+    expect(judgeResult(water, "0.05 g/L")).toMatchObject({ outcome: "not_evaluated", reason: "unit_not_convertible" });
     expect(judgeResult(param("Appearance"), "clear colourless liquid.")).toMatchObject({ outcome: "pass" });
     expect(judgeResult(param("Appearance"), "Cloudy")).toMatchObject({ outcome: "fail", reason: "not_accepted" });
   });

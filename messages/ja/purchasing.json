@@ -113,9 +113,7 @@
     "insufficient_stock": "このロットで利用可能なのは{available} {unit}のみです。",
     "lot_allocated": "このロットから{reserved}が引き当てられています。先に引当てを解除してください。",
     "subject_unknown": "未完了の受注または出荷を選択してください。",
-    "agency_required": "検査機関の名称を入力してください。",
     "date_future": "日付は未来の日付にはできません。",
-    "lots_required": "ロットを1つ以上選択してください。",
     "has_dependents": "他の記録がまだこの記録を使用しています。",
     "supplier_not_invited": "その仕入先は見積の依頼を受けていません。",
     "exceeds_purchase_order": "残りの支払額（{left}）を超えています。",
@@ -126,7 +124,15 @@
     "hold_reason": "ロットを保留にする理由を入力してください。",
     "order_not_open": "在庫を引き当てられるのは未完了の注文だけです。出荷済み、完了、キャンセルの注文には引き当てできません。",
     "product_mismatch": "このロットは明細とは別の商品のものです。",
-    "concession_reason_required": "不合格の貨物を受け入れるには理由が必要です。"
+    "concession_reason_required": "不合格の貨物を受け入れるには理由が必要です。",
+    "inspection_no_results": "検査を完了する前に結果を入力してください。",
+    "results_need_review": "書類から取り込んだ結果の一部は、検査を完了する前に担当者の確認が必要です。",
+    "inspection_closed": "この検査は完了または取り消し済みのため、変更できません。",
+    "spec_none_on_date": "検査日に適用される、この製品の仕様がありません。",
+    "spec_choose": "この日付には複数のグレードが適用されます。仕様を選んでください。",
+    "parameter_unknown": "この仕様の版にない項目の結果が含まれています。フォームを開き直してもう一度お試しください。",
+    "inspection_spec_change": "仕様を変更できるのは、結果をまだ入力していない間だけです。",
+    "quantity_unit": "数量は単位と一緒に入力してください。"
   },
   "common": {
     "cancel": "キャンセル",
@@ -609,7 +615,9 @@
     "dispositionSaved": "決定を保存しました",
     "needsReview": "要確認",
     "notTested": "未試験",
-    "close": "閉じる"
+    "close": "閉じる",
+    "reportOnly": "報告のみ",
+    "openRef": "{ref}を開く"
   },
   "coaScreen": {
     "title": "分析証明書・{lot}",

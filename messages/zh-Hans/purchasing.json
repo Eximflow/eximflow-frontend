@@ -113,9 +113,7 @@
     "insufficient_stock": "此批次仅剩 {available} {unit} 可用。",
     "lot_allocated": "此批次已预留 {reserved}。请先释放预留。",
     "subject_unknown": "请选择一个未完成的销售订单或货运。",
-    "agency_required": "请填写检验机构名称。",
     "date_future": "日期不能是未来日期。",
-    "lots_required": "请至少选择一个批次。",
     "has_dependents": "仍有其他记录在使用此记录。",
     "supplier_not_invited": "该供应商未被邀请报价。",
     "exceeds_purchase_order": "超出剩余应付金额（{left}）。",
@@ -126,7 +124,15 @@
     "hold_reason": "请说明批次暂扣的原因。",
     "order_not_open": "库存只能预留给未结订单，不能预留给已发运、已关闭或已取消的订单。",
     "product_mismatch": "此批次与该行不是同一产品。",
-    "concession_reason_required": "接收未通过的货物需要说明原因。"
+    "concession_reason_required": "接收未通过的货物需要说明原因。",
+    "inspection_no_results": "请先输入结果，再完成检验。",
+    "results_need_review": "部分取自文件的结果仍需有人核对，才能完成检验。",
+    "inspection_closed": "该检验已完成或已取消，无法更改。",
+    "spec_none_on_date": "检验日期没有适用于此产品的规格。",
+    "spec_choose": "该日期适用多个等级。请选择规格。",
+    "parameter_unknown": "有一项结果对应的参数不在此规格版本中。请重新打开表单后再试。",
+    "inspection_spec_change": "只有在尚未输入任何结果时才能更改规格。",
+    "quantity_unit": "请同时填写数量和单位。"
   },
   "common": {
     "cancel": "取消",
@@ -609,7 +615,9 @@
     "dispositionSaved": "决定已保存",
     "needsReview": "需要复核",
     "notTested": "未检测",
-    "close": "关闭"
+    "close": "关闭",
+    "reportOnly": "仅报告",
+    "openRef": "打开 {ref}"
   },
   "coaScreen": {
     "title": "分析证书 · {lot}",

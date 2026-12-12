@@ -240,10 +240,21 @@ test.describe("audit flows", () => {
     await expect(dialog).toBeHidden();
     // The new check is on the QC tab; open it, complete it, and accept it with a reason.
     await page.getByRole("tab", { name: /^QC/ }).click();
-    await page.getByRole("button", { name: "Open", exact: true }).filter({ visible: true }).first().click();
+    await page.getByRole("button", { name: /^Open INS-/ }).filter({ visible: true }).first().click();
     const record = page.getByRole("dialog").last();
     await expect(record.getByText("Out of specification")).toBeVisible();
     await record.getByRole("button", { name: "Complete inspection" }).click();
-    await expect(record.getByText("Decision on the goods").first()).toBeVisible();
+    // The dialog stays open on the completed record, with the decision form.
+    await expect(record.getByRole("heading", { name: "Decision on the goods" })).toBeVisible();
+    await record.getByRole("combobox", { name: "Decision on the goods" }).click();
+    await page.getByRole("option", { name: "Accepted", exact: true }).click();
+    // The goods failed, so accepting them needs a reason (a concession).
+    await expect(record.getByText("Accepting goods that did not pass needs a reason.")).toBeVisible();
+    await expect(record.getByRole("button", { name: "Save decision" })).toBeDisabled();
+    await record.getByLabel(/^Reason/).fill("Buyer agreed in writing");
+    await record.getByRole("button", { name: "Save decision" }).click();
+    await expect(page.getByText("Decision saved").first()).toBeVisible();
+    await record.getByRole("button", { name: "Close", exact: true }).last().click();
+    await expect(page.getByText(/Accepted/).first()).toBeVisible();
   });
 });

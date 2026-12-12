@@ -6,7 +6,7 @@ import { ErrorPanel, StatusText } from "@/components/patterns";
 import { Button, Dialog, Select, Skeleton, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
 import { concessionIssue, resultsBody } from "@/lib/api/stock";
-import type { Disposition, Inspection, InspectionOutcome, ResultOutcome } from "@/lib/api/stock";
+import type { Disposition, Inspection, InspectionOutcome, InspectionUpdate, ResultOutcome } from "@/lib/api/stock";
 import { useInspection, useUpdateInspection } from "@/lib/api/stock/hooks";
 import { useApiErrorText, useIssueText, useLooseT, usePermSet } from "@/components/products/shared";
 
@@ -14,47 +14,62 @@ const OUTCOME_TONE: Record<InspectionOutcome, "ok" | "block" | "warn"> = { pass:
 const RESULT_TONE: Record<ResultOutcome, "ok" | "block" | "warn" | "info"> = { pass: "ok", fail: "block", reported: "info", not_evaluated: "warn" };
 const DISPOSITIONS: readonly Disposition[] = ["accepted", "rejected", "on_hold"];
 
-export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: () => void }) {
-  const t = useT("purchasing");
-  const q = useInspection(id);
-  return q.data ? (
-    <Body key={q.data.version} ins={q.data} onClose={onClose} />
-  ) : (
-    <Dialog open onClose={onClose} size="lg" title={t("inspect.open")}>
-      <div className="px-5 py-4">{q.error ? <ErrorPanel error={q.error} onRetry={() => void q.refetch()} /> : <Skeleton className="h-24 w-full" />}</div>
-    </Dialog>
-  );
-}
+type Typed = Record<string, { result: string; remarks: string }>;
+const typedFrom = (ins: Inspection): Typed => Object.fromEntries(ins.results.map((r) => [r.spec_parameter_id, { result: r.result ?? "", remarks: r.remarks ?? "" }]));
 
-function Body({ ins, onClose }: { ins: Inspection; onClose: () => void }) {
+/**
+ * One dialog for the whole life of the record: loading, results, completed, decision. It is never remounted when the
+ * record is refetched, so what the person typed and a refused save's message (412, 409, 422) stay on screen.
+ */
+export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: () => void }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
   const errorText = useApiErrorText("purchasing");
   const issueText = useIssueText("purchasing");
   const toast = useToast();
   const { perms } = usePermSet();
-  const update = useUpdateInspection(ins.id);
+  const q = useInspection(id);
+  const ins = q.data;
+  const update = useUpdateInspection(id);
   const canWrite = perms.has("trade:write");
-  const draft = ins.status === "draft";
-  const [typed, setTyped] = useState<Record<string, { result: string; remarks: string }>>(() => Object.fromEntries(ins.results.map((r) => [r.spec_parameter_id, { result: r.result ?? "", remarks: r.remarks ?? "" }])));
-  const [disposition, setDisposition] = useState<Disposition | null>(ins.disposition);
-  const [reason, setReason] = useState(ins.disposition_reason ?? "");
+  const [typed, setTyped] = useState<Typed>({});
+  const [disposition, setDisposition] = useState<Disposition | null>(null);
+  const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [seeded, setSeeded] = useState<string | null>(null);
+  // Seed the form once, when the record first arrives; later refetches don't overwrite what is typed.
+  if (ins && seeded !== ins.id) {
+    setSeeded(ins.id);
+    setTyped(typedFrom(ins));
+    setDisposition(ins.disposition);
+    setReason(ins.disposition_reason ?? "");
+  }
 
+  if (!ins) {
+    return (
+      <Dialog open onClose={onClose} size="lg" title={t("lot.inspections")}>
+        <div className="px-5 py-4">{q.error ? <ErrorPanel error={q.error} onRetry={() => void q.refetch()} /> : <Skeleton className="h-24 w-full" />}</div>
+      </Dialog>
+    );
+  }
+  const draft = ins.status === "draft";
   // Only what changed goes to the backend (a cleared result removes it).
-  const changed = Object.fromEntries(ins.results.filter((r) => typed[r.spec_parameter_id].result.trim() !== (r.result ?? "") || typed[r.spec_parameter_id].remarks.trim() !== (r.remarks ?? "")).map((r) => [r.spec_parameter_id, typed[r.spec_parameter_id]]));
+  const row = (pid: string) => typed[pid] ?? { result: "", remarks: "" };
+  const changed = Object.fromEntries(ins.results.filter((r) => row(r.spec_parameter_id).result.trim() !== (r.result ?? "") || row(r.spec_parameter_id).remarks.trim() !== (r.remarks ?? "")).map((r) => [r.spec_parameter_id, row(r.spec_parameter_id)]));
   const had = new Set(ins.results.filter((r) => r.result !== null).map((r) => r.spec_parameter_id));
   const issue = concessionIssue(ins.outcome, disposition, reason);
 
-  const send = async (body: Parameters<typeof update.mutateAsync>[0]["body"], done: string) => {
+  /** Sends one PATCH; on success the form is re-seeded from the server's answer, on failure everything typed stays. */
+  const send = async (body: InspectionUpdate, done: string) => {
     setError(null);
     try {
-      await update.mutateAsync({ body, version: ins.version });
+      const next = await update.mutateAsync({ body, version: ins.version });
+      setTyped(typedFrom(next));
+      setDisposition(next.disposition);
+      setReason(next.disposition_reason ?? "");
       toast(done, { tone: "ok" });
-      return true;
     } catch (err) {
       setError(errorText(err));
-      return false;
     }
   };
   const decision = disposition ? { disposition, disposition_reason: reason.trim() || null } : null;
@@ -76,7 +91,7 @@ function Body({ ins, onClose }: { ins: Inspection; onClose: () => void }) {
               <Button variant="secondary" loading={update.isPending} disabled={!Object.keys(changed).length} onClick={() => void send({ results: resultsBody(changed, had) }, t("inspect.resultsSaved"))}>
                 {t("inspect.saveResults")}
               </Button>
-              <Button variant="primary" loading={update.isPending} onClick={async () => void ((await send({ results: resultsBody(changed, had), status: "completed" }, t("inspect.completed", { ref: ins.ref }))) && onClose())}>
+              <Button variant="primary" loading={update.isPending} onClick={() => void send({ results: resultsBody(changed, had), status: "completed" }, t("inspect.completed", { ref: ins.ref }))}>
                 {t("inspect.complete")}
               </Button>
             </>
@@ -105,12 +120,12 @@ function Body({ ins, onClose }: { ins: Inspection; onClose: () => void }) {
                 </span>
               </span>
               {draft && canWrite ? (
-                <TextInput label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={typed[r.spec_parameter_id].result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...p[r.spec_parameter_id], result: v } }))} />
+                <TextInput label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={row(r.spec_parameter_id).result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), result: v } }))} />
               ) : (
                 <span className="mono tabular text-[13.5px] text-ink">{r.result ? `${r.result}${r.result_unit ? ` ${r.result_unit}` : ""}` : "—"}</span>
               )}
               {draft && canWrite ? (
-                <TextInput label={t("inspect.remarksFor", { name: r.parameter })} labelHidden value={typed[r.spec_parameter_id].remarks} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...p[r.spec_parameter_id], remarks: v } }))} />
+                <TextInput label={t("inspect.remarksFor", { name: r.parameter })} labelHidden value={row(r.spec_parameter_id).remarks} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), remarks: v } }))} />
               ) : (
                 <span className="text-[12.5px] text-ink-3">{r.remarks ?? ""}</span>
               )}

@@ -43,7 +43,8 @@ describe("QC-01 record an inspection", () => {
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     const body = spy.mock.calls[0][0];
     expect(body).toMatchObject({ product_id: expect.any(String), lot_id: lotId(1), batch_number: "NS/IPA/0919", inspection_type: "incoming", results_source: "internal_lab" });
-    expect(body.spec_id ?? null).toBeNull();
+    // The version whose parameters were on screen (in force on the date) is sent.
+    expect(body.spec_id).toEqual(expect.any(String));
     // Only the typed parameters are sent, and never an outcome.
     expect(body.results).toHaveLength(2);
     expect(JSON.stringify(body)).not.toMatch(/outcome/);
@@ -72,5 +73,23 @@ describe("QC-01 complete and decide", () => {
     await user.click(screen.getByRole("button", { name: "Save decision" }));
     await waitFor(() => expect(spy).toHaveBeenCalledTimes(2));
     expect(spy.mock.calls[1][1]).toEqual({ disposition: "accepted", disposition_reason: "Buyer agreed in writing" });
+  });
+});
+
+describe("QC-01 a refused save keeps what was typed", () => {
+  it("shows the 412 message, keeps the typed result and the same dialog after the record is refetched", async () => {
+    const made = await mockStockApi.createInspection({ product_id: (await mockStockApi.lot(lotId(1))).product_id, inspection_type: "incoming", lot_id: lotId(1), results_source: "internal_lab", results: [] });
+    const user = userEvent.setup();
+    renderWithProviders(<InspectionDetailDialog id={made.id} onClose={vi.fn()} />);
+    const water = (await screen.findByLabelText("Result for Water")) as HTMLInputElement;
+    await user.type(water, "0.07");
+    // Someone else changes the record first: our version is stale.
+    await mockStockApi.updateInspection(made.id, { notes: "changed elsewhere" }, made.version);
+    await user.click(screen.getByRole("button", { name: "Save results" }));
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    // The record is refetched with the new version; the field, and the dialog, are the same.
+    await waitFor(() => expect((screen.getByLabelText("Result for Water") as HTMLInputElement).value).toBe("0.07"));
+    expect(screen.getByLabelText("Result for Water")).toBe(water);
+    expect(screen.getByRole("alert")).toBeTruthy();
   });
 });

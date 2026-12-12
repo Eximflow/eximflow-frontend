@@ -3,8 +3,7 @@
  * (`LotRead`, `LotDetail`, `StockRowRead`). Rules (API_PLAN §6 + ADR 0140): receipts only against issued, open
  * purchase orders, accepted + rejected = received, over-receipt beyond tolerance refused, accepted quantities become
  * available lots numbered LOT-yy-nnnn (a QC hold is a separate action); reversing needs a reason and untouched lots; only available (not on hold, unexpired) free
- * stock can be reserved; holding a reserved lot is refused; inspections set lots' status (the old QC verdict becomes
- * the lot status here, in the mock only). Available quantity is 0 for held, reversed and expired lots.
+ * stock can be reserved; holding a reserved lot is refused; inspections are judged by ./judge and never change a lot (ADR 0135). Available quantity is 0 for held, reversed and expired lots.
  */
 import { mockResponse } from "@/lib/api/core/mock";
 import type { Schema } from "@/lib/api/core/typed";

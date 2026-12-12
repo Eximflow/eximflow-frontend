@@ -113,9 +113,7 @@
     "insufficient_stock": "Hanya {available} {unit} yang tersedia pada lot ini.",
     "lot_allocated": "{reserved} dicadangkan dari lot ini. Lepaskan dahulu pencadangannya.",
     "subject_unknown": "Pilih pesanan penjualan atau pengiriman yang terbuka.",
-    "agency_required": "Sebutkan lembaga inspeksi.",
     "date_future": "Tanggal tidak boleh di masa depan.",
-    "lots_required": "Pilih setidaknya satu lot.",
     "has_dependents": "Catatan lain masih menggunakan catatan ini.",
     "supplier_not_invited": "Pemasok tersebut tidak diminta menawarkan harga.",
     "exceeds_purchase_order": "Itu melebihi sisa yang harus dibayar ({left}).",
@@ -126,7 +124,15 @@
     "hold_reason": "Isi alasan lot ditahan.",
     "order_not_open": "Stok hanya dapat dicadangkan untuk pesanan terbuka, bukan yang sudah dikirim, ditutup, atau dibatalkan.",
     "product_mismatch": "Lot ini untuk produk yang berbeda dari baris.",
-    "concession_reason_required": "Menerima barang yang tidak lolos memerlukan alasan."
+    "concession_reason_required": "Menerima barang yang tidak lolos memerlukan alasan.",
+    "inspection_no_results": "Masukkan hasil sebelum menyelesaikan inspeksi.",
+    "results_need_review": "Beberapa hasil yang diambil dari dokumen masih perlu diperiksa seseorang sebelum inspeksi diselesaikan.",
+    "inspection_closed": "Inspeksi ini sudah selesai atau dibatalkan dan tidak bisa diubah.",
+    "spec_none_on_date": "Tidak ada spesifikasi produk ini yang berlaku pada tanggal inspeksi.",
+    "spec_choose": "Beberapa mutu berlaku pada tanggal ini. Pilih spesifikasinya.",
+    "parameter_unknown": "Ada hasil untuk butir yang tidak ada di versi spesifikasi ini. Buka formulir lagi dan coba lagi.",
+    "inspection_spec_change": "Spesifikasi hanya bisa diganti selama belum ada hasil yang dimasukkan.",
+    "quantity_unit": "Isi jumlah beserta satuannya."
   },
   "common": {
     "cancel": "Batal",
@@ -609,7 +615,9 @@
     "dispositionSaved": "Keputusan disimpan",
     "needsReview": "Perlu ditinjau",
     "notTested": "Tidak diuji",
-    "close": "Tutup"
+    "close": "Tutup",
+    "reportOnly": "Hanya dilaporkan",
+    "openRef": "Buka {ref}"
   },
   "coaScreen": {
     "title": "Sertifikat analisis · {lot}",

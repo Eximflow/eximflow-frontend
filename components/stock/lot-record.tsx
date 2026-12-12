@@ -196,7 +196,7 @@ export function LotScreen({ id }: { id: string }) {
                               {i.disposition ? ` · ${lt(`inspect.dispositions.${i.disposition}`)}` : ""} · <DateText value={i.inspected_on} />
                             </span>
                           </span>
-                          <Button size="sm" variant="ghost" onClick={() => setDialog({ open: i.id })}>
+                          <Button size="sm" variant="ghost" aria-label={t("inspect.openRef", { ref: i.ref })} onClick={() => setDialog({ open: i.id })}>
                             {t("inspect.open")}
                           </Button>
                         </li>
