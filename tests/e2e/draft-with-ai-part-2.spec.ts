@@ -63,7 +63,7 @@ test.describe("cost sheet (QUO-03)", () => {
   test("drafts a line's costs from a supplier quote; the amounts are marked and nothing is saved", async ({ page }) => {
     await page.goto(`/sales/quotations/${QT0125}?tab=costing`);
     await expect(page.getByTestId("cost-sheet")).toBeVisible();
-    await draftFromText(page, page.getByRole("button", { name: "Draft with AI", exact: true }).filter({ visible: true }), "Supplier quote: unit cost 412.50, packing 4.50, prices in USD");
+    await draftFromText(page, page.getByTestId("cost-sheet").getByRole("button", { name: "Draft with AI", exact: true }), "Supplier quote: unit cost 412.50, packing 4.50, prices in USD");
     await expect(page.getByLabel(/^Unit cost/).filter({ visible: true }).first()).toHaveValue("412.5");
     await expect(page.getByText(FROM_SOURCE, { exact: true }).filter({ visible: true }).first()).toBeVisible();
     await noHorizontalScroll(page);
