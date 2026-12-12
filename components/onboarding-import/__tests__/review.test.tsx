@@ -95,7 +95,7 @@ describe("IMX-05 review: list (AC1)", () => {
     expect(alNoor).not.toHaveTextContent("Unnamed record");
     expect(within(alNoor).getByRole("link", { name: "Open record" }).getAttribute("href")).toMatch(/^\/parties\//);
     expect(rowOf("Sunrise Foods")).toHaveTextContent("1 error");
-    expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Read from the document text");
+    expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent("Read from the document text");
     // other kind, other query
     fireEvent.click(kindTab(/Products 4/));
     await screen.findByRole("button", { name: "Review Cotton T-shirts" });
@@ -408,13 +408,13 @@ describe("IMX-05 review: bulk (AC6)", () => {
   it("ac6_bulk_partial_results: a row someone else already decided shows its decided state and leaves the selection", async () => {
     await readEverything();
     renderWithProviders(<Harness />);
-    await screen.findByRole("button", { name: "Review Pacific Rim Imports" });
-    const p = (await callOp("list_onboarding_proposals", { path: { onboarding_import_id: OPEN_BATCH_ID }, query: { kind: "party" } })).items.find((x) => x.values.legal_name === "Pacific Rim Imports")!;
+    await screen.findByRole("button", { name: "Review Demo Pacific Rim Imports" });
+    const p = (await callOp("list_onboarding_proposals", { path: { onboarding_import_id: OPEN_BATCH_ID }, query: { kind: "party" } })).items.find((x) => x.values.legal_name === "Demo Pacific Rim Imports")!;
     await callOp("reject_onboarding_proposal", { path: { onboarding_import_id: OPEN_BATCH_ID, proposal_id: p.id }, ifMatch: 'W/"1"' });
-    fireEvent.click(screen.getByRole("checkbox", { name: "Select Pacific Rim Imports" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Demo Pacific Rim Imports" }));
     fireEvent.click(within(screen.getByTestId("bulk-bar")).getByRole("button", { name: "Accept selected" }));
-    await waitFor(() => expect(rowOf("Pacific Rim Imports")).toHaveTextContent("Rejected"));
-    expect(rowOf("Pacific Rim Imports")).toHaveTextContent(rv.errors.proposal_decided);
+    await waitFor(() => expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent("Rejected"));
+    expect(rowOf("Demo Pacific Rim Imports")).toHaveTextContent(rv.errors.proposal_decided);
     expect(screen.getByTestId("bulk-summary")).toHaveTextContent("0 created · 0 linked · 1 need fixing");
     await waitFor(() => expect(screen.getByTestId("bulk-bar")).not.toHaveTextContent("selected"));
   });

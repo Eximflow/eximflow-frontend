@@ -135,8 +135,8 @@ const RECEIVED: RecvSpec[] = [
   { key: "0415-sb", ship: "EXP-0415", type: "EXPORT_DECL", filename: "SB_4471920_INMUN1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -13, locked: true, via: "upload" },
   { key: "0402-sb", ship: "EXP-0402", type: "EXPORT_DECL", filename: "SB_4318277_INNSA1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -31, locked: true, via: "upload" },
   { key: "0421-sb", ship: "EXP-0421", type: "EXPORT_DECL", filename: "SB_4502233_INMAA1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -7, locked: true, via: "upload" },
-  { key: "0107-ci", ship: "IMP-0107", type: "CI", filename: "KRC-INV-26-0388.pdf", issuer: "Kansai Resin Co., Ltd.", status: "in_review", days: -8, low: { "goods.hs_code": 0.77, "invoice.amount": 0.86 }, extraction: "needs_review", via: "email" },
-  { key: "0107-pl", ship: "IMP-0107", type: "PL", filename: "KRC-PL-26-0388.pdf", issuer: "Kansai Resin Co., Ltd.", status: "approved", days: -8, via: "email" },
+  { key: "0107-ci", ship: "IMP-0107", type: "CI", filename: "KRC-INV-26-0388.pdf", issuer: "Demo Kansai Resin Co., Ltd.", status: "in_review", days: -8, low: { "goods.hs_code": 0.77, "invoice.amount": 0.86 }, extraction: "needs_review", via: "email" },
+  { key: "0107-pl", ship: "IMP-0107", type: "PL", filename: "KRC-PL-26-0388.pdf", issuer: "Demo Kansai Resin Co., Ltd.", status: "approved", days: -8, via: "email" },
   { key: "0107-bl", ship: "IMP-0107", type: "BL", filename: "ONEYOSAF20581900.pdf", issuer: "ONE", status: "approved", days: -7, pages: 2, twists: { "notify.text": "Demo Exports Pvt Ltd, Goregaon (E), Mumbai" }, via: "email" },
 ];
 
@@ -665,13 +665,13 @@ export function buildSeed(now = Date.now()): Seed {
     set(
       "0409-lc",
       {
-        name: "LC presentation — Nordbank",
+        name: "LC presentation — Demo Nordbank",
         shipment_id: s0409.id,
         shipment_ref: s0409.ref,
         purpose: "bank_presentation",
         lc_id: uid(`lc:${s0409.lc!.number}`),
         recipient_party_id: partyId("nordbank"),
-        recipient_name: "Nordbank AG, Hamburg",
+        recipient_name: "Demo Nordbank AG, Hamburg",
         items: [item("0409-ci", 1, 3, 3), item("0409-pl", 2, 1, 3), item("0409-ins", 3, 2, 0), item("0409-coa", 4, 1, 1)],
         status: "draft",
         merged_document_id: null,
@@ -684,7 +684,7 @@ export function buildSeed(now = Date.now()): Seed {
     set(
       "0430-buyer",
       {
-        name: "Advance copies to Andes Industrial",
+        name: "Advance copies to Demo Andes Industrial",
         shipment_id: s0430.id,
         shipment_ref: s0430.ref,
         purpose: "buyer",

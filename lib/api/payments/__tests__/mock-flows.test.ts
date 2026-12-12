@@ -145,7 +145,7 @@ describe("invoices", () => {
     expect(late.items.map((i) => i.ref)).toEqual(["INV-2026-0144"]);
     expect(late.totals).toEqual([{ currency: "USD", count: 1, amount: "18900.00" }]);
     const byCustomer = await invoicesApi.board({ group_by: "customer" });
-    const sabor = byCustomer.groups.find((g) => g.label === "Sabor do Campo Alimentos Ltda")!;
+    const sabor = byCustomer.groups.find((g) => g.label === "Sabor do Demo Campo Alimentos Ltda")!;
     expect(sabor.payment_pattern?.label).toBe("Usually pays 12 days late");
   });
 
@@ -443,7 +443,7 @@ describe("P1 resources (MOCK endpoints)", () => {
     expect(req.approval_id).toBeNull();
     const drafted = await proceedsApi.draftRequestLetter(req.id);
     expect(drafted.letter_document_id).not.toBeNull();
-    const bank = await partiesApi.create({ legal_name: "Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: "rrq-bank" });
+    const bank = await partiesApi.create({ legal_name: "Demo Harbour Commercial Bank Ltd", roles: ["bank"], country: "IN" }, { idempotencyKey: "rrq-bank" });
     const proposed = await proceedsApi.sendRequest(req.id, { bank_party_id: bank.id, contact_ids: ["c-1"] }, drafted.version);
     expect(proposed.approval_id).not.toBeNull();
     expect(proposed.status).toBe("draft");

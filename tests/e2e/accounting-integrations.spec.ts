@@ -67,10 +67,10 @@ test.describe("Accounting books (SET-13)", () => {
     await expect(rows).toHaveCount(7);
     // Newest first: the queued receipt and the sent invoice come before the failed customer.
     await expect(rows.filter({ hasText: "INV/26-27/0212" }).getByRole("button", { name: /Retry/ })).toBeDisabled();
-    const failed = rows.filter({ hasText: "Hanseatic Chemie GmbH" });
+    const failed = rows.filter({ hasText: "Demo Hanseatic Chemie GmbH" });
     await expect(failed).toContainText("Failed");
     await failed.getByRole("button", { name: /Retry/ }).click();
-    await expect(page.getByText(/Sending Hanseatic Chemie GmbH again/)).toBeVisible();
+    await expect(page.getByText(/Sending Demo Hanseatic Chemie GmbH again/)).toBeVisible();
     await expect(failed).toContainText("Queued");
   });
 

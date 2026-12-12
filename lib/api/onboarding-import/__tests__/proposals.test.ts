@@ -208,7 +208,7 @@ describe("onboarding import proposals: operations", () => {
     await expect(callOp("list_onboarding_proposals", { path: { onboarding_import_id: "00000000-0000-4000-8000-0000000000aa" } })).rejects.toMatchObject({ status: 404, code: "onboarding_import_not_found" });
     // the batch's counts follow the decisions
     asRole("owner");
-    const p: OnboardingProposal = await named(OPEN_BATCH_ID, "Pacific Rim Imports");
+    const p: OnboardingProposal = await named(OPEN_BATCH_ID, "Demo Pacific Rim Imports");
     await acceptProposal(p);
     const batch = await callOp("get_onboarding_import", { path: { onboarding_import_id: OPEN_BATCH_ID } });
     expect(batch.proposals_by_kind.party).toEqual({ proposed: 7, created: 1, linked: 0, rejected: 0 });

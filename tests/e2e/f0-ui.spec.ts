@@ -57,7 +57,7 @@ test.describe("keyboard paths", () => {
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
-    await expect(buyer).toHaveValue("Vale Verde Alimentos");
+    await expect(buyer).toHaveValue("Demo Vale Verde Alimentos");
     await buyer.fill("Fjord Paints");
     await expect(page.getByRole("option", { name: "+ Add “Fjord Paints” as a buyer" })).toBeVisible();
     await page.keyboard.press("Escape");
@@ -92,11 +92,11 @@ test.describe("keyboard paths", () => {
     await open(page);
     await show(page, "overlays");
     await page.getByRole("button", { name: "Archive party" }).click();
-    const dialog = page.getByRole("dialog", { name: "Archive Rheinfeld Chemie?" });
+    const dialog = page.getByRole("dialog", { name: "Archive Demo Rheinfeld Chemie?" });
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: "Archive party" }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Archived Rheinfeld Chemie" })).toBeVisible();
-    await page.getByRole("status").filter({ hasText: "Archived Rheinfeld Chemie" }).getByRole("button", { name: "Undo" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Archived Demo Rheinfeld Chemie" })).toBeVisible();
+    await page.getByRole("status").filter({ hasText: "Archived Demo Rheinfeld Chemie" }).getByRole("button", { name: "Undo" }).click();
     await expect(page.getByText("Archived. Restore from the party’s History.")).toBeHidden();
   });
 
@@ -105,7 +105,7 @@ test.describe("keyboard paths", () => {
     await show(page, "overlays");
     const trigger = page.getByRole("button", { name: "Record (720)" });
     await trigger.click();
-    const drawer = page.getByRole("dialog", { name: "EXP-0418 · Rheinfeld Chemie" });
+    const drawer = page.getByRole("dialog", { name: "EXP-0418 · Demo Rheinfeld Chemie" });
     await expect(drawer).toBeVisible();
     const box = await drawer.boundingBox();
     const vw = page.viewportSize()!.width;

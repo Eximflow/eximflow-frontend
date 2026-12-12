@@ -154,11 +154,11 @@ export function buildMoneySeed(): MoneyState {
       );
       allocateIrm(irm1.id, { lines: [{ invoice_id: i141.id, amount: "48600.00" }] }, undefined, at(-26));
       createIrm(
-        { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
+        { reference: "IRM0026133104", amount: "63955.00", currency: "USD", remittance_date: day(-2), bank_code: "HDFC0000060", branch_code: "0510005", purpose_code: "P0102", remitter_name: "Demo Great Lakes Industrial Supply Inc.", remitter_country: "US", payment_id: p3.id },
         at(-2),
       );
       const irm3 = createIrm(
-        { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
+        { reference: "IRM0026051220", amount: "15000.00", currency: "GBP", remittance_date: day(-168), bank_code: "ICIC0000104", branch_code: "6390007", purpose_code: "P0102", remitter_name: "Demo Thames Valley Foods Ltd", remitter_country: "GB", payment_id: p8.id },
         at(-168),
       );
       allocateIrm(irm3.id, { lines: [{ invoice_id: i152.id, amount: "15000.00" }] }, undefined, at(-166));

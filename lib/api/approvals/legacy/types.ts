@@ -14,7 +14,7 @@ export type ApprovalChannel = "email" | "whatsapp" | "decision";
 export type RiskFlag = "money" | "bank_details" | "first_contact" | "government_filing";
 
 export interface ApprovalTarget {
-  /** "BlueWave Logistics", "Ravi · BlueWave", "3 quotes · INMUN → USSAV" */
+  /** "Demo BlueWave Logistics", "Ravi · BlueWave", "3 quotes · INMUN → USSAV" */
   name: string;
   /** Used in "Send messages like this to … without asking". */
   short_name: string;

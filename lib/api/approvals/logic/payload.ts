@@ -67,7 +67,7 @@ export interface EvidenceRef {
 }
 
 export interface ReasoningView {
-  /** What started it: "BL draft received from BlueWave Logistics". */
+  /** What started it: "BL draft received from Demo BlueWave Logistics". */
   trigger: string | null;
   /** Why, in a sentence or two. */
   reasoning: string | null;

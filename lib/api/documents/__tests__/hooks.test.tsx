@@ -58,9 +58,9 @@ describe("query hooks", () => {
   it("previews HTML and keeps the last one while the next loads", async () => {
     const { wrapper } = setup();
     const { result, rerender } = renderHook(({ type }) => useDocumentPreview({ type, shipment_id: S("EXP-0430") }), { wrapper, initialProps: { type: "CI" as "CI" | "PL" } });
-    await waitFor(() => expect(result.current.data).toContain("Andes Industrial"));
+    await waitFor(() => expect(result.current.data).toContain("Demo Andes Industrial"));
     rerender({ type: "PL" });
-    expect(result.current.data).toContain("Andes Industrial");
+    expect(result.current.data).toContain("Demo Andes Industrial");
     await waitFor(() => expect(result.current.isPlaceholderData).toBe(false));
   });
 });

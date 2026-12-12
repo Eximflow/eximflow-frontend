@@ -31,7 +31,7 @@ describe("shipping instructions mock", () => {
 
   it("saves corrections with the SI's version; a stale one is a 412", async () => {
     const si = await shippingInstructionsApi.get(S.s0418);
-    const r = await shippingInstructionsApi.save(S.s0418, { also_notify: "Hamburg Customs Brokers GmbH" }, { ifMatch: etagFor(si.version) });
+    const r = await shippingInstructionsApi.save(S.s0418, { also_notify: "Demo Hamburg Customs Brokers GmbH" }, { ifMatch: etagFor(si.version) });
     expect(r.data).toMatchObject({ version: 2, status: "draft", edited_fields: ["also_notify"] });
     expect(r.etag).toBe(etagFor(2));
     expect((await apiError(shippingInstructionsApi.save(S.s0418, { also_notify: "x" }, { ifMatch: etagFor(1) }))).kind).toBe("precondition_failed");
@@ -46,7 +46,7 @@ describe("shipping instructions mock", () => {
     expect(first.code).toBe("first_contact_unconfirmed");
     expect(first.problem.details?.contacts).toEqual([{ id: PARTIES.atlas.contacts[0].id, name: "Carlos Ortega" }]);
     const msg = await shippingInstructionsApi.send(S.s0421, { confirm_first_contact: true });
-    expect(msg).toMatchObject({ status: "queued", channel: "email", party_name: "Atlas Freight Forwarding LLC", subject: "Shipping instructions: EXP-0421" });
+    expect(msg).toMatchObject({ status: "queued", channel: "email", party_name: "Demo Atlas Freight Forwarding LLC", subject: "Shipping instructions: EXP-0421" });
     expect(new Date(msg.undo_until!).getTime()).toBeGreaterThan(Date.now());
     expect(msg.attachments[0].document_id).toBe(doc.document_id);
     expect((await shippingInstructionsApi.get(S.s0421)).status).toBe("sent");

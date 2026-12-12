@@ -234,7 +234,7 @@ const SPECS: Spec[] = [
   },
   // ---- suppliers
   {
-    key: "gujarat-dyes", legal: "Gujarat Dyestuff Industries Private Limited", display: "Gujarat Dyestuff", roles: ["supplier"], country: "IN",
+    key: "gujarat-dyes", legal: "Demo Gujarat Dyestuff Industries Private Limited", display: "Gujarat Dyestuff", roles: ["supplier"], country: "IN",
     taxIds: [{ type: "GSTIN", value: gstin("24", "AAKCG4821Q") }, { type: "PAN", value: "AAKCG4821Q" }], domains: ["gujaratdyes.example"], currency: "INR", terms: 30, channel: "whatsapp", language: "gu", createdDaysAgo: 900,
     contacts: [["Hitesh Patel", "Sales", "hitesh@gujaratdyes.example", "+917926401234", "+919825012345", "whatsapp", "gu", true], ["Nirali Shah", "Accounts", "accounts@gujaratdyes.example", "+917926401250", null, "email", "en"]],
     addresses: [["registered", "Plot 2204, GIDC Phase IV", "Vatva", "Ahmedabad", "Gujarat", "382445", true], ["pickup", "Plot 2210, GIDC Phase IV", "Vatva", "Ahmedabad", "Gujarat", "382445", true]],
@@ -242,7 +242,7 @@ const SPECS: Spec[] = [
     dependents: [dep("purchase_order", "Purchase orders", ["PO-0117", "PO-0121"])],
   },
   {
-    key: "pune-castings", legal: "Deccan Precision Castings LLP", display: "Deccan Castings", roles: ["supplier"], country: "IN",
+    key: "pune-castings", legal: "Demo Deccan Precision Castings LLP", display: "Deccan Castings", roles: ["supplier"], country: "IN",
     taxIds: [{ type: "GSTIN", value: gstin("27", "AAFFD7310K") }, { type: "IEC", value: "AAFFD7310K" }], domains: ["deccancastings.example"], currency: "INR", terms: 45, channel: "email", language: "mr", createdDaysAgo: 330,
     contacts: [["Rohan Kulkarni", "Partner", "rohan@deccancastings.example", "+912027101234", "+919822012345", "phone", "mr", true]],
     addresses: [["registered", "Gat No. 418, Chakan MIDC", "Phase II", "Pune", "Maharashtra", "410501", true]],
@@ -307,7 +307,7 @@ const SPECS: Spec[] = [
     addresses: [["registered", "1 Lime Street Passage", null, "London", null, "EC3M 7HA", true]],
   },
   {
-    key: "pvoc-kenya", legal: "East Africa Conformity Inspection Services Ltd", display: "EACIS", roles: ["inspection_agency"], country: "KE",
+    key: "pvoc-kenya", legal: "East Demo Africa Conformity Inspection Services Ltd", display: "EACIS", roles: ["inspection_agency"], country: "KE",
     taxIds: [{ type: "PIN", value: "P052345678Y" }], domains: ["eacis.example"], currency: "USD", channel: "email", language: "en", createdDaysAgo: 90,
     contacts: [["Certificates desk", null, "coc@eacis.example", "+254207654321", null, "email", "en", true]],
     addresses: [["registered", "Upper Hill Road, Block C", null, "Nairobi", "Nairobi", "00100", true]],
@@ -428,21 +428,21 @@ interface BankSpec {
 
 const BANKS: BankSpec[] = [
   {
-    party: "rhein-chemie", label: "EUR refunds", currency: "EUR", country: "DE", holder: "Demo Chemie Handels GmbH", bank: "Hanse Handelsbank AG", bankAddress: "Ballindamm 7, 20095 Hamburg",
+    party: "rhein-chemie", label: "EUR refunds", currency: "EUR", country: "DE", holder: "Demo Chemie Handels GmbH", bank: "Demo Hanse Handelsbank AG", bankAddress: "Ballindamm 7, 20095 Hamburg",
     iban: iban("DE", "200400600123456700"), swift: "HHBKDEHHXXX", isDefault: true, createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 300,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 299, method: "call_back", note: "Called Mehmet Yilmaz (AP) on +49 40 30901100 from their website; confirmed IBAN." },
   },
   {
-    party: "gujarat-dyes", label: "INR current account", currency: "INR", country: "IN", holder: "Gujarat Dyestuff Industries Private Limited", bank: "Sabarmati Co-operative Bank", bankAddress: "Ashram Road, Ahmedabad 380009",
+    party: "gujarat-dyes", label: "INR current account", currency: "INR", country: "IN", holder: "Demo Gujarat Dyestuff Industries Private Limited", bank: "Sabarmati Co-operative Bank", bankAddress: "Ashram Road, Ahmedabad 380009",
     account: "50200012345678", routing: ["IFSC", "SBCB0001234"], swift: "SBCBINBBXXX", isDefault: true, createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 24 * 400,
     verified: { by: MEMBERS.finance.userId, hoursAgo: 24 * 399, method: "bank_letter", note: "Cancelled cheque and bank letter on file; matched with GST certificate name." },
   },
   {
-    party: "gujarat-dyes", label: "New INR account (changed)", currency: "INR", country: "IN", holder: "Gujarat Dyestuff Industries Pvt Ltd", bank: "Narmada Commercial Bank", bankAddress: "CG Road, Ahmedabad 380006",
+    party: "gujarat-dyes", label: "New INR account (changed)", currency: "INR", country: "IN", holder: "Demo Gujarat Dyestuff Industries Pvt Ltd", bank: "Narmada Commercial Bank", bankAddress: "CG Road, Ahmedabad 380006",
     account: "91802004567812", routing: ["IFSC", "NCBK0000456"], createdBy: MEMBERS.purchasing.userId, changedHoursAgo: 20,
   },
   {
-    party: "pune-castings", label: "INR collections", currency: "INR", country: "IN", holder: "Deccan Precision Castings LLP", bank: "Sahyadri Bank", account: "001234567890", routing: ["IFSC", "SHYB0000418"],
+    party: "pune-castings", label: "INR collections", currency: "INR", country: "IN", holder: "Demo Deccan Precision Castings LLP", bank: "Sahyadri Bank", account: "001234567890", routing: ["IFSC", "SHYB0000418"],
     isDefault: true, createdBy: MEMBERS.owner.userId, changedHoursAgo: 30,
   },
   {
@@ -465,7 +465,7 @@ const BANKS: BankSpec[] = [
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 499, method: "in_person", note: "Confirmed at their Hamburg office visit, signed bank confirmation." },
   },
   {
-    party: "elbe-forwarding", label: "Old EUR account", currency: "EUR", country: "DE", holder: "Demo Elbe Logistics & Forwarding GmbH", bank: "Hanse Handelsbank AG", iban: iban("DE", "200400600765432100"), swift: "HHBKDEHHXXX",
+    party: "elbe-forwarding", label: "Old EUR account", currency: "EUR", country: "DE", holder: "Demo Elbe Logistics & Forwarding GmbH", bank: "Demo Hanse Handelsbank AG", iban: iban("DE", "200400600765432100"), swift: "HHBKDEHHXXX",
     createdBy: MEMBERS.finance.userId, changedHoursAgo: 24 * 900, archivedDaysAgo: 200,
     verified: { by: MEMBERS.owner.userId, hoursAgo: 24 * 899, method: "call_back", note: "Verified at onboarding." },
   },

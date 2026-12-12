@@ -138,14 +138,14 @@ test.describe("acceptance: one export from sign-in to reports, AI off", () => {
     await page.keyboard.press("c");
     const drawer = page.getByRole("dialog", { name: "Add party" });
     await expect(drawer).toBeVisible();
-    await drawer.getByLabel("Legal name").fill("Harbour Lights Trading GmbH");
+    await drawer.getByLabel("Legal name").fill("Demo Harbour Lights Trading GmbH");
     await drawer.getByRole("combobox", { name: "Country" }).click();
     await page.keyboard.type("Germany");
     await page.keyboard.press("Enter");
     await drawer.getByLabel("Legal name").focus();
     await page.keyboard.press("ControlOrMeta+Enter");
     await expect(page).toHaveURL(/\/parties\/[0-9a-f-]{36}/, { timeout: 15_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "Harbour Lights Trading GmbH" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Harbour Lights Trading GmbH" })).toBeVisible();
 
     // A product (keyboard: N opens New product).
     if (noKeyboard(page)) return;

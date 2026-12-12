@@ -84,7 +84,7 @@ export function ownerDashboardFixture(period: DashboardPeriod = "month", visible
   ];
   const proceeds: ProceedsItem[] = [
     { source: "invoice", source_label: "Export invoice", invoice_id: OWNER_IDS.invoice1, invoice_ref: "EXP/26-27/0112", realisation_id: null, customer_name: "Demo Northwind GmbH", shipment_id: OWNER_IDS.ship1, currency: "USD", amount: visible ? "18500.0000" : null, deadline: day(-9), days_left: -9, href: `/payments/invoices/${OWNER_IDS.invoice1}` },
-    { source: "invoice", source_label: "Export invoice", invoice_id: OWNER_IDS.invoice2, invoice_ref: "EXP/26-27/0118", realisation_id: null, customer_name: "Atlas Foods BV", shipment_id: OWNER_IDS.ship2, currency: "EUR", amount: visible ? "7200.0000" : null, deadline: day(5), days_left: 5, href: `/payments/invoices/${OWNER_IDS.invoice2}` },
+    { source: "invoice", source_label: "Export invoice", invoice_id: OWNER_IDS.invoice2, invoice_ref: "EXP/26-27/0118", realisation_id: null, customer_name: "Demo Atlas Foods BV", shipment_id: OWNER_IDS.ship2, currency: "EUR", amount: visible ? "7200.0000" : null, deadline: day(5), days_left: 5, href: `/payments/invoices/${OWNER_IDS.invoice2}` },
   ];
   const shipments: AtRiskShipment[] = [
     { id: OWNER_IDS.ship1, ref: "EXP-0409", phase: "pre_shipment", risk_level: "blocking", risk_label: "Blocking", reason: "BL draft does not match the invoice", etd: fromNow(3 * DAY), tracks: tracks(["gated_in", "Gated in"], ["in_progress", "In progress"], ["invoiced", "Invoiced"]) },
@@ -144,8 +144,8 @@ export function ownerDashboardFixture(period: DashboardPeriod = "month", visible
     },
     top_buyers: [
       { party_id: OWNER_IDS.northwind, name: "Demo Northwind GmbH", turnover: figure([["USD", 64000, 4]], visible), share_pct: visible ? "26.51" : null, href: `/parties/${OWNER_IDS.northwind}` },
-      { party_id: OWNER_IDS.atlas, name: "Atlas Foods BV", turnover: figure([["EUR", 52000, 4]], visible), share_pct: visible ? "24.62" : null, href: `/parties/${OWNER_IDS.atlas}` },
-      { party_id: OWNER_IDS.gulfstream, name: "Gulfstream Retail LLC", turnover: figure([["AED", 210000, 2]], visible), share_pct: null, href: `/parties/${OWNER_IDS.gulfstream}` },
+      { party_id: OWNER_IDS.atlas, name: "Demo Atlas Foods BV", turnover: figure([["EUR", 52000, 4]], visible), share_pct: visible ? "24.62" : null, href: `/parties/${OWNER_IDS.atlas}` },
+      { party_id: OWNER_IDS.gulfstream, name: "Demo Gulfstream Retail LLC", turnover: figure([["AED", 210000, 2]], visible), share_pct: null, href: `/parties/${OWNER_IDS.gulfstream}` },
     ],
     incentives_pending: {
       applies: true,

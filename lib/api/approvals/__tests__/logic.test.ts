@@ -163,7 +163,7 @@ describe("payload, edits, scan", () => {
     expect(messageOf(byId(A.freightQuote).payload)).toBeNull();
     const q = quotesOf(byId(A.freightQuote).payload);
     expect(q).toHaveLength(3);
-    expect(q.find((o) => o.recommended)?.provider).toBe("BlueWave Logistics");
+    expect(q.find((o) => o.recommended)?.provider).toBe("Demo BlueWave Logistics");
     expect(quotesOf({ options: [{ provider: "x" }] })).toEqual([]);
     const r = reasoningOf(byId(A.blCorrection).reasoning);
     expect(r.evidence[0]).toMatchObject({ source_label: "Draft BL, page 1", page: 1 });

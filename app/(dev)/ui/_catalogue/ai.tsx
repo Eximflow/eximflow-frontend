@@ -70,7 +70,7 @@ export function AiSection() {
         <ApprovalCard
           title="Send payment reminder for INV-26-0091"
           source="Collections desk"
-          recipient={{ name: "Rheinfeld Chemie", country: "DE", channel: "Email", detail: "Katrin Vogel" }}
+          recipient={{ name: "Demo Rheinfeld Chemie", country: "DE", channel: "Email", detail: "Katrin Vogel" }}
           amount={{ amount: "29752.80", currency: "EUR" }}
           why="70% balance is 6 days past due. The buyer promised payment by 28 Nov in their last email."
           policy={{ level: "always_ask" }}
@@ -99,7 +99,7 @@ export function AiSection() {
         <div className="divide-y divide-hairline">
           <AiActivityItem item={{ id: "1", kind: "read", source: "Document reading", text: "Read the BL draft from Azure Line and filled 14 fields", at: ago(0.3), confidence: 0.94, outcome: "approved", by: "Sofia" }} />
           <AiActivityItem item={{ id: "2", kind: "proposed", source: "Logistics desk", text: "Proposed moving the cut-off reminder to 06:00 IST", at: ago(2), outcome: "pending", reasoning: "Trucking from the factory takes 9 hours; the current reminder leaves 4." }} />
-          <AiActivityItem item={{ id: "3", kind: "drafted", source: "Collections desk", text: "Drafted a reminder to Noor Al Khaleej", at: ago(20), outcome: "rejected", by: "Priya" }} />
+          <AiActivityItem item={{ id: "3", kind: "drafted", source: "Collections desk", text: "Drafted a reminder to Demo Noor Al Khaleej", at: ago(20), outcome: "rejected", by: "Priya" }} />
         </div>
         <Row>
           <AutonomyBadge level="always_ask" withHint />

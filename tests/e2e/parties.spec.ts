@@ -115,12 +115,12 @@ test.describe("PTY-02 add party", () => {
     await expect(drawer.getByText(/check digit of this .*VAT.* doesn't match/)).toBeVisible();
 
     await drawer.getByRole("button", { name: "Add anyway" }).click();
-    await drawer.getByLabel("Legal name").fill("Harbour Lights Trading GmbH");
+    await drawer.getByLabel("Legal name").fill("Demo Harbour Lights Trading GmbH");
     await vat.fill("");
     await drawer.getByLabel("Legal name").focus();
     await page.keyboard.press(process.platform === "darwin" ? "Meta+Enter" : "Control+Enter");
     await expect(page).toHaveURL(/\/parties\/[0-9a-f-]{36}/, { timeout: 15_000 });
-    await expect(page.getByRole("heading", { level: 1, name: "Harbour Lights Trading GmbH" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Harbour Lights Trading GmbH" })).toBeVisible();
   });
 
   test("Escape closes the drawer", async ({ page }) => {
@@ -258,7 +258,7 @@ test.describe("PTY-03d bank accounts", () => {
     await card.getByRole("button", { name: "Actions for EUR refunds" }).click();
     await page.getByRole("menuitem", { name: "Edit account" }).click();
     const drawer = page.getByRole("dialog", { name: /Edit EUR refunds/ });
-    await drawer.getByRole("textbox", { name: "Bank", exact: true }).fill("Hanse Handelsbank AG Hamburg");
+    await drawer.getByRole("textbox", { name: "Bank", exact: true }).fill("Demo Hanse Handelsbank AG Hamburg");
     await expect(drawer.getByText("This change needs verifying again")).toBeVisible();
     await drawer.getByRole("button", { name: "Save changes" }).click();
     await expect(card.getByText("Needs verifying", { exact: true })).toBeVisible();

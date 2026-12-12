@@ -414,8 +414,8 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
   },
   company_profile: {
     fields: [
-      f("legal_name", "Legal name", "Harbour Spice Exports Private Limited", 0.97, "Harbour Spice Exports Private Limited"),
-      f("trade_name", "Trade name", "Harbour Spice", 0.9, "Harbour Spice"),
+      f("legal_name", "Legal name", "Demo Harbour Spice Exports Private Limited", 0.97, "Demo Harbour Spice Exports Private Limited"),
+      f("trade_name", "Trade name", "Demo Harbour Spice", 0.9, "Demo Harbour Spice"),
       f("registered_address.line1", "Address line 1", "Plot 14, GIDC Estate", 0.94, "Plot 14, GIDC Estate"),
       f("registered_address.city", "City", "Vadodara", 0.96, "Vadodara 390010"),
       f("registered_address.region", "State or region", "Gujarat", 0.9, "Vadodara 390010, Gujarat"),

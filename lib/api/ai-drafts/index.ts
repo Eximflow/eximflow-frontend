@@ -20,7 +20,7 @@ export interface DraftField {
   label: string;
   /** Suggested value as the form stores it (string for text/decimal fields, id for pickers). */
   value: string;
-  /** Human-readable value when `value` is an id ("Rheinfeld Chemie"). */
+  /** Human-readable value when `value` is an id ("Demo Rheinfeld Chemie"). */
   display?: string;
   confidence: number;
   evidence: Evidence[];
@@ -62,7 +62,7 @@ const ev = (source_label: string, quote: string, page = 1, bbox?: [number, numbe
 
 registerDraftFixture("quotation", () => ({
   fields: [
-    { path: "buyer_id", label: "Buyer", value: "pty_rheinfeld", display: "Rheinfeld Chemie GmbH", confidence: 0.98, evidence: [ev("RFQ email, 28 Nov", "Rheinfeld Chemie GmbH, Mannheim")], reasoning: "The enquiry came from rheinfeld.example, which belongs to this customer." },
+    { path: "buyer_id", label: "Buyer", value: "pty_rheinfeld", display: "Demo Rheinfeld Chemie GmbH", confidence: 0.98, evidence: [ev("RFQ email, 28 Nov", "Demo Rheinfeld Chemie GmbH, Mannheim")], reasoning: "The enquiry came from rheinfeld.example, which belongs to this customer." },
     { path: "incoterm", label: "Incoterm", value: "CIF", display: "CIF — Cost, Insurance and Freight", confidence: 0.94, evidence: [ev("RFQ email, 28 Nov", "please quote CIF Hamburg", 1, [0.12, 0.41, 0.58, 0.45])], reasoning: "The buyer asked for CIF Hamburg in the second paragraph." },
     { path: "pod", label: "Port of discharge", value: "DEHAM", display: "Hamburg (DEHAM)", confidence: 0.96, evidence: [ev("RFQ email, 28 Nov", "CIF Hamburg", 1, [0.42, 0.41, 0.58, 0.45])] },
     { path: "quantity", label: "Quantity", value: "18.4", display: "18.400 MT", confidence: 0.91, evidence: [ev("RFQ email, 28 Nov", "1 × 20' FCL, approx. 18.4 MT net", 1, [0.12, 0.47, 0.7, 0.51])] },

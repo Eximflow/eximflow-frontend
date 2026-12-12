@@ -175,7 +175,7 @@ export const SCENARIOS: Scenario[] = [
     build: (ctx) => {
       const t = new Toolbox(ctx);
       t.run("get_party", { name: "Harbor Lane" }, { records: [R.harborLane] });
-      const s = t.run("draft_quotation", { party_id: R.harborLane.id, based_on: "last order" }, { draft: true, records: [R.qt117], message: "Drafted and waiting in Approvals: Quotation for Harbor Lane Foods Inc. (USD 41,280.00, FOB Nhava Sheva)" });
+      const s = t.run("draft_quotation", { party_id: R.harborLane.id, based_on: "last order" }, { draft: true, records: [R.qt117], message: "Drafted and waiting in Approvals: Quotation for Demo Harbor Lane Foods Inc. (USD 41,280.00, FOB Nhava Sheva)" });
       return s === "ok"
         ? t.plan(`I drafted ${m(R.qt117)} for ${m(R.harborLane)} using prices from their last order. Open it to check quantities and validity; it's issued only after you approve it.`)
         : t.plan(`Your role can't draft quotations. Ask someone in Sales.`);

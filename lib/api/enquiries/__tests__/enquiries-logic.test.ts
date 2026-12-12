@@ -110,7 +110,7 @@ describe("new enquiry form (ENQ-02)", () => {
     const f = emptyEnquiryForm();
     expect(validateNewEnquiry(f)).toMatchObject({ customer_id: expect.any(String), "lines.0.description": expect.any(String) });
 
-    f.prospect_name = "Andes Hogar SAS";
+    f.prospect_name = "Demo Andes Hogar SAS";
     f.introduced_by = "Carlos Ruiz";
     f.lines = [{ product_id: sid("p", 3), description: "", quantity: "2000", unit: "", target_price: "abc" }];
     f.incoterm = "DDU";
@@ -133,7 +133,7 @@ describe("new enquiry form (ENQ-02)", () => {
       incoterm: "CIF",
       incoterm_place: "Cartagena",
       delivery_to: "2027-02-15",
-      notes: "Prospect: Andes Hogar SAS\nIntroduced by: Carlos Ruiz",
+      notes: "Prospect: Demo Andes Hogar SAS\nIntroduced by: Carlos Ruiz",
       lines: [{ product_id: sid("p", 3), description: "Item", quantity: "2000", unit: "pcs", target_price: "3.80" }],
     });
   });

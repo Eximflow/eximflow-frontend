@@ -272,7 +272,7 @@ describe("generating documents (DOC-03)", () => {
   it("previews HTML without storing anything", async () => {
     const count = (await api.list({}, { limit: 200 })).items.length;
     const html = await api.preview({ type: "CI", shipment_id: S("EXP-0418") });
-    expect(html).toContain("Paulista Química Ltda");
+    expect(html).toContain("Demo Paulista Química Ltda");
     expect(html).toContain("Comprador");
     expect(html).toContain("DRAFT");
     expect((await api.list({}, { limit: 200 })).items.length).toBe(count);
@@ -526,7 +526,7 @@ describe("templates (TPL-01, TPL-02)", () => {
 
 describe("buyer variants (TPL-03, MOCK)", () => {
   it("one per buyer and type, for a known party, versioned", async () => {
-    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Andes Industrial S.A.C.", "Demo Chemie Handel GmbH", "Paulista Química Ltda"]);
+    expect((await api.variants("CI")).map((v) => v.party_name)).toEqual(["Demo Andes Industrial S.A.C.", "Demo Chemie Handel GmbH", "Demo Paulista Química Ltda"]);
     expect((await fails(api.createVariant("CI", { party_id: ids.party("paulista") }))).code).toBe("variant_exists");
     expect((await fails(api.createVariant("CI", { party_id: "nobody" }))).kind).toBe("validation");
     const v = await api.createVariant("PL", { party_id: ids.party("saigon") });

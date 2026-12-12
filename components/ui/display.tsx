@@ -64,7 +64,7 @@ export interface PartyChipProps {
   className?: string;
 }
 
-/** Party with its flag and role: "🇩🇪 Rheinfeld Chemie · Customer". */
+/** Party with its flag and role: "🇩🇪 Demo Rheinfeld Chemie · Customer". */
 export function PartyChip({ name, country, role, outside, href, size = "md", className }: PartyChipProps) {
   const t = useUiT();
   const body = (

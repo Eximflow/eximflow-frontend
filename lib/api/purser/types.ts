@@ -46,7 +46,7 @@ export interface DraftView {
   tool: DraftTool;
   /** "message" | "document" | "quotation" | "rule" | "memory" (catalogue key `purser.drafts.kind.<kind>`). */
   kind: "message" | "document" | "quotation" | "rule" | "memory";
-  /** What the draft is about, from the tool's arguments or result ("Buyer update to Rheinfeld Chemie"). */
+  /** What the draft is about, from the tool's arguments or result ("Buyer update to Demo Rheinfeld Chemie"). */
   summary: string;
   /** Where it opens: Approvals for anything that leaves the company; the form for quotations and documents. */
   opens: "approval" | "form";

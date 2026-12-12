@@ -42,18 +42,18 @@ export const PEOPLE: Record<string, string> = Object.fromEntries(Object.values(P
 const BUYER_ROWS: [string, string, string, number, number][] = [
   ["Demo Chemie Handel GmbH", "DE", "EUR", 60, 4],
   ["Demo Noor Trading LLC", "AE", "USD", 45, 22],
-  ["Pacífico Alimentos Ltda", "BR", "USD", 90, 35],
+  ["Demo Pacífico Alimentos Ltda", "BR", "USD", 90, 35],
   ["Demo Fresh Produce Ltd", "KE", "USD", 30, 61],
   ["Saigon Spice Import JSC", "VN", "USD", 60, 12],
-  ["Lakeshore Foods Inc.", "US", "USD", 30, 0],
-  ["Northbridge Textiles Ltd", "GB", "GBP", 60, 9],
+  ["Demo Lakeshore Foods Inc.", "US", "USD", 30, 0],
+  ["Demo Northbridge Textiles Ltd", "GB", "GBP", 60, 9],
   ["Kobe Fine Chemicals K.K.", "JP", "JPY", 90, 0],
   ["Atlas Distribution SARL", "MA", "EUR", 60, 48],
-  ["Golden Harbour Pte Ltd", "SG", "USD", 45, 3],
+  ["Demo Golden Harbour Pte Ltd", "SG", "USD", 45, 3],
   ["Cape Agri Imports (Pty) Ltd", "ZA", "USD", 60, 95],
   ["Andes Química SAC", "PE", "USD", 90, 18],
   ["Baltic Trade OÜ", "EE", "EUR", 30, 2],
-  ["Alpine Feinkost AG", "CH", "CHF", 30, 0],
+  ["Demo Alpine Feinkost AG", "CH", "CHF", 30, 0],
 ];
 
 export const BUYERS: FxBuyer[] = BUYER_ROWS.map(([name, country, currency, terms, lateness], i) => ({

@@ -59,19 +59,19 @@ const c = (n: number, name: string, country: string, city: string, port: string,
 });
 
 export const CUSTOMERS: readonly MockCustomer[] = [
-  c(1, "Rheinland Haustechnik GmbH", "DE", "Cologne", "DEHAM", "EUR", "250000", "30% advance, balance against documents", "Jonas Becker"),
+  c(1, "Demo Rheinland Haustechnik GmbH", "DE", "Cologne", "DEHAM", "EUR", "250000", "30% advance, balance against documents", "Jonas Becker"),
   c(2, "Demo Noor Trading LLC", "AE", "Dubai", "AEJEA", "USD", "180000", "LC at sight", "Fatima Al Suwaidi"),
-  c(3, "Casa Verde Distribuidora Ltda", "BR", "Santos", "BRSSZ", "USD", "120000", "CAD, documents through bank", "Mariana Souza"),
-  c(4, "Savanna Fresh Foods Ltd", "KE", "Nairobi", "KEMBA", "USD", "150000", "50% advance, 50% before shipment", "Peter Otieno"),
+  c(3, "Demo Casa Verde Distribuidora Ltda", "BR", "Santos", "BRSSZ", "USD", "120000", "CAD, documents through bank", "Mariana Souza"),
+  c(4, "Demo Savanna Fresh Foods Ltd", "KE", "Nairobi", "KEMBA", "USD", "150000", "50% advance, 50% before shipment", "Peter Otieno"),
   c(5, "Saigon Pacific Import JSC", "VN", "Ho Chi Minh City", "VNSGN", "USD", "90000", "LC 60 days from BL", "Nguyen Thi Lan"),
-  c(6, "Great Lakes Industrial Supply Inc", "US", "Chicago", "USNYC", "USD", "300000", "Net 45 from invoice", "Megan Walsh"),
-  c(7, "Thames & Harbour Interiors Ltd", "GB", "London", "GBFXT", "GBP", "150000", "30 days from BL date", "Oliver Hughes"),
+  c(6, "Demo Great Lakes Industrial Supply Inc", "US", "Chicago", "USNYC", "USD", "300000", "Net 45 from invoice", "Megan Walsh"),
+  c(7, "Thames & Demo Harbour Interiors Ltd", "GB", "London", "GBFXT", "GBP", "150000", "30 days from BL date", "Oliver Hughes"),
   c(8, "Kansai Kitchenware KK", "JP", "Osaka", "JPUKB", "JPY", "25000000", "TT 30 days after arrival", "Haruto Sato"),
   c(9, "Gulf Pearl General Trading Co", "KW", "Kuwait City", "KWSWK", "KWD", "40000", "LC at sight", "Yousef Al Mutairi"),
   c(10, "Lowlands Garden Centre BV", "NL", "Rotterdam", "NLRTM", "EUR", "80000", "100% advance", "Sanne de Vries"),
   c(11, "Pacífico Hogar SA de CV", "MX", "Manzanillo", "MXZLO", "USD", "70000", "50% advance, 50% CAD", "Diego Hernández"),
-  c(12, "Southern Cross Homewares Pty Ltd", "AU", "Melbourne", "AUMEL", "AUD", "110000", "Net 30 from BL", "Chloe Nguyen"),
-  c(13, "Lagos Prime Merchants Ltd", "NG", "Lagos", "NGAPP", "USD", null, "100% advance", "Chinedu Okafor"),
+  c(12, "Demo Southern Cross Homewares Pty Ltd", "AU", "Melbourne", "AUMEL", "AUD", "110000", "Net 30 from BL", "Chloe Nguyen"),
+  c(13, "Demo Lagos Prime Merchants Ltd", "NG", "Lagos", "NGAPP", "USD", null, "100% advance", "Chinedu Okafor"),
 ];
 
 export const SUPPLIERS: readonly MockSupplier[] = [

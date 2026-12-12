@@ -198,7 +198,7 @@ export function runFixtures(): AiRunDetail[] {
       steps: [["read", "Read the WhatsApp message"], ["decide", "Matched booking number to EXP-0422"], ["write", "Linked the message to the shipment"]] },
     { id: fixtureId(0xe3, 5), job: "live_tracking", desk: "logistics", summary: "Checked carrier events for 14 tracked containers", createdAgo: 50 * MIN, tier: "decide", outcome: "no_action",
       steps: [["tool", "Fetched carrier events"], ["check", "No change worth telling a buyer"]], tools: ["carrier_events"] },
-    { id: fixtureId(0xe3, 6), job: "sales_desk", desk: "sales", summary: "Would ask Andes Foods for quantity, port and Incoterm (shadow mode)", createdAgo: 45 * MIN, outcome: "shadow", mode: "shadow", subject: { type: "requirement", id: fixtureId(0xd3, 144), ref: "ENQ-26-0144" },
+    { id: fixtureId(0xe3, 6), job: "sales_desk", desk: "sales", summary: "Would ask Demo Andes Foods for quantity, port and Incoterm (shadow mode)", createdAgo: 45 * MIN, outcome: "shadow", mode: "shadow", subject: { type: "requirement", id: fixtureId(0xd3, 144), ref: "ENQ-26-0144" },
       steps: [["read", "Snapshot of ENQ-26-0144"], ["decide", "Would propose a clarifying question"], ["propose", "Nothing sent: shadow mode", "skipped"]] },
     { id: fixtureId(0xe3, 7), job: "purser", desk: null, summary: "Answered: “What could miss the vessel this week?”", createdAgo: 70 * MIN, outcome: "no_action",
       steps: [["tool", "Searched shipments with cut-offs this week"], ["tool", "Read open document requirements"], ["decide", "Answered with 3 shipments and citations"]], tools: ["search_shipments", "list_requirements"] },

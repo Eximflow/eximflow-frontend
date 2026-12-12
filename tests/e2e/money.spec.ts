@@ -165,7 +165,7 @@ test.describe("receipts (RCP-01…03)", () => {
   test("undo a match restores the receipt", async ({ page }) => {
     test.skip(isPhone(page), "desktop flow");
     await page.goto("/payments/receipts");
-    await page.getByText("Great Lakes Industrial Supply Inc.").first().click();
+    await page.getByText("Demo Great Lakes Industrial Supply Inc.").first().click();
     const drawer = page.getByRole("dialog").filter({ hasText: "Matched to" });
     await drawer.getByRole("button", { name: "Undo" }).first().click();
     await page.getByRole("dialog", { name: /Undo the match/ }).getByRole("button", { name: "Undo match" }).click();

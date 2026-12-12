@@ -195,7 +195,7 @@ describe("TLY-01 sync log (AC3)", () => {
     expect(within(log).getByText("Replaced by a newer version")).toBeTruthy();
     expect(within(log).getByText("Group 'Export Debtors ' does not exist")).toBeTruthy();
     const failed = rows[3];
-    expect(within(failed).getByRole("link", { name: "Hanseatic Chemie GmbH" }).getAttribute("href")).toContain(fixtures[3].source_id);
+    expect(within(failed).getByRole("link", { name: "Demo Hanseatic Chemie GmbH" }).getAttribute("href")).toContain(fixtures[3].source_id);
     fireEvent.click(within(failed).getByRole("button", { name: "Retry" }));
     await waitFor(() => expect(requests.some((r) => r.method === "POST" && r.path.endsWith(`/sync-log/${fixtures[3].id}/retry`))).toBe(true));
     const retry = requests.find((r) => r.path.endsWith("/retry"))!;

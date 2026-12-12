@@ -5,7 +5,7 @@ import { autoApplyEligible, dedupeKey, leftAfter, matchedShare, parseStatementCs
 const T = "2026-12-02";
 const settings: MatchSettings = { charges_tolerance_pct: "5", charges_caps: {}, auto_apply_min_confidence: "0.95", auto_apply_max_amount: null, auto_apply_currency: null };
 const rates: RateRow[] = [{ id: "r1", base: "EUR", quote: "GBP", rate: "0.8420", rate_date: "2026-11-29", source: "bank" }];
-const inv = (o: Partial<AllocInvoice>): AllocInvoice => ({ id: "i", ref: "INV-2026-0144", status: "open", currency: "USD", outstanding: "18900.00", customer_id: "c4", customer_name: "Savannah Agro Supplies Ltd", due_date: "2026-08-14", ...o });
+const inv = (o: Partial<AllocInvoice>): AllocInvoice => ({ id: "i", ref: "INV-2026-0144", status: "open", currency: "USD", outstanding: "18900.00", customer_id: "c4", customer_name: "Demo Savannah Agro Supplies Ltd", due_date: "2026-08-14", ...o });
 
 describe("record receipt checks", () => {
   const base = { amount: "63955.00", currency: "USD", value_date: T, source: "manual" as const };

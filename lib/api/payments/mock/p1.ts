@@ -1476,7 +1476,7 @@ function seedP1(): P1State {
     movements: [
       ...(D.isPositive(used) ? [scripMovement(uid(KIND.scrip, n * 10 + 1), "utilise", used, day(issued + 30), { reference: "BE 4471893" }, at(issued + 30))] : []),
       ...(D.isPositive(transferred)
-        ? [scripMovement(uid(KIND.scrip, n * 10 + 2), "transfer", transferred, day(issued + 45), { counterparty: "Coastal Polymers Pvt Ltd", price: D.roundMoney(D.percentOf(transferred, "97.5"), "INR"), discount: D.roundMoney(D.sub(transferred, D.percentOf(transferred, "97.5")), "INR") }, at(issued + 45))]
+        ? [scripMovement(uid(KIND.scrip, n * 10 + 2), "transfer", transferred, day(issued + 45), { counterparty: "Demo Coastal Polymers Pvt Ltd", price: D.roundMoney(D.percentOf(transferred, "97.5"), "INR"), discount: D.roundMoney(D.sub(transferred, D.percentOf(transferred, "97.5")), "INR") }, at(issued + 45))]
         : []),
     ],
     credited_total: face,

@@ -21,7 +21,7 @@ export const LINK_DIRECTORY: Record<LinkKind, readonly LinkOption[]> = {
   purchase_order_id: [
     { id: poId(2), ref: "PO-26-0032", hint: "Kerala Spice Growers Co-op" },
     { id: poId(4), ref: "PO-26-0034", hint: "Morbi Vitrified Tiles LLP" },
-    { id: poId(6), ref: "PO-26-0036", hint: "Ningbo Brightdye Chemical Co., Ltd" },
+    { id: poId(6), ref: "PO-26-0036", hint: "Demo Ningbo Brightdye Chemical Co., Ltd" },
   ],
   lc_id: [{ id: LC_IDS.alNoor, ref: "GPB/ILC/26/04417", hint: "Demo Noor Foodstuff Trading LLC" }],
   customs_declaration_id: [

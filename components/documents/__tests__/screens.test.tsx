@@ -23,7 +23,7 @@ describe("record lookups (labels and pickers)", () => {
     const all = await mockRecordsApi.records("shipment");
     expect(all.map((r) => r.ref)).toContain("EXP-0409");
     const byRef = await mockRecordsApi.record("shipment", "EXP-0418");
-    expect(byRef?.party_name).toBe("Paulista Química Ltda");
+    expect(byRef?.party_name).toBe("Demo Paulista Química Ltda");
     expect(byRef?.party_language).toBe("pt-BR");
     const byId = await mockRecordsApi.record("shipment", byRef!.id);
     expect(byId?.ref).toBe("EXP-0418");
@@ -32,12 +32,12 @@ describe("record lookups (labels and pickers)", () => {
   it("knows what a letter of credit asks for, and an import's party is the seller", async () => {
     expect((await mockRecordsApi.record("shipment", "EXP-0409"))?.lc_required).toEqual(["CI", "PL", "BL", "COO", "INS", "COA", "DRAFT"]);
     expect((await mockRecordsApi.record("shipment", "EXP-0415"))?.lc_required).toBeNull();
-    expect((await mockRecordsApi.record("shipment", "IMP-0107"))?.party_name).toBe("Kansai Resin Co., Ltd.");
+    expect((await mockRecordsApi.record("shipment", "IMP-0107"))?.party_name).toBe("Demo Kansai Resin Co., Ltd.");
   });
 
   it("searches parties (banks included, once each) and gives every party a primary contact", async () => {
     const parties = await mockRecordsApi.parties({ q: "bank" });
-    expect(parties.map((p) => p.name)).toEqual(expect.arrayContaining(["Nordbank AG"]));
+    expect(parties.map((p) => p.name)).toEqual(expect.arrayContaining(["Demo Nordbank AG"]));
     expect(new Set(parties.map((p) => p.id)).size).toBe(parties.length);
     const [rhein] = await mockRecordsApi.parties({ q: "Chemie" });
     const contacts = await mockRecordsApi.contacts(rhein.id);

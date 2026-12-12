@@ -29,18 +29,18 @@ export interface WorldShipment {
 }
 
 export const PARTIES: WorldParty[] = [
-  { id: fixtureUuid("b0", 1), name: "Rheinfeld Chemie GmbH", country: "DE", role: "buyer", domain: "rheinfeld-chemie.example" },
+  { id: fixtureUuid("b0", 1), name: "Demo Rheinfeld Chemie GmbH", country: "DE", role: "buyer", domain: "rheinfeld-chemie.example" },
   { id: fixtureUuid("b0", 2), name: "Demo Noor Trading LLC", country: "AE", role: "buyer", domain: "alnoor-trading.example" },
-  { id: fixtureUuid("b0", 3), name: "Sertão Alimentos Ltda", country: "BR", role: "buyer", domain: "sertao-alimentos.example" },
-  { id: fixtureUuid("b0", 4), name: "Savannah Fresh Ltd", country: "KE", role: "buyer", domain: "savannahfresh.example" },
+  { id: fixtureUuid("b0", 3), name: "Demo Sertão Alimentos Ltda", country: "BR", role: "buyer", domain: "sertao-alimentos.example" },
+  { id: fixtureUuid("b0", 4), name: "Demo Savannah Fresh Ltd", country: "KE", role: "buyer", domain: "savannahfresh.example" },
   { id: fixtureUuid("b0", 5), name: "Mekong Spice Co.", country: "VN", role: "buyer", domain: "mekongspice.example" },
-  { id: fixtureUuid("b0", 6), name: "Harbor Lane Foods Inc.", country: "US", role: "buyer", domain: "harborlane.example" },
-  { id: fixtureUuid("b0", 7), name: "Kestrel Freight Forwarding", country: "SG", role: "forwarder", domain: "kestrel-freight.example" },
-  { id: fixtureUuid("b0", 8), name: "Atlas Global Logistics", country: "NL", role: "forwarder", domain: "atlas-logistics.example" },
+  { id: fixtureUuid("b0", 6), name: "Demo Harbor Lane Foods Inc.", country: "US", role: "buyer", domain: "harborlane.example" },
+  { id: fixtureUuid("b0", 7), name: "Demo Kestrel Freight Forwarding", country: "SG", role: "forwarder", domain: "kestrel-freight.example" },
+  { id: fixtureUuid("b0", 8), name: "Demo Atlas Global Logistics", country: "NL", role: "forwarder", domain: "atlas-logistics.example" },
   { id: fixtureUuid("b0", 9), name: "Oceanic Line", country: "DK", role: "carrier", domain: "oceanic-line.example" },
-  { id: fixtureUuid("b0", 10), name: "Sahyadri Agro Producers", country: "IN", role: "supplier", domain: "sahyadri-agro.example" },
+  { id: fixtureUuid("b0", 10), name: "Demo Sahyadri Agro Producers", country: "IN", role: "supplier", domain: "sahyadri-agro.example" },
   { id: fixtureUuid("b0", 11), name: "Port Clearance Partners", country: "IN", role: "customs_broker", domain: "portclear.example" },
-  { id: fixtureUuid("b0", 12), name: "Pacific Rim Ingredients Pty", country: "AU", role: "buyer", domain: "pacificrim.example" },
+  { id: fixtureUuid("b0", 12), name: "Demo Pacific Rim Ingredients Pty", country: "AU", role: "buyer", domain: "pacificrim.example" },
 ];
 
 export const SHIPMENTS: WorldShipment[] = [

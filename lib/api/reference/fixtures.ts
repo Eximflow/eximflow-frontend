@@ -47,21 +47,21 @@ function party(id: string, legal_name: string, country: string, roles: PartyRole
 }
 
 export const PICKER_PARTIES: PartyRead[] = [
-  party("pty_rheinfeld", "Rheinfeld Chemie GmbH", "DE", ["customer"], { display_name: "Rheinfeld Chemie", tax_ids: [taxId("eu_vat", "DE 811 204 337")], default_currency: "EUR", language: "de" }),
-  party("pty_noor", "Noor Al Khaleej Trading LLC", "AE", ["customer"], { display_name: "Noor Al Khaleej", tax_ids: [taxId("trn", "100 3349 8812 0003")], default_currency: "USD", language: "ar", preferred_channel: "whatsapp" }),
-  party("pty_vale", "Vale Verde Alimentos Ltda", "BR", ["customer"], { display_name: "Vale Verde", tax_ids: [taxId("cnpj", "12.345.678/0001-90")], default_currency: "USD", language: "pt" }),
+  party("pty_rheinfeld", "Demo Rheinfeld Chemie GmbH", "DE", ["customer"], { display_name: "Demo Rheinfeld Chemie", tax_ids: [taxId("eu_vat", "DE 811 204 337")], default_currency: "EUR", language: "de" }),
+  party("pty_noor", "Demo Noor Al Khaleej Trading LLC", "AE", ["customer"], { display_name: "Demo Noor Al Khaleej", tax_ids: [taxId("trn", "100 3349 8812 0003")], default_currency: "USD", language: "ar", preferred_channel: "whatsapp" }),
+  party("pty_vale", "Demo Vale Verde Alimentos Ltda", "BR", ["customer"], { display_name: "Vale Verde", tax_ids: [taxId("cnpj", "12.345.678/0001-90")], default_currency: "USD", language: "pt" }),
   party("pty_savanna", "Demo Fresh Produce Ltd", "KE", ["customer", "consignee"], { display_name: "Savanna Fresh", default_currency: "USD" }),
   party("pty_mekong", "Mekong Textile JSC", "VN", ["supplier"], { display_name: "Mekong Textile", default_currency: "USD", language: "vi" }),
   party("pty_harbor", "Demo Harbor Imports Inc.", "US", ["customer", "notify_party"], { display_name: "Demo Harbor Imports", tax_ids: [taxId("ein", "84-2219031")], default_currency: "USD" }),
-  party("pty_kestrel", "Kestrel Freight Forwarding Pte Ltd", "SG", ["freight_forwarder"], { display_name: "Kestrel Freight" }),
+  party("pty_kestrel", "Demo Kestrel Freight Forwarding Pte Ltd", "SG", ["freight_forwarder"], { display_name: "Kestrel Freight" }),
   party("pty_azure", "Azure Line Shipping", "DK", ["shipping_line"], { display_name: "Azure Line" }),
   party("pty_atlas", "Atlas Customs Brokers", "IN", ["customs_broker"], { display_name: "Atlas Customs" }),
   party("pty_sakura", "Sakura Fine Foods K.K.", "JP", ["customer"], { display_name: "Sakura Fine Foods", default_currency: "JPY", language: "ja" }),
-  party("pty_andes", "Andes Minerales S.A.", "CL", ["supplier"], { display_name: "Andes Minerales", default_currency: "USD", language: "es" }),
+  party("pty_andes", "Demo Andes Minerales S.A.", "CL", ["supplier"], { display_name: "Demo Andes Minerales", default_currency: "USD", language: "es" }),
   party("pty_bosphorus", "Bosphorus Tekstil A.Ş.", "TR", ["customer"], { display_name: "Bosphorus Tekstil", default_currency: "EUR", language: "tr" }),
-  party("pty_maple", "Maple Ridge Distribution Ltd", "CA", ["customer"], { display_name: "Maple Ridge", default_currency: "CAD" }),
+  party("pty_maple", "Demo Maple Ridge Distribution Ltd", "CA", ["customer"], { display_name: "Demo Maple Ridge", default_currency: "CAD" }),
   party("pty_coastal", "Coastal Commerce Bank", "GB", ["bank"], { display_name: "Coastal Commerce Bank" }),
-  party("pty_lagos", "Lagos Agro Exports Ltd", "NG", ["supplier"], { display_name: "Lagos Agro" }),
+  party("pty_lagos", "Demo Lagos Agro Exports Ltd", "NG", ["supplier"], { display_name: "Lagos Agro" }),
   party("pty_meridian_sp", "Demo Spices Pvt Ltd", "IN", ["supplier"], { display_name: "Demo Spices", default_currency: "INR" }),
 ];
 
@@ -138,15 +138,15 @@ function hit(type: Subject, type_label: string, id: string, label: string, match
 }
 
 export const PICKER_RECORDS: SearchHitRead[] = [
-  hit("shipment", "Shipment", "shp_0418", "EXP-0418 · Rheinfeld Chemie", "EXP-0418"),
-  hit("shipment", "Shipment", "shp_0421", "EXP-0421 · Noor Al Khaleej", "EXP-0421"),
+  hit("shipment", "Shipment", "shp_0418", "EXP-0418 · Demo Rheinfeld Chemie", "EXP-0418"),
+  hit("shipment", "Shipment", "shp_0421", "EXP-0421 · Demo Noor Al Khaleej", "EXP-0421"),
   hit("shipment", "Shipment", "shp_0433", "IMP-0433 · Mekong Textile", "IMP-0433"),
   hit("sales_order", "Sales order", "so_0112", "SO-26-0112 · Vale Verde", "SO-26-0112"),
   hit("sales_order", "Sales order", "so_0115", "SO-26-0115 · Demo Harbor Imports", "SO-26-0115"),
   hit("quotation", "Quotation", "qt_0118", "QT-26-118 · Sakura Fine Foods", "QT-26-118"),
-  hit("invoice", "Invoice", "inv_0091", "INV-26-0091 · Rheinfeld Chemie", "INV-26-0091"),
+  hit("invoice", "Invoice", "inv_0091", "INV-26-0091 · Demo Rheinfeld Chemie", "INV-26-0091"),
   hit("invoice", "Invoice", "inv_0094", "INV-26-0094 · Savanna Fresh", "INV-26-0094"),
-  hit("purchase_order", "Purchase order", "po_0057", "PO-26-0057 · Andes Minerales", "PO-26-0057"),
+  hit("purchase_order", "Purchase order", "po_0057", "PO-26-0057 · Demo Andes Minerales", "PO-26-0057"),
   hit("document", "Document", "doc_bl_0418", "Bill of lading · EXP-0418", "MSCU 123456-7"),
   hit("letter_of_credit", "Letter of credit", "lc_0021", "LC 0021 · Coastal Commerce Bank", "LC-0021"),
   ...PICKER_PARTIES.slice(0, 6).map((p) => hit("party", "Party", p.id, p.display_name ?? p.legal_name, p.legal_name)),

@@ -46,7 +46,7 @@ test("toast is above a modal dialog and clickable", async ({ page }) => {
 
   await dialog.getByRole("button", { name: "Save party" }).click();
   await expect(dialog).toBeHidden();
-  const saved = page.getByRole("status").filter({ hasText: "Saved Rheinfeld" });
+  const saved = page.getByRole("status").filter({ hasText: "Saved Demo Rheinfeld" });
   await expect(saved).toBeVisible();
   expect(await saved.evaluate((el) => el.closest("dialog"))).toBeNull();
 });

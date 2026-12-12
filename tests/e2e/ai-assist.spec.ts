@@ -290,7 +290,7 @@ test.describe("External systems (AIA-04)", () => {
 
   test("partners: re-approve a changed tool, write tools are never offered, disconnect is blocked by queued messages", async ({ page }) => {
     await page.goto("/settings/external-systems?tab=partners");
-    const atlas = page.getByRole("listitem").filter({ hasText: "Atlas Global Logistics" }).first();
+    const atlas = page.getByRole("listitem").filter({ hasText: "Demo Atlas Global Logistics" }).first();
     await expect(atlas.getByText("Needs review")).toBeVisible();
     await atlas.getByRole("button", { name: "Allow the change" }).click();
     await expect(atlas.getByText("Connected")).toBeVisible();
@@ -323,13 +323,13 @@ test.describe("External systems (AIA-04)", () => {
 
   test("assistants: verify Harbor Lane; Mekong and Sertão can't be verified; filter the log to failures", async ({ page }) => {
     await page.goto("/settings/external-systems?tab=assistants");
-    const harbor = page.getByRole("listitem").filter({ hasText: "Harbor Lane Foods Inc." });
+    const harbor = page.getByRole("listitem").filter({ hasText: "Demo Harbor Lane Foods Inc." });
     await harbor.getByRole("button", { name: "Verify" }).click();
     await expect(harbor.getByText("Verified").first()).toBeVisible();
     const mekong = page.getByRole("listitem").filter({ hasText: "Mekong Spice Co." });
     await expect(mekong.getByRole("button", { name: "Verify" })).toBeDisabled();
     await expect(mekong.getByText("The card isn't served from the party's domain.")).toBeVisible();
-    const sertao = page.getByRole("listitem").filter({ hasText: "Sertão Alimentos Ltda" });
+    const sertao = page.getByRole("listitem").filter({ hasText: "Demo Sertão Alimentos Ltda" });
     await expect(sertao.getByRole("button", { name: "Verify" })).toBeDisabled();
     await page.getByRole("tab", { name: "Activity" }).click();
     await page.getByRole("combobox", { name: "Result" }).click();

@@ -89,11 +89,11 @@ const reportData = (over: Record<string, unknown> = {}) => ({
       id: "a1",
       group: "c1",
       links: { invoice_ref: "i9" },
-      values: { invoice_ref: "INV-2026-0142", customer: "Hamburg Spice GmbH", currency: "USD", days_overdue: 41, outstanding: "12500.00", outstanding_base: null, share: "12.50", bucket: "31_60" },
+      values: { invoice_ref: "INV-2026-0142", customer: "Demo Hamburg Spice GmbH", currency: "USD", days_overdue: 41, outstanding: "12500.00", outstanding_base: null, share: "12.50", bucket: "31_60" },
     },
   ],
   next_cursor: "abc",
-  groups: [{ key: "c1", label: "Hamburg Spice GmbH", count: 3, values: { outstanding: [{ amount: "18200.00", currency: "USD" }], outstanding_base: [{ amount: null, currency: "INR" }] } }],
+  groups: [{ key: "c1", label: "Demo Hamburg Spice GmbH", count: 3, values: { outstanding: [{ amount: "18200.00", currency: "USD" }], outstanding_base: [{ amount: null, currency: "INR" }] } }],
   totals: { count: 41, values: { outstanding: [{ amount: "18200.00", currency: "USD" }, { amount: "4100.00", currency: "EUR" }], outstanding_base: [{ amount: null, currency: "INR" }], days_overdue: [{ amount: "7" }] } },
   rates: [{ currency: "EUR", rate: "90.12", rate_date: "2026-12-05", source: "manual", inverse: false }],
   missing_rates: ["USD"],
@@ -165,7 +165,7 @@ describe("reports over the report engine (#21)", () => {
     expect(r.totals.outstanding).toEqual({ kind: "money", values: [{ amount: "18200.00", currency: "USD" }, { amount: "4100.00", currency: "EUR" }] });
     expect(r.totals.outstanding_base).toEqual({ kind: "money", values: [] });
     expect(r.totals.days_overdue).toEqual({ kind: "number", value: "7" });
-    expect(r.groups[0]).toMatchObject({ key: "c1", label: "Hamburg Spice GmbH", count: 3 });
+    expect(r.groups[0]).toMatchObject({ key: "c1", label: "Demo Hamburg Spice GmbH", count: 3 });
     expect(r.groups[0].totals.outstanding_base).toEqual({ kind: "money", values: [] });
     expect(r.notes).toEqual(["Base amounts are blank for currencies without a rate in the last 31 days."]);
     expect(r.missing_rates).toEqual(["USD"]);

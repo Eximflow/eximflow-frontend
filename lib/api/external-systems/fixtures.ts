@@ -46,9 +46,9 @@ export function discoveredTools(): PartnerTool[] {
 }
 
 export function partnersFixture(): PartnerConnection[] {
-  const kestrel = PARTIES.find((p) => p.name.startsWith("Kestrel"))!;
-  const atlas = PARTIES.find((p) => p.name.startsWith("Atlas"))!;
-  const sahyadri = PARTIES.find((p) => p.name.startsWith("Sahyadri"))!;
+  const kestrel = PARTIES.find((p) => p.name.startsWith("Demo Kestrel"))!;
+  const atlas = PARTIES.find((p) => p.name.startsWith("Demo Atlas"))!;
+  const sahyadri = PARTIES.find((p) => p.name.startsWith("Demo Sahyadri"))!;
   const party = (p: (typeof PARTIES)[number]) => ({ id: p.id, name: p.name, country: p.country, role: p.role });
   return [
     {
@@ -129,10 +129,10 @@ export function endpointsFixture(): AgentEndpoint[] {
     };
   };
   return [
-    e(1, "Rheinfeld Chemie GmbH", { status: "verified", verified_by: PEOPLE[0], verified_at: fromNow(-30 * DAY), last_task_at: fromNow(-5 * HOUR), tasks_30d: 46, accepted_skills: ["shipment_status", "document_request"] }),
-    e(2, "Harbor Lane Foods Inc.", {}),
+    e(1, "Demo Rheinfeld Chemie GmbH", { status: "verified", verified_by: PEOPLE[0], verified_at: fromNow(-30 * DAY), last_task_at: fromNow(-5 * HOUR), tasks_30d: 46, accepted_skills: ["shipment_status", "document_request"] }),
+    e(2, "Demo Harbor Lane Foods Inc.", {}),
     e(3, "Mekong Spice Co.", { card_domain: "mekong-procure.example", card_url: "https://mekong-procure.example/.well-known/a2a-card.json" }),
-    e(4, "Sertão Alimentos Ltda", { signature_valid: false }),
+    e(4, "Demo Sertão Alimentos Ltda", { signature_valid: false }),
   ];
 }
 
@@ -150,8 +150,8 @@ export function logsFixture(): ExternalLogEntry[] {
   let n = 0;
   for (let i = 0; i < 18; i++) add(++n, { connector_type: "mcp_grant", connector_id: g1, connector_label: "Claude Desktop", direction: "in", operation: ["list_cutoffs", "get_shipment", "search_shipments", "draft_message"][i % 4], status: i === 7 ? "rate_limited" : "ok", duration_ms: 180 + ((i * 53) % 400), detail: i === 7 ? "Over 60 calls a minute" : null, minutesAgo: 12 + i * 37 });
   for (let i = 0; i < 6; i++) add(++n, { connector_type: "mcp_grant", connector_id: g2, connector_label: "Ops team assistant", direction: "in", operation: i === 2 ? "search_messages" : "get_shipment", status: i === 2 ? "denied" : "ok", duration_ms: 210 + i * 30, detail: i === 2 ? "Needs mcp:read_external_content" : null, minutesAgo: 30 + i * 90 });
-  for (let i = 0; i < 8; i++) add(++n, { connector_type: "partner", connector_id: k, connector_label: "Kestrel Freight Forwarding", direction: "out", operation: i % 2 ? "get_container_events" : "get_booking_status", status: i === 5 ? "error" : "ok", duration_ms: 420 + i * 70, detail: i === 5 ? "Partner server answered 502" : null, minutesAgo: 25 + i * 120 });
-  add(++n, { connector_type: "partner", connector_id: a, connector_label: "Atlas Global Logistics", direction: "out", operation: "track_shipment", status: "blocked", duration_ms: 3, detail: "Schema changed since approval; disabled until a person re-approves", minutesAgo: 180 });
-  for (let i = 0; i < 4; i++) add(++n, { connector_type: "a2a", connector_id: r, connector_label: "Rheinfeld Chemie GmbH", direction: "in", operation: i === 3 ? "request_quotation" : "shipment_status", status: "ok", duration_ms: 640 + i * 100, detail: i === 3 ? "Became an enquiry in the inbox" : null, minutesAgo: 300 + i * 600 });
+  for (let i = 0; i < 8; i++) add(++n, { connector_type: "partner", connector_id: k, connector_label: "Demo Kestrel Freight Forwarding", direction: "out", operation: i % 2 ? "get_container_events" : "get_booking_status", status: i === 5 ? "error" : "ok", duration_ms: 420 + i * 70, detail: i === 5 ? "Partner server answered 502" : null, minutesAgo: 25 + i * 120 });
+  add(++n, { connector_type: "partner", connector_id: a, connector_label: "Demo Atlas Global Logistics", direction: "out", operation: "track_shipment", status: "blocked", duration_ms: 3, detail: "Schema changed since approval; disabled until a person re-approves", minutesAgo: 180 });
+  for (let i = 0; i < 4; i++) add(++n, { connector_type: "a2a", connector_id: r, connector_label: "Demo Rheinfeld Chemie GmbH", direction: "in", operation: i === 3 ? "request_quotation" : "shipment_status", status: "ok", duration_ms: 640 + i * 100, detail: i === 3 ? "Became an enquiry in the inbox" : null, minutesAgo: 300 + i * 600 });
   return out.sort((x, y) => Date.parse(y.at) - Date.parse(x.at));
 }

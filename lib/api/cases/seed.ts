@@ -12,8 +12,8 @@ const PARTY_NAME: Record<string, string> = {
   [PARTY.busan]: "Demo Textile Co.",
   [PARTY.monterrey]: "Distribuidora Monterrey SA de CV",
   [PARTY.rhein]: "Demo Chemie Handel GmbH",
-  [PARTY.alSafa]: "Al Safa Foodstuff",
-  [PARTY.porto]: "Porto Santos Bombas Ltda",
+  [PARTY.alSafa]: "Demo Al Safa Foodstuff",
+  [PARTY.porto]: "Demo Porto Santos Bombas Ltda",
   [PARTY.osaka]: "Osaka Fine Foods KK",
 };
 export const partyOptionsSeed = () => Object.entries(PARTY_NAME).map(([value, label]) => ({ value, label }));

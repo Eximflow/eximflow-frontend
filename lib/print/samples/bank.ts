@@ -13,7 +13,7 @@ const BOE_IN_SA: BillOfExchangeData = {
   currency: "USD",
   tenor: { kind: "days-after-bl", days: 60 },
   drawee: { name: "Gulf Shore Bank, Riyadh Main Branch", address: { lines: ["King Abdulaziz Road"], city: "Riyadh", country: "SA" } },
-  payee: "Western Harbour Bank Ltd",
+  payee: "Demo Western Demo Harbour Bank Ltd",
   lcRef: { number: "LC/RPT/26/00418", date: day(-30), bank: "Gulf Shore Bank, Riyadh" },
   invoiceRef: "EXP/26-27/0047",
   copy: "first",
@@ -32,7 +32,7 @@ const BOE_DE_BR: BillOfExchangeData = {
   currency: "EUR",
   tenor: { kind: "days-after-sight", days: 90 },
   drawee: PORTO_ATLANTICO,
-  payee: "Elbufer Handelsbank AG",
+  payee: "Demo Elbufer Handelsbank AG",
   invoiceRef: "RE-2026-12044",
   copy: "second",
   declarations: [],
@@ -132,7 +132,7 @@ const BEN_DE_US: BeneficiaryCertificateData = {
   invoiceRef: "RE-2026-11901",
   applicant: PACIFIC_COAST,
   statements: [
-    { code: "docs-sent", params: { days: "2", applicant: "Pacific Coast Distributors Inc." } },
+    { code: "docs-sent", params: { days: "2", applicant: "Demo Pacific Coast Distributors Inc." } },
     { code: "packing", params: {} },
     { code: "labels", params: {} },
   ],
@@ -151,7 +151,7 @@ const LETTER_EXT: BankLetterData = {
   bank: BANK_PARTY_IN,
   account: "EEFC 50200018427713",
   subjectRef: "SB 6618204 · EXP/25-26/0381",
-  params: { sb: "SB 6618204", sbDate: day(-280), invoice: "EXP/25-26/0381", amount: "USD 38,420.00", due: day(10), newDate: day(100), buyer: "Distribuidora Andina S.A.C." },
+  params: { sb: "SB 6618204", sbDate: day(-280), invoice: "EXP/25-26/0381", amount: "USD 38,420.00", due: day(10), newDate: day(100), buyer: "Demo Distribuidora Andina S.A.C." },
   declarations: [],
   signatory: signer("Rohan Desai", "Director — Exports", "Ahmedabad", day(0)),
 };
@@ -167,7 +167,7 @@ const LETTER_WO: BankLetterData = {
   bank: BANK_PARTY_IN,
   account: "EEFC 50200018427713",
   subjectRef: "SB 6402118 · EXP/25-26/0217",
-  params: { sb: "SB 6402118", sbDate: day(-400), invoice: "EXP/25-26/0217", amount: "USD 2,180.00", total: "USD 52,300.00", percent: "4.17", buyer: "Pampa Alimentos S.A." },
+  params: { sb: "SB 6402118", sbDate: day(-400), invoice: "EXP/25-26/0217", amount: "USD 2,180.00", total: "USD 52,300.00", percent: "4.17", buyer: "Demo Pampa Alimentos S.A." },
   declarations: [],
   signatory: signer("Rohan Desai", "Director — Exports", "Ahmedabad", day(0)),
 };
@@ -183,7 +183,7 @@ const LETTER_AMEND: BankLetterData = {
   bank: BANK_PARTY_DE,
   account: "DE44 2003 0000 0418 8277 01",
   subjectRef: "LC NH-IMP-26-0771",
-  params: { lc: "NH-IMP-26-0771", applicant: "Nordhafen Chemie GmbH" },
+  params: { lc: "NH-IMP-26-0771", applicant: "Demo Nordhafen Chemie GmbH" },
   changes: [
     { field: "44C Latest date of shipment", from: day(10), to: day(31) },
     { field: "31D Date and place of expiry", from: `${day(25)} Hamburg`, to: `${day(46)} Hamburg` },

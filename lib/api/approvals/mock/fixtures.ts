@@ -178,9 +178,9 @@ function pending(): Seed[] {
   return [
     {
       id: A.blCorrection, automation: "document_check", action: "request_amendment", desk: "documentation", subject: shipment("EXP-0418"), party: P.blueWave,
-      summary: "Request BL corrections for EXP-0418 from BlueWave Logistics",
+      summary: "Request BL corrections for EXP-0418 from Demo BlueWave Logistics",
       payload: { subject: "EXP-0418 · draft BL corrections before release", body: "Hi Ravi,\n\nPlease correct the draft BL for EXP-0418 before release:\n1. Consignee: Demo Noor Foodstuff Trading LLC (not “Al-Noor Trading”), as in LC-26-0012.\n2. Gross weight: 18,400.000 kg (packing list), not 18,040.\n3. Add the LC number in the description of goods.\n\nThanks,\nPriya", attachments: [], template: "bl_correction" },
-      reasoning: { trigger: "Draft BL received from BlueWave Logistics", reasoning: "Three fields on the draft BL differ from the LC and the packing list; the bank will refuse the documents if the consignee name differs.", if_approved: "Emails the correction request to Ravi Menon at BlueWave Logistics.", evidence: [ev("Draft BL, page 1", { document_id: fixtureId(0xf0, 1), page: 1, quote: "Consignee: Al-Noor Trading" }), ev("LC-26-0012, field 59", { document_id: fixtureId(0xf0, 2), page: 2 })] },
+      reasoning: { trigger: "Draft BL received from Demo BlueWave Logistics", reasoning: "Three fields on the draft BL differ from the LC and the packing list; the bank will refuse the documents if the consignee name differs.", if_approved: "Emails the correction request to Ravi Menon at Demo BlueWave Logistics.", evidence: [ev("Draft BL, page 1", { document_id: fixtureId(0xf0, 1), page: 1, quote: "Consignee: Al-Noor Trading" }), ev("LC-26-0012, field 59", { document_id: fixtureId(0xf0, 2), page: 2 })] },
       confidence: "0.9400", expiresIn: 5 * HOUR, createdAgo: 40 * MIN, reason: "always_ask", policyId: POLICY_IDS.amendmentsForwarders, trigger: "external_system",
     },
     {
@@ -206,20 +206,20 @@ function pending(): Seed[] {
     },
     {
       id: A.etaPaulista, automation: "live_tracking", action: "send_buyer_update", desk: "logistics", subject: shipment("EXP-0431"), party: P.paulista,
-      summary: "Tell Paulista Importadora the ETA for EXP-0431 moved to 19 Dec",
+      summary: "Tell Demo Paulista Importadora the ETA for EXP-0431 moved to 19 Dec",
       payload: { subject: "EXP-0431 · nova previsão de chegada", body: "Prezada Camila,\n\nO navio do embarque EXP-0431 atrasou em Colombo. A nova previsão de chegada em Santos é 19 de dezembro (antes: 16 de dezembro).\n\nAtenciosamente,\nDemo Exports", template: "eta_update", language: "pt-BR" },
-      reasoning: { trigger: "Carrier ETA moved by 3 days (vessel delayed in Colombo)", reasoning: "Buyer updates run on their own only for Demo Chemie Handel and Lakeshore Gourmet.", if_approved: "Emails Camila Souza at Paulista Importadora in Portuguese.", evidence: [ev("Carrier event 2 Dec, 06:10 UTC", { quote: "ETA SSZ 19-DEC" })] },
+      reasoning: { trigger: "Carrier ETA moved by 3 days (vessel delayed in Colombo)", reasoning: "Buyer updates run on their own only for Demo Chemie Handel and Demo Lakeshore Gourmet.", if_approved: "Emails Camila Souza at Demo Paulista Importadora in Portuguese.", evidence: [ev("Carrier event 2 Dec, 06:10 UTC", { quote: "ETA SSZ 19-DEC" })] },
       confidence: "0.9800", expiresIn: null, createdAgo: 1 * HOUR, reason: "conditions_not_met", policyId: POLICY_IDS.buyerUpdates, trigger: "external_system",
     },
     {
       id: A.freightQuote, automation: "freight_quotes", action: "select_freight_quote", desk: "logistics", subject: shipment("EXP-0425"), party: P.blueWave,
       summary: "Choose a freight quote for EXP-0425, Mundra to Savannah",
       payload: { options: [
-        { provider: "BlueWave Logistics", price: { amount: "2350.00", currency: "USD" }, basis: "per 40' HC", transit_days: 31, free_days: 14, valid_until: fromNow(4 * DAY), recommended: true },
+        { provider: "Demo BlueWave Logistics", price: { amount: "2350.00", currency: "USD" }, basis: "per 40' HC", transit_days: 31, free_days: 14, valid_until: fromNow(4 * DAY), recommended: true },
         { provider: "Gulf Line Agencies", price: { amount: "2180.00", currency: "USD" }, basis: "per 40' HC", transit_days: 38, free_days: 7, valid_until: fromNow(2 * DAY), recommended: false },
         { provider: "Hamburg Süd Agency Services", price: { amount: "2490.00", currency: "USD" }, basis: "per 40' HC", transit_days: 29, free_days: 10, valid_until: fromNow(5 * DAY), recommended: false },
       ] },
-      reasoning: { trigger: "Three quotes received for INMUN → USSAV", reasoning: "BlueWave is USD 170 more than the cheapest but 7 days faster with 14 free days; the buyer's LC expires 12 Jan.", if_approved: "Books BlueWave Logistics at USD 2,350.00 per 40' HC." },
+      reasoning: { trigger: "Three quotes received for INMUN → USSAV", reasoning: "BlueWave is USD 170 more than the cheapest but 7 days faster with 14 free days; the buyer's LC expires 12 Jan.", if_approved: "Books Demo BlueWave Logistics at USD 2,350.00 per 40' HC." },
       confidence: "0.8200", money: { amount: "2350.00", currency: "USD" }, expiresIn: 2 * DAY, createdAgo: 4 * HOUR, reason: "always_ask", policyId: POLICY_IDS.freightChoice, trigger: "ai_trusted_input",
     },
     {
@@ -245,7 +245,7 @@ function pending(): Seed[] {
     },
     {
       id: A.rfqAndes, automation: "smart_inbox", action: "send_message", desk: null, subject: { type: "requirement", id: OTHER_SUBJECT_IDS["ENQ-26-0144"], ref: "ENQ-26-0144" }, party: P.andesFoods, firstContact: true,
-      summary: "Reply to Andes Foods' enquiry for cumin and black pepper",
+      summary: "Reply to Demo Andes Foods' enquiry for cumin and black pepper",
       payload: { subject: "RE: Cotización comino y pimienta negra", body: "Estimada Lucía,\n\nGracias por su consulta. Para preparar la cotización necesitamos confirmar: cantidad por embarque, puerto de destino (¿Callao?) e Incoterm preferido.\n\nSaludos cordiales,\nDemo Exports", language: "es" },
       reasoning: { trigger: "New enquiry by email from lucia.paredes@andes-foods.example", reasoning: "First message to this contact; the enquiry leaves out quantity and port.", if_approved: "Emails Lucía Paredes in Spanish." },
       confidence: "0.9000", expiresIn: 3 * DAY, createdAgo: 50 * MIN, reason: "first_contact", trigger: "ai_untrusted_input", content: "ai_text_untrusted_context", risk: ["untrusted_context"],
@@ -268,7 +268,7 @@ function pending(): Seed[] {
     {
       id: A.bankChange, automation: "smart_inbox", action: "change_bank_details", desk: null, party: P.hamburgAgency, rc: "regular_forwarder",
       summary: "Change Hamburg Süd Agency Services' bank account",
-      payload: { party_bank_account: { iban_last4: "9921", bank: "Nordbank Kiel", country: "DE" }, from_message: "Email 2 Dec, 07:42" },
+      payload: { party_bank_account: { iban_last4: "9921", bank: "Demo Nordbank Kiel", country: "DE" }, from_message: "Email 2 Dec, 07:42" },
       reasoning: { trigger: "Email asking to pay into a new account from now on", reasoning: "The sender's domain is one letter off the agency's usual domain and the email asks for urgency.", if_approved: "Marks the new account verified for payments. A second person must confirm." },
       confidence: "0.4100", expiresIn: 5 * DAY, createdAgo: 90 * MIN, reason: "never_automatic", trigger: "ai_untrusted_input", risk: ["bank_detail_change", "lookalike_domain", "urgency_pressure"],
     },
@@ -322,7 +322,7 @@ function decidedSeeds(): Seed[] {
   return [
     {
       id: A.autoOpen, automation: "follow_ups", action: "send_reminder", desk: "logistics", subject: shipment("EXP-0418"), party: P.blueWave,
-      summary: "Reminder to BlueWave Logistics: SI for EXP-0418 due in 30 h",
+      summary: "Reminder to Demo BlueWave Logistics: SI for EXP-0418 due in 30 h",
       payload: { subject: "EXP-0418 · shipping instructions due", body: "Hi Ravi, a reminder that the SI for EXP-0418 is due by tomorrow 18:00 IST. Thanks, Demo Exports", template: "si_reminder" },
       reasoning: { trigger: "SI cut-off in 30 h", reasoning: "Reminders to forwarders by email run on their own.", if_approved: "Emails Ravi Menon." },
       confidence: "0.9800", createdAgo: 15 * 1000, route: "auto_with_undo", reason: "policy_allows", policyId: POLICY_IDS.remindersForwarders, trigger: "deterministic",
@@ -338,14 +338,14 @@ function decidedSeeds(): Seed[] {
     },
     {
       id: A.approvedPriya, automation: "document_check", action: "request_amendment", desk: "documentation", subject: shipment("EXP-0419"), party: P.nairobi,
-      summary: "Request a corrected certificate of origin from Nairobi Fresh Produce",
+      summary: "Request a corrected certificate of origin from Demo Nairobi Fresh Produce",
       payload: { subject: "EXP-0419 · certificate of origin", body: "Dear Wanjiru, the certificate of origin shows 1,180 cartons; the packing list has 1,200. Could you issue a corrected one?" },
       reasoning: { trigger: "Certificate of origin read", reasoning: "Carton count differs from the packing list.", if_approved: "Emails Wanjiru Kamau." },
       confidence: "0.9500", createdAgo: 5 * HOUR, reason: "always_ask", policyId: POLICY_IDS.amendmentsSuppliers, status: "approved", decidedBy: PRIYA, decidedAgo: 1 * HOUR, outboxId: fixtureId(0xa2, 33), outboxHoldMs: -HOUR,
     },
     {
       id: A.editedAsha, automation: "live_tracking", action: "send_buyer_update", desk: "logistics", subject: shipment("EXP-0412"), party: P.lakeshore,
-      summary: "Tell Lakeshore Gourmet the vessel for EXP-0412 departed",
+      summary: "Tell Demo Lakeshore Gourmet the vessel for EXP-0412 departed",
       payload: { subject: "EXP-0412 departed", body: "Dear Ethan, the vessel carrying EXP-0412 departed Nhava Sheva today. ETA Savannah 6 Jan." },
       finalPayload: { subject: "EXP-0412 departed Nhava Sheva", body: "Dear Ethan, the vessel carrying EXP-0412 departed Nhava Sheva today. ETA Savannah 6 Jan; we will send the original BL by courier on Friday." },
       editDiff: { subject: { from: "EXP-0412 departed", to: "EXP-0412 departed Nhava Sheva" }, body: { added: "we will send the original BL by courier on Friday." } },
@@ -354,7 +354,7 @@ function decidedSeeds(): Seed[] {
     },
     {
       id: A.rejected, automation: "collections", action: "send_payment_reminder", desk: "collections", subject: invoice("INV-26-0084"), party: P.paulista,
-      summary: "Send a second payment reminder for INV-26-0084 to Paulista Importadora",
+      summary: "Send a second payment reminder for INV-26-0084 to Demo Paulista Importadora",
       payload: { body: "Dear Camila, our invoice INV-26-0084 is now 18 days overdue. Please arrange payment." },
       reasoning: { trigger: "Invoice 18 days overdue", reasoning: "Second rung of the reminder ladder.", if_approved: "Emails Camila Souza." },
       confidence: "0.9300", money: { amount: "26450.00", currency: "USD" }, createdAgo: 22 * HOUR, reason: "conditions_not_met", policyId: POLICY_IDS.paymentReminders,

@@ -77,7 +77,7 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   await expect(kind(page, "Parties 6 to review")).toBeVisible();
 
   // bulk reject two buyers
-  await page.getByRole("checkbox", { name: "Select Pacific Rim Imports", exact: true }).click();
+  await page.getByRole("checkbox", { name: "Select Demo Pacific Rim Imports", exact: true }).click();
   await page.getByRole("checkbox", { name: "Select Buyer 4 Trading Co", exact: true }).click();
   const bar = page.getByTestId("bulk-bar");
   await expect(bar).toContainText("2 selected");
@@ -97,7 +97,7 @@ test("edit, accept, link a duplicate, then reject in bulk", async ({ page }, inf
   }
   await reject.click();
   await expect(page.getByTestId("bulk-summary")).toHaveText("2 rejected · 0 need fixing");
-  await expect(row(page, "Pacific Rim Imports")).toContainText("Rejected");
+  await expect(row(page, "Demo Pacific Rim Imports")).toContainText("Rejected");
   await expect(row(page, "Buyer 4 Trading Co")).toContainText("Rejected");
   await expect(kind(page, "Parties 4 to review")).toBeVisible();
   if (phone) await noSidewaysScroll(page);

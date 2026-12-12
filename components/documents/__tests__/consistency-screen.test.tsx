@@ -58,8 +58,8 @@ const VIEW: ConsistencyRead = {
       status: "mismatch",
       severity: "blocking",
       cells: [
-        { source: "MASTER", value: "TO ORDER OF NORDBANK AG", status: "ok", flags: [] },
-        { source: "LC", value: "TO ORDER OF NORDBANK AG", status: "ok", flags: [{ rule_key: "lc.consignee", rule_name: "Consignee as the LC requires", severity: "blocking", role: "reference", explanation: "The LC asks for consignment to the bank's order." }] },
+        { source: "MASTER", value: "TO ORDER OF DEMO NORDBANK AG", status: "ok", flags: [] },
+        { source: "LC", value: "TO ORDER OF DEMO NORDBANK AG", status: "ok", flags: [{ rule_key: "lc.consignee", rule_name: "Consignee as the LC requires", severity: "blocking", role: "reference", explanation: "The LC asks for consignment to the bank's order." }] },
         {
           source: "BL_DRAFT",
           value: "Demo Chemie GmbH",

@@ -28,7 +28,7 @@ export function auditFixtures(): AuditEntry[] {
     e(7, 1 * DAY + HOUR, "ai", null, "rule_suggestion", "Suggested: phytosanitary certificate for wooden pallets to Vietnam", [], "create"),
     e(8, 2 * DAY, "human", 1, "approval_limits", "Approval limits updated", [{ field: "margin_floor_pct", label: "Margin floor", masked: false, old: "6.00", new: "8.00" }]),
     e(9, 3 * DAY, "human", 2, "numbering_series", "Numbering for proforma: MX/PI/{fy}/{seq:3}", [{ field: "template", label: "Template", masked: false, old: "PI/{fy}/{seq:3}", new: "MX/PI/{fy}/{seq:3}" }]),
-    e(10, 4 * DAY, "human", 4, "invoice", "Issued INV/26-27/0212 to Hanseatic Chemie GmbH", [], "create"),
+    e(10, 4 * DAY, "human", 4, "invoice", "Issued INV/26-27/0212 to Demo Hanseatic Chemie GmbH", [], "create"),
     e(11, 6 * DAY, "human", 1, "tenant", "Company details updated", [{ field: "timezone", label: "Time zone", masked: false, old: "UTC", new: "Asia/Kolkata" }]),
     e(12, 9 * DAY, "human", 6, "fx_rate", "Recorded EUR/INR 90.12 for the day", [], "create"),
   ];

@@ -60,10 +60,10 @@ const src = (source: string, values: CheckSource["values"], document_id: string 
 
 describe("evaluate", () => {
   const sources = [
-    src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
-    src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
+    src("MASTER", { "consignee.text": "TO ORDER OF DEMO NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
+    src("LC", { "consignee.text": "TO ORDER OF DEMO NORDBANK" }),
     src("BL_DRAFT", { "consignee.text": "Demo Chemie Handel GmbH", "goods.gross_weight_kg": "18590" }, "doc-bl"),
-    src("CI", { "consignee.text": "to order of Nordbank", "goods.gross_weight_kg": "18900" }, "doc-ci"),
+    src("CI", { "consignee.text": "to order of Demo Nordbank", "goods.gross_weight_kg": "18900" }, "doc-ci"),
   ];
 
   it("uses the LC rule where an LC exists and skips the order rule it replaces", () => {
@@ -78,9 +78,9 @@ describe("evaluate", () => {
       ["gross", "CI", "warning"],
       ["bl_number", "BL_DRAFT", "info"],
     ]);
-    expect(out[0]).toMatchObject({ fingerprint: fingerprint("consignee_lc", "consignee.text", "BL_DRAFT"), subject_document_id: "doc-bl", reference_value: "TO ORDER OF NORDBANK" });
+    expect(out[0]).toMatchObject({ fingerprint: fingerprint("consignee_lc", "consignee.text", "BL_DRAFT"), subject_document_id: "doc-bl", reference_value: "TO ORDER OF DEMO NORDBANK" });
     expect(out[0].explanation).toContain("BL draft");
-    expect(out[0].suggested_fix).toBe('Change it to "TO ORDER OF NORDBANK".');
+    expect(out[0].suggested_fix).toBe('Change it to "TO ORDER OF DEMO NORDBANK".');
     expect(out[2].explanation).toContain("missing");
     expect(humanSource("LC")).toBe("letter of credit");
   });
@@ -111,8 +111,8 @@ describe("matrix (DOC-09)", () => {
       { id: "shp", ref: "EXP-1" },
       rules,
       [
-        src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
-        src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
+        src("MASTER", { "consignee.text": "TO ORDER OF DEMO NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
+        src("LC", { "consignee.text": "TO ORDER OF DEMO NORDBANK" }),
         src("BL_DRAFT", { "consignee.text": "Demo Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
       ],
       discrepancies,

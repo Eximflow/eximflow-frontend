@@ -13,7 +13,7 @@ export function OverlaysSection() {
   const [confirm, setConfirm] = useState(false);
   const [destroy, setDestroy] = useState(false);
   const [drawer, setDrawer] = useState<"sm" | "md" | "lg" | null>(null);
-  const [name, setName] = useState("Rheinfeld Chemie GmbH");
+  const [name, setName] = useState("Demo Rheinfeld Chemie GmbH");
   const [archived, setArchived] = useState(false);
   const [checks, setChecks] = useState({ hs: true, weight: false });
   return (
@@ -68,9 +68,9 @@ export function OverlaysSection() {
             await new Promise((r) => setTimeout(r, 600));
             setConfirm(false);
             setArchived(true);
-            toast("Archived Rheinfeld Chemie", { undo: () => setArchived(false) });
+            toast("Archived Demo Rheinfeld Chemie", { undo: () => setArchived(false) });
           }}
-          title="Archive Rheinfeld Chemie?"
+          title="Archive Demo Rheinfeld Chemie?"
           confirmLabel="Archive party"
           tone="danger"
         >
@@ -90,7 +90,7 @@ export function OverlaysSection() {
           open={drawer !== null}
           onClose={() => setDrawer(null)}
           size={drawer ?? "sm"}
-          title="EXP-0418 · Rheinfeld Chemie"
+          title="EXP-0418 · Demo Rheinfeld Chemie"
           description="CIF Hamburg · 1 × 20' FCL"
           actions={<IconButton label="Open full page" icon={<IconExternal size={14} />} />}
           footer={
@@ -107,7 +107,7 @@ export function OverlaysSection() {
           <div className="flex flex-col gap-5 p-5">
             <KeyValueList
               items={[
-                { key: "b", label: "Buyer", value: <PartyChip name="Rheinfeld Chemie" country="DE" size="sm" /> },
+                { key: "b", label: "Buyer", value: <PartyChip name="Demo Rheinfeld Chemie" country="DE" size="sm" /> },
                 { key: "v", label: "Value", value: <MoneyText amount="42504" currency="EUR" /> },
                 { key: "p", label: "Ports", value: "INNSA → DEHAM" },
                 { key: "e", label: "ETD", value: "4 Dec 2026" },

@@ -29,7 +29,7 @@ function page1(): Op[] {
   o.push(text(400, 93, "Maharashtra 400703, India", 9));
   o.push(rule(54, 110, 558));
   o.push(text(54, 132, "BILL TO", 8, true));
-  o.push(text(54, 148, "Rheinfeld Chemie GmbH", 11, true));
+  o.push(text(54, 148, "Demo Rheinfeld Chemie GmbH", 11, true));
   o.push(text(54, 163, "Industriestrasse 22, 68169 Mannheim, Germany", 9));
   o.push(text(54, 176, "VAT DE 811 204 337", 9));
   o.push(text(340, 132, "TERMS", 8, true));

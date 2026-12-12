@@ -83,7 +83,7 @@ export function syncLogFixtures(): AccountingSyncItem[] {
     row(1, { record_ref: "INV/26-27/0212", status: "done" }, 14 * MIN),
     row(2, { record_ref: "RCP-0233", record_type: "payment", status: "pending", external_id: null, done_at: null, attempts: 0, next_attempt_at: fromNow(2 * MIN) }, 5 * MIN),
     row(3, { record_ref: "CN/26-27/0007", record_type: "credit_note", status: "waiting", external_id: null, done_at: null, attempts: 0, error_code: "mapping_missing", error_message: "Map the 'credit_notes' account to a Xero account." }, 40 * MIN),
-    row(4, { record_ref: "Hanseatic Chemie GmbH", record_type: "contact", status: "failed", external_id: null, done_at: null, attempts: 5, error_code: "provider_rejected", error_message: "Xero refused this: the contact name already exists." }, 2 * HOUR),
+    row(4, { record_ref: "Demo Hanseatic Chemie GmbH", record_type: "contact", status: "failed", external_id: null, done_at: null, attempts: 5, error_code: "provider_rejected", error_message: "Xero refused this: the contact name already exists." }, 2 * HOUR),
     row(5, { record_ref: "INV/26-27/0205", status: "cancelled", external_id: null, done_at: null, attempts: 0, error_code: "cancelled_before_sent", error_message: "Invoice INV/26-27/0205 was cancelled in EximFlow before it reached Xero; nothing was sent." }, 2 * DAY),
     row(6, { record_ref: "INV/26-27/0209", status: "done", action: "update" }, 1 * DAY),
     row(7, { record_ref: "INV/26-27/0210", status: "done" }, 30 * MIN),

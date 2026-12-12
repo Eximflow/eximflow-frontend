@@ -113,7 +113,7 @@ function generate(batchId: string, kind: ProposalKind, i: number): Row {
         evidence: quote("legal_name", "Demo Noor Trading LLC"),
       });
     if (i === 2) return blank(batchId, kind, { occurrences: 7, values: { legal_name: "Sunrise Foods", roles: "supplier" }, evidence: quote("legal_name", "Sunrise Foods") });
-    if (i === 3) return blank(batchId, kind, { source: "rules", occurrences: 5, values: { legal_name: "Pacific Rim Imports", roles: "customer", country: "SG" }, evidence: quote("legal_name", "Pacific Rim Imports Pte Ltd") });
+    if (i === 3) return blank(batchId, kind, { source: "rules", occurrences: 5, values: { legal_name: "Demo Pacific Rim Imports", roles: "customer", country: "SG" }, evidence: quote("legal_name", "Demo Pacific Rim Imports Pte Ltd") });
     return blank(batchId, kind, { occurrences: Math.max(1, 5 - i), values: { legal_name: `Buyer ${i} Trading Co`, roles: "customer", country: "AE" } });
   }
   if (kind === "product") {

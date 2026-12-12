@@ -18,7 +18,7 @@ export function approvalsFixture(): Approval[] {
       deadline_label: "BL draft approval with Evergreen",
       tone: "block",
       filter: "deadline",
-      target: { name: "BlueWave Logistics", short_name: "BlueWave Logistics", channel: "email", recipient_class: "forwarder" },
+      target: { name: "Demo BlueWave Logistics", short_name: "Demo BlueWave Logistics", channel: "email", recipient_class: "forwarder" },
       shipment_ref: "EXP-0409",
       document_id: "doc-bl-0409",
       reasoning: {
@@ -48,7 +48,7 @@ export function approvalsFixture(): Approval[] {
       deadline_label: "Hapag-Lloyd DG cut-off",
       tone: "block",
       filter: "deadline",
-      target: { name: "Ravi · BlueWave", short_name: "BlueWave Logistics", channel: "whatsapp", recipient_class: "forwarder" },
+      target: { name: "Ravi · BlueWave", short_name: "Demo BlueWave Logistics", channel: "whatsapp", recipient_class: "forwarder" },
       shipment_ref: "EXP-0418",
       reasoning: {
         trigger: "Hapag-Lloyd DG cut-off in 14 h; no confirmation since the 07:52 reminder.",

@@ -79,10 +79,10 @@ describe("party form", () => {
 
   it("builds the API body: roles, domains, ids from the current country's fields only", () => {
     const body = partyBodyFrom(
-      { legal_name: "  Harbour Lights GmbH ", roles: "customer,consignee", country: "de", [taxField("VAT")]: "DE811204550", "tax:GSTIN": "24AAKCG4821Q1Z6", email_domains: "@harbour.example, www.lights.example", payment_terms_days: "45" },
+      { legal_name: "  Demo Harbour Lights GmbH ", roles: "customer,consignee", country: "de", [taxField("VAT")]: "DE811204550", "tax:GSTIN": "24AAKCG4821Q1Z6", email_domains: "@harbour.example, www.lights.example", payment_terms_days: "45" },
       fields,
     );
-    expect(body.legal_name).toBe("Harbour Lights GmbH");
+    expect(body.legal_name).toBe("Demo Harbour Lights GmbH");
     expect(body.roles).toEqual(["customer", "consignee"]);
     expect(body.country).toBe("DE");
     expect(body.tax_ids).toEqual([{ type: "VAT", value: "DE811204550" }]);

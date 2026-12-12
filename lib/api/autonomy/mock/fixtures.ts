@@ -235,7 +235,7 @@ type SampleSeed = {
 };
 
 const SAMPLE_SEEDS: SampleSeed[] = [
-  { job: "follow_ups", hoursAgo: 3, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Chase BlueWave Logistics for the VGM (cut-off in 30 h)", channel: "email", route: "ask" }, verdict: "match", scores: { recipient: 1, timing: 1 } },
+  { job: "follow_ups", hoursAgo: 3, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Chase Demo BlueWave Logistics for the VGM (cut-off in 30 h)", channel: "email", route: "ask" }, verdict: "match", scores: { recipient: 1, timing: 1 } },
   { job: "follow_ups", hoursAgo: 9, subject: "shipment", action_type: "send_reminder", recipient_class: "supplier", output: { automation: "follow_ups", summary: "Chase Mombasa Agro Inspect for the phytosanitary certificate", channel: "email", route: "ask" }, verdict: "partial", scores: { recipient: 1, timing: 0.5 } },
   { job: "follow_ups", hoursAgo: 15, subject: "shipment", action_type: "send_reminder", recipient_class: "other", output: { automation: "follow_ups", summary: "Remind Ho Chi Minh Spice Co. about the cargo-ready date", channel: "email", route: "ask" }, verdict: "no_human_action" },
   { job: "follow_ups", hoursAgo: 22, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Remind Saigon Cargo Partners about the delivery order", channel: "email", route: "ask" }, verdict: "false_positive" },

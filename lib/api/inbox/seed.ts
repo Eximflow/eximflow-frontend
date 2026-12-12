@@ -39,10 +39,10 @@ export function linkTargetsSeed(): LinkTargetOption[] {
   return [
     { kind: "shipment", id: SHIPMENT_ID.exp0418, label: "EXP-0418", line: "Demo Chemie Handel GmbH · INNSA → DEHAM · DG class 3" },
     { kind: "shipment", id: SHIPMENT_ID.exp0421, label: "EXP-0421", line: "Demo Auto Parts LLC · INMUN → USSAV" },
-    { kind: "shipment", id: SHIPMENT_ID.exp0415, label: "EXP-0415", line: "Hanseatic Pharma Trading · INNSA → NLRTM" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0415, label: "EXP-0415", line: "Demo Hanseatic Pharma Trading · INNSA → NLRTM" },
     { kind: "shipment", id: SHIPMENT_ID.exp0409, label: "EXP-0409", line: "Demo Textile Co. · INMAA → KRPUS" },
-    { kind: "shipment", id: SHIPMENT_ID.exp0402, label: "EXP-0402", line: "Al Safa Foodstuff · INMUN → AEJEA" },
-    { kind: "shipment", id: SHIPMENT_ID.exp0397, label: "EXP-0397", line: "Porto Santos Bombas Ltda · INNSA → BRSSZ" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0402, label: "EXP-0402", line: "Demo Al Safa Foodstuff · INMUN → AEJEA" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0397, label: "EXP-0397", line: "Demo Porto Santos Bombas Ltda · INNSA → BRSSZ" },
     { kind: "order", id: ORDER_ID.so0231, label: "SO-26-0231", line: "Demo Chemie Handel GmbH · ethyl acetate, 160 drums" },
     { kind: "order", id: ORDER_ID.so0244, label: "SO-26-0244", line: "Distribuidora Monterrey · cumin seed, 18 MT" },
     { kind: "order", id: ORDER_ID.so0250, label: "SO-26-0250", line: "Osaka Fine Foods · fennel seed, 6 MT" },
@@ -448,7 +448,7 @@ export function threadsSeed(): SeedThread[] {
       ],
       card: {
         intent: "payment_advice",
-        summary: "Asks to pay into a new bank account, from an address that only looks like Porto Santos Bombas.",
+        summary: "Asks to pay into a new bank account, from an address that only looks like Demo Porto Santos Bombas.",
         confidence: "0.93",
         status: "held",
         decision: "not_linked_held",
@@ -463,7 +463,7 @@ export function threadsSeed(): SeedThread[] {
       subject: "RFQ: hulled sesame seed 2 × 20′, CIF Mombasa",
       party: PARTY.nairobi,
       link: "needs_linking",
-      summary: "Nairobi Agro Imports asks for a price on 2 × 20′ of hulled sesame, CIF Mombasa, with a lab report.",
+      summary: "Demo Nairobi Agro Imports asks for a price on 2 × 20′ of hulled sesame, CIF Mombasa, with a lab report.",
       messages: [
         {
           fromName: "Wanjiku Mwangi",

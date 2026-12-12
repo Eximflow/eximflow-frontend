@@ -53,7 +53,7 @@ describe("claims mock", () => {
   });
 
   it("creates a draft (idempotent), validates, checks the policy kind", async () => {
-    const body = { kind: "quality" as const, direction: "received" as const, title: "Caking in 6 bags", counterparty: { party_id: null, name: "Savanna Agro Supplies Ltd", country: "KE", role: "buyer" as const }, claimed: { amount: "720", currency: "USD" }, incident_date: "2026-11-30" };
+    const body = { kind: "quality" as const, direction: "received" as const, title: "Caking in 6 bags", counterparty: { party_id: null, name: "Demo Savanna Agro Supplies Ltd", country: "KE", role: "buyer" as const }, claimed: { amount: "720", currency: "USD" }, incident_date: "2026-11-30" };
     const a = await claimsApi.create(body, { idempotencyKey: "c-1" });
     const b = await claimsApi.create(body, { idempotencyKey: "c-1" });
     expect(a.id).toBe(b.id);

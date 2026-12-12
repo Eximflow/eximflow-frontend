@@ -65,7 +65,7 @@ describe("approvals mock", () => {
       document_reference: "EGLV 0904 1187 2215",
       next_version_label: "v3",
       shipment_ref: "EXP-0409",
-      recipient: { name: "BlueWave Logistics", short_name: "BlueWave Logistics", recipient_class: "forwarder" },
+      recipient: { name: "Demo BlueWave Logistics", short_name: "Demo BlueWave Logistics", recipient_class: "forwarder" },
       source_line: "BL draft v2 arrived from Evergreen via BlueWave at 09:12.",
       corrections: ["Consignee: DEMO TEXTILE CO., LTD.", "HS code: 5205.23 (not 5205.24)"],
       accepted: ["Notify party: HANJIN CUSTOMS SERVICE, BUSAN"],

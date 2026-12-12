@@ -59,19 +59,19 @@ export const MEMORY_SEEDS: Seed[] = [
   },
   {
     scope: "party", scopeId: P.paulista.id, label: P.paulista.name, kind: "procedure",
-    text: "Send Paulista Importadora the draft BL for approval before the vessel sails; their broker files the import declaration from it.",
+    text: "Send Demo Paulista Importadora the draft BL for approval before the vessel sails; their broker files the import declaration from it.",
     structured: { field: "pre_departure_review", value: "draft_bl" }, status: "proposed", source: "purser", confidence: "0.8200",
     provenance: [prov("conversation", "Purser · 26 Nov", "You told Purser this while asking about EXP-0431", 140)], ageHours: 140, needsReview: true,
   },
   {
     scope: "party", scopeId: P.lakeshore.id, label: P.lakeshore.name, kind: "preference",
-    text: "Lakeshore Gourmet wants ETA updates only when the date moves by more than a day.",
+    text: "Demo Lakeshore Gourmet wants ETA updates only when the date moves by more than a day.",
     structured: { field: "buyer_update_threshold_hours", value: 24 }, status: "proposed", source: "learning", confidence: "0.7100",
     provenance: [prov("approval_reject", "EXP-0412", "You rejected four small ETA updates", 50)], ageHours: 46, needsReview: true,
   },
   {
     scope: "party", scopeId: P.nairobi.id, label: P.nairobi.name, kind: "fact",
-    text: "Nairobi Fresh Produce issues the phytosanitary certificate two days before loading, not on loading day.",
+    text: "Demo Nairobi Fresh Produce issues the phytosanitary certificate two days before loading, not on loading day.",
     structured: { field: "document_lead_days", document: "PHYTO", value: 2 }, status: "confirmed", source: "learning", confidence: "0.9000",
     provenance: [prov("record", "EXP-0419", "Seen on six shipments", 600)], ageHours: 600, decidedBy: DEMO_IDENTITIES.demo_ops.userId,
   },
@@ -83,7 +83,7 @@ export const MEMORY_SEEDS: Seed[] = [
   },
   {
     scope: "party", scopeId: P.blueWave.id, label: P.blueWave.name, kind: "procedure",
-    text: "BlueWave Logistics needs VGM by email to the documentation inbox, not to the sales contact.",
+    text: "Demo BlueWave Logistics needs VGM by email to the documentation inbox, not to the sales contact.",
     structured: { field: "route_documents_to", value: "documentation_inbox", document: "VGM" }, status: "confirmed", source: "learning", confidence: "0.9600",
     provenance: [prov("approval_edit", "EXP-0402", "You changed the recipient on three VGM reminders", 500)], ageHours: 500, decidedBy: DEMO_IDENTITIES.demo_ops.userId,
   },

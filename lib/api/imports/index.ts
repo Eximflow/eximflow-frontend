@@ -122,12 +122,12 @@ function parseCSV(text: string): string[][] {
 
 const SAMPLE = `Company,Nation,UST-IdNr,Kontakt E-Mail,Phone,City,Currency,Zahlungsziel,Notes
 Demo Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,
-Gulf Polymers LLC,AE,100234567800003,buy@gulfpoly.example,+971 4 555 0101,Dubai,AED,45,
-Química São Paulo Ltda,Brasil,12.345.678/0001-95,compras@qsp.example,+55 11 4004 1234,São Paulo,BRL,60,country as a word
+Demo Gulf Polymers LLC,AE,100234567800003,buy@gulfpoly.example,+971 4 555 0101,Dubai,AED,45,
+Demo Química São Paulo Ltda,Brasil,12.345.678/0001-95,compras@qsp.example,+55 11 4004 1234,São Paulo,BRL,60,country as a word
 Nairobi Agro Supplies,KE,P051234567X,procure@nas.example,0722 123 456,Nairobi,USD,thirty,phone without country code
 ,VN,0101234567,info@hanoidyes.example,+84 24 3936 1234,Hanoi,USD,30,missing name
-Lakeside Coatings Inc.,US,12-3456789,ap@lakeside.example,+1 216 555 0142,Cleveland,USD,30,
-Maas Trading B.V.,NL,NL123456789B01,inkoop@maas.example,+31 10 555 0199,Rotterdam,EURO,30,currency typo
+Demo Lakeside Coatings Inc.,US,12-3456789,ap@lakeside.example,+1 216 555 0142,Cleveland,USD,30,
+Demo Maas Trading B.V.,NL,NL123456789B01,inkoop@maas.example,+31 10 555 0199,Rotterdam,EURO,30,currency typo
 Demo Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,already in EximFlow`;
 
 interface MockImport {

@@ -61,16 +61,16 @@ export function partiesSeed(): SeedParty[] {
   return [
     { id: PARTY.rhein, name: "Demo Chemie Handel GmbH", country: "DE", active: true, contacts: [contact("Jonas Becker", "Purchasing", "j.becker@rheinchemie.example", null), contact("Anja Krüger", "Accounts payable", "ap@rheinchemie.example", null, false)] },
     { id: PARTY.savannah, name: "Demo Auto Parts LLC", country: "US", active: true, contacts: [contact("Marcus Hill", "Procurement lead", "marcus.hill@savannahauto.example", "+19125550142", true, -30 * HOUR)] },
-    { id: PARTY.hanseatic, name: "Hanseatic Pharma Trading", country: "NL", active: true, contacts: [contact("Sanne de Vries", "QA manager", "s.devries@hanseaticpharma.example", null)] },
+    { id: PARTY.hanseatic, name: "Demo Hanseatic Pharma Trading", country: "NL", active: true, contacts: [contact("Sanne de Vries", "QA manager", "s.devries@hanseaticpharma.example", null)] },
     { id: PARTY.busan, name: "Demo Textile Co.", country: "KR", active: true, contacts: [contact("Kim Ji-ho", "Import manager", "jiho.kim@busantextile.example", "+821055501234", true, -50 * HOUR)] },
-    { id: PARTY.alSafa, name: "Al Safa Foodstuff", country: "AE", active: true, contacts: [contact("Omar Haddad", "Owner", "omar@alsafa.example", "+971501234567", true, -3 * HOUR)] },
-    { id: PARTY.porto, name: "Porto Santos Bombas Ltda", country: "BR", active: true, contacts: [contact("Beatriz Costa", "Compras", "beatriz.costa@portosantosbombas.example", "+5513955501234", true, -2 * DAY), contact("Rafael Lima", "Financeiro", "financeiro@portosantosbombas.example", null)] },
+    { id: PARTY.alSafa, name: "Demo Al Safa Foodstuff", country: "AE", active: true, contacts: [contact("Omar Haddad", "Owner", "omar@alsafa.example", "+971501234567", true, -3 * HOUR)] },
+    { id: PARTY.porto, name: "Demo Porto Santos Bombas Ltda", country: "BR", active: true, contacts: [contact("Beatriz Costa", "Compras", "beatriz.costa@portosantosbombas.example", "+5513955501234", true, -2 * DAY), contact("Rafael Lima", "Financeiro", "financeiro@portosantosbombas.example", null)] },
     { id: PARTY.antwerp, name: "Antwerp Polymers NV", country: "BE", active: true, contacts: [contact("Pieter Janssens", "Logistics", "logistics@antwerppolymers.example", null)] },
-    { id: PARTY.nairobi, name: "Nairobi Agro Imports Ltd", country: "KE", active: true, contacts: [contact("Wanjiku Mwangi", "Director", "wanjiku@nairobiagro.example", "+254712555019", false, -5 * HOUR)] },
+    { id: PARTY.nairobi, name: "Demo Nairobi Agro Imports Ltd", country: "KE", active: true, contacts: [contact("Wanjiku Mwangi", "Director", "wanjiku@nairobiagro.example", "+254712555019", false, -5 * HOUR)] },
     { id: PARTY.saigon, name: "Saigon Freight Logistics", country: "VN", active: true, contacts: [contact("Nguyễn Thu Hà", "Export coordinator", "ha.nguyen@saigonfreight.example", "+84905550188", true, -1 * HOUR)] },
     { id: PARTY.monterrey, name: "Distribuidora Monterrey SA de CV", country: "MX", active: true, contacts: [contact("Lucía Garza", "Compras", "lucia.garza@dmonterrey.example", null)] },
     { id: PARTY.osaka, name: "Osaka Fine Foods KK", country: "JP", active: true, contacts: [contact("Tanaka Hiroshi", "Buyer", "h.tanaka@osakafinefoods.example", null, false)] },
-    { id: PARTY.anand, name: "Anand Organics Pvt Ltd", country: "IN", active: true, contacts: [contact("Rakesh Anand", "Sales", "rakesh@anandorganics.example", "+919825550111", true, -20 * HOUR)] },
+    { id: PARTY.anand, name: "Demo Anand Organics Pvt Ltd", country: "IN", active: true, contacts: [contact("Rakesh Anand", "Sales", "rakesh@anandorganics.example", "+919825550111", true, -20 * HOUR)] },
     { id: PARTY.bluewave, name: "BlueWave Forwarding", country: "AE", active: true, contacts: [contact("Ravi Menon", "Ops", "ops@bluewave.example", "+971559876543", true, -40 * MIN)] },
     { id: PARTY.dormant, name: "Lagos Packaging Supplies", country: "NG", active: false, contacts: [contact("Chidi Okeke", "Sales", "chidi@lagospack.example", null)] },
   ];
@@ -126,8 +126,8 @@ export function subjectsSeed(): SeedSubject[] {
       label: "EXP-0402",
       party_id: PARTY.alSafa,
       values: {
-        shipment: { ref: "EXP-0402", customer: "Al Safa Foodstuff", incoterm: "CFR", incoterm_place: "Jebel Ali", pol: "Mundra (INMUN)", pod: "Jebel Ali (AEJEA)", vessel: "MSC Aurora", voyage: "612E", etd: "2026-11-24", eta: "2026-12-06", containers: "1 × 40′ HC", bl_number: "MEDUJA412337" },
-        party: { name: "Al Safa Foodstuff", country: "United Arab Emirates" },
+        shipment: { ref: "EXP-0402", customer: "Demo Al Safa Foodstuff", incoterm: "CFR", incoterm_place: "Jebel Ali", pol: "Mundra (INMUN)", pod: "Jebel Ali (AEJEA)", vessel: "MSC Aurora", voyage: "612E", etd: "2026-11-24", eta: "2026-12-06", containers: "1 × 40′ HC", bl_number: "MEDUJA412337" },
+        party: { name: "Demo Al Safa Foodstuff", country: "United Arab Emirates" },
       },
     },
     {
@@ -136,13 +136,13 @@ export function subjectsSeed(): SeedSubject[] {
       label: "EXP-0397",
       party_id: PARTY.porto,
       values: {
-        shipment: { ref: "EXP-0397", customer: "Porto Santos Bombas Ltda", incoterm: "CIF", incoterm_place: "Santos", pol: "Nhava Sheva (INNSA)", pod: "Santos (BRSSZ)", vessel: "Maersk Kalmar", voyage: "248S", etd: "2026-11-20", eta: "2026-12-28", containers: "2 × 40′" },
-        party: { name: "Porto Santos Bombas Ltda", country: "Brazil" },
+        shipment: { ref: "EXP-0397", customer: "Demo Porto Santos Bombas Ltda", incoterm: "CIF", incoterm_place: "Santos", pol: "Nhava Sheva (INNSA)", pod: "Santos (BRSSZ)", vessel: "Maersk Kalmar", voyage: "248S", etd: "2026-11-20", eta: "2026-12-28", containers: "2 × 40′" },
+        party: { name: "Demo Porto Santos Bombas Ltda", country: "Brazil" },
         letter_of_credit: { number: "LC-BR-77120", currency: "USD", amount: "212,000.00", expiry_date: "2027-01-31", latest_shipment_date: "2026-11-30" },
       },
     },
     { type: "sales_order", id: SUBJECT.so0231, label: "SO-26-0231", party_id: PARTY.rhein, values: { sales_order: { ref: "SO-26-0231", pi_number: "PI-26-0231", customer_po: "4500-2231", currency: "EUR", total: "184,320.00" }, party: { name: "Demo Chemie Handel GmbH", country: "Germany" } } },
-    { type: "quotation", id: SUBJECT.qt0114, label: "QT-26-114", party_id: PARTY.nairobi, values: { quotation: { ref: "QT-26-114", currency: "USD", total: "48,600.00", valid_until: "2026-12-20" }, party: { name: "Nairobi Agro Imports Ltd", country: "Kenya" } } },
+    { type: "quotation", id: SUBJECT.qt0114, label: "QT-26-114", party_id: PARTY.nairobi, values: { quotation: { ref: "QT-26-114", currency: "USD", total: "48,600.00", valid_until: "2026-12-20" }, party: { name: "Demo Nairobi Agro Imports Ltd", country: "Kenya" } } },
     { type: "invoice", id: SUBJECT.inv0362, label: "INV-26-0362", party_id: PARTY.savannah, values: { invoice: { ref: "INV-26-0362", currency: "USD", total: "64,200.00", outstanding: "21,400.00", due_date: "2026-11-28" }, party: { name: "Demo Auto Parts LLC", country: "United States" } } },
   ];
 }
@@ -293,9 +293,9 @@ export function sentSeed(): OutboundMessage[] {
   };
   return [
     msg(1, "shipment", SUBJECT.exp0418, PARTY.rhein, "Demo Chemie Handel GmbH", "email", "Booking confirmed · EXP-0418", "Dear Jonas,\n\nBooking HLCUBO2611842 is confirmed on Hamburg Express 047W.\n\nBest regards,\nAsha Mehta", 2 * DAY, first(PARTY.rhein)),
-    msg(2, "shipment", SUBJECT.exp0402, PARTY.alSafa, "Al Safa Foodstuff", "whatsapp", null, "Hi Omar, BL MEDUJA412337 is released. Original documents go by courier today.", 6 * HOUR, first(PARTY.alSafa)),
+    msg(2, "shipment", SUBJECT.exp0402, PARTY.alSafa, "Demo Al Safa Foodstuff", "whatsapp", null, "Hi Omar, BL MEDUJA412337 is released. Original documents go by courier today.", 6 * HOUR, first(PARTY.alSafa)),
     msg(3, "invoice", SUBJECT.inv0362, PARTY.savannah, "Demo Auto Parts LLC", "email", "Reminder: invoice INV-26-0362 due 2026-11-28", "Dear Marcus,\n\nA friendly reminder that USD 21,400.00 on invoice INV-26-0362 was due on 2026-11-28.\n\nThank you,\nAsha Mehta", 1 * DAY, first(PARTY.savannah), { template_id: uid("mtp", 6) }),
-    msg(4, "shipment", SUBJECT.exp0397, PARTY.porto, "Porto Santos Bombas Ltda", "email", "Shipment advice · EXP-0397", "Dear Beatriz,\n\nYour order has sailed on Maersk Kalmar 248S.\n\nBest regards,\nAsha Mehta", 12 * DAY, first(PARTY.porto), {
+    msg(4, "shipment", SUBJECT.exp0397, PARTY.porto, "Demo Porto Santos Bombas Ltda", "email", "Shipment advice · EXP-0397", "Dear Beatriz,\n\nYour order has sailed on Maersk Kalmar 248S.\n\nBest regards,\nAsha Mehta", 12 * DAY, first(PARTY.porto), {
       attachments: [{ document_id: uid("doc", 8), document_type_code: "certificate_of_origin", filename: "CoO-0397.pdf", out_of_date: false }],
     }),
     msg(5, "shipment", SUBJECT.exp0418, PARTY.rhein, "Demo Chemie Handel GmbH", "email", "DG declaration v1", "Dear Jonas, draft DG declaration attached.", 5 * DAY, first(PARTY.rhein), { status: "failed", status_label: "Not sent", sent_at: null, error: "The mailbox refused the message (550 mailbox full)." }),

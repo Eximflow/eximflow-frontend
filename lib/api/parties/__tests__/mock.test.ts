@@ -42,7 +42,7 @@ describe("parties list and board", () => {
   it("filters by role, country and search (tax id too)", async () => {
     expect((await api.list({ role: "supplier" })).items.every((p) => p.roles.includes("supplier"))).toBe(true);
     expect((await api.list({ country: "in" })).items.map((p) => p.country)).toEqual(expect.arrayContaining(["IN"]));
-    expect((await api.list({ q: "AAKCG4821Q" })).items[0].legal_name).toBe("Gujarat Dyestuff Industries Private Limited");
+    expect((await api.list({ q: "AAKCG4821Q" })).items[0].legal_name).toBe("Demo Gujarat Dyestuff Industries Private Limited");
   });
 
   it("archived records are for owners and admins only", async () => {
@@ -80,7 +80,7 @@ describe("party writes", () => {
     const err = await rejects(api.create({ legal_name: "Buyer", roles: ["customer"], country: "DE", tax_ids: [{ type: "VAT", value: "DE136695988" }] }));
     expect(err.kind).toBe("validation");
     expect(err.fieldErrors["tax_ids.0.value"]).toMatch(/check digit/);
-    const body = { legal_name: "Nordlicht Handel GmbH", roles: ["customer" as const], country: "DE", tax_ids: [{ type: "VAT", value: deVat("12345678") }] };
+    const body = { legal_name: "Demo Nordlicht Handel GmbH", roles: ["customer" as const], country: "DE", tax_ids: [{ type: "VAT", value: deVat("12345678") }] };
     const a = await api.create(body, { idempotencyKey: "k1" });
     const b = await api.create(body, { idempotencyKey: "k1" });
     expect(b.id).toBe(a.id);

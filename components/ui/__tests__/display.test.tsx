@@ -67,7 +67,7 @@ describe("chips, tracks and lists", () => {
   it("PartyChip shows flag and role; Avatar derives initials", () => {
     render(
       <>
-        <PartyChip name="Rheinfeld Chemie" country="DE" role="Customer" outside />
+        <PartyChip name="Demo Rheinfeld Chemie" country="DE" role="Customer" outside />
         <Avatar name="Priya Kapoor" />
       </>,
     );

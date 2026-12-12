@@ -245,7 +245,7 @@ test.describe("DOC-09 consistency", () => {
 test.describe("DOC-10 document set and DOC-11 courier", () => {
   test("can't merge with a draft invoice; ⌥↓ reorders from the keyboard", async ({ page }) => {
     await open(page, `/document-sets/${SET_0409}`);
-    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Nordbank" })).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("heading", { level: 1, name: "LC presentation — Demo Nordbank" })).toBeVisible({ timeout: 60_000 });
     await expect(page.getByRole("button", { name: "Merge into one PDF" })).toBeDisabled();
     await expect(page.getByText("Every document must be final before merging:")).toBeVisible();
     const order = page.getByRole("list", { name: "Order in the merged PDF" });
@@ -305,8 +305,8 @@ test.describe("TPL-01 / TPL-02 / TPL-03 templates", () => {
   test("a buyer variant prints in the buyer's language", async ({ page }) => {
     test.skip(narrow(page), "Variant preview is beside the form from 1024 px");
     await open(page, "/settings/templates/CI");
-    await page.getByRole("button", { name: /Paulista Química/ }).click({ timeout: 60_000 });
-    const dialog = page.getByRole("dialog", { name: /Paulista Química Ltda's settings/ });
+    await page.getByRole("button", { name: /Demo Paulista Química/ }).click({ timeout: 60_000 });
+    const dialog = page.getByRole("dialog", { name: /Demo Paulista Química Ltda's settings/ });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByText(/Prints in Portuguese/)).toBeVisible();
   });

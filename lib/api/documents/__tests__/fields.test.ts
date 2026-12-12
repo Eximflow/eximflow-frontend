@@ -124,8 +124,8 @@ describe("evidence boxes", () => {
   });
 
   it("maps fields to list rows, flagging values the records disagree with", () => {
-    const rows = toFieldViews([field("consignee.text", { value: "Demo Chemie" }), field("goods.hs_code", { value: "3206.11", data_type: "code", status: "confirmed" }), field("x", { value: null })], { "consignee.text": "TO THE ORDER OF NORDBANK", "goods.hs_code": "3206.11" });
-    expect(rows[0]).toMatchObject({ status: "mismatch", expected: "TO THE ORDER OF NORDBANK", confidence: 0.95, boxId: "consignee.text#0.0" });
+    const rows = toFieldViews([field("consignee.text", { value: "Demo Chemie" }), field("goods.hs_code", { value: "3206.11", data_type: "code", status: "confirmed" }), field("x", { value: null })], { "consignee.text": "TO THE ORDER OF DEMO NORDBANK", "goods.hs_code": "3206.11" });
+    expect(rows[0]).toMatchObject({ status: "mismatch", expected: "TO THE ORDER OF DEMO NORDBANK", confidence: 0.95, boxId: "consignee.text#0.0" });
     expect(rows[1]).toMatchObject({ status: "ok", mono: true });
     expect(rows[1].confidence).toBeUndefined();
     expect(rows[2].status).toBe("missing");

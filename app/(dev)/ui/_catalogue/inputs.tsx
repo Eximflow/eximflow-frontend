@@ -43,9 +43,9 @@ const STAGES: Option[] = [
 const TAGS: Option[] = ["Hazardous", "Reefer", "Priority", "LC", "Sample", "Repeat buyer", "Partial shipment", "Transshipment"].map((x) => ({ value: x.toLowerCase().replace(/\s/g, "-"), label: x }));
 
 const BUYERS: Option[] = [
-  { value: "rheinfeld", label: "Rheinfeld Chemie GmbH", hint: "DE" },
-  { value: "noor", label: "Noor Al Khaleej Trading", hint: "AE" },
-  { value: "vale", label: "Vale Verde Alimentos", hint: "BR" },
+  { value: "rheinfeld", label: "Demo Rheinfeld Chemie GmbH", hint: "DE" },
+  { value: "noor", label: "Demo Noor Al Khaleej Trading", hint: "AE" },
+  { value: "vale", label: "Demo Vale Verde Alimentos", hint: "BR" },
   { value: "savanna", label: "Demo Fresh Produce", hint: "KE" },
   { value: "mekong", label: "Mekong Textile JSC", hint: "VN" },
   { value: "harbor", label: "Demo Harbor Imports", hint: "US" },
@@ -54,7 +54,7 @@ const BUYERS: Option[] = [
 export function InputsSection() {
   const t = useUiT();
   const toast = useToast();
-  const [text, setText] = useState("Rheinfeld Chemie");
+  const [text, setText] = useState("Demo Rheinfeld Chemie");
   const [notes, setNotes] = useState("Buyer asked for 25 kg bags on wooden pallets, max 1.2 m high.");
   const [num, setNum] = useState("1250");
   const [pct, setPct] = useState("30");

@@ -121,11 +121,11 @@ describe("mock adapter", () => {
   });
 
   it("creates a shipment that can be opened", async () => {
-    const s = await shipmentsApi.create({ customer: "Nordtex GmbH", cargo: "Cotton yarn", cargo_class: "Textiles", pol: "INNSA", pod: "DEHAM", incoterm: "FOB", payment_terms: "CAD", value: { amount: "50000", currency: "USD" } });
+    const s = await shipmentsApi.create({ customer: "Demo Nordtex GmbH", cargo: "Cotton yarn", cargo_class: "Textiles", pol: "INNSA", pod: "DEHAM", incoterm: "FOB", payment_terms: "CAD", value: { amount: "50000", currency: "USD" } });
     expect(s.ref).toBe("EXP-0430");
     expect(s.stage).toBe("planning");
     const d = await shipmentsApi.get("EXP-0430");
-    expect(d.customer).toBe("Nordtex GmbH");
+    expect(d.customer).toBe("Demo Nordtex GmbH");
     expect((await shipmentsApi.list({}, "stage")).total).toBe(39);
   });
 

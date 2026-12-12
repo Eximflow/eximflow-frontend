@@ -415,7 +415,7 @@ function fulfilment(id: string): Fulfilment {
 
 /* ------------------------------------------------------------------ payments (SO-02f) */
 
-const LC_BANKS = ["Rhein Handelsbank AG", "Banco Atlântico Comercial", "Saigon Trade Commercial Bank", "Gulf Mercantile Bank"];
+const LC_BANKS = ["Demo Rhein Handelsbank AG", "Banco Atlântico Comercial", "Saigon Trade Commercial Bank", "Gulf Mercantile Bank"];
 const ADVANCE_PAID = new Set(["confirmed", "partially_shipped", "shipped", "closed"]);
 
 function isoDay(ms: number): string {

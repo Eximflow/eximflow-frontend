@@ -112,7 +112,7 @@ export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber:
           required_documents: lc.required,
         }
       : null,
-    bank: { currency: s.currency, account_holder: MERIDIAN.name, bank_name: "Konkan Commercial Bank Ltd", bank_address: "Fort, Mumbai 400001", account_number: "XXXXXXXX4417", iban: null, swift_bic: "KCBLINBBXXX", routing_code: null, routing_type: null, ad_code: "0510412", intermediary_bank: null, intermediary_swift: null },
+    bank: { currency: s.currency, account_holder: MERIDIAN.name, bank_name: "Demo Konkan Commercial Bank Ltd", bank_address: "Fort, Mumbai 400001", account_number: "XXXXXXXX4417", iban: null, swift_bic: "KCBLINBBXXX", routing_code: null, routing_type: null, ad_code: "0510412", intermediary_bank: null, intermediary_swift: null },
     signatory: { name: "Asha Mehta", designation: "Director", membership_id: null },
     totals: {
       subtotal: goodsTotal(s),

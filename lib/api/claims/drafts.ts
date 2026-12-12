@@ -36,7 +36,7 @@ export function registerRiskDraftFixtures(): void {
 
   registerDraftFixture("claim_survey", () => ({
     fields: [
-      { path: "surveyor", label: "Surveyor", value: "Lakeside Marine Surveyors LLC", confidence: 0.97, evidence: [ev("Survey report, p. 1", "Lakeside Marine Surveyors LLC, Savannah GA", "doc_survey_0029", 1, [0.1, 0.08, 0.6, 0.12])] },
+      { path: "surveyor", label: "Surveyor", value: "Demo Lakeside Marine Surveyors LLC", confidence: 0.97, evidence: [ev("Survey report, p. 1", "Demo Lakeside Marine Surveyors LLC, Savannah GA", "doc_survey_0029", 1, [0.1, 0.08, 0.6, 0.12])] },
       { path: "inspected_on", label: "Inspected on", value: daysAgo(2), confidence: 0.94, evidence: [ev("Survey report, p. 1", "Date of inspection", "doc_survey_0029", 1, [0.1, 0.2, 0.5, 0.24])] },
       { path: "location", label: "Location", value: "Consignee warehouse, Atlanta GA", confidence: 0.9, evidence: [ev("Survey report, p. 1", "Place of survey: consignee's warehouse", "doc_survey_0029")] },
       { path: "assessed_loss", label: "Assessed loss", value: "2300.00", display: "2,300.00 USD", confidence: 0.86, evidence: [ev("Survey report, p. 3", "Loss assessed at USD 2,300.00", "doc_survey_0029", 3, [0.1, 0.62, 0.7, 0.66])] },

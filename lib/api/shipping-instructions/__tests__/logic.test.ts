@@ -30,7 +30,7 @@ describe("SI pre-fill (SHP-13)", () => {
 
   it("under an LC the consignee, BL form, originals and clauses follow the credit", () => {
     const { p } = prefill(SHIPMENT_IDS.s0415);
-    expect(p.consignee).toBe("To the order of Nordbank Hamburg AG");
+    expect(p.consignee).toBe("To the order of Demo Nordbank Hamburg AG");
     expect(p).toMatchObject({ bl_form: "order", originals_count: 3, lc_number: "LC/NBH/2026/0193" });
     expect(p.lc_clauses).toMatch(/Full set of 3\/3/);
   });

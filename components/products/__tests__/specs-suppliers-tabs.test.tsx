@@ -154,7 +154,7 @@ describe("Approved suppliers tab on the real API (#16)", () => {
   it("ac3_shows_approval_code_moq_last_price_and_the_po_link", async () => {
     render(<Providers><SuppliersTab product={product} readOnly={false} /></Providers>);
     const row = await screen.findByTestId(`supplier-${suppliers[0].id}`);
-    expect(within(row).getByText("Narmada Solvents Pvt Ltd")).toBeTruthy();
+    expect(within(row).getByText("Demo Narmada Solvents Pvt Ltd")).toBeTruthy();
     expect(within(row).getAllByText("Approved").length).toBeGreaterThan(0);
     expect(within(row).getByText("Preferred")).toBeTruthy();
     expect(row.textContent).toContain("NS-IPA-99 · IPA 99.9% drum grade");
@@ -186,7 +186,7 @@ describe("Approved suppliers tab on the real API (#16)", () => {
     render(<Providers><SuppliersTab product={product} readOnly={false} /></Providers>);
     const link = suppliers[0];
     const row = await screen.findByTestId(`supplier-${link.id}`);
-    fireEvent.click(within(row).getByRole("button", { name: "Edit Narmada Solvents Pvt Ltd" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Edit Demo Narmada Solvents Pvt Ltd" }));
     const dialog = await screen.findByRole("dialog");
     fireEvent.change(within(dialog).getByLabelText(/Supplier's product code/), { target: { value: "NS-NEW" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save supplier" }));
@@ -195,7 +195,7 @@ describe("Approved suppliers tab on the real API (#16)", () => {
     expect(writes()[0].headers.get("If-Match")).toBe(`W/"${link.version}"`);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
-    fireEvent.click(within(row).getByRole("button", { name: "Remove Narmada Solvents Pvt Ltd" }));
+    fireEvent.click(within(row).getByRole("button", { name: "Remove Demo Narmada Solvents Pvt Ltd" }));
     const confirm = await screen.findByRole("dialog");
     fireEvent.click(within(confirm).getByRole("button", { name: "Remove supplier" }));
     await waitFor(() => expect(writes().some((w) => w.method === "DELETE")).toBe(true));

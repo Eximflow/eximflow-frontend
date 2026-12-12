@@ -128,7 +128,7 @@ export function DocumentsSection() {
   const [active, setActive] = useState<string | null>("incoterm");
   const [fields, setFields] = useState<ExtractedField[]>([
     { key: "number", label: "Invoice number", value: "INV-26-0091", confidence: 0.99, status: "ok", boxId: "number", mono: true },
-    { key: "buyer", label: "Buyer", value: "Rheinfeld Chemie GmbH", confidence: 0.98, status: "ok", boxId: "buyer" },
+    { key: "buyer", label: "Buyer", value: "Demo Rheinfeld Chemie GmbH", confidence: 0.98, status: "ok", boxId: "buyer" },
     { key: "incoterm", label: "Incoterm", value: "CIF Hamburg", confidence: 0.95, status: "ok", boxId: "incoterm" },
     { key: "qty", label: "Net quantity", value: "18.400 MT", confidence: 0.82, boxId: "qty" },
     { key: "total", label: "Total", value: "44,354.00 EUR", confidence: 0.97, status: "mismatch", expected: "42,504.00 EUR (order SO-26-0112)", boxId: "total" },
@@ -148,7 +148,7 @@ export function DocumentsSection() {
           date="28 Nov 2026"
           draft
           from={{ name: "Demo Exports Pvt Ltd", lines: ["Plot 14, Sector 5", "Navi Mumbai 400703"], country: "IN" }}
-          to={{ name: "Rheinfeld Chemie GmbH", lines: ["Industriestrasse 22", "68169 Mannheim"], country: "DE" }}
+          to={{ name: "Demo Rheinfeld Chemie GmbH", lines: ["Industriestrasse 22", "68169 Mannheim"], country: "DE" }}
           meta={[
             { label: "Incoterm", value: "CIF Hamburg" },
             { label: "Ports", value: "INNSA → DEHAM" },

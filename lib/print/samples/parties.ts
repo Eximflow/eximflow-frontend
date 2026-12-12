@@ -26,7 +26,7 @@ export const MERIDIAN: Issuer = {
 };
 
 export const HANSEATIC: Issuer = {
-  name: "Hanseatic Trade Supplies GmbH",
+  name: "Demo Hanseatic Trade Supplies GmbH",
   monogram: "HT",
   pack: "EU",
   address: { lines: ["Am Sandtorkai 41"], city: "Hamburg", postcode: "20457", country: "DE" },
@@ -47,7 +47,7 @@ export const SAIGON_DELTA: Issuer = {
 };
 
 export const LONE_STAR: Issuer = {
-  name: "Lone Star Industrial Exports LLC",
+  name: "Demo Lone Star Industrial Exports LLC",
   monogram: "LS",
   pack: "US",
   address: { lines: ["2200 Clinton Drive, Suite 410"], city: "Houston", region: "TX", postcode: "77020", country: "US" },
@@ -56,7 +56,7 @@ export const LONE_STAR: Issuer = {
 };
 
 export const GULF_CRESCENT: Issuer = {
-  name: "Gulf Crescent Trading FZE",
+  name: "Demo Gulf Crescent Trading FZE",
   monogram: "GC",
   pack: "AE",
   address: { lines: ["Warehouse LB07, South Zone", "Jebel Ali Free Zone"], city: "Dubai", country: "AE" },
@@ -68,7 +68,7 @@ export const GULF_CRESCENT: Issuer = {
 };
 
 export const SERRA_VERDE: Issuer = {
-  name: "Serra Verde Agroexport Ltda",
+  name: "Demo Serra Verde Agroexport Ltda",
   monogram: "SV",
   pack: "BR",
   address: { lines: ["Av. Conselheiro Nébias, 754, 9º andar"], city: "Santos", region: "SP", postcode: "11045-002", country: "BR" },
@@ -80,7 +80,7 @@ export const SERRA_VERDE: Issuer = {
 };
 
 export const RIFT_VALLEY: Issuer = {
-  name: "Rift Valley Horticulture Ltd",
+  name: "Demo Rift Valley Horticulture Ltd",
   monogram: "RV",
   pack: "KE",
   address: { lines: ["Plot 22, Enterprise Road", "Industrial Area"], city: "Nairobi", country: "KE" },
@@ -91,7 +91,7 @@ export const RIFT_VALLEY: Issuer = {
 // ---------------------------------------------------------------- buyers, consignees, notify parties
 
 export const NORDHAFEN: PrintParty = {
-  name: "Nordhafen Chemie GmbH",
+  name: "Demo Nordhafen Chemie GmbH",
   address: { lines: ["Hafenstraße 118"], city: "Bremen", postcode: "28217", country: "DE" },
   taxIds: [{ scheme: "VAT", value: "DE291847366" }, { scheme: "EORI", value: "DE291847366000" }],
   contact: { name: "Katrin Vogel", phone: "+49 421 555 2201", email: "einkauf@nordhafen.example" },
@@ -112,14 +112,14 @@ export const RIYADH_POLY: PrintParty = {
 };
 
 export const ANDINA: PrintParty = {
-  name: "Distribuidora Andina S.A.C.",
+  name: "Demo Distribuidora Andina S.A.C.",
   address: { lines: ["Av. Néstor Gambetta 6815", "Callao"], city: "Lima", postcode: "07001", country: "PE" },
   taxIds: [{ scheme: "RUC", value: "20548811234" }],
   contact: { name: "Lucía Paredes", email: "compras@andina.example" },
 };
 
 export const PAMPA: PrintParty = {
-  name: "Pampa Alimentos S.A.",
+  name: "Demo Pampa Alimentos S.A.",
   address: { lines: ["Av. Pedro de Mendoza 2163"], city: "Buenos Aires", postcode: "C1169", country: "AR" },
   taxIds: [{ scheme: "CUIT", value: "30-71234567-8" }],
 };
@@ -132,41 +132,41 @@ export const LYON_INGREDIENTS: PrintParty = {
 };
 
 export const PORTO_ATLANTICO: PrintParty = {
-  name: "Porto Atlântico Importadora Ltda",
+  name: "Demo Porto Atlântico Importadora Ltda",
   address: { lines: ["Rua do Porto, 410, Sala 12"], city: "Itajaí", region: "SC", postcode: "88301-450", country: "BR" },
   taxIds: [{ scheme: "CNPJ", value: "98.765.432/0001-10" }],
   contact: { name: "Rafael Souza" },
 };
 
 export const HUAXIN: PrintParty = {
-  name: "深圳华信新材料有限公司 (Shenzhen Huaxin New Materials Co., Ltd.)",
+  name: "深圳华信新材料有限公司 (Demo Shenzhen Huaxin New Materials Co., Ltd.)",
   address: { lines: ["南山区科技园南路 88 号"], city: "Shenzhen", region: "Guangdong", postcode: "518057", country: "CN" },
   taxIds: [{ scheme: "USCC", value: "91440300MA5F8X2K7Q" }],
   contact: { name: "Chen Li" },
 };
 
 export const PACIFIC_COAST: PrintParty = {
-  name: "Pacific Coast Distributors Inc.",
+  name: "Demo Pacific Coast Distributors Inc.",
   address: { lines: ["1450 Harbor Way South"], city: "Richmond", region: "CA", postcode: "94804", country: "US" },
   taxIds: [{ scheme: "EIN", value: "94-3381270" }],
   contact: { name: "Dana Whitfield", email: "imports@pacificcoast.example" },
 };
 
 export const MAPLE_RIDGE: PrintParty = {
-  name: "Maple Ridge Foods Inc.",
+  name: "Demo Maple Ridge Foods Inc.",
   address: { lines: ["3300 Boulevard Industriel"], city: "Laval", region: "QC", postcode: "H7L 4R9", country: "CA" },
   taxIds: [{ scheme: "BN", value: "872341987RM0001" }],
   contact: { name: "Julien Tremblay" },
 };
 
 export const NAIROBI_AGRO: PrintParty = {
-  name: "Savanna Agro Inputs Ltd",
+  name: "Demo Savanna Agro Inputs Ltd",
   address: { lines: ["Mombasa Road, Godown 14"], city: "Nairobi", country: "KE" },
   taxIds: [{ scheme: "KRA PIN", value: "P052233441Q" }],
 };
 
 export const ROTTERDAM_FLOWERS: PrintParty = {
-  name: "Westland Bloemen Import B.V.",
+  name: "Demo Westland Bloemen Import B.V.",
   address: { lines: ["Middel Broekweg 29"], city: "Honselersdijk", postcode: "2675 KB", country: "NL" },
   taxIds: [{ scheme: "EORI", value: "NL862211459" }],
 };
@@ -200,7 +200,7 @@ export const NORDIC_TOOLS: PrintParty = {
 
 export const BANK_IN: BankDetails = {
   beneficiary: "Demo Exports Pvt Ltd",
-  bankName: "Western Harbour Bank Ltd",
+  bankName: "Demo Western Demo Harbour Bank Ltd",
   bankAddress: "Navrangpura Branch, Ahmedabad 380009, India",
   account: "50200018427713",
   swift: "WHBKINBBAHD",
@@ -209,8 +209,8 @@ export const BANK_IN: BankDetails = {
 };
 
 export const BANK_DE: BankDetails = {
-  beneficiary: "Hanseatic Trade Supplies GmbH",
-  bankName: "Elbufer Handelsbank AG",
+  beneficiary: "Demo Hanseatic Trade Supplies GmbH",
+  bankName: "Demo Elbufer Handelsbank AG",
   bankAddress: "Ballindamm 12, 20095 Hamburg, Germany",
   account: "0418827701",
   iban: "DE44 2003 0000 0418 8277 01",
@@ -227,8 +227,8 @@ export const BANK_VN: BankDetails = {
 };
 
 export const BANK_BR: BankDetails = {
-  beneficiary: "Serra Verde Agroexport Ltda",
-  bankName: "Banco Litoral Paulista S.A.",
+  beneficiary: "Demo Serra Verde Agroexport Ltda",
+  bankName: "Demo Banco Litoral Paulista S.A.",
   bankAddress: "Agência 0418, Santos – SP, Brasil",
   account: "18827-4",
   swift: "BLPABRSPXXX",
@@ -236,7 +236,7 @@ export const BANK_BR: BankDetails = {
 };
 
 export const BANK_AE: BankDetails = {
-  beneficiary: "Gulf Crescent Trading FZE",
+  beneficiary: "Demo Gulf Crescent Trading FZE",
   bankName: "Creekside Bank PJSC",
   bankAddress: "Jebel Ali Branch, Dubai, UAE",
   account: "1018 4422 7710 01",
@@ -245,7 +245,7 @@ export const BANK_AE: BankDetails = {
 };
 
 export const BANK_US: BankDetails = {
-  beneficiary: "Lone Star Industrial Exports LLC",
+  beneficiary: "Demo Lone Star Industrial Exports LLC",
   bankName: "Bayou Commerce Bank, N.A.",
   bankAddress: "910 Travis Street, Houston, TX 77002, USA",
   account: "4471 0028 1934",
@@ -254,15 +254,15 @@ export const BANK_US: BankDetails = {
 };
 
 export const BANK_KE: BankDetails = {
-  beneficiary: "Rift Valley Horticulture Ltd",
-  bankName: "Highlands Commercial Bank Ltd",
+  beneficiary: "Demo Rift Valley Horticulture Ltd",
+  bankName: "Demo Highlands Commercial Bank Ltd",
   bankAddress: "Upper Hill Branch, Nairobi, Kenya",
   account: "0102 8841 7720",
   swift: "HCBLKENXXXX",
 };
 
 export const BANK_PARTY_IN: PrintParty = {
-  name: "Western Harbour Bank Ltd — Trade Finance Centre",
+  name: "Demo Western Demo Harbour Bank Ltd — Trade Finance Centre",
   address: { lines: ["2nd Floor, Commerce House", "C.G. Road, Navrangpura"], city: "Ahmedabad", postcode: "380009", country: "IN" },
 };
 
@@ -272,7 +272,7 @@ export const BANK_PARTY_VN: PrintParty = {
 };
 
 export const BANK_PARTY_DE: PrintParty = {
-  name: "Elbufer Handelsbank AG — Dokumentengeschäft",
+  name: "Demo Elbufer Handelsbank AG — Dokumentengeschäft",
   address: { lines: ["Ballindamm 12"], city: "Hamburg", postcode: "20095", country: "DE" },
 };
 

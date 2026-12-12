@@ -12,7 +12,7 @@ afterEach(() => setApiMode(null));
 describe("risk lookups (mock world)", () => {
   it("filters parties by role and text", async () => {
     const brokers = await searchParties("", "customs_broker");
-    expect(brokers.map((p) => p.name)).toEqual(["Portline Customs Services LLP", "Creekside Clearing Agency LLC"]);
+    expect(brokers.map((p) => p.name)).toEqual(["Portline Customs Services LLP", "Demo Creekside Clearing Agency LLC"]);
     const found = await searchParties("baltica");
     expect(found).toHaveLength(1);
     expect(found[0].country).toBe("EE");
