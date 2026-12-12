@@ -1,13 +1,13 @@
 /**
  * Synthetic money at risk for Meridian (mock mode and tests): INR base, items in INR, USD and one in AED with no
- * listed rate (so "Not converted" shows), one per kind (all nine). Dates are relative to the workspace day (`dayKey`)
+ * listed rate (so "Not converted" shows), one per kind (all nine) and two caution lines for one bill (USD and EUR, BE #1058). Dates are relative to the workspace day (`dayKey`)
  * so countdowns stay live. Rate arithmetic happens here, in the fixture, the way the server does it; the screen
  * never adds money.
  */
 import { DAY, HOUR } from "@/lib/api/core/mock"; // #248 (HOUR)
 import type { Schema } from "@/lib/api/core/typed";
 import { dayKey } from "@/lib/dates";
-import { MONEY_AT_RISK_KINDS } from "./logic";
+import { countdownHref, MONEY_AT_RISK_KINDS } from "./logic";
 type MoneyFigure = Schema<"MoneyFigure">;
 type FxRateUsed = Schema<"FxRateUsed">;
 import type { MoneyAtRisk, MoneyAtRiskBlock, MoneyAtRiskKind, MoneyAtRiskLine, MoneyAtRiskOrder, SuggestedActionCode } from "./types"; // #248 (MoneyAtRiskOrder)
@@ -45,7 +45,7 @@ const ACTION_LABELS: Record<SuggestedActionCode, string> = {
   chase_buyer_before_limit: "Chase the buyer before the limit", // BE #998
 };
 
-type Seed = { n: number; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
+type Seed = { n: number; keySuffix?: string; kind: MoneyAtRiskKind; currency: string; amount: number; due: number | null; subject: [type: string, ref: string, href: string]; code: SuggestedActionCode; text: string; seen: number };
 
 const SEEDS: Seed[] = [
   { n: 1, kind: "incentive_unclaimed", currency: "INR", amount: 168500, due: 12, subject: ["shipping_bill", "SB-4821907", "/customs/shipping-bills"], code: "file_claim", text: "RoDTEP of INR 1,68,500.00 on shipping bill SB-4821907 is not claimed yet; the claim window closes soon.", seen: -20 },
@@ -57,7 +57,13 @@ const SEEDS: Seed[] = [
   { n: 7, kind: "lc_presentation_closing", currency: "USD", amount: 1400, due: 4, subject: ["letter_of_credit", "LC-2026-019", "/letters-of-credit"], code: "present_documents", text: "Documents under LC-2026-019 (USD 1,400.00) must be presented within 4 days.", seen: -2 },
   { n: 8, kind: "refund_held", currency: "INR", amount: 91000, due: null, subject: ["refund", "RFD-0007", "/payments/incentives"], code: "follow_up_refund", text: "An IGST refund of INR 91,000.00 has been held since filing.", seen: -52 },
   { n: 9, kind: "bank_overcharge", currency: "AED", amount: 3400, due: null, subject: ["bank_statement", "STMT-1109", "/payments/bank-charges"], code: "dispute_bank_charges", text: "The bank charged AED 3,400.00 more than the agreed tariff.", seen: -8 },
+  // --- BE #998/#1058: one caution line per bill and currency; the key ends in ":<CURRENCY>". Same bill, so same subject id.
+  { n: 10, keySuffix: "USD", kind: "proceeds_caution_risk", currency: "USD", amount: 5000, due: 21, subject: ["customs_declaration", "SB-4822110", countdownHref(id(10))], code: "chase_buyer_before_limit", text: "USD 5,000.00 from Northwind Trading GmbH is still not realised; from the limit date the regulator's limit applies. Chase the buyer before then.", seen: -5 },
+  { n: 10, keySuffix: "EUR", kind: "proceeds_caution_risk", currency: "EUR", amount: 2000, due: 21, subject: ["customs_declaration", "SB-4822110", countdownHref(id(10))], code: "chase_buyer_before_limit", text: "EUR 2,000.00 from Northwind Trading GmbH is still not realised; from the limit date the regulator's limit applies. Chase the buyer before then.", seen: -5 },
 ];
+
+/** The backend's grand-total rule: the caution kind's money is listed under proceeds deadline too, so it is never added. */
+export const inGrandTotalKind = (kind: MoneyAtRiskKind): boolean => kind !== "proceeds_caution_risk";
 
 // --- #248 (marked block) ---
 /** Which items the AI ranked (seed number, rank, sentence); the others stay unranked and come after, in the default order. */
@@ -79,7 +85,7 @@ const baseOf = (currency: string, amount: number): number | null => (currency ==
 function line(s: Seed): MoneyAtRiskLine {
   const base = baseOf(s.currency, s.amount);
   return {
-    key: `${s.kind}:${s.subject[0]}:${id(s.n)}`,
+    key: `${s.kind}:${s.subject[0]}:${id(s.n)}${s.keySuffix ? `:${s.keySuffix}` : ""}`,
     kind: s.kind,
     kind_label: KIND_LABELS[s.kind],
     currency: s.currency,
@@ -138,19 +144,20 @@ export function moneyAtRiskFixture(kinds: readonly MoneyAtRiskKind[] = [], gener
   // --- #248 (marked block): `order=ai` puts the ranked items first by rank (stable: the others keep the default order).
   if (order === "ai") all.sort((a, b) => (a.ai_rank ?? 1e9) - (b.ai_rank ?? 1e9));
   const items = kinds.length ? all.filter((l) => kinds.includes(l.kind)) : all;
+  const counted = items.filter((l) => inGrandTotalKind(l.kind));
   const recovered = !kinds.length || kinds.includes(RECOVERED_KIND) ? [RECOVERED] : [];
   return {
     generated_at: generatedAt,
     as_of: day(0),
     base_currency: "INR",
     rates: RATES(),
-    missing_rates: [...new Set(items.filter((l) => l.base_amount === null).map((l) => l.currency))],
-    total: figureOf(items),
+    missing_rates: [...new Set(counted.filter((l) => l.base_amount === null).map((l) => l.currency))],
+    total: figureOf(counted),
     recovered: figureOf(recovered),
     recovered_since: periodStart(),
     kinds: MONEY_AT_RISK_KINDS.map((kind) => {
       const of = items.filter((l) => l.kind === kind);
-      return { kind, label: KIND_LABELS[kind], count: of.length, total: figureOf(of), in_grand_total: true }; // BE #998: only proceeds_caution_risk is false; the mock does not seed that kind yet
+      return { kind, label: KIND_LABELS[kind], count: of.length, total: figureOf(of), in_grand_total: inGrandTotalKind(kind) }; // BE #998
     }),
     items,
     truncated: false,
@@ -167,5 +174,5 @@ function periodStart(): string {
 /** The owner dashboard's `money_at_risk` block (the server sends `null` instead without `finance:read`). */
 export function moneyAtRiskBlockFixture(): MoneyAtRiskBlock {
   const d = moneyAtRiskFixture();
-  return { total: d.total, recovered: d.recovered, count: d.items.length, href: "/money-at-risk" };
+  return { total: d.total, recovered: d.recovered, count: d.items.filter((l) => inGrandTotalKind(l.kind)).length, href: "/money-at-risk" };
 }

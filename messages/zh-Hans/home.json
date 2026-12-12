@@ -378,6 +378,8 @@
     "firstFlagged": "首次标记于 {date}",
     "next": "下一步：{action}",
     "notConverted": "未换算",
+    "alreadyCounted": "已计入上方合计",
+    "openCountdown": "打开倒计时",
     "record": "打开记录",
     "truncated": "共 {count} 项，显示金额最大的 {shown} 项",
     "listLabel": "风险项目",

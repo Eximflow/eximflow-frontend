@@ -378,6 +378,8 @@
     "firstFlagged": "初回検出日 {date}",
     "next": "次の対応: {action}",
     "notConverted": "未換算",
+    "alreadyCounted": "上記に計上済み",
+    "openCountdown": "カウントダウンを開く",
     "record": "レコードを開く",
     "truncated": "{count} 件のうち金額の大きい上位 {shown} 件を表示しています",
     "listLabel": "危険にさらされている項目",

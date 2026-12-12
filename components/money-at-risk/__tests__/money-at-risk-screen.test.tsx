@@ -72,9 +72,9 @@ describe("MoneyAtRiskScreen", () => {
     // Rates used footer and the missing rate.
     expect(screen.getByText(/USD 84\.100000 \(as of/)).toBeInTheDocument();
     expect(screen.getByRole("note").textContent).toBe("No listed rate for AED: those amounts are not converted.");
-    // Nine kind chips plus "All", each with its count and total from the server.
+    // Ten kind chips plus "All", each with its count and total from the server.
     const tabs = document.querySelector("[data-kind-tabs]") as HTMLElement;
-    expect(within(tabs).getAllByRole("button")).toHaveLength(10);
+    expect(within(tabs).getAllByRole("button")).toHaveLength(11);
     for (const k of d.kinds) {
       const chip = tabs.querySelector(`[data-kind-tab="${k.kind}"]`) as HTMLElement;
       expect(chip.textContent).toContain(k.label);
@@ -83,6 +83,28 @@ describe("MoneyAtRiskScreen", () => {
     // Items in the server's order.
     expect(rows().map((r) => r.getAttribute("data-risk-row"))).toEqual(d.items.map((i) => i.key));
     expect(screen.getByRole("heading", { name: "Money at risk", level: 1 })).toBeInTheDocument();
+  });
+
+  it("ac2_caution_kind: its chip says already counted above, its lines link to the countdown, the totals leave it out", async () => {
+    renderWithProviders(<MoneyAtRiskScreen />);
+    await screen.findByRole("heading", { name: "Rates used" });
+    const chip = document.querySelector('[data-kind-tab="proceeds_caution_risk"]') as HTMLElement;
+    expect(chip.textContent).toContain("Proceeds near the regulator's limit");
+    expect(chip.querySelector("[data-counted-above]")!.textContent).toBe("Already counted above");
+    expect(chip.textContent).not.toContain("USD");
+    // Other chips still show their total.
+    expect((document.querySelector('[data-kind-tab="proceeds_deadline"]') as HTMLElement).querySelector("[data-counted-above]")).toBeNull();
+    // One line per currency, keys ending in the currency; the action opens the countdown for the declaration.
+    const lines = moneyAtRiskFixture().items.filter((i) => i.kind === "proceeds_caution_risk");
+    expect(lines.map((l) => l.key.split(":").at(-1)).sort()).toEqual(["EUR", "USD"]);
+    for (const l of lines) {
+      const r = document.querySelector(`[data-risk-row="${l.key}"]`) as HTMLElement;
+      expect(within(r).getByRole("link", { name: "Open the countdown" })).toHaveAttribute("href", `/payments/realisation/countdown?declaration_id=${l.subject.id}`);
+    }
+    // The grand total and the count do not include the caution amounts.
+    const totals = document.querySelector('[data-block="totals"]') as HTMLElement;
+    expect(within(totals).getByText("USD 52,400.00")).toBeInTheDocument();
+    expect(within(totals).queryByText(/EUR/)).toBeNull();
   });
 
   it("ac2_kind_filter", async () => {
@@ -109,7 +131,7 @@ describe("MoneyAtRiskScreen", () => {
     expect(nav.replace).toHaveBeenLastCalledWith("/money-at-risk", { scroll: false });
     nav.params = new URLSearchParams();
     view.rerender(<MoneyAtRiskScreen />);
-    await waitFor(() => expect(rows()).toHaveLength(9));
+    await waitFor(() => expect(rows()).toHaveLength(11));
   });
 
   it("ac3_row_content", async () => {
@@ -153,11 +175,11 @@ describe("MoneyAtRiskScreen", () => {
   it("truncated says how many are shown of how many exist, not a fixed 200; the count is the server's, not the list's", async () => {
     listAnswer = (k) => {
       const d = fixture(k);
-      // A rule hit its cap: 9 lines listed, the totals count 140.
+      // A rule hit its cap: 11 lines listed, the totals count 140.
       return { ...d, truncated: true, kinds: d.kinds.map((x, i) => (i === 0 ? { ...x, count: 132 } : x)) };
     };
     renderWithProviders(<MoneyAtRiskScreen />);
-    expect(await screen.findByText("Showing the 9 largest of 140 items")).toBeInTheDocument();
+    expect(await screen.findByText("Showing the 11 largest of 140 items")).toBeInTheDocument();
     expect(document.querySelector("[data-count]")!.textContent).toBe("140 items");
   });
 
@@ -193,7 +215,7 @@ describe("MoneyAtRiskScreen", () => {
     // Still the old list, the same chip element with focus, no skeleton.
     expect(screen.queryByRole("status", { name: "Loading money at risk" })).toBeNull();
     expect(document.activeElement).toBe(chip());
-    expect(rows()).toHaveLength(9);
+    expect(rows()).toHaveLength(11);
     expect(document.querySelector("ul[aria-busy='true']")).not.toBeNull();
     release(fixture(["scrip_expiring"]));
     await waitFor(() => expect(rows()).toHaveLength(1));

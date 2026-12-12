@@ -4,7 +4,7 @@
 import { useCallback, useMemo, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { isApiError } from "@/lib/api/core/errors";
-import { kindsFromParams, paramsWithKinds, toggleKind, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
+import { grandTotalCount, kindsFromParams, paramsWithKinds, toggleKind, type MoneyAtRisk, type MoneyAtRiskKind } from "@/lib/api/money-at-risk";
 import { useMoneyAtRisk, useRefreshMoneyAtRisk } from "@/lib/api/money-at-risk/hooks";
 import { useAiFeature } from "@/lib/api/me/ai-features"; // #248
 import { formatRelative } from "@/lib/format";
@@ -113,7 +113,7 @@ export function MoneyAtRiskScreen({ renderActions }: { renderActions?: (line: Mo
     const filtered = kinds.length > 0;
     const shown = data.items.length;
     // The server counts every line in its totals, even when the list is cut short.
-    const count = data.kinds.reduce((n, k) => n + k.count, 0);
+    const count = grandTotalCount(data.kinds);
     const chips = (everything.data ?? data).kinds;
     body = (
       <>

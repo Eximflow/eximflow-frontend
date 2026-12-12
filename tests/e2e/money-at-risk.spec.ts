@@ -32,17 +32,17 @@ test.describe("money at risk", () => {
     await card.getByRole("link", { name: "See all", exact: true }).filter({ visible: true }).click();
     await expect(page).toHaveURL(/\/money-at-risk$/);
     await expect(page.getByRole("heading", { level: 1, name: "Money at risk", exact: true })).toBeAttached();
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
   });
 
-  test("the page lists totals, the nine kinds and every item; the kind filter lives in the URL", async ({ page }) => {
+  test("the page lists totals, the ten kinds and every item; the kind filter lives in the URL", async ({ page }) => {
     await page.goto("/money-at-risk");
     const totals = page.locator('[data-block="totals"]');
     await expect(totals.getByText("Total at risk", { exact: true })).toBeVisible();
     await expect(totals.getByText(/^Recovered since 1 Apr \d{4}$/)).toBeVisible();
     await expect(totals.getByText("Not converted: no rate for AED", { exact: true })).toBeVisible();
-    await expect(page.locator("[data-kind-tab]")).toHaveCount(9);
-    await expect(rows(page)).toHaveCount(9);
+    await expect(page.locator("[data-kind-tab]")).toHaveCount(10);
+    await expect(rows(page)).toHaveCount(11);
     await expect(page.locator("[data-risk-row][data-kind='proceeds_deadline']").getByText("9 days overdue", { exact: true })).toBeVisible();
     await expect(page.locator("[data-risk-row][data-kind='bank_overcharge']").getByText("Not converted", { exact: true })).toBeVisible();
 
@@ -61,7 +61,24 @@ test.describe("money at risk", () => {
     await expect(tab(page, "scrip_expiring")).toHaveAttribute("aria-pressed", "true");
     await page.getByRole("button", { name: "All", exact: true }).click();
     await expect(page).toHaveURL(/\/money-at-risk$/);
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
+  });
+
+  test("the proceeds caution kind: its chip says already counted above, one line per currency, the action opens the countdown", async ({ page }) => {
+    await page.goto("/money-at-risk");
+    await expect(tab(page, "proceeds_caution_risk").getByText("Already counted above", { exact: true })).toBeVisible();
+    await expect(tab(page, "proceeds_caution_risk")).toContainText("2");
+    await expect(tab(page, "proceeds_caution_risk")).not.toContainText("USD");
+    await expect(page.locator('[data-block="totals"]').getByText("9 items", { exact: true })).toBeVisible();
+    await tab(page, "proceeds_caution_risk").click();
+    await expect(page).toHaveURL(/\/money-at-risk\?kind=proceeds_caution_risk$/);
+    await expect(rows(page)).toHaveCount(2);
+    await expect(page.locator('[data-risk-row$=":USD"]')).toHaveCount(1);
+    await expect(page.locator('[data-risk-row$=":EUR"]')).toHaveCount(1);
+    const link = page.locator('[data-risk-row$=":USD"]').getByRole("link", { name: "Open the countdown", exact: true });
+    await expect(link).toHaveAttribute("href", /\/payments\/realisation\/countdown\?declaration_id=d1000000-0000-4000-8000-000000000010$/);
+    await link.click();
+    await expect(page).toHaveURL(/\/payments\/realisation\/countdown\?declaration_id=/);
   });
 
   test("Check again shows progress, then Checked again, and refreshes Last checked", async ({ page }) => {
@@ -70,7 +87,7 @@ test.describe("money at risk", () => {
     await page.getByRole("button", { name: "Check again", exact: true }).filter({ visible: true }).click();
     await expect(page.getByText("Checked again", { exact: true })).toBeVisible();
     await expect(page.locator("[data-last-checked]")).toContainText(/now|sec|min/);
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
   });
 
   test("a viewer is told they have no access, and the dashboard has no money-at-risk card", async ({ page }) => {
@@ -85,7 +102,7 @@ test.describe("money at risk", () => {
 
   test("fits the screen: no sideways scroll, kind tabs scroll in their own row on a phone, targets of 44 px or more", async ({ page }) => {
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     await noHorizontalScroll(page);
     if (!isPhone(page)) return;
     const tabs = page.locator("[data-kind-tabs]");

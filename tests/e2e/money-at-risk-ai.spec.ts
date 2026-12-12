@@ -26,7 +26,7 @@ const row = (page: Page, kind: string) => page.locator(`[data-risk-row][data-kin
 test.describe("money at risk: AI order and draft next step", () => {
   test("switch to the AI's order: it lives in the URL, shows who ranked, and the AI's sentences sit under the server's", async ({ page }) => {
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     const toggle = page.locator("[data-order-toggle]");
     await expect(toggle).toBeVisible();
     await expect(page.locator("[data-ranked-by]")).toHaveCount(0);
@@ -41,7 +41,7 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(page.locator("[data-ranked-by] [data-ai-mark]")).toBeVisible();
     await expect(rows(page).first()).toHaveAttribute("data-kind", "incentive_not_credited");
     await expect(rows(page).nth(1)).toHaveAttribute("data-kind", "incentive_unclaimed");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     // The server's own sentence stays visible above the AI's.
     await expect(row(page, "incentive_not_credited").getByText("INR 1,50,000.00 claimed 41 days ago has not been credited.", { exact: true })).toBeVisible();
     await noHorizontalScroll(page);
@@ -64,7 +64,7 @@ test.describe("money at risk: AI order and draft next step", () => {
 
   test("draft a next step: the dialog, the toast and the link to Approvals; nothing is sent", async ({ page }) => {
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     await row(page, "incentive_unclaimed").getByRole("button", { name: "Draft next step", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("heading", { name: "Draft the next step", exact: true })).toBeVisible();
@@ -89,12 +89,12 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(made.locator("[data-ai-mark]")).toBeVisible();
     await expect(page.getByText(/\bsent to\b/i)).toHaveCount(0);
     // The item is still at risk: drafting changes nothing about the list.
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
   });
 
   test("a party without a WhatsApp contact is told so inline, and an item without a suggested party starts with no recipient", async ({ page }) => {
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     await row(page, "incentive_unclaimed").getByRole("button", { name: "Draft next step", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("tab", { name: "WhatsApp", exact: true }).click();
@@ -109,7 +109,7 @@ test.describe("money at risk: AI order and draft next step", () => {
 
   test("contacts follow the channel: the party's preferred channel starts, a contact is picked, switching channel clears it", async ({ page }) => {
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     // Noor Al Khaleej prefers WhatsApp.
     await row(page, "forward_cover_unused").getByRole("button", { name: "Draft next step", exact: true }).click();
     let dialog = page.getByRole("dialog");
@@ -137,7 +137,7 @@ test.describe("money at risk: AI order and draft next step", () => {
   test("a reader without finance:write sees the list and the AI's sentences but no Draft next step", async ({ page }) => {
     await as(page, "demo_admin");
     await page.goto("/money-at-risk");
-    await expect(rows(page)).toHaveCount(9);
+    await expect(rows(page)).toHaveCount(11);
     await expect(page.getByRole("button", { name: "Draft next step", exact: true })).toHaveCount(0);
     await expect(row(page, "incentive_not_credited").locator("[data-ai-sentence]")).toBeVisible();
   });
