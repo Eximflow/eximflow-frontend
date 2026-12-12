@@ -4,8 +4,8 @@
  * today, so ageing buckets, countdowns and deadlines stay live.
  */
 import { dayFromNow } from "@/lib/api/core/mock";
-import { commissionAccrualFixtures } from "@/lib/api/commissions/fixtures";
-import { dayKey } from "@/lib/dates";
+import { commissionAccrualFixtures, REP2_PARTY_ID } from "@/lib/api/commissions/fixtures";
+import { addDays, dayKey } from "@/lib/dates";
 import * as D from "../decimal";
 import { INVOICE_NOTE_KIND_LABELS, INVOICE_NOTE_STATUS_LABELS } from "../copy";
 import {
@@ -258,8 +258,10 @@ export function buildMoneySeed(): MoneyState {
 
 /**
  * The invoices (and the credit note) that the commissions fixtures link to (#539), so "Reversed by credit note
- * CN-26-0004" opens a real invoice in mock and demo mode. They are issued with a due date a month out, so they sit in
- * the current bucket and add no overdue amounts.
+ * CN-26-0004" opens a real invoice in mock and demo mode. Rows earned on a payment (`payment_allocated`) are paid by
+ * one receipt each, issued 30 days before the accrual; rows earned on the invoice (`invoice_finalised`) stay open.
+ * The invoice's amount is the accrual's basis amount, and the credit note is the reversing row's basis amount.
+ * They carry no sales order: the demo's orders are fully invoiced already, so linking one would over-invoice it.
  */
 function seedCommissionInvoices(): void {
   const rows = commissionAccrualFixtures();
@@ -267,16 +269,20 @@ function seedCommissionInvoices(): void {
   for (const r of rows) {
     if (r.source_event === "credit_note" || seen.has(r.invoice_id)) continue;
     seen.add(r.invoice_id);
+    const paid = r.source_event === "payment_allocated";
+    const customerId = uid(KIND.customer, r.agent_id === REP2_PARTY_ID ? 1 : 2);
     const total = D.roundMoney(r.basis_amount ?? "0", r.currency);
-    const issue = dayKey(r.created_at);
-    const note = rows.find((x) => x.invoice_id === r.invoice_id && x.reversed_by_note_id);
-    const credited = note ? D.roundMoney(D.sub("0", note.amount ?? "0"), r.currency) : "0";
+    const accrued = dayKey(r.created_at);
+    const issue = paid ? addDays(accrued, -30) : accrued;
+    const reversal = rows.find((x) => x.invoice_id === r.invoice_id && x.reversed_by_note_id);
+    const credited = reversal ? D.roundMoney(D.sub("0", reversal.basis_amount ?? "0"), r.currency) : "0";
+    const issuedAt = `${issue}T09:30:00.000Z`;
     db().invoices.push({
       id: r.invoice_id,
       ref: r.invoice_number,
       kind: "commercial",
       status: "open",
-      customer_id: uid(KIND.customer, r.currency === "EUR" ? 7 : 6),
+      customer_id: customerId,
       sales_order_id: null,
       shipment_id: null,
       currency: r.currency,
@@ -285,37 +291,45 @@ function seedCommissionInvoices(): void {
       debited: "0",
       settled: "0",
       issue_date: issue,
-      due_date: day(30),
+      due_date: addDays(issue, 30),
       payment_terms_days: 30,
-      buyer_reference: r.order_ref,
+      buyer_reference: null,
       pi_number: null,
       notes: null,
-      finalized_at: r.created_at,
+      finalized_at: issuedAt,
       cancel_reason: null,
       settled_on: null,
       expected_payment_date: null,
-      created_at: r.created_at,
+      created_at: issuedAt,
       version: 1,
     });
-    if (note?.reversed_by_note_id) {
+    if (reversal?.reversed_by_note_id) {
       db().notes.push({
-        id: note.reversed_by_note_id,
+        id: reversal.reversed_by_note_id,
         invoice_id: r.invoice_id,
         kind: "credit",
         kind_label: INVOICE_NOTE_KIND_LABELS.credit,
-        ref: note.reversed_by_note_number ?? "CN-26-0004",
+        ref: reversal.reversed_by_note_number!,
         status: "issued",
         status_label: INVOICE_NOTE_STATUS_LABELS.issued,
-        note_date: dayKey(note.created_at),
+        note_date: dayKey(reversal.created_at),
         currency: r.currency,
         amount: credited,
         tax_amount: null,
         reason: "Quality claim: short shipment",
         cancel_reason: null,
         cancelled_at: null,
-        created_at: note.created_at,
+        created_at: reversal.created_at,
         version: 1,
       });
+    }
+    if (paid) {
+      const received = D.sub(total, credited);
+      const pay = recordPayment(
+        { amount: received, currency: r.currency, value_date: accrued, payer_party_id: customerId, bank_reference: `COMM-${r.invoice_number}`, remitter_text: r.invoice_number, source: "manual" },
+        r.created_at,
+      );
+      allocatePayment(pay.id, { lines: [{ invoice_id: r.invoice_id, amount: received, bank_charges: "0" }] }, null, r.created_at);
     }
   }
 }

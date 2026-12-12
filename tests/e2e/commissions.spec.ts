@@ -52,6 +52,7 @@ test("a credit-note reversal shows negative with its reason", async ({ page }) =
 test("the credit-note link opens the invoice on its Notes tab with CN-26-0004 listed (#539)", async ({ page }) => {
   await page.getByRole("link", { name: "Reversed by credit note CN-26-0004", exact: true }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/payments\/invoices\/[0-9a-f-]+\?tab=notes$/, { timeout: 30_000 });
+  await expect(page.getByRole("tab", { name: /Notes/ }).filter({ visible: true }).first()).toHaveAttribute("aria-selected", "true");
   await expect(page.getByText("INV-26-0115", { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByText("CN-26-0004", { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });
