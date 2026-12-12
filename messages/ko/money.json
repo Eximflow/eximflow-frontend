@@ -1028,6 +1028,7 @@
     },
     "reversal": {
       "credit_note": "송장 {invoice}의 대변 메모로 취소됨",
+      "credit_note_ref": "대변 메모 {number}로 취소됨",
       "credit_note_changed": "송장 {invoice}의 대변 메모가 변경되었습니다",
       "invoice_cancelled": "취소됨: 송장 {invoice}이(가) 취소되었습니다",
       "allocation_reversed": "취소됨: 송장 {invoice}의 입금이 취소되었습니다",
