@@ -3,21 +3,23 @@
  * (`LotRead`, `LotDetail`, `StockRowRead`). Rules (API_PLAN §6 + ADR 0140): receipts only against issued, open
  * purchase orders, accepted + rejected = received, over-receipt beyond tolerance refused, accepted quantities become
  * available lots numbered LOT-yy-nnnn (a QC hold is a separate action); reversing needs a reason and untouched lots; only available (not on hold, unexpired) free
- * stock can be reserved; holding a reserved lot is refused; inspections set lots' status (the old QC verdict becomes
- * the lot status here, in the mock only). Available quantity is 0 for held, reversed and expired lots.
+ * stock can be reserved; holding a reserved lot is refused; inspections are judged by ./judge and never change a lot (ADR 0135). Available quantity is 0 for held, reversed and expired lots.
  */
 import { mockResponse } from "@/lib/api/core/mock";
+import type { Schema } from "@/lib/api/core/typed";
 import { add, cmp, mul, sub, sum, toPlain, tryDec, type Dec } from "@/lib/api/products/decimal";
 import { checkVersion, conflict, fieldError, matchesQuery, newId, notFound, nowIso, pageOf, requirePermission, todayIso, unprocessable } from "@/lib/api/products/mock-kit";
 import { mockActor } from "@/lib/api/setup/mock-kit";
-import { mockProduct } from "@/lib/api/products/mock";
+import { mockProduct, mockProductsApi } from "@/lib/api/products/mock";
 import { partyById } from "@/lib/api/products/parties";
 import { mockPurchaseOrder, registerPurchaseOrderDependents } from "@/lib/api/purchasing/mock";
 import { salesDb } from "@/lib/api/sales/mock/db";
 import { allRecords as shipmentRecords } from "@/lib/api/shipments/mock/state";
 import { locationNames } from "./real";
-import { expiryState, OVER_RECEIPT_TOLERANCE_PCT, qcChangeIssue, qcFromInspection, stockByProduct, suggestFefo } from "./logic";
-import { coaResultFixtures, deriveLot, inspectionFixtures, lotFixtures, lotStatusFromQc, movementLabel, receiptFixtures, ST, warehouseFixtures } from "./fixtures";
+import { defaultSpec, expiryState, OVER_RECEIPT_TOLERANCE_PCT, stockByProduct, suggestFefo } from "./logic";
+import { blankResult, summaryOf, withOutcome, withResult } from "./inspections";
+import { INSPECTION_STATUS_LABELS } from "./judge";
+import { coaResultFixtures, deriveLot, inspectionFixtures, lotFixtures, movementLabel, receiptFixtures, ST, warehouseFixtures } from "./fixtures";
 import type { StockApi } from "./api";
 import type { AllocationCreate, CoaResult, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptLine, Inspection, Lot, LotCoa, LotCreate, LotDetail, LotMovement, LotUpdate } from "./types";
 
@@ -658,41 +660,166 @@ export const mockStockApi: StockApi = {
     return mockResponse({ lot_id: lotId, ...coaByLot[lotId] });
   },
 
-  // MOCK: GET /inspections not in openapi.json
+  // GET /inspections: newest first, filtered like the backend (status, outcome, product, spec, lot, receipt, dates, `q` on number or batch).
   async inspections(q = {}) {
     requirePermission("trade:read");
-    return mockResponse(inspections.filter((i) => !q.lot_id || i.lot_ids.includes(q.lot_id)).sort((a, b) => b.inspected_on.localeCompare(a.inspected_on)));
+    const rows = inspections
+      .filter((i) => (!q.status || i.status === q.status) && (!q.outcome || i.outcome === q.outcome) && (!q.product_id || i.product_id === q.product_id) && (!q.spec_id || i.spec_id === q.spec_id))
+      .filter((i) => (!q.lot_id || i.lot_id === q.lot_id) && (!q.goods_receipt_id || i.goods_receipt_id === q.goods_receipt_id) && (!q.purchase_order_id || i.purchase_order_id === q.purchase_order_id) && (!q.shipment_id || i.shipment_id === q.shipment_id))
+      .filter((i) => (!q.inspected_from || i.inspected_on >= q.inspected_from) && (!q.inspected_to || i.inspected_on <= q.inspected_to) && matchesQuery(q.q, i.ref, i.batch_number))
+      .sort((a, b) => b.inspected_on.localeCompare(a.inspected_on) || b.created_at.localeCompare(a.created_at));
+    return mockResponse(pageOf(rows.map(summaryOf), q.cursor, q.limit));
   },
 
-  // MOCK: POST /inspections not in openapi.json
+  async inspection(id) {
+    requirePermission("trade:read");
+    return mockResponse(structuredClone(requireInspection(id)));
+  },
+
+  // POST /inspections, in the backend's order (ADR 0135): the body's own rules (422), product, spec, links, parameters. The
+  // outcome is judged here (./judge), never taken from the body. The lot is not changed.
   async createInspection(body) {
     requirePermission("trade:write");
-    if (!body.agency?.trim()) throw fieldError("agency", "agency_required", "agency_required");
-    if (!body.inspected_on || body.inspected_on > todayIso()) throw fieldError("inspected_on", "date_future", "date_future");
-    if (!body.lot_ids.length) throw fieldError("lot_ids", "lots_required", "lots_required");
-    const chosen = body.lot_ids.map((id) => requireLot(id));
-    const qc = qcFromInspection(body.result);
-    for (const l of chosen) {
-      const issue = qcChangeIssue(l, qc);
-      if (issue) throw conflict(issue.code, `Lot ${l.ref} has ${issue.params?.reserved} ${l.unit} reserved. Release the reservations first.`, { lot_id: l.id });
-    }
+    if ((body.quantity == null) !== (body.quantity_unit == null)) throw fieldError([], "Give the quantity with its unit.", "value_error");
+    if (body.manufactured_on && body.expires_on && body.manufactured_on > body.expires_on) throw fieldError([], "The batch can't expire before it was made.", "value_error");
+    const product = mockProduct(body.product_id);
+    if (!product) throw notFound("Product");
+    if (product.archived_at) throw unprocessable("subject_archived", "This record is archived. Restore it to change it.");
+    const on = body.inspected_on ?? todayIso();
+    const revisions = (await mockProductsApi.specs(product.id, { limit: 200 })).items;
+    const spec = body.spec_id ? givenSpec(revisions, product.id, body.spec_id) : onDateSpec(revisions, on, product.grade);
+    if (body.agency_party_id && !partyById(body.agency_party_id)) throw unprocessable("agency_not_found", "Choose the laboratory or inspection agency from your parties.");
     insSeq += 1;
-    const ins: Inspection = {
-      id: newId(ST.inspection),
-      ref: `INS-26-${String(insSeq).padStart(4, "0")}`,
-      agency: body.agency.trim(),
-      inspected_on: body.inspected_on,
-      lot_ids: chosen.map((l) => l.id),
-      lot_nos: chosen.map((l) => l.ref),
-      result: body.result,
-      report_document_id: body.report_document_id ?? null,
-      notes: body.notes ?? null,
-      version: 1,
-      created_at: nowIso(),
+    const now = nowIso();
+    const agency = body.agency_party_id ? partyById(body.agency_party_id) : null;
+    const base = withOutcome({
+      id: newId(ST.inspection), ref: `INS-${todayIso().slice(2, 4)}-${String(insSeq).padStart(4, "0")}`, product_id: product.id, product_sku: product.sku, product_name: product.name,
+      spec_id: spec.id, spec_grade: spec.grade, spec_revision: spec.revision, inspection_type: body.inspection_type, results_source: body.results_source ?? "internal_lab",
+      status: "draft", status_label: "", outcome: "incomplete", outcome_label: "", disposition: null, inspected_on: on, batch_number: body.batch_number ?? null,
+      purchase_order_id: body.purchase_order_id ?? null, shipment_id: body.shipment_id ?? null, lot_id: body.lot_id ?? null, goods_receipt_id: body.goods_receipt_id ?? null,
+      counts: { parameters: 0, passed: 0, failed: 0, reported: 0, not_evaluated: 0, missing: 0, needs_review: 0 }, version: 1, created_at: now, disposition_reason: null,
+      agency_party_id: body.agency_party_id ?? null, agency_name: agency?.name ?? null, inspector_name: body.inspector_name ?? null, manufactured_on: body.manufactured_on ?? null,
+      expires_on: body.expires_on ?? null, quantity: body.quantity == null ? null : String(body.quantity), quantity_unit: body.quantity_unit ?? null, sample_reference: body.sample_reference ?? null,
+      purchase_order_line_id: body.purchase_order_line_id ?? null, shipment_line_id: body.shipment_line_id ?? null, supplier_coa_document_id: body.supplier_coa_document_id ?? null,
+      notes: body.notes ?? null, results: spec.parameters.map(blankResult), coa: null, completed_at: null, completed_by: null, cancelled_at: null, cancel_reason: null, updated_at: now,
+    } satisfies Inspection);
+    const created = withOutcome({ ...base, results: applyResults(spec, base.results, body.results ?? []) });
+    inspections = [created, ...inspections];
+    return mockResponse(structuredClone(created));
+  },
+
+  // PATCH /inspections/{id}: 404, If-Match (428 / 412), closed (409), spec, header, results, disposition, then status.
+  async updateInspection(id, body, version) {
+    requirePermission("trade:write");
+    const cur = requireInspection(id);
+    checkVersion(cur.version, version);
+    const sent = Object.entries(body).filter(([, v]) => v !== undefined).map(([k]) => k);
+    const closed = () => conflict("inspection_closed", `This quality check is ${INSPECTION_STATUS_LABELS[cur.status].toLowerCase()}; it can't change.`);
+    if (cur.status === "cancelled") throw closed();
+    if (cur.status === "completed") {
+      const allowed = new Set(["disposition", "disposition_reason", "notes", ...(body.status === "cancelled" ? ["status", "cancel_reason"] : [])]);
+      if (sent.some((k) => !allowed.has(k))) throw closed();
+    }
+    let next: Inspection = { ...cur };
+    const revisions = (await mockProductsApi.specs(cur.product_id, { limit: 200 })).items;
+    let spec = revisions.find((r) => r.id === cur.spec_id)!;
+    if (sent.includes("spec_id") && body.spec_id !== cur.spec_id) {
+      if (!body.spec_id) throw unprocessable("spec_required", "This specification version isn't in force.");
+      if (cur.results.some((r) => r.result !== null)) throw conflict("inspection_spec_change", "The specification can only change while no results are entered.");
+      spec = givenSpec(revisions, cur.product_id, body.spec_id);
+      next = { ...next, spec_id: spec.id, spec_grade: spec.grade, spec_revision: spec.revision, results: spec.parameters.map(blankResult) };
+    }
+    const pick = <T,>(key: string, v: T | undefined, cur: T): T => (sent.includes(key) ? (v as T) : cur);
+    const qty = sent.includes("quantity") ? (body.quantity == null ? null : String(body.quantity)) : next.quantity;
+    const unit = pick("quantity_unit", body.quantity_unit, next.quantity_unit);
+    if ((qty === null) !== (unit === null)) throw unprocessable("quantity_unit", "Give the quantity with its unit.");
+    const mfg = pick("manufactured_on", body.manufactured_on, next.manufactured_on);
+    const exp = pick("expires_on", body.expires_on, next.expires_on);
+    if (mfg && exp && mfg > exp) throw unprocessable("shelf_life_order", "The batch can't expire before it was made.");
+    if (body.agency_party_id && !partyById(body.agency_party_id)) throw unprocessable("agency_not_found", "Choose the laboratory or inspection agency from your parties.");
+    next = {
+      ...next,
+      inspection_type: body.inspection_type ?? next.inspection_type,
+      results_source: body.results_source ?? next.results_source,
+      inspected_on: body.inspected_on ?? next.inspected_on,
+      agency_party_id: pick("agency_party_id", body.agency_party_id, next.agency_party_id),
+      agency_name: sent.includes("agency_party_id") ? (body.agency_party_id ? (partyById(body.agency_party_id)?.name ?? null) : null) : next.agency_name,
+      inspector_name: pick("inspector_name", body.inspector_name, next.inspector_name),
+      batch_number: pick("batch_number", body.batch_number, next.batch_number),
+      manufactured_on: mfg,
+      expires_on: exp,
+      quantity: qty,
+      quantity_unit: unit,
+      sample_reference: pick("sample_reference", body.sample_reference, next.sample_reference),
+      lot_id: pick("lot_id", body.lot_id, next.lot_id),
+      goods_receipt_id: pick("goods_receipt_id", body.goods_receipt_id, next.goods_receipt_id),
+      notes: pick("notes", body.notes, next.notes),
     };
-    inspections = [ins, ...inspections];
-    // The old QC verdict becomes the lot's status (mock only); QC changes are not ledger movements.
-    for (const l of chosen) saveLot({ ...l, ...lotStatusFromQc(qc), version: l.version + 1, updated_at: nowIso() });
-    return mockResponse(ins);
+    if (body.results) next = { ...next, results: applyResults(spec, next.results, body.results) };
+    if (next.status === "draft") next = withOutcome(next);
+    if (sent.includes("disposition") || sent.includes("disposition_reason")) {
+      const disposition = sent.includes("disposition") ? (body.disposition ?? null) : next.disposition;
+      const reason = disposition === null ? null : sent.includes("disposition_reason") ? (body.disposition_reason ?? null) : next.disposition_reason;
+      next = { ...next, disposition, disposition_reason: reason };
+      concession(next);
+    }
+    if (body.status === "completed") {
+      if (cur.status !== "draft") throw conflict("inspection_status_change", "A quality check moves from in progress to completed or cancelled.");
+      if (!next.results.some((r) => r.result !== null)) throw conflict("inspection_no_results", "Enter the results before completing the quality check.");
+      const waiting = next.results.filter((r) => r.needs_review).length;
+      if (waiting) throw conflict("results_need_review", `${waiting} result(s) read by AI still need a person to check them before completing.`);
+      concession(next);
+      next = { ...next, status: "completed", completed_at: nowIso(), completed_by: mockActor().user_id };
+    } else if (body.status === "cancelled") {
+      if (!body.cancel_reason) throw unprocessable("cancel_reason_required", "Give a reason.");
+      next = { ...next, status: "cancelled", cancelled_at: nowIso(), cancel_reason: body.cancel_reason };
+    }
+    next = withOutcome({ ...next, version: cur.version + 1, updated_at: nowIso() });
+    inspections = inspections.map((i) => (i.id === id ? next : i));
+    return mockResponse(structuredClone(next));
   },
 };
+
+function requireInspection(id: string): Inspection {
+  const i = inspections.find((x) => x.id === id);
+  if (!i) throw notFound("Quality check");
+  return i;
+}
+
+type Revision = Awaited<ReturnType<typeof mockProductsApi.specs>>["items"][number];
+
+/** A chosen spec version: this product's, in force or superseded, not archived. */
+function givenSpec(revisions: readonly Revision[], productId: string, specId: string): Revision {
+  const spec = revisions.find((r) => r.id === specId);
+  if (!spec || spec.product_id !== productId) throw unprocessable("spec_other_product", "The specification is for another product.");
+  if (spec.status === "draft") throw unprocessable("spec_not_in_force", "This specification version isn't in force.");
+  if (spec.archived_at) throw unprocessable("subject_archived", "This record is archived. Restore it to change it.");
+  return spec;
+}
+
+/** No spec given: the version in force on the date (the product's own grade when there are several). */
+function onDateSpec(revisions: readonly Revision[], day: string, grade: string | null | undefined): Revision {
+  const { spec, choose } = defaultSpec(revisions, day, grade);
+  if (choose) throw unprocessable("spec_choose", "Several grades apply on this date: choose the specification.");
+  if (!spec) throw unprocessable("spec_none_on_date", `No specification of this product applied on ${day}.`);
+  return spec;
+}
+
+/** Each parameter once, from this version; a result of `null` removes it. */
+function applyResults(spec: Revision, rows: readonly Inspection["results"][number][], inputs: readonly Schema<"ResultIn">[]): Inspection["results"] {
+  const seen = new Set<string>();
+  for (const x of inputs) {
+    if (!spec.parameters.some((p) => p.id === x.spec_parameter_id)) throw unprocessable("parameter_unknown", "That parameter isn't in the specification version used.");
+    if (seen.has(x.spec_parameter_id)) throw unprocessable("parameter_twice", "Give each parameter's result once.");
+    seen.add(x.spec_parameter_id);
+  }
+  return rows.map((row) => {
+    const input = inputs.find((x) => x.spec_parameter_id === row.spec_parameter_id);
+    return input ? withResult(row, spec.parameters.find((p) => p.id === row.spec_parameter_id)!, input, nowIso(), mockActor().user_id) : row;
+  });
+}
+
+/** Accepting goods that didn't pass needs a reason (a concession). */
+function concession(i: Inspection): void {
+  if (i.disposition === "accepted" && i.outcome !== "pass" && !i.disposition_reason) throw unprocessable("concession_reason_required", "Accepting goods that failed the specification needs a reason (a concession).");
+}

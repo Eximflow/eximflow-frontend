@@ -1,6 +1,6 @@
 /**
  * The stock domain's interface: goods receipts (GRN-01), stock and lots (STK-01/02), allocations (STK-03),
- * inspections (QC-01) and CoA results (QC-02). Goods receipts, lots, stock and lot writes are the real API; inspections are still MOCK.
+ * inspections (QC-01) and CoA results (QC-02). Everything but the transitional CoA results is the real API.
  */
 import type { LocationNames } from "./real";
 import type { WriteOptions } from "@/lib/api/products/api";
@@ -15,6 +15,9 @@ import type {
   GoodsReceiptUpdate,
   Inspection,
   InspectionCreate,
+  InspectionQuery,
+  InspectionSummary,
+  InspectionUpdate,
   LotCoa,
   LotCreate,
   LotDetail,
@@ -61,7 +64,12 @@ export interface StockApi {
   // TRANSITIONAL: removed by the QC-02 follow-up. Save CoA results or the generated document of a lot. The backend has no such write (results live on inspections), so http refuses it.
   saveLotCoa(lotId: string, body: { results?: CoaResult[]; coa_document_id?: string | null }): Promise<LotCoa>;
 
-  inspections(query?: { lot_id?: string | null }, signal?: AbortSignal): Promise<Inspection[]>;
-  /** Record an inspection; its result sets the lots' QC status. */
+  /** Quality checks, newest first; `lot_id` lists a lot's (QC tab). Rows are summaries: the outcome is the backend's. */
+  inspections(query?: InspectionQuery, signal?: AbortSignal): Promise<Page<InspectionSummary>>;
+  /** One check: a result row per parameter of its spec version, each with its outcome. */
+  inspection(id: string, signal?: AbortSignal): Promise<Inspection>;
+  /** Record a check (a draft): inspection type, product (from the lot), optional spec (default: in force on the date), results. The backend judges them. */
   createInspection(body: InspectionCreate, opts?: WriteOptions): Promise<Inspection>;
+  /** Edit results or header, complete (`status: "completed"`), or decide on the goods (`disposition`). Sent with If-Match. */
+  updateInspection(id: string, body: InspectionUpdate, version: number): Promise<Inspection>;
 }
