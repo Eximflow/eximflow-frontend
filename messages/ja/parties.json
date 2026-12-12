@@ -657,7 +657,9 @@
     "duplicateList": "重複の可能性",
     "openExisting": "{name}を開く",
     "addAnyway": "それでも追加",
-    "duplicateBlocked": "先に、重複の可能性を確認してください"
+    "duplicateBlocked": "先に、重複の可能性を確認してください",
+    "contactNotSaved": "取引先を追加しました。リードのメールアドレスと電話番号は連絡先として保存されませんでした。取引先から追加してください。",
+    "contactPartial": "取引先を追加しました。リードのメールアドレスまたは電話番号の形式が正しくないため保存されませんでした。取引先から追加してください。"
   },
   "edit": {
     "title": "{name}を編集",

@@ -1251,11 +1251,12 @@
     "stale": "Jemand hat diese Anfrage geändert. Laden Sie sie neu und versuchen Sie es erneut.",
     "reload": "Neu laden",
     "confirmTitle": "Angaben des Leads prüfen",
-    "confirmBody": "Nichts wird für Sie in die neue Partei übernommen, außer dem Firmennamen als Ausgangspunkt. Prüfen Sie jede Angabe unten selbst und tragen Sie die ein, denen Sie vertrauen.",
+    "confirmBody": "Der neue Geschäftspartner startet mit Firmenname und Land des Leads; E-Mail und Telefon des Leads werden als erster Kontakt gespeichert. Prüfen Sie jede Angabe unten selbst, bevor Sie fortfahren.",
     "confirmCheck": "Ich habe diese Angaben selbst geprüft",
     "confirmOpen": "Formular für neue Partei öffnen",
     "confirmCancel": "Abbrechen",
-    "linkedPlain": "Käufer festgelegt"
+    "linkedPlain": "Käufer festgelegt",
+    "linkedNotSet": "{name} wurde hinzugefügt, aber nicht als Käufer festgelegt, weil jemand diese Anfrage geändert hat. Wählen Sie ihn mit „Käufer festlegen“ aus."
   },
   "rep": {
     "label": "Vertriebsvertreter",

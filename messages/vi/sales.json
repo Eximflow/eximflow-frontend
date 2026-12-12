@@ -1251,11 +1251,12 @@
     "stale": "Có người vừa thay đổi yêu cầu báo giá này. Tải lại và thử lại.",
     "reload": "Tải lại",
     "confirmTitle": "Kiểm tra thông tin khách hàng tiềm năng",
-    "confirmBody": "Không có gì được sao chép sang đối tác mới cho bạn ngoài tên công ty làm điểm khởi đầu. Tự kiểm tra từng chi tiết bên dưới và nhập những chi tiết bạn tin cậy.",
+    "confirmBody": "Đối tác mới bắt đầu với tên công ty và quốc gia của khách hàng tiềm năng, còn email và số điện thoại của khách hàng tiềm năng được lưu làm liên hệ đầu tiên. Hãy tự kiểm tra từng chi tiết bên dưới trước khi tiếp tục.",
     "confirmCheck": "Tôi đã tự kiểm tra các thông tin này",
     "confirmOpen": "Mở biểu mẫu đối tác mới",
     "confirmCancel": "Hủy",
-    "linkedPlain": "Đã chọn người mua"
+    "linkedPlain": "Đã chọn người mua",
+    "linkedNotSet": "Đã thêm {name} nhưng chưa chọn làm người mua vì có người vừa thay đổi yêu cầu báo giá này. Dùng “Chọn người mua” để chọn."
   },
   "rep": {
     "label": "Đại diện bán hàng",

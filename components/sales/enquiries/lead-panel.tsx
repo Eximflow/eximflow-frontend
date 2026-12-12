@@ -9,6 +9,7 @@ import { isConflictError } from "@/lib/api/core/errors";
 import { useUpdateEnquiry } from "@/lib/api/enquiries/hooks";
 import { leadEntries } from "@/lib/api/lead-sources/logic";
 import { useErrorText } from "@/lib/i18n/errors";
+import { partyName } from "@/lib/api/parties/logic";
 import type { Party } from "@/lib/api/parties/types";
 import type { Requirement } from "@/lib/api/sales";
 import { NewPartyDrawer } from "@/components/parties/new-party-drawer";
@@ -64,9 +65,10 @@ export function LeadPanel({ enquiry, onReload }: { enquiry: LeadEnquiry; onReloa
   const linkCreated = async (party: Party) => {
     try {
       await update.mutateAsync({ body: { customer_id: party.id }, version: enquiry.version });
-      toast(t("lead.linked", { name: party.display_name ?? party.legal_name }), { tone: "ok" });
+      toast(t("lead.linked", { name: partyName(party) }), { tone: "ok" });
     } catch (err) {
-      toast(isConflictError(err) ? t("lead.stale") : errorText(err), { tone: "block" });
+      // The party exists but is not linked: point at "Set buyer" so the member does not create a second one.
+      toast(isConflictError(err) ? t("lead.linkedNotSet", { name: partyName(party) }) : errorText(err), { tone: "block" });
     }
   };
 

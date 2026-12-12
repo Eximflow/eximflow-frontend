@@ -657,7 +657,9 @@
     "duplicateList": "Possíveis duplicatas",
     "openExisting": "Abrir {name}",
     "addAnyway": "Adicionar mesmo assim",
-    "duplicateBlocked": "Confira antes a possível duplicata"
+    "duplicateBlocked": "Confira antes a possível duplicata",
+    "contactNotSaved": "Parceiro adicionado. O e-mail e o telefone do interessado não foram salvos como contato; adicione-os pelo parceiro.",
+    "contactPartial": "Parceiro adicionado. O e-mail ou o telefone do interessado não está em um formato válido e não foi salvo; adicione-o pelo parceiro."
   },
   "edit": {
     "title": "Editar {name}",

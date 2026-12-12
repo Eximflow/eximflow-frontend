@@ -11,9 +11,8 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { applyPartyDraft, partyOutcomeNormaliser } from "./draft-adapters";
 import { useDebounced, type FieldSpec, type FormState, type FormValues } from "@/components/patterns";
 import { ApiError } from "@/lib/api/core/errors";
-import { partiesApi } from "@/lib/api/parties/adapter";
-import { useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
-import { findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
+import { useAddContactToParty, useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
+import { companyEmailDomain, contactFromLead, findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
 import { OTHER_FIELD, registrationWarnings, taxField, taxIdsFromValues, useRegistrationFields } from "./registrations";
 import { FormDrawer, intOrNull, issuesToErrors, languageOptions, orNull, usePartiesT, validationError, type PartiesT } from "./shared";
 
@@ -184,11 +183,10 @@ function DuplicateHint({ form, onAcknowledge, acknowledged, onProbable }: { form
   );
 }
 
-/** What a caller already knows about the party (a lead's details). Email and country prefill the form (the email's domain
- * becomes the party's email domain); email and phone are kept as the party's first contact once it is created. */
+/** What a caller already knows about the party (a lead's details). Country prefills the form, and so does the email's company
+ * domain (never a public mail provider's). Email and phone are kept as the party's first primary contact once it is created,
+ * named `contactName`, or after the party itself when there is none. */
 export type NewPartyInitial = { email?: string | null; phone?: string | null; country?: string | null; contactName?: string | null };
-
-const PHONE = /^\+[1-9]\d{6,14}$/;
 
 export function NewPartyDrawer({
   open,
@@ -216,22 +214,25 @@ export function NewPartyDrawer({
   const [probable, setProbable] = useState(false);
   const openAfter = useRef<string | null>(null);
   const fields = usePartyFields(country, { mode: "create", onCountry: setCountry });
-  // The lead's email and phone become the first contact. Best effort: the party exists either way.
-  const addKnownContact = async (party: Party) => {
-    const email = knownEmail || null;
-    const phone = known?.phone?.replace(/[\s()-]/g, "") ?? "";
-    const validPhone = PHONE.test(phone) ? phone : null;
-    if (!email && !validPhone) return;
-    try {
-      await partiesApi.addContact(party.id, { name: known?.contactName?.trim() || partyName(party), email, phone: validPhone, is_primary: true });
-    } catch {
-      /* the member can add the contact from the party */
-    }
-  };
   const outcome = useDraftOutcome(partyOutcomeNormaliser);
   const knownEmail = known?.email?.trim() ?? "";
+  const addContact = useAddContactToParty();
+  // The lead's email and phone become the first contact. Best effort: the party exists either way, and the member is told what was not saved.
+  const addKnownContact = async (party: Party) => {
+    const c = contactFromLead(known?.email, known?.phone);
+    if (!c.email && !c.phone) {
+      if (c.dropped) toast(t("create.contactPartial"), { tone: "warn" });
+      return;
+    }
+    try {
+      await addContact.mutateAsync({ partyId: party.id, body: { name: known?.contactName?.trim() || partyName(party), email: c.email, phone: c.phone, is_primary: true } });
+      if (c.dropped) toast(t("create.contactPartial"), { tone: "warn" });
+    } catch {
+      toast(t("create.contactNotSaved"), { tone: "warn" });
+    }
+  };
   const initial = useMemo<FormValues>(() => {
-    const domain = knownEmail.includes("@") ? normalizeEmailDomain(knownEmail.slice(knownEmail.lastIndexOf("@") + 1)) : "";
+    const domain = companyEmailDomain(knownEmail);
     return { roles: defaultRole ?? "customer", legal_name: initialName ?? "", ...(knownCountry ? { country: knownCountry } : {}), ...(domain ? { email_domains: domain } : {}) };
   }, [defaultRole, initialName, knownCountry, knownEmail]);
 
@@ -255,7 +256,7 @@ export function NewPartyDrawer({
       fields={fields}
       initial={initial}
       submitLabel={t("create.submit")}
-      anotherLabel={t("create.another")}
+      anotherLabel={onCreated ? undefined : t("create.another")}
       blockedReason={() => (probable && !ack ? t("create.duplicateBlocked") : null)}
       check={(values) => partyCheck(t, partyBodyFrom(values, fields), "create")}
       intro={(form) => (

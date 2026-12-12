@@ -657,7 +657,9 @@
     "duplicateList": "Kemungkinan pendua",
     "openExisting": "Buka {name}",
     "addAnyway": "Tambah juga",
-    "duplicateBlocked": "Semak kemungkinan pendua dahulu"
+    "duplicateBlocked": "Semak kemungkinan pendua dahulu",
+    "contactNotSaved": "Rakan niaga ditambah. E-mel dan telefon prospek tidak disimpan sebagai kenalan; tambahkannya daripada rakan niaga itu.",
+    "contactPartial": "Rakan niaga ditambah. E-mel atau telefon prospek tidak dalam format yang sah jadi tidak disimpan; tambahkannya daripada rakan niaga itu."
   },
   "edit": {
     "title": "Sunting {name}",

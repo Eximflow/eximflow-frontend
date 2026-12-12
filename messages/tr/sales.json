@@ -1251,11 +1251,12 @@
     "stale": "Birisi bu talebi değiştirdi. Yeniden yükleyip tekrar deneyin.",
     "reload": "Yeniden yükle",
     "confirmTitle": "Talebin bilgilerini kontrol edin",
-    "confirmBody": "Başlangıç noktası olarak şirket adı dışında yeni cariye sizin için hiçbir şey kopyalanmaz. Aşağıdaki her bilgiyi kendiniz kontrol edip güvendiklerinizi yazın.",
+    "confirmBody": "Yeni cari, potansiyel müşterinin şirket adı ve ülkesiyle başlar; potansiyel müşterinin e-postası ve telefonu ilk kişi olarak kaydedilir. Devam etmeden önce aşağıdaki her ayrıntıyı kendiniz kontrol edin.",
     "confirmCheck": "Bu bilgileri kendim kontrol ettim",
     "confirmOpen": "Yeni cari formunu aç",
     "confirmCancel": "İptal",
-    "linkedPlain": "Alıcı ayarlandı"
+    "linkedPlain": "Alıcı ayarlandı",
+    "linkedNotSet": "{name} eklendi ancak birisi bu talebi değiştirdiği için alıcı olarak ayarlanmadı. Seçmek için Alıcıyı ayarla'yı kullanın."
   },
   "rep": {
     "label": "Satış temsilcisi",

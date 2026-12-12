@@ -158,7 +158,7 @@ describe("ENQ-03 lead panel (#150)", () => {
     expect(await screen.findByText(/^Buyer set to Rheinland GmbH/)).toBeTruthy();
   });
 
-  it("ac3_a_stale_enquiry_tells_the_member_instead_of_linking", async () => {
+  it("ac3_a_stale_enquiry_says_the_party_was_added_and_points_at_set_buyer", async () => {
     const user = userEvent.setup();
     makeLead();
     renderWithProviders(<EnquiryScreen id={ID} />);
@@ -169,8 +169,11 @@ describe("ENQ-03 lead panel (#150)", () => {
     const current = salesDb().requirements.get(ID)!;
     salesDb().requirements.update(ID, { version: current.version + 3 } as never);
     await user.click(await screen.findByRole("button", { name: "Finish" }));
-    expect(await screen.findByText("Someone changed this enquiry. Reload it and try again.")).toBeTruthy();
+    // The party exists but is not linked: the message points at "Set buyer", not at creating it again.
+    const note = await screen.findByText(/^Rheinland GmbH was added but not set as the buyer/);
+    expect(note.textContent).toContain("Use Set buyer to pick it.");
     expect(salesDb().requirements.get(ID)!.customer_id).toBeNull();
+    expect(note.textContent).not.toMatch(/try again|create/i);
   });
 
   it("a stale save shows the callout, Reload refetches and clears it, and the dialog stays up while saving", async () => {
