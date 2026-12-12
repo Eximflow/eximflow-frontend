@@ -265,7 +265,14 @@
     "resumedToast": "Plan devam ettirildi.",
     "ran": "Şimdi çalışıyor.",
     "ranShadow": "Şimdi gölge modunda çalışıyor: hiçbir şey gönderilmiyor.",
-    "nothingNext": "Sonra yapılacak bir şey yok."
+    "nothingNext": "Sonra yapılacak bir şey yok.",
+    "waitingOn": {
+      "bank": "Bankayı bekliyor",
+      "person": "Bir kişiyi bekliyor",
+      "forwarder": "Nakliyeciyi bekliyor",
+      "buyer": "Alıcıyı bekliyor",
+      "supplier": "Tedarikçiyi bekliyor"
+    }
   },
   "risks": {
     "first_contact": "Bu alıcıya giden ilk mesaj",
