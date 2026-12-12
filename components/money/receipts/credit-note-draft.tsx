@@ -8,7 +8,7 @@ import { useFormDraft } from "@/components/ai";
 import { Button, Callout } from "@/components/ui";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import type { DraftField } from "@/lib/api/ai-drafts";
-import { useInvoice } from "@/lib/api/invoices";
+import { useInvoice } from "@/lib/api/invoices/hooks";
 import { NoteDialog, type NotePrefill } from "../invoices/note-dialog";
 import { useMoneyAccess, useMoneyT } from "../shared";
 
