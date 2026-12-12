@@ -5,7 +5,6 @@
  */
 import { request } from "@/lib/api/core/http";
 import { callOp } from "@/lib/api/core/ops";
-import type { Page } from "@/lib/api/core/types";
 import type { Schema } from "@/lib/api/core/typed";
 import type { ReportsApi } from "./api";
 import { reportQueryToParams } from "./logic";
@@ -17,8 +16,10 @@ import type {
   DashboardWidget,
   ReportKey,
   ReportSchedule,
+  ReportScheduleCreate,
+  ReportScheduleUpdate,
   ReportSummary,
-  ScheduleRun,
+  ScheduleTarget,
 } from "./types";
 import { createViewVia, deleteViewVia, listViewsVia, updateViewVia } from "./views";
 
@@ -46,6 +47,23 @@ function toDashboardBody(body: DashboardCreate | DashboardUpdate) {
   return { ...rest, ...(widgets ? { widgets: widgets.map(toWriteWidget) } : {}) };
 }
 
+/** A schedule from the backend: the report key mapped to the frontend's (an unknown key is kept; the row then reads "not available"). */
+export function toSchedule(s: Schema<"ReportScheduleRead">): ReportSchedule {
+  const target: ScheduleTarget = s.target.kind === "report" ? { kind: "report", report_key: (fromBackendKey(s.target.report_key) ?? s.target.report_key) as ReportKey, saved_view_id: s.target.saved_view_id ?? null } : { kind: "dashboard", dashboard_id: s.target.dashboard_id };
+  return { ...s, target, format: s.format as ReportSchedule["format"] };
+}
+
+/** A schedule as sent: the backend's report key, and only what the server takes from a recipient (`external` and `name` are its to set). */
+function toScheduleBody(b: ReportScheduleCreate | ReportScheduleUpdate) {
+  const { target, recipients, cadence, ...rest } = b;
+  return {
+    ...rest,
+    ...(target ? { target: target.kind === "report" ? { kind: "report", report_key: toBackendKey(target.report_key), saved_view_id: target.saved_view_id ?? null } : target } : {}),
+    ...(cadence ? { cadence: { frequency: cadence.frequency, time: cadence.time, timezone: cadence.timezone, weekdays: cadence.weekdays ?? null, day_of_month: cadence.day_of_month ?? null } } : {}),
+    ...(recipients ? { recipients: recipients.map((r) => (r.user_id ? { user_id: r.user_id } : { email: r.email })) } : {}),
+  };
+}
+
 export const reportsHttp: ReportsApi = {
   catalogue: async (signal) => toCatalogue(await callOp("list_reports", { signal })),
 
@@ -65,18 +83,18 @@ export const reportsHttp: ReportsApi = {
   updateView: (key, id, body, ifMatch) => updateViewVia(key, id, body, ifMatch),
   deleteView: (id) => deleteViewVia(id),
 
-  // MOCK: GET /report-schedules not in openapi.json (RPT-15, P1-W3).
-  listSchedules: (q, signal) => request<Page<ReportSchedule>>("/report-schedules", { query: { ...q }, signal }),
-  // MOCK: GET /report-schedules/{id} not in openapi.json.
-  getSchedule: (id, signal) => request<ReportSchedule>(`/report-schedules/${enc(id)}`, { signal }),
-  // MOCK: POST /report-schedules not in openapi.json.
-  createSchedule: (body, opts) => request<ReportSchedule>("/report-schedules", { method: "POST", body, idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: PATCH /report-schedules/{id} not in openapi.json.
-  updateSchedule: (id, body, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}`, { method: "PATCH", body, ifMatch }),
-  // MOCK: POST /report-schedules/{id}/pause not in openapi.json.
-  pauseSchedule: (id, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}/pause`, { method: "POST", ifMatch, idempotencyKey: false }),
-  // MOCK: POST /report-schedules/{id}/resume not in openapi.json.
-  resumeSchedule: (id, ifMatch) => request<ReportSchedule>(`/report-schedules/${enc(id)}/resume`, { method: "POST", ifMatch, idempotencyKey: false }),
+  listSchedules: async (q, signal) => {
+    const page = await callOp("list_report_schedules", {
+      query: { report_key: q.report_key ? toBackendKey(q.report_key) : undefined, dashboard_id: q.dashboard_id, status: q.status, include_archived: q.include_archived, cursor: q.cursor, limit: q.limit },
+      signal,
+    });
+    return { items: page.items.map(toSchedule), next_cursor: page.next_cursor ?? null };
+  },
+  getSchedule: async (id, signal) => toSchedule(await callOp("get_report_schedule", { path: { report_schedule_id: id }, signal })),
+  createSchedule: async (body, opts) => toSchedule(await callOp("create_report_schedule", { body: toScheduleBody(body) as Schema<"ReportScheduleCreate">, idempotencyKey: opts?.idempotencyKey })),
+  updateSchedule: async (id, body, ifMatch) => toSchedule(await callOp("update_report_schedule", { path: { report_schedule_id: id }, body: toScheduleBody(body) as Schema<"ReportScheduleUpdate">, ifMatch })),
+  pauseSchedule: async (id, ifMatch) => toSchedule(await callOp("pause_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
+  resumeSchedule: async (id, ifMatch) => toSchedule(await callOp("resume_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
   // Approvals are real (`approve`, `reject` on /approvals/{id}); the schedule is re-read afterwards.
   approveSchedule: async (s) => {
     if (s.approval_id) await callOp("approve", { path: { approval_id: s.approval_id }, body: { allow_similar: false } });
@@ -86,16 +104,15 @@ export const reportsHttp: ReportsApi = {
     if (s.approval_id) await callOp("reject", { path: { approval_id: s.approval_id }, body: { reason } });
     return reportsHttp.getSchedule(s.id);
   },
-  // MOCK: POST /report-schedules/{id}/send-now not in openapi.json.
-  sendScheduleNow: (id, opts) => request<ScheduleRun>(`/report-schedules/${enc(id)}/send-now`, { method: "POST", idempotencyKey: opts?.idempotencyKey }),
-  // MOCK: DELETE /report-schedules/{id} not in openapi.json (archives).
+  sendScheduleNow: (id, opts) => callOp("send_report_schedule_now", { path: { report_schedule_id: id }, idempotencyKey: opts?.idempotencyKey }),
   archiveSchedule: async (id, ifMatch) => {
-    await request(`/report-schedules/${enc(id)}`, { method: "DELETE", ifMatch });
+    await callOp("archive_report_schedule", { path: { report_schedule_id: id }, ifMatch });
   },
-  // MOCK: POST /report-schedules/{id}/restore not in openapi.json.
-  restoreSchedule: (id) => request<ReportSchedule>(`/report-schedules/${enc(id)}/restore`, { method: "POST", idempotencyKey: false }),
-  // MOCK: GET /report-schedules/{id}/runs not in openapi.json.
-  listScheduleRuns: (id, q, signal) => request<Page<ScheduleRun>>(`/report-schedules/${enc(id)}/runs`, { query: { cursor: q.cursor, limit: q.limit }, signal }),
+  restoreSchedule: async (id, ifMatch) => toSchedule(await callOp("restore_report_schedule", { path: { report_schedule_id: id }, ifMatch })),
+  listScheduleRuns: async (id, q, signal) => {
+    const page = await callOp("list_report_schedule_runs", { path: { report_schedule_id: id }, query: { cursor: q.cursor, limit: q.limit }, signal });
+    return { items: page.items, next_cursor: page.next_cursor ?? null };
+  },
 
   members: async (signal) => {
     const list = await callOp("list_members", { signal });

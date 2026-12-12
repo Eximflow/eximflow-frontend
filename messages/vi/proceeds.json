@@ -668,7 +668,8 @@
       "changed": "Nội dung này đã thay đổi. Bản mới nhất đang hiển thị, hãy kiểm tra rồi lưu lại.",
       "filter": "Khác với ngân hàng"
     },
-    "unavailable": "Bản ghi này không còn khả dụng."
+    "unavailable": "Bản ghi này không còn khả dụng.",
+    "seeBankChase": "Xem việc nhắc ngân hàng"
   },
   "refundBanner": {
     "open": "Mở tài khoản ngân hàng",

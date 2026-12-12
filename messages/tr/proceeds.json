@@ -668,7 +668,8 @@
       "changed": "Bu değişti. En son hali gösteriliyor; kontrol edip yeniden kaydedin.",
       "filter": "Bankadan farklı olanlar"
     },
-    "unavailable": "Bu kayıt artık kullanılamıyor."
+    "unavailable": "Bu kayıt artık kullanılamıyor.",
+    "seeBankChase": "Banka takibini gör"
   },
   "refundBanner": {
     "open": "Banka hesaplarını aç",

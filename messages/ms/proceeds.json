@@ -668,7 +668,8 @@
       "changed": "Ini telah berubah. Versi terkini dipaparkan, semak dan simpan semula.",
       "filter": "Berbeza daripada bank"
     },
-    "unavailable": "Rekod ini tidak lagi tersedia."
+    "unavailable": "Rekod ini tidak lagi tersedia.",
+    "seeBankChase": "Lihat tindakan susulan bank"
   },
   "refundBanner": {
     "open": "Buka akaun bank",

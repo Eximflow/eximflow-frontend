@@ -54,7 +54,8 @@ describe("seed", () => {
       ["USD", "18900.00"],
     ]);
     expect(s.reminders_waiting).toBe(1);
-    expect(s.realisation_open).toBe(3);
+    // 3 export invoices of the demo, plus 6 paid commission invoices (#539) whose realisations are still open.
+    expect(s.realisation_open).toBe(9);
     expect(s.incentives_blocked).toBe(3);
     expect(s.overdue.some((o) => o.currency === "JPY" && o.amount === "4860000")).toBe(true);
   });
@@ -151,7 +152,7 @@ describe("invoices", () => {
   it("filters the list by status, bucket, customer and search", async () => {
     expect((await invoicesApi.list({ status: ["draft"] })).items).toHaveLength(1);
     expect((await invoicesApi.list({ bucket: "61_90" })).items.map((i) => i.currency)).toEqual(["JPY"]);
-    expect((await invoicesApi.list({ q: "rhein" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149"]);
+    expect((await invoicesApi.list({ q: "rhein" })).items.map((i) => i.ref).sort()).toEqual(["INV-2026-0141", "INV-2026-0149", "INV-26-0115", "INV-26-0118"]); // the two open commission invoices (#539) are Rhein Chemie's too
     const page = await invoicesApi.list({ limit: 5 });
     expect(page.items).toHaveLength(5);
     expect(page.next_cursor).toBe("5");

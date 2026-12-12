@@ -1,9 +1,10 @@
 "use client";
 
 // SET-04 Bank accounts: receiving accounts by currency, one default each, masked numbers unless the role may see them.
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { currenciesWithoutDefault, maskTail, ROUTING_TYPES, refundStatusReset, ruleForAccount, type BankAccount, type RefundAccountRule } from "@/lib/api/bank-accounts";
-import { useArchiveBankAccount, useBankAccounts, useCreateBankAccount, useRefundAccountRules, useUpdateBankAccount } from "@/lib/api/bank-accounts/hooks";
+import { useArchiveBankAccount, useBankAccounts, useCreateBankAccount, useRefundRulesFor, useUpdateBankAccount } from "@/lib/api/bank-accounts/hooks";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import { DateText, ErrorPanel, SectionDrawer, ListEmpty } from "@/components/patterns";
 import { Button, Callout, ConfirmDialog, DropdownMenu, Flag, Pill, IconButton, useToast } from "@/components/ui";
@@ -11,8 +12,9 @@ import { IconPlus, IconMore, IconEye, IconEyeOff, IconLock } from "@/components/
 import { cn } from "@/lib/cn";
 import { toneSoft } from "@/lib/tone";
 import { Panel, ReadOnlyNote, SettingsPage, useHas, useRun, useSettingsT } from "../kit";
-import { bankBody, bankInitial, useBankFields } from "./fields";
+import { bankBody, bankInitial, bankPartyError, bankPartyPatch, useBankFields } from "./fields";
 import { RefundStatusDialog } from "./refund-status-dialog"; // #366
+import { useParty } from "@/lib/api/parties/hooks"; // #367
 
 export function BankAccountsScreen() {
   const { t } = useSettingsT();
@@ -29,8 +31,9 @@ export function BankAccountsScreen() {
   const [editing, setEditing] = useState<BankAccount | "new" | null>(null);
   const [archiving, setArchiving] = useState<BankAccount | null>(null);
   // --- #366 refund account status: nothing shows in a country whose pack has no such rule
-  const rules = useRefundAccountRules().data ?? [];
   const toast = useToast();
+  const { rulesFor } = useRefundRulesFor(q.data);
+  const qc = useQueryClient();
   const [refunding, setRefunding] = useState<BankAccount | null>(null);
   // --- end #366
 
@@ -77,7 +80,7 @@ export function BankAccountsScreen() {
                 canWrite={canWrite}
                 canReveal={canReveal}
                 onEdit={() => setEditing(a)}
-                rule={ruleForAccount(rules, a)} // #366
+                rule={ruleForAccount(rulesFor(a), a)} // #366
                 onRefund={() => setRefunding(a)} // #366
                 onArchive={() => setArchiving(a)}
                 onDefault={() => run(() => update.mutateAsync({ account: a, patch: { is_default: true } }), { success: t("bank.nowDefault", { name: a.label, currency: a.currency }) })}
@@ -101,14 +104,22 @@ export function BankAccountsScreen() {
           if (r) {
             const body = bankBody({ ...v, iban: v.iban || (r.masked ? r.iban : null), account_number: v.account_number || (r.masked ? r.account_number : null) });
             const patch = Object.fromEntries(Object.entries(body).filter(([k, val]) => (r as unknown as Record<string, unknown>)[k] !== val && !(r.masked && (k === "iban" || k === "account_number")) && k !== "country"));
-            await update.mutateAsync({ account: r, patch });
-            // #366: editing the identifying details sends a checked refund status back to "registered"; say so.
-            if (refundStatusReset(r, (await q.refetch()).data?.find((x) => x.id === r.id) ?? r)) toast(t("bank.refund.recheck", { name: r.label }), { tone: "warn" });
-          } else await create.mutateAsync(bankBody(v));
+            await update.mutateAsync({ account: r, patch: { ...patch, ...bankPartyPatch(v, r) } }).catch((e) => {
+              throw bankPartyError(e, t("bank.errors.bankParty")); // #367
+            });
+            // #366: editing the identifying details sends a checked refund status back to "registered"; say so, and read the claims again.
+            if (refundStatusReset(r, (await q.refetch()).data?.find((x) => x.id === r.id) ?? r)) {
+              toast(t("bank.refund.recheck", { name: r.label }), { tone: "warn" });
+              void qc.invalidateQueries({ queryKey: ["incentives"] });
+            }
+          } else
+            await create.mutateAsync(bankBody(v)).catch((e) => {
+              throw bankPartyError(e, t("bank.errors.bankParty")); // #367
+            });
         }}
       />
       {/* #366 */}
-      {refunding && ruleForAccount(rules, refunding) && <RefundStatusDialog key={refunding.id} account={refunding} rule={ruleForAccount(rules, refunding)!} onClose={() => setRefunding(null)} />}
+      {refunding && ruleForAccount(rulesFor(refunding), refunding) && <RefundStatusDialog key={refunding.id} account={refunding} rule={ruleForAccount(rulesFor(refunding), refunding)!} onClose={() => setRefunding(null)} />}
       {/* end #366 */}
       <ConfirmDialog
         open={!!archiving}
@@ -120,6 +131,7 @@ export function BankAccountsScreen() {
           const a = archiving!;
           setArchiving(null);
           await run(() => archive.mutateAsync(a), { success: t("common.archivedToast", { name: a.label }) });
+          if (a.refund_account_status !== "none") void qc.invalidateQueries({ queryKey: ["incentives"] }); // #366: the server re-checks the open claims
         }}
       >
         {archiving?.is_default ? t("bank.archiveDefault", { currency: archiving.currency }) : t("bank.archiveBody")}
@@ -197,6 +209,16 @@ function AccountCard({ account: a, canWrite, canReveal, onEdit, onArchive, onDef
             <dd className="mono m-0 text-ink-2">{a.ad_code}</dd>
           </>
         )}
+        {/* --- #367 bank advice chase */}
+        {a.bank_party_id && (
+          <>
+            <dt className="text-ink-4">{t("bank.fields.bankPartyShort")}</dt>
+            <dd className="m-0 truncate text-ink-2" data-bank-party={a.bank_party_id}>
+              <BankPartyName id={a.bank_party_id} />
+            </dd>
+          </>
+        )}
+        {/* --- end #367 */}
         {a.intermediary_bank && (
           <>
             <dt className="text-ink-4">{t("bank.fields.intermediaryBank")}</dt>
@@ -235,3 +257,13 @@ function RefundStatusRow({ account: a, rule, canWrite, onRefund }: { account: Ba
   );
 }
 // --- end #366
+
+// --- #367 bank advice chase
+/** The linked bank's name; one cached party read per bank (cards with the same bank share it). */
+function BankPartyName({ id }: { id: string }) {
+  const { t } = useSettingsT();
+  const q = useParty(id);
+  const p = q.data;
+  return <>{p ? (p.display_name ?? p.legal_name) : q.isError ? t("common.notStated") : null}</>;
+}
+// --- end #367

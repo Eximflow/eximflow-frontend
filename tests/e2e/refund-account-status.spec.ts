@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
  * Refund account status (#366, mock mode): SET-04 chip and dialog, the INC-04 banner that follows it, and the claim
@@ -10,12 +10,25 @@ const phone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 900;
 const visible = (page: Page, value: string) => page.getByText(value, { exact: true }).filter({ visible: true });
 const account = (page: Page, name: string) => page.locator("article").filter({ has: page.getByRole("heading", { name, exact: true }) });
 
+/** The sheet has stopped sliding: the same box on two reads in a row. */
+async function stable(locator: Locator) {
+  let last = "";
+  await expect
+    .poll(async () => {
+      const now = JSON.stringify(await locator.boundingBox());
+      const same = now === last;
+      last = now;
+      return same;
+    })
+    .toBe(true);
+}
+
 async function setStatus(page: Page, status: "Registered" | "Validated" | "Not validated") {
   const card = account(page, "HDFC current (INR)");
   await card.getByRole("button", { name: "Set refund status for HDFC current (INR)", exact: true }).filter({ visible: true }).click();
   const dialog = page.getByRole("dialog", { name: "Refund status of HDFC current (INR)", exact: true });
   await expect(dialog).toBeVisible();
-  await page.waitForTimeout(400); // on a phone the sheet slides in
+  await stable(dialog); // on a phone the sheet slides in
   await dialog.getByRole("tab", { name: status, exact: true }).click();
   await dialog.getByRole("button", { name: "Save status", exact: true }).click();
   await expect(dialog).toHaveCount(0);
@@ -60,7 +73,7 @@ test.describe("Refund account status (SET-04, INC-04)", () => {
     await expect(dialog.getByRole("link")).toHaveCount(2);
     await expect(dialog.getByText("Not yet confirmed by an expert", { exact: true })).toBeVisible();
     if (phone(page)) {
-      await page.waitForTimeout(400); // the sheet slides in
+      await stable(dialog); // the sheet slides in
       const width = page.viewportSize()!.width;
       const box = (await dialog.boundingBox())!;
       expect(box.width).toBeGreaterThanOrEqual(width - 24);

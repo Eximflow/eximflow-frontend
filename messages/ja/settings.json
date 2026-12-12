@@ -423,7 +423,9 @@
       "bankAddress": "銀行の住所",
       "intermediaryBank": "中継銀行",
       "intermediarySwift": "中継銀行のSWIFT",
-      "isDefault": "この通貨の既定の口座"
+      "isDefault": "この通貨の既定の口座",
+      "bankParty": "銀行（入金通知の催促先）",
+      "bankPartyShort": "入金通知の確認先の銀行"
     },
     "placeholders": {
       "label": "USD入金口座 – Citi",
@@ -436,7 +438,11 @@
       "swift": "8文字または11文字。銀行の所在国と一致する必要があります。",
       "routing": "インドはIFSC、米国はABA、英国はソートコード。",
       "adCode": "税関向けに、取引銀行から発行されたADコードです。",
-      "isDefault": "通貨ごとに最初に追加した口座は、自動的に既定になります。"
+      "isDefault": "通貨ごとに最初に追加した口座は、自動的に既定になります。",
+      "bankParty": "輸出代金が入金通知なしで着金したとき、EximFlow はこの連絡先を使って銀行に入金通知を依頼します。"
+    },
+    "errors": {
+      "bankParty": "「銀行」の役割を持つ取引先を選んでください。"
     },
     "refund": {
       "action": "還付ステータスを設定",
@@ -447,13 +453,13 @@
         "none": "未設定",
         "registered": "登録済み",
         "validated": "検証済み",
-        "not_validated": "未検証"
+        "not_validated": "検証不可"
       },
       "chip": {
         "none": "{label}は未設定",
         "registered": "登録済み(未確認)",
         "validated": "検証済み",
-        "not_validated": "未検証"
+        "not_validated": "検証不可"
       },
       "checkedOn": "確認日",
       "note": "メモ",

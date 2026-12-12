@@ -1,7 +1,7 @@
 "use client";
 
 // SET-04 (#366): record what you saw on the refund authority's portal for one bank account.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Callout, DateInput, Dialog, Segmented, Textarea, useToast } from "@/components/ui";
 import type { BankAccount } from "@/lib/api/bank-accounts/logic";
 import { refundErrorField, REFUND_STATUSES, type RefundAccountRule, type RefundAccountStatus } from "@/lib/api/bank-accounts/refund";
@@ -20,6 +20,8 @@ export function RefundStatusDialog({ account, rule, onClose }: { account: BankAc
   const save = useSetRefundStatus();
   const [today] = useState(() => dayKey(Date.now()));
   const [status, setStatus] = useState<RefundAccountStatus>(account.refund_account_status);
+  const dateRef = useRef<HTMLDivElement>(null);
+  const [dateTouched, setDateTouched] = useState(false);
   const [checkedOn, setCheckedOn] = useState<string | null>(account.refund_account_checked_on ?? today);
   const [note, setNote] = useState(account.refund_account_note ?? "");
   const [errors, setErrors] = useState<{ status?: string; checked_on?: string; form?: string }>({});
@@ -27,9 +29,14 @@ export function RefundStatusDialog({ account, rule, onClose }: { account: BankAc
 
   async function submit() {
     setErrors({});
-    if (checked && checkedOn && checkedOn > today) return; // the date field already says why
+    if (checked && checkedOn && checkedOn > today) {
+      dateRef.current?.querySelector("input")?.focus(); // the field already says why; take the person there
+      return;
+    }
+    // Today is the default only for a status that is new; an untouched save sends what is stored, so it changes nothing.
+    const sent = !checked ? null : dateTouched ? checkedOn : status !== account.refund_account_status ? today : (account.refund_account_checked_on ?? null);
     try {
-      await save.mutateAsync({ account, body: { status, checked_on: checked ? checkedOn : null, note: checked && note.trim() ? note.trim() : null } });
+      await save.mutateAsync({ account, body: { status, checked_on: sent, note: checked && note.trim() ? note.trim() : null } });
       toast(t("bank.refund.saved", { name: account.label }), { tone: "ok" });
       onClose();
     } catch (e) {
@@ -72,7 +79,9 @@ export function RefundStatusDialog({ account, rule, onClose }: { account: BankAc
         </div>
         {checked && (
           <>
-            <DateInput label={t("bank.refund.checkedOn")} value={checkedOn} onChange={setCheckedOn} max={today} error={errors.checked_on} />
+            <div ref={dateRef}>
+              <DateInput label={t("bank.refund.checkedOn")} value={checkedOn} onChange={(v) => (setDateTouched(true), setCheckedOn(v))} max={today} error={errors.checked_on} />
+            </div>
             <Textarea label={t("bank.refund.note")} optional value={note} onChange={setNote} maxLength={NOTE_MAX} hint={t("bank.refund.noteHint")} />
           </>
         )}

@@ -668,7 +668,8 @@
       "changed": "This changed. The latest is shown, check it and save again.",
       "filter": "Differs from the bank"
     },
-    "unavailable": "This record is no longer available."
+    "unavailable": "This record is no longer available.",
+    "seeBankChase": "See the bank chase"
   },
   "refundBanner": {
     "open": "Open bank accounts",

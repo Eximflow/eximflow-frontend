@@ -265,7 +265,14 @@
     "resumedToast": "Rencana dilanjutkan.",
     "ran": "Sedang berjalan.",
     "ranShadow": "Sedang berjalan dalam mode bayangan: tidak ada yang dikirim.",
-    "nothingNext": "Tidak ada yang dikerjakan berikutnya."
+    "nothingNext": "Tidak ada yang dikerjakan berikutnya.",
+    "waitingOn": {
+      "bank": "Menunggu bank",
+      "person": "Menunggu seseorang",
+      "forwarder": "Menunggu forwarder",
+      "buyer": "Menunggu pembeli",
+      "supplier": "Menunggu pemasok"
+    }
   },
   "risks": {
     "first_contact": "Pesan pertama kepada penerima ini",

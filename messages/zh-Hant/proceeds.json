@@ -668,7 +668,8 @@
       "changed": "此內容已被更改。現在顯示的是最新內容，請核對後再次儲存。",
       "filter": "與銀行不一致"
     },
-    "unavailable": "此記錄已不可用。"
+    "unavailable": "此記錄已不可用。",
+    "seeBankChase": "查看銀行跟進"
   },
   "refundBanner": {
     "open": "開啟銀行帳戶",

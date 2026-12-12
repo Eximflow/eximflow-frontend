@@ -265,7 +265,14 @@
     "resumedToast": "Đã tiếp tục kế hoạch.",
     "ran": "Đang chạy.",
     "ranShadow": "Đang chạy ở chế độ thử: không có gì được gửi.",
-    "nothingNext": "Không có gì để làm tiếp."
+    "nothingNext": "Không có gì để làm tiếp.",
+    "waitingOn": {
+      "bank": "Đang chờ ngân hàng",
+      "person": "Đang chờ một người",
+      "forwarder": "Đang chờ đơn vị giao nhận",
+      "buyer": "Đang chờ người mua",
+      "supplier": "Đang chờ nhà cung cấp"
+    }
   },
   "risks": {
     "first_contact": "Tin nhắn đầu tiên gửi đến người nhận này",

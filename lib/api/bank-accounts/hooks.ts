@@ -1,13 +1,13 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { etagOf } from "@/lib/api/core/etag";
 import { opKey } from "@/lib/api/core/ops";
 import { ALL } from "@/lib/api/setup/adapter";
 import { mapListData, removeFrom, useSetupMutation } from "@/lib/api/setup/query";
 import type { BankAccountQuery } from "./api";
 import { bankAccountsApi } from "./index";
-import type { RefundStatusUpdate } from "./refund";
+import type { RefundAccountRule, RefundStatusUpdate } from "./refund";
 import { withDefault, type BankAccount, type BankAccountCreate, type BankAccountUpdate } from "./logic";
 
 export const bankAccountKeys = {
@@ -75,6 +75,19 @@ export const refundRuleKeys = {
 /** The entity's refund-account rules; empty when its country has none (then the screens show nothing). */
 export function useRefundAccountRules(options: { enabled?: boolean } = {}) {
   return useQuery({ queryKey: refundRuleKeys.list(), queryFn: () => bankAccountsApi().refundRules(), enabled: options.enabled, staleTime: 5 * 60_000 });
+}
+
+/**
+ * Rules per entity: the backend's rule and its blocker are per entity, and the accounts list spans them all, so ask once for each
+ * entity that has an account (the entity is in the query key; an account with no entity id belongs to the caller's default one).
+ */
+export function useRefundRulesFor(accounts: readonly BankAccount[] | undefined) {
+  const ids = [...new Set((accounts ?? []).filter((a) => !a.archived_at).map((a) => a.entity_id ?? ""))].sort();
+  const results = useQueries({
+    queries: ids.map((id) => ({ queryKey: refundRuleKeys.list(id || undefined), queryFn: () => bankAccountsApi().refundRules(id || undefined), staleTime: 5 * 60_000 })),
+  });
+  const byEntity = new Map<string, RefundAccountRule[]>(ids.map((id, i) => [id, results[i].data ?? []]));
+  return { rulesFor: (a: Pick<BankAccount, "entity_id">): RefundAccountRule[] => byEntity.get(a.entity_id ?? "") ?? [], pending: results.some((r) => r.isPending) };
 }
 
 /** Record what the person saw on the portal. Refetches the accounts, and the claims (a not-validated account blocks them). */

@@ -3,20 +3,20 @@
 // INC-04 (#366): customs pays an IGST refund only into a validated account, so say so above the upload when none is.
 import Link from "next/link";
 import { Callout } from "@/components/ui";
-import { refundBannerState, ruleForAccount } from "@/lib/api/bank-accounts/refund";
-import { useBankAccounts, useRefundAccountRules } from "@/lib/api/bank-accounts/hooks";
+import { refundBannerStateAcrossEntities, ruleForAccount } from "@/lib/api/bank-accounts/refund";
+import { useBankAccounts, useRefundRulesFor } from "@/lib/api/bank-accounts/hooks";
 import { useProceedsT } from "../shared";
 
 export function RefundAccountBanner() {
   const t = useProceedsT();
-  const rules = useRefundAccountRules();
   const accounts = useBankAccounts();
+  const { rulesFor } = useRefundRulesFor(accounts.data);
   // A role that can't read accounts, a failed read or a country without the rule: say nothing rather than guess.
-  if (!rules.data?.length || !accounts.data) return null;
-  const state = refundBannerState(accounts.data, rules.data);
+  if (!accounts.data) return null;
+  const state = refundBannerStateAcrossEntities(accounts.data, rulesFor);
   if (state === "none") return null;
-  const bad = accounts.data.find((a) => a.refund_account_status === "not_validated");
-  const where = (bad ? ruleForAccount(rules.data, bad) : null)?.where_to_check ?? rules.data[0].where_to_check;
+  const bad = accounts.data.find((a) => a.refund_account_status === "not_validated" && ruleForAccount(rulesFor(a), a));
+  const where = (bad ? ruleForAccount(rulesFor(bad), bad) : null)?.where_to_check ?? accounts.data.map((a) => rulesFor(a)[0]).find(Boolean)?.where_to_check ?? "";
   const link = (
     <Link href="/settings/bank-accounts" className="hit-y inline-flex items-center text-[13px] font-medium text-action hover:underline">
       {t("refundBanner.open")}

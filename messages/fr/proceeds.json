@@ -668,7 +668,8 @@
       "changed": "Ceci a changé. La dernière version est affichée ; vérifiez-la puis enregistrez à nouveau.",
       "filter": "Diffère de la banque"
     },
-    "unavailable": "Cet élément n'est plus disponible."
+    "unavailable": "Cet élément n'est plus disponible.",
+    "seeBankChase": "Voir la relance de la banque"
   },
   "refundBanner": {
     "open": "Ouvrir les comptes bancaires",

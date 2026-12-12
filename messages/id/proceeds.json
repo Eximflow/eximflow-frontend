@@ -668,7 +668,8 @@
       "changed": "Ini sudah berubah. Versi terbaru ditampilkan, periksa lalu simpan lagi.",
       "filter": "Berbeda dari bank"
     },
-    "unavailable": "Data ini tidak tersedia lagi."
+    "unavailable": "Data ini tidak tersedia lagi.",
+    "seeBankChase": "Lihat tindak lanjut ke bank"
   },
   "refundBanner": {
     "open": "Buka rekening bank",

@@ -423,7 +423,9 @@
       "bankAddress": "Alamat bank",
       "intermediaryBank": "Bank perantara",
       "intermediarySwift": "SWIFT perantara",
-      "isDefault": "Rekening default untuk mata uang ini"
+      "isDefault": "Rekening default untuk mata uang ini",
+      "bankParty": "Bank (untuk menagih pemberitahuan pembayaran)",
+      "bankPartyShort": "Bank untuk pemberitahuan pembayaran"
     },
     "placeholders": {
       "label": "Penagihan USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 atau 11 karakter; harus sesuai dengan negara bank.",
       "routing": "IFSC di India, ABA di AS, sort code di Inggris.",
       "adCode": "Kode dealer resmi yang diberikan bank Anda untuk bea cukai.",
-      "isDefault": "Rekening pertama dalam suatu mata uang otomatis menjadi defaultnya."
+      "isDefault": "Rekening pertama dalam suatu mata uang otomatis menjadi defaultnya.",
+      "bankParty": "EximFlow memakai kontak ini untuk meminta pemberitahuan pembayaran ke bank saat pembayaran ekspor masuk tanpa pemberitahuan."
+    },
+    "errors": {
+      "bankParty": "Pilih mitra dengan peran Bank."
     },
     "refund": {
       "action": "Atur status pengembalian",
@@ -447,13 +453,13 @@
         "none": "Belum diatur",
         "registered": "Terdaftar",
         "validated": "Tervalidasi",
-        "not_validated": "Belum tervalidasi"
+        "not_validated": "Gagal validasi"
       },
       "chip": {
         "none": "Belum diatur untuk {label}",
         "registered": "Terdaftar, belum diperiksa",
         "validated": "Tervalidasi",
-        "not_validated": "Belum tervalidasi"
+        "not_validated": "Gagal validasi"
       },
       "checkedOn": "Diperiksa pada",
       "note": "Catatan",

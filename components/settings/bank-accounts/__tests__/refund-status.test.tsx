@@ -64,6 +64,19 @@ describe("SET-04 refund status (#366)", () => {
     expect(await screen.findByText("Refund status of HDFC current (INR) saved")).toBeInTheDocument();
   });
 
+  it("N1 an untouched save of an unchecked account sends no date and changes nothing", async () => {
+    const spy = vi.spyOn(bankAccountsMock, "setRefundStatus");
+    const a = (await bankAccountsMock.list()).items.find((x) => x.currency === "INR")!;
+    await bankAccountsMock.setRefundStatus(a.id, { status: "registered", checked_on: null, note: null }, `W/"${a.version}"`);
+    spy.mockClear();
+    renderScreen();
+    const dlg = await openDialog();
+    await userEvent.click(within(dlg).getByRole("button", { name: "Save status" }));
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(1));
+    expect(spy.mock.calls[0][1]).toEqual({ status: "registered", checked_on: null, note: null });
+    expect((await bankAccountsMock.list()).items.find((x) => x.id === a.id)!.version).toBe(a.version + 1);
+  });
+
   it("the dialog shows the rule, its sources as links and the expert note", async () => {
     renderScreen();
     const dlg = await openDialog();
@@ -100,6 +113,7 @@ describe("SET-04 refund status (#366)", () => {
     fireEvent.blur(date);
     await userEvent.click(within(dlg).getByRole("button", { name: "Save status" }));
     await waitFor(() => expect(date).toHaveAttribute("aria-invalid", "true"));
+    expect(date).toHaveFocus(); // N2
     expect(spy).not.toHaveBeenCalled();
   });
 

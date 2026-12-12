@@ -668,7 +668,8 @@
       "changed": "Esto ha cambiado. Se muestra lo más reciente; revísalo y vuelve a guardar.",
       "filter": "Difiere del banco"
     },
-    "unavailable": "Este registro ya no está disponible."
+    "unavailable": "Este registro ya no está disponible.",
+    "seeBankChase": "Ver el seguimiento al banco"
   },
   "refundBanner": {
     "open": "Abrir cuentas bancarias",

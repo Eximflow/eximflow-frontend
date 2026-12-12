@@ -642,7 +642,8 @@
       "changed": "Qualcosa è cambiato. Vedi la versione più recente: controllala e salva di nuovo.",
       "filter": "Diverso dalla banca"
     },
-    "unavailable": "Questo elemento non è più disponibile."
+    "unavailable": "Questo elemento non è più disponibile.",
+    "seeBankChase": "Vedi il sollecito alla banca"
   },
   "refundBanner": {
     "open": "Apri i conti bancari",

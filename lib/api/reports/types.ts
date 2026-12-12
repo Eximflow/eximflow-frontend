@@ -1,14 +1,10 @@
 /**
  * Reports domain types (screen group O: RPT-01…RPT-15).
  *
- * The backend's report endpoints are planned in API_PLAN §14 (`GET /reports`, `GET /reports/{key}`,
- * `/report-schedules` CRUD) but are not in openapi.json yet, so the contract for them is written here, shaped
- * like the rest of the API (cursor pages, `version` + ETag, `archived_at`, Money as decimal string + ISO code).
- * Everything that *is* in the contract comes from the generated schema: saved views (`SavedViewRead`), export
- * jobs (`ExportRead`), receivables ageing (`AgeingReport`), permissions, packs.
- *
- * When the backend publishes these schemas, replace the hand-written types below with `Schema<"…">` aliases
- * (the names are chosen to match: `ReportDefinitionRead`, `ReportResultRead`, `ReportScheduleRead`, …).
+ * Report schedules (`ReportScheduleRead`, `ScheduleRunRead`, …) come from the generated schema. Where the
+ * contract is not there yet, the contract is written here, shaped like the rest of the API (cursor pages,
+ * `version` + ETag, `archived_at`, Money as decimal string + ISO code); the generated schema also supplies saved
+ * views (`SavedViewRead`), export jobs (`ExportRead`), receivables ageing (`AgeingReport`), permissions, packs.
  */
 import type { Money, Quantity, Tone } from "@/lib/api/core/types";
 import type { Schema } from "@/lib/api/core/typed";
@@ -331,56 +327,28 @@ export type ReportExportJob = Omit<Schema<"ExportRead">, "resource" | "format" |
 
 /* ------------------------------------------------------------------ schedules (RPT-15) */
 
-export type ScheduleFrequency = "daily" | "weekly" | "monthly";
-export type ScheduleStatus = "pending_approval" | "active" | "paused" | "rejected";
+export type ScheduleFrequency = Schema<"ScheduleFrequency">;
+export type ScheduleStatus = Schema<"ScheduleStatus">;
+export type ScheduleRunStatus = Schema<"ScheduleRunStatus">;
 
+/** What a schedule sends. The report key is this catalogue's (the adapter maps it to and from the backend's). */
 export type ScheduleTarget = { kind: "report"; report_key: ReportKey; saved_view_id?: string | null } | { kind: "dashboard"; dashboard_id: string };
 
-/** A recipient: a workspace member (by id) or an email address. Emails outside the workspace are external. */
-export interface ScheduleRecipient {
+/** A recipient as the server reports it: `external` is always set. */
+export type ScheduleRecipientRead = Schema<"ScheduleRecipientRead">;
+
+/** A recipient: a workspace member (by id) or an email address. `external` is set by the server (not an active member: the schedule needs an approval). */
+export type ScheduleRecipient = Omit<Schema<"ScheduleRecipientRead">, "external" | "name" | "user_id"> & {
   user_id?: string | null;
-  email: string;
   name?: string | null;
-  /** Set by the server: not a member of this workspace (the schedule then needs an approval). */
   external?: boolean;
-}
+};
 
-export interface ScheduleCadence {
-  frequency: ScheduleFrequency;
-  /** ISO weekdays 1 (Mon) … 7 (Sun); weekly only. */
-  weekdays?: number[] | null;
-  /** 1–28, or -1 for the last day of the month; monthly only. */
-  day_of_month?: number | null;
-  /** Local time "HH:MM" (24 h) in `timezone`. */
-  time: string;
-  /** IANA zone the time is in (defaults to the creator's zone). */
-  timezone: string;
-}
+/** When it sends (`ScheduleCadenceRead`): `time` is "HH:MM" (24 h) in `timezone`; weekdays are ISO 1 (Mon) to 7; the day of month is 1-28, or -1 for the last day. */
+export type ScheduleCadence = Schema<"ScheduleCadenceRead">;
 
-export interface ReportSchedule {
-  id: string;
-  name: string;
-  target: ScheduleTarget;
-  cadence: ScheduleCadence;
-  format: ReportExportFormat;
-  recipients: ScheduleRecipient[];
-  subject: string | null;
-  message: string | null;
-  /** Skip the email when the report has no rows. */
-  skip_if_empty: boolean;
-  status: ScheduleStatus;
-  /** The approval created for external recipients (status `pending_approval`). */
-  approval_id: string | null;
-  rejection_reason: string | null;
-  next_run_at: string | null;
-  last_run_at: string | null;
-  last_run_status: ScheduleRunStatus | null;
-  created_by: string;
-  created_at: string;
-  updated_at: string;
-  archived_at: string | null;
-  version: number;
-}
+/** A schedule (`ReportScheduleRead`) with the target and format typed for this catalogue. `approval_id` is the approval created for outside recipients. */
+export type ReportSchedule = Omit<Schema<"ReportScheduleRead">, "target" | "format"> & { target: ScheduleTarget; format: ReportExportFormat };
 
 export interface ReportScheduleCreate {
   name: string;
@@ -395,20 +363,8 @@ export interface ReportScheduleCreate {
 
 export type ReportScheduleUpdate = Partial<ReportScheduleCreate>;
 
-export type ScheduleRunStatus = "sent" | "skipped_empty" | "failed";
-
-export interface ScheduleRun {
-  id: string;
-  schedule_id: string;
-  ran_at: string;
-  status: ScheduleRunStatus;
-  recipient_count: number;
-  row_count: number | null;
-  file_name: string | null;
-  error: string | null;
-  /** "schedule" or a person's "Send now". */
-  trigger: "schedule" | "manual";
-}
+/** One run (`ScheduleRunRead`): `error` is a code the screen words (`creator_no_access`, `external_not_sent`, …). */
+export type ScheduleRun = Schema<"ScheduleRunRead">;
 
 export interface ScheduleListQuery {
   report_key?: ReportKey | null;

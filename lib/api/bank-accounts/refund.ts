@@ -34,6 +34,19 @@ export function refundBannerState(accounts: readonly BankAccount[], rules: reado
   return mine.some((a) => a.refund_account_status === "not_validated") ? "block" : "warn";
 }
 
+/** The worst state over the entities: each entity is judged on its own accounts and its own rules (the backend blocker is per entity). */
+export function refundBannerStateAcrossEntities(accounts: readonly BankAccount[], rulesFor: (a: Pick<BankAccount, "entity_id">) => readonly RefundAccountRule[]): RefundBannerState {
+  const groups = new Map<string, BankAccount[]>();
+  for (const a of accounts) groups.set(a.entity_id ?? "", [...(groups.get(a.entity_id ?? "") ?? []), a]);
+  let worst: RefundBannerState = "none";
+  for (const group of groups.values()) {
+    const state = refundBannerState(group, rulesFor(group[0]));
+    if (state === "block") return "block";
+    if (state === "warn") worst = "warn";
+  }
+  return worst;
+}
+
 /** `true` when the account was checked (validated / not validated) and a details edit voided it. */
 export function refundStatusReset(before: Pick<BankAccount, "refund_account_status">, after: Pick<BankAccount, "refund_account_status">): boolean {
   return (before.refund_account_status === "validated" || before.refund_account_status === "not_validated") && after.refund_account_status === "registered";

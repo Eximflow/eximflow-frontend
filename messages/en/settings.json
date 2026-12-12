@@ -423,7 +423,9 @@
       "bankAddress": "Bank address",
       "intermediaryBank": "Intermediary bank",
       "intermediarySwift": "Intermediary SWIFT",
-      "isDefault": "Default account for this currency"
+      "isDefault": "Default account for this currency",
+      "bankParty": "Bank (for chasing payment advice)",
+      "bankPartyShort": "Bank for payment advice"
     },
     "placeholders": {
       "label": "USD collections – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 or 11 characters; must match the bank's country.",
       "routing": "IFSC in India, ABA in the US, sort code in the UK.",
       "adCode": "The authorised-dealer code your bank gave you for customs.",
-      "isDefault": "The first account in a currency becomes its default automatically."
+      "isDefault": "The first account in a currency becomes its default automatically.",
+      "bankParty": "EximFlow uses this contact to ask the bank for the payment advice when an export payment arrives without one."
+    },
+    "errors": {
+      "bankParty": "Choose a party with the Bank role."
     },
     "refund": {
       "action": "Set refund status",

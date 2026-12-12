@@ -4,7 +4,7 @@ import { ApiError, etagOf, setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { dayKey } from "@/lib/dates";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
-import { bankAccountsHttp, bankAccountsMock as m, MOCK_REFUND_RULE, refundBannerState, refundStatusReset, ruleForAccount, type BankAccount } from "@/lib/api/bank-accounts";
+import { bankAccountsHttp, bankAccountsMock as m, MOCK_REFUND_RULE, refundBannerState, refundBannerStateAcrossEntities, refundStatusReset, ruleForAccount, type BankAccount } from "@/lib/api/bank-accounts";
 import { setMockRefundRules } from "@/lib/api/bank-accounts/mock";
 
 type Call = { url: string; method: string; headers: Record<string, string>; body: unknown };
@@ -112,6 +112,13 @@ describe("mock: set_bank_account_refund_status follows the server", () => {
     expect(await m.refundRules()).toEqual([]);
   });
 
+  it("N3 refuses a note over 500 characters (422 on note)", async () => {
+    const a = await inr();
+    const e = await fails(m.setRefundStatus(a.id, { status: "registered", note: "x".repeat(501) }, etagOf(a)));
+    expect(e.status).toBe(422);
+    expect(e.fieldErrors.note).toBeTruthy();
+  });
+
   it("needs finance:write", async () => {
     const a = await inr();
     setMockActor({ role: "sales" });
@@ -126,6 +133,18 @@ describe("mock: set_bank_account_refund_status follows the server", () => {
     expect(refundStatusReset(ok, edited)).toBe(true);
     const harmless = await m.update(a.id, { label: "Main INR" }, etagOf(edited));
     expect(harmless.refund_account_status).toBe("registered");
+  });
+});
+
+describe("rules per entity (S5)", () => {
+  it("judges each entity on its own accounts and rules", () => {
+    const acc = (entity_id: string, refund_account_status: string) => ({ entity_id, currency: "INR", archived_at: null, refund_account_status }) as unknown as BankAccount;
+    const rulesFor = (a: { entity_id?: string | null }) => (a.entity_id === "in" ? [MOCK_REFUND_RULE] : []);
+    // an INR account of an entity without the rule neither blocks nor warns
+    expect(refundBannerStateAcrossEntities([acc("ae", "not_validated")], rulesFor)).toBe("none");
+    // a validated account of another entity does not clear this entity's block
+    expect(refundBannerStateAcrossEntities([acc("in", "not_validated"), acc("ae", "validated")], rulesFor)).toBe("block");
+    expect(refundBannerStateAcrossEntities([acc("in", "registered")], rulesFor)).toBe("warn");
   });
 });
 

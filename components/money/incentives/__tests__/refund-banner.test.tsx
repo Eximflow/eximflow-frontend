@@ -8,7 +8,8 @@ import { bankAccountsMock } from "@/lib/api/bank-accounts";
 import { setMockRefundRules } from "@/lib/api/bank-accounts/mock";
 import { setApiMode } from "@/lib/api/core/config";
 import { incentivesApi } from "@/lib/api/incentives";
-import { resetAllMoneyMocks } from "@/lib/api/payments/mock";
+import { callOp } from "@/lib/api/core";
+import { db, resetAllMoneyMocks } from "@/lib/api/payments/mock";
 import { resetSetupMocks } from "@/lib/api/setup/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { previousMonth } from "@/lib/api/tax-returns/logic";
@@ -102,7 +103,9 @@ describe("claim blockers with their Fix it links (#366)", () => {
     const mismatch = all.find((c) => c.blockers.some((b) => b.code === "tax_return_mismatch"))!;
     const missing = all.find((c) => c.blockers.some((b) => b.code === "tax_return_missing"))!;
     expect(mismatch.status).toBe("blocked");
-    expect(mismatch.blockers.find((b) => b.code === "tax_return_mismatch")!.message).toMatch(/\(refund error SB005\)$/);
+    const msg = mismatch.blockers.find((b) => b.code === "tax_return_mismatch")!.message;
+    expect(msg).toMatch(/^GSTR-1 \(Table 6A exports\) for \d{4}-\d{2} doesn't match this export declaration/);
+    expect(msg).toMatch(/\(refund error SB005\)$/);
     expect(missing.blockers.find((b) => b.code === "tax_return_missing")!.message).toMatch(/has no line for declaration 7801240/);
     for (const c of [mismatch, missing]) expect(blockerFixHref(c, c.blockers.find((b) => b.code.startsWith("tax_return"))!)).toBe(`/payments/incentives/igst-check?period=${PERIOD}`);
   });
@@ -111,7 +114,7 @@ describe("claim blockers with their Fix it links (#366)", () => {
     const mismatch = (await claims()).find((c) => c.blockers.some((b) => b.code === "tax_return_mismatch"))!;
     render(<UpdateClaimDialog claim={mismatch} onClose={() => undefined} />, { wrapper: Providers });
     const dlg = await screen.findByRole("dialog");
-    expect(within(dlg).getByText(/doesn't match this shipping bill, so the refund will be held/)).toBeInTheDocument();
+    expect(within(dlg).getByText(/doesn't match this export declaration, so the refund will be held/)).toBeInTheDocument();
     expect(within(dlg).getByRole("link", { name: "Fix it" })).toHaveAttribute("href", `/payments/incentives/igst-check?period=${PERIOD}`);
   });
 
@@ -132,14 +135,42 @@ describe("claim blockers with their Fix it links (#366)", () => {
 
   it("ac8_the_list_row_links_the_first_blocker", async () => {
     render(<IncentivesScreen />, { wrapper: Providers });
-    await waitFor(() => expect(screen.getAllByText(/doesn't match this shipping bill/).length).toBeGreaterThan(0));
-    const row = screen.getAllByRole("row").find((r) => r.textContent?.includes("doesn't match this shipping bill"))!;
+    await waitFor(() => expect(screen.getAllByText(/doesn't match this export declaration/).length).toBeGreaterThan(0));
+    const row = screen.getAllByRole("row").find((r) => r.textContent?.includes("doesn't match this export declaration"))!;
     expect(within(row).getByRole("link", { name: "Fix it" })).toHaveAttribute("href", `/payments/incentives/igst-check?period=${PERIOD}`);
   });
 
   it("moving a held claim to claimed is refused with claim_blocked", async () => {
     const mismatch = (await claims()).find((c) => c.blockers.some((b) => b.code === "tax_return_mismatch"))!;
-    await expect(incentivesApi.update(mismatch.id, { status: "claimed", claimed_amount: "31500.00" }, mismatch.version)).rejects.toMatchObject({ code: "claim_blocked" });
+    const e = await incentivesApi.update(mismatch.id, { status: "claimed", claimed_amount: "31500.00" }, mismatch.version).catch((x) => x);
+    expect(e).toMatchObject({ status: 409, code: "claim_blocked", message: "Resolve the blockers before claiming." });
+    expect(e.problem.details?.field).toBeUndefined();
+    // the typed operation goes through the same rules
+    const op = await callOp("update_incentive", { path: { incentive_id: mismatch.id }, body: { status: "claimed", claimed_amount: "31500.00" }, ifMatch: `W/"${mismatch.version}"` }).catch((x) => x);
+    expect(op).toMatchObject({ code: "claim_blocked" });
+  });
+
+  it("the status filter sees the decorated status, and the demo claims are in the seed for every reader", async () => {
+    await setStatus("not_validated");
+    const blocked = (await incentivesApi.list({ status: ["blocked"], limit: 200 })).items;
+    expect(blocked.some((c) => c.blockers.some((b) => b.code === "refund_bank_not_validated"))).toBe(true);
+    const eligible = (await incentivesApi.list({ status: ["eligible"], limit: 200 })).items;
+    expect(eligible.every((c) => c.status === "eligible" && c.blockers.length === 0)).toBe(true);
+    expect(db().incentives.some((c) => c.declaration_ref === "7801234")).toBe(true);
+    expect(db().incentives.some((c) => c.declaration_ref === "7801240")).toBe(true);
+  });
+
+  it("a pack without the rule has no refund bank blocker, whatever the accounts say", async () => {
+    await setStatus("not_validated");
+    setMockRefundRules([]);
+    expect((await claims()).some((c) => c.blockers.some((b) => b.code === "refund_bank_not_validated"))).toBe(false);
+  });
+
+  it("the Fix it month comes from the message's YYYY-MM, then the declaration date", () => {
+    const fix = (declaration_date: string | null, message?: string) => blockerFixHref({ declaration_date }, { code: "tax_return_mismatch", message });
+    expect(fix("2026-11-30", "GSTR-1 (Table 6A exports) for 2026-10 doesn't match this export declaration, so the refund will be held.")).toBe("/payments/incentives/igst-check?period=2026-10");
+    expect(fix("2026-11-30", "no period here")).toBe("/payments/incentives/igst-check?period=2026-11");
+    expect(fix("2026-11-30")).toBe("/payments/incentives/igst-check?period=2026-11");
   });
 
   it("only the three codes get a link", () => {

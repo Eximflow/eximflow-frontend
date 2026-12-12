@@ -6,6 +6,8 @@ import { assertProductionBuildConfig } from "./lib/deploy";
 assertProductionBuildConfig(process.env);
 
 const nextConfig: NextConfig = {
+  // The Docker image (Dockerfile) sets NEXT_OUTPUT=standalone; local dev, CI and `next start` keep the default.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   poweredByHeader: false,
   typedRoutes: false,
   async headers() {

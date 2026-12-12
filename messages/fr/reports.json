@@ -685,11 +685,24 @@
       "failed": "Échec"
     },
     "runs": "Envois récents",
+    "runsMore": "Afficher les envois plus anciens",
+    "viewApproval": "Voir l'approbation",
+    "runError": {
+      "creator_no_access": "La personne qui a configuré cet envoi ne peut plus ouvrir ce rapport.",
+      "saved_view_unavailable": "La vue enregistrée a été supprimée.",
+      "report_unavailable": "Ce rapport n'est plus disponible dans l'espace de travail.",
+      "too_many_rows": "Le rapport contient trop de lignes pour être envoyé. Réduisez-le avec une vue enregistrée.",
+      "target_not_supported": "Cela ne peut pas être envoyé selon un calendrier.",
+      "external_not_sent": "Envoyé à votre équipe. Les destinataires externes ont été exclus car leur approbation n'est plus à jour.",
+      "render_failed": "Le fichier n'a pas pu être créé. Une nouvelle tentative aura lieu la prochaine fois.",
+      "unknown": "Cet envoi n'a pas abouti."
+    },
     "trigger": {
       "schedule": "Selon la planification",
       "manual": "Envoyé manuellement"
     },
     "sent": "Envoyé à {count, plural, one {# personne} other {# personnes}}",
+    "skippedEmpty": "Rien n'a été envoyé : le rapport n'a aucune ligne.",
     "errors": {
       "nameRequired": "Donnez-lui un nom",
       "nameTooLong": "Raccourcissez le nom",
@@ -748,7 +761,7 @@
       "7": "Dim."
     },
     "defaultView": "Le rapport tel qu’il s’ouvre",
-    "editAndAsk": "Modifier et redemander",
+    "editAndAsk": "Modifier la planification",
     "help": "Le rapport part sous forme de fichier avec les filtres de la vue choisie.",
     "insideOnly": "Seules les personnes de votre espace de travail le reçoivent.",
     "listMeta": "Rapports et tableaux de bord envoyés par e-mail selon une planification",
@@ -771,8 +784,8 @@
     "rejected": "Planification rejetée",
     "rejectedBanner": "Rejetée : {reason}",
     "removeRecipient": "Retirer {name}",
-    "reopens": "Vous avez ajouté une adresse hors de l’entreprise. La planification attend à nouveau une validation avant d’envoyer.",
-    "restored": "Planification restaurée. Elle reste en pause jusqu’à ce que vous la repreniez.",
+    "reopens": "Ce changement nécessite à nouveau une approbation. La planification en attend une avant d'envoyer.",
+    "restored": "Planification restaurée.",
     "resumed": "Planification reprise",
     "saveForApproval": "Enregistrer et demander une validation",
     "saved": "Rapport planifié",

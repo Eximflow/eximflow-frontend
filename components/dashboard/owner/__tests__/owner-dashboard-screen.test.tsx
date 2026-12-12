@@ -61,6 +61,7 @@ function emptyDashboard(): OwnerDashboard {
     top_buyers: [],
     incentives_pending: { ...d.incentives_pending, total: none, programmes: [] },
     money_at_risk: { total: none, recovered: null, count: 0, href: "/money-at-risk" },
+    owed_by_government: { total: none, count: 0, oldest: null, href: "/money-at-risk?view=government" }, // #354: an empty dashboard owes nothing
     pipeline: d.pipeline.map((p) => ({ ...p, count: 0 })),
     attention: { ...d.attention, total: 0, critical: 0, warning: 0, info: 0, assigned_to_me: 0, snoozed: 0 },
   };

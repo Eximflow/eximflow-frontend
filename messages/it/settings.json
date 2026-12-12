@@ -423,7 +423,9 @@
       "bankAddress": "Indirizzo della banca",
       "intermediaryBank": "Banca intermediaria",
       "intermediarySwift": "SWIFT intermediario",
-      "isDefault": "Conto predefinito per questa valuta"
+      "isDefault": "Conto predefinito per questa valuta",
+      "bankParty": "Banca (per sollecitare l'avviso di pagamento)",
+      "bankPartyShort": "Banca per l'avviso di pagamento"
     },
     "placeholders": {
       "label": "Incassi in USD – Citi",
@@ -436,7 +438,11 @@
       "swift": "8 o 11 caratteri; deve corrispondere al paese della banca.",
       "routing": "IFSC in India, ABA negli USA, sort code nel Regno Unito.",
       "adCode": "Il codice del dealer autorizzato che la Sua banca Le ha fornito per la dogana.",
-      "isDefault": "Il primo conto in una valuta diventa automaticamente quello predefinito."
+      "isDefault": "Il primo conto in una valuta diventa automaticamente quello predefinito.",
+      "bankParty": "EximFlow usa questo contatto per chiedere alla banca l'avviso di pagamento quando un pagamento di esportazione arriva senza avviso."
+    },
+    "errors": {
+      "bankParty": "Scelga un soggetto con il ruolo Banca."
     },
     "refund": {
       "action": "Imposta stato del rimborso",

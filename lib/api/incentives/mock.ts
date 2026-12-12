@@ -7,11 +7,12 @@ import { customsMock } from "@/lib/api/customs/mock";
 import type { Incentive, IncentivesApi } from "./api";
 import { incentivesHttp } from "./http";
 // --- #366 refund blockers
-import { bankAccountsTable } from "@/lib/api/bank-accounts/mock";
+import { ruleForAccount, type RefundAccountRule } from "@/lib/api/bank-accounts/refund";
+import { mockPage } from "@/lib/api/core/mock";
 import { INCENTIVE_STATUS_LABELS } from "@/lib/api/payments/copy";
 import { problem } from "@/lib/api/setup/mock-kit";
 import { dayKey } from "@/lib/dates";
-import { monthText, previousMonth } from "@/lib/api/tax-returns/logic";
+import { previousMonth } from "@/lib/api/tax-returns/logic";
 // --- end #366
 
 /** The declaration is read from the customs mock (the one the register shows); a missing one is the licence mock's 422. */
@@ -20,76 +21,112 @@ async function linkFromDeclaration(id: string, body: Parameters<IncentivesApi["l
   return mocked(() => m.linkLicenceDeclaration(id, body, declaration, version));
 }
 
-// --- #366 the three refund blockers (BE #880/#881), as the server words them. The bank one follows the real rule
-// (an account marked not validated, none validated); the two tax-return ones sit on two demo claims, one per code.
+// --- #366 the three refund blockers (BE #880/#881), worded and ordered as the server does: its own pre-check blockers first, then the
+// refund bank one, then the tax-return one. The bank blocker follows the real rule (the bank-accounts mock's rules and accounts, read
+// lazily). The two tax-return ones sit on two demo IGST claims, made when the money state is seeded so every reader sees the same set.
 const IGST = "IGST_REFUND";
 const OPEN = new Set(["eligible", "blocked", "claimed"]);
 const BANK_MESSAGE = "PFMS hasn't validated the bank account you registered on ICEGATE for IGST refunds, so customs can't pay this refund. Correct the account on ICEGATE so it matches your bank's records exactly, then mark it validated here.";
+const RETURN_NAME = "GSTR-1 (Table 6A exports)";
+const MISMATCH_FIX = "Amend the invoice number in GSTR-1 Table 9A in your next return, or correct the invoice here if ours is wrong. (refund error SB005)";
+const CLAIM_BLOCKED = "Resolve the blockers before claiming.";
 const DEMO_RETURN_CLAIMS = [
   { ref: "7801234", shipment: 1, code: "tax_return_mismatch" },
   { ref: "7801240", shipment: 3, code: "tax_return_missing" },
 ] as const;
 
-/** The workspace's previous month: where the demo shipping bills were reported. */
-function demoPeriod(): string {
-  return previousMonth(dayKey(Date.now()));
+interface RefundContext {
+  rules: RefundAccountRule[];
+  accounts: { currency: string; archived_at?: string | null; refund_account_status: string }[];
 }
 
-/** Two IGST claims whose shipping bills the mock GSTR-1 check flags (7801234 mismatch, 7801240 missing). Made once per money state. */
+/** The bank-accounts mock, loaded when a handler runs (never at import: no static cross-domain mock import). */
+async function refundContext(): Promise<RefundContext> {
+  const { bankAccountsTable, bankAccountsMock } = await import("@/lib/api/bank-accounts/mock");
+  return { rules: await bankAccountsMock.refundRules(), accounts: bankAccountsTable.all() };
+}
+
+/** Where the demo shipping bills were reported: the workspace's previous month. */
+const demoPeriod = (): string => previousMonth(dayKey(Date.now()));
+
+/** Two IGST claims whose shipping bills the mock GSTR-1 check flags (7801234 mismatch, 7801240 missing). */
 function ensureDemoClaims(): void {
   const existing = m.db().incentives;
+  const before = existing.length;
   for (const d of DEMO_RETURN_CLAIMS) {
     if (existing.some((c) => c.declaration_ref === d.ref)) continue;
     const shipment = m.directory.SHIPMENTS[d.shipment];
     if (existing.some((c) => c.shipment_id === shipment.id && c.programme_code === IGST)) continue;
     m.asSystem(() => m.createIncentive({ programme_code: IGST, shipment_id: shipment.id, currency: "INR", expected_amount: "31500.00", declaration_data: shipment.declaration as never, declaration_ref: d.ref, declaration_date: `${demoPeriod()}-07` }));
   }
+  // createIncentive puts a claim first; keep the seeded order and put the demo ones last, so nothing that reads "the first IGST claim" moves.
+  const added = existing.length - before;
+  if (added > 0) existing.push(...existing.splice(0, added));
 }
+// Seed the demo claims with the rest of the money state (a reset seeds again), whoever reads it first.
+m.setMoneySeeder(() => {
+  const seeded = m.buildMoneySeed();
+  m.withState(seeded, ensureDemoClaims);
+  return seeded;
+});
 
-function refundBlockers(c: Incentive): Incentive["blockers"] {
+function refundBlockers(c: Incentive, ctx: RefundContext): Incentive["blockers"] {
   if (c.programme_code !== IGST || !OPEN.has(c.status)) return [];
   const out: Incentive["blockers"] = [];
-  const mine = bankAccountsTable.all().filter((a) => !a.archived_at && a.currency === "INR");
+  const mine = ctx.accounts.filter((a) => !a.archived_at && ruleForAccount(ctx.rules, a));
   if (mine.some((a) => a.refund_account_status === "not_validated") && !mine.some((a) => a.refund_account_status === "validated")) out.push({ code: "refund_bank_not_validated", message: BANK_MESSAGE, action: "none" });
   const demo = DEMO_RETURN_CLAIMS.find((d) => d.ref === c.declaration_ref);
   const period = c.declaration_date?.slice(0, 7);
   if (demo && period) {
-    const name = `GSTR-1 for ${monthText(period)}`;
     out.push({
       code: demo.code,
       action: "none",
       message:
         demo.code === "tax_return_mismatch"
-          ? `${name} doesn't match this shipping bill, so the refund will be held. Amend the invoice number in GSTR-1 Table 9A in your next return, or correct the invoice here if ours is wrong. (refund error SB005)`
-          : `${name} has no line for declaration ${demo.ref}, so the refund will be held. Report the export in that return, or amend it in a later one.`,
+          ? `${RETURN_NAME} for ${period} doesn't match this export declaration, so the refund will be held. ${MISMATCH_FIX}`
+          : `${RETURN_NAME} for ${period} has no line for declaration ${demo.ref}, so the refund will be held. Report the export in that return, or amend it in a later one.`,
     });
   }
   return out;
 }
 
-function withRefundBlockers(c: Incentive): Incentive {
-  const extra = refundBlockers(c);
+function withRefundBlockers(c: Incentive, ctx: RefundContext): Incentive {
+  const extra = refundBlockers(c, ctx);
   if (!extra.length) return c;
   const status = c.status === "eligible" ? "blocked" : c.status;
-  return { ...c, blockers: [...extra, ...c.blockers], status, status_label: INCENTIVE_STATUS_LABELS[status] };
+  return { ...c, blockers: [...c.blockers, ...extra], status, status_label: INCENTIVE_STATUS_LABELS[status] };
 }
 
-function refundDecorated<T>(read: () => T, decorate: (v: T) => T): T {
-  ensureDemoClaims();
-  return decorate(read());
+/** The list as the server returns it: blockers and status first, then the status filter and the page. */
+async function listDecorated(q: Parameters<IncentivesApi["list"]>[0] = {}) {
+  const ctx = await refundContext();
+  return mocked(() => {
+    const all = m.listIncentives({ programme: q.programme, shipment_id: q.shipment_id, limit: 500 }).items.map((c) => withRefundBlockers(c, ctx));
+    const rows = all.filter((c) => !q.status?.length || q.status.includes(c.status));
+    return mockPage(rows, { cursor: q.cursor, limit: q.limit ?? 50 });
+  });
+}
+
+async function getDecorated(id: string) {
+  const ctx = await refundContext();
+  return mocked(() => withRefundBlockers(m.getIncentive(id), ctx));
+}
+
+async function updateDecorated(id: string, body: Parameters<IncentivesApi["update"]>[1], version: string | number | null | undefined) {
+  const ctx = await refundContext();
+  return mocked(() => {
+    // The server refuses to move a held claim to claimed (409, no field).
+    if (body.status === "claimed" && refundBlockers(m.getIncentive(id), ctx).length) throw problem(409, CLAIM_BLOCKED, { code: "claim_blocked" });
+    return withRefundBlockers(m.updateIncentive(id, body, version), ctx);
+  });
 }
 // --- end #366
 
 export const incentivesMock: IncentivesApi = {
-  list: (q) => mocked(() => refundDecorated(() => m.listIncentives(q), (page) => ({ ...page, items: page.items.map(withRefundBlockers) }))), // #366
-  get: (id) => mocked(() => refundDecorated(() => m.getIncentive(id), withRefundBlockers)), // #366
+  list: (q) => listDecorated(q), // #366
+  get: (id) => getDecorated(id), // #366
   create: (body) => mocked(() => m.createIncentive(body)),
-  update: (id, body, version) =>
-    mocked(() => {
-      // #366: the server refuses to move a held claim to claimed.
-      if (body.status === "claimed" && refundBlockers(m.getIncentive(id)).length) throw problem(409, "This claim has open blockers, so it can't be marked claimed.", { code: "claim_blocked", details: { field: "status" } });
-      return withRefundBlockers(m.updateIncentive(id, body, version));
-    }),
+  update: (id, body, version) => updateDecorated(id, body, version), // #366
   scrips: (q) => mocked(() => m.listScrips(q)),
   createScrip: (body) => mocked(() => m.createScrip(body)),
   updateScrip: (id, body, version) => mocked(() => m.updateScrip(id, body, version)),
@@ -130,7 +167,7 @@ export function registerIncentiveMockOps(): void {
   defineMockOp("utilise_scrip", ({ path, body, ifMatch }) => mocked(() => m.utiliseScrip(path!.scrip_id, body!, ifMatch)));
   defineMockOp("transfer_scrip", ({ path, body, ifMatch }) => mocked(() => m.transferScrip(path!.scrip_id, body!, ifMatch)));
   defineMockOp("reverse_scrip_movement", ({ path, query, ifMatch }) => mocked(() => m.reverseScripMovement(path!.scrip_id, path!.movement_id, query!.reason, ifMatch)));
-  defineMockOp("update_incentive", ({ path, body, ifMatch }) => mocked(() => m.updateIncentive(path!.incentive_id, body!, ifMatch)));
+  defineMockOp("update_incentive", ({ path, body, ifMatch }) => updateDecorated(path!.incentive_id, body!, ifMatch)); // #366
   defineMockOp("list_licences", ({ query }) => mocked(() => m.listLicences(query)));
   defineMockOp("get_licence", ({ path }) => mocked(() => m.getLicence(path!.licence_id)));
   defineMockOp("create_licence", ({ body }) => mocked(() => m.createLicence(body!)));
