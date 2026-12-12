@@ -498,7 +498,7 @@
       "reading": "Vorschläge erscheinen, wenn das Lesen beendet ist.",
       "files": "{count, plural, one {# Datei sieht so aus} other {# Dateien sehen so aus}}",
       "make": "Vorlage daraus erstellen",
-      "makeNamed": "{type}-Vorlage aus {name} erstellen",
+      "makeNamed": "Vorlage daraus erstellen: {type}, {name}",
       "askAdmin": "Bitten Sie eine Administratorin oder einen Administrator, Vorlagen aus Ihren Dokumenten zu erstellen.",
       "manual": "Erstellen Sie auf der Vorlagenseite eine Vorlage aus einem Muster.",
       "notKept": "Diese Datei wurde nicht aufbewahrt. Laden Sie stattdessen auf der Vorlagenseite ein Muster hoch.",

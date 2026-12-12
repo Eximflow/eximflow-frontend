@@ -8,10 +8,9 @@ import type { Schema } from "@/lib/api/core/typed";
 import { respond } from "@/lib/api/setup/mock-kit";
 import { COMPOSE_TYPES } from "@/lib/api/documents/logic/status";
 import type { ComposeDocType } from "@/lib/api/documents/types";
-import { fetchOnboardingFileContent } from "./http";
-import { onboardingImportMock, mockOnboardingFileContent } from "./mock";
+import { onboardingFileContent } from "./api";
+import { onboardingImportMock } from "./mock";
 import type { OnboardingFile } from "./types";
-import { getApiMode } from "@/lib/api/core/config";
 
 export type TemplateCandidate = Schema<"TemplateCandidateRead">;
 export type TemplateCandidates = Schema<"TemplateCandidates">;
@@ -46,7 +45,7 @@ export function useTemplateCandidates(importId: string | null | undefined, enabl
 
 /** A candidate's file as the `File` template from a sample takes: its bytes, named after the candidate. 404 `file_not_stored` when it wasn't kept. */
 export async function candidateSampleFile(importId: string, candidate: Pick<TemplateCandidate, "sample_file_id" | "filename">): Promise<File> {
-  const blob = await (getApiMode() === "mock" ? mockOnboardingFileContent(importId, candidate.sample_file_id) : fetchOnboardingFileContent(importId, candidate.sample_file_id));
+  const blob = await onboardingFileContent(importId, candidate.sample_file_id);
   return new File([blob], candidate.filename, { type: "application/pdf" });
 }
 
@@ -62,7 +61,7 @@ const THIRD_PARTY = ["freight", "supplier", "vendor", "purchase"];
 /** A stored document type (a type code or a title) as one of the candidate kinds; null for anything else (backend `canonical_doc_type`). */
 export function canonicalDocType(raw: string | null | undefined): string | null {
   if (!raw) return null;
-  const text = raw.toLowerCase().replace(/-/g, " ").replace(/[\s_]+/g, " ").trim();
+  const text = raw.toLowerCase().replace(/-/g, " ").trim().replace(/[\s_]+/g, " ");
   if (!text) return null;
   if (text === "pi" || text.includes("proforma") || text.includes("pro forma")) return "proforma_invoice";
   if (THIRD_PARTY.some((w) => text.includes(w))) return null;

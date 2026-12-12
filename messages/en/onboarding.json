@@ -498,7 +498,7 @@
       "reading": "Suggestions appear when reading finishes.",
       "files": "{count, plural, one {# file looks like this} other {# files look like this}}",
       "make": "Make a template from this",
-      "makeNamed": "Make a {type} template from {name}",
+      "makeNamed": "Make a template from this: {type}, {name}",
       "askAdmin": "Ask an admin to make templates from your documents.",
       "manual": "Create a template from a sample on the template page.",
       "notKept": "This file wasn't kept. Upload a sample on the template page instead.",

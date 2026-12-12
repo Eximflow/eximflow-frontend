@@ -32,7 +32,7 @@ export function mockDocTypeOf(filename: string): string {
   if (/proforma|^pi[-_ .]/i.test(filename)) return "proforma_invoice";
   if (/packing|^pl[-_ .]/i.test(filename)) return "packing_list";
   if (/quot/i.test(filename)) return "quotation";
-  if (/origin|^coo[-_ .]/i.test(filename)) return "certificate_of_origin";
+  if (/certificate[-_ ]?of[-_ ]?origin|^coo[-_ .]/i.test(filename)) return "certificate_of_origin";
   return "commercial_invoice";
 }
 

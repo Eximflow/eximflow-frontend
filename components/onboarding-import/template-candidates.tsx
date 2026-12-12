@@ -3,7 +3,9 @@
 // IMX-05 below the tabs: "Your documents look like these templates" (FE #251). Each row is one kind of document the
 // customer issues again and again, with a sample file; "Make a template from this" hands that file to template from a
 // sample (FE #238), which uploads it, drafts the template and opens the designer.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { opKey } from "@/lib/api/core/ops";
 import { isApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me/ai-features";
 import { usePermissions } from "@/lib/permissions";
@@ -17,7 +19,7 @@ import type { ComposeDocType } from "@/lib/api/documents";
 import { candidateSampleFile, downloadOnboardingFile, toComposeType, useTemplateCandidates, type OnboardingImport, type TemplateCandidate } from "@/lib/api/onboarding-import";
 import { useOiT } from "./reasons";
 
-export function TemplateCandidates({ batch }: { batch: Pick<OnboardingImport, "id" | "reading"> }) {
+export function TemplateCandidates({ batch }: { batch: Pick<OnboardingImport, "id" | "reading"> & { ai: Pick<OnboardingImport["ai"], "enabled"> } }) {
   const { tx } = useOiT();
   const { permissions } = usePermissions();
   const canRead = permissions.includes("master:write");
@@ -26,11 +28,19 @@ export function TemplateCandidates({ batch }: { batch: Pick<OnboardingImport, "i
   const typeName = useTypeNames();
   const errorText = useErrorText();
   const candidates = useTemplateCandidates(batch.id, canRead && !batch.reading);
+  const client = useQueryClient();
+  // Files added after a read batch are read again: the list is fetched anew each time reading finishes.
+  const was = useRef(batch.reading);
+  useEffect(() => {
+    if (was.current && !batch.reading) void client.invalidateQueries({ queryKey: opKey("list_template_candidates", { path: { onboarding_import_id: batch.id } }) });
+    was.current = batch.reading;
+  }, [batch.reading, batch.id, client]);
   const [busy, setBusy] = useState<string | null>(null);
   const [problem, setProblem] = useState<{ id: string; text: string } | null>(null);
   const [opened, setOpened] = useState<{ type: ComposeDocType; file: File } | null>(null);
 
-  if (!canRead) return null;
+  // With AI reading off no file gets a document type, so there is never anything to suggest.
+  if (!canRead || !batch.ai.enabled) return null;
   const rows = (candidates.data?.items ?? []).flatMap((c) => {
     const type = toComposeType(c.doc_type);
     return type ? [{ c, type }] : [];
@@ -73,14 +83,14 @@ export function TemplateCandidates({ batch }: { batch: Pick<OnboardingImport, "i
       ) : candidates.isError ? (
         <div role="alert" className="flex flex-wrap items-center gap-3 text-[13px] text-ink-3">
           <span>{tx("templates.error")}</span>
-          <Button size="sm" variant="secondary" className="max-md:min-h-11" onClick={() => void candidates.refetch()}>
+          <Button size="sm" variant="secondary" className="max-md:min-h-11" loading={candidates.isFetching} onClick={() => void candidates.refetch()}>
             {tx("templates.retry")}
           </Button>
         </div>
       ) : (
-        <ul className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card border border-hairline bg-panel p-0 shadow-raise">
+        <ul className="m-0 flex list-none flex-col gap-3 p-0 md:gap-0 md:divide-y md:divide-hairline md:rounded-card md:border md:border-hairline md:bg-panel md:shadow-raise">
           {rows.map(({ c, type }) => (
-            <li key={c.doc_type} data-testid="template-candidate" data-type={type} className="flex flex-col gap-3 px-4 py-3 md:grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-x-4">
+            <li key={c.doc_type} data-testid="template-candidate" data-type={type} className="flex flex-col gap-3 px-4 py-3 max-md:rounded-card max-md:border max-md:border-hairline max-md:bg-panel max-md:shadow-raise md:grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_auto] md:items-center md:gap-x-4">
               <span className="min-w-0">
                 <span className="block text-[13.5px] font-medium text-ink">{typeName(type)}</span>
                 <span className="block text-[12px] text-ink-3">{tx("templates.files", { count: c.files })}</span>

@@ -498,7 +498,7 @@
       "reading": "Les suggestions apparaissent quand la lecture est terminée.",
       "files": "{count, plural, one {# fichier ressemble à celui-ci} other {# fichiers ressemblent à celui-ci}}",
       "make": "Créer un modèle à partir de ceci",
-      "makeNamed": "Créer un modèle {type} à partir de {name}",
+      "makeNamed": "Créer un modèle à partir de ceci: {type}, {name}",
       "askAdmin": "Demandez à un administrateur de créer des modèles à partir de vos documents.",
       "manual": "Créez un modèle à partir d’un exemple sur la page des modèles.",
       "notKept": "Ce fichier n’a pas été conservé. Importez plutôt un exemple sur la page des modèles.",

@@ -40,14 +40,14 @@ test("a read batch suggests templates; Make a template from this opens template 
   const rows = page.getByTestId("template-candidate");
   await expect(rows).toHaveCount(2, { timeout: 60_000 });
   await expect(page.getByRole("heading", { name: "Your documents look like these templates", exact: true })).toBeVisible();
-  await expect(rows.nth(0)).toContainText("Commercial invoice");
-  await expect(rows.nth(0)).toContainText("2 files look like this");
-  await expect(rows.nth(0)).toContainText("INV-2025-118.pdf");
-  await expect(rows.nth(1)).toContainText("Packing list");
+  await expect(rows.nth(0).getByText("Commercial invoice", { exact: true })).toBeVisible();
+  await expect(rows.nth(0).getByText("2 files look like this", { exact: true })).toBeVisible();
+  await expect(rows.nth(0).getByText("INV-2025-118.pdf", { exact: true })).toBeVisible();
+  await expect(rows.nth(1).getByText("Packing list", { exact: true })).toBeVisible();
   // Equal proposals (2 each): the file read last is the sample, like the backend.
-  await expect(rows.nth(1)).toContainText("PL-2025-119.pdf");
+  await expect(rows.nth(1).getByText("PL-2025-119.pdf", { exact: true })).toBeVisible();
 
-  const make = rows.nth(1).getByRole("button", { name: "Make a Packing list template from PL-2025-119.pdf", exact: true });
+  const make = rows.nth(1).getByRole("button", { name: "Make a template from this: Packing list, PL-2025-119.pdf", exact: true });
   if (phone) {
     await noSidewaysScroll(page);
     const box = await make.boundingBox();
@@ -63,6 +63,8 @@ test("a read batch suggests templates; Make a template from this opens template 
 test("without reading PDFs there is nothing to suggest and the section is not shown", async ({ page }) => {
   await asRole(page, "demo_owner", false);
   await openBatch(page);
+  // Reading PDFs is off: not even the "suggestions appear" line shows while the batch is read.
+  await expect(page.getByText("Suggestions appear when reading finishes.", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Finish this import", exact: true })).toBeEnabled({ timeout: 40_000 });
   await expect(page.getByTestId("template-candidates")).toHaveCount(0);
 });

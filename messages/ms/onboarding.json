@@ -498,7 +498,7 @@
       "reading": "Cadangan muncul apabila pembacaan selesai.",
       "files": "{count, plural, one {# fail kelihatan seperti ini} other {# fail kelihatan seperti ini}}",
       "make": "Cipta templat daripada ini",
-      "makeNamed": "Cipta templat {type} daripada {name}",
+      "makeNamed": "Cipta templat daripada ini: {type}, {name}",
       "askAdmin": "Minta pentadbir mencipta templat daripada dokumen anda.",
       "manual": "Cipta templat daripada contoh di halaman templat.",
       "notKept": "Fail ini tidak disimpan. Muat naik contoh di halaman templat sebaliknya.",

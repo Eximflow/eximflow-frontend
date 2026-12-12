@@ -1,11 +1,11 @@
 import "@/components/ui/__tests__/helpers";
-import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "@/messages/en/onboarding.json";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { callOp, defineMockOp } from "@/lib/api/core/ops";
 import { problem, resetSetupMocks } from "@/lib/api/setup/mock-kit";
-import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
+import { mockAiFeatures, resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
 import { CLOSED_BATCH_ID, OPEN_BATCH_ID } from "@/lib/api/onboarding-import/fixtures";
 import { registerOnboardingImportMockOps, registerTemplateMockOps, type TemplateCandidate } from "@/lib/api/onboarding-import";
 
@@ -41,7 +41,7 @@ const ID = CLOSED_BATCH_ID;
 const candidate = (doc_type: string, files: number, filename: string, n = 1): TemplateCandidate => ({ doc_type, files, sample_file_id: `0193d500-0000-4000-8000-00000000000${n}`, filename, page_count: 1 });
 const TWO = [candidate("commercial_invoice", 38, "INV-2025-118.pdf", 1), candidate("packing_list", 35, "PL-2025-118.pdf", 2)];
 const serve = (items: TemplateCandidate[]) => defineMockOp("list_template_candidates", () => ({ items }));
-const batch = (reading = false) => ({ id: ID, reading });
+const batch = (reading = false, ai = true) => ({ id: ID, reading, ai: { enabled: ai } });
 
 beforeEach(() => {
   resetSetupMocks();
@@ -54,6 +54,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
   registerOnboardingImportMockOps();
   registerTemplateMockOps();
+  defineMockOp("list_ai_features", () => mockAiFeatures());
 });
 
 describe("IMX-05 suggested templates", () => {
@@ -76,11 +77,12 @@ describe("IMX-05 suggested templates", () => {
     const rows = await screen.findAllByTestId("template-candidate");
     expect(calls).toBe(2);
     expect(rows).toHaveLength(2);
-    expect(rows[0]).toHaveTextContent("Commercial invoice");
-    expect(rows[0]).toHaveTextContent("38 files look like this");
-    expect(rows[0]).toHaveTextContent("INV-2025-118.pdf");
+    expect(within(rows[0]!).getByText("Commercial invoice", { exact: true })).toBeInTheDocument();
+    expect(within(rows[0]!).getByText("38 files look like this", { exact: true })).toBeInTheDocument();
+    expect(within(rows[0]!).getByText("INV-2025-118.pdf", { exact: true })).toBeInTheDocument();
     expect(within(rows[0]!).getByRole("button", { name: "Open file INV-2025-118.pdf" })).toBeInTheDocument();
-    expect(rows[1]).toHaveTextContent("Packing list");
+    expect(within(rows[1]!).getByText("Packing list", { exact: true })).toBeInTheDocument();
+    expect(within(rows[1]!).getByText("35 files look like this", { exact: true })).toBeInTheDocument();
     expect(document.querySelector("[data-ai-mark]")).toBeTruthy();
   });
 
@@ -98,8 +100,31 @@ describe("IMX-05 suggested templates", () => {
     renderWithProviders(<TemplateCandidates batch={batch(true)} />);
     expect(screen.getByText(t.reading)).toBeInTheDocument();
     expect(screen.queryByTestId("template-candidate")).toBeNull();
-    await new Promise((r) => setTimeout(r, 50));
+    await act(async () => {});
     expect(calls).toBe(0);
+    cleanup();
+    // AI reading off for the batch: there is never anything to suggest, so not even the reading line shows.
+    const off = renderWithProviders(<TemplateCandidates batch={batch(true, false)} />);
+    await act(async () => {});
+    expect(off.container.querySelector("[data-testid=template-candidates]")).toBeNull();
+    expect(calls).toBe(0);
+  });
+
+  it("ac1_candidates_and_states: the list is fetched again when reading finishes", async () => {
+    let calls = 0;
+    defineMockOp("list_template_candidates", () => {
+      calls++;
+      return { items: TWO };
+    });
+    const view = renderWithProviders(<TemplateCandidates batch={batch(true)} />);
+    await act(async () => {});
+    expect(calls).toBe(0);
+    view.rerender(<TemplateCandidates batch={batch(false)} />);
+    await screen.findAllByTestId("template-candidate");
+    expect(calls).toBe(1);
+    view.rerender(<TemplateCandidates batch={batch(true)} />);
+    view.rerender(<TemplateCandidates batch={batch(false)} />);
+    await waitFor(() => expect(calls).toBe(2));
   });
 
   it("ac1_candidates_and_states: a candidate whose type has no compose type is not shown", async () => {
@@ -113,8 +138,8 @@ describe("IMX-05 suggested templates", () => {
     // In mock mode the content comes from the mock batch: the sample is one of its files.
     const files = (await callOp("list_onboarding_files", { path: { onboarding_import_id: OPEN_BATCH_ID } })).items;
     serve([{ ...TWO[1]!, sample_file_id: files[1]!.id, filename: "PL-2025-118.pdf" }]);
-    renderWithProviders(<TemplateCandidates batch={{ id: OPEN_BATCH_ID, reading: false }} />);
-    const button = await screen.findByRole("button", { name: `Make a Packing list template from PL-2025-118.pdf` });
+    renderWithProviders(<TemplateCandidates batch={{ id: OPEN_BATCH_ID, reading: false, ai: { enabled: true } }} />);
+    const button = await screen.findByRole("button", { name: `Make a template from this: Packing list, PL-2025-118.pdf` });
     fireEvent.click(button);
     const dialog = await screen.findByTestId("from-sample-dialog");
     expect(dialog).toHaveAttribute("data-type", "PL");
@@ -130,8 +155,8 @@ describe("IMX-05 suggested templates", () => {
     const files = (await callOp("list_onboarding_files", { path: { onboarding_import_id: OPEN_BATCH_ID } })).items;
     const notes = files.find((f) => f.filename === "notes.docx")!;
     serve([{ ...TWO[0]!, sample_file_id: notes.id, filename: "notes.pdf" }]);
-    renderWithProviders(<TemplateCandidates batch={{ id: OPEN_BATCH_ID, reading: false }} />);
-    fireEvent.click(await screen.findByRole("button", { name: "Make a Commercial invoice template from notes.pdf" }));
+    renderWithProviders(<TemplateCandidates batch={{ id: OPEN_BATCH_ID, reading: false, ai: { enabled: true } }} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Make a template from this: Commercial invoice, notes.pdf" }));
     expect(await screen.findByText("This file wasn't kept. Upload a sample on the template page instead.")).toBeInTheDocument();
     expect(screen.queryByTestId("from-sample-dialog")).toBeNull();
   });
@@ -142,7 +167,7 @@ describe("IMX-05 suggested templates", () => {
     renderWithProviders(<TemplateCandidates batch={batch()} />);
     const rows = await screen.findAllByTestId("template-candidate");
     expect(within(rows[0]!).getByText(t.askAdmin)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Make a .* template/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Make a template from this/ })).toBeNull();
     cleanup();
 
     h.perms = ["master:write", "settings:manage", "tenant:read"];
@@ -150,12 +175,23 @@ describe("IMX-05 suggested templates", () => {
     renderWithProviders(<TemplateCandidates batch={batch()} />);
     const off = await screen.findAllByTestId("template-candidate");
     await waitFor(() => expect(within(off[0]!).getByTestId("template-candidate-manual")).toHaveTextContent("Fill in the form yourself."));
-    expect(screen.queryByRole("button", { name: /Make a .* template/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Make a template from this/ })).toBeNull();
     cleanup();
+
+    // Only the form_drafts switch is off (the workspace's AI is on): the gate keys on that feature.
+    resetMockGates();
+    const real = await callOp("list_ai_features");
+    defineMockOp("list_ai_features", () => ({ ...real, features: real.features.map((f) => (f.key === "form_drafts" ? { ...f, enabled: false } : f)) }));
+    renderWithProviders(<TemplateCandidates batch={batch()} />);
+    const one = await screen.findAllByTestId("template-candidate");
+    await waitFor(() => expect(within(one[0]!).getByTestId("template-candidate-manual")).toBeInTheDocument());
+    expect(screen.queryByRole("button", { name: /^Make a template from this/ })).toBeNull();
+    cleanup();
+    defineMockOp("list_ai_features", () => mockAiFeatures());
 
     resetMockGates();
     renderWithProviders(<TemplateCandidates batch={batch()} />);
-    expect(await screen.findAllByRole("button", { name: /Make a .* template from/ })).toHaveLength(2);
+    expect(await screen.findAllByRole("button", { name: /^Make a template from this/ })).toHaveLength(2);
   });
 
   it("ac3_gates: without master:write the section is not rendered and no call is made", async () => {
@@ -166,7 +202,7 @@ describe("IMX-05 suggested templates", () => {
     });
     h.perms = ["tenant:read"];
     const { container } = renderWithProviders(<TemplateCandidates batch={batch()} />);
-    await new Promise((r) => setTimeout(r, 50));
+    await act(async () => {});
     expect(container.querySelector("[data-testid=template-candidates]")).toBeNull();
     expect(calls).toBe(0);
   });

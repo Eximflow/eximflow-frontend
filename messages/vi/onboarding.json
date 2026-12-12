@@ -498,7 +498,7 @@
       "reading": "Gợi ý sẽ hiện khi đọc xong.",
       "files": "{count, plural, one {# tệp giống thế này} other {# tệp giống thế này}}",
       "make": "Tạo mẫu từ tệp này",
-      "makeNamed": "Tạo mẫu {type} từ {name}",
+      "makeNamed": "Tạo mẫu từ tệp này: {type}, {name}",
       "askAdmin": "Hãy nhờ quản trị viên tạo mẫu từ tài liệu của bạn.",
       "manual": "Tạo mẫu từ một tệp mẫu ở trang mẫu.",
       "notKept": "Tệp này không được lưu giữ. Thay vào đó, hãy tải một tệp mẫu lên ở trang mẫu.",

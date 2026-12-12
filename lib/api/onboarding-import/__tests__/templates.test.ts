@@ -72,6 +72,9 @@ describe("template candidates", () => {
     expect(canonicalDocType("EUR.1")).toBe("certificate_of_origin");
     expect(canonicalDocType("Shipping Bill")).toBeNull();
     expect(canonicalDocType(null)).toBeNull();
+    // Like the backend: strip first, then collapse, so a trailing underscore is no longer "pl".
+    expect(canonicalDocType("pl_")).toBeNull();
+    expect(canonicalDocType(" PL ")).toBe("packing_list");
   });
 
   it("ac4_mock_matches_schema: read PDFs of the batch become candidates; the answer order is permission, then batch (404 onboarding_import_not_found); nothing before reading", async () => {

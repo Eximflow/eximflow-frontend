@@ -498,7 +498,7 @@
       "reading": "Öneriler, okuma bittiğinde görünür.",
       "files": "{count, plural, one {# dosya buna benziyor} other {# dosya buna benziyor}}",
       "make": "Bundan şablon oluştur",
-      "makeNamed": "{name} dosyasından {type} şablonu oluştur",
+      "makeNamed": "Bundan şablon oluştur: {type}, {name}",
       "askAdmin": "Belgelerinizden şablon oluşturması için bir yöneticiden isteyin.",
       "manual": "Şablon sayfasında bir örnekten şablon oluşturun.",
       "notKept": "Bu dosya saklanmadı. Bunun yerine şablon sayfasında bir örnek yükleyin.",

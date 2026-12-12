@@ -498,7 +498,7 @@
       "reading": "I suggerimenti compaiono quando la lettura è terminata.",
       "files": "{count, plural, one {# file somiglia a questo} other {# file somigliano a questo}}",
       "make": "Crea un modello da questo",
-      "makeNamed": "Crea un modello {type} da {name}",
+      "makeNamed": "Crea un modello da questo: {type}, {name}",
       "askAdmin": "Chiedi a un amministratore di creare modelli dai tuoi documenti.",
       "manual": "Crea un modello da un esempio nella pagina dei modelli.",
       "notKept": "Questo file non è stato conservato. Carica invece un esempio nella pagina dei modelli.",
