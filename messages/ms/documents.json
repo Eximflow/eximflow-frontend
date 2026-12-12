@@ -410,6 +410,21 @@
       "failed": "Tidak dapat dihantar kepada {recipient}: {error}",
       "cancelled": "Dibatalkan. Tiada apa dihantar kepada {recipient}.",
       "failedNoReason": "peti keluar melaporkan ralat"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# dokumen dalam set ini tidak terkini.} other {# dokumen dalam set ini tidak terkini.}}",
+      "action": "Keluarkan semula dokumen yang tidak terkini",
+      "title": "Keluarkan semula dokumen yang tidak terkini",
+      "body": "{count, plural, one {# dokumen akan disediakan semula sebagai draf daripada data hari ini. Perubahan manual anda padanya tidak dibawa bersama. Set kembali menjadi draf.} other {# dokumen akan disediakan semula sebagai draf daripada data hari ini. Perubahan manual anda padanya tidak dibawa bersama. Set kembali menjadi draf.}}",
+      "listLabel": "Dokumen yang akan disediakan semula",
+      "notSent": "Tindakan ini tidak menghantar apa-apa.",
+      "confirm": "Keluarkan semula dokumen",
+      "done": "{count, plural, one {# dokumen disediakan semula} other {# dokumen disediakan semula}}",
+      "newDraft": "Draf baharu: muktamadkan sebelum digabung",
+      "nothing": "Tiada dokumen dalam set ini yang tidak terkini",
+      "itemFailed": "{item} tidak disediakan semula: {reason}",
+      "stale": "Set ini telah berubah sejak anda membukanya. Muat semula untuk melihat yang terkini.",
+      "unchanged": "Tiada perubahan pada dokumen ini sejak dikeluarkan, jadi tiada apa yang perlu disediakan semula"
     }
   },
   "courier": {

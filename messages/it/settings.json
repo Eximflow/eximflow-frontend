@@ -2086,7 +2086,10 @@
       "approvalNote": "Salva",
       "again": "Salva di nuovo",
       "nothingToSave": "Ancora nessun documento finale da salvare.",
-      "upToDateToast": "Tutto ciò che è finale è già sulla tua unità."
+      "upToDateToast": "Tutto ciò che è finale è già sulla tua unità.",
+      "staleToast": "Questa impostazione è cambiata altrove. La scheda ora mostra quella attuale.",
+      "notConnected": "Questa unità non è più collegata. Ricollegala in Integrazioni, poi salva di nuovo questa spedizione.",
+      "disconnectedNote": "Salvato su {provider} · quell'unità è stata scollegata"
     },
     "picker": {
       "none": "Nessuna unità collegata.",

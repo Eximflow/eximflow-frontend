@@ -168,7 +168,7 @@ describe("SHP-03 save to drive", () => {
     expect((await drivesApi().getSync(SHIPMENT)).syncs[0]!.keep_in_sync).toBe(false);
   });
 
-  it("flipping the switch when a document became final since says it waits for approval, with a link", async () => {
+  it("flipping the switch changes only the setting: a document that became final since is not proposed for saving (#484)", async () => {
     await connectedDrive();
     const { client } = renderWithProviders(<SaveToDriveSection shipmentId={SHIPMENT} canWrite />);
     fireEvent.click(await screen.findByRole("button", { name: "Save to drive" }));
@@ -178,8 +178,9 @@ describe("SHP-03 save to drive", () => {
     addMockFinalDocument(SHIPMENT);
     await client.invalidateQueries();
     fireEvent.click(await screen.findByRole("switch", { name: /Keep in sync/ }));
-    expect(await screen.findByText("Waiting for approval before anything is saved")).toBeTruthy();
-    expect(await screen.findByText("Waiting for approval")).toBeTruthy();
+    expect(await screen.findByText("Keeping in sync")).toBeTruthy();
+    expect(screen.queryByText("Waiting for approval")).toBeNull();
+    expect((await drivesApi().getSync(SHIPMENT)).syncs[0]!.pending_approval_ids).toEqual([]);
   });
 
   it("'Save again' saves new final documents with the same drive and the current switch; with none it says everything is on the drive", async () => {

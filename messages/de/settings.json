@@ -2086,7 +2086,10 @@
       "approvalNote": "Speichern",
       "again": "Erneut speichern",
       "nothingToSave": "Noch keine endgültigen Dokumente zum Speichern.",
-      "upToDateToast": "Alles Endgültige liegt schon auf Ihrem Laufwerk."
+      "upToDateToast": "Alles Endgültige liegt schon auf Ihrem Laufwerk.",
+      "staleToast": "Das wurde an anderer Stelle geändert. Der Tab zeigt jetzt die aktuelle Einstellung.",
+      "notConnected": "Dieses Laufwerk ist nicht mehr verbunden. Verbinden Sie es in den Integrationen erneut und speichern Sie diese Sendung danach noch einmal.",
+      "disconnectedNote": "In {provider} gespeichert · dieses Laufwerk wurde getrennt"
     },
     "picker": {
       "none": "Noch kein Laufwerk verbunden.",

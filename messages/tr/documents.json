@@ -410,6 +410,21 @@
       "failed": "{recipient} alıcısına gönderilemedi: {error}",
       "cancelled": "İptal edildi. {recipient} alıcısına hiçbir şey gönderilmedi.",
       "failedNoReason": "giden kutusu bir hata bildirdi"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {Bu setteki # belge güncel değil.} other {Bu setteki # belge güncel değil.}}",
+      "action": "Güncel olmayan belgeleri yeniden düzenle",
+      "title": "Güncel olmayan belgeleri yeniden düzenle",
+      "body": "{count, plural, one {# belge, bugünün verilerinden yeniden taslak olarak hazırlanacak. Bunlarda elle yaptığınız değişiklikler aktarılmaz. Set taslağa döner.} other {# belge, bugünün verilerinden yeniden taslak olarak hazırlanacak. Bunlarda elle yaptığınız değişiklikler aktarılmaz. Set taslağa döner.}}",
+      "listLabel": "Yeniden hazırlanacak belgeler",
+      "notSent": "Bu işlem hiçbir şey göndermez.",
+      "confirm": "Belgeleri yeniden düzenle",
+      "done": "{count, plural, one {# belge yeniden hazırlandı} other {# belge yeniden hazırlandı}}",
+      "newDraft": "Yeni taslak: birleştirmeden önce kesinleştirin",
+      "nothing": "Bu sette güncel olmayan belge yok",
+      "itemFailed": "{item} yeniden hazırlanamadı: {reason}",
+      "stale": "Bu set siz açtığınızdan beri değişti. En günceli görmek için yeniden yükleyin.",
+      "unchanged": "Bu belgelerde düzenlendikten sonra değişen bir şey yok, yeniden hazırlanacak bir şey yok"
     }
   },
   "courier": {

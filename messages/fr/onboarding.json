@@ -340,8 +340,7 @@
       "unknown": "Ce fichier n’a pas pu être lu"
     },
     "review": {
-      "empty": "Rien à vérifier pour le moment.",
-      "reading": "La vérification s’ouvre quand la lecture est terminée.",
+      "reading": "Les nouvelles fiches apparaissent ici à mesure que chaque fichier est lu.",
       "line": "{kind} : {count} à vérifier",
       "kind": {
         "party": "Tiers",
@@ -349,7 +348,150 @@
         "company_registration": "Immatriculations",
         "company_bank_account": "Comptes bancaires",
         "numbering_series": "Séries de numérotation"
-      }
+      },
+      "filter": {
+        "label": "Filtres",
+        "status": "Statut",
+        "errors": "Avec erreurs",
+        "duplicates": "Doublons possibles"
+      },
+      "status": {
+        "proposed": "À vérifier",
+        "all": "Tous",
+        "created": "Créé",
+        "linked": "Lié",
+        "rejected": "Refusé"
+      },
+      "kindsLabel": "Types de fiches",
+      "listLabel": "Fiches proposées",
+      "untitled": "Fiche sans nom",
+      "seen": "{count, plural, one {Vu dans # fichier} other {Vu dans # fichiers}}",
+      "source": {
+        "tally": "Depuis votre export Tally",
+        "rules": "Lu dans le texte du document"
+      },
+      "errorsCount": "{count, plural, one {# erreur} other {# erreurs}}",
+      "warningsCount": "{count, plural, one {# avertissement} other {# avertissements}}",
+      "duplicate": "Doublon possible",
+      "alreadyHave": "Déjà dans EximFlow : {label}",
+      "openRecord": "Ouvrir la fiche",
+      "emptyDone": "Plus rien à vérifier",
+      "emptyReading": "Rien de proposé pour l’instant : les fichiers sont encore en cours de lecture",
+      "emptyFiltered": "Aucune fiche ne correspond à ces filtres",
+      "loading": "Chargement des fiches proposées",
+      "action": {
+        "review": "Vérifier",
+        "accept": "Accepter",
+        "reject": "Refuser",
+        "linkExisting": "Lier à l’existant",
+        "addNew": "Ajouter comme nouveau",
+        "save": "Enregistrer les modifications",
+        "saved": "Modifications enregistrées"
+      },
+      "named": {
+        "review": "Vérifier {name}",
+        "accept": "Accepter {name}",
+        "reject": "Refuser {name}",
+        "link": "Lier {name} à la fiche existante",
+        "addNew": "Ajouter {name} comme nouveau",
+        "select": "Sélectionner {name}"
+      },
+      "saveFirst": "Enregistrez d’abord vos modifications",
+      "edited": "Modifié",
+      "issue": {
+        "from_document_terms": "Suggéré d’après les conditions de vos documents",
+        "sku_generated": "Suggestion : aucun SKU n’a été trouvé, un SKU a donc été généré",
+        "hs_not_in_home_schedule": "Ce code SH ne figure pas dans le tarif de votre pays",
+        "registration_invalid": "Ce numéro d’enregistrement semble incorrect",
+        "registration_valid_to_required": "Ajoutez la date de fin de validité",
+        "required": "Ce champ est obligatoire"
+      },
+      "sheet": {
+        "details": "Détails",
+        "evidence": "D’où cela vient",
+        "noEvidence": "Aucune citation n’a été enregistrée pour cette fiche.",
+        "evidencePage": "{file} · page {page}",
+        "openFile": "Ouvrir le fichier",
+        "fixes": "À corriger avant d’accepter",
+        "masked": "Masqué pour votre rôle"
+      },
+      "needs": {
+        "company_bank_account": "Accepter des comptes bancaires nécessite l’accès à la finance",
+        "company_registration": "Accepter des enregistrements nécessite l’accès aux paramètres",
+        "numbering_series": "Accepter des séries de numérotation nécessite l’accès aux paramètres"
+      },
+      "bulk": {
+        "label": "Actions groupées",
+        "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+        "accept": "Accepter la sélection",
+        "reject": "Refuser la sélection",
+        "selectAll": "Tout sélectionner sur cette page",
+        "clear": "Effacer la sélection",
+        "limit": "Jusqu’à 200 à la fois",
+        "summaryAccept": "{created} créées · {linked} liées · {failed} à corriger",
+        "summaryReject": "{rejected} refusées · {failed} à corriger"
+      },
+      "errors": {
+        "proposal_decided": "Quelqu’un a déjà statué sur cette fiche",
+        "onboarding_import_closed": "Cet import est terminé",
+        "field_unknown": "Ce champ ne peut pas être défini ici",
+        "value_too_long": "Restez sous 2 000 caractères",
+        "proposal_invalid": "{count, plural, one {Corrigez # champ avant d’accepter} other {Corrigez # champs avant d’accepter}}",
+        "changed": "Modifié par quelqu’un d’autre : rechargez",
+        "reload": "Recharger",
+        "duplicate_not_found": "La fiche existante n’est plus disponible. Ajoutez celle-ci comme nouvelle ou refusez-la."
+      },
+      "fields": {
+        "legal_name": "Raison sociale",
+        "display_name": "Nom affiché",
+        "roles": "Rôles",
+        "country": "Pays",
+        "tax_id": "Numéro fiscal",
+        "email": "E-mail",
+        "website": "Site web",
+        "phone": "Téléphone",
+        "whatsapp": "WhatsApp",
+        "contact_name": "Personne de contact",
+        "address_line1": "Adresse, ligne 1",
+        "address_line2": "Adresse, ligne 2",
+        "city": "Ville",
+        "region": "État ou région",
+        "postal_code": "Code postal",
+        "default_currency": "Devise par défaut",
+        "payment_terms_days": "Délai de paiement (jours)",
+        "default_incoterm": "Incoterm par défaut",
+        "default_incoterm_place": "Lieu de l’Incoterm",
+        "notes": "Notes",
+        "sku": "SKU",
+        "name": "Nom",
+        "description": "Description",
+        "hs_code": "Code SH",
+        "unit": "Unité",
+        "origin_country": "Pays d’origine",
+        "default_packing": "Conditionnement par défaut",
+        "net_weight_per_unit": "Poids net par unité",
+        "weight_unit": "Unité de poids",
+        "type_code": "Type d’enregistrement",
+        "number": "Numéro",
+        "issuer": "Délivré par",
+        "valid_to": "Valable jusqu’au",
+        "label": "Libellé du compte",
+        "currency": "Devise",
+        "account_holder": "Titulaire du compte",
+        "bank_name": "Nom de la banque",
+        "bank_address": "Adresse de la banque",
+        "account_number": "Numéro de compte",
+        "iban": "IBAN",
+        "swift_bic": "SWIFT/BIC",
+        "routing_code": "Code de routage",
+        "routing_type": "Type de code de routage",
+        "ad_code": "Code AD",
+        "key": "Série",
+        "template": "Format de numérotation",
+        "reset": "Remise à zéro",
+        "next_value": "Numéro suivant"
+      },
+      "alreadyHaveShort": "Déjà dans EximFlow"
     }
   }
 }

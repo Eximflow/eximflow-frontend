@@ -410,6 +410,21 @@
       "failed": "无法发送给{recipient}：{error}",
       "cancelled": "已取消。未向{recipient}发送任何内容。",
       "failedNoReason": "发件箱报告了错误"
+    },
+    "reissue": {
+      "summary": "{count, plural, other {此单证组中有 # 份单证已过时。}}",
+      "action": "重新签发已过时的单证",
+      "title": "重新签发已过时的单证",
+      "body": "{count, plural, other {将根据今天的数据把 # 份单证重新生成为草稿。您对它们手动做的修改不会沿用。单证组将回到草稿状态。}}",
+      "listLabel": "将重新生成的单证",
+      "notSent": "此操作不会发送任何内容。",
+      "confirm": "重新签发单证",
+      "done": "{count, plural, other {已重新生成 # 份单证}}",
+      "newDraft": "新草稿：合并前请先定稿",
+      "nothing": "此单证组中没有已过时的单证",
+      "itemFailed": "无法重新生成{item}：{reason}",
+      "stale": "自您打开后，此单证组已发生变化。请重新加载以查看最新内容。",
+      "unchanged": "这些单证自签发后没有变化，无需重新生成"
     }
   },
   "courier": {

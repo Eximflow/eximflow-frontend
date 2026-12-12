@@ -410,6 +410,21 @@
       "failed": "Envoi à {recipient} impossible : {error}",
       "cancelled": "Annulé. Rien n'a été envoyé à {recipient}.",
       "failedNoReason": "la boîte d'envoi a signalé une erreur"
+    },
+    "reissue": {
+      "summary": "{count, plural, one {# document de ce jeu est obsolète.} other {# documents de ce jeu sont obsolètes.}}",
+      "action": "Réémettre les documents obsolètes",
+      "title": "Réémettre les documents obsolètes",
+      "body": "{count, plural, one {# document sera rédigé de nouveau en brouillon à partir des données du jour. Vos modifications manuelles ne sont pas reportées. Le jeu repasse en brouillon.} other {# documents seront rédigés de nouveau en brouillon à partir des données du jour. Vos modifications manuelles ne sont pas reportées. Le jeu repasse en brouillon.}}",
+      "listLabel": "Documents à rédiger de nouveau",
+      "notSent": "Cette action n’envoie rien.",
+      "confirm": "Réémettre les documents",
+      "done": "{count, plural, one {# document rédigé de nouveau} other {# documents rédigés de nouveau}}",
+      "newDraft": "Nouveau brouillon : à finaliser avant la fusion",
+      "nothing": "Rien n’est obsolète dans ce jeu",
+      "itemFailed": "{item} n’a pas été rédigé de nouveau : {reason}",
+      "stale": "Ce jeu a changé depuis que vous l’avez ouvert. Rechargez pour voir la dernière version.",
+      "unchanged": "Rien n’a changé dans ces documents depuis leur émission, il n’y a donc rien à rédiger de nouveau"
     }
   },
   "courier": {

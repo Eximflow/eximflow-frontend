@@ -340,8 +340,7 @@
       "unknown": "このファイルは読み取れませんでした"
     },
     "review": {
-      "empty": "確認するものはまだありません。",
-      "reading": "読み取りが終わると確認が開きます。",
+      "reading": "ファイルの読み取りが終わるたびに、新しいレコードがここに表示されます。",
       "line": "{kind} 確認待ち{count}件",
       "kind": {
         "party": "取引先",
@@ -349,7 +348,150 @@
         "company_registration": "登録番号",
         "company_bank_account": "銀行口座",
         "numbering_series": "採番"
-      }
+      },
+      "filter": {
+        "label": "絞り込み",
+        "status": "ステータス",
+        "errors": "エラーあり",
+        "duplicates": "重複の可能性"
+      },
+      "status": {
+        "proposed": "確認待ち",
+        "all": "すべて",
+        "created": "作成済み",
+        "linked": "リンク済み",
+        "rejected": "却下済み"
+      },
+      "kindsLabel": "レコードの種類",
+      "listLabel": "提案されたレコード",
+      "untitled": "名称なしのレコード",
+      "seen": "{count, plural, other {#件のファイルに出現}}",
+      "source": {
+        "tally": "Tallyのエクスポートから",
+        "rules": "書類のテキストから読み取り"
+      },
+      "errorsCount": "{count, plural, other {エラー#件}}",
+      "warningsCount": "{count, plural, other {警告#件}}",
+      "duplicate": "重複の可能性",
+      "alreadyHave": "EximFlowに登録済み: {label}",
+      "openRecord": "レコードを開く",
+      "emptyDone": "確認するものはもうありません",
+      "emptyReading": "まだ提案はありません。ファイルを読み取り中です",
+      "emptyFiltered": "この条件に一致するレコードはありません",
+      "loading": "提案されたレコードを読み込み中",
+      "action": {
+        "review": "確認",
+        "accept": "承認",
+        "reject": "却下",
+        "linkExisting": "既存にリンク",
+        "addNew": "新規として追加",
+        "save": "変更を保存",
+        "saved": "変更を保存しました"
+      },
+      "named": {
+        "review": "{name}を確認",
+        "accept": "{name}を承認",
+        "reject": "{name}を却下",
+        "link": "{name}を既存のレコードにリンク",
+        "addNew": "{name}を新規として追加",
+        "select": "{name}を選択"
+      },
+      "saveFirst": "先に変更を保存してください",
+      "edited": "編集済み",
+      "issue": {
+        "from_document_terms": "書類の条件から推定",
+        "sku_generated": "提案: SKUが見つからなかったため、自動で作成しました",
+        "hs_not_in_home_schedule": "このHSコードはお住まいの国の関税率表にありません",
+        "registration_invalid": "この登録番号は正しくないようです",
+        "registration_valid_to_required": "有効期限の日付を追加してください",
+        "required": "この項目は必須です"
+      },
+      "sheet": {
+        "details": "詳細",
+        "evidence": "情報の出どころ",
+        "noEvidence": "このレコードには引用が保存されていません。",
+        "evidencePage": "{file} · {page}ページ",
+        "openFile": "ファイルを開く",
+        "fixes": "承認する前に修正してください",
+        "masked": "お使いのロールでは非表示です"
+      },
+      "needs": {
+        "company_bank_account": "銀行口座の承認には経理の権限が必要です",
+        "company_registration": "登録番号の承認には設定の権限が必要です",
+        "numbering_series": "採番の承認には設定の権限が必要です"
+      },
+      "bulk": {
+        "label": "一括操作",
+        "selected": "{count, plural, other {#件を選択中}}",
+        "accept": "選択分を承認",
+        "reject": "選択分を却下",
+        "selectAll": "このページをすべて選択",
+        "clear": "選択を解除",
+        "limit": "一度に最大200件まで",
+        "summaryAccept": "作成{created}件 · リンク{linked}件 · 要修正{failed}件",
+        "summaryReject": "却下{rejected}件 · 要修正{failed}件"
+      },
+      "errors": {
+        "proposal_decided": "このレコードはすでに他の人が決定しました",
+        "onboarding_import_closed": "この取り込みは完了しています",
+        "field_unknown": "この項目はここでは設定できません",
+        "value_too_long": "2,000文字以内にしてください",
+        "proposal_invalid": "{count, plural, other {承認する前に#項目を修正してください}}",
+        "changed": "他の人が変更しました。再読み込みしてください",
+        "reload": "再読み込み",
+        "duplicate_not_found": "既存のレコードはもう利用できません。これを新規として追加するか、却下してください。"
+      },
+      "fields": {
+        "legal_name": "正式名称",
+        "display_name": "表示名",
+        "roles": "ロール",
+        "country": "国",
+        "tax_id": "税番号",
+        "email": "メール",
+        "website": "ウェブサイト",
+        "phone": "電話",
+        "whatsapp": "WhatsApp",
+        "contact_name": "担当者",
+        "address_line1": "住所1行目",
+        "address_line2": "住所2行目",
+        "city": "市区町村",
+        "region": "都道府県・地域",
+        "postal_code": "郵便番号",
+        "default_currency": "既定の通貨",
+        "payment_terms_days": "支払条件(日数)",
+        "default_incoterm": "既定のインコタームズ",
+        "default_incoterm_place": "インコタームズの場所",
+        "notes": "メモ",
+        "sku": "SKUコード",
+        "name": "名称",
+        "description": "説明",
+        "hs_code": "HSコード",
+        "unit": "単位",
+        "origin_country": "原産国",
+        "default_packing": "既定の梱包",
+        "net_weight_per_unit": "単位あたり正味重量",
+        "weight_unit": "重量の単位",
+        "type_code": "登録の種類",
+        "number": "番号",
+        "issuer": "発行元",
+        "valid_to": "有効期限",
+        "label": "口座ラベル",
+        "currency": "通貨",
+        "account_holder": "口座名義",
+        "bank_name": "銀行名",
+        "bank_address": "銀行の住所",
+        "account_number": "口座番号",
+        "iban": "IBAN",
+        "swift_bic": "SWIFT/BICコード",
+        "routing_code": "ルーティングコード",
+        "routing_type": "ルーティングコードの種類",
+        "ad_code": "ADコード",
+        "key": "採番",
+        "template": "番号の形式",
+        "reset": "リセット",
+        "next_value": "次の番号"
+      },
+      "alreadyHaveShort": "EximFlowに登録済み"
     }
   }
 }
