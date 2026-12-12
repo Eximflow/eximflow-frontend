@@ -165,11 +165,11 @@ describe("set reissue (DOC-10, #247)", () => {
     await waitFor(() => expect(document.activeElement).toBe(reload));
   });
 
-  it("ac1_items_show_out_of_date: the dialog counts only items the backend will redraft (final and current)", async () => {
+  it("ac1_items_show_out_of_date: the dialog counts the items the backend flags (it flags only issued, current ones)", async () => {
     const real = documentsApi.documentSet.bind(documentsApi);
     vi.spyOn(documentsApi, "documentSet").mockImplementation(async (...a) => {
       const s = await real(...a);
-      s.items[1].final = false; // flagged but not issued: skipped by the backend
+      Object.assign(s.items[1], { final: false, out_of_date: false, changed_fields: [] }); // not issued: the backend does not flag it (BE #1045)
       return s;
     });
     await open();
