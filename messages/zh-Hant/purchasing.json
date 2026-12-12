@@ -409,7 +409,8 @@
     "reverseHint": "其批次將離開庫存。如其中任何批次已被預留或使用，則無法撤銷。",
     "reason": "原因",
     "reverseConfirm": "撤銷收貨",
-    "reversed": "已撤銷 {ref}"
+    "reversed": "已撤銷 {ref}",
+    "reversedBy": "{date} 已撤銷 · {reason}"
   },
   "grn": {
     "title": "收貨",
@@ -436,7 +437,11 @@
     "nothingIncluded": "請至少選取一行來收貨。",
     "post": "{count, plural, other {過賬收貨（# 行）}}",
     "posted": "已過賬 {ref}",
-    "postedHint": "批次正等待品質控制。"
+    "postedHint": "批次正等待品質控制。",
+    "bin": "貨位或區域",
+    "lotAssigned": "批次編號會在過賬時分配。",
+    "intro": "接受的數量會成為庫存批次；拒收的數量不會入庫。",
+    "postedLots": "{count, plural, other {# 個批次已入庫。}}"
   },
   "grnList": {
     "title": "收貨記錄",
@@ -448,7 +453,9 @@
     "lots": "批次",
     "status": "狀態",
     "emptyTitle": "尚未收到任何貨品",
-    "emptyBody": "按已發出的採購訂單收貨；已接受數量會成為批次。"
+    "emptyBody": "按已發出的採購訂單收貨；已接受數量會成為批次。",
+    "place": "存放地點",
+    "searchRef": "搜尋收貨編號或送貨參考編號"
   },
   "stock": {
     "title": "庫存",

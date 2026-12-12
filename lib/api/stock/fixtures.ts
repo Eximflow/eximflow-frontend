@@ -10,7 +10,7 @@ import { SUPPLIERS } from "@/lib/api/products/parties";
 import { poId, SALES_ORDERS, SHIPMENTS } from "@/lib/api/purchasing/fixtures";
 import { cmp, max, sub, toPlain } from "@/lib/api/products/decimal";
 import { expiryState } from "./logic";
-import type { CoaResult, GoodsReceipt, Inspection, LotAllocation, LotDetail, LotMovement, LotStatus, QcStatus, Warehouse } from "./types";
+import type { CoaResult, GoodsReceiptDetail, Inspection, LotAllocation, LotDetail, LotMovement, LotStatus, QcStatus, Warehouse } from "./types";
 
 export const ST = { warehouse: 0x61, receipt: 0x62, receiptLine: 0x63, lot: 0x64, movement: 0x65, allocation: 0x66, inspection: 0x67 } as const;
 export const lotId = (n: number) => fixtureId(ST.lot, n);
@@ -30,7 +30,7 @@ export function warehouseFixtures(): Warehouse[] {
 // 6 pumps, 7 dyes, 8 cardamom, 9 flanges, 10 towels, 11 acetic, 12 flanges (archived).
 const poLine = (n: number) => fixtureId(0x42, n);
 
-export function receiptFixtures(): GoodsReceipt[] {
+export function receiptFixtures(): GoodsReceiptDetail[] {
   const [, kerala, coimbatore] = SUPPLIERS;
   return [
     {
@@ -40,14 +40,20 @@ export function receiptFixtures(): GoodsReceipt[] {
       purchase_order_ref: "PO-26-0037",
       supplier_id: kerala.id,
       supplier_name: kerala.name,
-      warehouse_id: whId(2),
-      warehouse_name: "Kochi spice store",
+      destination: "warehouse",
+      location_id: whId(2),
+      location_label: null,
+      container_id: null,
+      container_number: null,
+      delivery_reference: null,
+      reversed_at: null,
+      reversed_by: null,
       received_on: dayFromNow(-62),
       status: "posted",
       reversal_reason: null,
       notes: "20 kg rejected: moisture above 12% in four cartons.",
       lines: [
-        { id: fixtureId(ST.receiptLine, 1), purchase_order_line_id: poLine(8), product_id: pid(5), sku: "SPC-CRD-8MM", product_name: "Green cardamom 8 mm bold", unit: "KGM", received_qty: "2000", accepted_qty: "1980", rejected_qty: "20", rejection_reason: "Moisture above 12%", lot_id: lotId(3), lot_no: "CRD-2611-A", batch_no: "KSG/26/114", mfg_date: dayFromNow(-75), expiry_date: dayFromNow(290) },
+        { id: fixtureId(ST.receiptLine, 1), line_no: 1, purchase_order_line_id: poLine(8), product_id: pid(5), product_sku: "SPC-CRD-8MM", product_name: "Green cardamom 8 mm bold", unit: "KGM", received_qty: "2000", accepted_qty: "1980", rejected_qty: "20", rejection_reason: "Moisture above 12%", lot_id: lotId(3), lot_ref: "CRD-2611-A", po_unit: "KGM", po_received_qty: "2000", po_accepted_qty: "1980", po_rejected_qty: "20" },
       ],
       version: 1,
       created_at: fromNow(-62 * DAY),
@@ -60,14 +66,20 @@ export function receiptFixtures(): GoodsReceipt[] {
       purchase_order_ref: "PO-26-0033",
       supplier_id: coimbatore.id,
       supplier_name: coimbatore.name,
-      warehouse_id: whId(1),
-      warehouse_name: "Bhiwandi warehouse",
+      destination: "warehouse",
+      location_id: whId(1),
+      location_label: null,
+      container_id: null,
+      container_number: null,
+      delivery_reference: null,
+      reversed_at: null,
+      reversed_by: null,
       received_on: dayFromNow(-1),
       status: "posted",
       reversal_reason: null,
       notes: "Part delivery: white only.",
       lines: [
-        { id: fixtureId(ST.receiptLine, 2), purchase_order_line_id: poLine(4), product_id: pid(7), sku: "TEX-CPW-58", product_name: "Cotton poplin, dyed, 58\"", unit: "MTR", received_qty: "5000", accepted_qty: "4900", rejected_qty: "100", rejection_reason: "Shade variation on two rolls", lot_id: lotId(6), lot_no: "CPW-W-2612", batch_no: "CWM-D-8812", mfg_date: dayFromNow(-9), expiry_date: null },
+        { id: fixtureId(ST.receiptLine, 2), line_no: 1, purchase_order_line_id: poLine(4), product_id: pid(7), product_sku: "TEX-CPW-58", product_name: "Cotton poplin, dyed, 58\"", unit: "MTR", received_qty: "5000", accepted_qty: "4900", rejected_qty: "100", rejection_reason: "Shade variation on two rolls", lot_id: lotId(6), lot_ref: "CPW-W-2612", po_unit: "MTR", po_received_qty: "5000", po_accepted_qty: "4900", po_rejected_qty: "100" },
       ],
       version: 1,
       created_at: fromNow(-1 * DAY),

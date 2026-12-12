@@ -1,12 +1,12 @@
 "use client";
 
 /** TanStack Query hooks for goods receipts, stock, lots, allocations and inspections. Lot and stock reads are the real API. */
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingKeys } from "@/lib/api/purchasing";
 import { stockApi, stockKeys } from "./index";
-import type { AllocationCreate, GoodsReceipt, GoodsReceiptCreate, Inspection, InspectionCreate, Lot, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
+import type { AllocationCreate, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
 
 const PO_DETAILS = ["orders", "get_purchase_order"] as const;
 
@@ -27,26 +27,54 @@ export function useGoodsReceipt(id: string | null | undefined) {
   return useQuery({ queryKey: stockKeys.receipt(id ?? ""), queryFn: ({ signal }) => stockApi().receipt(id!, signal), enabled: !!id });
 }
 
+/** The receipts' details (lines and lots), one request each: a PO has few receipts. Details are in `ids` order; undefined while loading. */
+export function useGoodsReceiptDetails(ids: readonly string[]) {
+  const results = useQueries({
+    queries: ids.map((id) => ({ queryKey: stockKeys.receipt(id), queryFn: ({ signal }: { signal: AbortSignal }) => stockApi().receipt(id, signal) })),
+  });
+  return {
+    details: results.map((r) => r.data as GoodsReceiptDetail | undefined),
+    isLoading: results.some((r) => r.isLoading),
+    error: results.find((r) => r.error)?.error ?? null,
+    /** Fetch again the details that failed. */
+    retry: () => void Promise.all(results.filter((r) => r.error).map((r) => r.refetch())),
+  };
+}
+
 /** GRN-01. */
 export function useCreateGoodsReceipt() {
-  return useOptimisticMutation<GoodsReceipt, GoodsReceiptCreate>({
+  return useOptimisticMutation<GoodsReceiptDetail, GoodsReceiptCreate>({
     mutationFn: (body, idempotencyKey) => stockApi().createReceipt(body, { idempotencyKey }),
     invalidate: (body) => [stockKeys.all, purchasingKeys.detail(body.purchase_order_id), PO_DETAILS],
   });
 }
 
 export function useUpdateGoodsReceipt(id: string) {
-  return useOptimisticMutation<GoodsReceipt, { body: { notes?: string | null; received_on?: string }; version: number }>({
+  return useOptimisticMutation<GoodsReceiptDetail, { body: GoodsReceiptUpdate; version: number }>({
     mutationFn: ({ body, version }) => stockApi().updateReceipt(id, body, version),
-    optimistic: ({ body }) => [{ key: stockKeys.receipt(id), apply: (old) => ({ ...(old as GoodsReceipt), ...body }) }],
+    optimistic: ({ body }) => [{ key: stockKeys.receipt(id), apply: (old) => ({ ...(old as GoodsReceiptDetail), ...body }) }],
     invalidate: () => [stockKeys.all],
   });
 }
 
 export function useReverseGoodsReceipt(id: string) {
-  return useOptimisticMutation<GoodsReceipt, { reason: string; version: number }>({
+  const client = useQueryClient();
+  return useOptimisticMutation<GoodsReceiptDetail, { reason: string; version: number }>({
     mutationFn: ({ reason, version }) => stockApi().reverseReceipt(id, reason, version),
-    optimistic: ({ reason }) => [{ key: stockKeys.receipt(id), apply: (old) => ({ ...(old as GoodsReceipt), status: "reversed", reversal_reason: reason }) }],
+    // The detail and every cached receipts list (a list row is what the PO-02 tab and GRN-01 show) read "reversed" at once.
+    optimistic: ({ reason }) => {
+      const patch = { status: "reversed" as const, reversal_reason: reason, reversed_at: new Date().toISOString() };
+      return [
+        { key: stockKeys.receipt(id), apply: (old) => ({ ...(old as GoodsReceiptDetail), ...patch }) },
+        ...client.getQueryCache().findAll({ queryKey: ["stock", "receipts"] }).map((q) => ({
+          key: q.queryKey,
+          apply: (old: unknown) => {
+            const data = old as { pages: Page<GoodsReceipt>[]; pageParams: unknown[] };
+            return { ...data, pages: data.pages.map((p) => ({ ...p, items: p.items.map((r) => (r.id === id ? { ...r, ...patch } : r)) })) };
+          },
+        })),
+      ];
+    },
     invalidate: () => [stockKeys.all, PO_DETAILS],
   });
 }
