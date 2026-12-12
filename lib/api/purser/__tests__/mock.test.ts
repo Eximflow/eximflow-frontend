@@ -98,7 +98,7 @@ describe("asking", () => {
 
   it("drafts into Approvals and never sends", async () => {
     const c = await purserApi.create({});
-    const answer = await purserApi.ask(c.id, "Remind Al Noor about EXP-0421");
+    const answer = await purserApi.ask(c.id, "Remind Demo Noor about EXP-0421");
     expect(answer.approval_ids).toHaveLength(1);
     expect(draftsOf(answer)[0]).toMatchObject({ kind: "message", opens: "approval", approvalId: answer.approval_ids[0] });
     expect(answer.content).toMatch(/waiting in Approvals/);
@@ -110,13 +110,13 @@ describe("asking", () => {
     const answer = await purserApi.ask(c.id, "Which invoices are overdue?");
     expect(toToolCalls(answer.tool_calls)[0]).toMatchObject({ name: "get_receivables", status: "denied" });
     expect(answer.citations).toEqual([]);
-    const draft = await purserApi.ask(c.id, "Draft an update for Al Noor");
+    const draft = await purserApi.ask(c.id, "Draft an update for Demo Noor");
     expect(draft.approval_ids).toEqual([]);
   });
 
   it("takes no further step after reading outside content", async () => {
     const c = await purserApi.create({});
-    const answer = await purserApi.ask(c.id, "Draft a reply to the latest email from Al Noor");
+    const answer = await purserApi.ask(c.id, "Draft a reply to the latest email from Demo Noor");
     const calls = toToolCalls(answer.tool_calls);
     expect(calls.map((x) => [x.name, x.status])).toEqual([
       ["search_messages", "ok"],
@@ -128,7 +128,7 @@ describe("asking", () => {
 
   it("limits tools to a skill's allow-list", async () => {
     const c = await purserApi.create({ skill: "Owner brief" });
-    const answer = await purserApi.ask(c.id, "Remind Al Noor about EXP-0421");
+    const answer = await purserApi.ask(c.id, "Remind Demo Noor about EXP-0421");
     expect(toToolCalls(answer.tool_calls).find((x) => x.name === "draft_message")?.status).toBe("denied");
   });
 

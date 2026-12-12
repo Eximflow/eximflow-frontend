@@ -189,10 +189,10 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["xero", "Xero product name"],
   ["zoho", "Zoho product name"],
   ["packform", "PackForm product name"],
-  ["meridian", "synthetic demo company name, Meridian"],
+  ["meridian", "synthetic demo company name, Demo"],
   ["arjun", "synthetic demo person name"],
-  ["rhein", "synthetic demo customer name, Rhein Chemie"],
-  ["chemie", "synthetic demo customer name, Rhein Chemie"],
+  ["rhein", "synthetic demo customer name, Demo Chemie"],
+  ["chemie", "synthetic demo customer name, Demo Chemie"],
   ["citi", "Citibank N.A. bank name"],
   ["nhava", "Nhava Sheva port name"],
   ["sheva", "Nhava Sheva port name"],
@@ -289,7 +289,7 @@ const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
   ["escape", { reason: "keyboard key name", keys: new Set([
     "patterns.viewsUi.board.pickedUpKeys",
   ]) }],
-  ["exports", { reason: "synthetic demo company name, Meridian Exports", keys: new Set([
+  ["exports", { reason: "synthetic demo company name, Demo Exports", keys: new Set([
     "auth.signIn.demoHint",
   ]) }],
   ["fail", { reason: "example token *fail* in the catalogue note", keys: new Set([

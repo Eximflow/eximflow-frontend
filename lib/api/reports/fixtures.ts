@@ -4,7 +4,7 @@
  * invoices, realisation follows the same declarations, margins use the same shipments' costs.
  *
  * Buyers are worldwide (Germany, UAE, Brazil, Kenya, Vietnam, USA, UK, Japan, Morocco, Singapore, South Africa,
- * Peru, Estonia, Switzerland…); the seller is the demo workspace (Meridian Exports, India pack). Everything is
+ * Peru, Estonia, Switzerland…); the seller is the demo workspace (Demo Exports, India pack). Everything is
  * generated from fixed tables with index arithmetic, so totals are stable, and dates are relative to the moment
  * the dataset is built (`buildDataset(now)`), so deadlines and ageing stay live.
  */
@@ -40,10 +40,10 @@ const SALES = [P.demo_sales.userId, P.demo_owner.userId, P.demo_admin.userId];
 export const PEOPLE: Record<string, string> = Object.fromEntries(Object.values(P).map((p) => [p.userId, p.name]));
 
 const BUYER_ROWS: [string, string, string, number, number][] = [
-  ["Rhein Chemie Handel GmbH", "DE", "EUR", 60, 4],
-  ["Al Noor Trading LLC", "AE", "USD", 45, 22],
+  ["Demo Chemie Handel GmbH", "DE", "EUR", 60, 4],
+  ["Demo Noor Trading LLC", "AE", "USD", 45, 22],
   ["Pacífico Alimentos Ltda", "BR", "USD", 90, 35],
-  ["Savanna Fresh Produce Ltd", "KE", "USD", 30, 61],
+  ["Demo Fresh Produce Ltd", "KE", "USD", 30, 61],
   ["Saigon Spice Import JSC", "VN", "USD", 60, 12],
   ["Lakeshore Foods Inc.", "US", "USD", 30, 0],
   ["Northbridge Textiles Ltd", "GB", "GBP", 60, 9],
@@ -149,7 +149,7 @@ export const PORTS: Record<string, string> = {
 
 const POD_BY_COUNTRY: Record<string, string> = { DE: "DEHAM", AE: "AEJEA", BR: "BRSSZ", KE: "KEMBA", VN: "VNSGN", US: "USNYC", GB: "GBFXT", JP: "JPUKB", MA: "MACAS", SG: "SGSIN", ZA: "ZADUR", PE: "PECLL", EE: "EETLL", CH: "CHBSL" };
 const POLS = ["INNSA", "INMUN", "INMAA"];
-export const CARRIERS = ["Oceanic Line", "Blue Meridian Shipping", "Harbourline Express", "Cascade Container Co."];
+export const CARRIERS = ["Oceanic Line", "Blue Demo Shipping", "Demo Harbour Express", "Cascade Container Co."];
 export const FORWARDERS = ["Swiftway Logistics", "Portside Freight", "Anchor Cargo Services"];
 const BANKS = ["Banco Litoral do Brasil", "Gulf Commerce Bank", "Rhein-Main Handelsbank", "Coastal Bank of Kenya", "Pacific Rim Bank", "Andes Banco Comercial"];
 

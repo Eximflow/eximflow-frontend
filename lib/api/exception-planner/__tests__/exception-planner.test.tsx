@@ -58,7 +58,7 @@ afterEach(() => {
 const input: PlanInput = {
   kind: "rolled_container",
   ref: "EXP-0421",
-  buyerName: "Al Noor Trading LLC",
+  buyerName: "Demo Noor Trading LLC",
   carrier: "Oceanic Line",
   plannedEtd: "2026-12-03T00:00:00Z",
   plannedEta: "2026-12-08T00:00:00Z",

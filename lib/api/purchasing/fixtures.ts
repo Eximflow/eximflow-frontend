@@ -14,10 +14,10 @@ export const poId = (n: number) => fixtureId(PO.order, n);
 /** Sales orders and shipments the purchasing and stock fixtures point at (owned by the sales and shipments modules). */
 export const SALES_ORDERS = [
   { id: fixtureId(PO.salesOrder, 1), ref: "SO-26-0061", buyer: "Bluewater Industrial Supply Inc" },
-  { id: fixtureId(PO.salesOrder, 2), ref: "SO-26-0055", buyer: "Al Noor Foodstuff Trading LLC" },
+  { id: fixtureId(PO.salesOrder, 2), ref: "SO-26-0055", buyer: "Demo Noor Foodstuff Trading LLC" },
   { id: fixtureId(PO.salesOrder, 3), ref: "SO-26-0068", buyer: "Savanna Home Supplies Ltd" },
   { id: fixtureId(PO.salesOrder, 4), ref: "SO-26-0070", buyer: "Mekong Ceramics JSC" },
-  { id: fixtureId(PO.salesOrder, 5), ref: "SO-26-0064", buyer: "Al Noor Foodstuff Trading LLC" },
+  { id: fixtureId(PO.salesOrder, 5), ref: "SO-26-0064", buyer: "Demo Noor Foodstuff Trading LLC" },
 ];
 
 export const SHIPMENTS = [

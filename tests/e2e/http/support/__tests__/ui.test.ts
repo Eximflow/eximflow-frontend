@@ -7,7 +7,7 @@ vi.mock("@playwright/test", () => ({
 }));
 
 describe("signIn: only subjects the app accepts", () => {
-  it("Meridian people sign in as demo_<person>", () => {
+  it("Demo people sign in as demo_<person>", () => {
     expect(signInSubject("meridian", "owner")).toBe("demo_owner");
     expect(signInSubject("meridian", "finance")).toBe("demo_finance");
   });

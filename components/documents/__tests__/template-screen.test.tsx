@@ -60,7 +60,7 @@ describe("buyer variants list on the template screen", () => {
 });
 
 describe("a designed template (#333): saved by its layout, its source is the server's", () => {
-  const designed = async () => (await documentsApi.templates("CI")).items.find((x) => x.name === "Meridian invoice")!;
+  const designed = async () => (await documentsApi.templates("CI")).items.find((x) => x.name === "Demo invoice")!;
   const open = async () => {
     setCurrentDemo("demo_owner");
     const t = await designed();
@@ -75,7 +75,7 @@ describe("a designed template (#333): saved by its layout, its source is the ser
   it("AC1: the template picker says which templates are designed", async () => {
     await open();
     fireEvent.click(await screen.findByRole("combobox", { name: /Template/ }));
-    const option = (await screen.findAllByRole("option")).find((o) => /Meridian invoice/.test(o.textContent ?? ""))!;
+    const option = (await screen.findAllByRole("option")).find((o) => /Demo invoice/.test(o.textContent ?? ""))!;
     expect(option.textContent).toMatch(/Designed/);
     const plain = (await screen.findAllByRole("option")).find((o) => /Invoice with bank details/.test(o.textContent ?? ""))!;
     expect(plain.textContent).not.toMatch(/Designed/);
@@ -84,11 +84,11 @@ describe("a designed template (#333): saved by its layout, its source is the ser
   it("saving only the name sends neither the source nor the layout, so the layout stays", async () => {
     const t = await open();
     const update = vi.spyOn(documentsApi, "updateTemplate");
-    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Meridian invoice 2" } });
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Demo invoice 2" } });
     fireEvent.click(save());
     await waitFor(() => expect(update).toHaveBeenCalledTimes(1));
     expect(Object.keys(update.mock.calls[0][1]).sort()).toEqual(["description", "is_active", "is_default", "letterhead_lines", "name"]);
-    await screen.findByText(/Saved Meridian invoice 2/);
+    await screen.findByText(/Saved Demo invoice 2/);
     expect((await documentsApi.template(t.id)).layout).not.toBeNull();
   });
 
@@ -102,7 +102,7 @@ describe("a designed template (#333): saved by its layout, its source is the ser
     expect(body).not.toHaveProperty("source");
     expect(body.layout).toMatchObject({ version: 1 });
     expect(body.layout!.blocks.find((b) => b.kind === "footer")!.options).toEqual({ text: "New footer line" });
-    await screen.findByText(/Saved Meridian invoice/);
+    await screen.findByText(/Saved Demo invoice/);
     const stored = await documentsApi.template(t.id);
     expect(stored.source).toContain("New footer line");
     expect(stored.layout).not.toBeNull();
@@ -124,7 +124,7 @@ describe("a designed template (#333): saved by its layout, its source is the ser
     const body = update.mock.calls[0][1];
     expect(body.source).toContain("by hand");
     expect(body).not.toHaveProperty("layout");
-    await screen.findByText(/Saved Meridian invoice/);
+    await screen.findByText(/Saved Demo invoice/);
     expect(await documentsApi.template(t.id)).toMatchObject({ layout: null, source_generated: false });
   });
 

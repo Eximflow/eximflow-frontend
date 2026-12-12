@@ -8,7 +8,7 @@ import { createStore, mergeObject } from "./store";
 
 export interface Recent {
   href: string;
-  /** Literal title, e.g. "EXP-0418 · Rhein Chemie Handel GmbH" or a nav label key (`nav.shipments`). */
+  /** Literal title, e.g. "EXP-0418 · Demo Chemie Handel GmbH" or a nav label key (`nav.shipments`). */
   label: string;
   /** i18n key when the label is a nav entry. */
   labelKey?: string;

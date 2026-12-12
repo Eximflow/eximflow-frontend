@@ -12,7 +12,7 @@ async function fails(p: Promise<unknown>): Promise<ApiError> {
   throw new Error("expected a failure");
 }
 
-const NEW = { label: "Standard Chartered (KES)", bank_name: "Standard Chartered Kenya", account_holder: "Meridian Exports Ltd", country: "KE", currency: "KES", account_number: "0102 0300 4567 00", swift_bic: "SCBLKENXXXX" };
+const NEW = { label: "Standard Chartered (KES)", bank_name: "Standard Chartered Kenya", account_holder: "Demo Exports Ltd", country: "KE", currency: "KES", account_number: "0102 0300 4567 00", swift_bic: "SCBLKENXXXX" };
 
 beforeEach(() => resetSetupMocks());
 afterEach(() => setApiMode(null));

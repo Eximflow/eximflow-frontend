@@ -25,7 +25,7 @@ async function draftFromText(page: Page, open: () => Promise<void>) {
   await noHorizontalScroll(page);
   await source.getByRole("radio", { name: "Pasted text" }).click();
   await expect(source.getByRole("button", { name: "Draft", exact: true })).toBeDisabled();
-  await source.getByLabel("Text to draft from").fill("Harborline Imports Inc.\nLong Beach, CA 90802\nEIN 84-2219031\ndana@harborline.example");
+  await source.getByLabel("Text to draft from").fill("Demo Harbor Imports Inc.\nLong Beach, CA 90802\nEIN 84-2219031\ndana@harborline.example");
   await source.getByRole("button", { name: "Draft", exact: true }).click();
   const review = page.getByRole("dialog", { name: "Draft with AI" }).filter({ has: page.getByRole("button", { name: /^Use \d+ fields?$/ }) });
   await expect(review).toBeVisible();
@@ -44,13 +44,13 @@ test.describe("party drawer", () => {
     await expect(review.getByText("Not stated")).toBeVisible();
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
     await expect(page.getByText(/fields? filled by AI/)).toBeVisible();
-    await expect(page.getByLabel(/Legal name/)).toHaveValue("Harborline Imports Inc.");
+    await expect(page.getByLabel(/Legal name/)).toHaveValue("Demo Harbor Imports Inc.");
     await expect(page.getByText(/Review the form, then save as usual/)).toBeVisible();
     // A toast that appears under the resting pointer pauses its timer (hover) and can cover the submit button: move away first.
     await page.mouse.move(2, 2);
     await expect(page.getByText(/Review the form, then save as usual/)).toBeHidden({ timeout: 15_000 });
     await page.getByRole("button", { name: "Add party" }).last().click();
-    await expect(page.getByText(/Added Harborline/)).toBeVisible();
+    await expect(page.getByText(/Added Demo Harbor/)).toBeVisible();
     await noHorizontalScroll(page);
   });
 });
@@ -61,7 +61,7 @@ test.describe("toast over a drawer (FE #221)", () => {
     await expect(page.locator("[data-screen=PTY-02]")).toBeVisible();
     const review = await draftFromText(page, () => page.getByRole("button", { name: "Fill from a document or email" }).click());
     await review.getByRole("button", { name: /^Use \d+ fields?$/ }).click();
-    const toast = page.getByRole("status").filter({ hasText: /Added Harborline/ });
+    const toast = page.getByRole("status").filter({ hasText: /Added Demo Harbor/ });
     // Rest the pointer where the toast will appear (bottom end), over the drawer's action bar.
     const first = page.getByRole("button", { name: "Add party" }).last();
     await first.hover();

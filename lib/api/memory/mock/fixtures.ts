@@ -34,26 +34,26 @@ const prov = (kind: string, ref: string, summary: string, hoursAgo: number): Pro
 export const MEMORY_SEEDS: Seed[] = [
   {
     scope: "party", scopeId: P.alNoor.id, label: P.alNoor.name, kind: "preference",
-    text: "Al Noor Foodstuff Trading wants a Sortex cleaning report with every cumin shipment.",
+    text: "Demo Noor Foodstuff Trading wants a Sortex cleaning report with every cumin shipment.",
     structured: { field: "required_document", value: "SORTEX_REPORT", product: "cumin" }, status: "proposed", source: "learning", confidence: "0.8800",
     provenance: [prov("approval_edit", "EXP-0418", "Added the Sortex report to three correction requests", 30), prov("message", "WA 14 Nov", "Buyer asked for it on WhatsApp", 400)],
     ageHours: 5, needsReview: true,
   },
   {
     scope: "party", scopeId: P.alNoor.id, label: P.alNoor.name, kind: "fact",
-    text: "Al Noor Foodstuff Trading pays by LC at sight through Emirates-based banks.",
+    text: "Demo Noor Foodstuff Trading pays by LC at sight through Emirates-based banks.",
     structured: { field: "payment_terms", value: "LC_AT_SIGHT" }, status: "confirmed", source: "learning", confidence: "0.9400",
     provenance: [prov("record", "SO-26-0112", "Five sales orders on LC at sight", 900)], ageHours: 900, decidedBy: DEMO_IDENTITIES.demo_owner.userId, note: "Checked with the team",
   },
   {
     scope: "party", scopeId: P.rhein.id, label: P.rhein.name, kind: "preference",
-    text: "Rhein Chemie Handel wants documents in German as well as English.",
+    text: "Demo Chemie Handel wants documents in German as well as English.",
     structured: { field: "document_language", value: ["de", "en"] }, status: "proposed", source: "learning", confidence: "0.7600",
     provenance: [prov("approval_edit", "EXP-0409", "You added a German copy to two invoices", 70)], ageHours: 20, needsReview: true,
   },
   {
     scope: "party", scopeId: P.rhein.id, label: P.rhein.name, kind: "preference",
-    text: "Rhein Chemie Handel wants English-only documents.",
+    text: "Demo Chemie Handel wants English-only documents.",
     structured: { field: "document_language", value: ["en"] }, status: "confirmed", source: "manual", confidence: "1.0000",
     provenance: [prov("person", "party note", "Typed on the party page", 2000)], ageHours: 2000, decidedBy: DEMO_IDENTITIES.demo_sales.userId,
   },

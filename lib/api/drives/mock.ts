@@ -79,9 +79,9 @@ const TREE: Record<string, Node> = {
   "f-customers": {
     id: "f-customers",
     name: "Customers",
-    folders: [{ id: "f-meridian", name: "Meridian Foods" }],
+    folders: [{ id: "f-meridian", name: "Demo Foods" }],
     files: [
-      file("file-po", "Meridian_PO_4471.pdf", 182_400, "application/pdf"),
+      file("file-po", "Demo_PO_4471.pdf", 182_400, "application/pdf"),
       file("file-pl", "Packing_list_EXP-0418.xlsx", 64_000, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", -5),
       file("file-coa", "COA_batch_2611.pdf", 220_100, "application/pdf", -9),
       file("file-bl", "BL_draft_MUM2611.pdf", 310_000, "application/pdf", -1),
@@ -91,7 +91,7 @@ const TREE: Record<string, Node> = {
       file("file-virus", "Supplier_quote_infected.pdf", 90_000, "application/pdf", -20),
     ],
   },
-  "f-meridian": { id: "f-meridian", name: "Meridian Foods", folders: [], files: [file("file-inv", "Invoice_scan.pdf", 150_000, "application/pdf", -6)] },
+  "f-meridian": { id: "f-meridian", name: "Demo Foods", folders: [], files: [file("file-inv", "Invoice_scan.pdf", 150_000, "application/pdf", -6)] },
   "f-archive": { id: "f-archive", name: "Archive", folders: [], files: [] },
 };
 

@@ -37,35 +37,35 @@ test.describe("Platform console credits (OPS-03, OPS-04)", () => {
     // open queue: table on desktop, cards on a phone
     const items = phone(page) ? page.getByRole("list", { name: "Credit requests", exact: true }).getByRole("listitem") : page.getByRole("table", { name: "Credit requests", exact: true }).getByRole("row");
     await expect(items).toHaveCount(phone(page) ? 2 : 3);
-    await expect(screen).toContainText("Meridian Exports Synthetic");
+    await expect(screen).toContainText("Demo Exports Synthetic");
     await expect(screen).toContainText("Importing last year's invoices this week");
     await expect(screen).toContainText("0 then / 0 now");
     await noHorizontalScroll(page);
     await noSeriousA11y(page);
 
     // grant 1,500 (the default) with a note
-    await page.getByRole("button", { name: "Grant credits to Meridian Exports Synthetic", exact: true }).filter({ visible: true }).click();
+    await page.getByRole("button", { name: "Grant credits to Demo Exports Synthetic", exact: true }).filter({ visible: true }).click();
     const grant = page.getByRole("dialog");
     await expect(grant.getByRole("textbox", { name: "Amount", exact: true })).toHaveValue("1500");
     await grant.getByRole("textbox", { name: "Note Optional", exact: true }).fill("Welcome");
     await grant.getByRole("button", { name: "Grant", exact: true }).click();
-    await expect(page.getByText("1,500 credits added to Meridian Exports Synthetic.", { exact: true })).toBeVisible();
+    await expect(page.getByText("1,500 credits added to Demo Exports Synthetic.", { exact: true })).toBeVisible();
 
     // decline needs a note
-    await page.getByRole("button", { name: "Decline the request from Nordhafen Handel Synthetic", exact: true }).filter({ visible: true }).click();
+    await page.getByRole("button", { name: "Decline the request from Demo Handel Synthetic", exact: true }).filter({ visible: true }).click();
     const decline = page.getByRole("dialog");
     await decline.getByRole("button", { name: "Decline", exact: true }).click();
     await expect(decline.getByText("Enter a note.", { exact: true })).toBeVisible();
     await decline.getByRole("textbox", { name: "Note", exact: true }).fill("Use the monthly credits first");
     await decline.getByRole("button", { name: "Decline", exact: true }).click();
-    await expect(page.getByText("Request CR-0193D4B7 from Nordhafen Handel Synthetic declined.", { exact: true })).toBeVisible();
+    await expect(page.getByText("Request CR-0193D4B7 from Demo Handel Synthetic declined.", { exact: true })).toBeVisible();
     await expect(page.getByText("No requests waiting.", { exact: true })).toBeVisible();
 
     // they moved tabs
     await page.getByRole("tab", { name: /^Granted/ }).click();
-    await expect(page.locator('[data-screen="OPS-03"] [data-request]').filter({ visible: true }).filter({ hasText: "Meridian Exports Synthetic" })).toHaveCount(2);
+    await expect(page.locator('[data-screen="OPS-03"] [data-request]').filter({ visible: true }).filter({ hasText: "Demo Exports Synthetic" })).toHaveCount(2);
     await page.getByRole("tab", { name: /^Declined/ }).click();
-    await expect(page.locator('[data-screen="OPS-03"] [data-request]').filter({ visible: true }).filter({ hasText: "Nordhafen Handel Synthetic" })).toHaveCount(2);
+    await expect(page.locator('[data-screen="OPS-03"] [data-request]').filter({ visible: true }).filter({ hasText: "Demo Handel Synthetic" })).toHaveCount(2);
     await noHorizontalScroll(page);
     await noSeriousA11y(page);
   });
@@ -73,7 +73,7 @@ test.describe("Platform console credits (OPS-03, OPS-04)", () => {
   test("an operator adds and deducts a workspace's credits", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/ops/workspaces/${MERIDIAN}/credits`);
-    await expect(page.getByRole("heading", { level: 1, name: "Meridian Exports Synthetic", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Exports Synthetic", exact: true })).toBeVisible();
     await expect(page.getByTestId("ops-credits-balance")).toHaveText("0");
     await expect(page.getByTestId("ops-credits-summary")).toContainText("Used up");
     await noHorizontalScroll(page);
@@ -85,7 +85,7 @@ test.describe("Platform console credits (OPS-03, OPS-04)", () => {
     await dialog.getByRole("textbox", { name: "Amount", exact: true }).fill("50");
     await dialog.getByRole("textbox", { name: "Reason", exact: true }).fill("Goodwill");
     await dialog.getByRole("button", { name: "Add credits", exact: true }).click();
-    await expect(page.getByText("50 credits added to Meridian Exports Synthetic.", { exact: true })).toBeVisible();
+    await expect(page.getByText("50 credits added to Demo Exports Synthetic.", { exact: true })).toBeVisible();
     await expect(page.getByTestId("ops-credits-balance")).toHaveText("50");
     await expect(page.locator('[data-screen="OPS-04"] [data-entry]').filter({ visible: true }).filter({ hasText: "Goodwill" })).toHaveCount(1);
 
@@ -98,7 +98,7 @@ test.describe("Platform console credits (OPS-03, OPS-04)", () => {
     await expect(dialog.getByRole("alert")).toContainText("That would take the balance below 0.");
     await dialog.getByRole("textbox", { name: "Amount", exact: true }).fill("20");
     await dialog.getByRole("button", { name: "Deduct credits", exact: true }).click();
-    await expect(page.getByText("20 credits deducted from Meridian Exports Synthetic.", { exact: true })).toBeVisible();
+    await expect(page.getByText("20 credits deducted from Demo Exports Synthetic.", { exact: true })).toBeVisible();
     await expect(page.getByTestId("ops-credits-balance")).toHaveText("30");
     await noHorizontalScroll(page);
   });

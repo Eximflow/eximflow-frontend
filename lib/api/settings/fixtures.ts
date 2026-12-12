@@ -74,14 +74,14 @@ export const COUNTRY_PACKS: CountryPack[] = [
 export const CURRENCIES = ["USD", "EUR", "INR", "AED", "GBP"];
 
 export function meFixture(): Me {
-  return { id: "usr_priya", name: "Priya Kapoor", initials: "PK", email: "priya@meridian.example", role: "owner" };
+  return { id: "usr_priya", name: "Priya Kapoor", initials: "PK", email: "priya@demo-exports.example", role: "owner" };
 }
 
 export function tenantFixture(): Tenant {
   return {
     id: "ten_demo_meridian",
-    legal_name: "Meridian Exports Pvt Ltd",
-    trading_name: "Meridian Exports",
+    legal_name: "Demo Exports Pvt Ltd",
+    trading_name: "Demo Exports",
     country: "IN",
     tax_ids: { iec: "AABCM1234F", gstin: "27AABCM1234F1Z5", pan: "AABCM1234F", ad_code: "6390005" },
     address: "Guindy, Chennai 600032",
@@ -95,11 +95,11 @@ export function tenantFixture(): Tenant {
 
 export function usersFixture(): TeamUser[] {
   return [
-    { id: "usr_priya", initials: "PK", name: "Priya Kapoor", email: "priya@meridian.example", role: "owner", status: "active" },
-    { id: "usr_arjun", initials: "AR", name: "Arjun Rao", email: "arjun@meridian.example", role: "ops", status: "active" },
-    { id: "usr_neha", initials: "NS", name: "Neha Shah", email: "neha@meridian.example", role: "docs", status: "active" },
-    { id: "usr_vikram", initials: "VM", name: "Vikram Mehta", email: "vikram@meridian.example", role: "finance", status: "active" },
-    { id: "usr_rohan", initials: "RG", name: "Rohan Gupta", email: "rohan@meridian.example", role: "viewer", status: "active" },
+    { id: "usr_priya", initials: "PK", name: "Priya Kapoor", email: "priya@demo-exports.example", role: "owner", status: "active" },
+    { id: "usr_arjun", initials: "AR", name: "Arjun Rao", email: "arjun@demo-exports.example", role: "ops", status: "active" },
+    { id: "usr_neha", initials: "NS", name: "Neha Shah", email: "neha@demo-exports.example", role: "docs", status: "active" },
+    { id: "usr_vikram", initials: "VM", name: "Vikram Mehta", email: "vikram@demo-exports.example", role: "finance", status: "active" },
+    { id: "usr_rohan", initials: "RG", name: "Rohan Gupta", email: "rohan@demo-exports.example", role: "viewer", status: "active" },
   ];
 }
 

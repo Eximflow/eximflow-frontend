@@ -1,5 +1,5 @@
 /**
- * Synthetic letters of credit for the demo workspace (Meridian Exports, India pack), issued by fictional banks for
+ * Synthetic letters of credit for the demo workspace (Demo Exports, India pack), issued by fictional banks for
  * buyers in the UAE, Japan, Korea, the Netherlands, Germany, Brazil, Australia and Vietnam. Most arrive as pasted
  * MT700 text and are parsed exactly like the server does, so the clauses, flags and soft clauses are real
  * output of the parser. Dates are relative to today.
@@ -124,7 +124,7 @@ export function lcSeeds(): LcSeed[] {
           expiryDays: 35,
           expiryPlace: "INDIA",
           issuingBank: "GPBKAEADXXX\nGULF PEARL BANK PJSC\nDUBAI, UNITED ARAB EMIRATES",
-          applicant: "AL NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
+          applicant: "DEMO NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
           amount: "180000,00",
           currency: "USD",
           tolerance: "05/05",
@@ -252,7 +252,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: 20,
         expiryPlace: "NETHERLANDS",
         issuingBank: "RHHBNL2AXXX\nRIJNHAVEN HANDELSBANK N.V.\nROTTERDAM, NETHERLANDS",
-        applicant: "VELDHUIS PHARMA B.V.\nWESTERKADE 21\n3016 CM ROTTERDAM, NETHERLANDS",
+        applicant: "DEMO PHARMA B.V.\nWESTERKADE 21\n3016 CM ROTTERDAM, NETHERLANDS",
         amount: "193400,00",
         currency: "EUR",
         tolerance: "10/00",
@@ -291,7 +291,7 @@ export function lcSeeds(): LcSeed[] {
         tolerance_plus_pct: "0",
         tolerance_minus_pct: "0",
         issuing_bank: "RHEINLAND HANDELSBANK AG\nDÜSSELDORF, GERMANY",
-        applicant: "RHEIN CHEMIE HANDELS GMBH\nHAFENSTRASSE 40\n47119 DUISBURG, GERMANY",
+        applicant: "DEMO CHEMIE HANDELS GMBH\nHAFENSTRASSE 40\n47119 DUISBURG, GERMANY",
         beneficiary: BENEFICIARY,
         available_with_by: "RHEINLAND HANDELSBANK AG BY PAYMENT",
         draft_terms: "AT SIGHT",
@@ -353,7 +353,7 @@ export function lcSeeds(): LcSeed[] {
         expiryDays: -45,
         expiryPlace: "INDIA",
         issuingBank: "GPBKAEADXXX\nGULF PEARL BANK PJSC\nDUBAI, UNITED ARAB EMIRATES",
-        applicant: "AL NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
+        applicant: "DEMO NOOR FOODSTUFF TRADING LLC\nP.O. BOX 41877, AL RAS, DEIRA\nDUBAI, UAE",
         amount: "94800,00",
         currency: "USD",
         availableWith: "ANY BANK IN INDIA\nBY NEGOTIATION",

@@ -139,6 +139,6 @@ describe("accounting mock rules", () => {
   it("callOp in mock mode reaches the same handlers", async () => {
     setApiMode("mock");
     const s = await callOp("get_accounting_status", { path: { provider: "xero" } });
-    expect(s.external_org_name).toBe("Meridian Exports Ltd");
+    expect(s.external_org_name).toBe("Demo Exports Ltd");
   });
 });

@@ -132,7 +132,7 @@ const SI_IN_DE: ShippingInstructionsData = {
   hs: ["1515.30", "2916.19", "2917.13", "1516.20"],
   containers: CTRS_IN_DE,
   totalPackages: "212 PACKAGES (TWO HUNDRED TWELVE ONLY) ON 53 PALLETS",
-  specialInstructions: ["Show 14 days free detention at destination on the BL.", "Do not show freight amount on the BL.", "Send draft BL to docs@meridian-exports.example for approval before release."],
+  specialInstructions: ["Show 14 days free detention at destination on the BL.", "Do not show freight amount on the BL.", "Send draft BL to docs@demo-exports.example for approval before release."],
   declarations: [],
   signatory: signer("Kavita Shah", "Logistics Executive", "Ahmedabad", day(-3)),
 };
@@ -299,7 +299,7 @@ const INS_IN_AE: InsuranceDeclarationData = {
   insurer: { name: "Saffron General Insurance Co. Ltd — Marine Cargo", address: { lines: ["Ellisbridge"], city: "Ahmedabad", postcode: "380006", country: "IN" } },
   policyNumber: "MOP/2026/GJ/004418",
   declarationNumber: "D-0118",
-  insured: "Meridian Exports Pvt Ltd and/or Al Noor Industrial Supplies LLC",
+  insured: "Demo Exports Pvt Ltd and/or Demo Noor Industrial Supplies LLC",
   subject: "Castor oil derivatives — 80 drums and 260 bags",
   packages: "1 × 20' container MRKU 662041-8",
   transport: { mode: "sea", pol: MUNDRA, pod: { name: "Jebel Ali", code: "AEJEA", country: "AE" }, vessel: "Maersk Salalah", voyage: "247E", etd: day(3), blNumber: "MAEU244118270", finalDestination: "Dubai warehouse", carrier: "Maersk" },

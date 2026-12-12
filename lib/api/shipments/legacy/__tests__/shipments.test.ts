@@ -82,7 +82,7 @@ describe("logic", () => {
     expect(risk.map((g) => [g.key, g.count])).toEqual([["blocking", 3], ["watch", 6], ["on_track", 29]]);
     const cust = groupShipments(rows, "customer");
     expect(cust.reduce((n, g) => n + g.count, 0)).toBe(38);
-    expect(cust.find((g) => g.key === "Rhein Chemie Handel GmbH")!.count).toBe(2);
+    expect(cust.find((g) => g.key === "Demo Chemie Handel GmbH")!.count).toBe(2);
   });
 
   it("sums money exactly", () => {

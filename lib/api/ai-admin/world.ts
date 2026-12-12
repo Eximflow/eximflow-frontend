@@ -1,7 +1,7 @@
 /**
  * The synthetic records the AI assist domains (Purser, voice notes, exception planner, regulatory watch, external
  * systems) cite, so a citation chip, a voice-note task and a recovery plan all point at the same shipment.
- * Global from day one: the demo company is Meridian Exports (India pack), its buyers and partners are worldwide.
+ * Global from day one: the demo company is Demo Exports (India pack), its buyers and partners are worldwide.
  * Every name here is invented.
  */
 import { fixtureUuid } from "./ids";
@@ -30,7 +30,7 @@ export interface WorldShipment {
 
 export const PARTIES: WorldParty[] = [
   { id: fixtureUuid("b0", 1), name: "Rheinfeld Chemie GmbH", country: "DE", role: "buyer", domain: "rheinfeld-chemie.example" },
-  { id: fixtureUuid("b0", 2), name: "Al Noor Trading LLC", country: "AE", role: "buyer", domain: "alnoor-trading.example" },
+  { id: fixtureUuid("b0", 2), name: "Demo Noor Trading LLC", country: "AE", role: "buyer", domain: "alnoor-trading.example" },
   { id: fixtureUuid("b0", 3), name: "Sertão Alimentos Ltda", country: "BR", role: "buyer", domain: "sertao-alimentos.example" },
   { id: fixtureUuid("b0", 4), name: "Savannah Fresh Ltd", country: "KE", role: "buyer", domain: "savannahfresh.example" },
   { id: fixtureUuid("b0", 5), name: "Mekong Spice Co.", country: "VN", role: "buyer", domain: "mekongspice.example" },
@@ -45,7 +45,7 @@ export const PARTIES: WorldParty[] = [
 
 export const SHIPMENTS: WorldShipment[] = [
   { id: fixtureUuid("5a", 418), ref: "EXP-0418", buyerId: PARTIES[0].id, pol: "INNSA", pod: "DEHAM", carrier: "Oceanic Line", vessel: "Oceanic Aurora", etdDays: 2, transitDays: 24, status: "booked" },
-  { id: fixtureUuid("5a", 421), ref: "EXP-0421", buyerId: PARTIES[1].id, pol: "INMUN", pod: "AEJEA", carrier: "Oceanic Line", vessel: "Gulf Meridian", etdDays: 1, transitDays: 5, status: "booked" },
+  { id: fixtureUuid("5a", 421), ref: "EXP-0421", buyerId: PARTIES[1].id, pol: "INMUN", pod: "AEJEA", carrier: "Oceanic Line", vessel: "Gulf Demo", etdDays: 1, transitDays: 5, status: "booked" },
   { id: fixtureUuid("5a", 425), ref: "EXP-0425", buyerId: PARTIES[2].id, pol: "INNSA", pod: "BRSSZ", carrier: "Oceanic Line", vessel: "Atlantic Crest", etdDays: 4, transitDays: 32, status: "booked" },
   { id: fixtureUuid("5a", 397), ref: "EXP-0397", buyerId: PARTIES[3].id, pol: "INMAA", pod: "KEMBA", carrier: "Oceanic Line", vessel: "Indian Pearl", etdDays: -6, transitDays: 14, status: "in_transit" },
   { id: fixtureUuid("5a", 409), ref: "EXP-0409", buyerId: PARTIES[4].id, pol: "INMAA", pod: "VNSGN", carrier: "Oceanic Line", vessel: "Lotus Star", etdDays: -3, transitDays: 11, status: "in_transit" },
@@ -70,7 +70,7 @@ export const DOCUMENTS = [
 ];
 
 export const THREADS = [
-  { id: fixtureUuid("7e", 1), label: "Email from Al Noor Trading · 1 Dec" },
+  { id: fixtureUuid("7e", 1), label: "Email from Demo Noor Trading · 1 Dec" },
   { id: fixtureUuid("7e", 2), label: "WhatsApp from Kestrel Freight · 2 Dec" },
 ];
 

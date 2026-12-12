@@ -75,7 +75,7 @@ describe("tally logic", () => {
   });
   it("lists companies from every bridge without case duplicates, and keeps typed names", async () => {
     const s = await m.status();
-    expect(companyOptions(s)).toEqual(["Meridian Exports Pvt Ltd (2026-27)", "Meridian Exports Pvt Ltd (2025-26)", "Meridian Exports (old)"]);
+    expect(companyOptions(s)).toEqual(["Demo Exports Pvt Ltd (2026-27)", "Demo Exports Pvt Ltd (2025-26)", "Demo Exports (old)"]);
     expect(needsAttentionCount(s.counts)).toBe(3);
     expect(masterOptions([{ name: "Sales" }], "Export Sales")).toEqual(["Export Sales", "Sales"]);
   });

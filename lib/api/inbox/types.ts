@@ -108,6 +108,6 @@ export interface LinkTargetOption {
   id: string;
   /** "EXP-0418", "SO-26-0231" */
   label: string;
-  /** "Rhein Chemie Handel GmbH · INNSA → DEHAM" */
+  /** "Demo Chemie Handel GmbH · INNSA → DEHAM" */
   line: string;
 }

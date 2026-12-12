@@ -270,13 +270,13 @@ export function useSendProforma() {
 export type CompanyBankAccount = OpResult<"list_bank_accounts">["items"][number];
 
 /**
- * Synthetic company accounts for the demo (Meridian Exports). Registered here only if the settings domain
+ * Synthetic company accounts for the demo (Demo Exports). Registered here only if the settings domain
  * (SET-04, which owns bank accounts) hasn't registered its own.
  */
 if (!hasMockOp("list_bank_accounts"))
   defineMockOp("list_bank_accounts", ({ query }) => {
     const at = new Date(Date.now() - 200 * 86_400_000).toISOString();
-    const base = { country: "IN", archived_at: null, created_at: at, updated_at: at, version: 1, masked: false, iban: null, routing_type: "IFSC", ad_code: "6390005", account_holder: "Meridian Exports Pvt Ltd", bank_name: "Konkan Commercial Bank Ltd", bank_address: "Fort branch, Mumbai 400001, India", swift_bic: "KNKBINBBXXX" };
+    const base = { country: "IN", archived_at: null, created_at: at, updated_at: at, version: 1, masked: false, iban: null, routing_type: "IFSC", ad_code: "6390005", account_holder: "Demo Exports Pvt Ltd", bank_name: "Konkan Commercial Bank Ltd", bank_address: "Fort branch, Mumbai 400001, India", swift_bic: "KNKBINBBXXX" };
     const all = [
       { ...base, id: "ba-usd", label: "USD export receipts", currency: "USD", kind: "eefc", account_number: "001205009876", account_last4: "9876", routing_code: "KNKB0000012", intermediary_bank: "Atlantic Clearing Bank, New York", intermediary_swift: "ATCBUS33XXX", is_default: true },
       { ...base, id: "ba-eur", label: "EUR export receipts", currency: "EUR", kind: "eefc", account_number: "001205011342", account_last4: "1342", routing_code: "KNKB0000012", intermediary_bank: "Rhein Clearing Bank AG, Frankfurt", intermediary_swift: "RHCBDEFFXXX", is_default: false },

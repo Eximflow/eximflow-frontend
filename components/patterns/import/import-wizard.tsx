@@ -71,7 +71,7 @@ interface FixRow extends GridRow {
 /** The sample file the demo offers (synthetic; also a realistic test of synonyms, AI suggestions and errors). */
 async function sampleFile(): Promise<File> {
   const text = `Company,Nation,UST-IdNr,Kontakt E-Mail,Phone,City,Currency,Zahlungsziel,Notes
-Rhein Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,
+Demo Chemie GmbH,DE,DE123456789,orders@rhein.example,+49 40 1234567,Hamburg,EUR,30,
 Gulf Polymers LLC,AE,100234567800003,buy@gulfpoly.example,+971 4 555 0101,Dubai,AED,45,
 Química São Paulo Ltda,Brasil,12.345.678/0001-95,compras@qsp.example,+55 11 4004 1234,São Paulo,BRL,60,
 Nairobi Agro Supplies,KE,P051234567X,procure@nas.example,0722 123 456,Nairobi,USD,thirty,

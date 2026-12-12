@@ -64,7 +64,7 @@ describe("proceeds caution alert", () => {
     // Title and message as the backend writes them: capital F, `%d %b %Y`, every owed currency joined with " and ", amount = the first.
     const limit = new Date(`${BILL.due_on}T00:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
     expect(BILL.title).toBe(`Proceeds of shipping bill 4410560: Further exports only against full advance payment or an irrevocable letter of credit from ${limit}`);
-    expect(BILL.message).toBe("Veldhuis Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised");
+    expect(BILL.message).toBe("Demo Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised");
     expect(BILL.amount).toEqual({ amount: "8000.0000", currency: "USD" });
     expect(BILL.severity_label).toBe("Needs attention"); // ALERT_SEVERITY_LABELS
     expect(cautionRiskAlerts().find((a) => a.severity === "critical")!.severity_label).toBe("Act now");

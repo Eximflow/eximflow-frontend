@@ -3,7 +3,7 @@ import { act, audit, checkIfMatch, diffOf, invalidField, mockHome, mockTable, no
 import type { NumberingApi } from "./api";
 import { DEFAULT_SERIES, periodLabel, previewNext, templateError, type NumberingSeries } from "./logic";
 
-/** Meridian's series mid-year: some customised, counters well along. */
+/** Demo's series mid-year: some customised, counters well along. */
 function fixtures(): NumberingSeries[] {
   const today = new Date();
   const fy = periodLabel("fiscal_year", today, 4);

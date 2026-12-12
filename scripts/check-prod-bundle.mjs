@@ -11,11 +11,11 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const MARKERS = [
-  "Pennine Engineering Supplies",
-  "Oceanic Meridian Container Line",
-  "Rhein Chemie Handels",
-  "Comercial Paulista de Especiarias",
-  "Savannah Auto Parts",
+  "Demo Engineering Supplies",
+  "Oceanic Demo Container Line",
+  "Demo Chemie Handels",
+  "Demo Comercial de Especiarias",
+  "Demo Auto Parts",
   "defineMockOp(",
 ];
 

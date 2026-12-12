@@ -24,7 +24,7 @@ function page1(): Op[] {
   const o: Op[] = [];
   o.push(text(54, 64, "COMMERCIAL INVOICE", 18, true));
   o.push(text(54, 84, "Invoice no. INV-26-0091     Date 28 Nov 2026", 10));
-  o.push(text(400, 64, "Meridian Exports Pvt Ltd", 11, true));
+  o.push(text(400, 64, "Demo Exports Pvt Ltd", 11, true));
   o.push(text(400, 80, "Plot 14, Sector 5, Navi Mumbai", 9));
   o.push(text(400, 93, "Maharashtra 400703, India", 9));
   o.push(rule(54, 110, 558));

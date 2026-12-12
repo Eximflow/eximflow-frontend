@@ -37,11 +37,11 @@ const owner = () => api(WS, "owner");
 const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 
 async function seeded() {
-  const parties = await sales().get("/parties", { query: { q: "Al Noor" } });
-  const party = ("items" in parties ? parties.items : []).find((p) => (p.display_name || p.legal_name).includes("Al Noor"));
+  const parties = await sales().get("/parties", { query: { q: "Demo Noor" } });
+  const party = ("items" in parties ? parties.items : []).find((p) => (p.display_name || p.legal_name).includes("Demo Noor"));
   const products = await sales().get("/products", { query: { q: "TEX-CY-30" } });
   const product = ("items" in products ? products.items : []).find((p) => p.sku === "TEX-CY-30");
-  if (!party || !product) throw new Error("The demo seed has no Al Noor Foodstuff or TEX-CY-30");
+  if (!party || !product) throw new Error("The demo seed has no Demo Noor Foodstuff or TEX-CY-30");
   return { party, product };
 }
 
@@ -75,8 +75,8 @@ test("ac1 sales logs an enquiry and builds a quotation from a cost sheet", async
   await page.goto("/sales/enquiries?new=1");
   const dialog = page.getByRole("dialog", { name: "New enquiry" });
   await expect(dialog).toBeVisible();
-  await dialog.getByRole("combobox", { name: "Buyer" }).fill("Al Noor");
-  await page.getByRole("option", { name: /Al Noor Foodstuff/ }).first().click();
+  await dialog.getByRole("combobox", { name: "Buyer" }).fill("Demo Noor");
+  await page.getByRole("option", { name: /Demo Noor Foodstuff/ }).first().click();
   await dialog.getByRole("combobox", { name: "Line 1 product" }).fill("TEX-CY-30");
   await page.getByRole("option", { name: /TEX-CY-30/ }).first().click();
   await dialog.getByRole("textbox", { name: "Quantity" }).first().fill("1000");

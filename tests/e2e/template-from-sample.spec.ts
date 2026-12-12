@@ -27,7 +27,7 @@ test("upload a sample, review what could not be mapped, add one field, save, tur
   await expect(dialog).toBeVisible();
   if (narrow(page)) await noHorizontalScroll(page);
   await dialog.locator('input[type="file"]').setInputFiles({ name: "alnoor-invoice.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4 sample") });
-  await dialog.getByLabel("Name (optional)", { exact: true }).fill("Al Noor Trading invoice format");
+  await dialog.getByLabel("Name (optional)", { exact: true }).fill("Demo Noor Trading invoice format");
   await dialog.getByRole("button", { name: "Create template", exact: true }).click();
 
   // The designer opens on the drafted template, switched off, with the values to map.
@@ -55,9 +55,9 @@ test("upload a sample, review what could not be mapped, add one field, save, tur
   await expect(page.getByRole("button", { name: "Turn on", exact: true })).toBeDisabled();
   await expect(page.getByText("Save your changes first")).toBeVisible();
   await page.getByRole("button", { name: /^Save( layout)?$/ }).filter({ visible: true }).first().click();
-  await expect(page.getByText("Saved Al Noor Trading invoice format")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Saved Demo Noor Trading invoice format")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Turn on", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "Turn on", exact: true }).click();
-  await expect(page.getByText("Al Noor Trading invoice format is on")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Demo Noor Trading invoice format is on")).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("Drafted from your sample · Off")).toHaveCount(0);
 });

@@ -55,7 +55,7 @@ describe("Commission tab on the party record", () => {
     expect(row).toHaveTextContent("When the buyer pays");
     expect(row).toHaveTextContent("Active");
     const key = screen.getByText("Dubai key account").closest("li")!;
-    expect(key).toHaveTextContent("Al Noor Trading LLC");
+    expect(key).toHaveTextContent("Demo Noor Trading LLC");
     expect(key).toHaveTextContent("3% of invoice value");
     expect(key).toHaveTextContent("When the invoice is final");
     expect(screen.getByText("Per-order retainer").closest("li")).toHaveTextContent("Suspended");

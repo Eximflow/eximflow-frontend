@@ -1,5 +1,5 @@
 /**
- * Synthetic autonomy data for the demo workspace (Meridian Exports, trading worldwide): policies with their
+ * Synthetic autonomy data for the demo workspace (Demo Exports, trading worldwide): policies with their
  * earned-autonomy stats, gate evidence, shadow-mode accuracy and disagreement samples. Times are relative to now.
  */
 import { DAY, HOUR, MIN, dayFromNow, fromNow } from "@/lib/api/core/mock";
@@ -241,7 +241,7 @@ const SAMPLE_SEEDS: SampleSeed[] = [
   { job: "follow_ups", hoursAgo: 22, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Remind Saigon Cargo Partners about the delivery order", channel: "email", route: "ask" }, verdict: "false_positive" },
   { job: "follow_ups", hoursAgo: 1, subject: "shipment", action_type: "send_reminder", recipient_class: "regular_forwarder", output: { automation: "follow_ups", summary: "Ask Hamburg Süd Agency to confirm the reefer plug-in", channel: "email", route: "ask" } },
   { job: "document_reading", hoursAgo: 2, subject: "document", output: { document_type: "commercial_invoice", fields: [{ key: "invoice_number", value: "CI-0418", status: "auto_accepted" }, { key: "hs_code", value: "0904.21", status: "needs_review" }] }, verdict: "miss", critical: true, scores: { invoice_number: 1, total_amount: 1, hs_code: 0 } },
-  { job: "document_reading", hoursAgo: 8, subject: "document", output: { document_type: "bill_of_lading", fields: [{ key: "consignee", value: "Rhein Chemie Handel GmbH", status: "auto_accepted" }] }, verdict: "match", scores: { consignee: 1, vessel: 1, port_of_loading: 1 } },
+  { job: "document_reading", hoursAgo: 8, subject: "document", output: { document_type: "bill_of_lading", fields: [{ key: "consignee", value: "Demo Chemie Handel GmbH", status: "auto_accepted" }] }, verdict: "match", scores: { consignee: 1, vessel: 1, port_of_loading: 1 } },
   { job: "document_reading", hoursAgo: 12, subject: "document", output: { document_type: "packing_list", fields: [{ key: "gross_weight", value: "18400 kg", status: "needs_review" }] }, verdict: "partial", scores: { gross_weight: 0.5, packages: 1 } },
   { job: "intake_linking", hoursAgo: 4, subject: "conversation", output: { decision: "link", target_type: "shipment", score: 0.93 }, verdict: "match", scores: { target: 1 } },
   { job: "intake_linking", hoursAgo: 19, subject: "conversation", output: { decision: "link", target_type: "shipment", score: 0.61 }, verdict: "miss", scores: { target: 0 } },

@@ -48,7 +48,7 @@ const HINTS: Record<string, string> = {
   trade_lanes: "install the document rules for your trade lanes",
 };
 
-/** Meridian finished onboarding a while ago: quotes sent and a document issued, no shipment opened yet in this demo. */
+/** Demo finished onboarding a while ago: quotes sent and a document issued, no shipment opened yet in this demo. */
 function seed(): Stored {
   return { marks: new Map(), dismissed: false, firsts: { first_quote: true, first_shipment: false, first_document: true } };
 }

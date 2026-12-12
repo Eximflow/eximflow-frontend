@@ -63,7 +63,7 @@ const fields: FilterField<R>[] = [
   { id: "owner", label: "Owner", type: "user", value: (r) => r.owner },
   { id: "name", label: "Name", type: "text", value: (r) => r.name },
 ];
-const row: R = { id: "1", status: "booked", value: { amount: "48250.00", currency: "USD" }, due: "2026-12-10", owner: "usr_a", name: "Rhein Chemie GmbH" };
+const row: R = { id: "1", status: "booked", value: { amount: "48250.00", currency: "USD" }, due: "2026-12-10", owner: "usr_a", name: "Demo Chemie GmbH" };
 
 describe("filters", () => {
   it("round-trips clauses through the URL, with awkward values", () => {

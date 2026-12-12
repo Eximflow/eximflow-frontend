@@ -1,4 +1,4 @@
-/** Synthetic accounting fixtures (Meridian Exports, the demo workspace), typed as the schema shapes. */
+/** Synthetic accounting fixtures (Demo Exports, the demo workspace), typed as the schema shapes. */
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
 import type { AccountingMappings, AccountingOptions, AccountingProvider, AccountingSyncItem } from "./logic";
@@ -12,13 +12,13 @@ export interface ConnectionFixture {
 /** Xero is the workspace's books; the other two are not connected. */
 export function connectionFixtures(): Record<AccountingProvider, ConnectionFixture> {
   return {
-    xero: { status: "connected", external_org_name: "Meridian Exports Ltd", connected_at: fromNow(-20 * DAY) },
+    xero: { status: "connected", external_org_name: "Demo Exports Ltd", connected_at: fromNow(-20 * DAY) },
     quickbooks: { status: "not_connected", external_org_name: null, connected_at: null },
     zoho_books: { status: "not_connected", external_org_name: null, connected_at: null },
   };
 }
 
-const ORG: Record<AccountingProvider, string> = { xero: "Meridian Exports Ltd", quickbooks: "Meridian Exports Inc (sandbox)", zoho_books: "Meridian Exports Pvt Ltd" };
+const ORG: Record<AccountingProvider, string> = { xero: "Demo Exports Ltd", quickbooks: "Demo Exports Inc (sandbox)", zoho_books: "Demo Exports Pvt Ltd" };
 export const orgNameFor = (p: AccountingProvider) => ORG[p];
 
 export function optionsFixture(p: AccountingProvider): AccountingOptions {

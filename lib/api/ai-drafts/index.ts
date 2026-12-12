@@ -74,7 +74,7 @@ registerDraftFixture("quotation", () => ({
 
 registerDraftFixture("party", () => ({
   fields: [
-    { path: "legal_name", label: "Legal name", value: "Harborline Imports Inc.", confidence: 0.99, evidence: [ev("Email signature, 30 Nov", "Harborline Imports Inc. · Long Beach, CA", 1, undefined, "msg_harbor")] },
+    { path: "legal_name", label: "Legal name", value: "Demo Harbor Imports Inc.", confidence: 0.99, evidence: [ev("Email signature, 30 Nov", "Demo Harbor Imports Inc. · Long Beach, CA", 1, undefined, "msg_harbor")] },
     { path: "country", label: "Country", value: "US", display: "United States", confidence: 0.97, evidence: [ev("Email signature, 30 Nov", "Long Beach, CA 90802", 1, undefined, "msg_harbor")] },
     { path: "tax_id", label: "Tax ID (EIN)", value: "84-2219031", confidence: 0.86, evidence: [ev("Purchase order PDF", "EIN 84-2219031", 1, [0.08, 0.12, 0.34, 0.15], "doc_po_harbor")] },
     { path: "email", label: "Email", value: "dana@harborline.example", confidence: 0.99, evidence: [ev("Email header", "From: Dana Whitfield <dana@harborline.example>", 1, undefined, "msg_harbor")] },

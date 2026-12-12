@@ -22,10 +22,10 @@ const members = (): Member[] => {
   const me = demoPerson();
   return [
     { user_id: me.id, membership_id: "mem_1", full_name: me.name, email: me.email, role: me.role, status: "active", approval_limit_amount: null, approval_limit_currency: null },
-    { user_id: "usr_demo_arjun", membership_id: "mem_2", full_name: "Arjun Mehta", email: "arjun@meridian.example", role: "sales", status: "active", approval_limit_amount: "50000.00", approval_limit_currency: "USD" },
-    { user_id: "usr_demo_sofia", membership_id: "mem_3", full_name: "Sofia Lindqvist", email: "sofia@meridian.example", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-    { user_id: "usr_demo_kwame", membership_id: "mem_4", full_name: "Kwame Mensah", email: "kwame@meridian.example", role: "finance", status: "active", approval_limit_amount: "25000.00", approval_limit_currency: "USD" },
-    { user_id: "usr_demo_lucia", membership_id: "mem_5", full_name: "Lucía Fernández", email: "lucia@meridian.example", role: "purchasing", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+    { user_id: "usr_demo_arjun", membership_id: "mem_2", full_name: "Arjun Mehta", email: "arjun@demo-exports.example", role: "sales", status: "active", approval_limit_amount: "50000.00", approval_limit_currency: "USD" },
+    { user_id: "usr_demo_sofia", membership_id: "mem_3", full_name: "Sofia Lindqvist", email: "sofia@demo-exports.example", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+    { user_id: "usr_demo_kwame", membership_id: "mem_4", full_name: "Kwame Mensah", email: "kwame@demo-exports.example", role: "finance", status: "active", approval_limit_amount: "25000.00", approval_limit_currency: "USD" },
+    { user_id: "usr_demo_lucia", membership_id: "mem_5", full_name: "Lucía Fernández", email: "lucia@demo-exports.example", role: "purchasing", status: "active", approval_limit_amount: null, approval_limit_currency: null },
   ];
 };
 

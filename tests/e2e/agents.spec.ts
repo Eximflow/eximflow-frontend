@@ -9,7 +9,7 @@ const expect = baseExpect.configure({ timeout: 15_000 });
  * test starts from the fixtures.
  */
 
-const SO_0042 = "so000000-0000-4000-8000-000000000001"; // Al Noor Trading LLC (UAE): two agreements cover it
+const SO_0042 = "so000000-0000-4000-8000-000000000001"; // Demo Noor Trading LLC (UAE): two agreements cover it
 const SO_0038 = "so000000-0000-4000-8000-000000000002"; // Great Lakes Industrial Supply (US): none does
 
 function base(): string {

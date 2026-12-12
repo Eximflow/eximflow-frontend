@@ -12,7 +12,7 @@ export function day(days: number): string {
 // ---------------------------------------------------------------- issuers (one per pack)
 
 export const MERIDIAN: Issuer = {
-  name: "Meridian Exports Pvt Ltd",
+  name: "Demo Exports Pvt Ltd",
   monogram: "ME",
   pack: "IN",
   address: { lines: ["4th Floor, Sapphire Trade Centre", "Ashram Road"], city: "Ahmedabad", postcode: "380009", region: "Gujarat", country: "IN" },
@@ -21,8 +21,8 @@ export const MERIDIAN: Issuer = {
     { scheme: "GSTIN", value: "24AAMCM4821K1Z7" },
     { scheme: "PAN", value: "AAMCM4821K" },
   ],
-  contact: { phone: "+91 79 4890 2210", email: "exports@meridian-exports.example" },
-  website: "meridian-exports.example",
+  contact: { phone: "+91 79 4890 2210", email: "exports@demo-exports.example" },
+  website: "demo-exports.example",
 };
 
 export const HANSEATIC: Issuer = {
@@ -98,7 +98,7 @@ export const NORDHAFEN: PrintParty = {
 };
 
 export const AL_NOOR: PrintParty = {
-  name: "Al Noor Industrial Supplies LLC",
+  name: "Demo Noor Industrial Supplies LLC",
   address: { lines: ["Office 1406, Al Khaleej Tower", "Port Saeed, Deira"], city: "Dubai", country: "AE" },
   taxIds: [{ scheme: "TRN", value: "100318774200003" }],
   contact: { name: "Omar Haddad", phone: "+971 4 555 7730" },
@@ -185,7 +185,7 @@ export const GUJARAT_SUPPLIER: PrintParty = {
 };
 
 export const MERIDIAN_WAREHOUSE: PrintParty = {
-  name: "Meridian Exports Pvt Ltd — Mundra warehouse",
+  name: "Demo Exports Pvt Ltd — Mundra warehouse",
   address: { lines: ["Plot 7, SEZ Logistics Park", "Mundra Port Road"], city: "Mundra", postcode: "370421", region: "Gujarat", country: "IN" },
   contact: { name: "Stores desk", phone: "+91 2838 555 018" },
 };
@@ -199,7 +199,7 @@ export const NORDIC_TOOLS: PrintParty = {
 // ---------------------------------------------------------------- banks and service providers
 
 export const BANK_IN: BankDetails = {
-  beneficiary: "Meridian Exports Pvt Ltd",
+  beneficiary: "Demo Exports Pvt Ltd",
   bankName: "Western Harbour Bank Ltd",
   bankAddress: "Navrangpura Branch, Ahmedabad 380009, India",
   account: "50200018427713",

@@ -169,8 +169,8 @@ describe("drives mock", () => {
 
   it("ac3_import: a good file becomes a document with the chosen metadata, stored under the file_name sent", async () => {
     const c = await connected();
-    const r = await api().importFile({ connection_id: c.id, file_id: "file-po", file_name: "Meridian_PO_4471.pdf", document_type_code: "OTHER", doc_number: "4471" });
-    expect(r.document).toMatchObject({ original_filename: "Meridian_PO_4471.pdf", doc_number: "4471" });
+    const r = await api().importFile({ connection_id: c.id, file_id: "file-po", file_name: "Demo_PO_4471.pdf", document_type_code: "OTHER", doc_number: "4471" });
+    expect(r.document).toMatchObject({ original_filename: "Demo_PO_4471.pdf", doc_number: "4471" });
   });
 
   it("without file_name the backend stores document.<ext>, and the mock does the same", async () => {

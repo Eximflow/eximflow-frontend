@@ -28,8 +28,8 @@ describe("agrees (check operators)", () => {
     expect(agrees({ operator: "exact" }, "INV/1", "INV/1")).toBe(true);
     expect(agrees({ operator: "exact" }, "INV/1", "inv/1")).toBe(false);
     expect(agrees({ operator: "normalized_text" }, "TO THE ORDER OF\nNORDBANK AG", "To the order of Nordbank AG.")).toBe(true);
-    expect(agrees({ operator: "fuzzy_text" }, "Meridian Exports Private Limited", "Meridian Exports Limited Private")).toBe(true);
-    expect(agrees({ operator: "fuzzy_text" }, "Meridian Exports Private Limited", "Meridian Exports Pvt. Ltd.")).toBe(false);
+    expect(agrees({ operator: "fuzzy_text" }, "Demo Exports Private Limited", "Demo Exports Limited Private")).toBe(true);
+    expect(agrees({ operator: "fuzzy_text" }, "Demo Exports Private Limited", "Demo Exports Pvt. Ltd.")).toBe(false);
     expect(similarity("a b", "a b")).toBe(1);
   });
 
@@ -62,7 +62,7 @@ describe("evaluate", () => {
   const sources = [
     src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
     src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
-    src("BL_DRAFT", { "consignee.text": "Rhein Chemie Handel GmbH", "goods.gross_weight_kg": "18590" }, "doc-bl"),
+    src("BL_DRAFT", { "consignee.text": "Demo Chemie Handel GmbH", "goods.gross_weight_kg": "18590" }, "doc-bl"),
     src("CI", { "consignee.text": "to order of Nordbank", "goods.gross_weight_kg": "18900" }, "doc-ci"),
   ];
 
@@ -113,7 +113,7 @@ describe("matrix (DOC-09)", () => {
       [
         src("MASTER", { "consignee.text": "TO ORDER OF NORDBANK", "goods.gross_weight_kg": "18584", "transport.bl_number": "MAEU1" }),
         src("LC", { "consignee.text": "TO ORDER OF NORDBANK" }),
-        src("BL_DRAFT", { "consignee.text": "Rhein Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
+        src("BL_DRAFT", { "consignee.text": "Demo Chemie", "goods.gross_weight_kg": "18590", "transport.bl_number": null }, "doc-bl"),
       ],
       discrepancies,
       { id: "run-1", at: "2026-12-02T00:00:00Z" },
@@ -144,7 +144,7 @@ describe("matrix (DOC-09)", () => {
     for (const r of m.rows) expect(r.cells.map((c) => c.source)).toEqual(m.columns.map((c) => c.source));
     const [consignee, gross, bl] = m.rows;
     const bld = consignee.cells[4];
-    expect(bld).toMatchObject({ status: "mismatch", value: "Rhein Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
+    expect(bld).toMatchObject({ status: "mismatch", value: "Demo Chemie", evidence_ref: "doc-bl:consignee.text", severity: "blocking" });
     expect(bld.flags).toEqual([expect.objectContaining({ role: "subject", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
     expect(consignee.cells[5].flags).toEqual([expect.objectContaining({ role: "reference", rule_key: "consignee_lc", discrepancy_id: "d1", decision: "open" })]);
     expect(consignee.cells[5].status).toBe("ok");

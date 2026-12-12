@@ -99,7 +99,7 @@ function milestonesFor(s: WorldShipment): WorldMilestone[] {
     const place = ["ARRIVED", "DISCHARGED", "IMPORT_CLEARED", "DELIVERED"].includes(code) ? s.destination.name : s.origin.name;
     // Recorded two hours after the plan, but never later than a few minutes ago: an actual time is never in the future.
     const actual = Math.max(at, Math.min(at + 2 * 3_600_000, now - 5 * 60_000));
-    return { code, planned_at: new Date(at).toISOString(), actual_at: happened ? new Date(actual).toISOString() : null, location: place, recorded_by: happened ? "Meridian Exports" : null, note: null };
+    return { code, planned_at: new Date(at).toISOString(), actual_at: happened ? new Date(actual).toISOString() : null, location: place, recorded_by: happened ? "Demo Exports" : null, note: null };
   });
 }
 

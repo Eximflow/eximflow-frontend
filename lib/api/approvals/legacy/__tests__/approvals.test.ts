@@ -72,7 +72,7 @@ describe("approvals mock", () => {
       dismissed: [],
       confidence: 0.98,
       sender_name: "Priya",
-      company_name: "Meridian Exports",
+      company_name: "Demo Exports",
     };
     const a = createCorrectionRequestMock(input);
     const items = listApprovalsMock().items;

@@ -54,13 +54,13 @@ test.describe("PTY-01 parties list", () => {
     await search.fill("AAKCG4821Q");
     await expect(page).toHaveURL(/q=AAKCG4821Q/);
     await expect(page.getByText("Gujarat Dyestuff", { exact: true })).toBeVisible();
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Demo Chemie", { exact: true })).toHaveCount(0);
     await search.fill("");
     await page.getByRole("button", { name: "Suppliers", exact: true }).click();
     await expect(page).toHaveURL(/qf=suppliers/);
     await expect(page.getByText("Deccan Castings", { exact: true })).toBeVisible();
     await expect(page.getByText("Ningbo Packaging", { exact: true })).toBeVisible();
-    await expect(page.getByText("Al Noor Foodstuff", { exact: true })).toHaveCount(0);
+    await expect(page.getByText("Demo Noor Foodstuff", { exact: true })).toHaveCount(0);
     // Suppliers in India: the country filter comes from the URL like a saved view.
     await page.goto("/parties?qf=suppliers&f=country:in:IN");
     await expect(page.getByText("Gujarat Dyestuff", { exact: true })).toBeVisible();
@@ -79,14 +79,14 @@ test.describe("PTY-01 parties list", () => {
   test("phone shows cards without horizontal scroll", async ({ page }) => {
     test.skip(!isPhone(page), "phone layout");
     await page.goto("/parties");
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Demo Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("table")).toHaveCount(0);
     await noHorizontalScroll(page);
   });
 
   test("list is accessible", async ({ page }) => {
     await page.goto("/parties");
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Demo Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
     await axe(page);
   });
 });
@@ -94,14 +94,14 @@ test.describe("PTY-01 parties list", () => {
 test.describe("PTY-02 add party", () => {
   test("keyboard: C opens, duplicate warning, check digits, ⌘Enter adds and opens the record", async ({ page }) => {
     await page.goto("/parties");
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Demo Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
     await page.locator("body").click({ position: { x: 5, y: 300 } }).catch(() => undefined);
     await page.keyboard.press("c");
     const drawer = page.getByRole("dialog", { name: "Add party" });
     await expect(drawer).toBeVisible();
     await expect(page).toHaveURL(/new=1/);
 
-    await drawer.getByLabel("Legal name").fill("Rhein-Chemie Handels");
+    await drawer.getByLabel("Legal name").fill("Demo Chemie Handels");
     await drawer.getByRole("combobox", { name: "Country" }).click();
     await page.keyboard.type("Germany");
     await page.keyboard.press("Enter");
@@ -149,7 +149,7 @@ test.describe("PTY-03 party record", () => {
 
   test("record is accessible and fits the phone", async ({ page }) => {
     await openRecord(page, ID.rhein);
-    await expect(page.getByRole("heading", { level: 1, name: "Rhein Chemie" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Demo Chemie" })).toBeVisible();
     await expect(page.getByText("1 invoice is overdue")).toBeVisible();
     await noHorizontalScroll(page);
     await axe(page);
@@ -197,7 +197,7 @@ test.describe("PTY-03 party record", () => {
     await openRecord(page, ID.rhein);
     await page.getByRole("button", { name: "More actions" }).click();
     await page.getByRole("menuitem", { name: /Archive/ }).click();
-    await page.getByRole("button", { name: "Archive Rhein Chemie Handels GmbH" }).or(page.getByRole("button", { name: /^Archive DE/ })).first().click();
+    await page.getByRole("button", { name: "Archive Demo Chemie Handels GmbH" }).or(page.getByRole("button", { name: /^Archive DE/ })).first().click();
     await expect(page.getByText("EXP-0418")).toBeVisible();
     await expect(page.getByText("SO-0233")).toBeVisible();
   });
@@ -209,7 +209,7 @@ test.describe("PTY-03 party record", () => {
     await page.getByRole("dialog").getByRole("button", { name: /^Archive / }).click();
     await expect(page.getByText("This party is archived.")).toBeVisible();
     await page.getByRole("link", { name: "Parties" }).first().click();
-    await expect(page.getByText("Rhein Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("Demo Chemie", { exact: true })).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Hanoi Garments", { exact: true })).toHaveCount(0);
     await page.goto("/parties?arch=1");
     await expect(page.getByText("Hanoi Garments", { exact: true })).toBeVisible({ timeout: 30_000 });
@@ -336,9 +336,9 @@ test.describe("PTY-09/10/11 and linked tabs", () => {
     await openRecord(page, ID.rhein);
     await more(page, /Merge/);
     const dialog = page.getByRole("dialog", { name: "Merge duplicates" });
-    await dialog.getByRole("button", { name: /Rhein-Chemie Handels GmbH.*Same registration number/ }).click();
+    await dialog.getByRole("button", { name: /Demo Chemie Handels GmbH.*Same registration number/ }).click();
     await expect(dialog.getByRole("radiogroup", { name: "Record that stays" })).toBeVisible();
-    await dialog.getByRole("button", { name: "Merge Rhein-Chemie Handels GmbH into Rhein Chemie" }).click();
+    await dialog.getByRole("button", { name: "Merge Demo Chemie Handels GmbH into Demo Chemie" }).click();
     await expect(page.getByText(/^Merged\./)).toBeVisible();
     await expect(dialog).toHaveCount(0);
     await expect(page).toHaveURL(new RegExp(`/parties/${ID.rhein}`));

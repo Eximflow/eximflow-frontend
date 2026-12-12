@@ -41,7 +41,7 @@ describe("GTE-01 guarantees register (#146)", () => {
     const row = (await screen.findByText("BG-ADV-0007")).closest("[role=row], tr, li") as HTMLElement;
     expect(within(row).getByText("Given")).toBeTruthy();
     expect(within(row).getByText("Advance payment")).toBeTruthy();
-    expect(within(row).getByText("Savannah Auto Parts Inc.")).toBeTruthy();
+    expect(within(row).getByText("Demo Auto Parts Inc.")).toBeTruthy();
     expect(within(row).getByText("Active")).toBeTruthy();
     expect(within(row).getByText(/in 116 days/)).toBeTruthy();
     // 5 days left: block tone; 24 days: warn tone; 116: neutral

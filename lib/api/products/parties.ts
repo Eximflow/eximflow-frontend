@@ -2,7 +2,7 @@
  * Buyers and suppliers the product, pricing, purchasing and stock fixtures refer to. Synthetic names only
  * (CLAUDE.md rule 5). The parties module owns parties; these ids are what our mock records point at.
  * Global from day one: buyers across Europe, the Gulf, the Americas, Africa and Asia; the demo company is
- * Meridian Exports (India pack), but nothing here assumes India.
+ * Demo Exports (India pack), but nothing here assumes India.
  */
 import { fixtureId } from "./mock-kit";
 import { PICKER_PARTIES } from "@/lib/api/reference/fixtures";
@@ -12,7 +12,7 @@ const P = 0x50;
 
 export const BUYERS: PartyRef[] = [
   { id: fixtureId(P, 1), name: "Rheinwerk Handels GmbH", country: "DE", role: "buyer" },
-  { id: fixtureId(P, 2), name: "Al Noor Foodstuff Trading LLC", country: "AE", role: "buyer" },
+  { id: fixtureId(P, 2), name: "Demo Noor Foodstuff Trading LLC", country: "AE", role: "buyer" },
   { id: fixtureId(P, 3), name: "Sertão Distribuidora Ltda", country: "BR", role: "buyer" },
   { id: fixtureId(P, 4), name: "Savanna Home Supplies Ltd", country: "KE", role: "buyer" },
   { id: fixtureId(P, 5), name: "Mekong Ceramics JSC", country: "VN", role: "buyer" },

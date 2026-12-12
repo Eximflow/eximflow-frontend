@@ -46,9 +46,9 @@ const BUYERS: Option[] = [
   { value: "rheinfeld", label: "Rheinfeld Chemie GmbH", hint: "DE" },
   { value: "noor", label: "Noor Al Khaleej Trading", hint: "AE" },
   { value: "vale", label: "Vale Verde Alimentos", hint: "BR" },
-  { value: "savanna", label: "Savanna Fresh Produce", hint: "KE" },
+  { value: "savanna", label: "Demo Fresh Produce", hint: "KE" },
   { value: "mekong", label: "Mekong Textile JSC", hint: "VN" },
-  { value: "harbor", label: "Harborline Imports", hint: "US" },
+  { value: "harbor", label: "Demo Harbor Imports", hint: "US" },
 ];
 
 export function InputsSection() {

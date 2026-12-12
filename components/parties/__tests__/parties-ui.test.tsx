@@ -218,9 +218,9 @@ describe("audit pass additions", () => {
         <MergeDialog open onClose={() => undefined} survivorId={PARTY_IDS["rhein-chemie"]} />
       </Providers>,
     );
-    const pick = await screen.findByRole("button", { name: /Rhein-Chemie Handels GmbH.*Same registration number/ }, { timeout: 4000 });
+    const pick = await screen.findByRole("button", { name: /Demo Chemie Handels GmbH.*Same registration number/ }, { timeout: 4000 });
     fireEvent.click(pick);
-    await waitFor(() => expect(screen.getByRole("button", { name: /^Merge Rhein-Chemie Handels GmbH into Rhein Chemie$/ })).toBeTruthy(), { timeout: 4000 });
+    await waitFor(() => expect(screen.getByRole("button", { name: /^Merge Demo Chemie Handels GmbH into Demo Chemie$/ })).toBeTruthy(), { timeout: 4000 });
   });
 
   it("PTY-09 previews what moves, then merges and opens the surviving party", async () => {
@@ -233,7 +233,7 @@ describe("audit pass additions", () => {
     );
     const moves = await screen.findByTestId("merge-moves", undefined, { timeout: 4000 });
     expect(moves.textContent).toMatch(/Contacts/);
-    const go = await screen.findByRole("button", { name: /^Merge .* into Rhein Chemie$/ });
+    const go = await screen.findByRole("button", { name: /^Merge .* into Demo Chemie$/ });
     await waitFor(() => expect((go as HTMLButtonElement).disabled).toBe(false), { timeout: 4000 });
     fireEvent.click(go);
     await waitFor(() => expect(nav.push).toHaveBeenCalledWith(`/parties/${PARTY_IDS["rhein-chemie"]}`), { timeout: 4000 });

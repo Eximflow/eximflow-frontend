@@ -27,7 +27,7 @@ vi.mock("@/lib/api/documents/hooks", () => ({
 }));
 
 const SHIPMENT = "sh000000-0000-4000-8000-000000000007";
-const shipment = { id: SHIPMENT, ref: "EXP-0412", direction: "export", originCountry: "IN", destinationCountry: "AE", counterparty: "Al Noor", currency: "USD", value: "47000.00", shippedOn: null, closed: false, salesOrderId: null, portOfLoading: "INNSA", cargo: "Rice" } as const;
+const shipment = { id: SHIPMENT, ref: "EXP-0412", direction: "export", originCountry: "IN", destinationCountry: "AE", counterparty: "Demo Noor", currency: "USD", value: "47000.00", shippedOn: null, closed: false, salesOrderId: null, portOfLoading: "INNSA", cargo: "Rice" } as const;
 
 const finding = (n: number, o: Partial<ChecklistFinding> = {}): ChecklistFinding => ({
   id: `f${n}`,

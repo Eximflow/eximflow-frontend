@@ -134,7 +134,7 @@ describe("claims mock", () => {
   it("records recoveries up to what was paid", async () => {
     const id = ref("CLM-2026-0015");
     expect((await fails(claimsApi.addRecovery(id, { source: "insurer", from_name: "X", amount: { amount: "2500", currency: "USD" }, received_on: "2026-11-01" }))).code).toBe("over_recovery");
-    const r = await claimsApi.addRecovery(id, { source: "insurer", from_name: "Harbourline", amount: { amount: "2400", currency: "USD" }, received_on: "2026-11-01" }, { idempotencyKey: "r1" });
+    const r = await claimsApi.addRecovery(id, { source: "insurer", from_name: "Demo Harbour", amount: { amount: "2400", currency: "USD" }, received_on: "2026-11-01" }, { idempotencyKey: "r1" });
     expect(r.net).toEqual({ amount: "0.00", currency: "USD" });
   });
 

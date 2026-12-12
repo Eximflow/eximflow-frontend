@@ -70,10 +70,10 @@ const detail = () => ops().get("/shipments/{shipment_id}", { path: { shipment_id
 
 test.beforeAll(async () => {
   restoreAi = await aiOff("meridian");
-  // A fresh confirmed sales order for Al Noor: two seeded products, FOB, payment method set (both are needed to ship it).
-  const customers = await owner().get("/parties", { query: { q: "Al Noor" } });
-  const customer = ("items" in customers ? customers.items : []).find((p) => (p.display_name || p.legal_name) === "Al Noor Foodstuff");
-  if (!customer) throw new Error("The demo seed has no Al Noor Foodstuff party");
+  // A fresh confirmed sales order for Demo Noor: two seeded products, FOB, payment method set (both are needed to ship it).
+  const customers = await owner().get("/parties", { query: { q: "Demo Noor" } });
+  const customer = ("items" in customers ? customers.items : []).find((p) => (p.display_name || p.legal_name) === "Demo Noor Foodstuff");
+  if (!customer) throw new Error("The demo seed has no Demo Noor Foodstuff party");
   const product = async (q: string) => {
     const found = await owner().get("/products", { query: { q } });
     const row = ("items" in found ? found.items : []).find((p) => p.sku === q);

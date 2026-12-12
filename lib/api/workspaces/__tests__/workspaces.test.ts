@@ -29,7 +29,7 @@ describe("workspaces api (#10)", () => {
   it("ac7_mock_preview_tokens", async () => {
     setApiMode("mock");
     const pending = await workspacesApi.previewInvitation("demo");
-    expect(pending).toMatchObject({ workspace_name: "Meridian Exports", role: "operations", role_label: "Operations", status: "pending" });
+    expect(pending).toMatchObject({ workspace_name: "Demo Exports", role: "operations", role_label: "Operations", status: "pending" });
     expect((await workspacesApi.previewInvitation("any-other"))?.status).toBe("pending");
     expect((await workspacesApi.previewInvitation("expired"))?.status).toBe("expired");
     expect((await workspacesApi.previewInvitation("used"))?.status).toBe("accepted");

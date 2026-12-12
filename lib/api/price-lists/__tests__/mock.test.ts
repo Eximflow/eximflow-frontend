@@ -155,9 +155,9 @@ describe("price lists mock: lookup", () => {
 
   it("a country list prices other buyers there; quantities hit breaks; bags convert", async () => {
     const r = await api.lookup({ product: pid(6), buyer: alNoor.id, qty: "4000", unit: "XBG", currency: "USD" });
-    // Al Noor's own programme (MOQ 50,000 kg) wins: 4,000 bags = 100,000 kg.
+    // Demo Noor's own programme (MOQ 50,000 kg) wins: 4,000 bags = 100,000 kg.
     expect(r.match).toMatchObject({ price_list_ref: "PL-26-0008", quantity_in_line_unit: "100000", unit_price: "1.1700", unit_price_per_asked_unit: "29.2500" });
-    // 1,500 bags = 37,500 kg: below Al Noor's MOQ, so the GCC country list applies at its base price.
+    // 1,500 bags = 37,500 kg: below Demo Noor's MOQ, so the GCC country list applies at its base price.
     const small = await api.lookup({ product: pid(6), buyer: alNoor.id, qty: "1500", unit: "XBG" });
     expect(small.match).toMatchObject({ price_list_ref: "PL-26-0003", scope: "country", unit_price: "1.2100", break_min_quantity: null });
     expect(small.candidates.find((c) => c.price_list_ref === "PL-26-0008")?.outcome).toBe("below_moq");

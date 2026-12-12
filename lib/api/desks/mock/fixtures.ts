@@ -1,5 +1,5 @@
 /**
- * Synthetic desk cases and turns: what each desk is working on for Meridian Exports' shipments, invoices and
+ * Synthetic desk cases and turns: what each desk is working on for Demo Exports' shipments, invoices and
  * enquiries worldwide. Plan items link to the approvals mock, so approving there moves the plan here.
  */
 import { DAY, HOUR, MIN, dayFromNow, fromNow } from "@/lib/api/core/mock";
@@ -58,7 +58,7 @@ function seeds(): CaseSeed[] {
   const asha = DEMO_IDENTITIES.demo_owner.name;
   return [
     {
-      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0418"], ref: "EXP-0418", label: "Cumin seeds to Al Noor Foodstuff Trading, Jebel Ali (LC at sight)",
+      desk: "documentation", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0418"], ref: "EXP-0418", label: "Cumin seeds to Demo Noor Foodstuff Trading, Jebel Ali (LC at sight)",
       links: [link("sales_order", fixtureId(0xd6, 112), "SO-26-0112", "sales_order"), link("letter_of_credit", OTHER_SUBJECT_IDS["LC-26-0012"], "LC-26-0012", "letter_of_credit")],
       items: [
         item("invoice_final", "Commercial invoice finalized", "done", { proposed_by_desk: true, decided_by_name: priya }),
@@ -116,13 +116,13 @@ function seeds(): CaseSeed[] {
       spent: "0.03", turnsToday: 0, nextWakeIn: 40 * HOUR, ageDays: 3,
     },
     {
-      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0409"], ref: "EXP-0409", label: "Chemicals to Rhein Chemie Handel, Hamburg",
+      desk: "logistics", subjectType: "shipment", subjectId: SHIPMENT_IDS["EXP-0409"], ref: "EXP-0409", label: "Chemicals to Demo Chemie Handel, Hamburg",
       status: "paused", pausedBy: asha,
       items: [item("reefer_plug", "Reefer plug-in confirmation at the terminal", "open", { next: ["propose_approval", "Ask Hamburg Süd Agency Services"] })],
       spent: "0.50", turnsToday: 0, nextWakeIn: null, ageDays: 20,
     },
     {
-      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0091"], ref: "INV-26-0091", label: "USD 48,200.00 from Al Noor Foodstuff Trading, 5 days overdue",
+      desk: "collections", subjectType: "invoice", subjectId: INVOICE_IDS["INV-26-0091"], ref: "INV-26-0091", label: "USD 48,200.00 from Demo Noor Foodstuff Trading, 5 days overdue",
       links: [link("shipment", SHIPMENT_IDS["EXP-0402"], "EXP-0402", "shipment")],
       items: [
         item("overdue_rung1", "Invoice 5 days overdue: first reminder", "waiting_for_you", { approval_id: A.paymentReminder, dueIn: 3 * DAY, next: ["propose_approval", "Send the first reminder"] }),

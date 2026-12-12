@@ -22,14 +22,14 @@ export function registerRiskDraftFixtures(): void {
 
   registerDraftFixture("claim", () => ({
     fields: [
-      { path: "title", label: "Title", value: "Moisture above spec on 4 drums", confidence: 0.93, evidence: [ev("Email from Al Noor, today", "four drums show moisture at 0.42%, above the 0.30% in our spec", "msg_noor_claim")], reasoning: "The buyer's email names the defect and how many drums are affected." },
-      { path: "kind", label: "Kind", value: "quality", display: "Quality", confidence: 0.96, evidence: [ev("Email from Al Noor, today", "moisture … above the spec", "msg_noor_claim")] },
-      { path: "direction", label: "Direction", value: "received", display: "Against us", confidence: 0.98, evidence: [ev("Email from Al Noor, today", "we hereby claim", "msg_noor_claim")] },
+      { path: "title", label: "Title", value: "Moisture above spec on 4 drums", confidence: 0.93, evidence: [ev("Email from Demo Noor, today", "four drums show moisture at 0.42%, above the 0.30% in our spec", "msg_noor_claim")], reasoning: "The buyer's email names the defect and how many drums are affected." },
+      { path: "kind", label: "Kind", value: "quality", display: "Quality", confidence: 0.96, evidence: [ev("Email from Demo Noor, today", "moisture … above the spec", "msg_noor_claim")] },
+      { path: "direction", label: "Direction", value: "received", display: "Against us", confidence: 0.98, evidence: [ev("Email from Demo Noor, today", "we hereby claim", "msg_noor_claim")] },
       { path: "counterparty_id", label: "Counterparty", value: noor.id, display: noor.name, confidence: 0.97, evidence: [ev("Email header", "From: quality@alnoor-polymers.example", "msg_noor_claim")] },
-      { path: "shipment_id", label: "Shipment", value: s418.id, display: s418.ref, confidence: 0.9, evidence: [ev("Email from Al Noor, today", `ref. our PO ${s418.buyer_po_ref}`, "msg_noor_claim")], reasoning: "Their PO number matches this shipment." },
-      { path: "claimed", label: "Amount claimed", value: "4820.00", display: "4,820.00 USD", confidence: 0.84, evidence: [ev("Email from Al Noor, today", "USD 4,820 for the affected quantity", "msg_noor_claim")] },
-      { path: "incident_date", label: "Loss happened", value: daysAgo(3), confidence: 0.72, evidence: [ev("Email from Al Noor, today", "found on unloading on Saturday", "msg_noor_claim")], reasoning: "“Saturday” read as the most recent one. Check this." },
-      { path: "description", label: "Description", value: "Buyer reports moisture at 0.42% on 4 of 80 drums (spec 0.30%) found at unloading. Lab report attached to their email.", confidence: 0.88, evidence: [ev("Email from Al Noor, today", "Lab report attached", "msg_noor_claim")] },
+      { path: "shipment_id", label: "Shipment", value: s418.id, display: s418.ref, confidence: 0.9, evidence: [ev("Email from Demo Noor, today", `ref. our PO ${s418.buyer_po_ref}`, "msg_noor_claim")], reasoning: "Their PO number matches this shipment." },
+      { path: "claimed", label: "Amount claimed", value: "4820.00", display: "4,820.00 USD", confidence: 0.84, evidence: [ev("Email from Demo Noor, today", "USD 4,820 for the affected quantity", "msg_noor_claim")] },
+      { path: "incident_date", label: "Loss happened", value: daysAgo(3), confidence: 0.72, evidence: [ev("Email from Demo Noor, today", "found on unloading on Saturday", "msg_noor_claim")], reasoning: "“Saturday” read as the most recent one. Check this." },
+      { path: "description", label: "Description", value: "Buyer reports moisture at 0.42% on 4 of 80 drums (spec 0.30%) found at unloading. Lab report attached to their email.", confidence: 0.88, evidence: [ev("Email from Demo Noor, today", "Lab report attached", "msg_noor_claim")] },
     ],
     missing: [{ path: "notified_on", label: "Notified on" }],
   }));

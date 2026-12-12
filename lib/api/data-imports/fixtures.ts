@@ -14,7 +14,7 @@ export const SAMPLE_PARTIES_CSV = [
   "Company Name,Type,Country,GSTIN / VAT,Contact Person,Email,Mobile,City,Currency,Credit Days",
   "Rhein Pharma Handel GmbH,Customer,Germany,DE811234567,Jonas Weber,jonas.weber@rheinpharma.example,+49 211 555 0101,Düsseldorf,EUR,60",
   "Hanseatic Chemie GmbH,Customer,DE,DE300112233,Katrin Vogel,katrin.vogel@hanseatic.example,+49 40 555 0199,Hamburg,EUR,45",
-  "Al Noor Foodstuff Trading LLC,Customer,UAE,100223344500003,Omar Haddad,omar@alnoor.example,+971 4 555 0123,Dubai,USD,30",
+  "Demo Noor Foodstuff Trading LLC,Customer,UAE,100223344500003,Omar Haddad,omar@alnoor.example,+971 4 555 0123,Dubai,USD,30",
   "Fazenda Verde Alimentos,Customer,Brasil,,Camila Rocha,camila.rocha@fazendaverde,+55 11 5555 0142,São Paulo,USD,abc",
   "Mekong Packaging Co.,Supplier,Vietnam,0312345678,Tran Minh,minh.tran@mekongpack.example,+84 28 5555 0177,Ho Chi Minh City,VND,30",
   ",Customer,Kenya,P051234567X,Wanjiru Kamau,wanjiru@lakeside.example,+254 20 555 0155,Nairobi,KES,30",

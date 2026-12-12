@@ -1,5 +1,5 @@
 /**
- * Synthetic portal fixtures: outside accounts at Meridian's forwarders (Singapore, Germany), customs brokers
+ * Synthetic portal fixtures: outside accounts at Demo's forwarders (Singapore, Germany), customs brokers
  * (India, UAE), buyers (Germany, Brazil, Vietnam) and suppliers (China, Peru) in every state; their uploads; the
  * buyers' orders and invoices; the suppliers' purchase orders. All names are invented; times relative to now.
  */

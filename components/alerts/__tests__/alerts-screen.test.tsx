@@ -43,9 +43,9 @@ let listAnswer: ((query: ListQuery) => AlertPage | Promise<AlertPage>) | null = 
 let snoozeFail: Error | null = null;
 let assignFail: Error | null = null;
 const MEMBERS = [
-  { membership_id: "m1", user_id: "11111111-1111-4111-8111-111111111111", email: "arjun@meridian.example", full_name: "Arjun Mehta", role: "sales", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-  { membership_id: "m2", user_id: "22222222-2222-4222-8222-222222222222", email: "sofia@meridian.example", full_name: "Sofia Romero", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
-  { membership_id: "m3", user_id: "33333333-3333-4333-8333-333333333333", email: "tom@meridian.example", full_name: "Tom Becker", role: "viewer", status: "disabled", approval_limit_amount: null, approval_limit_currency: null },
+  { membership_id: "m1", user_id: "11111111-1111-4111-8111-111111111111", email: "arjun@demo-exports.example", full_name: "Arjun Mehta", role: "sales", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+  { membership_id: "m2", user_id: "22222222-2222-4222-8222-222222222222", email: "sofia@demo-exports.example", full_name: "Sofia Romero", role: "operations", status: "active", approval_limit_amount: null, approval_limit_currency: null },
+  { membership_id: "m3", user_id: "33333333-3333-4333-8333-333333333333", email: "tom@demo-exports.example", full_name: "Tom Becker", role: "viewer", status: "disabled", approval_limit_amount: null, approval_limit_currency: null },
 ] as never;
 
 /** The default answers (the mock adapter's), with every call recorded. */

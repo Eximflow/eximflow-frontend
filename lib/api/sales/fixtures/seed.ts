@@ -1,5 +1,5 @@
 /**
- * Synthetic sales fixtures for the demo workspace (Meridian Exports): enquiries from buyers in a
+ * Synthetic sales fixtures for the demo workspace (Demo Exports): enquiries from buyers in a
  * dozen countries, quotations at every status (with a revision chain, a counter-offer, a margin
  * below the floor, an incomplete CIF draft), and sales orders from draft to closed with proforma
  * invoices, amendments, a short-close, supplier POs and partial shipments. Times are relative to

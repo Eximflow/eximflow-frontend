@@ -93,7 +93,7 @@ describe("stages", () => {
       realised_on: "2026-11-04",
       payment_reference: "SWIFT 2611RCH4471",
       bank_advice_ref: null,
-      buyer_name: "Rhein Chemie Handel GmbH",
+      buyer_name: "Demo Chemie Handel GmbH",
       buyer_country: "DE",
     };
     const a = applyStage(real(), { stage: "bank_advice", reference: "IRM0026118871" }, IN, T, facts);

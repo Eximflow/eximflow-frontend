@@ -31,14 +31,14 @@ export interface SampleField {
 const TEXT: Text[] = [
   { x: 48, y: 64, size: 20, text: "COMMERCIAL INVOICE", bold: true },
   { x: 48, y: 104, size: 9, text: "Seller" },
-  { x: 48, y: 120, size: 11, text: "Rhein Chemie GmbH", bold: true },
+  { x: 48, y: 120, size: 11, text: "Demo Chemie GmbH", bold: true },
   { x: 48, y: 136, size: 10, text: "Am Sandtorkai 7, 20457 Hamburg, Germany" },
   { x: 330, y: 104, size: 9, text: "Invoice number" },
   { x: 330, y: 120, size: 11, text: "RC-INV-2026-4471", bold: true },
   { x: 460, y: 104, size: 9, text: "Date" },
   { x: 460, y: 120, size: 11, text: "28 Nov 2026" },
   { x: 48, y: 176, size: 9, text: "Buyer" },
-  { x: 48, y: 192, size: 11, text: "Meridian Exports Pvt Ltd", bold: true },
+  { x: 48, y: 192, size: 11, text: "Demo Exports Pvt Ltd", bold: true },
   { x: 48, y: 208, size: 10, text: "Plot 14, MIDC, Navi Mumbai 400710, India" },
   { x: 330, y: 176, size: 9, text: "Incoterms" },
   { x: 330, y: 192, size: 11, text: "CIF Nhava Sheva" },
@@ -56,8 +56,8 @@ const TEXT: Text[] = [
 ];
 
 export const SAMPLE_FIELDS: SampleField[] = [
-  { key: "seller_name", label: "Seller", group: "parties", value: "Rhein Chemie GmbH", confidence: 0.99, status: "auto_accepted", line: 2 },
-  { key: "buyer_name", label: "Buyer", group: "parties", value: "Meridian Exports Pvt Ltd", confidence: 0.98, status: "auto_accepted", line: 9 },
+  { key: "seller_name", label: "Seller", group: "parties", value: "Demo Chemie GmbH", confidence: 0.99, status: "auto_accepted", line: 2 },
+  { key: "buyer_name", label: "Buyer", group: "parties", value: "Demo Exports Pvt Ltd", confidence: 0.98, status: "auto_accepted", line: 9 },
   { key: "invoice_number", label: "Invoice number", group: "references", value: "RC-INV-2026-4471", confidence: 0.97, status: "auto_accepted", line: 5, type: "code" },
   { key: "invoice_date", label: "Invoice date", group: "references", value: "2026-11-28", confidence: 0.95, status: "auto_accepted", line: 7, type: "date" },
   { key: "incoterm", label: "Incoterms", group: "commercial", value: "CIF Nhava Sheva", confidence: 0.91, status: "needs_review", line: 12 },

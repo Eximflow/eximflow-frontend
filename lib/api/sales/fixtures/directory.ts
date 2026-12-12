@@ -1,6 +1,6 @@
 /**
  * Synthetic master data the sales mocks need: buyers in many countries, suppliers and products of
- * the demo company (Meridian Exports). All names are invented.
+ * the demo company (Demo Exports). All names are invented.
  *
  * The sales mocks resolve names, currencies and credit limits from here, and the sales pickers
  * (`useSalesCustomers`, `useSalesProducts`) list them in mock mode so every id a screen picks is one
@@ -60,7 +60,7 @@ const c = (n: number, name: string, country: string, city: string, port: string,
 
 export const CUSTOMERS: readonly MockCustomer[] = [
   c(1, "Rheinland Haustechnik GmbH", "DE", "Cologne", "DEHAM", "EUR", "250000", "30% advance, balance against documents", "Jonas Becker"),
-  c(2, "Al Noor Trading LLC", "AE", "Dubai", "AEJEA", "USD", "180000", "LC at sight", "Fatima Al Suwaidi"),
+  c(2, "Demo Noor Trading LLC", "AE", "Dubai", "AEJEA", "USD", "180000", "LC at sight", "Fatima Al Suwaidi"),
   c(3, "Casa Verde Distribuidora Ltda", "BR", "Santos", "BRSSZ", "USD", "120000", "CAD, documents through bank", "Mariana Souza"),
   c(4, "Savanna Fresh Foods Ltd", "KE", "Nairobi", "KEMBA", "USD", "150000", "50% advance, 50% before shipment", "Peter Otieno"),
   c(5, "Saigon Pacific Import JSC", "VN", "Ho Chi Minh City", "VNSGN", "USD", "90000", "LC 60 days from BL", "Nguyen Thi Lan"),
@@ -131,7 +131,7 @@ export const USD_PER: Readonly<Record<string, string>> = {
   AED: "0.2723",
 };
 
-/** The demo workspace (Meridian Exports). Its base currency comes from the session (USD). */
+/** The demo workspace (Demo Exports). Its base currency comes from the session (USD). */
 export const MOCK_WORKSPACE = {
   base_currency: "USD",
   /** Margin floor from the approval-limit settings (SET-08), %. */

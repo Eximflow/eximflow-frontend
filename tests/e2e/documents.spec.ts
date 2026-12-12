@@ -235,7 +235,7 @@ test.describe("DOC-09 consistency", () => {
     const dialog = page.getByRole("dialog", { name: "Request a corrected document" });
     await dialog.getByLabel("Ask").click();
     await dialog.getByLabel("Ask").fill("Rhein");
-    await page.getByRole("option", { name: /Rhein Chemie/ }).click();
+    await page.getByRole("option", { name: /Demo Chemie/ }).click();
     await dialog.getByRole("button", { name: "Draft for approval" }).click();
     await expect(page.getByText("Correction request waiting in Approvals")).toBeVisible({ timeout: 15_000 });
     await noHorizontalScroll(page);
@@ -336,7 +336,7 @@ test.describe("TPL-04 template designer", () => {
     await page.getByLabel("Footer text").fill("Registered in Mumbai · CIN U51909MH2014PTC000000");
     await expect(page.getByText("Renders on the sample shipment · not saved yet")).toBeVisible();
     await page.getByRole("button", { name: "Save layout" }).click();
-    await expect(page.getByText("Saved Meridian invoice")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("Saved Demo invoice")).toBeVisible({ timeout: 20_000 });
     await page.getByRole("link", { name: "Back" }).first().click();
     await expect(page.getByLabel("Footer", { exact: true })).toHaveValue("Registered in Mumbai · CIN U51909MH2014PTC000000", { timeout: 60_000 });
     await expect(page.getByRole("switch", { name: /Space for a stamp/ })).toBeChecked();

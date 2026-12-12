@@ -116,11 +116,11 @@ describe("the portal (outside person)", () => {
     try {
       setPortalWorkspace(PORTAL_MOCK_WORKSPACES[1].id);
       const me = await portalsApi.me();
-      expect(me.workspace.name).toBe("Nordhafen Handel (demo)");
+      expect(me.workspace.name).toBe("Demo Handel (demo)");
       expect(me.user.id).toBe(EXTERNAL_USER_IDS.forwarderDe);
       expect((await portalsApi.listShipments({})).items.map((x) => x.ref)).toEqual(["EXP-2026-0412"]);
       setPortalWorkspace(PORTAL_MOCK_WORKSPACES[0].id);
-      expect((await portalsApi.me()).workspace.name).toBe("Meridian Exports (demo)");
+      expect((await portalsApi.me()).workspace.name).toBe("Demo Exports (demo)");
       setPortalWorkspace("0190f0d4-9300-7000-9000-0000000000ff");
       expect((await fails(portalsApi.me())).code).toBe("portal_not_invited");
     } finally {
@@ -160,7 +160,7 @@ describe("the portal (outside person)", () => {
     expect((await fails(portalsApi.recordMilestone(s.id, { code: "CUSTOMS_CLEARED", actual_at: at }))).fieldErrors.code).toBeDefined();
     expect((await fails(portalsApi.recordMilestone(s.id, { code: "SAILED", actual_at: new Date(Date.now() + 86_400_000).toISOString() }))).fieldErrors.actual_at).toBeDefined();
 
-    const created = await shareLinksApi.create({ subject_type: "shipment", shipment_id: s.id, recipient_name: "Al Noor", expires_at: new Date(Date.now() + 86_400_000).toISOString() });
+    const created = await shareLinksApi.create({ subject_type: "shipment", shipment_id: s.id, recipient_name: "Demo Noor", expires_at: new Date(Date.now() + 86_400_000).toISOString() });
     const view = await shareLinksApi.publicView(created.token);
     expect(view.shipment.milestones.find((m) => m.code === "GATE_IN")?.actual_at).toBe(at);
     expect(DEMO_SHARE_TOKENS.shipment).toHaveLength(32);

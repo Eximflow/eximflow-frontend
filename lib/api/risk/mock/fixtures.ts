@@ -1,6 +1,6 @@
 /**
  * Synthetic risk fixtures: the seven official screening lists with current versions, invented listed entries
- * (no real sanctioned party appears here), screenings across Meridian's counterparties with pending, cleared and
+ * (no real sanctioned party appears here), screenings across Demo's counterparties with pending, cleared and
  * confirmed matches, insurance policies (marine open cover, single voyage, credit) and declarations. Times are
  * relative to now.
  */
@@ -217,7 +217,7 @@ export function screeningsSeed(lists: readonly ScreeningList[] = listsSeed()): S
   add("noor", "party_changed", 44, {
     previous: true,
     by: ops,
-    hits: [{ entry: 2, score: "0.95", type: "strong", status: "cleared", by: owner, reason: "Not the listed company: the listed entity is registered in Syria; Al Noor Polymers is a Dubai free-zone company (licence 4471029) we have traded with since 2023." }],
+    hits: [{ entry: 2, score: "0.95", type: "strong", status: "cleared", by: owner, reason: "Not the listed company: the listed entity is registered in Syria; Demo Noor Polymers is a Dubai free-zone company (licence 4471029) we have traded with since 2023." }],
   });
   add("rhein", "manual", 30, { by: owner });
   // List updates re-screen every live party against the current versions.

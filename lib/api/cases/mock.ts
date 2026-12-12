@@ -58,7 +58,7 @@ function writable(c: CaseRead): void {
 
 /** Returns the picker offers in the demo workspace. */
 const RETURN_TARGETS: CaseLinkOption[] = [
-  { type: "return", id: "00000000-0000-4000-8000-0000000000a1", label: "RET-26-0007", line: "Rhein Chemie Handel GmbH" },
+  { type: "return", id: "00000000-0000-4000-8000-0000000000a1", label: "RET-26-0007", line: "Demo Chemie Handel GmbH" },
   { type: "return", id: "00000000-0000-4000-8000-0000000000a2", label: "RET-26-0009", line: "Al Safa Foodstuff" },
 ];
 

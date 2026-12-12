@@ -1,5 +1,5 @@
 /**
- * Synthetic claims across Meridian's trades: buyer claims from Brazil, Vietnam, the US, the UAE, Germany and
+ * Synthetic claims across Demo's trades: buyer claims from Brazil, Vietnam, the US, the UAE, Germany and
  * Indonesia; claims we filed with a marine insurer, a credit insurer, a carrier and a Chinese supplier. Every
  * state of the machine appears (draft → settled, rejected, withdrawn, a payout waiting for approval, archived).
  * Amounts are exact decimal strings; dates are relative to today.

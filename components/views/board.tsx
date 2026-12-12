@@ -29,7 +29,7 @@ export interface BoardProps<T> {
   label: string;
   columns: BoardColumn<T>[];
   getId: (item: T) => string;
-  /** Used in screen-reader announcements, e.g. "EXP-0418 · Rhein Chemie". */
+  /** Used in screen-reader announcements, e.g. "EXP-0418 · Demo Chemie". */
   getLabel: (item: T) => string;
   renderCard: (item: T) => ReactNode;
   href?: (item: T) => string;

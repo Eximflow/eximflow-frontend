@@ -133,7 +133,7 @@ describe("scheduled reports (RPT-15)", () => {
     target: { kind: "report", report_key: "export-register" },
     cadence: { frequency: "weekly", weekdays: [1, 4], time: "09:00", timezone: "Asia/Kolkata" },
     format: "xlsx",
-    recipients: [{ email: "asha@meridian-exports.example" }],
+    recipients: [{ email: "asha@demo-exports.example" }],
     ...o,
   });
 
@@ -144,7 +144,7 @@ describe("scheduled reports (RPT-15)", () => {
   });
 
   it("holds schedules with outside recipients for approval; only approvers decide", async () => {
-    const s = await api.createSchedule(body({ recipients: [{ email: "asha@meridian-exports.example" }, { email: "buyer@rhein-chemie.example" }] }));
+    const s = await api.createSchedule(body({ recipients: [{ email: "asha@demo-exports.example" }, { email: "buyer@rhein-chemie.example" }] }));
     expect(s).toMatchObject({ status: "pending_approval", next_run_at: null });
     expect(s.approval_id).toBeTruthy();
     expect((await fails(api.sendScheduleNow(s.id))).code).toBe("schedule_not_sendable");
@@ -159,7 +159,7 @@ describe("scheduled reports (RPT-15)", () => {
     // Adding another outside recipient re-opens the approval; removing them doesn't need one.
     const more = await api.updateSchedule(s.id, { recipients: [...approved.recipients, { email: "ops@forwarder.example" }] }, etagFor(approved.version));
     expect(more.status).toBe("pending_approval");
-    const internal = await api.updateSchedule(s.id, { recipients: [{ email: "asha@meridian-exports.example" }] }, etagFor(more.version));
+    const internal = await api.updateSchedule(s.id, { recipients: [{ email: "asha@demo-exports.example" }] }, etagFor(more.version));
     expect(internal.status).toBe("active");
   });
 

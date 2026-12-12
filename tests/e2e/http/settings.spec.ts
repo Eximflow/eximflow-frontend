@@ -73,9 +73,9 @@ test("AC1: the owner edits the company's trade name", async ({ page }) => {
   const before = (await owner().get("/workspace")) as { trade_name: string | null; legal_name: string | null };
   // The API can't clear these fields (TenantService.update drops nulls: exclude_none), and the demo seed has neither.
   // So restore fixed canonical values (the ones the mock-mode setup spec uses) rather than the seeded nulls.
-  const CANONICAL = { trade_name: "Meridian Global", legal_name: "Meridian Exports Private Limited" };
+  const CANONICAL = { trade_name: "Demo Global", legal_name: "Demo Exports Private Limited" };
   onCleanup("company profile", () => owner().raw("PATCH", "/workspace", { body: { trade_name: before.trade_name ?? CANONICAL.trade_name, legal_name: before.legal_name ?? CANONICAL.legal_name } }));
-  const trade = uniq("Meridian Global");
+  const trade = uniq("Demo Global");
 
   await signIn(page, { workspace: WS, person: "owner" });
   await page.goto("/settings/company");
@@ -114,7 +114,7 @@ test.fixme("AC1: the owner edits the letterhead lines and the document preview s
     return owner().raw("DELETE", `/document-templates/${templateId}`, { ifMatch: etag(now.body.version) });
   });
 
-  const lines = [uniq("Meridian Exports Pvt Ltd"), "Plot 12, Test Estate, Vadodara"];
+  const lines = [uniq("Demo Exports Pvt Ltd"), "Plot 12, Test Estate, Vadodara"];
   await page.goto(`/settings/templates/CI?template=${templateId}`);
   const letterhead = page.getByRole("textbox", { name: "Letterhead lines" });
   await expect(letterhead).toBeVisible();
@@ -134,7 +134,7 @@ test.fixme("AC1: the owner edits the letterhead lines and the document preview s
 /** Add a company bank account through Settings as `person`; returns what the card shows. */
 async function addBankAccount(page: Page, person: "owner" | "finance") {
   const label = uniq("USD collections");
-  const holder = uniq("Meridian Exports");
+  const holder = uniq("Demo Exports");
   // Registered before the UI action: found by its unique label at teardown, whatever the assertions do.
   onCleanup(`bank account ${label}`, async () => {
     const list = rowsOf((await owner().raw<Page_<{ id: string; label: string; version: number }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body);
@@ -243,7 +243,7 @@ test("AC4: changing a member's role and approval limit persists, and an invited 
   expect(saved.approval_limit_currency).toBeTruthy();
 
   // Invitation: the fake auth provider takes it; it waits to be accepted (accepting is Clerk's, FE #10).
-  const email = `${uniq("invitee").toLowerCase().replace(/[^a-z0-9]+/g, "-")}@meridian-exports.example`;
+  const email = `${uniq("invitee").toLowerCase().replace(/[^a-z0-9]+/g, "-")}@demo-exports.example`;
   onCleanup(`invitation ${email}`, async () => {
     const list = rowsOf((await owner().raw<Page_<{ id: string; email: string }>>("GET", "/workspace/invitations")).body);
     const found = list.find((i) => i.email === email);

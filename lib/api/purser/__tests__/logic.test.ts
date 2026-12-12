@@ -87,14 +87,14 @@ describe("tool calls and drafts", () => {
       approval_ids: ["ap1", "ap2"],
       tool_calls: [
         { id: "t1", name: "get_party", status: "ok", arguments: {}, records: [], message: null },
-        { id: "t2", name: "draft_message", status: "ok", arguments: {}, records: [], message: "Drafted and waiting in Approvals: Buyer update to Al Noor" },
+        { id: "t2", name: "draft_message", status: "ok", arguments: {}, records: [], message: "Drafted and waiting in Approvals: Buyer update to Demo Noor" },
         { id: "t3", name: "draft_message", status: "denied", arguments: { subject: "Second" }, records: [], message: "This isn't available to you in Purser." },
         { id: "t4", name: "propose_rule", status: "ok", arguments: {}, records: [], message: "Suggested rule waiting in Approvals: Sortex report" },
       ],
     });
     const d = draftsOf(m);
     expect(d).toHaveLength(3);
-    expect(d[0]).toMatchObject({ approvalId: "ap1", kind: "message", summary: "Buyer update to Al Noor", opens: "approval", href: "/approvals?id=ap1", failed: false });
+    expect(d[0]).toMatchObject({ approvalId: "ap1", kind: "message", summary: "Buyer update to Demo Noor", opens: "approval", href: "/approvals?id=ap1", failed: false });
     expect(d[1]).toMatchObject({ approvalId: null, failed: true });
     expect(d[2]).toMatchObject({ approvalId: "ap2", kind: "rule", summary: "Sortex report" });
   });
@@ -171,7 +171,7 @@ describe("questions and history", () => {
   });
 
   it("filters titles by every word", () => {
-    const list = [{ title: "Remind Al Noor about EXP-0421" }, { title: "Overdue invoices" }, { title: null }];
+    const list = [{ title: "Remind Demo Noor about EXP-0421" }, { title: "Overdue invoices" }, { title: null }];
     expect(filterConversations(list, "noor exp")).toHaveLength(1);
     expect(filterConversations(list, "")).toHaveLength(3);
   });

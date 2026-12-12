@@ -1,5 +1,5 @@
 /**
- * The synthetic trade world behind the documents demo: Meridian Exports (India pack) shipping to buyers in Germany,
+ * The synthetic trade world behind the documents demo: Demo Exports (India pack) shipping to buyers in Germany,
  * the UAE, Brazil, Kenya, Vietnam, the USA and Peru, and importing from Japan. Every name, number and address is
  * invented; container numbers carry valid ISO 6346 check digits, waybills valid courier check digits.
  *
@@ -51,7 +51,7 @@ export interface PartySpec {
 
 export const MERIDIAN: PartySpec = {
   key: "meridian",
-  name: "Meridian Exports Private Limited",
+  name: "Demo Exports Private Limited",
   country: "IN",
   city: "Mumbai",
   address: ["Unit 1204, Tower B, Lotus Corporate Park", "Western Express Highway, Goregaon (E)"],
@@ -63,8 +63,8 @@ export const MERIDIAN: PartySpec = {
 const P = (key: string, name: string, country: string, city: string, address: string[], postal: string | null, tax: PartySpec["tax"], language: string): PartySpec => ({ key, name, country, city, address, postal, tax, language });
 
 export const PARTIES = {
-  rhein: P("rhein", "Rhein Chemie Handel GmbH", "DE", "Hamburg", ["Am Sandtorkai 41"], "20457", { type: "EU_VAT", value: "DE318275643" }, "de"),
-  alnoor: P("alnoor", "Al Noor Trading LLC", "AE", "Dubai", ["Office 2207, Jumeirah Business Centre 3", "Jumeirah Lakes Towers"], null, { type: "TRN", value: "100384712900003" }, "ar"),
+  rhein: P("rhein", "Demo Chemie Handel GmbH", "DE", "Hamburg", ["Am Sandtorkai 41"], "20457", { type: "EU_VAT", value: "DE318275643" }, "de"),
+  alnoor: P("alnoor", "Demo Noor Trading LLC", "AE", "Dubai", ["Office 2207, Jumeirah Business Centre 3", "Jumeirah Lakes Towers"], null, { type: "TRN", value: "100384712900003" }, "ar"),
   paulista: P("paulista", "Paulista Química Ltda", "BR", "São Paulo", ["Av. das Nações Unidas, 12901, 18º andar", "Brooklin Paulista"], "04578-910", { type: "CNPJ", value: "11.444.777/0001-61" }, "pt-BR"),
   savanna: P("savanna", "Savanna Agro Supplies Ltd", "KE", "Nairobi", ["Mombasa Road, Godown 14, Syokimau"], "00200", { type: "KRA_PIN", value: "P051736284Q" }, "en"),
   saigon: P("saigon", "Saigon Coatings JSC", "VN", "Ho Chi Minh City", ["Lot C4, Tan Thuan Export Processing Zone", "District 7"], "700000", { type: "MST", value: "0312847569" }, "vi"),
@@ -181,7 +181,7 @@ export const SHIPMENTS: ShipmentSpec[] = [
     seller: MERIDIAN,
     buyer: PARTIES.rhein,
     consignee: ["TO THE ORDER OF NORDBANK AG", "HAMBURG BRANCH, GERMANY"],
-    notify: ["Rhein Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany", "Tel +49 40 5550 1820"],
+    notify: ["Demo Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany", "Tel +49 40 5550 1820"],
     incoterm: "CIF",
     incoterm_place: "Hamburg",
     payment_method: "lc_sight",
@@ -224,7 +224,7 @@ export const SHIPMENTS: ShipmentSpec[] = [
     direction: "export",
     seller: MERIDIAN,
     buyer: PARTIES.alnoor,
-    consignee: ["Al Noor Trading LLC", "Office 2207, Jumeirah Business Centre 3, JLT, Dubai, UAE"],
+    consignee: ["Demo Noor Trading LLC", "Office 2207, Jumeirah Business Centre 3, JLT, Dubai, UAE"],
     notify: ["Same as consignee"],
     incoterm: "CFR",
     incoterm_place: "Jebel Ali",
@@ -458,7 +458,7 @@ export const SHIPMENTS: ShipmentSpec[] = [
     direction: "import",
     seller: PARTIES.kansai,
     buyer: MERIDIAN,
-    consignee: ["Meridian Exports Private Limited", "Unit 1204, Tower B, Lotus Corporate Park, Goregaon (E), Mumbai 400063, India", "GSTIN 27AAJCM4821K1Z7"],
+    consignee: ["Demo Exports Private Limited", "Unit 1204, Tower B, Lotus Corporate Park, Goregaon (E), Mumbai 400063, India", "GSTIN 27AAJCM4821K1Z7"],
     notify: ["Same as consignee"],
     incoterm: "CIF",
     incoterm_place: "Nhava Sheva",

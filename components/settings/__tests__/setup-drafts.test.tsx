@@ -108,7 +108,7 @@ describe("company profile draft", () => {
     // Retyping a drafted field takes its mark away.
     await user.type(trade(), "!");
     await waitFor(() => expect(screen.getAllByText(/Suggested by AI/)).toHaveLength(1));
-    expect((await workspaceApi().get()).legal_name).toBe("Meridian Exports Private Limited");
+    expect((await workspaceApi().get()).legal_name).toBe("Demo Exports Private Limited");
     expect(outcomes).toHaveLength(0);
     // Saving is the person's: it reports kept and changed.
     await user.type(legal(), " Ltd");
@@ -147,7 +147,7 @@ describe("company profile draft", () => {
     expect(within(drawer).getByRole("textbox", { name: /^City/ })).toHaveValue("Vadodara");
     // The postal code the company already has is untouched, and the draft was told about it.
     expect(within(drawer).getByRole("textbox", { name: /^Postal code/ })).toHaveValue("400051");
-    expect(seen[0].current).toMatchObject({ registered_address: { postal_code: "400051", region: "Maharashtra" }, legal_name: "Meridian Exports Private Limited" });
+    expect(seen[0].current).toMatchObject({ registered_address: { postal_code: "400051", region: "Maharashtra" }, legal_name: "Demo Exports Private Limited" });
     expect(await screen.findByText("2 fields filled by AI")).toBeInTheDocument();
     // Closing the drawer without saving reports the draft as discarded.
     await user.click(within(drawer).getByRole("button", { name: "Cancel" }));
@@ -262,7 +262,7 @@ describe("gating and errors (company and registration)", () => {
     // A viewer can't edit the company and has no trade:write.
     setCurrentDemo("demo_viewer");
     const viewer = render(<CompanyScreen />, { wrapper: Providers });
-    await screen.findByText(/Meridian Exports Private Limited/);
+    await screen.findByText(/Demo Exports Private Limited/);
     expect(screen.queryByRole("button", { name: "Edit identity" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Draft with AI" })).toBeNull();
     viewer.unmount();

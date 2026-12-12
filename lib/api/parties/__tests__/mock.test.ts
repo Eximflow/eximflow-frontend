@@ -71,7 +71,7 @@ describe("parties list and board", () => {
     const party = await callOp("get_party", { path: { party_id: id("al-noor") } });
     expect(party.contacts[0].name).toBe("Yousef Haddad");
     // The mode-switching adapter goes to the mock too.
-    expect((await partiesApi.get(id("al-noor"))).legal_name).toBe("Al Noor Foodstuff Trading LLC");
+    expect((await partiesApi.get(id("al-noor"))).legal_name).toBe("Demo Noor Foodstuff Trading LLC");
   });
 });
 

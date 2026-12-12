@@ -30,7 +30,7 @@ afterEach(() => {
 
 async function draftRun(name = "alnoor-invoice.pdf"): Promise<TemplateSampleRun> {
   const doc = await documentsApi.upload({ file: new File(["%PDF-1.4 sample"], name, { type: "application/pdf" }), source: "manual" });
-  return createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Al Noor invoice" }, "k");
+  return createTemplateFromSample({ document_id: doc.id, document_type_code: "CI", locale: "en", name: "Demo Noor invoice" }, "k");
 }
 
 const layout = defaultLayout("CI", "en");

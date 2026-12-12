@@ -56,11 +56,11 @@ test.describe("SCR-01 screening log", () => {
     await axe(page);
   });
 
-  test("finance clears Al Noor's strong match and the hold lifts", async ({ page }) => {
+  test("finance clears Demo Noor's strong match and the hold lifts", async ({ page }) => {
     test.skip(isPhone(page), "desktop flow");
     await as(page, { ef_demo_subject: "demo_finance" });
     await page.goto("/compliance/screening");
-    await page.getByText("Al Noor Polymers Trading LLC").first().click();
+    await page.getByText("Demo Noor Polymers Trading LLC").first().click();
     const drawer = page.getByRole("dialog");
     await expect(drawer.getByText("On hold for screening")).toBeVisible();
     await drawer.getByRole("button", { name: "Clear match" }).first().click();
@@ -206,7 +206,7 @@ test.describe("CLM-02 claim record", () => {
     await page.goto(`/claims/${CLAIM.c15}?tab=recoveries`);
     await page.getByRole("button", { name: "Record recovery" }).first().click();
     const dialog = page.getByRole("dialog", { name: "Record a recovery" });
-    await dialog.getByRole("textbox", { name: /Who paid/ }).fill("Harbourline Marine Insurance plc");
+    await dialog.getByRole("textbox", { name: /Who paid/ }).fill("Demo Harbour Marine Insurance plc");
     await dialog.getByRole("textbox", { name: /^Amount/ }).fill("9000");
     await dialog.getByRole("button", { name: "Record recovery" }).click();
     await expect(dialog.getByText("That would recover more than the loss.")).toBeVisible();

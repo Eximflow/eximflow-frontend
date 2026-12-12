@@ -17,9 +17,9 @@ function refOf(index: number) {
 export function creditRequestFixtures(): OpsCreditRequest[] {
   const base = { resolved_at: null, resolved_by_label: null, resolution_note: null, granted_amount: null, version: 1 };
   return [
-    { ...base, id: requestId(1), workspace: refOf(0), reference: "CR-0193D4A1", status: "open", reason: "Importing last year's invoices this week", balance_at_request: "0", balance_now: "0", created_at: fromNow(-2 * HOUR), requested_by_email: "owner@meridian.example" },
+    { ...base, id: requestId(1), workspace: refOf(0), reference: "CR-0193D4A1", status: "open", reason: "Importing last year's invoices this week", balance_at_request: "0", balance_now: "0", created_at: fromNow(-2 * HOUR), requested_by_email: "owner@demo-exports.example" },
     { ...base, id: requestId(2), workspace: refOf(1), reference: "CR-0193D4B7", status: "open", reason: "Month-end close needs the document reader", balance_at_request: "3.5", balance_now: "3.5", created_at: fromNow(-5 * HOUR), requested_by_email: "finance@nordhafen.example" },
-    { ...base, id: requestId(3), workspace: refOf(0), reference: "CR-0193C001", status: "granted", reason: "Onboarding a second team", balance_at_request: "0", balance_now: "212.5", created_at: fromNow(-3 * DAY), requested_by_email: "owner@meridian.example", resolved_at: fromNow(-3 * DAY + HOUR), resolved_by_label: "operator", resolution_note: "Welcome aboard.", granted_amount: "1000", version: 2 },
+    { ...base, id: requestId(3), workspace: refOf(0), reference: "CR-0193C001", status: "granted", reason: "Onboarding a second team", balance_at_request: "0", balance_now: "212.5", created_at: fromNow(-3 * DAY), requested_by_email: "owner@demo-exports.example", resolved_at: fromNow(-3 * DAY + HOUR), resolved_by_label: "operator", resolution_note: "Welcome aboard.", granted_amount: "1000", version: 2 },
     { ...base, id: requestId(4), workspace: refOf(1), reference: "CR-0193C002", status: "declined", reason: "Testing", balance_at_request: "0", balance_now: "0", created_at: fromNow(-6 * DAY), requested_by_email: "intern@nordhafen.example", resolved_at: fromNow(-6 * DAY + 2 * HOUR), resolved_by_label: "operator", resolution_note: "Please use the monthly credits first.", version: 2 },
   ];
 }

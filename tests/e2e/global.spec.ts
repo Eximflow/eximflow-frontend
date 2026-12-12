@@ -162,18 +162,18 @@ test.describe("workspace switcher and formats", () => {
     await cookies(page, { ef_demo_subject: "demo_owner" });
     await page.goto("/settings/profile");
     const sample = page.getByTestId("formats-sample");
-    await expect(sample).toContainText("12,34,567.89", { timeout: 30_000 }); // Meridian: en-IN, lakhs
+    await expect(sample).toContainText("12,34,567.89", { timeout: 30_000 }); // Demo: en-IN, lakhs
     await expect(sample).toContainText("April");
 
     // Switch from the sidebar (desktop) or the top bar (phone).
     const trigger = phoneShell(page) ? page.getByRole("banner").getByRole("button", { name: /^Workspace:/ }) : page.getByRole("navigation", { name: "Primary" }).getByRole("button", { name: /^Workspace:/ });
     await trigger.click();
-    const item = page.getByRole("menuitemradio", { name: /^Nordhafen Handel/ });
+    const item = page.getByRole("menuitemradio", { name: /^Demo Handel/ });
     await expect(item).toBeVisible();
     await expect(item).toContainText("Germany");
     await expect(item).not.toContainText(/·\s*$/);
     await item.click();
-    await expect(page.getByText(/Switched to Nordhafen Handel|Nordhafen Handel/).first()).toBeVisible();
+    await expect(page.getByText(/Switched to Demo Handel|Demo Handel/).first()).toBeVisible();
 
     await page.goto("/settings/profile");
     await expect(sample).toContainText("1.234.567,89", { timeout: 30_000 }); // de-DE grouping

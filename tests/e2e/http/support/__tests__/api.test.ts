@@ -14,7 +14,7 @@ function recorder(status = 200, body: unknown = { ok: true }) {
 }
 
 describe("AC4: the fake bearer", () => {
-  it("Meridian people are demo_<person> in org_demo_meridian", () => {
+  it("Demo people are demo_<person> in org_demo_meridian", () => {
     expect(fakeToken("meridian", "owner")).toBe("fake:org_demo_meridian:demo_owner");
     expect(fakeToken("meridian", "finance")).toBe("fake:org_demo_meridian:demo_finance");
   });
@@ -52,7 +52,7 @@ describe("AC4: buildHeaders", () => {
 describe("AC4: api() client", () => {
   it("GET sends the workspace person's bearer and the query, without write headers", async () => {
     const { calls, fetch } = recorder(200, { items: [], next_cursor: null });
-    const page = await api("meridian", "owner", { baseUrl: BASE, fetch }).get("/parties", { query: { q: "Al Noor", limit: 5 } });
+    const page = await api("meridian", "owner", { baseUrl: BASE, fetch }).get("/parties", { query: { q: "Demo Noor", limit: 5 } });
     expect(page).toEqual({ items: [], next_cursor: null });
     expect(calls[0].url).toBe(`${BASE}/parties?q=Al+Noor&limit=5`);
     expect(calls[0].init.method).toBe("GET");

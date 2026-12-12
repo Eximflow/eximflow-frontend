@@ -55,7 +55,7 @@ describe("list", () => {
     expect(new Set(page.items.map((r) => r.destination_country)).size).toBeGreaterThan(10);
     const etds = page.items.map((r) => r.etd).filter(Boolean) as string[];
     expect([...etds].sort()).toEqual(etds);
-    expect(page.items.find((r) => r.ref === "EXP-0418")).toMatchObject({ customer_name: "Rhein Chemie Handels GmbH", customer_id: partyId("rhein-chemie"), booking_number: expect.any(String), vessel_name: "Northern Lark" });
+    expect(page.items.find((r) => r.ref === "EXP-0418")).toMatchObject({ customer_name: "Demo Chemie Handels GmbH", customer_id: partyId("rhein-chemie"), booking_number: expect.any(String), vessel_name: "Northern Lark" });
   });
 
   it("filters per track, risk, direction, customer, cargo and text; pages with a cursor", async () => {
@@ -80,7 +80,7 @@ describe("list", () => {
     expect(withEmpty.groups!.map((g) => g.label)).toEqual(["Not started", "In progress", "Approved", "Released"]);
     const byCustomer = await api.list({ group_by: "customer" });
     const rhein = byCustomer.groups!.find((g) => g.key === partyId("rhein-chemie"))!;
-    expect(rhein.label).toBe("Rhein Chemie Handels GmbH");
+    expect(rhein.label).toBe("Demo Chemie Handels GmbH");
     expect(rhein.totals.every((t) => t.currency === "EUR")).toBe(true);
   });
 });
@@ -139,7 +139,7 @@ describe("record", () => {
 
   it("updates parties and terms with the version; a stale version is a 412", async () => {
     const d = await api.get(S2);
-    const saved = await api.update(S2, { incoterm: "FOB", notify_text: "Rhein Chemie logistics desk" }, { ifMatch: etagFor(d.version) });
+    const saved = await api.update(S2, { incoterm: "FOB", notify_text: "Demo Chemie logistics desk" }, { ifMatch: etagFor(d.version) });
     expect(saved).toMatchObject({ incoterm: "FOB", freight_terms: "collect", insurance_responsibility: "buyer", version: d.version + 1 });
     const err = await rejects(api.update(S2, { notes: "late" }, { ifMatch: etagFor(d.version) }));
     expect(err).toBeInstanceOf(ConflictError);

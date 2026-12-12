@@ -87,7 +87,7 @@ test.describe("desktop shell", () => {
     await page.goto("/");
     await page.keyboard.press("ControlOrMeta+k");
     await page.keyboard.type("EXP-0418");
-    await expect(page.getByRole("option", { name: /EXP-0418 · Rhein Chemie/ })).toBeVisible();
+    await expect(page.getByRole("option", { name: /EXP-0418 · Demo Chemie/ })).toBeVisible();
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/shipments\/EXP-0418$/);
     await page.keyboard.press("ControlOrMeta+k");
@@ -117,7 +117,7 @@ test.describe("desktop shell", () => {
   test("search page filters by type", async ({ page }) => {
     await page.goto("/search?q=germany");
     await expect(page.getByRole("heading", { level: 1, name: "Search" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Rhein Chemie/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Demo Chemie/ }).first()).toBeVisible();
     await page.getByRole("button", { name: /^Parties/ }).click();
     await expect(page).toHaveURL(/type=party/);
     await expect(page.getByRole("link", { name: /EXP-0418/ })).toHaveCount(0);
@@ -191,11 +191,11 @@ test.describe("desktop shell", () => {
 
   test("workspace switcher lists workspaces and switches", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("button", { name: /Workspace: Meridian Exports/ }).first().click();
+    await page.getByRole("button", { name: /Workspace: Demo Exports/ }).first().click();
     const menu = page.getByRole("menu", { name: "Switch workspace" });
-    await expect(menu.getByRole("menuitemradio", { name: /Meridian Exports/ })).toHaveAttribute("aria-checked", "true");
-    await menu.getByRole("menuitemradio", { name: /Nordhafen Handel/ }).click();
-    await expect(page.getByRole("button", { name: /Workspace: Nordhafen Handel/ }).first()).toBeVisible();
+    await expect(menu.getByRole("menuitemradio", { name: /Demo Exports/ })).toHaveAttribute("aria-checked", "true");
+    await menu.getByRole("menuitemradio", { name: /Demo Handel/ }).click();
+    await expect(page.getByRole("button", { name: /Workspace: Demo Handel/ }).first()).toBeVisible();
   });
 
   test("help menu offers shortcuts and support", async ({ page }) => {
@@ -254,7 +254,7 @@ test.describe("access and states", () => {
     await page.getByLabel("Email").fill("nobody@elsewhere.example");
     await page.getByRole("button", { name: "Continue with email" }).click();
     await expect(page.getByText(/There’s no account with that email/)).toBeVisible();
-    await page.getByLabel("Email").fill("neha@meridian-exports.example");
+    await page.getByLabel("Email").fill("neha@demo-exports.example");
     await page.getByRole("button", { name: "Continue with email" }).click();
     await expect(page).toHaveURL(/\/$/);
   });
@@ -289,11 +289,11 @@ test.describe("access and states", () => {
 
   test("invitation shows workspace and role, and joins", async ({ page }) => {
     await page.goto("/invite/demo");
-    await expect(page.getByRole("heading", { level: 1, name: "Join Meridian Exports" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Join Demo Exports" })).toBeVisible();
     await expect(page.getByText(/as Operations/)).toBeVisible();
     await page.getByLabel("Full name").fill("Tomás Ruiz");
     await page.getByLabel("Password").fill("another long phrase");
-    await page.getByRole("button", { name: "Join Meridian Exports" }).click();
+    await page.getByRole("button", { name: "Join Demo Exports" }).click();
     await expect(page).toHaveURL(/\/$/);
   });
 
@@ -304,7 +304,7 @@ test.describe("access and states", () => {
 
   test("reset password: request a link, then set a new one", async ({ page }) => {
     await page.goto("/reset");
-    await page.getByLabel("Email").fill("asha@meridian-exports.example");
+    await page.getByLabel("Email").fill("asha@demo-exports.example");
     await page.getByRole("button", { name: "Send reset link" }).click();
     await expect(page.getByRole("heading", { name: "Check your inbox" })).toBeVisible();
     await page.goto("/reset?token=abc123");

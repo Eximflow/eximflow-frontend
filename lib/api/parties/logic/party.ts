@@ -76,7 +76,7 @@ export interface PartyIssue {
 
 const DOMAIN = /^(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
 
-/** "@Rhein-Chemie.de " → "rhein-chemie.de"; an email gives its domain. */
+/** "@Demo Chemie.de " → "rhein-chemie.de"; an email gives its domain. */
 export function normalizeEmailDomain(raw: string): string {
   const v = raw.trim().toLowerCase();
   const at = v.lastIndexOf("@");

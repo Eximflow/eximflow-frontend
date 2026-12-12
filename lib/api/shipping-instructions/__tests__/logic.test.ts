@@ -21,7 +21,7 @@ function asSi(p: ReturnType<typeof prefill>["p"], over: Partial<ShippingInstruct
 describe("SI pre-fill (SHP-13)", () => {
   it("open account: consignee and notify are the buyer, straight BL, booking and containers filled", () => {
     const { p } = prefill(SHIPMENT_IDS.s0418);
-    expect(p.consignee).toContain("Rhein Chemie Handel GmbH");
+    expect(p.consignee).toContain("Demo Chemie Handel GmbH");
     expect(p).toMatchObject({ transport_document_type: "BL", bl_form: "straight", originals_count: 3, freight_terms: "prepaid", freight_payable_at: "Nhava Sheva", booking_number: "62184097", vessel_name: "Northern Star", port_of_discharge: "Hamburg (DEHAM)" });
     expect(p.containers).toHaveLength(2);
     expect(p.containers[0]).toMatchObject({ packages: 40, gross_weight: "7800.0000" });

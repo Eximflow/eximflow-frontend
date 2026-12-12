@@ -60,7 +60,7 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
     const view = renderSection(WITH_CERT.id);
     expect(view.container.querySelector('[aria-busy="true"]')).not.toBeNull();
     const section = await screen.findByRole("region", { name: "Signing certificate" });
-    await within(section).findByText("CN=Asha Mehta, O=Meridian Exports Private Limited, C=IN");
+    await within(section).findByText("CN=Asha Mehta, O=Demo Exports Private Limited, C=IN");
     expect(within(section).getByText("CN=Synthetic Demo Signing CA, O=EximFlow Demo")).toBeTruthy();
     expect(within(section).getByText("Subject")).toBeTruthy();
     expect(within(section).getByText("Issuer")).toBeTruthy();
@@ -84,7 +84,7 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
     resetSigningMock();
     renderSection(WITH_CERT.id);
     const ro = await screen.findByRole("region", { name: "Signing certificate" });
-    await within(ro).findByText("CN=Asha Mehta, O=Meridian Exports Private Limited, C=IN");
+    await within(ro).findByText("CN=Asha Mehta, O=Demo Exports Private Limited, C=IN");
     expect(within(ro).getByText("Only people who manage settings can change signing certificates.")).toBeTruthy();
     expect(within(ro).queryByRole("button")).toBeNull();
     expect(ro.querySelector('input[type="password"]')).toBeNull();
@@ -102,7 +102,7 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
     await act(async () => {
       fireEvent.click(within(section).getByRole("button", { name: "Upload certificate" }));
     });
-    await within(section).findByText("CN=Synthetic Signer, O=Meridian Exports Private Limited, C=IN");
+    await within(section).findByText("CN=Synthetic Signer, O=Demo Exports Private Limited, C=IN");
     expect(within(section).getByRole("button", { name: "Replace certificate" })).toBeTruthy();
     view.unmount();
 
@@ -134,7 +134,7 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
     await act(async () => {
       fireEvent.keyDown(field, { key: "Enter" });
     });
-    await within(section).findByText("CN=Synthetic Signer, O=Meridian Exports Private Limited, C=IN");
+    await within(section).findByText("CN=Synthetic Signer, O=Demo Exports Private Limited, C=IN");
     await waitFor(() => expect(section.querySelector('input[type="password"]')).toBeNull());
 
     for (const secret of [SECRET, MOCK_WRONG_PASSWORD]) {
@@ -148,7 +148,7 @@ describe("signing certificate (E08, SET-02 signatories)", () => {
     setCurrentDemo("demo_viewer");
     setMockSigningCertificate(WITHOUT_CERT.id, {
       signatory_id: WITHOUT_CERT.id,
-      subject: "CN=Priya Nair, O=Meridian Exports Private Limited, C=IN",
+      subject: "CN=Priya Nair, O=Demo Exports Private Limited, C=IN",
       issuer: "CN=Synthetic CA",
       serial: "AB12",
       not_before: "2026-01-01T00:30:00Z",

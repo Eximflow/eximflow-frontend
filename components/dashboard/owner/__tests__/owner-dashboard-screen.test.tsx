@@ -106,7 +106,7 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
 
     // Top buyers: names link to their party, share is shown as the API states it, null share is "Not stated".
     const buyers = block("top-buyers");
-    expect(within(buyers).getByRole("link", { name: "Northwind Trading GmbH" })).toHaveAttribute("href", d.top_buyers[0].href);
+    expect(within(buyers).getByRole("link", { name: "Demo Northwind GmbH" })).toHaveAttribute("href", d.top_buyers[0].href);
     expect(within(buyers).getByText("26.51% of turnover")).toBeInTheDocument();
     expect(within(buyers).getByText("24.62% of turnover")).toBeInTheDocument();
     expect(within(buyers).getByText("Not stated")).toBeInTheDocument();
@@ -201,7 +201,7 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
     expect(within(block("order-book")).getByText("USD 410,000.00")).toBeInTheDocument();
     expect(within(block("order-book")).queryByText("Hidden for your role")).toBeNull();
     // Counts, names and the pipeline stay.
-    expect(within(block("top-buyers")).getByRole("link", { name: "Northwind Trading GmbH" })).toBeInTheDocument();
+    expect(within(block("top-buyers")).getByRole("link", { name: "Demo Northwind GmbH" })).toBeInTheDocument();
     expect(within(block("pipeline")).getByText("12")).toBeInTheDocument();
     expect(within(block("order-book")).getByText("17 open orders")).toBeInTheDocument();
     expect(within(block("overdue")).getByText("4 overdue invoices")).toBeInTheDocument();

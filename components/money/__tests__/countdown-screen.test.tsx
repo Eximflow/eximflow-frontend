@@ -89,7 +89,7 @@ describe("ac1 list", () => {
     // Bill date, customer, bank code (the pack's own label), outstanding per currency (zero lines are left out).
     const row = screen.getAllByText("4410560")[0].closest("[role=row]") as HTMLElement;
     expect(within(row).getByText("6390005000009")).toBeTruthy();
-    expect(within(row).getByText("Veldhuis Pharma B.V.")).toBeTruthy();
+    expect(within(row).getByText("Demo Pharma B.V.")).toBeTruthy();
     expect(within(row).getByText(/8,000\.00/)).toBeTruthy();
     expect(within(row).getByText(/6,500\.00/)).toBeTruthy();
     const paid = screen.getAllByText("4410981")[0].closest("[role=row]") as HTMLElement;

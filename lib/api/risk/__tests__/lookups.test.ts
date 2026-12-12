@@ -21,7 +21,7 @@ describe("risk lookups (mock world)", () => {
   it("finds shipments by ref or buyer and carries what the forms prefill", async () => {
     const [s] = await searchShipments("0418");
     expect(s.ref).toBe("EXP-2026-0418");
-    expect(s.buyer_name).toBe("Al Noor Polymers Trading LLC");
+    expect(s.buyer_name).toBe("Demo Noor Polymers Trading LLC");
     expect(s.sales_order_ref).toMatch(/^SO-/);
     expect((await searchShipments("Mekong")).map((x) => x.ref)).toEqual(["EXP-2026-0388"]);
     expect(worldShipmentOption(s.id)?.ref).toBe("EXP-2026-0418");

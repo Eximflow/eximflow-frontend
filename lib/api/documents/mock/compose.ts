@@ -20,7 +20,7 @@ const party = (p: PartySpec): Json => ({
 
 const day = (d: number, now = new Date()) => new Date(now.getTime() + d * 86_400_000).toISOString().slice(0, 10);
 
-export const LETTERHEAD = ["Meridian Exports Private Limited", "Lotus Corporate Park, Goregaon (E), Mumbai 400063, India", "IEC 0316928471 · GSTIN 27AAJCM4821K1Z7 · exports@meridian-exports.example"];
+export const LETTERHEAD = ["Demo Exports Private Limited", "Lotus Corporate Park, Goregaon (E), Mumbai 400063, India", "IEC 0316928471 · GSTIN 27AAJCM4821K1Z7 · exports@demo-exports.example"];
 
 /** The data a generated document of `type` prints for this shipment (ComposeContext as JSON). */
 export function composeContext(s: ShipmentSpec, type: ComposeDocType, docNumber: string, docDate: string, now = new Date(), purpose?: string): Record<string, Json> {

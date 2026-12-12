@@ -64,7 +64,7 @@ export interface DeskCase {
   subject_id: string;
   /** "EXP-0418" */
   subject_ref: string;
-  /** "Cumin seeds to Al Noor Foodstuff Trading, Jebel Ali" */
+  /** "Cumin seeds to Demo Noor Foodstuff Trading, Jebel Ali" */
   subject_label: string;
   status: DeskCaseStatus;
   open_items: OpenItem[];

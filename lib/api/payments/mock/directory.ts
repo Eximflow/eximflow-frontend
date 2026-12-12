@@ -1,7 +1,7 @@
 /**
  * Synthetic directory the money mock adapter hangs off: customers in many countries, their sales orders and
  * shipments, the workspace's bank accounts, vendors, and recorded FX rates. Invented names only; the demo company
- * is Meridian Exports on the India pack, but buyers, currencies and rules span the world.
+ * is Demo Exports on the India pack, but buyers, currencies and rules span the world.
  */
 import { dayFromNow } from "@/lib/api/core/mock";
 import type { RateRow } from "../logic";
@@ -53,8 +53,8 @@ export interface Customer {
 const history = (late: number, n = 5) => Array.from({ length: n }, (_, i) => ({ due_offset: -400 + i * 60, paid_offset: -400 + i * 60 + late + (i % 2) }));
 
 export const CUSTOMERS: readonly Customer[] = [
-  { id: uid(KIND.customer, 1), name: "Rhein Chemie Handel GmbH", country: "DE", contact: "Jana Vogel", history: history(0) },
-  { id: uid(KIND.customer, 2), name: "Al Noor Trading LLC", country: "AE", contact: "Omar Haddad", history: history(4) },
+  { id: uid(KIND.customer, 1), name: "Demo Chemie Handel GmbH", country: "DE", contact: "Jana Vogel", history: history(0) },
+  { id: uid(KIND.customer, 2), name: "Demo Noor Trading LLC", country: "AE", contact: "Omar Haddad", history: history(4) },
   { id: uid(KIND.customer, 3), name: "Sabor do Campo Alimentos Ltda", country: "BR", contact: "Luiza Prado", history: history(12) },
   { id: uid(KIND.customer, 4), name: "Savannah Agro Supplies Ltd", country: "KE", contact: "Wanjiru Kamau", history: history(21, 4) },
   { id: uid(KIND.customer, 5), name: "Mekong Textiles JSC", country: "VN", contact: "Tran Minh Anh", history: history(-2) },
@@ -182,7 +182,7 @@ export interface VendorRef {
 
 export const VENDORS: readonly VendorRef[] = [
   { id: uid(KIND.vendor, 1), name: "Bluewater Freight Forwarders Pvt Ltd", country: "IN" },
-  { id: uid(KIND.vendor, 2), name: "Harbourline Customs Brokers", country: "IN" },
+  { id: uid(KIND.vendor, 2), name: "Demo Harbour Customs Brokers", country: "IN" },
   { id: uid(KIND.vendor, 3), name: "Konkan Road Carriers", country: "IN" },
   { id: uid(KIND.vendor, 4), name: "Veritas Inspection Services", country: "IN" },
   { id: uid(KIND.vendor, 5), name: "HDFC Bank trade services", country: "IN" },
@@ -214,4 +214,4 @@ export const FX_RATES: readonly RateRow[] = [
   rate(10, "GBP", "INR", "105.6000", -170, "bank"),
 ];
 
-export const WORKSPACE = { company: "Meridian Exports", pack: "IN", baseCurrency: "INR", timeZone: "Asia/Kolkata" } as const;
+export const WORKSPACE = { company: "Demo Exports", pack: "IN", baseCurrency: "INR", timeZone: "Asia/Kolkata" } as const;

@@ -8,7 +8,7 @@ import { BRAND_LIMITS, DELETE_GRACE_DAYS, isTimeZone, signatoryErrors, type Bran
 
 let tenant = tenantFixture();
 /** Synthetic logo (inline SVG) so mock mode shows a real image. */
-const DEMO_LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160"><rect x="24" y="44" width="72" height="72" rx="16" fill="#0E3A5B"/><path d="M42 98V62l18 20 18-20v36" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><text x="116" y="92" font-family="Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#0E3A5B">Meridian</text><text x="118" y="118" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="5" fill="#5B6B79">EXPORTS</text></svg>`)}`;
+const DEMO_LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160"><rect x="24" y="44" width="72" height="72" rx="16" fill="#0E3A5B"/><path d="M42 98V62l18 20 18-20v36" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><text x="116" y="92" font-family="Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#0E3A5B">Demo</text><text x="118" y="118" font-family="Helvetica,Arial,sans-serif" font-size="17" letter-spacing="5" fill="#5B6B79">EXPORTS</text></svg>`)}`;
 let brand: Brand = { logo: { kind: "logo", mime_type: "image/svg+xml", url: DEMO_LOGO, width: 480, height: 160 }, letterhead: null };
 onMockReset(() => {
   tenant = tenantFixture();

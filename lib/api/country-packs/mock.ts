@@ -10,7 +10,7 @@ import type { CountryPacksApi } from "./api";
 import { KNOWN_PACKS, PACK_PARAMETERS } from "./fixtures";
 import { valueOn, type CountryPackDetail, type CountryPackList } from "./logic";
 
-/** Enabled packs per home pack: each demo workspace (Meridian → IN, Nordhafen → EU) keeps its own. */
+/** Enabled packs per home pack: each demo workspace (Demo → IN, Nordhafen → EU) keeps its own. */
 const enabledByHome = new Map<string, string[]>();
 onMockReset(() => {
   enabledByHome.clear();

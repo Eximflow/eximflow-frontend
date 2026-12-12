@@ -62,11 +62,11 @@ const VIEW: ConsistencyRead = {
         { source: "LC", value: "TO ORDER OF NORDBANK AG", status: "ok", flags: [{ rule_key: "lc.consignee", rule_name: "Consignee as the LC requires", severity: "blocking", role: "reference", explanation: "The LC asks for consignment to the bank's order." }] },
         {
           source: "BL_DRAFT",
-          value: "Rhein Chemie GmbH",
+          value: "Demo Chemie GmbH",
           document_id: "b1",
           status: "mismatch",
           severity: "blocking",
-          flags: [{ rule_key: "lc.consignee", rule_name: "Consignee as the LC requires", severity: "blocking", role: "subject", explanation: "Consignee on the BL draft reads Rhein Chemie GmbH.", discrepancy_id: null, decision: null }],
+          flags: [{ rule_key: "lc.consignee", rule_name: "Consignee as the LC requires", severity: "blocking", role: "subject", explanation: "Consignee on the BL draft reads Demo Chemie GmbH.", discrepancy_id: null, decision: null }],
         },
         { source: "EXPORT_DECL", value: null, status: "empty", flags: [] },
       ],
@@ -115,12 +115,12 @@ describe("DOC-09 consistency screen", () => {
     const rows = within(table).getAllByRole("row");
     expect(within(rows[1]).getByText("Consignee")).toBeInTheDocument();
     expect(within(rows[2]).getByText("Gross weight (kg)")).toBeInTheDocument();
-    expect(within(table).getByText("Rhein Chemie GmbH").closest("td")).toHaveClass("bg-block-tint");
+    expect(within(table).getByText("Demo Chemie GmbH").closest("td")).toHaveClass("bg-block-tint");
     expect(within(rows[2]).getAllByText("—").length).toBeGreaterThan(0);
     const detail = screen.getByRole("region", { name: "Consignee across the documents" });
     expect(within(detail).getByText("Compared with Letter of credit")).toBeInTheDocument();
     expect(within(detail).getByText("Consignee as the LC requires")).toBeInTheDocument();
-    expect(within(detail).getByText("Consignee on the BL draft reads Rhein Chemie GmbH.")).toBeInTheDocument();
+    expect(within(detail).getByText("Consignee on the BL draft reads Demo Chemie GmbH.")).toBeInTheDocument();
     expect(within(detail).getByText("Run the check to decide it.")).toBeInTheDocument();
   });
 
@@ -157,7 +157,7 @@ describe("DOC-09 consistency screen", () => {
     const list = await screen.findByRole("list", { name: "Fields across the shipment's documents" });
     expect(screen.queryByRole("table")).toBeNull();
     await waitFor(() => expect(within(list).getAllByRole("listitem")).toHaveLength(2));
-    expect(within(list).getAllByText("Rhein Chemie GmbH").length).toBeGreaterThan(0);
+    expect(within(list).getAllByText("Demo Chemie GmbH").length).toBeGreaterThan(0);
     expect(within(list).queryByText("Export declaration")).toBeNull();
   });
 });

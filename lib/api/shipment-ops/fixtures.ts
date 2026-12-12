@@ -1,6 +1,6 @@
 /**
  * Synthetic shipments for the shipment-ops mocks (SHIP-CORE-STANDIN, see ./context.ts). Buyers in Germany, the
- * USA, the Netherlands, Korea, the UAE, Brazil, Kenya and Vietnam; the exporter is the demo company (Meridian
+ * USA, the Netherlands, Korea, the UAE, Brazil, Kenya and Vietnam; the exporter is the demo company (Demo
  * Exports), but nothing here is India-specific beyond its ports of loading. All companies, people and numbers
  * are invented.
  */
@@ -41,13 +41,13 @@ function party(n: number, name: string, country: string, address: string, contac
   };
 }
 
-export const MERIDIAN = party(1, "Meridian Exports Pvt Ltd", "IN", "Plot 14, Sector 3, Vashi\nNavi Mumbai 400703\nIndia", [["Priya Kulkarni", "priya.kulkarni@meridian-exports.example", "+91 98200 11223"]], "27AAACM1234F1Z5");
+export const MERIDIAN = party(1, "Demo Exports Pvt Ltd", "IN", "Plot 14, Sector 3, Vashi\nNavi Mumbai 400703\nIndia", [["Priya Kulkarni", "priya.kulkarni@demo-exports.example", "+91 98200 11223"]], "27AAACM1234F1Z5");
 
 export const PARTIES = {
-  rhein: party(11, "Rhein Chemie Handel GmbH", "DE", "Hafenstraße 41\n20457 Hamburg\nGermany", [["Jonas Weber", "j.weber@rhein-chemie.example", null]], "DE298441176"),
-  savannah: party(12, "Savannah Auto Parts LLC", "US", "1200 Bay Street\nSavannah, GA 31401\nUnited States", [["Dana Brooks", "dana@savannah-auto.example", null]], "58-4417720"),
+  rhein: party(11, "Demo Chemie Handel GmbH", "DE", "Hafenstraße 41\n20457 Hamburg\nGermany", [["Jonas Weber", "j.weber@rhein-chemie.example", null]], "DE298441176"),
+  savannah: party(12, "Demo Auto Parts LLC", "US", "1200 Bay Street\nSavannah, GA 31401\nUnited States", [["Dana Brooks", "dana@savannah-auto.example", null]], "58-4417720"),
   hanseatic: party(13, "Hanseatic Pharma Trading GmbH", "DE", "Spitalerstraße 9\n20095 Hamburg\nGermany", [["Lena Hoffmann", "l.hoffmann@hanseatic-pharma.example", null]], "DE311208843"),
-  busan: party(14, "Busan Textile Co., Ltd.", "KR", "88 Jungang-daero, Jung-gu\nBusan 48939\nRepublic of Korea", [["Kim Min-jun", "mj.kim@busan-textile.example", null]], "602-81-44118"),
+  busan: party(14, "Demo Textile Co., Ltd.", "KR", "88 Jungang-daero, Jung-gu\nBusan 48939\nRepublic of Korea", [["Kim Min-jun", "mj.kim@busan-textile.example", null]], "602-81-44118"),
   alsafa: party(15, "Al Safa Foodstuff Trading LLC", "AE", "Warehouse 7, Al Quoz Industrial 3\nDubai\nUnited Arab Emirates", [["Rashid Al Mansoori", "rashid@alsafa-food.example", "+971 50 118 2290"]], "100384471200003"),
   porto: party(16, "Porto Santos Bombas Ltda.", "BR", "Av. Conselheiro Nébias, 700\nSantos - SP, 11045-002\nBrazil", [["Mariana Costa", "mariana.costa@portosantos.example", "+55 13 99812 4410"]], "12.345.678/0001-95"),
   afya: party(17, "Afya Medical Supplies Ltd", "KE", "Mombasa Road, Godown 12\nNairobi 00100\nKenya", [["Wanjiru Kamau", "w.kamau@afya-medical.example", "+254 712 448 301"]], "P051447820K"),

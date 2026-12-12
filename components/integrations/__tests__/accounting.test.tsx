@@ -33,7 +33,7 @@ const problem = (status: number, detail: string, code: string, details: Record<s
 const status = (provider: AccountingProvider, over: Partial<AccountingStatus> = {}): AccountingStatus => ({
   provider,
   status: "connected",
-  external_org_name: "Meridian Exports Ltd",
+  external_org_name: "Demo Exports Ltd",
   connected_at: new Date(Date.now() - 20 * 86_400_000).toISOString(),
   counts: { pending: 1, waiting: 1, failed: 1, done_today: 14 },
   last_success_at: new Date(Date.now() - 14 * 60_000).toISOString(),
@@ -112,13 +112,13 @@ const card = (name: string) => screen.getByRole("heading", { name, level: 3 }).c
 
 describe("SET-13 cards (AC1)", () => {
   it("ac1_card_status", async () => {
-    await serve("demo_owner", { statuses: { xero: status("xero"), quickbooks: null, zoho_books: status("zoho_books", { status: "needs_reconnect", external_org_name: "Meridian Exports Pvt Ltd", counts: { pending: 0, waiting: 0, failed: 0, done_today: 0 } }) } });
+    await serve("demo_owner", { statuses: { xero: status("xero"), quickbooks: null, zoho_books: status("zoho_books", { status: "needs_reconnect", external_org_name: "Demo Exports Pvt Ltd", counts: { pending: 0, waiting: 0, failed: 0, done_today: 0 } }) } });
     renderWithProviders(<IntegrationsScreen />);
     const xero = card("Xero");
     await within(xero).findByText("Connected");
     expect(within(xero).getByText("14 synced today")).toBeTruthy();
     expect(within(xero).getByText("1 waiting for a mapping")).toBeTruthy();
-    expect(within(xero).getByText("Meridian Exports Ltd")).toBeTruthy();
+    expect(within(xero).getByText("Demo Exports Ltd")).toBeTruthy();
     expect(within(xero).getByRole("link", { name: /Open/ }).getAttribute("href")).toBe("/integrations/accounting/xero");
 
     const qb = card("QuickBooks Online");

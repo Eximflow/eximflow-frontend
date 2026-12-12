@@ -1863,7 +1863,7 @@ export function uploadBrandImage(kind: "logo" | "letterhead", file: { size: numb
   if (file.size > limit) throw mockError(413, `The image is larger than ${limit / 1024} KB.`, { code: "too_large" });
   const w = kind === "logo" ? 480 : 2480;
   const h = kind === "logo" ? 160 : 360;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#f4f4f0"/><text x="24" y="${h / 2 + 12}" font-size="36" font-family="Helvetica" fill="#1d1d1b">Meridian Exports</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="#f4f4f0"/><text x="24" y="${h / 2 + 12}" font-size="36" font-family="Helvetica" fill="#1d1d1b">Demo Exports</text></svg>`;
   const img: BrandImage = { kind, mime_type: mime, width: w, height: h, url: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}` };
   state.brand = { ...state.brand, [kind]: img };
   emit("workspace.brand_changed", "workspace", "brand", { kind });

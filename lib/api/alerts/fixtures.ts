@@ -1,5 +1,5 @@
 /**
- * Synthetic alerts for Meridian (mock mode and tests): one per kind (all 14), in the server's order (severity, then
+ * Synthetic alerts for Demo (mock mode and tests): one per kind (all 14), in the server's order (severity, then
  * due date). Dates are relative to the workspace day (`dayKey`), never the UTC day, so countdowns stay right at
  * midnight in any zone. `actions` here is the full set; the mock trims snooze and assign for people who may not write.
  */
@@ -30,7 +30,7 @@ interface Spec {
 export const SEVERITY_LABELS: Record<AlertSeverity, string> = { critical: "Act now", warning: "Needs attention", info: "For information" };
 
 const SPECS: Spec[] = [
-  { kind: "proceeds_deadline_passed", label: "Proceeds deadline passed", severity: "critical", subject: "invoice", ref: "INV-26-0141", href: (i) => `/payments/invoices/${i}`, in: -9, title: (r, d) => `Proceeds of ${r} were due by ${d}`, message: "Northwind Trading GmbH · USD 12,400.00 not yet realised", amount: { currency: "USD", amount: "12400.0000" } },
+  { kind: "proceeds_deadline_passed", label: "Proceeds deadline passed", severity: "critical", subject: "invoice", ref: "INV-26-0141", href: (i) => `/payments/invoices/${i}`, in: -9, title: (r, d) => `Proceeds of ${r} were due by ${d}`, message: "Demo Northwind GmbH · USD 12,400.00 not yet realised", amount: { currency: "USD", amount: "12400.0000" } },
   { kind: "lc_presentation_closing", label: "LC presentation window closing", severity: "critical", subject: "lc", ref: "LC-0007", href: (i) => `/letters-of-credit/${i}`, in: 1, title: (r) => `Documents under ${r} must reach the bank tomorrow`, message: "Presentation period ends in 1 day", amount: { currency: "EUR", amount: "38500.0000" } },
   { kind: "ebrc_missing", label: "e-BRC missing", severity: "critical", subject: "shipping_bill", ref: "SB-2026-0418", href: (i) => `/customs/${i}`, in: -3, title: (r) => `No realisation certificate yet for ${r}`, message: "Payment received; the bank has not issued the certificate", amount: null },
   { kind: "proceeds_deadline_near", label: "Proceeds deadline near", severity: "warning", subject: "invoice", ref: "INV-26-0152", href: (i) => `/payments/invoices/${i}`, in: 6, title: (r, d) => `Proceeds of ${r} are due by ${d}`, message: "Atlas Foods LLC · USD 21,800.00 outstanding", amount: { currency: "USD", amount: "21800.0000" } },
@@ -43,7 +43,7 @@ const SPECS: Spec[] = [
   { kind: "lc_amendment_pending", label: "LC amendment pending", severity: "info", subject: "lc", ref: "LC-0009", href: (i) => `/letters-of-credit/${i}`, in: null, title: (r) => `An amendment to ${r} is waiting for your answer`, message: "Raised by the issuing bank", amount: null },
   { kind: "quotation_below_margin_floor", label: "Quotation below margin floor", severity: "info", subject: "quotation", ref: "QUO-26-0204", href: (i) => `/sales/quotations/${i}`, in: null, title: (r) => `Quotation ${r} is below the margin floor`, message: "Margin 4.1% against a floor of 8%", amount: { currency: "USD", amount: "18200.0000" } },
   { kind: "documents_incomplete", label: "Documents incomplete", severity: "info", subject: "shipment", ref: "SHP-26-0087", href: (i) => `/shipments/${i}`, in: 4, title: (r) => `Documents for ${r} are incomplete`, message: "2 of 9 documents missing", amount: null },
-  { kind: "proceeds_caution_risk", label: "Unrealised proceeds near the regulator's limit", severity: "warning", subject: "customs_declaration", ref: CAUTION_BILL_REF, href: (i) => `/payments/realisation/countdown?declaration_id=${i}`, in: CAUTION_DAYS, title: (r, d) => `Proceeds of shipping bill ${r}: ${CAUTION_RULE} from ${d}`, message: "Veldhuis Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised", amount: { currency: "USD", amount: "8000.0000" }, date: cautionDate },
+  { kind: "proceeds_caution_risk", label: "Unrealised proceeds near the regulator's limit", severity: "warning", subject: "customs_declaration", ref: CAUTION_BILL_REF, href: (i) => `/payments/realisation/countdown?declaration_id=${i}`, in: CAUTION_DAYS, title: (r, d) => `Proceeds of shipping bill ${r}: ${CAUTION_RULE} from ${d}`, message: "Demo Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised", amount: { currency: "USD", amount: "8000.0000" }, date: cautionDate },
   { kind: "incentive_unclaimed", label: "Incentive not claimed", severity: "info", subject: "shipping_bill", ref: "SB-2026-0402", href: (i) => `/customs/${i}`, in: 30, title: (r) => `Incentive on ${r} is not claimed`, message: "Claim window closes in 30 days", amount: { currency: "INR", amount: "41250.0000" } },
 ];
 

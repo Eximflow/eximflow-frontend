@@ -41,7 +41,7 @@ test.describe("Accounting books (SET-13)", () => {
   test("the page shows the connection, the mapping and the sync log", async ({ page }) => {
     await page.goto("/integrations/accounting/xero");
     const status = page.getByRole("region", { name: "Connection" });
-    await expect(status).toContainText("Meridian Exports Ltd");
+    await expect(status).toContainText("Demo Exports Ltd");
     await expect(page.getByRole("form", { name: "Mapping" })).toBeVisible();
     const log = page.getByRole("region", { name: "Sync log" });
     await expect(log.getByTestId("accounting-log-row")).toHaveCount(7);

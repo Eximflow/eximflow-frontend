@@ -43,7 +43,7 @@ describe("contacts", () => {
     expect(toE164("+49 (40) 3090-1122")).toBe("+494030901122");
     expect(toE164("0049 40 3090 1122")).toBe("+494030901122");
     expect(toE164("040 3090")).toBeNull();
-    expect(normalizeEmail(" J.Albrecht@Rhein-Chemie.EXAMPLE ")).toBe("J.Albrecht@rhein-chemie.example");
+    expect(normalizeEmail(" J.Albrecht@Demo Chemie.EXAMPLE ")).toBe("J.Albrecht@rhein-chemie.example");
     expect(normalizeEmail("no-at-sign")).toBeNull();
     expect(normalizeEmail("a@b")).toBeNull();
   });
@@ -135,9 +135,9 @@ describe("party", () => {
     expect(partyStatus(byKey("valencia"))).toBe("archived");
   });
 
-  it("finds the duplicate of Rhein Chemie by name, shared EORI and email domain", () => {
-    expect(nameKey("Rhein-Chemie Handels GmbH")).toBe(nameKey("Rhein Chemie Handels GmbH"));
-    expect(nameSimilarity("Busan Textile Co., Ltd.", "Busan Textiles")).toBeGreaterThan(0.75);
+  it("finds the duplicate of Demo Chemie by name, shared EORI and email domain", () => {
+    expect(nameKey("Demo Chemie Handels GmbH")).toBe(nameKey("Demo Chemie Handels GmbH"));
+    expect(nameSimilarity("Demo Textile Co., Ltd.", "Demo Textiles")).toBeGreaterThan(0.75);
     const dup = byKey("dup-rhein");
     const matches = findDuplicates(dup, seed.parties);
     expect(matches[0].party.id).toBe(PARTY_IDS["rhein-chemie"]);
@@ -148,7 +148,7 @@ describe("party", () => {
 
   it("maps to row and overview view models; money hidden for roles that can't see it", () => {
     const row = toPartyRow(byKey("rhein-chemie"));
-    expect(row).toMatchObject({ name: "Rhein Chemie", incoterm: "CIF Hamburg", creditLimit: { amount: "750000.00", currency: "EUR" }, status: "active" });
+    expect(row).toMatchObject({ name: "Demo Chemie", incoterm: "CIF Hamburg", creditLimit: { amount: "750000.00", currency: "EUR" }, status: "active" });
     expect(partyName({ legal_name: "A GmbH", display_name: " " })).toBe("A GmbH");
     const summary: PartySummary = {
       party_id: "p", open_quotations: 1, open_sales_orders: 2, open_sales_order_value: [{ currency: "EUR", amount: "10.00", count: 2, overdue_amount: "0" }], open_purchase_orders: 0, active_shipments: 1,
@@ -158,7 +158,7 @@ describe("party", () => {
     expect(v.overdue).toEqual([{ amount: "40.00", currency: "EUR" }]);
     expect(v.attention).toEqual(["overdue_invoices", "unverified_bank_accounts"]);
     expect(toOverview({ ...summary, receivables_visible: false, receivables: [] }).receivables).toBeNull();
-    expect(normalizeEmailDomain("Jonas@Rhein-Chemie.Example")).toBe("rhein-chemie.example");
+    expect(normalizeEmailDomain("Jonas@Demo Chemie.Example")).toBe("rhein-chemie.example");
     expect(normalizeWebsite("not a site")).toBeNull();
   });
 });

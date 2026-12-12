@@ -7,7 +7,7 @@
  *   shell.openPalette();          // ⌘K
  *   shell.openNotifications();
  *   shell.openAssist("comments"); // ⌘J opens on Purser
- *   useBreadcrumb("EXP-0418 · Rhein Chemie");   // names the last crumb in the top bar
+ *   useBreadcrumb("EXP-0418 · Demo Chemie");   // names the last crumb in the top bar
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { patchShell, shellStore } from "./shell-state";
@@ -80,7 +80,7 @@ export function ShellContextProvider({ children, focus = false }: { children: Re
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-/** Name the current record in the top bar's breadcrumbs ("EXP-0418 · Rhein Chemie"). Cleared on unmount. */
+/** Name the current record in the top bar's breadcrumbs ("EXP-0418 · Demo Chemie"). Cleared on unmount. */
 export function useBreadcrumb(label: string | null | undefined): void {
   const { setCrumb } = useShell();
   useEffect(() => {

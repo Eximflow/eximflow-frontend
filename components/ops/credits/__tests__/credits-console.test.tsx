@@ -55,13 +55,13 @@ describe("platform console credits (#265)", () => {
     expect(rowIds()).toEqual([NORDHAFEN_REQ!.id, MERIDIAN_REQ!.id]);
     const first = table().querySelector(`tr[data-request="${NORDHAFEN_REQ!.id}"]`) as HTMLElement;
     expect(first).toHaveTextContent("CR-0193D4B7");
-    expect(first).toHaveTextContent("Nordhafen Handel Synthetic");
+    expect(first).toHaveTextContent("Demo Handel Synthetic");
     expect(first).toHaveTextContent("Month-end close needs the document reader");
     expect(first).toHaveTextContent("3.5 then / 3.5 now");
     expect(first).toHaveTextContent("finance@nordhafen.example");
     const second = table().querySelector(`tr[data-request="${MERIDIAN_REQ!.id}"]`) as HTMLElement;
     expect(second).toHaveTextContent("0 then / 0 now");
-    expect(within(second).getByRole("link", { name: "Meridian Exports Synthetic" })).toHaveAttribute("href", `/ops/workspaces/${MERIDIAN}/credits`);
+    expect(within(second).getByRole("link", { name: "Demo Exports Synthetic" })).toHaveAttribute("href", `/ops/workspaces/${MERIDIAN}/credits`);
     expect(tab("Open")).toHaveTextContent("2");
 
     // the tabs switch status
@@ -78,7 +78,7 @@ describe("platform console credits (#265)", () => {
     const user = userEvent.setup();
     inConsole(<RequestsScreen />);
     await screen.findByRole("table", { name: "Credit requests" });
-    await user.click(within(table()).getByRole("button", { name: "Grant credits to Meridian Exports Synthetic" }));
+    await user.click(within(table()).getByRole("button", { name: "Grant credits to Demo Exports Synthetic" }));
     const dialog = await screen.findByRole("dialog");
     // the default is 1,500
     expect(within(dialog).getByRole("textbox", { name: /Amount/ })).toHaveValue("1500");
@@ -99,7 +99,7 @@ describe("platform console credits (#265)", () => {
     await user.type(within(dialog).getByRole("textbox", { name: "Note Optional" }), "Welcome");
     await user.click(within(dialog).getByRole("button", { name: "Grant" }));
 
-    expect(await screen.findByText("1,500 credits added to Meridian Exports Synthetic.")).toBeVisible();
+    expect(await screen.findByText("1,500 credits added to Demo Exports Synthetic.")).toBeVisible();
     expect(creditsMockCalls).toEqual([{ op: "grant", tenantId: MERIDIAN, requestId: MERIDIAN_REQ!.id, ifMatch: '"1"', body: { amount: "1500", note: "Welcome" } }]);
     // the row left the Open tab and is on Granted
     await waitFor(() => expect(rowIds()).toEqual([NORDHAFEN_REQ!.id]));
@@ -112,7 +112,7 @@ describe("platform console credits (#265)", () => {
     const user = userEvent.setup();
     inConsole(<RequestsScreen />);
     await screen.findByRole("table", { name: "Credit requests" });
-    await user.click(within(table()).getByRole("button", { name: "Decline the request from Nordhafen Handel Synthetic" }));
+    await user.click(within(table()).getByRole("button", { name: "Decline the request from Demo Handel Synthetic" }));
     const dialog = await screen.findByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: "Decline" }));
     expect(await within(dialog).findByText("Enter a note.")).toBeVisible();
@@ -120,7 +120,7 @@ describe("platform console credits (#265)", () => {
 
     await user.type(within(dialog).getByRole("textbox", { name: "Note" }), "Use the monthly credits first");
     await user.click(within(dialog).getByRole("button", { name: "Decline" }));
-    expect(await screen.findByText("Request CR-0193D4B7 from Nordhafen Handel Synthetic declined.")).toBeVisible();
+    expect(await screen.findByText("Request CR-0193D4B7 from Demo Handel Synthetic declined.")).toBeVisible();
     expect(creditsMockCalls).toEqual([{ op: "decline", tenantId: NORDHAFEN, requestId: NORDHAFEN_REQ!.id, ifMatch: '"1"', body: { note: "Use the monthly credits first" } }]);
     await waitFor(() => expect(rowIds()).toEqual([MERIDIAN_REQ!.id]));
   });
@@ -132,7 +132,7 @@ describe("platform console credits (#265)", () => {
 
     // someone else resolved Nordhafen first: 409 credit_request_closed, message, and the row is gone after the refetch
     resolveCreditRequestBehindBack(NORDHAFEN_REQ!.id);
-    await user.click(within(table()).getByRole("button", { name: "Grant credits to Nordhafen Handel Synthetic" }));
+    await user.click(within(table()).getByRole("button", { name: "Grant credits to Demo Handel Synthetic" }));
     await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "Grant" }));
     expect(await screen.findByText("Someone already resolved this request.")).toBeVisible();
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
@@ -140,7 +140,7 @@ describe("platform console credits (#265)", () => {
 
     // the request changed under us: 412, message, and the retry carries the fresh version
     bumpCreditRequestVersion(MERIDIAN_REQ!.id);
-    await user.click(within(table()).getByRole("button", { name: "Decline the request from Meridian Exports Synthetic" }));
+    await user.click(within(table()).getByRole("button", { name: "Decline the request from Demo Exports Synthetic" }));
     const dialog = await screen.findByRole("dialog");
     await user.type(within(dialog).getByRole("textbox", { name: "Note" }), "No");
     await user.click(within(dialog).getByRole("button", { name: "Decline" }));
@@ -148,7 +148,7 @@ describe("platform console credits (#265)", () => {
     expect(creditsMockCalls.at(-1)).toMatchObject({ op: "decline", ifMatch: '"1"' });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 
-    await user.click(await within(table()).findByRole("button", { name: "Decline the request from Meridian Exports Synthetic" }));
+    await user.click(await within(table()).findByRole("button", { name: "Decline the request from Demo Exports Synthetic" }));
     await user.type(within(await screen.findByRole("dialog")).getByRole("textbox", { name: "Note" }), "No");
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Decline" }));
     await waitFor(() => expect(creditsMockCalls.at(-1)).toMatchObject({ op: "decline", ifMatch: '"2"' }));
@@ -230,7 +230,7 @@ describe("platform console credits (#265)", () => {
     unmount();
 
     inConsole(<WorkspaceCreditsScreen workspaceId={NORDHAFEN!} />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Nordhafen Handel Synthetic" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "Demo Handel Synthetic" })).toBeVisible();
     expect(screen.getByTestId("ops-credits-balance")).toHaveTextContent("3.5");
     expect(screen.queryByRole("button", { name: /Add credits|Deduct credits/ })).toBeNull();
   });
@@ -279,7 +279,7 @@ describe("platform console credits (#265)", () => {
     expect(await screen.findByText("Couldn't load this workspace's credits.")).toBeVisible();
     setCreditsMock({ list: "data" });
     await user.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("heading", { level: 1, name: "Meridian Exports Synthetic" })).toBeVisible();
+    expect(await screen.findByRole("heading", { level: 1, name: "Demo Exports Synthetic" })).toBeVisible();
   });
 
   it("idempotency key survives a retry and rotates with the body", async () => {

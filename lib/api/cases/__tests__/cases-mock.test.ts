@@ -15,7 +15,7 @@ async function rejects(p: Promise<unknown>): Promise<ApiError> {
   throw new Error("expected a rejection");
 }
 
-const threadWithParty = () => threadsSeed()[0].detail; // PO 4500-2231, Rhein Chemie: a party, no case
+const threadWithParty = () => threadsSeed()[0].detail; // PO 4500-2231, Demo Chemie: a party, no case
 const threadNoParty = () => threadsSeed().find((t) => !t.detail.party_id)!.detail;
 
 beforeEach(() => {

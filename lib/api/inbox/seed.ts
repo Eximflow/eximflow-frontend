@@ -20,8 +20,8 @@ import type {
   ThreadDetail,
 } from "./types";
 
-export const OUR_DOMAINS = ["meridian-exports.example"];
-const ME = "asha@meridian-exports.example";
+export const OUR_DOMAINS = ["demo-exports.example"];
+const ME = "asha@demo-exports.example";
 
 export const SHIPMENT_ID = {
   exp0418: SUBJECT.exp0418,
@@ -37,13 +37,13 @@ export const ORDER_ID = { so0231: SUBJECT.so0231, so0244: uid("so", 244), so0250
 /** Shipments and sales orders a conversation can be linked to in the demo workspace. */
 export function linkTargetsSeed(): LinkTargetOption[] {
   return [
-    { kind: "shipment", id: SHIPMENT_ID.exp0418, label: "EXP-0418", line: "Rhein Chemie Handel GmbH · INNSA → DEHAM · DG class 3" },
-    { kind: "shipment", id: SHIPMENT_ID.exp0421, label: "EXP-0421", line: "Savannah Auto Parts LLC · INMUN → USSAV" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0418, label: "EXP-0418", line: "Demo Chemie Handel GmbH · INNSA → DEHAM · DG class 3" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0421, label: "EXP-0421", line: "Demo Auto Parts LLC · INMUN → USSAV" },
     { kind: "shipment", id: SHIPMENT_ID.exp0415, label: "EXP-0415", line: "Hanseatic Pharma Trading · INNSA → NLRTM" },
-    { kind: "shipment", id: SHIPMENT_ID.exp0409, label: "EXP-0409", line: "Busan Textile Co. · INMAA → KRPUS" },
+    { kind: "shipment", id: SHIPMENT_ID.exp0409, label: "EXP-0409", line: "Demo Textile Co. · INMAA → KRPUS" },
     { kind: "shipment", id: SHIPMENT_ID.exp0402, label: "EXP-0402", line: "Al Safa Foodstuff · INMUN → AEJEA" },
     { kind: "shipment", id: SHIPMENT_ID.exp0397, label: "EXP-0397", line: "Porto Santos Bombas Ltda · INNSA → BRSSZ" },
-    { kind: "order", id: ORDER_ID.so0231, label: "SO-26-0231", line: "Rhein Chemie Handel GmbH · ethyl acetate, 160 drums" },
+    { kind: "order", id: ORDER_ID.so0231, label: "SO-26-0231", line: "Demo Chemie Handel GmbH · ethyl acetate, 160 drums" },
     { kind: "order", id: ORDER_ID.so0244, label: "SO-26-0244", line: "Distribuidora Monterrey · cumin seed, 18 MT" },
     { kind: "order", id: ORDER_ID.so0250, label: "SO-26-0250", line: "Osaka Fine Foods · fennel seed, 6 MT" },
   ];
@@ -293,14 +293,14 @@ export function threadsSeed(): SeedThread[] {
       party: PARTY.rhein,
       order: ORDER_ID.so0231,
       link: "linked",
-      summary: "Rhein Chemie sent PO 4500-2231 for 160 drums of ethyl acetate, CIF Hamburg, shipment before 20 January.",
+      summary: "Demo Chemie sent PO 4500-2231 for 160 drums of ethyl acetate, CIF Hamburg, shipment before 20 January.",
       refs: [["purchase_order", "4500-2231", "subject"]],
       messages: [
         {
           fromName: "Jonas Becker",
           from: "j.becker@rheinchemie.example",
           at: -3 * HOUR,
-          body: "Dear Asha,\n\nplease find attached our purchase order 4500-2231 for 160 drums of ethyl acetate (UN1173), CIF Hamburg. Shipment latest 20 January. Please confirm and send your proforma.\n\nBest regards\nJonas Becker\nRhein Chemie Handel GmbH, Hamburg",
+          body: "Dear Asha,\n\nplease find attached our purchase order 4500-2231 for 160 drums of ethyl acetate (UN1173), CIF Hamburg. Shipment latest 20 January. Please confirm and send your proforma.\n\nBest regards\nJonas Becker\nDemo Chemie Handel GmbH, Hamburg",
           files: [{ name: "PO_4500-2231.pdf", mime: "application/pdf", size: 184_220 }],
         },
       ],
@@ -336,7 +336,7 @@ export function threadsSeed(): SeedThread[] {
       summary: "BlueWave filed the DG declaration for EXP-0418; submission reference to follow.",
       refs: [["internal", "EXP-0418", "body"]],
       messages: [
-        { dir: "outbound", fromName: "Priya Nair", from: "priya@meridian-exports.example", to: ["+971559876543"], at: -2 * HOUR, body: "Ravi, can you file the DG declaration for EXP-0418 today? Cut-off is tomorrow." },
+        { dir: "outbound", fromName: "Priya Nair", from: "priya@demo-exports.example", to: ["+971559876543"], at: -2 * HOUR, body: "Ravi, can you file the DG declaration for EXP-0418 today? Cut-off is tomorrow." },
         { fromName: "Ravi Menon · BlueWave", from: "+971559876543", at: -40 * MIN, body: "DG declaration filed for EXP-0418, ref pending. Will share the submission number by 6 pm." },
       ],
       card: {
@@ -469,7 +469,7 @@ export function threadsSeed(): SeedThread[] {
           fromName: "Wanjiku Mwangi",
           from: "wanjiku@nairobiagro.example",
           at: -5 * HOUR,
-          body: "Hello Meridian team,\n\nkindly quote 2 x 20ft hulled sesame seed, 99.95% purity, CIF Mombasa, shipment January. We need an SGS lab report with each lot. Payment by LC at sight.\n\nRegards,\nWanjiku Mwangi\nNairobi Agro Imports Ltd",
+          body: "Hello Demo team,\n\nkindly quote 2 x 20ft hulled sesame seed, 99.95% purity, CIF Mombasa, shipment January. We need an SGS lab report with each lot. Payment by LC at sight.\n\nRegards,\nWanjiku Mwangi\nNairobi Agro Imports Ltd",
         },
       ],
       card: {
@@ -526,7 +526,7 @@ export function threadsSeed(): SeedThread[] {
       party: PARTY.savannah,
       shipment: SHIPMENT_ID.exp0421,
       link: "linked",
-      summary: "Savannah Auto Parts paid USD 42,800.00 against INV-26-0362; USD 21,400.00 remains.",
+      summary: "Demo Auto Parts paid USD 42,800.00 against INV-26-0362; USD 21,400.00 remains.",
       refs: [["invoice", "INV-26-0362", "subject"]],
       messages: [
         {
@@ -729,9 +729,9 @@ export function threadsSeed(): SeedThread[] {
       messages: [
         {
           fromName: "Kiran Shah",
-          from: "kiran@meridian-exports.example",
+          from: "kiran@demo-exports.example",
           at: -14 * HOUR,
-          forwardedBy: "kiran@meridian-exports.example",
+          forwardedBy: "kiran@demo-exports.example",
           originalFrom: "arrivals@terminal.example",
           body: "FYI — arrival notice from the terminal, container MSKU4471209.",
           files: [{ name: "arrival_notice.pdf", mime: "application/pdf", size: 75_000 }],

@@ -104,7 +104,7 @@ describe("match suggestions", () => {
   });
 
   it("finds several invoices of one customer that add up", () => {
-    const s = suggestMatches({ ...pay, amount: "30000.00", remitter_text: "AL NOOR", payer_party_id: "c2" }, [inv({ id: "1", ref: "INV-1", customer_id: "c2", outstanding: "10000.00", due_date: "2026-10-01" }), inv({ id: "2", ref: "INV-2", customer_id: "c2", outstanding: "20000.00", due_date: "2026-11-01" })], rates, settings);
+    const s = suggestMatches({ ...pay, amount: "30000.00", remitter_text: "DEMO NOOR", payer_party_id: "c2" }, [inv({ id: "1", ref: "INV-1", customer_id: "c2", outstanding: "10000.00", due_date: "2026-10-01" }), inv({ id: "2", ref: "INV-2", customer_id: "c2", outstanding: "20000.00", due_date: "2026-11-01" })], rates, settings);
     const multi = s.find((x) => x.kind === "multi_invoice");
     expect(multi?.lines.map((l) => l.invoice_ref)).toEqual(["INV-1", "INV-2"]);
     expect(multi?.reasons[0].label).toBe("Covers 2 invoices");

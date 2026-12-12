@@ -18,7 +18,7 @@ function answer(o: Partial<PurserMessageRead> = {}): PurserMessageRead {
     stop_reason: null,
     tool_calls: [
       { id: "t1", name: "list_cutoffs", arguments: {}, status: "ok", records: [{ type: "shipment", id: SHIP, label: "EXP-0421" }], message: null },
-      { id: "t2", name: "draft_message", arguments: { summary: "Buyer update to Al Noor" }, status: "ok", records: [], message: "Drafted and waiting in Approvals: Buyer update to Al Noor" },
+      { id: "t2", name: "draft_message", arguments: { summary: "Buyer update to Demo Noor" }, status: "ok", records: [], message: "Drafted and waiting in Approvals: Buyer update to Demo Noor" },
     ],
     citations: [{ type: "shipment", id: SHIP, label: "EXP-0421" }],
     read_untrusted: false,

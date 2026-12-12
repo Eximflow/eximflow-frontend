@@ -1,6 +1,6 @@
 /**
  * The one caution bill the mocks share (BE #885/#998): the proceeds countdown, the alerts feed and money at risk all name
- * shipping bill 4410560 (declaration `cdId(61, 3)` in the proceeds mock, Veldhuis Pharma B.V.) with the limit 9 days away.
+ * shipping bill 4410560 (declaration `cdId(61, 3)` in the proceeds mock, Demo Pharma B.V.) with the limit 9 days away.
  * Kept free of mock state so any domain's fixtures may import it statically.
  */
 export const CAUTION_BILL_N = 3;

@@ -39,7 +39,7 @@ describe("bank submissions: reads", () => {
     expect(all.items).toHaveLength(9);
     const overdue = await api.list({ overdue: true });
     expect(overdue.items.map((s) => s.ref)).toEqual(["BS-26-0004"]);
-    expect(overdue.items[0]).toMatchObject({ overdue: true, drawee_name: "Teintures de Lyon SAS", bank_name: "Harbour Bank Ltd, Fort branch, Mumbai" });
+    expect(overdue.items[0]).toMatchObject({ overdue: true, drawee_name: "Demo Teintures SAS", bank_name: "Harbour Bank Ltd, Fort branch, Mumbai" });
     expect(overdue.items[0].days_to_maturity).toBe(-12);
     expect((await api.list({ lc_id: LC_IDS.alNoor })).items.map((s) => s.ref).sort()).toEqual(["BS-26-0011", "BS-26-0015"]);
     expect((await api.list({ route: "dp" })).items.map((s) => s.ref).sort()).toEqual(["BS-26-0009", "BS-26-0013"]);

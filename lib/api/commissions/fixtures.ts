@@ -11,7 +11,7 @@ const REP_NAME = "Gulf Trade Representatives Synthetic";
 const day = (offset: number) => fromNow(offset * DAY).slice(0, 10);
 
 /**
- * Synthetic agreements of the demo agent. Scope buyers are sales-directory customers (Al Noor Trading LLC, AE), so
+ * Synthetic agreements of the demo agent. Scope buyers are sales-directory customers (Demo Noor Trading LLC, AE), so
  * SO-26-0042 matches two agreements (a chooser) and orders from other countries match none (a warning).
  */
 export function commissionAgreementFixtures(): CommissionAgreement[] {

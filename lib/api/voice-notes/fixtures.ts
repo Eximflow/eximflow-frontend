@@ -83,7 +83,7 @@ export const OPEN_TASK_IDS = [fixtureUuid("7a", 501)];
 
 export function voiceNotesFixture(): VoiceNote[] {
   pid = 0;
-  const t1 = "Container two on EXP-0421 was rolled, call Oceanic Line tomorrow morning about the next vessel. Also, Al Noor wants a sortex report on every cumin order from now on. Note for the file: the buyer agreed to a two day delay.";
+  const t1 = "Container two on EXP-0421 was rolled, call Oceanic Line tomorrow morning about the next vessel. Also, Demo Noor wants a sortex report on every cumin order from now on. Note for the file: the buyer agreed to a two day delay.";
   const t2 = "Rheinfeld wale BL draft aaj bhej do, unko Friday tak chahiye. Aur Sahyadri se cargo ready date confirm karo.";
   const t2en = "Send the BL draft to Rheinfeld today, they need it by Friday. And confirm the cargo-ready date with Sahyadri.";
   const t4 = "السلام عليكم، نرجو تأجيل الشحنة EXP-0421 إلى السفينة التالية وإرسال تقرير الفرز.";
@@ -100,7 +100,7 @@ export function voiceNotesFixture(): VoiceNote[] {
       transcript: transcript(t1, 48.6),
       proposals: [
         proposal("task", "Call Oceanic Line about the next vessel for EXP-0421", { due_at: tomorrowMorning(), subject: ship("EXP-0421"), assignee: PEOPLE[0], quote: "call Oceanic Line tomorrow morning about the next vessel", at: [0, 14_000] }),
-        proposal("memory", "Al Noor Trading wants a sortex report on every cumin order", { subject: partyRef(1), confidence: 0.86, quote: "Al Noor wants a sortex report on every cumin order", at: [14_000, 31_000] }),
+        proposal("memory", "Demo Noor Trading wants a sortex report on every cumin order", { subject: partyRef(1), confidence: 0.86, quote: "Demo Noor wants a sortex report on every cumin order", at: [14_000, 31_000] }),
         proposal("record_note", "The buyer agreed to a two-day delay", { subject: ship("EXP-0421"), quote: "the buyer agreed to a two day delay", at: [31_000, 48_600] }),
       ],
     }, 35 * MIN),

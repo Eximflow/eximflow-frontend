@@ -1,5 +1,5 @@
 /**
- * The share-links mock backend: links on Meridian's shipments (active, expired, revoked, a document set, one with
+ * The share-links mock backend: links on Demo's shipments (active, expired, revoked, a document set, one with
  * prices shown), the public view built from the shared shipment records, and the backend's rules — trade:write to
  * create/revoke, expiry 1 hour to 90 days, final documents only, commercial documents only when allowed, 410 for
  * expired or revoked links, at most 20 active links per shipment, short-lived download URLs.

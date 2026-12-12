@@ -21,8 +21,8 @@ function party(name: string, country: string, rc: RecipientClass, ...contacts: s
 }
 
 export const AI_PARTIES = {
-  rhein: party("Rhein Chemie Handel GmbH", "DE", "customer", "Jonas Weber"),
-  alNoor: party("Al Noor Foodstuff Trading LLC", "AE", "customer", "Fatima Al Mansoori", "Omar Haddad"),
+  rhein: party("Demo Chemie Handel GmbH", "DE", "customer", "Jonas Weber"),
+  alNoor: party("Demo Noor Foodstuff Trading LLC", "AE", "customer", "Fatima Al Mansoori", "Omar Haddad"),
   paulista: party("Paulista Importadora Ltda", "BR", "customer", "Camila Souza"),
   lakeshore: party("Lakeshore Gourmet Inc.", "US", "customer", "Ethan Brooks"),
   nairobi: party("Nairobi Fresh Produce Ltd", "KE", "supplier", "Wanjiru Kamau"),

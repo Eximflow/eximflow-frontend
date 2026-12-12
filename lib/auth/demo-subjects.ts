@@ -11,8 +11,8 @@ export function isDemoSubject(v: unknown): v is DemoSubject {
 
 /**
  * Who exists in each demo workspace, per the backend's seeds: the fake-auth subject is `<prefix><person>`
- * (Meridian `demo_owner`, Nordhafen `demo_eu_owner`, Harbourline `demo_hk_owner`, ...). A `DemoSubject` is the person
- * key with Meridian's `demo_` prefix (`demo_ops` = the `ops` person); the workspace's prefix is applied in the token.
+ * (Demo `demo_owner`, Nordhafen `demo_eu_owner`, Demo Harbour `demo_hk_owner`, ...). A `DemoSubject` is the person
+ * key with Demo's `demo_` prefix (`demo_ops` = the `ops` person); the workspace's prefix is applied in the token.
  */
 export const DEMO_WORKSPACE_ACCESS = {
   org_demo_meridian: { prefix: "demo_", people: ["owner", "admin", "ops", "ops2", "sales", "purchasing", "finance", "viewer"] },

@@ -100,7 +100,7 @@ const RECEIVED: RecvSpec[] = [
     status: "rejected",
     days: -3,
     pages: 2,
-    twists: { "transport.vessel": "MAERSK EMDEN", "consignee.text": "Rhein Chemie Handel GmbH\nAm Sandtorkai 41, 20457 Hamburg" },
+    twists: { "transport.vessel": "MAERSK EMDEN", "consignee.text": "Demo Chemie Handel GmbH\nAm Sandtorkai 41, 20457 Hamburg" },
     current: false,
     reason: undefined,
     via: "email",
@@ -116,13 +116,13 @@ const RECEIVED: RecvSpec[] = [
     pages: 2,
     version: 2,
     supersedes: "0409-bl-draft-v1",
-    twists: { "consignee.text": "Rhein Chemie Handel GmbH\nAm Sandtorkai 41, 20457 Hamburg, Germany", "goods.hs_code": "3206.19", "notify.text": "Rhein Chemie Handel GmbH, Hamburg" },
+    twists: { "consignee.text": "Demo Chemie Handel GmbH\nAm Sandtorkai 41, 20457 Hamburg, Germany", "goods.hs_code": "3206.19", "notify.text": "Demo Chemie Handel GmbH, Hamburg" },
     low: { "consignee.text": 0.74, "goods.hs_code": 0.81, "container.seals": 0.62, "notify.text": 0.88 },
     extraction: "needs_review",
     reason: "Carrier corrected the vessel name",
     via: "email",
   },
-  { key: "0409-coa", ship: "EXP-0409", type: "COA", filename: "COA_R902_batch_2611.pdf", issuer: "Meridian QC laboratory", status: "approved", days: -4, confirmed: ["goods.description"], via: "upload" },
+  { key: "0409-coa", ship: "EXP-0409", type: "COA", filename: "COA_R902_batch_2611.pdf", issuer: "Demo QC laboratory", status: "approved", days: -4, confirmed: ["goods.description"], via: "upload" },
   { key: "0415-bl", ship: "EXP-0415", type: "BL", filename: "CMDUMUN2611804_OBL.pdf", issuer: "CMA CGM", status: "approved", days: -10, locked: true, pages: 2, confirmed: ["consignee.text", "container.numbers"], via: "email" },
   { key: "0415-coo", ship: "EXP-0415", type: "COO", filename: "COO_ICC_Mumbai_EXP0415.pdf", issuer: "Indian Chamber of Commerce, Mumbai", status: "in_review", days: -2, low: { "goods.hs_code": 0.79 }, extraction: "needs_review", via: "whatsapp" },
   { key: "0418-bkg", ship: "EXP-0418", type: "BKG", filename: "HLCU_booking_2614S.pdf", issuer: "Hapag-Lloyd", status: "draft", days: 0, extraction: "running", via: "email" },
@@ -131,13 +131,13 @@ const RECEIVED: RecvSpec[] = [
   { key: "0421-insp", ship: "EXP-0421", type: "INSP", filename: "PVoC_CoC_Intertek_KE.pdf", issuer: "Intertek (PVoC Kenya)", status: "discrepancy", days: -7, twists: { "goods.packages_count": "478" }, corrected: { "invoice.number": "INV/0421/26" }, via: "email" },
   { key: "0402-bl", ship: "EXP-0402", type: "BL", filename: "ONEYBOMF81273400_OBL.pdf", issuer: "ONE", status: "approved", days: -29, locked: true, pages: 2, via: "email" },
   { key: "0402-coo", ship: "EXP-0402", type: "COO", filename: "COO_EXP0402.pdf", issuer: "Indian Chamber of Commerce, Mumbai", status: "approved", days: -27, locked: true, via: "upload" },
-  { key: "0425-awb", ship: "EXP-0425", type: "AWB", filename: "AWB_020-48213375.pdf", issuer: "Lufthansa Cargo", status: "in_review", days: 0, twists: { "shipper.name": "Meridian Exports Pvt. Ltd." }, extraction: "succeeded", via: "email" },
+  { key: "0425-awb", ship: "EXP-0425", type: "AWB", filename: "AWB_020-48213375.pdf", issuer: "Lufthansa Cargo", status: "in_review", days: 0, twists: { "shipper.name": "Demo Exports Pvt. Ltd." }, extraction: "succeeded", via: "email" },
   { key: "0415-sb", ship: "EXP-0415", type: "EXPORT_DECL", filename: "SB_4471920_INMUN1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -13, locked: true, via: "upload" },
   { key: "0402-sb", ship: "EXP-0402", type: "EXPORT_DECL", filename: "SB_4318277_INNSA1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -31, locked: true, via: "upload" },
   { key: "0421-sb", ship: "EXP-0421", type: "EXPORT_DECL", filename: "SB_4502233_INMAA1.pdf", issuer: "Indian Customs (ICEGATE)", status: "accepted", days: -7, locked: true, via: "upload" },
   { key: "0107-ci", ship: "IMP-0107", type: "CI", filename: "KRC-INV-26-0388.pdf", issuer: "Kansai Resin Co., Ltd.", status: "in_review", days: -8, low: { "goods.hs_code": 0.77, "invoice.amount": 0.86 }, extraction: "needs_review", via: "email" },
   { key: "0107-pl", ship: "IMP-0107", type: "PL", filename: "KRC-PL-26-0388.pdf", issuer: "Kansai Resin Co., Ltd.", status: "approved", days: -8, via: "email" },
-  { key: "0107-bl", ship: "IMP-0107", type: "BL", filename: "ONEYOSAF20581900.pdf", issuer: "ONE", status: "approved", days: -7, pages: 2, twists: { "notify.text": "Meridian Exports Pvt Ltd, Goregaon (E), Mumbai" }, via: "email" },
+  { key: "0107-bl", ship: "IMP-0107", type: "BL", filename: "ONEYOSAF20581900.pdf", issuer: "ONE", status: "approved", days: -7, pages: 2, twists: { "notify.text": "Demo Exports Pvt Ltd, Goregaon (E), Mumbai" }, via: "email" },
 ];
 
 /* ---------------- generated documents ---------------- */
@@ -163,7 +163,7 @@ interface GenSpec {
 
 const GENERATED: GenSpec[] = [
   { key: "0409-pi", ship: "EXP-0409", type: "PI", status: "issued", days: -40, number: "PI/2026/0141" },
-  { key: "0409-ci", ship: "EXP-0409", type: "CI", status: "blocked", days: -1, number: "INV/0409/26", template: "ci-en", overrides: { "master.consignee_lines": ["Rhein Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany"] } },
+  { key: "0409-ci", ship: "EXP-0409", type: "CI", status: "blocked", days: -1, number: "INV/0409/26", template: "ci-en", overrides: { "master.consignee_lines": ["Demo Chemie Handel GmbH", "Am Sandtorkai 41, 20457 Hamburg, Germany"] } },
   { key: "0409-pl", ship: "EXP-0409", type: "PL", status: "issued", days: -2, number: "PL/0409/26", template: "pl-en", stale: ["master.lines.1.quantity", "master.lines"] },
   { key: "0409-si", ship: "EXP-0409", type: "SI", status: "issued", days: -4, number: "SI/0409/26" },
   { key: "0409-vgm", ship: "EXP-0409", type: "VGM", status: "issued", days: -4, number: "VGM/0409/26" },
@@ -223,13 +223,13 @@ interface TplSpec {
   layout?: () => Layout;
 }
 
-/** Meridian's English invoice, made in the designer: the standard blocks plus the route and a registered-office footer. */
+/** Demo's English invoice, made in the designer: the standard blocks plus the route and a registered-office footer. */
 function meridianInvoiceLayout(): Layout {
   let l = defaultLayout("CI", "en");
   // The default invoice layout already carries the route (the ports are agreed values).
   if (!l.blocks.some((b) => b.kind === "route")) l = addBlock(l, "route", l.blocks.findIndex((b) => b.kind === "references") + 1, "CI").layout;
   const r = addBlock(l, "footer", l.blocks.length, "CI");
-  l = updateBlock(r.layout, r.id, { text: "Meridian Exports Private Limited · Registered office: Lotus Corporate Park, Goregaon (E), Mumbai 400063\nThis invoice is issued electronically and is valid without a signature when sent through EximFlow." });
+  l = updateBlock(r.layout, r.id, { text: "Demo Exports Private Limited · Registered office: Lotus Corporate Park, Goregaon (E), Mumbai 400063\nThis invoice is issued electronically and is valid without a signature when sent through EximFlow." });
   return l;
 }
 
@@ -239,13 +239,13 @@ function designed(layout: Layout, locale: string) {
 }
 
 const TEMPLATES: TplSpec[] = [
-  { key: "ci-en", type: "CI", name: "Meridian invoice", locale: "en", is_default: true, version: 3, description: "Laid out in the designer: letterhead, route, LC wording when the shipment has one, declaration.", layout: meridianInvoiceLayout },
+  { key: "ci-en", type: "CI", name: "Demo invoice", locale: "en", is_default: true, version: 3, description: "Laid out in the designer: letterhead, route, LC wording when the shipment has one, declaration.", layout: meridianInvoiceLayout },
   { key: "ci-bank", type: "CI", name: "Invoice with bank details", locale: "en", variant: "bank", version: 1, description: "Adds our bank block for open-account buyers." },
   { key: "ci-pt", type: "CI", name: "Fatura comercial (Português)", locale: "pt", is_default: true, version: 2 },
   { key: "ci-es", type: "CI", name: "Factura comercial (Español)", locale: "es", is_default: true, version: 1 },
   { key: "ci-legacy", type: "CI", name: "Invoice 2025 (old layout)", locale: "en", variant: "legacy", archived_days: -60, version: 4 },
-  { key: "pl-en", type: "PL", name: "Meridian packing list", locale: "en", is_default: true, version: 2 },
-  { key: "pi-en", type: "PI", name: "Meridian proforma", locale: "en", is_default: true, version: 2 },
+  { key: "pl-en", type: "PL", name: "Demo packing list", locale: "en", is_default: true, version: 2 },
+  { key: "pi-en", type: "PI", name: "Demo proforma", locale: "en", is_default: true, version: 2 },
   { key: "coo-en", type: "COO", name: "Chamber data sheet", locale: "en", is_default: true, version: 1 },
   { key: "coo-ar", type: "COO", name: "بيانات شهادة المنشأ", locale: "ar", is_default: true, is_active: false, version: 1, description: "Arabic data sheet for Gulf buyers (switched off until the chamber accepts it)." },
 ];
@@ -704,7 +704,7 @@ export function buildSeed(now = Date.now()): Seed {
     set(
       "0415-buyer",
       {
-        name: "Documents for Al Noor Trading",
+        name: "Documents for Demo Noor Trading",
         shipment_id: s0415set.id,
         shipment_ref: s0415set.ref,
         purpose: "buyer",

@@ -102,7 +102,7 @@ describe("inbox rules (pure)", () => {
     expect(riskTone("lookalike_domain")).toBe("block");
     const row = toRowView(T(5).detail);
     expect(row).toMatchObject({ held: true, risk: { flag: "bank_detail_change", tone: "block" }, link: "needs_linking", from: "financeiro@portosantos-bombas.example" });
-    expect(counterpart({ participants: ["asha@meridian-exports.example", "x@buyer.example"], subject: null })).toBe("x@buyer.example");
+    expect(counterpart({ participants: ["asha@demo-exports.example", "x@buyer.example"], subject: null })).toBe("x@buyer.example");
   });
 
   it("guards links, replies and AI drafts", () => {

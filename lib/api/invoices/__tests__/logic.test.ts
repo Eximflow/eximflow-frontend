@@ -38,7 +38,7 @@ const inv = (o: Partial<Invoice> = {}): Invoice => ({
   sales_order_id: null,
   shipment_id: null,
   customer_id: "c1",
-  customer_name: "Rhein Chemie Handel GmbH",
+  customer_name: "Demo Chemie Handel GmbH",
   pi_number: null,
   buyer_reference: null,
   currency: "USD",
@@ -202,7 +202,7 @@ describe("reminder ladder", () => {
   });
 
   it("composes the deterministic draft without bank details", () => {
-    const d = composeReminder("firm", { company: "Meridian Exports", customer: "Al Noor Trading LLC", contact: "Omar Haddad", invoiceRef: "INV-2026-0142", currency: "USD", outstanding: "16600", dueDate: "2026-11-12", daysOverdue: 20 });
+    const d = composeReminder("firm", { company: "Demo Exports", customer: "Demo Noor Trading LLC", contact: "Omar Haddad", invoiceRef: "INV-2026-0142", currency: "USD", outstanding: "16600", dueDate: "2026-11-12", daysOverdue: 20 });
     expect(d.subject).toBe("Overdue: invoice INV-2026-0142 (USD 16,600.00), 20 days past due");
     expect(d.body).toContain("Dear Omar Haddad");
     expect(d.body).not.toMatch(/IBAN|SWIFT|account/i);

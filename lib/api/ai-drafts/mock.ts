@@ -345,7 +345,7 @@ const FIXTURES: Record<Kind, { fields: ReturnType<typeof f>[]; missing: Missing[
   },
   party: {
     fields: [
-      f("legal_name", "Legal name", "Harborline Imports Inc.", 0.97, "Harborline Imports Inc. · Long Beach, CA"),
+      f("legal_name", "Legal name", "Demo Harbor Imports Inc.", 0.97, "Demo Harbor Imports Inc. · Long Beach, CA"),
       f("country", "Country", "US", 0.95, "Long Beach, CA 90802", { display: "United States" }),
       f("website", "Website", "harborline.example", 0.88, "www.harborline.example"),
       f("tax_ids.0.type", "Registration type", "EIN", 0.86, "EIN 84-2219031"),

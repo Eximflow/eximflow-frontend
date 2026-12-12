@@ -1,14 +1,14 @@
-/** Synthetic Tally fixtures (Meridian Exports, the demo workspace), typed as the schema shapes. */
+/** Synthetic Tally fixtures (Demo Exports, the demo workspace), typed as the schema shapes. */
 import { DAY, fromNow, HOUR, MIN } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/setup/mock-kit";
 import type { BridgeKey, MappingsRead, SyncItem, TallyReview, TallyStatus } from "./api";
 
-const COMPANY = "Meridian Exports Pvt Ltd (2026-27)";
+const COMPANY = "Demo Exports Pvt Ltd (2026-27)";
 
 export function bridgesFixture(): TallyStatus["bridges"] {
   return [
-    { id: fixtureId(51, 1), machine_name: "ACCOUNTS-PC-02", bridge_version: "1.4.2", tally_version: "TallyPrime 5.1", companies: [COMPANY, "Meridian Exports Pvt Ltd (2025-26)"], registered_at: fromNow(-18 * DAY), last_seen_at: fromNow(-1 * MIN), company_open: true },
-    { id: fixtureId(51, 2), machine_name: "CA-LAPTOP", bridge_version: "1.3.0", tally_version: null, companies: ["Meridian Exports (old)", "meridian exports pvt ltd (2026-27)"], registered_at: fromNow(-60 * DAY), last_seen_at: fromNow(-6 * DAY), company_open: false },
+    { id: fixtureId(51, 1), machine_name: "ACCOUNTS-PC-02", bridge_version: "1.4.2", tally_version: "TallyPrime 5.1", companies: [COMPANY, "Demo Exports Pvt Ltd (2025-26)"], registered_at: fromNow(-18 * DAY), last_seen_at: fromNow(-1 * MIN), company_open: true },
+    { id: fixtureId(51, 2), machine_name: "CA-LAPTOP", bridge_version: "1.3.0", tally_version: null, companies: ["Demo Exports (old)", "meridian exports pvt ltd (2026-27)"], registered_at: fromNow(-60 * DAY), last_seen_at: fromNow(-6 * DAY), company_open: false },
   ];
 }
 

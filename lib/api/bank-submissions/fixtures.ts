@@ -84,7 +84,7 @@ export function submissionSeeds(): SubmissionSeed[] {
           fee: ["75.00", "USD"],
           raisedDaysAgo: 2,
           status: "waiver_sought",
-          note: "Issuing bank asked the applicant for a waiver; Al Noor confirmed by email they will accept.",
+          note: "Issuing bank asked the applicant for a waiver; Demo Noor confirmed by email they will accept.",
         },
       ],
     },
@@ -312,10 +312,10 @@ export function facilitySeeds(): FacilitySeed[] {
       sanctionedDaysAgo: 240,
       reviewInDays: 125,
       drawdowns: [
-        { id: uid("dd:pcfc:1"), amount: "120000.00", drawnDaysAgo: 40, dueInDays: 140, reference: "SO-26-0038 Al Noor cumin", shipment: 1 },
+        { id: uid("dd:pcfc:1"), amount: "120000.00", drawnDaysAgo: 40, dueInDays: 140, reference: "SO-26-0038 Demo Noor cumin", shipment: 1 },
         { id: uid("dd:pcfc:2"), amount: "60000.00", drawnDaysAgo: 175, dueInDays: 5, reference: "SO-26-0031 Naniwa valve bodies", shipment: 3 },
         { id: uid("dd:pcfc:3"), amount: "75000.00", drawnDaysAgo: 190, dueInDays: -10, reference: "SO-26-0019 Paulista pepper" },
-        { id: uid("dd:pcfc:4"), amount: "90000.00", drawnDaysAgo: 120, dueInDays: 60, repaidDaysAgo: 58, reference: "SO-26-0029 Al Noor fennel", shipment: 4 },
+        { id: uid("dd:pcfc:4"), amount: "90000.00", drawnDaysAgo: 120, dueInDays: 60, repaidDaysAgo: 58, reference: "SO-26-0029 Demo Noor fennel", shipment: 4 },
       ],
     },
     {
@@ -329,7 +329,7 @@ export function facilitySeeds(): FacilitySeed[] {
       rate: "8.75",
       sanctionedDaysAgo: 240,
       reviewInDays: 125,
-      drawdowns: [{ id: uid("dd:pc:1"), amount: "8500000.00", drawnDaysAgo: 22, dueInDays: 158, reference: "SO-26-0042 Rhein Chemie ethyl acetate", shipment: 11 }],
+      drawdowns: [{ id: uid("dd:pc:1"), amount: "8500000.00", drawnDaysAgo: 22, dueInDays: 158, reference: "SO-26-0042 Demo Chemie ethyl acetate", shipment: 11 }],
     },
     {
       id: uid("fac:coromandel:fbd"),

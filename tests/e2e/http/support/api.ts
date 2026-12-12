@@ -4,7 +4,7 @@
  *
  *   const owner = api("meridian", "owner");
  *   const party = await owner.post("/parties", { body: { legal_name: uniq("Party"), roles: ["customer"] } });
- *   const page = await owner.get("/parties", { query: { q: "Al Noor" } });
+ *   const page = await owner.get("/parties", { query: { q: "Demo Noor" } });
  *   const res = await owner.raw("PATCH", `/parties/${id}`, { body, ifMatch: etag }); // status checks
  *
  * Paths are written without `/api/v1` (it lives in E2E_API_URL); path, query, body and response types come from

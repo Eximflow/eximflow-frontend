@@ -44,7 +44,7 @@ export function renderSupplierPo(poId: string, docDate?: string | null): string 
   .tot{margin-left:auto;width:300px;margin-top:16px} .tot div{display:flex;justify-content:space-between;padding:3px 0} .tot .g{border-top:2px solid #1d2433;font-weight:700;font-size:15px;margin-top:4px;padding-top:6px}
   .warn{background:#fff7e6;border:1px solid #f0c36d;padding:8px 12px;border-radius:6px;margin-bottom:16px}
   </style></head><body>
-  <div class="top"><div><div class="lbl">Meridian Exports</div><h1>Purchase order</h1><div class="m">${esc(o.ref)}</div></div><div style="text-align:right"><div class="lbl">Date</div><b>${esc(longDate(docDate ?? o.order_date))}</b></div></div>
+  <div class="top"><div><div class="lbl">Demo Exports</div><h1>Purchase order</h1><div class="m">${esc(o.ref)}</div></div><div style="text-align:right"><div class="lbl">Date</div><b>${esc(longDate(docDate ?? o.order_date))}</b></div></div>
   ${totals ? "" : `<div class="warn">Prices are missing on some lines; totals will appear once every line is priced.</div>`}
   <div class="grid"><div><div class="lbl">Supplier</div><b>${esc(supplier?.name)}</b><br><span class="m">${esc(supplier?.country)}</span></div>
   <div><div class="lbl">Terms</div>${esc([o.incoterm, o.incoterm_place].filter(Boolean).join(" ") || "—")}<br><span class="m">${esc(o.payment_terms ?? "")}</span></div>

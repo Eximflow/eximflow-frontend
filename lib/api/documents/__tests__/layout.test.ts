@@ -545,7 +545,7 @@ describe("the mock server's layout rules (copied from the backend)", () => {
 
   it("the seeded designed invoice is stored as a layout and listed as designed", async () => {
     const designed = (await api.templates("CI")).items.filter((x) => x.source_generated);
-    expect(designed.map((x) => x.name)).toEqual(["Meridian invoice"]);
+    expect(designed.map((x) => x.name)).toEqual(["Demo invoice"]);
     expect(designed[0].layout!.blocks.some((b) => b.kind === "footer")).toBe(true);
   });
 });

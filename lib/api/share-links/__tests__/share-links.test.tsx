@@ -85,7 +85,7 @@ describe("share-links mock", () => {
 
   it("the public view hides drafts and commercial documents, counts views, and never returns the token", async () => {
     const view = await shareLinksApi.publicView(DEMO_SHARE_TOKENS.shipment);
-    expect(view.workspace.name).toBe("Meridian Exports");
+    expect(view.workspace.name).toBe("Demo Exports");
     expect(view.shipment.invoice_value).toBeNull();
     expect(view.documents.map((d) => d.type_label)).not.toContain("Commercial invoice");
     expect(view.shipment.milestones.map((m) => m.code)).not.toContain("PAYMENT_RECEIVED");
@@ -107,7 +107,7 @@ describe("share-links mock", () => {
   it("creates a link (token once), revokes it, refuses twice; permissions", async () => {
     const s = SHIPMENTS[1];
     const coa = shipmentDocuments(s.id).find((d) => d.type_code === "certificate_of_analysis")!;
-    const created = await shareLinksApi.create({ subject_type: "document_set", shipment_id: s.id, document_ids: [coa.id], recipient_name: "Al Noor QA", expires_at: new Date(Date.now() + 3 * DAY).toISOString() }, { idempotencyKey: "s1" });
+    const created = await shareLinksApi.create({ subject_type: "document_set", shipment_id: s.id, document_ids: [coa.id], recipient_name: "Demo Noor QA", expires_at: new Date(Date.now() + 3 * DAY).toISOString() }, { idempotencyKey: "s1" });
     expect(created.token).toHaveLength(32);
     expect(created.url).toContain(`/s/${created.token}`);
     expect(created.token_hint).toBe(created.token.slice(-4));
