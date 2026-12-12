@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Inputs",
-      "capital_goods": "Capital goods"
+      "capital_goods": "Capital goods",
+      "tools": "Moulds, dies and tools"
     },
     "basis": {
       "per_unit": "Per unit of output",

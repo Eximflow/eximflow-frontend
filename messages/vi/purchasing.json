@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Đầu vào",
-      "capital_goods": "Tư liệu sản xuất"
+      "capital_goods": "Tư liệu sản xuất",
+      "tools": "Khuôn, dưỡng và dụng cụ"
     },
     "basis": {
       "per_unit": "Theo đơn vị thành phẩm",

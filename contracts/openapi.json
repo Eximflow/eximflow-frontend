@@ -59824,10 +59824,11 @@
         "type": "object"
       },
       "JobWorkGoodsClass": {
-        "description": "What was sent: inputs (raw material) or capital goods (moulds, dies, jigs). Packs give each\nclass its own return period (ADR 0414).",
+        "description": "What was sent: inputs (raw material, semi-finished goods), capital goods (machinery), or\nmoulds, dies, jigs, fixtures and tools. Packs give each class its own return period, or none\n(ADR 0414).",
         "enum": [
           "input",
-          "capital_goods"
+          "capital_goods",
+          "tools"
         ],
         "title": "JobWorkGoodsClass",
         "type": "string"
@@ -74786,6 +74787,18 @@
             ],
             "title": "Sent At"
           },
+          "sent_by_user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent By User Id"
+          },
           "subject": {
             "anyOf": [
               {
@@ -74820,7 +74833,8 @@
           "forwarded_by",
           "original_from",
           "risk_flags",
-          "attachments"
+          "attachments",
+          "sent_by_user_id"
         ],
         "title": "MessageRead",
         "type": "object"
@@ -76017,7 +76031,8 @@
           "lc_presentation_closing",
           "refund_held",
           "bank_overcharge",
-          "proceeds_caution_risk"
+          "proceeds_caution_risk",
+          "scrip_sale_unpaid"
         ],
         "title": "MoneyAtRiskKind",
         "type": "string"
@@ -132757,7 +132772,8 @@
           "present_documents",
           "follow_up_refund",
           "dispute_bank_charges",
-          "chase_buyer_before_limit"
+          "chase_buyer_before_limit",
+          "chase_scrip_buyer"
         ],
         "title": "SuggestedActionCode",
         "type": "string"
@@ -138915,7 +138931,8 @@
         "enum": [
           "email",
           "whatsapp",
-          "a2a"
+          "a2a",
+          "whatsapp_member"
         ],
         "title": "ThreadChannel",
         "type": "string"

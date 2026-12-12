@@ -386,7 +386,7 @@ const mock = {
       quantity: toPlain(qty),
       unit: b.unit,
       goods_class: b.goods_class ?? "input",
-      goods_class_label: (b.goods_class ?? "input") === "input" ? "Inputs" : "Capital goods",
+      goods_class_label: { input: "Inputs", capital_goods: "Capital goods", tools: "Moulds, dies and tools" }[b.goods_class ?? "input"],
       issued_on: b.issued_on,
       dispatch_ref: b.dispatch_ref ?? null,
       due_back_on: null,

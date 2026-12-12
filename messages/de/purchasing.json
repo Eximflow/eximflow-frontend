@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Einsatzstoffe",
-      "capital_goods": "Anlagegüter"
+      "capital_goods": "Anlagegüter",
+      "tools": "Formen, Werkzeuge und Vorrichtungen"
     },
     "basis": {
       "per_unit": "Pro Einheit Ausbringung",

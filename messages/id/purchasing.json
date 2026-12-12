@@ -778,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Bahan baku",
-      "capital_goods": "Barang modal"
+      "capital_goods": "Barang modal",
+      "tools": "Cetakan, die, dan perkakas"
     },
     "basis": {
       "per_unit": "Per satuan hasil",
