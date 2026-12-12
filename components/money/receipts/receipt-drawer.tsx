@@ -17,23 +17,32 @@ import { GainLoss } from "../forwards/gain-loss";
 // --- end #87
 import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
+import { useCreditNoteDraft } from "./credit-note-draft"; // draft with AI part 2
+import { ChargeDisputeSection } from "./charge-dispute"; // #364
 
 export const receiptTone = (s: string) => (s === "allocated" ? "ok" : s === "partially_allocated" ? "warn" : "info");
 
-export function ReceiptDrawer({ id, onClose }: { id: string | null; onClose: () => void }) {
+/** Everything the drawer holds (the match and undo dialogs, a Draft credit note in progress) starts over for another receipt. */
+export function ReceiptDrawer(props: { id: string | null; onClose: () => void }) {
+  return <ReceiptDrawerFor key={props.id ?? "none"} {...props} />;
+}
+
+function ReceiptDrawerFor({ id, onClose }: { id: string | null; onClose: () => void }) {
   const t = useMoneyT();
   const q = useReceipt(id);
   const p = q.data;
   const { canWrite } = useMoneyAccess();
   const [matching, setMatching] = useState(false);
   const [undoing, setUndoing] = useState<Allocation | null>(null);
+  // draft with AI part 2: its dialogs sit beside the drawer, not inside it
+  const creditNote = useCreditNoteDraft(p?.id ?? null, () => setMatching(true));
 
   return (
     <>
       <Drawer
         open={!!id}
         onClose={onClose}
-        modal={!matching && !undoing}
+        modal={!matching && !undoing && !creditNote.active}
         size="md"
         title={p ? p.payer_name ?? p.remitter_text ?? t("receipt.unknownPayer") : t("receipt.one")}
         description={p ? <span className="mono">{p.bank_reference ?? t("receipt.noReference")}</span> : undefined}
@@ -55,16 +64,17 @@ export function ReceiptDrawer({ id, onClose }: { id: string | null; onClose: () 
         ) : q.error ? (
           <ErrorPanel error={q.error} onRetry={() => q.refetch()} compact />
         ) : p ? (
-          <ReceiptBody p={p} canWrite={canWrite} onUndo={setUndoing} />
+          <ReceiptBody p={p} canWrite={canWrite} onUndo={setUndoing} draftSlot={creditNote.button} />
         ) : null}
       </Drawer>
       {p && <AllocateDialog payment={p} open={matching} onClose={() => setMatching(false)} />}
+      {creditNote.element /* draft with AI part 2 */}
       {p && undoing && <UndoDialog payment={p} allocation={undoing} onClose={() => setUndoing(null)} />}
     </>
   );
 }
 
-function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: boolean; onUndo: (a: Allocation) => void }) {
+function ReceiptBody({ p, canWrite, onUndo, draftSlot }: { p: PaymentDetail; canWrite: boolean; onUndo: (a: Allocation) => void; draftSlot?: React.ReactNode }) {
   const t = useMoneyT();
   const pct = D.isPositive(p.amount) ? Number(D.share(p.allocated_amount, p.amount, 1)) : 0;
   return (
@@ -103,6 +113,8 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
           { key: "remitter", label: t("receipt.remitter"), value: p.remitter_text ?? <span className="text-ink-4">{t("common.notStated")}</span>, wide: true },
         ]}
       />
+
+      <ChargeDisputeSection payment={p} /> {/* #364 */}
 
       {/* --- #169 realised fx */}
       <RealisedFxSummary by="payment" id={p.id} currency={p.currency} customerId={p.payer_party_id} from={p.value_date} to={p.value_date} />
@@ -161,6 +173,7 @@ function ReceiptBody({ p, canWrite, onUndo }: { p: PaymentDetail; canWrite: bool
             ))}
           </ul>
         )}
+        {draftSlot /* draft with AI part 2 */ && <div className="mt-3">{draftSlot}</div>}
         <p className="m-0 mt-3 text-[12.5px] text-ink-4">
           <Link href={`/payments/realisation/irm?payment=${p.id}`} className="hit-y text-action hover:underline">
             {t("receipt.seeRemittances")}

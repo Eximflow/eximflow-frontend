@@ -24,7 +24,8 @@
     "all": "全部",
     "email": "電郵",
     "whatsapp": "WhatsApp",
-    "a2a": "助理"
+    "a2a": "助理",
+    "whatsapp_member": "WhatsApp(成員轉發)"
   },
   "row": {
     "unread": "未讀",

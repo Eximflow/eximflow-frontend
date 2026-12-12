@@ -103,6 +103,8 @@ export const PRODUCTS: readonly MockProduct[] = [
   p(6, "CI-SKL-26", "Cast iron skillet 26 cm", "pcs", "732391", "Cartons of 6", "6.2000", 5, "7.9000"),
   p(7, "JT-BAG-L", "Jute shopping bag, large", "pcs", "420222", "Bales of 200", "0.8200", 3, "1.1500"),
   p(8, "SS-PAN-28", "Stainless steel sauté pan 28 cm", "pcs", "732393", "Cartons of 12", "5.6000", 1, "7.1000"),
+  // The same product the stock and products mocks hold (their fixture id and unit), so a lot of it can be reserved to SO-26-0061 in mock mode.
+  { ...p(9, "CHM-IPA-99", "Isopropyl alcohol 99.9%", "KGM", "290512", "160 kg HDPE drums", "0.9800", 1, "1.2500"), id: "00000011-0000-7000-8000-000000000001" },
 ];
 
 export function customerById(id: string | null | undefined): MockCustomer | undefined {

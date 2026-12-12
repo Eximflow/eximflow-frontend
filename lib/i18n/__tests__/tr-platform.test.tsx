@@ -249,6 +249,9 @@ const LOANWORD_GLOBAL = new Map<string, string>([
  * the same word fails until it is added with its key.
  */
 const LOANWORD_SCOPED = new Map<string, { reason: string; keys: Set<string> }>([
+  ["portal", { reason: "portal is also the Turkish word, and the settled term in portals.json (portal erişimi)", keys: new Set([
+    "settings.sections.outside-people.description",
+  ]) }],
   ["books", { reason: "Zoho Books product name", keys: new Set([
     "settings.integrations.planned.zoho_books",
   ]) }],

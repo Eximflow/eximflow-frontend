@@ -24,7 +24,8 @@
     "all": "Todos",
     "email": "Correo electrónico",
     "whatsapp": "WhatsApp",
-    "a2a": "Asistente"
+    "a2a": "Asistente",
+    "whatsapp_member": "WhatsApp (reenvío de un miembro)"
   },
   "row": {
     "unread": "Sin leer",

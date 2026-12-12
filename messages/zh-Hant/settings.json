@@ -71,6 +71,10 @@
       "label": "用戶",
       "description": "邀請人員、更改身份及審批限額、停用"
     },
+    "outside-people": {
+      "label": "外部人士",
+      "description": "可存取入口網站的報關行、貨代、買家與供應商，以及待審核的上傳檔案"
+    },
     "roles": {
       "label": "身份及權限",
       "description": "每個身份可查看及執行的內容"
@@ -119,6 +123,22 @@
       "label": "Webhook",
       "description": "將事件發送至你自己的系統：訂閱、簽署密鑰、傳送紀錄"
     },
+    "lead-sources": {
+      "label": "潛在客戶來源",
+      "description": "帶來新潛在客戶的網頁表單與其他管道：金鑰與輪替"
+    },
+    "external-systems": {
+      "label": "外部系統",
+      "description": "您允許在工作區內讀取或起草的外部 AI 工具：存取權限與活動"
+    },
+    "insurance": {
+      "label": "保險單",
+      "description": "貨運險等保單：保障範圍、到期日與理賠"
+    },
+    "bank-facilities": {
+      "label": "銀行信貸",
+      "description": "在各銀行的信貸額度與上限，以及已使用的部分"
+    },
     "data": {
       "label": "匯入及匯出",
       "description": "從 Excel 匯入數據；過往的匯入及匯出紀錄"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "採購",
       "description": "配對容差、超額收貨及到期提示"
+    },
+    "playbooks": {
+      "label": "作業手冊",
+      "description": "為每筆適用的貨運加入相同步驟的任務範本"
     },
     "holidays": {
       "label": "營業日及假期",
@@ -471,6 +495,58 @@
       "saved": "已儲存{name}的退稅狀態",
       "changed": "此帳戶已變更。請重新載入後再試。",
       "recheck": "{name}的資料已變更。請重新查核退稅狀態。"
+    },
+    "tariffs": {
+      "open": "約定的銀行費用",
+      "openFor": "{name}的約定銀行費用",
+      "title": "{label}：約定的銀行費用",
+      "intro": "銀行同意從此帳戶收到的匯款中扣除的費用。「面臨風險的資金」會把每筆收款的費用與此比對。",
+      "empty": "尚未有約定費用。請依銀行的收費表新增費率，多收的費用就會顯示在「面臨風險的資金」中。",
+      "readOnly": "約定費用由財務與擁有者修改。你可以在這裡查看。",
+      "archivedAccount": "此銀行帳戶已封存，因此無法修改其費率。",
+      "add": "新增費率",
+      "archive": "封存",
+      "archiveFor": "封存自{date}起的{currency}費率",
+      "archiveTitle": "封存這筆費率？",
+      "archiveBody": "「面臨風險的資金」將改用上一筆費率。",
+      "archiveConfirm": "封存費率",
+      "archived": "費率已封存",
+      "added": "費率已新增",
+      "from": "自{date}起",
+      "inEffect": "生效中",
+      "starts": "{date}開始",
+      "terms": {
+        "flat": "固定{amount}",
+        "percent": "匯款金額的{percent}%",
+        "join": "{first}加{second}",
+        "min": "最低{amount}",
+        "max": "最高{amount}",
+        "tax": "另加{percent}%稅",
+        "none": "無費用"
+      },
+      "form": {
+        "title": "新增費率",
+        "currency": "貨幣",
+        "flat": "固定金額",
+        "percent": "佔匯款金額的百分比",
+        "min": "最低額",
+        "max": "最高額",
+        "tax": "稅率（%）",
+        "from": "生效日期",
+        "notes": "備註",
+        "example": "收到{amount}的匯款時，銀行最多可扣{fee}。"
+      },
+      "issue": {
+        "required": "此欄位為必填。",
+        "number": "請輸入數字。",
+        "negative": "請輸入0或更大的數。",
+        "decimals": "最多保留4位小數。",
+        "percent_range": "請輸入0到100之間的百分比。",
+        "tax_decimals": "最多保留2位小數。",
+        "min_above_max": "最低額不能高於最高額。",
+        "start_after": "請在{date}之後開始，這是{currency}最新一筆費率的日期。",
+        "notes_long": "最多500個字元。"
+      }
     }
   },
   "roleNames": {

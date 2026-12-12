@@ -271,7 +271,49 @@
     "undoConfirm": "Hoàn tác khớp",
     "undoneToast": "Đã hoàn tác khớp với {invoice}",
     "forwardTitle": "Bảo hiểm theo hợp đồng kỳ hạn",
-    "forwardAtRate": "theo tỷ giá {rate}"
+    "forwardAtRate": "theo tỷ giá {rate}",
+    "dispute": {
+      "title": "Khiếu nại phí ngân hàng",
+      "empty": "Chưa ghi nhận phản hồi nào của ngân hàng.",
+      "record": "Ghi nhận phản hồi của ngân hàng",
+      "withdraw": "Rút lại phản hồi",
+      "refunded": "Đã hoàn {amount} ngày {date}",
+      "declined": "Bị từ chối ngày {date}",
+      "referenceLine": "Tham chiếu ngân hàng {reference}",
+      "dialogTitle": "Ghi nhận phản hồi của ngân hàng",
+      "dialogBody": "Không thể sửa phản hồi. Để chỉnh lại, hãy rút phản hồi rồi ghi nhận phản hồi mới.",
+      "outcome": "Kết quả",
+      "optionRefunded": "Ngân hàng đã hoàn tiền",
+      "optionDeclined": "Ngân hàng từ chối",
+      "amount": "Số tiền đã hoàn ({currency})",
+      "upTo": "Tối đa {amount}",
+      "answeredOn": "Ngày phản hồi",
+      "reference": "Tham chiếu ngân hàng",
+      "notes": "Ghi chú",
+      "submit": "Ghi nhận phản hồi",
+      "recorded": "Đã ghi nhận phản hồi của ngân hàng.",
+      "withdrawTitle": "Rút lại phản hồi của ngân hàng?",
+      "withdrawBody": "Khoản phí vượt sẽ được liệt kê lại nếu vẫn còn áp dụng.",
+      "withdrawConfirm": "Rút lại phản hồi",
+      "withdrawn": "Đã rút lại phản hồi của ngân hàng.",
+      "exists": "Phản hồi của ngân hàng đã được ghi nhận cho khoản thu này. Hãy rút lại trước để ghi nhận phản hồi khác.",
+      "issue": {
+        "amount_required": "Nhập số tiền ngân hàng đã hoàn.",
+        "number": "Nhập một số.",
+        "not_positive": "Nhập số tiền lớn hơn 0.",
+        "above_charges": "Số tiền hoàn không được vượt quá phí ngân hàng ({charges}).",
+        "precision": "Số tiền bằng {currency} không thể có nhiều chữ số thập phân như vậy.",
+        "date_required": "Nhập ngày ngân hàng phản hồi.",
+        "date_future": "Ngày không được ở tương lai.",
+        "reference_long": "Dùng tối đa 120 ký tự.",
+        "notes_long": "Dùng tối đa 500 ký tự."
+      }
+    },
+    "draft": {
+      "button": "Soạn giấy báo có",
+      "nothingOutstanding": "Hóa đơn này không còn khoản nào chưa thu, nên không có khoản thanh toán thiếu để ghi có.",
+      "openMatching": "Mở phần khớp phiếu thu"
+    }
   },
   "allocate": {
     "title": "Khớp thanh toán",

@@ -271,7 +271,49 @@
     "undoConfirm": "撤銷配對",
     "undoneToast": "已撤銷與{invoice}的配對",
     "forwardTitle": "遠期合約保障",
-    "forwardAtRate": "以 {rate}"
+    "forwardAtRate": "以 {rate}",
+    "dispute": {
+      "title": "銀行費用爭議",
+      "empty": "尚未記錄銀行的答覆。",
+      "record": "記錄銀行的答覆",
+      "withdraw": "撤回答覆",
+      "refunded": "{date}已退還{amount}",
+      "declined": "{date}被拒絕",
+      "referenceLine": "銀行參考編號 {reference}",
+      "dialogTitle": "記錄銀行的答覆",
+      "dialogBody": "答覆無法編輯。如需更正，請先撤回，再記錄新的答覆。",
+      "outcome": "結果",
+      "optionRefunded": "銀行已退款",
+      "optionDeclined": "銀行拒絕",
+      "amount": "退還金額（{currency}）",
+      "upTo": "最多{amount}",
+      "answeredOn": "答覆日期",
+      "reference": "銀行參考編號",
+      "notes": "備註",
+      "submit": "記錄答覆",
+      "recorded": "已記錄銀行的答覆。",
+      "withdrawTitle": "撤回銀行的答覆？",
+      "withdrawBody": "如果多收的費用仍然成立，它會重新出現在清單中。",
+      "withdrawConfirm": "撤回答覆",
+      "withdrawn": "已撤回銀行的答覆。",
+      "exists": "這筆收款已記錄了銀行的答覆。請先撤回，才能記錄另一個答覆。",
+      "issue": {
+        "amount_required": "請輸入銀行退還的金額。",
+        "number": "請輸入數字。",
+        "not_positive": "請輸入大於零的金額。",
+        "above_charges": "退款不能超過銀行費用（{charges}）。",
+        "precision": "{currency}金額不能有這麼多位小數。",
+        "date_required": "請輸入銀行答覆的日期。",
+        "date_future": "日期不能是未來。",
+        "reference_long": "最多120個字元。",
+        "notes_long": "最多500個字元。"
+      }
+    },
+    "draft": {
+      "button": "擬稿貸項通知書",
+      "nothingOutstanding": "該發票沒有未收款項，因此沒有可沖減的短付款。",
+      "openMatching": "開啟收款配對"
+    }
   },
   "allocate": {
     "title": "配對付款",

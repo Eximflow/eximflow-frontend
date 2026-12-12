@@ -247,6 +247,8 @@ function sharedWords(value: string): Set<string> {
  * Brazilian copy uses unchanged. Anything else shared with the English value is a sign the value was left in English.
  */
 const SHARED_WORD_ALLOWED = new Set([
+  // portal is also the Portuguese word, and the settled term in portals.json (acesso ao portal)
+  "portal",
   // Brands, products and organisations
   "eximflow", "purser", "tally", "whatsapp", "google", "microsoft", "webhooks", "indiamart", "packform", "drive", "drives",
   "gmail", "outlook", "quickbooks", "xero", "zoho", "books", "alibaba", "marketplace", "meridian", "exports", "rhein",

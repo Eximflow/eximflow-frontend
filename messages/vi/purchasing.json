@@ -119,12 +119,9 @@
     "received_on_future": "Ngày nhận hàng không thể ở tương lai.",
     "warehouse_unknown": "Chọn kho.",
     "receipt_reversed": "Phiếu nhập kho này đã được đảo ngược.",
-    "lot_no_required": "Nhập số lô.",
-    "lot_no_taken": "Số lô này đã được dùng cho sản phẩm.",
     "quantity_positive": "Nhập số lượng lớn hơn không.",
-    "lot_not_released": "Lô này chưa được cho phép sử dụng.",
     "lot_expired": "Lô này đã quá hạn dùng.",
-    "insufficient_stock": "Trong lô này chỉ còn {free} khả dụng.",
+    "insufficient_stock": "Trong lô này chỉ còn {available} {unit} khả dụng.",
     "lot_allocated": "{reserved} đang được giữ chỗ từ lô này. Hãy giải phóng các giữ chỗ trước.",
     "subject_unknown": "Chọn đơn bán hàng hoặc lô hàng còn mở.",
     "agency_required": "Nêu tên đơn vị kiểm định.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "Số này lớn hơn số còn phải trả ({left}).",
     "payee_not_supplier": "Người thụ hưởng phải là nhà cung cấp của đơn này.",
     "outgoing_payment_locked": "Khoản thanh toán đã ghi nhận chỉ cho sửa ghi chú và mã tham chiếu. Hãy hủy và ghi nhận lại.",
-    "lot_on_hold": "Lô này đang tạm giữ nên không thể giữ chỗ."
+    "lot_on_hold": "Lô này đang tạm giữ nên không thể giữ chỗ.",
+    "over_allocation": "Dòng này cần {needed} {unit} và đã giữ chỗ {allocated} {unit}.",
+    "hold_reason": "Hãy nêu lý do lô đang tạm giữ.",
+    "order_not_open": "Chỉ có thể giữ chỗ tồn kho cho đơn đang mở, không phải đơn đã giao, đã đóng hoặc đã hủy.",
+    "product_mismatch": "Lô này là mặt hàng khác với dòng."
   },
   "common": {
     "cancel": "Hủy",
@@ -428,7 +429,6 @@
     "accepted": "Đã chấp nhận",
     "rejected": "Đã từ chối",
     "rejectionReason": "Lý do từ chối",
-    "lotNo": "Số lô",
     "lotAuto": "Tự động tạo",
     "batchNo": "Số mẻ",
     "mfg": "Ngày sản xuất",
@@ -484,7 +484,6 @@
     "warehouse": "Nhà kho",
     "mfg": "Sản xuất",
     "expiry": "Hạn dùng",
-    "qc": "QC",
     "receipt": "Phiếu nhập kho",
     "openLot": "Mở lô",
     "showLots": "Xem lô",
@@ -532,7 +531,10 @@
     "files": "Tệp",
     "receipt": "Phiếu nhập kho",
     "unitCost": "Đơn giá vốn",
-    "received": "Đã nhận"
+    "received": "Đã nhận",
+    "holdReason": "Lý do tạm giữ",
+    "holdReasonRequired": "Hãy nêu lý do lô đang tạm giữ.",
+    "releaseReason": "Lý do"
   },
   "allocate": {
     "title": "Giữ chỗ tồn kho",
@@ -549,7 +551,12 @@
     "reserve": "Giữ chỗ",
     "reserveFrom": "Giữ chỗ từ {lot}",
     "confirm": "{count, plural, =0 {Giữ chỗ} other {Giữ chỗ từ # lô}}",
-    "done": "{count, plural, other {Đã giữ chỗ từ # lô}} cho {ref}"
+    "done": "{count, plural, other {Đã giữ chỗ từ # lô}} cho {ref}",
+    "line": "Dòng",
+    "pickLine": "Chọn dòng",
+    "noLine": "Đơn hoặc lô hàng này không có dòng nào cho mặt hàng này.",
+    "noOrders": "Không có đơn đang mở.",
+    "noShipments": "Không có lô hàng đang chạy."
   },
   "opening": {
     "title": "Thêm tồn đầu kỳ",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Chọn kho",
     "quantity": "Số lượng ({unit})",
     "confirm": "Thêm lô",
-    "done": "Đã thêm lô {lot}"
+    "done": "Đã thêm lô {lot}",
+    "reason": "Lý do",
+    "reasonRequired": "Hãy nêu lý do bạn thêm tồn kho này.",
+    "lotAssigned": "Số lô được cấp khi bạn thêm lô."
   },
   "inspect": {
     "title": "Ghi nhận kiểm tra",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Đầu vào",
-      "capital_goods": "Tư liệu sản xuất"
+      "capital_goods": "Tư liệu sản xuất",
+      "tools": "Khuôn, dưỡng và dụng cụ"
     },
     "basis": {
       "per_unit": "Theo đơn vị thành phẩm",

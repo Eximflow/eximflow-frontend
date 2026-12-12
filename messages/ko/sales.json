@@ -817,6 +817,9 @@
       "capPer": "단위당 {unit}",
       "rate": "{rate}%",
       "packKept": "{programme}은(는) 국가 규정 팩의 요율을 유지하며, 저장할 때도 계산서에 그대로 남습니다."
+    },
+    "draft": {
+      "pickLine": "견적 줄 선택"
     }
   },
   "marginDialog": {

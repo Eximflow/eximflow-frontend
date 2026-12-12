@@ -6,7 +6,7 @@ import { join, relative, sep } from "node:path";
 /**
  * Every route in the product, discovered from app/**\/page.tsx (no list to keep up to date). Each must:
  * answer 200, render exactly one <h1>, log no console errors, never scroll sideways at 390 px, never say "agent",
- * and pass axe (serious and critical issues fail; minor ones are attached to the report).
+ * and pass axe (moderate, serious and critical issues fail; minor ones are attached to the report).
  *
  * Dynamic segments come from tests/e2e/samples/*.json, which modules add next to their routes:
  *   { "/shipments/[id]": ["EXP-0418", "EXP-0409"] }
@@ -108,14 +108,14 @@ for (const { route, url } of visits) {
     const vp = info.project.use.viewport;
     if (vp) await page.setViewportSize(vp);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
-    const serious = axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+    const serious = axe.violations.filter((v) => v.impact === "moderate" || v.impact === "serious" || v.impact === "critical"); // #135: moderate fails too
     const blocking = serious.filter((v) => !known(route, `axe:${v.id}`));
     for (const v of serious.filter((x) => !blocking.includes(x))) info.annotations.push({ type: "known issue", description: `axe ${v.id} (${v.nodes.length})` });
     const minor = axe.violations.filter((v) => !serious.includes(v));
     if (minor.length) await info.attach("axe-minor.json", { body: JSON.stringify(minor.map((v) => ({ id: v.id, nodes: v.nodes.length })), null, 2), contentType: "application/json" });
     expect(
       blocking.map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(" | ")}`),
-      "axe serious/critical violations",
+      "axe moderate/serious/critical violations",
     ).toEqual([]);
 
     expect(errors, "console errors").toEqual([]);

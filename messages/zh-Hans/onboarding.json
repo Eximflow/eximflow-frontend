@@ -492,6 +492,18 @@
         "next_value": "下一个编号"
       },
       "alreadyHaveShort": "EximFlow 中已有"
+    },
+    "templates": {
+      "title": "您的单据与这些模板相似",
+      "reading": "读取完成后会显示建议。",
+      "files": "{count, plural, other {有 # 个文件与此相似}}",
+      "make": "用此文件制作模板",
+      "makeNamed": "用此文件制作模板：{type}、{name}",
+      "askAdmin": "请让管理员根据您的单据制作模板。",
+      "manual": "请在模板页面从样本创建模板。",
+      "notKept": "此文件未保留。请改为在模板页面上传样本。",
+      "error": "无法加载建议。",
+      "retry": "重试"
     }
   }
 }

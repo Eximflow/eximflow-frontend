@@ -269,7 +269,49 @@
     "undoTitle": "Annullare l'abbinamento a {invoice}?",
     "undoBody": "La fattura torna a dovere quell'importo e il pagamento è di nuovo libero da abbinare. Un incasso valutario avviato da questo abbinamento viene annullato.",
     "undoConfirm": "Annulla abbinamento",
-    "undoneToast": "Abbinamento a {invoice} annullato"
+    "undoneToast": "Abbinamento a {invoice} annullato",
+    "dispute": {
+      "title": "Contestazione delle spese bancarie",
+      "empty": "Nessuna risposta della banca registrata.",
+      "record": "Registra la risposta della banca",
+      "withdraw": "Ritira la risposta",
+      "refunded": "Rimborsati {amount} il {date}",
+      "declined": "Rifiutato il {date}",
+      "referenceLine": "Riferimento bancario {reference}",
+      "dialogTitle": "Registra la risposta della banca",
+      "dialogBody": "Una risposta non si può modificare. Per correggerla, ritirala e registrane una nuova.",
+      "outcome": "Esito",
+      "optionRefunded": "La banca ha rimborsato",
+      "optionDeclined": "La banca ha rifiutato",
+      "amount": "Importo rimborsato ({currency})",
+      "upTo": "Fino a {amount}",
+      "answeredOn": "Risposta del",
+      "reference": "Riferimento bancario",
+      "notes": "Note",
+      "submit": "Registra risposta",
+      "recorded": "La risposta della banca è registrata.",
+      "withdrawTitle": "Ritirare la risposta della banca?",
+      "withdrawBody": "La spesa eccessiva sarà di nuovo elencata se vale ancora.",
+      "withdrawConfirm": "Ritira risposta",
+      "withdrawn": "La risposta della banca è stata ritirata.",
+      "exists": "La risposta della banca è già registrata per questo incasso. Ritirala prima per registrarne un'altra.",
+      "issue": {
+        "amount_required": "Inserisci l'importo rimborsato dalla banca.",
+        "number": "Inserisci un numero.",
+        "not_positive": "Inserisci un importo superiore a zero.",
+        "above_charges": "Il rimborso non può superare le spese bancarie ({charges}).",
+        "precision": "Gli importi in {currency} non ammettono tanti decimali.",
+        "date_required": "Inserisci la data della risposta della banca.",
+        "date_future": "La data non può essere nel futuro.",
+        "reference_long": "Usa al massimo 120 caratteri.",
+        "notes_long": "Usa al massimo 500 caratteri."
+      }
+    },
+    "draft": {
+      "button": "Redigi nota di credito",
+      "nothingOutstanding": "Questa fattura non ha importi da incassare, quindi non c'è alcun pagamento parziale da accreditare.",
+      "openMatching": "Apri l'abbinamento del pagamento ricevuto"
+    }
   },
   "allocate": {
     "title": "Abbina pagamento",

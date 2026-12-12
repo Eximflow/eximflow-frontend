@@ -34,6 +34,8 @@ export interface UseFormDraftOptions {
   outcome: DraftOutcomeSession;
   /** Adjust the draft before the review shows it (a host flags the rows it can't take as they are). */
   prepare?: (draft: AiDraft) => AiDraft;
+  /** A link or button shown under the source dialog's error sentence for some error codes (485: "Open receipt matching"). */
+  errorAction?: (code: string, close: () => void) => ReactNode;
 }
 type Choice = "enquiry" | "message" | "document" | "text";
 
@@ -41,7 +43,7 @@ type Choice = "enquiry" | "message" | "document" | "text";
 const COMPANION = /\.price_source(_ref)?$/;
 
 /** "Draft with AI" for a real kind: pick a source, review the fields, put the chosen ones in the form. Saves nothing. */
-export function useFormDraft({ kind, subject, enquiry, message, only, current, apply, outcome, prepare }: UseFormDraftOptions) {
+export function useFormDraft({ kind, subject, enquiry, message, only, current, apply, outcome, prepare, errorAction }: UseFormDraftOptions) {
   const t = useUiT();
   const toast = useToast();
   const errorText = useErrorText();
@@ -59,6 +61,7 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [review, setReview] = useState<{ full: AiDraft; shown: AiDraft; before: Record<string, unknown> } | null>(null);
 
   // A draft nobody will review still gets its outcome: abort a request in flight, discard one that lands late,
@@ -100,6 +103,7 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
     if (!s || pending) return;
     setPending(true);
     setError(null);
+    setErrorCode(null);
     const before = current();
     const ctl = new AbortController();
     abort.current = ctl;
@@ -118,6 +122,7 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
       if (!alive.current) return;
       const code = err instanceof ApiError ? err.code : undefined;
       const status = err instanceof ApiError ? err.status : 0;
+      setErrorCode(code ?? null);
       if (status === 503 && code === "draft_deferred") setError(t("ai.draft.busy"));
       else if (code === "draft_kind_forbidden") {
         // The role can't fill this form: say so here, leave the form alone and stop offering the button (the list is asked again).
@@ -172,6 +177,7 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
           {error && (
             <div role="alert" className="rounded-control bg-block-tint px-3 py-2 text-[13px] text-block-ink">
               {error}
+              {errorAction && errorCode && <div className="mt-1">{errorAction(errorCode, () => setSourceOpen(false))}</div>}
             </div>
           )}
         </div>
@@ -199,7 +205,9 @@ export function useFormDraft({ kind, subject, enquiry, message, only, current, a
 
   /** True while the source dialog is open, even after the button went away (a refusal's sentence stays readable). */
   const showing = available || sourceOpen;
-  return { available, showing, open, pending, element };
+  /** True while the source or the review dialog is open (a host keeps its own modal from trapping focus under them). */
+  const active = sourceOpen || review !== null;
+  return { available, showing, active, open, pending, element };
 }
 
 export interface FormDraftButtonProps extends UseFormDraftOptions {

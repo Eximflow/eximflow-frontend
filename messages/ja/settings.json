@@ -71,6 +71,10 @@
       "label": "ユーザー",
       "description": "メンバーの招待、役割と承認上限の変更、無効化"
     },
+    "outside-people": {
+      "label": "社外の担当者",
+      "description": "ポータルを使う通関業者、フォワーダー、バイヤー、サプライヤーと、確認待ちのアップロード"
+    },
     "roles": {
       "label": "役割と権限",
       "description": "各役割が閲覧と操作できる内容"
@@ -119,6 +123,22 @@
       "label": "Webhook（イベント通知）",
       "description": "自社システムへイベントを送信：購読、署名用シークレット、配信履歴"
     },
+    "lead-sources": {
+      "label": "リードの獲得元",
+      "description": "新規リードを取り込むWebフォームなどのチャネル：キーとローテーション"
+    },
+    "external-systems": {
+      "label": "外部システム",
+      "description": "ワークスペースでの閲覧や下書き作成を許可した外部のAIツール：アクセスと操作履歴"
+    },
+    "insurance": {
+      "label": "保険証券",
+      "description": "貨物保険などの証券：補償内容、期限、保険金請求"
+    },
+    "bank-facilities": {
+      "label": "銀行融資枠",
+      "description": "取引銀行の与信枠と上限、およびその利用状況"
+    },
     "data": {
       "label": "取り込みと書き出し",
       "description": "Excelからのデータ取り込み。過去の取り込みと書き出し"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "購買",
       "description": "照合の許容範囲、過剰受領と期限切れの通知"
+    },
+    "playbooks": {
+      "label": "プレイブック",
+      "description": "対象の出荷すべてに同じ手順を追加するタスクのテンプレート"
     },
     "holidays": {
       "label": "営業日と休日",
@@ -471,6 +495,58 @@
       "saved": "{name}の還付ステータスを保存しました",
       "changed": "この口座は変更されました。再読み込みしてもう一度お試しください。",
       "recheck": "{name}の情報が変更されました。還付ステータスをもう一度確認してください。"
+    },
+    "tariffs": {
+      "open": "合意済みの銀行手数料",
+      "openFor": "{name}の合意済み銀行手数料",
+      "title": "{label}：合意済みの銀行手数料",
+      "intro": "この口座への入金（送金）から銀行が差し引くことで合意した手数料です。「危険にさらされているお金」は、各入金の手数料をこの内容と比較します。",
+      "empty": "合意済みの手数料はまだありません。銀行の手数料表から料金を追加すると、過大な手数料が「危険にさらされているお金」に表示されます。",
+      "readOnly": "合意済みの手数料は経理担当とオーナーが変更します。ここでは確認のみできます。",
+      "archivedAccount": "この銀行口座はアーカイブ済みのため、料金表は変更できません。",
+      "add": "料金を追加",
+      "archive": "アーカイブ",
+      "archiveFor": "{date}開始の{currency}の料金をアーカイブ",
+      "archiveTitle": "この料金をアーカイブしますか？",
+      "archiveBody": "「危険にさらされているお金」は、一つ前の料金を使います。",
+      "archiveConfirm": "料金をアーカイブ",
+      "archived": "料金をアーカイブしました",
+      "added": "料金を追加しました",
+      "from": "{date}から",
+      "inEffect": "適用中",
+      "starts": "{date}に開始",
+      "terms": {
+        "flat": "{amount}（定額）",
+        "percent": "送金額の{percent}%",
+        "join": "{first}に{second}を加算",
+        "min": "最低{amount}",
+        "max": "上限{amount}",
+        "tax": "別途税{percent}%",
+        "none": "手数料なし"
+      },
+      "form": {
+        "title": "料金を追加",
+        "currency": "通貨",
+        "flat": "定額",
+        "percent": "送金額に対する割合（%）",
+        "min": "下限",
+        "max": "上限",
+        "tax": "税率（%）",
+        "from": "適用開始日",
+        "notes": "メモ",
+        "example": "{amount}の送金では、銀行は{fee}を差し引くことができます。"
+      },
+      "issue": {
+        "required": "必須項目です。",
+        "number": "数値を入力してください。",
+        "negative": "0以上を入力してください。",
+        "decimals": "小数は4桁までです。",
+        "percent_range": "0から100の割合を入力してください。",
+        "tax_decimals": "小数は2桁までです。",
+        "min_above_max": "下限は上限を超えられません。",
+        "start_after": "{date}より後に開始してください（{currency}の直近の料金の開始日）。",
+        "notes_long": "500文字以内で入力してください。"
+      }
     }
   },
   "roleNames": {

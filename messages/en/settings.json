@@ -71,6 +71,10 @@
       "label": "Users",
       "description": "Invite people, change roles and approval limits, deactivate"
     },
+    "outside-people": {
+      "label": "Outside people",
+      "description": "Brokers, forwarders, buyers and suppliers with portal access, and their uploads to review"
+    },
     "roles": {
       "label": "Roles and permissions",
       "description": "What each role can see and do"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Send events to your own systems: subscriptions, signing secret, deliveries"
     },
+    "lead-sources": {
+      "label": "Lead sources",
+      "description": "Web forms and other channels that bring in new leads, with keys and rotation"
+    },
+    "external-systems": {
+      "label": "External systems",
+      "description": "Outside AI tools you let read or draft in your workspace: access and activity"
+    },
+    "insurance": {
+      "label": "Insurance policies",
+      "description": "Cargo and other policies: cover, expiry and claims"
+    },
+    "bank-facilities": {
+      "label": "Bank facilities",
+      "description": "Credit lines and limits with your banks, and how much is used"
+    },
     "data": {
       "label": "Import and export",
       "description": "Bring data in from Excel; past imports and exports"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Purchasing",
       "description": "Matching tolerances, over-receipt and expiry alerts"
+    },
+    "playbooks": {
+      "label": "Playbooks",
+      "description": "Task templates that add the same steps to every shipment they fit"
     },
     "holidays": {
       "label": "Business days and holidays",
@@ -471,6 +495,58 @@
       "saved": "Refund status of {name} saved",
       "changed": "This account changed. Reload and try again.",
       "recheck": "The details of {name} changed. Check its refund status again."
+    },
+    "tariffs": {
+      "open": "Agreed bank charges",
+      "openFor": "Agreed bank charges for {name}",
+      "title": "{label}: agreed bank charges",
+      "intro": "What the bank agreed to deduct from an inward remittance on this account. Money at risk compares each receipt's charges with it.",
+      "empty": "No agreed charges yet. Add the tariff from your bank's schedule so overcharges show in Money at risk.",
+      "readOnly": "Finance and the owner change agreed charges. You can see them here.",
+      "archivedAccount": "This bank account is archived, so its tariffs can't change.",
+      "add": "Add tariff",
+      "archive": "Archive",
+      "archiveFor": "Archive the {currency} tariff from {date}",
+      "archiveTitle": "Archive this tariff?",
+      "archiveBody": "Money at risk will use the one before it.",
+      "archiveConfirm": "Archive tariff",
+      "archived": "Tariff archived",
+      "added": "Tariff added",
+      "from": "From {date}",
+      "inEffect": "In effect",
+      "starts": "Starts {date}",
+      "terms": {
+        "flat": "{amount} flat",
+        "percent": "{percent}% of the remitted sum",
+        "join": "{first} + {second}",
+        "min": "at least {amount}",
+        "max": "at most {amount}",
+        "tax": "plus {percent}% tax",
+        "none": "No charge"
+      },
+      "form": {
+        "title": "Add a tariff",
+        "currency": "Currency",
+        "flat": "Flat amount",
+        "percent": "Percent of the remitted sum",
+        "min": "Minimum",
+        "max": "Maximum",
+        "tax": "Tax percent",
+        "from": "Effective from",
+        "notes": "Notes",
+        "example": "On a {amount} remittance the bank may keep {fee}."
+      },
+      "issue": {
+        "required": "This field is required.",
+        "number": "Enter a number.",
+        "negative": "Enter 0 or more.",
+        "decimals": "Use at most 4 decimal places.",
+        "percent_range": "Enter a percent from 0 to 100.",
+        "tax_decimals": "Use at most 2 decimal places.",
+        "min_above_max": "The minimum can't be more than the maximum.",
+        "start_after": "Start after {date}, the latest tariff for {currency}.",
+        "notes_long": "Use at most 500 characters."
+      }
     }
   },
   "roleNames": {

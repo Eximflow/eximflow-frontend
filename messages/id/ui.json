@@ -84,7 +84,9 @@
         "un_number_unknown": "Nomor UN tidak ada di daftar barang berbahaya",
         "document_type_unknown": "Jenis dokumen tidak dikenali",
         "amount_not_in_quote": "Sumber tidak menyebutkan jumlah ini",
-        "currency_mismatch": "Tertulis dalam mata uang yang berbeda dari formulir ini"
+        "currency_mismatch": "Tertulis dalam mata uang yang berbeda dari formulir ini",
+        "no_quotation_line": "Tidak ada baris penawaran yang cocok: pilih sendiri",
+        "no_short_payment": "Faktur tidak memiliki sisa tagihan"
       },
       "source": {
         "description": "Pilih dari apa penyusunan dibuat. Hanya kolom kosong yang diisi, dan tidak ada yang disimpan sampai Anda menyimpan formulir.",

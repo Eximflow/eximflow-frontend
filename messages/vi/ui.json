@@ -84,7 +84,9 @@
         "un_number_unknown": "Không tìm thấy số UN trong danh sách hàng nguy hiểm",
         "document_type_unknown": "Không nhận ra loại chứng từ",
         "amount_not_in_quote": "Nguồn không nêu số tiền này",
-        "currency_mismatch": "Được ghi bằng loại tiền khác với biểu mẫu này"
+        "currency_mismatch": "Được ghi bằng loại tiền khác với biểu mẫu này",
+        "no_quotation_line": "Không có dòng báo giá khớp: hãy tự chọn",
+        "no_short_payment": "Hóa đơn không còn khoản nào chưa thu"
       },
       "source": {
         "description": "Chọn nguồn để soạn. Chỉ các trường trống được điền, và chưa có gì được lưu cho đến khi bạn lưu biểu mẫu.",

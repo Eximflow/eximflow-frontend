@@ -24,7 +24,8 @@
     "all": "すべて",
     "email": "メール",
     "whatsapp": "WhatsApp",
-    "a2a": "アシスタント"
+    "a2a": "アシスタント",
+    "whatsapp_member": "WhatsApp(メンバーの転送)"
   },
   "row": {
     "unread": "未読",

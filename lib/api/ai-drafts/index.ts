@@ -28,6 +28,8 @@ export interface DraftField {
   reasoning?: string;
   /** An amount read from the source (credit note, price list): shown highlighted, never pre-ticked, check it before saving. */
   from_source?: boolean;
+  /** The record this value comes from (a credit note amount: the invoice it is outstanding on). */
+  record?: { type: string; id: string };
 }
 
 export interface AiDraft {

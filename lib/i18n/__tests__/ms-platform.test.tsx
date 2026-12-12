@@ -194,6 +194,8 @@ const SHARED_WORD_ALLOWED = new Set([
   "minimum", "model", "panel", "port", "proforma", "program", "standard", "status", "terminal", "unit", "april",
   "september", "november", "word", "office", "circular", "name", "country", "currency", "legal", "display", "example",
   "trading", "tooltip", "post", "online", "sort", "code", "space", "jpeg",
+  // portal is also the Malay word, and the settled term in portals.json (akses portal)
+  "portal",
   // Brands, products and proper nouns
   "eximflow", "whatsapp", "tally", "purser", "google", "microsoft", "gmail", "outlook", "xero", "zoho", "quickbooks",
   "books", "drive", "sheets", "iban", "swift", "locode", "saml", "pkcs", "iana", "hmac", "signature", "token", "json",

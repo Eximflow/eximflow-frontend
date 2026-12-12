@@ -1,11 +1,14 @@
 /**
  * The stock domain's interface: goods receipts (GRN-01), stock and lots (STK-01/02), allocations (STK-03),
- * inspections (QC-01) and CoA results (QC-02). Goods receipts and lot and stock reads are the real API; the rest is still MOCK.
+ * inspections (QC-01) and CoA results (QC-02). Goods receipts, lots, stock and lot writes are the real API; inspections are still MOCK.
  */
 import type { LocationNames } from "./real";
 import type { WriteOptions } from "@/lib/api/products/api";
 import type {
   AllocationCreate,
+  CoaResult,
+  FefoQuery,
+  FefoSuggestion,
   GoodsReceipt,
   GoodsReceiptCreate,
   GoodsReceiptDetail,
@@ -45,11 +48,18 @@ export interface StockApi {
   lot(id: string, signal?: AbortSignal): Promise<LotDetail>;
   // TRANSITIONAL: removed by the QC-02 follow-up. CoA results and document of a lot (the backend keeps them on inspections).
   lotCoa(lotId: string, signal?: AbortSignal): Promise<LotCoa>;
-  /** Opening stock or a found lot (no receipt). */
+  /** Opening stock or a found lot (no receipt): the backend numbers it LOT-yy-nnnn and records an `opening` movement. */
   createLot(body: LotCreate, opts?: WriteOptions): Promise<LotDetail>;
+  /** Edit dates, batch, bin or notes, or hold (`hold_reason` required) and release a lot. */
   updateLot(id: string, body: LotUpdate, version: number): Promise<LotDetail>;
-  allocate(lotId: string, body: AllocationCreate, opts?: WriteOptions): Promise<LotDetail>;
-  deallocate(lotId: string, allocationId: string): Promise<LotDetail>;
+  /** Reserve stock to one sales-order line or shipment line. Sent with If-Match; there is no Idempotency-Key. */
+  allocate(lotId: string, body: AllocationCreate, version: number): Promise<LotDetail>;
+  /** Release a reservation (the optional reason is kept on it). Sent with If-Match. */
+  deallocate(lotId: string, allocationId: string, reason: string | null, version: number): Promise<LotDetail>;
+  /** Which lots to take a quantity from, oldest expiry first. A suggestion only; nothing is reserved. */
+  suggestFefo(query: FefoQuery, signal?: AbortSignal): Promise<FefoSuggestion>;
+  // TRANSITIONAL: removed by the QC-02 follow-up. Save CoA results or the generated document of a lot. The backend has no such write (results live on inspections), so http refuses it.
+  saveLotCoa(lotId: string, body: { results?: CoaResult[]; coa_document_id?: string | null }): Promise<LotCoa>;
 
   inspections(query?: { lot_id?: string | null }, signal?: AbortSignal): Promise<Inspection[]>;
   /** Record an inspection; its result sets the lots' QC status. */

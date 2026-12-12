@@ -119,12 +119,9 @@
     "received_on_future": "Das Eingangsdatum darf nicht in der Zukunft liegen.",
     "warehouse_unknown": "Wählen Sie ein Lager.",
     "receipt_reversed": "Dieser Wareneingang wurde storniert.",
-    "lot_no_required": "Geben Sie die Losnummer ein.",
-    "lot_no_taken": "Diese Losnummer ist für das Produkt bereits vergeben.",
     "quantity_positive": "Geben Sie eine Menge über null ein.",
-    "lot_not_released": "Dieses Los ist noch nicht zur Verwendung freigegeben.",
     "lot_expired": "Dieses Los ist über seinem Ablaufdatum.",
-    "insufficient_stock": "In diesem Los ist nur {free} frei.",
+    "insufficient_stock": "In diesem Los ist nur {available} {unit} frei.",
     "lot_allocated": "Aus diesem Los sind {reserved} reserviert. Heben Sie zuerst die Reservierungen auf.",
     "subject_unknown": "Wählen Sie einen offenen Verkaufsauftrag oder eine Sendung.",
     "agency_required": "Nennen Sie die Prüfgesellschaft.",
@@ -135,7 +132,11 @@
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
     "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
-    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden."
+    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden.",
+    "over_allocation": "Die Position braucht {needed} {unit}, und {allocated} {unit} sind bereits reserviert.",
+    "hold_reason": "Geben Sie an, warum das Los gesperrt ist.",
+    "order_not_open": "Bestand kann nur für offene Aufträge reserviert werden, nicht für versandte, abgeschlossene oder stornierte.",
+    "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -428,7 +429,6 @@
     "accepted": "Angenommen",
     "rejected": "Abgelehnt",
     "rejectionReason": "Grund der Ablehnung",
-    "lotNo": "Losnummer",
     "lotAuto": "Automatisch",
     "batchNo": "Chargennummer",
     "mfg": "Hergestellt am",
@@ -484,7 +484,6 @@
     "warehouse": "Lager",
     "mfg": "Hergestellt",
     "expiry": "Ablauf",
-    "qc": "QK",
     "receipt": "Wareneingang",
     "openLot": "Los öffnen",
     "showLots": "Lose anzeigen",
@@ -532,7 +531,10 @@
     "files": "Dateien",
     "receipt": "Wareneingang",
     "unitCost": "Stückkosten",
-    "received": "Eingegangen"
+    "received": "Eingegangen",
+    "holdReason": "Grund der Sperre",
+    "holdReasonRequired": "Geben Sie an, warum das Los gesperrt ist.",
+    "releaseReason": "Grund"
   },
   "allocate": {
     "title": "Bestand reservieren",
@@ -549,7 +551,12 @@
     "reserve": "Reservieren",
     "reserveFrom": "Aus {lot} reservieren",
     "confirm": "{count, plural, =0 {Reservieren} one {Aus # Los reservieren} other {Aus # Losen reservieren}}",
-    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}"
+    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}",
+    "line": "Position",
+    "pickLine": "Position wählen",
+    "noLine": "Keine Position dieses Auftrags oder dieser Sendung gehört zu diesem Produkt.",
+    "noOrders": "Keine offenen Aufträge.",
+    "noShipments": "Keine laufenden Sendungen."
   },
   "opening": {
     "title": "Anfangsbestand hinzufügen",
@@ -558,7 +565,10 @@
     "warehouseRequired": "Wählen Sie das Lager",
     "quantity": "Menge ({unit})",
     "confirm": "Los hinzufügen",
-    "done": "Los {lot} hinzugefügt"
+    "done": "Los {lot} hinzugefügt",
+    "reason": "Grund",
+    "reasonRequired": "Geben Sie an, warum Sie diesen Bestand hinzufügen.",
+    "lotAssigned": "Die Losnummer wird vergeben, wenn Sie das Los hinzufügen."
   },
   "inspect": {
     "title": "Prüfung erfassen",
@@ -768,7 +778,8 @@
     },
     "goodsClass": {
       "input": "Einsatzstoffe",
-      "capital_goods": "Anlagegüter"
+      "capital_goods": "Anlagegüter",
+      "tools": "Formen, Werkzeuge und Vorrichtungen"
     },
     "basis": {
       "per_unit": "Pro Einheit Ausbringung",

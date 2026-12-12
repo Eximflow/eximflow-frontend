@@ -406,7 +406,6 @@ export const GRANDFATHERED_IMPORTS: string[] = [
   "components/shipments/tabs/parties-tab.tsx -> @/lib/api/reference",
   "components/shipments/tabs/plan-tab.tsx -> @/lib/api/me",
   "components/shipments/tabs/tracking-tab.tsx -> @/lib/api/me",
-  "components/stock/allocate-dialog.tsx -> @/lib/api/purchasing",
   "components/stock/coa-screen.tsx -> @/lib/api/me",
   "components/stock/inspection-dialog.tsx -> @/lib/api/files",
   "components/tasks/apply-playbook-dialog.tsx -> @/lib/api/operations",

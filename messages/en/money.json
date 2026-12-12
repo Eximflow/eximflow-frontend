@@ -271,7 +271,49 @@
     "undoConfirm": "Undo match",
     "undoneToast": "Match to {invoice} undone",
     "forwardTitle": "Forward contract cover",
-    "forwardAtRate": "at {rate}"
+    "forwardAtRate": "at {rate}",
+    "dispute": {
+      "title": "Bank charge dispute",
+      "empty": "No answer from the bank recorded.",
+      "record": "Record the bank's answer",
+      "withdraw": "Withdraw answer",
+      "refunded": "Refunded {amount} on {date}",
+      "declined": "Declined on {date}",
+      "referenceLine": "Bank reference {reference}",
+      "dialogTitle": "Record the bank's answer",
+      "dialogBody": "An answer can't be edited. To correct one, withdraw it and record a new one.",
+      "outcome": "Outcome",
+      "optionRefunded": "Bank refunded",
+      "optionDeclined": "Bank declined",
+      "amount": "Refunded amount ({currency})",
+      "upTo": "Up to {amount}",
+      "answeredOn": "Answered on",
+      "reference": "Bank reference",
+      "notes": "Notes",
+      "submit": "Record answer",
+      "recorded": "The bank's answer is recorded.",
+      "withdrawTitle": "Withdraw the bank's answer?",
+      "withdrawBody": "The overcharge will be listed again if it still applies.",
+      "withdrawConfirm": "Withdraw answer",
+      "withdrawn": "The bank's answer is withdrawn.",
+      "exists": "The bank's answer is already recorded for this receipt. Withdraw it first to record a different one.",
+      "issue": {
+        "amount_required": "Enter the amount the bank refunded.",
+        "number": "Enter a number.",
+        "not_positive": "Enter an amount above zero.",
+        "above_charges": "The refund can't be more than the bank charges ({charges}).",
+        "precision": "{currency} amounts can't have that many decimal places.",
+        "date_required": "Enter the date of the bank's answer.",
+        "date_future": "The date can't be in the future.",
+        "reference_long": "Use at most 120 characters.",
+        "notes_long": "Use at most 500 characters."
+      }
+    },
+    "draft": {
+      "button": "Draft credit note",
+      "nothingOutstanding": "This invoice has nothing outstanding, so there is no short payment to credit.",
+      "openMatching": "Open receipt matching"
+    }
   },
   "allocate": {
     "title": "Match payment",

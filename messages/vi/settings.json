@@ -71,6 +71,10 @@
       "label": "Người dùng",
       "description": "Mời người, đổi vai trò và hạn mức phê duyệt, vô hiệu hóa"
     },
+    "outside-people": {
+      "label": "Người bên ngoài",
+      "description": "Đại lý hải quan, đơn vị giao nhận, người mua và nhà cung cấp có quyền vào cổng thông tin, cùng các tệp tải lên cần xem xét"
+    },
     "roles": {
       "label": "Vai trò và quyền",
       "description": "Mỗi vai trò được xem và làm được những gì"
@@ -119,6 +123,22 @@
       "label": "Webhook",
       "description": "Gửi sự kiện tới hệ thống của bạn: đăng ký, khóa ký, các lần gửi"
     },
+    "lead-sources": {
+      "label": "Nguồn khách hàng tiềm năng",
+      "description": "Biểu mẫu web và các kênh khác đưa khách hàng tiềm năng mới vào, kèm khóa và việc đổi khóa"
+    },
+    "external-systems": {
+      "label": "Hệ thống bên ngoài",
+      "description": "Công cụ AI bên ngoài mà bạn cho phép đọc hoặc soạn nháp trong không gian làm việc: quyền truy cập và hoạt động"
+    },
+    "insurance": {
+      "label": "Hợp đồng bảo hiểm",
+      "description": "Hợp đồng bảo hiểm hàng hóa và loại khác: phạm vi bảo hiểm, ngày hết hạn và bồi thường"
+    },
+    "bank-facilities": {
+      "label": "Hạn mức tín dụng ngân hàng",
+      "description": "Hạn mức tín dụng với các ngân hàng của bạn và mức đã sử dụng"
+    },
     "data": {
       "label": "Nhập và xuất dữ liệu",
       "description": "Nhập dữ liệu từ Excel; các lần nhập và xuất trước đó"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Mua hàng",
       "description": "Ngưỡng đối chiếu, cảnh báo nhận vượt và hết hạn"
+    },
+    "playbooks": {
+      "label": "Bộ mẫu công việc",
+      "description": "Mẫu công việc thêm cùng các bước vào mọi lô hàng phù hợp"
     },
     "holidays": {
       "label": "Ngày làm việc và ngày nghỉ",
@@ -471,6 +495,58 @@
       "saved": "Đã lưu trạng thái hoàn thuế của {name}",
       "changed": "Tài khoản này đã thay đổi. Hãy tải lại và thử lại.",
       "recheck": "Thông tin của {name} đã thay đổi. Hãy kiểm tra lại trạng thái hoàn thuế."
+    },
+    "tariffs": {
+      "open": "Phí ngân hàng đã thỏa thuận",
+      "openFor": "Phí ngân hàng đã thỏa thuận của {name}",
+      "title": "{label}: phí ngân hàng đã thỏa thuận",
+      "intro": "Khoản ngân hàng đã thỏa thuận được trừ khỏi tiền chuyển đến tài khoản này. Tiền đang có rủi ro so sánh phí của từng khoản thu với biểu phí này.",
+      "empty": "Chưa có phí đã thỏa thuận. Hãy thêm biểu phí từ bảng phí của ngân hàng để các khoản thu phí vượt hiện trong Tiền đang có rủi ro.",
+      "readOnly": "Bộ phận tài chính và chủ sở hữu thay đổi phí đã thỏa thuận. Bạn có thể xem tại đây.",
+      "archivedAccount": "Tài khoản ngân hàng này đã được lưu trữ nên không thể đổi biểu phí.",
+      "add": "Thêm biểu phí",
+      "archive": "Lưu trữ",
+      "archiveFor": "Lưu trữ biểu phí {currency} từ {date}",
+      "archiveTitle": "Lưu trữ biểu phí này?",
+      "archiveBody": "Tiền đang có rủi ro sẽ dùng biểu phí trước đó.",
+      "archiveConfirm": "Lưu trữ biểu phí",
+      "archived": "Đã lưu trữ biểu phí",
+      "added": "Đã thêm biểu phí",
+      "from": "Từ {date}",
+      "inEffect": "Đang áp dụng",
+      "starts": "Bắt đầu {date}",
+      "terms": {
+        "flat": "{amount} cố định",
+        "percent": "{percent}% số tiền chuyển",
+        "join": "{first} + {second}",
+        "min": "tối thiểu {amount}",
+        "max": "tối đa {amount}",
+        "tax": "cộng thuế {percent}%",
+        "none": "Không có phí"
+      },
+      "form": {
+        "title": "Thêm biểu phí",
+        "currency": "Tiền tệ",
+        "flat": "Số tiền cố định",
+        "percent": "Phần trăm số tiền chuyển",
+        "min": "Tối thiểu",
+        "max": "Tối đa",
+        "tax": "Phần trăm thuế",
+        "from": "Áp dụng từ",
+        "notes": "Ghi chú",
+        "example": "Với khoản chuyển {amount}, ngân hàng có thể giữ {fee}."
+      },
+      "issue": {
+        "required": "Cần nhập trường này.",
+        "number": "Nhập một số.",
+        "negative": "Nhập 0 hoặc lớn hơn.",
+        "decimals": "Dùng tối đa 4 chữ số thập phân.",
+        "percent_range": "Nhập phần trăm từ 0 đến 100.",
+        "tax_decimals": "Dùng tối đa 2 chữ số thập phân.",
+        "min_above_max": "Mức tối thiểu không được lớn hơn mức tối đa.",
+        "start_after": "Bắt đầu sau {date}, ngày của biểu phí mới nhất cho {currency}.",
+        "notes_long": "Dùng tối đa 500 ký tự."
+      }
     }
   },
   "roleNames": {
