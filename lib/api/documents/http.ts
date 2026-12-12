@@ -128,6 +128,7 @@ export const httpDocumentsApi: DocumentsApi = {
   templates: (type, opts = {}) => api.get("/document-templates", { query: { type, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
   template: (id, opts = {}) => api.get("/document-templates/{document_template_id}", { path: { document_template_id: id }, signal: opts.signal }),
   builtinTemplates: (opts = {}) => api.get("/document-templates/builtin", { signal: opts.signal }),
+  templateLayoutSchema: (opts = {}) => api.get("/document-templates/layout-schema", { signal: opts.signal }),
   createTemplate: (body, opts = {}) => api.post("/document-templates", { body: body as never, idempotencyKey: opts.idempotencyKey }),
   updateTemplate: (id, body, opts) => api.patch("/document-templates/{document_template_id}", { path: { document_template_id: id }, body, ifMatch: opts.ifMatch }),
   archiveTemplate: async (id, opts) => {

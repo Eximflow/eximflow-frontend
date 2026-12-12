@@ -1144,9 +1144,16 @@
       "byHand": "Templat ini ditulis dengan tangan: tukar teksnya dalam sumber di bawah, atau susun atur dengan blok.",
       "edited": "Sumber telah disunting dengan tangan selepas pereka menyimpannya: tukarnya di bawah, atau buka semula susun atur.",
       "standard": "Templat ini ialah susun atur standard EximFlow: tukar teksnya dalam sumber di bawah, atau susun atur dengan blok.",
-      "empty": "Tulis templat di bawah, atau susun halaman dengan blok."
+      "empty": "Tulis templat di bawah, atau susun halaman dengan blok.",
+      "legacy": "Templat ini disusun dengan pereka yang lama. Buka dalam pereka untuk menukarkannya kepada templat pereka."
     },
-    "checkedByPreview": "Templat ini menggunakan ciri yang tidak dapat disemak oleh penyunting di sini. Pratonton di bawah menunjukkan hasilnya."
+    "checkedByPreview": "Templat ini menggunakan ciri yang tidak dapat disemak oleh penyunting di sini. Pratonton di bawah menunjukkan hasilnya.",
+    "designed": "Direka",
+    "handEdit": {
+      "title": "Gantikan susun atur reka bentuk dengan suntingan anda?",
+      "body": "Templat ini disusun dalam pereka. Menyimpan sumber yang ditulis dengan tangan akan membuang susun atur itu, dan pereka akan menawarkan untuk bermula semula daripada blok standard.",
+      "confirm": "Simpan dan buang susun atur"
+    }
   },
   "variants": {
     "title": "Varian pembeli",
@@ -1418,7 +1425,19 @@
       "keepSource": "Kekalkan sumber dan kembali",
       "footnote": "Tiada yang berubah sehingga anda menyimpan. Tetapan templat mengekalkan penyunting sumber untuk teks yang tidak dapat dinyatakan oleh pereka."
     },
-    "saveShort": "Simpan"
+    "saveShort": "Simpan",
+    "convert": {
+      "note": "Templat ini disimpan dengan pereka yang lama, dengan susun atur disimpan dalam sumber. Tukarkannya kepada templat pereka supaya susun atur disimpan sebagai data.",
+      "action": "Tukar kepada templat pereka"
+    },
+    "unknown": {
+      "badge": "Tidak lagi tersedia",
+      "hint": "EximFlow tidak lagi mencetak nilai ini. Nilai ini dibuang apabila anda menyimpan.",
+      "status": "{count, plural, one {# nilai tidak lagi tersedia dan akan dibuang} other {# nilai tidak lagi tersedia dan akan dibuang}} semasa menyimpan",
+      "confirmTitle": "Buang nilai yang tidak lagi tersedia?",
+      "confirmBody": "Nilai ini tidak boleh dicetak lagi dan dibuang daripada susun atur apabila anda menyimpan: {names}.",
+      "confirm": "Buang dan simpan"
+    }
   },
   "origin": {
     "title": "Sijil asal",

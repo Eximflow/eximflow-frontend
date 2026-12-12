@@ -1,4 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
+import { ApiError } from "@/lib/api/core";
+import { documentsApi as api, resetDocumentsMock } from "@/lib/api/documents";
 import backendView from "./fixtures/backend-view.ci.json";
 import devLayout from "./fixtures/legacy-layout.dev.json";
 import {
@@ -7,24 +9,30 @@ import {
   BLOCK_KINDS,
   canHideItem,
   canRemoveBlock,
+  catalogueOf,
+  defaultCatalogue,
   defaultLayout,
-  layoutSource,
-  legacyLayoutSource,
+  layoutIssues,
+  layoutOfTemplate,
+  missingRequired,
+  sameLayout,
+  staticLayoutSchema,
+  toWire,
+  unknownItems,
   layoutWords,
   moveBlock,
   moveLayoutItem,
   newBlock,
   nextBlockId,
   normalizeLayout,
-  readLayout,
   relabel,
   removeBlock,
   requiredItems,
   updateBlock,
   type BlockKind,
-  upgradeLegacyLayout,
   type Layout,
 } from "../logic/layout";
+import { layoutSource, legacyLayoutSource, readLayout, upgradeLegacyLayout } from "../logic/layout-source";
 import { LEGACY_SOURCE_NAMES } from "../logic/template-view";
 import { parseTemplate, renderTemplate, validateTemplate } from "../logic/templates";
 import { sampleContext, templateView } from "../mock/compose";
@@ -112,14 +120,14 @@ describe("layoutSource and readLayout", () => {
 });
 
 describe("normalizeLayout", () => {
-  it("drops unknown kinds, duplicate unique blocks, bad ids and unknown items; fills the rest", () => {
+  it("drops unknown kinds, duplicate unique blocks and bad ids; flags unknown items; fills the rest", () => {
     const l = normalizeLayout({
       v: 1,
       lang: "fr",
       blocks: [
         { id: "b1", kind: "title", align: "sideways", text: 5 },
         { id: "b2", kind: "title" },
-        { id: "x", kind: "meta" },
+        { id: "no good", kind: "meta" },
         { id: "b3", kind: "hack" },
         { id: "b4", kind: "meta", items: [{ key: "date", label: "Le", on: true }, { key: "evil", on: true }] },
         { id: "b5", kind: "parties", columns: 9 },
@@ -130,6 +138,7 @@ describe("normalizeLayout", () => {
     expect(l.blocks[0]).toEqual({ id: "b1", kind: "title", align: "start", text: "" });
     expect(l.blocks[1].items).toEqual([
       { key: "date", label: "Le", on: true },
+      { key: "evil", label: "evil", on: true, unknown: true },
       { key: "number", label: "Numéro", on: false },
     ]);
     expect(l.blocks[2].columns).toBe(2);
@@ -357,5 +366,186 @@ describe("a layout saved by origin/dev before #28 (captured fixture)", () => {
   it("leaves a layout that already has what the backend needs alone", () => {
     const l = defaultLayout("CI", "en");
     expect(upgradeLegacyLayout(l, "CI")).toEqual(l);
+  });
+});
+
+/* ---------------- #154: the layout as the API stores it ---------------- */
+
+describe("the layout the API stores (#333)", () => {
+  it("AC1: a layout round-trips in the new shape: version, page, blocks with options and full item keys", () => {
+    const l = defaultLayout("CI", "es");
+    const wire = toWire(l);
+    expect(wire).toMatchObject({ version: 1, page: { size: "A4", margins_mm: 15 } });
+    expect(wire).not.toHaveProperty("v");
+    expect(wire).not.toHaveProperty("lang");
+    const parties = wire.blocks.find((b) => b.kind === "parties")!;
+    expect(parties.options).toEqual({ columns: 2 });
+    expect(parties).not.toHaveProperty("columns");
+    expect(wire.blocks.find((b) => b.kind === "lines")!.items!.map((i) => i.key)).toEqual(["line.description", "line.hs_code", "line.quantity", "line.unit_price", "line.amount", "line.marks", "line.sku", "line.origin", "line.packages", "line.net_weight", "line.gross_weight", "line.volume"]);
+    expect(wire.blocks.find((b) => b.kind === "totals")!.items!.map((i) => i.key)).toContain("totals.amount");
+    expect(wire.blocks.find((b) => b.kind === "references")!.items!.map((i) => i.key)).toEqual(["refs.shipment", "refs.customer_po", "lc.number", "refs.sales_order", "refs.pi_number"]);
+    // Reading it back gives the same layout (the language is the template's, not the layout's).
+    const back = layoutOfTemplate(JSON.parse(JSON.stringify(wire)), "es")!;
+    expect(back).toEqual({ ...l, page: { size: "A4", margins_mm: 15 } });
+    expect(sameLayout(back, l)).toBe(true);
+  });
+
+  it("sends only the options a kind takes, and an alignment only where the kind has one", () => {
+    const wire = toWire(defaultLayout("CI", "en"));
+    const by = (k: string) => wire.blocks.find((b) => b.kind === k)!;
+    expect(Object.keys(by("title").options ?? {})).toEqual(["text"]);
+    expect(Object.keys(by("goods").options ?? {})).toEqual(["heading"]);
+    expect(Object.keys(by("signature").options ?? {}).sort()).toEqual(["heading", "stamp"]);
+    expect(by("meta")).not.toHaveProperty("align");
+    expect(by("signature").align).toBe("end");
+    expect(by("letterhead")).not.toHaveProperty("items");
+  });
+
+  it("AC6: opens a layout saved in the old shape (v, lang, short keys, options on the block)", () => {
+    const old = normalizeLayout({
+      v: 1,
+      lang: "fr",
+      blocks: [
+        { id: "b1", kind: "title", align: "center", text: "FACTURE" },
+        { id: "b2", kind: "parties", columns: 4, items: [{ key: "buyer", label: "Acheteur", on: true }] },
+        { id: "b3", kind: "signature", heading: "Pour", stamp: true },
+      ],
+    })!;
+    expect(old.lang).toBe("fr");
+    expect(old.blocks[0]).toMatchObject({ align: "center", text: "FACTURE" });
+    expect(old.blocks[1]).toMatchObject({ columns: 4 });
+    expect(old.blocks[1].items![0]).toEqual({ key: "buyer", label: "Acheteur", on: true });
+    expect(old.blocks[2]).toMatchObject({ heading: "Pour", stamp: true });
+    // The same layout in the new shape (full keys, options) reads the same, and saving writes the new shape.
+    expect(normalizeLayout(toWire(old), { lang: "fr" })!.blocks).toEqual(old.blocks);
+    expect(toWire(old).blocks[0]).toEqual({ id: "b1", kind: "title", align: "center", options: { text: "FACTURE" } });
+  });
+
+  it("AC3: a value the schema doesn't list is flagged, kept until saved, and dropped from what is sent", () => {
+    const l = normalizeLayout({ version: 1, blocks: [{ id: "b1", kind: "meta", items: [{ key: "doc.number", label: "No.", on: true }, { key: "doc.secret", label: "Secret", on: true }] }] })!;
+    expect(unknownItems(l)).toEqual([{ blockId: "b1", kind: "meta", key: "doc.secret", label: "Secret" }]);
+    expect(toWire(l).blocks[0].items!.map((i) => i.key)).toEqual(["doc.number", "doc.date"]);
+    expect(missingRequired(l, "CI")).toContain("doc.date");
+  });
+
+  it("AC3: the palette and the keys follow the schema it is given, not the built-in list", () => {
+    const schema = staticLayoutSchema();
+    const lines = schema.blocks.find((b) => b.kind === "lines")!;
+    lines.items = lines.items.filter((i) => i.key !== "line.volume").concat([{ key: "line.batch", legacy_key: "batch", default_labels: { en: "Batch no.", de: "Chargennr." } }]);
+    schema.blocks = schema.blocks.filter((b) => b.kind !== "footer");
+    const cat = catalogueOf(schema);
+    expect(availableKinds({ v: 1, lang: "de", blocks: [] }, cat)).not.toContain("footer");
+    expect(availableKinds({ v: 1, lang: "de", blocks: [] }, defaultCatalogue())).toContain("footer");
+    const block = newBlock("lines", "de", "b1", "CI", cat);
+    expect(block.items!.map((i) => i.key)).toContain("batch");
+    expect(block.items!.find((i) => i.key === "batch")!.label).toBe("Chargennr.");
+    expect(block.items!.map((i) => i.key)).not.toContain("volume");
+    expect(toWire({ v: 1, lang: "de", blocks: [block] }, cat).blocks[0].items!.map((i) => i.key)).toContain("line.batch");
+    // A layout that still holds the removed value flags it.
+    expect(unknownItems(normalizeLayout({ version: 1, blocks: [{ id: "b1", kind: "lines", items: [{ key: "line.volume", label: "Vol", on: true }] }] }, { cat })!).map((u) => u.key)).toEqual(["line.volume"]);
+  });
+
+  it("AC5: a 422 lands on the block and field it is about, in the list order that was sent", () => {
+    const l = defaultLayout("CI", "en");
+    const i = l.blocks.findIndex((b) => b.kind === "title");
+    const [issue] = layoutIssues({ errors: [{ loc: ["body", "layout", "blocks", i, "options", "bogus"], msg: "Extra inputs are not permitted" }] }, l);
+    expect(issue).toEqual({ blockId: l.blocks[i].id, field: "options.bogus", item: null, message: "Extra inputs are not permitted" });
+    const meta = l.blocks.find((b) => b.kind === "meta")!;
+    const [key] = layoutIssues({ detail: "'doc.secret' is not a value the meta block can print.", details: { code: "layout_key_unknown", key: "doc.date", block: meta.id, kind: "meta" } }, l);
+    expect(key).toMatchObject({ blockId: meta.id, item: "date" });
+    const [page] = layoutIssues({ detail: "The layout can't be used: block id 'b1' is used twice", details: { code: "layout_invalid", reason: "reason_duplicate_block" } }, l);
+    expect(page).toMatchObject({ blockId: null, field: null });
+  });
+
+  it("names an issue on an item by the items that were sent (a dropped value shifts the index)", () => {
+    const l = normalizeLayout({ version: 1, blocks: [{ id: "b1", kind: "meta", items: [{ key: "doc.secret", label: "S", on: true }, { key: "doc.number", label: "N", on: true }, { key: "doc.date", label: "D", on: true }] }] })!;
+    const [issue] = layoutIssues({ errors: [{ loc: ["body", "layout", "blocks", 0, "items", 1, "label"], msg: "String should have at most 200 characters" }] }, l);
+    expect(issue.item).toBe("date");
+  });
+});
+
+describe("the mock server's layout rules (copied from the backend)", () => {
+  beforeEach(() => resetDocumentsMock());
+  const fails = async (p: Promise<unknown>) => {
+    try {
+      await p;
+    } catch (e) {
+      if (e instanceof ApiError) return e;
+      throw e;
+    }
+    throw new Error("expected the call to fail");
+  };
+  const make = (extra: object = {}) => api.createTemplate({ document_type_code: "CI", name: "Designed", locale: "fr", variant: "designed", layout: toWire(defaultLayout("CI", "fr")), ...extra } as never);
+
+  it("AC1: create with a layout stores it, writes the source, and says so", async () => {
+    const t = await make();
+    expect(t).toMatchObject({ source_generated: true, layout_version: 1 });
+    expect(t.layout!.blocks.find((b) => b.kind === "title")!.options).toMatchObject({ text: "Facture commerciale" });
+    expect(t.source).toContain('data-block="b2"');
+    expect(t.source).not.toContain("eximflow-layout");
+    expect((await api.template(t.id)).layout).toEqual(t.layout);
+  });
+
+  it("sending a layout and a source is refused (layout_and_source); so is sending neither", async () => {
+    expect((await fails(make({ source: "<p>x</p>" }))).code).toBe("layout_and_source");
+    expect((await fails(api.createTemplate({ document_type_code: "CI", name: "x", locale: "it" } as never))).code).toBe("layout_or_source");
+  });
+
+  it("an unknown option and an unknown block field are 422 issues at their path; an unknown kind too", async () => {
+    const wire = toWire(defaultLayout("CI", "fr"));
+    const bad = structuredClone(wire);
+    (bad.blocks[1] as never as { options: object }).options = { text: "x", bogus: 1 };
+    (bad.blocks[3] as never as Record<string, unknown>).heading = "Parties";
+    (bad.blocks[2] as never as Record<string, unknown>).kind = "hack";
+    const e = await fails(make({ layout: bad }));
+    expect(e.status).toBe(422);
+    expect(e.problem.errors!.map((x) => x.loc.join("."))).toEqual(["body.layout.blocks.1.options.bogus", "body.layout.blocks.2.kind", "body.layout.blocks.3.heading"]);
+  });
+
+  it("an unknown item key is layout_key_unknown naming the key, block and kind; options a kind doesn't take are layout_invalid", async () => {
+    const wire = toWire(defaultLayout("CI", "fr"));
+    const unknown = structuredClone(wire);
+    unknown.blocks.find((b) => b.kind === "meta")!.items!.push({ key: "doc.secret", label: "x", on: true });
+    const e = await fails(make({ layout: unknown }));
+    expect(e.code).toBe("layout_key_unknown");
+    expect(e.problem.details).toMatchObject({ key: "doc.secret", kind: "meta" });
+    const noOption = structuredClone(wire);
+    noOption.blocks.find((b) => b.kind === "meta")!.options = { text: "x" };
+    const f = await fails(make({ layout: noOption }));
+    expect(f.code).toBe("layout_invalid");
+    expect(f.problem.details!.reason).toBe("reason_no_option");
+    const twice = structuredClone(wire);
+    twice.blocks.push({ ...twice.blocks[0] });
+    expect((await fails(make({ layout: twice }))).problem.details!.reason).toBe("reason_duplicate_block");
+  });
+
+  it("update: a layout rewrites the source; a hand-written source drops the layout; both is refused", async () => {
+    const t = await make();
+    const wire = toWire(defaultLayout("CI", "fr"));
+    wire.blocks.find((b) => b.kind === "title")!.options = { text: "TAX INVOICE" };
+    const next = await api.updateTemplate(t.id, { layout: wire }, { ifMatch: `W/"${t.version}"` });
+    expect(next.source).toContain("TAX INVOICE");
+    expect(next.layout!.blocks.find((b) => b.kind === "title")!.options).toMatchObject({ text: "TAX INVOICE" });
+    expect((await fails(api.updateTemplate(t.id, { layout: wire, source: "<p>x</p>" }, { ifMatch: `W/"${next.version}"` }))).code).toBe("layout_and_source");
+    const hand = await api.updateTemplate(t.id, { source: next.source + "<p>y</p>" }, { ifMatch: `W/"${next.version}"` });
+    expect(hand).toMatchObject({ layout: null, layout_version: null, source_generated: false });
+  });
+
+  it("preview takes a layout (no source) and renders it", async () => {
+    const html = await api.previewTemplate({ document_type_code: "CI", layout: toWire(defaultLayout("CI", "en")), letterhead_lines: [], locale: "en" });
+    expect(html).toContain("<h1");
+    expect((await fails(api.previewTemplate({ document_type_code: "CI", layout: toWire(defaultLayout("CI", "en")), source: "<p/>", letterhead_lines: [], locale: "en" }))).code).toBe("layout_and_source");
+  });
+
+  it("serves the layout schema the designer takes its keys from", async () => {
+    const schema = await api.templateLayoutSchema();
+    expect(schema.blocks.find((b) => b.kind === "lines")!.items.find((i) => i.key === "line.hs_code")).toMatchObject({ legacy_key: "hs_code" });
+    expect(schema.languages).toContain("en");
+  });
+
+  it("the seeded designed invoice is stored as a layout and listed as designed", async () => {
+    const designed = (await api.templates("CI")).items.filter((x) => x.source_generated);
+    expect(designed.map((x) => x.name)).toEqual(["Meridian invoice"]);
+    expect(designed[0].layout!.blocks.some((b) => b.kind === "footer")).toBe(true);
   });
 });

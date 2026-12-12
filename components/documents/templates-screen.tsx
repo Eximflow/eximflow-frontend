@@ -97,7 +97,7 @@ function LanguageChips({ row }: { row: Row }) {
         return (
           <span
             key={l}
-            title={own ? `${languageName(l)} · ${def?.name}${off ? ` · ${t("templates.off")}` : ""}` : `${languageName(l)} · ${t("templates.standard")}`}
+            title={own ? `${languageName(l)} · ${def?.name}${def?.source_generated ? ` · ${t("templates.designed")}` : ""}${off ? ` · ${t("templates.off")}` : ""}` : `${languageName(l)} · ${t("templates.standard")}`}
             className={cn(
               "mono inline-flex h-5 items-center rounded-[5px] px-1.5 text-[11px] font-medium uppercase ring-1 ring-inset",
               own ? (off ? "bg-subtle text-ink-3 ring-hairline line-through" : "bg-subtle font-semibold text-ink ring-line") : "border border-dashed border-line bg-panel text-ink-3 ring-transparent",

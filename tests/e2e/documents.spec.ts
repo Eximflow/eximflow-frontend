@@ -375,7 +375,7 @@ test.describe("TPL-04 template designer", () => {
     await expect(page.getByRole("button", { name: "Totals (already on the page)" })).toBeDisabled();
   });
 
-  test("a source edited by hand after the designer saved it asks before reopening the layout", async ({ page }) => {
+  test("a hand-written source on a designed template asks before it drops the layout, then the designer starts again", async ({ page }) => {
     test.skip(isPhone(), "source editing on desktop");
     await open(page, "/settings/templates/CI");
     const source = page.locator("#template-source");
@@ -384,11 +384,15 @@ test.describe("TPL-04 template designer", () => {
     const text = await source.inputValue();
     await source.fill(text.replace("</article>", "<p>Hand-written line</p>\n</article>"));
     await page.getByRole("button", { name: "Save template" }).click();
+    // Saving a source discards the visual layout: say so first (the layout is not sent with it).
+    const warning = page.getByRole("dialog", { name: "Replace the designed layout with your edits?" });
+    await expect(warning).toBeVisible();
+    await warning.getByRole("button", { name: "Save and discard the layout" }).click();
     await expect(page.getByText(/^Saved /)).toBeVisible({ timeout: 20_000 });
-    await expect(page.getByText(/edited by hand after the designer saved it/)).toBeVisible();
+    await expect(page.getByText(/This template is written by hand/)).toBeVisible();
     await page.getByRole("link", { name: "Open the designer" }).first().click();
-    await expect(page.getByRole("heading", { name: "The source was edited after the designer saved it" })).toBeVisible({ timeout: 60_000 });
-    await page.getByRole("button", { name: "Open the designer's layout" }).click();
+    await expect(page.getByRole("heading", { name: "This template was written by hand" })).toBeVisible({ timeout: 60_000 });
+    await page.getByRole("button", { name: "Start from the standard layout" }).click();
     await expect(blocks(page).first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Save layout" })).toBeEnabled();
   });

@@ -1144,9 +1144,16 @@
       "byHand": "Esta plantilla está escrita a mano: cambia su redacción en el código de abajo o diseña la página con bloques.",
       "edited": "El código se editó a mano después de que el diseñador lo guardara: cámbialo abajo o vuelve a abrir el diseño.",
       "standard": "Esta plantilla es el diseño estándar de EximFlow: cambia su redacción en el código de abajo o diseña la página con bloques.",
-      "empty": "Escribe la plantilla abajo o diseña la página con bloques."
+      "empty": "Escribe la plantilla abajo o diseña la página con bloques.",
+      "legacy": "Esta plantilla se diseñó con el diseñador anterior. Ábrela en el diseñador para convertirla en una plantilla del diseñador."
     },
-    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado."
+    "checkedByPreview": "Esta plantilla usa funciones que el editor no puede comprobar aquí. La vista previa de abajo muestra el resultado.",
+    "designed": "Diseñada",
+    "handEdit": {
+      "title": "¿Reemplazar el diseño por tus cambios?",
+      "body": "Esta plantilla se diseñó en el diseñador. Al guardar un código escrito a mano se descarta ese diseño, y el diseñador te ofrecerá empezar de nuevo con los bloques estándar.",
+      "confirm": "Guardar y descartar el diseño"
+    }
   },
   "variants": {
     "title": "Variantes por comprador",
@@ -1418,7 +1425,19 @@
       "keepSource": "Conservar el código y volver",
       "footnote": "No cambia nada hasta que guardes. La configuración de la plantilla mantiene el editor de código para la redacción que el diseñador no puede expresar."
     },
-    "saveShort": "Guardar"
+    "saveShort": "Guardar",
+    "convert": {
+      "note": "Esta plantilla se guardó con el diseñador anterior, con su diseño dentro del código. Conviértela en una plantilla del diseñador para guardar el diseño como datos.",
+      "action": "Convertir en plantilla del diseñador"
+    },
+    "unknown": {
+      "badge": "Ya no está disponible",
+      "hint": "EximFlow ya no imprime este valor. Se quita al guardar.",
+      "status": "{count, plural, one {# valor ya no está disponible y se quitará} other {# valores ya no están disponibles y se quitarán}} al guardar",
+      "confirmTitle": "¿Quitar los valores que ya no están disponibles?",
+      "confirmBody": "Estos valores ya no se pueden imprimir y se quitan del diseño al guardar: {names}.",
+      "confirm": "Quitar y guardar"
+    }
   },
   "origin": {
     "title": "Certificados de origen",

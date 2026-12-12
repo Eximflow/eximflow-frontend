@@ -128,6 +128,7 @@ export function registerDocumentsMockOps(): void {
   });
   def("get_template", ({ path }) => ok(m.template(path!.document_template_id)));
   def("list_builtin_templates", () => ok(m.builtinTemplates()));
+  def("get_template_layout_schema", () => ok(m.templateLayoutSchema()));
   def("create_template", ({ body, idempotencyKey }) => ok(m.createTemplate(body!, { idempotencyKey: idempotencyKey || undefined })));
   def("update_template", ({ path, body, ifMatch }) => ok(m.updateTemplate(path!.document_template_id, body!, { ifMatch })));
   def("delete_template", ({ path, ifMatch }) => done(m.archiveTemplate(path!.document_template_id, { ifMatch })));

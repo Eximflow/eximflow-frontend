@@ -1144,9 +1144,16 @@
       "byHand": "Templat ini ditulis manual: ubah katanya di sumber di bawah, atau atur tata letaknya dengan blok.",
       "edited": "Sumbernya diubah manual setelah desainer menyimpannya: ubah di bawah, atau buka lagi tata letaknya.",
       "standard": "Templat ini tata letak standar EximFlow: ubah katanya di sumber di bawah, atau atur dengan blok.",
-      "empty": "Tulis templatnya di bawah, atau atur halaman dengan blok."
+      "empty": "Tulis templatnya di bawah, atau atur halaman dengan blok.",
+      "legacy": "Templat ini ditata dengan desainer yang lama. Buka di desainer untuk mengubahnya menjadi templat desainer."
     },
-    "checkedByPreview": "Templat ini memakai fitur yang tidak dapat diperiksa editor di sini. Pratinjau di bawah menunjukkan hasilnya."
+    "checkedByPreview": "Templat ini memakai fitur yang tidak dapat diperiksa editor di sini. Pratinjau di bawah menunjukkan hasilnya.",
+    "designed": "Dirancang",
+    "handEdit": {
+      "title": "Ganti tata letak rancangan dengan perubahan Anda?",
+      "body": "Templat ini ditata di desainer. Menyimpan sumber yang ditulis manual akan membuang tata letak itu, lalu desainer akan menawarkan untuk mulai lagi dari blok standar.",
+      "confirm": "Simpan dan buang tata letak"
+    }
   },
   "variants": {
     "title": "Varian pembeli",
@@ -1418,7 +1425,19 @@
       "keepSource": "Pertahankan sumber dan kembali",
       "footnote": "Tidak ada yang berubah sampai Anda menyimpan. Pengaturan templat mempertahankan editor sumber untuk kata-kata yang tidak bisa diungkapkan desainer."
     },
-    "saveShort": "Simpan"
+    "saveShort": "Simpan",
+    "convert": {
+      "note": "Templat ini disimpan dengan desainer yang lama, dengan tata letaknya tersimpan di dalam sumber. Ubah menjadi templat desainer agar tata letak disimpan sebagai data.",
+      "action": "Ubah menjadi templat desainer"
+    },
+    "unknown": {
+      "badge": "Tidak tersedia lagi",
+      "hint": "EximFlow tidak lagi mencetak nilai ini. Nilai ini dihapus saat Anda menyimpan.",
+      "status": "{count, plural, one {# nilai tidak tersedia lagi dan akan dihapus} other {# nilai tidak tersedia lagi dan akan dihapus}} saat disimpan",
+      "confirmTitle": "Hapus nilai yang tidak tersedia lagi?",
+      "confirmBody": "Nilai berikut tidak bisa dicetak lagi dan dihapus dari tata letak saat Anda menyimpan: {names}.",
+      "confirm": "Hapus dan simpan"
+    }
   },
   "origin": {
     "title": "Surat keterangan asal (SKA)",

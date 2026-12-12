@@ -5,7 +5,8 @@
  */
 import { etagFor } from "@/lib/api/core/etag";
 import { dhlValid } from "../logic/courier";
-import { addBlock, defaultLayout, layoutSource, updateBlock, type Layout } from "../logic/layout";
+import { addBlock, defaultLayout, toWire, updateBlock, type Layout } from "../logic/layout";
+import { generateSource } from "../logic/layout-source";
 import { apply as applyOverrides } from "../logic/overrides";
 import type {
   ComposeDocType,
@@ -231,6 +232,11 @@ function meridianInvoiceLayout(): Layout {
   return l;
 }
 
+function designed(layout: Layout, locale: string) {
+  const l = { ...layout, lang: locale };
+  return { source: generateSource(l), layout: toWire(l), layout_version: 1, source_generated: true };
+}
+
 const TEMPLATES: TplSpec[] = [
   { key: "ci-en", type: "CI", name: "Meridian invoice", locale: "en", is_default: true, version: 3, description: "Laid out in the designer: letterhead, route, LC wording when the shipment has one, declaration.", layout: meridianInvoiceLayout },
   { key: "ci-bank", type: "CI", name: "Invoice with bank details", locale: "en", variant: "bank", version: 1, description: "Adds our bank block for open-account buyers." },
@@ -428,8 +434,8 @@ export function buildSeed(now = Date.now()): Seed {
     is_active: t.is_active ?? true,
     letterhead_lines: LETTERHEAD,
     logo_document_id: null,
-    source_generated: false,
-    source: t.layout ? layoutSource(t.layout()) : builtinSource(t.type, t.locale.slice(0, 2)),
+    // A designed template stores its layout and has the source written from it (#333).
+    ...(t.layout ? designed(t.layout(), t.locale) : { source: builtinSource(t.type, t.locale.slice(0, 2)), layout: null, layout_version: null, source_generated: false }),
     version: t.version ?? 1,
     created_at: iso(now, -200),
     updated_at: iso(now, -20 - (t.version ?? 1)),

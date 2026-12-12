@@ -1144,9 +1144,16 @@
       "byHand": "Bu şablon elle yazıldı: metnini aşağıdaki kaynakta değiştirin ya da blokları kullanarak düzenleyin.",
       "edited": "Kaynak, tasarımcı kaydettikten sonra elle düzenlendi: aşağıda değiştirin ya da düzeni yeniden açın.",
       "standard": "Bu şablon EximFlow standart düzenidir: metnini aşağıdaki kaynakta değiştirin ya da blokları kullanarak düzenleyin.",
-      "empty": "Şablonu aşağıya yazın ya da sayfayı bloklarla düzenleyin."
+      "empty": "Şablonu aşağıya yazın ya da sayfayı bloklarla düzenleyin.",
+      "legacy": "Bu şablon önceki tasarımcıyla düzenlenmiş. Tasarımcı şablonuna dönüştürmek için tasarımcıda açın."
     },
-    "checkedByPreview": "Bu şablon, düzenleyicinin burada kontrol edemediği özellikler kullanıyor. Aşağıdaki önizleme sonucu gösterir."
+    "checkedByPreview": "Bu şablon, düzenleyicinin burada kontrol edemediği özellikler kullanıyor. Aşağıdaki önizleme sonucu gösterir.",
+    "designed": "Tasarlandı",
+    "handEdit": {
+      "title": "Tasarlanan düzen yaptığınız düzenlemelerle değiştirilsin mi?",
+      "body": "Bu şablon tasarımcıda düzenlendi. Elle yazılmış bir kaynağı kaydetmek bu düzeni siler; tasarımcı da standart bloklardan yeniden başlamayı önerir.",
+      "confirm": "Kaydet ve düzeni sil"
+    }
   },
   "variants": {
     "title": "Alıcı varyantları",
@@ -1418,7 +1425,19 @@
       "keepSource": "Kaynağı koru ve geri dön",
       "footnote": "Kaydedene kadar hiçbir şey değişmez. Şablon ayarları, tasarımcının ifade edemediği metinler için kaynak düzenleyiciyi tutar."
     },
-    "saveShort": "Kaydet"
+    "saveShort": "Kaydet",
+    "convert": {
+      "note": "Bu şablon önceki tasarımcıyla kaydedilmiş; düzeni kaynağın içinde saklanıyor. Düzenin veri olarak saklanması için tasarımcı şablonuna dönüştürün.",
+      "action": "Tasarımcı şablonuna dönüştür"
+    },
+    "unknown": {
+      "badge": "Artık kullanılamıyor",
+      "hint": "EximFlow bu değeri artık basmıyor. Kaydettiğinizde kaldırılır.",
+      "status": "{count, plural, one {# değer artık kullanılamıyor ve kaydedince kaldırılacak} other {# değer artık kullanılamıyor ve kaydedince kaldırılacak}}",
+      "confirmTitle": "Artık kullanılamayan değerler kaldırılsın mı?",
+      "confirmBody": "Bu değerler artık basılamıyor ve kaydettiğinizde düzenden kaldırılır: {names}.",
+      "confirm": "Kaldır ve kaydet"
+    }
   },
   "origin": {
     "title": "Menşe şahadetnameleri",
