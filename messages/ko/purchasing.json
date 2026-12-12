@@ -410,8 +410,7 @@
     "reason": "사유",
     "reverseConfirm": "입고 취소",
     "reversed": "{ref} 취소됨",
-    "reversedBy": "{date} 취소 · {reason}",
-    "lots": "로트"
+    "reversedBy": "{date} 취소 · {reason}"
   },
   "grn": {
     "title": "물품 입고",
@@ -440,7 +439,6 @@
     "posted": "{ref} 전기됨",
     "postedHint": "로트는 품질 검사를 기다리고 있습니다.",
     "bin": "선반 또는 구역",
-    "binHint": "선택 사항, 예: 4번 베이",
     "lotAssigned": "로트 번호는 전기할 때 부여됩니다.",
     "intro": "수락한 수량은 재고의 로트가 되고, 거부한 수량은 재고에 들어가지 않습니다.",
     "postedLots": "{count, plural, other {로트 #개가 재고에 들어왔습니다.}}"

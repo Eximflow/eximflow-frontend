@@ -410,8 +410,7 @@
     "reason": "Reason",
     "reverseConfirm": "Reverse receipt",
     "reversed": "{ref} reversed",
-    "reversedBy": "Reversed {date} · {reason}",
-    "lots": "Lots"
+    "reversedBy": "Reversed {date} · {reason}"
   },
   "grn": {
     "title": "Receive goods",
@@ -440,7 +439,6 @@
     "posted": "{ref} posted",
     "postedHint": "The lots are waiting for QC.",
     "bin": "Bin or area",
-    "binHint": "Optional, e.g. Bay 4",
     "lotAssigned": "Lot numbers are assigned when you post.",
     "intro": "Accepted quantities become lots in stock; rejected ones never enter stock.",
     "postedLots": "{count, plural, one {# lot is in stock.} other {# lots are in stock.}}"

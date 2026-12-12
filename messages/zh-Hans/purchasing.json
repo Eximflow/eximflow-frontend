@@ -410,8 +410,7 @@
     "reason": "原因",
     "reverseConfirm": "冲销收货",
     "reversed": "{ref} 已冲销",
-    "reversedBy": "{date} 已冲销 · {reason}",
-    "lots": "批次"
+    "reversedBy": "{date} 已冲销 · {reason}"
   },
   "grn": {
     "title": "收货",
@@ -440,7 +439,6 @@
     "posted": "{ref} 已过账",
     "postedHint": "这些批次正在等待质量控制。",
     "bin": "货位或区域",
-    "binHint": "选填，例如 4 号货位",
     "lotAssigned": "批次号在过账时分配。",
     "intro": "合格数量成为库存批次；拒收数量不会入库。",
     "postedLots": "{count, plural, other {# 个批次已入库。}}"

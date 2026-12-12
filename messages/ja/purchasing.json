@@ -410,8 +410,7 @@
     "reason": "理由",
     "reverseConfirm": "入荷を取り消す",
     "reversed": "{ref}を取り消しました",
-    "reversedBy": "{date}に取消・{reason}",
-    "lots": "ロット"
+    "reversedBy": "{date}に取消・{reason}"
   },
   "grn": {
     "title": "貨物を入荷",
@@ -440,7 +439,6 @@
     "posted": "{ref}を計上しました",
     "postedHint": "ロットはQC待ちになっています。",
     "bin": "棚または区画",
-    "binHint": "任意（例：ベイ4）",
     "lotAssigned": "ロット番号は計上時に付与されます。",
     "intro": "合格数量は在庫のロットになり、不合格数量は在庫に入りません。",
     "postedLots": "{count, plural, other {# 件のロットが在庫に入りました。}}"

@@ -410,8 +410,7 @@
     "reason": "Lý do",
     "reverseConfirm": "Đảo ngược phiếu nhập kho",
     "reversed": "Đã đảo ngược {ref}",
-    "reversedBy": "Đã đảo ngược {date} · {reason}",
-    "lots": "Lô"
+    "reversedBy": "Đã đảo ngược {date} · {reason}"
   },
   "grn": {
     "title": "Nhận hàng",
@@ -440,7 +439,6 @@
     "posted": "Đã ghi sổ {ref}",
     "postedHint": "Các lô đang chờ QC.",
     "bin": "Kệ hoặc khu vực",
-    "binHint": "Không bắt buộc, ví dụ: ô 4",
     "lotAssigned": "Số lô được cấp khi bạn ghi sổ.",
     "intro": "Số lượng chấp nhận trở thành lô trong kho; số lượng bị từ chối không bao giờ vào kho.",
     "postedLots": "{count, plural, other {# lô đã vào kho.}}"

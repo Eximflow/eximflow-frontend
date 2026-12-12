@@ -410,8 +410,7 @@
     "reason": "Motivo",
     "reverseConfirm": "Revertir recepción",
     "reversed": "Se revirtió {ref}",
-    "reversedBy": "Revertida el {date} · {reason}",
-    "lots": "Lotes"
+    "reversedBy": "Revertida el {date} · {reason}"
   },
   "grn": {
     "title": "Recibir mercancía",
@@ -440,7 +439,6 @@
     "posted": "Se contabilizó {ref}",
     "postedHint": "Los lotes están esperando el control de calidad.",
     "bin": "Ubicación o zona",
-    "binHint": "Opcional, p. ej., muelle 4",
     "lotAssigned": "Los números de lote se asignan al registrar.",
     "intro": "Las cantidades aceptadas pasan a ser lotes en stock; las rechazadas nunca entran en stock.",
     "postedLots": "{count, plural, one {# lote está en stock.} other {# lotes están en stock.}}"

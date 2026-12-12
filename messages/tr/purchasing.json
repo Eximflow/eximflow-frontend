@@ -410,8 +410,7 @@
     "reason": "Neden",
     "reverseConfirm": "Teslim alımını geri al",
     "reversed": "{ref} geri alındı",
-    "reversedBy": "{date} tarihinde geri alındı · {reason}",
-    "lots": "Partiler"
+    "reversedBy": "{date} tarihinde geri alındı · {reason}"
   },
   "grn": {
     "title": "Malları teslim al",
@@ -440,7 +439,6 @@
     "posted": "{ref} kaydedildi",
     "postedHint": "Partiler QC için bekliyor.",
     "bin": "Raf veya alan",
-    "binHint": "İsteğe bağlı, örn. 4. bölme",
     "lotAssigned": "Parti numaraları kaydettiğinizde verilir.",
     "intro": "Kabul edilen miktarlar stokta parti olur; reddedilenler stoka hiç girmez.",
     "postedLots": "{count, plural, one {# parti stokta.} other {# parti stokta.}}"

@@ -410,8 +410,7 @@
     "reason": "Grund",
     "reverseConfirm": "Wareneingang stornieren",
     "reversed": "{ref} storniert",
-    "reversedBy": "Storniert am {date} · {reason}",
-    "lots": "Lose"
+    "reversedBy": "Storniert am {date} · {reason}"
   },
   "grn": {
     "title": "Ware annehmen",
@@ -440,7 +439,6 @@
     "posted": "{ref} gebucht",
     "postedHint": "Die Lose warten auf die QK.",
     "bin": "Lagerplatz oder Bereich",
-    "binHint": "Optional, z. B. Bucht 4",
     "lotAssigned": "Losnummern werden beim Buchen vergeben.",
     "intro": "Angenommene Mengen werden zu Losen im Bestand; abgelehnte gelangen nie in den Bestand.",
     "postedLots": "{count, plural, one {# Los ist im Bestand.} other {# Lose sind im Bestand.}}"

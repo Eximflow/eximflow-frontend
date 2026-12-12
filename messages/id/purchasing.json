@@ -410,8 +410,7 @@
     "reason": "Alasan",
     "reverseConfirm": "Balikkan penerimaan",
     "reversed": "{ref} dibalik",
-    "reversedBy": "Dibalik {date} · {reason}",
-    "lots": "Lot"
+    "reversedBy": "Dibalik {date} · {reason}"
   },
   "grn": {
     "title": "Terima barang",
@@ -440,7 +439,6 @@
     "posted": "{ref} diposting",
     "postedHint": "Lot menunggu QC.",
     "bin": "Rak atau zona",
-    "binHint": "Opsional, mis. Bay 4",
     "lotAssigned": "Nomor lot diberikan saat Anda memposting.",
     "intro": "Kuantitas yang diterima menjadi lot di stok; yang ditolak tidak pernah masuk stok.",
     "postedLots": "{count, plural, other {# lot ada di stok.}}"

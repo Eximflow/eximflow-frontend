@@ -410,8 +410,7 @@
     "reason": "Motivo",
     "reverseConfirm": "Estornar recebimento",
     "reversed": "{ref} estornado",
-    "reversedBy": "Estornado em {date} · {reason}",
-    "lots": "Lotes"
+    "reversedBy": "Estornado em {date} · {reason}"
   },
   "grn": {
     "title": "Receber mercadoria",
@@ -440,7 +439,6 @@
     "posted": "{ref} lançado",
     "postedHint": "Os lotes estão aguardando QC.",
     "bin": "Posição ou área",
-    "binHint": "Opcional, p. ex., baia 4",
     "lotAssigned": "Os números dos lotes são atribuídos ao lançar.",
     "intro": "As quantidades aceitas viram lotes em estoque; as rejeitadas nunca entram no estoque.",
     "postedLots": "{count, plural, one {# lote está em estoque.} other {# lotes estão em estoque.}}"

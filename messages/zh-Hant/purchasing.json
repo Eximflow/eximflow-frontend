@@ -410,8 +410,7 @@
     "reason": "原因",
     "reverseConfirm": "撤銷收貨",
     "reversed": "已撤銷 {ref}",
-    "reversedBy": "{date} 已撤銷 · {reason}",
-    "lots": "批次"
+    "reversedBy": "{date} 已撤銷 · {reason}"
   },
   "grn": {
     "title": "收貨",
@@ -440,7 +439,6 @@
     "posted": "已過賬 {ref}",
     "postedHint": "批次正等待品質控制。",
     "bin": "貨位或區域",
-    "binHint": "選填，例如 4 號貨位",
     "lotAssigned": "批次編號會在過賬時分配。",
     "intro": "接受的數量會成為庫存批次；拒收的數量不會入庫。",
     "postedLots": "{count, plural, other {# 個批次已入庫。}}"
