@@ -65,6 +65,7 @@
       "useField": "Use the suggested {label}",
       "busy": "Drafting is busy right now. Try again in a few minutes.",
       "unverifiedNote": "Read from a scanned image and not found in the document text. Check it against the source before you use it.",
+      "fromSourceNote": "An amount read from the source. Check it before you save.",
       "missing": {
         "unsupported_fact": "Left out: it mentioned a figure or link that isn’t in the source",
         "invalid_value": "Found, but not a valid value",

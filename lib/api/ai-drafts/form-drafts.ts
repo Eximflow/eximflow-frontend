@@ -13,7 +13,8 @@ import { useOp } from "@/lib/api/core/hooks";
 import { callOp, type OpResult } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 import type { Evidence } from "@/lib/api/core/types";
-import { usePermission } from "@/lib/permissions";
+import { useAiFeature } from "@/lib/api/me/ai-features";
+import { canAny, usePermissions, type Permission } from "@/lib/permissions";
 import type { AiDraft } from "./index";
 import { registerDraftMocks } from "./mock";
 import { isFilled, isFilledValue, lookupPath } from "./paths";
@@ -63,6 +64,7 @@ export function toUiDraft(d: FormDraft): AiDraft {
       display: f.display ?? undefined,
       confidence: f.confidence,
       reasoning: f.reasoning ?? undefined,
+      ...(f.from_source ? { from_source: true } : {}),
       evidence: f.evidence.map<Evidence>((e) =>
         e.kind === "document"
           ? { source_label: e.source_label, quote: e.quote ?? undefined, document_id: e.document_id ?? undefined, page: e.page ?? undefined, bbox: e.bbox ?? undefined, ...(e.verified === false ? { verified: false } : {}) }
@@ -195,13 +197,23 @@ export function useDraftOutcome(normalise?: OutcomeNormaliser): DraftOutcomeSess
 
 /* ------------------------------------------------------------------ gates */
 
-/** The kinds the backend drafts. Not requested without `trade:write` (it would answer 403). */
+/**
+ * The permissions that can draft at least one kind (backend #879: each kind needs the permission that saves its form).
+ * The list itself says which kinds a role may draft; this is only the gate for asking.
+ */
+export const DRAFT_PERMISSIONS = ["trade:write", "finance:write", "master:write", "settings:manage"] as const satisfies readonly Permission[];
+
+/**
+ * The kinds THIS role may draft (`GET /ai/drafts/kinds`, backend #879). Asked only when the AI feature `form_drafts` is
+ * on and the person holds one of the four drafting permissions: without any, the backend would answer 403.
+ */
 export function useAiDraftKinds() {
-  const canWrite = usePermission("trade:write");
-  return useOp("list_ai_draft_kinds", undefined, { staleTime: 30 * 60_000, enabled: canWrite });
+  const { permissions } = usePermissions();
+  const gate = useAiFeature("form_drafts");
+  return useOp("list_ai_draft_kinds", undefined, { staleTime: 30 * 60_000, enabled: gate.enabled && canAny(permissions, DRAFT_PERMISSIONS) });
 }
 
-/** True only once the backend has listed this kind. */
+/** True only once the backend has listed this kind for the caller's role: the list is the single source of who sees the button. */
 export function useDraftKindAvailable(kind: FormDraftKind): boolean {
   const kinds = useAiDraftKinds();
   return !!kinds.data?.some((k) => k.kind === kind);
