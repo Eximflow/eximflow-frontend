@@ -57,9 +57,8 @@ async function detail() {
 test.beforeAll(async () => {
   restoreAi = await aiOff(WS);
 
-  const customers = await owner().get("/parties", { query: { q: "Al Noor" } });
-  const customer = (page_(customers) as { id: string; legal_name: string; display_name?: string | null }[]).find((p) => (p.display_name || p.legal_name) === "Al Noor Foodstuff");
-  if (!customer) throw new Error("The demo seed has no Al Noor Foodstuff party");
+  // A fresh buyer: the seeded ones carry credit limits that other specs use up, which would hold the confirmation.
+  const customer = await owner().post("/parties", { body: { legal_name: uniq("Buying Buyer"), roles: ["customer"], country: "US", default_currency: "USD", payment_terms_days: 30 } });
   const suppliers = await owner().get("/parties", { query: { role: "supplier", limit: 50 } });
   const supplier = (page_(suppliers) as { id: string; legal_name: string; display_name?: string | null }[])[0];
   if (!supplier) throw new Error("The demo seed has no supplier party");
