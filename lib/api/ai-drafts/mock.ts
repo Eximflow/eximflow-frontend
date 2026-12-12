@@ -353,7 +353,7 @@ function defineHandlers(): void {
       .filter((x) => !filled(current, x.path) && !(whatsapp && x.path === "subject") && !(unsupported && x.path === "body"))
       .map(({ quote, ...rest }) => ({ ...rest, evidence: [{ ...src.make(quote), verified: true }] }));
     // --- 260 a registration keeps its source certificate; a pasted text has none
-    if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
+    if (b.kind === "registration" && s?.document_id && !filled(current, "document_id")) fields.push({ path: "document_id", label: "Certificate", value: s.document_id, confidence: 0.99, display: "Uploaded document", reasoning: null, from_source: false, evidence: [{ ...src.make("Certificate of registration"), verified: true }] });
     // --- end 260
     const missing = [...fx.missing.filter((m) => !filled(current, m.path)), ...(unsupported && !filled(current, "body") ? [{ path: "body", label: "Message", reason: "unsupported_fact" as const }] : [])];
     const id = newUuid();
