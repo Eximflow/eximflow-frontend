@@ -89,8 +89,15 @@ test.describe("place pickers (BE #895)", () => {
     await drawer.getByRole("button", { name: /^Save/ }).click();
     await expect(drawer).toBeHidden();
     // the code is stored, free text as typed
-    await expect(page.getByText("INZAK").first()).toBeVisible();
-    await expect(page.getByText("Zzqx yard 7").first()).toBeVisible();
+    // the parties tab shows "code · name", free text as typed, at desktop and phone
+    await expect(page.getByText("INZAK", { exact: true }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText(/· Ankleshwar private siding/).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.getByText("Zzqx yard 7").filter({ visible: true }).first()).toBeVisible();
+    if (isPhone(page)) await noHorizontalScroll(page);
+    // a reopened picker reads the name, not the code
+    await page.getByRole("button", { name: "Edit", exact: true }).first().click();
+    const again = page.getByRole("dialog", { name: "Edit parties and terms" }).getByRole("combobox", { name: "Place of receipt", exact: true }).filter({ visible: true }).first();
+    await expect(again).toHaveValue("Ankleshwar private siding");
   });
 
   test("a place search with no hit says so and keeps typing possible", async ({ page }) => {

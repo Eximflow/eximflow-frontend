@@ -26,3 +26,15 @@ export function usePlaceSearch(q: string, opts: { country?: string; enabled?: bo
     staleTime: PLACE_STALE_MS,
   });
 }
+
+/**
+ * The place a stored code stands for, or `undefined` while it loads or when nothing matches (older shipments hold
+ * free text, not a code). One search by the code, `limit` 1, kept like any place search; only an exact code match counts.
+ */
+export function usePlaceByCode(code: string | null | undefined) {
+  const text = (code ?? "").trim();
+  // Free text with spaces is never a code.
+  const search = usePlaceSearch(text, { limit: 1, enabled: !!text && !/\s/.test(text) });
+  const hit = search.data?.find((p) => p.code.toUpperCase() === text.toUpperCase());
+  return { place: hit, isLoading: !!text && search.isPending && search.fetchStatus !== "idle" };
+}

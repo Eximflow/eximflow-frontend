@@ -8,7 +8,7 @@ import { defineMockOp, mockResponse, setApiMode } from "@/lib/api/core";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { masterListsMock } from "@/lib/api/master-lists/mock";
 import { searchPlacesMock } from "@/lib/api/places/mock";
-import { PlacePicker } from "../pickers";
+import { PlaceName, PlacePicker } from "../pickers";
 
 let calls: { q?: string | null; limit?: number }[] = [];
 let failing = false;
@@ -88,6 +88,23 @@ describe("place picker", () => {
   it("ac4_existing_free_text_shown", async () => {
     render(<Harness initial="Old godown, Surat" />);
     expect((screen.getByRole("combobox", { name: "Place of receipt" }) as HTMLInputElement).value).toBe("Old godown, Surat");
+  });
+
+  it("ac1_reopened_picker_and_label_show_the_name", async () => {
+    await masterListsMock.create("ports", { code: "INVDA", name: "Vadodara ICD", country_code: "IN", place_kind: "icd", nearest_port: "INMUN" });
+    render(
+      <Providers>
+        <PlacePicker label="Place of receipt" value="INVDA" onChange={() => {}} />
+        <PlaceName value="INVDA" />
+        <PlaceName value="Old godown, Surat" />
+      </Providers>,
+    );
+    await waitFor(() => expect((screen.getByRole("combobox", { name: "Place of receipt" }) as HTMLInputElement).value).toBe("Vadodara ICD"));
+    expect(await screen.findByText(/· Vadodara ICD/)).toHaveTextContent("INVDA · Vadodara ICD");
+    // free text and unknown codes stay as stored; the lookup is one search by the code, limit 1
+    expect(screen.getByText("Old godown, Surat")).toBeInTheDocument();
+    expect(calls.some((c) => c.q === "INVDA" && c.limit === 1)).toBe(true);
+    expect(calls.some((c) => c.q === "Old godown, Surat")).toBe(false);
   });
 
   it("ac7_states_and_errors", async () => {

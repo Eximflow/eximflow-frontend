@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callOp, setApiMode } from "@/lib/api/core";
 import { displayName, matchesQuery, minorUnits, rankByCode, useCountries, useMembers, usePartySearch, usePaymentTerms, useRecordSearch } from "@/lib/api/reference";
 
@@ -38,6 +38,35 @@ describe("reference datasets (mock adapter)", () => {
     const india = await callOp("list_ports", { query: { country: "IN", limit: 100 } });
     expect(india.items.every((p) => p.country_code === "IN")).toBe(true);
     expect(await callOp("get_port", { path: { unlocode: "sgsin" } })).toMatchObject({ unlocode: "SGSIN" });
+  });
+  it("matches ports like the server: folded name contains the phrase or the code starts with it, ordered by name then code", async () => {
+    const asciiName = await callOp("list_ports", { query: { q: "  hambu  ", limit: 200 } });
+    expect(asciiName.items.length).toBeGreaterThan(0);
+    expect(asciiName.items.every((p) => p.name.toLowerCase().includes("hambu") || p.unlocode.startsWith("HAMBU"))).toBe(true);
+    // the country and subdivision are not searched
+    expect((await callOp("list_ports", { query: { q: "germany" } })).items.length).toBe(0);
+    // words do not match apart
+    expect((await callOp("list_ports", { query: { q: "port hamburg" } })).items.length).toBe(0);
+    // a code prefix matches, and the result is ordered by name then code (not by code match)
+    const prefix = await callOp("list_ports", { query: { q: "in", limit: 200 } });
+    const names = prefix.items.map((p) => `${p.name}\u0000${p.unlocode}`);
+    expect(names).toEqual([...names].sort());
+    expect(prefix.items.some((p) => p.unlocode.startsWith("IN") && !p.name.toLowerCase().includes("in"))).toBe(true);
+    // http: the same query reaches GET /reference/ports unchanged
+    const urls: URL[] = [];
+    vi.stubGlobal("fetch", async (input: RequestInfo | URL) => {
+      urls.push(new URL(String(input), "http://localhost"));
+      return new Response(JSON.stringify({ items: [], next_cursor: null }), { status: 200, headers: { "content-type": "application/json" } });
+    });
+    setApiMode("http");
+    try {
+      await callOp("list_ports", { query: { q: "hamburg", country: "DE", limit: 5 } });
+    } finally {
+      setApiMode(null);
+      vi.unstubAllGlobals();
+    }
+    expect(urls[0].pathname).toMatch(/\/reference\/ports$/);
+    expect(Object.fromEntries(urls[0].searchParams)).toEqual({ q: "hamburg", country: "DE", limit: "5" });
   });
   it("looks up HS by digits or words, and units by kind", async () => {
     const byCode = await callOp("search_hs", { query: { q: "0801" } });

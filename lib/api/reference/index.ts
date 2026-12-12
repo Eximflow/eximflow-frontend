@@ -89,10 +89,14 @@ export function registerReferenceMocks(): void {
   defineMockOp("list_container_types", async () => mockResponse(await data.containers()));
   defineMockOp("list_ports", async ({ query }) => {
     const all = await data.ports();
-    const q = query?.q ?? "";
-    const hits = all.filter((p) => (!query?.country || p.country_code === query.country) && (!query?.function || p.functions.includes(query.function)) && matchesQuery(q, p.unlocode, p.name, p.country_code, p.subdivision));
+    // Like the server: spaces collapse; the folded name contains the phrase, or the code starts with it; ordered by name, then code.
+    const q = (query?.q ?? "").split(/\s+/).filter(Boolean).join(" ");
+    const phrase = fold(q);
+    const hits = all
+      .filter((p) => (!query?.country || p.country_code === query.country.toUpperCase()) && (!query?.function || p.functions.includes(query.function)) && (!q || fold(p.name).includes(phrase) || p.unlocode.startsWith(q.toUpperCase())))
+      .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : a.unlocode < b.unlocode ? -1 : a.unlocode > b.unlocode ? 1 : 0));
     await mockResponse(null);
-    return mockPage(rankByCode(hits, q, (p) => p.unlocode, (p) => p.name), { cursor: query?.cursor, limit: query?.limit ?? 50 });
+    return mockPage(hits, { cursor: query?.cursor, limit: query?.limit ?? 50 });
   });
   defineMockOp("get_port", async ({ path }) => {
     const p = (await data.ports()).find((x) => x.unlocode === path?.unlocode?.toUpperCase());

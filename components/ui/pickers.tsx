@@ -32,7 +32,7 @@ import {
   type UnitKind,
 } from "@/lib/api/reference";
 import { usePackageTypeOptions } from "@/lib/api/master-lists/package-options";
-import { usePlaceSearch, type PlaceRead } from "@/lib/api/places/hooks";
+import { usePlaceByCode, usePlaceSearch, type PlaceRead } from "@/lib/api/places/hooks";
 import { Button } from "./button";
 import { Combobox, MultiSelect, type Option } from "./combobox";
 import { Flag, countryName } from "./display";
@@ -135,6 +135,8 @@ export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
   const [q, setQ] = useState("");
   const search = usePlaceSearch(q);
   const [picked, setPicked] = useState<Option | undefined>();
+  // A reopened picker holds only the stored code: look the name up so it reads "name, code" like a fresh pick.
+  const stored = usePlaceByCode(picked?.value === value ? null : value);
   const toOption = (p: PlaceRead): Option => ({
     value: p.code,
     label: p.name,
@@ -151,7 +153,7 @@ export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
     if (results && !results.length && text && !search.isFetching) return [{ value: "\u0000empty", label: t("pickers.place.empty"), disabled: true }];
     return list;
   }, [results, q, search.isError, search.isFetching, t]); // eslint-disable-line react-hooks/exhaustive-deps
-  const selectedOption = picked?.value === value ? picked : value ? (options.find((o) => o.value === value) ?? { value, label: value }) : undefined;
+  const selectedOption = picked?.value === value ? picked : value ? (options.find((o) => o.value === value) ?? (stored.place ? toOption(stored.place) : { value, label: value })) : undefined;
   return (
     <Combobox
       {...rest}
@@ -177,6 +179,19 @@ export function PlacePicker({ value, onChange, ...rest }: PickerProps) {
         },
       }}
     />
+  );
+}
+
+/** A stored place code shown as "code · name"; the stored text as it is when nothing resolves (older shipments hold free text). */
+export function PlaceName({ value, className }: { value: string | null | undefined; className?: string }) {
+  const { place } = usePlaceByCode(value);
+  if (!value) return null;
+  return place ? (
+    <span className={cn("min-w-0", className)}>
+      <span className="mono text-[12.5px]">{place.code}</span> · {place.name}
+    </span>
+  ) : (
+    <span className={className}>{value}</span>
   );
 }
 
