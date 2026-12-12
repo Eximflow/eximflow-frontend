@@ -409,7 +409,8 @@
     "reverseHint": "Os lotes saem do estoque. Não é possível se algum deles já estiver reservado ou usado.",
     "reason": "Motivo",
     "reverseConfirm": "Estornar recebimento",
-    "reversed": "{ref} estornado"
+    "reversed": "{ref} estornado",
+    "reversedBy": "Estornado em {date} · {reason}"
   },
   "grn": {
     "title": "Receber mercadoria",
@@ -436,7 +437,11 @@
     "nothingIncluded": "Marque pelo menos uma linha para receber.",
     "post": "{count, plural, one {Lançar recebimento (# linha)} other {Lançar recebimento (# linhas)}}",
     "posted": "{ref} lançado",
-    "postedHint": "Os lotes estão aguardando QC."
+    "postedHint": "Os lotes estão aguardando QC.",
+    "bin": "Posição ou área",
+    "lotAssigned": "Os números dos lotes são atribuídos ao lançar.",
+    "intro": "As quantidades aceitas viram lotes em estoque; as rejeitadas nunca entram no estoque.",
+    "postedLots": "{count, plural, one {# lote está em estoque.} other {# lotes estão em estoque.}}"
   },
   "grnList": {
     "title": "Recebimentos de mercadoria",
@@ -448,7 +453,9 @@
     "lots": "Lotes",
     "status": "Situação",
     "emptyTitle": "Nenhuma mercadoria recebida ainda",
-    "emptyBody": "Receba mercadoria contra um pedido de compra emitido; as quantidades aceitas viram lotes."
+    "emptyBody": "Receba mercadoria contra um pedido de compra emitido; as quantidades aceitas viram lotes.",
+    "place": "Local",
+    "searchRef": "Pesquisar número do recebimento ou referência de entrega"
   },
   "stock": {
     "title": "Estoque",

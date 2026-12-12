@@ -409,7 +409,8 @@
     "reverseHint": "そのロットは在庫から外れます。いずれかが引き当てられたり使用されたりしている場合は、取り消せません。",
     "reason": "理由",
     "reverseConfirm": "入荷を取り消す",
-    "reversed": "{ref}を取り消しました"
+    "reversed": "{ref}を取り消しました",
+    "reversedBy": "{date}に取消・{reason}"
   },
   "grn": {
     "title": "貨物を入荷",
@@ -436,7 +437,11 @@
     "nothingIncluded": "入荷する明細を1つ以上選択してください。",
     "post": "{count, plural, other {入荷を計上（# 件の明細）}}",
     "posted": "{ref}を計上しました",
-    "postedHint": "ロットはQC待ちになっています。"
+    "postedHint": "ロットはQC待ちになっています。",
+    "bin": "棚または区画",
+    "lotAssigned": "ロット番号は計上時に付与されます。",
+    "intro": "合格数量は在庫のロットになり、不合格数量は在庫に入りません。",
+    "postedLots": "{count, plural, other {# 件のロットが在庫に入りました。}}"
   },
   "grnList": {
     "title": "入荷記録",
@@ -448,7 +453,9 @@
     "lots": "ロット",
     "status": "ステータス",
     "emptyTitle": "まだ入荷した貨物はありません",
-    "emptyBody": "発行済みの発注書に対して貨物を入荷すると、合格数がロットになります。"
+    "emptyBody": "発行済みの発注書に対して貨物を入荷すると、合格数がロットになります。",
+    "place": "保管場所",
+    "searchRef": "入荷番号または納品参照で検索"
   },
   "stock": {
     "title": "在庫",

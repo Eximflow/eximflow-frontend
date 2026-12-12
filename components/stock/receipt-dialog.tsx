@@ -4,14 +4,25 @@
 import { useMemo, useState } from "react";
 import { Button, DateInput, Dialog, NumberInput, Select, TextInput, Textarea, useToast, unitLabel } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { checkReceiptLine, receiptDraft, receiptProgress, type GoodsReceiptLineIn } from "@/lib/api/stock";
-import { useCreateGoodsReceipt, useGoodsReceipts, useWarehouses } from "@/lib/api/stock/hooks";
+import { cmp, tryDec } from "@/lib/api/products/decimal";
+import { checkReceiptLine, receiptDraft, receiptLineErrors, receiptProgress, toReceiptCreate, type ReceiptLineForm } from "@/lib/api/stock";
+import { useCreateGoodsReceipt, useGoodsReceiptDetails, useGoodsReceipts, useWarehouses } from "@/lib/api/stock/hooks";
 import { usePurchaseOrder, usePurchaseOrders } from "@/lib/api/purchasing/hooks";
-import { issuesByField, useApiErrorText, useApiFieldErrors, useIssueText, useToday } from "@/components/products/shared";
+import { issuesByField, useApiErrorText, useApiFieldErrors, useIssueText, useLooseT, useToday } from "@/components/products/shared";
 
 const RECEIVABLE = ["issued", "acknowledged", "in_production", "ready", "dispatched"] as const;
 
-interface LineForm extends GoodsReceiptLineIn {
+/** The fields the form shows an error under; any other problem the backend reports is written out, not dropped. */
+const LINE_FIELDS: ReadonlySet<string> = new Set(["received_qty", "accepted_qty", "rejected_qty", "rejection_reason", "lot.batch_number", "lot.manufactured_on", "lot.expires_on"]);
+const HEADER_FIELDS: ReadonlySet<string> = new Set(["received_on", "location_id", "location_label", "notes"]);
+
+/** True when the typed rejected quantity is above zero (compared as a decimal, never as text). */
+const hasRejects = (v: string | null | undefined): boolean => {
+  const d = tryDec(v || "0");
+  return !!d && cmp(d, 0) > 0;
+};
+
+interface LineForm extends ReceiptLineForm {
   include: boolean;
 }
 
@@ -21,7 +32,7 @@ export function ReceiptDialog({ purchaseOrderId, onClose, onDone }: { purchaseOr
   const [poId, setPoId] = useState(purchaseOrderId ?? "");
   const open = usePurchaseOrders({ status: [...RECEIVABLE] }, { enabled: !purchaseOrderId });
   return (
-    <Dialog open onClose={onClose} size="xl" title={t("grn.title")} description={t("grn.description")}>
+    <Dialog open onClose={onClose} size="xl" title={t("grn.title")} description={t("grn.intro")}>
       {!poId ? (
         <div className="flex flex-col gap-3 px-5 py-4">
           <Select
@@ -45,26 +56,35 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
   const issueText = useIssueText("purchasing");
   const errorText = useApiErrorText("purchasing");
   const fieldErrorsOf = useApiFieldErrors("purchasing");
+  const lt = useLooseT("purchasing");
+  const common = useT("common");
   const toast = useToast();
   const today = useToday();
   const po = usePurchaseOrder(purchaseOrderId);
   const receipts = useGoodsReceipts({ purchase_order_id: purchaseOrderId });
   const warehouses = useWarehouses();
   const create = useCreateGoodsReceipt();
-  const progress = useMemo(() => (po.data ? receiptProgress(po.data.lines, receipts.items) : []), [po.data, receipts.items]);
+  // Receiving progress comes from the receipts' details (the list rows have no lines).
+  const postedIds = useMemo(() => receipts.items.filter((r) => r.status === "posted").map((r) => r.id), [receipts.items]);
+  const detailQueries = useGoodsReceiptDetails(postedIds);
+  const details = useMemo(() => detailQueries.details.filter((d): d is NonNullable<typeof d> => !!d), [detailQueries.details]);
+  const progress = useMemo(() => (po.data ? receiptProgress(po.data.lines, details) : []), [po.data, details]);
   const [warehouse, setWarehouse] = useState("");
+  const [bin, setBin] = useState("");
   const [receivedOn, setReceivedOn] = useState(today);
   const [notes, setNotes] = useState("");
   const [lines, setLines] = useState<LineForm[] | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [server, setServer] = useState<Record<string, string>>({});
+  /** Problems the backend pinned to a line (by index): a field's message, or a sentence for the whole line. */
+  const [serverLines, setServerLines] = useState<Record<number, { field?: string; message: string }>>({});
   const [error, setError] = useState<string | null>(null);
 
-  const ready = po.data && !receipts.query.isLoading;
+  const ready = po.data && !receipts.query.isLoading && !detailQueries.isLoading && !detailQueries.error;
   if (ready && lines === null) {
     const draft = receiptDraft(progress);
     const byLine = new Map(draft.map((d) => [d.purchase_order_line_id, d]));
-    setLines(po.data!.lines.map((l) => ({ ...(byLine.get(l.id) ?? { purchase_order_line_id: l.id, received_qty: "", accepted_qty: "", rejected_qty: "0" }), lot_no: "", include: byLine.has(l.id) })));
+    setLines(po.data!.lines.map((l) => ({ ...(byLine.get(l.id) ?? { purchase_order_line_id: l.id, received_qty: "", accepted_qty: "", rejected_qty: "0" }), include: byLine.has(l.id) })));
   }
 
   const included = (lines ?? []).map((l, i) => ({ l, i })).filter((x) => x.l.include);
@@ -72,9 +92,14 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
     const p = progress.find((x) => x.purchase_order_line_id === l.purchase_order_line_id);
     return checkReceiptLine(l, { ordered: p?.ordered ?? "0", acceptedSoFar: p?.accepted ?? "0" }, i);
   });
-  if (submitted && !warehouse) issues.push({ code: "warehouse_unknown", field: "warehouse_id" });
+  if (submitted && !warehouse) issues.push({ code: "warehouse_unknown", field: "location_id" });
   if (receivedOn > today) issues.push({ code: "received_on_future", field: "received_on" });
-  const errs = { ...issuesByField(issues, issueText), ...server };
+  const lineSentence = (i: number) => (submitted && serverLines[i] && !(serverLines[i].field && LINE_FIELDS.has(serverLines[i].field!)) ? serverLines[i].message : undefined);
+  const errs = {
+    ...issuesByField(issues, issueText),
+    ...server,
+    ...Object.fromEntries(Object.entries(serverLines).flatMap(([i, e]) => (e.field && LINE_FIELDS.has(e.field) ? [[`lines.${i}.${e.field}`, e.message]] : []))),
+  };
   const show = (k: string) => (submitted ? errs[k] : undefined);
   const setLine = (i: number, patch: Partial<LineForm>) => setLines((ls) => ls!.map((l, j) => (j === i ? { ...l, ...patch } : l)));
 
@@ -86,33 +111,41 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
       return;
     }
     try {
-      const r = await create.mutateAsync({
-        purchase_order_id: purchaseOrderId,
-        warehouse_id: warehouse,
-        received_on: receivedOn,
-        notes: notes || null,
-        lines: included.map(({ l }) => ({
-          purchase_order_line_id: l.purchase_order_line_id,
-          received_qty: l.received_qty,
-          accepted_qty: l.accepted_qty,
-          rejected_qty: l.rejected_qty || "0",
-          rejection_reason: l.rejection_reason || null,
-          lot_no: l.lot_no || null,
-          batch_no: l.batch_no || null,
-          mfg_date: l.mfg_date || null,
-          expiry_date: l.expiry_date || null,
-        })),
-      });
-      toast(t("grn.posted", { ref: r.ref }), { tone: "ok", description: t("grn.postedHint") });
+      const r = await create.mutateAsync(
+        toReceiptCreate(
+          { purchase_order_id: purchaseOrderId, received_on: receivedOn, location_id: warehouse, location_label: bin, notes },
+          included.map(({ l }) => l),
+        ),
+      );
+      toast(t("grn.posted", { ref: r.ref }), { tone: "ok", description: t("grn.postedLots", { count: r.lines.filter((x) => x.lot_id).length }) });
       onDone?.(r.ref);
       onClose();
     } catch (err) {
-      const fields = fieldErrorsOf(err);
+      // Line numbers in the problem count the posted lines; the form also holds the lines left unticked.
+      const translate = (m: string) => (/^[a-z_0-9]+$/.test(m) && lt.has(`errors.${m}`) ? lt(`errors.${m}`) : m);
+      const onLines = Object.fromEntries(Object.entries(receiptLineErrors(err, translate)).flatMap(([k, e]) => (included[Number(k)] ? [[included[Number(k)].i, e] as const] : [])));
+      const fields = Object.fromEntries(Object.entries(fieldErrorsOf(err)).filter(([k]) => !k.startsWith("lines.")));
       setServer(fields);
-      setError(Object.keys(fields).length ? null : errorText(err));
+      setServerLines(onLines);
+      // Problems no input shows (a rule on the whole body, a field the form doesn't have) go to the callout.
+      const unshown = Object.entries(fields).filter(([k]) => !HEADER_FIELDS.has(k)).map(([, m]) => m);
+      setError(unshown.length ? unshown.join(" ") : Object.keys(fields).length || Object.keys(onLines).length ? null : errorText(err));
     }
   };
 
+  // A receipt whose lines couldn't be read would make the form offer the whole order again: stop and say so.
+  if (detailQueries.error && lines === null) {
+    return (
+      <div className="flex flex-col items-start gap-3 px-5 py-4">
+        <p role="alert" className="m-0 text-[13px] text-block-ink">
+          {errorText(detailQueries.error)}
+        </p>
+        <Button variant="ghost" onClick={detailQueries.retry}>
+          {common("actions.retry")}
+        </Button>
+      </div>
+    );
+  }
   if (!ready || !lines) return <div className="m-5 h-48 rounded-card skeleton" aria-busy="true" />;
   const d = po.data!;
 
@@ -127,10 +160,11 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
             {issueText({ code: "po_not_receivable" })}
           </p>
         )}
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Select label={t("grn.warehouse")} required value={warehouse} onChange={setWarehouse} options={(warehouses.data ?? []).map((w) => ({ value: w.id, label: `${w.name} · ${w.city}`, hint: w.kind === "factory" ? t("grn.factory") : undefined }))} placeholder={t("grn.pickWarehouse")} error={show("warehouse_id")} />
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+          <Select label={t("grn.warehouse")} required value={warehouse} onChange={setWarehouse} options={(warehouses.data ?? []).map((w) => ({ value: w.id, label: `${w.name} · ${w.city}` }))} placeholder={t("grn.pickWarehouse")} error={show("location_id")} />
+          <TextInput label={t("grn.bin")} value={bin} onChange={setBin} error={show("location_label")} optional />
           <DateInput label={t("grn.receivedOn")} required value={receivedOn} onChange={(v) => setReceivedOn(v ?? today)} error={errs.received_on} />
-          <Textarea label={t("grn.notes")} value={notes} onChange={setNotes} rows={1} optional />
+          <Textarea label={t("grn.notes")} value={notes} onChange={setNotes} rows={1} optional error={show("notes")} />
         </div>
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {lines.map((l, i) => {
@@ -149,21 +183,25 @@ function ReceiptForm({ purchaseOrderId, onClose, onDone }: { purchaseOrderId: st
                 </div>
                 {l.include && (
                   <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4 wide:grid-cols-8">
-                    <NumberInput label={t("grn.received")} value={l.received_qty} onChange={(v) => setLine(i, { received_qty: v, accepted_qty: l.rejected_qty && l.rejected_qty !== "0" ? l.accepted_qty : v })} scale={3} min="0" error={f("received_qty")} suffix={<span className="text-[11px] text-ink-4">{unitLabel(pl.unit)}</span>} />
+                    <NumberInput label={t("grn.received")} value={l.received_qty} onChange={(v) => setLine(i, { received_qty: v, accepted_qty: hasRejects(l.rejected_qty) ? l.accepted_qty : v })} scale={3} min="0" error={f("received_qty")} suffix={<span className="text-[11px] text-ink-4">{unitLabel(pl.unit)}</span>} />
                     <NumberInput label={t("grn.accepted")} value={l.accepted_qty} onChange={(v) => setLine(i, { accepted_qty: v })} scale={3} min="0" error={f("accepted_qty")} />
                     <NumberInput label={t("grn.rejected")} value={l.rejected_qty} onChange={(v) => setLine(i, { rejected_qty: v })} scale={3} min="0" error={f("rejected_qty")} />
-                    <TextInput label={t("grn.rejectionReason")} value={l.rejection_reason ?? ""} onChange={(v) => setLine(i, { rejection_reason: v })} error={f("rejection_reason")} disabled={!l.rejected_qty || l.rejected_qty === "0"} />
-                    <TextInput label={t("grn.lotNo")} mono value={l.lot_no ?? ""} onChange={(v) => setLine(i, { lot_no: v })} error={f("lot_no")} placeholder={t("grn.lotAuto")} />
-                    <TextInput label={t("grn.batchNo")} mono value={l.batch_no ?? ""} onChange={(v) => setLine(i, { batch_no: v })} optional />
-                    <DateInput label={t("grn.mfg")} value={l.mfg_date ?? ""} onChange={(v) => setLine(i, { mfg_date: v })} optional />
-                    <DateInput label={t("grn.expiry")} value={l.expiry_date ?? ""} onChange={(v) => setLine(i, { expiry_date: v })} error={f("expiry_date")} optional />
+                    <TextInput label={t("grn.rejectionReason")} value={l.rejection_reason ?? ""} onChange={(v) => setLine(i, { rejection_reason: v })} error={f("rejection_reason")} disabled={!hasRejects(l.rejected_qty)} />
+                    <TextInput label={t("grn.batchNo")} mono value={l.batch_no ?? ""} onChange={(v) => setLine(i, { batch_no: v })} error={f("lot.batch_number")} optional />
+                    <DateInput label={t("grn.mfg")} value={l.mfg_date ?? ""} onChange={(v) => setLine(i, { mfg_date: v })} error={f("lot.manufactured_on")} optional />
+                    <DateInput label={t("grn.expiry")} value={l.expiry_date ?? ""} onChange={(v) => setLine(i, { expiry_date: v })} error={f("expiry_date") ?? f("lot.expires_on")} optional />
                   </div>
+                )}
+                {l.include && lineSentence(i) && (
+                  <p role="alert" className="m-0 mt-2 text-[12.5px] text-block-ink">
+                    {lineSentence(i)}
+                  </p>
                 )}
               </li>
             );
           })}
         </ul>
-        <p className="m-0 text-[12px] text-ink-4">{t("grn.tolerance")}</p>
+        <p className="m-0 text-[12px] text-ink-4">{t("grn.tolerance")} {t("grn.lotAssigned")}</p>
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
             {error}

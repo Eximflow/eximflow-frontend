@@ -18,6 +18,7 @@ import { GainLoss } from "../forwards/gain-loss";
 import { RealisedFxSummary } from "../realised-fx/line-summary"; // #169
 import { AllocateDialog } from "./allocate-dialog";
 import { useCreditNoteDraft } from "./credit-note-draft"; // draft with AI part 2
+import { ChargeDisputeSection } from "./charge-dispute"; // #364
 
 export const receiptTone = (s: string) => (s === "allocated" ? "ok" : s === "partially_allocated" ? "warn" : "info");
 
@@ -112,6 +113,8 @@ function ReceiptBody({ p, canWrite, onUndo, draftSlot }: { p: PaymentDetail; can
           { key: "remitter", label: t("receipt.remitter"), value: p.remitter_text ?? <span className="text-ink-4">{t("common.notStated")}</span>, wide: true },
         ]}
       />
+
+      <ChargeDisputeSection payment={p} /> {/* #364 */}
 
       {/* --- #169 realised fx */}
       <RealisedFxSummary by="payment" id={p.id} currency={p.currency} customerId={p.payer_party_id} from={p.value_date} to={p.value_date} />

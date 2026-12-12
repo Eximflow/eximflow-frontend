@@ -106,8 +106,11 @@ export function QuoteEditor({
         const saved = await update.mutateAsync({ body, version: version.current });
         version.current = saved.version;
         onSaved?.(body);
-        setDirty(false);
-        setStatus({ kind: "saved", at: Date.now() });
+        // mutateAsync settles after the post-save refetch: an edit made meanwhile stays unsaved (and autosaves next).
+        if (stateRef.current === s) {
+          setDirty(false);
+          setStatus({ kind: "saved", at: Date.now() });
+        } else setStatus({ kind: "dirty" });
         if (force) onResumeAutosave();
         return true;
       } catch (err) {
@@ -123,10 +126,10 @@ export function QuoteEditor({
 
   // Autosave: 1.2 s after the last change, when every cell is valid and nothing waits for review.
   useEffect(() => {
-    if (!editable || !dirty || autosavePaused || errorCount || conflict) return;
+    if (!editable || !dirty || autosavePaused || errorCount || conflict || update.isPending) return;
     const timer = setTimeout(() => void save(), 1200);
     return () => clearTimeout(timer);
-  }, [state, editable, dirty, errorCount, autosavePaused, conflict, save]);
+  }, [state, editable, dirty, errorCount, autosavePaused, conflict, save, update.isPending]);
 
   useUnsavedWork(`quotation-${q.id}`, dirty ? state : null);
   useShortcut(editable ? { id: "quotation-save-s", keys: "mod+s", group: "records", label: t("quotation.saveNow"), allowInInput: true, run: (e) => (e?.preventDefault(), void save(true)) } : null);

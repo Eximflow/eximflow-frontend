@@ -109,6 +109,8 @@ export interface FormState {
   /** Put a 422's field errors on the fields (paths like "legal_name" or "address.city"). Returns the rest. */
   applyServerErrors: (err: unknown) => string | null;
   reset: (v?: FormValues) => void;
+  /** After a save: the values that were sent become the saved baseline; what was typed since stays unsaved. */
+  markSaved: (v: FormValues) => void;
   formId: string;
 }
 
@@ -225,6 +227,7 @@ export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormStat
       setErrors({});
       setTouched({});
     },
+    markSaved: (v: FormValues) => setBase(v),
     formId,
   };
 }

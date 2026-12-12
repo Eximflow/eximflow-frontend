@@ -443,6 +443,86 @@
     },
     "errors": {
       "bankParty": "Wählen Sie einen Geschäftspartner mit der Rolle „Bank“."
+    },
+    "refund": {
+      "action": "Erstattungsstatus festlegen",
+      "actionFor": "Erstattungsstatus für {name} festlegen",
+      "title": "Erstattungsstatus von {name}",
+      "status": "Status",
+      "option": {
+        "none": "Nicht eingerichtet",
+        "registered": "Registriert",
+        "validated": "Validiert",
+        "not_validated": "Nicht validiert"
+      },
+      "chip": {
+        "none": "Nicht eingerichtet für {label}",
+        "registered": "Registriert, nicht geprüft",
+        "validated": "Validiert",
+        "not_validated": "Nicht validiert"
+      },
+      "checkedOn": "Geprüft am",
+      "note": "Notiz",
+      "noteHint": "Bis zu 500 Zeichen.",
+      "whereToCheck": "Wo prüfen:",
+      "sources": "Quellen",
+      "unverified": "Noch nicht von einer Fachperson bestätigt",
+      "save": "Status speichern",
+      "saved": "Erstattungsstatus von {name} gespeichert",
+      "changed": "Dieses Konto wurde geändert. Neu laden und erneut versuchen.",
+      "recheck": "Die Angaben von {name} wurden geändert. Prüfen Sie den Erstattungsstatus erneut."
+    },
+    "tariffs": {
+      "open": "Vereinbarte Bankgebühren",
+      "openFor": "Vereinbarte Bankgebühren für {name}",
+      "title": "{label}: vereinbarte Bankgebühren",
+      "intro": "Was die Bank bei einem Zahlungseingang auf diesem Konto abziehen darf. „Gefährdetes Geld“ vergleicht die Gebühren jedes Zahlungseingangs damit.",
+      "empty": "Noch keine vereinbarten Gebühren. Tragen Sie den Tarif aus dem Gebührenverzeichnis Ihrer Bank ein, damit zu hohe Gebühren unter „Gefährdetes Geld“ erscheinen.",
+      "readOnly": "Finanzen und der Inhaber ändern die vereinbarten Gebühren. Sie können sie hier einsehen.",
+      "archivedAccount": "Dieses Bankkonto ist archiviert, daher lassen sich seine Tarife nicht ändern.",
+      "add": "Tarif hinzufügen",
+      "archive": "Archivieren",
+      "archiveFor": "{currency}-Tarif ab {date} archivieren",
+      "archiveTitle": "Diesen Tarif archivieren?",
+      "archiveBody": "„Gefährdetes Geld“ verwendet dann den vorherigen Tarif.",
+      "archiveConfirm": "Tarif archivieren",
+      "archived": "Tarif archiviert",
+      "added": "Tarif hinzugefügt",
+      "from": "Ab {date}",
+      "inEffect": "Gültig",
+      "starts": "Gilt ab {date}",
+      "terms": {
+        "flat": "{amount} pauschal",
+        "percent": "{percent} % der überwiesenen Summe",
+        "join": "{first} + {second}",
+        "min": "mindestens {amount}",
+        "max": "höchstens {amount}",
+        "tax": "zuzüglich {percent} % Steuer",
+        "none": "Keine Gebühr"
+      },
+      "form": {
+        "title": "Tarif hinzufügen",
+        "currency": "Währung",
+        "flat": "Pauschalbetrag",
+        "percent": "Prozent der überwiesenen Summe",
+        "min": "Mindestbetrag",
+        "max": "Höchstbetrag",
+        "tax": "Steuersatz in Prozent",
+        "from": "Gültig ab",
+        "notes": "Notizen",
+        "example": "Bei einem Zahlungseingang von {amount} darf die Bank {fee} behalten."
+      },
+      "issue": {
+        "required": "Dieses Feld ist erforderlich.",
+        "number": "Geben Sie eine Zahl ein.",
+        "negative": "Geben Sie 0 oder mehr ein.",
+        "decimals": "Höchstens 4 Nachkommastellen.",
+        "percent_range": "Geben Sie einen Prozentsatz von 0 bis 100 ein.",
+        "tax_decimals": "Höchstens 2 Nachkommastellen.",
+        "min_above_max": "Der Mindestbetrag darf nicht über dem Höchstbetrag liegen.",
+        "start_after": "Beginnen Sie nach dem {date}, dem Start des letzten Tarifs für {currency}.",
+        "notes_long": "Höchstens 500 Zeichen."
+      }
     }
   },
   "roleNames": {

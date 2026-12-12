@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArchiveDialog, DateText, FieldList, FilesPanel, HistoryDrawer, HistoryList, InlineField, NotStated, RecordPage, StatusText, useRecordWrite, type RecordAction } from "@/components/patterns";
+import { ArchiveDialog, DateText, formatAbsolute, FieldList, FilesPanel, HistoryDrawer, HistoryList, InlineField, NotStated, RecordPage, StatusText, useRecordWrite, type RecordAction } from "@/components/patterns";
 import { DraftWithAiButton } from "@/components/ai";
 import { Banner, Button, ButtonLink, Callout, ConfirmDialog, Dialog, IconDoc, IconHistory, IconPrint, Pill, RefChip, Textarea, useToast, unitLabel } from "@/components/ui";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -13,11 +13,11 @@ import { isApiError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { advancesTotal, chargeRules, nextActions, purchaseOrderGuards, purchasingApi, SALES_ORDERS, toPurchaseOrderRow, type OutgoingPayment, type PurchaseOrderDetail, type PurchaseOrderStatus, type PurchaseOrderUpdate } from "@/lib/api/purchasing";
 import { useArchivePurchaseOrder, usePurchaseOrder, useRestorePurchaseOrder, useSupplierPayments, useTransitionPurchaseOrder, useCancelSupplierPayment, useRecordSupplierPayment } from "@/lib/api/purchasing/hooks";
-import { receiptProgress } from "@/lib/api/stock";
-import { useGoodsReceipts, useReverseGoodsReceipt } from "@/lib/api/stock/hooks";
+import { placeName, receiptProgress, type GoodsReceipt } from "@/lib/api/stock";
+import { useGoodsReceiptDetails, useGoodsReceipts, useLocationNames, useReverseGoodsReceipt } from "@/lib/api/stock/hooks";
 import { ReceiptDialog } from "@/components/stock/receipt-dialog";
 import { ApplyImportLcDialog } from "@/components/lc/apply-import-lc-dialog";
-import { Section, useApiErrorText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
+import { Section, useApiErrorText, useIssueText, useLooseT, usePermSet, useToday } from "@/components/products/shared";
 import { Amount, CargoReady, PoStatus } from "./common";
 import { PoBillsTab } from "./po-bills-tab";
 import { PoLines, useMissingText } from "./po-lines";
@@ -298,11 +298,19 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
   );
 }
 
-function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: PurchaseOrderDetail; receipts: import("@/lib/api/stock").GoodsReceipt[]; loading: boolean; canReceive: boolean; onReceive: () => void }) {
+export function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: PurchaseOrderDetail; receipts: GoodsReceipt[]; loading: boolean; canReceive: boolean; onReceive: () => void }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
-  const progress = receiptProgress(po.lines, receipts);
-  const [reversing, setReversing] = useState<import("@/lib/api/stock").GoodsReceipt | null>(null);
+  const names = useLocationNames();
+  // List rows have no lines: progress, line counts and lot chips come from each receipt's detail.
+  const detailQueries = useGoodsReceiptDetails(receipts.map((r) => r.id));
+  const detailOf = new Map(detailQueries.details.flatMap((d) => (d ? [[d.id, d] as const] : [])));
+  const progress = receiptProgress(po.lines, [...detailOf.values()]);
+  const errorText = useApiErrorText("purchasing");
+  const common = useT("common");
+  const [reversingId, setReversingId] = useState<string | null>(null);
+  // The row is looked up again so that a refetch (after a 412) gives the dialog the current version.
+  const reversing = receipts.find((r) => r.id === reversingId) ?? null;
   return (
     <div className="flex flex-col gap-5">
       <Section
@@ -315,6 +323,15 @@ function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: Pur
           ) : undefined
         }
       >
+        {detailQueries.error ? (
+          // Without every receipt's lines the progress would read as "nothing received": say so instead of showing it.
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-5">
+            <Callout tone="block">{errorText(detailQueries.error)}</Callout>
+            <Button size="sm" variant="ghost" onClick={detailQueries.retry}>
+              {common("actions.retry")}
+            </Button>
+          </div>
+        ) : (
         <div className="overflow-x-auto">
           <table className="table-stack w-full min-w-[640px] border-collapse text-[13px]">
             <thead>
@@ -351,6 +368,7 @@ function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: Pur
             </tbody>
           </table>
         </div>
+        )}
       </Section>
       <Section title={t("receipts.title")}>
         {loading ? (
@@ -367,20 +385,23 @@ function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: Pur
                     <StatusText tone={r.status === "posted" ? "ok" : "neutral"}>{lt(`receipt.${r.status}`)}</StatusText>
                   </span>
                   <span className="text-[12.5px] text-ink-4">
-                    <DateText value={r.received_on} /> · {r.warehouse_name} · {t("receipts.lineCount", { count: r.lines.length })}
-                    {r.reversal_reason ? ` · ${r.reversal_reason}` : ""}
+                    <DateText value={r.received_on} /> · {placeName(r.location_id, r.location_label, names.data) || r.container_number || "—"}
+                    {detailOf.get(r.id) ? ` · ${t("receipts.lineCount", { count: detailOf.get(r.id)!.lines.length })}` : ""}
                   </span>
+                  {r.status === "reversed" && (
+                    <span className="text-[12.5px] text-ink-4">{t("receipts.reversedBy", { date: r.reversed_at ? formatAbsolute(r.reversed_at, false) : "—", reason: r.reversal_reason ?? "—" })}</span>
+                  )}
                 </span>
                 <span className="flex flex-wrap items-center gap-1.5">
-                  {r.lines
+                  {(detailOf.get(r.id)?.lines ?? [])
                     .filter((l) => l.lot_id)
                     .map((l) => (
-                      <Link key={l.id} href={`/stock/lots/${l.lot_id}`} className="mono rounded-chip border border-hairline bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-2 hover:border-line hover:text-ink">
-                        {l.lot_no}
+                      <Link key={l.id} href={`/stock/lots/${l.lot_id}`} className="mono inline-flex items-center rounded-chip border border-hairline bg-subtle px-1.5 py-0.5 text-[11.5px] text-ink-2 hover:border-line hover:text-ink max-md:min-h-11 max-md:px-3">
+                        {l.lot_ref}
                       </Link>
                     ))}
                   {r.status === "posted" && canReceive && (
-                    <Button size="sm" variant="ghost" onClick={() => setReversing(r)}>
+                    <Button size="sm" variant="ghost" onClick={() => setReversingId(r.id)}>
                       {t("receipts.reverse")}
                     </Button>
                   )}
@@ -390,17 +411,19 @@ function ReceiptsTab({ po, receipts, loading, canReceive, onReceive }: { po: Pur
           </ul>
         )}
       </Section>
-      {reversing && <ReverseDialog receipt={reversing} onClose={() => setReversing(null)} />}
+      {reversing && <ReverseDialog receipt={reversing} onClose={() => setReversingId(null)} />}
     </div>
   );
 }
 
-function ReverseDialog({ receipt, onClose }: { receipt: import("@/lib/api/stock").GoodsReceipt; onClose: () => void }) {
+function ReverseDialog({ receipt, onClose }: { receipt: GoodsReceipt; onClose: () => void }) {
   const t = useT("purchasing");
   const errorText = useApiErrorText("purchasing");
   const toast = useToast();
+  const issueText = useIssueText("purchasing");
   const reverse = useReverseGoodsReceipt(receipt.id);
   const [reason, setReason] = useState("");
+  const [blank, setBlank] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
     <Dialog
@@ -415,10 +438,13 @@ function ReverseDialog({ receipt, onClose }: { receipt: import("@/lib/api/stock"
           </Button>
           <Button
             variant="dangerSolid"
-            disabled={!reason.trim()}
             loading={reverse.isPending}
             onClick={async () => {
               setError(null);
+              if (!reason.trim()) {
+                setBlank(true);
+                return;
+              }
               try {
                 await reverse.mutateAsync({ reason: reason.trim(), version: receipt.version });
                 toast(t("receipts.reversed", { ref: receipt.ref }), { tone: "ok" });
@@ -434,7 +460,7 @@ function ReverseDialog({ receipt, onClose }: { receipt: import("@/lib/api/stock"
       }
     >
       <div className="flex flex-col gap-3 px-5 py-4">
-        <Textarea label={t("receipts.reason")} required value={reason} onChange={setReason} maxLength={500} autoFocus />
+        <Textarea label={t("receipts.reason")} required value={reason} onChange={(v) => { setReason(v); setBlank(false); }} maxLength={500} autoFocus error={blank ? issueText({ code: "reason_required" }) : undefined} />
         {error && <Callout tone="block">{error}</Callout>}
       </div>
     </Dialog>

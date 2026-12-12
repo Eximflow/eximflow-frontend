@@ -123,8 +123,10 @@ function PackFormInner({ fields, initial, onSave, saveLabel, readOnly }: { field
         if (!onSave || !form.validateAll()) return;
         setBusy(true);
         try {
-          await onSave(normalise(form.values));
-          form.reset(form.values);
+          const sent = form.values;
+          await onSave(normalise(sent));
+          // The save's refetch may settle late: only what was sent is saved, what was typed since stays unsaved.
+          form.markSaved(sent);
           setSaved(true);
         } catch (err) {
           setSummary(form.applyServerErrors(err));
