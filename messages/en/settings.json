@@ -459,6 +459,7 @@
       "archiveBody": "Money at risk will use the one before it.",
       "archiveConfirm": "Archive tariff",
       "archived": "Tariff archived",
+      "added": "Tariff added",
       "from": "From {date}",
       "inEffect": "In effect",
       "starts": "Starts {date}",

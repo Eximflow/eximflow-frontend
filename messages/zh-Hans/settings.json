@@ -459,6 +459,7 @@
       "archiveBody": "“面临风险的资金”将改用上一条费率。",
       "archiveConfirm": "归档费率",
       "archived": "费率已归档",
+      "added": "费率已添加",
       "from": "自{date}起",
       "inEffect": "生效中",
       "starts": "{date}开始",

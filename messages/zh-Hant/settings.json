@@ -459,6 +459,7 @@
       "archiveBody": "「面臨風險的資金」將改用上一筆費率。",
       "archiveConfirm": "封存費率",
       "archived": "費率已封存",
+      "added": "費率已新增",
       "from": "自{date}起",
       "inEffect": "生效中",
       "starts": "{date}開始",

@@ -459,6 +459,7 @@
       "archiveBody": "「危険にさらされているお金」は、一つ前の料金を使います。",
       "archiveConfirm": "料金をアーカイブ",
       "archived": "料金をアーカイブしました",
+      "added": "料金を追加しました",
       "from": "{date}から",
       "inEffect": "適用中",
       "starts": "{date}に開始",
