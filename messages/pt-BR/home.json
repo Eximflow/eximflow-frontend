@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (em {date}, {basis})",
       "none": "Nenhuma conversão foi necessária; todos os valores estão em {base}.",
       "missing": "Sem taxa cadastrada para {currencies}: esses valores não são convertidos."
+    },
+    "profit": {
+      "title": "Lucro por embarque",
+      "loading": "Carregando o lucro por embarque",
+      "revenue": "Receita",
+      "margin": "Margem real",
+      "marginPct": "Margem %",
+      "counts": "{shipments, plural, one {# embarque} other {# embarques}} · {provisional} provisórios",
+      "provisional": "Provisório",
+      "best": "Melhores embarques",
+      "worst": "Piores embarques",
+      "hiddenList": "Os valores dos embarques estão ocultos para o seu perfil",
+      "excluded": "{count} de fora (ainda sem receita ou taxa ausente)",
+      "truncated": "Mostrando os 200 embarques mais recentes",
+      "shipments": "{shipments, plural, one {# embarque} other {# embarques}}",
+      "empty": {
+        "month": "Nenhum embarque faturado neste mês",
+        "quarter": "Nenhum embarque faturado neste trimestre",
+        "year": "Nenhum embarque faturado neste exercício"
+      }
     }
   },
   "moneyAtRisk": {

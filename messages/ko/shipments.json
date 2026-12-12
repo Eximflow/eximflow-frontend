@@ -558,12 +558,27 @@
     "permitNo": "{permit} 번호",
     "permitValid": "유효 기한",
     "permitHint": "트럭이 출발하기 전에 필요합니다.",
+    "toPostalCode": {
+      "default": "도착지 우편번호",
+      "IN": "도착지 PIN 코드"
+    },
+    "toRegion": {
+      "default": "도착지 지역",
+      "IN": "도착지 주"
+    },
+    "toRegionHint": "국가 및 지역 코드, 예: {example}",
+    "distanceKm": "거리(km)",
+    "ewayInputsHint": "{permit} 파일에 필요합니다",
+    "toPlace": "{place}행",
     "permitNeeded": "트럭이 출발하기 전에 {permit}이(가) 필요합니다.",
     "move": "{status}(으)로 표시",
     "issue": {
       "transporter_name": "운송업체를 선택하거나 이름을 입력하세요.",
       "from_place": "운송이 어디에서 출발하나요?",
-      "to_place": "운송이 어디에서 끝나나요?"
+      "to_place": "운송이 어디에서 끝나나요?",
+      "to_postal_code": "영문자, 숫자, 공백, 하이픈만 사용할 수 있습니다(최대 16자).",
+      "to_region": "{example}처럼 국가 및 지역 코드를 입력하세요.",
+      "distance_km": "0에서 10000 사이의 정수(km)를 입력하세요."
     },
     "cancelReason": "취소 사유",
     "cancelReasonNeeded": "이 운송을 취소하는 이유를 적으세요.",

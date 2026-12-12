@@ -558,12 +558,27 @@
     "permitNo": "Número de {permit}",
     "permitValid": "Válido hasta",
     "permitHint": "Necesario antes de que salga el camión.",
+    "toPostalCode": {
+      "default": "Código postal de destino",
+      "IN": "Código PIN de destino"
+    },
+    "toRegion": {
+      "default": "Región de destino",
+      "IN": "Estado de destino"
+    },
+    "toRegionHint": "Código de país y región, p. ej. {example}",
+    "distanceKm": "Distancia (km)",
+    "ewayInputsHint": "Necesario para el archivo del {permit}",
+    "toPlace": "a {place}",
     "permitNeeded": "Se necesita {permit} antes de que salga el camión.",
     "move": "Marcar como {status}",
     "issue": {
       "transporter_name": "Elige o escribe el transportista.",
       "from_place": "¿Dónde empieza el viaje?",
-      "to_place": "¿Dónde termina el viaje?"
+      "to_place": "¿Dónde termina el viaje?",
+      "to_postal_code": "Usa letras, dígitos, espacios o guiones, hasta 16 caracteres.",
+      "to_region": "Usa el código de país y región, como {example}.",
+      "distance_km": "Escribe un número entero de km entre 0 y 10000."
     },
     "cancelReason": "Motivo de la cancelación",
     "cancelReasonNeeded": "Indica por qué se cancela el viaje.",

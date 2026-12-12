@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (بتاريخ {date}، {basis})",
       "none": "لم يلزم أي تحويل؛ كل المبالغ بعملة {base}.",
       "missing": "لا يوجد سعر صرف مسجّل لـ {currencies}: هذه المبالغ لم تُحوَّل."
+    },
+    "profit": {
+      "title": "ربح الشحنات",
+      "loading": "جارٍ تحميل ربح الشحنات",
+      "revenue": "الإيرادات",
+      "margin": "الهامش الفعلي",
+      "marginPct": "الهامش %",
+      "counts": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}} · {provisional} مؤقتة",
+      "provisional": "مؤقت",
+      "best": "أفضل الشحنات",
+      "worst": "أضعف الشحنات",
+      "hiddenList": "مبالغ الشحنات مخفية عن دورك",
+      "excluded": "{count} مستبعدة (لا إيرادات بعد أو سعر صرف ناقص)",
+      "truncated": "عرض أحدث 200 شحنة",
+      "shipments": "{shipments, plural, one {شحنة واحدة} two {شحنتان} few {# شحنات} many {# شحنة} other {# شحنة}}",
+      "empty": {
+        "month": "لا توجد شحنات مفوترة هذا الشهر",
+        "quarter": "لا توجد شحنات مفوترة هذا الربع",
+        "year": "لا توجد شحنات مفوترة هذه السنة المالية"
+      }
     }
   },
   "moneyAtRisk": {

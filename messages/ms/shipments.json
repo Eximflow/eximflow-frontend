@@ -558,12 +558,27 @@
     "permitNo": "Nombor {permit}",
     "permitValid": "Sah sehingga",
     "permitHint": "Diperlukan sebelum lori bertolak.",
+    "toPostalCode": {
+      "default": "Poskod destinasi",
+      "IN": "Kod PIN destinasi"
+    },
+    "toRegion": {
+      "default": "Wilayah destinasi",
+      "IN": "Negeri destinasi"
+    },
+    "toRegionHint": "Kod negara dan wilayah, cth. {example}",
+    "distanceKm": "Jarak (km)",
+    "ewayInputsHint": "Diperlukan untuk fail {permit}",
+    "toPlace": "ke {place}",
     "permitNeeded": "{permit} diperlukan sebelum lori bertolak.",
     "move": "Tandakan {status}",
     "issue": {
       "transporter_name": "Pilih atau namakan pengangkut.",
       "from_place": "Di mana perjalanan bermula?",
-      "to_place": "Di mana perjalanan berakhir?"
+      "to_place": "Di mana perjalanan berakhir?",
+      "to_postal_code": "Gunakan huruf, digit, ruang atau sengkang, maksimum 16 aksara.",
+      "to_region": "Gunakan kod negara dan wilayah, seperti {example}.",
+      "distance_km": "Masukkan nombor bulat km dari 0 hingga 10000."
     },
     "cancelReason": "Sebab pembatalan",
     "cancelReasonNeeded": "Nyatakan sebab perjalanan ini dibatalkan.",

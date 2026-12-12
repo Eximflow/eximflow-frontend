@@ -558,12 +558,27 @@
     "permitNo": "Numéro de {permit}",
     "permitValid": "Valable jusqu’au",
     "permitHint": "Nécessaire avant le départ du camion.",
+    "toPostalCode": {
+      "default": "Code postal de destination",
+      "IN": "Code PIN de destination"
+    },
+    "toRegion": {
+      "default": "Région de destination",
+      "IN": "État de destination"
+    },
+    "toRegionHint": "Code pays et région, p. ex. {example}",
+    "distanceKm": "Distance (km)",
+    "ewayInputsHint": "Nécessaire pour le fichier {permit}",
+    "toPlace": "vers {place}",
     "permitNeeded": "{permit} est nécessaire avant le départ du camion.",
     "move": "Marquer {status}",
     "issue": {
       "transporter_name": "Choisissez ou nommez le transporteur.",
       "from_place": "Où commence le trajet ?",
-      "to_place": "Où se termine le trajet ?"
+      "to_place": "Où se termine le trajet ?",
+      "to_postal_code": "Utilisez des lettres, chiffres, espaces ou tirets, 16 caractères au maximum.",
+      "to_region": "Utilisez le code pays et région, comme {example}.",
+      "distance_km": "Saisissez un nombre entier de km entre 0 et 10000."
     },
     "cancelReason": "Motif de l'annulation",
     "cancelReasonNeeded": "Indiquez pourquoi ce trajet est annulé.",

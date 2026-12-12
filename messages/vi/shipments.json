@@ -558,12 +558,27 @@
     "permitNo": "Số {permit}",
     "permitValid": "Có hiệu lực đến",
     "permitHint": "Cần có trước khi xe rời đi.",
+    "toPostalCode": {
+      "default": "Mã bưu chính nơi đến",
+      "IN": "Mã PIN nơi đến"
+    },
+    "toRegion": {
+      "default": "Vùng nơi đến",
+      "IN": "Bang nơi đến"
+    },
+    "toRegionHint": "Mã quốc gia và vùng, ví dụ {example}",
+    "distanceKm": "Khoảng cách (km)",
+    "ewayInputsHint": "Cần cho tệp {permit}",
+    "toPlace": "đến {place}",
     "permitNeeded": "Cần có {permit} trước khi xe rời đi.",
     "move": "Đánh dấu {status}",
     "issue": {
       "transporter_name": "Chọn hoặc nhập tên đơn vị vận tải.",
       "from_place": "Chuyến bắt đầu từ đâu?",
-      "to_place": "Chuyến kết thúc ở đâu?"
+      "to_place": "Chuyến kết thúc ở đâu?",
+      "to_postal_code": "Dùng chữ cái, chữ số, dấu cách hoặc dấu gạch nối, tối đa 16 ký tự.",
+      "to_region": "Dùng mã quốc gia và vùng, như {example}.",
+      "distance_km": "Nhập số nguyên km từ 0 đến 10000."
     },
     "cancelReason": "Lý do hủy",
     "cancelReasonNeeded": "Nêu lý do hủy chuyến này.",

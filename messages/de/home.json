@@ -327,6 +327,26 @@
       "line": "{currency} {rate} (Stand {date}, {basis})",
       "none": "Keine Umrechnung nötig; alle Beträge sind in {base}.",
       "missing": "Kein hinterlegter Kurs für {currencies}: Diese Beträge werden nicht umgerechnet."
+    },
+    "profit": {
+      "title": "Sendungsgewinn",
+      "loading": "Sendungsgewinn wird geladen",
+      "revenue": "Umsatz",
+      "margin": "Tatsächliche Marge",
+      "marginPct": "Marge %",
+      "counts": "{shipments, plural, one {# Sendung} other {# Sendungen}} · {provisional} vorläufig",
+      "provisional": "Vorläufig",
+      "best": "Beste Sendungen",
+      "worst": "Schwächste Sendungen",
+      "hiddenList": "Die Beträge der Sendungen sind für Ihre Rolle ausgeblendet",
+      "excluded": "{count} nicht berücksichtigt (noch kein Umsatz oder fehlender Kurs)",
+      "truncated": "Es werden die 200 neuesten Sendungen angezeigt",
+      "shipments": "{shipments, plural, one {# Sendung} other {# Sendungen}}",
+      "empty": {
+        "month": "Keine fakturierten Sendungen in diesem Monat",
+        "quarter": "Keine fakturierten Sendungen in diesem Quartal",
+        "year": "Keine fakturierten Sendungen in diesem Geschäftsjahr"
+      }
     }
   },
   "moneyAtRisk": {

@@ -355,6 +355,18 @@
     "seeUsage": "Lihat penggunaan",
     "askMore": "Minta tambahan",
     "paused": "AI dijeda: kredit bulan ini sudah habis. Anda tetap bisa bekerja secara manual.",
+    "pausedFor": {
+      "allowance_exhausted": "Sebagian fitur AI dijeda: jatah yang termasuk bulan ini untuk fitur tersebut sudah habis. Anda tetap bisa bekerja secara manual.",
+      "credits_cap_reached": "AI dijeda: workspace Anda sudah mencapai batas kredit bulanan. Anda tetap bisa bekerja secara manual.",
+      "ai_off_for_deployment": "AI dimatikan untuk instalasi EximFlow ini. Anda tetap bisa bekerja secara manual.",
+      "feature_off_for_deployment": "Fitur AI ini dimatikan untuk instalasi EximFlow ini. Anda tetap bisa bekerja secara manual.",
+      "ai_off_for_workspace": "AI dimatikan untuk workspace ini. Anda tetap bisa bekerja secara manual.",
+      "feature_off_for_workspace": "Fitur AI ini dimatikan untuk workspace ini. Anda tetap bisa bekerja secara manual.",
+      "shadow_for_deployment": "Untuk saat ini AI hanya berjalan di latar belakang; hasilnya belum ditampilkan. Anda tetap bisa bekerja secara manual.",
+      "shadow_for_workspace": "Untuk saat ini AI hanya berjalan di latar belakang; hasilnya belum ditampilkan. Anda tetap bisa bekerja secara manual.",
+      "shadow_unsupported": "AI dijeda: fitur ini belum bisa berjalan dalam mode hanya-mengamati. Anda tetap bisa bekerja secara manual.",
+      "platform_override": "AI dijeda untuk workspace ini oleh tim EximFlow. Anda tetap bisa bekerja secara manual."
+    },
     "requestMore": "Minta tambahan kredit",
     "requestSent": "Permintaan terkirim, menunggu peninjauan",
     "dismiss": "Tutup pesan ini"
