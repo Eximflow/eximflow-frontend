@@ -373,6 +373,8 @@ export interface SelectProps extends FieldProps {
   className?: string;
   disabled?: boolean;
   size?: "sm" | "md";
+  /** Shown when there is nothing to choose (default: "Nothing to choose"). */
+  emptyText?: string;
 }
 
 /** Select-only combobox: a styled `<select>` with the same keyboard behaviour and type-ahead. */
@@ -454,7 +456,7 @@ export function Select(props: SelectProps) {
         {selected?.hint && <span className="mono shrink-0 text-[12px] text-ink-4">{selected.hint}</span>}
         <IconChevronsUpDown size={14} className="shrink-0 text-ink-5" />
       </button>
-      {open && <ListBox id={listId} listRef={listRef} options={options} active={active} isSelected={(v) => v === value} onPick={pick} onHover={setActive} empty={t("combobox.nothingToChoose")} />}
+      {open && <ListBox id={listId} listRef={listRef} options={options} active={active} isSelected={(v) => v === value} onPick={pick} onHover={setActive} empty={props.emptyText ?? t("combobox.nothingToChoose")} />}
     </>
   );
   return withField(props, f.id, node);

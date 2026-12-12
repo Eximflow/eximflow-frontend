@@ -119,12 +119,9 @@
     "received_on_future": "Ngày nhận hàng không thể ở tương lai.",
     "warehouse_unknown": "Chọn kho.",
     "receipt_reversed": "Phiếu nhập kho này đã được đảo ngược.",
-    "lot_no_required": "Nhập số lô.",
-    "lot_no_taken": "Số lô này đã được dùng cho sản phẩm.",
     "quantity_positive": "Nhập số lượng lớn hơn không.",
-    "lot_not_released": "Lô này chưa được cho phép sử dụng.",
     "lot_expired": "Lô này đã quá hạn dùng.",
-    "insufficient_stock": "Trong lô này chỉ còn {free} khả dụng.",
+    "insufficient_stock": "Trong lô này chỉ còn {available} {unit} khả dụng.",
     "lot_allocated": "{reserved} đang được giữ chỗ từ lô này. Hãy giải phóng các giữ chỗ trước.",
     "subject_unknown": "Chọn đơn bán hàng hoặc lô hàng còn mở.",
     "agency_required": "Nêu tên đơn vị kiểm định.",
@@ -432,7 +429,6 @@
     "accepted": "Đã chấp nhận",
     "rejected": "Đã từ chối",
     "rejectionReason": "Lý do từ chối",
-    "lotNo": "Số lô",
     "lotAuto": "Tự động tạo",
     "batchNo": "Số mẻ",
     "mfg": "Ngày sản xuất",
@@ -488,7 +484,6 @@
     "warehouse": "Nhà kho",
     "mfg": "Sản xuất",
     "expiry": "Hạn dùng",
-    "qc": "QC",
     "receipt": "Phiếu nhập kho",
     "openLot": "Mở lô",
     "showLots": "Xem lô",
@@ -539,7 +534,7 @@
     "received": "Đã nhận",
     "holdReason": "Lý do tạm giữ",
     "holdReasonRequired": "Hãy nêu lý do lô đang tạm giữ.",
-    "releaseReason": "Lý do (không bắt buộc)"
+    "releaseReason": "Lý do"
   },
   "allocate": {
     "title": "Giữ chỗ tồn kho",
@@ -559,7 +554,9 @@
     "done": "{count, plural, other {Đã giữ chỗ từ # lô}} cho {ref}",
     "line": "Dòng",
     "pickLine": "Chọn dòng",
-    "noLine": "Đơn hoặc lô hàng này không có dòng nào cho mặt hàng này."
+    "noLine": "Đơn hoặc lô hàng này không có dòng nào cho mặt hàng này.",
+    "noOrders": "Không có đơn đang mở.",
+    "noShipments": "Không có lô hàng đang chạy."
   },
   "opening": {
     "title": "Thêm tồn đầu kỳ",

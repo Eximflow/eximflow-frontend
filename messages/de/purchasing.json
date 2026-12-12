@@ -119,12 +119,9 @@
     "received_on_future": "Das Eingangsdatum darf nicht in der Zukunft liegen.",
     "warehouse_unknown": "Wählen Sie ein Lager.",
     "receipt_reversed": "Dieser Wareneingang wurde storniert.",
-    "lot_no_required": "Geben Sie die Losnummer ein.",
-    "lot_no_taken": "Diese Losnummer ist für das Produkt bereits vergeben.",
     "quantity_positive": "Geben Sie eine Menge über null ein.",
-    "lot_not_released": "Dieses Los ist noch nicht zur Verwendung freigegeben.",
     "lot_expired": "Dieses Los ist über seinem Ablaufdatum.",
-    "insufficient_stock": "In diesem Los ist nur {free} frei.",
+    "insufficient_stock": "In diesem Los ist nur {available} {unit} frei.",
     "lot_allocated": "Aus diesem Los sind {reserved} reserviert. Heben Sie zuerst die Reservierungen auf.",
     "subject_unknown": "Wählen Sie einen offenen Verkaufsauftrag oder eine Sendung.",
     "agency_required": "Nennen Sie die Prüfgesellschaft.",
@@ -432,7 +429,6 @@
     "accepted": "Angenommen",
     "rejected": "Abgelehnt",
     "rejectionReason": "Grund der Ablehnung",
-    "lotNo": "Losnummer",
     "lotAuto": "Automatisch",
     "batchNo": "Chargennummer",
     "mfg": "Hergestellt am",
@@ -488,7 +484,6 @@
     "warehouse": "Lager",
     "mfg": "Hergestellt",
     "expiry": "Ablauf",
-    "qc": "QK",
     "receipt": "Wareneingang",
     "openLot": "Los öffnen",
     "showLots": "Lose anzeigen",
@@ -539,7 +534,7 @@
     "received": "Eingegangen",
     "holdReason": "Grund der Sperre",
     "holdReasonRequired": "Geben Sie an, warum das Los gesperrt ist.",
-    "releaseReason": "Grund (optional)"
+    "releaseReason": "Grund"
   },
   "allocate": {
     "title": "Bestand reservieren",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}",
     "line": "Position",
     "pickLine": "Position wählen",
-    "noLine": "Keine Position dieses Auftrags oder dieser Sendung gehört zu diesem Produkt."
+    "noLine": "Keine Position dieses Auftrags oder dieser Sendung gehört zu diesem Produkt.",
+    "noOrders": "Keine offenen Aufträge.",
+    "noShipments": "Keine laufenden Sendungen."
   },
   "opening": {
     "title": "Anfangsbestand hinzufügen",

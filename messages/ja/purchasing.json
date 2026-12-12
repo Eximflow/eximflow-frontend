@@ -119,12 +119,9 @@
     "received_on_future": "入荷日は未来の日付にはできません。",
     "warehouse_unknown": "倉庫を選択してください。",
     "receipt_reversed": "この入荷は取り消されています。",
-    "lot_no_required": "ロット番号を入力してください。",
-    "lot_no_taken": "このロット番号は、その商品ですでに使用されています。",
     "quantity_positive": "0より大きい数量を入力してください。",
-    "lot_not_released": "このロットはまだ使用が許可されていません。",
     "lot_expired": "このロットは有効期限を過ぎています。",
-    "insufficient_stock": "このロットで利用可能なのは{free}のみです。",
+    "insufficient_stock": "このロットで利用可能なのは{available} {unit}のみです。",
     "lot_allocated": "このロットから{reserved}が引き当てられています。先に引当てを解除してください。",
     "subject_unknown": "未完了の受注または出荷を選択してください。",
     "agency_required": "検査機関の名称を入力してください。",
@@ -432,7 +429,6 @@
     "accepted": "合格数",
     "rejected": "不合格数",
     "rejectionReason": "不合格の理由",
-    "lotNo": "ロット番号",
     "lotAuto": "自動生成",
     "batchNo": "バッチ番号",
     "mfg": "製造日",
@@ -488,7 +484,6 @@
     "warehouse": "倉庫",
     "mfg": "製造",
     "expiry": "有効期限",
-    "qc": "品質管理",
     "receipt": "入荷",
     "openLot": "ロットを開く",
     "showLots": "ロットを表示",
@@ -539,7 +534,7 @@
     "received": "入荷日",
     "holdReason": "保留の理由",
     "holdReasonRequired": "ロットを保留にする理由を入力してください。",
-    "releaseReason": "理由（任意）"
+    "releaseReason": "理由"
   },
   "allocate": {
     "title": "在庫を引き当てる",
@@ -559,7 +554,9 @@
     "done": "{ref}のために、{count, plural, other {# 件のロット}}から引き当てました",
     "line": "明細",
     "pickLine": "明細を選択",
-    "noLine": "この注文または出荷に、この商品の明細はありません。"
+    "noLine": "この注文または出荷に、この商品の明細はありません。",
+    "noOrders": "未完了の注文はありません。",
+    "noShipments": "進行中の出荷はありません。"
   },
   "opening": {
     "title": "期首在庫を追加",

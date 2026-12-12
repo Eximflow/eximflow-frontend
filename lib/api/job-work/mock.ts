@@ -19,7 +19,7 @@ import { salesOrdersApi } from "@/lib/api/sales-orders/mock";
 import { sid } from "@/lib/api/sales/fixtures/directory";
 import { lotId, whId } from "@/lib/api/stock/fixtures";
 import { dayKey } from "@/lib/dates";
-import { mockStockApi } from "@/lib/api/stock/mock";
+import { addJobWorkLot, mockStockApi } from "@/lib/api/stock/mock";
 import { registerSupplierBillMockOps } from "@/lib/api/supplier-bills/mock";
 import { callOp } from "@/lib/api/core/ops";
 import { balanceOf, canEditJobWork, canIssueMaterial, canReceive, issueTotals, JOB_WORK_TRANSITIONS, statusAfterReceipt, type IssueFact, type Settlement } from "./logic";
@@ -471,7 +471,7 @@ const mock = {
     }
     for (const p of pending) {
       if (!mockProduct(p.product_id)) continue;
-      const created = await mockStockApi.createLot({ product_id: p.product_id, destination: "warehouse", location_id: location!, batch_number: p.batch, quantity: p.quantity, unit: p.unit, reason: `Output of job work ${r.ref}` });
+      const created = addJobWorkLot({ product_id: p.product_id, location_id: location!, batch_number: p.batch, quantity: p.quantity, reference: r.ref });
       const line = lines[p.n];
       line.lot_id = created.id;
       line.lot_ref = created.ref;

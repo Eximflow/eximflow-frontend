@@ -119,12 +119,9 @@
     "received_on_future": "La date de réception ne peut pas être dans le futur.",
     "warehouse_unknown": "Choisissez un entrepôt.",
     "receipt_reversed": "Cette réception a été contrepassée.",
-    "lot_no_required": "Saisissez le numéro de lot.",
-    "lot_no_taken": "Ce numéro de lot est déjà utilisé pour ce produit.",
     "quantity_positive": "Saisissez une quantité supérieure à zéro.",
-    "lot_not_released": "Ce lot n’est pas encore libéré.",
     "lot_expired": "Ce lot a dépassé sa date de péremption.",
-    "insufficient_stock": "Seulement {free} est disponible dans ce lot.",
+    "insufficient_stock": "Seulement {available} {unit} est disponible dans ce lot.",
     "lot_allocated": "{reserved} est réservé sur ce lot. Libérez d’abord les réservations.",
     "subject_unknown": "Choisissez une commande client ou une expédition ouverte.",
     "agency_required": "Indiquez la société d’inspection.",
@@ -432,7 +429,6 @@
     "accepted": "Accepté",
     "rejected": "Refusé",
     "rejectionReason": "Motif du refus",
-    "lotNo": "N° de lot",
     "lotAuto": "Généré",
     "batchNo": "N° de fabrication",
     "mfg": "Fabriqué le",
@@ -488,7 +484,6 @@
     "warehouse": "Entrepôt",
     "mfg": "Fabriqué",
     "expiry": "Péremption",
-    "qc": "Contrôle qualité",
     "receipt": "Réception",
     "openLot": "Ouvrir le lot",
     "showLots": "Afficher les lots",
@@ -539,7 +534,7 @@
     "received": "Reçu",
     "holdReason": "Motif de la suspension",
     "holdReasonRequired": "Indiquez pourquoi le lot est en suspens.",
-    "releaseReason": "Motif (facultatif)"
+    "releaseReason": "Motif"
   },
   "allocate": {
     "title": "Réserver du stock",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Réservé sur # lot} other {Réservé sur # lots}} pour {ref}",
     "line": "Ligne",
     "pickLine": "Choisir une ligne",
-    "noLine": "Aucune ligne de cette commande ou expédition ne concerne ce produit."
+    "noLine": "Aucune ligne de cette commande ou expédition ne concerne ce produit.",
+    "noOrders": "Aucune commande ouverte.",
+    "noShipments": "Aucune expédition en cours."
   },
   "opening": {
     "title": "Ajouter un stock d’ouverture",

@@ -101,8 +101,8 @@ function resolveTarget(body: AllocationCreate): Target {
   if (body.sales_order_line_id) {
     for (const o of salesDb().salesOrders.all()) {
       const line = o.lines.find((x) => x.id === body.sales_order_line_id);
-      if (!line || o.archived_at) continue;
-      if (CLOSED_ORDERS.has(o.status)) throw conflict("order_not_open", "Stock is allocated to open orders (not shipped, closed or cancelled).", { status: o.status });
+      if (!line) continue;
+      if (o.archived_at || CLOSED_ORDERS.has(o.status)) throw conflict("order_not_open", "Stock is allocated to open orders (not shipped, closed or cancelled).", { status: o.status });
       return { kind: "sales_order_line", ref: `${o.ref} · line ${line.line_no}`, product_id: line.product_id, needed: toPlain(sub(line.quantity, line.cancelled_qty)), unit: line.unit, sales_order_id: o.id, sales_order_line_id: line.id, shipment_id: null, shipment_line_id: null };
     }
     throw unprocessable("order_line_not_found", "Choose a line of a sales order in this workspace.");
@@ -147,6 +147,67 @@ function validateReceiptBody(body: GoodsReceiptCreate): void {
     if (!rejected || cmp(rejected, 0) < 0) throw fieldError(["lines", i, "rejected_qty"], "Input should be greater than or equal to 0", "greater_than_equal");
     if (l.lot?.manufactured_on && l.lot.expires_on && l.lot.expires_on < l.lot.manufactured_on) throw fieldError(["lines", i, "lot"], "Manufactured date must not be after the expiry date.", "value_error");
   });
+}
+
+/** A new lot with its first movement; the checks are the callers'. */
+function insertLot(body: LotCreate, source: LotDetail["source"], kind: LotMovement["kind"], reference: string | null): LotDetail {
+  const product = mockProduct(body.product_id)!;
+  const now = nowIso();
+  const qty = toPlain(tryDec(String(body.quantity))!);
+  const supplier = body.supplier_id ? partyById(body.supplier_id) : null;
+  lotSeq += 1;
+  const ref = `LOT-${todayIso().slice(2, 4)}-${String(lotSeq).padStart(4, "0")}`;
+  const l: LotDetail = deriveLot(
+    {
+      id: newId(ST.lot),
+      ref,
+      batch_number: body.batch_number ?? null,
+      product_id: product.id,
+      product_sku: product.sku,
+      product_name: product.name,
+      unit: product.unit,
+      received_qty: qty,
+      on_hand_qty: qty,
+      allocated_qty: "0",
+      available_qty: "0",
+      manufactured_on: body.manufactured_on ?? null,
+      expires_on: body.expires_on ?? null,
+      expiry_state: "no_expiry",
+      expiry_state_label: "",
+      status: "available",
+      hold_reason: null,
+      status_label: "",
+      supplier_id: body.supplier_id ?? null,
+      supplier_name: supplier?.name ?? null,
+      goods_receipt_id: null,
+      goods_receipt_ref: null,
+      purchase_order_line_id: null,
+      location_id: body.location_id ?? null,
+      location_label: body.location_label ?? null,
+      container_id: null,
+      destination: "warehouse",
+      origin_country: body.origin_country ?? null,
+      source,
+      notes: body.notes ?? null,
+      costs_visible: true,
+      unit_cost: body.unit_cost != null ? String(body.unit_cost) : null,
+      cost_currency: body.cost_currency ?? null,
+      version: 1,
+      created_at: now,
+      updated_at: now,
+      movements: [movement(kind, qty, qty, product.unit, reference, body.reason.trim())],
+      allocations: [],
+    },
+    todayIso(),
+  );
+  lots = [l, ...lots];
+  return l;
+}
+
+
+/** Job work output (the backend's `receive_from_job_work`): a lot of source `job_work` in the product's own unit, with a `receipt` movement. */
+export function addJobWorkLot(args: { product_id: string; location_id: string; batch_number: string | null; quantity: string; reference: string }): LotDetail {
+  return insertLot({ product_id: args.product_id, destination: "warehouse", location_id: args.location_id, batch_number: args.batch_number, quantity: args.quantity, reason: "Output of job work" }, "job_work", "receipt", args.reference);
 }
 
 export const mockStockApi: StockApi = {
@@ -440,56 +501,7 @@ export const mockStockApi: StockApi = {
     if (destination === "container") throw unprocessable("container_not_found", "Choose a live container.");
     if (body.location_id && !warehouses.some((w) => w.id === body.location_id)) throw unprocessable("location_invalid", "That location can't be used here: it must be live and belong to the record's company.", { location_id: body.location_id });
     if (body.unit && body.unit !== product.unit) throw unprocessable("unit_not_convertible", `${body.unit} doesn't convert to ${product.unit}.`);
-    const now = nowIso();
-    const qty = toPlain(q);
-    const supplier = body.supplier_id ? partyById(body.supplier_id) : null;
-    lotSeq += 1;
-    const ref = `LOT-${todayIso().slice(2, 4)}-${String(lotSeq).padStart(4, "0")}`;
-    const l: LotDetail = deriveLot(
-      {
-        id: newId(ST.lot),
-        ref,
-        batch_number: body.batch_number ?? null,
-        product_id: product.id,
-        product_sku: product.sku,
-        product_name: product.name,
-        unit: product.unit,
-        received_qty: qty,
-        on_hand_qty: qty,
-        allocated_qty: "0",
-        available_qty: "0",
-        manufactured_on: body.manufactured_on ?? null,
-        expires_on: body.expires_on ?? null,
-        expiry_state: "no_expiry",
-        expiry_state_label: "",
-        status: "available",
-        hold_reason: null,
-        status_label: "",
-        supplier_id: body.supplier_id ?? null,
-        supplier_name: supplier?.name ?? null,
-        goods_receipt_id: null,
-        goods_receipt_ref: null,
-        purchase_order_line_id: null,
-        location_id: body.location_id ?? null,
-        location_label: body.location_label ?? null,
-        container_id: null,
-        destination: "warehouse",
-        origin_country: body.origin_country ?? null,
-        source: "opening",
-        notes: body.notes ?? null,
-        costs_visible: true,
-        unit_cost: body.unit_cost != null ? String(body.unit_cost) : null,
-        cost_currency: body.cost_currency ?? null,
-        version: 1,
-        created_at: now,
-        updated_at: now,
-        movements: [movement("opening", qty, qty, product.unit, null, body.reason.trim())],
-        allocations: [],
-      },
-      todayIso(),
-    );
-    lots = [l, ...lots];
-    return mockResponse(l);
+    return mockResponse(insertLot(body, "opening", "opening", null));
   },
 
   // PATCH /lots/{id}: 404, reversed (409), If-Match (428 / 412), dates in order, then the hold reason.
@@ -533,10 +545,12 @@ export const mockStockApi: StockApi = {
     if (l.expires_on && todayIso() > l.expires_on) throw conflict("lot_expired", `Lot ${l.ref} expired on ${l.expires_on}.`, { lot: l.ref });
     const target = resolveTarget(body);
     if (target.product_id !== l.product_id) throw unprocessable("product_mismatch", `This lot is ${l.product_name ?? l.ref}; the line is for another product.`);
-    if (body.unit && body.unit !== l.unit) throw unprocessable("unit_not_convertible", `${body.unit} doesn't convert to ${l.unit}.`);
-    if (target.unit !== l.unit) throw unprocessable("target_unit", `The line's unit ${target.unit} doesn't convert to the lot's unit ${l.unit}.`);
+    // The quantity is read in `body.unit`, else in the line's unit (the backend converts; the mock has no converter).
+    const unit = body.unit ?? target.unit;
+    if (unit !== l.unit) throw unprocessable("unit_not_convertible", `${unit} doesn't convert to ${l.unit}.`);
     const qty = toPlain(q);
     if (cmp(qty, l.available_qty) > 0) throw conflict("insufficient_stock", `Lot ${l.ref} has ${l.available_qty} ${l.unit} free.`, { available: l.available_qty, unit: l.unit });
+    if (target.unit !== l.unit) throw unprocessable("target_unit", `The line's unit ${target.unit} doesn't convert to the lot's unit ${l.unit}.`);
     const allocated = sum(
       lots
         .flatMap((x) => x.allocations)
@@ -565,7 +579,7 @@ export const mockStockApi: StockApi = {
           issued_qty: "0",
           remaining_qty: qty,
           entered_qty: qty,
-          entered_unit: body.unit ?? l.unit,
+          entered_unit: unit,
           unit: l.unit,
           note: body.note ?? null,
           release_reason: null,

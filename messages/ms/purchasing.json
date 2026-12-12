@@ -119,12 +119,9 @@
     "received_on_future": "Tarikh penerimaan tidak boleh pada masa hadapan.",
     "warehouse_unknown": "Pilih gudang.",
     "receipt_reversed": "Penerimaan ini telah dibalikkan.",
-    "lot_no_required": "Masukkan nombor lot.",
-    "lot_no_taken": "Nombor lot ini sudah digunakan untuk produk ini.",
     "quantity_positive": "Masukkan kuantiti melebihi sifar.",
-    "lot_not_released": "Lot ini belum dilepaskan untuk digunakan.",
     "lot_expired": "Lot ini telah melepasi tarikh tamatnya.",
-    "insufficient_stock": "Hanya {free} yang bebas dalam lot ini.",
+    "insufficient_stock": "Hanya {available} {unit} yang bebas dalam lot ini.",
     "lot_allocated": "{reserved} dirizabkan daripada lot ini. Lepaskan rizab dahulu.",
     "subject_unknown": "Pilih pesanan jualan atau penghantaran yang terbuka.",
     "agency_required": "Namakan agensi pemeriksaan.",
@@ -432,7 +429,6 @@
     "accepted": "Diterima",
     "rejected": "Ditolak",
     "rejectionReason": "Sebab ditolak",
-    "lotNo": "No. lot",
     "lotAuto": "Dijana",
     "batchNo": "No. batch",
     "mfg": "Dibuat pada",
@@ -488,7 +484,6 @@
     "warehouse": "Gudang",
     "mfg": "Dibuat",
     "expiry": "Tamat",
-    "qc": "QC",
     "receipt": "Penerimaan",
     "openLot": "Buka lot",
     "showLots": "Tunjuk lot",
@@ -539,7 +534,7 @@
     "received": "Diterima",
     "holdReason": "Sebab ditahan",
     "holdReasonRequired": "Nyatakan sebab lot ditahan.",
-    "releaseReason": "Sebab (pilihan)"
+    "releaseReason": "Sebab"
   },
   "allocate": {
     "title": "Rizab stok",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}",
     "line": "Baris",
     "pickLine": "Pilih baris",
-    "noLine": "Tiada baris dalam pesanan atau penghantaran ini untuk produk ini."
+    "noLine": "Tiada baris dalam pesanan atau penghantaran ini untuk produk ini.",
+    "noOrders": "Tiada pesanan terbuka.",
+    "noShipments": "Tiada penghantaran aktif."
   },
   "opening": {
     "title": "Tambah stok pembukaan",

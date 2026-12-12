@@ -119,12 +119,9 @@
     "received_on_future": "La fecha de recepción no puede ser futura.",
     "warehouse_unknown": "Elige un almacén.",
     "receipt_reversed": "Esta recepción se revirtió.",
-    "lot_no_required": "Introduce el número de lote.",
-    "lot_no_taken": "Este número de lote ya se usa para el producto.",
     "quantity_positive": "Introduce una cantidad mayor que cero.",
-    "lot_not_released": "Este lote aún no está liberado para su uso.",
     "lot_expired": "Este lote superó su fecha de caducidad.",
-    "insufficient_stock": "Solo hay {free} libre en este lote.",
+    "insufficient_stock": "Solo hay {available} {unit} libre en este lote.",
     "lot_allocated": "Hay {reserved} reservado de este lote. Libera primero las reservas.",
     "subject_unknown": "Elige un pedido de venta o embarque abierto.",
     "agency_required": "Indica la empresa de inspección.",
@@ -432,7 +429,6 @@
     "accepted": "Aceptado",
     "rejected": "Rechazado",
     "rejectionReason": "Motivo del rechazo",
-    "lotNo": "N.º de lote",
     "lotAuto": "Generado",
     "batchNo": "N.º de partida",
     "mfg": "Fabricado el",
@@ -488,7 +484,6 @@
     "warehouse": "Almacén",
     "mfg": "Fabricado",
     "expiry": "Caducidad",
-    "qc": "Control de calidad",
     "receipt": "Recepción",
     "openLot": "Abrir lote",
     "showLots": "Mostrar lotes",
@@ -539,7 +534,7 @@
     "received": "Recibido",
     "holdReason": "Motivo de la espera",
     "holdReasonRequired": "Indica por qué el lote está en espera.",
-    "releaseReason": "Motivo (opcional)"
+    "releaseReason": "Motivo"
   },
   "allocate": {
     "title": "Reservar inventario",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}",
     "line": "Línea",
     "pickLine": "Elegir una línea",
-    "noLine": "Ninguna línea de este pedido o embarque es de este producto."
+    "noLine": "Ninguna línea de este pedido o embarque es de este producto.",
+    "noOrders": "No hay pedidos abiertos.",
+    "noShipments": "No hay embarques activos."
   },
   "opening": {
     "title": "Añadir inventario inicial",

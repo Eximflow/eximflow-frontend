@@ -6,7 +6,7 @@ import { useCursorList } from "@/lib/api/core/pagination";
 import { useOptimisticMutation } from "@/lib/api/products/optimistic";
 import { purchasingKeys } from "@/lib/api/purchasing";
 import { stockApi, stockKeys } from "./index";
-import type { AllocationCreate, CoaResult, FefoQuery, FefoSuggestion, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCoa, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
+import type { CoaResult, FefoQuery, FefoSuggestion, GoodsReceipt, GoodsReceiptCreate, GoodsReceiptDetail, GoodsReceiptUpdate, Inspection, InspectionCreate, Lot, LotCoa, LotCreate, LotDetail, LotQuery, LotUpdate, Page, ReceiptQuery, StockQuery, StockRow } from "./types";
 
 const PO_DETAILS = ["orders", "get_purchase_order"] as const;
 
@@ -133,15 +133,6 @@ export function useSaveLotCoa(id: string) {
   return useOptimisticMutation<LotCoa, { results?: CoaResult[]; coa_document_id?: string | null }>({
     mutationFn: (body) => stockApi().saveLotCoa(id, body),
     invalidate: () => [stockKeys.coa(id)],
-  });
-}
-
-/** STK-03 reserve (one lot at a time; the dialog calls it per picked lot). If-Match only, so no Idempotency-Key. */
-export function useAllocateLot(lotId: string) {
-  return useOptimisticMutation<LotDetail, { body: AllocationCreate; version: number }>({
-    mutationFn: ({ body, version }) => stockApi().allocate(lotId, body, version),
-    onData: (data, _v, set) => set(stockKeys.lot(lotId), data),
-    invalidate: () => [stockKeys.all],
   });
 }
 

@@ -4,7 +4,7 @@ import { resetProductsMock, setMockPermissions } from "@/lib/api/products";
 import { specFixtures } from "@/lib/api/products/fixtures";
 import { mockPurchasingApi, resetPurchasingMock } from "@/lib/api/purchasing";
 import { poId } from "@/lib/api/purchasing/fixtures";
-import { salesDb } from "@/lib/api/sales/mock/db";
+import { resetSalesMock, salesDb } from "@/lib/api/sales/mock/db";
 import { allRecords } from "@/lib/api/shipments/mock/state";
 import { dayFromNow } from "@/lib/api/core/mock";
 import { fixtureId } from "@/lib/api/products/mock-kit";
@@ -44,6 +44,7 @@ beforeEach(() => {
   resetProductsMock();
   resetPurchasingMock();
   resetStockMock();
+  resetSalesMock();
   setMockPermissions(null);
 });
 
@@ -84,7 +85,7 @@ describe("stock logic", () => {
     expect([expiryState(null, TODAY), expiryState("2026-12-01", TODAY), expiryState("2027-01-15", TODAY), expiryState("2027-12-01", TODAY)]).toEqual(["none", "expired", "expiring", "ok"]);
     const lot = { status: "available" as const, expires_on: "2027-06-01", on_hand_qty: "100", allocated_qty: "40" };
     expect(allocationIssue(lot, "60", TODAY)).toBeNull();
-    expect(allocationIssue(lot, "61", TODAY)).toMatchObject({ code: "insufficient_stock", params: { free: "60" } });
+    expect(allocationIssue(lot, "61", TODAY)).toMatchObject({ code: "insufficient_stock", params: { available: "60", unit: "" } });
     expect(allocationIssue({ ...lot, status: "on_hold" }, "1", TODAY)).toMatchObject({ code: "lot_on_hold" });
     expect(allocationIssue({ ...lot, expires_on: "2026-01-01" }, "1", TODAY)).toMatchObject({ code: "lot_expired" });
     expect(qcChangeIssue({ allocated_qty: "1" }, "failed")).toMatchObject({ code: "lot_allocated" });
@@ -228,6 +229,32 @@ describe("stock mock: lots, allocations, inspections", () => {
     const wants = await put(lotId(1), 1, "3001");
     expect([wants.code, wants.problem.details?.needed, wants.problem.details?.allocated]).toEqual(["over_allocation", "6000", "3000"]);
     expect(first.allocated_qty).toBe("6200");
+  });
+
+  it("reads the quantity in the line's unit unless a unit is sent: a line in another unit never reserves the lot-unit quantity", async () => {
+    const lot = await api.lot(lotId(7));
+    const so = salesDb().salesOrders.all().find((o) => o.ref === "SO-26-0061")!;
+    salesDb().salesOrders.update(so.id, { lines: [{ ...so.lines[0], unit: "MTS" }] } as never);
+    const line = (await orderLine()).id;
+    // No unit: MTS is read against KGM, which the mock can't convert.
+    expect((await err(api.allocate(lot.id, { sales_order_line_id: line, quantity: "1000" }, lot.version))).code).toBe("unit_not_convertible");
+    // In the lot's unit, the line's own unit still has to convert (checked after the free stock, like the backend).
+    expect((await err(api.allocate(lot.id, { sales_order_line_id: line, quantity: "1000", unit: "KGM" }, lot.version))).code).toBe("target_unit");
+    expect((await err(api.allocate(lot.id, { sales_order_line_id: line, quantity: "9999", unit: "KGM" }, lot.version))).code).toBe("insufficient_stock");
+  });
+
+  it("records the unit the quantity was entered in", async () => {
+    const line = await orderLine();
+    const lot = await api.lot(lotId(7));
+    const after = await api.allocate(lot.id, { sales_order_line_id: line.id, quantity: "10", unit: "KGM" }, lot.version);
+    expect(after.allocations.at(-1)).toMatchObject({ entered_unit: "KGM", unit: "KGM" });
+  });
+
+  it("an archived order is not open, like a closed one", async () => {
+    const so = salesDb().salesOrders.all().find((o) => o.ref === "SO-26-0061")!;
+    salesDb().salesOrders.update(so.id, { archived_at: new Date().toISOString() } as never);
+    const lot = await api.lot(lotId(7));
+    expect((await err(api.allocate(lot.id, { sales_order_line_id: so.lines[0].id, quantity: "1" }, lot.version))).code).toBe("order_not_open");
   });
 
   it("won't reserve to an order that is shipped, closed or cancelled", async () => {

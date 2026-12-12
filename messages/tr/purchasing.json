@@ -119,12 +119,9 @@
     "received_on_future": "Teslim alma tarihi gelecekte olamaz.",
     "warehouse_unknown": "Bir depo seçin.",
     "receipt_reversed": "Bu teslim alımı geri alındı.",
-    "lot_no_required": "Parti numarasını girin.",
-    "lot_no_taken": "Bu parti numarası bu ürün için zaten kullanılmış.",
     "quantity_positive": "Sıfırdan büyük bir miktar girin.",
-    "lot_not_released": "Bu parti henüz kullanıma serbest bırakılmadı.",
     "lot_expired": "Bu partinin son kullanma tarihi geçti.",
-    "insufficient_stock": "Bu partide yalnızca {free} serbest.",
+    "insufficient_stock": "Bu partide yalnızca {available} {unit} serbest.",
     "lot_allocated": "Bu partiden {reserved} rezerve edildi. Önce rezervasyonları serbest bırakın.",
     "subject_unknown": "Açık bir satış siparişi ya da sevkiyat seçin.",
     "agency_required": "Denetim kuruluşunun adını girin.",
@@ -432,7 +429,6 @@
     "accepted": "Kabul edilen",
     "rejected": "Reddedilen",
     "rejectionReason": "Reddetme nedeni",
-    "lotNo": "Parti no.",
     "lotAuto": "Oluşturuldu",
     "batchNo": "Üretim partisi no.",
     "mfg": "Üretim tarihi",
@@ -488,7 +484,6 @@
     "warehouse": "Depo",
     "mfg": "Üretim",
     "expiry": "Son kullanma",
-    "qc": "QC",
     "receipt": "Teslim alım",
     "openLot": "Partiyi aç",
     "showLots": "Partileri göster",
@@ -539,7 +534,7 @@
     "received": "Teslim alındı",
     "holdReason": "Bekletme nedeni",
     "holdReasonRequired": "Partinin neden beklemede olduğunu yazın.",
-    "releaseReason": "Neden (isteğe bağlı)"
+    "releaseReason": "Neden"
   },
   "allocate": {
     "title": "Stoku rezerve et",
@@ -559,7 +554,9 @@
     "done": "{ref} için {count, plural, one {# partiden rezerve edildi} other {# partiden rezerve edildi}}",
     "line": "Kalem",
     "pickLine": "Bir kalem seçin",
-    "noLine": "Bu siparişte veya sevkiyatta bu ürüne ait kalem yok."
+    "noLine": "Bu siparişte veya sevkiyatta bu ürüne ait kalem yok.",
+    "noOrders": "Açık sipariş yok.",
+    "noShipments": "Devam eden sevkiyat yok."
   },
   "opening": {
     "title": "Açılış stoku ekle",

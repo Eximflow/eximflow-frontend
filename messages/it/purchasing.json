@@ -119,12 +119,9 @@
     "received_on_future": "La data di ricevimento non può essere futura.",
     "warehouse_unknown": "Scelga un magazzino.",
     "receipt_reversed": "Questo ricevimento è stato stornato.",
-    "lot_no_required": "Inserisca il numero di lotto.",
-    "lot_no_taken": "Questo numero di lotto è già usato per il prodotto.",
     "quantity_positive": "Inserisca una quantità maggiore di zero.",
-    "lot_not_released": "Questo lotto non è ancora rilasciato per l'uso.",
     "lot_expired": "Questo lotto è oltre la data di scadenza.",
-    "insufficient_stock": "In questo lotto è libero solo {free}.",
+    "insufficient_stock": "In questo lotto è libero solo {available} {unit}.",
     "lot_allocated": "Da questo lotto sono riservati {reserved}. Prima rilasci le riserve.",
     "subject_unknown": "Scelga un ordine di vendita o una spedizione aperti.",
     "agency_required": "Indichi l'ente di ispezione.",
@@ -431,7 +428,6 @@
     "accepted": "Accettato",
     "rejected": "Respinto",
     "rejectionReason": "Motivo del rifiuto",
-    "lotNo": "N. lotto",
     "lotAuto": "Generato",
     "batchNo": "N. partita",
     "mfg": "Prodotto il",
@@ -481,7 +477,6 @@
     "warehouse": "Magazzino",
     "mfg": "Prodotto",
     "expiry": "Scadenza",
-    "qc": "QC",
     "receipt": "Ricevimento",
     "openLot": "Apri lotto",
     "showLots": "Mostra lotti",
@@ -532,7 +527,7 @@
     "received": "Ricevuto",
     "holdReason": "Motivo per cui è in sospeso",
     "holdReasonRequired": "Indichi perché il lotto è in sospeso.",
-    "releaseReason": "Motivo (facoltativo)"
+    "releaseReason": "Motivo"
   },
   "allocate": {
     "title": "Riserva giacenza",
@@ -552,7 +547,9 @@
     "done": "{count, plural, one {Riservato dal lotto #} other {Riservato dai lotti #}} per {ref}",
     "line": "Riga",
     "pickLine": "Scelga una riga",
-    "noLine": "Nessuna riga di questo ordine o di questa spedizione riguarda questo prodotto."
+    "noLine": "Nessuna riga di questo ordine o di questa spedizione riguarda questo prodotto.",
+    "noOrders": "Nessun ordine aperto.",
+    "noShipments": "Nessuna spedizione in corso."
   },
   "opening": {
     "title": "Aggiungi giacenza iniziale",

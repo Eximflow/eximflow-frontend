@@ -119,12 +119,9 @@
     "received_on_future": "Tanggal penerimaan tidak boleh di masa depan.",
     "warehouse_unknown": "Pilih gudang.",
     "receipt_reversed": "Penerimaan ini sudah dibalik.",
-    "lot_no_required": "Masukkan nomor lot.",
-    "lot_no_taken": "Nomor lot ini sudah digunakan untuk produk tersebut.",
     "quantity_positive": "Masukkan kuantitas di atas nol.",
-    "lot_not_released": "Lot ini belum dirilis untuk digunakan.",
     "lot_expired": "Lot ini sudah melewati tanggal kedaluwarsa.",
-    "insufficient_stock": "Hanya {free} yang tersedia pada lot ini.",
+    "insufficient_stock": "Hanya {available} {unit} yang tersedia pada lot ini.",
     "lot_allocated": "{reserved} dicadangkan dari lot ini. Lepaskan dahulu pencadangannya.",
     "subject_unknown": "Pilih pesanan penjualan atau pengiriman yang terbuka.",
     "agency_required": "Sebutkan lembaga inspeksi.",
@@ -432,7 +429,6 @@
     "accepted": "Diterima baik",
     "rejected": "Ditolak",
     "rejectionReason": "Alasan ditolak",
-    "lotNo": "No. lot",
     "lotAuto": "Dibuat otomatis",
     "batchNo": "No. batch",
     "mfg": "Diproduksi pada",
@@ -488,7 +484,6 @@
     "warehouse": "Gudang",
     "mfg": "Diproduksi",
     "expiry": "Kedaluwarsa",
-    "qc": "QC",
     "receipt": "Penerimaan",
     "openLot": "Buka lot",
     "showLots": "Tampilkan lot",
@@ -539,7 +534,7 @@
     "received": "Diterima",
     "holdReason": "Alasan penahanan",
     "holdReasonRequired": "Isi alasan lot ditahan.",
-    "releaseReason": "Alasan (opsional)"
+    "releaseReason": "Alasan"
   },
   "allocate": {
     "title": "Cadangkan stok",
@@ -559,7 +554,9 @@
     "done": "{count, plural, other {Dicadangkan dari # lot}} untuk {ref}",
     "line": "Baris",
     "pickLine": "Pilih baris",
-    "noLine": "Tidak ada baris pada pesanan atau pengiriman ini untuk produk ini."
+    "noLine": "Tidak ada baris pada pesanan atau pengiriman ini untuk produk ini.",
+    "noOrders": "Tidak ada pesanan terbuka.",
+    "noShipments": "Tidak ada pengiriman yang berjalan."
   },
   "opening": {
     "title": "Tambah stok awal",

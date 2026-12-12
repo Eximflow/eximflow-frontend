@@ -119,12 +119,9 @@
     "received_on_future": "The receipt date can't be in the future.",
     "warehouse_unknown": "Choose a warehouse.",
     "receipt_reversed": "This receipt was reversed.",
-    "lot_no_required": "Enter the lot number.",
-    "lot_no_taken": "This lot number is already used for the product.",
     "quantity_positive": "Enter a quantity above zero.",
-    "lot_not_released": "This lot isn't released for use yet.",
     "lot_expired": "This lot is past its expiry date.",
-    "insufficient_stock": "Only {free} is free in this lot.",
+    "insufficient_stock": "Only {available} {unit} is free in this lot.",
     "lot_allocated": "{reserved} is reserved from this lot. Release the reservations first.",
     "subject_unknown": "Choose an open sales order or shipment.",
     "agency_required": "Name the inspection agency.",
@@ -432,7 +429,6 @@
     "accepted": "Accepted",
     "rejected": "Rejected",
     "rejectionReason": "Reason rejected",
-    "lotNo": "Lot no.",
     "lotAuto": "Generated",
     "batchNo": "Batch no.",
     "mfg": "Made on",
@@ -488,7 +484,6 @@
     "warehouse": "Warehouse",
     "mfg": "Made",
     "expiry": "Expiry",
-    "qc": "QC",
     "receipt": "Receipt",
     "openLot": "Open lot",
     "showLots": "Show lots",
@@ -539,7 +534,7 @@
     "received": "Received",
     "holdReason": "Reason for the hold",
     "holdReasonRequired": "Say why the lot is on hold.",
-    "releaseReason": "Reason (optional)"
+    "releaseReason": "Reason"
   },
   "allocate": {
     "title": "Reserve stock",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Reserved from # lot} other {Reserved from # lots}} for {ref}",
     "line": "Line",
     "pickLine": "Choose a line",
-    "noLine": "No line of this order or shipment is for this product."
+    "noLine": "No line of this order or shipment is for this product.",
+    "noOrders": "No open orders.",
+    "noShipments": "No live shipments."
   },
   "opening": {
     "title": "Add opening stock",

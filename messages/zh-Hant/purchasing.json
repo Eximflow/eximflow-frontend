@@ -119,12 +119,9 @@
     "received_on_future": "收貨日期不可為未來日期。",
     "warehouse_unknown": "請選擇貨倉。",
     "receipt_reversed": "此收貨已撤銷。",
-    "lot_no_required": "請輸入批號。",
-    "lot_no_taken": "此批號已用於該產品。",
     "quantity_positive": "請輸入大於零的數量。",
-    "lot_not_released": "此批次尚未放行，暫時不可使用。",
     "lot_expired": "此批次已過有效期。",
-    "insufficient_stock": "此批次只餘 {free} 可用。",
+    "insufficient_stock": "此批次只餘 {available} {unit} 可用。",
     "lot_allocated": "此批次已有 {reserved} 預留。請先解除預留。",
     "subject_unknown": "請選擇未完結的銷售訂單或貨運。",
     "agency_required": "請註明驗貨機構名稱。",
@@ -432,7 +429,6 @@
     "accepted": "已接受",
     "rejected": "已拒收",
     "rejectionReason": "拒收原因",
-    "lotNo": "批號",
     "lotAuto": "自動產生",
     "batchNo": "生產批號",
     "mfg": "生產日期",
@@ -488,7 +484,6 @@
     "warehouse": "貨倉",
     "mfg": "生產日期",
     "expiry": "有效期",
-    "qc": "品質控制",
     "receipt": "收貨",
     "openLot": "開啟批次",
     "showLots": "顯示批次",
@@ -539,7 +534,7 @@
     "received": "已收",
     "holdReason": "扣留原因",
     "holdReasonRequired": "請說明批次扣留的原因。",
-    "releaseReason": "原因（選填）"
+    "releaseReason": "原因"
   },
   "allocate": {
     "title": "預留庫存",
@@ -559,7 +554,9 @@
     "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留",
     "line": "行",
     "pickLine": "選擇行",
-    "noLine": "此訂單或貨運中沒有此產品的行。"
+    "noLine": "此訂單或貨運中沒有此產品的行。",
+    "noOrders": "沒有未結訂單。",
+    "noShipments": "沒有進行中的貨運。"
   },
   "opening": {
     "title": "新增期初庫存",

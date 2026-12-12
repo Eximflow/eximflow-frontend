@@ -165,15 +165,15 @@ test.describe("stock and QC", () => {
     await page.getByRole("option", { name: "On hold", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: /to On hold/ });
     await dialog.getByRole("button", { name: "Change status" }).click();
-    await expect(dialog.getByText("Say why the lot is on hold.")).toBeVisible();
+    await expect(dialog.getByText("Say why the lot is on hold.", { exact: true })).toBeVisible();
     await dialog.getByLabel(/Reason for the hold/).fill("Recount of the drums");
     await dialog.getByRole("button", { name: "Change status" }).click();
-    await expect(page.getByText("QC status is now On hold").first()).toBeVisible();
-    await expect(page.getByText("Recount of the drums").first()).toBeVisible();
+    await expect(page.getByText("QC status is now On hold", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Recount of the drums", { exact: true }).first()).toBeVisible();
     await page.getByRole("combobox", { name: "Change status" }).click();
     await page.getByRole("option", { name: "Available", exact: true }).click();
     await page.getByRole("dialog", { name: /to Available/ }).getByRole("button", { name: "Change status" }).click();
-    await expect(page.getByText("QC status is now Available").first()).toBeVisible();
+    await expect(page.getByText("QC status is now Available", { exact: true }).first()).toBeVisible();
   });
 
   test("certificate of analysis: verdicts per parameter", async ({ page }) => {

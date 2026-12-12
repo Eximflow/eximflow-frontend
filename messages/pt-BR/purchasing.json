@@ -119,12 +119,9 @@
     "received_on_future": "A data de recebimento não pode ser futura.",
     "warehouse_unknown": "Escolha um armazém.",
     "receipt_reversed": "Este recebimento foi estornado.",
-    "lot_no_required": "Informe o número do lote.",
-    "lot_no_taken": "Este número de lote já é usado para o produto.",
     "quantity_positive": "Digite uma quantidade acima de zero.",
-    "lot_not_released": "Este lote ainda não está liberado para uso.",
     "lot_expired": "A validade deste lote já passou.",
-    "insufficient_stock": "Só {free} está livre neste lote.",
+    "insufficient_stock": "Só {available} {unit} está livre neste lote.",
     "lot_allocated": "{reserved} está reservado deste lote. Libere as reservas primeiro.",
     "subject_unknown": "Escolha um pedido de venda ou embarque em aberto.",
     "agency_required": "Informe a empresa de inspeção.",
@@ -432,7 +429,6 @@
     "accepted": "Aceito",
     "rejected": "Rejeitado",
     "rejectionReason": "Motivo da rejeição",
-    "lotNo": "Nº do lote",
     "lotAuto": "Gerado",
     "batchNo": "Nº do lote do fabricante",
     "mfg": "Fabricado em",
@@ -488,7 +484,6 @@
     "warehouse": "Armazém",
     "mfg": "Fabricado",
     "expiry": "Validade",
-    "qc": "QC",
     "receipt": "Recebimento",
     "openLot": "Abrir lote",
     "showLots": "Mostrar lotes",
@@ -539,7 +534,7 @@
     "received": "Recebido",
     "holdReason": "Motivo da retenção",
     "holdReasonRequired": "Diga por que o lote está retido.",
-    "releaseReason": "Motivo (opcional)"
+    "releaseReason": "Motivo"
   },
   "allocate": {
     "title": "Reservar estoque",
@@ -559,7 +554,9 @@
     "done": "{count, plural, one {Reservado de # lote} other {Reservado de # lotes}} para {ref}",
     "line": "Linha",
     "pickLine": "Escolha uma linha",
-    "noLine": "Nenhuma linha deste pedido ou embarque é deste produto."
+    "noLine": "Nenhuma linha deste pedido ou embarque é deste produto.",
+    "noOrders": "Nenhum pedido aberto.",
+    "noShipments": "Nenhum embarque em andamento."
   },
   "opening": {
     "title": "Adicionar estoque inicial",

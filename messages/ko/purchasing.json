@@ -119,12 +119,9 @@
     "received_on_future": "입고일은 미래일 수 없습니다.",
     "warehouse_unknown": "창고를 고르세요.",
     "receipt_reversed": "이 입고는 취소되었습니다.",
-    "lot_no_required": "로트 번호를 입력하세요.",
-    "lot_no_taken": "이 로트 번호는 이미 이 제품에 사용 중입니다.",
     "quantity_positive": "0보다 큰 수량을 입력하세요.",
-    "lot_not_released": "이 로트는 아직 사용하도록 출고되지 않았습니다.",
     "lot_expired": "이 로트는 유효기한이 지났습니다.",
-    "insufficient_stock": "이 로트에서 사용 가능한 수량은 {free}뿐입니다.",
+    "insufficient_stock": "이 로트에서 사용 가능한 수량은 {available} {unit}뿐입니다.",
     "lot_allocated": "이 로트에서 {reserved}이(가) 예약되어 있습니다. 먼저 예약을 해제하세요.",
     "subject_unknown": "열린 수주 또는 선적을 고르세요.",
     "agency_required": "검사 기관의 이름을 입력하세요.",
@@ -432,7 +429,6 @@
     "accepted": "수락됨",
     "rejected": "거절됨",
     "rejectionReason": "거절 사유",
-    "lotNo": "로트 번호",
     "lotAuto": "자동 생성",
     "batchNo": "배치 번호",
     "mfg": "제조일",
@@ -488,7 +484,6 @@
     "warehouse": "창고",
     "mfg": "제조",
     "expiry": "유효기한",
-    "qc": "품질 검사",
     "receipt": "입고 기록",
     "openLot": "로트 열기",
     "showLots": "로트 보기",
@@ -539,7 +534,7 @@
     "received": "입고됨",
     "holdReason": "보류 사유",
     "holdReasonRequired": "로트를 보류하는 사유를 입력하세요.",
-    "releaseReason": "사유(선택)"
+    "releaseReason": "사유"
   },
   "allocate": {
     "title": "재고 예약",
@@ -559,7 +554,9 @@
     "done": "{ref}에 대해 {count, plural, other {#개 로트에서 예약됨}}",
     "line": "줄",
     "pickLine": "줄 고르기",
-    "noLine": "이 주문 또는 선적에는 이 제품의 줄이 없습니다."
+    "noLine": "이 주문 또는 선적에는 이 제품의 줄이 없습니다.",
+    "noOrders": "진행 중인 주문이 없습니다.",
+    "noShipments": "진행 중인 선적이 없습니다."
   },
   "opening": {
     "title": "기초 재고 추가",
