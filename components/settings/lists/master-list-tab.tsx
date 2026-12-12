@@ -2,7 +2,7 @@
 
 // SET-10 Master lists: the workspace's own units, package types and places, beside the standard lists they extend.
 import { useDeferredValue, useMemo, useState } from "react";
-import { codeConflictMessage, masterEntryProblems, matchesEntry, normaliseCode, packageSize, packageVolumeM3, PLACE_KINDS, trimZeros, unitEquation, UNIT_KINDS, type MasterEntry, type MasterEntryInput, type MasterListKind, type PlaceKind, type UnitKind } from "@/lib/api/master-lists";
+import { codeConflictMessage, inUseOf, isCodeTooLongError, masterEntryProblems, packageCodeTooLong, matchesEntry, normaliseCode, packageSize, packageVolumeM3, PLACE_KINDS, trimZeros, unitEquation, UNIT_KINDS, type MasterEntry, type MasterEntryInput, type MasterListKind, type PlaceKind, type UnitKind } from "@/lib/api/master-lists";
 import { useArchiveMasterEntry, useCreateMasterEntry, useMasterList, useRestoreMasterEntry, useUpdateMasterEntry } from "@/lib/api/master-lists/hooks";
 import { matchesQuery, usePackageTypes, usePortSearch, useUnits, type PackageTypeRead, type PortRead, type UnitRead } from "@/lib/api/reference";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
@@ -51,6 +51,7 @@ export function MasterListTab({ kind }: { kind: MasterListKind }) {
       <span className="inline-flex items-center gap-1.5">
         {r.country_code && <Flag country={r.country_code} size={13} />}
         <span className="mono text-[12.5px] text-ink">{r.code}</span>
+        {kind === "package_types" && packageCodeTooLong(r.code) && <span className="text-[11.5px] text-warn-ink">{t("lists.master.tooLong")}</span>}
       </span>
     ),
   };
@@ -161,7 +162,13 @@ export function MasterListTab({ kind }: { kind: MasterListKind }) {
           }
         }}
       >
-        {isApiError(archiveError, "has_dependents") ? (
+        {inUseOf(archiveError) ? (
+          // custom package types and places: records still use it (409 in_use); the server's sentence carries the count.
+          <div className="flex flex-col gap-2">
+            <p className="m-0 text-block-ink">{inUseOf(archiveError)!.detail}</p>
+            <p className="m-0 text-[13px] text-ink-3">{t("lists.master.inUseArchiveHint")}</p>
+          </div>
+        ) : isApiError(archiveError, "has_dependents") ? (
           <div className="flex flex-col gap-2">
             <p className="m-0 text-block-ink">{t("lists.master.inUse")}</p>
             <DependentsList dependents={archiveError.dependents} />
@@ -190,7 +197,7 @@ function EntryDrawer({ kind, editing, onClose }: { kind: MasterListKind; editing
   const standardUnits = units.data ?? [];
 
   const fields: FieldSpec[] = [
-    { name: "code", label: t("lists.master.fields.code"), type: "text", required: true, help: tx(`${k}.codeHelp`), placeholder: tx(`${k}.codePlaceholder`), maxLength: kind === "ports" ? 5 : 6 },
+    { name: "code", label: t("lists.master.fields.code"), type: "text", required: true, help: tx(`${k}.codeHelp`), placeholder: tx(`${k}.codePlaceholder`), maxLength: kind === "ports" ? 5 : kind === "package_types" ? 16 : 6 },
     { name: "name", label: t("lists.master.fields.name"), type: "text", required: true, placeholder: tx(`${k}.namePlaceholder`) },
   ];
   if (kind === "units") {
@@ -288,6 +295,13 @@ function EntryDrawer({ kind, editing, onClose }: { kind: MasterListKind; editing
         } catch (err) {
           const text = codeConflictMessage(err, tx("lists.master.problems.code_standard"));
           if (text) throwIfErrors({ code: text });
+          // custom package types and places
+          if (isCodeTooLongError(err)) throwIfErrors({ code: tx("lists.master.problems.package_code_too_long") });
+          const used = inUseOf(err);
+          if (used) {
+            const fieldText = t("lists.master.inUseField");
+            throwIfErrors({ _banner: t("lists.master.inUseEdit", { count: used.count, code: r?.code ?? "" }), ...Object.fromEntries(used.fields.map((f) => [f, fieldText])) });
+          }
           throw err;
         }
       }}

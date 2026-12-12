@@ -6,6 +6,8 @@ import { Button, Checkbox, ContainerTypePicker, Dialog, IconPlus, IconTrash, Num
 import { isConflictError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
 import { checkPacking, packingCreate, type PackingDraft, type PackingRead, type ProductDetail, type ProductUnitsRead } from "@/lib/api/products";
+import { trimZeros } from "@/lib/api/master-lists";
+import { usePackageTypeOptions } from "@/lib/api/master-lists/package-options";
 import { useCreatePacking, useUpdatePacking } from "@/lib/api/products/hooks";
 import { converterFor, useUnitReference } from "./packing-context";
 import { useApiFieldErrors, DerivedTag, issuesByField, useApiErrorText, useIssueText, useLooseT } from "./shared";
@@ -67,7 +69,9 @@ export function PackingDialog({ product: p, units, packing, isFirst, onClose }: 
   const errorText = useApiErrorText("products");
   const fieldErrorsOf = useApiFieldErrors("products");
   const toast = useToast();
-  const ref = useUnitReference();
+  const ref = useUnitReference([packing?.package_type, packing?.inner_package_type]);
+  // custom package types and places
+  const packageTypes = usePackageTypeOptions(packing?.package_type);
   const create = useCreatePacking(p.id);
   const update = useUpdatePacking(p.id);
   const base = units?.base_unit ?? p.unit;
@@ -157,7 +161,11 @@ export function PackingDialog({ product: p, units, packing, isFirst, onClose }: 
         if (Object.keys(patch).length) await update.mutateAsync({ packingId: packing.id, body: patch, version: packing.version });
         toast(t("packing.saved", { name: body.name }), { tone: "ok" });
       } else {
-        await create.mutateAsync(packingCreate(body));
+        // Left out (not sent as empty) so the backend fills them from the custom package type.
+        const send: Record<string, unknown> = { ...body };
+        if (tareFill) for (const k of ["tare_weight", "gross_weight"]) delete send[k];
+        if (sizeFill) for (const k of ["length", "width", "height", "dimension_unit"]) delete send[k];
+        await create.mutateAsync(packingCreate(send as typeof body));
         toast(t("packing.created", { name: body.name }), { tone: "ok" });
       }
       onClose();
@@ -171,6 +179,14 @@ export function PackingDialog({ product: p, units, packing, isFirst, onClose }: 
       if (!Object.keys(fields).length) setFormError(errorText(err));
     }
   };
+
+  // A new packing with a custom package type: what the person left empty is filled in by the backend on save, from the type.
+  const fact = packing ? null : packageTypes.facts(f.package_type);
+  const tareFill = !!fact?.tare_kg && !f.tare_weight.trim() && !f.gross_weight.trim() && !!f.net_weight.trim() && f.weight_unit === "KGM";
+  const sizeFill = !!fact && !!fact.length_cm && !!fact.width_cm && !!fact.height_cm && !f.length.trim() && !f.width.trim() && !f.height.trim();
+  const fillParts = fact
+    ? [tareFill ? t("packing.fromTypeTare", { value: trimZeros(fact.tare_kg!) }) : null, sizeFill ? t("packing.fromTypeSize", { size: [fact.length_cm, fact.width_cm, fact.height_cm].map((d) => trimZeros(d!)).join(" × ") }) : null].filter(Boolean)
+    : [];
 
   const busy = create.isPending || update.isPending;
 
@@ -256,6 +272,12 @@ export function PackingDialog({ product: p, units, packing, isFirst, onClose }: 
             )}
           </p>
         </fieldset>
+
+        {fact && fillParts.length > 0 && (
+          <p role="status" className="m-0 -mt-2 text-[12.5px] text-ink-3">
+            {t("packing.fromType", { name: fact.name, values: fillParts.join(", ") })}
+          </p>
+        )}
 
         <fieldset className="m-0 flex flex-col gap-3 border-0 p-0">
           <legend className="eyebrow mb-2">{t("packing.loading")}</legend>

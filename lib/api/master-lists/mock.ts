@@ -1,6 +1,6 @@
 import { act, audit, checkIfMatch, checkIncludeArchived, diffOf, hasDependents, invalidField, mockTable, mockUuid, notFound, nowIso, pageOf, problem, requirePermission, respond } from "@/lib/api/setup/mock-kit";
 import type { EntryKind, MasterEntry, MasterEntryInput, MasterEntryPatch, MasterListKind, MasterListsApi, UnitKind } from "./api";
-import { MASTER_USAGE, masterListFixtures } from "./fixtures";
+import { GUARDED_FIELDS, MASTER_IN_USE, MASTER_USAGE, masterListFixtures } from "./fixtures";
 import { PROBLEM_COPY, masterEntryProblems, normaliseCode, type MasterDraft } from "./logic";
 
 export const masterListsTable = mockTable(masterListFixtures, "List entry");
@@ -50,7 +50,8 @@ function normalise(kind: MasterListKind, body: MasterEntryPatch): MasterEntryPat
 function check(kind: MasterListKind, v: MasterDraft, standard: Awaited<ReturnType<typeof standardFor>>, selfId?: string) {
   const e = masterEntryProblems(kind, v, standard);
   const [f] = Object.keys(e) as (keyof MasterEntryInput)[];
-  if (f) throw invalidField(f, PROBLEM_COPY[e[f]!], e[f]);
+  // The server names the too-long package code by its own type.
+  if (f) throw invalidField(f, PROBLEM_COPY[e[f]!], e[f] === "package_code_too_long" ? "package_type_code_too_long" : e[f]);
   const clash = masterListsTable.all().find((r) => r.kind === ENTRY_KIND[kind] && r.code === v.code && r.id !== selfId);
   if (clash) throw problem(409, `${clash.code} is taken by “${clash.name}”${clash.archived_at ? " (archived — restore it instead)" : ""}.`, { code: "code_taken", details: { field: "code" } });
 }
@@ -114,6 +115,15 @@ export const masterListsMock: MasterListsApi = {
       checkIfMatch(row.version, ifMatch);
       if (row.archived_at) throw problem(409, "This entry is archived. Restore it first.", { code: "subject_archived" });
       const patch = normalise(kind, body);
+      // custom package types and places: the guarded fields of an entry that records use (BE #896).
+      const inUse = MASTER_IN_USE[id];
+      if (inUse) {
+        const changed = GUARDED_FIELDS[kind].filter((f) => {
+          const next = (patch as Record<string, unknown>)[f];
+          return next !== undefined && String(next ?? "") !== String((row as Record<string, unknown>)[f] ?? "") && !(f === "factor_to_base" && Number(next) === Number(row.factor_to_base));
+        });
+        if (changed.length) throw problem(409, `${inUse} records use ${row.code}, so its code and conversion can't change. Add a new entry instead.`, { code: "in_use", details: { count: inUse, fields: changed } });
+      }
       if (patch.code && patch.code !== row.code && MASTER_USAGE[id]) throw invalidField("code", "Records use this code. Add a new entry instead of renaming it.", "code_in_use");
       const next: MasterEntry = { ...row, ...asRow(patch), version: row.version + 1, updated_at: nowIso() };
       check(kind, next, standard, id);
@@ -128,6 +138,8 @@ export const masterListsMock: MasterListsApi = {
       requirePermission("settings:manage");
       const row = entryOf(kind, id);
       checkIfMatch(row.version, ifMatch);
+      const inUse = MASTER_IN_USE[id];
+      if (inUse) throw problem(409, `${inUse} open records use ${row.code}. Finish or change them first, then archive it.`, { code: "in_use", details: { count: inUse } });
       const use = MASTER_USAGE[id];
       if (use) throw hasDependents(`${use.refs.length} records use ${row.code}.`, [{ subject_type: use.subject_type, label: use.label, count: use.refs.length, refs: use.refs }]);
       masterListsTable.put({ ...row, archived_at: nowIso(), version: row.version + 1 });
