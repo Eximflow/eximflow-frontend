@@ -161,7 +161,7 @@ describe("ac3_vendor_bills", () => {
     expect(bills.length).toBe(1);
     expect(bills[0].textContent).toMatch(/KS-0462/);
     const link = within(bills[0]).getAllByRole("link")[0];
-    expect(link.getAttribute("href")).toMatch(/^\/payments\/costs\?segment=supplier&id=/);
+    expect(link.getAttribute("href")).toMatch(/^\/payments\/costs\?segment=shipment&id=/);
   });
 
   it("links a service bill of the job worker and opens its record", async () => {
@@ -173,7 +173,7 @@ describe("ac3_vendor_bills", () => {
     fireEvent.click(within(dialog).getByRole("button", { name: "Link a bill" }));
     const bill = await screen.findByTestId("jw-bill");
     expect(bill.textContent).toMatch(/CW-2307/);
-    expect(within(bill).getAllByRole("link")[0].getAttribute("href")).toMatch(/^\/payments\/costs\?segment=supplier&id=vb_mock_5$/);
+    expect(within(bill).getAllByRole("link")[0].getAttribute("href")).toMatch(/^\/payments\/costs\?segment=shipment&id=vb_mock_5$/);
     expect((await jobWorkApi.get(issued)).vendor_bill_ids).toEqual(["vb_mock_5"]);
   });
 
