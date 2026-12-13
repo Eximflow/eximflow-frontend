@@ -37,14 +37,20 @@ function checkDigit(first10: string): number {
     letter[c] = n;
   }
   const sum = [...first10].reduce((s, ch, i) => s + (/[A-Z]/.test(ch) ? letter[ch] : Number(ch)) * 2 ** i, 0);
-  return (sum % 11) % 10;
+  return sum % 11;
 }
 
 /** A valid container number that no earlier run used: `<owner>U` + six digits from the clock + the check digit. */
 function containerNumber(owner3: string, offset: number): string {
-  const serial = String((Date.now() + offset) % 1_000_000).padStart(6, "0");
-  const first10 = `${owner3}U${serial}`;
-  return `${first10}${checkDigit(first10)}`;
+  // Remainder 10 produces the ISO warning, not the clean success state under test.
+  const start = Date.now() + offset;
+  for (let i = 0; i < 10; i++) {
+    const serial = String((start + i) % 1_000_000).padStart(6, "0");
+    const first10 = `${owner3}U${serial}`;
+    const digit = checkDigit(first10);
+    if (digit !== 10) return `${first10}${digit}`;
+  }
+  throw new Error("Could not generate a clean container serial");
 }
 
 /** NumberInput shows grouped digits until focused: select what's there, then type. */
@@ -70,10 +76,15 @@ const detail = () => ops().get("/shipments/{shipment_id}", { path: { shipment_id
 
 test.beforeAll(async () => {
   restoreAi = await aiOff("meridian");
-  // A fresh confirmed sales order for Al Noor: two seeded products, FOB, payment method set (both are needed to ship it).
-  const customers = await owner().get("/parties", { query: { q: "Al Noor" } });
-  const customer = ("items" in customers ? customers.items : []).find((p) => (p.display_name || p.legal_name) === "Al Noor Foodstuff");
-  if (!customer) throw new Error("The demo seed has no Al Noor Foodstuff party");
+  const confirmed = await arrangeOrder("Savannah Auto Parts");
+  if (confirmed.status !== 200 || confirmed.body.status !== "confirmed") throw new Error(`The arranged order did not confirm: ${confirmed.status} ${JSON.stringify(confirmed.body)}`);
+  arranged = { order: { id: confirmed.body.id, ref: confirmed.body.ref }, lines: ["Combed cotton yarn Ne 30/1", "Cumin seeds Singapore quality 99%"] };
+});
+
+async function arrangeOrder(buyer: string) {
+  const customers = await owner().get("/parties", { query: { q: buyer } });
+  const customer = ("items" in customers ? customers.items : []).find((p) => (p.display_name || p.legal_name) === buyer);
+  if (!customer) throw new Error(`Missing seeded buyer: ${buyer}`);
   const product = async (q: string) => {
     const found = await owner().get("/products", { query: { q } });
     const row = ("items" in found ? found.items : []).find((p) => p.sku === q);
@@ -99,10 +110,8 @@ test.beforeAll(async () => {
       ],
     },
   });
-  const confirmed = await owner().raw<{ id: string; ref: string; status: string }>("POST", `/orders/sales-orders/${created.id}/transitions`, { body: { to: "confirmed" } });
-  if (confirmed.status !== 200 || confirmed.body.status !== "confirmed") throw new Error(`The arranged order did not confirm: ${confirmed.status} ${JSON.stringify(confirmed.body)}`);
-  arranged = { order: { id: created.id, ref: created.ref }, lines: ["Combed cotton yarn Ne 30/1", "Cumin seeds Singapore quality 99%"] };
-});
+  return owner().raw<{ id: string; ref: string; status: string; credit_hold?: { status: string } }>("POST", `/orders/sales-orders/${created.id}/transitions`, { body: { to: "confirmed" } });
+}
 
 test.afterAll(async () => {
   await restoreAi?.();
@@ -339,4 +348,10 @@ test("AC6 · recording gate-in, loaded and departed moves the ops track; the API
   await expect(lanes).toContainText(d.tracks.ops.label);
   const changes = await ops().get("/shipments/{shipment_id}/track-changes", { path: { shipment_id: ship.id }, query: { track: ["ops"] } });
   expect(changes.items.map((c) => c.to_state)).toEqual(expect.arrayContaining(["booked", "gated_in"]));
+});
+
+test("the over-limit Al Noor order stays in draft pending credit approval", async () => {
+  const held = await arrangeOrder("Al Noor Foodstuff");
+  expect(held.status).toBe(202);
+  expect(held.body).toMatchObject({ status: "draft", credit_hold: { status: "pending" } });
 });
