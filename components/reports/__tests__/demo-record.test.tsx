@@ -28,9 +28,14 @@ for (const report of ["order-book", "incentives", "export-register", "shipment-r
     expect(first.rows).toHaveLength(first.total_count);
     const records = new Map(second.rows.map((row) => [row.id, cellLabel(row.cells[key])]));
     for (const row of first.rows) expect(records.get(row.id)).toBe(cellLabel(row.cells[key]));
-    const row = first.rows[0];
-    render(<Providers><DemoRecord report={report} id={row.id.split(":")[0]}>fallback</DemoRecord></Providers>);
-    expect(await screen.findByRole("heading", { name: cellLabel(row.cells[key]) })).toBeVisible();
+    const ids = new Map(first.rows.map((row) => [row.id.split(":")[0], cellLabel(row.cells[key])]));
+    const expected = { "order-book": 13, "export-register": 35, incentives: 47, "shipment-register": 36, lc: 7, licences: 5 };
+    expect(ids.size).toBe(expected[report]);
+    for (const [id, ref] of ids) {
+      const view = render(<Providers><DemoRecord report={report} id={id}>fallback</DemoRecord></Providers>);
+      expect(await screen.findByRole("heading", { name: ref })).toBeVisible();
+      view.unmount();
+    }
   });
 }
 
