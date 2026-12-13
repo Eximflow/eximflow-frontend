@@ -22,6 +22,7 @@ import {
   useApprovePackUpdate,
   usePackProposal,
   usePackProposals,
+  useRegSources,
 } from "@/lib/api/regulatory-watch";
 
 async function failure(p: Promise<unknown>): Promise<ApiError> {
@@ -32,6 +33,22 @@ async function failure(p: Promise<unknown>): Promise<ApiError> {
   }
   throw new Error("expected the call to fail");
 }
+
+it("keeps both watch tabs idle while paused, then retains prior data across a pause", async () => {
+  const { result, rerender } = renderHook((enabled: boolean) => ({
+    proposals: usePackProposals({}, enabled),
+    sources: useRegSources(null, enabled),
+  }), { wrapper: makeWrapper(), initialProps: false });
+  expect(result.current.proposals.query.fetchStatus).toBe("idle");
+  expect(result.current.sources.fetchStatus).toBe("idle");
+  rerender(true);
+  await waitFor(() => expect(result.current.sources.data?.length).toBeGreaterThan(0));
+  await waitFor(() => expect(result.current.proposals.items.length).toBeGreaterThan(0));
+  const prior = result.current;
+  rerender(false);
+  expect(result.current.sources.data).toEqual(prior.sources.data);
+  expect(result.current.proposals.items).toEqual(prior.proposals.items);
+});
 
 function makeWrapper() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });

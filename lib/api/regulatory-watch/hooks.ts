@@ -19,19 +19,19 @@ export const regWatchKeys = {
 
 registerStreamInvalidation("pack_update.", () => [regWatchKeys.all, ["country-packs"]]);
 
-export function usePackProposals(q: ProposalQuery = {}) {
-  const list = useCursorList<PackChangeProposal, ProposalPage>({ queryKey: regWatchKeys.list(q), fetchPage: (cursor) => regulatoryWatchApi.list({ ...q, cursor, limit: q.limit ?? 30 }) });
+export function usePackProposals(q: ProposalQuery = {}, enabled = true) {
+  const list = useCursorList<PackChangeProposal, ProposalPage>({ enabled, queryKey: regWatchKeys.list(q), fetchPage: (cursor) => regulatoryWatchApi.list({ ...q, cursor, limit: q.limit ?? 30 }) });
   return { ...list, counts: list.first?.counts ?? null };
 }
 
-export function usePackProposal(id: string | null) {
-  const q = useQuery({ queryKey: regWatchKeys.detail(id ?? ""), queryFn: () => regulatoryWatchApi.get(id!), enabled: !!id });
+export function usePackProposal(id: string | null, cached?: PackChangeProposal) {
+  const q = useQuery({ queryKey: regWatchKeys.detail(id ?? ""), queryFn: () => regulatoryWatchApi.get(id!), enabled: !!id && !cached, placeholderData: cached });
   const diff = useMemo(() => (q.data ? diffValue(q.data) : null), [q.data]);
   return { ...q, diff };
 }
 
-export function useRegSources(pack?: string | null) {
-  return useQuery({ queryKey: regWatchKeys.sources(pack), queryFn: () => regulatoryWatchApi.sources(pack) });
+export function useRegSources(pack?: string | null, enabled = true) {
+  return useQuery({ enabled, queryKey: regWatchKeys.sources(pack), queryFn: () => regulatoryWatchApi.sources(pack) });
 }
 
 function useDecision<V>(id: string, run: (v: V, current: PackChangeProposal | undefined) => Promise<PackChangeProposal>, optimistic: (p: PackChangeProposal, v: V) => PackChangeProposal) {

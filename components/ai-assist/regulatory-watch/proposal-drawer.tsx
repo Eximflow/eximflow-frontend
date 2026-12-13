@@ -15,6 +15,7 @@ import {
   statusAfterApproval,
   statusTone,
   useApprovePackUpdate,
+  type PackChangeProposal,
   usePackProposal,
   useRejectPackUpdate,
 } from "@/lib/api/regulatory-watch";
@@ -28,12 +29,12 @@ import { DrawerSection, Facts, StaleDialog, isStale } from "../shared";
 import { DiffFull, formatPackValue } from "./value";
 
 /** AIA-03 drawer: one proposed pack change, its sources and second reading, and the decision. */
-export function ProposalDrawer({ id, onClose, onOpen }: { id: string | null; onClose: () => void; onOpen: (id: string) => void }) {
+export function ProposalDrawer({ id, cached, onClose, onOpen }: { cached?: PackChangeProposal; id: string | null; onClose: () => void; onOpen: (id: string) => void }) {
   const t = useT("purser");
   const toast = useToast();
   const errorText = useErrorText();
   const canManage = usePermission("settings:manage");
-  const q = usePackProposal(id);
+  const q = usePackProposal(id, cached);
   const approve = useApprovePackUpdate(id ?? "");
   const reject = useRejectPackUpdate(id ?? "");
   const [note, setNote] = useState("");
