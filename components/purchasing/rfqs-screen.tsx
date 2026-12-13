@@ -9,6 +9,8 @@ import { DataTable, DateText, ListPage, StatusText, useListState, type FilterFie
 import { Button, ButtonLink, Callout, Checkbox, CurrencyPicker, DateInput, Dialog, Drawer, Flag, MultiSelect, NumberInput, Pill, Select, TextInput, Textarea, useToast, unitLabel } from "@/components/ui";
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePurchaseOrder } from "@/lib/api/purchasing/hooks";
+import { useQueries } from "@tanstack/react-query";
+import { partiesApi, partiesKeys } from "@/lib/api/parties";
 import { useT } from "@/lib/i18n";
 import { getApiMode } from "@/lib/api/core/config";
 import { useParties } from "@/lib/api/parties/hooks";
@@ -19,10 +21,16 @@ import { useApiErrorText, useApiFieldErrors, useIssueText, useLooseT, usePermSet
 import { Amount } from "./common";
 import type { Tone } from "@/lib/api/core/types";
 
-export function useRfqSuppliers(enabled = true) {
+export function useRfqSuppliers(enabled = true, q = "", ids: string[] = []) {
   const demo = getApiMode() === "mock";
-  const directory = useParties({ role: "supplier" }, { limit: 200, enabled: enabled && !demo });
-  return demo ? SUPPLIERS : directory.items
+  const directory = useParties({ role: "supplier", q: q.trim() || undefined }, { limit: 100, enabled: enabled && !demo && !ids.length });
+  // A saved RFQ can reference suppliers outside the first page of the directory.
+  const invited = useQueries({ queries: !enabled || demo ? [] : ids.map((id) => ({
+    queryKey: partiesKeys.detail(id), queryFn: ({ signal }: { signal: AbortSignal }) => partiesApi.get(id, { signal }),
+  })) });
+  if (demo) return SUPPLIERS;
+  if (ids.length) return invited.flatMap(({ data }) => data ? [{ id: data.id, name: data.display_name || data.legal_name, country: data.country }] : []);
+  return directory.items
     .filter((p) => p.is_active && p.roles.includes("supplier"))
     .map((p) => ({ id: p.id, name: p.display_name || p.legal_name, country: p.country }));
 }
@@ -107,7 +115,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
   const [notice, setNotice] = useState<string | null>(null);
   const ranked = rankQuotes(rfq.quotes);
   const best = bestQuoteIds(rfq.quotes);
-  const directory = useRfqSuppliers(rfq.suppliers_visible);
+  const directory = useRfqSuppliers(rfq.suppliers_visible, "", rfq.supplier_ids);
   const waiting = rfq.supplier_ids.filter((s) => !rfq.quotes.some((q) => q.supplier_id === s));
   const terminal = rfq.status === "closed" || rfq.status === "cancelled";
   const locked = terminal || rfq.status === "awarded";
@@ -329,7 +337,7 @@ function QuoteDialog({ rfq, onClose }: { rfq: Rfq; onClose: () => void }) {
   const fieldErrors = useApiFieldErrors("purchasing");
   const [serverFields, setServerFields] = useState<Record<string, string>>({});
   const add = useAddRfqQuote(rfq.id);
-  const directory = useRfqSuppliers(rfq.suppliers_visible);
+  const directory = useRfqSuppliers(rfq.suppliers_visible, "", rfq.supplier_ids);
   const [f, setF] = useState({ supplier_id: rfq.supplier_ids.find((s) => !rfq.quotes.some((q) => q.supplier_id === s)) ?? "", unit_price: "", currency: "USD", lead: "", valid_until: "", incoterm: "", notes: "" });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -397,7 +405,10 @@ function NewRfqDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
   const [product, setProduct] = useState("");
   const [qty, setQty] = useState("");
   const [needed, setNeeded] = useState("");
-  const directory = useRfqSuppliers();
+  const [query, setQuery] = useState("");
+  const directory = useRfqSuppliers(true, query);
+  const options = directory.map((s) => ({ value: s.id, label: s.name, hint: s.country }));
+  const [selected, setSelected] = useState<typeof options>([]);
   const [suppliers, setSuppliers] = useState<string[]>([]);
   const [sendNow, setSendNow] = useState(true);
   const [submitted, setSubmitted] = useState(false);
@@ -441,7 +452,10 @@ function NewRfqDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
         <Select label={t("rfq.product")} required value={product} onChange={setProduct} options={products.items.map((p) => ({ value: p.id, label: `${p.sku} · ${p.name}` }))} error={submitted && !product ? t("rfq.productRequired") : undefined} className="sm:col-span-2" />
         <NumberInput label={t("rfq.quantity")} required value={qty} onChange={setQty} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} error={submitted && !qty ? t("rfq.quantityRequired") : undefined} />
         <DateInput label={t("rfq.neededBy")} value={needed} onChange={(v) => setNeeded(v ?? "")} optional />
-        <MultiSelect label={t("rfq.suppliers")} required value={suppliers} onChange={setSuppliers} options={directory.map((s) => ({ value: s.id, label: s.name, hint: s.country }))} error={submitted && !suppliers.length ? t("rfq.suppliersRequired") : undefined} className="sm:col-span-2" />
+        <MultiSelect label={t("rfq.suppliers")} required value={suppliers} onQueryChange={setQuery} serverFiltered={getApiMode() === "http"} selectedOptions={selected} onChange={(ids) => {
+          setSuppliers(ids);
+          setSelected((prior) => [...prior.filter((p) => ids.includes(p.value)), ...options.filter((o) => ids.includes(o.value) && !prior.some((p) => p.value === o.value))]);
+        }} options={options} error={submitted && !suppliers.length ? t("rfq.suppliersRequired") : undefined} className="sm:col-span-2" />
         <Checkbox checked={sendNow} onChange={setSendNow} label={t("rfq.sendNow")} description={t("rfq.sendNowHint")} className="sm:col-span-2" />
         {error && (
           <p role="alert" className="col-span-full m-0 text-[13px] text-block-ink">

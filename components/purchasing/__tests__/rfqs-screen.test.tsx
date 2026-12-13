@@ -64,11 +64,11 @@ describe("ac2_send_flows", () => {
     setApiMode("http");
     try {
       const client = makeQueryClient();
-      const { result } = renderHook(() => useRfqSuppliers(), {
+      const { result } = renderHook(() => useRfqSuppliers(true, "Test supplier"), {
         wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>,
       });
       await waitFor(() => expect(result.current.map((s) => s.name)).toEqual(["Test supplier one", "Test supplier two"]));
-      expect(list).toHaveBeenCalledWith({ role: "supplier" }, expect.anything());
+      expect(list).toHaveBeenCalledWith({ role: "supplier", q: "Test supplier" }, expect.anything());
     } finally {
       list.mockRestore();
     }
