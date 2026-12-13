@@ -61,6 +61,7 @@ export function TasksScreen() {
   const canArchived = usePermission("records:archived");
 
   const scope = (SCOPES as string[]).includes(params.get("scope") ?? "") ? (params.get("scope") as TaskScope) : "mine";
+  const completedScope = params.get("completed") === "mine" ? "mine" : "team";
   const openId = params.get("task") ?? params.get("id");
   const focus = (params.get("focus") as TaskDrawerFocus) ?? null;
   const creating = params.get("new") === "1";
@@ -106,18 +107,18 @@ export function TasksScreen() {
 
   // The server query for the tab; the board also shows done work (recently completed) so cards can move there.
   const query = useMemo(() => {
-    const q = { ...taskQuery(scope, new Date(minute * 60_000).toISOString()) };
+    const q = { ...taskQuery(scope, new Date(minute * 60_000).toISOString(), completedScope) };
     if (view === "board" && scope !== "done") delete q.open;
     if (list.archived && canArchived) q.include_archived = true;
     return q;
-  }, [scope, minute, view, list.archived, canArchived]);
+  }, [scope, minute, view, list.archived, canArchived, completedScope]);
   const tasks = useTasks(query);
   const rows = useMemo(() => {
     let r = list.apply(tasks.items, { search: (x) => `${x.title} ${x.subject?.label ?? ""} ${x.detail ?? ""}` });
     // The board shows open work and what was finished in the last two weeks.
-    if (view === "board") r = r.filter((x) => !isClosed(x.status) || (x.status === "done" && (!x.completed_at || now - Date.parse(x.completed_at) < 14 * 86_400_000)));
+    if (view === "board" && scope !== "done") r = r.filter((x) => !isClosed(x.status) || (x.status === "done" && (!x.completed_at || now - Date.parse(x.completed_at) < 14 * 86_400_000)));
     return r;
-  }, [tasks.items, list, view, now]);
+  }, [tasks.items, list, view, now, scope]);
 
   const groups = useMemo(() => {
     if (list.group === "record") return groupByRecord(rows).map((g) => ({ key: g.key, label: g.tasks[0]?.subject?.label ?? t("groups.noRecord"), tasks: g.tasks }));
@@ -241,6 +242,7 @@ export function TasksScreen() {
   /* ---------------------------------------------------------------- render */
   const counts = useScopeCounts(meId, minute);
   const scopeTabs = (
+    <div className="flex flex-wrap gap-2">
     <Segmented
       label={t("scopes.label")}
       value={scope}
@@ -256,6 +258,16 @@ export function TasksScreen() {
       }))}
       className="mt-1 max-w-none flex-nowrap whitespace-nowrap"
     />
+    {scope === "done" && (
+      <Segmented
+        label={t("scopes.done")}
+        value={completedScope}
+        onChange={(s) => setParams({ completed: s === "mine" ? "mine" : null })}
+        items={[{ key: "team", label: t("scopes.team") }, { key: "mine", label: t("scopes.mine") }]}
+        className="mt-1"
+      />
+    )}
+    </div>
   );
   const emptyCopy = list.isFiltered ? null : { title: t(`empty.${scope}.title`), body: t(`empty.${scope}.body`) };
 
