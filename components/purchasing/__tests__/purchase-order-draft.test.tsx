@@ -91,8 +91,10 @@ describe("purchase order draft", () => {
       render(<NewPurchaseOrderScreen />, { wrapper: Providers });
       await waitFor(() => expect(list).toHaveBeenCalled());
       await userEvent.click(await screen.findByRole("combobox", { name: /For sales order/ }));
-      expect(await screen.findByRole("option", { name: "Not linked" })).toBeTruthy();
-      expect(screen.getAllByRole("option")).toHaveLength(1);
+      expect(screen.getByPlaceholderText("Not linked")).toBeTruthy();
+      expect(screen.queryAllByRole("option")).toHaveLength(0);
+      await userEvent.type(screen.getByRole("combobox", { name: /For sales order/ }), "SO-99");
+      await waitFor(() => expect(list).toHaveBeenCalledWith(expect.objectContaining({ q: "SO-99" })));
     } finally {
       list.mockRestore();
     }

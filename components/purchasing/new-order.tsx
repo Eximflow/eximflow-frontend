@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AiMark, FormDraftButton } from "@/components/ai";
 import { GridEditor } from "@/components/patterns";
-import { Button, CurrencyPicker, DateInput, IncotermPicker, NumberInput, PartyPicker, Select, TextInput, Textarea, useToast } from "@/components/ui";
+import { Button, CurrencyPicker, DateInput, IncotermPicker, NumberInput, PartyPicker, Combobox, TextInput, Textarea, useToast } from "@/components/ui";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useUnsavedWork } from "@/components/shell/system-banners";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -51,7 +51,9 @@ export function NewPurchaseOrderScreen() {
   const today = useToday();
   const { perms, ready } = usePermSet();
   const create = useCreatePurchaseOrder();
-  const orders = useSalesOrders({ status: ["draft", "pi_issued", "confirmed", "partially_shipped"], limit: 100 });
+  const [orderQuery, setOrderQuery] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState<{ value: string; label: string }>();
+  const orders = useSalesOrders({ q: orderQuery || undefined, status: ["draft", "pi_issued", "confirmed", "partially_shipped"], limit: 100 });
   const blankHeader = (): Header => ({ supplier_id: "", currency: "INR", incoterm: "", incoterm_place: "", payment_terms: "", order_date: today, cargo_ready_date: "", sales_order_id: params.get("sales_order") ?? "", freight_amount: "", insurance_amount: "", insurance_rate_pct: "", insurance_cover_pct: "110", discount_pct: "", notes: "" });
   const [h, setH] = useState<Header>(blankHeader);
   const [rows, setRows] = useState<PoRow[]>(() => [blankPoRow(), blankPoRow()]);
@@ -233,7 +235,10 @@ export function NewPurchaseOrderScreen() {
             <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5">
               <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={(v) => set("supplier_id", v)} error={errs.supplier_id} className="sm:col-span-2" />
               <CurrencyPicker label={t("terms.currency")} required value={h.currency} onChange={(v) => set("currency", v || "INR")} />
-              <Select label={t("create.salesOrder")} value={h.sales_order_id} onChange={(v) => set("sales_order_id", v)} options={[{ value: "", label: t("create.noSalesOrder") }, ...orders.items.map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))]} />
+              <Combobox label={t("create.salesOrder")} value={h.sales_order_id} placeholder={t("create.noSalesOrder")} selectedOption={selectedOrder} onQueryChange={setOrderQuery} serverFiltered loading={orders.query.isFetching} onChange={(v, option) => {
+                set("sales_order_id", v);
+                setSelectedOrder(option);
+              }} options={orders.items.map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))} />
               <DateInput label={t("record.orderDate")} value={h.order_date} onChange={(v) => set("order_date", v ?? today)} />
               <DateInput label={t("terms.cargoReady")} value={h.cargo_ready_date} onChange={(v) => set("cargo_ready_date", v ?? "")} />
               <TextInput label={t("terms.paymentTerms")} value={h.payment_terms} onChange={(v) => set("payment_terms", v)} placeholder={t("create.paymentPlaceholder")} className="sm:col-span-2" />
