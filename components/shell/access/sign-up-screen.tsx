@@ -165,11 +165,11 @@ export function SignUpScreen() {
 
   return (
     <AuthFrame>
-      <AuthHeading
+      {(!isClerk || step !== 1) && <AuthHeading
         eyebrow={adding ? undefined : t("access.signUp.step", { step, total: 2 })}
         title={step === 1 ? t("access.signUp.title") : adding ? t("access.signUp.addTitle") : t("access.signUp.companyTitle")}
         sub={step === 1 ? t("access.signUp.sub") : t("access.signUp.companySub")}
-      />
+      />}
       {isClerk && <ClerkOrgBridge onReady={onReady} />}
       {isClerk && auth.status === "loading" ? (
         <div aria-busy="true" className="h-48 animate-pulse rounded-panel bg-hover" />
@@ -288,7 +288,7 @@ export function SignUpScreen() {
           </form>
         </AuthCard>
       )}
-      {!adding && (
+      {!adding && !isClerk && (
         <p className="mt-6 text-center text-[13px] text-ink-3">
           {t("access.signUp.have")}{" "}
           <Link href="/sign-in" className="font-medium">

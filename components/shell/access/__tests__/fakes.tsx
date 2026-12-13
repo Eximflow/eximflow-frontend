@@ -70,7 +70,7 @@ type WidgetProps = { forceRedirectUrl?: string; routing?: string; appearance?: u
 export const clerkModule = {
   ClerkProvider: vi.fn(({ children }: { children: ReactNode }) => <>{children}</>),
   SignIn: vi.fn((p: WidgetProps) => <div data-testid="clerk-sign-in" data-redirect={p.forceRedirectUrl} />),
-  SignUp: vi.fn((p: WidgetProps) => <div data-testid="clerk-sign-up" data-redirect={p.forceRedirectUrl} />),
+  SignUp: vi.fn((p: WidgetProps) => <div data-testid="clerk-sign-up" data-redirect={p.forceRedirectUrl}><h1>Create your account</h1><a href="/sign-in">Sign in</a></div>),
   useAuth: () => ({ isLoaded: clerk.isLoaded, isSignedIn: clerk.isSignedIn, orgId: clerk.orgId }),
   useClerk: () => clerkObject,
   useOrganizationList: () => ({ userMemberships: memberships }),
