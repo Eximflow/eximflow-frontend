@@ -81,6 +81,7 @@
     "assignee": "Người phụ trách",
     "due": "Đến hạn",
     "remind": "Nhắc tôi",
+    "lateReminder": "Lời nhắc sau hạn chót. Giữ lại để theo dõi.",
     "remindDone": "Công việc đã xong sẽ không gửi nhắc nhở.",
     "detail": "Chi tiết",
     "detailPlaceholder": "Cần làm gì, liên kết, hỏi ai",

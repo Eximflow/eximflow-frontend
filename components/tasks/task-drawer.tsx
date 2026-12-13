@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { afterDeadline } from "./reminder";
 import { useT } from "@/lib/i18n";
 import { formatDateTime } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
@@ -281,7 +282,7 @@ function TaskBody({ task, focus, onClose }: { task: Task; focus: TaskDrawerFocus
           <div ref={dueRef}>
             <DateTimeInput label={t("fields.due")} value={task.due_at} timeZone={tz} disabled={readOnly} onChange={(v) => void save({ due_at: v })} />
           </div>
-          <DateTimeInput label={t("fields.remind")} value={task.remind_at} timeZone={tz} disabled={readOnly || task.status === "done"} error={remindError ?? undefined} hint={task.status === "done" ? t("fields.remindDone") : undefined} onChange={(v) => void save({ remind_at: v })} />
+          <DateTimeInput label={t("fields.remind")} value={task.remind_at} timeZone={tz} disabled={readOnly || task.status === "done"} error={remindError ?? undefined} hint={task.status === "done" ? t("fields.remindDone") : afterDeadline(task.due_at, task.remind_at) ? t("fields.lateReminder") : undefined} onChange={(v) => void save({ remind_at: v })} />
         </div>
 
         <Textarea
@@ -499,7 +500,7 @@ export function CreateTaskDrawer({ open, onClose, prefill, onCreated }: { open: 
           <Select label={t("fields.assignee")} value={assignee} onChange={setAssignee} options={[{ value: "", label: t("row.unassigned") }, ...(people.data ?? []).filter((p) => p.canTrade).map((p) => ({ value: p.id, label: p.name }))]} error={errors.assignee_user_id} />
           <Select label={t("fields.priority")} value={priority} onChange={(v) => setPriority(v as TaskPriority)} options={PRIORITIES.map((p) => ({ value: p, label: t(`priority.${p}`) }))} />
           <DateTimeInput label={t("fields.due")} value={due} onChange={setDue} timeZone={tz} error={errors.due_at} />
-          <DateTimeInput label={t("fields.remind")} value={remind} onChange={setRemind} timeZone={tz} error={errors.remind_at} />
+          <DateTimeInput label={t("fields.remind")} value={remind} onChange={setRemind} timeZone={tz} error={errors.remind_at} hint={afterDeadline(due, remind) ? t("fields.lateReminder") : undefined} />
         </div>
         <Textarea label={t("fields.detail")} value={detail} onChange={setDetail} rows={3} optional placeholder={t("fields.detailPlaceholder")} />
         <Textarea label={t("checklist.title")} value={checklist} onChange={setChecklist} rows={3} optional hint={t("create.checklistHint")} error={errors.checklist} />

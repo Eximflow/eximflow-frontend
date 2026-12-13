@@ -81,6 +81,7 @@
     "assignee": "Responsable",
     "due": "Échéance",
     "remind": "Me rappeler",
+    "lateReminder": "Ce rappel est après l’échéance. Conservez-le pour le suivi.",
     "remindDone": "Les tâches terminées n’envoient pas de rappels.",
     "detail": "Détails",
     "detailPlaceholder": "Ce qu’il faut faire, liens, qui contacter",

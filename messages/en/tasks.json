@@ -81,6 +81,7 @@
     "assignee": "Assignee",
     "due": "Due",
     "remind": "Remind me",
+    "lateReminder": "This reminder is after the deadline. Keep it for a follow-up or choose an earlier time.",
     "remindDone": "Done tasks don't send reminders.",
     "detail": "Details",
     "detailPlaceholder": "What needs doing, links, who to ask",
