@@ -84,3 +84,8 @@ describe("Draft with AI for declarations (mock fixture)", () => {
     expect(draft.fields.find((f) => f.path === "exchange_rate")?.value).toBe("1");
   });
 });
+
+it("resolves the selected shipment to the same country as the direct declaration route", async () => {
+  const [selected] = await searchShipments("EXP-0412");
+  expect(await getShipment(selected.id)).toMatchObject({ id: selected.id, originCountry: "IN", direction: "export" });
+});
