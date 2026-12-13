@@ -15,7 +15,7 @@ export const STEPS: readonly { key: StepKey; id: string; label: string; backend:
 ];
 
 export const CHECKLIST: readonly { key: ChecklistKey; label: string; href: string }[] = [
-  { key: "first_quote", label: "Send your first quotation", href: "/quotations/new" },
+  { key: "first_quote", label: "Send your first quotation", href: "/sales/quotations?new=1" },
   { key: "first_shipment", label: "Open your first shipment", href: "/shipments/new" },
   { key: "first_document", label: "Generate your first document", href: "/documents" },
   { key: "invite_team", label: "Invite your team", href: "/settings/users" },
