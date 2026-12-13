@@ -93,7 +93,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
             const status = compareExact(o.shipped[li], "0") > 0 ? "part_shipped" : "confirmed";
             return {
               id: `${o.id}:${li}`,
-              href: `/sales-orders/${o.id}`,
+              href: `/sales/orders/${o.id}`,
               tone: delay > 14 ? "block" : delay > 0 ? "warn" : null,
               cells: {
                 order: o.number,
