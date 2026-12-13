@@ -454,11 +454,7 @@ async function arrangeProceeds() {
   claimId = claim.id;
 }
 
-// BUG, FE #334 (found by this test, gate run 48451712869): "Map remittance" answers 428 "Send the If-Match header from your last
-// read." The backend's POST /irms/{id}/allocations requires If-Match (parse_if_match), but paymentsHttp/proceedsHttp
-// allocateRemittance (lib/api/proceeds/http.ts) and useAllocateRemittance (lib/api/proceeds/hooks.ts) never send the
-// remittance's ETag. The same goes for undoRemittanceAllocation. The next test maps it through the API instead.
-test.fixme("AC4 · the remittance maps to the two invoices", async ({ page }) => {
+test("AC4 · map the remittance once, record proceeds and update the money track", async ({ page }) => {
   await arrangeProceeds();
   await signIn(page, { workspace: "meridian", person: "finance" });
   // Map the remittance: 995.50 to invoice A, the rest (484.50) to invoice B.
@@ -484,19 +480,10 @@ test.fixme("AC4 · the remittance maps to the two invoices", async ({ page }) =>
   const share = new Map(mapped.allocations.map((a) => [a.invoice_id, a.amount]));
   expect(share.get(invoiceA.id)).toBe("995.5000");
   expect(share.get(invoiceB.id)).toBe("484.5000");
-});
 
-test("AC4 · the proof of proceeds and the incentive credit update the money track", async ({ page }) => {
-  await arrangeProceeds();
+  expect(mapped.allocations).toHaveLength(2);
   const f = finance();
-  // Arranged through the API, always: the screen's mapping is the fixme test above (FE #334, the app sends no If-Match).
-  const current = (await call<Remittance & { version: number }>(f, "GET", `/irms/${irmId}`)).body;
-  await call(f, "POST", `/irms/${irmId}/allocations`, {
-    ifMatch: etagOf(current.version),
-    body: { lines: [{ invoice_id: invoiceA.id, amount: "995.50" }, { invoice_id: invoiceB.id, amount: "484.50" }] },
-  });
   const claim = { id: claimId };
-  await signIn(page, { workspace: "meridian", person: "finance" });
 
   // 1. Proof of proceeds: the bank advice for invoice A through the UI, the rest of the steps arranged.
   const records = (await call<{ items: Realisation[] }>(f, "GET", "/realisations", { query: { shipment_id: shipment.id } })).body.items;
