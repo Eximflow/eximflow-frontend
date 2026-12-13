@@ -204,7 +204,12 @@ describe("allocation (SHP-10)", () => {
   it("load and utilisation against the typical maximum", () => {
     const load = containerLoad(box(), [content({ gross_weight: "28500" })]);
     expect(load.overweight).toBe(true);
-    expect(load.payloadRatio).toBeGreaterThan(1);
+    const cargo = [content({ gross_weight: "10200" })];
+    const full = containerLoad(box({ tare_weight: "2250" }), cargo);
+    expect(full).toMatchObject({ loadedKg: "12450.0000", maxGrossKg: "30480" });
+    expect(full.grossRatio).toBeCloseTo(12450 / 30480);
+    expect(containerLoad(box({ tare_weight: "2300" }), cargo).loadedKg).toBe("12500.0000");
+    expect(load.grossRatio).toBeGreaterThan(1);
     expect(containerLoad(box(), [content()]).volumeRatio).toBeCloseTo(8.8 / 33.2, 4);
   });
 });
