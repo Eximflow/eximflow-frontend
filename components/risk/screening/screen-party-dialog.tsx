@@ -6,8 +6,8 @@ import { Button, Combobox, Dialog, DialogBody, Flag, useToast, type Option } fro
 import { useResetOnOpen } from "../kit";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
-import { useRunScreening } from "@/lib/api/risk";
-import { screenedName } from "@/lib/api/risk/logic";
+import { useRunScreening, useScreeningLists } from "@/lib/api/risk";
+import { missingLists, screenedName } from "@/lib/api/risk/logic";
 import { usePartySearch } from "@/lib/api/risk/lookups";
 
 export function ScreenPartyDialog({ open, onClose, onScreened, partyId }: { open: boolean; onClose: () => void; onScreened: (screeningId: string) => void; partyId?: string }) {
@@ -20,6 +20,7 @@ export function ScreenPartyDialog({ open, onClose, onScreened, partyId }: { open
   const [error, setError] = useState<string | null>(null);
   const parties = usePartySearch(q);
   const run = useRunScreening();
+  const sources = useScreeningLists();
   useResetOnOpen(open, () => {
       setValue(partyId ?? "");
       setError(null);
@@ -37,7 +38,8 @@ export function ScreenPartyDialog({ open, onClose, onScreened, partyId }: { open
     try {
       const s = await run.mutateAsync({ partyId: value });
       const party = screenedName(s);
-      toast(s.status === "clear" ? t("screening.screenDialog.clearToast", { party }) : t("screening.screenDialog.matchToast", { party, count: s.pending_count }), { tone: s.status === "clear" ? "ok" : "warn" });
+      if (s.status === "clear" && missingLists(s, sources.data?.lists).length) toast(t("screening.partial"), { tone: "warn" });
+      else toast(s.status === "clear" ? t("screening.screenDialog.clearToast", { party }) : t("screening.screenDialog.matchToast", { party, count: s.pending_count }), { tone: s.status === "clear" ? "ok" : "warn" });
       onClose();
       onScreened(s.id);
     } catch (err) {

@@ -6,6 +6,7 @@ import {
   holds,
   isOutdated,
   matchTone,
+  missingLists,
   partyScreeningState,
   permissionFor,
   rollup,
@@ -21,6 +22,17 @@ const lists = [{ list_code: "us_csl" as const, current: { id: "v-new" } as never
 const used = (version_id: string) => [{ list_code: "us_csl" as const, list_name: "US CSL", version_id, version_label: "x" }];
 
 describe("screening rules", () => {
+  it("marks incomplete runs, including those predating the coverage field, until screened again", () => {
+    const missing = ["eu_fsf", "ca_sema", "au_dfat"] as const;
+    const unloaded = missing.map((list_code) => ({ list_code, enabled: true, current: null }));
+    const run = { lists: used("v-new") };
+    expect(missingLists(run, unloaded)).toEqual(missing);
+    expect(missingLists({ ...run, missing_list_codes: [...missing] })).toEqual(missing);
+    const loaded = unloaded.map((l) => ({ ...l, current: lists[0].current }));
+    expect(missingLists(run, loaded)).toEqual(missing);
+    expect(missingLists({ lists: loaded.map(({ list_code }) => ({ ...run.lists[0], list_code })) }, loaded)).toEqual([]);
+    expect(missingLists(run, unloaded.map((l) => ({ ...l, enabled: false })))).toEqual([]);
+  });
   it("AC3: a decision needs a choice and a reason of 10+ characters; authorising needs a reference", () => {
     expect(validateDecision({ status: "pending" }, { decision: "cleared", reason: "Different country and registration no." })).toEqual([]);
     expect(validateDecision({ status: "pending" }, { decision: "cleared", reason: "nope" }).map((i) => i.code)).toEqual(["reason_too_short"]);

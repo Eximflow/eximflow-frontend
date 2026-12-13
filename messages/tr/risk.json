@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, one {# liste} other {# liste}}",
     "noMatches": "Eşleşme yok",
+    "partial": "Tarama eksik",
+    "unchecked": "Kontrol edilmeyen listeler · {lists}",
     "noMatchesLong": "Hiçbir listede olası eşleşme yok.",
     "pendingOf": "{count} içinden {pending} tanesi karar bekliyor",
     "allDecided": "{count, plural, one {# karara bağlandı} other {Tüm # karara bağlandı}}",

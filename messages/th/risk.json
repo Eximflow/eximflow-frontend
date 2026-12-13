@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, one {# รายการ} other {# รายการ}}",
     "noMatches": "ไม่มีการจับคู่",
+    "partial": "การตรวจสอบไม่ครบถ้วน",
+    "unchecked": "รายชื่อที่ยังไม่ได้ตรวจสอบ · {lists}",
     "noMatchesLong": "ไม่พบการจับคู่ที่อาจเกิดขึ้นในรายการใดเลย",
     "pendingOf": "{pending} จาก {count} รายการรอการตัดสินใจ",
     "allDecided": "{count, plural, one {ตัดสินแล้ว # รายการ} other {ตัดสินแล้ว # รายการ}}",

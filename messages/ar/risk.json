@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, one {قائمة واحدة} two {قائمتان} few {# قوائم} many {# قائمة} other {# قائمة}}",
     "noMatches": "لا تطابقات",
+    "partial": "فحص غير مكتمل",
+    "unchecked": "القوائم التي لم يشملها الفحص · {lists}",
     "noMatchesLong": "لا تطابقات محتملة في أي قائمة.",
     "pendingOf": "{pending} من {count} تحتاج إلى قرار",
     "allDecided": "{count, plural, one {حُسم واحد} two {حُسم الاثنان} few {حُسمت كلها (#)} many {حُسمت كلها (#)} other {حُسمت كلها (#)}}",

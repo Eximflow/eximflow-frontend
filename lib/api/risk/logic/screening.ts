@@ -117,8 +117,21 @@ export function partyScreeningState(
   if (!last) return "never";
   if (last.pending_count > 0) return "held";
   if (last.confirmed_count > 0) return "confirmed";
-  if (currentLists && isOutdated(last, currentLists)) return "outdated";
+  if (missingLists(last, currentLists).length || (currentLists && isOutdated(last, currentLists))) return "outdated";
   return "clear";
+}
+
+/** Compare actual versions with enabled coverage, including historical runs from older servers. */
+export function missingLists(
+  run: Pick<Screening, "lists" | "missing_list_codes">,
+  current?: readonly (Pick<ScreeningList, "list_code" | "current"> & { enabled?: boolean })[],
+): ScreeningListCode[] {
+  const used = new Set(run.lists.map((l) => l.list_code));
+  const missing = new Set(run.missing_list_codes ?? []);
+  for (const list of current ?? []) {
+    if (list.enabled && (!list.current || !used.has(list.list_code))) missing.add(list.list_code);
+  }
+  return [...missing];
 }
 
 /** The run used a list version that is no longer the current one (a re-screen is queued after list updates). */

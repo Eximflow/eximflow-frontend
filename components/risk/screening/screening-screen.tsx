@@ -15,7 +15,7 @@ import { formatDateTime, formatRelative } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { usePersonName } from "@/lib/api/parties";
 import { useScreenings, type Screening, type ScreeningFilters, type ScreeningTrigger } from "@/lib/api/risk";
-import { LIST_CODES, isOutdated, screenedName, screeningSummary, screeningTone } from "@/lib/api/risk/logic";
+import { LIST_CODES, isOutdated, missingLists, screenedName, screeningSummary, screeningTone } from "@/lib/api/risk/logic";
 import { useScreeningLists } from "@/lib/api/risk";
 import { SummaryTile, useRiskCan, useUrlParam } from "../kit";
 import { ListsPanel } from "./lists-panel";
@@ -78,7 +78,9 @@ export function ScreeningScreen() {
   const lists = useScreeningLists();
   const summary = useMemo(() => screeningSummary(all.items), [all.items]);
   const rows = useMemo(() => list.apply(page.items, { search: (r) => r.screened_names.join(" ") }), [list, page.items]);
-  const current = lists.data?.lists ?? [];
+  const current = useMemo(() => lists.data?.lists ?? [], [lists.data]);
+  const unloaded = current.filter((l) => l.enabled && !l.current);
+  const complete = all.items.filter((s) => s.status === "clear" && !missingLists(s, current).length);
   const latestByParty = useMemo(() => {
     const m = new Map<string, string>();
     for (const s of all.items) if (!m.has(s.party_id) || (m.get(s.party_id) ?? "") < s.screened_at) m.set(s.party_id, s.screened_at);
@@ -123,7 +125,7 @@ export function ScreeningScreen() {
         kind: "status",
         width: 150,
         value: (r) => r.status,
-        cell: (r) => <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>,
+        cell: (r) => r.status === "clear" && missingLists(r, current).length ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>,
         card: "badge",
       },
       {
@@ -219,10 +221,11 @@ export function ScreeningScreen() {
             <SummaryTile label={t("screening.summary.heldLabel")} tone={summary.held_parties > 0 ? "warn" : "neutral"} hint={t("screening.summary.heldHint")}>
               {summary.held_parties}
             </SummaryTile>
-            <SummaryTile label={t("screening.summary.monthLabel")} hint={t("screening.summary.monthHint", { clear: summary.clear })}>
+            <SummaryTile label={t("screening.summary.monthLabel")} hint={t("screening.summary.monthHint", { clear: complete.length })}>
               {all.items.filter((s) => now - Date.parse(s.screened_at) < 30 * 86_400_000).length}
             </SummaryTile>
           </div>
+          {unloaded.length > 0 && <Callout tone="warn" title={t("screening.partial")}>{t("screening.unchecked", { lists: unloaded.map((l) => t(`screening.listShort.${l.list_code}`)).join(", ") })}</Callout>}
           {!canDecide && summary.pending_matches > 0 && <Callout tone="info">{t("screening.noPermission")}</Callout>}
           {rows.length === 0 ? (
             needsActive && all.items.length > 0 ? (
@@ -265,7 +268,7 @@ export function ScreeningScreen() {
                   </span>
                   <span className="text-[12.5px] text-ink-3">{t(`screening.trigger.${r.trigger}`)}</span>
                   <span className="flex items-center justify-between gap-2 text-[12.5px]">
-                    <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>
+                    {r.status === "clear" && missingLists(r, current).length ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>}
                     {r.match_count > 0 && <MatchCounts r={r} />}
                   </span>
                 </span>

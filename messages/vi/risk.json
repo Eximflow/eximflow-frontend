@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, other {# danh sách}}",
     "noMatches": "Không có khớp",
+    "partial": "Sàng lọc chưa đầy đủ",
+    "unchecked": "Danh sách chưa kiểm tra · {lists}",
     "noMatchesLong": "Không có khớp tiềm năng nào trong bất kỳ danh sách nào.",
     "pendingOf": "{pending} trên {count} cần quyết định",
     "allDecided": "{count, plural, other {Đã quyết định tất cả # mục}}",

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { setApiMode } from "@/lib/api/core";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -28,6 +28,23 @@ afterEach(() => {
 });
 
 describe("SCR-01 screening", () => {
+  it("names unloaded enabled sources without giving a clear verdict", async () => {
+    setCurrentDemo("demo_owner");
+    const run = await latestRun(PARTIES.rhein.id);
+    const lists = listsSeed().map((l) => ["eu_fsf", "ca_sema", "au_dfat"].includes(l.list_code)
+      ? { ...l, enabled: true, current: null }
+      : l);
+    const spy = vi.spyOn(mockRiskApi, "listScreeningLists").mockResolvedValue({ lists, notice: LISTS_NOTICE });
+    try {
+      renderWithProviders(<ScreeningDrawer id={run.id} onClose={() => undefined} onOpen={() => undefined} />);
+      const warning = await screen.findByText(/Lists not checked in this screening/);
+      for (const name of ["EU", "Canada", "Australia"]) expect(warning.textContent).toContain(name);
+      expect(screen.queryByText("Clear")).toBeNull();
+      expect(screen.queryByText("No potential matches on any list.")).toBeNull();
+    } finally {
+      spy.mockRestore();
+    }
+  });
   it("AC1: status, unresolved, latest only and party go to list_screenings", () => {
     expect(
       serverFilters(
