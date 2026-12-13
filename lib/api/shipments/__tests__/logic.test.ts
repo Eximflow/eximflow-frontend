@@ -204,7 +204,13 @@ describe("milestones", () => {
     expect(reviseMilestone(once, { note: "Berth 4" }, ctx)!.revisions).toHaveLength(1);
     expect(baselineEta(once)).toBe("2026-12-10T00:00:00Z");
     expect(etaDelayHours(once)).toBe(36);
-    expect(etaHistory(once).map((h) => h.eta)).toEqual(["2026-12-11T12:00:00Z"]);
+    expect(etaHistory(once).map((h) => h.eta)).toEqual([first.planned_at]);
+    const jan = ms({ planned_at: "2027-01-20T00:00:00Z" });
+    const changed = reviseMilestone(jan, { planned_at: "2027-01-21T00:00:00Z" }, ctx)!;
+    expect(etaHistory(changed).map((h) => h.eta)).toEqual(["2027-01-20T00:00:00Z"]);
+    expect(changed.planned_at).toBe("2027-01-21T00:00:00Z");
+    expect(baselineEta(changed)).toBe(jan.planned_at);
+    expect(etaDelayHours(changed)).toBe(24);
   });
 
   it("refuses an actual time in the future", () => {

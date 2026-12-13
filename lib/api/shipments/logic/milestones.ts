@@ -63,11 +63,11 @@ export function hoursBetween(a: string | null | undefined, b: string | null | un
   return Math.floor((Date.parse(b) - Date.parse(a)) / 3_600_000);
 }
 
-/** ETA revisions of the ARRIVED milestone, oldest first: each planned time it has had. */
+/** ETA revisions of the ARRIVED milestone, oldest first: each previous planned time, before that change. */
 export function etaHistory(arrived: Pick<Milestone, "planned_at" | "revisions"> | undefined): { at: string; eta: string | null; remark: string | null; source: MilestoneSource }[] {
   if (!arrived) return [];
   const revs = [...(arrived.revisions ?? [])].sort((a, b) => Date.parse(a.revised_at) - Date.parse(b.revised_at));
-  return revs.filter((r) => r.planned_after !== r.planned_before).map((r) => ({ at: r.revised_at, eta: r.planned_after, remark: r.remark, source: r.source }));
+  return revs.filter((r) => r.planned_after !== r.planned_before).map((r) => ({ at: r.revised_at, eta: r.planned_before, remark: r.remark, source: r.source }));
 }
 
 /** The first planned arrival (before any revision), for "Arrival is 36 h later than first planned". */
