@@ -69,7 +69,9 @@ describe("PackForm fields", () => {
     );
     expect(gstin.required).toBe(true);
     expect(gstin.help).toContain("Printed on trade documents");
-    expect(gstin.validate!("27AAACM1234A1Z5", {})).toBeNull();
+    expect(gstin.validateOnChange?.("27AAPFU0939F1ZW")).toBe(true);
+    expect(gstin.validate!("27AAPFU0939F1ZW", {})).toMatch(/check character/);
+    expect(gstin.validate!("27AAPFU0939F1ZV", {})).toBeNull();
     expect(gstin.validate!("27AAACM1234", {})).toMatch(/doesn't match the GSTIN format/);
     expect(ad.type).toBe("textarea");
     expect(ad.validate!("12345678901234\n98765432109876", {})).toBeNull();
