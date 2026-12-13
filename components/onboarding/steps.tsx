@@ -2,6 +2,7 @@
 
 // ONB-01…06 step bodies. Each writes through its own domain's endpoints; the wizard reads progress back from that data.
 import Link from "next/link";
+import { companyCountry, companyDefaults } from "./company-defaults";
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { fiscalYearLabel, formatAddress, isTimeZone, MONTHS, tenantPatch, type Tenant, type TradeRole } from "@/lib/api/workspace";
@@ -67,7 +68,7 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
   const regs = useRegistrations();
   const refresh = useRefreshProgress();
   const run = useRun();
-  const [country, setCountry] = useState(tenant.registered_address?.country ?? tenant.country);
+  const [country, setCountry] = useState(companyCountry(tenant.registered_address?.country, tenant.country));
   const savePack = usePackSave(country, (regs.data ?? []).filter((r) => !r.archived_at && r.country === country));
   const fields: FieldSpec[] = [
     { name: "legal_name", label: t("company.legalName"), type: "text", required: true, span: 2, help: t("company.legalNameHelp") },
@@ -80,7 +81,15 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
       type: "custom",
       required: true,
       section: t("company.address"),
-      render: (p) => <CountryPicker id={p.id} value={p.value} onChange={(v) => (p.onChange(v), setCountry(v))} invalid={p.invalid} disabled={p.disabled} />,
+      render: (p) => <CountryPicker id={p.id} value={p.value} onChange={(v) => {
+        p.onChange(v);
+        setCountry(v);
+        if (!p.value && !p.values.base_currency && tenant.country === "ZZ") {
+          for (const [key, value] of Object.entries(companyDefaults(v))) {
+            if (value && (key === "base_currency" || p.values[key] === String(tenant[key as "timezone" | "fiscal_year_start_month"]))) p.setValue(key, value);
+          }
+        }
+      }} invalid={p.invalid} disabled={p.disabled} />,
     },
     { name: "line1", label: t("company.line1"), type: "text", required: true, span: 2, section: t("company.address"), autoComplete: "address-line1" },
     { name: "city", label: t("company.city"), type: "text", required: true, section: t("company.address") },
@@ -94,11 +103,11 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
     name: tenant.name,
     trade_name: tenant.trade_name ?? "",
     ...Object.fromEntries(ROLES.map((r) => [`role_${r}`, tenant.trade_roles.includes(r)])),
-    country: tenant.registered_address?.country ?? tenant.country,
+    country: companyCountry(tenant.registered_address?.country, tenant.country),
     line1: tenant.registered_address?.line1 ?? "",
     city: tenant.registered_address?.city ?? "",
     postal_code: tenant.registered_address?.postal_code ?? "",
-    base_currency: tenant.base_currency,
+    base_currency: tenant.base_currency === "XXX" ? "" : tenant.base_currency,
     fiscal_year_start_month: String(tenant.fiscal_year_start_month),
     timezone: tenant.timezone,
   });
@@ -168,8 +177,8 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
           </div>
         </aside>
       </div>
-      <StepCard title={t("company.registrations")} meta={t("company.registrationsMeta", { country: countryName(country) })}>
-        <PackForm country={country} section="registrations" initial={packInitial((regs.data ?? []).filter((r) => !r.archived_at && r.country === country))} readOnly={!canEdit} saveLabel={t("company.saveRegistrations")} onSave={async (values) => (await savePack(values), refresh())} />
+      <StepCard title={t("company.registrations")} meta={country ? t("company.registrationsMeta", { country: countryName(country) }) : t("missing.company.country")}>
+        {country && <PackForm country={country} section="registrations" initial={packInitial((regs.data ?? []).filter((r) => !r.archived_at && r.country === country))} readOnly={!canEdit} saveLabel={t("company.saveRegistrations")} onSave={async (values) => (await savePack(values), refresh())} />}
       </StepCard>
       <BrandPanel canEdit={canEdit} />
     </div>
