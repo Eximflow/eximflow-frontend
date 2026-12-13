@@ -1,5 +1,5 @@
 /** ACC-02 sign-up step 2 on the real create_workspace with Clerk; demo unchanged (FE #10: AC1, AC2, AC7). */
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
 import { calls, clerk, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
@@ -133,18 +133,23 @@ describe("sign-up activation retry (#10 review)", () => {
     clerkSetActive.mockImplementationOnce(() => new Promise<void>(() => {}));
     renderClerkStep2();
     await fillStep2();
-    const timeout = window.setTimeout.bind(window);
-    const timers = vi.spyOn(window, "setTimeout").mockImplementation((fn, delay, ...args) => timeout(fn, delay === 15000 ? 10 : delay, ...args));
+    const button = screen.getByRole("button", { name: /^Create / });
+    await waitFor(() => expect(button).toBeEnabled());
+    vi.useFakeTimers();
     try {
-      await submit();
-      expect(await screen.findByRole("alert")).toHaveTextContent("Your workspace is ready");
-      await submit();
-      await waitFor(() => expect(order).toContain("push:/onboarding"));
-      expect(creates()).toHaveLength(1);
-      expect(clerkSetActive).toHaveBeenLastCalledWith({ organization: "org_2abc" });
+      fireEvent.click(button);
+      await act(async () => {
+        await vi.waitFor(() => expect(clerkSetActive).toHaveBeenCalledTimes(1));
+        await vi.advanceTimersByTimeAsync(15000);
+      });
     } finally {
-      timers.mockRestore();
+      vi.useRealTimers();
     }
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your workspace is ready");
+    await submit();
+    await waitFor(() => expect(order).toContain("push:/onboarding"));
+    expect(creates()).toHaveLength(1);
+    expect(clerkSetActive).toHaveBeenLastCalledWith({ organization: "org_2abc" });
   });
 
   it("ac1_activation_failure_retry_does_not_post_again", async () => {
