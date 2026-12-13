@@ -8,6 +8,7 @@ import { documentPreviewKey, previewHtml } from "@/components/patterns/documents
 import { Button, Checkbox, ContactPicker, DateInput, Dialog, IconDownload, IconSend, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { useAiEnabled } from "@/lib/api/me";
+import { getApiMode } from "@/lib/api/core/config";
 import { callOp } from "@/lib/api/core/ops";
 import { useQueryClient } from "@tanstack/react-query";
 import { useT } from "@/lib/i18n";
@@ -48,6 +49,12 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
   const [generating, setGenerating] = useState(false);
   const [sending, setSending] = useState(false);
   const request = useMemo(() => ({ type: "SUPPLIER_PO" as const, purchase_order_id: po.id, doc_date: docDate, template_id: template === "standard" ? null : template, ai_assist: aiAssist && ai.enabled }), [po.id, docDate, template, aiAssist, ai.enabled]);
+  // A generated copy is a snapshot with its own number, date and totals.
+  // Only preview the live order again after the person changes the inputs.
+  const [editing, setEditing] = useState(false);
+  const source = !editing && getApiMode() === "http" && po.document?.generated_document_id
+    ? { generatedDocumentId: po.document.generated_document_id }
+    : request;
   // The surface owns the one live preview request. A second `useDocumentPreview` here sent the same POST twice
   // (two query keys), so the page double-fired it; Download reads the HTML once, when asked.
   const [downloading, setDownloading] = useState(false);
@@ -57,6 +64,7 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     try {
       await callOp("generate_document", { body: request });
       await client.invalidateQueries({ queryKey: purchasingKeys.detail(po.id) });
+      setEditing(false);
       toast(t("preview.generated", { ref: po.ref }), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });
@@ -70,7 +78,7 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
     let html: string;
     try {
       // The surface already fetched this exact preview: reuse it, ask again only when it isn't there.
-      html = client.getQueryData<string>(documentPreviewKey(request, `${po.version}-${template}-${docDate}-${aiAssist}`)) ?? (await previewHtml(request));
+      html = client.getQueryData<string>(documentPreviewKey(source, `${po.version}-${template}-${docDate}-${aiAssist}`)) ?? (await previewHtml(source));
     } catch (err) {
       toast(errorText(err), { tone: "block" });
       return;
@@ -97,13 +105,13 @@ function PreviewBody({ po }: { po: PurchaseOrderDetail }) {
         documentId={po.document?.document_id ?? null}
         docNumber={po.document?.doc_number ?? po.ref}
         version={po.document?.document_version ?? 1}
-        request={request}
+        request={source}
         previewKey={`${po.version}-${template}-${docDate}-${aiAssist}`}
         form={(locked) => (
           <div className="flex flex-col gap-4 p-4">
-            <Select label={t("preview.template")} value={template} onChange={setTemplate} disabled={locked} options={[{ value: "standard", label: t("preview.templateStandard") }, { value: "with_packing", label: t("preview.templatePacking") }]} />
-            <DateInput label={t("preview.docDate")} value={docDate} onChange={(v) => setDocDate(v ?? today)} disabled={locked} />
-            {ai.enabled && <Checkbox checked={aiAssist} onChange={setAiAssist} label={t("preview.aiAssist")} description={t("preview.aiAssistHint")} disabled={locked} />}
+            <Select label={t("preview.template")} value={template} onChange={(v) => { setTemplate(v); setEditing(true); }} disabled={locked} options={[{ value: "standard", label: t("preview.templateStandard") }, { value: "with_packing", label: t("preview.templatePacking") }]} />
+            <DateInput label={t("preview.docDate")} value={docDate} onChange={(v) => { setDocDate(v ?? today); setEditing(true); }} disabled={locked} />
+            {ai.enabled && <Checkbox checked={aiAssist} onChange={(v) => { setAiAssist(v); setEditing(true); }} label={t("preview.aiAssist")} description={t("preview.aiAssistHint")} disabled={locked} />}
             <p className="m-0 text-[12.5px] text-ink-4">{po.document ? t("preview.versionNote", { v: po.document.document_version }) : t("preview.notGenerated")}</p>
           </div>
         )}
