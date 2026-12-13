@@ -129,16 +129,23 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
   const fieldLabel = (fld: ImportField) => tpl.fields.find((x) => x.field === fld)?.header ?? fld;
   const noun = t(`import.kinds.${kind}`);
 
-  const send = async (file: File) => {
+  const send = async (file: File, nextKind = kind) => {
     setError(null);
     const form = new FormData();
     form.set("file", file);
-    form.set("kind", kind);
+    form.set("kind", nextKind);
     try {
       const res = await upload.mutateAsync({ form } as never);
+      setKind(nextKind);
       setJob(res);
       const useAi = ai.enabled || ai.loading;
-      setMapping(Object.fromEntries(res.proposal.filter((p) => p.field && (p.source !== "ai" || useAi)).map((p) => [p.column, p.field!])));
+      const proposal = Object.fromEntries(res.proposal.filter((p) => p.field && (p.source !== "ai" || useAi)).map((p) => [p.column, p.field!]));
+      if (job && job.headers.length === res.headers.length && job.headers.every((h, i) => h === res.headers[i])) {
+        for (const [i, field] of Object.entries(mapping)) {
+          if (TEMPLATES[nextKind].fields.some((f) => f.field === field) && !Object.values(proposal).includes(field)) proposal[i] = field;
+        }
+      }
+      setMapping(proposal);
       setStep("map");
     } catch (err) {
       setError(errorMessage(err));
@@ -331,6 +338,22 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
           <section className="flex flex-col gap-4 rounded-panel border border-hairline bg-panel p-5 md:p-6">
             <div className="flex flex-col gap-1">
               <h2 className="m-0 text-[18px] font-semibold">{t("import.mapTitle")}</h2>
+              {!fixedKind && kinds.length > 1 && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <span>{t("import.what")}</span>
+                  {kinds.filter((k) => k !== kind).map((k) => (
+                    <label key={k} className="cursor-pointer rounded-control border border-control px-3 py-2 focus-within:ring-2">
+                      {t("import.step.upload")} · {t(`import.kindLabels.${k}`)}
+                      <input className="sr-only" type="file" accept=".xlsx,.xls,.csv,.tsv" disabled={upload.isPending}
+                        onChange={(event) => {
+                          const file = event.target.files?.[0];
+                          event.target.value = "";
+                          if (file) void send(file, k);
+                        }} />
+                    </label>
+                  ))}
+                </div>
+              )}
               <p className="m-0 text-[13.5px] text-ink-3">{t("import.mapBody", { file: job.filename, count: job.row_count })}</p>
               {!ai.enabled && !ai.loading && <p className="m-0 text-[12.5px] text-ink-4">{t("import.aiOff")}</p>}
             </div>

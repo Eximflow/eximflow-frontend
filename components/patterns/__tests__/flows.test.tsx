@@ -127,6 +127,20 @@ describe("History (W-06)", () => {
 
 describe("Import wizard (IMX-02)", () => {
   afterEach(() => resetImportsMock());
+  it("offers both required parent keys and a party import correction for detected contacts", async () => {
+    renderWithProviders(<ImportWizard closeHref="/settings/data" resume={{
+      id: "detected", kind: "contacts", filename: "buyers.csv", headers: ["Name", "Country", "Role", "City", "Email"],
+      mapping: { "0": "contact_name" }, proposal: [], row_count: 2, message: "", status: "mapping_proposed",
+      created_at: "2026-12-13T12:00:00Z", completed_at: null,
+      summary: { pending: 2, created: 0, duplicate: 0, skipped: 0, valid: 0, invalid: 0 },
+    }} />);
+    const field = await screen.findByRole("combobox", { name: "Field for Name" });
+    expect(field).toHaveValue("contact_name");
+    expect(field.querySelector('option[value="legal_name"]')).toBeTruthy();
+    expect(field.querySelector('option[value="tax_id"]')).toBeTruthy();
+    expect(screen.getByLabelText(/Upload · Parties/)).toBeEnabled();
+  });
+
   it("goes from upload to created records, fixing rows on the way", async () => {
     const onDone = vi.fn();
     renderWithProviders(<ImportWizard kind="parties" closeHref="/parties" onDone={onDone} />);
