@@ -85,7 +85,7 @@ export function GeneratedDocumentSurface({ screen = "DOC-04", title, documentId,
   ];
 
   const previewPane = (
-    <section aria-label={t("doc.preview")} className="flex min-h-[560px] min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-sunken">
+    <section data-print-preview aria-label={t("doc.preview")} className="flex min-h-[560px] min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-sunken">
       <div className="flex items-center gap-2 border-b border-line-soft bg-panel px-3 py-2 text-[12px] text-ink-4">
         <span className={cn("size-1.5 rounded-full", preview.error ? "bg-block" : stale ? "animate-pulse bg-warn" : "bg-ok")} />
         <span aria-live="polite">{preview.error ? t("doc.previewFailed") : stale ? t("doc.updating") : t("doc.upToDate")}</span>
@@ -101,7 +101,7 @@ export function GeneratedDocumentSurface({ screen = "DOC-04", title, documentId,
           </button>
         </span>
       </div>
-      <div ref={paneRef} className="relative flex-1 overflow-auto p-4">
+      <div data-print-paper ref={paneRef} className="relative flex-1 overflow-auto p-4">
         {preview.error && !preview.data ? (
           <ErrorPanel error={preview.error} onRetry={() => preview.refetch()} compact />
         ) : preview.data ? (
