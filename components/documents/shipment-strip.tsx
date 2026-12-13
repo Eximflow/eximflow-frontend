@@ -2,6 +2,7 @@
 
 // DOC-01, filtered to one shipment: its paperwork at a glance — required documents (DOC-12), the consistency view
 // (DOC-09), document sets (DOC-10) and courier dispatches (DOC-11), with the actions that open each.
+import { requiredProgress } from "@/lib/api/documents/logic/required-progress";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
@@ -25,9 +26,7 @@ export function ShipmentStrip({ shipmentId, brief }: { shipmentId: string; brief
   const sets = useDocumentSets(shipmentId);
   const dispatches = useCourierDispatches(shipmentId);
   const counts = (req.data?.counts ?? {}) as Record<string, number>;
-  const total = counts.required ?? req.data?.documents.length ?? 0;
-  const done = (counts.approved ?? 0) + (counts.waived ?? 0);
-  const pct = total ? Math.round((done / total) * 100) : 0;
+  const { total, done, pct } = requiredProgress(req.data?.documents ?? []);
 
   return (
     <section aria-label={t("strip.label", { ref: brief?.ref ?? "" })} className="grid gap-3 rounded-panel border border-hairline bg-panel p-3 shadow-raise md:p-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">

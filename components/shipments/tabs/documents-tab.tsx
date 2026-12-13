@@ -4,6 +4,7 @@
 // (country pack + buyer rules), grouped by the checkpoint they're needed for; each shows who provides it, its
 // owner, due date, status, why it's required, and whether it blocks customs. Generate, upload and open link to the
 // documents module; waive needs a reason and can be withdrawn. Findings from the cross-check live in DOC-09.
+import { requiredProgress } from "@/lib/api/documents/logic/required-progress";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -151,6 +152,7 @@ export function DocumentsTab() {
   const aiCheck = useAiFeature("document_check");
   const [waiving, setWaiving] = useState<RequiredDocument | null>(null);
   const r = req.data;
+  const { done, total } = requiredProgress(r?.documents ?? []);
   const groups = groupByStage(r?.documents ?? []);
   const { generated, received } = documentsByOrigin(docs.data?.items ?? []);
 
@@ -169,7 +171,7 @@ export function DocumentsTab() {
       <TabTitle screen="SHP-03f">{t("record.tabs.documents")}</TabTitle>
       <Section
         title={t("documents.required")}
-        count={r ? `${r.documents.filter((d) => d.status === "approved" || d.status === "waived").length}/${r.documents.length}` : undefined}
+        count={r ? `${done}/${total}` : undefined}
         description={r ? [r.rules_source ? t("documents.rules", { source: r.rules_source }) : null, r.computed_at ? t("documents.computed", { when: formatRelative(r.computed_at) }) : null].filter(Boolean).join(" · ") : undefined}
         actions={
           <>

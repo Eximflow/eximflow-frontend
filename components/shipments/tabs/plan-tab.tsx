@@ -3,6 +3,7 @@
 // SHP-03a Plan — what happens next and what could go wrong: a status digest (risk in plain words with the one thing
 // to do), the route, cut-off clocks in the port's time and the viewer's, next steps (allowed moves, and what the
 // blocked ones still need), inland transport (SHP-18), required documents progress and the next deadlines.
+import { requiredProgress } from "@/lib/api/documents/logic/required-progress";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Button, Countdown, IconArrowRight, IconCheck, IconPlus, Ring, Tooltip } from "@/components/ui";
@@ -248,9 +249,10 @@ function DocumentsProgress() {
   const outstanding = docs
     .filter((x) => x.level === "mandatory" && x.status !== "approved" && x.status !== "waived")
     .sort((a, b) => Number(b.blocks_customs) - Number(a.blocks_customs) || Number(b.overdue) - Number(a.overdue));
-  const pct = s?.percent_complete ?? 0;
+  const progress = req.data ? requiredProgress(docs) : null;
+  const pct = progress?.pct ?? s?.percent_complete ?? 0;
   return (
-    <Section title={t("plan.docs.title")} count={s ? `${s.approved + s.waived}/${s.required}` : undefined} actions={<Link href={ctx.href("documents")} className="hit-y text-[12.5px] font-medium text-action hover:underline">{t("plan.docs.open")}</Link>}>
+    <Section title={t("plan.docs.title")} count={progress ? `${progress.done}/${progress.total}` : s ? `${s.approved + s.waived}/${s.required}` : undefined} actions={<Link href={ctx.href("documents")} className="hit-y text-[12.5px] font-medium text-action hover:underline">{t("plan.docs.open")}</Link>}>
       <div className="flex items-center gap-4">
         <Ring pct={pct} label={t("plan.docs.percent", { pct })} size={64} tone={pct >= 100 ? "ok" : "info"}>
           <span className="text-[14px] font-semibold tabular-nums">{pct}%</span>
