@@ -10,6 +10,8 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { SALES_ROUTES, statusTone, type QuotationRow } from "@/lib/api/sales";
 import { useQuotationBoard, useQuotations } from "@/lib/api/quotations";
+import { useParty } from "@/lib/api/parties";
+import { isCustomer } from "@/lib/api/parties/logic";
 import { NewQuotationDialog } from "./new-quotation-dialog";
 import { loadBuyerOptions, serverQuery } from "../list-query";
 import { useStageMoves } from "../stage-moves";
@@ -26,6 +28,8 @@ export function QuotationsScreen() {
   const params = useSearchParams();
   const access = useSalesAccess();
   const [creating, setCreating] = useState(params.get("new") === "1");
+  const source = useParty(creating && access.canWrite && params.get("new") === "1" ? params.get("customer_id") : null);
+  const customer = source.data && isCustomer(source.data) ? source.data : undefined;
   const moves = useStageMoves();
 
   const fields = useMemo<FilterField<QuotationRow>[]>(
@@ -175,7 +179,7 @@ export function QuotationsScreen() {
           )
         }
       </ListPage>
-      <NewQuotationDialog open={creating} onClose={() => setCreating(false)} />
+      {creating && access.canWrite && !source.isLoading && <NewQuotationDialog open initialBuyer={customer} onClose={() => setCreating(false)} />}
       {moves.dialog}
     </>
   );
