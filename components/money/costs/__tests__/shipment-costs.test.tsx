@@ -396,6 +396,9 @@ describe("fix round: partial saves, 412, blocked and locked edits", () => {
     await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
     expect(await within(screen.getAllByTestId("bill-line")[1]).findByText("These allocations add up to more than the line's amount.")).toBeTruthy();
     expect(calls("PUT", /allocations$/)).toHaveLength(0);
+    await setAmount(user, 1, 1, "280");
+    expect(within(dialog).queryByText("These allocations add up to more than the line's amount.")).toBeNull();
+    expect(calls("PUT", /allocations$/)).toHaveLength(0);
   });
 
   it("a blank line is not sent, and the backend's line number still lands on the right draft line", async () => {
