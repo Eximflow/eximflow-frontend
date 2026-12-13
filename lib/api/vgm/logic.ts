@@ -9,7 +9,7 @@
  * - Accuracy standards are the State's: a method 1 figure that differs from tare + contents is reported
  *   (`difference`), never corrected or refused.
  */
-import { add, dec, decOrNull, eq, fixed, gt, isDecimalString, lte, plain, sub, type Dec } from "@/lib/api/shipment-ops/decimal";
+import { add, dec, decOrNull, eq, fixed, gt, isDecimalString, lte, plain, quantize, sub, type Dec } from "@/lib/api/shipment-ops/decimal";
 import { convert, inUnit } from "@/lib/api/shipment-ops/units";
 import type { VgmDeclare, VgmMassUnit, VgmMethod } from "./types";
 
@@ -197,4 +197,9 @@ export function toVgmDeclare(v: Partial<VgmDeclare> & { signatory: { name: strin
     signed_at: blank(v.signed_at),
     submitted_at: blank(v.submitted_at),
   };
+}
+
+/** Keep the calculation in the original precision and round only at the display boundary. */
+export function displayMass(value: string): string {
+  return isDecimalString(value) && (value.split(".")[1]?.length ?? 0) > 4 ? plain(quantize(value, 4)) : value;
 }
