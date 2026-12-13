@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { calls, clerk, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
+import { calls, clerk, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
 
 vi.mock("next/navigation", async () => (await import("./fakes")).navigationModule);
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
@@ -128,6 +128,25 @@ describe("sign-up with Clerk (#10)", () => {
 });
 
 describe("sign-up activation retry (#10 review)", () => {
+  it("recovers an unresponsive Clerk activation with the same organisation", async () => {
+    replies(created());
+    clerkSetActive.mockImplementationOnce(() => new Promise<void>(() => {}));
+    renderClerkStep2();
+    await fillStep2();
+    const timeout = window.setTimeout.bind(window);
+    const timers = vi.spyOn(window, "setTimeout").mockImplementation((fn, delay, ...args) => timeout(fn, delay === 15000 ? 10 : delay, ...args));
+    try {
+      await submit();
+      expect(await screen.findByRole("alert")).toHaveTextContent("Your workspace is ready");
+      await submit();
+      await waitFor(() => expect(order).toContain("push:/onboarding"));
+      expect(creates()).toHaveLength(1);
+      expect(clerkSetActive).toHaveBeenLastCalledWith({ organization: "org_2abc" });
+    } finally {
+      timers.mockRestore();
+    }
+  });
+
   it("ac1_activation_failure_retry_does_not_post_again", async () => {
     replies(created());
     clerk.setActiveFailures = 1;

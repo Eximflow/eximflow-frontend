@@ -4,7 +4,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { useLocale } from "@/lib/i18n";
@@ -77,6 +77,8 @@ export function SignUpScreen() {
   const [roles, setRoles] = useState<Role[]>(["exporter"]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const navigationTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(navigationTimer.current), []);
   const score = passwordScore(password);
 
   const nextStep = (e: React.FormEvent) => {
@@ -115,9 +117,25 @@ export function SignUpScreen() {
         const ws = await createWorkspace.mutateAsync({ body, idempotencyKey: idem.key() });
         createdOrg.current = ws.external_org_id;
       }
-      await org?.setActiveOrg(createdOrg.current);
+      if (!org) throw new Error("Organisation bridge unavailable");
+      let timer: number | undefined;
+      try {
+        await Promise.race([
+          org.setActiveOrg(createdOrg.current),
+          new Promise<never>((_, reject) => {
+            timer = window.setTimeout(() => reject(new Error("Activation timed out")), 15000);
+          }),
+        ]);
+      } finally {
+        window.clearTimeout(timer);
+      }
       client.clear();
       router.push("/onboarding");
+      // A Clerk session refresh can interrupt an in-flight Next navigation.
+      // Only fall back while the person is still on this creation screen.
+      navigationTimer.current = window.setTimeout(() => {
+        if (window.location.pathname === "/sign-up") window.location.replace("/onboarding");
+      }, 5000);
       failed.current = false;
       idem.reset();
     } catch (err) {
