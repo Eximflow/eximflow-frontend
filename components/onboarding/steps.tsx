@@ -109,6 +109,7 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
     if (!form.validateAll()) return;
     const roles = ROLES.filter((r) => v[`role_${r}`] === true);
     const body = tenantPatch(tenant, {
+      country: str(v.country),
       legal_name: str(v.legal_name),
       name: str(v.name),
       trade_name: str(v.trade_name) || null,
@@ -144,7 +145,7 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
             <RecordForm fields={fields} form={form} disabled={!canEdit || update.isPending} summary={summary} />
             {canEdit && (
               <div className="flex justify-end">
-                <Button type="submit" variant="primary" loading={update.isPending} disabled={!form.dirty}>
+                <Button type="submit" variant="primary" loading={update.isPending} disabled={!form.dirty && tenant.country === v.country}>
                   {t("company.save")}
                 </Button>
               </div>

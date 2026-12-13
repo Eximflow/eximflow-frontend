@@ -93,3 +93,10 @@ describe("workspace mock adapter", () => {
     expect((await fails(m.cancelDeletion())).status).toBe(404);
   });
 });
+
+it("repairs an unset home country even when the saved address and currency are already correct", async () => {
+  const tenant = await m.get();
+  const address = { country: "IN", city: "Mumbai", line1: "Example Road" };
+  const before = { ...tenant, country: "ZZ", registered_address: address, base_currency: "INR" };
+  expect(tenantPatch(before, { country: address.country, registered_address: address, base_currency: "INR" })).toEqual({ country: "IN" });
+});

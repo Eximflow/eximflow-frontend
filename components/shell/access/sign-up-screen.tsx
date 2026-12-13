@@ -59,7 +59,7 @@ export function SignUpScreen() {
   const isClerk = auth.kind === "clerk";
   const adding = params.get("new") === "1" && session.signedIn;
   const [demoStep, setStep] = useState<1 | 2>(adding ? 2 : 1);
-  // Clerk: step 1 is Clerk's widget, which comes back to /sign-up?new=1 signed in; step 2 follows the session.
+  // Clerk: step 1 is Clerk's widget, which resolves any membership before offering a new workspace; step 2 follows the session.
   const step: 1 | 2 = isClerk ? (adding ? 2 : 1) : demoStep;
   const { org, onReady } = useClerkOrgApi();
   const createWorkspace = useCreateWorkspace();
@@ -175,7 +175,7 @@ export function SignUpScreen() {
         <div aria-busy="true" className="h-48 animate-pulse rounded-panel bg-hover" />
       ) : isClerk && step === 1 ? (
         <AuthCard>
-          <ClerkWidget kind="sign-up" redirectUrl="/sign-up?new=1" />
+          <ClerkWidget kind="sign-up" redirectUrl="/sign-in?continue=1&next=%2Fonboarding" />
         </AuthCard>
       ) : step === 1 ? (
         <AuthCard>
