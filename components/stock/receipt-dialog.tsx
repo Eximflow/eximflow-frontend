@@ -40,9 +40,9 @@ export function ReceiptDialog({ purchaseOrderId, onClose, onDone }: { purchaseOr
             value={poId}
             onChange={setPoId}
             options={open.items.map((p) => ({ value: p.id, label: `${p.ref} · ${p.supplier_name ?? ""}` }))}
-            placeholder={open.query.isLoading ? t("common.loading") : t("grn.pickOrderPlaceholder")}
+            disabled={open.items.length === 0}
+            placeholder={open.query.isLoading ? t("common.loading") : open.items.length ? t("grn.pickOrderPlaceholder") : t("grn.noOpenOrders")}
           />
-          {!open.query.isLoading && open.items.length === 0 && <p className="m-0 text-[13px] text-ink-4">{t("grn.noOpenOrders")}</p>}
         </div>
       ) : (
         <ReceiptForm purchaseOrderId={poId} onClose={onClose} onDone={onDone} />
