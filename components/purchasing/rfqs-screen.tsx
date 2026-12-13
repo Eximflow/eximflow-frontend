@@ -10,12 +10,22 @@ import { Button, ButtonLink, Callout, Checkbox, CurrencyPicker, DateInput, Dialo
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { useT } from "@/lib/i18n";
+import { getApiMode } from "@/lib/api/core/config";
+import { useParties } from "@/lib/api/parties/hooks";
 import { SUPPLIERS } from "@/lib/api/products/parties";
 import { useProducts } from "@/lib/api/products/hooks";
 import { bestQuoteIds, checkQuote, rankQuotes, useAddRfqQuote, useAwardRfq, useCreateRfq, useRfq, useRfqs, useSendRfq, useTransitionRfq, type Rfq, type RfqQuote, type RfqQuoteIn, type RfqStatus } from "@/lib/api/purchasing/rfq";
 import { useApiErrorText, useApiFieldErrors, useIssueText, useLooseT, usePermSet } from "@/components/products/shared";
 import { Amount } from "./common";
 import type { Tone } from "@/lib/api/core/types";
+
+export function useRfqSuppliers(enabled = true) {
+  const demo = getApiMode() === "mock";
+  const directory = useParties({ role: "supplier" }, { limit: 200, enabled: enabled && !demo });
+  return demo ? SUPPLIERS : directory.items
+    .filter((p) => p.is_active && p.roles.includes("supplier"))
+    .map((p) => ({ id: p.id, name: p.display_name || p.legal_name, country: p.country }));
+}
 
 const TONE: Record<RfqStatus, Tone> = { draft: "neutral", sent: "info", quoted: "warn", awarded: "ok", closed: "neutral", cancelled: "neutral" };
 const STATUSES: RfqStatus[] = ["draft", "sent", "quoted", "awarded", "closed", "cancelled"];
@@ -97,6 +107,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
   const [notice, setNotice] = useState<string | null>(null);
   const ranked = rankQuotes(rfq.quotes);
   const best = bestQuoteIds(rfq.quotes);
+  const directory = useRfqSuppliers(rfq.suppliers_visible);
   const waiting = rfq.supplier_ids.filter((s) => !rfq.quotes.some((q) => q.supplier_id === s));
   const terminal = rfq.status === "closed" || rfq.status === "cancelled";
   const locked = terminal || rfq.status === "awarded";
@@ -192,7 +203,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
         )}
         {waiting.length > 0 && !locked && (
           <p className="m-0 text-[12.5px] text-ink-4">
-            {t("rfq.waitingFor", { names: waiting.map((s) => SUPPLIERS.find((x) => x.id === s)?.name ?? "").join(", ") })}
+            {t("rfq.waitingFor", { names: waiting.map((s) => directory.find((x) => x.id === s)?.name ?? s).join(", ") })}
           </p>
         )}
       </div>
@@ -318,6 +329,7 @@ function QuoteDialog({ rfq, onClose }: { rfq: Rfq; onClose: () => void }) {
   const fieldErrors = useApiFieldErrors("purchasing");
   const [serverFields, setServerFields] = useState<Record<string, string>>({});
   const add = useAddRfqQuote(rfq.id);
+  const directory = useRfqSuppliers(rfq.suppliers_visible);
   const [f, setF] = useState({ supplier_id: rfq.supplier_ids.find((s) => !rfq.quotes.some((q) => q.supplier_id === s)) ?? "", unit_price: "", currency: "USD", lead: "", valid_until: "", incoterm: "", notes: "" });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -358,7 +370,7 @@ function QuoteDialog({ rfq, onClose }: { rfq: Rfq; onClose: () => void }) {
       }
     >
       <div className="grid gap-4 px-5 py-4 sm:grid-cols-2">
-        <Select label={t("list.supplier")} required value={f.supplier_id} onChange={(v) => set("supplier_id", v)} options={rfq.supplier_ids.map((s) => ({ value: s, label: SUPPLIERS.find((x) => x.id === s)?.name ?? s }))} error={err("supplier_id")} className="sm:col-span-2" />
+        <Select label={t("list.supplier")} required value={f.supplier_id} onChange={(v) => set("supplier_id", v)} options={rfq.supplier_ids.map((s) => ({ value: s, label: directory.find((x) => x.id === s)?.name ?? s }))} error={err("supplier_id")} className="sm:col-span-2" />
         <NumberInput label={t("rfq.unitPrice", { unit: unitLabel(rfq.unit) })} required value={f.unit_price} onChange={(v) => set("unit_price", v)} scale={4} min="0" error={err("unit_price")} />
         <CurrencyPicker label={t("list.currency")} value={f.currency} onChange={(v) => set("currency", v)} error={err("currency")} />
         <NumberInput label={t("rfq.leadTime")} value={f.lead} onChange={(v) => set("lead", v)} scale={0} min="0" error={serverFields.lead_time_days} optional />
@@ -385,6 +397,7 @@ function NewRfqDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
   const [product, setProduct] = useState("");
   const [qty, setQty] = useState("");
   const [needed, setNeeded] = useState("");
+  const directory = useRfqSuppliers();
   const [suppliers, setSuppliers] = useState<string[]>([]);
   const [sendNow, setSendNow] = useState(true);
   const [submitted, setSubmitted] = useState(false);
@@ -428,7 +441,7 @@ function NewRfqDialog({ onClose, onCreated }: { onClose: () => void; onCreated: 
         <Select label={t("rfq.product")} required value={product} onChange={setProduct} options={products.items.map((p) => ({ value: p.id, label: `${p.sku} · ${p.name}` }))} error={submitted && !product ? t("rfq.productRequired") : undefined} className="sm:col-span-2" />
         <NumberInput label={t("rfq.quantity")} required value={qty} onChange={setQty} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} error={submitted && !qty ? t("rfq.quantityRequired") : undefined} />
         <DateInput label={t("rfq.neededBy")} value={needed} onChange={(v) => setNeeded(v ?? "")} optional />
-        <MultiSelect label={t("rfq.suppliers")} required value={suppliers} onChange={setSuppliers} options={SUPPLIERS.map((s) => ({ value: s.id, label: s.name, hint: s.country }))} error={submitted && !suppliers.length ? t("rfq.suppliersRequired") : undefined} className="sm:col-span-2" />
+        <MultiSelect label={t("rfq.suppliers")} required value={suppliers} onChange={setSuppliers} options={directory.map((s) => ({ value: s.id, label: s.name, hint: s.country }))} error={submitted && !suppliers.length ? t("rfq.suppliersRequired") : undefined} className="sm:col-span-2" />
         <Checkbox checked={sendNow} onChange={setSendNow} label={t("rfq.sendNow")} description={t("rfq.sendNowHint")} className="sm:col-span-2" />
         {error && (
           <p role="alert" className="col-span-full m-0 text-[13px] text-block-ink">

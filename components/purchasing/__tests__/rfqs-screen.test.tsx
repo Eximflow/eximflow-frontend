@@ -1,6 +1,6 @@
 import "@/components/ui/__tests__/helpers";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, renderHook, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ToastProvider } from "@/components/ui/toast";
@@ -11,7 +11,8 @@ import { conflict, fieldError, preconditionFailed, setMockPermissions } from "@/
 import { resetPurchasingMock } from "@/lib/api/purchasing";
 import { bestQuoteIds, rankQuotes, resetRfqMock, rfqApi, type RfqQuote } from "@/lib/api/purchasing/rfq";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { RfqsScreen } from "../rfqs-screen";
+import { partiesApi } from "@/lib/api/parties";
+import { RfqsScreen, useRfqSuppliers } from "../rfqs-screen";
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push, replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/purchasing/rfqs", useSearchParams: () => new URLSearchParams() }));
@@ -49,6 +50,29 @@ afterEach(() => {
 });
 
 describe("ac2_send_flows", () => {
+  it("uses active workspace suppliers and excludes demo suppliers in HTTP mode", async () => {
+    const page = await partiesApi.list({ role: "supplier" }, { limit: 10 });
+    const supplier = page.items[0];
+    const list = vi.spyOn(partiesApi, "list").mockResolvedValue({
+      ...page,
+      items: [
+        { ...supplier, id: "one", display_name: "Test supplier one", is_active: true },
+        { ...supplier, id: "two", display_name: "Test supplier two", is_active: true },
+        { ...supplier, id: "inactive", is_active: false },
+      ],
+    });
+    setApiMode("http");
+    try {
+      const client = makeQueryClient();
+      const { result } = renderHook(() => useRfqSuppliers(), {
+        wrapper: ({ children }) => <QueryClientProvider client={client}>{children}</QueryClientProvider>,
+      });
+      await waitFor(() => expect(result.current.map((s) => s.name)).toEqual(["Test supplier one", "Test supplier two"]));
+      expect(list).toHaveBeenCalledWith({ role: "supplier" }, expect.anything());
+    } finally {
+      list.mockRestore();
+    }
+  });
   it("a draft RFQ is sent with its version and shows the approvals toast with a link", async () => {
     renderScreen();
     const drawer = await openRfq("RFQ-26-0004");
