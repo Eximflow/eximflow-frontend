@@ -208,6 +208,7 @@
     "category": "Kategori",
     "unit": "Temel birim",
     "hs": "HS kodu",
+    "manualHs": "HS kodunu elle girin",
     "hsHint": "6 haneli WCO kodu ya da ulusal bir kod; yalnızca rakamlar kaydedilir.",
     "hsCountry": "HS kodunun ülkesi",
     "origin": "Menşe",

@@ -208,6 +208,7 @@
     "category": "분류",
     "unit": "기본 단위",
     "hs": "HS 코드",
+    "manualHs": "HS 코드 직접 입력",
     "hsHint": "6자리 WCO 코드 또는 국가 코드입니다. 숫자만 저장됩니다.",
     "hsCountry": "HS 코드의 국가",
     "origin": "원산지",

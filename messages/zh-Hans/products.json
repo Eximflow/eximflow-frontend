@@ -208,6 +208,7 @@
     "category": "类别",
     "unit": "基本单位",
     "hs": "HS 编码",
+    "manualHs": "手动输入 HS 编码",
     "hsHint": "6 位 WCO 编码或国家编码；仅保存数字。",
     "hsCountry": "HS 编码所属国家",
     "origin": "原产地",

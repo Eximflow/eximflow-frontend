@@ -48,6 +48,7 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
   const create = useCreateProduct();
   const [d, setD] = useState<Draft>(blank);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [manualHs, setManualHs] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [server, setServer] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -197,7 +198,17 @@ export function NewProductDialog({ open, onClose }: { open: boolean; onClose: ()
           <TextInput label={t("fields.name")} required value={d.name} onChange={(v) => set("name", v)} onBlur={() => blur("name")} error={show("name")} />
           <Select label={t("fields.category")} value={d.category} onChange={(v) => set("category", v as ProductCategory)} options={categoryOptions} />
           <UnitPicker label={t("fields.unit")} required value={d.unit} onChange={(v) => { set("unit", v); blur("unit"); }} error={show("unit")} />
-          <HSCodePicker label={t("fields.hs")} value={d.hs_code} onChange={(v) => { set("hs_code", normalizeHs(v)); blur("hs_code"); }} country={d.hs_country || undefined} error={show("hs_code")} hint={t("fields.hsHint")} />
+          <div className="flex min-w-0 flex-col gap-2">
+            {manualHs ? (
+              <TextInput label={t("fields.hs")} value={d.hs_code} onChange={(v) => set("hs_code", v)} onBlur={() => blur("hs_code")} error={show("hs_code")} hint={t("fields.hsHint")} />
+            ) : (
+              <HSCodePicker label={t("fields.hs")} value={d.hs_code} onChange={(v) => { set("hs_code", normalizeHs(v)); blur("hs_code"); }} country={d.hs_country || undefined} error={show("hs_code")} hint={t("fields.hsHint")} />
+            )}
+            <Checkbox label={t("fields.manualHs")} checked={manualHs} onChange={(on) => {
+              if (!on) set("hs_code", normalizeHs(d.hs_code));
+              setManualHs(on);
+            }} />
+          </div>
           <CountryPicker label={t("fields.hsCountry")} value={d.hs_country} onChange={(v) => set("hs_country", v)} optional />
           <CountryPicker label={t("fields.origin")} value={d.origin_country} onChange={(v) => set("origin_country", v)} optional />
           <TextInput

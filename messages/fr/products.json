@@ -208,6 +208,7 @@
     "category": "Catégorie",
     "unit": "Unité de base",
     "hs": "Code SH",
+    "manualHs": "Saisir le code SH manuellement",
     "hsHint": "Le code OMD à 6 chiffres ou un code national ; seuls les chiffres sont enregistrés.",
     "hsCountry": "Pays du code SH",
     "origin": "Origine",
