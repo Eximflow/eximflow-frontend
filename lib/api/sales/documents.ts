@@ -53,8 +53,24 @@ export function useSalesDocumentHtml(req: SalesDocRequest | null, language?: str
 /** Download the PDF of a generated version (`export_generated_document`). */
 export async function downloadGeneratedPdf(generatedDocumentId: string, filename: string): Promise<void> {
   const res = await fetch(apiUrl(`/generated-documents/${encodeURIComponent(generatedDocumentId)}/export?format=pdf`), { headers: await headers("application/pdf, application/octet-stream") });
+  await savePdf(res, filename);
+}
+
+/** Render a draft without generating a numbered version or opening the browser print UI. */
+export async function downloadDraftPdf(request: Exclude<SalesDocRequest, { generatedDocumentId: string }>, filename: string, language: string) {
+  const res = await fetch(apiUrl("/documents/generate/preview"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(await headers("application/pdf", language)) },
+    body: JSON.stringify(request),
+  });
+  await savePdf(res, filename);
+}
+
+async function savePdf(res: Response, filename: string) {
   if (!res.ok) await fail(res);
-  const blob = await res.blob();
+  const bytes = await res.arrayBuffer();
+  if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Invalid PDF response");
+  const blob = new Blob([bytes], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
