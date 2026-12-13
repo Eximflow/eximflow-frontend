@@ -262,6 +262,7 @@
     "issuer": "Ausgestellt von",
     "issuerPlaceholder": "Ihre Geschäftspartner suchen",
     "aiNote": "Die KI liest die wichtigen Felder samt der Stelle auf der Seite, von der jedes stammt. Sie prüfen, was die KI nicht sicher weiß.",
+    "noManualFields": "Für diesen Dokumenttyp gibt es keine manuell ausfüllbaren Schlüsselfelder.",
     "manualNote": "Das Lesen von Dokumenten ist aus; daher tragen Sie nach dem Hochladen die wichtigen Felder auf der Dokumentseite ein.",
     "another": "Ein weiteres hochladen",
     "submit": "Dokument hochladen",

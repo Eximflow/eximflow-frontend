@@ -262,6 +262,7 @@
     "issuer": "Emitido por",
     "issuerPlaceholder": "Busca en tus contrapartes",
     "aiNote": "La IA lee los campos clave junto con el lugar de la página de donde sale cada uno. Tú revisas aquello de lo que no está segura.",
+    "noManualFields": "Este tipo de documento no tiene campos clave para introducir manualmente.",
     "manualNote": "La lectura de documentos está desactivada, así que escribes los campos clave en la página del documento después de subirlo.",
     "another": "Subir otro",
     "submit": "Subir documento",

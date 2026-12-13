@@ -262,6 +262,7 @@
     "issuer": "Düzenleyen",
     "issuerPlaceholder": "Carilerinizde ara",
     "aiNote": "YZ, önemli alanları her birinin sayfadaki yeriyle birlikte okur. Emin olmadığı şeyleri siz kontrol edersiniz.",
+    "noManualFields": "Bu belge türünde elle girilebilecek temel alan yok.",
     "manualNote": "Belge okuma kapalı olduğu için yüklemeden sonra önemli alanları belge sayfasına siz yazarsınız.",
     "another": "Bir tane daha yükle",
     "submit": "Belgeyi yükle",

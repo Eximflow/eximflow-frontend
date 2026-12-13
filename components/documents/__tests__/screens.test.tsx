@@ -96,6 +96,17 @@ describe("FieldReview (DOC-13 / DOC-05)", () => {
     return { id, fields: await documentsApi.fields(id) };
   }
 
+  it("explains why Other has no manual entry with reading off", async () => {
+    const { id, fields } = await load();
+    const other = { ...fields, document_type_code: "OTHER", groups: [], missing: [] };
+    render(
+      <Providers>
+        <FieldReview documentId={id} fields={other} readOnlyReason={null} ai={false} mode="viewer" activeId={null} onActive={() => {}} />
+      </Providers>,
+    );
+    expect(screen.getByText("This document type has no key fields for manual entry.")).toBeVisible();
+  });
+
   it("puts the fields to check first and confirms the active one with Enter", async () => {
     const { id, fields } = await load();
     const queue = reviewQueue(allFields(fields));

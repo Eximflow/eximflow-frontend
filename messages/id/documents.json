@@ -262,6 +262,7 @@
     "issuer": "Diterbitkan oleh",
     "issuerPlaceholder": "Cari mitra Anda",
     "aiNote": "AI membaca kolom utama beserta tempat di halaman asalnya. Anda memeriksa bagian yang tidak pasti bagi AI.",
+    "noManualFields": "Jenis dokumen ini tidak memiliki kolom utama untuk diisi secara manual.",
     "manualNote": "Pembacaan dokumen dimatikan, jadi Anda mengetik kolom utama di halaman dokumen setelah mengunggah.",
     "another": "Unggah lagi",
     "submit": "Unggah dokumen",

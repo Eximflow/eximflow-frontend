@@ -262,6 +262,7 @@
     "issuer": "Issued by",
     "issuerPlaceholder": "Search your parties",
     "aiNote": "The AI reads the key fields with the place on the page each comes from. You check what it isn't sure about.",
+    "noManualFields": "This document type has no key fields for manual entry.",
     "manualNote": "Document reading is off, so you type the key fields on the document page after uploading.",
     "another": "Upload another",
     "submit": "Upload document",

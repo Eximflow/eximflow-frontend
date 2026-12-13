@@ -262,6 +262,7 @@
     "issuer": "Dikeluarkan oleh",
     "issuerPlaceholder": "Cari rakan niaga anda",
     "aiNote": "AI membaca medan utama bersama tempat pada halaman setiap satu datang. Anda menyemak apa yang AI tidak pasti.",
+    "noManualFields": "Jenis dokumen ini tiada medan utama untuk diisi secara manual.",
     "manualNote": "Pembacaan dokumen dimatikan, jadi anda menaip medan utama pada halaman dokumen selepas memuat naik.",
     "another": "Muat naik yang lain",
     "submit": "Muat naik dokumen",
