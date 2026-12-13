@@ -116,3 +116,10 @@ describe("ACC-05 workspace switcher (#11)", () => {
     expect(value.signInDemo).toHaveBeenCalledWith("demo_sales", "org_demo_lakeshore");
   });
 });
+
+it("hides an unknown workspace region and displays a configured origin", async () => {
+  backend([{ ...GULF, country: "ZZ" }, { ...NO_ORG, country: "IN" }]);
+  renderIn(session("clerk"), <WorkspaceList onDone={vi.fn()} />);
+  expect(await item("Gulf Trading FZE")).not.toHaveTextContent(/ZZ|Unknown Region/);
+  expect(await item("Orphan Exports")).toHaveTextContent("India");
+});
