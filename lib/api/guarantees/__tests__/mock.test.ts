@@ -123,3 +123,11 @@ describe("guarantees mock follows the backend's rules", () => {
     expect((await api.update(g.id, { bank_ref: "HB/1" }, g.version)).bank_ref).toBe("HB/1");
   });
 });
+
+it("preserves a seeded guarantee deep link across two reloads", async () => {
+  const record = (await api.list({})).items.find((g) => g.our_ref === "BG-ADV-0007")!;
+  for (let i = 0; i < 2; i++) {
+    resetGuaranteeDb();
+    expect((await api.get(record.id)).our_ref).toBe(record.our_ref);
+  }
+});
