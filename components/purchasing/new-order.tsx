@@ -10,7 +10,8 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useUnsavedWork } from "@/components/shell/system-banners";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useT } from "@/lib/i18n";
-import { chargeRules, minorUnits, SALES_ORDERS, toPoLinesIn, validatePoGrid, type PurchaseOrderCreate } from "@/lib/api/purchasing";
+import { useSalesOrders } from "@/lib/api/sales-orders/hooks";
+import { chargeRules, minorUnits, toPoLinesIn, validatePoGrid, type PurchaseOrderCreate } from "@/lib/api/purchasing";
 import { useCreatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { Section, useApiErrorText, useApiFieldErrors, useIssueText, usePermSet, useToday } from "@/components/products/shared";
 import { NoAccess } from "@/components/shell/states";
@@ -50,6 +51,7 @@ export function NewPurchaseOrderScreen() {
   const today = useToday();
   const { perms, ready } = usePermSet();
   const create = useCreatePurchaseOrder();
+  const orders = useSalesOrders({ status: ["draft", "pi_issued", "confirmed", "partially_shipped"], limit: 100 });
   const blankHeader = (): Header => ({ supplier_id: "", currency: "INR", incoterm: "", incoterm_place: "", payment_terms: "", order_date: today, cargo_ready_date: "", sales_order_id: params.get("sales_order") ?? "", freight_amount: "", insurance_amount: "", insurance_rate_pct: "", insurance_cover_pct: "110", discount_pct: "", notes: "" });
   const [h, setH] = useState<Header>(blankHeader);
   const [rows, setRows] = useState<PoRow[]>(() => [blankPoRow(), blankPoRow()]);
@@ -231,7 +233,7 @@ export function NewPurchaseOrderScreen() {
             <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5">
               <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={(v) => set("supplier_id", v)} error={errs.supplier_id} className="sm:col-span-2" />
               <CurrencyPicker label={t("terms.currency")} required value={h.currency} onChange={(v) => set("currency", v || "INR")} />
-              <Select label={t("create.salesOrder")} value={h.sales_order_id} onChange={(v) => set("sales_order_id", v)} options={[{ value: "", label: t("create.noSalesOrder") }, ...SALES_ORDERS.map((s) => ({ value: s.id, label: `${s.ref} · ${s.buyer}` }))]} />
+              <Select label={t("create.salesOrder")} value={h.sales_order_id} onChange={(v) => set("sales_order_id", v)} options={[{ value: "", label: t("create.noSalesOrder") }, ...orders.items.map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))]} />
               <DateInput label={t("record.orderDate")} value={h.order_date} onChange={(v) => set("order_date", v ?? today)} />
               <DateInput label={t("terms.cargoReady")} value={h.cargo_ready_date} onChange={(v) => set("cargo_ready_date", v ?? "")} />
               <TextInput label={t("terms.paymentTerms")} value={h.payment_terms} onChange={(v) => set("payment_terms", v)} placeholder={t("create.paymentPlaceholder")} className="sm:col-span-2" />

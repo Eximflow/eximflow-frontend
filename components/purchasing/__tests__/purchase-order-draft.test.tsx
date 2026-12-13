@@ -13,6 +13,7 @@ import { defineMockOp, setApiMode } from "@/lib/api/core";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
+import { salesOrdersMock } from "@/lib/api/sales-orders/mock";
 import { SALES_ORDERS } from "@/lib/api/purchasing";
 import { productsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -82,6 +83,20 @@ async function draft(text = "Offer 11/26: Sorbitol 70% 18,000 KGM, ready 10 Jan 
 }
 
 describe("purchase order draft", () => {
+  it("offers only Not linked in a workspace without open orders", async () => {
+    search.value = "";
+    const page = await salesOrdersMock.list({});
+    const list = vi.spyOn(salesOrdersMock, "list").mockResolvedValue({ ...page, items: [] });
+    try {
+      render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+      await waitFor(() => expect(list).toHaveBeenCalled());
+      await userEvent.click(await screen.findByRole("combobox", { name: /For sales order/ }));
+      expect(await screen.findByRole("option", { name: "Not linked" })).toBeTruthy();
+      expect(screen.getAllByRole("option")).toHaveLength(1);
+    } finally {
+      list.mockRestore();
+    }
+  });
   it("ac1_draft_fills_po_form", async () => {
     const seen = spyRequests();
     render(<NewPurchaseOrderScreen />, { wrapper: Providers });
