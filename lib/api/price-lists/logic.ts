@@ -1,3 +1,4 @@
+import { trimDecimal } from "@/lib/api/setup/decimal";
 /**
  * Pure price-list logic (ports of the backend's price_list_math.py, price_lookup.py and the grid checks in
  * price_list_service.py), so the grid editor, bulk-change preview and clone dialog say what the API will say.
@@ -137,7 +138,7 @@ export function toGridRows(lines: readonly PriceListLineRead[]): GridRow[] {
       packing_id: l.packing_id,
       packing_name: l.packing_name,
       unit: l.unit,
-      moq: l.moq ?? "",
+      moq: trimDecimal(l.moq ?? ""),
       unit_price: l.unit_price,
       breaks: l.breaks.map((b) => ({ min_quantity: b.min_quantity, unit_price: b.unit_price })),
       notes: l.notes ?? "",
