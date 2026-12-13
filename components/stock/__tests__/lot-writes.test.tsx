@@ -77,6 +77,19 @@ describe("STK-02 lot record: releasing a reservation", () => {
 });
 
 describe("STK-03 allocate dialog", () => {
+  it("discards suggestions as soon as demand changes", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<AllocateDialog lotId={lotId(7)} onClose={vi.fn()} />);
+    const input = await screen.findByLabelText(/Quantity needed/);
+    await user.type(input, "50");
+    await user.click(screen.getByRole("button", { name: "Suggest lots" }));
+    await screen.findByRole("button", { name: /Reserve from 1 lot/ });
+    await user.clear(input);
+    await user.type(input, "10");
+    expect(screen.queryByRole("button", { name: /Reserve from/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Reserve" })).toBeDisabled();
+  });
+
   it("asks the backend for the lots, then reserves to the order line with the lot's unit and version", async () => {
     const suggest = vi.spyOn(mockStockApi, "suggestFefo");
     const allocate = vi.spyOn(mockStockApi, "allocate");
