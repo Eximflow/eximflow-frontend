@@ -61,7 +61,9 @@ export function ShipmentsScreen() {
   const newOpen = creating || params.get("new") === "1";
   const closeNew = () => {
     setCreating(false);
-    if (params.get("new")) {
+    if (params.get("new") === "1" && params.get("return") === "/") {
+      router.replace("/");
+    } else if (params.get("new")) {
       const next = new URLSearchParams(params.toString());
       next.delete("new");
       router.replace(`/shipments${next.toString() ? `?${next}` : ""}`, { scroll: false });
