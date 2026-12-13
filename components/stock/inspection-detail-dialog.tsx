@@ -7,7 +7,7 @@ import { Button, Dialog, Select, Skeleton, TextInput, Textarea, useToast } from 
 import { useT } from "@/lib/i18n";
 import { concessionIssue, resultsBody } from "@/lib/api/stock";
 import type { Disposition, Inspection, InspectionOutcome, InspectionUpdate, ResultOutcome } from "@/lib/api/stock";
-import { useInspection, useUpdateInspection } from "@/lib/api/stock/hooks";
+import { useInspection, useLot, useUpdateInspection, useUpdateLot } from "@/lib/api/stock/hooks";
 import { useApiErrorText, useIssueText, useLooseT, usePermSet } from "@/components/products/shared";
 
 const OUTCOME_TONE: Record<InspectionOutcome, "ok" | "block" | "warn"> = { pass: "ok", fail: "block", incomplete: "warn" };
@@ -36,6 +36,10 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const [disposition, setDisposition] = useState<Disposition | null>(null);
   const [reason, setReason] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const holding = disposition === "on_hold" && !!ins?.lot_id;
+  const lot = useLot(holding ? ins?.lot_id : null);
+  const updateLot = useUpdateLot(ins?.lot_id ?? "");
+  const missingReason = holding && !reason.trim();
   const [seeded, setSeeded] = useState<string | null>(null);
   // Seed the form once, when the record first arrives; later refetches don't overwrite what is typed.
   if (ins && seeded !== ins.id) {
@@ -59,10 +63,17 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const had = new Set(ins.results.filter((r) => r.result !== null).map((r) => r.spec_parameter_id));
   const issue = concessionIssue(ins.outcome, disposition, reason);
 
-  /** Sends one PATCH; on success the form is re-seeded from the server's answer, on failure everything typed stays. */
+  /** Place a requested hold first. A refused inspection edit must never release held stock. */
   const send = async (body: InspectionUpdate, done: string) => {
     setError(null);
     try {
+      if (body.disposition === "on_hold" && ins.lot_id) {
+        if (missingReason || !lot.data || lot.error) return;
+        if (lot.data.status !== "on_hold") {
+          await updateLot.mutateAsync({ body: { status: "on_hold", hold_reason: reason.trim() }, version: lot.data.version });
+          toast(t("lot.qcChanged", { status: lt("lotStatus.on_hold") }), { tone: "ok" });
+        }
+      }
       const next = await update.mutateAsync({ body, version: ins.version });
       setTyped(typedFrom(next));
       setDisposition(next.disposition);
@@ -97,7 +108,7 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
             </>
           )}
           {canWrite && ins.status === "completed" && (
-            <Button variant="primary" loading={update.isPending} disabled={!decision || !!issue} onClick={() => decision && void send(decision, t("inspect.dispositionSaved"))}>
+            <Button variant="primary" loading={update.isPending || updateLot.isPending} disabled={!decision || !!issue || missingReason || (holding && (!lot.data || !!lot.error))} onClick={() => decision && void send(decision, t("inspect.dispositionSaved"))}>
               {t("inspect.saveDisposition")}
             </Button>
           )}
@@ -150,7 +161,8 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
                   onChange={(v) => setDisposition(v as Disposition)}
                   options={DISPOSITIONS.map((d) => ({ value: d, label: lt(`inspect.dispositions.${d}`) }))}
                 />
-                <Textarea label={t("inspect.dispositionReason")} optional={!(disposition === "accepted" && ins.outcome !== "pass")} value={reason} onChange={setReason} error={issue ? issueText(issue) : undefined} hint={ins.outcome !== "pass" ? t("inspect.concessionHint") : undefined} />
+                <Textarea label={holding ? t("lot.holdReason") : t("inspect.dispositionReason")} required={holding} optional={!holding && !(disposition === "accepted" && ins.outcome !== "pass")} value={reason} onChange={setReason} error={missingReason ? t("lot.holdReasonRequired") : issue ? issueText(issue) : undefined} hint={holding ? t("lot.qcBody") : ins.outcome !== "pass" ? t("inspect.concessionHint") : undefined} />
+                {holding && lot.error && <ErrorPanel error={lot.error} onRetry={() => void lot.refetch()} />}
               </>
             ) : (
               <p className="m-0 text-[13.5px] text-ink-2">{ins.disposition ? lt(`inspect.dispositions.${ins.disposition}`) : "—"}</p>
