@@ -156,7 +156,7 @@ function Entry({ entry: e, who, subjectName }: { entry: AuditEntry; who: string 
             {e.ai_run_id && (
               <>
                 <span aria-hidden="true">·</span>
-                <Link href={`/ai/runs/${e.ai_run_id}`} className="hit-y text-action hover:underline">
+                <Link href={`/ai/activity/${encodeURIComponent(e.ai_run_id)}`} className="hit-y text-action hover:underline">
                   {t("audit.seeRun")}
                 </Link>
               </>

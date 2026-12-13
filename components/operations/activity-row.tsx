@@ -43,7 +43,7 @@ export function ActivityRow({ event: e, people, now, dense, live }: { event: Act
             </Link>
           )}
           {runId && (
-            <Link href={`/ai/runs/${encodeURIComponent(runId)}`} className="text-[11.5px] text-ink-4 hover:text-action">
+            <Link href={`/ai/activity/${encodeURIComponent(runId)}`} className="text-[11.5px] text-ink-4 hover:text-action">
               {t("activity.viewRun")}
             </Link>
           )}
