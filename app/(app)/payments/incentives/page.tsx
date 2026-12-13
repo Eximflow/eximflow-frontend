@@ -1,3 +1,4 @@
+import { DemoClaim } from "@/components/reports/demo-record";
 // INC-01 Incentives
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -12,7 +13,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Page() {
   return (
     <Suspense>
-      <IncentivesScreen />
+      <DemoClaim>
+        <IncentivesScreen />
+      </DemoClaim>
     </Suspense>
   );
 }
