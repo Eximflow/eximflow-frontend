@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { importRowAction, isImportKind, wizardStep, type ImportRecord } from "@/lib/api/data-imports";
 import { useImports } from "@/lib/api/data-imports/hooks";
-import { isDownloadable, isRunning, statusTone, type ExportJob } from "@/lib/api/data-exports";
+import { canRequestDownload, exportsApi, isDownloadable, isRunning, statusTone, type ExportJob } from "@/lib/api/data-exports";
 import { useExports } from "@/lib/api/data-exports/hooks";
 import { exportDownloadable, isOpen } from "@/lib/api/workspace";
 import { useDataRequests, useRequestWorkspaceExport } from "@/lib/api/workspace/hooks";
@@ -134,6 +134,40 @@ function Imports() {
   );
 }
 
+function ExportDownload({ job }: { job: ExportJob }) {
+  const { t } = useDataT();
+  const run = useRun();
+  const [busy, setBusy] = useState(false);
+  const [expired, setExpired] = useState(false);
+  if (job.status !== "ready") return null;
+  if (expired || !canRequestDownload(job)) return <span className="text-[12px] text-ink-4">{t("exports.linkExpired")}</span>;
+
+  async function download() {
+    setBusy(true);
+    try {
+      // Fetch a new short-lived URL and recheck permissions at click time.
+      const fresh = await run(() => exportsApi().get(job.id));
+      if (!fresh) return;
+      if (!canRequestDownload(fresh) || !isDownloadable(fresh)) {
+        setExpired(true);
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = fresh.download_url!;
+      link.download = fresh.file_name ?? "";
+      link.click();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Button variant="ghost" size="sm" icon={<IconDownload size={13} />} loading={busy} onClick={() => void download()}>
+      {t("exports.download")}
+    </Button>
+  );
+}
+
 function Exports() {
   const { t, tx } = useDataT();
   const q = useExports();
@@ -164,14 +198,7 @@ function Exports() {
                 {tx(`exports.status.${e.status}`)}
               </StatusLabel>
               <span className="justify-self-end">
-                {isDownloadable(e) ? (
-                  <a href={e.download_url!} download={e.file_name ?? undefined} className="inline-flex h-8 items-center gap-1.5 rounded-control px-2.5 text-[12.5px] font-medium text-action hover:bg-subtle touch:h-11">
-                    <IconDownload size={13} />
-                    {t("exports.download")}
-                  </a>
-                ) : e.status === "ready" ? (
-                  <span className="text-[12px] text-ink-4">{t("exports.linkExpired")}</span>
-                ) : null}
+                <ExportDownload job={e} />
               </span>
             </li>
           ))}

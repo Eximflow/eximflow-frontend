@@ -3,7 +3,7 @@ import { setApiMode } from "@/lib/api/core";
 import { mockExportTiming } from "@/lib/api/exports";
 import { resetSetupMocks, setMockActor } from "@/lib/api/setup/mock-kit";
 import { fails } from "@/lib/api/setup/__tests__/helpers";
-import { allowedFilters, defaultColumns, exportFileName, exportsMock as m, formatBytes, isDownloadable, isRunning, statusTone } from "@/lib/api/data-exports";
+import { canRequestDownload, allowedFilters, defaultColumns, exportFileName, exportsMock as m, formatBytes, isDownloadable, isRunning, statusTone } from "@/lib/api/data-exports";
 
 beforeEach(() => {
   resetSetupMocks();
@@ -13,6 +13,14 @@ beforeEach(() => {
 afterEach(() => setApiMode(null));
 
 describe("data exports", () => {
+  it("distinguishes file retention from short-lived download links", () => {
+    const history = { status: "ready" as const, expires_at: "2026-12-20T00:00:00Z", download_url: null };
+    const end = Date.parse(history.expires_at);
+    expect(isDownloadable(history, end - 1)).toBe(false);
+    expect(canRequestDownload(history, end - 1)).toBe(true);
+    expect(canRequestDownload(history, end)).toBe(false);
+    expect(canRequestDownload({ ...history, status: "expired" }, end - 1)).toBe(false);
+  });
   it("helpers", async () => {
     const [parties] = await m.resources();
     expect(defaultColumns(parties).length).toBeGreaterThan(0);

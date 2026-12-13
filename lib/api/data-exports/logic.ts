@@ -21,6 +21,11 @@ export function isRunning(e: Pick<ExportJob, "status">): boolean {
   return e.status === "queued" || e.status === "running";
 }
 
+/** History omits signed URLs. Only the file retention deadline controls availability here. */
+export function canRequestDownload(e: Pick<ExportJob, "status" | "expires_at">, now = Date.now()): boolean {
+  return e.status === "ready" && (!e.expires_at || Date.parse(e.expires_at) > now);
+}
+
 export function isDownloadable(e: Pick<ExportJob, "status" | "download_url" | "download_expires_at">, now = Date.now()): boolean {
   return e.status === "ready" && !!e.download_url && (!e.download_expires_at || Date.parse(e.download_expires_at) > now);
 }
