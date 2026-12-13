@@ -85,8 +85,11 @@ function CompanyForm({ tenant, canEdit }: { tenant: Tenant; canEdit: boolean }) 
         p.onChange(v);
         setCountry(v);
         if (!p.value && !p.values.base_currency && tenant.country === "ZZ") {
-          for (const [key, value] of Object.entries(companyDefaults(v))) {
-            if (value && (key === "base_currency" || p.values[key] === String(tenant[key as "timezone" | "fiscal_year_start_month"]))) p.setValue(key, value);
+          const defaults = companyDefaults(v);
+          if (defaults.base_currency) p.setValue("base_currency", defaults.base_currency);
+          if (defaults.timezone && p.values.timezone === tenant.timezone) p.setValue("timezone", defaults.timezone);
+          if (defaults.fiscal_year_start_month && p.values.fiscal_year_start_month === String(tenant.fiscal_year_start_month)) {
+            p.setValue("fiscal_year_start_month", defaults.fiscal_year_start_month);
           }
         }
       }} invalid={p.invalid} disabled={p.disabled} />,

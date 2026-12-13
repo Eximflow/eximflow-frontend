@@ -4,7 +4,7 @@ export function companyCountry(address: string | undefined | null, home: string)
   return [address, home].find((value) => value && value !== "ZZ") ?? "";
 }
 
-export function companyDefaults(country: string) {
+export function companyDefaults(country: string): Partial<Record<"base_currency" | "fiscal_year_start_month" | "timezone", string>> {
   if (!country || country === "ZZ") return {};
   return {
     base_currency: homeCurrency(country),
