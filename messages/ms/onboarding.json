@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Rakan niaga",
       "products": "Produk",
-      "contacts": "Kenalan"
+      "contacts": "Kenalan",
+      "open_shipments": "penghantaran terbuka"
     },
     "kindHelp": {
       "parties": "Pembeli, pembekal, pengurus penghantaran dan bank.",
       "products": "SKU dengan kod HS, unit dan asal.",
-      "contacts": "Individu antara rakan niaga anda, dengan e-mel dan telefon."
+      "contacts": "Individu antara rakan niaga anda, dengan e-mel dan telefon.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Mula import",
     "planned": "Akan datang: {list}.",

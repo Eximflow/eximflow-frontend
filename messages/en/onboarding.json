@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Parties",
       "products": "Products",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "open shipments"
     },
     "kindHelp": {
       "parties": "Buyers, suppliers, forwarders and banks.",
       "products": "SKUs with HS codes, units and origin.",
-      "contacts": "People at your parties, with email and phone."
+      "contacts": "People at your parties, with email and phone.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Start import",
     "planned": "Coming soon: {list}.",

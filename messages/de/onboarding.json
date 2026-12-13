@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     },
     "kindHelp": {
       "parties": "Käufer, Lieferanten, Spediteure und Banken.",
       "products": "Artikel mit HS-Codes, Einheiten und Ursprung.",
-      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon."
+      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Import starten",
     "planned": "Demnächst: {list}.",

@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Tiers",
       "products": "Produits",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "expéditions en cours"
     },
     "kindHelp": {
       "parties": "Acheteurs, fournisseurs, transitaires et banques.",
       "products": "Références avec codes SH, unités et origine.",
-      "contacts": "Les personnes chez vos tiers, avec e-mail et téléphone."
+      "contacts": "Les personnes chez vos tiers, avec e-mail et téléphone.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Lancer l’import",
     "planned": "Bientôt disponible : {list}.",

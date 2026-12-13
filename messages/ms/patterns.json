@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "rakan niaga",
       "products": "produk",
-      "contacts": "kenalan"
+      "contacts": "kenalan",
+      "open_shipments": "penghantaran terbuka"
     },
     "unavailable": {
       "title": "Import ini belum boleh dibuka di sini",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "Rakan niaga",
       "products": "Produk",
-      "contacts": "Kenalan"
+      "contacts": "Kenalan",
+      "open_shipments": "penghantaran terbuka"
     }
   },
   "doc": {

@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     },
     "unavailable": {
       "title": "ยังเปิดการนำเข้านี้ที่นี่ไม่ได้",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     }
   },
   "doc": {

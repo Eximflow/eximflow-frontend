@@ -68,7 +68,7 @@ export function HomeScreen() {
         actions={
           canCreate ? (
             <>
-              <ButtonLink href="/import?kind=shipments" variant="secondary" icon={<IconUpload size={14} />} className="max-md:hidden">
+              <ButtonLink href="/settings/data/import?kind=open_shipments&return=/" variant="secondary" icon={<IconUpload size={14} />} className="max-md:hidden">
                 {t("actions.import")}
               </ButtonLink>
               <ButtonLink href="/shipments?new=1" variant="primary">
@@ -601,7 +601,7 @@ function FirstRun() {
       {canCreate && (
         <div className="flex flex-wrap justify-center gap-2">
           <ButtonLink href="/shipments?new=1" variant="primary">{t("actions.newShipment")}</ButtonLink>
-          <ButtonLink href="/import?kind=shipments" variant="secondary" icon={<IconUpload size={14} />}>{t("actions.import")}</ButtonLink>
+          <ButtonLink href="/settings/data/import?kind=open_shipments&return=/" variant="secondary" icon={<IconUpload size={14} />}>{t("actions.import")}</ButtonLink>
         </div>
       )}
       <p className="m-0 inline-flex items-center gap-1.5 text-[12px] text-ink-4">

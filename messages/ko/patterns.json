@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     },
     "unavailable": {
       "title": "이 가져오기는 아직 여기서 열 수 없습니다",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     }
   },
   "doc": {

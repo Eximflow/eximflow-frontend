@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "soggetti",
       "products": "prodotti",
-      "contacts": "contatti"
+      "contacts": "contatti",
+      "open_shipments": "spedizioni aperte"
     },
     "unavailable": {
       "title": "Questa importazione non può ancora essere aperta qui",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "Soggetti",
       "products": "Prodotti",
-      "contacts": "Contatti"
+      "contacts": "Contatti",
+      "open_shipments": "spedizioni aperte"
     }
   },
   "doc": {

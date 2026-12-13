@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     },
     "status": {
       "mapping_proposed": "คอลัมน์ที่ต้องจับคู่",

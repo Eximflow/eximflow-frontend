@@ -625,7 +625,8 @@
   "kinds": {
    "parties": "đối tác",
    "products": "sản phẩm",
-   "contacts": "liên hệ"
+   "contacts": "liên hệ",
+      "open_shipments": "lô hàng đang mở"
   },
   "unavailable": {
    "title": "Chưa thể mở lần nhập này ở đây",
@@ -692,7 +693,8 @@
   "kindLabels": {
    "parties": "Đối tác",
    "products": "Sản phẩm",
-   "contacts": "Liên hệ"
+   "contacts": "Liên hệ",
+      "open_shipments": "lô hàng đang mở"
   }
  },
  "doc": {

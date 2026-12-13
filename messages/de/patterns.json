@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     },
     "unavailable": {
       "title": "Dieser Import kann hier noch nicht geöffnet werden",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     }
   },
   "doc": {

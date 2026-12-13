@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "mitra",
       "products": "produk",
-      "contacts": "kontak"
+      "contacts": "kontak",
+      "open_shipments": "pengiriman terbuka"
     },
     "unavailable": {
       "title": "Impor ini belum dapat dibuka di sini",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "Mitra",
       "products": "Produk",
-      "contacts": "Kontak"
+      "contacts": "Kontak",
+      "open_shipments": "pengiriman terbuka"
     }
   },
   "doc": {

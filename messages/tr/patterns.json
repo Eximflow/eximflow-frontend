@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "cari",
       "products": "ürün",
-      "contacts": "kişi"
+      "contacts": "kişi",
+      "open_shipments": "açık sevkiyatlar"
     },
     "unavailable": {
       "title": "Bu içe aktarma henüz burada açılamıyor",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "Cariler",
       "products": "Ürünler",
-      "contacts": "Kişiler"
+      "contacts": "Kişiler",
+      "open_shipments": "açık sevkiyatlar"
     }
   },
   "doc": {

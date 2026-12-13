@@ -625,7 +625,8 @@
     "kinds": {
       "parties": "客戶及夥伴",
       "products": "產品",
-      "contacts": "聯絡人"
+      "contacts": "聯絡人",
+      "open_shipments": "未完成貨運"
     },
     "unavailable": {
       "title": "此匯入項目暫時無法在此開啟",
@@ -692,7 +693,8 @@
     "kindLabels": {
       "parties": "客戶及夥伴",
       "products": "產品",
-      "contacts": "聯絡人"
+      "contacts": "聯絡人",
+      "open_shipments": "未完成貨運"
     }
   },
   "doc": {

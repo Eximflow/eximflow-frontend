@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Đối tác",
       "products": "Sản phẩm",
-      "contacts": "Liên hệ"
+      "contacts": "Liên hệ",
+      "open_shipments": "lô hàng đang mở"
     },
     "kindHelp": {
       "parties": "Người mua, nhà cung cấp, công ty giao nhận và ngân hàng.",
       "products": "SKU kèm mã HS, đơn vị và xuất xứ.",
-      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại."
+      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Bắt đầu nhập",
     "planned": "Sắp có: {list}.",

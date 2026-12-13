@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Soggetti",
       "products": "Prodotti",
-      "contacts": "Contatti"
+      "contacts": "Contatti",
+      "open_shipments": "spedizioni aperte"
     },
     "kindHelp": {
       "parties": "Clienti, fornitori, spedizionieri e banche.",
       "products": "SKU con codici HS, unità e origine.",
-      "contacts": "Persone presso i Suoi soggetti, con e-mail e telefono."
+      "contacts": "Persone presso i Suoi soggetti, con e-mail e telefono.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Avvia importazione",
     "planned": "Prossimamente: {list}.",

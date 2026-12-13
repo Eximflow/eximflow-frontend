@@ -4,8 +4,8 @@ import { importRowAction, isImportKind } from "@/lib/api/data-imports";
 const summary = { valid: 0, invalid: 0, duplicate: 0, created: 0, pending: 0, skipped: 0 };
 
 describe("imports of a kind these screens don't offer yet", () => {
-  it("knows the three kinds the wizard offers", () => {
-    expect(["parties", "products", "contacts"].every((k) => isImportKind(k as "parties"))).toBe(true);
+  it("knows the four kinds the wizard offers", () => {
+    expect(["parties", "products", "contacts", "open_shipments"].every((k) => isImportKind(k as "parties"))).toBe(true);
     expect(isImportKind("price_lists")).toBe(false);
     expect(isImportKind("open_realisations")).toBe(false);
   });

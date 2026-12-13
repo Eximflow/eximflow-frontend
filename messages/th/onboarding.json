@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     },
     "kindHelp": {
       "parties": "ผู้ซื้อ ซัพพลายเออร์ ฟอร์เวิร์ดเดอร์ และธนาคาร",
       "products": "SKU พร้อมรหัส HS หน่วย และแหล่งกำเนิด",
-      "contacts": "บุคคลของคู่ค้า พร้อมอีเมลและโทรศัพท์"
+      "contacts": "บุคคลของคู่ค้า พร้อมอีเมลและโทรศัพท์",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "เริ่มนำเข้า",
     "planned": "เร็ว ๆ นี้: {list}",

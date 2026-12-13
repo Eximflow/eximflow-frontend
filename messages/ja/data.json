@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "取引先",
       "products": "製品",
-      "contacts": "連絡先"
+      "contacts": "連絡先",
+      "open_shipments": "未完了の出荷"
     },
     "status": {
       "mapping_proposed": "照合する列",

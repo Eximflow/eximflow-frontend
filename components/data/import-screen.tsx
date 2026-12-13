@@ -11,8 +11,8 @@ import { ErrorPanel, FormSkeleton, ImportWizard } from "@/components/patterns";
 
 registerSetupDomains();
 
-const KINDS: ImportKind[] = ["parties", "products", "contacts"];
-const LIST: Record<ImportKind, string> = { parties: "/parties", products: "/products", contacts: "/parties" };
+const KINDS: ImportKind[] = ["parties", "products", "contacts", "open_shipments"];
+const LIST: Record<ImportKind, string> = { parties: "/parties", products: "/products", contacts: "/parties", open_shipments: "/shipments" };
 
 /** Only same-site paths may be a return target. */
 function safeReturn(v: string | null): string | null {
