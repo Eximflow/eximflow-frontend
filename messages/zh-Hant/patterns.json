@@ -622,6 +622,7 @@
     "nothing": "{country} 套件在此不需要任何資料。"
   },
   "import": {
+    "singular": {"parties": "家公司", "products": "個產品", "contacts": "位聯絡人"},
     "kinds": {
       "parties": "客戶及夥伴",
       "products": "產品",
@@ -676,7 +677,7 @@
     "fixBody": "直接在此編輯格；每列會在你修改時重新核對。未修正的列會被略過。",
     "validCount": "{count} 列可匯入",
     "invalidCount": "{count} 列有問題",
-    "duplicateCount": "{count} 列已存在於 EximFlow",
+    "duplicateCount": "重複列 ({count})",
     "confirmTitle": "建立{noun}",
     "skippedTitle": "{count, plural, other {# 列將被略過}}",
     "invalidSkipped": "{count, plural, other {# 列有問題}}",

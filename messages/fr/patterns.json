@@ -622,6 +622,7 @@
     "nothing": "Le pack {country} ne demande rien ici."
   },
   "import": {
+    "singular": {"parties": "entreprise", "products": "produit", "contacts": "contact"},
     "kinds": {
       "parties": "tiers",
       "products": "produits",
@@ -676,7 +677,7 @@
     "fixBody": "Modifiez les cellules ici même ; chaque ligne est revérifiée au fur et à mesure. Les lignes non corrigées sont ignorées.",
     "validCount": "{count} prêtes",
     "invalidCount": "{count} avec des problèmes",
-    "duplicateCount": "{count} déjà dans EximFlow",
+    "duplicateCount": "lignes en double ({count})",
     "confirmTitle": "Créer : {noun}",
     "skippedTitle": "{count, plural, one {# ligne sera ignorée} other {# lignes seront ignorées}}",
     "invalidSkipped": "{count, plural, one {# ligne avec des problèmes} other {# lignes avec des problèmes}}",

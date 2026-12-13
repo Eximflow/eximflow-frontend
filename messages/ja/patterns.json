@@ -622,6 +622,7 @@
     "nothing": "{country}の国別パックでは、ここで入力する項目はありません。"
   },
   "import": {
+    "singular": {"parties": "取引先", "products": "製品", "contacts": "連絡先"},
     "kinds": {
       "parties": "取引先",
       "products": "製品",
@@ -676,7 +677,7 @@
     "fixBody": "ここでセルを直接編集できます。修正するたびに各行を再確認します。修正しなかった行は取り込まれません。",
     "validCount": "{count} 件準備完了",
     "invalidCount": "{count} 件に問題あり",
-    "duplicateCount": "{count} 件はEximFlowに登録済み",
+    "duplicateCount": "重複行 ({count})",
     "confirmTitle": "{noun}を作成",
     "skippedTitle": "{count, plural, other {# 行を除外します}}",
     "invalidSkipped": "{count, plural, other {問題のある # 行}}",

@@ -3,6 +3,7 @@
 // IMX-02 Import wizard (plan §5.9, focus layout): template → upload → match columns (by hand or Suggested by AI)
 // → fix invalid rows in a grid → confirm. Nothing is created until the last step; confirming twice creates nothing.
 import Link from "next/link";
+import { skippedRows } from "./result";
 import { useMemo, useRef, useState, type DragEvent } from "react";
 import { etagFor } from "@/lib/api/core/etag";
 import { errorMessage } from "@/lib/api/core/errors";
@@ -128,6 +129,7 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
   const tpl = template.data ?? TEMPLATES[kind];
   const fieldLabel = (fld: ImportField) => tpl.fields.find((x) => x.field === fld)?.header ?? fld;
   const noun = t(`import.kinds.${kind}`);
+  const recordNoun = (count: number) => count === 1 && (kind === "parties" || kind === "products" || kind === "contacts") ? t(`import.singular.${kind}`) : noun;
 
   const send = async (file: File) => {
     setError(null);
@@ -422,7 +424,7 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
             )}
             {(duplicates.items.length > 0 || step === "confirm") && (
               <details className="rounded-card border border-line-soft bg-subtle px-3.5 py-2.5 text-[13px]" open={step === "confirm"}>
-                <summary className="cursor-pointer text-ink-2">{t("import.skippedTitle", { count: duplicates.items.length + (step === "confirm" ? (summary.invalid ?? 0) : 0) })}</summary>
+                <summary className="cursor-pointer text-ink-2">{t("import.skippedTitle", { count: (summary.duplicate ?? 0) + (step === "confirm" ? (summary.invalid ?? 0) : 0) })}</summary>
                 <ul className="m-0 mt-2 flex list-none flex-col gap-1 p-0 text-[12.5px] text-ink-3">
                   {duplicates.items.map((r) => (
                     <li key={r.row_number}>
@@ -447,7 +449,7 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
                     {t("import.back")}
                   </button>
                   <button type="button" disabled={confirm.isPending || (summary.valid ?? 0) === 0} onClick={() => void finish()} className="h-9 rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink disabled:opacity-40 touch:h-11 max-md:flex-1">
-                    {confirm.isPending ? t("create.creating") : t("import.create", { count: summary.valid ?? 0, noun })}
+                    {confirm.isPending ? t("create.creating") : t("import.create", { count: summary.valid ?? 0, noun: recordNoun(summary.valid ?? 0) })}
                   </button>
                 </>
               )}
@@ -460,8 +462,10 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
             <span className="flex size-12 items-center justify-center rounded-full bg-ok-tint text-ok-ink">
               <IconCheck size={22} />
             </span>
-            <h2 className="m-0 text-[18px] font-semibold">{t("import.created", { count: job.summary.created ?? 0, noun })}</h2>
-            <p className="m-0 max-w-md text-[13.5px] text-ink-3">{t("import.createdBody", { skipped: job.summary.skipped ?? 0 })}</p>
+            <h2 className="m-0 text-[18px] font-semibold">{t("import.created", { count: job.summary.created ?? 0, noun: recordNoun(job.summary.created ?? 0) })}</h2>
+            <p className="m-0 max-w-md text-[13.5px] text-ink-3">{t("import.createdBody", { skipped: skippedRows(job) })}</p>
+            {job.summary.invalid > 0 && <p className="m-0 text-[13px] text-block-ink">{t("import.invalidSkipped", { count: job.summary.invalid })}</p>}
+            {job.summary.duplicate > 0 && <p className="m-0 text-[13px] text-ink-3">{t("import.duplicateCount", { count: job.summary.duplicate })}</p>}
             <div className="mt-2 flex flex-wrap justify-center gap-2">
               {resultHref && (
                 <Link href={resultHref(kind)} className="flex h-9 items-center rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink hover:text-on-ink touch:h-11">

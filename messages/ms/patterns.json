@@ -622,6 +622,7 @@
     "nothing": "Pek {country} tidak meminta apa-apa di sini."
   },
   "import": {
+    "singular": {"parties": "pihak", "products": "produk", "contacts": "kenalan"},
     "kinds": {
       "parties": "rakan niaga",
       "products": "produk",
@@ -676,7 +677,7 @@
     "fixBody": "Sunting sel di sini; setiap baris disemak semula semasa anda bekerja. Baris yang tidak anda betulkan akan dilangkau.",
     "validCount": "{count} sedia",
     "invalidCount": "{count} bermasalah",
-    "duplicateCount": "{count} sudah ada dalam EximFlow",
+    "duplicateCount": "baris pendua ({count})",
     "confirmTitle": "Cipta {noun}",
     "skippedTitle": "{count, plural, one {# baris akan dilangkau} other {# baris akan dilangkau}}",
     "invalidSkipped": "{count, plural, one {# baris bermasalah} other {# baris bermasalah}}",

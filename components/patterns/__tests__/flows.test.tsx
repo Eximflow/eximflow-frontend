@@ -8,6 +8,7 @@ import { resetTasksMock } from "@/lib/api/tasks";
 import { patternsT } from "../i18n";
 import { CreateDrawer } from "../form/create";
 import { packFields } from "../form/pack-form";
+import { skippedRows } from "../import/result";
 import { ImportWizard } from "../import/import-wizard";
 import { CommentsPanel } from "../panels/comments";
 import { HistoryList } from "../panels/history";
@@ -127,6 +128,10 @@ describe("History (W-06)", () => {
 
 describe("Import wizard (IMX-02)", () => {
   afterEach(() => resetImportsMock());
+  it.each([[9, 1, 0], [1, 0, 1], [1, 1, 0], [2, 0, 0]])("counts rejected and duplicate rows after %i creations", (created, invalid, duplicate) => {
+    const summary = { created, invalid, duplicate, skipped: 0, pending: 0, valid: 0 };
+    expect(skippedRows({ summary, row_count: created + invalid + duplicate })).toBe(invalid + duplicate);
+  });
   it("goes from upload to created records, fixing rows on the way", async () => {
     const onDone = vi.fn();
     renderWithProviders(<ImportWizard kind="parties" closeHref="/parties" onDone={onDone} />);

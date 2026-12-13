@@ -622,6 +622,7 @@
     "nothing": "{country} 规则包在此处不需要填写任何内容。"
   },
   "import": {
+    "singular": {"parties": "家公司", "products": "个产品", "contacts": "位联系人"},
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
@@ -676,7 +677,7 @@
     "fixBody": "可直接在此编辑单元格；修改时每行都会重新检查。未修正的行将被跳过。",
     "validCount": "{count} 行可导入",
     "invalidCount": "{count} 行有问题",
-    "duplicateCount": "{count} 行已存在于 EximFlow",
+    "duplicateCount": "重复行 ({count})",
     "confirmTitle": "创建{noun}",
     "skippedTitle": "{count, plural, other {将跳过 # 行}}",
     "invalidSkipped": "{count, plural, other {# 行有问题}}",
