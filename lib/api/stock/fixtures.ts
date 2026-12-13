@@ -126,6 +126,8 @@ function lot(n: number, seed: LotSeed, ageDays: number): LotDetail {
     container_id: null,
     destination: "warehouse",
     origin_country: "IN",
+    job_work_order_id: null,
+    job_work_receipt_id: null,
     source: opening ? "opening" : "receipt",
     notes: null,
     costs_visible: true,

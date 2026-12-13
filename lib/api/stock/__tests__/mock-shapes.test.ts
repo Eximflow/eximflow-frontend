@@ -7,7 +7,7 @@ import { lotId } from "../fixtures";
 // Every key of the backend's LotRead, typed so that a contract change breaks this at compile time.
 const LOT_KEYS: Record<keyof Schema<"LotRead">, true> = {
   allocated_qty: true, available_qty: true, batch_number: true, container_id: true, cost_currency: true, costs_visible: true, created_at: true, destination: true,
-  expires_on: true, expiry_state: true, expiry_state_label: true, goods_receipt_id: true, goods_receipt_ref: true, hold_reason: true, id: true, location_id: true,
+  expires_on: true, expiry_state: true, expiry_state_label: true, goods_receipt_id: true, goods_receipt_ref: true, hold_reason: true, id: true, job_work_order_id: true, job_work_receipt_id: true, location_id: true,
   location_label: true, manufactured_on: true, notes: true, on_hand_qty: true, origin_country: true, product_id: true, product_name: true, product_sku: true,
   purchase_order_line_id: true, received_qty: true, ref: true, source: true, status: true, status_label: true, supplier_id: true, supplier_name: true, unit: true,
   unit_cost: true, updated_at: true, version: true,
