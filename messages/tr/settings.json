@@ -673,6 +673,7 @@
     "emailsHint": "Virgül, boşluk ya da yeni satırla ayırın.",
     "roleLabel": "Rol",
     "parse": {
+      "duplicates": "Atlanan tekrarlar ({count}): {list}",
       "valid": "{count, plural, one {# yeni adres} other {# yeni adres}} davet edilecek",
       "invalid": "E-posta adresi değil: {list}",
       "members": "Zaten üye: {list}",

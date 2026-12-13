@@ -673,6 +673,7 @@
     "emailsHint": "Separe por vírgulas, espaços ou quebras de linha.",
     "roleLabel": "Perfil",
     "parse": {
+      "duplicates": "Duplicados ignorados ({count}): {list}",
       "valid": "{count, plural, one {# novo endereço} other {# novos endereços}} será convidado",
       "invalid": "Não são endereços de e-mail: {list}",
       "members": "Já são membros: {list}",

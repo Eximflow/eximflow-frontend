@@ -39,11 +39,14 @@ export function normaliseEmail(email: string): string {
 export function parseInviteList(text: string, existing: { members: readonly Member[]; invitations: readonly Invitation[] }, now = Date.now()) {
   const tokens = text.split(/[\s,;]+/).map(normaliseEmail).filter(Boolean);
   const seen = new Set<string>();
-  const out = { valid: [] as string[], invalid: [] as string[], members: [] as string[], invited: [] as string[] };
+  const out = { duplicates: [] as string[], valid: [] as string[], invalid: [] as string[], members: [] as string[], invited: [] as string[] };
   const memberEmails = new Set(existing.members.filter((m) => m.status !== "disabled").map((m) => normaliseEmail(m.email)));
   const invited = new Set(existing.invitations.filter((i) => isOpenInvitation(i, now)).map((i) => normaliseEmail(i.email)));
   for (const t of tokens) {
-    if (seen.has(t)) continue;
+    if (seen.has(t)) {
+      out.duplicates.push(t);
+      continue;
+    }
     seen.add(t);
     if (!EMAIL.test(t)) out.invalid.push(t);
     else if (memberEmails.has(t)) out.members.push(t);

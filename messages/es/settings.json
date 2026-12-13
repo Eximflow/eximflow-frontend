@@ -673,6 +673,7 @@
     "emailsHint": "Sepáralas con comas, espacios o saltos de línea.",
     "roleLabel": "Rol",
     "parse": {
+      "duplicates": "Duplicados omitidos ({count}): {list}",
       "valid": "Se invitará a {count, plural, one {# dirección nueva} other {# direcciones nuevas}}",
       "invalid": "No son direcciones de correo: {list}",
       "members": "Ya son miembros: {list}",

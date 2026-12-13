@@ -673,6 +673,7 @@
     "emailsHint": "Separate with commas, spaces or new lines.",
     "roleLabel": "Role",
     "parse": {
+      "duplicates": "Duplicates ignored ({count}): {list}",
       "valid": "{count, plural, one {# new address} other {# new addresses}} will be invited",
       "invalid": "Not email addresses: {list}",
       "members": "Already members: {list}",
