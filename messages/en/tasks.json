@@ -188,6 +188,7 @@
     "comments": "Comments",
     "history": "History",
     "created": "Created {when}",
+    "confirmIncomplete": "Unfinished checklist items: {count}. Complete anyway and leave those items unchecked?",
     "completedAt": "completed {when}",
     "overdue": "Overdue",
     "close": "Close",

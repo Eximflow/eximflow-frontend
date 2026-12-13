@@ -1,6 +1,7 @@
 // TSK-01 My tasks
 "use client";
 
+import { useConfirmCompletion } from "@/components/tasks/confirm-completion";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -146,7 +147,9 @@ export function TasksScreen() {
   const restore = useRestoreTask();
   const [bulkDialog, setBulkDialog] = useState<null | { kind: "assign" | "due" | "priority"; rows: Task[]; clear: () => void }>(null);
 
+  const confirmCompletion = useConfirmCompletion();
   const toggle = (task: Task) => {
+    if (!confirmCompletion([task])) return;
     const status = toggleDone(task);
     update.mutate(
       { id: task.id, version: task.version, patch: { status } },
@@ -218,7 +221,7 @@ export function TasksScreen() {
     );
   const bulkActions: BulkAction<Task>[] = canWrite
     ? [
-        { id: "complete", label: t("bulk.complete"), icon: <IconCheck size={14} />, run: (r, clear) => runBulk(r, { status: "done" }, clear, (n) => t("toast.bulkCompleted", { count: n })), disabledReason: (r) => (r.every((x) => x.status === "done") ? t("bulk.allDone") : null) },
+        { id: "complete", label: t("bulk.complete"), icon: <IconCheck size={14} />, run: (r, clear) => { if (confirmCompletion(r)) runBulk(r, { status: "done" }, clear, (n) => t("toast.bulkCompleted", { count: n })); }, disabledReason: (r) => (r.every((x) => x.status === "done") ? t("bulk.allDone") : null) },
         { id: "assign", label: t("bulk.assign"), icon: <IconUser size={14} />, run: (r, clear) => setBulkDialog({ kind: "assign", rows: r, clear }) },
         { id: "due", label: t("bulk.reschedule"), icon: <IconCalendar size={14} />, run: (r, clear) => setBulkDialog({ kind: "due", rows: r, clear }) },
         { id: "priority", label: t("bulk.priority"), icon: <IconFlag size={14} />, run: (r, clear) => setBulkDialog({ kind: "priority", rows: r, clear }) },
@@ -291,7 +294,10 @@ export function TasksScreen() {
       >
         {(v) =>
           v === "board" ? (
-            <TaskBoard rows={rows} people={people.data} now={now} readOnly={!canWrite} onOpen={(id) => openTask(id)} onMove={(task, status) => update.mutateAsync({ id: task.id, version: task.version, patch: { status } })} />
+            <TaskBoard rows={rows} people={people.data} now={now} readOnly={!canWrite} onOpen={(id) => openTask(id)} onMove={async (task, status) => {
+              if (status === "done" && !confirmCompletion([task])) throw new Error(t("drawer.reopen"));
+              return update.mutateAsync({ id: task.id, version: task.version, patch: { status } });
+            }} />
           ) : (
             <div aria-label={t("title")} className="flex flex-col gap-5" data-testid="task-list">
               {groups.map((g) => (

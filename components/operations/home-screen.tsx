@@ -1,6 +1,7 @@
 // HOM-01 Operations home · HOM-02 Phone operations (same screen, stacked below 900 px)
 "use client";
 
+import { useConfirmCompletion } from "@/components/tasks/confirm-completion";
 import Link from "next/link";
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -400,7 +401,9 @@ function TasksDueTile({ className }: { className?: string }) {
   const shown = groups.flatMap((g) => g.tasks).slice(0, 4); // capped to fit the tile reserve (#425)
   const total = groups.reduce((n, g) => n + g.tasks.length, 0);
 
+  const confirmCompletion = useConfirmCompletion();
   const complete = (task: (typeof shown)[number]) => {
+    if (!confirmCompletion([task])) return;
     toggle.mutate(
       { id: task.id, version: task.version, patch: { status: "done" } },
       {

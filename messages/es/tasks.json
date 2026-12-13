@@ -188,6 +188,7 @@
     "comments": "Comentarios",
     "history": "Historial",
     "created": "Creada {when}",
+    "confirmIncomplete": "Elementos pendientes: {count}. ¿Completar de todos modos?",
     "completedAt": "completada {when}",
     "overdue": "Vencida",
     "close": "Cerrar",

@@ -188,6 +188,7 @@
     "comments": "评论",
     "history": "历史记录",
     "created": "创建于 {when}",
+    "confirmIncomplete": "还有 {count} 项未勾选，仍要完成吗？",
     "completedAt": "完成于 {when}",
     "overdue": "已逾期",
     "close": "关闭",

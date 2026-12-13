@@ -188,6 +188,7 @@
     "comments": "댓글",
     "history": "이력",
     "created": "{when} 생성",
+    "confirmIncomplete": "미완료 항목 {count}개. 그래도 완료할까요?",
     "completedAt": "{when} 완료",
     "overdue": "기한 초과",
     "close": "닫기",

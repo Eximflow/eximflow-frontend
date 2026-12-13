@@ -188,6 +188,7 @@
     "comments": "留言",
     "history": "紀錄",
     "created": "建立於 {when}",
+    "confirmIncomplete": "還有 {count} 項未勾選，仍要完成嗎？",
     "completedAt": "於 {when} 完成",
     "overdue": "已逾期",
     "close": "關閉",
