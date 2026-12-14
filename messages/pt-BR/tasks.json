@@ -81,6 +81,7 @@
     "assignee": "Responsável",
     "due": "Vencimento",
     "remind": "Me lembrar",
+    "lateReminder": "O lembrete é posterior ao prazo. Mantenha-o para acompanhamento.",
     "remindDone": "Tarefas concluídas não enviam lembretes.",
     "detail": "Detalhes",
     "detailPlaceholder": "O que precisa ser feito, links, a quem perguntar",

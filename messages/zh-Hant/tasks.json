@@ -81,6 +81,7 @@
     "assignee": "負責人",
     "due": "到期",
     "remind": "提醒我",
+    "lateReminder": "提醒晚於截止時間，可保留以便跟進。",
     "remindDone": "已完成的任務不會發出提醒。",
     "detail": "詳情",
     "detailPlaceholder": "需要處理的事項、連結，以及應向誰查詢",

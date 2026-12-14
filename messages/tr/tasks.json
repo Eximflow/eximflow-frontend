@@ -81,6 +81,7 @@
     "assignee": "Atanan",
     "due": "Vade",
     "remind": "Bana hatırlat",
+    "lateReminder": "Hatırlatma son tarihten sonra. Takip için saklayabilirsiniz.",
     "remindDone": "Tamamlanan görevler hatırlatma göndermez.",
     "detail": "Ayrıntılar",
     "detailPlaceholder": "Ne yapılması gerekiyor, bağlantılar, kime sorulacak",

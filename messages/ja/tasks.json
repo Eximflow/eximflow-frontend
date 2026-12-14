@@ -81,6 +81,7 @@
     "assignee": "担当者",
     "due": "期限",
     "remind": "リマインド",
+    "lateReminder": "期限後の通知です。フォローアップ用に残せます。",
     "remindDone": "完了したタスクはリマインドを送信しません。",
     "detail": "詳細",
     "detailPlaceholder": "必要な作業、リンク、確認先",

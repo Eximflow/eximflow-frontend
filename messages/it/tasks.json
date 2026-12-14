@@ -81,6 +81,7 @@
     "assignee": "Assegnatario",
     "due": "Scadenza",
     "remind": "Ricordamelo",
+    "lateReminder": "Il promemoria è dopo la scadenza. Mantienilo per un controllo successivo.",
     "remindDone": "Le attività completate non inviano promemoria.",
     "detail": "Dettagli",
     "detailPlaceholder": "Cosa va fatto, link, a chi chiedere",

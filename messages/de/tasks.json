@@ -81,6 +81,7 @@
     "assignee": "Zugewiesen an",
     "due": "Fällig",
     "remind": "Erinnern an mich",
+    "lateReminder": "Diese Erinnerung liegt nach der Frist. Als Nachverfolgung beibehalten.",
     "remindDone": "Erledigte Aufgaben senden keine Erinnerungen.",
     "detail": "Details",
     "detailPlaceholder": "Was zu tun ist, Links, wen man fragen kann",

@@ -81,6 +81,7 @@
     "assignee": "Penanggung jawab",
     "due": "Jatuh tempo",
     "remind": "Ingatkan saya",
+    "lateReminder": "Pengingat ini setelah tenggat. Simpan untuk tindak lanjut.",
     "remindDone": "Tugas yang selesai tidak mengirim pengingat.",
     "detail": "Rincian",
     "detailPlaceholder": "Apa yang perlu dikerjakan, tautan, siapa yang ditanya",
