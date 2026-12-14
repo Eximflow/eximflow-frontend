@@ -57,10 +57,10 @@ export const TEMPLATES: Record<ImportKind, ImportTemplate> = {
   },
   contacts: {
     kind: "contacts",
-    ai_mapping: true,
+    ai_mapping: false,
     mapping_required: ["contact_name"],
-    mapping_one_of: [["email", "phone"]],
-    fields: [f("contact_name", "Name", true, "Lena Vogel"), f("legal_name", "Company", false, "Rhein Chemie GmbH"), f("email", "Email", false, "lena@rhein.example"), f("phone", "Phone", false, "+49 40 1234567"), f("title", "Title", false, "Purchasing manager"), f("is_primary", "Primary", false, "yes")],
+    mapping_one_of: [["legal_name", "tax_id"]],
+    fields: [f("contact_name", "Name", true, "Lena Vogel"), f("legal_name", "Company name", false, "Rhein Chemie GmbH"), f("tax_id", "Tax ID", false, ""), f("country", "Country", false, "DE"), f("email", "Email", false, "lena@rhein.example"), f("phone", "Phone", false, "+49 40 1234567"), f("title", "Title", false, "Purchasing manager"), f("is_primary", "Primary", false, "yes")],
   },
 };
 
@@ -176,6 +176,7 @@ function validate(kind: ImportKind, values: Record<string, string>): Schema<"Row
     if (!values.name?.trim()) e("name", "Name is required", "required");
     if (values.hs_code && !/^\d{6,10}$/.test(values.hs_code)) e("hs_code", "Use 6 to 10 digits");
   }
+  if (kind === "contacts" && !values.legal_name?.trim() && !values.tax_id?.trim()) e("legal_name", "Company name or tax ID is required", "required");
   if (kind === "contacts" && !values.contact_name?.trim()) e("contact_name", "Name is required", "required");
   return errs;
 }
@@ -297,7 +298,7 @@ export function resetImportsMock() {
 // ---------- hooks ----------
 
 export function useImportTemplate(kind: ImportKind) {
-  return useOp("get_import_template", { path: { kind } }, { staleTime: 30 * 60_000 });
+  return useOp("get_import_template", { path: { kind }, query: { format: "json" } }, { staleTime: 30 * 60_000 });
 }
 export const useUploadImport = () => useOpMutation("upload", { invalidate: ["imports"] });
 export const useConfirmMapping = () => useOpMutation("confirm_mapping", { invalidate: ["imports"] });
