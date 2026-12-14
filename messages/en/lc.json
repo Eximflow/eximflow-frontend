@@ -554,7 +554,7 @@
       "noDocuments": "No documents on these shipments yet.",
       "originals": "Originals",
       "copies": "Copies",
-      "prefilled": "From the shipments' invoice value",
+      "prefilled": "From the selected invoices, less any advances shown on them. Check before saving.",
       "tenorPlaceholder": "e.g. 60 days from B/L date",
       "notes": "Notes",
       "created": "Bill {ref} saved as a draft",

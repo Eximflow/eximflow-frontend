@@ -38,6 +38,7 @@ export interface PartyOption {
 }
 
 export interface DocumentOption {
+  generated?: boolean;
   id: string;
   shipmentId: string | null;
   documentTypeCode: string;
@@ -150,7 +151,7 @@ export async function shipmentDocuments(shipmentIds: readonly string[]): Promise
     return shipmentIds.flatMap((id) => documentsFor(id)).map((d) => ({ id: d.id, shipmentId: d.shipment_id, documentTypeCode: d.document_type_code, fileName: d.file_name }));
   }
   const pages = await Promise.all(shipmentIds.map((shipment_id) => callOp("list_documents", { query: { shipment_id, limit: 100 } })));
-  return pages.flatMap((p) => p.items.map((d) => ({ id: d.id, shipmentId: d.shipment_id, documentTypeCode: d.document_type_code, fileName: d.original_filename })));
+  return pages.flatMap((p) => p.items.map((d) => ({ id: d.id, shipmentId: d.shipment_id, documentTypeCode: d.document_type_code, fileName: d.original_filename, generated: d.source === "generated" && d.is_current && !d.archived_at })));
 }
 
 export async function bankAccounts(): Promise<AccountOption[]> {

@@ -42,7 +42,9 @@ import {
   type FieldValue,
   type TradeDirection,
 } from "@/lib/api/customs";
-import type { ShipmentOption } from "@/lib/api/customs/lookup";
+import { useShipmentDocuments, type ShipmentOption } from "@/lib/api/customs/lookup";
+import { useInvoiceValues } from "@/lib/api/customs/invoice-values";
+import { getApiMode } from "@/lib/api/core/config";
 import { countryName } from "@/components/ui/display";
 import { errorCode } from "./shared";
 import "./ai-draft";
@@ -73,12 +75,24 @@ export function declarationCountry(s: Pick<ShipmentOption, "direction" | "origin
 
 export function DeclarationEditor({ open, onClose, declaration, shipment, typeCode, onSaved, prefill, proposal }: DeclarationEditorProps) {
   const t = useT("customs");
-  const country = declaration?.country ?? (shipment ? declarationCountry(shipment) : null);
+  const requestedCountry = declaration?.country ?? (shipment ? declarationCountry(shipment) : null);
   const direction: TradeDirection = declaration?.trade_direction ?? shipment?.direction ?? "export";
-  const types = useDeclarationTypes({ country: country ?? undefined, direction }, { enabled: open && !!country });
+  const types = useDeclarationTypes({ country: requestedCountry ?? undefined, direction }, { enabled: open && !!(shipment || declaration) });
   const list = types.data ?? [];
   const [picked, setPicked] = useState<string | null>(declaration?.type_code ?? typeCode ?? null);
   const type = list.find((x) => x.code === (picked ?? list[0]?.code)) ?? null;
+  // When a shipment lacks origin the server selects the tenant's country pack.
+  const country = requestedCountry ?? type?.country;
+  const needsCif = getApiMode() === "http" && !declaration && type?.value_basis?.toUpperCase() === "CIF";
+  const ids = open && needsCif && shipment ? [shipment.id] : [];
+  const docs = useShipmentDocuments(ids);
+  const invoices = useInvoiceValues(ids, docs.data);
+  const invoice = invoices.values[0];
+  const source = needsCif && shipment ? {
+    ...shipment,
+    currency: invoice?.currency ?? shipment.currency,
+    value: invoice?.incoterm === "CIF" ? invoice.gross : null,
+  } : shipment;
   const name = type?.name ?? declaration?.type_name ?? t("form.declaration");
 
   return (
@@ -90,7 +104,7 @@ export function DeclarationEditor({ open, onClose, declaration, shipment, typeCo
       description={shipment ? t("form.forShipment", { ref: shipment.ref, country: country ? countryName(country) : "" }) : declaration?.shipment_ref ? t("form.forShipment", { ref: declaration.shipment_ref, country: countryName(declaration.country) }) : undefined}
     >
       <div className="p-5 max-md:p-4">
-      {types.isLoading || (!type && !types.isError && !!country) ? (
+      {types.isLoading || docs.isLoading || invoices.loading ? (
         <div className="flex flex-col gap-4" aria-busy="true">
           <Skeleton className="h-16 w-full" />
           <div className="grid gap-4 md:grid-cols-2">
@@ -111,7 +125,7 @@ export function DeclarationEditor({ open, onClose, declaration, shipment, typeCo
               <Segmented label={t("form.type")} value={type.code} onChange={setPicked} items={list.map((x) => ({ key: x.code, label: x.name }))} />
             </div>
           )}
-          <DeclarationFormBody key={type.code} type={type} declaration={declaration ?? null} shipment={shipment ?? null} direction={direction} onClose={onClose} onSaved={onSaved} prefill={prefill ?? null} proposal={proposal ?? null} />
+          <DeclarationFormBody key={type.code} type={type} declaration={declaration ?? null} shipment={source ?? null} direction={direction} onClose={onClose} onSaved={onSaved} prefill={prefill ?? null} proposal={proposal ?? null} />
         </>
       )}
       </div>

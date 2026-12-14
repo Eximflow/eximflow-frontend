@@ -554,7 +554,7 @@
       "noDocuments": "これらの出荷にはまだ書類がありません。",
       "originals": "原本",
       "copies": "写し",
-      "prefilled": "出荷のコマーシャルインボイス金額から",
+      "prefilled": "選択した請求書から記載の前受金を差し引いた金額です。保存前に確認してください。",
       "tenorPlaceholder": "例：B/L日付から60日",
       "notes": "メモ",
       "created": "呈示書類{ref}を下書きとして保存しました",

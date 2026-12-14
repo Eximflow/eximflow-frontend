@@ -554,7 +554,7 @@
       "noDocuments": "이 선적에는 아직 서류가 없습니다.",
       "originals": "원본",
       "copies": "사본",
-      "prefilled": "선적의 송장 금액에서 가져옴",
+      "prefilled": "선택한 송장에서 표시된 선급금을 차감한 금액입니다. 저장하기 전에 확인하세요.",
       "tenorPlaceholder": "예: 선적일로부터 60일",
       "notes": "메모",
       "created": "어음 {ref}이(가) 초안으로 저장됨",
