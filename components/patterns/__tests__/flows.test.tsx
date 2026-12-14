@@ -25,6 +25,21 @@ describe("CreateDrawer (W-03)", () => {
     { name: "email", label: "Email", type: "email" as const },
   ];
 
+  it("keeps in-progress edits but drops discarded values when the same drawer opens again", async () => {
+    const close = vi.fn();
+    const drawer = (open: boolean) => <CreateDrawer open={open} onClose={close} noun="contact" fields={fields} create={vi.fn()} />;
+    const view = renderWithProviders(drawer(true));
+    fireEvent.change(screen.getByLabelText(/Name/), { target: { value: "Old contact" } });
+    view.rerender(drawer(true));
+    expect(screen.getByLabelText(/Name/)).toHaveValue("Old contact");
+    fireEvent.keyDown(document, { key: "Escape" });
+    fireEvent.click(await screen.findByRole("button", { name: "Discard" }));
+    expect(close).toHaveBeenCalledOnce();
+    view.rerender(drawer(false));
+    view.rerender(drawer(true));
+    expect(screen.getByLabelText(/Name/)).toHaveValue("");
+  });
+
   it("validates, keeps one Idempotency-Key across a retry, and adds another keeping the context", async () => {
     const keys: string[] = [];
     let fail = true;
