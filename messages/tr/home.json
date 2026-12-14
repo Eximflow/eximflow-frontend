@@ -196,6 +196,7 @@
       "lc_expiry": "Akreditif son geçerlilik tarihi",
       "payment_due": "Vadesi gelen ödemeler",
       "realisation_due": "İhracat bedeli tahsili vadesi",
+      "guarantee_expiry": "Banka teminat mektubu vadesi",
       "licence_expiry": "Lisans bitişi",
       "certificate_expiry": "Sertifika bitişi",
       "task_due": "Görevler"

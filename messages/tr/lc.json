@@ -394,6 +394,7 @@
       "presented_after_expiry": "Son geçerlilik tarihinden ({expiry}) sonra ibraz edildi.",
       "late_presentation": "Yüklemeden sonra {days} günden ({deadline}) daha geç ibraz edildi.",
       "document_missing": "Eksik: {document_type_code} (46A maddesi {position}).",
+      "before_shipment": "İbraz tarihi sevkiyat tarihinden önce olamaz.",
       "originals_short": "{document_type_code}: {required} asıldan {given} tanesi var.",
       "soft_clause_open": "Hâlâ {count, plural, one {# alıcı kontrolünde madde} other {# alıcı kontrolünde madde}} açık.",
       "scrutiny_incomplete": "{count, plural, one {# madde} other {# madde}} henüz incelenmedi."

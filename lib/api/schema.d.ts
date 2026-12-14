@@ -1701,7 +1701,7 @@ export interface paths {
         };
         /**
          * Deadlines in a time range
-         * @description Every dated deadline of the workspace in `[from, to)`: cut-offs, ETD/ETA, LC expiry and last presentation day, realisation due, invoice due, certificate expiry and task due dates, sorted by time then kind. At most 93 days per request (`calendar_range_too_long`). Payment and realisation deadlines need `finance:read`. `licence_expiry` is accepted but has no source yet, so it returns no items. `done` is always false in v1: finished items are not listed. Each source is cut at 2000 rows (soonest first) per request.
+         * @description Every dated deadline of the workspace in `[from, to)`: cut-offs, ETD/ETA, LC expiry and last presentation day, guarantee expiry, realisation due, invoice due, certificate expiry and task due dates, sorted by time then kind. At most 93 days per request (`calendar_range_too_long`). Payment, guarantee and realisation deadlines need `finance:read`. `licence_expiry` is accepted but has no source yet, so it returns no items. `done` is always false in v1: finished items are not listed. Each source is cut at 2000 rows (soonest first) per request.
          */
         get: operations["list_calendar_events"];
         put?: never;
@@ -20437,7 +20437,7 @@ export interface components {
              * @description The record to open.
              * @enum {string}
              */
-            subject_type: "shipment" | "letter_of_credit" | "invoice" | "realisation" | "product" | "party" | "task";
+            subject_type: "shipment" | "letter_of_credit" | "bank_guarantee" | "invoice" | "realisation" | "product" | "party" | "task";
             /**
              * Time Zone
              * @description Where the deadline applies: the port of loading's zone for a cut-off.
@@ -20448,7 +20448,7 @@ export interface components {
          * CalendarEventKind
          * @enum {string}
          */
-        CalendarEventKind: "cutoff" | "etd" | "eta" | "lc_expiry" | "lc_presentation" | "realisation_due" | "payment_due" | "licence_expiry" | "certificate_expiry" | "task_due";
+        CalendarEventKind: "cutoff" | "etd" | "eta" | "guarantee_expiry" | "lc_expiry" | "lc_presentation" | "realisation_due" | "payment_due" | "licence_expiry" | "certificate_expiry" | "task_due";
         /** CalendarItem */
         CalendarItem: {
             /**

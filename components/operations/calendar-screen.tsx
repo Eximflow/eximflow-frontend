@@ -18,7 +18,7 @@ import { CALENDAR_TONE, addDaysTo, dayIn, eventsByDay, monthRange, recordHref, t
 import { useCalendar } from "@/lib/api/operations/hooks";
 import { dayLabel } from "./shared";
 
-const KINDS: CalendarEventKind[] = ["cutoff", "etd", "eta", "lc_presentation", "lc_expiry", "payment_due", "realisation_due", "licence_expiry", "certificate_expiry", "task_due"];
+const KINDS: CalendarEventKind[] = ["cutoff", "etd", "eta", "lc_presentation", "lc_expiry", "guarantee_expiry", "payment_due", "realisation_due", "licence_expiry", "certificate_expiry", "task_due"];
 const DOT = { block: "bg-block", warn: "bg-warn", ok: "bg-ok", info: "bg-action", neutral: "bg-ink-5" } as const;
 const CHIP = {
   block: "border-s-block bg-block-tint/60",
