@@ -124,7 +124,7 @@ export function CreateLicenceDialog({ open, onClose }: { open: boolean; onClose:
           options={programmes.map((p) => ({ value: key(p), label: p.name, hint: p.pack_name }))}
         />
         {programme && <p className="m-0 text-[12.5px] text-ink-4">{tm("licences.create.closesWith", { closing: programme.relief.closing })}</p>}
-        <TextInput label={tm("licences.create.number", { label: programme?.relief.authorisation_label ?? t("licence.one") })} required mono value={number} onChange={setNumber} />
+        <TextInput label={tm("licences.create.number", { label: programme?.relief.authorisation_label.replace(/\s+number\s*$/i, "") ?? t("licence.one") })} required mono value={number} onChange={setNumber} />
         <div className="grid gap-3 sm:grid-cols-3">
           <DateInput label={t("licence.issued")} required value={issued} onChange={setIssued} />
           <DateInput label={t("licence.importValidity")} required value={validUntil} onChange={setValidUntil} />

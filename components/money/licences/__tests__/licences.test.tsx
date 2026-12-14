@@ -90,6 +90,7 @@ describe("AC2 create offers relief programmes of enabled packs only", () => {
     renderIt(<CreateLicenceDialog open onClose={() => undefined} />);
     const picker = await screen.findByRole("combobox", { name: /Programme/ });
     await waitFor(() => expect(picker.textContent).toMatch(/Advance Authorisation/));
+    expect(screen.getByRole("textbox", { name: /^Advance Authorisation number\s*\*?$/ })).toBeVisible();
     fireEvent.click(picker);
     const names = (await screen.findAllByRole("option")).map((o) => o.textContent ?? "");
     expect(names.some((n) => n.includes("EPCG"))).toBe(true);
