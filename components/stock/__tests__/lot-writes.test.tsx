@@ -55,6 +55,10 @@ describe("STK-01 opening stock dialog", () => {
     await user.click(screen.getByRole("button", { name: "Add lot" }));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     const body = spy.mock.calls[0][0];
+    expect(spy).toHaveBeenCalledTimes(1);
+    const created = await spy.mock.results[0].value;
+    expect(created.movements).toEqual([expect.objectContaining({ kind: "opening", quantity: "250", reason: "Counted in the yard" })]);
+    expect((await mockStockApi.lot(created.id)).ref).toBe(created.ref);
     expect(body).toMatchObject({ destination: "warehouse", location_id: whId(2), location_label: "Bay 4", quantity: "250", reason: "Counted in the yard" });
     expect(JSON.stringify(body)).not.toMatch(/lot_no|qc_status|warehouse_id/);
   });
