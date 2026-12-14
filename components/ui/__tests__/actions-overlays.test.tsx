@@ -51,6 +51,54 @@ describe("Kbd", () => {
 });
 
 describe("Dialog", () => {
+  it.each(["Tally", "Voice notes"])("wraps Tab both ways in %s and restores focus on cancel", async (title) => {
+    const user = userEvent.setup();
+    function Example() {
+      const [open, setOpen] = useState(false);
+      const [label, setLabel] = useState("");
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Open</button>
+          <Dialog open={open} onClose={() => setOpen(false)} title={title} footer={<button disabled={!label}>Save</button>}>
+            {title === "Tally" ? (
+              <input value={label} onChange={(e) => setLabel(e.target.value)} />
+            ) : (
+              <>
+                <button>Record</button>
+                <button role="combobox" aria-expanded="false" aria-controls="languages">Detect automatically</button>
+                <button>Cancel</button>
+              </>
+            )}
+            <button hidden>Hidden</button>
+            <button tabIndex={-1}>Skip</button>
+          </Dialog>
+          <button>Outside</button>
+        </>
+      );
+    }
+    render(<Example />);
+    const opener = screen.getByText("Open");
+    await user.click(opener);
+    const close = screen.getByRole("button", { name: "Close" });
+    const last = title === "Tally" ? screen.getByRole("textbox") : screen.getByText("Cancel");
+    close.focus();
+    await user.tab({ shift: true });
+    expect(last).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab();
+    expect(title === "Tally" ? last : screen.getByText("Record")).toHaveFocus();
+    if (title === "Tally") {
+      await user.keyboard("Office");
+      await user.tab();
+      expect(screen.getByText("Save")).toHaveFocus();
+      await user.tab();
+      expect(close).toHaveFocus();
+    }
+    fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));
+    expect(opener).toHaveFocus();
+  });
+
   it("labels itself with the title and closes from the close button", async () => {
     const onClose = vi.fn();
     render(
