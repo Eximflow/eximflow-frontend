@@ -209,7 +209,7 @@
     "pushToChecklist": "Ajouter aux listes de documents des expéditions",
     "none": "Ce crédit ne mentionne aucun document exigé (46A).",
     "summary": "{count, plural, one {# document exigé} other {# documents exigés}}{risky, plural, =0 {} one {, dont # contrôlé par l’acheteur} other {, dont # contrôlés par l’acheteur}}",
-    "pushTo": "Ajouter à la liste de documents de {ref}",
+    "pushTo": "Voir 46A dans la liste de contrôle de {ref}",
     "linkFirst": "Rattachez une expédition pour ajouter ces documents à sa liste.",
     "allDocuments": "Conditions applicables à tous les documents"
   },

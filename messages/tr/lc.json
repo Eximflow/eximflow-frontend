@@ -209,7 +209,7 @@
     "pushToChecklist": "Sevkiyat kontrol listelerine ekle",
     "none": "Bu akreditif gerekli belge listelemiyor (46A).",
     "summary": "{count, plural, one {# belge} other {# belge}} gerekli{risky, plural, =0 {} one {, # alıcı kontrolünde} other {, # alıcı kontrolünde}}",
-    "pushTo": "{ref} kontrol listesine ekle",
+    "pushTo": "{ref} kontrol listesinde 46A’yı görüntüle",
     "linkFirst": "Bunları sevkiyatın belge kontrol listesine eklemek için önce bir sevkiyat bağlayın.",
     "allDocuments": "Tüm belgelere ait şartlar"
   },

@@ -209,7 +209,7 @@
     "pushToChecklist": "Añadir a las listas de documentos de los embarques",
     "none": "Esta carta de crédito no indica documentos requeridos (46A).",
     "summary": "{count, plural, one {# documento requerido} other {# documentos requeridos}}{risky, plural, =0 {} one {, # controlado por el comprador} other {, # controlados por el comprador}}",
-    "pushTo": "Añadir a la lista de documentos de {ref}",
+    "pushTo": "Ver 46A en la lista de control de {ref}",
     "linkFirst": "Vincula un embarque para añadirlos a su lista de documentos.",
     "allDocuments": "Condiciones para todos los documentos"
   },

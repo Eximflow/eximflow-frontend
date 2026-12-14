@@ -209,7 +209,7 @@
     "pushToChecklist": "선적 체크리스트에 추가",
     "none": "이 신용장은 요구 서류를 명시하지 않습니다(46A).",
     "summary": "{count, plural, other {서류 #건}} 요구됨{risky, plural, =0 {} other {, 바이어가 통제하는 #건}}",
-    "pushTo": "{ref} 체크리스트에 추가",
+    "pushTo": "{ref} 체크리스트에서 46A 보기",
     "linkFirst": "선적을 연결하면 이 서류를 서류 체크리스트에 추가할 수 있습니다.",
     "allDocuments": "모든 서류의 조건"
   },

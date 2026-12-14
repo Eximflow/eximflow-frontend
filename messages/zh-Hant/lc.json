@@ -209,7 +209,7 @@
     "pushToChecklist": "加入貨運核對清單",
     "none": "此信用證沒有列明所需單據（46A）。",
     "summary": "{count, plural, other {需要 # 份單據}}{risky, plural, =0 {} other {，# 份由買家控制}}",
-    "pushTo": "加入 {ref} 核對清單",
+    "pushTo": "在 {ref} 核對清單中查看 46A",
     "linkFirst": "連結貨運，即可將這些單據加入其單據核對清單。",
     "allDocuments": "適用於所有單據的條件"
   },
