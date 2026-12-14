@@ -607,7 +607,7 @@
       "terms": "조건",
       "parties": "은행과 거래처",
       "settledOn": "정산일",
-      "letterHint": "송부 서한의 내용입니다. 서류 모듈이 PDF를 만들고 서명합니다.",
+      "letterHint": "저장된 제출 내역을 미리 보고 인쇄하거나 PDF로 저장하세요. 은행으로 전송되지 않습니다.",
       "generateLetter": "송부 서한 만들기",
       "noDocuments": "이 세트에는 아직 서류가 없습니다.",
       "document": "서류",

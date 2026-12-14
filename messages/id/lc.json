@@ -607,7 +607,7 @@
       "terms": "Ketentuan",
       "parties": "Bank dan para pihak",
       "settledOn": "Diselesaikan pada",
-      "letterHint": "Isi surat pengantar; modul dokumen membuat dan menandatangani PDF-nya.",
+      "letterHint": "Tinjau pengajuan tersimpan lalu cetak atau simpan sebagai PDF. Tidak ada yang dikirim ke bank.",
       "generateLetter": "Buat surat pengantar",
       "noDocuments": "Belum ada dokumen dalam set ini.",
       "document": "Dokumen",
