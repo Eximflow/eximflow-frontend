@@ -199,6 +199,7 @@
     "cancelReason": "Warum stornieren Sie sie?"
   },
   "receipt": {
+    "noSplit": "Anzahlung und Rechnungen prüfen. Offene Rechnungen müssen unbezahlt sein und den gesamten Auftrag abdecken.",
     "orderAdvance": "Auftragsanzahlung",
     "reserve": "Als Anzahlung reservieren",
     "noOrder": "Kein passender Auftrag für den Restbetrag.",

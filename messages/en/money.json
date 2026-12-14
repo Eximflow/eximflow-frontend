@@ -199,6 +199,7 @@
     "cancelReason": "Why are you cancelling it?"
   },
   "receipt": {
+    "noSplit": "Check the advance and invoices. Open invoices must be unpaid and cover the full order.",
     "orderAdvance": "Order advance",
     "reserve": "Hold as order advance",
     "noOrder": "No eligible order matches the remaining amount.",

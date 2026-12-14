@@ -199,6 +199,7 @@
     "cancelReason": "Mengapa Anda membatalkannya?"
   },
   "receipt": {
+    "noSplit": "Periksa uang muka dan faktur. Faktur terbuka harus belum dibayar dan mencakup seluruh pesanan.",
     "orderAdvance": "Uang muka pesanan",
     "reserve": "Simpan sebagai uang muka",
     "noOrder": "Tidak ada pesanan yang sesuai dengan sisa dana.",

@@ -199,6 +199,7 @@
     "cancelReason": "Por que você está cancelando?"
   },
   "receipt": {
+    "noSplit": "Confira o adiantamento e as faturas. As faturas em aberto devem estar sem pagamento e cobrir todo o pedido.",
     "orderAdvance": "Adiantamento do pedido",
     "reserve": "Reservar como adiantamento",
     "noOrder": "Nenhum pedido elegível corresponde ao saldo.",
