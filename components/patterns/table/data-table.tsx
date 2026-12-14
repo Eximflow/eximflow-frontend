@@ -760,7 +760,6 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                   <div
                     role={rowHref || onRowOpen ? "link" : undefined}
                     tabIndex={rowHref || onRowOpen ? 0 : undefined}
-                    aria-label={renderCard ? undefined : String(valueOf(columns[0], it.row.original) ?? "")}
                     onClick={(e) => {
                       if (!isInteractive(e.target, e.currentTarget)) open(it.row.original, e);
                     }}

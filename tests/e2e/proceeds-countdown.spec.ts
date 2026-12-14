@@ -56,3 +56,13 @@ test.describe("Export proceeds countdown (RLS-01)", () => {
     await noHorizontalScroll(page);
   });
 });
+
+test("mobile countdown links name both the bill and visible customer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/payments/realisation/countdown");
+  const card = page.locator('main li div[role="link"]').filter({ hasText: "4410981" });
+  await expect(card).toHaveAccessibleName(/4410981.*Rhein Chemie Handels GmbH/);
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
