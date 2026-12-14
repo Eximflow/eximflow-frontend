@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetProductsMock, setMockPermissions } from "@/lib/api/products";
+import { salesOrdersMock } from "@/lib/api/sales-orders/mock";
+import { mockShipmentsApi } from "@/lib/api/shipments/mock/adapter";
 import { resetSalesMock } from "@/lib/api/sales/mock/db";
 import { mockStockApi, resetStockMock } from "@/lib/api/stock";
 import { lotId, whId } from "@/lib/api/stock/fixtures";
@@ -81,6 +83,27 @@ describe("STK-02 lot record: releasing a reservation", () => {
 });
 
 describe("STK-03 allocate dialog", () => {
+  it("shows no sample orders and excludes cancelled shipment targets", async () => {
+    vi.spyOn(salesOrdersMock, "list").mockResolvedValue({ items: [], next_cursor: null });
+    const page = await mockShipmentsApi.list({ group_by: "none" }, { limit: 1 });
+    vi.spyOn(mockShipmentsApi, "list").mockResolvedValue({
+      ...page,
+      items: [
+        { ...page.items[0], id: "active", status: "open", ref: "EXP-0001" },
+        { ...page.items[0], id: "cancelled", status: "cancelled", ref: "EXP-0002" },
+      ],
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<AllocateDialog lotId={lotId(7)} onClose={vi.fn()} />);
+    await user.click(await screen.findByRole("combobox", { name: /Sales order/ }));
+    expect(await screen.findByText("No open orders.")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("tab", { name: "Shipment" }));
+    await user.click(screen.getByRole("combobox", { name: /Shipment/ }));
+    await screen.findByRole("option", { name: /EXP-0001/ });
+    expect(screen.queryByRole("option", { name: /EXP-0002/ })).toBeNull();
+  });
+
   it("asks the backend for the lots, then reserves to the order line with the lot's unit and version", async () => {
     const suggest = vi.spyOn(mockStockApi, "suggestFefo");
     const allocate = vi.spyOn(mockStockApi, "allocate");
