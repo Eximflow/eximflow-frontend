@@ -28,6 +28,7 @@ export function useRfqSuppliers(enabled = true, q = "", ids: string[] = []) {
   const invited = useQueries({ queries: !enabled || demo ? [] : ids.map((id) => ({
     queryKey: partiesKeys.detail(id), queryFn: ({ signal }: { signal: AbortSignal }) => partiesApi.get(id, { signal }),
   })) });
+  if (!enabled) return [];
   if (demo) return SUPPLIERS;
   if (ids.length) return invited.flatMap(({ data }) => data ? [{ id: data.id, name: data.display_name || data.legal_name, country: data.country }] : []);
   return directory.items
@@ -119,7 +120,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
   const waiting = rfq.supplier_ids.filter((s) => !rfq.quotes.some((q) => q.supplier_id === s));
   const terminal = rfq.status === "closed" || rfq.status === "cancelled";
   const locked = terminal || rfq.status === "awarded";
-  const canQuote = canWrite && rfq.costs_visible && (rfq.status === "sent" || rfq.status === "quoted");
+  const canQuote = canWrite && rfq.suppliers_visible && rfq.costs_visible && (rfq.status === "sent" || rfq.status === "quoted");
   const sentToast = () => toast(t("rfq.sentForApproval", { count: rfq.supplier_ids.length }), { tone: "ok", action: { label: t("rfq.openApprovals"), onClick: () => router.push("/approvals") } });
   return (
     <Drawer open onClose={onClose} size="md" title={`${rfq.ref} · ${rfq.product_name}`} description={t("rfq.drawerHint", { qty: qtyText(rfq.quantity), unit: unitLabel(rfq.unit) })}>
@@ -209,7 +210,7 @@ function RfqDrawer({ rfq, canWrite, onClose }: { rfq: Rfq; canWrite: boolean; on
             })}
           </ul>
         )}
-        {waiting.length > 0 && !locked && (
+        {rfq.suppliers_visible && waiting.length > 0 && !locked && (
           <p className="m-0 text-[12.5px] text-ink-4">
             {t("rfq.waitingFor", { names: waiting.map((s) => directory.find((x) => x.id === s)?.name ?? s).join(", ") })}
           </p>
