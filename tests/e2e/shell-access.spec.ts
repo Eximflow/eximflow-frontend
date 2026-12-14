@@ -38,3 +38,17 @@ test.describe("localised approval counts", () => {
     await expect(counter).toHaveAccessibleName(/^\d+ Wartet auf Sie/);
   });
 });
+
+for (const locale of ["de-DE", "ms-MY"]) {
+  test.describe(`shipment toolbar in ${locale}`, () => {
+    test.use({ locale, viewport: { width: 1440, height: 900 } });
+
+    test("group and sort controls include their visible names", async ({ page }) => {
+      await page.context().addCookies([{ name: "ef_demo_subject", value: "demo_owner", url: test.info().project.use.baseURL! }]);
+      await page.goto("/shipments");
+      await expect(page.locator('main [role="cell"]').first()).toBeVisible();
+      const result = await new AxeBuilder({ page }).include("main").withRules(["label-content-name-mismatch"]).analyze();
+      expect(result.violations).toEqual([]);
+    });
+  });
+}
