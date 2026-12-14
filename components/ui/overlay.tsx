@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { ContextMenu as CM, Dialog as RD, DropdownMenu as DM, Popover as RP, Tooltip as RT } from "radix-ui";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
@@ -27,6 +27,30 @@ function firstField(root: HTMLElement | null, fallback = true): HTMLElement | nu
   const marked = Array.from(root.querySelectorAll<HTMLElement>(MARKED_FIELD)).find((el) => usable(el) && !el.matches(":disabled"));
   if (marked) return marked;
   return fallback ? usable(root.querySelector<HTMLElement>(FIRST_FIELD)) : null;
+}
+
+// Native modal dialogs can still tab out to browser chrome. Wrap only at the
+// edges, leaving normal Tab navigation and keyboard handling inside widgets alone.
+function wrapDialogFocus(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== "Tab" || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  const dialog = event.currentTarget;
+  if (!(event.target instanceof Element) || event.target.closest("dialog") !== dialog) return;
+
+  // Controls can become enabled or appear while the dialog stays open.
+  const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
+    "a[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable=true]",
+  )).filter((el) =>
+    (el.tabIndex >= 0 || (el.isContentEditable && !el.hasAttribute("tabindex"))) &&
+    !el.matches(":disabled, input[type=hidden]") &&
+    !el.closest("[hidden], [inert]") &&
+    (el.checkVisibility?.({ checkVisibilityCSS: true }) ?? true),
+  );
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.target === dialog || event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first)?.focus();
+  }
 }
 
 const DIALOG_SIZE = { sm: "w-[min(420px,calc(100vw-24px))]", md: "w-[min(560px,calc(100vw-24px))]", lg: "w-[min(720px,calc(100vw-24px))]", xl: "w-[min(960px,calc(100vw-24px))]" } as const;
@@ -107,6 +131,7 @@ export function Dialog({ open, onClose, title, description, children, footer, si
   return (
     <dialog
       ref={ref}
+      onKeyDown={wrapDialogFocus}
       onCancel={(e) => {
         e.preventDefault();
         if (dismissible) onClose();
