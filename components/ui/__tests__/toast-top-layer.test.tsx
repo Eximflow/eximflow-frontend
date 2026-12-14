@@ -61,7 +61,7 @@ function App({ one, two }: { one: boolean; two?: boolean }) {
 
 /** The region's classes on origin/dev (components/ui/toast.tsx), which must not change with no modal open. */
 const REGION_CLASS =
-  "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6";
+  "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6 print:hidden";
 
 const regions = () => document.querySelectorAll('[aria-live="polite"]');
 const dialogs = () => Array.from(document.querySelectorAll("dialog"));

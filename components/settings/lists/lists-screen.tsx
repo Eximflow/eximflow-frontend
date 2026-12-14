@@ -178,7 +178,8 @@ function TermForm({ term, preset, onDone }: { term: PaymentTerm | null; preset: 
   const update = useUpdatePaymentTerm();
   const errorText = useErrorText();
   const [name, setName] = useState(term?.name ?? preset?.name ?? "");
-  const [wording, setWording] = useState(term?.description ?? "");
+  // The API materialises generated wording on read. Only an override belongs in the editable field.
+  const [wording, setWording] = useState(() => term && term.description !== describeTerm(term.components) ? term.description ?? "" : "");
   const [parts, setParts] = useState<TermComponent[]>(() => (term ? term.components.map((c) => ({ kind: c.kind, percent: String(c.percent), days: c.days ?? null, trigger: c.trigger ?? null, label: c.label ?? null })) : (preset?.preset ?? [{ kind: "advance", percent: "100" }])));
   const [tried, setTried] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -213,7 +213,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       aria-live="polite"
       popover={top ? "manual" : undefined}
       className={cn(
-        "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6",
+        "pointer-events-none fixed inset-x-0 bottom-[max(calc(var(--toast-bottom,5rem)+env(safe-area-inset-bottom)),calc(var(--toast-lift,0px)+0.75rem))] z-[150] flex flex-col items-center gap-2 px-3 md:bottom-[calc(var(--toast-lift,0px)+1.5rem)] md:items-end md:px-6 print:hidden",
         top && "m-0 h-auto w-auto overflow-visible border-0 bg-transparent p-0 top-auto",
       )}
     >
