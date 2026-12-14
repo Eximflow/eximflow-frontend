@@ -352,11 +352,7 @@ test("AC3 · the ageing screen lists the buyer's short 8.00 (USD)", async ({ pag
   await expect(row).toContainText("8.00");
 });
 
-// BUG, confirmed by gate run 48456682871: at the default base currency (INR) the screen says "Nobody owes you anything"
-// although the API lists this USD buyer's short 8.00. components/money/ageing/ageing-screen.tsx passes
-// `currency: base ?? baseCurrency` to useAgeing, and the backend treats `currency` as an invoice-currency filter, so
-// the base (reporting) currency hides every invoice in another currency. The ?base=USD tests above are the workaround.
-test.fixme("AC3 · the ageing screen at the default base currency lists the buyer", async ({ page }) => {
+test("AC3 · the ageing screen at the default base currency lists the buyer", async ({ page }) => {
   await signIn(page, { workspace: "meridian", person: "finance" });
   const table = await openAgeing(page, "");
   await expect(table.getByRole("row", { name: new RegExp(escapeRe(buyerName)) })).toBeVisible();
