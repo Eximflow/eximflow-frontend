@@ -607,7 +607,7 @@
       "terms": "Terms",
       "parties": "Bank and parties",
       "settledOn": "Settled on",
-      "letterHint": "What the covering letter says; the documents module renders and signs the PDF.",
+      "letterHint": "Preview the saved submission and print or save it as a PDF. Nothing is sent to the bank.",
       "generateLetter": "Generate covering letter",
       "noDocuments": "No documents in this set yet.",
       "document": "Document",

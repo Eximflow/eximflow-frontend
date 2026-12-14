@@ -607,7 +607,7 @@
       "terms": "条件",
       "parties": "銀行と当事者",
       "settledOn": "決済日",
-      "letterHint": "添え状の内容です。書類モジュールがPDFを作成し、署名します。",
+      "letterHint": "保存した提出内容をプレビューして印刷またはPDF保存できます。銀行には送信されません。",
       "generateLetter": "添え状を作成",
       "noDocuments": "この一式にはまだ書類がありません。",
       "document": "書類",

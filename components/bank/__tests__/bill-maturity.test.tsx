@@ -43,3 +43,37 @@ it("shows the same 60-day maturity on the accepted bill and in its deadline rail
   expect(maturity?.querySelector("time")?.getAttribute("datetime")).toBe("2027-02-12");
   expect(screen.getAllByText("in 60 days")).toHaveLength(2);
 });
+
+it("opens a print preview for this submission rather than a document named new", async () => {
+  setApiMode("mock");
+  setCurrentDemo("demo_finance");
+  resetTradeFinanceDb();
+  const id = SUBMISSION_IDS.alNoorDraft;
+  render(<Providers><BillRecord id={id} /></Providers>);
+  const link = await screen.findByRole("link", { name: "Generate covering letter" });
+  expect(link).toHaveAttribute("href", `/print/bank-covering-letter/${id}?source=bank_submission`);
+});
+
+it("prints the saved bank reference and bill-specific counts across shipments without inventing missing counts", async () => {
+  const { BankSubmissionPrint } = await import("@/components/print/bank-submission-print");
+  setApiMode("mock");
+  setCurrentDemo("demo_finance");
+  resetTradeFinanceDb();
+  const id = SUBMISSION_IDS.alNoorDraft;
+  const bill = await bankSubmissionsMock.get(id);
+  vi.spyOn(bankSubmissionsMock, "get").mockResolvedValue({
+    ...bill, bank_reference: "FBN/0099", amount: "29800.00",
+    shipments: [{ shipment_id: "s1", ref: "EXP-01" }, { shipment_id: "s2", ref: "EXP-02" }],
+    documents: [
+      { document_id: "d1", document_type_code: "CI", file_name: "Invoice.pdf", originals: 0, copies: 1 },
+      { document_id: "d2", document_type_code: "CI", file_name: "Invoice.pdf", originals: 2, copies: null },
+    ],
+  });
+  render(<Providers><BankSubmissionPrint id={id} /></Providers>);
+  const sheet = await screen.findByRole("article");
+  for (const text of [bill.ref, "FBN/0099", "Draft", "EXP-01, EXP-02", "29,800.00 USD", bill.lc_number!]) {
+    expect(sheet).toHaveTextContent(text);
+  }
+  const counts = Array.from(sheet.querySelectorAll("tbody tr"), (row) => Array.from(row.querySelectorAll("td"), (cell) => cell.textContent).slice(1));
+  expect(counts).toEqual([["0", "1"], ["2", "—"]]);
+});

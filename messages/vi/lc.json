@@ -607,7 +607,7 @@
       "terms": "Điều khoản",
       "parties": "Ngân hàng và các bên",
       "settledOn": "Thanh toán ngày",
-      "letterHint": "Nội dung thư kèm; mô-đun chứng từ sẽ tạo và ký PDF.",
+      "letterHint": "Xem trước hồ sơ đã lưu rồi in hoặc lưu dưới dạng PDF. Không có thông tin nào được gửi đến ngân hàng.",
       "generateLetter": "Tạo thư kèm",
       "noDocuments": "Chưa có chứng từ trong bộ này.",
       "document": "Chứng từ",

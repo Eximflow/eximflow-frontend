@@ -181,7 +181,7 @@ Facilities (packing credit, PCFC, bill discounting, negotiation, overdraft) per 
 | LC-05 | dialog | `amendments-tab.tsx` `RecordAmendmentDialog`; AI read of a PDF via `lib/api/lc/read.ts` (`// MOCK: POST /ai/read-swift`) |
 | LC-06 | dialog | `utilisation-tab.tsx` `LinkLcDialog` |
 | BNK-01 | `/bank-submissions` (`?new=1[&lc=…][&shipment=…]` opens BNK-02; `?id=` redirects) and the record `/bank-submissions/[id]` | `components/bank/bank-register.tsx`, `bill-record.tsx` |
-| BNK-02 | dialog | `components/bank/new-bill-dialog.tsx`; the covering letter's content shows on the bill, the PDF links to `/documents/new?template=lc_cover&subject_type=bank_submission&subject_id=…` |
+| BNK-02 | dialog | `components/bank/new-bill-dialog.tsx`; the bill links to `/print/bank-covering-letter/[id]?source=bank_submission`. Its printable preview uses the saved bill, bank reference and exact enclosure counts. It does not issue, sign or send the document. |
 | BNK-03, BNK-04 | dialogs on the bill | `bill-record.tsx` |
 | BNK-05 | `/settings/bank-facilities` | `components/bank/facilities.tsx` |
 

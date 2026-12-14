@@ -220,7 +220,7 @@ function Overview({ b, ro, write }: { b: BankSubmission; ro: boolean; write: Ret
         className="xl:col-span-2"
         description={t("bank.record.letterHint")}
         actions={
-          <ButtonLink size="sm" variant="secondary" href={`/documents/new?template=lc_cover&subject_type=bank_submission&subject_id=${b.id}`}>
+          <ButtonLink size="sm" variant="secondary" href={`/print/bank-covering-letter/${encodeURIComponent(b.id)}?source=bank_submission`}>
             {t("bank.record.generateLetter")}
           </ButtonLink>
         }
@@ -231,10 +231,10 @@ function Overview({ b, ro, write }: { b: BankSubmission; ro: boolean; write: Ret
           <div className="flex flex-col gap-1">
             <span className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-ink-4">{t("bank.letter.enclosures")}</span>
             <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0">
-              {letter.enclosures.map((e) => (
-                <li key={e.name}>
+              {letter.enclosures.map((e, i) => (
+                <li key={b.documents?.[i].document_id}>
                   <Tag>
-                    {isDocType(e.documentTypeCode) ? t(`docType.${e.documentTypeCode}`) : e.documentTypeCode} · {e.originals ?? 0}/{e.copies ?? 0}
+                    {isDocType(e.documentTypeCode) ? t(`docType.${e.documentTypeCode}`) : e.documentTypeCode} · {e.originals ?? "—"}/{e.copies ?? "—"}
                   </Tag>
                 </li>
               ))}
@@ -276,8 +276,8 @@ function Documents({ b }: { b: BankSubmission }) {
                 </Link>
               </td>
               <td className="px-4 py-2.5 text-ink-2">{isDocType(d.document_type_code) ? t(`docType.${d.document_type_code}`) : d.document_type_code}</td>
-              <td className="mono px-4 py-2.5 text-end">{d.originals ?? 0}</td>
-              <td className="mono px-4 py-2.5 text-end">{d.copies ?? 0}</td>
+              <td className="mono px-4 py-2.5 text-end">{d.originals ?? "—"}</td>
+              <td className="mono px-4 py-2.5 text-end">{d.copies ?? "—"}</td>
             </tr>
           ))}
         </tbody>

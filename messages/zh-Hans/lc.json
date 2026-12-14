@@ -607,7 +607,7 @@
       "terms": "条款",
       "parties": "银行及往来单位",
       "settledOn": "结清日期",
-      "letterHint": "交单函的内容；单证模块将渲染并签署 PDF。",
+      "letterHint": "预览已保存的交单内容，打印或另存为 PDF。不会向银行发送任何内容。",
       "generateLetter": "生成交单函",
       "noDocuments": "此套单证暂无单证。",
       "document": "单证",

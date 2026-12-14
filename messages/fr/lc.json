@@ -607,7 +607,7 @@
       "terms": "Conditions",
       "parties": "Banque et parties",
       "settledOn": "Réglée le",
-      "letterHint": "Le contenu de la lettre de remise ; le module documents génère et signe le PDF.",
+      "letterHint": "Prévisualisez la remise enregistrée et imprimez-la ou enregistrez-la en PDF. Rien n’est envoyé à la banque.",
       "generateLetter": "Générer la lettre de remise",
       "noDocuments": "Aucun document dans ce jeu pour l’instant.",
       "document": "Document",

@@ -607,7 +607,7 @@
       "terms": "條款",
       "parties": "銀行與客戶及夥伴",
       "settledOn": "清繳日期",
-      "letterHint": "附函的內容；單據模組會生成並簽署 PDF。",
+      "letterHint": "預覽已儲存的交單內容，列印或另存為 PDF。不會向銀行傳送任何內容。",
       "generateLetter": "生成附函",
       "noDocuments": "此套單據暫時沒有單據。",
       "document": "單據",

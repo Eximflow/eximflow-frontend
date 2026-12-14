@@ -607,7 +607,7 @@
       "terms": "Bedingungen",
       "parties": "Bank und Parteien",
       "settledOn": "Beglichen am",
-      "letterHint": "Was das Begleitschreiben sagt; das Dokumentenmodul erstellt und signiert das PDF.",
+      "letterHint": "Gespeicherte Einreichung prüfen, drucken oder als PDF speichern. Es wird nichts an die Bank gesendet.",
       "generateLetter": "Begleitschreiben erstellen",
       "noDocuments": "In diesem Satz gibt es noch keine Dokumente.",
       "document": "Dokument",

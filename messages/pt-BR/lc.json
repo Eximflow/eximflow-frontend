@@ -607,7 +607,7 @@
       "terms": "Condições",
       "parties": "Banco e partes",
       "settledOn": "Quitado em",
-      "letterHint": "O que a carta de remessa diz; o módulo de documentos gera e assina o PDF.",
+      "letterHint": "Confira a apresentação salva, imprima ou salve em PDF. Nada é enviado ao banco.",
       "generateLetter": "Gerar carta de remessa",
       "noDocuments": "Nenhum documento neste conjunto ainda.",
       "document": "Documento",
