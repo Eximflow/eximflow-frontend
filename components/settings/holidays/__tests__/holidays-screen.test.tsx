@@ -137,6 +137,27 @@ describe("SET-21 business days and holidays (#35)", () => {
     expect(result.textContent).toMatch(/^3 business days after 20 Mar 2026 is Wed,? 25 Mar,? 2026$/);
   });
 
+  it("blocks stale calculations after an invalid date until corrected", async () => {
+    const user = userEvent.setup();
+    renderScreen();
+    await list();
+    const go = screen.getByRole("button", { name: "Calculate" });
+    const from = within(go.closest("form")!).getByRole("textbox", { name: /From/ });
+    await user.click(go);
+    await screen.findByTestId("business-days-result");
+    await user.clear(from);
+    await user.type(from, "not a date");
+    await user.tab();
+    expect(from).toHaveAttribute("aria-invalid", "true");
+    expect(go).toBeDisabled();
+    expect(screen.queryByTestId("business-days-result")).toBeNull();
+    await user.clear(from);
+    await user.type(from, "20 Mar 2026");
+    await user.tab();
+    await user.click(go);
+    expect(await screen.findByTestId("business-days-result")).toHaveTextContent("20 Mar 2026");
+  });
+
   it("ac5_viewer_sees_holidays_read_only", async () => {
     setCurrentDemo("demo_viewer");
     renderScreen();

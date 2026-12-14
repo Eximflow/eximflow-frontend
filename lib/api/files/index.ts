@@ -15,7 +15,12 @@ import { demoPerson } from "@/lib/auth/demo-person";
 export type FileItem = Schema<"FileRead">;
 
 export const MAX_FILE_BYTES = 25 * 1024 * 1024;
-export const ACCEPTED_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel", "text/csv", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+export const ACCEPTED_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+
+// Browsers may report CSV files as Excel or leave the MIME type blank.
+export function acceptsAttachment(file: Pick<File, "name" | "type">): boolean {
+  return !/\.csv$/i.test(file.name.trim()) && (!file.type || ACCEPTED_TYPES.includes(file.type));
+}
 
 // ---------- mock adapter ----------
 

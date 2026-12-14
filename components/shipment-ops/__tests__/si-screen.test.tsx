@@ -59,9 +59,14 @@ describe("SHP-13 shipping instructions screen", () => {
     await waitFor(async () => expect(((await screen.findAllByRole("button", { name: "Send to forwarder" }))[0] as HTMLButtonElement).disabled).toBe(false));
     second.unmount();
 
-    seedStatus("sent");
+    await mockShippingInstructionsApi.send(S, { channel: "email", confirm_first_contact: true });
+    const message = opsOf(S).messages.at(-1)!;
+    message.status = "sent";
+    message.sent_at = new Date().toISOString();
+    message.thread_id = "thread-1";
     const third = renderScreen();
     expect(await screen.findByText(/^Sent to /)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Open message" }).getAttribute("href")).toBe("/inbox?thread=thread-1");
     third.unmount();
 
     // Never drafted: no stale-document banner, Send opens the drawer, whose send is blocked with not_drafted.
@@ -117,5 +122,29 @@ describe("SHP-13 shipping instructions screen", () => {
     expect((await screen.findAllByRole("button", { name: "Send to forwarder" })).length).toBeGreaterThanOrEqual(2);
     fireEvent.click(screen.getByRole("tab", { name: "Preview" }));
     expect(screen.getByTestId("si-paper")).toBeTruthy();
+  });
+});
+
+describe("Shipping instructions route and delivery", () => {
+  it.each([
+    [null, null, "Not set → Not set"],
+    ["Mumbai", null, "Mumbai → Not set"],
+    [null, "Dubai", "Not set → Dubai"],
+    ["Mumbai", "Dubai", "Mumbai → Dubai"],
+  ] as const)("renders loading %s and discharge %s in the paper preview", async (loading, discharge, expected) => {
+    vi.spyOn(mockShippingInstructionsApi, "get").mockResolvedValue({ ...siRead(S), port_of_loading: loading, port_of_discharge: discharge });
+    renderScreen();
+    expect(await screen.findByText((_, el) => el?.tagName === "SPAN" && !!el.textContent?.includes(expected))).toBeTruthy();
+    expect(screen.queryByText(/null →|→ null/)).toBeNull();
+  });
+
+  it("uses the outbound queue during undo and explains an unlinked message", async () => {
+    await mockShippingInstructionsApi.draft(S);
+    await mockShippingInstructionsApi.send(S, { channel: "email", confirm_first_contact: true });
+    renderScreen();
+    expect(await screen.findByText("Waiting to send")).toBeTruthy();
+    expect(screen.queryByText(/^Sent to /)).toBeNull();
+    expect(screen.getByText("Message · Not linked yet")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Open message" })).toBeNull();
   });
 });

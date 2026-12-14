@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { Dialog } from "@/components/ui/overlay";
 import { useToast } from "@/components/ui/toast";
 import { IconUpload } from "@/components/ui/icons";
-import { ACCEPTED_TYPES, MAX_FILE_BYTES, fileDownloadUrl, formatBytes, uploadForm, useFilePreview, useFiles, useUnlinkFile, useUpdateFileLink, useUploadFile, type FileItem } from "@/lib/api/files";
+import { ACCEPTED_TYPES, acceptsAttachment, MAX_FILE_BYTES, fileDownloadUrl, formatBytes, uploadForm, useFilePreview, useFiles, useUnlinkFile, useUpdateFileLink, useUploadFile, type FileItem } from "@/lib/api/files";
 import { useMembers, memberName } from "@/lib/api/comments";
 import { Menu } from "../_adapters/menu";
 import { usePatternsT } from "../i18n";
@@ -83,7 +83,7 @@ export function FilesPanel({ subject, readOnly, className }: { subject: Subject;
         toast(t("files.tooLarge", { name: f.name }), { tone: "block" });
         continue;
       }
-      if (f.type && !ACCEPTED_TYPES.includes(f.type)) {
+      if (!acceptsAttachment(f)) {
         toast(t("files.wrongType", { name: f.name }), { tone: "block" });
         continue;
       }

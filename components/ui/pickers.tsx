@@ -67,7 +67,7 @@ export function CountryPicker({ value, onChange, only, ...rest }: PickerProps & 
         .sort((a, b) => a.label.localeCompare(b.label, locale)),
     [data, only, locale],
   );
-  return <Combobox {...rest} value={value} onChange={onChange} options={options} loading={isLoading} placeholder={rest.placeholder ?? t("pickers.country")} />;
+  return <Combobox {...rest} value={value} onChange={onChange} options={options} exactLabelFirst loading={isLoading} placeholder={rest.placeholder ?? t("pickers.country")} />;
 }
 
 /* ---------------------------------------------------------- Currency */

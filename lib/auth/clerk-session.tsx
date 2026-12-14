@@ -4,6 +4,8 @@
  * Clerk adapter (production): organisations = workspaces. Loaded only when NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY is
  * set (lib/auth/provider.tsx imports it lazily), so the demo build never ships Clerk's client.
  */
+import { arSA, enUS, esES, frFR } from "@clerk/localizations";
+import { useLocale } from "@/lib/i18n/provider";
 import { ClerkProvider, useAuth, useClerk } from "@clerk/nextjs";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -72,9 +74,21 @@ function Bridge({ children }: { children: ReactNode }) {
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 
+// The Arabic Clerk catalogue leaves these common sign-in errors untranslated.
+const arabic = {
+  ...arSA,
+  unstable__errors: {
+    ...arSA.unstable__errors,
+    form_password_incorrect: "كلمة المرور غير صحيحة. حاول مرة أخرى.",
+    form_code_incorrect: "رمز التحقق غير صحيح. حاول مرة أخرى.",
+  },
+};
+
 export default function ClerkSession({ children }: { children: ReactNode }) {
+  const locale = useLocale();
+  const localization = locale === "ar" ? arabic : locale === "fr" ? frFR : locale === "es" ? esES : enUS;
   return (
-    <ClerkProvider publishableKey={CLERK_PUBLISHABLE_KEY} signInUrl={SIGN_IN_PATH}>
+    <ClerkProvider localization={localization} publishableKey={CLERK_PUBLISHABLE_KEY} signInUrl={SIGN_IN_PATH}>
       <Bridge>{children}</Bridge>
     </ClerkProvider>
   );
