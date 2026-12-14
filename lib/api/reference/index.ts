@@ -10,10 +10,11 @@
  *   In mock mode they use that domain's mock operation once it registers one (`defineMockOp`), and until then
  *   the small synthetic set in `fixtures.ts`.
  */
+import { callOr, localParties } from "./use-party";
 import { asciiFold } from "@/lib/ascii-fold";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { components } from "@/lib/api/schema";
-import { callOp, defineMockOp, getApiMode, hasMockOp, mockPage, mockResponse, opKey, type OperationId, type OpInit, type OpResult } from "@/lib/api/core";
+import { callOp, defineMockOp, mockPage, mockResponse, opKey, type OperationId, type OpInit, type OpResult } from "@/lib/api/core";
 import { PICKER_CONTACTS, PICKER_MEMBERS, PICKER_PARTIES, PICKER_PAYMENT_TERMS, PICKER_PRODUCTS, PICKER_RECORDS, type PartyRead, type PartyRole } from "./fixtures";
 
 type S = components["schemas"];
@@ -115,14 +116,6 @@ registerReferenceMocks();
 
 /* ---------------------------------------------- other domains (fallback) */
 
-/** Call the real operation (http, or a mock the owning domain registered); otherwise run the local fallback. */
-async function callOr<K extends OperationId>(id: K, init: OpInit<K>, fallback: () => Promise<OpResult<K>>): Promise<OpResult<K>> {
-  if (getApiMode() === "http" || hasMockOp(id)) return (callOp as unknown as (id: K, init: OpInit<K>) => Promise<OpResult<K>>)(id, init);
-  return fallback();
-}
-
-const localParties: PartyRead[] = [...PICKER_PARTIES];
-
 /* ----------------------------------------------------------------- hooks */
 
 const FOREVER = { staleTime: Infinity, gcTime: Infinity } as const;
@@ -202,23 +195,7 @@ export function usePartySearch(q: string, opts: { role?: PartyRole; country?: st
   });
 }
 
-export function useParty(id: string | null | undefined) {
-  return useQuery({
-    queryKey: opKey("get_party", { path: { party_id: id ?? "" } }),
-    queryFn: ({ signal }) =>
-      callOr("get_party", { path: { party_id: id! }, signal }, async () => {
-        const p = localParties.find((x) => x.id === id);
-        // A direct reload can precede registration of the parties directory mock.
-        if (!p) {
-          const { mockPartiesApi } = await import("@/lib/api/parties/mock/adapter");
-          return mockPartiesApi.get(id!);
-        }
-        return mockResponse(p) as Promise<OpResult<"get_party">>;
-      }),
-    enabled: !!id,
-    staleTime: 60_000,
-  });
-}
+export { useParty } from "./use-party";
 
 /** Create a party inline from a picker ("Add “Acme GmbH” as a customer"). */
 export function useCreateParty() {
