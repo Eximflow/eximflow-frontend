@@ -53,7 +53,7 @@ async function latestOf(shipmentId: string, type: GeneratedType) {
 async function expectPdf(documentId: string) {
   const link = await owner.get("/documents/{document_id}/download", { path: { document_id: documentId } });
   const res = await fetch(new URL(link.url, E2E_API_URL));
-  expect(res.status, `download of ${documentId} (${link.url})`).toBe(200);
+  expect(res.status, `download of ${documentId}`).toBe(200);
   expect(res.headers.get("content-type") ?? "").toContain("application/pdf");
   const bytes = Buffer.from(await res.arrayBuffer());
   expect(bytes.length).toBeGreaterThan(0);
@@ -68,7 +68,8 @@ async function downloadFromViewer(page: Page, documentId: string): Promise<Buffe
     page.context().on("page", (popup) => popup.on("download", resolve));
   });
   await page.getByRole("button", { name: "Download", exact: true }).first().click();
-  const file = await (await saved).path();
+  const file = test.info().outputPath(`document-${documentId}.pdf`);
+  await (await saved).saveAs(file);
   return readFileSync(file);
 }
 
