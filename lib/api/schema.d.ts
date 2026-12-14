@@ -51401,6 +51401,8 @@ export interface components {
             match_count: number;
             /** Matches */
             matches: components["schemas"]["ScreeningMatchRead"][];
+            /** Missing List Codes */
+            missing_list_codes?: components["schemas"]["ScreeningListCode"][];
             /**
              * Party Id
              * Format: uuid
@@ -51539,6 +51541,8 @@ export interface components {
             lists: components["schemas"]["ScreenedList"][];
             /** Match Count */
             match_count: number;
+            /** Missing List Codes */
+            missing_list_codes?: components["schemas"]["ScreeningListCode"][];
             /**
              * Party Id
              * Format: uuid

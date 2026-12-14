@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, one {# lista} other {# listas}}",
     "noMatches": "Sin coincidencias",
+    "partial": "Verificación incompleta",
+    "unchecked": "Listas no consultadas · {lists}",
     "noMatchesLong": "No hay posibles coincidencias en ninguna lista.",
     "pendingOf": "{pending} de {count} requieren decisión",
     "allDecided": "{count, plural, one {# decidida} other {Las # decididas}}",

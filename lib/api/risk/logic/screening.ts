@@ -117,8 +117,35 @@ export function partyScreeningState(
   if (!last) return "never";
   if (last.pending_count > 0) return "held";
   if (last.confirmed_count > 0) return "confirmed";
-  if (currentLists && isOutdated(last, currentLists)) return "outdated";
+  if (coverageIncomplete(last, currentLists) || (currentLists && isOutdated(last, currentLists))) return "outdated";
   return "clear";
+}
+
+/** Compare actual versions with enabled coverage, including historical runs from older servers. */
+export function missingLists(
+  run: Pick<Screening, "lists" | "missing_list_codes">,
+  current?: readonly (Pick<ScreeningList, "list_code" | "current"> & { enabled?: boolean })[],
+): ScreeningListCode[] {
+  const used = new Set(run.lists.map((l) => l.list_code));
+  const missing = new Set(run.missing_list_codes ?? []);
+  for (const list of current ?? []) {
+    if (list.enabled && (!list.current || !used.has(list.list_code))) missing.add(list.list_code);
+  }
+  return [...missing];
+}
+
+/** Older API responses need list metadata before we can assert full coverage. */
+export function coverageIncomplete(
+  run: Pick<Screening, "lists" | "missing_list_codes">,
+  current?: Parameters<typeof missingLists>[1],
+): boolean {
+  if (!run.lists.length || (!run.missing_list_codes && !current?.length)) return true;
+  return missingLists(run, current).length > 0;
+}
+
+/** A potential match still needs review even when other sources are missing. */
+export function screeningResult(run: Pick<Screening, "status" | "lists" | "missing_list_codes">, current?: Parameters<typeof missingLists>[1]) {
+  return run.status === "clear" && coverageIncomplete(run, current) ? "partial" : run.status;
 }
 
 /** The run used a list version that is no longer the current one (a re-screen is queued after list updates). */

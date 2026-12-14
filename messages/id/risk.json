@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, other {# daftar}}",
     "noMatches": "Tidak ada kecocokan",
+    "partial": "Pemeriksaan belum lengkap",
+    "unchecked": "Daftar yang belum diperiksa · {lists}",
     "noMatchesLong": "Tidak ada potensi kecocokan pada daftar mana pun.",
     "pendingOf": "{pending} dari {count} perlu keputusan",
     "allDecided": "{count, plural, other {Semua # diputuskan}}",

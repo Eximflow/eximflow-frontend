@@ -121151,6 +121151,13 @@
             "title": "Matches",
             "type": "array"
           },
+          "missing_list_codes": {
+            "items": {
+              "$ref": "#/components/schemas/ScreeningListCode"
+            },
+            "title": "Missing List Codes",
+            "type": "array"
+          },
           "party_id": {
             "format": "uuid",
             "title": "Party Id",
@@ -121557,6 +121564,13 @@
           "match_count": {
             "title": "Match Count",
             "type": "integer"
+          },
+          "missing_list_codes": {
+            "items": {
+              "$ref": "#/components/schemas/ScreeningListCode"
+            },
+            "title": "Missing List Codes",
+            "type": "array"
           },
           "party_id": {
             "format": "uuid",

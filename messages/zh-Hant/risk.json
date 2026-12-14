@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, other {# 份名單}}",
     "noMatches": "沒有相符項目",
+    "partial": "篩查不完整",
+    "unchecked": "未核查的名單 · {lists}",
     "noMatchesLong": "所有名單上均沒有可能的相符項目。",
     "pendingOf": "{count} 項中有 {pending} 項待決定",
     "allDecided": "{count, plural, one {# 項已決定} other {已決定全部 # 項}}",
