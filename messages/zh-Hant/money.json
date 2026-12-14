@@ -199,6 +199,7 @@
     "cancelReason": "你為何取消此通知書？"
   },
   "receipt": {
+    "noSplit": "請檢查預付款和發票。未結發票必須尚未付款且涵蓋整筆訂單。",
     "orderAdvance": "訂單預付款",
     "reserve": "保留為預付款",
     "noOrder": "沒有與餘額相符的可用訂單。",

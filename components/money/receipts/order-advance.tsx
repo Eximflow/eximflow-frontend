@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ApplyAdvance } from "./apply-advance";
+import { intact } from "@/lib/api/receipts/application";
 import { Button } from "@/components/ui";
 import { getApiMode } from "@/lib/api/core/config";
 import type { PaymentDetail } from "@/lib/api/receipts/api";
@@ -23,7 +25,11 @@ export function OrderAdvance({ payment }: { payment: PaymentDetail }) {
   const allowed = canWrite && getApiMode() === "http" && canReserve(payment);
   return <>
     {payment.advances?.map((a) => a.amounts_visible && a.remaining_amount && a.status !== "released" &&
-      <p key={a.id} className="text-sm">{t("receipt.orderAdvance")} · {a.sales_order_ref} · {formatMoney({ amount: a.remaining_amount, currency: a.currency }, { display: "code" })} · {a.status_label}</p>)}
+      <section key={a.id + ":" + a.version}>
+        <p className="text-sm">{t("receipt.orderAdvance")} · {a.sales_order_ref} · {formatMoney({ amount: a.remaining_amount, currency: a.currency }, { display: "code" })} · {a.status_label}</p>
+        {canWrite && getApiMode() === "http" && a.payment_id === payment.id && a.customer_id === payment.payer_party_id &&
+          a.currency === payment.currency && intact(a) && <ApplyAdvance advance={a} />}
+      </section>)}
     {allowed && <section className="flex flex-col items-start gap-2">
       <Button aria-expanded={open} onClick={() => setOpen(!open)}>{open ? common("actions.close") : t("receipt.reserve")}</Button>
       {open && <OrderChoices payment={payment} />}

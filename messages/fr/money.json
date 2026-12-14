@@ -199,6 +199,7 @@
     "cancelReason": "Pourquoi l’annulez-vous ?"
   },
   "receipt": {
+    "noSplit": "Vérifiez l’acompte et les factures. Les factures ouvertes doivent être impayées et couvrir toute la commande.",
     "orderAdvance": "Acompte sur commande",
     "reserve": "Réserver comme acompte",
     "noOrder": "Aucune commande admissible ne correspond au solde.",
