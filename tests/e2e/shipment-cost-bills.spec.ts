@@ -6,7 +6,6 @@ import { expect, test, type Page } from "@playwright/test";
  */
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) < 768;
-const cardTables = (page: Page) => (page.viewportSize()?.width ?? 1440) < 900;
 
 async function noHorizontalScroll(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
@@ -28,7 +27,6 @@ test.describe("Shipment cost bills (CST-01, CST-02, SHP-03i)", () => {
   });
 
   test("a bill is added with its charges split across two shipments, then shows in the list", async ({ page }) => {
-    test.skip(cardTables(page), "desktop flow");
     await page.goto("/payments/costs?new=1");
     const dialog = page.getByRole("dialog", { name: "Add vendor bill" });
     await dialog.getByLabel("Vendor").click();

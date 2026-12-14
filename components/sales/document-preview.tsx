@@ -8,6 +8,7 @@
 import { useState, type ReactNode } from "react";
 import { useErrorText } from "@/lib/i18n/errors";
 import { getApiMode } from "@/lib/api/core";
+import { PaperHtml } from "@/components/documents/paper-html";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { Button, IconDownload, IconPrint, IconSend, Select, Skeleton, useToast } from "@/components/ui";
 import { DocumentPaper, type DocumentPaperProps } from "@/components/ui/documents";
@@ -50,13 +51,16 @@ export function SalesDocumentPreview({
   const toast = useToast();
   const errorText = useErrorText();
   const [language, setLanguage] = useState<string>("en");
-  const html = useSalesDocumentHtml(generatedDocumentId ? { generatedDocumentId } : request, language);
+  // A pending lookup does not mean this is a draft. Do not regenerate an issued document.
   const http = getApiMode() === "http";
+  const unresolved = !!loading || !!error || (http && !request && !generatedDocumentId);
+  const html = useSalesDocumentHtml(unresolved ? null : generatedDocumentId ? { generatedDocumentId } : request, language);
   const [downloading, setDownloading] = useState(false);
 
   const draft = request && "type" in request && request.type === "QUOTATION" ? request : null;
   const hasPdf = http && !!(generatedDocumentId || draft);
   const download = async () => {
+    if (unresolved || downloading) return;
     if (!hasPdf) {
       // No stored version yet (or the demo): the browser's own PDF of this page.
       window.print();
@@ -80,7 +84,7 @@ export function SalesDocumentPreview({
         <main className="min-w-0 [container-type:inline-size] print:[container-type:normal]">
           {loading ? (
             <Skeleton className="mx-auto aspect-[1/1.414] w-full max-w-[720px]" rounded="card" />
-          ) : error ? (
+          ) : unresolved ? (
             <ErrorPanel error={error} onRetry={onRetry} />
           ) : http ? (
             html.isLoading ? (
@@ -88,7 +92,13 @@ export function SalesDocumentPreview({
             ) : html.error ? (
               <ErrorPanel error={html.error} onRetry={() => void html.refetch()} />
             ) : (
-              <iframe title={title} sandbox="" srcDoc={html.data ?? ""} className="mx-auto block aspect-[1/1.414] w-full max-w-[720px] rounded-[4px] bg-paper shadow-lift" />
+              <>
+                <iframe title={title} sandbox="" srcDoc={html.data ?? ""} className="mx-auto block aspect-[1/1.414] w-full max-w-[720px] rounded-[4px] bg-paper shadow-lift print:hidden" />
+                {/* A fixed-height iframe clips all but the first page in Chrome print. */}
+                <div data-sales-print className="hidden print:block">
+                  <PaperHtml html={html.data ?? ""} title={title} className="print:overflow-visible" />
+                </div>
+              </>
             )
           ) : paper ? (
             <DocumentPaper {...paper} className="print:aspect-auto print:overflow-visible print:shadow-none print:ring-0 print:[&_tr]:break-inside-avoid" locale={language === "en" ? undefined : language} />
@@ -103,7 +113,7 @@ export function SalesDocumentPreview({
                 {send.label}
               </Button>
             )}
-            <Button icon={hasPdf ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
+            <Button disabled={unresolved} icon={hasPdf ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
               {hasPdf ? t("preview.download") : t("preview.print")}
             </Button>
           </div>

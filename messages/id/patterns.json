@@ -678,7 +678,7 @@
     "fixBody": "Ubah sel langsung di sini; setiap baris diperiksa ulang saat Anda bekerja. Baris yang tidak Anda perbaiki akan dilewati.",
     "validCount": "{count} siap",
     "invalidCount": "{count} bermasalah",
-    "duplicateCount": "baris duplikat ({count})",
+    "duplicateCount": "{count, plural, one {# baris duplikat} other {# baris duplikat}}",
     "confirmTitle": "Buat {noun}",
     "skippedTitle": "{count, plural, other {# baris akan dilewati}}",
     "invalidSkipped": "{count, plural, other {# baris bermasalah}}",

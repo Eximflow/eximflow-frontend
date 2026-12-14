@@ -326,7 +326,7 @@
       "save": "Seti kaydet",
       "create": "Set oluştur",
       "new": "Yeni set",
-      "totals": "{documents, plural, one {# belge} other {# belge}} · {originals} asıl · {copies} kopya · Kaynak belgeler — {pages, plural, one {# sayfa} other {# sayfa}}",
+      "totals": "{documents, plural, one {# belge} other {# belge}} · {originals, plural, one {# asıl} other {# asıl}} · {copies, plural, one {# kopya} other {# kopya}} · Kaynak belgeler — {pages, plural, one {# sayfa} other {# sayfa}}",
       "mergedAt": "Birleştirilme: {when}",
       "archive": "Arşivle",
       "merge": "Tek PDF’te birleştir",

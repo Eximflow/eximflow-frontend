@@ -326,7 +326,7 @@
       "save": "세트 저장",
       "create": "세트 만들기",
       "new": "새 세트",
-      "totals": "{documents, plural, other {문서 #건}} · 원본 {originals}부 · 사본 {copies}부 · 원본 문서 — {pages, plural, other {#페이지}}",
+      "totals": "{documents, plural, other {문서 #건}} · {originals, plural, other {원본 #부}} · {copies, plural, other {사본 #부}} · 원본 문서 — {pages, plural, other {#페이지}}",
       "mergedAt": "{when} 병합됨",
       "archive": "보관",
       "merge": "PDF 하나로 병합",

@@ -1,12 +1,14 @@
 import "@/components/ui/__tests__/helpers";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { setApiMode } from "@/lib/api/core/config";
 import { makeTranslator } from "@/lib/i18n";
 import { SHIPMENT_IDS } from "@/lib/api/shipment-ops/fixtures";
 import { shipmentContext } from "@/lib/api/shipment-ops/context";
 import { containersRead, opsOf, resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { Providers } from "@/components/ui/__tests__/helpers";
+import { shippingInstructionsApi } from "@/lib/api/shipping-instructions";
+import { useCutoffs } from "../use-cutoffs";
 import { BookingTab } from "../booking-tab";
 import { ContainerDrawer } from "../container-drawer";
 import { cutoffLabel, isShipmentClosed, qty, trimZeros } from "../shared";
@@ -114,4 +116,20 @@ describe("SHP-09 Container", () => {
     fireEvent.change(input, { target: { value: others[0].container_number! } });
     await waitFor(() => expect(screen.getByText(t("container.number.container_exists"))).toBeTruthy());
   });
+});
+
+it("waits for goods before loading shipping instructions for booking cut-offs", async () => {
+  const read = vi.spyOn(shippingInstructionsApi, "get");
+  try {
+    const facts = shipmentContext(SHIPMENT_IDS.s0418);
+    const { rerender } = renderHook((loaded: boolean) => useCutoffs(loaded ? facts : { ...facts, lines: [] }), {
+      wrapper: Providers,
+      initialProps: false,
+    });
+    expect(read).not.toHaveBeenCalled();
+    rerender(true);
+    await waitFor(() => expect(read).toHaveBeenCalledWith(facts.id, expect.anything()));
+  } finally {
+    read.mockRestore();
+  }
 });

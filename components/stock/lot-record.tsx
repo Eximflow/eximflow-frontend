@@ -7,7 +7,7 @@ import { DateText, FilesPanel, HistoryList, RecordPage, StatusText } from "@/com
 import { Button, ButtonLink, ConfirmDialog, HiddenForRole, MoneyText, RefChip, Select, TextInput, useToast, unitLabel } from "@/components/ui";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useT } from "@/lib/i18n";
-import { coaRows, placeName, type LotDetail, type LotStatus } from "@/lib/api/stock";
+import { coaRows, inspectedCoa, placeName, type LotDetail, type LotStatus } from "@/lib/api/stock";
 import { useDeallocateLot, useInspections, useLocationNames, useLot, useLotCoa, useUpdateLot } from "@/lib/api/stock/hooks";
 import { useProductSpecs } from "@/lib/api/products/hooks";
 import { subjectHref } from "@/components/shell/subject-links";
@@ -33,7 +33,8 @@ export function LotScreen({ id }: { id: string }) {
   if (!l) return <RecordPage screen="STK-02" noun={t("lot.noun")} loading={lot.isLoading} error={lot.error} onRetry={() => void lot.refetch()} back={{ label: t("stock.title"), href: "/stock?by=lot" }} header={{ ref: "", title: "" }} tabs={[]} />;
 
   const canWrite = perms.has("trade:write");
-  const coa = coaRows(specs.data ?? [], coaData.data?.results ?? []);
+  const check = coaData.data?.inspection;
+  const coa = check && check.product_id === l.product_id ? inspectedCoa(check) : coaRows(specs.data ?? [], coaData.data?.results ?? []);
   const exp = l.expiry_state;
   const active = l.allocations.filter((a) => a.status === "active");
   const releasable = l.status === "available" && exp !== "expired";

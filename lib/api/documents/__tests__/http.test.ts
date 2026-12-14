@@ -30,6 +30,16 @@ afterEach(() => {
 });
 
 describe("documents http adapter", () => {
+  it("requests signed page URLs so the image tag does not need a bearer header", async () => {
+    const signed = "https://storage.example/page.png?signature=synthetic";
+    const calls = stub(200, { id: "d1", pages: [{ image_url: signed }] });
+    const detail = await documentsApi.get("d1");
+    expect(calls[0].url.pathname).toBe("/api/v1/documents/d1");
+    expect(calls[0].url.searchParams.get("signed_pages")).toBe("true");
+    expect(detail.pages[0].image_url).toBe(signed);
+    expect(calls).toHaveLength(1);
+  });
+
   it("lists with the contract's filters, cursor and limit", async () => {
     const calls = stub(200, { items: [], next_cursor: null });
     await documentsApi.list({ shipment_id: "s1", status: "in_review", include_superseded: true }, { cursor: "50", limit: 25 });

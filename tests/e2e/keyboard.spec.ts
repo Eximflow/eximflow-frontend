@@ -76,8 +76,8 @@ test("quotation builder: pick a product, move across cells, save with Ctrl/⌘+S
   await page.keyboard.press("Tab");
   await page.keyboard.press("Tab");
   await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("ArrowRight");
   await page.keyboard.type("12");
+  await expect(grid.getByRole("textbox", { name: /Quantity/ })).toHaveValue("12");
   await page.keyboard.press("Enter");
   // Autosave waits 1.2 s after the last change, so Ctrl/⌘+S must save well before it: dirty first, saved within 800 ms.
   await expect(page.getByText("Unsaved changes")).toBeVisible({ timeout: 1_000 });

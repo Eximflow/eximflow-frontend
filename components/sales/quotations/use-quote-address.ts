@@ -1,4 +1,4 @@
-import { useAddresses } from "@/lib/api/parties";
+import { useAddresses } from "@/lib/api/parties/hooks";
 import { ADDRESS_KINDS, addressLines } from "@/lib/api/parties/logic";
 
 /** Match the document loader's default-first, registered-before-billing preference. */

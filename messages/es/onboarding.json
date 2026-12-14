@@ -131,7 +131,7 @@
       "parties": "Compradores, proveedores, transitarios y bancos.",
       "products": "SKU con códigos HS, unidades y origen.",
       "contacts": "Personas de tus contrapartes, con correo y teléfono.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Referencia del envío, salida y llegada previstas y condiciones de entrega."
     },
     "start": "Empezar importación",
     "planned": "Próximamente: {list}.",

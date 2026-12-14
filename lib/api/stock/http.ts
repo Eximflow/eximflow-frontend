@@ -63,8 +63,17 @@ export const httpStockApi: StockApi = {
       signal,
     }),
   lot: (lot_id, signal) => api.get("/lots/{lot_id}", { path: { lot_id }, signal }),
-  // TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections, so the lot has none.
-  lotCoa: async (lotId): Promise<LotCoa> => ({ lot_id: lotId, results: [], coa_document_id: null }),
+  lotCoa: async (lot_id, signal): Promise<LotCoa> => {
+    const empty = { lot_id, results: [], coa_document_id: null };
+    const page = await api.get("/inspections", { query: { lot_id, status: "completed", limit: 1 }, signal });
+    const latest = page.items[0];
+    if (!latest) return empty;
+    const check = await api.get("/inspections/{inspection_id}", { path: { inspection_id: latest.id }, signal });
+    // A cancellation between the two reads must not become a certificate.
+    if (check.lot_id !== lot_id || check.status !== "completed") return empty;
+    const { ref, results, outcome, product_id } = check;
+    return { lot_id, results: [], inspection: { ref, results, outcome, product_id }, coa_document_id: check.coa?.document_id ?? null };
+  },
   createLot: (body, opts) => api.post("/lots", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
   updateLot: (lot_id, body, version) => api.patch("/lots/{lot_id}", { path: { lot_id }, body, ifMatch: etagFor(version) }),
   // allocate_lot has If-Match only: a retry would reserve twice, so no Idempotency-Key is sent.

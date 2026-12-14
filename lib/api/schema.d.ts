@@ -76068,7 +76068,10 @@ export interface operations {
     };
     get_document: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Return short-lived signed page image URLs instead of API paths. */
+                signed_pages?: boolean;
+            };
             header?: never;
             path: {
                 document_id: string;

@@ -53,9 +53,9 @@ export type StockRow = Schema<"StockRowRead">;
 export type LotStatus = Schema<"LotStatus">;
 export type StockGroupBy = "product" | "location" | "lot";
 
-// TRANSITIONAL: removed by the QC-02 follow-up. The backend keeps results on inspections, so the lot has none;
-// until the CoA screen reads inspections, the mock serves them from a side map and http serves an empty set.
+/** HTTP uses the completed inspection's original parameters and server verdict. */
 export interface LotCoa {
+  inspection?: Pick<Inspection, "ref" | "results" | "outcome" | "product_id">;
   lot_id: string;
   results: CoaResult[];
   coa_document_id: string | null;

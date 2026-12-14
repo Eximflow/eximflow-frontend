@@ -565,3 +565,16 @@
     box-shadow: none !important;
   }
 }
+
+/* The on-screen frame has a fixed height. Paginate its print copy in the main document. */
+@page sales-document {
+  size: A4;
+  margin: 14mm 12mm 16mm;
+}
+@media print {
+  :root:has([data-sales-print]) { background: white; }
+  :is([data-screen="QUO-04"], [data-screen="PI-02"]):has([data-sales-print]) {
+    page: sales-document;
+    background: white;
+  }
+}

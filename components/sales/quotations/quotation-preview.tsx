@@ -34,10 +34,10 @@ export function QuotationPreviewScreen({ id }: { id: string }) {
         title={t("titles.quotationPreview")}
         subtitle={q ? `${label}${q.customer_name ? ` · ${q.customer_name}` : ""}` : undefined}
         backHref={SALES_ROUTES.quotation(id)}
-        loading={quotation.isLoading}
+        loading={quotation.isPending || (quotation.isFetching && !q?.document?.generated_document_id)}
         error={quotation.error}
         onRetry={() => quotation.refetch()}
-        request={{ type: "QUOTATION", quotation_id: id }}
+        request={!q || q.status === "draft" || q.document?.generated_document_id ? { type: "QUOTATION", quotation_id: id } : null}
         generatedDocumentId={q?.document?.generated_document_id ?? null}
         downloadName={`${label || "quotation"}.pdf`}
         send={q && actions && q.status === "draft" ? { label: t("actions.approveAndSend"), onClick: () => setSending(true), disabledReason: actions.send.allowed ? null : actions.send.reason, hidden: !access.canWrite } : undefined}

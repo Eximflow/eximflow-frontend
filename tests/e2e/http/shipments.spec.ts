@@ -161,6 +161,8 @@ test("AC2 · the booking saves with carrier, vessel and cut-offs; the deadlines 
   await expect(drawer.getByText("Choose the carrier or the forwarder.")).toBeVisible();
   await drawer.getByRole("combobox", { name: "Carrier" }).fill("Hapag");
   await page.getByRole("option", { name: /Hapag-Lloyd/ }).first().click();
+  await drawer.getByRole("combobox", { name: "Forwarder" }).fill("BlueWave");
+  await page.getByRole("option", { name: /BlueWave/ }).first().click();
   await drawer.getByRole("textbox", { name: /^Booking number/ }).fill(bookingNumber);
   await drawer.getByRole("radio", { name: /^Confirmed/ }).check();
   await drawer.locator("summary").filter({ hasText: "Cut-offs" }).click();
@@ -183,6 +185,7 @@ test("AC2 · the booking saves with carrier, vessel and cut-offs; the deadlines 
   expect(booking?.vessel_name).toBe("Hapag Express");
   expect(booking?.voyage_no).toBe("249W");
   expect(booking?.carrier_id).toBeTruthy();
+  expect(booking?.forwarder_id).toBeTruthy();
   for (const k of ["si_cutoff", "vgm_cutoff", "cy_cutoff", "doc_cutoff"] as const) expect(booking?.[k], k).toBeTruthy();
   // The deadlines are on the shipment record too, and a confirmed booking with cargo books the ops track.
   expect(d.cutoffs.map((c) => c.kind).sort()).toEqual(expect.arrayContaining(["cy", "doc", "si", "vgm"]));
@@ -291,21 +294,79 @@ test("AC5 · the shipping instructions are drafted as a document from the Docume
   expect(rows[0].document_type_code).toBe("SI");
 });
 
-test.fixme("AC5 · the SI is sent to the forwarder (the person's send is the approval)", async ({ page }) => {
-  // FE #92 (Shipping instructions on the real API, PR #308) is not on dev: the SI screen reads and writes the structured
-  // SI through a route the app still treats as a mock. Written from the mock-mode flow in tests/e2e/ship-ops.spec.ts
-  // (SHP-13); turn it on when #308 is merged and check each step.
+test("AC5 · the SI is sent to the forwarder (the person's send is the approval)", async ({ page }) => {
   await asOps(page, `/shipments/${ship.ref}/si`);
+  await expect(page.getByTestId("si-readiness")).toBeVisible();
+  const form = page.getByRole("combobox", { name: /BL form/ });
+  await form.click();
+  await page.getByRole("option", { name: "Straight", exact: true }).click();
+  await page.getByRole("button", { name: "Draft again", exact: true }).last().click();
+  await expect(page.getByText("The SI document matches these instructions and is ready to send.")).toBeVisible();
   await expect(page.getByText("Ready to send?").first()).toBeVisible();
   await page.getByRole("button", { name: "Send to forwarder" }).last().click();
   const drawer = page.getByRole("dialog", { name: "Send shipping instructions" });
+  await expect(drawer.getByRole("checkbox", { checked: true })).toHaveCount(2);
+  await expect(drawer.getByRole("checkbox", { checked: true, name: /@bluewave-synth\.example$/ })).toHaveCount(2);
+  const sends: number[] = [];
+  page.on("response", (r) => {
+    if (r.url().includes("send-shipping-instructions") && r.request().method() === "POST") sends.push(r.status());
+  });
   await drawer.getByRole("button", { name: "Approve & send" }).click();
+  await expect.poll(() => sends.length).toBeGreaterThan(0);
+  if (sends[0] !== 201) await drawer.getByRole("button", { name: "Confirm and send" }).click();
+  await expect.poll(() => sends.at(-1)).toBe(201);
   await expect(page.getByText(/Sending in \d+ s/).first()).toBeVisible();
+  expect(sends.filter((status) => status === 201)).toHaveLength(1);
 });
 
-test.fixme("DG declaration · a dangerous-goods shipment finalises its declaration", async () => {
-  // FE #91 (DG declaration on the real API, PR #307) is not on dev. The shipment of this spec carries no dangerous goods
-  // (yarn and cumin), so it needs its own DG line once the screen can talk to the backend.
+test("DG declaration · a dangerous-goods shipment finalises its declaration", async ({ page }) => {
+  // Isolate the declaration from the yarn and cumin shipment and never edit a shared seed product.
+  const client = owner();
+  const product = await client.post("/products", {
+    body: { sku: "QA-" + Date.now(), name: uniq("Ethyl acetate"), category: "chemicals", is_dg: true, unit: "LTR", origin_country: "IN" },
+  });
+  const goods = await client.raw("PUT", `/products/${product.id}/dangerous-goods`, {
+    body: { un_number: "1173", proper_shipping_name: "ETHYL ACETATE", imdg_class: "3", packing_group: "II", flash_point_c: "-4" },
+  });
+  expect(goods.status).toBe(200);
+  const buyer = await client.post("/parties", { body: { country: "US", roles: ["customer"], legal_name: uniq("DG Buyer") } });
+  const order = await client.post("/orders/sales-orders", {
+    body: {
+      insurance_cover_pct: "110", trade_direction: "export", trade_flow: "direct",
+      customer_id: buyer.id, currency: "USD", incoterm: "FOB", incoterm_place: "Mundra", payment_method: "advance",
+      customer_po_number: uniq("PO"), lines: [{ product_id: product.id, description: product.name, unit: "LTR", quantity: "100", packing: "drums", unit_price: "10", discount_pct: "0" }],
+    },
+  });
+  await client.post("/orders/sales-orders/{sales_order_id}/transitions", { path: { sales_order_id: order.id }, body: { to: "confirmed" } });
+  const created = await client.raw<{ id: string; ref: string }>("POST", `/orders/sales-orders/${order.id}/shipments`, {
+    body: { pol: "INMUN", pod: "USSAV", origin_country: "IN" },
+  });
+  expect(created.ok).toBe(true);
+  const { id, ref } = created.body;
+  const [line] = await client.get("/shipments/{shipment_id}/lines", { path: { shipment_id: id } });
+  const container = await client.raw<{ id: string }>("POST", `/shipments/${id}/containers`, {
+    body: { container_number: containerNumber("TGH", 5), is_reefer: false, size_type: "20GP" },
+  });
+  expect(container.ok).toBe(true);
+  const content = await client.raw("POST", `/shipments/${id}/containers/${container.body.id}/contents`, {
+    body: { shipment_line_id: line.id, packages_count: 1, weight_unit: "KGM" },
+  });
+  expect(content.status).toBe(201);
+  await asOps(page, `/shipments/${ref}/dg-declaration`);
+  await expect(page.getByTestId("dg-line").first()).toContainText("1173");
+  const finalise = page.getByRole("button", { name: "Finalize & draft DGD" }).last();
+  await expect(finalise).toBeDisabled();
+  await page.getByLabel(/^Net quantity/).fill("100");
+  await page.getByRole("combobox", { name: /^Unit/ }).click();
+  await page.getByRole("option", { name: "LTR" }).click();
+  for (const [label, value] of [["Emergency contact", "QA Test"], ["24-hour phone", "+12025550183"], ["Place of signing", "Mumbai"], ["Signed by", "QA Tester"]]) {
+    await page.getByRole("textbox", { name: new RegExp("^" + label) }).fill(value);
+  }
+  await expect(finalise).toBeEnabled();
+  await finalise.click();
+  await expect(page.getByText(/^DGD .* drafted$/)).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: /^Signed by/ })).toHaveValue("QA Tester");
 });
 
 test("AC6 · recording gate-in, loaded and departed moves the ops track; the API shows the track states", async ({ page }) => {

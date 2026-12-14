@@ -1,7 +1,7 @@
 "use client";
 
 // SH-07 Profile and preferences: name, phone, signature image, language, time zone, appearance, notifications.
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { errorMessage } from "@/lib/api/core";
@@ -174,21 +174,26 @@ function SignatureSection() {
   );
 }
 
+const subscribeDevice = () => () => {};
+
 function RegionSection() {
   const t = useT("shell");
   const tSettings = useAppT("settings");
   const toast = useToast();
   const { prefs, setLocale, setTimeZone, setWeekStart } = usePreferences();
   const locale = prefs.locale;
-  const zones = useMemo(() => timeZones(), []);
+  // Node and browser ICU can disagree about both zone names and the device zone.
+  const mounted = useSyncExternalStore(subscribeDevice, () => true, () => false);
+  const zones = useMemo(() => mounted ? timeZones() : [], [mounted]);
   const now = useNow(30_000);
   const device = useMemo(() => {
+    if (!mounted) return "UTC";
     try {
       return Intl.DateTimeFormat().resolvedOptions().timeZone;
     } catch {
       return "UTC";
     }
-  }, []);
+  }, [mounted]);
   const zone = prefs.timeZone || device;
   const changeZone = (z: string) => {
     setTimeZone(z);
@@ -224,7 +229,7 @@ function RegionSection() {
           <span suppressHydrationWarning>
             {t("profile.localTime", { time: formatTime(new Date(now).toISOString(), zone), zone: formatZoneName(zone) })}
           </span>
-          {zone !== device && (
+          {mounted && zone !== device && (
             <button type="button" onClick={() => changeZone(device)} className="hit-y font-medium text-action hover:underline">
               {t("profile.useDevice", { zone: device.replace(/_/g, " ") })}
             </button>

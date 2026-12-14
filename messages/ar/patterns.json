@@ -678,7 +678,7 @@
     "fixBody": "عدّل الخلايا هنا مباشرة؛ يُعاد فحص كل صف أثناء عملك. الصفوف التي لا تصلحها تُتخطى.",
     "validCount": "{count} جاهز",
     "invalidCount": "{count} بها مشكلات",
-    "duplicateCount": "صفوف مكررة ({count})",
+    "duplicateCount": "{count, plural, one {# صف مكرر} other {# صفوف مكررة}}",
     "confirmTitle": "أنشئ {noun}",
     "skippedTitle": "{count, plural, one {سيُتخطى صف واحد} two {سيُتخطى صفّان} few {ستُتخطى # صفوف} many {سيُتخطى # صفًا} other {سيُتخطى # صف}}",
     "invalidSkipped": "{count, plural, one {صف واحد به مشكلات} two {صفّان بهما مشكلات} few {# صفوف بها مشكلات} many {# صفًا به مشكلات} other {# صف به مشكلات}}",

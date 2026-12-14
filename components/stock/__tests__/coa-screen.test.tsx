@@ -65,10 +65,32 @@ describe("QC-02 transitional CoA", () => {
       }),
     );
     renderWithProviders(<CoaScreen id={schemaDetail.id} />);
-    expect(await screen.findByText("Results are recorded on inspections. This screen moves there soon.")).toBeTruthy();
+    expect((await screen.findByRole("link", { name: "Inspections" })).getAttribute("href")).toBe("/stock/lots/" + schemaDetail.id + "?tab=qc");
+    expect(screen.queryByText("The lot does not yet meet the specification.")).toBeNull();
     expect(screen.queryByRole("button", { name: "Save results" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Generate certificate" })).toBeNull();
     expect(calls.some((c) => c.method !== "GET")).toBe(false);
     expect(calls.some((c) => /\/lots\/[^/?]+/.test(c.url) && c.method === "PATCH")).toBe(false);
   });
+});
+
+
+it.each([["pass", "80", "Within spec"], ["fail", "91", "Out of spec"]])("uses the saved inspection's specification and %s verdict", async (outcome, result, verdict) => {
+  setApiMode("http");
+  release = setTokenSource(async () => "fake:org_demo_meridian:demo_ops");
+  vi.stubGlobal("fetch", vi.fn(async (u: string) => {
+    const check = {
+      id: "qc", ref: "QC-001", status: "completed", outcome, product_id: schemaDetail.product_id, lot_id: schemaDetail.id,
+      results: [{ spec_parameter_id: "original", parameter: "Width", specification: "80 to 90 mm", result, outcome, result_unit: "mm" }],
+    };
+    const body = u.includes("/inspections?") ? { items: [check] } : u.endsWith("/inspections/qc") ? check
+      : u.includes("/lots/") ? schemaDetail : u.includes("/me") ? { tenant: { timezone: "UTC" } } : { items: [] };
+    return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
+  }));
+  renderWithProviders(<CoaScreen id={schemaDetail.id} />);
+  expect(await screen.findByRole("link", { name: /QC-001/ })).toBeTruthy();
+  expect(screen.getAllByText("80 to 90 mm")).toHaveLength(2);
+  expect(screen.getAllByText(result + " mm")).toHaveLength(2);
+  expect(screen.getAllByText(verdict).length).toBeGreaterThan(0);
+  expect(screen.queryByRole("button", { name: "Generate certificate" })).toBeNull();
 });

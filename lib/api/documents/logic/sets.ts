@@ -58,9 +58,17 @@ export function hasProblems(p: SetProblems): boolean {
   return p.empty || p.items.length > 0;
 }
 
-/** Originals, copies and pages in the merged PDF (pages unknown while a document renders count as 0). */
-export function setTotals(items: readonly Pick<DocumentSetItem, "originals" | "copies" | "page_count">[]): { documents: number; originals: number; copies: number; pages: number } {
-  return items.reduce((acc, it) => ({ documents: acc.documents + 1, originals: acc.originals + it.originals, copies: acc.copies + it.copies, pages: acc.pages + (it.page_count ?? 0) }), { documents: 0, originals: 0, copies: 0, pages: 0 });
+/** Physical copies do not multiply PDF pages. A missing page count makes the source total unknown. */
+export function setTotals(items: readonly Pick<DocumentSetItem, "originals" | "copies" | "page_count">[]): { documents: number; originals: number; copies: number; pages: number | null } {
+  let originals = 0;
+  let copies = 0;
+  let pages: number | null = 0;
+  for (const item of items) {
+    originals += item.originals;
+    copies += item.copies;
+    pages = pages == null || item.page_count == null ? null : pages + item.page_count;
+  }
+  return { documents: items.length, originals, copies, pages };
 }
 
 /** Documents that must be finalised before the set can be merged (a bank presents only final documents). */

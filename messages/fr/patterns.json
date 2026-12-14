@@ -678,7 +678,7 @@
     "fixBody": "Modifiez les cellules ici même ; chaque ligne est revérifiée au fur et à mesure. Les lignes non corrigées sont ignorées.",
     "validCount": "{count} prêtes",
     "invalidCount": "{count} avec des problèmes",
-    "duplicateCount": "lignes en double ({count})",
+    "duplicateCount": "{count, plural, one {# ligne en double} other {# lignes en double}}",
     "confirmTitle": "Créer : {noun}",
     "skippedTitle": "{count, plural, one {# ligne sera ignorée} other {# lignes seront ignorées}}",
     "invalidSkipped": "{count, plural, one {# ligne avec des problèmes} other {# lignes avec des problèmes}}",

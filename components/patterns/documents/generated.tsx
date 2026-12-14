@@ -162,7 +162,7 @@ export function GeneratedDocumentSurface({ screen = "DOC-04", title, documentId,
             aria-selected={tab === x.id}
             disabled={x.disabled}
             onClick={() => setTab(x.id)}
-            className={cn("relative h-10 px-2.5 text-[13.5px] disabled:opacity-40 touch:h-11", tab === x.id ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-ink-4 hover:text-ink")}
+            className={cn("relative h-10 px-2.5 text-[13.5px] disabled:opacity-40 touch:h-11", tab === x.id ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-ink-3 hover:text-ink")}
           >
             {x.label}
           </button>

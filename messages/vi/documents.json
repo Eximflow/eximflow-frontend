@@ -326,7 +326,7 @@
       "save": "Lưu bộ",
       "create": "Tạo bộ",
       "new": "Bộ mới",
-      "totals": "{documents, plural, one {# chứng từ} other {# chứng từ}} · {originals} bản gốc · {copies} bản sao · Tài liệu nguồn — {pages, plural, one {# trang} other {# trang}}",
+      "totals": "{documents, plural, one {# chứng từ} other {# chứng từ}} · {originals, plural, one {# bản gốc} other {# bản gốc}} · {copies, plural, one {# bản sao} other {# bản sao}} · Tài liệu nguồn — {pages, plural, one {# trang} other {# trang}}",
       "mergedAt": "Đã gộp {when}",
       "archive": "Lưu trữ",
       "merge": "Gộp thành một PDF",

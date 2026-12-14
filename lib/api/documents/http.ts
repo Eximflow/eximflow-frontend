@@ -60,7 +60,7 @@ export const httpDocumentsApi: DocumentsApi = {
   canonicalFields: (opts = {}) => api.get("/canonical-fields", { signal: opts.signal }),
 
   list: (filters, opts = {}) => api.get("/documents", { query: { ...filters, cursor: opts.cursor ?? undefined, limit: opts.limit }, signal: opts.signal }),
-  get: (id, opts = {}) => api.get("/documents/{document_id}", { path: { document_id: id }, signal: opts.signal }),
+  get: (id, opts = {}) => api.get("/documents/{document_id}", { path: { document_id: id }, query: { signed_pages: true }, signal: opts.signal }),
   upload: (input, opts = {}) => {
     const { file, filename, ...meta } = input;
     return api.post("/documents", { form: form(file, filename, meta as Record<string, string | null | undefined>), idempotencyKey: opts.idempotencyKey });

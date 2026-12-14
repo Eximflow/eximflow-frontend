@@ -131,7 +131,7 @@
       "parties": "買家、供應商、貨代及銀行。",
       "products": "附有 HS 編碼、單位及原產地的貨品編號。",
       "contacts": "客戶及夥伴的聯絡人，附電郵及電話。",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "裝運編號、預計出發和到達日期及貿易條件。"
     },
     "start": "開始匯入",
     "planned": "即將推出：{list}。",

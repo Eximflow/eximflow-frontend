@@ -2,6 +2,7 @@
 
 // Outside people (portal accounts) and the review of what they upload. No inventory id yet (module spec S:
 // "Outside access" and "Review of partner uploads"); lives under Settings.
+import { supportsServiceList } from "@/lib/api/core/service-availability";
 import { useMemo, useState } from "react";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { usePaletteAction } from "@/components/shell/palette-actions";
@@ -303,7 +304,9 @@ export function OutsidePeopleScreen() {
   const [tab, setTab] = useUrlParam("tab");
   const [inviting, setInviting] = useState(false);
   const current = tab === "uploads" ? "uploads" : "people";
-  const pending = usePortalUploads({ status: "received_pending_review" });
+  const settings = useT("settings");
+  const available = supportsServiceList("/portal-uploads");
+  const pending = usePortalUploads({ status: "received_pending_review" }, { enabled: available });
   usePaletteAction(canManage ? { id: "outside-invite", label: t("people.inviteTitle"), icon: "plus", run: () => setInviting(true) } : null);
   return (
     <div data-screen="SET-06b" className="flex min-w-0 flex-col">
@@ -329,7 +332,7 @@ export function OutsidePeopleScreen() {
           ]}
           className="w-fit"
         />
-        {current === "people" ? <PeopleTab canManage={canManage} /> : <UploadsTab canReview={canReview} />}
+        {current === "people" ? <PeopleTab canManage={canManage} /> : available ? <UploadsTab canReview={canReview} /> : <p role="status">{settings("integrations.notAvailable")}</p>}
       </PageBody>
       <InviteDrawer open={inviting} onClose={() => setInviting(false)} />
     </div>

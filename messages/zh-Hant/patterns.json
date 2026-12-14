@@ -678,7 +678,7 @@
     "fixBody": "直接在此編輯格；每列會在你修改時重新核對。未修正的列會被略過。",
     "validCount": "{count} 列可匯入",
     "invalidCount": "{count} 列有問題",
-    "duplicateCount": "重複列 ({count})",
+    "duplicateCount": "{count, plural, one {重複列：#} other {重複列：#}}",
     "confirmTitle": "建立{noun}",
     "skippedTitle": "{count, plural, other {# 列將被略過}}",
     "invalidSkipped": "{count, plural, other {# 列有問題}}",

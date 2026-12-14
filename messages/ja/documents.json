@@ -326,7 +326,7 @@
       "save": "セットを保存",
       "create": "セットを作成",
       "new": "新しいセット",
-      "totals": "{documents, plural, one {書類#件} other {書類#件}} · 原本{originals}通 · コピー{copies}通 · 元の書類 — {pages, plural, one {#ページ} other {#ページ}}",
+      "totals": "{documents, plural, one {書類#件} other {書類#件}} · {originals, plural, one {原本#通} other {原本#通}} · {copies, plural, one {コピー#通} other {コピー#通}} · 元の書類 — {pages, plural, one {#ページ} other {#ページ}}",
       "mergedAt": "{when}に結合",
       "archive": "アーカイブ",
       "merge": "1つのPDFに結合",

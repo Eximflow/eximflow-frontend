@@ -78,7 +78,7 @@ function useStatusRefresh(enabled: boolean): void {
 
 type Tone = "action" | "warn" | "block";
 const TONE: Record<Tone, string> = {
-  action: "bg-action-tint text-action shadow-[inset_0_-1px_0_var(--color-action-line)]",
+  action: "bg-action-tint text-ink-2 shadow-[inset_0_-1px_0_var(--color-action-line)]",
   warn: "bg-warn-tint text-warn-ink shadow-[inset_0_-1px_0_var(--color-warn-line)]",
   block: "bg-block-tint text-block-ink shadow-[inset_0_-1px_0_var(--color-block-line)]",
 };

@@ -65,7 +65,7 @@ export function PageViewer({
   return (
     <section aria-label={title} className={cn("flex min-h-0 min-w-0 flex-col overflow-hidden rounded-card border border-hairline bg-sunken", className)}>
       <div className="flex h-10 shrink-0 items-center gap-2 border-b border-line-soft bg-panel px-3 text-[12px] text-ink-4 max-md:h-12">
-        <span className="truncate">{t("viewer.pages", { count: pages.length })}</span>
+        <span className="truncate">{loading ? t("guards.rendering") : t("viewer.pages", { count: pages.length })}</span>
         <span className="ms-auto flex items-center gap-0.5">
           <button type="button" onClick={() => setZoom(Math.max(0.2, +(zoom - 0.1).toFixed(2)))} aria-label={t("preview.zoomOut")} className="press flex size-7 items-center justify-center rounded-control text-ink-3 hover:bg-hover hover:text-ink touch:size-11">
             <IconMinus size={14} />

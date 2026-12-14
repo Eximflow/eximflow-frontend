@@ -78,3 +78,12 @@ describe("HomeScreen layout stability (#425)", () => {
     expect(orders).toEqual(expect.arrayContaining(["max-md:order-2", "max-md:order-4", "max-md:order-5"]));
   });
 });
+
+it("DASH-002 links to active shipment filters understood by the list", async () => {
+  perms.granted = new Set(["trade:read", "finance:read"]);
+  const { container } = renderWithProviders(<HomeScreen />);
+  await screen.findByRole("heading", { name: "At risk" });
+  const links = Array.from(container.querySelectorAll("a"), a => a.getAttribute("href"));
+  expect(links).toContain("/shipments?f=risk:in:blocking,watch&f=status:in:open,on_hold");
+  expect(links).toContain("/shipments?f=phase:in:in_transit&f=status:in:open,on_hold");
+});

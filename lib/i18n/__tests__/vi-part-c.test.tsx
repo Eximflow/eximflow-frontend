@@ -229,7 +229,6 @@ const NO_DIACRITIC_OK = new Map<string, string>([
   ["shipment-ops.dgForm.containers", "no diacritics, English: Containers"],
   ["documents.board.done", "no diacritics, English: Done"],
   ["documents.fieldGroups.equipment", "no diacritics, English: Containers"],
-  ["documents.sets.screen.mergedPages", "no diacritics, English: {count, plural, one {# page} other {# pages}}"],
   ["documents.sets.screen.sendResultClose", "no diacritics, English: Done"],
   ["documents.viewer.pages", "no diacritics, English: {count, plural, one {# page} other {# pages}}"],
   ["documents.viewer.panePages", "no diacritics, English: Pages"],
@@ -632,6 +631,10 @@ describe("AC2 identical values", () => {
 });
 
 describe("AC2 diacritics", () => {
+  it("identifies the merged PDF and includes its cover in the page count", () => {
+    expect(viDocuments.sets.screen.mergedPages).toContain("PDF đã ghép gồm trang bìa");
+  });
+
   it("every all-ASCII value is in NO_DIACRITIC_OK with a reason, and every listed key is all-ASCII", () => {
     const ascii = allVi.filter((r) => /^[\x00-\x7F]*$/.test(r.value) && literalText(parseMessage(r.value)).trim() && r.value !== r.en);
     expect(ascii.map((r) => r.id).filter((k) => !NO_DIACRITIC_OK.has(k))).toEqual([]);
