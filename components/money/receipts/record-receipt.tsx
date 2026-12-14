@@ -46,11 +46,12 @@ const blank = (today: string, currency: string): Draft => ({
   bank_reference: "",
 });
 
-export function toPaymentBody(d: Draft, source: PaymentCreate["source"] = "manual", sourceDocumentId?: string | null): PaymentCreate {
+export function toPaymentBody(d: Draft, source: PaymentCreate["source"] = "manual", sourceDocumentId?: string | null, customers: readonly { id: string; name: string }[] = []): PaymentCreate {
   return {
     value_date: d.value_date ?? "",
     bank_account_id: d.bank_account_id || null,
     payer_party_id: d.payer_party_id || null,
+    payer_name: customers.find((customer) => customer.id === d.payer_party_id)?.name ?? null,
     remitter_text: d.remitter_text.trim() || null,
     amount: d.amount,
     currency: d.currency,
@@ -142,7 +143,7 @@ export function RecordReceiptDrawer({
     setServerError(null);
   };
 
-  const body = toPaymentBody(draft, suggestion ? "advice_email" : "manual", null);
+  const body = toPaymentBody(draft, suggestion ? "advice_email" : "manual", null, customers.data);
   const problem = draft.amount ? receiptProblem(body) : { key: "amount_not_positive" as const, field: "amount" };
   const err = (field: string) => fieldErrors[field] ?? (touched && problem?.field === field ? ruleText(problem) : null) ?? undefined;
 

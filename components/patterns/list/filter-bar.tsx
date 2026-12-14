@@ -387,7 +387,7 @@ export interface FilterBarProps<Row> {
 
 function ToolButton({ icon, label, value, ...rest }: { icon: ReactNode; label: string; value?: string } & React.ComponentProps<"button">) {
   return (
-    <button type="button" {...rest} className={cn("press inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border border-control bg-panel px-2.5 text-[12.5px] text-ink-3 hover:bg-subtle hover:text-ink touch:h-11", rest.className)}>
+    <button type="button" {...rest} className={cn("press inline-flex h-8 shrink-0 items-center gap-1.5 rounded-control border border-control bg-panel px-2.5 text-[12.5px] text-ink-3 hover:bg-subtle hover:text-ink touch:h-11 touch:min-w-11 touch:justify-center", rest.className)}>
       <span className="text-ink-4">{icon}</span>
       <span className="max-lg:sr-only">{label}</span>
       {value && <span className="font-medium text-ink max-lg:hidden">{value}</span>}

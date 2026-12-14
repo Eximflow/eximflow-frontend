@@ -105,7 +105,7 @@ export function TopBar() {
       </button>
       <Breadcrumbs className="flex-1 max-shell:hidden" />
       <div className="flex-1 shell:hidden" />
-      <div className="flex shrink-0 items-center gap-1 shell:gap-1.5">
+      <div className="flex shrink-0 items-center gap-2 shell:gap-1.5">
         <RecordLookup />
         <button type="button" onClick={() => shell.openPalette()} aria-label={t("topbar.search")} className={cn(iconBtn, "shell:hidden")}>
           <ShellIcon name="search" size={18} />
