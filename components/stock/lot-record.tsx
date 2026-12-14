@@ -237,7 +237,7 @@ export function LotScreen({ id }: { id: string }) {
             ),
           },
           { id: "files", label: t("lot.files"), content: <FilesPanel subject={{ type: "lot", id: l.id }} readOnly={!canWrite} /> },
-          { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "product", id: l.product_id }} /> },
+          { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "lot", id: l.id }} /> },
         ]}
         rail={{
           related: [
