@@ -48,14 +48,18 @@ for (const person of ["owner", "viewer"] as Person[]) {
         await expect(page.getByText("This didn't load")).toHaveCount(0);
         return;
       }
-      // CST-01 lists shipment-cost (service) bills only since #79; the seeded supplier bills are goods bills on PO-02.
-      const all = rowsOf(await api("meridian", person).get("/vendor-bills", { query: { limit: 100 } }));
-      expect(all.length).toBeGreaterThan(0);
+      // Both segments share the page. Check each against its own API result.
       const bills = rowsOf(await api("meridian", person).get("/vendor-bills", { query: { kind: "service", limit: 100 } }));
       await page.goto("/payments/costs");
       await expect(page.getByRole("heading", { level: 1, name: "Costs and vendor bills" })).toBeVisible();
       if (bills.length) await expect(page.getByText(String(bills[0].supplier_bill_number), { exact: true }).first()).toBeVisible();
       else await expect(page.getByText("No vendor bills yet", { exact: true }).filter({ visible: true }).first()).toBeVisible();
+      const goods = rowsOf(await api("meridian", person).get("/vendor-bills", { query: { kind: "goods", limit: 100 } }));
+      expect(goods.length).toBeGreaterThan(0);
+      const supplier = page.getByRole("tab", { name: "Supplier bills" });
+      await supplier.click();
+      await expect(supplier).toHaveAttribute("aria-selected", "true");
+      await expect(page.getByText(String(goods[0].supplier_bill_number), { exact: true }).first()).toBeVisible();
       await expect(page.getByText("This didn't load")).toHaveCount(0);
     });
   });
