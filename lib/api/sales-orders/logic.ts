@@ -5,6 +5,7 @@
  */
 import type { Money, Tone } from "@/lib/api/core/types";
 import { Dec, dec, sum } from "@/lib/api/sales/decimal";
+import { trimDecimal } from "@/lib/api/setup/decimal";
 import { isTaxRate } from "@/lib/api/core/tax-rate";
 
 export { isTaxRate, taxRateText } from "@/lib/api/core/tax-rate";
@@ -432,8 +433,8 @@ export function proformaForm(so: SalesOrder): ProformaForm {
   return {
     payment_method: so.payment_method ?? "",
     advance_mode: so.advance_pct ? "pct" : so.advance_amount ? "amount" : "none",
-    advance_pct: so.advance_pct ?? "",
-    advance_amount: so.advance_pct ? "" : (so.advance_amount ?? ""),
+    advance_pct: trimDecimal(so.advance_pct ?? ""),
+    advance_amount: so.advance_pct ? "" : trimDecimal(so.advance_amount ?? ""),
     latest_ship_date: so.latest_ship_date ?? "",
     partial_shipment_allowed: so.partial_shipment_allowed,
     transhipment_allowed: so.transhipment_allowed,

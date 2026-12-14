@@ -89,7 +89,7 @@ export interface SalesOrdersApi {
   /** SO-07 one PO per supplier from the order's lines. */
   createPurchaseOrders(id: string, body: PurchaseOrderSplitRequest | null, opts?: WriteOptions): Promise<PurchaseOrderSplit>;
   /**
-   * SO-06 create a shipment. Without `picks` every line is copied; with `picks` the shipment starts
+   * SO-06 create a shipment. Without `picks` the unallocated balance is copied; with `picks` the shipment starts
    * empty and gets exactly those lines and quantities (lines of other orders of the same buyer too).
    */
   createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPick[], opts?: WriteOptions): Promise<ShipmentRead>;
