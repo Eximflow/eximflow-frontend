@@ -394,6 +394,7 @@
       "presented_after_expiry": "Diserahkan setelah kedaluwarsa ({expiry}).",
       "late_presentation": "Diserahkan lebih dari {days} hari setelah pengiriman ({deadline}).",
       "document_missing": "Kurang: {document_type_code} (butir 46A {position}).",
+      "before_shipment": "Presentasi tidak boleh mendahului pengiriman.",
       "originals_short": "{document_type_code}: {given} dari {required} dokumen asli.",
       "soft_clause_open": "{count, plural, other {# klausul yang dikendalikan pembeli}} masih terbuka.",
       "scrutiny_incomplete": "{count, plural, other {# klausul}} belum ditinjau."

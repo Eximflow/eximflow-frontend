@@ -394,6 +394,7 @@
       "presented_after_expiry": "在到期日（{expiry}）之後交單。",
       "late_presentation": "交單日較裝運日晚超過 {days} 天（{deadline}）。",
       "document_missing": "缺少：{document_type_code}（46A 第 {position} 項）。",
+      "before_shipment": "交單日期不得早於裝運日期。",
       "originals_short": "{document_type_code}：正本 {given} / {required} 份。",
       "soft_clause_open": "{count, plural, other {仍有 # 項由買家控制的條款未決}}",
       "scrutiny_incomplete": "{count, plural, other {尚有 # 項條款未審核}}"

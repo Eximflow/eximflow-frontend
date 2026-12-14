@@ -394,6 +394,7 @@
       "presented_after_expiry": "Presentado después del vencimiento ({expiry}).",
       "late_presentation": "Presentado más de {days} días después del embarque ({deadline}).",
       "document_missing": "Falta: {document_type_code} (46A, punto {position}).",
+      "before_shipment": "La presentación no puede ser anterior al envío.",
       "originals_short": "{document_type_code}: {given} de {required} originales.",
       "soft_clause_open": "{count, plural, one {# cláusula controlada por el comprador sigue abierta} other {# cláusulas controladas por el comprador siguen abiertas}}.",
       "scrutiny_incomplete": "{count, plural, one {# cláusula sin revisar} other {# cláusulas sin revisar}} todavía."

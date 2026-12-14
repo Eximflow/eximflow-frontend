@@ -394,6 +394,7 @@
       "presented_after_expiry": "Nach dem Verfall vorgelegt ({expiry}).",
       "late_presentation": "Mehr als {days} Tage nach der Verladung vorgelegt ({deadline}).",
       "document_missing": "Fehlt: {document_type_code} (46A Position {position}).",
+      "before_shipment": "Die Vorlage darf nicht vor dem Versand erfolgen.",
       "originals_short": "{document_type_code}: {given} von {required} Originalen.",
       "soft_clause_open": "{count, plural, one {# vom Käufer kontrollierte Klausel} other {# vom Käufer kontrollierte Klauseln}} noch offen.",
       "scrutiny_incomplete": "{count, plural, one {# Klausel} other {# Klauseln}} noch nicht geprüft."

@@ -317,13 +317,37 @@ describe("required documents and the presentation check", () => {
       shippedOn: "2026-12-16",
       presentOn: "2027-01-10",
       documents: [
-        { document_type_code: "CI", originals: 3 },
+        { document_type_code: "CI", originals: 3, copies: 2 },
         { document_type_code: "BL", originals: 2 },
       ],
       scrutiny: { pending: 2, openSoftClauses: 1 },
     });
     expect(issues.map((i) => i.code)).toEqual(["below_minimum_full_drawing", "late_shipment", "presented_after_expiry", "late_presentation", "originals_short", "document_missing", "soft_clause_open", "scrutiny_incomplete"]);
     expect(issues.find((i) => i.code === "late_presentation")!.params).toEqual({ days: 21, deadline: "2027-01-06" });
+  });
+
+  it("requires shipment chronology, a valid bill and the actual 46A copies for QA-DXB-1214", () => {
+    const packing = { ...withDocs.documents![0], position: 4, document_type_code: "PL", originals: 0, copies: 3 };
+    const input = {
+      lc: { ...withDocs, lc_number: "QA-DXB-1214", latest_shipment_date: "2027-03-15", expiry_date: "2027-05-13", presentation_days: 21, documents: [packing] },
+      utilisation: { balance: "3250.00", minimumFull: "14250.00" },
+      bill: { amount: "3250.00", currency: "USD" },
+      priorDrawings: 1,
+      shippedOn: "2027-03-15",
+      presentOn: "2027-03-15",
+      documents: [{ document_type_code: "PL", originals: 0, copies: 3 }],
+    };
+    expect(presentationCheck({ ...input, shippedOn: null, presentOn: "2026-12-14" })).toContainEqual(expect.objectContaining({ code: "shipment_required", severity: "block" }));
+    expect(presentationCheck({ ...input, presentOn: "2027-03-14" })).toContainEqual(expect.objectContaining({ code: "before_shipment", severity: "block" }));
+    for (const copies of [0, 1, 2]) {
+      expect(presentationCheck({ ...input, documents: [{ document_type_code: "PL", originals: 1, copies }] })).toContainEqual({
+        code: "copies_short", severity: "block", params: { document_type_code: "PL", required: 3, given: copies },
+      });
+    }
+    for (const amount of ["", "0", "-1", "3250.01"]) expect(presentationCheck({ ...input, bill: { amount, currency: "USD" } })).not.toEqual([]);
+    expect(presentationCheck(input)).toEqual([]);
+    expect(presentationCheck({ ...input, presentOn: "2027-04-05" })).toEqual([]);
+    expect(presentationCheck({ ...input, presentOn: "2027-04-06" })[0].code).toBe("late_presentation");
   });
 
   it("passes a clean presentation", () => {
@@ -335,7 +359,7 @@ describe("required documents and the presentation check", () => {
         shippedOn: "2026-12-10",
         presentOn: "2026-12-20",
         documents: [
-          { document_type_code: "CI", originals: 3 },
+          { document_type_code: "CI", originals: 3, copies: 2 },
           { document_type_code: "BL", originals: 3 },
           { document_type_code: "COO", originals: 1 },
         ],

@@ -394,6 +394,7 @@
       "presented_after_expiry": "Xuất trình sau ngày hết hạn ({expiry}).",
       "late_presentation": "Xuất trình muộn hơn {days} ngày sau khi giao hàng ({deadline}).",
       "document_missing": "Thiếu: {document_type_code} (mục 46A số {position}).",
+      "before_shipment": "Ngày xuất trình không được trước ngày giao hàng.",
       "originals_short": "{document_type_code}: {given} trên {required} bản gốc.",
       "soft_clause_open": "{count, plural, other {# điều khoản do người mua kiểm soát vẫn còn mở.}}",
       "scrutiny_incomplete": "{count, plural, other {# điều khoản chưa được rà soát.}}"

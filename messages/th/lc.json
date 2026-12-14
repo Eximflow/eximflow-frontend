@@ -394,6 +394,7 @@
       "presented_after_expiry": "ยื่นหลังวันหมดอายุ ({expiry})",
       "late_presentation": "ยื่นช้ากว่า {days} วันหลังการจัดส่ง ({deadline})",
       "document_missing": "ขาด: {document_type_code} (รายการ 46A ที่ {position})",
+      "before_shipment": "วันยื่นเอกสารต้องไม่มาก่อนวันจัดส่ง",
       "originals_short": "{document_type_code}: มีต้นฉบับ {given} จาก {required} ฉบับ",
       "soft_clause_open": "ยังมี{count, plural, one {# ข้อกำหนดที่ผู้ซื้อควบคุม} other {# ข้อกำหนดที่ผู้ซื้อควบคุม}}ค้างอยู่",
       "scrutiny_incomplete": "ยังไม่ได้ตรวจสอบ {count, plural, one {# ข้อกำหนด} other {# ข้อกำหนด}}"
