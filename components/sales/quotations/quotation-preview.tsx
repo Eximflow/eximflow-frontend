@@ -21,6 +21,9 @@ export function QuotationPreviewScreen({ id }: { id: string }) {
   const quotation = useQuotation(id);
   const [sending, setSending] = useState(false);
   const q = quotation.data;
+  // Mark as sent changes status without issuing a file. Preview the selected
+  // revision only when its detail has no stored document to preserve.
+  const previewRevision = q && (q.document === null || (q.document === undefined && q.status === "draft"));
   const address = useQuoteAddress(q?.customer_id);
   const label = q ? (q.revision > 1 ? `${q.ref} r${q.revision}` : q.ref) : "";
   const actions = q ? quotationActions(q, { canWrite: access.canWrite, canDecideApprovals: access.canDecide, canRestore: access.canRestore, canSeeCosts: access.canSeeCosts, aiEnabled: false, today }) : null;
@@ -37,7 +40,7 @@ export function QuotationPreviewScreen({ id }: { id: string }) {
         loading={quotation.isPending || (quotation.isFetching && !q?.document?.generated_document_id)}
         error={quotation.error}
         onRetry={() => quotation.refetch()}
-        request={!q || q.status === "draft" || q.document?.generated_document_id ? { type: "QUOTATION", quotation_id: id } : null}
+        request={previewRevision ? { type: "QUOTATION", quotation_id: id } : null}
         generatedDocumentId={q?.document?.generated_document_id ?? null}
         downloadName={`${label || "quotation"}.pdf`}
         send={q && actions && q.status === "draft" ? { label: t("actions.approveAndSend"), onClick: () => setSending(true), disabledReason: actions.send.allowed ? null : actions.send.reason, hidden: !access.canWrite } : undefined}
