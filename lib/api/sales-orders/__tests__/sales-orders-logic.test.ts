@@ -135,6 +135,16 @@ describe("proforma, buyer PO and credit", () => {
     expect(proformaView(so(6)).saveRoute).toBe("locked");
   });
 
+  it("removes API padding from a converted order's advance without rounding significant digits", () => {
+    const order = { ...so(5), advance_pct: "30.0000", advance_amount: "8940.0000" };
+    const form = proformaForm(order);
+    expect(form).toMatchObject({ advance_mode: "pct", advance_pct: "30", advance_amount: "" });
+    expect(proformaChanges(form)).toMatchObject({ advance_pct: "30", advance_amount: null });
+    expect(proformaForm({ ...order, advance_pct: "30.2500" }).advance_pct).toBe("30.25");
+    expect(proformaForm({ ...order, advance_pct: "30.2510" }).advance_pct).toBe("30.251");
+    expect(proformaForm({ ...order, advance_pct: null }).advance_amount).toBe("8940");
+  });
+
   it("validates the PI form (LC needs beneficiary details) and maps it to changes", () => {
     const f = { ...proformaForm(so(1)), notes: "" };
     expect(validateProforma(f, so(1))).toEqual({ notes: "Add the beneficiary details the LC must carry." });
