@@ -252,6 +252,13 @@ test("ac5 converting with a buyer PO creates the order and the proforma download
   expect(proforma?.document_id).toBeTruthy();
   const download = await sales().raw("GET", "/documents/{document_id}/download", { path: { document_id: proforma?.document_id } });
   expect(download.status).toBe(200);
+  await page.goto(`/sales/orders/${order.id}/proforma/preview`);
+  const saved = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download PDF" }).click();
+  const file = test.info().outputPath("proforma.pdf");
+  await (await saved).saveAs(file);
+  const { readFile } = await import("node:fs/promises");
+  expect((await readFile(file)).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
 test("ac6 a 30% advance shows on the order and through the API", async ({ page }) => {
