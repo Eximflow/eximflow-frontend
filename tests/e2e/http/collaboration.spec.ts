@@ -294,17 +294,14 @@ test.describe("tasks, comments, files and the inbox", () => {
     expect(got.suggestedFilename()).toBe("note.pdf");
   });
 
-  /**
-   * BUG (app, not this test): the download saves JSON, not the file. The backend's `GET /documents/{id}/download`
-   * answers a signed-URL body (`{"url": ...}`, SignedUrlRead) but `fileObjectUrl` in lib/api/files/index.ts turns the
-   * response into a blob as if it were the bytes, so the saved note.pdf starts with `{"url`. Evidence: gate run
-   * 48459300306, ac4 (received `{"url` where `%PDF-` was expected). Un-fixme when it is fixed.
-   */
-  test.fixme("ac4b the downloaded file is the uploaded PDF", async ({ page }) => {
+  test("ac4b the downloaded file is the uploaded PDF", async ({ page }) => {
     test.setTimeout(180_000);
     const got = await uploadAndDownload(page);
     const { readFile } = await import("node:fs/promises");
-    expect((await readFile((await got.path())!)).subarray(0, 5).toString()).toBe("%PDF-");
+    const original = await readFile(path.join(process.cwd(), "tests/e2e/http/fixtures/note.pdf"));
+    const saved = test.info().outputPath("downloaded-note.pdf");
+    await got.saveAs(saved);
+    expect(await readFile(saved)).toEqual(original);
   });
 
   test("ac5 linking an inbox thread to a shipment takes it out of Needs linking", async ({ page }) => {
