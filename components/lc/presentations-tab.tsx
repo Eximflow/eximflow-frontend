@@ -1,9 +1,9 @@
 "use client";
 
 // LC-03f Presentations: the bank submissions under this LC, a new presentation, and "Check before presenting"
-// (UCP 600 dates and amount, every 46A document with enough originals, open soft clauses, scrutiny incomplete).
+// (UCP 600 dates and amount, every 46A document with enough originals and copies, open soft clauses, scrutiny incomplete).
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useAiFeature } from "@/lib/api/me";
 import { Button, ButtonLink, Callout, DateInput, MoneyInput, NumberInput } from "@/components/ui";
@@ -12,7 +12,7 @@ import { IconPlus } from "@/components/ui/icons";
 import { DateText, ErrorPanel, MoneyText, StatusText } from "@/components/patterns";
 import { isEnded, presentationCheck, useLcScrutiny, useLcUtilisation, type LetterOfCredit, type PresentationIssue } from "@/lib/api/lc";
 import { submissionRow, useBankSubmissions } from "@/lib/api/bank-submissions";
-import { useShipmentDocuments, useShipmentInfo } from "@/lib/api/customs/lookup";
+import { useShipmentInfo } from "@/lib/api/customs/lookup";
 import { DayCount, Panel, useToday } from "@/components/customs/shared";
 import { formatDate } from "@/lib/format";
 import { BILL_TONE, isDocType } from "./labels";
@@ -86,52 +86,55 @@ function PresentationCheck({ lc, priorDrawings }: { lc: LetterOfCredit; priorDra
   const scrutiny = useLcScrutiny(lc.id);
   const shipmentLinks = (lc.links ?? []).filter((l) => l.subject_type === "shipment");
   const firstShipment = useShipmentInfo(shipmentLinks[0]?.subject_id);
-  const docs = useShipmentDocuments(shipmentLinks.map((l) => l.subject_id));
-  const [shipped, setShipped] = useState<string | null>(null);
+  const inputs = useRef<HTMLDivElement>(null);
+  const [shipped, setShipped] = useState<string | null>();
   const [presentOn, setPresentOn] = useState<string | null>(today);
   const [amount, setAmount] = useState<{ amount: string; currency: string } | null>(null);
   const [originals, setOriginals] = useState<Record<string, string>>({});
-  const [ran, setRan] = useState<PresentationIssue[] | null>(null);
+  const [copies, setCopies] = useState<Record<string, string>>({});
+  const [checked, setChecked] = useState(false);
 
   const bill = amount ?? { amount: util.data?.balance ?? lc.amount, currency: lc.currency };
-  const shippedOn = shipped ?? firstShipment.data?.shippedOn ?? null;
+  const shippedOn = shipped === undefined ? (firstShipment.data?.shippedOn ?? null) : shipped;
   const required = lc.documents ?? [];
-  const held = useMemo(() => {
-    const byType = new Map<string, number>();
-    for (const d of docs.data ?? []) byType.set(d.documentTypeCode, (byType.get(d.documentTypeCode) ?? 0) + (d.documentTypeCode === "BL" ? 3 : 1));
-    return byType;
-  }, [docs.data]);
-
-  const run = () => {
-    if (!util.data || !presentOn) return;
+  // A file attached to a shipment does not establish how many physical originals or copies are in this set.
+  const check = (): PresentationIssue[] | null => {
+    if (!checked || !util.data || !presentOn) return null;
     const documents = required
-      .map((r) => ({ document_type_code: r.document_type_code, originals: originals[r.document_type_code] !== undefined ? Number(originals[r.document_type_code] || 0) : (held.get(r.document_type_code) ?? 0) }))
-      .filter((d) => d.originals > 0);
+      .map(({ position, document_type_code }) => ({
+        position,
+        document_type_code,
+        originals: Number(originals[position] || 0),
+        copies: Number(copies[position] || 0),
+      }))
+      .filter((d) => d.originals > 0 || d.copies > 0);
     const openSoft = (scrutiny.data?.items ?? []).filter((i) => i.flags.includes("soft_clause") && (i.decision === null || i.stale)).length;
-    setRan(
-      presentationCheck({
-        lc,
-        utilisation: { balance: util.data.balance, minimumFull: util.data.minimum_full_drawing },
-        bill,
-        shippedOn,
-        presentOn,
-        documents,
-        scrutiny: scrutiny.data ? { pending: scrutiny.data.summary.pending, openSoftClauses: openSoft } : undefined,
-        priorDrawings,
-      }),
-    );
+    return presentationCheck({
+      lc,
+      utilisation: { balance: util.data.balance, minimumFull: util.data.minimum_full_drawing },
+      bill,
+      shippedOn,
+      presentOn,
+      documents,
+      scrutiny: scrutiny.data ? { pending: scrutiny.data.summary.pending, openSoftClauses: openSoft } : undefined,
+      priorDrawings,
+    });
   };
+  const ran = check();
 
   const issueText = (i: PresentationIssue) => {
+    if (i.code === "shipment_required") return `${t("presentation.shippedOn")} · ${t("bank.record.dateRequired")}`;
+    if (i.code === "amount_positive") return t("bank.issues.amount_positive");
     const p = { ...i.params } as Record<string, string | number>;
     if (typeof p.document_type_code === "string" && isDocType(p.document_type_code)) p.document_type_code = t(`docType.${p.document_type_code}`);
     for (const k of ["latest", "expiry", "deadline"]) if (typeof p[k] === "string") p[k] = formatDate(String(p[k]));
+    if (i.code === "copies_short") return `${p.document_type_code} · ${t("bank.create.copies")} (${p.given}/${p.required})`;
     return t(`presentation.issues.${i.code}`, p as never);
   };
 
   return (
     <Panel title={t("presentation.title")} description={t("presentation.help")} id="lc-check">
-      <div className="flex flex-col gap-4">
+      <div ref={inputs} className="flex flex-col gap-4" onChangeCapture={() => setChecked(false)}>
         <div className="grid gap-4 md:grid-cols-3">
           <DateInput label={t("presentation.shippedOn")} value={shippedOn} onChange={setShipped} hint={shipmentLinks.length ? t("presentation.fromShipment") : undefined} />
           <DateInput label={t("presentation.presentOn")} value={presentOn} onChange={setPresentOn} />
@@ -139,19 +142,31 @@ function PresentationCheck({ lc, priorDrawings }: { lc: LetterOfCredit; priorDra
         </div>
         {required.length > 0 && (
           <fieldset className="m-0 border-0 p-0">
-            <legend className="mb-2 p-0 text-[12.5px] font-medium text-ink-2">{t("presentation.originalsInSet")}</legend>
+            <legend className="mb-2 p-0 text-[12.5px] font-medium text-ink-2">{t("bank.letter.enclosures")}</legend>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {required.map((r) => (
-                <NumberInput
-                  key={r.position}
-                  label={`${isDocType(r.document_type_code) ? t(`docType.${r.document_type_code}`) : r.document_type_code}${r.originals ? ` · ${t("presentation.needs", { n: r.originals })}` : ""}`}
-                  value={originals[r.document_type_code] ?? String(held.get(r.document_type_code) ?? 0)}
-                  onChange={(v) => setOriginals((o) => ({ ...o, [r.document_type_code]: v }))}
-                  min="0"
-                  max="20"
-                  steppers
-                />
-              ))}
+              {required.map((r) => {
+                const name = isDocType(r.document_type_code) ? t(`docType.${r.document_type_code}`) : r.document_type_code;
+                const field = (kind: "originals" | "copies") => {
+                  const [values, update] = kind === "copies" ? [copies, setCopies] : [originals, setOriginals];
+                  const count = r[kind];
+                  return (
+                    <NumberInput
+                      label={`${name} · ${t(`bank.create.${kind}`)}${count ? ` · ${t("presentation.needs", { n: count })}` : ""}`}
+                      value={values[r.position] ?? "0"}
+                      onChange={(v) => update((o) => ({ ...o, [r.position]: v }))}
+                      min="0"
+                      scale={0}
+                      steppers
+                    />
+                  );
+                };
+                return (
+                  <div key={r.position} className="grid content-start gap-2">
+                    {(!!r.originals || !r.copies) && field("originals")}
+                    {!!r.copies && field("copies")}
+                  </div>
+                );
+              })}
             </div>
           </fieldset>
         )}
@@ -163,7 +178,7 @@ function PresentationCheck({ lc, priorDrawings }: { lc: LetterOfCredit; priorDra
           ) : (
             <span />
           )}
-          <Button variant="primary" onClick={run} disabled={!util.data || !presentOn}>
+          <Button variant="primary" onClick={() => setChecked(!inputs.current?.querySelector('[aria-invalid="true"]'))} disabled={!util.data || !presentOn}>
             {t("presentation.run")}
           </Button>
         </div>

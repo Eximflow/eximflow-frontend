@@ -570,6 +570,10 @@ export type PresentationIssueCode =
   | "presented_after_expiry"
   | "late_presentation"
   | "document_missing"
+  | "shipment_required"
+  | "before_shipment"
+  | "amount_positive"
+  | "copies_short"
   | "originals_short"
   | "soft_clause_open"
   | "scrutiny_incomplete";
@@ -582,7 +586,7 @@ export interface PresentationIssue {
 
 /**
  * A discrepancy check a person runs before presenting: the UCP 600 checks a bank would make on the dates and
- * amount, plus every 46A document present with enough originals. Blocks are discrepancies a bank refuses; warns
+ * amount, plus every 46A document present with enough originals and copies. Blocks are discrepancies a bank refuses; warns
  * deserve a look.
  */
 export function presentationCheck(o: {
@@ -591,34 +595,40 @@ export function presentationCheck(o: {
   bill: Money;
   shippedOn: string | null;
   presentOn: string;
-  /** Documents in the set: type code and originals. */
-  documents: readonly { document_type_code: string; originals: number | null }[];
+  /** Documents in the set: position, type code, originals and copies. */
+  documents: readonly { position?: number; document_type_code: string; originals: number | null; copies?: number | null }[];
   scrutiny?: Pick<ScrutinySummary, "pending"> & { openSoftClauses?: number };
   /** Whether earlier drawings exist (a partial drawing below the full-drawing minimum is fine then). */
   priorDrawings?: number;
 }): PresentationIssue[] {
   const out: PresentationIssue[] = [];
   const { lc } = o;
-  const refusal = drawingRefusal(lc, o.utilisation.balance, o.bill);
+  const validBill = tryDec(o.bill.amount) !== null && gt(o.bill.amount, "0");
+  if (!validBill) out.push({ code: "amount_positive", severity: "block", params: {} });
+  const refusal = validBill ? drawingRefusal(lc, o.utilisation.balance, o.bill) : null;
   if (refusal === "lc_closed") out.push({ code: "lc_closed", severity: "block", params: { status: lc.status } });
   if (refusal === "lc_currency") out.push({ code: "lc_currency", severity: "block", params: { currency: lc.currency } });
   if (refusal === "lc_amount_exceeded") out.push({ code: "lc_amount_exceeded", severity: "block", params: { available: o.utilisation.balance, currency: lc.currency } });
-  if (lc.partial_shipments === "not_allowed" && !o.priorDrawings && o.bill.currency === lc.currency && lt(o.bill.amount, o.utilisation.minimumFull)) {
+  if (validBill && lc.partial_shipments === "not_allowed" && !o.priorDrawings && o.bill.currency === lc.currency && lt(o.bill.amount, o.utilisation.minimumFull)) {
     out.push({ code: "below_minimum_full_drawing", severity: "warn", params: { minimum: o.utilisation.minimumFull, currency: lc.currency } });
   }
+  if (!o.shippedOn) out.push({ code: "shipment_required", severity: "block", params: {} });
+  else if (o.presentOn < o.shippedOn) out.push({ code: "before_shipment", severity: "block", params: {} });
   if (o.shippedOn && lc.latest_shipment_date && o.shippedOn > lc.latest_shipment_date) out.push({ code: "late_shipment", severity: "block", params: { latest: lc.latest_shipment_date } });
   if (o.presentOn > lc.expiry_date) out.push({ code: "presented_after_expiry", severity: "block", params: { expiry: lc.expiry_date } });
   if (o.shippedOn) {
     const deadline = addDays(o.shippedOn, lc.presentation_days ?? UCP_DEFAULT_PRESENTATION_DAYS);
-    if (o.presentOn > deadline) out.push({ code: "late_presentation", severity: "block", params: { days: lc.presentation_days, deadline } });
+    if (o.presentOn > deadline) out.push({ code: "late_presentation", severity: "block", params: { days: lc.presentation_days ?? UCP_DEFAULT_PRESENTATION_DAYS, deadline } });
   }
   for (const d of lc.documents ?? []) {
-    const have = o.documents.filter((x) => x.document_type_code === d.document_type_code);
+    const have = o.documents.filter((x) => x.document_type_code === d.document_type_code && (x.position === undefined || x.position === d.position));
     if (have.length === 0) {
       out.push({ code: "document_missing", severity: "block", params: { document_type_code: d.document_type_code, position: d.position } });
       continue;
     }
     const originals = have.reduce((n, x) => n + (x.originals ?? 0), 0);
+    const copies = have.reduce((n, x) => n + (x.copies ?? 0), 0);
+    if (d.copies && copies < d.copies) out.push({ code: "copies_short", severity: "block", params: { document_type_code: d.document_type_code, required: d.copies, given: copies } });
     if (d.originals && originals < d.originals) out.push({ code: "originals_short", severity: "warn", params: { document_type_code: d.document_type_code, required: d.originals, given: originals } });
   }
   if (o.scrutiny?.openSoftClauses) out.push({ code: "soft_clause_open", severity: "warn", params: { count: o.scrutiny.openSoftClauses } });

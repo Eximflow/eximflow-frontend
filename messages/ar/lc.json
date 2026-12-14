@@ -394,6 +394,7 @@
       "presented_after_expiry": "قُدّم بعد الانتهاء ({expiry}).",
       "late_presentation": "قُدّم بعد أكثر من {days} يومًا من الشحن ({deadline}).",
       "document_missing": "ناقص: {document_type_code} (البند {position} في 46A).",
+      "before_shipment": "لا يجوز أن يسبق التقديم تاريخ الشحن.",
       "originals_short": "{document_type_code}: {given} من {required} نسخ أصلية.",
       "soft_clause_open": "{count, plural, one {ما زال بند واحد يتحكم فيه المشتري مفتوحًا} two {ما زال بندان يتحكم فيهما المشتري مفتوحين} few {ما زالت # بنود يتحكم فيها المشتري مفتوحة} many {ما زال # بندًا يتحكم فيه المشتري مفتوحًا} other {ما زال # بند يتحكم فيه المشتري مفتوحًا}}.",
       "scrutiny_incomplete": "{count, plural, one {بند واحد لم يُراجَع بعد} two {بندان لم يُراجَعا بعد} few {# بنود لم تُراجَع بعد} many {# بندًا لم يُراجَع بعد} other {# بند لم يُراجَع بعد}}."
