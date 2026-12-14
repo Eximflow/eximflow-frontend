@@ -153,3 +153,9 @@ describe("create validation, archive and register", () => {
     expect(groupClaims(rows, "direction", (k) => k, true).groups).toHaveLength(2);
   });
 });
+
+it("allows transit damage claims only when filed, matching the API", () => {
+  const input = { kind: "transit_damage", title: "Two torn bags", counterparty: { party_id: null, name: "Carrier", country: "DE", role: "carrier" }, claimed: usd("72.50") } as const;
+  expect(validateClaim({ ...input, direction: "received" })).toEqual([{ field: "direction", code: "direction_mismatch" }]);
+  expect(validateClaim({ ...input, direction: "filed" })).toEqual([]);
+});
