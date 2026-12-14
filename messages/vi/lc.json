@@ -762,6 +762,7 @@
     "title": "Các lần xuất trình theo LC này",
     "new": "Hồ sơ gửi ngân hàng mới",
     "none": "Chưa có chứng từ nào được xuất trình theo LC này.",
+    "acceptFirst": "Chấp nhận L/C này trước khi tạo bộ chứng từ mới để xuất trình cho ngân hàng.",
     "notLodged": "chưa nộp"
   },
   "record": {

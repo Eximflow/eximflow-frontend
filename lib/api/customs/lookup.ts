@@ -8,6 +8,8 @@
  */
 import { useQuery } from "@tanstack/react-query";
 import { getApiMode } from "@/lib/api/core/config";
+import { portTimeZone } from "@/lib/api/shipments/logic/zones";
+import { getLocaleContext } from "@/lib/locale-context";
 import { callOp } from "@/lib/api/core/ops";
 import { mockResponse } from "@/lib/api/core/mock";
 import { COMPANY_ACCOUNTS, PARTIES, SALES_ORDERS, SHIPMENTS, documentsFor, shipmentFacts, type DirectoryRole } from "./directory";
@@ -102,6 +104,14 @@ export async function searchShipments(q: string, direction?: TradeDirection | nu
   }));
 }
 
+// Shipment ETDs are instants. LC inputs and drawing checks need a calendar date at the loading port.
+function shipmentDay(etd: string | null, pol: string | null) {
+  if (!etd || !Number.isFinite(Date.parse(etd))) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(etd)) return etd;
+  const timeZone = portTimeZone(pol) ?? getLocaleContext().timeZone;
+  return new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone }).format(new Date(etd));
+}
+
 export async function getShipment(id: string): Promise<ShipmentOption | null> {
   if (isMock()) {
     await mockResponse(null);
@@ -117,7 +127,7 @@ export async function getShipment(id: string): Promise<ShipmentOption | null> {
     counterparty: null,
     currency: s.value_currency,
     value: s.value_amount,
-    shippedOn: s.etd,
+    shippedOn: shipmentDay(s.etd, s.pol),
     closed: s.status === "closed" || s.status === "cancelled",
     salesOrderId: s.sales_order_id,
     portOfLoading: s.pol,

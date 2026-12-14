@@ -762,6 +762,7 @@
     "title": "Apresentações sob esta L/C",
     "new": "Novo envio ao banco",
     "none": "Nenhum documento apresentado sob esta L/C ainda.",
+    "acceptFirst": "Aceite esta carta de crédito antes de criar uma nova apresentação bancária.",
     "notLodged": "ainda não entregue"
   },
   "record": {

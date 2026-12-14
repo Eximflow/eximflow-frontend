@@ -762,6 +762,7 @@
     "title": "Presentations under this LC",
     "new": "New bank submission",
     "none": "No documents presented under this LC yet.",
+    "acceptFirst": "Accept this LC before creating a new bank submission.",
     "notLodged": "not lodged yet"
   },
   "record": {

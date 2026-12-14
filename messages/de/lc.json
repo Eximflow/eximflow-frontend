@@ -762,6 +762,7 @@
     "title": "Vorlagen unter diesem Akkreditiv",
     "new": "Neue Einreichung bei der Bank",
     "none": "Unter diesem Akkreditiv wurden noch keine Dokumente vorgelegt.",
+    "acceptFirst": "Akzeptieren Sie dieses Akkreditiv vor einer neuen Bankvorlage.",
     "notLodged": "noch nicht eingereicht"
   },
   "record": {
