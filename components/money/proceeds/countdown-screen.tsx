@@ -242,20 +242,17 @@ function Countdown() {
                   key={b}
                   type="button"
                   aria-pressed={on}
-                  aria-label={label}
-                  aria-describedby={`band-${b}-detail`}
                   onClick={() => toggleBand(b)}
                   className={cn(
                     "flex min-h-11 min-w-0 flex-col items-start rounded-card border px-3 py-1.5 text-left text-[12.5px] leading-tight transition-colors md:min-h-0",
                     on ? "border-action bg-action-soft" : "border-line-soft hover:bg-hover",
                   )}
                 >
-                  <span aria-hidden="true" className="flex items-center gap-1.5 font-medium">
+                  <span className="flex items-center gap-1.5 font-medium">
                     {label}
                     <span className="tabular-nums text-ink-3">{total?.count ?? 0}</span>
                   </span>
-                  <span id={`band-${b}-detail`} className="mono text-[11.5px] text-ink-4">
-                    <span className="sr-only">{total?.count ?? 0} </span>
+                  <span className="mono text-[11.5px] text-ink-4">
                     {total?.outstanding.length ? total.outstanding.map((o) => moneyLabel(o.amount, o.currency)).join(" · ") : "—"}
                   </span>
                 </button>

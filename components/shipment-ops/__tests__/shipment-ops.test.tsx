@@ -89,6 +89,34 @@ describe("SHP-03d Booking tab", () => {
 });
 
 describe("SHP-09 Container", () => {
+  it.each(["add", "save"] as const)("persists an uncommitted final seal once on %s", async (action) => {
+    const facts = shipmentContext(SHIPMENT_IDS.s0418);
+    const others = containersRead(opsOf(facts.id));
+    const container = action === "save" ? others[0] : null;
+    const previous = [...(container?.seal_numbers ?? [])];
+    const close = vi.fn();
+    render(<Providers><ContainerDrawer facts={facts} container={container} others={others} onClose={close} /></Providers>);
+    const input = await screen.findByRole("textbox", { name: /Seal numbers/ });
+    fireEvent.change(input, { target: { value: "QA-FIRST," } });
+    fireEvent.change(input, { target: { value: " QA-SEAL-04 " } });
+    fireEvent.click(screen.getByRole("button", { name: t(`containerForm.${action}`) }));
+    await waitFor(() => expect(close).toHaveBeenCalledTimes(1));
+    const saved = containersRead(opsOf(facts.id)).find((row) => row.seal_numbers.includes("QA-FIRST"));
+    expect(saved?.seal_numbers).toEqual([...previous, "QA-FIRST", "QA-SEAL-04"]);
+  });
+
+  it("validates a duplicate pending seal before saving", async () => {
+    const facts = shipmentContext(SHIPMENT_IDS.s0418);
+    const close = vi.fn();
+    render(<Providers><ContainerDrawer facts={facts} container={null} others={[]} onClose={close} /></Providers>);
+    const input = await screen.findByRole("textbox", { name: /Seal numbers/ });
+    fireEvent.change(input, { target: { value: "QA-FIRST," } });
+    fireEvent.change(input, { target: { value: " qa-first " } });
+    fireEvent.click(screen.getByRole("button", { name: t("containerForm.add") }));
+    expect(await screen.findByText(t("containerForm.seal.seal_duplicate"))).toBeTruthy();
+    expect(close).not.toHaveBeenCalled();
+  });
+
   it("checks the ISO 6346 digit live and offers the fix", async () => {
     const facts = { ...shipmentContext(SHIPMENT_IDS.s0418) };
     const others = containersRead(opsOf(facts.id));

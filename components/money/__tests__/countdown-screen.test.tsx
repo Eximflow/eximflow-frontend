@@ -60,7 +60,7 @@ async function openBill(number: string) {
   return screen.findByRole("dialog");
 }
 
-const chip = (name: string) => within(screen.getByRole("group", { name: "Filter by risk band" })).getByRole("button", { name });
+const chip = (name: string) => within(screen.getByRole("group", { name: "Filter by risk band" })).getByRole("button", { name: new RegExp(`^${name} `) });
 
 /** The real backend's rows: what `drafts_for` sends (invoice-only write-off, extension with no records, live kinds skipped). */
 async function withRows(edit: (rows: ExportProceedsRow[]) => ExportProceedsRow[], page: Partial<ExportProceedsPage> = {}) {
@@ -96,7 +96,7 @@ describe("ac1 list", () => {
     expect(within(paid).queryByText(/0\.00/)).toBeNull();
     expect(row.textContent).toMatch(/\d{4}/);
     // The band chips: the server's counts and outstanding per currency; bands it left out show 0.
-    expect(chip("Overdue").textContent).toMatch(/2/);
+    expect(within(screen.getByRole("group", { name: "Filter by risk band" })).getByRole("button", { name: /^Overdue 2 .*27,755\.00/ })).toBeTruthy();
     expect(chip("Overdue").textContent).toMatch(/27,755\.00/);
     expect(chip("Due soon").textContent).toMatch(/8,000\.00.*6,500\.00/);
     expect(chip("Caution-list risk").textContent).toMatch(/0/);
@@ -163,7 +163,7 @@ describe("ac2 chain and detail", () => {
     expect(within(drawer).getByRole("link", { name: "IRM0026118871" }).getAttribute("href")).toMatch(/^\/payments\/realisation\/irm\?id=/);
     // The register reads `?invoice=`.
     expect(within(drawer).getByRole("link", { name: "Realisation record" }).getAttribute("href")).toMatch(/^\/payments\/realisation\?invoice=/);
-    expect(within(drawer).getByRole("link", { name: /^Open Shipping bill/ }).getAttribute("href")).toMatch(/^\/customs\?id=/);
+    expect(within(drawer).getByRole("link", { name: /^Open Shipping bill/ }).getAttribute("href")).toBe(`/customs/${search.get("id")}`);
     // A "get the bank's advice" row only hints, in lower case; it has no send action.
     expect(within(drawer).getByRole("link", { name: "Map the IRM to this shipping bill" }).getAttribute("href")).toBe("/payments/realisation/irm?new=1");
     expect(within(drawer).queryByRole("button", { name: /^Draft/ })).toBeNull();

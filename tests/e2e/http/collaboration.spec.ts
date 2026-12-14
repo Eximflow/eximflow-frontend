@@ -190,7 +190,7 @@ test.describe("approvals", () => {
     const [item] = await freshApprovals(1);
     await openApproval(page, item.id);
     // With AI off the sidebar hides its AI group, so the counter to watch is the top bar's: the same GET /me/nav-counts.
-    const counter = page.locator('a[href="/approvals"][aria-label*="waiting for you"]');
+    const counter = page.locator('a[href="/approvals"][aria-label*="waiting for you" i]');
     const count = async () => Number(/^\d+/.exec((await counter.getAttribute("aria-label")) ?? "")?.[0] ?? 0);
     const before = (await read<{ approvals: number }>(owner, "/me/nav-counts")).approvals;
     expect(before).toBeGreaterThan(0);
