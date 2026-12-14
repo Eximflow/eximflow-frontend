@@ -107,7 +107,7 @@ function CutoffClocks() {
             return (
               <li key={c.kind} className={cn("flex flex-col gap-1 rounded-control border px-3 py-2.5", c.done ? "border-hairline bg-subtle/60" : passed ? "border-block-line bg-block-tint/40" : "border-line bg-panel")}>
                 <span className="flex items-center justify-between gap-2">
-                  <span className={cn("min-w-0 truncate text-[12.5px] font-medium", c.done ? "text-ink-4" : "text-ink-2")}>{L.cutoff(c.kind, c.label)}</span>
+                  <span className={cn("min-w-0 break-words text-[12.5px] font-medium", c.done ? "text-ink-4" : "text-ink-2")}>{L.cutoff(c.kind, c.label)}</span>
                   {c.done ? (
                     <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-ok-ink">
                       <IconCheck size={12} />

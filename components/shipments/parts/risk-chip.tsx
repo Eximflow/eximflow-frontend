@@ -79,7 +79,7 @@ export function RiskChip({ level, reasons, refLabel, computedAt, variant = "chip
     <Popover
       label={label}
       trigger={
-        <button type="button" className={cn("press inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-semibold max-md:h-8", "hit-y", CHIP[level], className)}>
+        <button type="button" className={cn("press inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-[12px] font-semibold touch:min-h-11 touch:min-w-11", "hit-y", CHIP[level], className)}>
           <RiskDot level={level} />
           {label}
           {reasons.length > 0 && <span className="font-normal">· {reasons.length}</span>}

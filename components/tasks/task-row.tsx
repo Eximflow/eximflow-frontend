@@ -110,7 +110,7 @@ export function TaskRow({ task, people, now, readOnly, active, selected, selecta
           />
         </label>
       )}
-      <span className="flex">
+      <span className="flex touch:mx-1">
         <CompleteBox task={task} disabled={readOnly} onToggle={onToggle} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -128,7 +128,7 @@ export function TaskRow({ task, people, now, readOnly, active, selected, selecta
               e.stopPropagation();
               onOpen();
             }}
-            className="min-w-0 truncate rounded-[3px] text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
+            className="min-w-0 truncate rounded-[3px] touch:min-h-11 touch:min-w-11 text-start outline-none focus-visible:ring-2 focus-visible:ring-focus"
           >
             {task.title}
           </button>
