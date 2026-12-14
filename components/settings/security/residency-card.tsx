@@ -9,6 +9,18 @@ import { useLocale } from "@/lib/i18n/provider";
 import { Callout, Pill } from "@/components/ui";
 import { Panel, PanelHead, QueryGate, useSettingsT } from "../kit";
 
+// Pack sources can include a citation after the URL, or consist entirely of prose.
+function Source({ source, label }: { source: string; label: string }) {
+  const [href, ...note] = source.trim().split(/\s+/);
+  if (!/^https?:\/\//i.test(href) || !URL.canParse(href)) return <>{source}</>;
+  return (
+    <>
+      <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>
+      {note.length > 0 && ` ${note.join(" ")}`}
+    </>
+  );
+}
+
 export function ResidencyCard() {
   const { t } = useSettingsT();
   const q = useWorkspaceResidency();
@@ -78,9 +90,7 @@ function Entity({ entity, home, name }: { entity: EntityResidency; home: string;
                 <ul className="m-0 mt-2 flex list-none flex-wrap gap-x-3 gap-y-1 p-0 text-[12.5px]">
                   {r.sources.map((s, i) => (
                     <li key={s}>
-                      <a href={s} target="_blank" rel="noopener noreferrer">
-                        {t("residency.source", { n: i + 1 })}
-                      </a>
+                      <Source source={s} label={t("residency.source", { n: i + 1 })} />
                     </li>
                   ))}
                 </ul>
