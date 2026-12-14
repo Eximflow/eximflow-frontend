@@ -64,6 +64,16 @@ function stubGenerated(key: string, patch: Partial<GeneratedDocument>) {
   });
 }
 
+it("shows the actual document language without requesting a restricted template for operations", async () => {
+  setCurrentDemo("demo_ops");
+  const template = vi.spyOn(documentsApi, "template");
+  stubGenerated("0415-ci", { template_id: "workspace-template", locale: "en" });
+  renderEditor("0415-ci");
+  expect(await screen.findByText(/Prints in English/)).toBeVisible();
+  expect(template).not.toHaveBeenCalled();
+  expect(screen.queryByText(/EximFlow standard template/)).toBeNull();
+});
+
 describe("DOC-04 banner (#229)", () => {
   it("ac2_banner: names the changed fields in words, when it was checked, and collapses past six", async () => {
     stubGenerated("0415-ci", {

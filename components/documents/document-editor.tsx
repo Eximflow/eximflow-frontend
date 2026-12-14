@@ -559,7 +559,12 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
 function TemplateLine({ locale, templateId }: { locale: string; templateId: string | null }) {
   const t = useDocT();
   const languageName = useLanguageName();
-  const tpl = useTemplate(templateId);
+  const canManageTemplates = usePermission("settings:manage");
+  const tpl = useTemplate(canManageTemplates ? templateId : null);
+  // A workspace template with an unreadable name is not a built-in template.
+  if (templateId && (!canManageTemplates || !tpl.data)) {
+    return <span className="text-ink-4">{t("generate.printsIn")} {languageName(locale)}</span>;
+  }
   return <span className="text-ink-4">{t("editor.language", { language: languageName(locale), template: tpl.data?.name ?? t("generate.templateBuiltin") })}</span>;
 }
 

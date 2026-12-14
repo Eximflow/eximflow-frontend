@@ -54,6 +54,32 @@ it.each(["SI", "CI", "VGM"])("keeps shipment and %s from checklist in preview an
   await waitFor(() => expect(generate.mock.calls.at(-1)?.[0]).toMatchObject({ type, shipment_id: ship }));
 });
 
+it.each(["demo_ops", "demo_owner"] as const)("drafts SI with the automatic template and respects template access for %s", async (subject) => {
+  setCurrentDemo(subject);
+  const shipment = ids.shipment("EXP-0430");
+  const templates = vi.spyOn(documentsApi, "templates");
+  const builtins = vi.spyOn(documentsApi, "builtinTemplates");
+  const generate = vi.spyOn(documentsApi, "generate");
+  const preview = vi.spyOn(documentsApi, "preview");
+  render(<Providers><GenerateDialog open onClose={() => {}} initial={{ type: "SI", recordId: shipment }} /></Providers>);
+  const dialog = await screen.findByRole("dialog", { name: "Generate document" });
+  const request = { type: "SI", shipment_id: shipment, template_id: null };
+  await waitFor(() => expect(preview.mock.calls.at(-1)?.[0]).toMatchObject(request));
+  const picker = () => within(dialog).queryByRole("combobox", { name: /^Template/ });
+  if (subject === "demo_owner") {
+    await waitFor(() => expect(picker()).toBeVisible());
+    expect(templates).toHaveBeenCalled();
+    expect(builtins).toHaveBeenCalled();
+  } else {
+    expect(picker()).toBeNull();
+    expect(templates).not.toHaveBeenCalled();
+    expect(builtins).not.toHaveBeenCalled();
+  }
+  fireEvent.click(within(dialog).getByRole("button", { name: /^Draft / }));
+  await waitFor(() => expect(push).toHaveBeenCalledWith(expect.stringMatching(/^\/documents\/[^/]+\/edit$/)));
+  expect(generate.mock.calls.at(-1)?.[0]).toMatchObject(request);
+});
+
 async function open() {
   render(
     <Providers>

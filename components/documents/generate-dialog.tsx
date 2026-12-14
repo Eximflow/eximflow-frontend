@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { usePermission } from "@/lib/permissions";
 import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
@@ -89,7 +90,11 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const kind = composeSubject(type) as RecordKind;
   const [recordId, setRecordId] = useState<string>(kind === "shipment" ? (initial.recordId ?? "") : "");
   const [recordQ, setRecordQ] = useState("");
-  const [templateId, setTemplateId] = useState("");
+  // Drafting is separate from managing the workspace template catalogue.
+  const canManageTemplates = usePermission("settings:manage");
+  const canReadTrade = usePermission("trade:read");
+  const [selectedTemplate, setTemplateId] = useState("");
+  const templateId = canManageTemplates ? selectedTemplate : "";
   const [docDate, setDocDate] = useState<string | null>(null);
   const [aiAssist, setAiAssist] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
@@ -114,9 +119,10 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
 
   const records = useRecordOptions(kind, recordQ, { enabled: open });
   const brief = useRecordBrief(kind, recordId || null);
-  const templates = useTemplates(type, { enabled: open });
-  const builtins = useBuiltinTemplates();
-  const variants = useTemplateVariants(type);
+  const templates = useTemplates(type, { enabled: open && canManageTemplates });
+  const builtins = useBuiltinTemplates(open && canManageTemplates);
+  const catalogue = canManageTemplates ? builtins.data : undefined;
+  const variants = useTemplateVariants(open && canReadTrade ? type : null);
   // The generated row does not say which purpose a letter to the AD bank was for, so none is offered as the latest.
   const existing = useGeneratedDocuments({ type, [SUBJECT_PARAM[kind]]: recordId || undefined }, { enabled: open && !!recordId && type !== "AD_LETTER", limit: 20 });
   const country = useWorkspace().data?.country; // new document types: the pack documents follow the home country
@@ -124,7 +130,7 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
 
   const variant = variantFor(variants.data ?? [], type, brief.data?.party_id);
   const locale = documentLocale({ variant, buyerLanguage: brief.data?.party_language });
-  const picked = pickTemplate(templates.items, builtins.data ?? [], type, { locale, variant: variant ? null : undefined, templateId: templateId || null });
+  const picked = pickTemplate(canManageTemplates ? templates.items : [], catalogue ?? [], type, { locale, variant: variant ? null : undefined, templateId: templateId || null });
   const printedLocale = picked.kind === "workspace" ? picked.template.locale : (picked.template?.locale ?? "en");
 
   const latest = type === "AD_LETTER" ? undefined : existing.items.find((g) => g.status !== "superseded");
@@ -150,8 +156,8 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const purposeList = purposeProblem?.purposes ?? apiPurposes ?? purposes;
 
   const typeOptions = useMemo<Option[]>(
-    () => offeredTypes(COMPOSE_TYPES, builtins.data, country).map((c) => ({ value: c.type, label: typeName(c.type), hint: c.type, group: t(`generate.groups.${c.subject}`) })),
-    [typeName, t, builtins.data, country],
+    () => offeredTypes(COMPOSE_TYPES, catalogue, country).map((c) => ({ value: c.type, label: typeName(c.type), hint: c.type, group: t(`generate.groups.${c.subject}`) })),
+    [typeName, t, catalogue, country],
   );
   const recordOptions = useMemo<Option[]>(() => {
     const list = (records.data ?? []).map((r) => ({ value: r.id, label: r.ref, hint: r.party_name ?? undefined }));
@@ -249,11 +255,15 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
             hint={t(`generate.recordHint.${kind}`)}
           />
           <div className="grid gap-4 md:grid-cols-2">
-            <Select label={t("generate.template")} value={templateId} onChange={setTemplateId} options={templateOptions} />
+            {canManageTemplates ? (
+              <Select label={t("generate.template")} value={templateId} onChange={setTemplateId} options={templateOptions} />
+            ) : (
+              <span className="self-center text-[13px] text-ink-2">{t("generate.template")} · {t("generate.templateAuto")}</span>
+            )}
             <DateInput label={t("generate.date")} value={docDate} onChange={setDocDate} hint={t("generate.dateHint")} />
           </div>
 
-          {recordId && (
+          {recordId && canManageTemplates && (
             <div className="flex flex-col gap-1 rounded-card border border-line-soft bg-subtle px-3.5 py-3 text-[13px] text-ink-2">
               <span className="flex flex-wrap items-baseline gap-x-2">
                 <span className="text-ink-4">{t("generate.printsIn")}</span>

@@ -606,8 +606,8 @@ export function useTemplate(id: string | null | undefined) {
   return useQuery({ queryKey: documentsKeys.templates.detail(id ?? ""), queryFn: ({ signal }) => documentsApi.template(id as string, { signal }), enabled: !!id });
 }
 
-export function useBuiltinTemplates() {
-  return useQuery({ queryKey: documentsKeys.templates.builtin, queryFn: ({ signal }) => documentsApi.builtinTemplates({ signal }), staleTime: STATIC });
+export function useBuiltinTemplates(enabled = true) {
+  return useQuery({ queryKey: documentsKeys.templates.builtin, enabled, queryFn: ({ signal }) => documentsApi.builtinTemplates({ signal }), staleTime: STATIC });
 }
 
 /** What each designer block can print (get_template_layout_schema): fetched once per session, it only changes with a release. */
