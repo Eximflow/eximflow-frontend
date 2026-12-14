@@ -196,6 +196,7 @@
       "lc_expiry": "انتهاء الاعتماد",
       "payment_due": "مدفوعات مستحقة",
       "realisation_due": "تحصيل مستحق",
+      "guarantee_expiry": "انتهاء الضمان البنكي",
       "licence_expiry": "انتهاء الترخيص",
       "certificate_expiry": "انتهاء الشهادة",
       "task_due": "المهام"

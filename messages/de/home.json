@@ -196,6 +196,7 @@
       "lc_expiry": "Akkreditiv-Ablauf",
       "payment_due": "Fällige Zahlungen",
       "realisation_due": "Fällige Erlösrealisierung",
+      "guarantee_expiry": "Ablauf der Bankgarantie",
       "licence_expiry": "Ablauf der Lizenz",
       "certificate_expiry": "Ablauf des Zertifikats",
       "task_due": "Aufgaben"

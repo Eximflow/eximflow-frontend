@@ -196,6 +196,7 @@
       "lc_expiry": "Hết hạn L/C",
       "payment_due": "Thanh toán đến hạn",
       "realisation_due": "Hạn thu ngoại tệ",
+      "guarantee_expiry": "Bảo lãnh ngân hàng hết hạn",
       "licence_expiry": "Hết hạn giấy phép",
       "certificate_expiry": "Hết hạn chứng nhận",
       "task_due": "Công việc"

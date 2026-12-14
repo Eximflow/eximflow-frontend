@@ -196,6 +196,7 @@
       "lc_expiry": "วันหมดอายุ LC",
       "payment_due": "การชำระเงินที่ถึงกำหนด",
       "realisation_due": "การรับเงินส่งออกที่ถึงกำหนด",
+      "guarantee_expiry": "วันหมดอายุหนังสือค้ำประกันธนาคาร",
       "licence_expiry": "ใบอนุญาตหมดอายุ",
       "certificate_expiry": "ใบรับรองหมดอายุ",
       "task_due": "งาน"

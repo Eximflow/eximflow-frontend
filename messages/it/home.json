@@ -196,6 +196,7 @@
       "lc_expiry": "Scadenza LC",
       "payment_due": "Pagamenti in scadenza",
       "realisation_due": "Realizzazione in scadenza",
+      "guarantee_expiry": "Scadenza della garanzia bancaria",
       "licence_expiry": "Scadenza licenza",
       "certificate_expiry": "Scadenza certificato",
       "task_due": "Attività"

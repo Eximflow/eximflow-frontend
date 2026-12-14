@@ -196,6 +196,7 @@
       "lc_expiry": "Vencimento da L/C",
       "payment_due": "Pagamentos a vencer",
       "realisation_due": "Ingresso das divisas a vencer",
+      "guarantee_expiry": "Vencimento da garantia bancária",
       "licence_expiry": "Vencimento da licença",
       "certificate_expiry": "Vencimento do certificado",
       "task_due": "Tarefas"
