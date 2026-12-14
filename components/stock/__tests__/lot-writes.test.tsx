@@ -67,6 +67,23 @@ describe("STK-01 opening stock dialog", () => {
 });
 
 describe("STK-02 lot record: releasing a reservation", () => {
+  it("requires a reason before placing a lot on hold and excludes it from suggestions", async () => {
+    search = "tab=qc";
+    const id = lotId(1);
+    const user = userEvent.setup();
+    renderWithProviders(<LotScreen id={id} />);
+    await user.click(await screen.findByRole("combobox", { name: /Change status/ }));
+    await user.click(await screen.findByRole("option", { name: "On hold" }));
+    await user.click(await screen.findByRole("button", { name: "Change status" }));
+    expect(await screen.findByText("Say why the lot is on hold.")).toBeTruthy();
+    await user.type(screen.getByLabelText(/Reason for the hold/), "Awaiting retest");
+    await user.click(screen.getByRole("button", { name: "Change status" }));
+    await waitFor(async () => expect(await mockStockApi.lot(id)).toMatchObject({ status: "on_hold", hold_reason: "Awaiting retest", available_qty: "0" }));
+    const lot = await mockStockApi.lot(id);
+    const plan = await mockStockApi.suggestFefo({ product_id: lot.product_id, quantity: "99999" });
+    expect(plan.lots.map((row) => row.lot_id)).not.toContain(id);
+  });
+
   it("sends the reason and the lot's version", async () => {
     search = "tab=allocations";
     const spy = vi.spyOn(mockStockApi, "deallocate");
