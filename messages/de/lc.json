@@ -554,7 +554,7 @@
       "noDocuments": "Zu diesen Sendungen gibt es noch keine Dokumente.",
       "originals": "Originale",
       "copies": "Kopien",
-      "prefilled": "Aus dem Rechnungswert der Sendungen",
+      "prefilled": "Aus den ausgewählten Rechnungen abzüglich ausgewiesener Anzahlungen. Vor dem Speichern prüfen.",
       "tenorPlaceholder": "z. B. 60 Tage ab Datum des B/L",
       "notes": "Notizen",
       "created": "Wechsel {ref} als Entwurf gespeichert",

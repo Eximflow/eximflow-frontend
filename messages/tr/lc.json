@@ -554,7 +554,7 @@
       "noDocuments": "Bu sevkiyatlarda henüz belge yok.",
       "originals": "Asıllar",
       "copies": "Kopyalar",
-      "prefilled": "Sevkiyatların fatura değerinden",
+      "prefilled": "Seçilen faturalardan belirtilen avanslar düşülmüştür. Kaydetmeden önce kontrol edin.",
       "tenorPlaceholder": "örn. B/L tarihinden itibaren 60 gün",
       "notes": "Notlar",
       "created": "Poliçe {ref} taslak olarak kaydedildi",

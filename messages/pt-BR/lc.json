@@ -554,7 +554,7 @@
       "noDocuments": "Ainda não há documentos nestes embarques.",
       "originals": "Originais",
       "copies": "Cópias",
-      "prefilled": "Pelo valor da fatura dos embarques",
+      "prefilled": "Das faturas selecionadas, descontados os adiantamentos indicados. Confira antes de salvar.",
       "tenorPlaceholder": "ex.: 60 dias da data do B/L",
       "notes": "Observações",
       "created": "Saque {ref} salvo como rascunho",
