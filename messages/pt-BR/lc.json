@@ -209,7 +209,7 @@
     "pushToChecklist": "Adicionar às listas de conferência de embarque",
     "none": "Esta L/C não lista documentos exigidos (46A).",
     "summary": "{count, plural, one {# documento} other {# documentos}} exigidos{risky, plural, =0 {} one {, # controlado pelo comprador} other {, # controlados pelo comprador}}",
-    "pushTo": "Adicionar à lista de {ref}",
+    "pushTo": "Ver 46A na lista de verificação de {ref}",
     "linkFirst": "Vincule um embarque para adicionar estes itens à lista de documentos dele.",
     "allDocuments": "Condições em todos os documentos"
   },

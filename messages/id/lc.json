@@ -209,7 +209,7 @@
     "pushToChecklist": "Tambahkan ke daftar periksa pengiriman",
     "none": "L/C ini tidak mencantumkan dokumen yang diperlukan (46A).",
     "summary": "{count, plural, other {# dokumen}} diperlukan{risky, plural, =0 {} other {, # dikendalikan oleh pembeli}}",
-    "pushTo": "Tambahkan ke daftar periksa {ref}",
+    "pushTo": "Lihat 46A pada daftar periksa {ref}",
     "linkFirst": "Tautkan pengiriman untuk menambahkannya ke daftar periksa dokumennya.",
     "allDocuments": "Persyaratan untuk semua dokumen"
   },

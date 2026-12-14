@@ -193,7 +193,7 @@
     "pushToChecklist": "Aggiungi alle checklist di spedizione",
     "none": "Questa LC non elenca documenti richiesti (46A).",
     "summary": "{count, plural, one {# documento richiesto} other {# documenti richiesti}}{risky, plural, =0 {} one {, # clausola controllata dall'acquirente} other {, # clausole controllate dall'acquirente}}",
-    "pushTo": "Aggiungi alla checklist di {ref}",
+    "pushTo": "Vedi 46A nella lista di controllo di {ref}",
     "linkFirst": "Colleghi una spedizione per aggiungere questi punti alla sua checklist documenti.",
     "allDocuments": "Condizioni su tutti i documenti"
   },

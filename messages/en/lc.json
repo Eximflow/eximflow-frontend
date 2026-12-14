@@ -209,7 +209,7 @@
     "pushToChecklist": "Add to shipment checklists",
     "none": "This LC lists no required documents (46A).",
     "summary": "{count, plural, one {# document} other {# documents}} required{risky, plural, =0 {} one {, # controlled by the buyer} other {, # controlled by the buyer}}",
-    "pushTo": "Add to {ref} checklist",
+    "pushTo": "View 46A on the {ref} checklist",
     "linkFirst": "Link a shipment to add these to its document checklist.",
     "allDocuments": "Conditions on all documents"
   },

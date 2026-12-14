@@ -209,7 +209,7 @@
     "pushToChecklist": "Zu den Checklisten der Sendungen hinzufügen",
     "none": "Dieses Akkreditiv nennt keine erforderlichen Dokumente (46A).",
     "summary": "{count, plural, one {# Dokument} other {# Dokumente}} verlangt{risky, plural, =0 {} one {, # vom Käufer kontrolliert} other {, # vom Käufer kontrolliert}}",
-    "pushTo": "Zur Checkliste {ref} hinzufügen",
+    "pushTo": "46A in der Checkliste für {ref} ansehen",
     "linkFirst": "Verknüpfen Sie eine Sendung, um diese Dokumente zu ihrer Dokumentenliste hinzuzufügen.",
     "allDocuments": "Auflagen für alle Dokumente"
   },

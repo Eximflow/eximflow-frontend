@@ -209,7 +209,7 @@
     "pushToChecklist": "Tambah ke senarai semak penghantaran",
     "none": "L/C ini tidak menyenaraikan dokumen diperlukan (46A).",
     "summary": "{count, plural, one {# dokumen} other {# dokumen}} diperlukan{risky, plural, =0 {} one {, # dikawal oleh pembeli} other {, # dikawal oleh pembeli}}",
-    "pushTo": "Tambah ke senarai semak {ref}",
+    "pushTo": "Lihat 46A pada senarai semak {ref}",
     "linkFirst": "Pautkan penghantaran untuk menambah dokumen ini ke senarai semaknya.",
     "allDocuments": "Syarat ke atas semua dokumen"
   },

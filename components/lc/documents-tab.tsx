@@ -22,7 +22,7 @@ export function DocumentsTab({ lc }: { lc: LetterOfCredit }) {
         {shipments.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {shipments.map((s) => (
-              <ButtonLink key={s.id ?? s.subject_id} size="sm" variant="secondary" href={`/shipments/${s.ref}/documents`} iconEnd={<IconExternal size={13} />}>
+              <ButtonLink key={s.id ?? s.subject_id} size="sm" variant="secondary" href={`/shipments/${s.ref}/documents#lc-46a`} iconEnd={<IconExternal size={13} />}>
                 {t("documents.pushTo", { ref: s.ref ?? "" })}
               </ButtonLink>
             ))}

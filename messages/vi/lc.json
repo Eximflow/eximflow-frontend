@@ -209,7 +209,7 @@
     "pushToChecklist": "Thêm vào danh sách kiểm tra lô hàng",
     "none": "LC này không liệt kê chứng từ bắt buộc (46A).",
     "summary": "{count, plural, other {# chứng từ}} yêu cầu{risky, plural, =0 {} other {, # do người mua kiểm soát}}",
-    "pushTo": "Thêm vào danh sách kiểm tra {ref}",
+    "pushTo": "Xem 46A trong danh sách kiểm tra của {ref}",
     "linkFirst": "Liên kết một lô hàng để thêm các mục này vào danh sách kiểm tra chứng từ của lô hàng đó.",
     "allDocuments": "Điều kiện áp dụng cho mọi chứng từ"
   },

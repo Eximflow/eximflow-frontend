@@ -209,7 +209,7 @@
     "pushToChecklist": "出荷のチェックリストに追加",
     "none": "この信用状には必要書類の指定がありません（46A）。",
     "summary": "必要な書類：{count, plural, other {# 件}}{risky, plural, =0 {} other {（うち買主が管理するもの # 件）}}",
-    "pushTo": "{ref}のチェックリストに追加",
+    "pushTo": "{ref} のチェックリストで 46A を表示",
     "linkFirst": "出荷を紐付けると、これらを出荷の書類チェックリストに追加できます。",
     "allDocuments": "すべての書類に対する条件"
   },
