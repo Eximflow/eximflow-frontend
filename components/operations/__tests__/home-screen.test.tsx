@@ -2,6 +2,9 @@ import { cleanup, configure, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { mockSession, resetOperationsMock } from "@/lib/api/operations";
+import { I18nProvider } from "@/lib/i18n/provider";
+import { enMessages } from "@/lib/i18n/messages";
+import frShipments from "@/messages/fr/shipments.json";
 import { HomeScreen } from "../home-screen";
 
 const perms = vi.hoisted(() => ({ granted: new Set<string>() }));
@@ -86,4 +89,16 @@ it("DASH-002 links to active shipment filters understood by the list", async () 
   const links = Array.from(container.querySelectorAll("a"), a => a.getAttribute("href"));
   expect(links).toContain("/shipments?f=risk:in:blocking,watch&f=status:in:open,on_hold");
   expect(links).toContain("/shipments?f=phase:in:in_transit&f=status:in:open,on_hold");
+});
+
+it("localises shipment phases and cut-offs even when the summary supplies English labels", async () => {
+  perms.granted = new Set(["trade:read"]);
+  renderWithProviders(
+    <I18nProvider locale="fr" messages={{ ...enMessages, shipments: frShipments }}>
+      <HomeScreen />
+    </I18nProvider>,
+  );
+  const phase = await screen.findByText(frShipments.phase.planning);
+  expect(phase.closest("a")).toHaveAttribute("href", "/shipments?f=phase:in:planning&f=status:in:open,on_hold");
+  expect(await screen.findByText(frShipments.cutoff.si)).toBeVisible();
 });
