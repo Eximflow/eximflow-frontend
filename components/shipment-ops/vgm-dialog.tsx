@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import type { ShipmentFacts } from "@/lib/api/shipment-ops/facts";
 import { formatContainerNumber, typicalSpecs, type Container } from "@/lib/api/containers";
 import { contentsGross, differenceShare, signatoryPrintName, tareIn, toVgmDeclare, tryComputeVgm, useDeclareVgm, validateVgmForm, type VgmMassUnit, type VgmMethod } from "@/lib/api/vgm";
+import { displayMass } from "@/lib/api/vgm/logic";
 import { convert } from "@/lib/api/shipment-ops/units";
 import { plain } from "@/lib/api/shipment-ops/decimal";
 import { DraftWithAiButton } from "@/components/ai";
@@ -139,7 +140,7 @@ export function VgmDialog({ facts, container: c, onClose, onEditContainer }: { f
             {t("actions.cancel")}
           </Button>
           <Button variant="primary" onClick={submit} loading={declare.isPending} disabled={unnumbered}>
-            {calc.ok ? t("vgmForm.declare", { mass: qty({ value: trim0(calc.result.verified_gross_mass), unit: f.unit }) }) : t("vgmForm.declareShort")}
+            {calc.ok ? t("vgmForm.declare", { mass: qty({ value: displayMass(calc.result.verified_gross_mass), unit: f.unit }) }) : t("vgmForm.declareShort")}
           </Button>
         </>
       }
@@ -179,20 +180,20 @@ export function VgmDialog({ facts, container: c, onClose, onEditContainer }: { f
 
           {f.method === "method_1" ? (
             <div className="grid gap-4 sm:grid-cols-2">
-              <NumberInput label={t("vgmForm.weighed")} value={f.verified_gross_mass} onChange={(v) => set("verified_gross_mass", v)} scale={4} min="0" suffix={unitLabel} required error={fe("verified_gross_mass")} />
+              <NumberInput label={t("vgmForm.weighed")} value={displayMass(f.verified_gross_mass)} onChange={(v) => set("verified_gross_mass", v)} scale={4} min="0" suffix={unitLabel} required error={fe("verified_gross_mass")} />
               <DateTimeInput label={t("vgmForm.weighedAt")} value={f.weighed_at} onChange={(v) => set("weighed_at", v)} timeZone={facts.pol.timezone} error={fe("weighed_at")} />
               <TextInput label={t("vgmForm.place")} value={f.weighing_place} onChange={(v) => set("weighing_place", v)} optional />
               <TextInput label={t("vgmForm.ticket")} value={f.weighing_reference} onChange={(v) => set("weighing_reference", v)} mono optional />
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
-              <NumberInput label={t("vgmForm.cargo")} value={f.cargo_mass} onChange={(v) => set("cargo_mass", v)} scale={4} min="0" suffix={unitLabel} hint={contents ? t("vgmForm.cargoFromContents") : t("vgmForm.cargoHint")} error={fe("cargo_mass")} />
-              <NumberInput label={t("vgmForm.packing")} value={f.packing_mass} onChange={(v) => set("packing_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.packingHint")} error={fe("packing_mass")} optional />
-              <NumberInput label={t("vgmForm.tare")} value={f.tare_mass} onChange={(v) => set("tare_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.tareHint")} error={fe("tare_mass")} />
+              <NumberInput label={t("vgmForm.cargo")} value={displayMass(f.cargo_mass)} onChange={(v) => set("cargo_mass", v)} scale={4} min="0" suffix={unitLabel} hint={contents ? t("vgmForm.cargoFromContents") : t("vgmForm.cargoHint")} error={fe("cargo_mass")} />
+              <NumberInput label={t("vgmForm.packing")} value={displayMass(f.packing_mass)} onChange={(v) => set("packing_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.packingHint")} error={fe("packing_mass")} optional />
+              <NumberInput label={t("vgmForm.tare")} value={displayMass(f.tare_mass)} onChange={(v) => set("tare_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.tareHint")} error={fe("tare_mass")} />
               <TextInput label={t("vgmForm.approvalRef")} value={f.method_approval_reference} onChange={(v) => set("method_approval_reference", v)} mono optional hint={t("vgmForm.approvalHint")} />
             </div>
           )}
-          <NumberInput label={t("vgmForm.maxGross")} value={f.max_gross_mass} onChange={(v) => set("max_gross_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.maxGrossHint")} error={fe("max_gross_mass")} optional />
+          <NumberInput label={t("vgmForm.maxGross")} value={displayMass(f.max_gross_mass)} onChange={(v) => set("max_gross_mass", v)} scale={4} min="0" suffix={unitLabel} hint={t("vgmForm.maxGrossHint")} error={fe("max_gross_mass")} optional />
 
           <fieldset className="m-0 flex flex-col gap-4 border-0 border-t border-hairline p-0 pt-4">
             <legend className="sr-only">{t("vgmForm.signatory")}</legend>
@@ -222,7 +223,7 @@ export function VgmDialog({ facts, container: c, onClose, onEditContainer }: { f
           </div>
           {calc.ok && f.method === "method_1" && calc.result.expected_gross_mass && (
             <p className="m-0 text-[12.5px] text-ink-3">
-              {t("vgmForm.expected", { mass: qty({ value: trim0(calc.result.expected_gross_mass), unit: f.unit }) })}
+              {t("vgmForm.expected", { mass: qty({ value: displayMass(calc.result.expected_gross_mass), unit: f.unit }) })}
               {share !== null && Math.abs(share) >= 0.0005 && <span className="block text-warn-ink">{t("vgmForm.differs", { share: formatPercent(Math.abs(share), 1) })}</span>}
             </p>
           )}
@@ -231,7 +232,7 @@ export function VgmDialog({ facts, container: c, onClose, onEditContainer }: { f
               {calc.error.code === "vgm_sum_mismatch" ? t("vgm.error.vgm_sum_mismatch", { computed: calc.error.data.computed ?? "" }) : t(`vgm.error.${calc.error.code}`)}
             </p>
           )}
-          {f.max_gross_mass && <p className="m-0 text-[12px] text-ink-4">{t("vgmForm.maxIs", { mass: qty({ value: f.max_gross_mass, unit: f.unit }) })}</p>}
+          {f.max_gross_mass && <p className="m-0 text-[12px] text-ink-4">{t("vgmForm.maxIs", { mass: qty({ value: displayMass(f.max_gross_mass), unit: f.unit }) })}</p>}
         </aside>
       </div>
       {write.dialog}
@@ -246,7 +247,7 @@ function Row({ label, value, unit, sign }: { label: string; value: string | null
         {sign && <span className="me-1 text-ink-4">{sign}</span>}
         {label}
       </dt>
-      <dd className="m-0 tabular-nums">{value ? qty({ value: value.includes(".") ? value : value, unit }) : "—"}</dd>
+      <dd className="m-0 tabular-nums">{value ? qty({ value: displayMass(value), unit }) : "—"}</dd>
     </div>
   );
 }
