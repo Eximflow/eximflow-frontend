@@ -16,7 +16,7 @@ import { useT } from "@/lib/i18n";
 import { useJobWorkError } from "./common";
 
 const STATUS_TONE: Record<string, "ok" | "warn" | "info" | "neutral"> = { draft: "neutral", approved: "info", partially_paid: "warn", paid: "ok", cancelled: "neutral" };
-const open = (id: string) => `/payments/costs?segment=supplier&id=${encodeURIComponent(id)}`;
+const open = (id: string) => `/payments/costs?segment=shipment&id=${encodeURIComponent(id)}`;
 
 export function BillsSection({ order, canWrite, onConflict }: { order: JobWorkOrder; canWrite: boolean; onConflict: () => void }) {
   const t = useT("purchasing");
