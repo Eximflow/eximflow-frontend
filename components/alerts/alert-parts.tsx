@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { ALERT_KINDS, dueState, type AlertItem } from "@/lib/api/alerts";
@@ -48,6 +49,8 @@ export function AlertAmount({ item, className }: { item: Pick<AlertItem, "amount
 
 /** The record's reference as a link (at least 44 px tall on a phone). */
 export function SubjectLink({ item, t, className }: { item: Pick<AlertItem, "subject">; t: AlertsT; className?: string }) {
+  const common = useT("common");
+  if (!item.subject.href) return <span className="text-[13px] text-ink-3">{item.subject.ref} · {common("errors.not_found")}</span>;
   return (
     <Link href={item.subject.href} className={cn("hit inline-flex min-w-0 items-center text-[13px] font-medium touch:min-h-11", className)}>
       <span className="mono break-words">{item.subject.ref ?? t("record")}</span>

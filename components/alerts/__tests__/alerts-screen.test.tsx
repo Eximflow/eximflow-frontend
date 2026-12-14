@@ -285,7 +285,9 @@ describe("AlertsScreen", () => {
     renderWithProviders(<AlertsScreen />);
     await waitFor(() => expect(rows()).toHaveLength(7));
     for (const r of rows()) {
-      expect(within(r).getByRole("link", { name: "Open" })).toBeInTheDocument();
+      if (within(r).queryByText(/record doesn't exist or was removed/)) {
+        expect(within(r).queryByRole("link", { name: "Open" })).toBeNull();
+      } else expect(within(r).getByRole("link", { name: "Open" })).toBeInTheDocument();
       expect(within(r).queryByRole("button", { name: "Snooze" })).toBeNull();
       expect(within(r).queryByRole("button", { name: "Assign" })).toBeNull();
     }
@@ -357,4 +359,9 @@ describe("AlertsScreen", () => {
     expect(listed).toEqual([]);
     fireEvent.keyDown(document, { key: "Escape" });
   });
+});
+
+it("does not offer orphaned synthetic claim, scrip, forward or registration links", () => {
+  const missing = alertFixtures().filter((row) => !row.subject.href);
+  expect(missing.map((row) => row.subject.ref).sort()).toEqual(["FWD-0031", "IEC-0388", "RDT-0019", "SCR-0008"]);
 });

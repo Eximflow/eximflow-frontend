@@ -41,9 +41,9 @@ export function TopAlertsCard({ className }: { className?: string }) {
               <li key={a.key} data-top-alert={a.key} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 py-2">
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <SeverityLabel item={a} />
-                  <Link href={a.subject.href} dir="auto" className="hit inline-flex min-w-0 text-[13.5px] font-medium leading-5 touch:min-h-11 touch:items-center">
+                  {a.subject.href ? <Link href={a.subject.href} dir="auto" className="hit inline-flex min-w-0 text-[13.5px] font-medium leading-5 touch:min-h-11 touch:items-center">
                     <span className="break-words">{a.title}</span>
-                  </Link>
+                  </Link> : <span className="break-words">{a.title}</span>}
                 </div>
                 <div className="flex min-w-0 flex-col items-end gap-0.5 max-md:items-start">
                   <AlertAmount item={a} />
