@@ -169,7 +169,7 @@
     },
     "done": {
       "title": "No finished tasks yet",
-      "body": "Tasks you complete move here."
+      "body": "Finished tasks in the selected scope appear here."
     }
   },
   "drawer": {

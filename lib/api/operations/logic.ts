@@ -247,7 +247,7 @@ export function checklistProgress(t: Pick<Task, "checklist_done" | "checklist_to
 /** The TSK-01 tabs as `GET /tasks` queries. "Team" is everyone's open tasks; "Overdue" is open and due before now. */
 export type TaskScope = "mine" | "team" | "unassigned" | "overdue" | "done";
 
-export function taskQuery(scope: TaskScope, now = new Date().toISOString()): TaskListQuery {
+export function taskQuery(scope: TaskScope, now = new Date().toISOString(), completedScope: "mine" | "team" = "team"): TaskListQuery {
   switch (scope) {
     case "mine":
       return { assignee: "me", open: true };
@@ -258,7 +258,7 @@ export function taskQuery(scope: TaskScope, now = new Date().toISOString()): Tas
     case "overdue":
       return { open: true, due_before: now };
     case "done":
-      return { assignee: "me", status: ["done"] };
+      return completedScope === "mine" ? { assignee: "me", status: ["done"] } : { status: ["done"] };
   }
 }
 
