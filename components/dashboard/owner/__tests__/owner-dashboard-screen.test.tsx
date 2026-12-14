@@ -121,7 +121,7 @@ describe("OwnerDashboardScreen (HOM-04)", () => {
 
     // Pipeline: five stages in order, each a link with its count.
     const pipe = within(block("pipeline")).getAllByRole("link");
-    expect(pipe.map((a) => a.getAttribute("href"))).toEqual(d.pipeline.map((p) => p.href));
+    expect(pipe.map((a) => a.getAttribute("href"))).toEqual(d.pipeline.map((p) => p.stage === "quoted" ? "/sales/quotations?f=status:in:sent" : p.href));
     expect(pipe.map((a) => a.textContent)).toEqual(["Quoted12", "Ordered9", "In production5", "Ready to ship3", "On the water4"]);
 
     // Attention: counts by severity, "assigned to you", and the link to the alerts page.

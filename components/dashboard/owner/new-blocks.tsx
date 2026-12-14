@@ -98,7 +98,7 @@ export function PipelineCard({ stages, className }: { stages: PipelineStage[]; c
       <ol aria-label={t("pipeline.title")} className="m-0 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-5">
         {stages.map((s) => (
           <li key={s.stage}>
-            <Link href={s.href} aria-label={`${s.label}: ${s.count}`} className="press flex min-h-11 items-center justify-between gap-2 rounded-control border border-hairline px-3 py-2 hover:bg-subtle sm:flex-col sm:items-start sm:justify-center">
+            <Link href={s.stage === "quoted" ? "/sales/quotations?f=status:in:sent" : s.href} aria-label={`${s.label}: ${s.count}`} className="press flex min-h-11 items-center justify-between gap-2 rounded-control border border-hairline px-3 py-2 hover:bg-subtle sm:flex-col sm:items-start sm:justify-center">
               <span className="text-[12.5px] text-ink-3">{s.label}</span>
               <span className="tabular text-[22px] font-semibold leading-7 text-ink">{s.count}</span>
             </Link>
