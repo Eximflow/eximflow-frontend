@@ -607,7 +607,7 @@
       "terms": "Terma",
       "parties": "Bank dan rakan niaga",
       "settledOn": "Diselesaikan pada",
-      "letterHint": "Apa yang dinyatakan oleh surat pengiring; modul dokumen memaparkan dan menandatangani PDF.",
+      "letterHint": "Semak penyerahan yang disimpan dan cetak atau simpan sebagai PDF. Tiada apa-apa dihantar kepada bank.",
       "generateLetter": "Jana surat pengiring",
       "noDocuments": "Belum ada dokumen dalam set ini.",
       "document": "Dokumen",

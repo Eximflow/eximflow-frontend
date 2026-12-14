@@ -129,7 +129,15 @@ export function SearchScreen() {
           <>
             <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
               {list.items.map((h) => {
-                const href = subjectHref(h.subject_type, h.subject_id) ?? "#";
+                const href = subjectHref(h.subject_type, h.subject_id, h.subject.label);
+                if (!href) {
+                  return (
+                    <li key={`${h.subject_type}-${h.subject_id}`} className="flex min-h-14 flex-col justify-center rounded-card border border-line bg-panel px-4 py-2.5">
+                      <span className="truncate text-[14px] font-medium"><HitText text={h.subject.label} query={q} /></span>
+                      <span className="text-[12.5px] text-ink-4">{h.subject.type_label}</span>
+                    </li>
+                  );
+                }
                 return (
                   <li key={`${h.subject_type}-${h.subject_id}`}>
                     <Link

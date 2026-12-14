@@ -56,7 +56,7 @@ export function RecordLookup() {
       key: `x-${h.subject_type}-${h.subject_id}`,
       label: h.subject.label,
       sub: `${h.subject.type_label} · ${h.matched_on_label} ${h.matched_text}`,
-      href: subjectHref(h.subject_type, h.subject_id) ?? "/search",
+      href: subjectHref(h.subject_type, h.subject_id, h.subject.label) ?? `/search?q=${encodeURIComponent(q)}`,
       exact: true,
       hit: h,
     }));
@@ -67,7 +67,7 @@ export function RecordLookup() {
         key: `s-${h.subject_type}-${h.subject_id}`,
         label: h.subject.label,
         sub: h.matched_on === "reference" ? `${h.subject.type_label} · ${h.matched_on_label} ${h.matched_text}` : h.subject.type_label,
-        href: subjectHref(h.subject_type, h.subject_id) ?? "/search",
+        href: subjectHref(h.subject_type, h.subject_id, h.subject.label) ?? `/search?q=${encodeURIComponent(q)}`,
         hit: h,
       }));
     return [...exact, ...rest, { key: "all", label: t("lookup.searchAll", { q }), sub: "", href: `/search?q=${encodeURIComponent(q)}` }];

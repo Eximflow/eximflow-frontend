@@ -607,7 +607,7 @@
       "terms": "Condiciones",
       "parties": "Banco y partes",
       "settledOn": "Liquidada el",
-      "letterHint": "Lo que dice la carta de remesa; el módulo de documentos genera y firma el PDF.",
+      "letterHint": "Revise la presentación guardada e imprímala o guárdela en PDF. No se envía nada al banco.",
       "generateLetter": "Generar carta de remesa",
       "noDocuments": "Todavía no hay documentos en este juego.",
       "document": "Documento",

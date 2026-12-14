@@ -607,7 +607,7 @@
       "terms": "Koşullar",
       "parties": "Banka ve taraflar",
       "settledOn": "Tahsil edildiği tarih",
-      "letterHint": "Ön yazının söyledikleri; belgeler modülü PDF'i oluşturup imzalar.",
+      "letterHint": "Kayıtlı ibrazı önizleyip yazdırın veya PDF olarak kaydedin. Bankaya hiçbir şey gönderilmez.",
       "generateLetter": "Ön yazı oluştur",
       "noDocuments": "Bu sette henüz belge yok.",
       "document": "Belge",

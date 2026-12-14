@@ -41,3 +41,48 @@ it.each([
     picks: undefined,
   }));
 });
+
+it("fills a late balance without reopening and keeps a manually reduced pick on refetch", async () => {
+  setApiMode("mock");
+  resetSalesMock();
+  const so = salesOrderDetail(salesDb().salesOrders.get(sid("so", 2)));
+  const f = await salesOrdersApi.fulfilment(so.id);
+  const dialog = (qty?: string) => (
+    <ShipmentDialog open onClose={vi.fn()} so={so} fulfilment={qty ? { ...f, lines: [{ ...f.lines[0], unallocated: qty }] } : undefined} />
+  );
+  const view = renderWithProviders(dialog());
+  const create = () => screen.getByRole("button", { name: "Create shipment" });
+  expect(create()).toBeDisabled();
+  view.rerender(dialog("10000.0000"));
+  expect(create()).toBeEnabled();
+  const input = screen.getByLabelText("Quantity to ship on line 1") as HTMLInputElement;
+  expect(input.value.replaceAll(",", "")).toMatch(/^10000(\.0+)?$/);
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: "5000" } });
+  fireEvent.blur(input);
+  view.rerender(dialog("9000"));
+  fireEvent.click(create());
+  await waitFor(() => expect(mutateAsync).toHaveBeenCalledWith(expect.objectContaining({
+    body: expect.objectContaining({ copy_lines: false }),
+    picks: [{ sales_order_id: so.id, line_id: f.lines[0].line_id, quantity: "5000" }],
+  })));
+});
+
+it("offers retry when the initial balance fails and never repopulates an intentionally empty pick", async () => {
+  setApiMode("mock");
+  resetSalesMock();
+  const so = salesOrderDetail(salesDb().salesOrders.get(sid("so", 2)));
+  const f = await salesOrdersApi.fulfilment(so.id);
+  const retry = vi.fn();
+  const view = renderWithProviders(<ShipmentDialog open onClose={vi.fn()} so={so} fulfilment={undefined} loadError={new Error("failed")} retry={retry} />);
+  fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+  expect(retry).toHaveBeenCalledOnce();
+  view.rerender(<ShipmentDialog open onClose={vi.fn()} so={so} fulfilment={f} />);
+  const input = screen.getByLabelText("Quantity to ship on line 1");
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: "" } });
+  fireEvent.blur(input);
+  view.rerender(<ShipmentDialog open onClose={vi.fn()} so={so} fulfilment={{ ...f }} />);
+  expect(screen.getByRole("button", { name: "Create shipment" })).toBeDisabled();
+  expect(mutateAsync).not.toHaveBeenCalled();
+});
