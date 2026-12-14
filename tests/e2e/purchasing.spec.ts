@@ -122,6 +122,32 @@ test.describe("PO-02 record", () => {
     await expect(page.getByText(/GRN-.* posted/).first()).toBeVisible();
   });
 
+  test("preview and sandboxed supplier sheet pass separate accessibility checks", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto(`/purchasing/orders/${po(2)}/preview`);
+    if ((page.viewportSize()?.width ?? 1440) < 900) await page.getByRole("radio", { name: "Preview" }).click();
+    const frame = page.locator("main iframe").first();
+    await expect(frame).toBeVisible();
+    const body = frame.contentFrame().locator("body");
+    for (const text of ["Kerala Spice Growers Co-op", "PO-26-0032", "8,568,000.00"]) {
+      await expect(body).toContainText(text);
+    }
+    const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+    const parent = await new AxeBuilder({ page }).exclude("iframe").withTags(tags).analyze();
+    // Keep the application iframe sandboxed. Scan the same synthetic srcDoc in a fresh test page.
+    const sheet = await page.context().newPage();
+    try {
+      await sheet.setContent((await frame.getAttribute("srcdoc"))!);
+      const embedded = await new AxeBuilder({ page: sheet }).withTags(tags).analyze();
+      for (const scan of [parent, embedded]) {
+        expect(scan.passes.length).toBeGreaterThan(0);
+        expect(scan.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+      }
+    } finally {
+      await sheet.close();
+    }
+  });
+
   test("preview renders the supplier copy", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/purchasing/orders/${po(2)}/preview`);

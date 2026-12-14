@@ -101,7 +101,7 @@ export function GeneratedDocumentSurface({ screen = "DOC-04", title, documentId,
           </button>
         </span>
       </div>
-      <div data-print-paper ref={paneRef} className="relative flex-1 overflow-auto p-4">
+      <div data-print-paper ref={paneRef} tabIndex={0} role="region" aria-label={t("doc.previewOf", { title })} className="relative flex-1 overflow-auto p-4">
         {preview.error && !preview.data ? (
           <ErrorPanel error={preview.error} onRetry={() => preview.refetch()} compact />
         ) : preview.data ? (
