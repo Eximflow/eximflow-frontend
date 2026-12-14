@@ -17,9 +17,6 @@ import { aiOff, api, dismissToasts, E2eApiError, expect, expectToast, headerActi
  * is typed relative to the workspace day ("+30"). Both are compared with what the API stored, never with the UTC day
  * of this process.
  *
- * Three app bugs are worked around below and each workaround is marked TODO with its ticket: FE #511 (a declaration
- * saved from the shortcut link does not open its record; the register's picker finds no pack) and FE #513 (the
- * utilisation shows "83.3300% utilised"; the bank-submission shipment prefill reads only the first 30 shipments).
  */
 test.describe.configure({ mode: "serial", timeout: 120_000 });
 // A missing locator should fail in 30 s with its own name, not burn the whole test timeout.
@@ -270,8 +267,6 @@ test.afterAll(async () => {
 test("AC1 · ops records the export declaration on the shipment and adds its two pack events; the declaration and the API agree", async ({ page }) => {
   const declDate = isoDay(new Date(Date.now() - 3 * 86_400_000));
   await signIn(page, { workspace: "meridian", person: "ops" });
-  // The shortcut link. TODO(FE #511): the register's "New declaration" picker cannot open this form (shipment search
-  // returns no origin country, so no pack is found); use the picker once that is fixed.
   await page.goto(`/customs?new=1&shipment=${shipment.id}`);
   // The options of the two selects come from the pack's field spec, not from typed-in values.
   // A choice needs no extra field to file (IGST "lut" would need the LUT's ARN, "igst_paid" the amount), so name the value
@@ -296,13 +291,10 @@ test("AC1 · ops records the export declaration on the shipment and adds its two
   await expect(form.getByRole("button", { name: "Save declaration" })).toBeVisible();
   await form.getByRole("button", { name: "Save declaration" }).click();
   await expectToast(page, `${declarationType.name} recorded as Filed`);
-  // TODO(FE #511): this shortcut sends the page back to /customs after saving instead of opening the record (onSaved
-  // pushes the record, then onClose replaces the URL). Assert what happens today; open the record by id.
-  await expect(page).toHaveURL(/\/customs$/);
   const filed = (await call<{ items: Declaration[] }>(ops(), "GET", "/customs-declarations", { query: { shipment_id: shipment.id } })).body.items;
   expect(filed).toHaveLength(1);
   declarationId = filed[0].id;
-  await page.goto(`/customs/${declarationId}`);
+  await expect(page).toHaveURL(new RegExp(`/customs/${declarationId}$`));
 
   let saved = await getDeclaration();
   expect(saved.type_code).toBe(declarationType.code);
@@ -497,15 +489,7 @@ test("AC4 · the scrutiny checklist is saved, the documents are presented to the
   const dialog = page.getByRole("dialog", { name: "New bank submission" });
   await expect(dialog).toBeVisible();
   await expect(dialog.getByText(/left to draw/)).toBeVisible();
-  // The shipment comes from the LC's links and the link's ?shipment=. TODO(FE #513): the prefill only searches the
-  // first 30 shipments, so on a busy workspace it can miss; pick by hand then, but say so in the report.
-  const chip = dialog.getByRole("button", { name: `Remove ${shipment.ref}` });
-  if (!(await chip.waitFor({ state: "attached", timeout: 5_000 }).then(() => true, () => false))) {
-    test.info().annotations.push({ type: "warning", description: "FE #513: the bank-submission shipment prefill did not offer the linked shipment; picked by hand" });
-    await dialog.getByRole("combobox", { name: /^Shipments/ }).fill(shipment.ref);
-    await page.getByRole("option", { name: new RegExp(escapeRe(shipment.ref)) }).first().click();
-    await expect(chip).toBeAttached();
-  }
+  await expect(dialog.getByRole("button", { name: `Remove ${shipment.ref}` })).toBeAttached();
   await dialog.getByRole("combobox", { name: /^Our bank/ }).fill(bank);
   await page.getByRole("option", { name: new RegExp(escapeRe(bank)) }).first().click();
   await expect(dialog.getByText(/^Commercial invoice$/).first()).toBeVisible();
@@ -610,9 +594,7 @@ test("AC5 · finance records the acceptance with its maturity date; the LC utili
   const row = drawings.getByRole("row").filter({ hasText: bill.ref });
   await expect(row.getByText("Accepted")).toBeVisible();
   await expect(row.locator(`time[datetime="${bill.maturity_date}"]`)).toBeVisible();
-  // TODO(FE #513): the screen prints the API's 4-decimal string ("83.3300% utilised"); it should read
-  // `${Number(util.utilised_pct).toFixed(2)}% utilised`. Assert what is shown today.
-  await expect(page.getByText(`${util.utilised_pct}% utilised`, { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(`${Number(util.utilised_pct).toFixed(2)}% utilised`, { exact: true }).first()).toBeVisible();
 
   // The bank bill's own page shows the status and the maturity too.
   await page.goto(`/bank-submissions/${bill.id}`);

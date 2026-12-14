@@ -34,7 +34,7 @@ import {
   useUpdateDocument,
   type DocumentDetail,
 } from "@/lib/api/documents";
-import { canArchive, canEditData, canEditMetadata, canFinalize, canReview, canReviewFields, canRevise, evidenceBoxes, fieldIdOfBox, firstBoxId, allFields, fieldId } from "@/lib/api/documents/logic";
+import { hasGeneratedData, canArchive, canEditData, canEditMetadata, canFinalize, canReview, canReviewFields, canRevise, evidenceBoxes, fieldIdOfBox, firstBoxId, allFields, fieldId } from "@/lib/api/documents/logic";
 import { ArchiveDocumentDialog } from "./archive-dialog";
 import { DiscrepancyCard } from "./discrepancies";
 import { FieldReview } from "./field-review";
@@ -61,7 +61,7 @@ export function DocumentViewerScreen({ id }: { id: string }) {
       </div>
     );
   if (!doc.data) return <ViewerSkeleton />;
-  return <Viewer doc={doc.data} />;
+  return <Viewer key={doc.data.id} doc={doc.data} />;
 }
 
 export function ViewerSkeleton() {
@@ -91,13 +91,14 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
   const reading = useAiFeature("document_reading");
   const { write } = useUrlDialogs();
   const fields = useDocumentFields(doc.source === "generated" ? null : doc.id);
-  const data = useDocumentData(doc.source === "generated" ? doc.id : null);
+  const mergedSet = doc.document_type_code === "DOCUMENT_SET";
+  const data = useDocumentData(hasGeneratedData(doc) ? doc.id : null);
   const discrepancies = useDiscrepancies({ shipment_id: doc.shipment_id }, { enabled: !!doc.shipment_id, limit: 100 });
   const shipment = useRecordBrief("shipment", doc.shipment_id);
   const download = useDownloadDocument();
   const render = useRenderDocument(doc.id);
   const review = useReviewDocument(doc.id);
-  const [tab, setTab] = useState<Tab>("fields");
+  const [tab, setTab] = useState<Tab>(mergedSet ? "linked" : "fields");
   const [pane, setPane] = useState<"pages" | "details">("pages");
   const [active, setActive] = useState<string | null>(null);
   const [dialog, setDialog] = useState<"archive" | "sendBack" | "finalize" | "details" | null>(null);
@@ -129,8 +130,10 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
   const showUpload = search.get("upload") === "1";
 
   const tabs: { key: Tab; label: string; count?: number }[] = [
-    { key: "fields", label: generated ? t("viewer.tabs.data") : t("viewer.tabs.fields"), count: generated ? undefined : fieldList.filter((f) => f.status === "needs_review").length || undefined },
-    { key: "check", label: t("viewer.tabs.check"), count: (generated ? data.data?.findings.length : docDiscrepancies.filter((d) => d.status === "open").length) || undefined },
+    ...(!mergedSet ? [
+      { key: "fields" as const, label: generated ? t("viewer.tabs.data") : t("viewer.tabs.fields"), count: generated ? undefined : fieldList.filter((f) => f.status === "needs_review").length || undefined },
+      { key: "check" as const, label: t("viewer.tabs.check"), count: (generated ? data.data?.findings.length : docDiscrepancies.filter((d) => d.status === "open").length) || undefined },
+    ] : []),
     { key: "versions", label: t("viewer.tabs.versions"), count: doc.versions.length > 1 ? doc.versions.length : undefined },
     { key: "linked", label: t("viewer.tabs.linked") },
     { key: "history", label: t("viewer.tabs.history") },
@@ -154,7 +157,7 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
 
   const actions = (
     <div className="flex flex-wrap items-center gap-2">
-      {!doc.archived_at && doc.is_current && (
+      {!mergedSet && !doc.archived_at && doc.is_current && (
         <>
           {generated ? (
             doc.locked_at ? (
@@ -210,7 +213,7 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
     ? { tone: "neutral", text: t("viewer.archivedBanner", { date: formatDate(doc.archived_at) }), link: null }
     : !doc.is_current
       ? { tone: "warn", text: t("guards.not_current"), link: doc.current_version_id ? { href: `/documents/${doc.current_version_id}`, label: t("viewer.openLatest") } : null }
-      : doc.locked_at
+      : doc.locked_at && !mergedSet
         ? { tone: "ok", text: t("viewer.lockedBanner", { when: formatDateTime(doc.locked_at) }), link: null }
         : null;
 

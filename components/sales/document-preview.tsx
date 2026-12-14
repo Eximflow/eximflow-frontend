@@ -8,6 +8,7 @@
 import { useState, type ReactNode } from "react";
 import { useErrorText } from "@/lib/i18n/errors";
 import { getApiMode } from "@/lib/api/core";
+import { PaperHtml } from "@/components/documents/paper-html";
 import { FocusBar } from "@/components/shell/focus-shell";
 import { Button, IconDownload, IconPrint, IconSend, Select, Skeleton, useToast } from "@/components/ui";
 import { DocumentPaper, type DocumentPaperProps } from "@/components/ui/documents";
@@ -91,7 +92,13 @@ export function SalesDocumentPreview({
             ) : html.error ? (
               <ErrorPanel error={html.error} onRetry={() => void html.refetch()} />
             ) : (
-              <iframe title={title} sandbox="" srcDoc={html.data ?? ""} className="mx-auto block aspect-[1/1.414] w-full max-w-[720px] rounded-[4px] bg-paper shadow-lift" />
+              <>
+                <iframe title={title} sandbox="" srcDoc={html.data ?? ""} className="mx-auto block aspect-[1/1.414] w-full max-w-[720px] rounded-[4px] bg-paper shadow-lift print:hidden" />
+                {/* A fixed-height iframe clips all but the first page in Chrome print. */}
+                <div data-sales-print className="hidden print:block">
+                  <PaperHtml html={html.data ?? ""} title={title} className="print:overflow-visible" />
+                </div>
+              </>
             )
           ) : paper ? (
             <DocumentPaper {...paper} className="print:aspect-auto print:overflow-visible print:shadow-none print:ring-0 print:[&_tr]:break-inside-avoid" locale={language === "en" ? undefined : language} />

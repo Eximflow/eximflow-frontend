@@ -326,7 +326,7 @@
       "save": "Salvar conjunto",
       "create": "Criar conjunto",
       "new": "Novo conjunto",
-      "totals": "{documents, plural, one {# documento} other {# documentos}} · {originals} originais · {copies} cópias · Documentos de origem — {pages, plural, one {# página} other {# páginas}}",
+      "totals": "{documents, plural, one {# documento} other {# documentos}} · {originals, plural, one {# original} other {# originais}} · {copies, plural, one {# cópia} other {# cópias}} · Documentos de origem — {pages, plural, one {# página} other {# páginas}}",
       "mergedAt": "Unificado {when}",
       "archive": "Arquivar",
       "merge": "Unificar em um PDF",

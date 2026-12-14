@@ -326,7 +326,7 @@
       "save": "儲存文件組",
       "create": "建立文件組",
       "new": "新增文件組",
-      "totals": "{documents, plural, other {# 份文件}} · 正本 {originals} 份 · 副本 {copies} 份 · 來源文件 — {pages, plural, other {# 頁}}",
+      "totals": "{documents, plural, other {# 份文件}} · {originals, plural, other {# 份正本}} · {copies, plural, other {# 份副本}} · 來源文件 — {pages, plural, other {# 頁}}",
       "mergedAt": "合併於 {when}",
       "archive": "封存",
       "merge": "合併為單一 PDF",

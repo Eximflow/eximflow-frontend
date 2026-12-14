@@ -184,10 +184,10 @@ export function RegistrationsScreen() {
       actions={
         canEdit ? (
           <>
-            <Button variant="secondary" size="sm" onClick={() => setPackOpen(true)}>
+            <Button variant="secondary" size="sm" disabled={ws.isLoading} onClick={() => setPackOpen(true)}>
               {t("registrations.fillFromPack")}
             </Button>
-            <Button variant="primary" size="sm" icon={<IconPlus size={13} />} onClick={() => setEditing("new")}>
+            <Button variant="primary" size="sm" icon={<IconPlus size={13} />} disabled={ws.isLoading || entities.isLoading} onClick={() => setEditing("new")}>
               {t("registrations.add")}
             </Button>
           </>
@@ -266,7 +266,7 @@ export function RegistrationsScreen() {
                 })}
               </p>
               {canEdit && (
-                <Button variant="primary" size="sm" onClick={() => setPackOpen(true)} className="mt-2">
+                <Button variant="primary" size="sm" disabled={ws.isLoading} onClick={() => setPackOpen(true)} className="mt-2">
                   {t("registrations.fillFromPack")}
                 </Button>
               )}
@@ -275,7 +275,7 @@ export function RegistrationsScreen() {
         />
       </Panel>
 
-      <RegistrationDrawer editing={prefill && !entities.isSuccess ? null : editing} home={home} held={rows} entities={liveEntities} prefill={prefill} onClose={closeDrawer} />
+      <RegistrationDrawer editing={prefill && (!entities.isSuccess || ws.isLoading) ? null : editing} home={home} held={rows} entities={liveEntities} prefill={prefill} onClose={closeDrawer} />
       <PackDrawer open={packOpen} onClose={() => setPackOpen(false)} country={home} held={rows.filter((r) => !r.archived_at && r.country === home)} />
       <ConfirmDialog
         open={!!archiving}

@@ -90,12 +90,7 @@ test("AC1: the owner edits the company's trade name", async ({ page }) => {
   await expect.poll(async () => ((await owner().get("/workspace")) as { trade_name: string | null }).trade_name).toBe(trade);
 });
 
-test.fixme("AC1: the owner edits the letterhead lines and the document preview shows them", async ({ page }) => {
-  // App bug: the editor's own check (validateTemplate, lib/api/documents/logic) rejects the standard template's source
-  // with 'Line 1: Unknown tag: "{% extends "_base.html" %}"', so on a template copied from the built-in source the
-  // preview stays empty (no "Preview on sample data" document) and Save is refused. Gate run 48445204767: the page showed
-  // that status line and an empty preview region. Component: components/documents/template-screen.tsx (TemplateEditor).
-  // Tracked in FE #324: remove the fixme once it lands.
+test("AC1: the owner edits the letterhead lines and the document preview shows them", async ({ page }) => {
   await signIn(page, { workspace: WS, person: "owner" });
   // Letterhead lines live on a document template: arrange one of our own (a variant nobody else uses) so the shared
   // templates stay as they are.
@@ -146,6 +141,10 @@ async function addBankAccount(page: Page, person: "owner" | "finance") {
   await page.getByRole("button", { name: "Add bank account" }).first().click();
   const d = page.getByRole("dialog", { name: "Add bank account" });
   await d.getByRole("textbox", { name: "Account name" }).fill(label);
+  await d.getByRole("combobox", { name: "Bank's country" }).fill("United States");
+  await page.getByRole("option", { name: /United States/ }).first().click();
+  await d.getByRole("combobox", { name: "Currency" }).fill("USD");
+  await page.getByRole("option", { name: /USD/ }).first().click();
   await d.getByRole("textbox", { name: "Bank", exact: true }).fill("Citibank N.A.");
   await d.getByRole("textbox", { name: "Account holder" }).fill(holder);
   await d.getByRole("textbox", { name: "Account number" }).fill("123456789012");
@@ -154,11 +153,7 @@ async function addBankAccount(page: Page, person: "owner" | "finance") {
   return { label, card: page.getByRole("article").filter({ has: page.getByRole("heading", { name: label }) }) };
 }
 
-test.fixme("AC2: finance adds a company bank account through Settings", async ({ page }) => {
-  // App bug, FE #323: finance holds finance:write (backend POST /bank-accounts allows it, and the screen's own canWrite
-  // uses it), but the shell gates /settings/bank-accounts on settings:manage (components/shell/nav.ts, bankAccounts),
-  // which only owner and admin hold. Finance lands on No access; gate run 48438872479 timed out waiting for the
-  // "Add bank account" button as finance. Un-fixme once #323 lands.
+test("AC2: finance adds a company bank account through Settings", async ({ page }) => {
   const { label } = await addBankAccount(page, "finance");
   const stored = rowsOf((await api(WS, "finance").raw<Page_<{ label: string; account_last4: string | null }>>("GET", "/bank-accounts", { query: { limit: 200 } })).body).find((a) => a.label === label);
   expect(stored?.account_last4).toBe("9012");
@@ -189,9 +184,15 @@ test("AC3: a registration that expires in 15 days shows as expiring", async ({ p
     return found ? owner().raw("DELETE", `/registrations/${found.id}`, { ifMatch: etag(found.version) }) : null;
   });
   await signIn(page, { workspace: WS, person: "owner" });
+  // Exercise the first click while the workspace country is still loading.
+  await page.route("**/api/v1/workspace", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 3_000));
+    await route.continue();
+  });
   await page.goto("/settings/registrations");
   await page.getByRole("button", { name: "Add registration" }).first().click();
   const d = page.getByRole("dialog", { name: "Add registration" });
+  await expect(d.getByRole("combobox", { name: "Issued in" })).toHaveValue(/India/);
   await pick(d, page, "Type", type.name);
   await d.getByRole("textbox", { name: "Number" }).fill(number);
   const date = d.getByRole("textbox", { name: /Expires on/ });

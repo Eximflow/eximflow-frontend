@@ -6,6 +6,7 @@
  * succeeds. Edits apply optimistically and roll back on error (the screen shows the toast or the conflict dialog).
  */
 import { useMutation, useQuery, useQueryClient, type InfiniteData, type QueryClient, type QueryKey } from "@tanstack/react-query";
+import { getApiMode } from "@/lib/api/core/config";
 import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { DEFAULT_PAGE_SIZE, useCursorList } from "@/lib/api/core/pagination";
@@ -114,7 +115,17 @@ export function useDocuments(filters: DocumentFilters = {}, options: { limit?: n
 
 /** DOC-05: the document with its page images and every version of its lineage. */
 export function useDocument(id: string | null | undefined) {
-  return useQuery({ queryKey: documentsKeys.detail(id ?? ""), queryFn: ({ signal }) => documentsApi.get(id as string, { signal }), enabled: !!id });
+  return useQuery({
+    queryKey: documentsKeys.detail(id ?? ""),
+    queryFn: ({ signal }) => documentsApi.get(id as string, { signal }),
+    enabled: !!id,
+    // The image URLs expire after five minutes. Refresh only the active document.
+    refetchOnMount: "always",
+    refetchInterval: ({ state }) => {
+      if (state.data?.render_status === "pending" || state.data?.render_status === "rendering") return state.dataUpdateCount < 15 ? 3_000 : false;
+      return state.data?.pages.length && getApiMode() === "http" ? 4 * 60_000 : false;
+    },
+  });
 }
 
 /** DOC-02: upload (multipart). "Upload another" reuses the hook (the key resets after each success). */
@@ -725,7 +736,12 @@ export function useDocumentSets(shipmentId: string | null = null) {
 }
 
 export function useDocumentSet(id: string | null | undefined) {
-  return useQuery({ queryKey: documentsKeys.sets.detail(id ?? ""), queryFn: ({ signal }) => documentsApi.documentSet(id as string, { signal }), enabled: !!id });
+  return useQuery({
+    queryKey: documentsKeys.sets.detail(id ?? ""),
+    queryFn: ({ signal }) => documentsApi.documentSet(id as string, { signal }),
+    enabled: !!id,
+    refetchInterval: ({ state }) => state.dataUpdateCount < 15 && state.data?.items.some((item) => item.page_count == null) ? 3_000 : false,
+  });
 }
 
 export function useCreateDocumentSet() {

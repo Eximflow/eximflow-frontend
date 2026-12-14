@@ -326,7 +326,7 @@
       "save": "บันทึกชุดเอกสาร",
       "create": "สร้างชุดเอกสาร",
       "new": "ชุดเอกสารใหม่",
-      "totals": "{documents, plural, one {# เอกสาร} other {# เอกสาร}} · ต้นฉบับ {originals} · สำเนา {copies} · เอกสารต้นฉบับ — {pages, plural, one {# หน้า} other {# หน้า}}",
+      "totals": "{documents, plural, one {# เอกสาร} other {# เอกสาร}} · {originals, plural, one {# ต้นฉบับ} other {# ต้นฉบับ}} · {copies, plural, one {# สำเนา} other {# สำเนา}} · เอกสารต้นฉบับ — {pages, plural, one {# หน้า} other {# หน้า}}",
       "mergedAt": "รวมเมื่อ {when}",
       "archive": "เก็บถาวร",
       "merge": "รวมเป็น PDF ไฟล์เดียว",

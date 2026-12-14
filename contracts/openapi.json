@@ -176017,6 +176017,18 @@
               "title": "Document Id",
               "type": "string"
             }
+          },
+          {
+            "description": "Return short-lived signed page image URLs instead of API paths.",
+            "in": "query",
+            "name": "signed_pages",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Return short-lived signed page image URLs instead of API paths.",
+              "title": "Signed Pages",
+              "type": "boolean"
+            }
           }
         ],
         "responses": {

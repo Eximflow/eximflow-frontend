@@ -111,7 +111,9 @@ describe("document sets", () => {
       ["pl", 2],
       ["ci", 3],
     ]);
-    expect(setTotals(items)).toEqual({ documents: 3, originals: 5, copies: 6, pages: 3 });
+    expect(setTotals(items)).toEqual({ documents: 3, originals: 5, copies: 6, pages: null });
+    expect(setTotals(items.slice(0, 2))).toEqual({ documents: 2, originals: 4, copies: 6, pages: 3 });
+    expect(setTotals([{ originals: 1, copies: 2, page_count: 1 }]).pages).toBe(1);
     expect(suggestedOrder(items).map((i) => i.document_type_code)).toEqual(["LC_COVER", "CI", "PL"]);
   });
 

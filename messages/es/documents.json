@@ -326,7 +326,7 @@
       "save": "Guardar juego",
       "create": "Crear juego",
       "new": "Nuevo juego",
-      "totals": "{documents, plural, one {# documento} other {# documentos}} · {originals} originales · {copies} copias · Documentos de origen — {pages, plural, one {# página} other {# páginas}}",
+      "totals": "{documents, plural, one {# documento} other {# documentos}} · {originals, plural, one {# original} other {# originales}} · {copies, plural, one {# copia} other {# copias}} · Documentos de origen — {pages, plural, one {# página} other {# páginas}}",
       "mergedAt": "Unido {when}",
       "archive": "Archivar",
       "merge": "Unir en un PDF",

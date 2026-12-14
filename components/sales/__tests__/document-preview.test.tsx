@@ -37,3 +37,18 @@ it("never renders a draft while resolving a stored quotation, even across revisi
   fireEvent.click(button());
   await waitFor(() => expect(downloadDraftPdf).toHaveBeenCalledOnce());
 });
+
+it("prints the whole server document in normal flow while keeping the on-screen iframe sandboxed", () => {
+  const html = "<table><tr><td>Last line</td></tr></table><p>Grand total</p>";
+  vi.mocked(useSalesDocumentHtml).mockReturnValueOnce({ data: html, isLoading: false } as ReturnType<typeof useSalesDocumentHtml>);
+  const view = render(<SalesDocumentPreview screen="QUO-04" title="Quote" backHref="/" paper={null}
+    generatedDocumentId={null} request={{ type: "QUOTATION", quotation_id: "q" }} downloadName="quote.pdf" />);
+  const frame = view.container.querySelector("iframe");
+  expect(frame).toHaveAttribute("sandbox", "");
+  expect(frame).toHaveClass("print:hidden");
+  expect(frame).toHaveAttribute("srcdoc", html);
+  const paper = screen.getByRole("document", { name: "Quote" });
+  expect(paper.parentElement).toHaveClass("hidden", "print:block");
+  expect(paper).toHaveClass("print:overflow-visible");
+  expect(paper.style.height).toBe("");
+});

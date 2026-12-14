@@ -58,6 +58,7 @@ export interface DeclarationEditorProps {
   shipment?: ShipmentOption | null;
   /** Preselect a declaration type (e.g. from the shipment page). */
   typeCode?: string | null;
+  /** Handles completion instead of the default close action. */
   onSaved?: (d: Declaration) => void;
   /** Values to seed the form with (the shipping bill import, #253): over the invoice prefill, or over `declaration`. */
   prefill?: DeclarationPrefill | null;
@@ -243,8 +244,8 @@ function DeclarationFormBody({ type, declaration, shipment, direction, onClose, 
         ? await update.mutateAsync({ body: updateBody(declaration, model), version: declaration.version })
         : await create.mutateAsync(createBody(model, shipment!.id));
       toast(declaration ? t("form.saved", { name: type.name }) : t("form.recorded", { name: type.name, status: t(`status.${saved.status}`) }), { tone: "ok" });
-      onSaved?.(saved);
-      onClose();
+      if (onSaved) onSaved(saved);
+      else onClose();
     } catch (err) {
       if (isConflictError(err)) {
         if (proposal?.onStale) {

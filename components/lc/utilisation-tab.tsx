@@ -17,6 +17,7 @@ import { ShipmentPicker } from "@/components/customs/shipment-picker";
 import { PaddedDialog, DayCount, Panel, UsageBar, errorCode } from "@/components/customs/shared";
 import { dayTone, daysUntil } from "@/lib/api/lc";
 import { BILL_TONE } from "./labels";
+import { formatDecimal } from "@/lib/format";
 
 export function UtilisationTab({ today, lc, readOnly, onLink }: { today: string; lc: LetterOfCredit; readOnly: boolean; onLink: () => void }) {
   const t = useT("lc");
@@ -48,8 +49,8 @@ export function UtilisationTab({ today, lc, readOnly, onLink }: { today: string;
             </span>
           </div>
           <div className="flex flex-col gap-1.5">
-            <UsageBar kind="progress" pct={Number(u.utilised_pct)} label={t("utilisation.utilised", { pct: u.utilised_pct })} />
-            <span className="text-[12.5px] text-ink-3">{t("utilisation.utilised", { pct: u.utilised_pct })}</span>
+            <UsageBar kind="progress" pct={Number(u.utilised_pct)} label={t("utilisation.utilised", { pct: formatDecimal(u.utilised_pct, 2) })} />
+            <span className="text-[12.5px] text-ink-3">{t("utilisation.utilised", { pct: formatDecimal(u.utilised_pct, 2) })}</span>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12.5px]">
             {u.latest_shipment_date && (

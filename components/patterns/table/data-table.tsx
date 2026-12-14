@@ -751,7 +751,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                   {sumCols[0] && <TotalText total={it.totals[sumCols[0].id]} className="normal-case tracking-normal" />}
                 </li>
               ) : (
-                <li key={it.row.id} className={cn("flex min-w-0 items-stretch gap-2 rounded-card border border-hairline bg-panel", rowMuted?.(it.row.original) && "opacity-60", selection[it.row.id] && "border-action bg-action-tint")}>
+                <li key={it.row.id} className={cn("flex min-w-0 items-stretch gap-2 rounded-card border border-hairline bg-panel", rowMuted?.(it.row.original) && "text-ink-4", selection[it.row.id] && "border-action bg-action-tint")}>
                   {selectable && (
                     <label className="flex w-11 shrink-0 items-center justify-center" aria-label={t("table.selectRow")}>
                       <Checkbox checked={!!selection[it.row.id]} onChange={() => toggle(it.index, false)} />
@@ -760,7 +760,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                   <div
                     role={rowHref || onRowOpen ? "link" : undefined}
                     tabIndex={rowHref || onRowOpen ? 0 : undefined}
-                    aria-label={String(valueOf(columns[0], it.row.original) ?? "")}
+                    aria-label={renderCard ? undefined : String(valueOf(columns[0], it.row.original) ?? "")}
                     onClick={(e) => {
                       if (!isInteractive(e.target, e.currentTarget)) open(it.row.original, e);
                     }}

@@ -6,6 +6,7 @@ import {
   canArchive,
   canDecideDiscrepancy,
   canEditData,
+  hasGeneratedData,
   canEditMetadata,
   canExtract,
   canFinalize,
@@ -94,6 +95,11 @@ describe("revise", () => {
 describe("data editor, review, fields, AI reading, discrepancies", () => {
   it("edits data only on a current, unlocked generated document", () => {
     expect(canEditData(draft)).toEqual({ ok: true });
+    const merged = { ...draft, document_type_code: "DOCUMENT_SET" };
+    expect(hasGeneratedData(merged)).toBe(false);
+    expect(hasGeneratedData({ ...draft, document_type_code: "SI" })).toBe(true);
+    expect(canEditData(merged)).toEqual({ ok: false, reason: "not_generated" });
+    expect(canRevise({ ...merged, locked_at: "x" })).toEqual({ ok: false, reason: "not_generated" });
     expect(canEditData({ ...draft, source: "received" })).toEqual({ ok: false, reason: "not_generated" });
     expect(canEditData({ ...draft, locked_at: "x" })).toEqual({ ok: false, reason: "locked" });
   });

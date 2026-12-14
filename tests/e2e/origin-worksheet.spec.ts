@@ -97,7 +97,10 @@ test.describe("ORG-01 origin worksheet", () => {
     await currency.click();
     await expect(currency).toHaveAttribute("aria-expanded", "true");
     await expect(currency).toBeFocused();
-    await currency.fill("EUR");
+    await currency.clear();
+    await expect(currency).toHaveValue("");
+    await currency.pressSequentially("EUR");
+    await expect(currency).toHaveValue("EUR");
     const eur = page.getByRole("option", { name: /EUR/ }).first();
     await eur.waitFor({ state: "visible", timeout: 5_000 }).catch(async (e) => {
       const state = await page.evaluate(() => {

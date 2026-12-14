@@ -15,3 +15,14 @@ test("profile hydrates across device zones and shell controls include visible la
   expect(result.violations).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("shipment cards expose their visible labels and muted rows remain readable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.context().addCookies([{ name: "ef_demo_subject", value: "demo_owner", url: test.info().project.use.baseURL! }]);
+  await page.goto("/shipments");
+  const card = page.locator('main li div[role="link"]').first();
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAccessibleName(/(?:EXP|IMP)-\d+.+/);
+  const result = await new AxeBuilder({ page }).include('main li div[role="link"]').withRules(["label-content-name-mismatch", "color-contrast"]).analyze();
+  expect(result.violations).toEqual([]);
+});

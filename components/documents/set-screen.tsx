@@ -263,7 +263,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const errorText = useSetErrorText(labelOf);
   const stale = changedAfterMerge || (!!set && set.status === "draft" && !!set.merged_at) || items.some((i) => i.out_of_date);
   const pending = notFinal(items);
-  const totals = setTotals(items);
+  // Keep unsaved ordering and quantities while a refetch fills in source page counts.
+  const totals = setTotals(items.map((it) => ({ ...it, page_count: it.page_count ?? docById.get(it.document_id)?.page_count ?? set?.items.find((s) => s.document_id === it.document_id)?.page_count ?? null })));
   const coverage = lcRequired ? lcCoverage(items, lcRequired) : null;
   const problems = validateItems(items, docs.items, shipmentId);
   const problemOf = (docId: string) => problems.items.find((p) => p.document_id === docId)?.problem;
@@ -419,7 +420,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
       />
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-soft bg-panel px-4 py-2.5 md:px-5">
         {set ? <StatusText tone={SET_TONE[set.status]}>{t(`sets.status.${set.status}`)}</StatusText> : <StatusText tone="neutral">{t("sets.screen.new")}</StatusText>}
-        <span className="text-[13px] text-ink-3 tabular">{t("sets.screen.totals", { documents: totals.documents, originals: totals.originals, copies: totals.copies, pages: totals.pages })}</span>
+        <span className="text-[13px] text-ink-3 tabular">{totals.pages == null ? `${t("dispatch.totals", { documents: totals.documents, originals: totals.originals, copies: totals.copies })} · ${t("guards.rendering")}` : t("sets.screen.totals", { documents: totals.documents, originals: totals.originals, copies: totals.copies, pages: totals.pages })}</span>
         {set?.merged_at && <span className="text-[12.5px] text-ink-4">{t("sets.screen.mergedAt", { when: formatDateTime(set.merged_at) })}</span>}
         <span className="ms-auto flex flex-wrap items-center gap-2">
           {set && canWrite && actions.archive && (
@@ -685,7 +686,7 @@ function MergedPanel({ set, pending, dirty }: { set: DocumentSet | null; pending
               </span>
               <span className="min-w-0">
                 <span className="mono block truncate text-[12.5px] text-ink">{merged.data.original_filename}</span>
-                <span className="block text-[12px] text-ink-4">{t("sets.screen.mergedPages", { count: merged.data.page_count ?? 0 })}</span>
+                <span className="block text-[12px] text-ink-4">{merged.data.page_count != null ? t("sets.screen.mergedPages", { count: merged.data.page_count }) : t(merged.data.render_status === "failed" ? "viewer.renderFailed" : "guards.rendering")}</span>
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
