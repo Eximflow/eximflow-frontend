@@ -262,6 +262,7 @@
     "issuer": "Đơn vị phát hành",
     "issuerPlaceholder": "Tìm trong các bên liên quan",
     "aiNote": "AI đọc các trường chính cùng vị trí trên trang mà mỗi trường lấy từ đó. Bạn kiểm tra những gì AI không chắc.",
+    "noManualFields": "Loại chứng từ này không có trường chính để nhập thủ công.",
     "manualNote": "Đọc chứng từ bằng AI đang tắt, nên sau khi tải lên bạn tự nhập các trường chính trên trang chứng từ.",
     "another": "Tải lên chứng từ khác",
     "submit": "Tải lên chứng từ",

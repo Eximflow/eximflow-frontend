@@ -262,6 +262,7 @@
     "issuer": "Émis par",
     "issuerPlaceholder": "Rechercher dans vos tiers",
     "aiNote": "L’IA lit les champs clés et l’endroit de la page d’où provient chacun. Vous vérifiez ce dont elle n’est pas sûre.",
+    "noManualFields": "Aucun champ clé à saisir manuellement pour ce type de document.",
     "manualNote": "La lecture des documents est désactivée : vous saisissez les champs clés sur la page du document après le chargement.",
     "another": "En charger un autre",
     "submit": "Charger le document",

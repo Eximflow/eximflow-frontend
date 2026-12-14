@@ -262,6 +262,7 @@
     "issuer": "Emesso da",
     "issuerPlaceholder": "Cerca i Suoi soggetti",
     "aiNote": "L'IA legge i campi principali indicando il punto della pagina da cui provengono. Lei verifica ciò di cui non è sicura.",
+    "noManualFields": "Questo tipo di documento non ha campi chiave da compilare manualmente.",
     "manualNote": "La lettura dei documenti è disattivata: dopo il caricamento inserisca i campi principali nella pagina del documento.",
     "another": "Carica un altro",
     "submit": "Carica documento",

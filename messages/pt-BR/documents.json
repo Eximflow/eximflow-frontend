@@ -262,6 +262,7 @@
     "issuer": "Emitido por",
     "issuerPlaceholder": "Pesquisar seus parceiros",
     "aiNote": "A IA lê os campos principais, com o trecho da página de onde cada um vem. Você confere o que ela não tem certeza.",
+    "noManualFields": "Este tipo de documento não possui campos principais para preenchimento manual.",
     "manualNote": "A leitura de documentos está desligada, então você digita os campos principais na página do documento depois do envio.",
     "another": "Enviar outro",
     "submit": "Enviar documento",

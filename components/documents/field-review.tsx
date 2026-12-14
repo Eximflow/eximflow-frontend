@@ -164,7 +164,7 @@ export function FieldReview({ documentId, fields: doc, readOnlyReason, ai, mode,
   return (
     <div ref={list} className="flex min-w-0 flex-col" role="group" aria-label={t("fields.label")}>
       {readOnlyReason && <p className="m-0 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">{readOnlyReason}</p>}
-      {all.length === 0 && doc.missing.length === 0 && <p className="m-0 px-4 py-6 text-center text-[13px] text-ink-4">{t("fields.none")}</p>}
+      {all.length === 0 && doc.missing.length === 0 && <p className="m-0 px-4 py-6 text-center text-[13px] text-ink-4">{ai ? t("fields.none") : t("upload.noManualFields")}</p>}
       {groups.map((g) => (
         <div key={g.key} className="flex flex-col">
           <h3 id={`fields-${g.key}`} className="eyebrow sticky top-0 z-[1] m-0 border-b border-line-soft bg-panel/95 px-4 py-2 backdrop-blur">{g.label}</h3>
