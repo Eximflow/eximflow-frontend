@@ -194,12 +194,19 @@ export interface CreateDrawerProps extends CreateFlowOptions {
 }
 
 /** W-03: create a small record in a drawer (party, contact, task). */
-export function CreateDrawer({ open, onClose, noun, title, addAnother = true, onCreated, intro, width = 560, ...flow }: CreateDrawerProps) {
+export function CreateDrawer(props: CreateDrawerProps) {
+  // Parent screens keep the drawer mounted. Scope form state and retry keys
+  // to one opening, including its validation retries and “add another” flow.
+  return props.open ? <OpenCreateDrawer {...props} /> : null;
+}
+
+function OpenCreateDrawer({ open, onClose, noun, title, addAnother = true, onCreated, intro, width = 560, ...flow }: CreateDrawerProps) {
   const t = usePatternsT();
   const toast = useToast();
   const { form, busy, summary, submit, draft } = useCreateFlow(flow);
   const [confirmClose, setConfirmClose] = useState(false);
   const close = () => {
+    if (busy) return;
     if (form.dirty && !confirmClose) return setConfirmClose(true);
     setConfirmClose(false);
     onClose();
