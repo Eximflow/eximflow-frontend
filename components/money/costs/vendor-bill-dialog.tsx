@@ -67,6 +67,7 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
   const [billAllocs, setBillAllocs] = useState<AllocDraft[]>([]);
   const [notes, setNotes] = useState("");
   // The backend's own words for a refused line (`allocation_exceeds_line`…), by line index.
+  const [showAllocationErrors, setShowAllocationErrors] = useState(false);
   const [lineErrors, setLineErrors] = useState<Record<number, string>>({});
   const [allocsTouched, setAllocsTouched] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -84,6 +85,7 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
     setBillDate(b?.bill_date ?? today);
     setDueDate(b?.due_date ?? null);
     setCurrency(b?.currency ?? baseCurrency);
+    setShowAllocationErrors(false);
     setLines(b ? draftsOf(b) : [{ key: k(), category: "freight", description: "", amount: "", tax_amount: "", allocs: [] }]);
     setBillAllocs(b && !perLine ? b.allocations.map((a) => ({ key: k(), shipment_id: a.shipment_id, amount: a.amount })) : []);
     setNotes(b?.notes ?? "");
@@ -157,7 +159,8 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
     setTouched(true);
     if (missing || p) return;
     if (overLine >= 0) {
-      setLineErrors({ [overLine]: t("costBills.exceedsLine") });
+      setLineErrors({});
+      setShowAllocationErrors(true);
       return;
     }
     setError(null);
@@ -269,7 +272,7 @@ export function VendorBillDialog({ open, onClose, bill, onSaved }: { open: boole
                     </span>
                   )}
                 </div>
-                {lineErrors[i] && <Callout tone="block">{lineErrors[i]}</Callout>}
+                {showAllocationErrors && overLine === i ? <Callout tone="block">{t("costBills.exceedsLine")}</Callout> : lineErrors[i] && <Callout tone="block">{lineErrors[i]}</Callout>}
               </div>
               )}
             </div>
