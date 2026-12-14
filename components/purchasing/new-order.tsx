@@ -10,7 +10,7 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useUnsavedWork } from "@/components/shell/system-banners";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useT } from "@/lib/i18n";
-import { useSalesOrders } from "@/lib/api/sales-orders/hooks";
+import { useSalesOrder, useSalesOrders } from "@/lib/api/sales-orders/hooks";
 import { chargeRules, minorUnits, toPoLinesIn, validatePoGrid, type PurchaseOrderCreate } from "@/lib/api/purchasing";
 import { useCreatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { Section, useApiErrorText, useApiFieldErrors, useIssueText, usePermSet, useToday } from "@/components/products/shared";
@@ -52,10 +52,18 @@ export function NewPurchaseOrderScreen() {
   const { perms, ready } = usePermSet();
   const create = useCreatePurchaseOrder();
   const [orderQuery, setOrderQuery] = useState("");
-  const [selectedOrder, setSelectedOrder] = useState<{ value: string; label: string }>();
   const orders = useSalesOrders({ q: orderQuery || undefined, status: ["draft", "pi_issued", "confirmed", "partially_shipped"], limit: 100 });
   const blankHeader = (): Header => ({ supplier_id: "", currency: "INR", incoterm: "", incoterm_place: "", payment_terms: "", order_date: today, cargo_ready_date: "", sales_order_id: params.get("sales_order") ?? "", freight_amount: "", insurance_amount: "", insurance_rate_pct: "", insurance_cover_pct: "110", discount_pct: "", notes: "" });
   const [h, setH] = useState<Header>(blankHeader);
+  // Restored drafts and deep links can point outside the current search page.
+  const listed = orders.items.find((order) => order.id === h.sales_order_id);
+  const linked = useSalesOrder(!listed && h.sales_order_id ? h.sales_order_id : null);
+  const selected = listed ?? linked.data;
+  const eligible = selected && !selected.archived_at && ["draft", "pi_issued", "confirmed", "partially_shipped"].includes(selected.status);
+  const unresolved = !!h.sales_order_id && (!eligible || (!listed && !!linked.error));
+  const orderError = unresolved && !linked.isLoading
+    ? linked.error ? errorText(linked.error) : t("grn.pickOrderPlaceholder")
+    : undefined;
   const [rows, setRows] = useState<PoRow[]>(() => [blankPoRow(), blankPoRow()]);
   const [restored, setRestored] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -110,7 +118,7 @@ export function NewPurchaseOrderScreen() {
   const submit = async () => {
     setSubmitted(true);
     setError(null);
-    if (!h.supplier_id || !live.length || issues.length) return;
+    if (!h.supplier_id || !live.length || issues.length || unresolved) return;
     const body: PurchaseOrderCreate = {
       supplier_id: h.supplier_id,
       currency: h.currency,
@@ -235,10 +243,7 @@ export function NewPurchaseOrderScreen() {
             <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5">
               <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={(v) => set("supplier_id", v)} error={errs.supplier_id} className="sm:col-span-2" />
               <CurrencyPicker label={t("terms.currency")} required value={h.currency} onChange={(v) => set("currency", v || "INR")} />
-              <Combobox label={t("create.salesOrder")} value={h.sales_order_id} placeholder={t("create.noSalesOrder")} selectedOption={selectedOrder} onQueryChange={setOrderQuery} serverFiltered loading={orders.query.isFetching} onChange={(v, option) => {
-                set("sales_order_id", v);
-                setSelectedOrder(option);
-              }} options={orders.items.map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))} />
+              <Combobox label={t("create.salesOrder")} value={h.sales_order_id} placeholder={h.sales_order_id ? t("create.salesOrder") : t("create.noSalesOrder")} selectedOption={selected ? { value: selected.id, label: [selected.ref, selected.customer_name].filter(Boolean).join(" · ") } : undefined} error={orderError ?? errs.sales_order_id} onQueryChange={setOrderQuery} serverFiltered loading={orders.query.isFetching || linked.isLoading} onChange={(v) => set("sales_order_id", v)} options={orders.items.filter((s) => !s.archived_at).map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))} />
               <DateInput label={t("record.orderDate")} value={h.order_date} onChange={(v) => set("order_date", v ?? today)} />
               <DateInput label={t("terms.cargoReady")} value={h.cargo_ready_date} onChange={(v) => set("cargo_ready_date", v ?? "")} />
               <TextInput label={t("terms.paymentTerms")} value={h.payment_terms} onChange={(v) => set("payment_terms", v)} placeholder={t("create.paymentPlaceholder")} className="sm:col-span-2" />
@@ -280,7 +285,7 @@ export function NewPurchaseOrderScreen() {
               <Button variant="ghost" onClick={() => router.push("/purchasing/orders")}>
                 {t("common.cancel")}
               </Button>
-              <Button type="submit" variant="primary" loading={create.isPending} aria-keyshortcuts="Meta+Enter">
+              <Button type="submit" variant="primary" loading={create.isPending} disabled={unresolved} aria-keyshortcuts="Meta+Enter">
                 {t("create.submit")}
               </Button>
             </div>
