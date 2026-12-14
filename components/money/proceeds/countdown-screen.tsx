@@ -4,7 +4,7 @@
 // The server sorts, filters and totals; this screen shows what it sends and opens the drawer / the prefilled request dialog.
 import { useQueryClient } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { DataTable, DateText, ErrorPanel, NoAccess, NotStated, type TableColumn } from "@/components/patterns";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { PageBody, PageHeader } from "@/components/shell/panel";
@@ -59,6 +59,18 @@ function Countdown() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  // Router replacements are asynchronous. Build consecutive clicks on the pending
+  // query until the latest replacement commits, and yield to browser navigation.
+  const pendingFilters = useRef<string | null>(null);
+  useEffect(() => {
+    if (params.toString() === pendingFilters.current) pendingFilters.current = null;
+  }, [params]);
+  useEffect(() => {
+    const clear = () => { pendingFilters.current = null; };
+    window.addEventListener("popstate", clear);
+    return () => window.removeEventListener("popstate", clear);
+  }, []);
+  const filterParams = () => new URLSearchParams(pendingFilters.current ?? window.location.search);
   const qc = useQueryClient();
   const declaration = packTerm(pack.code, "exportDeclaration", pack.pack);
   const bands = useMemo(() => params.getAll("band").filter((b): b is ProceedsBand => (BANDS as readonly string[]).includes(b)), [params]);
@@ -87,7 +99,7 @@ function Countdown() {
   const rows = list.items;
 
   function setFilters(next: { band?: ProceedsBand[]; customer_id?: string; bank_code?: string; differs?: boolean }) {
-    const sp = new URLSearchParams(typeof window === "undefined" ? params.toString() : window.location.search);
+    const sp = filterParams();
     if (next.band) {
       sp.delete("band");
       for (const b of next.band) sp.append("band", b);
@@ -104,10 +116,11 @@ function Countdown() {
     }
     // --- end bank view
     const qs = sp.toString();
+    pendingFilters.current = qs;
     router.replace(`${pathname}${qs ? `?${qs}` : ""}`, { scroll: false });
   }
   const toggleBand = (b: ProceedsBand) => {
-    const now = new URLSearchParams(window.location.search).getAll("band").filter((x): x is ProceedsBand => (BANDS as readonly string[]).includes(x));
+    const now = filterParams().getAll("band").filter((x): x is ProceedsBand => (BANDS as readonly string[]).includes(x));
     setFilters({ band: now.includes(b) ? now.filter((x) => x !== b) : [...now, b] });
   };
   const filtered = bands.length > 0 || !!customer || !!bank || differs; // bank view (#488)
