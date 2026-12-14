@@ -52,6 +52,32 @@ describe("QC-01 record an inspection", () => {
 });
 
 describe("QC-01 complete and decide", () => {
+  it("requires a reason and persists the linked lot hold before saving the decision", async () => {
+    const lot = await mockStockApi.lot(lotId(1));
+    const draft = await mockStockApi.createInspection({ product_id: lot.product_id, inspection_type: "incoming", lot_id: lot.id, results_source: "internal_lab", results: [] });
+    const user = userEvent.setup();
+    renderWithProviders(<InspectionDetailDialog id={draft.id} onClose={vi.fn()} />);
+    await user.type(await screen.findByLabelText("Result for Water"), "0.5");
+    await user.click(screen.getByRole("button", { name: "Complete inspection" }));
+    await user.click(await screen.findByRole("combobox", { name: "Decision on the goods" }));
+    await user.click(await screen.findByRole("option", { name: "On hold" }));
+    expect(screen.getByRole("button", { name: "Save decision" })).toBeDisabled();
+    expect(await screen.findByText("Say why the lot is on hold.")).toBeTruthy();
+    expect(screen.getByLabelText(/Reason for the hold/)).toHaveAttribute("maxlength", "500");
+    await user.type(screen.getByLabelText(/Reason for the hold/), "Pending retest");
+    const hold = vi.spyOn(mockStockApi, "updateLot");
+    const save = vi.spyOn(mockStockApi, "updateInspection").mockRejectedValueOnce(new Error("Decision unavailable"));
+    await user.click(screen.getByRole("button", { name: "Save decision" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/QC status is now On hold/);
+    expect((await mockStockApi.lot(lot.id)).status).toBe("on_hold");
+    expect((await mockStockApi.inspection(draft.id)).disposition).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Save decision" }));
+    await waitFor(async () => expect(await mockStockApi.inspection(draft.id)).toMatchObject({ disposition: "on_hold", disposition_reason: "Pending retest" }));
+    expect(await mockStockApi.lot(lot.id)).toMatchObject({ status: "on_hold", available_qty: "0", hold_reason: "Pending retest" });
+    expect(hold).toHaveBeenCalledTimes(1);
+    expect(save).toHaveBeenCalledTimes(2);
+  });
+
   it("completes a draft, then records a disposition; failed goods need a reason to accept", async () => {
     const made = await mockStockApi.createInspection({ product_id: (await mockStockApi.lot(lotId(1))).product_id, inspection_type: "incoming", lot_id: lotId(1), results_source: "internal_lab", results: [] });
     const spy = vi.spyOn(mockStockApi, "updateInspection");
