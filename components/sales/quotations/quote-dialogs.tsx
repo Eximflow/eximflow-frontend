@@ -135,7 +135,7 @@ export function CompareDrawer({ open, onClose, q }: { open: boolean; onClose: ()
   const olderId = older || list[list.length - 2]?.id || "";
   const newerId = newer || list[list.length - 1]?.id || "";
   const reads = useQueries({
-    queries: [olderId, newerId].map((vid) => ({ queryKey: opKey("get_quotation", { path: { quotation_id: vid } }), queryFn: () => quotationsApi.get(vid), enabled: open && !!vid })),
+    queries: (open && olderId && newerId && olderId !== newerId ? [olderId, newerId] : []).map((vid) => ({ queryKey: opKey("get_quotation", { path: { quotation_id: vid } }), queryFn: () => quotationsApi.get(vid), enabled: open && !!vid })),
   });
   const [a, b] = [reads[0]?.data, reads[1]?.data];
   const diff = a && b && a.id !== b.id ? compareVersions(a, b) : null;
