@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { quotationsApi } from "@/lib/api/quotations";
 import { setApiMode } from "@/lib/api/core/config";
 import { setMockActor } from "@/lib/api/setup/mock-kit";
 import { setTokenSource } from "@/lib/auth/token";
@@ -49,6 +50,16 @@ describe("owner dashboard: http", () => {
 describe("owner dashboard: mock", () => {
   beforeEach(() => {
     setApiMode("mock");
+  });
+
+  it("counts only live sent quotations in the Quoted drill-down", async () => {
+    const sent = await quotationsApi.list({ status: ["sent"] });
+    const dashboard = await ownerDashboardApi.get("month");
+    expect(sent.items.length).toBeGreaterThan(0);
+    expect(dashboard.pipeline.find((row) => row.stage === "quoted")).toMatchObject({
+      count: sent.items.length,
+      href: "/sales/quotations?status=sent",
+    });
   });
 
   it("ac7_mock_and_http_agree: the same typed call returns the same shape from the mock and from the wire", async () => {

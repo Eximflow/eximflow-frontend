@@ -2,10 +2,10 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const search = vi.hoisted(() => ({ value: "sales_order=" }));
+const search = vi.hoisted(() => ({ value: "sales_order=", replace: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(search.value),
-  useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
+  useRouter: () => ({ replace: search.replace, push: vi.fn(), refresh: vi.fn() }),
   usePathname: () => "/purchasing/orders/new",
 }));
 import { Providers } from "@/components/ui/__tests__/helpers";
@@ -83,6 +83,57 @@ async function draft(text = "Offer 11/26: Sorbitol 70% 18,000 KGM, ready 10 Jan 
 }
 
 describe("purchase order draft", () => {
+  it("keeps supplier shortcuts separate and resumes only the requested vendor's edits", async () => {
+    const supplier = () => screen.getByRole("combobox", { name: /^Supplier/ });
+    const terms = () => screen.getByLabelText(/Payment terms/);
+    search.value = "supplier_id=pty_mekong";
+    const first = render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await waitFor(() => expect(supplier()).toHaveValue("Mekong Textile"));
+    fireEvent.change(terms(), { target: { value: "Mekong terms" } });
+    first.unmount();
+
+    search.value = "supplier_id=pty_andes";
+    const second = render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await waitFor(() => expect(supplier()).toHaveValue("Andes Minerales"));
+    expect(terms()).toHaveValue("");
+    expect(screen.queryByText(/Restored the draft/)).toBeNull();
+    second.unmount();
+
+    search.value = "supplier_id=pty_mekong";
+    render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await waitFor(() => expect(supplier()).toHaveValue("Mekong Textile"));
+    expect(terms()).toHaveValue("Mekong terms");
+    await userEvent.click(screen.getByRole("button", { name: "Start over" }));
+    expect(terms()).toHaveValue("");
+    expect(supplier()).toHaveValue("Mekong Textile");
+  });
+
+  it("retains the original edits when switching suppliers from a shortcut", async () => {
+    search.value = "supplier_id=pty_mekong";
+    const first = render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    const field = () => screen.getByRole("combobox", { name: /^Supplier/ });
+    await waitFor(() => expect(field()).toHaveValue("Mekong Textile"));
+    fireEvent.change(screen.getByLabelText(/Payment terms/), { target: { value: "Mekong terms" } });
+    await userEvent.click(field());
+    await userEvent.click(await screen.findByRole("option", { name: /Andes Minerales/ }));
+    expect(search.replace).toHaveBeenCalledWith("/purchasing/orders/new?supplier_id=pty_andes");
+    first.unmount();
+    render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await waitFor(() => expect(field()).toHaveValue("Mekong Textile"));
+    expect(screen.getByLabelText(/Payment terms/)).toHaveValue("Mekong terms");
+  });
+
+  it("resolves a deep link to a directory supplier on a cold page", async () => {
+    search.value = "supplier_id=18a47412-0212-4cf1-90e7-8ad4182cba1b";
+    render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    await waitFor(() => expect(screen.getByRole("combobox", { name: /^Supplier/ })).toHaveValue("Gujarat Dyestuff"));
+  });
+
+  it("does not preselect a customer-only party as a supplier", async () => {
+    search.value = "supplier_id=pty_rheinfeld";
+    render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+    expect(await screen.findByRole("combobox", { name: /^Supplier/ })).toHaveValue("");
+  });
   it("resolves an eligible linked order outside the first page and rejects closed orders", async () => {
     const page = await salesOrdersMock.list({ status: ["confirmed"] });
     const order = await salesOrdersMock.get(page.items[0].id);

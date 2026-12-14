@@ -2,7 +2,7 @@
 
 // Outside people (portal accounts) and the review of what they upload. No inventory id yet (module spec S:
 // "Outside access" and "Review of partner uploads"); lives under Settings.
-import { supportsServiceList } from "@/lib/api/core/service-availability";
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
 import { useMemo, useState } from "react";
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { usePaletteAction } from "@/components/shell/palette-actions";
@@ -305,7 +305,7 @@ export function OutsidePeopleScreen() {
   const [inviting, setInviting] = useState(false);
   const current = tab === "uploads" ? "uploads" : "people";
   const settings = useT("settings");
-  const available = supportsServiceList("/portal-uploads");
+  const available = supportsServiceRead("/portal-uploads");
   const pending = usePortalUploads({ status: "received_pending_review" }, { enabled: available });
   usePaletteAction(canManage ? { id: "outside-invite", label: t("people.inviteTitle"), icon: "plus", run: () => setInviting(true) } : null);
   return (

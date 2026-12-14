@@ -1,5 +1,7 @@
 "use client";
 
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
+
 // POR-06 Supplier portal: one purchase order — accept with a date or decline with a reason; then upload the CoA
 // and other documents and report cargo ready. Writes send the PO's version (412 → "This order changed; reload").
 import { useState } from "react";
@@ -196,7 +198,9 @@ function CargoReadyDialog({ open, onClose, po, onConfirm }: { open: boolean; onC
 export function PortalPoScreen({ id }: { id: string }) {
   const t = useT("portals");
   const toast = useToast();
-  const q = usePortalPurchaseOrder(id);
+  const settings = useT("settings");
+  const available = supportsServiceRead("/portal/purchase-orders/{purchase_order_id}");
+  const q = usePortalPurchaseOrder(available ? id : null);
   const ack = useAcknowledgePurchaseOrder(id);
   const ready = useReportCargoReady(id);
   const upload = useUploadPurchaseOrderDocument(id);
@@ -205,6 +209,7 @@ export function PortalPoScreen({ id }: { id: string }) {
   return (
     <PortalFrame active="purchase_orders">
       {(session) => {
+        if (!available) return <p role="status">{settings("integrations.notAvailable")}</p>;
         if (q.isLoading)
           return (
             <div className="flex flex-col gap-4" aria-busy="true">

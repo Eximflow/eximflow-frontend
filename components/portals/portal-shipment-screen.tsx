@@ -1,5 +1,7 @@
 "use client";
 
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
+
 // POR-02 Partner portal: one shipment (requests, milestones, documents, your uploads) with POR-03 Upload and
 // POR-04 Update milestone. A shipment not shared with this person answers 404 with no hint.
 import { useState } from "react";
@@ -22,7 +24,9 @@ const dateShort = (d: string) => formatDate(d, { day: "numeric", month: "short",
 export function PortalShipmentScreen({ id }: { id: string }) {
   const t = useT("portals");
   const toast = useToast();
-  const q = usePortalShipment(id);
+  const settings = useT("settings");
+  const available = supportsServiceRead("/portal/shipments/{shipment_id}");
+  const q = usePortalShipment(available ? id : null);
   const upload = useUploadShipmentDocument(id);
   const record = useRecordMilestone(id);
   const [uploading, setUploading] = useState<UploadKind | "any" | null>(null);
@@ -32,6 +36,7 @@ export function PortalShipmentScreen({ id }: { id: string }) {
   return (
     <PortalFrame active="shipments">
       {(session) => {
+        if (!available) return <p role="status">{settings("integrations.notAvailable")}</p>;
         const caps = session.capabilities;
         if (q.isLoading)
           return (

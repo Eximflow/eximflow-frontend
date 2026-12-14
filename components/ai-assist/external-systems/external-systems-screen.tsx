@@ -1,7 +1,7 @@
 // AIA-04 External systems
 "use client";
 
-import { supportsServiceList } from "@/lib/api/core/service-availability";
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -683,7 +683,7 @@ export function ExternalSystemsScreen() {
   const isOwner = me?.role === "owner";
   const settings = useT("settings");
   const listPath = { clients: "mcp-grants", partners: "partners", assistants: "party-endpoints", activity: "logs" }[tab];
-  const available = supportsServiceList(`/external-systems/${listPath}`);
+  const available = supportsServiceRead(`/external-systems/${listPath}`);
   const off = !ai.loading && !ai.enabled && tab !== "activity";
 
   return (
