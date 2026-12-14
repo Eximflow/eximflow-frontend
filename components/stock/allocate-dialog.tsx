@@ -1,7 +1,7 @@
 "use client";
 
 // STK-03 Allocate stock
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Button, Dialog, NumberInput, Segmented, Select, useToast } from "@/components/ui";
 import { useQueryClient } from "@tanstack/react-query";
 import { useT } from "@/lib/i18n";
@@ -45,6 +45,13 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   const [line, setLine] = useState("");
   const [qty, setQty] = useState("");
   const [picks, setPicks] = useState<Pick[]>([]);
+  const revision = useRef(0);
+  const resetSuggestion = () => {
+    revision.current++;
+    setPicks([]);
+    setShortfall("0");
+    setError(null);
+  };
   const [shortfall, setShortfall] = useState("0");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -68,14 +75,16 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
   const suggestion = useSuggestFefo();
 
   const suggest = async () => {
-    if (!qty) return;
+    if (!qty || cmp(qty, 0) <= 0) return;
+    const request = ++revision.current;
     setError(null);
     try {
       const r = await suggestion.mutateAsync({ product_id: productId_, quantity: qty });
+      if (request !== revision.current) return;
       setPicks(r.lots.map((p) => ({ lot_id: p.lot_id, quantity: p.take })));
       setShortfall(r.shortfall);
     } catch (err) {
-      setError(allocateError(err));
+      if (request === revision.current) setError(allocateError(err));
     }
   };
   const allocateError = errorText;
@@ -137,21 +146,24 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
     >
       <div className="flex flex-col gap-4 px-5 py-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          {!fixedLot && <Select label={t("allocate.product")} value={product} onChange={(v) => { setProduct(v); setPicks([]); setLine(""); setShortfall("0"); }} options={products} placeholder={t("allocate.pickProduct")} className="sm:col-span-2" />}
+          {!fixedLot && <Select label={t("allocate.product")} value={product} onChange={(v) => { setProduct(v); resetSuggestion(); setLine(""); }} options={products} placeholder={t("allocate.pickProduct")} className="sm:col-span-2" />}
           <div className="flex flex-col gap-1.5">
             <span className="text-[13px] font-medium text-ink-2">{t("allocate.for")}</span>
             <Segmented label={t("allocate.for")} value={kind} onChange={(k) => { setKind(k); setSubject(""); setLine(""); }} items={[{ key: "sales_order", label: t("allocate.salesOrder") }, { key: "shipment", label: t("allocate.shipment") }]} />
           </div>
           <Select label={kind === "sales_order" ? t("allocate.salesOrder") : t("allocate.shipment")} required value={subject} onChange={(v) => { setSubject(v); setLine(""); }} options={subjects} placeholder={t("allocate.pickSubject")} emptyText={kind === "sales_order" ? t("allocate.noOrders") : t("allocate.noShipments")} />
           <Select label={t("allocate.line")} required value={line} onChange={setLine} options={lineOptions} placeholder={t("allocate.pickLine")} disabled={!subject || !productId_} hint={subject && productId_ && lineOptions.length === 0 && !order.isLoading && !shipmentLines.isLoading ? t("allocate.noLine") : undefined} />
-          <NumberInput label={t("allocate.quantity", { unit })} value={qty} onChange={setQty} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} />
+          <NumberInput label={t("allocate.quantity", { unit })} value={qty} onChange={(value) => {
+            if (value !== qty) resetSuggestion();
+            setQty(value);
+          }} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} />
           <div className="flex items-end">
-            <Button variant="secondary" loading={suggestion.isPending} onClick={() => void suggest()} disabled={!qty || !productId_}>
+            <Button variant="secondary" loading={suggestion.isPending} onClick={() => void suggest()} disabled={!qty || cmp(qty, 0) <= 0 || !productId_}>
               {t("allocate.suggest")}
             </Button>
           </div>
         </div>
-        {shortfall !== "0" && picks.length > 0 && <p className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">{t("allocate.shortfall", { qty: shortfall, unit })}</p>}
+        {cmp(shortfall, 0) > 0 && <p className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">{t("allocate.shortfall", { qty: shortfall, unit })}</p>}
         {productId_ && (
           <div className="overflow-x-auto rounded-card border border-hairline">
             <table className="table-stack w-full min-w-[560px] border-collapse text-[13px]">
