@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { calls, clerk, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch } from "./clerk-mock";
+import { calls, clerk, clerkMemberships, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch } from "./clerk-mock";
 
 vi.mock("next/navigation", async () => (await import("./fakes")).navigationModule);
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
@@ -106,4 +106,24 @@ describe("reset and sign-in continuation with Clerk (#10)", () => {
     // The newest is on the second page of Clerk's results.
     expect(order[0]).toBe("setActive:org_149");
   });
+});
+
+it("resumes a delayed membership after signup without offering a second company", async () => {
+  nav.params = new URLSearchParams("continue=1&next=%2Fonboarding");
+  clerk.memberships = [membership("org_first", "2026-12-01T00:00:00Z")];
+  clerkMemberships.mockResolvedValueOnce({ data: [], total_count: 0 });
+  renderIn(session("clerk"), <SignInScreen />);
+  await waitFor(() => expect(order).toEqual(["setActive:org_first", "clear", "replace:/onboarding"]));
+  expect(calls.every((call) => call.method === "GET")).toBe(true);
+});
+
+it("retries signup activation without navigating into a different workspace", async () => {
+  nav.params = new URLSearchParams("continue=1&next=%2Fonboarding");
+  clerk.memberships = [membership("org_first", "2026-12-01T00:00:00Z")];
+  clerk.setActiveFailures = 1;
+  renderIn(session("clerk"), <SignInScreen />);
+  const retry = await screen.findByRole("button", { name: "Try again" });
+  expect(nav.router.replace).not.toHaveBeenCalled();
+  fireEvent.click(retry);
+  await waitFor(() => expect(order).toEqual(["setActive:org_first", "setActive:org_first", "clear", "replace:/onboarding"]));
 });

@@ -42,8 +42,8 @@ describe("Clerk widgets (#10)", () => {
 
     nav.params = new URLSearchParams();
     renderIn(session("clerk", { status: "signed-out" }), <SignUpScreen />);
-    expect(await screen.findByTestId("clerk-sign-up")).toHaveAttribute("data-redirect", "/sign-up?new=1");
-    expect(clerkModule.SignUp.mock.calls[0][0]).toMatchObject({ routing: "hash", signInUrl: "/sign-in", forceRedirectUrl: "/sign-up?new=1" });
+    expect(await screen.findByTestId("clerk-sign-up")).toHaveAttribute("data-redirect", "/sign-in?continue=1&next=%2Fonboarding");
+    expect(clerkModule.SignUp.mock.calls[0][0]).toMatchObject({ routing: "hash", signInUrl: "/sign-in", forceRedirectUrl: "/sign-in?continue=1&next=%2Fonboarding" });
 
     expect(clerkModule.ClerkProvider).not.toHaveBeenCalled();
   });
