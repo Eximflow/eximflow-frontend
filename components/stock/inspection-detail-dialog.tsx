@@ -40,6 +40,11 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const lot = useLot(holding ? ins?.lot_id : null);
   const updateLot = useUpdateLot(ins?.lot_id ?? "");
   const missingReason = holding && !reason.trim();
+  // The lot endpoint caps hold reasons at 500 characters, while inspection notes allow 2,000.
+  const reasonLimit = holding ? 500 : 2000;
+  const tooLong = reason.trim().length > reasonLimit;
+  const [checkingLot, setCheckingLot] = useState(false);
+  const [holdSaved, setHoldSaved] = useState(false);
   const [seeded, setSeeded] = useState<string | null>(null);
   // Seed the form once, when the record first arrives; later refetches don't overwrite what is typed.
   if (ins && seeded !== ins.id) {
@@ -66,21 +71,30 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   /** Place a requested hold first. A refused inspection edit must never release held stock. */
   const send = async (body: InspectionUpdate, done: string) => {
     setError(null);
+    setHoldSaved(false);
+    if (body.disposition && tooLong) return;
     try {
       if (body.disposition === "on_hold" && ins.lot_id) {
         if (missingReason || !lot.data || lot.error) return;
-        if (lot.data.status !== "on_hold") {
-          await updateLot.mutateAsync({ body: { status: "on_hold", hold_reason: reason.trim() }, version: lot.data.version });
-          toast(t("lot.qcChanged", { status: lt("lotStatus.on_hold") }), { tone: "ok" });
+        // A cached hold may have been released in another tab since the drawer opened.
+        setCheckingLot(true);
+        const latest = await lot.refetch({ throwOnError: true });
+        if (!latest.data) return;
+        if (latest.data.status !== "on_hold") {
+          await updateLot.mutateAsync({ body: { status: "on_hold", hold_reason: reason.trim() }, version: latest.data.version });
         }
+        setHoldSaved(true);
       }
       const next = await update.mutateAsync({ body, version: ins.version });
+      setHoldSaved(false);
       setTyped(typedFrom(next));
       setDisposition(next.disposition);
       setReason(next.disposition_reason ?? "");
       toast(done, { tone: "ok" });
     } catch (err) {
       setError(errorText(err));
+    } finally {
+      setCheckingLot(false);
     }
   };
   const decision = disposition ? { disposition, disposition_reason: reason.trim() || null } : null;
@@ -108,7 +122,7 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
             </>
           )}
           {canWrite && ins.status === "completed" && (
-            <Button variant="primary" loading={update.isPending || updateLot.isPending} disabled={!decision || !!issue || missingReason || (holding && (!lot.data || !!lot.error))} onClick={() => decision && void send(decision, t("inspect.dispositionSaved"))}>
+            <Button variant="primary" loading={checkingLot || update.isPending || updateLot.isPending} disabled={!decision || !!issue || missingReason || tooLong || (holding && (!lot.data || !!lot.error))} onClick={() => decision && void send(decision, t("inspect.dispositionSaved"))}>
               {t("inspect.saveDisposition")}
             </Button>
           )}
@@ -156,12 +170,13 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
                 <Select
                   label={t("inspect.disposition")}
                   labelHidden
+                  disabled={checkingLot || update.isPending}
                   value={disposition ?? ""}
                   placeholder={t("inspect.disposition")}
                   onChange={(v) => setDisposition(v as Disposition)}
                   options={DISPOSITIONS.map((d) => ({ value: d, label: lt(`inspect.dispositions.${d}`) }))}
                 />
-                <Textarea label={holding ? t("lot.holdReason") : t("inspect.dispositionReason")} required={holding} optional={!holding && !(disposition === "accepted" && ins.outcome !== "pass")} value={reason} onChange={setReason} error={missingReason ? t("lot.holdReasonRequired") : issue ? issueText(issue) : undefined} hint={holding ? t("lot.qcBody") : ins.outcome !== "pass" ? t("inspect.concessionHint") : undefined} />
+                <Textarea maxLength={reasonLimit} disabled={checkingLot || update.isPending} label={holding ? t("lot.holdReason") : t("inspect.dispositionReason")} required={holding} optional={!holding && !(disposition === "accepted" && ins.outcome !== "pass")} value={reason} onChange={setReason} error={tooLong ? `${reason.trim().length} / ${reasonLimit}` : missingReason ? t("lot.holdReasonRequired") : issue ? issueText(issue) : undefined} hint={holding ? t("lot.qcBody") : ins.outcome !== "pass" ? t("inspect.concessionHint") : undefined} />
                 {holding && lot.error && <ErrorPanel error={lot.error} onRetry={() => void lot.refetch()} />}
               </>
             ) : (
@@ -171,6 +186,7 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
         )}
         {error && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
+            {holdSaved && <strong className="block">{t("lot.qcChanged", { status: lt("lotStatus.on_hold") })}</strong>}
             {error}
           </p>
         )}
