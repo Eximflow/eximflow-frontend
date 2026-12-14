@@ -28,6 +28,7 @@ describe("GettingStartedPanel (ONB-08)", () => {
     const panel = (await screen.findByRole("heading", { name: "Getting started" })).closest("section") as HTMLElement;
     expect(within(panel).getByText("1 of 4 done")).toBeInTheDocument();
     expect(within(panel).getAllByRole("link")).toHaveLength(4);
+    expect(within(panel).getByRole("link", { name: "Open your first shipment" })).toHaveAttribute("href", "/shipments?new=1&return=/");
     expect(within(panel).getByText("Generate your first document")).toHaveClass("line-through");
     expect(within(panel).getByRole("link", { name: "Send your first quotation" })).toHaveAttribute("href", "/sales/quotations?new=1");
     expect(within(panel).getByText("Send your first quotation")).not.toHaveClass("line-through");
