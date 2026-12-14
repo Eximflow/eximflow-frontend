@@ -121,7 +121,7 @@ describe("History (W-06)", () => {
     expect(screen.getAllByText("Hidden for your role").length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("radio", { name: /AI/ }));
     expect(screen.queryByText(/changed 2 fields/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /See what the AI did/ })).toHaveAttribute("href", "/ai/runs/run_mock_7d21");
+    expect(screen.getByRole("link", { name: /See what the AI did/ })).toHaveAttribute("href", "/ai/activity/run_mock_7d21");
   });
 });
 
