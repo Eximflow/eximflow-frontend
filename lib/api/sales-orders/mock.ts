@@ -68,7 +68,7 @@ import type {
 } from "@/lib/api/sales/types";
 import type { CreditExposure, OrderInvoice, OrderLc, OrderPayments, SalesOrdersApi, ShipmentPick } from "./api";
 import { salesOrdersHttp } from "./http";
-import { pickValue } from "./logic";
+import { defaultPicks, pickValue } from "./logic";
 import { isTaxRate } from "@/lib/api/core/tax-rate";
 import { adoptShipmentFromOrder, nextShipmentRef } from "@/lib/api/shipments/mock/adapter";
 
@@ -642,7 +642,11 @@ function createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPic
   if (!so.payment_method) throw unprocessable("Set the sales order's payment method before creating its shipment.", "payment_method_missing");
   if (!so.incoterm) throw unprocessable("Set the sales order's Incoterm before creating its shipment.", "incoterm_missing");
   const customer = customerById(so.customer_id);
-  const wanted: ShipmentPick[] = picks ?? (body.copy_lines === false ? [] : so.lines.map((l) => ({ sales_order_id: so.id, line_id: l.id, quantity: dec(l.quantity).sub(l.cancelled_qty ?? "0").toString() })));
+  const copyBalance = !picks && body.copy_lines !== false;
+  const wanted = picks ?? (copyBalance ? defaultPicks(so, fulfilment(id)) : []);
+  if (copyBalance && !wanted.length) {
+    throw conflict("This order has no quantity left to allocate.", { code: "sales_order_fully_allocated" });
+  }
   // Check every pick before anything is created (a refused shipment uses no number).
   const checked = wanted.map((p) => {
     const order = p.sales_order_id === so.id ? so : requireSalesOrder(p.sales_order_id);

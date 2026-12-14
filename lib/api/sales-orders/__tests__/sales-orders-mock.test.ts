@@ -156,6 +156,17 @@ describe("sales orders mock: purchase orders and shipments", () => {
     expect((await fails(salesOrdersApi.createPurchaseOrders(SO(5), null))).message).toBe("Confirm the sales order before ordering from suppliers.");
   });
 
+  it("copies only unallocated quantities and refuses a second copy once exhausted", async () => {
+    const order = await get(2);
+    const body = { mode: "sea", copy_lines: true } as const;
+    const shipment = await salesOrdersApi.createShipment(order.id, body);
+    const file = await mockShipmentsApi.get(shipment.id);
+    expect(file.lines).toHaveLength(1);
+    expect(file.lines[0]).toMatchObject({ sales_order_line_id: order.lines[0].id, quantity: "15000" });
+    expect((await salesOrdersApi.fulfilment(order.id)).lines[0]).toMatchObject({ allocated: "75000", unallocated: "0" });
+    expect((await fails(salesOrdersApi.createShipment(order.id, body))).code).toBe("sales_order_fully_allocated");
+  });
+
   it("creates a shipment from picked quantities within the unallocated balance", async () => {
     expect((await fails(salesOrdersApi.createShipment(SO(4), { mode: "sea", copy_lines: true }))).code).toBe("sales_order_not_confirmed");
     const so = await get(8);
@@ -231,6 +242,26 @@ describe("sales orders http adapter", () => {
   afterEach(() => {
     release();
     vi.unstubAllGlobals();
+  });
+
+  it("posts only the remaining half of a 20,000 KGM order at the line price", async () => {
+    const writes: unknown[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => {
+      if (init.body) writes.push(JSON.parse(String(init.body)));
+      if (url.endsWith("/sales-orders/so1")) {
+        return Response.json({ id: "so1", currency: "USD", lines: [
+          { id: "l1", product_id: "p1", description: "Cotton", unit: "KGM", quantity: "20000", unit_price: "1.43", discount_pct: "0" },
+        ] });
+      }
+      return Response.json({ id: "sh2", version: 1 });
+    }));
+    await salesOrdersApi.createShipment("so1", { mode: "sea", copy_lines: false }, [
+      { sales_order_id: "so1", line_id: "l1", quantity: "10000" },
+    ]);
+    expect(writes).toEqual([
+      expect.objectContaining({ copy_lines: false }),
+      expect.objectContaining({ sales_order_line_id: "l1", quantity: "10000", quantity_unit: "KGM", value_amount: "14300.00", value_currency: "USD" }),
+    ]);
   });
 
   it("calls amend, cancel-line and the shipment composite with the right paths and If-Match", async () => {
