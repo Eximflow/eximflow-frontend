@@ -1,0 +1,17 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test.use({ timezoneId: "Pacific/Auckland" });
+
+test("profile hydrates across device zones and shell controls include visible labels", async ({ page }) => {
+  const base = test.info().project.use.baseURL!;
+  await page.context().addCookies([{ name: "ef_demo_subject", value: "demo_owner", url: base }]);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/settings/profile");
+  await expect(page.locator("#tz option").nth(1)).toBeAttached();
+  await expect(page.locator("table").first()).toBeVisible();
+  const result = await new AxeBuilder({ page }).withRules(["label-content-name-mismatch"]).analyze();
+  expect(result.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});

@@ -293,7 +293,7 @@ function Editor({ doc, data }: { doc: DocumentDetail; data: DocumentData }) {
             aria-selected={tab === k}
             disabled={k === "compare" && doc.version < 2}
             onClick={() => setTab(k)}
-            className={cn("relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] disabled:opacity-40 touch:h-11", tab === k ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-ink-4 hover:text-ink")}
+            className={cn("relative flex h-10 shrink-0 items-center gap-1.5 px-2.5 text-[13px] disabled:opacity-40 touch:h-11", tab === k ? "font-medium text-ink after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-ink-3 hover:text-ink")}
           >
             {t(`editor.tabs.${k}`)}
             {k === "changes" && data.overrides.length > 0 && <span className="rounded-full bg-subtle px-1.5 text-[11px] text-ink-3 ring-1 ring-inset ring-hairline">{data.overrides.length}</span>}

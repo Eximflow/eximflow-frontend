@@ -131,7 +131,7 @@ export function RecordLookup() {
         tabIndex={-1}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => shell.openPalette(value)}
-        aria-label={t("topbar.openPalette")}
+        aria-label={`${t("topbar.openPalette")} – ${keyParts("mod+k", mac)[0].join(mac ? "" : "+")}`}
         className="absolute end-1.5 top-1/2 flex touch:hidden h-5 -translate-y-1/2 items-center gap-0.5 rounded-[5px] border border-line bg-subtle px-1.5 font-sans text-[10.5px] font-medium text-ink-4 hover:text-ink"
       >
         {keyParts("mod+k", mac)[0].join(mac ? "" : "+")}

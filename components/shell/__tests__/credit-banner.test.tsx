@@ -67,6 +67,7 @@ describe("credits banners", () => {
   it("early access banner dismisses and stays dismissed", async () => {
     useEarly(true);
     renderBanner();
+    expect(await banner()).toHaveClass("text-ink-2");
     expect((await banner()).textContent).toContain("Free during early access. We’ll give at least 30 days’ notice before paid plans start.");
     fireEvent.click(screen.getByRole("button", { name: "Dismiss this message" }));
     expect(screen.queryByTestId("credit-banner")).toBeNull();

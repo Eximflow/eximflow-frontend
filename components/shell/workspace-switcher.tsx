@@ -34,10 +34,9 @@ export function WorkspaceMark({ ws, size = 20 }: { ws: Pick<Workspace, "initial"
     <span
       aria-hidden="true"
       style={{ width: size, height: size, fontSize: Math.round(size * 0.5) }}
-      className="flex shrink-0 items-center justify-center rounded-[6px] bg-brand-navy font-semibold text-paper ring-1 ring-inset ring-paper/10"
-    >
-      {ws.initial}
-    </span>
+      data-initial={ws.initial}
+      className="before:content-[attr(data-initial)] flex shrink-0 items-center justify-center rounded-[6px] bg-brand-navy font-semibold text-paper ring-1 ring-inset ring-paper/10"
+    />
   );
 }
 
