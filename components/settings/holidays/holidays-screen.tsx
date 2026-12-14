@@ -254,8 +254,8 @@ function Calculator({ country, today }: { country: string; today: string }) {
         }}
       >
         <div className="flex flex-wrap items-end gap-3">
-          <DateInput label={t("holidays.calc.from")} value={from} onChange={setFrom} className="min-w-[200px]" />
-          <NumberInput label={t("holidays.calc.days")} value={days} onChange={setDays} min="0" max="3660" scale={0} className="w-[120px]" />
+          <DateInput label={t("holidays.calc.from")} value={from} onChange={(date) => { setFrom(date); setAsked(null); }} onInvalidDate={() => { setFrom(null); setAsked(null); }} className="min-w-[200px]" />
+          <NumberInput label={t("holidays.calc.days")} value={days} onChange={(value) => { setDays(value); setAsked(null); }} min="0" max="3660" scale={0} className="w-[120px]" />
           <Button type="submit" variant="secondary" disabled={!valid} loading={result.isFetching}>
             {t("holidays.calc.go")}
           </Button>

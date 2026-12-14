@@ -434,6 +434,10 @@ export const messagesMock: MessagesApi = {
   communicationLog: async (q) => {
     if (q.subject_type === "task") throw badRequest("The communication log covers records, not tasks.");
     const sent = state.sent.filter((m) => m.subject_id === q.subject_id || (q.subject_type === "party" && m.party_id === q.subject_id)).map(sentToEntry);
+    if (q.subject_type === "shipment") {
+      const { shipmentMessages } = await import("@/lib/api/shipment-ops/state");
+      sent.push(...shipmentMessages(q.subject_id).map(sentToEntry));
+    }
     const received = state.received.filter((r) => r.about === q.subject_id || (q.subject_type === "party" && r.entry.party_id === q.subject_id)).map((r) => r.entry);
     const all = [...sent, ...received].sort(byNewest((e) => e.at));
     return mockResponse(pageOf(all, q.cursor, q.limit));

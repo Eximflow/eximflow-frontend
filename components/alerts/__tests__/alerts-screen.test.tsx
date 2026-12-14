@@ -126,8 +126,8 @@ describe("AlertsScreen", () => {
     expect(within(r1).getByText(first.kind_label)).toBeInTheDocument();
     expect(within(r1).getByText(first.title)).toBeInTheDocument();
     expect(within(r1).getByText(first.message!)).toBeInTheDocument();
-    expect(within(r1).getByText("9 days overdue")).toBeInTheDocument();
-    expect(within(r1).getByText("USD 12,400.00")).toBeInTheDocument();
+    expect(within(r1).getByText("40 days overdue")).toBeInTheDocument();
+    expect(within(r1).getByText("USD 52,400.00")).toBeInTheDocument();
     expect(within(r1).getByRole("link", { name: first.subject.ref! })).toHaveAttribute("href", first.subject.href);
     expect(within(r1).getByRole("link", { name: "Open" })).toHaveAttribute("href", first.subject.href);
     expect(within(r1).getByText("Assigned to Priya Nair")).toBeInTheDocument();

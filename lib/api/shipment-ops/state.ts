@@ -87,6 +87,11 @@ export function emptyOps(): OpsData {
 
 const store = new Map<string, OpsData>();
 
+/** Include SI sends in the mock communication log without seeding unknown shipments. */
+export function shipmentMessages(shipmentId: string): readonly OutboundMessage[] {
+  return store.get(shipmentId)?.messages ?? [];
+}
+
 /** The shipment's ops data (404 when the shipment doesn't exist). Mutate it, then call `applied()`. */
 export function opsOf(shipmentId: string): OpsData {
   const s = shipmentContext(shipmentId);

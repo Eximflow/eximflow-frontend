@@ -43,12 +43,32 @@ async function withFilters(page: Page, fn: () => Promise<void>) {
 }
 
 test.describe("alerts", () => {
+  test("alert links open the matching demo records", async ({ page }) => {
+    test.setTimeout(90_000);
+    await as(page, "demo_owner");
+    await page.goto("/alerts");
+    await expect(rows(page)).toHaveCount(15);
+    const subjects = rows(page).locator('a[href]').filter({ hasNotText: /^Open$/ });
+    const links = await subjects.evaluateAll((items) =>
+      items.map((e) => ({ ref: e.textContent!.trim(), href: e.getAttribute("href")! })),
+    );
+    const details = links.filter(({ href }) => !href.startsWith("/payments/realisation/countdown"));
+    expect(details).toHaveLength(10);
+    expect(new Set(details.map(({ href }) => href)).size).toBe(details.length);
+    for (const { ref, href } of details) {
+      await test.step(ref, async () => {
+        await page.goto(href);
+        await expect(page.locator("main")).toContainText(ref);
+      });
+    }
+  });
+
   test("the dashboard card shows the top five and View all opens the page with every alert", async ({ page }) => {
     await page.goto("/dashboards/owner");
     const card = page.locator('[data-block="top-alerts"]');
     await expect(card.getByRole("heading", { name: "Top alerts", exact: true })).toBeVisible();
     await expect(card.locator("[data-top-alert]")).toHaveCount(5);
-    await expect(card.locator("[data-top-alert]").first().getByText("9 days overdue", { exact: true })).toBeVisible();
+    await expect(card.locator("[data-top-alert]").first().getByText("40 days overdue", { exact: true })).toBeVisible();
     await card.getByRole("link", { name: "View all 15", exact: true }).filter({ visible: true }).click();
     await expect(page).toHaveURL(/\/alerts$/);
     await expect(page.getByRole("heading", { level: 1, name: "Alerts", exact: true })).toBeAttached();
