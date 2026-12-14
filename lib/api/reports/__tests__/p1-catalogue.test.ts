@@ -99,10 +99,12 @@ describe("P1 reports match the backend catalogue (#159)", () => {
     });
     for (const key of KEYS) await reportsHttp.run(key, key === "sales" ? { group_by: "product" } : {});
     expect(calls.map((c) => c.url.replace(/^.*\/api\/v1/, ""))).toEqual(["/reports/lc", "/reports/sales?group_by=product", "/reports/margin", "/reports/freight", "/reports/licences"]);
-    // A free-text search is never sent: none of the five has a `q` filter (the server would answer unknown_filter).
+    // The search box must narrow each report through the server, including aggregate totals.
     calls.length = 0;
     for (const key of KEYS) await reportsHttp.run(key, { q: "x" });
-    expect(calls.every((c) => !c.url.includes("filters="))).toBe(true);
+    for (const { url } of calls) {
+      expect(JSON.parse(new URL(url, "http://x").searchParams.get("filters") ?? "{}")).toEqual({ q: "x" });
+    }
   });
 
   it("ac3_cost_columns_absent: margin and freight without cost visibility list the columns as hidden and carry no zeros", () => {
