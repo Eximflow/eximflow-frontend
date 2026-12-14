@@ -110,12 +110,7 @@ test("ac1 sales logs an enquiry and builds a quotation from a cost sheet", async
   expect(Number(quotation.margin_pct)).toBeCloseTo(20, 0);
 });
 
-// BUG (app, QUO-02 send dialog, components/sales/quotations/send-dialog.tsx + lib/api/quotations/http.ts): the dialog never
-// sends `confirm_first_contact`, and the backend refuses the first message to a contact with no SENT outbox item
-// (409 first_contact; contacts_already_sent_to counts only sent items, the demo seed has none and the gate runs no
-// dispatcher). #319 must make the dialog send confirm_first_contact. Until then the quotation is marked sent, the message
-// POST answers 409, so no "Sending QT-... to" toast and no approval exist. Gate run 48437003466, ac2 failure.
-test.fixme("ac2 sending records the sender's own approval and the quotation is sent", async ({ page }) => {
+test("ac2 sending records the sender's own approval and the quotation is sent", async ({ page }) => {
   const q = await draftQuotation({ price: "2.50", cost: "2.00" });
   await signIn(page, { workspace: WS, person: "sales" });
   await page.goto(`/sales/quotations/${q.id}`);
@@ -124,11 +119,19 @@ test.fixme("ac2 sending records the sender's own approval and the quotation is s
   const send = page.getByRole("dialog", { name: new RegExp(`Send quotation ${q.ref}`) });
   await expect(send).toBeVisible();
   await send.getByRole("button", { name: "Approve & send" }).click();
+  const confirm = page.getByRole("dialog", { name: "First message to this contact" });
+  const queued = page.waitForResponse((r) => r.url().endsWith("/messages") && r.request().method() === "POST" && r.ok());
+  await confirm.getByRole("button", { name: "Send anyway" }).click();
   await expectToast(page, new RegExp(`Sending ${q.ref} to`));
   await expect(page.getByText("Sent", { exact: true }).first()).toBeVisible();
 
   const sent = await sales().get("/orders/quotations/{quotation_id}", { path: { quotation_id: q.id } });
   expect(sent.status).toBe("sent");
+  expect(sent.document?.status).toBe("issued");
+  expect(sent.document?.doc_number).toBe(q.ref);
+  const message = await (await queued).json();
+  expect(message.attachments).toMatchObject([{ document_id: sent.document?.document_id }]);
+  expect(message.contacts.length).toBeGreaterThan(0);
   // Nothing waits for the owner: the send is the approval, decided by the person who sent it.
   const me = await sales().get("/me");
   const approvals = await owner().get("/approvals", { query: { status: "all", limit: 200 } });
@@ -138,6 +141,7 @@ test.fixme("ac2 sending records the sender's own approval and the quotation is s
   expect(mine[0].status).toBe("approved");
   expect(mine[0].decided_by).toBe(me.user_id);
   expect(mine[0].outbox_item_id).toBeTruthy();
+  expect(mine[0].outbox_item_id).toBe(message.outbox_item_id);
   const pending = await owner().get("/approvals", { query: { status: "pending", limit: 200 } });
   expect(pending.items.some((a) => a.subject_id === q.id)).toBe(false);
 });

@@ -299,13 +299,13 @@ describe("quotations http adapter", () => {
     vi.unstubAllGlobals();
   });
 
-  it("sends: transition with If-Match, then POST /messages with the document attached", async () => {
+  it("queues the issued attachment before transitioning with If-Match", async () => {
     const calls: { url: string; init: RequestInit }[] = [];
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string, init: RequestInit) => {
         calls.push({ url, init });
-        const body = url.includes("/messages") ? { id: "m1", status: "scheduled" } : { id: "q1", customer_id: "c1", document: { document_id: "d1" } };
+        const body = url.includes("/messages") ? { id: "m1", status: "scheduled" } : { id: "q1", version: 4, customer_id: "c1", document: { document_id: "d1", status: "issued" } };
         return new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
       }),
     );
@@ -321,6 +321,21 @@ describe("quotations http adapter", () => {
     expect(res.message).toMatchObject({ id: "m1" });
   });
 
+  it("never queues a quotation without a successfully issued PDF", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      calls.push(url);
+      if (url.endsWith("/finalize")) return Response.json({ title: "Blocked", status: 409 }, { status: 409 });
+      if (url.endsWith("/generate")) return Response.json({ document_id: "pdf", status: "proposed" });
+      return Response.json({ id: "q1", version: 4, customer_id: "c1", document: null });
+    }));
+    const message = { channel: "email" as const, contact_ids: ["k1"] };
+    await expect(quotationsApi.send("q1", 3, message)).rejects.toMatchObject({ status: 412 });
+    expect(calls).toHaveLength(1);
+    await expect(quotationsApi.send("q1", 4, message)).rejects.toMatchObject({ status: 409 });
+    expect(calls.map((url) => url.split("/").pop())).toEqual(["q1", "q1", "generate", "finalize"]);
+  });
+
   it("http: a refused message (409 first_contact_unconfirmed) never marks the quotation sent", async () => {
     const calls: string[] = [];
     vi.stubGlobal(
@@ -329,7 +344,7 @@ describe("quotations http adapter", () => {
         calls.push(url);
         return url.includes("/messages")
           ? new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "First message", details: { code: "first_contact_unconfirmed" } }), { status: 409, headers: { "Content-Type": "application/problem+json" } })
-          : new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+          : new Response(JSON.stringify({ id: "q1", version: 4, customer_id: "c1", document: { document_id: "d1", status: "issued" } }), { status: 200, headers: { "Content-Type": "application/json" } });
       }),
     );
     const err = await quotationsApi.send("q1", 4, { channel: "email", contact_ids: ["k1"] }).catch((e: unknown) => e);
@@ -345,7 +360,7 @@ describe("quotations http adapter", () => {
         if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
         if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
         if (url.includes("/undo")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Too late" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
-        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ id: "q1", version: 4, customer_id: "c1", document: { document_id: "d1", status: "issued" } }), { status: 200, headers: { "Content-Type": "application/json" } });
       }),
     );
     const calledBack = vi.fn();
@@ -364,7 +379,7 @@ describe("quotations http adapter", () => {
         if (url.includes("/messages")) return new Response(JSON.stringify({ id: "m1", outbox_item_id: "o1" }), { status: 200, headers: { "Content-Type": "application/json" } });
         if (url.includes("/transitions")) return new Response(JSON.stringify({ title: "Conflict", status: 409, detail: "Finish the pricing" }), { status: 409, headers: { "Content-Type": "application/problem+json" } });
         if (url.includes("/undo")) return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
-        return new Response(JSON.stringify({ id: "q1", customer_id: "c1", document: null }), { status: 200, headers: { "Content-Type": "application/json" } });
+        return new Response(JSON.stringify({ id: "q1", version: 4, customer_id: "c1", document: { document_id: "d1", status: "issued" } }), { status: 200, headers: { "Content-Type": "application/json" } });
       }),
     );
     const calledBack = vi.fn();

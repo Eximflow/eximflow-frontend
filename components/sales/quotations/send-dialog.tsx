@@ -43,7 +43,7 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       const r = await send.mutateAsync({
         id: q.id,
         version: q.version,
-        message: noMessage ? null : { channel, contact_ids: recipients, subject: channel === "email" ? subject : null, body, document_ids: q.document ? [q.document.document_id] : undefined, confirm_first_contact: confirm },
+        message: noMessage ? null : { channel, contact_ids: recipients, subject: channel === "email" ? subject : null, body, confirm_first_contact: confirm },
       });
       onClose();
       onSent?.();
