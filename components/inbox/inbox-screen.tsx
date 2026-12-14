@@ -339,7 +339,7 @@ function FilterTabs({ value, counts, onChange }: { value: InboxFilter; counts: P
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(f)}
             className={cn(
-              "relative flex h-9 min-w-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap text-[13px] transition-colors max-md:h-11 pointer-coarse:h-11",
+              "relative flex h-9 min-w-8 touch:min-w-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap text-[13px] transition-colors max-md:h-11 pointer-coarse:h-11",
               on ? "font-medium text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-ink-4 hover:text-ink",
             )}
           >

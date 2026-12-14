@@ -183,7 +183,8 @@ export function Segmented<K extends string>({
             className={cn(
               "press inline-flex items-center gap-1.5 rounded-md font-medium transition-colors disabled:opacity-40",
               touchTarget,
-              size === "sm" ? "h-6 px-2 text-[12px] pointer-coarse:h-8" : "h-7 px-2.5 text-[12.5px] pointer-coarse:h-8",
+              size === "sm" ? "h-6 px-2 text-[12px]" : "h-7 px-2.5 text-[12.5px]",
+              "touch:min-h-11 touch:min-w-11 touch:justify-center",
               on ? "bg-panel text-ink shadow-tab" : "text-ink-3 hover:text-ink",
             )}
           >
