@@ -8,18 +8,22 @@ import { Button, Checkbox, CountryPicker, DateInput, Dialog, DialogBody, NumberI
 import { dec } from "@/lib/api/sales/decimal";
 import type { Fulfilment, SalesOrder, TransportMode } from "@/lib/api/sales";
 import { defaultPicks, shipmentReadiness, useCombinableOrders, useCreateShipmentFromOrder, validatePicks, type ShipmentPick } from "@/lib/api/sales-orders";
+import { ErrorPanel } from "@/components/patterns/states/states";
 import { ProblemList, qty, useSalesT, useSalesTx } from "../shared";
 
 const MODES: TransportMode[] = ["sea", "air", "road", "rail"];
 
-export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolean; onClose: () => void; so: SalesOrder; fulfilment: Fulfilment | undefined }) {
+export function ShipmentDialog({ open, onClose, so, fulfilment, loadError, retry }: { open: boolean; onClose: () => void; so: SalesOrder; fulfilment: Fulfilment | undefined; loadError?: unknown; retry?: () => void }) {
   const t = useSalesT();
   const tx = useSalesTx();
   const router = useRouter();
   const toast = useToast();
   const errorText = useErrorText();
   const create = useCreateShipmentFromOrder(so.id);
-  const [picks, setPicks] = useState<ShipmentPick[]>(() => (fulfilment ? defaultPicks(so, fulfilment) : []));
+  // Fulfilment can arrive after this dialog opens. Follow it until the user
+  // edits a quantity, including intentionally clearing the last selection.
+  const [edited, setPicks] = useState<ShipmentPick[] | null>(null);
+  const picks = edited ?? (fulfilment ? defaultPicks(so, fulfilment) : []);
   const [mode, setMode] = useState<TransportMode>("sea");
   const [pol, setPol] = useState("");
   const [pod, setPod] = useState("");
@@ -36,7 +40,7 @@ export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolea
 
   const setQty = (orderId: string, lineId: string, quantity: string) =>
     setPicks((ps) => {
-      const rest = ps.filter((p) => !(p.sales_order_id === orderId && p.line_id === lineId));
+      const rest = (ps ?? picks).filter((p) => !(p.sales_order_id === orderId && p.line_id === lineId));
       return quantity ? [...rest, { sales_order_id: orderId, line_id: lineId, quantity }] : rest;
     });
 
@@ -44,7 +48,7 @@ export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolea
     const o = other.orders.find((x) => x.id === orderId);
     setCombined((c) => (on ? [...c, orderId] : c.filter((x) => x !== orderId)));
     setPicks((ps) => {
-      const rest = ps.filter((p) => p.sales_order_id !== orderId);
+      const rest = (ps ?? picks).filter((p) => p.sales_order_id !== orderId);
       return on && o ? [...rest, ...defaultPicks(o.so, o.fulfilment)] : rest;
     });
   };
@@ -90,7 +94,7 @@ export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolea
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={() => void submit()} loading={create.isPending} disabled={!readiness.ready || !picks.length}>
+          <Button variant="primary" onClick={() => void submit()} loading={create.isPending} disabled={!fulfilment || !readiness.ready || !picks.length}>
             {t("actions.createShipment")}
           </Button>
         </>
@@ -98,12 +102,14 @@ export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolea
     >
       <DialogBody className="flex flex-col gap-4">
         {!readiness.ready && <ProblemList tone="block" problems={readiness.problems} />}
-        {lines.length === 0 ? (
+        {!fulfilment ? (
+          loadError ? <ErrorPanel error={loadError} onRetry={retry} /> : <Skeleton className="h-11 w-full" />
+        ) : lines.length === 0 ? (
           <p className="m-0 text-[13px] text-ink-3">{t("order.nothingToShip")}</p>
         ) : (
           <PickList orderId={so.id} lines={lines} pickFor={pickFor} setQty={setQty} errors={errors} />
         )}
-        {readiness.ready && (other.loading || other.orders.length > 0) && (
+        {fulfilment && readiness.ready && (other.loading || other.orders.length > 0) && (
           <fieldset className="m-0 flex min-w-0 flex-col gap-3 rounded-control border border-hairline p-3">
             <legend className="px-1 text-[12.5px] font-medium text-ink-2">{t("order.combineTitle", { buyer: so.customer_name ?? "" })}</legend>
             <p className="m-0 text-[12.5px] text-ink-4">{t("order.combineHint")}</p>

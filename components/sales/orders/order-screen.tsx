@@ -396,7 +396,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
           {dialog === "po" && <AttachPoDialog open onClose={() => setDialog(null)} so={so} />}
           {dialog === "amend" && <AmendDialog open onClose={() => setDialog(null)} so={so} fulfilment={f} />}
           {dialog === "cancelLines" && <CancelLinesDialog open onClose={() => { setDialog(null); setCancelLine(undefined); }} so={so} fulfilment={f} lineId={cancelLine} />}
-          {dialog === "shipment" && <ShipmentDialog open onClose={() => setDialog(null)} so={so} fulfilment={f} />}
+          {dialog === "shipment" && <ShipmentDialog key={so.id} open onClose={() => setDialog(null)} so={so} fulfilment={f} loadError={fulfilment.error} retry={() => void fulfilment.refetch()} />}
           {dialog === "pos" && <PurchaseOrdersDialog open onClose={() => setDialog(null)} so={so} />}
           <ReasonDialog open={dialog === "cancel"} onClose={() => setDialog(null)} request={{ title: t("cancelOrder.title", { ref: so.ref }), confirmLabel: t("actions.cancelOrder"), tone: "danger" }} onConfirm={(reason) => runTransition("cancelled", reason)} />
           <Dialog
