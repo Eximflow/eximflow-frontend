@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { ErrorPanel } from "@/components/patterns/states/states";
 import { Button, Skeleton } from "@/components/ui";
-import { useInvoice } from "@/lib/api/invoices";
-import { useMe } from "@/lib/api/me";
+import { useInvoice } from "@/lib/api/invoices/hooks";
+import { useMe } from "@/lib/api/me/use-me";
 import { formatDate, formatMoney } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 

@@ -58,6 +58,7 @@ async function expectPdf(documentId: string) {
   const bytes = Buffer.from(await res.arrayBuffer());
   expect(bytes.length).toBeGreaterThan(0);
   expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+  return bytes;
 }
 
 /** Clicks Download in the viewer and returns the file the browser saved (the app opens the signed link in a new tab). */
@@ -86,6 +87,8 @@ test("AC1 · the invoice, packing list, bill of exchange and covering letter gen
   for (const { type, name } of GENERATED) {
     await test.step(`${name} (${type})`, async () => {
       const before = await generatedOf(shipment.id, type);
+      const current = before.find((g) => g.status !== "superseded");
+      const previousBytes = current && await expectPdf(current.document_id);
       const nextVersion = (before[0]?.document_version ?? 0) + 1;
 
       await open(page, `/documents?generate=1&type=${type}&record=${shipment.id}`);
@@ -97,13 +100,21 @@ test("AC1 · the invoice, packing list, bill of exchange and covering letter gen
 
       const made = await latestOf(shipment.id, type);
       expect(made, `${type} generated`).toBeDefined();
-      expect(made!.document_version).toBe(nextVersion);
+      if (current && current.document_id === made!.document_id) {
+        // An unchanged draft is idempotent. A new document must advance exactly one version.
+        expect(made!.document_version).toBe(current.document_version);
+        expect((await expectPdf(made!.document_id)).equals(previousBytes!)).toBe(true);
+        expect((await generatedOf(shipment.id, type)).map((g) => g.document_id)).toEqual(before.map((g) => g.document_id));
+      } else {
+        expect(made!.document_version).toBe(nextVersion);
+      }
       expect(made!.shipment_id).toBe(shipment.id);
       expect(page.url()).toContain(`/documents/${made!.document_id}/edit`);
       expect(made!.mime_type).toBe("application/pdf");
-      await expectPdf(made!.document_id);
+      const stored = await expectPdf(made!.document_id);
 
       const bytes = await downloadFromViewer(page, made!.document_id);
+      expect(bytes.equals(stored), "download matches the stored version").toBe(true);
       expect(bytes.length, `${name} downloaded from the viewer`).toBeGreaterThan(0);
       expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
     });
@@ -201,7 +212,12 @@ test.describe("AC3 · a received BL draft", () => {
 
   test("uploading it stores it on the shipment; typing its fields and approving it marks it approved", async ({ page }) => {
     const shipment = await shipmentByRef(SHIPMENT_REF);
-    const fixture = readFileSync(path.join(__dirname, "fixtures", "bl-draft.pdf"));
+    // A repeated byte-identical upload is intentionally deduplicated. Give each run a distinct PDF
+    // comment after the xref table, preserving every object offset and the original visible content.
+    const source = readFileSync(path.join(__dirname, "fixtures", "bl-draft.pdf"));
+    const at = source.lastIndexOf("startxref");
+    expect(at).toBeGreaterThan(0);
+    const fixture = Buffer.concat([source.subarray(0, at), Buffer.from(`% QA ${Date.now()}\n`), source.subarray(at)]);
     const before = await owner.get("/documents", { query: { shipment_id: shipment.id, document_type_code: "BL_DRAFT" } });
 
     await open(page, `/documents?upload=1&shipment=${shipment.id}`);
@@ -254,6 +270,7 @@ test.describe("AC3 · a received BL draft", () => {
     await expectToast(page, /^Approved Bill of Lading — draft/);
     const approved = await owner.get("/documents/{document_id}", { path: { document_id: doc.id } });
     expect(approved.status).toBe("approved");
+    await checkActivity(page, shipment.id);
   });
 });
 
@@ -279,23 +296,13 @@ test("AC4 · the consistency view lists the mismatches the seed creates for EXP-
   await expect(page.getByRole("region", { name: `${hs.label} across the documents` })).toBeVisible();
 });
 
-// BUG FE #328 (app, not the test): the consistency screen sends the route key as the path id. A reference route
-// (/shipments/EXP-0409/consistency) calls GET /shipments/EXP-0409/consistency, which the backend refuses with 422
-// ("This didn't load"; gate run 48445344922, backend.log). Screen: app/(focus)/shipments/[id]/consistency +
-// components/documents/consistency-screen.tsx. Links from other screens use the id, so AC4 above opens it by id.
-test.fixme("AC4b · the consistency view opens from a shipment reference route", async ({ page }) => {
+test("AC4b · the consistency view opens from a shipment reference route", async ({ page }) => {
   await open(page, `/shipments/${MISMATCH_REF}/consistency`);
   await expect(page.getByRole("heading", { level: 1, name: `Compare documents · ${MISMATCH_REF}` })).toBeVisible({ timeout: 60_000 });
 });
 
-// BUG backend #782 (GET /shipments/{id}/timeline): generating, finalising, revising, uploading and approving documents on
-// EXP-0406 leaves the shipment's timeline empty ("shipment timeline entries since the run started: []", gate run
-// 48449271098). Document events are written with subject_type "document" (compose_service, document_editor_service),
-// and ShipmentService.timeline reads only events whose subject is the shipment, so the History > Activity tab never
-// shows them. Lives in: backend app/services/shipment_service.py timeline(); screen components/shipments/tabs/history-tab.tsx.
-test.fixme("AC5 · the document actions appear in the shipment's history", async ({ page }) => {
-  const shipment = await shipmentByRef(SHIPMENT_REF);
-  const timeline = await owner.get("/shipments/{shipment_id}/timeline", { path: { shipment_id: shipment.id } });
+async function checkActivity(page: Page, shipmentId: string) {
+  const timeline = await owner.get("/shipments/{shipment_id}/timeline", { path: { shipment_id: shipmentId } });
   const recent = timeline.items.filter((i) => new Date(i.at) >= STARTED_AT);
   const summary = JSON.stringify(recent.map((i) => `${i.type}: ${i.label}`));
   const documentLines = recent.filter((i) => /document/i.test(`${i.type} ${i.label}`));
@@ -305,4 +312,11 @@ test.fixme("AC5 · the document actions appear in the shipment's history", async
   await expect(page.getByRole("heading", { name: "History" }).first()).toBeVisible({ timeout: 60_000 });
   await page.getByRole("tab", { name: "Activity" }).click();
   await expect(page.getByText(documentLines[0]!.label).first()).toBeVisible();
+  await expect(page.getByText("Document uploaded", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Document approved", { exact: true }).first()).toBeVisible();
+}
+
+test("AC5 · the document actions appear in the shipment's history", async ({ page }) => {
+  const shipment = await shipmentByRef(SHIPMENT_REF);
+  await checkActivity(page, shipment.id);
 });

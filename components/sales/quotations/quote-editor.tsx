@@ -150,8 +150,13 @@ export function QuoteEditor({
       try {
         const r = await quotationsApi.lookupPrice({ product: productId, buyer: q.customer_id, qty: parseNumberCell(qty) ?? undefined, unit: unit || undefined, currency: terms.currency, incoterm: terms.incoterm ?? undefined });
         if (!r.found || !r.match) return;
+        // A late suggestion must neither overwrite an edit nor dirty a saved quote.
+        const current = stateRef.current;
+        const target = current.rows.find((row) => row.id === rowId);
+        if (!target || target.product_id !== productId || target.unit_price.trim() || target.quantity !== qty || target.unit !== unit) return;
+        if (current.terms.currency !== terms.currency || current.terms.incoterm !== terms.incoterm) return;
         setDirty(true);
-        setState((st) => ({ ...st, rows: st.rows.map((row) => (row.id === rowId && !row.unit_price.trim() ? ({ ...row, unit_price: r.match!.unit_price, price_source: "price_list", price_source_ref: r.match!.source_ref } as QRow) : row)) }));
+        setState((st) => ({ ...st, rows: st.rows.map((row) => (row === target ? ({ ...row, unit_price: r.match!.unit_price, price_source: "price_list", price_source_ref: r.match!.source_ref } as QRow) : row)) }));
         toast(t("quotation.priceFound", { ref: r.match.price_list_ref }), { tone: "info" });
       } catch {
         /* no price: the person types it */
@@ -174,7 +179,7 @@ export function QuoteEditor({
             (await searchProducts(text)).map<PickerOption>((p) => ({ value: p.id, label: `${p.sku} · ${p.name}`, hint: [p.hs_code ? `HS ${p.hs_code}` : null, p.unit].filter(Boolean).join(" · "), data: p })),
           onPick: (row, o) => {
             const p = o.data as { id: string; name: string; unit: string; packing: string | null; hs_code: string | null };
-            void lookupPrice(row.id, p.id, row.quantity, row.unit || p.unit);
+            if (!row.unit_price.trim()) void lookupPrice(row.id, p.id, row.quantity, row.unit || p.unit);
             return { product_id: p.id, description: row.description || p.name, unit: row.unit || p.unit, packing: row.packing || p.packing || "", hs_code: p.hs_code ?? undefined } as Partial<QRow>;
           },
           resolve: (text) => {
@@ -204,11 +209,10 @@ export function QuoteEditor({
           }
         },
       },
+      // Keep the price columns in view beside the rail.
+      { key: "packing", header: t("fields.packing"), type: "text", width: 110, aliases: ["packing", "pack"] },
+      ...(costsVisible ? [{ key: "unit_cost", header: t("quotation.unitCostIn", { currency }), type: "decimal", scale: 4, width: 108, aliases: ["cost", "unit cost"], validate: (_v, row) => validateRow(row).unit_cost ?? null } satisfies PGridColumn<QRow>] : []),
     ];
-    // Packing (and cost) come after the line total, so the numbers that make the price stay in view beside the rail.
-    cols.push({ key: "packing", header: t("fields.packing"), type: "text", width: 110, aliases: ["packing", "pack"] });
-    if (costsVisible)
-      cols.push({ key: "unit_cost", header: t("quotation.unitCostIn", { currency }), type: "decimal", scale: 4, width: 108, aliases: ["cost", "unit cost"], validate: (_v, row) => validateRow(row).unit_cost ?? null });
     return cols;
   }, [t, currency, digits, costsVisible, lookupPrice]);
 

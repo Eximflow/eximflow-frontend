@@ -90,6 +90,7 @@ describe("template candidates", () => {
     await uploadInChunks(OPEN_BATCH_ID, [f("INV-2025-119.pdf"), f("PL-2025-119.pdf")]);
     for (let poll = 0; poll < 3; poll++) await callOp("list_onboarding_files", { path: { onboarding_import_id: OPEN_BATCH_ID } });
     const res = await callOp("list_template_candidates", { path: { onboarding_import_id: OPEN_BATCH_ID } });
+    expect(res.items.map((c) => c.filename)).toEqual(["INV-2025-118.pdf", "PL-2025-119.pdf"]);
     expect(res.items.map((c) => [c.doc_type, c.files])).toEqual([
       ["commercial_invoice", 2],
       ["packing_list", 2],

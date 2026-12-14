@@ -33,6 +33,13 @@ export function documentEtag(doc: { row_version?: number | null }): string {
   return etagFor(doc.row_version ?? 1);
 }
 
+type DocumentSource = Pick<DocumentRead, "source"> & Partial<Pick<DocumentRead, "document_type_code">>;
+
+/** Merged sets are generated files without a compose record or editable master data. */
+export function hasGeneratedData(doc: DocumentSource) {
+  return doc.source === "generated" && doc.document_type_code !== "DOCUMENT_SET";
+}
+
 type DocState = Pick<DocumentRead, "archived_at" | "locked_at" | "is_current">;
 type PermissionList = readonly Permission[] | null | undefined;
 const has = (perms: PermissionList, p: Permission) => !perms || perms.includes(p);
@@ -93,11 +100,11 @@ export function canFinalize(
 }
 
 /** DOC-07 revise: only the current, finalised version of a generated document. */
-export function canRevise(doc: DocState & Pick<DocumentRead, "source">, perms?: PermissionList): Guard {
+export function canRevise(doc: DocState & DocumentSource, perms?: PermissionList): Guard {
   if (!has(perms, "documents:write")) return no("permission");
   if (doc.archived_at) return no("archived");
   if (!doc.is_current) return no("not_current");
-  if (doc.source !== "generated") return no("not_generated");
+  if (!hasGeneratedData(doc)) return no("not_generated");
   if (!doc.locked_at) return no("not_finalized");
   return OK;
 }
@@ -107,9 +114,9 @@ export function validateRevisionReason(reason: string | null | undefined): Guard
 }
 
 /** DOC-04 data editor writes: a current, unlocked generated document. */
-export function canEditData(doc: DocState & Pick<DocumentRead, "source">, perms?: PermissionList): Guard {
+export function canEditData(doc: DocState & DocumentSource, perms?: PermissionList): Guard {
   if (!has(perms, "documents:write")) return no("permission");
-  if (doc.source !== "generated") return no("not_generated");
+  if (!hasGeneratedData(doc)) return no("not_generated");
   const w = writable(doc);
   if (!w.ok) return w;
   if (!doc.is_current) return no("not_current");

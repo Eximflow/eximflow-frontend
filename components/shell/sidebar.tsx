@@ -27,7 +27,7 @@ export function resolvedCollapsed(pref: boolean | null): boolean {
   return typeof window !== "undefined" && window.innerWidth < 1280;
 }
 
-export function Badge({ n, urgent, compact }: { n: number; urgent?: boolean; compact?: boolean }) {
+export function Badge({ n, urgent, compact, labelled }: { n: number; urgent?: boolean; compact?: boolean; labelled?: boolean }) {
   const t = useT("shell");
   if (n <= 0) return null;
   const text = n > 99 ? "99+" : String(n);
@@ -45,7 +45,7 @@ export function Badge({ n, urgent, compact }: { n: number; urgent?: boolean; com
       )}
     >
       <span aria-hidden="true">{text}</span>
-      <span className="sr-only">{t("nav.waiting", { count: n })}</span>
+      {!labelled && <span className="sr-only">{t("nav.waiting", { count: n })}</span>}
     </span>
   );
 }
@@ -69,10 +69,10 @@ function Item({ item, active, count }: { item: NavItem; active: boolean; count?:
           </span>
         )}
       </span>
-      <span className={cn("truncate", HIDE_C)}>{label}</span>
+      <span className={cn("truncate", HIDE_C)}>{label} </span>
       {count !== undefined && (
         <span className={cn("ms-auto", HIDE_C)}>
-          <Badge n={count} urgent={item.urgent} />
+          <Badge n={count} urgent={item.urgent} labelled />
         </span>
       )}
     </>

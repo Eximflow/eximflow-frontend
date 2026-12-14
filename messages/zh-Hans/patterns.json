@@ -678,7 +678,7 @@
     "fixBody": "可直接在此编辑单元格；修改时每行都会重新检查。未修正的行将被跳过。",
     "validCount": "{count} 行可导入",
     "invalidCount": "{count} 行有问题",
-    "duplicateCount": "重复行 ({count})",
+    "duplicateCount": "{count, plural, one {重复行：#} other {重复行：#}}",
     "confirmTitle": "创建{noun}",
     "skippedTitle": "{count, plural, other {将跳过 # 行}}",
     "invalidSkipped": "{count, plural, other {# 行有问题}}",

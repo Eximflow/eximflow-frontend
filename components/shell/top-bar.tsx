@@ -45,7 +45,7 @@ export function ApprovalsCounter() {
       <span className={cn("flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-[11.5px] font-semibold tabular-nums", n > 0 ? "bg-ai text-white" : "bg-subtle text-ink-4 ring-1 ring-inset ring-line")}>
         {n > 0 ? n : <ShellIcon name="check" size={12} />}
       </span>
-      <span className="max-wide:hidden">{t("topbar.waitingLabel")}</span>
+      <span className="max-wide:hidden"> {t("topbar.waitingLabel")}</span>
     </Link>
   );
 }

@@ -15,6 +15,7 @@ import { cn } from "@/lib/cn";
 import { DayCount, UsageBar, useToday } from "@/components/customs/shared";
 import { downloadCsv } from "@/components/customs/csv";
 import { LC_TONE } from "./labels";
+import { formatDecimal } from "@/lib/format";
 import { NewLcDialog } from "./new-lc-dialog";
 import { ApplyImportLcDialog } from "./apply-import-lc-dialog";
 
@@ -187,9 +188,9 @@ function RegisterBody({ role, switcher }: { role: LCRole; switcher: React.ReactN
             <span className="flex w-full flex-col gap-1">
               <span className="flex items-baseline justify-between gap-2">
                 <MoneyText value={r.utilised} className="text-[12.5px]" />
-                <span className="mono shrink-0 text-[11.5px] text-ink-4">{r.utilisedPct}%</span>
+                <span className="mono shrink-0 text-[11.5px] text-ink-4">{formatDecimal(r.utilisedPct ?? "0", 2)}%</span>
               </span>
-              <UsageBar kind="progress" pct={Number(r.utilisedPct ?? 0)} label={t("utilisation.utilised", { pct: r.utilisedPct ?? "0" })} />
+              <UsageBar kind="progress" pct={Number(r.utilisedPct ?? 0)} label={t("utilisation.utilised", { pct: formatDecimal(r.utilisedPct ?? "0", 2) })} />
             </span>
           ) : (
             <NotStated />

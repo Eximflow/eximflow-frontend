@@ -158,6 +158,11 @@ function seedBills(): SupplierBillDetail[] {
 let store: MockStore<SupplierBillDetail> | null = null;
 const bills = () => (store ??= createMockStore<SupplierBillDetail>(seedBills, { idPrefix: "vb", label: "Vendor bill" }));
 
+/** The cost register and job-work orders share the same service-bill identities. */
+export function mockServiceBills(): SupplierBillDetail[] {
+  return bills().all().filter((b) => b.kind === "service");
+}
+
 export function resetSupplierBillMock(): void {
   store = null;
   seq = 0;

@@ -346,7 +346,11 @@ export function DeclarationsRegister() {
             setCreating(null);
             if (newFor) router.replace("/customs");
           }}
-          onSaved={(d) => router.push(`/customs/${d.id}`)}
+          onSaved={(d) => {
+            setCreating(null);
+            if (newFor) router.replace(`/customs/${d.id}`);
+            else router.push(`/customs/${d.id}`);
+          }}
         />
       )}
     </>

@@ -6,7 +6,7 @@
  * (same ids the customs/LC/bank mocks validate against); in http mode from the owning module's endpoints.
  * Screens only read these; they never write them.
  */
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { getApiMode } from "@/lib/api/core/config";
 import { portTimeZone } from "@/lib/api/shipments/logic/zones";
 import { getLocaleContext } from "@/lib/locale-context";
@@ -177,8 +177,16 @@ export function useShipmentSearch(q: string, direction?: TradeDirection | null, 
   return useQuery({ queryKey: [...LOOKUP, "shipments", q, direction ?? null], queryFn: () => searchShipments(q, direction), staleTime: 60_000, enabled });
 }
 
+function shipmentInfoOptions(id: string | null | undefined) {
+  return { queryKey: [...LOOKUP, "shipment", id], queryFn: () => getShipment(id as string), enabled: !!id, staleTime: 60_000 };
+}
+
 export function useShipmentInfo(id: string | null | undefined) {
-  return useQuery({ queryKey: [...LOOKUP, "shipment", id], queryFn: () => getShipment(id as string), enabled: !!id, staleTime: 60_000 });
+  return useQuery(shipmentInfoOptions(id));
+}
+
+export function useLinkedShipments(ids: readonly string[]) {
+  return useQueries({ queries: [...new Set(ids)].map(shipmentInfoOptions) });
 }
 
 export function usePartySearch(role: DirectoryRole, q: string, enabled = true) {

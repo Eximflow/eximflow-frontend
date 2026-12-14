@@ -678,7 +678,7 @@
     "fixBody": "여기에서 셀을 바로 수정하세요. 수정할 때마다 각 행을 다시 검사합니다. 수정하지 않은 행은 건너뜁니다.",
     "validCount": "{count}건 준비됨",
     "invalidCount": "{count}건 문제 있음",
-    "duplicateCount": "중복 행 ({count})",
+    "duplicateCount": "{count, plural, one {중복 행 #개} other {중복 행 #개}}",
     "confirmTitle": "{noun} 생성",
     "skippedTitle": "{count, plural, other {행 #개를 건너뜁니다}}",
     "invalidSkipped": "{count, plural, other {문제가 있는 행 #개}}",

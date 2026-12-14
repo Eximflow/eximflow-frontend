@@ -106,7 +106,7 @@ async function httpFacts(idOrRef: string, signal?: AbortSignal): Promise<Shipmen
     portFacts(d.pod, signal),
     partyFacts(d.consignee_id, false, signal),
     partyFacts(d.notify_party_id, false, signal),
-    partyFacts(d.forwarder_id, true, signal),
+    partyFacts(d.forwarder_id ?? d.current_booking?.forwarder_id, true, signal),
     lcFacts(d.lc_id, signal),
   ]);
   const shipper = (await partyFacts(d.shipper_id, false, signal)) ?? { id: "", name: "", country: d.origin_country ?? "", address: "", contacts: [] };

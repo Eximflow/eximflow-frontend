@@ -25,7 +25,8 @@ export function useCutoffs(facts: ShipmentFacts | undefined) {
   const id = facts?.id ?? "";
   const bookings = useBookings(id, { enabled: !!facts });
   const containers = useContainers(id, { enabled: !!facts });
-  const si = useShippingInstructions(id, { enabled: !!facts });
+  // The SI snapshot requires cargo. Booking and containers can be opened before any lines exist.
+  const si = useShippingInstructions(id, { enabled: !!facts?.lines.length });
   const dgOn = !!facts && shipmentHasDg(facts);
   const dg = useDgDeclaration(id, { enabled: dgOn });
   const now = useNow(30_000);

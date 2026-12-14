@@ -17,7 +17,7 @@ import { CommentsPanel, HistoryList, MoneyText, RecordPage, StatusText, type Rec
 import { firstLine, isEnded, lcCountdowns, useLcAmendments, useLcScrutiny, useLcUtilisation, useLetterOfCredit, useSubmitLcApplication, useTransitionLetterOfCredit, useUpdateLetterOfCredit, type LCStatus, type LetterOfCredit } from "@/lib/api/lc";
 import { useShipmentInfo } from "@/lib/api/customs/lookup";
 import { DayCount, PaddedDialog, errorCode, useToday } from "@/components/customs/shared";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDecimal } from "@/lib/format";
 import { LC_TONE } from "./labels";
 import { TermsTab, useLcWrite } from "./terms-tab";
 import { DocumentsTab } from "./documents-tab";
@@ -141,7 +141,7 @@ export function LcRecord({ id }: { id: string }) {
                 facts: [
                   { label: t("register.columns.amount"), value: <MoneyText value={{ amount: lc.amount, currency: lc.currency }} /> },
                   { label: t("register.columns.balance"), value: <MoneyText value={util.data ? { amount: util.data.balance, currency: lc.currency } : lc.balance ? { amount: lc.balance, currency: lc.currency } : null} /> },
-                  { label: t("register.columns.utilised"), value: <span className="mono">{util.data?.utilised_pct ?? "0"}%</span> },
+                  { label: t("register.columns.utilised"), value: <span className="mono">{formatDecimal(util.data?.utilised_pct ?? "0", 2)}%</span> },
                   ...countdowns.map((c) => ({
                     label: t(`countdown.${c.key}`),
                     value: (
@@ -207,7 +207,7 @@ export function LcRecord({ id }: { id: string }) {
         rail={
           lc
             ? {
-                deadlines: countdowns.map((c) => ({ id: c.key, label: t(`countdown.${c.key}`), at: `${c.on}T23:59:00Z`, done: false, place: c.key === "expiry" ? (lc.expiry_place ?? undefined) : undefined })),
+                deadlines: countdowns.map((c) => ({ id: c.key, label: t(`countdown.${c.key}`), at: c.on, done: false, place: c.key === "expiry" ? (lc.expiry_place ?? undefined) : undefined })),
                 related: (lc.links ?? []).map((l) => ({ id: l.id ?? l.subject_id, ref: l.ref ?? "", label: l.subject_type === "shipment" ? t("links.shipment") : t("links.salesOrder"), type: l.subject_type, href: l.subject_type === "shipment" ? `/shipments/${l.ref}` : `/sales/orders/${l.subject_id}` })),
                 comments: <CommentsPanel subject={{ type: "letter_of_credit", id }} compact readOnly={ro} />,
               }

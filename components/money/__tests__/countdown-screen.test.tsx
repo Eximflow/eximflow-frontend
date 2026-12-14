@@ -109,6 +109,16 @@ describe("ac1 list", () => {
     expect(screen.getByText(/^As of /)).toBeTruthy();
   });
 
+  it("combines rapid band changes before the router commits the previous URL", async () => {
+    renderWithProviders(<CountdownScreen />);
+    await screen.findAllByText("4410275");
+    replace.mockImplementationOnce(() => {});
+    await userEvent.click(chip("Overdue"));
+    await userEvent.click(chip("Due soon"));
+    expect(replace).toHaveBeenLastCalledWith("/payments/realisation/countdown?band=overdue&band=due_soon", { scroll: false });
+    await waitFor(() => expect(billNumbers()).toEqual(["4410275", "4410390", "4410560"]));
+  });
+
   it("band chips filter through the URL", async () => {
     const spy = vi.spyOn(proceedsMock, "exportProceeds");
     renderWithProviders(<CountdownScreen />);

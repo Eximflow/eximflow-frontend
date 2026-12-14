@@ -326,7 +326,7 @@
       "save": "Save set",
       "create": "Create set",
       "new": "New set",
-      "totals": "{documents, plural, one {# document} other {# documents}} · {originals} originals · {copies} copies · Source documents — {pages, plural, one {# page} other {# pages}}",
+      "totals": "{documents, plural, one {# document} other {# documents}} · {originals, plural, one {# original} other {# originals}} · {copies, plural, one {# copy} other {# copies}} · Source documents — {pages, plural, one {# page} other {# pages}}",
       "mergedAt": "Merged {when}",
       "archive": "Archive",
       "merge": "Merge into one PDF",

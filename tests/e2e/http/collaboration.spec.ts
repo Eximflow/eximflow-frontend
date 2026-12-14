@@ -19,8 +19,7 @@ import { aiOff, api, expect, expectToast, signIn, uniq, type E2eApi } from "./su
  * each test drafts its own payment reminder (`POST /invoices/{id}/reminders`, which lands in Approvals like every
  * message) and decides that.
  *
- * Reruns: a second run against a backend that already ran this file uses up the invoices that can still take a reminder
- * (ac1 uses 3, ac6 one) and the needs-linking thread ac5 links, so CI reseeds the backend for every gate.
+ * The needs-linking thread in ac5 requires a fresh seed. Reminder approvals arrange their own buyer and invoices.
  */
 
 const owner = api("meridian", "owner");
@@ -72,17 +71,41 @@ const approvalOf = (id: string) => read<ApprovalRow>(owner, `/approvals/${id}`);
 
 /** Pending approvals ahead of the queue: drafts `count` payment reminders for open invoices and returns them. */
 async function freshApprovals(count: number): Promise<ApprovalRow[]> {
-  const due = await read<{ items: { can_draft: boolean; invoice: { id: string } }[] }>(owner, "/reminders", { limit: 100, due_within_days: 60 });
+  // A reminder consumes eligibility for the day. Create isolated invoices so repeating the test is safe.
+  const customer = await owner.post("/parties", {
+    body: { legal_name: uniq("Approvals buyer"), country: "US", roles: ["customer"], default_currency: "USD" },
+  });
+  await owner.post("/parties/{party_id}/contacts", {
+    path: { party_id: customer.id },
+    body: { name: "QA Receivables", email: "collections@approvals.example", is_primary: true },
+  });
+  const products = await owner.get("/products", { query: { q: "ENG-FLG-150" } });
+  const product = ("items" in products ? products.items : []).find((p) => p.sku === "ENG-FLG-150");
+  if (!product) throw new Error("Missing demo flange product");
+  const order = await owner.post("/orders/sales-orders", {
+    body: {
+      insurance_cover_pct: "110", trade_direction: "export", trade_flow: "direct",
+      customer_id: customer.id, currency: "USD", incoterm: "FOB", incoterm_place: "Mundra",
+      payment_method: "open_account", customer_po_number: uniq("PO"),
+      lines: [{ product_id: product.id, description: product.name, quantity: "100", unit: "NAR", unit_price: "18.60", discount_pct: "0", packing: "pallets" }],
+    },
+  });
+  await owner.post("/orders/sales-orders/{sales_order_id}/transitions", {
+    path: { sales_order_id: order.id }, body: { to: "confirmed" },
+  });
   const made: ApprovalRow[] = [];
-  for (const row of due.items) {
-    if (made.length === count) break;
-    if (!row.can_draft) continue;
-    const res = await owner.raw<{ approval_id: string }>("POST", `/invoices/${row.invoice.id}/reminders`);
-    if (res.status !== 201) continue;
+  const today = new Date().toISOString().slice(0, 10);
+  for (let i = 0; i < count; i++) {
+    const invoice = await owner.post("/invoices", {
+      body: { sales_order_id: order.id, amount: "100.00", kind: "commercial", issue_date: today, due_date: today, draft: false },
+    });
+    const res = await owner.raw<{ approval_id: string }>("POST", `/invoices/${invoice.id}/reminders`);
+    expect(res.status, "create reminder for a new invoice").toBe(201);
     const approval = await approvalOf(res.body.approval_id);
-    if (approval.status === "pending") made.push(approval);
+    expect(approval.status).toBe("pending");
+    made.push(approval);
   }
-  expect(made.length, "invoices the demo seed lets us draft a payment reminder for").toBe(count);
+  expect(made.length).toBe(count);
   return made;
 }
 

@@ -678,7 +678,7 @@
     "fixBody": "Hücreleri buradan düzenleyin; ilerledikçe her satır yeniden denetlenir. Düzeltmediğiniz satırlar atlanır.",
     "validCount": "{count} hazır",
     "invalidCount": "{count} sorunlu",
-    "duplicateCount": "yinelenen satırlar ({count})",
+    "duplicateCount": "{count, plural, one {# yinelenen satır} other {# yinelenen satır}}",
     "confirmTitle": "{noun} oluştur",
     "skippedTitle": "{count, plural, one {# satır atlanacak} other {# satır atlanacak}}",
     "invalidSkipped": "{count, plural, one {# sorunlu satır} other {# sorunlu satır}}",

@@ -316,6 +316,7 @@ const SHARED_WORD_KEYS: Record<string, string> = {
   "documents.upload.dropHint": "keeps the code PDF as written",
   "documents.sets.status.merged": "keeps the code PDF as written",
   "documents.sets.screen.merged": "keeps the code PDF as written",
+  "documents.sets.screen.mergedPages": "keeps the file format PDF in the merged page count",
   "documents.sets.screen.merge": "keeps the code PDF as written",
   "documents.sets.screen.order": "keeps the code PDF as written",
   "documents.sets.screen.mergedTitle": "keeps the code PDF as written",
@@ -533,6 +534,10 @@ describe("AC2 identical-to-English values are allow-listed per key", () => {
 });
 
 describe("AC2 shared words", () => {
+  it("identifies the merged PDF and includes its cover in the page count", () => {
+    expect(ptDocuments.sets.screen.mergedPages).toContain("PDF mesclado com capa");
+  });
+
   it("a value that differs from English and has a code or brand in its literal text is listed with a reason naming it, and every listed key does", () => {
     const unlisted: string[] = [];
     const wrongListing: string[] = [];

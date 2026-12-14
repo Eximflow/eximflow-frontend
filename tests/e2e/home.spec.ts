@@ -116,12 +116,25 @@ test.describe("operations home", () => {
 
 /* ------------------------------------------------------------------ TSK-01 / TSK-02 / TSK-03 / TSK-04 */
 
+async function completeWithChecklist(page: Page, click: () => Promise<void>, accept: boolean) {
+  const prompt = page.waitForEvent("dialog").then(async (dialog) => {
+    const message = dialog.message();
+    if (accept) await dialog.accept();
+    else await dialog.dismiss();
+    return message;
+  });
+  const [message] = await Promise.all([prompt, click()]);
+  expect(message).toMatch(/^Unfinished checklist items: [1-9]\d*\. Complete anyway and leave those items unchecked\?$/);
+}
+
 test.describe("my tasks", () => {
   test("complete from Mine: it leaves the list and shows under Done", async ({ page }) => {
     await page.goto("/tasks");
     await expect(page.getByRole("heading", { level: 1, name: "My tasks" })).toBeVisible();
     const box = page.getByRole("checkbox", { name: "Complete “Send SI to BlueWave”" });
-    await box.click();
+    await completeWithChecklist(page, () => box.click(), false);
+    await expect(box).toBeVisible();
+    await completeWithChecklist(page, () => box.click(), true);
     await expect(page.getByRole("checkbox", { name: "Complete “Send SI to BlueWave”" })).toHaveCount(0);
     await page.getByRole("tab", { name: /^Done/ }).click();
     await expect(page).toHaveURL(/scope=done/);
@@ -155,7 +168,10 @@ test.describe("my tasks", () => {
     await page.getByRole("checkbox", { name: "Select “Send SI to BlueWave”" }).check({ force: true });
     await page.getByRole("checkbox", { name: "Select “Approve BL draft v2 corrections”" }).check({ force: true });
     const bar = page.getByRole("region", { name: /selected|Bulk/i });
-    await bar.getByRole("button", { name: "Complete" }).click();
+    const complete = bar.getByRole("button", { name: "Complete" });
+    await completeWithChecklist(page, () => complete.click(), false);
+    await expect(complete).toBeEnabled();
+    await completeWithChecklist(page, () => complete.click(), true);
     await expect(page.getByText("2 tasks completed")).toBeVisible();
   });
 

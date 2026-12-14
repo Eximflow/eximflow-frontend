@@ -9,7 +9,7 @@ import { useMediaQuery } from "@/components/patterns";
 import { formatDate } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { getApiMode } from "@/lib/api/core/config";
-import { coaRows, type CoaResult, type LotCoa, type LotDetail } from "@/lib/api/stock";
+import { coaRows, inspectedCoa, type CoaResult, type LotCoa, type LotDetail } from "@/lib/api/stock";
 import { useLot, useLotCoa, useSaveLotCoa } from "@/lib/api/stock/hooks";
 import { useMe } from "@/lib/api/me";
 import { useProductSpecs } from "@/lib/api/products/hooks";
@@ -48,14 +48,15 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
   const errorText = useApiErrorText("purchasing");
   const { perms } = usePermSet();
   const me = useMe();
-  // The backend keeps results on inspections, so with the real API this screen only shows them until QC-02 moves there.
+  // The HTTP certificate displays a completed inspection. Results are edited on the QC tab.
   const readOnly = getApiMode() === "http";
   const canWrite = perms.has("trade:write") && !readOnly;
-  const specs = useProductSpecs(l.product_id);
+  const check = stored.inspection?.product_id === l.product_id ? stored.inspection : undefined;
+  const specs = useProductSpecs(check ? null : l.product_id);
   const update = useSaveLotCoa(l.id);
   const [results, setResults] = useState<CoaResult[]>(stored.results);
   const [pane, setPane] = useState<"data" | "preview">("data");
-  const coa = useMemo(() => coaRows(specs.data ?? [], results), [specs.data, results]);
+  const coa = useMemo(() => check ? inspectedCoa(check) : coaRows(specs.data ?? [], results), [check, specs.data, results]);
   const dirty = JSON.stringify(results) !== JSON.stringify(stored.results);
   const setResult = (spec: ProductSpec, raw: string) => {
     const numeric = !!(spec.min_value || spec.max_value);
@@ -85,11 +86,24 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col">
           <h2 className="m-0 text-[15px] font-semibold text-ink">{t("coaScreen.results")}</h2>
-          <p className="m-0 text-[12.5px] text-ink-3">{readOnly ? t("coaScreen.movesToInspections") : t("coaScreen.resultsHint")}</p>
+          <p className="m-0 text-[12.5px] text-ink-3">{readOnly ? <ButtonLink href={`/stock/lots/${l.id}?tab=qc`} size="sm" variant="link">{t("lot.inspections")}{check ? " · " + check.ref : ""}</ButtonLink> : t("coaScreen.resultsHint")}</p>
         </div>
-        <StatusText tone={coa.verdict === "pass" ? "ok" : coa.verdict === "fail" ? "block" : "warn"}>{lt(`coa.verdict${coa.verdict === "pass" ? "Pass" : coa.verdict === "fail" ? "Fail" : "Incomplete"}`)}</StatusText>
+        <StatusText tone={!coa.rows.length ? "warn" : coa.verdict === "pass" ? "ok" : coa.verdict === "fail" ? "block" : "warn"}>{lt(`coa.verdict${!coa.rows.length ? "Incomplete" : coa.verdict === "pass" ? "Pass" : coa.verdict === "fail" ? "Fail" : "Incomplete"}`)}</StatusText>
       </div>
-      {specs.isLoading ? (
+      {check ? (
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">
+          {coa.rows.map((row) => (
+            <li key={row.spec_id} className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-hairline bg-panel px-3 py-2.5">
+              <span className="flex flex-col text-[13.5px] font-medium">
+                {row.parameter}
+                <span className="text-[12px] text-ink-4">{row.limit.text}</span>
+              </span>
+              <span className="mono tabular text-[13px]">{row.result ?? "—"}</span>
+              <StatusText tone={VERDICT_TONE[row.verdict]}>{lt(`coa.${row.verdict}`)}</StatusText>
+            </li>
+          ))}
+        </ul>
+      ) : specs.isLoading ? (
         <FormSkeleton />
       ) : (specs.data ?? []).length === 0 ? (
         <div className="rounded-card border border-dashed border-line px-4 py-6 text-[13px] text-ink-3">
@@ -181,7 +195,7 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
             ))}
           </tbody>
         </table>
-        <p className="mb-0 mt-5 text-[12px]">{coa.verdict === "pass" ? t("coaScreen.conforms") : t("coaScreen.notConforms")}</p>
+        <p className="mb-0 mt-5 text-[12px]">{!coa.rows.length || coa.verdict === "incomplete" ? t("coa.verdictIncomplete") : coa.verdict === "pass" ? t("coaScreen.conforms") : t("coaScreen.notConforms")}</p>
       </article>
     </section>
   );

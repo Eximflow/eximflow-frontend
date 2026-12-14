@@ -10,7 +10,7 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { SALES_ROUTES, statusTone, type QuotationRow } from "@/lib/api/sales";
 import { useQuotationBoard, useQuotations } from "@/lib/api/quotations";
-import { useParty } from "@/lib/api/parties";
+import { useParty } from "@/lib/api/parties/hooks";
 import { isCustomer } from "@/lib/api/parties/logic";
 import { NewQuotationDialog } from "./new-quotation-dialog";
 import { loadBuyerOptions, serverQuery } from "../list-query";

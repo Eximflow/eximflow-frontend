@@ -140,7 +140,7 @@
     "breadcrumb": "Breadcrumb",
     "search": "Search or ask",
     "openPalette": "Open the command palette",
-    "waiting": "{count, plural, =0 {Nothing waiting for you} one {# approval waiting for you} other {# approvals waiting for you}}",
+    "waiting": "{count, plural, =0 {Nothing waiting for you} one {# waiting for you — approval} other {# waiting for you — approvals}}",
     "waitingLabel": "Waiting for you",
     "notifications": "Notifications",
     "notificationsUnread": "{count, plural, one {Notifications, # unread} other {Notifications, # unread}}",

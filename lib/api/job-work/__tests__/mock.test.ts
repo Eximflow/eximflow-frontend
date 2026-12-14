@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { setApiMode } from "@/lib/api/core";
 import { isApiError } from "@/lib/api/core/errors";
+import { paymentsApi } from "@/lib/api/payments";
 import { setMockPermissions } from "@/lib/api/products/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { lotId, whId } from "@/lib/api/stock/fixtures";
@@ -31,6 +32,15 @@ describe("mock matches the API rules", () => {
     expect(o.issues[0]).toMatchObject({ open_quantity: "0", scrap_quantity: "60", consumed_quantity: "4750" });
     expect(o.sales_order_ref).toBe("SO-26-0038");
     expect(o.bills.map((b) => b.supplier_bill_number)).toEqual(["KS-0462"]);
+  });
+
+  it("JOB-002: linked processing bills resolve in shipment costs, including the detail", async () => {
+    const order = await jobWorkApi.get(ids.partly);
+    const [linked] = order.bills;
+    const { items } = await paymentsApi.vendorBills({ kind: "service" });
+    expect(items.find((b) => b.id === linked.id)?.bill_no).toBe(linked.supplier_bill_number);
+    expect(await paymentsApi.vendorBill(linked.id)).toMatchObject({ bill_no: linked.supplier_bill_number, vendor_id: order.job_worker_id });
+    expect(items.some((b) => b.id === "vb_mock_1")).toBe(false);
   });
 
   it("ac1: creating an order and issuing from a lot works; more than the lot has free names the free quantity", async () => {

@@ -678,7 +678,7 @@
     "fixBody": "Edita las celdas aquí mismo; cada fila se vuelve a revisar sobre la marcha. Las filas que no corrijas se omiten.",
     "validCount": "{count} listas",
     "invalidCount": "{count} con problemas",
-    "duplicateCount": "filas duplicadas ({count})",
+    "duplicateCount": "{count, plural, one {# fila duplicada} other {# filas duplicadas}}",
     "confirmTitle": "Crear {noun}",
     "skippedTitle": "{count, plural, one {Se omitirá # fila} other {Se omitirán # filas}}",
     "invalidSkipped": "{count, plural, one {# fila con problemas} other {# filas con problemas}}",

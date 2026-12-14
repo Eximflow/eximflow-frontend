@@ -16,8 +16,10 @@ async function noHorizontalScroll(page: Page) {
 }
 
 async function expectTouchHeight(page: Page, button: Locator) {
-  const box = await button.boundingBox();
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(page.viewportSize()!.width < 768 ? 44 : 30);
+  // The entering drawer transforms its children. Check the layout and the settled hit area.
+  const minimum = page.viewportSize()!.width < 768 ? 44 : 30;
+  await expect.poll(() => button.evaluate((el) => parseFloat(getComputedStyle(el).height))).toBeGreaterThanOrEqual(minimum);
+  await expect.poll(async () => (await button.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(minimum);
 }
 
 async function draftFromText(page: Page, button: Locator, text: string) {

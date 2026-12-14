@@ -8,7 +8,7 @@ import { isApiError } from "@/lib/api/core/errors";
 import type { Issue } from "@/lib/api/products/logic";
 import type { ProductSpec } from "@/lib/api/products/types";
 import type { SpecParameter, SpecRevision } from "@/lib/api/products/types";
-import type { CoaResult, Disposition, GoodsReceiptCreate, GoodsReceiptDetail, InspectionOutcome, InspectionResultIn, Lot, ReceiptLineForm, StockRow } from "./types";
+import type { CoaResult, Disposition, GoodsReceiptCreate, GoodsReceiptDetail, InspectionOutcome, InspectionResultIn, Lot, LotCoa, ReceiptLineForm, StockRow } from "./types";
 
 /** Over-receipt tolerance on the ordered quantity (a supplier may ship a little more; beyond this it's refused). */
 export const OVER_RECEIPT_TOLERANCE_PCT = "5";
@@ -241,6 +241,20 @@ export interface CoaRow {
   limit: { min: string | null; max: string | null; text: string | null };
   result: string | null;
   verdict: CoaVerdict;
+}
+
+/** A completed inspection is tied to its own spec revision. Never regrade it against today's limits. */
+export function inspectedCoa(check: NonNullable<LotCoa["inspection"]>): ReturnType<typeof coaRows> {
+  const rows = check.results.map<CoaRow>((r) => ({
+    spec_id: r.spec_parameter_id,
+    parameter: r.parameter,
+    method: r.method,
+    unit: null,
+    limit: { min: null, max: null, text: r.specification },
+    result: r.result && r.result_unit ? r.result + " " + r.result_unit : r.result,
+    verdict: !r.result ? "missing" : r.outcome === "pass" || r.outcome === "fail" ? r.outcome : "check",
+  }));
+  return { rows, verdict: check.outcome, canGenerate: false };
 }
 
 /**

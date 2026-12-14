@@ -3,14 +3,14 @@
 // BNK-02 New bank submission: route (LC, D/P, D/A, direct), the LC and its balance, our bank and account, the
 // drawee, the shipments (amount prefilled), the documents with originals and copies, amount and tenor. Saves a
 // draft; lodging with the bank is a separate move on the bill (the person's action, nothing automatic).
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useT } from "@/lib/i18n";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Callout, Checkbox, Combobox, MoneyInput, MultiSelect, NumberInput, Segmented, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { formatDecimal } from "@/components/patterns";
 import { BANK_ROUTES, newBillIssues, prefillAmount, useCreateBankSubmission, type BankRoute, type BankSubmission, type NewBillIssue, type SubmissionDocumentIn } from "@/lib/api/bank-submissions";
 import { isEnded, useLettersOfCredit } from "@/lib/api/lc";
-import { useBankAccounts, usePartySearch, useShipmentDocuments, useShipmentSearch, type ShipmentOption } from "@/lib/api/customs/lookup";
+import { useBankAccounts, useLinkedShipments, usePartySearch, useShipmentDocuments, useShipmentSearch, type ShipmentOption } from "@/lib/api/customs/lookup";
 import { PaddedDialog } from "@/components/customs/shared";
 import { shipmentOption } from "@/components/customs/shipment-picker";
 import { isDocType } from "@/components/lc/labels";
@@ -45,14 +45,13 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const [error, setError] = useState<string | null>(null);
 
   const lcRec = lcs.items.find((l) => l.id === lc) ?? null;
-  // Shipments from the LC's links when it has some and nothing was picked yet; or the one passed in.
-  const shipSeed = useShipmentSearch("", "export", open && (!!lcRec || !!shipmentId));
-  const seeded = useMemo(() => {
-    if (shipmentsTouched || picked.length) return picked;
-    const ids = new Set([...(lcRec?.links ?? []).filter((l) => l.subject_type === "shipment").map((l) => l.subject_id), ...(shipmentId ? [shipmentId] : [])]);
-    return (shipSeed.data ?? []).filter((s) => ids.has(s.id));
-  }, [shipmentsTouched, picked, lcRec, shipmentId, shipSeed.data]);
-  const shipments = seeded;
+  // A linked shipment can be older than the first page of the search menu.
+  const linkedIds = (route === "lc" ? lcRec?.links ?? [] : []).filter((l) => l.subject_type === "shipment").map((l) => l.subject_id);
+  if (shipmentId) linkedIds.push(shipmentId);
+  const linked = useLinkedShipments(open && !shipmentsTouched ? linkedIds : []);
+  const loadingLinks = linked.some((q) => q.isPending);
+  const linkError = linked.find((q) => q.error)?.error;
+  const shipments = shipmentsTouched ? picked : linked.flatMap(({ data }) => (data?.direction === "export" ? [data] : []));
   const shipDocs = useShipmentDocuments(shipments.map((s) => s.id));
   const prefill = prefillAmount(shipments.filter((s) => s.currency && s.value).map((s) => ({ currency: s.currency!, value: s.value! })));
   const value = amount ?? (route === "lc" && lcRec ? { amount: prefill?.currency === lcRec.currency ? prefill.amount : "", currency: lcRec.currency } : (prefill ?? { amount: "", currency: "USD" }));
@@ -89,7 +88,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const save = async () => {
     setAttempted(true);
     setError(null);
-    if (issues.length || !bank) return;
+    if (issues.length || !bank || loadingLinks || shipDocs.isLoading || linkError) return;
     try {
       const b = await create.mutateAsync(input);
       toast(t("bank.create.created", { ref: b.ref }), { tone: "ok" });
@@ -114,7 +113,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
           <Button variant="ghost" onClick={onClose} disabled={create.isPending}>
             {t("shared.cancel")}
           </Button>
-          <Button variant="primary" onClick={() => void save()} loading={create.isPending}>
+          <Button variant="primary" onClick={() => void save()} disabled={loadingLinks || shipDocs.isLoading || !!linkError} loading={create.isPending}>
             {t("bank.create.save")}
           </Button>
         </>
@@ -149,14 +148,14 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
           selectedOptions={shipments.map(shipmentOption)}
           serverFiltered
           onQueryChange={setShipQ}
-          loading={shipSearch.isFetching}
+          loading={shipSearch.isFetching || loadingLinks}
           onChange={(ids) => {
             setShipmentsTouched(true);
             const pool = [...shipments, ...(shipSearch.data ?? [])];
             setPicked(ids.map((id) => pool.find((s) => s.id === id)).filter((s): s is ShipmentOption => !!s));
           }}
           required
-          error={fieldError("shipment_ids")}
+          error={linkError ? errorText(linkError) : fieldError("shipment_ids")}
         />
         {shipments.length > 0 && (
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">

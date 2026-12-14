@@ -10,7 +10,8 @@ import { Button, ButtonLink, Callout, Checkbox, CurrencyPicker, DateInput, Dialo
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { useQueries } from "@tanstack/react-query";
-import { partiesApi, partiesKeys } from "@/lib/api/parties";
+import { partiesApi } from "@/lib/api/parties/adapter";
+import { partiesKeys } from "@/lib/api/parties/keys";
 import { useT } from "@/lib/i18n";
 import { getApiMode } from "@/lib/api/core/config";
 import { useParties } from "@/lib/api/parties/hooks";

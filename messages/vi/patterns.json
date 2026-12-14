@@ -678,7 +678,7 @@
   "fixBody": "Sửa ô ngay tại đây; mỗi dòng được kiểm tra lại khi bạn làm. Dòng không sửa sẽ bị bỏ qua.",
   "validCount": "{count} sẵn sàng",
   "invalidCount": "{count} có vấn đề",
-  "duplicateCount": "dòng trùng lặp ({count})",
+  "duplicateCount": "{count, plural, one {# dòng trùng lặp} other {# dòng trùng lặp}}",
   "confirmTitle": "Tạo {noun}",
   "skippedTitle": "{count, plural, one {# dòng sẽ bị bỏ qua} other {# dòng sẽ bị bỏ qua}}",
   "invalidSkipped": "{count, plural, one {# dòng có vấn đề} other {# dòng có vấn đề}}",

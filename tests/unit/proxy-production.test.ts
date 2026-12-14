@@ -69,3 +69,12 @@ describe("AC6: demo builds keep today's proxy", () => {
     expect(setsDemoCookie(res)).toBe(true);
   });
 });
+
+it("PWA-001 serves only the exact offline fallback without a session", async () => {
+  const proxy = await loadProxy({ NEXT_PUBLIC_DEPLOY_TARGET: "production", NEXT_PUBLIC_API_MODE: "http", NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: LIVE_KEY, CLERK_SECRET_KEY: "sk_live_synthetic_test_only" });
+  for (const path of ["/offline.html", "/offlineXhtml", "/offline.html/private"]) {
+    const res = await proxy(new NextRequest("https://app.example.test" + path), event);
+    expect(res?.status).toBe(path === "/offline.html" ? 200 : 307);
+    expect(setsDemoCookie(res)).toBe(false);
+  }
+});

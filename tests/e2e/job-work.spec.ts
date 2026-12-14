@@ -53,7 +53,14 @@ test.describe("JW-02 job work record", () => {
     await expect(page.getByTestId("jw-receipt")).toHaveCount(1);
     const bill = page.getByTestId("jw-bill").first();
     await expect(bill).toContainText("KS-0462");
-    await expect(bill.getByRole("link").first()).toHaveAttribute("href", /\/payments\/costs\?segment=supplier&id=/);
+    const link = bill.getByRole("link").first();
+    await expect(link).toHaveAttribute("href", "/payments/costs?segment=shipment&id=vb_mock_4");
+    await noHorizontalScroll(page);
+    await link.click();
+    const drawer = page.getByRole("dialog", { name: /KS-0462/ });
+    await expect(drawer).toBeVisible();
+    await page.reload();
+    await expect(drawer).toBeVisible();
     await noHorizontalScroll(page);
   });
 

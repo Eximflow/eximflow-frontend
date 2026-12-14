@@ -6,6 +6,9 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { dayKey, DAY_MS } from "@/lib/dates";
+import { getLocaleContext } from "@/lib/locale-context";
+import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
 import { IconArrowLeft } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
@@ -134,6 +137,22 @@ function ActionButton({ action, variant }: { action: RecordAction; variant: "pri
   );
 }
 
+function DeadlineTime({ deadline: { at, done } }: { deadline: Deadline }) {
+  const now = useNow(60_000);
+  const style = "shrink-0 text-[12.5px] font-medium";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(at)) {
+    return <DateText value={at} mode="relative" now={now} className={cn(style, deadlineTone(at, done))} />;
+  }
+  // Compare date keys, not elapsed hours to an invented UTC cutoff.
+  const days = (Date.parse(at) - Date.parse(dayKey(now))) / DAY_MS;
+  const tone = done ? "text-ink-4" : days <= 0 ? "text-block-ink" : days <= 2 ? "text-warn-ink" : "text-ink-2";
+  return (
+    <time dateTime={at} title={at} className={cn(style, tone)}>
+      {new Intl.RelativeTimeFormat(getLocaleContext().uiLocale, { numeric: "auto" }).format(days, "day")}
+    </time>
+  );
+}
+
 function deadlineTone(at: string, done?: boolean): string {
   if (done) return "text-ink-4";
   const ms = Date.parse(at) - Date.now();
@@ -176,7 +195,7 @@ export function RecordRail({ rail }: { rail: NonNullable<RecordPageProps["rail"]
                     )}
                     {d.place && <span className="block text-[12px] text-ink-4">{d.place}</span>}
                   </span>
-                  <DateText value={d.at} mode="relative" className={cn("shrink-0 text-[12.5px] font-medium", deadlineTone(d.at, d.done))} />
+                  <DeadlineTime deadline={d} />
                 </li>
               ))}
             </ul>

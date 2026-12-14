@@ -85,11 +85,15 @@ function read(b: MockBatch): OnboardingImport {
 /** One poll's worth of reading: queued files start, files being read finish. */
 function advance(b: MockBatch): void {
   const ai = read(b).ai.enabled;
+  // Several reads can complete within one millisecond. Keep their completion order
+  // deterministic so equal proposal counts select the last file actually read.
+  let lastRead = Math.max(0, ...b.files.map(({ file }) => file.read_at ? Date.parse(file.read_at) : 0));
   b.files = b.files.map((s) => {
     const f = s.file;
     if (f.status === "queued") return { ...s, file: { ...f, status: "reading" } };
     if (f.status !== "reading") return s;
-    const done = { read_at: nowIso() };
+    lastRead = Math.max(lastRead + 1, Date.parse(nowIso()));
+    const done = { read_at: new Date(lastRead).toISOString() };
     if (f.source_kind === "spreadsheet") {
       if (/unclear/i.test(f.filename)) return { ...s, file: { ...f, ...done, status: "needs_manual", reason: "spreadsheet_kind_unclear", message: REASON_MESSAGES.spreadsheet_kind_unclear } };
       return { ...s, file: { ...f, ...done, status: "read", import_id: UNFINISHED_IMPORT_ID } };

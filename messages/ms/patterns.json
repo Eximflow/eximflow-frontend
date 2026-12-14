@@ -678,7 +678,7 @@
     "fixBody": "Sunting sel di sini; setiap baris disemak semula semasa anda bekerja. Baris yang tidak anda betulkan akan dilangkau.",
     "validCount": "{count} sedia",
     "invalidCount": "{count} bermasalah",
-    "duplicateCount": "baris pendua ({count})",
+    "duplicateCount": "{count, plural, one {# baris pendua} other {# baris pendua}}",
     "confirmTitle": "Cipta {noun}",
     "skippedTitle": "{count, plural, one {# baris akan dilangkau} other {# baris akan dilangkau}}",
     "invalidSkipped": "{count, plural, one {# baris bermasalah} other {# baris bermasalah}}",

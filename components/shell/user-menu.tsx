@@ -223,7 +223,7 @@ export function UserMenu() {
       trigger={
         <button
           type="button"
-          aria-label={t("userMenu.label", { name: session.user.name })}
+          aria-label={`${t("userMenu.label", { name: session.user.name })} – ${session.user.initials}`}
           className="hit flex size-9 items-center justify-center rounded-full transition-shadow hover:ring-4 hover:ring-hover max-shell:size-11 pointer-coarse:size-11"
         >
           <Avatar initials={session.user.initials} size={28} />

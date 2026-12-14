@@ -1,6 +1,7 @@
 // AIA-04 External systems
 "use client";
 
+import { supportsServiceList } from "@/lib/api/core/service-availability";
 import Link from "next/link";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -680,6 +681,9 @@ export function ExternalSystemsScreen() {
   const [tabParam, setTab] = useParam("tab");
   const tab: Tab = (TABS as string[]).includes(tabParam ?? "") ? (tabParam as Tab) : "clients";
   const isOwner = me?.role === "owner";
+  const settings = useT("settings");
+  const listPath = { clients: "mcp-grants", partners: "partners", assistants: "party-endpoints", activity: "logs" }[tab];
+  const available = supportsServiceList(`/external-systems/${listPath}`);
   const off = !ai.loading && !ai.enabled && tab !== "activity";
 
   return (
@@ -695,7 +699,9 @@ export function ExternalSystemsScreen() {
             items={TABS.map((k) => ({ key: k, label: t(`external.tab.${k}`) }))}
           />
         </ScrollRail>
-        {off ? (
+        {!available ? (
+          <p role="status">{settings("integrations.notAvailable")}</p>
+        ) : off ? (
           <AiOffPanel
             title={t("external.aiOffTitle")}
             body={t("external.aiOff")}

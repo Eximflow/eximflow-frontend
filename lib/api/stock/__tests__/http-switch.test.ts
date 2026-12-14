@@ -20,6 +20,7 @@ beforeEach(() => {
     "fetch",
     vi.fn(async (url: string, init: RequestInit) => {
       calls.push({ url, method: init.method ?? "GET", headers: Object.fromEntries(new Headers(init.headers).entries()), body: init.body ? JSON.parse(String(init.body)) : undefined });
+      if (url.includes("/inspections?")) return json({ items: [] });
       if (url.includes("/fefo-suggestion")) return json(schemaFefo);
       if (url.includes("/stock?")) return json({ items: [schemaRow], next_cursor: null });
       if (url.includes("/lots/") || url.endsWith("/lots")) return json(schemaDetail);
@@ -65,10 +66,17 @@ describe("stock http adapter", () => {
     expect(detail).toEqual(schemaDetail);
   });
 
-  it("the CoA read is transitional: empty, with no request", async () => {
+  it("the CoA asks for the latest completed inspection on this lot", async () => {
     calls.length = 0;
     expect(await httpStockApi.lotCoa("l1")).toEqual({ lot_id: "l1", results: [], coa_document_id: null });
-    expect(calls).toHaveLength(0);
+    expect(calls).toHaveLength(1);
+    expect(last().pathname).toMatch(/\/inspections$/);
+    expect(Object.fromEntries(last().searchParams)).toEqual({ lot_id: "l1", status: "completed", limit: "1" });
+  });
+
+  it.each([["l1", "cancelled"], ["other", "completed"]])("does not show a stale or unrelated inspection %s %s", async (lot_id, status) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(json({items: [{id: "check"}]})).mockResolvedValueOnce(json({lot_id, status})));
+    expect((await httpStockApi.lotCoa("l1")).inspection).toBeUndefined();
   });
 
   it("the adapter follows the mode, and location names make one request", async () => {

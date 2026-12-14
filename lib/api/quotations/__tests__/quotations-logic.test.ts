@@ -177,3 +177,11 @@ describe("version compare, responses and convert", () => {
     });
   });
 });
+
+it("removes API scale padding without rounding nonzero digits on CIF reload", () => {
+  const quote = q(1);
+  const rows = rowsFromLines([{ ...quote.lines[0], quantity: "20000.000000", discount_pct: "0.0000", unit_price: "1.430000" }]);
+  expect(rows[0]).toMatchObject({ quantity: "20000", discount_pct: "", unit_price: "1.43" });
+  expect(termsFrom({ ...quote, freight_amount: "1100.0000", insurance_amount: "100.0000", discount_amount: "1.0010" }))
+    .toMatchObject({ freight_amount: "1100", insurance_amount: "100", discount_amount: "1.001" });
+});

@@ -326,7 +326,7 @@
       "save": "Satz speichern",
       "create": "Satz erstellen",
       "new": "Neuer Satz",
-      "totals": "{documents, plural, one {# Dokument} other {# Dokumente}} · {originals} Originale · {copies} Kopien · Quelldokumente — {pages, plural, one {# Seite} other {# Seiten}}",
+      "totals": "{documents, plural, one {# Dokument} other {# Dokumente}} · {originals, plural, one {# Original} other {# Originale}} · {copies, plural, one {# Kopie} other {# Kopien}} · Quelldokumente — {pages, plural, one {# Seite} other {# Seiten}}",
       "mergedAt": "Zusammengeführt {when}",
       "archive": "Archivieren",
       "merge": "Zu einer PDF zusammenführen",

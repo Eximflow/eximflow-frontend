@@ -4,7 +4,7 @@
  * validity and margin indicators, version compare, counter-offer preview and the convert form.
  */
 import type { Money, Tone } from "@/lib/api/core/types";
-import { Dec, dec } from "@/lib/api/sales/decimal";
+import { Dec, dec, decOrNull } from "@/lib/api/sales/decimal";
 import { minorUnits } from "@/lib/api/sales/currency";
 import { chargeRules, isIncoterm, validateIncoterm, type IncotermCode } from "@/lib/api/sales/incoterms";
 import { IncompletePricingError, missingText, PricingError, reprice, type PricedAmounts } from "@/lib/api/sales/pricing";
@@ -57,17 +57,22 @@ export function emptyGridRow(): QuoteGridRow {
   return { key: newRowKey(), product_id: null, description: "", packing: "", quantity: "", unit: "", unit_price: "", discount_pct: "", unit_cost: "", supplier_id: null, price_source: "manual", price_source_ref: null };
 }
 
+// API fields include database scale padding. Preserve every significant decimal digit.
+function editorDecimal(value: string | null | undefined): string {
+  return decOrNull(value)?.toString() ?? "";
+}
+
 export function rowsFromLines(lines: readonly QuotationLine[]): QuoteGridRow[] {
   return lines.map((l) => ({
     key: l.id,
     product_id: l.product_id,
     description: l.description,
     packing: l.packing ?? "",
-    quantity: l.quantity,
+    quantity: editorDecimal(l.quantity),
     unit: l.unit,
-    unit_price: l.unit_price ?? "",
-    discount_pct: l.discount_pct === "0" ? "" : l.discount_pct,
-    unit_cost: l.unit_cost ?? "",
+    unit_price: editorDecimal(l.unit_price),
+    discount_pct: dec(l.discount_pct).isZero() ? "" : editorDecimal(l.discount_pct),
+    unit_cost: editorDecimal(l.unit_cost),
     supplier_id: l.supplier_id ?? null,
     price_source: l.price_source === "price_list" ? "price_list" : "manual",
     price_source_ref: l.price_source === "price_list" ? l.price_source_ref : null,
@@ -255,12 +260,12 @@ export function termsFrom(q: Pick<Quotation, "currency" | "incoterm" | "freight_
   return {
     currency: q.currency,
     incoterm: q.incoterm,
-    freight_amount: q.freight_amount ?? "",
-    insurance_amount: q.insurance_amount ?? "",
-    insurance_rate_pct: q.insurance_rate_pct ?? "",
-    insurance_cover_pct: q.insurance_cover_pct ?? "110",
-    discount_pct: q.discount_pct ?? "",
-    discount_amount: q.discount_amount ?? "",
+    freight_amount: editorDecimal(q.freight_amount),
+    insurance_amount: editorDecimal(q.insurance_amount),
+    insurance_rate_pct: editorDecimal(q.insurance_rate_pct),
+    insurance_cover_pct: editorDecimal(q.insurance_cover_pct ?? "110"),
+    discount_pct: editorDecimal(q.discount_pct),
+    discount_amount: editorDecimal(q.discount_amount),
   };
 }
 

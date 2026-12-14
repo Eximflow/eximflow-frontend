@@ -326,7 +326,7 @@
       "save": "Simpan set",
       "create": "Buat set",
       "new": "Set baru",
-      "totals": "{documents, plural, one {# dokumen} other {# dokumen}} · {originals} asli · {copies} salinan · Dokumen sumber — {pages, plural, one {# halaman} other {# halaman}}",
+      "totals": "{documents, plural, one {# dokumen} other {# dokumen}} · {originals, plural, one {# asli} other {# asli}} · {copies, plural, one {# salinan} other {# salinan}} · Dokumen sumber — {pages, plural, one {# halaman} other {# halaman}}",
       "mergedAt": "Digabung {when}",
       "archive": "Arsipkan",
       "merge": "Gabung menjadi satu PDF",
