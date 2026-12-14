@@ -9,6 +9,7 @@ import { setCurrentDemo } from "@/lib/auth/demo";
 import { invoicesApi, type InvoiceDetail } from "@/lib/api/invoices";
 import { moneyDirectory } from "@/lib/api/payments";
 import { db, resetAllMoneyMocks } from "@/lib/api/payments/mock";
+import { toPaymentBody } from "../receipts/record-receipt";
 import { NoteDialog } from "../invoices/note-dialog";
 import type { TableColumn } from "@/components/patterns";
 import { StatusPill, TableMoney, fitColumns, inValues, moneyLabel, toTone } from "../shared";
@@ -161,4 +162,17 @@ describe("fitColumns (tables that fit tablets and laptops)", () => {
     expect(out.find((c) => c.id === "party")?.width).toBe(190);
     expect(out.find((c) => c.id === "total")?.width).toBe(Math.floor(150 * 0.75));
   });
+});
+
+it("snapshots only the currently selected receipt payer and keeps the bank remitter separate", () => {
+  const customers = [{ id: "a", name: "Buyer A" }, { id: "b", name: "Buyer B" }];
+  const body = (payer_party_id: string) => toPaymentBody({
+    payer_party_id, remitter_text: "Bank text", amount: "175.45", currency: "USD",
+    value_date: "2026-12-14", bank_account_id: "", bank_charges: "", bank_reference: "",
+    converted: false, converted_amount: "", converted_currency: "", fx_rate: "", fx_rate_date: null,
+  }, "manual", null, customers);
+  expect(body("b")).toMatchObject({ payer_party_id: "b", payer_name: "Buyer B", remitter_text: "Bank text" });
+  expect(body("a").payer_name).toBe("Buyer A");
+  expect(body("")).toMatchObject({ payer_party_id: null, payer_name: null, remitter_text: "Bank text" });
+  expect(body("missing")).toMatchObject({ payer_party_id: "missing", payer_name: null });
 });
