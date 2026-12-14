@@ -94,7 +94,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
             {tx(`autonomy.locks.${locked}`)}
           </span>
         ) : canManage ? (
-          <LevelControl label={t("automations.levelFor", { what: tx(`actions.${p.action_type}`) })} value={p.level} onChange={change} refusals={levelRefusals(tx, p.action_type, p.recipient_class, p.level, SERVER_DECIDES_GATE)} disabled={set.isPending || v.paused} />
+          <LevelControl className="flex-wrap" label={t("automations.levelFor", { what: tx(`actions.${p.action_type}`) })} value={p.level} onChange={change} refusals={levelRefusals(tx, p.action_type, p.recipient_class, p.level, SERVER_DECIDES_GATE)} disabled={set.isPending || v.paused} />
         ) : (
           <LevelChip level={p.level} />
         )}
@@ -110,7 +110,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
       {suggestion && canManage && (
         <div className="flex flex-wrap items-center gap-2 rounded-control border border-transparent px-3 py-2 ring-ai">
           <AiMark size={12} />
-          <span className="min-w-0 flex-1 text-[12.5px] text-ink-2">{suggestion.message}</span>
+          <span className="min-w-0 flex-1 basis-40 text-[12.5px] text-ink-2">{suggestion.message}</span>
           <Button
             size="sm"
             variant="secondary"
@@ -153,7 +153,7 @@ function AutomationCard({ v, canManage, canPause, onReadiness }: { v: Automation
   const a = v.automation;
   const s = a.stats;
   return (
-    <article className={cn("rounded-card border border-hairline bg-panel shadow-raise", v.paused && "bg-subtle/60")} data-automation={a.key} aria-labelledby={`auto-${a.key}`}>
+    <article className={cn("min-w-0 rounded-card border border-hairline bg-panel shadow-raise", v.paused && "bg-subtle/60")} data-automation={a.key} aria-labelledby={`auto-${a.key}`}>
       <header className="flex flex-wrap items-start gap-3 px-4 pb-3 pt-3.5">
         <span className={cn("mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-ai-tint", v.paused && "grayscale")}>
           <AiMark size={15} />
@@ -282,7 +282,7 @@ export function AutomationsScreen() {
         <div className="grid items-start gap-5 wide:grid-cols-[minmax(0,1fr)_360px]">
           <div className="flex min-w-0 flex-col gap-6">
             {views.isLoading ? (
-              <div className="grid gap-3 lg:grid-cols-2" aria-hidden="true">
+              <div className="grid grid-cols-1 gap-3 lg:grid-cols-2" aria-hidden="true">
                 {[0, 1, 2, 3].map((i) => (
                   <div key={i} className="skeleton h-64 rounded-card" />
                 ))}
@@ -302,7 +302,7 @@ export function AutomationsScreen() {
                       </Link>
                     )}
                   </div>
-                  <div className="grid gap-3 lg:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {g.items.map((v) => (
                       <AutomationCard key={v.automation.key} v={v} canManage={canManage} canPause={canPause} onReadiness={openDrawer} />
                     ))}

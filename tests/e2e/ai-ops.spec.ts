@@ -375,3 +375,15 @@ test.describe("AI off and every route", () => {
     });
   }
 });
+
+test("automation policy controls wrap on narrow screens", async ({ page }) => {
+  await as(page, "demo_owner");
+  await page.goto("/automations");
+  const radios = page.locator("[data-policy] [role=radio]");
+  await expect(radios.first()).toBeVisible();
+  for (const width of [320, 360, 375, 390, 414]) {
+    await page.setViewportSize({ width, height: 820 });
+    await noHorizontalScroll(page);
+    expect(await radios.evaluateAll((buttons) => buttons.every((b) => b.getBoundingClientRect().right <= innerWidth))).toBe(true);
+  }
+});
