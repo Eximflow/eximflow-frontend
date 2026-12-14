@@ -379,7 +379,7 @@ const MODES = ["sea", "air", "road", "rail"] as const;
 export function LanesStep() {
   const { t, tx } = useOnbStepT();
   const ws = useWorkspace();
-  const home = ws.data?.country ?? "IN";
+  const home = ws.data?.country === "ZZ" ? "" : ws.data?.country ?? "";
   const ai = useAiEnabled();
   const refresh = useRefreshProgress();
   const install = useInstallStarterRulePacks();
@@ -402,7 +402,7 @@ export function LanesStep() {
   const lanePacks = packsForLanes(valid, home, known);
   const save = async () => {
     setTried(true);
-    if (valid.length !== lanes.length || !packs.data) return;
+    if (!home || valid.length !== lanes.length || !packs.data) return;
     setBusy(true);
     const ok = await run(async () => {
       await install.mutateAsync();
@@ -449,7 +449,7 @@ export function LanesStep() {
               {t("lanes.add")}
             </Button>
             <span className="flex-1" />
-            <Button variant="primary" loading={busy} onClick={save} disabled={!lanes.length}>
+            <Button variant="primary" loading={busy} onClick={save} disabled={!home || !lanes.length}>
               {needed.length ? t("lanes.applyWithPacks", { count: needed.length }) : t("lanes.apply")}
             </Button>
           </div>
@@ -465,7 +465,9 @@ export function LanesStep() {
           </p>
         )}
       </div>
-      <LanePreview lane={lanes[active] ?? lanes[0]} home={home} />
+      {home ? <LanePreview lane={lanes[active] ?? lanes[0]} home={home} /> : !ws.isPending && (
+        <Callout tone="info"><Link className="underline" href="/onboarding?step=company">{t("missing.company.country")}</Link></Callout>
+      )}
     </div>
   );
 }
