@@ -20,8 +20,8 @@ test.describe("Export proceeds countdown (RLS-01)", () => {
     await expect(bill(page, "4410275")).toBeVisible();
     await expect(page.getByText("276 days overdue", { exact: true }).filter({ visible: true }).first()).toBeVisible();
 
-    await chips(page).getByRole("button", { name: "Overdue", exact: true }).click();
-    await chips(page).getByRole("button", { name: "Due soon", exact: true }).click();
+    await chips(page).getByRole("button", { name: /^Overdue 2 / }).click();
+    await chips(page).getByRole("button", { name: /^Due soon 1 / }).click();
     await expect(page).toHaveURL(/band=overdue&band=due_soon/);
     await expect(bill(page, "4410275")).toBeVisible();
     await expect(bill(page, "4410560")).toBeVisible();
@@ -55,4 +55,14 @@ test.describe("Export proceeds countdown (RLS-01)", () => {
     await expect(bill(page, "4410275")).toBeVisible();
     await noHorizontalScroll(page);
   });
+});
+
+test("mobile countdown links name both the bill and visible customer", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/payments/realisation/countdown");
+  const card = page.locator('main li div[role="link"]').filter({ hasText: "4410981" });
+  await expect(card).toHaveAccessibleName(/4410981.*Rhein Chemie Handels GmbH/);
+  await card.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
 });

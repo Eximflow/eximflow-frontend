@@ -479,7 +479,7 @@ export function FilterBar<Row>({ list, searchPlaceholder, groupOptions = [], sor
           {groupOptions.length > 0 && (
             <Menu
               label={t("filter.groupBy")}
-              trigger={(p) => <ToolButton {...p} ref={p.ref as (el: HTMLButtonElement | null) => void} icon={<IconGroup size={14} />} label={t("filter.group")} value={groupLabel} aria-label={groupLabel ? t("filter.groupedBy", { field: groupLabel }) : t("filter.groupBy")} />}
+              trigger={(p) => <ToolButton {...p} ref={p.ref as (el: HTMLButtonElement | null) => void} icon={<IconGroup size={14} />} label={t("filter.group")} value={groupLabel} aria-label={groupLabel ? `${t("filter.group")} ${groupLabel}` : t("filter.group")} />}
               items={[
                 { id: "none", label: t("filter.noGrouping"), checked: list.group === null, onSelect: () => list.set({ group: null }) },
                 ...groupOptions.map((g, i) => ({ id: g.id, label: g.label, separator: i === 0, checked: list.group === g.id, onSelect: () => list.set({ group: g.id }) })),
@@ -496,7 +496,7 @@ export function FilterBar<Row>({ list, searchPlaceholder, groupOptions = [], sor
                   icon={<IconSort size={14} />}
                   label={t("filter.sort")}
                   value={sortLabel ? `${sortLabel} ${sort0?.desc ? "↓" : "↑"}` : undefined}
-                  aria-label={sortLabel ? t("filter.sortedBy", { field: sortLabel, direction: sort0?.desc ? t("filter.descending") : t("filter.ascending") }) : t("filter.sortBy")}
+                  aria-label={sortLabel ? `${t("filter.sort")} ${sortLabel}, ${sort0?.desc ? t("filter.descending") : t("filter.ascending")}` : t("filter.sort")}
                 />
               )}
               items={[
