@@ -16,6 +16,7 @@ import { emptyGridRow, isBlankRow, liveTotals, parseNumberCell, rowsFromLines, t
 import { quotationsApi, useUpdateQuotation } from "@/lib/api/quotations";
 import { minorUnits } from "@/lib/api/sales/currency";
 import { formatMoney } from "@/lib/format";
+import { mergeEditor } from "./merge-editor";
 import { useSalesT } from "../shared";
 
 export type QRow = QuoteGridRow & GridRow;
@@ -74,7 +75,9 @@ export function QuoteEditor({
   const update = useUpdateQuotation(q.id);
   const version = useRef(q.version);
   const [status, setStatus] = useState<SaveStatus>(() => ({ kind: "saved", at: Date.now() }));
-  const [conflict, setConflict] = useState<Quotation | null>(null);
+  const baseline = useRef(state);
+  const [conflict, setConflict] = useState<{ version: number; base: EditorState; latest: EditorState } | null>(null);
+  const resolution = conflict && mergeEditor(conflict.base, state, conflict.latest, t, costsVisible);
   const [dirty, setDirty] = useState(false);
   const stateRef = useRef(state);
   useLayoutEffect(() => {
@@ -105,6 +108,7 @@ export function QuoteEditor({
         const body = updateBody(s.rows, s.terms, { incoterm_place: s.header.incoterm_place || null, payment_terms: s.header.payment_terms || null, valid_until: s.header.valid_until || null, notes: s.header.notes || null }, { includeCosts: costsVisible });
         const saved = await update.mutateAsync({ body, version: version.current });
         version.current = saved.version;
+        baseline.current = s;
         onSaved?.(body);
         // mutateAsync settles after the post-save refetch: an edit made meanwhile stays unsaved (and autosaves next).
         if (stateRef.current === s) {
@@ -115,8 +119,13 @@ export function QuoteEditor({
         return true;
       } catch (err) {
         if (isApiError(err, "precondition_failed")) {
-          setConflict(await quotationsApi.get(q.id));
-          setStatus({ kind: "conflict" });
+          try {
+            const latest = await quotationsApi.get(q.id);
+            setConflict({ version: latest.version, base: baseline.current, latest: editorStateFrom(latest) });
+            setStatus({ kind: "conflict" });
+          } catch (readError) {
+            setStatus({ kind: "error", message: errorText(readError) });
+          }
         } else setStatus({ kind: "error", message: errorText(err) });
         return false;
       }
@@ -222,9 +231,20 @@ export function QuoteEditor({
   const [insMode, setInsMode] = useState<"rate" | "amount">(insuranceMode);
   const [discMode, setDiscMode] = useState<"pct" | "amount">(state.terms.discount_amount ? "amount" : "pct");
 
+  const resolve = (next: EditorState) => {
+    if (!conflict) return;
+    version.current = conflict.version;
+    baseline.current = conflict.latest;
+    stateRef.current = next;
+    setState(next);
+    setInsMode(next.terms.insurance_rate_pct || (!next.terms.insurance_amount && chargeRules(next.terms.incoterm).insurance === "required") ? "rate" : "amount");
+    setDiscMode(next.terms.discount_amount ? "amount" : "pct");
+    setConflict(null);
+  };
+
   return (
     <div className="flex flex-col gap-5" data-testid="quote-editor">
-      {conflict && (
+      {conflict && resolution && (
         <Banner
           tone="warn"
           action={
@@ -232,8 +252,7 @@ export function QuoteEditor({
               <Button
                 size="sm"
                 onClick={() => {
-                  version.current = conflict.version;
-                  setConflict(null);
+                  resolve(resolution.state);
                   void save(true);
                 }}
               >
@@ -243,10 +262,8 @@ export function QuoteEditor({
                 size="sm"
                 variant="ghost"
                 onClick={() => {
-                  version.current = conflict.version;
+                  resolve(conflict.latest);
                   setDirty(false);
-                  setState(editorStateFrom(conflict));
-                  setConflict(null);
                   setStatus({ kind: "saved", at: Date.now() });
                 }}
               >
@@ -256,6 +273,20 @@ export function QuoteEditor({
           }
         >
           {t("conflict.quotation", { version: conflict.version })}
+          {resolution.differences.length > 0 && (
+            <table className="mt-2 w-full table-fixed text-start [overflow-wrap:anywhere]">
+              <thead><tr><th /><th>{t("conflict.keepMine")}</th><th>{t("conflict.takeTheirs")}</th></tr></thead>
+              <tbody>
+                {resolution.differences.map(({ label, mine, theirs }, i) => (
+                  <tr key={i}>
+                    <th scope="row" className="text-start">{label}</th>
+                    <td className="whitespace-pre-wrap">{mine || "—"}</td>
+                    <td className="whitespace-pre-wrap">{theirs || "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </Banner>
       )}
       {autosavePaused && dirty && editable && (
