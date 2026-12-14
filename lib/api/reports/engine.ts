@@ -197,7 +197,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
         const amount = rates.convert(c.amount_inr, "INR");
         return {
           id: c.id,
-          href: `/incentives/${c.id}`,
+          href: `/payments/incentives?id=${c.id}`,
           tone: c.status === "rejected" ? "block" : c.status === "not_claimed" && age > 30 ? "warn" : null,
           cells: { declaration: c.invoice.declaration, shipment: c.invoice.shipment.ref, scheme: c.scheme, amount, status: c.status, claimed_on: c.claimed_on, credited_on: c.credited_on, age_days: age },
           dims: { scheme: c.scheme, status: c.status, shipped, shipped_month: monthKey(shipped) },
