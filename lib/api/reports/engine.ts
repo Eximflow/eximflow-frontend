@@ -211,7 +211,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
         const realisation = compareExact(outstanding, "0") <= 0 ? "realised" : compareExact(i.paid, "0") > 0 ? "part_realised" : "open";
         return {
           id: i.id,
-          href: `/invoices/${i.id}`,
+          href: `/payments/invoices/${i.id}`,
           cells: {
             invoice: i.number,
             invoice_date: i.issued,
