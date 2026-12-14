@@ -70068,6 +70068,32 @@
             "title": "Id",
             "type": "string"
           },
+          "job_work_order_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Work Order Id"
+          },
+          "job_work_receipt_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Work Receipt Id"
+          },
           "location_id": {
             "anyOf": [
               {
@@ -70473,6 +70499,32 @@
             "format": "uuid",
             "title": "Id",
             "type": "string"
+          },
+          "job_work_order_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Work Order Id"
+          },
+          "job_work_receipt_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Job Work Receipt Id"
           },
           "location_id": {
             "anyOf": [

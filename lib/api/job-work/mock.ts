@@ -469,14 +469,15 @@ const mock = {
       }
       if (!location) throw unprocessable("location_required", "Choose where the goods are received.");
     }
+    const receiptId = newId(K + 2);
     for (const p of pending) {
       if (!mockProduct(p.product_id)) continue;
-      const created = addJobWorkLot({ product_id: p.product_id, location_id: location!, batch_number: p.batch, quantity: p.quantity, reference: r.ref });
+      const created = addJobWorkLot({ orderId: r.id, receiptId, product_id: p.product_id, location_id: location!, batch_number: p.batch, quantity: p.quantity, reference: r.ref });
       const line = lines[p.n];
       line.lot_id = created.id;
       line.lot_ref = created.ref;
     }
-    const receipt: JobWorkReceipt = { id: newId(K + 2), received_on: b.received_on, return_ref: b.return_ref ?? null, return_date: b.return_date ?? null, location_id: location, notes: b.notes ?? null, lines, created_at: nowIso() };
+    const receipt: JobWorkReceipt = { id: receiptId, received_on: b.received_on, return_ref: b.return_ref ?? null, return_date: b.return_date ?? null, location_id: location, notes: b.notes ?? null, lines, created_at: nowIso() };
     const receivedBefore = sum(r.receipts.flatMap((rc) => rc.lines).filter((l) => l.kind === "output").map((l) => l.quantity));
     const materialOpen = r.issues.some((i) => cmp(sub(i.quantity, used.get(i.id) ?? "0"), 0) > 0);
     const status = statusAfterReceipt(r.status, toPlain(add(receivedBefore, receivedNow)), r.output_quantity, materialOpen);

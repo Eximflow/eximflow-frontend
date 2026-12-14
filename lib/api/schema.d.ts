@@ -37037,6 +37037,16 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Job Work Order Id
+             * @default null
+             */
+            job_work_order_id: string | null;
+            /**
+             * Job Work Receipt Id
+             * @default null
+             */
+            job_work_receipt_id: string | null;
             /** Location Id */
             location_id: string | null;
             /** Location Label */
@@ -37151,6 +37161,16 @@ export interface components {
              * Format: uuid
              */
             id: string;
+            /**
+             * Job Work Order Id
+             * @default null
+             */
+            job_work_order_id: string | null;
+            /**
+             * Job Work Receipt Id
+             * @default null
+             */
+            job_work_receipt_id: string | null;
             /** Location Id */
             location_id: string | null;
             /** Location Label */

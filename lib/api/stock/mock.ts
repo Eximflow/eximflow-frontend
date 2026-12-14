@@ -183,6 +183,8 @@ function insertLot(body: LotCreate, source: LotDetail["source"], kind: LotMoveme
       supplier_name: supplier?.name ?? null,
       goods_receipt_id: null,
       goods_receipt_ref: null,
+      job_work_order_id: null,
+      job_work_receipt_id: null,
       purchase_order_line_id: null,
       location_id: body.location_id ?? null,
       location_label: body.location_label ?? null,
@@ -208,8 +210,11 @@ function insertLot(body: LotCreate, source: LotDetail["source"], kind: LotMoveme
 
 
 /** Job work output (the backend's `receive_from_job_work`): a lot of source `job_work` in the product's own unit, with a `receipt` movement. */
-export function addJobWorkLot(args: { product_id: string; location_id: string; batch_number: string | null; quantity: string; reference: string }): LotDetail {
-  return insertLot({ product_id: args.product_id, destination: "warehouse", location_id: args.location_id, batch_number: args.batch_number, quantity: args.quantity, reason: "Output of job work" }, "job_work", "receipt", args.reference);
+export function addJobWorkLot(args: { orderId: string; receiptId: string; product_id: string; location_id: string; batch_number: string | null; quantity: string; reference: string }): LotDetail {
+  const lot = insertLot({ product_id: args.product_id, destination: "warehouse", location_id: args.location_id, batch_number: args.batch_number, quantity: args.quantity, reason: "Output of job work" }, "job_work", "receipt", args.reference);
+  lot.job_work_order_id = args.orderId;
+  lot.job_work_receipt_id = args.receiptId;
+  return lot;
 }
 
 export const mockStockApi: StockApi = {
@@ -322,6 +327,8 @@ export const mockStockApi: StockApi = {
               supplier_name: supplier?.name ?? null,
               goods_receipt_id: receiptId,
               goods_receipt_ref: ref,
+              job_work_order_id: null,
+              job_work_receipt_id: null,
               purchase_order_line_id: pl.id,
               location_id: body.location_id ?? null,
               location_label: body.location_label ?? null,
