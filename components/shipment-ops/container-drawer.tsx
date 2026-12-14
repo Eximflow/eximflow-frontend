@@ -78,7 +78,9 @@ export function ContainerDrawer({ facts, container, others, onClose }: { facts: 
   const [tried, setTried] = useState(false);
   const [server, setServer] = useState<{ fields: Record<string, string>; message: string | null }>({ fields: {}, message: null });
   const set = <K extends keyof Values>(k: K, x: Values[K]) => setV((p) => ({ ...p, [k]: x }));
-  const result = validateContainerForm(v, others.filter((o) => o.id !== container?.id));
+  // A seal can still be in the input when Save or the keyboard shortcut is used.
+  const values = { ...v, seal_numbers: [...(v.seal_numbers ?? []), ...parseSeals(v.seal_draft ?? "")] };
+  const result = validateContainerForm(values, others.filter((o) => o.id !== container?.id));
   const type = describeContainerType(v.size_type);
   const spec = typicalSpecs(type?.code);
   const busy = create.isPending || update.isPending;
@@ -108,7 +110,7 @@ export function ContainerDrawer({ facts, container, others, onClose }: { facts: 
     setTried(true);
     setServer({ fields: {}, message: null });
     if (Object.keys(result.errors).length) return;
-    const body = toContainerCreate({ ...v, booking_id: v.booking_id ?? booking?.id ?? null });
+    const body = toContainerCreate({ ...values, booking_id: v.booking_id ?? booking?.id ?? null });
     try {
       const r = await write.run((ifMatch) => (container ? update.mutateAsync({ containerId: container.id, body, opts: { ifMatch } }) : create.mutateAsync({ body, opts: { ifMatch } })));
       if (r) {
