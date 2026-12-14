@@ -3,13 +3,18 @@ import type { ShellIconName } from "./nav-icons";
 
 /**
  * Where a record opens. Record pages own their routes; this is the one map every shell surface uses.
- * Partial: subject types the backend added later (samples, supplier bills…) have no link yet and open nothing.
+ * Some records need a parent ID unavailable in a search hit. Leave those non-interactive.
  */
 const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> = {
   party: (id) => `/parties/${id}`,
   product: (id) => `/products/${id}`,
   lot: (id) => `/stock/lots/${id}`,
   job_work_order: (id) => `/purchasing/job-work/${id}`,
+  vendor_bill: (id) => `/payments/costs?segment=supplier&id=${id}`,
+  fx_contract: (id) => `/payments/forwards?id=${id}`,
+  case: (id) => `/cases/${id}`,
+  claim: (id) => `/claims/${id}`,
+  return: (id) => `/returns/${id}`,
   requirement: (id) => `/sales/enquiries/${id}`,
   quotation: (id) => `/sales/quotations/${id}`,
   sales_order: (id) => `/sales/orders/${id}`,
@@ -24,16 +29,27 @@ const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> =
   company_registration: () => `/settings/registrations`,
   invoice_note: (id) => `/payments/invoices?note=${id}`,
   inward_remittance: (id) => `/payments/realisation/irm?id=${id}`,
-  realisation_certificate: (id) => `/payments/realisation/certificates?id=${id}`,
-  customs_declaration: (id) => `/customs?id=${id}`,
-  bank_submission: (id) => `/bank-submissions?id=${id}`,
+  customs_declaration: (id) => `/customs/${id}`,
+  bank_submission: (id) => `/bank-submissions/${id}`,
   price_list: (id) => `/price-lists/${id}`,
   bank_guarantee: (id) => `/guarantees/${id}`,
   approval: (id) => `/approvals?id=${id}`,
 };
 
-export function subjectHref(type: string | null | undefined, id: string | null | undefined): string | null {
+// These registers search by the displayed reference, not the UUID or the original search term.
+const REGISTER: Partial<Record<SubjectType, string>> = {
+  goods_receipt: "/purchasing/receipts",
+  supplier_rfq: "/purchasing/rfqs",
+  realisation_certificate: "/payments/realisation/certificates",
+  scrip: "/payments/incentives/scrips",
+};
+
+export function subjectHref(type: string | null | undefined, id: string | null | undefined, label?: string): string | null {
   if (!type || !id) return null;
+  if (Object.hasOwn(REGISTER, type)) {
+    return label?.trim() ? `${REGISTER[type as SubjectType]}?q=${encodeURIComponent(label.trim())}` : null;
+  }
+  if (!Object.hasOwn(ROUTE, type)) return null;
   const fn = ROUTE[type as SubjectType | "approval"];
   return fn ? fn(encodeURIComponent(id)) : null;
 }

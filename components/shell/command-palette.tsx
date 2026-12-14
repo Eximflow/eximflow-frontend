@@ -89,7 +89,7 @@ export function CommandPalette() {
         run: nav(`/purser?q=${encodeURIComponent(q)}`),
       });
     for (const h of records.data?.items ?? []) {
-      const href = subjectHref(h.subject_type, h.subject_id);
+      const href = subjectHref(h.subject_type, h.subject_id, h.subject.label);
       if (!href) continue;
       out.push({
         key: `rec-${h.subject_type}-${h.subject_id}`,
