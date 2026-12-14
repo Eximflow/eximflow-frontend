@@ -1,5 +1,7 @@
 "use client";
 
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
+
 // POR-02 Partner portal: shipments (CHA, forwarder) · POR-05 Buyer portal · POR-06 Supplier portal
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -336,7 +338,17 @@ function PurchaseOrdersTab() {
   );
 }
 
+// The Documents tab loads shipment details for each row in the shipment list.
+const requiredReads: Record<PortalTab, string[]> = {
+  orders: ["/portal/orders"],
+  shipments: ["/portal/shipments"],
+  documents: ["/portal/shipments", "/portal/shipments/{shipment_id}"],
+  invoices: ["/portal/invoices"],
+  purchase_orders: ["/portal/purchase-orders"],
+};
+
 export function PortalScreen() {
+  const settings = useT("settings");
   const t = useT("portals");
   const params = useSearchParams();
   const requested = params.get("tab") as PortalTab | null;
@@ -345,6 +357,9 @@ export function PortalScreen() {
       {(s) => {
         const tabs = tabsFor(s);
         const tab = requested && tabs.includes(requested) ? requested : tabs[0];
+        if (!tab || !requiredReads[tab].every(supportsServiceRead)) {
+          return <p role="status">{settings("integrations.notAvailable")}</p>;
+        }
         const screen = s.user.kind === "buyer" ? "POR-05" : s.user.kind === "supplier" ? "POR-06" : "POR-02";
         return (
           <div data-screen={screen} className="flex flex-col gap-5">

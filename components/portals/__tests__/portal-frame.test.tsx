@@ -16,7 +16,7 @@ const nav = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn(
 vi.mock("next/navigation", () => ({
   useRouter: () => nav,
   usePathname: () => "/portal",
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 
 /** Stand-in for Clerk (never loaded in unit tests): the frame only asks whether Clerk is signed in and to sign out. */
@@ -31,6 +31,9 @@ vi.mock("@/components/shell/access/clerk", () => ({
   },
 }));
 
+import { PortalScreen } from "../portal-screen";
+import { PortalPoScreen } from "../portal-po-screen";
+import { PortalShipmentScreen } from "../portal-shipment-screen";
 import { PortalFrame } from "../portal-frame";
 import { portalSignInUrl, safePortalNext } from "../portal-sign-in";
 
@@ -299,4 +302,22 @@ describe("portal frame on the real API (#95)", () => {
     expect(await screen.findByRole("heading", { name: "This account has no portal access" })).toBeTruthy();
     expect(screen.queryAllByRole("navigation")).toHaveLength(0);
   });
+});
+
+describe("external portal record availability", () => {
+  it.each(["orders", "shipments", "documents", "invoices", "purchase_orders", "shipment-detail", "po-detail"])(
+    "shows an unavailable state without calling uncontracted %s routes",
+    async (tab) => {
+      window.history.replaceState({}, "", "/portal?tab=" + tab);
+      const supplier = tab === "purchase_orders" || tab === "po-detail";
+      responses.push(
+        ok(supplier ? { ...ME, user: { ...ME.user, kind: "supplier" }, capabilities: { ...ME.capabilities, purchase_orders: true } } : ME),
+        problem(404, "not_found"),
+      );
+      const page = tab === "shipment-detail" ? <PortalShipmentScreen id="shipment" /> : tab === "po-detail" ? <PortalPoScreen id="po" /> : <PortalScreen />;
+      render(<Providers><SessionContext.Provider value={session()}>{page}</SessionContext.Provider></Providers>);
+      expect(await screen.findByText("Not available in this workspace yet")).toBeTruthy();
+      expect(calls.map((c) => new URL(c.url).pathname)).toEqual(["/api/v1/portal/me"]);
+    },
+  );
 });
