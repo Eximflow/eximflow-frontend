@@ -199,6 +199,10 @@
     "cancelReason": "Warum stornieren Sie sie?"
   },
   "receipt": {
+    "orderAdvance": "Auftragsanzahlung",
+    "reserve": "Als Anzahlung reservieren",
+    "noOrder": "Kein passender Auftrag für den Restbetrag.",
+    "reserveConfirm": "{amount} für {order} · {buyer} reservieren? Keine Rechnung wird bezahlt.",
     "title": "Zahlungseingänge",
     "record": "Zahlung erfassen",
     "valueDate": "Wertstellung",

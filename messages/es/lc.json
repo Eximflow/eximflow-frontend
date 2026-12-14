@@ -554,7 +554,7 @@
       "noDocuments": "Estos embarques aún no tienen documentos.",
       "originals": "Originales",
       "copies": "Copias",
-      "prefilled": "Del valor de factura de los embarques",
+      "prefilled": "Según las facturas seleccionadas, menos los anticipos indicados. Revise antes de guardar.",
       "tenorPlaceholder": "p. ej. 60 días desde la fecha del B/L",
       "notes": "Notas",
       "created": "Letra {ref} guardada como borrador",

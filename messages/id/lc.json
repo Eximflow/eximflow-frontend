@@ -554,7 +554,7 @@
       "noDocuments": "Belum ada dokumen pada pengiriman ini.",
       "originals": "Asli",
       "copies": "Salinan",
-      "prefilled": "Dari nilai faktur pengiriman",
+      "prefilled": "Berdasarkan faktur yang dipilih, dikurangi uang muka yang tercantum. Periksa sebelum menyimpan.",
       "tenorPlaceholder": "mis. 60 hari dari tanggal B/L",
       "notes": "Catatan",
       "created": "Wesel {ref} disimpan sebagai draf",

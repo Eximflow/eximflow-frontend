@@ -554,7 +554,7 @@
       "noDocuments": "這些貨運暫時沒有單據。",
       "originals": "正本",
       "copies": "副本",
-      "prefilled": "取自貨運的發票金額",
+      "prefilled": "根據所選發票金額扣除列明的預付款。儲存前請核對。",
       "tenorPlaceholder": "例如：提單日期後 60 天",
       "notes": "備註",
       "created": "交單 {ref} 已儲存為草稿",

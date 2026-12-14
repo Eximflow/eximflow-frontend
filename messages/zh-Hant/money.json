@@ -199,6 +199,10 @@
     "cancelReason": "你為何取消此通知書？"
   },
   "receipt": {
+    "orderAdvance": "訂單預付款",
+    "reserve": "保留為預付款",
+    "noOrder": "沒有與餘額相符的可用訂單。",
+    "reserveConfirm": "為 {order} · {buyer} 保留 {amount} 嗎？不會核銷任何發票。",
     "title": "收款",
     "record": "記錄付款",
     "valueDate": "起息日",

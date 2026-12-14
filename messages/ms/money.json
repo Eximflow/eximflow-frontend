@@ -199,6 +199,10 @@
     "cancelReason": "Mengapa anda membatalkannya?"
   },
   "receipt": {
+    "orderAdvance": "Pendahuluan pesanan",
+    "reserve": "Simpan sebagai pendahuluan",
+    "noOrder": "Tiada pesanan yang sepadan dengan baki.",
+    "reserveConfirm": "Simpan {amount} untuk {order} · {buyer}? Tiada invois akan dibayar.",
     "title": "Resit",
     "record": "Rekod bayaran",
     "valueDate": "Tarikh nilai",

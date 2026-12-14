@@ -554,7 +554,7 @@
       "noDocuments": "Chưa có chứng từ trên các lô hàng này.",
       "originals": "Bản gốc",
       "copies": "Bản sao",
-      "prefilled": "Từ giá trị hóa đơn của các lô hàng",
+      "prefilled": "Theo các hóa đơn đã chọn, sau khi trừ khoản ứng trước ghi trên đó. Kiểm tra trước khi lưu.",
       "tenorPlaceholder": "Ví dụ: 60 ngày kể từ ngày B/L",
       "notes": "Ghi chú",
       "created": "Đã lưu bộ chứng từ {ref} dưới dạng nháp",

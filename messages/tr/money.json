@@ -199,6 +199,10 @@
     "cancelReason": "Neden iptal ediyorsunuz?"
   },
   "receipt": {
+    "orderAdvance": "Sipariş avansı",
+    "reserve": "Avans olarak ayır",
+    "noOrder": "Kalan tutarla eşleşen uygun sipariş yok.",
+    "reserveConfirm": "{order} · {buyer} için {amount} ayrılsın mı? Fatura ödenmeyecek.",
     "title": "Tahsilatlar",
     "record": "Ödemeyi kaydet",
     "valueDate": "Valör tarihi",

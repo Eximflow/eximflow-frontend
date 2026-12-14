@@ -11,6 +11,8 @@ import { formatDecimal } from "@/components/patterns";
 import { BANK_ROUTES, newBillIssues, prefillAmount, useCreateBankSubmission, type BankRoute, type BankSubmission, type NewBillIssue, type SubmissionDocumentIn } from "@/lib/api/bank-submissions";
 import { isEnded, useLettersOfCredit } from "@/lib/api/lc";
 import { useBankAccounts, useLinkedShipments, usePartySearch, useShipmentDocuments, useShipmentSearch, type ShipmentOption } from "@/lib/api/customs/lookup";
+import { useInvoiceValues } from "@/lib/api/customs/invoice-values";
+import { getApiMode } from "@/lib/api/core/config";
 import { PaddedDialog } from "@/components/customs/shared";
 import { shipmentOption } from "@/components/customs/shipment-picker";
 import { isDocType } from "@/components/lc/labels";
@@ -53,7 +55,14 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const linkError = linked.find((q) => q.error)?.error;
   const shipments = shipmentsTouched ? picked : linked.flatMap(({ data }) => (data?.direction === "export" ? [data] : []));
   const shipDocs = useShipmentDocuments(shipments.map((s) => s.id));
-  const prefill = prefillAmount(shipments.filter((s) => s.currency && s.value).map((s) => ({ currency: s.currency!, value: s.value! })));
+  const selected = shipDocs.data?.filter((d) => docs[d.id]?.on ?? true);
+  const invoices = useInvoiceValues(shipments.map((s) => s.id), selected);
+  const mockDirectory = getApiMode() === "mock" && !shipDocs.data?.some((d) => d.generated);
+  const prefill = loadingLinks || linkError || shipDocs.isFetching || shipDocs.error ? null : prefillAmount(
+    mockDirectory && shipments.every((s) => s.currency && s.value)
+      ? shipments.map((s) => ({ currency: s.currency!, value: s.value! }))
+      : invoices.values.map((v) => ({ currency: v.currency, value: v.drawn })),
+  );
   const value = amount ?? (route === "lc" && lcRec ? { amount: prefill?.currency === lcRec.currency ? prefill.amount : "", currency: lcRec.currency } : (prefill ?? { amount: "", currency: "USD" }));
 
   const documents: SubmissionDocumentIn[] = (shipDocs.data ?? [])
@@ -88,7 +97,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
   const save = async () => {
     setAttempted(true);
     setError(null);
-    if (issues.length || !bank || loadingLinks || shipDocs.isLoading || linkError) return;
+    if (issues.length || !bank || loadingLinks || shipDocs.isFetching || invoices.loading || linkError) return;
     try {
       const b = await create.mutateAsync(input);
       toast(t("bank.create.created", { ref: b.ref }), { tone: "ok" });
@@ -113,7 +122,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
           <Button variant="ghost" onClick={onClose} disabled={create.isPending}>
             {t("shared.cancel")}
           </Button>
-          <Button variant="primary" onClick={() => void save()} disabled={loadingLinks || shipDocs.isLoading || !!linkError} loading={create.isPending}>
+          <Button variant="primary" onClick={() => void save()} disabled={loadingLinks || shipDocs.isFetching || invoices.loading || !!linkError} loading={create.isPending}>
             {t("bank.create.save")}
           </Button>
         </>
@@ -186,7 +195,7 @@ export function NewBillDialog({ open, onClose, onCreated, lcId, shipmentId }: { 
           </fieldset>
         )}
         <div className="grid gap-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)_minmax(0,1fr)]">
-          <MoneyInput label={t("bank.create.amount")} value={value} onChange={setAmount} currencyLocked={route === "lc" && !!lcRec} required error={fieldError("amount") ?? fieldError("currency")} hint={prefill && !amount ? t("bank.create.prefilled") : undefined} />
+          <MoneyInput label={t("bank.create.amount")} value={value} onChange={setAmount} currencyLocked={route === "lc" && !!lcRec} required error={fieldError("amount") ?? fieldError("currency")} hint={prefill && !amount && value.amount ? t("bank.create.prefilled") : undefined} />
           <NumberInput label={t("bank.create.tenorDays")} value={tenorDays} onChange={setTenorDays} min="0" max="720" error={fieldError("tenor_days")} />
           <TextInput label={t("bank.create.tenor")} value={tenorText} onChange={setTenorText} placeholder={t("bank.create.tenorPlaceholder")} optional />
         </div>

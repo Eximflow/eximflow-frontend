@@ -554,7 +554,7 @@
       "noDocuments": "Aucun document sur ces expéditions pour l’instant.",
       "originals": "Originaux",
       "copies": "Copies",
-      "prefilled": "D’après la valeur facturée des expéditions",
+      "prefilled": "D’après les factures sélectionnées, déduction faite des avances indiquées. Vérifiez avant d’enregistrer.",
       "tenorPlaceholder": "p. ex. 60 jours date de connaissement",
       "notes": "Notes",
       "created": "Remise {ref} enregistrée en brouillon",

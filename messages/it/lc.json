@@ -538,7 +538,7 @@
       "noDocuments": "Nessun documento su queste spedizioni per ora.",
       "originals": "Originali",
       "copies": "Copie",
-      "prefilled": "Dal valore fattura delle spedizioni",
+      "prefilled": "Dalle fatture selezionate, al netto degli anticipi indicati. Verifica prima di salvare.",
       "tenorPlaceholder": "es. 60 giorni dalla data del B/L",
       "notes": "Note",
       "created": "Distinta {ref} salvata come bozza",

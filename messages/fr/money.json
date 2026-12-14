@@ -199,6 +199,10 @@
     "cancelReason": "Pourquoi l’annulez-vous ?"
   },
   "receipt": {
+    "orderAdvance": "Acompte sur commande",
+    "reserve": "Réserver comme acompte",
+    "noOrder": "Aucune commande admissible ne correspond au solde.",
+    "reserveConfirm": "Réserver {amount} pour {order} · {buyer} ? Aucune facture ne sera réglée.",
     "title": "Encaissements",
     "record": "Enregistrer un paiement",
     "valueDate": "Date de valeur",

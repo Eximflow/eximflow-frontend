@@ -554,7 +554,7 @@
       "noDocuments": "这些货运暂无单证。",
       "originals": "正本",
       "copies": "副本",
-      "prefilled": "来自货运的发票金额",
+      "prefilled": "根据所选发票金额扣除列明的预付款。保存前请核对。",
       "tenorPlaceholder": "例如：提单日期起 60 天",
       "notes": "备注",
       "created": "票据 {ref} 已保存为草稿",

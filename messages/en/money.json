@@ -199,6 +199,10 @@
     "cancelReason": "Why are you cancelling it?"
   },
   "receipt": {
+    "orderAdvance": "Order advance",
+    "reserve": "Hold as order advance",
+    "noOrder": "No eligible order matches the remaining amount.",
+    "reserveConfirm": "Reserve {amount} for {order} · {buyer}? No invoice will be paid.",
     "title": "Receipts",
     "record": "Record payment",
     "valueDate": "Value date",

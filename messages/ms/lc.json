@@ -554,7 +554,7 @@
       "noDocuments": "Belum ada dokumen pada penghantaran ini.",
       "originals": "Salinan asal",
       "copies": "Salinan",
-      "prefilled": "Daripada nilai invois penghantaran",
+      "prefilled": "Berdasarkan invois yang dipilih selepas ditolak pendahuluan yang dinyatakan. Semak sebelum menyimpan.",
       "tenorPlaceholder": "cth. 60 hari dari tarikh B/L",
       "notes": "Nota",
       "created": "Bil {ref} disimpan sebagai draf",
