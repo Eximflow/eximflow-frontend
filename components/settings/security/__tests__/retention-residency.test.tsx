@@ -109,11 +109,13 @@ describe("residency card (AC2, AC3, AC4)", () => {
     setMockHome({ country: "AE" });
     expect(mockResidency().home_cell).toBe("me-central-1");
   });
-  it("falls back to the country name when the entity list has no name", async () => {
+  it("falls back to country and separates source annotations from web links", async () => {
     setApiMode("http");
     vi.stubGlobal("fetch", vi.fn(async (url: string) => {
       const path = new URL(url, "http://x").pathname.replace(/^\/api\/v1/, "");
-      if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [{ entity_id: "3f2c8c1e-0000-4000-8000-000000000001", country: "DE", suggested_cells: ["eu-central-1"], matches_suggestion: false, rules: [] }] });
+      if (path === "/workspace/residency") return json({ home_cell: "in-west-1", entities: [{ entity_id: "3f2c8c1e-0000-4000-8000-000000000001", country: "DE", suggested_cells: ["eu-central-1"], matches_suggestion: false, rules: [{
+        summary: "Region policy", sources: ["https://example.org/rule(2026).pdf (section 1, revision 3)", "https://example.org/legal?q=1", "Printed guidance", "javascript:void(0)"],
+      }] }] });
       if (path === "/workspace") return json(tenantFixture());
       return json(path === "/me" ? mockMe() : { title: "Not found", status: 404, detail: "Not found" }, path === "/me" ? 200 : 404);
     }));
@@ -122,7 +124,11 @@ describe("residency card (AC2, AC3, AC4)", () => {
         <ResidencyCard />
       </Providers>,
     );
-    expect(await screen.findByRole("region", { name: "Legal entity in Germany" })).toBeTruthy();
+    const region = await screen.findByRole("region", { name: "Legal entity in Germany" });
+    const links = within(region).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["https://example.org/rule(2026).pdf", "https://example.org/legal?q=1"]);
+    expect(region.textContent).toContain("(section 1, revision 3)");
+    expect(region.textContent).toContain("Printed guidance");
   });
   it("a 403 names the missing permission in the error panel", async () => {
     setApiMode("http");
