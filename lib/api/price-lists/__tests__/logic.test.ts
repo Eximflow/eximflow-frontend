@@ -140,7 +140,7 @@ describe("grid (PRL-02)", () => {
   it("maps lines to rows and rows to the PUT body", () => {
     const rows = toGridRows([
       { id: "b", product_id: "p1", sku: "A", product_name: "A", product_archived: false, packing_id: null, packing_name: null, unit: "KGM", moq: null, unit_price: "2", breaks: [], position: 1, notes: null },
-      { id: "a", product_id: "p1", sku: "A", product_name: "A", product_archived: false, packing_id: "k1", packing_name: "Bag", unit: "KGM", moq: "100", unit_price: "1", breaks: [{ min_quantity: "500", unit_price: "0.9" }], position: 0, notes: "n" },
+      { id: "a", product_id: "p1", sku: "A", product_name: "A", product_archived: false, packing_id: "k1", packing_name: "Bag", unit: "KGM", moq: "100.000000", unit_price: "1", breaks: [{ min_quantity: "500", unit_price: "0.9" }], position: 0, notes: "n" },
     ]);
     expect(rows.map((r) => r.key)).toEqual(["a", "b"]);
     rows[0].breaks.push({ min_quantity: "200", unit_price: "0.95" });
