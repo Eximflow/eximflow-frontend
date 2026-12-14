@@ -5,7 +5,7 @@ import { pid, specRevisionFixtures } from "@/lib/api/products/fixtures";
 import { dayKey } from "@/lib/dates";
 import { mockStockApi as api, resetStockMock } from "../index";
 import { defaultSpec, resultsBody, concessionIssue } from "../logic";
-import { judgeResult } from "../judge";
+import { inspectionOutcomeOf, judgeResult } from "../judge";
 import { lotId } from "../fixtures";
 
 async function err(p: Promise<unknown>): Promise<ApiError> {
@@ -38,6 +38,16 @@ describe("QC-01 mock: the backend judges", () => {
     expect(page.items[0]).toMatchObject({ status: "completed", outcome: "pass", outcome_label: "Passed", disposition: "accepted", counts: { parameters: 3, passed: 3, missing: 0 } });
     expect(page.items[0]).not.toHaveProperty("results");
     expect((await api.inspections({ outcome: "fail" })).items.map((i) => i.lot_id)).toEqual([lotId(5)]);
+  });
+
+  it("keeps missing QA pack width distinct from out-of-range and includes both limits", () => {
+    const width = { ...param("Water"), name: "QA pack width", unit: "mm", required: true, min_value: "80", max_value: "90", min_inclusive: true, max_inclusive: true, round_to: null };
+    expect(inspectionOutcomeOf([width], new Map())).toBe("incomplete");
+    for (const [value, expected] of [["79", "fail"], ["80", "pass"], ["90", "pass"], ["91", "fail"]]) {
+      const result = judgeResult(width, value);
+      expect(result.outcome).toBe(expected);
+      expect(inspectionOutcomeOf([width], new Map([[width.id, result.outcome]]))).toBe(expected);
+    }
   });
 
   it("judges every result and the inspection from the spec, never from the request", async () => {
