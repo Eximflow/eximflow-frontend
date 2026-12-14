@@ -1,22 +1,23 @@
 /* EximFlow service worker: offline app shell + web push (approvals, deadlines).
  * - Static build assets and brand images: cache first (they are content-hashed or versioned).
- * - Page navigations: network first; when offline, the last copy of that page, else /offline.html.
+ * - Navigations can contain private data. Never store them or replay them across sessions.
  * - API calls are never cached here (TanStack Query owns data freshness).
  */
-const VERSION = "ef-shell-v1";
-const STATIC = `${VERSION}-static`;
-const PAGES = `${VERSION}-pages`;
+const STATIC = "ef-shell-v2-static";
+const RETIRED = new Set(["ef-shell-v1-static", "ef-shell-v1-pages"]);
 const PRECACHE = ["/offline.html", "/brand/eximflow-mark.png", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(STATIC).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // A redirect to sign-in must fail installation, never replace the offline document.
+  const requests = PRECACHE.map((path) => new Request(new URL(path, self.location.origin), { redirect: "error", cache: "reload" }));
+  event.waitUntil(caches.open(STATIC).then((cache) => cache.addAll(requests)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => !k.startsWith(VERSION)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => RETIRED.has(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -28,34 +29,22 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/") || url.pathname.startsWith("/icons/")) {
-    event.respondWith(
-      caches.match(req).then(
-        (hit) =>
-          hit ||
-          fetch(req).then((res) => {
-            if (res.ok) {
-              const copy = res.clone();
-              caches.open(STATIC).then((c) => c.put(req, copy));
-            }
-            return res;
-          }),
-      ),
-    );
+  if (req.mode === "navigate") {
+    event.respondWith(fetch(req).catch(() => caches.open(STATIC).then((cache) => cache.match("/offline.html"))));
     return;
   }
 
-  if (req.mode === "navigate") {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/brand/") || url.pathname.startsWith("/icons/")) {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(PAGES).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("/offline.html"))),
+      caches.open(STATIC).then(async (cache) => {
+        const hit = await cache.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok && !res.redirected && !res.headers.get("content-type")?.toLowerCase().includes("text/html") && !/private|no-store/i.test(res.headers.get("cache-control") ?? "")) {
+          await cache.put(req, res.clone()).catch(() => {});
+        }
+        return res;
+      }),
     );
   }
 });
