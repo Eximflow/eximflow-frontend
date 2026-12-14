@@ -103,9 +103,9 @@ export function LicenceScreen({ id }: { id: string }) {
           l
             ? {
                 deadlines: [
-                  { id: "import", label: t("licence.importValidity"), at: `${l.import_valid_until}T23:59:00Z`, done: l.import_valid_until < today },
-                  { id: "eo", label: t("licence.eoDue"), at: `${l.eo_due_on}T23:59:00Z`, done: licenceObligationDone(l) },
-                  ...(l.closing_due_on ? [{ id: "closing", label: tm("licences.closingDue"), at: `${l.closing_due_on}T23:59:00Z`, done: l.status === "closed" }] : []),
+                  { id: "import", label: t("licence.importValidity"), at: l.import_valid_until, done: l.import_valid_until < today },
+                  { id: "eo", label: t("licence.eoDue"), at: l.eo_due_on, done: licenceObligationDone(l) },
+                  ...(l.closing_due_on ? [{ id: "closing", label: tm("licences.closingDue"), at: l.closing_due_on, done: l.status === "closed" }] : []),
                 ],
               }
             : undefined

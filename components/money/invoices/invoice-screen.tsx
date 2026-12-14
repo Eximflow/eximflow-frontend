@@ -249,7 +249,7 @@ export function InvoiceScreen({ id }: { id: string }) {
         rail={
           inv
             ? {
-                deadlines: inv.status === "open" || inv.status === "partially_paid" ? [{ id: "due", label: t("invoice.paymentDue"), at: `${inv.due_date}T23:59:00Z` }] : [],
+                deadlines: inv.status === "open" || inv.status === "partially_paid" ? [{ id: "due", label: t("invoice.paymentDue"), at: inv.due_date }] : [],
                 related: [
                   ...(inv.sales_order_id ? [{ id: inv.sales_order_id, ref: orders.data?.find((o) => o.id === inv.sales_order_id)?.ref ?? t("invoice.salesOrderShort"), label: t("invoice.salesOrder"), href: subjectHref("sales_order", inv.sales_order_id) ?? undefined, type: "sales_order" }] : []),
                   ...(inv.shipment_id ? [{ id: inv.shipment_id, ref: shipments.data?.find((x) => x.id === inv.shipment_id)?.ref ?? t("invoice.shipmentShort"), label: t("invoice.shipment"), href: `/shipments/${inv.shipment_id}`, type: "shipment" }] : []),

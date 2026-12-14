@@ -47,6 +47,15 @@ afterEach(() => {
 });
 
 describe("GTE-02 guarantee record (#146)", () => {
+  it("keeps guarantee expiry and claim deadlines as calendar dates", async () => {
+    await open("BG-PRF-0003");
+    await screen.findAllByText("BG-PRF-0003");
+    const deadlines = screen.getByText("Next deadlines").closest("section")!;
+    const dates = Array.from(deadlines.querySelectorAll("time"), (node) => node.dateTime);
+    expect(dates.length).toBeGreaterThan(0);
+    for (const date of dates) expect(date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it("ac3_shows_terms_linked_record_and_events", async () => {
     await open("BG-PRF-0003");
     expect((await screen.findAllByText("BG-PRF-0003")).length).toBeGreaterThan(0);

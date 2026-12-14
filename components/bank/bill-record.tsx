@@ -143,7 +143,7 @@ export function BillRecord({ id }: { id: string }) {
         rail={
           b
             ? {
-                deadlines: row?.maturity && b.status === "accepted" ? [{ id: "maturity", label: t("bank.register.columns.maturity"), at: `${row.maturity.on}T23:59:00Z` }] : [],
+                deadlines: row?.maturity && b.status === "accepted" ? [{ id: "maturity", label: t("bank.register.columns.maturity"), at: row.maturity.on }] : [],
                 related: [
                   ...(b.lc_id && b.lc_number ? [{ id: b.lc_id, ref: b.lc_number, label: t("bank.register.columns.lc"), type: "letter_of_credit", href: `/letters-of-credit/${b.lc_id}` }] : []),
                   ...(b.shipments ?? []).map((s) => ({ id: s.shipment_id, ref: s.ref, label: t("links.shipment"), type: "shipment", href: `/shipments/${s.ref}` })),
