@@ -347,7 +347,7 @@ function AtRiskTile({ s, className }: { s: OperationsSummary; className?: string
       className={cn(HOME_TILE_MIN_H.risk, className)}
       delay={4}
       aside={s.at_risk.count > 0 ? <span className="mono rounded-full bg-canvas px-2 py-0.5 text-[11.5px] text-ink-3">{s.at_risk.count}</span> : null}
-      href="/shipments?risk=at_risk"
+      href="/shipments?f=risk:in:blocking,watch&f=status:in:open,on_hold"
       hrefLabel={t("atRisk.all")}
     >
       {rows.length === 0 ? (
@@ -497,7 +497,7 @@ function PhasesTile({ s }: { s: OperationsSummary }) {
       <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {s.phases.map((p) => (
           <li key={p.phase}>
-            <Link href={`/shipments?phase=${p.phase}`} className="group/ph grid min-h-7 grid-cols-[110px_1fr_32px] items-center gap-3 rounded-chip text-[12.5px] text-ink-2 hover:text-action max-md:min-h-11 pointer-coarse:min-h-11">
+            <Link href={`/shipments?f=phase:in:${p.phase}&f=status:in:open,on_hold`} className="group/ph grid min-h-7 grid-cols-[110px_1fr_32px] items-center gap-3 rounded-chip text-[12.5px] text-ink-2 hover:text-action max-md:min-h-11 pointer-coarse:min-h-11">
               <span className="truncate">{p.label}</span>
               <span className="h-1.5 overflow-hidden rounded-full bg-line-soft" aria-hidden="true">
                 <span className={cn("block h-full rounded-full transition-[width] duration-500", p.phase === "on_hold" ? "bg-warn" : "bg-action/70 group-hover/ph:bg-action")} style={{ width: `${(p.count / max) * 100}%` }} />

@@ -247,3 +247,11 @@ describe("generate dialog: the seven new documents", () => {
     expect(viewer).toEqual({ upload: 0, generate: 0 });
   });
 });
+
+it.each(["shipment", "shipment_id", "record"])("HTTP-066 resolves %s before the first SI preview", async (key) => {
+  search = `generate=1&type=SI&${key}=EXP-0430`;
+  const preview = vi.spyOn(documentsApi, "preview");
+  render(<Providers><DocumentsScreen /></Providers>);
+  await waitFor(() => expect(preview).toHaveBeenCalled());
+  expect(preview.mock.calls.map(([body]) => body.shipment_id)).toEqual([ids.shipment("EXP-0430")]);
+});

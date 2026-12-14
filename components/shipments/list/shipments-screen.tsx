@@ -76,6 +76,7 @@ export function ShipmentsScreen() {
 
   const fields = useMemo<FilterField<ShipmentRow>[]>(
     () => [
+      { id: "status", label: t("trip.status"), type: "enum", options: (["open", "on_hold", "closed", "cancelled"] as const).map((value) => ({ value, label: t(`tracks.state.shipment.${value}`) })), value: (r) => r.status, toQuery: () => ({}) },
       { id: "phase", label: t("list.filter.phase"), type: "enum", options: PHASES.map((p) => ({ value: p, label: L.phase(p) })), value: (r) => r.phase },
       ...(["ops", "documents", "money", "regulatory"] as const).map((track) => ({
         id: track,
@@ -114,12 +115,12 @@ export function ShipmentsScreen() {
   }, [list.apiQuery]);
   const shipments = useShipmentList(query, { limit: 100 });
 
-  // Owner ("Mine") isn't an API filter: applied to the loaded rows.
-  const ownerClauses = list.clauses.filter((c) => c.field === "owner");
+  // The shipment list API does not accept owner or lifecycle status.
+  const localClauses = list.clauses.filter((c) => c.field === "owner" || c.field === "status");
   const rows = useMemo(() => {
     const all = shipments.items ?? [];
-    return ownerClauses.length ? all.filter((r) => matchAll(r, ownerClauses, fields, { me: me.data?.user_id ?? "" })) : all;
-  }, [shipments.items, ownerClauses, fields, me.data?.user_id]);
+    return localClauses.length ? all.filter((r) => matchAll(r, localClauses, fields, { me: me.data?.user_id ?? "" })) : all;
+  }, [shipments.items, localClauses, fields, me.data?.user_id]);
 
   const [bulk, setBulk] = useState<ShipmentRow[] | null>(null);
   const updateAny = useUpdateAnyShipment();

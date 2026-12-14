@@ -7,6 +7,7 @@
 // ?dispatch=new|<id> (DOC-11), each with &shipment=<id> for context.
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { useShipmentKey } from "@/lib/api/shipments/hooks";
 import { cn } from "@/lib/cn";
 import { usePermission } from "@/lib/permissions";
 import { useAiFeature } from "@/lib/api/me";
@@ -103,7 +104,11 @@ export function DocumentsScreen() {
   // The shipment checklist links with ?generate=SI&shipment_id=..., whereas
   // the library uses ?generate=1&type=SI&record=....
   const generateType = params.get("type") ?? params.get("generate");
-  const generateSource = params.get("record") ?? params.get("shipment_id") ?? shipmentForDialogs;
+  const source = params.get("record") ?? params.get("shipment_id") ?? shipmentParam;
+  const isRef = !!source && /^[A-Z]{3}-\d+$/i.test(source) && (!params.get("kind") || params.get("kind") === "shipment");
+  const knownId = source ? shipmentByRef.get(source)?.id : null;
+  const lookup = useShipmentKey(isRef && !knownId && !briefs.isLoading ? source : "");
+  const generateSource = isRef ? knownId ?? lookup.id : source;
   const requiredParam = params.get("required");
   const requiredShipment = requiredParam ? (shipmentByRef.get(requiredParam)?.id ?? requiredParam) : null;
 
@@ -306,12 +311,12 @@ export function DocumentsScreen() {
           replacesId={params.get("replaces")}
         />
       )}
-      {params.get("generate") && (
+      {params.get("generate") && !(isRef && !generateSource && (briefs.isLoading || lookup.isLoading)) && (
         <GenerateDialog
           key={JSON.stringify([generateType, generateSource])}
           open
           onClose={() => write({ generate: null, type: null, kind: null, record: null, shipment_id: null })}
-          initial={{ type: generateType, kind: params.get("kind"), recordId: generateSource ?? shipmentFilter }}
+          initial={{ type: generateType, kind: params.get("kind"), recordId: source ? generateSource : shipmentFilter }}
         />
       )}
       {requiredShipment && <RequirementsDrawer key={requiredShipment} open shipmentId={requiredShipment} onClose={() => write({ required: null })} />}

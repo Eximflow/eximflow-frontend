@@ -20,7 +20,7 @@ export const SIGN_IN_PATH = "/sign-in";
 export const PUBLIC_PREFIXES = ["/sign-in", "/sign-up", "/invitations", "/invite", "/reset", "/share", "/s", "/portal", "/offline", "/dev"] as const;
 
 export function isPublicPath(pathname: string): boolean {
-  return PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  return pathname === "/offline.html" || PUBLIC_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
 /** Outside-people portal paths: no member session data (/me, the member event stream) is loaded or opened here (#440). */

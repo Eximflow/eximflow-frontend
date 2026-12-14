@@ -32,7 +32,7 @@ function demoProxy(req: NextRequest) {
 const isPublic = createRouteMatcher(PUBLIC_PREFIXES.flatMap((p) => [p, `${p}/(.*)`]));
 
 const clerkProxy = clerkMiddleware(async (auth, req) => {
-  if (!isPublic(req)) await auth.protect({ unauthenticatedUrl: new URL(signInUrl(req.nextUrl.pathname + req.nextUrl.search), req.url).toString() });
+  if (req.nextUrl.pathname !== "/offline.html" && !isPublic(req)) await auth.protect({ unauthenticatedUrl: new URL(signInUrl(req.nextUrl.pathname + req.nextUrl.search), req.url).toString() });
 });
 
 export default isProductionDeploy || CLERK_PUBLISHABLE_KEY ? clerkProxy : demoProxy;
