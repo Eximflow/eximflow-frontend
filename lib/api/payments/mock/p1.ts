@@ -6,6 +6,8 @@
  */
 import { dayFromNow, mockError, mockPage } from "@/lib/api/core/mock";
 import type { ApiError } from "@/lib/api/core/errors";
+import { mockServiceBills } from "@/lib/api/supplier-bills/mock";
+import { vendorBillFromApi } from "../real-bills";
 import * as D from "../decimal";
 import { addDays, compareDates } from "../dates";
 import { conflict, notFound, unprocessable } from "../adapter";
@@ -1456,6 +1458,7 @@ function seedP1(): P1State {
     bill(3, 3, "KRC/1104", -12, 18, "INR", [{ category: "transport", description: "Factory to ICD Tughlakabad, 40' trailer", amount: "38000.00", tax_amount: "1900.00" }], [{ ship: 6, amount: "39900.00" }], "20000.00"),
     bill(4, 4, "VIS-26-3381", -8, 22, "INR", [{ category: "inspection", description: "Pre-shipment inspection and sampling", amount: "12500.00", tax_amount: "2250.00" }], [{ ship: 3, amount: "14750.00" }], "0", true),
     bill(5, 5, "HDFC-TS-77812", -170, -140, "INR", [{ category: "bank", description: "Collection charges and courier, documents against payment", amount: "4200.00", tax_amount: "756.00" }], [{ ship: 11, amount: "4956.00" }], "4956.00"),
+    ...mockServiceBills().map(vendorBillFromApi),
   ];
   const scrip = (n: number, number: string, face: string, issued: number, expires: number, used: string, transferred: string): Scrip => ({
     id: uid(KIND.scrip, n),
