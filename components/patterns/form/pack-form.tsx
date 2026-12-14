@@ -5,6 +5,7 @@
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useCountryPack, useRegistrationTypes } from "@/lib/api/me";
+import { checkRegistrationNumber } from "@/lib/api/registrations/logic";
 import { packCodeFor, registrationFields, taxIdFields, type PackField } from "@/lib/packs";
 import { usePatternsT, type PatternsT } from "../i18n";
 import { ErrorPanel, FormSkeleton } from "../states/states";
@@ -65,11 +66,20 @@ export function packFields(fields: readonly PackFieldSchema[], t: PatternsT): Fi
       span: f.multiple ? 2 : 1,
       section: isExpiry ? undefined : undefined,
     };
+    if (f.key === "GSTIN") base.validateOnChange = (value) => value.trim().split(/\n+/).some((v) => v.trim().length === 15);
     if (pattern && f.kind !== "date")
       base.validate = (value) => {
         const entries = f.multiple ? value.split(/\n+/).map((x) => x.trim()).filter(Boolean) : [value.trim()];
         const bad = entries.find((e) => !matches(pattern, e.toUpperCase().replace(/\s+/g, "")));
-        return bad ? t("pack.format", { field: f.label, hint: f.hint || f.label, value: bad }) : null;
+        if (bad) return t("pack.format", { field: f.label, hint: f.hint || f.label, value: bad });
+        if (f.key === "GSTIN") {
+          for (const entry of entries) {
+            if (!entry) continue;
+            const check = checkRegistrationNumber("IN", f.key, entry);
+            if (!check.ok) return check.message;
+          }
+        }
+        return null;
       };
     return base;
   });
