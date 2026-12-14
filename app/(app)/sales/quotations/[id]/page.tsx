@@ -1,3 +1,4 @@
+import { DemoPrice } from "@/components/reports/demo-record";
 // QUO-02 Quotation editor (with QUO-03 Costing tab, QUO-05..QUO-09 dialogs)
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -14,7 +15,7 @@ export default async function Page(props: PageProps<"/sales/quotations/[id]">) {
   const { id } = await props.params;
   return (
     <Suspense fallback={<RecordPageSkeleton />}>
-      <QuotationScreen id={id} />
+      <DemoPrice kind="quotation" id={id}><QuotationScreen id={id} /></DemoPrice>
     </Suspense>
   );
 }

@@ -1,3 +1,4 @@
+import { DemoRecord } from "@/components/reports/demo-record";
 // INV-02 Invoice record
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -13,7 +14,9 @@ export default async function Page(props: PageProps<"/payments/invoices/[id]">) 
   const { id } = await props.params;
   return (
     <Suspense>
-      <InvoiceScreen id={id} />
+      <DemoRecord report="export-register" id={id}>
+        <InvoiceScreen id={id} />
+      </DemoRecord>
     </Suspense>
   );
 }

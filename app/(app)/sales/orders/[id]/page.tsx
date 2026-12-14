@@ -1,3 +1,4 @@
+import { DemoPrice, DemoRecord } from "@/components/reports/demo-record";
 // SO-02 Sales order record (tabs SO-02a..g; dialogs SO-03..SO-08)
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -14,7 +15,9 @@ export default async function Page(props: PageProps<"/sales/orders/[id]">) {
   const { id } = await props.params;
   return (
     <Suspense fallback={<RecordPageSkeleton />}>
-      <SalesOrderScreen id={id} />
+      <DemoRecord report="order-book" id={id}>
+        <DemoPrice kind="sales_order" id={id}><SalesOrderScreen id={id} /></DemoPrice>
+      </DemoRecord>
     </Suspense>
   );
 }

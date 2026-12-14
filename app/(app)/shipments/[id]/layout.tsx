@@ -1,3 +1,4 @@
+import { DemoRecord } from "@/components/reports/demo-record";
 import { notFound } from "next/navigation";
 import { ShipmentRecord } from "@/components/shipments/record/shipment-record";
 import { PreloadNamespaces } from "@/lib/i18n";
@@ -16,7 +17,9 @@ export default async function ShipmentLayout(props: LayoutProps<"/shipments/[id]
   return (
     <>
       <PreloadNamespaces namespaces={RECORD_NAMESPACES} />
-      <ShipmentRecord routeKey={normaliseRef(id)}>{props.children}</ShipmentRecord>
+      <DemoRecord report="shipment-register" id={id}>
+        <ShipmentRecord routeKey={normaliseRef(id)}>{props.children}</ShipmentRecord>
+      </DemoRecord>
     </>
   );
 }
