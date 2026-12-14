@@ -199,6 +199,10 @@
     "cancelReason": "取り消す理由は何ですか？"
   },
   "receipt": {
+    "orderAdvance": "注文前受金",
+    "reserve": "前受金として確保",
+    "noOrder": "残額に一致する対象注文がありません。",
+    "reserveConfirm": "{order} · {buyer} に {amount} を確保しますか？請求書には充当されません。",
     "title": "入金",
     "record": "入金を記録",
     "valueDate": "起算日",

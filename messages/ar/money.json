@@ -199,6 +199,10 @@
     "cancelReason": "لماذا تلغيها؟"
   },
   "receipt": {
+    "orderAdvance": "دفعة مقدمة للطلب",
+    "reserve": "حجز كدفعة مقدمة",
+    "noOrder": "لا يوجد طلب مؤهل يطابق المبلغ المتبقي.",
+    "reserveConfirm": "هل تريد حجز {amount} للطلب {order} · {buyer}؟ لن يتم دفع أي فاتورة.",
     "title": "المقبوضات",
     "record": "سجّل دفعة",
     "valueDate": "تاريخ القيمة",

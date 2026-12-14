@@ -199,6 +199,10 @@
     "cancelReason": "Vì sao bạn hủy giấy báo này?"
   },
   "receipt": {
+    "orderAdvance": "Tạm ứng đơn hàng",
+    "reserve": "Giữ làm tiền tạm ứng",
+    "noOrder": "Không có đơn hàng phù hợp với số tiền còn lại.",
+    "reserveConfirm": "Giữ {amount} cho {order} · {buyer}? Không có hóa đơn nào được thanh toán.",
     "title": "Phiếu thu",
     "record": "Ghi nhận thanh toán",
     "valueDate": "Ngày hiệu lực",

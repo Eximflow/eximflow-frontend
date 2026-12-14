@@ -8,6 +8,8 @@ import * as D from "@/lib/api/payments/decimal";
 import { PAYMENT_STATUS_LABELS } from "@/lib/api/payments/copy";
 import { patchQueries, useMoneyMutation } from "@/lib/api/payments/query";
 import type { AllocateRequest, AllocateResult, Payment, PaymentCreate, PaymentDetail, PaymentPage, ReceiptQuery, StatementImportResult } from "./api";
+import type { SalesOrderRow } from "@/lib/api/sales/types";
+import { holdAdvance } from "./advance";
 import { receiptsApi } from "./mock";
 
 const p = (payment_id: string) => ({ path: { payment_id } });
@@ -79,5 +81,17 @@ export function useImportStatement() {
     mutationFn: ({ file, currency }, idempotencyKey) => receiptsApi.importStatement(file, currency, { idempotencyKey }),
     affects: ["payment"],
     idempotent: true,
+  });
+}
+
+export function useHoldAdvance() {
+  return useMoneyMutation<{ payment: PaymentDetail; order: SalesOrderRow }, PaymentDetail | null>({
+    mutationFn: ({ payment, order }) => holdAdvance(payment, order),
+    affects: ["payment"],
+    onSuccess: (qc, pay) => {
+      if (pay) qc.setQueryData(receiptKeys.detail(pay.id), pay);
+      void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["advances"] });
+    },
   });
 }
