@@ -56,6 +56,7 @@ describe("SCR-01 screening", () => {
         "p1",
       ),
     ).toEqual({ unresolved: true, latest_only: true, status: "potential_match", party_id: "p1" });
+    expect(serverFilters([{ field: "status", op: "in", values: ["partial"] }])).toEqual({ status: "clear" });
     expect(serverFilters([{ field: "status", op: "in", values: ["clear", "potential_match"] }])).toEqual({});
   });
 

@@ -14,7 +14,7 @@ import { formatDate, formatDateTime } from "@/lib/format";
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePersonName } from "@/lib/api/parties";
 import { useDecideMatch, useScreeningLists, useRunScreening, useScreening, type MatchDecide, type MatchDecision, type ScreeningMatch } from "@/lib/api/risk";
-import { contextHref, missingLists, decisionsFor, matchTone, normaliseName, scorePercent, screenedName, screeningTone, sortMatches } from "@/lib/api/risk/logic";
+import { contextHref, coverageIncomplete, missingLists, decisionsFor, matchTone, normaliseName, scorePercent, screenedName, screeningTone, sortMatches } from "@/lib/api/risk/logic";
 import { DecideDialog, useDecisionRights } from "./decide";
 
 /** Words of `name` whose normalised form appears in `other`: those are what made it a match. */
@@ -189,6 +189,7 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
   const phone = usePhone();
   const s = q.data;
   const sources = useScreeningLists();
+  const incomplete = s && coverageIncomplete(s, sources.data?.lists);
   const missing = s ? missingLists(s, sources.data?.lists) : [];
   const party = s ? screenedName(s) : "";
   const matches = useMemo(() => sortMatches(s?.matches ?? []), [s?.matches]);
@@ -226,7 +227,7 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
     const r = await rerun.mutateAsync({ partyId: s.party_id }).catch(() => null);
     if (r) {
       const name = screenedName(r);
-      if (r.status === "clear" && missingLists(r, sources.data?.lists).length) toast(t("screening.partial"), { tone: "warn" });
+      if (r.status === "clear" && coverageIncomplete(r, sources.data?.lists)) toast(t("screening.partial"), { tone: "warn" });
       else toast(r.status === "clear" ? t("screening.screenDialog.clearToast", { party: name }) : t("screening.screenDialog.matchToast", { party: name, count: r.pending_count }), { tone: r.status === "clear" ? "ok" : "warn" });
       onOpen(r.id);
     }
@@ -277,7 +278,7 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
             },
             { key: "when", label: t("screening.col.when"), value: formatDateTime(s.screened_at, { year: true }) },
             { key: "by", label: t("screening.col.by"), value: personName(s.screened_by) ?? t("screening.system") },
-            { key: "result", label: t("screening.col.result"), value: s.status === "clear" && missing.length ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(s)}>{t(`screening.status.${s.status}`)}</StatusText> },
+            { key: "result", label: t("screening.col.result"), value: s.status === "clear" && incomplete ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(s)}>{t(`screening.status.${s.status}`)}</StatusText> },
             { key: "names", label: t("screening.namesScreened"), value: <span dir="auto">{s.screened_names.join(" · ")}</span>, wide: true },
             {
               key: "lists",
@@ -296,7 +297,7 @@ export function ScreeningDrawer({ id, onClose, onOpen }: { id: string | null; on
           ]}
         />
         <section aria-label={t("screening.matchesTitle")} className="flex flex-col gap-3">
-          <h3 className="m-0 text-[13px] font-semibold text-ink">{matches.length ? t("screening.matchesCount", { count: matches.length }) : missing.length ? t("screening.noMatches") : t("screening.noMatchesLong")}</h3>
+          <h3 className="m-0 text-[13px] font-semibold text-ink">{matches.length ? t("screening.matchesCount", { count: matches.length }) : incomplete ? t("screening.noMatches") : t("screening.noMatchesLong")}</h3>
           {matches.map((m) => (
             <MatchCard key={m.id} m={m} rights={rights} active={active?.id === m.id} onFocus={() => setActiveId(m.id)} onDecide={(d) => setDeciding({ match: m, decision: d })} />
           ))}

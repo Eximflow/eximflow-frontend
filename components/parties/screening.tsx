@@ -13,7 +13,7 @@ import { formatDateTime } from "@/lib/format";
 import { usePermission } from "@/lib/permissions";
 import { usePersonName } from "@/lib/api/parties";
 import { usePartyScreenings, useRunScreening, useScreeningLists, type Screening, type ScreeningDetail } from "@/lib/api/risk";
-import { missingLists, partyScreeningState, screeningTone, type PartyScreeningState } from "@/lib/api/risk/logic";
+import { coverageIncomplete, partyScreeningState, screeningTone, type PartyScreeningState } from "@/lib/api/risk/logic";
 import { Section } from "./shared";
 
 const STATE_TONE: Record<PartyScreeningState, "ok" | "warn" | "block" | "neutral"> = { never: "neutral", clear: "ok", outdated: "warn", held: "warn", confirmed: "block" };
@@ -38,7 +38,7 @@ export function useScreenNow(partyId: string) {
   const screen = async (name: string): Promise<ScreeningDetail | null> => {
     try {
       const s = await run.mutateAsync({ partyId });
-      if (s.status === "clear" && missingLists(s, sources.data?.lists).length) toast(rt("screening.partial"), { tone: "warn" });
+      if (s.status === "clear" && coverageIncomplete(s, sources.data?.lists)) toast(rt("screening.partial"), { tone: "warn" });
       else toast(s.status === "clear" ? rt("screening.screenDialog.clearToast", { party: name }) : rt("screening.screenDialog.matchToast", { party: name, count: s.pending_count }), {
         tone: s.status === "clear" ? "ok" : "warn",
       });
@@ -145,7 +145,7 @@ export function PartyScreenings({ partyId, partyName, readOnly }: { partyId: str
             <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 text-[13px] md:px-5">
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
-                  {s.status === "clear" && missingLists(s, sources.data?.lists).length ? <StatusText tone="warn">{rt("screening.partial")}</StatusText> : <StatusText tone={screeningTone(s)}>{rt(`screening.status.${s.status}`)}</StatusText>}
+                  {s.status === "clear" && coverageIncomplete(s, sources.data?.lists) ? <StatusText tone="warn">{rt("screening.partial")}</StatusText> : <StatusText tone={screeningTone(s)}>{rt(`screening.status.${s.status}`)}</StatusText>}
                   {s.is_latest && <span className="text-[11.5px] font-medium text-ink-4">{rt("screening.tab.latest")}</span>}
                 </span>
                 <span className="text-[12.5px] text-ink-3">

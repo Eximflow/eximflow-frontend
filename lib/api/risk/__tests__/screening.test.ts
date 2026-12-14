@@ -7,6 +7,7 @@ import {
   isOutdated,
   matchTone,
   missingLists,
+  screeningResult,
   partyScreeningState,
   permissionFor,
   rollup,
@@ -27,6 +28,10 @@ describe("screening rules", () => {
     const unloaded = missing.map((list_code) => ({ list_code, enabled: true, current: null }));
     const run = { lists: used("v-new") };
     expect(missingLists(run, unloaded)).toEqual(missing);
+    expect(screeningResult({ ...run, status: "clear" })).toBe("partial");
+    expect(screeningResult({ ...run, status: "clear", missing_list_codes: [] })).toBe("clear");
+    expect(screeningResult({ ...run, status: "clear" }, unloaded)).toBe("partial");
+    expect(screeningResult({ ...run, status: "potential_match" }, unloaded)).toBe("potential_match");
     expect(missingLists({ ...run, missing_list_codes: [...missing] })).toEqual(missing);
     const loaded = unloaded.map((l) => ({ ...l, current: lists[0].current }));
     expect(missingLists(run, loaded)).toEqual(missing);

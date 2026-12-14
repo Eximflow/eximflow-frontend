@@ -15,7 +15,7 @@ import { formatDateTime, formatRelative } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { usePersonName } from "@/lib/api/parties";
 import { useScreenings, type Screening, type ScreeningFilters, type ScreeningTrigger } from "@/lib/api/risk";
-import { LIST_CODES, isOutdated, missingLists, screenedName, screeningSummary, screeningTone } from "@/lib/api/risk/logic";
+import { LIST_CODES, isOutdated, screeningResult, screenedName, screeningSummary, screeningTone } from "@/lib/api/risk/logic";
 import { useScreeningLists } from "@/lib/api/risk";
 import { SummaryTile, useRiskCan, useUrlParam } from "../kit";
 import { ListsPanel } from "./lists-panel";
@@ -28,7 +28,7 @@ const TRIGGERS: ScreeningTrigger[] = ["party_created", "party_changed", "party_r
 export function serverFilters(clauses: readonly FilterClause[], partyId?: string | null): ScreeningFilters {
   const out: ScreeningFilters = {};
   for (const c of clauses) {
-    if (c.field === "status" && c.op === "in" && c.values.length === 1) out.status = c.values[0] as ScreeningFilters["status"];
+    if (c.field === "status" && c.op === "in" && c.values.length === 1) out.status = c.values[0] === "partial" ? "clear" : c.values[0] as ScreeningFilters["status"];
     if (c.field === "unresolved" && c.op === "is_true") out.unresolved = true;
     if (c.field === "latest" && c.op === "is_true") out.latest_only = true;
   }
@@ -47,9 +47,11 @@ export function ScreeningScreen() {
   const personName = usePersonName();
   useBreadcrumb(t("screening.title"));
 
+  const lists = useScreeningLists();
+  const current = useMemo(() => lists.data?.lists ?? [], [lists.data]);
   const fields = useMemo<FilterField<Screening>[]>(
     () => [
-      { id: "status", label: t("screening.col.result"), type: "enum", options: (["clear", "potential_match"] as const).map((s) => ({ value: s, label: t(`screening.status.${s}`) })), value: (r) => r.status },
+      { id: "status", label: t("screening.col.result"), type: "enum", options: (["clear", "potential_match", "partial"] as const).map((s) => ({ value: s, label: s === "partial" ? t("screening.partial") : t(`screening.status.${s}`) })), value: (r) => screeningResult(r, current) },
       { id: "unresolved", label: t("screening.filters.unresolved"), type: "boolean", value: (r) => r.pending_count > 0 || r.confirmed_count > 0 },
       { id: "latest", label: t("screening.filters.latestOnly"), type: "boolean", value: (r) => r.is_latest },
       { id: "trigger", label: t("screening.col.trigger"), type: "enum", options: TRIGGERS.map((s) => ({ value: s, label: t(`screening.trigger.${s}`) })), value: (r) => r.trigger },
@@ -58,13 +60,14 @@ export function ScreeningScreen() {
       { id: "country", label: t("screening.col.country"), type: "text", value: (r) => r.screened_country ?? "" },
       { id: "screened_at", label: t("screening.col.when"), type: "date", value: (r) => r.screened_at },
     ],
-    [t],
+    [t, current],
   );
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "needs", label: t("screening.filters.needsDecision"), clauses: [{ field: "unresolved", op: "is_true", values: [] }] },
       { id: "latest", label: t("screening.filters.latestOnly"), clauses: [{ field: "latest", op: "is_true", values: [] }] },
       { id: "potential", label: t("screening.status.potential_match"), clauses: [{ field: "status", op: "in", values: ["potential_match"] }] },
+      { id: "partial", label: t("screening.partial"), clauses: [{ field: "status", op: "in", values: ["partial"] }] },
       { id: "clear", label: t("screening.status.clear"), clauses: [{ field: "status", op: "in", values: ["clear"] }] },
     ],
     [t],
@@ -75,12 +78,10 @@ export function ScreeningScreen() {
   const page = useScreenings(query, { limit: 200 });
   // The tiles count across the whole log, whatever the filters.
   const all = useScreenings({}, { limit: 200 });
-  const lists = useScreeningLists();
   const summary = useMemo(() => screeningSummary(all.items), [all.items]);
   const rows = useMemo(() => list.apply(page.items, { search: (r) => r.screened_names.join(" ") }), [list, page.items]);
-  const current = useMemo(() => lists.data?.lists ?? [], [lists.data]);
   const unloaded = current.filter((l) => l.enabled && !l.current);
-  const complete = all.items.filter((s) => s.status === "clear" && !missingLists(s, current).length);
+  const complete = all.items.filter((s) => screeningResult(s, current) === "clear");
   const latestByParty = useMemo(() => {
     const m = new Map<string, string>();
     for (const s of all.items) if (!m.has(s.party_id) || (m.get(s.party_id) ?? "") < s.screened_at) m.set(s.party_id, s.screened_at);
@@ -124,8 +125,8 @@ export function ScreeningScreen() {
         header: t("screening.col.result"),
         kind: "status",
         width: 150,
-        value: (r) => r.status,
-        cell: (r) => r.status === "clear" && missingLists(r, current).length ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>,
+        value: (r) => screeningResult(r, current),
+        cell: (r) => screeningResult(r, current) === "partial" ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>,
         card: "badge",
       },
       {
@@ -227,7 +228,7 @@ export function ScreeningScreen() {
           </div>
           {unloaded.length > 0 && <Callout tone="warn" title={t("screening.partial")}>{t("screening.unchecked", { lists: unloaded.map((l) => t(`screening.listShort.${l.list_code}`)).join(", ") })}</Callout>}
           {!canDecide && summary.pending_matches > 0 && <Callout tone="info">{t("screening.noPermission")}</Callout>}
-          {rows.length === 0 ? (
+          {rows.length === 0 && !page.hasMore ? (
             needsActive && all.items.length > 0 ? (
               <Callout
                 tone="ok"
@@ -268,7 +269,7 @@ export function ScreeningScreen() {
                   </span>
                   <span className="text-[12.5px] text-ink-3">{t(`screening.trigger.${r.trigger}`)}</span>
                   <span className="flex items-center justify-between gap-2 text-[12.5px]">
-                    {r.status === "clear" && missingLists(r, current).length ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>}
+                    {screeningResult(r, current) === "partial" ? <StatusText tone="warn">{t("screening.partial")}</StatusText> : <StatusText tone={screeningTone(r)}>{t(`screening.status.${r.status}`)}</StatusText>}
                     {r.match_count > 0 && <MatchCounts r={r} />}
                   </span>
                 </span>
