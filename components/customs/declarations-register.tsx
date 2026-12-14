@@ -13,6 +13,7 @@ import { IconAlert, IconDownload } from "@/components/ui/icons";
 import { countryName } from "@/components/ui/display";
 import { DataTable, DateText, ListPage, MoneyText, NotStated, StatusText, useListState, type FilterField, type GroupDef, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { declarationRow, useCustomsDeclarations, type DeclarationRow, type DeclarationStatus } from "@/lib/api/customs";
+import { useErrorText } from "@/lib/i18n/errors";
 import { useShipmentInfo, type ShipmentOption } from "@/lib/api/customs/lookup";
 import { DeclarationEditor } from "./declaration-editor";
 import { ShipmentPicker } from "./shipment-picker";
@@ -356,12 +357,16 @@ function NewDeclarationDialog({ open, onClose, onPicked }: { open: boolean; onCl
   const t = useT("customs");
   const [shipment, setShipment] = useState<ShipmentOption | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The register omits origin_country. Resolve only the selected shipment.
+  const detail = useShipmentInfo(open ? shipment?.id : null);
+  const errorText = useErrorText();
   const go = () => {
     if (!shipment) {
       setError(t("picker.chooseShipment"));
       return;
     }
-    onPicked(shipment);
+    if (!detail.data || detail.data.id !== shipment.id) return;
+    onPicked(detail.data);
     setShipment(null);
   };
   return (
@@ -376,7 +381,7 @@ function NewDeclarationDialog({ open, onClose, onPicked }: { open: boolean; onCl
           <Button variant="ghost" onClick={onClose}>
             {t("form.cancel")}
           </Button>
-          <Button variant="primary" onClick={go}>
+          <Button variant="primary" disabled={!!shipment && !detail.data} onClick={go}>
             {t("picker.continue")}
           </Button>
         </>
@@ -386,7 +391,7 @@ function NewDeclarationDialog({ open, onClose, onPicked }: { open: boolean; onCl
         label={t("picker.shipment")}
         value={shipment}
         required
-        error={error ?? undefined}
+        error={detail.error ? errorText(detail.error) : error ?? undefined}
         hint={shipment ? t("picker.direction", { direction: t(`direction.${shipment.direction}`) }) : undefined}
         onChange={(s) => {
           setShipment(s);
