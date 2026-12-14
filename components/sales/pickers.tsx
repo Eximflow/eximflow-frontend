@@ -15,8 +15,9 @@ export function CustomerPicker({
   value,
   onChange,
   onProspect,
+  fallbackBuyer,
   ...rest
-}: FieldProps & { value: string; onChange: (id: string, customer: SalesCustomer | null) => void; onProspect?: (name: string) => void; invalid?: boolean; disabled?: boolean; placeholder?: string }) {
+}: FieldProps & { value: string; onChange: (id: string, customer: SalesCustomer | null) => void; fallbackBuyer?: { id: string; display_name: string | null; legal_name: string }; onProspect?: (name: string) => void; invalid?: boolean; disabled?: boolean; placeholder?: string }) {
   const t = useSalesT();
   const [q, setQ] = useState("");
   const list = useSalesCustomers(q);
@@ -24,8 +25,10 @@ export function CustomerPicker({
   const options = useMemo(() => (list.data ?? []).map(customerOption), [list.data]);
   const selected = useMemo(() => {
     const c = [...(list.data ?? []), ...(all.data ?? [])].find((x) => x.id === value);
-    return c ? customerOption(c) : undefined;
-  }, [list.data, all.data, value]);
+    if (c) return customerOption(c);
+    if (fallbackBuyer?.id === value) return { value, label: fallbackBuyer.display_name ?? fallbackBuyer.legal_name };
+    return undefined;
+  }, [list.data, all.data, value, fallbackBuyer]);
   return (
     <Combobox
       {...rest}

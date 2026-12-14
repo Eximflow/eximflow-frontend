@@ -15,6 +15,7 @@ import { ReasonDialog } from "../reason-dialog";
 import { useStageMoves } from "../stage-moves";
 import { formatMoneyParts } from "@/lib/format";
 import { CreditPanel } from "../credit-panel";
+import { NewQuotationDialog } from "../quotations/new-quotation-dialog";
 import { SalesOrderScreen } from "../orders/order-screen";
 
 const push = vi.fn();
@@ -147,4 +148,21 @@ describe("SO-08 credit panel", () => {
     const x = await salesOrdersApi.creditExposure(buyer);
     expect(within(dialog).getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
   });
+});
+
+it("opens a party quotation without saving and creates exactly one draft on submit", async () => {
+  const buyer = { id: "c0000000-0000-4000-8000-000000000004", legal_name: "Synthetic buyer", display_name: null, default_currency: "USD" };
+  const before = salesDb().quotations.list({}).length;
+  renderWithProviders(<NewQuotationDialog open initialBuyer={buyer} onClose={vi.fn()} />);
+  const create = await screen.findByRole("button", { name: "Create quotation" });
+  expect(salesDb().quotations.list({}).length).toBe(before);
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText(/^Description/), "Synthetic goods");
+  await user.type(screen.getByLabelText(/^Quantity/), "2");
+  await user.type(screen.getByLabelText(/^Unit/), "kg");
+  await user.click(create);
+  await waitFor(() => expect(push).toHaveBeenCalledTimes(1));
+  expect(salesDb().quotations.list({}).length).toBe(before + 1);
+  const id = push.mock.calls[0][0].split("/").pop();
+  expect(salesDb().quotations.get(id)).toMatchObject({ customer_id: buyer.id, currency: "USD" });
 });

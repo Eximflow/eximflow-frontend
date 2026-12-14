@@ -107,7 +107,7 @@ export function PartyRecordScreen({ id }: { id: string }) {
   const primary = useMemo(() => {
     if (!p) return null;
     // New quotation / purchase order need trade rights; a viewer gets no primary action for them.
-    if (isCustomer(p)) return !canTrade ? null : { label: t("record.newQuotation"), href: `/sales/quotations/new?customer_id=${p.id}` };
+    if (isCustomer(p)) return !canTrade ? null : { label: t("record.newQuotation"), href: `/sales/quotations?new=1&customer_id=${p.id}` };
     if (p.roles.includes("supplier")) return !canTrade ? null : { label: t("record.newPurchaseOrder"), href: `/purchasing/orders/new?supplier_id=${p.id}` };
     if (p.roles.some((r) => SERVICE.has(r))) return { label: t("record.message"), href: `/inbox?compose=1&party_id=${p.id}` };
     return null;

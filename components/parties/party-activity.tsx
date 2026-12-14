@@ -38,7 +38,7 @@ export function PartyActivity({ party: p }: { party: PartyDetail }) {
             emptyText={t("activity.noQuotations")}
             action={
               canCreate && (
-                <ButtonLink size="sm" variant="ghost" href={`/sales/quotations/new?customer_id=${p.id}`} icon={<IconPlus size={13} />}>
+                <ButtonLink size="sm" variant="ghost" href={`/sales/quotations?new=1&customer_id=${p.id}`} icon={<IconPlus size={13} />}>
                   {t("record.newQuotation")}
                 </ButtonLink>
               )
