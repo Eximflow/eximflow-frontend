@@ -41,6 +41,31 @@ export async function fetchDocumentHtml(req: SalesDocRequest, language?: string,
   return res.text();
 }
 
+/** Render a draft without generating a numbered version or opening the browser print UI. */
+export async function downloadDraftPdf(request: Exclude<SalesDocRequest, { generatedDocumentId: string }>, filename: string, language: string) {
+  const res = await fetch(apiUrl("/documents/generate/preview"), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...(await headers("application/pdf", language)) },
+    body: JSON.stringify(request),
+  });
+  await savePdf(res, filename);
+}
+
+async function savePdf(res: Response, filename: string) {
+  if (!res.ok) await fail(res);
+  const bytes = await res.arrayBuffer();
+  if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Invalid PDF response");
+  const blob = new Blob([bytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2_000);
+}
+
 /** HTML of the document (http mode only; null in mock mode, where the screen draws the paper itself). */
 export function useSalesDocumentHtml(req: SalesDocRequest | null, language?: string) {
   const http = getApiMode() === "http";

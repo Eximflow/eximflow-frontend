@@ -12,7 +12,7 @@ import { FocusBar } from "@/components/shell/focus-shell";
 import { Button, IconDownload, IconPrint, IconSend, Select, Skeleton, useToast } from "@/components/ui";
 import { DocumentPaper, type DocumentPaperProps } from "@/components/ui/documents";
 import { ErrorPanel } from "@/components/patterns";
-import { downloadGeneratedPdf, useSalesDocumentHtml, type SalesDocRequest } from "@/lib/api/sales/documents";
+import { downloadDraftPdf, downloadGeneratedPdf, useSalesDocumentHtml, type SalesDocRequest } from "@/lib/api/sales/documents";
 import { useSalesT } from "./shared";
 
 const LANGUAGES = ["en", "de", "es", "fr", "pt", "ar", "ja", "vi"] as const;
@@ -54,15 +54,18 @@ export function SalesDocumentPreview({
   const http = getApiMode() === "http";
   const [downloading, setDownloading] = useState(false);
 
+  const draft = request && "type" in request && request.type === "QUOTATION" ? request : null;
+  const hasPdf = http && !!(generatedDocumentId || draft);
   const download = async () => {
-    if (!http || !generatedDocumentId) {
+    if (!hasPdf) {
       // No stored version yet (or the demo): the browser's own PDF of this page.
       window.print();
       return;
     }
     setDownloading(true);
     try {
-      await downloadGeneratedPdf(generatedDocumentId, downloadName);
+      if (generatedDocumentId) await downloadGeneratedPdf(generatedDocumentId, downloadName);
+      else if (draft) await downloadDraftPdf(draft, downloadName, language);
     } catch (err) {
       toast(errorText(err), { tone: "block" });
     } finally {
@@ -71,10 +74,10 @@ export function SalesDocumentPreview({
   };
 
   return (
-    <div data-screen={screen} className="flex min-h-dvh flex-col bg-sunken">
-      <FocusBar title={title} subtitle={subtitle} doneHref={backHref} doneLabel={t("preview.backToEditor")} />
-      <div className="mx-auto grid w-full max-w-[1120px] flex-1 grid-cols-1 gap-6 px-4 py-6 md:px-6 lg:grid-cols-[minmax(0,760px)_280px] lg:justify-center">
-        <main className="min-w-0 [container-type:inline-size]">
+    <div data-screen={screen} className="flex min-h-dvh flex-col bg-sunken print:block print:min-h-0 print:bg-white">
+      <FocusBar className="print:hidden" title={title} subtitle={subtitle} doneHref={backHref} doneLabel={t("preview.backToEditor")} />
+      <div className="mx-auto grid w-full max-w-[1120px] flex-1 grid-cols-1 gap-6 px-4 py-6 md:px-6 lg:grid-cols-[minmax(0,760px)_280px] lg:justify-center print:block print:p-0">
+        <main className="min-w-0 [container-type:inline-size] print:[container-type:normal]">
           {loading ? (
             <Skeleton className="mx-auto aspect-[1/1.414] w-full max-w-[720px]" rounded="card" />
           ) : error ? (
@@ -88,7 +91,7 @@ export function SalesDocumentPreview({
               <iframe title={title} sandbox="" srcDoc={html.data ?? ""} className="mx-auto block aspect-[1/1.414] w-full max-w-[720px] rounded-[4px] bg-paper shadow-lift" />
             )
           ) : paper ? (
-            <DocumentPaper {...paper} locale={language === "en" ? undefined : language} />
+            <DocumentPaper {...paper} className="print:aspect-auto print:overflow-visible print:shadow-none print:ring-0 print:[&_tr]:break-inside-avoid" locale={language === "en" ? undefined : language} />
           ) : null}
         </main>
         <aside className="flex h-fit flex-col gap-4 rounded-card border border-hairline bg-panel p-4 print:hidden lg:sticky lg:top-[64px]">
@@ -100,8 +103,8 @@ export function SalesDocumentPreview({
                 {send.label}
               </Button>
             )}
-            <Button icon={http && generatedDocumentId ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
-              {http && generatedDocumentId ? t("preview.download") : t("preview.print")}
+            <Button icon={hasPdf ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
+              {hasPdf ? t("preview.download") : t("preview.print")}
             </Button>
           </div>
           {send?.disabledReason && <p className="m-0 text-[12px] text-warn-ink">{send.disabledReason}</p>}
