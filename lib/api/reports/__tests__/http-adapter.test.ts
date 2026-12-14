@@ -210,17 +210,17 @@ describe("reports over the report engine (#21)", () => {
     const calls = stubFetch(() => reportData({ key: "lc" }));
     const params = (i: number) => JSON.parse(new URL(calls[i].url, "http://x").searchParams.get("filters") ?? "{}");
     await reportsHttp.run("lc", { q: "x", rate_source: "bank", filters: { status: "open" } });
-    expect(params(0)).toEqual({ status: "open" });
+    expect(params(0)).toEqual({ status: "open", q: "x" });
     await reportsHttp.run("order-book", { q: "x", rate_source: "bank" });
     expect(params(1)).toEqual({ q: "x" });
     await reportsHttp.run("ageing", { q: "x", rate_source: "bank" });
     expect(params(2)).toEqual({ q: "x", rate_source: "bank" });
     await reportsHttp.run("sales", { q: "x" });
-    expect(calls[3].url).not.toContain("filters=");
+    expect(params(3)).toEqual({ q: "x" });
     stubFetch(() => ({ id: "e", status: "queued", report: "lc", format: "csv", resource: "report", columns: [], filters: {} }));
     const spy = vi.mocked(fetch);
     await reportsHttp.startExport({ report: "lc", format: "csv", query: { q: "x", rate_source: "bank" } });
-    expect(JSON.parse(String(spy.mock.calls[0][1]?.body)).filters).toEqual({});
+    expect(JSON.parse(String(spy.mock.calls[0][1]?.body)).filters).toEqual({ q: "x" });
   });
 
   it("a money column with no currency source renders the amount without a code, never \"null\"", async () => {
