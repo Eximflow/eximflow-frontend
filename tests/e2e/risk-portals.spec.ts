@@ -458,14 +458,20 @@ test.describe("Layout across widths", () => {
     await noHorizontalScroll(page);
   });
 
-  test("laptop: the claims register fits 1440 with the time bar column in view", async ({ page }) => {
+  test("laptop: the claims deadline stays visible and keyboard accessible at 1280 and 1440", async ({ page }) => {
     test.skip((page.viewportSize()?.width ?? 1440) < 1280, "laptop and wider");
     await page.goto("/claims");
     const bar = page.getByRole("columnheader", { name: "Time bar" });
     await expect(bar).toBeVisible();
-    const b = (await bar.boundingBox())!;
-    const table = (await page.getByRole("grid").or(page.getByRole("table")).first().boundingBox())!;
-    expect(b.x + b.width).toBeLessThanOrEqual(table.x + table.width + 1);
+    for (const width of [1280, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      const b = (await bar.boundingBox())!;
+      const table = (await page.getByRole("grid").or(page.getByRole("table")).first().boundingBox())!;
+      expect(b.x + b.width).toBeLessThanOrEqual(table.x + table.width + 1);
+      const sort = bar.getByRole("button").first();
+      await sort.focus();
+      await expect(sort).toBeFocused();
+    }
   });
 
   test("outside pages read in one language: a supplier on the English page sees English dates", async ({ page }) => {
