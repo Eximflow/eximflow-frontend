@@ -762,6 +762,7 @@
     "title": "Penyerahan dokumen berdasarkan L/C ini",
     "new": "Penyerahan baru ke bank",
     "none": "Belum ada dokumen yang diserahkan berdasarkan L/C ini.",
+    "acceptFirst": "Terima L/C ini sebelum membuat pengajuan baru ke bank.",
     "notLodged": "belum diserahkan"
   },
   "record": {

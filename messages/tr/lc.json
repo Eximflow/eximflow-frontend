@@ -762,6 +762,7 @@
     "title": "Bu akreditif altındaki ibrazlar",
     "new": "Yeni banka ibrazı",
     "none": "Bu akreditif altında henüz hiçbir belge ibraz edilmedi.",
+    "acceptFirst": "Yeni bir banka ibrazı oluşturmadan önce bu akreditifi kabul edin.",
     "notLodged": "henüz ibraz edilmedi"
   },
   "record": {

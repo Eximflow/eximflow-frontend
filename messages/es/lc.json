@@ -762,6 +762,7 @@
     "title": "Presentaciones bajo esta carta de crédito",
     "new": "Nueva presentación al banco",
     "none": "Todavía no se han presentado documentos bajo esta carta de crédito.",
+    "acceptFirst": "Acepte este crédito documentario antes de crear una nueva presentación bancaria.",
     "notLodged": "aún sin presentar"
   },
   "record": {

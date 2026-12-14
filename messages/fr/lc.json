@@ -762,6 +762,7 @@
     "title": "Présentations sous ce crédit",
     "new": "Nouvelle remise en banque",
     "none": "Aucun document présenté sous ce crédit pour l’instant.",
+    "acceptFirst": "Acceptez ce crédit documentaire avant de créer une nouvelle présentation bancaire.",
     "notLodged": "pas encore remis"
   },
   "record": {

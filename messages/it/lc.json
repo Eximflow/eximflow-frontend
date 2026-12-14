@@ -746,6 +746,7 @@
     "title": "Presentazioni sotto questa LC",
     "new": "Nuova presentazione alla banca",
     "none": "Nessun documento presentato sotto questa LC ancora.",
+    "acceptFirst": "Accetta questa lettera di credito prima di creare una nuova presentazione bancaria.",
     "notLodged": "non ancora presentato"
   },
   "record": {
