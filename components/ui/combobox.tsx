@@ -182,6 +182,8 @@ export interface ComboboxProps extends FieldProps {
   leading?: ReactNode;
   /** Async: called as the person types (debounced 200 ms); pass server-filtered `options` back. */
   onQueryChange?: (query: string) => void;
+  /** Prefer a full label to substring matches when accepting the first local result. */
+  exactLabelFirst?: boolean;
   /** Options are already filtered by the server (async pickers). */
   serverFiltered?: boolean;
   loading?: boolean;
@@ -217,7 +219,7 @@ function useDebounced(fn: ((q: string) => void) | undefined, ms = 200) {
 
 /** Type-to-filter picker (WAI-ARIA combobox + listbox), sync or async, with an optional "Add …" row. */
 export function Combobox(props: ComboboxProps) {
-  const { value, onChange, options, placeholder, emptyText, describedBy, create, leading, onQueryChange, serverFiltered, loading, selectedOption, disabled, listMinWidth, clearable = true, className } = props;
+  const { value, onChange, options, placeholder, emptyText, describedBy, create, leading, onQueryChange, serverFiltered, exactLabelFirst, loading, selectedOption, disabled, listMinWidth, clearable = true, className } = props;
   const t = useUiT();
   const f = useFieldControl({ ...props, describedBy });
   const listId = `${f.id}-list`;
@@ -230,7 +232,16 @@ export function Combobox(props: ComboboxProps) {
   // Async results lag the input: while a newer query is on its way, Enter/Tab must not pick from the old list.
   const stale = !!serverFiltered && (notifyPending || !!loading);
   const selected = options.find((o) => o.value === value) ?? (selectedOption?.value === value ? selectedOption : undefined);
-  const filtered = useMemo(() => (query && !serverFiltered ? options.filter((o) => optionMatches(o, query)) : options), [options, query, serverFiltered]);
+  const filtered = useMemo(() => {
+    if (!query || serverFiltered) return options;
+    const matches = options.filter((o) => optionMatches(o, query));
+    if (exactLabelFirst) {
+      const label = query.trim().toLowerCase();
+      const index = matches.findIndex((o) => o.label.toLowerCase() === label);
+      if (index > 0) matches.unshift(...matches.splice(index, 1));
+    }
+    return matches;
+  }, [options, query, serverFiltered, exactLabelFirst]);
   const q = query?.trim() ?? "";
   const canCreate = !!create && q.length > 1 && !options.some((o) => o.label.toLowerCase() === q.toLowerCase());
   const listRef = useAnchored(wrapRef, open, listMinWidth);

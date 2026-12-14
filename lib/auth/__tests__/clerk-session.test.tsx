@@ -3,15 +3,20 @@ import { act, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useContext, useEffect } from "react";
 import { emitUnauthenticated, getAccessToken } from "../token";
+import { I18nProvider } from "@/lib/i18n/provider";
 import { SessionContext } from "../session-context";
 
 const clerk = vi.hoisted(() => ({
   state: { isLoaded: false, isSignedIn: undefined as boolean | undefined },
+  options: vi.fn(),
   getToken: vi.fn(async () => "jwt-1"),
 }));
 
 vi.mock("@clerk/nextjs", () => ({
-  ClerkProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  ClerkProvider: ({ children, localization }: { children: React.ReactNode; localization?: unknown }) => {
+    clerk.options(localization);
+    return <>{children}</>;
+  },
   useAuth: () => ({ ...clerk.state, getToken: clerk.getToken }),
   useClerk: () => ({ signOut: vi.fn() }),
 }));
@@ -76,4 +81,27 @@ describe("ClerkSession bridge", () => {
     await act(async () => emitUnauthenticated({ status: 401, title: "Invalid or expired token." } as never));
     expect(screen.getByText("expired")).toBeTruthy();
   });
+});
+
+it("applies the selected language to Clerk controls and errors on switch and remount", () => {
+  const client = new QueryClient();
+  const page = (locale: "en" | "fr" | "es" | "ar") => (
+    <I18nProvider locale={locale}>
+      <QueryClientProvider client={client}>
+        <ClerkSession><Status /></ClerkSession>
+      </QueryClientProvider>
+    </I18nProvider>
+  );
+  const view = render(page("en"));
+  expect(clerk.options).toHaveBeenLastCalledWith(expect.objectContaining({ formButtonPrimary: "Continue" }));
+  view.rerender(page("fr"));
+  expect(clerk.options).toHaveBeenLastCalledWith(expect.objectContaining({ formButtonPrimary: "Continuer", unstable__errors: expect.objectContaining({ form_password_incorrect: "Mot de passe incorrect" }) }));
+  view.rerender(page("es"));
+  expect(clerk.options).toHaveBeenLastCalledWith(expect.objectContaining({ formButtonPrimary: "Continuar" }));
+  view.rerender(page("ar"));
+  const arabic = expect.objectContaining({ formButtonPrimary: "متابعة", unstable__errors: expect.objectContaining({ form_password_incorrect: expect.stringMatching(/[ء-ي]/) }) });
+  expect(clerk.options).toHaveBeenLastCalledWith(arabic);
+  view.unmount();
+  render(page("ar"));
+  expect(clerk.options).toHaveBeenLastCalledWith(arabic);
 });
