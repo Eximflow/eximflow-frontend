@@ -8,12 +8,11 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { TextInput } from "@/components/ui/text-input";
 import { useLocale } from "@/lib/i18n";
-import { ApiError } from "@/lib/api/core";
+import { ApiError, callOp } from "@/lib/api/core";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { useCreateWorkspace } from "@/lib/api/workspaces/hooks";
 import { ShellIcon } from "../nav-icons";
 import { DEMO_WORKSPACES, useSession as useAuth } from "@/lib/auth";
-import { useShellSession as useSession } from "../session";
 import { useT } from "../i18n";
 import { ClerkOrgBridge, ClerkWidget } from "./clerk";
 import { useClerkOrgApi } from "./clerk-org-api";
@@ -54,10 +53,9 @@ export function SignUpScreen() {
   const params = useSearchParams();
   const locale = useLocale();
   const client = useQueryClient();
-  const session = useSession();
   const auth = useAuth();
   const isClerk = auth.kind === "clerk";
-  const adding = params.get("new") === "1" && session.signedIn;
+  const adding = params.get("new") === "1" && auth.status === "signed-in";
   const [demoStep, setStep] = useState<1 | 2>(adding ? 2 : 1);
   // Clerk: step 1 is Clerk's widget, which comes back to /sign-up?new=1 signed in; step 2 follows the session.
   const step: 1 | 2 = isClerk ? (adding ? 2 : 1) : demoStep;
@@ -67,7 +65,7 @@ export function SignUpScreen() {
   const [failure, setFailure] = useState<{ text: string; signedOut?: boolean } | null>(null);
   const failed = useRef(false);
   /** The org of a workspace the backend already created (201): a retry only activates it, never POSTs again. */
-  const createdOrg = useRef<string | null>(null);
+  const createdOrg = useRef<{ org: string; tenant: string } | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -104,7 +102,7 @@ export function SignUpScreen() {
     // Demo only: the backend's fake-token auth can't create a Clerk organisation, so demo step 2 makes no request.
     await new Promise((r) => setTimeout(r, 600));
     client.clear();
-    auth.signInDemo(adding && session.subject ? session.subject : "demo_owner", DEMO_WORKSPACES[0].org);
+    auth.signInDemo(adding && auth.subject ? auth.subject : "demo_owner", DEMO_WORKSPACES[0].org);
     router.push("/onboarding");
   };
 
@@ -115,18 +113,27 @@ export function SignUpScreen() {
       if (!createdOrg.current) {
         const body = { name: company.trim(), country, base_currency: currency || "USD", trade_roles: roles };
         const ws = await createWorkspace.mutateAsync({ body, idempotencyKey: idem.key() });
-        createdOrg.current = ws.external_org_id;
+        createdOrg.current = { org: ws.external_org_id, tenant: ws.tenant_id };
       }
       if (!org) throw new Error("Organisation bridge unavailable");
+      const target = createdOrg.current;
+      const controller = new AbortController();
       let timer: number | undefined;
       try {
-        await Promise.race([
-          org.setActiveOrg(createdOrg.current),
-          new Promise<never>((_, reject) => {
-            timer = window.setTimeout(() => reject(new Error("Activation timed out")), 15000);
-          }),
-        ]);
+        const timeout = new Promise<never>((_, reject) => {
+          timer = window.setTimeout(() => reject(new Error("Activation timed out")), 15000);
+        });
+        await Promise.race([org.setActiveOrg(target.org), timeout]);
+        // setActive may resolve before the API sees a token for the new organisation.
+        // Never open onboarding against the previously selected tenant.
+        for (let attempt = 0; ; attempt++) {
+          const me = await Promise.race([callOp("me", { signal: controller.signal }), timeout]);
+          if (me.tenant.id === target.tenant) break;
+          if (attempt >= 5) throw new Error("Workspace selection not reflected in session");
+          await Promise.race([new Promise((resolve) => window.setTimeout(resolve, 300)), timeout]);
+        }
       } finally {
+        controller.abort();
         window.clearTimeout(timer);
       }
       client.clear();

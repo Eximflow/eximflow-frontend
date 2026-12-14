@@ -21,7 +21,10 @@ const creates = () => calls.filter(isCreate);
 
 /** Answer each POST /workspaces with the next reply in the list. */
 function replies(...list: Reply[]) {
-  stubFetch((c) => (isCreate(c) ? (list.shift() ?? created()) : undefined));
+  stubFetch((c) => {
+    if (isCreate(c)) return list.shift() ?? created();
+    if (c.url.endsWith("/me")) return { status: 200, body: { tenant: { id: created().body.tenant_id } } };
+  });
 }
 
 async function fillStep2() {
@@ -128,6 +131,26 @@ describe("sign-up with Clerk (#10)", () => {
 });
 
 describe("sign-up activation retry (#10 review)", () => {
+  it("waits for the API to confirm the selected organisation before opening setup", async () => {
+    let reads = 0;
+    stubFetch((call) => {
+      if (isCreate(call)) return created();
+      if (call.url.endsWith("/me")) {
+        reads++;
+        return { status: 200, body: { tenant: { id: reads === 1 ? "old-tenant" : created().body.tenant_id } } };
+      }
+    });
+    renderClerkStep2();
+    await fillStep2();
+    expect(reads).toBe(0);
+    await submit();
+    await waitFor(() => expect(reads).toBe(1));
+    expect(nav.router.push).not.toHaveBeenCalled();
+    await waitFor(() => expect(order).toContain("push:/onboarding"));
+    expect(reads).toBe(2);
+    expect(creates()).toHaveLength(1);
+  });
+
   it("recovers an unresponsive Clerk activation with the same organisation", async () => {
     replies(created());
     clerkSetActive.mockImplementationOnce(() => new Promise<void>(() => {}));
