@@ -19,6 +19,10 @@ export interface PrintApi {
 
 export const httpPrintApi: PrintApi = {
   async getDocument(kind, id, signal) {
+    // Gallery routes use the same curated examples in every environment. Never
+    // substitute a sample for a failed request for an actual document.
+    const sample = findSample(kind, id);
+    if (sample) return sample.data as PrintDataOf<typeof kind>;
     // MOCK: GET /print-data/{kind}/{id} not in openapi.json — the backend renders HTML today
     // (GET /generated-documents/{id}/html); the structured payload lets the web app paginate and translate.
     return request(`/print-data/${encodeURIComponent(kind)}/${encodeURIComponent(id)}`, { signal });
