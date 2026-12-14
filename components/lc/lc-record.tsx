@@ -197,7 +197,7 @@ export function LcRecord({ id }: { id: string }) {
                   : [{ id: "documents", label: t("tabs.documents"), count: lc.documents?.length ?? 0, content: <DocumentsTab lc={lc} /> }]),
                 ...(applicant ? [] : [{ id: "scrutiny", label: t("tabs.scrutiny"), count: scrutiny.data?.summary.pending || null, content: <ScrutinyTab lc={lc} readOnly={ro} onRequestAmendment={() => setDialog("request")} /> },
                   { id: "amendments", label: t("tabs.amendments"), count: amendments.data?.length ?? lc.amendment_count, content: <AmendmentsTab lc={lc} readOnly={ro} onRecord={() => setDialog("amend")} /> },
-                  { id: "utilisation", label: t("tabs.utilisation"), content: <UtilisationTab lc={lc} readOnly={ro} onLink={() => setDialog("link")} /> },
+                  { id: "utilisation", label: t("tabs.utilisation"), content: <UtilisationTab today={today} lc={lc} readOnly={ro} onLink={() => setDialog("link")} /> },
                 ]),
                 { id: "presentations", label: t("tabs.presentations"), count: applicant ? null : (util.data?.drawings.length ?? null), content: <PresentationsTab lc={lc} readOnly={ro} /> },
                 { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "letter_of_credit", id }} /> },
