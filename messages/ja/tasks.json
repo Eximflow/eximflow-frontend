@@ -189,6 +189,7 @@
     "comments": "コメント",
     "history": "履歴",
     "created": "{when}に作成",
+    "confirmIncomplete": "未完了の項目は{count}件です。完了にしますか？",
     "completedAt": "{when}に完了",
     "overdue": "期限超過",
     "close": "閉じる",

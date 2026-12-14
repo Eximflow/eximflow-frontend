@@ -3,6 +3,7 @@
 // SHP-03k Tasks — the work on this shipment: open first (overdue on top), then done. Quick add (title, due,
 // assignee), tick to complete (instant; rolled back if the server refuses), priority, where the task came from (AI,
 // a timer, tracking), checklist progress. Another person's edit → 412 → reload. Playbooks live in the tasks module.
+import { useConfirmCompletion } from "@/components/tasks/confirm-completion";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -24,8 +25,9 @@ function TaskRow({ task }: { task: Task }) {
   const people = useShipmentPeople();
   const update = useUpdateShipmentTask(ctx.id);
   const done = task.status === "done";
+  const confirmCompletion = useConfirmCompletion();
   const toggle = (on: boolean) =>
-    update.mutate(
+    (!on || confirmCompletion([task])) && update.mutate(
       { task, body: { status: on ? "done" : "open" } },
       {
         onSuccess: () => on && toast(t("tasks.done", { title: task.title }), { tone: "ok", undo: () => update.mutate({ task: { ...task, version: task.version + 1 }, body: { status: "open" } }) }),

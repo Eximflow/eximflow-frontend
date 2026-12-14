@@ -189,6 +189,7 @@
     "comments": "Komentar",
     "history": "Riwayat",
     "created": "Dibuat {when}",
+    "confirmIncomplete": "Butir belum selesai: {count}. Tetap selesaikan?",
     "completedAt": "diselesaikan {when}",
     "overdue": "Terlambat",
     "close": "Tutup",

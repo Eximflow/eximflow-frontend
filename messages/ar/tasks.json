@@ -189,6 +189,7 @@
     "comments": "التعليقات",
     "history": "السجل",
     "created": "أُنشئت {when}",
+    "confirmIncomplete": "عناصر غير مكتملة: {count}. هل تريد الإكمال رغم ذلك؟",
     "completedAt": "أُنجزت {when}",
     "overdue": "متأخرة",
     "close": "إغلاق",

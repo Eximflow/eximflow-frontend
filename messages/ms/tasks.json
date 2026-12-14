@@ -189,6 +189,7 @@
     "comments": "Ulasan",
     "history": "Sejarah",
     "created": "Dicipta {when}",
+    "confirmIncomplete": "Item belum selesai: {count}. Teruskan?",
     "completedAt": "diselesaikan {when}",
     "overdue": "Lewat",
     "close": "Tutup",

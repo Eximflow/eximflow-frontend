@@ -189,6 +189,7 @@
     "comments": "Commentaires",
     "history": "Historique",
     "created": "Créée {when}",
+    "confirmIncomplete": "Éléments non cochés : {count}. Terminer quand même ?",
     "completedAt": "terminée {when}",
     "overdue": "En retard",
     "close": "Fermer",

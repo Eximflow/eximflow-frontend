@@ -189,6 +189,7 @@
     "comments": "Kommentare",
     "history": "Verlauf",
     "created": "Erstellt {when}",
+    "confirmIncomplete": "Offene Prüfpunkte: {count}. Trotzdem abschließen?",
     "completedAt": "erledigt {when}",
     "overdue": "Überfällig",
     "close": "Schließen",

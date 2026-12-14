@@ -189,6 +189,7 @@
     "comments": "ความคิดเห็น",
     "history": "ประวัติ",
     "created": "สร้างเมื่อ {when}",
+    "confirmIncomplete": "รายการที่ยังไม่เสร็จ: {count} ต้องการดำเนินการต่อหรือไม่",
     "completedAt": "ทำเสร็จเมื่อ {when}",
     "overdue": "เลยกำหนด",
     "close": "ปิด",

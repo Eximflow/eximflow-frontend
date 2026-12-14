@@ -189,6 +189,7 @@
     "comments": "Yorumlar",
     "history": "Geçmiş",
     "created": "{when} oluşturuldu",
+    "confirmIncomplete": "Tamamlanmamış öğeler: {count}. Yine de tamamlansın mı?",
     "completedAt": "{when} tamamlandı",
     "overdue": "Gecikmiş",
     "close": "Kapat",

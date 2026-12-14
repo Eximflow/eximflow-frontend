@@ -1,6 +1,7 @@
 // TSK-02 Task (drawer): read and edit one task, or create one (from My tasks or any record's Tasks tab via URL).
 "use client";
 
+import { useConfirmCompletion } from "@/components/tasks/confirm-completion";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -168,7 +169,9 @@ function TaskBody({ task, focus, onClose }: { task: Task; focus: TaskDrawerFocus
     reload: () => import("@/lib/api/operations").then((m) => m.tasksApi.get(task.id)),
   });
 
+  const confirmCompletion = useConfirmCompletion();
   const save = async (patch: TaskUpdate) => {
+    if (patch.status === "done" && !confirmCompletion([task])) return;
     const refusal = taskUpdateRefusal(task, patch);
     if (refusal === "remind_in_past") {
       setRemindError(t("errors.remindPast"));

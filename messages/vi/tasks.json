@@ -189,6 +189,7 @@
     "comments": "Bình luận",
     "history": "Lịch sử",
     "created": "Tạo lúc {when}",
+    "confirmIncomplete": "Còn {count} mục chưa xong. Vẫn hoàn tất?",
     "completedAt": "hoàn thành lúc {when}",
     "overdue": "Quá hạn",
     "close": "Đóng",
