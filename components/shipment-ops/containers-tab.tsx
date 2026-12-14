@@ -303,7 +303,12 @@ function ContainerCard({ facts, container: c, index, canWrite, flash, onEdit, on
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <LoadBar label={t("containers.payload")} ratio={v.load.payloadRatio} value={v.load.payloadRatio === null ? "—" : `${Math.round(v.load.payloadRatio * 100)}%`} />
+        <LoadBar label={t("packingList.gross") + " · " + t("loadPlan.typicalHint")} ratio={v.load.grossRatio}
+                        value={v.load.grossRatio === null || !v.load.loadedKg || !v.load.maxGrossKg ? "—" : t("loadPlan.of", {
+                          used: qty({ value: v.load.loadedKg, unit: "KGM" }),
+                          capacity: qty({ value: v.load.maxGrossKg, unit: "KGM" }),
+                          pct: Math.round(v.load.grossRatio * 100),
+                        })} />
         <LoadBar label={t("containers.volume")} ratio={v.load.volumeRatio} value={v.load.volumeRatio === null ? "—" : `${Math.round(v.load.volumeRatio * 100)}%`} />
       </div>
       {v.load.overweight && <p className="m-0 text-[12.5px] text-block-ink">{t("containers.overweight")}</p>}

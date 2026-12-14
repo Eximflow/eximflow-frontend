@@ -170,7 +170,9 @@ export interface ContainerLoad {
   netKg: string | null;
   volumeM3: string | null;
   /** Gross cargo + tare against the typical maximum gross mass (0–1+), null without a figure. */
-  payloadRatio: number | null;
+  loadedKg: string | null;
+  maxGrossKg: string | null;
+  grossRatio: number | null;
   volumeRatio: number | null;
   /** Cargo + tare above the typical maximum gross mass. */
   overweight: boolean;
@@ -209,7 +211,9 @@ export function containerLoad(c: Pick<Container, "size_type" | "tare_weight" | "
     grossKg: gross ? fixed(gross, 4) : null,
     netKg: net ? fixed(net, 4) : null,
     volumeM3: volume ? fixed(volume, 4) : null,
-    payloadRatio: loaded && spec ? ratio(loaded, spec.maxGrossKg) : null,
+    loadedKg: loaded ? fixed(loaded, 4) : null,
+    maxGrossKg: spec?.maxGrossKg ?? null,
+    grossRatio: loaded && spec ? ratio(loaded, spec.maxGrossKg) : null,
     volumeRatio: volume && spec?.volumeM3 ? ratio(volume, spec.volumeM3) : null,
     overweight: !!(loaded && spec && gt(loaded, spec.maxGrossKg)),
   };
