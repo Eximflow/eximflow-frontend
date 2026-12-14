@@ -45,6 +45,8 @@ describe("Clerk widgets (#10)", () => {
     expect(await screen.findByTestId("clerk-sign-up")).toHaveAttribute("data-redirect", "/sign-in?continue=1&next=%2Fonboarding");
     expect(clerkModule.SignUp.mock.calls[0][0]).toMatchObject({ routing: "hash", signInUrl: "/sign-in", forceRedirectUrl: "/sign-in?continue=1&next=%2Fonboarding" });
 
+    expect(screen.getAllByRole("heading", { name: "Create your account" })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: "Sign in" })).toHaveLength(1);
     expect(clerkModule.ClerkProvider).not.toHaveBeenCalled();
   });
 
