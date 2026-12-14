@@ -62,6 +62,9 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
           </dd>
         </div>
       </dl>
+      {c.limit && c.limit.currency !== x.base_currency && (
+        <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: formatMoney(c.limit) })}</p>
+      )}
       {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => formatMoney({ amount: u.amount, currency: u.currency })).join(", ") })}</p>}
       {!sameCurrency && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
       {c.overLimit && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
