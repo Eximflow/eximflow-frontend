@@ -131,7 +131,7 @@
       "parties": "買主、仕入先、フォワーダー、銀行。",
       "products": "HSコード、単位、原産地を含む品目。",
       "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "出荷番号、出発予定日、到着予定日、貿易条件。"
     },
     "start": "取り込みを開始",
     "planned": "近日対応予定：{list}。",

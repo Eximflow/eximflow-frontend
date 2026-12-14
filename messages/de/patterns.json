@@ -678,7 +678,7 @@
     "fixBody": "Bearbeiten Sie die Zellen direkt hier; jede Zeile wird beim Bearbeiten erneut geprüft. Nicht korrigierte Zeilen werden übersprungen.",
     "validCount": "{count} bereit",
     "invalidCount": "{count} mit Problemen",
-    "duplicateCount": "Duplikate ({count})",
+    "duplicateCount": "{count, plural, one {# doppelte Zeile} other {# doppelte Zeilen}}",
     "confirmTitle": "{noun} anlegen",
     "skippedTitle": "{count, plural, one {# Zeile wird übersprungen} other {# Zeilen werden übersprungen}}",
     "invalidSkipped": "{count, plural, one {# Zeile mit Problemen} other {# Zeilen mit Problemen}}",

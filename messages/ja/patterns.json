@@ -678,7 +678,7 @@
     "fixBody": "ここでセルを直接編集できます。修正するたびに各行を再確認します。修正しなかった行は取り込まれません。",
     "validCount": "{count} 件準備完了",
     "invalidCount": "{count} 件に問題あり",
-    "duplicateCount": "重複行 ({count})",
+    "duplicateCount": "{count, plural, one {重複行：# 行} other {重複行：# 行}}",
     "confirmTitle": "{noun}を作成",
     "skippedTitle": "{count, plural, other {# 行を除外します}}",
     "invalidSkipped": "{count, plural, other {問題のある # 行}}",

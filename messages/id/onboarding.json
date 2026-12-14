@@ -131,7 +131,7 @@
       "parties": "Pembeli, pemasok, forwarder, dan bank.",
       "products": "SKU dengan kode HS, satuan, dan asal.",
       "contacts": "Orang di mitra Anda, dengan email dan telepon.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Nomor pengiriman, perkiraan waktu keberangkatan dan kedatangan, serta syarat penyerahan."
     },
     "start": "Mulai impor",
     "planned": "Segera hadir: {list}.",

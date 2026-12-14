@@ -131,7 +131,7 @@
       "parties": "Pembeli, pembekal, pengurus penghantaran dan bank.",
       "products": "SKU dengan kod HS, unit dan asal.",
       "contacts": "Individu antara rakan niaga anda, dengan e-mel dan telefon.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Nombor penghantaran, jangkaan waktu berlepas dan tiba serta syarat penghantaran."
     },
     "start": "Mula import",
     "planned": "Akan datang: {list}.",

@@ -678,7 +678,7 @@
     "fixBody": "แก้ไขช่องตรงนี้ได้เลย แต่ละแถวจะถูกตรวจสอบอีกครั้งขณะที่คุณแก้ไข แถวที่คุณไม่แก้ไขจะถูกข้าม",
     "validCount": "{count} พร้อม",
     "invalidCount": "{count} มีปัญหา",
-    "duplicateCount": "แถวซ้ำ ({count})",
+    "duplicateCount": "{count, plural, one {แถวซ้ำ # แถว} other {แถวซ้ำ # แถว}}",
     "confirmTitle": "สร้าง{noun}",
     "skippedTitle": "จะข้าม{count, plural, other {# แถว}}",
     "invalidSkipped": "{count, plural, other {# แถวที่มีปัญหา}}",

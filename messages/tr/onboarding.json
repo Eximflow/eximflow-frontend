@@ -131,7 +131,7 @@
       "parties": "Alıcılar, tedarikçiler, nakliye komisyoncuları ve bankalar.",
       "products": "HS kodlu, birimli ve menşeli stok kalemleri.",
       "contacts": "Carilerinizdeki kişiler; e-posta ve telefonla.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Sevkiyat numarası, tahmini hareket ve varış tarihleri ile teslim şekli."
     },
     "start": "İçe aktarmayı başlat",
     "planned": "Yakında: {list}.",

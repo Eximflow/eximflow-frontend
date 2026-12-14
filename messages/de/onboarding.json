@@ -131,7 +131,7 @@
       "parties": "Käufer, Lieferanten, Spediteure und Banken.",
       "products": "Artikel mit HS-Codes, Einheiten und Ursprung.",
       "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Sendungsnummer, geplante Abfahrt und Ankunft sowie Lieferbedingungen."
     },
     "start": "Import starten",
     "planned": "Demnächst: {list}.",

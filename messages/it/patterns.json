@@ -678,7 +678,7 @@
     "fixBody": "Modifichi le celle qui; ogni riga viene riverificata man mano. Le righe che non corregge vengono saltate.",
     "validCount": "{count} pronte",
     "invalidCount": "{count} con problemi",
-    "duplicateCount": "righe duplicate ({count})",
+    "duplicateCount": "{count, plural, one {# riga duplicata} other {# righe duplicate}}",
     "confirmTitle": "Crea {noun}",
     "skippedTitle": "{count, plural, one {# riga verrà saltata} other {# righe verranno saltate}}",
     "invalidSkipped": "{count, plural, one {# riga con problemi} other {# righe con problemi}}",

@@ -131,7 +131,7 @@
       "parties": "Acheteurs, fournisseurs, transitaires et banques.",
       "products": "Références avec codes SH, unités et origine.",
       "contacts": "Les personnes chez vos tiers, avec e-mail et téléphone.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "Référence de l’expédition, départ et arrivée prévus, conditions de livraison."
     },
     "start": "Lancer l’import",
     "planned": "Bientôt disponible : {list}.",

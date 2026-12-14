@@ -131,7 +131,7 @@
       "parties": "바이어, 공급업체, 포워더 및 은행.",
       "products": "HS 코드, 단위 및 원산지가 있는 SKU.",
       "contacts": "거래처 담당자의 이메일과 전화번호.",
-      "open_shipments": "SHP · ETD · ETA · Incoterms"
+      "open_shipments": "선적 번호, 출발 및 도착 예정일, 인도 조건."
     },
     "start": "가져오기 시작",
     "planned": "곧 지원 예정: {list}.",
