@@ -19,6 +19,24 @@ async function noHorizontalScroll(page: Page) {
 }
 
 test.describe("PO-01 open demand", () => {
+  test("the purchase action clears bottom navigation across the tablet breakpoint", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto("/purchasing/demand");
+    const poplin = page.getByRole("listitem").filter({ hasText: "TEX-CPW-58" }).first();
+    await poplin.getByRole("checkbox", { name: "Select SO-26-0038", exact: true }).filter({ visible: true }).click();
+    const raise = page.getByRole("button", { name: "Raise purchase order", exact: true });
+    for (const width of [767, 768, 800, 820, 899, 900, 901, 1024]) {
+      await page.setViewportSize({ width, height: 1024 });
+      await expect(raise).toBeInViewport();
+      await raise.click({ trial: true, timeout: 3000 });
+      await noHorizontalScroll(page);
+    }
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await raise.click();
+    await expect(page.getByRole("dialog", { name: "Raise purchase order" })).toBeVisible();
+  });
+
   test("two orders' rows of one component become one line of one draft purchase order", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto("/purchasing/demand");
