@@ -163,7 +163,7 @@ describe("ac2 chain and detail", () => {
     expect(within(drawer).getByRole("link", { name: "IRM0026118871" }).getAttribute("href")).toMatch(/^\/payments\/realisation\/irm\?id=/);
     // The register reads `?invoice=`.
     expect(within(drawer).getByRole("link", { name: "Realisation record" }).getAttribute("href")).toMatch(/^\/payments\/realisation\?invoice=/);
-    expect(within(drawer).getByRole("link", { name: /^Open Shipping bill/ }).getAttribute("href")).toMatch(/^\/customs\?id=/);
+    expect(within(drawer).getByRole("link", { name: /^Open Shipping bill/ }).getAttribute("href")).toBe(`/customs/${search.get("id")}`);
     // A "get the bank's advice" row only hints, in lower case; it has no send action.
     expect(within(drawer).getByRole("link", { name: "Map the IRM to this shipping bill" }).getAttribute("href")).toBe("/payments/realisation/irm?new=1");
     expect(within(drawer).queryByRole("button", { name: /^Draft/ })).toBeNull();
