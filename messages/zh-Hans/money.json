@@ -199,6 +199,10 @@
     "cancelReason": "您为何要作废此通知单？"
   },
   "receipt": {
+    "orderAdvance": "订单预付款",
+    "reserve": "保留为预付款",
+    "noOrder": "没有与余额相符的可用订单。",
+    "reserveConfirm": "为 {order} · {buyer} 保留 {amount} 吗？不会核销任何发票。",
     "title": "收款",
     "record": "记录收款",
     "valueDate": "起息日",

@@ -199,6 +199,10 @@
     "cancelReason": "Por que você está cancelando?"
   },
   "receipt": {
+    "orderAdvance": "Adiantamento do pedido",
+    "reserve": "Reservar como adiantamento",
+    "noOrder": "Nenhum pedido elegível corresponde ao saldo.",
+    "reserveConfirm": "Reservar {amount} para {order} · {buyer}? Nenhuma fatura será paga.",
     "title": "Recebimentos",
     "record": "Registrar recebimento",
     "valueDate": "Data valor",

@@ -199,6 +199,10 @@
     "cancelReason": "Perché la annulla?"
   },
   "receipt": {
+    "orderAdvance": "Acconto ordine",
+    "reserve": "Riserva come acconto",
+    "noOrder": "Nessun ordine idoneo corrisponde al saldo.",
+    "reserveConfirm": "Riservare {amount} per {order} · {buyer}? Non verrà pagata alcuna fattura.",
     "title": "Pagamenti ricevuti",
     "record": "Registra pagamento",
     "valueDate": "Data valuta",

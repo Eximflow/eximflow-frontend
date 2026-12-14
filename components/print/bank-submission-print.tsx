@@ -4,8 +4,9 @@ import Link from "next/link";
 import { isDocType } from "@/components/lc/labels";
 import { ErrorPanel } from "@/components/patterns/states/states";
 import { Button, Skeleton } from "@/components/ui";
-import { coveringLetter, useBankSubmission } from "@/lib/api/bank-submissions";
-import { useMe } from "@/lib/api/me";
+import { coveringLetter } from "@/lib/api/bank-submissions/logic";
+import { useBankSubmission } from "@/lib/api/bank-submissions/hooks";
+import { useMe } from "@/lib/api/me/use-me";
 import { formatMoney } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 

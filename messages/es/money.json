@@ -199,6 +199,10 @@
     "cancelReason": "¿Por qué la cancelas?"
   },
   "receipt": {
+    "orderAdvance": "Anticipo del pedido",
+    "reserve": "Reservar como anticipo",
+    "noOrder": "Ningún pedido apto coincide con el saldo.",
+    "reserveConfirm": "¿Reservar {amount} para {order} · {buyer}? No se pagará ninguna factura.",
     "title": "Cobros",
     "record": "Registrar cobro",
     "valueDate": "Fecha valor",
