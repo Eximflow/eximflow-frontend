@@ -208,6 +208,7 @@
     "category": "Danh mục",
     "unit": "Đơn vị cơ sở",
     "hs": "Mã HS",
+    "manualHs": "Nhập mã HS thủ công",
     "hsHint": "Mã WCO 6 chữ số hoặc mã quốc gia; chỉ lưu các chữ số.",
     "hsCountry": "Quốc gia của mã HS",
     "origin": "Xuất xứ",

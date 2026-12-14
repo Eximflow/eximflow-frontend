@@ -122,6 +122,32 @@ test.describe("PO-02 record", () => {
     await expect(page.getByText(/GRN-.* posted/).first()).toBeVisible();
   });
 
+  test("preview and sandboxed supplier sheet pass separate accessibility checks", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto(`/purchasing/orders/${po(2)}/preview`);
+    if ((page.viewportSize()?.width ?? 1440) < 900) await page.getByRole("radio", { name: "Preview" }).click();
+    const frame = page.locator("main iframe").first();
+    await expect(frame).toBeVisible();
+    const body = frame.contentFrame().locator("body");
+    for (const text of ["Kerala Spice Growers Co-op", "PO-26-0032", "8,568,000.00"]) {
+      await expect(body).toContainText(text);
+    }
+    const tags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+    const parent = await new AxeBuilder({ page }).exclude("iframe").withTags(tags).analyze();
+    // Keep the application iframe sandboxed. Scan the same synthetic srcDoc in a fresh test page.
+    const sheet = await page.context().newPage();
+    try {
+      await sheet.setContent((await frame.getAttribute("srcdoc"))!);
+      const embedded = await new AxeBuilder({ page: sheet }).withTags(tags).analyze();
+      for (const scan of [parent, embedded]) {
+        expect(scan.passes.length).toBeGreaterThan(0);
+        expect(scan.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([]);
+      }
+    } finally {
+      await sheet.close();
+    }
+  });
+
   test("preview renders the supplier copy", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/purchasing/orders/${po(2)}/preview`);
@@ -147,11 +173,33 @@ test.describe("stock and QC", () => {
     await page.getByRole("button", { name: "Reserve stock" }).first().click();
     const dialog = page.getByRole("dialog", { name: "Reserve stock" });
     await dialog.getByRole("combobox", { name: /Sales order/ }).click();
-    await page.getByRole("option").first().click();
+    await page.getByRole("option", { name: /SO-26-0061/ }).click();
+    // The order's line for this product (the backend reserves against lines).
+    await dialog.getByRole("combobox", { name: /Line/ }).click();
+    await page.getByRole("option", { name: /Isopropyl alcohol/ }).click();
     await dialog.getByLabel(/Quantity needed/).fill("1000");
     await dialog.getByRole("button", { name: "Suggest lots" }).click();
     await dialog.getByRole("button", { name: /Reserve from 1 lot/ }).click();
     await expect(page.getByText(/Reserved from 1 lot/).first()).toBeVisible();
+  });
+
+  test("lot record: holding needs a reason, then the lot can be released", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto(`/stock/lots/${LOT_IPA}`);
+    await page.getByRole("tab", { name: "QC", exact: true }).click();
+    await page.getByRole("combobox", { name: "Change status" }).click();
+    await page.getByRole("option", { name: "On hold", exact: true }).click();
+    const dialog = page.getByRole("dialog", { name: /to On hold/ });
+    await dialog.getByRole("button", { name: "Change status" }).click();
+    await expect(dialog.getByText("Say why the lot is on hold.", { exact: true })).toBeVisible();
+    await dialog.getByLabel(/Reason for the hold/).fill("Recount of the drums");
+    await dialog.getByRole("button", { name: "Change status" }).click();
+    await expect(page.getByText("QC status is now On hold", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Recount of the drums", { exact: true }).first()).toBeVisible();
+    await page.getByRole("combobox", { name: "Change status" }).click();
+    await page.getByRole("option", { name: "Available", exact: true }).click();
+    await page.getByRole("dialog", { name: /to Available/ }).getByRole("button", { name: "Change status" }).click();
+    await expect(page.getByText("QC status is now Available", { exact: true }).first()).toBeVisible();
   });
 
   test("certificate of analysis: verdicts per parameter", async ({ page }) => {
@@ -199,7 +247,7 @@ test.describe("audit flows", () => {
     await expect(page.getByText("Mekong Textile").filter({ visible: true }).first()).toBeVisible();
   });
 
-  test("recording an inspection needs the agency, then saves", async ({ page }) => {
+  test("recording an inspection: the backend judges the results, then it is completed and decided", async ({ page }) => {
     await as(page, "demo_owner");
     await page.goto(`/stock/lots/${LOT_IPA}`);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -211,10 +259,28 @@ test.describe("audit flows", () => {
     }
     const dialog = page.getByRole("dialog", { name: "Record inspection" });
     await expect(dialog.getByText("IPA-2609-01 · CHM-IPA-99")).toBeVisible();
-    await dialog.getByRole("button", { name: "Save inspection" }).click();
-    await expect(dialog.getByText("Name the inspection agency.")).toBeVisible();
-    await dialog.getByRole("textbox", { name: "Agency" }).fill("SGS India");
+    // The person types results; there is no pass/fail choice.
+    await expect(dialog.getByRole("radio", { name: /pass|fail/i })).toHaveCount(0);
+    await dialog.getByLabel("Result for Water", { exact: true }).fill("0.5");
     await dialog.getByRole("button", { name: "Save inspection" }).click();
     await expect(dialog).toBeHidden();
+    // The new check is on the QC tab; open it, complete it, and accept it with a reason.
+    await page.getByRole("tab", { name: /^QC/ }).click();
+    await page.getByRole("button", { name: /^Open INS-/ }).filter({ visible: true }).first().click();
+    const record = page.getByRole("dialog").last();
+    await expect(record.getByText("Out of specification")).toBeVisible();
+    await record.getByRole("button", { name: "Complete inspection" }).click();
+    // The dialog stays open on the completed record, with the decision form.
+    await expect(record.getByRole("heading", { name: "Decision on the goods" })).toBeVisible();
+    await record.getByRole("combobox", { name: "Decision on the goods" }).click();
+    await page.getByRole("option", { name: "Accepted", exact: true }).click();
+    // The goods failed, so accepting them needs a reason (a concession).
+    await expect(record.getByText("Accepting goods that did not pass needs a reason.")).toBeVisible();
+    await expect(record.getByRole("button", { name: "Save decision" })).toBeDisabled();
+    await record.getByLabel(/^Reason/).fill("Buyer agreed in writing");
+    await record.getByRole("button", { name: "Save decision" }).click();
+    await expect(page.getByText("Decision saved").first()).toBeVisible();
+    await record.getByRole("button", { name: "Close", exact: true }).last().click();
+    await expect(page.getByText(/Accepted/).first()).toBeVisible();
   });
 });

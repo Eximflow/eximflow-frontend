@@ -817,6 +817,9 @@
       "capPer": "setiap {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} kekal pada kadar pek negara anda, dan kad kos mengekalkannya apabila anda menyimpan."
+    },
+    "draft": {
+      "pickLine": "Pilih baris sebut harga"
     }
   },
   "marginDialog": {
@@ -1251,11 +1254,12 @@
     "stale": "Seseorang mengubah pertanyaan ini. Muat semula dan cuba lagi.",
     "reload": "Muat semula",
     "confirmTitle": "Semak butiran prospek",
-    "confirmBody": "Tiada apa yang disalin ke rakan niaga baharu untuk anda kecuali nama syarikat sebagai titik permulaan. Semak setiap butiran di bawah sendiri dan taip yang anda percayai.",
+    "confirmBody": "Rakan niaga baharu bermula dengan nama syarikat dan negara prospek, dan e-mel serta telefon prospek disimpan sebagai kenalan pertamanya. Semak sendiri setiap butiran di bawah sebelum meneruskan.",
     "confirmCheck": "Saya telah menyemak butiran ini sendiri",
     "confirmOpen": "Buka borang rakan niaga baharu",
     "confirmCancel": "Batal",
-    "linkedPlain": "Pembeli ditetapkan"
+    "linkedPlain": "Pembeli ditetapkan",
+    "linkedNotSet": "{name} ditambah tetapi tidak ditetapkan sebagai pembeli kerana seseorang mengubah pertanyaan ini. Gunakan Tetapkan pembeli untuk memilihnya."
   },
   "rep": {
     "label": "Wakil jualan",

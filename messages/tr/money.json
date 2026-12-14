@@ -271,7 +271,49 @@
     "undoConfirm": "Eşleştirmeyi geri al",
     "undoneToast": "{invoice} eşleştirmesi geri alındı",
     "forwardTitle": "Vadeli döviz teminatı",
-    "forwardAtRate": "{rate} kurundan"
+    "forwardAtRate": "{rate} kurundan",
+    "dispute": {
+      "title": "Banka masrafı itirazı",
+      "empty": "Bankanın yanıtı kaydedilmedi.",
+      "record": "Bankanın yanıtını kaydet",
+      "withdraw": "Yanıtı geri çek",
+      "refunded": "{date} tarihinde {amount} iade edildi",
+      "declined": "{date} tarihinde reddedildi",
+      "referenceLine": "Banka referansı {reference}",
+      "dialogTitle": "Bankanın yanıtını kaydet",
+      "dialogBody": "Bir yanıt düzenlenemez. Düzeltmek için yanıtı geri çekin ve yenisini kaydedin.",
+      "outcome": "Sonuç",
+      "optionRefunded": "Banka iade etti",
+      "optionDeclined": "Banka reddetti",
+      "amount": "İade edilen tutar ({currency})",
+      "upTo": "En çok {amount}",
+      "answeredOn": "Yanıt tarihi",
+      "reference": "Banka referansı",
+      "notes": "Notlar",
+      "submit": "Yanıtı kaydet",
+      "recorded": "Bankanın yanıtı kaydedildi.",
+      "withdrawTitle": "Bankanın yanıtı geri çekilsin mi?",
+      "withdrawBody": "Fazla masraf hâlâ geçerliyse yeniden listelenecek.",
+      "withdrawConfirm": "Yanıtı geri çek",
+      "withdrawn": "Bankanın yanıtı geri çekildi.",
+      "exists": "Bu tahsilat için bankanın yanıtı zaten kayıtlı. Farklı bir yanıt kaydetmek için önce onu geri çekin.",
+      "issue": {
+        "amount_required": "Bankanın iade ettiği tutarı girin.",
+        "number": "Bir sayı girin.",
+        "not_positive": "Sıfırdan büyük bir tutar girin.",
+        "above_charges": "İade, banka masraflarını ({charges}) aşamaz.",
+        "precision": "{currency} tutarları bu kadar ondalık basamak içeremez.",
+        "date_required": "Bankanın yanıt tarihini girin.",
+        "date_future": "Tarih gelecekte olamaz.",
+        "reference_long": "En fazla 120 karakter kullanın.",
+        "notes_long": "En fazla 500 karakter kullanın."
+      }
+    },
+    "draft": {
+      "button": "Alacak dekontu taslağı hazırla",
+      "nothingOutstanding": "Bu faturada ödenmemiş tutar yok, bu yüzden alacak kaydedilecek eksik ödeme bulunmuyor.",
+      "openMatching": "Tahsilat eşleştirmesini aç"
+    }
   },
   "allocate": {
     "title": "Ödemeyi eşleştir",

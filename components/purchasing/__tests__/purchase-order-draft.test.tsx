@@ -13,6 +13,7 @@ import { defineMockOp, setApiMode } from "@/lib/api/core";
 import { mockError, mockResponse } from "@/lib/api/core/mock";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me/mock";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
+import { salesOrdersMock } from "@/lib/api/sales-orders/mock";
 import { SALES_ORDERS } from "@/lib/api/purchasing";
 import { productsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -82,6 +83,40 @@ async function draft(text = "Offer 11/26: Sorbitol 70% 18,000 KGM, ready 10 Jan 
 }
 
 describe("purchase order draft", () => {
+  it("resolves an eligible linked order outside the first page and rejects closed orders", async () => {
+    const page = await salesOrdersMock.list({ status: ["confirmed"] });
+    const order = await salesOrdersMock.get(page.items[0].id);
+    search.value = `sales_order=${order.id}`;
+    const list = vi.spyOn(salesOrdersMock, "list").mockResolvedValue({ ...page, items: [] });
+    const get = vi.spyOn(salesOrdersMock, "get").mockResolvedValueOnce(order).mockResolvedValue({ ...order, status: "closed" });
+    try {
+      const first = render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+      await waitFor(() => expect(screen.getByRole("combobox", { name: /For sales order/ })).toHaveValue([order.ref, order.customer_name].filter(Boolean).join(" · ")));
+      first.unmount();
+      render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+      await waitFor(() => expect(screen.getByRole("combobox", { name: /For sales order/ })).toHaveAttribute("aria-invalid", "true"));
+    } finally {
+      list.mockRestore();
+      get.mockRestore();
+    }
+  });
+
+  it("offers only Not linked in a workspace without open orders", async () => {
+    search.value = "";
+    const page = await salesOrdersMock.list({});
+    const list = vi.spyOn(salesOrdersMock, "list").mockResolvedValue({ ...page, items: [] });
+    try {
+      render(<NewPurchaseOrderScreen />, { wrapper: Providers });
+      await waitFor(() => expect(list).toHaveBeenCalled());
+      await userEvent.click(await screen.findByRole("combobox", { name: /For sales order/ }));
+      expect(screen.getByPlaceholderText("Not linked")).toBeTruthy();
+      expect(screen.queryAllByRole("option")).toHaveLength(0);
+      await userEvent.type(screen.getByRole("combobox", { name: /For sales order/ }), "SO-99");
+      await waitFor(() => expect(list).toHaveBeenCalledWith(expect.objectContaining({ q: "SO-99" })));
+    } finally {
+      list.mockRestore();
+    }
+  });
   it("ac1_draft_fills_po_form", async () => {
     const seen = spyRequests();
     render(<NewPurchaseOrderScreen />, { wrapper: Providers });

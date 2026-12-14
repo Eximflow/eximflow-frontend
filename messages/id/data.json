@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Mitra",
       "products": "Produk",
-      "contacts": "Kontak"
+      "contacts": "Kontak",
+      "open_shipments": "pengiriman terbuka"
     },
     "status": {
       "mapping_proposed": "Kolom yang perlu dicocokkan",

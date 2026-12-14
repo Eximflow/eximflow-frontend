@@ -9,6 +9,7 @@ import { directoryCountry } from "@/lib/api/sales/directory";
 import { quotationActions } from "@/lib/api/quotations/logic";
 import { useQuotation } from "@/lib/api/quotations";
 import { SalesDocumentPreview } from "../document-preview";
+import { useQuoteAddress } from "./use-quote-address";
 import { SendQuotationDialog } from "./send-dialog";
 import { useSalesAccess, useSalesT, useToday } from "../shared";
 
@@ -20,6 +21,7 @@ export function QuotationPreviewScreen({ id }: { id: string }) {
   const quotation = useQuotation(id);
   const [sending, setSending] = useState(false);
   const q = quotation.data;
+  const address = useQuoteAddress(q?.customer_id);
   const label = q ? (q.revision > 1 ? `${q.ref} r${q.revision}` : q.ref) : "";
   const actions = q ? quotationActions(q, { canWrite: access.canWrite, canDecideApprovals: access.canDecide, canRestore: access.canRestore, canSeeCosts: access.canSeeCosts, aiEnabled: false, today }) : null;
   const tenant = me.data?.tenant;
@@ -46,7 +48,7 @@ export function QuotationPreviewScreen({ id }: { id: string }) {
                 number: label,
                 date: formatDate(q.sent_at ?? q.updated_at, { day: "numeric", month: "short", year: "numeric" }),
                 from: { name: tenant?.name ?? t("preview.yourCompany"), country: tenant?.country ?? undefined },
-                to: { name: q.customer_name ?? t("common.prospect"), country: directoryCountry(q.customer_id) ?? undefined },
+                to: { name: q.customer_name ?? t("common.prospect"), lines: address.lines, country: address.country ?? directoryCountry(q.customer_id) ?? undefined },
                 meta: [
                   ...(q.incoterm ? [{ label: t("fields.incoterm"), value: `${q.incoterm} ${q.incoterm_place ?? ""}`.trim() }] : []),
                   ...(q.payment_terms ? [{ label: t("fields.paymentTerms"), value: q.payment_terms }] : []),

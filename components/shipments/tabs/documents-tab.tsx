@@ -4,6 +4,7 @@
 // (country pack + buyer rules), grouped by the checkpoint they're needed for; each shows who provides it, its
 // owner, due date, status, why it's required, and whether it blocks customs. Generate, upload and open link to the
 // documents module; waive needs a reason and can be withdrawn. Findings from the cross-check live in DOC-09.
+import { requiredProgress } from "@/lib/api/documents/logic/required-progress";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -23,6 +24,7 @@ import { useShipmentRecord } from "../record/context";
 import { OriginCertificatesSection } from "@/components/documents/origin-certificates-section";
 // #129 end
 import { DialogActions, DialogError, useResetOnOpen } from "../dialogs/common";
+import { LcChecklist } from "./lc-checklist";
 import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
 import { LegalisationsSection } from "@/components/documents/legalisations-section";
@@ -145,12 +147,14 @@ export function DocumentsTab() {
   const req = useShipmentRequirements(ctx.id);
   const docs = useShipmentDocuments(ctx.id);
   // #229 out-of-date: one extra query for this shipment's flagged documents; never blocks the list
-  const { flags } = useOutOfDateFlags(ctx.id, usePermission("trade:read"));
+  const canReadTrade = usePermission("trade:read");
+  const { flags } = useOutOfDateFlags(ctx.id, canReadTrade);
   const refresh = useRefreshRequirements(ctx.id);
   const check = useRunShipmentCheck(ctx.id);
   const aiCheck = useAiFeature("document_check");
   const [waiving, setWaiving] = useState<RequiredDocument | null>(null);
   const r = req.data;
+  const { done, total } = requiredProgress(r?.documents ?? []);
   const groups = groupByStage(r?.documents ?? []);
   const { generated, received } = documentsByOrigin(docs.data?.items ?? []);
 
@@ -167,9 +171,10 @@ export function DocumentsTab() {
   return (
     <div className="flex flex-col gap-4" data-screen="SHP-03f">
       <TabTitle screen="SHP-03f">{t("record.tabs.documents")}</TabTitle>
+      {canReadTrade && ctx.detail.lc_id && <LcChecklist lcId={ctx.detail.lc_id} requirements={r?.documents ?? []} />}
       <Section
         title={t("documents.required")}
-        count={r ? `${r.documents.filter((d) => d.status === "approved" || d.status === "waived").length}/${r.documents.length}` : undefined}
+        count={r ? `${done}/${total}` : undefined}
         description={r ? [r.rules_source ? t("documents.rules", { source: r.rules_source }) : null, r.computed_at ? t("documents.computed", { when: formatRelative(r.computed_at) }) : null].filter(Boolean).join(" · ") : undefined}
         actions={
           <>

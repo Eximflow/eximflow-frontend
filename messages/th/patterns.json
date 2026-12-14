@@ -201,6 +201,7 @@
     "noMatchesBody": "เปลี่ยนหรือล้างตัวกรองเพื่อดูเพิ่มเติม",
     "noAccessTitle": "คุณไม่มีสิทธิ์เข้าถึงส่วนนี้",
     "noAccessGeneric": "บทบาทของคุณไม่รวมส่วนนี้",
+    "noAccessCosts": "บทบาทของคุณดูต้นทุนและมาร์จิ้นไม่ได้",
     "noAccessNamed": "บทบาทของคุณไม่สามารถ{verb}{what}ได้",
     "verbSee": "ดู",
     "verbApprove": "อนุมัติ",
@@ -621,10 +622,12 @@
     "nothing": "ชุดประเทศ {country} ไม่ต้องการข้อมูลในส่วนนี้"
   },
   "import": {
+    "singular": {"parties": "คู่ค้า", "products": "ผลิตภัณฑ์", "contacts": "ผู้ติดต่อ"},
     "kinds": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     },
     "unavailable": {
       "title": "ยังเปิดการนำเข้านี้ที่นี่ไม่ได้",
@@ -675,7 +678,7 @@
     "fixBody": "แก้ไขช่องตรงนี้ได้เลย แต่ละแถวจะถูกตรวจสอบอีกครั้งขณะที่คุณแก้ไข แถวที่คุณไม่แก้ไขจะถูกข้าม",
     "validCount": "{count} พร้อม",
     "invalidCount": "{count} มีปัญหา",
-    "duplicateCount": "{count} มีอยู่ใน EximFlow แล้ว",
+    "duplicateCount": "แถวซ้ำ ({count})",
     "confirmTitle": "สร้าง{noun}",
     "skippedTitle": "จะข้าม{count, plural, other {# แถว}}",
     "invalidSkipped": "{count, plural, other {# แถวที่มีปัญหา}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
-      "contacts": "ผู้ติดต่อ"
+      "contacts": "ผู้ติดต่อ",
+      "open_shipments": "การจัดส่งที่ยังเปิดอยู่"
     }
   },
   "doc": {

@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     },
     "kindHelp": {
       "parties": "Käufer, Lieferanten, Spediteure und Banken.",
       "products": "Artikel mit HS-Codes, Einheiten und Ursprung.",
-      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon."
+      "contacts": "Personen bei Ihren Geschäftspartnern, mit E-Mail und Telefon.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Import starten",
     "planned": "Demnächst: {list}.",
@@ -492,6 +494,18 @@
         "next_value": "Nächste Nummer"
       },
       "alreadyHaveShort": "Bereits in EximFlow"
+    },
+    "templates": {
+      "title": "Ihre Dokumente sehen aus wie diese Vorlagen",
+      "reading": "Vorschläge erscheinen, wenn das Lesen beendet ist.",
+      "files": "{count, plural, one {# Datei sieht so aus} other {# Dateien sehen so aus}}",
+      "make": "Vorlage daraus erstellen",
+      "makeNamed": "Vorlage daraus erstellen: {type}, {name}",
+      "askAdmin": "Bitten Sie eine Administratorin oder einen Administrator, Vorlagen aus Ihren Dokumenten zu erstellen.",
+      "manual": "Erstellen Sie auf der Vorlagenseite eine Vorlage aus einem Muster.",
+      "notKept": "Diese Datei wurde nicht aufbewahrt. Laden Sie stattdessen auf der Vorlagenseite ein Muster hoch.",
+      "error": "Die Vorschläge konnten nicht geladen werden.",
+      "retry": "Erneut versuchen"
     }
   }
 }

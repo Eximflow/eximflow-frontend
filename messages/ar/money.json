@@ -271,7 +271,49 @@
     "undoConfirm": "ألغِ المطابقة",
     "undoneToast": "أُلغيت المطابقة مع {invoice}",
     "forwardTitle": "تغطية العقد الآجل",
-    "forwardAtRate": "بسعر {rate}"
+    "forwardAtRate": "بسعر {rate}",
+    "dispute": {
+      "title": "نزاع رسوم البنك",
+      "empty": "لم يُسجَّل أي رد من البنك.",
+      "record": "تسجيل رد البنك",
+      "withdraw": "سحب الرد",
+      "refunded": "استُرد {amount} في {date}",
+      "declined": "رُفض في {date}",
+      "referenceLine": "المرجع البنكي {reference}",
+      "dialogTitle": "تسجيل رد البنك",
+      "dialogBody": "لا يمكن تعديل الرد. لتصحيحه، اسحبه ثم سجّل ردًا جديدًا.",
+      "outcome": "النتيجة",
+      "optionRefunded": "البنك استرد المبلغ",
+      "optionDeclined": "البنك رفض",
+      "amount": "المبلغ المسترد ({currency})",
+      "upTo": "حتى {amount}",
+      "answeredOn": "تاريخ الرد",
+      "reference": "المرجع البنكي",
+      "notes": "ملاحظات",
+      "submit": "تسجيل الرد",
+      "recorded": "تم تسجيل رد البنك.",
+      "withdrawTitle": "سحب رد البنك؟",
+      "withdrawBody": "ستُدرج الرسوم الزائدة مجددًا إذا كانت لا تزال قائمة.",
+      "withdrawConfirm": "سحب الرد",
+      "withdrawn": "تم سحب رد البنك.",
+      "exists": "رد البنك مسجَّل بالفعل لهذا المبلغ المستلم. اسحبه أولًا لتسجيل ردٍّ مختلف.",
+      "issue": {
+        "amount_required": "أدخل المبلغ الذي استرده البنك.",
+        "number": "أدخل رقمًا.",
+        "not_positive": "أدخل مبلغًا أكبر من صفر.",
+        "above_charges": "لا يمكن أن يتجاوز المبلغ المسترد رسوم البنك ({charges}).",
+        "precision": "لا تقبل مبالغ {currency} هذا العدد من المنازل العشرية.",
+        "date_required": "أدخل تاريخ رد البنك.",
+        "date_future": "لا يمكن أن يكون التاريخ في المستقبل.",
+        "reference_long": "استخدم 120 حرفًا كحد أقصى.",
+        "notes_long": "استخدم 500 حرف كحد أقصى."
+      }
+    },
+    "draft": {
+      "button": "صُغ إشعار دائن",
+      "nothingOutstanding": "لا يوجد مبلغ مستحق على هذه الفاتورة، ولذلك لا يوجد نقص في الدفع لإصدار إشعار دائن عنه.",
+      "openMatching": "افتح مطابقة المقبوض"
+    }
   },
   "allocate": {
     "title": "طابق الدفعة",

@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     },
     "kindHelp": {
       "parties": "买方、供应商、货运代理和银行。",
       "products": "带有 HS 编码、计量单位和原产地的 SKU。",
-      "contacts": "往来单位中的联系人，包含邮箱和电话。"
+      "contacts": "往来单位中的联系人，包含邮箱和电话。",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "开始导入",
     "planned": "即将推出：{list}。",
@@ -492,6 +494,18 @@
         "next_value": "下一个编号"
       },
       "alreadyHaveShort": "EximFlow 中已有"
+    },
+    "templates": {
+      "title": "您的单据与这些模板相似",
+      "reading": "读取完成后会显示建议。",
+      "files": "{count, plural, other {有 # 个文件与此相似}}",
+      "make": "用此文件制作模板",
+      "makeNamed": "用此文件制作模板：{type}、{name}",
+      "askAdmin": "请让管理员根据您的单据制作模板。",
+      "manual": "请在模板页面从样本创建模板。",
+      "notKept": "此文件未保留。请改为在模板页面上传样本。",
+      "error": "无法加载建议。",
+      "retry": "重试"
     }
   }
 }

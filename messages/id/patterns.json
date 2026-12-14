@@ -201,6 +201,7 @@
     "noMatchesBody": "Ubah atau hapus filter untuk melihat lebih banyak.",
     "noAccessTitle": "Anda tidak memiliki akses ke ini",
     "noAccessGeneric": "Peran Anda tidak mencakup ini.",
+    "noAccessCosts": "Peran Anda tidak dapat melihat biaya dan margin.",
     "noAccessNamed": "Peran Anda tidak dapat {verb} {what}.",
     "verbSee": "melihat",
     "verbApprove": "menyetujui",
@@ -621,10 +622,12 @@
     "nothing": "Paket {country} tidak meminta apa pun di sini."
   },
   "import": {
+    "singular": {"parties": "mitra", "products": "produk", "contacts": "kontak"},
     "kinds": {
       "parties": "mitra",
       "products": "produk",
-      "contacts": "kontak"
+      "contacts": "kontak",
+      "open_shipments": "pengiriman terbuka"
     },
     "unavailable": {
       "title": "Impor ini belum dapat dibuka di sini",
@@ -675,7 +678,7 @@
     "fixBody": "Ubah sel langsung di sini; setiap baris diperiksa ulang saat Anda bekerja. Baris yang tidak Anda perbaiki akan dilewati.",
     "validCount": "{count} siap",
     "invalidCount": "{count} bermasalah",
-    "duplicateCount": "{count} sudah ada di EximFlow",
+    "duplicateCount": "baris duplikat ({count})",
     "confirmTitle": "Buat {noun}",
     "skippedTitle": "{count, plural, other {# baris akan dilewati}}",
     "invalidSkipped": "{count, plural, other {# baris bermasalah}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "Mitra",
       "products": "Produk",
-      "contacts": "Kontak"
+      "contacts": "Kontak",
+      "open_shipments": "pengiriman terbuka"
     }
   },
   "doc": {

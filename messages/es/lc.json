@@ -209,7 +209,7 @@
     "pushToChecklist": "Añadir a las listas de documentos de los embarques",
     "none": "Esta carta de crédito no indica documentos requeridos (46A).",
     "summary": "{count, plural, one {# documento requerido} other {# documentos requeridos}}{risky, plural, =0 {} one {, # controlado por el comprador} other {, # controlados por el comprador}}",
-    "pushTo": "Añadir a la lista de documentos de {ref}",
+    "pushTo": "Ver 46A en la lista de control de {ref}",
     "linkFirst": "Vincula un embarque para añadirlos a su lista de documentos.",
     "allDocuments": "Condiciones para todos los documentos"
   },
@@ -762,6 +762,7 @@
     "title": "Presentaciones bajo esta carta de crédito",
     "new": "Nueva presentación al banco",
     "none": "Todavía no se han presentado documentos bajo esta carta de crédito.",
+    "acceptFirst": "Acepte este crédito documentario antes de crear una nueva presentación bancaria.",
     "notLodged": "aún sin presentar"
   },
   "record": {
@@ -996,7 +997,9 @@
       "notSaved": "No se guardó.",
       "changed": "Esta garantía cambió. La actualizamos; revísela e inténtelo de nuevo.",
       "expiresSoon": "{days, plural, =0 {Vence hoy} one {Vence en # día} other {Vence en # días}}",
-      "pastExpiry": "Esta garantía ha superado su fecha de vencimiento."
+      "pastExpiry": "Esta garantía ha superado su fecha de vencimiento.",
+      "edit": "Editar condiciones",
+      "editBlocked": "Solo se pueden editar las garantías en borrador o activas."
     },
     "event": {
       "kind": "Evento",
@@ -1029,6 +1032,13 @@
       "reason": "Motivo",
       "note": "Nota",
       "moved": "La garantía ahora está {status}"
+    },
+    "edit": {
+      "title": "Editar condiciones",
+      "description": "Cambie cualquier condición de este borrador. Los cambios se aplican al guardar.",
+      "descriptionActive": "El importe, la moneda y la fecha de emisión quedan fijos cuando la garantía está activa. Registre una reducción o una prórroga para cambiarlos.",
+      "save": "Guardar cambios",
+      "saved": "Garantía actualizada"
     }
   }
 }

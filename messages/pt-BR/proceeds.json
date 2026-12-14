@@ -319,7 +319,8 @@
       "declaration": "Do shipping bill {ref}",
       "person": "Digitado",
       "replaceHint": "Digitar um valor substitui o do shipping bill ({amount}); alterações posteriores no shipping bill não vão atualizá-lo."
-    }
+    },
+    "fixIt": "Corrigir"
   },
   "scrip": {
     "title": "Títulos de crédito",
@@ -669,5 +670,11 @@
     },
     "unavailable": "Este registro não está mais disponível.",
     "seeBankChase": "Ver a cobrança ao banco"
+  },
+  "refundBanner": {
+    "open": "Abrir contas bancárias",
+    "warn": "Nenhuma conta bancária está validada para reembolsos de IGST. A alfândega só paga reembolsos em conta validada no ICEGATE.",
+    "blockTitle": "Sua conta de reembolso não está validada",
+    "blockBody": "A alfândega não consegue pagar reembolsos de IGST nela. Onde conferir: {where}"
   }
 }

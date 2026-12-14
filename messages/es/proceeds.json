@@ -319,7 +319,8 @@
       "declaration": "Del shipping bill {ref}",
       "person": "Introducido",
       "replaceHint": "Al escribir un importe se reemplaza el del shipping bill ({amount}); los cambios posteriores en el shipping bill no lo actualizarán."
-    }
+    },
+    "fixIt": "Solucionar"
   },
   "scrip": {
     "title": "Bonos de crédito",
@@ -669,5 +670,11 @@
     },
     "unavailable": "Este registro ya no está disponible.",
     "seeBankChase": "Ver el seguimiento al banco"
+  },
+  "refundBanner": {
+    "open": "Abrir cuentas bancarias",
+    "warn": "Ninguna cuenta bancaria está validada para los reembolsos de IGST. La aduana solo paga los reembolsos en una cuenta validada en ICEGATE.",
+    "blockTitle": "Tu cuenta de reembolso no está validada",
+    "blockBody": "La aduana no puede pagar en ella los reembolsos de IGST. Dónde comprobarlo: {where}"
   }
 }

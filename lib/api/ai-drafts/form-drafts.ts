@@ -52,6 +52,12 @@ export function createFormDraft(kind: FormDraftKind, source: FormDraftSource, cu
   return callOp("create_ai_draft", { body: draftRequestBody(kind, source, current, subject), idempotencyKey: false, signal });
 }
 
+/** The record a value is read from (evidence of kind `record`), when it names one. */
+function recordOf(evidence: FormDraft["fields"][number]["evidence"]): { record?: { type: string; id: string } } {
+  const r = evidence.find((e) => e.kind === "record" && e.record_type && e.record_id);
+  return r ? { record: { type: r.record_type!, id: r.record_id! } } : {};
+}
+
 /** The server's draft in the review dialog's shape. Only a document keeps its place in the file. */
 export function toUiDraft(d: FormDraft): AiDraft {
   return {
@@ -65,6 +71,7 @@ export function toUiDraft(d: FormDraft): AiDraft {
       confidence: f.confidence,
       reasoning: f.reasoning ?? undefined,
       ...(f.from_source ? { from_source: true } : {}),
+      ...recordOf(f.evidence),
       evidence: f.evidence.map<Evidence>((e) =>
         e.kind === "document"
           ? { source_label: e.source_label, quote: e.quote ?? undefined, document_id: e.document_id ?? undefined, page: e.page ?? undefined, bbox: e.bbox ?? undefined, ...(e.verified === false ? { verified: false } : {}) }

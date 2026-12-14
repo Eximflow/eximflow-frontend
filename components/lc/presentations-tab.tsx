@@ -9,7 +9,7 @@ import { useAiFeature } from "@/lib/api/me";
 import { Button, ButtonLink, Callout, DateInput, MoneyInput, NumberInput } from "@/components/ui";
 import { AiLabel } from "@/components/ai";
 import { IconPlus } from "@/components/ui/icons";
-import { DateText, MoneyText, StatusText } from "@/components/patterns";
+import { DateText, ErrorPanel, MoneyText, StatusText } from "@/components/patterns";
 import { isEnded, presentationCheck, useLcScrutiny, useLcUtilisation, type LetterOfCredit, type PresentationIssue } from "@/lib/api/lc";
 import { submissionRow, useBankSubmissions } from "@/lib/api/bank-submissions";
 import { useShipmentDocuments, useShipmentInfo } from "@/lib/api/customs/lookup";
@@ -29,14 +29,14 @@ function BeneficiaryPresentations({ lc, readOnly }: { lc: LetterOfCredit; readOn
   const today = useToday();
   const bills = useBankSubmissions({ lc_id: lc.id });
   const rows = bills.items.map((b) => submissionRow(b, today));
-  const ro = readOnly || isEnded(lc.status);
+  const eligible = lc.status === "accepted" || lc.status === "utilized";
   return (
     <div className="flex flex-col gap-5">
       <Panel
         title={t("presentations.title")}
         bodyClassName="px-0 py-0 md:px-0"
         actions={
-          !ro ? (
+          !readOnly && eligible ? (
             <ButtonLink size="sm" variant="secondary" href={`/bank-submissions?new=1&lc=${lc.id}`} icon={<IconPlus size={14} />}>
               {t("presentations.new")}
             </ButtonLink>
@@ -45,6 +45,8 @@ function BeneficiaryPresentations({ lc, readOnly }: { lc: LetterOfCredit; readOn
       >
         {bills.query.isLoading ? (
           <div className="skeleton m-4 h-24 rounded-card" />
+        ) : bills.query.isError ? (
+          <ErrorPanel compact error={bills.query.error} onRetry={() => void bills.query.refetch()} />
         ) : rows.length === 0 ? (
           <p className="m-0 px-4 py-5 text-[13px] text-ink-4 md:px-5">{t("presentations.none")}</p>
         ) : (
@@ -66,6 +68,9 @@ function BeneficiaryPresentations({ lc, readOnly }: { lc: LetterOfCredit; readOn
               </li>
             ))}
           </ul>
+        )}
+        {!readOnly && !eligible && !isEnded(lc.status) && (
+          <p className="m-0 px-4 pb-4 text-[13px] text-ink-3 md:px-5">{t("presentations.acceptFirst")}</p>
         )}
       </Panel>
       {!isEnded(lc.status) && <PresentationCheck lc={lc} priorDrawings={rows.filter((r) => r.status !== "draft" && r.status !== "cancelled" && r.status !== "refused").length} />}

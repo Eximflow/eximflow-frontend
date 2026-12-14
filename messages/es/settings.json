@@ -71,6 +71,10 @@
       "label": "Usuarios",
       "description": "Invita a personas, cambia roles y límites de aprobación, desactiva"
     },
+    "outside-people": {
+      "label": "Personas externas",
+      "description": "Despachantes de aduana, transitarios, compradores y proveedores con acceso al portal, y sus archivos por revisar"
+    },
     "roles": {
       "label": "Roles y permisos",
       "description": "Qué puede ver y hacer cada rol"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Envía eventos a tus propios sistemas: suscripciones, secreto de firma, entregas"
     },
+    "lead-sources": {
+      "label": "Fuentes de leads",
+      "description": "Formularios web y otros canales que traen nuevos leads, con claves y rotación"
+    },
+    "external-systems": {
+      "label": "Sistemas externos",
+      "description": "Herramientas de IA externas que dejas leer o redactar en tu espacio: acceso y actividad"
+    },
+    "insurance": {
+      "label": "Pólizas de seguro",
+      "description": "Pólizas de carga y otras: cobertura, vencimiento y siniestros"
+    },
+    "bank-facilities": {
+      "label": "Líneas bancarias",
+      "description": "Líneas de crédito y límites con tus bancos, y cuánto se ha usado"
+    },
     "data": {
       "label": "Importar y exportar",
       "description": "Trae datos desde Excel; importaciones y exportaciones anteriores"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Compras",
       "description": "Tolerancias de conciliación, recepción en exceso y alertas de caducidad"
+    },
+    "playbooks": {
+      "label": "Procedimientos",
+      "description": "Plantillas de tareas que añaden los mismos pasos a cada envío que corresponda"
     },
     "holidays": {
       "label": "Días hábiles y festivos",
@@ -443,6 +467,86 @@
     },
     "errors": {
       "bankParty": "Elige una contraparte con el rol Banco."
+    },
+    "refund": {
+      "action": "Definir estado de reembolso",
+      "actionFor": "Definir el estado de reembolso de {name}",
+      "title": "Estado de reembolso de {name}",
+      "status": "Estado",
+      "option": {
+        "none": "Sin configurar",
+        "registered": "Registrada",
+        "validated": "Validada",
+        "not_validated": "No validada"
+      },
+      "chip": {
+        "none": "Sin configurar para {label}",
+        "registered": "Registrada, sin comprobar",
+        "validated": "Validada",
+        "not_validated": "No validada"
+      },
+      "checkedOn": "Comprobada el",
+      "note": "Nota",
+      "noteHint": "Hasta 500 caracteres.",
+      "whereToCheck": "Dónde comprobarlo:",
+      "sources": "Fuentes",
+      "unverified": "Aún no confirmado por un experto",
+      "save": "Guardar estado",
+      "saved": "Estado de reembolso de {name} guardado",
+      "changed": "Esta cuenta ha cambiado. Recarga e inténtalo de nuevo.",
+      "recheck": "Los datos de {name} han cambiado. Vuelve a comprobar su estado de reembolso."
+    },
+    "tariffs": {
+      "open": "Gastos bancarios acordados",
+      "openFor": "Gastos bancarios acordados de {name}",
+      "title": "{label}: gastos bancarios acordados",
+      "intro": "Lo que el banco acordó descontar de una remesa recibida en esta cuenta. «Dinero en riesgo» compara con esto los gastos de cada cobro.",
+      "empty": "Aún no hay gastos acordados. Añada la tarifa del listado de comisiones de su banco para que los cobros excesivos aparezcan en «Dinero en riesgo».",
+      "readOnly": "Finanzas y el propietario cambian los gastos acordados. Aquí puede verlos.",
+      "archivedAccount": "Esta cuenta bancaria está archivada, así que sus tarifas no se pueden cambiar.",
+      "add": "Añadir tarifa",
+      "archive": "Archivar",
+      "archiveFor": "Archivar la tarifa en {currency} desde el {date}",
+      "archiveTitle": "¿Archivar esta tarifa?",
+      "archiveBody": "«Dinero en riesgo» usará la anterior.",
+      "archiveConfirm": "Archivar tarifa",
+      "archived": "Tarifa archivada",
+      "added": "Tarifa añadida",
+      "from": "Desde el {date}",
+      "inEffect": "En vigor",
+      "starts": "Empieza el {date}",
+      "terms": {
+        "flat": "{amount} fijos",
+        "percent": "{percent} % de la suma remitida",
+        "join": "{first} + {second}",
+        "min": "mínimo {amount}",
+        "max": "máximo {amount}",
+        "tax": "más {percent} % de impuesto",
+        "none": "Sin gastos"
+      },
+      "form": {
+        "title": "Añadir una tarifa",
+        "currency": "Moneda",
+        "flat": "Importe fijo",
+        "percent": "Porcentaje de la suma remitida",
+        "min": "Mínimo",
+        "max": "Máximo",
+        "tax": "Porcentaje de impuesto",
+        "from": "En vigor desde",
+        "notes": "Notas",
+        "example": "Con una remesa de {amount}, el banco puede quedarse {fee}."
+      },
+      "issue": {
+        "required": "Este campo es obligatorio.",
+        "number": "Introduzca un número.",
+        "negative": "Introduzca 0 o más.",
+        "decimals": "Use como máximo 4 decimales.",
+        "percent_range": "Introduzca un porcentaje de 0 a 100.",
+        "tax_decimals": "Use como máximo 2 decimales.",
+        "min_above_max": "El mínimo no puede ser mayor que el máximo.",
+        "start_after": "Empiece después del {date}, la última tarifa en {currency}.",
+        "notes_long": "Use como máximo 500 caracteres."
+      }
     }
   },
   "roleNames": {
@@ -569,6 +673,7 @@
     "emailsHint": "Sepáralas con comas, espacios o saltos de línea.",
     "roleLabel": "Rol",
     "parse": {
+      "duplicates": "Duplicados omitidos ({count}): {list}",
       "valid": "Se invitará a {count, plural, one {# dirección nueva} other {# direcciones nuevas}}",
       "invalid": "No son direcciones de correo: {list}",
       "members": "Ya son miembros: {list}",

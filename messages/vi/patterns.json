@@ -201,6 +201,7 @@
   "noMatchesBody": "Thay đổi hoặc xóa bộ lọc để xem thêm.",
   "noAccessTitle": "Bạn không có quyền truy cập mục này",
   "noAccessGeneric": "Vai trò của bạn không bao gồm mục này.",
+  "noAccessCosts": "Vai trò của bạn không xem được chi phí và biên lợi nhuận.",
   "noAccessNamed": "Vai trò của bạn không thể {verb} {what}.",
   "verbSee": "xem",
   "verbApprove": "phê duyệt",
@@ -621,10 +622,12 @@
   "nothing": "Gói {country} không yêu cầu gì ở đây."
  },
  "import": {
-  "kinds": {
+  "singular": {"parties": "đối tác", "products": "sản phẩm", "contacts": "liên hệ"},
+    "kinds": {
    "parties": "đối tác",
    "products": "sản phẩm",
-   "contacts": "liên hệ"
+   "contacts": "liên hệ",
+      "open_shipments": "lô hàng đang mở"
   },
   "unavailable": {
    "title": "Chưa thể mở lần nhập này ở đây",
@@ -675,7 +678,7 @@
   "fixBody": "Sửa ô ngay tại đây; mỗi dòng được kiểm tra lại khi bạn làm. Dòng không sửa sẽ bị bỏ qua.",
   "validCount": "{count} sẵn sàng",
   "invalidCount": "{count} có vấn đề",
-  "duplicateCount": "{count} đã có trong EximFlow",
+  "duplicateCount": "dòng trùng lặp ({count})",
   "confirmTitle": "Tạo {noun}",
   "skippedTitle": "{count, plural, one {# dòng sẽ bị bỏ qua} other {# dòng sẽ bị bỏ qua}}",
   "invalidSkipped": "{count, plural, one {# dòng có vấn đề} other {# dòng có vấn đề}}",
@@ -691,7 +694,8 @@
   "kindLabels": {
    "parties": "Đối tác",
    "products": "Sản phẩm",
-   "contacts": "Liên hệ"
+   "contacts": "Liên hệ",
+      "open_shipments": "lô hàng đang mở"
   }
  },
  "doc": {

@@ -209,7 +209,7 @@
     "pushToChecklist": "Ajouter aux listes de documents des expéditions",
     "none": "Ce crédit ne mentionne aucun document exigé (46A).",
     "summary": "{count, plural, one {# document exigé} other {# documents exigés}}{risky, plural, =0 {} one {, dont # contrôlé par l’acheteur} other {, dont # contrôlés par l’acheteur}}",
-    "pushTo": "Ajouter à la liste de documents de {ref}",
+    "pushTo": "Voir 46A dans la liste de contrôle de {ref}",
     "linkFirst": "Rattachez une expédition pour ajouter ces documents à sa liste.",
     "allDocuments": "Conditions applicables à tous les documents"
   },
@@ -762,6 +762,7 @@
     "title": "Présentations sous ce crédit",
     "new": "Nouvelle remise en banque",
     "none": "Aucun document présenté sous ce crédit pour l’instant.",
+    "acceptFirst": "Acceptez ce crédit documentaire avant de créer une nouvelle présentation bancaire.",
     "notLodged": "pas encore remis"
   },
   "record": {
@@ -996,7 +997,9 @@
       "notSaved": "Non enregistré.",
       "changed": "Cette garantie a changé. Nous l'avons actualisée ; vérifiez-la et réessayez.",
       "expiresSoon": "{days, plural, =0 {Échoit aujourd'hui} one {Échoit dans # jour} other {Échoit dans # jours}}",
-      "pastExpiry": "Cette garantie a dépassé sa date d'échéance."
+      "pastExpiry": "Cette garantie a dépassé sa date d'échéance.",
+      "edit": "Modifier les conditions",
+      "editBlocked": "Seules les garanties en brouillon ou actives peuvent être modifiées."
     },
     "event": {
       "kind": "Événement",
@@ -1029,6 +1032,13 @@
       "reason": "Motif",
       "note": "Note",
       "moved": "La garantie est maintenant {status}"
+    },
+    "edit": {
+      "title": "Modifier les conditions",
+      "description": "Modifiez n'importe quelle condition de ce brouillon. Vos modifications s'appliquent à l'enregistrement.",
+      "descriptionActive": "Le montant, la devise et la date d'émission sont figés une fois la garantie active. Enregistrez une réduction ou une prorogation pour les changer.",
+      "save": "Enregistrer les modifications",
+      "saved": "Garantie mise à jour"
     }
   }
 }

@@ -6,6 +6,7 @@
  * created), `GET /imports/{id}/rows?status=invalid` + `PATCH /imports/{id}/rows/{n}` (fix rows, If-Match),
  * `POST /imports/{id}/confirm` (valid rows created; repeating it creates nothing).
  */
+import { TEMPLATES as setupTemplates, proposeMapping, validateRow } from "@/lib/api/data-imports/logic";
 import { apiUrl, defineMockOp, getApiMode, hasMockOp, mockError, mockPage, mockResponse } from "@/lib/api/core";
 import { useOp, useOpMutation, useInfiniteOp } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
@@ -14,9 +15,9 @@ import { getAccessToken } from "@/lib/auth/token";
 
 export type ImportJob = Schema<"ImportRead">;
 /** The kinds the import wizard offers today; the backend also accepts price lists and open records, not wired here yet. */
-export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts">;
+export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts" | "open_shipments">;
 export function isImportKind(kind: Schema<"ImportKind">): kind is ImportKind {
-  return kind === "parties" || kind === "products" || kind === "contacts";
+  return kind === "parties" || kind === "products" || kind === "contacts" || kind === "open_shipments";
 }
 export type ImportField = Schema<"ImportField">;
 export type ImportRow = Schema<"ImportRowRead">;
@@ -30,6 +31,7 @@ type F = Schema<"ImportTemplateField">;
 const f = (field: ImportField, header: string, required: boolean, example: string, note = ""): F => ({ field, header, required, example, note });
 
 export const TEMPLATES: Record<ImportKind, ImportTemplate> = {
+  open_shipments: setupTemplates.open_shipments,
   parties: {
     kind: "parties",
     ai_mapping: true,
@@ -57,10 +59,10 @@ export const TEMPLATES: Record<ImportKind, ImportTemplate> = {
   },
   contacts: {
     kind: "contacts",
-    ai_mapping: true,
+    ai_mapping: false,
     mapping_required: ["contact_name"],
-    mapping_one_of: [["email", "phone"]],
-    fields: [f("contact_name", "Name", true, "Lena Vogel"), f("legal_name", "Company", false, "Rhein Chemie GmbH"), f("email", "Email", false, "lena@rhein.example"), f("phone", "Phone", false, "+49 40 1234567"), f("title", "Title", false, "Purchasing manager"), f("is_primary", "Primary", false, "yes")],
+    mapping_one_of: [["legal_name", "tax_id"]],
+    fields: [f("contact_name", "Name", true, "Lena Vogel"), f("legal_name", "Company name", false, "Rhein Chemie GmbH"), f("tax_id", "Tax ID", false, ""), f("country", "Country", false, "DE"), f("email", "Email", false, "lena@rhein.example"), f("phone", "Phone", false, "+49 40 1234567"), f("title", "Title", false, "Purchasing manager"), f("is_primary", "Primary", false, "yes")],
   },
 };
 
@@ -140,6 +142,7 @@ let seq = 0;
 const EXISTING = new Set(["rhein chemie gmbh"]);
 
 function propose(headers: string[], cells: string[][], kind: ImportKind, ai: boolean): ColumnProposal[] {
+  if (kind === "open_shipments") return proposeMapping(headers, kind, cells);
   const fields = TEMPLATES[kind].fields.map((x) => x.field);
   const used = new Set<ImportField>();
   return headers.map((h, column) => {
@@ -160,6 +163,7 @@ function propose(headers: string[], cells: string[][], kind: ImportKind, ai: boo
 }
 
 function validate(kind: ImportKind, values: Record<string, string>): Schema<"RowError">[] {
+  if (kind === "open_shipments") return validateRow(kind, values);
   const errs: Schema<"RowError">[] = [];
   const e = (field: ImportField, message: string, code = "invalid") => errs.push({ code, field, column: null, message });
   if (kind === "parties") {
@@ -176,6 +180,7 @@ function validate(kind: ImportKind, values: Record<string, string>): Schema<"Row
     if (!values.name?.trim()) e("name", "Name is required", "required");
     if (values.hs_code && !/^\d{6,10}$/.test(values.hs_code)) e("hs_code", "Use 6 to 10 digits");
   }
+  if (kind === "contacts" && !values.legal_name?.trim() && !values.tax_id?.trim()) e("legal_name", "Company name or tax ID is required", "required");
   if (kind === "contacts" && !values.contact_name?.trim()) e("contact_name", "Name is required", "required");
   return errs;
 }
@@ -297,7 +302,7 @@ export function resetImportsMock() {
 // ---------- hooks ----------
 
 export function useImportTemplate(kind: ImportKind) {
-  return useOp("get_import_template", { path: { kind } }, { staleTime: 30 * 60_000 });
+  return useOp("get_import_template", { path: { kind }, query: { format: "json" } }, { staleTime: 30 * 60_000 });
 }
 export const useUploadImport = () => useOpMutation("upload", { invalidate: ["imports"] });
 export const useConfirmMapping = () => useOpMutation("confirm_mapping", { invalidate: ["imports"] });

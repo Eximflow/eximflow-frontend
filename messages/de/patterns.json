@@ -201,6 +201,7 @@
     "noMatchesBody": "Ändern oder entfernen Sie die Filter, um mehr zu sehen.",
     "noAccessTitle": "Sie haben keinen Zugriff darauf",
     "noAccessGeneric": "Ihre Rolle umfasst das nicht.",
+    "noAccessCosts": "Ihre Rolle kann Kosten und Margen nicht sehen.",
     "noAccessNamed": "Ihre Rolle kann {what} nicht {verb}.",
     "verbSee": "sehen",
     "verbApprove": "freigeben",
@@ -621,10 +622,12 @@
     "nothing": "Das Paket {country} verlangt hier nichts."
   },
   "import": {
+    "singular": {"parties": "Geschäftspartner", "products": "Produkt", "contacts": "Kontakt"},
     "kinds": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     },
     "unavailable": {
       "title": "Dieser Import kann hier noch nicht geöffnet werden",
@@ -675,7 +678,7 @@
     "fixBody": "Bearbeiten Sie die Zellen direkt hier; jede Zeile wird beim Bearbeiten erneut geprüft. Nicht korrigierte Zeilen werden übersprungen.",
     "validCount": "{count} bereit",
     "invalidCount": "{count} mit Problemen",
-    "duplicateCount": "{count} bereits in EximFlow",
+    "duplicateCount": "Duplikate ({count})",
     "confirmTitle": "{noun} anlegen",
     "skippedTitle": "{count, plural, one {# Zeile wird übersprungen} other {# Zeilen werden übersprungen}}",
     "invalidSkipped": "{count, plural, one {# Zeile mit Problemen} other {# Zeilen mit Problemen}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "Geschäftspartner",
       "products": "Produkte",
-      "contacts": "Kontakte"
+      "contacts": "Kontakte",
+      "open_shipments": "offene Sendungen"
     }
   },
   "doc": {

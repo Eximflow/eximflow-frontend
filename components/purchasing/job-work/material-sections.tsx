@@ -158,7 +158,7 @@ export function ReceiptsSection({ order, actions }: { order: JobWorkOrder; actio
       ) : (
         <ul className="m-0 flex list-none flex-col divide-y divide-line-soft p-0">
           {order.receipts.map((rc) => (
-            <li key={rc.id} className="px-4 py-3 md:px-5" data-testid="jw-receipt">
+            <li key={rc.id} id={`receipt-${rc.id}`} className="scroll-mt-24 px-4 py-3 md:px-5" data-testid="jw-receipt">
               <p className="m-0 mb-2 flex flex-wrap items-center gap-x-3 text-[12.5px] text-ink-3">
                 <span className="font-medium text-ink">{t("jobWork.receipts.receivedOn", { date: dayText(rc.received_on) })}</span>
                 {rc.return_ref && <span className="mono">{t("jobWork.receipts.returnRef", { ref: rc.return_ref })}</span>}

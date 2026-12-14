@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     },
     "status": {
       "mapping_proposed": "待匹配的列",

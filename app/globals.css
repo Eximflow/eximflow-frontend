@@ -137,6 +137,14 @@
   --spacing-drawer-lg: 960px;
   --container-content: 1440px;
 
+  /* Home tile reserves (#425): min heights of a loaded tile and its skeleton at the 3-column desktop width (1350 px), with the
+     content capped to fit (4 at-risk rows, 2 extra cut-offs, 4 tasks). Sized from the mock summary's rendered tiles; the
+     layout-shift check in tests/e2e/home.spec.ts guards them. */
+  --spacing-tile-hero: 300px;
+  --spacing-tile-risk: 340px;
+  --spacing-tile-lower: 280px;
+  --spacing-tile-panel: 240px;
+
   /* density (data-density on <html>): h-row, min-h-row, px-cell, py-cell */
   --spacing-row: 44px;
   --spacing-cell: 16px;
@@ -531,4 +539,29 @@
 @media print {
   :root, :root[data-theme="dark"] { color-scheme: light; }
   body { background: #fff; }
+}
+
+/* The proforma and supplier order previews share their screen with editor controls. */
+@media print {
+  :is([data-screen="PI-02"], [data-screen="PO-03"]) > header,
+  [data-screen="PI-02"] aside,
+  [data-screen="PO-03"]:has([data-print-preview]) :is(div, section) > :not(:has([data-print-paper])):not([data-print-paper]):not([data-print-paper] *) {
+    display: none !important;
+  }
+  [data-screen="PI-02"], [data-screen="PI-02"] > div,
+  [data-screen="PO-03"]:has([data-print-paper]),
+  [data-screen="PO-03"] :is(main, div, section):has([data-print-paper]),
+  [data-screen="PO-03"] [data-print-paper] {
+    display: block !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: visible !important;
+    min-height: 0 !important;
+  }
+  [data-screen="PO-03"] [data-print-paper] :is(div, iframe) {
+    width: 100% !important;
+    height: 99vh !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
 }

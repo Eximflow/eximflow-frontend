@@ -14,7 +14,7 @@ import { useAlertsT } from "./use-alerts-t";
 
 /**
  * One alert: severity, kind, title, the server's sentence, days text, amount, the record, who has it, and the
- * actions the server allows (`actions`): "Open" always, "Snooze" and "Assign" only when listed. On a phone the row is
+ * actions the server allows (`actions`): "Open" for available records, "Snooze" and "Assign" only when listed. On a phone the row is
  * a card and Snooze / Assign sit in one overflow menu.
  */
 export function AlertRow({ item }: { item: AlertItem }) {
@@ -70,9 +70,9 @@ export function AlertRow({ item }: { item: AlertItem }) {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <ButtonLink href={item.subject.href} variant="secondary" size="sm" className="max-md:min-h-11 max-md:min-w-11">
+          {item.subject.href && <ButtonLink href={item.subject.href} variant="secondary" size="sm" className="max-md:min-h-11 max-md:min-w-11">
             {t("actions.open")}
-          </ButtonLink>
+          </ButtonLink>}
           {phone ? (
             overflow.length > 0 && (
               <DropdownMenu label={t("actions.more")} items={overflow} trigger={<IconButton label={t("actions.more")} icon={<IconMore size={16} />} variant="secondary" size="sm" className="max-md:!size-11" />} />

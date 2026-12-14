@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Đối tác",
       "products": "Sản phẩm",
-      "contacts": "Liên hệ"
+      "contacts": "Liên hệ",
+      "open_shipments": "lô hàng đang mở"
     },
     "status": {
       "mapping_proposed": "Cột cần ghép",

@@ -26,12 +26,6 @@
     "posted": "Kaydedildi",
     "reversed": "Geri alındı"
   },
-  "qc": {
-    "pending": "QC bekleniyor",
-    "passed": "Serbest bırakıldı",
-    "failed": "QC'den geçemedi",
-    "on_hold": "Beklemede"
-  },
   "expiry": {
     "none": "Son kullanma yok",
     "ok": "{date} tarihinde sona erer",
@@ -59,11 +53,6 @@
     "verdictPass": "Tüm sonuçlar spesifikasyon içinde",
     "verdictFail": "Bazı sonuçlar spesifikasyon dışında",
     "verdictIncomplete": "Sonuçlar eksik"
-  },
-  "inspection": {
-    "passed": "Geçti",
-    "failed": "Kaldı",
-    "conditional": "Koşullu"
   },
   "guards": {
     "archived": "Bu satın alma siparişi arşivlendi. Değiştirmek için geri yükleyin.",
@@ -119,23 +108,31 @@
     "received_on_future": "Teslim alma tarihi gelecekte olamaz.",
     "warehouse_unknown": "Bir depo seçin.",
     "receipt_reversed": "Bu teslim alımı geri alındı.",
-    "lot_no_required": "Parti numarasını girin.",
-    "lot_no_taken": "Bu parti numarası bu ürün için zaten kullanılmış.",
     "quantity_positive": "Sıfırdan büyük bir miktar girin.",
-    "lot_not_released": "Bu parti henüz kullanıma serbest bırakılmadı.",
     "lot_expired": "Bu partinin son kullanma tarihi geçti.",
-    "insufficient_stock": "Bu partide yalnızca {free} serbest.",
+    "insufficient_stock": "Bu partide yalnızca {available} {unit} serbest.",
     "lot_allocated": "Bu partiden {reserved} rezerve edildi. Önce rezervasyonları serbest bırakın.",
     "subject_unknown": "Açık bir satış siparişi ya da sevkiyat seçin.",
-    "agency_required": "Denetim kuruluşunun adını girin.",
     "date_future": "Tarih gelecekte olamaz.",
-    "lots_required": "En az bir parti seçin.",
     "has_dependents": "Diğer kayıtlar hâlâ bunu kullanıyor.",
     "supplier_not_invited": "Bu tedarikçiden teklif istenmedi.",
     "exceeds_purchase_order": "Bu, ödenecek kalan tutardan ({left}) fazla.",
     "payee_not_supplier": "Alıcı, bu siparişin tedarikçisi olmalı.",
     "outgoing_payment_locked": "Kaydedilmiş bir ödeme yalnızca notları ve referansları alır. İptal edin ve yeniden kaydedin.",
-    "lot_on_hold": "Bu parti beklemede, bu yüzden rezerve edilemez."
+    "lot_on_hold": "Bu parti beklemede, bu yüzden rezerve edilemez.",
+    "over_allocation": "Kalem {needed} {unit} gerektiriyor ve {allocated} {unit} zaten rezerve edilmiş.",
+    "hold_reason": "Partinin neden beklemede olduğunu yazın.",
+    "order_not_open": "Stok yalnızca açık siparişler için rezerve edilebilir; sevk edilmiş, kapatılmış veya iptal edilmiş siparişler için edilemez.",
+    "product_mismatch": "Bu parti, kalemdekinden farklı bir ürüne ait.",
+    "concession_reason_required": "Geçemeyen malı kabul etmek bir neden gerektirir.",
+    "inspection_no_results": "Denetimi tamamlamadan önce sonuçları girin.",
+    "results_need_review": "Bir belgeden alınan bazı sonuçları denetim tamamlanmadan önce birinin kontrol etmesi gerekiyor.",
+    "inspection_closed": "Bu denetim tamamlandı veya iptal edildi; değiştirilemez.",
+    "spec_none_on_date": "Bu ürünün hiçbir spesifikasyonu denetim tarihinde geçerli değil.",
+    "spec_choose": "Bu tarihte birden fazla kalite geçerli. Spesifikasyonu seçin.",
+    "parameter_unknown": "Bir sonuç bu spesifikasyon sürümünde olmayan bir parametreye ait. Formu yeniden açıp tekrar deneyin.",
+    "inspection_spec_change": "Spesifikasyon yalnızca henüz sonuç girilmemişken değiştirilebilir.",
+    "quantity_unit": "Miktarı birimiyle birlikte girin."
   },
   "common": {
     "cancel": "İptal",
@@ -409,7 +406,8 @@
     "reverseHint": "Partileri stoktan çıkar. Bunlardan biri rezerve edilmiş ya da kullanılmışsa yapılamaz.",
     "reason": "Neden",
     "reverseConfirm": "Teslim alımını geri al",
-    "reversed": "{ref} geri alındı"
+    "reversed": "{ref} geri alındı",
+    "reversedBy": "{date} tarihinde geri alındı · {reason}"
   },
   "grn": {
     "title": "Malları teslim al",
@@ -427,7 +425,6 @@
     "accepted": "Kabul edilen",
     "rejected": "Reddedilen",
     "rejectionReason": "Reddetme nedeni",
-    "lotNo": "Parti no.",
     "lotAuto": "Oluşturuldu",
     "batchNo": "Üretim partisi no.",
     "mfg": "Üretim tarihi",
@@ -436,7 +433,11 @@
     "nothingIncluded": "Teslim almak için en az bir kalemi işaretleyin.",
     "post": "{count, plural, one {Teslim alımını kaydet (# kalem)} other {Teslim alımını kaydet (# kalem)}}",
     "posted": "{ref} kaydedildi",
-    "postedHint": "Partiler QC için bekliyor."
+    "postedHint": "Partiler QC için bekliyor.",
+    "bin": "Raf veya alan",
+    "lotAssigned": "Parti numaraları kaydettiğinizde verilir.",
+    "intro": "Kabul edilen miktarlar stokta parti olur; reddedilenler stoka hiç girmez.",
+    "postedLots": "{count, plural, one {# parti stokta.} other {# parti stokta.}}"
   },
   "grnList": {
     "title": "Mal teslim alımları",
@@ -448,7 +449,9 @@
     "lots": "Partiler",
     "status": "Durum",
     "emptyTitle": "Henüz mal teslim alınmadı",
-    "emptyBody": "Mallar verilmiş bir satın alma siparişine karşı teslim alınır; kabul edilen miktarlar partiye dönüşür."
+    "emptyBody": "Mallar verilmiş bir satın alma siparişine karşı teslim alınır; kabul edilen miktarlar partiye dönüşür.",
+    "place": "Yer",
+    "searchRef": "Teslim alım numarası veya teslimat referansı ara"
   },
   "stock": {
     "title": "Stok",
@@ -477,7 +480,6 @@
     "warehouse": "Depo",
     "mfg": "Üretim",
     "expiry": "Son kullanma",
-    "qc": "QC",
     "receipt": "Teslim alım",
     "openLot": "Partiyi aç",
     "showLots": "Partileri göster",
@@ -525,7 +527,10 @@
     "files": "Dosyalar",
     "receipt": "Mal teslim alımı",
     "unitCost": "Birim maliyet",
-    "received": "Teslim alındı"
+    "received": "Teslim alındı",
+    "holdReason": "Bekletme nedeni",
+    "holdReasonRequired": "Partinin neden beklemede olduğunu yazın.",
+    "releaseReason": "Neden"
   },
   "allocate": {
     "title": "Stoku rezerve et",
@@ -542,7 +547,12 @@
     "reserve": "Rezerve et",
     "reserveFrom": "{lot} partisinden rezerve et",
     "confirm": "{count, plural, =0 {Rezerve et} one {# partiden rezerve et} other {# partiden rezerve et}}",
-    "done": "{ref} için {count, plural, one {# partiden rezerve edildi} other {# partiden rezerve edildi}}"
+    "done": "{ref} için {count, plural, one {# partiden rezerve edildi} other {# partiden rezerve edildi}}",
+    "line": "Kalem",
+    "pickLine": "Bir kalem seçin",
+    "noLine": "Bu siparişte veya sevkiyatta bu ürüne ait kalem yok.",
+    "noOrders": "Açık sipariş yok.",
+    "noShipments": "Devam eden sevkiyat yok."
   },
   "opening": {
     "title": "Açılış stoku ekle",
@@ -551,23 +561,63 @@
     "warehouseRequired": "Depoyu seçin",
     "quantity": "Miktar ({unit})",
     "confirm": "Parti ekle",
-    "done": "{lot} partisi eklendi"
+    "done": "{lot} partisi eklendi",
+    "reason": "Neden",
+    "reasonRequired": "Bu stoku neden eklediğinizi yazın.",
+    "lotAssigned": "Parti numarası partiyi eklediğinizde verilir."
   },
   "inspect": {
     "title": "Denetimi kaydet",
-    "description": "Sonuç, her partinin QC durumunu belirler.",
+    "description": "Testin bulduğunu girin. Sistem her sonucu spesifikasyona göre değerlendirir.",
     "agency": "Kuruluş",
     "date": "Denetim tarihi",
-    "lots": "Partiler",
-    "result": "Sonuç",
-    "sets": "Partiler şuna dönüşür: {status}",
-    "report": "Denetim raporunu ekle",
-    "reportHint": "PDF ya da görsel",
-    "reportLabel": "Denetim raporu · {agency}",
     "notes": "Notlar",
     "confirm": "Denetimi kaydet",
-    "done": "{ref} kaydedildi · partiler {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Parti",
+    "type": "Denetim türü",
+    "types": {
+      "incoming": "Gelen mal",
+      "pre_shipment": "Sevkiyattan önce",
+      "production": "Üretim",
+      "retest": "Yeniden test"
+    },
+    "spec": "Spesifikasyon",
+    "specInForce": "Denetim tarihinde yürürlükte olan sürüm",
+    "specVersion": "{grade} · sürüm {revision}",
+    "inspector": "Denetçi",
+    "sample": "Numune referansı",
+    "quantity": "Test edilen miktar",
+    "results": "Sonuçlar",
+    "resultsHint": "Test edilmeyen parametreyi boş bırakın.",
+    "limit": "Sınır",
+    "resultFor": "{name} sonucu",
+    "remarksFor": "{name} notları",
+    "noSpec": "Bu ürünün hiçbir spesifikasyonu o tarihte geçerli değil. Ürünün spesifikasyonlarına bir tane ekleyin.",
+    "chooseSpec": "Bu tarihte birden fazla kalite geçerli. Spesifikasyonu seçin.",
+    "saved": "{ref} kaydedildi · {outcome}",
+    "open": "Aç",
+    "outcome": "Genel sonuç",
+    "complete": "Denetimi tamamla",
+    "completeHint": "Tamamlamak sonuçları kilitler.",
+    "completed": "{ref} tamamlandı",
+    "saveResults": "Sonuçları kaydet",
+    "resultsSaved": "Sonuçlar kaydedildi",
+    "disposition": "Mal hakkında karar",
+    "dispositions": {
+      "accepted": "Kabul edildi",
+      "rejected": "Reddedildi",
+      "on_hold": "Beklemede"
+    },
+    "dispositionReason": "Neden",
+    "concessionHint": "Geçemeyen malı kabul etmek bir neden (taviz) gerektirir.",
+    "saveDisposition": "Kararı kaydet",
+    "dispositionSaved": "Karar kaydedildi",
+    "needsReview": "İnceleme gerekiyor",
+    "notTested": "Test edilmedi",
+    "close": "Kapat",
+    "reportOnly": "Yalnızca bildirilir",
+    "openRef": "{ref} aç"
   },
   "coaScreen": {
     "title": "Analiz sertifikası · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Girdiler",
-      "capital_goods": "Sermaye malları"
+      "capital_goods": "Sermaye malları",
+      "tools": "Kalıplar, matrisler ve aletler"
     },
     "basis": {
       "per_unit": "Çıktı birimi başına",

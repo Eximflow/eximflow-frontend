@@ -4,24 +4,22 @@
 import Link from "next/link";
 import { useState } from "react";
 import { DateText, FilesPanel, HistoryList, RecordPage, StatusText } from "@/components/patterns";
-import { Button, ButtonLink, ConfirmDialog, HiddenForRole, MoneyText, RefChip, Select, useToast, unitLabel } from "@/components/ui";
+import { Button, ButtonLink, ConfirmDialog, HiddenForRole, MoneyText, RefChip, Select, TextInput, useToast, unitLabel } from "@/components/ui";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useT } from "@/lib/i18n";
-import { coaRows, placeName, qcChangeIssue, type LotStatus } from "@/lib/api/stock";
+import { coaRows, placeName, type LotDetail, type LotStatus } from "@/lib/api/stock";
 import { useDeallocateLot, useInspections, useLocationNames, useLot, useLotCoa, useUpdateLot } from "@/lib/api/stock/hooks";
 import { useProductSpecs } from "@/lib/api/products/hooks";
 import { subjectHref } from "@/components/shell/subject-links";
-import { Section, useApiErrorText, useIssueText, useLooseT, usePermSet } from "@/components/products/shared";
+import { Section, useApiErrorText, useLooseT, usePermSet } from "@/components/products/shared";
 import { ExpiryText, LotStatusPill, Qty, qtyText } from "./common";
 import { AllocateDialog } from "./allocate-dialog";
 import { InspectionDialog } from "./inspection-dialog";
+import { InspectionDetailDialog } from "./inspection-detail-dialog";
 
 export function LotScreen({ id }: { id: string }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
-  const issueText = useIssueText("purchasing");
-  const errorText = useApiErrorText("purchasing");
-  const toast = useToast();
   const { perms } = usePermSet();
   const lot = useLot(id);
   const l = lot.data;
@@ -29,9 +27,7 @@ export function LotScreen({ id }: { id: string }) {
   const coaData = useLotCoa(id);
   const inspections = useInspections(id);
   const specs = useProductSpecs(l?.product_id ?? null);
-  const update = useUpdateLot(id);
-  const dealloc = useDeallocateLot(id);
-  const [dialog, setDialog] = useState<null | "allocate" | "inspect" | { to: "available" | "on_hold" } | { release: string }>(null);
+  const [dialog, setDialog] = useState<null | "allocate" | "inspect" | { open: string } | { to: "available" | "on_hold" } | { release: string }>(null);
   useBreadcrumb(l ? `${l.ref} · ${l.product_sku ?? ""}` : null);
 
   if (!l) return <RecordPage screen="STK-02" noun={t("lot.noun")} loading={lot.isLoading} error={lot.error} onRetry={() => void lot.refetch()} back={{ label: t("stock.title"), href: "/stock?by=lot" }} header={{ ref: "", title: "" }} tabs={[]} />;
@@ -193,13 +189,16 @@ export function LotScreen({ id }: { id: string }) {
                           <span className="flex flex-col">
                             <span className="flex items-center gap-2">
                               <span className="mono text-[13px] text-ink">{i.ref}</span>
-                              <StatusText tone={i.result === "passed" ? "ok" : i.result === "failed" ? "block" : "warn"}>{lt(`inspection.${i.result}`)}</StatusText>
+                              <StatusText tone={i.outcome === "pass" ? "ok" : i.outcome === "fail" ? "block" : "warn"}>{i.outcome_label}</StatusText>
                             </span>
                             <span className="text-[12.5px] text-ink-4">
-                              {i.agency} · <DateText value={i.inspected_on} /> · {i.lot_nos.join(", ")}
+                              {i.status_label}
+                              {i.disposition ? ` · ${lt(`inspect.dispositions.${i.disposition}`)}` : ""} · <DateText value={i.inspected_on} />
                             </span>
                           </span>
-                          {i.notes && <span className="max-w-md text-[12.5px] text-ink-3">{i.notes}</span>}
+                          <Button size="sm" variant="ghost" aria-label={t("inspect.openRef", { ref: i.ref })} onClick={() => setDialog({ open: i.id })}>
+                            {t("inspect.open")}
+                          </Button>
                         </li>
                       ))}
                     </ul>
@@ -237,8 +236,8 @@ export function LotScreen({ id }: { id: string }) {
               </Section>
             ),
           },
-          { id: "files", label: t("lot.files"), content: <FilesPanel subject={{ type: "product", id: l.product_id }} readOnly={!canWrite} /> },
-          { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "product", id: l.product_id }} /> },
+          { id: "files", label: t("lot.files"), content: <FilesPanel subject={{ type: "lot", id: l.id }} readOnly={!canWrite} /> },
+          { id: "history", label: t("tabs.history"), content: <HistoryList subject={{ type: "lot", id: l.id }} /> },
         ]}
         rail={{
           related: [
@@ -248,53 +247,81 @@ export function LotScreen({ id }: { id: string }) {
         }}
       />
       {dialog === "allocate" && <AllocateDialog lotId={id} productId={l.product_id} onClose={() => setDialog(null)} />}
-      {dialog === "inspect" && <InspectionDialog lotIds={[id]} onClose={() => setDialog(null)} />}
-      {dialog && typeof dialog === "object" && "to" in dialog && (
-        <ConfirmDialog
-          open
-          onClose={() => setDialog(null)}
-          title={t("lot.qcConfirmTitle", { lot: l.ref, status: lt(`lotStatus.${dialog.to}`) })}
-          confirmLabel={t("lot.qcConfirm")}
-          tone="default"
-          busy={update.isPending}
-          onConfirm={async () => {
-            const issue = qcChangeIssue(l, dialog.to === "available" ? "passed" : "on_hold");
-            if (issue) {
-              toast(issueText(issue), { tone: "block" });
-              return;
-            }
-            try {
-              await update.mutateAsync({ body: { qc_status: dialog.to === "available" ? "passed" : "on_hold" }, version: l.version });
-              toast(t("lot.qcChanged", { status: lt(`lotStatus.${dialog.to}`) }), { tone: "ok" });
-              setDialog(null);
-            } catch (err) {
-              toast(errorText(err), { tone: "block" });
-            }
-          }}
-        >
-          <p className="m-0 text-[13.5px] text-ink-2">{qcChangeIssue(l, dialog.to === "available" ? "passed" : "on_hold") ? issueText(qcChangeIssue(l, dialog.to === "available" ? "passed" : "on_hold")!) : t("lot.qcBody")}</p>
-        </ConfirmDialog>
-      )}
-      {dialog && typeof dialog === "object" && "release" in dialog && (
-        <ConfirmDialog
-          open
-          onClose={() => setDialog(null)}
-          title={t("lot.releaseTitle")}
-          confirmLabel={t("lot.release")}
-          busy={dealloc.isPending}
-          onConfirm={async () => {
-            try {
-              await dealloc.mutateAsync({ allocationId: dialog.release });
-              toast(t("lot.released"), { tone: "ok" });
-              setDialog(null);
-            } catch (err) {
-              toast(errorText(err), { tone: "block" });
-            }
-          }}
-        >
-          <p className="m-0 text-[13.5px] text-ink-2">{t("lot.releaseBody")}</p>
-        </ConfirmDialog>
-      )}
+      {dialog === "inspect" && <InspectionDialog lotId={id} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === "object" && "open" in dialog && <InspectionDetailDialog id={dialog.open} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === "object" && "to" in dialog && <StatusDialog lot={l} to={dialog.to} onClose={() => setDialog(null)} />}
+      {dialog && typeof dialog === "object" && "release" in dialog && <ReleaseDialog lot={l} allocationId={dialog.release} onClose={() => setDialog(null)} />}
     </>
+  );
+}
+
+/** Hold a lot (with the reason people will see) or release it. Sent with the lot's version (If-Match). */
+function StatusDialog({ lot, to, onClose }: { lot: LotDetail; to: "available" | "on_hold"; onClose: () => void }) {
+  const t = useT("purchasing");
+  const lt = useLooseT("purchasing");
+  const errorText = useApiErrorText("purchasing");
+  const toast = useToast();
+  const update = useUpdateLot(lot.id);
+  const [reason, setReason] = useState("");
+  const [missing, setMissing] = useState(false);
+  return (
+    <ConfirmDialog
+      open
+      onClose={onClose}
+      title={t("lot.qcConfirmTitle", { lot: lot.ref, status: lt(`lotStatus.${to}`) })}
+      confirmLabel={t("lot.qcConfirm")}
+      tone="default"
+      busy={update.isPending}
+      onConfirm={async () => {
+        if (to === "on_hold" && !reason.trim()) {
+          setMissing(true);
+          return;
+        }
+        try {
+          await update.mutateAsync({ body: to === "on_hold" ? { status: "on_hold", hold_reason: reason.trim() } : { status: "available" }, version: lot.version });
+          toast(t("lot.qcChanged", { status: lt(`lotStatus.${to}`) }), { tone: "ok" });
+          onClose();
+        } catch (err) {
+          toast(errorText(err), { tone: "block" });
+        }
+      }}
+    >
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[13.5px] text-ink-2">{t("lot.qcBody")}</p>
+        {to === "on_hold" && <TextInput label={t("lot.holdReason")} required value={reason} onChange={(v) => { setReason(v); setMissing(false); }} error={missing ? t("lot.holdReasonRequired") : undefined} />}
+      </div>
+    </ConfirmDialog>
+  );
+}
+
+/** Release a reservation, with an optional reason that stays on it. */
+function ReleaseDialog({ lot, allocationId, onClose }: { lot: LotDetail; allocationId: string; onClose: () => void }) {
+  const t = useT("purchasing");
+  const errorText = useApiErrorText("purchasing");
+  const toast = useToast();
+  const dealloc = useDeallocateLot(lot.id);
+  const [reason, setReason] = useState("");
+  return (
+    <ConfirmDialog
+      open
+      onClose={onClose}
+      title={t("lot.releaseTitle")}
+      confirmLabel={t("lot.release")}
+      busy={dealloc.isPending}
+      onConfirm={async () => {
+        try {
+          await dealloc.mutateAsync({ allocationId, reason: reason.trim() || null, version: lot.version });
+          toast(t("lot.released"), { tone: "ok" });
+          onClose();
+        } catch (err) {
+          toast(errorText(err), { tone: "block" });
+        }
+      }}
+    >
+      <div className="flex flex-col gap-3">
+        <p className="m-0 text-[13.5px] text-ink-2">{t("lot.releaseBody")}</p>
+        <TextInput label={t("lot.releaseReason")} optional value={reason} onChange={setReason} />
+      </div>
+    </ConfirmDialog>
   );
 }

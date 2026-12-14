@@ -657,7 +657,9 @@
     "duplicateList": "Possibili duplicati",
     "openExisting": "Apri {name}",
     "addAnyway": "Aggiungi comunque",
-    "duplicateBlocked": "Verifichi prima il possibile duplicato"
+    "duplicateBlocked": "Verifichi prima il possibile duplicato",
+    "contactNotSaved": "Soggetto aggiunto. L'e-mail e il telefono del lead non sono stati salvati come contatto; aggiungili dal soggetto.",
+    "contactPartial": "Soggetto aggiunto. L'e-mail o il telefono del lead non ha un formato valido e non è stato salvato; aggiungilo dal soggetto."
   },
   "edit": {
     "title": "Modifica {name}",

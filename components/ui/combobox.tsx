@@ -373,6 +373,8 @@ export interface SelectProps extends FieldProps {
   className?: string;
   disabled?: boolean;
   size?: "sm" | "md";
+  /** Shown when there is nothing to choose (default: "Nothing to choose"). */
+  emptyText?: string;
 }
 
 /** Select-only combobox: a styled `<select>` with the same keyboard behaviour and type-ahead. */
@@ -454,7 +456,7 @@ export function Select(props: SelectProps) {
         {selected?.hint && <span className="mono shrink-0 text-[12px] text-ink-4">{selected.hint}</span>}
         <IconChevronsUpDown size={14} className="shrink-0 text-ink-5" />
       </button>
-      {open && <ListBox id={listId} listRef={listRef} options={options} active={active} isSelected={(v) => v === value} onPick={pick} onHover={setActive} empty={t("combobox.nothingToChoose")} />}
+      {open && <ListBox id={listId} listRef={listRef} options={options} active={active} isSelected={(v) => v === value} onPick={pick} onHover={setActive} empty={props.emptyText ?? t("combobox.nothingToChoose")} />}
     </>
   );
   return withField(props, f.id, node);
@@ -488,9 +490,10 @@ export function MultiSelect(props: MultiSelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const [notify] = useDebounced(onQueryChange);
+  const [notify, pending] = useDebounced(onQueryChange);
+  const stale = !!serverFiltered && (pending || !!loading);
   const known = useMemo(() => new Map([...(selectedOptions ?? []), ...options].map((o) => [o.value, o])), [options, selectedOptions]);
-  const filtered = useMemo(() => (query && !serverFiltered ? options.filter((o) => optionMatches(o, query)) : options), [options, query, serverFiltered]);
+  const filtered = useMemo(() => stale ? [] : query && !serverFiltered ? options.filter((o) => optionMatches(o, query)) : options, [options, query, serverFiltered, stale]);
   const listRef = useAnchored(wrapRef, open);
   const toggle = (v: string) => onChange(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
   const shown = value.slice(0, maxChips);
@@ -563,11 +566,12 @@ export function MultiSelect(props: MultiSelectProps) {
         onBlur={() => {
           setOpen(false);
           setQuery("");
+          if (serverFiltered && query) notify("");
         }}
         onKeyDown={onKey}
         className="h-7 min-w-[80px] flex-1 border-0 bg-transparent p-0 text-[13.5px] text-ink outline-none placeholder:text-ink-5"
       />
-      {open && <ListBox id={listId} listRef={listRef} options={filtered} active={active} isSelected={(v) => value.includes(v)} onPick={(o) => toggle(o.value)} onHover={setActive} empty={t("combobox.noMatches")} multi loading={loading} />}
+      {open && <ListBox id={listId} listRef={listRef} options={filtered} active={active} isSelected={(v) => value.includes(v)} onPick={(o) => toggle(o.value)} onHover={setActive} empty={t("combobox.noMatches")} multi loading={loading || stale} />}
     </div>
   );
   return withField(props, f.id, node);

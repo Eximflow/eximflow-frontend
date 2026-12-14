@@ -1,6 +1,7 @@
 "use client";
 
 // STK-01 Stock (opens GRN-01, STK-03 and opening stock)
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DataTable, ListPage, useListState, type FilterField, type TableColumn } from "@/components/patterns";
@@ -102,7 +103,17 @@ export function StockScreen() {
       { id: "mfg", header: t("stock.mfg"), width: 110, hidden: true, value: (r) => r.manufactured_on, cell: (r) => <span className="text-ink-3">{r.manufactured_on ?? "—"}</span>, card: "hidden" },
       { id: "expiry", header: t("stock.expiry"), width: 170, value: (r) => r.expires_on, cell: (r) => <ExpiryText date={r.expires_on} state={r.expiry_state} />, card: "meta" },
       { id: "status", header: t("stock.status"), width: 130, value: (r) => r.status, cell: (r) => <LotStatusPill status={r.status} label={r.status_label} />, card: "badge" },
-      { id: "receipt", header: t("stock.receipt"), width: 130, value: (r) => r.goods_receipt_ref, cell: (r) => <span className="mono text-[12.5px] text-ink-3">{r.goods_receipt_ref ?? t("stock.opening")}</span>, card: "hidden" },
+      {
+        id: "receipt", header: t("stock.receipt"), width: 150,
+        value: (r) => r.source === "job_work" ? t("jobWork.title") : r.goods_receipt_ref,
+        cell: (r) => {
+          if (r.source === "job_work" && r.job_work_order_id && r.job_work_receipt_id) {
+            return <Link className="text-action underline" href={`/purchasing/job-work/${r.job_work_order_id}#receipt-${r.job_work_receipt_id}`}>{t("jobWork.title")}</Link>;
+          }
+          return <span className="mono text-[12.5px] text-ink-3">{r.source === "job_work" ? t("jobWork.title") : r.source === "opening" ? t("stock.opening") : r.goods_receipt_ref ?? "—"}</span>;
+        },
+        card: "meta",
+      },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps -- place() reads the loaded names
     [t, names.data],

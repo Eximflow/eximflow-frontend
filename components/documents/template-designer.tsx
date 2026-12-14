@@ -689,6 +689,7 @@ function Palette({ layout, cat, readOnly, onAdd }: { layout: Layout; cat: Layout
                   <button
                     type="button"
                     draggable={!disabled}
+                    title={on ? t(`designer.blocks.${k}.hint`) : undefined}
                     onDragStart={(e) => {
                       e.dataTransfer.setData(DRAG_TYPE, JSON.stringify({ kind: k }));
                       e.dataTransfer.effectAllowed = "copy";
@@ -707,7 +708,7 @@ function Palette({ layout, cat, readOnly, onAdd }: { layout: Layout; cat: Layout
                         {t(`designer.blocks.${k}.name`)}
                         {on && <IconCheckCircle size={12} className="text-ok" aria-hidden="true" />}
                       </span>
-                      <span className="block text-[11.5px] leading-[15px] text-ink-4">{t(`designer.blocks.${k}.hint`)}</span>
+                      {!on && <span className="block text-[11.5px] leading-[15px] text-ink-4">{t(`designer.blocks.${k}.hint`)}</span>}
                     </span>
                     {!disabled && <IconPlus size={13} className="mt-0.5 shrink-0 text-ink-5 transition-colors group-hover:text-ink-3" aria-hidden="true" />}
                   </button>

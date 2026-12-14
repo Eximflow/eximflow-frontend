@@ -1,3 +1,4 @@
+import { trimDecimal } from "@/lib/api/setup/decimal";
 /**
  * Pure purchase-order logic: the status machine (order_states.py), what may be edited when
  * (purchase_order_service.py), and the order arithmetic (pricing.py, ADR 0023): line amounts rounded once to the
@@ -436,7 +437,7 @@ export interface PoGridRow {
 export function toPoGridRows(lines: readonly PurchaseOrderLineRead[]): PoGridRow[] {
   return [...lines]
     .sort((a, b) => a.line_no - b.line_no)
-    .map((l) => ({ key: l.id, product_id: l.product_id, description: l.description, quantity: l.quantity, unit: l.unit, packing: l.packing ?? "", unit_price: l.unit_price ?? "", discount_pct: l.discount_pct, sales_order_line_id: l.sales_order_line_id }));
+    .map((l) => ({ key: l.id, product_id: l.product_id, description: l.description, quantity: trimDecimal(l.quantity), unit: l.unit, packing: l.packing ?? "", unit_price: l.unit_price ?? "", discount_pct: trimDecimal(l.discount_pct), sales_order_line_id: l.sales_order_line_id }));
 }
 
 /** The PATCH `lines` body. Empty price stays null (a draft may be priced later). */

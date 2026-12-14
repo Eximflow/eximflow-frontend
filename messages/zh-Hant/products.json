@@ -208,6 +208,7 @@
     "category": "類別",
     "unit": "基本單位",
     "hs": "HS 編碼",
+    "manualHs": "手動輸入 HS 編碼",
     "hsHint": "6 位數的 WCO 編碼或國家編碼；只會儲存數字。",
     "hsCountry": "HS 編碼所屬國家",
     "origin": "原產地",

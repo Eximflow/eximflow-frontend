@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "取引先",
       "products": "製品",
-      "contacts": "連絡先"
+      "contacts": "連絡先",
+      "open_shipments": "未完了の出荷"
     },
     "kindHelp": {
       "parties": "買主、仕入先、フォワーダー、銀行。",
       "products": "HSコード、単位、原産地を含む品目。",
-      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。"
+      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "取り込みを開始",
     "planned": "近日対応予定：{list}。",
@@ -492,6 +494,18 @@
         "next_value": "次の番号"
       },
       "alreadyHaveShort": "EximFlowに登録済み"
+    },
+    "templates": {
+      "title": "お使いの書類はこれらのテンプレートに似ています",
+      "reading": "読み取りが終わるとおすすめが表示されます。",
+      "files": "{count, plural, other {これに似たファイルが#件}}",
+      "make": "これからテンプレートを作成",
+      "makeNamed": "これからテンプレートを作成：{type}、{name}",
+      "askAdmin": "管理者に、書類からテンプレートを作成するよう依頼してください。",
+      "manual": "テンプレートのページで、見本からテンプレートを作成してください。",
+      "notKept": "このファイルは保存されていません。代わりにテンプレートのページで見本をアップロードしてください。",
+      "error": "おすすめを読み込めませんでした。",
+      "retry": "もう一度試す"
     }
   }
 }

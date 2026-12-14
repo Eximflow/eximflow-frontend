@@ -817,6 +817,9 @@
       "capPer": "per {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} tetap memakai tarif paket negara Anda, dan lembar biaya mempertahankannya saat Anda menyimpan."
+    },
+    "draft": {
+      "pickLine": "Pilih baris penawaran"
     }
   },
   "marginDialog": {
@@ -1251,11 +1254,12 @@
     "stale": "Orang lain mengubah permintaan ini. Muat ulang dan coba lagi.",
     "reload": "Muat ulang",
     "confirmTitle": "Periksa rincian prospek",
-    "confirmBody": "Tidak ada yang disalin ke mitra baru selain nama perusahaan sebagai titik awal. Periksa sendiri setiap rincian di bawah dan ketik yang Anda percaya.",
+    "confirmBody": "Mitra baru dimulai dengan nama perusahaan dan negara dari prospek, dan email serta telepon prospek disimpan sebagai kontak pertamanya. Periksa sendiri setiap rincian di bawah sebelum melanjutkan.",
     "confirmCheck": "Saya sudah memeriksa rincian ini sendiri",
     "confirmOpen": "Buka formulir mitra baru",
     "confirmCancel": "Batal",
-    "linkedPlain": "Pembeli ditetapkan"
+    "linkedPlain": "Pembeli ditetapkan",
+    "linkedNotSet": "{name} ditambahkan tetapi tidak ditetapkan sebagai pembeli karena orang lain mengubah permintaan ini. Gunakan Tetapkan pembeli untuk memilihnya."
   },
   "rep": {
     "label": "Perwakilan penjualan",

@@ -26,12 +26,6 @@
     "posted": "已過賬",
     "reversed": "已撤銷"
   },
-  "qc": {
-    "pending": "等待品質控制",
-    "passed": "已放行",
-    "failed": "品質控制不合格",
-    "on_hold": "扣留"
-  },
   "expiry": {
     "none": "無有效期",
     "ok": "{date} 到期",
@@ -59,11 +53,6 @@
     "verdictPass": "所有結果均符合規格",
     "verdictFail": "部分結果不符規格",
     "verdictIncomplete": "缺少結果"
-  },
-  "inspection": {
-    "passed": "合格",
-    "failed": "不合格",
-    "conditional": "有條件合格"
   },
   "guards": {
     "archived": "此採購訂單已封存。請先還原才可更改。",
@@ -119,23 +108,31 @@
     "received_on_future": "收貨日期不可為未來日期。",
     "warehouse_unknown": "請選擇貨倉。",
     "receipt_reversed": "此收貨已撤銷。",
-    "lot_no_required": "請輸入批號。",
-    "lot_no_taken": "此批號已用於該產品。",
     "quantity_positive": "請輸入大於零的數量。",
-    "lot_not_released": "此批次尚未放行，暫時不可使用。",
     "lot_expired": "此批次已過有效期。",
-    "insufficient_stock": "此批次只餘 {free} 可用。",
+    "insufficient_stock": "此批次只餘 {available} {unit} 可用。",
     "lot_allocated": "此批次已有 {reserved} 預留。請先解除預留。",
     "subject_unknown": "請選擇未完結的銷售訂單或貨運。",
-    "agency_required": "請註明驗貨機構名稱。",
     "date_future": "日期不可為未來日期。",
-    "lots_required": "請至少選擇一個批次。",
     "has_dependents": "仍有其他記錄使用此項。",
     "supplier_not_invited": "該供應商未獲邀報價。",
     "exceeds_purchase_order": "超過尚餘的應付款（{left}）。",
     "payee_not_supplier": "收款人必須是此訂單的供應商。",
     "outgoing_payment_locked": "已記錄的付款只可更改備註及參考編號。請取消後重新記錄。",
-    "lot_on_hold": "此批次處於扣留狀態，因此無法預留。"
+    "lot_on_hold": "此批次處於扣留狀態，因此無法預留。",
+    "over_allocation": "該行需要 {needed} {unit}，已預留 {allocated} {unit}。",
+    "hold_reason": "請說明批次扣留的原因。",
+    "order_not_open": "庫存只能預留給未結訂單，不能預留給已出貨、已關閉或已取消的訂單。",
+    "product_mismatch": "此批次與該行不是同一產品。",
+    "concession_reason_required": "接受未通過的貨物需要說明原因。",
+    "inspection_no_results": "請先輸入結果，再完成檢驗。",
+    "results_need_review": "部分取自文件的結果仍需有人核對，才能完成檢驗。",
+    "inspection_closed": "此檢驗已完成或已取消，無法變更。",
+    "spec_none_on_date": "檢驗日期沒有適用於此產品的規格。",
+    "spec_choose": "該日期適用多個等級。請選擇規格。",
+    "parameter_unknown": "有一項結果對應的參數不在此規格版本中。請重新開啟表單後再試。",
+    "inspection_spec_change": "只有在尚未輸入任何結果時才能變更規格。",
+    "quantity_unit": "請同時填寫數量和單位。"
   },
   "common": {
     "cancel": "取消",
@@ -409,7 +406,8 @@
     "reverseHint": "其批次將離開庫存。如其中任何批次已被預留或使用，則無法撤銷。",
     "reason": "原因",
     "reverseConfirm": "撤銷收貨",
-    "reversed": "已撤銷 {ref}"
+    "reversed": "已撤銷 {ref}",
+    "reversedBy": "{date} 已撤銷 · {reason}"
   },
   "grn": {
     "title": "收貨",
@@ -427,7 +425,6 @@
     "accepted": "已接受",
     "rejected": "已拒收",
     "rejectionReason": "拒收原因",
-    "lotNo": "批號",
     "lotAuto": "自動產生",
     "batchNo": "生產批號",
     "mfg": "生產日期",
@@ -436,7 +433,11 @@
     "nothingIncluded": "請至少選取一行來收貨。",
     "post": "{count, plural, other {過賬收貨（# 行）}}",
     "posted": "已過賬 {ref}",
-    "postedHint": "批次正等待品質控制。"
+    "postedHint": "批次正等待品質控制。",
+    "bin": "貨位或區域",
+    "lotAssigned": "批次編號會在過賬時分配。",
+    "intro": "接受的數量會成為庫存批次；拒收的數量不會入庫。",
+    "postedLots": "{count, plural, other {# 個批次已入庫。}}"
   },
   "grnList": {
     "title": "收貨記錄",
@@ -448,7 +449,9 @@
     "lots": "批次",
     "status": "狀態",
     "emptyTitle": "尚未收到任何貨品",
-    "emptyBody": "按已發出的採購訂單收貨；已接受數量會成為批次。"
+    "emptyBody": "按已發出的採購訂單收貨；已接受數量會成為批次。",
+    "place": "存放地點",
+    "searchRef": "搜尋收貨編號或送貨參考編號"
   },
   "stock": {
     "title": "庫存",
@@ -477,7 +480,6 @@
     "warehouse": "貨倉",
     "mfg": "生產日期",
     "expiry": "有效期",
-    "qc": "品質控制",
     "receipt": "收貨",
     "openLot": "開啟批次",
     "showLots": "顯示批次",
@@ -525,7 +527,10 @@
     "files": "檔案",
     "receipt": "收貨",
     "unitCost": "單位成本",
-    "received": "已收"
+    "received": "已收",
+    "holdReason": "扣留原因",
+    "holdReasonRequired": "請說明批次扣留的原因。",
+    "releaseReason": "原因"
   },
   "allocate": {
     "title": "預留庫存",
@@ -542,7 +547,12 @@
     "reserve": "預留",
     "reserveFrom": "從 {lot} 預留",
     "confirm": "{count, plural, =0 {預留} other {從 # 個批次預留}}",
-    "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留"
+    "done": "已為 {ref} 從 {count, plural, other {# 個批次}} 預留",
+    "line": "行",
+    "pickLine": "選擇行",
+    "noLine": "此訂單或貨運中沒有此產品的行。",
+    "noOrders": "沒有未結訂單。",
+    "noShipments": "沒有進行中的貨運。"
   },
   "opening": {
     "title": "新增期初庫存",
@@ -551,23 +561,63 @@
     "warehouseRequired": "請選擇貨倉",
     "quantity": "數量（{unit}）",
     "confirm": "新增批次",
-    "done": "已新增批次 {lot}"
+    "done": "已新增批次 {lot}",
+    "reason": "原因",
+    "reasonRequired": "請說明新增此庫存的原因。",
+    "lotAssigned": "批次編號會在新增批次時分配。"
   },
   "inspect": {
     "title": "記錄檢驗",
-    "description": "檢驗結果會設定每個批次的品質控制狀態。",
+    "description": "輸入檢測發現的內容。系統會依規格判定每項結果。",
     "agency": "機構",
     "date": "檢驗日期",
-    "lots": "批次",
-    "result": "結果",
-    "sets": "批次將變為：{status}",
-    "report": "新增檢驗報告",
-    "reportHint": "PDF 或圖片",
-    "reportLabel": "檢驗報告 · {agency}",
     "notes": "備註",
     "confirm": "儲存檢驗",
-    "done": "{ref} 已儲存 · 批次{status}",
-    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…"
+    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…",
+    "lot": "批次",
+    "type": "檢驗類型",
+    "types": {
+      "incoming": "來貨",
+      "pre_shipment": "出貨前",
+      "production": "生產",
+      "retest": "複檢"
+    },
+    "spec": "規格",
+    "specInForce": "檢驗日期生效的版本",
+    "specVersion": "{grade} · 版本 {revision}",
+    "inspector": "檢驗員",
+    "sample": "樣品編號",
+    "quantity": "檢測數量",
+    "results": "結果",
+    "resultsHint": "未檢測的參數請留空。",
+    "limit": "限值",
+    "resultFor": "{name}的結果",
+    "remarksFor": "{name}的備註",
+    "noSpec": "該日期沒有適用於此產品的規格。請在產品規格中新增一個。",
+    "chooseSpec": "該日期適用多個等級。請選擇規格。",
+    "saved": "已儲存 {ref} · {outcome}",
+    "open": "開啟",
+    "outcome": "整體結論",
+    "complete": "完成檢驗",
+    "completeHint": "完成後結果將被鎖定。",
+    "completed": "{ref} 已完成",
+    "saveResults": "儲存結果",
+    "resultsSaved": "結果已儲存",
+    "disposition": "貨物處置決定",
+    "dispositions": {
+      "accepted": "已接受",
+      "rejected": "已拒收",
+      "on_hold": "已擱置"
+    },
+    "dispositionReason": "原因",
+    "concessionHint": "接受未通過的貨物需要說明原因(讓步接收)。",
+    "saveDisposition": "儲存決定",
+    "dispositionSaved": "決定已儲存",
+    "needsReview": "需要複核",
+    "notTested": "未檢測",
+    "close": "關閉",
+    "reportOnly": "僅報告",
+    "openRef": "開啟 {ref}"
   },
   "coaScreen": {
     "title": "化驗證書 · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "投入物料",
-      "capital_goods": "資本貨品"
+      "capital_goods": "資本貨品",
+      "tools": "模具、夾具和工具"
     },
     "basis": {
       "per_unit": "每單位產出",

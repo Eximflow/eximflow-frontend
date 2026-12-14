@@ -209,7 +209,7 @@
     "pushToChecklist": "添加至货运核对清单",
     "none": "此信用证未列明所需单证（46A）。",
     "summary": "需要 {count, plural, other {# 份单证}}{risky, plural, =0 {} other {，其中 # 份由买家控制}}",
-    "pushTo": "添加至 {ref} 的核对清单",
+    "pushTo": "在 {ref} 核对清单中查看 46A",
     "linkFirst": "请先关联货运，以便将这些单证添加至其单证核对清单。",
     "allDocuments": "适用于所有单证的条件"
   },
@@ -762,6 +762,7 @@
     "title": "此信用证项下的交单",
     "new": "新建银行交单",
     "none": "此信用证项下尚无交单。",
+    "acceptFirst": "创建新的银行交单前，请先接受此信用证。",
     "notLodged": "尚未提交"
   },
   "record": {
@@ -996,7 +997,9 @@
       "notSaved": "未保存。",
       "changed": "此保函已被更改。我们已刷新页面；请核对后重试。",
       "expiresSoon": "{days, plural, =0 {今天到期} other {# 天后到期}}",
-      "pastExpiry": "此保函已过有效期。"
+      "pastExpiry": "此保函已过有效期。",
+      "edit": "编辑条款",
+      "editBlocked": "只有草稿或有效状态的保函可以编辑。"
     },
     "event": {
       "kind": "事件",
@@ -1029,6 +1032,13 @@
       "reason": "原因",
       "note": "备注",
       "moved": "保函现已变更为{status}"
+    },
+    "edit": {
+      "title": "编辑条款",
+      "description": "可修改此草稿的任何条款。保存后更改才会生效。",
+      "descriptionActive": "保函生效后，金额、币种和出具日期即被锁定。如需变更，请记录减额或展期。",
+      "save": "保存更改",
+      "saved": "保函已更新"
     }
   }
 }

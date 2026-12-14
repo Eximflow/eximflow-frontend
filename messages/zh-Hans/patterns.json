@@ -201,6 +201,7 @@
     "noMatchesBody": "更改或清除筛选条件以查看更多内容。",
     "noAccessTitle": "您无权访问此内容",
     "noAccessGeneric": "您的角色不包含此权限。",
+    "noAccessCosts": "您的角色无法查看成本和利润率。",
     "noAccessNamed": "您的角色无法{verb}{what}。",
     "verbSee": "查看",
     "verbApprove": "批准",
@@ -621,10 +622,12 @@
     "nothing": "{country} 规则包在此处不需要填写任何内容。"
   },
   "import": {
+    "singular": {"parties": "家公司", "products": "个产品", "contacts": "位联系人"},
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     },
     "unavailable": {
       "title": "此导入文件暂时无法在此处打开",
@@ -675,7 +678,7 @@
     "fixBody": "可直接在此编辑单元格；修改时每行都会重新检查。未修正的行将被跳过。",
     "validCount": "{count} 行可导入",
     "invalidCount": "{count} 行有问题",
-    "duplicateCount": "{count} 行已存在于 EximFlow",
+    "duplicateCount": "重复行 ({count})",
     "confirmTitle": "创建{noun}",
     "skippedTitle": "{count, plural, other {将跳过 # 行}}",
     "invalidSkipped": "{count, plural, other {# 行有问题}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     }
   },
   "doc": {

@@ -96,6 +96,7 @@ import { documentId, newId, partyId, uid, USERS } from "./ids";
 import { findShipmentContext, listShipmentContexts } from "@/lib/api/shipment-ops/context";
 import { opsOf } from "@/lib/api/shipment-ops/state";
 import { outOfDateDocumentIds, type StaleSource } from "../mock-out-of-date";
+import { seedShipments } from "@/lib/api/shipments/mock/fixtures";
 import { generatedPages, receivedPages, slotBox } from "./pages";
 import { buildSeed, DAY_MS, extractionFor, fullWording, iso, sha, type FieldRow, type GenRow, type RequirementEdits, type Seed } from "./seed";
 import { CANONICAL_FIELDS, CHECK_RULES, DOCUMENT_TYPES, EXPECTED_FIELDS, fieldMeta, lcValues, masterValues, PARTIES, printedValues, PURCHASE_ORDERS, QUOTATIONS, receivedBaseValues, SALES_ORDERS, SHIPMENTS, shipmentSpec, type ShipmentSpec, typeName } from "./world";
@@ -211,8 +212,12 @@ function page<T>(items: readonly T[], cursor?: string | null, limit?: number | n
 const emit = (type: string, subject_type: string, subject_id: string, payload: Record<string, unknown> = {}) => emitMockStreamEvent({ type, subject_type, subject_id, payload });
 
 function docOf(id: string): DocumentRead {
-  const d = state.docs.find((x) => x.id === id);
+  const existing = state.docs.find((x) => x.id === id);
+  if (existing) return existing;
+  // Materialise links from the shipment fixture only on demand. Keep the library seed unchanged.
+  const d = seedShipments().related.documents.find((x) => x.id === id);
   if (!d) mockNotFound("Document");
+  state.docs.push(d);
   return d;
 }
 

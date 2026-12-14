@@ -21,7 +21,7 @@ function dayLabel(iso: string): string {
   return formatAbsolute(iso, false);
 }
 
-export function HistoryList({ subject, runHref = (id) => `/ai/runs/${id}`, className }: { subject: Subject; runHref?: (runId: string) => string; className?: string }) {
+export function HistoryList({ subject, runHref = (id) => `/ai/activity/${encodeURIComponent(id)}`, className }: { subject: Subject; runHref?: (runId: string) => string; className?: string }) {
   const t = usePatternsT();
   const [source, setSource] = useState<Source>("all");
   const [person, setPerson] = useState<string>("");

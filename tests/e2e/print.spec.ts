@@ -185,6 +185,8 @@ test.describe("paper and pagination", () => {
     await page.emulateMedia({ media: "print" });
     await expect(page.locator("header.pr-chrome")).toBeHidden();
     expect(await sheets(page).count()).toBe(count);
+    await expect(page.locator(".pr-canvas main")).toHaveCSS("padding-bottom", "0px");
+    await expect(sheets(page).last()).toHaveCSS("break-after", "auto");
     const breaks = await sheets(page).first().evaluate((el) => getComputedStyle(el).breakAfter);
     expect(breaks).toBe("page");
   });

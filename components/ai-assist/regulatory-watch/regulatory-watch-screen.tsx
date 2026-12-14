@@ -58,12 +58,13 @@ function ProposalRow({ p, onOpen, i }: { p: PackChangeProposal; onOpen: () => vo
   );
 }
 
-function SourcesView() {
+function SourcesView({ enabled }: { enabled: boolean }) {
   const t = useT("purser");
   const [pack] = useParam("pack");
-  const q = useRegSources(pack);
+  const q = useRegSources(pack, enabled);
+  if (!enabled && !q.data?.length) return null;
   if (q.isLoading) return <CardsSkeleton rows={6} />;
-  if (q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} />;
+  if (enabled && q.error) return <ErrorPanel error={q.error} onRetry={() => void q.refetch()} />;
   const rows = q.data ?? [];
   const tone = (s: string) => (s === "ok" ? "ok" : s === "failing" ? "block" : "warn") as "ok" | "block" | "warn";
   return (
@@ -127,8 +128,10 @@ export function RegulatoryWatchScreen() {
   const [pack, setPack] = useParam("pack");
   const [openId, setOpenId] = useParam("id");
   const status = (STATUSES as string[]).includes(statusParam ?? "") ? (statusParam as ProposalStatus) : "proposed";
-  const list = usePackProposals({ status, pack });
-  const all = usePackProposals({});
+  // These tenant endpoints are absent when watch is paused. Preserve any cached rows.
+  const enabled = !ai.loading && ai.enabled;
+  const list = usePackProposals({ status, pack }, enabled);
+  const all = usePackProposals({}, enabled);
   const counts = list.counts;
   const packs = useMemo(() => {
     const m = new Map<string, string>();
@@ -203,10 +206,10 @@ export function RegulatoryWatchScreen() {
         </div>
 
         {sources ? (
-          <SourcesView />
-        ) : list.query.isLoading ? (
+          <SourcesView enabled={enabled} />
+        ) : !enabled && !groups.length ? null : list.query.isLoading ? (
           <CardsSkeleton />
-        ) : list.query.error ? (
+        ) : enabled && list.query.error ? (
           <ErrorPanel error={list.query.error} onRetry={() => void list.query.refetch()} />
         ) : groups.length === 0 ? (
           <EmptyState drawing="check" title={status === "proposed" ? t("regwatch.emptyTitle") : t("regwatch.emptyStatus", { status: t(`regwatch.statusTab.${status}`) })} className="rounded-panel border border-dashed border-line">
@@ -230,7 +233,7 @@ export function RegulatoryWatchScreen() {
                 </ul>
               </section>
             ))}
-            {list.hasMore && (
+            {enabled && list.hasMore && (
               <button type="button" onClick={() => void list.loadMore()} className="self-center text-[13px] font-medium text-action">
                 {t("regwatch.loadMore")}
               </button>
@@ -238,7 +241,7 @@ export function RegulatoryWatchScreen() {
           </div>
         )}
       </PageBody>
-      <ProposalDrawer id={openId} onClose={() => setOpenId(null)} onOpen={(id) => setOpenId(id)} />
+      <ProposalDrawer cached={enabled ? undefined : list.items.find((p) => p.id === openId)} id={enabled || list.items.some((p) => p.id === openId) ? openId : null} onClose={() => setOpenId(null)} onOpen={(id) => setOpenId(id)} />
     </div>
   );
 }

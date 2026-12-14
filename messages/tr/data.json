@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Cariler",
       "products": "Ürünler",
-      "contacts": "Kişiler"
+      "contacts": "Kişiler",
+      "open_shipments": "açık sevkiyatlar"
     },
     "status": {
       "mapping_proposed": "Eşleştirilecek sütunlar",

@@ -93,7 +93,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
             const status = compareExact(o.shipped[li], "0") > 0 ? "part_shipped" : "confirmed";
             return {
               id: `${o.id}:${li}`,
-              href: `/sales-orders/${o.id}`,
+              href: `/sales/orders/${o.id}`,
               tone: delay > 14 ? "block" : delay > 0 ? "warn" : null,
               cells: {
                 order: o.number,
@@ -197,7 +197,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
         const amount = rates.convert(c.amount_inr, "INR");
         return {
           id: c.id,
-          href: `/incentives/${c.id}`,
+          href: `/payments/incentives?id=${c.id}`,
           tone: c.status === "rejected" ? "block" : c.status === "not_claimed" && age > 30 ? "warn" : null,
           cells: { declaration: c.invoice.declaration, shipment: c.invoice.shipment.ref, scheme: c.scheme, amount, status: c.status, claimed_on: c.claimed_on, credited_on: c.credited_on, age_days: age },
           dims: { scheme: c.scheme, status: c.status, shipped, shipped_month: monthKey(shipped) },
@@ -211,7 +211,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
         const realisation = compareExact(outstanding, "0") <= 0 ? "realised" : compareExact(i.paid, "0") > 0 ? "part_realised" : "open";
         return {
           id: i.id,
-          href: `/invoices/${i.id}`,
+          href: `/payments/invoices/${i.id}`,
           cells: {
             invoice: i.number,
             invoice_date: i.issued,

@@ -84,7 +84,9 @@
         "un_number_unknown": "UN番号が危険物リストに見つかりません",
         "document_type_unknown": "書類の種類を認識できません",
         "amount_not_in_quote": "この金額は元の資料に記載されていません",
-        "currency_mismatch": "このフォームとは別の通貨で記載されています"
+        "currency_mismatch": "このフォームとは別の通貨で記載されています",
+        "no_quotation_line": "一致する見積明細がありません。ご自身で選んでください",
+        "no_short_payment": "請求書に未収額がありません"
       },
       "source": {
         "description": "下書きの元にする情報を選択してください。空欄の項目のみ入力され、フォームを保存するまで何も保存されません。",

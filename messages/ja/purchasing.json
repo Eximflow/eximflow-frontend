@@ -26,12 +26,6 @@
     "posted": "計上済み",
     "reversed": "取消済み"
   },
-  "qc": {
-    "pending": "品質管理待ち",
-    "passed": "出荷可",
-    "failed": "品質管理不合格",
-    "on_hold": "保留中"
-  },
   "expiry": {
     "none": "有効期限なし",
     "ok": "{date}に期限切れ",
@@ -59,11 +53,6 @@
     "verdictPass": "すべての結果が規格内です",
     "verdictFail": "規格外の結果があります",
     "verdictIncomplete": "結果が不足しています"
-  },
-  "inspection": {
-    "passed": "合格",
-    "failed": "不合格",
-    "conditional": "条件付き合格"
   },
   "guards": {
     "archived": "この発注書はアーカイブされています。変更するには復元してください。",
@@ -119,23 +108,31 @@
     "received_on_future": "入荷日は未来の日付にはできません。",
     "warehouse_unknown": "倉庫を選択してください。",
     "receipt_reversed": "この入荷は取り消されています。",
-    "lot_no_required": "ロット番号を入力してください。",
-    "lot_no_taken": "このロット番号は、その商品ですでに使用されています。",
     "quantity_positive": "0より大きい数量を入力してください。",
-    "lot_not_released": "このロットはまだ使用が許可されていません。",
     "lot_expired": "このロットは有効期限を過ぎています。",
-    "insufficient_stock": "このロットで利用可能なのは{free}のみです。",
+    "insufficient_stock": "このロットで利用可能なのは{available} {unit}のみです。",
     "lot_allocated": "このロットから{reserved}が引き当てられています。先に引当てを解除してください。",
     "subject_unknown": "未完了の受注または出荷を選択してください。",
-    "agency_required": "検査機関の名称を入力してください。",
     "date_future": "日付は未来の日付にはできません。",
-    "lots_required": "ロットを1つ以上選択してください。",
     "has_dependents": "他の記録がまだこの記録を使用しています。",
     "supplier_not_invited": "その仕入先は見積の依頼を受けていません。",
     "exceeds_purchase_order": "残りの支払額（{left}）を超えています。",
     "payee_not_supplier": "受取人は、この発注書の仕入先である必要があります。",
     "outgoing_payment_locked": "記録済みの支払は、メモと参照番号のみ変更できます。取り消してから、もう一度記録してください。",
-    "lot_on_hold": "このロットは保留中のため、引き当てできません。"
+    "lot_on_hold": "このロットは保留中のため、引き当てできません。",
+    "over_allocation": "この明細には{needed}{unit}が必要で、すでに{allocated}{unit}が引き当て済みです。",
+    "hold_reason": "ロットを保留にする理由を入力してください。",
+    "order_not_open": "在庫を引き当てられるのは未完了の注文だけです。出荷済み、完了、キャンセルの注文には引き当てできません。",
+    "product_mismatch": "このロットは明細とは別の商品のものです。",
+    "concession_reason_required": "不合格の貨物を受け入れるには理由が必要です。",
+    "inspection_no_results": "検査を完了する前に結果を入力してください。",
+    "results_need_review": "書類から取り込んだ結果の一部は、検査を完了する前に担当者の確認が必要です。",
+    "inspection_closed": "この検査は完了または取り消し済みのため、変更できません。",
+    "spec_none_on_date": "検査日に適用される、この製品の仕様がありません。",
+    "spec_choose": "この日付には複数のグレードが適用されます。仕様を選んでください。",
+    "parameter_unknown": "この仕様の版にない項目の結果が含まれています。フォームを開き直してもう一度お試しください。",
+    "inspection_spec_change": "仕様を変更できるのは、結果をまだ入力していない間だけです。",
+    "quantity_unit": "数量は単位と一緒に入力してください。"
   },
   "common": {
     "cancel": "キャンセル",
@@ -409,7 +406,8 @@
     "reverseHint": "そのロットは在庫から外れます。いずれかが引き当てられたり使用されたりしている場合は、取り消せません。",
     "reason": "理由",
     "reverseConfirm": "入荷を取り消す",
-    "reversed": "{ref}を取り消しました"
+    "reversed": "{ref}を取り消しました",
+    "reversedBy": "{date}に取消・{reason}"
   },
   "grn": {
     "title": "貨物を入荷",
@@ -427,7 +425,6 @@
     "accepted": "合格数",
     "rejected": "不合格数",
     "rejectionReason": "不合格の理由",
-    "lotNo": "ロット番号",
     "lotAuto": "自動生成",
     "batchNo": "バッチ番号",
     "mfg": "製造日",
@@ -436,7 +433,11 @@
     "nothingIncluded": "入荷する明細を1つ以上選択してください。",
     "post": "{count, plural, other {入荷を計上（# 件の明細）}}",
     "posted": "{ref}を計上しました",
-    "postedHint": "ロットはQC待ちになっています。"
+    "postedHint": "ロットはQC待ちになっています。",
+    "bin": "棚または区画",
+    "lotAssigned": "ロット番号は計上時に付与されます。",
+    "intro": "合格数量は在庫のロットになり、不合格数量は在庫に入りません。",
+    "postedLots": "{count, plural, other {# 件のロットが在庫に入りました。}}"
   },
   "grnList": {
     "title": "入荷記録",
@@ -448,7 +449,9 @@
     "lots": "ロット",
     "status": "ステータス",
     "emptyTitle": "まだ入荷した貨物はありません",
-    "emptyBody": "発行済みの発注書に対して貨物を入荷すると、合格数がロットになります。"
+    "emptyBody": "発行済みの発注書に対して貨物を入荷すると、合格数がロットになります。",
+    "place": "保管場所",
+    "searchRef": "入荷番号または納品参照で検索"
   },
   "stock": {
     "title": "在庫",
@@ -477,7 +480,6 @@
     "warehouse": "倉庫",
     "mfg": "製造",
     "expiry": "有効期限",
-    "qc": "品質管理",
     "receipt": "入荷",
     "openLot": "ロットを開く",
     "showLots": "ロットを表示",
@@ -525,7 +527,10 @@
     "files": "ファイル",
     "receipt": "貨物の入荷",
     "unitCost": "単価",
-    "received": "入荷日"
+    "received": "入荷日",
+    "holdReason": "保留の理由",
+    "holdReasonRequired": "ロットを保留にする理由を入力してください。",
+    "releaseReason": "理由"
   },
   "allocate": {
     "title": "在庫を引き当てる",
@@ -542,7 +547,12 @@
     "reserve": "引き当てる",
     "reserveFrom": "{lot}から引き当てる",
     "confirm": "{count, plural, =0 {引き当てる} other {# 件のロットから引き当てる}}",
-    "done": "{ref}のために、{count, plural, other {# 件のロット}}から引き当てました"
+    "done": "{ref}のために、{count, plural, other {# 件のロット}}から引き当てました",
+    "line": "明細",
+    "pickLine": "明細を選択",
+    "noLine": "この注文または出荷に、この商品の明細はありません。",
+    "noOrders": "未完了の注文はありません。",
+    "noShipments": "進行中の出荷はありません。"
   },
   "opening": {
     "title": "期首在庫を追加",
@@ -551,23 +561,63 @@
     "warehouseRequired": "倉庫を選択してください",
     "quantity": "数量（{unit}）",
     "confirm": "ロットを追加",
-    "done": "ロット{lot}を追加しました"
+    "done": "ロット{lot}を追加しました",
+    "reason": "理由",
+    "reasonRequired": "この在庫を追加する理由を入力してください。",
+    "lotAssigned": "ロット番号はロットを追加すると付与されます。"
   },
   "inspect": {
     "title": "検査を記録",
-    "description": "結果により、各ロットの品質管理のステータスが決まります。",
+    "description": "試験で分かった内容を入力します。各結果は仕様に照らしてシステムが判定します。",
     "agency": "検査機関",
     "date": "検査日",
-    "lots": "ロット",
-    "result": "結果",
-    "sets": "ロットは次のステータスになります：{status}",
-    "report": "検査報告書を追加",
-    "reportHint": "PDFまたは画像",
-    "reportLabel": "検査報告書・{agency}",
     "notes": "メモ",
     "confirm": "検査を保存",
-    "done": "{ref}を保存しました・ロットは{status}",
-    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…"
+    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…",
+    "lot": "ロット",
+    "type": "検査の種類",
+    "types": {
+      "incoming": "入荷品",
+      "pre_shipment": "出荷前",
+      "production": "生産",
+      "retest": "再試験"
+    },
+    "spec": "仕様",
+    "specInForce": "検査日に有効な版",
+    "specVersion": "{grade} · 第{revision}版",
+    "inspector": "検査員",
+    "sample": "サンプル参照番号",
+    "quantity": "試験数量",
+    "results": "結果",
+    "resultsHint": "試験していない項目は空欄のままにします。",
+    "limit": "基準",
+    "resultFor": "{name}の結果",
+    "remarksFor": "{name}の備考",
+    "noSpec": "その日付に適用される、この製品の仕様がありません。製品の仕様に追加してください。",
+    "chooseSpec": "この日付には複数のグレードが適用されます。仕様を選んでください。",
+    "saved": "{ref}を保存しました · {outcome}",
+    "open": "開く",
+    "outcome": "総合結果",
+    "complete": "検査を完了",
+    "completeHint": "完了すると結果が固定されます。",
+    "completed": "{ref}を完了しました",
+    "saveResults": "結果を保存",
+    "resultsSaved": "結果を保存しました",
+    "disposition": "貨物の扱いの決定",
+    "dispositions": {
+      "accepted": "受け入れ",
+      "rejected": "却下",
+      "on_hold": "保留"
+    },
+    "dispositionReason": "理由",
+    "concessionHint": "不合格の貨物を受け入れるには理由(特別採用)が必要です。",
+    "saveDisposition": "決定を保存",
+    "dispositionSaved": "決定を保存しました",
+    "needsReview": "要確認",
+    "notTested": "未試験",
+    "close": "閉じる",
+    "reportOnly": "報告のみ",
+    "openRef": "{ref}を開く"
   },
   "coaScreen": {
     "title": "分析証明書・{lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "投入品",
-      "capital_goods": "資本財"
+      "capital_goods": "資本財",
+      "tools": "金型・治具・工具"
     },
     "basis": {
       "per_unit": "産出量単位ごと",

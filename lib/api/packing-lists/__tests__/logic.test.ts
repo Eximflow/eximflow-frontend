@@ -90,6 +90,16 @@ describe("assessment (backend packing.assess)", () => {
     expect(a.canFinalize).toBe(false);
   });
 
+  it("blocks either override when the effective gross is below net, allowing equality", () => {
+    const rows = [row(), row({ package_from: 41, package_to: 80 })];
+    for (const override of [{ gross_kg: "14399.9999" }, { net_kg: "15600.0001" }]) {
+      const a = assessPacking(rows, [line], [], override);
+      expect(a.canFinalize).toBe(false);
+      expect(a.checks.filter((c) => c.blocking).map((c) => c.code)).toEqual(["gross_total_below_net"]);
+    }
+    expect(assessPacking(rows, [line], [], { gross_kg: "14400" }).canFinalize).toBe(true);
+  });
+
   it("declared totals override computed ones and are flagged (warning only)", () => {
     const a = assessPacking([row(), row({ container_id: "c2", package_from: 41, package_to: 80 })], [line], contents, { gross_kg: "15650" });
     expect(a.declared.gross_weight_kg).toBe("15650.0000");

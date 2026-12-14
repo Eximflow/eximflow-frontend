@@ -208,6 +208,7 @@
     "category": "Kategori",
     "unit": "Satuan dasar",
     "hs": "Kode HS",
+    "manualHs": "Masukkan kode HS secara manual",
     "hsHint": "Kode WCO 6 digit atau kode nasional; hanya angka yang disimpan.",
     "hsCountry": "Negara kode HS",
     "origin": "Asal",

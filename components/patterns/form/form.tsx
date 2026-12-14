@@ -49,6 +49,7 @@ export interface FieldSpec {
   currencies?: string[];
   /** Unit suffix shown in the input ("MT", "%", "days"). */
   unit?: string;
+  validateOnChange?: (value: string) => boolean;
   validate?: (value: string, values: FormValues) => string | null;
   /** Two-column grid: `2` takes the whole row. */
   span?: 1 | 2;
@@ -109,6 +110,8 @@ export interface FormState {
   /** Put a 422's field errors on the fields (paths like "legal_name" or "address.city"). Returns the rest. */
   applyServerErrors: (err: unknown) => string | null;
   reset: (v?: FormValues) => void;
+  /** After a save: the values that were sent become the saved baseline; what was typed since stays unsaved. */
+  markSaved: (v: FormValues) => void;
   formId: string;
 }
 
@@ -130,7 +133,7 @@ export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormStat
         const next = { ...prev, [name]: v };
         const f = fieldsRef.current.find((x) => x.name === name);
         setErrors((e) => {
-          if (!e[name] || !f) return e;
+          if (!f || (!e[name] && !f.validateOnChange?.(String(v ?? "")))) return e;
           const msg = validateField(t, f, next);
           const copy = { ...e };
           if (msg) copy[name] = msg;
@@ -225,6 +228,7 @@ export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormStat
       setErrors({});
       setTouched({});
     },
+    markSaved: (v: FormValues) => setBase(v),
     formId,
   };
 }

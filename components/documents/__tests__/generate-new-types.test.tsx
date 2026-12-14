@@ -11,9 +11,10 @@ import { DOCUMENTS_MOCK_IDS as ids, documentsApi, resetDocumentsMock } from "@/l
 import { GenerateDialog } from "../generate-dialog";
 import { DocumentsScreen } from "../documents-screen";
 
+let search = "";
 const push = vi.fn();
 vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(search),
   useRouter: () => ({ replace: vi.fn(), push, refresh: vi.fn() }),
   usePathname: () => "/documents",
   useParams: () => ({}),
@@ -36,8 +37,21 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   cleanup();
+  search = "";
   setCurrentDemo("demo_owner");
   await workspaceMock.update({ country: "IN" });
+});
+
+it.each(["SI", "CI", "VGM"])("keeps shipment and %s from checklist in preview and draft", async (type) => {
+  const ship = ids.shipment("EXP-0430");
+  search = `generate=${type}&shipment_id=${ship}`;
+  const preview = vi.spyOn(documentsApi, "preview");
+  const generate = vi.spyOn(documentsApi, "generate");
+  render(<Providers><DocumentsScreen /></Providers>);
+  const dialog = await screen.findByRole("dialog", { name: "Generate document" });
+  await waitFor(() => expect(preview.mock.calls.at(-1)?.[0]).toMatchObject({ type, shipment_id: ship }));
+  fireEvent.click(within(dialog).getByRole("button", { name: /draft/i }));
+  await waitFor(() => expect(generate.mock.calls.at(-1)?.[0]).toMatchObject({ type, shipment_id: ship }));
 });
 
 async function open() {

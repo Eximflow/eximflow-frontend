@@ -12,6 +12,7 @@ export const MONEY_AT_RISK_KINDS = [
   "refund_held",
   "bank_overcharge",
   "proceeds_caution_risk",
+  "scrip_sale_unpaid",
 ] as const satisfies readonly MoneyAtRiskKind[];
 
 const isKind = (v: string): v is MoneyAtRiskKind => (MONEY_AT_RISK_KINDS as readonly string[]).includes(v);

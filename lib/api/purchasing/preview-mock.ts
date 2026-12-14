@@ -34,7 +34,7 @@ export function renderSupplierPo(poId: string, docDate?: string | null): string 
       return `<tr><td>${i + 1}</td><td><b>${esc(mockProduct(l.product_id)?.sku)}</b><br>${esc(l.description)}${l.packing ? `<br><span class="m">${esc(l.packing)}</span>` : ""}</td><td class="r">${esc(formatDecimal(l.quantity, (l.quantity.split(".")[1] ?? "").replace(/0+$/, "").length))} ${esc(l.unit)}</td><td class="r">${l.unit_price ? esc(formatDecimal(l.unit_price)) : "—"}</td><td class="r">${amount(net, o.currency)}</td></tr>`;
     })
     .join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Purchase order ${esc(o.ref)}</title><style>
   body{font:13px/1.5 Inter,system-ui,sans-serif;color:#1d2433;margin:0;padding:48px 56px;background:#fff}
   h1{font-size:22px;margin:0 0 2px;letter-spacing:-.01em} .m{color:#6b7385;font-size:12px}
   .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1d2433;padding-bottom:16px;margin-bottom:20px}

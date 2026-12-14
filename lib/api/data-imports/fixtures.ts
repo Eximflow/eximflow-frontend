@@ -6,6 +6,7 @@ import { parseCsv, proposeMapping, type ImportRecordOfKind } from "./logic";
 export const EXISTING = {
   parties: ["hanseatic chemie gmbh|DE", "gulf star trading llc|AE", "andes quimica ltda|BR", "nairobi agro supplies ltd|KE", "saigon pharma jsc|VN"],
   products: ["SB-FG-25", "CUM-99-25", "PEG-400-200"],
+  open_shipments: [],
   contacts: ["katrin.vogel@hanseatic.example"],
 };
 

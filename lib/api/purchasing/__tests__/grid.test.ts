@@ -8,7 +8,7 @@ describe("purchase order lines grid", () => {
   it("maps lines to rows and back, keeping empty prices empty", () => {
     const rows = toPoGridRows([
       { id: "b", line_no: 2, product_id: "p2", description: "B", quantity: "5", unit: "C62", packing: null, unit_price: null, discount_pct: "0", line_amount: null, line_discount: null, line_total: null, sales_order_line_id: null, received_qty: "0", accepted_qty: "0", rejected_qty: "0", balance_qty: "5" },
-      { id: "a", line_no: 1, product_id: "p1", description: "A", quantity: "10", unit: "KGM", packing: "Bag", unit_price: "2.5", discount_pct: "5", line_amount: "25.00", line_discount: "1.25", line_total: "23.75", sales_order_line_id: "s1", received_qty: "0", accepted_qty: "0", rejected_qty: "0", balance_qty: "10" },
+      { id: "a", line_no: 1, product_id: "p1", description: "A", quantity: "10.000000", unit: "KGM", packing: "Bag", unit_price: "2.5", discount_pct: "5.0000", line_amount: "25.00", line_discount: "1.25", line_total: "23.75", sales_order_line_id: "s1", received_qty: "0", accepted_qty: "0", rejected_qty: "0", balance_qty: "10" },
     ]);
     expect(rows.map((r) => r.key)).toEqual(["a", "b"]);
     expect(toPoLinesIn([...rows, row({ product_id: null })])).toEqual([

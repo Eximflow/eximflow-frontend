@@ -1,4 +1,5 @@
 /** Quotations over the typed operations (real paths and schema types from openapi.json). */
+import { apiErrorFrom } from "@/lib/api/core/errors";
 import { callOp } from "@/lib/api/core/ops";
 import { etagFor } from "@/lib/api/core/etag";
 import type { QuotationBoard, QuotationPage } from "@/lib/api/sales/types";
@@ -39,6 +40,23 @@ export const quotationsHttp: QuotationsApi = {
   send: async (id, version, message, opts) => {
     if (!message) return { quotation: await callOp("transition_quotation", { path: path(id), body: { to: "sent" }, ifMatch: etagFor(version) }), message: null };
     const current = await callOp("get_quotation", { path: path(id) });
+    if (current.version !== version) {
+      throw apiErrorFrom({ status: 412, title: "The quotation changed. Reload it before sending." });
+    }
+    // Approve & send includes the PDF. Run the normal document checks and permissions
+    // before queuing mail. First-contact confirmation reuses the issued version.
+    const document = current.document ?? await callOp("generate_document", {
+      body: { type: "QUOTATION", quotation_id: id, ai_assist: false },
+    });
+    if (document.status === "rejected" || document.status === "superseded") {
+      throw apiErrorFrom({ status: 409, title: "Prepare a new quotation PDF before sending." });
+    }
+    if (document.status !== "issued") {
+      const result = await callOp("finalize_document", { path: { document_id: document.document_id }, body: {} });
+      if (result.generated_document?.status !== "issued") {
+        throw apiErrorFrom({ status: 409, title: "The quotation PDF could not be issued." });
+      }
+    }
     const sent = await callOp("send_message", {
       body: {
         channel: message.channel,
@@ -48,7 +66,7 @@ export const quotationsHttp: QuotationsApi = {
         subject_id: current.id,
         subject: message.subject ?? null,
         body: message.body ?? null,
-        document_ids: message.document_ids ?? (current.document ? [current.document.document_id] : []),
+        document_ids: [...new Set([document.document_id, ...(message.document_ids ?? [])])],
         template_id: message.template_id ?? null,
         send_at: message.send_at ?? null,
         confirm_first_contact: message.confirm_first_contact ?? false,

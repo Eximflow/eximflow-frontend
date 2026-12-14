@@ -486,7 +486,8 @@ export function prefillFromInvoice(
     country: type.country,
     value_basis: type.value_basis ?? "",
     currency: invoice.currency,
-    value: invoice.value,
+    // An invoice total may include freight and insurance. FOB requires an explicit amount.
+    value: type.value_basis?.toUpperCase() === "FOB" ? "" : invoice.value,
     lines: invoice.lines.map((l, i) => ({ line_no: i + 1, description: l.description, tariff_code: l.tariff_code ?? "", quantity: l.quantity ?? "", quantity_unit: l.unit ?? "", value: l.value ?? "", product_id: l.product_id ?? null, data: {} })),
   };
 }
@@ -523,7 +524,7 @@ export type DeclarationFieldSpec = PatternFieldSpec;
 const KIND_TO_TYPE: Record<FieldSpec["kind"], DeclarationFieldSpec["type"]> = { text: "text", bool: "checkbox", date: "date", decimal: "decimal", choice: "select" };
 
 export function declarationFieldSpecs(
-  type: Pick<DeclarationType, "number_label" | "number_hint" | "office_label" | "office_hint" | "value_basis_label" | "base_currency" | "fields">,
+  type: Pick<DeclarationType, "number_label" | "number_hint" | "office_label" | "office_hint" | "value_basis" | "value_basis_label" | "base_currency" | "fields">,
   o: { labels: { date: string; currency: string; rate: string; baseValue: string; notes: string }; locked?: readonly string[] },
 ): DeclarationFieldSpec[] {
   const locked = new Set(o.locked ?? []);
@@ -531,7 +532,7 @@ export function declarationFieldSpecs(
     { name: "number", label: type.number_label, type: "text", help: type.number_hint || undefined, section: "identity", readOnly: locked.has("number") },
     { name: "declaration_date", label: o.labels.date, type: "date", section: "identity", readOnly: locked.has("declaration_date") },
     { name: "customs_office", label: type.office_label, type: "text", help: type.office_hint || undefined, section: "identity" },
-    { name: "value", label: type.value_basis_label, type: "money", currencyField: "currency", section: "values" },
+    { name: "value", label: type.value_basis_label, required: type.value_basis?.toUpperCase() === "FOB", type: "money", currencyField: "currency", section: "values" },
     { name: "exchange_rate", label: o.labels.rate, type: "decimal", section: "values" },
     { name: "base_value", label: o.labels.baseValue, type: "decimal", help: type.base_currency, section: "values" },
   ];

@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     },
     "status": {
       "mapping_proposed": "매칭할 열",

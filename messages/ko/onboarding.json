@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     },
     "kindHelp": {
       "parties": "바이어, 공급업체, 포워더 및 은행.",
       "products": "HS 코드, 단위 및 원산지가 있는 SKU.",
-      "contacts": "거래처 담당자의 이메일과 전화번호."
+      "contacts": "거래처 담당자의 이메일과 전화번호.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "가져오기 시작",
     "planned": "곧 지원 예정: {list}.",
@@ -492,6 +494,18 @@
         "next_value": "다음 번호"
       },
       "alreadyHaveShort": "EximFlow에 이미 있음"
+    },
+    "templates": {
+      "title": "회원님의 문서는 이런 템플릿과 비슷합니다",
+      "reading": "읽기가 끝나면 추천이 표시됩니다.",
+      "files": "{count, plural, other {이와 비슷한 파일 #개}}",
+      "make": "이 파일로 템플릿 만들기",
+      "makeNamed": "이 파일로 템플릿 만들기: {type}, {name}",
+      "askAdmin": "관리자에게 문서로 템플릿을 만들어 달라고 요청하세요.",
+      "manual": "템플릿 페이지에서 샘플로 템플릿을 만드세요.",
+      "notKept": "이 파일은 보관되지 않았습니다. 대신 템플릿 페이지에서 샘플을 업로드하세요.",
+      "error": "추천을 불러오지 못했습니다.",
+      "retry": "다시 시도"
     }
   }
 }

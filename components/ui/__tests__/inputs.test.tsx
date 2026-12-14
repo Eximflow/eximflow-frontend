@@ -155,6 +155,19 @@ describe("Combobox and Select", () => {
     await userEvent.type(input, "v");
     expect(screen.getAllByRole("option").length).toBeGreaterThan(0);
   });
+  it("keeps stale supplier options out of the list during async filtering and resets on blur", async () => {
+    const onChange = vi.fn();
+    const onQueryChange = vi.fn();
+    render(<MultiSelect label="Suppliers" value={[]} options={options} serverFiltered onQueryChange={onQueryChange} onChange={onChange} />);
+    const input = screen.getByRole("combobox", { name: "Suppliers" });
+    fireEvent.change(input, { target: { value: "new supplier" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
+    fireEvent.blur(input);
+    await waitFor(() => expect(onQueryChange).toHaveBeenLastCalledWith(""));
+  });
+
   it("MultiSelect does not open on focus", () => {
     render(<MultiSelect label="Buyers" value={[]} onChange={() => {}} options={options} />);
     const input = screen.getByRole("combobox", { name: "Buyers" });

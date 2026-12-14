@@ -7,7 +7,7 @@ import { lotId } from "../fixtures";
 // Every key of the backend's LotRead, typed so that a contract change breaks this at compile time.
 const LOT_KEYS: Record<keyof Schema<"LotRead">, true> = {
   allocated_qty: true, available_qty: true, batch_number: true, container_id: true, cost_currency: true, costs_visible: true, created_at: true, destination: true,
-  expires_on: true, expiry_state: true, expiry_state_label: true, goods_receipt_id: true, goods_receipt_ref: true, hold_reason: true, id: true, location_id: true,
+  expires_on: true, expiry_state: true, expiry_state_label: true, goods_receipt_id: true, goods_receipt_ref: true, hold_reason: true, id: true, job_work_order_id: true, job_work_receipt_id: true, location_id: true,
   location_label: true, manufactured_on: true, notes: true, on_hand_qty: true, origin_country: true, product_id: true, product_name: true, product_sku: true,
   purchase_order_line_id: true, received_qty: true, ref: true, source: true, status: true, status_label: true, supplier_id: true, supplier_name: true, unit: true,
   unit_cost: true, updated_at: true, version: true,
@@ -42,11 +42,11 @@ describe("stock mock shapes", () => {
     expect(by("TWL-2610-B").expiry_state).toBe("no_expiry");
   });
 
-  it("an inspection or a QC change sets the lot status, with the reason people see", async () => {
+  it("holding and releasing a lot sets its status, with the reason people see", async () => {
     const lot = await api.lot(lotId(2));
-    const held = await api.updateLot(lot.id, { qc_status: "failed" }, lot.version);
+    const held = await api.updateLot(lot.id, { status: "on_hold", hold_reason: "Failed QC" }, lot.version);
     expect(held).toMatchObject({ status: "on_hold", hold_reason: "Failed QC", available_qty: "0" });
-    const freed = await api.updateLot(lot.id, { qc_status: "passed" }, held.version);
+    const freed = await api.updateLot(lot.id, { status: "available" }, held.version);
     expect(freed).toMatchObject({ status: "available", hold_reason: null, available_qty: "6000" });
     // Quantities stay plain decimals; the ledger keeps on-hand changes only.
     expect(freed.movements.map((m) => m.kind)).toEqual(["opening"]);

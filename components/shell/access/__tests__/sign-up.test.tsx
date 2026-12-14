@@ -1,8 +1,8 @@
 /** ACC-02 sign-up step 2 on the real create_workspace with Clerk; demo unchanged (FE #10: AC1, AC2, AC7). */
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
-import { calls, clerk, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
+import { calls, clerk, clerkSetActive, nav, order, renderIn, resetFakes, session, stubFetch, type Call, type Reply } from "./clerk-mock";
 
 vi.mock("next/navigation", async () => (await import("./fakes")).navigationModule);
 vi.mock("@clerk/nextjs", async () => (await import("./fakes")).clerkModule);
@@ -21,7 +21,10 @@ const creates = () => calls.filter(isCreate);
 
 /** Answer each POST /workspaces with the next reply in the list. */
 function replies(...list: Reply[]) {
-  stubFetch((c) => (isCreate(c) ? (list.shift() ?? created()) : undefined));
+  stubFetch((c) => {
+    if (isCreate(c)) return list.shift() ?? created();
+    if (c.url.endsWith("/me")) return { status: 200, body: { tenant: { id: created().body.tenant_id } } };
+  });
 }
 
 async function fillStep2() {
@@ -128,6 +131,50 @@ describe("sign-up with Clerk (#10)", () => {
 });
 
 describe("sign-up activation retry (#10 review)", () => {
+  it("waits for the API to confirm the selected organisation before opening setup", async () => {
+    let reads = 0;
+    stubFetch((call) => {
+      if (isCreate(call)) return created();
+      if (call.url.endsWith("/me")) {
+        reads++;
+        return { status: 200, body: { tenant: { id: reads === 1 ? "old-tenant" : created().body.tenant_id } } };
+      }
+    });
+    renderClerkStep2();
+    await fillStep2();
+    expect(reads).toBe(0);
+    await submit();
+    await waitFor(() => expect(reads).toBe(1));
+    expect(nav.router.push).not.toHaveBeenCalled();
+    await waitFor(() => expect(order).toContain("push:/onboarding"));
+    expect(reads).toBe(2);
+    expect(creates()).toHaveLength(1);
+  });
+
+  it("recovers an unresponsive Clerk activation with the same organisation", async () => {
+    replies(created());
+    clerkSetActive.mockImplementationOnce(() => new Promise<void>(() => {}));
+    renderClerkStep2();
+    await fillStep2();
+    const button = screen.getByRole("button", { name: /^Create / });
+    await waitFor(() => expect(button).toBeEnabled());
+    vi.useFakeTimers();
+    try {
+      fireEvent.click(button);
+      await act(async () => {
+        await vi.waitFor(() => expect(clerkSetActive).toHaveBeenCalledTimes(1));
+        await vi.advanceTimersByTimeAsync(15000);
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your workspace is ready");
+    await submit();
+    await waitFor(() => expect(order).toContain("push:/onboarding"));
+    expect(creates()).toHaveLength(1);
+    expect(clerkSetActive).toHaveBeenLastCalledWith({ organization: "org_2abc" });
+  });
+
   it("ac1_activation_failure_retry_does_not_post_again", async () => {
     replies(created());
     clerk.setActiveFailures = 1;

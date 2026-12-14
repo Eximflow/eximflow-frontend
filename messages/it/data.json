@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Soggetti",
       "products": "Prodotti",
-      "contacts": "Contatti"
+      "contacts": "Contatti",
+      "open_shipments": "spedizioni aperte"
     },
     "status": {
       "mapping_proposed": "Colonne da abbinare",

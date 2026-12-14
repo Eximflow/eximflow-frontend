@@ -119,6 +119,15 @@ describe("STK-01 by product", () => {
 });
 
 describe("STK-01 by lot", () => {
+  it("links a processed lot to its job receipt instead of labelling it as opening stock", async () => {
+    by = "lot";
+    const job = { ...schemaLot, source: "job_work", goods_receipt_ref: null, job_work_order_id: "jw1", job_work_receipt_id: "rc1" };
+    stubHttp((u) => (u.includes("/lots?") ? json({ items: [job], next_cursor: null }) : null));
+    renderWithProviders(<StockScreen />);
+    const link = await screen.findByRole("link", { name: "Job work" });
+    expect(link.getAttribute("href")).toBe("/purchasing/job-work/jw1#receipt-rc1");
+  });
+
   it("ac2_lot_rows_show_status_and_place: the rows are the backend lots, with the warehouse and bin named", async () => {
     by = "lot";
     const held = { ...schemaLot, id: "l2", ref: "LOT-2026-0002", status: "on_hold" as const, status_label: "On hold", hold_reason: "Failed QC", available_qty: "0.0000" };

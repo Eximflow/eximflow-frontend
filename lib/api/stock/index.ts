@@ -1,6 +1,6 @@
 /**
  * Stock (GRN-01, STK-01…03, QC-01, QC-02): goods receipts, lots, allocations, inspections and CoA results.
- * Lot and stock reads are the real API (typed client); receipt, lot-write and inspection endpoints are still MOCK.
+ * Goods receipts and lot and stock reads are the real API (typed client); lot writes and inspections too.
  * Screens use ./hooks.
  */
 import { getApiMode } from "@/lib/api/core/config";
@@ -32,6 +32,7 @@ export const stockKeys = {
   lots: (q: LotQuery = {}) => ["stock", "lots", q] as const,
   lot: (id: string) => ["stock", "lot", id] as const,
   inspections: (lotId?: string | null) => ["stock", "inspections", lotId ?? null] as const,
+  inspection: (id: string) => ["stock", "inspection", id] as const,
 };
 
 /** Live updates: receipts, lots and inspections refetch stock; a receipt also refreshes its purchase order's progress. */

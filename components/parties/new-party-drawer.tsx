@@ -11,8 +11,8 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { applyPartyDraft, partyOutcomeNormaliser } from "./draft-adapters";
 import { useDebounced, type FieldSpec, type FormState, type FormValues } from "@/components/patterns";
 import { ApiError } from "@/lib/api/core/errors";
-import { useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
-import { findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
+import { useAddContactToParty, useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
+import { companyEmailDomain, contactFromLead, findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
 import { OTHER_FIELD, registrationWarnings, taxField, taxIdsFromValues, useRegistrationFields } from "./registrations";
 import { FormDrawer, intOrNull, issuesToErrors, languageOptions, orNull, usePartiesT, validationError, type PartiesT } from "./shared";
 
@@ -183,18 +183,58 @@ function DuplicateHint({ form, onAcknowledge, acknowledged, onProbable }: { form
   );
 }
 
-export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { open: boolean; onClose: () => void; defaultRole?: PartyRole | null; initialName?: string }) {
+/** What a caller already knows about the party (a lead's details). Country prefills the form, and so does the email's company
+ * domain (never a public mail provider's). Email and phone are kept as the party's first primary contact once it is created,
+ * named `contactName`, or after the party itself when there is none. */
+export type NewPartyInitial = { email?: string | null; phone?: string | null; country?: string | null; contactName?: string | null };
+
+export function NewPartyDrawer({
+  open,
+  onClose,
+  defaultRole,
+  initialName,
+  initial: known,
+  onCreated,
+}: {
+  open: boolean;
+  onClose: () => void;
+  defaultRole?: PartyRole | null;
+  initialName?: string;
+  initial?: NewPartyInitial;
+  /** When set, the drawer does not open the new party: it closes and hands the party to the caller. */
+  onCreated?: (party: Party) => void;
+}) {
   const t = usePartiesT();
   const toast = useToast();
   const router = useRouter();
   const create = useCreateParty();
-  const [country, setCountry] = useState("");
+  const knownCountry = /^[A-Za-z]{2}$/.test(known?.country?.trim() ?? "") ? known!.country!.trim().toUpperCase() : "";
+  const [country, setCountry] = useState(knownCountry);
   const [ack, setAck] = useState(false);
   const [probable, setProbable] = useState(false);
   const openAfter = useRef<string | null>(null);
   const fields = usePartyFields(country, { mode: "create", onCountry: setCountry });
   const outcome = useDraftOutcome(partyOutcomeNormaliser);
-  const initial = useMemo<FormValues>(() => ({ roles: defaultRole ?? "customer", legal_name: initialName ?? "" }), [defaultRole, initialName]);
+  const knownEmail = known?.email?.trim() ?? "";
+  const addContact = useAddContactToParty();
+  // The lead's email and phone become the first contact. Best effort: the party exists either way, and the member is told what was not saved.
+  const addKnownContact = async (party: Party) => {
+    const c = contactFromLead(known?.email, known?.phone);
+    if (!c.email && !c.phone) {
+      if (c.dropped) toast(t("create.contactPartial"), { tone: "warn" });
+      return;
+    }
+    try {
+      await addContact.mutateAsync({ partyId: party.id, body: { name: known?.contactName?.trim() || partyName(party), email: c.email, phone: c.phone, is_primary: true } });
+      if (c.dropped) toast(t("create.contactPartial"), { tone: "warn" });
+    } catch {
+      toast(t("create.contactNotSaved"), { tone: "warn" });
+    }
+  };
+  const initial = useMemo<FormValues>(() => {
+    const domain = companyEmailDomain(knownEmail);
+    return { roles: defaultRole ?? "customer", legal_name: initialName ?? "", ...(knownCountry ? { country: knownCountry } : {}), ...(domain ? { email_domains: domain } : {}) };
+  }, [defaultRole, initialName, knownCountry, knownEmail]);
 
   return (
     <FormDrawer
@@ -202,7 +242,7 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
       onClose={() => {
         outcome.discarded();
         setAck(false);
-        setCountry("");
+        setCountry(knownCountry);
         // After "Add party" the record opens; closing must not put the list URL back over it.
         const to = openAfter.current;
         openAfter.current = null;
@@ -216,7 +256,7 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
       fields={fields}
       initial={initial}
       submitLabel={t("create.submit")}
-      anotherLabel={t("create.another")}
+      anotherLabel={onCreated ? undefined : t("create.another")}
       blockedReason={() => (probable && !ack ? t("create.duplicateBlocked") : null)}
       check={(values) => partyCheck(t, partyBodyFrom(values, fields), "create")}
       intro={(form) => (
@@ -253,8 +293,14 @@ export function NewPartyDrawer({ open, onClose, defaultRole, initialName }: { op
         try {
           const party = await create.mutateAsync(r.value as PartyCreate);
           outcome.saved(r.value);
-          toast(t("create.created", { name: partyName(party) }), { tone: "ok", action: { label: t("create.open"), onClick: () => router.push(`/parties/${party.id}`) } });
+          await addKnownContact(party);
           setAck(false);
+          if (onCreated) {
+            toast(t("create.created", { name: partyName(party) }), { tone: "ok" });
+            onCreated(party);
+            return;
+          }
+          toast(t("create.created", { name: partyName(party) }), { tone: "ok", action: { label: t("create.open"), onClick: () => router.push(`/parties/${party.id}`) } });
           if (!another) openAfter.current = `/parties/${party.id}`;
         } catch (err) {
           throw remapServerErrors(err, body);

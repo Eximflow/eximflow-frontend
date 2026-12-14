@@ -71,6 +71,10 @@
       "label": "Kullanıcılar",
       "description": "Kişi davet edin, rolleri ve onay limitlerini değiştirin, devre dışı bırakın"
     },
+    "outside-people": {
+      "label": "Dış kişiler",
+      "description": "Portal erişimi olan gümrük müşavirleri, taşıma aracıları, alıcılar ve tedarikçiler ile incelenecek yüklemeleri"
+    },
     "roles": {
       "label": "Roller ve yetkiler",
       "description": "Her rolün neleri görebildiği ve yapabildiği"
@@ -119,6 +123,22 @@
       "label": "Webhook'lar",
       "description": "Olayları kendi sistemlerinize gönderin: abonelikler, imzalama sırrı, teslimatlar"
     },
+    "lead-sources": {
+      "label": "Potansiyel müşteri kaynakları",
+      "description": "Yeni potansiyel müşteri getiren web formları ve diğer kanallar: anahtarlar ve yenileme"
+    },
+    "external-systems": {
+      "label": "Dış sistemler",
+      "description": "Çalışma alanınızda okumasına veya taslak hazırlamasına izin verdiğiniz harici yapay zeka araçları: erişim ve etkinlik"
+    },
+    "insurance": {
+      "label": "Sigorta poliçeleri",
+      "description": "Kargo ve diğer poliçeler: teminat, bitiş tarihi ve hasarlar"
+    },
+    "bank-facilities": {
+      "label": "Banka kredi limitleri",
+      "description": "Bankalarınızdaki kredi hatları ve limitler, ne kadarının kullanıldığı"
+    },
     "data": {
       "label": "İçe ve dışa aktarma",
       "description": "Excel'den veri getirin; önceki içe ve dışa aktarmalar"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Satın alma",
       "description": "Eşleştirme toleransları, fazla teslim ve son kullanma uyarıları"
+    },
+    "playbooks": {
+      "label": "Hazır iş akışları",
+      "description": "Uygun her sevkiyata aynı adımları ekleyen görev şablonları"
     },
     "holidays": {
       "label": "İş günleri ve tatiller",
@@ -443,6 +467,86 @@
     },
     "errors": {
       "bankParty": "Banka rolü olan bir cari seçin."
+    },
+    "refund": {
+      "action": "İade durumunu ayarla",
+      "actionFor": "{name} için iade durumunu ayarla",
+      "title": "{name} iade durumu",
+      "status": "Durum",
+      "option": {
+        "none": "Kurulmadı",
+        "registered": "Kayıtlı",
+        "validated": "Doğrulandı",
+        "not_validated": "Doğrulanmadı"
+      },
+      "chip": {
+        "none": "{label} için kurulmadı",
+        "registered": "Kayıtlı, kontrol edilmedi",
+        "validated": "Doğrulandı",
+        "not_validated": "Doğrulanmadı"
+      },
+      "checkedOn": "Kontrol tarihi",
+      "note": "Not",
+      "noteHint": "En fazla 500 karakter.",
+      "whereToCheck": "Nereden kontrol edilir:",
+      "sources": "Kaynaklar",
+      "unverified": "Henüz bir uzman tarafından onaylanmadı",
+      "save": "Durumu kaydet",
+      "saved": "{name} iade durumu kaydedildi",
+      "changed": "Bu hesap değişti. Sayfayı yenileyip tekrar deneyin.",
+      "recheck": "{name} bilgileri değişti. İade durumunu yeniden kontrol edin."
+    },
+    "tariffs": {
+      "open": "Anlaşılan banka masrafları",
+      "openFor": "{name} için anlaşılan banka masrafları",
+      "title": "{label}: anlaşılan banka masrafları",
+      "intro": "Bankanın bu hesaba gelen havaleden kesmeyi kabul ettiği tutarlar. “Risk altındaki para” her tahsilatın masraflarını bununla karşılaştırır.",
+      "empty": "Henüz anlaşılan masraf yok. Fazla masrafların “Risk altındaki para” bölümünde görünmesi için bankanızın masraf tarifesini ekleyin.",
+      "readOnly": "Anlaşılan masrafları finans ve hesap sahibi değiştirir. Burada yalnızca görebilirsiniz.",
+      "archivedAccount": "Bu banka hesabı arşivlendiği için tarifeleri değiştirilemez.",
+      "add": "Tarife ekle",
+      "archive": "Arşivle",
+      "archiveFor": "{date} tarihli {currency} tarifesini arşivle",
+      "archiveTitle": "Bu tarife arşivlensin mi?",
+      "archiveBody": "“Risk altındaki para” bir önceki tarifeyi kullanacak.",
+      "archiveConfirm": "Tarifeyi arşivle",
+      "archived": "Tarife arşivlendi",
+      "added": "Tarife eklendi",
+      "from": "{date} tarihinden",
+      "inEffect": "Yürürlükte",
+      "starts": "{date} tarihinde başlar",
+      "terms": {
+        "flat": "{amount} sabit",
+        "percent": "gönderilen tutar üzerinden %{percent}",
+        "join": "{first} artı {second}",
+        "min": "en az {amount}",
+        "max": "en çok {amount}",
+        "tax": "artı %{percent} vergi",
+        "none": "Masraf yok"
+      },
+      "form": {
+        "title": "Tarife ekle",
+        "currency": "Para birimi",
+        "flat": "Sabit tutar",
+        "percent": "Gönderilen tutarın yüzdesi",
+        "min": "Asgari",
+        "max": "Azami",
+        "tax": "Vergi yüzdesi",
+        "from": "Yürürlük başlangıcı",
+        "notes": "Notlar",
+        "example": "{amount} tutarındaki bir havalede banka {fee} tutarını alıkoyabilir."
+      },
+      "issue": {
+        "required": "Bu alan zorunludur.",
+        "number": "Bir sayı girin.",
+        "negative": "0 veya daha büyük bir değer girin.",
+        "decimals": "En fazla 4 ondalık basamak kullanın.",
+        "percent_range": "0 ile 100 arasında bir yüzde girin.",
+        "tax_decimals": "En fazla 2 ondalık basamak kullanın.",
+        "min_above_max": "Asgari tutar azami tutardan büyük olamaz.",
+        "start_after": "{date} tarihinden sonra başlatın; bu, {currency} için son tarifenin tarihidir.",
+        "notes_long": "En fazla 500 karakter kullanın."
+      }
     }
   },
   "roleNames": {
@@ -569,6 +673,7 @@
     "emailsHint": "Virgül, boşluk ya da yeni satırla ayırın.",
     "roleLabel": "Rol",
     "parse": {
+      "duplicates": "Atlanan tekrarlar ({count}): {list}",
       "valid": "{count, plural, one {# yeni adres} other {# yeni adres}} davet edilecek",
       "invalid": "E-posta adresi değil: {list}",
       "members": "Zaten üye: {list}",

@@ -1,7 +1,7 @@
 // SHP-11 Packing list builder
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ApiError } from "@/lib/api/core/errors";
 import { cn } from "@/lib/cn";
@@ -204,6 +204,8 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const [draftedMarks, setDraftedMarks] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [dirty, setDirty] = useState(false);
+  // Counts edits: a save whose refetch settles late must not wipe what was typed meanwhile.
+  const edits = useRef(0);
   const [labelsOpen, setLabelsOpen] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [serverRows, setServerRows] = useState<Record<string, Record<string, string>>>({});
@@ -238,7 +240,10 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const draftedRows = useMemo(() => rows.filter((r) => draftedIds.includes(r.id)).length, [rows, draftedIds]);
   const writeRows = useMemo(() => rows.filter((r) => !isBlank(r)).map(toWriteFromRow), [rows]);
   const assessment = useMemo(() => assessPacking(writeRows, lines, contents, { net_kg: draft?.net || null, gross_kg: draft?.gross || null, volume_m3: draft?.volume || null }, numbers), [writeRows, lines, contents, draft?.net, draft?.gross, draft?.volume, numbers]);
-  const checks: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
+  const reported: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
+  // Also protect saved drafts returned by a server that only flagged the override.
+  const weightError = assessment.checks.find((x) => x.code === "gross_total_below_net");
+  const checks = weightError && !reported.some((x) => x.code === weightError.code) ? [weightError, ...reported] : reported;
   const body = useMemo(
     () => ({
       packages: writeRows,
@@ -256,6 +261,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const invalidRows = rowIssues.filter((e) => Object.keys(e).length).length;
 
   const update = (patch: Partial<Draft>) => {
+    edits.current += 1;
     setDraft((d) => (d ? { ...d, ...patch } : d));
     setDirty(true);
   };
@@ -268,16 +274,21 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
         setListError(listIssues.length ? t(`packingForm.list.${listIssues[0].code}`, listIssues[0].code === "ranges_overlap" ? { a: listIssues[0].a, b: listIssues[0].b } : {}) : t("packingForm.fixRows", { count: invalidRows }));
         return false;
       }
+      const editsAtSave = edits.current;
       try {
         const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }));
         if (!r) return false;
         outcome.saved({ ...body, ...extra });
-        setDraftedIds([]);
-        setDraftedMarks(null);
-        setServerRows({});
-        setDirty(false);
         setSavedAt(Date.now());
-        setDraft(draftFrom(r.data));
+        // mutateAsync settles after the post-save refetch: an edit made meanwhile stays in the grid, unsaved.
+        // Row errors from an earlier refused save are out of date once the server accepted the list.
+        setServerRows({});
+        if (edits.current === editsAtSave) {
+          setDraftedIds([]);
+          setDraftedMarks(null);
+          setDirty(false);
+          setDraft(draftFrom(r.data));
+        }
         return true;
       } catch (e) {
         if (e instanceof ApiError && e.kind === "validation") {
@@ -302,8 +313,19 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
     [draft, readOnly, listIssues, invalidRows, write, save, body, rows, t, errorText, outcome],
   );
 
+  const blocking = checks.filter((x) => x.blocking).length;
+  const canFinalize = !readOnly && !blocking && (dirty ? writeRows.length > 0 : !!pl.data?.can_finalize);
   const doFinalize = async () => {
-    if (dirty && !(await doSave())) return;
+    if (!canFinalize) {
+      setChecksOpen(true);
+      return;
+    }
+    if (dirty) {
+      const editsBefore = edits.current;
+      if (!(await doSave())) return;
+      // An edit typed while the save's refetch ran is not saved: finalize only what was saved, the person saves again first.
+      if (edits.current !== editsBefore) return;
+    }
     try {
       const r = await write.run((ifMatch) => finalize.mutateAsync({ opts: { ifMatch } }));
       if (r) {
@@ -364,8 +386,6 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const suggestions = pl.data?.suggestions ?? [];
   const overridden = hasOverride(body);
   const c = assessment.computed;
-  const blocking = checks.filter((x) => x.blocking).length;
-  const canFinalize = !readOnly && (dirty ? !blocking && writeRows.length > 0 : !!pl.data?.can_finalize);
 
   return (
     <>
@@ -468,7 +488,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                   <p className="m-0 mb-4 text-[12.5px] text-ink-4">{t("packingForm.declaredHelp")}</p>
                   <div className="grid gap-4 sm:grid-cols-3">
                     <NumberInput label={t("packingForm.netKg")} value={draft.net} onChange={(x) => update({ net: x })} scale={4} min="0" placeholder={trimZeros(c.net_weight_kg)} disabled={readOnly} suffix="kg" optional />
-                    <NumberInput label={t("packingForm.grossKg")} value={draft.gross} onChange={(x) => update({ gross: x })} scale={4} min="0" placeholder={trimZeros(c.gross_weight_kg)} disabled={readOnly} suffix="kg" optional error={listIssues.some((i) => i.code === "gross_total_below_net") ? t("packingForm.list.gross_total_below_net") : undefined} />
+                    <NumberInput label={t("packingForm.grossKg")} value={draft.gross} onChange={(x) => update({ gross: x })} scale={4} min="0" placeholder={trimZeros(c.gross_weight_kg)} disabled={readOnly} suffix="kg" optional error={checks.some((x) => x.code === "gross_total_below_net") ? t("packingForm.list.gross_total_below_net") : undefined} />
                     <NumberInput label={t("packingForm.m3")} value={draft.volume} onChange={(x) => update({ volume: x })} scale={4} min="0" placeholder={trimZeros(c.volume_m3)} disabled={readOnly} suffix="m³" optional />
                   </div>
                   {overridden && (
@@ -502,7 +522,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                           <span className={cn("mt-1.5 size-1.5 shrink-0 rounded-full", x.blocking ? "bg-block" : "bg-warn")} aria-hidden="true" />
                           <span>
                             <span className="sr-only">{x.blocking ? t("packingForm.blocking") : t("packingForm.warning")}: </span>
-                            {x.message ?? x.code}
+                            {x.code === "gross_total_below_net" ? t("packingForm.list.gross_total_below_net") : x.message ?? x.code}
                           </span>
                         </li>
                       ))}

@@ -81,6 +81,7 @@
     "assignee": "Assignee",
     "due": "Due",
     "remind": "Remind me",
+    "lateReminder": "This reminder is after the deadline. Keep it for a follow-up or choose an earlier time.",
     "remindDone": "Done tasks don't send reminders.",
     "detail": "Details",
     "detailPlaceholder": "What needs doing, links, who to ask",
@@ -169,7 +170,7 @@
     },
     "done": {
       "title": "No finished tasks yet",
-      "body": "Tasks you complete move here."
+      "body": "Finished tasks in the selected scope appear here."
     }
   },
   "drawer": {
@@ -188,6 +189,7 @@
     "comments": "Comments",
     "history": "History",
     "created": "Created {when}",
+    "confirmIncomplete": "Unfinished checklist items: {count}. Complete anyway and leave those items unchecked?",
     "completedAt": "completed {when}",
     "overdue": "Overdue",
     "close": "Close",

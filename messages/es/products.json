@@ -208,6 +208,7 @@
     "category": "Categoría",
     "unit": "Unidad base",
     "hs": "Código HS",
+    "manualHs": "Introducir código SA manualmente",
     "hsHint": "El código OMA de 6 dígitos o un código nacional; solo se guardan los dígitos.",
     "hsCountry": "País del código HS",
     "origin": "Origen",

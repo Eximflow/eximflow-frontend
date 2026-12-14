@@ -110,12 +110,7 @@ test("ac1 sales logs an enquiry and builds a quotation from a cost sheet", async
   expect(Number(quotation.margin_pct)).toBeCloseTo(20, 0);
 });
 
-// BUG (app, QUO-02 send dialog, components/sales/quotations/send-dialog.tsx + lib/api/quotations/http.ts): the dialog never
-// sends `confirm_first_contact`, and the backend refuses the first message to a contact with no SENT outbox item
-// (409 first_contact; contacts_already_sent_to counts only sent items, the demo seed has none and the gate runs no
-// dispatcher). #319 must make the dialog send confirm_first_contact. Until then the quotation is marked sent, the message
-// POST answers 409, so no "Sending QT-... to" toast and no approval exist. Gate run 48437003466, ac2 failure.
-test.fixme("ac2 sending records the sender's own approval and the quotation is sent", async ({ page }) => {
+test("ac2 sending records the sender's own approval and the quotation is sent", async ({ page }) => {
   const q = await draftQuotation({ price: "2.50", cost: "2.00" });
   await signIn(page, { workspace: WS, person: "sales" });
   await page.goto(`/sales/quotations/${q.id}`);
@@ -124,11 +119,19 @@ test.fixme("ac2 sending records the sender's own approval and the quotation is s
   const send = page.getByRole("dialog", { name: new RegExp(`Send quotation ${q.ref}`) });
   await expect(send).toBeVisible();
   await send.getByRole("button", { name: "Approve & send" }).click();
+  const confirm = page.getByRole("dialog", { name: "First message to this contact" });
+  const queued = page.waitForResponse((r) => r.url().endsWith("/messages") && r.request().method() === "POST" && r.ok());
+  await confirm.getByRole("button", { name: "Send anyway" }).click();
   await expectToast(page, new RegExp(`Sending ${q.ref} to`));
   await expect(page.getByText("Sent", { exact: true }).first()).toBeVisible();
 
   const sent = await sales().get("/orders/quotations/{quotation_id}", { path: { quotation_id: q.id } });
   expect(sent.status).toBe("sent");
+  expect(sent.document?.status).toBe("issued");
+  expect(sent.document?.doc_number).toBe(q.ref);
+  const message = await (await queued).json();
+  expect(message.attachments).toMatchObject([{ document_id: sent.document?.document_id }]);
+  expect(message.contacts.length).toBeGreaterThan(0);
   // Nothing waits for the owner: the send is the approval, decided by the person who sent it.
   const me = await sales().get("/me");
   const approvals = await owner().get("/approvals", { query: { status: "all", limit: 200 } });
@@ -138,6 +141,7 @@ test.fixme("ac2 sending records the sender's own approval and the quotation is s
   expect(mine[0].status).toBe("approved");
   expect(mine[0].decided_by).toBe(me.user_id);
   expect(mine[0].outbox_item_id).toBeTruthy();
+  expect(mine[0].outbox_item_id).toBe(message.outbox_item_id);
   const pending = await owner().get("/approvals", { query: { status: "pending", limit: 200 } });
   expect(pending.items.some((a) => a.subject_id === q.id)).toBe(false);
 });
@@ -252,6 +256,13 @@ test("ac5 converting with a buyer PO creates the order and the proforma download
   expect(proforma?.document_id).toBeTruthy();
   const download = await sales().raw("GET", "/documents/{document_id}/download", { path: { document_id: proforma?.document_id } });
   expect(download.status).toBe(200);
+  await page.goto(`/sales/orders/${order.id}/proforma/preview`);
+  const saved = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download PDF" }).click();
+  const file = test.info().outputPath("proforma.pdf");
+  await (await saved).saveAs(file);
+  const { readFile } = await import("node:fs/promises");
+  expect((await readFile(file)).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
 test("ac6 a 30% advance shows on the order and through the API", async ({ page }) => {
@@ -297,10 +308,28 @@ test("ac2 (API) the backend records a send as an approval decided by the sender,
   expect((await sales().get("/orders/quotations/{quotation_id}", { path: { quotation_id: q.id } })).status).toBe("sent");
 });
 
-// Backend #271 (the over-limit customer in the demo seed) is not merged, so there is no customer to put on credit hold.
-test.fixme("ac6 confirming an order for the over-limit customer shows the credit-hold message", async ({ page }) => {
-  // Blocked by kushalninjatech/eximflow-backend#271. When it merges: sign in as sales, open the draft order of the
-  // seeded over-limit customer, "Confirm order", and expect the credit-hold message in the dialog; assert through
-  // api() that the order is still not confirmed and `credit_hold` is set.
+test("ac6 confirming an order for the over-limit customer shows the credit-hold message", async ({ page }) => {
+  const { party, product } = await seeded();
+  const draft = await sales().post("/orders/sales-orders", {
+    body: {
+      customer_id: party.id, currency: "USD", incoterm: "FOB", incoterm_place: "Nhava Sheva",
+      payment_method: "advance", trade_direction: "export", trade_flow: "direct", insurance_cover_pct: "110",
+      customer_po_number: uniq("PO"),
+      lines: [{ product_id: product.id, description: "Combed cotton yarn", quantity: "5000", unit: "KGM", unit_price: "2.45", discount_pct: "0", packing: "25 kg bales" }],
+    },
+  });
   await signIn(page, { workspace: WS, person: "sales" });
+  await page.goto(`/sales/orders/${draft.id}`);
+  await headerAction(page, "Issue proforma");
+  await expect(page.getByRole("button", { name: "Confirm order", exact: true }).first()).toBeVisible();
+  await headerAction(page, "Confirm order");
+  const dialog = page.getByRole("dialog", { name: `Confirm ${draft.ref}` });
+  const response = page.waitForResponse((r) => r.url().endsWith(`/${draft.id}/transitions`) && r.request().method() === "POST");
+  await dialog.getByRole("button", { name: "Confirm order" }).click();
+  const result = await response;
+  expect(result.status()).toBe(202);
+  expect(await result.json()).toMatchObject({ status: "pi_issued", credit_hold: { status: "pending" } });
+  await expect(dialog.getByText("Held for credit approval")).toBeVisible();
+  const saved = await sales().get("/orders/sales-orders/{sales_order_id}", { path: { sales_order_id: draft.id } });
+  expect(saved.status).toBe("pi_issued");
 });

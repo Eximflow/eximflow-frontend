@@ -817,6 +817,9 @@
       "capPer": "per {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} stays on your country pack's rate, and the sheet keeps it when you save."
+    },
+    "draft": {
+      "pickLine": "Pick the quotation line"
     }
   },
   "marginDialog": {
@@ -1251,11 +1254,12 @@
     "stale": "Someone changed this enquiry. Reload it and try again.",
     "reload": "Reload",
     "confirmTitle": "Check the lead's details",
-    "confirmBody": "Nothing is copied into the new party for you except the company name as a starting point. Check each detail below yourself and type the ones you trust.",
+    "confirmBody": "The new party starts with the lead's company name and country, and the lead's email and phone are saved as its first contact. Check each detail below yourself before you continue.",
     "confirmCheck": "I have checked these details myself",
     "confirmOpen": "Open the new party form",
     "confirmCancel": "Cancel",
-    "linkedPlain": "Buyer set"
+    "linkedPlain": "Buyer set",
+    "linkedNotSet": "{name} was added but not set as the buyer because someone changed this enquiry. Use Set buyer to pick it."
   },
   "rep": {
     "label": "Sales representative",

@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, one {# list} other {# lists}}",
     "noMatches": "No matches",
+    "partial": "Incomplete screening",
+    "unchecked": "Lists not checked in this screening · {lists}",
     "noMatchesLong": "No potential matches on any list.",
     "pendingOf": "{pending} of {count} need a decision",
     "allDecided": "{count, plural, one {# decided} other {All # decided}}",

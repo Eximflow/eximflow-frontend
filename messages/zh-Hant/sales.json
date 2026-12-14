@@ -817,6 +817,9 @@
       "capPer": "每 {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} 繼續沿用你的國家規則包比率，儲存成本表時會保留。"
+    },
+    "draft": {
+      "pickLine": "選擇報價項目"
     }
   },
   "marginDialog": {
@@ -1251,11 +1254,12 @@
     "stale": "有人更改了此查詢。請重新載入後再試。",
     "reload": "重新載入",
     "confirmTitle": "請核對潛在客戶的資料",
-    "confirmBody": "除公司名稱作為起點外，不會為你複製任何資料至新的客戶及夥伴。請自行核對以下每項資料，並只輸入你信任的資料。",
+    "confirmBody": "新的客戶及夥伴將以線索的公司名稱和國家開頭，線索的電子郵件和電話會儲存為其第一個聯絡人。繼續之前，請自行核對下方每項資料。",
     "confirmCheck": "我已自行核對這些資料",
     "confirmOpen": "開啟新增客戶及夥伴表格",
     "confirmCancel": "取消",
-    "linkedPlain": "已設定買家"
+    "linkedPlain": "已設定買家",
+    "linkedNotSet": "已新增 {name}，但由於有人更改了此查詢，未將其設為買家。請使用「設定買家」來選擇。"
   },
   "rep": {
     "label": "銷售代表",

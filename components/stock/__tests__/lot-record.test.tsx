@@ -58,6 +58,28 @@ afterEach(() => {
 });
 
 describe("STK-02 lot record", () => {
+  it("scopes files to each lot of the same product", async () => {
+    search = "tab=files";
+    stubHttp(detail);
+    for (const id of [detail.id, "0b6f2f0a-0000-4000-8000-000000000077"]) {
+      vi.mocked(fetch).mockClear();
+      vi.mocked(fetch).mockImplementation(async (input) => {
+        const url = String(input);
+        return url.includes("/lots/") ? json({ ...detail, id }) : json({ items: [], next_cursor: null });
+      });
+      const view = renderWithProviders(<LotScreen id={id} />);
+      await waitFor(() => {
+        const requests = vi.mocked(fetch).mock.calls.map(([u]) => new URL(String(u), "http://localhost")).filter((u) => u.pathname.endsWith("/files"));
+        expect(requests.length).toBeGreaterThan(0);
+        for (const request of requests) {
+          expect(request.searchParams.get("subject_type")).toBe("lot");
+          expect(request.searchParams.get("subject_id")).toBe(id);
+        }
+      });
+      view.unmount();
+    }
+  });
+
   it("ac3_lot_record_fields", async () => {
     stubHttp({ ...detail, status: "on_hold", status_label: "On hold", hold_reason: "Failed QC", available_qty: "0.0000" });
     renderWithProviders(<LotScreen id={detail.id} />);
@@ -106,4 +128,28 @@ describe("STK-02 lot record", () => {
     expect(screen.getByText("92.50")).toBeTruthy();
     expect(screen.queryByText("Hidden for your role")).toBeNull();
   });
+
+  it("scopes history to each lot of the same product", async () => {
+    search = "tab=history";
+    stubHttp(detail);
+    for (const id of [detail.id, "0b6f2f0a-0000-4000-8000-000000000077"]) {
+      vi.mocked(fetch).mockClear();
+      vi.mocked(fetch).mockImplementation(async (input) => {
+        const url = String(input);
+        if (url.includes("/members")) return json([]);
+        return url.includes("/lots/") ? json({ ...detail, id }) : json({ items: [], next_cursor: null });
+      });
+      const view = renderWithProviders(<LotScreen id={id} />);
+      await waitFor(() => {
+        const requests = vi.mocked(fetch).mock.calls.map(([u]) => new URL(String(u), "http://localhost")).filter((u) => u.pathname.endsWith("/audit"));
+        expect(requests.length).toBeGreaterThan(0);
+        for (const request of requests) {
+          expect(request.searchParams.get("subject_type")).toBe("lot");
+          expect(request.searchParams.get("subject_id")).toBe(id);
+        }
+      });
+      view.unmount();
+    }
+  });
+
 });

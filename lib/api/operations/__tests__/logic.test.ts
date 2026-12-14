@@ -160,6 +160,11 @@ describe("my tasks", () => {
     expect(taskQuery("overdue", "2026-12-02T00:00:00Z")).toEqual({ open: true, due_before: "2026-12-02T00:00:00Z" });
     const mine = task({ assignee_user_id: me });
     expect(matchesTaskQuery(mine, taskQuery("mine"), me)).toBe(true);
+    for (const assignee_user_id of [null, "another-person", me]) {
+      const closed = { ...mine, status: "done" as const, assignee_user_id };
+      expect(matchesTaskQuery(closed, taskQuery("done"), me)).toBe(true);
+      expect(matchesTaskQuery(closed, taskQuery("done", undefined, "mine"), me)).toBe(assignee_user_id === me);
+    }
     expect(matchesTaskQuery({ ...mine, status: "done" }, taskQuery("mine"), me)).toBe(false);
     expect(matchesTaskQuery({ ...mine, assignee_user_id: null }, taskQuery("unassigned"), me)).toBe(true);
     expect(matchesTaskQuery({ ...mine, archived_at: iso(0) }, {}, me)).toBe(false);

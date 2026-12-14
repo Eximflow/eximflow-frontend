@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Đối tác",
       "products": "Sản phẩm",
-      "contacts": "Liên hệ"
+      "contacts": "Liên hệ",
+      "open_shipments": "lô hàng đang mở"
     },
     "kindHelp": {
       "parties": "Người mua, nhà cung cấp, công ty giao nhận và ngân hàng.",
       "products": "SKU kèm mã HS, đơn vị và xuất xứ.",
-      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại."
+      "contacts": "Người liên hệ tại các đối tác của bạn, kèm email và điện thoại.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Bắt đầu nhập",
     "planned": "Sắp có: {list}.",
@@ -492,6 +494,18 @@
         "next_value": "Số tiếp theo"
       },
       "alreadyHaveShort": "Đã có trong EximFlow"
+    },
+    "templates": {
+      "title": "Tài liệu của bạn giống các mẫu này",
+      "reading": "Gợi ý sẽ hiện khi đọc xong.",
+      "files": "{count, plural, one {# tệp giống thế này} other {# tệp giống thế này}}",
+      "make": "Tạo mẫu từ tệp này",
+      "makeNamed": "Tạo mẫu từ tệp này: {type}, {name}",
+      "askAdmin": "Hãy nhờ quản trị viên tạo mẫu từ tài liệu của bạn.",
+      "manual": "Tạo mẫu từ một tệp mẫu ở trang mẫu.",
+      "notKept": "Tệp này không được lưu giữ. Thay vào đó, hãy tải một tệp mẫu lên ở trang mẫu.",
+      "error": "Không thể tải các gợi ý.",
+      "retry": "Thử lại"
     }
   }
 }

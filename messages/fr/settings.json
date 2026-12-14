@@ -71,6 +71,10 @@
       "label": "Utilisateurs",
       "description": "Inviter des personnes, changer les rôles et plafonds de validation, désactiver"
     },
+    "outside-people": {
+      "label": "Personnes extérieures",
+      "description": "Courtiers, transitaires, acheteurs et fournisseurs ayant accès au portail, et leurs envois à vérifier"
+    },
     "roles": {
       "label": "Rôles et autorisations",
       "description": "Ce que chaque rôle peut voir et faire"
@@ -119,6 +123,22 @@
       "label": "Webhooks",
       "description": "Envoyez des événements à vos propres systèmes : abonnements, secret de signature, livraisons"
     },
+    "lead-sources": {
+      "label": "Sources de leads",
+      "description": "Formulaires web et autres canaux qui amènent de nouveaux leads, avec clés et rotation"
+    },
+    "external-systems": {
+      "label": "Systèmes externes",
+      "description": "Outils d’IA externes que vous autorisez à lire ou à rédiger dans votre espace : accès et activité"
+    },
+    "insurance": {
+      "label": "Polices d’assurance",
+      "description": "Polices cargaison et autres : couverture, échéance et sinistres"
+    },
+    "bank-facilities": {
+      "label": "Lignes bancaires",
+      "description": "Lignes de crédit et plafonds auprès de vos banques, et la part utilisée"
+    },
     "data": {
       "label": "Import et export",
       "description": "Importer des données depuis Excel ; imports et exports passés"
@@ -138,6 +158,10 @@
     "purchasing": {
       "label": "Achats",
       "description": "Tolérances de rapprochement, sur-réception et alertes d'expiration"
+    },
+    "playbooks": {
+      "label": "Procédures types",
+      "description": "Modèles de tâches qui ajoutent les mêmes étapes à chaque expédition concernée"
     },
     "holidays": {
       "label": "Jours ouvrés et jours fériés",
@@ -443,6 +467,86 @@
     },
     "errors": {
       "bankParty": "Choisissez un tiers ayant le rôle Banque."
+    },
+    "refund": {
+      "action": "Définir le statut de remboursement",
+      "actionFor": "Définir le statut de remboursement de {name}",
+      "title": "Statut de remboursement de {name}",
+      "status": "Statut",
+      "option": {
+        "none": "Non configuré",
+        "registered": "Enregistré",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "chip": {
+        "none": "Non configuré pour {label}",
+        "registered": "Enregistré, non vérifié",
+        "validated": "Validé",
+        "not_validated": "Non validé"
+      },
+      "checkedOn": "Vérifié le",
+      "note": "Note",
+      "noteHint": "500 caractères maximum.",
+      "whereToCheck": "Où vérifier :",
+      "sources": "Sources",
+      "unverified": "Pas encore confirmé par un expert",
+      "save": "Enregistrer le statut",
+      "saved": "Statut de remboursement de {name} enregistré",
+      "changed": "Ce compte a changé. Rechargez et réessayez.",
+      "recheck": "Les coordonnées de {name} ont changé. Vérifiez à nouveau son statut de remboursement."
+    },
+    "tariffs": {
+      "open": "Frais bancaires convenus",
+      "openFor": "Frais bancaires convenus pour {name}",
+      "title": "{label} : frais bancaires convenus",
+      "intro": "Ce que la banque a convenu de prélever sur un virement reçu sur ce compte. « Argent à risque » y compare les frais de chaque encaissement.",
+      "empty": "Aucun frais convenu pour l'instant. Ajoutez le tarif du barème de votre banque pour que les frais excessifs apparaissent dans « Argent à risque ».",
+      "readOnly": "La finance et le propriétaire modifient les frais convenus. Vous pouvez les consulter ici.",
+      "archivedAccount": "Ce compte bancaire est archivé : ses tarifs ne peuvent plus être modifiés.",
+      "add": "Ajouter un tarif",
+      "archive": "Archiver",
+      "archiveFor": "Archiver le tarif en {currency} du {date}",
+      "archiveTitle": "Archiver ce tarif ?",
+      "archiveBody": "« Argent à risque » utilisera le précédent.",
+      "archiveConfirm": "Archiver le tarif",
+      "archived": "Tarif archivé",
+      "added": "Tarif ajouté",
+      "from": "À partir du {date}",
+      "inEffect": "En vigueur",
+      "starts": "Commence le {date}",
+      "terms": {
+        "flat": "{amount} forfaitaires",
+        "percent": "{percent} % de la somme virée",
+        "join": "{first} + {second}",
+        "min": "au moins {amount}",
+        "max": "au plus {amount}",
+        "tax": "plus {percent} % de taxe",
+        "none": "Aucun frais"
+      },
+      "form": {
+        "title": "Ajouter un tarif",
+        "currency": "Devise",
+        "flat": "Montant forfaitaire",
+        "percent": "Pourcentage de la somme virée",
+        "min": "Minimum",
+        "max": "Maximum",
+        "tax": "Pourcentage de taxe",
+        "from": "En vigueur à partir du",
+        "notes": "Notes",
+        "example": "Pour un virement de {amount}, la banque peut retenir {fee}."
+      },
+      "issue": {
+        "required": "Ce champ est obligatoire.",
+        "number": "Saisissez un nombre.",
+        "negative": "Saisissez 0 ou plus.",
+        "decimals": "4 décimales au maximum.",
+        "percent_range": "Saisissez un pourcentage de 0 à 100.",
+        "tax_decimals": "2 décimales au maximum.",
+        "min_above_max": "Le minimum ne peut pas dépasser le maximum.",
+        "start_after": "Commencez après le {date}, date du dernier tarif en {currency}.",
+        "notes_long": "500 caractères au maximum."
+      }
     }
   },
   "roleNames": {
@@ -569,6 +673,7 @@
     "emailsHint": "Séparez-les par des virgules, des espaces ou des retours à la ligne.",
     "roleLabel": "Rôle",
     "parse": {
+      "duplicates": "Doublons ignorés ({count}): {list}",
       "valid": "{count, plural, one {# nouvelle adresse sera invitée} other {# nouvelles adresses seront invitées}}",
       "invalid": "Pas des adresses e-mail : {list}",
       "members": "Déjà membres : {list}",

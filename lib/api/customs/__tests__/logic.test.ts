@@ -22,6 +22,7 @@ import {
   lockedFields,
   matchesDeclarationFilter,
   packFormFields,
+  prefillFromInvoice,
   registerTotals,
   statusForValues,
   updateBody,
@@ -332,6 +333,7 @@ describe("declaration form fields (PackForm)", () => {
   it("uses the pack's labels for India and the generic ones for the US", async () => {
     const { declarationFieldSpecs } = await import("../logic");
     const sbFields = declarationFieldSpecs(declarationTypes("IN").find((t) => t.code === "SHIPPING_BILL")!, { labels, locked: ["number"] });
+    expect(sbFields.find((field) => field.name === "value")?.required).toBe(true);
     expect(sbFields.slice(0, 4).map((f) => [f.name, f.label])).toEqual([
       ["number", "Shipping bill number"],
       ["declaration_date", "Date"],
@@ -353,4 +355,11 @@ describe("declaration form fields (PackForm)", () => {
     expect(next.data).toEqual({ sb_type: null, igst_status: "igst_paid" });
     expect(next.customs_office).toBe("INNSA1");
   });
+});
+
+it("does not treat a CIF invoice including freight and insurance as FOB", () => {
+  const invoice = { currency: "USD", value: "30200", lines: [] };
+  const type = { code: "shipping_bill", country: "IN", value_basis: "FOB" };
+  expect(prefillFromInvoice(type, invoice)).toMatchObject({ currency: "USD", value: "" });
+  expect(prefillFromInvoice({ ...type, value_basis: "CIF" }, invoice).value).toBe("30200");
 });

@@ -61,6 +61,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
 
   const replacing = replaces.data ?? null;
   const effectiveType = replacing ? replacing.document_type_code : type;
+  const supportsManualFields = (code: string) => !!types.data?.find((item) => item.code === code)?.expected_fields.length;
   // #151 cloud drives
   const drives = useDrives({ enabled: open });
   const importDrive = useImportFromDrive();
@@ -161,7 +162,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
       const title = docTitle(typeName(doc.document_type_code), doc);
       toast(replacing ? t("upload.doneVersion", { title, version: doc.version }) : t("upload.done", { title }), {
         tone: "ok",
-        description: reading.enabled ? t("upload.reading") : t("upload.typeFields"),
+        description: reading.enabled ? t("upload.reading") : supportsManualFields(doc.document_type_code) ? t("upload.typeFields") : t("upload.noManualFields"),
         action: { label: reading.enabled ? t("upload.openReview") : t("upload.open"), onClick: () => router.push(reading.enabled ? reviewHref(doc.id) : `/documents/${doc.id}`) },
       });
       if (another && !replacing) reset();
@@ -317,7 +318,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
 
         <p className={cn("m-0 flex items-start gap-2 rounded-control px-3 py-2 text-[12.5px] leading-[18px]", reading.enabled ? "bg-ai-tint text-ink-2" : "bg-subtle text-ink-3")}>
           {reading.enabled && <AiMark size={14} className="mt-0.5 shrink-0" />}
-          {reading.enabled ? t("upload.aiNote") : t("upload.manualNote")}
+          {reading.enabled ? t("upload.aiNote") : supportsManualFields(effectiveType) ? t("upload.manualNote") : t("upload.noManualFields")}
         </p>
 
         {serverError && (

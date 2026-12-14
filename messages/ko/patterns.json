@@ -201,6 +201,7 @@
     "noMatchesBody": "필터를 바꾸거나 지워서 더 많은 결과를 확인하세요.",
     "noAccessTitle": "이 항목에 접근 권한이 없습니다",
     "noAccessGeneric": "현재 역할에는 이 권한이 없습니다.",
+    "noAccessCosts": "현재 역할로는 원가와 마진을 볼 수 없습니다.",
     "noAccessNamed": "현재 역할로는 {what}을(를) {verb} 수 없습니다.",
     "verbSee": "볼",
     "verbApprove": "승인할",
@@ -621,10 +622,12 @@
     "nothing": "{country} 팩이 여기에서 요구하는 항목은 없습니다."
   },
   "import": {
+    "singular": {"parties": "거래처", "products": "제품", "contacts": "연락처"},
     "kinds": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     },
     "unavailable": {
       "title": "이 가져오기는 아직 여기서 열 수 없습니다",
@@ -675,7 +678,7 @@
     "fixBody": "여기에서 셀을 바로 수정하세요. 수정할 때마다 각 행을 다시 검사합니다. 수정하지 않은 행은 건너뜁니다.",
     "validCount": "{count}건 준비됨",
     "invalidCount": "{count}건 문제 있음",
-    "duplicateCount": "{count}건은 EximFlow에 이미 있음",
+    "duplicateCount": "중복 행 ({count})",
     "confirmTitle": "{noun} 생성",
     "skippedTitle": "{count, plural, other {행 #개를 건너뜁니다}}",
     "invalidSkipped": "{count, plural, other {문제가 있는 행 #개}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     }
   },
   "doc": {

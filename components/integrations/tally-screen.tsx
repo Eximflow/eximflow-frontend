@@ -149,6 +149,7 @@ function SyncLog({ canRetry }: { canRetry: boolean }) {
   return (
     <Panel as="section" aria-labelledby="tally-log-h" className="min-w-0 overflow-hidden">
       <PanelHead
+        className="[&>div]:max-w-full"
         title={<span id="tally-log-h">{t("tally.log.title")}</span>}
         meta={t("tally.log.meta")}
         actions={

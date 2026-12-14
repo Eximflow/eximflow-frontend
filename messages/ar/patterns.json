@@ -201,6 +201,7 @@
     "noMatchesBody": "غيّر عوامل التصفية أو امسحها لرؤية المزيد.",
     "noAccessTitle": "ليست لديك صلاحية الوصول إلى هذا",
     "noAccessGeneric": "دورك لا يشمل هذا.",
+    "noAccessCosts": "دورك لا يتيح رؤية التكاليف والهوامش.",
     "noAccessNamed": "دورك لا يسمح بـ{verb} {what}.",
     "verbSee": "رؤية",
     "verbApprove": "الموافقة على",
@@ -621,10 +622,12 @@
     "nothing": "حزمة {country} لا تطلب شيئًا هنا."
   },
   "import": {
+    "singular": {"parties": "طرف", "products": "منتج", "contacts": "جهة اتصال"},
     "kinds": {
       "parties": "الجهات",
       "products": "المنتجات",
-      "contacts": "جهات الاتصال"
+      "contacts": "جهات الاتصال",
+      "open_shipments": "الشحنات المفتوحة"
     },
     "unavailable": {
       "title": "لا يمكن فتح هذا الاستيراد هنا بعد",
@@ -675,7 +678,7 @@
     "fixBody": "عدّل الخلايا هنا مباشرة؛ يُعاد فحص كل صف أثناء عملك. الصفوف التي لا تصلحها تُتخطى.",
     "validCount": "{count} جاهز",
     "invalidCount": "{count} بها مشكلات",
-    "duplicateCount": "{count} موجود في EximFlow بالفعل",
+    "duplicateCount": "صفوف مكررة ({count})",
     "confirmTitle": "أنشئ {noun}",
     "skippedTitle": "{count, plural, one {سيُتخطى صف واحد} two {سيُتخطى صفّان} few {ستُتخطى # صفوف} many {سيُتخطى # صفًا} other {سيُتخطى # صف}}",
     "invalidSkipped": "{count, plural, one {صف واحد به مشكلات} two {صفّان بهما مشكلات} few {# صفوف بها مشكلات} many {# صفًا به مشكلات} other {# صف به مشكلات}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "الجهات",
       "products": "المنتجات",
-      "contacts": "جهات الاتصال"
+      "contacts": "جهات الاتصال",
+      "open_shipments": "الشحنات المفتوحة"
     }
   },
   "doc": {

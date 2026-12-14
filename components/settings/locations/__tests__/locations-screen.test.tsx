@@ -2,6 +2,7 @@ import "@/components/ui/__tests__/helpers";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { QueryClient } from "@tanstack/react-query";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setApiMode } from "@/lib/api/core/config";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -77,6 +78,7 @@ describe("SET-05 branches and locations (#17)", () => {
 
   it("ac2_create_edit_and_archive_409", async () => {
     const user = userEvent.setup();
+    const invalidate = vi.spyOn(QueryClient.prototype, "invalidateQueries");
     renderScreen();
     await screen.findByText("Ankleshwar plant");
 
@@ -93,6 +95,9 @@ describe("SET-05 branches and locations (#17)", () => {
     const created = locationsTable.all().find((l) => l.code === "BHW-1")!;
     expect(created).toMatchObject({ kind: "warehouse", country: "IN", line1: "Gala 12, Sonale", city: "Bhiwandi", version: 1 });
     expect(created.entity_id).toBeTruthy();
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["stock", "warehouses"] });
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["stock", "location-names"] });
+    invalidate.mockRestore();
 
     await user.click(screen.getByRole("button", { name: "Actions for Hamburg 3PL" }));
     await user.click(await screen.findByRole("menuitem", { name: "Edit" }));

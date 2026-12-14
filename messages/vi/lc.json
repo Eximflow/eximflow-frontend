@@ -209,7 +209,7 @@
     "pushToChecklist": "Thêm vào danh sách kiểm tra lô hàng",
     "none": "LC này không liệt kê chứng từ bắt buộc (46A).",
     "summary": "{count, plural, other {# chứng từ}} yêu cầu{risky, plural, =0 {} other {, # do người mua kiểm soát}}",
-    "pushTo": "Thêm vào danh sách kiểm tra {ref}",
+    "pushTo": "Xem 46A trong danh sách kiểm tra của {ref}",
     "linkFirst": "Liên kết một lô hàng để thêm các mục này vào danh sách kiểm tra chứng từ của lô hàng đó.",
     "allDocuments": "Điều kiện áp dụng cho mọi chứng từ"
   },
@@ -762,6 +762,7 @@
     "title": "Các lần xuất trình theo LC này",
     "new": "Hồ sơ gửi ngân hàng mới",
     "none": "Chưa có chứng từ nào được xuất trình theo LC này.",
+    "acceptFirst": "Chấp nhận L/C này trước khi tạo bộ chứng từ mới để xuất trình cho ngân hàng.",
     "notLodged": "chưa nộp"
   },
   "record": {
@@ -996,7 +997,9 @@
       "notSaved": "Chưa lưu.",
       "changed": "Bảo lãnh này đã thay đổi. Chúng tôi đã làm mới; hãy kiểm tra và thử lại.",
       "expiresSoon": "{days, plural, =0 {Hết hạn hôm nay} other {Hết hạn sau # ngày}}",
-      "pastExpiry": "Bảo lãnh này đã quá ngày hết hạn."
+      "pastExpiry": "Bảo lãnh này đã quá ngày hết hạn.",
+      "edit": "Sửa điều khoản",
+      "editBlocked": "Chỉ bảo lãnh ở trạng thái nháp hoặc đang có hiệu lực mới sửa được."
     },
     "event": {
       "kind": "Sự kiện",
@@ -1029,6 +1032,13 @@
       "reason": "Lý do",
       "note": "Ghi chú",
       "moved": "Bảo lãnh hiện là {status}"
+    },
+    "edit": {
+      "title": "Sửa điều khoản",
+      "description": "Thay đổi bất kỳ điều khoản nào của bản nháp này. Thay đổi có hiệu lực khi bạn lưu.",
+      "descriptionActive": "Số tiền, tiền tệ và ngày phát hành được cố định khi bảo lãnh đang có hiệu lực. Hãy ghi lại việc giảm hoặc gia hạn để thay đổi.",
+      "save": "Lưu thay đổi",
+      "saved": "Đã cập nhật bảo lãnh"
     }
   }
 }

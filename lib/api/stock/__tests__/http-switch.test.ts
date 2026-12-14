@@ -3,9 +3,9 @@ import { setApiMode } from "@/lib/api/core";
 import { setTokenSource } from "@/lib/auth/token";
 import { httpStockApi, stockApi } from "../index";
 import { resetLocationNames } from "../http";
-import { schemaDetail, schemaLocation, schemaLot, schemaRow } from "./schema-fixtures";
+import { schemaDetail, schemaFefo, schemaLocation, schemaLot, schemaRow } from "./schema-fixtures";
 
-const calls: { url: string; method: string }[] = [];
+const calls: { url: string; method: string; headers: Record<string, string>; body: unknown }[] = [];
 let release: () => void;
 const BASE = "http://localhost:3000/api/v1";
 const last = () => new URL(calls[calls.length - 1].url);
@@ -19,9 +19,10 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (url: string, init: RequestInit) => {
-      calls.push({ url, method: init.method ?? "GET" });
+      calls.push({ url, method: init.method ?? "GET", headers: Object.fromEntries(new Headers(init.headers).entries()), body: init.body ? JSON.parse(String(init.body)) : undefined });
+      if (url.includes("/fefo-suggestion")) return json(schemaFefo);
       if (url.includes("/stock?")) return json({ items: [schemaRow], next_cursor: null });
-      if (url.includes("/lots/")) return json(schemaDetail);
+      if (url.includes("/lots/") || url.endsWith("/lots")) return json(schemaDetail);
       if (url.includes("/lots?")) return json({ items: [schemaLot], next_cursor: "c2" });
       if (url.includes("/locations")) return json({ items: [schemaLocation], next_cursor: null });
       return json({});
@@ -75,5 +76,57 @@ describe("stock http adapter", () => {
     expect((await httpStockApi.locationNames()).get(schemaLot.location_id!)).toBe("Plant 1");
     await httpStockApi.locationNames();
     expect(calls.filter((c) => c.url.includes("/locations"))).toHaveLength(1);
+  });
+
+  it("create_lot sends opening stock with an Idempotency-Key and no lot number", async () => {
+    const body = { product_id: "p1", destination: "warehouse", location_id: "w1", location_label: "Bay 3", quantity: "288", reason: "Moved from the old system" } as const;
+    const lot = await httpStockApi.createLot(body, { idempotencyKey: "k-1" });
+    expect(calls[0].method).toBe("POST");
+    expect(last().origin + last().pathname).toBe(`${BASE}/lots`);
+    expect(calls[0].body).toEqual(body);
+    expect(calls[0].headers["idempotency-key"]).toBe("k-1");
+    expect(lot).toEqual(schemaDetail);
+  });
+
+  it("update_lot sends the version as If-Match; holding sends its reason", async () => {
+    await httpStockApi.updateLot("l1", { status: "on_hold", hold_reason: "Recount" }, 4);
+    expect(calls[0].method).toBe("PATCH");
+    expect(last().pathname.endsWith("/lots/l1")).toBe(true);
+    expect(calls[0].headers["if-match"]).toBe('W/"4"');
+    expect(calls[0].body).toEqual({ status: "on_hold", hold_reason: "Recount" });
+  });
+
+  it("allocate_lot reserves to one line with If-Match and never an Idempotency-Key", async () => {
+    await httpStockApi.allocate("l1", { sales_order_line_id: "sol1", quantity: "500", note: "Urgent" }, 7);
+    expect(calls[0].method).toBe("POST");
+    expect(last().pathname.endsWith("/lots/l1/allocations")).toBe(true);
+    expect(calls[0].headers["if-match"]).toBe('W/"7"');
+    expect(calls[0].headers).not.toHaveProperty("idempotency-key");
+    expect(calls[0].body).toEqual({ sales_order_line_id: "sol1", quantity: "500", note: "Urgent" });
+    await httpStockApi.allocate("l1", { shipment_line_id: "shl1", quantity: "5" }, 8);
+    expect(calls[1].body).toEqual({ shipment_line_id: "shl1", quantity: "5" });
+  });
+
+  it("release_lot_allocation sends ?reason= and If-Match", async () => {
+    await httpStockApi.deallocate("l1", "a 1", "Buyer changed the order", 9);
+    expect(calls[0].method).toBe("DELETE");
+    expect(last().pathname.endsWith("/lots/l1/allocations/a%201")).toBe(true);
+    expect(last().searchParams.get("reason")).toBe("Buyer changed the order");
+    expect(calls[0].headers["if-match"]).toBe('W/"9"');
+    await httpStockApi.deallocate("l1", "a2", null, 10);
+    expect(last().searchParams.has("reason")).toBe(false);
+  });
+
+  it("suggest_fefo_lots passes the product, quantity and place", async () => {
+    const r = await httpStockApi.suggestFefo({ product_id: "p1", quantity: "5000", location_id: "w1" });
+    expect(last().pathname.endsWith("/stock/fefo-suggestion")).toBe(true);
+    const q = last().searchParams;
+    expect([q.get("product_id"), q.get("quantity"), q.get("location_id")]).toEqual(["p1", "5000", "w1"]);
+    expect(r).toEqual(schemaFefo);
+  });
+
+  it("saving CoA results sends nothing: they live on inspections", async () => {
+    expect(await httpStockApi.saveLotCoa("l1", { results: [] })).toEqual({ lot_id: "l1", results: [], coa_document_id: null });
+    expect(calls).toHaveLength(0);
   });
 });

@@ -26,12 +26,6 @@
     "posted": "Gebucht",
     "reversed": "Storniert"
   },
-  "qc": {
-    "pending": "Wartet auf QK",
-    "passed": "Freigegeben",
-    "failed": "QK nicht bestanden",
-    "on_hold": "Gesperrt"
-  },
   "expiry": {
     "none": "Kein Ablauf",
     "ok": "Läuft ab {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Alle Ergebnisse innerhalb der Spezifikation",
     "verdictFail": "Einige Ergebnisse liegen außerhalb der Spezifikation",
     "verdictIncomplete": "Ergebnisse fehlen"
-  },
-  "inspection": {
-    "passed": "Bestanden",
-    "failed": "Nicht bestanden",
-    "conditional": "Bedingt"
   },
   "guards": {
     "archived": "Diese Bestellung ist archiviert. Stellen Sie sie wieder her, um sie zu ändern.",
@@ -119,23 +108,31 @@
     "received_on_future": "Das Eingangsdatum darf nicht in der Zukunft liegen.",
     "warehouse_unknown": "Wählen Sie ein Lager.",
     "receipt_reversed": "Dieser Wareneingang wurde storniert.",
-    "lot_no_required": "Geben Sie die Losnummer ein.",
-    "lot_no_taken": "Diese Losnummer ist für das Produkt bereits vergeben.",
     "quantity_positive": "Geben Sie eine Menge über null ein.",
-    "lot_not_released": "Dieses Los ist noch nicht zur Verwendung freigegeben.",
     "lot_expired": "Dieses Los ist über seinem Ablaufdatum.",
-    "insufficient_stock": "In diesem Los ist nur {free} frei.",
+    "insufficient_stock": "In diesem Los ist nur {available} {unit} frei.",
     "lot_allocated": "Aus diesem Los sind {reserved} reserviert. Heben Sie zuerst die Reservierungen auf.",
     "subject_unknown": "Wählen Sie einen offenen Verkaufsauftrag oder eine Sendung.",
-    "agency_required": "Nennen Sie die Prüfgesellschaft.",
     "date_future": "Das Datum darf nicht in der Zukunft liegen.",
-    "lots_required": "Wählen Sie mindestens ein Los.",
     "has_dependents": "Andere Datensätze verwenden diesen noch.",
     "supplier_not_invited": "Dieser Lieferant wurde nicht zur Angebotsabgabe aufgefordert.",
     "exceeds_purchase_order": "Das ist mehr, als noch zu zahlen ist ({left}).",
     "payee_not_supplier": "Der Zahlungsempfänger muss der Lieferant dieser Bestellung sein.",
     "outgoing_payment_locked": "Eine erfasste Zahlung nimmt nur Notizen und Referenzen an. Stornieren Sie sie und erfassen Sie sie erneut.",
-    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden."
+    "lot_on_hold": "Dieses Los ist gesperrt und kann nicht reserviert werden.",
+    "over_allocation": "Die Position braucht {needed} {unit}, und {allocated} {unit} sind bereits reserviert.",
+    "hold_reason": "Geben Sie an, warum das Los gesperrt ist.",
+    "order_not_open": "Bestand kann nur für offene Aufträge reserviert werden, nicht für versandte, abgeschlossene oder stornierte.",
+    "product_mismatch": "Dieses Los gehört zu einem anderen Produkt als die Position.",
+    "concession_reason_required": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund.",
+    "inspection_no_results": "Tragen Sie die Ergebnisse ein, bevor Sie die Prüfung abschließen.",
+    "results_need_review": "Einige aus einem Dokument übernommene Ergebnisse muss noch eine Person prüfen, bevor die Prüfung abgeschlossen werden kann.",
+    "inspection_closed": "Diese Prüfung ist abgeschlossen oder storniert und kann nicht mehr geändert werden.",
+    "spec_none_on_date": "Für das Prüfdatum gilt keine Spezifikation dieses Produkts.",
+    "spec_choose": "An diesem Datum gelten mehrere Güteklassen. Wählen Sie die Spezifikation.",
+    "parameter_unknown": "Ein Ergebnis gehört zu einem Parameter, der nicht in dieser Spezifikationsversion steht. Öffnen Sie das Formular erneut und versuchen Sie es noch einmal.",
+    "inspection_spec_change": "Die Spezifikation kann nur geändert werden, solange noch keine Ergebnisse eingetragen sind.",
+    "quantity_unit": "Geben Sie die Menge mit ihrer Einheit an."
   },
   "common": {
     "cancel": "Abbrechen",
@@ -409,7 +406,8 @@
     "reverseHint": "Die zugehörigen Lose verlassen den Bestand. Nicht möglich, sobald eines davon reserviert oder verbraucht ist.",
     "reason": "Grund",
     "reverseConfirm": "Wareneingang stornieren",
-    "reversed": "{ref} storniert"
+    "reversed": "{ref} storniert",
+    "reversedBy": "Storniert am {date} · {reason}"
   },
   "grn": {
     "title": "Ware annehmen",
@@ -427,7 +425,6 @@
     "accepted": "Angenommen",
     "rejected": "Abgelehnt",
     "rejectionReason": "Grund der Ablehnung",
-    "lotNo": "Losnummer",
     "lotAuto": "Automatisch",
     "batchNo": "Chargennummer",
     "mfg": "Hergestellt am",
@@ -436,7 +433,11 @@
     "nothingIncluded": "Markieren Sie mindestens eine Position zum Einbuchen.",
     "post": "{count, plural, one {Wareneingang buchen (# Position)} other {Wareneingang buchen (# Positionen)}}",
     "posted": "{ref} gebucht",
-    "postedHint": "Die Lose warten auf die QK."
+    "postedHint": "Die Lose warten auf die QK.",
+    "bin": "Lagerplatz oder Bereich",
+    "lotAssigned": "Losnummern werden beim Buchen vergeben.",
+    "intro": "Angenommene Mengen werden zu Losen im Bestand; abgelehnte gelangen nie in den Bestand.",
+    "postedLots": "{count, plural, one {# Los ist im Bestand.} other {# Lose sind im Bestand.}}"
   },
   "grnList": {
     "title": "Wareneingänge",
@@ -448,7 +449,9 @@
     "lots": "Lose",
     "status": "Status",
     "emptyTitle": "Noch keine Ware angenommen",
-    "emptyBody": "Nehmen Sie Ware zu einer ausgegebenen Bestellung an; angenommene Mengen werden zu Losen."
+    "emptyBody": "Nehmen Sie Ware zu einer ausgegebenen Bestellung an; angenommene Mengen werden zu Losen.",
+    "place": "Ort",
+    "searchRef": "Nach Wareneingangsnummer oder Lieferreferenz suchen"
   },
   "stock": {
     "title": "Bestand",
@@ -477,7 +480,6 @@
     "warehouse": "Lager",
     "mfg": "Hergestellt",
     "expiry": "Ablauf",
-    "qc": "QK",
     "receipt": "Wareneingang",
     "openLot": "Los öffnen",
     "showLots": "Lose anzeigen",
@@ -525,7 +527,10 @@
     "files": "Dateien",
     "receipt": "Wareneingang",
     "unitCost": "Stückkosten",
-    "received": "Eingegangen"
+    "received": "Eingegangen",
+    "holdReason": "Grund der Sperre",
+    "holdReasonRequired": "Geben Sie an, warum das Los gesperrt ist.",
+    "releaseReason": "Grund"
   },
   "allocate": {
     "title": "Bestand reservieren",
@@ -542,7 +547,12 @@
     "reserve": "Reservieren",
     "reserveFrom": "Aus {lot} reservieren",
     "confirm": "{count, plural, =0 {Reservieren} one {Aus # Los reservieren} other {Aus # Losen reservieren}}",
-    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}"
+    "done": "{count, plural, one {Aus # Los reserviert} other {Aus # Losen reserviert}} für {ref}",
+    "line": "Position",
+    "pickLine": "Position wählen",
+    "noLine": "Keine Position dieses Auftrags oder dieser Sendung gehört zu diesem Produkt.",
+    "noOrders": "Keine offenen Aufträge.",
+    "noShipments": "Keine laufenden Sendungen."
   },
   "opening": {
     "title": "Anfangsbestand hinzufügen",
@@ -551,23 +561,63 @@
     "warehouseRequired": "Wählen Sie das Lager",
     "quantity": "Menge ({unit})",
     "confirm": "Los hinzufügen",
-    "done": "Los {lot} hinzugefügt"
+    "done": "Los {lot} hinzugefügt",
+    "reason": "Grund",
+    "reasonRequired": "Geben Sie an, warum Sie diesen Bestand hinzufügen.",
+    "lotAssigned": "Die Losnummer wird vergeben, wenn Sie das Los hinzufügen."
   },
   "inspect": {
     "title": "Prüfung erfassen",
-    "description": "Das Ergebnis legt den QK-Status jedes Loses fest.",
+    "description": "Tragen Sie ein, was die Prüfung ergeben hat. Das System beurteilt jedes Ergebnis anhand der Spezifikation.",
     "agency": "Prüfgesellschaft",
     "date": "Geprüft am",
-    "lots": "Lose",
-    "result": "Ergebnis",
-    "sets": "Lose werden: {status}",
-    "report": "Prüfbericht hinzufügen",
-    "reportHint": "PDF oder Bild",
-    "reportLabel": "Prüfbericht · {agency}",
     "notes": "Notizen",
     "confirm": "Prüfung speichern",
-    "done": "{ref} gespeichert · Lose {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Charge",
+    "type": "Art der Prüfung",
+    "types": {
+      "incoming": "Wareneingang",
+      "pre_shipment": "Vor dem Versand",
+      "production": "Produktion",
+      "retest": "Nachprüfung"
+    },
+    "spec": "Spezifikation",
+    "specInForce": "Zum Prüfdatum gültige Version",
+    "specVersion": "{grade} · Version {revision}",
+    "inspector": "Prüfer",
+    "sample": "Probenreferenz",
+    "quantity": "Geprüfte Menge",
+    "results": "Ergebnisse",
+    "resultsHint": "Lassen Sie einen Parameter leer, wenn er nicht geprüft wurde.",
+    "limit": "Grenzwert",
+    "resultFor": "Ergebnis für {name}",
+    "remarksFor": "Bemerkungen zu {name}",
+    "noSpec": "Für dieses Datum gilt keine Spezifikation dieses Produkts. Legen Sie unter den Spezifikationen des Produkts eine an.",
+    "chooseSpec": "An diesem Datum gelten mehrere Güteklassen. Wählen Sie die Spezifikation.",
+    "saved": "{ref} gespeichert · {outcome}",
+    "open": "Öffnen",
+    "outcome": "Ergebnis der Prüfung",
+    "complete": "Prüfung abschließen",
+    "completeHint": "Mit dem Abschluss werden die Ergebnisse gesperrt.",
+    "completed": "{ref} abgeschlossen",
+    "saveResults": "Ergebnisse speichern",
+    "resultsSaved": "Ergebnisse gespeichert",
+    "disposition": "Entscheidung über die Ware",
+    "dispositions": {
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt",
+      "on_hold": "Gesperrt"
+    },
+    "dispositionReason": "Grund",
+    "concessionHint": "Ware, die nicht bestanden hat, anzunehmen, erfordert einen Grund (ein Zugeständnis).",
+    "saveDisposition": "Entscheidung speichern",
+    "dispositionSaved": "Entscheidung gespeichert",
+    "needsReview": "Prüfung nötig",
+    "notTested": "Nicht geprüft",
+    "close": "Schließen",
+    "reportOnly": "Nur angeben",
+    "openRef": "{ref} öffnen"
   },
   "coaScreen": {
     "title": "Analysenzertifikat · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Einsatzstoffe",
-      "capital_goods": "Anlagegüter"
+      "capital_goods": "Anlagegüter",
+      "tools": "Formen, Werkzeuge und Vorrichtungen"
     },
     "basis": {
       "per_unit": "Pro Einheit Ausbringung",

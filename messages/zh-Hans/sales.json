@@ -817,6 +817,9 @@
       "capPer": "每 {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} 保留您所在国家规则包的费率，保存成本表时将保留该费率。"
+    },
+    "draft": {
+      "pickLine": "选择报价行"
     }
   },
   "marginDialog": {
@@ -1251,11 +1254,12 @@
     "stale": "此询盘已被他人修改。请重新加载后再试。",
     "reload": "重新加载",
     "confirmTitle": "核对线索详情",
-    "confirmBody": "除公司名称作为起点外，系统不会为您将任何内容复制到新的往来单位。请您自行核对下列每项详情，并只录入您信任的内容。",
+    "confirmBody": "新的往来单位将以线索的公司名称和国家开头，线索的邮箱和电话将保存为其第一个联系人。继续之前，请自己核对下面的每项信息。",
     "confirmCheck": "我已亲自核对这些详情",
     "confirmOpen": "打开新往来单位表单",
     "confirmCancel": "取消",
-    "linkedPlain": "买家已设置"
+    "linkedPlain": "买家已设置",
+    "linkedNotSet": "已添加 {name}，但由于有人修改了此询盘，未将其设为买家。请使用“设置买家”来选择。"
   },
   "rep": {
     "label": "销售代表",

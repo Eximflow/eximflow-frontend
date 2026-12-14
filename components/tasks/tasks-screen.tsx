@@ -1,6 +1,7 @@
 // TSK-01 My tasks
 "use client";
 
+import { useConfirmCompletion } from "@/components/tasks/confirm-completion";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -8,6 +9,8 @@ import { cn } from "@/lib/cn";
 import { KeyHints } from "@/components/operations/shared";
 import { useT } from "@/lib/i18n";
 import { useNow } from "@/lib/use-now";
+import { dayKey } from "@/lib/dates";
+import { dueThisWeek } from "./due-week";
 import { formatRelative } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
 import { usePermission } from "@/lib/permissions";
@@ -61,6 +64,7 @@ export function TasksScreen() {
   const canArchived = usePermission("records:archived");
 
   const scope = (SCOPES as string[]).includes(params.get("scope") ?? "") ? (params.get("scope") as TaskScope) : "mine";
+  const completedScope = params.get("completed") === "mine" ? "mine" : "team";
   const openId = params.get("task") ?? params.get("id");
   const focus = (params.get("focus") as TaskDrawerFocus) ?? null;
   const creating = params.get("new") === "1";
@@ -92,32 +96,33 @@ export function TasksScreen() {
     ],
     [t, people.data],
   );
+  const today = dayKey(now, tz);
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "urgent", label: t("quick.urgent"), clauses: [{ field: "priority", op: "in", values: ["urgent", "high"] }] },
-      { id: "week", label: t("quick.week"), clauses: [{ field: "due", op: "next_days", values: ["7"] }] },
+      { id: "week", label: t("quick.week"), clauses: [dueThisWeek(today)] },
       { id: "blocked", label: t("quick.blocked"), clauses: [{ field: "status", op: "in", values: ["blocked", "waiting_external"] }] },
       { id: "ai", label: t("quick.ai"), clauses: [{ field: "source", op: "in", values: ["ai"] }] },
     ],
-    [t],
+    [t, today],
   );
   const list = useListState<Task>({ page: "tasks", fields, quickFilters: quick, defaults: { group: "due" } });
   const view = list.view === "board" ? "board" : "list";
 
   // The server query for the tab; the board also shows done work (recently completed) so cards can move there.
   const query = useMemo(() => {
-    const q = { ...taskQuery(scope, new Date(minute * 60_000).toISOString()) };
+    const q = { ...taskQuery(scope, new Date(minute * 60_000).toISOString(), completedScope) };
     if (view === "board" && scope !== "done") delete q.open;
     if (list.archived && canArchived) q.include_archived = true;
     return q;
-  }, [scope, minute, view, list.archived, canArchived]);
+  }, [scope, minute, view, list.archived, canArchived, completedScope]);
   const tasks = useTasks(query);
   const rows = useMemo(() => {
     let r = list.apply(tasks.items, { search: (x) => `${x.title} ${x.subject?.label ?? ""} ${x.detail ?? ""}` });
     // The board shows open work and what was finished in the last two weeks.
-    if (view === "board") r = r.filter((x) => !isClosed(x.status) || (x.status === "done" && (!x.completed_at || now - Date.parse(x.completed_at) < 14 * 86_400_000)));
+    if (view === "board" && scope !== "done") r = r.filter((x) => !isClosed(x.status) || (x.status === "done" && (!x.completed_at || now - Date.parse(x.completed_at) < 14 * 86_400_000)));
     return r;
-  }, [tasks.items, list, view, now]);
+  }, [tasks.items, list, view, now, scope]);
 
   const groups = useMemo(() => {
     if (list.group === "record") return groupByRecord(rows).map((g) => ({ key: g.key, label: g.tasks[0]?.subject?.label ?? t("groups.noRecord"), tasks: g.tasks }));
@@ -146,7 +151,9 @@ export function TasksScreen() {
   const restore = useRestoreTask();
   const [bulkDialog, setBulkDialog] = useState<null | { kind: "assign" | "due" | "priority"; rows: Task[]; clear: () => void }>(null);
 
+  const confirmCompletion = useConfirmCompletion();
   const toggle = (task: Task) => {
+    if (!confirmCompletion([task])) return;
     const status = toggleDone(task);
     update.mutate(
       { id: task.id, version: task.version, patch: { status } },
@@ -218,7 +225,7 @@ export function TasksScreen() {
     );
   const bulkActions: BulkAction<Task>[] = canWrite
     ? [
-        { id: "complete", label: t("bulk.complete"), icon: <IconCheck size={14} />, run: (r, clear) => runBulk(r, { status: "done" }, clear, (n) => t("toast.bulkCompleted", { count: n })), disabledReason: (r) => (r.every((x) => x.status === "done") ? t("bulk.allDone") : null) },
+        { id: "complete", label: t("bulk.complete"), icon: <IconCheck size={14} />, run: (r, clear) => { if (confirmCompletion(r)) runBulk(r, { status: "done" }, clear, (n) => t("toast.bulkCompleted", { count: n })); }, disabledReason: (r) => (r.every((x) => x.status === "done") ? t("bulk.allDone") : null) },
         { id: "assign", label: t("bulk.assign"), icon: <IconUser size={14} />, run: (r, clear) => setBulkDialog({ kind: "assign", rows: r, clear }) },
         { id: "due", label: t("bulk.reschedule"), icon: <IconCalendar size={14} />, run: (r, clear) => setBulkDialog({ kind: "due", rows: r, clear }) },
         { id: "priority", label: t("bulk.priority"), icon: <IconFlag size={14} />, run: (r, clear) => setBulkDialog({ kind: "priority", rows: r, clear }) },
@@ -241,6 +248,7 @@ export function TasksScreen() {
   /* ---------------------------------------------------------------- render */
   const counts = useScopeCounts(meId, minute);
   const scopeTabs = (
+    <div className="flex flex-wrap gap-2">
     <Segmented
       label={t("scopes.label")}
       value={scope}
@@ -256,6 +264,16 @@ export function TasksScreen() {
       }))}
       className="mt-1 max-w-none flex-nowrap whitespace-nowrap"
     />
+    {scope === "done" && (
+      <Segmented
+        label={t("scopes.done")}
+        value={completedScope}
+        onChange={(s) => setParams({ completed: s === "mine" ? "mine" : null })}
+        items={[{ key: "team", label: t("scopes.team") }, { key: "mine", label: t("scopes.mine") }]}
+        className="mt-1"
+      />
+    )}
+    </div>
   );
   const emptyCopy = list.isFiltered ? null : { title: t(`empty.${scope}.title`), body: t(`empty.${scope}.body`) };
 
@@ -291,7 +309,10 @@ export function TasksScreen() {
       >
         {(v) =>
           v === "board" ? (
-            <TaskBoard rows={rows} people={people.data} now={now} readOnly={!canWrite} onOpen={(id) => openTask(id)} onMove={(task, status) => update.mutateAsync({ id: task.id, version: task.version, patch: { status } })} />
+            <TaskBoard rows={rows} people={people.data} now={now} readOnly={!canWrite} onOpen={(id) => openTask(id)} onMove={async (task, status) => {
+              if (status === "done" && !confirmCompletion([task])) throw new Error(t("drawer.reopen"));
+              return update.mutateAsync({ id: task.id, version: task.version, patch: { status } });
+            }} />
           ) : (
             <div aria-label={t("title")} className="flex flex-col gap-5" data-testid="task-list">
               {groups.map((g) => (

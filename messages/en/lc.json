@@ -209,7 +209,7 @@
     "pushToChecklist": "Add to shipment checklists",
     "none": "This LC lists no required documents (46A).",
     "summary": "{count, plural, one {# document} other {# documents}} required{risky, plural, =0 {} one {, # controlled by the buyer} other {, # controlled by the buyer}}",
-    "pushTo": "Add to {ref} checklist",
+    "pushTo": "View 46A on the {ref} checklist",
     "linkFirst": "Link a shipment to add these to its document checklist.",
     "allDocuments": "Conditions on all documents"
   },
@@ -762,6 +762,7 @@
     "title": "Presentations under this LC",
     "new": "New bank submission",
     "none": "No documents presented under this LC yet.",
+    "acceptFirst": "Accept this LC before creating a new bank submission.",
     "notLodged": "not lodged yet"
   },
   "record": {
@@ -996,7 +997,9 @@
       "notSaved": "Not saved.",
       "changed": "This guarantee changed. We refreshed it; check it and try again.",
       "expiresSoon": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
-      "pastExpiry": "This guarantee is past its expiry date."
+      "pastExpiry": "This guarantee is past its expiry date.",
+      "edit": "Edit terms",
+      "editBlocked": "Only draft and active guarantees can be edited."
     },
     "event": {
       "kind": "Event",
@@ -1029,6 +1032,13 @@
       "reason": "Reason",
       "note": "Note",
       "moved": "Guarantee is now {status}"
+    },
+    "edit": {
+      "title": "Edit terms",
+      "description": "Change any term of this draft. Your changes apply when you save.",
+      "descriptionActive": "The amount, currency and issue date are fixed once a guarantee is active. Record a reduction or an extension to change them.",
+      "save": "Save changes",
+      "saved": "Guarantee updated"
     }
   }
 }

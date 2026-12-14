@@ -243,7 +243,12 @@ export function AllocateDialog({ facts, containers, onClose }: { facts: Shipment
                   const load = containerLoad(c, c.contents ?? []);
                   return (
                     <td key={c.id} className="px-3 py-2">
-                      <LoadBar label={t("containers.payload")} ratio={load.payloadRatio} value={load.payloadRatio === null ? "—" : `${Math.round(load.payloadRatio * 100)}%`} />
+                      <LoadBar label={t("packingList.gross") + " · " + t("loadPlan.typicalHint")} ratio={load.grossRatio}
+                        value={load.grossRatio === null || !load.loadedKg || !load.maxGrossKg ? "—" : t("loadPlan.of", {
+                          used: qty({ value: load.loadedKg, unit: "KGM" }),
+                          capacity: qty({ value: load.maxGrossKg, unit: "KGM" }),
+                          pct: Math.round(load.grossRatio * 100),
+                        })} />
                     </td>
                   );
                 })}

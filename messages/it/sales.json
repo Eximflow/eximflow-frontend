@@ -801,6 +801,9 @@
       "capPer": "per {unit}",
       "rate": "{rate}%",
       "packKept": "{programme} resta sul tasso del pacchetto paese, e il foglio lo mantiene al salvataggio."
+    },
+    "draft": {
+      "pickLine": "Scegli la riga del preventivo"
     }
   },
   "marginDialog": {
@@ -1231,11 +1234,12 @@
     "stale": "Qualcuno ha modificato questa richiesta. Ricaricala e riprova.",
     "reload": "Ricarica",
     "confirmTitle": "Controlla i dati del lead",
-    "confirmBody": "Nella nuova controparte non viene copiato nulla al posto tuo, tranne il nome dell'azienda come punto di partenza. Controlla tu stesso ogni dato qui sotto e inserisci quelli di cui ti fidi.",
+    "confirmBody": "Il nuovo soggetto parte dal nome dell'azienda e dal paese del lead, e l'e-mail e il telefono del lead vengono salvati come suo primo contatto. Controlla di persona ogni dato qui sotto prima di continuare.",
     "confirmCheck": "Ho controllato io stesso questi dati",
     "confirmOpen": "Apri il modulo per la nuova controparte",
     "confirmCancel": "Annulla",
-    "linkedPlain": "Acquirente impostato"
+    "linkedPlain": "Acquirente impostato",
+    "linkedNotSet": "{name} è stato aggiunto ma non impostato come acquirente perché qualcuno ha modificato questa richiesta. Usa «Imposta acquirente» per sceglierlo."
   },
   "rep": {
     "label": "Rappresentante commerciale",

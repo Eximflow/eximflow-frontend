@@ -50,6 +50,12 @@ async function open(set: DocumentSet) {
 const sendButton = () => screen.getByRole("button", { name: /^Send set to/ });
 
 describe("document set screen on the real contract", () => {
+  it("distinguishes source sheets from the merged PDF with its cover", async () => {
+    await open(await makeSet(true));
+    expect(await screen.findByText(/Source documents — /)).toBeVisible();
+    expect(await screen.findByText(/Merged PDF including cover — /)).toBeVisible();
+  });
+
   it("an edit made while the post-merge refetch is still in flight keeps the stale warning (flaky e2e #416)", async () => {
     const set = await makeSet(false);
     await open(set);
@@ -71,6 +77,12 @@ describe("document set screen on the real contract", () => {
     expect((sendButton() as HTMLButtonElement).disabled).toBe(true);
   });
 
+  it("distinguishes source sheets from the merged PDF with its cover", async () => {
+    await open(await makeSet(true));
+    expect(await screen.findByText(/Source documents — /)).toBeVisible();
+    expect(await screen.findByText(/Merged PDF including cover — /)).toBeVisible();
+  });
+
   it("an edit made while the merge request itself is in flight is flagged as changed after the merge", async () => {
     const set = await makeSet(false);
     await open(set);
@@ -89,6 +101,12 @@ describe("document set screen on the real contract", () => {
     await screen.findByText("Merged Originals to Savanna into one PDF");
     expect(screen.getByText("Changed since the last merge - merge again")).toBeTruthy();
     expect((sendButton() as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("distinguishes source sheets from the merged PDF with its cover", async () => {
+    await open(await makeSet(true));
+    expect(await screen.findByText(/Source documents — /)).toBeVisible();
+    expect(await screen.findByText(/Merged PDF including cover — /)).toBeVisible();
   });
 
   it("an edit made while the post-save refetch is still in flight stays unsaved", async () => {

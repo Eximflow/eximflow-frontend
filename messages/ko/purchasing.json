@@ -26,12 +26,6 @@
     "posted": "전기됨",
     "reversed": "입고 취소됨"
   },
-  "qc": {
-    "pending": "품질 검사 대기 중",
-    "passed": "출고 승인됨",
-    "failed": "품질 검사 실패",
-    "on_hold": "보류 중"
-  },
   "expiry": {
     "none": "유효기한 없음",
     "ok": "{date}까지 유효",
@@ -59,11 +53,6 @@
     "verdictPass": "모든 결과가 규격 이내임",
     "verdictFail": "일부 결과가 규격을 벗어남",
     "verdictIncomplete": "결과 누락"
-  },
-  "inspection": {
-    "passed": "합격",
-    "failed": "불합격",
-    "conditional": "조건부 합격"
   },
   "guards": {
     "archived": "이 발주서는 보관되었습니다. 변경하려면 복원하세요.",
@@ -119,23 +108,31 @@
     "received_on_future": "입고일은 미래일 수 없습니다.",
     "warehouse_unknown": "창고를 고르세요.",
     "receipt_reversed": "이 입고는 취소되었습니다.",
-    "lot_no_required": "로트 번호를 입력하세요.",
-    "lot_no_taken": "이 로트 번호는 이미 이 제품에 사용 중입니다.",
     "quantity_positive": "0보다 큰 수량을 입력하세요.",
-    "lot_not_released": "이 로트는 아직 사용하도록 출고되지 않았습니다.",
     "lot_expired": "이 로트는 유효기한이 지났습니다.",
-    "insufficient_stock": "이 로트에서 사용 가능한 수량은 {free}뿐입니다.",
+    "insufficient_stock": "이 로트에서 사용 가능한 수량은 {available} {unit}뿐입니다.",
     "lot_allocated": "이 로트에서 {reserved}이(가) 예약되어 있습니다. 먼저 예약을 해제하세요.",
     "subject_unknown": "열린 수주 또는 선적을 고르세요.",
-    "agency_required": "검사 기관의 이름을 입력하세요.",
     "date_future": "날짜는 미래일 수 없습니다.",
-    "lots_required": "로트를 한 개 이상 고르세요.",
     "has_dependents": "다른 기록이 아직 이 기록을 사용하고 있습니다.",
     "supplier_not_invited": "그 공급업체는 견적 요청을 받지 않았습니다.",
     "exceeds_purchase_order": "지급할 남은 금액({left})보다 많습니다.",
     "payee_not_supplier": "수취인은 이 발주서의 공급업체여야 합니다.",
     "outgoing_payment_locked": "기록된 지급은 메모와 참조번호만 바꿀 수 있습니다. 취소한 뒤 다시 기록하세요.",
-    "lot_on_hold": "이 로트는 보류 중이므로 예약할 수 없습니다."
+    "lot_on_hold": "이 로트는 보류 중이므로 예약할 수 없습니다.",
+    "over_allocation": "이 줄에는 {needed} {unit}이(가) 필요하고, {allocated} {unit}이(가) 이미 예약되어 있습니다.",
+    "hold_reason": "로트를 보류하는 사유를 입력하세요.",
+    "order_not_open": "재고는 진행 중인 주문에만 예약할 수 있으며, 선적 완료, 종료 또는 취소된 주문에는 예약할 수 없습니다.",
+    "product_mismatch": "이 로트는 줄의 제품과 다른 제품입니다.",
+    "concession_reason_required": "불합격 물품을 승인하려면 사유가 필요합니다.",
+    "inspection_no_results": "검사를 완료하기 전에 결과를 입력하세요.",
+    "results_need_review": "문서에서 가져온 일부 결과는 검사를 완료하기 전에 담당자가 확인해야 합니다.",
+    "inspection_closed": "이 검사는 완료되었거나 취소되어 변경할 수 없습니다.",
+    "spec_none_on_date": "검사일에 적용되는 이 제품의 규격이 없습니다.",
+    "spec_choose": "이 날짜에는 여러 등급이 적용됩니다. 규격을 선택하세요.",
+    "parameter_unknown": "이 규격 버전에 없는 항목의 결과가 있습니다. 양식을 다시 열고 다시 시도하세요.",
+    "inspection_spec_change": "규격은 아직 입력된 결과가 없을 때만 바꿀 수 있습니다.",
+    "quantity_unit": "수량은 단위와 함께 입력하세요."
   },
   "common": {
     "cancel": "취소",
@@ -409,7 +406,8 @@
     "reverseHint": "이 입고의 로트는 재고에서 빠집니다. 그중 하나라도 예약되거나 사용되었다면 취소할 수 없습니다.",
     "reason": "사유",
     "reverseConfirm": "입고 취소",
-    "reversed": "{ref} 취소됨"
+    "reversed": "{ref} 취소됨",
+    "reversedBy": "{date} 취소 · {reason}"
   },
   "grn": {
     "title": "물품 입고",
@@ -427,7 +425,6 @@
     "accepted": "수락됨",
     "rejected": "거절됨",
     "rejectionReason": "거절 사유",
-    "lotNo": "로트 번호",
     "lotAuto": "자동 생성",
     "batchNo": "배치 번호",
     "mfg": "제조일",
@@ -436,7 +433,11 @@
     "nothingIncluded": "입고할 줄을 한 개 이상 선택하세요.",
     "post": "{count, plural, other {입고 기록 전기(#줄)}}",
     "posted": "{ref} 전기됨",
-    "postedHint": "로트는 품질 검사를 기다리고 있습니다."
+    "postedHint": "로트는 품질 검사를 기다리고 있습니다.",
+    "bin": "선반 또는 구역",
+    "lotAssigned": "로트 번호는 전기할 때 부여됩니다.",
+    "intro": "수락한 수량은 재고의 로트가 되고, 거부한 수량은 재고에 들어가지 않습니다.",
+    "postedLots": "{count, plural, other {로트 #개가 재고에 들어왔습니다.}}"
   },
   "grnList": {
     "title": "물품 입고",
@@ -448,7 +449,9 @@
     "lots": "로트",
     "status": "상태",
     "emptyTitle": "아직 입고된 물품이 없습니다",
-    "emptyBody": "발행된 발주서에 대해 물품을 입고하세요. 수락된 수량은 로트가 됩니다."
+    "emptyBody": "발행된 발주서에 대해 물품을 입고하세요. 수락된 수량은 로트가 됩니다.",
+    "place": "위치",
+    "searchRef": "입고 번호 또는 납품 참조로 검색"
   },
   "stock": {
     "title": "재고",
@@ -477,7 +480,6 @@
     "warehouse": "창고",
     "mfg": "제조",
     "expiry": "유효기한",
-    "qc": "품질 검사",
     "receipt": "입고 기록",
     "openLot": "로트 열기",
     "showLots": "로트 보기",
@@ -525,7 +527,10 @@
     "files": "파일",
     "receipt": "물품 입고",
     "unitCost": "단위 원가",
-    "received": "입고됨"
+    "received": "입고됨",
+    "holdReason": "보류 사유",
+    "holdReasonRequired": "로트를 보류하는 사유를 입력하세요.",
+    "releaseReason": "사유"
   },
   "allocate": {
     "title": "재고 예약",
@@ -542,7 +547,12 @@
     "reserve": "예약",
     "reserveFrom": "{lot}에서 예약",
     "confirm": "{count, plural, =0 {예약} other {#개 로트에서 예약}}",
-    "done": "{ref}에 대해 {count, plural, other {#개 로트에서 예약됨}}"
+    "done": "{ref}에 대해 {count, plural, other {#개 로트에서 예약됨}}",
+    "line": "줄",
+    "pickLine": "줄 고르기",
+    "noLine": "이 주문 또는 선적에는 이 제품의 줄이 없습니다.",
+    "noOrders": "진행 중인 주문이 없습니다.",
+    "noShipments": "진행 중인 선적이 없습니다."
   },
   "opening": {
     "title": "기초 재고 추가",
@@ -551,23 +561,63 @@
     "warehouseRequired": "창고를 고르세요",
     "quantity": "수량({unit})",
     "confirm": "로트 추가",
-    "done": "로트 {lot}이(가) 추가됨"
+    "done": "로트 {lot}이(가) 추가됨",
+    "reason": "사유",
+    "reasonRequired": "이 재고를 추가하는 사유를 입력하세요.",
+    "lotAssigned": "로트 번호는 로트를 추가할 때 부여됩니다."
   },
   "inspect": {
     "title": "검사 기록",
-    "description": "결과에 따라 각 로트의 품질 검사 상태가 정해집니다.",
+    "description": "시험에서 확인한 내용을 입력하세요. 시스템이 각 결과를 규격에 따라 판정합니다.",
     "agency": "기관",
     "date": "검사일",
-    "lots": "로트",
-    "result": "결과",
-    "sets": "로트 변경 상태: {status}",
-    "report": "검사 보고서 추가",
-    "reportHint": "PDF 또는 이미지",
-    "reportLabel": "검사 보고서 · {agency}",
     "notes": "메모",
     "confirm": "검사 저장",
-    "done": "{ref} 저장됨 · 로트 {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "로트",
+    "type": "검사 유형",
+    "types": {
+      "incoming": "입고 물품",
+      "pre_shipment": "선적 전",
+      "production": "생산",
+      "retest": "재시험"
+    },
+    "spec": "규격",
+    "specInForce": "검사일에 유효한 버전",
+    "specVersion": "{grade} · 버전 {revision}",
+    "inspector": "검사원",
+    "sample": "시료 참조",
+    "quantity": "시험 수량",
+    "results": "결과",
+    "resultsHint": "시험하지 않은 항목은 비워 두세요.",
+    "limit": "기준",
+    "resultFor": "{name} 결과",
+    "remarksFor": "{name} 비고",
+    "noSpec": "그 날짜에 적용되는 이 제품의 규격이 없습니다. 제품 규격에 추가하세요.",
+    "chooseSpec": "이 날짜에는 여러 등급이 적용됩니다. 규격을 선택하세요.",
+    "saved": "{ref} 저장됨 · {outcome}",
+    "open": "열기",
+    "outcome": "종합 결과",
+    "complete": "검사 완료",
+    "completeHint": "완료하면 결과가 잠깁니다.",
+    "completed": "{ref} 완료됨",
+    "saveResults": "결과 저장",
+    "resultsSaved": "결과를 저장했습니다",
+    "disposition": "물품 처리 결정",
+    "dispositions": {
+      "accepted": "승인됨",
+      "rejected": "반려됨",
+      "on_hold": "보류"
+    },
+    "dispositionReason": "사유",
+    "concessionHint": "불합격 물품을 승인하려면 사유(특별 채용)가 필요합니다.",
+    "saveDisposition": "결정 저장",
+    "dispositionSaved": "결정을 저장했습니다",
+    "needsReview": "검토 필요",
+    "notTested": "시험 안 함",
+    "close": "닫기",
+    "reportOnly": "보고만 함",
+    "openRef": "{ref} 열기"
   },
   "coaScreen": {
     "title": "분석 증명서 · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "투입재",
-      "capital_goods": "자본재"
+      "capital_goods": "자본재",
+      "tools": "금형, 지그 및 공구"
     },
     "basis": {
       "per_unit": "산출 단위당",

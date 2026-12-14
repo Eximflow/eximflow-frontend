@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, other {목록 #개}}",
     "noMatches": "일치 없음",
+    "partial": "심사 미완료",
+    "unchecked": "확인하지 않은 목록 · {lists}",
     "noMatchesLong": "어떤 목록에서도 잠재적 일치가 없습니다.",
     "pendingOf": "{count}건 중 {pending}건 결정 필요",
     "allDecided": "{count, plural, other {#건 결정됨}}",

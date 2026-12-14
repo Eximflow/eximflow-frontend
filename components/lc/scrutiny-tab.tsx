@@ -88,9 +88,11 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
     setAttempted(true);
     setError(null);
     if (issues.length || !q.data) return;
+    const editsAtSave = edits;
     try {
       await save.mutateAsync({ body, version: q.data.version });
-      setEdits({});
+      // mutateAsync settles after the post-save refetch: a clause decided or changed meanwhile stays unsaved.
+      setEdits((cur) => Object.fromEntries(Object.entries(cur).filter(([key, e]) => e !== editsAtSave[key])));
       setAttempted(false);
       toast(t("scrutiny.saved"), { tone: "ok" });
     } catch (err) {

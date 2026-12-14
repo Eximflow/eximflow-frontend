@@ -204,7 +204,6 @@ const EQUAL_TO_ENGLISH_OK = new Set<string>([
   "purchasing.movement.qc",
   "purchasing.record.total",
   "purchasing.send.whatsapp",
-  "purchasing.stock.qc",
   "purchasing.stock.sku",
   "purchasing.terms.incoterm",
   "risk.claims.history.moved",
@@ -253,6 +252,7 @@ const SHARED_WORD_OK = new Set<string>([
   "eximflow",
   // IGST refund check (#355): the Indian return, tax registration, file format and customs document names
   "gstr",
+  "icegate", // refund account status (#366): the Indian customs portal name
   "gstin",
   "json",
   "veritas",

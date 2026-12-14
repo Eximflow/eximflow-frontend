@@ -8,6 +8,7 @@ import { resetTasksMock } from "@/lib/api/tasks";
 import { patternsT } from "../i18n";
 import { CreateDrawer } from "../form/create";
 import { packFields } from "../form/pack-form";
+import { skippedRows } from "../import/result";
 import { ImportWizard } from "../import/import-wizard";
 import { CommentsPanel } from "../panels/comments";
 import { HistoryList } from "../panels/history";
@@ -69,7 +70,9 @@ describe("PackForm fields", () => {
     );
     expect(gstin.required).toBe(true);
     expect(gstin.help).toContain("Printed on trade documents");
-    expect(gstin.validate!("27AAACM1234A1Z5", {})).toBeNull();
+    expect(gstin.validateOnChange?.("27AAPFU0939F1ZW")).toBe(true);
+    expect(gstin.validate!("27AAPFU0939F1ZW", {})).toMatch(/check character/);
+    expect(gstin.validate!("27AAPFU0939F1ZV", {})).toBeNull();
     expect(gstin.validate!("27AAACM1234", {})).toMatch(/doesn't match the GSTIN format/);
     expect(ad.type).toBe("textarea");
     expect(ad.validate!("12345678901234\n98765432109876", {})).toBeNull();
@@ -121,12 +124,26 @@ describe("History (W-06)", () => {
     expect(screen.getAllByText("Hidden for your role").length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("radio", { name: /AI/ }));
     expect(screen.queryByText(/changed 2 fields/)).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /See what the AI did/ })).toHaveAttribute("href", "/ai/runs/run_mock_7d21");
+    expect(screen.getByRole("link", { name: /See what the AI did/ })).toHaveAttribute("href", "/ai/activity/run_mock_7d21");
   });
 });
 
 describe("Import wizard (IMX-02)", () => {
   afterEach(() => resetImportsMock());
+  it("offers both required parent keys and a party import correction for detected contacts", async () => {
+    renderWithProviders(<ImportWizard closeHref="/settings/data" resume={{
+      id: "detected", kind: "contacts", filename: "buyers.csv", headers: ["Name", "Country", "Role", "City", "Email"],
+      mapping: { "0": "contact_name" }, proposal: [], row_count: 2, message: "", status: "mapping_proposed",
+      created_at: "2026-12-13T12:00:00Z", completed_at: null,
+      summary: { pending: 2, created: 0, duplicate: 0, skipped: 0, valid: 0, invalid: 0 },
+    }} />);
+    const field = await screen.findByRole("combobox", { name: "Field for Name" });
+    expect(field).toHaveValue("contact_name");
+    expect(field.querySelector('option[value="legal_name"]')).toBeTruthy();
+    expect(field.querySelector('option[value="tax_id"]')).toBeTruthy();
+    expect(screen.getByLabelText(/Upload · Parties/)).toBeEnabled();
+  });
+
   it("goes from upload to created records, fixing rows on the way", async () => {
     const onDone = vi.fn();
     renderWithProviders(<ImportWizard kind="parties" closeHref="/parties" onDone={onDone} />);
@@ -146,5 +163,10 @@ describe("Import wizard (IMX-02)", () => {
     await waitFor(() => expect(onDone).toHaveBeenCalled());
     expect(onDone.mock.calls[0][0].summary.created).toBeGreaterThan(0);
     expect(screen.getByText(/Created \d+ parties/)).toBeInTheDocument();
+  });
+
+  it.each([[9, 1, 0], [1, 0, 1], [1, 1, 0], [2, 0, 0]])("counts rejected and duplicate rows after %i creations", (created, invalid, duplicate) => {
+    const summary = { created, invalid, duplicate, skipped: 0, pending: 0, valid: 0 };
+    expect(skippedRows({ summary, row_count: created + invalid + duplicate })).toBe(invalid + duplicate);
   });
 });

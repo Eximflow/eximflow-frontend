@@ -1,6 +1,6 @@
 /**
  * Server-sent events parser (WHATWG "event stream interpretation"). We read `GET /stream` with fetch instead of
- * EventSource because the API needs `Authorization: Bearer` and `X-Tenant-Id` headers, which EventSource can't send.
+ * EventSource because the API needs `Authorization: Bearer` and the workspace header (via `tenantHeaders()`, currently off), which EventSource can't send.
  */
 
 export interface SseFrame {

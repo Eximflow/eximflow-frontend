@@ -24,7 +24,8 @@
     "all": "Tutti",
     "email": "E-mail",
     "whatsapp": "WhatsApp",
-    "a2a": "Assistente"
+    "a2a": "Assistente",
+    "whatsapp_member": "WhatsApp (inoltro di un membro)"
   },
   "row": {
     "unread": "Da leggere",

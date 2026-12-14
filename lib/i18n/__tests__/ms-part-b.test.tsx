@@ -176,10 +176,10 @@ const IDENTICAL: Record<string, string> = {
   "purchasing.grnList.status": "Status",
   "purchasing.stock.sku": "SKU",
   "purchasing.stock.lot": "Lot",
-  "purchasing.stock.qc": "QC",
   "purchasing.stock.status": "Status",
   "purchasing.lot.noun": "lot",
   "purchasing.lot.nounTitle": "Lot",
+  "purchasing.inspect.lot": "Lot",
   "purchasing.lot.batch": "Batch {batch}",
   "purchasing.lot.qcTab": "QC",
   "purchasing.inspect.agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
@@ -319,6 +319,8 @@ const LOANWORDS = new Set([
   "transit", "unit", "vendor", "video", "virus", "whatsapp", "word",
   // IGST refund check (#355): the names of the Indian return, the tax registration and the file format
   "gstr", "gstin", "json",
+  // refund account status (#366): the Indian customs portal name
+  "icegate",
 ]);
 
 /** ICU keywords and branch names, which are structure rather than words. */

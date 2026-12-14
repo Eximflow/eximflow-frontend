@@ -139,6 +139,8 @@
     },
     "listsCount": "{count, plural, other {# 件のリスト}}",
     "noMatches": "一致なし",
+    "partial": "照合未完了",
+    "unchecked": "照合していないリスト · {lists}",
     "noMatchesLong": "どのリストにも候補はありません。",
     "pendingOf": "{count}件中{pending}件が判断を待っています",
     "allDecided": "{count, plural, other {# 件の判断済み}}",

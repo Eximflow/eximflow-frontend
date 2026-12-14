@@ -26,12 +26,6 @@
     "posted": "已过账",
     "reversed": "已冲销"
   },
-  "qc": {
-    "pending": "等待质量控制",
-    "passed": "已放行",
-    "failed": "质量控制不合格",
-    "on_hold": "暂扣"
-  },
   "expiry": {
     "none": "无有效期",
     "ok": "{date} 到期",
@@ -59,11 +53,6 @@
     "verdictPass": "所有结果均符合规格",
     "verdictFail": "部分结果超出规格",
     "verdictIncomplete": "缺少结果"
-  },
-  "inspection": {
-    "passed": "合格",
-    "failed": "不合格",
-    "conditional": "有条件合格"
   },
   "guards": {
     "archived": "此采购订单已归档。请先恢复，再进行修改。",
@@ -119,23 +108,31 @@
     "received_on_future": "收货日期不能是未来日期。",
     "warehouse_unknown": "请选择仓库。",
     "receipt_reversed": "此收货已冲销。",
-    "lot_no_required": "请输入批次号。",
-    "lot_no_taken": "此批次号已被该产品使用。",
     "quantity_positive": "请输入大于零的数量。",
-    "lot_not_released": "此批次尚未放行，不能使用。",
     "lot_expired": "此批次已超过有效期。",
-    "insufficient_stock": "此批次仅剩 {free} 可用。",
+    "insufficient_stock": "此批次仅剩 {available} {unit} 可用。",
     "lot_allocated": "此批次已预留 {reserved}。请先释放预留。",
     "subject_unknown": "请选择一个未完成的销售订单或货运。",
-    "agency_required": "请填写检验机构名称。",
     "date_future": "日期不能是未来日期。",
-    "lots_required": "请至少选择一个批次。",
     "has_dependents": "仍有其他记录在使用此记录。",
     "supplier_not_invited": "该供应商未被邀请报价。",
     "exceeds_purchase_order": "超出剩余应付金额（{left}）。",
     "payee_not_supplier": "收款人必须是此订单的供应商。",
     "outgoing_payment_locked": "已记录的付款只能修改备注和参考编号。请将其取消后重新记录。",
-    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。"
+    "lot_on_hold": "此批次处于暂扣状态，因此不能预留。",
+    "over_allocation": "该行需要 {needed} {unit}，已预留 {allocated} {unit}。",
+    "hold_reason": "请说明批次暂扣的原因。",
+    "order_not_open": "库存只能预留给未结订单，不能预留给已发运、已关闭或已取消的订单。",
+    "product_mismatch": "此批次与该行不是同一产品。",
+    "concession_reason_required": "接收未通过的货物需要说明原因。",
+    "inspection_no_results": "请先输入结果，再完成检验。",
+    "results_need_review": "部分取自文件的结果仍需有人核对，才能完成检验。",
+    "inspection_closed": "该检验已完成或已取消，无法更改。",
+    "spec_none_on_date": "检验日期没有适用于此产品的规格。",
+    "spec_choose": "该日期适用多个等级。请选择规格。",
+    "parameter_unknown": "有一项结果对应的参数不在此规格版本中。请重新打开表单后再试。",
+    "inspection_spec_change": "只有在尚未输入任何结果时才能更改规格。",
+    "quantity_unit": "请同时填写数量和单位。"
   },
   "common": {
     "cancel": "取消",
@@ -409,7 +406,8 @@
     "reverseHint": "其批次将退出库存。如其中任何批次已被预留或使用，则无法冲销。",
     "reason": "原因",
     "reverseConfirm": "冲销收货",
-    "reversed": "{ref} 已冲销"
+    "reversed": "{ref} 已冲销",
+    "reversedBy": "{date} 已冲销 · {reason}"
   },
   "grn": {
     "title": "收货",
@@ -427,7 +425,6 @@
     "accepted": "合格",
     "rejected": "拒收",
     "rejectionReason": "拒收原因",
-    "lotNo": "批次号",
     "lotAuto": "自动生成",
     "batchNo": "生产批号",
     "mfg": "生产日期",
@@ -436,7 +433,11 @@
     "nothingIncluded": "请至少勾选一行进行收货。",
     "post": "{count, plural, other {过账收货（# 行）}}",
     "posted": "{ref} 已过账",
-    "postedHint": "这些批次正在等待质量控制。"
+    "postedHint": "这些批次正在等待质量控制。",
+    "bin": "货位或区域",
+    "lotAssigned": "批次号在过账时分配。",
+    "intro": "合格数量成为库存批次；拒收数量不会入库。",
+    "postedLots": "{count, plural, other {# 个批次已入库。}}"
   },
   "grnList": {
     "title": "收货单",
@@ -448,7 +449,9 @@
     "lots": "批次",
     "status": "状态",
     "emptyTitle": "暂无收货",
-    "emptyBody": "针对已发出的采购订单收货；合格数量将成为批次。"
+    "emptyBody": "针对已发出的采购订单收货；合格数量将成为批次。",
+    "place": "存放地点",
+    "searchRef": "搜索收货单号或送货参考号"
   },
   "stock": {
     "title": "库存",
@@ -477,7 +480,6 @@
     "warehouse": "仓库",
     "mfg": "生产",
     "expiry": "有效期",
-    "qc": "质量控制",
     "receipt": "收货单",
     "openLot": "打开批次",
     "showLots": "显示批次",
@@ -525,7 +527,10 @@
     "files": "文件",
     "receipt": "收货单",
     "unitCost": "单位成本",
-    "received": "已收"
+    "received": "已收",
+    "holdReason": "暂扣原因",
+    "holdReasonRequired": "请说明批次暂扣的原因。",
+    "releaseReason": "原因"
   },
   "allocate": {
     "title": "预留库存",
@@ -542,7 +547,12 @@
     "reserve": "预留",
     "reserveFrom": "从 {lot} 预留",
     "confirm": "{count, plural, =0 {预留} other {从 # 个批次预留}}",
-    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留"
+    "done": "已为 {ref} 从 {count, plural, other {# 个批次}}预留",
+    "line": "行",
+    "pickLine": "选择行",
+    "noLine": "此订单或货运中没有此产品的行。",
+    "noOrders": "没有未结订单。",
+    "noShipments": "没有进行中的货运。"
   },
   "opening": {
     "title": "添加期初库存",
@@ -551,23 +561,63 @@
     "warehouseRequired": "请选择仓库",
     "quantity": "数量（{unit}）",
     "confirm": "添加批次",
-    "done": "已添加批次 {lot}"
+    "done": "已添加批次 {lot}",
+    "reason": "原因",
+    "reasonRequired": "请说明添加此库存的原因。",
+    "lotAssigned": "批次号在添加批次时分配。"
   },
   "inspect": {
     "title": "记录检验",
-    "description": "检验结果将设定每个批次的质量控制状态。",
+    "description": "输入检测发现的内容。系统会按规格判定每项结果。",
     "agency": "检验机构",
     "date": "检验日期",
-    "lots": "批次",
-    "result": "结果",
-    "sets": "批次将变为：{status}",
-    "report": "添加检验报告",
-    "reportHint": "PDF 或图片",
-    "reportLabel": "检验报告 · {agency}",
     "notes": "备注",
     "confirm": "保存检验",
-    "done": "{ref} 已保存 · 批次{status}",
-    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…"
+    "agencyPlaceholder": "SGS、Intertek、Bureau Veritas…",
+    "lot": "批次",
+    "type": "检验类型",
+    "types": {
+      "incoming": "来货",
+      "pre_shipment": "出货前",
+      "production": "生产",
+      "retest": "复检"
+    },
+    "spec": "规格",
+    "specInForce": "检验日期生效的版本",
+    "specVersion": "{grade} · 版本 {revision}",
+    "inspector": "检验员",
+    "sample": "样品编号",
+    "quantity": "检测数量",
+    "results": "结果",
+    "resultsHint": "未检测的参数请留空。",
+    "limit": "限值",
+    "resultFor": "{name}的结果",
+    "remarksFor": "{name}的备注",
+    "noSpec": "该日期没有适用于此产品的规格。请在产品规格中添加一个。",
+    "chooseSpec": "该日期适用多个等级。请选择规格。",
+    "saved": "已保存 {ref} · {outcome}",
+    "open": "打开",
+    "outcome": "总体结论",
+    "complete": "完成检验",
+    "completeHint": "完成后结果将被锁定。",
+    "completed": "{ref} 已完成",
+    "saveResults": "保存结果",
+    "resultsSaved": "结果已保存",
+    "disposition": "货物处置决定",
+    "dispositions": {
+      "accepted": "已接收",
+      "rejected": "已拒收",
+      "on_hold": "已搁置"
+    },
+    "dispositionReason": "原因",
+    "concessionHint": "接收未通过的货物需要说明原因(让步接收)。",
+    "saveDisposition": "保存决定",
+    "dispositionSaved": "决定已保存",
+    "needsReview": "需要复核",
+    "notTested": "未检测",
+    "close": "关闭",
+    "reportOnly": "仅报告",
+    "openRef": "打开 {ref}"
   },
   "coaScreen": {
     "title": "分析证书 · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "投入品",
-      "capital_goods": "资本货物"
+      "capital_goods": "资本货物",
+      "tools": "模具、夹具和工具"
     },
     "basis": {
       "per_unit": "按产出单位计",

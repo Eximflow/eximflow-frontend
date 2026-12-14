@@ -1,9 +1,9 @@
 /**
  * Goods receipts, stock, lots, allocations, inspections and certificates of analysis (GRN-01, STK-01…03,
- * QC-01, QC-02). Lot and stock reads are the backend's schema types; receipts, inspections and the write
- * bodies are still hand-written and MOCK (follow-up tickets move them). Quantities are decimal strings with a unit.
+ * QC-01, QC-02). Receipts, lots, stock reads, lot writes and inspections are the backend's schema types (only the
+ * transitional CoA results are hand-written until QC-02). Quantities are decimal strings with a unit.
  */
-import type { Schema } from "@/lib/api/core/typed";
+import type { QueryOf, Schema } from "@/lib/api/core/typed";
 
 export interface Warehouse {
   id: string;
@@ -15,68 +15,26 @@ export interface Warehouse {
   city: string;
 }
 
-export type GoodsReceiptStatus = "posted" | "reversed";
+export type GoodsReceiptStatus = Schema<"GoodsReceiptStatus">;
 
-export interface GoodsReceiptLine {
-  id: string;
-  purchase_order_line_id: string;
-  product_id: string;
-  sku: string;
-  product_name: string;
-  unit: string;
-  received_qty: string;
-  accepted_qty: string;
-  rejected_qty: string;
-  rejection_reason: string | null;
-  /** The lot the accepted quantity went into (null when nothing was accepted). */
-  lot_id: string | null;
-  lot_no: string | null;
-  batch_no: string | null;
-  mfg_date: string | null;
-  expiry_date: string | null;
-}
+/** Goods receipts are the backend's shapes (ADR 0139). List rows (`GoodsReceipt`) have no lines; the detail has. */
+export type GoodsReceipt = Schema<"GoodsReceiptRead">;
+export type GoodsReceiptDetail = Schema<"GoodsReceiptDetail">;
+export type GoodsReceiptLine = Schema<"GoodsReceiptLineRead">;
+export type GoodsReceiptCreate = Schema<"GoodsReceiptCreate">;
+export type GoodsReceiptUpdate = Schema<"GoodsReceiptUpdate">;
 
-export interface GoodsReceipt {
-  id: string;
-  ref: string;
-  purchase_order_id: string;
-  purchase_order_ref: string;
-  supplier_id: string;
-  supplier_name: string;
-  warehouse_id: string;
-  warehouse_name: string;
-  received_on: string;
-  status: GoodsReceiptStatus;
-  reversal_reason: string | null;
-  notes: string | null;
-  lines: GoodsReceiptLine[];
-  version: number;
-  created_at: string;
-  updated_at: string;
-}
-
-export interface GoodsReceiptLineIn {
+/** One line of the Receive goods form (flat; `toReceiptCreate` builds the backend body). The backend numbers the lots. */
+export interface ReceiptLineForm {
   purchase_order_line_id: string;
   received_qty: string;
   accepted_qty: string;
   rejected_qty: string;
   rejection_reason?: string | null;
-  /** Generated from the receipt when left empty. */
-  lot_no?: string | null;
   batch_no?: string | null;
   mfg_date?: string | null;
   expiry_date?: string | null;
 }
-
-export interface GoodsReceiptCreate {
-  purchase_order_id: string;
-  warehouse_id: string;
-  received_on: string;
-  notes?: string | null;
-  lines: GoodsReceiptLineIn[];
-}
-
-export type QcStatus = "pending" | "passed" | "failed" | "on_hold";
 
 /** A test result against a product specification (QC-02). */
 export interface CoaResult {
@@ -103,59 +61,33 @@ export interface LotCoa {
   coa_document_id: string | null;
 }
 
-export type AllocationSubject = "sales_order" | "shipment";
+/** Lot writes are the backend's request bodies (ADR 0140): opening stock, edit or hold, and a reservation against one order or shipment line. */
+export type LotCreate = Schema<"LotCreate">;
+export type LotUpdate = Schema<"LotUpdate">;
+export type AllocationCreate = Schema<"LotAllocationCreate">;
+export type FefoSuggestion = Schema<"FefoSuggestion">;
+/** `GET /stock/fefo-suggestion` query: what to take, of which product, from where. */
+export type FefoQuery = QueryOf<"/stock/fefo-suggestion">;
 
-export interface LotCreate {
-  product_id: string;
-  warehouse_id: string;
-  lot_no: string;
-  batch_no?: string | null;
-  quantity: string;
-  unit?: string | null;
-  mfg_date?: string | null;
-  expiry_date?: string | null;
-  qc_status?: QcStatus;
-}
-
-export interface LotUpdate {
-  batch_no?: string | null;
-  mfg_date?: string | null;
-  expiry_date?: string | null;
-  qc_status?: QcStatus;
-  coa_document_id?: string | null;
-  results?: CoaResult[];
-}
-
-export interface AllocationCreate {
-  subject_type: AllocationSubject;
-  subject_id: string;
-  quantity: string;
-}
-
-export type InspectionResult = "passed" | "failed" | "conditional";
-
-export interface Inspection {
-  id: string;
-  ref: string;
-  agency: string;
-  inspected_on: string;
-  lot_ids: string[];
-  lot_nos: string[];
-  result: InspectionResult;
-  report_document_id: string | null;
-  notes: string | null;
-  version: number;
-  created_at: string;
-}
-
-export interface InspectionCreate {
-  agency: string;
-  inspected_on: string;
-  lot_ids: string[];
-  result: InspectionResult;
-  report_document_id?: string | null;
-  notes?: string | null;
-}
+/**
+ * Quality checks (QC-01, ADR 0135) are the backend's shapes. The person enters the results; the backend judges each
+ * result and the inspection (`outcome`, `outcome_label`), so there is no pass/fail input. A lot's `status` is availability.
+ */
+export type InspectionType = Schema<"InspectionType">;
+export type InspectionStatus = Schema<"InspectionStatus">;
+export type InspectionOutcome = Schema<"InspectionOutcome">;
+export type Disposition = Schema<"Disposition">;
+export type ResultOutcome = Schema<"ResultOutcome">;
+export type ResultsSource = Schema<"ResultsSource">;
+/** The list row (`GET /inspections`) and the full record (`GET /inspections/{id}`: header, one result per spec parameter). */
+export type InspectionSummary = Schema<"InspectionSummary">;
+export type Inspection = Schema<"InspectionRead">;
+export type InspectionResultRead = Schema<"ResultRead">;
+export type InspectionResultIn = Schema<"ResultIn">;
+export type InspectionCreate = Schema<"InspectionCreate">;
+export type InspectionUpdate = Schema<"InspectionUpdate">;
+/** `GET /inspections` query: status, outcome, product_id, spec_id, lot_id, purchase_order_id, … cursor, limit. */
+export type InspectionQuery = QueryOf<"/inspections">;
 
 export interface Page<T> {
   items: T[];
@@ -185,10 +117,5 @@ export interface StockQuery {
   limit?: number | null;
 }
 
-export interface ReceiptQuery {
-  purchase_order_id?: string | null;
-  warehouse_id?: string | null;
-  status?: GoodsReceiptStatus | null;
-  cursor?: string | null;
-  limit?: number | null;
-}
+/** `GET /goods-receipts` query: purchase_order_id, supplier_id, status (array), q, cursor, limit. */
+export type ReceiptQuery = QueryOf<"/goods-receipts">;

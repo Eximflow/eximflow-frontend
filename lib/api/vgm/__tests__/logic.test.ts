@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { computeVgm, contentsGross, signatoryPrintName, toVgmDeclare, tryComputeVgm, validateVgmForm, vgmProgress, VgmError } from "../logic";
+import { convert } from "@/lib/api/shipment-ops/units";
+import { plain } from "@/lib/api/shipment-ops/decimal";
+import { displayMass, computeVgm, contentsGross, signatoryPrintName, toVgmDeclare, tryComputeVgm, validateVgmForm, vgmProgress, VgmError } from "../logic";
 
 describe("VGM computation (SOLAS VI/2, MSC.1/Circ.1475)", () => {
   it("method 1: the weighed figure, with the difference to tare + contents reported, not corrected", () => {
@@ -66,4 +68,13 @@ describe("VGM form", () => {
       ]),
     ).toEqual({ containers: 2, declared: 1, submitted: 1, complete: false, unnumbered: 1 });
   });
+});
+
+it("limits visible pound decimals without using rounded fields for the VGM", () => {
+  const lb = (kg: string) => plain(convert(kg, "KGM", "LBR"));
+  const result = computeVgm({ unit: "LBR", method: "method_2", cargo_mass: lb("10200"), tare_mass: lb("2250") });
+  for (const value of [lb("10200"), lb("2250"), result.verified_gross_mass]) {
+    expect(displayMass(value)).toMatch(/^\d+(\.\d{1,4})?$/);
+  }
+  expect(displayMass(plain(convert(result.verified_gross_mass, "LBR", "KGM")))).toBe("12450");
 });

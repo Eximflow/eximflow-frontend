@@ -26,12 +26,6 @@
     "posted": "Disiarkan",
     "reversed": "Dibalikkan"
   },
-  "qc": {
-    "pending": "Menunggu QC",
-    "passed": "Dilepaskan",
-    "failed": "Gagal QC",
-    "on_hold": "Ditahan"
-  },
   "expiry": {
     "none": "Tiada tarikh tamat",
     "ok": "Tamat {date}",
@@ -59,11 +53,6 @@
     "verdictPass": "Semua keputusan dalam spesifikasi",
     "verdictFail": "Sebahagian keputusan di luar spesifikasi",
     "verdictIncomplete": "Keputusan tiada"
-  },
-  "inspection": {
-    "passed": "Lulus",
-    "failed": "Gagal",
-    "conditional": "Bersyarat"
   },
   "guards": {
     "archived": "Pesanan belian ini telah diarkibkan. Pulihkannya untuk mengubahnya.",
@@ -119,23 +108,31 @@
     "received_on_future": "Tarikh penerimaan tidak boleh pada masa hadapan.",
     "warehouse_unknown": "Pilih gudang.",
     "receipt_reversed": "Penerimaan ini telah dibalikkan.",
-    "lot_no_required": "Masukkan nombor lot.",
-    "lot_no_taken": "Nombor lot ini sudah digunakan untuk produk ini.",
     "quantity_positive": "Masukkan kuantiti melebihi sifar.",
-    "lot_not_released": "Lot ini belum dilepaskan untuk digunakan.",
     "lot_expired": "Lot ini telah melepasi tarikh tamatnya.",
-    "insufficient_stock": "Hanya {free} yang bebas dalam lot ini.",
+    "insufficient_stock": "Hanya {available} {unit} yang bebas dalam lot ini.",
     "lot_allocated": "{reserved} dirizabkan daripada lot ini. Lepaskan rizab dahulu.",
     "subject_unknown": "Pilih pesanan jualan atau penghantaran yang terbuka.",
-    "agency_required": "Namakan agensi pemeriksaan.",
     "date_future": "Tarikh tidak boleh pada masa hadapan.",
-    "lots_required": "Pilih sekurang-kurangnya satu lot.",
     "has_dependents": "Rekod lain masih menggunakan rekod ini.",
     "supplier_not_invited": "Pembekal itu tidak diminta untuk memberi sebut harga.",
     "exceeds_purchase_order": "Itu lebih daripada yang berbaki untuk dibayar ({left}).",
     "payee_not_supplier": "Penerima bayaran mesti pembekal pesanan ini.",
     "outgoing_payment_locked": "Bayaran yang direkodkan hanya menerima nota dan rujukan. Batalkannya dan rekod semula.",
-    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan."
+    "lot_on_hold": "Lot ini ditahan, jadi ia tidak boleh dirizabkan.",
+    "over_allocation": "Baris ini memerlukan {needed} {unit}, dan {allocated} {unit} sudah dirizabkan.",
+    "hold_reason": "Nyatakan sebab lot ditahan.",
+    "order_not_open": "Stok hanya boleh dirizabkan untuk pesanan terbuka, bukan yang telah dihantar, ditutup atau dibatalkan.",
+    "product_mismatch": "Lot ini untuk produk yang berbeza daripada baris.",
+    "concession_reason_required": "Menerima barang yang tidak lulus memerlukan sebab.",
+    "inspection_no_results": "Masukkan keputusan sebelum menyelesaikan pemeriksaan.",
+    "results_need_review": "Beberapa keputusan yang diambil daripada dokumen masih perlu disemak oleh seseorang sebelum pemeriksaan diselesaikan.",
+    "inspection_closed": "Pemeriksaan ini sudah selesai atau dibatalkan dan tidak boleh diubah.",
+    "spec_none_on_date": "Tiada spesifikasi produk ini yang terpakai pada tarikh pemeriksaan.",
+    "spec_choose": "Beberapa gred terpakai pada tarikh ini. Pilih spesifikasi.",
+    "parameter_unknown": "Satu keputusan ialah untuk parameter yang tiada dalam versi spesifikasi ini. Buka borang semula dan cuba lagi.",
+    "inspection_spec_change": "Spesifikasi hanya boleh diubah selagi tiada keputusan dimasukkan.",
+    "quantity_unit": "Berikan kuantiti beserta unitnya."
   },
   "common": {
     "cancel": "Batal",
@@ -409,7 +406,8 @@
     "reverseHint": "Lot-lotnya keluar daripada stok. Tidak boleh dilakukan sekiranya mana-mana daripadanya telah dirizab atau digunakan.",
     "reason": "Sebab",
     "reverseConfirm": "Balikkan penerimaan",
-    "reversed": "{ref} dibalikkan"
+    "reversed": "{ref} dibalikkan",
+    "reversedBy": "Dibalikkan {date} · {reason}"
   },
   "grn": {
     "title": "Terima barangan",
@@ -427,7 +425,6 @@
     "accepted": "Diterima",
     "rejected": "Ditolak",
     "rejectionReason": "Sebab ditolak",
-    "lotNo": "No. lot",
     "lotAuto": "Dijana",
     "batchNo": "No. batch",
     "mfg": "Dibuat pada",
@@ -436,7 +433,11 @@
     "nothingIncluded": "Tandakan sekurang-kurangnya satu baris untuk diterima.",
     "post": "{count, plural, one {Siarkan penerimaan (# baris)} other {Siarkan penerimaan (# baris)}}",
     "posted": "{ref} disiarkan",
-    "postedHint": "Lot-lot menunggu QC."
+    "postedHint": "Lot-lot menunggu QC.",
+    "bin": "Rak atau kawasan",
+    "lotAssigned": "Nombor lot diberikan semasa anda menyiarkan.",
+    "intro": "Kuantiti yang diterima menjadi lot dalam stok; yang ditolak tidak pernah masuk stok.",
+    "postedLots": "{count, plural, one {# lot ada dalam stok.} other {# lot ada dalam stok.}}"
   },
   "grnList": {
     "title": "Penerimaan barangan",
@@ -448,7 +449,9 @@
     "lots": "Lot",
     "status": "Status",
     "emptyTitle": "Belum ada barangan diterima",
-    "emptyBody": "Terima barangan terhadap pesanan belian yang dikeluarkan; kuantiti yang diterima menjadi lot."
+    "emptyBody": "Terima barangan terhadap pesanan belian yang dikeluarkan; kuantiti yang diterima menjadi lot.",
+    "place": "Tempat",
+    "searchRef": "Cari nombor penerimaan atau rujukan penghantaran"
   },
   "stock": {
     "title": "Stok",
@@ -477,7 +480,6 @@
     "warehouse": "Gudang",
     "mfg": "Dibuat",
     "expiry": "Tamat",
-    "qc": "QC",
     "receipt": "Penerimaan",
     "openLot": "Buka lot",
     "showLots": "Tunjuk lot",
@@ -525,7 +527,10 @@
     "files": "Fail",
     "receipt": "Penerimaan barangan",
     "unitCost": "Kos seunit",
-    "received": "Diterima"
+    "received": "Diterima",
+    "holdReason": "Sebab ditahan",
+    "holdReasonRequired": "Nyatakan sebab lot ditahan.",
+    "releaseReason": "Sebab"
   },
   "allocate": {
     "title": "Rizab stok",
@@ -542,7 +547,12 @@
     "reserve": "Rizab",
     "reserveFrom": "Rizab daripada {lot}",
     "confirm": "{count, plural, =0 {Rizab} one {Rizab daripada # lot} other {Rizab daripada # lot}}",
-    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}"
+    "done": "{count, plural, one {Dirizabkan daripada # lot} other {Dirizabkan daripada # lot}} untuk {ref}",
+    "line": "Baris",
+    "pickLine": "Pilih baris",
+    "noLine": "Tiada baris dalam pesanan atau penghantaran ini untuk produk ini.",
+    "noOrders": "Tiada pesanan terbuka.",
+    "noShipments": "Tiada penghantaran aktif."
   },
   "opening": {
     "title": "Tambah stok pembukaan",
@@ -551,23 +561,63 @@
     "warehouseRequired": "Pilih gudang",
     "quantity": "Kuantiti ({unit})",
     "confirm": "Tambah lot",
-    "done": "Lot {lot} ditambah"
+    "done": "Lot {lot} ditambah",
+    "reason": "Sebab",
+    "reasonRequired": "Nyatakan sebab anda menambah stok ini.",
+    "lotAssigned": "Nombor lot diberikan semasa anda menambah lot."
   },
   "inspect": {
     "title": "Rekod pemeriksaan",
-    "description": "Keputusan menetapkan status QC setiap lot.",
+    "description": "Masukkan apa yang ditemui oleh ujian. Sistem menilai setiap keputusan berdasarkan spesifikasi.",
     "agency": "Agensi",
     "date": "Diperiksa pada",
-    "lots": "Lot",
-    "result": "Keputusan",
-    "sets": "Lot menjadi: {status}",
-    "report": "Tambah laporan pemeriksaan",
-    "reportHint": "PDF atau imej",
-    "reportLabel": "Laporan pemeriksaan · {agency}",
     "notes": "Nota",
     "confirm": "Simpan pemeriksaan",
-    "done": "{ref} disimpan · lot {status}",
-    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…"
+    "agencyPlaceholder": "SGS, Intertek, Bureau Veritas…",
+    "lot": "Lot",
+    "type": "Jenis pemeriksaan",
+    "types": {
+      "incoming": "Barang masuk",
+      "pre_shipment": "Sebelum penghantaran",
+      "production": "Pengeluaran",
+      "retest": "Ujian semula"
+    },
+    "spec": "Spesifikasi",
+    "specInForce": "Versi yang berkuat kuasa pada tarikh pemeriksaan",
+    "specVersion": "{grade} · versi {revision}",
+    "inspector": "Pemeriksa",
+    "sample": "Rujukan sampel",
+    "quantity": "Kuantiti diuji",
+    "results": "Keputusan",
+    "resultsHint": "Biarkan parameter kosong jika tidak diuji.",
+    "limit": "Had",
+    "resultFor": "Keputusan untuk {name}",
+    "remarksFor": "Catatan untuk {name}",
+    "noSpec": "Tiada spesifikasi produk ini yang terpakai pada tarikh itu. Tambah satu di bawah spesifikasi produk.",
+    "chooseSpec": "Beberapa gred terpakai pada tarikh ini. Pilih spesifikasi.",
+    "saved": "{ref} disimpan · {outcome}",
+    "open": "Buka",
+    "outcome": "Hasil keseluruhan",
+    "complete": "Selesaikan pemeriksaan",
+    "completeHint": "Menyelesaikan akan mengunci keputusan ujian.",
+    "completed": "{ref} selesai",
+    "saveResults": "Simpan keputusan ujian",
+    "resultsSaved": "Keputusan ujian disimpan",
+    "disposition": "Keputusan tentang barang",
+    "dispositions": {
+      "accepted": "Diterima",
+      "rejected": "Ditolak",
+      "on_hold": "Ditahan"
+    },
+    "dispositionReason": "Sebab",
+    "concessionHint": "Menerima barang yang tidak lulus memerlukan sebab (konsesi).",
+    "saveDisposition": "Simpan keputusan",
+    "dispositionSaved": "Keputusan disimpan",
+    "needsReview": "Perlu disemak",
+    "notTested": "Tidak diuji",
+    "close": "Tutup",
+    "reportOnly": "Laporan sahaja",
+    "openRef": "Buka {ref}"
   },
   "coaScreen": {
     "title": "Sijil analisis · {lot}",
@@ -761,7 +811,8 @@
     },
     "goodsClass": {
       "input": "Input",
-      "capital_goods": "Barangan modal"
+      "capital_goods": "Barangan modal",
+      "tools": "Acuan, die dan alatan"
     },
     "basis": {
       "per_unit": "Setiap unit keluaran",

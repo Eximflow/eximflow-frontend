@@ -164,7 +164,6 @@ const IDENTICAL_OK = new Map<string, string>([
   ["purchasing.terms.incoterm", "Incoterm, the trade term used as written"],
   ["purchasing.docs.version", "v and version argument, a version format"],
   ["purchasing.stock.sku", "SKU, the stock keeping unit code"],
-  ["purchasing.stock.qc", "QC, the quality control code"],
   ["purchasing.lot.qcTab", "QC, the quality control code"],
   ["purchasing.inspect.agencyPlaceholder", "SGS, Intertek and Bureau Veritas, inspection agency names"],
   ["purchasing.send.whatsapp", "WhatsApp product name"],
@@ -257,6 +256,7 @@ const LOANWORD_GLOBAL = new Map<string, string>([
   ["challan", "challan, the dispatch note used as written"],
   ["notify", "Notify party, the shipping term used as written"],
   ["gstr", "GSTR-1, the Indian goods and services tax return form name (IGST refund check)"],
+  ["ıcegate", "ICEGATE, the Indian customs portal name (refund account status, #366)"],
   ["gstın", "GSTIN, the Indian goods and services tax registration number name (IGST refund check)"],
   ["json", "JSON, the file format name of the downloaded return (IGST refund check)"],
 ]);

@@ -201,6 +201,7 @@
     "noMatchesBody": "Cambi o rimuova i filtri per vedere di più.",
     "noAccessTitle": "Non ha accesso a questo",
     "noAccessGeneric": "Il Suo ruolo non include questo.",
+    "noAccessCosts": "Il Suo ruolo non può vedere costi e margini.",
     "noAccessNamed": "Il Suo ruolo non può {verb} {what}.",
     "verbSee": "vedere",
     "verbApprove": "approvare",
@@ -621,10 +622,12 @@
     "nothing": "Il pacchetto {country} non richiede nulla qui."
   },
   "import": {
+    "singular": {"parties": "azienda", "products": "prodotto", "contacts": "contatto"},
     "kinds": {
       "parties": "soggetti",
       "products": "prodotti",
-      "contacts": "contatti"
+      "contacts": "contatti",
+      "open_shipments": "spedizioni aperte"
     },
     "unavailable": {
       "title": "Questa importazione non può ancora essere aperta qui",
@@ -675,7 +678,7 @@
     "fixBody": "Modifichi le celle qui; ogni riga viene riverificata man mano. Le righe che non corregge vengono saltate.",
     "validCount": "{count} pronte",
     "invalidCount": "{count} con problemi",
-    "duplicateCount": "{count} già presenti in EximFlow",
+    "duplicateCount": "righe duplicate ({count})",
     "confirmTitle": "Crea {noun}",
     "skippedTitle": "{count, plural, one {# riga verrà saltata} other {# righe verranno saltate}}",
     "invalidSkipped": "{count, plural, one {# riga con problemi} other {# righe con problemi}}",
@@ -691,7 +694,8 @@
     "kindLabels": {
       "parties": "Soggetti",
       "products": "Prodotti",
-      "contacts": "Contatti"
+      "contacts": "Contatti",
+      "open_shipments": "spedizioni aperte"
     }
   },
   "doc": {

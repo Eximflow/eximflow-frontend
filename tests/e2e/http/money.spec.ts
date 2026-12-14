@@ -261,11 +261,7 @@ test("AC1 · finalising an invoice locks it and gives it its number", async ({ p
   invoiceB = await getInvoice(invoiceB.id);
 });
 
-// BUG, BE #784 (found by this test, gate run 48441520557): the invoice's Print opens /print/commercial-invoice/<id>, which asks the
-// backend for GET /print-data/<kind>/<id>. That endpoint doesn't exist on backend dev (lib/print/api.ts marks it MOCK), so
-// the preview never renders a sheet ("print-stack" article.pr-sheet not found) and there is no PDF to save.
-// Lives in: components/print/print-preview-screen.tsx + lib/print/api.ts (needs a backend print-data endpoint).
-test.fixme("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
+test("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
   // The print preview calls window.print (the browser's "Save as PDF"): count the call instead of opening the dialog.
   await page.addInitScript(() => {
     const w = window as unknown as { __printed: number };
@@ -280,7 +276,11 @@ test.fixme("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
   await page.getByRole("button", { name: "More actions" }).first().click();
   await page.getByRole("menuitem", { name: "Print" }).click();
   await expect(page).toHaveURL(new RegExp(`/print/commercial-invoice/${invoiceA.id}`));
-  await expect(page.locator('[data-testid="print-stack"] article.pr-sheet').first()).toBeVisible();
+  const paper = page.locator('[data-testid="print-stack"] article.pr-sheet').first();
+  await expect(paper).toBeVisible();
+  await expect(paper).toContainText(invoiceA.ref!);
+  await expect(paper).toContainText(invoiceA.currency);
+  await expect(paper).toContainText(/1,?000\.00/);
   await page.getByRole("button", { name: /Print or save PDF/ }).first().click();
   expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
 });
@@ -352,11 +352,7 @@ test("AC3 · the ageing screen lists the buyer's short 8.00 (USD)", async ({ pag
   await expect(row).toContainText("8.00");
 });
 
-// BUG, confirmed by gate run 48456682871: at the default base currency (INR) the screen says "Nobody owes you anything"
-// although the API lists this USD buyer's short 8.00. components/money/ageing/ageing-screen.tsx passes
-// `currency: base ?? baseCurrency` to useAgeing, and the backend treats `currency` as an invoice-currency filter, so
-// the base (reporting) currency hides every invoice in another currency. The ?base=USD tests above are the workaround.
-test.fixme("AC3 · the ageing screen at the default base currency lists the buyer", async ({ page }) => {
+test("AC3 · the ageing screen at the default base currency lists the buyer", async ({ page }) => {
   await signIn(page, { workspace: "meridian", person: "finance" });
   const table = await openAgeing(page, "");
   await expect(table.getByRole("row", { name: new RegExp(escapeRe(buyerName)) })).toBeVisible();
@@ -454,11 +450,7 @@ async function arrangeProceeds() {
   claimId = claim.id;
 }
 
-// BUG, FE #334 (found by this test, gate run 48451712869): "Map remittance" answers 428 "Send the If-Match header from your last
-// read." The backend's POST /irms/{id}/allocations requires If-Match (parse_if_match), but paymentsHttp/proceedsHttp
-// allocateRemittance (lib/api/proceeds/http.ts) and useAllocateRemittance (lib/api/proceeds/hooks.ts) never send the
-// remittance's ETag. The same goes for undoRemittanceAllocation. The next test maps it through the API instead.
-test.fixme("AC4 · the remittance maps to the two invoices", async ({ page }) => {
+test("AC4 · map the remittance once, record proceeds and update the money track", async ({ page }) => {
   await arrangeProceeds();
   await signIn(page, { workspace: "meridian", person: "finance" });
   // Map the remittance: 995.50 to invoice A, the rest (484.50) to invoice B.
@@ -484,19 +476,10 @@ test.fixme("AC4 · the remittance maps to the two invoices", async ({ page }) =>
   const share = new Map(mapped.allocations.map((a) => [a.invoice_id, a.amount]));
   expect(share.get(invoiceA.id)).toBe("995.5000");
   expect(share.get(invoiceB.id)).toBe("484.5000");
-});
 
-test("AC4 · the proof of proceeds and the incentive credit update the money track", async ({ page }) => {
-  await arrangeProceeds();
+  expect(mapped.allocations).toHaveLength(2);
   const f = finance();
-  // Arranged through the API, always: the screen's mapping is the fixme test above (FE #334, the app sends no If-Match).
-  const current = (await call<Remittance & { version: number }>(f, "GET", `/irms/${irmId}`)).body;
-  await call(f, "POST", `/irms/${irmId}/allocations`, {
-    ifMatch: etagOf(current.version),
-    body: { lines: [{ invoice_id: invoiceA.id, amount: "995.50" }, { invoice_id: invoiceB.id, amount: "484.50" }] },
-  });
   const claim = { id: claimId };
-  await signIn(page, { workspace: "meridian", person: "finance" });
 
   // 1. Proof of proceeds: the bank advice for invoice A through the UI, the rest of the steps arranged.
   const records = (await call<{ items: Realisation[] }>(f, "GET", "/realisations", { query: { shipment_id: shipment.id } })).body.items;

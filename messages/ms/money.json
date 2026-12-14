@@ -271,7 +271,49 @@
     "undoConfirm": "Batalkan padanan",
     "undoneToast": "Padanan kepada {invoice} dibatalkan",
     "forwardTitle": "Perlindungan kontrak hadapan",
-    "forwardAtRate": "pada {rate}"
+    "forwardAtRate": "pada {rate}",
+    "dispute": {
+      "title": "Pertikaian caj bank",
+      "empty": "Belum ada jawapan bank direkodkan.",
+      "record": "Rekodkan jawapan bank",
+      "withdraw": "Tarik balik jawapan",
+      "refunded": "{amount} dikembalikan pada {date}",
+      "declined": "Ditolak pada {date}",
+      "referenceLine": "Rujukan bank {reference}",
+      "dialogTitle": "Rekodkan jawapan bank",
+      "dialogBody": "Jawapan tidak boleh disunting. Untuk membetulkannya, tarik balik jawapan itu dan rekodkan yang baharu.",
+      "outcome": "Keputusan",
+      "optionRefunded": "Bank mengembalikan",
+      "optionDeclined": "Bank menolak",
+      "amount": "Jumlah yang dikembalikan ({currency})",
+      "upTo": "Sehingga {amount}",
+      "answeredOn": "Dijawab pada",
+      "reference": "Rujukan bank",
+      "notes": "Nota",
+      "submit": "Rekodkan jawapan",
+      "recorded": "Jawapan bank telah direkodkan.",
+      "withdrawTitle": "Tarik balik jawapan bank?",
+      "withdrawBody": "Caj berlebihan akan disenaraikan semula jika masih berkenaan.",
+      "withdrawConfirm": "Tarik balik jawapan",
+      "withdrawn": "Jawapan bank telah ditarik balik.",
+      "exists": "Jawapan bank sudah direkodkan untuk penerimaan ini. Tarik balik dahulu untuk merekodkan jawapan yang lain.",
+      "issue": {
+        "amount_required": "Masukkan jumlah yang dikembalikan bank.",
+        "number": "Masukkan nombor.",
+        "not_positive": "Masukkan jumlah melebihi sifar.",
+        "above_charges": "Pemulangan tidak boleh melebihi caj bank ({charges}).",
+        "precision": "Jumlah dalam {currency} tidak boleh mempunyai tempat perpuluhan sebanyak itu.",
+        "date_required": "Masukkan tarikh jawapan bank.",
+        "date_future": "Tarikh tidak boleh pada masa hadapan.",
+        "reference_long": "Gunakan paling banyak 120 aksara.",
+        "notes_long": "Gunakan paling banyak 500 aksara."
+      }
+    },
+    "draft": {
+      "button": "Draf nota kredit",
+      "nothingOutstanding": "Invois ini tiada baki tertunggak, jadi tiada bayaran singkat untuk dikreditkan.",
+      "openMatching": "Buka pemadanan resit"
+    }
   },
   "allocate": {
     "title": "Padankan bayaran",

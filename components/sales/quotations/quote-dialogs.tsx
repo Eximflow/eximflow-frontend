@@ -24,6 +24,12 @@ import {
 } from "@/lib/api/quotations/logic";
 import { quotationsApi, useDecideMargin, useQuotationVersions, useRecordResponse, useReviseQuotation } from "@/lib/api/quotations";
 import { Amount, useSalesT, useSalesTx, useToday, ScrollX } from "../shared";
+// --- draft with AI part 2
+import { useFormDraft } from "@/components/ai";
+import { useUiT } from "@/components/ui/i18n";
+import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
+import { applyResponseDraft, responseCurrent } from "./response-draft";
+// --- end draft with AI part 2
 
 /* ------------------------------------------------------------------ QUO-05 Revise */
 
@@ -308,7 +314,43 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const outcome = previewOutcome(lines.map((l) => l.decision));
-  const setLine = (i: number, patch: Partial<ResponseFormLine>) => setLines((ls) => ls.map((l, n) => (n === i ? { ...l, ...patch } : l)));
+  const setLine = (i: number, patch: Partial<ResponseFormLine>) => {
+    setPick((p) => p.filter((x) => x !== i)); // draft with AI part 2: the person has handled this row
+    setLines((ls) => ls.map((l, n) => (n === i ? { ...l, ...patch } : l)));
+  };
+
+  // --- draft with AI part 2
+  const ui = useUiT();
+  const draftOutcome = useDraftOutcome();
+  // Counter prices and quantities read from the buyer's email stay marked until the person types over them.
+  const [sourced, setSourced] = useState<readonly string[]>([]);
+  // Rows the draft could not match to a quotation line: the person checks which line they are for.
+  const [pick, setPick] = useState<readonly number[]>([]);
+  const draft = useFormDraft({
+    kind: "counter_offer",
+    subject: { type: "quotation", id: q.id },
+    outcome: draftOutcome,
+    // The description is context for the review: the dialog has no field for it.
+    only: (path) => !/^lines\.\d+\.description$/.test(path),
+    current: () => responseCurrent({ lines, note }),
+    apply: (fields, d) => {
+      const r = applyResponseDraft({ lines, note }, fields, d);
+      if (r.applied.length) {
+        setLines(r.state.lines);
+        setNote(r.state.note);
+        setSourced((p) => [...new Set([...p, ...r.fromSource])]);
+        setPick((p) => [...new Set([...p, ...r.pick])]);
+      }
+      return r.applied;
+    },
+  });
+  const close = () => {
+    draftOutcome.discarded();
+    onClose();
+  };
+  const unmark = (key: string) => setSourced((p) => p.filter((x) => x !== key));
+  const fromSource = (key: string) => (sourced.includes(key) ? <span className="text-warn-ink">{ui("ai.draft.fromSourceNote")}</span> : undefined);
+  // --- end draft with AI part 2
 
   const submit = async () => {
     const e = validateResponse(lines);
@@ -316,7 +358,9 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
     if (Object.keys(e).length) return;
     setError(null);
     try {
-      await record.mutateAsync({ id: q.id, body: responseBody(lines, { channel: channel as never, note: note.trim() || null, received_at: receivedOn ? new Date(`${receivedOn}T12:00:00Z`).toISOString() : undefined }) });
+      const body = responseBody(lines, { channel: channel as never, note: note.trim() || null, received_at: receivedOn ? new Date(`${receivedOn}T12:00:00Z`).toISOString() : undefined });
+      await record.mutateAsync({ id: q.id, body });
+      draftOutcome.saved(body); // draft with AI part 2
       toast(t("response.recorded", { outcome: tx(`response.outcomes.${outcome}`) }), { tone: "ok" });
       onClose();
     } catch (err) {
@@ -325,18 +369,29 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
   };
 
   return (
+    <>
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={close}
       size="lg"
       title={t("response.title", { ref: q.ref })}
-      description={t("response.description")}
+      description={
+        <span className="flex flex-col items-start gap-2 max-md:items-stretch">
+          {t("response.description")}
+          {/* draft with AI part 2: in the dialog header */}
+          {draft.available && (
+            <Button variant="ai" size="sm" className="max-md:min-h-11" onClick={draft.open} loading={draft.pending}>
+              {ui("ai.draft.button")}
+            </Button>
+          )}
+        </span>
+      }
       footer={
         <>
           <span className="me-auto text-[13px] text-ink-3 max-md:me-0">
             {t("response.outcome")}: <strong className="font-semibold text-ink">{tx(`response.outcomes.${outcome}`)}</strong>
           </span>
-          <Button variant="ghost" onClick={onClose}>
+          <Button variant="ghost" onClick={close}>
             {t("common.cancel")}
           </Button>
           <Button variant="primary" onClick={() => void submit()} loading={record.isPending}>
@@ -370,10 +425,15 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
                     items={(["accepted", "rejected", "counter"] as const).map((d) => ({ key: d, label: tx(`response.decisions.${d}`) }))}
                   />
                 </div>
+                {pick.includes(i) && (
+                  <p role="note" className="m-0 text-[12.5px] text-warn-ink">
+                    {t("costing.draft.pickLine")}
+                  </p>
+                )}
                 {l.decision === "counter" && (
                   <div className="grid grid-cols-2 gap-3">
-                    <NumberInput label={t("response.counterPrice", { currency: q.currency })} value={l.counter_unit_price} onChange={(v) => setLine(i, { counter_unit_price: v })} scale={4} min="0" error={errors[`lines.${i}.counter_unit_price`] ?? errors[`lines.${i}`]} />
-                    <NumberInput label={t("response.counterQty", { unit: ql?.unit ?? "" })} value={l.counter_quantity} onChange={(v) => setLine(i, { counter_quantity: v })} scale={3} min="0" error={errors[`lines.${i}.counter_quantity`]} />
+                    <NumberInput label={t("response.counterPrice", { currency: q.currency })} value={l.counter_unit_price} onChange={(v) => { unmark(`${i}.counter_unit_price`); setLine(i, { counter_unit_price: v }); }} scale={4} min="0" error={errors[`lines.${i}.counter_unit_price`] ?? errors[`lines.${i}`]} hint={fromSource(`${i}.counter_unit_price`)} />
+                    <NumberInput label={t("response.counterQty", { unit: ql?.unit ?? "" })} value={l.counter_quantity} onChange={(v) => { unmark(`${i}.counter_quantity`); setLine(i, { counter_quantity: v }); }} scale={3} min="0" error={errors[`lines.${i}.counter_quantity`]} hint={fromSource(`${i}.counter_quantity`)} />
                   </div>
                 )}
               </li>
@@ -388,6 +448,8 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
         )}
       </DialogBody>
     </Dialog>
+    {draft.element /* draft with AI part 2 */}
+    </>
   );
 }
 

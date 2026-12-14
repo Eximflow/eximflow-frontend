@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Soggetti",
       "products": "Prodotti",
-      "contacts": "Contatti"
+      "contacts": "Contatti",
+      "open_shipments": "spedizioni aperte"
     },
     "kindHelp": {
       "parties": "Clienti, fornitori, spedizionieri e banche.",
       "products": "SKU con codici HS, unità e origine.",
-      "contacts": "Persone presso i Suoi soggetti, con e-mail e telefono."
+      "contacts": "Persone presso i Suoi soggetti, con e-mail e telefono.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Avvia importazione",
     "planned": "Prossimamente: {list}.",
@@ -492,6 +494,18 @@
         "next_value": "Numero successivo"
       },
       "alreadyHaveShort": "Già in EximFlow"
+    },
+    "templates": {
+      "title": "I tuoi documenti somigliano a questi modelli",
+      "reading": "I suggerimenti compaiono quando la lettura è terminata.",
+      "files": "{count, plural, one {# file somiglia a questo} other {# file somigliano a questo}}",
+      "make": "Crea un modello da questo",
+      "makeNamed": "Crea un modello da questo: {type}, {name}",
+      "askAdmin": "Chiedi a un amministratore di creare modelli dai tuoi documenti.",
+      "manual": "Crea un modello da un esempio nella pagina dei modelli.",
+      "notKept": "Questo file non è stato conservato. Carica invece un esempio nella pagina dei modelli.",
+      "error": "Non è stato possibile caricare i suggerimenti.",
+      "retry": "Riprova"
     }
   }
 }
