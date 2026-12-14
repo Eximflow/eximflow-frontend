@@ -673,6 +673,7 @@
     "emailsHint": "쉼표, 공백 또는 줄바꿈으로 구분하세요.",
     "roleLabel": "역할",
     "parse": {
+      "duplicates": "제외된 중복 주소 ({count}): {list}",
       "valid": "{count, plural, other {새 이메일 주소 #개}}로 초대됩니다",
       "invalid": "이메일 주소가 아닙니다: {list}",
       "members": "이미 구성원입니다: {list}",

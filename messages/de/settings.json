@@ -673,6 +673,7 @@
     "emailsHint": "Trennen Sie sie durch Kommas, Leerzeichen oder Zeilenumbrüche.",
     "roleLabel": "Rolle",
     "parse": {
+      "duplicates": "Ignorierte Duplikate ({count}): {list}",
       "valid": "{count, plural, one {# neue Adresse wird} other {# neue Adressen werden}} eingeladen",
       "invalid": "Keine E-Mail-Adressen: {list}",
       "members": "Bereits Mitglieder: {list}",

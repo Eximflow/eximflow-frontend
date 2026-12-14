@@ -462,6 +462,7 @@ export function InviteForm({ onDone, onCancel, compact }: { onDone?: () => void;
       {text.trim() && (
         <ul aria-live="polite" className="m-0 flex list-none flex-col gap-1 rounded-control bg-subtle p-3 text-[12.5px]">
           {parsed.valid.length > 0 && <Line tone="ok" text={t("users.parse.valid", { count: parsed.valid.length })} />}
+          {parsed.duplicates.length > 0 && <Line tone="neutral" text={t("users.parse.duplicates", { count: parsed.duplicates.length, list: [...new Set(parsed.duplicates)].join(", ") })} />}
           {parsed.invalid.length > 0 && <Line tone="block" text={t("users.parse.invalid", { list: parsed.invalid.join(", ") })} />}
           {parsed.members.length > 0 && <Line tone="neutral" text={t("users.parse.members", { list: parsed.members.join(", ") })} />}
           {parsed.invited.length > 0 && <Line tone="neutral" text={t("users.parse.invited", { list: parsed.invited.join(", ") })} />}

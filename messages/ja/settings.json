@@ -673,6 +673,7 @@
     "emailsHint": "カンマ、スペース、または改行で区切ってください。",
     "roleLabel": "役割",
     "parse": {
+      "duplicates": "除外した重複 ({count}): {list}",
       "valid": "{count, plural, other {新しいアドレス # 件}}に招待を送信します",
       "invalid": "メールアドレスではありません：{list}",
       "members": "すでにメンバーです：{list}",

@@ -673,6 +673,7 @@
     "emailsHint": "Separi con virgole, spazi o a capo.",
     "roleLabel": "Ruolo",
     "parse": {
+      "duplicates": "Duplicati ignorati ({count}): {list}",
       "valid": "{count, plural, one {# nuovo indirizzo} other {# nuovi indirizzi}} verrà invitato",
       "invalid": "Non sono indirizzi e-mail: {list}",
       "members": "Già membri: {list}",

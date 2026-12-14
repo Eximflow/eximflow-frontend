@@ -673,6 +673,7 @@
     "emailsHint": "Pisahkan dengan koma, spasi, atau baris baru.",
     "roleLabel": "Peran",
     "parse": {
+      "duplicates": "Duplikat diabaikan ({count}): {list}",
       "valid": "{count, plural, other {# alamat baru}} akan diundang",
       "invalid": "Bukan alamat email: {list}",
       "members": "Sudah anggota: {list}",

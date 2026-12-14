@@ -673,6 +673,7 @@
     "emailsHint": "Séparez-les par des virgules, des espaces ou des retours à la ligne.",
     "roleLabel": "Rôle",
     "parse": {
+      "duplicates": "Doublons ignorés ({count}): {list}",
       "valid": "{count, plural, one {# nouvelle adresse sera invitée} other {# nouvelles adresses seront invitées}}",
       "invalid": "Pas des adresses e-mail : {list}",
       "members": "Déjà membres : {list}",

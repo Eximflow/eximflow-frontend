@@ -673,6 +673,7 @@
     "emailsHint": "Phân cách bằng dấu phẩy, dấu cách hoặc xuống dòng.",
     "roleLabel": "Vai trò",
     "parse": {
+      "duplicates": "Đã bỏ qua địa chỉ trùng ({count}): {list}",
       "valid": "{count, plural, one {# địa chỉ mới} other {# địa chỉ mới}} sẽ được mời",
       "invalid": "Không phải địa chỉ email: {list}",
       "members": "Đã là thành viên: {list}",

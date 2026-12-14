@@ -13,7 +13,7 @@ describe("members logic", () => {
     const members = await m.list();
     const invitations = (await m.invitations()).items;
     const r = parseInviteList("New.Person@meridian.example, asha@meridian-exports.example; chen.wei@meridian.example\nnot-an-email new.person@meridian.example", { members, invitations });
-    expect(r).toEqual({ valid: ["new.person@meridian.example"], invalid: ["not-an-email"], members: ["asha@meridian-exports.example"], invited: ["chen.wei@meridian.example"] });
+    expect(r).toEqual({ duplicates: ["new.person@meridian.example"], valid: ["new.person@meridian.example"], invalid: ["not-an-email"], members: ["asha@meridian-exports.example"], invited: ["chen.wei@meridian.example"] });
   });
   it("shows lapsed invitations as expired, makes initials, searches", () => {
     expect(shownInvitationStatus({ status: "sent", expires_at: "2000-01-01T00:00:00Z" })).toBe("expired");
@@ -69,4 +69,13 @@ describe("members mock adapter", () => {
   it("filters invitations by status", async () => {
     expect((await m.invitations({ status: ["failed"] })).items.map((i) => i.email)).toEqual(["amara.diallo@meridian.example"]);
   });
+});
+
+it("keeps only two outbound recipients and reports the duplicate and invalid entries", () => {
+  const empty = { members: [], invitations: [] };
+  const r = parseInviteList("a@test.example b@test.example A@test.example tester@@bad", empty);
+  expect(r.valid).toEqual(["a@test.example", "b@test.example"]);
+  expect(r.duplicates).toEqual(["a@test.example"]);
+  expect(r.invalid).toEqual(["tester@@bad"]);
+  expect(parseInviteList("tester@@bad", empty).valid).toHaveLength(0);
 });

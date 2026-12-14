@@ -673,6 +673,7 @@
     "emailsHint": "以逗號、空格或換行分隔。",
     "roleLabel": "身份",
     "parse": {
+      "duplicates": "已略過重複項 ({count}): {list}",
       "valid": "將會邀請 {count, plural, other {# 個新地址}}",
       "invalid": "並非電郵地址：{list}",
       "members": "已是成員：{list}",

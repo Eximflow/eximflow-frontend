@@ -673,6 +673,7 @@
     "emailsHint": "请用逗号、空格或换行分隔。",
     "roleLabel": "角色",
     "parse": {
+      "duplicates": "已忽略重复项 ({count}): {list}",
       "valid": "将邀请{count, plural, other {# 个新地址}}",
       "invalid": "不是邮箱地址：{list}",
       "members": "已是成员：{list}",
