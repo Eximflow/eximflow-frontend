@@ -305,7 +305,7 @@ export function ClaimScreen({ id }: { id: string }) {
         rail={
           c
             ? {
-                deadlines: deadlines.map((d) => ({ id: d.code, label: t(`claims.deadline.${d.code}`), at: `${d.due}T00:00:00Z` })),
+                deadlines: deadlines.map((d) => ({ id: d.code, label: t(`claims.deadline.${d.code}`), at: d.due })),
                 related: [
                   ...(c.shipment_ref ? [{ id: "shipment", ref: c.shipment_ref, label: t("claims.col.shipment"), type: "shipment", href: c.shipment_id ? `/shipments/${c.shipment_ref}` : undefined }] : []),
                   ...(c.sales_order_ref ? [{ id: "so", ref: c.sales_order_ref, label: t("claims.col.salesOrder"), type: "sales_order", href: `/sales/orders?q=${encodeURIComponent(c.sales_order_ref)}` }] : []),
