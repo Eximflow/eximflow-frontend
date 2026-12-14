@@ -69,3 +69,14 @@ test.describe("Tally matches to review (TLY-01)", () => {
     if (isPhone(page)) await noHorizontalScroll(page);
   });
 });
+
+test("sync log filters stay inside the panel on small phones", async ({ page }) => {
+  await page.goto("/integrations/tally");
+  const panel = page.locator("section[aria-labelledby=tally-log-h]");
+  await expect(panel.getByRole("combobox").first()).toBeVisible();
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 820 });
+    await noHorizontalScroll(page);
+    expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
