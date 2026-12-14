@@ -196,6 +196,7 @@
       "lc_expiry": "신용장 만료",
       "payment_due": "결제 기한",
       "realisation_due": "수출대금 회수 기한",
+      "guarantee_expiry": "은행 보증 만료",
       "licence_expiry": "허가 만료",
       "certificate_expiry": "증명서 만료",
       "task_due": "업무"

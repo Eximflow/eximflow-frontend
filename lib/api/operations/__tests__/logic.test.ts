@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  CALENDAR_TONE,
   activityByDay,
   addDaysTo,
   applyTaskUpdate,
@@ -217,6 +218,16 @@ describe("activity", () => {
 });
 
 describe("deadlines calendar", () => {
+  it("links an all-day bank guarantee expiry without shifting the date in western time zones", () => {
+    const event = {
+      ...calendarSeed()[0], kind: "guarantee_expiry", subject_type: "bank_guarantee", subject_id: "bg-60",
+      all_day: true, at: "2027-02-12T00:00:00Z", ref: "BG-60", detail: null,
+    } as const;
+    expect(recordHref(event.subject_type, event.subject_id)).toBe("/guarantees/bg-60");
+    expect(CALENDAR_TONE[event.kind]).toBe("warn");
+    expect(eventsByDay([event], "America/New_York").get("2027-02-12")).toEqual([event]);
+  });
+
   it("builds a Monday-first month grid", () => {
     const r = monthRange("2026-12-15", "UTC");
     expect(r.days[0]).toBe("2026-11-30");
