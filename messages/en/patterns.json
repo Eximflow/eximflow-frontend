@@ -622,6 +622,7 @@
     "nothing": "The {country} pack asks for nothing here."
   },
   "import": {
+    "singular": {"parties": "party", "products": "product", "contacts": "contact"},
     "kinds": {
       "parties": "parties",
       "products": "products",
@@ -676,7 +677,7 @@
     "fixBody": "Edit cells right here; each row is checked again as you go. Rows you don't fix are skipped.",
     "validCount": "{count} ready",
     "invalidCount": "{count} with problems",
-    "duplicateCount": "{count} already in EximFlow",
+    "duplicateCount": "{count, plural, one {# duplicate row} other {# duplicate rows}}",
     "confirmTitle": "Create the {noun}",
     "skippedTitle": "{count, plural, one {# row will be skipped} other {# rows will be skipped}}",
     "invalidSkipped": "{count, plural, one {# row with problems} other {# rows with problems}}",

@@ -622,6 +622,7 @@
     "nothing": "{country} paketi burada bir şey istemiyor."
   },
   "import": {
+    "singular": {"parties": "firma", "products": "ürün", "contacts": "kişi"},
     "kinds": {
       "parties": "cari",
       "products": "ürün",
@@ -676,7 +677,7 @@
     "fixBody": "Hücreleri buradan düzenleyin; ilerledikçe her satır yeniden denetlenir. Düzeltmediğiniz satırlar atlanır.",
     "validCount": "{count} hazır",
     "invalidCount": "{count} sorunlu",
-    "duplicateCount": "{count} zaten EximFlow'da",
+    "duplicateCount": "yinelenen satırlar ({count})",
     "confirmTitle": "{noun} oluştur",
     "skippedTitle": "{count, plural, one {# satır atlanacak} other {# satır atlanacak}}",
     "invalidSkipped": "{count, plural, one {# sorunlu satır} other {# sorunlu satır}}",

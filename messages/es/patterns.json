@@ -622,6 +622,7 @@
     "nothing": "El paquete de {country} no pide nada aquí."
   },
   "import": {
+    "singular": {"parties": "empresa", "products": "producto", "contacts": "contacto"},
     "kinds": {
       "parties": "contrapartes",
       "products": "productos",
@@ -676,7 +677,7 @@
     "fixBody": "Edita las celdas aquí mismo; cada fila se vuelve a revisar sobre la marcha. Las filas que no corrijas se omiten.",
     "validCount": "{count} listas",
     "invalidCount": "{count} con problemas",
-    "duplicateCount": "{count} ya están en EximFlow",
+    "duplicateCount": "filas duplicadas ({count})",
     "confirmTitle": "Crear {noun}",
     "skippedTitle": "{count, plural, one {Se omitirá # fila} other {Se omitirán # filas}}",
     "invalidSkipped": "{count, plural, one {# fila con problemas} other {# filas con problemas}}",

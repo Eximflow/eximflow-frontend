@@ -622,6 +622,7 @@
     "nothing": "ชุดประเทศ {country} ไม่ต้องการข้อมูลในส่วนนี้"
   },
   "import": {
+    "singular": {"parties": "คู่ค้า", "products": "ผลิตภัณฑ์", "contacts": "ผู้ติดต่อ"},
     "kinds": {
       "parties": "คู่ค้า",
       "products": "สินค้า",
@@ -676,7 +677,7 @@
     "fixBody": "แก้ไขช่องตรงนี้ได้เลย แต่ละแถวจะถูกตรวจสอบอีกครั้งขณะที่คุณแก้ไข แถวที่คุณไม่แก้ไขจะถูกข้าม",
     "validCount": "{count} พร้อม",
     "invalidCount": "{count} มีปัญหา",
-    "duplicateCount": "{count} มีอยู่ใน EximFlow แล้ว",
+    "duplicateCount": "แถวซ้ำ ({count})",
     "confirmTitle": "สร้าง{noun}",
     "skippedTitle": "จะข้าม{count, plural, other {# แถว}}",
     "invalidSkipped": "{count, plural, other {# แถวที่มีปัญหา}}",

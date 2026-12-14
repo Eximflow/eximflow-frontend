@@ -622,6 +622,7 @@
     "nothing": "Paket {country} tidak meminta apa pun di sini."
   },
   "import": {
+    "singular": {"parties": "mitra", "products": "produk", "contacts": "kontak"},
     "kinds": {
       "parties": "mitra",
       "products": "produk",
@@ -676,7 +677,7 @@
     "fixBody": "Ubah sel langsung di sini; setiap baris diperiksa ulang saat Anda bekerja. Baris yang tidak Anda perbaiki akan dilewati.",
     "validCount": "{count} siap",
     "invalidCount": "{count} bermasalah",
-    "duplicateCount": "{count} sudah ada di EximFlow",
+    "duplicateCount": "baris duplikat ({count})",
     "confirmTitle": "Buat {noun}",
     "skippedTitle": "{count, plural, other {# baris akan dilewati}}",
     "invalidSkipped": "{count, plural, other {# baris bermasalah}}",
