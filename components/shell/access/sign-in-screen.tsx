@@ -59,24 +59,37 @@ export function SignInScreen() {
   const continueParam = isClerk && params.get("continue") === "1";
   const continuing = continueParam && org?.isSignedIn === true;
   const started = useRef(false);
+  const [openFailed, setOpenFailed] = useState(false);
   const justOut = useJustSignedOut();
 
   useEffect(() => {
-    if (!continuing || !org || started.current) return;
+    if (!continuing || !org || started.current || openFailed) return;
     started.current = true;
     void (async () => {
+      let timer: number | undefined;
       try {
-        if (org.activeOrgId) return router.replace(next);
-        const [first] = await org.memberOrgIds();
-        if (!first) return router.replace("/sign-up?new=1");
-        await org.setActiveOrg(first);
-        client.clear();
+        const timeout = new Promise<never>((_, reject) => {
+          timer = window.setTimeout(() => reject(new Error("Workspace selection timed out")), 15000);
+        });
+        if (!org.activeOrgId) {
+          let [first] = await Promise.race([org.memberOrgIds(), timeout]);
+          // Clerk can finish signup before the new membership is visible on the first read.
+          if (!first && next === "/onboarding") {
+            await new Promise((resolve) => window.setTimeout(resolve, 500));
+            [first] = await Promise.race([org.memberOrgIds(), timeout]);
+          }
+          if (!first) return router.replace("/sign-up?new=1");
+          await Promise.race([org.setActiveOrg(first), timeout]);
+        }
+        if (!org.activeOrgId || next === "/onboarding") client.clear();
         router.replace(next);
       } catch {
-        router.replace(next);
+        setOpenFailed(true);
+      } finally {
+        window.clearTimeout(timer);
       }
     })();
-  }, [continuing, org, next, client, router]);
+  }, [continuing, org, next, client, router, openFailed]);
   const people = DEMO_SUBJECTS.map((s) => DEMO_IDENTITIES[s]);
   const enter = (u: DemoIdentity) => {
     setPending(u.subject);
@@ -100,7 +113,14 @@ export function SignInScreen() {
       {(params.get("signedOut") || justOut) && <Notice tone="ok">{t("access.signIn.signedOut")}</Notice>}
       {params.get("reset") && <Notice tone="ok">{t("access.signIn.resetDone")}</Notice>}
       {isClerk && <ClerkOrgBridge onReady={onReady} />}
-      {continueParam && (!org || org.isSignedIn) ? (
+      {continuing && openFailed ? (
+        <AuthCard>
+          <Notice tone="block">{t("access.signUp.errors.openFailed")}</Notice>
+          <button type="button" className={authPrimary} onClick={() => { started.current = false; setOpenFailed(false); }}>
+            {t("common.retry")}
+          </button>
+        </AuthCard>
+      ) : continueParam && (!org || org.isSignedIn) ? (
         <div aria-busy="true" className="flex items-center gap-3 text-[14px] text-ink-3">
           <span aria-hidden="true" className="size-4 animate-spin rounded-full border-2 border-line border-t-action" />
           {t("access.signIn.continuing")}
