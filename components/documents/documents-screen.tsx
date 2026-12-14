@@ -100,6 +100,10 @@ export function DocumentsScreen() {
 
   // Dialog links may name the shipment by reference (`?generate=1&shipment=EXP-0409`): pass its id on.
   const shipmentForDialogs = shipmentParam ? (shipmentByRef.get(shipmentParam)?.id ?? shipmentParam) : null;
+  // The shipment checklist links with ?generate=SI&shipment_id=..., whereas
+  // the library uses ?generate=1&type=SI&record=....
+  const generateType = params.get("type") ?? params.get("generate");
+  const generateSource = params.get("record") ?? params.get("shipment_id") ?? shipmentForDialogs;
   const requiredParam = params.get("required");
   const requiredShipment = requiredParam ? (shipmentByRef.get(requiredParam)?.id ?? requiredParam) : null;
 
@@ -304,10 +308,10 @@ export function DocumentsScreen() {
       )}
       {params.get("generate") && (
         <GenerateDialog
-          key={shipmentForDialogs ?? "none"}
+          key={JSON.stringify([generateType, generateSource])}
           open
-          onClose={() => write({ generate: null, type: null, kind: null, record: null })}
-          initial={{ type: params.get("type"), kind: params.get("kind"), recordId: params.get("record") ?? shipmentForDialogs ?? shipmentFilter }}
+          onClose={() => write({ generate: null, type: null, kind: null, record: null, shipment_id: null })}
+          initial={{ type: generateType, kind: params.get("kind"), recordId: generateSource ?? shipmentFilter }}
         />
       )}
       {requiredShipment && <RequirementsDrawer key={requiredShipment} open shipmentId={requiredShipment} onClose={() => write({ required: null })} />}
