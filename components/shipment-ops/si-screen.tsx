@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useAiFeature } from "@/lib/api/me";
 import { isApiError, isConflictError } from "@/lib/api/core/errors";
 import { usePermission } from "@/lib/permissions";
+import { useT } from "@/lib/i18n";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
@@ -20,6 +21,7 @@ import {
   useSaveShippingInstructions,
   useSendShippingInstructions,
   useShippingInstructions,
+  useSiDelivery,
   useUndoShippingInstructionsSend,
   type MessageChannel,
   type ShippingInstructions,
@@ -213,7 +215,7 @@ function Si({ facts }: { facts: ShipmentFacts }) {
           q.error ? <ErrorPanel error={q.error} onRetry={() => q.refetch()} /> : <FormSkeleton />
         ) : (
           <>
-            {si.status === "sent" && si.sent_at && <SentBanner si={si} facts={facts} />}
+            {si.status === "sent" && <SentBanner si={si} facts={facts} />}
             {si.status === "draft" && !!si.document_id && !changedSinceSent && <Callout tone="warn">{t("si.statusDraft")}</Callout>}
             {si.status === "drafted" && !dirty && <Callout tone="info">{t("si.statusDrafted")}</Callout>}
             {changedSinceSent && <Callout tone="warn">{t("si.changedSinceSent")}</Callout>}
@@ -492,10 +494,25 @@ function CargoTable({ si }: { si: ShippingInstructions }) {
 
 function SentBanner({ si, facts }: { si: ShippingInstructions; facts: ShipmentFacts }) {
   const t = useOpsT();
+  const common = useT("common");
+  const inbox = useT("inbox");
   const now = useNow(30_000);
+  const delivery = useSiDelivery(facts.id, si.sent_message_id);
+  const message = delivery.data;
+  if (delivery.isLoading) return <Callout tone="info">{common("states.loading")}</Callout>;
+  const sent = message?.status === "sent";
+  const title = sent
+    ? t("si.sentTo", { name: facts.forwarder?.name ?? "", when: formatRelative(message.at, now) })
+    : message?.status_label || `${t("si.message")} · ${common("values.unknown")}`;
+  const thread = message?.thread_id;
   return (
-    <Callout tone="ok" title={t("si.sentTo", { name: facts.forwarder?.name ?? "", when: formatRelative(si.sent_at!, now) })} action={si.sent_message_id ? <Link href={`/inbox?message=${si.sent_message_id}`} className="hit-y text-[13px] font-medium text-action">{t("si.openMessage")}</Link> : undefined}>
-      {formatDate(si.sent_at!, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+    <Callout
+      tone={sent ? "ok" : message?.status === "failed" ? "warn" : "info"}
+      title={title}
+      action={thread ? <Link href={`/inbox?thread=${encodeURIComponent(thread)}`} className="hit-y text-[13px] font-medium text-action">{t("si.openMessage")}</Link> : undefined}
+    >
+      {sent && formatDate(message.at, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+      {!thread && <span className="block">{t("si.message")} · {inbox("rail.notLinked")}</span>}
     </Callout>
   );
 }
@@ -528,7 +545,7 @@ function SiPaper({ si, facts }: { si: ShippingInstructions; facts: ShipmentFacts
           {box(t("si.consignee"), si.consignee, "border-t-0")}
           {box(t("si.paperFreight"), [si.freight_terms ? (si.freight_terms === "prepaid" ? t("td.prepaid") : t("td.collect")) : null, si.freight_payable_at ? t("si.paperPayableAt", { place: si.freight_payable_at }) : null].filter(Boolean).join("\n"), "border-s-0 border-t-0")}
           {box(t("si.notify"), [si.notify, si.also_notify].filter(Boolean).join("\n\n"), "border-t-0")}
-          {box(t("si.paperVessel"), [[si.vessel_name, si.voyage_no].filter(Boolean).join(" "), `${si.port_of_loading} → ${si.port_of_discharge}`].filter(Boolean).join("\n"), "border-s-0 border-t-0")}
+          {box(t("si.paperVessel"), [[si.vessel_name, si.voyage_no].filter(Boolean).join(" "), `${si.port_of_loading?.trim() || t("cutoff.notSet")} → ${si.port_of_discharge?.trim() || t("cutoff.notSet")}`].filter(Boolean).join("\n"), "border-s-0 border-t-0")}
         </div>
         <table className="mt-[1.2em] w-full border-collapse">
           <thead>

@@ -82,3 +82,23 @@ export function useUndoShippingInstructionsSend(shipmentId: string) {
     },
   });
 }
+
+/** Approval sets SI status to sent before dispatch. Only the outbound log confirms delivery status. */
+export function useSiDelivery(shipmentId: string, messageId: string | null) {
+  return useQuery({
+    queryKey: ["messages", "si-delivery", shipmentId, messageId],
+    enabled: !!messageId,
+    queryFn: async ({ signal }) => {
+      const { messagesApi } = await import("@/lib/api/messages");
+      const log = await messagesApi.communicationLog({ subject_type: "shipment", subject_id: shipmentId, limit: 50 }, signal);
+      return log.items.find((item) => item.id === messageId && item.direction === "outbound") ?? null;
+    },
+    refetchInterval: ({ state }) => {
+      const status = state.data?.status;
+      if (state.error) return false;
+      if (status === "scheduled") return 30_000;
+      if (status === "queued" || status === "sending") return 5_000;
+      return false;
+    },
+  });
+}
