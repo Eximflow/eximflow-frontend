@@ -176,7 +176,7 @@ export function InvoiceScreen({ id }: { id: string }) {
           title: inv ? t(`invoice.kind.${inv.kind}`) : "",
           party: inv ? { name: inv.customer_name ?? "", role: t("invoice.customerRole"), href: subjectHref("party", inv.customer_id) ?? undefined } : null,
           status,
-          printHref: inv && inv.status !== "draft" ? `/print/${printKind}/${id}` : undefined,
+          printHref: inv && inv.status !== "draft" ? `/print/${printKind}/${id}?source=invoice` : undefined,
           facts: inv
             ? [
                 { label: t("invoice.adjustedTotal"), value: <Amount amount={inv.adjusted_total ?? inv.total_amount} currency={inv.currency} visible={visible} /> },

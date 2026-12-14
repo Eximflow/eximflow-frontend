@@ -261,11 +261,7 @@ test("AC1 · finalising an invoice locks it and gives it its number", async ({ p
   invoiceB = await getInvoice(invoiceB.id);
 });
 
-// BUG, BE #784 (found by this test, gate run 48441520557): the invoice's Print opens /print/commercial-invoice/<id>, which asks the
-// backend for GET /print-data/<kind>/<id>. That endpoint doesn't exist on backend dev (lib/print/api.ts marks it MOCK), so
-// the preview never renders a sheet ("print-stack" article.pr-sheet not found) and there is no PDF to save.
-// Lives in: components/print/print-preview-screen.tsx + lib/print/api.ts (needs a backend print-data endpoint).
-test.fixme("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
+test("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
   // The print preview calls window.print (the browser's "Save as PDF"): count the call instead of opening the dialog.
   await page.addInitScript(() => {
     const w = window as unknown as { __printed: number };
@@ -280,7 +276,11 @@ test.fixme("AC1 · the invoice's PDF is ready to save", async ({ page }) => {
   await page.getByRole("button", { name: "More actions" }).first().click();
   await page.getByRole("menuitem", { name: "Print" }).click();
   await expect(page).toHaveURL(new RegExp(`/print/commercial-invoice/${invoiceA.id}`));
-  await expect(page.locator('[data-testid="print-stack"] article.pr-sheet').first()).toBeVisible();
+  const paper = page.locator('[data-testid="print-stack"] article.pr-sheet').first();
+  await expect(paper).toBeVisible();
+  await expect(paper).toContainText(invoiceA.ref!);
+  await expect(paper).toContainText(invoiceA.currency);
+  await expect(paper).toContainText(/1,?000\.00/);
   await page.getByRole("button", { name: /Print or save PDF/ }).first().click();
   expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
 });
