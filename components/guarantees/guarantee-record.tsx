@@ -146,8 +146,8 @@ export function GuaranteeRecord({ id }: { id: string }) {
           g
             ? {
                 deadlines: [
-                  ...(isLive(g.status) ? [{ id: "expiry", label: t("guarantees.columns.expiry"), at: `${g.expiry_date}T23:59:00Z` }] : []),
-                  ...(g.claim_period_end && isLive(g.status) ? [{ id: "claim", label: t("guarantees.create.claimEnd"), at: `${g.claim_period_end}T23:59:00Z` }] : []),
+                  ...(isLive(g.status) ? [{ id: "expiry", label: t("guarantees.columns.expiry"), at: g.expiry_date }] : []),
+                  ...(g.claim_period_end && isLive(g.status) ? [{ id: "claim", label: t("guarantees.create.claimEnd"), at: g.claim_period_end }] : []),
                 ],
                 related: g.linked && linkHref(g.linked.type, g.linked.id) ? [{ id: g.linked.id, ref: g.linked.ref ?? g.linked.id, label: t("guarantees.record.secures"), type: g.linked.type, href: linkHref(g.linked.type, g.linked.id)! }] : [],
                 comments: <CommentsPanel subject={{ type: "bank_guarantee", id }} compact readOnly={!canWrite} />,

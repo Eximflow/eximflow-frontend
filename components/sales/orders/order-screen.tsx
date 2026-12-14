@@ -379,7 +379,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
         rail={
           so
             ? {
-                deadlines: so.latest_ship_date && ["confirmed", "partially_shipped", "pi_issued"].includes(so.status) ? [{ id: "ship", label: t("fields.latestShipDate"), at: `${so.latest_ship_date}T23:59:00Z` }] : undefined,
+                deadlines: so.latest_ship_date && ["confirmed", "partially_shipped", "pi_issued"].includes(so.status) ? [{ id: "ship", label: t("fields.latestShipDate"), at: so.latest_ship_date }] : undefined,
                 related: [
                   ...(quotation.data ? [{ id: quotation.data.id, ref: quotation.data.revision > 1 ? `${quotation.data.ref} r${quotation.data.revision}` : quotation.data.ref, label: t("chain.quotation"), href: SALES_ROUTES.quotation(quotation.data.id), type: "quotation", status: <SalesStatus status={quotation.data.status} /> }] : []),
                   ...(enquiry.data ? [{ id: enquiry.data.id, ref: enquiry.data.ref, label: t("chain.requirement"), href: SALES_ROUTES.enquiry(enquiry.data.id), type: "requirement" }] : []),
