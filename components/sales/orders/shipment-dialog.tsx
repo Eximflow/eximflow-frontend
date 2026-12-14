@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, CountryPicker, DateInput, Dialog, DialogBody, NumberInput, PortPicker, Segmented, Skeleton, useToast } from "@/components/ui";
+import { dec } from "@/lib/api/sales/decimal";
 import type { Fulfilment, SalesOrder, TransportMode } from "@/lib/api/sales";
 import { defaultPicks, shipmentReadiness, useCombinableOrders, useCreateShipmentFromOrder, validatePicks, type ShipmentPick } from "@/lib/api/sales-orders";
 import { ProblemList, qty, useSalesT, useSalesTx } from "../shared";
@@ -60,8 +61,11 @@ export function ShipmentDialog({ open, onClose, so, fulfilment }: { open: boolea
     setErrors(e);
     if (Object.keys(e).length) return;
     setError(null);
-    // Copying every line is one call; anything else (a partial pick, or lines of other orders) goes line by line.
-    const everything = fulfilment && !picks.some((p) => p.sales_order_id !== so.id) ? fulfilment.lines.every((l) => Number(l.unallocated) <= 0 || picks.find((p) => p.line_id === l.line_id && Number(p.quantity) === Number(l.unallocated))) : false;
+    // The server copies the remaining balance atomically. Keep explicit
+    // picks for partial or combined orders, comparing decimal quantities exactly.
+    const everything = lines.length === picks.length && lines.every((line) =>
+      picks.some((p) => p.sales_order_id === so.id && p.line_id === line.line_id && dec(p.quantity).eq(line.unallocated)),
+    );
     try {
       const shipment = await create.mutateAsync({
         body: { mode, pol: pol || null, pod: pod || null, destination_country: dest || null, etd: etd ? `${etd}T00:00:00Z` : null, eta: eta ? `${eta}T00:00:00Z` : null, copy_lines: everything },
