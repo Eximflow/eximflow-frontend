@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { conflict, fieldError } from "@/lib/api/products/mock-kit";
-import { resetPurchasingMock } from "@/lib/api/purchasing";
+import { mockPurchasingApi, resetPurchasingMock } from "@/lib/api/purchasing";
 import { poId } from "@/lib/api/purchasing/fixtures";
 import { mockStockApi, resetStockMock } from "@/lib/api/stock";
 import { whId } from "@/lib/api/stock/fixtures";
@@ -34,6 +34,14 @@ async function openAndPickWarehouse(onClose = vi.fn()) {
 }
 
 describe("GRN-01 Receive goods dialog", () => {
+  it("settles on a disabled empty picker after loading an empty order list", async () => {
+    vi.spyOn(mockPurchasingApi, "list").mockResolvedValue({ items: [], next_cursor: null });
+    renderWithProviders(<ReceiptDialog onClose={vi.fn()} />);
+    await screen.findByText("No orders are waiting for goods.");
+    expect(screen.queryByText(/Loading/)).toBeNull();
+    expect(screen.getByRole("combobox", { name: /Purchase order/ })).toBeDisabled();
+  });
+
   it("sends a warehouse, the bin and a lot, never a lot number; says lots are numbered on posting", async () => {
     const spy = vi.spyOn(mockStockApi, "createReceipt");
     const { user, onClose } = await openAndPickWarehouse();
