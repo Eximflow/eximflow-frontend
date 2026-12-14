@@ -3,6 +3,9 @@
  * due date). Dates are relative to the workspace day (`dayKey`), never the UTC day, so countdowns stay right at
  * midnight in any zone. `actions` here is the full set; the mock trims snooze and assign for people who may not write.
  */
+import { DECLARATION_IDS } from "@/lib/api/customs/fixtures";
+import { LC_IDS } from "@/lib/api/lc/fixtures";
+import { lotId } from "@/lib/api/stock/fixtures";
 import { addDays, dayKey } from "@/lib/dates";
 import { CAUTION_BILL_REF, CAUTION_DAYS, CAUTION_RULE, cautionDate } from "@/lib/api/proceeds/caution";
 import type { Permission } from "@/lib/permissions";
@@ -16,6 +19,8 @@ interface Spec {
   severity: AlertSeverity;
   subject: string;
   ref: string;
+  /** Use the destination module's seeded id when it has a UUID. */
+  subjectId?: string;
   href: (id: string) => string;
   /** Days from today (negative = passed); null = no due date. */
   in: number | null;
@@ -30,21 +35,21 @@ interface Spec {
 export const SEVERITY_LABELS: Record<AlertSeverity, string> = { critical: "Act now", warning: "Needs attention", info: "For information" };
 
 const SPECS: Spec[] = [
-  { kind: "proceeds_deadline_passed", label: "Proceeds deadline passed", severity: "critical", subject: "invoice", ref: "INV-26-0141", href: (i) => `/payments/invoices/${i}`, in: -9, title: (r, d) => `Proceeds of ${r} were due by ${d}`, message: "Northwind Trading GmbH · USD 12,400.00 not yet realised", amount: { currency: "USD", amount: "12400.0000" } },
-  { kind: "lc_presentation_closing", label: "LC presentation window closing", severity: "critical", subject: "lc", ref: "LC-0007", href: (i) => `/letters-of-credit/${i}`, in: 1, title: (r) => `Documents under ${r} must reach the bank tomorrow`, message: "Presentation period ends in 1 day", amount: { currency: "EUR", amount: "38500.0000" } },
-  { kind: "ebrc_missing", label: "e-BRC missing", severity: "critical", subject: "shipping_bill", ref: "SB-2026-0418", href: (i) => `/customs/${i}`, in: -3, title: (r) => `No realisation certificate yet for ${r}`, message: "Payment received; the bank has not issued the certificate", amount: null },
-  { kind: "proceeds_deadline_near", label: "Proceeds deadline near", severity: "warning", subject: "invoice", ref: "INV-26-0152", href: (i) => `/payments/invoices/${i}`, in: 6, title: (r, d) => `Proceeds of ${r} are due by ${d}`, message: "Atlas Foods LLC · USD 21,800.00 outstanding", amount: { currency: "USD", amount: "21800.0000" } },
-  { kind: "lot_expiring_unallocated", label: "Lot expiring with stock free", severity: "warning", subject: "lot", ref: "LOT-0042", href: (i) => `/stock/lots/${i}`, in: 5, title: (r, d) => `Lot ${r} (Acetone) expires on ${d}`, message: "1,200 KG not allocated", amount: null },
-  { kind: "lc_shipment_date_near", label: "LC shipment date near", severity: "warning", subject: "lc", ref: "LC-0011", href: (i) => `/letters-of-credit/${i}`, in: 7, title: (r) => `Latest shipment date under ${r} is close`, message: "The shipment is not yet on a vessel", amount: { currency: "USD", amount: "64000.0000" } },
+  { kind: "proceeds_deadline_passed", label: "Proceeds deadline passed", severity: "critical", subject: "invoice", ref: "INV-2026-0143", subjectId: "00000000-0000-4000-8004-000000005003", href: (i) => `/payments/invoices/${i}`, in: -40, title: (r, d) => `Proceeds of ${r} were due by ${d}`, message: "Sabor do Campo Alimentos Ltda · USD 52,400.00 not yet realised", amount: { currency: "USD", amount: "52400.0000" } },
+  { kind: "lc_presentation_closing", label: "LC presentation window closing", severity: "critical", subject: "lc", ref: "GPB/ILC/26/04417", subjectId: LC_IDS.alNoor, href: (i) => `/letters-of-credit/${i}`, in: 1, title: (r) => `Documents under ${r} must reach the bank tomorrow`, message: "Presentation period ends in 1 day", amount: { currency: "USD", amount: "180000.0000" } },
+  { kind: "ebrc_missing", label: "e-BRC missing", severity: "critical", subject: "shipping_bill", ref: "4417823", subjectId: DECLARATION_IDS.sb0418, href: (i) => `/customs/${i}`, in: -3, title: (r) => `No realisation certificate yet for ${r}`, message: "Payment received; the bank has not issued the certificate", amount: null },
+  { kind: "proceeds_deadline_near", label: "Proceeds deadline near", severity: "warning", subject: "invoice", ref: "INV-2026-0151", subjectId: "00000000-0000-4000-8004-000000005012", href: (i) => `/payments/invoices/${i}`, in: 1, title: (r, d) => `Proceeds of ${r} are due by ${d}`, message: "Sabor do Campo Alimentos Ltda · USD 14,200.00 outstanding", amount: { currency: "USD", amount: "14200.0000" } },
+  { kind: "lot_expiring_unallocated", label: "Lot expiring with stock free", severity: "warning", subject: "lot", ref: "IPA-2609-01", subjectId: lotId(1), href: (i) => `/stock/lots/${i}`, in: 25, title: (r, d) => `Lot ${r} (Isopropyl alcohol 99.9%) expires on ${d}`, message: "3,200 KG not allocated", amount: null },
+  { kind: "lc_shipment_date_near", label: "LC shipment date near", severity: "warning", subject: "lc", ref: "HTB0926LC55120", subjectId: LC_IDS.busan, href: (i) => `/letters-of-credit/${i}`, in: 9, title: (r) => `Latest shipment date under ${r} is close`, message: "The shipment is not yet on a vessel", amount: { currency: "USD", amount: "82500.0000" } },
   { kind: "forward_cover_maturing", label: "Forward cover maturing", severity: "warning", subject: "forward_contract", ref: "FWD-0031", href: () => "", in: 10, title: (r) => `Forward cover ${r} matures soon`, message: "USD 50,000.00 of cover is unused", amount: { currency: "USD", amount: "50000.0000" } },
   { kind: "incentive_not_credited", label: "Incentive not credited", severity: "warning", subject: "incentive_claim", ref: "RDT-0019", href: () => "", in: -12, title: (r) => `Incentive claim ${r} is not credited yet`, message: "Filed 54 days ago", amount: { currency: "INR", amount: "186400.0000" } },
   { kind: "scrip_expiring", label: "Scrip expiring", severity: "warning", subject: "scrip", ref: "SCR-0008", href: () => "", in: 14, title: (r) => `Scrip ${r} expires soon`, message: "INR 92,000.00 left to use or sell", amount: { currency: "INR", amount: "92000.0000" } },
   { kind: "registration_expiring", label: "Registration expiring", severity: "warning", subject: "registration", ref: "IEC-0388", href: () => "", in: 21, title: (r) => `Registration ${r} expires soon`, message: null, amount: null },
-  { kind: "lc_amendment_pending", label: "LC amendment pending", severity: "info", subject: "lc", ref: "LC-0009", href: (i) => `/letters-of-credit/${i}`, in: null, title: (r) => `An amendment to ${r} is waiting for your answer`, message: "Raised by the issuing bank", amount: null },
-  { kind: "quotation_below_margin_floor", label: "Quotation below margin floor", severity: "info", subject: "quotation", ref: "QUO-26-0204", href: (i) => `/sales/quotations/${i}`, in: null, title: (r) => `Quotation ${r} is below the margin floor`, message: "Margin 4.1% against a floor of 8%", amount: { currency: "USD", amount: "18200.0000" } },
-  { kind: "documents_incomplete", label: "Documents incomplete", severity: "info", subject: "shipment", ref: "SHP-26-0087", href: (i) => `/shipments/${i}`, in: 4, title: (r) => `Documents for ${r} are incomplete`, message: "2 of 9 documents missing", amount: null },
+  { kind: "lc_amendment_pending", label: "LC amendment pending", severity: "info", subject: "lc", ref: "VHB-DC-26-1187", subjectId: LC_IDS.veldhuis, href: (i) => `/letters-of-credit/${i}`, in: null, title: (r) => `An amendment to ${r} is waiting for your answer`, message: "Raised by the issuing bank", amount: null },
+  { kind: "quotation_below_margin_floor", label: "Quotation below margin floor", severity: "info", subject: "quotation", ref: "QT-26-0122", href: () => "/sales/quotations/q0000000-0000-4000-8000-000000000007", in: null, title: (r) => `Quotation ${r} is below the margin floor`, message: "Margin approval requested", amount: { currency: "GBP", amount: "23296.8000" } },
+  { kind: "documents_incomplete", label: "Documents incomplete", severity: "info", subject: "shipment", ref: "EXP-0418", href: () => "/shipments/EXP-0418", in: 4, title: (r) => `Documents for ${r} are incomplete`, message: "Review the required documents", amount: null },
   { kind: "proceeds_caution_risk", label: "Unrealised proceeds near the regulator's limit", severity: "warning", subject: "customs_declaration", ref: CAUTION_BILL_REF, href: (i) => `/payments/realisation/countdown?declaration_id=${i}`, in: CAUTION_DAYS, title: (r, d) => `Proceeds of shipping bill ${r}: ${CAUTION_RULE} from ${d}`, message: "Veldhuis Pharma B.V. · USD 8,000.00 and EUR 6,500.00 not yet realised", amount: { currency: "USD", amount: "8000.0000" }, date: cautionDate },
-  { kind: "incentive_unclaimed", label: "Incentive not claimed", severity: "info", subject: "shipping_bill", ref: "SB-2026-0402", href: (i) => `/customs/${i}`, in: 30, title: (r) => `Incentive on ${r} is not claimed`, message: "Claim window closes in 30 days", amount: { currency: "INR", amount: "41250.0000" } },
+  { kind: "incentive_unclaimed", label: "Incentive not claimed", severity: "info", subject: "shipping_bill", ref: "3982164", subjectId: DECLARATION_IDS.sb0402, href: (i) => `/customs/${i}`, in: 30, title: (r) => `Incentive on ${r} is not claimed`, message: "Claim window closes in 30 days", amount: { currency: "INR", amount: "41250.0000" } },
 ];
 
 /** The source's permissions per kind (backend `alerts/sources/*`): who sees it and who may snooze or assign it. */
@@ -73,7 +78,7 @@ export function alertFixtures(now = Date.now(), caution?: AlertItem): AlertItem[
   const today = dayKey(now);
   return SPECS.map((s, n): AlertItem => {
     if (caution && s.kind === caution.kind) return caution; // the countdown's own declaration (proceeds mock), so the two cannot drift
-    const uuid = id(n + 1);
+    const uuid = s.subjectId ?? id(n + 1);
     const due = s.in === null ? null : addDays(today, s.in);
     // An empty href means the synthetic record is unavailable in this demo.
     const href = s.href(uuid);

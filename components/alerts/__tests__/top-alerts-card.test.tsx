@@ -61,8 +61,8 @@ describe("TopAlertsCard", () => {
     const first = card.querySelector("[data-top-alert]") as HTMLElement;
     expect(within(first).getByText("Critical")).toBeInTheDocument();
     expect(within(first).getByRole("link", { name: want[0].title })).toHaveAttribute("href", want[0].subject.href);
-    expect(within(first).getByText("9 days overdue")).toBeInTheDocument();
-    expect(within(first).getByText("USD 12,400.00")).toBeInTheDocument();
+    expect(within(first).getByText("40 days overdue")).toBeInTheDocument();
+    expect(within(first).getByText("USD 52,400.00")).toBeInTheDocument();
     // "View all {total}" goes to the page; total is the server's count, not the five.
     expect(within(card).getByRole("link", { name: /View all 15/ })).toHaveAttribute("href", "/alerts");
   });

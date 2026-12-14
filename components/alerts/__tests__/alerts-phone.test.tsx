@@ -40,8 +40,8 @@ describe("AlertsScreen on a phone", () => {
     const row = document.querySelector("[data-alert-row]") as HTMLElement;
     // A card: severity, title, days text and amount stay; Snooze and Assign move into one overflow menu.
     expect(within(row).getByText("Critical")).toBeInTheDocument();
-    expect(within(row).getByText("9 days overdue")).toBeInTheDocument();
-    expect(within(row).getByText("USD 12,400.00")).toBeInTheDocument();
+    expect(within(row).getByText("40 days overdue")).toBeInTheDocument();
+    expect(within(row).getByText("USD 52,400.00")).toBeInTheDocument();
     expect(within(row).getByRole("link", { name: "Open" })).toBeInTheDocument();
     expect(within(row).queryByRole("button", { name: "Snooze" })).toBeNull();
     expect(within(row).queryByRole("button", { name: "Assign" })).toBeNull();
