@@ -23,7 +23,7 @@ describe("print preview (PRN-01…20)", () => {
     const { container } = wrap(<PrintPreviewScreen kind="commercial-invoice" id="ci-in-sa-0047" />);
     expect(await screen.findByTestId("print-stack")).toHaveAttribute("data-lang", "ar");
     expect(container.querySelector("article.pr-sheet")).toHaveAttribute("dir", "rtl");
-    expect(screen.getByRole("heading", { level: 1, name: "Commercial invoice" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toBe(container.querySelector("article h1"));
   });
 
   it("follows ?lang= and ?paper=", async () => {
@@ -37,6 +37,7 @@ describe("print preview (PRN-01…20)", () => {
   it("changes the paper through the URL", async () => {
     wrap(<PrintPreviewScreen kind="quotation" id="qt-in-ae-118" />);
     await screen.findByTestId("print-stack");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Quotation");
     fireEvent.click(screen.getByRole("tab", { name: "Letter" }));
     expect(replace).toHaveBeenCalledWith(expect.stringContaining("paper=Letter"), { scroll: false });
   });
