@@ -92,6 +92,25 @@ test.describe("invoices (INV-01…03)", () => {
     await expect(page.getByText("Paid").first()).toBeVisible();
   });
 
+  test("commercial invoice print excludes transient notifications", async ({ page }) => {
+    await as(page, "demo_finance");
+    await page.goto("/payments/invoices?qf=drafts");
+    await page.getByRole("link", { name: "Draft" }).first().click();
+    await page.getByRole("button", { name: "Finalise invoice" }).click();
+    await page.getByRole("button", { name: "Finalise and lock" }).click();
+    const notice = page.getByText("Invoice finalised", { exact: true });
+    await expect(notice).toBeVisible();
+    // Keep the live region itself, so a toast timing out cannot make the print assertion pass.
+    const region = await notice.evaluateHandle((node) => node.closest<HTMLElement>('[aria-live="polite"]')!);
+    await page.getByRole("button", { name: "More actions" }).first().click();
+    await page.getByRole("menuitem", { name: "Print", exact: true }).click();
+    const paper = page.locator('[data-testid="print-stack"] article.pr-sheet').first();
+    await expect(paper).toContainText("Al Noor Trading LLC");
+    await page.emulateMedia({ media: "print" });
+    await expect(paper).toBeVisible();
+    expect(await region.evaluate((node) => node.isConnected && getComputedStyle(node).display === "none")).toBe(true);
+  });
+
   test("credit note lowers what is owed; over-credit is refused with the server's words", async ({ page }) => {
     test.skip(isPhone(page), "desktop flow");
     await openInvoice(page, "INV-2026-0149");
