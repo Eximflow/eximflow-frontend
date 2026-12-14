@@ -225,6 +225,13 @@ describe("required documents and deadlines", () => {
     ({ document_type_code: code, name: code, status, status_label: status, level: "mandatory", needed_by_stage: stage, blocks_customs: false, provider: "us", current_document_id: null, lead_time_days: null, sources: [], reasons: [], notes: [], depends_on: [], waived_at: null, waived_by: null, waived_reason: null, ...p }) as RequiredDocument;
   const docs = [doc("CI", "approved", "docs"), doc("PL", "received", "docs"), doc("BL", "missing", "at_sea"), doc("COO", "missing", "docs", { level: "conditional" }), doc("INS", "waived", "docs")];
 
+  it("shows a readable trace document label while retaining the rule code and custom labels", () => {
+    const item = doc("UFLPA_TRACE", "missing", "docs");
+    const group = groupByStage([item, { ...item, name: "Supplier trace file" }])[0];
+    expect(group.docs[0]).toMatchObject({ name: "UFLPA trace", document_type_code: "UFLPA_TRACE" });
+    expect(group.docs[1].name).toBe("Supplier trace file");
+  });
+
   it("counts progress and what still blocks customs", () => {
     expect(outstanding(docs)).toEqual(["PL", "BL"]);
     expect(outstandingForCustoms(docs)).toEqual(["PL"]);

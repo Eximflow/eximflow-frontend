@@ -48,7 +48,10 @@ export function percentComplete(docs: readonly RequiredDocument[]): number {
 
 /** Group the checklist by the checkpoint each document is needed by, in order. */
 export function groupByStage(docs: readonly RequiredDocument[]): { stage: RequirementStage; docs: RequiredDocument[] }[] {
-  return STAGE_ORDER.map((stage) => ({ stage, docs: docs.filter((d) => d.needed_by_stage === stage) })).filter((g) => g.docs.length > 0);
+  const labelled = docs.map((d) =>
+    d.document_type_code === "UFLPA_TRACE" && d.name === d.document_type_code ? { ...d, name: "UFLPA trace" } : d,
+  );
+  return STAGE_ORDER.map((stage) => ({ stage, docs: labelled.filter((d) => d.needed_by_stage === stage) })).filter((g) => g.docs.length > 0);
 }
 
 /** Whether a requirement can be waived or un-waived now. */

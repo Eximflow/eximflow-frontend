@@ -185,6 +185,7 @@ export function Calendar({ value, range, onSelect, min, max, marks, month, month
 export interface DateInputProps extends FieldProps {
   value: ISODate | null;
   onChange: (value: ISODate | null) => void;
+  onInvalidDate?: () => void;
   min?: ISODate;
   max?: ISODate;
   placeholder?: string;
@@ -209,7 +210,11 @@ export function DateInput(props: DateInputProps) {
   const commit = () => {
     if (draft === null) return;
     const parsed = draft.trim() ? parseDateInput(draft, locale, todayIn(tz)) : null;
-    if (draft.trim() && !parsed) setBad(true);
+    if (draft.trim() && !parsed) {
+      setBad(true);
+      props.onInvalidDate?.();
+      if (props.onInvalidDate) return;
+    }
     else {
       setBad(false);
       onChange(parsed);
@@ -273,11 +278,11 @@ export function DateInput(props: DateInputProps) {
             }}
           />
           <div className="mt-2 flex items-center justify-between border-t border-hairline pt-2">
-            <button type="button" onClick={() => { onChange(todayIn(tz)); setOpen(false); }} className="rounded-md px-2 py-1 text-[12.5px] font-medium text-action hover:bg-action-tint">
+            <button type="button" onClick={() => { onChange(todayIn(tz)); setBad(false); setDraft(null); setOpen(false); }} className="rounded-md px-2 py-1 text-[12.5px] font-medium text-action hover:bg-action-tint">
               {t("date.today")}
             </button>
             {value && (
-              <button type="button" onClick={() => { onChange(null); setOpen(false); }} className="rounded-md px-2 py-1 text-[12.5px] text-ink-4 hover:bg-subtle hover:text-ink">
+              <button type="button" onClick={() => { onChange(null); setBad(false); setDraft(null); setOpen(false); }} className="rounded-md px-2 py-1 text-[12.5px] text-ink-4 hover:bg-subtle hover:text-ink">
                 {t("input.clear")}
               </button>
             )}

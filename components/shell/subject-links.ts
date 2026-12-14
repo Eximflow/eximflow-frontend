@@ -3,11 +3,13 @@ import type { ShellIconName } from "./nav-icons";
 
 /**
  * Where a record opens. Record pages own their routes; this is the one map every shell surface uses.
- * Partial: subject types the backend added later (lots, samples, supplier bills…) have no link yet and open nothing.
+ * Partial: subject types the backend added later (samples, supplier bills…) have no link yet and open nothing.
  */
 const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> = {
   party: (id) => `/parties/${id}`,
   product: (id) => `/products/${id}`,
+  lot: (id) => `/stock/lots/${id}`,
+  job_work_order: (id) => `/purchasing/job-work/${id}`,
   requirement: (id) => `/sales/enquiries/${id}`,
   quotation: (id) => `/sales/quotations/${id}`,
   sales_order: (id) => `/sales/orders/${id}`,

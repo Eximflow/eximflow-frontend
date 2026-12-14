@@ -355,7 +355,7 @@ function rowsFor(key: ReportKey, ds: FxDataset, ctx: EngineContext, today: strin
 }
 
 /** Costed vs actual cost of a shipment in base currency, and what moved the margin most. */
-export function marginOf(s: FxShipment, rates: RateBook, base: string): { revenue: string | null; costedCost: string; actualCost: string; variance: string | null; driver: string } {
+export function marginOf(s: FxShipment, rates: RateBook, base: string): { revenue: string | null; costedCost: string; actualCost: string; variance: string | null; driver: string | null } {
   const scale = currencyScale(base);
   const revenue = rates.convert(s.value, s.currency)?.amount ?? null;
   const purchaseInr = sumExact(s.qty.map((q, i) => mulAmount(q, s.order.lines[i].product.cost_inr, 2)), 2);
@@ -369,7 +369,7 @@ export function marginOf(s: FxShipment, rates: RateBook, base: string): { revenu
   const dPurchase = subExact(purchaseActual, purchaseCosted);
   const dFreight = subExact(freightActual, freightCosted);
   const absCmp = (a: string, b: string) => compareExact(a.replace("-", ""), b.replace("-", ""));
-  const driver = compareExact(dPurchase, "0") === 0 && compareExact(dFreight, "0") === 0 ? "none" : absCmp(dPurchase, dFreight) >= 0 ? "purchase" : "freight";
+  const driver = variance === null ? null : compareExact(dPurchase, "0") === 0 && compareExact(dFreight, "0") === 0 ? "none" : absCmp(dPurchase, dFreight) >= 0 ? "purchase" : "freight";
   return { revenue, costedCost, actualCost, variance, driver };
 }
 
