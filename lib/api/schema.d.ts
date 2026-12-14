@@ -41284,7 +41284,7 @@ export interface components {
          * @description Consistency findings of a packing list (ADR 0092). Blocking ones stop `finalize`.
          * @enum {string}
          */
-        PackingCheck: "no_packages" | "line_packages_mismatch" | "line_weight_mismatch" | "container_contents_mismatch" | "package_unallocated" | "package_number_gap" | "line_quantity_differs" | "total_overridden";
+        PackingCheck: "no_packages" | "line_packages_mismatch" | "line_weight_mismatch" | "container_contents_mismatch" | "package_unallocated" | "package_number_gap" | "line_quantity_differs" | "total_overridden" | "gross_total_below_net";
         /** PackingCheckRead */
         PackingCheckRead: {
             /** Blocking */
