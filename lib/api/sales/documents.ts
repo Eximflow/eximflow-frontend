@@ -39,23 +39,6 @@ export async function fetchDocumentHtml(req: SalesDocRequest, language?: string,
   return res.text();
 }
 
-/** HTML of the document (http mode only; null in mock mode, where the screen draws the paper itself). */
-export function useSalesDocumentHtml(req: SalesDocRequest | null, language?: string) {
-  const http = getApiMode() === "http";
-  return useQuery({
-    queryKey: ["orders", "document-html", req, language],
-    queryFn: ({ signal }) => fetchDocumentHtml(req as SalesDocRequest, language, signal),
-    enabled: http && !!req,
-    staleTime: 30_000,
-  });
-}
-
-/** Download the PDF of a generated version (`export_generated_document`). */
-export async function downloadGeneratedPdf(generatedDocumentId: string, filename: string): Promise<void> {
-  const res = await fetch(apiUrl(`/generated-documents/${encodeURIComponent(generatedDocumentId)}/export?format=pdf`), { headers: await headers("application/pdf, application/octet-stream") });
-  await savePdf(res, filename);
-}
-
 /** Render a draft without generating a numbered version or opening the browser print UI. */
 export async function downloadDraftPdf(request: Exclude<SalesDocRequest, { generatedDocumentId: string }>, filename: string, language: string) {
   const res = await fetch(apiUrl("/documents/generate/preview"), {
@@ -71,6 +54,32 @@ async function savePdf(res: Response, filename: string) {
   const bytes = await res.arrayBuffer();
   if (new TextDecoder().decode(bytes.slice(0, 5)) !== "%PDF-") throw new Error("Invalid PDF response");
   const blob = new Blob([bytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2_000);
+}
+
+/** HTML of the document (http mode only; null in mock mode, where the screen draws the paper itself). */
+export function useSalesDocumentHtml(req: SalesDocRequest | null, language?: string) {
+  const http = getApiMode() === "http";
+  return useQuery({
+    queryKey: ["orders", "document-html", req, language],
+    queryFn: ({ signal }) => fetchDocumentHtml(req as SalesDocRequest, language, signal),
+    enabled: http && !!req,
+    staleTime: 30_000,
+  });
+}
+
+/** Download the PDF of a generated version (`export_generated_document`). */
+export async function downloadGeneratedPdf(generatedDocumentId: string, filename: string): Promise<void> {
+  const res = await fetch(apiUrl(`/generated-documents/${encodeURIComponent(generatedDocumentId)}/export?format=pdf`), { headers: await headers("application/pdf, application/octet-stream") });
+  if (!res.ok) await fail(res);
+  const blob = await res.blob();
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
