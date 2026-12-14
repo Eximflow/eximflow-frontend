@@ -14,7 +14,7 @@ import { useDebounced, usePhone } from "../hooks";
 import { usePatternsT } from "../i18n";
 import { ErrorPanel } from "../states/states";
 import { DateText } from "../table/cells";
-import { useDocumentDiff, useDocumentPreview, useDocumentVersions, useFinalizeDocument, useReviseDocument, type GenerateRequest } from "./data";
+import { useDocumentDiff, useDocumentPreview, useDocumentVersions, useFinalizeDocument, useReviseDocument, type PreviewSource } from "./data";
 
 export interface GeneratedDocumentSurfaceProps {
   /** Screen id ("DOC-04"). */
@@ -29,7 +29,7 @@ export interface GeneratedDocumentSurfaceProps {
   /** Who/when it was finalised, for the banner. */
   lockedAt?: string | null;
   /** What the preview renders: the generate request (type + source record). */
-  request: GenerateRequest;
+  request: PreviewSource;
   /**
    * Anything that changes the preview (the saved draft data or its version). The preview refreshes 450 ms after it
    * last changed: save the form (PUT the document data / the source record) and bump this.

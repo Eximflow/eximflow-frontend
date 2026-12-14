@@ -214,7 +214,13 @@ void HOUR;
  * `tenantHeaders()`, which is off while the backend does not allow `X-Tenant-Id` in CORS: sending it anyway failed the
  * preflight, so the browser reported the call as blocked (status 0) and the PO preview showed its error state (FE #432).
  */
-export async function previewHtml(request: GenerateRequest, signal?: AbortSignal): Promise<string> {
+export type PreviewSource = GenerateRequest | { generatedDocumentId: string };
+
+export async function previewHtml(request: PreviewSource, signal?: AbortSignal): Promise<string> {
+  if ("generatedDocumentId" in request) {
+    const { fetchDocumentHtml } = await import("@/lib/api/sales/documents");
+    return fetchDocumentHtml(request, undefined, signal);
+  }
   if (getApiMode() === "mock") return (await callOp("preview_document", { body: request, signal })) as unknown as string;
   const token = await getAccessToken();
   const res = await fetch(apiUrl("/documents/generate/preview"), {
@@ -236,10 +242,10 @@ export async function previewHtml(request: GenerateRequest, signal?: AbortSignal
 }
 
 /** The query key of one live preview (what `useDocumentPreview` caches under). */
-export const documentPreviewKey = (request: GenerateRequest, key: unknown) => ["documents", "preview", request, key] as const;
+export const documentPreviewKey = (request: PreviewSource, key: unknown) => ["documents", "preview", request, key] as const;
 
 /** Live preview HTML for a document being prepared (POST /documents/generate/preview), debounced by the caller. */
-export function useDocumentPreview(request: GenerateRequest, key: unknown, enabled = true) {
+export function useDocumentPreview(request: PreviewSource, key: unknown, enabled = true) {
   return useQuery({
     queryKey: documentPreviewKey(request, key),
     queryFn: ({ signal }) => previewHtml(request, signal),

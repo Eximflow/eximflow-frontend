@@ -5,6 +5,8 @@ import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { poId } from "@/lib/api/purchasing/fixtures";
 import { setCurrentDemo } from "@/lib/auth/demo";
+import { previewHtml } from "@/components/patterns/documents/data";
+import * as salesDocuments from "@/lib/api/sales/documents";
 import { PurchaseOrderPreviewScreen } from "../po-preview";
 
 // Count the calls the preview makes (the real implementation still runs).
@@ -30,6 +32,18 @@ afterEach(() => {
 });
 
 describe("PO-03 preview (FE #432)", () => {
+  it("reads a generated copy by generated id without recomputing the order", async () => {
+    const saved = vi.spyOn(salesDocuments, "fetchDocumentHtml").mockResolvedValue("<p>PO-26-0032 v1 INR 8,568,000.00</p>");
+    try {
+      const source = { generatedDocumentId: "saved-v1" };
+      expect(await previewHtml(source)).toContain("PO-26-0032 v1 INR 8,568,000.00");
+      expect(saved).toHaveBeenCalledWith(source, undefined, undefined);
+      expect(calls.ops).not.toContain("preview_document");
+    } finally {
+      saved.mockRestore();
+    }
+  });
+
   it("asks for the document preview once, not once per hook that wanted it", async () => {
     setApiMode("mock");
     setCurrentDemo("demo_owner");
