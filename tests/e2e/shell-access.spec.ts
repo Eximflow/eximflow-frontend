@@ -26,3 +26,15 @@ test("shipment cards expose their visible labels and muted rows remain readable"
   const result = await new AxeBuilder({ page }).include('main li div[role="link"]').withRules(["label-content-name-mismatch", "color-contrast"]).analyze();
   expect(result.violations).toEqual([]);
 });
+
+test.describe("localised approval counts", () => {
+  test.use({ locale: "de-DE", viewport: { width: 1440, height: 900 } });
+
+  test("the approval counter includes its visible number and label in order", async ({ page }) => {
+    await page.context().addCookies([{ name: "ef_demo_subject", value: "demo_owner", url: test.info().project.use.baseURL! }]);
+    await page.goto("/settings/profile");
+    const counter = page.locator('a[href="/approvals"][aria-label]').filter({ hasText: "Wartet auf Sie" });
+    await expect(counter).toHaveText(/\d+\s*Wartet auf Sie/);
+    await expect(counter).toHaveAccessibleName(/^\d+ Wartet auf Sie/);
+  });
+});

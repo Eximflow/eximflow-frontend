@@ -36,7 +36,7 @@ export function ApprovalsCounter() {
   return (
     <Link
       href="/approvals"
-      aria-label={t("topbar.waiting", { count: n })}
+      aria-label={`${n} ${t("topbar.waitingLabel")} — ${t("nav.approvals")}`}
       className={cn(
         "hit group flex h-8 shrink-0 items-center gap-2 rounded-full ps-1 pe-2.5 text-[12.5px] font-medium transition-colors max-shell:h-11 max-shell:pe-1.5 pointer-coarse:h-11",
         n > 0 ? "text-ink hover:bg-hover" : "text-ink-3 hover:bg-hover hover:text-ink",
