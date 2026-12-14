@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetMockGates } from "@/lib/api/me/mock";
 import { setCurrentDemo } from "@/lib/auth/demo";
-import { mockPackingListsApi } from "@/lib/api/packing-lists";
+import { SHIPMENT_IDS } from "@/lib/api/shipment-ops/fixtures";
+import { mockPackingListsApi, toWrite } from "@/lib/api/packing-lists";
 import { resetShipmentOps } from "@/lib/api/shipment-ops/state";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { PackingListScreen } from "../packing-list-screen";
@@ -22,6 +23,24 @@ afterEach(() => {
   setCurrentDemo(null);
   setApiMode(null);
   vi.restoreAllMocks();
+});
+
+it("a saved gross below computed net blocks both Finalize buttons and the shortcut until corrected", async () => {
+  const id = SHIPMENT_IDS.s0418;
+  const original = toWrite(await mockPackingListsApi.get(id));
+  await mockPackingListsApi.save(id, { ...original, total_gross_weight_kg: "14300", override_reason: "Scale ticket" });
+  const finalize = vi.spyOn(mockPackingListsApi, "finalize");
+  render(<PackingListScreen refId="EXP-0418" />, { wrapper: Providers });
+  await screen.findByText("From product packings");
+  const errors = () => screen.queryAllByText("The gross total can't be below the net total.");
+  const buttons = () => screen.getAllByRole("button", { name: "Finalize" }) as HTMLButtonElement[];
+  expect(errors().length).toBeGreaterThan(0);
+  expect(buttons().every((b) => b.disabled)).toBe(true);
+  fireEvent.keyDown(document, { key: "Enter", ctrlKey: true });
+  expect(finalize).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByPlaceholderText("15600"), { target: { value: "14400" } });
+  await waitFor(() => expect(errors()).toHaveLength(0));
+  expect(buttons().every((b) => !b.disabled)).toBe(true);
 });
 
 describe("packing list: an edit typed while the post-save refetch is in flight", () => {

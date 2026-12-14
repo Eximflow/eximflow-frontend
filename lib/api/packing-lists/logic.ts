@@ -16,6 +16,7 @@ const PLACES = 4;
 
 export const BLOCKING_CHECKS: ReadonlySet<PackingCheckCode> = new Set([
   "no_packages",
+  "gross_total_below_net",
   "line_packages_mismatch",
   "line_weight_mismatch",
   "container_contents_mismatch",
@@ -134,6 +135,10 @@ export function assessPacking(rows: readonly PackageRowWrite[], lines: readonly 
   checks.push(...lineChecks(rows, perRow, lines));
   checks.push(...containerChecks(rows, lines, contents, containerNumbers));
   checks.push(...gapChecks(rows));
+  const { gross_weight_kg: gross, net_weight_kg: net } = declared;
+  if (gross != null && net != null && lt(gross, net)) {
+    checks.push(check("gross_total_below_net", "The gross total can't be below the net total."));
+  }
   checks.push(...overrideChecks(computed, o));
   return { rows: perRow, computed, declared, checks, canFinalize: !checks.some((c) => c.blocking) };
 }

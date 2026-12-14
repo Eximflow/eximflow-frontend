@@ -84416,7 +84416,8 @@
           "package_unallocated",
           "package_number_gap",
           "line_quantity_differs",
-          "total_overridden"
+          "total_overridden",
+          "gross_total_below_net"
         ],
         "title": "PackingCheck",
         "type": "string"

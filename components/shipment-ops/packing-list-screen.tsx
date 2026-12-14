@@ -240,7 +240,10 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const draftedRows = useMemo(() => rows.filter((r) => draftedIds.includes(r.id)).length, [rows, draftedIds]);
   const writeRows = useMemo(() => rows.filter((r) => !isBlank(r)).map(toWriteFromRow), [rows]);
   const assessment = useMemo(() => assessPacking(writeRows, lines, contents, { net_kg: draft?.net || null, gross_kg: draft?.gross || null, volume_m3: draft?.volume || null }, numbers), [writeRows, lines, contents, draft?.net, draft?.gross, draft?.volume, numbers]);
-  const checks: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
+  const reported: PackingCheck[] = dirty || !pl.data?.exists ? assessment.checks : (pl.data.checks as PackingCheck[]);
+  // Also protect saved drafts returned by a server that only flagged the override.
+  const weightError = assessment.checks.find((x) => x.code === "gross_total_below_net");
+  const checks = weightError && !reported.some((x) => x.code === weightError.code) ? [weightError, ...reported] : reported;
   const body = useMemo(
     () => ({
       packages: writeRows,
@@ -310,7 +313,13 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
     [draft, readOnly, listIssues, invalidRows, write, save, body, rows, t, errorText, outcome],
   );
 
+  const blocking = checks.filter((x) => x.blocking).length;
+  const canFinalize = !readOnly && !blocking && (dirty ? writeRows.length > 0 : !!pl.data?.can_finalize);
   const doFinalize = async () => {
+    if (!canFinalize) {
+      setChecksOpen(true);
+      return;
+    }
     if (dirty) {
       const editsBefore = edits.current;
       if (!(await doSave())) return;
@@ -377,8 +386,6 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const suggestions = pl.data?.suggestions ?? [];
   const overridden = hasOverride(body);
   const c = assessment.computed;
-  const blocking = checks.filter((x) => x.blocking).length;
-  const canFinalize = !readOnly && (dirty ? !blocking && writeRows.length > 0 : !!pl.data?.can_finalize);
 
   return (
     <>
@@ -481,7 +488,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                   <p className="m-0 mb-4 text-[12.5px] text-ink-4">{t("packingForm.declaredHelp")}</p>
                   <div className="grid gap-4 sm:grid-cols-3">
                     <NumberInput label={t("packingForm.netKg")} value={draft.net} onChange={(x) => update({ net: x })} scale={4} min="0" placeholder={trimZeros(c.net_weight_kg)} disabled={readOnly} suffix="kg" optional />
-                    <NumberInput label={t("packingForm.grossKg")} value={draft.gross} onChange={(x) => update({ gross: x })} scale={4} min="0" placeholder={trimZeros(c.gross_weight_kg)} disabled={readOnly} suffix="kg" optional error={listIssues.some((i) => i.code === "gross_total_below_net") ? t("packingForm.list.gross_total_below_net") : undefined} />
+                    <NumberInput label={t("packingForm.grossKg")} value={draft.gross} onChange={(x) => update({ gross: x })} scale={4} min="0" placeholder={trimZeros(c.gross_weight_kg)} disabled={readOnly} suffix="kg" optional error={checks.some((x) => x.code === "gross_total_below_net") ? t("packingForm.list.gross_total_below_net") : undefined} />
                     <NumberInput label={t("packingForm.m3")} value={draft.volume} onChange={(x) => update({ volume: x })} scale={4} min="0" placeholder={trimZeros(c.volume_m3)} disabled={readOnly} suffix="m³" optional />
                   </div>
                   {overridden && (
@@ -515,7 +522,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
                           <span className={cn("mt-1.5 size-1.5 shrink-0 rounded-full", x.blocking ? "bg-block" : "bg-warn")} aria-hidden="true" />
                           <span>
                             <span className="sr-only">{x.blocking ? t("packingForm.blocking") : t("packingForm.warning")}: </span>
-                            {x.message ?? x.code}
+                            {x.code === "gross_total_below_net" ? t("packingForm.list.gross_total_below_net") : x.message ?? x.code}
                           </span>
                         </li>
                       ))}
