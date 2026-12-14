@@ -9,6 +9,8 @@ import { cn } from "@/lib/cn";
 import { KeyHints } from "@/components/operations/shared";
 import { useT } from "@/lib/i18n";
 import { useNow } from "@/lib/use-now";
+import { dayKey } from "@/lib/dates";
+import { dueThisWeek } from "./due-week";
 import { formatRelative } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
 import { usePermission } from "@/lib/permissions";
@@ -94,14 +96,15 @@ export function TasksScreen() {
     ],
     [t, people.data],
   );
+  const today = dayKey(now, tz);
   const quick = useMemo<QuickFilter[]>(
     () => [
       { id: "urgent", label: t("quick.urgent"), clauses: [{ field: "priority", op: "in", values: ["urgent", "high"] }] },
-      { id: "week", label: t("quick.week"), clauses: [{ field: "due", op: "next_days", values: ["7"] }] },
+      { id: "week", label: t("quick.week"), clauses: [dueThisWeek(today)] },
       { id: "blocked", label: t("quick.blocked"), clauses: [{ field: "status", op: "in", values: ["blocked", "waiting_external"] }] },
       { id: "ai", label: t("quick.ai"), clauses: [{ field: "source", op: "in", values: ["ai"] }] },
     ],
-    [t],
+    [t, today],
   );
   const list = useListState<Task>({ page: "tasks", fields, quickFilters: quick, defaults: { group: "due" } });
   const view = list.view === "board" ? "board" : "list";
