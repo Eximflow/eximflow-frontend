@@ -10,7 +10,7 @@
 import { mockPage } from "@/lib/api/core/mock";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
-import { newId } from "@/lib/api/customs/directory";
+import { newId, uid } from "@/lib/api/customs/directory";
 import { addDaysIso, conflict, daysBetween, ensureVersion, notFound, nowIso, requireIfMatch, requirePermission, run, todayIso, unprocessable } from "@/lib/api/customs/mock-support";
 import type { GuaranteesApi } from "./api";
 import { LINK_DIRECTORY, LINK_TYPE, OWN_PARTY, counterpartyId, guaranteeSeeds, isBank, partyName } from "./fixtures";
@@ -27,7 +27,7 @@ const SEQ = { n: 0 };
 function seed(): Rec[] {
   const today = todayIso();
   return guaranteeSeeds().map((s) => {
-    const id = newId(`guarantee:${s.key}`);
+    const id = uid(`guarantee:${s.key}`);
     const cp = counterpartyId(s.counterparty);
     const issued = s.direction === "issued";
     const link = s.link ? LINK_DIRECTORY[s.link.kind][s.link.index]! : null;
