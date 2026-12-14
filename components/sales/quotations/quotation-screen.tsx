@@ -295,7 +295,7 @@ export function QuotationScreen({ id }: { id: string }) {
         rail={
           q
             ? {
-                deadlines: q.valid_until && (q.status === "sent" || q.status === "draft") ? [{ id: "validity", label: t("fields.validUntil"), at: `${q.valid_until}T23:59:00Z` }] : undefined,
+                deadlines: q.valid_until && (q.status === "sent" || q.status === "draft") ? [{ id: "validity", label: t("fields.validUntil"), at: q.valid_until }] : undefined,
                 related: [
                   ...(enquiry.data ? [{ id: enquiry.data.id, ref: enquiry.data.ref, label: t("chain.requirement"), href: SALES_ROUTES.enquiry(enquiry.data.id), type: "requirement", status: <SalesStatus status={enquiry.data.status} /> }] : []),
                   ...(q.sales_order_id ? [{ id: q.sales_order_id, ref: t("chain.sales_order"), label: t("chain.sales_order"), href: SALES_ROUTES.order(q.sales_order_id), type: "sales_order" }] : []),

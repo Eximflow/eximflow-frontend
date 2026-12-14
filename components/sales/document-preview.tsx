@@ -50,13 +50,16 @@ export function SalesDocumentPreview({
   const toast = useToast();
   const errorText = useErrorText();
   const [language, setLanguage] = useState<string>("en");
-  const html = useSalesDocumentHtml(generatedDocumentId ? { generatedDocumentId } : request, language);
+  // A pending lookup does not mean this is a draft. Do not regenerate an issued document.
   const http = getApiMode() === "http";
+  const unresolved = !!loading || !!error || (http && !request && !generatedDocumentId);
+  const html = useSalesDocumentHtml(unresolved ? null : generatedDocumentId ? { generatedDocumentId } : request, language);
   const [downloading, setDownloading] = useState(false);
 
   const draft = request && "type" in request && request.type === "QUOTATION" ? request : null;
   const hasPdf = http && !!(generatedDocumentId || draft);
   const download = async () => {
+    if (unresolved || downloading) return;
     if (!hasPdf) {
       // No stored version yet (or the demo): the browser's own PDF of this page.
       window.print();
@@ -80,7 +83,7 @@ export function SalesDocumentPreview({
         <main className="min-w-0 [container-type:inline-size] print:[container-type:normal]">
           {loading ? (
             <Skeleton className="mx-auto aspect-[1/1.414] w-full max-w-[720px]" rounded="card" />
-          ) : error ? (
+          ) : unresolved ? (
             <ErrorPanel error={error} onRetry={onRetry} />
           ) : http ? (
             html.isLoading ? (
@@ -103,7 +106,7 @@ export function SalesDocumentPreview({
                 {send.label}
               </Button>
             )}
-            <Button icon={hasPdf ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
+            <Button disabled={unresolved} icon={hasPdf ? <IconDownload size={14} /> : <IconPrint size={14} />} onClick={() => void download()} loading={downloading}>
               {hasPdf ? t("preview.download") : t("preview.print")}
             </Button>
           </div>

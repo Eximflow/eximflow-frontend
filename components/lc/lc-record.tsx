@@ -207,7 +207,7 @@ export function LcRecord({ id }: { id: string }) {
         rail={
           lc
             ? {
-                deadlines: countdowns.map((c) => ({ id: c.key, label: t(`countdown.${c.key}`), at: `${c.on}T23:59:00Z`, done: false, place: c.key === "expiry" ? (lc.expiry_place ?? undefined) : undefined })),
+                deadlines: countdowns.map((c) => ({ id: c.key, label: t(`countdown.${c.key}`), at: c.on, done: false, place: c.key === "expiry" ? (lc.expiry_place ?? undefined) : undefined })),
                 related: (lc.links ?? []).map((l) => ({ id: l.id ?? l.subject_id, ref: l.ref ?? "", label: l.subject_type === "shipment" ? t("links.shipment") : t("links.salesOrder"), type: l.subject_type, href: l.subject_type === "shipment" ? `/shipments/${l.ref}` : `/sales/orders/${l.subject_id}` })),
                 comments: <CommentsPanel subject={{ type: "letter_of_credit", id }} compact readOnly={ro} />,
               }
