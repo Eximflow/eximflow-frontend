@@ -1,0 +1,13 @@
+{
+  "/cases/[id]": ["6361732d-0000-4000-8000-000000000001"],
+  "/compliance/export-licences/[id]": ["xel_0001"],
+  "/guarantees/[id]": ["3df1fca6-2c63-48a5-9c53-43008af55ba7"],
+  "/integrations/accounting/[provider]": ["xero"],
+  "/ops/insights/[workspaceId]": ["0190f0d4-7c1a-7000-a000-000000000001"],
+  "/ops/workspaces/[workspaceId]": ["0190f0d4-7c1a-7000-a000-000000000001"],
+  "/ops/workspaces/[workspaceId]/credits": ["0190f0d4-7c1a-7000-a000-000000000001"],
+  "/print/[kind]/[id]": ["commercial-invoice/ci-in-de-0042"],
+  "/products/[id]/bom": ["00000011-0000-7000-8000-000000000001"],
+  "/products/[id]/origin/[worksheetId]": ["00000011-0000-7000-8000-000000000001/00000071-0000-7000-8000-000000000001"],
+  "/purchasing/orders/[id]/preview": ["00000041-0000-7000-8000-000000000001"]
+}

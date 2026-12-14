@@ -26,10 +26,7 @@ export type RegistrationType = Schema<"RegistrationTypeRead">;
 
 const FIVE_MIN = 5 * 60_000;
 
-/** The signed-in person, their role, permissions and workspace. Cached for 5 minutes; `["me"]` invalidates it. */
-export function useMe(options: { enabled?: boolean } = {}) {
-  return useOp("me", undefined, { staleTime: FIVE_MIN, enabled: options.enabled });
-}
+export { useMe } from "./use-me";
 
 /** Update my profile: name, phone, language, time zone. */
 export function useUpdateMe() {

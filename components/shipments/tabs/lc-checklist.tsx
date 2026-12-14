@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { isDocType } from "@/components/lc/labels";
-import { requiredDocuments, useLetterOfCredit } from "@/lib/api/lc";
+import { requiredDocuments } from "@/lib/api/lc/logic";
+import { useLetterOfCredit } from "@/lib/api/lc/hooks";
 import type { RequiredDocument } from "@/lib/api/shipments";
 import { useT } from "@/lib/i18n";
 import { Section, SectionState } from "./section";
