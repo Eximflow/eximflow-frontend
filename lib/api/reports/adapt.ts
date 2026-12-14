@@ -423,9 +423,6 @@ export function toCatalogue(c: Schema<"ReportCatalogue">): ReportCatalogue {
 
 /* ------------------------------------------------------------------ query */
 
-/** Reports without a `q` filter (backend `app/core/reports.py`); only receivables-ageing has `rate_source`. */
-const NO_SEARCH: ReadonlySet<BackendKey> = new Set(["lc", "sales", "margin", "freight", "licences"]);
-
 /** The set filters as the JSON object the backend takes (`q` and `rate_source` ride along when set). */
 export function toBackendFilters(
   query: Pick<ReportQuery, "filters" | "q" | "rate_source">,
@@ -441,8 +438,7 @@ export function toBackendFilters(
       out[k] = range;
     } else out[k] = v;
   }
-  // The server answers 422 unknown_filter for a key the report doesn't define.
-  if (query.q && !NO_SEARCH.has(backendKey)) out.q = query.q;
+  if (query.q) out.q = query.q;
   if (query.rate_source && backendKey === "receivables-ageing")
     out.rate_source = query.rate_source;
   return out;

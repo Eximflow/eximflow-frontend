@@ -172,6 +172,20 @@ describe("proforma, buyer PO and credit", () => {
     expect(creditCheck(x, { ...big, currency: "JPY" }).after).toEqual(creditCheck(x, { ...big, total_amount: "0.00" }).after);
   });
 
+  it("shows an active EUR limit without FX and compares the order alone without mixing currencies", async () => {
+    const x = await salesOrdersApi.creditExposure(sid("c", 2));
+    const limit = { ...x.limits[0], amount: "100000.0000", currency: "EUR", base_amount: null };
+    const exposure = { ...x, base_currency: "INR", binding_limit_id: null, limits: [limit], total: "250000" };
+    const order = { id: "new", currency: "EUR", total_amount: "123700" };
+    const c = creditCheck(exposure, order);
+    expect(c.limit).toEqual({ amount: "100000.00", currency: "EUR" });
+    expect(c.after).toEqual({ amount: "250000.00", currency: "INR" });
+    expect(c).toMatchObject({ overLimit: true, utilisation: null, available: null, tone: "block" });
+    expect(creditCheck(exposure, { ...order, total_amount: "100000" })).toMatchObject({ overLimit: false, tone: "warn" });
+    expect(creditCheck(exposure, { ...order, currency: "USD" }).overLimit).toBe(false);
+    expect(creditCheck({ ...exposure, limits: [] }, order).limit).toBeNull();
+  });
+
   it("a pending credit hold means the order wasn't confirmed", () => {
     expect(creditHeld({ credit_hold: { status: "pending" } })).toBe(true);
     expect(creditHeld({ credit_hold: { status: "approved" } })).toBe(false);

@@ -502,16 +502,20 @@ export function creditCheck(x: CreditExposure, order: Pick<SalesOrder, "id" | "t
   const exposure = dec(x.total);
   const after = exposure.add(add);
   const limit = limitAmount ? dec(limitAmount) : null;
-  const over = limit ? after.gt(limit) : false;
+  // Missing FX leaves the base comparison unknown. A single order can still
+  // exceed a limit in its own currency, independently of any other exposure.
+  const nativeLimit = binding && !limit ? { amount: dec(binding.amount).toFixed(digits(binding.currency)), currency: binding.currency } : null;
+  const orderOver = !!order.total_amount && x.limits.some((l) => l.currency === order.currency && dec(order.total_amount!).gt(dec(l.amount)));
+  const over = orderOver || (limit ? after.gt(limit) : false);
   const util = limit && limit.isPositive() ? Number(after.div(limit).round(4).toString()) : null;
   return {
-    limit: limit ? { amount: limit.toFixed(d), currency: cur } : null,
+    limit: limit ? { amount: limit.toFixed(d), currency: cur } : nativeLimit,
     exposure: { amount: exposure.toFixed(d), currency: cur },
     after: { amount: after.toFixed(d), currency: cur },
     available: limit ? { amount: limit.sub(after).toFixed(d), currency: cur } : null,
     overLimit: over,
     utilisation: util,
-    tone: over ? "block" : util !== null && util >= 0.85 ? "warn" : "ok",
+    tone: over ? "block" : nativeLimit || (util !== null && util >= 0.85) ? "warn" : "ok",
   };
 }
 
