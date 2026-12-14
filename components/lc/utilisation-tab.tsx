@@ -15,13 +15,16 @@ import { isEnded, useLcUtilisation, useLinkLetterOfCredit, useUnlinkLetterOfCred
 import { useSalesOrderSearch, type ShipmentOption } from "@/lib/api/customs/lookup";
 import { ShipmentPicker } from "@/components/customs/shipment-picker";
 import { PaddedDialog, DayCount, Panel, UsageBar, errorCode } from "@/components/customs/shared";
-import { dayTone } from "@/lib/api/lc";
+import { dayTone, daysUntil } from "@/lib/api/lc";
 import { BILL_TONE } from "./labels";
 
-export function UtilisationTab({ lc, readOnly, onLink }: { lc: LetterOfCredit; readOnly: boolean; onLink: () => void }) {
+export function UtilisationTab({ today, lc, readOnly, onLink }: { today: string; lc: LetterOfCredit; readOnly: boolean; onLink: () => void }) {
   const t = useT("lc");
   const q = useLcUtilisation(lc.id);
   const u = q.data;
+  // The API's cached day counts can be from another date at workspace midnight.
+  const shipmentDays = daysUntil(u?.latest_shipment_date, today);
+  const expiryDays = daysUntil(u?.expiry_date, today);
   if (q.isLoading || !u) return <div className="skeleton h-64 w-full rounded-card" />;
   const m = (amount: string) => ({ amount, currency: u.currency });
   const figures = [
@@ -53,13 +56,13 @@ export function UtilisationTab({ lc, readOnly, onLink }: { lc: LetterOfCredit; r
               <span className="flex items-center gap-1.5">
                 <span className="text-ink-4">{t("countdown.latest_shipment")}</span>
                 <DateText value={u.latest_shipment_date} />
-                <DayCount days={u.days_to_latest_shipment} tone={dayTone(u.days_to_latest_shipment)} />
+                <DayCount days={shipmentDays} tone={dayTone(shipmentDays)} />
               </span>
             )}
             <span className="flex items-center gap-1.5">
               <span className="text-ink-4">{t("countdown.expiry")}</span>
               <DateText value={u.expiry_date} />
-              <DayCount days={u.days_to_expiry} tone={dayTone(u.days_to_expiry)} />
+              <DayCount days={expiryDays} tone={dayTone(expiryDays)} />
             </span>
           </div>
         </section>
