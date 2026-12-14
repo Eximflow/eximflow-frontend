@@ -10,6 +10,8 @@ import { PageBody, PageHeader } from "@/components/shell/panel";
 import { useUnsavedWork } from "@/components/shell/system-banners";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { useT } from "@/lib/i18n";
+import { useMe } from "@/lib/api/me";
+import { useParty } from "@/lib/api/reference";
 import { useSalesOrder, useSalesOrders } from "@/lib/api/sales-orders/hooks";
 import { chargeRules, minorUnits, toPoLinesIn, validatePoGrid, type PurchaseOrderCreate } from "@/lib/api/purchasing";
 import { useCreatePurchaseOrder } from "@/lib/api/purchasing/hooks";
@@ -40,6 +42,21 @@ interface Header {
 }
 
 export function NewPurchaseOrderScreen() {
+  const params = useSearchParams();
+  const requested = params.get("supplier_id") ?? "";
+  const orderId = params.get("sales_order") ?? "";
+  const session = useMe();
+  const supplier = useParty(requested || null);
+  if (session.isLoading || supplier.isLoading) return null;
+  const party = supplier.data;
+  const supplierId = party && party.id === requested && party.is_active && !party.archived_at && party.roles.includes("supplier") ? party.id : "";
+  // Never apply an unscoped draft to a supplier shortcut or another workspace.
+  const me = session.data;
+  const draftKey = me && (!requested || supplierId) ? DRAFT_KEY + ":" + JSON.stringify([me.tenant.id, me.user_id, supplierId, orderId]) : null;
+  return <PurchaseOrderForm key={draftKey ?? JSON.stringify([requested, orderId])} supplierId={supplierId} orderId={orderId} draftKey={draftKey} />;
+}
+
+function PurchaseOrderForm({ supplierId, orderId, draftKey }: { supplierId: string; orderId: string; draftKey: string | null }) {
   const t = useT("purchasing");
   useBreadcrumb(t("create.title"));
   const issueText = useIssueText("purchasing");
@@ -47,13 +64,12 @@ export function NewPurchaseOrderScreen() {
   const fieldErrorsOf = useApiFieldErrors("purchasing");
   const toast = useToast();
   const router = useRouter();
-  const params = useSearchParams();
   const today = useToday();
   const { perms, ready } = usePermSet();
   const create = useCreatePurchaseOrder();
   const [orderQuery, setOrderQuery] = useState("");
   const orders = useSalesOrders({ q: orderQuery || undefined, status: ["draft", "pi_issued", "confirmed", "partially_shipped"], limit: 100 });
-  const blankHeader = (): Header => ({ supplier_id: "", currency: "INR", incoterm: "", incoterm_place: "", payment_terms: "", order_date: today, cargo_ready_date: "", sales_order_id: params.get("sales_order") ?? "", freight_amount: "", insurance_amount: "", insurance_rate_pct: "", insurance_cover_pct: "110", discount_pct: "", notes: "" });
+  const blankHeader = (): Header => ({ supplier_id: supplierId, currency: "INR", incoterm: "", incoterm_place: "", payment_terms: "", order_date: today, cargo_ready_date: "", sales_order_id: orderId, freight_amount: "", insurance_amount: "", insurance_rate_pct: "", insurance_cover_pct: "110", discount_pct: "", notes: "" });
   const [h, setH] = useState<Header>(blankHeader);
   // Restored drafts and deep links can point outside the current search page.
   const listed = orders.items.find((order) => order.id === h.sales_order_id);
@@ -76,9 +92,11 @@ export function NewPurchaseOrderScreen() {
   // Autosaved local draft, restored on the next visit.
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(DRAFT_KEY);
+      if (!draftKey) return;
+      const raw = window.localStorage.getItem(draftKey);
       if (!raw) return;
       const d = JSON.parse(raw) as { h: Header; rows: PoRow[] };
+      if (!d.h || !Array.isArray(d.rows) || (supplierId && d.h.supplier_id !== supplierId) || (orderId && d.h.sales_order_id !== orderId)) return;
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setH(d.h);
       setRows(d.rows.length ? d.rows : [blankPoRow()]);
@@ -86,16 +104,17 @@ export function NewPurchaseOrderScreen() {
     } catch {
       /* storage unavailable */
     }
-  }, []);
+  }, [draftKey, supplierId, orderId]);
   const live = rows.filter((r) => r.product_id || r.description || r.quantity || r.unit_price);
-  const dirty = !!(h.supplier_id || live.length);
+  const initial = blankHeader();
+  const dirty = live.length > 0 || (Object.keys(initial) as (keyof Header)[]).some((key) => h[key] !== initial[key]);
   useEffect(() => {
     try {
-      if (dirty) window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ h, rows }));
+      if (draftKey && dirty && (!supplierId || supplierId === h.supplier_id)) window.localStorage.setItem(draftKey, JSON.stringify({ h, rows }));
     } catch {
       /* ignore */
     }
-  }, [h, rows, dirty]);
+  }, [h, rows, dirty, draftKey, supplierId]);
   useUnsavedWork("new-purchase-order", dirty ? { h, rows } : null);
 
   const issues = useMemo(() => validatePoGrid(toGrid(live), h.currency), [live, h.currency]);
@@ -112,6 +131,16 @@ export function NewPurchaseOrderScreen() {
   );
   const suggested = stillSuggested(applied, h, rows);
   const set = <K extends keyof Header>(k: K, v: Header[K]) => setH((x) => ({ ...x, [k]: v }));
+  const changeSupplier = (value: string) => {
+    if (supplierId && value && value !== supplierId) {
+      // Switch draft scopes before editing a different supplier's order.
+      const next = new URLSearchParams({ supplier_id: value });
+      if (orderId) next.set("sales_order", orderId);
+      router.replace(`/purchasing/orders/new?${next}`);
+      return;
+    }
+    set("supplier_id", value);
+  };
   const errs: Record<string, string> = { ...(submitted && !h.supplier_id ? { supplier_id: t("create.supplierRequired") } : {}), ...(submitted && !live.length ? { lines: t("create.linesRequired") } : {}), ...server };
 
 
@@ -143,7 +172,7 @@ export function NewPurchaseOrderScreen() {
       outcome.saved(body);
       setApplied([]);
       try {
-        window.localStorage.removeItem(DRAFT_KEY);
+        if (draftKey) window.localStorage.removeItem(draftKey);
       } catch {
         /* ignore */
       }
@@ -174,7 +203,7 @@ export function NewPurchaseOrderScreen() {
 
   const discard = () => {
     try {
-      window.localStorage.removeItem(DRAFT_KEY);
+      if (draftKey) window.localStorage.removeItem(draftKey);
     } catch {
       /* ignore */
     }
@@ -241,7 +270,7 @@ export function NewPurchaseOrderScreen() {
           </div>
           <Section title={t("create.supplierSection")}>
             <div className="grid gap-4 px-4 py-4 sm:grid-cols-2 wide:grid-cols-4 md:px-5">
-              <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={(v) => set("supplier_id", v)} error={errs.supplier_id} className="sm:col-span-2" />
+              <PartyPicker label={t("create.supplier")} role="supplier" required value={h.supplier_id} onChange={changeSupplier} error={errs.supplier_id} className="sm:col-span-2" />
               <CurrencyPicker label={t("terms.currency")} required value={h.currency} onChange={(v) => set("currency", v || "INR")} />
               <Combobox label={t("create.salesOrder")} value={h.sales_order_id} placeholder={h.sales_order_id ? t("create.salesOrder") : t("create.noSalesOrder")} selectedOption={selected ? { value: selected.id, label: [selected.ref, selected.customer_name].filter(Boolean).join(" · ") } : undefined} error={orderError ?? errs.sales_order_id} onQueryChange={setOrderQuery} serverFiltered loading={orders.query.isFetching || linked.isLoading} onChange={(v) => set("sales_order_id", v)} options={orders.items.filter((s) => !s.archived_at).map((s) => ({ value: s.id, label: [s.ref, s.customer_name].filter(Boolean).join(" · ") }))} />
               <DateInput label={t("record.orderDate")} value={h.order_date} onChange={(v) => set("order_date", v ?? today)} />

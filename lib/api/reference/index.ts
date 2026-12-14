@@ -208,7 +208,11 @@ export function useParty(id: string | null | undefined) {
     queryFn: ({ signal }) =>
       callOr("get_party", { path: { party_id: id! }, signal }, async () => {
         const p = localParties.find((x) => x.id === id);
-        if (!p) throw new Error("Party not found");
+        // A direct reload can precede registration of the parties directory mock.
+        if (!p) {
+          const { mockPartiesApi } = await import("@/lib/api/parties/mock/adapter");
+          return mockPartiesApi.get(id!);
+        }
         return mockResponse(p) as Promise<OpResult<"get_party">>;
       }),
     enabled: !!id,
