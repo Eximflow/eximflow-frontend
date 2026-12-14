@@ -297,10 +297,28 @@ test("ac2 (API) the backend records a send as an approval decided by the sender,
   expect((await sales().get("/orders/quotations/{quotation_id}", { path: { quotation_id: q.id } })).status).toBe("sent");
 });
 
-// Backend #271 (the over-limit customer in the demo seed) is not merged, so there is no customer to put on credit hold.
-test.fixme("ac6 confirming an order for the over-limit customer shows the credit-hold message", async ({ page }) => {
-  // Blocked by kushalninjatech/eximflow-backend#271. When it merges: sign in as sales, open the draft order of the
-  // seeded over-limit customer, "Confirm order", and expect the credit-hold message in the dialog; assert through
-  // api() that the order is still not confirmed and `credit_hold` is set.
+test("ac6 confirming an order for the over-limit customer shows the credit-hold message", async ({ page }) => {
+  const { party, product } = await seeded();
+  const draft = await sales().post("/orders/sales-orders", {
+    body: {
+      customer_id: party.id, currency: "USD", incoterm: "FOB", incoterm_place: "Nhava Sheva",
+      payment_method: "advance", trade_direction: "export", trade_flow: "direct", insurance_cover_pct: "110",
+      customer_po_number: uniq("PO"),
+      lines: [{ product_id: product.id, description: "Combed cotton yarn", quantity: "5000", unit: "KGM", unit_price: "2.45", discount_pct: "0", packing: "25 kg bales" }],
+    },
+  });
   await signIn(page, { workspace: WS, person: "sales" });
+  await page.goto(`/sales/orders/${draft.id}`);
+  await headerAction(page, "Issue proforma");
+  await expect(page.getByRole("button", { name: "Confirm order", exact: true }).first()).toBeVisible();
+  await headerAction(page, "Confirm order");
+  const dialog = page.getByRole("dialog", { name: `Confirm ${draft.ref}` });
+  const response = page.waitForResponse((r) => r.url().endsWith(`/${draft.id}/transitions`) && r.request().method() === "POST");
+  await dialog.getByRole("button", { name: "Confirm order" }).click();
+  const result = await response;
+  expect(result.status()).toBe(202);
+  expect(await result.json()).toMatchObject({ status: "pi_issued", credit_hold: { status: "pending" } });
+  await expect(dialog.getByText("Held for credit approval")).toBeVisible();
+  const saved = await sales().get("/orders/sales-orders/{sales_order_id}", { path: { sales_order_id: draft.id } });
+  expect(saved.status).toBe("pi_issued");
 });
