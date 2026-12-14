@@ -333,7 +333,7 @@ export type ClaimIssueCode = "title_required" | "counterparty_required" | "claim
 export const DIRECTIONS_BY_KIND: Record<ClaimKind, readonly ClaimDirection[]> = {
   quality: ["received", "filed"],
   quantity: ["received", "filed"],
-  transit_damage: ["filed", "received"],
+  transit_damage: ["filed"],
   credit_insurance: ["filed"],
   other: ["received", "filed"],
 };
