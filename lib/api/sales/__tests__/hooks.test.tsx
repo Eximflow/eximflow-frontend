@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -7,7 +7,7 @@ import { sid } from "../fixtures/directory";
 import { resetSalesMock } from "../mock/db";
 import { useEnquiries, useEnquiry, useEnquiryAnalysis, useTransitionEnquiry } from "@/lib/api/enquiries/hooks";
 import { useQuotationBoard, useSendQuotation, useUpdateQuotation, useQuotation } from "@/lib/api/quotations/hooks";
-import { usePipeline } from "../hooks";
+import { usePipeline, usePipelineBoards } from "../hooks";
 
 function wrapper() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
@@ -19,7 +19,42 @@ beforeEach(() => {
   setApiMode("mock");
   resetSalesMock();
 });
-afterEach(() => setApiMode(null));
+afterEach(() => {
+  setApiMode(null);
+  vi.unstubAllGlobals();
+});
+
+it("loads every confirmed order using stage-scoped cursors and preserves customer and search filters", async () => {
+  setApiMode("http");
+  const requests: URL[] = [];
+  const rows = Array.from({ length: 41 }, (_, i) => ({ id: String(i), status: "confirmed" }));
+  vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+    const url = new URL(input, "http://test");
+    const json = (data: unknown) => Response.json(data);
+    if (!url.pathname.endsWith("/sales-orders")) return json({ group_by: "stage", groups: [] });
+    const cursor = url.searchParams.get("cursor");
+    if (!cursor) {
+      return json({ group_by: "stage", groups: [
+        { key: "draft", count: 0, items: [] },
+        { key: "confirmed", count: 41, items: rows.slice(0, 20), next_cursor: "first" },
+      ] });
+    }
+    requests.push(url);
+    return cursor === "first" ? json({ items: rows.slice(20, 40), next_cursor: "second" }) : json({ items: rows.slice(40), next_cursor: null });
+  }));
+  const { Wrapper } = wrapper();
+  const { result } = renderHook(() => usePipelineBoards({ customer_id: "buyer", q: "test" }), { wrapper: Wrapper });
+  await waitFor(() => expect(result.current.orders.isSuccess).toBe(true));
+  expect(result.current.orders.data!.groups[1].items).toEqual(rows);
+  expect(requests.map((url) => url.searchParams.get("cursor"))).toEqual(["first", "second"]);
+  for (const { searchParams } of requests) {
+    expect(searchParams.getAll("status")).toEqual(["confirmed"]);
+    expect(searchParams.get("customer_id")).toBe("buyer");
+    expect(searchParams.get("q")).toBe("test");
+    expect(searchParams.has("group_by")).toBe(false);
+    expect(searchParams.has("show_empty")).toBe(false);
+  }
+});
 
 describe("sales hooks (mock mode)", () => {
   it("pages enquiries and reads the analysis (null before the first run)", async () => {
