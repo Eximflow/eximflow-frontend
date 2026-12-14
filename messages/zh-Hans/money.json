@@ -199,6 +199,7 @@
     "cancelReason": "您为何要作废此通知单？"
   },
   "receipt": {
+    "noSplit": "请检查预付款和发票。未结发票必须尚未付款且覆盖整个订单。",
     "orderAdvance": "订单预付款",
     "reserve": "保留为预付款",
     "noOrder": "没有与余额相符的可用订单。",

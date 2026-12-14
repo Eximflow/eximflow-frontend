@@ -9,6 +9,7 @@ import { PAYMENT_STATUS_LABELS } from "@/lib/api/payments/copy";
 import { patchQueries, useMoneyMutation } from "@/lib/api/payments/query";
 import type { AllocateRequest, AllocateResult, Payment, PaymentCreate, PaymentDetail, PaymentPage, ReceiptQuery, StatementImportResult } from "./api";
 import type { SalesOrderRow } from "@/lib/api/sales/types";
+import { applyAdvance, previewApplication, type Advance, type ApplicationPlan } from "./application";
 import { holdAdvance } from "./advance";
 import { receiptsApi } from "./mock";
 
@@ -90,6 +91,25 @@ export function useHoldAdvance() {
     affects: ["payment"],
     onSuccess: (qc, pay) => {
       if (pay) qc.setQueryData(receiptKeys.detail(pay.id), pay);
+      void qc.invalidateQueries({ queryKey: ["orders"] });
+      void qc.invalidateQueries({ queryKey: ["advances"] });
+    },
+  });
+}
+
+export function useAdvancePreview(advance: Advance, enabled: boolean) {
+  return useQuery({
+    queryKey: ["advances", advance.id, advance.version, "preview"],
+    queryFn: () => previewApplication(advance),
+    enabled, staleTime: 0, refetchOnWindowFocus: false,
+  });
+}
+
+export function useApplyAdvance() {
+  return useMoneyMutation<{ advance: Advance; plan: ApplicationPlan }, Awaited<ReturnType<typeof applyAdvance>>>({
+    mutationFn: ({ advance, plan }) => applyAdvance(advance, plan),
+    affects: ["payment"],
+    onSuccess: (qc) => {
       void qc.invalidateQueries({ queryKey: ["orders"] });
       void qc.invalidateQueries({ queryKey: ["advances"] });
     },

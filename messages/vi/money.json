@@ -199,6 +199,7 @@
     "cancelReason": "Vì sao bạn hủy giấy báo này?"
   },
   "receipt": {
+    "noSplit": "Kiểm tra tiền tạm ứng và hóa đơn. Các hóa đơn mở phải chưa được thanh toán và bao gồm toàn bộ đơn hàng.",
     "orderAdvance": "Tạm ứng đơn hàng",
     "reserve": "Giữ làm tiền tạm ứng",
     "noOrder": "Không có đơn hàng phù hợp với số tiền còn lại.",

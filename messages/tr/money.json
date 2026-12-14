@@ -199,6 +199,7 @@
     "cancelReason": "Neden iptal ediyorsunuz?"
   },
   "receipt": {
+    "noSplit": "Avansı ve faturaları kontrol edin. Açık faturalar ödenmemiş olmalı ve tüm siparişi kapsamalıdır.",
     "orderAdvance": "Sipariş avansı",
     "reserve": "Avans olarak ayır",
     "noOrder": "Kalan tutarla eşleşen uygun sipariş yok.",
