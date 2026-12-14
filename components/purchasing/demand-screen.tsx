@@ -103,13 +103,13 @@ export function DemandScreen() {
       </PageBody>
 
       {canWrite && selected.size > 0 && (
-        <div role="region" aria-label={t("demand.selectionBar")} className="fixed inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-panel/95 px-4 py-3 shadow-raise backdrop-blur max-md:bottom-[calc(64px+env(safe-area-inset-bottom))] md:left-auto md:inset-x-auto md:bottom-4 md:right-6 md:rounded-card md:border">
+        <div role="region" aria-label={t("demand.selectionBar")} className="fixed inset-x-0 bottom-[calc(65px+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-panel/95 px-4 py-3 shadow-raise backdrop-blur md:inset-x-auto md:right-6 md:rounded-card md:border shell:bottom-4">
           <span className="text-[13px] text-ink-2">{t("demand.selected", { count: selected.size })}</span>
           <span className="flex items-center gap-2">
-            <Button variant="ghost" className="max-md:min-h-11" onClick={() => setSelected(new Set())}>
+            <Button variant="ghost" className="max-shell:min-h-11" onClick={() => setSelected(new Set())}>
               {t("demand.clearSelection")}
             </Button>
-            <Button variant="primary" className="max-md:min-h-11" onClick={() => setRaising(true)}>
+            <Button variant="primary" className="max-shell:min-h-11" onClick={() => setRaising(true)}>
               {t("demand.raise")}
             </Button>
           </span>
