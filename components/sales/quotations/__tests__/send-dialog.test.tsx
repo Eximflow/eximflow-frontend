@@ -22,6 +22,12 @@ afterEach(() => {
 });
 
 describe("QUO-02 send dialog: first contact", () => {
+  it("identifies missing address and payment terms before sending", async () => {
+    const q = await quotationsApi.get(sid("q", 5));
+    renderWithProviders(<SendQuotationDialog open onClose={() => {}} q={{ ...q, customer_id: "", payment_terms: "" }} />);
+    expect(await screen.findByText("Still missing: Street address, Payment terms")).toBeVisible();
+  });
+
   it("lists only the contacts the server says are new, then resends with the confirmation", async () => {
     const q = await quotationsApi.get(sid("q", 5));
     const send = vi

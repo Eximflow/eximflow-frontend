@@ -4,6 +4,8 @@
 // an undo window ("Sending in 0:58 · Undo"), then the quotation is marked sent, so a refused message (e.g. a first
 // contact not yet confirmed) never leaves the quotation sent. Nothing goes out on its own.
 import { useState } from "react";
+import { useT } from "@/lib/i18n";
+import { useQuoteAddress } from "./use-quote-address";
 import { ApiError } from "@/lib/api/core/errors";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, ConfirmDialog, Dialog, DialogBody, IconPaperclip, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
@@ -21,6 +23,12 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
   const send = useSendQuotation();
   const undo = useUndoSend();
   const contacts = useBuyerContacts(q.customer_id);
+  const partyT = useT("parties");
+  const address = useQuoteAddress(q.customer_id);
+  const missing = [
+    ...(address.missing ? [partyT("addresses.fields.line1")] : []),
+    ...(!q.payment_terms?.trim() ? [t("fields.paymentTerms")] : []),
+  ];
   const label = q.revision > 1 ? `${q.ref} r${q.revision}` : q.ref;
   const [channel, setChannel] = useState<"email" | "whatsapp">("email");
   const [picked, setPicked] = useState<string[] | null>(null);
@@ -97,6 +105,11 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
       }
     >
       <DialogBody className="flex flex-col gap-4">
+        {missing.length > 0 && (
+          <p role="status" className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">
+            {t("quotation.missing", { what: missing.join(", ") })}
+          </p>
+        )}
         {!readiness.ready && <ProblemList problems={readiness.problems} tone="block" />}
         <Checkbox checked={noMessage} onChange={setNoMessage} label={t("send.noMessage")} description={t("send.noMessageHint")} />
         {!noMessage && (
