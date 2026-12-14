@@ -208,6 +208,7 @@
     "category": "カテゴリー",
     "unit": "基本単位",
     "hs": "HSコード",
+    "manualHs": "HSコードを手入力",
     "hsHint": "6桁のWCOコードまたは国内コードです。数字のみが保存されます。",
     "hsCountry": "HSコードの国",
     "origin": "原産国",

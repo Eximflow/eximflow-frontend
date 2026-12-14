@@ -208,6 +208,7 @@
     "category": "Categoria",
     "unit": "Unidade-base",
     "hs": "Código HS",
+    "manualHs": "Inserir código SH manualmente",
     "hsHint": "O código WCO de 6 dígitos ou um código nacional; só os dígitos são salvos.",
     "hsCountry": "País do código HS",
     "origin": "Origem",

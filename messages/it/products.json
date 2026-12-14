@@ -195,6 +195,7 @@
     "category": "Categoria",
     "unit": "Unità base",
     "hs": "Codice HS",
+    "manualHs": "Inserisci manualmente il codice SA",
     "hsHint": "Il codice WCO a 6 cifre o un codice nazionale; vengono salvate solo le cifre.",
     "hsCountry": "Paese del codice HS",
     "origin": "Origine",

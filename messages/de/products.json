@@ -208,6 +208,7 @@
     "category": "Kategorie",
     "unit": "Basiseinheit",
     "hs": "HS-Code",
+    "manualHs": "HS-Code manuell eingeben",
     "hsHint": "Der 6-stellige WCO-Code oder ein nationaler Code; gespeichert werden nur die Ziffern.",
     "hsCountry": "Land des HS-Codes",
     "origin": "Ursprung",
