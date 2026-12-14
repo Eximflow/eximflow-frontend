@@ -77,6 +77,9 @@ test.describe("customs declarations (CUS-01)", () => {
     await form.getByRole("combobox", { name: /^Shipping bill type/ }).selectOption("free");
     await form.getByRole("combobox", { name: /^IGST/ }).selectOption("lut");
     await form.getByRole("button", { name: "Save as draft" }).click();
+    await expect(form.getByText("Enter FOB value")).toBeVisible();
+    await form.getByRole("textbox", { name: "FOB value" }).fill("12400.00");
+    await form.getByRole("button", { name: "Save as draft" }).click();
     // AUD on an Indian shipping bill needs the rate first; the pack's cross-field rules run once shapes are right.
     await expect(form.getByText("Give the exchange rate used on the declaration.")).toBeVisible();
     await form.getByRole("textbox", { name: /^Exchange rate/ }).fill("55.10");
