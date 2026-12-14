@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     },
     "unavailable": {
       "title": "此导入文件暂时无法在此处打开",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     }
   },
   "doc": {

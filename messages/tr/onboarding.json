@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Cariler",
       "products": "Ürünler",
-      "contacts": "Kişiler"
+      "contacts": "Kişiler",
+      "open_shipments": "açık sevkiyatlar"
     },
     "kindHelp": {
       "parties": "Alıcılar, tedarikçiler, nakliye komisyoncuları ve bankalar.",
       "products": "HS kodlu, birimli ve menşeli stok kalemleri.",
-      "contacts": "Carilerinizdeki kişiler; e-posta ve telefonla."
+      "contacts": "Carilerinizdeki kişiler; e-posta ve telefonla.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "İçe aktarmayı başlat",
     "planned": "Yakında: {list}.",

@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "取引先",
       "products": "製品",
-      "contacts": "連絡先"
+      "contacts": "連絡先",
+      "open_shipments": "未完了の出荷"
     },
     "unavailable": {
       "title": "この取り込みはまだここでは開けません",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "取引先",
       "products": "製品",
-      "contacts": "連絡先"
+      "contacts": "連絡先",
+      "open_shipments": "未完了の出荷"
     }
   },
   "doc": {

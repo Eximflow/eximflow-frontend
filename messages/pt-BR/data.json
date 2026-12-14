@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Parceiros",
       "products": "Produtos",
-      "contacts": "Contatos"
+      "contacts": "Contatos",
+      "open_shipments": "embarques em aberto"
     },
     "status": {
       "mapping_proposed": "Colunas a relacionar",

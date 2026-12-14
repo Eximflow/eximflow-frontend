@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "Contrapartes",
       "products": "Productos",
-      "contacts": "Contactos"
+      "contacts": "Contactos",
+      "open_shipments": "embarques abiertos"
     },
     "kindHelp": {
       "parties": "Compradores, proveedores, transitarios y bancos.",
       "products": "SKU con códigos HS, unidades y origen.",
-      "contacts": "Personas de tus contrapartes, con correo y teléfono."
+      "contacts": "Personas de tus contrapartes, con correo y teléfono.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "Empezar importación",
     "planned": "Próximamente: {list}.",

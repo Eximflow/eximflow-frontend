@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "tiers",
       "products": "produits",
-      "contacts": "contacts"
+      "contacts": "contacts",
+      "open_shipments": "expéditions en cours"
     },
     "unavailable": {
       "title": "Cette importation ne peut pas encore être ouverte ici",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "Tiers",
       "products": "Produits",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "expéditions en cours"
     }
   },
   "doc": {

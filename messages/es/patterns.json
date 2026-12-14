@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "contrapartes",
       "products": "productos",
-      "contacts": "contactos"
+      "contacts": "contactos",
+      "open_shipments": "embarques abiertos"
     },
     "unavailable": {
       "title": "Esta importación aún no se puede abrir aquí",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "Contrapartes",
       "products": "Productos",
-      "contacts": "Contactos"
+      "contacts": "Contactos",
+      "open_shipments": "embarques abiertos"
     }
   },
   "doc": {

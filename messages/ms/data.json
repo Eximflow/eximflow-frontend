@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Rakan niaga",
       "products": "Produk",
-      "contacts": "Kenalan"
+      "contacts": "Kenalan",
+      "open_shipments": "penghantaran terbuka"
     },
     "status": {
       "mapping_proposed": "Lajur untuk dipadankan",

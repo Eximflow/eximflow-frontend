@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "客戶及夥伴",
       "products": "產品",
-      "contacts": "聯絡人"
+      "contacts": "聯絡人",
+      "open_shipments": "未完成貨運"
     },
     "status": {
       "mapping_proposed": "待配對的欄位",

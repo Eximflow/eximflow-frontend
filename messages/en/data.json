@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Parties",
       "products": "Products",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "open shipments"
     },
     "status": {
       "mapping_proposed": "Columns to match",

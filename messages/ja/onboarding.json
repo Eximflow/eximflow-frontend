@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "取引先",
       "products": "製品",
-      "contacts": "連絡先"
+      "contacts": "連絡先",
+      "open_shipments": "未完了の出荷"
     },
     "kindHelp": {
       "parties": "買主、仕入先、フォワーダー、銀行。",
       "products": "HSコード、単位、原産地を含む品目。",
-      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。"
+      "contacts": "取引先の担当者。メールアドレスと電話番号を含みます。",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "取り込みを開始",
     "planned": "近日対応予定：{list}。",

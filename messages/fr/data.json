@@ -243,7 +243,8 @@
     "kinds": {
       "parties": "Tiers",
       "products": "Produits",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "expéditions en cours"
     },
     "status": {
       "mapping_proposed": "Colonnes à faire correspondre",

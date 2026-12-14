@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "الجهات",
       "products": "المنتجات",
-      "contacts": "جهات الاتصال"
+      "contacts": "جهات الاتصال",
+      "open_shipments": "الشحنات المفتوحة"
     },
     "unavailable": {
       "title": "لا يمكن فتح هذا الاستيراد هنا بعد",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "الجهات",
       "products": "المنتجات",
-      "contacts": "جهات الاتصال"
+      "contacts": "جهات الاتصال",
+      "open_shipments": "الشحنات المفتوحة"
     }
   },
   "doc": {

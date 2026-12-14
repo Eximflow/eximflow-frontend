@@ -626,7 +626,8 @@
     "kinds": {
       "parties": "parties",
       "products": "products",
-      "contacts": "contacts"
+      "contacts": "contacts",
+      "open_shipments": "open shipments"
     },
     "unavailable": {
       "title": "This import can't be opened here yet",
@@ -693,7 +694,8 @@
     "kindLabels": {
       "parties": "Parties",
       "products": "Products",
-      "contacts": "Contacts"
+      "contacts": "Contacts",
+      "open_shipments": "open shipments"
     }
   },
   "doc": {

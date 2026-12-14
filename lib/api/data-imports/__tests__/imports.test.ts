@@ -66,3 +66,11 @@ describe("imports mock adapter", () => {
     expect((await fails(m.upload(csvFile("SKU,Name\nA,B"), "products"))).status).toBe(403);
   });
 });
+
+it("maps every required column in the Operations shipment template", async () => {
+  const { TEMPLATES } = await import("@/lib/api/imports");
+  const template = TEMPLATES.open_shipments;
+  const mapped = choicesFrom(proposeMapping(template.fields.map((f) => f.header), template.kind as "open_shipments"));
+  expect(mappingProblem("open_shipments", mapped)).toBeNull();
+  expect(mapped.map((m) => m.field)).toEqual(template.fields.map((f) => f.field));
+});

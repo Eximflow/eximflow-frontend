@@ -29,7 +29,7 @@ describe("HomeScreen (HOM-01)", () => {
     perms.granted = new Set(["trade:read", "trade:write", "finance:read"]);
     renderWithProviders(<HomeScreen />);
     expect(await screen.findByRole("link", { name: "New shipment" })).toHaveAttribute("href", "/shipments?new=1");
-    expect(screen.getByRole("link", { name: "Import from Excel" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Import from Excel" })).toHaveAttribute("href", "/settings/data/import?kind=open_shipments&return=/");
     const tile = (await screen.findByRole("heading", { name: "My tasks due" })).closest("section") as HTMLElement;
     expect(await within(tile).findByRole("link", { name: "New task" })).toHaveAttribute("href", "/tasks?new=1");
   });

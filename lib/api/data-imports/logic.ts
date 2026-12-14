@@ -11,11 +11,11 @@ export type ImportRecord = Schema<"ImportRead">;
  * not wired here yet). Known drift: `PLANNED_KINDS` says `open_realisation_entries` where the contract's
  * `ImportKind` says `open_realisations`; onboarding's message keys use the old name, so it is renamed with them.
  */
-export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts">;
+export type ImportKind = Extract<Schema<"ImportKind">, "parties" | "products" | "contacts" | "open_shipments">;
 /** An import of one of those kinds (what the mock creates and stores). */
 export type ImportRecordOfKind = ImportRecord & { kind: ImportKind };
 export function isImportKind(kind: Schema<"ImportKind">): kind is ImportKind {
-  return kind === "parties" || kind === "products" || kind === "contacts";
+  return kind === "parties" || kind === "products" || kind === "contacts" || kind === "open_shipments";
 }
 export type ImportField = Schema<"ImportField">;
 export type ImportStatus = Schema<"ImportStatus">;
@@ -28,11 +28,11 @@ export type ImportRowStatus = Schema<"ImportRowStatus">;
 export type RowError = Schema<"RowError">;
 export type ImportSummary = Schema<"ImportSummary">;
 
-export const KIND_LABELS: Record<ImportKind, string> = { parties: "Parties (buyers and suppliers)", products: "Products", contacts: "Contacts" };
+export const KIND_LABELS: Record<ImportKind, string> = { parties: "Parties (buyers and suppliers)", products: "Products", contacts: "Contacts", open_shipments: "Open shipments" };
 
 /** Kinds the inventory lists that the backend doesn't import yet (API_PLAN §14 "change"): shown as coming soon. */
-export const PLANNED_KINDS = ["price_lists", "open_orders", "open_shipments", "open_invoices", "open_realisation_entries", "open_lcs"] as const;
-export const PLANNED_LABELS: Record<(typeof PLANNED_KINDS)[number], string> = { price_lists: "Price lists", open_orders: "Open orders", open_shipments: "Open shipments", open_invoices: "Open invoices", open_realisation_entries: "Open realisation entries", open_lcs: "Open letters of credit" };
+export const PLANNED_KINDS = ["price_lists", "open_orders", "open_invoices", "open_realisation_entries", "open_lcs"] as const;
+export const PLANNED_LABELS: Record<(typeof PLANNED_KINDS)[number], string> = { price_lists: "Price lists", open_orders: "Open orders", open_invoices: "Open invoices", open_realisation_entries: "Open realisation entries", open_lcs: "Open letters of credit" };
 
 /** Labels for the fields of the kinds above (the backend's `ImportField` also lists the planned kinds' fields). */
 export const FIELD_LABELS: Partial<Record<ImportField, string>> = {
@@ -88,6 +88,20 @@ export const TEMPLATES: Record<ImportKind, ImportTemplate> = {
     mapping_required: ["sku", "name"],
     mapping_one_of: [],
     fields: [f("sku", "EXAMPLE-SKU-1", true), f("name", "Example cumin seeds", true), f("description", "Machine cleaned, 99% purity"), f("category", "Food"), f("hs_code", "0909.31", false, "6 to 10 digits; dots allowed"), f("unit", "kg"), f("net_weight_per_unit", "1"), f("weight_unit", "kg"), f("origin_country", "India"), f("default_packing", "25 kg bags"), f("is_dg", "No", false, "Yes or No")],
+  },
+  open_shipments: {
+    kind: "open_shipments",
+    ai_mapping: false,
+    mapping_required: ["shipment_number", "destination_country", "incoterm", "payment_method", "ops_state"],
+    mapping_one_of: [["buyer", "buyer_tax_id"]],
+    fields: [
+      f("shipment_number", "SHP-001", true), f("trade_direction", "Export"), f("buyer", "Example Buyer Synthetic GmbH"),
+      f("buyer_tax_id", ""), f("order_number", ""), f("mode", "Sea"), f("pol", "INNSA"), f("pod", "DEHAM"),
+      f("origin_country", "India"), f("destination_country", "Germany", true), f("incoterm", "FOB", true),
+      f("incoterm_place", "Nhava Sheva"), f("payment_method", "CAD", true), f("etd", ""), f("eta", ""),
+      f("container_numbers", ""), f("bl_number", ""), f("ops_state", "Sailed", true), f("documents_state", "In progress"),
+      f("money_state", "Invoiced"), f("regulatory_state", "Post shipment"), f("sku", ""), f("quantity", ""), f("unit", ""), f("notes", ""),
+    ],
   },
   contacts: {
     kind: "contacts",
@@ -154,7 +168,7 @@ export function proposeMapping(headers: readonly string[], kind: ImportKind, sam
     const names = [n, ...header.split(/\/|\|| or /i).map(normaliseHeader).filter((x) => x && x !== n)];
     const examples = sample.map((r) => r[column] ?? "").filter(Boolean).slice(0, 3) as string[];
     const hits = (Object.entries(SYNONYMS) as [ImportField, string[]][]).filter(([field, syns]) => allowed.has(field) && names.some((x) => syns.includes(x))).map(([field]) => field);
-    let field: ImportField | null = hits.find((h) => !used.has(h)) ?? null;
+    let field: ImportField | null = TEMPLATES[kind].fields.find((f) => !used.has(f.field) && normaliseHeader(f.header) === n)?.field ?? hits.find((h) => !used.has(h)) ?? null;
     let source: ColumnProposal["source"] = field ? "synonym" : "none";
     let confidence = field ? 0.98 : 0;
     if (!field && examples.length) {
@@ -238,6 +252,7 @@ export function validateRow(kind: ImportKind, values: Record<string, string>): R
   const v = (k: ImportField) => (values[k] ?? "").trim();
   const out: RowError[] = [];
   for (const field of TEMPLATES[kind].fields.filter((x) => x.required).map((x) => x.field)) if (!v(field)) out.push(err(field, "required", `${fieldLabel(field)} is required.`));
+  if (kind === "open_shipments" && !v("buyer") && !v("buyer_tax_id")) out.push(err(null, "buyer_required", "Give the buyer name or tax ID."));
   if (kind === "contacts" && !v("legal_name") && !v("tax_id")) out.push(err(null, "party_required", "Give the company name or tax id of the party this contact belongs to."));
   if (v("country") && !countryCode(v("country"))) out.push(err("country", "country_unknown", `We don't recognise the country "${v("country")}".`));
   if (v("origin_country") && !countryCode(v("origin_country"))) out.push(err("origin_country", "country_unknown", `We don't recognise the country "${v("origin_country")}".`));

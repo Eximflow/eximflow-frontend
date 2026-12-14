@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "거래처",
       "products": "제품",
-      "contacts": "연락처"
+      "contacts": "연락처",
+      "open_shipments": "진행 중인 선적"
     },
     "kindHelp": {
       "parties": "바이어, 공급업체, 포워더 및 은행.",
       "products": "HS 코드, 단위 및 원산지가 있는 SKU.",
-      "contacts": "거래처 담당자의 이메일과 전화번호."
+      "contacts": "거래처 담당자의 이메일과 전화번호.",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "가져오기 시작",
     "planned": "곧 지원 예정: {list}.",

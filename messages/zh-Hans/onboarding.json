@@ -124,12 +124,14 @@
     "kinds": {
       "parties": "往来单位",
       "products": "产品",
-      "contacts": "联系人"
+      "contacts": "联系人",
+      "open_shipments": "未完成货运"
     },
     "kindHelp": {
       "parties": "买方、供应商、货运代理和银行。",
       "products": "带有 HS 编码、计量单位和原产地的 SKU。",
-      "contacts": "往来单位中的联系人，包含邮箱和电话。"
+      "contacts": "往来单位中的联系人，包含邮箱和电话。",
+      "open_shipments": "SHP · ETD · ETA · Incoterms"
     },
     "start": "开始导入",
     "planned": "即将推出：{list}。",
