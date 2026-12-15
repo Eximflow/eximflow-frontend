@@ -584,6 +584,7 @@
   "certs": {
     "title": "证书与安全数据表",
     "subtitle": "清真、GMP、REACH 和 SDS 及其有效期。60 天内到期的将以琥珀色显示。",
+    "register": "登记证书",
     "add": "添加证书",
     "emptyTitle": "暂无证书",
     "emptyBody": "上传证书和安全数据表，以便单证和买家获取现行版本。",

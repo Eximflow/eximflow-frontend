@@ -584,6 +584,7 @@
   "certs": {
     "title": "Sertifikalar ve güvenlik veri formları",
     "subtitle": "Helal, GMP, REACH ve GVF, son kullanma tarihleriyle. 60 gün içinde dolanlar sarı gösterilir.",
+    "register": "Sertifikayı kaydet",
     "add": "Sertifika ekle",
     "emptyTitle": "Henüz sertifika yok",
     "emptyBody": "Belgelerin ve alıcıların güncel sertifikayı alması için sertifikaları ve güvenlik veri formlarını yükleyin.",

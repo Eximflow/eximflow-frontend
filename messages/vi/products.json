@@ -584,6 +584,7 @@
   "certs": {
     "title": "Chứng nhận và bảng dữ liệu an toàn",
     "subtitle": "Halal, GMP, REACH và SDS cùng ngày hết hạn. Chứng nhận sắp hết hạn trong 60 ngày sẽ hiển thị màu cam.",
+    "register": "Đăng ký chứng nhận",
     "add": "Thêm chứng nhận",
     "emptyTitle": "Chưa có chứng nhận",
     "emptyBody": "Tải lên chứng nhận và bảng dữ liệu an toàn để tài liệu và người mua luôn có bản hiện hành.",
