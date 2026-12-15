@@ -502,6 +502,7 @@
       "line_has_contents": "Baris yang dipilih dikemas dalam kontainer. Keluarkan dari kontainer terlebih dahulu.",
       "quantity_positive": "Kuantitas harus lebih dari nol.",
       "reason_required": "Berikan alasan.",
+      "reason_short": "Berikan alasan minimal 3 karakter.",
       "same": "Pengiriman tidak dapat digabungkan ke dirinya sendiri.",
       "unknown_line": "Baris itu tidak ada pada pengiriman ini.",
       "required": "Isi kolom yang ditandai wajib.",

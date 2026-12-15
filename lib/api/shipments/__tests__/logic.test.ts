@@ -29,6 +29,11 @@ import {
   trackLanes,
   validateLine,
   validateMerge,
+  mergeIncompatibleFields,
+  mergeSourceOk,
+  consigneeLabel,
+  mergeCurrency,
+  type Mergeable,
   validateMilestone,
   validateShareLink,
   validateSplit,
@@ -284,11 +289,102 @@ describe("P1 guards", () => {
     expect(codes({ lines: [{ line_id: "l1", quantity: "10" }] })).toEqual([]);
   });
 
-  it("validates a merge: same customer, route, terms; a reason", () => {
-    const s = (p: Partial<Shipment>) => ({ id: "a", ref: "EXP-1", status: "open", customer_id: "c", pol: "INNSA", pod: "DEHAM", incoterm: "CIF", trade_direction: "export", mode: "sea", tracks: tracks(), value_currency: "EUR", ...p }) as Shipment;
-    expect(validateMerge(s({}), [s({ id: "b", ref: "EXP-2" })], { reason: "Same vessel" })).toEqual([]);
-    expect(validateMerge(s({}), [s({ id: "b", ref: "EXP-2", pod: "NLRTM", incoterm: "FOB" })], { reason: "x" })[0].message).toBe("EXP-2 has a different route, Incoterm.");
-    expect(validateMerge(s({}), [s({ id: "b" })], { reason: "" }).map((i) => i.code)).toEqual(["reason_required"]);
+  describe("validateMerge: the backend's merge rules (ShipmentCoordinator.merge, split_merge)", () => {
+    const s = (p: Partial<Mergeable>): Mergeable => ({ id: "a", ref: "EXP-1", status: "open", customer_id: "c", entity_id: "e1", consignee_id: "p1", consignee_text: null, incoterm: "CIF", trade_direction: "export", tracks: tracks(), value_currency: "EUR", ...p }) as Mergeable;
+    const src = (p: Partial<Mergeable> = {}) => s({ id: "b", ref: "EXP-2", ...p });
+    const codes = (into: Mergeable, from: Mergeable[], reason = "Same vessel") => validateMerge(into, from, { reason }).map((i) => i.code);
+
+    it("accepts shipments that agree", () => {
+      expect(validateMerge(s({}), [src()], { reason: "Same vessel" })).toEqual([]);
+    });
+    it("does not compare route or mode (the backend allows them to differ)", () => {
+      const other = { ...src(), pol: "INMUN", pod: "NLRTM", mode: "air" } as Mergeable;
+      expect(codes(s({ pol: "INNSA", pod: "DEHAM", mode: "sea" } as Partial<Mergeable>), [other])).toEqual([]);
+    });
+    it("merge_source_ops: a source must be in planning (booked and cargo_ready are refused)", () => {
+      expect(codes(s({}), [src({ tracks: tracks({ ops: "booked" }) })])).toEqual(["too_late"]);
+      expect(codes(s({}), [src({ tracks: tracks({ ops: "cargo_ready" }) })])).toEqual(["too_late"]);
+      expect(codes(s({}), [src({ tracks: tracks({ ops: "planning" }) })])).toEqual([]);
+      expect(mergeSourceOk({ status: "open", tracks: tracks({ ops: "booked" }) })).toBe(false);
+    });
+    it("merge_target_ops: the target may be in planning, booked or cargo_ready, not later", () => {
+      for (const ops of ["planning", "booked", "cargo_ready"]) expect(codes(s({ tracks: tracks({ ops }) }), [src()])).toEqual([]);
+      expect(codes(s({ tracks: tracks({ ops: "gated_in" }) }), [src()])).toEqual(["too_late"]);
+    });
+    it("terminal shipments (closed, cancelled) are refused as target and as source", () => {
+      expect(codes(s({ status: "closed" }), [src()])).toEqual(["closed"]);
+      expect(codes(s({}), [src({ status: "cancelled" })])).toEqual(["too_late"]);
+    });
+    it("same: a shipment can't be merged into itself", () => {
+      expect(codes(s({}), [s({})])).toEqual(["same"]);
+    });
+    it("nothing and reason_required", () => {
+      expect(codes(s({}), [])).toEqual(["nothing"]);
+      expect(codes(s({}), [src()], "  ")).toEqual(["reason_required"]);
+    });
+    it("schema 422s: reason of at least 3 characters after trimming, at most 10 sources, each once", () => {
+      expect(codes(s({}), [src()], "ok")).toEqual(["reason_short"]);
+      expect(codes(s({}), [src()], "  ok  ")).toEqual(["reason_short"]);
+      expect(codes(s({}), [src()], " abc ")).toEqual([]);
+      const many = (n: number) => Array.from({ length: n }, (_, i) => src({ id: `b${i}`, ref: `EXP-${i + 2}` }));
+      expect(codes(s({}), many(10))).toEqual([]);
+      expect(codes(s({}), many(11))).toEqual(["too_many"]);
+      expect(codes(s({}), [src(), src()])).toEqual(["duplicate"]);
+    });
+    it("carries the ref, role and fields so the dialog can render its translated sentence", () => {
+      const [target] = validateMerge(s({ tracks: tracks({ ops: "gated_in" }) }), [src()], { reason: "Same vessel" });
+      expect(target.params).toEqual({ ref: "EXP-1", role: "target" });
+      const [source] = validateMerge(s({}), [src({ tracks: tracks({ ops: "booked" }) })], { reason: "Same vessel" });
+      expect(source).toMatchObject({ message: "EXP-2 is past planning or no longer open, so it can't be merged into another.", params: { ref: "EXP-2", role: "source" } });
+      const [diff] = validateMerge(s({}), [src({ incoterm: "FOB", entity_id: "e2" })], { reason: "Same vessel" });
+      expect(diff.params).toEqual({ ref: "EXP-2", fields: ["incoterm", "entity"] });
+    });
+    it("mergeCurrency: the lines' one currency, else the header's", () => {
+      expect(mergeCurrency([{ value_currency: "USD" }, { value_currency: "USD" }], "EUR")).toBe("USD");
+      expect(mergeCurrency([{ value_currency: null }], "EUR")).toBe("EUR");
+      expect(mergeCurrency([], null)).toBeNull();
+      expect(mergeCurrency([{ value_currency: "USD" }, { value_currency: "EUR" }], "EUR")).toBe("EUR");
+    });
+    it("incompatible customer", () => {
+      expect(mergeIncompatibleFields(s({}), [src({ customer_id: "z" })])).toEqual(["customer"]);
+    });
+    it("incompatible consignee: by party, else by free text with case and spacing ignored", () => {
+      expect(mergeIncompatibleFields(s({}), [src({ consignee_id: "p2" })])).toEqual(["consignee"]);
+      expect(mergeIncompatibleFields(s({}), [src({ consignee_id: null, consignee_text: "Acme GmbH" })])).toEqual(["consignee"]);
+      const a = s({ consignee_id: null, consignee_text: "Acme  GmbH\nBerlin" });
+      expect(mergeIncompatibleFields(a, [src({ consignee_id: null, consignee_text: " acme gmbh berlin " })])).toEqual([]);
+      expect(mergeIncompatibleFields(a, [src({ consignee_id: null, consignee_text: "Other Ltd" })])).toEqual(["consignee"]);
+      expect(consigneeLabel({ consignee_id: null, consignee_text: "   " })).toBeNull();
+      // casefold: "STRASSE 1" and "Straße 1" are the same consignee (ß folds to ss)
+      expect(mergeIncompatibleFields(s({ consignee_id: null, consignee_text: "STRASSE 1" }), [src({ consignee_id: null, consignee_text: "Straße 1" })])).toEqual([]);
+    });
+    it("incompatible trade_direction and incoterm", () => {
+      expect(mergeIncompatibleFields(s({}), [src({ trade_direction: "import" }), src({ incoterm: "FOB" })])).toEqual(["trade_direction", "incoterm"]);
+    });
+    it("incompatible entity", () => {
+      expect(mergeIncompatibleFields(s({}), [src({ entity_id: "e2" })])).toEqual(["entity"]);
+      expect(codes(s({}), [src({ entity_id: "e2" })])).toEqual(["different"]);
+    });
+    it("incompatible currency, compared across the target and all sources together", () => {
+      expect(mergeIncompatibleFields(s({}), [src({ value_currency: "USD" })])).toEqual(["currency"]);
+      // target has no value yet, but two sources disagree
+      const empty = s({ value_currency: null });
+      expect(mergeIncompatibleFields(empty, [src({ value_currency: "USD" }), src({ id: "c", value_currency: "EUR" })])).toEqual(["currency"]);
+      expect(codes(empty, [src({ value_currency: "USD" }), src({ id: "c", ref: "EXP-3", value_currency: "EUR" })])).toEqual(["different"]);
+      // a shipment with no valued line has no currency yet and agrees with anything
+      expect(mergeIncompatibleFields(empty, [src({ value_currency: "USD" })])).toEqual([]);
+      // the lines' currency wins over the header's
+      expect(mergeIncompatibleFields(s({ currency: "EUR" }), [src({ currency: "USD", value_currency: "EUR" })])).toEqual(["currency"]);
+    });
+    it("reports the fields in the backend's order, in the message", () => {
+      const issues = validateMerge(s({}), [src({ entity_id: "e2", incoterm: "FOB", customer_id: "z", value_currency: "USD" })], { reason: "Same vessel" });
+      expect(issues.map((i) => i.message)).toEqual(["EXP-2 has a different customer, currency, Incoterm, legal entity."]);
+      expect(mergeIncompatibleFields(s({}), [src({ entity_id: "e2", incoterm: "FOB", customer_id: "z", value_currency: "USD" })])).toEqual(["customer", "currency", "incoterm", "entity"]);
+    });
+    it("a field the row doesn't carry (undefined) is left to the server", () => {
+      const row = { id: "b", ref: "EXP-2", status: "open", customer_id: "c", trade_direction: "export", tracks: tracks(), value_currency: "EUR" } as Mergeable;
+      expect(mergeIncompatibleFields(s({}), [row])).toEqual([]);
+    });
   });
 
   it("copies parties, route and terms for a duplicate but not dates or links", () => {

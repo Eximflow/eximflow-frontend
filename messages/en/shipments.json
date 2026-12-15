@@ -502,6 +502,7 @@
       "line_has_contents": "A chosen line is packed in a container. Remove it from the container first.",
       "quantity_positive": "The quantity must be more than zero.",
       "reason_required": "Give a reason.",
+      "reason_short": "Give a reason of at least 3 characters.",
       "same": "A shipment can't be merged into itself.",
       "unknown_line": "That line isn't on this shipment.",
       "required": "Fill in the fields marked as needed.",

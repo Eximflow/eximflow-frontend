@@ -502,6 +502,7 @@
       "line_has_contents": "Una línea elegida está embalada en un contenedor. Quítala primero del contenedor.",
       "quantity_positive": "La cantidad debe ser mayor que cero.",
       "reason_required": "Indica un motivo.",
+      "reason_short": "Indica un motivo de al menos 3 caracteres.",
       "same": "Un embarque no se puede fusionar consigo mismo.",
       "unknown_line": "Esa línea no está en este embarque.",
       "required": "Completa los campos marcados como necesarios.",

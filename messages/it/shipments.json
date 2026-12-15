@@ -502,6 +502,7 @@
       "line_has_contents": "Una riga scelta è confezionata in un container. La tolga prima dal container.",
       "quantity_positive": "La quantità deve essere maggiore di zero.",
       "reason_required": "Inserisca una motivazione.",
+      "reason_short": "Inserisca una motivazione di almeno 3 caratteri.",
       "same": "Una spedizione non può essere unita a se stessa.",
       "unknown_line": "Questa riga non è in questa spedizione.",
       "required": "Compili i campi contrassegnati come obbligatori.",
