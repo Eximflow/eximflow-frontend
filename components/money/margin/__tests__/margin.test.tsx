@@ -119,9 +119,17 @@ describe("ac2 provisional results list the reasons in plain words", () => {
     reply = margin({ provisional: true, provisional_reasons: ["money_track_open", "invoice_unpaid", "incentive_not_credited", "actual_missing", "foo", "bar"] });
     renderIt(<ShipmentMarginPanel shipmentId="s1" />);
     const banner = await screen.findByTestId("margin-provisional");
-    for (const label of ["Money not fully received yet", "Invoices still unpaid", "Incentives claimed, not yet credited", "Costs not billed yet"]) expect(banner.textContent).toContain(label);
+    for (const label of ["Payment or realisation still pending", "Invoices still unpaid", "Incentives claimed, not yet credited", "Costs not billed yet"]) expect(banner.textContent).toContain(label);
     expect(banner.textContent).not.toContain("actual_missing");
     expect(banner.textContent?.split("Other items still open").length).toBe(2);
+  });
+
+  it("does not imply an unpaid invoice when a paid export still needs realisation", async () => {
+    reply = margin({ provisional: true, provisional_reasons: ["money_track_open"] });
+    renderIt(<ShipmentMarginPanel shipmentId="s1" />);
+    const banner = await screen.findByTestId("margin-provisional");
+    expect(banner.textContent).toContain("Payment or realisation still pending");
+    expect(banner.textContent).not.toContain("Invoices still unpaid");
   });
 
   it("shows no banner when the result is final", async () => {

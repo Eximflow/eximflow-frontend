@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
 import type { Money, Quantity } from "@/lib/api/core/types";
-import { Checkbox, Combobox, DateInput, EmailInput, MoneyInput, MultiSelect, NumberInput, PhoneInput, QuantityInput, RadioGroup, Select, Switch, TextInput, countryForNumber, groupNational, isE164 } from "@/components/ui";
+import { Checkbox, Combobox, DateInput, Dialog, EmailInput, MoneyInput, MultiSelect, NumberInput, PhoneInput, QuantityInput, RadioGroup, Select, Switch, TextInput, countryForNumber, groupNational, isE164 } from "@/components/ui";
 
 function Num(props: { initial?: string; scale?: number; min?: string; max?: string }) {
   const [v, setV] = useState(props.initial ?? "");
@@ -231,6 +231,21 @@ describe("choices", () => {
 });
 
 describe("DateInput", () => {
+  it("keeps month navigation inside the native dialog so it cannot hit the backdrop", async () => {
+    const close = vi.fn();
+    const user = userEvent.setup();
+    render(<Dialog open title="New enquiry" onClose={close}>
+      <input aria-label="Draft" defaultValue="Hamburg" />
+      <DateInput label="Required by" value="2026-12-15" onChange={vi.fn()} />
+    </Dialog>);
+    await user.click(screen.getByRole("button", { name: "Open calendar" }));
+    const next = await screen.findByRole("button", { name: "Next month" });
+    expect(next.closest("dialog")).toBe(screen.getByRole("dialog", { name: "New enquiry" }));
+    await user.click(next);
+    expect(close).not.toHaveBeenCalled();
+    expect(screen.getByDisplayValue("Hamburg")).toBeTruthy();
+  });
+
   it("commits typed dates as ISO and rejects nonsense", async () => {
     const onChange = vi.fn();
     render(<DateInput label="ETD" value={null} onChange={onChange} />);

@@ -1,7 +1,5 @@
+import { BankSubmissionPrint, InvoicePrint, PrintPreviewScreen } from "@/components/print/preview-loaders";
 import type { Metadata } from "next";
-import { BankSubmissionPrint } from "@/components/print/bank-submission-print";
-import { InvoicePrint } from "@/components/print/invoice-print";
-import { PrintPreviewScreen } from "@/components/print/print-preview-screen";
 
 export const metadata: Metadata = { title: "Print preview" };
 

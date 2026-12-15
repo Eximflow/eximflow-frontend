@@ -609,7 +609,7 @@
       "other": "기타"
     },
     "reasons": {
-      "money_track_open": "수금이 아직 완료되지 않았습니다",
+      "money_track_open": "지급 또는 입금 증빙 대기 중",
       "invoice_unpaid": "아직 결제되지 않은 청구서",
       "incentive_not_credited": "청구했지만 아직 입금되지 않은 인센티브",
       "actual_missing": "아직 청구되지 않은 비용",

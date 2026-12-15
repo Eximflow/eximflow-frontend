@@ -20,7 +20,7 @@ test.describe("margin screen (MRG-01)", () => {
     await page.goto("/payments/margin?shipment=00000000-0000-4000-8003-000000000003");
     const banner = page.getByTestId("margin-provisional");
     await expect(banner).toBeVisible();
-    await expect(banner).toContainText("Money not fully received yet");
+    await expect(banner).toContainText("Payment or realisation still pending");
     await expect(banner).toContainText("Invoices still unpaid");
     await expect(banner).toContainText("Costs not billed yet");
   });

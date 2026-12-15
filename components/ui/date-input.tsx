@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Popover as RP } from "radix-ui";
 import { cn } from "@/lib/cn";
 import { getLocaleContext } from "@/lib/locale-context";
@@ -204,6 +204,9 @@ export function DateInput(props: DateInputProps) {
   const { locale, tz } = useLocale();
   const f = useFieldControl(props);
   const [draft, setDraft] = useState<string | null>(null);
+  // A native modal makes body portals inert. Keep calendar controls in the same top layer.
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+  const anchorRef = useCallback((el: HTMLElement | null) => setHost(el?.closest("dialog") ?? null), []);
   const [open, setOpen] = useState(false);
   const [bad, setBad] = useState(false);
   const shown = draft ?? (value ? formatISODate(value, locale) : "");
@@ -226,7 +229,7 @@ export function DateInput(props: DateInputProps) {
   const node = (
     <RP.Root open={open} onOpenChange={setOpen}>
       <RP.Anchor asChild>
-        <div className={cn(!props.label && props.className)}>
+        <div ref={anchorRef} className={cn(!props.label && props.className)}>
           <InputBox
             invalid={f.invalid || !!error}
             disabled={disabled}
@@ -262,7 +265,7 @@ export function DateInput(props: DateInputProps) {
           </InputBox>
         </div>
       </RP.Anchor>
-      <RP.Portal>
+      <RP.Portal container={host}>
         <RP.Content align="start" sideOffset={6} collisionPadding={8} className={cn(m.pop, surface, "z-[125] w-[288px] p-3 max-md:w-[calc(100vw-24px)]")} onOpenAutoFocus={(e) => e.preventDefault()}>
           <Calendar
             autoFocus
@@ -412,6 +415,9 @@ export function DateRange(props: DateRangeProps) {
   const t = useUiT();
   const { locale, tz } = useLocale();
   const f = useFieldControl(props);
+  // A native modal makes body portals inert. Keep calendar controls in the same top layer.
+  const [host, setHost] = useState<HTMLDialogElement | null>(null);
+  const anchorRef = useCallback((el: HTMLElement | null) => setHost(el?.closest("dialog") ?? null), []);
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState<ISODate | null>(null);
   const list = presets ?? DEFAULT_RANGE_PRESETS(t);
@@ -421,6 +427,7 @@ export function DateRange(props: DateRangeProps) {
     <RP.Root open={open} onOpenChange={(o) => { setOpen(o); setPending(null); }}>
       <RP.Trigger asChild>
         <button
+          ref={anchorRef}
           id={f.id}
           type="button"
           disabled={disabled}
@@ -431,7 +438,7 @@ export function DateRange(props: DateRangeProps) {
           <span className={cn("min-w-0 flex-1 truncate tabular-nums", !label && "text-ink-4")}>{label ?? placeholder ?? t("date.anyDate")}</span>
         </button>
       </RP.Trigger>
-      <RP.Portal>
+      <RP.Portal container={host}>
         <RP.Content align="start" sideOffset={6} collisionPadding={8} className={cn(m.pop, surface, "z-[125] flex max-w-[calc(100vw-16px)] gap-3 p-3 max-md:flex-col")}>
           <ul className="m-0 flex list-none flex-col gap-0.5 border-e border-hairline p-0 pe-3 max-md:flex-row max-md:flex-wrap max-md:border-e-0 max-md:border-b max-md:pb-2 max-md:pe-0">
             {list.map((p) => (

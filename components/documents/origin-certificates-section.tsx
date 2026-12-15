@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 // DOC-14 Certificate of origin: the list on a shipment's documents tab. Each row says what it certifies, on which form,
 // where it stands and its number; "Add certificate of origin" and each row open the DOC-14 drawer.
 import { useState } from "react";
@@ -8,9 +10,10 @@ import { formatDate } from "@/lib/format";
 import { usePermission } from "@/lib/permissions";
 import { Section, SectionState } from "@/components/shipments/tabs/section";
 import { STATUS_TONE, useOriginCertificates, useOriginForms, type OriginCertificate, type OriginTransitionTarget } from "@/lib/api/origin-certificates";
-import { GenerateDialog } from "./generate-dialog";
-import { OriginCertificateDrawer } from "./origin-certificate-drawer";
 import { useDocT } from "./shared";
+
+const GenerateDialog = dynamic(() => import("./generate-dialog").then((m) => m.GenerateDialog));
+const OriginCertificateDrawer = dynamic(() => import("./origin-certificate-drawer").then((m) => m.OriginCertificateDrawer));
 
 export function OriginCertificatesSection({ shipmentId, canWrite: shipmentWritable }: { shipmentId: string; canWrite: boolean }) {
   const t = useDocT();
@@ -89,7 +92,7 @@ export function OriginCertificatesSection({ shipmentId, canWrite: shipmentWritab
         ))}
       </ul>
       {draft && <GenerateDialog open onClose={() => setDraft(null)} initial={{ type: draft, kind: "shipment", recordId: shipmentId }} />}
-      <OriginCertificateDrawer open={open} onClose={() => setOpen(false)} shipmentId={shipmentId} certificate={current} canWrite={canWrite} initialStep={step} />
+      {open && <OriginCertificateDrawer open onClose={() => setOpen(false)} shipmentId={shipmentId} certificate={current} canWrite={canWrite} initialStep={step} />}
     </Section>
   );
 }

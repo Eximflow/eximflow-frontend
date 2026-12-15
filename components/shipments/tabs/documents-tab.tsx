@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 // SHP-03f Documents — the required checklist and the documents themselves. Requirements come from the rule packs
 // (country pack + buyer rules), grouped by the checkpoint they're needed for; each shows who provides it, its
 // owner, due date, status, why it's required, and whether it blocks customs. Generate, upload and open link to the
@@ -24,7 +26,6 @@ import { useShipmentRecord } from "../record/context";
 import { OriginCertificatesSection } from "@/components/documents/origin-certificates-section";
 // #129 end
 import { DialogActions, DialogError, useResetOnOpen } from "../dialogs/common";
-import { LcChecklist } from "./lc-checklist";
 import { Section, SectionState, TabTitle } from "./section";
 // BEGIN DOC-15 legalisation (#132)
 import { LegalisationsSection } from "@/components/documents/legalisations-section";
@@ -37,6 +38,8 @@ import { SaveToDriveSection } from "@/components/drives/save-to-drive";
 // #151 end
 // BM-180 government files (#162)
 import { GovFilesMenu } from "@/components/gov-files";
+
+const LcChecklist = dynamic(() => import("./lc-checklist").then((m) => m.LcChecklist));
 
 const STATUS_TONE: Record<RequiredDocStatus, Tone> = { missing: "block", received: "info", in_review: "warn", approved: "ok", waived: "neutral" };
 
