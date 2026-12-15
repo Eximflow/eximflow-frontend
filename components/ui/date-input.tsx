@@ -299,14 +299,17 @@ export function DateInput(props: DateInputProps) {
 
 /* ----------------------------------------------------------- DateTimeInput */
 
-let zoneOptions: Option[] | null = null;
+let zoneOptions: { key: string; options: Option[] } | null = null;
 
-/** Every IANA zone the platform knows, labelled with its current offset. */
-export function timeZoneOptions(locale = "en"): Option[] {
-  if (zoneOptions) return zoneOptions;
+/** Every IANA zone the platform knows, labelled at the selected instant. */
+export function timeZoneOptions(locale = "en", instant?: string | null): Option[] {
+  const at = instant ? new Date(instant) : new Date();
+  const key = locale + ":" + Math.floor(at.getTime() / 60_000);
+  if (zoneOptions?.key === key) return zoneOptions.options;
   const zones: string[] = (Intl as unknown as { supportedValuesOf?: (k: string) => string[] }).supportedValuesOf?.("timeZone") ?? ["UTC", "Asia/Kolkata", "Europe/Berlin", "America/New_York", "Asia/Dubai", "Asia/Singapore"];
-  zoneOptions = zones.map((z) => ({ value: z, label: z.replace(/_/g, " "), hint: tzShortName(z, locale), keywords: z.split("/").pop() }));
-  return zoneOptions;
+  const options = zones.map((z) => ({ value: z, label: z.replace(/_/g, " "), hint: tzShortName(z, locale, at), keywords: z.split("/").pop() }));
+  zoneOptions = { key, options };
+  return options;
 }
 
 export interface DateTimeInputProps extends FieldProps {
@@ -366,12 +369,12 @@ export function DateTimeInput(props: DateTimeInputProps) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-4">
         {onTimeZoneChange ? (
           <div className="w-full max-w-[280px]">
-            <Combobox value={tz} onChange={(z) => z && onTimeZoneChange(z)} options={timeZoneOptions(locale)} leading={<IconGlobe size={13} />} label={t("date.timeZone")} labelHidden clearable={false} listMinWidth={300} />
+            <Combobox value={tz} onChange={(z) => z && onTimeZoneChange(z)} options={timeZoneOptions(locale, value)} leading={<IconGlobe size={13} />} label={t("date.timeZone")} labelHidden clearable={false} listMinWidth={300} />
           </div>
         ) : (
           <span className="inline-flex items-center gap-1">
             <IconGlobe size={12} />
-            {tz.replace(/_/g, " ")} · {tzShortName(tz, locale)}
+            {tz.replace(/_/g, " ")} · {tzShortName(tz, locale, value ? new Date(value) : undefined)}
           </span>
         )}
         {viewer && (
