@@ -155,7 +155,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
         </div>
         <RowState row={row} />
       </header>
-      <dl className={cn("m-0 flex flex-col divide-y divide-line-soft rounded-control border border-line-soft", phone && "hidden")}>
+      <dl className="m-0 flex flex-col divide-y divide-line-soft rounded-control border border-line-soft">
         {m.columns.map((c) => {
           const cell = cellOf(row, c.source);
           if (!cell || !shown(cell)) return null;
@@ -240,7 +240,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
                     <span className="text-[14px] font-medium text-ink">{r.label}</span>
                     <RowState row={r} />
                   </span>
-                  {r.status !== "ok" && (
+                  {r.status !== "ok" && selected !== r.field_key && (
                     <span className="flex min-w-0 flex-col gap-1">
                       {m.columns
                         .map((c) => ({ c, cell: cellOf(r, c.source) }))
@@ -290,7 +290,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
                   {rows.map((r) => {
                     const on = selected === r.field_key;
                     return (
-                      <tr key={r.field_key} aria-selected={on} className={cn("group", on && "[&>*]:bg-action-tint/50")}>
+                      <tr key={r.field_key} aria-selected={on} className={cn("group", on && "[&>th]:bg-action-tint/50")}>
                         <th scope="row" className="sticky start-0 z-[5] border-b border-e border-line-soft bg-panel p-0 text-start font-normal group-hover:bg-subtle">
                           <button type="button" onClick={() => setSelected(on ? null : r.field_key)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-start touch:min-h-11">
                             <span className="text-[13px] font-medium text-ink">{r.label}</span>
