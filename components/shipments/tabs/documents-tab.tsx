@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { cn } from "@/lib/cn";
-import { Button, Countdown, Dialog, DropdownMenu, EmptyState, IconButton, IconMore, IconRefresh, Pill, Textarea, Tooltip, useToast, type MenuEntry } from "@/components/ui";
+import { Button, ButtonLink, Countdown, Dialog, DropdownMenu, EmptyState, IconButton, IconMore, IconRefresh, Pill, Textarea, Tooltip, useToast, type MenuEntry } from "@/components/ui";
 import { AiLabel } from "@/components/ai";
 import { formatRelative } from "@/lib/format";
 import { useAiFeature } from "@/lib/api/me";
@@ -183,6 +183,9 @@ export function DocumentsTab() {
           <>
             {/* BM-180 government files (#162): shows only when the packs define shipment files */}
             <GovFilesMenu recordType="shipment" records={[{ id: ctx.id }]} canWrite={ctx.canWrite} />
+            <ButtonLink size="sm" variant="secondary" href={`/shipments/${ctx.routeKey}/consistency`}>
+              {t("documents.openCheck")}
+            </ButtonLink>
             {aiCheck.enabled && <AiLabel size="xs">{t("documents.aiChecks")}</AiLabel>}
             {ctx.canWrite && (
               <Button size="sm" variant="ghost" icon={<IconRefresh size={13} />} loading={refresh.isPending} onClick={() => refresh.mutate({}, { onSuccess: () => toast(t("documents.refreshed"), { tone: "ok" }), onError: (e) => toast(errorText(e), { tone: "block" }) })}>

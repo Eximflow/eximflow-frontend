@@ -682,6 +682,11 @@ export interface LCRow {
   attention: ("expiring" | "shipment_date_passed" | "parse_warnings")[];
 }
 
+/** Balance includes tolerance. Utilisation is the drawn amount divided by the face amount. */
+export function lcUtilisedPct(lc: LetterOfCredit, places = 2): string | null {
+  return lc.utilised_amount == null ? null : percentOf(lc.utilised_amount, lc.amount, places);
+}
+
 export function lcRow(lc: LetterOfCredit, today: string): LCRow {
   const ended = isEnded(lc.status);
   const expiryDays = daysUntil(lc.expiry_date, today) ?? 0;
@@ -700,7 +705,7 @@ export function lcRow(lc: LetterOfCredit, today: string): LCRow {
     amount: { amount: lc.amount, currency: lc.currency },
     utilised: utilised !== null ? { amount: utilised, currency: lc.currency } : null,
     balance: lc.balance != null ? { amount: lc.balance, currency: lc.currency } : null,
-    utilisedPct: utilised !== null ? percentOf(utilised, lc.amount, 0) : null,
+    utilisedPct: lcUtilisedPct(lc, 0),
     latestShipment: lc.latest_shipment_date && shipDays !== null ? { on: lc.latest_shipment_date, days: shipDays, tone: ended ? "neutral" : dayTone(shipDays) } : null,
     expiry: { on: lc.expiry_date, days: expiryDays, tone: ended ? "neutral" : dayTone(expiryDays) },
     amendments: lc.amendment_count,

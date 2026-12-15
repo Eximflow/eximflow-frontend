@@ -316,7 +316,7 @@ function Overview({ inv, write, canWrite, eInvoiceOpen, setEInvoiceOpen }: { inv
   const b = balanceOf(inv);
   const visible = inv.amounts_visible;
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-2">
       <section aria-labelledby="inv-balance" className="rounded-card border border-line-soft bg-panel p-4">
         <h3 id="inv-balance" className="eyebrow m-0 mb-3">
           {t("invoice.balance")}

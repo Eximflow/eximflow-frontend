@@ -22,6 +22,7 @@ it.each([
   ["supplier_rfq", "RFQ/1", "/purchasing/rfqs?q=RFQ%2F1"],
   ["scrip", "SC&1", "/payments/incentives/scrips?q=SC%261"],
   ["realisation_certificate", "RC/1", "/payments/realisation/certificates?q=RC%2F1"],
+  ["company_registration", "IEC", "/settings/registrations?id=record%2F7%3Fx"],
   ["fx_contract", "FX/1", "/payments/forwards?id=record%2F7%3Fx"],
 ])("opens %s in its existing drawer or reference-filtered register", (type, label, href) => {
   expect(existsSync("app/(app)" + href.split("?")[0] + "/page.tsx")).toBe(true);

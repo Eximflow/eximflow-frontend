@@ -43,7 +43,7 @@ describe("TaxTreatmentField", () => {
   it("AC1 preselects the default, previews its legend and what it needs", async () => {
     const inv = await draft();
     render(wrap(<TaxTreatmentField invoice={inv} canWrite />));
-    expect(await screen.findByText("Export under LUT")).toBeInTheDocument();
+    expect(await screen.findByText("Export under LUT, without payment of IGST")).toBeInTheDocument();
     expect(screen.getByText(/SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING/)).toBeInTheDocument();
     expect(screen.getByText(/Needs: LUT · IRN/)).toBeInTheDocument();
     expect(screen.getByText(/Proof: Customs declaration, one of Bill of lading \/ Air waybill, within 3 months/)).toBeInTheDocument();

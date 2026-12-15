@@ -281,3 +281,52 @@ it("a lone gross weight is not a match, even with an ok status and zero mismatch
   expect(screen.queryByText("Every document agrees.")).toBeNull();
   expect(screen.queryByText("Agrees")).toBeNull();
 });
+
+describe("06.20 gross weight only", () => {
+  it.each(["BL", "BL_DRAFT"])("keeps the blocking %s cell distinct and its document reachable on desktop and phone", async (source) => {
+    const columns = [
+      ...VIEW.columns.slice(0, 2),
+      ...["CI", "PL", source].map((key) => ({ ...VIEW.columns[2], source: key, label: key, document_id: key, document_number: key })),
+      { ...VIEW.columns[3], present: true },
+    ];
+    const rows: ConsistencyRead["rows"] = VIEW.rows.map((row) => {
+      const gross = row.field_key === "goods.gross_weight_kg";
+      return {
+        ...row,
+        status: gross ? "mismatch" : "ok",
+        severity: gross ? "blocking" : null,
+        cells: columns.map((col) => {
+          const changed = gross && col.source === source;
+          return {
+            source: col.source,
+            document_id: col.document_id,
+            value: gross ? (changed ? "17300" : "17250.5") : "Consignee A",
+            status: changed ? "mismatch" : "ok",
+            severity: changed ? "blocking" : null,
+            flags: [],
+          };
+        }),
+      };
+    });
+    vi.spyOn(documentsApi, "consistency").mockResolvedValue({ ...VIEW, columns, rows });
+    const desktop = renderScreen();
+    const table = within(await screen.findByRole("table"));
+    const changed = table.getByRole("link", { name: "17300" });
+    expect(changed).toHaveAttribute("href", `/documents/${source}`);
+    expect(changed.closest("td")).toHaveClass("bg-block-tint", "text-block-ink");
+    expect(table.getAllByText("17250.5")).toHaveLength(5);
+    expect(changed.closest("tr")).not.toHaveClass("[&>*]:bg-action-tint/50");
+    desktop.unmount();
+
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 767px)", media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    renderScreen();
+    const detail = within(await screen.findByRole("region", { name: "Gross weight (kg) across the documents" }));
+    const link = detail.getByRole("link", { name: "17300" });
+    expect(link).toHaveAttribute("href", `/documents/${source}`);
+    expect(link.closest("dl")).not.toHaveClass("hidden");
+    expect(screen.getAllByText("17300")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: /Consignee/ }));
+    const agreed = within(screen.getByRole("region", { name: "Consignee across the documents" }));
+    expect(agreed.getAllByText("Consignee A")[0].closest("dl")).not.toHaveClass("hidden");
+  });
+});

@@ -196,3 +196,21 @@ describe("registrations with a legal entity (#227)", () => {
     expect(within(drawer).getByRole("combobox", { name: /^Type/ }).textContent).toContain(REX_NAME);
   });
 });
+
+it("opens only the registration named by an alert without requesting an edit", async () => {
+  const target = registrationsTable.all().find((r) => r.type_code === "IEC")!;
+  nav.search = `id=${target.id}`;
+  render(<Providers><RegistrationsScreen /></Providers>);
+  expect(await screen.findByText(target.number)).toBeVisible();
+  expect(screen.queryByText("27AAACM1234C1Z4")).toBeNull();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  await userEvent.click(screen.getByRole("button", { name: "Back" }));
+  expect(nav.replace).toHaveBeenCalledWith("/settings/registrations");
+});
+
+it("does not fall back to unrelated registrations when an alert target is missing", async () => {
+  nav.search = "id=missing";
+  render(<Providers><RegistrationsScreen /></Providers>);
+  expect(await screen.findByText("This record doesn't exist or was removed.")).toBeVisible();
+  expect(screen.queryByText("AAACM1234C")).toBeNull();
+});

@@ -344,3 +344,17 @@ describe("states", () => {
     expect(await screen.findByRole("button", { name: /try again|retry/i })).toBeTruthy();
   });
 });
+
+it("filters by the linked realisation on the server and shows only its exact ID even with an older server", async () => {
+  await serve([]);
+  const rows = (realisations as { items: { id: string; invoice_ref: string }[] }).items;
+  const target = rows[0];
+  const other = rows.find((r) => r.invoice_ref !== target.invoice_ref)!;
+  search = new URLSearchParams({ id: target.id });
+  renderWithProviders(<RealisationScreen />);
+  expect(await screen.findByText(target.invoice_ref)).toBeVisible();
+  expect(screen.queryByText(other.invoice_ref)).toBeNull();
+  expect(calls("GET", /^\/realisations$/).some((req) => req.query.get("realisation_id") === target.id)).toBe(true);
+  expect(screen.getByRole("link", { name: "Show all" })).toHaveAttribute("href", "/payments/realisation");
+  expect(screen.queryByRole("dialog")).toBeNull();
+});

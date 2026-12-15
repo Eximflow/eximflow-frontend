@@ -148,3 +148,33 @@ describe("Shipping instructions route and delivery", () => {
     expect(screen.queryByRole("link", { name: "Open message" })).toBeNull();
   });
 });
+
+it("opens the sent SI after fifty newer outbound messages", async () => {
+  await mockShippingInstructionsApi.draft(S);
+  await mockShippingInstructionsApi.send(S, { channel: "email", confirm_first_contact: true });
+  const list = opsOf(S).messages;
+  const msg = list.at(-1)!;
+  msg.status = "sent";
+  msg.sent_at = new Date(Date.now() - 60_000).toISOString();
+  msg.thread_id = "verified-si-thread";
+  for (let i = 0; i < 50; i++) {
+    list.push({ ...msg, id: "other-" + i, thread_id: "unrelated-" + i, sent_at: new Date(Date.now() - i).toISOString() });
+  }
+  const { messagesMock } = await import("@/lib/api/messages");
+  const log = vi.spyOn(messagesMock, "communicationLog");
+  renderScreen();
+  expect((await screen.findByRole("link", { name: "Open message" })).getAttribute("href")).toBe("/inbox?thread=verified-si-thread");
+  expect(log).toHaveBeenCalledTimes(2);
+  expect(log.mock.calls[1][0]).toMatchObject({ subject_type: "shipment", subject_id: S, cursor: expect.any(String) });
+});
+
+it("stops at a repeated shipment cursor without inventing a sent thread", async () => {
+  await mockShippingInstructionsApi.draft(S);
+  await mockShippingInstructionsApi.send(S, { channel: "email", confirm_first_contact: true });
+  const { messagesMock } = await import("@/lib/api/messages");
+  const log = vi.spyOn(messagesMock, "communicationLog").mockResolvedValue({ items: [], next_cursor: "same" });
+  renderScreen();
+  expect(await screen.findByText("Message · Not linked yet")).toBeTruthy();
+  expect(screen.queryByRole("link", { name: "Open message" })).toBeNull();
+  expect(log).toHaveBeenCalledTimes(2);
+});

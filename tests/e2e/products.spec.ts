@@ -77,6 +77,25 @@ test.describe("PRD-01 products", () => {
 });
 
 test.describe("PRD-02 new product", () => {
+  test("the selected kilogram unit persists on the new product", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto("/products");
+    await page.getByRole("button", { name: "New product", exact: true }).filter({ visible: true }).first().click();
+    const dialog = page.getByRole("dialog", { name: "New product" });
+    await dialog.getByLabel("SKU").fill("UNIT-KGM-TEST");
+    await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("Synthetic Kilogram Product");
+    const unit = dialog.getByRole("combobox", { name: /Base unit/ });
+    await unit.click();
+    await page.keyboard.type("KGM");
+    await page.getByRole("option", { name: /kilogram/i }).first().click();
+    await expect(unit).toHaveValue(/kilogram|KGM/i);
+    await dialog.getByRole("button", { name: "Create product" }).click();
+    await expect(dialog).toBeHidden();
+    await page.getByRole("link", { name: /UNIT-KGM-TEST/ }).first().click();
+    await expect(page.getByRole("main")).toContainText("Synthetic Kilogram Product");
+    await expect(page.getByRole("main")).toContainText("KGM");
+  });
+
   test("keyboard N opens it; CAS check digit and a taken SKU are explained", async ({ page }) => {
     test.skip(isPhone(page), "keyboard shortcut on desktop");
     await as(page, "demo_owner");

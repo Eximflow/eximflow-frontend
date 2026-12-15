@@ -73,6 +73,7 @@ export function usePoTotals(header: Parameters<typeof runningTotals>[1], costsVi
 export function usePoColumns(currency: string, costsVisible: boolean, cell: (r: PoRow, c: string) => string | null, deps: unknown): GridColumn<PoRow>[] {
   const t = useT("purchasing");
   const catalogue = useProducts({}, { limit: 200 });
+  const products = useMemo(() => new Map(catalogue.items.map((p) => [p.id, p.sku])), [catalogue.items]);
   const bySku = useMemo(() => new Map(catalogue.items.map((p) => [p.sku.toLowerCase(), p])), [catalogue.items]);
   return useMemo<GridColumn<PoRow>[]>(
     () => [
@@ -90,11 +91,12 @@ export function usePoColumns(currency: string, costsVisible: boolean, cell: (r: 
             const p = o.data as ProductRead;
             return { product_id: p.id, sku: p.sku, description: row.description || p.name, unit: row.unit || p.unit };
           },
+          copySelection: (source) => ({ sku: source.sku }),
           resolve: (text) => {
             const p = bySku.get(text.trim().toLowerCase());
             return p ? { value: p.id, label: p.sku, data: p } : null;
           },
-          display: (r) => r.sku || r.product_id || "",
+          display: (r) => r.sku || (r.product_id ? products.get(r.product_id) ?? (catalogue.query.isPending ? t("common.loading") : r.description || "—") : ""),
         },
         validate: (_v, r) => cell(r, "product"),
       },
@@ -111,7 +113,7 @@ export function usePoColumns(currency: string, costsVisible: boolean, cell: (r: 
         : []),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [t, bySku, costsVisible, currency, deps],
+    [t, bySku, products, catalogue.query.isPending, costsVisible, currency, deps],
   );
 
 }

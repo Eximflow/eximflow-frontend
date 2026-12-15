@@ -191,6 +191,7 @@ export function QuoteEditor({
             if (!row.unit_price.trim()) void lookupPrice(row.id, p.id, row.quantity, row.unit || p.unit);
             return { product_id: p.id, description: row.description || p.name, unit: row.unit || p.unit, packing: row.packing || p.packing || "", hs_code: p.hs_code ?? undefined } as Partial<QRow>;
           },
+          copySelection: (source) => ({ hs_code: source.hs_code }),
           resolve: (text) => {
             const p = productBySkuSync(text);
             return p ? { value: p.id, label: p.sku, data: p } : null;

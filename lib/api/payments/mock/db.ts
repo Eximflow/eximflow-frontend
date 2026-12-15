@@ -1263,6 +1263,7 @@ export function listRealisations(q: RealisationQuery = {}): RealisationPage {
   const rows = db()
     .realisations.filter(
       (r) =>
+        (!q.realisation_id || r.id === q.realisation_id) &&
         (!q.status?.length || q.status.includes(r.status)) &&
         (!q.stage || r.current_stage === q.stage) &&
         (!q.invoice_id || r.invoice_id === q.invoice_id) &&

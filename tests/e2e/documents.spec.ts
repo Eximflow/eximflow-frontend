@@ -364,16 +364,20 @@ test.describe("TPL-04 template designer", () => {
     await axe(page, "main");
   });
 
-  test("drag a block from the palette onto the page", async ({ page }) => {
-    test.skip(narrow(page), "drag and drop with a mouse, palette beside the page from 1024 px");
-    await open(page, "/settings/templates/PL/design");
-    await expect(blocks(page).first()).toBeVisible({ timeout: 60_000 });
-    const count = await blocks(page).count();
-    await page.getByRole("button", { name: "Add Totals" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
-    await expect(blocks(page)).toHaveCount(count + 1);
-    await expect(blocks(page).first()).toHaveAttribute("aria-label", `Totals, 1 of ${count + 1}`);
-    await expect(page.getByRole("button", { name: "Totals (already on the page)" })).toBeDisabled();
-  });
+  for (const width of [1024, 1280]) {
+    test(`drag a block from the palette onto the page at ${width}px`, async ({ page }) => {
+      test.skip(narrow(page), "drag and drop with a mouse, palette beside the page from 1024 px");
+      await page.setViewportSize({ width, height: 800 });
+      await open(page, "/settings/templates/PL/design");
+      await expect(blocks(page).first()).toBeVisible({ timeout: 60_000 });
+      const count = await blocks(page).count();
+      expect(count).toBe(11);
+      await page.getByRole("button", { name: "Add Totals" }).dragTo(blocks(page).first(), { targetPosition: { x: 40, y: 4 } });
+      await expect(blocks(page)).toHaveCount(count + 1);
+      await expect(blocks(page).first()).toHaveAttribute("aria-label", `Totals, 1 of ${count + 1}`);
+      await expect(page.getByRole("button", { name: "Totals (already on the page)" })).toBeDisabled();
+    });
+  }
 
   test("a hand-written source on a designed template asks before it drops the layout, then the designer starts again", async ({ page }) => {
     test.skip(isPhone(), "source editing on desktop");

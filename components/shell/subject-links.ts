@@ -26,7 +26,7 @@ const ROUTE: Partial<Record<SubjectType | "approval", (id: string) => string>> =
   payment: (id) => `/payments/receipts?id=${id}`,
   message_thread: (id) => `/inbox?thread=${id}`,
   task: (id) => `/tasks?id=${id}`,
-  company_registration: () => `/settings/registrations`,
+  company_registration: (id) => `/settings/registrations?id=${id}`,
   invoice_note: (id) => `/payments/invoices?note=${id}`,
   inward_remittance: (id) => `/payments/realisation/irm?id=${id}`,
   customs_declaration: (id) => `/customs/${id}`,

@@ -9,6 +9,8 @@ import { mockProductsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { LinesGrid } from "../lines-grid";
 
+vi.mock("next/navigation", () => ({ usePathname: () => "/price-lists", useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
+
 const who = vi.hoisted(() => ({ perms: [] as string[], ready: true }));
 vi.mock("../../shared", async (orig) => {
   const m = await orig<typeof import("../../shared")>();
@@ -63,4 +65,27 @@ describe("PRL-02 grid facts and archived products (FE #432)", () => {
     expect(list).not.toHaveBeenCalled();
     expect(packings).not.toHaveBeenCalled();
   });
+});
+
+it("waits for packing choices before validating saved IDs or exposing them as labels", async () => {
+  setApiMode("mock");
+  setCurrentDemo("demo_owner");
+  who.ready = true;
+  who.perms = ["master:read"];
+  const detail = await mockPriceListsApi.get(plId(1));
+  const packed = detail.lines.find((line) => line.packing_id)!;
+  const original = mockProductsApi.packings.bind(mockProductsApi);
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  const load = vi.spyOn(mockProductsApi, "packings").mockImplementation(async (...args) => {
+    await pending;
+    return original(...args);
+  });
+  const view = renderWithProviders(<LinesGrid detail={detail} readOnly={false} />);
+  await waitFor(() => expect(load).toHaveBeenCalled());
+  expect(view.container).not.toHaveTextContent(packed.packing_id!);
+  expect(view.container).not.toHaveTextContent("Choose one of the options");
+  release();
+  await waitFor(() => expect(view.container).toHaveTextContent("160 kg HDPE drum"));
+  expect(view.container).not.toHaveTextContent("Choose one of the options");
 });

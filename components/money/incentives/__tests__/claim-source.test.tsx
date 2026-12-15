@@ -146,3 +146,13 @@ describe("claimed amount source (#254)", () => {
     expect(within(dialog).getByRole("button", { name: "Done" })).toBeTruthy();
   });
 });
+
+it("loads the exact linked claim even when it is outside the first list page", async () => {
+  const target = await fromBill();
+  search = `id=${target.id}`;
+  vi.spyOn(incentivesMock, "list").mockResolvedValue({ items: [], next_cursor: null });
+  const get = vi.spyOn(incentivesMock, "get");
+  render(<IncentivesScreen />, { wrapper: Providers });
+  expect(await screen.findByRole("dialog")).toHaveTextContent(target.declaration_ref!);
+  expect(get).toHaveBeenCalledWith(target.id);
+});
