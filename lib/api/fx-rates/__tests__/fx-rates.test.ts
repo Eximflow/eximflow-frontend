@@ -75,3 +75,17 @@ describe("fx rates mock adapter", () => {
     expect((await fails(m.record({ base: "USD", quote: "INR", rate: "83", rate_date: "2026-12-01" }))).status).toBe(403);
   });
 });
+
+describe("paste rates preview", () => {
+  it("accepts leap days and flags impossible dates on their original lines", () => {
+    const p = parseRateRows("date,base,quote,rate\n2028-02-29,USD,INR,84.1\n2027-02-29,USD,INR,84.1\n2027-02-30,USD,INR,84.1\n0000-01-01,USD,INR,84.1");
+    expect(p.errors.map((e) => e.line)).toEqual([3, 4, 5]);
+    expect(p.rows.map((r) => r.rate_date)).toEqual(["2028-02-29"]);
+  });
+
+  it("flags repeated pair and day across case changes but keeps distinct dates and directions", () => {
+    const p = parseRateRows("2027-02-01,USD,INR,84.10\n2027-02-01,usd,inr,84.12\n2027-02-02,USD,INR,84.12\n2027-02-01,INR,USD,0.012");
+    expect(p.errors.map((e) => e.line)).toEqual([2]);
+    expect(p.rows).toHaveLength(3);
+  });
+});

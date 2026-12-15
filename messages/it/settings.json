@@ -1918,6 +1918,8 @@
       "rate": "Inserisca il tasso, come 83,33.",
       "rate_positive": "Il tasso {pair} deve essere maggiore di zero.",
       "date": "Scelga la data a cui si riferisce il tasso.",
+      "invalid_day": "Data non valida.",
+      "repeat_day": "Le righe incollate contengono già un tasso per questa coppia di valute in questa data.",
       "date_format": "Scriva la data come AAAA-MM-GG."
     },
     "numbering": {

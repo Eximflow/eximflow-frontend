@@ -1918,6 +1918,8 @@
       "rate": "Digite a taxa, como 5,4362.",
       "rate_positive": "A taxa {pair} deve ser maior que zero.",
       "date": "Escolha a data a que a taxa se refere.",
+      "invalid_day": "Data inválida.",
+      "repeat_day": "As linhas coladas já incluem uma taxa para este par de moedas nesta data.",
       "date_format": "Escreva a data como AAAA-MM-DD."
     },
     "numbering": {

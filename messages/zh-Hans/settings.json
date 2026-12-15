@@ -1918,6 +1918,8 @@
       "rate": "请输入汇率，例如 83.33。",
       "rate_positive": "{pair} 的汇率必须大于零。",
       "date": "请选择该汇率所对应的日期。",
+      "invalid_day": "日期无效。",
+      "repeat_day": "粘贴的行中已包含此货币对在当天的汇率。",
       "date_format": "请将日期写为 YYYY-MM-DD。"
     },
     "numbering": {
