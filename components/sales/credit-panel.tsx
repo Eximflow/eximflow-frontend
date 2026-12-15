@@ -10,18 +10,27 @@ import { creditCheck, useCreditExposure } from "@/lib/api/sales-orders";
 import { Amount, useSalesT } from "./shared";
 
 /** `held`: confirming just came back as a credit hold or refusal, so say why and show the buyer's live exposure. */
-export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; status?: string; total_amount: string | null; currency: string; credit_hold?: { reason: string; status?: string; amounts_visible?: boolean; currency?: string; order_amount?: string | null; exposure_amount?: string | null; limit_amount?: string | null; over_by?: string | null } | null }; held?: boolean; className?: string }) {
+export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; version?: number; status?: string; total_amount: string | null; currency: string; credit_hold?: { reason: string; status?: string; amounts_visible?: boolean; currency?: string; order_amount?: string | null; exposure_amount?: string | null; limit_amount?: string | null; over_by?: string | null } | null }; held?: boolean; className?: string }) {
   const t = useSalesT();
   const exposure = useCreditExposure(partyId);
-  if (exposure.isLoading) return <Skeleton className={cn("h-24 w-full", className)} />;
+  const draft = order.status === "draft" || order.status === "pi_issued";
+  const project = !!order.id && draft && !held && order.credit_hold?.status !== "pending" &&
+    exposure.data?.party_id === partyId && exposure.data.base_currency !== order.currency;
+  const preview = useCreditExposure(project ? partyId : null, project ? order.id : undefined, order.version);
+  if (exposure.isLoading || (project && preview.isLoading)) return <Skeleton className={cn("h-24 w-full", className)} />;
   if (!exposure.data) return null;
   const x = exposure.data;
-  const c = creditCheck(x, order);
-  const sameCurrency = order.currency === x.base_currency;
+  const result = preview.data;
+  // Older APIs ignore the optional query. Only accept an explicit match and a complete conversion.
+  const projected = project && !preview.isError && result?.order_id === order.id && result.party_id === partyId &&
+    result.base_currency === x.base_currency && result.status !== "unknown" && result.order_amount != null &&
+    !result.unconverted?.length ? result : null;
+  const c = creditCheck(projected ?? x, order);
+  const unavailable = order.currency !== x.base_currency && !projected;
   const hold = order.status !== "confirmed" && order.credit_hold?.status === "pending" ? order.credit_hold : null;
   // This snapshot includes the order already. Never add the live exposure to it.
   const snapshot = hold?.reason === "over_limit" && hold.amounts_visible && hold.currency ? hold : null;
-  const pct = c.utilisation === null ? null : Math.min(100, Math.round(c.utilisation * 100));
+  const pct = unavailable || c.utilisation === null ? null : Math.min(100, Math.round(c.utilisation * 100));
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       {(held || hold) && (
@@ -49,7 +58,7 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
         <div>
           <dt className="text-ink-4">{t("credit.exposure")}</dt>
           <dd className="m-0">
-            <Amount amount={c.exposure.amount} currency={c.exposure.currency} size="sm" />
+            <Amount amount={x.total} currency={x.base_currency} size="sm" />
           </dd>
         </div>
         <div>
@@ -61,7 +70,7 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
         {!snapshot && <div>
           <dt className="text-ink-4">{t("credit.after")}</dt>
           <dd className={cn("m-0", c.overLimit && "font-medium text-block-ink")}>
-            <Amount amount={c.after.amount} currency={c.after.currency} size="sm" />
+            {unavailable ? <NotStated /> : <Amount amount={c.after.amount} currency={c.after.currency} size="sm" />}
           </dd>
         </div>}
       </dl>
@@ -81,7 +90,7 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
         <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: formatMoney(c.limit) })}</p>
       )}
       {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => formatMoney({ amount: u.amount, currency: u.currency })).join(", ") })}</p>}
-      {!sameCurrency && !snapshot && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
+      {unavailable && !snapshot && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
       {c.overLimit && !snapshot && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
     </section>
     </div>

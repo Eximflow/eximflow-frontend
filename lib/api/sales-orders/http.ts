@@ -66,5 +66,5 @@ export const salesOrdersHttp: SalesOrdersApi = {
     }
     return callOp("get_shipment", { path: { shipment_id: shipment.id } }) as unknown as typeof shipment;
   },
-  creditExposure: (partyId) => callOp("get_exposure", { path: { party_id: partyId } }),
+  creditExposure: (partyId, orderId) => callOp("get_exposure", { path: { party_id: partyId }, ...(orderId ? { query: { order_id: orderId } } : {}) }),
 };

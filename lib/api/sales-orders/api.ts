@@ -94,5 +94,5 @@ export interface SalesOrdersApi {
    */
   createShipment(id: string, body: ShipmentFromOrder, picks?: ShipmentPick[], opts?: WriteOptions): Promise<ShipmentRead>;
   /** SO-08 the buyer's exposure vs limit. */
-  creditExposure(partyId: string): Promise<CreditExposure>;
+  creditExposure(partyId: string, orderId?: string): Promise<CreditExposure>;
 }
