@@ -584,6 +584,7 @@
   "certs": {
     "title": "Certificados e fichas de dados de segurança",
     "subtitle": "Halal, GMP, REACH e FISPQ com seus vencimentos. Vencimento em até 60 dias aparece em âmbar.",
+    "register": "Registrar certificado",
     "add": "Adicionar certificado",
     "emptyTitle": "Nenhum certificado ainda",
     "emptyBody": "Envie certificados e fichas de segurança para que documentos e compradores recebam o atual.",

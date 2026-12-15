@@ -584,6 +584,7 @@
   "certs": {
     "title": "Certificados y fichas de datos de seguridad",
     "subtitle": "Halal, GMP, REACH y FDS con su caducidad. Lo que caduca en 60 días se muestra en ámbar.",
+    "register": "Registrar certificado",
     "add": "Añadir certificado",
     "emptyTitle": "Aún no hay certificados",
     "emptyBody": "Sube certificados y fichas de datos de seguridad para que los documentos y los compradores reciban el vigente.",

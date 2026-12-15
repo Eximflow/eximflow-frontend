@@ -584,6 +584,7 @@
   "certs": {
     "title": "Certificates and safety data sheets",
     "subtitle": "Halal, GMP, REACH and SDS with their expiry. Expiring within 60 days shows amber.",
+    "register": "Register certificate",
     "add": "Add certificate",
     "emptyTitle": "No certificates yet",
     "emptyBody": "Upload certificates and safety data sheets so documents and buyers get the current one.",

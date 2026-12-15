@@ -584,6 +584,7 @@
   "certs": {
     "title": "Sijil dan lembaran data keselamatan",
     "subtitle": "Halal, GMP, REACH dan SDS dengan tarikh tamatnya. Yang tamat dalam 60 hari ditunjukkan dengan warna kuning.",
+    "register": "Daftar sijil",
     "add": "Tambah sijil",
     "emptyTitle": "Belum ada sijil",
     "emptyBody": "Muat naik sijil dan lembaran data keselamatan supaya dokumen dan pembeli mendapat yang terkini.",

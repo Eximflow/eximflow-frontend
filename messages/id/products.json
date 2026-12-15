@@ -584,6 +584,7 @@
   "certs": {
     "title": "Sertifikat dan lembar data keselamatan",
     "subtitle": "Halal, GMP, REACH, dan SDS beserta masa berlakunya. Yang berakhir dalam 60 hari tampil berwarna kuning.",
+    "register": "Daftarkan sertifikat",
     "add": "Tambah sertifikat",
     "emptyTitle": "Belum ada sertifikat",
     "emptyBody": "Unggah sertifikat dan lembar data keselamatan agar dokumen dan pembeli mendapat yang terbaru.",
