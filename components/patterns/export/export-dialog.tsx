@@ -65,6 +65,8 @@ export function ExportDialog({ open, onClose, resource, noun, columns, query = {
   const shown = useMemo(() => (columns ?? []).filter((c) => !info || known.has(c.key)), [columns, info, known]);
   const chosen = which === "shown" && shown.length ? shown : (info?.columns.map((c) => ({ key: c.key, label: c.label })) ?? []);
   const filters = exportFiltersFrom(query);
+  // The search is part of the submitted query, but not one of the list's filter chips.
+  const summary = filters.q ? [`${t("filter.search")}: ${filters.q}`, ...filterSummary] : filterSummary;
 
   return (
     <Dialog open={open} onClose={onClose} title={t("export.title", { noun })}>
@@ -113,9 +115,9 @@ export function ExportDialog({ open, onClose, resource, noun, columns, query = {
         </fieldset>
 
         <div className="rounded-control bg-subtle px-3 py-2.5 text-[12.5px] text-ink-3">
-          {filterSummary.length ? (
+          {summary.length ? (
             <>
-              <span className="font-medium text-ink-2">{t("export.filtersApplied")}</span> {filterSummary.join(" · ")}
+              <span className="font-medium text-ink-2">{t("export.filtersApplied")}</span> {summary.join(" · ")}
             </>
           ) : (
             t("export.noFilters", { noun })

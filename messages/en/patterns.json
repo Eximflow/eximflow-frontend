@@ -188,7 +188,7 @@
     "columnsShown": "Columns as shown ({count})",
     "columnsAll": "All columns ({count})",
     "filtersApplied": "Filters applied:",
-    "noFilters": "No filters: every {noun} you can see is exported.",
+    "noFilters": "No filters. All visible records ({noun}) will be exported.",
     "start": "Export {format}",
     "preparing": "Preparing your {noun} export…",
     "ready": "Export ready: {file}",
