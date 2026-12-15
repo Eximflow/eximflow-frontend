@@ -196,6 +196,7 @@
       "lc_expiry": "Tarikh luput L/C",
       "payment_due": "Pembayaran perlu dibuat",
       "realisation_due": "Realisasi perlu dibuat",
+      "bank_maturity": "Tarikh matang bil bank",
       "guarantee_expiry": "Tamat tempoh jaminan bank",
       "licence_expiry": "Tarikh luput lesen",
       "certificate_expiry": "Tarikh luput sijil",

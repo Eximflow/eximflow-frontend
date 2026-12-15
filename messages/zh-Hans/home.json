@@ -196,6 +196,7 @@
       "lc_expiry": "信用证到期",
       "payment_due": "应付款",
       "realisation_due": "应收汇",
+      "bank_maturity": "银行汇票到期",
       "guarantee_expiry": "银行保函到期",
       "licence_expiry": "许可证到期",
       "certificate_expiry": "证书到期",

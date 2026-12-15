@@ -14458,6 +14458,7 @@
               "shipment",
               "letter_of_credit",
               "bank_guarantee",
+              "bank_submission",
               "invoice",
               "realisation",
               "product",
@@ -14502,6 +14503,7 @@
           "etd",
           "eta",
           "guarantee_expiry",
+          "bank_maturity",
           "lc_expiry",
           "lc_presentation",
           "realisation_due",
@@ -163107,7 +163109,7 @@
     },
     "/api/v1/calendar": {
       "get": {
-        "description": "Every dated deadline of the workspace in `[from, to)`: cut-offs, ETD/ETA, LC expiry and last presentation day, guarantee expiry, realisation due, invoice due, certificate expiry and task due dates, sorted by time then kind. At most 93 days per request (`calendar_range_too_long`). Payment, guarantee and realisation deadlines need `finance:read`. `licence_expiry` is accepted but has no source yet, so it returns no items. `done` is always false in v1: finished items are not listed. Each source is cut at 2000 rows (soonest first) per request.",
+        "description": "Every dated deadline of the workspace in `[from, to)`: cut-offs, ETD/ETA, LC expiry and last presentation day, guarantee expiry, bank submission maturity, realisation due, invoice due, certificate expiry and task due dates, sorted by time then kind. At most 93 days per request (`calendar_range_too_long`). Payment, guarantee, maturity and realisation deadlines need `finance:read`. `licence_expiry` is accepted but has no source yet, so it returns no items. `done` is always false in v1: finished items are not listed. Each source is cut at 2000 rows (soonest first) per request.",
         "operationId": "list_calendar_events",
         "parameters": [
           {

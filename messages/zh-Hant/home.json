@@ -196,6 +196,7 @@
       "lc_expiry": "信用證到期",
       "payment_due": "應付款項",
       "realisation_due": "收益變現到期",
+      "bank_maturity": "銀行匯票到期",
       "guarantee_expiry": "銀行保函到期",
       "licence_expiry": "牌照到期",
       "certificate_expiry": "證書到期",

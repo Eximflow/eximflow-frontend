@@ -196,6 +196,7 @@
       "lc_expiry": "Vencimiento de carta de crédito",
       "payment_due": "Pagos por vencer",
       "realisation_due": "Realización de divisas por vencer",
+      "bank_maturity": "Vencimiento de la letra bancaria",
       "guarantee_expiry": "Vencimiento de la garantía bancaria",
       "licence_expiry": "Caducidad de licencias",
       "certificate_expiry": "Caducidad de certificados",

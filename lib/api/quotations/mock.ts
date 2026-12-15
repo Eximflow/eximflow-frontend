@@ -4,8 +4,7 @@
  * future validity date and a cleared margin; revising supersedes; accepting creates the sales order
  * (and optionally the PI); archiving a draft revision brings back the one it superseded.
  */
-import { outOfDateDocumentIds } from "@/lib/api/documents/mock-out-of-date";
-import { documentsStaleSource } from "@/lib/api/documents/mock/state";
+import { outOfDateDocumentIds, type StaleSource } from "@/lib/api/documents/mock-out-of-date";
 import { rememberSalesOutboxItem } from "@/lib/api/sales/outbox";
 import { defineMockOp, hasMockOp } from "@/lib/api/core/ops";
 import { ROLE_PERMISSIONS } from "@/lib/permissions-map";
@@ -223,7 +222,7 @@ export function forgetQueuedContacts(outboxItemId: string): void {
   writtenMap().delete(outboxItemId);
 }
 
-function send(id: string, version: number, message: SendMessageInput | null): { quotation: Quotation; message: OutboundMessage | null } {
+function send(id: string, version: number, message: SendMessageInput | null, documentsStaleSource: StaleSource): { quotation: Quotation; message: OutboundMessage | null } {
   const d = salesDb();
   const current = requireQuotation(id);
   if (message && !message.contact_ids.length) throw unprocessable("Choose who receives it.", "no_recipients");
@@ -818,11 +817,14 @@ const quotationsBase: QuotationsApi = {
   archive: (id, version) => mocked(() => archive(id, W(version))),
   restore: (id) => mocked(() => quotationDetail(restore(id))),
   transition: (id, body, version) => mocked(() => quotationDetail(transition(id, body.to, body.reason, W(version)))),
-  send: (id, version, message) =>
-    mocked(() => {
-      const r = send(id, version, message);
+  send: async (id, version, message) => {
+    // The list needs no document or shipment fixtures. Load them before any send-time state change.
+    const { documentsStaleSource } = await import("@/lib/api/documents/mock/state");
+    return mocked(() => {
+      const r = send(id, version, message, documentsStaleSource);
       return { quotation: quotationDetail(r.quotation), message: r.message };
-    }),
+    });
+  },
   reject: (id, body, version) => mocked(() => quotationDetail(reject(id, body.reason, W(version)))),
   revise: (id, body, version) => mocked(() => quotationDetail(revise(id, body, W(version)))),
   accept: (id, body, version) => mocked(() => accept(id, body, W(version))),
