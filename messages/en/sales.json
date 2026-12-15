@@ -289,6 +289,7 @@
     "overdue": "{amount} overdue",
     "used": "{pct}% of the limit used",
     "unconverted": "{amounts} not counted: no exchange rate.",
+    "heldFx": "A missing exchange rate prevents the credit check. This order has not been confirmed.",
     "heldTitle": "Held for credit approval",
     "heldBody": "This order is over the buyer's credit limit, so it wasn't confirmed. The figures below are the buyer's live exposure; a credit approval confirms it."
   },

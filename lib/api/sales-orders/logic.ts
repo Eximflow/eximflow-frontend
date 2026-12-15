@@ -520,8 +520,8 @@ export function creditCheck(x: CreditExposure, order: Pick<SalesOrder, "id" | "t
 }
 
 /** Confirming an order over the limit answers 202 with the order unchanged and a pending `credit_hold` (ADR 0132). */
-export function creditHeld(order: { credit_hold?: { status: string } | null }): boolean {
-  return order.credit_hold?.status === "pending";
+export function creditHeld(order: { status?: string; credit_hold?: { status: string } | null }): boolean {
+  return order.status !== "confirmed" && order.credit_hold?.status === "pending";
 }
 
 /* ------------------------------------------------------------------ payments (SO-02f) */

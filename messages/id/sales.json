@@ -289,6 +289,7 @@
     "overdue": "{amount} jatuh tempo",
     "used": "{pct}% dari batas terpakai",
     "unconverted": "{amounts} tidak dihitung: tanpa kurs.",
+    "heldFx": "Kurs yang diperlukan untuk pemeriksaan kredit tidak tersedia. Pesanan belum dikonfirmasi.",
     "heldTitle": "Ditahan untuk persetujuan kredit",
     "heldBody": "Pesanan ini melebihi batas kredit pembeli, sehingga belum dikonfirmasi. Angka di bawah adalah eksposur terkini pembeli; persetujuan kredit akan mengonfirmasinya."
   },

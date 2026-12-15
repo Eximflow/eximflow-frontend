@@ -289,6 +289,7 @@
     "overdue": "{amount} scaduti",
     "used": "{pct}% del limite utilizzato",
     "unconverted": "{amounts} non conteggiati: nessun tasso di cambio.",
+    "heldFx": "Manca un tasso di cambio per la verifica del credito. L’ordine non è stato confermato.",
     "heldTitle": "Trattenuto per approvazione del credito",
     "heldBody": "Questo ordine supera il limite di credito dell'acquirente, quindi non è stato confermato. I dati sotto sono l'esposizione attuale dell'acquirente; un'approvazione del credito lo conferma."
   },
