@@ -14,7 +14,7 @@ import { useBreadcrumb } from "@/components/shell/shell-context";
 import { Banner, Button, Callout, DateInput, TextInput, useToast } from "@/components/ui";
 import { IconLink } from "@/components/ui/icons";
 import { CommentsPanel, HistoryList, MoneyText, RecordPage, StatusText, type RecordAction } from "@/components/patterns";
-import { firstLine, isEnded, lcCountdowns, useLcAmendments, useLcScrutiny, useLcUtilisation, useLetterOfCredit, useSubmitLcApplication, useTransitionLetterOfCredit, useUpdateLetterOfCredit, type LCStatus, type LetterOfCredit } from "@/lib/api/lc";
+import { firstLine, isEnded, lcCountdowns, lcUtilisedPct, useLcAmendments, useLcScrutiny, useLcUtilisation, useLetterOfCredit, useSubmitLcApplication, useTransitionLetterOfCredit, useUpdateLetterOfCredit, type LCStatus, type LetterOfCredit } from "@/lib/api/lc";
 import { useShipmentInfo } from "@/lib/api/customs/lookup";
 import { DayCount, PaddedDialog, errorCode, useToday } from "@/components/customs/shared";
 import { formatDate, formatDecimal } from "@/lib/format";
@@ -45,6 +45,7 @@ export function LcRecord({ id }: { id: string }) {
   const scrutiny = useLcScrutiny(lc && !applicant ? id : null);
   const amendments = useLcAmendments(lc && !applicant ? id : null);
   const util = useLcUtilisation(lc && !applicant ? id : null);
+  const utilisedPct = util.data?.utilised_pct ?? (lc ? lcUtilisedPct(lc) : null);
   const submit = useSubmitLcApplication(id);
   const [approvalId, setApprovalId] = useState<string | null>(null);
   const firstShipment = useShipmentInfo((lc?.links ?? []).find((l) => l.subject_type === "shipment")?.subject_id);
@@ -141,7 +142,7 @@ export function LcRecord({ id }: { id: string }) {
                 facts: [
                   { label: t("register.columns.amount"), value: <MoneyText value={{ amount: lc.amount, currency: lc.currency }} /> },
                   { label: t("register.columns.balance"), value: <MoneyText value={util.data ? { amount: util.data.balance, currency: lc.currency } : lc.balance ? { amount: lc.balance, currency: lc.currency } : null} /> },
-                  { label: t("register.columns.utilised"), value: <span className="mono">{formatDecimal(util.data?.utilised_pct ?? "0", 2)}%</span> },
+                  { label: t("register.columns.utilised"), value: utilisedPct == null ? t("shared.notStated") : <span className="mono">{formatDecimal(utilisedPct, 2)}%</span> },
                   ...countdowns.map((c) => ({
                     label: t(`countdown.${c.key}`),
                     value: (

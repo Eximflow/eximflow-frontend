@@ -129,3 +129,22 @@ describe("export-only LC lookups send role beneficiary", () => {
   });
 });
 
+
+describe("LC header utilisation", () => {
+  it.each([LC_IDS.alNoor, IMPORT_LC_IDS.ningbo])("uses drawn over face value before a separate utilisation response for %s", async (id) => {
+    const lc = await lettersOfCreditApi.get(id);
+    vi.spyOn(lcMock, "get").mockResolvedValue({ ...lc, amount: "15000.00", balance: "3250.00", tolerance_plus_pct: "5", utilised_amount: "12500.00" });
+    const usage = vi.spyOn(lcMock, "utilisation").mockImplementation(() => new Promise(() => {}));
+    renderWithProviders(<LcRecord id={id} />);
+    expect((await screen.findAllByText("83.33%")).length).toBeGreaterThan(0);
+    expect(usage).toHaveBeenCalledTimes(lc.role === "applicant" ? 0 : 1);
+  });
+
+  it("does not invent a zero percentage when the LC does not state its drawing", async () => {
+    const lc = await lettersOfCreditApi.get(IMPORT_LC_IDS.ningbo);
+    vi.spyOn(lcMock, "get").mockResolvedValue({ ...lc, utilised_amount: null });
+    renderWithProviders(<LcRecord id={lc.id} />);
+    await screen.findAllByText(lc.lc_number!);
+    expect(screen.getByText("Utilised", { selector: "dt" }).nextElementSibling).toHaveTextContent("Not stated");
+  });
+});
