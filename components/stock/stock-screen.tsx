@@ -65,14 +65,17 @@ export function StockScreen() {
   const status = single("status") as LotStatus | undefined;
   const expiryDays = Number(list.clauses.find((c) => c.field === "expiry" && c.op === "next_days")?.values[0]);
 
-  const lots = useLots({ q: list.q || undefined, location_id: locationId, status, include_empty: list.archived, limit: 200 }, { enabled: by === "lot" });
+  const searchLots = by === "product" && !!list.q.trim();
+  const lots = useLots({ q: list.q.trim() || undefined, location_id: locationId, status: by === "lot" ? status : undefined, include_empty: list.archived, limit: 200 }, { enabled: by === "lot" || searchLots });
   const stock = useStock({ group_by: "product", location_id: locationId, expiring_within_days: Number.isFinite(expiryDays) ? expiryDays : undefined, include_empty: list.archived, limit: 200 }, { enabled: by === "product" });
   const lotRows = useMemo(() => list.apply(lots.items, { search: (r) => `${r.ref} ${r.batch_number ?? ""} ${r.product_sku ?? ""} ${r.product_name ?? ""}` }), [list, lots.items]);
-  // The backend has no search on /stock: the box filters the loaded rows by SKU and name.
+  // Match lot and batch references by product ID. Display /stock balances, never a partial sum of matching lots.
   const productRows = useMemo(() => {
     const needle = list.q.trim().toLowerCase();
-    return needle ? stock.items.filter((r) => `${r.product_sku ?? ""} ${r.product_name ?? ""}`.toLowerCase().includes(needle)) : stock.items;
-  }, [list.q, stock.items]);
+    if (!needle) return stock.items;
+    const matches = new Set(lots.items.map((l) => l.product_id));
+    return stock.items.filter((r) => matches.has(r.product_id) || `${r.product_sku ?? ""} ${r.product_name ?? ""}`.toLowerCase().includes(needle));
+  }, [list.q, stock.items, lots.items]);
   const place = (l: Pick<Lot, "location_id" | "location_label">) => placeName(l.location_id, l.location_label, names.data) || "—";
   const active = by === "lot" ? lots : stock;
 
@@ -144,9 +147,12 @@ export function StockScreen() {
             ]}
           />
         }
-        loading={active.query.isLoading}
-        error={active.query.error}
-        onRetry={() => void active.query.refetch()}
+        loading={active.query.isLoading || (searchLots && lots.query.isLoading)}
+        error={active.query.error ?? (searchLots ? lots.query.error : null)}
+        onRetry={() => {
+          void active.query.refetch();
+          if (searchLots) void lots.query.refetch();
+        }}
         isEmpty={by === "lot" ? lotRows.length === 0 : productRows.length === 0}
         empty={{ title: t("stock.emptyTitle"), body: t("stock.emptyBody") }}
       >
