@@ -10,13 +10,12 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
 import { SALES_ROUTES, statusTone, type QuotationRow } from "@/lib/api/sales";
 import { useQuotationBoard, useQuotations } from "@/lib/api/quotations";
-import { useParty } from "@/lib/api/parties/hooks";
-import { isCustomer } from "@/lib/api/parties/logic";
 import { NewQuotationDialog } from "./new-quotation-dialog";
 import { loadBuyerOptions, serverQuery } from "../list-query";
 import { Amount, BuyerChip, MarginText, SalesStatus, ValidityText, useSalesAccess, useSalesT, useSalesTx } from "../shared";
 
 const STATUSES = ["draft", "sent", "accepted", "rejected", "expired", "superseded"] as const;
+const BuyerQuotationDialog = dynamic(() => import("./buyer-quotation-dialog"));
 const QuotationBoardView = dynamic(() => import("./quotation-board"));
 
 const refOf = (r: Pick<QuotationRow, "ref" | "revision">) => (r.revision > 1 ? `${r.ref} r${r.revision}` : r.ref);
@@ -27,8 +26,7 @@ export function QuotationsScreen() {
   const params = useSearchParams();
   const access = useSalesAccess();
   const [creating, setCreating] = useState(params.get("new") === "1");
-  const source = useParty(creating && access.canWrite && params.get("new") === "1" ? params.get("customer_id") : null);
-  const customer = source.data && isCustomer(source.data) ? source.data : undefined;
+  const customerId = params.get("new") === "1" ? params.get("customer_id") : null;
 
   const fields = useMemo<FilterField<QuotationRow>[]>(
     () => [
@@ -135,7 +133,9 @@ export function QuotationsScreen() {
           )
         }
       </ListPage>
-      {creating && access.canWrite && !source.isLoading && <NewQuotationDialog open initialBuyer={customer} onClose={() => setCreating(false)} />}
+      {creating && access.canWrite && (customerId
+        ? <BuyerQuotationDialog customerId={customerId} onClose={() => setCreating(false)} />
+        : <NewQuotationDialog open onClose={() => setCreating(false)} />)}
     </>
   );
 }
