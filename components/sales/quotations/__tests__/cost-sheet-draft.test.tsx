@@ -7,7 +7,7 @@ import { mockError } from "@/lib/api/core/mock";
 import { setCurrentDemo, type DemoSubject } from "@/lib/auth/demo";
 import { sid } from "@/lib/api/sales/fixtures/directory";
 import { resetSalesMock } from "@/lib/api/sales";
-import { quotationsApi } from "@/lib/api/quotations";
+import { quotationsApi, quotationKeys } from "@/lib/api/quotations";
 import { resetMockGates, setMockWorkspaceAi } from "@/lib/api/me";
 import { createFormDraft, draftRequestBody } from "@/lib/api/ai-drafts/form-drafts";
 import { mockDraftOutcomes, resetDraftMock } from "@/lib/api/ai-drafts/mock";
@@ -211,4 +211,15 @@ describe("QUO-03 Draft with AI on the cost sheet", () => {
     expect(o.kept).toContain("lines.0.unit_cost");
     expect(o.changed).toEqual(["lines.1.packing_cost"]);
   });
+});
+
+it("does not show stale INR totals after the quotation was saved in USD", async () => {
+  const q = await quotation();
+  const sheet = await quotationsApi.costSheet(q.id);
+  const { client, rerender } = renderWithProviders(<div />);
+  client.setDefaultOptions({ queries: { staleTime: 60000, retry: false } });
+  client.setQueryData(quotationKeys.costSheet(q.id), { ...sheet, currency: "INR" });
+  rerender(<CostSheetTab q={q} canEdit />);
+  expect(screen.queryByText("Totals in INR")).toBeNull();
+  await screen.findByText("Totals in USD");
 });

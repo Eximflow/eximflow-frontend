@@ -1,5 +1,5 @@
 import "@/components/ui/__tests__/helpers";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Providers } from "@/components/ui/__tests__/helpers";
 import { setCurrentDemo } from "@/lib/auth/demo";
@@ -265,4 +265,19 @@ describe("DOC-09 review fixes", () => {
     expect(await screen.findByRole("region", { name: "Consignee across the documents" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Goods description across the documents" })).toBeNull();
   });
+});
+
+it("a lone gross weight is not a match, even with an ok status and zero mismatches", async () => {
+  const gross = VIEW.rows[1];
+  const cells = gross.cells.map((c) => c.source === "BL_DRAFT" ? { ...c, value: null, status: "empty" as const } : c);
+  vi.spyOn(documentsApi, "consistency").mockResolvedValue({
+    ...VIEW, rows: [{ ...gross, cells }], summary: { ...VIEW.summary, fields: 1, mismatched_fields: 0, blocking: 0, unrecorded: 0 },
+  });
+  renderScreen();
+  const table = await screen.findByRole("table");
+  fireEvent.click(within(table).getByText("Gross weight (kg)"));
+  expect(await screen.findByText("No document to compare with.")).toBeInTheDocument();
+  expect(screen.getByText("agree").previousElementSibling).toHaveTextContent("0");
+  expect(screen.queryByText("Every document agrees.")).toBeNull();
+  expect(screen.queryByText("Agrees")).toBeNull();
 });

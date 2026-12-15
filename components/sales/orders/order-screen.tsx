@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 // SO-02 Sales order record — one order and every action on it. Tabs: SO-02a Overview and terms · SO-02b Lines and
 // schedule · SO-02c Documents required · SO-02d Purchasing · SO-02e Shipments · SO-02f Payments · SO-02g History.
 // Hosts SO-03 Attach buyer PO, SO-04 Amend, SO-05 Cancel/short-close, SO-06 Shipment, SO-07 POs, SO-08 Credit check.
@@ -35,18 +37,19 @@ import {
   taxRateText,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
-import { ProcurementPanel } from "./procurement-panel";
 import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
 import { ExportControlPanel } from "./export-control-panel";
 import { AgentField } from "./agent-field"; // #143
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
-import { AmendDialog } from "./amend-dialog";
-import { ShipmentDialog } from "./shipment-dialog";
-import { PaymentsTab } from "./payments-tab";
 import { ShippedBar } from "./orders-screen";
 import { CreditPanel } from "../credit-panel";
 import { ReasonDialog } from "../reason-dialog";
 import { Amount, ChainStrip, Qty, SalesStatus, Section, qty, salesDependentHref, useSalesAccess, useSalesT, useSalesTx, ScrollX } from "../shared";
+
+const AmendDialog = dynamic(() => import("./amend-dialog").then((m) => m.AmendDialog));
+const ShipmentDialog = dynamic(() => import("./shipment-dialog").then((m) => m.ShipmentDialog));
+const PaymentsTab = dynamic(() => import("./payments-tab").then((m) => m.PaymentsTab));
+const ProcurementPanel = dynamic(() => import("./procurement-panel").then((m) => m.ProcurementPanel));
 
 type DialogKind = null | "po" | "amend" | "cancelLines" | "shipment" | "pos" | "cancel" | "confirm";
 
