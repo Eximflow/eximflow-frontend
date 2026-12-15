@@ -789,8 +789,6 @@
     "onTime": "In orario",
     "freeTime": "Fine dei giorni franchigia",
     "freeTimeNone": "Non avviata",
-    "freeTimeTitle": "Giorni franchigia a destinazione",
-    "daysLeft": "{count, plural, =0 {Termina oggi} one {# giorno rimasto} other {# giorni rimasti}}",
     "milestones": "Tappe",
     "noMilestones": "Nessuna tappa per ora.",
     "notYet": "Non ancora",
@@ -813,10 +811,6 @@
     "events": "Eventi del vettore",
     "noEvents": "Nessun evento dal vettore per ora.",
     "position": "{vessel} a {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demurrage",
-      "combined": "Demurrage e detention"
-    },
     "kind": {
       "rolled_container": "Container rinviato",
       "missed_cutoff": "Cut-off mancato",

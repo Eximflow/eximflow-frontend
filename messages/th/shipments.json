@@ -793,8 +793,6 @@
     "onTime": "ตรงเวลา",
     "freeTime": "เวลาฟรีสิ้นสุด",
     "freeTimeNone": "ยังไม่เริ่ม",
-    "freeTimeTitle": "เวลาฟรีที่ปลายทาง",
-    "daysLeft": "{count, plural, =0 {สิ้นสุดวันนี้} one {เหลือ # วัน} other {เหลือ # วัน}}",
     "milestones": "เหตุการณ์สำคัญ",
     "noMilestones": "ยังไม่มีเหตุการณ์สำคัญ",
     "notYet": "ยังไม่ถึง",
@@ -817,10 +815,6 @@
     "events": "เหตุการณ์จากผู้ให้บริการขนส่ง",
     "noEvents": "ยังไม่มีเหตุการณ์จากผู้ให้บริการขนส่ง",
     "position": "{vessel} ที่ {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "ค่าเก็บตู้ท่า (Demurrage)",
-      "combined": "ค่าเก็บตู้ท่าและค่าเช่าตู้เกิน (Demurrage และ Detention)"
-    },
     "kind": {
       "rolled_container": "ตู้คอนเทนเนอร์ถูกเลื่อน",
       "missed_cutoff": "พลาดเวลาตัดรอบ",

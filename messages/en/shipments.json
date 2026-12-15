@@ -793,8 +793,6 @@
     "onTime": "On time",
     "freeTime": "Free time ends",
     "freeTimeNone": "Not started",
-    "freeTimeTitle": "Free time at destination",
-    "daysLeft": "{count, plural, =0 {Ends today} one {# day left} other {# days left}}",
     "milestones": "Milestones",
     "noMilestones": "No milestones yet.",
     "notYet": "Not yet",
@@ -817,10 +815,6 @@
     "events": "Carrier events",
     "noEvents": "No events from the carrier yet.",
     "position": "{vessel} at {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demurrage",
-      "combined": "Demurrage and detention"
-    },
     "kind": {
       "rolled_container": "Rolled container",
       "missed_cutoff": "Missed cut-off",

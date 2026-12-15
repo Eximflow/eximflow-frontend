@@ -793,8 +793,6 @@
     "onTime": "A tiempo",
     "freeTime": "Fin del tiempo libre",
     "freeTimeNone": "Sin empezar",
-    "freeTimeTitle": "Tiempo libre en destino",
-    "daysLeft": "{count, plural, =0 {Termina hoy} one {Queda # día} other {Quedan # días}}",
     "milestones": "Hitos",
     "noMilestones": "Aún no hay hitos.",
     "notYet": "Todavía no",
@@ -817,10 +815,6 @@
     "events": "Eventos del transportista",
     "noEvents": "Todavía no hay eventos del transportista.",
     "position": "{vessel} en {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demora",
-      "combined": "Demora y detención"
-    },
     "kind": {
       "rolled_container": "Contenedor rolado",
       "missed_cutoff": "Cierre perdido",
