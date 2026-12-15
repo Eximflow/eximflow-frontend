@@ -354,9 +354,16 @@ export interface PoSplitPreview {
   problem: string | null;
 }
 
+/** Split only uncancelled demand, preserving the stored sales line. */
+export function purchaseLine(line: SalesOrderLine): SalesOrderLine | null {
+  const remaining = openToCancel(line);
+  if (!remaining.isPositive()) return null;
+  return dec(line.cancelled_qty ?? "0").isPositive() ? { ...line, quantity: remaining.toString() } : line;
+}
+
 /** What `POST …/purchase-orders` will create (backend `create_purchase_orders`), before confirming. */
 export function poSplitPreview(so: SalesOrder, orderedLineIds: ReadonlySet<string>, supplierIds?: readonly string[] | null): PoSplitPreview {
-  const wanted = supplierIds?.length ? new Set(supplierIds) : null;
+  const wanted = supplierIds ? new Set(supplierIds) : null;
   const groups = new Map<string, SalesOrderLine[]>();
   const skipped: PoSplitPreview["skipped"] = [];
   for (const l of so.lines) {
@@ -365,7 +372,8 @@ export function poSplitPreview(so: SalesOrder, orderedLineIds: ReadonlySet<strin
       skipped.push({ line_id: l.id, line_no: l.line_no, reason });
       continue;
     }
-    groups.set(l.supplier_id!, [...(groups.get(l.supplier_id!) ?? []), l]);
+    const active = purchaseLine(l);
+    if (active) groups.set(l.supplier_id!, [...(groups.get(l.supplier_id!) ?? []), active]);
   }
   const d = digits(so.currency);
   const out = [...groups.entries()].map(([supplier_id, lines]) => {
