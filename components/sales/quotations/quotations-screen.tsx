@@ -4,7 +4,7 @@
 import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { AiMark } from "@/components/ai";
-import { Board, type BoardColumn } from "@/components/views";
+import dynamic from "next/dynamic";
 import { ListPage, DataTable, DateText, NotStated, useListState, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { useShortcut } from "@/components/shell/shortcuts";
 import { usePaletteAction } from "@/components/shell/palette-actions";
@@ -14,11 +14,10 @@ import { useParty } from "@/lib/api/parties/hooks";
 import { isCustomer } from "@/lib/api/parties/logic";
 import { NewQuotationDialog } from "./new-quotation-dialog";
 import { loadBuyerOptions, serverQuery } from "../list-query";
-import { useStageMoves } from "../stage-moves";
-import { Amount, BuyerChip, CurrencyTotals, MarginText, SalesStatus, ValidityText, useSalesAccess, useSalesT, useSalesTx } from "../shared";
+import { Amount, BuyerChip, MarginText, SalesStatus, ValidityText, useSalesAccess, useSalesT, useSalesTx } from "../shared";
 
 const STATUSES = ["draft", "sent", "accepted", "rejected", "expired", "superseded"] as const;
-const BOARD = ["draft", "sent", "accepted", "rejected", "expired"] as const;
+const QuotationBoardView = dynamic(() => import("./quotation-board"));
 
 const refOf = (r: Pick<QuotationRow, "ref" | "revision">) => (r.revision > 1 ? `${r.ref} r${r.revision}` : r.ref);
 
@@ -30,7 +29,6 @@ export function QuotationsScreen() {
   const [creating, setCreating] = useState(params.get("new") === "1");
   const source = useParty(creating && access.canWrite && params.get("new") === "1" ? params.get("customer_id") : null);
   const customer = source.data && isCustomer(source.data) ? source.data : undefined;
-  const moves = useStageMoves();
 
   const fields = useMemo<FilterField<QuotationRow>[]>(
     () => [
@@ -81,23 +79,6 @@ export function QuotationsScreen() {
     { id: "updated", header: t("pipeline.updated"), kind: "date", value: (r) => r.updated_at, cell: (r) => <DateText value={r.updated_at} mode="relative" />, hidden: true, card: "hidden" },
   ];
 
-  const boardColumns = useMemo<BoardColumn<QuotationRow>[]>(
-    () =>
-      BOARD.map((s) => {
-        const g = board.data?.groups.find((x) => x.key === s);
-        const items = list.apply(g?.items ?? [], { search: (r) => `${r.ref} ${r.customer_name ?? ""}` });
-        return {
-          key: s,
-          label: tx(`status.${s}`),
-          items,
-          glyph: <span aria-hidden="true" className={statusTone(s) === "ok" ? "size-2 rounded-full bg-ok" : statusTone(s) === "warn" ? "size-2 rounded-full bg-warn" : statusTone(s) === "block" ? "size-2 rounded-full bg-block" : "size-2 rounded-full bg-action"} />,
-          meta: g?.totals.length ? <CurrencyTotals totals={g.totals} className="text-[11.5px]" max={2} /> : undefined,
-        };
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- nonce resets cancelled drops
-    [board.data, list, tx, moves.nonce],
-  );
-
   const loading = isBoard ? board.isLoading : rows.query.isLoading;
   return (
     <>
@@ -132,32 +113,7 @@ export function QuotationsScreen() {
       >
         {(view) =>
           view === "board" ? (
-            <Board
-              label={t("titles.quotations")}
-              columns={boardColumns}
-              getId={(r) => r.id}
-              getLabel={(r) => `${refOf(r)} · ${r.customer_name ?? ""}`}
-              href={(r) => SALES_ROUTES.quotation(r.id)}
-              move={moves.canMove ? { check: (r, f, to) => moves.check({ kind: "quotation", id: r.id, ref: refOf(r), version: r.version }, f, to), onMove: (r, f, to) => moves.onMove({ kind: "quotation", id: r.id, ref: refOf(r), version: r.version }, f, to) } : undefined}
-              lockedReason={moves.canMove ? undefined : t("common.readOnlyRole")}
-              emptyText={t("pipeline.emptyColumn")}
-              renderCard={(r) => (
-                <>
-                  <span className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="mono text-[12px] font-medium text-ink-3">{refOf(r)}</span>
-                      {r.source_approval_id && <AiMark size={13} title={t("quotation.fromPurserMark")} />}
-                    </span>
-                    {r.total_amount ? <Amount amount={r.total_amount} currency={r.currency} size="sm" /> : <span className="text-[11.5px] text-warn-ink">{t("quotation.pricingIncomplete")}</span>}
-                  </span>
-                  <span className="line-clamp-2 text-[13px] font-medium leading-tight">{r.customer_name}</span>
-                  <span className="flex items-center justify-between gap-2 text-[12px] text-ink-4">
-                    <span>{[r.incoterm, r.incoterm_place].filter(Boolean).join(" ")}</span>
-                    <ValidityText q={r} className="text-[12px]" />
-                  </span>
-                </>
-              )}
-            />
+            <QuotationBoardView data={board.data} list={list} />
           ) : (
             <DataTable
               label={t("titles.quotations")}
@@ -180,7 +136,6 @@ export function QuotationsScreen() {
         }
       </ListPage>
       {creating && access.canWrite && !source.isLoading && <NewQuotationDialog open initialBuyer={customer} onClose={() => setCreating(false)} />}
-      {moves.dialog}
     </>
   );
 }
