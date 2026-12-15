@@ -726,7 +726,8 @@
       "automation_demoted": "Automatisierungen, die auf „immer nachfragen“ zurückgesetzt wurden",
       "autonomy_digest": "Zusammenfassung dessen, was selbstständig lief",
       "enquiry_assigned": "Mir zugewiesene Anfragen",
-      "alert_assigned": "Mir zugewiesene Warnungen"
+      "alert_assigned": "Mir zugewiesene Warnungen",
+      "report_schedule_problem": "Berichtszeitpläne, die fehlgeschlagen sind oder pausiert wurden"
     },
     "weekStart": "Erster Tag der Woche",
     "weekStartWorkspace": "Standard des Arbeitsbereichs ({day})",

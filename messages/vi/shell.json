@@ -726,7 +726,8 @@
    "automation_demoted": "Tự động hóa được đặt lại thành luôn hỏi",
    "autonomy_digest": "Tóm tắt những việc đã tự chạy",
    "enquiry_assigned": "Yêu cầu báo giá được giao cho tôi",
-   "alert_assigned": "Cảnh báo được giao cho tôi"
+   "alert_assigned": "Cảnh báo được giao cho tôi",
+   "report_schedule_problem": "Lịch báo cáo bị lỗi hoặc đã tạm dừng"
   },
   "weekStart": "Ngày đầu tuần",
   "weekStartWorkspace": "Mặc định của không gian làm việc ({day})",

@@ -726,7 +726,8 @@
       "automation_demoted": "已改回始终询问的自动化",
       "autonomy_digest": "自动运行事项摘要",
       "enquiry_assigned": "分配给我的询价",
-      "alert_assigned": "分配给我的提醒"
+      "alert_assigned": "分配给我的提醒",
+      "report_schedule_problem": "失败或已暂停的报表计划"
     },
     "weekStart": "每周的第一天",
     "weekStartWorkspace": "工作区默认（{day}）",

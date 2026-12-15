@@ -726,7 +726,8 @@
       "automation_demoted": "Automations set back to always ask",
       "autonomy_digest": "Summary of what ran on its own",
       "enquiry_assigned": "Enquiries assigned to me",
-      "alert_assigned": "Alerts assigned to me"
+      "alert_assigned": "Alerts assigned to me",
+      "report_schedule_problem": "Report schedules that failed or were paused"
     },
     "weekStart": "First day of the week",
     "weekStartWorkspace": "Workspace default ({day})",

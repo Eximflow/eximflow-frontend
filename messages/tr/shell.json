@@ -726,7 +726,8 @@
       "automation_demoted": "Her zaman sor durumuna alınan otomasyonlar",
       "autonomy_digest": "Kendi kendine çalışanların özeti",
       "enquiry_assigned": "Bana atanan talepler",
-      "alert_assigned": "Bana atanan uyarılar"
+      "alert_assigned": "Bana atanan uyarılar",
+      "report_schedule_problem": "Başarısız olan veya duraklatılan rapor zamanlamaları"
     },
     "weekStart": "Haftanın ilk günü",
     "weekStartWorkspace": "Çalışma alanı varsayılanı ({day})",

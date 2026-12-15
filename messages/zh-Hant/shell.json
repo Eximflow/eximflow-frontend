@@ -726,7 +726,8 @@
       "automation_demoted": "改回一律先問的自動化功能",
       "autonomy_digest": "自動運行事項的摘要",
       "enquiry_assigned": "指派給我的查詢",
-      "alert_assigned": "指派給我的警示"
+      "alert_assigned": "指派給我的警示",
+      "report_schedule_problem": "失敗或已暫停的報表排程"
     },
     "weekStart": "每週的第一天",
     "weekStartWorkspace": "工作區預設（{day}）",
