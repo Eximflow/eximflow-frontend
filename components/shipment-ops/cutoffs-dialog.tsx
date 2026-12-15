@@ -24,11 +24,15 @@ export function CutoffsDialog({ facts, booking, dgOn, onClose }: { facts: Shipme
   const save = async () => {
     if (!changed.length) return onClose();
     setSaving(true);
+    // Each PUT advances the shipment revision. Chain only our own responses so
+    // a concurrent writer still triggers the normal conflict resolution dialog.
+    let previousEtag: string | null = null;
     let done = 0;
     try {
       for (const kind of changed) {
-        const r = await write.run((ifMatch) => setCutoff.mutateAsync({ bookingId: booking.id, kind, at: values[kind], opts: { ifMatch } }));
+        const r: { etag: string | null } | undefined = await write.run((ifMatch) => setCutoff.mutateAsync({ bookingId: booking.id, kind, at: values[kind], opts: { ifMatch } }), previousEtag);
         if (!r) return;
+        previousEtag = r.etag;
         done += 1;
       }
       toast(t("cutoffs.savedMany", { count: done }), { tone: "ok" });
