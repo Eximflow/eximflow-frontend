@@ -210,7 +210,7 @@ export function NoAccess({ permission, what }: { permission: Permission; what?: 
         </>
       }
     >
-      <p className="m-0">{t("states.noAccess.body", { role: t(`roles.${session.user.role}`) })}</p>
+      {session.user.role && (<p className="m-0">{t("states.noAccess.body", { role: t(`roles.${session.user.role}`) })}</p>)}
       <p className="m-0 mt-3 inline-flex items-center gap-1.5 rounded-[7px] bg-subtle px-2 py-1 text-[12.5px] text-ink-2 ring-1 ring-inset ring-line">
         <ShellIcon name="lock" size={12} className="text-ink-4" />
         {t("states.noAccess.needs")} <strong className="font-medium text-ink">{label(permission)}</strong>

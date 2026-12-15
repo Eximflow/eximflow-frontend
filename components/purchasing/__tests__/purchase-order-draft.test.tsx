@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { renderHook, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -19,7 +19,14 @@ import { productsApi } from "@/lib/api/products";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { NewPurchaseOrderScreen } from "../new-order";
 import { applyPurchaseOrderDraft, purchaseOrderCurrent, purchaseOrderSubject, stillSuggested, type PoDraftHeader } from "../draft-adapters";
+import { useIssueText } from "@/components/products/shared";
 import { blankPoRow } from "../po-lines";
+
+it("localizes missing product and unit on incomplete purchase lines", () => {
+  const { result } = renderHook(() => useIssueText("purchasing"), { wrapper: Providers });
+  expect(result.current({ code: "product_required" })).toBe("Choose the product.");
+  expect(result.current({ code: "unit_required" })).toBe("Choose the unit.");
+});
 
 const CARGO_READY = "10 Jan 2027";
 const SO = SALES_ORDERS[0].id;
