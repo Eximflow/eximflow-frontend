@@ -312,7 +312,12 @@ export function Combobox(props: ComboboxProps) {
           // WAI-ARIA combobox: the list opens on click, typing or ArrowDown, not on focus (dialogs focus their first field).
           if (onQueryChange && query === null) onQueryChange("");
         }}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          // Clearing an already empty input emits no change event. While the
+          // selected label loads, keep the visible search empty until blur.
+          if (loading && value && !selected && query === null) setQuery("");
+          setOpen(true);
+        }}
         onBlur={() => {
           setOpen(false);
           setQuery(null);
