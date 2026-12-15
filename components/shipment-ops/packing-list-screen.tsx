@@ -289,7 +289,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           setDirty(false);
           setDraft(draftFrom(r.data));
         }
-        return true;
+        return r;
       } catch (e) {
         if (e instanceof ApiError && e.kind === "validation") {
           const byRow: Record<string, Record<string, string>> = {};
@@ -320,14 +320,17 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       setChecksOpen(true);
       return;
     }
+    let savedEtag: string | null = null;
     if (dirty) {
       const editsBefore = edits.current;
-      if (!(await doSave())) return;
+      const saved = await doSave();
+      if (!saved) return;
+      savedEtag = saved.etag;
       // An edit typed while the save's refetch ran is not saved: finalize only what was saved, the person saves again first.
       if (edits.current !== editsBefore) return;
     }
     try {
-      const r = await write.run((ifMatch) => finalize.mutateAsync({ opts: { ifMatch } }));
+      const r = await write.run((ifMatch) => finalize.mutateAsync({ opts: { ifMatch } }), savedEtag);
       if (r) {
         toast(t("packingList.finalized", { revision: r.data.packing_list.revision }), { tone: "ok", description: t("packingList.awaitingApproval"), action: r.data.approval_id ? { label: t("packingForm.openApprovals"), onClick: () => router.push(`/approvals?id=${r.data.approval_id}`) } : undefined });
         setDraft(draftFrom(r.data.packing_list));
