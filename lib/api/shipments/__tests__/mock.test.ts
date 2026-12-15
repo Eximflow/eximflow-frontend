@@ -545,3 +545,12 @@ describe("typed operations answer from the same demo", () => {
     expect((await api.get(shipmentId(4))).status).toBe("closed");
   });
 });
+
+it("combines destination and inclusive UTC departure dates before paging", async () => {
+  const all = await api.list({}, { limit: 100 });
+  const sample = all.items.find((s) => s.etd && s.destination_country)!;
+  const day = new Date(sample.etd!).toISOString().slice(0, 10);
+  const query = { destination_country: [sample.destination_country], etd_from: day, etd_to: day };
+  const filtered = await api.list({ ...query, limit: 100 });
+  expect(filtered.items.map((s) => s.id)).toEqual(all.items.filter((s) => s.destination_country === sample.destination_country && s.etd && new Date(s.etd).toISOString().startsWith(day)).map((s) => s.id));
+});

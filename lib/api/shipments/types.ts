@@ -18,7 +18,7 @@ export type ShipmentList = Schema<"ShipmentList">;
 export type ShipmentGroup = Schema<"ShipmentGroup">;
 export type ShipmentGroupBy = Schema<"ShipmentGroupBy">;
 export type ShipmentSummary = Schema<"ShipmentSummary">;
-export type ShipmentListQuery = NonNullable<OpInit<"list_shipments">["query"]>;
+export type ShipmentListQuery = NonNullable<OpInit<"list_shipments">["query"]> & { destination_country?: string[]; etd_from?: string; etd_to?: string };
 
 export type ShipmentPhase = Schema<"ShipmentPhase">;
 export type ShipmentStage = Schema<"ShipmentStage">;
