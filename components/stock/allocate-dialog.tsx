@@ -81,7 +81,7 @@ export function AllocateDialog({ productId, lotId, onClose }: { productId?: stri
     try {
       const r = await suggestion.mutateAsync({ product_id: productId_, quantity: qty });
       if (request !== revision.current) return;
-      setPicks(r.lots.map((p) => ({ lot_id: p.lot_id, quantity: p.take })));
+      setPicks(r.lots.map((p) => ({ lot_id: p.lot_id, quantity: toPlain(p.take) })));
       setShortfall(r.shortfall);
     } catch (err) {
       if (request === revision.current) setError(allocateError(err));
