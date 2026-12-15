@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
+import { mockProductsApi } from "@/lib/api/products";
 import { mockPurchasingApi, resetPurchasingMock } from "@/lib/api/purchasing";
 import { usePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { poId } from "@/lib/api/purchasing/fixtures";
@@ -77,4 +78,19 @@ describe("PO lines: a cell edited while the post-save refetch is in flight", () 
     await waitFor(() => expect((screen.getByRole("button", { name: "Discard" }) as HTMLButtonElement).disabled).toBe(true));
     expect((screen.getByRole("button", { name: "Save lines" }) as HTMLButtonElement).disabled).toBe(true);
   });
+});
+
+it("shows a pending product label instead of its stored ID until SKU lookup finishes", async () => {
+  const po = await mockPurchasingApi.get(poId(1));
+  const productId = po.lines[0].product_id!;
+  const catalogue = await mockProductsApi.list({ limit: 200 });
+  const product = catalogue.items.find((item) => item.id === productId)!;
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  vi.spyOn(mockProductsApi, "list").mockImplementation(async () => { await pending; return catalogue; });
+  const view = renderWithProviders(<PoLines po={po} readOnly costsVisible />);
+  expect(view.container).not.toHaveTextContent(productId);
+  expect(view.container).toHaveTextContent("Loading…");
+  release();
+  await waitFor(() => expect(view.container).toHaveTextContent(product.sku));
 });

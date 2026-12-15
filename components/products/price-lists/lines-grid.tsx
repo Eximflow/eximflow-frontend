@@ -70,6 +70,7 @@ function useGridFacts(productIds: string[], withArchived: boolean, ready: boolea
   const ids = useMemo(() => [...new Set(productIds)].sort(), [productIds]);
   const units = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.units(id), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().units(id, signal), staleTime: 60_000, enabled: ready })) });
   const packings = useQueries({ queries: ids.map((id) => ({ queryKey: productKeys.packings(id, withArchived), queryFn: ({ signal }: { signal: AbortSignal }) => productsApi().packings(id, withArchived, signal), staleTime: 60_000, enabled: ready })) });
+  const loaded = ready && !catalogue.query.isPending && !units.some((q) => q.isPending) && !packings.some((q) => q.isPending);
   const unitsKey = units.map((u) => u.dataUpdatedAt).join(",");
   const packKey = packings.map((u) => u.dataUpdatedAt).join(",");
   return useMemo(() => {
@@ -84,9 +85,9 @@ function useGridFacts(productIds: string[], withArchived: boolean, ready: boolea
       const u = unitsById.get(id);
       return UnitConverter.of(u?.base_unit ?? p?.unit ?? "", (u?.conversions ?? []).map((c) => ({ unit: c.unit, factor: c.factor })), ref.facts);
     };
-    return { ready: !catalogue.query.isLoading, products, bySku, unitsById, packingList, packingById, converter, catalogue: catalogue.items };
+    return { ready: loaded, products, bySku, unitsById, packingList, packingById, converter, catalogue: catalogue.items };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [catalogue.items, catalogue.query.isLoading, ids, unitsKey, packKey, ref.facts]);
+  }, [catalogue.items, loaded, ids, unitsKey, packKey, ref.facts]);
 }
 
 export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceListDetail; readOnly: boolean; onDirtyChange?: (dirty: boolean) => void }) {
@@ -271,7 +272,13 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
         </Button>
       )}
       {draft.element}
-      <GridEditor label={t("grid.label")} columns={columns} rows={rows} onChange={setRows} newRow={blankPlRow} totals={totals} rowNoun={t("grid.line")} readOnly={readOnly} minRows={readOnly ? 0 : 3} />
+      {!facts.ready && !dirty && rows.some((r) => r.packing_id) ? (
+        <div role="status" aria-busy="true" className="skeleton h-32 rounded-card">
+          <span className="sr-only">{ui("combobox.loading")}</span>
+        </div>
+      ) : (
+        <GridEditor label={t("grid.label")} columns={columns} rows={rows} onChange={setRows} newRow={blankPlRow} totals={totals} rowNoun={t("grid.line")} readOnly={readOnly} minRows={readOnly ? 0 : 3} />
+      )}
       {stillSourced && (
         <p role="note" data-testid="price-list-from-source" className="m-0 rounded-control border border-warn-line bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">
           {ui("ai.draft.fromSourceNote")}
@@ -298,13 +305,13 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             >
               {t("grid.discard")}
             </Button>
-            <Button size="sm" variant="primary" disabled={!dirty || errorCount > 0} loading={save.isPending} onClick={() => void doSave(base.version)} aria-keyshortcuts="Meta+Enter">
+            <Button size="sm" variant="primary" disabled={!facts.ready || !dirty || errorCount > 0} loading={save.isPending} onClick={() => void doSave(base.version)} aria-keyshortcuts="Meta+Enter">
               {t("grid.save")}
             </Button>
           </div>
         </div>
       )}
-      <SaveShortcut enabled={!readOnly && dirty && errorCount === 0} onSave={() => void doSave(base.version)} />
+      <SaveShortcut enabled={facts.ready && !readOnly && dirty && errorCount === 0} onSave={() => void doSave(base.version)} />
       {conflict && (
         <Dialog
           open
