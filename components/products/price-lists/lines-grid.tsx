@@ -209,6 +209,7 @@ export function LinesGrid({ detail, readOnly, onDirtyChange }: { detail: PriceLi
             const p = o.data as ProductRead;
             return { product_id: p.id, sku: p.sku, product_name: p.name, product_archived: !!p.archived_at, unit: p.unit, packing_id: "" };
           },
+          copySelection: (source, target) => ({ sku: source.sku, product_name: source.product_name, product_archived: source.product_archived, packing_id: source.product_id === target.product_id ? target.packing_id : "" }),
           resolve: (text) => {
             const p = facts.bySku.get(text.trim().toLowerCase());
             return p ? { value: p.id, label: p.sku, data: p } : null;

@@ -91,6 +91,7 @@ export function usePoColumns(currency: string, costsVisible: boolean, cell: (r: 
             const p = o.data as ProductRead;
             return { product_id: p.id, sku: p.sku, description: row.description || p.name, unit: row.unit || p.unit };
           },
+          copySelection: (source) => ({ sku: source.sku }),
           resolve: (text) => {
             const p = bySku.get(text.trim().toLowerCase());
             return p ? { value: p.id, label: p.sku, data: p } : null;

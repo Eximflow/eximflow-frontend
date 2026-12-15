@@ -184,3 +184,47 @@ describe("GridEditor", () => {
     expect(screen.queryByText(/need attention/)).not.toBeInTheDocument();
   });
 });
+
+describe("picker fill down", () => {
+  it.each([true, false])("copies the selected identity and its resolution state across 40 rows (resolved=%s)", (resolved) => {
+    const key = resolved ? "10cc699e-0000-4000-8000-000000000001" : "UNKNOWN";
+    const initial = Array.from({ length: 40 }, (_, i) => ({
+      ...blank(), sku: i ? "bad" : key, sku__unresolved: i ? "bad" : resolved ? undefined : key,
+      desc: `Item ${i + 1}`, qty: "500", price: "1.45", unit: "MT",
+    }));
+    const onChange = vi.fn();
+    renderWithProviders(<GridEditor label="Lines" columns={cols} rows={initial} newRow={blank} onChange={onChange} />);
+    const grid = screen.getByRole("grid");
+    grid.focus();
+    for (let i = 1; i < initial.length; i++) fireEvent.keyDown(grid, { key: "ArrowDown", shiftKey: true });
+    fireEvent.keyDown(grid, { key: "d", metaKey: true });
+    const rows = onChange.mock.calls[0][0] as L[];
+    expect(rows.map((r) => r.sku)).toEqual(Array(40).fill(key));
+    expect(rows.map((r) => r.desc)).toEqual(initial.map((r) => r.desc));
+    expect(rows.map((r) => r.price)).toEqual(initial.map((r) => r.price));
+    expect(allErrors(rows, cols, M)).toHaveLength(resolved ? 0 : 40);
+  });
+});
+
+it("fills related picker labels but skips read-only target rows", () => {
+  const columns: GridColumn<L>[] = [{
+    ...cols[0],
+    readOnly: (row) => row.id === "locked",
+    picker: { ...cols[0].picker!, copySelection: (source) => ({ label: source.label }) },
+  }];
+  const rows = [
+    { ...blank(), sku: "chosen-id", label: "Chosen" },
+    { ...blank(), id: "locked", sku: "original", label: "Original" },
+    { ...blank(), sku: "other-id", label: "Other" },
+  ];
+  const onChange = vi.fn();
+  renderWithProviders(<GridEditor label="Lines" columns={columns} rows={rows} newRow={blank} onChange={onChange} />);
+  const grid = screen.getByRole("grid");
+  grid.focus();
+  fireEvent.keyDown(grid, { key: "ArrowDown", shiftKey: true });
+  fireEvent.keyDown(grid, { key: "ArrowDown", shiftKey: true });
+  fireEvent.keyDown(grid, { key: "d", ctrlKey: true });
+  const next = onChange.mock.calls[0][0] as L[];
+  expect(next[1]).toEqual(rows[1]);
+  expect(next[2]).toMatchObject({ sku: "chosen-id", label: "Chosen" });
+});

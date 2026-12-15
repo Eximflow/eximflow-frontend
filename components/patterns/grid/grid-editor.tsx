@@ -428,8 +428,20 @@ export function GridEditor<R extends GridRow>({ label, columns, rows, onChange, 
     if (sel.r1 === sel.r0) return;
     let next = rows;
     for (let c = sel.c0; c <= sel.c1; c++) {
-      const src = cellValue(columns[c], shownRows[sel.r0]);
-      for (let r = sel.r0 + 1; r <= sel.r1; r++) next = setCell(r, c, src, next);
+      const col = columns[c];
+      const source = shownRows[sel.r0];
+      if (col.type === "picker") {
+        // A picked ID is not pasted search text. Preserve unresolved input only when the source also has it.
+        const marker = `${col.key}__unresolved`;
+        next = [...next];
+        for (let r = sel.r0 + 1; r <= sel.r1; r++) {
+          if (isReadOnly(col, next[r])) continue;
+          next[r] = { ...next[r], ...col.picker?.copySelection?.(source, next[r]), [col.key]: source[col.key], [marker]: source[marker] };
+        }
+      } else {
+        const src = cellValue(col, source);
+        for (let r = sel.r0 + 1; r <= sel.r1; r++) next = setCell(r, c, src, next);
+      }
     }
     commit(next);
     toast(t("grid.filledDown", { count: sel.r1 - sel.r0 }));
