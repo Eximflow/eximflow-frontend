@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "new party customer supplier buyer forwarder broker"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "Attached file",
+    "type": "Document type",
+    "expiry": "Expiry date",
+    "add": "Add KYC document",
+    "more": "Load more files",
+    "trade_licence": "Trade licence",
+    "company_registration": "Company registration",
+    "tax_registration": "Tax registration",
+    "import_export_licence": "Import/export licence",
+    "bank_letter": "Bank letter",
+    "beneficial_ownership": "Beneficial ownership",
+    "identity_document": "Identity document",
+    "address_proof": "Proof of address",
+    "sanctions_declaration": "Sanctions declaration",
+    "credit_report": "Credit report",
+    "other": "Other"
+  },
   "files": {
     "description": "Registration certificates, licences and KYC documents for this party."
   },

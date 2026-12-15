@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "جهة جديدة عميل مورّد مشترٍ وسيط شحن مخلّص new party customer supplier buyer forwarder broker"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "ملف مرفق",
+    "type": "نوع المستند",
+    "expiry": "تاريخ انتهاء الصلاحية",
+    "add": "إضافة مستند اعرف عميلك",
+    "more": "تحميل المزيد من الملفات",
+    "trade_licence": "رخصة تجارية",
+    "company_registration": "تسجيل الشركة",
+    "tax_registration": "التسجيل الضريبي",
+    "import_export_licence": "رخصة استيراد وتصدير",
+    "bank_letter": "خطاب مصرفي",
+    "beneficial_ownership": "الملكية المستفيدة",
+    "identity_document": "وثيقة هوية",
+    "address_proof": "إثبات العنوان",
+    "sanctions_declaration": "إقرار بالعقوبات",
+    "credit_report": "تقرير ائتماني",
+    "other": "أخرى"
+  },
   "files": {
     "description": "شهادات التسجيل والتراخيص ومستندات «اعرف عميلك» لهذه الجهة."
   },

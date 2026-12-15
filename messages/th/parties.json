@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "คู่ค้า ใหม่ ลูกค้า ซัพพลายเออร์ ผู้ซื้อ ฟอร์เวิร์ดเดอร์ ตัวแทนออกของ"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "ไฟล์แนบ",
+    "type": "ประเภทเอกสาร",
+    "expiry": "วันหมดอายุ",
+    "add": "เพิ่มเอกสาร KYC",
+    "more": "โหลดไฟล์เพิ่มเติม",
+    "trade_licence": "ใบอนุญาตการค้า",
+    "company_registration": "ทะเบียนบริษัท",
+    "tax_registration": "ทะเบียนภาษี",
+    "import_export_licence": "ใบอนุญาตนำเข้าและส่งออก",
+    "bank_letter": "หนังสือจากธนาคาร",
+    "beneficial_ownership": "ผู้รับประโยชน์ที่แท้จริง",
+    "identity_document": "เอกสารระบุตัวตน",
+    "address_proof": "หลักฐานที่อยู่",
+    "sanctions_declaration": "คำประกาศเกี่ยวกับมาตรการคว่ำบาตร",
+    "credit_report": "รายงานเครดิต",
+    "other": "อื่น ๆ"
+  },
   "files": {
     "description": "ใบรับรองการจดทะเบียน ใบอนุญาต และเอกสาร KYC ของคู่ค้ารายนี้"
   },

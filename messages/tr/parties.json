@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "yeni cari müşteri tedarikçi alıcı nakliye komisyoncusu gümrük müşaviri"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "Ekli dosya",
+    "type": "Belge türü",
+    "expiry": "Son geçerlilik tarihi",
+    "add": "KYC belgesi ekle",
+    "more": "Daha fazla dosya yükle",
+    "trade_licence": "Ticaret ruhsatı",
+    "company_registration": "Şirket kaydı",
+    "tax_registration": "Vergi kaydı",
+    "import_export_licence": "İthalat/ihracat lisansı",
+    "bank_letter": "Banka mektubu",
+    "beneficial_ownership": "Nihai faydalanıcı",
+    "identity_document": "Kimlik belgesi",
+    "address_proof": "Adres kanıtı",
+    "sanctions_declaration": "Yaptırım beyanı",
+    "credit_report": "Kredi raporu",
+    "other": "Diğer"
+  },
   "files": {
     "description": "Bu cariye ait kayıt belgeleri, lisanslar ve KYC belgeleri."
   },

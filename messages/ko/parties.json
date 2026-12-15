@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "새 거래처 고객 공급업체 바이어 포워더 관세사"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "첨부 파일",
+    "type": "문서 유형",
+    "expiry": "만료일",
+    "add": "KYC 문서 추가",
+    "more": "파일 더 보기",
+    "trade_licence": "영업 허가증",
+    "company_registration": "법인 등록",
+    "tax_registration": "세금 등록",
+    "import_export_licence": "수출입 허가증",
+    "bank_letter": "은행 서신",
+    "beneficial_ownership": "실소유자",
+    "identity_document": "신분증",
+    "address_proof": "주소 증명",
+    "sanctions_declaration": "제재 신고서",
+    "credit_report": "신용 보고서",
+    "other": "기타"
+  },
   "files": {
     "description": "이 거래처의 등록 증명서, 허가증 및 KYC 서류입니다."
   },

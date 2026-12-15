@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "nouveau tiers client fournisseur acheteur transitaire commissionnaire"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "Fichier joint",
+    "type": "Type de document",
+    "expiry": "Date d’expiration",
+    "add": "Ajouter un document KYC",
+    "more": "Charger plus de fichiers",
+    "trade_licence": "Licence commerciale",
+    "company_registration": "Immatriculation de l’entreprise",
+    "tax_registration": "Enregistrement fiscal",
+    "import_export_licence": "Licence d’import-export",
+    "bank_letter": "Lettre bancaire",
+    "beneficial_ownership": "Bénéficiaires effectifs",
+    "identity_document": "Pièce d’identité",
+    "address_proof": "Justificatif de domicile",
+    "sanctions_declaration": "Déclaration de sanctions",
+    "credit_report": "Rapport de solvabilité",
+    "other": "Autre"
+  },
   "files": {
     "description": "Certificats d’immatriculation, licences et documents KYC de ce tiers."
   },

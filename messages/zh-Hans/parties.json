@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "新建 往来单位 客户 供应商 买家 货代 报关行"
   },
+  "kyc": {
+    "heading": "KYC",
+    "file": "附件",
+    "type": "文件类型",
+    "expiry": "到期日",
+    "add": "添加KYC文件",
+    "more": "加载更多文件",
+    "trade_licence": "营业执照",
+    "company_registration": "公司注册",
+    "tax_registration": "税务登记",
+    "import_export_licence": "进出口许可证",
+    "bank_letter": "银行函件",
+    "beneficial_ownership": "受益所有权",
+    "identity_document": "身份证件",
+    "address_proof": "地址证明",
+    "sanctions_declaration": "制裁声明",
+    "credit_report": "信用报告",
+    "other": "其他"
+  },
   "files": {
     "description": "此往来单位的登记证书、许可证和 KYC 文件。"
   },
