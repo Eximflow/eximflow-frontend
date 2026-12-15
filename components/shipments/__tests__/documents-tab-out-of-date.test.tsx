@@ -30,8 +30,8 @@ afterEach(() => {
   resetDocumentsMock();
 });
 
-function show() {
-  const ctx: ShipmentRecordCtx = { routeKey: detail.ref, id: SHIP, detail, summary: undefined, canWrite: true, canFinance: true, readOnly: false, railVisible: false, href: (tab) => `/shipments/${detail.ref}/${tab}`, open: vi.fn() };
+function show(canWrite = true) {
+  const ctx: ShipmentRecordCtx = { routeKey: detail.ref, id: SHIP, detail, summary: undefined, canWrite, canFinance: true, readOnly: false, railVisible: false, href: (tab) => `/shipments/${detail.ref}/${tab}`, open: vi.fn() };
   return renderWithProviders(
     <ShipmentRecordContext.Provider value={ctx}>
       <DocumentsTab />
@@ -55,4 +55,10 @@ describe("shipment documents tab out-of-date badge (#229)", () => {
     expect(within(rowOf(flagged)).getByTestId("out-of-date-badge")).toBeTruthy();
     expect(within(rowOf(fresh)).queryByTestId("out-of-date-badge")).toBeNull();
   });
+});
+
+it("links to the consistency matrix without needing to run or record a check", () => {
+  show(false);
+  expect(screen.getByRole("link", { name: "Open check" })).toHaveAttribute("href", `/shipments/${detail.ref}/consistency`);
+  expect(screen.queryByRole("button", { name: "Run document check" })).toBeNull();
 });
