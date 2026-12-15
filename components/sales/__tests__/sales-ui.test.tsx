@@ -134,6 +134,26 @@ describe("SO-08 credit panel", () => {
     expect(screen.getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
   });
 
+  it("shows the converted 2500 USD hold at 84 INR with 0.01 excess", async () => {
+    const excess = "0.01";
+    const credit_hold = { status: "pending", reason: "over_limit", amounts_visible: true, currency: "INR", order_amount: "210000", exposure_amount: "210000", limit_amount: "209999.99", over_by: excess };
+    renderWithProviders(<CreditPanel partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "held", total_amount: "2500", currency: "USD", credit_hold }} />);
+    const snapshot = await screen.findByTestId("credit-hold-amounts");
+    const amount = (value: string) => formatMoneyParts({ amount: value, currency: "INR" }).amount;
+    expect(snapshot.textContent).toContain(amount("210000"));
+    expect(snapshot.textContent).toContain(amount(credit_hold.limit_amount));
+    expect(snapshot.querySelector("dd:last-of-type")?.textContent).toContain(amount(excess));
+    expect(snapshot.textContent).not.toContain(amount("420000"));
+  });
+
+  it.each([[false, "pending"], [true, "approved"], [true, "rejected"]] as const)("never shows hidden or inactive hold values (%s, %s)", async (amounts_visible, status) => {
+    const credit_hold = { status, amounts_visible, reason: "over_limit", currency: "INR", exposure_amount: "87654321" };
+    renderWithProviders(<CreditPanel partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "held", total_amount: "2500", currency: "USD", credit_hold }} />);
+    await screen.findByTestId("credit-panel");
+    expect(screen.queryByTestId("credit-hold-amounts")).toBeNull();
+    expect(document.body.textContent).not.toContain(formatMoneyParts({ amount: "87654321", currency: "INR" }).amount);
+  });
+
   it("shows a missing-rate hold without claiming the credit limit was exceeded", async () => {
     const order = { id: "", total_amount: "29800", currency: "USD", credit_hold: { status: "pending", reason: "fx_rate_missing" } };
     renderWithProviders(<CreditPanel held partyId="c0000000-0000-4000-8000-000000000004" order={order} />);

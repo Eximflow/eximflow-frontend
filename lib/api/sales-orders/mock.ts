@@ -194,7 +194,7 @@ function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
     decided_at: null,
     decided_by: null,
     decision_note: null,
-    exposure_amount: exposure.toFixed(digitsOf(x.base_currency)),
+    exposure_amount: after.toFixed(digitsOf(x.base_currency)),
     id: `hold-${so.id}`,
     limit_amount: limit,
     limit_id: x.binding_limit_id,

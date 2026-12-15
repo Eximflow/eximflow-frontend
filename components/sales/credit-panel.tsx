@@ -10,7 +10,7 @@ import { creditCheck, useCreditExposure } from "@/lib/api/sales-orders";
 import { Amount, useSalesT } from "./shared";
 
 /** `held`: confirming just came back as a credit hold or refusal, so say why and show the buyer's live exposure. */
-export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; total_amount: string | null; currency: string; credit_hold?: { reason: string } | null }; held?: boolean; className?: string }) {
+export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; status?: string; total_amount: string | null; currency: string; credit_hold?: { reason: string; status?: string; amounts_visible?: boolean; currency?: string; order_amount?: string | null; exposure_amount?: string | null; limit_amount?: string | null; over_by?: string | null } | null }; held?: boolean; className?: string }) {
   const t = useSalesT();
   const exposure = useCreditExposure(partyId);
   if (exposure.isLoading) return <Skeleton className={cn("h-24 w-full", className)} />;
@@ -18,10 +18,13 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
   const x = exposure.data;
   const c = creditCheck(x, order);
   const sameCurrency = order.currency === x.base_currency;
+  const hold = order.status !== "confirmed" && order.credit_hold?.status === "pending" ? order.credit_hold : null;
+  // This snapshot includes the order already. Never add the live exposure to it.
+  const snapshot = hold?.reason === "over_limit" && hold.amounts_visible && hold.currency ? hold : null;
   const pct = c.utilisation === null ? null : Math.min(100, Math.round(c.utilisation * 100));
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      {held && (
+      {(held || hold) && (
         <Callout tone="block" title={t("credit.heldTitle")}>
           {order.credit_hold?.reason === "fx_rate_missing" ? t("credit.heldFx") : t("credit.heldBody")}
         </Callout>
@@ -55,19 +58,31 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
             <Amount amount={order.total_amount} currency={order.currency} size="sm" />
           </dd>
         </div>
-        <div>
+        {!snapshot && <div>
           <dt className="text-ink-4">{t("credit.after")}</dt>
           <dd className={cn("m-0", c.overLimit && "font-medium text-block-ink")}>
             <Amount amount={c.after.amount} currency={c.after.currency} size="sm" />
           </dd>
-        </div>
+        </div>}
       </dl>
+      {snapshot && (
+        <dl aria-label={t("credit.heldTitle")} data-testid="credit-hold-amounts" className="m-0 grid grid-cols-2 gap-2 border-t border-line pt-2 text-[12.5px]">
+          <dt>{t("credit.thisOrder")}</dt>
+          <dd className="m-0"><Amount amount={snapshot.order_amount} currency={snapshot.currency} size="sm" /></dd>
+          <dt>{t("credit.after")}</dt>
+          <dd className="m-0"><Amount amount={snapshot.exposure_amount} currency={snapshot.currency} size="sm" /></dd>
+          <dt>{t("credit.limit")}</dt>
+          <dd className="m-0"><Amount amount={snapshot.limit_amount} currency={snapshot.currency} size="sm" /></dd>
+          <dt>{t("credit.overLimit")}</dt>
+          <dd className="m-0"><Amount amount={snapshot.over_by} currency={snapshot.currency} size="sm" /></dd>
+        </dl>
+      )}
       {c.limit && c.limit.currency !== x.base_currency && (
         <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: formatMoney(c.limit) })}</p>
       )}
       {!!x.unconverted?.length && <p className="m-0 text-[12.5px] text-warn-ink">{t("credit.unconverted", { amounts: x.unconverted.map((u) => formatMoney({ amount: u.amount, currency: u.currency })).join(", ") })}</p>}
-      {!sameCurrency && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
-      {c.overLimit && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
+      {!sameCurrency && !snapshot && <p className="m-0 text-[12px] text-ink-4">{t("credit.otherCurrency", { currency: x.base_currency })}</p>}
+      {c.overLimit && !snapshot && <p className="m-0 text-[12px] text-ink-3">{t("credit.decide")}</p>}
     </section>
     </div>
   );
