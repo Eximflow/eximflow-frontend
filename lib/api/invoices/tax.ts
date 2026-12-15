@@ -118,7 +118,7 @@ const MOCK_IRN = /^[0-9a-f]{64}$/i;
 const MOCK_OPTIONS: TaxTreatmentOption[] = [
   {
     code: "export_lut",
-    name: "Export under LUT",
+    name: "Export under LUT, without payment of IGST",
     effect: "zero_rated",
     legal_basis: "Section 16(3)(a), IGST Act",
     legend: "SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING WITHOUT PAYMENT OF IGST",
