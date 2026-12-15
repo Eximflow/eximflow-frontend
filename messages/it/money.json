@@ -590,7 +590,7 @@
       "other": "Altro"
     },
     "reasons": {
-      "money_track_open": "Incasso non ancora completo",
+      "money_track_open": "Pagamento o conferma dell’incasso in sospeso",
       "invoice_unpaid": "Fatture ancora non pagate",
       "incentive_not_credited": "Incentivi richiesti, non ancora accreditati",
       "actual_missing": "Costi non ancora fatturati",
