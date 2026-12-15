@@ -196,6 +196,7 @@
       "lc_expiry": "信用状の有効期限",
       "payment_due": "支払期日",
       "realisation_due": "輸出代金回収期限",
+      "bank_maturity": "銀行手形の満期",
       "guarantee_expiry": "銀行保証の有効期限",
       "licence_expiry": "許可の有効期限",
       "certificate_expiry": "証明書の有効期限",

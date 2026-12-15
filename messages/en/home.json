@@ -196,6 +196,7 @@
       "lc_expiry": "LC expiry",
       "payment_due": "Payments due",
       "realisation_due": "Realisation due",
+      "bank_maturity": "Bank submission maturity",
       "guarantee_expiry": "Bank guarantee expiry",
       "licence_expiry": "Licence expiry",
       "certificate_expiry": "Certificate expiry",
