@@ -401,6 +401,34 @@ describe("fix round: partial saves, 412, blocked and locked edits", () => {
     expect(calls("PUT", /allocations$/)).toHaveLength(0);
   });
 
+  it("rejects INR 500.01 on a 500 draft and clears the warning for 333.33 + 166.67 before resubmitting", async () => {
+    const draft = bill({
+      currency: "INR", subtotal_amount: "500.0000", tax_amount: "0.0000", total_amount: "500.0000",
+      outstanding_amount: "500.0000", allocated_amount: "0.0000", unallocated_amount: "500.0000",
+      lines: [line("l1", 1, { line_amount: "500.0000", unit_price: "500.0000" })],
+    });
+    serve([draft]);
+    const { user, dialog, onSaved } = await edit(draft);
+    const row = within(screen.getByTestId("bill-line"));
+    const add = async (i: number, label: string, value: string) => {
+      await user.click(row.getByRole("button", { name: "Add shipment" }));
+      await user.click(row.getAllByRole("combobox", { name: /Shipment/ })[i]);
+      await user.click(await screen.findByRole("option", { name: new RegExp(label) }));
+      await setAmount(user, 0, i + 1, value);
+    };
+    const warning = "These allocations add up to more than the line's amount.";
+    await add(0, "EXP-0418", "500.01");
+    await user.click(within(dialog).getByRole("button", { name: "Save bill" }));
+    expect(await row.findByText(warning)).toBeTruthy();
+    await setAmount(user, 0, 1, "333.33");
+    await add(1, "EXP-0419", "166.67");
+    await user.tab();
+    expect(row.getByText("500.00 INR of 500.00 INR allocated")).toBeTruthy();
+    expect(row.queryByText(warning)).toBeNull();
+    expect(requests.filter((r) => r.method !== "GET")).toHaveLength(0);
+    expect(onSaved).not.toHaveBeenCalled();
+  });
+
   it("a blank line is not sent, and the backend's line number still lands on the right draft line", async () => {
     serve([bill()], (r) => (r.method === "POST" && r.path === "/vendor-bills" ? json({ title: "Unprocessable", status: 422, detail: "Line 2: nope", details: { code: "allocation_duplicate", line: 2 } }, 422) : undefined));
     const user = userEvent.setup();
