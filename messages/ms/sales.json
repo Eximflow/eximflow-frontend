@@ -290,6 +290,8 @@
     "used": "{pct}% daripada had digunakan",
     "unconverted": "{amounts} tidak dikira: tiada kadar pertukaran.",
     "heldFx": "Kadar pertukaran tidak tersedia untuk semakan kredit. Pesanan belum disahkan.",
+    "approveOrder": "Luluskan kredit dan sahkan pesanan",
+    "rejectRequest": "Tolak permohonan kredit",
     "heldTitle": "Ditahan untuk kelulusan kredit",
     "heldBody": "Pesanan ini melebihi had kredit pembeli, jadi ia tidak disahkan. Angka di bawah ialah pendedahan langsung pembeli; kelulusan kredit akan mengesahkannya."
   },

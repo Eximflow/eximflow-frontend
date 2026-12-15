@@ -290,6 +290,8 @@
     "used": "Đã dùng {pct}% hạn mức",
     "unconverted": "Không tính {amounts}: chưa có tỷ giá.",
     "heldFx": "Thiếu tỷ giá để kiểm tra tín dụng. Đơn hàng chưa được xác nhận.",
+    "approveOrder": "Duyệt tín dụng và xác nhận đơn hàng",
+    "rejectRequest": "Từ chối yêu cầu tín dụng",
     "heldTitle": "Đang giữ chờ phê duyệt tín dụng",
     "heldBody": "Đơn hàng này vượt hạn mức tín dụng của người mua nên chưa được xác nhận. Các số liệu dưới đây là dư nợ thực tế của người mua; cần phê duyệt tín dụng để xác nhận."
   },

@@ -42,6 +42,7 @@ import { ExportControlPanel } from "./export-control-panel";
 import { AgentField } from "./agent-field"; // #143
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
 import { ShippedBar } from "./orders-screen";
+import { CreditDecision } from "./credit-decision";
 import { CreditPanel } from "../credit-panel";
 import { ReasonDialog } from "../reason-dialog";
 import { Amount, ChainStrip, Qty, SalesStatus, Section, qty, salesDependentHref, useSalesAccess, useSalesT, useSalesTx, ScrollX } from "../shared";
@@ -266,6 +267,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                         <OrderLinesTable so={so} costs={access.canSeeCosts} />
                       </Section>
                       {(so.status === "draft" || so.status === "pi_issued") && <CreditPanel partyId={so.customer_id} order={so} />}
+                      {creditHeld(so) && access.canDecide && <CreditDecision key={`${so.credit_hold?.id}-${so.version}`} order={so} />}
                     </div>
                   ),
                 },
