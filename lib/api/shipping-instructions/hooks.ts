@@ -90,8 +90,17 @@ export function useSiDelivery(shipmentId: string, messageId: string | null) {
     enabled: !!messageId,
     queryFn: async ({ signal }) => {
       const { messagesApi } = await import("@/lib/api/messages");
-      const log = await messagesApi.communicationLog({ subject_type: "shipment", subject_id: shipmentId, limit: 50 }, signal);
-      return log.items.find((item) => item.id === messageId && item.direction === "outbound") ?? null;
+      const seen = new Set<string>();
+      let cursor: string | undefined;
+      while (!signal.aborted) {
+        const log = await messagesApi.communicationLog({ subject_type: "shipment", subject_id: shipmentId, limit: 50, cursor }, signal);
+        const sent = log.items.find((item) => item.id === messageId && item.direction === "outbound");
+        if (sent) return sent;
+        if (!log.next_cursor || seen.has(log.next_cursor)) break;
+        cursor = log.next_cursor;
+        seen.add(cursor);
+      }
+      return null;
     },
     refetchInterval: ({ state }) => {
       const status = state.data?.status;
