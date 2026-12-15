@@ -237,3 +237,16 @@ describe("INS-01 declarations", () => {
     await screen.findByText("Over the annual limit");
   });
 });
+
+it("requires open cover and explains the missing estimate before accepting a declaration", async () => {
+  render(
+    <Providers>
+      <DeclarationForm open onClose={() => {}} declaration={null} policies={[]} />
+    </Providers>,
+  );
+  await screen.findByText("Estimate");
+  expect(screen.queryByText(/Enter the invoice value to see/i)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+  expect(await screen.findByText("3 fields need attention")).toBeTruthy();
+  expect(screen.getAllByText("Declarations are made under an open marine cover.")).toHaveLength(2);
+});
