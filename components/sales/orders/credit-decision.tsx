@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import { getApiMode } from "@/lib/api/core/config";
-import { useMe } from "@/lib/api/me";
+import { useMe } from "@/lib/api/me/use-me";
 import type { SalesOrder } from "@/lib/api/sales";
-import { useDecideCredit } from "@/lib/api/sales-orders";
+import { useDecideCredit } from "@/lib/api/sales-orders/hooks";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Dialog, DialogBody } from "@/components/ui";
 import { useSalesT } from "../shared";

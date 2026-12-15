@@ -3,13 +3,13 @@ import { cleanup, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
-import { salesOrderKeys } from "@/lib/api/sales-orders";
+import { salesOrderKeys } from "@/lib/api/sales-orders/hooks";
 import type { SalesOrder } from "@/lib/api/sales";
 import { CreditDecision } from "../orders/credit-decision";
 
 const fake = vi.hoisted(() => ({ role: "owner", op: vi.fn() }));
 vi.mock("@/lib/api/core/config", async (load) => ({ ...(await load<typeof import("@/lib/api/core/config")>()), getApiMode: () => "http" }));
-vi.mock("@/lib/api/me", async (load) => ({ ...(await load<typeof import("@/lib/api/me")>()), useMe: () => ({ data: { role: fake.role } }) }));
+vi.mock("@/lib/api/me/use-me", async (load) => ({ ...(await load<typeof import("@/lib/api/me/use-me")>()), useMe: () => ({ data: { role: fake.role } }) }));
 vi.mock("@/lib/api/core/ops", async (load) => ({ ...(await load<typeof import("@/lib/api/core/ops")>()), callOp: fake.op }));
 const order = { id: "held", ref: "SO-QA", version: 4, status: "draft", credit_hold: { status: "pending", reason: "over_limit" } } as SalesOrder;
 afterEach(() => { cleanup(); fake.op.mockReset(); fake.role = "owner"; });
