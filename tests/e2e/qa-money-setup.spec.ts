@@ -44,8 +44,8 @@ async function open(page: Page, url: string) {
 }
 
 /** Controls whose box (or invisible ::after hit area) is under 44 px tall or 24 px wide. */
-function smallTargets(page: Page) {
-  return page.evaluate(() => {
+function smallTargets(page: Page, minimum = 43) {
+  return page.evaluate((minimum) => {
     const out: string[] = [];
     const sel = "button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab], [role=checkbox], [role=switch], [role=radio], [role=combobox]";
     for (const el of document.querySelectorAll<HTMLElement>(sel)) {
@@ -55,18 +55,28 @@ function smallTargets(page: Page) {
       // inline links in running text are exempt (WCAG 2.5.8)
       if (el.tagName === "A" && getComputedStyle(el).display === "inline" && el.closest("p,li")) continue;
       // inputs drawn inside a 44 px control box
-      if (el.tagName === "INPUT" && (el.parentElement?.getBoundingClientRect().height ?? 0) >= 43) continue;
+      if (el.tagName === "INPUT" && (el.parentElement?.getBoundingClientRect().height ?? 0) >= minimum) continue;
       const lab = el.closest("label")?.getBoundingClientRect();
-      if (lab && lab.height >= 43 && lab.width >= 43) continue;
+      if (lab && lab.height >= minimum && lab.width >= minimum) continue;
       const after = getComputedStyle(el, "::after");
       const hit = after.content !== "none" && after.position === "absolute";
       const h = Math.max(r.height, hit ? parseFloat(after.height) || 0 : 0);
       const w = Math.max(r.width, hit ? parseFloat(after.width) || 0 : 0);
-      if (h < 43 || w < 24) out.push(`${el.tagName.toLowerCase()} «${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}» ${Math.round(w)}×${Math.round(h)}`);
+      if (h < minimum || w < 24) out.push(`${el.tagName.toLowerCase()} «${(el.textContent || el.getAttribute("aria-label") || "").trim().slice(0, 30)}» ${Math.round(w)}×${Math.round(h)}`);
     }
     return out;
-  });
+  }, minimum);
 }
+
+test("registration controls allow only subpixel noise at the touch boundary", async ({ page }) => {
+  test.skip(!touchProject());
+  await open(page, "/settings/registrations");
+  await expect(page.getByRole("heading", { name: /Registrations/i }).first()).toBeVisible();
+  const minimum = 44 - 1 / 64;
+  expect(await smallTargets(page, minimum)).toEqual([]);
+  await page.setContent('<button style="height:43.99px">Rounded</button><button style="height:43px">Small</button>');
+  expect(await smallTargets(page, minimum)).toEqual([expect.stringContaining("Small")]);
+});
 
 for (const url of ROUTES) {
   test(`fits and offers touch targets: ${url}`, async ({ page }) => {

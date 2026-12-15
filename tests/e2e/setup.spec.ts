@@ -125,6 +125,27 @@ test.describe("company and registrations (SET-02, SET-03)", () => {
 });
 
 test.describe("bank accounts (SET-04)", () => {
+  test("selects country and currency before adding a masked account", async ({ page }) => {
+    await as(page, "demo_owner");
+    await page.goto("/settings/bank-accounts");
+    await page.getByRole("button", { name: "Add bank account" }).filter({ visible: true }).first().click();
+    const d = page.getByRole("dialog", { name: "Add bank account" });
+    const label = "Test USD account";
+    await d.getByRole("textbox", { name: "Account name" }).fill(label);
+    await d.getByRole("combobox", { name: "Bank's country" }).fill("United States");
+    await page.getByRole("option", { name: /United States/ }).first().click();
+    await d.getByRole("combobox", { name: "Currency" }).fill("USD");
+    await page.getByRole("option", { name: /USD/ }).first().click();
+    await d.getByRole("textbox", { name: "Bank", exact: true }).fill("Synthetic Bank");
+    await d.getByRole("textbox", { name: "Account holder" }).fill("Test Exports");
+    await d.getByRole("textbox", { name: "Account number" }).fill("123456789012");
+    await d.getByRole("button", { name: "Add account" }).click();
+    const card = page.getByRole("article").filter({ has: page.getByRole("heading", { name: label }) });
+    await expect(card).toContainText("USD");
+    await expect(card).toContainText(/•+\s*9012/);
+    await expect(card).not.toContainText("123456789012");
+  });
+
   test("switches the default and validates an IBAN", async ({ page }) => {
     test.skip(isPhone(page));
     await page.goto("/settings/bank-accounts");
