@@ -119,3 +119,42 @@ describe("QC-01 a refused save keeps what was typed", () => {
     expect(screen.getByRole("alert")).toBeTruthy();
   });
 });
+
+it("locks QC results and remarks through the post-save refresh, then accepts a new edit without submitting it", async () => {
+  const made = await mockStockApi.createInspection({ product_id: (await mockStockApi.lot(lotId(1))).product_id, inspection_type: "incoming", lot_id: lotId(1), results_source: "internal_lab", results: [] });
+  const user = userEvent.setup();
+  const save = vi.spyOn(mockStockApi, "updateInspection");
+  renderWithProviders(<InspectionDetailDialog id={made.id} onClose={vi.fn()} />);
+  const result = await screen.findByLabelText("Result for Water");
+  const remarks = screen.getByLabelText("Remarks for Water");
+  await user.type(result, "91");
+  await user.type(remarks, "Sample 91");
+  const get = mockStockApi.inspection.bind(mockStockApi);
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => { release = resolve; });
+  const refresh = vi.spyOn(mockStockApi, "inspection").mockImplementationOnce(async (...args) => {
+    await pending;
+    return get(...args);
+  });
+  await user.click(screen.getByRole("button", { name: "Save results" }));
+  try {
+    await waitFor(() => expect(refresh).toHaveBeenCalledOnce());
+    expect(await screen.findByText("Out of specification")).toBeVisible();
+    expect(result).toBeDisabled();
+    expect(remarks).toBeDisabled();
+  } finally {
+    release();
+  }
+  await waitFor(() => expect(result).toBeEnabled());
+  expect(remarks).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Save results" })).toBeDisabled();
+  await user.clear(result);
+  await user.type(result, "90");
+  await user.clear(remarks);
+  await user.type(remarks, "Sample 90");
+  expect(result).toHaveValue("90");
+  expect(remarks).toHaveValue("Sample 90");
+  expect(screen.getByRole("button", { name: "Save results" })).toBeEnabled();
+  expect(save).toHaveBeenCalledOnce();
+  expect(save.mock.calls[0][2]).toBe(made.version);
+});
