@@ -145,12 +145,12 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
                 </span>
               </span>
               {draft && canWrite ? (
-                <TextInput label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={row(r.spec_parameter_id).result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), result: v } }))} />
+                <TextInput disabled={update.isPending} label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={row(r.spec_parameter_id).result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), result: v } }))} />
               ) : (
                 <span className="mono tabular text-[13.5px] text-ink">{r.result ? `${r.result}${r.result_unit ? ` ${r.result_unit}` : ""}` : "—"}</span>
               )}
               {draft && canWrite ? (
-                <TextInput label={t("inspect.remarksFor", { name: r.parameter })} labelHidden value={row(r.spec_parameter_id).remarks} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), remarks: v } }))} />
+                <TextInput disabled={update.isPending} label={t("inspect.remarksFor", { name: r.parameter })} labelHidden value={row(r.spec_parameter_id).remarks} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), remarks: v } }))} />
               ) : (
                 <span className="text-[12.5px] text-ink-3">{r.remarks ?? ""}</span>
               )}
