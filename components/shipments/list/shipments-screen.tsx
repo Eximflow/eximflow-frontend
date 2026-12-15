@@ -20,10 +20,12 @@ import { PHASES, RISK_ORDER, TRACK_PATHS, toCard } from "@/lib/api/shipments/log
 import { useShipLabels, useShipT } from "../i18n";
 import { TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
-import { NewShipmentDialog } from "../new-shipment-dialog";
+import dynamic from "next/dynamic";
 import { GROUP_IDS, useShipmentGroups } from "./groups";
 import { BoardView, CalendarView, MapView, ShipmentCard, TimelineView } from "./views";
 import { ShipmentPreviewRail, useActiveRowStore } from "./preview-rail";
+
+const NewShipmentDialog = dynamic(() => import("../new-shipment-dialog").then((m) => m.NewShipmentDialog));
 
 const CATEGORIES = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", "ceramics", "electronics", "other"] as const;
 const VIEWS = ["list", "board", "timeline", "calendar", "map"] as const;
@@ -262,7 +264,7 @@ export function ShipmentsScreen() {
           )
         }
       </ListPage>
-      <NewShipmentDialog open={newOpen} onClose={closeNew} />
+      {newOpen && <NewShipmentDialog open onClose={closeNew} />}
       <BulkEditDialog
         open={!!bulk}
         onClose={() => setBulk(null)}
