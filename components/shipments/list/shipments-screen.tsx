@@ -6,6 +6,10 @@
 // Group by phase, any one track, risk or buyer; the board lets you drag only when grouped by a track.
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
+import { useCountryOptions } from "@/components/ui/pickers";
+import { useUiT } from "@/components/ui/i18n";
+import { addDays, addMonths, monthStart, dayKey } from "@/lib/dates";
+import { useNow } from "@/lib/use-now";
 import { Flag, MoneyText } from "@/components/ui";
 import { AiMark } from "@/components/ai";
 import { BulkEditDialog, DataTable, ListPage, matchAll, useListState, useMediaQuery, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
@@ -80,6 +84,9 @@ export function ShipmentsScreen() {
   const byCustomer = useShipmentBoard({ group_by: "customer" });
   const customers = useMemo(() => (byCustomer.data?.groups ?? []).filter((g) => g.key).map((g) => ({ value: g.key!, label: g.label, hint: String(g.count) })), [byCustomer.data]);
 
+  const { options: countries } = useCountryOptions();
+  const ui = useUiT();
+  const month = monthStart(dayKey(useNow(60_000)));
   const fields = useMemo<FilterField<ShipmentRow>[]>(
     () => [
       { id: "status", label: t("trip.status"), type: "enum", options: (["open", "on_hold", "closed", "cancelled"] as const).map((value) => ({ value, label: t(`tracks.state.shipment.${value}`) })), value: (r) => r.status, toQuery: () => ({}) },
@@ -94,21 +101,24 @@ export function ShipmentsScreen() {
       })),
       { id: "risk", label: t("list.filter.risk"), type: "enum", options: RISK_ORDER.map((r) => ({ value: r, label: L.risk(r), tone: r === "blocking" ? "block" : r === "watch" ? "warn" : "ok" })), value: (r) => r.risk_level },
       { id: "customer", label: t("list.filter.customer"), type: "enum", options: customers, value: (r) => r.customer_id, operators: ["in"], toQuery: (c) => ({ customer: c.values[0] }) },
+      { id: "destination_country", label: t("create.destinationCountry"), type: "enum", options: countries, operators: ["in"], value: (r) => r.destination_country, toQuery: (c) => ({ destination_country: c.values }) },
+      { id: "etd", label: t("list.col.etd"), type: "date", operators: ["between"], value: (r) => r.etd },
       { id: "cargo", label: t("list.filter.cargo"), type: "enum", options: CATEGORIES.map((c) => ({ value: c, label: t(`list.cargo.${c}`) })), operators: ["in"], toQuery: (c) => ({ cargo: c.values[0] }) },
       { id: "trade_direction", label: t("list.filter.direction"), type: "enum", options: [{ value: "export", label: t("direction.export") }, { value: "import", label: t("direction.import") }], operators: ["in"], value: (r) => r.trade_direction, toQuery: (c) => (c.values.length === 1 ? { trade_direction: c.values[0] } : {}) },
       { id: "owner", label: t("list.filter.owner"), type: "user", options: people.people.map((p) => ({ value: p.id, label: p.name })), value: (r) => r.owner_user_id, toQuery: () => ({}) },
     ],
-    [t, L, customers, people.people],
+    [t, L, customers, people.people, countries],
   );
 
   const quick = useMemo<QuickFilter[]>(
     () => [
+      { id: "etd_month", label: `${t("list.col.etd")} · ${ui("date.thisMonth")}`, clauses: [{ field: "etd", op: "between", values: [month, addDays(addMonths(month, 1), -1)] }] },
       { id: "attention", label: t("list.quick.attention"), clauses: [{ field: "risk", op: "in", values: ["blocking", "watch"] }] },
       { id: "at_sea", label: t("list.quick.atSea"), clauses: [{ field: "phase", op: "in", values: ["in_transit"] }] },
       { id: "imports", label: t("list.quick.imports"), clauses: [{ field: "trade_direction", op: "in", values: ["import"] }] },
       { id: "mine", label: t("list.quick.mine"), clauses: [{ field: "owner", op: "in", values: ["me"] }] },
     ],
-    [t],
+    [t, ui, month],
   );
 
   const list = useListState<ShipmentRow>({ page: "shipments", fields, quickFilters: quick, defaults: { view: "list", group: null }, sortToQuery: () => ({}) });
@@ -215,7 +225,7 @@ export function ShipmentsScreen() {
         primaryAction={canWrite ? { label: t("list.new"), onClick: () => setCreating(true), shortcut: "N" } : null}
         importAction={canWrite ? { href: "/import?kind=shipments" } : null}
         exportResource="shipments"
-        exportColumns={columns.filter((c) => c.id !== "tracks").map((c) => ({ key: c.id, label: c.header }))}
+        exportColumns={columns.filter((c) => c.id !== "tracks" && (canSeeValue || c.id !== "value")).map((c) => ({ key: c.id, label: c.header }))}
         archivable={false}
         groupOptions={GROUP_IDS.map((id) => ({ id, label: groups.find((g) => g.id === id)!.label }))}
         sortOptions={[

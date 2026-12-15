@@ -286,6 +286,12 @@ export function filterRecords(q: ShipmentListQuery): ShipmentRecord[] {
       if (!inSet(q.phase, s.phase)) return false;
       if (!inSet(q.ops, s.tracks.ops.state) || !inSet(q.documents, s.tracks.documents.state) || !inSet(q.money, s.tracks.money.state) || !inSet(q.regulatory, s.tracks.regulatory.state)) return false;
       if (!inSet(q.risk, s.risk_level)) return false;
+      if (!inSet(q.destination_country, s.destination_country)) return false;
+      if (q.etd_from || q.etd_to) {
+        if (!s.etd) return false;
+        const day = new Date(s.etd).toISOString().slice(0, 10);
+        if ((q.etd_from && day < q.etd_from) || (q.etd_to && day > q.etd_to)) return false;
+      }
       if (q.customer && s.customer_id !== q.customer) return false;
       if (q.cargo && r.flags.cargo_category !== q.cargo) return false;
       if (q.trade_direction && s.trade_direction !== q.trade_direction) return false;
