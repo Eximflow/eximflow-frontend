@@ -4,10 +4,10 @@ import { useState } from "react";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, Skeleton } from "@/components/ui";
 import { getApiMode } from "@/lib/api/core/config";
-import { useOp, useOpMutation } from "@/lib/api/core/hooks";
+import { useInfiniteOp, useOp, useOpMutation } from "@/lib/api/core/hooks";
 import { hasMockOp } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
-import { useFiles, type FileItem } from "@/lib/api/files";
+import type { FileItem } from "@/lib/api/files";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Section, usePartiesT } from "./shared";
 
@@ -20,7 +20,7 @@ export function PartyKyc({ id, readOnly }: { id: string; readOnly: boolean }) {
   const path = { party_id: id };
   const enabled = getApiMode() !== "mock" || hasMockOp("list_party_kyc_documents");
   const list = useOp("list_party_kyc_documents", { path }, { enabled });
-  const files = useFiles({ type: "party", id }, enabled && !readOnly);
+  const files = useInfiniteOp("list_files", { query: { subject_type: "party", subject_id: id } }, { enabled: enabled && !readOnly, limit: 50 });
   const create = useOpMutation("create_party_kyc_document");
   const [selected, setSelected] = useState("");
   const [kind, setKind] = useState("");
