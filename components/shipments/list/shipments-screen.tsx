@@ -6,11 +6,11 @@
 // Group by phase, any one track, risk or buyer; the board lets you drag only when grouped by a track.
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
-import { useCountries } from "@/lib/api/reference";
+import { useCountryOptions } from "@/components/ui/pickers";
 import { useUiT } from "@/components/ui/i18n";
 import { addDays, addMonths, monthStart, dayKey } from "@/lib/dates";
 import { useNow } from "@/lib/use-now";
-import { countryName, Flag, MoneyText } from "@/components/ui";
+import { Flag, MoneyText } from "@/components/ui";
 import { AiMark } from "@/components/ai";
 import { BulkEditDialog, DataTable, ListPage, matchAll, useListState, useMediaQuery, type FilterField, type QuickFilter, type TableColumn } from "@/components/patterns";
 import { useShortcut } from "@/components/shell/shortcuts";
@@ -84,7 +84,7 @@ export function ShipmentsScreen() {
   const byCustomer = useShipmentBoard({ group_by: "customer" });
   const customers = useMemo(() => (byCustomer.data?.groups ?? []).filter((g) => g.key).map((g) => ({ value: g.key!, label: g.label, hint: String(g.count) })), [byCustomer.data]);
 
-  const countries = useCountries();
+  const { options: countries } = useCountryOptions();
   const ui = useUiT();
   const month = monthStart(dayKey(useNow(60_000)));
   const fields = useMemo<FilterField<ShipmentRow>[]>(
@@ -101,13 +101,13 @@ export function ShipmentsScreen() {
       })),
       { id: "risk", label: t("list.filter.risk"), type: "enum", options: RISK_ORDER.map((r) => ({ value: r, label: L.risk(r), tone: r === "blocking" ? "block" : r === "watch" ? "warn" : "ok" })), value: (r) => r.risk_level },
       { id: "customer", label: t("list.filter.customer"), type: "enum", options: customers, value: (r) => r.customer_id, operators: ["in"], toQuery: (c) => ({ customer: c.values[0] }) },
-      { id: "destination_country", label: t("create.destinationCountry"), type: "enum", options: (countries.data ?? []).map(({ iso2 }) => ({ value: iso2, label: countryName(iso2) })).sort((a, b) => a.label.localeCompare(b.label)), operators: ["in"], value: (r) => r.destination_country, toQuery: (c) => ({ destination_country: c.values }) },
+      { id: "destination_country", label: t("create.destinationCountry"), type: "enum", options: countries, operators: ["in"], value: (r) => r.destination_country, toQuery: (c) => ({ destination_country: c.values }) },
       { id: "etd", label: t("list.col.etd"), type: "date", operators: ["between"], value: (r) => r.etd },
       { id: "cargo", label: t("list.filter.cargo"), type: "enum", options: CATEGORIES.map((c) => ({ value: c, label: t(`list.cargo.${c}`) })), operators: ["in"], toQuery: (c) => ({ cargo: c.values[0] }) },
       { id: "trade_direction", label: t("list.filter.direction"), type: "enum", options: [{ value: "export", label: t("direction.export") }, { value: "import", label: t("direction.import") }], operators: ["in"], value: (r) => r.trade_direction, toQuery: (c) => (c.values.length === 1 ? { trade_direction: c.values[0] } : {}) },
       { id: "owner", label: t("list.filter.owner"), type: "user", options: people.people.map((p) => ({ value: p.id, label: p.name })), value: (r) => r.owner_user_id, toQuery: () => ({}) },
     ],
-    [t, L, customers, people.people, countries.data],
+    [t, L, customers, people.people, countries],
   );
 
   const quick = useMemo<QuickFilter[]>(

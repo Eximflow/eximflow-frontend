@@ -55,8 +55,7 @@ export interface PickerProps extends FieldProps {
 
 /* ----------------------------------------------------------- Country */
 
-export function CountryPicker({ value, onChange, only, ...rest }: PickerProps & { only?: string[] }) {
-  const t = useUiT();
+export function useCountryOptions(only?: string[]) {
   const { data, isLoading } = useCountries();
   const locale = getLocaleContext().uiLocale;
   const options = useMemo<Option[]>(
@@ -67,6 +66,12 @@ export function CountryPicker({ value, onChange, only, ...rest }: PickerProps & 
         .sort((a, b) => a.label.localeCompare(b.label, locale)),
     [data, only, locale],
   );
+  return { options, isLoading };
+}
+
+export function CountryPicker({ value, onChange, only, ...rest }: PickerProps & { only?: string[] }) {
+  const t = useUiT();
+  const { options, isLoading } = useCountryOptions(only);
   return <Combobox {...rest} value={value} onChange={onChange} options={options} exactLabelFirst loading={isLoading} placeholder={rest.placeholder ?? t("pickers.country")} />;
 }
 
