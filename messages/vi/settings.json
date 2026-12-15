@@ -1918,6 +1918,8 @@
       "rate": "Nhập tỷ giá, ví dụ 83.33.",
       "rate_positive": "Tỷ giá {pair} phải lớn hơn 0.",
       "date": "Chọn ngày mà tỷ giá áp dụng.",
+      "invalid_day": "Ngày không hợp lệ.",
+      "repeat_day": "Các dòng đã dán đã có tỷ giá của cặp tiền tệ này cho ngày này.",
       "date_format": "Ghi ngày theo dạng YYYY-MM-DD."
     },
     "numbering": {

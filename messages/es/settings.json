@@ -1918,6 +1918,8 @@
       "rate": "Introduce el tipo, como 83,33.",
       "rate_positive": "El tipo {pair} debe ser mayor que cero.",
       "date": "Elige la fecha a la que corresponde el tipo.",
+      "invalid_day": "Fecha no válida.",
+      "repeat_day": "Las filas pegadas ya incluyen un tipo de cambio para este par de divisas en esta fecha.",
       "date_format": "Escribe la fecha como AAAA-MM-DD."
     },
     "numbering": {

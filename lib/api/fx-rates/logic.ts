@@ -108,16 +108,26 @@ export function latestByPair(rates: readonly FxRate[]): FxRate[] {
 export function parseRateRows(text: string): { rows: FxRateCreate[]; errors: { line: number; message: string }[] } {
   const rows: FxRateCreate[] = [];
   const errors: { line: number; message: string }[] = [];
+  const seen = new Set<string>();
   text.split(/\r?\n/).forEach((line, i) => {
     const t = line.trim();
     if (!t || /^date\b/i.test(t)) return;
     const [date, base, quote, rate] = t.split(/[,\t;]/).map((c) => c.trim());
     const row = { rate_date: date, base: base?.toUpperCase(), quote: quote?.toUpperCase(), rate, source: "manual" as const };
     const e = validateRateForm(row);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) e.rate_date = tSetup("logic.fx.date_format");
+    const day = new Date(date + "T00:00:00Z");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) e.rate_date = tSetup("logic.fx.date_format");
+    else if (!(day.getUTCFullYear() > 0) || day.toISOString().slice(0, 10) !== date) {
+      e.rate_date = tSetup("logic.fx.invalid_day");
+    }
+    const key = [date, row.base, row.quote].join("/");
+    if (seen.has(key)) e.duplicate = tSetup("logic.fx.repeat_day");
     const first = Object.values(e)[0];
     if (first) errors.push({ line: i + 1, message: first });
-    else rows.push({ ...row, rate: normaliseRate(rate) });
+    else {
+      seen.add(key);
+      rows.push({ ...row, rate: normaliseRate(rate) });
+    }
   });
   return { rows, errors };
 }

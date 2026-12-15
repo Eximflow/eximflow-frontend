@@ -1918,6 +1918,8 @@
       "rate": "Masukkan kadar, seperti 83.33.",
       "rate_positive": "Kadar {pair} mesti lebih daripada sifar.",
       "date": "Pilih tarikh bagi kadar ini.",
+      "invalid_day": "Tarikh tidak sah.",
+      "repeat_day": "Baris yang ditampal sudah mempunyai kadar bagi pasangan mata wang ini pada tarikh tersebut.",
       "date_format": "Tulis tarikh sebagai YYYY-MM-DD."
     },
     "numbering": {

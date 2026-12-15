@@ -1918,6 +1918,8 @@
       "rate": "Saisissez le taux, comme 83.33.",
       "rate_positive": "Le taux {pair} doit être supérieur à zéro.",
       "date": "Choisissez la date du taux.",
+      "invalid_day": "Date invalide.",
+      "repeat_day": "Les lignes collées contiennent déjà un taux pour cette paire de devises à cette date.",
       "date_format": "Écrivez la date au format AAAA-MM-JJ."
     },
     "numbering": {
