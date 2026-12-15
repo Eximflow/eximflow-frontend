@@ -6,6 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
+import { usePermission } from "@/lib/permissions";
 import { useNow } from "@/lib/use-now";
 import { formatDate, formatInZones, formatTime, getFirstDayOfWeek, weekdayNames } from "@/lib/format";
 import { getLocaleContext } from "@/lib/locale-context";
@@ -18,7 +19,7 @@ import { CALENDAR_TONE, addDaysTo, dayIn, eventsByDay, monthRange, recordHref, t
 import { useCalendar } from "@/lib/api/operations/hooks";
 import { dayLabel } from "./shared";
 
-const KINDS: CalendarEventKind[] = ["cutoff", "etd", "eta", "lc_presentation", "lc_expiry", "guarantee_expiry", "payment_due", "realisation_due", "licence_expiry", "certificate_expiry", "task_due"];
+const KINDS: CalendarEventKind[] = ["cutoff", "etd", "eta", "lc_presentation", "lc_expiry", "guarantee_expiry", "bank_maturity", "payment_due", "realisation_due", "licence_expiry", "certificate_expiry", "task_due"];
 const DOT = { block: "bg-block", warn: "bg-warn", ok: "bg-ok", info: "bg-action", neutral: "bg-ink-5" } as const;
 const CHIP = {
   block: "border-s-block bg-block-tint/60",
@@ -44,14 +45,17 @@ export function CalendarScreen() {
   const tz = (getLocaleContext().workspaceTimeZone ?? getLocaleContext().timeZone);
   const today = dayIn(now, tz);
   const month = /^\d{4}-\d{2}$/.test(params.get("month") ?? "") ? params.get("month")! : today.slice(0, 7);
-  const kinds = useMemo(() => (params.get("kind") ?? "").split(",").filter((k): k is CalendarEventKind => (KINDS as string[]).includes(k)), [params]);
+  const finance = usePermission("finance:read");
+  const visibleKinds = useMemo(() => KINDS.filter((k) => finance || k !== "bank_maturity"), [finance]);
+  const kinds = useMemo(() => (params.get("kind") ?? "").split(",").filter((k): k is CalendarEventKind => (visibleKinds as string[]).includes(k)), [params, visibleKinds]);
   const view = (params.get("view") as "month" | "agenda" | null) ?? (phone ? "agenda" : "month");
   const picked = params.get("day");
 
   const firstDay = getFirstDayOfWeek();
   const range = monthRange(`${month}-01`, tz, firstDay);
   const cal = useCalendar({ from: range.from, to: range.to, kinds: kinds.length ? kinds : undefined });
-  const byDay = eventsByDay(cal.data?.items ?? [], tz);
+  const events = (cal.data?.items ?? []).filter((e) => finance || e.kind !== "bank_maturity");
+  const byDay = eventsByDay(events, tz);
 
   const set = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(params.toString());
@@ -74,7 +78,7 @@ export function CalendarScreen() {
   const monthTitle = formatDate(`${month}-15T12:00:00Z`, { month: "long", year: "numeric" }, "UTC");
   // The viewer's week start (workspace locale, or their own choice in Settings › Profile).
   const weekdays = weekdayNames("short", firstDay);
-  const total = cal.data?.items.length ?? 0;
+  const total = events.length;
   const selected = picked && byDay.get(picked) ? picked : null;
 
   return (
@@ -112,7 +116,7 @@ export function CalendarScreen() {
         </div>
 
         <div role="group" aria-label={t("calendar.kindsLabel")} className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 md:mx-0 md:flex-wrap md:px-0">
-          {KINDS.map((k) => {
+          {visibleKinds.map((k) => {
             const on = kinds.includes(k);
             return (
               <button

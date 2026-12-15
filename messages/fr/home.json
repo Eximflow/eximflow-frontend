@@ -196,6 +196,7 @@
       "lc_expiry": "Expiration du crédit documentaire",
       "payment_due": "Paiements à échéance",
       "realisation_due": "Rapatriement à échéance",
+      "bank_maturity": "Échéance de l’effet bancaire",
       "guarantee_expiry": "Expiration de la garantie bancaire",
       "licence_expiry": "Expiration de licence",
       "certificate_expiry": "Expiration de certificat",

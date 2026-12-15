@@ -196,6 +196,7 @@
       "lc_expiry": "Kedaluwarsa L/C",
       "payment_due": "Pembayaran jatuh tempo",
       "realisation_due": "Realisasi jatuh tempo",
+      "bank_maturity": "Jatuh tempo wesel bank",
       "guarantee_expiry": "Jatuh tempo garansi bank",
       "licence_expiry": "Kedaluwarsa izin",
       "certificate_expiry": "Kedaluwarsa sertifikat",
