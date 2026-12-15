@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSalesMock, salesDb } from "@/lib/api/sales";
-import { salesOrdersApi, proformaForm } from "@/lib/api/sales-orders";
+import { salesOrderKeys, salesOrdersApi, proformaForm } from "@/lib/api/sales-orders";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { ToastProvider } from "@/components/ui/toast";
 import { serverQuery } from "../list-query";
@@ -134,15 +134,30 @@ describe("SO-08 credit panel", () => {
     expect(screen.getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
   });
 
+  it("shows a missing-rate hold without claiming the credit limit was exceeded", async () => {
+    const order = { id: "", total_amount: "29800", currency: "USD", credit_hold: { status: "pending", reason: "fx_rate_missing" } };
+    renderWithProviders(<CreditPanel held partyId="c0000000-0000-4000-8000-000000000004" order={order} />);
+    expect(await screen.findByText("Held for credit approval")).toBeInTheDocument();
+    expect(screen.queryByText(/This order is over/)).toBeNull();
+    expect(screen.getByText(/missing exchange rate/)).toBeInTheDocument();
+  });
+
   it("AC3 confirming an order over the buyer's limit answers with a pending hold: the dialog stays open and shows the live exposure", async () => {
     const buyer = "c0000000-0000-4000-8000-000000000004";
     const order = salesDb().salesOrders.list({ filter: (o) => o.status === "pi_issued" || o.status === "draft" })[0];
     salesDb().salesOrders.update(order.id, { customer_id: buyer, currency: "USD", total_amount: "5000000.00" });
-    renderWithProviders(<SalesOrderScreen id={order.id} />);
+    const { client } = renderWithProviders(<SalesOrderScreen id={order.id} />);
+    const states: string[] = [];
+    const stop = client.getQueryCache().subscribe(() => {
+      const cached = client.getQueryData<{ status: string }>(salesOrderKeys.detail(order.id));
+      if (cached) states.push(cached.status);
+    });
     await userEvent.click(await screen.findByRole("button", { name: /^Confirm order$/ }, { timeout: 4000 }));
     const dialog = await screen.findByRole("dialog");
     await userEvent.click(within(dialog).getByRole("button", { name: /^Confirm order$/ }));
     expect(await within(dialog).findByText("Held for credit approval", undefined, { timeout: 4000 })).toBeInTheDocument();
+    stop();
+    expect(states).not.toContain("confirmed");
     expect(salesDb().salesOrders.get(order.id).credit_hold?.status).toBe("pending");
     expect(salesDb().salesOrders.get(order.id).status).not.toBe("confirmed");
     const x = await salesOrdersApi.creditExposure(buyer);

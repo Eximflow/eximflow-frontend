@@ -10,7 +10,7 @@ import { creditCheck, useCreditExposure } from "@/lib/api/sales-orders";
 import { Amount, useSalesT } from "./shared";
 
 /** `held`: confirming just came back as a credit hold or refusal, so say why and show the buyer's live exposure. */
-export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; total_amount: string | null; currency: string }; held?: boolean; className?: string }) {
+export function CreditPanel({ partyId, order, held, className }: { partyId: string; order: { id: string; total_amount: string | null; currency: string; credit_hold?: { reason: string } | null }; held?: boolean; className?: string }) {
   const t = useSalesT();
   const exposure = useCreditExposure(partyId);
   if (exposure.isLoading) return <Skeleton className={cn("h-24 w-full", className)} />;
@@ -23,7 +23,7 @@ export function CreditPanel({ partyId, order, held, className }: { partyId: stri
     <div className={cn("flex flex-col gap-2", className)}>
       {held && (
         <Callout tone="block" title={t("credit.heldTitle")}>
-          {t("credit.heldBody")}
+          {order.credit_hold?.reason === "fx_rate_missing" ? t("credit.heldFx") : t("credit.heldBody")}
         </Callout>
       )}
     <section aria-labelledby="credit-check" className={cn("flex flex-col gap-3 rounded-control border p-3", c.tone === "block" ? "border-block-line bg-block-tint/60" : c.tone === "warn" ? "border-warn-line bg-warn-tint/60" : "border-hairline bg-subtle")} data-testid="credit-panel">

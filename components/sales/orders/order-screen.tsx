@@ -112,11 +112,9 @@ export function SalesOrderScreen({ id }: { id: string }) {
 
   // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold): keep the
   // dialog open and show the backend's live exposure for this buyer.
-  const [held, setHeld] = useState(false);
   const [ecProblems, setEcProblems] = useState<UnresolvedProblem[] | null>(null);
   const [ecAttention, setEcAttention] = useState(0);
   const showHold = () => {
-    setHeld(true);
     void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
   };
   const clearExportControl = () => {
@@ -158,7 +156,6 @@ export function SalesOrderScreen({ id }: { id: string }) {
         return { label: t("actions.issueProforma"), hidden: !access.canWrite, onClick: issuePi, disabledReason: issue.isPending ? t("common.loading") : actions.issuePi.allowed ? null : actions.issuePi.reason };
       case "confirm":
         return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => {
-            setHeld(false);
             setDialog("confirm");
           }, disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
       case "create_purchase_orders":
@@ -424,7 +421,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
             }
           >
             <DialogBody>
-              <CreditPanel partyId={so.customer_id} order={so} held={held} />
+              <CreditPanel partyId={so.customer_id} order={so} held={creditHeld(so)} />
             </DialogBody>
           </Dialog>
         </>

@@ -132,6 +132,8 @@ export function useTransitionSalesOrder() {
   return useMutation({
     mutationFn: ({ id, body, version }: { id: string; body: SalesOrderTransition; version?: number }) => salesOrdersApi.transition(id, body, version),
     onMutate: async ({ id, body }) => {
+      // A successful HTTP response can still mean a pending credit hold.
+      if (body.to === "confirmed") return;
       const snap = await snapshot(qc, SALES_DOMAIN);
       for (const [key, data] of snap) {
         if (data && typeof data === "object" && "groups" in (data as object)) qc.setQueryData(key, moveInBoard(data as Parameters<typeof moveInBoard>[0], id, body.to));

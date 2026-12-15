@@ -289,6 +289,7 @@
     "overdue": "{amount} em atraso",
     "used": "{pct}% do limite usado",
     "unconverted": "{amounts} não contado: sem taxa de câmbio.",
+    "heldFx": "Falta uma taxa de câmbio para verificar o crédito. O pedido não foi confirmado.",
     "heldTitle": "Retido para aprovação de crédito",
     "heldBody": "Este pedido está acima do limite de crédito do comprador, por isso não foi confirmado. Os valores abaixo são a exposição atual do comprador; uma aprovação de crédito o confirma."
   },

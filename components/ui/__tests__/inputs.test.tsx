@@ -257,3 +257,17 @@ describe("DateInput", () => {
     expect(screen.getByText(/Enter a date like/)).toBeInTheDocument();
   });
 });
+
+it("does not prefix a search with the selected currency when options arrive after editing starts", async () => {
+  const props = { label: "Currency", value: "USD", onChange: vi.fn() };
+  const { rerender } = render(<Combobox {...props} loading options={[]} />);
+  const input = screen.getByRole("combobox", { name: "Currency" });
+  await userEvent.click(input);
+  await userEvent.clear(input);
+  rerender(<Combobox {...props} options={[{ value: "USD", label: "US Dollar" }, { value: "EUR", label: "Euro" }]} />);
+  await userEvent.keyboard("EUR");
+  expect(input).toHaveValue("EUR");
+  fireEvent.blur(input);
+  expect(input).toHaveValue("US Dollar");
+  expect(props.onChange).not.toHaveBeenCalled();
+});

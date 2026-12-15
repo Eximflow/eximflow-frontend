@@ -190,6 +190,7 @@ describe("proforma, buyer PO and credit", () => {
     expect(creditHeld({ credit_hold: { status: "pending" } })).toBe(true);
     expect(creditHeld({ credit_hold: { status: "approved" } })).toBe(false);
     expect(creditHeld({ credit_hold: null })).toBe(false);
+    expect(creditHeld({ status: "confirmed", credit_hold: { status: "pending" } })).toBe(false);
   });
 });
 
