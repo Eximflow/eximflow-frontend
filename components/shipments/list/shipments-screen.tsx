@@ -22,9 +22,13 @@ import { TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
 import dynamic from "next/dynamic";
 import { GROUP_IDS, useShipmentGroups } from "./groups";
-import { BoardView, CalendarView, MapView, ShipmentCard, TimelineView } from "./views";
 import { ShipmentPreviewRail, useActiveRowStore } from "./preview-rail";
 
+const BoardView = dynamic(() => import("./views").then((m) => m.BoardView));
+const CalendarView = dynamic(() => import("./views").then((m) => m.CalendarView));
+const MapView = dynamic(() => import("./views").then((m) => m.MapView));
+const ShipmentCard = dynamic(() => import("./views").then((m) => m.ShipmentCard));
+const TimelineView = dynamic(() => import("./views").then((m) => m.TimelineView));
 const NewShipmentDialog = dynamic(() => import("../new-shipment-dialog").then((m) => m.NewShipmentDialog));
 
 const CATEGORIES = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", "ceramics", "electronics", "other"] as const;

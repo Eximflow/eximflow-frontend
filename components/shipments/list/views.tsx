@@ -9,7 +9,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { cn } from "@/lib/cn";
 import { Flag, MoneyText, Skeleton, useToast } from "@/components/ui";
-import dynamic from "next/dynamic";
+import { WorldMap } from "@/components/ui/map";
 import { Board, Calendar, Timeline, type BoardColumn, type CalendarEvent, type TimelineRow } from "@/components/views";
 import { ErrorPanel } from "@/components/patterns";
 import { isApiError } from "@/lib/api/core/errors";
@@ -21,10 +21,6 @@ import { useShipLabels, useShipT } from "../i18n";
 import { PhasePill, TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
 import type { ShipmentGroupDef } from "./groups";
-
-const WorldMap = dynamic(() => import("@/components/ui/map").then((m) => m.WorldMap), {
-  loading: () => <Skeleton className="h-[420px] w-full" rounded="card" />,
-});
 
 const DAY = 86_400_000;
 
