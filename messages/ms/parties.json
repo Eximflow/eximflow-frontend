@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "rakan niaga baharu pelanggan pembekal pembeli pengurus penghantaran broker"
   },
+  "kyc": {
+    "heading": "Dokumen KYC",
+    "file": "Fail dilampirkan",
+    "type": "Jenis dokumen",
+    "expiry": "Tarikh luput",
+    "add": "Tambah dokumen KYC",
+    "more": "Muatkan lebih banyak fail",
+    "trade_licence": "Lesen perniagaan",
+    "company_registration": "Pendaftaran syarikat",
+    "tax_registration": "Pendaftaran cukai",
+    "import_export_licence": "Lesen import/eksport",
+    "bank_letter": "Surat bank",
+    "beneficial_ownership": "Pemilikan benefisial",
+    "identity_document": "Dokumen pengenalan",
+    "address_proof": "Bukti alamat",
+    "sanctions_declaration": "Pengisytiharan sekatan",
+    "credit_report": "Laporan kredit",
+    "other": "Lain-lain"
+  },
   "files": {
     "description": "Sijil pendaftaran, lesen dan dokumen KYC bagi rakan niaga ini."
   },

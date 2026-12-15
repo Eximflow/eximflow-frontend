@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "nueva contraparte cliente proveedor comprador transitario representante aduanero"
   },
+  "kyc": {
+    "heading": "Documentos KYC",
+    "file": "Archivo adjunto",
+    "type": "Tipo de documento",
+    "expiry": "Fecha de vencimiento",
+    "add": "Añadir documento KYC",
+    "more": "Cargar más archivos",
+    "trade_licence": "Licencia comercial",
+    "company_registration": "Registro mercantil",
+    "tax_registration": "Registro fiscal",
+    "import_export_licence": "Licencia de importación/exportación",
+    "bank_letter": "Carta bancaria",
+    "beneficial_ownership": "Titularidad real",
+    "identity_document": "Documento de identidad",
+    "address_proof": "Comprobante de domicilio",
+    "sanctions_declaration": "Declaración de sanciones",
+    "credit_report": "Informe crediticio",
+    "other": "Otro"
+  },
   "files": {
     "description": "Certificados de registro, licencias y documentos KYC de esta contraparte."
   },

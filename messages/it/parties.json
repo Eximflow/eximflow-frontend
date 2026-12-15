@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "nuovo soggetto cliente fornitore acquirente spedizioniere spedizioniere doganale"
   },
+  "kyc": {
+    "heading": "Documenti KYC",
+    "file": "File allegato",
+    "type": "Tipo di documento",
+    "expiry": "Data di scadenza",
+    "add": "Aggiungi documento KYC",
+    "more": "Carica altri file",
+    "trade_licence": "Licenza commerciale",
+    "company_registration": "Registrazione aziendale",
+    "tax_registration": "Registrazione fiscale",
+    "import_export_licence": "Licenza di importazione/esportazione",
+    "bank_letter": "Lettera bancaria",
+    "beneficial_ownership": "Titolarità effettiva",
+    "identity_document": "Documento di identità",
+    "address_proof": "Prova di residenza",
+    "sanctions_declaration": "Dichiarazione sulle sanzioni",
+    "credit_report": "Rapporto di credito",
+    "other": "Altro"
+  },
   "files": {
     "description": "Certificati di registrazione, licenze e documenti KYC di questo soggetto."
   },
