@@ -62,9 +62,9 @@ export function useOpsWrite(facts: ShipmentFacts | undefined) {
   const [busy, setBusy] = useState(false);
 
   const run = useCallback(
-    async <R,>(fn: (ifMatch: string | undefined) => Promise<R>): Promise<R | undefined> => {
+    async <R,>(fn: (ifMatch: string | undefined) => Promise<R>, previousEtag?: string | null): Promise<R | undefined> => {
       try {
-        return await fn(ifMatch());
+        return await fn(previousEtag ?? ifMatch());
       } catch (err) {
         if (isConflictError(err)) {
           setPending({ run: fn, serverVersion: err.serverVersion });
