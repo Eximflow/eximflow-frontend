@@ -5,7 +5,7 @@
  * null where a row lacks the value) and the checks that keep it consistent with the cargo lines and the
  * container contents. Blocking checks stop finalize. Exact decimals; pure, no I/O.
  */
-import { abs, add, cmp, dec, sub, decOrNull, fixed, gte, isDecimalString, lt, mul, plain, quantize, sumOrNull, type Dec } from "@/lib/api/shipment-ops/decimal";
+import { abs, add, cmp, dec, div, sub, decOrNull, fixed, gte, isDecimalString, lt, mul, plain, quantize, sumOrNull, type Dec } from "@/lib/api/shipment-ops/decimal";
 import { convert, IncompatibleUnitsError, isLengthUnit, isMassUnit, normalizeUnit, unitInfo } from "@/lib/api/shipment-ops/units";
 import type { ShipmentLine } from "@/lib/api/containers/types";
 import type { PackageRow, PackageRowWrite, PackingCheck, PackingCheckCode, PackingList, PackingListWrite, PackingSuggestion, PackingTotals } from "./types";
@@ -388,7 +388,21 @@ export function rowsFromSuggestion(s: PackingSuggestion, start: number, containe
     const n = start + s.full_packages;
     out.push({ ...common, package_from: n, package_to: n, quantity_per_package: s.last_package_quantity });
   }
-  return out;
+  if (!s.weight_unit || s.packages <= 0 || cmp(s.quantity, 0) <= 0) return out;
+  // The catalogue reports totals. Net scales with contents, but each bag (even a partial one)
+  // carries the same tare. Do not infer either component when only gross is known.
+  const tare = s.gross_weight != null && s.net_weight != null
+    ? div(sub(s.gross_weight, s.net_weight), s.packages, PLACES)
+    : null;
+  return out.map((row) => {
+    const net = s.net_weight != null && row.quantity_per_package != null
+      ? div(mul(s.net_weight, row.quantity_per_package), s.quantity, PLACES)
+      : null;
+    const gross = net && tare ? plain(add(net, tare))
+      : s.gross_weight != null && (s.full_packages === s.packages || s.packages === 1)
+        ? plain(div(s.gross_weight, s.packages, PLACES)) : null;
+    return { ...row, net_weight_per_package: net ? plain(net) : null, gross_weight_per_package: gross, weight_unit: net || gross ? s.weight_unit : null };
+  });
 }
 
 /** Quantity per full package: (total − last) ÷ full packages, or total ÷ packages when they're all full. */

@@ -5,6 +5,7 @@ import {
   nextPackageNumber,
   overlappingRanges,
   packageGaps,
+  packingTotals,
   perPackage,
   renumber,
   rowTotals,
@@ -171,5 +172,23 @@ describe("editing helpers", () => {
     const read = toReadRow(row({ marks: "M" }), 0, "r1", [line], { c1: "CSQU3054383" });
     expect(read).toMatchObject({ seq: 1, line_no: 1, container_number: "CSQU3054383", package_count: 40, gross_weight_kg: "7800.0000" });
     expect(toWriteRow(read)).toMatchObject({ shipment_line_id: "l1", package_from: 1, package_to: 40, marks: "M", gross_weight_per_package: "195" });
+  });
+});
+
+describe("product packing weights in the builder", () => {
+  const bags = { shipment_line_id: "l1", line_no: 1, product_packing_id: "pp1", packing_name: "QA 25 kg bag", package_type: "BG", packages: 400, full_packages: 400, last_package_quantity: null, pallets: null, quantity: "10000", quantity_unit: "KGM", net_weight: "10000.0000", gross_weight: "10200.0000", weight_unit: "KGM", volume_cbm: null };
+  it("retains 25 kg net and 25.5 kg gross on all 400 bags", () => {
+    const [r] = rowsFromSuggestion(bags, 1, "c1");
+    expect(r).toMatchObject({ package_from: 1, package_to: 400, container_id: "c1", net_weight_per_package: "25", gross_weight_per_package: "25.5", weight_unit: "KGM" });
+    expect(packingTotals([rowTotals(r)])).toMatchObject({ net_weight_kg: "10000.0000", gross_weight_kg: "10200.0000" });
+  });
+  it("keeps tare constant on a partially filled last bag", () => {
+    const rows = rowsFromSuggestion({ ...bags, packages: 5, full_packages: 4, quantity: "110", last_package_quantity: "10", net_weight: "110", gross_weight: "112.5" }, 11);
+    expect(rows.map((r) => [r.net_weight_per_package, r.gross_weight_per_package])).toEqual([["25", "25.5"], ["10", "10.5"]]);
+  });
+  it("keeps non-kg units and does not invent unknown net weight", () => {
+    const [r] = rowsFromSuggestion({ ...bags, net_weight: null, weight_unit: "LBR" }, 1);
+    expect(r.net_weight_per_package).toBeNull();
+    expect(r).toMatchObject({ gross_weight_per_package: "25.5", weight_unit: "LBR" });
   });
 });

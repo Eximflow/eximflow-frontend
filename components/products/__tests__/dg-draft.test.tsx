@@ -230,3 +230,10 @@ describe("dg adapters", () => {
     expect(stillSuggestedDg(applied, { ...blank, un_number: "1219", ems: "X" }).map((x) => x.path)).toEqual(["un_number"]);
   });
 });
+
+it("keeps the dangerous goods flag visible before details are filled in", async () => {
+  render(<DangerousGoodsTab product={{ ...mockProduct(NOT_DG)!, is_dg: true }} readOnly />, { wrapper: Providers });
+  expect(await screen.findByText(/Marked as dangerous goods/)).toBeInTheDocument();
+  expect(screen.queryByText("Not dangerous goods")).toBeNull();
+  expect(screen.getByText("Dangerous goods")).toBeInTheDocument();
+});
