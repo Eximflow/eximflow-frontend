@@ -44,7 +44,7 @@ import {
 import { lcCoverage, moveItem, notFinal, renumber, setActions, setTotals, suggestedOrder, validateItems } from "@/lib/api/documents/logic";
 import { rememberUndo, UndoChip } from "@/components/messages/undo";
 import { docTitle, useDocT, useErrorCopy, useTypeNames } from "./shared";
-import { OutOfDateBadge, useChangedFieldWords } from "./out-of-date"; // set reissue
+import { OutOfDateBadge, useChangedFieldWords, useOutOfDateFlags } from "./out-of-date"; // set reissue
 import { OUT_OF_DATE_VISIBLE, changedFieldLabels } from "@/lib/api/documents/logic"; // set reissue
 
 const PURPOSES: DocumentSetPurpose[] = ["bank_presentation", "buyer", "customs_broker", "insurer", "other"];
@@ -212,6 +212,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
   const toast = useToast();
   const typeName = useTypeNames();
   const canWrite = usePermission("documents:write");
+  const canReadTrade = usePermission("trade:read");
+  const { flags } = useOutOfDateFlags(shipmentId, canReadTrade);
   const docs = useDocuments({ shipment_id: shipmentId }, { limit: 100 });
   const create = useCreateDocumentSet();
   const update = useUpdateDocumentSet(set?.id ?? "");
@@ -509,6 +511,7 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[13px] font-medium text-ink">{typeName(d.document_type_code)}</span>
                       <span className="mono block truncate text-[11.5px] text-ink-4">{d.doc_number ?? d.original_filename}</span>
+                      {flags.has(d.id) && <OutOfDateBadge />}
                     </span>
                     {d.locked_at ? (
                       <span className="inline-flex shrink-0 items-center gap-1 text-[11.5px] text-ok-ink">
@@ -604,6 +607,8 @@ function SetEditor({ set, shipmentId, shipmentRef, partyName, lcRequired }: { se
                         <IconButton size="sm" label={t("sets.screen.remove", { label })} icon={<IconClose size={13} />} onClick={() => change(items.filter((x) => x.document_id !== it.document_id))} />
                       </span>
                     )}
+                    {/* Show register warnings on unsaved picks too. Only persisted flags authorize reissue. */}
+                    {!it.out_of_date && flags.has(it.document_id) && <OutOfDateBadge />}
                     {it.out_of_date && <ItemOutOfDate fields={it.changed_fields ?? []} />} {/* set reissue */}
                   </li>
                 );
