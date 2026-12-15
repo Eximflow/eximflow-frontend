@@ -24,6 +24,8 @@ export type ExportFilters = {
   etd_from?: string;
   etd_to?: string;
   category?: string | null;
+  hs_chapter?: string;
+  hs_chapter_empty?: boolean;
   country?: string | null;
   created_from?: string | null;
   created_to?: string | null;
@@ -37,7 +39,7 @@ export type ExportFilters = {
 };
 export type ExportResourceInfo = Schema<"ExportResourceRead">;
 
-const FILTER_KEYS: (keyof ExportFilters)[] = ["destination_country", "etd_from", "etd_to", "category", "country", "created_from", "created_to", "customer_id", "include_inactive", "is_dg", "q", "role", "status", "trade_direction"];
+const FILTER_KEYS: (keyof ExportFilters)[] = ["destination_country", "etd_from", "etd_to", "category", "hs_chapter", "hs_chapter_empty", "country", "created_from", "created_to", "customer_id", "include_inactive", "is_dg", "q", "role", "status", "trade_direction"];
 
 /** The part of a list's API query the export endpoint understands (the rest is dropped, never guessed). */
 export function exportFiltersFrom(query: Record<string, QueryValue>): ExportFilters {
@@ -46,7 +48,7 @@ export function exportFiltersFrom(query: Record<string, QueryValue>): ExportFilt
     const v = query[k];
     if (v === undefined || v === null || v === "") continue;
     if (k === "status" || k === "destination_country") out[k] = Array.isArray(v) ? v.map(String) : [String(v)];
-    else if (k === "include_inactive" || k === "is_dg") out[k] = v === true || v === "true";
+    else if (k === "include_inactive" || k === "is_dg" || k === "hs_chapter_empty") out[k] = v === true || v === "true";
     else out[k] = Array.isArray(v) ? String(v[0]) : String(v);
   }
   out.include_inactive = query.include_archived === true || out.include_inactive === true;
@@ -57,7 +59,7 @@ export function exportFiltersFrom(query: Record<string, QueryValue>): ExportFilt
 
 const RESOURCES: ExportResourceInfo[] = [
   res("parties", "Parties", ["legal_name:Legal name", "display_name:Display name", "roles:Roles", "country:Country", "tax_id:Tax ID", "email:Email", "phone:Phone", "default_currency:Currency", "payment_terms_days:Payment terms (days)"], ["q", "role", "country", "include_inactive"]),
-  res("products", "Products", ["sku:SKU", "name:Name", "hs_code:HS code", "unit:Unit", "category:Category", "is_dg:Dangerous goods"], ["q", "category", "is_dg", "include_inactive"]),
+  res("products", "Products", ["sku:SKU", "name:Name", "hs_code:HS code", "unit:Unit", "category:Category", "is_dg:Dangerous goods"], ["q", "category", "hs_chapter", "hs_chapter_empty", "is_dg", "include_inactive"]),
   res("shipments", "Shipments", ["ref:Reference", "customer:Customer", "route:Route", "risk:Risk", "owner:Owner", "buyer:Buyer", "phase:Phase", "pol:Port of loading", "pod:Port of discharge", "etd:ETD", "eta:ETA", "value:Value", "currency:Currency"], ["q", "status", "trade_direction", "created_from", "created_to", "destination_country", "etd_from", "etd_to"]),
   res("quotations", "Quotations", ["number:Number", "customer:Customer", "status:Status", "valid_until:Valid until", "total:Total", "currency:Currency"], ["q", "status", "customer_id"]),
   res("sales_orders", "Sales orders", ["number:Number", "customer:Customer", "status:Status", "order_date:Order date", "total:Total", "currency:Currency"], ["q", "status", "customer_id"]),

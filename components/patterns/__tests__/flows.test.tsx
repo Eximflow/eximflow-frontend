@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { callOp, mockError } from "@/lib/api/core";
 import { resetCommentsMock } from "@/lib/api/comments";
+import { clausesToQuery } from "../list/filters";
 import { ExportDialog } from "../export/export-dialog";
 import { exportFiltersFrom } from "@/lib/api/exports";
 import { resetImportsMock } from "@/lib/api/imports";
@@ -109,6 +110,16 @@ describe("export filters", () => {
     expect(screen.getByText("Filters applied:").parentElement).toHaveTextContent("Search: QA · Category is Chemicals");
     view.rerender(<ExportDialog {...props} />);
     expect(screen.getByText("No filters. All visible records (products) will be exported.")).toBeInTheDocument();
+  });
+
+  it.each(["29", "01"])("retains the exact product HS chapter %s alongside search", (chapter) => {
+    const query = clausesToQuery([{ field: "hs_chapter", op: "eq", values: [chapter] }], []);
+    expect(exportFiltersFrom({ ...query, q: "291631" })).toEqual({ q: "291631", hs_chapter: chapter, include_inactive: false });
+  });
+
+  it.each(["empty", "not_empty"] as const)("preserves HS chapter %s including explicit false", (op) => {
+    const query = clausesToQuery([{ field: "hs_chapter", op, values: [] }], []);
+    expect(exportFiltersFrom(query)).toEqual({ hs_chapter_empty: op === "empty", include_inactive: false });
   });
 
   it("keeps only what the export understands", () => {
