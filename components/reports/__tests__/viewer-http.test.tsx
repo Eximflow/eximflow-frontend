@@ -127,6 +127,8 @@ describe("report viewer in http mode (#21)", () => {
     );
     expect(await screen.findByText(/columns hidden for your role/i)).toBeInTheDocument();
     expect(await screen.findByText("INV-1")).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain("reports.facts.");
+    expect(screen.getByText("Total (base)")).toBeInTheDocument();
     expect(screen.queryByText("Outstanding")).not.toBeInTheDocument();
     expect(screen.queryByText("0.00")).not.toBeInTheDocument();
   });

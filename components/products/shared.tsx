@@ -36,7 +36,13 @@ export interface IssueLike {
 /** Text for an issue code: the namespace's `errors.<code>`, else the code humanised. */
 export function useIssueText(ns: Ns): (issue: IssueLike) => string {
   const t = useLooseT(ns);
-  return useMemo(() => (i: IssueLike) => t(`errors.${i.code}`, (i.params ?? {}) as Record<string, unknown>), [t]);
+  return useMemo(() => (i: IssueLike) => {
+    // The same two required-field prompts are already translated for job work.
+    if (ns === "purchasing" && (i.code === "product_required" || i.code === "unit_required") && !t.has(`errors.${i.code}`)) {
+      return t(`jobWork.errors.${i.code}`);
+    }
+    return t(`errors.${i.code}`, (i.params ?? {}) as Record<string, unknown>);
+  }, [ns, t]);
 }
 
 /** `{ field: text }` from issues (first issue per field wins). */
