@@ -39,6 +39,33 @@ const renderScreen = (ref = "EXP-0418") =>
 const finaliseButtons = () => screen.getAllByRole("button", { name: "Finalize & draft DGD" });
 
 describe("SHP-20 DG declaration (#91)", () => {
+  async function renderWithoutQuantity() {
+    await dgApi.save(SHIPMENT_IDS.s0418, { signatory_name: "Priya Kulkarni" });
+    const real = await mockDgApi.get(SHIPMENT_IDS.s0418);
+    vi.spyOn(mockDgApi, "get").mockResolvedValueOnce({
+      ...real, missing: [],
+      lines: real.lines.map((line) => ({ ...line, net_quantity: null, net_quantity_unit: null })),
+    });
+    renderScreen();
+    return (await screen.findAllByLabelText(/Net quantity/))[0];
+  }
+
+  it("blocks both finalize actions on line errors even with complete headers", async () => {
+    await renderWithoutQuantity();
+    for (const b of finaliseButtons()) expect((b as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("persists the displayed default KGM when entering a quantity", async () => {
+    const user = userEvent.setup();
+    const input = await renderWithoutQuantity();
+    const save = vi.spyOn(mockDgApi, "save");
+    await user.type(input, "100");
+    await user.tab();
+    await waitFor(() => expect(save.mock.calls.at(-1)?.[1].lines?.[0]).toMatchObject({
+      net_quantity: "100", net_quantity_unit: "KGM",
+    }), { timeout: 3500 });
+  });
+
   it("ac2_missing_checklist_disables_finalise", async () => {
     const user = userEvent.setup();
     renderScreen();

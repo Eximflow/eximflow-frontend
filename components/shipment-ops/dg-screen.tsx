@@ -159,7 +159,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
     await q.refetch();
   };
   const emptyState = q.error ? errorCode(q.error) === "no_dg_lines" : false;
-  const blocked = missing.length > 0;
+  const blocked = missing.length > 0 || issues.length > 0;
 
   return (
     <>
@@ -262,7 +262,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
                           <TextInput label={t("dgForm.technicalName")} value={l.technical_name ?? ""} onChange={(x) => setL(l.line_id, { technical_name: x || null })} disabled={readOnly} required={/N\.?O\.?S\.?/i.test(l.proper_shipping_name)} error={li.includes("nos_technical_name") ? t("dgForm.lineIssue.nos_technical_name") : undefined} />
                         ) : null}
                         <div className="grid grid-cols-[minmax(0,1fr)_96px] items-end gap-2">
-                          <NumberInput label={t("dgForm.netQuantity")} value={l.net_quantity ?? ""} onChange={(x) => setL(l.line_id, { net_quantity: x || null })} scale={4} min="0" disabled={readOnly} error={li.includes("net_quantity_required") ? t("dgForm.lineIssue.net_quantity_required") : undefined} />
+                          <NumberInput label={t("dgForm.netQuantity")} value={l.net_quantity ?? ""} onChange={(x) => setL(l.line_id, { net_quantity: x || null, net_quantity_unit: l.net_quantity_unit ?? (x ? "KGM" : null) })} scale={4} min="0" disabled={readOnly} error={li.includes("net_quantity_required") ? t("dgForm.lineIssue.net_quantity_required") : undefined} />
                           <Select label={t("dgForm.unit")} labelHidden value={l.net_quantity_unit ?? "KGM"} onChange={(x) => setL(l.line_id, { net_quantity_unit: x })} options={["KGM", "LTR", "TNE", "MTQ"].map((u) => ({ value: u, label: u }))} disabled={readOnly} />
                         </div>
                         <Switch checked={l.limited_quantity} onChange={(x) => setL(l.line_id, { limited_quantity: x })} label={t("dgForm.limitedQuantity")} description={t("dgForm.limitedHelp")} disabled={readOnly} />
@@ -298,7 +298,7 @@ function Dg({ facts }: { facts: ShipmentFacts }) {
               </div>
 
               <aside className="flex min-w-0 flex-col gap-4 max-lg:order-first lg:sticky lg:top-16">
-                {!final && blocked && (
+                {!final && missing.length > 0 && (
                   <section aria-labelledby="dg-missing" className="rounded-card border border-hairline bg-panel p-4 shadow-raise" data-testid="dg-missing">
                     <h2 id="dg-missing" className="m-0 mb-3 text-heading font-semibold">
                       {t("dgForm.missingTitle")}
