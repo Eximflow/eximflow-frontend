@@ -108,7 +108,11 @@ interface ClientOutcome {
 
 export function CostSheetTab({ q, canEdit }: { q: Quotation; canEdit: boolean }) {
   const t = useSalesT();
-  const sheet = useCostSheet(q.id);
+  const sheet = useCostSheet(q.id, { currency: q.currency });
+  // Never relabel cached amounts when the saved quotation has changed currency.
+  if (sheet.data && sheet.data.currency !== q.currency) {
+    return sheet.isFetching ? <GridSkeleton /> : <Banner tone="block">{t("costing.loadFailed")}</Banner>;
+  }
   if (sheet.isLoading) return <GridSkeleton />;
   if (sheet.error || !sheet.data) return <Banner tone="block">{t("costing.loadFailed")}</Banner>;
   return <CostSheetEditor key={`${sheet.data.version}`} q={q} sheet={sheet.data} canEdit={canEdit} />;

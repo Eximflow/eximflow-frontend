@@ -609,7 +609,7 @@
       "other": "Lain-lain"
     },
     "reasons": {
-      "money_track_open": "Wang belum diterima sepenuhnya",
+      "money_track_open": "Pembayaran atau bukti penerimaan masih belum selesai",
       "invoice_unpaid": "Invois masih belum dibayar",
       "incentive_not_credited": "Insentif telah dituntut, belum dikreditkan",
       "actual_missing": "Kos belum dibilkan",
