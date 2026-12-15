@@ -14,7 +14,8 @@ import {
   type Registration,
   type RegistrationCreate,
 } from "@/lib/api/registrations";
-import { registrationKeys, useArchiveRegistration, useCreateRegistration, useRegistrations, useRegistrationTypes, useUpdateRegistration } from "@/lib/api/registrations/hooks";
+import { registrationKeys, useArchiveRegistration, useCreateRegistration, useRegistration, useRegistrations, useRegistrationTypes, useUpdateRegistration } from "@/lib/api/registrations/hooks";
+import { useT } from "@/lib/i18n";
 import { useWorkspace } from "@/lib/api/workspace/hooks";
 import type { Entity } from "@/lib/api/entities";
 import { useEntities } from "@/lib/api/entities/hooks";
@@ -44,6 +45,8 @@ export function RegistrationsScreen() {
   const run = useRun();
   const router = useRouter();
   const params = useSearchParams();
+  const linkedId = params.get("id");
+  const common = useT("common");
   // BEGIN #227 REX: "Add REX number" links here with ?new=<type>&entity=<id>; the drawer opens prefilled.
   const prefill = useMemo(() => {
     const type = params.get("new");
@@ -66,7 +69,11 @@ export function RegistrationsScreen() {
   const [archiving, setArchiving] = useState<Registration | null>(null);
 
   const rows = useMemo(() => [...(regs.data ?? [])].sort((a, b) => (a.country === home ? 0 : 1) - (b.country === home ? 0 : 1) || a.type_name.localeCompare(b.type_name)), [regs.data, home]);
-  const attention = needsAttention(rows);
+  const listed = linkedId ? rows.find((r) => r.id === linkedId) : null;
+  const linked = useRegistration(linkedId && regs.isSuccess && !listed ? linkedId : null);
+  const match = listed ?? (linked.data?.id === linkedId && (!linked.data.archived_at || archived) ? linked.data : null);
+  const shown = linkedId ? (match ? [match] : []) : rows;
+  const attention = needsAttention(shown);
   const countries = new Set(rows.map((r) => r.country));
   const statusText = (r: Registration) =>
     r.status === "expired"
@@ -194,6 +201,11 @@ export function RegistrationsScreen() {
         ) : null
       }
     >
+      {linkedId && (
+        <div>
+          <Button size="sm" variant="secondary" onClick={() => router.replace("/settings/registrations")}>{t("common.back")}</Button>
+        </div>
+      )}
       {!canEdit && <ReadOnlyNote>{t("registrations.readOnly")}</ReadOnlyNote>}
       {attention.length > 0 && (
         <Callout tone={attention.some((r) => r.status === "expired") ? "block" : "warn"} title={t("registrations.attention", { count: attention.length })}>
@@ -217,17 +229,17 @@ export function RegistrationsScreen() {
         <div className="flex items-center justify-between gap-3 border-b border-line-soft px-4 py-2.5">
           <span className="text-[12.5px] text-ink-4">
             {t("registrations.count", {
-              count: rows.filter((r) => !r.archived_at).length,
+              count: shown.filter((r) => !r.archived_at).length,
             })}
           </span>
           <Switch size="sm" checked={archived} onChange={setArchived} label={t("common.showArchived")} />
         </div>
         <DataTable
           label={t("sections.registrations.label")}
-          rows={rows}
+          rows={shown}
           columns={columns}
           getRowId={(r) => r.id}
-          loading={regs.isPending}
+          loading={regs.isPending || linked.isLoading}
           fill={false}
           rowMuted={(r) => !!r.archived_at}
           onRowOpen={canEdit ? (r) => !r.archived_at && setEditing(r) : undefined}
@@ -253,7 +265,7 @@ export function RegistrationsScreen() {
                       ]
               : undefined
           }
-          empty={
+          empty={linkedId ? <p role="status" className="p-4">{common("errors.not_found")}</p> : (
             <div className="flex flex-col items-center gap-2 px-6 py-12 text-center">
               <div className="text-[14px] font-medium text-ink">{t("registrations.empty.title")}</div>
               <p className="m-0 max-w-md text-[13px] text-ink-4">
@@ -271,7 +283,7 @@ export function RegistrationsScreen() {
                 </Button>
               )}
             </div>
-          }
+          )}
         />
       </Panel>
 

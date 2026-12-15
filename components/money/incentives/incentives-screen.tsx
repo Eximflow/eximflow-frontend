@@ -8,7 +8,7 @@ import { DataTable, DateText, ListPage, NotStated, useListState, type FilterFiel
 import { PageBody, PageHeader } from "@/components/shell/panel";
 import { subjectHref } from "@/components/shell/subject-links";
 import { Card, EmptyState, IconAlert } from "@/components/ui";
-import { claimDeadlineTone, incentiveTotals, useIncentives, type Incentive, type IncentiveStatus } from "@/lib/api/incentives";
+import { claimDeadlineTone, incentiveTotals, useIncentive, useIncentives, type Incentive, type IncentiveStatus } from "@/lib/api/incentives";
 import { useAiFeature } from "@/lib/api/me";
 import { packTerm } from "@/lib/packs";
 import { cn } from "@/lib/cn";
@@ -77,7 +77,9 @@ function Claims() {
   const all = useIncentives({ limit: 200 });
   const totals = useMemo(() => incentiveTotals(all.items), [all.items]);
   const visible = all.items[0]?.amounts_visible ?? true;
-  const selected = q.items.find((c) => c.id === openId) ?? all.items.find((c) => c.id === openId) ?? null;
+  const listed = q.items.find((c) => c.id === openId) ?? all.items.find((c) => c.id === openId);
+  const linked = useIncentive(!listed && all.query.isSuccess && q.query.isSuccess ? openId : null);
+  const selected = listed ?? (linked.data?.id === openId ? linked.data : null);
 
   const columns = useMemo<TableColumn<Incentive>[]>(
     () => [
@@ -182,8 +184,8 @@ function Claims() {
           { id: "expected", label: t("incentive.expected") },
         ]}
         loading={q.query.isLoading || pack.loading}
-        error={q.query.error}
-        onRetry={() => q.query.refetch()}
+        error={q.query.error ?? (openId && !listed ? linked.error : null)}
+        onRetry={() => linked.error && openId ? linked.refetch() : q.query.refetch()}
         isEmpty={rows.length === 0}
         empty={{ title: t("incentive.emptyTitle"), body: t("incentive.emptyBody") }}
       >

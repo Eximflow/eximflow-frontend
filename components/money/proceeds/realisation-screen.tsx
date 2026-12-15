@@ -44,6 +44,7 @@ function Register() {
   const { canWrite } = useMoneyAccess();
   const { today } = useWorkspaceDay();
   const { kinds: requestKinds } = useAllowedRequestKinds();
+  const [linkedId] = useUrlFlag("id");
   const [invoiceId] = useUrlFlag("invoice");
   const [recording, setRecording] = useState<Realisation | null>(null);
   const [filing, setFiling] = useState<Realisation | null>(null);
@@ -71,8 +72,8 @@ function Register() {
   );
   const list = useListState<Realisation>({ page: "realisations", fields, quickFilters: quick, defaults: { sort: [{ id: "deadline", desc: false }] } });
   const status = inValues(list.clauses, "status") as Realisation["status"][] | undefined;
-  const q = useRealisations({ status, stage: inValues(list.clauses, "stage")?.[0], invoice_id: invoiceId ?? undefined, limit: 100 });
-  const rows = useMemo(() => list.apply(q.items, { search: (r) => [r.declaration_ref, r.invoice_ref, r.current_stage_label].join(" ") }), [list, q.items]);
+  const q = useRealisations({ realisation_id: linkedId ?? undefined, status, stage: inValues(list.clauses, "stage")?.[0], invoice_id: invoiceId ?? undefined, limit: 100 });
+  const rows = useMemo(() => list.apply(linkedId ? q.items.filter((r) => r.id === linkedId) : q.items, { search: (r) => [r.declaration_ref, r.invoice_ref, r.current_stage_label].join(" ") }), [list, q.items, linkedId]);
 
   const columns = useMemo<TableColumn<Realisation>[]>(
     () => [
@@ -145,7 +146,7 @@ function Register() {
         screen="RLS-01"
         title={pack.pack?.realisation?.name ?? t("realisation.title")}
         noun={t("realisation.noun")}
-        meta={<ProceedsTabs />}
+        meta={<><ProceedsTabs />{linkedId && <Link className="hit-y text-action underline" href="/payments/realisation">{t("realisation.showAll")}</Link>}</>}
         count={rows.length}
         archivable={false}
         primaryAction={canWrite ? { label: t("request.new"), href: "/payments/realisation/requests?new=1" } : null}
