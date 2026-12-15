@@ -5,6 +5,7 @@ import { useMemo } from "react";
 import { cn } from "@/lib/cn";
 import { formatDate, formatRelative } from "@/lib/format";
 import { useT } from "@/lib/i18n";
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
 import { useAiEnabled } from "@/lib/api/me";
 import { daysUntilEffective, diffValue, effectiveState, groupByPack, statusTone, usePackProposals, useRegSources, type PackChangeProposal, type ProposalStatus } from "@/lib/api/regulatory-watch";
 import { EmptyState, Flag, Segmented } from "@/components/ui";
@@ -122,7 +123,24 @@ function SourcesView({ enabled }: { enabled: boolean }) {
 
 export function RegulatoryWatchScreen() {
   const t = useT("purser");
+  const settings = useT("settings");
   const ai = useAiEnabled();
+  // Keep mock and paused views intact. Tenant routes differ from platform operations.
+  if (ai.enabled && !ai.loading && (!supportsServiceRead("/regulatory-watch/proposals") || !supportsServiceRead("/regulatory-watch/sources"))) {
+    return (
+      <div data-screen="AIA-03" className="flex flex-1 flex-col">
+        <PageHeader title={t("regwatch.title")} meta={t("regwatch.subtitle")} />
+        <PageBody width="narrow">
+          <p role="status">{settings("integrations.notAvailable")}</p>
+        </PageBody>
+      </div>
+    );
+  }
+  return <WatchContent ai={ai} />;
+}
+
+function WatchContent({ ai }: { ai: ReturnType<typeof useAiEnabled> }) {
+  const t = useT("purser");
   const [view, setView] = useParam("view");
   const [statusParam, setStatus] = useParam("status");
   const [pack, setPack] = useParam("pack");
