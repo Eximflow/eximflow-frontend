@@ -171,6 +171,31 @@ describe("History (W-06)", () => {
 
 describe("Import wizard (IMX-02)", () => {
   afterEach(() => resetImportsMock());
+  it("waits for contact errors and refreshes both counts after a Tab correction", async () => {
+    const form = new FormData();
+    const file = new File(["Name,Company\nAlpha,\nBeta,\n"], "contacts.csv", { type: "text/csv" });
+    Object.defineProperty(file, "text", { value: async () => "Name,Company\nAlpha,\nBeta,\n" });
+    form.set("file", file);
+    form.set("kind", "contacts");
+    const uploaded = await callOp("upload", { form } as never);
+    const job = await callOp("confirm_mapping", { path: { import_id: uploaded.id }, body: { columns: [{ column: 0, field: "contact_name" }, { column: 1, field: "legal_name" }] } });
+    renderWithProviders(<ImportWizard closeHref="/settings/data" resume={job} />);
+    expect(screen.queryByText("All rows look right.")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Continue" })).toBeNull();
+    const grid = await screen.findByRole("grid");
+    expect(screen.getByText("2 with problems")).toBeTruthy();
+    fireEvent.keyDown(grid, { key: "ArrowRight" });
+    fireEvent.keyDown(grid, { key: "ArrowRight" });
+    fireEvent.keyDown(grid, { key: "A" });
+    const editor = screen.getByRole("textbox");
+    fireEvent.change(editor, { target: { value: "Synthetic Buyer" } });
+    fireEvent.keyDown(editor, { key: "Tab" });
+    expect(await screen.findByText("1 ready")).toBeTruthy();
+    expect(screen.getByText("1 with problems")).toBeTruthy();
+    expect(await screen.findByText("1 row still has problems")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Skip the rest/ }));
+    expect(screen.getByRole("button", { name: /Create 1 contact/ })).toBeEnabled();
+  });
   it("offers both required parent keys and a party import correction for detected contacts", async () => {
     renderWithProviders(<ImportWizard closeHref="/settings/data" resume={{
       id: "detected", kind: "contacts", filename: "buyers.csv", headers: ["Name", "Country", "Role", "City", "Email"],
