@@ -21,6 +21,7 @@ import { useShipLabels, useShipT } from "../i18n";
 import { TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
 import dynamic from "next/dynamic";
+import { NewShipmentDialog } from "../new-shipment-dialog";
 import { GROUP_IDS, useShipmentGroups } from "./groups";
 import { ShipmentPreviewRail, useActiveRowStore } from "./preview-rail";
 
@@ -29,7 +30,6 @@ const CalendarView = dynamic(() => import("./views").then((m) => m.CalendarView)
 const MapView = dynamic(() => import("./views").then((m) => m.MapView));
 const ShipmentCard = dynamic(() => import("./views").then((m) => m.ShipmentCard));
 const TimelineView = dynamic(() => import("./views").then((m) => m.TimelineView));
-const NewShipmentDialog = dynamic(() => import("../new-shipment-dialog").then((m) => m.NewShipmentDialog));
 
 const CATEGORIES = ["chemicals", "pharma", "textiles", "agri", "food", "engineering", "ceramics", "electronics", "other"] as const;
 const VIEWS = ["list", "board", "timeline", "calendar", "map"] as const;
@@ -45,8 +45,7 @@ export function ShipmentsScreen() {
   const purser = useAiFeature("purser");
   const me = useMe();
   const people = useShipmentPeople();
-  // Defer the first load, then let the native dialog close while mounted so Escape restores focus.
-  const [creating, setCreating] = useState<boolean | null>(null);
+  const [creating, setCreating] = useState(false);
   // Right rail: a preview of the row being looked at, where there's room for it beside the full table.
   const roomy = useMediaQuery("(min-width: 1860px)");
   const active = useActiveRowStore();
@@ -65,7 +64,7 @@ export function ShipmentsScreen() {
       });
     }, 6000);
   });
-  const newOpen = creating === true || params.get("new") === "1";
+  const newOpen = creating || params.get("new") === "1";
   const closeNew = () => {
     setCreating(false);
     if (params.get("new") === "1" && params.get("return") === "/") {
@@ -269,7 +268,7 @@ export function ShipmentsScreen() {
           )
         }
       </ListPage>
-      {(newOpen || creating !== null) && <NewShipmentDialog open={newOpen} onClose={closeNew} />}
+      <NewShipmentDialog open={newOpen} onClose={closeNew} />
       <BulkEditDialog
         open={!!bulk}
         onClose={() => setBulk(null)}
