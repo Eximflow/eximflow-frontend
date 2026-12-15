@@ -584,6 +584,7 @@
   "certs": {
     "title": "Certificats et fiches de données de sécurité",
     "subtitle": "Halal, BPF, REACH et FDS avec leur date d’expiration. Ce qui expire sous 60 jours s’affiche en orange.",
+    "register": "Enregistrer le certificat",
     "add": "Ajouter un certificat",
     "emptyTitle": "Aucun certificat pour l’instant",
     "emptyBody": "Chargez certificats et fiches de données de sécurité pour que documents et acheteurs reçoivent la version en vigueur.",

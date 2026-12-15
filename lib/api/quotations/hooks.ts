@@ -60,8 +60,8 @@ export function useQuotationVersions(id: string | null | undefined) {
 }
 
 /** QUO-03 the saved (or prefilled) cost sheet. */
-export function useCostSheet(id: string | null | undefined, opts: { enabled?: boolean } = {}) {
-  return useQuery({ queryKey: quotationKeys.costSheet(id ?? ""), queryFn: () => quotationsApi.costSheet(id as string), enabled: !!id && (opts.enabled ?? true) });
+export function useCostSheet(id: string | null | undefined, opts: { enabled?: boolean; currency?: string } = {}) {
+  return useQuery({ queryKey: quotationKeys.costSheet(id ?? ""), queryFn: () => quotationsApi.costSheet(id as string), refetchOnMount: (query) => opts.currency && query.state.data?.currency !== opts.currency ? "always" : true, enabled: !!id && (opts.enabled ?? true) });
 }
 
 /** QUO-03 the pack's rate per programme and line (ADR 0138); a read-only preview. */

@@ -570,6 +570,7 @@
   "certs": {
     "title": "Certificati e schede di sicurezza",
     "subtitle": "Halal, GMP, REACH e SDS con la loro scadenza. Quelli in scadenza entro 60 giorni appaiono in ambra.",
+    "register": "Registra certificato",
     "add": "Aggiungi certificato",
     "emptyTitle": "Nessun certificato ancora",
     "emptyBody": "Carichi certificati e schede di sicurezza, così documenti e acquirenti ricevono quello attuale.",

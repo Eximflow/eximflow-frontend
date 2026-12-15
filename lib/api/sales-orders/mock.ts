@@ -68,7 +68,7 @@ import type {
 } from "@/lib/api/sales/types";
 import type { CreditExposure, OrderInvoice, OrderLc, OrderPayments, SalesOrdersApi, ShipmentPick } from "./api";
 import { salesOrdersHttp } from "./http";
-import { defaultPicks, pickValue } from "./logic";
+import { defaultPicks, pickValue, purchaseLine } from "./logic";
 import { isTaxRate } from "@/lib/api/core/tax-rate";
 import { adoptShipmentFromOrder, nextShipmentRef } from "@/lib/api/shipments/mock/adapter";
 
@@ -194,7 +194,7 @@ function creditHold(so: SalesOrder): SalesOrder["credit_hold"] {
     decided_at: null,
     decided_by: null,
     decision_note: null,
-    exposure_amount: exposure.toFixed(digitsOf(x.base_currency)),
+    exposure_amount: after.toFixed(digitsOf(x.base_currency)),
     id: `hold-${so.id}`,
     limit_amount: limit,
     limit_id: x.binding_limit_id,
@@ -566,7 +566,12 @@ function createPurchaseOrders(id: string, body: PurchaseOrderSplitRequest | null
       skipped.push({ line_id: ln.id, line_no: ln.line_no, reason });
       continue;
     }
-    groups.set(ln.supplier_id!, [...(groups.get(ln.supplier_id!) ?? []), ln]);
+    const active = purchaseLine(ln);
+    if (!active) {
+      skipped.push({ line_id: ln.id, line_no: ln.line_no, reason: "cancelled" });
+      continue;
+    }
+    groups.set(ln.supplier_id!, [...(groups.get(ln.supplier_id!) ?? []), active]);
   }
   if (!groups.size) throw conflict("No lines are ready for purchase orders. Give each line a supplier and a cost.");
   const noCost = [...groups.values()].flat().filter((l) => !l.unit_cost).map((l) => l.line_no);

@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "đối tác mới khách hàng người mua nhà cung cấp công ty giao nhận đại lý"
   },
+  "kyc": {
+    "heading": "Hồ sơ xác minh khách hàng",
+    "file": "Tệp đính kèm",
+    "type": "Loại tài liệu",
+    "expiry": "Ngày hết hạn",
+    "add": "Thêm tài liệu KYC",
+    "more": "Tải thêm tệp",
+    "trade_licence": "Giấy phép kinh doanh",
+    "company_registration": "Đăng ký doanh nghiệp",
+    "tax_registration": "Đăng ký thuế",
+    "import_export_licence": "Giấy phép xuất nhập khẩu",
+    "bank_letter": "Thư ngân hàng",
+    "beneficial_ownership": "Chủ sở hữu hưởng lợi",
+    "identity_document": "Giấy tờ tùy thân",
+    "address_proof": "Bằng chứng địa chỉ",
+    "sanctions_declaration": "Tuyên bố về lệnh trừng phạt",
+    "credit_report": "Báo cáo tín dụng",
+    "other": "Khác"
+  },
   "files": {
     "description": "Giấy chứng nhận đăng ký, giấy phép và chứng từ KYC của đối tác này."
   },

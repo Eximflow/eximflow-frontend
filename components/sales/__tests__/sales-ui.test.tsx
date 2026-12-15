@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { resetSalesMock, salesDb } from "@/lib/api/sales";
-import { salesOrdersApi, proformaForm } from "@/lib/api/sales-orders";
+import { salesOrderKeys, salesOrdersApi, proformaForm } from "@/lib/api/sales-orders";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { ToastProvider } from "@/components/ui/toast";
 import { serverQuery } from "../list-query";
@@ -14,6 +14,8 @@ import { proformaPaper } from "../orders/proforma-paper";
 import { ReasonDialog } from "../reason-dialog";
 import { useStageMoves } from "../stage-moves";
 import { formatMoneyParts } from "@/lib/format";
+import { PurchaseOrdersDialog } from "../orders/order-dialogs";
+import { sid } from "@/lib/api/sales/fixtures/directory";
 import { CreditPanel } from "../credit-panel";
 import { NewQuotationDialog } from "../quotations/new-quotation-dialog";
 import { SalesOrderScreen } from "../orders/order-screen";
@@ -134,15 +136,50 @@ describe("SO-08 credit panel", () => {
     expect(screen.getByTestId("credit-panel").textContent).toContain(formatMoneyParts({ amount: x.total, currency: x.base_currency }).amount);
   });
 
+  it("shows the converted 2500 USD hold at 84 INR with 0.01 excess", async () => {
+    const excess = "0.01";
+    const credit_hold = { status: "pending", reason: "over_limit", amounts_visible: true, currency: "INR", order_amount: "210000", exposure_amount: "210000", limit_amount: "209999.99", over_by: excess };
+    renderWithProviders(<CreditPanel partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "held", total_amount: "2500", currency: "USD", credit_hold }} />);
+    const snapshot = await screen.findByTestId("credit-hold-amounts");
+    const amount = (value: string) => formatMoneyParts({ amount: value, currency: "INR" }).amount;
+    expect(snapshot.textContent).toContain(amount("210000"));
+    expect(snapshot.textContent).toContain(amount(credit_hold.limit_amount));
+    expect(snapshot.querySelector("dd:last-of-type")?.textContent).toContain(amount(excess));
+    expect(snapshot.textContent).not.toContain(amount("420000"));
+  });
+
+  it.each([[false, "pending"], [true, "approved"], [true, "rejected"]] as const)("never shows hidden or inactive hold values (%s, %s)", async (amounts_visible, status) => {
+    const credit_hold = { status, amounts_visible, reason: "over_limit", currency: "INR", exposure_amount: "87654321" };
+    renderWithProviders(<CreditPanel partyId="c0000000-0000-4000-8000-000000000004" order={{ id: "held", total_amount: "2500", currency: "USD", credit_hold }} />);
+    await screen.findByTestId("credit-panel");
+    expect(screen.queryByTestId("credit-hold-amounts")).toBeNull();
+    expect(document.body.textContent).not.toContain(formatMoneyParts({ amount: "87654321", currency: "INR" }).amount);
+  });
+
+  it("shows a missing-rate hold without claiming the credit limit was exceeded", async () => {
+    const order = { id: "", total_amount: "29800", currency: "USD", credit_hold: { status: "pending", reason: "fx_rate_missing" } };
+    renderWithProviders(<CreditPanel held partyId="c0000000-0000-4000-8000-000000000004" order={order} />);
+    expect(await screen.findByText("Held for credit approval")).toBeInTheDocument();
+    expect(screen.queryByText(/This order is over/)).toBeNull();
+    expect(screen.getByText(/missing exchange rate/)).toBeInTheDocument();
+  });
+
   it("AC3 confirming an order over the buyer's limit answers with a pending hold: the dialog stays open and shows the live exposure", async () => {
     const buyer = "c0000000-0000-4000-8000-000000000004";
     const order = salesDb().salesOrders.list({ filter: (o) => o.status === "pi_issued" || o.status === "draft" })[0];
     salesDb().salesOrders.update(order.id, { customer_id: buyer, currency: "USD", total_amount: "5000000.00" });
-    renderWithProviders(<SalesOrderScreen id={order.id} />);
+    const { client } = renderWithProviders(<SalesOrderScreen id={order.id} />);
+    const states: string[] = [];
+    const stop = client.getQueryCache().subscribe(() => {
+      const cached = client.getQueryData<{ status: string }>(salesOrderKeys.detail(order.id));
+      if (cached) states.push(cached.status);
+    });
     await userEvent.click(await screen.findByRole("button", { name: /^Confirm order$/ }, { timeout: 4000 }));
     const dialog = await screen.findByRole("dialog");
     await userEvent.click(within(dialog).getByRole("button", { name: /^Confirm order$/ }));
     expect(await within(dialog).findByText("Held for credit approval", undefined, { timeout: 4000 })).toBeInTheDocument();
+    stop();
+    expect(states).not.toContain("confirmed");
     expect(salesDb().salesOrders.get(order.id).credit_hold?.status).toBe("pending");
     expect(salesDb().salesOrders.get(order.id).status).not.toBe("confirmed");
     const x = await salesOrdersApi.creditExposure(buyer);
@@ -165,4 +202,14 @@ it("opens a party quotation without saving and creates exactly one draft on subm
   expect(salesDb().quotations.list({}).length).toBe(before + 1);
   const id = push.mock.calls[0][0].split("/").pop();
   expect(salesDb().quotations.get(id)).toMatchObject({ customer_id: buyer.id, currency: "USD" });
+});
+
+it("shows cancelled demand as a warning and prevents a purchase when all lines are cancelled", async () => {
+  const so = await salesOrdersApi.get(sid("so", 8));
+  const lines = so.lines.map((l) => ({ ...l, quantity: "8.25", cancelled_qty: "8.25" }));
+  renderWithProviders(<PurchaseOrdersDialog open onClose={() => {}} so={{ ...so, lines }} />);
+  const dialog = within(await screen.findByRole("dialog"));
+  expect(dialog.getAllByText(/^Cancelled 8.25/)).toHaveLength(lines.length);
+  expect(dialog.queryByText(/8.25 .* ×/)).toBeNull();
+  expect(dialog.getByRole("button", { name: "Create purchase orders" })).toBeDisabled();
 });

@@ -1918,6 +1918,8 @@
       "rate": "Geben Sie den Kurs ein, z. B. 83,33.",
       "rate_positive": "Der Kurs {pair} muss größer als null sein.",
       "date": "Wählen Sie das Datum, für das der Kurs gilt.",
+      "invalid_day": "Ungültiges Kalenderdatum.",
+      "repeat_day": "Für dieses Währungspaar ist in den eingefügten Zeilen bereits ein Kurs für dieses Datum vorhanden.",
       "date_format": "Schreiben Sie das Datum als JJJJ-MM-TT."
     },
     "numbering": {

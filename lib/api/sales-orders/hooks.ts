@@ -4,6 +4,7 @@
 import { keepPreviousData, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { callOp, defineMockOp, hasMockOp, opKey, type OpResult } from "@/lib/api/core/ops";
 import { mockResponse } from "@/lib/api/core/mock";
+import { etagFor } from "@/lib/api/core/etag";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { requestAiDraft } from "@/lib/api/sales/ai-drafts";
@@ -132,6 +133,8 @@ export function useTransitionSalesOrder() {
   return useMutation({
     mutationFn: ({ id, body, version }: { id: string; body: SalesOrderTransition; version?: number }) => salesOrdersApi.transition(id, body, version),
     onMutate: async ({ id, body }) => {
+      // A successful HTTP response can still mean a pending credit hold.
+      if (body.to === "confirmed") return;
       const snap = await snapshot(qc, SALES_DOMAIN);
       for (const [key, data] of snap) {
         if (data && typeof data === "object" && "groups" in (data as object)) qc.setQueryData(key, moveInBoard(data as Parameters<typeof moveInBoard>[0], id, body.to));
@@ -293,5 +296,17 @@ export function useCompanyBankAccounts(currency: string | null | undefined) {
     queryFn: async () => (await callOp("list_bank_accounts", { query: { limit: 50 } })).items,
     select: (items: CompanyBankAccount[]) => [...items].filter((a) => !a.archived_at).sort((a, b) => Number(b.currency === currency) - Number(a.currency === currency) || Number(b.is_default) - Number(a.is_default)),
     staleTime: 5 * 60_000,
+  });
+}
+
+/** Credit approval also confirms the order. Wait for the server to enforce the limits and transition. */
+export function useDecideCredit() {
+  const qc = useQueryClient();
+  return useMutation({
+    retry: false,
+    mutationFn: ({ id, version, decision }: { id: string; version: number; decision: "approve" | "reject" }) =>
+      callOp("decide_credit", { path: { sales_order_id: id }, body: { decision }, ifMatch: etagFor(version) }),
+    onSuccess: (so) => qc.setQueryData(salesOrderKeys.detail(so.id), so),
+    onSettled: () => invalidateSales(qc, [["parties", "exposure"]]),
   });
 }

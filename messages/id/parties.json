@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "mitra baru pelanggan pemasok pembeli forwarder PPJK"
   },
+  "kyc": {
+    "heading": "Dokumen KYC",
+    "file": "Berkas terlampir",
+    "type": "Jenis dokumen",
+    "expiry": "Tanggal kedaluwarsa",
+    "add": "Tambah dokumen KYC",
+    "more": "Muat berkas lainnya",
+    "trade_licence": "Izin usaha",
+    "company_registration": "Pendaftaran perusahaan",
+    "tax_registration": "Pendaftaran pajak",
+    "import_export_licence": "Izin impor/ekspor",
+    "bank_letter": "Surat bank",
+    "beneficial_ownership": "Pemilik manfaat",
+    "identity_document": "Dokumen identitas",
+    "address_proof": "Bukti alamat",
+    "sanctions_declaration": "Pernyataan sanksi",
+    "credit_report": "Laporan kredit",
+    "other": "Lainnya"
+  },
   "files": {
     "description": "Sertifikat pendaftaran, lisensi, dan dokumen KYC untuk mitra ini."
   },

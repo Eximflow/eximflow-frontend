@@ -1918,6 +1918,8 @@
       "rate": "Masukkan kursnya, seperti 83,33.",
       "rate_positive": "Kurs {pair} harus lebih dari nol.",
       "date": "Pilih tanggal kurs ini berlaku.",
+      "invalid_day": "Tanggal tidak valid.",
+      "repeat_day": "Baris yang ditempel sudah memuat kurs untuk pasangan mata uang ini pada tanggal tersebut.",
       "date_format": "Tulis tanggal dengan format YYYY-MM-DD."
     },
     "numbering": {

@@ -1,4 +1,5 @@
 import "@/components/ui/__tests__/helpers";
+import { CutoffsDialog } from "../cutoffs-dialog";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { setApiMode } from "@/lib/api/core/config";
@@ -160,4 +161,18 @@ it("waits for goods before loading shipping instructions for booking cut-offs", 
   } finally {
     read.mockRestore();
   }
+});
+
+it("saves SI and VGM together against successive shipment revisions", async () => {
+  const facts = { ...shipmentContext(SHIPMENT_IDS.s0418) };
+  const close = vi.fn();
+  const booking = structuredClone(opsOf(facts.id).bookings[0]);
+  render(<Providers><CutoffsDialog facts={facts} booking={booking} dgOn={false} onClose={close} /></Providers>);
+  for (const kind of ["si", "vgm"]) {
+    const row = await screen.findByTestId("cutoff-edit-" + kind);
+    fireEvent.click(within(row).getByRole("button", { name: /^Clear ·/ }));
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Save 2 changes" }));
+  await waitFor(() => expect(opsOf(facts.id).bookings[0]).toMatchObject({ si_cutoff: null, vgm_cutoff: null }));
+  expect(close).toHaveBeenCalledOnce();
 });

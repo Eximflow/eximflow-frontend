@@ -13,7 +13,7 @@ import { useToast } from "@/components/ui";
 import { REQUIREMENT_TRANSITIONS, QUOTATION_TRANSITIONS, SALES_ORDER_TRANSITIONS, SALES_ROUTES, canTransition, type PipelineKind } from "@/lib/api/sales";
 import { useTransitionEnquiry } from "@/lib/api/enquiries";
 import { useExpireQuotation, useRejectQuotation } from "@/lib/api/quotations";
-import { useTransitionSalesOrder } from "@/lib/api/sales-orders";
+import { creditHeld, useTransitionSalesOrder } from "@/lib/api/sales-orders";
 import { CancelledError, useReasonPrompt } from "./reason-dialog";
 import { useSalesAccess, useSalesT, useSalesTx } from "./shared";
 
@@ -90,7 +90,12 @@ export function useStageMoves() {
         }
         let why: string | undefined;
         if (ts === "cancelled") why = await reason.ask({ title: t("cancelOrder.title", { ref: r.ref }), confirmLabel: t("actions.cancelOrder"), tone: "danger" });
-        await orderMove.mutateAsync({ id: r.id, body: { to: ts as never, reason: why ?? null }, version: r.version });
+        const result = await orderMove.mutateAsync({ id: r.id, body: { to: ts as never, reason: why ?? null }, version: r.version });
+        if (ts === "confirmed" && creditHeld(result)) {
+          setNonce((n) => n + 1);
+          toast(result.credit_hold?.reason === "fx_rate_missing" ? t("credit.heldFx") : t("credit.heldTitle"), { tone: "block" });
+          return;
+        }
       }
       toast(t("pipeline.moved", { ref: r.ref, status: tx(`status.${ts}`) }), { tone: "ok" });
     } catch (err) {

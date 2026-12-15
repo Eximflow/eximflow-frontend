@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 // SO-02 Sales order record — one order and every action on it. Tabs: SO-02a Overview and terms · SO-02b Lines and
 // schedule · SO-02c Documents required · SO-02d Purchasing · SO-02e Shipments · SO-02f Payments · SO-02g History.
 // Hosts SO-03 Attach buyer PO, SO-04 Amend, SO-05 Cancel/short-close, SO-06 Shipment, SO-07 POs, SO-08 Credit check.
@@ -35,18 +37,20 @@ import {
   taxRateText,
 } from "@/lib/api/sales-orders";
 import { supplierName } from "@/lib/api/sales/directory";
-import { ProcurementPanel } from "./procurement-panel";
 import { orderExportControlKey, unresolvedProblems, type UnresolvedProblem } from "@/lib/api/export-controls";
 import { ExportControlPanel } from "./export-control-panel";
 import { AgentField } from "./agent-field"; // #143
 import { AttachPoDialog, CancelLinesDialog, PurchaseOrdersDialog } from "./order-dialogs";
-import { AmendDialog } from "./amend-dialog";
-import { ShipmentDialog } from "./shipment-dialog";
-import { PaymentsTab } from "./payments-tab";
 import { ShippedBar } from "./orders-screen";
+import { CreditDecision } from "./credit-decision";
 import { CreditPanel } from "../credit-panel";
 import { ReasonDialog } from "../reason-dialog";
 import { Amount, ChainStrip, Qty, SalesStatus, Section, qty, salesDependentHref, useSalesAccess, useSalesT, useSalesTx, ScrollX } from "../shared";
+
+const AmendDialog = dynamic(() => import("./amend-dialog").then((m) => m.AmendDialog));
+const ShipmentDialog = dynamic(() => import("./shipment-dialog").then((m) => m.ShipmentDialog));
+const PaymentsTab = dynamic(() => import("./payments-tab").then((m) => m.PaymentsTab));
+const ProcurementPanel = dynamic(() => import("./procurement-panel").then((m) => m.ProcurementPanel));
 
 type DialogKind = null | "po" | "amend" | "cancelLines" | "shipment" | "pos" | "cancel" | "confirm";
 
@@ -109,11 +113,9 @@ export function SalesOrderScreen({ id }: { id: string }) {
 
   // Confirming over the buyer's limit comes back as a credit hold (202 with a pending hold): keep the
   // dialog open and show the backend's live exposure for this buyer.
-  const [held, setHeld] = useState(false);
   const [ecProblems, setEcProblems] = useState<UnresolvedProblem[] | null>(null);
   const [ecAttention, setEcAttention] = useState(0);
   const showHold = () => {
-    setHeld(true);
     void qc.invalidateQueries({ queryKey: salesOrderKeys.credit(so?.customer_id ?? "") });
   };
   const clearExportControl = () => {
@@ -155,7 +157,6 @@ export function SalesOrderScreen({ id }: { id: string }) {
         return { label: t("actions.issueProforma"), hidden: !access.canWrite, onClick: issuePi, disabledReason: issue.isPending ? t("common.loading") : actions.issuePi.allowed ? null : actions.issuePi.reason };
       case "confirm":
         return { label: t("actions.confirmOrder"), hidden: !access.canWrite, onClick: () => {
-            setHeld(false);
             setDialog("confirm");
           }, disabledReason: actions.confirm.allowed ? null : actions.confirm.reason };
       case "create_purchase_orders":
@@ -266,6 +267,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                         <OrderLinesTable so={so} costs={access.canSeeCosts} />
                       </Section>
                       {(so.status === "draft" || so.status === "pi_issued") && <CreditPanel partyId={so.customer_id} order={so} />}
+                      {creditHeld(so) && access.canDecide && <CreditDecision key={`${so.credit_hold?.id}-${so.version}`} order={so} />}
                     </div>
                   ),
                 },
@@ -421,7 +423,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
             }
           >
             <DialogBody>
-              <CreditPanel partyId={so.customer_id} order={so} held={held} />
+              <CreditPanel partyId={so.customer_id} order={so} held={creditHeld(so)} />
             </DialogBody>
           </Dialog>
         </>

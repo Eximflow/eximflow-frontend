@@ -140,6 +140,7 @@ describe("ac2_states_and_permissions", () => {
     perms = [];
     renderScreen();
     expect(await screen.findByText("Your role can’t open Open demand")).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/signed in as null/i);
     expect(ALL_ITEMS.find((i) => i.id === "openDemand")).toMatchObject({ href: "/purchasing/demand", permission: "trade:read", group: "buy" });
   });
 

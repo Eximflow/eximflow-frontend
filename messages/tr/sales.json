@@ -289,6 +289,9 @@
     "overdue": "{amount} gecikmiş",
     "used": "Kullanılan limit: %{pct}",
     "unconverted": "{amounts} sayılmadı: döviz kuru yok.",
+    "heldFx": "Kredi kontrolü için döviz kuru eksik. Sipariş onaylanmadı.",
+    "approveOrder": "Krediyi onayla ve siparişi doğrula",
+    "rejectRequest": "Kredi talebini reddet",
     "heldTitle": "Kredi onayı için beklemede",
     "heldBody": "Bu sipariş alıcının kredi limitinin üzerinde olduğu için kesinleştirilmedi. Aşağıdaki rakamlar alıcının canlı riskidir; kredi onayı siparişi kesinleştirir."
   },

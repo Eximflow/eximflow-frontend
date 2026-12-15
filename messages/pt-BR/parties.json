@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "novo parceiro cliente fornecedor comprador agente de carga despachante"
   },
+  "kyc": {
+    "heading": "Documentos de identificação KYC",
+    "file": "Arquivo anexado",
+    "type": "Tipo de documento",
+    "expiry": "Data de validade",
+    "add": "Adicionar documento KYC",
+    "more": "Carregar mais arquivos",
+    "trade_licence": "Licença comercial",
+    "company_registration": "Registro empresarial",
+    "tax_registration": "Registro fiscal",
+    "import_export_licence": "Licença de importação/exportação",
+    "bank_letter": "Carta bancária",
+    "beneficial_ownership": "Beneficiário final",
+    "identity_document": "Documento de identidade",
+    "address_proof": "Comprovante de endereço",
+    "sanctions_declaration": "Declaração de sanções",
+    "credit_report": "Relatório de crédito",
+    "other": "Outro"
+  },
   "files": {
     "description": "Certificados de inscrição, licenças e documentos KYC deste parceiro."
   },

@@ -1918,6 +1918,8 @@
       "rate": "請輸入匯率，例如 83.33。",
       "rate_positive": "{pair} 的匯率必須大於零。",
       "date": "請選擇此匯率所屬的日期。",
+      "invalid_day": "日期無效。",
+      "repeat_day": "貼上的資料列中已有此貨幣對當天的匯率。",
       "date_format": "請以 YYYY-MM-DD 格式輸入日期。"
     },
     "numbering": {

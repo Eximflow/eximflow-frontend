@@ -138,6 +138,7 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
   const submit = async () => {
     const b = body();
     const errs: Record<string, string> = {};
+    if (!policy) errs.policy_id = text("policy_not_open");
     if (!f.shipment) errs.shipment_id = t("insurance.form.shipmentRequired");
     if (!f.departure_date) errs.departure_date = t("insurance.form.dateRequired");
     for (const i of issues) errs[i.field] = errs[i.field] ?? text(i.code);
@@ -263,7 +264,7 @@ export function DeclarationForm({ open, onClose, declaration, policies, initialP
           {figures && policy?.marine ? (
             <Calculation invoice={{ amount: f.invoice, currency: cur }} freight={needsFreight ? { amount: f.freight, currency: cur } : null} incoterm={f.incoterm} figures={figures} minPremium={policy.marine.min_premium} />
           ) : (
-            <p className="m-0 py-1 text-[13px] text-ink-4">{t("insurance.declaration.calcEmpty")}</p>
+            <p className="m-0 py-1 text-[13px] text-ink-4">{policy ? t("insurance.declaration.calcEmpty") : text("policy_not_open")}</p>
           )}
         </section>
       </form>

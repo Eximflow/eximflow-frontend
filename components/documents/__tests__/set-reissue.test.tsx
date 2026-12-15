@@ -198,14 +198,14 @@ describe("set reissue (DOC-10, #247)", () => {
     const reissue = vi.spyOn(documentsApi, "reissueDocumentSet");
     reissue.mockRejectedValueOnce(mockError(422, "server words", { code: "reissue_not_supported", document_id: pl }, "Validation failed"));
     reissue.mockRejectedValueOnce(mockError(409, "server words", { code: "document_superseded", document_id: ci }));
-    await open();
+    const list = await open();
     const dialog = await openDialog();
     fireEvent.click(within(dialog).getByRole("button", { name: "Reissue documents" }));
     await waitFor(() => expect(within(dialog).getByRole("alert").textContent).toBe("Packing list PL/0415/26 wasn't redrafted: This type of document can't be reissued."));
     fireEvent.click(within(dialog).getByRole("button", { name: "Reissue documents" }));
     await waitFor(() => expect(within(dialog).getByRole("alert").textContent).toBe("Commercial invoice INV/0415/26 wasn't redrafted: A newer version of this document exists. Open the latest one."));
-    // nothing changed: still two badges, still a draft with the action, no toast
-    expect(screen.getAllByTestId("out-of-date-badge")).toHaveLength(2);
+    // nothing changed: still two badges in the set, still a draft with the action, no toast
+    expect(within(list).getAllByTestId("out-of-date-badge")).toHaveLength(2);
     expect(screen.queryByText(/^Redrafted/)).toBeNull();
     expect((await documentsApi.documentSet(SET())).version).toBe(set.version);
   });
@@ -270,4 +270,15 @@ describe("set reissue (DOC-10, #247)", () => {
     expect(await screen.findByRole("button", { name: /retry|try again/i }, { timeout: 5000 })).toBeTruthy();
     expect(action()).toBeNull();
   });
+});
+
+it("retains the register warning in the source picker and after reselecting the invoice", async () => {
+  const list = await open();
+  const invoice = screen.getByRole("checkbox", { name: /Commercial invoice/i });
+  const source = within(invoice.closest("li")!);
+  expect(await source.findByText("Out of date")).toBeTruthy();
+  fireEvent.click(invoice);
+  expect(rowsOf(list)).toHaveLength(2);
+  fireEvent.click(invoice);
+  expect(within(rowsOf(list)[2]).getByText("Out of date")).toBeTruthy();
 });

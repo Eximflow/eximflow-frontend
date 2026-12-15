@@ -145,6 +145,20 @@ describe("STK-03 allocate dialog", () => {
     expect(version).toBe(1);
   });
 
+  it.each([["50.0000", false], ["50.1200", false], ["50.1234", true]] as const)(
+    "checks significant fractional places in the suggested quantity %s",
+    async (take, invalid) => {
+      const plan = await mockStockApi.suggestFefo({ product_id: (await mockStockApi.lot(lotId(7))).product_id, quantity: "51" });
+      vi.spyOn(mockStockApi, "suggestFefo").mockResolvedValueOnce({ ...plan, lots: [{ ...plan.lots[0], take }] });
+      const user = userEvent.setup();
+      renderWithProviders(<AllocateDialog lotId={lotId(7)} onClose={vi.fn()} />);
+      await user.type(await screen.findByLabelText(/Quantity needed/), "51");
+      await user.click(screen.getByRole("button", { name: "Suggest lots" }));
+      await screen.findByRole("button", { name: /Reserve from 1 lot/ });
+      expect(Boolean(screen.queryByText(/Use at most 3 decimals/i))).toBe(invalid);
+    },
+  );
+
   it("discards suggestions as soon as demand changes", async () => {
     const user = userEvent.setup();
     renderWithProviders(<AllocateDialog lotId={lotId(7)} onClose={vi.fn()} />);

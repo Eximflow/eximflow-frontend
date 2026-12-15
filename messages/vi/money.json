@@ -609,7 +609,7 @@
       "other": "Khác"
     },
     "reasons": {
-      "money_track_open": "Chưa thu đủ tiền",
+      "money_track_open": "Đang chờ thanh toán hoặc chứng từ xác nhận đã thu tiền",
       "invoice_unpaid": "Hóa đơn chưa được thanh toán",
       "incentive_not_credited": "Ưu đãi đã yêu cầu, chưa được ghi có",
       "actual_missing": "Chi phí chưa được lập hóa đơn",

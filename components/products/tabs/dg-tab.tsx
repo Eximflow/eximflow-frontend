@@ -52,8 +52,8 @@ export function DangerousGoodsTab({ product: p, readOnly }: { product: ProductDe
     return (
       <Section>
         <div className="flex flex-col items-start gap-2 px-5 py-8">
-          <IconShield size={20} className="text-ink-4" />
-          <p className="m-0 text-[14px] font-medium text-ink">{t("dg.notDg")}</p>
+          {p.is_dg ? <IconAlert size={20} className="text-warn-ink" /> : <IconShield size={20} className="text-ink-4" />}
+          <p className="m-0 text-[14px] font-medium text-ink">{p.is_dg ? t("list.dgGroup") : t("dg.notDg")}</p>
           <p className="m-0 max-w-prose text-[13px] text-ink-4">{p.is_dg ? t("dgTab.flaggedNoDetails") : t("dgTab.emptyBody")}</p>
           {!readOnly && (
             <Button size="sm" variant="primary" onClick={() => setEditing(true)}>

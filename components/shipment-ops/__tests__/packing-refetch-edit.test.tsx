@@ -107,3 +107,33 @@ describe("packing list: an edit typed while the post-save refetch is in flight",
     expect(marks.value).toBe("SECOND / MARKS typed during the save");
   });
 });
+
+it.each([false, true])("direct Finalize uses the saved revision and respects another edit (competing save: %s)", async (competing) => {
+  const id = SHIPMENT_IDS.s0418;
+  const before = (await mockPackingListsApi.get(id)).revision;
+  const save = vi.spyOn(mockPackingListsApi, "save");
+  const realFinalize = mockPackingListsApi.finalize.bind(mockPackingListsApi);
+  const finalize = vi.spyOn(mockPackingListsApi, "finalize").mockImplementation(async (shipmentId, opts) => {
+    if (competing) {
+      const current = await mockPackingListsApi.get(id);
+      await mockPackingListsApi.save(id, { ...toWrite(current), shipping_marks: "OTHER" }, { ifMatch: opts?.ifMatch });
+    }
+    return realFinalize(shipmentId, opts);
+  });
+  render(<PackingListScreen refId="EXP-0418" />, { wrapper: Providers });
+  await screen.findByText("From product packings");
+  const marks = await screen.findByRole("textbox", { name: /^Shipping marks/ });
+  fireEvent.change(marks, { target: { value: "LOCAL MARKS" } });
+  const btn = screen.getAllByRole("button", { name: "Finalize" })[0] as HTMLButtonElement;
+  await waitFor(() => expect(btn.disabled).toBe(false));
+  fireEvent.click(btn);
+  await waitFor(() => expect(finalize).toHaveBeenCalledTimes(1));
+  if (competing) {
+    await screen.findByRole("dialog");
+    expect(await mockPackingListsApi.get(id)).toMatchObject({ revision: before, shipping_marks: "OTHER", status: "draft" });
+  } else {
+    await waitFor(async () => expect(await mockPackingListsApi.get(id)).toMatchObject({ revision: before + 1, shipping_marks: "LOCAL MARKS", status: "final" }));
+  }
+  expect(save).toHaveBeenCalledTimes(competing ? 2 : 1);
+  expect(finalize).toHaveBeenCalledTimes(1);
+});

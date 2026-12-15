@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "新增 客戶 夥伴 供應商 買家 貨運代理 報關行"
   },
+  "kyc": {
+    "heading": "客戶身分驗證文件",
+    "file": "附件",
+    "type": "文件類型",
+    "expiry": "到期日",
+    "add": "新增KYC文件",
+    "more": "載入更多檔案",
+    "trade_licence": "營業執照",
+    "company_registration": "公司註冊",
+    "tax_registration": "稅務登記",
+    "import_export_licence": "進出口許可證",
+    "bank_letter": "銀行函件",
+    "beneficial_ownership": "實益擁有權",
+    "identity_document": "身分證件",
+    "address_proof": "地址證明",
+    "sanctions_declaration": "制裁聲明",
+    "credit_report": "信用報告",
+    "other": "其他"
+  },
   "files": {
     "description": "此客戶及夥伴的登記證書、許可證及 KYC 文件。"
   },

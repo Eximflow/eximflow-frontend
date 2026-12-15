@@ -204,6 +204,7 @@ function RegionSection() {
       <label className="flex flex-col gap-1.5">
         <span className="text-[13px] font-medium text-ink-2">{t("userMenu.language")}</span>
         <select
+          disabled={!mounted}
           value={locale}
           onChange={(e) => setLocale(e.target.value as Locale)}
           className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11"
@@ -218,7 +219,7 @@ function RegionSection() {
         <label htmlFor="tz" className="text-[13px] font-medium text-ink-2">
           {t("userMenu.timeZone")}
         </label>
-        <select id="tz" value={zone} onChange={(e) => changeZone(e.target.value)} className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11">
+        <select disabled={!mounted} id="tz" value={zone} onChange={(e) => changeZone(e.target.value)} className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11">
           {(zones.includes(zone) ? zones : [zone, ...zones]).map((z) => (
             <option key={z} value={z}>
               {z.replace(/_/g, " ")}
@@ -236,7 +237,7 @@ function RegionSection() {
           )}
         </span>
       </div>
-      <WeekStartField value={prefs.weekStart} workspaceDay={prefs.workspaceFirstDayOfWeek} onChange={setWeekStart} />
+      <WeekStartField disabled={!mounted} value={prefs.weekStart} workspaceDay={prefs.workspaceFirstDayOfWeek} onChange={setWeekStart} />
       <FormatsSample locale={prefs.formatLocale} fiscalMonth={prefs.fiscalYearStartMonth} currency={prefs.baseCurrency} />
     </div>
   );
@@ -247,13 +248,14 @@ function dayName(iso: number): string {
   return weekdayNames("long", 1)[iso - 1];
 }
 
-function WeekStartField({ value, workspaceDay, onChange }: { value: number | null; workspaceDay: number; onChange: (day: number | null) => void }) {
+function WeekStartField({ disabled, value, workspaceDay, onChange }: { disabled: boolean; value: number | null; workspaceDay: number; onChange: (day: number | null) => void }) {
   const t = useT("shell");
   const toast = useToast();
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-[13px] font-medium text-ink-2">{t("profile.weekStart")}</span>
       <select
+        disabled={disabled}
         value={value ?? ""}
         onChange={(e) => {
           const day = e.target.value ? Number(e.target.value) : null;

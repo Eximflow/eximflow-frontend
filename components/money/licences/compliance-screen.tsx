@@ -83,17 +83,21 @@ export function ComplianceScreen() {
             className="max-md:hidden"
           />
         </div>
+        {/* The calendar owns its cursor. Unmounting on an empty or loading range resets the month. */}
+        {view === "calendar" && (
+          <div className="max-md:hidden" aria-busy={q.isLoading}>
+            <Calendar label={t("compliance.title")} events={events} now={now} defaultMode="month" onRangeChange={onRange} caption={t("compliance.caption")} />
+          </div>
+        )}
         {q.error ? (
           <ErrorPanel error={q.error} onRetry={() => q.refetch()} />
         ) : q.isLoading ? (
           <Skeleton className="h-96 w-full" />
         ) : items.length === 0 ? (
-          <EmptyState drawing="doc" title={t("compliance.emptyTitle")}>
-            {t("compliance.empty")}
-          </EmptyState>
-        ) : view === "calendar" ? (
-          <div className="max-md:hidden">
-            <Calendar label={t("compliance.title")} events={events} now={now} defaultMode="month" onRangeChange={onRange} caption={t("compliance.caption")} />
+          <div className={view === "calendar" ? "md:hidden" : undefined}>
+            <EmptyState drawing="doc" title={t("compliance.emptyTitle")}>
+              {t("compliance.empty")}
+            </EmptyState>
           </div>
         ) : null}
         {!q.isLoading && !q.error && items.length > 0 && (

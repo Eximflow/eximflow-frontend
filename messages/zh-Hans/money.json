@@ -609,7 +609,7 @@
       "other": "其他"
     },
     "reasons": {
-      "money_track_open": "款项尚未收齐",
+      "money_track_open": "付款或收款证明仍待处理",
       "invoice_unpaid": "仍有未付款的发票",
       "incentive_not_credited": "已申请但尚未入账的奖励",
       "actual_missing": "尚未开票的费用",

@@ -2,7 +2,10 @@
 
 // PRD-03f Certificates and SDS (P1)
 import { useMemo, useState } from "react";
-import { DateText } from "@/components/patterns";
+import { getApiMode } from "@/lib/api/core/config";
+import { hasMockOp } from "@/lib/api/core/ops";
+import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
+import { DateText, ErrorPanel } from "@/components/patterns";
 import { Button, DateInput, Dialog, FileDrop, IconFile, IconPlus, Pill, Select, Skeleton, useToast } from "@/components/ui";
 import { ACCEPTED_TYPES, MAX_FILE_BYTES, uploadForm, useFiles, useUploadFile, type FileItem } from "@/lib/api/files";
 import { useT } from "@/lib/i18n";
@@ -15,8 +18,8 @@ export const CERT_KINDS = ["sds", "halal", "kosher", "gmp", "reach", "iso", "org
 export type CertKind = (typeof CERT_KINDS)[number];
 
 /**
- * FileLinkRead has no expiry yet (API_PLAN: /files + an expiry field). Until it does, the label carries the kind and
- * the expiry: "Halal · expires 2027-03-31". This reads it back.
+ * Keep the file label readable for older uploads. A structured certificate takes precedence over the label
+ * expiry, e.g. "Halal · expires 2027-03-31".
  */
 export function parseCertLabel(label: string | null | undefined, names: Partial<Record<CertKind, string>> = {}): { kind: CertKind | null; expires: string | null } {
   if (!label) return { kind: null, expires: null };
@@ -46,15 +49,45 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
   const lt = useLooseT("products");
   const today = useToday();
   const files = useFiles({ type: "product", id: p.id });
+  const common = useT("common");
+  const toast = useToast();
+  const errorText = useApiErrorText("products");
+  const enabled = getApiMode() !== "mock" || hasMockOp("list_product_certificates");
+  const path = { product_id: p.id };
+  const records = useInfiniteOp("list_product_certificates", { path }, { enabled, limit: 100 });
+  const create = useOpMutation("create_product_certificate", { invalidate: ["products", "calendar", "compliance"] });
+  const register = async (f: FileItem, kind: CertKind, expires: string | null) => {
+    if (!enabled || records.items.some((r) => r.document_id === f.document_id)) return;
+    try {
+      await create.mutateAsync({
+        path,
+        idempotencyKey: `product-cert-${p.id}-${f.document_id}`,
+        body: {
+          document_id: f.document_id,
+          certificate_type: kind === "reach" ? "reach_registration" : kind === "coa" ? "other" : kind,
+          name: lt(`certs.kinds.${kind}`),
+          valid_to: expires,
+        },
+      });
+      toast(t("certs.added"), { tone: "ok" });
+    } catch (err) {
+      toast(errorText(err), { tone: "block" });
+    }
+  };
   const [adding, setAdding] = useState(false);
   const kindNames = useMemo(() => Object.fromEntries(CERT_KINDS.map((k) => [k, lt(`certs.kinds.${k}`)])) as Record<CertKind, string>, [lt]);
   const certs = useMemo(
     () =>
       (files.items as FileItem[])
-        .map((f) => ({ f, ...parseCertLabel(f.label, kindNames) }))
-        .filter((x) => x.kind)
+        .filter((f) => f.subject_type === "product" && f.subject_id === p.id && f.is_current)
+        .map((f) => {
+          const parsed = parseCertLabel(f.label, kindNames);
+          const record = records.items.find((r) => r.document_id === f.document_id);
+          return { f, kind: parsed.kind, expires: record ? record.valid_to : parsed.expires, record };
+        })
+        .filter((x) => x.kind || x.record)
         .sort((a, b) => (a.expires ?? "9999").localeCompare(b.expires ?? "9999")),
-    [files.items, kindNames],
+    [files.items, kindNames, records.items, p.id],
   );
 
   return (
@@ -70,6 +103,8 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
         ) : undefined
       }
     >
+      {files.query.error && <ErrorPanel compact error={files.query.error} onRetry={() => void files.query.refetch()} />}
+      {records.query.error && <ErrorPanel compact error={records.query.error} onRetry={() => void records.query.refetch()} />}
       {files.query.isLoading ? (
         <div className="flex flex-col gap-2 p-4">
           {[0, 1].map((i) => (
@@ -84,7 +119,7 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
         </div>
       ) : (
         <ul className="m-0 list-none divide-y divide-line-soft p-0">
-          {certs.map(({ f, kind, expires }) => {
+          {certs.map(({ f, kind, expires, record }) => {
             const s = certTone(expires, today);
             return (
               <li key={f.link_id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-5">
@@ -93,7 +128,7 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
                     <IconFile size={16} />
                   </span>
                   <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-[13.5px] font-medium text-ink">{lt(`certs.kinds.${kind}`)}</span>
+                    <span className="truncate text-[13.5px] font-medium text-ink">{record?.name ?? lt(`certs.kinds.${kind}`)}</span>
                     <span className="truncate text-[12px] text-ink-4">
                       {f.original_filename} · <DateText value={f.linked_at} />
                     </span>
@@ -104,17 +139,28 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
                 ) : (
                   <Pill>{t("certs.noExpiry")}</Pill>
                 )}
+                {!readOnly && kind && enabled && !record && records.query.isSuccess && !records.hasMore && (
+                  <Button size="sm" disabled={create.isPending || records.query.isFetching || create.data?.document_id === f.document_id} aria-label={`${t("certs.register")} · ${f.original_filename}`} onClick={() => void register(f, kind, expires)}>
+                    {t("certs.register")}
+                  </Button>
+                )}
               </li>
             );
           })}
         </ul>
       )}
-      {adding && <AddCertificateDialog product={p} onClose={() => setAdding(false)} />}
+      {(files.hasMore || records.hasMore) && (
+        <Button onClick={() => {
+          if (files.hasMore) void files.loadMore();
+          if (records.hasMore) void records.loadMore();
+        }}>{common("actions.loadMore")}</Button>
+      )}
+      {adding && <AddCertificateDialog product={p} register={enabled ? register : undefined} onClose={() => setAdding(false)} />}
     </Section>
   );
 }
 
-function AddCertificateDialog({ product: p, onClose }: { product: ProductDetail; onClose: () => void }) {
+function AddCertificateDialog({ product: p, register, onClose }: { product: ProductDetail; register?: (f: FileItem, kind: CertKind, expires: string | null) => Promise<void>; onClose: () => void }) {
   const t = useT("products");
   const lt = useLooseT("products");
   const toast = useToast();
@@ -144,9 +190,11 @@ function AddCertificateDialog({ product: p, onClose }: { product: ProductDetail;
               setError(null);
               if (!file) return;
               try {
-                await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, certLabel(lt(`certs.kinds.${kind}`), expires || null)) } as never);
-                toast(t("certs.added"), { tone: "ok" });
+                const uploaded = await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, certLabel(lt(`certs.kinds.${kind}`), expires || null)) } as never);
+                // A successful upload is durable. Retry registration on its row, never re-upload it.
                 onClose();
+                if (register) await register(uploaded, kind, expires || null);
+                else toast(t("certs.added"), { tone: "ok" });
               } catch (err) {
                 setError(errorText(err));
               }

@@ -584,6 +584,7 @@
   "certs": {
     "title": "Zertifikate und Sicherheitsdatenblätter",
     "subtitle": "Halal, GMP, REACH und SDB mit ihrem Ablaufdatum. Läuft es innerhalb von 60 Tagen ab, wird es gelb markiert.",
+    "register": "Zertifikat registrieren",
     "add": "Zertifikat hinzufügen",
     "emptyTitle": "Noch keine Zertifikate",
     "emptyBody": "Laden Sie Zertifikate und Sicherheitsdatenblätter hoch, damit Dokumente und Käufer das aktuelle erhalten.",

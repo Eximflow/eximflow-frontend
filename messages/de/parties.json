@@ -832,6 +832,25 @@
   "palette": {
     "addKeywords": "neu Kunde Lieferant Käufer Spediteur Zollbeauftragter Geschäftspartner Partner"
   },
+  "kyc": {
+    "heading": "KYC-Unterlagen",
+    "file": "Angehängte Datei",
+    "type": "Dokumenttyp",
+    "expiry": "Ablaufdatum",
+    "add": "KYC-Dokument hinzufügen",
+    "more": "Weitere Dateien laden",
+    "trade_licence": "Gewerbeschein",
+    "company_registration": "Handelsregistereintrag",
+    "tax_registration": "Steuerregistrierung",
+    "import_export_licence": "Einfuhr-/Ausfuhrlizenz",
+    "bank_letter": "Bankschreiben",
+    "beneficial_ownership": "Wirtschaftlich Berechtigte",
+    "identity_document": "Ausweisdokument",
+    "address_proof": "Adressnachweis",
+    "sanctions_declaration": "Sanktionserklärung",
+    "credit_report": "Bonitätsauskunft",
+    "other": "Sonstiges"
+  },
   "files": {
     "description": "Registrierungsurkunden, Lizenzen und KYC-Dokumente für diesen Geschäftspartner."
   },

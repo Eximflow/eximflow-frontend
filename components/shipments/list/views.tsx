@@ -6,7 +6,8 @@
 // Map (lanes POL→POD with counts and vessel positions).
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useMemo } from "react";
+import { addDays, dayKey } from "@/lib/dates";
+import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { Flag, MoneyText, Skeleton, useToast } from "@/components/ui";
 import { WorldMap } from "@/components/ui/map";
@@ -175,8 +176,10 @@ export function CalendarView({ filter }: { filter: (id: string) => boolean }) {
   const t = useShipT();
   const L = useShipLabels();
   const now = useNow(60_000);
-  // The calendar pages through weeks itself: load this week and the next five (and last week).
-  const weeks = [-1, 0, 1, 2, 3, 4, 5].map((n) => isoWeekOf(new Date(now + n * 7 * DAY).toISOString().slice(0, 10)));
+  const [range, setRange] = useState<{ from: string; to: string } | null>(null);
+  // The first visible day can be mid-week. Include the preceding week for spillover days.
+  const anchor = range?.from ?? dayKey(now);
+  const weeks = [-1, 0, 1, 2, 3, 4, 5].map((n) => isoWeekOf(addDays(anchor, n * 7)));
   const w0 = useShipmentsCalendar(weeks[0]);
   const w1 = useShipmentsCalendar(weeks[1]);
   const w2 = useShipmentsCalendar(weeks[2]);
@@ -208,7 +211,7 @@ export function CalendarView({ filter }: { filter: (id: string) => boolean }) {
     }));
   return (
     <div className="p-4 md:px-6">
-      <Calendar label={t("list.title")} events={events} now={now} caption={w1.data?.timezone ? t("list.calendar.zone", { zone: w1.data.timezone }) : undefined} />
+      <Calendar onRangeChange={setRange} label={t("list.title")} events={events} now={now} caption={w1.data?.timezone ? t("list.calendar.zone", { zone: w1.data.timezone }) : undefined} />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api/core/errors";
 import { setApiMode } from "@/lib/api/core/config";
 import { setTokenSource } from "@/lib/auth/token";
 import { sid } from "@/lib/api/sales/fixtures/directory";
-import { resetSalesMock } from "@/lib/api/sales/mock/db";
+import { resetSalesMock, salesDb } from "@/lib/api/sales/mock/db";
 import { requestAiDraft } from "@/lib/api/sales/ai-drafts";
 import { salesOrdersApi } from "../mock";
 import { mockShipmentsApi } from "@/lib/api/shipments/mock/adapter";
@@ -146,6 +146,13 @@ describe("sales orders mock: cancel and short-close (SO-05)", () => {
 });
 
 describe("sales orders mock: purchase orders and shipments", () => {
+  it("never purchases the cancelled portion of supplier lines", async () => {
+    const order = await get(8);
+    salesDb().salesOrders.update(order.id, { lines: order.lines.map((l, i) => ({ ...l, quantity: "8.25", cancelled_qty: i ? "8.25" : "2.50" })) });
+    const split = await salesOrdersApi.createPurchaseOrders(order.id, null);
+    expect(split.purchase_orders[0].lines.map((l) => l.quantity)).toEqual(["5.75"]);
+  });
+
   it("creates one PO per supplier and skips lines already ordered", async () => {
     const split = await salesOrdersApi.createPurchaseOrders(SO(8), null);
     expect(split.purchase_orders).toHaveLength(1);

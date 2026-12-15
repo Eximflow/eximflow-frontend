@@ -609,7 +609,7 @@
       "other": "Autre"
     },
     "reasons": {
-      "money_track_open": "Encaissement pas encore complet",
+      "money_track_open": "Paiement ou justificatif d’encaissement en attente",
       "invoice_unpaid": "Factures encore impayées",
       "incentive_not_credited": "Incitations demandées, pas encore créditées",
       "actual_missing": "Coûts pas encore facturés",

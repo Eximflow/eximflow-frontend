@@ -1918,6 +1918,8 @@
       "rate": "Kuru girin, ör. 83,33.",
       "rate_positive": "{pair} kuru sıfırdan büyük olmalı.",
       "date": "Kurun geçerli olduğu tarihi seçin.",
+      "invalid_day": "Geçersiz tarih.",
+      "repeat_day": "Yapıştırılan satırlarda bu döviz çifti ve tarih için zaten bir kur var.",
       "date_format": "Tarihi YYYY-AA-GG biçiminde yazın."
     },
     "numbering": {

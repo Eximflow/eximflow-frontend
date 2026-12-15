@@ -173,3 +173,17 @@ describe("STK-01 by lot", () => {
     expect(q.get("location_id")).toBe("w1");
   });
 });
+
+it.each(["LOT-2026-0001", "BATCH-SEED-1"])("finds product stock by %s without replacing the product balance with lot quantities", async (term) => {
+  extra = "q=" + term;
+  stubHttp((u) => {
+    if (u.includes("/stock?")) return json({ items: [schemaRow, { ...schemaRow, product_id: "other", product_sku: "OTHER" }], next_cursor: null });
+    if (u.includes("/lots?")) return json({ items: [schemaLot], next_cursor: null });
+    return null;
+  });
+  renderWithProviders(<StockScreen />);
+  const row = (await screen.findByText("BAS-1121")).closest<HTMLElement>('[role="row"]')!;
+  expect(within(row).getByText("9,600")).toBeTruthy();
+  expect(screen.queryByText("OTHER")).toBeNull();
+  expect(new URL(urls.find((u) => u.includes("/lots?"))!).searchParams.get("q")).toBe(term);
+});

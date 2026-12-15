@@ -152,7 +152,7 @@ function ReportFacts({
   labels: ReportLabels;
   hidden: string[];
 }) {
-  const { tl } = useReportsT();
+  const { tl, has } = useReportsT();
   const facts = FACTS[result.key] ?? [];
   return (
     <dl
@@ -175,13 +175,15 @@ function ReportFacts({
       {facts.map((f) => {
         const col = result.columns.find((c) => c.key === f.column);
         const isHidden = hidden.includes(f.column);
+        const columnKey = `columns.${result.key}.${f.column}`;
+        const factKey = `facts.${f.column}`;
         return (
           <div
             key={f.column}
             className="flex min-w-0 flex-col gap-1 bg-panel px-4 py-3"
           >
             <dt className="truncate text-[12px] text-ink-4">
-              {col ? labels.column(col) : tl(`facts.${f.column}`)}
+              {col ? labels.column(col) : has(columnKey) ? tl(columnKey) : has(factKey) ? tl(factKey) : tl("viewer.hiddenForRole")}
               {col?.aggregate === "max"
                 ? ` · ${tl("viewer.agg.max")}`
                 : col?.aggregate === "avg"

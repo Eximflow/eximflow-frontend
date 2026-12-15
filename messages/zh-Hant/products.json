@@ -584,6 +584,7 @@
   "certs": {
     "title": "證書及安全資料表",
     "subtitle": "清真、GMP、REACH 及 SDS，並列出到期日。60 日內到期會顯示為橙黃色。",
+    "register": "登記證書",
     "add": "新增證書",
     "emptyTitle": "尚未有證書",
     "emptyBody": "上載證書及安全資料表，讓文件及買家取得最新版本。",

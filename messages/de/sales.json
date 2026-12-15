@@ -289,6 +289,9 @@
     "overdue": "{amount} überfällig",
     "used": "{pct} % des Limits genutzt",
     "unconverted": "{amounts} nicht gezählt: kein Wechselkurs.",
+    "heldFx": "Für die Kreditprüfung fehlt ein Wechselkurs. Der Auftrag wurde nicht bestätigt.",
+    "approveOrder": "Kredit genehmigen und Auftrag bestätigen",
+    "rejectRequest": "Kreditantrag ablehnen",
     "heldTitle": "Zur Bonitätsfreigabe zurückgehalten",
     "heldBody": "Dieser Auftrag liegt über dem Kreditlimit des Käufers und wurde daher nicht bestätigt. Die unten stehenden Zahlen sind das aktuelle Obligo des Käufers; eine Bonitätsfreigabe bestätigt ihn."
   },

@@ -114,6 +114,17 @@ describe("cancel, amend and PO split", () => {
     expect(validateAmend(order, f2, amendBody(order, { header: {}, lines: [] }, "drop"))).toEqual({ "removed.1": "Line 1 is on a shipment or purchase order and can't be removed." });
   });
 
+  it("excludes cancelled quantities without changing the order or repeating a purchased line", () => {
+    const order = so(8);
+    const lines = order.lines.map((l) => ({ ...l, quantity: "8.25", cancelled_qty: "8.25" }));
+    expect(poSplitPreview({ ...order, lines }, new Set())).toMatchObject({ ready: false, groups: [] });
+    lines[0].cancelled_qty = "2.50";
+    expect(poSplitPreview({ ...order, lines }, new Set()).groups[0].lines.map((l) => l.quantity)).toEqual(["5.75"]);
+    expect(lines[0].quantity).toBe("8.25");
+    expect(poSplitPreview({ ...order, lines }, new Set([lines[0].id])).ready).toBe(false);
+    expect(poSplitPreview(order, new Set(), []).ready).toBe(false);
+  });
+
   it("previews the supplier split like the server", () => {
     const preview = poSplitPreview(so(8), new Set());
     expect(preview.ready).toBe(true);
@@ -190,6 +201,7 @@ describe("proforma, buyer PO and credit", () => {
     expect(creditHeld({ credit_hold: { status: "pending" } })).toBe(true);
     expect(creditHeld({ credit_hold: { status: "approved" } })).toBe(false);
     expect(creditHeld({ credit_hold: null })).toBe(false);
+    expect(creditHeld({ status: "confirmed", credit_hold: { status: "pending" } })).toBe(false);
   });
 });
 

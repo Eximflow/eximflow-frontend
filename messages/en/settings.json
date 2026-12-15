@@ -1918,6 +1918,8 @@
       "rate": "Enter the rate, like 83.33.",
       "rate_positive": "The {pair} rate must be more than zero.",
       "date": "Choose the date the rate is for.",
+      "invalid_day": "Invalid calendar date.",
+      "repeat_day": "This currency pair already has a rate for this date in the pasted rows.",
       "date_format": "Write the date as YYYY-MM-DD."
     },
     "numbering": {
