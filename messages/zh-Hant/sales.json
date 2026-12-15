@@ -290,6 +290,8 @@
     "used": "已使用額度 {pct}%",
     "unconverted": "{amounts} 未計入：未有匯率。",
     "heldFx": "缺少匯率，無法完成信用檢查。訂單尚未確認。",
+    "approveOrder": "核准授信並確認訂單",
+    "rejectRequest": "拒絕授信申請",
     "heldTitle": "待信用批准",
     "heldBody": "此訂單超出買家的信用額度，因此未獲確認。下列數字為買家的即時風險；經信用批准後即可確認。"
   },

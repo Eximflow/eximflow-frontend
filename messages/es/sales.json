@@ -290,6 +290,8 @@
     "used": "{pct} % del límite usado",
     "unconverted": "{amounts} no se cuenta: no hay tipo de cambio.",
     "heldFx": "Falta un tipo de cambio para comprobar el crédito. El pedido no se ha confirmado.",
+    "approveOrder": "Aprobar el crédito y confirmar el pedido",
+    "rejectRequest": "Rechazar la solicitud de crédito",
     "heldTitle": "Retenido para aprobación de crédito",
     "heldBody": "Este pedido supera el límite de crédito del comprador, por lo que no se confirmó. Las cifras de abajo son la exposición actual del comprador; una aprobación de crédito lo confirma."
   },
