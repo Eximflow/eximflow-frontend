@@ -93,8 +93,14 @@ export function useRequiredDocuments(id: string | null | undefined, mode?: Trans
 }
 
 /** SO-08 the buyer's exposure vs credit limit (get_exposure). */
-export function useCreditExposure(partyId: string | null | undefined) {
-  return useQuery({ queryKey: salesOrderKeys.credit(partyId ?? ""), queryFn: () => salesOrdersApi.creditExposure(partyId as string), enabled: !!partyId, staleTime: 60_000 });
+export function useCreditExposure(partyId: string | null | undefined, orderId?: string, version?: number) {
+  const key = salesOrderKeys.credit(partyId ?? "");
+  return useQuery({
+    queryKey: orderId ? [...key, orderId, version] : key,
+    queryFn: () => salesOrdersApi.creditExposure(partyId as string, orderId),
+    enabled: !!partyId,
+    staleTime: 60_000,
+  });
 }
 
 export function useCreateSalesOrder() {

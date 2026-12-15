@@ -229590,7 +229590,7 @@
     },
     "/api/v1/parties/{party_id}/exposure": {
       "get": {
-        "description": "Open orders + shipped, not invoiced + unpaid invoices, across every entity, in the\nworkspace base currency; amounts without a rate within 30 days are listed apart.",
+        "description": "Open orders + shipped, not invoiced + unpaid invoices, across every entity, in the\nworkspace base currency; amounts without a rate within 30 days are listed apart. Supply order_id\nfor a read-only confirmation preview including one visible draft or PI-issued order for\nthis party. Unknown conversions cannot establish the projected total.",
         "operationId": "get_exposure",
         "parameters": [
           {
@@ -229601,6 +229601,23 @@
               "format": "uuid",
               "title": "Party Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Order Id"
             }
           }
         ],

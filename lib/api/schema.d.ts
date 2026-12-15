@@ -9577,7 +9577,9 @@ export interface paths {
         /**
          * What the customer owes or has committed to, against its limits
          * @description Open orders + shipped, not invoiced + unpaid invoices, across every entity, in the
-         *     workspace base currency; amounts without a rate within 30 days are listed apart.
+         *     workspace base currency; amounts without a rate within 30 days are listed apart. Supply order_id
+         *     for a read-only confirmation preview including one visible draft or PI-issued order for
+         *     this party. Unknown conversions cannot establish the projected total.
          */
         get: operations["get_exposure"];
         put?: never;
@@ -110298,7 +110300,9 @@ export interface operations {
     };
     get_exposure: {
         parameters: {
-            query?: never;
+            query?: {
+                order_id?: string | null;
+            };
             header?: never;
             path: {
                 party_id: string;
