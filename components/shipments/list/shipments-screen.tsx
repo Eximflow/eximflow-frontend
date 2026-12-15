@@ -45,7 +45,8 @@ export function ShipmentsScreen() {
   const purser = useAiFeature("purser");
   const me = useMe();
   const people = useShipmentPeople();
-  const [creating, setCreating] = useState(false);
+  // Defer the first load, then let the native dialog close while mounted so Escape restores focus.
+  const [creating, setCreating] = useState<boolean | null>(null);
   // Right rail: a preview of the row being looked at, where there's room for it beside the full table.
   const roomy = useMediaQuery("(min-width: 1860px)");
   const active = useActiveRowStore();
@@ -64,7 +65,7 @@ export function ShipmentsScreen() {
       });
     }, 6000);
   });
-  const newOpen = creating || params.get("new") === "1";
+  const newOpen = creating === true || params.get("new") === "1";
   const closeNew = () => {
     setCreating(false);
     if (params.get("new") === "1" && params.get("return") === "/") {
@@ -268,7 +269,7 @@ export function ShipmentsScreen() {
           )
         }
       </ListPage>
-      {newOpen && <NewShipmentDialog open onClose={closeNew} />}
+      {(newOpen || creating !== null) && <NewShipmentDialog open={newOpen} onClose={closeNew} />}
       <BulkEditDialog
         open={!!bulk}
         onClose={() => setBulk(null)}
