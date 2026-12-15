@@ -833,7 +833,7 @@
     "addKeywords": "nouveau tiers client fournisseur acheteur transitaire commissionnaire"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "Documents de vérification KYC",
     "file": "Fichier joint",
     "type": "Type de document",
     "expiry": "Date d’expiration",

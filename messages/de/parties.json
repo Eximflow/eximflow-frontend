@@ -833,7 +833,7 @@
     "addKeywords": "neu Kunde Lieferant Käufer Spediteur Zollbeauftragter Geschäftspartner Partner"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "KYC-Unterlagen",
     "file": "Angehängte Datei",
     "type": "Dokumenttyp",
     "expiry": "Ablaufdatum",

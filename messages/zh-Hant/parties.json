@@ -833,7 +833,7 @@
     "addKeywords": "新增 客戶 夥伴 供應商 買家 貨運代理 報關行"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "客戶身分驗證文件",
     "file": "附件",
     "type": "文件類型",
     "expiry": "到期日",

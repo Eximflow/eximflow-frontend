@@ -833,7 +833,7 @@
     "addKeywords": "新建 往来单位 客户 供应商 买家 货代 报关行"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "客户身份验证文件",
     "file": "附件",
     "type": "文件类型",
     "expiry": "到期日",

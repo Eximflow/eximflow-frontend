@@ -833,7 +833,7 @@
     "addKeywords": "새 거래처 고객 공급업체 바이어 포워더 관세사"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "고객 확인 서류",
     "file": "첨부 파일",
     "type": "문서 유형",
     "expiry": "만료일",

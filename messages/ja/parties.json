@@ -833,7 +833,7 @@
     "addKeywords": "新規 取引先 得意先 仕入先 買主 フォワーダー 通関業者"
   },
   "kyc": {
-    "heading": "KYC",
+    "heading": "本人確認書類",
     "file": "添付ファイル",
     "type": "書類の種類",
     "expiry": "有効期限",
