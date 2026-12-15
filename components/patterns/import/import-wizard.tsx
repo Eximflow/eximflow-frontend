@@ -18,6 +18,7 @@ import {
   isImportKind,
   useConfirmImport,
   useConfirmMapping,
+  useImport,
   useImportRows,
   useImportTemplate,
   useUpdateImportRow,
@@ -123,8 +124,10 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
   const confirmMapping = useConfirmMapping();
   const updateRow = useUpdateImportRow();
   const confirm = useConfirmImport();
-  const invalid = useImportRows(step === "fix" || step === "confirm" ? (job?.id ?? null) : null, ["invalid"]);
-  const duplicates = useImportRows(step === "fix" || step === "confirm" ? (job?.id ?? null) : null, ["duplicate"]);
+  const reviewId = step === "fix" || step === "confirm" ? (job?.id ?? null) : null;
+  const review = useImport(reviewId);
+  const invalid = useImportRows(reviewId, ["invalid"]);
+  const duplicates = useImportRows(reviewId, ["duplicate"]);
   const [fixRows, setFixRows] = useState<FixRow[] | null>(null);
   const tpl = template.data ?? TEMPLATES[kind];
   const fieldLabel = (fld: ImportField) => tpl.fields.find((x) => x.field === fld)?.header ?? fld;
@@ -190,7 +193,7 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
   );
   const toFix = (r: ImportRow): FixRow => ({ id: String(r.row_number), __row: r.row_number, __version: r.version, __errors: Object.fromEntries(r.errors.filter((e) => e.field).map((e) => [e.field!, e.message])), ...(r.values as Record<string, string>) });
   const rows = fixRows ?? invalid.items.map(toFix);
-  const stillInvalid = rows.filter((r) => Object.keys(r.__errors).length > 0).length;
+
 
   const onFixChange = async (next: FixRow[]) => {
     const prev = rows;
@@ -222,7 +225,11 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
   };
 
   const current = step === "done" ? STEPS.length : STEPS.indexOf(step);
-  const summary: Partial<ImportJob["summary"]> = job?.summary ?? {};
+  const summary: Partial<ImportJob["summary"]> = review.data?.id === reviewId ? review.data.summary : (job?.summary ?? {});
+  // Row saves invalidate get_import. The server counts all pages, including errors without a field.
+  const stillInvalid = summary.invalid ?? 0;
+  const waiting = review.isPending || (step === "fix" && invalid.query.isPending);
+  const blocked = review.error || (step === "fix" && invalid.query.error);
 
   return (
     <div data-screen="IMX-02" className={cn("flex min-h-[var(--dvh)] flex-col bg-canvas", className)}>
@@ -440,6 +447,8 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
                 <p className="m-0 text-[13.5px] text-ink-3">{t("import.fixBody")}</p>
                 {invalid.query.error ? (
                   <ErrorPanel error={invalid.query.error} onRetry={() => invalid.query.refetch()} compact />
+                ) : waiting ? (
+                  <span role="status">{t("common.loading")}</span>
                 ) : (
                   <GridEditor label={t("import.fixTitle")} columns={fixColumns} rows={rows} onChange={(n) => void onFixChange(n)} newRow={() => ({ id: "", __row: 0, __version: 0, __errors: {} })} rowNoun={t("import.rowNoun")} minRows={0} />
                 )}
@@ -459,10 +468,12 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
               </details>
             )}
             <div className="flex flex-wrap items-center justify-end gap-2">
-              {step === "fix" ? (
+              {review.error ? (
+                <ErrorPanel error={review.error} onRetry={() => review.refetch()} compact />
+              ) : blocked || waiting ? null : step === "fix" ? (
                 <>
                   <span className="me-auto text-[12.5px] text-ink-4">{stillInvalid ? t("import.stillInvalid", { count: stillInvalid }) : t("import.allFixed")}</span>
-                  <button type="button" onClick={() => setStep("confirm")} className="h-9 rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink touch:h-11 max-md:w-full">
+                  <button type="button" disabled={updateRow.isPending || review.isFetching} onClick={() => setStep("confirm")} className="h-9 rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink touch:h-11 max-md:w-full">
                     {stillInvalid ? t("import.skipRest") : t("import.continue")}
                   </button>
                 </>
@@ -471,7 +482,7 @@ function ImportWizardSteps({ kind: fixedKind, kinds = ["parties", "products", "c
                   <button type="button" onClick={() => setStep((summary.invalid ?? 0) > 0 ? "fix" : "map")} className="h-9 rounded-control px-3 text-[13px] text-ink-3 hover:bg-hover touch:h-11">
                     {t("import.back")}
                   </button>
-                  <button type="button" disabled={confirm.isPending || (summary.valid ?? 0) === 0} onClick={() => void finish()} className="h-9 rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink disabled:opacity-40 touch:h-11 max-md:flex-1">
+                  <button type="button" disabled={confirm.isPending || review.isFetching || review.data?.status !== "validated" || (summary.valid ?? 0) === 0} onClick={() => void finish()} className="h-9 rounded-control bg-ink px-4 text-[13px] font-medium text-on-ink disabled:opacity-40 touch:h-11 max-md:flex-1">
                     {confirm.isPending ? t("create.creating") : t("import.create", { count: summary.valid ?? 0, noun: recordNoun(summary.valid ?? 0) })}
                   </button>
                 </>
