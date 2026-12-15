@@ -289,3 +289,21 @@ test.describe("phone", () => {
     await noHorizontalScroll(page);
   });
 });
+
+test("UI-007 paid invoice balance fits narrow phones after realised FX loads", async ({ page }) => {
+  await as(page, "demo_finance");
+  await openInvoice(page, "INV-2026-0146");
+  const balance = page.getByRole("region", { name: "Balance" });
+  await expect(balance).toContainText("64,000");
+  await expect(balance.getByTestId("realised-fx-invoice")).toBeVisible();
+  await expect(page.getByRole("combobox", { name: /Tax treatment/ })).toContainText("Export under LUT, without payment of IGST");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  for (const width of [320, 360, 375, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    // Mobile browsers can expand innerWidth to the overflowing content. Compare with the requested CSS width.
+    await expect.poll(() => balance.evaluate((card, viewport) => {
+      const rect = card.getBoundingClientRect();
+      return Math.max(-rect.left, rect.right - viewport, card.scrollWidth - card.clientWidth, document.documentElement.scrollWidth - viewport);
+    }, width), { message: `Balance and page fit ${width}px` }).toBeLessThanOrEqual(1);
+  }
+});
