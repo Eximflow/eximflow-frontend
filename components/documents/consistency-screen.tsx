@@ -38,10 +38,18 @@ const CELL: Record<string, string> = {
 const cellOf = (r: ConsistencyRow, source: string): ConsistencyCell | undefined => r.cells.find((c) => c.source === source);
 const flagsOf = (c: ConsistencyCell | undefined) => c?.flags ?? [];
 const hasMissing = (r: ConsistencyRow) => r.cells.some((c) => c.status === "missing");
+// The API flags reference cells on findings only. An ok row may have no comparison at all.
+function agrees(row: ConsistencyRow) {
+  if (row.status !== "ok" || hasMissing(row)) return false;
+  const cells = row.cells.filter((c) => c.status !== "empty");
+  return new Set(cells.map((c) => c.source)).size >= 2 && cells.every((c) =>
+    c.status === "ok" && c.field_status !== "needs_review" && !!c.value?.trim() && c.value.trim() === cells[0].value?.trim()
+  );
+}
 /** Sort order: blocking, warning, info, a missing value, then the rows that agree. */
 const rank = (r: ConsistencyRow) => (r.status === "mismatch" ? (r.severity === "blocking" ? 0 : 1) : r.status === "info" ? 2 : hasMissing(r) ? 3 : 4);
 /** Rows that need a look: a finding, or a value the check expects and doesn't find. */
-const isProblem = (r: ConsistencyRow) => r.status !== "ok" || hasMissing(r);
+const isProblem = (r: ConsistencyRow) => !agrees(r);
 
 export function ConsistencyScreen({ shipmentId }: { shipmentId: string }) {
   const t = useDocT();
@@ -143,7 +151,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
       <header className="flex items-start justify-between gap-2">
         <div>
           <h2 className="m-0 text-[15px] font-semibold text-ink">{row.label}</h2>
-          <p className="m-0 text-[12.5px] text-ink-4">{info.reference ? t("consistency.reference", { source: labelOf(info.reference.source) }) : t("consistency.noReference")}</p>
+          <p className="m-0 text-[12.5px] text-ink-4">{info.reference ? t("consistency.reference", { source: labelOf(info.reference.source) }) : agrees(row) ? null : t("consistency.noReference")}</p>
         </div>
         <RowState row={row} />
       </header>
@@ -167,7 +175,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
           );
         })}
       </dl>
-      {info.recorded.length === 0 && info.unrecorded.length === 0 && <p className="m-0 text-[12.5px] text-ink-4">{row.status === "ok" ? t("consistency.agrees") : t("consistency.noFinding")}</p>}
+      {info.recorded.length === 0 && info.unrecorded.length === 0 && <p className="m-0 text-[12.5px] text-ink-4">{agrees(row) ? t("consistency.agrees") : t("consistency.noFinding")}</p>}
       {info.recorded.map((did) => {
         const d = byId.get(did);
         return d ? <DiscrepancyCard key={did} d={d} /> : <span key={did} className="skeleton h-24 rounded-card" />;
@@ -187,7 +195,7 @@ function Matrix({ shipmentId, m }: { shipmentId: string; m: ConsistencyRead }) {
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line-soft bg-panel px-4 py-3 md:px-5">
         <dl className="m-0 flex items-center gap-4 text-[13px]">
           {(["mismatch", "match"] as const).map((k) => {
-            const n = k === "mismatch" ? m.summary.mismatched_fields : m.summary.fields - m.summary.mismatched_fields;
+            const n = k === "mismatch" ? m.summary.mismatched_fields : m.rows.filter(agrees).length;
             return (
               <div key={k} className="flex items-baseline gap-1.5">
                 <dd className={cn("m-0 text-[18px] font-semibold tabular", k === "mismatch" && n ? "text-block-ink" : "text-ink")}>{n}</dd>
@@ -341,6 +349,7 @@ function RowState({ row, compact }: { row: ConsistencyRow; compact?: boolean }) 
   if (row.status === "mismatch") return <StatusText tone={SEVERITY_TONE[row.severity ?? "warning"]}>{t("consistency.state.mismatch")}</StatusText>;
   if (row.status === "info") return <StatusText tone="info">{t("consistency.state.info")}</StatusText>;
   if (hasMissing(row)) return <StatusText tone="warn">{t("consistency.state.missing")}</StatusText>;
+  if (!agrees(row)) return <StatusText tone="info">{t("consistency.state.info")}</StatusText>;
   return (
     <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-ok-ink">
       <IconCheckCircle size={13} />

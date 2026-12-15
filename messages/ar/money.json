@@ -609,7 +609,7 @@
       "other": "أخرى"
     },
     "reasons": {
-      "money_track_open": "لم يُستلم المبلغ كاملاً بعد",
+      "money_track_open": "الدفع أو إثبات التحصيل قيد الانتظار",
       "invoice_unpaid": "فواتير لم تُسدَّد بعد",
       "incentive_not_credited": "حوافز تمت المطالبة بها ولم تُقيَّد بعد",
       "actual_missing": "تكاليف لم تُفوتَر بعد",

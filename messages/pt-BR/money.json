@@ -609,7 +609,7 @@
       "other": "Outro"
     },
     "reasons": {
-      "money_track_open": "Recebimento ainda não concluído",
+      "money_track_open": "Pagamento ou comprovação do recebimento pendente",
       "invoice_unpaid": "Faturas ainda não pagas",
       "incentive_not_credited": "Incentivos solicitados, ainda não creditados",
       "actual_missing": "Custos ainda não faturados",
