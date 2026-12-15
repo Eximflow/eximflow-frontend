@@ -14,6 +14,8 @@ import { proformaPaper } from "../orders/proforma-paper";
 import { ReasonDialog } from "../reason-dialog";
 import { useStageMoves } from "../stage-moves";
 import { formatMoneyParts } from "@/lib/format";
+import { PurchaseOrdersDialog } from "../orders/order-dialogs";
+import { sid } from "@/lib/api/sales/fixtures/directory";
 import { CreditPanel } from "../credit-panel";
 import { NewQuotationDialog } from "../quotations/new-quotation-dialog";
 import { SalesOrderScreen } from "../orders/order-screen";
@@ -200,4 +202,14 @@ it("opens a party quotation without saving and creates exactly one draft on subm
   expect(salesDb().quotations.list({}).length).toBe(before + 1);
   const id = push.mock.calls[0][0].split("/").pop();
   expect(salesDb().quotations.get(id)).toMatchObject({ customer_id: buyer.id, currency: "USD" });
+});
+
+it("shows cancelled demand as a warning and prevents a purchase when all lines are cancelled", async () => {
+  const so = await salesOrdersApi.get(sid("so", 8));
+  const lines = so.lines.map((l) => ({ ...l, quantity: "8.25", cancelled_qty: "8.25" }));
+  renderWithProviders(<PurchaseOrdersDialog open onClose={() => {}} so={{ ...so, lines }} />);
+  const dialog = within(await screen.findByRole("dialog"));
+  expect(dialog.getAllByText(/^Cancelled 8.25/)).toHaveLength(lines.length);
+  expect(dialog.queryByText(/8.25 .* ×/)).toBeNull();
+  expect(dialog.getByRole("button", { name: "Create purchase orders" })).toBeDisabled();
 });

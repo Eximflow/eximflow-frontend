@@ -15,6 +15,7 @@ import { attachPoBody, openToCancel, poSplitPreview, useCancelSalesOrderLine, us
 import { supplierName } from "@/lib/api/sales/directory";
 import { applyBuyerPoDraft, buyerPoCurrent, buyerPoSubject } from "./draft-adapters";
 import { Amount, qty, useSalesT, useSalesTx, useToday } from "../shared";
+import { dec } from "@/lib/api/sales/decimal";
 import { formatMoney } from "@/lib/format";
 
 /* ------------------------------------------------------------------ SO-03 */
@@ -225,6 +226,8 @@ export function PurchaseOrdersDialog({ open, onClose, so }: { open: boolean; onC
   const [terms, setTerms] = useState("");
   const [error, setError] = useState<string | null>(null);
   const preview = poSplitPreview(so, ordered, suppliers);
+  const cancelled = so.lines.filter((l) => dec(l.cancelled_qty ?? "0").isPositive());
+  const allCancelled = so.lines.length > 0 && so.lines.every((l) => !openToCancel(l).isPositive());
 
   const submit = async () => {
     setError(null);
@@ -256,7 +259,12 @@ export function PurchaseOrdersDialog({ open, onClose, so }: { open: boolean; onC
       }
     >
       <DialogBody className="flex flex-col gap-4">
-        {preview.problem && <p className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">{preview.problem}</p>}
+        {cancelled.length > 0 && (
+          <div role="status" className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">
+            {cancelled.map((l) => <div key={l.id}>{t("order.cancelledQty", { n: l.line_no, qty: qty(l.cancelled_qty!), unit: l.unit })}</div>)}
+          </div>
+        )}
+        {!allCancelled && preview.problem && <p className="m-0 rounded-control bg-warn-tint px-3 py-2 text-[13px] text-warn-ink">{preview.problem}</p>}
         <ul className="m-0 flex list-none flex-col gap-3 p-0">
           {allSuppliers.map((sid) => {
             const g = preview.groups.find((x) => x.supplier_id === sid);
