@@ -25,6 +25,8 @@ export interface GridPicker<R extends GridRow> {
   search: (q: string) => Promise<PickerOption[]>;
   /** Patch for the row when an option is picked (fills description, unit, price…). */
   onPick: (row: R, option: PickerOption) => Partial<R>;
+  /** Metadata attached to a selected identity when filling down. Leave unrelated line edits alone. */
+  copySelection?: (source: R, target: R) => Partial<R>;
   /** Resolve pasted text to an option synchronously when it is an exact code (SKU), else null. */
   resolve?: (text: string) => PickerOption | null;
   /** Shown in the cell for the row's current value. */
