@@ -120057,6 +120057,7 @@ export interface operations {
                 stage?: string | null;
                 invoice_id?: string | null;
                 shipment_id?: string | null;
+                realisation_id?: string | null;
                 cursor?: string | null;
                 limit?: number | null;
             };
