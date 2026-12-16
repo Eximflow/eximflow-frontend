@@ -589,6 +589,7 @@
     "sample": "樣品編號",
     "quantity": "檢測數量",
     "results": "結果",
+    "resultNeeded": "請輸入結果或清除備註。",
     "resultsHint": "未檢測的參數請留空。",
     "limit": "限值",
     "resultFor": "{name}的結果",

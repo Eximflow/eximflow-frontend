@@ -589,6 +589,7 @@
     "sample": "Probenreferenz",
     "quantity": "Geprüfte Menge",
     "results": "Ergebnisse",
+    "resultNeeded": "Geben Sie ein Ergebnis ein oder löschen Sie die Anmerkungen.",
     "resultsHint": "Lassen Sie einen Parameter leer, wenn er nicht geprüft wurde.",
     "limit": "Grenzwert",
     "resultFor": "Ergebnis für {name}",

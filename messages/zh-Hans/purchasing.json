@@ -589,6 +589,7 @@
     "sample": "样品编号",
     "quantity": "检测数量",
     "results": "结果",
+    "resultNeeded": "请输入结果或清除备注。",
     "resultsHint": "未检测的参数请留空。",
     "limit": "限值",
     "resultFor": "{name}的结果",

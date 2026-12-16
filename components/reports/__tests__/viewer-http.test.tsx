@@ -63,7 +63,15 @@ function data(key: string, over: Record<string, unknown>) {
 const row = (id: string, ref: string, group: string) => ({ id, group, links: { shipment_ref: `s-${id}` }, values: { shipment_ref: ref, document: "Bill of lading", status: "awaiting_countersign" } });
 const block = (key: string, label: string) => ({ key, label, count: 1, values: {} });
 
-function stub() {
+const VISIBLE_AGEING = [
+  ...AGEING_COLUMNS,
+  ...["outstanding", "bucket_current", "bucket_1_30", "bucket_31_60", "bucket_61_90", "bucket_90_plus", "outstanding_base"].map((key) => col(key, "money", { currency: "INR", summable: true })),
+  col("base_rate", "rate"),
+  col("base_rate_date", "date"),
+];
+
+function stub(ageing?: { count: number; values: { outstanding_base?: unknown[] } }) {
+  const columns = ageing ? VISIBLE_AGEING : AGEING_COLUMNS;
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: string | Request) => {
@@ -75,8 +83,7 @@ function stub() {
           time_zone: "Asia/Kolkata",
           items: [
             definition("pending-documents", DOC_COLUMNS, [{ key: "shipment", label: "Shipment" }]),
-            // the role can't see the amount columns of ageing
-            definition("receivables-ageing", AGEING_COLUMNS, [{ key: "customer", label: "Customer" }]),
+            definition("receivables-ageing", columns, [{ key: "customer", label: "Customer" }]),
           ],
         });
       if (url.pathname.endsWith("/reports/pending-documents")) {
@@ -96,10 +103,10 @@ function stub() {
       if (url.pathname.endsWith("/reports/receivables-ageing"))
         return json(
           data("receivables-ageing", {
-            amounts_visible: false,
-            columns: AGEING_COLUMNS,
-            rows: [{ id: "a", group: null, links: { invoice_ref: "i1" }, values: { invoice_ref: "INV-1", customer: "Acme", days_overdue: 12 } }],
-            totals: { count: 1, values: {} },
+            amounts_visible: !!ageing,
+            columns,
+            rows: ageing?.count === 0 ? [] : [{ id: "a", group: null, links: { invoice_ref: "i1" }, values: { invoice_ref: "INV-1", customer: "Acme", days_overdue: 12 } }],
+            totals: ageing ?? { count: 1, values: {} },
           }),
         );
       return new Response("{}", { status: 404, headers: { "content-type": "application/json" } });
@@ -119,6 +126,22 @@ afterEach(() => {
 });
 
 describe("report viewer in http mode (#21)", () => {
+  it.each([
+    { count: 0, values: {}, expected: "—" },
+    { count: 3, values: {}, expected: "—" },
+    { count: 3, values: { outstanding_base: [{ amount: "0.00", currency: "INR" }] }, expected: "0" },
+    { count: 7, values: { outstanding_base: [{ amount: null, currency: "INR" }] }, expected: "—" },
+    { count: 7, values: { outstanding_base: [{ amount: "125.00", currency: "INR" }] }, expected: "125" },
+  ])("uses the invoice count and base outstanding for ageing ($count rows, $expected)", async ({ count, values, expected }) => {
+    stub({ count, values });
+    render(<Providers><ReportViewer reportKey="ageing" /></Providers>);
+    const label = await screen.findByText("Total (base)");
+    expect(label.nextElementSibling).toHaveTextContent(expected);
+    expect(screen.getByText("Invoices").nextElementSibling).toHaveTextContent(String(count));
+    expect(screen.queryByText("Hidden for your role")).toBeNull();
+    expect(screen.queryByText(/columns hidden for your role/i)).toBeNull();
+  });
+
   it("ac4_hidden_chip_no_amounts", async () => {
     render(
       <Providers>
@@ -128,7 +151,8 @@ describe("report viewer in http mode (#21)", () => {
     expect(await screen.findByText(/columns hidden for your role/i)).toBeInTheDocument();
     expect(await screen.findByText("INV-1")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("reports.facts.");
-    expect(screen.getByText("Total (base)")).toBeInTheDocument();
+    expect(screen.getByText("Total (base)").nextElementSibling).toHaveTextContent("Hidden for your role");
+    expect(screen.getByText("Invoices").nextElementSibling).toHaveTextContent("1");
     expect(screen.queryByText("Outstanding")).not.toBeInTheDocument();
     expect(screen.queryByText("0.00")).not.toBeInTheDocument();
   });

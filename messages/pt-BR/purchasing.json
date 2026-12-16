@@ -589,6 +589,7 @@
     "sample": "Referência da amostra",
     "quantity": "Quantidade ensaiada",
     "results": "Resultados",
+    "resultNeeded": "Insira um resultado ou apague as observações.",
     "resultsHint": "Deixe em branco o parâmetro que não foi ensaiado.",
     "limit": "Limite",
     "resultFor": "Resultado de {name}",

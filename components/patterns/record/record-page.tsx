@@ -320,6 +320,7 @@ export function RecordPage(p: RecordPageProps) {
 
   const isArchived = !!archived;
   const secondaryAll = (h.secondary ?? []).filter((a) => !a.hidden);
+  // Labels can all be empty while a lazy catalogue loads. Include the slot in action and fact keys.
   const secondaryShown = secondaryAll.slice(0, wide ? 3 : 1);
   // Secondary actions that don't fit move to the top of the more menu.
   const overflow: MenuItem[] = secondaryAll.slice(secondaryShown.length).map((a, i) => ({
@@ -403,8 +404,8 @@ export function RecordPage(p: RecordPageProps) {
           </div>
           {(primary || secondaryShown.length > 0) && (
             <div className="flex flex-wrap items-center gap-2 max-md:fixed max-md:inset-x-0 max-md:bottom-[calc(64px+env(safe-area-inset-bottom))] max-md:z-[60] max-md:flex-nowrap max-md:border-t max-md:border-line max-md:bg-panel/95 max-md:px-4 max-md:py-2 max-md:backdrop-blur">
-              {secondaryShown.map((a) => (
-                <ActionButton key={a.label} action={a} variant="secondary" />
+              {secondaryShown.map((a, i) => (
+                <ActionButton key={`${i}:${a.label}`} action={a} variant="secondary" />
               ))}
               {primary && (
                 <span className="max-md:flex-1 max-md:[&>*]:w-full">
@@ -417,8 +418,8 @@ export function RecordPage(p: RecordPageProps) {
         {h.tracks}
         {h.facts && h.facts.length > 0 && (
           <dl className="m-0 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap">
-            {h.facts.map((f) => (
-              <div key={f.label} className="flex min-w-0 flex-col gap-0.5">
+            {h.facts.map((f, i) => (
+              <div key={`${i}:${f.label}`} className="flex min-w-0 flex-col gap-0.5">
                 <dt className="text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-4">{f.label}</dt>
                 <dd className="m-0 min-w-0 truncate text-[14px] text-ink">{f.value}</dd>
               </div>

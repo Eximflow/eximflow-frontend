@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ErrorPanel, StatusText } from "@/components/patterns";
 import { Button, Dialog, Select, Skeleton, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { concessionIssue, resultsBody } from "@/lib/api/stock";
+import { concessionIssue, needsInspectionResult, resultsBody } from "@/lib/api/stock";
 import type { Disposition, Inspection, InspectionOutcome, InspectionUpdate, ResultOutcome } from "@/lib/api/stock";
 import { useInspection, useLot, useUpdateInspection, useUpdateLot } from "@/lib/api/stock/hooks";
 import { useApiErrorText, useIssueText, useLooseT, usePermSet } from "@/components/products/shared";
@@ -66,6 +66,7 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const row = (pid: string) => typed[pid] ?? { result: "", remarks: "" };
   const changed = Object.fromEntries(ins.results.filter((r) => row(r.spec_parameter_id).result.trim() !== (r.result ?? "") || row(r.spec_parameter_id).remarks.trim() !== (r.remarks ?? "")).map((r) => [r.spec_parameter_id, row(r.spec_parameter_id)]));
   const had = new Set(ins.results.filter((r) => r.result !== null).map((r) => r.spec_parameter_id));
+  const results = resultsBody(changed, had);
   const issue = concessionIssue(ins.outcome, disposition, reason);
 
   /** Place a requested hold first. A refused inspection edit must never release held stock. */
@@ -113,10 +114,10 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
           </Button>
           {canWrite && draft && (
             <>
-              <Button variant="secondary" loading={update.isPending} disabled={!Object.keys(changed).length} onClick={() => void send({ results: resultsBody(changed, had) }, t("inspect.resultsSaved"))}>
+              <Button variant="secondary" loading={update.isPending} disabled={!results?.length} onClick={() => results && void send({ results }, t("inspect.resultsSaved"))}>
                 {t("inspect.saveResults")}
               </Button>
-              <Button variant="primary" loading={update.isPending} onClick={() => void send({ results: resultsBody(changed, had), status: "completed" }, t("inspect.completed", { ref: ins.ref }))}>
+              <Button variant="primary" loading={update.isPending} disabled={!results} onClick={() => results && void send({ results, status: "completed" }, t("inspect.completed", { ref: ins.ref }))}>
                 {t("inspect.complete")}
               </Button>
             </>
@@ -145,7 +146,7 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
                 </span>
               </span>
               {draft && canWrite ? (
-                <TextInput disabled={update.isPending} label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={row(r.spec_parameter_id).result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), result: v } }))} />
+                <TextInput disabled={update.isPending} error={needsInspectionResult(row(r.spec_parameter_id)) ? t("inspect.resultNeeded") : undefined} label={t("inspect.resultFor", { name: r.parameter })} labelHidden mono value={row(r.spec_parameter_id).result} onChange={(v) => setTyped((p) => ({ ...p, [r.spec_parameter_id]: { ...(p[r.spec_parameter_id] ?? { result: "", remarks: "" }), result: v } }))} />
               ) : (
                 <span className="mono tabular text-[13.5px] text-ink">{r.result ? `${r.result}${r.result_unit ? ` ${r.result_unit}` : ""}` : "—"}</span>
               )}

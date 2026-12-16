@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { etagFor } from "@/lib/api/core/etag";
 import { ApiError } from "@/lib/api/core/errors";
 import { cn } from "@/lib/cn";
 import { useShipmentFacts, type ShipmentFacts } from "@/lib/api/shipment-ops/facts";
@@ -152,6 +153,7 @@ function issueText(t: OpsT, code: string): string {
 }
 
 interface Draft {
+  baseEtag: string;
   rows: Row[];
   marks: string;
   notes: string;
@@ -161,8 +163,9 @@ interface Draft {
   reason: string;
 }
 
-function draftFrom(pl: PackingList): Draft {
+function draftFrom(pl: PackingList, baseEtag: string): Draft {
   return {
+    baseEtag,
     rows: pl.packages.map((p) => toRow(toWriteRow(p))),
     marks: pl.shipping_marks ?? "",
     notes: pl.notes ?? "",
@@ -178,7 +181,8 @@ function draftFrom(pl: PackingList): Draft {
 export function PackingListScreen({ refId }: { refId: string }) {
   const t = useOpsT();
   const facts = useShipmentFacts(refId);
-  if (facts.data) return <PackingList facts={facts.data} />;
+  const [generation, setGeneration] = useState(0);
+  if (facts.data) return <PackingList key={facts.data.id + generation} facts={facts.data} onResolved={() => setGeneration((n) => n + 1)} />;
   return (
     <>
       <FocusBar title={t("packingList.titleFor", { ref: refId })} doneHref={`/shipments/${refId}/containers`} />
@@ -187,7 +191,7 @@ export function PackingListScreen({ refId }: { refId: string }) {
   );
 }
 
-function PackingList({ facts }: { facts: ShipmentFacts }) {
+function PackingList({ facts, onResolved }: { facts: ShipmentFacts; onResolved: () => void }) {
   const t = useOpsT();
   const toast = useToast();
   const router = useRouter();
@@ -197,7 +201,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const containers = useContainers(facts.id);
   const save = useSavePackingList(facts.id);
   const finalize = useFinalizePackingList(facts.id);
-  const write = useOpsWrite(facts);
+  const write = useOpsWrite(facts, onResolved);
   const ui = useUiT();
   const outcome = useDraftOutcome(packingOutcomeNormaliser);
   const [draftedIds, setDraftedIds] = useState<string[]>([]);
@@ -217,7 +221,9 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
   const [kept] = useState(() => (typeof window === "undefined" ? null : takeSavedDraft<Draft>(draftKey)));
   // Load once from the server; later refetches don't clobber edits (state from data during render).
   if (pl.data && draft === null) {
-    setDraft(kept ?? draftFrom(pl.data));
+    // This editor replaces the entire list. A background refresh must never advance
+    // the precondition of a snapshot the user is still editing.
+    setDraft(kept ? { ...kept, baseEtag: kept.baseEtag ?? etagFor(0) } : draftFrom(pl.data, pl.data.shipmentEtag ?? etagFor(facts.version)));
     if (kept) setDirty(true);
   }
   useUnsavedWork(draftKey, dirty ? draft : null);
@@ -276,7 +282,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       }
       const editsAtSave = edits.current;
       try {
-        const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }));
+        const r = await write.run((ifMatch) => save.mutateAsync({ body: { ...body, ...extra } as never, opts: { ifMatch } }), draft.baseEtag);
         if (!r) return false;
         outcome.saved({ ...body, ...extra });
         setSavedAt(Date.now());
@@ -287,7 +293,10 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
           setDraftedIds([]);
           setDraftedMarks(null);
           setDirty(false);
-          setDraft(draftFrom(r.data));
+          setDraft(draftFrom(r.data, r.etag ?? draft.baseEtag));
+        } else if (r.etag) {
+          const baseEtag = r.etag;
+          setDraft((current) => current && { ...current, baseEtag });
         }
         return r;
       } catch (e) {
@@ -320,12 +329,13 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       setChecksOpen(true);
       return;
     }
-    let savedEtag: string | null = null;
+    if (!draft) return;
+    let savedEtag = draft.baseEtag;
     if (dirty) {
       const editsBefore = edits.current;
       const saved = await doSave();
       if (!saved) return;
-      savedEtag = saved.etag;
+      savedEtag = saved.etag ?? draft.baseEtag;
       // An edit typed while the save's refetch ran is not saved: finalize only what was saved, the person saves again first.
       if (edits.current !== editsBefore) return;
     }
@@ -333,7 +343,7 @@ function PackingList({ facts }: { facts: ShipmentFacts }) {
       const r = await write.run((ifMatch) => finalize.mutateAsync({ opts: { ifMatch } }), savedEtag);
       if (r) {
         toast(t("packingList.finalized", { revision: r.data.packing_list.revision }), { tone: "ok", description: t("packingList.awaitingApproval"), action: r.data.approval_id ? { label: t("packingForm.openApprovals"), onClick: () => router.push(`/approvals?id=${r.data.approval_id}`) } : undefined });
-        setDraft(draftFrom(r.data.packing_list));
+        setDraft(draftFrom(r.data.packing_list, r.etag ?? savedEtag));
       }
     } catch (e) {
       setChecksOpen(true);

@@ -589,6 +589,7 @@
     "sample": "시료 참조",
     "quantity": "시험 수량",
     "results": "결과",
+    "resultNeeded": "결과를 입력하거나 비고를 지우세요.",
     "resultsHint": "시험하지 않은 항목은 비워 두세요.",
     "limit": "기준",
     "resultFor": "{name} 결과",
