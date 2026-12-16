@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "Ekspor",
-    "meta": "Daftar yang Anda ekspor; tautan berlaku selama sehari",
+    "meta": "Tersedia hingga {when}",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"

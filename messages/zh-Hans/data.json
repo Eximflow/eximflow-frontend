@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "导出",
-    "meta": "您导出的列表；下载链接有效期为一天",
+    "meta": "有效期至 {when}",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel 表格"

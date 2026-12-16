@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "Xuất dữ liệu",
-    "meta": "Các danh sách bạn đã xuất; liên kết dùng được trong một ngày",
+    "meta": "Có thể tải đến {when}",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"

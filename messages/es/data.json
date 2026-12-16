@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "Exportaciones",
-    "meta": "Listas que exportaste; los enlaces funcionan durante un día",
+    "meta": "Disponible hasta {when}",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"
