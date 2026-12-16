@@ -4,7 +4,7 @@
  * Helpers shared by the products, price-list, purchasing and stock screens (one owner: fe/products).
  * Issue codes from the pure logic and the API render through the owning namespace's `errors.<code>`.
  */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { isApiError } from "@/lib/api/core/errors";
 import { dayKey } from "@/lib/dates";
 import { useT } from "@/lib/i18n";
@@ -91,7 +91,25 @@ export function useApiFieldErrors(ns: Ns): (err: unknown) => Record<string, stri
 
 /** Today as a workspace calendar day (YYYY-MM-DD). */
 export function useToday(): string {
-  const [today] = useState(() => dayKey(Date.now()));
+  const [today, setToday] = useState(() => dayKey(Date.now()));
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = () => {
+      clearTimeout(timer);
+      const now = Date.now();
+      setToday(dayKey(now));
+      // Align to minute boundaries so a form opened at :59 changes day at :00.
+      timer = setTimeout(refresh, 60_000 - (now % 60_000));
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
   return today;
 }
 
