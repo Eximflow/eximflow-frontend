@@ -4,10 +4,11 @@
  * (409 packing_list_final), finalize refuses an empty (409 packing_list_empty) or inconsistent list (409
  * packing_list_inconsistent with the blocking checks), and drafts the PL document with its approval.
  */
+import { etagFor } from "@/lib/api/core/etag";
 import { defineMockOp } from "@/lib/api/core/ops";
 import { mockDelay as delay, versioned } from "@/lib/api/shipment-ops/adapter";
 import { actorId, conflict, invalid, notFound, requirePermission, unprocessable } from "@/lib/api/shipment-ops/errors";
-import { shipmentContext, type OpsShipment } from "@/lib/api/shipment-ops/context";
+import { shipmentContext, shipmentVersion, type OpsShipment } from "@/lib/api/shipment-ops/context";
 import { dec, fixed } from "@/lib/api/shipment-ops/decimal";
 import { newId, uid } from "@/lib/api/shipment-ops/ids";
 import { applied, containerNumbers, draftDocument, liveContainers, opsOf, precondition, type OpsData, type PackingRecord } from "@/lib/api/shipment-ops/state";
@@ -172,7 +173,7 @@ export const mockPackingListsApi: PackingListsApi = {
   async get(shipmentId) {
     await delay();
     requirePermission("trade:read");
-    return packingRead(shipmentId);
+    return { ...packingRead(shipmentId), shipmentEtag: etagFor(shipmentVersion(shipmentId)) };
   },
 
   async save(shipmentId, body, opts) {
