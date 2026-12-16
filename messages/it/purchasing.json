@@ -582,6 +582,7 @@
     "sample": "Riferimento del campione",
     "quantity": "Quantità provata",
     "results": "Risultati",
+    "resultNeeded": "Inserisci un risultato o cancella le osservazioni.",
     "resultsHint": "Lascia vuoto il parametro che non è stato provato.",
     "limit": "Limite",
     "resultFor": "Risultato per {name}",

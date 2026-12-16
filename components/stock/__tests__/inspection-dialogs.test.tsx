@@ -158,3 +158,50 @@ it("locks QC results and remarks through the post-save refresh, then accepts a n
   expect(save).toHaveBeenCalledOnce();
   expect(save.mock.calls[0][2]).toBe(made.version);
 });
+
+it("keeps a remark without a result in the new inspection until corrected", async () => {
+  const user = userEvent.setup();
+  const create = vi.spyOn(mockStockApi, "createInspection");
+  renderWithProviders(<InspectionDialog lotId={lotId(1)} onClose={vi.fn()} />);
+  const remarks = await screen.findByLabelText("Remarks for Water");
+  await user.type(remarks, "Repeat sample");
+  const save = screen.getByRole("button", { name: "Save inspection" });
+  expect(save).toBeDisabled();
+  expect(screen.getByText("Enter a result or clear the remarks.")).toBeVisible();
+  expect(create).not.toHaveBeenCalled();
+  await user.type(screen.getByLabelText("Result for Water"), "0");
+  await user.click(save);
+  await waitFor(() => expect(create).toHaveBeenCalledOnce());
+  expect(create.mock.calls[0][0].results).toMatchObject([{ result: "0", remarks: "Repeat sample" }]);
+});
+
+it("blocks save and completion without losing an orphan remark or deleting a previous measurement", async () => {
+  const made = await mockStockApi.createInspection({ product_id: (await mockStockApi.lot(lotId(1))).product_id, inspection_type: "incoming", lot_id: lotId(1), results_source: "internal_lab", results: [] });
+  const user = userEvent.setup();
+  const update = vi.spyOn(mockStockApi, "updateInspection");
+  renderWithProviders(<InspectionDetailDialog id={made.id} onClose={vi.fn()} />);
+  const remarks = await screen.findByLabelText("Remarks for Water");
+  const result = screen.getByLabelText("Result for Water");
+  const save = screen.getByRole("button", { name: "Save results" });
+  const complete = screen.getByRole("button", { name: "Complete inspection" });
+  await user.type(remarks, "Retest");
+  await user.type(result, "  ");
+  expect(save).toBeDisabled();
+  expect(complete).toBeDisabled();
+  expect(screen.getByText("Enter a result or clear the remarks.")).toBeVisible();
+  expect(remarks).toHaveValue("Retest");
+  expect(update).not.toHaveBeenCalled();
+  await user.type(result, "3");
+  await user.click(save);
+  await waitFor(() => expect(update).toHaveBeenCalledOnce());
+  await waitFor(() => expect(result).toHaveValue("3"));
+  expect((await mockStockApi.inspection(made.id)).results).toContainEqual(expect.objectContaining({ result: "3", remarks: "Retest" }));
+  await user.clear(result);
+  expect(save).toBeDisabled();
+  expect(complete).toBeDisabled();
+  await user.clear(remarks);
+  expect(save).toBeEnabled();
+  await user.click(save);
+  await waitFor(() => expect(update).toHaveBeenCalledTimes(2));
+  expect(update.mock.calls[1][1].results).toMatchObject([{ result: null }]);
+});

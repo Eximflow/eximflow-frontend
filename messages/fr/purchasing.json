@@ -589,6 +589,7 @@
     "sample": "Référence de l’échantillon",
     "quantity": "Quantité testée",
     "results": "Résultats",
+    "resultNeeded": "Saisissez un résultat ou effacez les remarques.",
     "resultsHint": "Laissez vide le paramètre qui n’a pas été testé.",
     "limit": "Limite",
     "resultFor": "Résultat pour {name}",

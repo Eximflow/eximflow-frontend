@@ -145,7 +145,10 @@ describe("QC-01 logic", () => {
     const revisions = specRevisionFixtures().filter((s) => s.product_id === pid(1));
     expect(defaultSpec(revisions, today()).spec?.status).toBe("active");
     expect(defaultSpec(revisions, "2000-01-01")).toEqual({ spec: null, choose: false });
-    expect(resultsBody({ a: { result: " 5 ", remarks: "" }, b: { result: "", remarks: "x" }, c: { result: "", remarks: "" } }, new Set(["c"]))).toEqual([
+    const orphan = { a: { result: "5", remarks: "" }, b: { result: " ", remarks: "x" } };
+    expect(resultsBody(orphan)).toBeNull();
+    expect(resultsBody(orphan, new Set(["b"]))).toBeNull();
+    expect(resultsBody({ a: { result: " 5 ", remarks: "" }, b: { result: "", remarks: " " }, c: { result: "", remarks: "" } }, new Set(["c"]))).toEqual([
       { spec_parameter_id: "a", result: "5", remarks: null, confirmed: false },
       { spec_parameter_id: "c", result: null, confirmed: false },
     ]);

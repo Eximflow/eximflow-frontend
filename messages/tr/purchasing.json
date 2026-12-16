@@ -589,6 +589,7 @@
     "sample": "Numune referansı",
     "quantity": "Test edilen miktar",
     "results": "Sonuçlar",
+    "resultNeeded": "Bir sonuç girin veya açıklamaları silin.",
     "resultsHint": "Test edilmeyen parametreyi boş bırakın.",
     "limit": "Sınır",
     "resultFor": "{name} sonucu",

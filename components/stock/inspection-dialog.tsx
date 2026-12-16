@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { Button, DateInput, Dialog, PartyPicker, Select, TextInput, Textarea, useToast } from "@/components/ui";
 import { useT } from "@/lib/i18n";
-import { defaultSpec, limitText, REPORT_ONLY, resultsBody } from "@/lib/api/stock";
+import { defaultSpec, limitText, REPORT_ONLY, needsInspectionResult, resultsBody } from "@/lib/api/stock";
 import type { InspectionCreate, InspectionType } from "@/lib/api/stock";
 import { useCreateInspection, useLot } from "@/lib/api/stock/hooks";
 import { useProduct, useSpecRevisions } from "@/lib/api/products/hooks";
@@ -44,10 +44,12 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
   if (!spec && revisions) errs.spec = fallback.choose && !specId ? t("inspect.chooseSpec") : t("inspect.noSpec");
   const setResult = (id: string, patch: Partial<{ result: string; remarks: string }>) => setTyped((p) => ({ ...p, [id]: { ...{ result: "", remarks: "" }, ...p[id], ...patch } }));
 
+  // Hidden parameters from other specification versions must not block this inspection.
+  const results = resultsBody(Object.fromEntries(parameters.flatMap((p) => (typed[p.id] ? [[p.id, typed[p.id]]] : []))));
   const save = async () => {
     setSubmitted(true);
     setError(null);
-    if (!lot || Object.keys(errs).length) return;
+    if (!lot || !results || Object.keys(errs).length) return;
     const body: InspectionCreate = {
       product_id: lot.product_id,
       inspection_type: type,
@@ -67,8 +69,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
       quantity: qty.trim() || null,
       quantity_unit: qty.trim() ? lot.unit : null,
       notes: notes.trim() || null,
-      // Only the parameters shown: results typed against another version are dropped.
-      results: resultsBody(Object.fromEntries(parameters.flatMap((p) => (typed[p.id] ? [[p.id, typed[p.id]]] : [])))),
+      results,
     };
     try {
       const ins = await create.mutateAsync(body);
@@ -91,7 +92,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" loading={create.isPending} disabled={!lot} onClick={() => void save()}>
+          <Button variant="primary" loading={create.isPending} disabled={!lot || !results} onClick={() => void save()}>
             {t("inspect.confirm")}
           </Button>
         </>
@@ -128,7 +129,7 @@ export function InspectionDialog({ lotId, onClose }: { lotId: string; onClose: (
                   {t("inspect.limit")}: {limitText(p) === REPORT_ONLY ? t("inspect.reportOnly") : limitText(p)}
                 </span>
               </span>
-              <TextInput label={t("inspect.resultFor", { name: p.name })} labelHidden value={typed[p.id]?.result ?? ""} onChange={(v) => setResult(p.id, { result: v })} mono={p.kind === "numeric"} />
+              <TextInput error={needsInspectionResult(typed[p.id]) ? t("inspect.resultNeeded") : undefined} label={t("inspect.resultFor", { name: p.name })} labelHidden value={typed[p.id]?.result ?? ""} onChange={(v) => setResult(p.id, { result: v })} mono={p.kind === "numeric"} />
               <TextInput label={t("inspect.remarksFor", { name: p.name })} labelHidden value={typed[p.id]?.remarks ?? ""} onChange={(v) => setResult(p.id, { remarks: v })} />
             </div>
           ))}

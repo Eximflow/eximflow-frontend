@@ -589,6 +589,7 @@
     "sample": "Sample reference",
     "quantity": "Quantity tested",
     "results": "Results",
+    "resultNeeded": "Enter a result or clear the remarks.",
     "resultsHint": "Leave a parameter empty if it was not tested.",
     "limit": "Limit",
     "resultFor": "Result for {name}",

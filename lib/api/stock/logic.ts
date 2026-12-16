@@ -309,10 +309,17 @@ export function defaultSpec<T extends SpecRev>(revisions: readonly T[], day: str
   return { spec: list[0] ?? null, choose: false };
 }
 
-/** The `results[]` of a create or update: only parameters with something typed, plus those cleared (`result: null`) that had a result. */
-export function resultsBody(typed: Readonly<Record<string, { result: string; remarks: string }>>, had: ReadonlySet<string> = new Set()): InspectionResultIn[] {
+type InspectionEntry = { result: string; remarks: string };
+
+export function needsInspectionResult(entry?: InspectionEntry): boolean {
+  return !!entry?.remarks.trim() && !entry.result.trim();
+}
+
+/** A null result deletes the whole measurement, including remarks. Block the batch until the person resolves that conflict. */
+export function resultsBody(typed: Readonly<Record<string, InspectionEntry>>, had: ReadonlySet<string> = new Set()): InspectionResultIn[] | null {
   const out: InspectionResultIn[] = [];
   for (const [spec_parameter_id, v] of Object.entries(typed)) {
+    if (needsInspectionResult(v)) return null;
     const result = v.result.trim();
     if (result) out.push({ spec_parameter_id, result, remarks: v.remarks.trim() || null, confirmed: false });
     else if (had.has(spec_parameter_id)) out.push({ spec_parameter_id, result: null, confirmed: false });
