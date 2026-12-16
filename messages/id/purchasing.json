@@ -589,6 +589,7 @@
     "sample": "Referensi sampel",
     "quantity": "Jumlah yang diuji",
     "results": "Hasil",
+    "resultNeeded": "Masukkan hasil atau hapus catatan.",
     "resultsHint": "Kosongkan baris yang tidak diuji.",
     "limit": "Batas",
     "resultFor": "Hasil untuk {name}",

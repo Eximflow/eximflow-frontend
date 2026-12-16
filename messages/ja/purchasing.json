@@ -589,6 +589,7 @@
     "sample": "サンプル参照番号",
     "quantity": "試験数量",
     "results": "結果",
+    "resultNeeded": "結果を入力するか、備考を削除してください。",
     "resultsHint": "試験していない項目は空欄のままにします。",
     "limit": "基準",
     "resultFor": "{name}の結果",

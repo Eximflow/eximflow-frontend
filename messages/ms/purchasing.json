@@ -589,6 +589,7 @@
     "sample": "Rujukan sampel",
     "quantity": "Kuantiti diuji",
     "results": "Keputusan",
+    "resultNeeded": "Masukkan keputusan atau padamkan catatan.",
     "resultsHint": "Biarkan parameter kosong jika tidak diuji.",
     "limit": "Had",
     "resultFor": "Keputusan untuk {name}",

@@ -589,6 +589,7 @@
     "sample": "Referencia de la muestra",
     "quantity": "Cantidad ensayada",
     "results": "Resultados",
+    "resultNeeded": "Introduce un resultado o borra las observaciones.",
     "resultsHint": "Deje vacío el parámetro que no se ensayó.",
     "limit": "Límite",
     "resultFor": "Resultado de {name}",

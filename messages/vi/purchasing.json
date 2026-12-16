@@ -589,6 +589,7 @@
     "sample": "Mã tham chiếu mẫu",
     "quantity": "Số lượng đã thử",
     "results": "Kết quả",
+    "resultNeeded": "Nhập kết quả hoặc xóa ghi chú.",
     "resultsHint": "Để trống thông số nếu không thử.",
     "limit": "Giới hạn",
     "resultFor": "Kết quả của {name}",
