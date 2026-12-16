@@ -54,7 +54,7 @@ interface Pending {
  * Runs a sub-resource write with the shipment's If-Match. A 412 (someone else changed the shipment) opens a
  * dialog that reloads the shipment and offers the same change again on top of the new version.
  */
-export function useOpsWrite(facts: ShipmentFacts | undefined) {
+export function useOpsWrite(facts: ShipmentFacts | undefined, onResolved?: () => void) {
   const t = useOpsT();
   const qc = useQueryClient();
   const ifMatch = useShipmentIfMatch(facts);
@@ -96,6 +96,7 @@ export function useOpsWrite(facts: ShipmentFacts | undefined) {
             onClick={async () => {
               await reload();
               setPending(null);
+              onResolved?.();
             }}
           >
             {t("conflict.discard")}
@@ -111,6 +112,7 @@ export function useOpsWrite(facts: ShipmentFacts | undefined) {
                 const fresh = pending.serverVersion ?? versionOf(ifMatch()) ?? 0;
                 await pending.run(etagFor(fresh));
                 setPending(null);
+                onResolved?.();
               } catch (err) {
                 if (isConflictError(err)) setPending({ ...pending, serverVersion: err.serverVersion });
               } finally {
