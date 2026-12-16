@@ -16,7 +16,7 @@ import { ErrorPanel } from "@/components/patterns";
 import { Button, ButtonLink, Dialog, DialogFooter, EmptyState, Segmented } from "@/components/ui";
 import { IconDownload, IconSpreadsheet, IconUpload } from "@/components/ui/icons";
 import { formatBytes as fmtBytes } from "@/lib/api/data-exports";
-import { formatRelative, formatNumber } from "@/lib/format";
+import { formatDateTime, formatRelative, formatNumber } from "@/lib/format";
 import { usePhone } from "@/components/patterns";
 import { Panel, PanelHead, SettingsPage, useHas, useRun, type Tx, StatusLabel } from "@/components/settings/kit";
 import { OnboardingImportEntry } from "@/components/onboarding-import/import-entry";
@@ -174,7 +174,7 @@ function Exports() {
   const rows = q.items as ExportJob[];
   return (
     <Panel as="section" aria-labelledby="exp-h" className="overflow-hidden">
-      <PanelHead title={<span id="exp-h">{t("exports.title")}</span>} meta={t("exports.meta")} />
+      <PanelHead title={<span id="exp-h">{t("exports.title")}</span>} />
       {q.query.error ? (
         <ErrorPanel error={q.query.error} onRetry={() => q.query.refetch()} compact />
       ) : q.query.isPending ? (
@@ -192,6 +192,11 @@ function Exports() {
                 <span className="block text-[12px] text-ink-4">
                   {tx(`exports.formats.${e.format}`)} · {formatRelative(e.created_at)}
                 </span>
+                {e.status === "ready" && e.expires_at && (
+                  <time className="block text-[12px] text-ink-4" dateTime={e.expires_at}>
+                    {t("exports.meta", { when: formatDateTime(e.expires_at, { year: true, zone: true }) })}
+                  </time>
+                )}
               </span>
               <span className="text-[12.5px] text-ink-3">{e.row_count != null ? t("exports.size", { rows: formatNumber(e.row_count), size: fmtBytes(e.size_bytes) }) : e.error ?? (isRunning(e) ? t("exports.preparing") : "")}</span>
               <StatusLabel tone={statusTone(e.status)} live={isRunning(e)}>
