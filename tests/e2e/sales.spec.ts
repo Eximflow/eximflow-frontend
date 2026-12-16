@@ -186,8 +186,9 @@ test.describe("quotations", () => {
     await dialog.getByRole("button", { name: "Approve & send" }).click();
     // The buyer's contact has never been written to: confirm the first message.
     await page.getByRole("button", { name: "Send anyway" }).click();
-    await expect(page.getByText(/Sending QT-26-0125 to/)).toBeVisible();
-    await expect(page.getByRole("button", { name: /Undo/ }).first()).toBeVisible();
+    const sending = page.getByRole("status").filter({ hasText: /Sending QT-26-0125 to/ });
+    await sending.getByRole("button", { name: "Undo" }).click();
+    await expect(page.getByText("Message called back. The quotation stays marked sent.")).toBeVisible();
     await expect(page.getByText("Sent").first()).toBeVisible();
   });
 
