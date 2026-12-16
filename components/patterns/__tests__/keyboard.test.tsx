@@ -225,6 +225,36 @@ describe("AC5 record tabs follow the ARIA tabs keyboard pattern", () => {
   ];
   const render = () => renderWithProviders(<RecordPage screen="T-01" noun="order" header={{ ref: "SO-1", title: "Order" }} tabs={tabs} />);
 
+  it("replaces blank action and fact labels once the translation catalogue loads", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(min-width: 1280px)", addEventListener: vi.fn(), removeEventListener: vi.fn() }));
+    try {
+      const inspect = vi.fn();
+      const page = (ready: boolean) => (
+        <RecordPage
+          screen="T-01"
+          noun="lot"
+          header={{
+            ref: "LOT-1",
+            title: "Lot",
+            secondary: [{ label: ready ? "Inspect" : "", onClick: inspect }, { label: ready ? "Certificate" : "", href: "/certificate" }],
+            facts: [{ label: ready ? "Received" : "", value: "20" }, { label: ready ? "Available" : "", value: "10" }],
+          }}
+          tabs={tabs}
+        />
+      );
+      const { rerender, container } = renderWithProviders(page(false));
+      rerender(page(true));
+      const button = screen.getByRole("button", { name: "Inspect" });
+      expect(button.parentElement?.children).toHaveLength(2);
+      expect(screen.getByRole("link", { name: "Certificate" })).toHaveAttribute("href", "/certificate");
+      expect(Array.from(container.querySelectorAll("dt"), (node) => node.textContent)).toEqual(["Received", "Available"]);
+      fireEvent.click(button);
+      expect(inspect).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("has one tab stop, arrows move and select (wrapping), Home and End jump", async () => {
     render();
     const list = screen.getByRole("tablist");
