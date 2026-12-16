@@ -122,10 +122,21 @@ test.describe("PO-02 record", () => {
     await expect(page.getByText(/GRN-.* posted/).first()).toBeVisible();
   });
 
-  test("preview and sandboxed supplier sheet pass separate accessibility checks", async ({ page }) => {
+  async function openSupplierPreview(page: Page) {
     await as(page, "demo_owner");
     await page.goto(`/purchasing/orders/${po(2)}/preview`);
-    if ((page.viewportSize()?.width ?? 1440) < 900) await page.getByRole("radio", { name: "Preview" }).click();
+    if (isPhone(page)) await page.getByRole("radio", { name: "Preview" }).click();
+  }
+
+  test("tablet shows the supplier copy directly at the 768px document breakpoint", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await openSupplierPreview(page);
+    await expect(page.locator("main iframe[sandbox]").contentFrame().locator("body")).toContainText("PO-26-0032");
+    await expect(page.getByRole("radio", { name: "Preview" })).toHaveCount(0);
+  });
+
+  test("preview and sandboxed supplier sheet pass separate accessibility checks", async ({ page }) => {
+    await openSupplierPreview(page);
     const frame = page.locator("main iframe").first();
     await expect(frame).toBeVisible();
     const body = frame.contentFrame().locator("body");
