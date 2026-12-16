@@ -1,4 +1,5 @@
 import "@/components/ui/__tests__/helpers";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { setApiMode } from "@/lib/api/core/config";
@@ -68,6 +69,11 @@ describe("packing list: an edit typed while the post-save refetch is in flight",
     await act(async () => {});
     expect(marks.value).toBe("SECOND / MARKS typed during the refetch");
     expect(saveBtn().disabled).toBe(false);
+    const first = await save.mock.results[0].value;
+    fireEvent.click(saveBtn());
+    await waitFor(() => expect(saveBtn().disabled).toBe(true));
+    expect(save.mock.calls[1][2]?.ifMatch).toBe(first.etag);
+    expect((await mockPackingListsApi.get(SHIPMENT_IDS.s0418)).shipping_marks).toBe(marks.value);
   });
 
   it("a plain save with no edit meanwhile leaves nothing unsaved", async () => {
@@ -136,4 +142,34 @@ it.each([false, true])("direct Finalize uses the saved revision and respects ano
   }
   expect(save).toHaveBeenCalledTimes(competing ? 2 : 1);
   expect(finalize).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  { action: "Save", dirty: true },
+  { action: "Finalize", dirty: true },
+  { action: "Finalize", dirty: false },
+])("a refresh cannot rebase a packing list before $action (dirty: $dirty)", async ({ action, dirty }) => {
+  const id = SHIPMENT_IDS.s0418;
+  const initial = await mockPackingListsApi.save(id, { ...toWrite(await mockPackingListsApi.get(id)), shipping_marks: "INITIAL" });
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(<QueryClientProvider client={qc}><PackingListScreen refId="EXP-0418" /></QueryClientProvider>, { wrapper: Providers });
+  const marks = await screen.findByRole("textbox", { name: /^Shipping marks/ }) as HTMLTextAreaElement;
+  if (dirty) fireEvent.change(marks, { target: { value: "PENDING REVIEW" } });
+  await mockPackingListsApi.save(id, { ...toWrite(initial.data), shipping_marks: "OTHER EDITOR" }, { ifMatch: initial.etag });
+  await act(async () => { await qc.invalidateQueries(); });
+  const save = vi.spyOn(mockPackingListsApi, "save");
+  const finalize = vi.spyOn(mockPackingListsApi, "finalize");
+  fireEvent.click(screen.getAllByRole("button", { name: action })[0]);
+  await screen.findByRole("dialog");
+  if (dirty) {
+    expect(save.mock.calls[0][2]?.ifMatch).toBe(initial.etag);
+    expect(finalize).not.toHaveBeenCalled();
+  } else {
+    expect(save).not.toHaveBeenCalled();
+    expect(finalize.mock.calls[0][1]?.ifMatch).toBe(initial.etag);
+  }
+  expect(marks.value).toBe(dirty ? "PENDING REVIEW" : "INITIAL");
+  expect(await mockPackingListsApi.get(id)).toMatchObject({ status: "draft", shipping_marks: "OTHER EDITOR" });
+  fireEvent.click(screen.getByRole("button", { name: "Reload without my change" }));
+  await waitFor(() => expect((screen.getByRole("textbox", { name: /^Shipping marks/ }) as HTMLTextAreaElement).value).toBe("OTHER EDITOR"));
 });

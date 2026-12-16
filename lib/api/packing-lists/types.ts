@@ -1,6 +1,6 @@
 import type { Schema } from "@/lib/api/core/typed";
 
-export type PackingList = Schema<"PackingListRead">;
+export type PackingList = Schema<"PackingListRead"> & { shipmentEtag?: string | null };
 export type PackingListWrite = Schema<"PackingListWrite">;
 export type PackingListFinalized = Schema<"PackingListFinalized">;
 export type PackageRow = Schema<"PackageRowRead">;
