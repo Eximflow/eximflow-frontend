@@ -116,7 +116,7 @@ function FactValue({
   total: ColumnTotal | undefined;
   col: ReportResult["columns"][number];
 }) {
-  if (!total) return <span className="text-ink-4">—</span>;
+  if (!total || (total.kind === "money" && !total.values.length)) return <span className="text-ink-4">—</span>;
   if (
     total.kind === "money" &&
     total.values.length === 1 &&
@@ -153,7 +153,17 @@ function ReportFacts({
   hidden: string[];
 }) {
   const { tl, has } = useReportsT();
-  const facts = FACTS[result.key] ?? [];
+  // The HTTP ageing report has one row per invoice. The grouped demo instead
+  // returns total_base and an invoices aggregate across buyer/currency rows.
+  const invoiceRows = result.key === "ageing" && result.columns.some((c) => c.key === "invoice_ref");
+  const facts = (FACTS[result.key] ?? []).flatMap(({ column }) => {
+    const key = invoiceRows && column === "total_base" ? "outstanding_base" : column;
+    const col = result.columns.find((c) => c.key === key);
+    const isHidden = hidden.includes(key);
+    const useCount = invoiceRows && column === "invoices";
+    // A summary unavailable in this report shape is not a permission denial.
+    return col || isHidden || useCount ? [{ column, col, isHidden, useCount }] : [];
+  });
   return (
     <dl
       className={cn(
@@ -172,18 +182,16 @@ function ReportFacts({
           {formatDecimal(String(result.total_count), 0)}
         </dd>
       </div>
-      {facts.map((f) => {
-        const col = result.columns.find((c) => c.key === f.column);
-        const isHidden = hidden.includes(f.column);
-        const columnKey = `columns.${result.key}.${f.column}`;
-        const factKey = `facts.${f.column}`;
+      {facts.map(({ column, col, isHidden, useCount }) => {
+        const columnKey = `columns.${result.key}.${column}`;
+        const factKey = `facts.${column}`;
         return (
           <div
-            key={f.column}
+            key={column}
             className="flex min-w-0 flex-col gap-1 bg-panel px-4 py-3"
           >
             <dt className="truncate text-[12px] text-ink-4">
-              {col ? labels.column(col) : has(columnKey) ? tl(columnKey) : has(factKey) ? tl(factKey) : tl("viewer.hiddenForRole")}
+              {col && col.key === column ? labels.column(col) : has(columnKey) ? tl(columnKey) : has(factKey) ? tl(factKey) : tl("viewer.hiddenForRole")}
               {col?.aggregate === "max"
                 ? ` · ${tl("viewer.agg.max")}`
                 : col?.aggregate === "avg"
@@ -191,16 +199,20 @@ function ReportFacts({
                   : ""}
             </dt>
             <dd className="m-0 min-w-0">
-              {isHidden || !col ? (
+              {isHidden ? (
                 <span className="text-[13px] text-ink-4">
                   {tl("viewer.hiddenForRole")}
                 </span>
-              ) : result.total_count === 0 ? (
+              ) : useCount ? (
+                <span className="text-[22px] font-semibold leading-7 tabular-nums">
+                  {formatDecimal(String(result.total_count), 0)}
+                </span>
+              ) : !col || result.total_count === 0 ? (
                 <span className="text-[22px] font-semibold leading-7 text-ink-4">
                   —
                 </span>
               ) : (
-                <FactValue total={result.totals[f.column]} col={col} />
+                <FactValue total={result.totals[col.key]} col={col} />
               )}
             </dd>
           </div>
