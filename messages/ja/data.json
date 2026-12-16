@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "書き出し",
-    "meta": "書き出した一覧です。リンクは1日間有効です",
+    "meta": "{when} まで利用可能",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"

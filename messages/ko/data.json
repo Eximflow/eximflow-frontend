@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "내보내기",
-    "meta": "내보낸 목록입니다. 링크는 하루 동안 유효합니다",
+    "meta": "{when}까지 이용 가능",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"

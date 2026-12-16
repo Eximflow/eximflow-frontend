@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "Dışa aktarmalar",
-    "meta": "Dışa aktardığınız listeler; bağlantılar bir gün geçerlidir",
+    "meta": "{when} tarihine kadar kullanılabilir",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"

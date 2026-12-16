@@ -265,7 +265,7 @@
   },
   "exports": {
     "title": "匯出",
-    "meta": "你已匯出的清單；連結有效期為一日",
+    "meta": "有效期限至 {when}",
     "formats": {
       "csv": "CSV",
       "xlsx": "Excel"
