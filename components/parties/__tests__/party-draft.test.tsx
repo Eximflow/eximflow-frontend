@@ -61,7 +61,9 @@ describe("party drafting", () => {
     await waitFor(() => expect(name).toHaveValue("Harborline Imports Inc."));
     await user.clear(name);
     await user.type(name, "Harborline Imports, Inc.");
-    fireEvent.click(screen.getAllByRole("button", { name: "Add party" }).at(-1)!);
+    const submit = screen.getAllByRole("button", { name: "Add party" }).at(-1)!;
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
     await waitFor(() => expect(mockDraftOutcomes()).toHaveLength(1));
     expect(await count()).toBe(before + 1);
     const o = mockDraftOutcomes()[0];
@@ -74,7 +76,9 @@ describe("party drafting", () => {
     const spy = vi.spyOn(partiesApi, "create").mockRejectedValue(new Error("boom"));
     await draftAndUse();
     await waitFor(() => expect(screen.getByLabelText(/Legal name/)).toHaveValue("Harborline Imports Inc."));
-    fireEvent.click(screen.getAllByRole("button", { name: "Add party" }).at(-1)!);
+    const submit = screen.getAllByRole("button", { name: "Add party" }).at(-1)!;
+    await waitFor(() => expect(submit).toBeEnabled());
+    fireEvent.click(submit);
     await waitFor(() => expect(spy).toHaveBeenCalled());
     await new Promise((r) => setTimeout(r, 50));
     expect(mockDraftOutcomes()).toHaveLength(0);

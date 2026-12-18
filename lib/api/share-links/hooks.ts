@@ -4,6 +4,7 @@
  * Hooks for share links: the SHP-21 dialog (list, create, revoke) and the public POR-01 page (view, download).
  * Revoke is optimistic (the row turns "revoked" at once and rolls back on error).
  */
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { isApiError } from "@/lib/api/core/errors";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
@@ -60,7 +61,27 @@ export function usePublicShare(token: string | null | undefined) {
     enabled: !!token,
     retry: false,
     staleTime: 60_000,
+    refetchOnWindowFocus: "always",
   });
+  const expiresAt = q.data?.link.expires_at;
+  const refresh = q.refetch;
+  useEffect(() => {
+    if (!expiresAt || !token) return;
+    const deadline = Date.parse(expiresAt);
+    if (!Number.isFinite(deadline)) return;
+    // Long-lived links can exceed the browser's maximum timer delay.
+    let timer: number;
+    const schedule = () => {
+      const remaining = deadline - Date.now() + 250;
+      if (remaining <= 0) {
+        void refresh();
+        return;
+      }
+      timer = window.setTimeout(schedule, Math.min(remaining, 2_000_000_000));
+    };
+    schedule();
+    return () => window.clearTimeout(timer);
+  }, [expiresAt, token, refresh]);
   const err = q.error;
   const gone = isApiError(err) ? (err.code === "share_expired" ? "expired" : err.code === "share_revoked" ? "revoked" : err.kind === "not_found" ? "not_found" : null) : null;
   return { ...q, gone } as typeof q & { gone: "expired" | "revoked" | "not_found" | null };

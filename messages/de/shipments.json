@@ -1334,5 +1334,13 @@
       "lot_allocation": "aus einer Charge reservierter Bestand",
       "licence_drawdown": "eine Ausfuhrlizenz-Abschreibung"
     }
+  },
+  "costReview": {
+    "amounts": "Prüfen Sie Werte, Gewichte und Einheiten der Positionen oder wählen Sie eine andere Verteilung.",
+    "tax": "Erstattungsfähige Steuer ausgeschlossen",
+    "missing": "Fehlende Beträge —",
+    "unknown": "Steuererstattung ungeklärt.",
+    "check": "Auf doppelte Kosten prüfen —",
+    "rate": "Wegen fehlenden Wechselkurses ausgeschlossen —"
   }
 }

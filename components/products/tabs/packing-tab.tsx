@@ -1,8 +1,10 @@
 "use client";
 
+import { toPlain } from "@/lib/api/products/decimal";
+
 // PRD-03c Units and packing (opens PRD-04)
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ArchiveDialog, NotStated } from "@/components/patterns";
+import { ArchiveDialog, ErrorPanel, NotStated } from "@/components/patterns";
 import { Button, DropdownMenu, IconBox, IconMore, IconPlus, IconTrash, NumberInput, Pill, Select, Tag, Skeleton, Switch, UnitPicker, useToast, unitLabel } from "@/components/ui";
 import { isConflictError } from "@/lib/api/core/errors";
 import { useT } from "@/lib/i18n";
@@ -29,7 +31,7 @@ export function PackingTab({ product: p, readOnly }: { product: ProductDetail; r
 
   return (
     <div className="flex flex-col gap-5">
-      <UnitsSection product={p} readOnly={readOnly} />
+      <UnitsSection key={p.id} product={p} readOnly={readOnly} />
 
       <Section
         id="prd-packings"
@@ -101,6 +103,8 @@ export function PackingTab({ product: p, readOnly }: { product: ProductDetail; r
           onClose={() => setArchiving(null)}
           label={archiving.name}
           noun={t("packing.noun")}
+          archiveDescription={t("packing.archiveDescription")}
+          hideReason
           onConfirm={() => archive.mutateAsync({ packingId: archiving.id, version: archiving.version })}
           dependentHref={(d, r) => (d.subject_type === "price_list" ? `/price-lists?q=${encodeURIComponent(r)}` : undefined)}
         />
@@ -207,6 +211,9 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
   const [error, setError] = useState<string | null>(null);
   // The rows as they are now: a save whose refetch settles late must not close the editor over rows edited meanwhile.
   const rowsRef = useRef(rows);
+  // The endpoint replaces every conversion. Use the version that supplied the draft.
+  const draftVersion = useRef<number | null>(null);
+  const ready = units.isSuccess && !units.isFetching && units.data.product_id === p.id;
   useLayoutEffect(() => {
     rowsRef.current = rows;
   }, [rows]);
@@ -222,13 +229,18 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
       description={t("units.subtitle", { base: `${base} · ${ref.unitName(base)}` })}
       actions={
         !readOnly && !editing ? (
-          <Button size="sm" variant="secondary" onClick={() => setRows((units.data?.conversions ?? []).map((c) => ({ unit: c.unit, factor: c.fixed ? "" : c.factor, fixed: c.fixed })))}>
+          <Button size="sm" variant="secondary" disabled={!ready} onClick={() => {
+            if (!ready) return;
+            draftVersion.current = units.data.version;
+            setRows(units.data.conversions.map((c) => ({ unit: c.unit, factor: c.fixed ? "" : c.factor, fixed: c.fixed })));
+          }}>
             {t("units.edit")}
           </Button>
         ) : undefined
       }
     >
-      {units.isLoading ? (
+      {units.isError && <ErrorPanel error={units.error} onRetry={() => void units.refetch()} />}
+      {units.isError && !editing ? null : units.isLoading ? (
         <div className="p-4">
           <Skeleton className="h-10" />
         </div>
@@ -258,13 +270,14 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
             </p>
           )}
           {rows.map((r, i) => {
-            const fixed = check?.conversions.get(r.unit) && ref.facts.get(r.unit)?.factor && ref.facts.get(base)?.factor && ref.facts.get(r.unit)?.kind === ref.facts.get(base)?.kind;
+            const ratio = check?.conversions.get(r.unit);
+            const fixed = ratio && ref.facts.get(r.unit)?.factor && ref.facts.get(base)?.factor && ref.facts.get(r.unit)?.kind === ref.facts.get(base)?.kind;
             return (
               <div key={i} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2">
-                <UnitPicker label={t("units.unit")} value={r.unit} onChange={(v) => setRows(rows.map((x, j) => (j === i ? { ...x, unit: v } : x)))} error={errs[`conversions.${i}.unit`]} />
+                <UnitPicker label={t("units.unit")} value={r.unit} onChange={(v) => setRows(rows.map((x, j) => (j === i ? { ...x, unit: v, factor: "" } : x)))} error={errs[`conversions.${i}.unit`]} />
                 <NumberInput
                   label={t("units.factor", { base })}
-                  value={fixed && !r.factor ? (check?.conversions.get(r.unit) ? String(check.conversions.get(r.unit)) : "") : r.factor}
+                  value={fixed && ratio ? toPlain(ratio) : r.factor}
                   onChange={(v) => setRows(rows.map((x, j) => (j === i ? { ...x, factor: v } : x)))}
                   scale={12}
                   min="0"
@@ -290,16 +303,18 @@ function UnitsSection({ product: p, readOnly }: { product: ProductDetail; readOn
                 size="sm"
                 variant="primary"
                 loading={save.isPending}
-                disabled={!!check?.issues.length}
+                disabled={!ready || !!check?.issues.length}
                 onClick={async () => {
-                  if (!units.data) return;
+                  if (!ready || draftVersion.current === null) return;
                   setError(null);
                   const rowsAtSave = rowsRef.current;
                   try {
-                    await save.mutateAsync({ body: { conversions: rows.filter((r) => r.unit).map((r) => ({ unit: r.unit, factor: r.factor || null })) }, version: p.version });
+                    const saved = await save.mutateAsync({ body: { conversions: rows.filter((r) => r.unit).map((r) => ({ unit: r.unit, factor: r.factor || null })) }, version: draftVersion.current });
+                    if (draftVersion.current === saved.version - 1) draftVersion.current = saved.version;
                     toast(t("units.saved"), { tone: "ok" });
                     if (rowsRef.current === rowsAtSave) setRows(null);
                   } catch (err) {
+                    if (isConflictError(err)) void units.refetch();
                     setError(isConflictError(err) ? t("units.conflict") : errorText(err));
                   }
                 }}

@@ -97,6 +97,7 @@ function Proposal({ s, automations, refused, onRefused, onHide }: { s: AutonomyS
         <Button
           size="sm"
           variant="secondary"
+          disabled={!policy || policy.version == null || policy.level !== s.level || policy.suggestion?.to_level !== s.to_level}
           loading={accept.isPending}
           onClick={async () => {
             // mutateAsync: the proposal leaves the list while it applies, so mutate()'s callbacks would be dropped.

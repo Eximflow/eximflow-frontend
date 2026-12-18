@@ -39,6 +39,8 @@ describe("price-list quantity breaks (PRL-02 grid cell)", () => {
 describe("certificates (PRD-03f)", () => {
   it("reads kind and expiry back from the link label", () => {
     expect(parseCertLabel(certLabel("Halal", "2027-03-31"))).toEqual({ kind: "halal", expires: "2027-03-31" });
+    expect(parseCertLabel("Fiche de données de sécurité · expires 2027-02-01")).toEqual({kind:"sds",expires:"2027-02-01"});
+    expect(parseCertLabel("SDS · صحيفة بيانات السلامة · expires 2028-01-01")).toEqual({kind:"sds",expires:"2028-01-01"});
     expect(parseCertLabel("Buyer purchase order")).toEqual({ kind: null, expires: null });
     // uploaded with the kind's name in the viewer's language
     expect(parseCertLabel(certLabel("Safety data sheet", "2027-01-09"), { sds: "Safety data sheet" })).toEqual({ kind: "sds", expires: "2027-01-09" });

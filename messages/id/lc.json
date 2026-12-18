@@ -214,6 +214,7 @@
     "allDocuments": "Persyaratan untuk semua dokumen"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Lembar ketentuan", "received": "L/C yang diterima", "differences": "Perbedaan", "blocking": "Menghalangi", "warning": "Peringatan", "info": "Informasi"},
     "progress": "{done} dari {total} klausul diputuskan",
     "decision": {
       "ok": "Sesuai",

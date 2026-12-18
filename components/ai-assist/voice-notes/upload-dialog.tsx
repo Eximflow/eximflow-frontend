@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { clock } from "./player";
 import { isApiError } from "@/lib/api/core/errors";
@@ -37,6 +37,29 @@ function durationOf(file: Blob): Promise<string> {
   });
 }
 
+// Some browsers label an audio-only WebM as video/webm. Inspect the tracks before accepting it.
+async function audioContainer(file: Blob): Promise<Blob | null> {
+  const type = file.type.split(";")[0].toLowerCase();
+  if (!["video/webm", "audio/webm", "audio/x-m4a", "audio/mp4"].includes(type)) return file;
+  const media = document.createElement("video");
+  const url = URL.createObjectURL(file);
+  try {
+    const audioOnly = await new Promise<boolean>((resolve) => {
+      const timer = setTimeout(() => resolve(false), 5000);
+      media.onloadedmetadata = () => {
+        clearTimeout(timer);
+        resolve(media.videoWidth === 0 && media.videoHeight === 0);
+      };
+      media.onerror = () => { clearTimeout(timer); resolve(false); };
+      media.preload = "metadata";
+      media.src = url;
+    });
+    return audioOnly ? file.slice(0, file.size, type.endsWith("webm") ? "audio/webm" : "audio/mp4") : null;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 function canRecord(): boolean {
   return typeof window !== "undefined" && typeof window.MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
 }
@@ -55,18 +78,29 @@ export function UploadDialog({ open, onClose, mode, onUploaded }: { open: boolea
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const recorder = useRef<MediaRecorder | null>(null);
-  const chunks = useRef<Blob[]>([]);
+  const attempt = useRef(0);
   const started = useRef(0);
   const recordable = canRecord();
   const useRecorder = mode === "record" && recordable;
+
+  const discard = useCallback(() => {
+    attempt.current++;
+    const rec = recorder.current;
+    recorder.current = null;
+    if (!rec) return;
+    rec.onstop = null;
+    rec.ondataavailable = null;
+    rec.stream.getTracks().forEach((tr) => tr.stop());
+  }, []);
+
+  useEffect(() => discard, [discard]);
 
   const close = () => {
     setFile(null);
     setProblem(null);
     setLanguage("");
     setElapsed(0);
-    recorder.current?.stream.getTracks().forEach((tr) => tr.stop());
-    recorder.current = null;
+    discard();
     setRecording(false);
     onClose();
   };
@@ -82,6 +116,13 @@ export function UploadDialog({ open, onClose, mode, onUploaded }: { open: boolea
   }, [recording]);
 
   const take = async (f: File | Blob, name: string, known?: string) => {
+    const audio = known ? f : await audioContainer(f);
+    if (!audio) {
+      setFile(null);
+      setProblem(t("voice.upload_problem.type"));
+      return;
+    }
+    f = audio;
     const duration = known ?? (await durationOf(f));
     const p = uploadProblem({ type: f.type, size: f.size }, duration);
     setProblem(p ? t(`voice.upload_problem.${p}`) : null);
@@ -90,17 +131,26 @@ export function UploadDialog({ open, onClose, mode, onUploaded }: { open: boolea
 
   const start = async () => {
     setProblem(null);
+    const id = ++attempt.current;
+    let acquired: MediaStream | undefined;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      acquired = stream;
+      if (id !== attempt.current) {
+        stream.getTracks().forEach((tr) => tr.stop());
+        return;
+      }
       const mime = ["audio/webm", "audio/ogg", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported?.(m)) ?? "";
       const rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-      chunks.current = [];
-      rec.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
+      const chunks: Blob[] = [];
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
       rec.onstop = () => {
         stream.getTracks().forEach((tr) => tr.stop());
+        if (id !== attempt.current) return;
+        recorder.current = null;
         setRecording(false);
         const type = (rec.mimeType || mime || "audio/webm").split(";")[0];
-        const blob = new Blob(chunks.current, { type });
+        const blob = new Blob(chunks, { type });
         void take(blob, `note-${new Date().toISOString().slice(0, 16)}.${type.split("/")[1]}`, Math.max(0.1, (Date.now() - started.current) / 1000).toFixed(1));
       };
       recorder.current = rec;
@@ -108,6 +158,9 @@ export function UploadDialog({ open, onClose, mode, onUploaded }: { open: boolea
       rec.start();
       setRecording(true);
     } catch {
+      acquired?.getTracks().forEach((tr) => tr.stop());
+      if (id !== attempt.current) return;
+      discard();
       setProblem(t("voice.micBlocked"));
     }
   };
@@ -180,7 +233,7 @@ export function UploadDialog({ open, onClose, mode, onUploaded }: { open: boolea
             </div>
           ) : (
             <FileDrop
-              accept="audio/*,.ogg,.mp3,.m4a,.webm,.wav,.aac,.amr"
+              accept="audio/*,.ogg,.mp3,.m4a,.webm,.wav,.aac"
               multiple={false}
               maxSize={MAX_SIZE_BYTES}
               title={t("voice.dropTitle")}

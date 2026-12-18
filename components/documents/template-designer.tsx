@@ -39,7 +39,7 @@ import {
 import { useToast } from "@/components/ui/toast";
 import { AiLabel } from "@/components/ai";
 import { useQueryClient } from "@tanstack/react-query";
-import { documentsKeys, useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
+import { documentsApi, documentsKeys, useBuiltinTemplates, useCreateTemplate, useTemplate, useTemplateLayoutSchema, useTemplatePreview, useTemplates, useUpdateTemplate, type BuiltinTemplate, type ComposeDocType, type DocumentTemplate } from "@/lib/api/documents";
 import {
   BLOCK_GROUPS,
   BLOCK_KINDS,
@@ -94,6 +94,8 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
   // The English default first: other languages are one pick away in template settings.
   const id = search.get("template") ?? list.find((x) => x.is_default && baseLanguage(x.locale) === "en")?.id ?? list.find((x) => x.is_default)?.id ?? list[0]?.id ?? null;
   const tpl = useTemplate(id);
+  const cache = useQueryClient();
+  const [revision, setRevision] = useState(0);
   const schema = useTemplateLayoutSchema();
   const cat = useMemo(() => (schema.data ? catalogueOf(schema.data) : null), [schema.data]);
   const typeBuiltins = (builtins.data ?? []).filter((b) => b.document_type_code === type);
@@ -124,7 +126,14 @@ export function TemplateDesignerScreen({ type }: { type: ComposeDocType }) {
         </>
       ) : (
         <Designer
-          key={tpl.data ? `${tpl.data.id}` : `std:${builtin?.ref ?? "none"}`}
+          onReload={async () => {
+            if (!id) return;
+            // Keep the current draft mounted if the replacement cannot be downloaded.
+            const fresh = await documentsApi.template(id);
+            cache.setQueryData(documentsKeys.templates.detail(id), fresh);
+            setRevision((n) => n + 1);
+          }}
+          key={tpl.data ? `${tpl.data.id}:${revision}` : `std:${builtin?.ref ?? "none"}`}
           type={type}
           cat={cat!}
           template={tpl.data ?? null}
@@ -188,6 +197,7 @@ function Designer({
   cat,
   template,
   builtin,
+  onReload,
   standardSources,
   all,
   builtins,
@@ -198,6 +208,7 @@ function Designer({
   type: ComposeDocType;
   /** What each block may print, from the layout schema the API publishes. */
   cat: LayoutCatalogue;
+  onReload: () => Promise<void>;
   template: DocumentTemplate | null;
   builtin: BuiltinTemplate | null;
   /** The EximFlow standard sources of this type: a template still on one of them has no hand edits to lose. */
@@ -242,6 +253,20 @@ function Designer({
   const ultra = useMediaQuery("(min-width: 105rem)");
   // Phones: the bar keeps the title; the Save button alone says whether there is something to save.
   const phone = useMediaQuery("(max-width: 47.99rem)");
+  // A cache refresh must never advance the version of a locally edited layout.
+  const [baseVersion, setBaseVersion] = useState(template?.version);
+  const [layoutConflict, setLayoutConflict] = useState(false);
+  const [reloading, setReloading] = useState(false);
+  const discardAndReload = async () => {
+    setReloading(true);
+    try {
+      await onReload();
+    } catch (e) {
+      setSaveError(errorText(e));
+    } finally {
+      setReloading(false);
+    }
+  };
   const [saveError, setSaveError] = useState<string | null>(null);
   const [issues, setIssues] = useState<LayoutIssue[]>([]);
 
@@ -301,7 +326,7 @@ function Designer({
   };
 
   const save = async (dropGone = false) => {
-    if (!layout || readOnly || !dirty) return;
+    if (!layout || readOnly || !dirty || layoutConflict) return;
     setSaveError(null);
     setIssues([]);
     if (missing.length) return setSaveError(t("templates.mustPrint", { fields: missing.join(", ") }));
@@ -310,7 +335,8 @@ function Designer({
     const body = toWire(layout, cat);
     try {
       if (template) {
-        const next = await update.mutateAsync({ body: { layout: body }, version: template.version });
+        const next = await update.mutateAsync({ body: { layout: body }, version: baseVersion ?? template.version });
+        setBaseVersion(next.version);
         // What is stored no longer holds the dropped values: show that, not the edits that held them.
         if (gone.length && next.layout) dispatch({ kind: "reset", layout: layoutOfTemplate(next.layout, locale, cat) });
         toast(t("templates.saved", { name: template.name }), { tone: "ok" });
@@ -333,6 +359,7 @@ function Designer({
       }
       setSavedAt(Date.now());
     } catch (e) {
+      if (isApiError(e) && e.status === 412) setLayoutConflict(true);
       refused(e);
     }
   };
@@ -342,7 +369,7 @@ function Designer({
   useShortcut(readOnly || !layout ? null : { id: "templates-designer-redo", keys: "mod+shift+z", group: "records", label: t("designer.redo"), run: () => dispatch({ kind: "redo" }) });
 
   const busy = create.isPending || update.isPending;
-  const saveState: SaveState = busy ? { status: "saving" } : saveError ? { status: "error", retry: () => void save() } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : template ? { status: "saved", at: template.updated_at } : { status: "idle" };
+  const saveState: SaveState = busy ? { status: "saving" } : layoutConflict ? { status: "dirty" } : saveError ? { status: "error", retry: () => void save() } : dirty ? { status: "dirty" } : savedAt ? { status: "saved", at: savedAt } : template ? { status: "saved", at: template.updated_at } : { status: "idle" };
   const previewHtml = preview.data && selected ? `${preview.data}<style>[data-block="${selected}"]{outline:2px solid var(--color-action);outline-offset:3px;border-radius:2px}</style>` : preview.data;
 
   // #238 A template drafted from a sample is switched off until the person turns it on (here, or as a buyer variant).
@@ -363,7 +390,8 @@ function Designer({
     setPublishError(null);
     setStale(false);
     try {
-      await update.mutateAsync({ body: { is_active: true, ...(makeDefault ? { is_default: true } : {}) }, version: template.version });
+      const published = await update.mutateAsync({ body: { is_active: true, ...(makeDefault ? { is_default: true } : {}) }, version: template.version });
+      setBaseVersion(published.version);
       toast(t("fromSample.publish.turnedOn", { name: template.name }), { tone: "ok" });
     } catch (e) {
       const conflict = isApiError(e) && e.status === 412;
@@ -387,7 +415,7 @@ function Designer({
               <IconButton label={t("designer.undo")} shortcut="mod+z" icon={<IconUndo size={15} />} onClick={() => dispatch({ kind: "undo" })} disabled={!history.past.length} />
               <IconButton label={t("designer.redo")} shortcut="mod+shift+z" icon={<IconRedo size={15} />} onClick={() => dispatch({ kind: "redo" })} disabled={!history.future.length} />
             </span>
-            <Button variant="action" onClick={() => void save()} loading={busy} disabled={!dirty || busy} className="touch:h-11">
+            <Button variant="action" onClick={() => void save()} loading={busy} disabled={!dirty || busy || layoutConflict} className="touch:h-11">
               {phone ? t("designer.saveShort") : template ? t("designer.save") : t("designer.saveNew")}
             </Button>
           </>
@@ -437,6 +465,14 @@ function Designer({
   return (
     <>
       {bar}
+      {layoutConflict && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-line-soft bg-subtle px-4 py-2 text-sm">
+          <span>{t("fromSample.publish.conflict")}</span>
+          <Button size="sm" variant="secondary" onClick={() => void discardAndReload()} loading={reloading}>
+            {t("legalisation.steps.reset")} · {t("fromSample.publish.reload")}
+          </Button>
+        </div>
+      )}
       {draftedFromSample && template && (
         <div role="note" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
           <span className="flex min-w-0 flex-1 basis-64 flex-col gap-0.5">
@@ -480,7 +516,7 @@ function Designer({
         <p role="note" className="m-0 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line-soft bg-subtle px-4 py-2 text-[12.5px] text-ink-3">
           <IconAlert size={13} className="shrink-0 text-ink-3" />
           <span className="min-w-0 flex-1">{t("designer.convert.note")}</span>
-          <Button size="sm" variant="secondary" onClick={() => void save()} loading={busy} className="touch:h-11">
+          <Button size="sm" variant="secondary" onClick={() => void save()} loading={busy} disabled={layoutConflict} className="touch:h-11">
             {t("designer.convert.action")}
           </Button>
         </p>

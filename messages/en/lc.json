@@ -214,6 +214,7 @@
     "allDocuments": "Conditions on all documents"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Terms sheet", "received": "Received LC", "differences": "Differences", "blocking": "Blocking", "warning": "Warning", "info": "Information"},
     "progress": "{done} of {total} clauses decided",
     "decision": {
       "ok": "OK",

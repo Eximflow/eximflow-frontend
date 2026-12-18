@@ -29,7 +29,11 @@ afterEach(() => {
 
 const list = async () => ((await callOp("list_parties", { query: { limit: 200, include_inactive: true } })) as { items: { id: string; legal_name: string }[] }).items;
 // The drawer's own submit button (the dialog title also reads "Add party", so scope to the form footer by role + exact name).
-const submit = () => fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: /^Add party$/ }));
+const submit = async () => {
+  const button = within(screen.getByRole("dialog")).getByRole("button", { name: /^Add party$/ });
+  await waitFor(() => expect(button).toBeEnabled());
+  fireEvent.click(button);
+};
 const waitForForm = () => screen.findByLabelText(/Legal name/);
 
 describe("NewPartyDrawer onCreated and initial values (#434)", () => {
@@ -37,7 +41,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     const onClose = vi.fn();
     render(<NewPartyDrawer open onClose={onClose} initialName="Plain Traders Ltd" initial={{ country: "AE" }} />, { wrapper: Providers });
     await screen.findByLabelText(/Legal name/);
-    submit();
+    await submit();
     await waitFor(() => expect(push).toHaveBeenCalled());
     const made = (await list()).find((p) => p.legal_name === "Plain Traders Ltd")!;
     expect(push).toHaveBeenCalledWith(`/parties/${made.id}`);
@@ -48,7 +52,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     const onCreated = vi.fn();
     render(<NewPartyDrawer open onClose={onClose} initialName="Callback Traders Ltd" initial={{ country: "AE" }} onCreated={onCreated} />, { wrapper: Providers });
     await screen.findByLabelText(/Legal name/);
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
     const made = (await list()).find((p) => p.legal_name === "Callback Traders Ltd")!;
     expect(onCreated).toHaveBeenCalledWith(expect.objectContaining({ id: made.id, legal_name: "Callback Traders Ltd", country: "AE" }));
@@ -67,7 +71,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     const onCreated = vi.fn();
     render(<NewPartyDrawer open onClose={vi.fn()} initialName="Omar Foods" initial={{ email: "omar@synthetic.example", phone: "+971 50 123 4567", country: "AE", contactName: "Omar Synthetic" }} onCreated={onCreated} />, { wrapper: Providers });
     await screen.findByLabelText(/Legal name/);
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalled());
     const contacts = await partiesApi.listContacts(onCreated.mock.calls[0][0].id);
     expect(contacts).toEqual([expect.objectContaining({ name: "Omar Synthetic", email: "omar@synthetic.example", phone: "+971501234567", is_primary: true })]);
@@ -83,7 +87,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     const onCreated = vi.fn();
     render(<NewPartyDrawer open onClose={vi.fn()} initialName="Gmail Buyer" initial={{ email: "Omar@Gmail.com", country: "AE", contactName: "Omar" }} onCreated={onCreated} />, { wrapper: Providers });
     expect(await screen.findByLabelText(/Email domains/)).toHaveValue("");
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalled());
     const party = onCreated.mock.calls[0][0];
     expect(party.email_domains).toEqual([]);
@@ -95,7 +99,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     vi.spyOn(partiesApi, "addContact").mockRejectedValueOnce(new Error("boom"));
     render(<NewPartyDrawer open onClose={vi.fn()} initialName="Warn Traders" initial={{ email: "a@warn.example", country: "AE" }} onCreated={onCreated} />, { wrapper: Providers });
     await waitForForm();
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(1));
     expect(await screen.findByText(/weren't saved as a contact/)).toBeTruthy();
     vi.restoreAllMocks();
@@ -105,7 +109,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
     const onCreated = vi.fn();
     render(<NewPartyDrawer open onClose={vi.fn()} initialName="Phone Only" initial={{ email: "omar@host", phone: "+971501234567", country: "AE", contactName: "Omar" }} onCreated={onCreated} />, { wrapper: Providers });
     await waitForForm();
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalled());
     const contacts = await partiesApi.listContacts(onCreated.mock.calls[0][0].id);
     expect(contacts).toEqual([expect.objectContaining({ email: null, phone: "+971501234567" })]);
@@ -117,14 +121,14 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
       const onCreated = vi.fn();
       const view = render(<NewPartyDrawer open onClose={vi.fn()} initialName={`Fmt ${raw}`} initial={{ phone: raw, country: "AE" }} onCreated={onCreated} />, { wrapper: Providers });
       await waitForForm();
-      submit();
+      await submit();
       await waitFor(() => expect(onCreated).toHaveBeenCalled());
       expect(await partiesApi.listContacts(onCreated.mock.calls[0][0].id)).toEqual([expect.objectContaining({ phone: want })]);
       view.unmount();
     }
     render(<NewPartyDrawer open onClose={vi.fn()} initialName="National Only" initial={{ phone: "050 123 4567", country: "AE" }} onCreated={vi.fn()} />, { wrapper: Providers });
     await waitForForm();
-    submit();
+    await submit();
     expect(await screen.findByText(/isn't in a valid format/)).toBeTruthy();
   });
 
@@ -143,7 +147,7 @@ describe("NewPartyDrawer onCreated and initial values (#434)", () => {
       { wrapper: Providers },
     );
     await waitForForm();
-    submit();
+    await submit();
     await waitFor(() => expect(onCreated).toHaveBeenCalled());
     const id = onCreated.mock.calls[0][0].id as string;
     await waitFor(() => expect((qcRef.current!.getQueryData(partiesKeys.detail(id)) as { contacts: { name: string }[] }).contacts.map((c) => c.name)).toEqual(["Xavier"]));

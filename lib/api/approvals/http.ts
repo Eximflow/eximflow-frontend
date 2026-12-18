@@ -12,11 +12,10 @@ export const httpApprovalsApi: ApprovalsApi = {
   get: async (id, opts = {}) => (await api.get("/approvals/{approval_id}", { path: { approval_id: id }, signal: opts.signal })) as Approval,
   approve: async (id, body, opts = {}) =>
     (await api.post("/approvals/{approval_id}/approve", { path: { approval_id: id }, body, idempotencyKey: opts.idempotencyKey, ifMatch: opts.ifMatch })) as Approval,
-  // MOCK: reason_code (AG1.3) is not in RejectRequest, which forbids extra fields, so it isn't sent until it is.
   reject: async (id, body, opts = {}) =>
     (await api.post("/approvals/{approval_id}/reject", {
       path: { approval_id: id },
-      body: { reason: body.reason },
+      body: { reason: body.reason, reason_code: body.reason_code ?? null },
       idempotencyKey: opts.idempotencyKey,
       ifMatch: opts.ifMatch,
     })) as Approval,

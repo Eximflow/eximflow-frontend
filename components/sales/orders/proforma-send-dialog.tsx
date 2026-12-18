@@ -83,7 +83,7 @@ export function ProformaSendDialog({ open, onClose, so }: { open: boolean; onClo
             onChange={setChannel}
             items={[
               { key: "email", label: t("send.email") },
-              { key: "whatsapp", label: t("send.whatsapp") },
+
             ]}
           />
         </div>

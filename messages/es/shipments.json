@@ -1334,5 +1334,13 @@
       "lot_allocation": "stock reservado de un lote",
       "licence_drawdown": "un descargo de licencia de exportación"
     }
+  },
+  "costReview": {
+    "amounts": "Revisa los valores, pesos y unidades del envío o elige otro reparto.",
+    "tax": "Impuesto recuperable excluido",
+    "missing": "Importes pendientes —",
+    "unknown": "Se desconoce si el impuesto es recuperable.",
+    "check": "Comprueba si hay costes duplicados —",
+    "rate": "Excluido por falta de tipo de cambio —"
   }
 }

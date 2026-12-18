@@ -3,10 +3,11 @@
 // AI-10 Next steps — a record's plan from its desk (shipment, invoice, enquiry), for the record page's right rail.
 // With the desk off it is the same list as a by-hand checklist (the manual twin).
 import Link from "next/link";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { orderItems, useNextSteps } from "@/lib/api/desks";
 import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
+import { Button } from "@/components/ui";
 import { AiMark } from "@/components/ai";
 import { IconChevronRight } from "@/components/ui/icons";
 import { useAiT, useDeskName } from "./shared";
@@ -15,6 +16,7 @@ import { PlanItemRow } from "./desks/parts";
 export function NextStepsPanel({ subjectType, subjectId, limit = 6, className }: { subjectType: "shipment" | "invoice" | "requirement"; subjectId: string; limit?: number; className?: string }) {
   const { t } = useAiT();
   const deskName = useDeskName();
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const q = useNextSteps(subjectType, subjectId);
   const now = useNow(60_000);
   const items = useMemo(() => orderItems(q.data?.items ?? []), [q.data]);
@@ -47,7 +49,7 @@ export function NextStepsPanel({ subjectType, subjectId, limit = 6, className }:
         <p className="m-0 mt-2 text-[12.5px] text-ink-4">{t("desks.nothingNext")}</p>
       ) : (
         <ol className="m-0 list-none divide-y divide-hairline p-0">
-          {items.slice(0, limit).map((it) => (
+          {items.slice(0, expandedId === subjectId ? undefined : limit).map((it) => (
             <PlanItemRow key={it.id} item={it} all={items} now={now} deskLabel={deskName(deskOfItem.get(it.id))}>
               {it.approval_id && it.state === "waiting_for_you" && (
                 <Link href={`/approvals?id=${it.approval_id}`} className="mt-1 inline-flex items-center gap-1 text-[12px] font-medium">
@@ -58,6 +60,9 @@ export function NextStepsPanel({ subjectType, subjectId, limit = 6, className }:
             </PlanItemRow>
           ))}
         </ol>
+      )}
+      {items.length > limit && expandedId !== subjectId && (
+        <Button variant="ghost" onClick={() => setExpandedId(subjectId)}>{t("common.loadMore")}</Button>
       )}
     </section>
   );

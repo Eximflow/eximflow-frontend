@@ -7,6 +7,8 @@ import { applyPortalWorkspace } from "@/lib/api/portals/portal-workspace"; // --
 export type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export interface RequestOptions {
+  binary?: boolean;
+  keepalive?: boolean;
   method?: Method;
   query?: Query;
   /** JSON body. */
@@ -63,6 +65,7 @@ export async function send<T>(path: string, opts: RequestOptions = {}): Promise<
       headers,
       body: opts.form ?? (opts.body === undefined ? undefined : JSON.stringify(opts.body)),
       signal: opts.signal,
+      ...(opts.keepalive ? { keepalive: true } : {}),
     });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") throw err;
@@ -76,6 +79,7 @@ export async function send<T>(path: string, opts: RequestOptions = {}): Promise<
   }
 
   const etag = res.headers.get("ETag");
+  if (opts.binary) return { data: (await res.blob()) as T, status: res.status, etag, headers: res.headers };
   const text = res.status === 204 ? "" : await res.text();
   const data = (text ? JSON.parse(text) : undefined) as T;
   return { data, status: res.status, etag, headers: res.headers };

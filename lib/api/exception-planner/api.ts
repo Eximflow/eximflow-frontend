@@ -38,8 +38,16 @@ const contract = {
 export const httpExceptionPlanner: ExceptionPlannerApi = {
   ...contract,
   plannable: async () => {
-    const list = await callOp("list_shipments", { query: { limit: 100 } });
-    return list.items.filter((r) => r.phase !== "closed").map((r) => ({ id: r.id, ref: r.ref, buyer: r.customer_name ?? "" }));
+    const rows = new Map<string, { id: string; ref: string; buyer: string }>();
+    let cursor: string | undefined;
+    do {
+      const page = await callOp("list_shipments", { query: { limit: 100, cursor } });
+      for (const r of page.items) {
+        if (r.phase !== "closed") rows.set(r.id, { id: r.id, ref: r.ref, buyer: r.customer_name ?? "" });
+      }
+      cursor = page.next_cursor ?? undefined;
+    } while (cursor);
+    return Array.from(rows.values());
   },
 };
 

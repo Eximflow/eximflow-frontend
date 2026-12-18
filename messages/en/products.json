@@ -364,6 +364,7 @@
     "conflictReload": "Reload"
   },
   "packing": {
+    "archiveDescription": "Archived packings remain visible under Show archived. You cannot restore a packing from this screen.",
     "title": "Packing configurations",
     "subtitle": "How the product is packed: used by price lists, packing lists and container plans.",
     "showArchived": "Show archived",
@@ -582,6 +583,8 @@
     "retry": "Try again"
   },
   "certs": {
+    "inactiveFile": "This file has no confirmed active certificate. Review it with a workspace administrator.",
+    "fileOnly": "File only · registration unconfirmed",
     "title": "Certificates and safety data sheets",
     "subtitle": "Halal, GMP, REACH and SDS with their expiry. Expiring within 60 days shows amber.",
     "register": "Register certificate",

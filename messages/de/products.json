@@ -427,7 +427,8 @@
     "conflict": "Jemand anderes hat diese Verpackung geändert. Schließen Sie sie und öffnen Sie sie erneut, um deren Fassung zu sehen.",
     "fromType": "Wird beim Speichern aus {name} übernommen: {values}",
     "fromTypeTare": "Tara {value} kg",
-    "fromTypeSize": "Maße {size} cm"
+    "fromTypeSize": "Maße {size} cm",
+    "archiveDescription": "Archivierte Verpackungen bleiben unter Archivierte anzeigen sichtbar. Eine Wiederherstellung ist hier nicht möglich."
   },
   "plan": {
     "title": "Menge planen",
@@ -610,7 +611,9 @@
     "dropHint": "PDF oder Bild, bis 25 MB",
     "fileRequired": "Wählen Sie die hochzuladende Datei",
     "upload": "Zertifikat hochladen",
-    "added": "Zertifikat hinzugefügt"
+    "added": "Zertifikat hinzugefügt",
+    "inactiveFile": "Diese Datei hat kein bestätigtes aktives Zertifikat. Prüfen Sie sie mit einem Administrator.",
+    "fileOnly": "Nur Datei · Registrierung unbestätigt"
   },
   "suppliers": {
     "title": "Freigegebene Lieferanten",

@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { usePermission } from "@/lib/permissions";
 import { cn } from "@/lib/cn";
 import { useT, useLocale } from "@/lib/i18n";
 import { formatConfidence, formatDateTime, formatRelative } from "@/lib/format";
@@ -64,6 +65,7 @@ function SmartCardBody({ a, thread, draftBlocked, actions, locale }: { a: Thread
   const t = useT("inbox");
   const toast = useToast();
   const errorText = useErrorText();
+  const canLink = usePermission("trade:write");
   const card = smartCard(a);
   const best = confidentCandidate(a);
   const link = useLinkThread();
@@ -71,7 +73,7 @@ function SmartCardBody({ a, thread, draftBlocked, actions, locale }: { a: Thread
   const lang = languageName(card.language, locale);
   const linkTo = (target: { target_type: string; target_id: string; label: string }) =>
     link.mutate(
-      { id: thread.id, body: target.target_type === "shipment" ? { shipment_id: target.target_id, order_id: null, ignore: false } : { order_id: target.target_id, shipment_id: null, ignore: false } },
+      { id: thread.id, version: thread.version, body: target.target_type === "shipment" ? { shipment_id: target.target_id, order_id: null, ignore: false } : { order_id: target.target_id, shipment_id: null, ignore: false } },
       { onSuccess: () => toast(t("link.done", { label: target.label }), { tone: "ok" }), onError: (e) => toast(errorText(e), { tone: "block" }) },
     );
 
@@ -160,9 +162,9 @@ function SmartCardBody({ a, thread, draftBlocked, actions, locale }: { a: Thread
             ) : card.linkCandidates.length === 0 ? (
               <div className="flex items-center justify-between gap-2">
                 <p className="m-0 text-[13px] text-ink-3">{t("card.noCandidates")}</p>
-                <Button size="sm" variant="secondary" onClick={actions.onLink}>
+                {canLink && (<Button size="sm" variant="secondary" onClick={actions.onLink}>
                   {t("actions.link")}
-                </Button>
+                </Button>)}
               </div>
             ) : (
               <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
@@ -173,9 +175,9 @@ function SmartCardBody({ a, thread, draftBlocked, actions, locale }: { a: Thread
                       <span className="truncate text-[12px] text-ink-4">{c.reasons.join(" · ")}</span>
                     </span>
                     <span className="tabular text-[12px] text-ink-4">{formatConfidence(c.score)}</span>
-                    <Button size="sm" variant={best?.target_id === c.target_id ? "primary" : "secondary"} icon={<IconLink size={12} />} onClick={() => linkTo(c)} loading={link.isPending && link.variables?.body.shipment_id === c.target_id}>
+                    {canLink && (<Button size="sm" variant={best?.target_id === c.target_id ? "primary" : "secondary"} icon={<IconLink size={12} />} onClick={() => linkTo(c)} loading={link.isPending && link.variables?.body.shipment_id === c.target_id}>
                       {t("card.linkTo", { label: c.label })}
-                    </Button>
+                    </Button>)}
                   </li>
                 ))}
               </ul>
@@ -262,6 +264,7 @@ function Block({ title, children, tone }: { title: string; children: React.React
 
 function SuggestedButton({ s, thread, actions, draftBlocked }: { s: SuggestedAction; thread: ThreadDetail; actions: SmartCardActions; draftBlocked: DraftBlocker | null }) {
   const t = useT("inbox");
+  const canLink = usePermission("trade:write");
   const cls = "inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-panel px-3 text-[12.5px] text-ink-2 hover:border-ink-6 hover:text-ink max-md:h-11 pointer-coarse:h-11";
   if (s.approval_id)
     return (
@@ -284,6 +287,7 @@ function SuggestedButton({ s, thread, actions, draftBlocked }: { s: SuggestedAct
         </Link>
       );
     case "link":
+      if (!canLink) return null;
       return (
         <button type="button" onClick={actions.onLink} className={cls}>
           {s.label}
@@ -340,14 +344,14 @@ export function DraftReplyDialog({ threadId, onClose }: { threadId: string; onCl
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="ai" icon={<IconSpark size={13} />} onClick={submit} loading={draft.isPending}>
+          <Button variant="ai" icon={<IconSpark size={13} />} onClick={submit} disabled={!instruction.trim()} loading={draft.isPending}>
             {t("draft.submit")}
           </Button>
         </>
       }
     >
       <div className="px-5 py-4">
-        <Textarea label={t("draft.instruction")} optional value={instruction} onChange={setInstruction} maxLength={1000} rows={3} placeholder={t("draft.placeholder")} hint={t("draft.hint")} />
+        <Textarea label={t("draft.instruction")} required value={instruction} onChange={setInstruction} maxLength={1000} rows={3} placeholder={t("draft.placeholder")} />
       </div>
     </Dialog>
   );

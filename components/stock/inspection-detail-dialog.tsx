@@ -29,8 +29,13 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const toast = useToast();
   const { perms } = usePermSet();
   const q = useInspection(id);
-  const ins = q.data;
+  const common = useT("common");
+  // Compare edits and submit If-Match against the same snapshot, even after background refresh.
+  const [snapshot, setSnapshot] = useState<Inspection | null>(null);
   const update = useUpdateInspection(id);
+  const base = snapshot?.id === id ? snapshot : q.data;
+  // Show returned verdicts while input is locked during post-save invalidation.
+  const ins = update.isPending && q.data?.status === base?.status ? q.data ?? base : base;
   const canWrite = perms.has("trade:write");
   const [typed, setTyped] = useState<Typed>({});
   const [disposition, setDisposition] = useState<Disposition | null>(null);
@@ -45,10 +50,9 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
   const tooLong = reason.trim().length > reasonLimit;
   const [checkingLot, setCheckingLot] = useState(false);
   const [holdSaved, setHoldSaved] = useState(false);
-  const [seeded, setSeeded] = useState<string | null>(null);
   // Seed the form once, when the record first arrives; later refetches don't overwrite what is typed.
-  if (ins && seeded !== ins.id) {
-    setSeeded(ins.id);
+  if (ins && snapshot?.id !== ins.id) {
+    setSnapshot(ins);
     setTyped(typedFrom(ins));
     setDisposition(ins.disposition);
     setReason(ins.disposition_reason ?? "");
@@ -77,6 +81,11 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
     try {
       if (body.disposition === "on_hold" && ins.lot_id) {
         if (missingReason || !lot.data || lot.error) return;
+        const current = await q.refetch({ throwOnError: true });
+        if (current.data?.version !== ins.version) {
+          setError(common("errors.precondition_failed"));
+          return;
+        }
         // A cached hold may have been released in another tab since the drawer opened.
         setCheckingLot(true);
         const latest = await lot.refetch({ throwOnError: true });
@@ -86,8 +95,9 @@ export function InspectionDetailDialog({ id, onClose }: { id: string; onClose: (
         }
         setHoldSaved(true);
       }
-      const next = await update.mutateAsync({ body, version: ins.version });
+      const next = await update.mutateAsync({ body, version: snapshot?.version ?? ins.version });
       setHoldSaved(false);
+      setSnapshot(next);
       setTyped(typedFrom(next));
       setDisposition(next.disposition);
       setReason(next.disposition_reason ?? "");

@@ -24,7 +24,7 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
   const errorText = useBomErrorText();
   const [conflict, setConflict] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [retiring, setRetiring] = useState(false);
+  const [retiring, setRetiring] = useState<number | null>(null);
   const [history, setHistory] = useState(false);
   const [viewing, setViewing] = useState<Bom | null>(null);
   const active = bom.data ?? null;
@@ -54,7 +54,7 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
               <Button size="sm" variant="secondary" icon={<IconEdit size={14} />} onClick={() => setEditing(true)}>
                 {t("bom.edit")}
               </Button>
-              <Button size="sm" variant="ghost" onClick={() => setRetiring(true)}>
+              <Button size="sm" variant="ghost" onClick={() => setRetiring(active.revision)}>
                 {t("bom.retire")}
               </Button>
             </>
@@ -112,20 +112,20 @@ export function BomTab({ product: p, readOnly }: { product: ProductDetail; readO
       )}
       {history && <RevisionHistory productId={p.id} onView={setViewing} />}
       <ConfirmDialog
-        open={retiring}
-        onClose={() => setRetiring(false)}
+        open={retiring !== null}
+        onClose={() => setRetiring(null)}
         title={t("bom.retireTitle")}
         confirmLabel={t("bom.retireConfirm")}
         tone="danger"
         busy={retire.isPending}
         onConfirm={async () => {
-          if (!active) return;
+          if (retiring === null) return;
           try {
-            await retire.mutateAsync({ revision: active.revision });
-            setRetiring(false);
+            await retire.mutateAsync({ revision: retiring });
+            setRetiring(null);
             toast(t("bom.retired"), { tone: "ok" });
           } catch (err) {
-            setRetiring(false);
+            setRetiring(null);
             if (isApiError(err, "precondition_failed") || isApiError(err, "precondition_required")) setConflict(true);
             else if (isApiError(err, "not_found") && err.code === "bom_not_found") reload();
             else toast(errorText(err), { tone: "block" });

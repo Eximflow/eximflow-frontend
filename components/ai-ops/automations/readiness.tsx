@@ -100,7 +100,7 @@ function RowCard({ row, policy, automation, canManage }: { row: ReadinessRow; po
     if (!policy) return;
     setMissing(null);
     set.mutate(
-      { key: automation, body: toPolicyWrite(policy, { level: to }), policyId: policy.id },
+      { key: automation, body: toPolicyWrite(policy, { level: to }), policyId: policy.id, version: policy.version },
       {
         onSuccess: () => toast(t("autonomy.levelSet", { level: tx(`levels.${to}`) }), { tone: "ok" }),
         onError: (e) => {

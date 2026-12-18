@@ -6,9 +6,9 @@ import * as D from "@/lib/api/ai-admin/decimal";
 import { voiceMinutes } from "@/lib/api/ai-admin/logic";
 import type { ProposalKind, VoiceNote, VoiceProposal } from "./types";
 
-export const MAX_DURATION_SECONDS = 600;
+export const MAX_DURATION_SECONDS = 1200;
 export const MAX_SIZE_BYTES = 25 * 1024 * 1024;
-export const AUDIO_TYPES = ["audio/ogg", "audio/mpeg", "audio/mp4", "audio/webm", "audio/wav", "audio/x-wav", "audio/aac", "audio/amr"] as const;
+export const AUDIO_TYPES = ["audio/ogg", "audio/mpeg", "audio/mp4", "audio/webm", "audio/wav", "audio/x-wav", "audio/aac"] as const;
 
 /** Why an upload would be refused (catalogue keys `purser.voice.upload.<key>`), or null. */
 export function uploadProblem(file: { type: string; size: number }, durationSeconds: string): "type" | "empty" | "tooLarge" | "tooLong" | "duration" | null {

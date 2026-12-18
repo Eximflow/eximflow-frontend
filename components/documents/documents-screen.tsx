@@ -5,7 +5,7 @@
 // Table and board; filters in the URL; superseded versions hidden unless asked for. Hosts the URL-driven dialogs
 // other screens link to: ?upload=1 (DOC-02), ?generate=1 (DOC-03), ?required=<shipment> (DOC-12),
 // ?dispatch=new|<id> (DOC-11), each with &shipment=<id> for context.
-import { useRouter } from "next/navigation";
+
 import { useEffect, useMemo, useState } from "react";
 import { useShipmentKey } from "@/lib/api/shipments/hooks";
 import { cn } from "@/lib/cn";
@@ -45,7 +45,7 @@ const SOURCE_KEYS = ["generated", "received", "extracted", "manual"] as const;
 
 export function DocumentsScreen() {
   const t = useDocT();
-  const router = useRouter();
+  const [uploadClosed, setUploadClosed] = useState(false);
   const toast = useToast();
   const errorText = useErrorCopy();
   const perms = usePerms();
@@ -55,6 +55,8 @@ export function DocumentsScreen() {
   const types = useDocumentTypes();
   const briefs = useShipmentBriefs();
   const { params, write } = useUrlDialogs();
+  const upload = params.get("upload");
+  if (!upload && uploadClosed) setUploadClosed(false);
   const [archiving, setArchiving] = useState<DocRow | null>(null);
   const download = useDownloadDocument();
 
@@ -96,8 +98,8 @@ export function DocumentsScreen() {
     const next = new URLSearchParams(params.toString());
     next.delete("shipment");
     next.append("f", `shipment:in:${b.id}`);
-    router.replace(`/documents?${next.toString()}`, { scroll: false });
-  }, [shipmentParam, dialogOpen, briefs.data, shipmentById, shipmentByRef, params, router]);
+    window.history.replaceState(null, "", `/documents?${next.toString()}`);
+  }, [shipmentParam, dialogOpen, briefs.data, shipmentById, shipmentByRef, params]);
 
   // Dialog links may name the shipment by reference (`?generate=1&shipment=EXP-0409`): pass its id on.
   const shipmentForDialogs = shipmentParam ? (shipmentByRef.get(shipmentParam)?.id ?? shipmentParam) : null;
@@ -302,11 +304,14 @@ export function DocumentsScreen() {
         )}
       </ListPage>
 
-      {params.get("upload") && (
+      {upload && !uploadClosed && (
         <UploadDialog
           key={shipmentForDialogs ?? "none"}
           open
-          onClose={() => write({ upload: null, replaces: null })}
+          onClose={() => {
+            setUploadClosed(true);
+            write({ upload: null, replaces: null });
+          }}
           shipmentId={shipmentForDialogs ?? shipmentFilter}
           replacesId={params.get("replaces")}
         />

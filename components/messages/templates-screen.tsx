@@ -105,7 +105,7 @@ export function TemplatesScreen() {
             items={[
               { key: "all", label: t("channels.all") },
               { key: "email", label: t("channels.email") },
-              { key: "whatsapp", label: t("channels.whatsapp") },
+
             ]}
           />
           <Select label={t("templates.purpose")} labelHidden size="sm" value={purpose} onChange={setPurpose} options={[{ value: "", label: t("templates.allPurposes") }, ...PURPOSES.map((p) => ({ value: p, label: t(`templates.purposes.${p}`) }))]} className="w-48" />
@@ -330,7 +330,7 @@ function TemplateEditor({ template, readOnly, takenNames, onClose }: { template:
           <TextInput label={t("templates.name")} required value={d.name} onChange={(v) => upd({ name: v })} error={issueFor("name") ?? (server?.field === "name" ? server.text : undefined)} disabled={readOnly} />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Select label={t("templates.purpose")} value={d.purpose} onChange={(v) => upd({ purpose: v as MessagePurpose })} options={PURPOSES.map((p) => ({ value: p, label: t(`templates.purposes.${p}`) }))} disabled={readOnly || !!template} hint={template ? t("templates.fixedAfterCreate") : undefined} />
-            <Select label={t("templates.channel")} value={d.channel} onChange={(v) => upd({ channel: v as MessageChannel, subject_template: v === "whatsapp" ? "" : d.subject_template })} options={[{ value: "email", label: t("channels.email") }, { value: "whatsapp", label: t("channels.whatsapp") }]} disabled={readOnly || !!template} hint={template ? t("templates.fixedAfterCreate") : undefined} />
+            <Select label={t("templates.channel")} value={d.channel} onChange={(v) => upd({ channel: v as MessageChannel, subject_template: v === "whatsapp" ? "" : d.subject_template })} options={[{ value: "email", label: t("channels.email") }]} disabled={readOnly || !!template} hint={template ? t("templates.fixedAfterCreate") : undefined} />
             <TextInput label={t("templates.locale")} value={d.locale} onChange={(v) => upd({ locale: v })} mono error={tried && localeBad ? t("templates.errors.locale") : undefined} hint={t("templates.localeHint")} disabled={readOnly} />
             <Select label={t("templates.recordKind")} value={d.subject_type} onChange={(v) => upd({ subject_type: v as SubjectType | "" })} options={[{ value: "", label: t("templates.anyRecord") }, ...RECORD_KINDS.map((k) => ({ value: k, label: t(`templates.kinds.${k as "shipment"}`) }))]} disabled={readOnly} />
           </div>

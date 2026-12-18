@@ -27,7 +27,7 @@ import { isSuggestion, ProposalActions, reconcileAfterError, SourceNote, useFiel
 
 const draftOf = (p: OnboardingProposal): Record<string, string> => Object.fromEntries(PROPOSAL_FIELDS[p.kind].map((f) => [f, p.values[f] ?? ""]));
 
-export function ProposalSheet({ proposal, closed, onClose }: { proposal: OnboardingProposal; closed: boolean; onClose: () => void }) {
+export function ProposalSheet({ proposal, closed, refreshing = false, onClose }: { proposal: OnboardingProposal; closed: boolean; refreshing?: boolean; onClose: () => void }) {
   const { tx } = useOiT();
   const toast = useToast();
   const label = useFieldLabel();
@@ -42,7 +42,7 @@ export function ProposalSheet({ proposal, closed, onClose }: { proposal: Onboard
   const [error, setError] = useState<string | null>(null);
   const [fileProblem, setFileProblem] = useState<string | null>(null);
   const decided = proposal.status !== "proposed";
-  const readOnly = decided || closed;
+  const readOnly = decided || closed || refreshing;
   // Start again from the server's values when the proposal changes under the sheet (saved, re-validated, reloaded).
   const stamp = `${proposal.id}:${proposal.version}`;
   const [seen, setSeen] = useState(stamp);

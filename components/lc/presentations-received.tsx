@@ -138,9 +138,13 @@ export function PresentationsReceived({ lc, readOnly }: { lc: LetterOfCredit; re
                   )}
                   {p.outgoing_payment_id && (
                     <p className="m-0 text-[12.5px]">
-                      <Link href={`/payments/costs?segment=supplier&id=${p.outgoing_payment_id}`} className="mono text-action hover:underline">
-                        {t("received.payment", { ref: p.outgoing_payment_ref ?? "" })}
-                      </Link>
+                      {lc.purchase_order_id ? (
+                        <Link href={`/purchasing/orders/${lc.purchase_order_id}?tab=advances#payment-${p.outgoing_payment_id}`} className="mono text-action hover:underline">
+                          {t("received.payment", { ref: p.outgoing_payment_ref ?? "" })}
+                        </Link>
+                      ) : (
+                        <span className="mono">{t("received.payment", { ref: p.outgoing_payment_ref ?? "" })}</span>
+                      )}
                     </p>
                   )}
                   {!readOnly && (moves.decide || moves.payable) && (

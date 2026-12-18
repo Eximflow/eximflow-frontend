@@ -115,6 +115,14 @@ export interface FormState {
   formId: string;
 }
 
+function focusInvalidField(id: string) {
+  const previous = document.activeElement;
+  requestAnimationFrame(() => {
+    // Respect navigation that happened after validation but before paint.
+    if (document.activeElement === previous) document.getElementById(id)?.focus();
+  });
+}
+
 export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormState {
   const t = usePatternsT();
   const formId = useId();
@@ -186,7 +194,7 @@ export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormStat
     setErrors(errs);
     setTouched(Object.fromEntries(fieldsRef.current.map((f) => [f.name, true])));
     const first = fieldsRef.current.find((f) => errs[f.name]);
-    if (first) requestAnimationFrame(() => document.getElementById(`${formId}-${first.name}`)?.focus());
+    if (first) focusInvalidField(`${formId}-${first.name}`);
     return !first;
   }, [values, t, formId]);
 
@@ -204,7 +212,7 @@ export function useForm(fields: FieldSpec[], initial: FormValues = {}): FormStat
       }
       setErrors((e) => ({ ...e, ...mine }));
       const first = fieldsRef.current.find((f) => mine[f.name]);
-      if (first) requestAnimationFrame(() => document.getElementById(`${formId}-${first.name}`)?.focus());
+      if (first) focusInvalidField(`${formId}-${first.name}`);
       return other.length ? other.join(" ") : Object.keys(mine).length ? null : err.message;
     },
     [t, formId],

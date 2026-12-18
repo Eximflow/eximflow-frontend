@@ -318,6 +318,7 @@
     "windowOpen": "หน้าต่างการส่ง WhatsApp เปิดถึง {time}",
     "windowClosedHint": "หน้าต่างการส่ง WhatsApp ปิดแล้ว เริ่มการสนทนาได้เฉพาะแม่แบบที่ได้รับการอนุมัติ",
     "undoNote": "เลิกทำได้ภายใน 30 วินาทีหลังส่ง",
+    "anotherMessage": "มีข้อความรอส่งถึงผู้รับนี้ ฉันต้องการส่งอีกข้อความ",
     "sendEmail": "ส่งอีเมล",
     "sendWhatsapp": "ส่ง WhatsApp",
     "scheduleSubmit": "ตั้งเวลาส่งข้อความ",

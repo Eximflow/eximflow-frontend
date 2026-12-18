@@ -214,6 +214,7 @@
     "allDocuments": "모든 서류의 조건"
   },
   "scrutiny": {
+    "comparison": {"sheet": "조건서", "received": "수신한 신용장", "differences": "차이점", "blocking": "차단", "warning": "경고", "info": "정보"},
     "progress": "{total}개 조항 중 {done}개 결정됨",
     "decision": {
       "ok": "확인",

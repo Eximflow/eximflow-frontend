@@ -1334,5 +1334,13 @@
       "lot_allocation": "stock reserved from a lot",
       "licence_drawdown": "an export licence drawdown"
     }
+  },
+  "costReview": {
+    "amounts": "Check the shipment’s line values, weights and units or choose another allocation.",
+    "tax": "Recoverable tax excluded",
+    "missing": "Missing amounts —",
+    "unknown": "Tax recoverability is unknown.",
+    "check": "Check for overlapping costs —",
+    "rate": "Excluded without an exchange rate —"
   }
 }

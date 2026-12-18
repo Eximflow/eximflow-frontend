@@ -49,7 +49,14 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
   const [createTask, setCreateTask] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const [whenDateReady, setWhenDateReady] = useState(true);
+  const [whenTimeReady, setWhenTimeReady] = useState(true);
+  const [nextDateReady, setNextDateReady] = useState(true);
+  const [nextTimeReady, setNextTimeReady] = useState(true);
+  const incomplete = !whenDateReady || !whenTimeReady || !nextDateReady || (!!nextAt && !nextTimeReady);
+
   const submit = () => {
+    if (incomplete) return;
     const e: Record<string, string> = {};
     if (!summary.trim()) e.summary = t("log.errors.summary");
     if (!when) e.occurred_at = t("log.errors.when");
@@ -68,7 +75,7 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
             const taskId = saved.task_id;
             const step = saved.next_step || t("log.followUpTitle", { kind: saved.kind_label });
             toast(t("log.doneWithTask", { kind: t(`log.kindLabels.${kind}`), step, when: saved.next_step_at ? formatDateTime(saved.next_step_at) : "" }), { tone: "ok", action: { label: t("log.viewTask"), onClick: () => router.push(`/tasks?task=${encodeURIComponent(taskId)}`) } });
-          } else toast(done, { tone: "ok", description: nextAt ? t("log.reminderNote") : undefined });
+          } else toast(done, { tone: "ok" });
           onClose();
         },
         onError: (err) => {
@@ -91,7 +98,7 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={submit} loading={log.isPending} disabled={!subject}>
+          <Button variant="primary" onClick={submit} loading={log.isPending} disabled={!subject || incomplete}>
             {t("log.submit", { kind: t(`log.kinds.${kind}`) })}
           </Button>
         </>
@@ -119,17 +126,17 @@ export function LogInteractionDialog({ subject: given, partyId: givenParty, onCl
           <Select label={t("log.contact")} value={contact} onChange={setContact} options={[{ value: "", label: t("log.noContact") }, ...(contacts.data ?? []).map((c) => ({ value: c.id, label: c.name, hint: c.role ?? undefined }))]} />
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px]">
-          <DateTimeInput label={t("log.when")} value={when} onChange={setWhen} timeZone={tz} error={errors.occurred_at} />
+          <DateTimeInput label={t("log.when")} value={when} onDateReady={setWhenDateReady} onTimeReady={setWhenTimeReady} onChange={setWhen} timeZone={tz} error={errors.occurred_at} />
           <NumberInput label={t("log.duration")} value={duration} onChange={setDuration} min="0" max="1440" suffix={t("log.minutes")} error={errors.duration_minutes} optional />
         </div>
         <Textarea label={t("log.summary")} required value={summary} onChange={setSummary} rows={3} error={errors.summary} placeholder={t("log.summaryPlaceholder")} autoFocus />
         <TextInput label={t("log.outcome")} optional value={outcome} onChange={setOutcome} placeholder={t("log.outcomePlaceholder")} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput label={t("log.next")} optional value={next} onChange={setNext} error={errors.next_step} placeholder={t("log.nextPlaceholder")} />
-          <DateTimeInput label={t("log.nextAt")} value={nextAt} onChange={(v) => {
+          <DateTimeInput label={t("log.nextAt")} value={nextAt} onDateReady={setNextDateReady} onTimeReady={setNextTimeReady} onChange={(v) => {
               setNextAt(v);
               if (!v) setCreateTask(false);
-            }} timeZone={tz} hint={t("log.nextAtHint")} />
+            }} timeZone={tz} />
         </div>
         <Checkbox checked={createTask && !!nextAt} onChange={setCreateTask} disabled={!nextAt} label={t("log.createTask")} description={nextAt ? t("log.createTaskHint") : t("log.createTaskNeedsDate")} />
         {(recent.items.length > 0 || showArchived) && (

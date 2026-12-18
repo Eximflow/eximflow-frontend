@@ -165,6 +165,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
   const busy = update.isPending || (dirty && valid && !error);
   const confirmedDate = w.confirmed_at ? formatDate(w.confirmed_at, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "";
   const confirmedBy = memberName(members.data, w.decided_by);
+  const ruleWarning = picked?.status === "to_verify" ? t("origin.dialog.toVerify", { name: picked.name }) : null;
   const canConfirm = canWrite && !w.locked && !archived && !dirty && w.result.status === "pass" && error?.code !== "origin_hs_edition_changed";
 
   const doConfirm = async () => {
@@ -199,6 +200,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
           </span>
         </div>
 
+        {ruleWarning && <Callout tone="warn">{ruleWarning}</Callout>}
         {w.locked && !archived && (
           <Callout tone="info" title={confirmedBy ? t("origin.confirmedBy", { date: confirmedDate, name: confirmedBy }) : t("origin.locked.title", { date: confirmedDate })}>
             {editingLocked ? t("origin.locked.editing") : t("origin.locked.body")}
@@ -285,6 +287,7 @@ function WorksheetBody({ worksheet: w, productId, canWrite }: { worksheet: Origi
             </>
           }
         >
+          {ruleWarning && <Callout tone="warn">{ruleWarning}</Callout>}
           <span className="sr-only">{lt(`origin.rules.${w.result.rule}`)}</span>
         </Dialog>
       )}

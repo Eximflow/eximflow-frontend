@@ -238,7 +238,7 @@ export function TasksScreen() {
             const results = await Promise.allSettled(r.map((x) => archive.mutateAsync({ id: x.id, version: x.version })));
             const ok = r.filter((_, i) => results[i].status === "fulfilled");
             clear();
-            toast(t("toast.bulkArchived", { count: ok.length }), { undo: () => ok.forEach((x) => restore.mutate(x.id)) });
+            toast(t("toast.bulkArchived", { count: ok.length }), canArchived ? { undo: () => ok.forEach((x) => restore.mutate(x.id)) } : {});
           },
         },
       ]

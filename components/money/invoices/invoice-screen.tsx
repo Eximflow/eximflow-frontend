@@ -285,7 +285,7 @@ export function InvoiceScreen({ id }: { id: string }) {
           {editingNote && <NoteDialog invoice={inv} kind={editingNote.kind} note={editingNote} open onClose={() => setEditingNote(null)} />}
           {cancellingNote && <CancelNoteDialog invoice={inv} note={cancellingNote} open onClose={() => setCancellingNote(null)} />}
           <RecordReceiptDrawer
-            open={!!paying}
+            open={!!paying && canWrite && !!actions?.record_payment.allowed}
             onClose={() => setParams({ pay: null })}
             defaults={{ payer_party_id: inv.customer_id, currency: inv.currency, amount: inv.outstanding_amount ?? "" }}
             onRecorded={(p: PaymentDetail) => (D.isPositive(p.unallocated_amount) ? setMatchPaymentId(p.id) : undefined)}

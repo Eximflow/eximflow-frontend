@@ -318,6 +318,7 @@
     "windowOpen": "Fenêtre WhatsApp ouverte jusqu’à {time}",
     "windowClosedHint": "Fenêtre WhatsApp fermée : seul un modèle approuvé peut lancer la conversation.",
     "undoNote": "Vous pouvez annuler pendant 30 secondes après l’envoi.",
+    "anotherMessage": "Un message est en attente pour ce destinataire. Je souhaite en envoyer un autre.",
     "sendEmail": "Envoyer l’e-mail",
     "sendWhatsapp": "Envoyer le WhatsApp",
     "scheduleSubmit": "Planifier le message",
@@ -364,7 +365,8 @@
       "too_many_attachments": "Trop de pièces jointes.",
       "send_at_far": "Trop loin dans le futur.",
       "template_channel": "Le modèle est destiné à un autre canal."
-    }
+    },
+    "waHold": "WhatsApp est indisponible pour le moment."
   },
   "log": {
     "title": "Consigner un appel ou une réunion",

@@ -142,7 +142,7 @@ export function ReceiptsScreen() {
         />
       </ListPage>
       <ReceiptDrawer id={openId} onClose={() => setOpenId(null)} />
-      <RecordReceiptDrawer open={!!creating || !!advice} adviceMessageId={advice} onClose={() => setParams({ new: null, advice: null })} onRecorded={(p) => (D.isPositive(p.unallocated_amount) ? setMatchId(p.id) : undefined)} />
+      <RecordReceiptDrawer open={canWrite && (!!creating || !!advice)} adviceMessageId={advice} onClose={() => setParams({ new: null, advice: null })} onRecorded={(p) => (D.isPositive(p.unallocated_amount) ? setMatchId(p.id) : undefined)} />
       <StatementDialog open={uploading} onClose={() => setUploading(false)} />
       {matchPayment.data && <AllocateDialog payment={matchPayment.data} open={!!matchId} onClose={() => setMatchId(null)} />}
     </>

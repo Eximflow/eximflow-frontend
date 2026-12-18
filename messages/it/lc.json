@@ -198,6 +198,7 @@
     "allDocuments": "Condizioni su tutti i documenti"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Foglio delle condizioni", "received": "Credito documentario ricevuto", "differences": "Differenze", "blocking": "Bloccante", "warning": "Avviso", "info": "Informazioni"},
     "progress": "{done} di {total} clausole decise",
     "decision": {
       "ok": "OK",

@@ -121,7 +121,7 @@ export function useUpdateThread() {
 export function useLinkThread() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, body }: { id: string; body: ThreadLinkBody }) => inboxApi.linkThread(id, body),
+    mutationFn: ({ id, body, version }: { id: string; body: ThreadLinkBody; version: number }) => inboxApi.linkThread(id, body, etagFor(version)),
     onMutate: async ({ id, body }) => {
       await qc.cancelQueries({ queryKey: inboxKeys.all });
       const now = new Date().toISOString();

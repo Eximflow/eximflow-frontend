@@ -214,6 +214,7 @@
     "allDocuments": "Conditions applicables à tous les documents"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Fiche des conditions", "received": "Crédit documentaire reçu", "differences": "Écarts", "blocking": "Bloquant", "warning": "Avertissement", "info": "Information"},
     "progress": "{done} clauses sur {total} décidées",
     "decision": {
       "ok": "OK",

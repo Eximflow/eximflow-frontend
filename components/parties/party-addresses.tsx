@@ -95,7 +95,7 @@ export function PartyAddresses({ party, readOnly }: { party: PartyDetail; readOn
           ))}
         </div>
       )}
-      <AddressDrawer party={party} address={editing?.address ?? null} open={editing !== null} onClose={() => setEditing(null)} />
+      <AddressDrawer key={editing?.address?.id ?? (editing ? "new" : "closed")} party={party} address={editing?.address ?? null} open={editing !== null} onClose={() => setEditing(null)} />
     </Section>
   );
 }

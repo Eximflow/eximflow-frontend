@@ -86,7 +86,7 @@ export function RolloverDialog({ facts, booking: b, onClose }: { facts: Shipment
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <DateTimeInput label={t("rollover.newEtd")} value={v.etd ?? null} onChange={(x) => setV((p) => ({ ...p, etd: x ?? undefined }))} timeZone={facts.pol.timezone} error={err("etd_required")} required />
+          <DateTimeInput preserveSecondsOnDateEdit label={t("rollover.newEtd")} value={v.etd ?? null} onChange={(x) => setV((p) => ({ ...p, etd: x ?? undefined }))} timeZone={facts.pol.timezone} error={err("etd_required")} required />
           <DateTimeInput label={t("rollover.newEta")} value={v.eta ?? null} onChange={(x) => setV((p) => ({ ...p, eta: x }))} timeZone={facts.pod.timezone} error={err("eta_before_etd")} hint={t("rollover.etaHint")} optional />
         </div>
 

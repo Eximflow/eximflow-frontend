@@ -271,7 +271,8 @@
     "uploadHint": "Purser transkribiert sie und gibt wieder, was er verstanden hat. Sie entscheiden, was behalten wird.",
     "uploaded": "Sprachnotiz gespeichert",
     "uploadedTranscribed": "Sprachnotiz gespeichert und transkribiert",
-    "untrustedShort": "Läuft über den Posteingang"
+    "untrustedShort": "Läuft über den Posteingang",
+    "playFailed": "Die Aufnahme konnte nicht wiedergegeben werden. Versuchen Sie es erneut."
   },
   "regwatch": {
     "title": "Regulatorische Überwachung",
@@ -658,7 +659,10 @@
       "customer": "An den Käufer",
       "booked_carrier": "An den Frachtführer",
       "quote_provider": "An den Spediteur, der angeboten hat"
-    }
+    },
+    "noContact": "Nachricht übersprungen, da der Kontakt fehlt.",
+    "noParty": "Nachricht übersprungen, da der Empfänger fehlt.",
+    "noDraft": "Der Entwurf konnte nicht erstellt werden."
   },
   "skills": {
     "title": "Skills",

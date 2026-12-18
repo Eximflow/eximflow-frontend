@@ -51,7 +51,7 @@ export function RunsScreen() {
   const runs = useAiRuns(filters, { enabled: ai.enabled });
   const items = useMemo(() => (attention ? runs.items.filter(needsAttention) : runs.items), [runs.items, attention]);
   const totals = useMemo(() => runTotals(items), [items]);
-  const loading = runs.query.isLoading;
+  const loading = ai.loading || runs.query.isLoading;
   // The API sends `cost_usd: null` to roles that cannot see costs, so the column and the total follow the data.
   const showCost = items.some((r) => r.cost_usd !== null);
   const set = (k: string, v: string | null) => {
@@ -121,7 +121,7 @@ export function RunsScreen() {
           <Kpi label={t("runs.totals.cache")} value={loading ? "–" : formatPercent(totals.cacheShare)} sub={t("runs.totals.cacheSub")} />
         </div>
         <section aria-label={t("runs.title")} className="overflow-hidden rounded-card border border-hairline bg-panel shadow-raise">
-          {runs.query.isLoading ? (
+          {loading ? (
             <div className="flex flex-col" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
                 <div key={i} className="flex gap-3 border-b border-hairline px-4 py-3.5">

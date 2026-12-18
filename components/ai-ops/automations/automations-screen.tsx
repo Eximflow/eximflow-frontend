@@ -66,7 +66,7 @@ function PolicyRow({ v, p, canManage, onReadiness }: { v: AutomationView; p: Pol
   const change = (level: AutonomyLevel) => {
     setRefused(null);
     set.mutate(
-      { key: v.automation.key, body: toPolicyWrite(p, { level }), policyId: p.id },
+      { key: v.automation.key, body: toPolicyWrite(p, { level }), policyId: p.id, version: p.version },
       {
         onSuccess: () => toast(t("autonomy.levelSetFor", { level: tx(`levels.${level}`), what: `${tx(`actions.${p.action_type}`)} · ${tx(`recipientClasses.${p.recipient_class}`)}` }), { tone: "ok" }),
         onError: (e) => {
@@ -189,7 +189,7 @@ function AutomationCard({ v, canManage, canPause, onReadiness }: { v: Automation
       </header>
       <dl className="m-0 grid grid-cols-4 border-y border-hairline text-center">
         {[
-          [t("automations.today"), String(s.today)],
+          [t("automations.kpi.today"), String(s.today)],
           [t("automations.accuracy"), s.accuracy ? `${ratioToPercent(s.accuracy)}%` : "—"],
           [t("automations.approvedAsIs"), s.approved_as_is ? `${ratioToPercent(s.approved_as_is)}%` : "—"],
           [t("automations.waiting"), String(s.pending)],

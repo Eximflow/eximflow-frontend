@@ -621,6 +621,9 @@
     "openRef": "Open {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Inspection and stock lot differ. The certificate uses the inspection values. Review these fields before issuing it.",
+    "stockSource": "Stock lot",
+    "checkSource": "Inspection",
     "title": "Certificate of analysis · {lot}",
     "titleLoading": "Certificate of analysis",
     "results": "Results",
@@ -659,13 +662,13 @@
     "templateStandard": "Standard",
     "templatePacking": "With packing details",
     "docDate": "Document date",
-    "aiAssist": "Let AI tidy descriptions",
-    "aiAssistHint": "Suggested by AI; you see the result before generating.",
-    "versionNote": "Generated version {v}; generating again makes the next version.",
+    "aiAssist": "Let AI suggest a template",
+    "aiAssistHint": "AI runs when you generate the document. Review the result before sending.",
+    "versionNote": "Generated version {v}. A new version is saved only when the file changes.",
     "notGenerated": "Not generated yet: the preview shows what it will look like.",
     "download": "Download",
     "generate": "Generate document",
-    "regenerate": "Generate new version",
+    "regenerate": "Generate again",
     "generated": "{ref} document generated",
     "send": "Send to supplier",
     "issueFirst": "Issue the order before sending it."

@@ -214,6 +214,7 @@
     "allDocuments": "เงื่อนไขที่ใช้กับเอกสารทั้งหมด"
   },
   "scrutiny": {
+    "comparison": {"sheet": "เอกสารข้อกำหนด", "received": "เลตเตอร์ออฟเครดิตที่ได้รับ", "differences": "ข้อแตกต่าง", "blocking": "ระงับการดำเนินการ", "warning": "คำเตือน", "info": "ข้อมูล"},
     "progress": "ตัดสินใจแล้ว {done} จาก {total} ข้อกำหนด",
     "decision": {
       "ok": "ผ่าน",

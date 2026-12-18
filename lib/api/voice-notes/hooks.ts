@@ -65,10 +65,10 @@ export function useTranscribeVoiceNote(id: string) {
 }
 
 /** Type or correct the transcript by hand (sends the version you saw; 412 if someone else changed it). */
-export function useUpdateTranscript(id: string) {
+export function useUpdateTranscript(id: string, editVersion: number) {
   return useNoteWrite<string>(
     id,
-    (text, note) => voiceNotesApi.updateTranscript(id, text, note ? etagOf(note) : undefined),
+    (text) => voiceNotesApi.updateTranscript(id, text, etagOf({ version: editVersion })),
     (n, text) => ({ ...n, transcript: { text, segments: [], confidence: 1, edited_by_person: true, translated_text: n.transcript?.translated_text ?? null } }),
   );
 }

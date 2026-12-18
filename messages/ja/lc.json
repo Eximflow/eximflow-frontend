@@ -214,6 +214,7 @@
     "allDocuments": "すべての書類に対する条件"
   },
   "scrutiny": {
+    "comparison": {"sheet": "条件書", "received": "受領した信用状", "differences": "相違点", "blocking": "処理不可", "warning": "警告", "info": "情報"},
     "progress": "{total} 件中 {done} 件の条項を判断済み",
     "decision": {
       "ok": "問題なし",

@@ -174,7 +174,7 @@ export const rulePacksMock: RulePacksApi = {
       const base = row.versions.find((v) => v.status === "draft") ?? null;
       const published = row.versions.find((v) => v.version_no === row.pack.published_version_no) ?? null;
       const draft = base ?? newVersion(row, published);
-      const nextDraft = { ...draft, rules: upsertRule(draft.rules, s.proposed_rule).map(withRuleDefaults) };
+      const nextDraft = { ...draft, rules: upsertRule(draft.rules, body.edited_rule ?? s.proposed_rule).map(withRuleDefaults) };
       validate(nextDraft.rules, nextDraft.dependencies);
       rulePacksTable.put(bump({ ...row, versions: base ? row.versions.map((v) => (v.id === base.id ? nextDraft : v)) : [...row.versions, nextDraft] }));
       const next = { ...s, status: "accepted" as const, rule_pack_id: packId, accepted_version_id: nextDraft.id, decided_at: nowIso(), decided_by: mockActor().user_id, decision_note: body.note ?? null, version: s.version + 1 };

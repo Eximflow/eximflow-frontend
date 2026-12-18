@@ -412,6 +412,7 @@ function MessageItem({ m, d, highlight, locale, attachmentsRef }: { m: InboxMess
   );
 }
 
+const FILE_CODES: Record<string, string> = { commercial_invoice: "CI", packing_list: "PL", bill_of_lading: "BL", certificate_of_origin: "COO", purchase_order: "PO", payment_advice: "PAYMENT_ADVICE", other: "OTHER" };
 const DOC_TYPES = ["commercial_invoice", "packing_list", "bill_of_lading", "certificate_of_origin", "purchase_order", "payment_advice", "other"] as const;
 
 function AttachmentRow({ a, d }: { a: InboxAttachment; d: ThreadDetail }) {
@@ -460,7 +461,7 @@ function SaveAttachmentDialog({ a, d, onClose }: { a: InboxAttachment; d: Thread
   const submit = () => {
     const i = target.indexOf(":");
     save.mutate(
-      { threadId: d.id, messageId: a.message_id, attachmentId: a.id, body: { subject_type: target.slice(0, i) as SubjectType, subject_id: target.slice(i + 1), document_type_code: docType || null } },
+      { threadId: d.id, messageId: a.message_id, attachmentId: a.id, body: { subject_type: target.slice(0, i) as SubjectType, subject_id: target.slice(i + 1), document_type_code: FILE_CODES[docType] ?? (docType || null) } },
       {
         onSuccess: () => {
           toast(t("attachment.saved", { name: a.filename, label: options.find((o) => o.value === target)?.label ?? "" }), { tone: "ok" });

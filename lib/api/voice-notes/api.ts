@@ -41,7 +41,7 @@ export const httpVoiceNotes: VoiceNotesApi = {
   // MOCK: POST /voice-notes/{id}/transcribe not in openapi.json
   transcribe: (id) => request(path(id, "/transcribe"), { method: "POST" }),
   // MOCK: PATCH /voice-notes/{id} not in openapi.json
-  updateTranscript: (id, text, ifMatch) => request(path(id), { method: "PATCH", body: { transcript: { text } }, ifMatch }),
+  updateTranscript: (id, text, ifMatch) => request(path(id), { method: "PATCH", body: { transcript_text: text }, ifMatch }),
   // MOCK: POST /voice-notes/{id}/proposals/{proposal_id}/accept not in openapi.json
   accept: (id, pid, body = {}) => request(path(id, `/proposals/${encodeURIComponent(pid)}/accept`), { method: "POST", body }),
   // MOCK: POST /voice-notes/{id}/proposals/{proposal_id}/reject not in openapi.json

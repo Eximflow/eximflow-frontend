@@ -45,7 +45,7 @@ export function IntegrationsScreen() {
                 {tx(`integrations.categories.${cat}`)}
               </h2>
               <ul className="m-0 grid list-none gap-3 p-0 md:grid-cols-2 ultra:grid-cols-3">
-                {entries.map((e) => (
+                {entries.filter((e) => e.key !== "whatsapp").map((e) => (
                   <li key={e.key}>
                     {e.via === "accounting" ? (
                       <AccountingCard entry={e} hasRead={has("finance:read")} />

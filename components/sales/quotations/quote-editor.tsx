@@ -78,7 +78,9 @@ export function QuoteEditor({
   const baseline = useRef(state);
   const [conflict, setConflict] = useState<{ version: number; base: EditorState; latest: EditorState } | null>(null);
   const resolution = conflict && mergeEditor(conflict.base, state, conflict.latest, t, costsVisible);
-  const [dirty, setDirty] = useState(false);
+  const [locallyEdited, setDirty] = useState(false);
+  // Applying AI fields replaces parent state without triggering the editor's input handlers.
+  const dirty = locallyEdited || autosavePaused;
   const stateRef = useRef(state);
   useLayoutEffect(() => {
     stateRef.current = state;
@@ -264,6 +266,7 @@ export function QuoteEditor({
                 variant="ghost"
                 onClick={() => {
                   resolve(conflict.latest);
+                  onResumeAutosave();
                   setDirty(false);
                   setStatus({ kind: "saved", at: Date.now() });
                 }}

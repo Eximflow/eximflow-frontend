@@ -170,6 +170,18 @@ export function zonedToUtc(date: ISODate, time: string, tz: string): string {
   return new Date(utc).toISOString();
 }
 
+/** Possible UTC instants for a wall minute, ordered earliest first. Check both sides
+ * of a clock change, including half-hour transitions. A skipped minute has no match. */
+export function wallMinuteOptions(date: ISODate, time: string, tz: string) {
+  const local = Date.parse(`${date}T${time}:00Z`);
+  const offsets = new Set([-1, 0, 1].map((day) => tzOffsetMinutes(new Date(local + day * 86400000), tz)));
+  return [...offsets].sort((a, b) => b - a).flatMap((offset) => {
+    const iso = new Date(local - offset * 60000).toISOString();
+    const wall = utcToZoned(iso, tz);
+    return wall.date === date && wall.time === time ? [{ iso, offset }] : [];
+  });
+}
+
 /** UTC ISO → { date, time } wall clock in `tz`. */
 export function utcToZoned(iso: string, tz: string): { date: ISODate; time: string } {
   const p = partsIn(new Date(iso), tz);

@@ -318,6 +318,7 @@
     "windowOpen": "Finestra WhatsApp aperta fino alle {time}",
     "windowClosedHint": "Finestra WhatsApp chiusa: solo un modello approvato può avviare la conversazione.",
     "undoNote": "Può annullare entro 30 secondi dall'invio.",
+    "anotherMessage": "Un messaggio per questo destinatario è in attesa. Voglio inviarne un altro.",
     "sendEmail": "Invia e-mail",
     "sendWhatsapp": "Invia WhatsApp",
     "scheduleSubmit": "Programma messaggio",
@@ -364,7 +365,8 @@
       "too_many_attachments": "Troppi allegati.",
       "send_at_far": "Troppo in anticipo.",
       "template_channel": "Il modello è per un altro canale."
-    }
+    },
+    "waHold": "WhatsApp non è disponibile al momento."
   },
   "log": {
     "title": "Registra una chiamata o un incontro",

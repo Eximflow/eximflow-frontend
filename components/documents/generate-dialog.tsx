@@ -88,7 +88,8 @@ export function GenerateDialog({ open, onClose, initial }: { open: boolean; onCl
   const initialType = (COMPOSE_TYPES.some((c) => c.type === initial.type) ? initial.type : "CI") as ComposeDocType;
   const [type, setType] = useState<ComposeDocType>(initialType);
   const kind = composeSubject(type) as RecordKind;
-  const [recordId, setRecordId] = useState<string>(kind === "shipment" ? (initial.recordId ?? "") : "");
+  const initialKind = initial.kind ?? "shipment";
+  const [recordId, setRecordId] = useState<string>(initialKind === kind ? (initial.recordId ?? "") : "");
   const [recordQ, setRecordQ] = useState("");
   // Drafting is separate from managing the workspace template catalogue.
   const canManageTemplates = usePermission("settings:manage");

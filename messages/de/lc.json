@@ -214,6 +214,7 @@
     "allDocuments": "Auflagen für alle Dokumente"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Konditionenblatt", "received": "Erhaltenes Akkreditiv", "differences": "Abweichungen", "blocking": "Blockierend", "warning": "Warnung", "info": "Information"},
     "progress": "{done} von {total} Klauseln entschieden",
     "decision": {
       "ok": "In Ordnung",

@@ -62,7 +62,7 @@ export function ApprovalsScreen() {
   const errorText = useErrorText();
   const actor = useActor();
   const people = usePeople();
-  const limits = useApprovalLimits();
+  const limits = useApprovalLimits(actor.permissions.includes("settings:manage") || actor.permissions.includes("finance:read"));
   const automations = useAutomations(aiOn);
 
   const queue = useApprovalQueue({ tab: view === "history" ? "all" : tab, status: view === "history" ? "all" : "pending" });
@@ -97,7 +97,7 @@ export function ApprovalsScreen() {
 
   const approve = useApprove();
   const reject = useReject();
-  const batch = useBatchApprove();
+  const batch = useBatchApprove(actor.id);
   const undo = useUndoApproval();
 
   const select = useCallback((id: string | null) => {
@@ -169,7 +169,19 @@ export function ApprovalsScreen() {
   };
 
   const pending = view === "waiting";
-  const { eligible, excluded } = useMemo(() => (pending ? partitionBatch(visible, now) : { eligible: [], excluded: [] }), [visible, now, pending]);
+  const changedDrafts = useMemo(
+    () => new Set(visible.filter((a) => drafts[a.id] && changedEdits(messageOf(a.payload), drafts[a.id])).map((a) => a.id)),
+    [visible, drafts],
+  );
+  const { eligible, excluded } = useMemo(() => {
+    const parts = partitionBatch(pending ? visible : [], now);
+    parts.eligible = parts.eligible.filter((approval) => {
+      if (!changedDrafts.has(approval.id)) return true;
+      parts.excluded.push({ approval, reason: "needs_edit" });
+      return false;
+    });
+    return parts;
+  }, [visible, now, pending, changedDrafts]);
   const canDecide = actor.permissions.includes("approvals:decide");
 
   const doBatch = async () => {
@@ -179,7 +191,9 @@ export function ApprovalsScreen() {
       setBatchOpen(false);
       const ok = res.filter((r) => r.ok);
       ok.forEach((r) => r.approval && pushRecent(r.approval));
-      toast(t("approvals.batch.result", { ok: ok.length, failed: res.length - ok.length }), { tone: res.length === ok.length ? "ok" : "warn" });
+      const unknown = res.find((r) => r.unknown);
+      if (unknown) toast(errorText(unknown.error), { tone: "warn" });
+      else toast(t("approvals.batch.result", { ok: ok.length, failed: res.length - ok.length }), { tone: res.length === ok.length ? "ok" : "warn" });
       if (selected && list.some((a) => a.id === selected.id)) select(null);
     } catch (err) {
       toast(errorText(err), { tone: "block" });
@@ -333,8 +347,10 @@ export function ApprovalsScreen() {
                   aiOn={aiOn}
                   limit={limitFor(a)}
                   canDecide={canDecide && a.status === "pending"}
+                  hasDraft={changedDrafts.has(a.id)}
                   onOpen={() => {
                     select(a.id);
+                    if (changedDrafts.has(a.id)) setEditing(true);
                     setPhoneOpen(true);
                   }}
                   onApprove={() => void doApprove(a, { fromSwipe: true })}
@@ -350,7 +366,7 @@ export function ApprovalsScreen() {
             </Button>
           )}
         </div>
-        <Drawer open={phoneOpen && !!selectedId} onClose={() => {
+        <Drawer open={phoneOpen && !!selectedId && !rejecting} onClose={() => {
           setPhoneOpen(false);
           select(null);
         }} title={t("approvals.detailTitle")}>

@@ -1294,5 +1294,26 @@
     "noShipDate": "Sin fecha de envío",
     "rows": "Filas de componentes",
     "markReviewed": "Marcar como revisado"
+  },
+  "lcSheet": {
+    "loading": "Cargando condiciones del crédito documentario…",
+    "retry": "Reintentar la carga",
+    "title": "Condiciones del crédito documentario",
+    "revision": "Revisión",
+    "open": "Abrir",
+    "days": "Días de presentación",
+    "save": "Guardar cambios",
+    "ask": "¿Registrar que esta revisión ya se envió al comprador? Solo se actualizará el estado.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar envío",
+    "sent": "Marcar como enviada",
+    "older": "Abrir revisión",
+    "port": "Puerto de descarga",
+    "create": "Crear revisión",
+    "generate": "Generar hoja de condiciones",
+    "conflict": "Otra persona creó una revisión más reciente. No se guardó el puerto.",
+    "load": "Cargar revisión actual",
+    "stale": "Se modificó esta hoja. No se guardó el plazo de {days} días.",
+    "saved": "Usar condiciones guardadas"
   }
 }

@@ -5,7 +5,7 @@
  * record's `version` (sent as If-Match); creates keep one Idempotency-Key per logical create until it succeeds.
  * Edits apply optimistically and roll back on error (the screen shows the error toast / conflict dialog).
  */
-import { useMutation, useQuery, useQueryClient, type InfiniteData, type QueryClient, type QueryKey } from "@tanstack/react-query";
+import { useMutation, useQueries, useQuery, useQueryClient, type InfiniteData, type QueryClient, type QueryKey } from "@tanstack/react-query";
 import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { useCursorList, DEFAULT_PAGE_SIZE } from "@/lib/api/core/pagination";
@@ -78,6 +78,18 @@ const invalidate = (qc: QueryClient, ...keys: readonly (readonly unknown[])[]) =
 /* ---------------- parties ---------------- */
 
 /** PTY-01: the cursor-paginated list (`items`, `loadMore()`, `hasMore`). */
+export function usePartyTaxMatches(values: string[]) {
+  return useQueries({
+    queries: values.map((q) => {
+      const filters = { q, include_inactive: true };
+      return {
+        queryKey: [...partiesKeys.list(filters, 10), "tax-match"],
+        queryFn: ({ signal }: { signal: AbortSignal }) => partiesApi.list(filters, { limit: 10, signal }),
+      };
+    }),
+  });
+}
+
 export function useParties(filters: PartyFilters = {}, options: { limit?: number; enabled?: boolean } = {}) {
   const limit = options.limit ?? DEFAULT_PAGE_SIZE;
   return useCursorList<Party, PartyPage>({
@@ -317,7 +329,14 @@ export function useArchiveAddress(partyId: string) {
 /* ---------------- bank accounts ---------------- */
 
 export function useBankAccounts(partyId: string | null | undefined) {
-  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "bank-accounts"), queryFn: ({ signal }) => partiesApi.listBankAccounts(partyId as string, { signal }), enabled: !!partyId });
+  return useQuery({ queryKey: partiesKeys.part(partyId ?? "", "bank-accounts"), queryFn: ({ signal }) => partiesApi.listBankAccounts(partyId as string, { signal }), enabled: !!partyId,
+    refetchInterval: (query) => {
+      const waiting = query.state.data?.filter((a) => !a.archived_at && a.verification_status === "verified" && a.recently_changed);
+      if (!waiting?.length) return false;
+      const remaining = waiting.map((a) => a.cooling_ends_at ? Date.parse(a.cooling_ends_at) - Date.now() : 60000);
+      return Math.max(5000, Math.min(3600000, ...remaining));
+    },
+  });
 }
 
 const settleBank = (qc: QueryClient, partyId: string) => invalidate(qc, partiesKeys.part(partyId, "bank-accounts"), partiesKeys.part(partyId, "summary"));

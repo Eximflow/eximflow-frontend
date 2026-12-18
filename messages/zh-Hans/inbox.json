@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp 会话窗口开放至 {time}",
     "windowClosedHint": "WhatsApp 会话窗口已关闭：只有经批准的模板才能发起会话。",
     "undoNote": "发送后 30 秒内可撤销。",
+    "anotherMessage": "有一条发给此收件人的消息正在等待发送。我想再发一条。",
     "sendEmail": "发送邮件",
     "sendWhatsapp": "发送 WhatsApp",
     "scheduleSubmit": "定时发送消息",

@@ -4,6 +4,11 @@
 // summed across currencies), overdue invoices first, the invoice list (links to Invoices), costs costed vs actual
 // and the margin in the base currency (needs a rate for every foreign amount). The whole tab reads "Hidden for your
 // role" without finance access. Imports: payables are recorded by hand until purchasing payables land (ADR 0071).
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { getApiMode } from "@/lib/api/core/config";
+import { callOp } from "@/lib/api/core/ops";
+import { isApiError } from "@/lib/api/core/errors";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { Callout, EmptyState, HiddenForRole, IconLock, MoneyText } from "@/components/ui";
@@ -127,7 +132,8 @@ export function MoneyTab() {
         )}
       </Section>
 
-      <Section title={isImport ? t("money.landedTitle") : t("money.costs")} count={items.length || undefined} description={t("money.costsDescription")} bodyClassName="p-0 md:p-0">
+      {isImport && getApiMode() === "http" && <ImportTotals key={ctx.id} id={ctx.id} />}
+      <Section title={isImport && getApiMode() === "mock" ? t("money.landedTitle") : t("money.costs")} count={items.length || undefined} description={t("money.costsDescription")} bodyClassName="p-0 md:p-0">
         <div className="px-4 pt-3 md:px-5">
           <SectionState loading={costs.isLoading} error={costs.error} onRetry={() => costs.refetch()} />
         </div>
@@ -213,5 +219,39 @@ export function MoneyTab() {
         </Section>
       )}
     </div>
+  );
+}
+
+function ImportTotals({ id }: { id: string }) {
+  const t = useShipT();
+  const [basis, setBasis] = useState<"value" | "weight" | "quantity">("value");
+  const q = useQuery({
+    queryKey: ["shipments", id, "landed-cost", basis],
+    queryFn: ({ signal }) => callOp("get_shipment_landed_cost", { path: { shipment_id: id }, query: { basis }, signal }),
+  });
+  const d = q.data;
+  return (
+    <Section title={t("money.landedTitle")} id="import-landed">
+      <div className="flex flex-wrap gap-2">
+        {(["value", "weight", "quantity"] as const).map(k =>
+          <button type="button" key={k} aria-pressed={basis === k} className="rounded-control border border-line px-3 py-2 aria-pressed:bg-action-tint" onClick={() => setBasis(k)}>
+            {k === "value" ? "Value" : k === "weight" ? "Weight" : "Quantity"}
+          </button>
+        )}
+      </div>
+      {isApiError(q.error, "validation") ? <p role="alert">{t("costReview.amounts")}</p> :
+        <SectionState loading={q.isLoading} error={q.error} onRetry={() => q.refetch()} />}
+      {d && <div className="mt-3 flex flex-col gap-3">
+        <div data-testid="landed-total"><MoneyText amount={d.totals.landed_total} currency={d.currency} size="xl" /></div>
+        <p>{t("costReview.tax")} <MoneyText amount={d.recoverable_tax} currency={d.currency} /></p>
+        {!!d.missing?.length && <p>{t("costReview.missing")} {d.missing.map(k => k.replaceAll("_", " ")).join(", ")}</p>}
+        {!!d.flags?.length && <p>{t("costReview.unknown")}</p>}
+        {d.warnings?.map(k => <p key={k}>{t("costReview.check")} {k.replaceAll("_", " ")}</p>)}
+        {d.unconverted?.map(x => <p key={x.id}>{t("costReview.rate")} {x.component} {x.currency} {x.amount}</p>)}
+        {d.lines.map(l => <div className="flex flex-wrap justify-between gap-2 border-t border-line pt-2" data-line-id={l.line_id} key={l.line_id}>
+          <span>{l.description}</span><MoneyText amount={l.landed_total} currency={d.currency} />
+        </div>)}
+      </div>}
+    </Section>
   );
 }

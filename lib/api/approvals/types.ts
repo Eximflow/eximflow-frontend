@@ -40,6 +40,7 @@ export interface ApprovalAgenticFields {
   recipient_country?: string | null;
   /** The outbox hold: undo is possible until then. */
   outbox_not_before?: string | null;
+  outbox_status?: string | null;
   decided_via?: "web" | "phone" | "whatsapp" | null;
 }
 
@@ -63,6 +64,7 @@ export interface RejectInput extends RejectRequest {
 
 /** One result of a batch approve: the approval, or why it was refused. */
 export interface BatchResult {
+  unknown?: boolean;
   id: string;
   ok: boolean;
   approval?: Approval;

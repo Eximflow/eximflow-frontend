@@ -39,6 +39,7 @@ export function ReturnScreen({ id }: { id: string }) {
   const q = useReturn(id);
   const r = q.data;
   const canTrade = usePermission("trade:write");
+  const canReadInvoice = usePermission("finance:read");
   const canFinance = usePermission("finance:write");
   const agree = useAgreeReturn();
   const reimport = useCreateReimportShipment();
@@ -152,7 +153,7 @@ export function ReturnScreen({ id }: { id: string }) {
         tabs={
           r
             ? [
-                { id: "resolution", label: t("returns.tabs.resolution"), content: <ResolutionPanel r={r} canWrite={canTrade} guard={guard} agreeReason={agreeReason} /> },
+                { id: "resolution", label: t("returns.tabs.resolution"), content: <ResolutionPanel key={r.id + ":" + (r.invoice_id ?? "")} r={r} canWrite={canTrade && canReadInvoice} guard={guard} agreeReason={agreeReason} /> },
                 { id: "lines", label: t("returns.tabs.lines"), count: r.lines.length, content: <LinesTable r={r} /> },
               ]
             : []

@@ -500,6 +500,8 @@
       "criticalBody": "A wrong recipient, record, fact or language is a serious mistake, so the AI will ask you about every similar action until someone raises it again."
     },
     "tray": {
+      "pending": "Delivery pending",
+      "failed": "Delivery failed",
       "rejected": "Rejected",
       "done": "Done",
       "dismiss": "Dismiss"

@@ -21,7 +21,7 @@ import type {
 
 export interface AutonomyApi {
   /** `PUT /automations/{key}/policy` (put_policy): set one exact policy's level, threshold and conditions. */
-  setPolicy(key: AutomationKey, body: PolicyWrite): Promise<Policy>;
+  setPolicy(key: AutomationKey, body: PolicyWrite, version?: number): Promise<Policy>;
   /** `GET /automations/suggestions` (list_autonomy_suggestions): earned-autonomy proposals, never applied on their own. */
   suggestions(opts?: CallOpts): Promise<AutonomySuggestion[]>;
   /** `GET /automations/{key}/readiness` (get_automation_readiness): gate progress and evidence per action × recipient class. */

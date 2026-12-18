@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { ErrorPanel } from "@/components/patterns";
 import { PageBody, PageHeader } from "@/components/shell/panel";
-import { Banner, CurrencyPicker, EmptyState, MoneyText, Segmented, Select, Skeleton } from "@/components/ui";
+import { useT } from "@/lib/i18n";
+import { Banner, Button, CurrencyPicker, EmptyState, MoneyText, Segmented, Select, Skeleton } from "@/components/ui";
 import { ageingRows, BUCKET_ORDER, useAgeing, type AgeingAmount, type AgeingBase, type AgeingCurrency, type AgeingReport, type FxRateSource } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -22,6 +23,7 @@ const SOURCES: FxRateSource[] = ["reference", "bank", "manual"];
 
 export function AgeingScreen() {
   const t = useMoneyT();
+  const common = useT("common");
   const [group] = useUrlFlag("group");
   const [onlyCurrency] = useUrlFlag("currency");
   const [source] = useUrlFlag("source");
@@ -88,7 +90,7 @@ export function AgeingScreen() {
           </Banner>
         )}
 
-        {report.error ? (
+        {report.error && !report.isFetchNextPageError ? (
           <ErrorPanel error={report.error} onRetry={() => report.refetch()} />
         ) : !r ? (
           <Skeleton className="h-80 w-full" />
@@ -100,6 +102,13 @@ export function AgeingScreen() {
           <>
             <AgeingTable report={r} rows={rows} cols={cols} />
             <AgeingCards report={r} rows={rows} />
+            {report.isFetchNextPageError ? (
+              <ErrorPanel error={report.error} onRetry={() => void report.fetchNextPage()} />
+            ) : report.hasNextPage ? (
+              <Button disabled={report.isFetching} onClick={() => void report.fetchNextPage()}>
+                {common("actions.loadMore")}
+              </Button>
+            ) : null}
             <RatesUsed report={r} />
           </>
         )}
@@ -289,6 +298,10 @@ function AgeingCards({ report, rows }: { report: AgeingReport; rows: Rows }) {
               <dt className="text-ink-4">{t("ageing.secured")}</dt>
               <dd className="m-0 text-end">
                 <Amount amount={c.secured} currency={c.currency} visible={visible} />
+              </dd>
+              <dt className="text-ink-4">{t("ageing.unsecured")}</dt>
+              <dd className="m-0 text-end">
+                <Amount amount={c.unsecured} currency={c.currency} visible={visible} />
               </dd>
             </dl>
           ))}

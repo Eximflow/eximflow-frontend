@@ -431,7 +431,8 @@
         "clear": "Auswahl aufheben",
         "limit": "Bis zu 200 auf einmal",
         "summaryAccept": "{created} angelegt · {linked} verknüpft · {failed} zu korrigieren",
-        "summaryReject": "{rejected} abgelehnt · {failed} zu korrigieren"
+        "summaryReject": "{rejected} abgelehnt · {failed} zu korrigieren",
+        "reviewAI": "Prüfen und bestätigen Sie KI-Vorschläge einzeln."
       },
       "errors": {
         "proposal_decided": "Jemand hat diesen Datensatz bereits entschieden",

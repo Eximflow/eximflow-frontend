@@ -318,6 +318,7 @@
     "windowOpen": "WhatsAppの送信期間は {time} まで",
     "windowClosedHint": "WhatsAppの送信期間は終了しています。承認済みのテンプレートのみ会話を開始できます。",
     "undoNote": "送信後30秒間は取り消しできます。",
+    "anotherMessage": "この宛先には送信待ちのメッセージがあります。もう一通送信します。",
     "sendEmail": "メールを送信",
     "sendWhatsapp": "WhatsAppを送信",
     "scheduleSubmit": "メッセージを予約",

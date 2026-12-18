@@ -1,10 +1,11 @@
 "use client";
 
 // AI-03 Approval detail — what will happen, to whom, why, evidence, risk flags and the policy that routed it here.
+import { DeliveryStatus } from "./delivery-status";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import type { Approval, ApprovalLimits } from "@/lib/api/approvals";
-import { allowSimilarPossible, approveBlock, approveLabelKey, limitRefusal, messageOf, reasoningOf, risksOf, routedLevel, scanMessage, undoSecondsFor, undoState } from "@/lib/api/approvals/logic";
+import { allowSimilarPossible, approveBlock, approveLabelKey, limitRefusal, messageOf, reasoningOf, risksOf, routedLevel, scanMessage, undoState } from "@/lib/api/approvals/logic";
 import { ratioToPercent } from "@/lib/api/autonomy/logic/decimal";
 import { deskOf, type RejectReasonCode } from "@/lib/api/autonomy/catalogue";
 import { useAiRun } from "@/lib/api/ai-runs";
@@ -255,7 +256,6 @@ export function ApprovalDetail(p: ApprovalDetailProps) {
               <Kbd className="ms-1 max-md:hidden">R</Kbd>
             </Button>
           </div>
-          {!block && undoSecondsFor(a) > 0 && <p className="m-0 mt-2 text-[12px] text-ink-4">{t("approvals.undoHint")}</p>}
         </footer>
       )}
       {pending && !canDecide && (
@@ -340,7 +340,7 @@ function DecidedBanner({ a, decidedBy, undoOpen, remaining, onUndo, canUndo }: {
           )}
         </span>
       )}
-      {!undoOpen && (a.status === "approved" || a.status === "edited_and_approved") && a.outbox_item_id && <span className="ms-auto text-ok-ink">{t("approvals.undo.sent")}</span>}
+      {!undoOpen && (a.status === "approved" || a.status === "edited_and_approved") && a.outbox_item_id && a.outbox_status && <span className="ms-auto text-ink-2"><DeliveryStatus approval={a} /></span>}
     </div>
   );
 }

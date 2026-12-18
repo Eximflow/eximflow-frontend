@@ -500,6 +500,8 @@
       "criticalBody": "Ein falscher Empfänger, Datensatz, Sachverhalt oder eine falsche Sprache ist ein schwerer Fehler. Die KI fragt Sie daher bei jeder ähnlichen Aktion, bis jemand es wieder freigibt."
     },
     "tray": {
+      "pending": "Versand ausstehend",
+      "failed": "Versand fehlgeschlagen",
       "rejected": "Abgelehnt",
       "done": "Erledigt",
       "dismiss": "Ausblenden"

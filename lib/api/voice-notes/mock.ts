@@ -1,6 +1,6 @@
 /**
  * Mock adapter for voice notes (not in the contract yet). Rules from ADR 0210 §7:
- * - uploads: audio types only, ≤ 25 MB, ≤ 10 minutes; with `voice_notes` on they're transcribed, otherwise they
+ * - uploads: audio types only, ≤ 25 MB, ≤ 20 minutes; with `voice_notes` on they're transcribed, otherwise they
  *   stay `uploaded` for a person to type the note (the manual twin);
  * - notes from parties are untrusted: transcribed for the inbox, they propose nothing here;
  * - proposals are only suggestions: accepting a task makes the task, a memory or a reply waits in Approvals
@@ -91,7 +91,7 @@ export const voiceNotesMock = {
     const problem = uploadProblem({ type: u.file.type, size: u.file.size }, u.duration_seconds);
     if (problem === "tooLarge") throw mockError(413, "This recording is larger than 25 MB.", { code: "too_large" }, "Too large");
     if (problem === "type" || problem === "empty") throw validationError({ file: "Upload an audio recording (OGG, MP3, M4A, WebM, WAV, AAC or AMR)." });
-    if (problem === "tooLong") throw validationError({ duration_seconds: "Recordings can be up to 10 minutes." });
+    if (problem === "tooLong") throw validationError({ duration_seconds: "Recordings can be up to 20 minutes." });
     if (problem === "duration") throw validationError({ duration_seconds: "The recording has no length." });
     const actor = mockActor();
     const now = new Date().toISOString();

@@ -214,6 +214,7 @@
     "allDocuments": "適用於所有單據的條件"
   },
   "scrutiny": {
+    "comparison": {"sheet": "條款表", "received": "收到的信用狀", "differences": "差異", "blocking": "阻止處理", "warning": "警告", "info": "資訊"},
     "progress": "已就 {done} / {total} 項條款作出決定",
     "decision": {
       "ok": "符合",

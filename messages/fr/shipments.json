@@ -1334,5 +1334,13 @@
       "lot_allocation": "du stock réservé sur un lot",
       "licence_drawdown": "une imputation de licence d'exportation"
     }
+  },
+  "costReview": {
+    "amounts": "Vérifiez les valeurs, poids et unités de l’expédition ou choisissez une autre répartition.",
+    "tax": "Taxe récupérable exclue",
+    "missing": "Montants manquants —",
+    "unknown": "La récupération de la taxe reste incertaine.",
+    "check": "Vérifiez les frais en double —",
+    "rate": "Exclu faute de taux de change —"
   }
 }

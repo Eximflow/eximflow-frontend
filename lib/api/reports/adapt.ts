@@ -399,7 +399,7 @@ export function toCatalogueEntry(
     filters: toFilters(d.filters),
     group_by,
     default_group_by: defaultGroup,
-    default_sort: d.default_sort,
+    default_sort: present.has(d.default_sort.replace(/^-/, "")) ? d.default_sort : (d.columns.find((c) => c.sortable)?.key ?? ""),
     requires: ["trade:read"],
     packs: null,
     chart: pres?.chart ?? null,

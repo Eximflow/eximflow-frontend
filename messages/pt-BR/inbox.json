@@ -318,6 +318,7 @@
     "windowOpen": "Janela do WhatsApp aberta até {time}",
     "windowClosedHint": "Janela do WhatsApp fechada: somente um modelo aprovado pode iniciar a conversa.",
     "undoNote": "Você pode desfazer por 30 segundos após o envio.",
+    "anotherMessage": "Há uma mensagem pendente para este destinatário. Quero enviar outra.",
     "sendEmail": "Enviar e-mail",
     "sendWhatsapp": "Enviar WhatsApp",
     "scheduleSubmit": "Agendar mensagem",

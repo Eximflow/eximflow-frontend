@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp-Fenster offen bis {time}",
     "windowClosedHint": "WhatsApp-Fenster geschlossen: Die Unterhaltung kann nur mit einer genehmigten Vorlage begonnen werden.",
     "undoNote": "Sie können nach dem Senden 30 Sekunden lang rückgängig machen.",
+    "anotherMessage": "Für diesen Empfänger steht bereits eine Nachricht aus. Ich möchte eine weitere senden.",
     "sendEmail": "E-Mail senden",
     "sendWhatsapp": "WhatsApp senden",
     "scheduleSubmit": "Nachricht planen",
@@ -364,7 +365,8 @@
       "too_many_attachments": "Zu viele Anhänge.",
       "send_at_far": "Zu weit in der Zukunft.",
       "template_channel": "Die Vorlage ist für einen anderen Kanal."
-    }
+    },
+    "waHold": "WhatsApp ist derzeit nicht verfügbar."
   },
   "log": {
     "title": "Anruf oder Besprechung erfassen",

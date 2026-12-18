@@ -5877,6 +5877,29 @@
             ],
             "title": "Outbox Item Id"
           },
+          "outbox_not_before": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbox Not Before"
+          },
+          "outbox_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbox Status"
+          },
           "payload": {
             "additionalProperties": true,
             "title": "Payload",
@@ -6005,6 +6028,17 @@
           "version": {
             "title": "Version",
             "type": "integer"
+          },
+          "within_reviewer_limit": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Within Reviewer Limit"
           }
         },
         "required": [
@@ -10034,6 +10068,51 @@
           }
         },
         "title": "Body_add_customs_checklist",
+        "type": "object"
+      },
+      "Body_attach_buyer_po": {
+        "properties": {
+          "customer_po_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Customer Po Date"
+          },
+          "customer_po_number": {
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Customer Po Number",
+            "type": "string"
+          },
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "required": [
+          "file",
+          "customer_po_number"
+        ],
+        "title": "Body_attach_buyer_po",
         "type": "object"
       },
       "Body_import_ebrcs": {
@@ -64739,6 +64818,461 @@
         "title": "LadderTermRead",
         "type": "object"
       },
+      "LandedCostAmounts": {
+        "description": "The cost components of a line or of the whole shipment, in the landed-cost currency.",
+        "properties": {
+          "bank": {
+            "title": "Bank",
+            "type": "string"
+          },
+          "broker": {
+            "title": "Broker",
+            "type": "string"
+          },
+          "duty": {
+            "title": "Duty",
+            "type": "string"
+          },
+          "freight": {
+            "title": "Freight",
+            "type": "string"
+          },
+          "goods_value": {
+            "title": "Goods Value",
+            "type": "string"
+          },
+          "insurance": {
+            "title": "Insurance",
+            "type": "string"
+          },
+          "landed_total": {
+            "title": "Landed Total",
+            "type": "string"
+          },
+          "non_recoverable_tax": {
+            "title": "Non Recoverable Tax",
+            "type": "string"
+          },
+          "other": {
+            "title": "Other",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "string"
+          }
+        },
+        "required": [
+          "goods_value",
+          "duty",
+          "non_recoverable_tax",
+          "freight",
+          "insurance",
+          "broker",
+          "port",
+          "bank",
+          "other",
+          "landed_total"
+        ],
+        "title": "LandedCostAmounts",
+        "type": "object"
+      },
+      "LandedCostLine": {
+        "properties": {
+          "bank": {
+            "title": "Bank",
+            "type": "string"
+          },
+          "broker": {
+            "title": "Broker",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "duty": {
+            "title": "Duty",
+            "type": "string"
+          },
+          "freight": {
+            "title": "Freight",
+            "type": "string"
+          },
+          "goods_value": {
+            "title": "Goods Value",
+            "type": "string"
+          },
+          "insurance": {
+            "title": "Insurance",
+            "type": "string"
+          },
+          "landed_total": {
+            "title": "Landed Total",
+            "type": "string"
+          },
+          "landed_unit_cost": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Landed Unit Cost"
+          },
+          "line_id": {
+            "format": "uuid",
+            "title": "Line Id",
+            "type": "string"
+          },
+          "non_recoverable_tax": {
+            "title": "Non Recoverable Tax",
+            "type": "string"
+          },
+          "other": {
+            "title": "Other",
+            "type": "string"
+          },
+          "port": {
+            "title": "Port",
+            "type": "string"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          }
+        },
+        "required": [
+          "goods_value",
+          "duty",
+          "non_recoverable_tax",
+          "freight",
+          "insurance",
+          "broker",
+          "port",
+          "bank",
+          "other",
+          "landed_total",
+          "line_id",
+          "description",
+          "landed_unit_cost",
+          "unit"
+        ],
+        "title": "LandedCostLine",
+        "type": "object"
+      },
+      "LandedCostRead": {
+        "description": "What the goods of an import shipment cost landed: computed on read, never stored. Shipment\ncosts are spread over the lines by `basis`. Recoverable tax is shown apart: it is not a\ncost.",
+        "examples": [
+          {
+            "basis": "value",
+            "currency": "INR",
+            "flags": [],
+            "lines": [
+              {
+                "bank": "2500.0000",
+                "broker": "8000.0000",
+                "description": "Synthetic resin, 25 kg bags",
+                "duty": "75000.0000",
+                "freight": "42000.0000",
+                "goods_value": "1000000.0000",
+                "insurance": "1500.0000",
+                "landed_total": "1142500.0000",
+                "landed_unit_cost": "57.1250",
+                "line_id": "0193a7c2-6f00-7000-8000-0000000000e1",
+                "non_recoverable_tax": "7500.0000",
+                "other": "0.0000",
+                "port": "6000.0000",
+                "unit": "KGM"
+              }
+            ],
+            "missing": [],
+            "recoverable_tax": "194850.0000",
+            "shipment_id": "0193a7c2-6f00-7000-8000-000000000001",
+            "sources": [
+              {
+                "amount": "8000.0000",
+                "component": "broker",
+                "id": "0193a7c2-6f00-7000-8000-0000000000f1",
+                "kind": "customs_job_charge",
+                "rate": "1"
+              },
+              {
+                "amount": "42000.0000",
+                "component": "freight",
+                "id": "0193a7c2-6f00-7000-8000-0000000000f2",
+                "kind": "vendor_bill",
+                "rate": "83.25",
+                "rate_date": "2026-11-28"
+              }
+            ],
+            "totals": {
+              "bank": "2500.0000",
+              "broker": "8000.0000",
+              "duty": "75000.0000",
+              "freight": "42000.0000",
+              "goods_value": "1000000.0000",
+              "insurance": "1500.0000",
+              "landed_total": "1142500.0000",
+              "non_recoverable_tax": "7500.0000",
+              "other": "0.0000",
+              "port": "6000.0000"
+            },
+            "unconverted": [
+              {
+                "amount": "150.0000",
+                "component": "port",
+                "currency": "AED",
+                "id": "0193a7c2-6f00-7000-8000-0000000000f3",
+                "kind": "customs_job_charge"
+              }
+            ],
+            "warnings": [
+              "freight_in_goods_value"
+            ]
+          }
+        ],
+        "properties": {
+          "basis": {
+            "enum": [
+              "value",
+              "weight",
+              "quantity"
+            ],
+            "title": "Basis",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "flags": {
+            "items": {
+              "const": "recoverability_unknown",
+              "type": "string"
+            },
+            "title": "Flags",
+            "type": "array"
+          },
+          "lines": {
+            "items": {
+              "$ref": "#/components/schemas/LandedCostLine"
+            },
+            "title": "Lines",
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "enum": [
+                "goods_value",
+                "duty",
+                "freight",
+                "insurance",
+                "bank"
+              ],
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "recoverable_tax": {
+            "title": "Recoverable Tax",
+            "type": "string"
+          },
+          "shipment_id": {
+            "format": "uuid",
+            "title": "Shipment Id",
+            "type": "string"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/LandedCostSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/LandedCostAmounts"
+          },
+          "unconverted": {
+            "items": {
+              "$ref": "#/components/schemas/LandedCostUnconverted"
+            },
+            "title": "Unconverted",
+            "type": "array"
+          },
+          "warnings": {
+            "items": {
+              "enum": [
+                "freight_in_goods_value",
+                "insurance_in_goods_value",
+                "destination_charges_overlap"
+              ],
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "shipment_id",
+          "currency",
+          "basis",
+          "lines",
+          "totals",
+          "recoverable_tax",
+          "sources"
+        ],
+        "title": "LandedCostRead",
+        "type": "object"
+      },
+      "LandedCostSource": {
+        "description": "A record a cost came from, so a person can open it.",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "enum": [
+                  "goods_value",
+                  "duty",
+                  "non_recoverable_tax",
+                  "recoverable_tax",
+                  "freight",
+                  "insurance",
+                  "broker",
+                  "port",
+                  "bank",
+                  "other"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Component"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "customs_job_charge",
+              "freight_quote",
+              "vendor_bill",
+              "outgoing_payment",
+              "shipment_line",
+              "customs_duty_line",
+              "customs_declaration"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate"
+          },
+          "rate_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Date"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "amount"
+        ],
+        "title": "LandedCostSource",
+        "type": "object"
+      },
+      "LandedCostUnconverted": {
+        "description": "#103: an amount with no recorded rate to the landed-cost currency: listed, left out of\nevery total, never guessed.",
+        "properties": {
+          "amount": {
+            "title": "Amount",
+            "type": "string"
+          },
+          "component": {
+            "enum": [
+              "goods_value",
+              "duty",
+              "non_recoverable_tax",
+              "recoverable_tax",
+              "freight",
+              "insurance",
+              "broker",
+              "port",
+              "bank",
+              "other"
+            ],
+            "title": "Component",
+            "type": "string"
+          },
+          "currency": {
+            "pattern": "^[A-Z]{3}$",
+            "title": "Currency",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "customs_job_charge",
+              "freight_quote",
+              "vendor_bill",
+              "outgoing_payment",
+              "shipment_line",
+              "customs_duty_line",
+              "customs_declaration"
+            ],
+            "title": "Kind",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "component",
+          "amount",
+          "currency"
+        ],
+        "title": "LandedCostUnconverted",
+        "type": "object"
+      },
       "Lane": {
         "additionalProperties": false,
         "properties": {
@@ -64988,6 +65522,19 @@
         "additionalProperties": false,
         "description": "Prepare (or prepare again) the order's terms sheet; everything else comes from the order,\nthe rule packs and UCP 600 defaults.",
         "properties": {
+          "expected_revision": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Last revision seen, or zero for the first draft.",
+            "title": "Expected Revision"
+          },
           "notes": {
             "anyOf": [
               {
@@ -70082,7 +70629,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Job Work Order Id"
           },
           "job_work_receipt_id": {
@@ -70095,7 +70641,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Job Work Receipt Id"
           },
           "location_id": {
@@ -70514,7 +71059,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Job Work Order Id"
           },
           "job_work_receipt_id": {
@@ -70527,7 +71071,6 @@
                 "type": "null"
               }
             ],
-            "default": null,
             "title": "Job Work Receipt Id"
           },
           "location_id": {
@@ -73285,6 +73828,21 @@
             "title": "Email",
             "type": "string"
           },
+          "entity_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Ids"
+          },
           "full_name": {
             "title": "Full Name",
             "type": "string"
@@ -74568,6 +75126,18 @@
         "additionalProperties": false,
         "description": "Send email or WhatsApp from any record (MSG-01). The person sending is the approval.",
         "properties": {
+          "acknowledged_message_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged Message Id"
+          },
           "body": {
             "anyOf": [
               {
@@ -76795,7 +77365,8 @@
           "automation_demoted",
           "autonomy_digest",
           "enquiry_assigned",
-          "alert_assigned"
+          "alert_assigned",
+          "report_schedule_problem"
         ],
         "title": "NotificationKind",
         "type": "string"
@@ -80765,6 +81336,21 @@
             "title": "Name",
             "type": "string"
           },
+          "pair_entry_into_force": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Pair Entry Into Force",
+            "type": "object"
+          },
           "parties": {
             "items": {
               "type": "string"
@@ -80821,6 +81407,7 @@
           "price_bases",
           "fob_rvc_uplift_pct",
           "party_entry_into_force",
+          "pair_entry_into_force",
           "hs_edition",
           "de_minimis_excluded_chapters"
         ],
@@ -88773,6 +89360,11 @@
             "title": "Bank Name",
             "type": "string"
           },
+          "cooling_ends_at": {
+            "format": "date-time",
+            "title": "Cooling Ends At",
+            "type": "string"
+          },
           "country": {
             "title": "Country",
             "type": "string"
@@ -88781,6 +89373,18 @@
             "format": "date-time",
             "title": "Created At",
             "type": "string"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
           },
           "currency": {
             "title": "Currency",
@@ -88972,6 +89576,7 @@
           "version",
           "created_at",
           "updated_at",
+          "created_by",
           "party_id",
           "verification_status",
           "verified_by",
@@ -88980,6 +89585,7 @@
           "verification_note",
           "details_changed_by",
           "details_changed_at",
+          "cooling_ends_at",
           "recently_changed",
           "payable"
         ],
@@ -106608,6 +107214,18 @@
             "title": "Proposal Count",
             "type": "integer"
           },
+          "reconciliation_stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Parked AI stage requiring provider history review before resubmission.",
+            "title": "Reconciliation Stage"
+          },
           "regulator": {
             "title": "Regulator",
             "type": "string"
@@ -115391,6 +116009,16 @@
       "RuleSuggestionAccept": {
         "additionalProperties": false,
         "properties": {
+          "edited_rule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RuleSpec-Input"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "note": {
             "anyOf": [
               {
@@ -117588,6 +118216,21 @@
               }
             ],
             "title": "Notes"
+          },
+          "ordered_line_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ordered Line Ids"
           },
           "partial_shipment_allowed": {
             "anyOf": [
@@ -157011,6 +157654,22 @@
             "schema": {
               "$ref": "#/components/schemas/AutomationKey"
             }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
           }
         ],
         "requestBody": {
@@ -157074,6 +157733,16 @@
             },
             "description": "Conflicts with the record's current state."
           },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
           "422": {
             "content": {
               "application/problem+json": {
@@ -157083,6 +157752,16 @@
               }
             },
             "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
           },
           "default": {
             "content": {
@@ -175734,7 +176413,7 @@
     },
     "/api/v1/documents/generate/preview": {
       "post": {
-        "description": "The HTML a generation would produce; nothing is numbered, stored or proposed.",
+        "description": "Preview HTML, or PDF when explicitly requested, without numbering or storing a draft.",
         "operationId": "preview_document",
         "requestBody": {
           "content": {
@@ -175749,6 +176428,12 @@
         "responses": {
           "200": {
             "content": {
+              "application/pdf": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
               "text/html": {
                 "schema": {
                   "type": "string"
@@ -181905,6 +182590,87 @@
         "x-screens": [
           "IMX-01",
           "IMX-03"
+        ]
+      }
+    },
+    "/api/v1/exports/{export_id}/download": {
+      "get": {
+        "operationId": "download_export",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "export_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Export Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Download Export",
+        "tags": [
+          "exports"
         ]
       }
     },
@@ -190159,6 +190925,22 @@
               "title": "Thread Id",
               "type": "string"
             }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
           }
         ],
         "requestBody": {
@@ -190222,6 +191004,16 @@
             },
             "description": "Conflicts with the record's current state."
           },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
           "422": {
             "content": {
               "application/problem+json": {
@@ -190231,6 +191023,16 @@
               }
             },
             "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
           },
           "default": {
             "content": {
@@ -221301,6 +222103,173 @@
         ]
       }
     },
+    "/api/v1/orders/sales-orders/{sales_order_id}/buyer-po": {
+      "post": {
+        "operationId": "attach_buyer_po",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sales_order_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Sales Order Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_attach_buyer_po"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalesOrderDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "412": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The record changed since you loaded it (`If-Match` is stale)."
+          },
+          "413": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "The file is too large."
+          },
+          "415": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "This kind of file isn't supported."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "428": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Send `If-Match` with the version you loaded."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Attach Buyer Po",
+        "tags": [
+          "orders"
+        ],
+        "x-screens": [
+          "SO-03"
+        ]
+      }
+    },
     "/api/v1/orders/sales-orders/{sales_order_id}/buyer-pos": {
       "get": {
         "operationId": "list_buyer_pos",
@@ -226556,6 +227525,22 @@
               "title": "Party Id",
               "type": "string"
             }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
           }
         ],
         "requestBody": {
@@ -227860,6 +228845,22 @@
               "format": "uuid",
               "title": "Party Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
             }
           }
         ],
@@ -257281,6 +258282,59 @@
         "parameters": [
           {
             "in": "query",
+            "name": "destination_country",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Destination Country"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etd_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etd From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "etd_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Etd To"
+            }
+          },
+          {
+            "in": "query",
             "name": "phase",
             "required": false,
             "schema": {
@@ -263286,6 +264340,219 @@
         ],
         "x-screens": [
           "SHP-03h"
+        ]
+      }
+    },
+    "/api/v1/shipments/{shipment_id}/landed-cost": {
+      "get": {
+        "description": "Goods value + duty + non-recoverable tax + freight + insurance + broker and port charges\n(+ bank and other), in the workspace's base currency, spread over the lines by `basis` so\neach line ties exactly to the totals. Recoverable import tax is shown apart. Costs with no\nrecord are listed in `missing`; amounts without a recorded exchange rate in `unconverted`\n(left out of the totals), and possible double counting in `warnings`. 409\n`landed_cost_not_import`; 422 `landed_cost_basis_missing`, `landed_cost_mixed_units`; 403\n`costs_hidden`.",
+        "operationId": "get_shipment_landed_cost",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "shipment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Shipment Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Spread shipment costs by line value, gross weight or quantity",
+            "in": "query",
+            "name": "basis",
+            "required": false,
+            "schema": {
+              "default": "value",
+              "description": "Spread shipment costs by line value, gross weight or quantity",
+              "enum": [
+                "value",
+                "weight",
+                "quantity"
+              ],
+              "title": "Basis",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandedCostRead"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Sign in required: no or an invalid bearer token (or webhook signature)."
+          },
+          "403": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "costs_hidden": {
+                    "summary": "The document shows supplier costs, which your role can't see.",
+                    "value": {
+                      "details": {
+                        "code": "costs_hidden"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/landed-cost",
+                      "status": 403,
+                      "title": "You don't have permission to do that",
+                      "type": "https://eximflow.online/problems/forbidden"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Your role doesn't allow this."
+          },
+          "404": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Not found in your workspace."
+          },
+          "409": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "landed_cost_not_import": {
+                    "summary": "Landed cost is for import shipments; this shipment is not an import.",
+                    "value": {
+                      "details": {
+                        "code": "landed_cost_not_import"
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/landed-cost",
+                      "status": 409,
+                      "title": "Conflict",
+                      "type": "https://eximflow.online/problems/conflict"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Conflicts with the record's current state."
+          },
+          "422": {
+            "content": {
+              "application/problem+json": {
+                "examples": {
+                  "landed_cost_basis_missing": {
+                    "summary": "Some lines have no figure for the basis the costs are spread by.",
+                    "value": {
+                      "details": {
+                        "basis": "weight",
+                        "code": "landed_cost_basis_missing",
+                        "line_nos": [
+                          2,
+                          3
+                        ]
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/landed-cost",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  },
+                  "landed_cost_mixed_units": {
+                    "summary": "The line quantities are in units that don't convert to one another.",
+                    "value": {
+                      "details": {
+                        "code": "landed_cost_mixed_units",
+                        "units": [
+                          "C62",
+                          "KGM"
+                        ]
+                      },
+                      "instance": "/api/v1/shipments/{shipment_id}/landed-cost",
+                      "status": 422,
+                      "title": "Some fields need attention",
+                      "type": "https://eximflow.online/problems/validation"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Some fields need attention."
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unexpected error (5xx) or a connected service isn't responding (503)."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Landed cost of an import shipment, per line",
+        "tags": [
+          "shipments"
+        ],
+        "x-problem-codes": [
+          {
+            "code": "costs_hidden",
+            "description": "The document shows supplier costs, which your role can't see.",
+            "extensions": [],
+            "status": 403
+          },
+          {
+            "code": "landed_cost_not_import",
+            "description": "Landed cost is for import shipments; this shipment is not an import.",
+            "extensions": [],
+            "status": 409
+          },
+          {
+            "code": "landed_cost_basis_missing",
+            "description": "Some lines have no figure for the basis the costs are spread by.",
+            "extensions": [
+              "basis",
+              "line_nos"
+            ],
+            "status": 422
+          },
+          {
+            "code": "landed_cost_mixed_units",
+            "description": "The line quantities are in units that don't convert to one another.",
+            "extensions": [
+              "units"
+            ],
+            "status": 422
+          }
+        ],
+        "x-screens": [
+          "SHP-23"
         ]
       }
     },

@@ -1,5 +1,7 @@
 "use client";
 
+import { TermsPanel } from "./terms-panel";
+import { getApiMode } from "@/lib/api/core/config";
 import dynamic from "next/dynamic";
 
 // SO-02 Sales order record — one order and every action on it. Tabs: SO-02a Overview and terms · SO-02b Lines and
@@ -96,6 +98,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
   const actions = so ? salesOrderActions(so, { canWrite: access.canWrite, canRestore: access.canRestore, aiEnabled: access.aiDrafting.enabled }) : null;
   const step = so ? nextStep({ kind: "sales_order", so }) : null;
   const f = fulfilment.data;
+  const canCancelLines = !!actions?.cancelLines.allowed && !!f?.lines.some((line) => Number(line.unallocated) > 0);
   const summary = so && f ? fulfilmentSummary(f, so) : null;
   const shipments = useMemo(() => {
     const m = new Map<string, { id: string; ref: string; status: string; ops_state: string; lines: { line_no: number; quantity: string; unit: string }[]; shipped: boolean }>();
@@ -222,7 +225,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                   ...(actions.attachPo.allowed && so.customer_po_number ? [{ id: "po", label: t("actions.attachPo"), onSelect: () => setDialog("po") }] : []),
                   ...(actions.createShipment.allowed && step?.kind !== "create_shipment" ? [{ id: "ship", label: t("actions.createShipment"), onSelect: () => setDialog("shipment") }] : []),
                   ...(actions.createPurchaseOrders.allowed && access.canSeeCosts && step?.kind !== "create_purchase_orders" ? [{ id: "pos", label: t("actions.createPurchaseOrders"), onSelect: () => setDialog("pos") }] : []),
-                  ...(actions.cancelLines.allowed ? [{ id: "cancel-lines", label: t("order.cancelOrShortClose"), onSelect: () => setDialog("cancelLines") }] : []),
+                  ...(canCancelLines ? [{ id: "cancel-lines", label: t("order.cancelOrShortClose"), onSelect: () => setDialog("cancelLines") }] : []),
                   ...(actions.cancelOrder.allowed ? [{ id: "cancel", label: t("actions.cancelOrder"), tone: "danger" as const, onSelect: () => setDialog("cancel") }] : []),
                 ],
               }
@@ -280,7 +283,7 @@ export function SalesOrderScreen({ id }: { id: string }) {
                       title={t("tabs.lines")}
                       actions={
                         <span className="flex flex-wrap gap-2">
-                          {actions.cancelLines.allowed && (
+                          {canCancelLines && (
                             <Button size="sm" variant="ghost" onClick={() => setDialog("cancelLines")}>
                               {t("order.cancelOrShortClose")}
                             </Button>
@@ -293,11 +296,16 @@ export function SalesOrderScreen({ id }: { id: string }) {
                         </span>
                       }
                     >
-                      {so.status === "draft" ? <OrderLinesTable so={so} costs={access.canSeeCosts} /> : fulfilment.isLoading ? <Skeleton className="h-40 w-full" /> : <FulfilmentTable f={f} onCancel={(lineId) => { setCancelLine(lineId); setDialog("cancelLines"); }} canCancel={actions.cancelLines.allowed} />}
+                      {so.status === "draft" ? <OrderLinesTable so={so} costs={access.canSeeCosts} /> : fulfilment.isLoading ? <Skeleton className="h-40 w-full" /> : <FulfilmentTable f={f} onCancel={(lineId) => { setCancelLine(lineId); setDialog("cancelLines"); }} canCancel={canCancelLines} />}
                     </Section>
                   ),
                 },
-                { id: "documents", label: t("tabs.documents"), content: <RequiredDocuments id={id} /> },
+                { id: "documents", label: t("tabs.documents"), content: <>
+                  {getApiMode() === "http" && (so.payment_method === "lc_sight" || so.payment_method === "lc_usance") && (
+                    <TermsPanel key={id} id={id} write={access.canWrite} />
+                  )}
+                  <RequiredDocuments id={id} />
+                </> },
                 {
                   id: "purchasing",
                   label: t("tabs.purchasing"),
@@ -534,8 +542,8 @@ function FulfilmentTable({ f, onCancel, canCancel }: { f: Fulfilment | undefined
                 <td data-label={t("cols.progress")} className="px-2 py-2.5">
                   <ShippedBar share={r.shippedShare} className="max-md:w-40" />
                 </td>
-                <td data-stack={canCancel && Number(l.balance) > 0 ? undefined : "hide"} className="px-4 py-2.5 text-end md:pe-5">
-                  {canCancel && Number(l.balance) > 0 && (
+                <td data-stack={canCancel && Number(l.unallocated) > 0 ? undefined : "hide"} className="px-4 py-2.5 text-end md:pe-5">
+                  {canCancel && Number(l.unallocated) > 0 && (
                     <button type="button" className="whitespace-nowrap text-[12.5px] text-action hover:underline max-md:min-h-11" onClick={() => onCancel(l.line_id)}>
                       {t("actions.cancelLine")}
                     </button>

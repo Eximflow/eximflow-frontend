@@ -98,7 +98,7 @@ function TaskMenu({ task, onClose }: { task: Task; onClose: () => void }) {
           { id: task.id, version: task.version },
           {
             onSuccess: () => {
-              toast(t("drawer.archived", { title: task.title }), { undo: () => restore.mutate(task.id) });
+              toast(t("drawer.archived", { title: task.title }), canRestore ? { undo: () => restore.mutate(task.id) } : {});
               onClose();
             },
             onError: (e) => toast(errorText(e), { tone: "block" }),

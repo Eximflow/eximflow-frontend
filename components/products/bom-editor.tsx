@@ -35,12 +35,15 @@ export function BomEditor({ product: p, bom, nextRevision, onClose, onSaved, onR
   const errorText = useBomErrorText();
   const toast = useToast();
   const save = useSaveProductBom(p.id);
+  // Keep the draft and its write precondition on the same revision across live refreshes.
+  const [base] = useState(() => bom);
   const [draft, setDraft] = useState<BomDraft>(() => {
-    const d = draftFromBom(bom);
+    const d = draftFromBom(base);
     return d.lines.length ? d : { ...d, lines: [emptyDraftLine()] };
   });
   const [serverErrors, setServerErrors] = useState<ReturnType<typeof bomErrorsByLine>>({ byLine: {}, general: null });
-  const [conflict, setConflict] = useState(false);
+  const [rejected, setConflict] = useState(false);
+  const conflict = rejected || base?.id !== bom?.id || base?.revision !== bom?.revision;
   const [formError, setFormError] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
   const [touched, setTouched] = useState<ReadonlySet<string>>(new Set());
@@ -48,7 +51,7 @@ export function BomEditor({ product: p, bom, nextRevision, onClose, onSaved, onR
 
   const filled = useMemo<BomDraft>(() => ({ ...draft, lines: draft.lines.filter((l) => l.component_product_id || l.quantity || l.note) }), [draft]);
   const issues = useMemo(() => bomClientIssues(filled, p.id), [filled, p.id]);
-  const unchanged = bomDraftEquals(filled, bom);
+  const unchanged = bomDraftEquals(filled, base);
   const canSave = filled.lines.length > 0 && Object.keys(issues).length === 0 && !unchanged && !conflict;
 
   // The server's `line_no` counts the lines it received (blank rows are not sent), so map it back to the row.
@@ -74,7 +77,7 @@ export function BomEditor({ product: p, bom, nextRevision, onClose, onSaved, onR
     setServerErrors({ byLine: {}, general: null });
     if (!canSave) return;
     try {
-      const saved = await save.mutateAsync({ body: bodyFromDraft(filled), revision: bom?.revision ?? null });
+      const saved = await save.mutateAsync({ body: bodyFromDraft(filled), revision: base?.revision ?? null });
       toast(t("bom.saved", { revision: saved.revision }), { tone: "ok" });
       onSaved(saved.revision);
     } catch (err) {

@@ -3,6 +3,7 @@
 // LC-03c Scrutiny: clause by clause — OK, ask to amend (with the wording), or accept the risk (with why).
 // LC-04 Request amendment: the clauses marked "amend" as a request to the buyer, opened in the messages composer
 // (sending goes through its approval and undo window; nothing is sent from here).
+import { Composer } from "@/components/messages/composer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isConflictError } from "@/lib/api/core/errors";
 import { useT, type T } from "@/lib/i18n";
@@ -82,7 +83,14 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
   });
   const savedAmend = (q.data?.items ?? []).filter((i) => i.decision === "amend" && !i.stale).length;
 
-  const setEdit = (key: string, patch: Partial<Edit>) => setEdits((e) => ({ ...e, [key]: { ...(e[key] ?? merged.find((m) => m.clause_key === key) ?? { decision: null }), ...patch } as Edit }));
+  const setEdit = (key: string, patch: Partial<Edit>) => setEdits((e) => {
+    const prior = e[key] ?? items.find((item) => item.clause_key === key) ?? { decision: null };
+    // A risk justification must not become the reason in a buyer's amendment request.
+    const base = patch.decision && patch.decision !== prior.decision
+      ? { decision: patch.decision, comment: null, proposed_text: null }
+      : prior;
+    return { ...e, [key]: { ...base, ...patch } };
+  });
 
   const submit = async () => {
     setAttempted(true);
@@ -128,9 +136,33 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
   if (q.isLoading) return <div className="skeleton h-64 w-full rounded-card" />;
   if (q.error) return <Callout tone="block">{errorText(q.error)}</Callout>;
 
+  const sheet = q.data?.terms_sheet;
+  const differences = [...(q.data?.items ?? []).flatMap((item) => item.deviations ?? []), ...(q.data?.other_deviations ?? [])];
   const done = summary.total - summary.pending;
   return (
     <div className="flex flex-col gap-4 pb-20" data-scrutiny>
+      {sheet && (
+        <section className="grid gap-3 rounded-card border border-hairline bg-panel p-4 text-sm" aria-label={t("scrutiny.comparison.differences")}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <ButtonLink href={`/sales/orders/${sheet.sales_order_id}?tab=documents`} variant="link">
+              {t("scrutiny.comparison.sheet")} · {sheet.ref} · v{sheet.revision_no}
+            </ButtonLink>
+            <strong>{t("scrutiny.comparison.differences")} · {differences.length}</strong>
+          </div>
+          {differences.map((d, index) => (
+            <div key={index} data-deviation={d.clause_key} className="grid min-w-0 gap-1 break-words border-t border-line-soft pt-2">
+              <strong className={d.severity === "blocking" ? "text-block-ink" : d.severity === "warning" ? "text-warn-ink" : "text-ink"}>
+                {d.clause_key} · {t(`scrutiny.comparison.${d.severity}`)}
+              </strong>
+              <p>{d.message}</p>
+              <dl className="grid gap-2 md:grid-cols-2">
+                <div><dt className="text-xs text-ink-3">{t("scrutiny.comparison.sheet")}</dt><dd>{d.expected ?? "—"}</dd></div>
+                <div><dt className="text-xs text-ink-3">{t("scrutiny.comparison.received")}</dt><dd>{d.found ?? "—"}</dd></div>
+              </dl>
+            </div>
+          ))}
+        </section>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-hairline bg-panel px-4 py-3 shadow-raise md:px-5">
         <div className="flex min-w-[220px] flex-1 flex-col gap-1.5">
           <span className="text-[13px] font-medium text-ink">{t("scrutiny.progress", { done, total: summary.total })}</span>
@@ -274,18 +306,18 @@ export function ScrutinyTab({ lc, readOnly, onRequestAmendment }: { lc: LetterOf
 export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: { open: boolean; onClose: () => void; lc: LetterOfCredit; onMarkRequested?: () => Promise<unknown> }) {
   const t = useT("lc");
   const toast = useToast();
-  const ai = useAiFeature("document_drafting");
+  const [draft, setDraft] = useState<{ title: string; body: string } | null>(null);
   const q = useLcScrutiny(open ? lc.id : null);
   const raw = amendmentRequest(lc.lc_number ?? t("shared.notStated"), q.data?.items ?? []);
   const req = { ...raw, clauses: raw.clauses.map((c) => ({ ...c, current: clauseText({ clause_key: c.key, text: c.current }, lc, t) })) };
-  const [busy, setBusy] = useState(false);
   const text = [
     t("request.greeting", { number: req.lcNumber }),
     "",
     ...req.clauses.flatMap((c, i) => [`${i + 1}. ${c.key} ${c.label}`, `   ${t("request.current")}: ${c.current}`, `   ${t("request.asked")}: ${c.proposed ?? "—"}`, ...(c.comment ? [`   ${t("request.why")}: ${c.comment}`] : []), ""]),
     t("request.closing"),
   ].join("\n");
-  const composeHref = `/inbox?compose=1&subject_type=letter_of_credit&subject_id=${encodeURIComponent(lc.id)}&title=${encodeURIComponent(t("request.subject", { number: lc.lc_number ?? t("shared.notStated") }))}&body=${encodeURIComponent(text)}${ai.enabled ? "&draft=ai" : ""}`;
+  const [busy, setBusy] = useState(false);
+  if (open && draft) return <Composer mode={{ kind: "record", subject: { type: "letter_of_credit", id: lc.id }, amendment: { ...draft, orderId: lc.sales_order_id ?? null } }} onClose={() => setDraft(null)} />;
   const canMark = lc.status === "under_review" || lc.status === "received";
   return (
     <PaddedDialog
@@ -323,9 +355,9 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
           >
             {t("request.copy")}
           </Button>
-          <ButtonLink variant="primary" href={composeHref}>
+          <Button variant="primary" disabled={!req.clauses.length} onClick={() => setDraft({ title: t("request.subject", { number: req.lcNumber }), body: text })}>
             {t("request.openComposer")}
-          </ButtonLink>
+          </Button>
         </>
       }
     >
@@ -359,7 +391,6 @@ export function RequestAmendmentDialog({ open, onClose, lc, onMarkRequested }: {
             ))}
           </ol>
           <p className="m-0 flex items-center gap-2 text-[12.5px] text-ink-4">
-            {ai.enabled && <AiLabel size="xs">{t("request.aiDraft")}</AiLabel>}
             {t("request.approvalNote")}
           </p>
         </div>

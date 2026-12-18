@@ -15,7 +15,9 @@ import { useShortcut } from "@/components/shell/shortcuts";
 import { Button, EmptyState, ErrorState, Segmented, TextInput, Tooltip, useToast } from "@/components/ui";
 import { IconPlug, IconSearch, IconSettings } from "@/components/ui/icons";
 import { OUR_DOMAINS, toRowView, type InboxFilter, type ThreadChannel, type ThreadSummary } from "@/lib/api/inbox";
-import { useInboxThreads, useLinkTargets, useUpdateThread } from "@/lib/api/inbox/hooks";
+import { useSalesOrder } from "@/lib/api/sales-orders/hooks";
+import { useShipment } from "@/lib/api/shipments/hooks";
+import { useThread, useInboxThreads, useLinkTargets, useUpdateThread } from "@/lib/api/inbox/hooks";
 import { personName, useWorkspacePeople } from "@/lib/api/operations/hooks";
 import type { SubjectType } from "@/lib/api/core";
 import { Composer } from "@/components/messages/composer";
@@ -58,7 +60,19 @@ export function InboxScreen() {
   const needsLinking = useInboxThreads({ filter: "needs_linking" });
   const risk = useInboxThreads({ filter: "risk" });
   const targets = useLinkTargets("");
-  const linkLabel = useMemo(() => new Map((targets.data ?? []).map((x) => [x.id, x.label] as const)), [targets.data]);
+  // The recent choices only cover ten records per type. Resolve an older link on opening its thread.
+  const opened = useThread(threadId).data;
+  const orderId = opened?.order_id;
+  const shipmentId = opened?.shipment_id;
+  const missing = (id?: string | null) => id && targets.data && !targets.data.some((x) => x.id === id) ? id : null;
+  const order = useSalesOrder(missing(orderId)).data;
+  const shipment = useShipment(missing(shipmentId)).data;
+  const linkLabel = useMemo(() => {
+    const labels = new Map((targets.data ?? []).map((x) => [x.id, x.label] as const));
+    if (order) labels.set(order.id, order.ref);
+    if (shipment) labels.set(shipment.id, shipment.ref);
+    return labels;
+  }, [targets.data, order, shipment]);
   const update = useUpdateThread();
   const [focusId, setFocusId] = useState<string | null>(null);
   const [assigning, setAssigning] = useState<ThreadSummary | null>(null);
@@ -165,7 +179,7 @@ export function InboxScreen() {
                 items={[
                   { key: "all", label: t("channels.all") },
                   { key: "email", label: t("channels.email") },
-                  { key: "whatsapp", label: t("channels.whatsapp") },
+
                 ]}
                 className="shrink-0"
               />

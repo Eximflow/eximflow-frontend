@@ -2,6 +2,7 @@
 
 // IMX-05 Review tab: what EximFlow proposes, kind by kind. Rows can be opened, accepted, linked, rejected or selected.
 import Link from "next/link";
+import { useOp } from "@/lib/api/core/hooks";
 import { useMemo, useState } from "react";
 import { ErrorPanel } from "@/components/patterns";
 import { Button, Callout, Checkbox, EmptyState, Segmented, StatusLabel } from "@/components/ui";
@@ -79,8 +80,14 @@ export function ReviewList({ batch }: { batch: OnboardingImport }) {
   const [snapshot, setSnapshot] = useState<OnboardingProposal | null>(null);
   const list = useOnboardingProposals(batch.id, { kind, status: status === "all" ? null : status, hasErrors, duplicates }, kind !== null);
   const items = list.items;
-  const opened = openId ? (items.find((p) => p.id === openId) ?? (snapshot?.id === openId ? snapshot : null)) : null;
   const live = openId ? items.find((p) => p.id === openId) : null;
+  // A concurrent decision removes the open row from the proposed-only list.
+  // Reconcile from detail instead of leaving the stale snapshot editable.
+  const detached = !!openId && !live && snapshot?.id === openId;
+  const detail = useOp("get_onboarding_proposal", {
+    path: { onboarding_import_id: batch.id, proposal_id: openId ?? "" },
+  }, { enabled: detached, staleTime: 0 });
+  const opened = live ?? (detached ? (detail.data ?? snapshot) : null);
   if (live && snapshot !== live) setSnapshot(live);
   // Selection only holds rows that are still waiting for a decision.
   const undecided = useMemo(() => new Set(items.filter((p) => p.status === "proposed").map((p) => p.id)), [items]);
@@ -183,8 +190,8 @@ export function ReviewList({ batch }: { batch: OnboardingImport }) {
           )}
         </>
       )}
-      {!closed && <BulkBar importId={batch.id} ids={selected} summary={bulk} onClear={() => { setSelected([]); setBulk(null); setRowErrors({}); }} onOutcome={outcome} />}
-      {opened && <ProposalSheet proposal={opened} closed={closed} onClose={() => setOpenId(null)} />}
+      {!closed && <BulkBar requiresReview={items.some((p) => selected.includes(p.id) && p.source === "ai")} importId={batch.id} ids={selected} summary={bulk} onClear={() => { setSelected([]); setBulk(null); setRowErrors({}); }} onOutcome={outcome} />}
+      {opened && <ProposalSheet proposal={opened} closed={closed} refreshing={detached && (!detail.data || detail.isFetching)} onClose={() => setOpenId(null)} />}
     </div>
   );
 }

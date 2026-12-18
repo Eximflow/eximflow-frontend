@@ -42,7 +42,7 @@ export async function fetchDocumentHtml(req: SalesDocRequest, language?: string,
 }
 
 /** Render a draft without generating a numbered version or opening the browser print UI. */
-export async function downloadDraftPdf(request: Exclude<SalesDocRequest, { generatedDocumentId: string }>, filename: string, language: string) {
+export async function downloadDraftPdf(request: Exclude<SalesDocRequest, { generatedDocumentId: string }> | { type: "SUPPLIER_PO"; purchase_order_id: string; doc_date: string; template_id: string | null; ai_assist: boolean }, filename: string, language?: string) {
   const res = await fetch(apiUrl("/documents/generate/preview"), {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(await headers("application/pdf", language)) },

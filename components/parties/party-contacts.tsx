@@ -14,7 +14,7 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { applyContactDraft } from "./draft-adapters";
 import { FormDrawer, issuesToErrors, languageName, languageOptions, orNull, Section, usePartiesT } from "./shared";
 
-const CHANNELS: Channel[] = ["email", "whatsapp", "phone", "portal"];
+const CHANNELS: Channel[] = ["email", "phone", "portal"];
 
 export function PartyContacts({ party, readOnly }: { party: PartyDetail; readOnly: boolean }) {
   const t = usePartiesT();

@@ -117,6 +117,7 @@ export function computeOutcome(applied: Record<string, string>, saved: unknown, 
 }
 
 export interface DraftOutcomeHold {
+  hasDrafts?: boolean;
   saved: () => void;
   discarded: () => void;
 }
@@ -178,6 +179,7 @@ export function useDraftOutcome(normalise?: OutcomeNormaliser): DraftOutcomeSess
         map.clear();
         let settled = false;
         return {
+          hasDrafts: held.length > 0,
           saved: () => {
             if (settled) return;
             settled = true;

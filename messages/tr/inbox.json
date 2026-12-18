@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp penceresi {time} saatine kadar açık",
     "windowClosedHint": "WhatsApp penceresi kapalı: yalnızca onaylı bir şablon yazışmayı başlatabilir.",
     "undoNote": "Gönderdikten sonra 30 saniye içinde geri alabilirsiniz.",
+    "anotherMessage": "Bu alıcı için bekleyen bir mesaj var. Bir mesaj daha göndermek istiyorum.",
     "sendEmail": "E-posta gönder",
     "sendWhatsapp": "WhatsApp gönder",
     "scheduleSubmit": "Mesajı planla",

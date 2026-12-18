@@ -20,7 +20,7 @@ import { useStageMoves } from "../stage-moves";
 import { BuyerChip, PlaceName, SalesStatus, useSalesAccess, useSalesT, useSalesTx, useToday } from "../shared";
 
 const STATUSES = ["new", "analysing", "quoted", "won", "lost", "cancelled"] as const;
-const SOURCES = ["email", "whatsapp", "phone", "portal", "manual", "website", "marketplace"] as const; // #150
+const SOURCES = ["email", "phone", "portal", "manual", "website", "marketplace"] as const; // #150
 
 /** AI state of a row from its per-field analysis: needs review when a field is missing or under 85% confident. */
 export function aiState(r: Pick<RequirementRow, "analysis">): "none" | "read" | "review" {

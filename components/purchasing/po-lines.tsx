@@ -11,7 +11,9 @@ import { minorUnits, priceLine, runningTotals, toPoGridRows, toPoLinesIn, valida
 import { useUpdatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { productsApi, type ProductRead } from "@/lib/api/products";
 import { useProducts } from "@/lib/api/products/hooks";
-import { useUnsavedWork } from "@/components/shell/system-banners";
+import { useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useMe } from "@/lib/api/me";
+import { useUnsavedWork, takeSavedDraft } from "@/components/shell/system-banners";
 import { useApiErrorText, useIssueText, useLooseT } from "@/components/products/shared";
 
 export interface PoRow extends EditorRow {
@@ -29,6 +31,8 @@ export interface PoRow extends EditorRow {
 let seq = 0;
 export const blankPoRow = (): PoRow => ({ id: `new_${Date.now().toString(36)}_${seq++}`, product_id: null, sku: "", description: "", quantity: "", unit: "", packing: "", unit_price: "", discount_pct: "", sales_order_line_id: null });
 
+  const meaningful = (rs: PoRow[]) => rs.filter((r) => r.product_id || r.description || r.quantity || r.unit_price);
+  const comparable = (rs: PoRow[]) => JSON.stringify(meaningful(rs).map((r) => [r.product_id, r.description, r.quantity, r.unit, r.packing, r.unit_price, r.discount_pct]));
 export function toPoRows(lines: PurchaseOrderDetail["lines"], skuOf: (id: string) => string): PoRow[] {
   return toPoGridRows(lines).map((r) => ({ id: r.key, product_id: r.product_id, sku: r.product_id ? skuOf(r.product_id) : "", description: r.description, quantity: r.quantity, unit: r.unit, packing: r.packing, unit_price: r.unit_price, discount_pct: r.discount_pct === "0" || r.discount_pct === "0.00" ? "" : r.discount_pct, sales_order_line_id: r.sales_order_line_id }));
 }
@@ -118,7 +122,29 @@ export function usePoColumns(currency: string, costsVisible: boolean, cell: (r: 
 
 }
 
-export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetail; readOnly: boolean; costsVisible: boolean }) {
+type LineProps = { po: PurchaseOrderDetail; readOnly: boolean; costsVisible: boolean };
+type LineDraft = { version: number; rows: PoRow[] };
+const draftsByClient = new WeakMap<QueryClient, Map<string, LineDraft>>();
+function useLineDrafts() {
+  const client = useQueryClient();
+  let drafts = draftsByClient.get(client);
+  if (!drafts) {
+    drafts = new Map<string, LineDraft>();
+    draftsByClient.set(client, drafts);
+  }
+  return drafts;
+}
+
+export function PoLines(props: LineProps) {
+  const { data, isPending } = useMe();
+  if (!props.readOnly && isPending) return <div aria-busy="true" className="h-32 animate-pulse bg-subtle" />;
+  const id = !props.readOnly && data?.tenant?.id && data.user_id
+    ? `po-lines:${data.tenant.id}:${data.user_id}:${props.po.id}:${props.costsVisible}`
+    : "";
+  return <OrderLinesEditor key={id || props.po.id} {...props} draftId={id} />;
+}
+
+function OrderLinesEditor({ po, readOnly, costsVisible, draftId }: LineProps & { draftId: string }) {
   const t = useT("purchasing");
   const lt = useLooseT("purchasing");
   const issueText = useIssueText("purchasing");
@@ -138,10 +164,40 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
   useLayoutEffect(() => {
     rowsRef.current = rows;
   }, [rows]);
-  const meaningful = (rs: PoRow[]) => rs.filter((r) => r.product_id || r.description || r.quantity || r.unit_price);
-  const comparable = (rs: PoRow[]) => JSON.stringify(meaningful(rs).map((r) => [r.product_id, r.description, r.quantity, r.unit, r.packing, r.unit_price, r.discount_pct]));
   const dirty = comparable(rows) !== comparable(base.rows);
-  useUnsavedWork(`po-lines-${po.id}`, dirty ? rows : null);
+  const lineDrafts = useLineDrafts();
+  const restored = useRef(false);
+  useEffect(() => {
+    if (!draftId || restored.current) return;
+    restored.current = true;
+    const kept = lineDrafts.get(draftId) ?? takeSavedDraft<LineDraft>(draftId);
+    if (kept && Number.isInteger(kept.version) && Array.isArray(kept.rows)
+      && kept.rows.every((r) => r && typeof r.id === "string" && typeof r.quantity === "string"
+        && typeof r.description === "string" && typeof r.unit_price === "string")
+      && comparable(kept.rows) !== comparable(base.rows)) {
+      queueMicrotask(() => {
+        setRows(kept.rows);
+      setBase((current) => ({ ...current, version: kept.version }));
+      if (kept.version !== po.version) setError(t("lines.conflict"));
+      });
+    }
+  }, [draftId, base, po.version, t, lineDrafts]);
+  const snapshot = useMemo(() => draftId && dirty ? { version: base.version, rows } : null, [draftId, dirty, base.version, rows]);
+  useUnsavedWork(draftId, snapshot);
+  useEffect(() => {
+    if (!draftId) return;
+    if (snapshot) lineDrafts.set(draftId, snapshot);
+    else lineDrafts.delete(draftId);
+  }, [draftId, snapshot, lineDrafts]);
+  function discardLines() {
+    if (draftId) {
+      lineDrafts.delete(draftId);
+      takeSavedDraft(draftId);
+    }
+    setError(null);
+    setRows(initial);
+    setBase({ version: po.version, rows: initial });
+  }
 
   if (po.version !== seen.version || catalogue.items.length !== seen.catalogue) {
     setSeen({ version: po.version, catalogue: catalogue.items.length });
@@ -170,6 +226,7 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
     const rowsAtSave = rowsRef.current;
     try {
       const saved = await update.mutateAsync({ body: { lines: toPoLinesIn(toGrid(live)) }, version: base.version });
+      if (draftId) takeSavedDraft(draftId);
       const next = toPoRows(saved.lines, skuOf);
       setSeen({ version: saved.version, catalogue: catalogue.items.length });
       // mutateAsync settles after the post-save refetch: rows edited meanwhile stay as typed, and unsaved.
@@ -207,7 +264,7 @@ export function PoLines({ po, readOnly, costsVisible }: { po: PurchaseOrderDetai
         <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 rounded-card border border-hairline bg-panel/95 px-3 py-2 shadow-raise backdrop-blur max-md:bottom-[calc(124px+env(safe-area-inset-bottom))]">
           <span className="text-[12.5px] text-ink-4">{dirty ? (issues.length ? t("lines.fixFirst", { count: issues.length }) : t("lines.unsaved")) : t("lines.hint")}</span>
           <div className="flex gap-2">
-            <Button size="sm" variant="ghost" disabled={!dirty || update.isPending} onClick={() => setRows(base.rows)}>
+            <Button size="sm" variant="ghost" disabled={!dirty || update.isPending} onClick={discardLines}>
               {t("lines.discard")}
             </Button>
             <Button size="sm" variant="primary" disabled={!dirty || issues.length > 0} loading={update.isPending} onClick={() => void save()} aria-keyshortcuts="Meta+Enter">

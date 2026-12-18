@@ -6,7 +6,7 @@ import type { QueryValue } from "@/lib/api/core/config";
 import { cn } from "@/lib/cn";
 import { Dialog } from "@/components/ui/overlay";
 import { useToast } from "@/components/ui/toast";
-import { exportFiltersFrom, useExportResources, useStartExport, type ExportFormat, type ExportJob, type ExportResource } from "@/lib/api/exports";
+import { exportFiltersFrom, useExportResources, useStartExport, type ExportFormat, type ExportResource } from "@/lib/api/exports";
 import { usePatternsT } from "../i18n";
 import { IconDownload } from "@/components/ui/icons";
 
@@ -27,18 +27,11 @@ export interface ExportDialogProps {
   query?: Record<string, QueryValue>;
   /** Human summary of the active filters ("Status is any of Planning, Booked"). */
   filterSummary?: string[];
+  partyClauses?: readonly { field: string; op: string; values: string[] }[];
 }
 
-export function downloadExport(job: ExportJob) {
-  if (!job.download_url) return;
-  const a = document.createElement("a");
-  a.href = job.download_url;
-  a.download = job.file_name ?? "export";
-  a.rel = "noopener";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
+export { downloadExport } from "@/lib/api/exports/download";
+import { downloadExport } from "@/lib/api/exports/download";
 
 /** Hook used by the dialog and by bulk "Export selected": starts the job and drives the toasts. */
 export function useExportWithToasts() {
@@ -48,12 +41,12 @@ export function useExportWithToasts() {
   return (body: Parameters<typeof start>[0], noun: string) =>
     start(body, {
       onQueued: () => toast(t("export.preparing", { noun }), { tone: "info" }),
-      onReady: (job) => toast(t("export.ready", { file: job.file_name ?? noun }), { action: { label: t("export.download"), onClick: () => downloadExport(job) }, duration: 15_000 }),
+      onReady: (job) => toast(t("export.ready", { file: job.file_name ?? noun }), { action: { label: t("export.download"), onClick: () => void downloadExport(job).catch(() => toast(t("export.failed"), { tone: "block" })) }, duration: 15_000 }),
       onFailed: (msg) => toast(msg ? t("export.failedWith", { error: msg }) : t("export.failed"), { tone: "block" }),
     });
 }
 
-export function ExportDialog({ open, onClose, resource, noun, columns, query = {}, filterSummary = [] }: ExportDialogProps) {
+export function ExportDialog({ open, onClose, resource, noun, columns, query = {}, partyClauses, filterSummary = [] }: ExportDialogProps) {
   const t = usePatternsT();
   const resources = useExportResources();
   const info = resources.data?.find((r) => r.resource === resource);
@@ -64,7 +57,10 @@ export function ExportDialog({ open, onClose, resource, noun, columns, query = {
   const known = useMemo(() => new Set(info?.columns.map((c) => c.key) ?? []), [info]);
   const shown = useMemo(() => (columns ?? []).filter((c) => !info || known.has(c.key)), [columns, info, known]);
   const chosen = which === "shown" && shown.length ? shown : (info?.columns.map((c) => ({ key: c.key, label: c.label })) ?? []);
-  const filters = exportFiltersFrom(query);
+  const filters = resource === "parties" && partyClauses?.length
+    ? { ...exportFiltersFrom({ q: query.q, include_inactive: true }), party_clauses: partyClauses.map(({ field, op, values }) => ({ field, op, values })) }
+    : exportFiltersFrom(resource === "parties" ? { ...query, include_inactive: true } : query);
+  if (resource === "parties" && query.include_archived === true) filters.include_archived = true;
   // The search is part of the submitted query, but not one of the list's filter chips.
   const summary = filters.q ? [`${t("filter.search")}: ${filters.q}`, ...filterSummary] : filterSummary;
 

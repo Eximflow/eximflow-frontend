@@ -7,8 +7,7 @@ import { request } from "@/lib/api/core/http";
 import { callOp } from "@/lib/api/core/ops";
 import type { Schema } from "@/lib/api/core/typed";
 import type { ReportsApi } from "./api";
-import { reportQueryToParams } from "./logic";
-import { fromBackendKey, toBackendKey, toBackendQuery, toCatalogue, toExportBody, toExportJob, toReportResult, toAskResult } from "./adapt";
+import { fromBackendKey, toBackendKey, toBackendFilters, toBackendQuery, toCatalogue, toExportBody, toExportJob, toReportResult, toAskResult } from "./adapt";
 import type {
   Dashboard,
   DashboardCreate,
@@ -71,8 +70,21 @@ export const reportsHttp: ReportsApi = {
 
   ask: async (question, signal) => toAskResult(await callOp("ask_report_question", { body: { question }, signal, idempotencyKey: false })),
 
-  // MOCK: POST /reports/{key}/summary not in openapi.json (AI twin: findings with evidence rows).
-  summary: (key, query, signal) => request<ReportSummary>(`/reports/${enc(key)}/summary`, { method: "POST", body: { query: reportQueryToParams(null, { ...query, cursor: null, limit: null }) }, signal, idempotencyKey: false }),
+  summary: (key, query, signal) => {
+    const report = toBackendKey(key);
+    return request<ReportSummary>(`/reports/${enc(report)}/summary`, {
+      method: "POST",
+      body: {
+        query: {
+          filters: toBackendFilters(query, report),
+          group_by: query.group_by ?? null,
+          sort: query.sort ?? null,
+        },
+      },
+      signal,
+      idempotencyKey: false,
+    });
+  },
 
   // `saved_view_id` is not in ExportCreate: it stays on the request type and is ignored here.
   startExport: async (req, opts) => toExportJob(await callOp("create_export", { body: toExportBody(req), idempotencyKey: opts?.idempotencyKey })),

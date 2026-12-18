@@ -8,10 +8,15 @@ import { formatDate } from "@/lib/format";
 import { useMoneyAccess, useWorkspaceDay } from "../shared";
 import { FX_RATES_HREF, GainText, useRealisedT } from "./shared";
 
-/** The day of an invoice's earliest allocation (advances can predate the invoice), or null when it has none. */
-export function earliestAllocation(inv: { allocations?: readonly { created_at: string }[] | null; reversed_allocations?: readonly { created_at: string }[] | null }): string | null {
-  const days = [...(inv.allocations ?? []), ...(inv.reversed_allocations ?? [])].map((a) => a.created_at.slice(0, 10)).sort();
-  return days[0] ?? null;
+/** The report filters by value date. A receipt can be booked days after its bank value date. */
+export function earliestAllocation(inv: {
+  realised_fx?: { lines: readonly { realised_on: string }[] } | null;
+  allocations?: readonly { created_at: string }[] | null;
+  reversed_allocations?: readonly { created_at: string }[] | null;
+}): string | null {
+  const dates = inv.realised_fx?.lines.map((line) => line.realised_on) ?? [];
+  const recorded = [...(inv.allocations ?? []), ...(inv.reversed_allocations ?? [])];
+  return [...dates, ...recorded.map((a) => a.created_at.slice(0, 10))].sort()[0] ?? null;
 }
 
 export interface RealisedFxSummaryProps {

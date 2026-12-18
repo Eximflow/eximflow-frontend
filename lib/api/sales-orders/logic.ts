@@ -200,7 +200,9 @@ export function pickValue(line: Pick<SalesOrderLine, "unit_price" | "discount_pc
 
 /* ------------------------------------------------------------------ cancel / short-close (SO-05) */
 
-export function openToCancel(line: Pick<SalesOrderLine, "quantity" | "cancelled_qty">, fl?: Pick<FulfilmentLine, "allocated">): Dec {
+export function openToCancel(line: Pick<SalesOrderLine, "quantity" | "cancelled_qty">, fl?: Pick<FulfilmentLine, "allocated"> & Partial<Pick<FulfilmentLine, "unallocated">>): Dec {
+  // Rounded displayed allocations can hide a fraction smaller than the order precision.
+  if (fl?.unallocated != null) return dec(fl.unallocated);
   return dec(line.quantity).sub(line.cancelled_qty ?? "0").sub(fl?.allocated ?? "0");
 }
 

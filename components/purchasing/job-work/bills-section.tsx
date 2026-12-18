@@ -47,7 +47,7 @@ export function BillsSection({ order, canWrite, onConflict }: { order: JobWorkOr
         ) : undefined
       }
     >
-      {!order.costs_visible ? (
+      {!order.costs_visible || (order.vendor_bill_ids.length > 0 && order.bills.length === 0) ? (
         <p className="m-0 flex items-center gap-2 px-4 py-5 text-[13px] text-ink-4 md:px-5">
           <HiddenForRole /> {t("jobWork.bills.hidden")}
         </p>

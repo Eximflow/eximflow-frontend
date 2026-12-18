@@ -621,6 +621,9 @@
     "openRef": "Ouvrir {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Les données du contrôle et du lot diffèrent. Le certificat reprend les valeurs du contrôle. Vérifiez ces champs avant de l’émettre.",
+    "stockSource": "Lot en stock",
+    "checkSource": "Contrôle",
     "title": "Certificat d’analyse · {lot}",
     "titleLoading": "Certificat d’analyse",
     "results": "Résultats",
@@ -659,13 +662,13 @@
     "templateStandard": "Standard",
     "templatePacking": "Avec détails de conditionnement",
     "docDate": "Date du document",
-    "aiAssist": "Laisser l’IA mettre en forme les désignations",
-    "aiAssistHint": "Suggéré par l’IA ; vous voyez le résultat avant de générer.",
-    "versionNote": "Version {v} générée ; une nouvelle génération crée la version suivante.",
+    "aiAssist": "Laisser l’IA proposer un modèle",
+    "aiAssistHint": "L’IA intervient lors de la génération du document. Vérifiez le résultat avant l’envoi.",
+    "versionNote": "Version {v} générée. Une nouvelle version est enregistrée uniquement si le fichier change.",
     "notGenerated": "Pas encore généré : l’aperçu montre le rendu final.",
     "download": "Télécharger",
     "generate": "Générer le document",
-    "regenerate": "Générer une nouvelle version",
+    "regenerate": "Générer à nouveau",
     "generated": "Document {ref} généré",
     "send": "Envoyer au fournisseur",
     "issueFirst": "Émettez la commande avant de l’envoyer."

@@ -2,6 +2,8 @@
 
 // PRD-03f Certificates and SDS (P1)
 import { useMemo, useState } from "react";
+import { useCanSeeArchived } from "@/lib/permissions";
+import { callOp } from "@/lib/api/core/ops";
 import { getApiMode } from "@/lib/api/core/config";
 import { hasMockOp } from "@/lib/api/core/ops";
 import { useInfiniteOp, useOpMutation } from "@/lib/api/core/hooks";
@@ -17,6 +19,97 @@ import type { Tone } from "@/lib/api/core/types";
 export const CERT_KINDS = ["sds", "halal", "kosher", "gmp", "reach", "iso", "organic", "coa", "other"] as const;
 export type CertKind = (typeof CERT_KINDS)[number];
 
+// Historical upload labels across the product catalogues. Keep these when translations change.
+const legacyKinds = new Map<string, CertKind>([
+  ["صحيفة بيانات السلامة", "sds"],
+  ["حلال", "halal"],
+  ["كوشر", "kosher"],
+  ["GMP", "gmp"],
+  ["REACH", "reach"],
+  ["ISO", "iso"],
+  ["عضوي", "organic"],
+  ["شهادة التحليل", "coa"],
+  ["شهادة أخرى", "other"],
+  ["Sicherheitsdatenblatt", "sds"],
+  ["Halal", "halal"],
+  ["Koscher", "kosher"],
+  ["Bio", "organic"],
+  ["Analysenzertifikat", "coa"],
+  ["Sonstiges Zertifikat", "other"],
+  ["Safety data sheet", "sds"],
+  ["Kosher", "kosher"],
+  ["Organic", "organic"],
+  ["Certificate of analysis", "coa"],
+  ["Other certificate", "other"],
+  ["Ficha de datos de seguridad", "sds"],
+  ["Ecológico", "organic"],
+  ["Certificado de análisis", "coa"],
+  ["Otro certificado", "other"],
+  ["Fiche de données de sécurité", "sds"],
+  ["Casher", "kosher"],
+  ["BPF", "gmp"],
+  ["Biologique", "organic"],
+  ["Certificat d’analyse", "coa"],
+  ["Autre certificat", "other"],
+  ["Lembar data keselamatan", "sds"],
+  ["Organik", "organic"],
+  ["Sertifikat analisis", "coa"],
+  ["Sertifikat lainnya", "other"],
+  ["Scheda di sicurezza", "sds"],
+  ["Biologico", "organic"],
+  ["Certificato di analisi", "coa"],
+  ["Altro certificato", "other"],
+  ["安全データシート", "sds"],
+  ["ハラール", "halal"],
+  ["コーシャ", "kosher"],
+  ["有機", "organic"],
+  ["分析証明書", "coa"],
+  ["その他の証明書", "other"],
+  ["안전보건자료(SDS)", "sds"],
+  ["할랄", "halal"],
+  ["코셔", "kosher"],
+  ["유기농", "organic"],
+  ["분석 증명서", "coa"],
+  ["기타 증명서", "other"],
+  ["Lembaran data keselamatan", "sds"],
+  ["Sijil analisis", "coa"],
+  ["Sijil lain", "other"],
+  ["Ficha de segurança (FISPQ)", "sds"],
+  ["Orgânico", "organic"],
+  ["Certificado de análise", "coa"],
+  ["Outro certificado", "other"],
+  ["เอกสารข้อมูลความปลอดภัย (SDS)", "sds"],
+  ["ฮาลาล", "halal"],
+  ["โคเชอร์", "kosher"],
+  ["ออร์แกนิก", "organic"],
+  ["ใบรับรองผลการวิเคราะห์", "coa"],
+  ["ใบรับรองอื่น", "other"],
+  ["Güvenlik veri formu", "sds"],
+  ["Helal", "halal"],
+  ["Koşer", "kosher"],
+  ["Analiz sertifikası", "coa"],
+  ["Diğer sertifika", "other"],
+  ["Phiếu an toàn hóa chất (SDS)", "sds"],
+  ["Hữu cơ", "organic"],
+  ["Giấy chứng nhận phân tích", "coa"],
+  ["Chứng nhận khác", "other"],
+  ["安全数据表", "sds"],
+  ["清真证书", "halal"],
+  ["犹太洁食证书", "kosher"],
+  ["GMP 证书", "gmp"],
+  ["REACH 证书", "reach"],
+  ["ISO 证书", "iso"],
+  ["有机认证", "organic"],
+  ["分析证书", "coa"],
+  ["其他证书", "other"],
+  ["安全資料表", "sds"],
+  ["清真認證", "halal"],
+  ["潔食認證", "kosher"],
+  ["有機認證", "organic"],
+  ["分析證書", "coa"],
+  ["其他證書", "other"],
+]);
+
 /**
  * Keep the file label readable for older uploads. A structured certificate takes precedence over the label
  * expiry, e.g. "Halal · expires 2027-03-31".
@@ -25,8 +118,8 @@ export function parseCertLabel(label: string | null | undefined, names: Partial<
   if (!label) return { kind: null, expires: null };
   const [head] = label.split("·").map((s) => s.trim());
   const key = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  // The label carries the kind as written when uploaded: its code ("SDS") or its name in the viewer's language.
-  const kind = CERT_KINDS.find((k) => key(head) === k || (names[k] && key(head) === key(names[k]!)));
+  // New labels start with the stable kind. Older files may use another viewer’s language.
+  const kind = CERT_KINDS.find((k) => key(head) === k || (names[k] && key(head) === key(names[k]!))) ?? legacyKinds.get(head);
   const m = /expires (\d{4}-\d{2}-\d{2})/i.exec(label);
   return { kind: kind ?? null, expires: m ? m[1] : null };
 }
@@ -54,12 +147,16 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
   const errorText = useApiErrorText("products");
   const enabled = getApiMode() !== "mock" || hasMockOp("list_product_certificates");
   const path = { product_id: p.id };
-  const records = useInfiniteOp("list_product_certificates", { path }, { enabled, limit: 100 });
+  const archivedAccess = useCanSeeArchived();
+  const records = useInfiniteOp("list_product_certificates", { path, query: archivedAccess ? { include_archived: true } : {} }, { enabled, limit: 100 });
   const create = useOpMutation("create_product_certificate", { invalidate: ["products", "calendar", "compliance"] });
+  const [unconfirmed,setUnconfirmed] = useState<Set<string>>(() => new Set());
+  const [checking,setChecking] = useState(false);
   const register = async (f: FileItem, kind: CertKind, expires: string | null) => {
     if (!enabled || records.items.some((r) => r.document_id === f.document_id)) return;
+    setChecking(true);
     try {
-      await create.mutateAsync({
+      const created = await create.mutateAsync({
         path,
         idempotencyKey: `product-cert-${p.id}-${f.document_id}`,
         body: {
@@ -69,9 +166,20 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
           valid_to: expires,
         },
       });
+      // A retried POST can replay the original response after the certificate was archived.
+      if (getApiMode() === "http") {
+        const current = await callOp("get_product_certificate", {path:{...path,certificate_id:created.id}});
+        if (current.archived_at || current.document_id !== f.document_id) {
+          setUnconfirmed(prev=>new Set(prev).add(f.document_id));
+          toast(t("certs.inactiveFile"), {tone:"block"});
+          return;
+        }
+      }
       toast(t("certs.added"), { tone: "ok" });
     } catch (err) {
       toast(errorText(err), { tone: "block" });
+    } finally {
+      setChecking(false);
     }
   };
   const [adding, setAdding] = useState(false);
@@ -82,10 +190,11 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
         .filter((f) => f.subject_type === "product" && f.subject_id === p.id && f.is_current)
         .map((f) => {
           const parsed = parseCertLabel(f.label, kindNames);
-          const record = records.items.find((r) => r.document_id === f.document_id);
+          const matches = records.items.filter((r) => r.document_id === f.document_id);
+          const record = matches.find((r) => !r.archived_at) ?? matches[0];
           return { f, kind: parsed.kind, expires: record ? record.valid_to : parsed.expires, record };
         })
-        .filter((x) => x.kind || x.record)
+        .filter((x) => !x.record?.archived_at && (x.kind || x.record))
         .sort((a, b) => (a.expires ?? "9999").localeCompare(b.expires ?? "9999")),
     [files.items, kindNames, records.items, p.id],
   );
@@ -134,13 +243,14 @@ export function CertificatesTab({ product: p, readOnly }: { product: ProductDeta
                     </span>
                   </span>
                 </span>
-                {expires ? (
+                {enabled && !record ? <Pill>{t("certs.fileOnly")}</Pill> : expires ? (
                   <Pill tone={s.tone}>{s.days! < 0 ? t("certs.expired", { date: dayText(expires) }) : t("certs.expires", { date: dayText(expires), days: s.days! })}</Pill>
                 ) : (
                   <Pill>{t("certs.noExpiry")}</Pill>
                 )}
-                {!readOnly && kind && enabled && !record && records.query.isSuccess && !records.hasMore && (
-                  <Button size="sm" disabled={create.isPending || records.query.isFetching || create.data?.document_id === f.document_id} aria-label={`${t("certs.register")} · ${f.original_filename}`} onClick={() => void register(f, kind, expires)}>
+                {!record && unconfirmed.has(f.document_id) && <p role="alert">{t("certs.inactiveFile")}</p>}
+                {!readOnly && kind && enabled && !record && !unconfirmed.has(f.document_id) && records.query.isSuccess && !records.hasMore && (
+                  <Button size="sm" disabled={checking || create.isPending || records.query.isFetching} aria-label={`${t("certs.register")} · ${f.original_filename}`} onClick={() => void register(f, kind, expires)}>
                     {t("certs.register")}
                   </Button>
                 )}
@@ -190,7 +300,7 @@ function AddCertificateDialog({ product: p, register, onClose }: { product: Prod
               setError(null);
               if (!file) return;
               try {
-                const uploaded = await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, certLabel(lt(`certs.kinds.${kind}`), expires || null)) } as never);
+                const uploaded = await upload.mutateAsync({ form: uploadForm({ type: "product", id: p.id }, file, certLabel(`${kind.toUpperCase()} · ${lt(`certs.kinds.${kind}`)}`, expires || null)) } as never);
                 // A successful upload is durable. Retry registration on its row, never re-upload it.
                 onClose();
                 if (register) await register(uploaded, kind, expires || null);

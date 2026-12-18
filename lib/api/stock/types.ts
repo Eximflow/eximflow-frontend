@@ -55,7 +55,7 @@ export type StockGroupBy = "product" | "location" | "lot";
 
 /** HTTP uses the completed inspection's original parameters and server verdict. */
 export interface LotCoa {
-  inspection?: Pick<Inspection, "ref" | "results" | "outcome" | "product_id">;
+  inspection?: Pick<Inspection, "ref" | "results" | "outcome" | "product_id"> & Partial<Pick<Inspection, "id" | "disposition" | "batch_number" | "manufactured_on" | "expires_on">>;
   lot_id: string;
   results: CoaResult[];
   coa_document_id: string | null;

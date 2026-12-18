@@ -50,7 +50,7 @@ function VerdictBar({ verdicts }: { verdicts: AccuracyJobRead["verdicts"] }) {
   );
 }
 
-function JobRow({ j, onOpen, selected }: { j: AccuracyJobRead; onOpen: () => void; selected: boolean }) {
+function JobRow({ j, onOpen, selected }: { j: AccuracyJobRead; onOpen: (() => void) | null; selected: boolean }) {
   const { t, tx } = useAiT();
   const now = useNow(60_000);
   return (
@@ -89,9 +89,9 @@ function JobRow({ j, onOpen, selected }: { j: AccuracyJobRead; onOpen: () => voi
         <VerdictBar verdicts={j.verdicts} />
       </div>
       <div className="flex items-center gap-3 md:justify-end md:self-end wide:flex-col wide:items-end wide:self-auto">
-        <Button size="sm" variant="secondary" onClick={onOpen} iconEnd={<IconChevronRight size={11} className="rtl:-scale-x-100" />} className="max-md:h-11 pointer-coarse:h-11">
+        {onOpen && <Button size="sm" variant="secondary" onClick={onOpen} iconEnd={<IconChevronRight size={11} className="rtl:-scale-x-100" />} className="max-md:h-11 pointer-coarse:h-11">
           {t("accuracy.samples")}
-        </Button>
+        </Button>}
       </div>
     </li>
   );
@@ -328,7 +328,7 @@ export function AccuracyScreen() {
           ) : (
             <ul className="m-0 list-none divide-y divide-hairline p-0">
               {jobs.map((j) => (
-                <JobRow key={j.job} j={j} selected={j.job === job} onOpen={() => open(j.job)} />
+                <JobRow key={j.job} j={j} selected={j.job === job} onOpen={actor.permissions.includes("automations:manage") ? () => open(j.job) : null} />
               ))}
             </ul>
           )}

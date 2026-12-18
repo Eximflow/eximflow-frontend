@@ -500,6 +500,8 @@
       "criticalBody": "Destinatário, registro, fato ou idioma errados são um erro grave, então a IA vai perguntar sobre cada ação semelhante até alguém indicar isso de novo."
     },
     "tray": {
+      "pending": "Envio pendente",
+      "failed": "Falha no envio",
       "rejected": "Rejeitado",
       "done": "Concluído",
       "dismiss": "Dispensar"

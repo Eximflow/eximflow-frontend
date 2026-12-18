@@ -53,7 +53,9 @@ export const UNTYPED_TAX_IDS = ["TAX", "OTHER"] as const;
 /** Strip spaces, dashes, dots and slashes; full-width digits to ASCII; upper-case (backend `normalize_tax_id`). */
 export function normalizeTaxId(raw: string): string {
   return raw
-    .replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xff10 + 48))
+    .replace(/[０-９]/g, (d) => String(d.charCodeAt(0) - 0xff10))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
     .replace(/[\s\-./]+/g, "")
     .toUpperCase();
 }

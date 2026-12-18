@@ -3,11 +3,12 @@
 // PTY-01 Parties — everyone you trade with or work through: buyers, suppliers, forwarders, brokers, lines,
 // banks, insurers, inspection agencies. Table or board (by role, country, status), filters in the URL.
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Board, type BoardColumn } from "@/components/views";
 import { Flag, countryName, IconArchive, IconUsers, IconDownload, IconOutside, useToast } from "@/components/ui";
 import {
   ArchiveDialog,
+  ListPageSkeleton,
   BulkEditDialog,
   DataTable,
   ListPage,
@@ -86,7 +87,7 @@ export function PartiesScreen() {
       { id: "status", label: t("filters.status"), type: "enum", options: STATUSES.map((s) => ({ value: s, label: statusLabel(s) })), value: (p) => partyStatus(p) },
       { id: "currency", label: t("filters.currency"), type: "enum", value: (p) => p.default_currency, options: (currencies.data ?? []).map((c) => ({ value: c.code, label: `${c.code} · ${c.name}` })), group: t("filters.groupDefaults") },
       { id: "incoterm", label: t("filters.incoterm"), type: "enum", value: (p) => p.default_incoterm, options: (incoterms.data ?? []).map((i) => ({ value: i.code, label: `${i.code} · ${i.name}` })), group: t("filters.groupDefaults") },
-      { id: "channel", label: t("filters.channel"), type: "enum", value: (p) => p.preferred_channel, options: (["email", "whatsapp", "phone", "portal"] as const).map((c) => ({ value: c, label: t(`channels.${c}`) })), group: t("filters.groupDefaults") },
+      { id: "channel", label: t("filters.channel"), type: "enum", value: (p) => p.preferred_channel, options: (["email", "phone", "portal"] as const).map((c) => ({ value: c, label: t(`channels.${c}`) })), group: t("filters.groupDefaults") },
       { id: "terms", label: t("filters.paymentTerms"), type: "number", value: (p) => p.payment_terms_days, group: t("filters.groupDefaults") },
       { id: "registrations", label: t("filters.registrations"), type: "number", value: (p) => p.tax_ids.length },
       { id: "name", label: t("columns.name"), type: "text", value: (p) => partyName(p) },
@@ -249,7 +250,7 @@ export function PartiesScreen() {
           label: t("bulk.export"),
           icon: <IconDownload size={14} />,
           run: (rs, clear) => {
-            void exportRows({ resource: "parties", format: "xlsx", filters: { q: rs.map((r) => r.legal_name).join(" | "), include_inactive: true } }, t("list.noun"));
+            void exportRows({ resource: "parties", format: "xlsx", filters: { party_ids: rs.map((r) => r.id), include_inactive: true, include_archived: rs.some((r) => !!r.archived_at) } }, t("list.noun"));
             clear();
           },
         },
@@ -284,11 +285,25 @@ export function PartiesScreen() {
       (board.data?.groups ?? []).map((g) => ({
         key: g.key,
         label: boardGroup === "role" ? roleLabel(g.key) : boardGroup === "status" ? statusLabel(g.key) : countryName(g.key),
-        items: g.items.filter((p) => matchesQuery(p, list.q) && matchAll(p, list.clauses, fields)),
+        // Group responses contain only the first 20 cards. Use the same records as the table.
+        items: rows.filter((p) => {
+          if (boardGroup === "role") return p.roles.some((role) => role === g.key);
+          if (boardGroup === "country") return p.country === g.key;
+          return partyStatus(p) === g.key;
+        }),
         glyph: boardGroup === "country" ? <Flag country={g.key} size={14} /> : undefined,
       })),
-    [board.data, boardGroup, roleLabel, statusLabel, list.q, list.clauses, fields],
+    [board.data, boardGroup, roleLabel, statusLabel, rows],
   );
+
+  // The board has no pagination controls. Finish loading before displaying group counts.
+  const onBoard = list.view === "board";
+  const seekingMatch = parties.hasMore && (onBoard || (list.isFiltered && rows.length === 0));
+  const boardLoading = onBoard && (board.isLoading || parties.query.isLoading || parties.hasMore);
+  const { fetchNextPage, isFetching, isError } = parties.query;
+  useEffect(() => {
+    if (seekingMatch && !isFetching && !isError) void fetchNextPage({ cancelRefetch: false });
+  }, [seekingMatch, isFetching, isError, fetchNextPage, parties.pages.length]);
 
   const total = parties.hasMore ? null : parties.items.length;
 
@@ -299,7 +314,7 @@ export function PartiesScreen() {
         screen="PTY-01"
         title={t("list.title")}
         noun={t("list.noun")}
-        count={list.isFiltered ? rows.length : (total ?? rows.length)}
+        count={parties.hasMore || boardLoading ? undefined : list.isFiltered ? rows.length : total}
         meta={t("list.meta")}
         views={["list", "board"]}
         primaryAction={canWrite ? { label: t("list.add"), onClick: () => openNew(), shortcut: "C" } : null}
@@ -322,10 +337,10 @@ export function PartiesScreen() {
           { id: "status", label: t("columns.status") },
         ]}
         searchPlaceholder={t("list.search")}
-        loading={list.view === "board" ? board.isLoading : parties.query.isLoading}
-        error={list.view === "board" ? board.error : parties.query.error}
-        onRetry={() => void (list.view === "board" ? board.refetch() : parties.query.refetch())}
-        isEmpty={list.view === "board" ? boardColumns.every((c) => c.items.length === 0) : rows.length === 0}
+        loading={onBoard ? boardLoading : parties.query.isLoading || seekingMatch}
+        error={onBoard ? board.error ?? parties.query.error : parties.query.error}
+        onRetry={() => void (onBoard && board.error ? board.refetch() : parties.query.refetch())}
+        isEmpty={onBoard ? !!board.error || isError || boardColumns.every((c) => c.items.length === 0) : rows.length === 0}
         empty={
           list.isFiltered
             ? { title: t("empty.filteredTitle"), body: t("empty.filteredBody") }
@@ -333,7 +348,7 @@ export function PartiesScreen() {
         }
       >
         {(view) =>
-          view === "board" ? (
+          view === "board" && boardLoading ? <ListPageSkeleton /> : view === "board" ? (
             <Board
               label={t("list.boardLabel", { group: t(`groups.${boardGroup}`) })}
               columns={boardColumns}

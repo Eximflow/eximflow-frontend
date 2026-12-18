@@ -271,7 +271,8 @@
     "uploadHint": "Purser la transcribe y te repite lo que entendió. Tú decides qué conservar.",
     "uploaded": "Nota de voz guardada",
     "uploadedTranscribed": "Nota de voz guardada y transcrita",
-    "untrustedShort": "Pasa por la bandeja de entrada"
+    "untrustedShort": "Pasa por la bandeja de entrada",
+    "playFailed": "No se pudo reproducir la grabación. Pulsa Reproducir para volver a intentarlo."
   },
   "regwatch": {
     "title": "Vigilancia normativa",
@@ -658,7 +659,10 @@
       "customer": "Al comprador",
       "booked_carrier": "Al transportista",
       "quote_provider": "Al transitario que cotizó"
-    }
+    },
+    "noContact": "Se omitió un mensaje porque falta el contacto.",
+    "noParty": "Se omitió un mensaje porque falta el destinatario.",
+    "noDraft": "No se pudo redactar un mensaje."
   },
   "skills": {
     "title": "Habilidades",

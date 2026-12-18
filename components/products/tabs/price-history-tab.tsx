@@ -2,7 +2,7 @@
 
 // PRD-03h Price history
 import { useMemo, useState } from "react";
-import { DataTable, DateText, NotStated, StatusText, type TableColumn } from "@/components/patterns";
+import { DataTable, ErrorPanel, DateText, NotStated, StatusText, type TableColumn } from "@/components/patterns";
 import { Checkbox, DateInput, RefChip, Select, Skeleton, unitLabel } from "@/components/ui";
 import { formatDecimal } from "@/lib/format";
 import { useT } from "@/lib/i18n";
@@ -60,6 +60,9 @@ export function PriceHistoryTab({ product: p }: { product: ProductDetail }) {
 
   return (
     <div className="flex flex-col gap-4">
+      {all.query.isError && !history.query.isError && (
+        <ErrorPanel error={all.query.error} onRetry={() => void all.query.refetch()} />
+      )}
       {history.query.isLoading ? (
         <div className="grid gap-3 sm:grid-cols-2 wide:grid-cols-3">
           {[0, 1, 2].map((i) => (
@@ -103,20 +106,24 @@ export function PriceHistoryTab({ product: p }: { product: ProductDetail }) {
           </div>
         </div>
         <div className="p-2 md:p-3">
-          <DataTable
-            label={t("prices.title")}
-            rows={history.items}
-            columns={columns}
-            getRowId={(r) => r.line_id}
-            sorting="server"
-            loading={history.query.isLoading}
-            hasMore={history.hasMore}
-            loadingMore={history.isLoadingMore}
-            onLoadMore={() => void history.loadMore()}
-            fill={false}
-            persistKey="product-price-history"
-            empty={<p className="m-0 px-4 py-8 text-center text-[13px] text-ink-4">{t("prices.empty")}</p>}
-          />
+          {history.query.isError ? (
+            <ErrorPanel error={history.query.error} onRetry={() => void history.query.refetch()} />
+          ) : (
+            <DataTable
+              label={t("prices.title")}
+              rows={history.items}
+              columns={columns}
+              getRowId={(r) => r.line_id}
+              sorting="server"
+              loading={history.query.isLoading}
+              hasMore={history.hasMore}
+              loadingMore={history.isLoadingMore}
+              onLoadMore={() => void history.loadMore()}
+              fill={false}
+              persistKey="product-price-history"
+              empty={<p className="m-0 px-4 py-8 text-center text-[13px] text-ink-4">{t("prices.empty")}</p>}
+            />
+          )}
         </div>
       </Section>
     </div>

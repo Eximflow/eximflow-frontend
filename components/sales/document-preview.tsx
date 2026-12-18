@@ -105,8 +105,13 @@ export function SalesDocumentPreview({
           ) : null}
         </main>
         <aside className="flex h-fit flex-col gap-4 rounded-card border border-hairline bg-panel p-4 print:hidden lg:sticky lg:top-[64px]">
-          <Select label={t("preview.language")} value={language} onChange={setLanguage} options={LANGUAGES.map((l) => ({ value: l, label: t(`preview.languages.${l}` as "preview.languages.en") }))} />
-          <p className="m-0 text-[12px] text-ink-4">{t("preview.languageHint")}</p>
+          {/* Stored HTML and PDF are immutable. Only a fresh render can use a language choice. */}
+          {(!http || (!loading && !generatedDocumentId && request)) && (
+            <>
+              <Select label={t("preview.language")} value={language} onChange={setLanguage} options={LANGUAGES.map((l) => ({ value: l, label: t(`preview.languages.${l}` as "preview.languages.en") }))} />
+              <p className="m-0 text-[12px] text-ink-4">{t("preview.languageHint")}</p>
+            </>
+          )}
           <div className="flex flex-col gap-2">
             {send && !send.hidden && (
               <Button variant="primary" icon={<IconSend size={14} />} onClick={send.onClick} disabled={!!send.disabledReason} title={send.disabledReason ?? undefined}>

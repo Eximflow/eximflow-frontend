@@ -4,19 +4,19 @@
 // registrations (rendered from the country's pack and checked as typed), contact points and defaults.
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CountryPicker, CurrencyPicker, IncotermPicker, MultiSelect, Callout, Button, useToast } from "@/components/ui";
 import { FormDraftButton } from "@/components/ai";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { applyPartyDraft, partyOutcomeNormaliser } from "./draft-adapters";
 import { useDebounced, type FieldSpec, type FormState, type FormValues } from "@/components/patterns";
 import { ApiError } from "@/lib/api/core/errors";
-import { useAddContactToParty, useCreateParty, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
+import { useAddContactToParty, useCreateParty, usePartyTaxMatches, useParties, type Channel, type Incoterm, type Party, type PartyCreate, type PartyRole } from "@/lib/api/parties";
 import { companyEmailDomain, contactFromLead, findDuplicates, nameKey, normalizeEmailDomain, PARTY_ROLES, partyName, validateParty, type DuplicateMatch } from "@/lib/api/parties/logic";
 import { OTHER_FIELD, registrationWarnings, taxField, taxIdsFromValues, useRegistrationFields } from "./registrations";
 import { FormDrawer, intOrNull, issuesToErrors, languageOptions, orNull, usePartiesT, validationError, type PartiesT } from "./shared";
 
-const CHANNELS: Channel[] = ["email", "whatsapp", "phone", "portal"];
+const CHANNELS: Channel[] = ["email", "phone", "portal"];
 
 export function partyIssueText(t: PartiesT, code: string, params: Record<string, string | number> = {}): string {
   if (code.startsWith("tax_id_")) return t(`taxIds.issues.${code as "tax_id_format"}`, { name: String(params.name ?? params.type ?? ""), hint: String(params.hint ?? ""), prefix: String(params.prefix ?? ""), type: String(params.type ?? ""), allowed: String(params.allowed ?? "") });
@@ -133,31 +133,56 @@ export function remapServerErrors(err: unknown, body: PartyCreate): unknown {
   return validationError(out);
 }
 
-function DuplicateHint({ form, onAcknowledge, acknowledged, onProbable }: { form: FormState; acknowledged: boolean; onAcknowledge: () => void; onProbable: (probable: boolean) => void }) {
+function DuplicateHint({ form, onAcknowledge, acknowledged, onBlockedChange }: { form: FormState; acknowledged: string | null; onAcknowledge: (key: string) => void; onBlockedChange: (blocked: boolean) => void }) {
   const t = usePartiesT();
   const v = form.values;
   const legal = String(v.legal_name ?? "");
   const firstWord = nameKey(legal).split(" ").find((w) => w.length >= 3) ?? "";
-  const taxValue = taxIdsFromValues(v)[0]?.value ?? "";
+  const taxValue = JSON.stringify([...new Set(taxIdsFromValues(v).map((id) => id.value).filter((q) => q.length >= 6))]);
   const nameQ = useDebounced(firstWord, 250);
-  const taxQ = useDebounced(taxValue.length >= 6 ? taxValue : "", 250);
+  const taxQ = useDebounced(taxValue, 250);
   const byName = useParties({ q: nameQ, include_inactive: true }, { enabled: nameQ.length >= 3, limit: 25 });
-  const byTax = useParties({ q: taxQ, include_inactive: true }, { enabled: !!taxQ, limit: 10 });
+  const byTax = usePartyTaxMatches(JSON.parse(taxQ) as string[]);
   const matches: DuplicateMatch<Party>[] = useMemo(() => {
-    if (!legal.trim() && !taxValue) return [];
+    if (!legal.trim() && !byTax.length) return [];
     const pool = new Map<string, Party>();
-    for (const p of [...byName.items, ...byTax.items]) pool.set(p.id, p);
+    for (const p of [...byName.items, ...byTax.flatMap((query) => query.data?.items ?? [])]) pool.set(p.id, p);
     const domains = orNull(v.email_domains);
     return findDuplicates(
       { legal_name: legal, country: String(v.country ?? ""), tax_ids: taxIdsFromValues(v), email_domains: domains ? domains.split(/[\s,;]+/) : [] },
       [...pool.values()],
     ).filter((m) => m.score >= 60);
-  }, [byName.items, byTax.items, legal, taxValue, v]);
+  }, [byName.items, byTax, legal, v]);
   const probable = (matches[0]?.score ?? 0) >= 80;
-  useEffect(() => onProbable(probable), [probable, onProbable]);
-  if (!matches.length) return null;
+  const nameFailed = !!nameQ && byName.query.isError;
+  const taxFailed = byTax.some((q) => q.isError);
+  const unavailable = nameFailed || taxFailed;
+  const checking = (nameFailed && byName.query.isFetching) || byTax.some((q) => q.isError && q.isFetching) ||
+    firstWord !== nameQ || taxValue !== taxQ ||
+    byName.query.isLoading || byTax.some((q) => q.isLoading);
+  const matchKey = JSON.stringify([
+    nameFailed, taxFailed, legal.trim(), v.country, taxIdsFromValues(v), v.email_domains,
+    matches.filter((m) => m.score >= 80).map((m) => m.party.id).sort(),
+  ]);
+  const blocked = checking || ((unavailable || probable) && acknowledged !== matchKey);
+  useLayoutEffect(() => onBlockedChange(blocked), [blocked, onBlockedChange]);
+  const warning = unavailable && !checking ? (
+      <Callout tone="warn" title={t("create.duplicateUnavailable")}>
+        <div className="flex flex-wrap gap-2">
+          <Button size="sm" variant="secondary" onClick={() => {
+            if (nameFailed) void byName.query.refetch();
+            for (const query of byTax) if (query.isError) void query.refetch();
+          }}>{t("create.duplicateRetry")}</Button>
+          {!probable && acknowledged !== matchKey && (
+            <Button size="sm" variant="ghost" onClick={() => onAcknowledge(matchKey)}>{t("create.addAnyway")}</Button>
+          )}
+        </div>
+      </Callout>
+  ) : null;
+  if (!matches.length) return warning;
   const top = matches[0];
   return (
+    <>{warning}
     <Callout tone={probable ? "warn" : "info"} title={probable ? t("create.duplicateTitle") : t("create.similarTitle")}>
       <ul className="m-0 mt-1 flex list-none flex-col gap-1.5 p-0" aria-label={t("create.duplicateList")}>
         {matches.slice(0, 3).map((m) => (
@@ -169,17 +194,17 @@ function DuplicateHint({ form, onAcknowledge, acknowledged, onProbable }: { form
           </li>
         ))}
       </ul>
-      {probable && !acknowledged && (
+      {probable && !checking && acknowledged !== matchKey && (
         <div className="mt-2.5 flex flex-wrap gap-2">
           <Link href={`/parties/${top.party.id}`} className="inline-flex h-8 items-center rounded-control border border-control bg-panel px-3 text-[13px] font-medium text-ink-2 hover:bg-subtle max-md:h-11">
             {t("create.openExisting", { name: partyName(top.party) })}
           </Link>
-          <Button size="sm" variant="ghost" onClick={onAcknowledge}>
+          <Button size="sm" variant="ghost" onClick={() => onAcknowledge(matchKey)}>
             {t("create.addAnyway")}
           </Button>
         </div>
       )}
-    </Callout>
+    </Callout></>
   );
 }
 
@@ -210,8 +235,8 @@ export function NewPartyDrawer({
   const create = useCreateParty();
   const knownCountry = /^[A-Za-z]{2}$/.test(known?.country?.trim() ?? "") ? known!.country!.trim().toUpperCase() : "";
   const [country, setCountry] = useState(knownCountry);
-  const [ack, setAck] = useState(false);
-  const [probable, setProbable] = useState(false);
+  const [ack, setAck] = useState<string | null>(null);
+  const [duplicateBlocked, setDuplicateBlocked] = useState(false);
   const openAfter = useRef<string | null>(null);
   const fields = usePartyFields(country, { mode: "create", onCountry: setCountry });
   const outcome = useDraftOutcome(partyOutcomeNormaliser);
@@ -241,7 +266,7 @@ export function NewPartyDrawer({
       open={open}
       onClose={() => {
         outcome.discarded();
-        setAck(false);
+        setAck(null);
         setCountry(knownCountry);
         // After "Add party" the record opens; closing must not put the list URL back over it.
         const to = openAfter.current;
@@ -257,7 +282,7 @@ export function NewPartyDrawer({
       initial={initial}
       submitLabel={t("create.submit")}
       anotherLabel={onCreated ? undefined : t("create.another")}
-      blockedReason={() => (probable && !ack ? t("create.duplicateBlocked") : null)}
+      blockedReason={() => (duplicateBlocked ? t("create.duplicateBlocked") : null)}
       check={(values) => partyCheck(t, partyBodyFrom(values, fields), "create")}
       intro={(form) => (
         <>
@@ -272,7 +297,7 @@ export function NewPartyDrawer({
               apply={(picked, draft) => applyPartyDraft(form, picked, setCountry, draft.fields)}
             />
           </div>
-          <DuplicateHint form={form} acknowledged={ack} onAcknowledge={() => setAck(true)} onProbable={setProbable} />
+          <DuplicateHint form={form} acknowledged={ack} onAcknowledge={setAck} onBlockedChange={setDuplicateBlocked} />
         </>
       )}
       outro={(form) => {
@@ -294,7 +319,7 @@ export function NewPartyDrawer({
           const party = await create.mutateAsync(r.value as PartyCreate);
           outcome.saved(r.value);
           await addKnownContact(party);
-          setAck(false);
+          setAck(null);
           if (onCreated) {
             toast(t("create.created", { name: partyName(party) }), { tone: "ok" });
             onCreated(party);

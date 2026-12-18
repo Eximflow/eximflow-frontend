@@ -29,7 +29,7 @@ export interface InboxApi {
   /** `PATCH /inbox/threads/{id}` (update_thread): assign, archive, mark read, with If-Match. */
   updateThread(id: string, body: ThreadUpdate, ifMatch: string): Promise<ThreadSummary>;
   /** `POST /inbox/threads/{id}/link` (link_thread): exactly one shipment, order, or ignore. */
-  linkThread(id: string, body: ThreadLinkBody): Promise<ThreadSummary>;
+  linkThread(id: string, body: ThreadLinkBody, ifMatch?: string): Promise<ThreadSummary>;
   /** `GET /inbox/threads/{id}/analysis` (thread_analysis): the smart-inbox card. 409 ai_feature_disabled when off. */
   analysis(id: string, signal?: AbortSignal): Promise<ThreadAnalysis>;
   /** `POST /inbox/threads/{id}/draft-reply` (draft_reply): AI drafts a reply into Approvals. Nothing is sent. */

@@ -64,14 +64,20 @@ function PlanNewDialog({ open, onClose, onPlanned }: { open: boolean; onClose: (
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" disabled={!id} onClick={() => setNext(true)}>
+          <Button variant="primary" disabled={!id || shipments.isError || shipments.isFetching} onClick={() => setNext(true)}>
             {t("exceptions.continue")}
           </Button>
         </>
       }
     >
       <div className="p-5">
-        <Select label={t("exceptions.shipment")} value={id} onChange={setId} placeholder={t("exceptions.chooseShipment")} options={(shipments.data ?? []).map((s) => ({ value: s.id, label: `${s.ref} · ${s.buyer}` }))} />
+        {shipments.isError ? (
+          <ErrorPanel error={shipments.error} onRetry={() => void shipments.refetch()} compact />
+        ) : shipments.isLoading ? (
+          <CardsSkeleton />
+        ) : (
+          <Select label={t("exceptions.shipment")} value={id} onChange={setId} placeholder={t("exceptions.chooseShipment")} options={(shipments.data ?? []).map((s) => ({ value: s.id, label: `${s.ref} · ${s.buyer}` }))} />
+        )}
       </div>
     </Dialog>
   );

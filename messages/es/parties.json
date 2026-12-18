@@ -657,6 +657,8 @@
     "duplicateList": "Posibles duplicados",
     "openExisting": "Abrir {name}",
     "addAnyway": "Añadir de todos modos",
+    "duplicateUnavailable": "No se pudo completar la búsqueda de duplicados.",
+    "duplicateRetry": "Volver a buscar duplicados",
     "duplicateBlocked": "Revisa primero el posible duplicado",
     "contactNotSaved": "Contraparte añadida. El correo y el teléfono del lead no se guardaron como contacto; añádalos desde la contraparte.",
     "contactPartial": "Contraparte añadida. El correo o el teléfono del lead no tiene un formato válido y no se guardó; añádalo desde la contraparte."

@@ -39,6 +39,7 @@ const AGEING_COLUMNS = [
   col("customer", "text"),
   col("customer_country", "text"),
   col("currency", "text"),
+  col("due_date", "date"),
   col("days_overdue", "integer"),
   col("outstanding", "money", { currency_column: "currency", summable: true, restricted: "amounts" }),
   col("outstanding_base", "money", { currency: "INR", summable: true, restricted: "amounts" }),
@@ -102,6 +103,14 @@ const reportData = (over: Record<string, unknown> = {}) => ({
 });
 
 describe("reports over the report engine (#21)", () => {
+  it("sorts sales by a visible column when amounts are hidden", async () => {
+    stubFetch(() => ({ base_currency: "INR", time_zone: "Asia/Kolkata", items: [
+      definition("sales", { default_sort: "-value_base", columns: [col("dimension", "text"), col("orders", "integer")] }),
+    ] }));
+    const cat = await reportsHttp.catalogue();
+    expect(cat.items[0].default_sort).toBe("dimension");
+  });
+
   it("ac1_catalogue_from_list_reports", async () => {
     const calls = stubFetch(() => ({ base_currency: "INR", time_zone: "Asia/Kolkata", items: [...BACKEND_KEYS.map((k) => definition(k)), definition("margin"), definition("tariff-lookup")] }));
     const cat = await reportsHttp.catalogue();

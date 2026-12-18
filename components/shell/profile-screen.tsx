@@ -9,6 +9,7 @@ import { formatDate, formatMoney, formatNumber, formatTime, formatZoneName, mont
 import { isInProgress, isMachineTranslated, useT as useAppT, type Locale } from "@/lib/i18n";
 import { useTheme, type Density, type ThemePreference } from "@/lib/theme";
 import { useNow } from "@/lib/use-now";
+import { toE164 } from "@/lib/api/parties/logic/contacts";
 import { useMe, usePreferences, useUpdateMe } from "@/lib/api/me";
 import { useNotificationPreferences, useSaveNotificationPreferences, useSignaturePreview, useUploadSignature, type NotificationPreferences } from "@/lib/api/profile";
 import { useToast } from "@/components/ui/toast";
@@ -17,7 +18,7 @@ import { ShellIcon, type ShellIconName } from "./nav-icons";
 import { PageBody, PageHeader } from "./panel";
 import { usePushConfig } from "@/lib/api/push/push";
 import { getPushState, PushStateError, subscribeToPush, syncPushSubscription, unsubscribeFromPush, type PushState } from "./pwa";
-import { useUnsavedWork } from "./system-banners";
+import { takeSavedDraft, useUnsavedWork } from "./system-banners";
 import { Avatar, LanguageOptions } from "./user-menu";
 import { useT } from "./i18n";
 
@@ -57,18 +58,47 @@ function Switch({ checked, onChange, label, disabled }: { checked: boolean; onCh
 const saveBtn = "press inline-flex h-9 items-center gap-2 rounded-[9px] bg-ink px-4 text-[13px] font-medium text-on-ink hover:bg-navy disabled:opacity-40 touch:h-11";
 const ghostBtn = "press inline-flex h-9 items-center gap-2 rounded-[9px] border border-control bg-panel px-3.5 text-[13px] font-medium text-ink-2 hover:bg-subtle disabled:opacity-40 touch:h-11";
 
+type PersonalDraft = { full_name: string; phone: string };
+// Survive a route remount in this tab. Only session expiry copies work to sessionStorage.
+const personalDrafts = new Map<string, PersonalDraft>();
+
 function PersonalSection() {
+  const { data } = useMe();
+  const id = data?.tenant?.id && data.user_id ? `profile-personal:${data.tenant.id}:${data.user_id}` : "";
+  return <PersonalEditor key={id} draftId={id} />;
+}
+
+function PersonalEditor({ draftId }: { draftId: string }) {
   const t = useT("shell");
   const toast = useToast();
   const q = useMe();
   const save = useUpdateMe();
-  const [form, setForm] = useState<{ full_name: string; phone: string } | null>(null);
+  const [form, setForm] = useState<PersonalDraft | null>(() => personalDrafts.get(draftId) ?? null);
+  useEffect(() => {
+    if (!draftId) return;
+    const saved = takeSavedDraft<PersonalDraft>(draftId);
+    if (saved && typeof saved.full_name === "string" && typeof saved.phone === "string") {
+      queueMicrotask(() => setForm((current) => current ?? saved));
+    }
+  }, [draftId]);
   const p = q.data;
   const value = form ?? { full_name: p?.full_name ?? "", phone: p?.phone ?? "" };
   const dirty = !!p && !!form && (form.full_name !== p.full_name || form.phone !== (p.phone ?? ""));
   const nameError = form && !form.full_name.trim() ? t("access.signUp.nameRequired") : null;
-  const phoneError = form?.phone && !/^\+?[0-9 ()-]{6,20}$/.test(form.phone.trim()) ? t("profile.phoneInvalid") : null;
-  useUnsavedWork("profile-personal", dirty ? form : null);
+  const ui = useAppT("ui");
+  const phone = toE164(value.phone);
+  const phoneError = form?.phone.trim() && !phone ? ui("phone.invalid") : null;
+  useUnsavedWork(draftId, draftId && dirty ? form : null);
+  useEffect(() => {
+    if (!draftId) return;
+    if (dirty && form) personalDrafts.set(draftId, form);
+    else personalDrafts.delete(draftId);
+  }, [draftId, dirty, form]);
+  function clearPersonal() {
+    personalDrafts.delete(draftId);
+    if (draftId) takeSavedDraft(draftId);
+    setForm(null);
+  }
 
   if (q.isPending)
     return (
@@ -87,8 +117,8 @@ function PersonalSection() {
         e.preventDefault();
         if (!dirty || nameError || phoneError || !form) return;
         save.mutate(
-          { body: { full_name: form.full_name.trim(), phone: form.phone.trim() || null } },
-          { onSuccess: () => (setForm(null), toast(t("profile.saved"))), onError: (err) => toast(errorMessage(err), { tone: "block" }) },
+          { body: { full_name: form.full_name.trim(), phone } },
+          { onSuccess: () => (clearPersonal(), toast(t("profile.saved"))), onError: (err) => toast(errorMessage(err), { tone: "block" }) },
         );
       }}
       className="flex max-w-[520px] flex-col gap-4"
@@ -108,7 +138,7 @@ function PersonalSection() {
           {save.isPending ? t("profile.saving") : t("profile.save")}
         </button>
         {dirty && (
-          <button type="button" className={ghostBtn} onClick={() => setForm(null)}>
+          <button type="button" className={ghostBtn} onClick={clearPersonal}>
             {t("profile.discard")}
           </button>
         )}
@@ -129,7 +159,7 @@ function SignatureSection() {
   const pick = (f: File | undefined) => {
     if (!f) return;
     if (!["image/png", "image/jpeg"].includes(f.type)) return setError(t("profile.signatureType"));
-    if (f.size > 1024 * 1024) return setError(t("profile.signatureSize"));
+    if (f.size > 256 * 1024) return setError(t("profile.signatureSize"));
     setError(null);
     upload.mutate(f, { onSuccess: () => toast(t("profile.signatureSaved")), onError: (e) => setError(errorMessage(e)) });
   };
@@ -180,7 +210,7 @@ function RegionSection() {
   const t = useT("shell");
   const tSettings = useAppT("settings");
   const toast = useToast();
-  const { prefs, setLocale, setTimeZone, setWeekStart } = usePreferences();
+  const { prefs, setLocale, setTimeZone, setWeekStart, saving } = usePreferences();
   const locale = prefs.locale;
   // Node and browser ICU can disagree about both zone names and the device zone.
   const mounted = useSyncExternalStore(subscribeDevice, () => true, () => false);
@@ -196,17 +226,19 @@ function RegionSection() {
   }, [mounted]);
   const zone = prefs.timeZone || device;
   const changeZone = (z: string) => {
-    setTimeZone(z);
-    toast(t("profile.zoneSaved", { zone: formatZoneName(z) }));
+    setTimeZone(z, {
+      onSuccess: () => toast(t("profile.zoneSaved", { zone: formatZoneName(z) })),
+      onError: (err) => toast(errorMessage(err), { tone: "block" }),
+    });
   };
   return (
     <div className="flex max-w-[520px] flex-col gap-5">
       <label className="flex flex-col gap-1.5">
         <span className="text-[13px] font-medium text-ink-2">{t("userMenu.language")}</span>
         <select
-          disabled={!mounted}
+          disabled={!mounted || saving}
           value={locale}
-          onChange={(e) => setLocale(e.target.value as Locale)}
+          onChange={(e) => setLocale(e.target.value as Locale, (err) => toast(errorMessage(err), { tone: "block" }))}
           className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11"
         >
           <LanguageOptions current={locale} />
@@ -219,7 +251,7 @@ function RegionSection() {
         <label htmlFor="tz" className="text-[13px] font-medium text-ink-2">
           {t("userMenu.timeZone")}
         </label>
-        <select disabled={!mounted} id="tz" value={zone} onChange={(e) => changeZone(e.target.value)} className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11">
+        <select disabled={!mounted || saving} id="tz" value={zone} onChange={(e) => changeZone(e.target.value)} className="h-10 rounded-control border border-control bg-panel px-3 text-[14px] text-ink outline-none focus:border-action touch:h-11">
           {(zones.includes(zone) ? zones : [zone, ...zones]).map((z) => (
             <option key={z} value={z}>
               {z.replace(/_/g, " ")}
@@ -237,7 +269,7 @@ function RegionSection() {
           )}
         </span>
       </div>
-      <WeekStartField disabled={!mounted} value={prefs.weekStart} workspaceDay={prefs.workspaceFirstDayOfWeek} onChange={setWeekStart} />
+      <WeekStartField disabled={!mounted || saving} value={prefs.weekStart} workspaceDay={prefs.workspaceFirstDayOfWeek} onChange={setWeekStart} />
       <FormatsSample locale={prefs.formatLocale} fiscalMonth={prefs.fiscalYearStartMonth} currency={prefs.baseCurrency} />
     </div>
   );
@@ -350,15 +382,43 @@ function AppearanceSection() {
   );
 }
 
+const notificationDrafts = new Map<string, NotificationPreferences>();
+
 export function NotificationsSection() {
+  const { data } = useMe();
+  const id = data?.tenant?.id && data.user_id ? `profile-notifications:${data.tenant.id}:${data.user_id}` : "";
+  return <NotificationEditor key={id} draftId={id} />;
+}
+
+function NotificationEditor({ draftId }: { draftId: string }) {
   const t = useT("shell");
   const toast = useToast();
   const q = useNotificationPreferences();
   const save = useSaveNotificationPreferences();
-  const [draft, setDraft] = useState<NotificationPreferences | null>(null);
+  const [draft, setDraft] = useState<NotificationPreferences | null>(() => notificationDrafts.get(draftId) ?? null);
+  useEffect(() => {
+    if (!draftId) return;
+    // Retain the original version so a concurrent save still triggers If-Match.
+    const saved = takeSavedDraft<NotificationPreferences>(draftId);
+    if (saved && Number.isInteger(saved.version) && Array.isArray(saved.kinds)
+      && saved.kinds.every((k) => k && typeof k.kind === "string" && typeof k.in_app === "boolean" && typeof k.email === "boolean")
+      && typeof saved.daily_digest === "boolean" && Number.isInteger(saved.digest_hour)) {
+      queueMicrotask(() => setDraft((current) => current ?? saved));
+    }
+  }, [draftId]);
+  useEffect(() => {
+    if (!draftId) return;
+    if (draft) notificationDrafts.set(draftId, draft);
+    else notificationDrafts.delete(draftId);
+  }, [draftId, draft]);
+  function clearNotificationDraft() {
+    notificationDrafts.delete(draftId);
+    if (draftId) takeSavedDraft(draftId);
+    setDraft(null);
+  }
   const prefs = draft ?? q.data;
   const dirty = !!draft;
-  useUnsavedWork("profile-notifications", draft);
+  useUnsavedWork(draftId, draftId ? draft : null);
   if (q.isPending || !prefs) return <div className="h-64 animate-pulse rounded-card bg-subtle" aria-busy="true" />;
   const set = (kind: string, channel: "in_app" | "email" | "push", v: boolean) =>
     setDraft({ ...prefs, kinds: prefs.kinds.map((k) => (k.kind === kind ? { ...k, [channel]: v } : k)) });
@@ -431,12 +491,12 @@ export function NotificationsSection() {
           type="button"
           className={saveBtn}
           disabled={!dirty || save.isPending}
-          onClick={() => draft && save.mutate(draft, { onSuccess: () => (setDraft(null), toast(t("profile.notifySaved"))), onError: (e) => toast(errorMessage(e), { tone: "block" }) })}
+          onClick={() => draft && save.mutate(draft, { onSuccess: () => (clearNotificationDraft(), toast(t("profile.notifySaved"))), onError: (e) => toast(errorMessage(e), { tone: "block" }) })}
         >
           {save.isPending ? t("profile.saving") : t("profile.saveNotifications")}
         </button>
         {dirty && (
-          <button type="button" className={ghostBtn} onClick={() => setDraft(null)}>
+          <button type="button" className={ghostBtn} onClick={clearNotificationDraft}>
             {t("profile.discard")}
           </button>
         )}

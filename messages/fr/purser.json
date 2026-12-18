@@ -271,7 +271,8 @@
     "uploadHint": "Purser le transcrit et vous restitue ce qu’il a compris. Vous décidez de ce que vous gardez.",
     "uploaded": "Note vocale enregistrée",
     "uploadedTranscribed": "Note vocale enregistrée et transcrite",
-    "untrustedShort": "Passe par la boîte de réception"
+    "untrustedShort": "Passe par la boîte de réception",
+    "playFailed": "Lecture impossible. Appuyez sur Lecture pour réessayer."
   },
   "regwatch": {
     "title": "Veille réglementaire",
@@ -658,7 +659,10 @@
       "customer": "À l’acheteur",
       "booked_carrier": "Au transporteur",
       "quote_provider": "Au transitaire ayant fait l’offre"
-    }
+    },
+    "noContact": "Un message a été ignoré car le contact manque.",
+    "noParty": "Un message a été ignoré car le destinataire manque.",
+    "noDraft": "Impossible de rédiger le message."
   },
   "skills": {
     "title": "Compétences",

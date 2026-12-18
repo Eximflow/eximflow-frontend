@@ -1294,5 +1294,26 @@
     "noShipDate": "No ship date",
     "rows": "Component rows",
     "markReviewed": "Mark reviewed"
+  },
+  "lcSheet": {
+    "loading": "Loading LC terms…",
+    "retry": "Retry loading LC terms",
+    "title": "LC terms sheet",
+    "revision": "Revision",
+    "open": "Open",
+    "days": "Presentation days",
+    "save": "Save changes",
+    "ask": "Record that this revision was already sent to the buyer? This only updates the status.",
+    "cancel": "Cancel",
+    "confirm": "Confirm sent status",
+    "sent": "Mark as sent",
+    "older": "Open revision",
+    "port": "Port of discharge",
+    "create": "Create revision",
+    "generate": "Generate terms sheet",
+    "conflict": "A teammate created a newer revision. Your port was not saved.",
+    "load": "Load current revision",
+    "stale": "Someone changed this sheet. Your entry of {days} days has not been saved.",
+    "saved": "Use saved terms"
   }
 }
