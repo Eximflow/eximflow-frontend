@@ -22,13 +22,13 @@ async function cookies(page: Page, values: Record<string, string>) {
 const conversations = (page: Page) => page.getByRole("list", { name: "Conversations" });
 
 test.describe("inbox actions", () => {
-  test("the channel switch shows only WhatsApp conversations and keeps it in the URL", async ({ page }) => {
+  test("the inbox offers email and hides WhatsApp during the hold", async ({ page }) => {
     await page.goto("/inbox");
     await expect(conversations(page).getByRole("button", { name: /PO 4500-2231/ })).toBeVisible();
-    await page.getByRole("tab", { name: "WhatsApp", exact: true }).click();
-    await expect(page).toHaveURL(/channel=whatsapp/);
-    await expect(conversations(page).getByRole("button", { name: /PO 4500-2231/ })).toHaveCount(0);
-    await expect(conversations(page).getByRole("button", { name: /\+971559876543/ })).toBeVisible();
+    await expect(page.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveCount(0);
+    await page.getByRole("tab", { name: "Email", exact: true }).click();
+    await expect(page).toHaveURL(/channel=email/);
+    await expect(conversations(page).getByRole("button", { name: /PO 4500-2231/ })).toBeVisible();
   });
 
   test("the full message loads on demand and the attachment files on the linked record", async ({ page }) => {

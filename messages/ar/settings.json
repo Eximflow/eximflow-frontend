@@ -93,7 +93,7 @@
     },
     "message-templates": {
       "label": "قوالب الرسائل",
-      "description": "صياغة البريد الإلكتروني وWhatsApp مع حقول الدمج"
+      "description": "صياغة البريد الإلكتروني مع حقول الدمج"
     },
     "lists": {
       "label": "شروط الدفع والقوائم",
@@ -113,7 +113,7 @@
     },
     "integrations": {
       "label": "التكاملات",
-      "description": "البريد الإلكتروني وWhatsApp وTally والمزيد"
+      "description": "البريد الإلكتروني وTally والمزيد"
     },
     "api-keys": {
       "label": "مفاتيح API",
@@ -581,7 +581,7 @@
     "automations_manage": "ضبط الأتمتة",
     "finance_read": "رؤية الفواتير والمدفوعات والتكاليف",
     "finance_write": "تسجيل المدفوعات وتغيير الإعدادات المالية",
-    "integrations_manage": "ربط البريد الإلكتروني وWhatsApp والخدمات الأخرى",
+    "integrations_manage": "ربط البريد الإلكتروني والخدمات الأخرى",
     "settings_manage": "تغيير إعدادات الشركة",
     "workspace_data": "تصدير مساحة العمل أو حذفها",
     "bank_reveal": "رؤية أرقام الحسابات البنكية كاملة",

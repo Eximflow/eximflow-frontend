@@ -92,14 +92,12 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(rows(page)).toHaveCount(11);
   });
 
-  test("a party without a WhatsApp contact is told so inline, and an item without a suggested party starts with no recipient", async ({ page }) => {
+  test("WhatsApp is hidden and an item without a suggested party starts with no recipient", async ({ page }) => {
     await page.goto("/money-at-risk");
     await expect(rows(page)).toHaveCount(11);
     await row(page, "incentive_unclaimed").getByRole("button", { name: "Draft next step", exact: true }).click();
     const dialog = page.getByRole("dialog");
-    await dialog.getByRole("tab", { name: "WhatsApp", exact: true }).click();
-    await dialog.getByRole("button", { name: "Draft for approval", exact: true }).click();
-    await expect(dialog.getByText("This party has no WhatsApp contact", { exact: true })).toBeVisible();
+    await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveCount(0);
     await expect(dialog).toBeVisible();
     await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
     await expect(dialog).toBeHidden();
@@ -107,16 +105,14 @@ test.describe("money at risk: AI order and draft next step", () => {
     await expect(page.getByRole("dialog").getByRole("button", { name: "Draft for approval", exact: true })).toBeDisabled();
   });
 
-  test("contacts follow the channel: the party's preferred channel starts, a contact is picked, switching channel clears it", async ({ page }) => {
+  test("a WhatsApp preference falls back to email and allows an email contact", async ({ page }) => {
     await page.goto("/money-at-risk");
     await expect(rows(page)).toHaveCount(11);
     // Noor Al Khaleej prefers WhatsApp.
     await row(page, "forward_cover_unused").getByRole("button", { name: "Draft next step", exact: true }).click();
     let dialog = page.getByRole("dialog");
-    await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveAttribute("aria-selected", "true");
-    await dialog.getByRole("combobox", { name: /Contact/ }).click();
-    await expect(page.getByRole("option", { name: /Omar Haddad/ })).toBeVisible();
-    await page.keyboard.press("Escape");
+    await expect(dialog.getByRole("tab", { name: "Email", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveCount(0);
     await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
     // Rheinfeld has two email contacts and no WhatsApp one.
     await row(page, "lc_presentation_closing").getByRole("button", { name: "Draft next step", exact: true }).click();
@@ -124,11 +120,7 @@ test.describe("money at risk: AI order and draft next step", () => {
     await dialog.getByRole("combobox", { name: /Contact/ }).click();
     await page.getByRole("option", { name: /Jonas Brandt/ }).click();
     await expect(dialog.getByRole("combobox", { name: /Contact/ })).toContainText("Jonas Brandt");
-    await dialog.getByRole("tab", { name: "WhatsApp", exact: true }).click();
-    await expect(dialog.getByRole("combobox", { name: /Contact/ })).toContainText("First contact with this channel");
-    await dialog.getByRole("tab", { name: "Email", exact: true }).click();
-    await dialog.getByRole("combobox", { name: /Contact/ }).click();
-    await page.getByRole("option", { name: /Jonas Brandt/ }).click();
+    await expect(dialog.getByRole("tab", { name: "WhatsApp", exact: true })).toHaveCount(0);
     await dialog.getByRole("button", { name: "Draft for approval", exact: true }).click();
     await expect(dialog).toBeHidden();
     await expect(row(page, "lc_presentation_closing").locator("[data-draft-made]")).toBeVisible();

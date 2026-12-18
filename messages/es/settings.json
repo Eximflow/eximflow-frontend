@@ -93,7 +93,7 @@
     },
     "message-templates": {
       "label": "Plantillas de mensajes",
-      "description": "Textos de correo y WhatsApp con campos combinados"
+      "description": "Textos de correo con campos combinados"
     },
     "lists": {
       "label": "Condiciones de pago y listas",
@@ -113,7 +113,7 @@
     },
     "integrations": {
       "label": "Integraciones",
-      "description": "Correo, WhatsApp, Tally y más"
+      "description": "Correo, Tally y más"
     },
     "api-keys": {
       "label": "Claves de API",
@@ -581,7 +581,7 @@
     "automations_manage": "Configurar automatizaciones",
     "finance_read": "Ver facturas, pagos y costos",
     "finance_write": "Registrar pagos y cambiar la configuración de dinero",
-    "integrations_manage": "Conectar correo, WhatsApp y otros servicios",
+    "integrations_manage": "Conectar correo y otros servicios",
     "settings_manage": "Cambiar la configuración de la empresa",
     "workspace_data": "Exportar o eliminar el espacio de trabajo",
     "bank_reveal": "Ver los números de cuenta completos",

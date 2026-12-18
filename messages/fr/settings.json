@@ -93,7 +93,7 @@
     },
     "message-templates": {
       "label": "Modèles de messages",
-      "description": "Formulations e-mail et WhatsApp avec champs de fusion"
+      "description": "Formulations e-mail avec champs de fusion"
     },
     "lists": {
       "label": "Conditions de paiement et listes",
@@ -113,7 +113,7 @@
     },
     "integrations": {
       "label": "Intégrations",
-      "description": "E-mail, WhatsApp, Tally et plus"
+      "description": "E-mail, Tally et plus"
     },
     "api-keys": {
       "label": "Clés d’API",
@@ -581,7 +581,7 @@
     "automations_manage": "Configurer les automatisations",
     "finance_read": "Voir les factures, paiements et coûts",
     "finance_write": "Enregistrer les paiements et modifier les paramètres financiers",
-    "integrations_manage": "Connecter l’e-mail, WhatsApp et d’autres services",
+    "integrations_manage": "Connecter l’e-mail et d’autres services",
     "settings_manage": "Modifier les paramètres de la société",
     "workspace_data": "Exporter ou supprimer l’espace de travail",
     "bank_reveal": "Voir les numéros de compte complets",

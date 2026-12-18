@@ -10,7 +10,7 @@ import { FocusBar } from "@/components/shell/focus-shell";
 import { useAiFeature } from "@/lib/api/me";
 import { downloadDraftPdf, downloadGeneratedPdf } from "@/lib/api/sales/documents";
 import { getApiMode } from "@/lib/api/core/config";
-import { useContacts } from "@/lib/api/reference";
+import { useContacts } from "@/lib/api/reference/contacts";
 import { ApiError } from "@/lib/api/core/errors";
 import { callOp } from "@/lib/api/core/ops";
 import { useQuery, useQueryClient } from "@tanstack/react-query";

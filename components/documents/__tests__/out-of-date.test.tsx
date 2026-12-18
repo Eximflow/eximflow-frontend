@@ -246,7 +246,7 @@ describe("DOC-01 badge and filter (#229)", () => {
     expect(document.body.textContent).not.toMatch(/up to date/i);
     // the chip writes ?stale=1
     fireEvent.click(screen.getByRole("button", { name: "Out of date", pressed: false }));
-    expect(nav.replace).toHaveBeenCalledWith(expect.stringContaining("stale=1"), expect.anything());
+    expect(new URLSearchParams(window.location.search).get("stale")).toBe("1");
   });
 
   it("ac1_badge_and_filter: ?stale=1 shows only flagged rows", async () => {
@@ -264,7 +264,7 @@ describe("DOC-01 badge and filter (#229)", () => {
     renderList();
     expect(await screen.findByText("No out-of-date documents")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show all documents" }));
-    expect(nav.replace).toHaveBeenCalledWith(expect.not.stringContaining("stale"), expect.anything());
+    expect(new URLSearchParams(window.location.search).has("stale")).toBe(false);
   });
 });
 

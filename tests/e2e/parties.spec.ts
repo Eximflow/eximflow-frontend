@@ -117,6 +117,7 @@ test.describe("PTY-02 add party", () => {
     await drawer.getByRole("button", { name: "Add anyway" }).click();
     await drawer.getByLabel("Legal name").fill("Harbour Lights Trading GmbH");
     await vat.fill("");
+    await expect(drawer.getByRole("button", { name: "Add party" })).toBeEnabled();
     await drawer.getByLabel("Legal name").focus();
     await page.keyboard.press(process.platform === "darwin" ? "Meta+Enter" : "Control+Enter");
     await expect(page).toHaveURL(/\/parties\/[0-9a-f-]{36}/, { timeout: 15_000 });

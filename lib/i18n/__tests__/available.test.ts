@@ -1,7 +1,8 @@
+import { setCurrentDemo } from "@/lib/auth/demo";
 import { join } from "node:path";
 import { createElement, type ComponentProps, type FunctionComponent, type ReactNode } from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: vi.fn(), replace: vi.fn() }), usePathname: () => "/settings/profile", useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/components/shell/session", () => ({
@@ -131,7 +132,9 @@ function shownName(select: HTMLElement) {
 }
 
 describe("AC3 a locale the picker doesn't offer still shows as the current one", () => {
+  afterEach(() => setCurrentDemo(null));
   beforeEach(() => {
+    setCurrentDemo("demo_owner");
     document.cookie = "ef_locale=; path=/; max-age=0";
   });
 
@@ -157,7 +160,7 @@ describe("AC3 a locale the picker doesn't offer still shows as the current one",
     expect(screen.getByText(JA_IN_PROGRESS)).toBeInTheDocument();
 
     fireEvent.change(picker, { target: { value: "en" } });
-    expect(localeCookie()).toBe("en");
+    await waitFor(() => expect(localeCookie()).toBe("en"));
   });
 
   it("shows a pseudo-locale set by cookie as itself, without the in-progress note", () => {

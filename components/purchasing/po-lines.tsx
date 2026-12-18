@@ -12,7 +12,7 @@ import { useUpdatePurchaseOrder } from "@/lib/api/purchasing/hooks";
 import { productsApi, type ProductRead } from "@/lib/api/products";
 import { useProducts } from "@/lib/api/products/hooks";
 import { useQueryClient, type QueryClient } from "@tanstack/react-query";
-import { useMe } from "@/lib/api/me";
+import { useMe } from "@/lib/api/me/use-me";
 import { useUnsavedWork, takeSavedDraft } from "@/components/shell/system-banners";
 import { useApiErrorText, useIssueText, useLooseT } from "@/components/products/shared";
 

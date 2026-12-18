@@ -12,7 +12,7 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { ApiError } from "@/lib/api/core/errors";
 import { useParties, useParty, type PartyDetail } from "@/lib/api/parties";
 import { directoryName } from "@/lib/api/sales/directory";
-import { useMe } from "@/lib/api/me";
+import { useMe } from "@/lib/api/me/use-me";
 import { todayIn } from "@/lib/api/payments/dates";
 import { useAgentAgreements, useArchiveAgreement, useCreateAgreement, useUpdateAgreement } from "@/lib/api/commissions/hooks";
 import { termValue, validateAgreement, withFieldError } from "@/lib/api/commissions/logic";

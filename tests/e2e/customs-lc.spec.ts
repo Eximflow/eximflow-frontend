@@ -369,8 +369,8 @@ test.describe("remaining dialogs (CUS-02, LC-04, LC-06, BNK-04)", () => {
     await expect(dlg).toBeVisible();
     await expect(dlg.getByText("Not allowed").first()).toBeVisible();
     await expect(dlg.getByText("not_allowed")).toHaveCount(0);
-    const composer = dlg.getByRole("link", { name: "Open in composer" });
-    await expect(composer).toHaveAttribute("href", /compose=1.*subject_type=letter_of_credit/);
+    await dlg.getByRole("button", { name: "Open in composer" }).click();
+    await expect(page.getByRole("dialog", { name: "New message" })).toBeVisible();
   });
 
   test("link a shipment to an LC; it appears under Utilisation (LC-06)", async ({ page }) => {
