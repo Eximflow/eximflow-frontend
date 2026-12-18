@@ -93,6 +93,13 @@ describe("fulfilment and shipments", () => {
 });
 
 describe("cancel, amend and PO split", () => {
+  it("does not offer a short-close for a converted remainder below order precision", () => {
+    const line = { ...so(8).lines[0], quantity: "1000", cancelled_qty: "995.4640" };
+    const fl = { ...f8.lines[0], allocated: "4.5359", unallocated: "0.0000" };
+    expect(validateCancel(line, fl, "short_close", "", "Cut").body).toBeNull();
+    expect(validateCancel(line, fl, "cancel", "0.0001", "Cut").body).toBeNull();
+  });
+
   it("validates cancel and short-close against the open balance", () => {
     const line = so(8).lines[0];
     const fl = f8.lines[0];

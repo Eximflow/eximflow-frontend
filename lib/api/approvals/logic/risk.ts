@@ -66,8 +66,9 @@ export type LimitRefusal = "over_limit" | "limit_currency" | "owner_required";
  * checked. A member's own limit wins over the role limit; without either only the owner may approve; payments at
  * or above the workspace's payment threshold need the owner; no FX guesses (currency must match).
  */
-export function limitRefusal(a: Pick<Approval, "action_type" | "money">, actor: { role: string; limit?: { amount: string; currency: string } | null }, limits: ApprovalLimits | null): LimitRefusal | null {
+export function limitRefusal(a: Pick<Approval, "action_type" | "money"> & { within_reviewer_limit?: boolean | null }, actor: { role: string; limit?: { amount: string; currency: string } | null }, limits: ApprovalLimits | null): LimitRefusal | null {
   if (!ACTION_SPECS[a.action_type].affectsMoney) return null;
+  if (a.within_reviewer_limit != null) return a.within_reviewer_limit ? null : "over_limit";
   const t = limits?.payment_threshold;
   if (a.action_type === "move_money" && t && a.money && a.money.currency === t.currency && compareDecimal(a.money.amount, t.amount) >= 0 && actor.role !== "owner") return "owner_required";
   let limit = actor.limit ?? null;

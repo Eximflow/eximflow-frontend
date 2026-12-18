@@ -64,7 +64,9 @@ describe("voice note logic", () => {
     expect(uploadProblem({ type: "video/mp4", size: 100 }, "12")).toBe("type");
     expect(uploadProblem({ type: "audio/ogg", size: 0 }, "12")).toBe("empty");
     expect(uploadProblem({ type: "audio/ogg", size: 26 * 1024 * 1024 }, "12")).toBe("tooLarge");
-    expect(uploadProblem({ type: "audio/ogg", size: 100 }, "600.1")).toBe("tooLong");
+    expect(uploadProblem({ type: "audio/ogg", size: 100 }, "600.1")).toBeNull();
+    expect(uploadProblem({ type: "audio/ogg", size: 100 }, "1200")).toBeNull();
+    expect(uploadProblem({ type: "audio/ogg", size: 100 }, "1200.1")).toBe("tooLong");
     expect(uploadProblem({ type: "audio/ogg", size: 100 }, "0")).toBe("duration");
   });
 
@@ -122,7 +124,8 @@ describe("voice notes mock", () => {
 
   it("refuses bad uploads", async () => {
     expect((await failure(voiceNotesApi.upload({ file: audio(10, "image/png"), file_name: "x.png", duration_seconds: "3" }))).fieldErrors).toHaveProperty("file");
-    expect((await failure(voiceNotesApi.upload({ file: audio(), file_name: "x.ogg", duration_seconds: "900" }))).fieldErrors).toHaveProperty("duration_seconds");
+    await expect(voiceNotesApi.upload({ file: audio(), file_name: "x.ogg", duration_seconds: "900" })).resolves.toHaveProperty("id");
+    expect((await failure(voiceNotesApi.upload({ file: audio(), file_name: "x.ogg", duration_seconds: "1201" }))).fieldErrors).toHaveProperty("duration_seconds");
     expect((await failure(voiceNotesApi.upload({ file: audio(26 * 1024 * 1024), file_name: "x.ogg", duration_seconds: "3" }))).kind).toBe("too_large");
     setCurrentDemo("demo_viewer");
     expect((await failure(voiceNotesApi.upload({ file: audio(), file_name: "x.ogg", duration_seconds: "3" }))).kind).toBe("forbidden");

@@ -225,7 +225,7 @@ test.describe("AC3 · a received BL draft", () => {
     await expect(dialog).toBeVisible({ timeout: 60_000 });
     await dialog.locator('input[type="file"]').setInputFiles({ name: "BL-draft-EXP-0406.pdf", mimeType: "application/pdf", buffer: fixture });
     await expect(dialog.getByText("Guessed from the file name. Change it if it's wrong.")).toBeVisible();
-    await dialog.getByLabel("Document number").fill("BL-DRAFT-E2E-0406");
+    await dialog.getByLabel("Document number").fill(`BL-E2E-${Date.now()}`);
     await dialog.getByRole("button", { name: "Upload document" }).click();
     await expectToast(page, /^Uploaded Bill of Lading — draft/);
     await expect(dialog).toBeHidden();

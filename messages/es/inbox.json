@@ -318,6 +318,7 @@
     "windowOpen": "Ventana de WhatsApp abierta hasta las {time}",
     "windowClosedHint": "Ventana de WhatsApp cerrada: solo una plantilla aprobada puede iniciar la conversación.",
     "undoNote": "Puedes deshacer durante 30 segundos después de enviar.",
+    "anotherMessage": "Hay un mensaje pendiente para este destinatario. Quiero enviar otro.",
     "sendEmail": "Enviar correo",
     "sendWhatsapp": "Enviar WhatsApp",
     "scheduleSubmit": "Programar mensaje",
@@ -364,7 +365,8 @@
       "too_many_attachments": "Demasiados adjuntos.",
       "send_at_far": "Demasiado lejos en el tiempo.",
       "template_channel": "La plantilla es para otro canal."
-    }
+    },
+    "waHold": "WhatsApp no está disponible en este momento."
   },
   "log": {
     "title": "Registrar una llamada o reunión",

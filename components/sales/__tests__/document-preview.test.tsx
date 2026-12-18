@@ -27,6 +27,7 @@ it("never renders a draft while resolving a stored quotation, even across revisi
     fireEvent.click(button());
     expect(useSalesDocumentHtml).toHaveBeenLastCalledWith(null, "en");
     view.rerender(preview(false, id));
+    expect(screen.queryByRole("combobox", { name: "preview.language" })).toBeNull();
     expect(useSalesDocumentHtml).toHaveBeenLastCalledWith({ generatedDocumentId: id }, "en");
     fireEvent.click(button());
     await waitFor(() => expect(button()).toBeEnabled());
@@ -34,6 +35,7 @@ it("never renders a draft while resolving a stored quotation, even across revisi
   expect(vi.mocked(downloadGeneratedPdf).mock.calls.map(([id]) => id)).toEqual(["v1", "v1", "v2"]);
   expect(downloadDraftPdf).not.toHaveBeenCalled();
   view.rerender(preview(false, null));
+  expect(screen.getByRole("combobox", { name: "preview.language" })).toBeEnabled();
   fireEvent.click(button());
   await waitFor(() => expect(downloadDraftPdf).toHaveBeenCalledOnce());
 });

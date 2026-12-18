@@ -9,6 +9,7 @@ import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { cn } from "@/lib/cn";
 import { useErrorText } from "@/lib/i18n/errors";
 import { Button, Checkbox, DateInput, Dialog, DialogBody, FileDrop, IncotermPicker, NumberInput, Segmented, TextInput, Textarea, useToast } from "@/components/ui";
+import { getApiMode } from "@/lib/api/core/config";
 import { uploadForm, useUploadFile } from "@/lib/api/files";
 import type { SalesOrder, Fulfilment } from "@/lib/api/sales";
 import { attachPoBody, openToCancel, poSplitPreview, useCancelSalesOrderLine, useCreatePurchaseOrders, useUpdateSalesOrder, validateCancel } from "@/lib/api/sales-orders";
@@ -57,8 +58,17 @@ export function AttachPoDialog({ open, onClose, so }: { open: boolean; onClose: 
     setBusy(true);
     setError(null);
     try {
-      if (file) await upload.mutateAsync({ form: uploadForm({ type: "sales_order", id: so.id }, file, t("order.buyerPoFile")) } as never);
-      await update.mutateAsync({ body, version: so.version });
+      const buyerPo = file ? uploadForm({ type: "sales_order", id: so.id }, file, t("order.buyerPoFile")) : undefined;
+      if (buyerPo && getApiMode() === "http") {
+        buyerPo.delete("subject_id");
+        buyerPo.delete("subject_type");
+        buyerPo.set("customer_po_number", number.trim());
+        if (date) buyerPo.set("customer_po_date", date);
+        await update.mutateAsync({ body, version: so.version, buyerPo });
+      } else {
+        if (buyerPo) await upload.mutateAsync({ form: buyerPo } as never);
+        await update.mutateAsync({ body, version: so.version });
+      }
       outcome.saved({ customer_po_number: body.customer_po_number, customer_po_date: body.customer_po_date });
       toast(t("order.poAttached", { po: number.trim() }), { tone: "ok" });
       onClose();
@@ -126,7 +136,7 @@ export function CancelLinesDialog({ open, onClose, so, fulfilment, lineId }: { o
   const toast = useToast();
   const errorText = useErrorText();
   const cancel = useCancelSalesOrderLine(so.id);
-  const [line, setLine] = useState(lineId ?? so.lines[0]?.id ?? "");
+  const [line, setLine] = useState(lineId ?? fulfilment?.lines.find((x) => Number(x.unallocated) > 0)?.line_id ?? so.lines[0]?.id ?? "");
   const [mode, setMode] = useState<"cancel" | "short_close">("cancel");
   const [qty, setQty] = useState("");
   const [reason, setReason] = useState("");
@@ -195,7 +205,7 @@ export function CancelLinesDialog({ open, onClose, so, fulfilment, lineId }: { o
             { key: "short_close", label: t("order.shortCloseAll", { qty: open_ }) },
           ]}
         />
-        {mode === "cancel" && <NumberInput label={t("fields.quantity")} value={qty} onChange={setQty} scale={3} min="0" max={open_} suffix={l?.unit} error={errors.qty} hint={t("order.openToCancel", { qty: open_, unit: l?.unit ?? "" })} />}
+        {mode === "cancel" && <NumberInput label={t("fields.quantity")} value={qty} onChange={setQty} scale={4} min="0" max={open_} suffix={l?.unit} error={errors.qty} hint={t("order.openToCancel", { qty: open_, unit: l?.unit ?? "" })} />}
         <Textarea label={t("fields.reason")} required value={reason} onChange={setReason} rows={2} maxLength={500} error={errors.reason} />
         {(errors._ || error) && (
           <p role="alert" className="m-0 text-[13px] text-block-ink">
@@ -217,8 +227,10 @@ export function PurchaseOrdersDialog({ open, onClose, so }: { open: boolean; onC
   const toast = useToast();
   const errorText = useErrorText();
   const create = useCreatePurchaseOrders(so.id);
-  const ordered = useMemo(() => new Set<string>(), []);
-  const allSuppliers = useMemo(() => [...new Set(so.lines.map((l) => l.supplier_id).filter(Boolean) as string[])], [so.lines]);
+  const ordered = useMemo(() => new Set(so.ordered_line_ids ?? []), [so.ordered_line_ids]);
+  const allSuppliers = useMemo(() => [...new Set(so.lines.flatMap((line) =>
+    line.supplier_id && !ordered.has(line.id) && openToCancel(line).isPositive() ? [line.supplier_id] : []
+  ))], [so.lines, ordered]);
   const [suppliers, setSuppliers] = useState<string[]>(allSuppliers);
   const [cargoReady, setCargoReady] = useState<string | null>(null);
   const [incoterm, setIncoterm] = useState("FCA");

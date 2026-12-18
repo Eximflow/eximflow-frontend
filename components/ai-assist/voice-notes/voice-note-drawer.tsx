@@ -145,7 +145,8 @@ function Transcript({ note, position, onSeek, canEdit, aiOn }: { note: VoiceNote
   const t = useT("purser");
   const toast = useToast();
   const errorText = useErrorText();
-  const update = useUpdateTranscript(note.id);
+  const [editVersion, setEditVersion] = useState(note.version);
+  const update = useUpdateTranscript(note.id, editVersion);
   const transcribe = useTranscribeVoiceNote(note.id);
   const note$ = useVoiceNote(note.id);
   const [editing, setEditing] = useState(false);
@@ -190,6 +191,7 @@ function Transcript({ note, position, onSeek, canEdit, aiOn }: { note: VoiceNote
                 icon={<IconEdit size={13} />}
                 onClick={() => {
                   setDraft("");
+                  setEditVersion(note.version);
                   setEditing(true);
                 }}
               >
@@ -222,6 +224,7 @@ function Transcript({ note, position, onSeek, canEdit, aiOn }: { note: VoiceNote
                 className="ms-auto"
                 onClick={() => {
                   setDraft(tr.text);
+                  setEditVersion(note.version);
                   setEditing(true);
                 }}
               >
@@ -273,7 +276,7 @@ function Transcript({ note, position, onSeek, canEdit, aiOn }: { note: VoiceNote
           </div>
         </div>
       )}
-      <StaleDialog open={stale} onClose={() => setStale(false)} onReload={() => void note$.refetch()} noun={t("voice.noun")} />
+      <StaleDialog open={stale} onClose={() => setStale(false)} onReload={() => { setEditing(false); void note$.refetch(); }} noun={t("voice.noun")} />
     </div>
   );
 }
@@ -309,7 +312,7 @@ export function VoiceNoteDrawer({ id, onClose }: { id: string | null; onClose: (
       onClose={onClose}
       size="md"
       title={n ? t("voice.drawerTitle", { who }) : t("voice.title")}
-      description={n ? `${formatDateTime(n.created_at)} · ${t(`voice.origin.${n.origin}`)} · ${languageName(n.language)}` : undefined}
+      description={n ? `${formatDateTime(n.created_at)} · ${t(`voice.origin.${n.origin}`)}${n.language ? ` · ${languageName(n.language)}` : ""}` : undefined}
       actions={
         n && canWrite ? (
           <DropdownMenu

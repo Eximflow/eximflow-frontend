@@ -25,6 +25,8 @@ export interface ArchiveDialogProps {
   noun: string;
   /** Preset reasons to pick from (the person can always write their own). */
   reasons?: string[];
+  archiveDescription?: string;
+  hideReason?: boolean;
   /** Reason required (cancellations; default: optional for archive). */
   reasonRequired?: boolean;
   /** Linked records that stay as they are (shown before confirming). */
@@ -69,7 +71,7 @@ export function DependentsList({ dependents, hrefOf = defaultDependentHref }: { 
   );
 }
 
-export function ArchiveDialog({ open, onClose, mode = "archive", label, noun, reasons = [], reasonRequired, linked = [], onConfirm, dependentHref, onDone }: ArchiveDialogProps) {
+export function ArchiveDialog({ open, onClose, mode = "archive", label, noun, archiveDescription, hideReason, reasons = [], reasonRequired, linked = [], onConfirm, dependentHref, onDone }: ArchiveDialogProps) {
   const t = usePatternsT();
   const toast = useToast();
   const [reason, setReason] = useState("");
@@ -121,7 +123,7 @@ export function ArchiveDialog({ open, onClose, mode = "archive", label, noun, re
             void submit();
           }}
         >
-          <p className="m-0 text-[13.5px] leading-5 text-ink-2">{cancel ? t("archive.cancelBody", { noun }) : t("archive.body", { noun })}</p>
+          <p className="m-0 text-[13.5px] leading-5 text-ink-2">{cancel ? t("archive.cancelBody", { noun }) : archiveDescription ?? t("archive.body", { noun })}</p>
           {reasons.length > 0 && (
             <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("archive.commonReasons")}>
               {reasons.map((r) => (
@@ -137,7 +139,7 @@ export function ArchiveDialog({ open, onClose, mode = "archive", label, noun, re
               ))}
             </div>
           )}
-          <label className="flex flex-col gap-1.5 text-[13px] font-medium">
+          {(!hideReason || required) && <label className="flex flex-col gap-1.5 text-[13px] font-medium">
             <span>
               {t("archive.reason")} {!required && <span className="font-normal text-ink-4">({t("common.optional")})</span>}
             </span>
@@ -152,7 +154,7 @@ export function ArchiveDialog({ open, onClose, mode = "archive", label, noun, re
               className="rounded-control border border-control bg-panel px-3 py-2 text-[14px] font-normal outline-none focus:border-action aria-[invalid=true]:border-block"
               placeholder={t("archive.reasonPlaceholder")}
             />
-          </label>
+          </label>}
           {linked.length > 0 && (
             <div className="flex flex-col gap-1.5 text-[12.5px] text-ink-3">
               <span>{t("archive.linkedStay")}</span>

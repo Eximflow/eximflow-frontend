@@ -7,6 +7,7 @@
  */
 import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient, type InfiniteData, type QueryClient, type QueryKey } from "@tanstack/react-query";
+import { isRetryable } from "@/lib/api/core/errors";
 import { etagFor } from "@/lib/api/core/etag";
 import { useIdempotencyKey } from "@/lib/api/core/mutations";
 import { useCursorList } from "@/lib/api/core/pagination";
@@ -68,8 +69,16 @@ export function useApprovalQueue(filters: ApprovalFilters = {}, options: { enabl
 }
 
 /** AI-03: one approval (deep links `/approvals?id=` also for decided ones). */
-export function useApproval(id: string | null | undefined) {
-  return useQuery({ queryKey: approvalsKeys.detail(id ?? ""), queryFn: ({ signal }) => approvalsApi.get(id!, { signal }), enabled: !!id });
+export function useApproval(id: string | null | undefined, trackDelivery = false) {
+  return useQuery({
+    queryKey: approvalsKeys.detail(id ?? ""),
+    queryFn: ({ signal }) => approvalsApi.get(id!, { signal }),
+    enabled: !!id,
+    refetchInterval: (q) => {
+      const state = q.state.data?.outbox_status;
+      return trackDelivery && (state === "pending" || state === "dispatching") ? 1000 : false;
+    },
+  });
 }
 
 /** The workspace's approval limits, for the limit check before approving money. */
@@ -125,7 +134,7 @@ export function useReject() {
  * Batch approve (low-risk items only; filter with `partitionBatch` first). Each is approved on its own, so one
  * refusal doesn't stop the rest; the result lists what went through and what didn't.
  */
-export function useBatchApprove() {
+export function useBatchApprove(actorId?: string | null) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (items: readonly Approval[]): Promise<BatchResult[]> => {
@@ -134,6 +143,18 @@ export function useBatchApprove() {
         try {
           out.push({ id: a.id, ok: true, approval: await approvalsApi.approve(a.id, { allow_similar: false }, { ifMatch: etagFor(a.version) }) });
         } catch (error) {
+          // An interrupted response can hide a committed decision. Read it back without repeating the POST.
+          if (isRetryable(error)) {
+            const saved = await approvalsApi.get(a.id).catch(() => null);
+            if (saved?.status === "approved" && actorId && saved.decided_by === actorId && saved.version === a.version + 1) {
+              out.push({ id: a.id, ok: true, approval: saved });
+              continue;
+            }
+            if (!saved) {
+              out.push({ id: a.id, ok: false, error, unknown: true });
+              continue;
+            }
+          }
           out.push({ id: a.id, ok: false, error });
         }
       }

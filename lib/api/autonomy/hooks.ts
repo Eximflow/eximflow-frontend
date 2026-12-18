@@ -74,7 +74,7 @@ export function useReviewSample() {
 export function useSetPolicy() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ key, body }: { key: AutomationKey; body: PolicyWrite; policyId?: string }) => autonomyApi.setPolicy(key, body),
+    mutationFn: ({ key, body, version }: { key: AutomationKey; body: PolicyWrite; policyId?: string; version?: number }) => autonomyApi.setPolicy(key, body, version),
     onMutate: async ({ body, policyId }) => {
       await qc.cancelQueries({ queryKey: autonomyKeys.automationList() });
       const prev = qc.getQueryData<AutomationRead[]>(autonomyKeys.automationList());
@@ -98,8 +98,10 @@ export function useAcceptSuggestion() {
   return useMutation({
     mutationFn: async ({ suggestion, policy }: { suggestion: AutonomySuggestion; policy?: Policy | null }) => {
       const p = policy ?? findPolicy(qc.getQueryData<AutomationRead[]>(autonomyKeys.automationList()), suggestion.policy_id);
-      const base = p ?? { action_type: suggestion.action_type, recipient_class: suggestion.recipient_class, level: suggestion.level, confidence_threshold: null, conditions: {} };
-      return set.mutateAsync({ key: suggestion.automation, body: toPolicyWrite(base, { level: suggestion.to_level }), policyId: suggestion.policy_id });
+      if (!p || p.version == null || p.level !== suggestion.level || p.suggestion?.to_level !== suggestion.to_level) {
+        throw new Error("Reload the policy before applying this suggestion.");
+      }
+      return set.mutateAsync({ key: suggestion.automation, body: toPolicyWrite(p, { level: suggestion.to_level }), policyId: suggestion.policy_id, version: p.version });
     },
     onMutate: async ({ suggestion }) => {
       await qc.cancelQueries({ queryKey: autonomyKeys.suggestions() });

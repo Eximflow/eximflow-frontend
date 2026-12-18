@@ -1,6 +1,10 @@
 "use client";
 
 // QC-02 Certificate of analysis
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
+import { useGenerateDocument } from "@/lib/api/documents";
+import { stockKeys } from "@/lib/api/stock";
 import { useMemo, useState } from "react";
 import { ErrorPanel, FormSkeleton, StatusText } from "@/components/patterns";
 import { Button, ButtonLink, Segmented, TextInput, useToast } from "@/components/ui";
@@ -81,6 +85,24 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
     }
   };
 
+  // The PDF is built from the inspection snapshot, including any missing dates.
+  const trace = readOnly && check ? check : l;
+  const traceFields = [
+    ["batch_number", t("coaScreen.batch")],
+    ["manufactured_on", t("coaScreen.mfg")],
+    ["expires_on", t("coaScreen.expiry")],
+  ] as const;
+  const differences = traceFields.filter(([key]) => (trace[key] ?? null) !== (l[key] ?? null));
+  const warning = differences.length > 0 && (
+    <aside role="status" className="mx-4 mt-3 rounded-md border p-3 text-sm text-warn-ink [overflow-wrap:anywhere]">
+      <p>{t("coaScreen.traceWarning")}</p>
+      {differences.map(([key,label]) => (
+        <div key={key}>
+          <strong>{label}</strong> · {t("coaScreen.stockSource")} <bdi>{l[key] ?? "—"}</bdi> · {t("coaScreen.checkSource")} <bdi>{trace[key] ?? "—"}</bdi>
+        </div>
+      ))}
+    </aside>
+  );
   const data = (
     <section className="flex min-w-0 flex-col gap-4 p-4 md:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -135,6 +157,11 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
             })}
         </ul>
       )}
+      {readOnly && check?.id && (stored.coa_document_id ? (
+        <ButtonLink href={`/documents/${stored.coa_document_id}`}>{t("coaScreen.hasCoa")}</ButtonLink>
+      ) : perms.has("documents:write") && (check.outcome === "pass" || check.disposition === "accepted") ? (
+        <GenerateCertificate inspectionId={check.id} lotId={l.id} />
+      ) : null)}
       {canWrite && (
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-line-soft pt-3">
           {stored.coa_document_id && <span className="me-auto text-[12.5px] text-ok-ink">{t("coaScreen.hasCoa")}</span>}
@@ -165,9 +192,9 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
         <dl className="m-0 grid grid-cols-2 gap-3 py-4 text-[12px]">
           {[
             [t("coaScreen.product"), `${l.product_name} (${l.product_sku})`],
-            [t("coaScreen.batch"), l.batch_number ?? "—"],
-            [t("coaScreen.mfg"), l.manufactured_on ? formatDate(`${l.manufactured_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
-            [t("coaScreen.expiry"), l.expires_on ? formatDate(`${l.expires_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
+            [t("coaScreen.batch"), trace.batch_number ?? "—"],
+            [t("coaScreen.mfg"), trace.manufactured_on ? formatDate(`${trace.manufactured_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
+            [t("coaScreen.expiry"), trace.expires_on ? formatDate(`${trace.expires_on}T00:00:00Z`, { day: "numeric", month: "short", year: "numeric" }, "UTC") : "—"],
           ].map(([k, v]) => (
             <div key={k}>
               <dt className="text-[10.5px] uppercase tracking-[0.06em] text-(--paper-ink-3)">{k}</dt>
@@ -205,12 +232,32 @@ function CoaBody({ lot: l, stored }: { lot: LotDetail; stored: LotCoa }) {
       <div className="sticky top-14 z-10 border-b border-line bg-panel px-4 py-2">
         <Segmented label={t("coaScreen.pane")} value={pane} onChange={setPane} items={[{ key: "data", label: t("coaScreen.data") }, { key: "preview", label: t("coaScreen.preview") }]} />
       </div>
+      {warning}
       {pane === "data" ? data : preview}
     </div>
   ) : (
     <div className="grid min-h-0 flex-1 grid-cols-[minmax(380px,520px)_minmax(0,1fr)]">
-      <div className="min-w-0 border-e border-line bg-canvas">{data}</div>
+      <div className="min-w-0 border-e border-line bg-canvas">{warning}{data}</div>
       {preview}
     </div>
   );
+}
+
+function GenerateCertificate({ inspectionId, lotId }: { inspectionId: string; lotId: string }) {
+  const t = useT("purchasing");
+  const router = useRouter();
+  const qc = useQueryClient();
+  const generate = useGenerateDocument();
+  const toast = useToast();
+  const errorText = useApiErrorText("purchasing");
+  const draft = async () => {
+    try {
+      const result = await generate.mutateAsync({ type: "COA", inspection_id: inspectionId, ai_assist: false });
+      void qc.invalidateQueries({ queryKey: stockKeys.coa(lotId) });
+      router.push(`/documents/${result.document_id}`);
+    } catch (err) {
+      toast(errorText(err), { tone: "block" });
+    }
+  };
+  return <Button variant="primary" loading={generate.isPending} onClick={draft}>{t("coaScreen.generate")}</Button>;
 }

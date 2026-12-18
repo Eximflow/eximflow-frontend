@@ -431,7 +431,8 @@
         "clear": "Annulla la selezione",
         "limit": "Fino a 200 alla volta",
         "summaryAccept": "{created} creati · {linked} collegati · {failed} da correggere",
-        "summaryReject": "{rejected} rifiutati · {failed} da correggere"
+        "summaryReject": "{rejected} rifiutati · {failed} da correggere",
+        "reviewAI": "Verifica e accetta singolarmente i suggerimenti dell’IA."
       },
       "errors": {
         "proposal_decided": "Qualcuno ha già deciso su questo record",

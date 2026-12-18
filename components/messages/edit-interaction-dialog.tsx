@@ -24,7 +24,14 @@ export function EditInteractionDialog({ interaction: i, onClose }: { interaction
   const [nextAt, setNextAt] = useState<string | null>(i.next_step_at ?? null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const [whenDateReady, setWhenDateReady] = useState(true);
+  const [whenTimeReady, setWhenTimeReady] = useState(true);
+  const [nextDateReady, setNextDateReady] = useState(true);
+  const [nextTimeReady, setNextTimeReady] = useState(true);
+  const incomplete = !whenDateReady || !whenTimeReady || !nextDateReady || (!!nextAt && !nextTimeReady);
+
   const submit = () => {
+    if (incomplete) return;
     const e: Record<string, string> = {};
     if (!summary.trim()) e.summary = t("log.errors.summary");
     if (!when) e.occurred_at = t("log.errors.when");
@@ -61,7 +68,7 @@ export function EditInteractionDialog({ interaction: i, onClose }: { interaction
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button variant="primary" onClick={submit} loading={update.isPending}>
+          <Button variant="primary" onClick={submit} loading={update.isPending} disabled={incomplete}>
             {t("interaction.save")}
           </Button>
         </>
@@ -77,14 +84,14 @@ export function EditInteractionDialog({ interaction: i, onClose }: { interaction
         className="flex flex-col gap-4 px-5 py-4"
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_140px]">
-          <DateTimeInput label={t("log.when")} value={when} onChange={setWhen} timeZone={tz} error={errors.occurred_at} />
+          <DateTimeInput label={t("log.when")} value={when} onDateReady={setWhenDateReady} onTimeReady={setWhenTimeReady} onChange={setWhen} timeZone={tz} error={errors.occurred_at} />
           <NumberInput label={t("log.duration")} value={duration} onChange={setDuration} min="0" max="1440" suffix={t("log.minutes")} error={errors.duration_minutes} optional />
         </div>
         <Textarea label={t("log.summary")} required value={summary} onChange={setSummary} rows={3} error={errors.summary} autoFocus />
         <TextInput label={t("log.outcome")} optional value={outcome} onChange={setOutcome} />
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <TextInput label={t("log.next")} optional value={next} onChange={setNext} error={errors.next_step} />
-          <DateTimeInput label={t("log.nextAt")} value={nextAt} onChange={setNextAt} timeZone={tz} />
+          <DateTimeInput label={t("log.nextAt")} value={nextAt} onDateReady={setNextDateReady} onTimeReady={setNextTimeReady} onChange={setNextAt} timeZone={tz} />
         </div>
         <button type="submit" hidden />
       </form>

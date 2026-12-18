@@ -98,7 +98,10 @@ export function EnquiryScreen({ id }: { id: string }) {
 
   const runAnalysis = () =>
     analyse.mutate(id, {
-      onSuccess: () => toast(t("analysis.done"), { tone: "ok" }),
+      onSuccess: (result) =>
+        result.status === "needs_review"
+          ? toast(t("ai.analysisNeedsReview"), { tone: "warn" })
+          : toast(t("analysis.done"), { tone: "ok" }),
       onError: (err) => toast(errorText(err), { tone: "block" }),
     });
 

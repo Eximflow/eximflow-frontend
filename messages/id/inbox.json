@@ -318,6 +318,7 @@
     "windowOpen": "Jendela WhatsApp terbuka sampai {time}",
     "windowClosedHint": "Jendela WhatsApp tertutup: hanya templat yang disetujui yang dapat memulai percakapan.",
     "undoNote": "Anda dapat membatalkan selama 30 detik setelah mengirim.",
+    "anotherMessage": "Ada pesan tertunda untuk penerima ini. Saya ingin mengirim pesan lain.",
     "sendEmail": "Kirim email",
     "sendWhatsapp": "Kirim WhatsApp",
     "scheduleSubmit": "Jadwalkan pesan",

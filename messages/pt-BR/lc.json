@@ -214,6 +214,7 @@
     "allDocuments": "Condições em todos os documentos"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Folha de condições", "received": "Carta de crédito recebida", "differences": "Diferenças", "blocking": "Bloqueio", "warning": "Aviso", "info": "Informação"},
     "progress": "{done} de {total} cláusulas decididas",
     "decision": {
       "ok": "OK",

@@ -1294,5 +1294,26 @@
     "noShipDate": "Pas de date d'expédition",
     "rows": "Lignes de composants",
     "markReviewed": "Marquer comme vérifié"
+  },
+  "lcSheet": {
+    "loading": "Chargement des conditions du crédit documentaire…",
+    "retry": "Réessayer le chargement",
+    "title": "Conditions du crédit documentaire",
+    "revision": "Révision",
+    "open": "Ouvrir",
+    "days": "Délai de présentation en jours",
+    "save": "Enregistrer",
+    "ask": "Confirmer que cette révision a déjà été envoyée à l’acheteur ? Seul le statut sera modifié.",
+    "cancel": "Annuler",
+    "confirm": "Confirmer l’envoi",
+    "sent": "Marquer comme envoyée",
+    "older": "Ouvrir la révision",
+    "port": "Port de déchargement",
+    "create": "Créer une révision",
+    "generate": "Générer la fiche",
+    "conflict": "Une révision plus récente existe. Le port n’a pas été enregistré.",
+    "load": "Charger la révision actuelle",
+    "stale": "Cette fiche a été modifiée. Le délai de {days} jours n’a pas été enregistré.",
+    "saved": "Utiliser les conditions enregistrées"
   }
 }

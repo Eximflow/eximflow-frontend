@@ -402,7 +402,7 @@ export function ResponseDialog({ open, onClose, q }: { open: boolean; onClose: (
     >
       <DialogBody className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Select label={t("send.channel")} value={channel} onChange={(v) => setChannel(v as typeof channel)} options={(["email", "whatsapp", "phone", "meeting", "portal"] as const).map((c) => ({ value: c, label: tx(`response.channels.${c}`) }))} />
+          <Select label={t("send.channel")} value={channel} onChange={(v) => setChannel(v as typeof channel)} options={(["email", "phone", "meeting", "portal"] as const).map((c) => ({ value: c, label: tx(`response.channels.${c}`) }))} />
           <DateInput label={t("response.receivedOn")} value={receivedOn} onChange={setReceivedOn} max={today} />
         </div>
         <ol className="m-0 flex list-none flex-col gap-3 p-0">

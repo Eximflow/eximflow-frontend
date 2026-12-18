@@ -1,4 +1,5 @@
 "use client";
+import { downloadExport } from "@/lib/api/exports/download";
 
 // IMX-01 Import and export: past imports and exports with results; IMX-04 full workspace export; IMX-03 lives on every list.
 import Link from "next/link";
@@ -152,10 +153,7 @@ function ExportDownload({ job }: { job: ExportJob }) {
         setExpired(true);
         return;
       }
-      const link = document.createElement("a");
-      link.href = fresh.download_url!;
-      link.download = fresh.file_name ?? "";
-      link.click();
+      await run(() => downloadExport(fresh));
     } finally {
       setBusy(false);
     }

@@ -15,6 +15,7 @@ import { useNow } from "@/lib/use-now";
 import { cn } from "@/lib/cn";
 import { useBreadcrumb } from "@/components/shell/shell-context";
 import { PageBody, PageHeader } from "@/components/shell/panel";
+import { Button } from "@/components/ui";
 import { ErrorPanel } from "@/components/patterns";
 import { IconChevronRight, IconLock } from "@/components/ui/icons";
 import { AiOffState } from "../ai-off";
@@ -68,9 +69,9 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
                     <div key={i} className="skeleton h-12 rounded" />
                   ))}
                 </div>
-              ) : cases.query.error ? (
+              ) : cases.query.error && !cases.query.isFetchNextPageError ? (
                 <ErrorPanel error={cases.query.error} onRetry={() => cases.query.refetch()} compact />
-              ) : !active.length ? (
+              ) : !active.length && !cases.hasMore ? (
                 <p className="m-0 px-4 py-8 text-center text-[13px] text-ink-4" data-empty-cases={d.data?.mode === "off" ? "off" : !d.data ? "none" : "idle"}>
                   {d.data?.mode === "off" ? t("desks.noCasesOff") : !d.data ? t("desks.noCasesNone") : t("desks.noCases")}
                 </p>
@@ -80,6 +81,14 @@ export function DeskScreen({ desk }: { desk: DeskKey }) {
                     <CaseRow key={c.id} c={c} />
                   ))}
                 </ul>
+              )}
+              {cases.query.isFetchNextPageError && (
+                <ErrorPanel error={cases.query.error} onRetry={() => cases.loadMore()} compact />
+              )}
+              {cases.hasMore && !cases.query.isFetchNextPageError && (
+                <Button variant="ghost" onClick={() => cases.loadMore()} loading={cases.isLoadingMore} className="h-11 w-full">
+                  {t("common.loadMore")}
+                </Button>
               )}
             </Panel>
             <Panel title={t("desks.recent")} id="recent">

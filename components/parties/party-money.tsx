@@ -75,7 +75,6 @@ export function PartyMoney({ party: p }: { party: PartyDetail }) {
       {customer && (
         <LinkedRecords
           title={t("money.invoiceList")}
-          count={s?.open_invoices}
           op="list_invoices"
           init={{ query: { customer_id: p.id, limit: 6 } }}
           listHref={`/payments/invoices?customer_id=${p.id}`}
@@ -88,7 +87,7 @@ export function PartyMoney({ party: p }: { party: PartyDetail }) {
         op="list_payments"
         init={{ query: { payer_party_id: p.id, limit: 6 } }}
         listHref={`/payments/receipts?payer_party_id=${p.id}`}
-        hrefOf={(r) => `/payments/receipts/${r.id}`}
+        hrefOf={(r) => `/payments/receipts?id=${r.id}`}
         emptyText={t("money.noReceipts")}
       />
     </div>

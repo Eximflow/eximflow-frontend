@@ -23,6 +23,8 @@ import {
   startOfMonth,
   todayIn,
   tzShortName,
+  tzOffsetMinutes,
+  wallMinuteOptions,
   utcToZoned,
   zonedToUtc,
   type ISODate,
@@ -186,6 +188,7 @@ export interface DateInputProps extends FieldProps {
   value: ISODate | null;
   onChange: (value: ISODate | null) => void;
   onInvalidDate?: () => void;
+  onDateEdit?: () => void;
   min?: ISODate;
   max?: ISODate;
   placeholder?: string;
@@ -249,7 +252,7 @@ export function DateInput(props: DateInputProps) {
               aria-invalid={f.invalid || !!error || undefined}
               aria-describedby={f.describedBy}
               autoComplete="off"
-              onChange={(e) => setDraft(e.target.value)}
+              onChange={(e) => { props.onDateEdit?.(); setDraft(e.target.value); }}
               onBlur={commit}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -313,6 +316,9 @@ export function timeZoneOptions(locale = "en", instant?: string | null): Option[
 }
 
 export interface DateTimeInputProps extends FieldProps {
+  preserveSecondsOnDateEdit?: boolean;
+  onDateReady?: (ready: boolean) => void;
+  onTimeReady?: (ready: boolean) => void;
   /** UTC ISO timestamp or null. */
   value: string | null;
   onChange: (value: string | null) => void;
@@ -337,28 +343,74 @@ export function DateTimeInput(props: DateTimeInputProps) {
   const wall = value ? utcToZoned(value, tz) : null;
   const [timeDraft, setTimeDraft] = useState<string | null>(null);
   const [badTime, setBadTime] = useState(false);
+  const choices = useMemo(() => {
+    if (!value) return [];
+    const current = utcToZoned(value, tz);
+    return wallMinuteOptions(current.date, current.time, tz);
+  }, [tz, value]);
+  const [gapDate, setGapDate] = useState<ISODate | null>(null);
   const set = (date: ISODate | null, time: string | null) => {
-    if (!date) return onChange(null);
-    onChange(zonedToUtc(date, time ?? wall?.time ?? "12:00", tz));
+    if (!date) {
+      setGapDate(null);
+      setTimeDraft(null);
+      setBadTime(false);
+      props.onTimeReady?.(true);
+      onChange(null);
+      return true;
+    }
+    const chosen = time ?? (gapDate && timeDraft !== null ? parseTimeInput(timeDraft) : wall?.time ?? "12:00");
+    if (!chosen) {
+      setGapDate(date);
+      props.onTimeReady?.(false);
+      return false;
+    }
+    const previousOffset = value ? tzOffsetMinutes(new Date(value), tz) : null;
+    const sameOffset = wallMinuteOptions(date, chosen, tz).find((o) => o.offset === previousOffset);
+    const instant = sameOffset?.iso ?? zonedToUtc(date, chosen, tz);
+    // A skipped local time during a clock change does not round-trip through UTC.
+    const check = utcToZoned(instant, tz);
+    if (props.onTimeReady && (check.date !== date || check.time !== chosen)) {
+      setGapDate(date);
+      setTimeDraft(chosen);
+      setBadTime(true);
+      props.onTimeReady(false);
+      return false;
+    }
+    if (gapDate) {
+      setGapDate(null);
+      setTimeDraft(null);
+      setBadTime(false);
+      props.onTimeReady?.(true);
+    }
+    // Date-only edits keep the hidden seconds from a carrier timestamp.
+    const seconds = props.preserveSecondsOnDateEdit && time === null && !gapDate && value
+      ? value.match(/T[0-9]{2}:[0-9]{2}:([0-9]{2}(?:[.][0-9]+)?)/)?.[1]
+      : undefined;
+    onChange(seconds ? instant.replace(/:00[.]000Z$/, `:${seconds}Z`) : instant);
+    return true;
   };
   const viewer = value && tz !== viewerTz ? utcToZoned(value, viewerTz) : null;
   const node = (
     <div className={cn("flex flex-col gap-1.5", !props.label && props.className)}>
       <div className="grid grid-cols-[minmax(0,1fr)_96px] gap-2 max-md:grid-cols-[minmax(0,1fr)_104px]">
-        <DateInput id={f.id} value={wall?.date ?? null} onChange={(d) => set(d, null)} disabled={disabled} invalid={f.invalid} />
+        <DateInput id={f.id} value={gapDate ?? wall?.date ?? null} onDateEdit={() => props.onDateReady?.(false)}
+          onInvalidDate={props.onDateReady ? () => props.onDateReady?.(false) : undefined}
+          onChange={(d) => { props.onDateReady?.(true); set(d, null); }} disabled={disabled} invalid={f.invalid} />
         <InputBox invalid={badTime} disabled={disabled} leading={<IconClock size={13} />}>
           <input
             aria-label={t("date.time")}
             value={timeDraft ?? wall?.time ?? ""}
             placeholder="--:--"
-            disabled={disabled || !wall}
+            disabled={disabled || (!wall && !gapDate)}
             inputMode="numeric"
-            onChange={(e) => setTimeDraft(e.target.value)}
+            onChange={(e) => { props.onTimeReady?.(false); setTimeDraft(e.target.value); }}
             onBlur={() => {
               if (timeDraft === null) return;
               const tm = parseTimeInput(timeDraft);
-              setBadTime(!tm && !!timeDraft.trim());
-              if (tm && wall) set(wall.date, tm);
+              props.onTimeReady?.(!!tm);
+              setBadTime(!tm && (!!props.onTimeReady || !!timeDraft.trim()));
+              if (!tm && props.onTimeReady) return;
+              if (tm && (gapDate || wall) && !set(gapDate ?? wall!.date, tm)) return;
               setTimeDraft(null);
             }}
             onKeyDown={(e) => e.key === "Enter" && (e.currentTarget as HTMLInputElement).blur()}
@@ -367,6 +419,21 @@ export function DateTimeInput(props: DateTimeInputProps) {
         </InputBox>
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-4">
+        {choices.length > 1 && value && !gapDate && timeDraft === null && (
+          <div role="group" aria-label={t("date.timeZone")} className="flex gap-1">
+            {choices.map(({ iso, offset }) => {
+              const active = tzOffsetMinutes(new Date(value), tz) === offset;
+              const minutes = Math.abs(offset);
+              return (
+                <button type="button" key={iso} disabled={disabled} aria-pressed={active}
+                  onClick={() => onChange(iso)}
+                  className={cn("rounded-control border px-2 py-1 touch:min-h-11", active ? "border-action bg-action-soft text-ink" : "border-control bg-panel")}>
+                  {"UTC"}{offset < 0 ? "−" : "+"}{String(Math.floor(minutes / 60)).padStart(2, "0")}:{String(minutes % 60).padStart(2, "0")}
+                </button>
+              );
+            })}
+          </div>
+        )}
         {onTimeZoneChange ? (
           <div className="w-full max-w-[280px]">
             <Combobox value={tz} onChange={(z) => z && onTimeZoneChange(z)} options={timeZoneOptions(locale, value)} leading={<IconGlobe size={13} />} label={t("date.timeZone")} labelHidden clearable={false} listMinWidth={300} />

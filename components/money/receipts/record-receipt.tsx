@@ -9,7 +9,7 @@ import { isApiError } from "@/lib/api/core/errors";
 import { useAiFeature } from "@/lib/api/me";
 import { useBankAccounts, useCustomers } from "@/lib/api/payments";
 import * as D from "@/lib/api/payments/decimal";
-import { receiptProblem, suggestConverted, useAllocatePayment, usePaymentAdvice, useRecordReceipt, useUndoAllocation, type PaymentCreate, type PaymentDetail } from "@/lib/api/receipts";
+import { receiptProblem, suggestConverted, usePaymentAdvice, useRecordReceipt, useUndoAllocation, type PaymentCreate, type PaymentDetail } from "@/lib/api/receipts";
 import { useErrorText } from "@/lib/i18n/errors";
 import { formatMoney } from "@/lib/format";
 import { Drawer, useHomePack, useMoneyT, useRuleText, useWorkspaceDay } from "../shared";
@@ -66,20 +66,24 @@ export function toPaymentBody(d: Draft, source: PaymentCreate["source"] = "manua
   };
 }
 
-export function RecordReceiptDrawer({
-  open,
-  onClose,
-  onRecorded,
-  adviceMessageId,
-  defaults,
-}: {
+interface ReceiptDrawerProps {
   open: boolean;
   onClose: () => void;
   onRecorded?: (p: PaymentDetail) => void;
   /** Bank advice email to read with AI (feature `smart_inbox`). */
   adviceMessageId?: string | null;
   defaults?: Partial<Draft>;
-}) {
+}
+
+export function RecordReceiptDrawer(props: ReceiptDrawerProps) {
+  const ai = useAiFeature("smart_inbox");
+  const key = props.adviceMessageId ? `advice:${props.adviceMessageId}:${ai.enabled}` : "manual";
+  return <ReceiptForm key={key} {...props} aiEnabled={ai.enabled} />;
+}
+
+function ReceiptForm({
+  open, onClose, onRecorded, adviceMessageId, defaults, aiEnabled,
+}: ReceiptDrawerProps & { aiEnabled: boolean }) {
   const t = useMoneyT();
   const { today, baseCurrency } = useWorkspaceDay();
   const [draft, setDraft] = useState<Draft>(() => ({ ...blank(today, "USD"), ...defaults }));
@@ -93,13 +97,11 @@ export function RecordReceiptDrawer({
   const pack = useHomePack();
   const record = useRecordReceipt();
   const undo = useUndoAllocation();
-  const allocate = useAllocatePayment();
   const toast = useToast();
   const router = useRouter();
   const errorText = useErrorText();
   const ruleText = useRuleText();
-  const ai = useAiFeature("smart_inbox");
-  const advice = usePaymentAdvice(adviceMessageId, ai.enabled && open);
+  const advice = usePaymentAdvice(adviceMessageId, aiEnabled && open);
 
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -113,13 +115,15 @@ export function RecordReceiptDrawer({
   }
 
   // Pre-fill once from the AI reading of the bank advice; the person checks and saves.
-  const suggestion = advice.data?.is_payment_advice ? advice.data : null;
+  const reading = open && aiEnabled && adviceMessageId && !advice.isError && advice.data?.message_id === adviceMessageId ? advice.data : null;
+  const suggestion = reading?.is_payment_advice ? reading : null;
   if (suggestion?.payment && appliedAdvice !== suggestion.message_id) {
     setAppliedAdvice(suggestion.message_id);
     const p = suggestion.payment;
     setDraft((d) => ({
       ...d,
       amount: String(p.amount),
+      bank_charges: p.bank_charges == null ? "" : String(p.bank_charges),
       currency: p.currency,
       value_date: p.value_date ?? d.value_date,
       bank_reference: p.bank_reference ?? "",
@@ -143,7 +147,7 @@ export function RecordReceiptDrawer({
     setServerError(null);
   };
 
-  const body = toPaymentBody(draft, suggestion ? "advice_email" : "manual", null, customers.data);
+  const body = toPaymentBody(draft, adviceMessageId ? "advice_email" : "manual", null, customers.data);
   const problem = draft.amount ? receiptProblem(body) : { key: "amount_not_positive" as const, field: "amount" };
   const err = (field: string) => fieldErrors[field] ?? (touched && problem?.field === field ? ruleText(problem) : null) ?? undefined;
 
@@ -172,11 +176,7 @@ export function RecordReceiptDrawer({
           action: pack.remittance ? { label: t("receipt.recordRemittance", { label: pack.remittance.short_name }), onClick: () => router.push(`/payments/realisation/irm?new=1&payment=${p.id}`) } : undefined,
         });
       }
-      // From an advice: match the invoice it named, if the person kept the suggestion.
-      const cand = suggestion?.invoice_candidates[0];
-      if (!auto && cand && cand.currency === p.currency && D.lte(cand.outstanding_amount, p.amount)) {
-        void allocate.mutateAsync({ id: p.id, version: p.version, body: { confidence: suggestion?.confidence ?? null, lines: [{ invoice_id: cand.invoice_id, amount: cand.outstanding_amount, bank_charges: "0" }] } }).catch(() => undefined);
-      }
+      // ADR 0063: finance chooses allocations separately in the matching drawer.
     } catch (e) {
       if (isApiError(e, "validation")) setFieldErrors(e.fieldErrors ?? {});
       setServerError(errorText(e));
@@ -215,15 +215,19 @@ export function RecordReceiptDrawer({
           }
         }}
       >
-        {adviceMessageId && ai.enabled && suggestion && (
+        {adviceMessageId && aiEnabled && advice.isError && <Callout tone="block">{errorText(advice.error)}</Callout>}
+        {reading?.warnings.map((warning) => (
+          <Callout key={warning.code} tone="warn">{warning.message}</Callout>
+        ))}
+        {suggestion?.payment && (
           <Callout tone="info" title={<AiLabel>{t("receipt.readFromAdvice")}</AiLabel>}>
             <span className="flex flex-wrap items-center gap-2">
               {suggestion.confidence && <Confidence value={Number(suggestion.confidence)} />}
-              <span>{suggestion.next_step}</span>
+              {!suggestion.warnings.some((warning) => warning.message === suggestion.next_step) && <span>{suggestion.next_step}</span>}
             </span>
           </Callout>
         )}
-        {adviceMessageId && !ai.enabled && <Callout tone="info">{t("receipt.adviceAiOff")}</Callout>}
+        {adviceMessageId && !aiEnabled && <Callout tone="info">{t("receipt.adviceAiOff")}</Callout>}
         {serverError && <Callout tone="block">{serverError}</Callout>}
 
         <MoneyInput

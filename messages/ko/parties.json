@@ -657,6 +657,8 @@
     "duplicateList": "중복 가능성",
     "openExisting": "{name} 열기",
     "addAnyway": "그래도 추가",
+    "duplicateUnavailable": "중복 확인을 완료하지 못했습니다.",
+    "duplicateRetry": "중복 확인 다시 시도",
     "duplicateBlocked": "먼저 중복 가능성을 확인하세요",
     "contactNotSaved": "거래처를 추가했습니다. 리드의 이메일과 전화번호가 연락처로 저장되지 않았습니다. 거래처에서 추가하세요.",
     "contactPartial": "거래처를 추가했습니다. 리드의 이메일 또는 전화번호 형식이 올바르지 않아 저장되지 않았습니다. 거래처에서 추가하세요."

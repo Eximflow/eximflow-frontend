@@ -1,7 +1,7 @@
 "use client";
 
 /** TanStack Query hooks for the payments overview, ageing, settings and the P1 money resources. */
-import { keepPreviousData, useQuery, type QueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, type QueryClient } from "@tanstack/react-query";
 import { opKey } from "@/lib/api/core/ops";
 import { useCursorList } from "@/lib/api/core/pagination";
 import { paymentsApi } from "./adapters";
@@ -43,7 +43,17 @@ export function usePaymentsSummary() {
 
 /** AGE-01 (group by buyer, base currency, rate source). */
 export function useAgeing(query: AgeingQuery = {}) {
-  return useQuery({ queryKey: paymentKeys.ageing(query), queryFn: () => paymentsApi.ageing(query), placeholderData: keepPreviousData });
+  return useInfiniteQuery({
+    queryKey: paymentKeys.ageing(query),
+    initialPageParam: query.cursor ?? null,
+    queryFn: ({ pageParam }) => paymentsApi.ageing({ ...query, cursor: pageParam ?? undefined }),
+    getNextPageParam: (page) => page.next_cursor ?? undefined,
+    select: ({ pages }) => ({
+      ...pages[0],
+      groups: pages.flatMap((page) => page.groups),
+      next_cursor: pages[pages.length - 1].next_cursor,
+    }),
+  });
 }
 
 export function usePaymentSettings() {

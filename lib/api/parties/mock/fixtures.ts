@@ -409,7 +409,7 @@ function buildAddresses(s: Spec): AddressRecord[] {
 /* ---------------- bank accounts ---------------- */
 
 /** Stored record: full identifiers plus who created it. Reads mask and compute `payable` (mock state). */
-export type BankRecord = Omit<PartyBankAccount, "account_last4" | "masked" | "recently_changed" | "payable"> & { created_by: string };
+export type BankRecord = Omit<PartyBankAccount, "cooling_ends_at" | "account_last4" | "masked" | "recently_changed" | "payable"> & { created_by: string };
 
 interface BankSpec {
   party: string;

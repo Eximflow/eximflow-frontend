@@ -73,13 +73,17 @@ export function usePreferences() {
     fiscalYearStartMonth: me.data?.tenant.fiscal_year_start_month ?? getFiscalYearStartMonth(),
   };
   const setLocale = useCallback(
-    (l: Locale) => {
-      setLocaleCookie(l);
-      if (!l.includes("-X")) update.mutate({ body: { language: l } });
+    (l: Locale, onError?: (err: Error) => void) => {
+      if (l.includes("-X")) return setLocaleCookie(l);
+      update.mutate({ body: { language: l } }, { onSuccess: () => setLocaleCookie(l), onError });
     },
     [setLocaleCookie, update],
   );
-  const setTimeZone = useCallback((tz: string | null) => update.mutate({ body: { timezone: tz } }), [update]);
+  const setTimeZone = useCallback(
+    (tz: string | null, callbacks?: { onSuccess: () => void; onError: (err: Error) => void }) =>
+      update.mutate({ body: { timezone: tz } }, callbacks),
+    [update],
+  );
   const setWeekStart = useCallback((day: number | null) => {
     if (day === null) document.cookie = `${WEEK_START_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
     else writeCookie(WEEK_START_COOKIE, String(day));

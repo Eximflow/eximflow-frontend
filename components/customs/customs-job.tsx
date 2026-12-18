@@ -129,7 +129,7 @@ export function CustomsJobScreen({ shipmentId }: { shipmentId: string }) {
         tabs={
           j
             ? [
-                { id: "job", label: t("job.tabs.job"), content: <JobEditor key={`${j.version}`} job={j} shipmentId={shipmentId} readOnly={readOnly} /> },
+                { id: "job", label: t("job.tabs.job"), content: <JobEditor key={shipmentId} job={j} shipmentId={shipmentId} readOnly={readOnly} /> },
                 { id: "checklist", label: t("job.tabs.checklist"), count: j.checklists.length, content: <ChecklistTab job={j} shipmentId={shipmentId} readOnly={readOnly} onReview={setReviewing} /> },
                 { id: "declarations", label: t("job.tabs.declarations"), count: j.declarations.length, content: <DeclarationsTab job={j} shipmentId={shipmentId} canWrite={canWrite && !readOnly} /> },
                 ...(j.id ? [{ id: "history", label: t("record.tabs.history"), content: <HistoryList subject={{ type: "shipment", id: shipmentId }} /> }] : []),
@@ -142,13 +142,14 @@ export function CustomsJobScreen({ shipmentId }: { shipmentId: string }) {
   );
 }
 
-function JobEditor({ job, shipmentId, readOnly }: { job: CustomsJob; shipmentId: string; readOnly: boolean }) {
+function JobEditor({ job: latest, shipmentId, readOnly }: { job: CustomsJob; shipmentId: string; readOnly: boolean }) {
   const t = useT("customs");
   const errorText = useErrorText();
   const toast = useToast();
   const client = useQueryClient();
   const today = useToday();
   const save = useSaveCustomsJob(shipmentId);
+  const [job, setJob] = useState(latest);
   const [draft, setDraft] = useState<Draft>(() => toDraft(job));
   const [brokerQ, setBrokerQ] = useState("");
   const brokers = usePartySearch("customs_broker", brokerQ);
@@ -178,6 +179,17 @@ function JobEditor({ job, shipmentId, readOnly }: { job: CustomsJob; shipmentId:
   const original = JSON.stringify(jobPutBody(job));
   const current = JSON.stringify(jobPutBody({ ...draft, charges: chargesIn.map((c) => ({ ...c, tax_amount: c.tax_amount, invoice_ref: c.invoice_ref })) }));
   const dirty = original !== current;
+  const newer = latest.version > job.version;
+  const stale = conflict || (newer && !save.isPending);
+  const reset = (record: CustomsJob) => {
+    setJob(record);
+    setDraft(toDraft(record));
+    setConflict(false);
+    setAttempted(false);
+    setError(null);
+    setBrokerError(null);
+  };
+  if (newer && !dirty && !save.isPending) reset(latest);
   const sentIds = new Set(draft.documents_sent.map((d) => d.document_id));
   const unsent = (docs.data ?? []).filter((d) => !sentIds.has(d.id) && d.documentTypeCode !== CHECKLIST_DOCUMENT_TYPE);
   const brokerOptions = (brokers.data ?? []).map((p) => ({ value: p.id, label: p.name, hint: p.country }));
@@ -189,9 +201,10 @@ function JobEditor({ job, shipmentId, readOnly }: { job: CustomsJob; shipmentId:
     setAttempted(true);
     setError(null);
     setBrokerError(null);
-    if (issues.length) return;
+    if (stale || issues.length) return;
     try {
-      await save.mutateAsync({ body: jobPutBody({ ...draft, charges: chargesIn as CustomsJob["charges"] }), version: job.version });
+      const saved = await save.mutateAsync({ body: jobPutBody({ ...draft, charges: chargesIn as CustomsJob["charges"] }), version: job.version });
+      reset(saved);
       toast(t("job.saved"), { tone: "ok" });
       setAttempted(false);
     } catch (err) {
@@ -204,12 +217,12 @@ function JobEditor({ job, shipmentId, readOnly }: { job: CustomsJob; shipmentId:
   return (
     <div className="flex flex-col gap-5 pb-20">
       {!job.exists && <Callout tone="info">{t("job.empty")}</Callout>}
-      {conflict && (
+      {stale && (
         <Callout
           tone="warn"
           title={t("job.conflictTitle")}
           action={
-            <Button size="sm" onClick={() => void client.invalidateQueries({ queryKey: customsKeys.job(shipmentId) })}>
+            <Button size="sm" onClick={() => newer ? reset(latest) : void client.invalidateQueries({ queryKey: customsKeys.job(shipmentId) })}>
               {t("form.reload")}
             </Button>
           }
@@ -331,11 +344,11 @@ function JobEditor({ job, shipmentId, readOnly }: { job: CustomsJob; shipmentId:
           <span className="text-[12.5px] text-ink-4">{dirty ? t("job.unsaved") : t("job.firstSave")}</span>
           <div className="flex gap-2">
             {dirty && (
-              <Button variant="ghost" onClick={() => setDraft(toDraft(job))} disabled={save.isPending}>
+              <Button variant="ghost" onClick={() => reset(latest)} disabled={save.isPending}>
                 {t("job.discard")}
               </Button>
             )}
-            <Button variant="primary" onClick={() => void submit()} loading={save.isPending}>
+            <Button variant="primary" onClick={() => void submit()} disabled={stale} loading={save.isPending}>
               {t("job.save")}
             </Button>
           </div>

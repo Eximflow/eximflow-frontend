@@ -14,7 +14,7 @@ import { deskGroupOf } from "@/lib/api/approvals/logic";
 
 const THRESHOLD = 96;
 
-export function SwipeCard({ a, now, limit, canDecide, aiOn, onOpen, onApprove, onConfirm, onSkip }: { a: Approval; now: number; limit: LimitRefusal | null; canDecide: boolean; aiOn: boolean; onOpen: () => void; onApprove: () => void; onConfirm: () => void; onSkip: () => void }) {
+export function SwipeCard({ a, now, limit, canDecide, hasDraft, aiOn, onOpen, onApprove, onConfirm, onSkip }: { a: Approval; now: number; limit: LimitRefusal | null; canDecide: boolean; hasDraft?: boolean; aiOn: boolean; onOpen: () => void; onApprove: () => void; onConfirm: () => void; onSkip: () => void }) {
   const { t, tx, txOr } = useAiT();
   const deskName = useDeskName();
   const dir = useDir();
@@ -22,7 +22,7 @@ export function SwipeCard({ a, now, limit, canDecide, aiOn, onOpen, onApprove, o
   const [dx, setDx] = useState(0);
   const [refused, setRefused] = useState(false);
   const start = useRef<{ x: number; y: number; id: number; locked: boolean | null } | null>(null);
-  const action: SwipeAction = canDecide ? swipeAction(a, limit) : "open";
+  const action: SwipeAction = canDecide && !hasDraft ? swipeAction(a, limit) : "open";
   const risks = risksOf(a, { limit });
   const cd = a.expires_at ? formatCountdown(a.expires_at, now) : null;
   const expired = urgencyOf(a, now) === "expired";
@@ -52,6 +52,7 @@ export function SwipeCard({ a, now, limit, canDecide, aiOn, onOpen, onApprove, o
     if (f > THRESHOLD) {
       if (action === "approve") onApprove();
       else if (action === "confirm") onConfirm();
+      else if (hasDraft) onOpen();
       else {
         setRefused(true);
         setTimeout(() => setRefused(false), 2400);

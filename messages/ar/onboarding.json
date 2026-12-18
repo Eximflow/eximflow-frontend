@@ -431,7 +431,8 @@
         "clear": "مسح التحديد",
         "limit": "حتى 200 في المرة الواحدة",
         "summaryAccept": "تم إنشاء {created} · تم ربط {linked} · {failed} تحتاج إلى إصلاح",
-        "summaryReject": "تم رفض {rejected} · {failed} تحتاج إلى إصلاح"
+        "summaryReject": "تم رفض {rejected} · {failed} تحتاج إلى إصلاح",
+        "reviewAI": "راجع اقتراحات الذكاء الاصطناعي واقبل كل اقتراح على حدة."
       },
       "errors": {
         "proposal_decided": "قرر شخص آخر بشأن هذا السجل بالفعل",

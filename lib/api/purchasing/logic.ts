@@ -117,12 +117,12 @@ export interface PurchaseOrderGuards {
   readOnlyReason: "archived" | "closed" | "no_permission" | null;
 }
 
-export function purchaseOrderGuards(po: Pick<PurchaseOrderRead, "status" | "archived_at" | "costs_visible">, perms: Permissions): PurchaseOrderGuards {
+export function purchaseOrderGuards(po: Pick<PurchaseOrderRead, "status" | "archived_at" | "costs_visible"> & Partial<Pick<PurchaseOrderRead, "supplier_id">>, perms: Permissions): PurchaseOrderGuards {
   const write = has(perms, PERM.tradeWrite);
   const archived = !!po.archived_at;
   const open = OPEN.has(po.status);
   return {
-    canEditLines: write && !archived && PRICES_EDITABLE.has(po.status),
+    canEditLines: write && po.costs_visible && po.supplier_id !== null && !archived && PRICES_EDITABLE.has(po.status),
     canEditDates: write && !archived && open,
     canAcknowledge: write && !archived && ACKNOWLEDGEABLE.has(po.status),
     canArchive: write && !archived && po.status === "draft",

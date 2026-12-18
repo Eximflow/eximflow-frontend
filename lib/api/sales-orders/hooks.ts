@@ -120,7 +120,14 @@ export function useCreateSalesOrder() {
 export function useUpdateSalesOrder(id: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ body, version }: { body: SalesOrderUpdate; version: number }) => salesOrdersApi.update(id, body, version),
+    mutationFn: async ({ body, version, buyerPo }: { body: SalesOrderUpdate; version: number; buyerPo?: FormData }) => {
+      if (!buyerPo) return salesOrdersApi.update(id, body, version);
+      const saved = await callOp("attach_buyer_po", {
+        path: { sales_order_id: id }, form: buyerPo, ifMatch: etagFor(version),
+      });
+      await qc.invalidateQueries({ queryKey: ["files"] });
+      return saved;
+    },
     onMutate: async ({ body }) => {
       const snap = await snapshot(qc, SALES_DOMAIN);
       const header = Object.fromEntries(Object.entries(body).filter(([k, v]) => k !== "lines" && v !== undefined)) as Partial<SalesOrder>;

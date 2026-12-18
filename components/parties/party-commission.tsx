@@ -12,6 +12,8 @@ import { useErrorText } from "@/lib/i18n/errors";
 import { ApiError } from "@/lib/api/core/errors";
 import { useParties, useParty, type PartyDetail } from "@/lib/api/parties";
 import { directoryName } from "@/lib/api/sales/directory";
+import { useMe } from "@/lib/api/me";
+import { todayIn } from "@/lib/api/payments/dates";
 import { useAgentAgreements, useArchiveAgreement, useCreateAgreement, useUpdateAgreement } from "@/lib/api/commissions/hooks";
 import { termValue, validateAgreement, withFieldError } from "@/lib/api/commissions/logic";
 import { AGREEMENT_STATUSES, COMMISSION_BASES, EARNED_ON, isRateBasis, termsHidden, type CommissionAgreement, type CommissionAgreementCreate, type CommissionAgreementStatus, type CommissionBasis, type CommissionEarnedOn } from "@/lib/api/commissions/types";
@@ -232,6 +234,7 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
     ],
     [t, party],
   );
+  const zone = useMe().data?.tenant.timezone;
   const initial = useMemo<FormValues>(
     () =>
       agreement
@@ -249,8 +252,8 @@ function AgreementDrawer({ party, agreement, open, onClose }: { party: PartyDeta
             scope_buyer_ids: agreement.scope_buyer_ids.join(","),
             notes: agreement.notes ?? "",
           }
-        : { basis: "fob_value", earned_on: "payment_received", status: "active", valid_from: new Date().toISOString().slice(0, 10), scope_countries: "", scope_buyer_ids: "" },
-    [agreement],
+        : { basis: "fob_value", earned_on: "payment_received", status: "active", valid_from: todayIn(zone ?? "UTC"), scope_countries: "", scope_buyer_ids: "" },
+    [agreement, zone],
   );
   const terms = (v: FormValues) => {
     const rate = isRateBasis(String(v.basis) as CommissionBasis);

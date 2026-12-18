@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp 回覆時限開放至 {time}",
     "windowClosedHint": "WhatsApp 回覆時限已結束：只可以已批准的範本開始對話。",
     "undoNote": "發送後 30 秒內可以收回。",
+    "anotherMessage": "有一則給此收件人的訊息正在等待傳送。我想再傳送一則。",
     "sendEmail": "發送電郵",
     "sendWhatsapp": "發送 WhatsApp",
     "scheduleSubmit": "預定訊息",

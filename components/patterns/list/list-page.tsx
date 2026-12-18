@@ -232,7 +232,7 @@ export function ListPage<Row>(p: ListPageProps<Row>) {
       )}
       <div className="min-w-0 px-4 py-4 md:px-6">{content}</div>
       {exportResource && exporting && (
-        <ExportDialog open onClose={() => setExporting(false)} resource={exportResource} noun={noun} columns={exportColumns} query={list.apiQuery as Record<string, QueryValue>} filterSummary={filterSummary} />
+        <ExportDialog open onClose={() => setExporting(false)} resource={exportResource} noun={noun} columns={exportColumns} query={list.apiQuery as Record<string, QueryValue>} filterSummary={filterSummary} partyClauses={exportResource === "parties" ? list.clauses : undefined} />
       )}
     </section>
   );

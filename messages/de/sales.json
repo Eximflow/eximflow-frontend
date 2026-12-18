@@ -1294,5 +1294,26 @@
     "noShipDate": "Kein Versanddatum",
     "rows": "Komponentenzeilen",
     "markReviewed": "Als geprüft markieren"
+  },
+  "lcSheet": {
+    "loading": "Akkreditivbedingungen werden geladen…",
+    "retry": "Erneut laden",
+    "title": "Akkreditivbedingungen",
+    "revision": "Version",
+    "open": "Öffnen",
+    "days": "Vorlagefrist in Tagen",
+    "save": "Änderungen speichern",
+    "ask": "Wurde diese Version bereits an den Käufer gesendet? Nur der Status wird aktualisiert.",
+    "cancel": "Abbrechen",
+    "confirm": "Versand bestätigen",
+    "sent": "Als gesendet markieren",
+    "older": "Version öffnen",
+    "port": "Löschhafen",
+    "create": "Version erstellen",
+    "generate": "Bedingungsblatt erstellen",
+    "conflict": "Eine neuere Version wurde erstellt. Der Hafen wurde nicht gespeichert.",
+    "load": "Aktuelle Version laden",
+    "stale": "Das Blatt wurde geändert. Ihre Eingabe von {days} Tagen wurde nicht gespeichert.",
+    "saved": "Gespeicherte Bedingungen verwenden"
   }
 }

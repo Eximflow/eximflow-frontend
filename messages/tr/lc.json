@@ -214,6 +214,7 @@
     "allDocuments": "Tüm belgelere ait şartlar"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Koşul belgesi", "received": "Alınan akreditif", "differences": "Farklar", "blocking": "Engelleyici", "warning": "Uyarı", "info": "Bilgi"},
     "progress": "{total} maddenin {done} tanesi karara bağlandı",
     "decision": {
       "ok": "Uygun",

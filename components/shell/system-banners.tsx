@@ -76,6 +76,10 @@ export function ConnectionBanner({ top = "bar" }: { top?: "bar" | "edge" }) {
 // ---------- unsaved work ----------
 
 const drafts = new Map<string, unknown>();
+export function hasUnsavedWork(): boolean {
+  return drafts.size > 0;
+}
+
 const DRAFTS_KEY = "ef.drafts";
 
 /** Register a draft that must survive a session expiry (null = nothing unsaved). */

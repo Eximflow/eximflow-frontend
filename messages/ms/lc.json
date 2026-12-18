@@ -214,6 +214,7 @@
     "allDocuments": "Syarat ke atas semua dokumen"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Helaian terma", "received": "Surat kredit diterima", "differences": "Perbezaan", "blocking": "Sekatan", "warning": "Amaran", "info": "Maklumat"},
     "progress": "{done} daripada {total} klausa telah diputuskan",
     "decision": {
       "ok": "OK",

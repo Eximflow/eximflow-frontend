@@ -11,7 +11,7 @@ import { createMockStore, mockPage } from "@/lib/api/core/mock";
 import { emitMockStreamEvent } from "@/lib/api/stream/mock";
 import { recordAuditMock } from "@/lib/api/audit";
 import { versionOf } from "@/lib/api/core/etag";
-import { bankIssueText, hasAccountIdentifier, isPayable, last4, MASKED_FIELDS, maskTail, normalizeBankValues, NON_DETAIL_FIELDS, recentlyChanged, shouldBecomeDefault, verifyNoteIssue, verifyRefusal, VERIFY_REFUSAL_TEXT } from "../logic/banking";
+import { coolingEndsAt, bankIssueText, hasAccountIdentifier, isPayable, last4, MASKED_FIELDS, maskTail, normalizeBankValues, NON_DETAIL_FIELDS, recentlyChanged, shouldBecomeDefault, verifyNoteIssue, verifyRefusal, VERIFY_REFUSAL_TEXT } from "../logic/banking";
 import { CONTACT_ISSUE_TEXT, validateContact } from "../logic/contacts";
 import { ADDRESS_ISSUE_TEXT, validateAddress } from "../logic/addresses";
 import { comparePartiesByName, groupKeys, groupLabel, matchesQuery, PARTY_ISSUE_TEXT, PARTY_ROLES, validateParty, type PartyIssueCode } from "../logic/party";
@@ -506,7 +506,7 @@ export function archiveAddress(partyId: string, addressId: string): void {
 /** The read the API sends: masked for people without `bank:reveal`, with `recently_changed` and `payable`. */
 export function bankRead(rec: BankRecord, at: number = Date.now()): PartyBankAccount {
   const reveal = actingAs().permissions.includes("bank:reveal");
-  const base = omit(rec, ["created_by"]);
+  const base = { ...rec, cooling_ends_at: coolingEndsAt(rec.details_changed_at) };
   const shown = Object.fromEntries(MASKED_FIELDS.map((f) => [f, reveal ? rec[f] : maskTail(rec[f])])) as Pick<PartyBankAccount, (typeof MASKED_FIELDS)[number]>;
   return {
     ...base,

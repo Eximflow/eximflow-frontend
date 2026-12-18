@@ -44,7 +44,7 @@ export type AddressKind = Schema<"AddressKind">;
 
 /* ---------------- bank accounts ---------------- */
 
-export type PartyBankAccount = Schema<"PartyBankAccountRead">;
+export type PartyBankAccount = Schema<"PartyBankAccountRead"> & { cooling_ends_at?: string };
 export type PartyBankAccountCreate = WithDefaults<Schema<"PartyBankAccountCreate">, "is_default">;
 export type PartyBankAccountUpdate = Schema<"PartyBankAccountUpdate">;
 export type BankVerify = Schema<"BankVerify">;

@@ -149,7 +149,7 @@ function Viewer({ doc }: { doc: DocumentDetail }) {
   const more: MenuEntry[] = [
     { key: "details", label: t("viewer.editDetails"), icon: <IconEdit size={14} />, onSelect: () => setDialog("details"), disabled: !metaGuard.ok },
     { key: "versions", label: t("viewer.versions"), icon: <IconHistory size={14} />, onSelect: () => write({ versions: "1" }) },
-    ...(!generated && !doc.archived_at && perms?.includes("documents:write") !== false ? [{ key: "upload", label: t("viewer.uploadVersion"), icon: <IconUpload size={14} />, onSelect: () => write({ upload: "1" }) }] : []),
+    ...(!generated && doc.is_current && !doc.archived_at && perms?.includes("documents:write") === true ? [{ key: "upload", label: t("viewer.uploadVersion"), icon: <IconUpload size={14} />, onSelect: () => write({ upload: "1" }) }] : []),
     { key: "copy", label: t("viewer.copyLink"), icon: <IconCopy size={14} />, onSelect: () => void navigator.clipboard?.writeText(window.location.href.split("?")[0]).then(() => toast(t("viewer.linkCopied"))) },
     { key: "sep", kind: "separator" },
     { key: "archive", label: t("viewer.archive"), icon: <IconArchive size={14} />, tone: "danger", disabled: !archiveGuard.ok, hint: archiveGuard.ok ? undefined : guardText(t, archiveGuard), onSelect: () => setDialog("archive") },

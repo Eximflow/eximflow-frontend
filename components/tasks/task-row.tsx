@@ -96,7 +96,7 @@ export function TaskRow({ task, people, now, readOnly, active, selected, selecta
     >
       {selectable && !readOnly && (
         // On touch there is no hover: the box shows, and the label around it is the 44 px target.
-        <label onClick={(e) => e.stopPropagation()} className={cn("flex cursor-pointer items-center justify-center transition-opacity max-md:hidden pointer-coarse:-mx-3 pointer-coarse:size-11 pointer-coarse:opacity-100", !selected && !selectionActive && "opacity-0 focus-within:opacity-100 group-hover/task:opacity-100")}>
+        <label onClick={(e) => e.stopPropagation()} className={cn("flex cursor-pointer items-center justify-center transition-opacity pointer-coarse:-mx-3 pointer-coarse:size-11 pointer-coarse:opacity-100", !selected && !selectionActive && "opacity-0 focus-within:opacity-100 group-hover/task:opacity-100")}>
           <input
             type="checkbox"
             checked={!!selected}

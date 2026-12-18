@@ -32,7 +32,7 @@ export function ExportControlTab({ product: p, readOnly }: { product: ProductDet
   const t = useT("products");
   const today = useToday();
   const canWrite = usePermission("master:write") && !readOnly;
-  const regimes = useExportRegimes();
+  const regimes = useExportRegimes({ origin: p.origin_country });
   const rows = useProductExportControls(p.id);
   const [dialog, setDialog] = useState<{ regime: ExportRegime; existing: Classification | null } | null>(null);
   const [removing, setRemoving] = useState<{ regime: ExportRegime | null; row: Classification } | null>(null);

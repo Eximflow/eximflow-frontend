@@ -214,6 +214,7 @@
     "allDocuments": "Điều kiện áp dụng cho mọi chứng từ"
   },
   "scrutiny": {
+    "comparison": {"sheet": "Bảng điều khoản", "received": "L/C đã nhận", "differences": "Khác biệt", "blocking": "Chặn", "warning": "Cảnh báo", "info": "Thông tin"},
     "progress": "{done} trên {total} điều khoản đã được quyết định",
     "decision": {
       "ok": "Đạt",

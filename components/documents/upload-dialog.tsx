@@ -4,6 +4,7 @@
 // Add a received document (or a new version of one) to a shipment, a sales order or a purchase order: the file,
 // its type (guessed from the name, the person confirms), the record, number, date and issuer. With Document
 // reading on the AI reads it next; with it off the person types the key fields on the document page.
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -13,9 +14,9 @@ import { Button, Checkbox, Combobox, DateInput, Dialog, FileDrop, Segmented, Sel
 import { IconClose, IconFile } from "@/components/ui/icons";
 import { useToast } from "@/components/ui/toast";
 import { AiMark } from "@/components/ai";
-import { documentsApi, useDocument, useDocumentTypes, useParties, useRecordBrief, useRecordOptions, useUploadDocument, type RecordKind } from "@/lib/api/documents";
+import { documentsApi, documentsKeys, type DocumentRead, useDocument, useDocumentTypes, useParties, useRecordBrief, useRecordOptions, useUploadDocument, type RecordKind } from "@/lib/api/documents";
 import { documentEtag, UPLOAD_ACCEPT, UPLOAD_MAX_BYTES, guessTypeFromName, validateFile, validateUploadMeta, type UploadProblem } from "@/lib/api/documents/logic";
-import { docTitle, reviewHref, useDocT, useErrorCopy, useTypeNames } from "./shared";
+import { docTitle, reviewHref, useDocT, useErrorCopy, useTypeNames, usePerms } from "./shared";
 // #151 cloud drives: the "From drive" tab
 import { DriveFilePicker, type DrivePick } from "@/components/drives/drive-file-picker";
 import { useDrives, useImportFromDrive } from "@/lib/api/drives/hooks";
@@ -32,6 +33,7 @@ const LINK_PARAM: Record<LinkKind, "shipment_id" | "sales_order_id" | "purchase_
 export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: boolean; onClose: () => void; shipmentId?: string | null; replacesId?: string | null }) {
   const t = useDocT();
   const router = useRouter();
+  const permissions = usePerms();
   const toast = useToast();
   const errorText = useErrorCopy();
   const typeName = useTypeNames();
@@ -49,7 +51,11 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
   const [recordQ, setRecordQ] = useState("");
   const [number, setNumber] = useState("");
   const [issued, setIssued] = useState<string | null>(null);
-  const [issuer, setIssuer] = useState("");
+  const [issuer, setIssuer] = useState<Option>();
+  const [conflict, setConflict] = useState<DocumentRead>();
+  const [pendingIssuer, setPendingIssuer] = useState<DocumentRead>();
+  const [savingIssuer, setSavingIssuer] = useState(false);
+  const qc = useQueryClient();
   const [issuerQ, setIssuerQ] = useState("");
   const [another, setAnother] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -70,7 +76,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
   const [driveError, setDriveError] = useState<string | null>(null);
   const showDriveTab = savable(drives.data?.providers ?? []).length > 0; // only with a connected drive
   const fromDrive = source === "drive" && showDriveTab;
-  const busy = upload.isPending || importDrive.isPending;
+  const busy = savingIssuer || upload.isPending || importDrive.isPending;
   const hasSource = fromDrive ? !!drivePick : !!file;
   const pickFromDrive = (pick: DrivePick) => {
     setServerError(null);
@@ -121,16 +127,52 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
     setTypeGuessed(false);
     setNumber("");
     setIssued(null);
-    setIssuer("");
+    setIssuer(undefined);
     setServerError(null);
     setFieldErrors({});
     setDrivePick(null); // #151
     setDriveError(null); // #151
   };
 
+  const finishUpload = async (doc: DocumentRead) => {
+    if (issuer) {
+      setSavingIssuer(true);
+      try {
+        const latest = pendingIssuer ? await documentsApi.get(doc.id) : doc;
+        const alreadySaved = latest.issuer_party_id === issuer.value && latest.issuer_name === issuer.label;
+        const issuerChanged = latest.issuer_party_id !== doc.issuer_party_id || latest.issuer_name !== doc.issuer_name;
+        if (!alreadySaved && issuerChanged) {
+          setConflict(latest);
+          return;
+        }
+        if (!alreadySaved) {
+          await documentsApi.update(doc.id, { issuer_party_id: issuer.value, issuer_name: issuer.label }, { ifMatch: documentEtag(latest) });
+        }
+        void qc.invalidateQueries({ queryKey: documentsKeys.lists() });
+        void qc.invalidateQueries({ queryKey: documentsKeys.detail(doc.id) });
+      } catch (e) {
+        setServerError(errorText(e));
+        setPendingIssuer(doc);
+        return;
+      } finally {
+        setSavingIssuer(false);
+      }
+    }
+    setPendingIssuer(undefined);
+    const title = docTitle(typeName(doc.document_type_code), doc);
+    toast(replacing ? t("upload.doneVersion", { title, version: doc.version }) : t("upload.done", { title }), {
+      tone: "ok",
+      description: reading.enabled ? t("upload.reading") : supportsManualFields(doc.document_type_code) ? t("upload.typeFields") : t("upload.noManualFields"),
+      action: { label: reading.enabled ? t("upload.openReview") : t("upload.open"), onClick: () => router.push(reading.enabled ? reviewHref(doc.id) : `/documents/${doc.id}`) },
+    });
+    if (another && !replacing) reset();
+    else onClose();
+  };
+
   const save = async () => {
     setServerError(null);
     setDriveError(null); // #151
+    if (replacesId && replacing?.id !== replacesId) return;
     if (!hasSource) {
       setFileProblem("empty");
       return;
@@ -157,22 +199,68 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
           ? (await importDrive.mutateAsync({ connection_id: drivePick.connectionId, file_id: drivePick.file.id, file_name: drivePick.file.name, ...meta })).document
           : await upload.mutateAsync({ file: file!, filename: file!.name, ...meta });
       // #151 end
-      const party = partyOptions.find((p) => p.value === issuer);
-      if (party) await documentsApi.update(doc.id, { issuer_party_id: party.value, issuer_name: party.label }, { ifMatch: documentEtag(doc) }).catch(() => undefined);
-      const title = docTitle(typeName(doc.document_type_code), doc);
-      toast(replacing ? t("upload.doneVersion", { title, version: doc.version }) : t("upload.done", { title }), {
-        tone: "ok",
-        description: reading.enabled ? t("upload.reading") : supportsManualFields(doc.document_type_code) ? t("upload.typeFields") : t("upload.noManualFields"),
-        action: { label: reading.enabled ? t("upload.openReview") : t("upload.open"), onClick: () => router.push(reading.enabled ? reviewHref(doc.id) : `/documents/${doc.id}`) },
-      });
-      if (another && !replacing) reset();
-      else onClose();
+      await finishUpload(doc);
     } catch (e) {
       if (isApiError(e, "validation")) setFieldErrors(e.fieldErrors);
       if (fromDrive && !(isApiError(e, "validation") && Object.keys(e.fieldErrors).length > 0)) setDriveError(refusal(e) ?? errorText(e)); // #151 refusals (size, type, virus) show on the file, in the server's words
       else setServerError(errorText(e));
     }
   };
+
+  if (pendingIssuer) {
+    const title = docTitle(typeName(pendingIssuer.document_type_code), pendingIssuer);
+    return (
+      <Dialog open={open} onClose={onClose} dismissible={!busy} title={t("upload.done", { title })}
+        footer={<>
+          <Button variant="secondary" onClick={onClose} disabled={busy}>{t("common.close")}</Button>
+          {conflict ? (
+            <Button variant="primary" onClick={() => router.push(`/documents/${conflict.id}`)}>{t("upload.open")}</Button>
+          ) : (
+            <Button variant="primary" onClick={() => finishUpload(pendingIssuer)} loading={busy}>{t("common.retry")}</Button>
+          )}
+        </>}>
+        <div role="alert" className="px-5 py-4">
+          <strong>{t("upload.issuer")} · {issuer?.label}</strong>
+          {conflict ? (
+            <p>{t("editor.conflictTitle")} · {conflict.issuer_name ?? conflict.issuer_party_id ?? "—"}</p>
+          ) : <p>{serverError}</p>}
+        </div>
+      </Dialog>
+    );
+  }
+
+  if (!permissions?.includes("documents:write") || (replacing && !replacing.is_current)) {
+    const stale = replacing && !replacing.is_current;
+    return (
+      <Dialog open={open} onClose={onClose} title={t("upload.title")}
+        footer={<>
+          <Button variant="secondary" onClick={onClose}>{t("common.close")}</Button>
+          {stale && replacing.current_version_id && (
+            <Button variant="primary" onClick={() => router.push(`/documents/${replacing.current_version_id}`)}>{t("viewer.openLatest")}</Button>
+          )}
+        </>}>
+        <p role="status" className="px-5 py-4">
+          {stale ? t("guards.not_current") : permissions ? t("guards.permission") : t("templates.loading")}
+        </p>
+      </Dialog>
+    );
+  }
+
+  if (replacesId && !replacing) {
+    return (
+      <Dialog open={open} onClose={onClose} title={t("upload.title")}
+        footer={<>
+          <Button variant="secondary" onClick={onClose}>{t("common.cancel")}</Button>
+          {replaces.isError && (
+            <Button variant="primary" loading={replaces.isFetching} onClick={() => void replaces.refetch()}>{t("common.retry")}</Button>
+          )}
+        </>}>
+        <div className="px-5 py-4">
+          {replaces.isError ? <p role="alert">{errorText(replaces.error)}</p> : <p role="status">{t("templates.loading")}</p>}
+        </div>
+      </Dialog>
+    );
+  }
 
   const fileError = fileProblem ? t(`upload.problems.${fileProblem}`) : null;
 
@@ -314,7 +402,7 @@ export function UploadDialog({ open, onClose, shipmentId, replacesId }: { open: 
           <TextInput label={t("upload.number")} value={number} onChange={setNumber} maxLength={100} mono error={fieldErrors.doc_number} />
           <DateInput label={t("upload.issued")} value={issued} onChange={setIssued} error={fieldErrors.issued_on} />
         </div>
-        <Combobox label={t("upload.issuer")} value={issuer} onChange={(v) => setIssuer(v)} options={partyOptions} onQueryChange={setIssuerQ} serverFiltered loading={parties.isFetching} placeholder={t("upload.issuerPlaceholder")} clearable />
+        <Combobox label={t("upload.issuer")} value={issuer?.value ?? ""} selectedOption={issuer} onChange={(_, option) => setIssuer(option)} options={partyOptions} onQueryChange={setIssuerQ} serverFiltered loading={parties.isFetching} placeholder={t("upload.issuerPlaceholder")} clearable />
 
         <p className={cn("m-0 flex items-start gap-2 rounded-control px-3 py-2 text-[12.5px] leading-[18px]", reading.enabled ? "bg-ai-tint text-ink-2" : "bg-subtle text-ink-3")}>
           {reading.enabled && <AiMark size={14} className="mt-0.5 shrink-0" />}

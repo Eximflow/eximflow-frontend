@@ -648,7 +648,10 @@
     "result": "Ergebnis",
     "conforms": "Das Los entspricht der Spezifikation.",
     "notConforms": "Das Los erfüllt die Spezifikation noch nicht.",
-    "movesToInspections": "Ergebnisse werden bei den Prüfungen erfasst. Dieser Bildschirm zieht bald dorthin um."
+    "movesToInspections": "Ergebnisse werden bei den Prüfungen erfasst. Dieser Bildschirm zieht bald dorthin um.",
+    "traceWarning": "Prüfung und Lagercharge weichen ab. Das Zertifikat verwendet die Prüfwerte. Prüfen Sie diese Felder vor der Ausstellung.",
+    "stockSource": "Lagercharge",
+    "checkSource": "Prüfung"
   },
   "preview": {
     "title": "Bestellung {ref}",
@@ -659,13 +662,13 @@
     "templateStandard": "Standard",
     "templatePacking": "Mit Verpackungsangaben",
     "docDate": "Dokumentdatum",
-    "aiAssist": "Beschreibungen von KI glätten lassen",
-    "aiAssistHint": "Von KI vorgeschlagen; Sie sehen das Ergebnis, bevor Sie erzeugen.",
-    "versionNote": "Erzeugte Version {v}; erneutes Erzeugen legt die nächste Version an.",
+    "aiAssist": "KI eine Vorlage vorschlagen lassen",
+    "aiAssistHint": "Die KI wird beim Erstellen des Dokuments aktiv. Prüfen Sie das Ergebnis vor dem Versand.",
+    "versionNote": "Erzeugte Version {v}. Eine neue Version wird nur gespeichert, wenn sich die Datei ändert.",
     "notGenerated": "Noch nicht erzeugt: Die Vorschau zeigt, wie es aussehen wird.",
     "download": "Herunterladen",
     "generate": "Dokument erzeugen",
-    "regenerate": "Neue Version erzeugen",
+    "regenerate": "Erneut erzeugen",
     "generated": "Dokument {ref} erzeugt",
     "send": "An Lieferanten senden",
     "issueFirst": "Geben Sie die Bestellung aus, bevor Sie sie senden."

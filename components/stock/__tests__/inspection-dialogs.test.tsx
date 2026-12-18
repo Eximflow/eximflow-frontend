@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/components/patterns/__tests__/utils";
 import { setApiMode } from "@/lib/api/core/config";
 import { resetProductsMock, setMockPermissions } from "@/lib/api/products";
-import { mockStockApi, resetStockMock } from "@/lib/api/stock";
+import { mockStockApi, resetStockMock, stockKeys } from "@/lib/api/stock";
 import { lotId } from "@/lib/api/stock/fixtures";
 import { setCurrentDemo } from "@/lib/auth/demo";
 import { InspectionDetailDialog } from "../inspection-detail-dialog";
@@ -204,4 +204,21 @@ it("blocks save and completion without losing an orphan remark or deleting a pre
   await user.click(save);
   await waitFor(() => expect(update).toHaveBeenCalledTimes(2));
   expect(update.mock.calls[1][1].results).toMatchObject([{ result: null }]);
+});
+
+it("keeps the opened inspection version when another editor saves during input", async () => {
+  const made = await mockStockApi.createInspection({ product_id: (await mockStockApi.lot(lotId(1))).product_id, inspection_type: "incoming", lot_id: lotId(1), results_source: "internal_lab", results: [] });
+  const user = userEvent.setup();
+  const { client } = renderWithProviders(<InspectionDetailDialog id={made.id} onClose={vi.fn()} />);
+  const field = await screen.findByLabelText("Result for Water");
+  await user.type(field, "91");
+  const remote = await mockStockApi.updateInspection(made.id, { notes: "Concurrent change" }, made.version);
+  client.setQueryData(stockKeys.inspection(made.id), remote);
+  const save = vi.spyOn(mockStockApi, "updateInspection");
+  await user.click(screen.getByRole("button", { name: "Save results" }));
+  await waitFor(() => expect(save).toHaveBeenCalledOnce());
+  expect(save.mock.calls[0][2]).toBe(made.version);
+  await waitFor(() => expect(field).toBeEnabled());
+  expect(field).toHaveValue("91");
+  expect((await mockStockApi.inspection(made.id)).version).toBe(remote.version);
 });

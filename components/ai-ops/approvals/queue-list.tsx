@@ -2,6 +2,7 @@
 
 /** AI-02 queue: grouped rows (desk or urgency) for the desktop list pane, and the recent-decisions undo tray. */
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { DeliveryStatus } from "./delivery-status";
 import type { Approval } from "@/lib/api/approvals";
 import { risksOf, urgencyOf, urgencyTone, undoState, type QueueGroup, type QueueGroupBy } from "@/lib/api/approvals/logic";
 import { formatCountdown } from "@/lib/format";
@@ -169,7 +170,6 @@ export interface RecentDecision {
   undone?: boolean;
 }
 
-/** "Sending in 0:28 · Undo", then "Sent for you". Internal decisions read "Done" at once. */
 export function UndoTray({ items, onUndo, onDismiss, onOpen, inline }: { items: RecentDecision[]; onUndo: (a: Approval) => void; onDismiss: (id: string) => void; onOpen: (id: string) => void; inline?: boolean }) {
   const { t, tx } = useAiT();
   const now = useNow(items.length ? 250 : 60_000);
@@ -196,11 +196,11 @@ export function UndoTray({ items, onUndo, onDismiss, onOpen, inline }: { items: 
               : u.phase === "sending"
                 ? t("approvals.undo.sending", { time: clock(u.remainingMs) })
                 : u.phase === "sent"
-                  ? t("approvals.undo.sent")
+                  ? <DeliveryStatus approval={a} />
                   : t("approvals.tray.done");
         return (
           <div key={a.id} role="status" className="pointer-events-auto flex w-full max-w-[560px] animate-up items-center gap-3 rounded-card bg-ink px-4 py-2.5 text-[13px] text-on-ink shadow-overlay" data-undo-tray={a.id}>
-            {a.status === "rejected" || d.undone ? <IconClose size={13} className="shrink-0 opacity-70" /> : <IconCheck size={13} className="shrink-0 text-ok" />}
+            {a.status === "rejected" || d.undone ? <IconClose size={13} className="shrink-0 opacity-70" /> : a.outbox_item_id ? null : <IconCheck size={13} className="shrink-0 text-ok" />}
             <button type="button" onClick={() => onOpen(a.id)} className="min-w-0 flex-1 truncate text-start text-on-ink hover:underline">
               <span className="font-medium">{status}</span>
               <span className="opacity-70"> · {a.recipient.party_name ?? tx(`actions.${a.action_type}`)}</span>

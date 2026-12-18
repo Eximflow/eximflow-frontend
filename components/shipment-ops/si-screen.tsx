@@ -708,7 +708,7 @@ function SendDrawer({ facts, si, blocking, onClose, onDraft, drafting }: { facts
               </div>
             </section>
           )}
-          <Segmented label={t("si.channel")} value={channel} onChange={setChannel} items={[{ key: "email", label: t("si.email") }, { key: "whatsapp", label: t("si.whatsapp") }]} />
+          <Segmented label={t("si.channel")} value={channel} onChange={setChannel} items={[{ key: "email", label: t("si.email") }]} />
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
             <legend className="mb-2 p-0 text-[13px] font-medium">{t("si.recipients")}</legend>
             {(fwd?.contacts ?? []).map((c) => {

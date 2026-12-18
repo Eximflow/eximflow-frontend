@@ -93,7 +93,15 @@ export function VersionHistory({ documentId, onOpenVersion }: { documentId: stri
                     size="sm"
                     variant="ghost"
                     icon={<IconDownload size={13} />}
-                    onClick={() => download.mutate(v.id, { onSuccess: (s) => window.open(s.url, "_blank", "noopener"), onError: (e) => toast(errorText(e), { tone: "block" }) })}
+                    onClick={async () => {
+                      try {
+                        // Each click needs its own result when requests overlap.
+                        const signed = await download.mutateAsync(v.id);
+                        window.open(signed.url, "_blank", "noopener");
+                      } catch (e) {
+                        toast(errorText(e), { tone: "block" });
+                      }
+                    }}
                     aria-label={t("versions.download", { n: v.version })}
                   >
                     <span className="max-md:sr-only">{t("versions.downloadShort")}</span>

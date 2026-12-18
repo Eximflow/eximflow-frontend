@@ -182,6 +182,11 @@ function SupplierDialog({ product: p, link, costs, onClose }: { product: Product
   const [errs, setErrs] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
+  // The displayed price can come from a purchase order. Preserve the stored manual
+  // fallback when the user changes only unrelated supplier details.
+  const priceChanged =
+    f.last_price !== (link?.last_price ?? "") ||
+    (!!f.last_price && f.currency !== link?.last_price_currency);
   const local: Record<string, string> = {};
   if (!f.supplier_id) local.supplier_id = t("suppliers.supplierRequired");
   if (f.last_price && !f.currency) local.currency = t("suppliers.currencyRequired");
@@ -198,17 +203,17 @@ function SupplierDialog({ product: p, link, costs, onClose }: { product: Product
       lead_time_days: f.lead_time_days ? Number(f.lead_time_days) : null,
       moq: f.moq || null,
       moq_unit: f.moq ? (link?.moq_unit ?? p.unit) : null,
-      preferred: f.preferred,
+      ...(link && f.preferred !== link.preferred ? { preferred: f.preferred } : {}),
       approved_on: f.approved_on || null,
       notes: f.notes || null,
       // A role without cost access is refused any price key, even null: send them only for a price being set or cleared.
-      ...(costs && (f.last_price || link?.last_price)
-        ? { last_price: f.last_price || null, last_price_currency: f.last_price ? f.currency : null, last_price_unit: f.last_price ? (link?.last_price_unit ?? p.unit) : null }
+      ...(costs && priceChanged
+        ? { last_price: f.last_price || null, last_price_on: null, last_price_currency: f.last_price ? f.currency : null, last_price_unit: f.last_price ? (link?.last_price_unit ?? p.unit) : null }
         : {}),
     };
     try {
       if (link) await update.mutateAsync({ linkId: link.id, body: shared satisfies SupplierUpdate, version: link.version });
-      else await add.mutateAsync({ ...shared, supplier_id: f.supplier_id } satisfies SupplierCreate);
+      else await add.mutateAsync({ ...shared, preferred: f.preferred, supplier_id: f.supplier_id } satisfies SupplierCreate);
       onClose();
     } catch (err) {
       const fields = fieldErrorsOf(err);
@@ -250,7 +255,10 @@ function SupplierDialog({ product: p, link, costs, onClose }: { product: Product
         <Select
           label={t("suppliers.approval")}
           value={f.approval_status}
-          onChange={(v) => set("approval_status", v as SupplierApproval)}
+          onChange={(v) => {
+            const status = v as SupplierApproval;
+            setF((prev) => ({ ...prev, approval_status: status, preferred: prev.preferred && canBePreferred(status) }));
+          }}
           options={APPROVALS.map((a) => ({ value: a, label: t(`suppliers.approvals.${a}`) }))}
           error={errs.approval_status}
         />
@@ -258,7 +266,7 @@ function SupplierDialog({ product: p, link, costs, onClose }: { product: Product
         <NumberInput label={t("suppliers.lastPriceUnit", { unit: unitLabel(link?.last_price_unit ?? p.unit) })} value={f.last_price} onChange={(v) => set("last_price", v)} scale={4} min="0" error={errs.last_price} hidden={!costs} optional />
         <CurrencyPicker label={t("suppliers.currency")} value={f.currency} onChange={(v) => set("currency", v)} error={errs.currency ?? errs.last_price_currency} hidden={!costs} />
         <NumberInput label={t("suppliers.leadTime")} value={f.lead_time_days} onChange={(v) => set("lead_time_days", v)} scale={0} min="0" suffix={<span className="text-[12px] text-ink-4">{t("suppliers.days")}</span>} error={errs.lead_time_days} optional />
-        <NumberInput label={t("suppliers.moq")} value={f.moq} onChange={(v) => set("moq", v)} scale={3} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} error={errs.moq} optional />
+        <NumberInput label={t("suppliers.moq")} value={f.moq} onChange={(v) => set("moq", v)} scale={4} min="0" suffix={<span className="text-[12px] text-ink-4">{unit}</span>} error={errs.moq} optional />
         <div className="col-span-full flex flex-col gap-1">
           <Checkbox checked={f.preferred} onChange={(v) => set("preferred", v)} label={t("suppliers.makePreferred")} description={t("suppliers.preferredHint")} invalid={!!errs.preferred} />
           {errs.preferred && (

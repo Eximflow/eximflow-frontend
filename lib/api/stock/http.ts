@@ -72,7 +72,7 @@ export const httpStockApi: StockApi = {
     // A cancellation between the two reads must not become a certificate.
     if (check.lot_id !== lot_id || check.status !== "completed") return empty;
     const { ref, results, outcome, product_id } = check;
-    return { lot_id, results: [], inspection: { ref, results, outcome, product_id }, coa_document_id: check.coa?.document_id ?? null };
+    return { lot_id, results: [], inspection: { id: check.id, batch_number: check.batch_number, manufactured_on: check.manufactured_on, expires_on: check.expires_on, disposition: check.disposition, ref, results, outcome, product_id }, coa_document_id: check.coa?.document_id ?? null };
   },
   createLot: (body, opts) => api.post("/lots", { body, idempotencyKey: opts?.idempotencyKey, signal: opts?.signal }),
   updateLot: (lot_id, body, version) => api.patch("/lots/{lot_id}", { path: { lot_id }, body, ifMatch: etagFor(version) }),

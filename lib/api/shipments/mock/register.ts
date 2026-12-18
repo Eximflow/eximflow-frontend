@@ -68,7 +68,7 @@ export function registerShipmentsMockOps(): void {
   });
   const id = (p: { shipment_id: string }) => p.shipment_id;
 
-  defineMockOp("list_shipments", ({ query }) => m.list(query ?? {}));
+  defineMockOp("list_shipments", ({ query }) => m.list({ ...query, destination_country: query?.destination_country ?? undefined, etd_from: query?.etd_from ?? undefined, etd_to: query?.etd_to ?? undefined }));
   defineMockOp("get_shipment", ({ path }) => m.get(id(path!)));
   defineMockOp("shipment_summary", ({ path }) => m.summary(id(path!)));
   defineMockOp("create_shipment", ({ body, idempotencyKey }) => m.create(body!, { idempotencyKey: idempotencyKey || undefined }));

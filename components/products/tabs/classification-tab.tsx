@@ -111,7 +111,7 @@ function CountryCard({ c, product: p, readOnly, onEdit }: { c: ClassificationRea
           {policy?.basis === "default" && <span className="text-[12px] text-ink-4">{t("classification.policyDefault")}</span>}
         </div>
         {policy?.conditions && <p className="m-0 text-[12.5px] text-ink-3">{policy.conditions}</p>}
-        {policy?.source && <p className="m-0 text-[11.5px] text-ink-4">{t("classification.source", { source: policy.source })}</p>}
+        {policy?.source && <p className="m-0 [overflow-wrap:anywhere] text-[11.5px] text-ink-4">{t("classification.source", { source: policy.source })}</p>}
       </div>
       {c.incentive_rates.length > 0 && (
         <div className="border-t border-line-soft px-4 py-3 md:px-5">
@@ -211,7 +211,16 @@ function ClassificationDialog({ product: p, row, taken, onClose }: { product: Pr
   const exportIssue = exportCode ? validateTariffCode(exportCode, "export_code") : null;
   const importIssue = importCode ? validateTariffCode(importCode, "import_code") : null;
   const countryError = !country ? t("classification.countryRequired") : !row && taken.includes(country) ? t("classification.countryTaken") : null;
-  const invalid = !!(exportIssue || importIssue || countryError);
+  const changeCountry = (next: string) => {
+    if (country === next) return;
+    setCountry(next);
+    setExportCode("");
+    setImportCode("");
+    setServer({});
+    setFormError(null);
+  };
+
+  const invalid = (!exportCode && !importCode) || !!(exportIssue || importIssue || countryError);
 
   const submit = async () => {
     setServer({});
@@ -264,10 +273,10 @@ function ClassificationDialog({ product: p, row, taken, onClose }: { product: Pr
               {countryName(row.country)}
             </div>
           ) : (
-            <CountryPicker label={t("classification.country")} required value={country} onChange={setCountry} error={country ? (countryError ?? undefined) : undefined} />
+            <CountryPicker label={t("classification.country")} required value={country} onChange={changeCountry} error={country ? (countryError ?? undefined) : undefined} />
           )}
-          <HSCodePicker label={t("classification.exportCode")} value={exportCode} onChange={(v) => setExportCode(normalizeHs(v))} country={country || undefined} error={(exportIssue ? issueText(exportIssue) : undefined) ?? server.export_code} hint={t("classification.codeHint")} />
-          <HSCodePicker label={t("classification.importCode")} value={importCode} onChange={(v) => setImportCode(normalizeHs(v))} country={country || undefined} error={(importIssue ? issueText(importIssue) : undefined) ?? server.import_code} />
+          <HSCodePicker key={`export-${country}`} label={t("classification.exportCode")} value={exportCode} onChange={(v) => setExportCode(normalizeHs(v))} country={country || undefined} error={(exportIssue ? issueText(exportIssue) : undefined) ?? server.export_code} hint={t("classification.codeHint")} />
+          <HSCodePicker key={`import-${country}`} label={t("classification.importCode")} value={importCode} onChange={(v) => setImportCode(normalizeHs(v))} country={country || undefined} error={(importIssue ? issueText(importIssue) : undefined) ?? server.import_code} />
           <Textarea label={t("classification.notes")} value={notes} onChange={setNotes} maxLength={1000} optional />
         </div>
       </Dialog>
@@ -290,6 +299,7 @@ function ConflictInline({ onReload }: { onReload: () => void }) {
     <Dialog
       open
       onClose={onReload}
+      className="max-md:mb-auto"
       title={t("classification.conflictTitle")}
       footer={
         <Button variant="primary" onClick={onReload}>

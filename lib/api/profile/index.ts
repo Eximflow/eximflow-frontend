@@ -19,6 +19,7 @@ let signaturePreview: string | null = null;
 let mockPrefs: NotificationPreferences | null = null;
 
 const KIND_LABEL: Record<NotificationKind, string> = {
+  report_schedule_problem: "Scheduled report problems",
   task_assigned: "Tasks assigned to me",
   task_reminder: "Task reminders",
   mention: "Mentions",

@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { getApiMode } from "@/lib/api/core/config";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/i18n";
 import { IconPause, IconPlay } from "@/components/ui/icons";
@@ -26,6 +27,12 @@ export const VoicePlayer = forwardRef<PlayerHandle, { src: string; durationMs: n
   const [playing, setPlaying] = useState(false);
   const [pos, setPos] = useState(0);
   const [simulated, setSimulated] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const onFailure = useCallback(() => {
+    setPlaying(false);
+    if (getApiMode() === "mock") setSimulated(true);
+    else setFailed(true);
+  }, []);
   const total = Math.max(durationMs, 1);
   const tick = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -43,7 +50,8 @@ export const VoicePlayer = forwardRef<PlayerHandle, { src: string; durationMs: n
   };
 
   const play = useCallback(() => {
-    if (simulated || !audio.current) {
+    if (!audio.current) return;
+    if (simulated) {
       stopSim();
       const started = Date.now();
       const from = pos >= total ? 0 : pos;
@@ -58,14 +66,12 @@ export const VoicePlayer = forwardRef<PlayerHandle, { src: string; durationMs: n
       setPlaying(true);
       return;
     }
-    void audio.current.play().then(
-      () => setPlaying(true),
-      () => {
-        setSimulated(true);
-        setPlaying(false);
-      },
-    );
-  }, [pos, simulated, total, update]);
+    if (failed) audio.current.load();
+    void audio.current.play().then(() => {
+      setFailed(false);
+      setPlaying(true);
+    }, onFailure);
+  }, [pos, simulated, total, update, failed, onFailure]);
 
   const pause = useCallback(() => {
     stopSim();
@@ -90,12 +96,12 @@ export const VoicePlayer = forwardRef<PlayerHandle, { src: string; durationMs: n
   }));
 
   return (
-    <div className="flex items-center gap-3 rounded-card border border-line bg-subtle px-3 py-2.5">
+    <div className="flex flex-wrap items-center gap-3 rounded-card border border-line bg-subtle px-3 py-2.5">
       <audio
         ref={audio}
         src={src}
         preload="none"
-        onError={() => setSimulated(true)}
+        onError={onFailure}
         onTimeUpdate={(e) => update(Math.round(e.currentTarget.currentTime * 1000))}
         onEnded={() => setPlaying(false)}
         className="hidden"
@@ -125,6 +131,7 @@ export const VoicePlayer = forwardRef<PlayerHandle, { src: string; durationMs: n
         className={cn("h-1.5 min-w-0 flex-1 cursor-pointer accent-[var(--color-ink)]")}
       />
       <span className="mono w-10 shrink-0 text-[12px] text-ink-4">{clock(total)}</span>
+    {failed && <p role="alert" className="m-0 w-full text-sm text-block-ink">{t("voice.playFailed")}</p>}
     </div>
   );
 });

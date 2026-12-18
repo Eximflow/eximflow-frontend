@@ -657,6 +657,8 @@
     "duplicateList": "Olası mükerrer kayıtlar",
     "openExisting": "{name} adlı carisini aç",
     "addAnyway": "Yine de ekle",
+    "duplicateUnavailable": "Yinelenen kayıt kontrolü tamamlanamadı.",
+    "duplicateRetry": "Yinelenen kayıtları tekrar kontrol et",
     "duplicateBlocked": "Önce olası mükerrer kaydı kontrol edin",
     "contactNotSaved": "Cari eklendi. Potansiyel müşterinin e-postası ve telefonu kişi olarak kaydedilmedi; bunları cariden ekleyin.",
     "contactPartial": "Cari eklendi. Potansiyel müşterinin e-postası veya telefonu geçerli biçimde olmadığı için kaydedilmedi; bunu cariden ekleyin."

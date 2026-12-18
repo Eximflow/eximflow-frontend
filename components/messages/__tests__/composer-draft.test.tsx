@@ -65,36 +65,10 @@ describe("composer Draft with AI", () => {
     await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
   });
 
-  it("whatsapp: no subject is sent and none is applied", async () => {
-    const bodies: { current?: Record<string, unknown> }[] = [];
-    defineMockOp("create_ai_draft", ({ body }) => (bodies.push(body as never), draftOf() as never));
+  it("launch hold excludes WhatsApp from composer and leaves email available", async () => {
     open();
-    fireEvent.click(await screen.findByRole("tab", { name: "WhatsApp" }));
-    expect(screen.queryByRole("textbox", { name: "Subject" })).toBeNull();
-    await draftFromText();
-    await chooseAll();
-    expect(bodies[0]!.current).toEqual({ channel: "whatsapp" });
-    await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
-    fireEvent.click(screen.getByRole("tab", { name: "Email" }));
-    expect(field_("Subject").value).toBe("");
-  });
-
-  it("switching to WhatsApp while the draft is out drops the subject on apply", async () => {
-    let release!: () => void;
-    const gate = new Promise<void>((r) => (release = r));
-    defineMockOp("create_ai_draft", async () => {
-      await gate;
-      return draftOf() as never;
-    });
-    open();
-    await screen.findByRole("textbox", { name: "Subject" });
-    await draftFromText();
-    fireEvent.click(screen.getByRole("tab", { name: "WhatsApp" }));
-    release();
-    await chooseAll();
-    await waitFor(() => expect(field_("Message").value).toBe("Drafted body"));
-    fireEvent.click(screen.getByRole("tab", { name: "Email" }));
-    expect(field_("Subject").value).toBe("");
+    expect(await screen.findByRole("textbox", { name: "Subject" })).toBeVisible();
+    expect(screen.queryByRole("tab", { name: "WhatsApp" })).toBeNull();
   });
 
   it("a template's body is not replaced", async () => {

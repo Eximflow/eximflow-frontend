@@ -37,28 +37,31 @@ export function LinkDialog({ threadId, onClose }: { threadId: string; onClose: (
   const link = useLinkThread();
   const best = analysis.data ? confidentCandidate(analysis.data) : null;
   const [picked, setPicked] = useState<string | null>(null);
-  const chosen = picked ?? (best ? best.target_id : null);
+  const chosen = picked ?? (!q && best ? best.target_id : null);
 
-  const suggested: Choice[] = (analysis.data?.latest?.link_candidates ?? [])
+  const suggested: Choice[] = q ? [] : (analysis.data?.latest?.link_candidates ?? [])
     .slice()
     .sort((a, b) => b.score - a.score)
     .slice(0, 3)
     .map((c) => ({ kind: c.target_type === "shipment" ? "shipment" : "order", id: c.target_id, label: c.label, line: c.reasons.join(" · "), score: c.score, reasons: c.reasons }));
-  const others: Choice[] = (targets.data ?? []).filter((x) => !suggested.some((s) => s.id === x.id)).map((x) => ({ kind: x.kind, id: x.id, label: x.label, line: x.line }));
+  const others: Choice[] = q !== dq ? [] : (targets.data ?? []).filter((x) => !suggested.some((s) => s.id === x.id)).map((x) => ({ kind: x.kind, id: x.id, label: x.label, line: x.line }));
   const all = [...suggested, ...others];
   const selected = all.find((c) => c.id === chosen) ?? null;
 
   const run = (body: ThreadLinkBody, label: string) => {
     const err = linkBodyError(body);
-    if (err) return;
+    if (err || !thread.data) return;
     link.mutate(
-      { id: threadId, body },
+      { id: threadId, body, version: thread.data.version },
       {
         onSuccess: () => {
           toast(body.ignore ? t("link.ignored") : t("link.done", { label }), { tone: "ok" });
           onClose();
         },
-        onError: (e) => toast((e as ApiError).code === "link_target_missing" ? t("link.missing") : errorText(e), { tone: "block" }),
+        onError: (e) => {
+          if ((e as ApiError).status === 412) onClose();
+          toast((e as ApiError).code === "link_target_missing" ? t("link.missing") : errorText(e), { tone: "block" });
+        },
       },
     );
   };
@@ -117,7 +120,7 @@ export function LinkDialog({ threadId, onClose }: { threadId: string; onClose: (
       }
     >
       <div data-screen="INB-03" className="flex flex-col gap-4 px-5 py-4">
-        <TextInput label={t("link.search")} labelHidden value={q} onChange={setQ} placeholder={t("link.searchPlaceholder")} leading={<IconSearch size={14} />} autoFocus clearable />
+        <TextInput label={t("link.search")} labelHidden value={q} onChange={(value) => { setPicked(null); setQ(value); }} placeholder={t("link.searchPlaceholder")} leading={<IconSearch size={14} />} autoFocus clearable />
         {suggested.length > 0 && !q && (
           <section className="flex flex-col gap-1.5">
             <h3 className="eyebrow m-0 flex items-center gap-1.5">
@@ -131,7 +134,7 @@ export function LinkDialog({ threadId, onClose }: { threadId: string; onClose: (
         )}
         <section className="flex flex-col gap-1.5">
           <h3 className="eyebrow m-0">{q ? t("link.results") : t("link.recent")}</h3>
-          {targets.isLoading ? (
+          {q !== dq || targets.isLoading ? (
             <span className="skeleton h-12 w-full" />
           ) : others.length === 0 ? (
             <p className="m-0 text-[13px] text-ink-3">{t("link.none")}</p>

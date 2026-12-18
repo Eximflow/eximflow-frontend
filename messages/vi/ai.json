@@ -500,6 +500,8 @@
       "criticalBody": "Sai người nhận, bản ghi, thông tin hoặc ngôn ngữ là lỗi nghiêm trọng, nên AI sẽ hỏi bạn về mọi hành động tương tự cho đến khi có người nêu lại."
     },
     "tray": {
+      "pending": "Đang chờ gửi",
+      "failed": "Gửi thất bại",
       "rejected": "Đã từ chối",
       "done": "Xong",
       "dismiss": "Bỏ qua"

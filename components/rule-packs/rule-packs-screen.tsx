@@ -3,7 +3,7 @@
 // SET-12 Rule packs: which documents each lane needs, drafts, versions, tests; AI-08 rule suggestions; document checks.
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { packErrors, PACK_CODE_RE, suggestionConfidence, type CheckRule, type RulePack, type RuleSuggestion } from "@/lib/api/rule-packs";
+import { packErrors, PACK_CODE_RE, suggestionConfidence, type CheckRule, type RulePack, type RuleSuggestion, type RuleSpec } from "@/lib/api/rule-packs";
 import { useAcceptRuleSuggestion, useCheckRules, useCreateRulePack, useInstallStarterRulePacks, useRejectRuleSuggestion, useRulePack, useRulePacks, useRuleSuggestions, useUpdateCheckRule } from "@/lib/api/rule-packs/hooks";
 import { useAiEnabled } from "@/lib/api/me";
 import { AiLabel, Confidence } from "@/components/ai";
@@ -12,6 +12,7 @@ import { Button, Dialog, DialogFooter, EmptyState, Pill, Segmented, Select, Swit
 import { IconPlus, IconArrowLeft } from "@/components/ui/icons";
 import { cn } from "@/lib/cn";
 import { Panel, PanelHead, ReadOnlyNote, SettingsPage, str, throwIfErrors, useHas, useRun, useSettingsT } from "@/components/settings/kit";
+import { RuleDialog } from "./rule-dialog";
 import { PackEditor } from "./pack-editor";
 
 type Tab = "packs" | "checks";
@@ -159,16 +160,20 @@ function Suggestions({ items, packs, canEdit, onOpened }: { items: RuleSuggestio
   const accept = useAcceptRuleSuggestion();
   const reject = useRejectRuleSuggestion();
   const run = useRun();
+  const [editing, setEditing] = useState<RuleSuggestion | null>(null);
   const [rejecting, setRejecting] = useState<RuleSuggestion | null>(null);
   const [reason, setReason] = useState("");
   const [targets, setTargets] = useState<Record<string, string>>({});
   const live = packs.filter((p) => !p.archived_at);
-  const doAccept = async (s: RuleSuggestion, edit: boolean) => {
+  const doAccept = async (s: RuleSuggestion, edited_rule?: RuleSpec) => {
     const packId = s.rule_pack_id ?? targets[s.id] ?? live[0]?.id;
     if (!packId) return;
     const name = live.find((p) => p.id === packId)?.name ?? "";
-    const ok = await run(() => accept.mutateAsync({ suggestion: s, rulePackId: packId }), { success: t("rulePacks.ai.accepted", { pack: name }) });
-    if (ok !== undefined) onOpened(packId, edit ? s.proposed_rule.rule_key : "");
+    const ok = await run(() => accept.mutateAsync({ suggestion: s, rulePackId: packId, edited_rule }), { success: t("rulePacks.ai.accepted", { pack: name }) });
+    if (ok !== undefined) {
+      setEditing(null);
+      onOpened(packId, "");
+    }
   };
   return (
     <Panel as="section" aria-labelledby="ai08-h" className="overflow-hidden ring-ai">
@@ -196,10 +201,10 @@ function Suggestions({ items, packs, canEdit, onOpened }: { items: RuleSuggestio
               {s.rule_pack_id && <p className="m-0 text-[12px] text-ink-4">{t("rulePacks.ai.into", { pack: live.find((p) => p.id === s.rule_pack_id)?.name ?? "" })}</p>}
               {canEdit && (
                 <div className="flex flex-wrap gap-1.5">
-                  <Button size="sm" variant="primary" disabled={!target} loading={accept.isPending && accept.variables?.suggestion.id === s.id} onClick={() => doAccept(s, false)}>
+                  <Button size="sm" variant="primary" disabled={!target} loading={accept.isPending && accept.variables?.suggestion.id === s.id} onClick={() => doAccept(s)}>
                     {t("rulePacks.ai.add")}
                   </Button>
-                  <Button size="sm" variant="secondary" disabled={!target} onClick={() => doAccept(s, true)}>
+                  <Button size="sm" variant="secondary" disabled={!target} onClick={() => setEditing(s)}>
                     {t("rulePacks.ai.editFirst")}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => (setReason(""), setRejecting(s))}>
@@ -212,6 +217,16 @@ function Suggestions({ items, packs, canEdit, onOpened }: { items: RuleSuggestio
         })}
       </ul>
       <p className="m-0 border-t border-line-soft px-3 py-2 text-[11.5px] text-ink-4">{t("rulePacks.ai.footer")}</p>
+      {editing && (
+        <RuleDialog
+          open
+          rule={editing.proposed_rule}
+          others={[]}
+          saving={accept.isPending}
+          onClose={() => setEditing(null)}
+          onSave={(rule) => doAccept(editing, rule)}
+        />
+      )}
       <Dialog
         open={!!rejecting}
         onClose={() => setRejecting(null)}

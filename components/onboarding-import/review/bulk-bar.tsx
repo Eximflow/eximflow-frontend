@@ -22,7 +22,7 @@ function LiftToasts() {
   return null;
 }
 
-export function BulkBar({ importId, ids, summary, onClear, onOutcome }: { importId: string; ids: readonly string[]; summary: BulkOutcome | null; onClear: () => void; onOutcome: (o: BulkOutcome) => void }) {
+export function BulkBar({ requiresReview, importId, ids, summary, onClear, onOutcome }: { requiresReview?: boolean; importId: string; ids: readonly string[]; summary: BulkOutcome | null; onClear: () => void; onOutcome: (o: BulkOutcome) => void }) {
   const { tx } = useOiT();
   const client = useQueryClient();
   const many = useDecideMany(importId);
@@ -71,7 +71,8 @@ export function BulkBar({ importId, ids, summary, onClear, onOutcome }: { import
           <span className="text-[13px] text-ink-2">{tx("review.bulk.selected", { count: ids.length })}</span>
           {ids.length >= MAX_DECIDE && <span className="text-[12px] text-ink-3">{tx("review.bulk.limit")}</span>}
           <span className="flex-1" />
-          <Button size="sm" variant="primary" className="max-md:min-h-11" loading={pending === "accept"} disabled={pending !== null} onClick={() => void run("accept")}>
+          {requiresReview && <span role="status">{tx("review.bulk.reviewAI")}</span>}
+          <Button size="sm" variant="primary" className="max-md:min-h-11" loading={pending === "accept"} disabled={pending !== null || requiresReview} onClick={() => void run("accept")}>
             {tx("review.bulk.accept")}
           </Button>
           <Button size="sm" variant="secondary" className="max-md:min-h-11" loading={pending === "reject"} disabled={pending !== null} onClick={() => void run("reject")}>

@@ -500,6 +500,8 @@
       "criticalBody": "Un mauvais destinataire, enregistrement, fait ou une mauvaise langue est une erreur grave : l’IA vous demandera donc pour chaque action similaire jusqu’à ce que quelqu’un relève à nouveau le niveau."
     },
     "tray": {
+      "pending": "Envoi en attente",
+      "failed": "Échec de l’envoi",
       "rejected": "Rejeté",
       "done": "Terminé",
       "dismiss": "Ignorer"

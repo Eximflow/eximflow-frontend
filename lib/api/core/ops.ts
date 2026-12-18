@@ -75,6 +75,8 @@ export async function callOpWithMeta<K extends OperationId>(id: K, ...[init]: Op
   }
   return send<OpResult<K>>(fillPath(meta.path, i.path as Record<string, unknown> | undefined), {
     method: meta.method,
+    // A form can report its final draft outcome during pagehide.
+    keepalive: id === "record_ai_draft_outcome",
     query: i.query as Query | undefined,
     body: i.body,
     form: i.form,

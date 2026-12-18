@@ -431,7 +431,8 @@
         "clear": "Effacer la sélection",
         "limit": "Jusqu’à 200 à la fois",
         "summaryAccept": "{created} créées · {linked} liées · {failed} à corriger",
-        "summaryReject": "{rejected} refusées · {failed} à corriger"
+        "summaryReject": "{rejected} refusées · {failed} à corriger",
+        "reviewAI": "Vérifiez et acceptez chaque suggestion de l’IA séparément."
       },
       "errors": {
         "proposal_decided": "Quelqu’un a déjà statué sur cette fiche",

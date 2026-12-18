@@ -82,9 +82,11 @@ function MeterTile({ m, canManage }: { m: MeterView; canManage: boolean }) {
   );
 }
 
-function monthOptions(current: string, locale?: string) {
+function monthOptions(current: string, selected: string, locale?: string) {
   const [y, mo] = current.split("-").map(Number);
-  return Array.from({ length: 6 }, (_, i) => {
+  const [year, month] = selected.split("-").map(Number);
+  const age = Math.max(0, (y - year) * 12 + mo - month);
+  return Array.from({ length: 6 + age }, (_, i) => {
     const d = new Date(Date.UTC(y, mo - 1 - i, 1));
     const value = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
     return { value, label: formatDate(d, { month: "long", year: "numeric" }, "UTC", locale) };
@@ -97,10 +99,12 @@ export function UsageScreen() {
   const errorText = useErrorText();
   const canManage = usePermission("settings:manage");
   const [month, setMonth] = useState<string | undefined>(undefined);
-  const usage = useAiUsage(month);
+  const current = useAiUsage();
+  const historical = useAiUsage(month, { enabled: !!month });
+  const usage = month ? historical : current;
   const u = usage.data;
   const exportUrl = useUsageExportUrl(u?.period ?? month ?? "");
-  const months = useMemo(() => (u ? monthOptions(u.period) : []), [u]);
+  const months = useMemo(() => (u ? monthOptions(current.data?.period ?? u.period, u.period) : []), [u, current.data?.period]);
   useBreadcrumb(t("usage.title"));
 
   return (
@@ -113,7 +117,7 @@ export function UsageScreen() {
           u ? (
             <>
               <div className="w-48">
-                <Select size="sm" label={t("usage.month")} labelHidden value={u.period} onChange={(v) => setMonth(v)} options={months} />
+                <Select size="sm" label={t("usage.month")} labelHidden value={u.period} onChange={(v) => setMonth(v === current.data?.period ? undefined : v)} options={months} />
               </div>
               <a
                 href={exportUrl}

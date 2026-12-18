@@ -135,9 +135,10 @@ describe("Money at risk: AI order and drafting", () => {
     renderWithProviders(<MoneyAtRiskScreen />);
     // 422 no_contact: inline on the contact, the dialog stays open.
     let dialog = await open("incentive_unclaimed");
-    fireEvent.click(within(dialog).getByRole("tab", { name: "WhatsApp" }));
+    expect(within(dialog).queryByRole("tab", { name: "WhatsApp" })).toBeNull();
+    defineMockOp("draft_money_at_risk", () => { throw problem(422, "No contact", { code: "no_contact" }); });
     submit(dialog);
-    expect(await within(dialog).findByText("This party has no WhatsApp contact")).toBeInTheDocument();
+    expect(await within(dialog).findByText("This party has no Email contact")).toBeInTheDocument();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     // 422 party: inline on the recipient.
     defineMockOp("draft_money_at_risk", () => {
@@ -169,7 +170,7 @@ describe("Money at risk: AI order and drafting", () => {
   it("ac2_contact_and_channel: only contacts with an address on the channel are offered; the party's preferred channel is the start", async () => {
     renderWithProviders(<MoneyAtRiskScreen />);
     // Rheinfeld has two contacts, both with email and none with WhatsApp.
-    let dialog = await open("lc_presentation_closing");
+    const dialog = await open("lc_presentation_closing");
     const contact = await within(dialog).findByRole("combobox", { name: /Contact/ });
     await waitFor(() => expect(within(dialog).getByRole("tab", { name: "Email" })).toHaveAttribute("aria-selected", "true"));
     fireEvent.click(contact);
@@ -179,24 +180,16 @@ describe("Money at risk: AI order and drafting", () => {
     await waitFor(() => expect(drafted).toHaveLength(1));
     expect(drafted[0].body).toMatchObject({ party_id: "pty_rheinfeld", contact_id: "con_2", channel: "email" });
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    // Switching to WhatsApp clears the chosen contact and offers nobody (no contact has WhatsApp).
-    dialog = await open("lc_presentation_closing");
-    fireEvent.click(await within(dialog).findByRole("combobox", { name: /Contact/ }));
-    fireEvent.click(await screen.findByRole("option", { name: /Jonas Brandt/ }));
-    expect(within(dialog).getByRole("combobox", { name: /Contact/ })).toHaveTextContent("Jonas Brandt");
-    fireEvent.click(within(dialog).getByRole("tab", { name: "WhatsApp" }));
-    expect(within(dialog).getByRole("combobox", { name: /Contact/ })).toHaveTextContent("First contact with this channel");
-    fireEvent.click(within(dialog).getByRole("combobox", { name: /Contact/ }));
-    expect(screen.queryByRole("option", { name: /Katrin Vogel/ })).toBeNull();
+    expect(within(dialog).queryByRole("tab", { name: "WhatsApp" })).toBeNull();
   });
 
-  it("ac2_preferred_channel: a party that prefers WhatsApp starts on WhatsApp, and a chosen contact without the address gets the contact wording", async () => {
+  it("ac2_preferred_channel: a WhatsApp preference leaves email available during the hold, and a chosen contact without the address gets the contact wording", async () => {
     renderWithProviders(<MoneyAtRiskScreen />);
     const dialog = await open("forward_cover_unused"); // Noor Al Khaleej, prefers WhatsApp
-    await waitFor(() => expect(within(dialog).getByRole("tab", { name: "WhatsApp" })).toHaveAttribute("aria-selected", "true"));
+    expect(within(dialog).queryByRole("tab", { name: "WhatsApp" })).toBeNull();
     submit(dialog);
     await waitFor(() => expect(drafted).toHaveLength(1));
-    expect(drafted[0].body.channel).toBe("whatsapp");
+    expect(drafted[0].body.channel).toBe("email");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     // The server says no_contact for an explicit contact: the error names the contact, not the party.
     const again = await open("lc_presentation_closing");

@@ -9,6 +9,18 @@ import { DEMO_ORG_COOKIE, DEMO_SUBJECT_COOKIE, isDemoSubject, resolveDemoSubject
 import { setCurrentDemo } from "./demo";
 import { SessionContext, type SessionStatus, type SessionValue } from "./session-context";
 
+const SESSION_CHANGE = "ef_demo_session_change";
+
+function notifySessionChange() {
+  if (getApiMode() !== "http") return;
+  try {
+    // Cookies are authoritative. The event carries no identity or credentials.
+    window.localStorage.setItem(SESSION_CHANGE, String(Date.now()));
+  } catch {
+    // Tabs also reconcile when focused or restored from browser history.
+  }
+}
+
 function apply(subject: DemoSubject | null, org: string) {
   setCurrentDemo(subject, org);
   setTokenSource(async () => (subject ? demoToken(subject, org) : null));
@@ -52,6 +64,37 @@ export function DemoSession({ children, initial: server }: { children: ReactNode
 
   useEffect(() => onUnauthenticated(() => setExpired(true)), []);
 
+  useEffect(() => {
+    if (!subject || getApiMode() !== "http") return;
+    let leaving = false;
+    const reconcile = () => {
+      if (leaving) return;
+      const current = readCookie(DEMO_SUBJECT_COOKIE);
+      if (current === subject && (readCookie(DEMO_ORG_COOKIE) || DEMO_ORG) === org) return;
+      leaving = true;
+      apply(null, org);
+      setTenantId(null);
+      qc.clear();
+      window.location.replace("/sign-in");
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === SESSION_CHANGE) reconcile();
+    };
+    // Cover missed storage events during hydration and tabs with storage disabled.
+    const check = window.setInterval(reconcile, 2000);
+    document.addEventListener("visibilitychange", reconcile);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", reconcile);
+    window.addEventListener("pageshow", reconcile);
+    return () => {
+      window.clearInterval(check);
+      document.removeEventListener("visibilitychange", reconcile);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", reconcile);
+      window.removeEventListener("pageshow", reconcile);
+    };
+  }, [subject, org, qc]);
+
   const value = useMemo<SessionValue>(() => {
     const status: SessionStatus = expired ? "expired" : subject ? "signed-in" : "signed-out";
     return {
@@ -63,6 +106,7 @@ export function DemoSession({ children, initial: server }: { children: ReactNode
         const next = resolveDemoSubject(wanted, nextOrg).subject;
         writeCookie(DEMO_SUBJECT_COOKIE, next);
         writeCookie(DEMO_ORG_COOKIE, nextOrg);
+        notifySessionChange();
         apply(next, nextOrg);
         setTenantId(null);
         setExpired(false);
@@ -71,6 +115,7 @@ export function DemoSession({ children, initial: server }: { children: ReactNode
       },
       signOut: async () => {
         clearCookie(DEMO_SUBJECT_COOKIE);
+        notifySessionChange();
         apply(null, org);
         setTenantId(null);
         setState({ subject: null, org });

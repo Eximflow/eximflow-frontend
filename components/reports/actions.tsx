@@ -101,7 +101,7 @@ export function ExportMenu({
             tone: "ok",
             action: {
               label: tl("export.download"),
-              onClick: () => downloadExport(file as never),
+              onClick: () => void downloadExport(file as never).catch(() => toast(tl("export.failed"), { tone: "block" })),
             },
             duration: 12_000,
           });

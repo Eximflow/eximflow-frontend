@@ -657,6 +657,8 @@
     "duplicateList": "可能的重複項目",
     "openExisting": "開啟 {name}",
     "addAnyway": "仍要新增",
+    "duplicateUnavailable": "無法完成重複檢查。",
+    "duplicateRetry": "重新檢查重複項",
     "duplicateBlocked": "請先檢查可能的重複項目",
     "contactNotSaved": "已新增客戶及夥伴。線索的電子郵件和電話未儲存為聯絡人，請在該客戶及夥伴中新增。",
     "contactPartial": "已新增客戶及夥伴。線索的電子郵件或電話格式無效，未儲存，請在該客戶及夥伴中新增。"

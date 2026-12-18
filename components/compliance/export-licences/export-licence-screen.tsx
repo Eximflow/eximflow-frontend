@@ -1,6 +1,7 @@
 "use client";
 
 // ECL-02 Export licence: balances, validity, permitted countries and end users, drawdowns, end-user statements.
+import { useShipment } from "@/lib/api/shipments/hooks";
 import { useState, type ReactNode } from "react";
 import { ErrorPanel, RecordPage } from "@/components/patterns";
 import { useBreadcrumb } from "@/components/shell/shell-context";
@@ -39,6 +40,10 @@ import {
   type EndUserStatement,
   type ExportLicence,
 } from "@/lib/api/export-controls";
+import { etagOf } from "@/lib/api/core/etag";
+import { useOpMutation } from "@/lib/api/core/hooks";
+import { isConflictError } from "@/lib/api/core/errors";
+import { getApiMode } from "@/lib/api/core/config";
 import { useParty } from "@/lib/api/parties/hooks";
 import { formatDate } from "@/lib/format";
 import { useErrorText } from "@/lib/i18n/errors";
@@ -155,8 +160,48 @@ export function ExportLicenceScreen({ id }: { id: string }) {
   );
 }
 
+function LinkEndUser({ licence, index, close }: { licence: ExportLicence; index: number; close: () => void }) {
+  const t = useRisk();
+  const errorText = useErrorText();
+  const [id,setId] = useState("");
+  const party = useParty(id || null);
+  const update = useOpMutation("update_export_licence", {invalidate:[["export-licences"]]});
+  const saved = licence.end_users[index];
+  const normalize = (value:unknown) => String(value ?? "").trim().toLowerCase();
+  const p = party.data;
+  const matches = p && p.id === id && !!normalize(saved.name) &&
+    [p.legal_name,p.display_name].some(name=>normalize(name)===normalize(saved.name)) &&
+    (!saved.country || p.country === saved.country);
+  const conflict = isConflictError(update.error);
+  function save() {
+    if (!matches || !p || conflict || update.isPending) return;
+    const end_users = licence.end_users.map((row,i)=>{
+      if (typeof row.name !== "string") throw Error("Invalid licence end user");
+      return {
+        ...row, name:row.name,
+        ...(index===i ? {party_id:p.id,country:p.country} : {}),
+      };
+    });
+    update.mutate({path:{licence_id:licence.id}, ifMatch:etagOf(licence), body:{end_users}}, {onSuccess:close});
+  }
+  return <Dialog open onClose={close} dismissible={!update.isPending} title={t("exportLicences.linkExisting")}
+    footer={<>
+      <Button disabled={update.isPending} onClick={close}>{t("exportLicences.statement.cancel")}</Button>
+      {conflict ? <Button onClick={()=>window.location.reload()}>{t("exportLicences.reloadLicence")}</Button> :
+      <Button variant="primary" loading={update.isPending} disabled={!matches} onClick={save}>{t("exportLicences.saveLicence")}</Button>}
+    </>}>
+    <p>{String(saved.name)} · {String(saved.country ?? "")}</p>
+    <PartyPicker label={t("exportLicences.linkedParty")} allowCreate={false} value={id} onChange={setId} disabled={update.isPending || conflict}/>
+    <p>{t("exportLicences.matchParty")}</p>
+    {party.error && <ErrorPanel error={party.error} onRetry={()=>void party.refetch()}/>}
+    {update.error && <p role="alert">{conflict?t("exportLicences.changed"):errorText(update.error)}</p>}
+  </Dialog>;
+}
+
 function Overview({ l }: { l: ExportLicence }) {
   const t = useRisk();
+  const canWrite = usePermission("trade:write");
+  const [linking,setLinking] = useState<{licence:ExportLicence;index:number}|null>(null);
   const valuePct = balancePct(l.value_cap, l.value_balance);
   const qtyPct = balancePct(l.quantity_cap, l.quantity_balance);
   return (
@@ -198,6 +243,29 @@ function Overview({ l }: { l: ExportLicence }) {
             </ul>
           )}
         </Panel>
+        {l.document_id && (
+          <a className="hit-y flex items-center gap-2 text-action underline" href={`/documents/${encodeURIComponent(l.document_id)}`}>
+            <IconFile size={16} />
+            {t("exportLicences.openDocument")}
+          </a>
+        )}
+        {l.items.length > 0 && (
+          <Panel title={t("exportLicences.permittedItems")}>
+            <ul className="m-0 flex list-none flex-col gap-2 p-0">
+              {l.items.map((item, i) => (
+                <li key={i} className="flex flex-wrap gap-2 text-[13px] [overflow-wrap:anywhere]">
+                  {typeof item.code === "string" && <bdi className="mono">{item.code}</bdi>}
+                  {typeof item.product_id === "string" && (
+                    <a className="text-action underline" href={`/products/${encodeURIComponent(item.product_id)}`}>
+                      <bdi>{item.product_id}</bdi>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+        {canWrite && linking && <LinkEndUser {...linking} close={()=>setLinking(null)}/>}
         <Panel title={t("exportLicences.endUsers")}>
           {l.end_users.length === 0 ? (
             <p className="m-0 text-[13px] text-ink-4">
@@ -210,7 +278,12 @@ function Overview({ l }: { l: ExportLicence }) {
                   {typeof u.country === "string" && (
                     <Flag country={u.country} size={14} />
                   )}
-                  <span>{String(u.name ?? "")}</span>
+                  {typeof u.party_id === "string" ? (
+                    <a className="text-action underline" href={`/parties/${encodeURIComponent(u.party_id)}`}>{String(u.name ?? "")}</a>
+                  ) : <><span>{String(u.name ?? "")}</span>
+                    {canWrite && !l.archived_at && getApiMode()!=="mock" && l.end_users.every(row=>typeof row.name==="string") &&
+                      <Button size="sm" onClick={()=>setLinking({licence:l,index:i})}>{t("exportLicences.linkExisting")}</Button>}
+                  </>}
                 </li>
               ))}
             </ul>
@@ -279,6 +352,16 @@ function BalanceRing({
   );
 }
 
+function DrawdownShipment({ entry }: { entry: Drawdown }) {
+  const t = useRisk();
+  const shipment = useShipment(entry.shipment_id);
+  return (
+    <a className="hit-y block text-action underline" href={`/shipments/${encodeURIComponent(entry.shipment_id)}`}>
+      {t(entry.source === "clearance" ? "exportLicences.drawdown.clearance" : "exportLicences.drawdown.manual")} · <bdi>{shipment.data?.ref ?? entry.shipment_id}</bdi>
+    </a>
+  );
+}
+
 function Drawdowns({ l }: { l: ExportLicence }) {
   const t = useRisk();
   if (l.drawdowns.length === 0) {
@@ -321,6 +404,7 @@ function Drawdowns({ l }: { l: ExportLicence }) {
             >
               <td className="px-4 py-2.5">{day(d.created_at)}</td>
               <td className="px-4 py-2.5">
+                <DrawdownShipment entry={d} />
                 {d.note}
                 {d.reversed_at && (
                   <span className="block text-[12px] no-underline">

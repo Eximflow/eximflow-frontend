@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
+import { hasUnsavedWork } from "./system-banners";
 import { ShellIcon } from "./nav-icons";
 import { Popover } from "@/components/ui/overlay";
 import { menuKeyDown } from "./menu-keys";
@@ -56,6 +57,10 @@ export function WorkspaceList({ onDone }: { onDone?: () => void }) {
   const choose = async (ws: Workspace) => {
     if (notReady) return;
     if (ws.id === session.workspace.id) return onDone?.();
+    if (hasUnsavedWork() && !window.confirm(t("workspace.discardAndSwitch", { name: ws.name }))) {
+      onDone?.();
+      return;
+    }
     if (clerkMode) {
       try {
         if (!ws.org || !org) throw new Error("No Clerk organisation for this workspace.");

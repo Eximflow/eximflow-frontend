@@ -237,11 +237,21 @@ export function RecoveryPlan({ shipmentId, exceptionId, compact }: { shipmentId:
   const choice = options.find((o) => o.key === selected);
   const outcome = outcomeOf(e);
 
+  const skippedText = (items: ReturnType<typeof outcomeOf>["skipped_messages"]) =>
+    items.map(({ reason }) => reason === "no_contact" ? t("exceptions.noContact") :
+      reason === "no_party" ? t("exceptions.noParty") : t("exceptions.noDraft")).join(" ");
+
   const doChoose = () =>
     choose.mutateAsync({ exception: e as ShipmentException, option: selected! }).then(
-      () => {
+      (saved) => {
         setProblem(null);
-        toast(t("exceptions.chosenToast", { count: choice?.approvalsNeeded ?? 0 }), { tone: "ok", action: { label: t("exceptions.openApprovals"), onClick: () => router.push("/approvals") } });
+        const result = outcomeOf(saved);
+        const count = result.approval_ids.length;
+        const message = [t("exceptions.chosenToast", { count }), skippedText(result.skipped_messages)].filter(Boolean).join(" ");
+        toast(message, {
+          tone: result.skipped_messages.length ? "block" : "ok",
+          ...(count ? { action: { label: t("exceptions.openApprovals"), onClick: () => router.push("/approvals") } } : {}),
+        });
       },
       (err) => {
         if (isStale(err)) setStale(true);
@@ -298,6 +308,9 @@ export function RecoveryPlan({ shipmentId, exceptionId, compact }: { shipmentId:
               </span>
             )}
           </div>
+        )}
+        {e.status === "resolved" && outcome.skipped_messages.length > 0 && (
+          <p role="status" className="m-0 text-[13px] text-block-ink">{skippedText(outcome.skipped_messages)}</p>
         )}
         {!ai.loading && !ai.enabled && <p className="m-0 text-[12px] text-ink-4">{t("exceptions.aiOff")}</p>}
         {isAiWorded(e) && (

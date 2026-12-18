@@ -88,7 +88,7 @@ export function AiFeaturesScreen() {
   const groups = data ? groupFeatures(data.features as AiFeatureRead[]) : [];
   // Switches for keys the backend doesn't list yet stay in demo mode only; with the real API they're hidden.
   const listedKeys = new Set((data?.features ?? []).map((f) => f.key as string));
-  const extended = EXTENDED_FEATURES.filter((k) => getApiMode() === "mock" || listedKeys.has(k));
+  const extended = EXTENDED_FEATURES.filter((k) => getApiMode() === "mock" && !listedKeys.has(k));
 
   const toggle = (f: AiFeatureRead, on: boolean) =>
     setFeature.mutate(

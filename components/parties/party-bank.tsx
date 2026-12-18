@@ -31,9 +31,7 @@ import {
   ROUTING_TYPES,
   VERIFICATION_METHODS,
   accountIdentifier,
-  bankAccountState,
   changesBankDetails,
-  coolingEndsAt,
   hasAccountIdentifier,
   ibanLength,
   normalizeBankValues,
@@ -152,7 +150,7 @@ function BankCard({ account: a, canWrite, onEdit, onVerify, onDefault, onArchive
   const now = useNow(60_000);
   const actor = usePartyActor();
   const name = usePersonName();
-  const state = bankAccountState(a, now);
+  const state: BankAccountState = a.archived_at ? "archived" : a.verification_status !== "verified" ? "unverified" : a.payable ? "payable" : "cooling";
   const refusal = actor ? verifyRefusal(a, actor) : "no_permission";
   const hours = Math.max(0, Math.floor((now - Date.parse(a.details_changed_at)) / 3_600_000));
   const changedBy = name(a.details_changed_by) ?? t("bank.someone");
@@ -220,7 +218,7 @@ function BankCard({ account: a, canWrite, onEdit, onVerify, onDefault, onArchive
               <>
                 {t("bank.verifiedBy", { name: name(a.verified_by) ?? t("bank.someone"), method: a.verification_method ? t(`bank.methods.${a.verification_method}`) : "" })} · <DateText value={a.verified_at} />
                 {a.verification_note && <span className="block text-ink-4">“{a.verification_note}”</span>}
-                {state === "cooling" && <span className="block text-warn-ink">{t("bank.coolingUntil", { hours, time: formatDateTime(coolingEndsAt(a.details_changed_at)) })}</span>}
+                {state === "cooling" && a.cooling_ends_at && <span className="block text-warn-ink">{t("bank.coolingUntil", { hours, time: formatDateTime(a.cooling_ends_at) })}</span>}
               </>
             ) : (
               <>

@@ -196,7 +196,7 @@ describe("approvals http adapter", () => {
     expect(calls[0].url).toContain("/api/v1/approvals?status=pending&tab=money&limit=20");
     expect(calls[1].url).toContain(`/api/v1/approvals/${A.phyto}/approve`);
     expect((calls[1].init.headers as Record<string, string>)["If-Match"]).toBe('W/"1"');
-    expect(JSON.parse(String(calls[2].init.body))).toEqual({ reason: "No" });
+    expect(JSON.parse(String(calls[2].init.body))).toEqual({ reason: "No", reason_code: "tone" });
     expect(calls[3].url).toContain("/api/v1/outbox/ob-1/undo");
     expect(calls[4].url).toContain("/api/v1/settings/approval-limits");
   });

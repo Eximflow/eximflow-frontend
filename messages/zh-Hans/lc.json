@@ -214,6 +214,7 @@
     "allDocuments": "适用于所有单证的条件"
   },
   "scrutiny": {
+    "comparison": {"sheet": "条款表", "received": "收到的信用证", "differences": "差异", "blocking": "阻止处理", "warning": "警告", "info": "信息"},
     "progress": "已决定 {done} / {total} 条条款",
     "decision": {
       "ok": "无误",

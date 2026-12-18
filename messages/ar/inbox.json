@@ -318,6 +318,7 @@
     "windowOpen": "نافذة WhatsApp مفتوحة حتى {time}",
     "windowClosedHint": "نافذة WhatsApp مغلقة: يمكن لقالب معتمد فقط أن يبدأ المحادثة.",
     "undoNote": "يمكنك التراجع خلال 30 ثانية بعد الإرسال.",
+    "anotherMessage": "توجد رسالة قيد الانتظار لهذا المستلم. أريد إرسال رسالة أخرى.",
     "sendEmail": "أرسل البريد",
     "sendWhatsapp": "أرسل عبر WhatsApp",
     "scheduleSubmit": "جدوِل الرسالة",
@@ -364,7 +365,8 @@
       "too_many_attachments": "مرفقات كثيرة جدًا.",
       "send_at_far": "بعيد جدًا في المستقبل.",
       "template_channel": "القالب لقناة أخرى."
-    }
+    },
+    "waHold": "واتساب غير متاح حاليًا."
   },
   "log": {
     "title": "سجّل مكالمة أو اجتماعًا",

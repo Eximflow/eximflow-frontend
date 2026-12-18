@@ -657,6 +657,8 @@
     "duplicateList": "可能重复的记录",
     "openExisting": "打开 {name}",
     "addAnyway": "仍然添加",
+    "duplicateUnavailable": "未能完成重复检查。",
+    "duplicateRetry": "重新检查重复项",
     "duplicateBlocked": "请先核对可能重复的记录",
     "contactNotSaved": "已添加往来单位。线索的邮箱和电话未保存为联系人，请在该往来单位中添加。",
     "contactPartial": "已添加往来单位。线索的邮箱或电话格式无效，未保存，请在该往来单位中添加。"

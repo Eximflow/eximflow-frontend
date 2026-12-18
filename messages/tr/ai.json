@@ -500,6 +500,8 @@
       "criticalBody": "Yanlış alıcı, kayıt, bilgi ya da dil ciddi bir hatadır; bu yüzden biri yeniden dile getirene kadar YZ benzer her işlem için size soracak."
     },
     "tray": {
+      "pending": "Gönderim bekleniyor",
+      "failed": "Gönderim başarısız",
       "rejected": "Reddedildi",
       "done": "Tamamlandı",
       "dismiss": "Kapat"

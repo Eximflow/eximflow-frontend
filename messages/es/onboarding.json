@@ -431,7 +431,8 @@
         "clear": "Borrar selección",
         "limit": "Hasta 200 a la vez",
         "summaryAccept": "{created} creados · {linked} vinculados · {failed} por corregir",
-        "summaryReject": "{rejected} rechazados · {failed} por corregir"
+        "summaryReject": "{rejected} rechazados · {failed} por corregir",
+        "reviewAI": "Revisa y acepta cada sugerencia de IA por separado."
       },
       "errors": {
         "proposal_decided": "Alguien ya decidió este registro",

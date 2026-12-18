@@ -657,6 +657,8 @@
     "duplicateList": "Mögliche Dubletten",
     "openExisting": "{name} öffnen",
     "addAnyway": "Trotzdem hinzufügen",
+    "duplicateUnavailable": "Die Duplikatprüfung konnte nicht abgeschlossen werden.",
+    "duplicateRetry": "Duplikatprüfung wiederholen",
     "duplicateBlocked": "Prüfen Sie zuerst die mögliche Dublette",
     "contactNotSaved": "Geschäftspartner hinzugefügt. E-Mail und Telefon des Leads wurden nicht als Kontakt gespeichert; fügen Sie sie beim Geschäftspartner hinzu.",
     "contactPartial": "Geschäftspartner hinzugefügt. E-Mail oder Telefon des Leads hat kein gültiges Format und wurde nicht gespeichert; fügen Sie sie beim Geschäftspartner hinzu."

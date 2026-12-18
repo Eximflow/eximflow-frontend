@@ -431,7 +431,8 @@
         "clear": "Clear selection",
         "limit": "Up to 200 at a time",
         "summaryAccept": "{created} created · {linked} linked · {failed} need fixing",
-        "summaryReject": "{rejected} rejected · {failed} need fixing"
+        "summaryReject": "{rejected} rejected · {failed} need fixing",
+        "reviewAI": "Review and accept AI suggestions individually."
       },
       "errors": {
         "proposal_decided": "Someone already decided this record",

@@ -34,22 +34,23 @@ import {
 import { useAttachmentOptions, useMessageTemplates, useParty, useRecipients, useRecordParty, useRenderedTemplate, useSendMessage } from "@/lib/api/messages/hooks";
 import { messagesApi } from "@/lib/api/messages";
 import type { DraftField } from "@/lib/api/ai-drafts";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { FormDraftButton } from "@/components/ai";
 import { useDraftOutcome } from "@/lib/api/ai-drafts/form-drafts";
 import { rememberUndo } from "./undo";
 // #229 out-of-date
 import { useOutOfDateFlags } from "@/components/documents/out-of-date";
+import { approvalsApi } from "@/lib/api/approvals/adapter";
 import { holdSendOutcome, outcomeUndone } from "@/lib/api/messages/held-outcomes";
 
-export type ComposerMode = { kind: "reply"; threadId: string } | { kind: "record"; subject: { type: SubjectType; id: string }; partyId?: string | null; channel?: MessageChannel | null };
+export type ComposerMode = { kind: "reply"; threadId: string } | { kind: "record"; subject: { type: SubjectType; id: string }; partyId?: string | null; channel?: MessageChannel | null; amendment?: { title: string; body: string; orderId: string | null } };
 
 const SIZE = (b: number) => formatBytes(b, getLocaleContext().formatLocale);
 
 export function Composer({ mode, onClose }: { mode: ComposerMode; onClose: () => void }) {
   const t = useT("inbox");
   const thread = useThread(mode.kind === "reply" ? mode.threadId : null);
-  const recordParty = useRecordParty(mode.kind === "record" && !mode.partyId ? mode.subject : null);
+  const recordParty = useRecordParty(mode.kind === "record" && !mode.partyId ? (mode.amendment?.orderId ? { type: "sales_order", id: mode.amendment.orderId } : mode.subject) : null);
   const d = thread.data;
   const ready = mode.kind === "reply" ? !!d : !recordParty.isLoading;
   const partyId = mode.kind === "reply" ? (d?.party_id ?? null) : (mode.partyId ?? recordParty.data ?? null);
@@ -60,7 +61,7 @@ export function Composer({ mode, onClose }: { mode: ComposerMode; onClose: () =>
 
   return (
     <Drawer open onClose={onClose} size="md" title={mode.kind === "reply" ? t("composer.replyTitle") : t("composer.title")} description={mode.kind === "reply" ? (d?.subject ?? undefined) : undefined}>
-      {!ready ? (
+      {channel === "whatsapp" ? <div role="status" className="p-5">{t("composer.waHold")}</div> : !ready ? (
         <div className="flex flex-col gap-3 p-5" aria-hidden="true">
           <span className="skeleton h-9 w-full" />
           <span className="skeleton h-9 w-2/3" />
@@ -126,6 +127,16 @@ function ComposerForm({
   const staleShipment = filesFrom?.type === "shipment" ? filesFrom.id : null;
   const { flags: staleDocs } = useOutOfDateFlags(staleShipment, !!staleShipment && canReadTrade);
   const templates = useMessageTemplates({});
+  const common = useT("common");
+  const checkHistory = mode.kind === "record" && !!mode.amendment && !!partyId;
+  const history = useQuery({
+    queryKey: ["messages", "amendment-history", subject.id, partyId],
+    enabled: checkHistory,
+    refetchOnMount: "always",
+    retry: false,
+    queryFn: ({ signal }) => messagesApi.communicationLog({ subject_type: subject.type, subject_id: subject.id, limit: 50 }, signal),
+  });
+  const [acknowledged, setAcknowledged] = useState("");
   const send = useSendMessage();
   const reply = useReplyToThread();
   const qc = useQueryClient();
@@ -134,24 +145,41 @@ function ComposerForm({
   const [channel, setChannel] = useState<MessageChannel>(initialChannel);
   const [picked, setPicked] = useState<string[] | null>(null);
   const [templateId, setTemplateId] = useState<string>("");
-  const [subjectLine, setSubjectLine] = useState<string | null>(null);
-  const [body, setBody] = useState<string | null>(null);
+  const [subjectLine, setSubjectLine] = useState<string | null>(mode.kind === "record" ? mode.amendment?.title ?? null : null);
+  const [body, setBody] = useState<string | null>(mode.kind === "record" ? mode.amendment?.body ?? null : null);
   const [docs, setDocs] = useState<string[]>([]);
+  const [dateReady, setDateReady] = useState(true);
+  const [timeReady, setTimeReady] = useState(true);
   const [scheduled, setScheduled] = useState(false);
   const [sendAt, setSendAt] = useState<string | null>(null);
+  const [confirmedAttempt, setConfirmedAttempt] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string[] | null>(null);
   const [serverIssue, setServerIssue] = useState<string | null>(null);
 
   const sorted = useMemo(() => sortRecipients(recipients.data ?? [], channel), [recipients.data, channel]);
   // Default recipient: the contact who wrote (reply), else the first reachable contact.
-  const defaultContact = sorted.find((r) => senderAddress && r.email?.toLowerCase() === senderAddress.toLowerCase()) ?? sorted.find((r) => (channel === "email" ? r.email : r.whatsapp));
-  const contactIds = picked ?? (defaultContact ? [defaultContact.id] : []);
+  const senderContact = senderAddress && sorted.find((r) =>
+    channel === "whatsapp"
+      ? r.whatsapp === senderAddress
+      : r.email?.toLowerCase() === senderAddress.toLowerCase(),
+  );
+  const defaultContact = senderContact || (mode.kind === "reply" && channel === "whatsapp"
+    ? undefined
+    : sorted.find((r) => channel === "email" ? r.email : r.whatsapp));
+  // For LC amendments, avoid addressing a request by alphabetical order.
+  const chooseRecipient = mode.kind === "record" && mode.amendment &&
+    sorted.filter((r) => channel === "email" ? r.email : r.whatsapp).length > 1;
+  const contactIds = picked ?? (!chooseRecipient && defaultContact ? [defaultContact.id] : []);
   const usable = templatesFor(templates.items, channel, subject.type).sort((a, b) => Number(b.locale === party.data?.language) - Number(a.locale === party.data?.language));
   const template = usable.find((x) => x.id === templateId) ?? null;
   const rendered = useRenderedTemplate(template ? template.id : null, template ? { subject_type: subject.type, subject_id: subject.id, contact_id: contactIds[0] ?? null } : null);
   const shownSubject = subjectLine ?? rendered.data?.subject ?? defaultSubject ?? "";
   const shownBody = body ?? rendered.data?.body ?? "";
 
+  const pending = checkHistory && history.data?.items.find((m) =>
+    (m.status === "queued" || m.status === "scheduled") && m.channel === channel &&
+    m.party_id === partyId && m.contacts?.some((c) => contactIds.includes(c.id)));
+  const needsReview = !!pending && acknowledged !== pending.id;
   const draft: ComposerDraft = {
     subject,
     channel,
@@ -164,12 +192,19 @@ function ComposerForm({
     sendAt: scheduled ? sendAt : null,
     confirmFirstContact: false,
   };
-  const issues = composerIssues(draft, { recipients: sorted, attachments: attachments.data ?? [], template, renderedMissing: rendered.data?.missing, renderedBody: rendered.data?.body ?? null, now });
+  const windowRecipients = channel === "whatsapp" && lastInbound && senderAddress
+    ? sorted.map((r) => r.whatsapp === senderAddress ? { ...r, lastWhatsAppAt: lastInbound } : r)
+    : sorted;
+  const issues = composerIssues(draft, { recipients: windowRecipients, attachments: attachments.data ?? [], template, renderedMissing: rendered.data?.missing, renderedBody: rendered.data?.body ?? null, now });
+  const incompleteSchedule = scheduled && (!sendAt || !dateReady || !timeReady);
   const blocking = blockingIssues(issues).filter((i) => !(i.code === "send_at_past" && !sendAt));
   const firstContact = issues.find((i): i is Extract<ComposerIssue, { code: "first_contact_unconfirmed" }> => i.code === "first_contact_unconfirmed");
   const total = attachmentsTotal((attachments.data ?? []).filter((a) => docs.includes(a.id)));
-  const waLast = channel === "whatsapp" ? (lastInbound ?? sorted.find((r) => contactIds.includes(r.id))?.lastWhatsAppAt ?? null) : null;
+  const waLast = channel === "whatsapp" ? (windowRecipients.find((r) => contactIds.includes(r.id))?.lastWhatsAppAt ?? null) : null;
   const waCloses = channel === "whatsapp" ? whatsAppWindowClosesAt(waLast, now) : null;
+  const approvedOnly = channel === "whatsapp" && !waCloses && !!template?.whatsapp_template_name;
+  const editedTemplate = approvedOnly && body !== null && body !== rendered.data?.body;
+
 
   const issueText = (i: ComposerIssue): string => {
     const name = (id: string) => sorted.find((r) => r.id === id)?.name ?? "";
@@ -218,7 +253,22 @@ function ComposerForm({
   const done = (m: OutboundMessage) => {
     // The send can be undone, so the draft's outcome waits for the undo window: `saved` once it closes, `discarded` if undone (the backend takes one outcome per draft).
     const held = outcome.hold({ subject: channel === "email" ? shownSubject : undefined, body: shownBody });
-    holdSendOutcome(m, held);
+    // Another operator can cancel the approval without touching this tab's local timer.
+    if (held.hasDrafts && m.status === "queued" && m.undo_until) {
+      holdSendOutcome(m, {
+        discarded: held.discarded,
+        saved: () => {
+          if (Date.now() < Date.parse(m.undo_until!)) return held.saved(); // Preserve early pagehide flush.
+          void approvalsApi.get(m.approval_id).then((approval) => {
+            if (approval.outbox_item_id !== m.outbox_item_id) return;
+            if (approval.status === "cancelled") held.discarded();
+            else if (approval.status === "approved") held.saved();
+          }).catch(() => {
+            // Leave the outcome unclassified when the authoritative state is unavailable.
+          });
+        },
+      });
+    } else holdSendOutcome(m, held);
     rememberUndo(m.outbox_item_id, m.undo_until);
     const label = m.status === "scheduled" && m.send_at ? t("composer.scheduledToast", { time: formatTime(m.send_at) }) : t("composer.sentToast");
     // The composer closes now, so the undo runs outside its hooks (callbacks of an unmounted mutation never fire).
@@ -236,6 +286,7 @@ function ComposerForm({
   };
   const fail = (e: unknown) => {
     const err = e as ApiError;
+    if (err?.code === "lc_message_pending") void history.refetch();
     if (err?.code === "first_contact_unconfirmed") {
       setConfirming(firstContact?.contactIds ?? contactIds);
       return;
@@ -243,6 +294,7 @@ function ComposerForm({
     setServerIssue(errorText(e));
   };
   const submit = (confirm: boolean) => {
+    if (editedTemplate || incompleteSchedule || needsReview || (checkHistory && (history.isFetching || history.isError))) return;
     setServerIssue(null);
     if (!confirm && firstContact) {
       setConfirming(firstContact.contactIds);
@@ -266,7 +318,18 @@ function ComposerForm({
         { onSuccess: done, onError: fail },
       );
     } else {
-      send.mutate(toMessageCreate({ ...final, subjectLine: channel === "email" ? shownSubject || null : null }), { onSuccess: done, onError: fail });
+      const payload = toMessageCreate({ ...final, subjectLine: channel === "email" ? shownSubject || null : null });
+      // Retry the same confirmed request under the existing key only after reconfirmation.
+      const signature = JSON.stringify({ ...payload, confirm_first_contact: true });
+      if (!confirm && confirmedAttempt === signature) {
+        setConfirming(contactIds);
+        return;
+      }
+      if (confirm) setConfirmedAttempt(signature);
+      const request = pending && acknowledged === pending.id
+        ? { ...payload, acknowledged_message_id: pending.id }
+        : payload;
+      send.mutate(request, { onSuccess: done, onError: fail });
     }
   };
   const busy = send.isPending || reply.isPending;
@@ -297,6 +360,14 @@ function ComposerForm({
       className="flex min-h-full flex-col"
     >
       <div className="flex flex-col gap-4 px-5 py-4">
+        {checkHistory && history.isError && <div data-history-error="">
+          <Banner tone="warn">{errorText(history.error)}</Banner>
+          <Button type="button" variant="secondary" onClick={() => void history.refetch()}>{common("actions.retry")}</Button>
+        </div>}
+        {pending && <div data-pending-amendment="" className="flex flex-col gap-2">
+          <Banner tone="warn">{pending.status_label} · {pending.subject} · {pending.preview}</Banner>
+          <Checkbox checked={!needsReview} onChange={(v) => setAcknowledged(v ? pending.id : "")} label={t("composer.anotherMessage")} />
+        </div>}
         {!canSend && <Banner tone="warn">{t("composer.noPermission")}</Banner>}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-2 text-[13px] text-ink-2">
@@ -316,7 +387,7 @@ function ComposerForm({
               }}
               items={[
                 { key: "email", label: t("channels.email") },
-                { key: "whatsapp", label: t("channels.whatsapp") },
+
               ]}
             />
           )}
@@ -372,7 +443,7 @@ function ComposerForm({
           }}
           options={[{ value: "", label: t("composer.noTemplate") }, ...usable.map((x) => ({ value: x.id, label: x.name, hint: x.locale, description: x.purpose_label }))]}
         />
-        {canSend && (
+        {canSend && !approvedOnly && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <FormDraftButton kind="message" size="sm" subject={subject} message={lastInboundId ? { id: lastInboundId } : undefined} outcome={outcome} current={draftCurrent} apply={applyDraft} />
           </div>
@@ -380,13 +451,14 @@ function ComposerForm({
         {channel === "email" && <TextInput label={t("composer.subject")} value={shownSubject} onChange={setSubjectLine} />}
         <Textarea
           label={channel === "whatsapp" && docs.length ? t("composer.caption") : t("composer.body")}
+          readOnly={approvedOnly && !editedTemplate}
           value={shownBody}
           onChange={setBody}
           rows={9}
           maxRows={20}
           dir="auto"
           placeholder={template ? undefined : t("composer.bodyPlaceholder")}
-          hint={template && body === null ? t("composer.templateHint") : undefined}
+          hint={approvedOnly ? t("composer.windowClosedHint") : template && body === null ? t("composer.templateHint") : undefined}
         />
         {rendered.data && rendered.data.missing.length > 0 && body === null && (
           <div className="rounded-control border border-warn-line bg-warn-tint/60 px-3 py-2 text-[12.5px] text-warn-ink">
@@ -440,8 +512,13 @@ function ComposerForm({
         {/* #229 out-of-date end */}
 
         <div className="flex flex-col gap-2">
-          <Switch checked={scheduled} onChange={setScheduled} label={t("composer.schedule")} size="sm" />
-          {scheduled && <DateTimeInput label={t("composer.sendAt")} value={sendAt} onChange={setSendAt} timeZone={tz} hint={t("composer.scheduleHint")} />}
+          <Switch checked={scheduled} onChange={(on) => {
+            if (!on && incompleteSchedule) setSendAt(null);
+            setDateReady(true);
+            setTimeReady(true);
+            setScheduled(on);
+          }} label={t("composer.schedule")} size="sm" />
+          {scheduled && <DateTimeInput label={t("composer.sendAt")} value={sendAt} onChange={setSendAt} onDateReady={setDateReady} onTimeReady={setTimeReady} required timeZone={tz} hint={t("composer.scheduleHint")} />}
         </div>
 
         {(shown.length > 0 || serverIssue) && (
@@ -467,7 +544,7 @@ function ComposerForm({
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" variant="primary" icon={<IconSend size={13} />} disabled={!canSend || blocking.length > 0} loading={busy}>
+          <Button type="submit" variant="primary" icon={<IconSend size={13} />} disabled={editedTemplate || incompleteSchedule || !canSend || blocking.length > 0 || needsReview || (checkHistory && (history.isFetching || history.isError))} loading={busy}>
             {scheduled ? t("composer.scheduleSubmit") : channel === "email" ? t("composer.sendEmail") : t("composer.sendWhatsapp")}
           </Button>
         </div>

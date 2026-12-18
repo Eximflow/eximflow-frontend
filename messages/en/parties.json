@@ -657,6 +657,8 @@
     "duplicateList": "Possible duplicates",
     "openExisting": "Open {name}",
     "addAnyway": "Add anyway",
+    "duplicateUnavailable": "Could not complete the duplicate check.",
+    "duplicateRetry": "Retry duplicate check",
     "duplicateBlocked": "Check the possible duplicate first",
     "contactNotSaved": "Party added. The lead's email and phone weren't saved as a contact; add them from the party.",
     "contactPartial": "Party added. The lead's email or phone isn't in a valid format, so it wasn't saved; add it from the party."

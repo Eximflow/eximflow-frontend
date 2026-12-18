@@ -1,5 +1,6 @@
 "use client";
 
+import { withRuleDefaults } from "./engine";
 import { useQuery } from "@tanstack/react-query";
 import { etagOf } from "@/lib/api/core/etag";
 import { opKey } from "@/lib/api/core/ops";
@@ -7,7 +8,7 @@ import { ALL } from "@/lib/api/setup/adapter";
 import { mapListData, removeFrom, replaceIn, useSetupMutation } from "@/lib/api/setup/query";
 import type { RulePackQuery, RuleSuggestionQuery } from "./api";
 import { rulePacksApi } from "./index";
-import type { CheckRule, CheckRuleUpdate, RulePack, RulePackCreate, RulePackDetail, RulePackUpdate, RuleSuggestion, ShipmentFacts } from "./logic";
+import type { CheckRule, CheckRuleUpdate, RuleSpec, RulePack, RulePackCreate, RulePackDetail, RulePackUpdate, RuleSuggestion, ShipmentFacts } from "./logic";
 
 export const rulePackKeys = {
   all: ["rule-packs"] as const,
@@ -94,7 +95,7 @@ const leaveQueue = {
 /** Accept: the card leaves the queue at once; the pack's draft gains the rule (publish to use it). */
 export function useAcceptRuleSuggestion() {
   return useSetupMutation({
-    mutationFn: ({ suggestion, rulePackId, note }: { suggestion: RuleSuggestion; rulePackId?: string | null; note?: string | null }) => rulePacksApi().acceptSuggestion(suggestion.id, { rule_pack_id: rulePackId ?? suggestion.rule_pack_id, note }),
+    mutationFn: ({ suggestion, rulePackId, note, edited_rule }: { edited_rule?: RuleSpec; suggestion: RuleSuggestion; rulePackId?: string | null; note?: string | null }) => rulePacksApi().acceptSuggestion(suggestion.id, { rule_pack_id: rulePackId ?? suggestion.rule_pack_id, note, edited_rule: edited_rule ? withRuleDefaults(edited_rule) : undefined }),
     optimistic: [leaveQueue],
     invalidate: () => [rulePackKeys.suggestionsAll, rulePackKeys.all],
   });

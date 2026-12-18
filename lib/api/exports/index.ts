@@ -30,16 +30,20 @@ export type ExportFilters = {
   created_from?: string | null;
   created_to?: string | null;
   customer_id?: string | null;
+  include_archived?: boolean;
   include_inactive: boolean;
   is_dg?: boolean | null;
   q?: string | null;
   role?: string | null;
+  party_ids?: string[];
+  roles_any?: string[];
+  registrations?: number;
   status?: string[];
   trade_direction?: string | null;
 };
 export type ExportResourceInfo = Schema<"ExportResourceRead">;
 
-const FILTER_KEYS: (keyof ExportFilters)[] = ["destination_country", "etd_from", "etd_to", "category", "hs_chapter", "hs_chapter_empty", "country", "created_from", "created_to", "customer_id", "include_inactive", "is_dg", "q", "role", "status", "trade_direction"];
+const FILTER_KEYS: (keyof ExportFilters)[] = ["registrations", "destination_country", "etd_from", "etd_to", "category", "hs_chapter", "hs_chapter_empty", "country", "created_from", "created_to", "customer_id", "include_inactive", "is_dg", "q", "role", "status", "trade_direction"];
 
 /** The part of a list's API query the export endpoint understands (the rest is dropped, never guessed). */
 export function exportFiltersFrom(query: Record<string, QueryValue>): ExportFilters {
@@ -47,7 +51,9 @@ export function exportFiltersFrom(query: Record<string, QueryValue>): ExportFilt
   for (const k of FILTER_KEYS) {
     const v = query[k];
     if (v === undefined || v === null || v === "") continue;
-    if (k === "status" || k === "destination_country") out[k] = Array.isArray(v) ? v.map(String) : [String(v)];
+    if (k === "role" && Array.isArray(v) && v.length > 1) out.roles_any = v.map(String);
+    else if (k === "registrations") out.registrations = Number(v);
+    else if (k === "status" || k === "destination_country") out[k] = Array.isArray(v) ? v.map(String) : [String(v)];
     else if (k === "include_inactive" || k === "is_dg" || k === "hs_chapter_empty") out[k] = v === true || v === "true";
     else out[k] = Array.isArray(v) ? String(v[0]) : String(v);
   }

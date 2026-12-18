@@ -41,7 +41,7 @@ export function usePurchaseOrderBoard(query: PurchaseOrderBoardParams, options: 
 }
 
 export function usePurchaseOrder(id: string | null | undefined) {
-  return useQuery({ queryKey: purchasingKeys.detail(id ?? ""), queryFn: ({ signal }) => purchasingApi().get(id!, signal), enabled: !!id });
+  return useQuery({ queryKey: purchasingKeys.detail(id ?? ""), queryFn: ({ signal }) => purchasingApi().get(id!, signal), enabled: !!id, refetchOnWindowFocus: "always" });
 }
 
 export function useCreatePurchaseOrder() {

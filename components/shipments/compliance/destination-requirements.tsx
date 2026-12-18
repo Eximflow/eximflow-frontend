@@ -157,7 +157,7 @@ function RegistrationRow({ row }: { row: RequiredDocument }) {
   const own = row.provider === "us";
   const d = ctx.detail;
   const partyId = { buyer: d.customer_id, supplier: d.shipper_id, broker: d.cha_id, forwarder: d.forwarder_id }[row.provider as string] ?? null;
-  const href = own ? "/settings/registrations" : partyId ? relatedHref.party(partyId) : null;
+  const href = own ? "/settings/registrations" : partyId ? `${relatedHref.party(partyId)}/files` : null;
   return (
     <RowShell row={row} status={held ? t("compliance.dest.held") : t("compliance.dest.missing")} tone={held ? "ok" : "warn"}>
       {href && (
@@ -171,6 +171,9 @@ function RegistrationRow({ row }: { row: RequiredDocument }) {
 
 function StatementRow({ row }: { row: RequiredDocument }) {
   const t = useShipT();
+  if (row.status === "waived") {
+    return <RowShell row={row} status={t("docStatus.waived")} tone="neutral">{null}</RowShell>;
+  }
   return (
     <RowShell row={row} status={t("compliance.dest.willPrint")} tone="neutral">
       {row.statement_text && <blockquote className="m-0 mt-2 border-s-2 border-line ps-3 text-[13px] italic text-ink-2">{row.statement_text}</blockquote>}

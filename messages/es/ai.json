@@ -500,6 +500,8 @@
       "criticalBody": "Un destinatario, registro, dato o idioma equivocado es un error grave, así que la IA te preguntará por cada acción similar hasta que alguien vuelva a subir el nivel."
     },
     "tray": {
+      "pending": "Envío pendiente",
+      "failed": "Error de envío",
       "rejected": "Rechazado",
       "done": "Hecho",
       "dismiss": "Descartar"

@@ -4,7 +4,7 @@
  * Pieces every Group I screen shares: catalogue lookups (type names), status labels, guard copy, links between the
  * documents screens, URL-driven dialogs, and the white A4 sheet that shows an HTML preview at any width.
  */
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PaperHtml } from "./paper-html";
 export { cleanDocumentHtml } from "./paper-html";
@@ -82,19 +82,19 @@ export const setHref = (id: string) => `/document-sets/${id}`;
  */
 export function useUrlDialogs() {
   const params = useSearchParams();
-  const router = useRouter();
+
   const pathname = usePathname();
   const write = useCallback(
     (patch: Record<string, string | null>) => {
-      const next = new URLSearchParams(params.toString());
+      const next = new URLSearchParams(window.location.search);
       for (const [k, v] of Object.entries(patch)) {
         if (v === null) next.delete(k);
         else next.set(k, v);
       }
       const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
     },
-    [params, router, pathname],
+    [pathname],
   );
   return { params, write };
 }

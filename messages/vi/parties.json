@@ -657,6 +657,8 @@
     "duplicateList": "Có thể trùng lặp",
     "openExisting": "Mở {name}",
     "addAnyway": "Vẫn thêm",
+    "duplicateUnavailable": "Không thể hoàn tất kiểm tra trùng lặp.",
+    "duplicateRetry": "Kiểm tra trùng lặp lại",
     "duplicateBlocked": "Hãy kiểm tra đối tác có thể trùng trước",
     "contactNotSaved": "Đã thêm đối tác. Email và số điện thoại của khách hàng tiềm năng chưa được lưu làm liên hệ; hãy thêm từ trang đối tác.",
     "contactPartial": "Đã thêm đối tác. Email hoặc số điện thoại của khách hàng tiềm năng không đúng định dạng nên chưa được lưu; hãy thêm từ trang đối tác."

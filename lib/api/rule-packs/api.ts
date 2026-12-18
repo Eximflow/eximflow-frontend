@@ -25,7 +25,7 @@ export interface RulePacksApi {
   suggestion(id: string): Promise<RuleSuggestion>;
   createSuggestion(body: RuleSuggestionCreate): Promise<RuleSuggestion>;
   /** Adds (or replaces by key) the rule in the pack's draft; the pack still needs publishing. */
-  acceptSuggestion(id: string, body: { note?: string | null; rule_pack_id?: string | null }): Promise<RuleSuggestion>;
+  acceptSuggestion(id: string, body: Schema<"RuleSuggestionAccept">): Promise<RuleSuggestion>;
   rejectSuggestion(id: string, reason: string): Promise<RuleSuggestion>;
 
   checkRules(): Promise<CheckRule[]>;

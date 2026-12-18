@@ -8,6 +8,7 @@ import { jobWorkApi } from "@/lib/api/job-work/api";
 import { registerJobWorkMockOps, resetJobWorkMock } from "@/lib/api/job-work/mock";
 import { preconditionFailed, setMockPermissions } from "@/lib/api/products/mock-kit";
 import { setCurrentDemo } from "@/lib/auth/demo";
+import { BillsSection } from "../bills-section";
 import { JobWorkRecord } from "../job-work-record";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), refresh: vi.fn() }), usePathname: () => "/purchasing/job-work/x", useSearchParams: () => new URLSearchParams() }));
@@ -155,6 +156,15 @@ describe("ac1_issue_material", () => {
 });
 
 describe("ac3_vendor_bills", () => {
+  it("distinguishes restricted bill details from an order with no links", async () => {
+    const order = await jobWorkApi.get(partly);
+    expect(order.vendor_bill_ids).toHaveLength(1);
+    renderWithProviders(<BillsSection order={{ ...order, costs_visible: true, bills: [] }} canWrite onConflict={vi.fn()} />);
+    expect(screen.getByText(/Bills are hidden for your role/)).toBeVisible();
+    expect(screen.queryByText("No bills linked yet.")).toBeNull();
+    expect(screen.queryByTestId("jw-bill")).toBeNull();
+  });
+
   it("lists linked bills with a link that opens the bill record", async () => {
     renderWithProviders(<JobWorkRecord id={partly} />);
     const bills = await screen.findAllByTestId("jw-bill");

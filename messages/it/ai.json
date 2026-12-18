@@ -500,6 +500,8 @@
       "criticalBody": "Un destinatario, un record, un dato o una lingua sbagliati è un errore grave: l'IA chiederà a Lei conferma per ogni azione simile finché qualcuno non lo segnali di nuovo."
     },
     "tray": {
+      "pending": "Invio in sospeso",
+      "failed": "Invio non riuscito",
       "rejected": "Rifiutato",
       "done": "Fatto",
       "dismiss": "Chiudi"

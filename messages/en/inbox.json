@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp window open until {time}",
     "windowClosedHint": "WhatsApp window closed: only an approved template can start the conversation.",
     "undoNote": "You can undo for 30 seconds after sending.",
+    "anotherMessage": "A message is pending for this recipient. I want to send another.",
     "sendEmail": "Send email",
     "sendWhatsapp": "Send WhatsApp",
     "scheduleSubmit": "Schedule message",
@@ -364,7 +365,8 @@
       "too_many_attachments": "Too many attachments.",
       "send_at_far": "Too far ahead.",
       "template_channel": "The template is for another channel."
-    }
+    },
+    "waHold": "WhatsApp is currently unavailable."
   },
   "log": {
     "title": "Log a call or meeting",

@@ -129,6 +129,10 @@ export const COMPOSE_TYPES: readonly { type: ComposeDocType; subject: "shipment"
   { type: "CB_AUTH", subject: "shipment" },
   { type: "AD_LETTER", subject: "shipment" },
   // end new document types
+  { type: "BC", subject: "shipment" },
+  { type: "SHIPPING_ADVICE", subject: "shipment" },
+  { type: "CLP", subject: "shipment" },
+  { type: "LABELS", subject: "shipment" },
   { type: "INS", subject: "shipment" },
   { type: "LC_COVER", subject: "shipment" },
   { type: "DRAFT", subject: "shipment" },

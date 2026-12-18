@@ -364,6 +364,7 @@
     "conflictReload": "Recharger"
   },
   "packing": {
+    "archiveDescription": "Les conditionnements archivés restent visibles via le filtre des archives. Vous ne pouvez pas les restaurer depuis cet écran.",
     "title": "Configurations de conditionnement",
     "subtitle": "Comment le produit est conditionné : utilisé par les listes de prix, les listes de colisage et les plans de chargement.",
     "showArchived": "Afficher les archivés",
@@ -582,6 +583,8 @@
     "retry": "Réessayer"
   },
   "certs": {
+    "inactiveFile": "Aucun certificat actif confirmé pour ce fichier. Consultez un administrateur de l’espace de travail.",
+    "fileOnly": "Fichier seul · enregistrement non confirmé",
     "title": "Certificats et fiches de données de sécurité",
     "subtitle": "Halal, BPF, REACH et FDS avec leur date d’expiration. Ce qui expire sous 60 jours s’affiche en orange.",
     "register": "Enregistrer le certificat",

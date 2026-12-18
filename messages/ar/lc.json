@@ -214,6 +214,7 @@
     "allDocuments": "شروط على كل المستندات"
   },
   "scrutiny": {
+    "comparison": {"sheet": "ورقة الشروط", "received": "الاعتماد المستندي المستلم", "differences": "الاختلافات", "blocking": "مانع", "warning": "تحذير", "info": "معلومات"},
     "progress": "بُتّ في {done} من {total} بنود",
     "decision": {
       "ok": "سليم",

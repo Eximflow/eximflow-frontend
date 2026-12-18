@@ -61,7 +61,7 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
   const [note, setNote] = useState("");
   const [errors, setErrors] = useState<{ party?: string; contact?: string; form?: string }>({});
   const recipient = useDraftRecipient(partyId || null);
-  const channel: MoneyAtRiskDraftChannel = pickedChannel ?? (recipient.data?.preferred_channel === "whatsapp" ? "whatsapp" : "email");
+  const channel: MoneyAtRiskDraftChannel = pickedChannel ?? "email";
   // Only the contacts that have an address on the chosen channel can be picked.
   const options = useMemo<Option[]>(
     () => [
@@ -160,7 +160,7 @@ function DraftDialog({ line, onClose, onDrafted }: { line: MoneyAtRiskLine; onCl
             }}
             items={[
               { key: "email", label: t("ai.channelEmail") },
-              { key: "whatsapp", label: t("ai.channelWhatsapp") },
+
             ]}
           />
         </div>

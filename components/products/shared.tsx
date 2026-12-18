@@ -133,7 +133,7 @@ export function Section({ title, actions, children, className, description, id }
             )}
             {description && <p className="m-0 text-[12.5px] text-ink-4">{description}</p>}
           </div>
-          {actions && <div className="flex shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
+          {actions && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
         </header>
       )}
       <div className="min-w-0">{children}</div>

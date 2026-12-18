@@ -500,6 +500,8 @@
       "criticalBody": "Penerima, rekod, fakta atau bahasa yang salah ialah kesilapan serius, jadi AI akan bertanya anda tentang setiap tindakan serupa sehingga seseorang membangkitkannya semula."
     },
     "tray": {
+      "pending": "Menunggu penghantaran",
+      "failed": "Penghantaran gagal",
       "rejected": "Ditolak",
       "done": "Selesai",
       "dismiss": "Ketepikan"

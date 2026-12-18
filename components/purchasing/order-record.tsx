@@ -3,7 +3,7 @@
 // PO-02 Purchase order record (opens PO-04, PO-05, GRN-01; links PO-03)
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArchiveDialog, DateText, formatAbsolute, FieldList, FilesPanel, HistoryDrawer, HistoryList, InlineField, NotStated, RecordPage, StatusText, useRecordWrite, type RecordAction } from "@/components/patterns";
 import { DraftWithAiButton } from "@/components/ai";
 import { Banner, Button, ButtonLink, Callout, ConfirmDialog, Dialog, IconDoc, IconHistory, IconPrint, Pill, RefChip, Textarea, useToast, unitLabel } from "@/components/ui";
@@ -128,7 +128,7 @@ export function PurchaseOrderScreen({ id }: { id: string }) {
         header={{
           ref: d.ref,
           title: d.lines.length ? (d.lines.length > 1 ? t("record.titleMore", { first: d.lines[0].description, count: d.lines.length - 1 }) : d.lines[0].description) : (d.supplier_name ?? t("record.nounTitle")),
-          party: { name: d.supplier_name ?? "", role: t("record.supplier"), href: `/parties/${d.supplier_id}` },
+          party: !d.supplier_id ? null : { name: d.supplier_name ?? "", role: t("record.supplier"), href: `/parties/${d.supplier_id}` },
           status: (
             <span className="inline-flex flex-wrap items-center gap-2">
               <PoStatus status={d.status} />
@@ -475,6 +475,17 @@ export function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord
   const cancel = useCancelSupplierPayment(po.id);
   const [editing, setEditing] = useState<OutgoingPayment | null>(null);
   const [cancelling, setCancelling] = useState<OutgoingPayment | null>(null);
+  const [linkedPayment, setLinkedPayment] = useState<string | null>(null);
+  useEffect(() => {
+    if (hidden || loading) return;
+    const target = payments.find((p) => window.location.hash === `#payment-${p.id}`);
+    const frame = requestAnimationFrame(() => {
+      setLinkedPayment(target?.id ?? null);
+      if (!target) return;
+      document.getElementById(`payment-${target.id}`)?.scrollIntoView({ block: "center" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hidden, loading, payments]);
   if (hidden) {
     return (
       <Section title={t("advances.title")}>
@@ -503,7 +514,7 @@ export function AdvancesTab({ po, payments, loading, hidden, canRecord, onRecord
       ) : (
         <ul className="m-0 list-none divide-y divide-line-soft p-0">
           {payments.map((p) => (
-            <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 md:px-5">
+            <li key={p.id} id={`payment-${p.id}`} data-linked={linkedPayment === p.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 data-[linked=true]:bg-action-tint md:px-5">
               <span className="flex min-w-0 flex-col gap-0.5">
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="mono text-[13px] text-ink-2">{p.ref}</span>

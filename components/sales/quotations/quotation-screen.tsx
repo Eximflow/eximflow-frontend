@@ -81,6 +81,7 @@ export function QuotationScreen({ id }: { id: string }) {
   const k = q ? `${q.id}:${q.status}:${q.archived_at ?? ""}` : null;
   if (q && k !== stateKey) {
     setStateKey(k);
+    setPaused(false);
     setState(editorStateFrom(q));
   }
 
@@ -163,7 +164,7 @@ export function QuotationScreen({ id }: { id: string }) {
                 primary,
                 secondary: [
                   { label: t("actions.preview"), href: SALES_ROUTES.quotationPreview(id) },
-                  { label: t("actions.draftWithAi"), tone: "ai" as const, icon: <AiMark size={13} />, hidden: !access.canWrite || !access.aiDrafting.enabled || !editable || !draft.available, onClick: draft.open, disabledReason: draft.pending ? t("ai.drafting") : null },
+                  { label: t("actions.draftWithAi"), tone: "ai" as const, icon: <AiMark size={13} />, hidden: !access.canWrite || !editable || !draft.available, onClick: draft.open, disabledReason: draft.pending ? t("ai.drafting") : null },
                   { label: t("actions.approveMargin"), hidden: !decideNow, onClick: () => setDialog("margin-decide") },
                   { label: t("actions.recordResponse"), hidden: !access.canWrite || !actions.recordResponse.allowed, onClick: () => setDialog("response") },
                   { label: t("actions.revise"), hidden: !access.canWrite || !actions.revise.allowed || step?.kind === "revise", onClick: () => setDialog("revise") },

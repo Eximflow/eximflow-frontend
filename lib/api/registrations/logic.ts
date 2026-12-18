@@ -50,8 +50,12 @@ export function gstinCheckChar(body14: string): string {
 
 /** Backend `normalize_tax_id`: strip spaces, dashes, dots and slashes; Arabic-Indic digits to ASCII; upper-case. */
 export function normalizeTaxId(raw: string): string {
-  const ascii = raw.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0));
-  return ascii.replace(/[\s\-./]+/g, "").toUpperCase();
+  return raw
+    .replace(/[０-９]/g, (d) => String(d.charCodeAt(0) - 0xff10))
+    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660))
+    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x6f0))
+    .replace(/[\s\-./]+/g, "")
+    .toUpperCase();
 }
 
 export type IdCheck = { ok: true; value: string; warning?: string } | { ok: false; message: string; code: "required" | "format" | "prefix" | "checksum" };

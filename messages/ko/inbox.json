@@ -318,6 +318,7 @@
     "windowOpen": "WhatsApp 응답 가능 시간: {time}까지",
     "windowClosedHint": "WhatsApp 응답 가능 시간이 지났습니다. 승인된 템플릿만 대화를 시작할 수 있습니다.",
     "undoNote": "전송 후 30초 안에 취소할 수 있습니다.",
+    "anotherMessage": "이 수신자에게 보낼 메시지가 대기 중입니다. 다른 메시지를 보내겠습니다.",
     "sendEmail": "이메일 보내기",
     "sendWhatsapp": "WhatsApp 보내기",
     "scheduleSubmit": "메시지 예약",

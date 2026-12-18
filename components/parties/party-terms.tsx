@@ -16,7 +16,7 @@ import { bindingLimit, compareDecimal, isPositive, NEAR_LIMIT_PCT, sumBase, toda
 import { usePartyWrite } from "./use-party-write";
 import { FormDrawer, Section, issuesToErrors, languageName, languageOptions, orNull, usePartiesT } from "./shared";
 
-const CHANNELS: Channel[] = ["email", "whatsapp", "phone", "portal"];
+const CHANNELS: Channel[] = ["email", "phone", "portal"];
 const SOURCES: CreditLimitSource[] = ["internal", "credit_insurer"];
 
 export function PartyTerms({ party: p, readOnly }: { party: PartyDetail; readOnly: boolean }) {

@@ -320,7 +320,7 @@ export function ReportFindings({
   activeEvidence: ReportHighlight | null;
 }) {
   const { tl } = useReportsT();
-  const ai = useAiFeature("purser");
+  const ai = useAiFeature("report_questions");
   const [open, setOpen] = useState(false);
   const summary = useReportSummary(reportKey, query, open && ai.enabled);
   const errorText = useErrorText();

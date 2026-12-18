@@ -141,7 +141,7 @@ export function SendQuotationDialog({ open, onClose, q, onSent }: { open: boolea
                 onChange={setChannel}
                 items={[
                   { key: "email", label: t("send.email") },
-                  { key: "whatsapp", label: t("send.whatsapp") },
+
                 ]}
               />
             </div>

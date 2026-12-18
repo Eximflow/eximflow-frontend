@@ -43,7 +43,7 @@ export function SpecsTab({ product: p, readOnly }: { product: ProductDetail; rea
   const newRevision = async (from: SpecRevision) => {
     setCreatingFrom(from.id);
     try {
-      const draft = await create.mutateAsync({ based_on_spec_id: from.id });
+      const draft = await create.mutateAsync({ based_on_spec_id: from.id, grade: from.grade });
       toast(t("specs.revisionCreated", { n: draft.revision }), { tone: "ok" });
       setEditing(draft);
     } catch (err) {
