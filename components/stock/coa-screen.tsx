@@ -3,7 +3,7 @@
 // QC-02 Certificate of analysis
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { useGenerateDocument } from "@/lib/api/documents";
+import { useGenerateDocument } from "@/lib/api/documents/hooks";
 import { stockKeys } from "@/lib/api/stock";
 import { useMemo, useState } from "react";
 import { ErrorPanel, FormSkeleton, StatusText } from "@/components/patterns";

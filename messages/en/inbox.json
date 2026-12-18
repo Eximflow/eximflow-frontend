@@ -429,7 +429,7 @@
   },
   "templates": {
     "title": "Message templates",
-    "meta": "Email and WhatsApp wording for every record",
+    "meta": "Email wording for every record",
     "settings": "Settings",
     "new": "New template",
     "newHint": "Merge fields fill in from the record when someone writes from it.",

@@ -1,6 +1,7 @@
 "use client";
 
-import { useApproval, type Approval } from "@/lib/api/approvals";
+import { useApproval } from "@/lib/api/approvals/hooks";
+import type { Approval } from "@/lib/api/approvals/types";
 import { useAiT } from "../shared";
 
 export function DeliveryStatus({ approval }: { approval: Approval }) {

@@ -8,7 +8,7 @@ import { useOpMutation } from "@/lib/api/core/hooks";
 import type { Schema } from "@/lib/api/core/typed";
 import { useDocuments } from "@/lib/api/documents/hooks";
 import { useEntities } from "@/lib/api/entities/hooks";
-import { useExportRegimes } from "@/lib/api/export-controls";
+import { useExportRegimes } from "@/lib/api/export-controls/regimes";
 import { useErrorText } from "@/lib/i18n/errors";
 import { useRisk } from "./shared";
 

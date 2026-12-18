@@ -15,7 +15,7 @@ import { asciiFold } from "@/lib/ascii-fold";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { components } from "@/lib/api/schema";
 import { callOp, defineMockOp, mockPage, mockResponse, opKey, type OperationId, type OpInit, type OpResult } from "@/lib/api/core";
-import { PICKER_CONTACTS, PICKER_MEMBERS, PICKER_PARTIES, PICKER_PAYMENT_TERMS, PICKER_PRODUCTS, PICKER_RECORDS, type PartyRead, type PartyRole } from "./fixtures";
+import { PICKER_MEMBERS, PICKER_PARTIES, PICKER_PAYMENT_TERMS, PICKER_PRODUCTS, PICKER_RECORDS, type PartyRead, type PartyRole } from "./fixtures";
 
 type S = components["schemas"];
 export type CountryRead = S["CountryRead"];
@@ -211,14 +211,7 @@ export function useCreateParty() {
   });
 }
 
-export function useContacts(partyId: string | null | undefined) {
-  return useQuery({
-    queryKey: opKey("list_contacts", { path: { party_id: partyId ?? "" } }),
-    queryFn: ({ signal }) => callOr("list_contacts", { path: { party_id: partyId! }, signal }, () => mockResponse(PICKER_CONTACTS.filter((c) => c.party_id === partyId)) as Promise<OpResult<"list_contacts">>),
-    enabled: !!partyId,
-    staleTime: 60_000,
-  });
-}
+export { useContacts } from "./contacts";
 
 export function useProductSearch(q: string, opts: { enabled?: boolean } = {}) {
   const init = { query: { q: q.trim() || undefined, limit: 25 } } as OpInit<"list_products">;

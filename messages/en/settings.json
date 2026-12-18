@@ -93,7 +93,7 @@
     },
     "message-templates": {
       "label": "Message templates",
-      "description": "Email and WhatsApp wording with merge fields"
+      "description": "Email wording with merge fields"
     },
     "lists": {
       "label": "Payment terms and lists",
@@ -113,7 +113,7 @@
     },
     "integrations": {
       "label": "Integrations",
-      "description": "Email, WhatsApp, Tally and more"
+      "description": "Email, Tally and more"
     },
     "api-keys": {
       "label": "API keys",
@@ -581,7 +581,7 @@
     "automations_manage": "Configure automations",
     "finance_read": "See invoices, payments and costs",
     "finance_write": "Record payments and change money settings",
-    "integrations_manage": "Connect email, WhatsApp and other services",
+    "integrations_manage": "Connect email and other services",
     "settings_manage": "Change company settings",
     "workspace_data": "Export or delete the workspace",
     "bank_reveal": "See full bank account numbers",

@@ -429,7 +429,7 @@
   },
   "templates": {
     "title": "Modèles de messages",
-    "meta": "Formulations e-mail et WhatsApp pour chaque enregistrement",
+    "meta": "Formulations e-mail pour chaque enregistrement",
     "settings": "Paramètres",
     "new": "Nouveau modèle",
     "newHint": "Les champs de fusion se remplissent à partir de l’enregistrement quand quelqu’un écrit depuis celui-ci.",

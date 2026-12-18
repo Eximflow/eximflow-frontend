@@ -372,7 +372,7 @@ describe("IMX-05 review: refusals in words", () => {
 });
 
 describe("IMX-05 review: bulk (AC6)", () => {
-  it("ac6_bulk_partial_results: one decide call in order, the summary counts, failed rows stay selected with their error", async () => {
+  it("ac6_bulk_partial_results: AI proposals require individual acceptance and still allow rejection", async () => {
     await readEverything();
     const calls: { decision?: string; ids?: string[]; as_new?: boolean }[] = [];
     defineMockOp("decide_onboarding_proposals", ({ path, body }) => {
@@ -384,24 +384,13 @@ describe("IMX-05 review: bulk (AC6)", () => {
     for (const name of ["Northwind Trading GmbH", "Al Noor Trading LLC", "Sunrise Foods"]) fireEvent.click(screen.getByRole("checkbox", { name: `Select ${name}` }));
     const bar = screen.getByTestId("bulk-bar");
     expect(bar).toHaveTextContent("3 selected");
-    fireEvent.click(within(bar).getByRole("button", { name: "Accept selected" }));
-    await screen.findByTestId("bulk-summary");
-    expect(screen.getByTestId("bulk-summary")).toHaveTextContent("1 created · 1 linked · 1 need fixing");
+    expect(within(bar).getByRole("button", { name: "Accept selected" })).toBeDisabled();
+    expect(calls).toHaveLength(0);
+    fireEvent.click(within(bar).getByRole("button", { name: "Reject selected" }));
+    await waitFor(() => expect(screen.getByTestId("bulk-summary")).toHaveTextContent("3 rejected · 0 need fixing"));
     expect(calls).toHaveLength(1);
-    expect(calls[0]!.decision).toBe("accept");
-    expect(calls[0]!.as_new).toBe(false);
+    expect(calls[0]).toMatchObject({ decision: "reject", as_new: false });
     expect(calls[0]!.ids).toHaveLength(3);
-    expect(rowOf("Northwind Trading GmbH")).toHaveTextContent("Created");
-    expect(rowOf("Al Noor Trading LLC")).toHaveTextContent("Linked");
-    // the failed row keeps its checkbox, its selection and its error
-    const failed = rowOf("Sunrise Foods");
-    expect(failed).toHaveTextContent("Country is missing.");
-    expect(within(failed).getByRole("checkbox", { name: "Select Sunrise Foods" })).toBeChecked();
-    expect(within(screen.getByTestId("bulk-bar")).getByText("1 selected")).toBeInTheDocument();
-    // reject what is left
-    fireEvent.click(within(screen.getByTestId("bulk-bar")).getByRole("button", { name: "Reject selected" }));
-    await waitFor(() => expect(screen.getByTestId("bulk-summary")).toHaveTextContent("1 rejected · 0 need fixing"));
-    expect(calls[1]).toMatchObject({ decision: "reject", as_new: false });
     expect(rowOf("Sunrise Foods")).toHaveTextContent("Rejected");
   });
 

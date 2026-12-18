@@ -445,7 +445,7 @@ test.describe("Recovery plans (AIA-07)", () => {
     await expect(kestrel).toHaveAttribute("aria-checked", "true");
     await drawer.getByRole("button", { name: "Choose this plan" }).click();
     const confirm = page.getByRole("dialog", { name: /Go with “Rebook with Kestrel/ });
-    await expect(confirm.getByText(/2 messages drafted, waiting in Approvals/)).toBeVisible();
+    await expect(confirm.getByText(/2 proposed messages for approval/)).toBeVisible();
     await confirm.getByRole("button", { name: "Choose this plan" }).click();
     await expect(drawer.getByText(/Chose “Rebook with Kestrel/)).toBeVisible();
     await noHorizontalScroll(page);

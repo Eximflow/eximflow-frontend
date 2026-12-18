@@ -191,7 +191,8 @@ describe("Approved suppliers tab on the real API (#16)", () => {
     fireEvent.change(within(dialog).getByLabelText(/Supplier's product code/), { target: { value: "NS-NEW" } });
     fireEvent.click(within(dialog).getByRole("button", { name: "Save supplier" }));
     await waitFor(() => expect(writes()).toHaveLength(1));
-    expect(writes()[0]).toMatchObject({ method: "PATCH", body: { supplier_product_code: "NS-NEW", approval_status: "approved", preferred: true } });
+    expect(writes()[0]).toMatchObject({ method: "PATCH", body: { supplier_product_code: "NS-NEW", approval_status: "approved" } });
+    expect(writes()[0]?.body).not.toHaveProperty("preferred");
     expect(writes()[0].headers.get("If-Match")).toBe(`W/"${link.version}"`);
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 

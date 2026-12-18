@@ -429,7 +429,7 @@
   },
   "templates": {
     "title": "Plantillas de mensajes",
-    "meta": "Textos de correo y WhatsApp para cada registro",
+    "meta": "Textos de correo para cada registro",
     "settings": "Configuración",
     "new": "Nueva plantilla",
     "newHint": "Los campos combinados se completan a partir del registro cuando alguien escribe desde él.",
