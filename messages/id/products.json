@@ -364,6 +364,7 @@
     "conflictReload": "Muat ulang"
   },
   "packing": {
+    "archiveDescription": "Kemasan yang diarsipkan tetap terlihat di Tampilkan arsip. Kemasan tidak dapat dipulihkan dari layar ini.",
     "title": "Konfigurasi kemasan",
     "subtitle": "Cara produk dikemas: dipakai oleh daftar harga, daftar kemasan, dan rencana kontainer.",
     "showArchived": "Tampilkan yang diarsipkan",
@@ -582,6 +583,8 @@
     "retry": "Coba lagi"
   },
   "certs": {
+    "inactiveFile": "Belum ada sertifikat aktif yang terkonfirmasi untuk berkas ini. Tinjau bersama pengelola ruang kerja.",
+    "fileOnly": "Hanya berkas · pendaftaran belum dikonfirmasi",
     "title": "Sertifikat dan lembar data keselamatan",
     "subtitle": "Halal, GMP, REACH, dan SDS beserta masa berlakunya. Yang berakhir dalam 60 hari tampil berwarna kuning.",
     "register": "Daftarkan sertifikat",

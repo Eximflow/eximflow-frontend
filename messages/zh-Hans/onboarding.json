@@ -431,7 +431,8 @@
         "clear": "清除选择",
         "limit": "一次最多 200 项",
         "summaryAccept": "已创建 {created} · 已关联 {linked} · {failed} 项需修正",
-        "summaryReject": "已拒绝 {rejected} · {failed} 项需修正"
+        "summaryReject": "已拒绝 {rejected} · {failed} 项需修正",
+        "reviewAI": "请逐条审核并接受 AI 建议。"
       },
       "errors": {
         "proposal_decided": "已有人决定了这条记录",

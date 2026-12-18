@@ -1334,5 +1334,13 @@
       "lot_allocation": "stok yang dipesan dari lot",
       "licence_drawdown": "penarikan lisensi ekspor"
     }
+  },
+  "costReview": {
+    "amounts": "Periksa nilai baris, berat, dan satuan pengiriman atau pilih alokasi lain.",
+    "tax": "Pajak yang dapat diklaim kembali dikecualikan",
+    "missing": "Jumlah belum tersedia —",
+    "unknown": "Belum diketahui apakah pajak dapat diklaim kembali.",
+    "check": "Periksa biaya yang tumpang tindih —",
+    "rate": "Dikecualikan karena kurs tidak ada —"
   }
 }

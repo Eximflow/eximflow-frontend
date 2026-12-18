@@ -364,6 +364,7 @@
     "conflictReload": "Recarregar"
   },
   "packing": {
+    "archiveDescription": "As embalagens arquivadas continuam visíveis em Mostrar arquivadas. Não é possível restaurá-las nesta tela.",
     "title": "Configurações de embalagem",
     "subtitle": "Como o produto é embalado: usado por tabelas de preços, romaneios de embarque e planos de contêineres.",
     "showArchived": "Mostrar arquivadas",
@@ -582,6 +583,8 @@
     "retry": "Tentar novamente"
   },
   "certs": {
+    "inactiveFile": "Este arquivo não tem certificado ativo confirmado. Revise com um administrador do espaço de trabalho.",
+    "fileOnly": "Apenas arquivo · registro não confirmado",
     "title": "Certificados e fichas de dados de segurança",
     "subtitle": "Halal, GMP, REACH e FISPQ com seus vencimentos. Vencimento em até 60 dias aparece em âmbar.",
     "register": "Registrar certificado",

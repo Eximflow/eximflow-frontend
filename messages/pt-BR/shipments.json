@@ -1334,5 +1334,13 @@
       "lot_allocation": "estoque reservado de um lote",
       "licence_drawdown": "um saque de licença de exportação"
     }
+  },
+  "costReview": {
+    "amounts": "Confira os valores, pesos e unidades dos itens da remessa ou escolha outro rateio.",
+    "tax": "Imposto recuperável excluído",
+    "missing": "Valores ausentes —",
+    "unknown": "Não se sabe se o imposto é recuperável.",
+    "check": "Verifique se há custos sobrepostos —",
+    "rate": "Excluído por falta de taxa de câmbio —"
   }
 }

@@ -1294,5 +1294,26 @@
     "noShipDate": "Sem data de embarque",
     "rows": "Linhas de componentes",
     "markReviewed": "Marcar como revisado"
+  },
+  "lcSheet": {
+    "loading": "Carregando condições da carta de crédito…",
+    "retry": "Tentar carregar as condições novamente",
+    "title": "Ficha de condições da carta de crédito",
+    "revision": "Versão",
+    "open": "Abrir",
+    "days": "Prazo de apresentação em dias",
+    "save": "Salvar alterações",
+    "ask": "Registrar que esta versão já foi enviada ao comprador? Apenas o estado será atualizado.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar envio já realizado",
+    "sent": "Marcar como enviada",
+    "older": "Abrir versão",
+    "port": "Porto de descarga",
+    "create": "Criar versão",
+    "generate": "Gerar ficha de condições",
+    "conflict": "Um colega criou uma versão mais recente. O porto informado não foi salvo.",
+    "load": "Carregar versão atual",
+    "stale": "Outra pessoa alterou a ficha. O prazo de {days} dias não foi salvo.",
+    "saved": "Usar condições salvas"
   }
 }

@@ -431,7 +431,8 @@
         "clear": "ล้างการเลือก",
         "limit": "ครั้งละไม่เกิน 200 รายการ",
         "summaryAccept": "สร้างแล้ว {created} · เชื่อมโยงแล้ว {linked} · ต้องแก้ไข {failed}",
-        "summaryReject": "ปฏิเสธแล้ว {rejected} · ต้องแก้ไข {failed}"
+        "summaryReject": "ปฏิเสธแล้ว {rejected} · ต้องแก้ไข {failed}",
+        "reviewAI": "ตรวจสอบและยอมรับคำแนะนำจาก AI ทีละรายการ"
       },
       "errors": {
         "proposal_decided": "มีคนตัดสินใจรายการนี้ไปแล้ว",

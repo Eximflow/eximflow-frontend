@@ -365,7 +365,8 @@
       "too_many_attachments": "Terlalu banyak lampiran.",
       "send_at_far": "Terlalu jauh ke depan.",
       "template_channel": "Templat itu untuk saluran lain."
-    }
+    },
+    "waHold": "WhatsApp saat ini tidak tersedia."
   },
   "log": {
     "title": "Catat panggilan atau rapat",

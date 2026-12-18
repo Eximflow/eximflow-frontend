@@ -431,7 +431,8 @@
         "clear": "清除選取",
         "limit": "一次最多 200 項",
         "summaryAccept": "已建立 {created} · 已連結 {linked} · {failed} 項需修正",
-        "summaryReject": "已拒絕 {rejected} · {failed} 項需修正"
+        "summaryReject": "已拒絕 {rejected} · {failed} 項需修正",
+        "reviewAI": "請逐一審核並接受 AI 建議。"
       },
       "errors": {
         "proposal_decided": "已有人決定了這筆記錄",

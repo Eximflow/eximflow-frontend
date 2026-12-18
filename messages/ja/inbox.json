@@ -365,7 +365,8 @@
       "too_many_attachments": "添付ファイルが多すぎます。",
       "send_at_far": "予約できる日時を超えています。",
       "template_channel": "このテンプレートは別のチャネル用です。"
-    }
+    },
+    "waHold": "現在、WhatsApp は利用できません。"
   },
   "log": {
     "title": "通話・打ち合わせを記録",

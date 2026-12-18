@@ -364,6 +364,7 @@
     "conflictReload": "重新載入"
   },
   "packing": {
+    "archiveDescription": "選取「顯示已封存」仍可查看已封存的包裝。此頁面無法還原包裝。",
     "title": "包裝配置",
     "subtitle": "產品的包裝方式：供價格表、裝箱單及貨櫃計劃使用。",
     "showArchived": "顯示已封存",
@@ -582,6 +583,8 @@
     "retry": "重試"
   },
   "certs": {
+    "inactiveFile": "此檔案沒有已確認的有效證書。請與工作區管理員一起查核。",
+    "fileOnly": "僅有檔案 · 登記未確認",
     "title": "證書及安全資料表",
     "subtitle": "清真、GMP、REACH 及 SDS，並列出到期日。60 日內到期會顯示為橙黃色。",
     "register": "登記證書",

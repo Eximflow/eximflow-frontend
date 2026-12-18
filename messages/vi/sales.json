@@ -1294,5 +1294,26 @@
     "noShipDate": "Không có ngày giao hàng",
     "rows": "Các dòng linh kiện",
     "markReviewed": "Đánh dấu đã xem lại"
+  },
+  "lcSheet": {
+    "loading": "Đang tải điều khoản thư tín dụng…",
+    "retry": "Thử tải lại điều khoản thư tín dụng",
+    "title": "Bảng điều khoản thư tín dụng",
+    "revision": "Bản sửa đổi",
+    "open": "Mở",
+    "days": "Số ngày xuất trình",
+    "save": "Lưu thay đổi",
+    "ask": "Ghi nhận bản này đã gửi cho người mua? Thao tác này chỉ cập nhật trạng thái.",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận trạng thái đã gửi",
+    "sent": "Đánh dấu đã gửi",
+    "older": "Mở bản sửa đổi",
+    "port": "Cảng dỡ hàng",
+    "create": "Tạo bản sửa đổi",
+    "generate": "Tạo bảng điều khoản",
+    "conflict": "Đồng đội đã tạo bản mới hơn. Cảng bạn nhập chưa được lưu.",
+    "load": "Tải bản hiện tại",
+    "stale": "Người khác đã sửa bảng này. Số ngày bạn nhập ({days}) chưa được lưu.",
+    "saved": "Dùng điều khoản đã lưu"
   }
 }

@@ -1294,5 +1294,26 @@
     "noShipDate": "Tiada tarikh penghantaran",
     "rows": "Baris komponen",
     "markReviewed": "Tandakan telah disemak"
+  },
+  "lcSheet": {
+    "loading": "Memuatkan syarat L/C…",
+    "retry": "Cuba muatkan syarat L/C lagi",
+    "title": "Helaian syarat L/C",
+    "revision": "Semakan",
+    "open": "Buka",
+    "days": "Hari pembentangan",
+    "save": "Simpan perubahan",
+    "ask": "Tandakan semakan ini sudah dihantar kepada pembeli? Hanya status dikemas kini.",
+    "cancel": "Batal",
+    "confirm": "Sahkan status dihantar",
+    "sent": "Tanda sebagai dihantar",
+    "older": "Buka semakan",
+    "port": "Pelabuhan pemunggahan",
+    "create": "Buat semakan",
+    "generate": "Jana helaian syarat",
+    "conflict": "Rakan sepasukan telah membuat semakan baharu. Pelabuhan pilihan anda tidak disimpan.",
+    "load": "Muatkan semakan semasa",
+    "stale": "Helaian diubah oleh orang lain. Entri {days} hari anda tidak disimpan.",
+    "saved": "Gunakan syarat tersimpan"
   }
 }

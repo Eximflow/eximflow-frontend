@@ -621,6 +621,9 @@
     "openRef": "{ref}を開く"
   },
   "coaScreen": {
+    "traceWarning": "検査と在庫ロットの値が異なります。証明書には検査値を使います。発行前に各項目を確認してください。",
+    "stockSource": "在庫ロット",
+    "checkSource": "検査",
     "title": "分析証明書・{lot}",
     "titleLoading": "分析証明書",
     "results": "結果",

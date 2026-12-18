@@ -621,6 +621,9 @@
     "openRef": "Buka {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Maklumat pemeriksaan dan lot stok berbeza. Sijil menggunakan hasil pemeriksaan. Semak medan ini sebelum mengeluarkannya.",
+    "stockSource": "Lot stok",
+    "checkSource": "Pemeriksaan",
     "title": "Sijil analisis · {lot}",
     "titleLoading": "Sijil analisis",
     "results": "Keputusan",

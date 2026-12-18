@@ -431,7 +431,8 @@
         "clear": "Limpar seleção",
         "limit": "Até 200 por vez",
         "summaryAccept": "{created} criados · {linked} vinculados · {failed} a corrigir",
-        "summaryReject": "{rejected} rejeitados · {failed} a corrigir"
+        "summaryReject": "{rejected} rejeitados · {failed} a corrigir",
+        "reviewAI": "Revise e aceite as sugestões de IA uma por vez."
       },
       "errors": {
         "proposal_decided": "Alguém já decidiu este registro",

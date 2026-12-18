@@ -431,7 +431,8 @@
         "clear": "Hapus pilihan",
         "limit": "Hingga 200 sekaligus",
         "summaryAccept": "{created} dibuat · {linked} ditautkan · {failed} perlu diperbaiki",
-        "summaryReject": "{rejected} ditolak · {failed} perlu diperbaiki"
+        "summaryReject": "{rejected} ditolak · {failed} perlu diperbaiki",
+        "reviewAI": "Tinjau dan terima saran AI satu per satu."
       },
       "errors": {
         "proposal_decided": "Seseorang sudah memutuskan data ini",

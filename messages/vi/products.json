@@ -364,6 +364,7 @@
     "conflictReload": "Tải lại"
   },
   "packing": {
+    "archiveDescription": "Bao bì đã lưu trữ vẫn hiện khi chọn Hiện mục lưu trữ. Bạn không thể khôi phục bao bì từ màn hình này.",
     "title": "Cấu hình quy cách đóng gói",
     "subtitle": "Sản phẩm được đóng gói như thế nào: dùng cho bảng giá, phiếu đóng gói và kế hoạch container.",
     "showArchived": "Hiện mục đã lưu trữ",
@@ -582,6 +583,8 @@
     "retry": "Thử lại"
   },
   "certs": {
+    "inactiveFile": "Tệp này chưa có chứng nhận còn hiệu lực đã xác nhận. Hãy xem lại cùng quản trị viên không gian làm việc.",
+    "fileOnly": "Chỉ có tệp · chưa xác nhận đăng ký",
     "title": "Chứng nhận và bảng dữ liệu an toàn",
     "subtitle": "Halal, GMP, REACH và SDS cùng ngày hết hạn. Chứng nhận sắp hết hạn trong 60 ngày sẽ hiển thị màu cam.",
     "register": "Đăng ký chứng nhận",

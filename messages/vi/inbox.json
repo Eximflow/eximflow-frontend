@@ -365,7 +365,8 @@
    "too_many_attachments": "Quá nhiều tệp đính kèm.",
    "send_at_far": "Quá xa trong tương lai.",
    "template_channel": "Mẫu này dành cho kênh khác."
-  }
+  },
+  "waHold": "WhatsApp hiện không khả dụng."
  },
  "log": {
   "title": "Ghi nhận cuộc gọi hoặc cuộc họp",

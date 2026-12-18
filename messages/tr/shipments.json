@@ -1334,5 +1334,13 @@
       "lot_allocation": "bir partiden ayrılmış stok",
       "licence_drawdown": "bir ihracat lisansı kullanımı"
     }
+  },
+  "costReview": {
+    "amounts": "Sevkiyat kalemlerinin tutarlarını, ağırlıklarını ve birimlerini kontrol edin veya başka bir dağıtım seçin.",
+    "tax": "İade alınabilir vergi hariç",
+    "missing": "Eksik tutarlar —",
+    "unknown": "Verginin iade edilip edilmeyeceği bilinmiyor.",
+    "check": "Çakışan maliyetleri kontrol edin —",
+    "rate": "Kur olmadığı için hariç tutuldu —"
   }
 }
