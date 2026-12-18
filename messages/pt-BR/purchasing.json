@@ -621,6 +621,9 @@
     "openRef": "Abrir {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Os dados da inspeção e do lote em estoque diferem. O certificado usa os valores da inspeção. Confira esses campos antes da emissão.",
+    "stockSource": "Lote em estoque",
+    "checkSource": "Inspeção",
     "title": "Certificado de análise · {lot}",
     "titleLoading": "Certificado de análise",
     "results": "Resultados",

@@ -431,7 +431,8 @@
         "clear": "Seçimi temizle",
         "limit": "Bir seferde en fazla 200",
         "summaryAccept": "{created} oluşturuldu · {linked} bağlandı · {failed} düzeltilmeli",
-        "summaryReject": "{rejected} reddedildi · {failed} düzeltilmeli"
+        "summaryReject": "{rejected} reddedildi · {failed} düzeltilmeli",
+        "reviewAI": "Yapay zekâ önerilerini tek tek inceleyip kabul edin."
       },
       "errors": {
         "proposal_decided": "Bu kaydı başka biri zaten karara bağladı",

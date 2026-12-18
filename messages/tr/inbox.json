@@ -365,7 +365,8 @@
       "too_many_attachments": "Çok fazla ek var.",
       "send_at_far": "Çok ileri bir tarih.",
       "template_channel": "Şablon başka bir kanal için."
-    }
+    },
+    "waHold": "WhatsApp şu anda kullanılamıyor."
   },
   "log": {
     "title": "Arama ya da toplantı kaydet",

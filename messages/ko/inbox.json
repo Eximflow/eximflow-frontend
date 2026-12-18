@@ -365,7 +365,8 @@
       "too_many_attachments": "첨부 파일이 너무 많습니다.",
       "send_at_far": "너무 먼 미래입니다.",
       "template_channel": "이 템플릿은 다른 채널용입니다."
-    }
+    },
+    "waHold": "현재 WhatsApp을 사용할 수 없습니다."
   },
   "log": {
     "title": "통화 또는 미팅 기록",

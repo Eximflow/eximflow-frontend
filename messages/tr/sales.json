@@ -1294,5 +1294,26 @@
     "noShipDate": "Sevk tarihi yok",
     "rows": "Bileşen satırları",
     "markReviewed": "İncelendi olarak işaretle"
+  },
+  "lcSheet": {
+    "loading": "Akreditif şartları yükleniyor…",
+    "retry": "Akreditif şartlarını yüklemeyi yeniden dene",
+    "title": "Akreditif şartları formu",
+    "revision": "Sürüm",
+    "open": "Aç",
+    "days": "İbraz süresi (gün)",
+    "save": "Değişiklikleri kaydet",
+    "ask": "Bu sürümün alıcıya gönderildiği kaydedilsin mi? Yalnızca durum güncellenir.",
+    "cancel": "İptal",
+    "confirm": "Gönderildi durumunu doğrula",
+    "sent": "Gönderildi olarak işaretle",
+    "older": "Sürümü aç",
+    "port": "Boşaltma limanı",
+    "create": "Sürüm oluştur",
+    "generate": "Şartlar formu oluştur",
+    "conflict": "Ekip arkadaşınız yeni bir sürüm oluşturdu. Liman seçiminiz kaydedilmedi.",
+    "load": "Geçerli sürümü yükle",
+    "stale": "Formu başka biri değiştirdi. Girdiğiniz {days} günlük süre kaydedilmedi.",
+    "saved": "Kayıtlı şartları kullan"
   }
 }

@@ -431,7 +431,8 @@
         "clear": "Bỏ chọn",
         "limit": "Tối đa 200 mục mỗi lần",
         "summaryAccept": "Đã tạo {created} · đã liên kết {linked} · {failed} cần sửa",
-        "summaryReject": "Đã từ chối {rejected} · {failed} cần sửa"
+        "summaryReject": "Đã từ chối {rejected} · {failed} cần sửa",
+        "reviewAI": "Xem xét và chấp nhận từng đề xuất của AI."
       },
       "errors": {
         "proposal_decided": "Đã có người quyết định bản ghi này",

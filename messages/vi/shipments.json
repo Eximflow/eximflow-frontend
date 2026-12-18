@@ -1334,5 +1334,13 @@
       "lot_allocation": "hàng tồn kho đã giữ từ lô",
       "licence_drawdown": "một lần sử dụng giấy phép xuất khẩu"
     }
+  },
+  "costReview": {
+    "amounts": "Kiểm tra giá trị, trọng lượng và đơn vị từng dòng của lô hàng hoặc chọn cách phân bổ khác.",
+    "tax": "Đã loại trừ thuế được hoàn",
+    "missing": "Thiếu số tiền —",
+    "unknown": "Chưa rõ có được hoàn thuế hay không.",
+    "check": "Kiểm tra chi phí trùng lặp —",
+    "rate": "Đã loại do thiếu tỷ giá —"
   }
 }

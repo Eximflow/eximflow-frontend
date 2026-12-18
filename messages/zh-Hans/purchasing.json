@@ -621,6 +621,9 @@
     "openRef": "打开 {ref}"
   },
   "coaScreen": {
+    "traceWarning": "检验数据与库存批次不一致。证书采用检验值，请在签发前核查这些字段。",
+    "stockSource": "库存批次",
+    "checkSource": "检验",
     "title": "分析证书 · {lot}",
     "titleLoading": "分析证书",
     "results": "结果",

@@ -364,6 +364,7 @@
     "conflictReload": "重新加载"
   },
   "packing": {
+    "archiveDescription": "选择“显示已归档”仍可查看已归档的包装。此页面无法恢复包装。",
     "title": "包装配置",
     "subtitle": "产品的包装方式：供价目表、装箱单和集装箱方案使用。",
     "showArchived": "显示已归档",
@@ -582,6 +583,8 @@
     "retry": "重试"
   },
   "certs": {
+    "inactiveFile": "此文件没有已确认的有效证书。请与工作区管理员一起核查。",
+    "fileOnly": "仅有文件 · 登记未确认",
     "title": "证书与安全数据表",
     "subtitle": "清真、GMP、REACH 和 SDS 及其有效期。60 天内到期的将以琥珀色显示。",
     "register": "登记证书",

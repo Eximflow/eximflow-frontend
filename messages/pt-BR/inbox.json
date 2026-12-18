@@ -365,7 +365,8 @@
       "too_many_attachments": "Anexos demais.",
       "send_at_far": "Longe demais no futuro.",
       "template_channel": "O modelo é para outro canal."
-    }
+    },
+    "waHold": "O WhatsApp está indisponível no momento."
   },
   "log": {
     "title": "Salvar uma ligação ou reunião",

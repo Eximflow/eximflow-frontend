@@ -431,7 +431,8 @@
         "clear": "선택 해제",
         "limit": "한 번에 최대 200개",
         "summaryAccept": "생성 {created}건 · 연결 {linked}건 · 수정 필요 {failed}건",
-        "summaryReject": "거절 {rejected}건 · 수정 필요 {failed}건"
+        "summaryReject": "거절 {rejected}건 · 수정 필요 {failed}건",
+        "reviewAI": "AI 제안은 하나씩 검토하고 수락하세요."
       },
       "errors": {
         "proposal_decided": "다른 사람이 이미 이 레코드를 결정했습니다",

@@ -621,6 +621,9 @@
     "openRef": "{ref} 열기"
   },
   "coaScreen": {
+    "traceWarning": "검사 값과 재고 로트 값이 다릅니다. 인증서에는 검사 값이 사용됩니다. 발급 전에 해당 항목을 확인하세요.",
+    "stockSource": "재고 로트",
+    "checkSource": "검사",
     "title": "분석 증명서 · {lot}",
     "titleLoading": "분석 증명서",
     "results": "결과",

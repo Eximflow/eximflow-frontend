@@ -364,6 +364,7 @@
     "conflictReload": "Muat semula"
   },
   "packing": {
+    "archiveDescription": "Pembungkusan yang diarkibkan masih boleh dilihat melalui Papar arkib. Anda tidak boleh memulihkannya dari skrin ini.",
     "title": "Konfigurasi pembungkusan",
     "subtitle": "Cara produk dibungkus: digunakan oleh senarai harga, senarai pembungkusan dan pelan kontena.",
     "showArchived": "Tunjuk yang diarkibkan",
@@ -582,6 +583,8 @@
     "retry": "Cuba lagi"
   },
   "certs": {
+    "inactiveFile": "Fail ini tiada sijil aktif yang disahkan. Semak bersama pentadbir ruang kerja.",
+    "fileOnly": "Fail sahaja · pendaftaran belum disahkan",
     "title": "Sijil dan lembaran data keselamatan",
     "subtitle": "Halal, GMP, REACH dan SDS dengan tarikh tamatnya. Yang tamat dalam 60 hari ditunjukkan dengan warna kuning.",
     "register": "Daftar sijil",

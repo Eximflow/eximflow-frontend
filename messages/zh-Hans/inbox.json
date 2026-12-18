@@ -365,7 +365,8 @@
       "too_many_attachments": "附件过多。",
       "send_at_far": "时间距离过远。",
       "template_channel": "该模板适用于其他渠道。"
-    }
+    },
+    "waHold": "WhatsApp 暂不可用。"
   },
   "log": {
     "title": "记录通话或会议",

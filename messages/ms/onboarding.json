@@ -431,7 +431,8 @@
         "clear": "Kosongkan pilihan",
         "limit": "Sehingga 200 pada satu masa",
         "summaryAccept": "{created} dicipta · {linked} dipautkan · {failed} perlu dibetulkan",
-        "summaryReject": "{rejected} ditolak · {failed} perlu dibetulkan"
+        "summaryReject": "{rejected} ditolak · {failed} perlu dibetulkan",
+        "reviewAI": "Semak dan terima cadangan AI satu demi satu."
       },
       "errors": {
         "proposal_decided": "Seseorang sudah membuat keputusan untuk rekod ini",

@@ -621,6 +621,9 @@
     "openRef": "{ref} aç"
   },
   "coaScreen": {
+    "traceWarning": "Muayene ve stok partisi farklı. Sertifikada muayene değerleri kullanılır. Düzenlemeden önce bu alanları inceleyin.",
+    "stockSource": "Stok partisi",
+    "checkSource": "Muayene",
     "title": "Analiz sertifikası · {lot}",
     "titleLoading": "Analiz sertifikası",
     "results": "Sonuçlar",

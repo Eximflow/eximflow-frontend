@@ -364,6 +364,7 @@
     "conflictReload": "Yeniden yükle"
   },
   "packing": {
+    "archiveDescription": "Arşivlenen ambalajlar Arşivlenenleri göster seçeneğiyle görünür. Bu ekrandan geri yükleyemezsiniz.",
     "title": "Ambalaj yapılandırmaları",
     "subtitle": "Ürünün nasıl paketlendiği: fiyat listeleri, çeki listeleri ve konteyner planları tarafından kullanılır.",
     "showArchived": "Arşivlenenleri göster",
@@ -582,6 +583,8 @@
     "retry": "Yeniden dene"
   },
   "certs": {
+    "inactiveFile": "Bu dosya için doğrulanmış etkin sertifika yok. Çalışma alanı yöneticisiyle inceleyin.",
+    "fileOnly": "Yalnızca dosya · kayıt doğrulanmadı",
     "title": "Sertifikalar ve güvenlik veri formları",
     "subtitle": "Helal, GMP, REACH ve GVF, son kullanma tarihleriyle. 60 gün içinde dolanlar sarı gösterilir.",
     "register": "Sertifikayı kaydet",

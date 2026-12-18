@@ -621,6 +621,9 @@
     "openRef": "開啟 {ref}"
   },
   "coaScreen": {
+    "traceWarning": "檢驗資料與庫存批次不符。證書採用檢驗值，請在簽發前查核這些欄位。",
+    "stockSource": "庫存批次",
+    "checkSource": "檢驗",
     "title": "化驗證書 · {lot}",
     "titleLoading": "化驗證書",
     "results": "結果",

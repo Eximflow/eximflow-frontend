@@ -621,6 +621,9 @@
     "openRef": "Buka {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Data pemeriksaan dan lot stok berbeda. Sertifikat memakai hasil pemeriksaan. Tinjau kolom ini sebelum menerbitkannya.",
+    "stockSource": "Lot persediaan",
+    "checkSource": "Pemeriksaan",
     "title": "Sertifikat analisis · {lot}",
     "titleLoading": "Sertifikat analisis",
     "results": "Hasil",

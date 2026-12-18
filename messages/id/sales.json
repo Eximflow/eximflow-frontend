@@ -1294,5 +1294,26 @@
     "noShipDate": "Tanpa tanggal pengiriman",
     "rows": "Baris komponen",
     "markReviewed": "Tandai sudah ditinjau"
+  },
+  "lcSheet": {
+    "loading": "Memuat syarat L/C…",
+    "retry": "Coba muat kembali syarat L/C",
+    "title": "Lembar syarat L/C",
+    "revision": "Revisi",
+    "open": "Buka",
+    "days": "Hari penyerahan",
+    "save": "Simpan perubahan",
+    "ask": "Tandai revisi ini sudah dikirim ke pembeli? Hanya status yang berubah.",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi status terkirim",
+    "sent": "Tandai terkirim",
+    "older": "Buka revisi",
+    "port": "Pelabuhan bongkar",
+    "create": "Buat revisi",
+    "generate": "Buat lembar syarat",
+    "conflict": "Rekan Anda membuat revisi baru. Pelabuhan pilihan Anda belum tersimpan.",
+    "load": "Muat revisi terkini",
+    "stale": "Lembar ini diubah orang lain. Isian {days} hari belum tersimpan.",
+    "saved": "Gunakan syarat tersimpan"
   }
 }

@@ -1334,5 +1334,13 @@
       "lot_allocation": "dikhaskan",
       "licence_drawdown": "penggunaan lesen eksport"
     }
+  },
+  "costReview": {
+    "amounts": "Semak nilai baris, berat dan unit penghantaran atau pilih agihan lain.",
+    "tax": "Cukai boleh dituntut semula dikecualikan",
+    "missing": "Amaun belum diisi —",
+    "unknown": "Belum diketahui sama ada cukai boleh dituntut semula.",
+    "check": "Semak kos yang bertindih —",
+    "rate": "Dikecualikan kerana tiada kadar tukaran —"
   }
 }

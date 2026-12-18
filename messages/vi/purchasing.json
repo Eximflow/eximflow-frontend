@@ -621,6 +621,9 @@
     "openRef": "Mở {ref}"
   },
   "coaScreen": {
+    "traceWarning": "Dữ liệu kiểm tra khác với lô trong kho. Chứng nhận dùng giá trị kiểm tra. Xem lại các trường này trước khi cấp.",
+    "stockSource": "Lô trong kho",
+    "checkSource": "Kiểm tra",
     "title": "Giấy chứng nhận phân tích · {lot}",
     "titleLoading": "Giấy chứng nhận phân tích",
     "results": "Kết quả",
