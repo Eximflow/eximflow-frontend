@@ -25,10 +25,10 @@ import { useShipLabels, useShipT } from "../i18n";
 import { TrackLanes } from "../parts/track-lanes";
 import { RiskChip } from "../parts/risk-chip";
 import dynamic from "next/dynamic";
-import { NewShipmentDialog } from "../new-shipment-dialog";
 import { GROUP_IDS, useShipmentGroups } from "./groups";
 import { ShipmentPreviewRail, useActiveRowStore } from "./preview-rail";
 
+const NewShipmentDialog = dynamic(() => import("../new-shipment-dialog").then((m) => m.NewShipmentDialog));
 const BoardView = dynamic(() => import("./views").then((m) => m.BoardView));
 const CalendarView = dynamic(() => import("./views").then((m) => m.CalendarView));
 const MapView = dynamic(() => import("./views").then((m) => m.MapView));
@@ -278,7 +278,7 @@ export function ShipmentsScreen() {
           )
         }
       </ListPage>
-      <NewShipmentDialog open={newOpen} onClose={closeNew} />
+      {newOpen && <NewShipmentDialog open onClose={closeNew} />}
       <BulkEditDialog
         open={!!bulk}
         onClose={() => setBulk(null)}
