@@ -207,10 +207,19 @@ describe("usage meter", () => {
   });
 
   it("flags meters at 80% and over in the hook", async () => {
-    usageMock.setQuantity("assistant_questions", "600");
+    // Default quantities grow with the day of the month. Fix the boundary cases.
+    usageMock.setQuantity("assistant_questions", "600"); // 100%
+    usageMock.setQuantity("voice_minutes", "96"); // 80%
+    usageMock.setQuantity("ai_drafts", "395"); // 79%
     const { result } = renderHook(() => useAiUsage(), { wrapper: makeWrapper() });
     await waitFor(() => expect(result.current.meters).toHaveLength(9));
-    expect(result.current.attention[0]).toMatchObject({ meter: "assistant_questions", tone: "block" });
+    const boundary = result.current.attention.filter((m) =>
+      ["assistant_questions", "voice_minutes", "ai_drafts"].includes(m.meter),
+    );
+    expect(boundary.map(({ meter, tone }) => [meter, tone])).toEqual([
+      ["assistant_questions", "block"],
+      ["voice_minutes", "warn"],
+    ]);
     expect(result.current.paused).toBe(true);
   });
 });

@@ -5,7 +5,7 @@
 // track, risk, buyer, cargo and direction (all in the URL; the layout and grouping are remembered per person).
 // Group by phase, any one track, risk or buyer; the board lets you drag only when grouped by a track.
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useCountryOptions } from "@/components/ui/pickers";
 import { useUiT } from "@/components/ui/i18n";
 import { addDays, addMonths, monthStart, dayKey } from "@/lib/dates";
@@ -50,6 +50,12 @@ export function ShipmentsScreen() {
   const me = useMe();
   const people = useShipmentPeople();
   const [creating, setCreating] = useState(false);
+  // Capture focus before loading the dialog chunk, including for keyboard shortcuts.
+  const opener = useRef<HTMLElement | null>(null);
+  const openNew = () => {
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setCreating(true);
+  };
   // Right rail: a preview of the row being looked at, where there's room for it beside the full table.
   const roomy = useMediaQuery("(min-width: 1860px)");
   const active = useActiveRowStore();
@@ -71,6 +77,9 @@ export function ShipmentsScreen() {
   const newOpen = creating || params.get("new") === "1";
   const closeNew = () => {
     setCreating(false);
+    const target = opener.current;
+    opener.current = null;
+    if (target) requestAnimationFrame(() => target.focus({ preventScroll: true }));
     if (params.get("new") === "1" && params.get("return") === "/") {
       router.replace("/");
     } else if (params.get("new")) {
@@ -222,7 +231,7 @@ export function ShipmentsScreen() {
         count={rows.length}
         meta={meta}
         views={[...VIEWS]}
-        primaryAction={canWrite ? { label: t("list.new"), onClick: () => setCreating(true), shortcut: "N" } : null}
+        primaryAction={canWrite ? { label: t("list.new"), onClick: openNew, shortcut: "N" } : null}
         importAction={canWrite ? { href: "/import?kind=shipments" } : null}
         exportResource="shipments"
         exportColumns={columns.filter((c) => c.id !== "tracks" && (canSeeValue || c.id !== "value")).map((c) => ({ key: c.id, label: c.header }))}
@@ -239,7 +248,7 @@ export function ShipmentsScreen() {
         error={shipments.query.error}
         onRetry={() => shipments.query.refetch()}
         isEmpty={rows.length === 0}
-        empty={{ title: t("list.empty.title"), body: t("list.empty.body"), primary: canWrite ? { label: t("list.new"), onClick: () => setCreating(true) } : null }}
+        empty={{ title: t("list.empty.title"), body: t("list.empty.body"), primary: canWrite ? { label: t("list.new"), onClick: openNew } : null }}
       >
         {(view) =>
           view === "board" ? (
