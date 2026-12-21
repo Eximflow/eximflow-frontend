@@ -403,6 +403,8 @@ test.describe("AI features and usage (AIA-06)", () => {
   });
 
   test("usage: meters with tone, per-meter behaviour at 100%, fits the phone", async ({ page }) => {
+    // Keep the records warning visible before daily voice usage exhausts its allowance.
+    await page.clock.setFixedTime(new Date("2026-12-10T12:00:00Z"));
     await page.goto("/settings/ai/usage");
     await expect(page.getByText("Records AI looked after").first()).toBeVisible();
     await expect(page.getByText(/is at \d+% of your plan/).first()).toBeVisible();
