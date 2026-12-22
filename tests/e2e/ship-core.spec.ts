@@ -61,6 +61,14 @@ test.describe("SHP-01 Shipments list", () => {
     await expect(dialog).toBeHidden();
   });
 
+  test("a viewer cannot open the creation dialog via a shipment link", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "ef_demo_subject", value: "demo_viewer", url: baseURL! }]);
+    await page.goto("/shipments?new=1");
+    await expect(page.getByText("EXP-0418").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "New shipment" })).toHaveCount(0);
+    await expect(page.getByRole("dialog", { name: "New shipment" })).toHaveCount(0);
+  });
+
   test("creates a blank export shipment and opens it (SHP-02)", async ({ page }) => {
     await page.goto("/shipments?new=1");
     const dialog = page.getByRole("dialog", { name: "New shipment" });
