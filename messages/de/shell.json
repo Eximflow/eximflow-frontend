@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Support kontaktieren",
-    "intro": "Schildern Sie uns, was passiert ist. Wir antworten an {email}, in der Regel innerhalb eines Werktags.",
+    "intro": "Die E-Mail-Zustellung ist unbestätigt. Für Hilfe schreiben Sie an {email}.",
     "what": "Wobei brauchen Sie Hilfe?",
     "placeholder": "Was haben Sie gemacht, und was hatten Sie erwartet?",
     "privacy": "Der Support sieht Ihre Nachricht und die Seite, auf der Sie waren, nie Ihre Datensätze, außer Sie teilen sie.",
-    "send": "An Support senden",
-    "sending": "Wird gesendet…",
-    "sent": "An den EximFlow-Support gesendet. Wir antworten per E-Mail.",
-    "sentRef": "An den EximFlow-Support gesendet. Nennen Sie {reference}, wenn Sie uns schreiben."
+    "send": "Anfrage speichern",
+    "sending": "Wird gespeichert…",
+    "sent": "Anfrage gespeichert.",
+    "sentRef": "Anfrage gespeichert. {reference} · Die E-Mail-Zustellung ist unbestätigt. Für Hilfe schreiben Sie an {email}."
   },
   "userMenu": {
     "label": "Kontomenü für {name}",
@@ -414,10 +414,10 @@
       "body": "Ihre Daten sind sicher. Versuchen Sie es erneut, und falls das weiterhin passiert, melden Sie es, dann sehen wir uns das an.",
       "retry": "Erneut versuchen",
       "report": "Problem melden",
-      "reported": "Gemeldet. Der Support meldet sich per E-Mail.",
+      "reported": "Anfrage gespeichert.",
       "ref": "Referenz {ref}",
       "reporting": "Wird gemeldet…",
-      "reportedRef": "Gemeldet. Nennen Sie {reference}, wenn Sie uns schreiben."
+      "reportedRef": "Anfrage gespeichert. {reference} · Die E-Mail-Zustellung ist unbestätigt. Für Hilfe schreiben Sie an {email}."
     },
     "noAccess": {
       "eyebrow": "Kein Zugriff",

@@ -204,8 +204,8 @@ test.describe("desktop shell", () => {
     await page.getByRole("menuitem", { name: "Contact support" }).click();
     const drawer = page.getByRole("dialog", { name: "Contact support" });
     await drawer.getByRole("textbox").fill("The BL draft check flagged the wrong port.");
-    await drawer.getByRole("button", { name: "Send to support" }).click();
-    await expect(page.getByText("Sent to EximFlow support")).toBeVisible();
+    await drawer.getByRole("button", { name: "Save request" }).click();
+    await expect(page.getByText(/Request saved\. SUP-/)).toBeVisible();
   });
 });
 

@@ -60,7 +60,7 @@ describe("support and access on the shell (#31)", () => {
     renderWithProviders(<ErrorScreen error={error} reset={() => {}} />);
     expect(screen.getByText("Reference abc123")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Report the problem" }));
-    await waitFor(() => expect(screen.getAllByText("Reported. Quote SUP-7Q2K9M1A if you write to us.").length).toBeGreaterThan(0));
+    await waitFor(() => expect(screen.getAllByText("Request saved. SUP-7Q2K9M1A · Email delivery is unconfirmed. For help, email hello@eximflow.online.").length).toBeGreaterThan(0));
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toMatch(/\/api\/v1\/support\/requests$/);
     expect(calls[0].body).toMatchObject({ kind: "error_report", error_reference: "abc123", page: "/shipments" });
@@ -92,10 +92,10 @@ describe("support and access on the shell (#31)", () => {
     renderWithProviders(<SupportDrawer />);
     const box = await screen.findByRole("textbox");
     fireEvent.change(box, { target: { value: "Where is my invoice?" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send to support" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save request" }));
     await waitFor(() => expect(close).toHaveBeenCalled());
     expect(calls[0].body).toEqual({ kind: "question", message: "Where is my invoice?", page: "/payments" });
-    expect(await screen.findByText("Sent to EximFlow support. Quote SUP-7Q2K9M1A if you write to us.")).toBeInTheDocument();
+    expect(await screen.findByText("Request saved. SUP-7Q2K9M1A · Email delivery is unconfirmed. For help, email hello@eximflow.online.")).toBeInTheDocument();
     expect(screen.getByRole("textbox")).toHaveValue("");
   });
 
@@ -131,7 +131,7 @@ describe("support and access on the shell (#31)", () => {
     stub(() => limited);
     renderWithProviders(<SupportDrawer />);
     fireEvent.change(await screen.findByRole("textbox"), { target: { value: "Help" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send to support" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save request" }));
     expect(await screen.findByText("You’ve sent several requests. Try again later.")).toBeInTheDocument();
     expect(close).not.toHaveBeenCalled();
     expect(screen.getByRole("textbox")).toHaveValue("Help");
@@ -142,9 +142,9 @@ describe("support and access on the shell (#31)", () => {
     renderWithProviders(<SupportDrawer />);
     const box = await screen.findByRole("textbox");
     fireEvent.change(box, { target: { value: "Where is my invoice?" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send to support" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save request" }));
     await waitFor(() => expect(calls).toHaveLength(1));
-    await waitFor(() => expect(screen.getByRole("button", { name: "Send to support" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save request" })).toBeEnabled());
     expect(close).not.toHaveBeenCalled();
     expect(screen.getByRole("textbox")).toHaveValue("Where is my invoice?");
   });

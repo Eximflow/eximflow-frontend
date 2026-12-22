@@ -263,14 +263,14 @@
  },
  "support": {
   "title": "Liên hệ hỗ trợ",
-  "intro": "Cho chúng tôi biết điều gì đã xảy ra. Chúng tôi trả lời qua {email}, thường trong một ngày làm việc.",
+  "intro": "Chưa xác nhận việc chuyển email. Để được hỗ trợ, hãy gửi email tới {email}.",
   "what": "Bạn cần trợ giúp về việc gì?",
   "placeholder": "Bạn đang làm gì, và bạn mong đợi điều gì xảy ra?",
   "privacy": "Bộ phận hỗ trợ chỉ thấy tin nhắn của bạn và trang bạn đang xem, không bao giờ thấy bản ghi của bạn trừ khi bạn chia sẻ.",
-  "send": "Gửi cho bộ phận hỗ trợ",
-  "sending": "Đang gửi…",
-  "sent": "Đã gửi cho bộ phận hỗ trợ EximFlow. Chúng tôi sẽ trả lời qua email.",
-  "sentRef": "Đã gửi cho bộ phận hỗ trợ EximFlow. Khi liên hệ, hãy nêu {reference}."
+  "send": "Lưu yêu cầu",
+  "sending": "Đang lưu…",
+  "sent": "Đã lưu yêu cầu.",
+  "sentRef": "Đã lưu yêu cầu. {reference} · Chưa xác nhận việc chuyển email. Để được hỗ trợ, hãy gửi email tới {email}."
  },
  "userMenu": {
   "label": "Menu tài khoản của {name}",
@@ -414,10 +414,10 @@
    "body": "Dữ liệu của bạn vẫn an toàn. Thử lại; nếu lỗi tiếp tục, hãy báo cáo và chúng tôi sẽ kiểm tra.",
    "retry": "Thử lại",
    "report": "Báo cáo sự cố",
-   "reported": "Đã báo cáo. Bộ phận hỗ trợ sẽ liên hệ qua email.",
+   "reported": "Đã lưu yêu cầu.",
    "ref": "Mã tham chiếu {ref}",
    "reporting": "Đang báo cáo…",
-   "reportedRef": "Đã báo cáo. Khi liên hệ, hãy nêu {reference}."
+   "reportedRef": "Đã lưu yêu cầu. {reference} · Chưa xác nhận việc chuyển email. Để được hỗ trợ, hãy gửi email tới {email}."
   },
   "noAccess": {
    "eyebrow": "Không có quyền truy cập",

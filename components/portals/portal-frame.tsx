@@ -11,6 +11,7 @@ import { DropdownMenu, Select, Skeleton } from "@/components/ui";
 import { IconClock, IconLock, IconUser } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/patterns";
 import { useT } from "@/lib/i18n";
+import { supportsServiceRead } from "@/lib/api/core/service-availability";
 import { getApiMode } from "@/lib/api/core/config";
 import { ApiError, isApiError } from "@/lib/api/core/errors";
 import { portalsKeys, setPortalMockViewer, usePortalSession, type ExternalUserKind, type PortalSession } from "@/lib/api/portals";
@@ -24,6 +25,14 @@ import { PortalWorkspaceChooser } from "./portal-workspace-chooser";
 
 export type PortalTab = "shipments" | "orders" | "documents" | "invoices" | "purchase_orders";
 
+const requiredReads: Record<PortalTab, string[]> = {
+  orders: ["/portal/orders"],
+  shipments: ["/portal/shipments"],
+  documents: ["/portal/shipments", "/portal/shipments/{shipment_id}"],
+  invoices: ["/portal/invoices"],
+  purchase_orders: ["/portal/purchase-orders"],
+};
+
 export function tabsFor(s: PortalSession): PortalTab[] {
   const c = s.capabilities;
   const out: PortalTab[] = [];
@@ -33,6 +42,11 @@ export function tabsFor(s: PortalSession): PortalTab[] {
   if (c.invoices) out.push("invoices");
   if (c.purchase_orders) out.push("purchase_orders");
   return out;
+}
+
+// A workspace can grant access before the corresponding record services ship.
+export function availableTabsFor(s: PortalSession): PortalTab[] {
+  return tabsFor(s).filter((tab) => requiredReads[tab].every(supportsServiceRead));
 }
 
 const KINDS: ExternalUserKind[] = ["forwarder", "cha", "buyer", "supplier"];
@@ -193,7 +207,7 @@ export function PortalFrame({ active: activeProp, children, title }: { active?: 
       </div>
     );
 
-  const tabs = tabsFor(s);
+  const tabs = availableTabsFor(s);
   const requested = params.get("tab") as PortalTab | null;
   const active = activeProp === "auto" ? (requested && tabs.includes(requested) ? requested : tabs[0]) : activeProp;
   return (

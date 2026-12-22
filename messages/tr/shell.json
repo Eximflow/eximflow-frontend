@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Destekle iletişime geçin",
-    "intro": "Ne olduğunu bize anlatın. {email} adresine yanıt veriyoruz, genellikle bir iş günü içinde.",
+    "intro": "E-posta teslimi doğrulanmadı. Yardım için {email} adresine yazın.",
     "what": "Hangi konuda yardıma ihtiyacınız var?",
     "placeholder": "Ne yapıyordunuz ve ne olmasını beklediniz?",
     "privacy": "Destek mesajınızı ve bulunduğunuz sayfayı görür; paylaşmadığınız kayıtlarınızı asla görmez.",
-    "send": "Desteğe gönder",
-    "sending": "Gönderiliyor…",
-    "sent": "EximFlow desteğine gönderildi. E-postayla yanıt vereceğiz.",
-    "sentRef": "EximFlow desteğine gönderildi. Bize yazarken {reference} numarasını belirtin."
+    "send": "Talebi kaydet",
+    "sending": "Kaydediliyor…",
+    "sent": "Talep kaydedildi.",
+    "sentRef": "Talep kaydedildi. {reference} · E-posta teslimi doğrulanmadı. Yardım için {email} adresine yazın."
   },
   "userMenu": {
     "label": "{name} hesap menüsü",
@@ -414,10 +414,10 @@
       "body": "Verileriniz güvende. Yeniden deneyin; sorun sürerse bildirin, inceleyelim.",
       "retry": "Yeniden dene",
       "report": "Sorunu bildir",
-      "reported": "Bildirildi. Destek e-postayla size dönecek.",
+      "reported": "Talep kaydedildi.",
       "ref": "Referans {ref}",
       "reporting": "Bildiriliyor…",
-      "reportedRef": "Bildirildi. Bize yazarken {reference} numarasını belirtin."
+      "reportedRef": "Talep kaydedildi. {reference} · E-posta teslimi doğrulanmadı. Yardım için {email} adresine yazın."
     },
     "noAccess": {
       "eyebrow": "Erişim yok",

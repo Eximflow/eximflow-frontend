@@ -84,7 +84,7 @@ function InviteDrawer({ open, onClose }: { open: boolean; onClose: () => void })
       onClose={onClose}
       size="sm"
       title={t("people.inviteTitle")}
-      description={t("people.inviteHelp")}
+      description={supportsServiceRead(kind === "supplier" ? "/portal/purchase-orders" : "/portal/shipments") ? t("people.inviteHelp") : t("people.inviteLimited")}
       footer={
         <div className="flex w-full items-center justify-end gap-2">
           {errors.form && (

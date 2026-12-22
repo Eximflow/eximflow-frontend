@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "聯絡支援",
-    "intro": "請告訴我們發生了什麼事。我們會回覆至 {email}，通常於一個工作天內回覆。",
+    "intro": "郵件送達尚未確認。如需協助，請聯絡 {email}。",
     "what": "你需要什麼協助？",
     "placeholder": "你當時在做什麼，原本預期會發生什麼？",
     "privacy": "支援人員只會看到你的訊息及你所在的頁面，除非你主動分享，否則不會看到你的記錄。",
-    "send": "發送至支援",
-    "sending": "正在發送…",
-    "sent": "已發送至 EximFlow 支援。我們會以電郵回覆。",
-    "sentRef": "已發送至 EximFlow 支援。如你來信，請註明 {reference}。"
+    "send": "儲存請求",
+    "sending": "正在儲存…",
+    "sent": "請求已儲存。",
+    "sentRef": "請求已儲存。 {reference} · 郵件送達尚未確認。如需協助，請聯絡 {email}。"
   },
   "userMenu": {
     "label": "{name} 的帳戶選單",
@@ -414,10 +414,10 @@
       "body": "你的數據安全無恙。請再試一次；如果問題持續，請回報，我們會跟進。",
       "retry": "再試一次",
       "report": "回報問題",
-      "reported": "已回報。支援人員會以電郵跟進。",
+      "reported": "請求已儲存。",
       "ref": "參考編號 {ref}",
       "reporting": "正在回報…",
-      "reportedRef": "已回報。如你來信，請註明 {reference}。"
+      "reportedRef": "請求已儲存。 {reference} · 郵件送達尚未確認。如需協助，請聯絡 {email}。"
     },
     "noAccess": {
       "eyebrow": "無權存取",

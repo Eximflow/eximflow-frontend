@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Contatta il supporto",
-    "intro": "Ci dica cosa è successo. Rispondiamo a {email}, di solito entro un giorno lavorativo.",
+    "intro": "Consegna email non confermata. Per assistenza scrivi a {email}.",
     "what": "In cosa ha bisogno di aiuto?",
     "placeholder": "Cosa stava facendo, e cosa si aspettava che accadesse?",
     "privacy": "Il supporto vede il Suo messaggio e la pagina su cui si trovava, mai i Suoi record se non li condivide.",
-    "send": "Invia al supporto",
-    "sending": "Invio…",
-    "sent": "Inviato al supporto di EximFlow. Risponderemo via e-mail.",
-    "sentRef": "Inviato al supporto di EximFlow. Citi {reference} se ci scrive."
+    "send": "Salva richiesta",
+    "sending": "Salvataggio…",
+    "sent": "Richiesta salvata.",
+    "sentRef": "Richiesta salvata. {reference} · Consegna email non confermata. Per assistenza scrivi a {email}."
   },
   "userMenu": {
     "label": "Menu account di {name}",
@@ -414,10 +414,10 @@
       "body": "I Suoi dati sono al sicuro. Riprovi e, se il problema persiste, lo segnali: lo verificheremo.",
       "retry": "Riprovare",
       "report": "Segnala il problema",
-      "reported": "Segnalato. Il supporto La ricontatterà via e-mail.",
+      "reported": "Richiesta salvata.",
       "ref": "Riferimento {ref}",
       "reporting": "Segnalazione…",
-      "reportedRef": "Segnalato. Citi {reference} se ci scrive."
+      "reportedRef": "Richiesta salvata. {reference} · Consegna email non confermata. Per assistenza scrivi a {email}."
     },
     "noAccess": {
       "eyebrow": "Accesso negato",

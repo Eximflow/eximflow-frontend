@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Voice notes",
-    "subtitle": "Recordings from you and your team become transcripts and suggestions you confirm.",
+    "subtitle": "Listen to your team’s recordings, edit transcripts and review suggestions.",
     "record": "Record a note",
     "upload": "Upload a recording",
     "transcribe": "Transcribe",
@@ -158,7 +158,7 @@
     "billed": "{minutes} min on your voice meter",
     "aiOff": "Voice transcription is off. Listen to the recording and type the note.",
     "untrustedNote": "This note came from {party}. It goes through the inbox like any message, so Purser doesn't suggest anything from it here.",
-    "empty": "No voice notes yet. Record one from the app, WhatsApp or here.",
+    "empty": "No voice notes yet. Record a note here or upload an audio file.",
     "upload_problem": {
       "type": "Upload an audio recording (OGG, MP3, M4A, WebM, WAV or AAC).",
       "empty": "This file is empty.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Transcript saved",
     "translation": "English",
     "typePlaceholder": "Listen to the recording and type what it says…",
-    "uploadHint": "Purser transcribes it and reads back what it understood. You decide what to keep.",
+    "uploadHint": "Save a recording and type the transcript yourself, or review the automatic transcript if available.",
     "uploaded": "Voice note saved",
     "uploadedTranscribed": "Voice note saved and transcribed",
     "untrustedShort": "Goes through the inbox"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Show more",
     "aiOffTitle": "Connected AI is off",
-    "aiOff": "AI clients, partner systems and outside assistants are switched off for this workspace. Work goes on in EximFlow, and by email or WhatsApp with the same parties.",
+    "aiOff": "AI clients, partner systems and outside assistants are switched off for this workspace. Work goes on in EximFlow, and by email with the same parties.",
     "integrationsLink": "Integrations",
-    "footer": "Email, WhatsApp, accounting and tracking connections live in"
+    "footer": "Email, accounting and tracking connections live in"
   },
   "exceptions": {
     "title": "Recovery plans",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "Connected AI",
         "description": "Your AI clients, partners' systems and buyers' assistants connected to EximFlow.",
-        "manual": "work in EximFlow, and email or WhatsApp the same parties"
+        "manual": "work in EximFlow, and email the same parties"
       },
       "translation": {
         "name": "Translation",

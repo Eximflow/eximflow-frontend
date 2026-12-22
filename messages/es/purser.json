@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Notas de voz",
-    "subtitle": "Las grabaciones tuyas y de tu equipo se convierten en transcripciones y sugerencias que confirmas.",
+    "subtitle": "Escucha las grabaciones de tu equipo, edita las transcripciones y revisa las sugerencias.",
     "record": "Grabar una nota",
     "upload": "Subir una grabación",
     "transcribe": "Transcribir",
@@ -158,7 +158,7 @@
     "billed": "{minutes} min en tu contador de voz",
     "aiOff": "La transcripción de voz está desactivada. Escucha la grabación y escribe la nota.",
     "untrustedNote": "Esta nota vino de {party}. Pasa por la bandeja de entrada como cualquier mensaje, así que Purser no sugiere nada a partir de ella aquí.",
-    "empty": "Aún no hay notas de voz. Graba una desde la app, WhatsApp o aquí.",
+    "empty": "Aún no hay notas de voz. Graba una aquí o sube un archivo de audio.",
     "upload_problem": {
       "type": "Sube una grabación de audio (OGG, MP3, M4A, WebM, WAV, AAC o AMR).",
       "empty": "Este archivo está vacío.",
@@ -268,7 +268,7 @@
     "transcriptSaved": "Transcripción guardada",
     "translation": "Traducción",
     "typePlaceholder": "Escucha la grabación y escribe lo que dice…",
-    "uploadHint": "Purser la transcribe y te repite lo que entendió. Tú decides qué conservar.",
+    "uploadHint": "Guarda una grabación y escribe la transcripción o revisa la transcripción automática si está disponible.",
     "uploaded": "Nota de voz guardada",
     "uploadedTranscribed": "Nota de voz guardada y transcrita",
     "untrustedShort": "Pasa por la bandeja de entrada",
@@ -574,9 +574,9 @@
     },
     "loadMore": "Mostrar más",
     "aiOffTitle": "La IA conectada está desactivada",
-    "aiOff": "Los clientes de IA, los sistemas de socios y los asistentes externos están desactivados en este espacio de trabajo. El trabajo sigue en EximFlow, y por correo o WhatsApp con las mismas contrapartes.",
+    "aiOff": "Los clientes de IA, los sistemas de socios y los asistentes externos están desactivados en este espacio de trabajo. El trabajo sigue en EximFlow, y por correo con las mismas contrapartes.",
     "integrationsLink": "Integraciones",
-    "footer": "Las conexiones de correo, WhatsApp, contabilidad y seguimiento están en"
+    "footer": "Las conexiones de correo, contabilidad y seguimiento están en"
   },
   "exceptions": {
     "title": "Planes de recuperación",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "IA conectada",
         "description": "Tus clientes de IA, los sistemas de los socios y los asistentes de los compradores conectados a EximFlow.",
-        "manual": "trabaja en EximFlow y escribe por correo o WhatsApp a las mismas contrapartes"
+        "manual": "trabaja en EximFlow y escribe por correo a las mismas contrapartes"
       },
       "translation": {
         "name": "Traducción",

@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Contact support",
-    "intro": "Tell us what happened. We reply to {email}, usually within a working day.",
+    "intro": "Email delivery is unconfirmed. For help, email {email}.",
     "what": "What do you need help with?",
     "placeholder": "What were you doing, and what did you expect to happen?",
     "privacy": "Support sees your message and the page you were on, never your records unless you share them.",
-    "send": "Send to support",
-    "sending": "Sending…",
-    "sent": "Sent to EximFlow support. We’ll reply by email.",
-    "sentRef": "Sent to EximFlow support. Quote {reference} if you write to us."
+    "send": "Save request",
+    "sending": "Saving…",
+    "sent": "Request saved.",
+    "sentRef": "Request saved. {reference} · Email delivery is unconfirmed. For help, email {email}."
   },
   "userMenu": {
     "label": "Account menu for {name}",
@@ -414,10 +414,10 @@
       "body": "Your data is safe. Try again, and if it keeps happening, report it and we’ll look into it.",
       "retry": "Try again",
       "report": "Report the problem",
-      "reported": "Reported. Support will follow up by email.",
+      "reported": "Request saved.",
       "ref": "Reference {ref}",
       "reporting": "Reporting…",
-      "reportedRef": "Reported. Quote {reference} if you write to us."
+      "reportedRef": "Request saved. {reference} · Email delivery is unconfirmed. For help, email {email}."
     },
     "noAccess": {
       "eyebrow": "No access",
