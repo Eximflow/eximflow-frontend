@@ -1097,5 +1097,70 @@
     "addOne": "Tambahkan minimal satu komponen.",
     "saveBlocked": "Baris {line}: {message}",
     "nothingToSave": "Ubah komponen, jumlah, atau sisa bahan untuk menyimpan revisi baru."
+  },
+  "hsReview": {
+    "title": "Saran kode HS",
+    "intro": "AI membandingkan produk ini dengan pos tarif India yang berlaku. Kode tersimpan hanya berubah saat Anda menyetujuinya.",
+    "needsReview": "Perlu ditinjau",
+    "review": {
+      "facts_changed": "Data produk berubah setelah kode ini diputuskan.",
+      "line_not_in_force": "Kode tersimpan bukan pos tarif yang berlaku hari ini."
+    },
+    "savedCode": "Kode ekspor tersimpan, India",
+    "noSavedCode": "Belum ada kode tersimpan",
+    "date": "Tanggal klasifikasi",
+    "suggest": "Sarankan kode HS",
+    "startAgain": "Mulai lagi",
+    "chooseAnother": "Pilih kode lain",
+    "loading": "Membandingkan produk dengan pos tarif…",
+    "loadError": "Saran kode HS tidak dapat dimuat.",
+    "options": "{count, plural, other {# kode disarankan}}",
+    "questionTitle": "Satu pertanyaan dulu",
+    "unresolved": "Tidak ada saran",
+    "classifiedOn": "Diklasifikasikan per {date}",
+    "manual": "Pilih kode lain di sini, atau tambahkan secara manual pada negara di bawah.",
+    "reasons": {
+      "no_product_facts": "Produk tidak memuat data untuk klasifikasi. Tambahkan deskripsi terlebih dahulu.",
+      "country_not_loaded": "Kami tidak memiliki pos tarif yang berlaku untuk negara ini pada tanggal ini.",
+      "no_suitable_line": "Tidak ada pos tarif yang kami cari yang cocok dengan produk ini.",
+      "suggestion_unavailable": "Saran sedang tidak tersedia. Coba lagi dalam beberapa menit."
+    },
+    "byAi": "Disarankan oleh AI",
+    "dontKnow": "Saya tidak tahu",
+    "facts": "Data yang digunakan",
+    "source": {
+      "product": "Dari produk",
+      "answer": "Jawaban Anda"
+    },
+    "factsFor": "Data yang mendukung",
+    "factsAgainst": "Data yang bertentangan",
+    "stillNotStated": "Masih belum dinyatakan",
+    "none": "Tidak ada",
+    "edition": "Edisi: {edition}",
+    "inForceSince": "Berlaku sejak {from}",
+    "inForceRange": "Berlaku {from} sampai {to}",
+    "approve": "Setujui kode",
+    "approveCode": "Setujui kode {code}",
+    "fullCodeNeeded": "Diperlukan kode lengkap 8 angka untuk menyetujui.",
+    "reject": "Tolak saran",
+    "rejectHint": "Kode tersimpan tidak berubah.",
+    "correctHint": "Cari tarif India dengan kode atau kata, dan jelaskan mengapa kode itu benar.",
+    "reason": "Alasan",
+    "saveCode": "Simpan kode ini",
+    "approvedToast": "{code} disetujui",
+    "correctedToast": "{code} disimpan",
+    "rejectedToast": "Saran ditolak",
+    "changed": "Kode tersimpan berubah setelah Anda membukanya. Muat ulang, lalu putuskan lagi.",
+    "stale": "Produk berubah setelah saran ini dibuat. Tanyakan lagi.",
+    "askAgain": "Tanyakan lagi",
+    "history": "Riwayat keputusan",
+    "outcome": {
+      "approved": "Disetujui",
+      "corrected": "Dikoreksi",
+      "rejected": "Ditolak"
+    },
+    "because": "Alasan: {reason}",
+    "replaced": "Menggantikan {code}",
+    "showAll": "Tampilkan semua ({count})"
   }
 }

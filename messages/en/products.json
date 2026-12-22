@@ -1097,5 +1097,70 @@
     "addOne": "Add at least one component.",
     "saveBlocked": "Line {line}: {message}",
     "nothingToSave": "Change a component, quantity or scrap to save a new revision."
+  },
+  "hsReview": {
+    "title": "HS code suggestion",
+    "intro": "AI compares this product with the Indian tariff lines in force. The saved code changes only when you approve.",
+    "needsReview": "Needs review",
+    "review": {
+      "facts_changed": "The product's facts changed after this code was decided.",
+      "line_not_in_force": "The saved code is not a tariff line in force today."
+    },
+    "savedCode": "Saved Indian export code",
+    "noSavedCode": "No code saved yet",
+    "date": "Classification date",
+    "suggest": "Suggest HS code",
+    "startAgain": "Start again",
+    "chooseAnother": "Choose another code",
+    "loading": "Comparing the product with the tariff lines…",
+    "loadError": "Couldn't load the HS code suggestion.",
+    "options": "{count, plural, one {# suggested code} other {# suggested codes}}",
+    "questionTitle": "One question first",
+    "unresolved": "No suggestion",
+    "classifiedOn": "Classified as of {date}",
+    "manual": "Choose another code here, or add it by hand under the country below.",
+    "reasons": {
+      "no_product_facts": "The product states nothing to classify by. Add a description first.",
+      "country_not_loaded": "We hold no tariff lines in force for this country on this date.",
+      "no_suitable_line": "None of the tariff lines we searched fits this product.",
+      "suggestion_unavailable": "Suggestions aren't available right now. Try again in a few minutes."
+    },
+    "byAi": "Suggested by AI",
+    "dontKnow": "I don't know",
+    "facts": "Facts used",
+    "source": {
+      "product": "From the product",
+      "answer": "Your answer"
+    },
+    "factsFor": "Facts for",
+    "factsAgainst": "Facts against",
+    "stillNotStated": "Still not stated",
+    "none": "None",
+    "edition": "Edition: {edition}",
+    "inForceSince": "In force since {from}",
+    "inForceRange": "In force {from} to {to}",
+    "approve": "Approve code",
+    "approveCode": "Approve code {code}",
+    "fullCodeNeeded": "A full 8-digit code is needed to approve.",
+    "reject": "Reject suggestions",
+    "rejectHint": "The saved code stays as it is.",
+    "correctHint": "Search the Indian tariff by code or words, and say why the code is right.",
+    "reason": "Reason",
+    "saveCode": "Save this code",
+    "approvedToast": "{code} approved",
+    "correctedToast": "{code} saved",
+    "rejectedToast": "Suggestions rejected",
+    "changed": "The saved code changed after you opened it. Reload, then decide again.",
+    "stale": "The product changed after this suggestion was made. Ask again.",
+    "askAgain": "Ask again",
+    "history": "Decision history",
+    "outcome": {
+      "approved": "Approved",
+      "corrected": "Corrected",
+      "rejected": "Rejected"
+    },
+    "because": "Reason: {reason}",
+    "replaced": "Replaced {code}",
+    "showAll": "Show all {count}"
   }
 }

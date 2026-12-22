@@ -1097,5 +1097,70 @@
     "addOne": "请至少添加一个组件。",
     "saveBlocked": "第 {line} 行：{message}",
     "nothingToSave": "请更改组件、用量或损耗后再保存新的修订版。"
+  },
+  "hsReview": {
+    "title": "HS 编码建议",
+    "intro": "AI 将此产品与印度现行有效的税则号列进行比对。只有经您批准，已保存的编码才会更改。",
+    "needsReview": "需要复核",
+    "review": {
+      "facts_changed": "确定此编码后，产品信息已更改。",
+      "line_not_in_force": "已保存的编码不是今天有效的税则号列。"
+    },
+    "savedCode": "已保存的出口编码（印度）",
+    "noSavedCode": "尚未保存编码",
+    "date": "归类日期",
+    "suggest": "建议 HS 编码",
+    "startAgain": "重新开始",
+    "chooseAnother": "选择其他编码",
+    "loading": "正在将产品与税则号列比对…",
+    "loadError": "无法加载 HS 编码建议。",
+    "options": "{count, plural, other {# 个建议编码}}",
+    "questionTitle": "先回答一个问题",
+    "unresolved": "没有建议",
+    "classifiedOn": "按 {date} 归类",
+    "manual": "在此选择其他编码，或在下方的国家中手动添加。",
+    "reasons": {
+      "no_product_facts": "产品没有可用于归类的信息。请先添加描述。",
+      "country_not_loaded": "我们没有该国在此日期有效的税则号列。",
+      "no_suitable_line": "检索到的税则号列均不适合此产品。",
+      "suggestion_unavailable": "目前无法提供建议。请几分钟后重试。"
+    },
+    "byAi": "AI 建议",
+    "dontKnow": "我不知道",
+    "facts": "所用信息",
+    "source": {
+      "product": "来自产品",
+      "answer": "您的回答"
+    },
+    "factsFor": "支持的信息",
+    "factsAgainst": "不支持的信息",
+    "stillNotStated": "仍未说明",
+    "none": "无",
+    "edition": "版本：{edition}",
+    "inForceSince": "自 {from} 起有效",
+    "inForceRange": "有效期 {from} 至 {to}",
+    "approve": "批准编码",
+    "approveCode": "批准编码 {code}",
+    "fullCodeNeeded": "需要完整的 8 位编码才能批准。",
+    "reject": "拒绝建议",
+    "rejectHint": "已保存的编码保持不变。",
+    "correctHint": "按编码或关键词搜索印度税则，并说明该编码正确的原因。",
+    "reason": "原因",
+    "saveCode": "保存此编码",
+    "approvedToast": "已批准 {code}",
+    "correctedToast": "已保存 {code}",
+    "rejectedToast": "已拒绝建议",
+    "changed": "您打开后，已保存的编码已更改。请重新加载，然后再决定。",
+    "stale": "给出此建议后，产品已更改。请重新询问。",
+    "askAgain": "重新询问",
+    "history": "决定记录",
+    "outcome": {
+      "approved": "已批准",
+      "corrected": "已更正",
+      "rejected": "已拒绝"
+    },
+    "because": "原因：{reason}",
+    "replaced": "替换了 {code}",
+    "showAll": "显示全部 {count} 条"
   }
 }

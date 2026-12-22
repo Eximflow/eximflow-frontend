@@ -1097,5 +1097,70 @@
     "addOne": "Añada al menos un componente.",
     "saveBlocked": "Línea {line}: {message}",
     "nothingToSave": "Cambie un componente, una cantidad o la merma para guardar una revisión nueva."
+  },
+  "hsReview": {
+    "title": "Sugerencia de código HS",
+    "intro": "La IA compara este producto con las partidas arancelarias vigentes de la India. El código guardado solo cambia cuando lo apruebas.",
+    "needsReview": "Requiere revisión",
+    "review": {
+      "facts_changed": "Los datos del producto cambiaron después de decidir este código.",
+      "line_not_in_force": "El código guardado no es hoy una partida arancelaria vigente."
+    },
+    "savedCode": "Código de exportación guardado, India",
+    "noSavedCode": "Aún no hay código guardado",
+    "date": "Fecha de clasificación",
+    "suggest": "Sugerir código HS",
+    "startAgain": "Empezar de nuevo",
+    "chooseAnother": "Elegir otro código",
+    "loading": "Comparando el producto con las partidas arancelarias…",
+    "loadError": "No se pudo cargar la sugerencia de código HS.",
+    "options": "{count, plural, one {# código sugerido} other {# códigos sugeridos}}",
+    "questionTitle": "Primero, una pregunta",
+    "unresolved": "Sin sugerencia",
+    "classifiedOn": "Clasificado a {date}",
+    "manual": "Elige otro código aquí o añádelo a mano en el país, más abajo.",
+    "reasons": {
+      "no_product_facts": "El producto no indica nada con lo que clasificarlo. Añade primero una descripción.",
+      "country_not_loaded": "No tenemos partidas arancelarias vigentes para este país en esta fecha.",
+      "no_suitable_line": "Ninguna de las partidas consultadas encaja con este producto.",
+      "suggestion_unavailable": "Las sugerencias no están disponibles ahora. Inténtalo de nuevo en unos minutos."
+    },
+    "byAi": "Sugerido por IA",
+    "dontKnow": "No lo sé",
+    "facts": "Datos utilizados",
+    "source": {
+      "product": "Del producto",
+      "answer": "Tu respuesta"
+    },
+    "factsFor": "Datos a favor",
+    "factsAgainst": "Datos en contra",
+    "stillNotStated": "Aún sin indicar",
+    "none": "Ninguno",
+    "edition": "Edición: {edition}",
+    "inForceSince": "Vigente desde el {from}",
+    "inForceRange": "Vigente del {from} al {to}",
+    "approve": "Aprobar código",
+    "approveCode": "Aprobar código {code}",
+    "fullCodeNeeded": "Para aprobar hace falta un código completo de 8 dígitos.",
+    "reject": "Rechazar sugerencias",
+    "rejectHint": "El código guardado no cambia.",
+    "correctHint": "Busca en el arancel de la India por código o palabras y explica por qué el código es correcto.",
+    "reason": "Motivo",
+    "saveCode": "Guardar este código",
+    "approvedToast": "{code} aprobado",
+    "correctedToast": "{code} guardado",
+    "rejectedToast": "Sugerencias rechazadas",
+    "changed": "El código guardado cambió después de que lo abrieras. Recarga y vuelve a decidir.",
+    "stale": "El producto cambió después de esta sugerencia. Vuelve a preguntar.",
+    "askAgain": "Preguntar de nuevo",
+    "history": "Historial de decisiones",
+    "outcome": {
+      "approved": "Aprobado",
+      "corrected": "Corregido",
+      "rejected": "Rechazado"
+    },
+    "because": "Motivo: {reason}",
+    "replaced": "Sustituye a {code}",
+    "showAll": "Mostrar los {count}"
   }
 }

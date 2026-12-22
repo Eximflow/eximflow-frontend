@@ -1097,5 +1097,70 @@
     "addOne": "部品を1つ以上追加してください。",
     "saveBlocked": "明細{line}：{message}",
     "nothingToSave": "新しい改定を保存するには、部品、数量、または歩留まりロスを変更してください。"
+  },
+  "hsReview": {
+    "title": "HSコードの提案",
+    "intro": "AIがこの製品をインドの有効なタリフラインと照合します。保存済みのコードは、承認したときだけ変わります。",
+    "needsReview": "要確認",
+    "review": {
+      "facts_changed": "このコードを決めた後に製品の情報が変わりました。",
+      "line_not_in_force": "保存済みのコードは、本日有効なタリフラインではありません。"
+    },
+    "savedCode": "保存済みの輸出コード（インド）",
+    "noSavedCode": "保存済みのコードはありません",
+    "date": "分類日",
+    "suggest": "HSコードを提案",
+    "startAgain": "最初からやり直す",
+    "chooseAnother": "別のコードを選ぶ",
+    "loading": "製品をタリフラインと照合しています…",
+    "loadError": "HSコードの提案を読み込めませんでした。",
+    "options": "{count, plural, other {提案されたコード #件}}",
+    "questionTitle": "先に1つ質問があります",
+    "unresolved": "提案なし",
+    "classifiedOn": "{date}時点の分類",
+    "manual": "ここで別のコードを選ぶか、下の国の欄に手動で追加してください。",
+    "reasons": {
+      "no_product_facts": "分類に使える情報が製品にありません。先に説明を追加してください。",
+      "country_not_loaded": "この国には、この日付で有効なタリフラインがありません。",
+      "no_suitable_line": "検索したタリフラインの中に、この製品に合うものはありません。",
+      "suggestion_unavailable": "現在、提案を利用できません。数分後にもう一度お試しください。"
+    },
+    "byAi": "AIによる提案",
+    "dontKnow": "わかりません",
+    "facts": "使用した情報",
+    "source": {
+      "product": "製品から",
+      "answer": "あなたの回答"
+    },
+    "factsFor": "該当を示す情報",
+    "factsAgainst": "該当しないことを示す情報",
+    "stillNotStated": "未記載の情報",
+    "none": "なし",
+    "edition": "版：{edition}",
+    "inForceSince": "{from}から有効",
+    "inForceRange": "{from}から{to}まで有効",
+    "approve": "コードを承認",
+    "approveCode": "コード{code}を承認",
+    "fullCodeNeeded": "承認には8桁の完全なコードが必要です。",
+    "reject": "提案を却下",
+    "rejectHint": "保存済みのコードは変わりません。",
+    "correctHint": "インドの関税率表をコードまたは語句で検索し、そのコードが正しい理由を入力してください。",
+    "reason": "理由",
+    "saveCode": "このコードを保存",
+    "approvedToast": "{code}を承認しました",
+    "correctedToast": "{code}を保存しました",
+    "rejectedToast": "提案を却下しました",
+    "changed": "開いた後に保存済みのコードが変わりました。再読み込みしてから、もう一度決定してください。",
+    "stale": "この提案の後に製品が変わりました。もう一度提案を求めてください。",
+    "askAgain": "もう一度提案を求める",
+    "history": "決定の履歴",
+    "outcome": {
+      "approved": "承認済み",
+      "corrected": "修正済み",
+      "rejected": "却下済み"
+    },
+    "because": "理由：{reason}",
+    "replaced": "{code}を置き換え",
+    "showAll": "{count}件すべてを表示"
   }
 }

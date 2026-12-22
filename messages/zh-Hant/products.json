@@ -1097,5 +1097,70 @@
     "addOne": "請至少新增一個組件。",
     "saveBlocked": "第 {line} 項：{message}",
     "nothingToSave": "請更改組件、數量或損耗，以儲存新版本。"
+  },
+  "hsReview": {
+    "title": "HS 編碼建議",
+    "intro": "AI 會將此產品與印度現行有效的稅則號列比對。只有經您批准，已儲存的編碼才會更改。",
+    "needsReview": "需要覆核",
+    "review": {
+      "facts_changed": "決定此編碼後，產品資料已更改。",
+      "line_not_in_force": "已儲存的編碼不是今天有效的稅則號列。"
+    },
+    "savedCode": "已儲存的出口編碼（印度）",
+    "noSavedCode": "尚未儲存編碼",
+    "date": "歸類日期",
+    "suggest": "建議 HS 編碼",
+    "startAgain": "重新開始",
+    "chooseAnother": "選擇其他編碼",
+    "loading": "正在將產品與稅則號列比對…",
+    "loadError": "無法載入 HS 編碼建議。",
+    "options": "{count, plural, other {# 個建議編碼}}",
+    "questionTitle": "先回答一個問題",
+    "unresolved": "沒有建議",
+    "classifiedOn": "按 {date} 歸類",
+    "manual": "在此選擇其他編碼，或在下方的國家中手動新增。",
+    "reasons": {
+      "no_product_facts": "產品沒有可用於歸類的資料。請先新增描述。",
+      "country_not_loaded": "我們沒有該國在此日期有效的稅則號列。",
+      "no_suitable_line": "搜尋到的稅則號列均不適合此產品。",
+      "suggestion_unavailable": "目前無法提供建議。請於幾分鐘後再試。"
+    },
+    "byAi": "AI 建議",
+    "dontKnow": "我不知道",
+    "facts": "所用資料",
+    "source": {
+      "product": "來自產品",
+      "answer": "您的回答"
+    },
+    "factsFor": "支持的資料",
+    "factsAgainst": "不支持的資料",
+    "stillNotStated": "仍未說明",
+    "none": "無",
+    "edition": "版本：{edition}",
+    "inForceSince": "自 {from} 起有效",
+    "inForceRange": "有效期 {from} 至 {to}",
+    "approve": "批准編碼",
+    "approveCode": "批准編碼 {code}",
+    "fullCodeNeeded": "需要完整的 8 位編碼才能批准。",
+    "reject": "拒絕建議",
+    "rejectHint": "已儲存的編碼維持不變。",
+    "correctHint": "按編碼或關鍵字搜尋印度稅則，並說明該編碼正確的原因。",
+    "reason": "原因",
+    "saveCode": "儲存此編碼",
+    "approvedToast": "已批准 {code}",
+    "correctedToast": "已儲存 {code}",
+    "rejectedToast": "已拒絕建議",
+    "changed": "您開啟後，已儲存的編碼已更改。請重新載入，然後再決定。",
+    "stale": "提出此建議後，產品已更改。請重新詢問。",
+    "askAgain": "重新詢問",
+    "history": "決定記錄",
+    "outcome": {
+      "approved": "已批准",
+      "corrected": "已更正",
+      "rejected": "已拒絕"
+    },
+    "because": "原因：{reason}",
+    "replaced": "取代了 {code}",
+    "showAll": "顯示全部 {count} 項"
   }
 }

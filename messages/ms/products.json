@@ -1097,5 +1097,70 @@
     "addOne": "Tambah sekurang-kurangnya satu komponen.",
     "saveBlocked": "Baris {line}: {message}",
     "nothingToSave": "Tukar komponen, kuantiti atau sisa untuk menyimpan revisi baharu."
+  },
+  "hsReview": {
+    "title": "Cadangan kod HS",
+    "intro": "AI membandingkan produk ini dengan baris tarif India yang berkuat kuasa. Kod yang disimpan hanya berubah apabila anda meluluskannya.",
+    "needsReview": "Perlu disemak",
+    "review": {
+      "facts_changed": "Maklumat produk berubah selepas kod ini diputuskan.",
+      "line_not_in_force": "Kod yang disimpan bukan baris tarif yang berkuat kuasa hari ini."
+    },
+    "savedCode": "Kod eksport disimpan, India",
+    "noSavedCode": "Belum ada kod disimpan",
+    "date": "Tarikh pengelasan",
+    "suggest": "Cadangkan kod HS",
+    "startAgain": "Mula semula",
+    "chooseAnother": "Pilih kod lain",
+    "loading": "Membandingkan produk dengan baris tarif…",
+    "loadError": "Cadangan kod HS tidak dapat dimuatkan.",
+    "options": "{count, plural, one {# kod dicadangkan} other {# kod dicadangkan}}",
+    "questionTitle": "Satu soalan dahulu",
+    "unresolved": "Tiada cadangan",
+    "classifiedOn": "Dikelaskan pada {date}",
+    "manual": "Pilih kod lain di sini, atau tambahkannya secara manual pada negara di bawah.",
+    "reasons": {
+      "no_product_facts": "Produk tidak menyatakan apa-apa untuk pengelasan. Tambah perihalan dahulu.",
+      "country_not_loaded": "Kami tiada baris tarif yang berkuat kuasa untuk negara ini pada tarikh ini.",
+      "no_suitable_line": "Tiada baris tarif yang kami cari sepadan dengan produk ini.",
+      "suggestion_unavailable": "Cadangan tidak tersedia sekarang. Cuba lagi dalam beberapa minit."
+    },
+    "byAi": "Dicadangkan oleh AI",
+    "dontKnow": "Saya tidak tahu",
+    "facts": "Maklumat digunakan",
+    "source": {
+      "product": "Daripada produk",
+      "answer": "Jawapan anda"
+    },
+    "factsFor": "Maklumat menyokong",
+    "factsAgainst": "Maklumat menentang",
+    "stillNotStated": "Masih belum dinyatakan",
+    "none": "Tiada",
+    "edition": "Edisi: {edition}",
+    "inForceSince": "Berkuat kuasa sejak {from}",
+    "inForceRange": "Berkuat kuasa {from} hingga {to}",
+    "approve": "Luluskan kod",
+    "approveCode": "Luluskan kod {code}",
+    "fullCodeNeeded": "Kod penuh 8 digit diperlukan untuk meluluskan.",
+    "reject": "Tolak cadangan",
+    "rejectHint": "Kod yang disimpan kekal seperti sedia ada.",
+    "correctHint": "Cari tarif India mengikut kod atau perkataan, dan nyatakan sebab kod itu betul.",
+    "reason": "Sebab",
+    "saveCode": "Simpan kod ini",
+    "approvedToast": "{code} diluluskan",
+    "correctedToast": "{code} disimpan",
+    "rejectedToast": "Cadangan ditolak",
+    "changed": "Kod yang disimpan berubah selepas anda membukanya. Muat semula, kemudian buat keputusan lagi.",
+    "stale": "Produk berubah selepas cadangan ini dibuat. Tanya semula.",
+    "askAgain": "Tanya semula",
+    "history": "Sejarah keputusan",
+    "outcome": {
+      "approved": "Diluluskan",
+      "corrected": "Dibetulkan",
+      "rejected": "Ditolak"
+    },
+    "because": "Sebab: {reason}",
+    "replaced": "Menggantikan {code}",
+    "showAll": "Tunjukkan semua ({count})"
   }
 }

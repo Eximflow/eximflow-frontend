@@ -10556,6 +10556,65 @@ export interface paths {
         patch: operations["update_product_export_control"];
         trace?: never;
     };
+    "/api/v1/products/{product_id}/hs-classification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The saved code, the latest suggestion and every decision in one country */
+        get: operations["get_hs_classification"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/products/{product_id}/hs-classification/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve, correct or reject the suggested code
+         * @description Approving or correcting saves the export code; it needs `If-Match` with the saved
+         *     classification's version when there is one. The line must be in force on the date.
+         */
+        post: operations["create_hs_decision"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/products/{product_id}/hs-classification/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Suggest up to three tariff lines for the product, or ask one question
+         * @description Only tariff lines in force on the date are offered. Nothing on the product changes: a
+         *     person decides with `POST …/decisions`. Answer a question by asking again with `answers`.
+         */
+        post: operations["create_hs_run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/products/{product_id}/origin-worksheets": {
         parameters: {
             query?: never;
@@ -11361,6 +11420,28 @@ export interface paths {
          *     `q` is a code prefix (dots and spaces are fine) or words of the description.
          */
         get: operations["search_tariff"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/reference/tariff/{country}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * National tariff lines in force on a date, under a code prefix
+         * @description Full national codes only: a partial code answers the lines under it, never itself. Only
+         *     lines we have loaded are listed, so an empty page means "not confirmed", not "does not exist".
+         *     404 while HS suggestions are switched off.
+         */
+        get: operations["list_tariff_lines_on"];
         put?: never;
         post?: never;
         delete?: never;
@@ -25018,6 +25099,36 @@ export interface components {
          * @enum {string}
          */
         DataRequestStatus: "queued" | "scheduled" | "running" | "ready" | "retaining" | "completed" | "cancelled" | "failed" | "expired";
+        /** DatedTariffLineRead */
+        DatedTariffLineRead: {
+            /** Code */
+            code: string;
+            /** Country */
+            country: string;
+            /** Description */
+            description: string;
+            /** Edition */
+            edition: string;
+            /** Formatted */
+            formatted: string;
+            /** Hs6 */
+            hs6: string;
+            /** Schedule */
+            schedule: string;
+            /** Unit */
+            unit: string | null;
+            /**
+             * Valid From
+             * Format: date
+             * @description First day we have confirmed the line in force.
+             */
+            valid_from: string;
+            /**
+             * Valid To
+             * @description Last day in force; null while it still is.
+             */
+            valid_to: string | null;
+        };
         /**
          * DayCount
          * @enum {string}
@@ -31837,6 +31948,109 @@ export interface components {
          */
         HolidaySource: "python-holidays";
         /**
+         * HsAnswer
+         * @description The answer to a question; `value` null means "I don't know".
+         */
+        HsAnswer: {
+            /** Fact */
+            fact: string;
+            /** Value */
+            value: string | null;
+        };
+        /**
+         * HsClassificationOverview
+         * @description The review panel: the saved code, the latest suggestion and every decision.
+         */
+        HsClassificationOverview: {
+            classification: components["schemas"]["ClassificationRead"] | null;
+            /** Country */
+            country: string;
+            /**
+             * Decisions
+             * @description Newest first, at most 50.
+             */
+            decisions: components["schemas"]["HsDecisionRead"][];
+            latest_run: components["schemas"]["HsRunRead"] | null;
+            /**
+             * Review Reasons
+             * @description Why the saved decision needs another look; empty when it does not.
+             */
+            review_reasons: ("facts_changed" | "line_not_in_force")[];
+        };
+        /** HsDecisionCreate */
+        HsDecisionCreate: {
+            /** Code */
+            code?: string | null;
+            /** Country */
+            country: string;
+            /**
+             * On
+             * @description Classification date; today when left out.
+             */
+            on?: string | null;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "approved" | "corrected" | "rejected";
+            /** Reason */
+            reason?: string | null;
+            /**
+             * Run Id
+             * @description Required to approve or reject; optional when correcting.
+             */
+            run_id?: string | null;
+        };
+        /** HsDecisionRead */
+        HsDecisionRead: {
+            /**
+             * Classified On
+             * Format: date
+             */
+            classified_on: string;
+            /** Code */
+            code: string | null;
+            /** Country */
+            country: string;
+            /**
+             * Decided At
+             * Format: date-time
+             */
+            decided_at: string;
+            /** Decided By */
+            decided_by: string | null;
+            /**
+             * Description
+             * @description Of the tariff line when it was decided.
+             */
+            description: string | null;
+            /** Edition */
+            edition: string | null;
+            /** Formatted */
+            formatted: string | null;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "approved" | "corrected" | "rejected";
+            /** Previous Code */
+            previous_code: string | null;
+            /** Reason */
+            reason: string | null;
+            /** Run Id */
+            run_id: string | null;
+        };
+        /** HsDecisionResult */
+        HsDecisionResult: {
+            classification: components["schemas"]["ClassificationRead"] | null;
+            decision: components["schemas"]["HsDecisionRead"];
+        };
+        /**
          * HsEdition
          * @description The HS edition an agreement's product-specific rules are written in.
          * @enum {string}
@@ -31858,11 +32072,123 @@ export interface components {
              */
             parent_code: string | null;
         };
+        /** HsFactRead */
+        HsFactRead: {
+            /**
+             * Fact
+             * @description Product field, or the fact a question asked for.
+             */
+            fact: string;
+            /**
+             * Id
+             * @description Stable within the run, e.g. `f1`; options cite it.
+             */
+            id: string;
+            /**
+             * Source
+             * @enum {string}
+             */
+            source: "product" | "answer";
+            /**
+             * Value
+             * @description Null when the person answered "I don't know".
+             */
+            value: string | null;
+        };
         /**
          * HsLevel
          * @enum {string}
          */
         HsLevel: "section" | "chapter" | "heading";
+        /** HsOptionRead */
+        HsOptionRead: {
+            /** Confidence */
+            confidence: number;
+            line: components["schemas"]["DatedTariffLineRead"];
+            /**
+             * Opposing
+             * @description Ids of the facts against it.
+             */
+            opposing: string[];
+            /**
+             * Supporting
+             * @description Ids of the facts for this line.
+             */
+            supporting: string[];
+            /**
+             * Unresolved
+             * @description What is still not stated, in plain words.
+             */
+            unresolved: string[];
+            /** Why */
+            why: string;
+        };
+        /** HsQuestionRead */
+        HsQuestionRead: {
+            /**
+             * Choices
+             * @description Each separates at least two remaining lines.
+             */
+            choices: string[];
+            /** Fact */
+            fact: string;
+            /** Text */
+            text: string;
+        };
+        /** HsRunCreate */
+        HsRunCreate: {
+            /** Answers */
+            answers?: components["schemas"]["HsAnswer"][];
+            /** Country */
+            country: string;
+            /**
+             * On
+             * @description Classification date; today when left out.
+             */
+            on?: string | null;
+        };
+        /** HsRunRead */
+        HsRunRead: {
+            /**
+             * Classified On
+             * Format: date
+             */
+            classified_on: string;
+            /** Country */
+            country: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Facts */
+            facts: components["schemas"]["HsFactRead"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Message
+             * @description Plain words for `reason`, and the manual way.
+             */
+            message: string | null;
+            /** Options */
+            options: components["schemas"]["HsOptionRead"][];
+            /**
+             * Product Id
+             * Format: uuid
+             */
+            product_id: string;
+            question: components["schemas"]["HsQuestionRead"] | null;
+            /** Reason */
+            reason: ("no_product_facts" | "country_not_loaded" | "no_suitable_line" | "suggestion_unavailable") | null;
+            /**
+             * State
+             * @enum {string}
+             */
+            state: "options" | "question" | "unresolved";
+        };
         /** ImdgClassRead */
         ImdgClassRead: {
             /** Class Number */
@@ -42035,6 +42361,13 @@ export interface components {
         Page_DashboardRead_: {
             /** Items */
             items: components["schemas"]["DashboardRead"][];
+            /** Next Cursor */
+            next_cursor?: string | null;
+        };
+        /** Page[DatedTariffLineRead] */
+        Page_DatedTariffLineRead_: {
+            /** Items */
+            items: components["schemas"]["DatedTariffLineRead"][];
             /** Next Cursor */
             next_cursor?: string | null;
         };
@@ -116838,6 +117171,257 @@ export interface operations {
             };
         };
     };
+    get_hs_classification: {
+        parameters: {
+            query: {
+                country: string;
+                /** @description Today when left out. */
+                on?: string | null;
+            };
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HsClassificationOverview"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_hs_decision: {
+        parameters: {
+            query?: never;
+            header?: {
+                "if-match"?: string | null;
+            };
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HsDecisionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HsDecisionResult"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The record changed since you loaded it (`If-Match` is stale). */
+            412: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Send `If-Match` with the version you loaded. */
+            428: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    create_hs_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                product_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HsRunCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HsRunRead"];
+                };
+            };
+            /** @description Sign in required: no or an invalid bearer token (or webhook signature). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Your role doesn't allow this. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Conflicts with the record's current state. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     list_origin_worksheets: {
         parameters: {
             query?: {
@@ -121120,6 +121704,64 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Page_TariffLineRead_"];
+                };
+            };
+            /** @description Not found in your workspace. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Some fields need attention. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Unexpected error (5xx) or a connected service isn't responding (503). */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_tariff_lines_on: {
+        parameters: {
+            query: {
+                /** @description First digits of the code; dots and spaces are fine. */
+                prefix: string;
+                /** @description The classification date. */
+                on: string;
+                /** @description Opaque cursor from `next_cursor`. */
+                cursor?: string | null;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @description ISO 3166-1 alpha-2 */
+                country: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Page_DatedTariffLineRead_"];
                 };
             };
             /** @description Not found in your workspace. */

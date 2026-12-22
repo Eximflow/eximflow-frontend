@@ -9,6 +9,7 @@ import { registerReferenceStandins } from "./reference";
 import { registerProductFileSeeds } from "./file-seeds";
 import type { DGInfoRead, ProductBoard, ProductPage } from "./types";
 import { mockError } from "@/lib/api/core/mock";
+import { mockHsReviewApi } from "./hs-review-mock";
 import { notFoundBom } from "./mock-bom";
 
 let done = false;
@@ -28,6 +29,13 @@ export function registerProductMockOps(): void {
   defineMockOp("list_product_classifications", ({ path, query }) => m.classifications(path!.product_id, query?.date));
   defineMockOp("get_product_classification", ({ path, query }) => m.classification(path!.product_id, path!.country, query?.date));
   defineMockOp("put_product_classification", ({ path, body, ifMatch }) => m.saveClassification(path!.product_id, path!.country, body!, ifMatch ? versionFrom(ifMatch) : null));
+  defineMockOp("get_hs_classification", async ({ path, query }) => {
+    const overview = await mockHsReviewApi.overview(path!.product_id, query!.country);
+    if (!overview) throw mockError(404, "Not found");
+    return overview;
+  });
+  defineMockOp("create_hs_run", ({ path, body }) => mockHsReviewApi.run(path!.product_id, body!));
+  defineMockOp("create_hs_decision", ({ path, body, ifMatch }) => mockHsReviewApi.decide(path!.product_id, body!, ifMatch ? versionFrom(ifMatch) : null));
   defineMockOp("get_dangerous_goods", async ({ path }) => {
     const dg = await m.dangerousGoods(path!.product_id);
     if (!dg) throw mockError(404, "No dangerous-goods details for this product.");
