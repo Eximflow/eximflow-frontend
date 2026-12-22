@@ -1047,7 +1047,7 @@ export function DataTable<Row>(props: DataTableProps<Row>) {
                 </div>
               );
             })}
-            <div role="columnheader" className="sticky end-0 z-[6] ms-auto flex shrink-0 items-center justify-end bg-subtle pe-2" style={{ width: ACTIONS_W }}>
+            <div role="columnheader" className="xl:sticky end-0 z-[6] ms-auto flex shrink-0 items-center justify-end bg-subtle pe-2" style={{ width: ACTIONS_W }}>
               <ColumnPicker
                 columns={columns}
                 order={order}

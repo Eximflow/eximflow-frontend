@@ -74,7 +74,7 @@ export function ShipmentsScreen() {
       });
     }, 6000);
   });
-  const newOpen = creating || params.get("new") === "1";
+  const newOpen = canWrite && (creating || params.get("new") === "1");
   const closeNew = () => {
     setCreating(false);
     const target = opener.current;

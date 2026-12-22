@@ -107,7 +107,7 @@ export function RefChip({ value, href, label, className, size = "md" }: { value:
     setTimeout(() => setCopied(false), 1200);
   };
   // hit-y: 44 px tall touch target without changing the chip; the copy half also widens on touch.
-  const chip = cn("mono hit-y inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] border border-line bg-subtle text-ink-2 transition-colors", size === "sm" ? "h-5 px-1.5 text-[11.5px] max-md:h-6" : "h-6 px-2 text-[12px]");
+  const chip = cn("mono hit-y inline-flex items-center gap-1 whitespace-nowrap rounded-[6px] border border-line bg-subtle text-ink-2 transition-colors", size === "sm" ? "h-6 px-1.5 text-[11.5px]" : "h-6 px-2 text-[12px]");
   if (!href)
     return (
       <Tooltip content={t("ref.copy")}>
