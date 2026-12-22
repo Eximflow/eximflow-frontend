@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "語音訊息",
-    "subtitle": "你及團隊的錄音會轉為文字記錄及建議，供你確認。",
+    "subtitle": "聆聽團隊錄音、編輯轉錄文字並審閱建議。",
     "record": "錄製語音訊息",
     "upload": "上載錄音",
     "transcribe": "轉錄",
@@ -158,7 +158,7 @@
     "billed": "語音計量中已用 {minutes} 分鐘",
     "aiOff": "語音轉錄已關閉。請聆聽錄音並輸入訊息內容。",
     "untrustedNote": "此訊息來自 {party}。它會如任何訊息一樣經收件箱處理，因此 Purser 不會在此處根據它提出任何建議。",
-    "empty": "暫時沒有語音訊息。可於應用程式、WhatsApp 或此處錄製。",
+    "empty": "尚無語音筆記。請在此錄音或上載音訊檔案。",
     "upload_problem": {
       "type": "請上載錄音檔（OGG、MP3、M4A、WebM、WAV、AAC 或 AMR）。",
       "empty": "此檔案是空的。",
@@ -269,7 +269,7 @@
     "transcriptSaved": "已儲存文字記錄",
     "translation": "英文",
     "typePlaceholder": "聆聽錄音並輸入其內容…",
-    "uploadHint": "Purser 會為錄音轉錄，並讀出其理解的內容。由你決定保留哪些內容。",
+    "uploadHint": "儲存錄音後可自行輸入文字，或在自動轉錄可用時核對轉錄結果。",
     "uploaded": "已儲存語音訊息",
     "uploadedTranscribed": "已儲存語音訊息並完成轉錄",
     "untrustedShort": "須經收件箱處理"
@@ -574,9 +574,9 @@
     },
     "loadMore": "顯示更多",
     "aiOffTitle": "已連接的人工智能已關閉",
-    "aiOff": "此工作區已關閉人工智能用戶端、合作夥伴系統及外部助理。工作仍可於 EximFlow 內進行，亦可透過電郵或 WhatsApp 與相同客戶及夥伴聯絡。",
+    "aiOff": "此工作區已關閉人工智能用戶端、合作夥伴系統及外部助理。工作仍可於 EximFlow 內進行，亦可透過電郵 與相同客戶及夥伴聯絡。",
     "integrationsLink": "整合",
-    "footer": "電郵、WhatsApp、會計及追蹤連接均位於"
+    "footer": "電郵、會計及追蹤連接均位於"
   },
   "exceptions": {
     "title": "復原計劃",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "已連接的人工智能",
         "description": "連接至 EximFlow 的你人工智能用戶端、合作夥伴系統，以及買家的助理。",
-        "manual": "在 EximFlow 內工作，並以電郵或 WhatsApp 與相同客戶及夥伴聯絡"
+        "manual": "在 EximFlow 內工作，並以電郵 與相同客戶及夥伴聯絡"
       },
       "translation": {
         "name": "翻譯",

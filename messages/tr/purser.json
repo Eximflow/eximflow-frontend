@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Ses notları",
-    "subtitle": "Sizin ve ekibinizin kayıtları, onayladığınız metinlere ve önerilere dönüşür.",
+    "subtitle": "Ekibinizin kayıtlarını dinleyin, dökümleri düzenleyin ve önerileri inceleyin.",
     "record": "Not kaydet",
     "upload": "Kayıt yükle",
     "transcribe": "Metne dök",
@@ -158,7 +158,7 @@
     "billed": "Ses sayacınızda {minutes} dk",
     "aiOff": "Ses metne dökme kapalı. Kaydı dinleyin ve notu yazın.",
     "untrustedNote": "Bu not {party} tarafından geldi. Her mesaj gibi gelen kutusundan geçer; bu yüzden Purser buradan bir şey önermez.",
-    "empty": "Henüz ses notu yok. Uygulamadan, WhatsApp’tan ya da buradan bir tane kaydedin.",
+    "empty": "Henüz sesli not yok. Burada kayıt yapın veya bir ses dosyası yükleyin.",
     "upload_problem": {
       "type": "Bir ses kaydı yükleyin (OGG, MP3, M4A, WebM, WAV, AAC ya da AMR).",
       "empty": "Bu dosya boş.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Metin kaydedildi",
     "translation": "İngilizce",
     "typePlaceholder": "Kaydı dinleyin ve ne dediğini yazın…",
-    "uploadHint": "Purser metne döker ve anladığını geri okur. Neyi tutacağınıza siz karar verirsiniz.",
+    "uploadHint": "Kaydı saklayın ve metni kendiniz yazın ya da varsa otomatik dökümü kontrol edin.",
     "uploaded": "Ses notu kaydedildi",
     "uploadedTranscribed": "Ses notu kaydedildi ve metne döküldü",
     "untrustedShort": "Gelen kutusundan geçer"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Daha fazla göster",
     "aiOffTitle": "Bağlı YZ kapalı",
-    "aiOff": "YZ istemcileri, iş ortağı sistemleri ve dış asistanlar bu çalışma alanında kapalı. İş, EximFlow içinde ve aynı carilerle e-posta ya da WhatsApp üzerinden devam eder.",
+    "aiOff": "YZ istemcileri, iş ortağı sistemleri ve dış asistanlar bu çalışma alanında kapalı. İş, EximFlow içinde ve aynı carilerle e-posta üzerinden devam eder.",
     "integrationsLink": "Entegrasyonlar",
-    "footer": "E-posta, WhatsApp, muhasebe ve takip bağlantıları şurada bulunur:"
+    "footer": "E-posta, muhasebe ve takip bağlantıları şurada bulunur:"
   },
   "exceptions": {
     "title": "Kurtarma planları",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "Bağlı YZ",
         "description": "EximFlow’a bağlı YZ istemcileriniz, iş ortaklarının sistemleri ve alıcıların asistanları.",
-        "manual": "EximFlow içinde çalışın ve aynı carilere e-posta ya da WhatsApp gönderin"
+        "manual": "EximFlow içinde çalışın ve aynı carilere e-posta gönderin"
       },
       "translation": {
         "name": "Çeviri",

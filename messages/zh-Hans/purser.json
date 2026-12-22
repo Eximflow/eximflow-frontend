@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "语音备忘",
-    "subtitle": "您及团队的录音会转为文字记录和建议，由您确认。",
+    "subtitle": "收听团队录音，编辑转写文本并审核建议。",
     "record": "录制备忘",
     "upload": "上传录音",
     "transcribe": "转写",
@@ -158,7 +158,7 @@
     "billed": "语音额度已用 {minutes} 分钟",
     "aiOff": "语音转写已关闭。请收听录音并手动输入备忘。",
     "untrustedNote": "此备忘来自{party}。它与任何消息一样经由收件箱处理，因此 Purser 不会据此在此处给出任何建议。",
-    "empty": "暂无语音备忘。可在应用、WhatsApp 或此处录制。",
+    "empty": "暂无语音笔记。请在此录音或上传音频文件。",
     "upload_problem": {
       "type": "请上传音频录音（OGG、MP3、M4A、WebM、WAV、AAC 或 AMR）。",
       "empty": "此文件为空。",
@@ -269,7 +269,7 @@
     "transcriptSaved": "文字记录已保存",
     "translation": "英文",
     "typePlaceholder": "请收听录音，并输入其内容…",
-    "uploadHint": "Purser 会将其转写，并读回它所理解的内容。由您决定保留哪些。",
+    "uploadHint": "保存录音后可手动输入文本，或在自动转写可用时核对转写结果。",
     "uploaded": "语音备忘已保存",
     "uploadedTranscribed": "语音备忘已保存并完成转写",
     "untrustedShort": "经由收件箱处理"
@@ -574,9 +574,9 @@
     },
     "loadMore": "显示更多",
     "aiOffTitle": "已连接的 AI 已关闭",
-    "aiOff": "本工作区已关闭 AI 客户端、合作伙伴系统及外部助理。工作仍在 EximFlow 内进行，并可通过邮件或 WhatsApp 与相同的往来单位联系。",
+    "aiOff": "本工作区已关闭 AI 客户端、合作伙伴系统及外部助理。工作仍在 EximFlow 内进行，并可通过邮件 与相同的往来单位联系。",
     "integrationsLink": "集成",
-    "footer": "邮件、WhatsApp、财务及跟踪的连接位于"
+    "footer": "邮件、财务及跟踪的连接位于"
   },
   "exceptions": {
     "title": "恢复方案",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "已连接的 AI",
         "description": "连接到 EximFlow 的 AI 客户端、合作伙伴系统及买方助理。",
-        "manual": "在 EximFlow 内工作，并通过邮件或 WhatsApp 联系相同的往来单位"
+        "manual": "在 EximFlow 内工作，并通过邮件 联系相同的往来单位"
       },
       "translation": {
         "name": "翻译",

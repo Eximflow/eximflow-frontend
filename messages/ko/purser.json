@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "음성 메모",
-    "subtitle": "회사와 팀의 녹음은 확인 후 저장할 수 있는 전사문과 제안이 됩니다.",
+    "subtitle": "팀 녹음을 듣고 텍스트를 편집하며 제안을 검토하세요.",
     "record": "메모 녹음",
     "upload": "녹음 파일 업로드",
     "transcribe": "전사",
@@ -158,7 +158,7 @@
     "billed": "음성 사용량에서 {minutes}분 차감",
     "aiOff": "음성 전사가 꺼져 있습니다. 녹음을 듣고 메모를 직접 입력하세요.",
     "untrustedNote": "이 메모는 {party}에게서 왔습니다. 다른 메시지와 마찬가지로 수신함을 거치므로, Purser는 여기에서 이 메모를 근거로 아무것도 제안하지 않습니다.",
-    "empty": "아직 음성 메모가 없습니다. 앱, WhatsApp 또는 여기에서 녹음하세요.",
+    "empty": "아직 음성 메모가 없습니다. 여기서 녹음하거나 오디오 파일을 업로드하세요.",
     "upload_problem": {
       "type": "오디오 녹음 파일을 업로드하세요(OGG, MP3, M4A, WebM, WAV, AAC 또는 AMR).",
       "empty": "이 파일은 비어 있습니다.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "전사문을 저장했습니다",
     "translation": "영어",
     "typePlaceholder": "녹음을 듣고 내용을 입력하세요…",
-    "uploadHint": "Purser가 전사한 뒤 이해한 내용을 다시 알려줍니다. 무엇을 보관할지는 담당자가 결정합니다.",
+    "uploadHint": "녹음을 저장한 뒤 직접 내용을 입력하거나 자동 변환을 사용할 수 있으면 변환된 텍스트를 검토하세요.",
     "uploaded": "음성 메모를 저장했습니다",
     "uploadedTranscribed": "음성 메모를 저장하고 전사했습니다",
     "untrustedShort": "수신함을 거침"
@@ -574,9 +574,9 @@
     },
     "loadMore": "더 보기",
     "aiOffTitle": "연결된 AI가 꺼져 있습니다",
-    "aiOff": "이 워크스페이스에서는 AI 클라이언트, 파트너 시스템과 외부 도우미가 꺼져 있습니다. 업무는 EximFlow에서 계속되며, 같은 거래처와는 이메일이나 WhatsApp으로 이어집니다.",
+    "aiOff": "이 워크스페이스에서는 AI 클라이언트, 파트너 시스템과 외부 도우미가 꺼져 있습니다. 업무는 EximFlow에서 계속되며, 같은 거래처와는 이메일으로 이어집니다.",
     "integrationsLink": "연동",
-    "footer": "이메일, WhatsApp, 회계 및 추적 연결은 다음 위치에 있습니다:"
+    "footer": "이메일, 회계 및 추적 연결은 다음 위치에 있습니다:"
   },
   "exceptions": {
     "title": "복구 계획",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "연결된 AI",
         "description": "EximFlow에 연결된 AI 클라이언트, 파트너 시스템과 바이어의 도우미입니다.",
-        "manual": "EximFlow에서 작업하고 같은 거래처와는 이메일이나 WhatsApp으로 연락"
+        "manual": "EximFlow에서 작업하고 같은 거래처와는 이메일으로 연락"
       },
       "translation": {
         "name": "번역",

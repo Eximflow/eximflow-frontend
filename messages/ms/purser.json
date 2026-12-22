@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Nota suara",
-    "subtitle": "Rakaman daripada anda dan pasukan anda menjadi transkrip dan cadangan yang anda sahkan.",
+    "subtitle": "Dengar rakaman pasukan anda, sunting transkrip dan semak cadangan.",
     "record": "Rakam nota",
     "upload": "Muat naik rakaman",
     "transcribe": "Transkripsi",
@@ -158,7 +158,7 @@
     "billed": "{minutes} min pada meter suara anda",
     "aiOff": "Transkripsi suara dimatikan. Dengar rakaman dan taip nota.",
     "untrustedNote": "Nota ini datang daripada {party}. Ia melalui peti masuk seperti mana-mana mesej, jadi Purser tidak mencadangkan apa-apa daripadanya di sini.",
-    "empty": "Belum ada nota suara. Rakam satu daripada aplikasi, WhatsApp atau di sini.",
+    "empty": "Belum ada nota suara. Rakam nota di sini atau muat naik fail audio.",
     "upload_problem": {
       "type": "Muat naik rakaman audio (OGG, MP3, M4A, WebM, WAV, AAC atau AMR).",
       "empty": "Fail ini kosong.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Transkrip disimpan",
     "translation": "Inggeris",
     "typePlaceholder": "Dengar rakaman dan taip apa yang dikatakannya…",
-    "uploadHint": "Purser mentranskripsikannya dan membacakan semula apa yang difahaminya. Anda memutuskan apa yang hendak disimpan.",
+    "uploadHint": "Simpan rakaman dan taip transkrip sendiri atau semak transkrip automatik jika tersedia.",
     "uploaded": "Nota suara disimpan",
     "uploadedTranscribed": "Nota suara disimpan dan ditranskripsi",
     "untrustedShort": "Melalui peti masuk"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Tunjuk lagi",
     "aiOffTitle": "AI tersambung dimatikan",
-    "aiOff": "Klien AI, sistem rakan kongsi dan pembantu luar dimatikan untuk ruang kerja ini. Kerja diteruskan dalam EximFlow, dan melalui e-mel atau WhatsApp dengan pihak yang sama.",
+    "aiOff": "Klien AI, sistem rakan kongsi dan pembantu luar dimatikan untuk ruang kerja ini. Kerja diteruskan dalam EximFlow, dan melalui e-mel dengan pihak yang sama.",
     "integrationsLink": "Integrasi",
-    "footer": "Sambungan e-mel, WhatsApp, perakaunan dan penjejakan terdapat dalam"
+    "footer": "Sambungan e-mel, perakaunan dan penjejakan terdapat dalam"
   },
   "exceptions": {
     "title": "Pelan pemulihan",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "AI tersambung",
         "description": "Klien AI anda, sistem rakan kongsi dan pembantu pembeli yang disambungkan ke EximFlow.",
-        "manual": "bekerja dalam EximFlow, dan hantar e-mel atau WhatsApp kepada pihak yang sama"
+        "manual": "bekerja dalam EximFlow, dan hantar e-mel kepada pihak yang sama"
       },
       "translation": {
         "name": "Terjemahan",

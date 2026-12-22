@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Sprachnotizen",
-    "subtitle": "Aufnahmen von Ihnen und Ihrem Team werden zu Transkripten und Vorschlägen, die Sie bestätigen.",
+    "subtitle": "Aufnahmen Ihres Teams anhören, Transkripte bearbeiten und Vorschläge prüfen.",
     "record": "Notiz aufnehmen",
     "upload": "Aufnahme hochladen",
     "transcribe": "Transkribieren",
@@ -158,7 +158,7 @@
     "billed": "{minutes} Min. auf Ihrem Sprachkonto",
     "aiOff": "Sprachtranskription ist aus. Hören Sie die Aufnahme an und tippen Sie die Notiz.",
     "untrustedNote": "Diese Notiz kam von {party}. Sie läuft wie jede Nachricht über den Posteingang, daher schlägt Purser hier nichts daraus vor.",
-    "empty": "Noch keine Sprachnotizen. Nehmen Sie eine über die App, WhatsApp oder hier auf.",
+    "empty": "Noch keine Sprachnotizen. Nehmen Sie hier eine Notiz auf oder laden Sie eine Audiodatei hoch.",
     "upload_problem": {
       "type": "Laden Sie eine Audioaufnahme hoch (OGG, MP3, M4A, WebM, WAV, AAC oder AMR).",
       "empty": "Diese Datei ist leer.",
@@ -268,7 +268,7 @@
     "transcriptSaved": "Transkript gespeichert",
     "translation": "Englisch",
     "typePlaceholder": "Hören Sie die Aufnahme an und tippen Sie, was gesagt wird…",
-    "uploadHint": "Purser transkribiert sie und gibt wieder, was er verstanden hat. Sie entscheiden, was behalten wird.",
+    "uploadHint": "Speichern Sie die Aufnahme und geben Sie den Text ein oder prüfen Sie das automatische Transkript, falls verfügbar.",
     "uploaded": "Sprachnotiz gespeichert",
     "uploadedTranscribed": "Sprachnotiz gespeichert und transkribiert",
     "untrustedShort": "Läuft über den Posteingang",
@@ -574,9 +574,9 @@
     },
     "loadMore": "Mehr anzeigen",
     "aiOffTitle": "Verbundene KI ist aus",
-    "aiOff": "KI-Clients, Partnersysteme und externe Assistenten sind für diesen Workspace abgeschaltet. Die Arbeit läuft in EximFlow weiter sowie per E-Mail oder WhatsApp mit denselben Geschäftspartnern.",
+    "aiOff": "KI-Clients, Partnersysteme und externe Assistenten sind für diesen Workspace abgeschaltet. Die Arbeit läuft in EximFlow weiter sowie per E-Mail mit denselben Geschäftspartnern.",
     "integrationsLink": "Integrationen",
-    "footer": "E-Mail-, WhatsApp-, Buchhaltungs- und Tracking-Verbindungen finden Sie unter"
+    "footer": "E-Mail-, Buchhaltungs- und Tracking-Verbindungen finden Sie unter"
   },
   "exceptions": {
     "title": "Wiederherstellungspläne",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "Verbundene KI",
         "description": "Ihre KI-Clients, Systeme der Partner und Assistenten der Käufer, verbunden mit EximFlow.",
-        "manual": "in EximFlow arbeiten und dieselben Geschäftspartner per E-Mail oder WhatsApp kontaktieren"
+        "manual": "in EximFlow arbeiten und dieselben Geschäftspartner per E-Mail kontaktieren"
       },
       "translation": {
         "name": "Übersetzung",
