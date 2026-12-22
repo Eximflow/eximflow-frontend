@@ -9,6 +9,7 @@ import { formatDate, formatDecimal } from "@/lib/format";
 import { useT } from "@/lib/i18n";
 import { formatHs, hs6Differs, normalizeHs, validateTariffCode, type ClassificationRead, type ProductDetail } from "@/lib/api/products";
 import { useClassifications, useSaveClassification } from "@/lib/api/products/hooks";
+import { HsReviewPanel } from "../hs-review/hs-review-panel";
 import { useApiFieldErrors, Section, useApiErrorText, useIssueText, useLooseT, useToday } from "../shared";
 import type { Tone } from "@/lib/api/core/types";
 
@@ -40,6 +41,8 @@ export function ClassificationTab({ product: p, readOnly }: { product: ProductDe
           )}
         </div>
       </div>
+
+      <HsReviewPanel key={p.id} product={p} readOnly={readOnly} />
 
       {list.isLoading ? (
         <div className="grid gap-4 wide:grid-cols-2">
