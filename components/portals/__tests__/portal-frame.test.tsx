@@ -34,7 +34,7 @@ vi.mock("@/components/shell/access/clerk", () => ({
 import { PortalScreen } from "../portal-screen";
 import { PortalPoScreen } from "../portal-po-screen";
 import { PortalShipmentScreen } from "../portal-shipment-screen";
-import { PortalFrame } from "../portal-frame";
+import { PortalFrame, availableTabsFor } from "../portal-frame";
 import { portalSignInUrl, safePortalNext } from "../portal-sign-in";
 
 const WS_A = "0193a7c2-6f00-7000-8000-00000000a001";
@@ -99,10 +99,13 @@ describe("portal frame on the real API (#95)", () => {
     expect(new URL(calls[0]!.url).pathname).toBe("/api/v1/portal/me");
     expect(screen.getByText("Example Exporter (test)")).toBeTruthy();
     expect(screen.getByText(/Example Buyer Co \(test\)/)).toBeTruthy();
-    const tabs = screen.getByRole("navigation", { name: "Portal sections" });
-    expect([...tabs.querySelectorAll("a")].map((a) => a.textContent)).toEqual(["Orders", "Shipments", "Documents", "Invoices"]);
-    // Only the portal's own navigation, never the member app's.
-    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+    expect(screen.queryAllByRole("navigation")).toHaveLength(0);
+  });
+
+  it("retains the buyer sections when the services exist", () => {
+    setApiMode("mock");
+    expect(availableTabsFor(ME)).toEqual(["orders", "shipments", "documents", "invoices"]);
+    expect(availableTabsFor({ ...ME, capabilities: { ...ME.capabilities, orders: false } })).toEqual(["shipments", "invoices"]);
   });
 
   it("waits for the sign-in provider before asking who the person is", async () => {

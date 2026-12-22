@@ -410,7 +410,7 @@ test.describe("Outside people and upload review", () => {
     await drawer.getByRole("combobox", { name: /Company/ }).fill("Nordsee");
     await page.getByRole("option", { name: /Nordsee Spedition/ }).click();
     await drawer.getByRole("button", { name: "Send invitation" }).click();
-    await expect(page.getByText("Invitation sent to ops@nordsee-spedition.example")).toBeVisible();
+    await expect(page.getByText("Invitation queued for ops@nordsee-spedition.example")).toBeVisible();
     await expect(page.getByText("Lars Petersen")).toBeVisible();
     await page.getByRole("tab", { name: /Uploads to review/ }).click();
     await expect(page.getByText("Received, pending review").first()).toBeVisible();

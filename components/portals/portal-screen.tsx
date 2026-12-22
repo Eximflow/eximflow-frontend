@@ -1,7 +1,5 @@
 "use client";
 
-import { supportsServiceRead } from "@/lib/api/core/service-availability";
-
 // POR-02 Partner portal: shipments (CHA, forwarder) · POR-05 Buyer portal · POR-06 Supplier portal
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
@@ -16,7 +14,7 @@ import { usePortalInvoices, usePortalOrders, usePortalPurchaseOrders, usePortalS
 import { invoiceState, invoiceTone, poTone } from "@/lib/api/portals/logic";
 import { sumByCurrency } from "@/lib/api/risk/decimal";
 import { DocumentRows, Panel, useMilestoneLabel } from "./kit";
-import { PortalFrame, tabsFor, type PortalTab } from "./portal-frame";
+import { PortalFrame, availableTabsFor, type PortalTab } from "./portal-frame";
 
 const dateShort = (d: string) => formatDate(d, { day: "numeric", month: "short", year: "numeric" });
 const PHASES: PortalShipment["phase"][] = ["planning", "pre_shipment", "in_transit", "post_shipment", "closed"];
@@ -339,14 +337,6 @@ function PurchaseOrdersTab() {
 }
 
 // The Documents tab loads shipment details for each row in the shipment list.
-const requiredReads: Record<PortalTab, string[]> = {
-  orders: ["/portal/orders"],
-  shipments: ["/portal/shipments"],
-  documents: ["/portal/shipments", "/portal/shipments/{shipment_id}"],
-  invoices: ["/portal/invoices"],
-  purchase_orders: ["/portal/purchase-orders"],
-};
-
 export function PortalScreen() {
   const settings = useT("settings");
   const t = useT("portals");
@@ -355,9 +345,9 @@ export function PortalScreen() {
   return (
     <PortalFrame active="auto">
       {(s) => {
-        const tabs = tabsFor(s);
+        const tabs = availableTabsFor(s);
         const tab = requested && tabs.includes(requested) ? requested : tabs[0];
-        if (!tab || !requiredReads[tab].every(supportsServiceRead)) {
+        if (!tab) {
           return <p role="status">{settings("integrations.notAvailable")}</p>;
         }
         const screen = s.user.kind === "buyer" ? "POR-05" : s.user.kind === "supplier" ? "POR-06" : "POR-02";
