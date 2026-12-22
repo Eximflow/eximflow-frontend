@@ -19,12 +19,12 @@ export function HsOptionCard({ option: o, facts, canDecide, disabled, approving,
   return (
     <li className="min-w-0 rounded-card border border-hairline">
       <article aria-labelledby={id} className="flex min-w-0 flex-col gap-3 px-4 py-3.5">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 md:flex-nowrap">
           <h4 id={id} className="m-0 min-w-0 text-[13.5px] font-medium text-ink [overflow-wrap:anywhere]">
             <span className="mono tabular me-2 text-[15px]">{o.line.formatted}</span>
             {o.line.description}
           </h4>
-          <Confidence value={o.confidence} bar />
+          <Confidence value={o.confidence} bar className="shrink-0" />
         </div>
         <p className="m-0 text-[13px] text-ink-2">{o.why}</p>
         <dl className="m-0 grid gap-3 md:grid-cols-3">

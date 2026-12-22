@@ -194,7 +194,7 @@ function Review({ product, overview, canDecide, onReload }: { product: ProductDe
                     ))}
                   </ol>
                   {canDecide && (
-                    <Button variant="danger" className="self-start max-md:min-h-11 max-md:w-full" disabled={busy} onClick={() => openDialog("reject")}>
+                    <Button variant="secondary" className="self-start max-md:min-h-11 max-md:w-full" disabled={busy} onClick={() => openDialog("reject")}>
                       {t("hsReview.reject")}
                     </Button>
                   )}
