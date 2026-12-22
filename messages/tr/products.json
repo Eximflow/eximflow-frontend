@@ -1097,5 +1097,70 @@
     "addOne": "En az bir bileşen ekleyin.",
     "saveBlocked": "Kalem {line}: {message}",
     "nothingToSave": "Yeni bir revizyon kaydetmek için bir bileşeni, miktarı ya da fireyi değiştirin."
+  },
+  "hsReview": {
+    "title": "HS kodu önerisi",
+    "intro": "Yapay zekâ bu ürünü yürürlükteki Hindistan tarife satırlarıyla karşılaştırır. Kayıtlı kod yalnızca siz onayladığınızda değişir.",
+    "needsReview": "İnceleme gerekiyor",
+    "review": {
+      "facts_changed": "Bu koda karar verildikten sonra ürün bilgileri değişti.",
+      "line_not_in_force": "Kayıtlı kod bugün yürürlükte olan bir tarife satırı değil."
+    },
+    "savedCode": "Kayıtlı ihracat kodu, Hindistan",
+    "noSavedCode": "Henüz kayıtlı kod yok",
+    "date": "Sınıflandırma tarihi",
+    "suggest": "HS kodu öner",
+    "startAgain": "Baştan başla",
+    "chooseAnother": "Başka kod seç",
+    "loading": "Ürün tarife satırlarıyla karşılaştırılıyor…",
+    "loadError": "HS kodu önerisi yüklenemedi.",
+    "options": "{count, plural, one {# önerilen kod} other {# önerilen kod}}",
+    "questionTitle": "Önce bir soru",
+    "unresolved": "Öneri yok",
+    "classifiedOn": "{date} itibarıyla sınıflandırıldı",
+    "manual": "Buradan başka bir kod seçin veya aşağıda ülkenin altına elle ekleyin.",
+    "reasons": {
+      "no_product_facts": "Ürün, sınıflandırmaya yarayacak bir bilgi içermiyor. Önce bir açıklama ekleyin.",
+      "country_not_loaded": "Bu ülke için bu tarihte yürürlükte olan tarife satırımız yok.",
+      "no_suitable_line": "Aradığımız tarife satırlarının hiçbiri bu ürüne uymuyor.",
+      "suggestion_unavailable": "Öneriler şu anda kullanılamıyor. Birkaç dakika sonra yeniden deneyin."
+    },
+    "byAi": "Yapay zekâ önerdi",
+    "dontKnow": "Bilmiyorum",
+    "facts": "Kullanılan bilgiler",
+    "source": {
+      "product": "Üründen",
+      "answer": "Yanıtınız"
+    },
+    "factsFor": "Destekleyen bilgiler",
+    "factsAgainst": "Karşı bilgiler",
+    "stillNotStated": "Hâlâ belirtilmemiş",
+    "none": "Yok",
+    "edition": "Sürüm: {edition}",
+    "inForceSince": "{from} tarihinden beri yürürlükte",
+    "inForceRange": "Yürürlük: {from} – {to}",
+    "approve": "Kodu onayla",
+    "approveCode": "{code} kodunu onayla",
+    "fullCodeNeeded": "Onaylamak için 8 haneli tam kod gerekir.",
+    "reject": "Önerileri reddet",
+    "rejectHint": "Kayıtlı kod olduğu gibi kalır.",
+    "correctHint": "Hindistan tarifesinde kod veya kelimeyle arayın ve kodun neden doğru olduğunu yazın.",
+    "reason": "Gerekçe",
+    "saveCode": "Bu kodu kaydet",
+    "approvedToast": "{code} onaylandı",
+    "correctedToast": "{code} kaydedildi",
+    "rejectedToast": "Öneriler reddedildi",
+    "changed": "Kayıtlı kod siz açtıktan sonra değişti. Yeniden yükleyip tekrar karar verin.",
+    "stale": "Ürün bu öneriden sonra değişti. Yeniden sorun.",
+    "askAgain": "Yeniden sor",
+    "history": "Karar geçmişi",
+    "outcome": {
+      "approved": "Onaylandı",
+      "corrected": "Düzeltildi",
+      "rejected": "Reddedildi"
+    },
+    "because": "Gerekçe: {reason}",
+    "replaced": "{code} yerine geçti",
+    "showAll": "Tümünü göster ({count})"
   }
 }

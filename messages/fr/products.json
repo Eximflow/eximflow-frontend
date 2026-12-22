@@ -1097,5 +1097,70 @@
     "addOne": "Ajoutez au moins un composant.",
     "saveBlocked": "Ligne {line} : {message}",
     "nothingToSave": "Modifiez un composant, une quantité ou le rebut pour enregistrer une nouvelle révision."
+  },
+  "hsReview": {
+    "title": "Suggestion de code HS",
+    "intro": "L’IA compare ce produit aux lignes tarifaires indiennes en vigueur. Le code enregistré ne change que lorsque vous l’approuvez.",
+    "needsReview": "À revoir",
+    "review": {
+      "facts_changed": "Les données du produit ont changé depuis la décision sur ce code.",
+      "line_not_in_force": "Le code enregistré n’est pas une ligne tarifaire en vigueur aujourd’hui."
+    },
+    "savedCode": "Code export enregistré, Inde",
+    "noSavedCode": "Aucun code enregistré",
+    "date": "Date de classement",
+    "suggest": "Suggérer un code HS",
+    "startAgain": "Recommencer",
+    "chooseAnother": "Choisir un autre code",
+    "loading": "Comparaison du produit avec les lignes tarifaires…",
+    "loadError": "Impossible de charger la suggestion de code HS.",
+    "options": "{count, plural, one {# code suggéré} other {# codes suggérés}}",
+    "questionTitle": "Une question d’abord",
+    "unresolved": "Aucune suggestion",
+    "classifiedOn": "Classé au {date}",
+    "manual": "Choisissez un autre code ici, ou ajoutez-le à la main sous le pays ci-dessous.",
+    "reasons": {
+      "no_product_facts": "Le produit n’indique rien qui permette de le classer. Ajoutez d’abord une description.",
+      "country_not_loaded": "Nous n’avons aucune ligne tarifaire en vigueur pour ce pays à cette date.",
+      "no_suitable_line": "Aucune des lignes tarifaires consultées ne correspond à ce produit.",
+      "suggestion_unavailable": "Les suggestions sont indisponibles pour le moment. Réessayez dans quelques minutes."
+    },
+    "byAi": "Suggéré par l’IA",
+    "dontKnow": "Je ne sais pas",
+    "facts": "Éléments utilisés",
+    "source": {
+      "product": "Du produit",
+      "answer": "Votre réponse"
+    },
+    "factsFor": "Éléments pour",
+    "factsAgainst": "Éléments contre",
+    "stillNotStated": "Encore non indiqué",
+    "none": "Aucun",
+    "edition": "Édition : {edition}",
+    "inForceSince": "En vigueur depuis le {from}",
+    "inForceRange": "En vigueur du {from} au {to}",
+    "approve": "Approuver le code",
+    "approveCode": "Approuver le code {code}",
+    "fullCodeNeeded": "Un code complet à 8 chiffres est nécessaire pour approuver.",
+    "reject": "Rejeter les suggestions",
+    "rejectHint": "Le code enregistré reste inchangé.",
+    "correctHint": "Cherchez dans le tarif indien par code ou par mots, et expliquez pourquoi ce code est le bon.",
+    "reason": "Motif",
+    "saveCode": "Enregistrer ce code",
+    "approvedToast": "{code} approuvé",
+    "correctedToast": "{code} enregistré",
+    "rejectedToast": "Suggestions rejetées",
+    "changed": "Le code enregistré a changé après son ouverture. Rechargez, puis décidez à nouveau.",
+    "stale": "Le produit a changé après cette suggestion. Redemandez une suggestion.",
+    "askAgain": "Redemander",
+    "history": "Historique des décisions",
+    "outcome": {
+      "approved": "Approuvé",
+      "corrected": "Corrigé",
+      "rejected": "Rejeté"
+    },
+    "because": "Motif : {reason}",
+    "replaced": "Remplace {code}",
+    "showAll": "Afficher les {count}"
   }
 }

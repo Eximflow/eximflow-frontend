@@ -1097,5 +1097,70 @@
     "addOne": "Fügen Sie mindestens eine Komponente hinzu.",
     "saveBlocked": "Zeile {line}: {message}",
     "nothingToSave": "Ändern Sie eine Komponente, Menge oder den Ausschuss, um eine neue Revision zu speichern."
+  },
+  "hsReview": {
+    "title": "HS-Code-Vorschlag",
+    "intro": "KI vergleicht dieses Produkt mit den geltenden indischen Tarifpositionen. Der gespeicherte Code ändert sich erst, wenn Sie ihn freigeben.",
+    "needsReview": "Prüfung nötig",
+    "review": {
+      "facts_changed": "Die Angaben zum Produkt haben sich seit der Entscheidung über diesen Code geändert.",
+      "line_not_in_force": "Der gespeicherte Code ist heute keine geltende Tarifposition."
+    },
+    "savedCode": "Gespeicherter Exportcode, Indien",
+    "noSavedCode": "Noch kein Code gespeichert",
+    "date": "Datum der Einreihung",
+    "suggest": "HS-Code vorschlagen",
+    "startAgain": "Neu beginnen",
+    "chooseAnother": "Anderen Code wählen",
+    "loading": "Das Produkt wird mit den Tarifpositionen verglichen…",
+    "loadError": "Der HS-Code-Vorschlag konnte nicht geladen werden.",
+    "options": "{count, plural, one {# vorgeschlagener Code} other {# vorgeschlagene Codes}}",
+    "questionTitle": "Zuerst eine Frage",
+    "unresolved": "Kein Vorschlag",
+    "classifiedOn": "Eingereiht zum {date}",
+    "manual": "Wählen Sie hier einen anderen Code oder tragen Sie ihn unten beim Land von Hand ein.",
+    "reasons": {
+      "no_product_facts": "Das Produkt enthält keine Angaben zur Einreihung. Ergänzen Sie zuerst eine Beschreibung.",
+      "country_not_loaded": "Für dieses Land liegen uns zu diesem Datum keine geltenden Tarifpositionen vor.",
+      "no_suitable_line": "Keine der durchsuchten Tarifpositionen passt zu diesem Produkt.",
+      "suggestion_unavailable": "Vorschläge sind gerade nicht verfügbar. Versuchen Sie es in ein paar Minuten erneut."
+    },
+    "byAi": "Von KI vorgeschlagen",
+    "dontKnow": "Ich weiß es nicht",
+    "facts": "Verwendete Angaben",
+    "source": {
+      "product": "Aus dem Produkt",
+      "answer": "Ihre Antwort"
+    },
+    "factsFor": "Dafür spricht",
+    "factsAgainst": "Dagegen spricht",
+    "stillNotStated": "Noch nicht angegeben",
+    "none": "Keine",
+    "edition": "Ausgabe: {edition}",
+    "inForceSince": "Gültig seit {from}",
+    "inForceRange": "Gültig {from} bis {to}",
+    "approve": "Code freigeben",
+    "approveCode": "Code {code} freigeben",
+    "fullCodeNeeded": "Zur Freigabe ist ein vollständiger 8-stelliger Code nötig.",
+    "reject": "Vorschläge ablehnen",
+    "rejectHint": "Der gespeicherte Code bleibt unverändert.",
+    "correctHint": "Durchsuchen Sie den indischen Zolltarif nach Code oder Begriffen und begründen Sie, warum der Code stimmt.",
+    "reason": "Begründung",
+    "saveCode": "Diesen Code speichern",
+    "approvedToast": "{code} freigegeben",
+    "correctedToast": "{code} gespeichert",
+    "rejectedToast": "Vorschläge abgelehnt",
+    "changed": "Der gespeicherte Code wurde geändert, nachdem Sie ihn geöffnet haben. Laden Sie neu und entscheiden Sie dann erneut.",
+    "stale": "Das Produkt wurde nach diesem Vorschlag geändert. Fragen Sie erneut an.",
+    "askAgain": "Erneut anfragen",
+    "history": "Entscheidungsverlauf",
+    "outcome": {
+      "approved": "Freigegeben",
+      "corrected": "Korrigiert",
+      "rejected": "Abgelehnt"
+    },
+    "because": "Begründung: {reason}",
+    "replaced": "Ersetzt {code}",
+    "showAll": "Alle {count} anzeigen"
   }
 }

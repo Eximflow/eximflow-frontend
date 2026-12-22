@@ -1097,5 +1097,70 @@
     "addOne": "Adicione pelo menos um componente.",
     "saveBlocked": "Linha {line}: {message}",
     "nothingToSave": "Altere um componente, uma quantidade ou a sucata para salvar uma nova revisão."
+  },
+  "hsReview": {
+    "title": "Sugestão de código HS",
+    "intro": "A IA compara este produto com as linhas tarifárias indianas em vigor. O código salvo só muda quando você aprova.",
+    "needsReview": "Precisa de revisão",
+    "review": {
+      "facts_changed": "Os dados do produto mudaram depois da decisão sobre este código.",
+      "line_not_in_force": "O código salvo não é uma linha tarifária em vigor hoje."
+    },
+    "savedCode": "Código de exportação salvo, Índia",
+    "noSavedCode": "Nenhum código salvo ainda",
+    "date": "Data da classificação",
+    "suggest": "Sugerir código HS",
+    "startAgain": "Começar de novo",
+    "chooseAnother": "Escolher outro código",
+    "loading": "Comparando o produto com as linhas tarifárias…",
+    "loadError": "Não foi possível carregar a sugestão de código HS.",
+    "options": "{count, plural, one {# código sugerido} other {# códigos sugeridos}}",
+    "questionTitle": "Primeiro, uma pergunta",
+    "unresolved": "Sem sugestão",
+    "classifiedOn": "Classificado em {date}",
+    "manual": "Escolha outro código aqui ou adicione-o manualmente no país, abaixo.",
+    "reasons": {
+      "no_product_facts": "O produto não informa nada que permita classificá-lo. Adicione primeiro uma descrição.",
+      "country_not_loaded": "Não temos linhas tarifárias em vigor para este país nesta data.",
+      "no_suitable_line": "Nenhuma das linhas tarifárias pesquisadas corresponde a este produto.",
+      "suggestion_unavailable": "As sugestões não estão disponíveis agora. Tente novamente em alguns minutos."
+    },
+    "byAi": "Sugerido por IA",
+    "dontKnow": "Não sei",
+    "facts": "Dados usados",
+    "source": {
+      "product": "Do produto",
+      "answer": "Sua resposta"
+    },
+    "factsFor": "Dados a favor",
+    "factsAgainst": "Dados contra",
+    "stillNotStated": "Ainda não informado",
+    "none": "Nenhum",
+    "edition": "Edição: {edition}",
+    "inForceSince": "Em vigor desde {from}",
+    "inForceRange": "Em vigor de {from} a {to}",
+    "approve": "Aprovar código",
+    "approveCode": "Aprovar código {code}",
+    "fullCodeNeeded": "É preciso um código completo de 8 dígitos para aprovar.",
+    "reject": "Rejeitar sugestões",
+    "rejectHint": "O código salvo continua como está.",
+    "correctHint": "Pesquise a tarifa indiana por código ou palavras e diga por que o código está correto.",
+    "reason": "Motivo",
+    "saveCode": "Salvar este código",
+    "approvedToast": "{code} aprovado",
+    "correctedToast": "{code} salvo",
+    "rejectedToast": "Sugestões rejeitadas",
+    "changed": "O código salvo mudou depois que você o abriu. Recarregue e decida novamente.",
+    "stale": "O produto mudou depois desta sugestão. Pergunte novamente.",
+    "askAgain": "Perguntar novamente",
+    "history": "Histórico de decisões",
+    "outcome": {
+      "approved": "Aprovado",
+      "corrected": "Corrigido",
+      "rejected": "Rejeitado"
+    },
+    "because": "Motivo: {reason}",
+    "replaced": "Substituiu {code}",
+    "showAll": "Mostrar todos ({count})"
   }
 }

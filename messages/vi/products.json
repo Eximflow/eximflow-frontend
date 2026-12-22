@@ -1097,5 +1097,70 @@
     "addOne": "Thêm ít nhất một linh kiện.",
     "saveBlocked": "Dòng {line}: {message}",
     "nothingToSave": "Thay đổi linh kiện, số lượng hoặc phế liệu để lưu bản sửa đổi mới."
+  },
+  "hsReview": {
+    "title": "Gợi ý mã HS",
+    "intro": "AI so sánh sản phẩm này với các dòng thuế Ấn Độ đang có hiệu lực. Mã đã lưu chỉ thay đổi khi bạn phê duyệt.",
+    "needsReview": "Cần xem lại",
+    "review": {
+      "facts_changed": "Thông tin sản phẩm đã thay đổi sau khi quyết định mã này.",
+      "line_not_in_force": "Mã đã lưu không phải là dòng thuế có hiệu lực hôm nay."
+    },
+    "savedCode": "Mã xuất khẩu đã lưu, Ấn Độ",
+    "noSavedCode": "Chưa lưu mã nào",
+    "date": "Ngày phân loại",
+    "suggest": "Gợi ý mã HS",
+    "startAgain": "Bắt đầu lại",
+    "chooseAnother": "Chọn mã khác",
+    "loading": "Đang so sánh sản phẩm với các dòng thuế…",
+    "loadError": "Không tải được gợi ý mã HS.",
+    "options": "{count, plural, other {# mã được gợi ý}}",
+    "questionTitle": "Trả lời một câu hỏi trước",
+    "unresolved": "Không có gợi ý",
+    "classifiedOn": "Phân loại theo ngày {date}",
+    "manual": "Chọn mã khác tại đây hoặc tự thêm vào quốc gia bên dưới.",
+    "reasons": {
+      "no_product_facts": "Sản phẩm không nêu thông tin nào để phân loại. Hãy thêm mô tả trước.",
+      "country_not_loaded": "Chúng tôi không có dòng thuế nào có hiệu lực cho quốc gia này vào ngày này.",
+      "no_suitable_line": "Không dòng thuế nào chúng tôi đã tìm phù hợp với sản phẩm này.",
+      "suggestion_unavailable": "Hiện chưa thể gợi ý. Hãy thử lại sau vài phút."
+    },
+    "byAi": "AI gợi ý",
+    "dontKnow": "Tôi không biết",
+    "facts": "Thông tin đã dùng",
+    "source": {
+      "product": "Từ sản phẩm",
+      "answer": "Câu trả lời của bạn"
+    },
+    "factsFor": "Thông tin ủng hộ",
+    "factsAgainst": "Thông tin trái ngược",
+    "stillNotStated": "Vẫn chưa nêu",
+    "none": "Không có",
+    "edition": "Phiên bản: {edition}",
+    "inForceSince": "Có hiệu lực từ {from}",
+    "inForceRange": "Có hiệu lực từ {from} đến {to}",
+    "approve": "Phê duyệt mã",
+    "approveCode": "Phê duyệt mã {code}",
+    "fullCodeNeeded": "Cần mã đầy đủ 8 chữ số để phê duyệt.",
+    "reject": "Từ chối gợi ý",
+    "rejectHint": "Mã đã lưu giữ nguyên.",
+    "correctHint": "Tìm trong biểu thuế Ấn Độ theo mã hoặc từ khóa và cho biết vì sao mã đúng.",
+    "reason": "Lý do",
+    "saveCode": "Lưu mã này",
+    "approvedToast": "Đã phê duyệt {code}",
+    "correctedToast": "Đã lưu {code}",
+    "rejectedToast": "Đã từ chối gợi ý",
+    "changed": "Mã đã lưu thay đổi sau khi bạn mở. Hãy tải lại rồi quyết định lại.",
+    "stale": "Sản phẩm đã thay đổi sau gợi ý này. Hãy hỏi lại.",
+    "askAgain": "Hỏi lại",
+    "history": "Lịch sử quyết định",
+    "outcome": {
+      "approved": "Đã phê duyệt",
+      "corrected": "Đã sửa",
+      "rejected": "Đã từ chối"
+    },
+    "because": "Lý do: {reason}",
+    "replaced": "Thay cho {code}",
+    "showAll": "Hiện tất cả ({count})"
   }
 }
