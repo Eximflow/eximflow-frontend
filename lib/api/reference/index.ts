@@ -15,6 +15,7 @@ import { asciiFold } from "@/lib/ascii-fold";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { components } from "@/lib/api/schema";
 import { callOp, defineMockOp, mockPage, mockResponse, opKey, type OperationId, type OpInit, type OpResult } from "@/lib/api/core";
+import { SHRIMP_TARIFF } from "@/lib/api/products/hs-review-lines";
 import { PICKER_MEMBERS, PICKER_PARTIES, PICKER_PAYMENT_TERMS, PICKER_PRODUCTS, PICKER_RECORDS, type PartyRead, type PartyRole } from "./fixtures";
 
 type S = components["schemas"];
@@ -107,6 +108,7 @@ export function registerReferenceMocks(): void {
       const code = `${h.code}${tail}`;
       return { code, country: path?.country ?? "", description: `${h.description}${tail === "9000" ? " — other" : ""}`, edition: "2026", formatted: `${code.slice(0, 4)}.${code.slice(4, 6)}.${code.slice(6)}`, hs6: code.slice(0, 6), schedule: "National tariff", unit: "KGM" };
     }));
+    if (path?.country === "IN") lines.unshift(...SHRIMP_TARIFF.filter((l) => (/^\d+$/.test(q) ? l.code.startsWith(q) : matchesQuery(query?.q, l.description))));
     await mockResponse(null);
     return mockPage(lines, { cursor: query?.cursor, limit: query?.limit ?? 50 });
   });

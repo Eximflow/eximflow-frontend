@@ -45,6 +45,7 @@ import {
 } from "./mock-kit";
 import { classificationFixtures, dgFixtures, K, packingFixtures, priceHistoryFixtures, productFixtures, specRevisionFixtures, supplierFixtures, unitFixtures, type StoredClassification } from "./fixtures";
 import { partyById, partyHasRole } from "./parties";
+import { resetHsReviewMock } from "./hs-review-mock";
 import { mockBomApi, resetBomMock } from "./mock-bom";
 import { CONTAINER_TYPES, PACKAGE_TYPES, TARIFF_LINES, UNITS } from "./reference";
 import type { PackingUsersProvider, ProductBoardParams, ProductDependentsProvider, ProductListParams, ProductsApi } from "./api";
@@ -105,6 +106,7 @@ const listeners = new Set<() => void>();
 export function resetProductsMock(): void {
   state = seed();
   resetBomMock();
+  resetHsReviewMock();
   listeners.forEach((fn) => fn());
 }
 

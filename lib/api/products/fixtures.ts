@@ -60,6 +60,7 @@ export function productFixtures(): ProductDetail[] {
     product(15, { sku: "SPC-BP-500", name: "Black pepper 500 GL", category: "agri", unit: "KGM", hs_code: "09041110", hs_country: "IN", customs_description: "Black pepper, whole, 500 g/l", default_packing: "25 kg PP bag", variant_of_id: pid(4), grade: "500 GL" }, 40),
     product(16, { sku: "TEX-CPW-44", name: "Cotton poplin, greige, 44\"", category: "textiles", unit: "MTR", hs_code: "52081190", hs_country: "IN", archived_at: fromNow(-12 * DAY), customs_description: "Unbleached cotton poplin, width 112 cm" }, 500),
     product(17, { sku: "MISC-SMPL", name: "Trade samples (no commercial value)", category: "other", unit: "C62", origin_country: null }, 20),
+    product(18, { sku: "SEA-SHR-HLSO", name: "Frozen shrimp, headless shell-on 16/20", category: "food", unit: "KGM", customs_description: "Shrimp, raw, headless, shell-on, block frozen", default_packing: "10 × 1.8 kg carton" }, 15),
   ];
 }
 

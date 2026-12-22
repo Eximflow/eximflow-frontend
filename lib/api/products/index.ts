@@ -21,6 +21,8 @@ export type * from "./api";
 export * from "./logic";
 export * from "./specs";
 export * from "./bom";
+export * from "./hs-review";
+export { mockHsReviewApi, setMockHsReview } from "./hs-review-mock";
 export { httpProductsApi } from "./http";
 export { mockProductsApi, resetProductsMock, registerProductDependents, registerPackingUsers, mockProduct, mockProducts, mockPacking, mockPackingsOf, mockConverter } from "./mock";
 export { setMockPermissions } from "./mock-kit";

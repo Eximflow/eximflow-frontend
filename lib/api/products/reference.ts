@@ -6,6 +6,7 @@
  * formatted codes, tariff lines and "not in schedule" warnings; searching goes through lib/api/reference.
  */
 import { defineMockOp, hasMockOp } from "@/lib/api/core/ops";
+import { SHRIMP_TARIFF } from "./hs-review-lines";
 import { normalizeHs } from "./logic";
 import type { HsEntryRead, ImdgClassRead, TariffLineRead } from "./types";
 
@@ -76,6 +77,7 @@ function tariff(country: string, schedule: string, code: string, description: st
 
 /** National tariff lines: ITC-HS 8 (India), HTS 10 (USA), CN 8 (EU, filed under DE), and a few more. */
 export const TARIFF_LINES: TariffLineRead[] = [
+  ...SHRIMP_TARIFF,
   tariff("IN", "ITC-HS", "29051220", "Isopropyl alcohol", "KGM", "2026"),
   tariff("IN", "ITC-HS", "29152100", "Acetic acid", "KGM", "2026"),
   tariff("IN", "ITC-HS", "30049099", "Other medicaments in measured doses", "KGM", "2026"),
