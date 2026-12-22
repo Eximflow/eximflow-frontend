@@ -11,7 +11,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useToast } from "@/components/ui/toast";
 import { errorMessage, isApiError } from "@/lib/api/core";
-import { contactEmail, isAppHold, isPlatformHold, useWorkspaceAccess } from "@/lib/api/me/workspace-access";
+import { SUPPORT_EMAIL, contactEmail, isAppHold, isPlatformHold, useWorkspaceAccess } from "@/lib/api/me/workspace-access";
 import { accessPath, accessWhat, errorReference, errorReportMessage, supportPage, useCreateAccessRequest, useCreateSupportRequest } from "@/lib/api/support";
 import { itemForPath } from "./nav";
 import { ShellIcon, type ShellIconName } from "./nav-icons";
@@ -129,7 +129,7 @@ export function ErrorScreen({ error, reset }: { error: Error & { digest?: string
       {
         onSuccess: (res) => {
           setReported(res.reference);
-          toast(t("states.error.reportedRef", { reference: res.reference }));
+          toast(t("states.error.reportedRef", { reference: res.reference, email: SUPPORT_EMAIL }));
         },
         onError: (err) => toast(isApiError(err, "rate_limited") ? t("states.requestsLimited") : errorMessage(err)),
       },
@@ -155,7 +155,7 @@ export function ErrorScreen({ error, reset }: { error: Error & { digest?: string
       >
         <p className="m-0">{t("states.error.body")}</p>
         {ref && <p className="mono m-0 mt-2 text-[12px] text-ink-4">{t("states.error.ref", { ref })}</p>}
-        {reported && <p className="m-0 mt-2 text-[13px] text-ink-2">{t("states.error.reportedRef", { reference: reported })}</p>}
+        {reported && <p className="m-0 mt-2 text-[13px] text-ink-2">{t("states.error.reportedRef", { reference: reported, email: SUPPORT_EMAIL })}</p>}
       </StateScreen>
     </div>
   );

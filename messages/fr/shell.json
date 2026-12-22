@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Contacter le support",
-    "intro": "Dites-nous ce qui s’est passé. Nous répondons à {email}, généralement sous un jour ouvré.",
+    "intro": "La livraison du courriel reste à confirmer. Pour obtenir de l’aide, écrivez à {email}.",
     "what": "Pour quoi avez-vous besoin d’aide ?",
     "placeholder": "Que faisiez-vous, et que pensiez-vous qu’il allait se passer ?",
     "privacy": "Le support voit votre message et la page où vous étiez, jamais vos enregistrements sauf si vous les partagez.",
-    "send": "Envoyer au support",
-    "sending": "Envoi…",
-    "sent": "Envoyé au support EximFlow. Nous vous répondrons par e-mail.",
-    "sentRef": "Envoyé au support EximFlow. Indiquez {reference} si vous nous écrivez."
+    "send": "Enregistrer la demande",
+    "sending": "Enregistrement…",
+    "sent": "Demande enregistrée.",
+    "sentRef": "Demande enregistrée. {reference} · La livraison du courriel reste à confirmer. Pour obtenir de l’aide, écrivez à {email}."
   },
   "userMenu": {
     "label": "Menu du compte de {name}",
@@ -414,10 +414,10 @@
       "body": "Vos données sont en sécurité. Réessayez et, si cela se reproduit, signalez-le et nous examinerons le problème.",
       "retry": "Réessayer",
       "report": "Signaler le problème",
-      "reported": "Signalé. Le support reviendra vers vous par e-mail.",
+      "reported": "Demande enregistrée.",
       "ref": "Référence {ref}",
       "reporting": "Signalement…",
-      "reportedRef": "Signalé. Indiquez {reference} si vous nous écrivez."
+      "reportedRef": "Demande enregistrée. {reference} · La livraison du courriel reste à confirmer. Pour obtenir de l’aide, écrivez à {email}."
     },
     "noAccess": {
       "eyebrow": "Pas d’accès",

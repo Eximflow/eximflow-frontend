@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Hubungi sokongan",
-    "intro": "Beritahu kami apa yang berlaku. Kami membalas ke {email}, biasanya dalam masa satu hari bekerja.",
+    "intro": "Penghantaran e-mel belum disahkan. Untuk bantuan, hubungi {email}.",
     "what": "Apakah yang boleh kami bantu?",
     "placeholder": "Apa yang anda sedang lakukan, dan apa yang anda jangkakan akan berlaku?",
     "privacy": "Sokongan melihat mesej anda dan halaman yang anda sedang lihat, tidak sekali-kali rekod anda melainkan anda berkongsinya.",
-    "send": "Hantar kepada sokongan",
-    "sending": "Sedang menghantar…",
-    "sent": "Dihantar kepada sokongan EximFlow. Kami akan membalas melalui e-mel.",
-    "sentRef": "Dihantar kepada sokongan EximFlow. Nyatakan {reference} jika anda menulis kepada kami."
+    "send": "Simpan permintaan",
+    "sending": "Sedang menyimpan…",
+    "sent": "Permintaan disimpan.",
+    "sentRef": "Permintaan disimpan. {reference} · Penghantaran e-mel belum disahkan. Untuk bantuan, hubungi {email}."
   },
   "userMenu": {
     "label": "Menu akaun untuk {name}",
@@ -414,10 +414,10 @@
       "body": "Data anda selamat. Cuba lagi, dan jika ia berterusan, laporkannya dan kami akan menyiasatnya.",
       "retry": "Cuba lagi",
       "report": "Laporkan masalah",
-      "reported": "Dilaporkan. Sokongan akan membuat susulan melalui e-mel.",
+      "reported": "Permintaan disimpan.",
       "ref": "Rujukan {ref}",
       "reporting": "Sedang melaporkan…",
-      "reportedRef": "Dilaporkan. Nyatakan {reference} jika anda menulis kepada kami."
+      "reportedRef": "Permintaan disimpan. {reference} · Penghantaran e-mel belum disahkan. Untuk bantuan, hubungi {email}."
     },
     "noAccess": {
       "eyebrow": "Tiada akses",

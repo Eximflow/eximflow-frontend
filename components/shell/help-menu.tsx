@@ -13,7 +13,7 @@ import { Popover } from "@/components/ui/overlay";
 import { menuKeyDown } from "./menu-keys";
 import { useShell } from "./shell-context";
 import { Keys } from "./shortcuts";
-import { useShellSession as useSession } from "./session";
+import { SUPPORT_EMAIL } from "@/lib/api/me/workspace-access";
 import { useT } from "./i18n";
 
 export function HelpMenu() {
@@ -61,7 +61,6 @@ export function HelpMenu() {
 export function SupportDrawer() {
   const t = useT("shell");
   const shell = useShell();
-  const session = useSession();
   const toast = useToast();
   const [text, setText] = useState("");
   const pathname = usePathname();
@@ -76,7 +75,7 @@ export function SupportDrawer() {
         onSuccess: (res) => {
           setText("");
           shell.close();
-          toast(t("support.sentRef", { reference: res.reference }));
+          toast(t("support.sentRef", { reference: res.reference, email: SUPPORT_EMAIL }));
         },
         onError: (err) => toast(isApiError(err, "rate_limited") ? t("states.requestsLimited") : errorMessage(err)),
       },
@@ -99,7 +98,7 @@ export function SupportDrawer() {
       }
     >
       <div className="flex flex-col gap-3 px-4 py-4 md:px-5">
-        <p className="m-0 text-[13px] leading-[19px] text-ink-3">{t("support.intro", { email: session.user.email })}</p>
+        <p className="m-0 text-[13px] leading-[19px] text-ink-3">{t("support.intro", { email: SUPPORT_EMAIL })}</p>
         <label className="flex flex-col gap-1.5">
           <span className="text-[12.5px] font-medium text-ink-2">{t("support.what")}</span>
           <textarea

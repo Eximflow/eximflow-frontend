@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Hubungi dukungan",
-    "intro": "Ceritakan apa yang terjadi. Kami membalas ke {email}, biasanya dalam satu hari kerja.",
+    "intro": "Pengiriman email belum dikonfirmasi. Untuk bantuan, hubungi {email}.",
     "what": "Bantuan apa yang Anda butuhkan?",
     "placeholder": "Apa yang sedang Anda lakukan, dan apa yang Anda harapkan terjadi?",
     "privacy": "Dukungan melihat pesan Anda dan halaman tempat Anda berada, tidak pernah data Anda kecuali Anda membagikannya.",
-    "send": "Kirim ke dukungan",
-    "sending": "Mengirim…",
-    "sent": "Terkirim ke dukungan EximFlow. Kami akan membalas lewat email.",
-    "sentRef": "Terkirim ke dukungan EximFlow. Sebutkan {reference} jika Anda menulis kepada kami."
+    "send": "Simpan permintaan",
+    "sending": "Menyimpan…",
+    "sent": "Permintaan disimpan.",
+    "sentRef": "Permintaan disimpan. {reference} · Pengiriman email belum dikonfirmasi. Untuk bantuan, hubungi {email}."
   },
   "userMenu": {
     "label": "Menu akun untuk {name}",
@@ -414,10 +414,10 @@
       "body": "Data Anda aman. Coba lagi, dan jika terus terjadi, laporkan agar kami dapat memeriksanya.",
       "retry": "Coba lagi",
       "report": "Laporkan masalah",
-      "reported": "Dilaporkan. Dukungan akan menindaklanjuti lewat email.",
+      "reported": "Permintaan disimpan.",
       "ref": "Referensi {ref}",
       "reporting": "Melaporkan…",
-      "reportedRef": "Dilaporkan. Sebutkan {reference} jika Anda menulis kepada kami."
+      "reportedRef": "Permintaan disimpan. {reference} · Pengiriman email belum dikonfirmasi. Untuk bantuan, hubungi {email}."
     },
     "noAccess": {
       "eyebrow": "Tidak ada akses",

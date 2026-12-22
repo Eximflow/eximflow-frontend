@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "Falar com o suporte",
-    "intro": "Conte-nos o que aconteceu. Respondemos para {email}, normalmente em um dia útil.",
+    "intro": "A entrega por e-mail não foi confirmada. Para obter ajuda, escreva para {email}.",
     "what": "Em que você precisa de ajuda?",
     "placeholder": "O que você estava fazendo e o que esperava que acontecesse?",
     "privacy": "O suporte vê sua mensagem e a página em que você estava, nunca seus registros, a menos que você os compartilhe.",
-    "send": "Enviar ao suporte",
-    "sending": "Enviando…",
-    "sent": "Enviado ao suporte do EximFlow. Responderemos por e-mail.",
-    "sentRef": "Enviado ao suporte do EximFlow. Cite {reference} se nos escrever."
+    "send": "Salvar solicitação",
+    "sending": "Salvando…",
+    "sent": "Solicitação salva.",
+    "sentRef": "Solicitação salva. {reference} · A entrega por e-mail não foi confirmada. Para obter ajuda, escreva para {email}."
   },
   "userMenu": {
     "label": "Menu da conta de {name}",
@@ -414,10 +414,10 @@
       "body": "Seus dados estão seguros. Tente novamente e, se continuar acontecendo, informe o problema para que possamos investigar.",
       "retry": "Tentar novamente",
       "report": "Informar o problema",
-      "reported": "Informado. O suporte entrará em contato por e-mail.",
+      "reported": "Solicitação salva.",
       "ref": "Referência {ref}",
       "reporting": "Informando…",
-      "reportedRef": "Informado. Cite {reference} se nos escrever."
+      "reportedRef": "Solicitação salva. {reference} · A entrega por e-mail não foi confirmada. Para obter ajuda, escreva para {email}."
     },
     "noAccess": {
       "eyebrow": "Sem acesso",

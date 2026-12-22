@@ -263,14 +263,14 @@
   },
   "support": {
     "title": "联系支持",
-    "intro": "请告诉我们发生了什么。我们会回复至 {email}，通常在一个工作日内。",
+    "intro": "邮件送达尚未确认。如需帮助，请联系 {email}。",
     "what": "您需要什么帮助？",
     "placeholder": "您当时在做什么，预期会发生什么？",
     "privacy": "支持团队只能看到您的消息和您所在的页面，除非您主动分享，否则无法查看您的记录。",
-    "send": "发送给支持团队",
-    "sending": "正在发送…",
-    "sent": "已发送至 EximFlow 支持团队。我们会通过邮件回复。",
-    "sentRef": "已发送至 EximFlow 支持团队。如需联系我们，请引用编号 {reference}。"
+    "send": "保存请求",
+    "sending": "正在保存…",
+    "sent": "请求已保存。",
+    "sentRef": "请求已保存。 {reference} · 邮件送达尚未确认。如需帮助，请联系 {email}。"
   },
   "userMenu": {
     "label": "{name} 的账户菜单",
@@ -414,10 +414,10 @@
       "body": "您的数据是安全的。请重试；如果问题持续，请报告，我们会进行排查。",
       "retry": "重试",
       "report": "报告问题",
-      "reported": "已报告。支持团队将通过邮件跟进。",
+      "reported": "请求已保存。",
       "ref": "参考编号 {ref}",
       "reporting": "正在报告…",
-      "reportedRef": "已报告。如需联系我们，请引用编号 {reference}。"
+      "reportedRef": "请求已保存。 {reference} · 邮件送达尚未确认。如需帮助，请联系 {email}。"
     },
     "noAccess": {
       "eyebrow": "无访问权限",
