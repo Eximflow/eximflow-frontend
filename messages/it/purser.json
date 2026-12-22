@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Note vocali",
-    "subtitle": "Le registrazioni Sue e del Suo team diventano trascrizioni e suggerimenti che Lei conferma.",
+    "subtitle": "Ascolta le registrazioni del team, modifica le trascrizioni e verifica i suggerimenti.",
     "record": "Registra una nota",
     "upload": "Carica una registrazione",
     "transcribe": "Trascrivi",
@@ -158,7 +158,7 @@
     "billed": "{minutes} min sul Suo contatore vocale",
     "aiOff": "La trascrizione vocale è disattivata. Ascolti la registrazione e scriva la nota.",
     "untrustedNote": "Questa nota arriva da {party}. Passa dalla posta come ogni messaggio, quindi Purser qui non suggerisce nulla a partire da essa.",
-    "empty": "Nessuna nota vocale ancora. Registrane una dall'app, da WhatsApp o da qui.",
+    "empty": "Nessuna nota vocale. Registrane una qui o carica un file audio.",
     "upload_problem": {
       "type": "Carichi una registrazione audio (OGG, MP3, M4A, WebM, WAV, AAC o AMR).",
       "empty": "Questo file è vuoto.",
@@ -268,7 +268,7 @@
     "transcriptSaved": "Trascrizione salvata",
     "translation": "Inglese",
     "typePlaceholder": "Ascolti la registrazione e scriva ciò che dice…",
-    "uploadHint": "Purser la trascrive e rilegge ciò che ha capito. Decide Lei cosa tenere.",
+    "uploadHint": "Salva la registrazione e scrivi la trascrizione oppure controlla quella automatica, se disponibile.",
     "uploaded": "Nota vocale salvata",
     "uploadedTranscribed": "Nota vocale salvata e trascritta",
     "untrustedShort": "Passa dalla posta"
@@ -573,9 +573,9 @@
     },
     "loadMore": "Mostra altri",
     "aiOffTitle": "L'IA collegata è disattivata",
-    "aiOff": "I client IA, i sistemi dei partner e gli assistenti esterni sono disattivati per questo workspace. Il lavoro prosegue in EximFlow e via email o WhatsApp con gli stessi soggetti.",
+    "aiOff": "I client IA, i sistemi dei partner e gli assistenti esterni sono disattivati per questo workspace. Il lavoro prosegue in EximFlow e via email con gli stessi soggetti.",
     "integrationsLink": "Integrazioni",
-    "footer": "I collegamenti di email, WhatsApp, contabilità e tracciamento si trovano in"
+    "footer": "I collegamenti di email, contabilità e tracciamento si trovano in"
   },
   "exceptions": {
     "title": "Piani di recupero",
@@ -778,7 +778,7 @@
       "external_agents": {
         "name": "IA collegata",
         "description": "I Suoi client IA, i sistemi dei partner e gli assistenti degli acquirenti collegati a EximFlow.",
-        "manual": "lavorare in EximFlow, e inviare email o WhatsApp agli stessi soggetti"
+        "manual": "lavorare in EximFlow, e inviare email agli stessi soggetti"
       },
       "translation": {
         "name": "Traduzione",

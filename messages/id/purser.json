@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Catatan suara",
-    "subtitle": "Rekaman dari Anda dan tim Anda menjadi transkrip dan saran yang Anda konfirmasi.",
+    "subtitle": "Dengarkan rekaman tim, sunting transkrip, dan tinjau saran.",
     "record": "Rekam catatan",
     "upload": "Unggah rekaman",
     "transcribe": "Transkripsikan",
@@ -158,7 +158,7 @@
     "billed": "{minutes} mnt pada meter suara Anda",
     "aiOff": "Transkripsi suara nonaktif. Dengarkan rekamannya dan ketik catatannya.",
     "untrustedNote": "Catatan ini berasal dari {party}. Catatan ini melewati kotak masuk seperti pesan lainnya, jadi Purser tidak menyarankan apa pun darinya di sini.",
-    "empty": "Belum ada catatan suara. Rekam dari aplikasi, WhatsApp, atau di sini.",
+    "empty": "Belum ada catatan suara. Rekam di sini atau unggah berkas audio.",
     "upload_problem": {
       "type": "Unggah rekaman audio (OGG, MP3, M4A, WebM, WAV, AAC, atau AMR).",
       "empty": "Berkas ini kosong.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Transkrip disimpan",
     "translation": "Inggris",
     "typePlaceholder": "Dengarkan rekaman dan ketik apa yang dikatakannya…",
-    "uploadHint": "Purser mentranskripsikannya dan membacakan kembali yang dipahaminya. Anda yang memutuskan apa yang disimpan.",
+    "uploadHint": "Simpan rekaman lalu ketik transkrip sendiri atau periksa transkrip otomatis jika tersedia.",
     "uploaded": "Catatan suara disimpan",
     "uploadedTranscribed": "Catatan suara disimpan dan ditranskripsikan",
     "untrustedShort": "Melewati kotak masuk"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Tampilkan lainnya",
     "aiOffTitle": "AI terhubung nonaktif",
-    "aiOff": "Klien AI, sistem mitra, dan asisten dari luar dimatikan untuk ruang kerja ini. Pekerjaan tetap berjalan di EximFlow, dan lewat email atau WhatsApp dengan pihak yang sama.",
+    "aiOff": "Klien AI, sistem mitra, dan asisten dari luar dimatikan untuk ruang kerja ini. Pekerjaan tetap berjalan di EximFlow, dan lewat email dengan pihak yang sama.",
     "integrationsLink": "Integrasi",
-    "footer": "Koneksi email, WhatsApp, akuntansi, dan pelacakan ada di"
+    "footer": "Koneksi email, akuntansi, dan pelacakan ada di"
   },
   "exceptions": {
     "title": "Rencana pemulihan",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "AI terhubung",
         "description": "Klien AI, sistem mitra, dan asisten pembeli Anda yang terhubung ke EximFlow.",
-        "manual": "bekerja di EximFlow, dan kirim email atau WhatsApp kepada pihak yang sama"
+        "manual": "bekerja di EximFlow, dan kirim email kepada pihak yang sama"
       },
       "translation": {
         "name": "Terjemahan",

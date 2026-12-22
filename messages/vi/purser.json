@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Ghi âm giọng nói",
-    "subtitle": "Bản ghi âm từ bạn và đội của bạn trở thành bản chép lời và gợi ý để bạn xác nhận.",
+    "subtitle": "Nghe bản ghi của nhóm, chỉnh sửa bản chép lời và xem lại đề xuất.",
     "record": "Ghi âm một ghi chú",
     "upload": "Tải lên bản ghi âm",
     "transcribe": "Chép lời",
@@ -158,7 +158,7 @@
     "billed": "{minutes} phút được tính vào hạn mức phút giọng nói của bạn",
     "aiOff": "Chép lời giọng nói đang tắt. Hãy nghe bản ghi và gõ ghi chú.",
     "untrustedNote": "Ghi chú này đến từ {party}. Nó đi qua hộp thư như mọi tin nhắn, nên Purser không gợi ý gì từ nó tại đây.",
-    "empty": "Chưa có ghi chú giọng nói nào. Ghi âm từ ứng dụng, WhatsApp hoặc tại đây.",
+    "empty": "Chưa có ghi chú thoại. Hãy ghi âm tại đây hoặc tải tệp âm thanh lên.",
     "upload_problem": {
       "type": "Tải lên bản ghi âm (OGG, MP3, M4A, WebM, WAV, AAC hoặc AMR).",
       "empty": "Tệp này trống.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Đã lưu bản chép lời",
     "translation": "Tiếng Anh",
     "typePlaceholder": "Nghe bản ghi âm và gõ những gì được nói…",
-    "uploadHint": "Purser chép lời và đọc lại những gì đã hiểu. Bạn quyết định giữ gì.",
+    "uploadHint": "Lưu bản ghi rồi tự nhập nội dung hoặc kiểm tra bản chép lời tự động nếu có.",
     "uploaded": "Đã lưu ghi chú giọng nói",
     "uploadedTranscribed": "Đã lưu và chép lời ghi chú giọng nói",
     "untrustedShort": "Đi qua hộp thư"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Xem thêm",
     "aiOffTitle": "AI được kết nối đang tắt",
-    "aiOff": "Ứng dụng AI, hệ thống đối tác và trợ lý bên ngoài đang tắt cho không gian làm việc này. Công việc vẫn tiếp tục trong EximFlow, và qua email hoặc WhatsApp với cùng các bên liên quan.",
+    "aiOff": "Ứng dụng AI, hệ thống đối tác và trợ lý bên ngoài đang tắt cho không gian làm việc này. Công việc vẫn tiếp tục trong EximFlow, và qua email với cùng các bên liên quan.",
     "integrationsLink": "Tích hợp",
-    "footer": "Kết nối email, WhatsApp, kế toán và theo dõi nằm trong"
+    "footer": "Kết nối email, kế toán và theo dõi nằm trong"
   },
   "exceptions": {
     "title": "Kế hoạch khôi phục",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "AI được kết nối",
         "description": "Các ứng dụng AI của bạn, hệ thống đối tác và trợ lý của người mua được kết nối với EximFlow.",
-        "manual": "làm việc trong EximFlow, và gửi email hoặc WhatsApp cho cùng các bên liên quan"
+        "manual": "làm việc trong EximFlow, và gửi email cho cùng các bên liên quan"
       },
       "translation": {
         "name": "Dịch",

@@ -141,7 +141,7 @@
   },
   "voice": {
     "title": "Notas de voz",
-    "subtitle": "Gravações suas e da sua equipe viram transcrições e sugestões que você confirma.",
+    "subtitle": "Ouça as gravações da equipe, edite transcrições e confira sugestões.",
     "record": "Gravar uma nota",
     "upload": "Enviar uma gravação",
     "transcribe": "Transcrever",
@@ -158,7 +158,7 @@
     "billed": "{minutes} min no seu medidor de voz",
     "aiOff": "A transcrição de voz está desligada. Ouça a gravação e digite a nota.",
     "untrustedNote": "Esta nota veio de {party}. Ela passa pela caixa de entrada como qualquer mensagem, então o Purser não sugere nada a partir dela aqui.",
-    "empty": "Nenhuma nota de voz ainda. Grave uma pelo aplicativo, pelo WhatsApp ou aqui.",
+    "empty": "Ainda não há notas de voz. Grave uma aqui ou envie um arquivo de áudio.",
     "upload_problem": {
       "type": "Envie uma gravação de áudio (OGG, MP3, M4A, WebM, WAV, AAC ou AMR).",
       "empty": "Este arquivo está vazio.",
@@ -269,7 +269,7 @@
     "transcriptSaved": "Transcrição salva",
     "translation": "Inglês",
     "typePlaceholder": "Ouça a gravação e digite o que ela diz…",
-    "uploadHint": "O Purser transcreve e mostra o que entendeu. Você decide o que manter.",
+    "uploadHint": "Salve a gravação e digite a transcrição ou revise a versão automática, se disponível.",
     "uploaded": "Nota de voz salva",
     "uploadedTranscribed": "Nota de voz salva e transcrita",
     "untrustedShort": "Passa pela caixa de entrada"
@@ -574,9 +574,9 @@
     },
     "loadMore": "Mostrar mais",
     "aiOffTitle": "A IA conectada está desligada",
-    "aiOff": "Clientes de IA, sistemas de parceiros e assistentes externos estão desligados neste espaço de trabalho. O trabalho segue no EximFlow, e por e-mail ou WhatsApp com as mesmas partes.",
+    "aiOff": "Clientes de IA, sistemas de parceiros e assistentes externos estão desligados neste espaço de trabalho. O trabalho segue no EximFlow, e por e-mail com as mesmas partes.",
     "integrationsLink": "Integrações",
-    "footer": "As conexões de e-mail, WhatsApp, contabilidade e rastreamento ficam em"
+    "footer": "As conexões de e-mail, contabilidade e rastreamento ficam em"
   },
   "exceptions": {
     "title": "Planos de recuperação",
@@ -782,7 +782,7 @@
       "external_agents": {
         "name": "IA conectada",
         "description": "Seus clientes de IA, sistemas de parceiros e assistentes de compradores conectados ao EximFlow.",
-        "manual": "trabalhe no EximFlow e envie e-mail ou WhatsApp para as mesmas partes"
+        "manual": "trabalhe no EximFlow e envie e-mail para as mesmas partes"
       },
       "translation": {
         "name": "Tradução",
