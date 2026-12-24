@@ -793,8 +793,6 @@
     "onTime": "في الموعد",
     "freeTime": "تنتهي المهلة المجانية",
     "freeTimeNone": "لم تبدأ",
-    "freeTimeTitle": "المهلة المجانية في الوجهة",
-    "daysLeft": "{count, plural, =0 {تنتهي اليوم} one {متبقٍ يوم واحد} two {متبقٍ يومان} few {متبقٍ # أيام} many {متبقٍ # يومًا} other {متبقٍ # يوم}}",
     "milestones": "المراحل",
     "noMilestones": "لا مراحل بعد.",
     "notYet": "ليس بعد",
@@ -817,10 +815,6 @@
     "events": "أحداث الناقل",
     "noEvents": "لا أحداث من الناقل بعد.",
     "position": "{vessel} عند {lat}، {lon} · {when}",
-    "freeKind": {
-      "demurrage": "غرامة التأخير",
-      "combined": "غرامة التأخير والاحتجاز"
-    },
     "kind": {
       "rolled_container": "حاوية مؤجلة",
       "missed_cutoff": "فوات الموعد النهائي",

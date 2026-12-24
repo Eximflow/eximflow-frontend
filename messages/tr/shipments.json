@@ -793,8 +793,6 @@
     "onTime": "Zamanında",
     "freeTime": "Serbest süre biter",
     "freeTimeNone": "Başlamadı",
-    "freeTimeTitle": "Varış yerinde serbest süre",
-    "daysLeft": "{count, plural, =0 {Bugün biter} one {# gün kaldı} other {# gün kaldı}}",
     "milestones": "Aşamalar",
     "noMilestones": "Henüz aşama yok.",
     "notYet": "Henüz değil",
@@ -817,10 +815,6 @@
     "events": "Armatör olayları",
     "noEvents": "Armatörden henüz olay yok.",
     "position": "{vessel}, {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demuraj",
-      "combined": "Demuraj ve konteyner bekletme"
-    },
     "kind": {
       "rolled_container": "Sonraki sefere kaydırılan konteyner",
       "missed_cutoff": "Kaçırılan kesim zamanı",

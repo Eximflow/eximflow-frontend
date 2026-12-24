@@ -793,8 +793,6 @@
     "onTime": "정시",
     "freeTime": "무료 기간 종료",
     "freeTimeNone": "시작 전",
-    "freeTimeTitle": "도착지 무료 기간",
-    "daysLeft": "{count, plural, =0 {오늘 종료} other {#일 남음}}",
     "milestones": "마일스톤",
     "noMilestones": "아직 마일스톤이 없습니다.",
     "notYet": "아직",
@@ -817,10 +815,6 @@
     "events": "운송사 이벤트",
     "noEvents": "운송사로부터 받은 이벤트가 아직 없습니다.",
     "position": "{vessel}, {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "체선료",
-      "combined": "체선료 및 체화료"
-    },
     "kind": {
       "rolled_container": "컨테이너 밀림",
       "missed_cutoff": "마감 시한 놓침",

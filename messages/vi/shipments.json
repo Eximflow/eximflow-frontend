@@ -793,8 +793,6 @@
     "onTime": "Đúng giờ",
     "freeTime": "Hết thời gian miễn phí",
     "freeTimeNone": "Chưa bắt đầu",
-    "freeTimeTitle": "Thời gian miễn phí tại cảng đến",
-    "daysLeft": "{count, plural, =0 {Hết hạn hôm nay} one {Còn # ngày} other {Còn # ngày}}",
     "milestones": "Mốc thời gian",
     "noMilestones": "Chưa có mốc thời gian nào.",
     "notYet": "Chưa",
@@ -817,10 +815,6 @@
     "events": "Sự kiện từ hãng vận chuyển",
     "noEvents": "Chưa có sự kiện nào từ hãng vận chuyển.",
     "position": "{vessel} tại {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Phí lưu container tại bãi (DEM)",
-      "combined": "Phí DEM và DET (lưu container tại bãi và ngoài cảng)"
-    },
     "kind": {
       "rolled_container": "Container bị dời chuyến",
       "missed_cutoff": "Lỡ hạn chót",

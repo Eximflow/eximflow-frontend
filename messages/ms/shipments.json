@@ -793,8 +793,6 @@
     "onTime": "Tepat pada masanya",
     "freeTime": "Masa percuma tamat",
     "freeTimeNone": "Belum dimulakan",
-    "freeTimeTitle": "Masa percuma di destinasi",
-    "daysLeft": "{count, plural, =0 {Tamat hari ini} one {# hari lagi} other {# hari lagi}}",
     "milestones": "Mercu tanda",
     "noMilestones": "Belum ada mercu tanda.",
     "notYet": "Belum lagi",
@@ -817,10 +815,6 @@
     "events": "Peristiwa pengangkut",
     "noEvents": "Belum ada peristiwa daripada pengangkut.",
     "position": "{vessel} di {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Demuraj",
-      "combined": "Demuraj dan detensi"
-    },
     "kind": {
       "rolled_container": "Kontena dialihkan",
       "missed_cutoff": "Tarikh tutup terlepas",

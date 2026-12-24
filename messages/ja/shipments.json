@@ -793,8 +793,6 @@
     "onTime": "定刻どおり",
     "freeTime": "フリータイム終了",
     "freeTimeNone": "未開始",
-    "freeTimeTitle": "仕向地のフリータイム",
-    "daysLeft": "{count, plural, =0 {本日終了} one {残り#日} other {残り#日}}",
     "milestones": "マイルストーン",
     "noMilestones": "まだマイルストーンはありません。",
     "notYet": "まだ",
@@ -817,10 +815,6 @@
     "events": "運送会社のイベント",
     "noEvents": "運送会社からのイベントはまだありません。",
     "position": "{vessel}、{lat}、{lon} · {when}",
-    "freeKind": {
-      "demurrage": "デマレージ",
-      "combined": "デマレージとデテンション"
-    },
     "kind": {
       "rolled_container": "コンテナの次便送り",
       "missed_cutoff": "カットオフの超過",

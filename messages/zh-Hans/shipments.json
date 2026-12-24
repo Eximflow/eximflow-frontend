@@ -793,8 +793,6 @@
     "onTime": "准时",
     "freeTime": "免费期截止",
     "freeTimeNone": "未开始",
-    "freeTimeTitle": "目的港免费期",
-    "daysLeft": "{count, plural, =0 {今日截止} other {剩余 # 天}}",
     "milestones": "节点",
     "noMilestones": "尚无节点。",
     "notYet": "尚未",
@@ -817,10 +815,6 @@
     "events": "承运人动态",
     "noEvents": "承运人尚未提供任何动态。",
     "position": "{vessel} 位于 {lat}，{lon} · {when}",
-    "freeKind": {
-      "demurrage": "滞港费",
-      "combined": "滞港费及滞箱费"
-    },
     "kind": {
       "rolled_container": "集装箱转期",
       "missed_cutoff": "错过截止时间",

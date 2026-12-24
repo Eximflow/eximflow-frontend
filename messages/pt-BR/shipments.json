@@ -793,8 +793,6 @@
     "onTime": "No prazo",
     "freeTime": "Dias livres terminam",
     "freeTimeNone": "Não iniciado",
-    "freeTimeTitle": "Dias livres no destino",
-    "daysLeft": "{count, plural, =0 {Termina hoje} one {# dia restante} other {# dias restantes}}",
     "milestones": "Marcos",
     "noMilestones": "Nenhum marco ainda.",
     "notYet": "Ainda não",
@@ -817,10 +815,6 @@
     "events": "Eventos do transportador",
     "noEvents": "Nenhum evento do transportador ainda.",
     "position": "{vessel} em {lat}, {lon} · {when}",
-    "freeKind": {
-      "demurrage": "Sobre-estadia",
-      "combined": "Sobre-estadia e detenção"
-    },
     "kind": {
       "rolled_container": "Contêiner transferido",
       "missed_cutoff": "Cut-off perdido",
