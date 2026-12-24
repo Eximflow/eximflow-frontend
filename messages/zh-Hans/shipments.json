@@ -502,6 +502,7 @@
       "line_has_contents": "所选货物行已装入集装箱。请先将其移出集装箱。",
       "quantity_positive": "数量必须大于零。",
       "reason_required": "请填写原因。",
+      "reason_short": "请填写至少 3 个字符的原因。",
       "same": "货运不能并入其自身。",
       "unknown_line": "该货物行不在本票货运中。",
       "required": "请填写标有“需要”的字段。",

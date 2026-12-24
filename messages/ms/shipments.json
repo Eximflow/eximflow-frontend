@@ -502,6 +502,7 @@
       "line_has_contents": "Satu baris yang dipilih dimuatkan dalam kontena. Keluarkannya dari kontena dahulu.",
       "quantity_positive": "Kuantiti mesti lebih daripada sifar.",
       "reason_required": "Berikan sebab.",
+      "reason_short": "Berikan sebab sekurang-kurangnya 3 aksara.",
       "same": "Penghantaran tidak boleh digabungkan ke dalam dirinya sendiri.",
       "unknown_line": "Baris itu tiada pada penghantaran ini.",
       "required": "Isi medan yang ditanda sebagai perlu.",

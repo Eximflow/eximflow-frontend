@@ -502,6 +502,7 @@
       "line_has_contents": "Eine gewählte Position ist in einem Container verpackt. Entfernen Sie sie zuerst aus dem Container.",
       "quantity_positive": "Die Menge muss größer als null sein.",
       "reason_required": "Geben Sie einen Grund an.",
+      "reason_short": "Geben Sie einen Grund mit mindestens 3 Zeichen an.",
       "same": "Eine Sendung kann nicht mit sich selbst zusammengeführt werden.",
       "unknown_line": "Diese Position gehört nicht zu dieser Sendung.",
       "required": "Füllen Sie die als erforderlich markierten Felder aus.",

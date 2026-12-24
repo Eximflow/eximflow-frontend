@@ -502,6 +502,7 @@
       "line_has_contents": "所選項目已裝入貨櫃。請先從貨櫃中取出。",
       "quantity_positive": "數量必須大於零。",
       "reason_required": "請提供原因。",
+      "reason_short": "請提供至少 3 個字元的原因。",
       "same": "貨運不能併入其本身。",
       "unknown_line": "該項目不在此貨運中。",
       "required": "請填寫標示為必填的欄位。",

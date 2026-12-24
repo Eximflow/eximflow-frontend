@@ -502,6 +502,7 @@
       "line_has_contents": "Une ligne choisie est empotée dans un conteneur. Retirez-la d’abord du conteneur.",
       "quantity_positive": "La quantité doit être supérieure à zéro.",
       "reason_required": "Indiquez un motif.",
+      "reason_short": "Indiquez un motif d'au moins 3 caractères.",
       "same": "Une expédition ne peut pas être fusionnée avec elle-même.",
       "unknown_line": "Cette ligne ne figure pas sur cette expédition.",
       "required": "Renseignez les champs marqués comme nécessaires.",
